@@ -132,6 +132,14 @@ Things and rules: how many are in with the published number and function. A box 
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
+| perch-and-plume | The base game | 55 of 65 | 31 of 42 | 15 | 5 | 1 | 0 | incomplete |
+| perch-and-plume | Old World birds | 0 of 18 | 0 of 31 | 0 | 0 | 47 | 2 | not started |
+| perch-and-plume | Southern Isles | 0 of 18 | 0 of 36 | 0 | 0 | 50 | 4 | not started |
+| perch-and-plume | Eastern birds, pairs and big table | 0 of 24 | 0 of 23 | 0 | 0 | 44 | 3 | not started |
+| perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
+| perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
+| perch-and-plume | Learner pack | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
 | short-fuse | The base game | 82 of 101 | 31 of 41 | 16 | 9 | 0 | 4 | incomplete |
 | short-fuse | Extra job A: marked reds (job 67) | 1 of 2 | 0 of 5 | 0 | 0 | 6 | 0 | incomplete |
 | short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
@@ -191,6 +199,33 @@ Things and rules: how many are in with the published number and function. A box 
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | Waymarks (the big box) | 0 of 11 | 0 of 31 | 0 | 0 | 42 | 0 | not started |
 | wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| nebula-aces | The base game | 11 of 14 | 32 of 46 | 14 | 1 | 0 | 2 | incomplete |
+| nebula-aces | Wave 1 | 0 of 13 | 0 of 3 | 15 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 2 | 0 of 16 | 0 of 7 | 22 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 3 | 0 of 18 | 0 of 3 | 20 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Armada aces pack | 0 of 7 | 0 of 1 | 0 | 0 | 7 | 1 | not started |
+| nebula-aces | Large ship: transport | 0 of 14 | 0 of 14 | 0 | 0 | 27 | 1 | not started |
+| nebula-aces | Large ship: corvette | 0 of 13 | 0 of 4 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 4 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Compact aces pack | 0 of 10 | 0 of 2 | 0 | 0 | 11 | 1 | not started |
+| nebula-aces | Wave 5 | 0 of 12 | 0 of 2 | 0 | 0 | 13 | 1 | not started |
+| nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
+| nebula-aces | Large ship: raider corvette | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
+| nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
+| nebula-aces | Second core set | 0 of 11 | 0 of 5 | 0 | 0 | 15 | 1 | not started |
+| nebula-aces | Wave 8 | 0 of 25 | 0 of 4 | 0 | 0 | 28 | 1 | not started |
+| nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
+| nebula-aces | Armada veterans pack | 0 of 8 | 0 of 2 | 0 | 0 | 9 | 1 | not started |
+| nebula-aces | Wave 9 | 0 of 18 | 0 of 2 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Compact heroes pack | 0 of 12 | 0 of 3 | 0 | 0 | 14 | 1 | not started |
+| nebula-aces | Wave 10 | 0 of 17 | 0 of 5 | 0 | 0 | 21 | 1 | not started |
+| nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 11 | 0 of 16 | 0 of 3 | 0 | 0 | 18 | 1 | not started |
+| nebula-aces | Outlaw aces pack | 0 of 9 | 0 of 2 | 0 | 0 | 10 | 1 | not started |
+| nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Combinations of expansions | 0 of 0 | 0 of 8 | 2 | 0 | 6 | 0 | incomplete |
 
 ## sunglaze
 
@@ -4149,6 +4184,386 @@ Things and rules: how many are in with the published number and function. A box 
 | Combination with the alternate patron art | combination: no rule change | missing: art only, no rule; our patrons have their own art |  |
 
 
+## perch-and-plume
+
+### The base game (2019, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 170 | 170 | in: tests/deck-mix.js | BOOK |
+| Extra learner birds in newer printings (on top of the 170) | 10 | 0 | missing: not in the deck | LIST |
+| Learner guide cards for the first 4 turns | 4 | 0 | ours: our coached first game (coach.js) does this job; no test tag | LIST |
+| Bonus cards | 26 | 26 | in: tests/deck-mix.js | BOOK |
+| Round goal tiles, two-sided | 8 | 8 | in: logic-test.js R165 | BOOK |
+| Round goals (tile sides) | 16 | 16 | in: tests/deck-mix.js | BOOK |
+| Goal board sides (place points / 1 point each) | 2 | 2 | in: logic-test.js R114 R124 | BOOK |
+| Player mats | 5 | 5 | in: one per seat, 1 to 5 players | BOOK |
+| Action cubes (8 per player, 5 colours) | 40 | 40 | in: logic-test.js R12 | BOOK |
+| Food dice | 5 | 5 | in: logic-test.js R2 R3 | BOOK |
+| Food tokens | 103 | unlimited | ours: screen counters; the book says supply is unlimited | BOOK |
+| Egg pieces | 75 | unlimited | ours: drawn eggs; the book says supply is unlimited | BOOK |
+| Food types | 5 | 5 | in: logic-test.js R3 | BOOK |
+| Nest types plus wild nest | 5 | 5 | in: tests/deck-mix.js | BOOK |
+| Habitats | 3 | 3 | in: tests/deck-mix.js | BOOK |
+| Card tray with face-up birds | 3 | 3 | in: logic-test.js R1 | BOOK |
+| Dice feeder | 1 | 1 | in: logic-test.js R2 | BOOK |
+| First player token | 1 | 0 | part: the order rotates in the engine (R111); no token found in table.js, turn.js or flow.js | BOOK |
+| Score pad | 1 | 1 | ours: live points table on the table and result screen | BOOK |
+| Rule book and card appendix | 2 | 1 | part: our rules page is short; appendix clarifications are not all on it | BOOK |
+| Solo rival action cards (plus 1 expert card) | 11 | 11 | part: counts match; card faces are our own, not the published ones; R141-R145 | BOOK |
+| Solo rival summary and goal-count cards | 4 | 0 | ours: 2 summary and 2 goal cards; goal counts are in the engine | BOOK |
+| Birds with power: no power | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: all draw 1 from the deck | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: all gain 1 food | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: all lay 1 on a nest type, you 1 more on another bird | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: store 1 seed | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: seed from the feeder, keep it or store it | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: egg from another bird for food | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: any egg for 2 cards | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: pay a food, tuck 2 from the deck | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw 1 (tray or deck) | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw, discard 1 at the end of the turn | 7 | 7 | in: tests/deck-mix.js | LIST |
+| Birds with power: all take 1 die, you say who starts | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: food from the supply | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: food from the feeder (one or a choice of two) | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: move the last bird of a row | 8 | 8 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on any bird | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on this bird | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: peek at the deck, tuck if small enough | 10 | 10 | in: tests/deck-mix.js | LIST |
+| Birds with power: roll the dice outside the feeder, store | 12 | 12 | in: tests/deck-mix.js | LIST |
+| Birds with power: fewest birds in a habitat gain | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: repeat a power in the row (or a hunt only) | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: trade 1 food | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, draw 1 | 9 | 9 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, lay 1 here | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, gain food (one or a choice of two) | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival plays in a habitat, gain food | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival plays in a habitat, tuck from hand | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival gathers a rodent, store 1 | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival lays eggs, lay 1 on another nest of a type | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival hunt succeeds, take 1 die | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw 2 | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: 2 bonus cards, keep 1 | 15 | 15 | in: tests/deck-mix.js | LIST |
+| Birds with power: cards for all, you get 2 | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: gain 3 of a food | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: gain all of a food in the feeder | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on each nest of a type | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: play a second bird (a named row, or this row) | 10 | 10 | in: tests/deck-mix.js | LIST |
+| Bonus cards by nest type | 4 | 4 | in: logic-test.js R166 | BOOK |
+| Bonus cards by food eaten | 6 | 6 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by habitat (one-habitat birds, fewest row) | 4 | 4 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by eggs on birds | 2 | 2 | in: logic-test.js R134 R161 | BOOK |
+| Bonus cards by size, value, power and hand | 6 | 6 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by words in bird names | 4 | 4 | part: qualifying birds in our deck differ: colour 57 vs 58, body word 36 vs 40, person 21 vs 19, place 35 vs 37; word groups are ours | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 3 face-up birds, feeder rolled, 4 goals from 4 different tiles on random sides |  | in | logic-test.js R1 R2 R4 R165 |
+| Set-up: 5 birds, 1 of each food, 2 bonus cards; keep birds+food = 5 and 1 bonus card |  | in | logic-test.js R5 R6 R7 R8 R9 R10 R11 |
+| First player is chosen at random |  | part: default is "You"; Random is an option | rules-test.js |
+| 4 rounds with 8, 7, 6, 5 actions per player |  | in | logic-test.js R12 R13 |
+| One of four actions per turn, clockwise; players without cubes are skipped |  | in | logic-test.js R14 R15 R16 R17 |
+| Play a bird: matching habitat, leftmost space, at most 5 per row |  | in | logic-test.js R19 R20 R21 R22 |
+| Egg cost by column 0,1,1,2,2, eggs from any of your birds |  | in | logic-test.js R23 R24 R25 R26 R27 |
+| Food cost from your supply: exact, either-or, any, none; cached food cannot pay |  | in | logic-test.js R28 R29 R30 R31 R33 R34 |
+| Any 2 food count as 1, only when playing a bird |  | in | logic-test.js R32 |
+| Playing a bird uses only its when-played power and no row powers |  | in | logic-test.js R35 R36 R37 |
+| Forest: food by birds in row 1,1,2,2,3,3; 1 die per food; a two-food die gives one of them |  | in | logic-test.js R40 R41 R42 R43 |
+| Grassland: eggs 2,2,3,3,4,4, within egg limits, extra eggs are lost |  | in | logic-test.js R55 R56 R57 R58 R59 |
+| Wetland: cards 1,1,2,2,3,3 from tray or deck; no hand limit; tray refills at turn end |  | in | logic-test.js R63 R64 R65 R68 R70 |
+| Row trades: 1 card for +1 food, 1 food for +1 egg, 1 egg for +1 card, optional, at most one |  | in | logic-test.js R44 R46 R47 R60 R61 R66 R67 |
+| Row trade is taken after the row gain |  | part: ours offers the trade before the gain (rules-notes.md) |  |
+| Empty feeder is rerolled; one face showing may be rerolled before gaining; two-food face is its own face |  | in | logic-test.js R48 R49 R50 R51 R52 R53 R76 |
+| Food and eggs are unlimited and public |  | in | logic-test.js R54 |
+| Hands may be private or public; other supplies are public |  | part: ours keeps rival hands hidden; no test |  |
+| Empty deck: shuffle the discards |  | in | logic-test.js R69 |
+| Brown powers right to left in the used row |  | in | logic-test.js R71 R72 R73 |
+| Every bird power is optional |  | part: ours runs purely helpful brown powers without asking; tucks, trades and shared gains ask | logic-test.js R74 R92 R163 |
+| When-played powers fire once and never again |  | in | logic-test.js R36 R101 |
+| Between-turns powers: once between your turns, never on your own turn |  | in | logic-test.js R102 R105 R106 R107 R108 |
+| A bird that moves into a habitat does not count as played for between-turns powers |  | part: engine only fires on a play (doPlay); no test |  |
+| Several between-turns powers on one hunt resolve in turn order left of the hunter |  | part: no test |  |
+| A power that reads a nest type also matches the wild nest |  | part: covered for goals and bonus cards; no test for powers |  |
+| Food stored on a bird is worth 1 point and cannot be spent |  | in | logic-test.js R34 R78 |
+| Round end: remove cubes, score goal, replace tray, pass first player |  | in | logic-test.js R109 R110 R111 R112 |
+| Place goals 4/1/0, 5/2/1, 6/3/2, 7/4/3; ties add places and split rounded down; need at least 1 |  | in | logic-test.js R114 R115 R116 R117 R118 R119 R120 R121 R122 R123 |
+| Friendly goal side: 1 point per item, at most 5 |  | in | logic-test.js R124 R168 |
+| Goal counting: birds in row, eggs in row, nests with an egg, eggs in nest, egg sets, all birds; wild nest counts |  | in | logic-test.js R125 R126 R127 R128 R129 R167 |
+| Bonus cards are scored at game end only; ties for fewest row still score |  | in | logic-test.js R135 |
+| Size bonus cards: 30 cm counts as small, exactly 65 cm does not count as large |  | in | tests/deck-mix.js |
+| Final score: birds, bonus, goals, 1 per egg, stored food and tucked card |  | in | logic-test.js R136 R137 R138 |
+| Tie: most unused food, else shared win |  | in | logic-test.js R139 R140 |
+| 2 to 5 players |  | in | rules-test.js |
+| Solo: you always start; rival takes one turn per action and loses one card after rounds 1-3 |  | in | logic-test.js R141 R142 |
+| Solo rival actions: play by its bonus card (highest value, else hidden), draw clears the tray, take all dice of one face by key, lay eggs, add or remove goal cube, wake your pink powers |  | part: no one test per action; card faces are ours | rules-test.js |
+| Solo rival bonus card is drawn from cards about bird cards themselves |  | part: it never scores; R143 covers the egg exclusion only | logic-test.js R143 |
+| Solo scoring: hidden birds 3/4/5 by level, eggs 1 each, goal base value plus cubes, birds-in-row capped at 5 |  | in | logic-test.js R144 R145 |
+| Solo: what the rival gets or gives when your power involves other players |  | part: ours leaves it out of everyone/fewest powers; the published base wording was not read (only a later rule book with food tokens for the rival) |  |
+| Solo tie: rival wins if it holds more tokens than your unused food |  | part: ours gives it a flat 2 leftover food |  |
+
+### Old World birds (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 81 | 0 | missing | BOOK |
+| Bonus cards | 5 | 0 | missing | BOOK |
+| Goal tiles, two-sided (10 goals) | 5 | 0 | missing | BOOK |
+| Egg pieces, new colour | 15 | 0 | missing | BOOK |
+| Food tokens | 38 | 0 | missing | BOOK |
+| Solo rival cards (2 of them solo-only bonus cards) | 4 | 0 | missing | BOOK |
+| Solo goal-count cards | 2 | 0 | missing | BOOK |
+| Reference tile | 1 | 0 | missing | BOOK |
+| Score pad (multiplayer and solo sides) | 1 | 0 | missing | BOOK |
+| Storage tray with lid | 1 | 0 | missing: box part, no play function | BOOK |
+| Goals: food in supply; bird cards in hand; birds worth over 4; birds without eggs; birds in fullest row | 5 | 0 | missing | BOOK |
+| Goals: full columns; brown birds; white or powerless birds; birds with tucked cards; food in bird costs | 5 | 0 | missing | BOOK |
+| Bonus: birds costing 3 food (2-3 birds 3 pts, 4+ 6 pts) | 1 | 0 | missing: tier numbers read from a garbled page layout: check a card picture | BOOK |
+| Bonus: birds with tucked cards (4-6 birds 3 pts, 7+ 6 pts) | 1 | 0 | missing: tier numbers read from a garbled page layout | BOOK |
+| Bonus: per power colour in one row, powerless counts as white | 1 | 0 | missing: points per colour not clear in the text | BOOK |
+| Bonus: columns holding 3 different power colours | 1 | 0 | missing: points per column not clear in the text | BOOK |
+| Fifth bonus card | not public | 0 | not public: searched the rule book text: its condition could not be told apart | BOOK |
+| How many birds carry each new power | not public | 0 | not public: rule book names example species only; no card table searched out | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Round end | adds: New round-end power colour (teal), used after the last turn of a round and before the goal is scored | missing |  |
+| Round end order | adds: Round-end powers resolve in player order from the round starter; one owner picks the order of their own | missing |  |
+| Between-turns powers react to other players | exception: Round-end powers never trigger between-turns powers | missing |  |
+| Cubes move to the left end and are removed at round end | replaces: Action cubes stay in their rows until round end because some powers count them | missing |  |
+| Either goal side may be chosen | exception: Friendly goal side is not recommended: some new goals do not work with it | missing |  |
+| Set-up | adds: New birds, bonus cards, goals, eggs and food are shuffled in; no other set-up change; 4 goals still drawn | missing |  |
+| One deck | adds: New birds alone are enough for a game of 1 to 3 | missing |  |
+| Food cost is paid from the supply | exception: Some costs carry a mark: when played you may tuck hand cards instead of paying each food; counts as a tuck and as a successful hunt | missing |  |
+| Birds go on the leftmost empty space | adds: Hunter may be placed on top of your own bird instead of paying (no food, no eggs); covered bird becomes a tucked card, its eggs are lost, its tucks stay | missing |  |
+| One bird per space | exception: Wide bird lies sideways over 2 spaces and pays the lower egg cost; next bird goes to the right; in column 5 it is played normally without this | missing |  |
+| Goal counting | adds: Sideways bird is one bird for bird-count goals but fills two spaces for full-column goals | missing |  |
+| Each bird counts once | exception: Some birds count twice toward the round goal (bird counts only, not eggs, not bonus or final points) | missing |  |
+| One bird per action | adds: Play a second bird after discarding 1 named food; or at round end after using all 4 actions; a when-played or round-end power of that bird fires | missing |  |
+| Bonus card powers draw 2 keep 1 | adds: Draw a new bonus card then gain food, lay an egg or draw a card; or draw 3 keep 1 | missing |  |
+| Supplies are your own | adds: Steal 1 food from another player (keep or store it); the victim takes 1 die from the feeder | missing |  |
+| Food powers | adds: Take any die and get a supply food; reset the feeder then gain; take all of one food; gain a food type already gained this turn | missing |  |
+| Pink powers | adds: Between turns: take a named die at the end of a rival's gain-food turn | missing |  |
+| Stored food cannot be spent | exception: Store supply food on several chosen birds; some stored food may be spent later and does not count as supply for goals | missing |  |
+| Food powers | adds: Round end: reset feeder and take all of a food; store food per unit a chosen player holds | missing |  |
+| Egg powers | adds: Eggs: per cubes of another player on a row; per other bird of yours; on each bird of an egg-free row; on each bird in this column; pay food for 2 eggs; dice roll for an egg | missing |  |
+| One nest type per bird | adds: Some birds' nests count as two named types | missing |  |
+| Draw powers | adds: Cards: discard the whole tray, refill and draw 1; draw a tray card that lives in a named habitat; you draw 2 and others 1 from deck | missing |  |
+| Draw powers | adds: Draw 1 per empty space in this row, keep 1 at end of turn; kept apart and unusable that turn | missing |  |
+| Flock powers | adds: Tucks: behind several chosen birds; behind 1-3 birds of a row then draw 1; up to 3 at round end drawing as many; draw 2 tuck 1 keep 1; discard up to 5 food to tuck as many | missing |  |
+| Flock powers | adds: Round end: tuck per cubes a chosen player has on a row and draw as many | missing |  |
+| Pink triggers | adds: Between turns: react to any rival tuck by tucking from deck, or from hand and drawing at end of turn | missing |  |
+| A dice hunt stores at most 1 | adds: Hunt: roll the dice outside the feeder and store as many fish as show | missing |  |
+| Solo rival set-up | adds: Solo: two solo-only bonus cards and two new goal-count cards | missing |  |
+| Solo rival has no food | exception: Solo: stealing works only if the rival has a cube on the current goal; round-end "another player" counts equal its goal cubes | missing |  |
+| Base word lists | adds: Name-word bonus cards gain words (place, body and colour words of the new birds) | missing |  |
+| Round end order | combination: With x2: round-end powers come first, then unused nectar is thrown away, then the goal | missing |  |
+
+### Southern Isles (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 95 | 0 | missing | BOOK |
+| Bonus cards | 5 | 0 | missing | BOOK |
+| Goal tiles, two-sided | 4 | 0 | missing | BOOK |
+| New player mats (replace the old ones) | 5 | 0 | missing | BOOK |
+| New food dice (replace all 5) | 5 | 0 | missing | BOOK |
+| Nectar tokens | 69 | 0 | missing | BOOK |
+| Egg pieces, new colour | 15 | 0 | missing | BOOK |
+| Solo rival cards | 7 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | BOOK |
+| Score pad | 1 | 0 | missing | BOOK |
+| Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8) | 1 | 0 | missing | BOOK |
+| Bonus: columns with matching nests (pair 1, trio 3) | 1 | 0 | missing | BOOK |
+| Bonus: run of rising or falling wingspans in one row, one card per row (3 birds 3, 4 birds 5, 5 birds 8) | 3 | 0 | missing: numbers read from a garbled layout | BOOK |
+| Goals: beak left, beak right, cubes on play-a-bird, no goal | 4 | 0 | missing | BOOK |
+| Goals: named food symbols in bird costs (the other sides) | not public | 0 | not public: the food pairs are pictures in the rule book; text does not name them | BOOK |
+| Die faces of the new dice | not public | 0 | not public: searched the rule book text; faces are pictures | BOOK |
+| Row yields and trades on the new mats | not public | 0 | not public: searched the rule book text; numbers are pictures (only the reset option in columns 2 and 4 is written) | BOOK |
+| How many birds carry each new power | not public | 0 | not public: rule book names example species only | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 5 food types | adds: Nectar is a sixth food; new dice include it | missing |  |
+| Set-up | adds: Set-up: new dice and mats, nectar to supply; after keeping the usual 5 items every player also gets 1 nectar | missing |  |
+| Food must match | adds: Nectar is wild for playing birds, "any food" abilities and row trades | missing |  |
+| Nectar is wild | exception: Nectar is not wild where a power names a food | missing |  |
+| Any food | exception: The any-food symbol always includes nectar; two ravens may be removed if too strong | missing |  |
+| 2 for 1 when playing | adds: Some birds cost nectar; 2 other food may pay for it | missing |  |
+| 2 for 1 trade | exception: Nectar cannot be traded 2 for 1 away | missing |  |
+| Spent food returns to the supply | adds: Spent nectar goes to the spent space of the row where it was used (not nectar that never entered your supply) | missing |  |
+| No limit and no decay | exception: Unused nectar in your supply is thrown away at every round end; cached and spent nectar stay | missing |  |
+| Final score | adds: Game end: per row most spent nectar 5 points, second 2; at least 1 needed; ties split rounded down | missing |  |
+| Base player mats | replaces: New mats: forest and wetland columns 2 and 4 let you pay 1 food to reset the feeder or the tray, before taking | missing |  |
+| Base player mats | adds: New mats may be used without the rest of this box | missing |  |
+| Game ends after round 4 goal | adds: Game-end powers (yellow) fire once after round 4 is fully done, in any order, no between-turns triggers | missing |  |
+| Wingspan numbers | exception: Flightless birds: wingspan is wild for hunts and wingspan bonus cards | missing |  |
+| Bird positions | adds: "Adjacent" means directly left, right, above or below | missing |  |
+| 8,7,6,5 actions | exception: No-goal tile: nothing is scored and the cube is kept, so later rounds have one more turn | missing |  |
+| Food powers | adds: Shared powers: all gain food (you extra); all may give an egg for nectar; you and one rival gain the same | missing |  |
+| Food powers | adds: Spend food for nectar or supply food; copy the neighbour's food by taking it from supply; take all seed and deal half out | missing |  |
+| Feeder reset only when empty or one face | adds: Reset the feeder first, then take or store food (several hunters and one-of-three choices) | missing |  |
+| Food powers | adds: When played: reset the feeder and gain 1 of each type shown | missing |  |
+| Draw powers | adds: Cards: give a rival an egg to draw 2; both draw; draw 2 give 1; discard eggs to draw as many; draw a tray bird of a nest type after resetting or refilling | missing |  |
+| Egg powers | adds: Eggs: both lay; discard food for up to 2 or for as many eggs; lay on an adjacent bird; lay on each bird of a row, nest type or wingspan class | missing |  |
+| Pink powers | adds: Between turns: lay on a small bird or on itself when a rival lays eggs; take food when a rival gains food | missing |  |
+| Flock powers | adds: Tucks: rival resets the feeder so you tuck 2; pay food to tuck; tuck then others gain or lay; tuck smallest tray bird; turn eggs into double tucks; tuck behind each bird of a row | missing |  |
+| Discards stay unused until the deck is empty | adds: Peek at 3 cards or draw 2 from the shuffled discard pile and keep or tuck | missing |  |
+| Hunt powers | adds: New hunts: by food in cost, by habitat, by wingspan over or under a limit, 5 discarded cards counted for fish | missing |  |
+| Draw 2 keep 1 | adds: Bonus powers: swap a bonus card, draw many keep 1 or 2, take from discarded bonus cards | missing |  |
+| Repeat powers use your own row | adds: Copy a brown power from the neighbour's row | missing |  |
+| Supplies are your own | adds: Give a rival food to lay 2 eggs or take 2 food | missing |  |
+| Birds go on empty spaces | adds: When played: replace one of your birds (no egg cost) and gain eggs and food | missing |  |
+| One bird per action | adds: Play another bird with a food discount or ignoring eggs; at game end play one more bird | missing |  |
+| Final score | adds: Game end: store food from supply, discard eggs across a row and column to store food | missing |  |
+| Base word lists | adds: Name-word bonus cards gain new words | missing |  |
+| Solo rival | adds: Solo gets 7 extra cards and its own rules | missing: the solo rule book was over the download limit and not read |  |
+| Round end order | combination: With x1: round-end powers, discard nectar, score goal, remove cubes, new tray, then game-end powers or pass first player | missing |  |
+| One deck | combination: Old decks mix with this one or any two decks may be chosen; all are balanced for base bonus cards | missing |  |
+
+### Eastern birds, pairs and big table (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 90 | 0 | missing | LIST |
+| Bonus cards (3 are reprints of the base name-word cards; one source says 13) | 14 | 0 | missing | LIST |
+| Pair map with big-table goal board on the back | 1 | 0 | missing | LIST |
+| Pair-mode goal tiles | 6 | 0 | missing | LIST |
+| Pair-mode map tokens (15 each) | 30 | 0 | missing | LIST |
+| Big-table turn dial | 1 | 0 | missing | LIST |
+| Food dice | 5 | 0 | missing | LIST |
+| Dice feeder | 1 | 0 | missing | LIST |
+| Card tray | 1 | 0 | missing | LIST |
+| Player mats | 2 | 0 | missing | LIST |
+| Action cubes | 16 | 0 | missing | LIST |
+| Egg pieces | 30 | 0 | missing | LIST |
+| Food tokens | 81 | 0 | missing | LIST |
+| First player token | 1 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | LIST |
+| Score pad | 1 | 0 | missing | LIST |
+| Pair-mode learner guides | 2 | 0 | missing | LIST |
+| Solo rival cards | 10 | 0 | missing | BOOK |
+| Solo-only pair-mode card | 1 | 0 | missing | BOOK |
+| Solo-only bonus cards | 2 | 0 | missing | BOOK |
+| Solo summary cards | 3 | 0 | missing | BOOK |
+| Solo tracker cards (round and map) | 2 | 0 | missing | BOOK |
+| The pair-mode goals and map spaces | not public | 0 | not public: searched the online rule page and the publisher FAQ: not listed | LIST |
+| New bonus card conditions and how many birds carry each power | not public | 0 | not public: appendix not found; online rule page lists none | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base box needed | adds: This box plays alone for 1-2, or mixes with base and other boxes | missing |  |
+| Set-up goal tiles | replaces: Pair mode (exactly 2): 4 of 6 pair goals replace the 4 goal tiles | missing |  |
+| Play a bird | adds: Pair mode: each player covers the 15 bird spaces with map tokens; playing a bird places one on a free map space | missing |  |
+| Play a bird | adds: Map space must match the row's region and one of: nest type (wild nest fits), a food actually spent (2-for-1 counts as the food needed), wingspan 50 cm or more / under 50 | missing |  |
+| Feeder and tray resets | adds: One token per space; if you cannot or will not place, use the reset space; later you may take it back to reset tray or feeder | missing |  |
+| Gains come from actions | adds: Some spaces give an egg, a card or a die when used | missing |  |
+| Place goals | replaces: Pair goals: only the leader scores; second scores 0 and takes the first-player token next round; on a tie both score and the token goes to the one without it | missing |  |
+| Final score | adds: Game end: 1 point per token in your largest connected group on the map | missing |  |
+| One token per bird | combination: With x1: double-counting birds place 2 tokens on different spaces | missing |  |
+| Sets mix freely | exception: Pair goals are only for pair mode; any birds and bonus cards may be used with it; pair mode is optional at 2 | missing |  |
+| 1-5 players | adds: Big table (6-7): two groups (3+3 or 3+4), fixed for the game, seats set by the dial | missing |  |
+| One deck, tray, feeder | replaces: Each group has its own half deck, tray and feeder with 5 dice (with x2: 2 new dice and 3 old per feeder) | missing |  |
+| Turns clockwise | replaces: Two players take turns at once; the dial moves when both finish | missing |  |
+| Two active players | exception: 7 players: in rounds 2 and 4 one player takes a last turn alone, and paired turns resolve one after the other | missing |  |
+| Pink powers | exception: Pink powers never fire for an active player but any active player can trigger them | missing |  |
+| All players | exception: All-player powers affect the whole table, the other active player after their turn; dice and tray powers only your group | missing |  |
+| Goal ties skip places | replaces: One bonus deck without the person-name card; shared goal board on the back of the map; goal ties are friendly (next place still paid) | missing |  |
+| Big-table goal board points |  | not public: picture on the board; not in the online rule page |  |
+| Base word cards | replaces: Name-word bonus cards are reprinted with fuller text; leave out the base person-name card when mixing | missing |  |
+| Power kinds | adds: New power shapes: players may pay, discard, tuck or store to join your power; give a card to draw; others keep a drawn card only if it matches; borrow another player's bonus cards or a power from a tray bird | missing |  |
+| Solo rival | adds: Solo: rival plays both board types, places pair tokens by map order, gets tokens when your power gives it something; at end 1 egg per 5/4/3 tokens by level | missing |  |
+| Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | missing |  |
+| Unused nectar is discarded | combination: With x2: nectar may be stored where a bird stores any food and is not thrown away | missing |  |
+
+### Guest painters pack (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Alternate-art bird cards (same rules as existing birds) | 255 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Card art | replaces: Only the pictures change; each card plays exactly like the bird it shows | missing: our pictures are our own, so this box may stay out |  |
+
+### Six region promo packs (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Region promo packs | 6 | 0 | missing | LIST |
+| New birds (25 per pack) | 150 | 0 | missing | LIST |
+| Clarification cards (2-3 per pack) | not public | 0 | not public: exact number per pack not listed | FORUM |
+| Powers and numbers on the 150 birds | not public | 0 | not public: searched store pages and one review; no card list | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One deck | adds: Each pack is shuffled into the bird deck; bonus cards and set-up unchanged | missing |  |
+| Hunt powers | adds: Discard the top card and store food if its cost holds that food | missing |  |
+| Bonus cards score at game end | adds: When played: draw and discard 3 bonus cards; one may be scored at once as stored seed equal to its points | missing |  |
+| Birds are played from hand | adds: When played: play another bird in the row from the tray | missing |  |
+| One action per turn | adds: A power runs the whole row action of its habitat again, brown powers included | missing |  |
+| Bonus cards are yours | adds: When played: draw 2 bonus cards, then everyone passes one to the left | missing |  |
+| Discards are dead | adds: Some birds use the bird and bonus discard piles; one tucks a brown bird and uses it at once | missing |  |
+| Whether a "fruit or nectar" cost must be paid with nectar when nectar is in play |  | not public: open question in a review; no official ruling found |  |
+
+### Southern Garden hummingbirds (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards (89 of them work without the small birds) | 111 | 0 | missing | BOOK |
+| Hummingbird mini cards | 40 | 0 | missing | LIST |
+| Shared garden board | 1 | 0 | missing | LIST |
+| Player mat overlays | 5 | 0 | missing | LIST |
+| Hummingbird track boards | 5 | 0 | missing | LIST |
+| Track tokens | 25 | 0 | missing | LIST |
+| Bonus cards | 8 | 0 | missing | LIST |
+| Goal tiles, two-sided | 5 | 0 | missing | LIST |
+| Egg pieces | 15 | 0 | missing | LIST |
+| Solo hummingbird cards | 12 | 0 | missing | LIST |
+| Solo summary cards | 2 | 0 | missing | LIST |
+| Solo bonus card | 1 | 0 | missing | LIST |
+| Solo tracker card | 1 | 0 | missing | LIST |
+| Solo scoring cards | 2 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | LIST |
+| Score pad | 1 | 0 | missing | LIST |
+| Extra nectar tokens | not public | 0 | not public: listed without a number | LIST |
+| Card lists: benefits on the small cards, bonus and goal conditions, bird powers | not public | 0 | not public: searched store page, publisher page and five reviews; the rule book download is a 7 GB archive that did not reach it | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base box | adds: Needs the base box, or x3 alone | missing |  |
+| Set-up | adds: Set-up: 5 small birds face up in the garden; small birds gained in set-up give no benefit | missing |  |
+| Player mat | adds: Each player takes a track board (5 family tracks) and a mat overlay with 1 extra space per habitat | missing |  |
+| Turn ends when the cube reaches the left end | adds: After the row and its powers you must attract (space empty) or release (space full) a small bird | missing |  |
+| Row rewards | adds: Attract: put a garden bird on the space and take its benefit (card, nectar, egg) or a track step | missing |  |
+| Row rewards | adds: Release: return the bird to an empty garden space or on top of another; advance the track of the returned bird or of the covered one | missing |  |
+| Row rewards | adds: Passing a mark on a track grants one more attract or release, every time it is passed going up; never going down | missing: from the publisher page |  |
+| Tracks | adds: A full track passes further steps to another track | missing |  |
+| Powers act on the used row | adds: Card powers that attract or release may target any row | missing: from the publisher page |  |
+| Tray refill | adds: Garden refills at the end of each turn and is fully replaced at round end | missing |  |
+| Final score | adds: Game end: each track scores where its token stands (from -3 to 10) | missing |  |
+| Track lengths, start spot and point steps, round-end bonus on the track board |  | not public: picture on the board; reviews give only the range |  |
+| Only mat birds count | adds: Small birds are birds for goals and bonus cards such as beak direction | missing |  |
+| Empty spaces | exception: Empty small-bird spaces count for powers about empty spaces but not for "leftmost empty space" | missing: from the publisher page |  |
+| 5 columns | exception: Full-column goals count the small-bird column | missing: from the publisher page |  |
+| Food types | adds: Nectar is wild food here; no majority points for spent nectar and no nectar dice | missing |  |
+| 8,7,6,5 actions | removes: Optional: everyone gives up 1 action cube to keep the game short | missing: from the publisher page |  |
+| One deck | adds: The box can be played without the small-bird part; birds that need it are discarded and redrawn | missing: from the publisher page |  |
+| Pair map and big table | combination: With x3: attracting gives no pair-map token; the 6-7 player mode is not supported | missing: from the publisher page |  |
+| Final score | combination: With x2: both nectar rules meet; no score pad covers both | missing |  |
+| Solo rival | adds: Solo adds 12 small cards that act only on the small birds | missing |  |
+
+### Learner pack (not public, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Learner bird cards | 10 | 0 | missing | LIST |
+| Learner guides | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| First game | adds: Guides walk new players through the first 4 turns of round 1; the 10 birds join the deck afterwards | missing: our coached first game covers the lesson |  |
+
+
 ## short-fuse
 
 ### The base game (2024, always): incomplete
@@ -6299,3 +6714,734 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | 12 waymark cards per land | adds: up to 3 more join each pile | missing: 14 of 15 built |  |
+
+
+## nebula-aces
+
+### The base game (2012, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box (1 heavy fighter, 2 light fighters) | 3 | 3 | in: logic-test.js R10-R11; core duel in data.js | LIST |
+| Ship classes | 2 | 2 | in: stats, actions, dials match the list; logic-test.js R10, R11, R13, R14 | LIST |
+| Maneuver dials (physical; 2 kinds) | 3 | 3 | in: digital: one dial per ship; logic-test.js R13, R14 | FORUM |
+| Pilot cards (10 different) | 13 | 13 | in: 10 different, copies are unlimited in the game; logic-test.js R12 | LIST |
+| Upgrade cards | 5 | 5 | in: logic-test.js R118-R124 | LIST |
+| Damage cards (14 kinds) | 33 | 33 | part: count, names by function and Ship/Pilot traits match (logic-test.js R15); the blinding Pilot card differs, see rules | LIST |
+| Maneuver templates (straight 1-5, bank 1-3, turn 1-3) | 11 | 11 | in: drawn by the engine; logic-test.js R22-R25 | FORUM |
+| Range ruler | 1 | 1 | in: logic-test.js R55-R56 | BOOK |
+| Attack dice (3 hit, 1 crit, 2 focus, 2 blank) | 3 | 3 | in: faces logic-test.js R62; digital, no dice shortage | FORUM |
+| Defence dice (3 evade, 2 focus, 3 blank) | 3 | 3 | in: logic-test.js R62 | FORUM |
+| Asteroid obstacles placed per game | 6 | 6 | in: logic-test.js R5 | BOOK |
+| Ship tokens, ID tokens, pegs, bases | not public | 0 | not public: forum lists disagree or omit counts; searched forum archive, fan wiki (blocked), web search | FORUM |
+| Focus, evade, stress, lock, shield, critical and mission tokens (counts) | not public | 0 | not public: same search; digital tokens are unlimited here | FORUM |
+| Missions of the core booklet | 3 | 3 | in: missions-test.js | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Play area 3 ft square; small base, range bands |  | in | logic-test.js R1 |
+| Squad cost is pilots plus upgrades; 100 points standard |  | in | logic-test.js R2 |
+| Upgrade slots, unique names once per squad, one faction per squad |  | in | unit.js (unique character pilot+crew) |
+| Initiative: lower total has it |  | part: the later reference lets the lower player CHOOSE who has it | logic-test.js R3 |
+| Initiative tie: an attack die decides who chooses |  | ours: owner decision W391: second-named side, no die | logic-test.js R4 |
+| Six obstacles, players in turn, beyond range 1 of each other and range 1-2 of edges |  | in | logic-test.js R5, R6 |
+| After the obstacles the player without initiative chooses the edge |  | part: not seen in our set-up; not checked |  |
+| Deploy in ascending pilot skill within range 1 of own edge |  | in | logic-test.js R7, R8 |
+| Shields set to shield value, no tokens at start |  | in | logic-test.js R9 |
+| Planning: one secret dial per ship |  | in | logic-test.js R16, R17 |
+| Activation ascending pilot skill, initiative breaks ties |  | in | logic-test.js R18, R19 |
+| Move, then stress check, then one action |  | in | logic-test.js R20, R21, R28-R30 |
+| Straight, bank, turn, K-turn movement |  | in | logic-test.js R22-R27 |
+| Stressed ship with a red maneuver: opponent picks a non-red one |  | in | logic-test.js R31 |
+| Stressed ship: no actions, not even free ones |  | in | logic-test.js R32, R33 |
+| Harder difficulty wins when two effects conflict |  | part: Adrenaline overrides after other colour changes; no test |  |
+| Overlap: back along the template, touch, skip action, no rotation on K-turn |  | in | logic-test.js R34-R36 |
+| Free actions remain possible after an overlap or an asteroid |  | part: not tested |  |
+| Touching ships cannot attack each other |  | in | logic-test.js R37 |
+| Leaving the play area destroys the ship |  | in | logic-test.js R38, R39 |
+| Asteroid: skip action, roll 1 die; no attack while on it |  | in | logic-test.js R41, R43, R44 |
+| Several obstacles overlapped: each one has its effect |  | part: ours rolls one die per maneuver; the later reference applies every obstacle in order | logic-test.js R42 |
+| Actions: focus, evade, lock at range 1-3, one lock at a time |  | in | logic-test.js R45-R49 |
+| Barrel roll with straight-1; not onto ships or off the table |  | in | logic-test.js R50, R51 |
+| Barrel roll or boost may not cross an obstacle |  | part: poseFree not asserted against rocks by a test |  |
+| Each action once per round, only those on the action bar |  | in | logic-test.js R53, R54 |
+| Range measured closest point to closest point, inside arc |  | in | logic-test.js R55-R59 |
+| Combat descending pilot skill, one attack each |  | in | logic-test.js R78, R79, R104 |
+| Simultaneous attack at equal pilot skill |  | in | logic-test.js R105, R106 |
+| Attack dice = weapon value, range 1 +1 attack, range 3 +1 defence, primary only |  | in | logic-test.js R63-R67 |
+| Defender modifies attack dice first, attacker modifies defence dice first |  | part: order in code, no test |  |
+| Focus, evade, lock spending; a die rerolls once |  | in | logic-test.js R68-R72 |
+| Evades cancel hits before crits; hit if anything remains |  | in | logic-test.js R73, R76 |
+| Obstructed attack +1 defence die |  | in | logic-test.js R77 |
+| Shields first, then facedown / faceup cards; destroyed at hull |  | in | logic-test.js R74, R75, R81-R86 |
+| Empty damage deck reshuffles the discard pile |  | in | logic-test.js R87 |
+| Damage card effects (13 kinds) |  | part: blinding card: published core card = roll no attack dice on the next attack; ours only forbids modifying | logic-test.js R88-R103 |
+| End phase removes focus and evade; stress, locks, damage stay |  | in | logic-test.js R107-R109 |
+| Win by destroying every enemy ship |  | in | logic-test.js R110, R112 |
+| Both last ships destroyed in one round |  | part: ours gives it to initiative; the later reference says draw | logic-test.js R111 |
+| Core pilot abilities (5) |  | part: the protector ability lacks the later once-per-game limit of the current card | logic-test.js R113-R117 |
+| Core upgrade functions (5) |  | in | logic-test.js R118-R124 |
+| Missions: three scenarios with own objectives |  | in | missions-test.js |
+| Optional: teams of players, each plans own ships |  | part: two against two on one screen only; no online teams; no test named |  |
+| Optional: round or time limit, score by destroyed points, tie = draw |  | part: timed 20 min option exists; round limit not offered; no test |  |
+| Player counts: 2, or two teams |  | part: solo against computer and hot seat; teams as above |  |
+
+### Wave 1 (2012, on by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Anvil, Talon Prime | 2 | 2 | part: number and values match the list; no test | LIST |
+| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
+| New maneuver dials (one kind per new class) | 2 | 2 | part: number and values match the list; no test | LIST |
+| New pilot cards, Lancer | 2 | 2 | part: number and values match the list; no test | LIST |
+| New pilot cards, Anvil | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Talon | 3 | 3 | part: number and values match the list; no test | LIST |
+| New pilot cards, Talon Prime | 4 | 4 | part: number and values match the list; no test | LIST |
+| New turret upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New droid upgrade cards | 4 | 4 | part: number and values match the list; no test | LIST |
+| New talent upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
+| New missile upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 23 | part: ours holds each card once; no test | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Secondary weapons fire in the front arc | exception: turret upgrades may fire in any direction | part: built; no test named |  |
+| Ionised ship: white straight 1, then may act and attack as normal | adds: ion weapons put this token on ships; large ships need 2 | part: ours takes away the action (logic-test.js R125 asserts that); rules reference keeps actions and attack |  |
+| Primary weapons only get range dice | adds: missiles and torpedoes: discard on use, some need a lock or focus | part: built; torpedo only tested (R118, R119) |  |
+
+### Wave 2 (2013, on by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Needle, Longhaul, Razor, Warden | 4 | 4 | part: number and values match the list; no test | LIST |
+| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Razor | 6 | 6 | part: number and values match the list; no test | LIST |
+| New pilot cards, Needle | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Longhaul | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Warden | 4 | 4 | part: number and values match the list; no test | LIST |
+| New talent upgrade cards | 7 | 7 | part: number and values match the list; no test | LIST |
+| New missile upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New crew upgrade cards | 6 | 6 | part: number and values match the list; no test | LIST |
+| New cannon upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New bomb upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New title upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New modification upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 52 | 42 | part: ours holds each card once; no test | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Small ships only | adds: large ships: 80 mm base, two ion tokens to ionise (R126), barrel roll with the long side, may overhang the set-up band | part: ion and roll built (R126, unit.js); set-up overhang not checked |  |
+| Primary weapon needs the front arc | exception: turret primary: any direction; secondary weapons still need the arc | part: built; logic-test.js R60 |  |
+| Front arc only | adds: rear auxiliary arc for the primary weapon only | part: built; logic-test.js R61 |  |
+| Actions on the bar | adds: boost: straight 1 or bank 1 (logic-test.js R52) | part: built; obstacle/table-edge limits not tested |  |
+| No dropped tokens | adds: bombs and mines dropped behind with straight-1; at most one bomb a round; some detonate at end of Activation, mines on overlap | part: built; one-per-round not tested |  |
+| Upgrades only in printed slots | adds: 1 modification per ship without a slot; 1 title; size and ship restrictions | part: built (unit.js: title adds slot) |  |
+| One-person ships | adds: crew upgrades; some unique crew share a pilot name | part: built (unit.js) |  |
+
+### Wave 3 (2013, on by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Kestrel, Herald, Keel, Talon Maul | 4 | 4 | part: number and values match the list; no test | LIST |
+| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Keel | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Kestrel | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Talon Maul | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Herald | 4 | 4 | part: number and values match the list; no test | LIST |
+| New torpedo upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New cannon upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New system upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
+| New turret upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New crew upgrade cards | 7 | 7 | part: number and values match the list; no test | LIST |
+| New bomb upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New talent upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New title upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New modification upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 44 | 34 | part: ours holds each card once; no test | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No system slot | adds: system and cannon slots appear | part: built; no test per card |  |
+| Every ship moves | adds: stationary speed-0 maneuver counts as a maneuver; needs no template | part: in the shuttle dial; no test |  |
+| Lock range 1-3 | exception: one title locks any enemy on the table | part: built; no test |  |
+
+### Armada aces pack (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Razor | 5 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 2 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 20 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 1 modification per ship | exception: one title allows 2 different modifications on its ship (pilot skill above 4) | missing |  |
+
+### Large ship: transport (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Ox transport | 1 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Ox transport | 1 | 0 | missing | LIST |
+| New pilot cards, Lancer | 4 | 0 | missing | LIST |
+| New cargo upgrade cards | 9 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New droid upgrade cards | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 4 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 31 | 0 | missing | LIST |
+| Transport damage decks fore and aft | 20 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Standard play 100 points, small and large ships | adds: Epic play: 300 points, huge ships allowed, 6 x 3 ft table, at most 5 epic points | missing |  |
+| Activation: all ships by pilot skill | exception: huge ships activate after all small and large ships | missing |  |
+| Normal templates, dial gives bearing and difficulty | adds: huge template for straight and bank; dial also shows energy gained | missing |  |
+| No energy | adds: huge ships gain, allocate and use energy each activation; limited per card | missing |  |
+| Actions focus, evade, lock and so on | adds: recover (energy into shields), reinforce fore or aft (+1 E, removed in End phase), coordinate (friend at R1-2 does a free action), jam (enemy at R1-2 is filled up to 2 stress) | missing |  |
+| Tokens affect every ship | exception: huge ships ignore focus, evade, stress; ion lowers next energy gain by 1 each; no free actions; agility 0 | missing |  |
+| A ship is one target | replaces: huge ship: target one section, centre-to-centre line may not cross the middle line; lock names a section | missing |  |
+| Range 1-3 | adds: ruler extended to 4 and 5 (defender +2, +3 dice for primary) | missing |  |
+| One attack per round | replaces: huge ship: primary once and each secondary weapon once | missing |  |
+| Overlapping ships stop | replaces: a huge ship destroys small/large ships it ends on (then 1 die per small, 2 per large against its fore); two huge ships each take a faceup card | missing |  |
+| Asteroid: skip action, 1 die | replaces: huge ship takes 1 faceup card and removes the obstacle | missing |  |
+| One damage deck | replaces: each huge ship section has its own damage deck (20 cards in this box) | missing |  |
+| One copy of a card may be doubled | adds: Limited trait: one per ship | missing |  |
+| Obstacles are asteroids | adds: optional: a huge ship token as one big obstacle instead of 3 asteroids | missing |  |
+
+### Large ship: corvette (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Bastion corvette, fore, Bastion corvette, aft | 2 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Bastion corvette, fore | 1 | 0 | missing | LIST |
+| New pilot cards, Bastion corvette, aft | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 6 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 2 | 0 | missing | LIST |
+| New cargo upgrade cards | 1 | 0 | missing | LIST |
+| New team upgrade cards | 3 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 26 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One ship card | adds: a huge ship may have two cards, fore and aft, each with slots, energy, damage and its own action | missing |  |
+| One action per activation | replaces: two-card ship: one action from fore, then one from aft | missing |  |
+| Destroyed at hull | replaces: a section at hull is crippled (card flipped, fewer slots, cannot be targeted); ship lost when both are | missing |  |
+| Primary range 1-3 | exception: this primary works at R3-5 only, four side arcs | missing |  |
+
+### Wave 4 (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Midge, Trident, Heron, Shade | 4 | 0 | missing | LIST |
+| Ship models in the box set | 4 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Midge | 4 | 0 | missing | LIST |
+| New pilot cards, Trident | 4 | 0 | missing | LIST |
+| New pilot cards, Heron | 4 | 0 | missing | LIST |
+| New pilot cards, Shade | 4 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 4 | 0 | missing | LIST |
+| New droid upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 36 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No cloak | adds: cloak action: 1 token, +2 agility, no attacks; token stays through End phase | missing |  |
+| Activation starts with the lowest skill dial | adds: before it, each cloaked ship may decloak: barrel roll or boost with straight-2; not a maneuver; allowed while stressed; not onto ships, obstacles or off table | missing |  |
+| Ion weapon gives 1 ion token | exception: ion missile gives 2 | missing |  |
+
+### Compact aces pack (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Needle | 2 | 0 | missing | LIST |
+| New pilot cards, Keel | 2 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Upgrades cost 0 or more | adds: negative-cost upgrade lowers squad total | missing |  |
+| Pilot skill from the card | exception: a system sets skill 0 in Activation; latest effect wins | missing |  |
+
+### Wave 5 (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Drifter, Anvilhead | 2 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Drifter | 4 | 0 | missing | LIST |
+| New pilot cards, Anvilhead | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 7 | 0 | missing | LIST |
+| New talent upgrade cards | 4 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 34 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Obstacles affect every ship | exception: some cards ignore obstacles or shoot from on them | missing |  |
+| Large ships block nothing | exception: a modification lets a large ship obstruct | missing |  |
+
+### Wave 6 (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Adder, Gnat, Reaver drone | 3 | 0 | missing | LIST |
+| Ship models in the box set | 6 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
+| New pilot cards, Warden | 4 | 0 | missing | LIST |
+| New pilot cards, Adder | 4 | 0 | missing | LIST |
+| New pilot cards, Midge | 4 | 0 | missing | LIST |
+| New pilot cards, Gnat | 4 | 0 | missing | LIST |
+| New pilot cards, Reaver drone | 4 | 0 | missing | LIST |
+| New pilot cards, Anvil | 4 | 0 | missing | LIST |
+| New pilot cards, Kestrel | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 4 | 0 | missing | LIST |
+| New talent upgrade cards | 2 | 0 | missing | LIST |
+| New salvaged droid upgrade cards | 5 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 77 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Two factions | adds: third faction; a squad still takes one faction; mirror matches allowed | missing |  |
+| Droid slot | adds: salvaged droid and illicit slots | missing |  |
+| Bearings: straight, bank, turn, K-turn | adds: loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship | missing |  |
+
+### Large ship: raider corvette (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Marauder corvette, fore, Marauder corvette, aft | 2 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Talon Prime | 4 | 0 | missing | LIST |
+| New pilot cards, Marauder corvette, fore | 1 | 0 | missing | LIST |
+| New pilot cards, Marauder corvette, aft | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 5 | 0 | missing | LIST |
+| New title upgrade cards | 4 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Epic ships of one faction | adds: the second faction gets a huge ship; its deck is in the box | missing |  |
+
+### Wave 7 (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Barge, Jackal, Mule, Bulwark | 4 | 0 | missing | LIST |
+| Ship models in the box set | 4 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Barge | 4 | 0 | missing | LIST |
+| New pilot cards, Midge | 1 | 0 | missing | LIST |
+| New pilot cards, Jackal | 4 | 0 | missing | LIST |
+| New pilot cards, Mule | 4 | 0 | missing | LIST |
+| New pilot cards, Bulwark | 4 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 2 | 0 | missing | LIST |
+| New bomb upgrade cards | 3 | 0 | missing | LIST |
+| New torpedo upgrade cards | 2 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 4 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 53 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Attack every round | adds: weapons-disabled token: no attacks; removed at End phase | missing |  |
+| Actions never move twice | adds: slam: fly another dial maneuver of the same speed as an action, then take weapons-disabled; never as a free action | missing: same-speed limit not confirmed here: check the card |  |
+| A discarded weapon is gone | adds: ordnance token: spare use on torpedo, missile, bomb | missing |  |
+| Bomb tokens: proton, seismic, mine | adds: new tokens: ion (2 ion at R1), net (1 damage, 2 ion, skip action), cluster mines (3 tokens, 2 attack dice each after erratum) | missing |  |
+| Destroyed ship leaves | exception: one title launches a new small ship from the wreck | missing |  |
+
+### Second core set (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Lancer II, Talon II | 2 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Talon II | 6 | 0 | missing | LIST |
+| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
+| New droid upgrade cards | 2 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New tech upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
+| Replacement damage deck (14 kinds) | 33 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Damage deck of the first core set | replaces: new 33-card deck replaces it; each player uses own deck if two are on the table | missing |  |
+| Two factions of the first core | adds: new sub-factions share their side's squad | missing |  |
+| Bearings as before | adds: tallon roll: turn template, then turned 90 degrees at the end (180 total); skipped if it cannot avoid a ship | missing |  |
+| No tech slot | adds: tech upgrades | missing |  |
+| Obstacles: asteroids | adds: debris cloud: take 1 stress after stress check; after action roll 1 die, C = 1 crit; may still attack | missing: which box first brought the debris tokens is not confirmed |  |
+
+### Wave 8 (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Homestead, Skiff, Scow, Lurker, Talon Seed | 5 | 0 | missing | LIST |
+| Ship models in the box set | 7 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 5 | 0 | missing | LIST |
+| New pilot cards, Talon II | 3 | 0 | missing | LIST |
+| New pilot cards, Lancer II | 2 | 0 | missing | LIST |
+| New pilot cards, Homestead | 4 | 0 | missing | LIST |
+| New pilot cards, Scow | 4 | 0 | missing | LIST |
+| New pilot cards, Lurker | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Seed | 4 | 0 | missing | LIST |
+| New pilot cards, Skiff | 4 | 0 | missing | LIST |
+| New talent upgrade cards | 6 | 0 | missing | LIST |
+| New tech upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New cannon upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 11 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 2 | 0 | missing | LIST |
+| New droid upgrade cards | 1 | 0 | missing | LIST |
+| New salvaged droid upgrade cards | 2 | 0 | missing | LIST |
+| New bomb upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 83 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No tractor | adds: tractor token: -1 agility each, removed at End phase; on a small ship the opponent may also move it | missing: the move effect (roll or boost by the opponent) not confirmed in a source |  |
+| Every ship deploys separately | adds: docking: a small ship rides a mother ship and is deployed after its maneuver | missing |  |
+| Cloak only on ships with the icon | exception: an illicit upgrade gives cloak, can break at end of round | missing |  |
+| Bomb tokens | adds: thermal token: 1 damage and 1 stress at R1 | missing |  |
+
+### Large ship: brood carrier (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Brood carrier | 1 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Brood carrier | 1 | 0 | missing | LIST |
+| New pilot cards, Talon | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New team upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| New cargo upgrade cards | 3 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 39 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Docking for one small ship | adds: carrier holds up to 4 small ships of one type and deploys 2 a round | missing |  |
+
+### Armada veterans pack (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Talon Maul | 3 | 0 | missing | LIST |
+| New pilot cards, Trident | 3 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Costs positive or small refit | adds: titles with cost -2 that remove slots | missing |  |
+| Lock at R1-3 | replaces: a modification locks only at R3 and beyond | missing |  |
+
+### Wave 9 (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 | 0 | missing | LIST |
+| Ship models in the box set | 4 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Steadfast | 4 | 0 | missing | LIST |
+| New pilot cards, Duelist | 6 | 0 | missing | LIST |
+| New pilot cards, Prowler | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Ops | 4 | 0 | missing | LIST |
+| New title upgrade cards | 4 | 0 | missing | LIST |
+| New droid upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 4 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New tech upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 2 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Turret or fixed rear arc | adds: movable arc in one of four quarters, turned by the rotate-arc action | missing |  |
+| Rear arc on one large ship | adds: rear arcs on small ships | missing |  |
+
+### Compact heroes pack (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
+| New pilot cards, Longhaul | 4 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New tech upgrade cards | 2 | 0 | missing | LIST |
+| New talent upgrade cards | 2 | 0 | missing | LIST |
+| New droid upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Deploy within range 1 of own edge | exception: one pilot deploys anywhere beyond range 3 of enemies | missing |  |
+| Stressed: no actions | exception: a tech allows boost/roll with up to 2 stress | missing |  |
+| Stress check right after the move | replaces: a tech moves it after the action | missing |  |
+
+### Wave 10 (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Tall shuttle, Grappler, Hatchet, Dropship | 4 | 0 | missing | LIST |
+| Ship models in the box set | 5 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Talon | 4 | 0 | missing | LIST |
+| New pilot cards, Tall shuttle | 4 | 0 | missing | LIST |
+| New pilot cards, Grappler | 4 | 0 | missing | LIST |
+| New pilot cards, Dropship | 4 | 0 | missing | LIST |
+| New pilot cards, Hatchet | 6 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New crew upgrade cards | 12 | 0 | missing | LIST |
+| New talent upgrade cards | 3 | 0 | missing | LIST |
+| New illicit upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| New tech upgrade cards | 2 | 0 | missing | LIST |
+| New condition cards | 4 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 65 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No condition cards | adds: condition cards assigned by a card to any ship, removed as they say | missing |  |
+| Ships move forward | adds: reverse maneuvers (straight and banks) on one dial | missing: how the template is laid: not public (web search) |  |
+| One face per upgrade | adds: two-faced upgrades flipped during play | missing |  |
+| Set-up in own band | exception: some cards place friends anywhere near one ship or change placing order | missing |  |
+| Attack on your turn only | exception: one talent lets an ally spend the lock, one card guesses enemy dials | missing |  |
+
+### Large ship: trader cruiser (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Trader cruiser | 1 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Trader cruiser | 1 | 0 | missing | LIST |
+| New pilot cards, Gnat | 4 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New title upgrade cards | 4 | 0 | missing | LIST |
+| New cargo upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New team upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Bombs are the only dropped tokens | adds: container and cargo tokens | missing: token rules not public (web search) |  |
+| Upgrades fixed after squad building | exception: some crew swap an equipped card during play | missing |  |
+
+### Wave 11 (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
+| New pilot cards, Raptor bomber | 5 | 0 | missing | LIST |
+| New pilot cards, Talon Brute | 4 | 0 | missing | LIST |
+| New pilot cards, Bulldog gunship | 4 | 0 | missing | LIST |
+| New missile upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New talent upgrade cards | 3 | 0 | missing | LIST |
+| New bomb upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New salvaged droid upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Reinforce only on huge ships | adds: small ship reinforce: fore or aft, +1 E against attackers on that side until end of round | missing |  |
+| Bomb tokens | adds: bomblet: each ship at R1 rolls 2 attack dice | missing |  |
+| Bombs dropped in play | adds: one system places bombs during set-up | missing |  |
+
+### Outlaw aces pack (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Jackal | 2 | 0 | missing | LIST |
+| New pilot cards, Adder | 3 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New condition cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One title per ship | exception: one title allows a second | missing |  |
+| Own pilot ability | adds: a condition lends ability or skill | missing |  |
+
+### Wave 12 (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
+| New pilot cards, Harbinger gunboat | 4 | 0 | missing | LIST |
+| New pilot cards, Stinger heavy | 4 | 0 | missing | LIST |
+| New pilot cards, Cradle shuttle | 4 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 2 | 0 | missing | LIST |
+| New droid upgrade cards | 2 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New salvaged droid upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Discarded ordnance stays discarded | adds: reload action: flip discarded torpedo/missile cards back, take weapons-disabled | missing |  |
+| No jam on small ships | adds: jam token: removed together with a focus, evade or own lock the ship has or gets | missing |  |
+| Arcs: primary, rear, movable | adds: bullseye arc for some cards | missing: its width is not public in the sources reached |  |
+| Never attack or lock friends | exception: one droid allows both | missing |  |
+
+### Wave 13 (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Talon Whisper, Heavy bomber | 2 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Talon Whisper | 4 | 0 | missing | LIST |
+| New pilot cards, Heavy bomber | 4 | 0 | missing | LIST |
+| New bomb upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New tech upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New condition cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 33 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Bombs dropped behind | exception: launch forward with straight-5 (non-action bombs) | missing |  |
+| At most one of each bomb card effect | adds: ordnance silos give 3 spare charges | missing |  |
+| No damage from upkeep | adds: a condition makes bomb hits worse | missing |  |
+
+### Wave 14 (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Talon Ferry | 1 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Lancer | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Ferry | 4 | 0 | missing | LIST |
+| New pilot cards, Dropship | 4 | 0 | missing | LIST |
+| New system upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 6 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New condition cards | 2 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Ship abilities fixed | adds: wing configuration upgrades: flip between open and closed at start of Activation | missing |  |
+| Coordinate and jam on huge or few ships | exception: crew give coordinate; small ships jam | missing |  |
+| Lock stays until replaced | exception: a modification may shed an enemy lock when placed | missing |  |
+
+### Combinations of expansions (2018, off by default): incomplete
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Combination x1+x2 | combination: turret primary ship with turret upgrade: both ignore the arc; large ship needs 2 ion | part: built; R126 |  |
+| Combination x2+x7 | combination: a large ion-immune-to-one ship and 2-token ion missile: ionised at once | missing |  |
+| Combination x7+x14 | combination: tractor lowers agility after the +2 of cloak (all modifiers add up, floor 0) | missing |  |
+| Combination x10+x23 | combination: loop bearings may be turned into tallon rolls by one pilot only | missing |  |
+| Combination x13+base | combination: use one damage deck: the newer one replaces the first | missing |  |
+| Combination x5/x6/x11/x15/x20 | combination: huge ships only in Epic or missions, never in 100-point play | missing |  |
+| Combination x5+x12 | combination: bombs and huge ships: an effect that hits both sections, the opponent picks one | missing |  |
+| Combination any | combination: a squad never mixes factions; unique names once across pilots and upgrades | part: built for two factions (unit.js) |  |
