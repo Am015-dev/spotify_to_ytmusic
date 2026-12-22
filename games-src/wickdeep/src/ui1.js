@@ -4,11 +4,11 @@ var G = null, CAMP = null, UI = { busy: false, fast: false, sel: {}, tab: 0, pic
 var ANIM = true, AIDELAY = 1;
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-function sleep(ms) { return new Promise(function (r) { setTimeout(r, UI.fast || !ANIM ? Math.min(ms, 30) : ms); }); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, UI.fast || UI.skip || !ANIM ? Math.min(ms, 30) : ms); }); }
 function speed(ms) { if (UI.quick) ms = ms / 3; try { return GX.animMs ? GX.animMs(ms) : ms; } catch (e) { return ms; } }
 // a result stays on the table long enough to read, also with reduced motion; a tap on the board (UI.quick) ends the step and speeds up the rest
 function calm() { try { return !!(GX.reduced && GX.reduced()); } catch (e) { return false; } }
-function instant() { return UI.fast || (!ANIM && !calm()); }
+function instant() { return UI.fast || UI.skip || (!ANIM && !calm()); }
 async function hold(ms) { if (instant()) return sleep(20); var t = performance.now(), q0 = UI.quick; while (performance.now() - t < (UI.quick ? (q0 ? ms / 3 : 0) : ms)) { await new Promise(function (r) { setTimeout(r, 40); }); if (instant()) return; } }
 
 // ---------- pixel art (Kenney Tiny Dungeon, CC0: 12x11 tiles of 16 px) ----------
@@ -225,7 +225,7 @@ function drawNow() {
   var figs = view ? view.list() : G.figs.filter(function (f) { return f.pos; });
   figs.forEach(function (f) { drawFig(f); });
   drawLight(keys, figs);
-  if (UI.hl) drawLink(UI.hl);
+  if (UI.hl) drawLink(UI.hl); else if (UI.foe && !UI.busy && UI.foe.marks) UI.foe.marks.forEach(drawLink);   // what the foes changed stays marked until my next move
   // labels above light: damage previews
   Object.keys(UI.tglow).forEach(function (id) {
     var t = UI.tglow[id], f = E.fig(G, id); if (!f || !f.pos) return;

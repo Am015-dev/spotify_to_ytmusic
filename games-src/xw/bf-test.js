@@ -36,7 +36,7 @@ for(const [W,H] of SIZES){const t=W+'x'+H;const ctx=await b.newContext({viewport
     // decide like a player: the glowing / recommended thing
     const pick=await p.evaluate(k=>{const q=s=>{const e=document.querySelector(s);return e&&e.offsetParent!==null&&!e.disabled?e:null};let el=null;
       if(k==='brief')el=q('[data-bf=brief]');else if(k==='setup')el=q('.bfspot.rec')||q('.bfspot');
-      else if(k==='plan')el=q('[data-bf=dlock]')||q('[data-bf=fly]')||q('.bfm.sug')||q('.bfm')||q('.bfring.need');
+      else if(k==='plan')el=q('[data-bf=dlock]')||q('#bfdial:not([hidden]) .ditem:not(.danger):not(.no)')||q('[data-bf=fly]')||q('.bfm.sug')||q('.bfm')||q('.bfring.need');
       else if(k==='action')el=q('.bfact.rec')||q('.bfact');else if(k==='sub')el=q('[data-bfarg]');
       else if(k==='target')el=q('.bftgt.rec')||q('.bftgt');else if(k==='dice')el=q('.die.pick:not(.on)')&&!q('#bfdice .die.pick.on')?q('.die.pick'):(q('#bfbtns .primary')||q('#bfbtns .btn'));
       else if(k==='res'||k==='note')return {x:innerWidth/2,y:innerHeight*.3,k};

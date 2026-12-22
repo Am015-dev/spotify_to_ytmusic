@@ -29,36 +29,31 @@ async function page(b, W, H, seen, progress) {
 (async () => {
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const b = await PW.chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  { console.log('chapter 1 intro clip: plays, tap skips, story continues, plays once');
-    const p = await page(b, 390, 763); await p.evaluate(() => GXC.play('c1')); await p.waitForTimeout(1200);
+  { console.log('stop 1 clip: plays, tap skips, the game starts, plays once');
+    const p = await page(b, 390, 763); await p.evaluate(() => { GXC.play('c1') }); await p.waitForTimeout(1200);
     let c = await clipEl(p); ok(c && c.key === 'crown-ch1-intro', 'clip shown'); ok(c && c.muted && c.inline, 'muted + playsinline'); ok(c && c.t > 0.2 && !c.paused, 'video is moving (t=' + (c && c.t.toFixed(2)) + ')');
-    ok(c && Math.abs(c.w - c.iw) < 2, 'fills the portrait width'); ok(!(await vis(p, '.gxc-scene')) || true, 'story waits behind the clip');
-    await p.touchscreen.tap(195, 380); await p.waitForTimeout(500);
-    ok(!(await clipEl(p)), 'tap removes the clip'); ok(await vis(p, '.gxc-scene'), 'story scene appears after the clip');
-    await p.evaluate(() => document.querySelector('.gxc-scene button.ghost,[data-gxc-esc]').click()); await p.waitForTimeout(500);
-    await p.evaluate(() => GXC.play('c1')); await p.waitForTimeout(1200); ok(!(await clipEl(p)), 'second play of chapter 1: no clip again');
+    ok(c && Math.abs(c.w - c.iw) < 2, 'fills the portrait width');
+    await p.touchscreen.tap(195, 380); await p.waitForTimeout(600);
+    ok(!(await clipEl(p)), 'tap removes the clip'); ok(await p.evaluate(() => !!G && G.camp === 'c1'), 'the game starts after the clip');
+    await p.evaluate(() => { GXC.open(); GXC.play('c1') }); await p.waitForTimeout(1200); ok(!(await clipEl(p)), 'second play of stop 1: no clip again');
     ok(p.errs.length === 0, 'no page errors ' + p.errs.join('|')); await p.context().close(); }
-  { console.log('boss: clip first, then boss card, then the fight; missing intro clip skipped; portrait shown');
-    const p = await page(b, 390, 763, null, 3); await p.evaluate(() => GXC.play('c4')); await p.waitForTimeout(1200);
-    ok(!(await clipEl(p)), 'chapter 4 intro clip is not listed: skipped, story scene shown'); ok(await vis(p, '.gxc-scene'), 'scene visible');
-    for (let k = 0; k < 6 && !(await clipEl(p)); k++) { await p.evaluate(() => { const g = document.querySelector('.gxc-scene .go'); if (g) g.click() }); await p.waitForTimeout(700); }
-    let c = await clipEl(p); ok(c && c.key === 'crown-ch4-boss', 'boss reveal clip plays before the boss card'); await p.waitForTimeout(1000);
-    ok(await p.evaluate(() => { const b = document.querySelector('.ccclip-ban'); return !!b && /BOSS/.test(b.textContent) && b.querySelector('b').textContent.length > 3 }), 'BOSS banner with the boss name slams in'); ok(await p.evaluate(() => !!document.querySelector('.ccclip-ban') && document.querySelectorAll('.ccclip-ban').length === 1), 'one banner only'); ok(!(await vis(p, '.gxc-boss')), 'boss card waits');
-    await p.waitForFunction(() => !document.querySelector('.ccclip'), null, { timeout: 8000 }).catch(() => { }); ok(!(await clipEl(p)), 'clip ended by itself (2.5 s)');
-    await p.waitForTimeout(400); ok(await vis(p, '.gxc-boss'), 'boss card appears after the clip');
-    await p.evaluate(() => [...document.querySelectorAll('.gxc-boss .go')].forEach(x => x.click())); await p.waitForTimeout(2500);
-    ok(await p.evaluate(() => !!G && !!G.camp && !document.querySelector('.ccclip')), 'chapter starts, no overlay left blocking input');
+  { console.log('boss: missing intro clip skipped, boss clip, then the fight');
+    const p = await page(b, 390, 763, null, 4); await p.evaluate(() => { GXC.play('c4') }); await p.waitForTimeout(1500);
+    let c = await clipEl(p); ok(c && c.key === 'crown-ch4-boss', 'boss clip plays, the missing intro clip is skipped'); await p.waitForTimeout(700);
+    ok(await p.evaluate(() => { const b = document.querySelector('.ccclip-ban'); return !!b && /BOSS/.test(b.textContent) && b.querySelector('b').textContent.length > 3 }), 'BOSS banner with the boss name slams in'); ok(await p.evaluate(() => document.querySelectorAll('.ccclip-ban').length === 1), 'one banner only');
+    await p.waitForFunction(() => !document.querySelector('.ccclip'), null, { timeout: 8000 }).catch(() => { }); ok(!(await clipEl(p)), 'clip ended by itself (2.5 s)'); await p.waitForTimeout(1200);
+    ok(await p.evaluate(() => !!G && G.camp === 'c4' && !document.querySelector('.ccclip')), 'the stop starts, no overlay left blocking input');
     ok(p.errs.length === 0, 'no page errors ' + p.errs.join('|')); await p.context().close(); }
   { console.log('rotation during a clip');
-    const p = await page(b, 390, 763); await p.evaluate(() => GXC.play('c1')); await p.waitForTimeout(1000);
+    const p = await page(b, 390, 763); await p.evaluate(() => { GXC.play('c1') }); await p.waitForTimeout(1000);
     await p.setViewportSize({ width: 763, height: 390 }); await p.waitForTimeout(500); const c = await clipEl(p);
     ok(c && c.h <= c.ih + 1 && c.w <= c.iw + 1, 'landscape: video inside the screen (' + (c && c.w + 'x' + c.h) + ' in ' + (c && c.iw + 'x' + c.ih) + ')');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal scroll');
     await p.setViewportSize({ width: 390, height: 763 }); await p.waitForTimeout(400); ok(!!(await clipEl(p)), 'still playing after rotating back'); await p.context().close(); }
-  { console.log('preview link opens every chapter and replays clips');
+  { console.log('preview link opens every stop and replays clips');
     const p = await page(b, 390, 763, { 'crown-ch4-boss': 1 }); await p.goto('http://127.0.0.1:' + srv.address().port + '/?preview=1', { waitUntil: 'load' }); await p.waitForTimeout(800);
     await p.evaluate(() => GXC.open()); await p.waitForTimeout(500);
-    ok(await p.evaluate(() => document.querySelectorAll('.gxc-node.open, .gxc-node.won').length >= 10), 'all ten chapters open');
+    ok(await p.evaluate(() => document.querySelectorAll('.gxj-stop.done, .gxj-stop.next').length === 20), 'all 20 stops open');
     ok(await p.evaluate(() => !localStorage.getItem('crown-clips-seen')), 'seen clips reset'); await p.context().close(); }
   { console.log('portraits');
     const p = await page(b, 390, 763); await p.evaluate(() => { GXC.scene([{ who: 'shroomhulk', text: 'hi' }, { who: 'squidrik', text: 'yo' }], { def: null }) }); await p.waitForTimeout(500);

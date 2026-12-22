@@ -166,33 +166,13 @@ async function full(b, tag, w, h, { touch = true, qs = '?phone=1', shots = null,
     if (p.errs.length) fail(tag, 'page errors ' + p.errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  if (ONLY.includes('f')) { // fresh profile: Story runs Chapter 0, then Start chapter 1; the second tap opens the map
-    const tag = 'f:story', { ctx, p } = await open(b, 390, 763);
+  if (ONLY.includes('f')) { // fresh profile: Journey opens the map at stop 1, it never starts the tutorial by itself
+    const tag = 'f:journey', { ctx, p } = await open(b, 390, 763);
     await p.evaluate(() => document.querySelector('[data-camp="open"]').click()); await p.waitForTimeout(1000);
-    const first = await shown(p, 'goal', 8000); if (!first) fail(tag, 'Story did not start the tutorial'); else await drive(p, tag, {});
-    const vis = await endCard(p, tag); if (vis && vis.btns.join() !== 'Start chapter 1') fail(tag, 'end card buttons: ' + vis.btns.join());
-    await p.evaluate(() => document.querySelector('[data-gxt-end="chapter"]').click()); await p.waitForTimeout(2500);
-    const ch = await p.evaluate(() => ({ g: !!G, tut: !!(G && G.tut), gxc: !!document.querySelector('.gxc:not([hidden])'), camp: !!(window.GXC && GXC.active()), txt: (document.querySelector('.gxc') || { textContent: '' }).textContent.slice(0, 80) }));
-    if (ch.tut || !(ch.gxc || ch.camp)) fail(tag, 'chapter 1 did not start ' + JSON.stringify(ch)); else ok(tag, 'chapter 1 starts: ' + JSON.stringify(ch));
-    await p.evaluate(() => { try { GXC.close() } catch (e) { } UI.camp = null; G = null; UI.info = true; render() }); await p.waitForTimeout(500);
-    await p.evaluate(() => document.querySelector('[data-camp="open"]').click()); await p.waitForTimeout(900);
-    const map = await p.evaluate(() => ({ run: GXT.running(), gxc: !!document.querySelector('.gxc:not([hidden])'), tut: [...document.querySelectorAll('.gxc-ib')].map(b => b.textContent) }));
-    if (map.run || !map.gxc || !map.tut.includes('Tutorial')) fail(tag, 'second Story tap should open the map with a Tutorial button ' + JSON.stringify(map)); else ok(tag, 'second Story tap opens the chapter map with a Tutorial button');
-    await p.evaluate(() => [...document.querySelectorAll('.gxc-ib')].find(b => b.textContent === 'Tutorial').click()); const again = await shown(p, 'goal', 8000);
-    if (!again) fail(tag, 'the chapter map Tutorial button did not replay it'); else ok(tag, 'replay from the chapter map works');
+    const m = await p.evaluate(() => ({ run: GXT.running(), stops: document.querySelectorAll('.gxc:not([hidden]) .gxj-stop').length, next: (document.querySelector('.gxj-stop.next') || { dataset: {} }).dataset.stop }));
+    if (m.run || m.stops !== 20 || m.next !== '0') fail(tag, 'the map should open at stop 1 ' + JSON.stringify(m)); else ok(tag, 'the map opens at stop 1');
     if (p.errs.length) fail(tag, 'page errors ' + p.errs.slice(0, 3).join(' | '));
     await ctx.close();
-    { // Skip from the Story prologue goes on to the chapter map; the next Story tap does not start it again
-      const c2 = await open(b, 390, 763);
-      await c2.p.evaluate(() => document.querySelector('[data-camp="open"]').click()); await shown(c2.p, 'goal', 8000);
-      await c2.p.evaluate(() => document.querySelector('.gxt-skip').click()); await c2.p.waitForTimeout(900);
-      const m1 = await c2.p.evaluate(() => ({ run: GXT.running(), gxc: !!document.querySelector('.gxc:not([hidden])') }));
-      await c2.p.evaluate(() => { GXC.close(); document.querySelector('[data-camp="open"]').click() }); await c2.p.waitForTimeout(900);
-      const m2 = await c2.p.evaluate(() => ({ run: GXT.running(), gxc: !!document.querySelector('.gxc:not([hidden])') }));
-      if (m1.run || !m1.gxc || m2.run || !m2.gxc) fail(tag, 'Skip from Story should open the map and not ask again ' + JSON.stringify([m1, m2])); else ok(tag, 'Skip from the Story prologue opens the chapter map; Story does not ask again');
-      if (c2.p.errs.length) fail(tag, 'page errors ' + c2.p.errs.slice(0, 3).join(' | '));
-      await c2.ctx.close();
-    }
   }
   if (ONLY.includes('h')) await full(b, 'h:844x390', 844, 390);
   if (ONLY.includes('g')) await full(b, 'g:1280x800', 1280, 800, { touch: false, qs: '?phone=0', expectPhone: false });

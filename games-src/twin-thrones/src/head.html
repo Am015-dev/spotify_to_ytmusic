@@ -52,18 +52,11 @@ button{font:inherit}
 #pyr{flex:1 1 0;min-height:0;position:relative}
 .strip,#mil{background-size:cover;background-position:center}.strip .pt{width:28px;height:28px;border-radius:50%;position:relative;overflow:hidden;background:#33484c;flex:0 0 auto}.strip .pt .art{position:absolute;inset:0;background-size:cover}
 .card{position:absolute;border-radius:7px;background:var(--parch);color:var(--ink);border:2px solid var(--cc,#777);box-shadow:0 2px 4px rgba(0,0,0,.45);overflow:hidden;appearance:none;padding:0;text-align:left;font:inherit;transition:transform .22s ease,box-shadow .22s,opacity .3s;cursor:default}
-.card .band{position:absolute;left:0;right:0;top:0;height:max(17px,18%);background:var(--cc);color:#fff;font-size:max(var(--fmin),calc(var(--cw)*.14));font-weight:700;line-height:1.1;padding:1px 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;z-index:2}
 .card .art{position:absolute;inset:0}
-.card .glyph{position:absolute;left:18%;right:18%;top:22%;bottom:28%;display:flex;align-items:center;justify-content:center;opacity:.9}
-.card .glyph svg{width:100%;height:100%}
-.card.has-art .glyph{display:none}
-.card .costs{position:absolute;left:1px;right:1px;bottom:1px;display:flex;gap:1px;flex-wrap:wrap;justify-content:center;z-index:2}
-.card .fx{position:absolute;left:2px;right:2px;bottom:max(20px,20%);display:flex;gap:2px;justify-content:center;z-index:2}
 .chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:max(18px,calc(var(--cw)*.2));height:max(18px,calc(var(--cw)*.2));border-radius:50%;font-size:max(var(--fmin),calc(var(--cw)*.13));font-weight:800;color:#fff;border:1px solid rgba(0,0,0,.45);padding:0 1px;box-sizing:border-box;line-height:1}
 .r-wood{background:var(--rc-wood)}.r-clay{background:var(--rc-clay)}.r-stone{background:var(--rc-stone)}.r-glass{background:var(--rc-glass);color:#073}.r-papyrus{background:var(--rc-papyrus);color:#432}.r-coin{background:#e8b923;color:#4a3300}.r-free{background:#4a7d4a}
 .bdg{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:max(20px,calc(var(--cw)*.24));height:max(20px,calc(var(--cw)*.24));border-radius:5px;font-size:max(var(--fmin),calc(var(--cw)*.15));font-weight:800;color:#fff;background:#555;padding:0 2px;box-sizing:border-box}
 .bdg.vp{background:#b8860b;border-radius:50%}.bdg.sh{background:#a32;border-radius:3px 3px 50% 50%}.bdg.sc{background:#2d7a52}.bdg.pr{background:#6a5a3a}.bdg.co{background:#c99a14}
-.card.cov .fx,.card.cov .costs,.card.cov .glyph{display:none}
 .chip .art,.bdg .art,.pill .art{position:absolute;inset:0;border-radius:inherit;background-size:contain}.chip>b,.chip>.l,.bdg>b,.pill>b{position:relative}.chip.has-art>.l,.bdg.has-art>.l,.pill.has-art>.l{display:none}.chip>b{font-weight:800}
 .card.down{background:repeating-linear-gradient(45deg,#3a4d6b,#3a4d6b 6px,#2f405a 6px,#2f405a 12px);border-color:#9fb3d1}
 .card.down.a2{background:repeating-linear-gradient(45deg,#6b4a3a,#6b4a3a 6px,#5a3d2f 6px,#5a3d2f 12px)}
@@ -111,16 +104,15 @@ button{font:inherit}
 #res table{border-collapse:collapse;font-size:max(var(--fmin),.9rem);background:rgba(0,0,0,.35);border-radius:10px;overflow:hidden}
 #res td,#res th{padding:4px 12px}#res td:not(:first-child){text-align:center}
 .ref{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;--cw:86px}
-.ref .rc{position:relative;height:120px}.ref .card{position:relative;width:86px;height:120px;cursor:default}
+.ref .rc{position:relative;height:120px}
 .gx-drawer-body h3{margin:12px 0 4px}.gx-drawer-body p,.gx-drawer-body li{line-height:1.4}
 #toast{pointer-events:none;position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:70;background:#000c;color:#fff;padding:6px 12px;border-radius:8px;display:none}
-
 /* zoom: tap a card to see it big, with every detail and the build / sell / wonder buttons */
 #zoom{position:absolute;inset:0;z-index:30;background:rgba(5,12,15,.86);display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto}
 #zoom[hidden]{display:none}
 .zbox{position:relative;display:flex;flex-wrap:wrap;gap:12px;max-width:560px;width:100%;margin:auto;padding:12px;border-radius:14px;background:#17292e;border:1px solid rgba(255,255,255,.18)}
 .zx{position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:50%;border:0;background:#33484c;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;z-index:3}
-.zcard{flex:0 0 160px;height:236px;position:relative;--cw:160px}.zcard .card{position:relative;width:160px;height:236px;cursor:default}
+.zcard{flex:0 0 160px;height:236px;position:relative;--cw:160px}
 .zinfo{flex:1 1 150px;min-width:140px;padding-right:44px}.zinfo h3{margin:0 0 2px;font-size:1.15rem}.zinfo .zt{font-size:max(var(--fmin),.8rem);font-weight:700;padding:1px 8px;border-radius:9px;display:inline-block;color:#fff;background:var(--cc)}
 .zinfo p{margin:6px 0 0;font-size:max(var(--fmin),.9rem);line-height:1.35}.zinfo .zc{font-weight:700;color:#ffd27a}
 .zacts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}.zacts .btn{flex:1 1 140px}
@@ -129,15 +121,12 @@ button{font:inherit}
 #start .snd{position:absolute;right:10px;top:10px;width:auto;max-width:none;padding:6px 12px;min-height:44px}
 .fxa{position:fixed;z-index:61;pointer-events:none;width:46px;height:46px;background-size:contain;background-repeat:no-repeat;animation:rise 1s forwards}
 .pawnglow{position:absolute;inset:-8px;pointer-events:none;background-size:contain;background-repeat:no-repeat;background-position:center;animation:pulse 1s}
-@media (max-width:520px){.zcard{flex-basis:124px;height:184px;--cw:124px}.zcard .card{width:124px;height:184px}.zinfo{flex-basis:120px}.zbox{padding:10px;gap:8px}.zacts .btn{flex-basis:46%;padding:6px 8px;font-size:max(var(--fmin),.85rem)}}
+@media (max-width:520px){.zcard{flex-basis:124px;height:184px;--cw:124px}.zinfo{flex-basis:120px}.zbox{padding:10px;gap:8px}.zacts .btn{flex-basis:46%;padding:6px 8px;font-size:max(var(--fmin),.85rem)}}
 @media (min-width:1000px){:root{--fmin:16px}.gx-main{--gx-sheet-h:34dvh}}
 @media (max-height:600px){.wrow{display:none}}
-
 :root{}@media (min-width:1000px){:root{--fmin:16px}}
-.card[data-col=yellow] .band,.card[data-col=grey] .band{color:#1c1408}
 .pill.coin{background:#7a5a08}.pill.p-grey{background:#d0d3d6;color:#1c1408}.bdg.co{background:#e8b923;color:#1c1408}.bdg.vp{background:#8a6408}
 .r-stone{background:#c9ccd0;color:#1c1408}.r-clay{background:#a8502f}
-.card .band{height:auto;min-height:calc(var(--fmin) + 7px);max-height:36%;white-space:normal;overflow-wrap:anywhere;line-height:1.05;text-overflow:clip;padding:2px 3px;display:flex;align-items:center}
 #start .btn.go.big{max-width:300px;width:100%;font-size:1.25rem;min-height:56px}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:300px}
 #start .tgrid .btn{max-width:none;width:100%;min-height:48px;padding:6px 8px;text-align:center}.tgrid .btn b,.tgrid .gxt-menu b{display:block}.tgrid .btn span{display:block;font-size:max(var(--fmin),.8rem);font-weight:400}
@@ -153,7 +142,6 @@ body:has(.gxc:not([hidden])) .gx-app{visibility:hidden}
 .gx-drawer-head h2,.gx-x{color:#f3e7c9}.gx-x{background:#33484c}
 .chip.r-free{background:#2f6a3a;padding:0 6px}
 body.gxdrawer .gx-app,body.gxdrawer #start{visibility:hidden}
-
 /* ---- W397 playable pass: turn line, banner, drawn resource shapes, readable cards ---- */
 #instr{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:36px;padding:4px 8px;border-radius:10px;background:#0c171b;border:2px solid #f2c230;color:#fff;font-size:max(14px,var(--fmin));font-weight:700;line-height:1.15}
 #instr[data-k=rival]{border-color:#ff8a7a}#instr[data-k=info]{border-color:#7fd0ff}
@@ -175,7 +163,6 @@ body.gxdrawer .gx-app,body.gxdrawer #start{visibility:hidden}
 .chip.r-coin{border-radius:50%;background:#e8b923;color:#3a2800;text-shadow:none;border:2px solid #9a7408}
 .chip.wd{padding:0 7px;gap:4px;font-size:max(14px,var(--fmin))}
 .chip.r-stone.wd{clip-path:none;border-radius:6px;background:#6d727a}
-.card .glyph{top:24%;bottom:36%}.card .glyph .sfx{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:max(13px,var(--fmin));font-weight:800;line-height:1.05;color:#231a0a;text-transform:capitalize}
 .card.av{box-shadow:0 0 0 3px #f2c230,0 0 14px 3px rgba(242,194,48,.75),0 2px 4px rgba(0,0,0,.45);animation:avglow 1.6s ease-in-out infinite}
 @keyframes avglow{50%{box-shadow:0 0 0 3px #fff2a8,0 0 20px 6px rgba(242,194,48,.95),0 2px 4px rgba(0,0,0,.45)}}
 .card.cov:not(.down):not(.taken){filter:brightness(.62) saturate(.7)}
@@ -196,20 +183,13 @@ body.gxdrawer .gx-app,body.gxdrawer #start{visibility:hidden}
 #res .cu{font-variant-numeric:tabular-nums}#res .line{max-width:34ch;font-size:max(15px,var(--fmin));font-style:italic;color:#ffe9a8}
 #msg{font-size:max(14px,var(--fmin))}#sub{font-size:max(14px,var(--fmin))}
 #bd.drafting #mil,#bd.drafting #tokrow{display:none}
-.card.sm .fx{display:none}.card.sm .glyph{top:27%;bottom:30%}
 #draft{grid-template-columns:repeat(2,1fr);align-content:stretch;gap:6px;padding:4px 2px}
 .wcard{min-height:0;padding:6px 8px}
-.card.sm .band{font-size:13px;letter-spacing:-.045em;padding:2px 1px 2px 2px;overflow-wrap:normal;word-break:normal;hyphens:none}
-.card .costs{background:rgba(43,32,19,.2);border-top:1px solid rgba(43,32,19,.35);left:0;right:0;bottom:0;padding:2px 0}
-.card.sm .glyph .sfx{font-size:14px}
 /* the guide speaks from the tutorial bubble: a code-drawn portrait next to her name */
 .gxt-bub .gxh-tt{display:flex;align-items:center;gap:8px;font-size:max(14px,var(--fmin));font-weight:800}
 .gxt-bub .gxh-tt::before{content:"I";flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#2c7a52;color:#fff;border:2px solid #f2c230;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .gxt-bub .gxh-tx{font-size:max(14.5px,var(--fmin));line-height:1.3}
 /* audit fixes: sizes follow --fmin, covered cards lose colour (not contrast), a solid plate behind the effect line, face-down label on a plate */
-.card.sm .band{font-size:max(13px,var(--fmin))}
-.card.sm .glyph .sfx,.card .glyph .sfx{font-size:max(14px,var(--fmin));background:rgba(243,231,201,.96);border-radius:5px;padding:1px 2px;left:2px;right:2px}
-.card.sm .glyph svg{display:none}
 .card.cov:not(.down):not(.taken){filter:saturate(.3)}
 .card.av{box-shadow:0 0 0 3px #f2c230,0 2px 4px rgba(0,0,0,.45);animation:avring 1.6s ease-in-out infinite}
 @keyframes avring{50%{box-shadow:0 0 0 4px #fff2a8,0 2px 4px rgba(0,0,0,.45)}}
@@ -221,20 +201,11 @@ body.gxdrawer .gx-app,body.gxdrawer #start{visibility:hidden}
 @media (max-height:640px){#instr{height:42px}}
 .card.down .dn{top:14%}
 .card.dim{opacity:1;filter:saturate(.4)}.card.av.dim{animation:none;box-shadow:0 0 0 2px rgba(242,194,48,.5),0 2px 4px rgba(0,0,0,.45)}
-.card.xs .glyph .sfx{font-size:13px;line-height:1;padding:0;left:1px;right:1px;background:#f3e7c9}
-.card.xs .band{font-size:13px;letter-spacing:-.06em;padding:2px 1px}
-.card.xs .glyph{top:30%;bottom:34%}
-.card.xs .glyph{top:46%;bottom:31%}.card.xs .glyph .sfx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.04em}
 /* 390px: effect line fits the card; 375x553 (xs): drawn chips instead of text */
-.card.sm .glyph .sfx{font-size:max(13px,var(--fmin));letter-spacing:-.07em;white-space:normal;line-height:1.05}
-.card.sm .band{letter-spacing:-.09em}
-.card.xs .fx{display:none}.card.xs .band{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-height:none}.card.xs .glyph{display:flex;left:2px;right:2px;top:33%;bottom:31%}.card.xs .glyph .sfx{white-space:normal;letter-spacing:-.06em;line-height:1.05;left:0;right:0}
 .chip.r-stone{background:#585d64}.chip.r-glass{background:#1b7aa6}.chip.r-clay{background:linear-gradient(90deg,#b4502d 0 48%,#6e2c15 48% 52%,#b4502d 52%)}
-@media (min-width:1000px){.card.xs .band,.card.xs .glyph .sfx{font-size:var(--fmin)}}
 .fx .chip.r-wood{background:#7a4c1d}.fx .chip.r-clay{background:#a8472a}.fx .chip.r-papyrus{background:#e0c872}
 .fx .chip.r-stone{clip-path:none;border-radius:6px}.fx .chip.r-glass{border-radius:6px}
 .gxc-act small,.gxc-act b{font-size:max(var(--fmin),14px)!important}
-.card.cov .glyph,.card.cov .fx,.card.cov .costs{display:none!important}
 /* the coach: one bubble, never blocks the board (only its buttons take taps) */
 #coach{position:fixed;left:8px;right:8px;top:118px;z-index:82;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 10px;border-radius:12px;background:#f3e7c9;color:#231a0a;border:2px solid #2c7a52;box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none;max-width:560px;margin:0 auto;font-size:max(14.5px,var(--fmin));line-height:1.3;font-weight:600}
 #coach[hidden]{display:none}
@@ -244,7 +215,6 @@ body.gxdrawer .gx-app,body.gxdrawer #start{visibility:hidden}
 #coach .cx{background:#d9ceb0;color:#231a0a;font-size:1.3rem}#coach .cn{background:#2c7a52;color:#fff;padding:0 14px}
 #res tr.hl td{background:#f2c230;color:#231a0a;font-weight:800}
 .gxt-endc.later{max-height:84vh;overflow:auto}.gxt-endc.later ul{text-align:left;margin:8px 0;padding-left:20px;font-size:max(14px,var(--fmin));line-height:1.35}
-.card.xs .band{white-space:normal;overflow:visible;text-overflow:clip;display:flex;max-height:none;letter-spacing:-.07em}.card.xs .glyph{display:none}
 /* round 3: score bar + tracker + danger, best-value star, previews on the big card, coaching dims the pills */
 #mil{height:40px}#mil .cells{top:19px}#mil .nm{top:0;font-size:max(13px,var(--fmin))}#pawn{top:12px}
 #sbar{flex:0 0 auto;background:rgba(0,0,0,.3);border-radius:8px;padding:2px 6px;font-size:max(13px,var(--fmin));line-height:1.25;cursor:pointer}
@@ -261,7 +231,6 @@ body.gxdrawer .gx-app,body.gxdrawer #start{visibility:hidden}
 .card.best.av{box-shadow:0 0 0 3px #fff,0 0 0 6px #f2c230,0 2px 4px rgba(0,0,0,.45)}
 .btn .pv{display:block;font-size:max(13px,var(--fmin));font-weight:600;opacity:.95;margin-top:2px;line-height:1.2}
 body.ttguided .tok,body.ttguided .wt,body.ttguided button[data-city],body.ttguided #sbar{opacity:.4;pointer-events:none}
-.card.has-art .glyph{display:flex}.card.has-art .glyph svg{display:none}
 @media (max-height:640px){#sbar .trkl{display:none}#sbar{padding:1px 6px}}
 #instr .trk{flex:0 0 auto;font-size:max(13px,var(--fmin));font-weight:700;line-height:1.15;text-align:right;color:#cfe0e3;white-space:nowrap}
 #instr .trk.bad{color:#ffb0a4;font-weight:800}#instr .trk.ok{color:#9ff0b0;font-weight:800}
@@ -271,10 +240,8 @@ body.ttguided .tok,body.ttguided .wt,body.ttguided button[data-city],body.ttguid
 .pill.coin b{background:rgba(20,12,0,.82);color:#ffe9a8;padding:0 6px;border-radius:8px;position:relative}
 .wt span{background:rgba(10,18,22,.82);padding:0 4px;border-radius:4px}
 .tok span{background:rgba(10,18,22,.82);padding:0 3px;border-radius:4px}
-.card .costs .chip>b,.card .fx .chip>b{background:rgba(20,14,6,.8);border-radius:6px;padding:0 3px;text-shadow:none;color:#fff}
 #mil .tg{background:rgba(10,18,22,.8);padding:0 3px;border-radius:4px;color:#ffe08a}
 .card .bv{font-size:max(14px,var(--fmin))}
-.card.xs.has-art .glyph{display:none}
 /* ===== W429 clean Play screen: picture cards, one line per player, no chip walls ===== */
 .gx-app.ttclean .gx-dock,.gx-app.ttclean .gx-reopen{display:none!important}
 #hintbtn.on{background:#f2c230;color:#231a05}
@@ -315,32 +282,12 @@ body.ttguided .tok,body.ttguided .wt,body.ttguided button[data-city],body.ttguid
 .tokrow .tok.pickable{border-color:#f2c230}
 /* picture cards */
 .card.v4{background:#20302f;border:2px solid var(--cc);border-radius:8px;color:#fff}
-.card.v4>.art{position:absolute;inset:0;display:block}
-.card.v4 .nm{position:absolute;left:0;right:0;top:0;z-index:2;background:var(--cc);color:#fff;font-weight:800;font-size:max(14px,calc(var(--cw)*.13));line-height:1.05;padding:3px 3px 3px 4px;letter-spacing:-.01em;overflow:hidden;overflow-wrap:normal;word-break:normal;max-height:calc(3.15em + 6px);text-shadow:0 1px 1px rgba(0,0,0,.35)}
-.card.v4[data-col=yellow] .nm,.card.v4[data-col=grey] .nm{color:#1c1408;text-shadow:none}
-.card.v4 .nm.t1{letter-spacing:-.05em;padding-left:2px;padding-right:1px}
-.card.v4 .nm.t2{overflow-wrap:anywhere}
-.card.v4 .ef{position:absolute;left:3px;right:3px;top:calc(2.1em + 9px);z-index:2;display:flex;flex-wrap:wrap;gap:2px;align-items:center;font-size:max(14px,calc(var(--cw)*.13))}
-.card.v4 .e1{display:inline-flex;align-items:center;gap:1px;height:26px;padding:0 4px 0 1px;border-radius:13px;background:rgba(8,14,16,.82);color:#fff;font-weight:800;font-size:14px;line-height:1}
-.card.v4 .e1 .art{position:relative;display:block;width:22px;height:22px;flex:0 0 22px}
-.card.v4 .e1.sm{padding:0 1px}.card.v4 .e1.sm .art{width:18px;height:18px;flex-basis:18px}
-.card.v4 .or{font-style:normal;font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 2px #000}
-.card.v4 .tx{font-size:14px;font-weight:800;background:rgba(8,14,16,.82);border-radius:9px;padding:2px 5px}
-.card.v4 .pr{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-items:center;padding:3px 2px;background:linear-gradient(transparent,rgba(5,10,12,.88) 35%)}
-.card.v4 .c1{display:inline-flex;align-items:center;gap:1px;font-weight:800;font-size:14px;color:#fff}
-.card.v4 .c1 .art{position:relative;display:block;width:20px;height:20px}
-.card.v4 .c1.pay{background:#3a2f12;border-radius:12px;padding:1px 6px 1px 2px;color:#ffe08a;font-size:15px}
-.card.v4 .fr{font-weight:900;font-size:14px;color:#08240f;background:#6fe38a;border-radius:10px;padding:1px 8px}
-.card.v4.p-no .c1.pay{background:#5a1d17;color:#ffb3a8}
 .card.v4.cov:not(.down):not(.taken){filter:brightness(.6) saturate(.65)}
-.card.v4.cov .pr{display:none}
 .card.v4.av{box-shadow:0 0 0 3px #f2c230,0 0 14px 3px rgba(242,194,48,.7),0 2px 4px rgba(0,0,0,.45)}
 .card.v4.av.p-free{box-shadow:0 0 0 3px #6fe38a,0 0 16px 4px rgba(111,227,138,.75),0 2px 4px rgba(0,0,0,.45)}
 .card.v4.av.dim{opacity:.85}
 .card.v4.sel{transform:translateY(-10px) scale(1.08)}
 .card.down.v4{border-color:#9fb3d1}
-.zcard .card.v4 .e1{height:30px}.zcard .card.v4 .e1 .art{width:26px;height:26px;flex-basis:26px}
-.ref .card.v4 .ef{top:calc(2.1em + 9px)}
 /* points pop with the reason */
 .pop-n.pts{font-size:15px;white-space:nowrap;background:#f2c230;color:#231a05;text-shadow:none;border-radius:12px;padding:3px 10px;box-shadow:0 3px 10px rgba(0,0,0,.5);animation:rise 1.9s forwards}
 /* peek: wonder / token / score / goal */
@@ -356,9 +303,7 @@ body.ttguided .tok,body.ttguided .wt,body.ttguided button[data-city],body.ttguid
 #peek .pkt{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 #peek .pkt td,#peek .pkt th{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right}
 #peek .pkt td:first-child{text-align:left}#peek .pkt .lead{color:#f2c230;font-weight:800}#peek .pkt .tt td{font-weight:900;font-size:16px;border:0}
-@media (min-width:1000px){#goal,.tokrow .tl,#instr .trk{font-size:16px}.card.v4 .e1,.card.v4 .c1,.card.v4 .or,.card.v4 .tx{font-size:16px}.card.v4 .nm{font-size:max(16px,calc(var(--cw)*.13))}.strip .pts,.strip .wt.built::after{font-size:16px}#peek .zt{font-size:16px}}
-.card.v4 .nm{hyphens:manual;-webkit-hyphens:manual}.card.v4 .nm.t2{overflow-wrap:normal}
-.card.v4 .e1.sh{background:#8e2219}.card.v4 .e1.vp{background:#1f4f8f}.card.v4 .e1.sc{background:#1d6a3c;padding:0 2px}
+@media (min-width:1000px){#goal,.tokrow .tl,#instr .trk{font-size:16px}.strip .pts,.strip .wt.built::after{font-size:16px}#peek .zt{font-size:16px}}
 #res{background:radial-gradient(circle at 50% 30%,#2b5159,#0c171b 75%)!important;justify-content:flex-start;overflow:auto}
 #res .rbx{width:100%;max-width:380px;margin:auto 0;background:rgba(8,16,19,.92);border:2px solid #f2c230;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
 #res .rart{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background-size:cover;background-position:center}
@@ -375,12 +320,8 @@ body.ttguided .tok,body.ttguided .wt,body.ttguided button[data-city],body.ttguid
 @media (min-width:1000px){#bd{max-width:clamp(1100px,60vw,1700px);margin:0 auto}.strip{min-height:60px}.strip .wt{flex-basis:72px;width:72px;height:52px}.strip .pt{flex-basis:44px;width:44px;height:44px}.strip .who,.strip .coins{font-size:18px}.strip .pts b{font-size:20px}.strip .pts{height:38px;font-size:16px}#mil{height:40px}#mil .cells{top:10px;height:20px}.tokrow .tok{flex-basis:44px;width:44px;height:44px}}
 @media (min-width:1000px){#peek .pk{max-width:460px}#peek p,#peek .gb,#peek .pkt{font-size:17px}#peek h3{font-size:22px}#peek .gl{font-size:19px}}
 .wcard b,.wcard small{background:rgba(8,14,16,.82);color:#fff;border-radius:6px;padding:2px 6px;display:inline-block;max-width:100%}.wcard small{font-size:max(14px,var(--fmin))}
-.card.v4 .e1.sh{padding:0 5px 0 3px;gap:2px}.card.v4 .e1.vp{padding:0 6px}
-#pyr.tight .card.cov .ef{visibility:hidden}#pyr.vtight .card.cov .nm{visibility:hidden}
-.card.v4.cov .ef{flex-wrap:nowrap;overflow:hidden;height:28px}
-.card.v4.cov:not(.down):not(.taken){filter:none}.card.v4.cov>.art{filter:brightness(.45) saturate(.55)}.card.v4.cov .ef{opacity:.8}
-@media (min-width:1000px){#mil .tg,.card.v4 .fr,.card.v4 .c1,.card.v4 .c1.pay{font-size:16px}}
-.card.v4 .e1{white-space:nowrap;flex:0 0 auto}
+.card.v4.cov:not(.down):not(.taken){filter:none}
+@media (min-width:1000px){#mil .tg{font-size:16px}}
 /* ===== W483 tabletop: wood table, felt mat, real cards with thickness, city tableaux, places on the table ===== */
 html,body{background:#3a1f0e}
 .gx-bar{background:linear-gradient(#24120a,#1a0d06);box-shadow:0 2px 8px rgba(0,0,0,.5);border-bottom:1px solid #5a3a1c}
@@ -418,10 +359,6 @@ html,body{background:#3a1f0e}
 .strip .wt.empty{border:2px dashed rgba(241,229,198,.5);background:none;box-shadow:none;opacity:.35}
 .strip .tab{position:relative;display:flex;align-items:flex-end;gap:8px;min-height:50px;padding:3px 6px;border-radius:9px;background-color:rgba(0,0,0,.5);background-blend-mode:multiply;background-size:cover;background-position:center;box-shadow:inset 0 2px 6px rgba(0,0,0,.6);overflow:hidden}
 .strip .tab .emp{align-self:center;margin:auto;font-size:14px;color:#e8d6ae;opacity:.85}
-.stk{position:relative;flex:0 0 auto;height:46px;width:calc(32px + (var(--n) - 1) * 9px)}
-.stk .mc{position:absolute;top:0;left:calc(var(--j) * 9px);width:32px;height:44px;border-radius:4px;border:2px solid #f1e5c6;border-top:6px solid var(--cc);background:#333;overflow:hidden;box-shadow:1px 2px 3px rgba(0,0,0,.55)}
-.stk .mc .art{position:absolute;inset:0;background-size:cover;background-position:center 60%}
-.stk>b{position:absolute;right:-6px;top:-4px;z-index:3;font-size:14px;line-height:1;background:var(--cc);color:#fff;border-radius:8px;padding:2px 5px;box-shadow:0 1px 2px rgba(0,0,0,.6)}
 /* bank: a coin pile on the table */
 .tokrow{justify-content:flex-start!important;gap:5px!important;padding:0 2px}.tokrow .tsp{flex:1 1 auto}
 @media (max-width:520px){.tokrow .tl{display:none}}
@@ -434,7 +371,6 @@ html,body{background:#3a1f0e}
 #zoom{position:fixed;inset:0;z-index:60;background:rgba(10,5,2,.35);display:block;padding:0;overflow:hidden}
 #zoom .lift{position:fixed;z-index:2;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6));animation:liftin .22s cubic-bezier(.3,.7,.3,1)}
 #zoom .zcard{position:relative;width:100%}
-#zoom .zcard .card{position:relative;left:0;top:0;transform:rotate(-2deg)}
 #zoom .lt{margin:8px 0 0;font-size:14px;line-height:1.3;text-align:center;background:rgba(20,10,4,.9);color:#f6e3b8;border-radius:10px;padding:5px 8px}
 @keyframes liftin{from{transform:translateY(30px) scale(.8);opacity:.4}to{transform:none;opacity:1}}
 .place{position:fixed;z-index:3;appearance:none;margin:0;padding:0;border-radius:12px;border:3px dashed #f2c230;background:rgba(242,194,48,.18);color:#fff;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px 4px rgba(242,194,48,.45);animation:placeglow 1.1s ease-in-out infinite alternate;pointer-events:auto}
@@ -453,8 +389,8 @@ html,body{background:#3a1f0e}
 #start .btn.alt,#start .gxt-menu{background:#3b2414!important;color:#f6e3b8!important;border:1px solid #9a7038!important;box-shadow:0 2px 0 #1e1008,0 5px 10px rgba(0,0,0,.4)!important}
 #start .btn.alt.on{background:#f2c230!important;color:#231a05!important;border-color:#f2c230!important}
 #start .btn.go{box-shadow:0 3px 0 #8a6a12,0 8px 16px rgba(0,0,0,.45)}
-@media (max-height:700px){.strip .tab{min-height:40px}.stk{height:38px}.stk .mc{width:27px;height:37px}.strip .plate{min-height:30px}.strip .pt{display:none}#start .lid{aspect-ratio:16/8}}
-@media (min-width:1000px){.strip .tab{min-height:70px}.stk{height:66px;width:calc(46px + (var(--n) - 1) * 13px)}.stk .mc{width:46px;height:64px;left:calc(var(--j) * 13px)}.strip .wt{flex-basis:72px;width:72px;height:52px}.strip .sci{width:34px;height:34px}}
+@media (max-height:700px){.strip .tab{min-height:40px}.strip .plate{min-height:30px}.strip .pt{display:none}#start .lid{aspect-ratio:16/8}}
+@media (min-width:1000px){.strip .tab{min-height:70px}.strip .wt{flex-basis:72px;width:72px;height:52px}.strip .sci{width:34px;height:34px}}
 /* W483 benchmark pass: the lifted card with its price, a plain line, three big buttons; wonder costs; sell value; track ends */
 #zoom .lift{display:flex;flex-direction:column;align-items:center}
 #zoom .zcard{position:relative;margin:0 auto}
@@ -484,7 +420,6 @@ html,body{background:#3a1f0e}
 .gx-dock .btn{background:#f2c230;color:#231a05;border:0;box-shadow:0 3px 0 #8a6a12,0 6px 12px rgba(0,0,0,.45);font-weight:800;min-height:48px}
 .gx-dock .btn.alt,.gx-dock .tk{background:#e8d6ae;color:#2b1d0e;border:0;box-shadow:0 3px 0 #8f7e58,0 6px 12px rgba(0,0,0,.45)}
 .gx-dock .gx-ibtn{background:#3b2414;color:#f6e3b8;border:1px solid #7a5428}
-
 /* W492 polish: wonder draft cards = art on top, clear text panel below (no plates over the art) */
 #draft .wcard{display:flex;flex-direction:column;padding:0;background:#1b272b;min-height:0}
 #draft .wcard .art{position:relative;inset:auto;display:block;opacity:1;flex:1 1 auto;min-height:56px;max-height:150px;background-size:cover;background-position:center;border-bottom:2px solid rgba(242,194,48,.45)}
@@ -523,7 +458,6 @@ html,body{background:#3a1f0e}
 .picker .tk{min-height:46px;font-size:max(14px,var(--fmin));line-height:1.2}.picker .tk small{font-size:14px}
 #acts .btn{min-height:46px}
 #zoom .zb3 .zb.off,#zoom .zb3 .zb[aria-disabled=true]{opacity:1;filter:none;background:#4a3a2a;color:#e4d6bb}
-.card.v4 .nm.t2{padding-left:1px;padding-right:0;letter-spacing:-.07em}
 .tokrow .tok.pickable{box-shadow:0 0 0 3px #f2c230,0 0 14px 4px rgba(242,194,48,.8)}
 .tokrow .tok.arm{box-shadow:0 0 0 3px #fff,0 0 18px 6px rgba(255,255,255,.85);transform:scale(1.12);animation:none;z-index:2}
 /* FIXED2 calm: no endless loops. Takeable cards get a still edge; pulses run 2-3 times then hold. The star waits for Hint or ~8 s idle. */
@@ -539,7 +473,6 @@ html,body{background:#3a1f0e}
 .zb.hint,.zb.sell.hint{animation:bvpop0 .7s ease-in-out 2}
 @keyframes bvpop0{50%{transform:scale(1.05)}}
 @media (max-height:600px){#goal{display:none}}
-.card.v4 .nm.t3{font-size:12px;letter-spacing:-.04em}
 /* W595 phone touch targets: every tappable thing >= 44 px (hit area grown without moving the layout) */
 .tokrow .tok{flex:0 0 44px;width:44px;height:44px}
 .strip .wt{flex:0 0 44px;width:44px;min-width:44px;height:44px}
@@ -550,24 +483,7 @@ html,body{background:#3a1f0e}
 #draft .dnote{grid-column:1/-1}
 .zcard{overflow:visible}
 /* W597 board fit: every face-up card shows name + effect + cost; the Build/Sell/Wonder bar sits on your city row, never over the pyramid */
-#pyr .card.v4.flat .nm,#pyr .card.v4.rowm .nm{font-size:14px;line-height:1.05;padding:2px 3px;max-height:var(--nmh,33px);letter-spacing:-.02em}
-#pyr .card.v4.flat .nm{top:0}
-#pyr .card.v4.flat .ef{top:33px;gap:2px}
-#pyr .card.v4.flat .e1,#pyr .card.v4.rowm .e1{height:22px}
-#pyr .card.v4.flat .e1 .art,#pyr .card.v4.rowm .e1 .art{width:18px;height:18px;flex-basis:18px}
-#pyr .card.v4.flat .pr,#pyr .card.v4.rowm .pr{padding:1px 2px;gap:1px}
-#pyr .card.v4.flat .c1 .art,#pyr .card.v4.rowm .c1 .art{width:17px;height:17px}
-#pyr .card.v4.flat.cov .pr,#pyr .card.v4.rowm.cov .pr{display:flex}
-#pyr .card.v4.flat.cov .ef,#pyr .card.v4.rowm.cov .ef{height:auto;overflow:visible;opacity:1;flex-wrap:wrap}
 #pyr .card.v4.flat.cov{filter:none!important}
-#pyr .card.v4.flat.cov>.art{filter:brightness(.7) saturate(.8)}
-#pyr .card.v4.rowm .ef{top:var(--nmh,18px);left:2px;right:auto;flex-wrap:nowrap;max-width:62%}
-#pyr .card.v4.rowm .pr{top:var(--nmh,18px);bottom:auto;left:auto;right:0;background:none;width:auto;max-width:42%;flex-wrap:nowrap;padding:0 2px 0 0}
-#pyr .card.v4.rowm .pr .c1,#pyr .card.v4.rowm .pr .fr{background:rgba(8,14,16,.82);border-radius:11px;padding:1px 4px;height:22px;box-sizing:border-box}
-#pyr .card.v4.rowm .e1.sm{padding:0}
-#pyr .card.v4.flat .nm.t1,#pyr .card.v4.rowm .nm.t1{letter-spacing:-.05em;padding-left:2px;padding-right:1px}
-#pyr .card.v4.flat .nm.t2,#pyr .card.v4.rowm .nm.t2{letter-spacing:-.07em;overflow-wrap:normal}
-#pyr .card.v4.flat .nm.t3,#pyr .card.v4.rowm .nm.t3{font-size:14px;letter-spacing:-.09em}
 #zoom{background:transparent!important;pointer-events:none}
 #zoom .zcard{height:auto!important;flex:0 0 auto!important}
 #zoom .lift{pointer-events:auto;flex-direction:row;align-items:stretch;gap:6px;padding:4px;box-sizing:border-box;border-radius:12px;background:rgba(12,23,27,.96);box-shadow:0 0 0 2px #f2c230,0 6px 14px rgba(0,0,0,.6);filter:none;animation:none}
@@ -577,26 +493,8 @@ html,body{background:#3a1f0e}
 #zoom .zb3 .zb{min-height:46px;height:100%;font-size:15px;border-radius:10px;padding:0 2px;box-shadow:0 2px 0 #8a6a12}
 #zoom .zb3 .zb.sell{box-shadow:0 2px 0 #8f7e58}
 #zoom .zb3 .zb small{font-size:13px;line-height:1.05;text-align:center}
-#pyr .card.v4.rowm .nm{font-size:14px;line-height:1.02;padding:0 2px;max-height:var(--nmh,27px);letter-spacing:-.05em}
-#pyr .card.v4.rowm .nm.t3{font-size:14px;letter-spacing:-.1em}
-#pyr .card.v4.rowm .ef{top:var(--nmh,27px);left:2px;right:auto;max-width:50%;overflow:hidden;gap:1px;height:22px}
-#pyr .card.v4.rowm .pr{top:var(--nmh,27px);right:1px;max-width:52%;overflow:hidden;justify-content:flex-end;gap:1px;height:22px}
-#pyr .card.v4.rowm .e1,#pyr .card.v4.rowm .e1.sh,#pyr .card.v4.rowm .e1.vp,#pyr .card.v4.rowm .e1.sc{height:21px;font-size:13px;padding:0 3px 0 1px;gap:0}
-#pyr .card.v4.rowm .tx,#pyr .card.v4.rowm .or{font-size:13px;padding:1px 3px}
 /* W611: effect chips are never clipped (the +1 badge was cut 3px) and never sit under the price chip */
-#pyr .card.v4.rowm .ef,#pyr .card.v4.flat .ef{overflow:visible;min-height:24px;height:auto;padding:1px 0;box-sizing:border-box}
-#pyr .card.v4.rowm .ef{max-width:46%}#pyr .card.v4.rowm .pr{max-width:52%;z-index:3}
-#pyr .card.v4.rowm .pr .fr{font-size:13px;padding:0 4px;line-height:21px}
-#pyr .card.v4.rowm.sm .pr .fr{font-size:13px;padding:0 2px;letter-spacing:-.04em}#pyr .card.v4.rowm.sm .e1{font-size:13px;padding:0 1px 0 0}#pyr .card.v4.rowm.sm .e1 .art{width:14px;height:14px;flex-basis:14px}
 /* overlapped (cov) rows: the strip under the name is ONE line; the price of a card you cannot take yet is not shown (a hidden card's text must not sit under the row below) */
-#pyr .card.v4.rowm.cov .pr{display:none}
-#pyr .card.v4.rowm.cov .ef{flex-wrap:nowrap;max-width:calc(100% - 4px);height:22px;min-height:0}
-#pyr .card.v4.flat .ef,#pyr .card.v4.rowm .ef{z-index:2}
-#pyr .card.v4 .e1.has-art,#pyr .card.v4 .tx{position:relative;z-index:1}
-#pyr .card.v4.rowm .e1 .art{width:16px;height:16px;flex-basis:16px}
-#pyr .card.v4.rowm .pr .c1,#pyr .card.v4.rowm .pr .fr{height:21px;font-size:13px;padding:0 3px 0 1px;gap:0}
-#pyr .card.v4.rowm .pr .fr{color:#eafff0;font-size:13px}
-#pyr .card.v4.rowm .c1 .art{width:15px;height:15px}
 /* W607 wonder draft: cost chips wrap in rows with the icon BESIDE the words, art keeps its aspect, nothing is cut, 4-up on wide screens, 44px+ targets */
 #draft{overflow-y:auto;overflow-x:hidden;grid-auto-rows:max-content;align-content:start;gap:8px;padding:6px;-webkit-overflow-scrolling:touch}
 #draft .wcard{min-height:44px;height:auto;overflow:hidden}
@@ -641,14 +539,13 @@ body>#hintbtn{display:none}
 @media (min-width:1000px){#s1{min-height:0}#s1 .plate{min-height:44px}#s1 .wt{height:40px;flex-basis:56px;width:56px}.strip .tab{min-height:52px}}
 .milrow{display:contents}
 @media (min-width:1000px){.milrow{display:flex;align-items:center;gap:12px;flex:0 0 auto}.milrow #mil{flex:1 1 60%;min-width:0}.milrow .tokrow{flex:0 1 auto;margin:0}}
-@media (min-width:1000px){#pyr .card .nm,#pyr .card .nm.t1,#pyr .card .nm.t2,#pyr .card .nm.t3,.strip .wt .wc,.strip .tab .emp,#mil .mend,#bank em,#lvls .btn,.rsec li{font-size:16px!important}}
+@media (min-width:1000px){.strip .wt .wc,.strip .tab .emp,#mil .mend,#bank em,#lvls .btn,.rsec li{font-size:16px!important}}
 /* W771 HUD diet (owner 24 Nov: "lot of detail around"). Always on screen: 2 score chips, How to play, Menu, Lessons, the one
    instruction line, the rival throne, your throne (plus the board: pyramid and war track). Log, All cards and the rival city move
    into the Menu / a tap on the rival plate; the age counter shows only as a danger warning; the token row only while you pick one. */
 .gx-bar [data-city],.gx-bar [data-gx=cardsd],.gx-bar [data-gx=logd]{display:none!important}
 #instr:not([data-d]) .trk,#instr[data-d=""] .trk{display:none!important}
-#bd:not(.tokpick):not(.tour) #tokrow{display:none!important}
-@media (min-width:1000px){#bd:not(.tokpick):not(.tour) .milrow #mil{flex:1 1 100%}}
+@media (max-width:999px){#bd:not(.tour) #tokrow{display:none!important}}
 /* W771 board tour: lesson 1 names each board region; the bubble sits next to the region, its arrow touching it */
 #tt-tour{position:fixed;inset:0;z-index:2147483000;cursor:pointer}
 #tt-tour .bub{transition:none!important;animation:none!important;position:fixed;box-sizing:border-box;padding:14px 16px 12px;border-radius:14px;background:#fff8e6;color:#2a1a0c;border:2px solid #f2c230;box-shadow:0 8px 28px rgba(0,0,0,.55);font:600 17px/1.35 system-ui,sans-serif}
@@ -673,11 +570,9 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 /* phone draft: centred in its space; when a lesson card takes the bottom, the art shrinks so no cost chip is cut */
 @media (max-width:999px){#bd.drafting #pyr{container-type:size}#draft{align-content:safe center}@container (max-height:380px){#draft .wcard>.art{height:36px;min-height:0}#draft .wcard .costs{gap:3px;padding:3px 4px 5px;min-height:0}#draft .wcard .chip{gap:3px;padding:2px 4px 2px 2px}}}
 /* wide: big pyramid cards get bigger names and chips */
-@media (min-width:1000px){#pyr .card.v4.lg .nm{font-size:19px!important}#pyr .card.v4.lg .e1,#pyr .card.v4.lg .tx{height:28px;font-size:19px;border-radius:14px}#pyr .card.v4.lg .e1 .art{width:24px;height:24px;flex-basis:24px}#pyr .card.v4.lg .c1,#pyr .card.v4.lg .c1.pay,#pyr .card.v4.lg .fr{font-size:19px}#pyr .card.v4.lg .c1 .art{width:22px;height:22px}}
 /* wide title: the column grows with the screen */
 @media (min-width:1600px) and (min-height:850px){#start{gap:16px}#start .lid{width:min(640px,58vh)}#start .lid h1{font-size:3.6rem}#start p{max-width:none;font-size:20px}
 #start .seg,#start .btn.go.big,#start .tgrid{max-width:min(640px,58vh);width:100%}#start .btn.go.big{font-size:1.6rem;min-height:68px}#start .seg .btn,#start .tgrid .btn,#start .tgrid .gxt-menu{font-size:19px!important;min-height:56px}#start .tgrid .btn span,#start .tgrid .gxt-menu span{font-size:17px}#start .tgrid{gap:12px}}
-
 /* critic fix: the dock only repeats the top line during the wonder draft and the board tour: drop it and release its space */
 .gx-app:has(#bd.drafting) .gx-dock,.gx-app:has(#bd.drafting) .gx-reopen,.gx-app:has(#bd.tour) .gx-dock,.gx-app:has(#bd.tour) .gx-reopen{display:none!important}
 #res p,#res p.sm{color:#cfd8dc;opacity:1}#res p.sm{font-size:15px}
@@ -727,10 +622,6 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 .strip .wt.dead .art{opacity:.35}
 .strip .tab,#s0 .tab{min-height:56px;padding:4px 5px;gap:4px;align-items:center;background:#e2cf9f!important;box-shadow:inset 0 1px 4px rgba(80,50,10,.45);overflow:hidden;cursor:pointer;border-radius:8px}
 .strip .tab .emp{font-size:16px;color:#4a3517;opacity:1}
-.stk,.strip .stk{position:relative;flex:0 1 46px;min-width:32px;width:46px;height:48px}
-.stk .mc{left:0;top:0;width:auto;right:8px;height:46px;border:2px solid var(--ink);border-top:9px solid var(--cc);border-radius:5px;background:#fff6dc;box-shadow:none;box-sizing:border-box}
-.stk>b{right:0;top:auto;bottom:0;background:var(--ink);color:#fff;font-size:15px;min-width:19px;box-sizing:border-box;text-align:center;border-radius:9px;padding:2px 4px;box-shadow:none}
-.stk.rs{--tk:34px;flex-basis:42px;display:flex;align-items:center}.stk .art.big{position:relative;display:block;width:36px;height:36px;background-size:contain}
 /* war track */
 #mil{height:46px;overflow:visible;background:var(--paper)!important;border-radius:10px;box-shadow:0 2px 0 var(--edge),0 4px 8px rgba(0,0,0,.4);cursor:pointer}
 #mil .cells{left:0;right:0;top:18px;height:26px;gap:0;border-radius:0 0 10px 10px;overflow:hidden}
@@ -742,18 +633,7 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 /* cards: a coloured frame = the kind of card; what it gives on top, what it costs below */
 .card.v4,.card.v4.down{background:var(--paper);border:3px solid var(--cc);border-radius:8px;color:var(--ink);box-shadow:0 1px 0 #5d4a26,0 3px 5px rgba(0,0,0,.45);filter:none!important;box-sizing:border-box}
 .card.v4.down{border-color:#fff3d2}
-.card.v4>.art{top:0;background-position:center}
-.card.v4 .nm,.card.v4[data-col] .nm{background:var(--cc);color:#fff;text-shadow:none;font-weight:800}
-.card.v4[data-col=yellow] .nm,.card.v4[data-col=grey] .nm{color:var(--ink)}
-.card.v4 .ef,#pyr .card.v4 .ef{left:0!important;right:0!important;max-width:none!important;padding:1px 2px!important;gap:1px;justify-content:center;background:var(--paper);min-height:0!important;height:auto!important;flex-wrap:nowrap!important;overflow:visible!important;opacity:1!important}
-.card.v4 .pr,#pyr .card.v4 .pr{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto;max-width:none!important;height:auto!important;display:flex!important;background:var(--paper2)!important;padding:1px 2px!important;gap:2px;justify-content:center!important;flex-wrap:nowrap!important;overflow:visible!important}
-.card.v4 .or{color:var(--ink);text-shadow:none;font-size:14px;margin:0 -1px}
-.card.v4 .fr,#pyr .card.v4 .fr{font-size:15px!important;color:#fff!important;background:#17633a!important;height:auto!important;line-height:1.3!important;padding:0 7px!important;letter-spacing:0!important;border-radius:6px}
-#pyr .card.plain .nm{display:none}#pyr .card.plain .ef{top:0!important;--tk:24px}#pyr .card.plain .pr{--tk:20px}
-#pyr .card.plain>.art{top:14px;bottom:10px}
-#pyr .card.named .nm,#pyr .card.named .nm.t1,#pyr .card.named .nm.t2,#pyr .card.named .nm.t3{font-size:15px;line-height:1.1;letter-spacing:-.01em;max-height:none;padding:2px 4px;top:0}
 #pyr .card.v4.cov{filter:none!important}#pyr .card.v4.cov::after{content:"";position:absolute;inset:0;background:rgba(43,29,14,.22);z-index:4;border-radius:4px}
-.card.v4.p-no .pr{background:#e9b9a8!important}
 .card.v4.av,.card.v4.av.p-free{box-shadow:0 0 0 3px #ffd34d,0 0 12px 4px rgba(255,211,77,.75),0 3px 5px rgba(0,0,0,.45)}
 .card.v4.av.dim{opacity:1;box-shadow:0 1px 0 #5d4a26,0 3px 5px rgba(0,0,0,.45)}
 .card.v4.sel{box-shadow:0 0 0 4px #fff,0 10px 16px rgba(0,0,0,.6)!important}
@@ -804,27 +684,23 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 #peek .pkt{font-size:16px}#peek .pkt td,#peek .pkt th{border-color:rgba(43,29,14,.25)}#peek .pkt .lead{color:#17633a}
 #peek.pkb .pk::before{display:none}#peek .pka.c{width:80px;height:104px}#peek .costs{display:flex;gap:4px;margin-top:6px;--tk:32px}
 .tkr{height:auto!important;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:14px}.tkr .art{width:56px;height:56px;background-size:contain;display:block}.tkr small{font-size:14px;line-height:1.2}
-.ref .card.v4 .ef{top:38px!important}.ref{--tk:24px}.ref .card .nm{font-size:14px}
+.ref{--tk:24px}
 #start .btn{font-size:16px!important}#start .seg .btn{font-size:16px!important}#start .tgrid .btn span,#start .tgrid .gxt-menu span{font-size:14px}#start p{font-size:16px;opacity:1}
 #res .rbx{background:var(--paper);color:var(--ink);border:0;box-shadow:0 3px 0 var(--edge),0 16px 40px rgba(0,0,0,.6)}#res{background:#4a2812!important}
 #res h2,#res p,#res p.sm,#res .line,#res .rwhy{color:var(--ink)!important}#res details.rtab summary{color:var(--you)}
 #res table{background:#fff6dc}#res td,#res th{color:var(--ink);border-color:rgba(43,29,14,.2)}
 #res .btn.alt{background:#fff6dc;color:var(--ink);box-shadow:inset 0 0 0 2px #7a5a2c}
 .tokrow .tok{border-color:#7a5a2c;background:var(--paper)}.tokrow .tl{color:#fff}
-@media (max-height:640px){.strip .tab,#s0 .tab{min-height:46px}.stk,.strip .stk{height:40px}.stk .mc{height:38px}.stk.rs{--tk:28px}#instr{min-height:44px;height:auto}#mil{height:42px}#mil .cells{height:22px}#mil #pawn{top:1px!important}}
+@media (max-height:640px){.strip .tab,#s0 .tab{min-height:46px}#instr{min-height:44px;height:auto}#mil{height:42px}#mil .cells{height:22px}#mil #pawn{top:1px!important}}
 @media (min-width:1000px){:root{--tk:28px}#instr{font-size:20px}#instr .tg,#instr[data-k] .tg{font-size:18px}
-.strip .plate .who,#s1 .plate .who{font-size:19px}.strip .sc6,.stk>b,.fr,.strip .wt.built::after,#mil .mend,#mil .mm,.zhd>span,#zoom .zb3 .zb small,.strip .wt .wc .tkn>b,.tkn>b,.or,#bankp em,.zwb>b,.gx-app.ttsheet .picker .tk .ds,.gx-app.ttsheet .picker .tk .go,.tkr,.tkr small,.ref .card .nm,#start .tgrid .btn span,#start .tgrid .gxt-menu span,#draft .wcard .costs em{font-size:16px}
+.strip .plate .who,#s1 .plate .who{font-size:19px}.strip .sc6,.fr,.strip .wt.built::after,#mil .mend,#mil .mm,.zhd>span,#zoom .zb3 .zb small,.strip .wt .wc .tkn>b,.tkn>b,.or,#bankp em,.zwb>b,.gx-app.ttsheet .picker .tk .ds,.gx-app.ttsheet .picker .tk .go,.tkr,.tkr small,#start .tgrid .btn span,#start .tgrid .gxt-menu span,#draft .wcard .costs em{font-size:16px}
 .strip .tab .emp{font-size:18px!important}#mil{height:52px}#mil .cells{top:21px;height:29px}#mil .tg{top:23px;font-size:16px;--tk:26px}#mil .mend,#mil .mm{line-height:18px}#mil #pawn{top:9px!important}
-.stk,.strip .stk{height:52px;flex-basis:60px;width:60px}.stk .mc{height:50px}.stk.rs{--tk:42px;flex-basis:56px}.strip .tab,#s0 .tab{min-height:60px;gap:10px}
+.strip .tab,#s0 .tab{min-height:60px;gap:10px}
 .strip .wt{height:48px;flex-basis:64px;width:64px}#s1 .wt{height:46px}
-#pyr .card.named .nm,#pyr .card.named .nm.t1,#pyr .card.named .nm.t2,#pyr .card.named .nm.t3{font-size:16px!important;white-space:nowrap;padding:1px 4px}
-#pyr .card.named .ef{top:20px!important;right:auto!important;border-radius:0 0 8px 0;--tk:26px}#pyr .card.named .pr{left:auto!important;border-radius:8px 0 0 0;--tk:24px}
-#pyr .card.lg.named .nm,#pyr .card.lg.named .nm.t1{font-size:19px!important}#pyr .card.lg.named .ef{top:24px!important;--tk:34px}#pyr .card.lg.named .pr{--tk:30px}
 #draft .wcard .costs{--tk:30px!important}#draft .wcard .tkn>b{font-size:19px}#bankp{--tk:40px;left:24px}#bankp .tkn+.tkn{margin-left:-28px}
 .zhd>b{font-size:20px}.zhd>span{font-size:18px}#peek .pkt,#peek p{font-size:18px}}
 /*RM*/@media (prefers-reduced-motion:reduce){.gx-app *,.pop-n,#zoom *{animation-duration:.01ms!important;transition-duration:.01ms!important}.pop-n{animation:none!important}}
 /* round 2 */
-.card.v4>.art,#pyr .card.v4.cov>.art,#pyr .card.v4.flat.cov>.art{filter:none!important}
 #pyr .card.down>.art{top:0!important;bottom:0!important;background-size:cover!important}
 .strip .wt .wc,.strip .wt .wc span{background:none!important}.strip .wt .wc .fr{background:#17633a!important}
 #draft .wcard .costs .art{border:0!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;height:var(--tk)!important}
@@ -832,7 +708,6 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 .gx-drawer{background:var(--paper)!important;color:var(--ink)}.gx-drawer h2,.gx-drawer h3,.gx-drawer h4,.gx-drawer li,.gx-drawer p,.gx-drawer-head h2{color:var(--ink)!important}
 .gx-drawer .btn.alt,.gx-drawer .gxt-menu{background:#fff6dc!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2px #7a5a2c}.gx-drawer .gx-x{background:#4a2c12;color:#fff}
 #rulesbox .rsec{border-color:rgba(43,29,14,.25)}#rulesbox .rsec li,#rulesbox .qr{font-size:16px}
-.ref .card.v4 .nm{min-height:36px;display:flex;align-items:center;box-sizing:border-box}.ref .card.v4 .ef{top:36px!important}
 .gx-app.ttsheet #msg,.gx-app.ttsheet #sub{display:none}
 .gx-dock .picker .tk{position:relative;padding-left:56px!important;min-height:52px!important}.gx-dock .picker .tk>.art{position:absolute;left:7px;top:50%;margin-top:-21px;width:42px;height:42px;background-size:contain}.gx-dock .picker .tk:not(:has(>.art)){padding-left:12px!important}
 .picker .tk small,.picker .tk .ds{font-size:15px!important;opacity:1!important}
@@ -847,16 +722,8 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 /* both cities: every pile is a small upright card with its colour frame; what the pile gives is printed on it */
 .strip .tab,#s0 .tab{min-height:48px;padding:1px 7px;gap:7px}.strip,#s0,#s1{padding:3px 6px;gap:3px}.strip .plate{min-height:42px}.strip .wt{height:40px}
 #instr{min-height:48px;padding-top:2px;padding-bottom:2px}
-.stk,.strip .stk,.stk.rs{flex:0 1 31px;width:31px;min-width:24px;height:44px;display:block}
-.stk .mc,.stk.rs .mc{position:absolute;inset:0;width:auto;height:auto;border:2px solid var(--cc);border-top-width:7px;border-radius:5px;background:#fff6dc;box-shadow:0 0 0 1px var(--ink);overflow:visible;font-style:normal}
-.stk .mc.p2{box-shadow:0 0 0 1px var(--ink),3px -2px 0 0 #fff6dc,3px -2px 0 1px var(--ink)}
-.stk .mc.p3{box-shadow:0 0 0 1px var(--ink),3px -2px 0 0 #fff6dc,3px -2px 0 1px var(--ink),6px -4px 0 0 #fff6dc,6px -4px 0 1px var(--ink)}
-.stk .mc>.art,.stk .mc>.art.big{position:absolute;inset:0;width:auto;height:auto;background-size:cover;background-position:center;border-radius:0 0 3px 3px}
-.stk .mv{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;height:19px;background:var(--paper);font:900 15px/19px inherit;font-size:15px;font-weight:900;color:var(--ink);--tk:19px}
-.stk>b{right:-6px;top:auto;bottom:-4px;font-size:14px;min-width:18px;padding:1px 3px;z-index:2}
 /* the rival's city lies on the table too: beside the name without wonders, under it with wonders */
 #s1 .tab{display:flex;min-height:40px;padding:0 7px}#s1 .plate{min-height:38px}#s1 .wt{height:36px}
-#s1 .stk{height:36px;flex-basis:27px;width:27px}#s1 .stk .mc{border-top-width:5px}#s1 .stk .mv{height:17px;line-height:17px;--tk:17px}
 #s1 .tab:has(.emp){display:none}
 #s1.nowon{flex-direction:row;align-items:center}#s1.nowon .plate{flex:0 0 auto}#s1.nowon .tab{flex:1 1 0;min-width:0}
 /* the wonder draft: four fixed places; a taken wonder leaves a gap, the others never move */
@@ -865,13 +732,12 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 #draft .wcard>.art,#draft[data-n] .wcard>.art{flex:1 1 40px;width:auto;min-height:34px;border-right:0;border-bottom:3px solid #7a5a2c}
 #draft .wcard .wb,#draft[data-n] .wcard .wb{flex:0 0 auto}
 #draft .wslot{border:2px dashed rgba(255,243,210,.4);border-radius:12px}
-@media (min-width:1000px){.strip .tab,#s0 .tab{min-height:64px;gap:12px;padding:4px 10px}.stk,.strip .stk,.stk.rs{flex-basis:40px;width:40px;height:56px}.stk .mv{height:24px;font-size:18px;--tk:24px}.stk>b{font-size:16px}#s1,#s1.nowon{flex-direction:row;align-items:center;gap:14px}#s1 .plate{flex:0 0 auto}#s1 .tab{min-height:56px;flex:1 1 0;min-width:0}#s1 .wrow{order:2}#s1 .stk{height:50px;width:36px;flex-basis:36px}#s1 .stk .mv{height:21px;font-size:16px;--tk:21px}}
+@media (min-width:1000px){.strip .tab,#s0 .tab{min-height:64px;gap:12px;padding:4px 10px}#s1,#s1.nowon{flex-direction:row;align-items:center;gap:14px}#s1 .plate{flex:0 0 auto}#s1 .tab{min-height:56px;flex:1 1 0;min-width:0}#s1 .wrow{order:2}}
 @media (min-width:1000px){#draft,#draft[data-n]{display:grid!important;grid-template-columns:repeat(4,minmax(0,min(24%,48vh)))!important;grid-template-rows:minmax(0,min(94%,64vh));justify-content:center;align-content:center;gap:14px}#draft .wcard,#draft[data-n] .wcard{width:100%!important;max-width:none!important;flex:none!important;height:100%!important}}
-#tapgo,#tapskip{flex:0 0 auto;display:inline-flex;align-items:center;z-index:6;background:var(--paper);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;border:1px solid var(--ink);border-radius:999px;min-height:32px;padding:0 12px;box-shadow:0 2px 0 var(--edge);cursor:pointer}
-#tapgo{margin-left:auto}#tapskip{min-height:44px}
-@media (min-width:1000px){#tapgo,#tapskip{font-size:16px}}
-#tapgo[data-restkeep]{background:none;border:0;box-shadow:none;padding:0;gap:6px}
-#tapgo .ask{appearance:none;border:1px solid var(--ink);border-radius:999px;background:#e8b923;color:var(--ink);font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;cursor:pointer}
+#tapgo,#tapskip,#again{flex:0 0 auto;display:inline-flex;align-items:center;z-index:6;background:var(--paper);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;border:1px solid var(--ink);border-radius:999px;min-height:32px;padding:0 12px;box-shadow:0 2px 0 var(--edge);cursor:pointer}
+#tapgo,#tapskip,#again{margin-left:auto}#tapskip,#again{min-height:44px}#tapskip+#tapgo{margin-left:6px}
+.rvnew{outline:3px solid var(--riv)!important;outline-offset:2px;border-radius:7px}.cc.rvnew{outline-offset:-1px;z-index:3}#bd.fgcalm #bankp.bot em{display:none}
+@media (min-width:1000px){#tapgo,#tapskip,#again{font-size:18px}}
 .mrow .sp{margin:0;font-weight:700}
 /* the staged first game: what is not taught yet is not on the table */
 #bd.fgcalm .milrow,#bd.fgcalm .scis{display:none}
@@ -886,4 +752,68 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 #fgundo,.strip .fgk{flex:0 0 auto;width:auto}.strip .fgk{margin-left:auto}.strip .fgst{margin-left:auto}.strip .fgst+.fgk{margin-left:8px}
 @media (min-width:1000px){#draft .wcard>.art,#draft[data-n] .wcard>.art{flex:1 1 0!important;height:auto!important;max-height:none!important}#draft .wcard b{font-size:21px}#draft .wcard small{font-size:18px!important}#draft .wcard .wb{padding:10px 14px 14px;gap:6px}.strip .fgst{font-size:16px}.strip .fgk{font-size:16px;padding:0 18px}}
 #start .fgo{min-height:74px;font-size:22px!important}#start .fgo small{display:block;font-size:15px;font-weight:600}
+/* ===== one card, one face: table, flight, cities, lists. Name band, whole picture, gives (top left), needs (right), my price (bottom left) ===== */
+.card.face{--nmh:32px;--fi:#fff;overflow:hidden;padding:0}
+.card.face[data-col=yellow],.card.face[data-col=grey]{--fi:var(--ink)}
+.card.face>.art{inset:var(--nmh) 0 0;background-size:cover;background-position:center}
+.card.face .nm{position:absolute;left:0;right:0;top:0;height:var(--nmh);box-sizing:border-box;padding:0 3px;display:block;overflow:hidden;z-index:2;background:var(--cc);color:var(--fi);font-size:14px;line-height:15px;font-weight:800;letter-spacing:-.01em;hyphens:manual;-webkit-hyphens:manual}
+.card.face .nm.t1{letter-spacing:-.04em;padding:0 1px}.card.face .nm.t2,.card.face .nm.t3{letter-spacing:-.065em;padding:0}
+.card.face .ef,.card.face .mat,.card.face .pr{position:absolute;z-index:3;display:flex;align-items:center;gap:1px;padding:1px 2px;background:var(--paper);white-space:nowrap;--tk:20px}
+.card.face .ef{left:0;top:var(--nmh);border-radius:0 0 7px 0}
+.card.face .pr{left:0;bottom:0;border-radius:0 7px 0 0}.card.face .pr:has(.fr){padding:0;background:none}.card.face .pr .fr{font-size:14px;padding:0 5px;border-radius:0 7px 0 0}
+.card.face .mat{right:0;top:var(--nmh);flex-direction:column;align-items:flex-end;border-radius:0 0 0 7px;--tk:17px}
+.card.face .mat .tkn>b{font-size:14px;line-height:15px}
+.card.face.sm .ef{--tk:19px;gap:0}.card.face.sm .ef .or{display:none}.card.face.sm .ef .tkn+.or+.tkn{margin-left:-3px}
+.card.face.sm .mat{top:auto;bottom:0;border-radius:7px 0 0 0;--tk:16px}
+.card.face.sm .pr .fr{padding:0 3px;letter-spacing:-.04em}
+.card.face.p-no .pr{background:#e9b9a8}
+.card.v4.ghost{box-shadow:0 14px 22px rgba(0,0,0,.55)}
+.ref{grid-template-columns:repeat(auto-fill,104px);justify-content:space-between}.ref .rc{height:140px}.ref .card{position:relative;width:104px;height:140px;cursor:default}
+/* a short screen: the goods are told on the slip, the badges shrink */
+@media (max-width:999px){.card.face.tiny .ef,.card.face.tiny .pr{--tk:17px;padding:0 1px}.card.face.tiny .mat{display:none}.card.face.tiny .nm.t3{letter-spacing:-.1em}.card.face.tiny .pr .fr{font-size:14px;line-height:17px}}
+@media (min-width:1000px){.card.face .nm{font-size:16px;line-height:18px}.card.face{--nmh:38px}.card.face .ef,.card.face .pr{--tk:28px}.card.face .mat{--tk:22px}.card.face .mat .tkn>b,.card.face .pr .fr{font-size:16px}.card.face.low .mat{flex-direction:row;top:auto;bottom:0;border-radius:7px 0 0 0;--tk:19px}.card.face.tiny .ef,.card.face.tiny .pr{--tk:21px;padding:0 2px}.card.face.tiny .mat{--tk:17px;padding:0 1px}.card.face.tiny .pr .fr{line-height:19px}.card.face.lg .nm{font-size:19px;line-height:27px;padding:0 6px}.card.face.lg .ef,.card.face.lg .pr{--tk:36px}.card.face.lg .mat{--tk:28px}.card.face.lg .mat .tkn>b,.card.face.lg .pr .fr{font-size:18px}}
+/* the cities: every card I built lies there itself */
+/* the whole city is one button (a tap opens it); its cards fan over each other like on a table and take no taps of their own */
+.cc{pointer-events:none;position:relative;display:block;flex:0 1 40px;min-width:13px;height:46px}
+.strip .ccol{display:contents}.strip .ccol:last-of-type>.cc:last-child{flex-shrink:0}
+.cc>.card.mini{left:0;top:0;width:38px;height:46px;--nmh:4px;border-width:2px;border-radius:5px;cursor:inherit;box-shadow:0 0 0 1px var(--ink)}
+.card.mini .nm{font-size:0!important}.card.face.mini .mat,.card.face.mini .pr{display:none}
+.card.face.mini .ef{top:auto;bottom:0;border-radius:0 6px 0 0;padding:0 1px;gap:0;--tk:17px}.card.face.mini .ef .or{display:none}.card.face.mini .ef .tkn+.or+.tkn{margin-left:-6px}
+.cc[data-col=token]>.art{position:absolute;left:0;top:4px;width:38px;height:38px;border-radius:50%;background-size:cover;box-shadow:0 0 0 2px #7a5a2c}
+.strip .tab,#s0 .tab{gap:2px;padding:1px 5px;min-height:50px}#s1 .tab{min-height:42px;padding:0 5px}#s1 .cc{height:38px;flex-basis:33px}#s1 .cc>.card.mini{width:31px;height:38px}#s1 .cc[data-col=token]>.art{width:32px;height:32px;top:3px}
+.strip .wt .wn{display:none}
+@media (max-width:999px){#s1.nowon .pt,#s1.nowon .scis{display:none}}/* the rival's cards need the room; his symbols lie there on his green cards */
+/* the science bonuses lie in the free corner opposite the bank */
+#bonusp{position:absolute;right:10px;z-index:1;width:88px;min-height:44px;padding:2px;border:0;background:none;color:#fff;font:800 15px/1.1 inherit;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}#bonusp.top{top:10px}#bonusp.bot{bottom:10px}
+#bonusp>span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}#bonusp .art{position:relative;inset:auto;width:26px;height:26px;border-radius:50%;background-size:cover;box-shadow:0 0 0 2px #7a5a2c}#bonusp em{font-style:normal}
+#bonusp.slim{width:44px;right:0}#bonusp.slim.top{top:4px}#bonusp.slim.bot{bottom:4px}#bonusp.slim .art{width:40px;height:40px}#bonusp.slim em{position:absolute;right:3px;bottom:0;min-width:20px;border-radius:10px;background:var(--ink);line-height:20px}
+.bl{display:flex;gap:10px;align-items:center;margin:8px 0}.bl .art{flex:0 0 46px;height:46px;border-radius:50%;background-size:cover;box-shadow:0 0 0 2px #7a5a2c}.bl p{margin:0}
+#slip{display:none}
+/* the laptop: a wide table. My city left, the pyramid in the middle, the rival's city right; nothing changes size during a turn */
+.gx-app .gx-main{grid-template-columns:minmax(0,1fr)!important}
+@media (min-width:1000px){#bonusp{display:none}
+#bd:not(.drafting){max-width:none;display:grid;gap:10px;padding:10px 16px 14px;grid-template:"i i i" auto "m m m" auto "a p b" minmax(0,1fr) "a l b" auto/minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}
+#bd:not(.drafting)>#instr{grid-area:i}#bd:not(.drafting)>.milrow{grid-area:m;gap:20px}#bd:not(.drafting)>#pyr{grid-area:p;min-height:0}#bd:not(.drafting)>#s0{grid-area:a}#bd:not(.drafting)>#s1{grid-area:b}
+#bd:not(.drafting)>#instr{font-size:22px;height:56px}.ttchip .cd{font-size:16px!important}
+#bd:not(.drafting)>#slip{grid-area:l;display:flex;align-items:center;justify-content:center;gap:20px;height:124px;box-sizing:border-box;padding:0 16px;border:2px dashed rgba(255,243,210,.45);border-radius:14px;color:#fff3d2;font-size:20px;font-weight:600}
+#slip #again,#slip #tapgo,#slip #tapskip{margin:0;min-height:48px;padding:0 20px;font-size:18px}
+#bd:not(.drafting)>.strip{flex-direction:column!important;align-items:stretch!important;gap:12px;padding:12px;min-height:0;min-width:0}
+#bd:not(.drafting)>.strip .plate{flex:0 0 auto!important;flex-wrap:wrap;gap:8px 12px}#bd:not(.drafting)>.strip .plate>.pt{flex-basis:52px;width:52px;height:52px}#bd:not(.drafting)>.strip .who,#bd:not(.drafting)>.strip .coins{font-size:22px}
+#bd:not(.drafting)>.strip .wrow{order:5;flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
+#bd:not(.drafting)>.strip .wt{width:auto;min-width:0;height:78px}#bd:not(.drafting)>.strip .wt .wc{--tk:32px}#bd:not(.drafting)>.strip .wt .wc .tkn>b{font-size:18px}
+#bd:not(.drafting)>.strip .tab{display:flex!important;flex:1 1 0!important;min-height:0;align-items:stretch;gap:8px;padding:10px;position:relative;--cw:calc((100% - 40px)/6)}
+#bd:not(.drafting)>.strip .ccol{display:flex;flex-direction:column;flex:0 0 var(--cw);min-width:0;height:100%}
+#bd:not(.drafting)>.strip .cc{flex:0 1 52px;min-height:14px;width:100%;height:auto}#bd:not(.drafting)>.strip .ccol>.cc:last-child{flex:0 0 78px}
+#bd:not(.drafting)>.strip .cc>.card.mini{width:100%;height:78px}.card.face.mini .ef{--tk:24px}
+#bd:not(.drafting)>.strip .ccol.tks{position:absolute;right:10px;bottom:10px;flex-direction:row;gap:6px;width:auto;height:52px}#bd:not(.drafting)>.strip .ccol.tks>.cc{flex:0 0 52px;height:52px}#bd:not(.drafting)>.strip .ccol.tks .art{left:0;top:0;width:52px;height:52px}
+#bd:not(.drafting)>.milrow #mil{flex:1 1 0}.milrow .tokrow{gap:10px!important}.tokrow .tl{color:#fff3d2;font-weight:700;font-size:18px}.tokrow .tok{flex:0 0 52px;width:52px;height:52px}.tokrow .tok.gone{box-sizing:border-box;padding:0;border:2px dashed rgba(255,243,210,.45);background:none}
+#zoom .lift:has(.zone){flex-direction:row;align-items:center;gap:20px;padding:12px 18px}#zoom .lift .zhd{flex:1 1 50%}#zoom .lift .zb3{flex:1 1 50%}#zoom .zhd>.zone,#zoom .zhd>.zone.long{font-size:20px;line-height:1.25;letter-spacing:0}#zoom .zone>b{display:block;font-size:24px}
+#zoom .zhd{--tk:52px}#zoom .zcard .pay .art{width:52px;height:52px}#zoom .zcard .pay .tkn>b{font-size:26px}#zoom .zcard .pay.fr{font-size:22px;padding:8px 16px}
+#zoom .lift:has(.zone) .zb,#zoom .zb3 .zb{min-height:72px!important;height:72px!important;font-size:22px!important}#zoom .lift:not(:has(.zone)){flex-direction:row;align-items:center;gap:20px;padding:12px 18px}.zhd>b{font-size:24px}.zhd>span{font-size:20px}}
+@media (min-width:1600px){#bd:not(.drafting)>.strip .cc{flex-basis:70px}#bd:not(.drafting)>.strip .ccol>.cc:last-child{flex-basis:118px}#bd:not(.drafting)>.strip .cc>.card.mini{height:118px;--nmh:38px;border-width:3px}
+#bd.fgsmall:not(.drafting)>.strip .tab{--cw:calc((100% - 32px)/5)}#bd.fgsmall:not(.drafting)>.strip .cc{flex-basis:84px}#bd.fgsmall:not(.drafting)>.strip .ccol>.cc:last-child{flex-basis:146px}#bd.fgsmall:not(.drafting)>.strip .cc>.card.mini{height:146px}
+.strip .card.face.mini .nm{font-size:16px!important}.strip .card.face.mini .ef{top:var(--nmh);bottom:auto;border-radius:0 0 7px 0;--tk:28px}.strip .card.face.mini .pr{display:flex;--tk:26px}
+#bd:not(.drafting)>.strip .wt{height:96px}.strip .wt .wn{display:block;position:absolute;left:0;right:0;top:0;padding:1px 4px;border-radius:0;background:var(--paper);color:var(--ink);font-size:16px;font-weight:700;line-height:1.1;text-align:center;letter-spacing:-.02em}}
+@media (min-width:1000px) and (max-width:1599px){#bd:not(.drafting)>.strip .plate{gap:8px}#bd:not(.drafting)>.strip .plate>.pt{flex-basis:40px;width:40px;height:40px}.strip .fgk{padding:0 10px;margin-left:0!important}}
+@media (min-width:1000px) and (max-height:900px){#bd:not(.drafting)>#slip{height:92px}#bd:not(.drafting){gap:8px;padding:6px 12px 8px}#bd:not(.drafting)>.strip .wt{height:54px}#zoom .lift:has(.zone) .zb,#zoom .zb3 .zb{min-height:60px!important;height:60px!important;font-size:19px!important}#zoom .zhd>.zone,#zoom .zhd>.zone.long{font-size:18px;line-height:1.15}}
 </style></head>

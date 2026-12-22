@@ -8,9 +8,9 @@ let failed = false;
 const check = (name, ok, extra) => { if (!ok) failed = true; console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? ' ' + extra : '')); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function open(b, initAuto) {
+async function open(b, speed) {
   const ctx = await b.newContext({ viewport: { width: 402, height: 724 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
-  if (initAuto) await ctx.addInitScript(() => { try { localStorage.setItem('tt_auto', '1'); } catch (e) { } });
+  if (speed) await ctx.addInitScript(v => { try { localStorage.setItem('tt_speed', v); } catch (e) { } }, speed);
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto(FILE); await sleep(600);
   const tapSel = async s => { const r = await pg.locator(s).first().boundingBox(); await pg.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); };
@@ -55,8 +55,9 @@ async function open(b, initAuto) {
 (async () => {
   const b = await chromium.launch();
   try {
-    // ---- run 1: the rival waits for a tap
-    const A = await open(b, false), pg = A.pg;
+    await Promise.all([(async () => {
+    // ---- run 1: speed 'wait for my tap'
+    const A = await open(b, 'wait'), pg = A.pg;
     check('start: my turn', await A.settle());
     const rested = await A.playToRest();
     check('rest after rival move', rested);
@@ -86,8 +87,9 @@ async function open(b, initAuto) {
     check('no page errors (run 1)', A.errs.length === 0, A.errs.slice(0, 2).join('|'));
     await A.ctx.close();
 
-    // ---- run 2: tt_auto = 1, the game goes on without a tap
-    const C = await open(b, true), pg2 = C.pg;
+    })(), (async () => {
+    // ---- run 2: the default, the game goes on without a tap
+    const C = await open(b, ''), pg2 = C.pg;
     check('auto: start my turn', await C.settle());
     const base = await pg2.evaluate(() => TT_TEST.U.G.log.length);
     const end = Date.now() + 40000; let went = false;
@@ -98,8 +100,22 @@ async function open(b, initAuto) {
       await sleep(150);
     }
     check('auto: rival moved and I am back without a tap', went);
+    check('auto: no "Tap to go on"', !(await pg2.locator('#tapgo').count()));
+    // into the play phase, until the rival has moved and it is my turn
+    const back = async () => { const end = Date.now() + 25000; while (Date.now() < end) { const s = await pg2.evaluate(() => ({ c: TT_UI.canAct(), ph: TT_TEST.U.G.phase, n: TT_TEST.U.lastRival.length, p: TT_TEST.U.G.pend.length })); if (s.c && s.ph === 'play' && s.n && !s.p) return true; if (s.c) await C.myMove(); await sleep(120); } return false; };
+    check('auto: my turn after a rival move', await back());
+    const seen = await pg2.evaluate(() => { const r = [...document.querySelectorAll('.rvnew')].filter(e => e.offsetWidth).length, b = document.getElementById('again'), q = b && b.getBoundingClientRect(); return { r, h: q ? Math.round(q.height) : 0, G: JSON.stringify(TT_TEST.U.G), logs: TT_TEST.U.logs.length }; });
+    check('what the rival changed is ringed', seen.r > 0); check('"Show again" is there, 44 px', seen.h >= 44, seen.h + ' px');
+    await C.tapSel('#again'); await sleep(250);
+    check('the replay runs', await pg2.evaluate(() => !!TT_TEST.U.replay && !TT_UI.canAct()));
+    for (let k = 0; k < 150 && !(await pg2.evaluate(() => TT_UI.canAct())); k++) await sleep(100);
+    const after = await pg2.evaluate(() => ({ G: JSON.stringify(TT_TEST.U.G), logs: TT_TEST.U.logs.length, r: [...document.querySelectorAll('.rvnew')].length, act: TT_UI.canAct() }));
+    check('after the replay the table is the same', after.act && after.G === seen.G && after.logs === seen.logs && after.r === seen.r);
+    await C.myMove(); await sleep(60);
+    check('my move clears the rings', await pg2.evaluate(() => !document.querySelector('.rvnew') && !document.getElementById('again')));
     check('no page errors (run 2)', C.errs.length === 0, C.errs.slice(0, 2).join('|'));
     await C.ctx.close();
+    })()]);
   } catch (e) {
     failed = true; console.log('FAIL exception ' + e.message);
   }

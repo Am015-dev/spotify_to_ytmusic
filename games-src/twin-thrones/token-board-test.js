@@ -1,5 +1,5 @@
 // Real game, real touch: build a green card that makes a science pair (tap card -> Build), then take the progress token by
-// tapping the BOARD token row: the tokens glow, the first tap arms (Tap again), the second takes it. TW/TH env (default 375x667).
+// tapping it in the sheet over the pyramid: the first tap arms (Tap again), the second takes it. TW/TH env (default 375x667).
 const { chromium } = require('playwright');
 (async () => {
   const W = +(process.env.TW || 375), H = +(process.env.TH || 667), b = await chromium.launch();
@@ -21,14 +21,14 @@ const { chromium } = require('playwright');
   await tap('#c' + target); await tap('#zoom [data-a="build"]');
   for (let k = 0; k < 60 && !(await pg.evaluate(() => TT_TEST.U.G.pend[0] && TT_TEST.U.G.pend[0].type === 'token' && TT_UI.canAct())); k++) await pg.waitForTimeout(150);
   await pg.waitForTimeout(300);
-  const glow = await pg.locator('.tokrow .tok.pickable').count(), sheet = await pg.evaluate(() => document.querySelector('.gx-app').classList.contains('ttsheet'));
-  const t0 = await pg.locator('.tokrow .tok.pickable').first().getAttribute('data-tok');
-  await tap('.tokrow .tok.pickable >> nth=0');
-  const armed = await pg.evaluate(() => TT_TEST.U.tokArm), armCls = await pg.locator('.tokrow .tok.arm').count(), dockArm = await pg.locator('.picker .tk.arm').count(), stillPend = await pg.evaluate(() => TT_TEST.U.G.pend.length);
+  const glow = await pg.locator('#acts [data-token]').count(), sheet = await pg.evaluate(() => document.querySelector('.gx-app').classList.contains('ttsheet'));
+  const t0 = await pg.locator('#acts [data-token]').first().getAttribute('data-token');
+  await tap('#acts [data-token] >> nth=0');
+  const armed = await pg.evaluate(() => TT_TEST.U.tokArm), dockArm = await pg.locator('.picker .tk.arm').count(), stillPend = await pg.evaluate(() => TT_TEST.U.G.pend.length);
   if (process.env.SHOT) await pg.screenshot({ path: process.env.SHOT });
-  await tap('.tokrow .tok[data-tok="' + t0 + '"]'); await pg.waitForTimeout(600);
+  await tap('#acts [data-token="' + t0 + '"]'); await pg.waitForTimeout(600);
   const mine = await pg.evaluate(t => TT_TEST.U.G.players[0].tokens.includes(t), t0), sheetAfter = await pg.evaluate(() => document.querySelector('.gx-app').classList.contains('ttsheet'));
-  const ok = glow >= 3 && sheet && armed === t0 && armCls === 1 && dockArm === 1 && stillPend > 0 && mine && !sheetAfter && !errs.length;
-  console.log((ok ? 'PASS' : 'FAIL') + ' token-board ' + W + 'x' + H, JSON.stringify({ glow, sheet, armed, armCls, dockArm, mine, sheetAfter, errs }));
+  const ok = glow >= 3 && sheet && armed === t0 && dockArm === 1 && stillPend > 0 && mine && !sheetAfter && !errs.length;
+  console.log((ok ? 'PASS' : 'FAIL') + ' token-board ' + W + 'x' + H, JSON.stringify({ glow, sheet, armed, dockArm, mine, sheetAfter, errs }));
   await b.close(); process.exit(ok ? 0 : 1);
 })();

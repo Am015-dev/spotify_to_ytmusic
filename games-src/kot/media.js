@@ -91,17 +91,7 @@
     avatar:m=>{const f='cut-'+CUT[m]+'.webp';return (M.avatars||[]).indexOf(f)>=0?f:null}, // transparent character for the player bars
     cutout:m=>{const f='cut-'+CUT[m]+'.webp';return (M.cutouts||[]).indexOf(f)>=0?f:null}, // transparent board figure, or null => the built model
     portrait:c=>{const f=c&&c.portrait;return f&&pics.indexOf(f)>=0?f:null}, // file next to index.html; null => emoji
-    install(){
-      if(typeof GXC==='undefined'||this.done)return;this.done=true;
-      const scene=GXC.scene,boss=GXC.bossCard;
-      GXC.scene=function(lines,opts){
-        const def=opts&&opts.def,a=arguments,self=this;let k=null;
-        try{if(def&&window.CAMPAIGN){const c=window.CAMPAIGN.chapters.find(x=>x.id===def.id);
-          if(c&&lines===c.intro)k=chapKey(def,'intro');else if(c&&lines===c.outro&&def.id==='c10')k='crown-win'}}catch(e){}
-        return k?play(k).catch(()=>{}).then(()=>scene.apply(self,a)):scene.apply(self,a)};
-      GXC.bossCard=function(def){const a=arguments,self=this;
-        return (def&&def.boss?play(chapKey(def,'boss')):Promise.resolve()).catch(()=>{}).then(()=>boss.apply(self,a))};
-    }
+    /* before a stop of the journey: its own clip, then the boss's; each plays once, a missing one is skipped */
+    stopClips:def=>play(chapKey(def,'intro')).then(()=>def.boss?play(chapKey(def,'boss')):null).catch(()=>{})
   };
-  CCMedia.install();
 })();
