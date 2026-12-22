@@ -187,7 +187,7 @@ var WHP = (function () {
     if (k === 'keep') {
       P.step = 0; P.kept = t.kept || [];
       var left = (t.n || 4) - P.kept.length, km = by(function (m) { return m.t === 'keep'; });
-      var sug = U.keepOwn || left <= 0 ? null : suggestKeep(left);   // promised cards stay kept; the rest is suggested too
+      var sug = !G.scn || U.keepOwn || left <= 0 ? null : suggestKeep(left);   // journey: promised cards stay kept, the rest is suggested; a normal game marks nothing by itself
       km.forEach(use);
       if (sug) {   // first-time friendly: one suggested starting hand (AI pick), one tap; picking your own is opt-in
         P.only = P.kept.concat(sug);
@@ -199,6 +199,9 @@ var WHP = (function () {
       } else {
         multi(km, left, 'keep', function (n) { return n === 1 ? 'Keep this one' : 'Keep these ' + n; });
         P.prompt = 'Pick ' + left + ' cards to keep';
+        var np = (U.picks || []).length, fs = U.sug && U.sug === (U.picks || []).join() ? firstIn(U.picks).slice(0, narrow() ? 1 : 2) : [];
+        P.keepWhy = fs.length ? 'Marked: ' + fs.map(function (c) { return WHR.nm(c); }).join(' and ') + ' can move in first' : 'Keep ' + left + ' of these ' + km.length + ' cards' + (np ? ': ' + np + ' picked' : '');
+        if (!G.scn) P.alt.push({ label: 'Suggest', fn: function () { U.picks = suggestKeep(left) || []; U.sug = U.picks.join(); sfx('select'); render(); } });   // advice only when asked; the row keeps its place, so the map keeps its size
         P.sub = 'Tap to pick, tap again to put back.';
       }
     } else if (k === 'turn') {
@@ -309,8 +312,8 @@ var WHP = (function () {
       P.showDisp = true; P.prompt = k === 'dig' ? 'Throw away a display card' : 'Take a lit card';
     } else {
       // every other decision: a plain list of choices with their previews
-      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), sub: (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
-      P.prompt = k === 'assoc' ? 'Pick an association task' : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
+      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), card: m.t === 'keepOf' ? m.c : null, sub: (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
+      P.prompt = k === 'assoc' ? 'Pick an association task' : k === 'keepOf' ? 'Keep ' + t.keep + ' of ' + (t.pool.length > 1 ? 'these ' + t.pool.length + ' cards' : 'this 1 card') : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
       if (k === 'assoc') P.sub = 'Helpers free: ' + p.wFree;
     }
     L.forEach(function (m) { if (used.indexOf(m) < 0) { var lab = WHR.describe(G, m); if (m.t === 'sbreak') lab += ': ' + preview(m); P.alt.push({ label: lab, fn: function () { act(m); } }); } });
@@ -825,9 +828,10 @@ var WHP = (function () {
     gear.onclick = function () { T.style.zIndex = '40'; var m = $('#menubtn'); if (m) m.click(); };
     T.appendChild(gear);
     var box = el('div', 'wh-tbox');
-    var hero = pick ? null : (tall ? ['bg-start', 'bg-scene'] : ['bg-scene', 'bg-start']).map(WHART.url).filter(Boolean)[0];   // no owner title art: the zoo picture as a framed hero (owner 19 Dec: plain hex wall, top 60% empty)
-    T.classList.toggle('wh-hashero', !!hero);
-    if (hero) { var hi = document.createElement('img'); hi.className = 'wh-thero'; hi.alt = ''; hi.onerror = function () { hi.remove(); T.classList.remove('wh-hashero'); }; hi.src = hero; box.appendChild(hi); }   // art missing: drop the hero, the block centres
+    var fan = pick ? [] : ['a426', 'a406', 'a428'].filter(function (id) { return WHART.card(id); });   // no owner title art: three animals of the game as cards (4.12b: the landscape showed no animal)
+    T.classList.toggle('wh-hashero', !!fan.length);
+    if (fan.length) { var hf = el('div', 'wh-thero wh-tfan'); hf.setAttribute('aria-hidden', 'true');
+      fan.forEach(function (id) { var fc = el('div', 'wh-tcard'), im = document.createElement('img'); im.alt = ''; im.src = WHART.card(id); fc.appendChild(im); fc.appendChild(el('b', '', WHR.nm(id))); hf.appendChild(fc); }); box.appendChild(hf); }
     box.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven'));
     box.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.'));
     var cont = hasSave(), big = el('div', 'wh-bigs'), go = function () { T.hidden = true; document.body.classList.remove('wh-titleon'); };
@@ -986,7 +990,7 @@ var WHP = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   return {
     tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
-    sponsorWhy: sponsorWhy, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
+    sponsorWhy: sponsorWhy, animalWhy: animalWhy, noUse: noUse, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '', aiTap: !!(aiWait && aiWait.tap) }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };
