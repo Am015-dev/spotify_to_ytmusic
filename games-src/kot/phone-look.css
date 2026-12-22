@@ -142,7 +142,7 @@ html.ph.ph.ph #ob .obc.no .cost{background:#a3281d}
 html.ph.ph.ph #ob .obc .cost{font-weight:700;border-width:2px;line-height:30px;background:#12693b}
 html.ph.ph.ph #ob .obc.ok{box-shadow:0 0 0 3px #12a150,var(--lift)}
 html.ph.ph.ph #ob .obc b{font-size:15px;font-weight:700;letter-spacing:-.1px}
-html.ph-p.ph.ph #ob .obc .fx{font-size:14px;font-weight:400;line-height:1.15;-webkit-line-clamp:3}
+html.ph-p.ph.ph #ob .obc .fx{display:block;font-size:14px;font-weight:400;line-height:1.15;-webkit-line-clamp:none;overflow:visible}
 html.ph.ph.ph #ob .obbig,html.ph.ph.ph #ob .obbig:is(.K,.D,.C){border-width:2px;background:var(--paper);box-shadow:0 10px 26px rgba(31,23,48,.5);padding:12px 14px}
 html.ph.ph.ph #ob .obbig .ex{border:0;background:none;box-shadow:none;padding:0;color:#a3281d;font-weight:700}
 html.ph.ph.ph #ob .obbig .obbtns .btn{border-image:none;filter:none;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
@@ -211,3 +211,11 @@ html.ph.ph.ph .gx-drawer-head{padding:8px 12px 8px 28px;border-bottom:2px solid 
 html.ph.ph.ph .gx-drawer-head h2{font-size:22px}
 html.ph.ph.ph .gxc-act small{padding:0 30px}
 html.ph.ph.ph.ph #gxhset .btn{padding:0 12px;min-width:44px;border-width:2px;border-style:solid}
+/* 22 Dec faults: "You" on my monster and chip; the rival's step waits for a tap */
+html.ph .bm.you,html.ph .bm.who{background:#fffdf6;color:#1a1320;border:2px solid #1a1320;border-radius:8px;padding:2px 8px;font:900 14px/1.2 Nunito,sans-serif;white-space:nowrap}
+html.ph .bm.you{background:#ffd23f}
+#aiwait{position:fixed;left:0;right:0;top:56px;bottom:0;padding:0 8px 56px;z-index:35;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;cursor:pointer}
+#aiwait[hidden]{display:none}
+#aiwait span{background:#fffdf6;color:#1a1320;border-radius:8px;padding:8px 12px;font:800 16px Nunito,sans-serif}
+#aiwait button{min-height:44px;font-size:15px}
+html.ph.gxst-dock-top #bline{display:none}

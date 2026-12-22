@@ -62,6 +62,7 @@ html.camp #bar{min-height:98px}
 .tot.full b{color:#a01c22}
 #rival .col{min-height:39px}#rival .col .gm{width:20px;height:20px}#rival .col .tn{font-size:17px}
 .col.glow{border-color:var(--you);box-shadow:0 0 0 2px var(--you),0 0 0 5px var(--brass);z-index:2}
+.card.want{outline:5px solid #5fb0ff;outline-offset:1px;z-index:2}
 .col.src{border-color:var(--riv);box-shadow:0 0 0 3px var(--riv);z-index:2}
 .got{position:relative;z-index:2;border-radius:8px}.got.theirs{box-shadow:0 0 0 3px var(--riv)!important}.got.mine{box-shadow:0 0 0 3px var(--you)!important}
 .patn{display:inline-flex;align-items:center;gap:1px;font-weight:700;font-size:16px}.patn svg,.patn img{width:24px;height:24px;border-radius:50%}
@@ -81,7 +82,7 @@ html.camp #bar{min-height:98px}
 .card .cst{font-size:25cqw;gap:1cqw}.card .cst .gm{width:23cqw;height:23cqw}
 @container (min-width:92px){.card .hd{height:32cqw}.card .pt{font-size:22cqw;min-width:28cqw;height:28cqw}.card .bg,.card .bg2{width:29cqw;height:29cqw}.card .art{display:block}.card .md{top:34cqw}.card .md svg{width:18cqw;height:18cqw}.card .cst{font-size:19cqw}.card .cst .gm{width:19cqw;height:19cqw}.card .cost{left:6cqw}}
 .lsn{margin:8px 0 0;font-size:16px;font-weight:700}
-@container (max-width:91px){#pyr .card .art{display:block;left:auto;right:4cqw;top:41cqw;width:36cqw;height:24cqw}}
+@container (max-width:91px){#pyr .card .art{display:block;left:auto;right:1cqw;top:38cqw;width:54cqw;height:36cqw}}
 .card.can,.card.glow{box-shadow:0 0 0 3px var(--brass),0 3px 6px rgba(0,0,0,.5)}
 .card.rvp,.card.pick{box-shadow:0 0 0 4px var(--riv),0 6px 12px rgba(0,0,0,.55);transform:translateY(-3px);z-index:3}.card.pick{box-shadow:0 0 0 4px var(--you),0 6px 12px rgba(0,0,0,.55)}
 .card.hint,.cell.hint,.col.hint,#refillbtn.hint,.patc.hint,.resb.hint{animation:hintp .9s 2 ease-in-out}@keyframes hintp{50%{transform:translateY(-4px) scale(1.06)}}
@@ -177,7 +178,6 @@ body:has(#title:not([hidden])) #app{visibility:hidden}
 #obj b,#obj span{display:block}#obj span{font-size:14px;color:var(--mute)}#obj.bad{background:#fbdcd2}#obj.bad span{color:#8a1c12}
 .oa-pt{width:100%;height:100%;display:block}.gxc .oa-story-out{margin:2px 0 8px;text-align:center;font-style:italic}
 #coach{position:fixed;left:0;top:0;width:0;height:0;z-index:45}
-:root{--tutw:400px}html.tutcol #app.wide{right:var(--tutw)}html.tutcol #coach .twin{width:calc(var(--tutw) - 16px);max-height:calc(100vh - 16px);overflow:auto}html.tutcol #coach .twin .thead{cursor:default}
 #coach .tmap{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;overflow:visible}
 #coach .tmap line{stroke:#fff;stroke-width:2.5}#coach .tmap circle{fill:#fff}
 #coach .tleg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}#coach .tleg:empty{display:none}

@@ -2,7 +2,7 @@
 // Each lesson stacks a tiny real position on the real engine (engine.js, ui.js), gives ONE goal, and judges the real state.
 // Rule -> lesson:
 //   take a whole pocket, place all three ... pocket
-//   grey stacks up to 3 ..................... stack
+//   mountains stack up to 3, score beside one stack
 //   trunks first, then leaves (tree) ........ tree
 //   5 per field group of 2 or more .......... fields
 //   side A river: longest water line ........ river
@@ -47,19 +47,19 @@
   // ---- lessons: success judges the real state; fail names the consequence
   var lessons = [
     { id: 'pocket', title: 'Take a pocket', rule: 'Take one pocket, a whole pocket of 3 tokens, then place all three.', par: 5,
-      goal: 'Place three grey tokens in one turn.',
-      setup: function () { return stack({ pockets: [['water', 'field', 'build'], ['mount', 'mount', 'mount'], ['trunk', 'leaf', 'water']] }); },
+      goal: 'Place three mountain tokens in one turn.',
+      setup: function () { return stack({ pockets: [['water', 'field', 'build'], ['mount', 'mount', 'mount'], ['trunk', 'leaf', 'water']] }).then(function () { UI.hintMove = { t: 'take', i: 1 }; render(); }); },
       success: function () { return G && cnt(s0().board, 'mount') >= 3 && G.turn.hand.length === 0; },
-      fail: function () { return G && G.turn.took >= 0 && G.turn.took !== 1 ? 'That pocket has no three greys; a pocket is taken whole.' : false; },
-      hints: ['Look for the pocket with three grey tokens.', { say: 'Take the middle pocket: three greys. Then place all three.', target: '.pocket[data-pocket="1"]' }],
-      debrief: 'You took a whole pocket and placed all three greys.' },
-    { id: 'stack', title: 'Stack greys', rule: 'Grey stacks up to 3 on grey.', par: 4,
-      goal: 'Build one peak three high.',
-      setup: function () { return stack({ took: 0, hand: ['mount', 'mount', 'mount'] }); },
-      success: function () { return G && maxRun(s0().board, 'mount') >= 3; },
-      fail: function () { return G && G.turn.hand.length === 0 && maxRun(s0().board, 'mount') < 3 ? 'Grey stacks up to 3 on one hex; you spread them out.' : false; },
-      hints: ['Grey goes on grey. Keep placing on the same hex.', { say: 'Stack all three greys on one hex.', target: '#map .hx.glow' }],
-      debrief: 'Three greys on one hex make a peak of 3.' },
+      fail: function () { return G && G.turn.took >= 0 && G.turn.took !== 1 ? 'That pocket has no three mountain tokens; a pocket is taken whole.' : false; },
+      hints: ['Look for the pocket with three mountain tokens.', { say: 'Take the middle pocket: three mountains. Then place all three.', target: '.pocket[data-pocket="1"]' }],
+      debrief: 'You took a whole pocket and placed all three mountain tokens.' },
+    { id: 'stack', title: 'Stack mountains', rule: 'Mountains stack up to 3, and score only next to another mountain.', par: 4,
+      goal: 'Score 8 points with mountains.',
+      setup: function () { return stack({ board: { '2,2': ['mount'] }, took: 0, hand: ['mount', 'mount', 'mount'] }); },
+      success: function () { return G && E.score(s0()).mounts >= 8 && G.turn.hand.length === 0; },
+      fail: function () { return G && G.turn.hand.length === 0 && E.score(s0()).mounts < 8 ? (maxRun(s0().board, 'mount') >= 3 ? 'A mountain alone scores 0. It must touch another mountain.' : 'Stack three on one hex: 3 high is worth 7.') : false; },
+      hints: ['A mountain scores only beside another. Build up next to the one on the board.', { say: 'Stack two on the mountain, then one on a neighbour: 7 + 1 is 8.', target: '#map .hx.glow' }],
+      debrief: 'A peak of 3 beside another mountain scores 7, and the neighbour adds 1: 8.' },
     { id: 'tree', title: 'Grow a tree', rule: 'Leaves go on 0-2 trunks; a tree of height 2 scores 3.', par: 4,
       goal: 'Grow a tree worth 3 points.',
       setup: function () { return stack({ took: 0, hand: ['trunk', 'trunk', 'leaf'] }); },

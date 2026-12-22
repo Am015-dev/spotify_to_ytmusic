@@ -6,8 +6,8 @@ Load skills boardgame-builder, fun-game-design, impeccable. Build: `python3 scri
    touch before editing (the pictures named there are not in the repo). Cannot reproduce = say so, change nothing.
 2. The lesson (keep the lessons you have; the staged first game of chapter 2 is on trial in twin-thrones only): the first sentence says how the whole game is won; each step names the ACTION; the card never covers or
    squeezes the board, the target or the status line, also not at the moment of success. Easily found from the title.
-3. The rival (4.5): every rival MOVE (not each tiny step; at most 2 taps per rival turn) is pointed at, moved, said in one line, then waits for a tap anywhere with a small "Tap to go on" at
-   the table edge. "Skip to my turn" and Menu > Speed stay. No timer by default.
+3. The rival (4.5, read it again, it changed on 22 Dec at noon): one move after the other, each pointed at, moved, said in one line, resting 1.5 s; what he
+   changed stays ringed until my move; at most ONE stop per rival turn; no "Continue" among my action buttons.
 4. Every changed number says why (3.3). One name per thing (4.2). A refused tap says the reason (2.7).
 5. Keep the strength named under "Copy". Do not add a new layer or file on top: change the owner of the code.
 The Bug button is a test tool: leave it. Shared shell code: do not edit, report it.
