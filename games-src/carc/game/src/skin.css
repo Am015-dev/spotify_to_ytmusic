@@ -438,6 +438,7 @@ html .seat.cur,html.sk .seat.cur{border-color:var(--c);opacity:1}
 #seats .seat b,html.sk #seats .seat b{font:800 25px/.95 var(--ff)!important;border:0;text-align:right;min-width:0;flex:0 0 auto}
 #seats .seat .sl2{display:flex;margin:0;gap:2px}#seats .seat .sl2 .fi,#seats .seat .sl2 .ic{width:22px;height:22px}#seats .seat .gd{display:inline-flex;align-items:center;font:800 14px/1 var(--ff)}
 #seats[data-n="3"] .sl2 .fi,#seats[data-n="4"] .sl2 .fi{display:none}
+#seats .sl2:has(.fi:nth-child(3)) .fi{display:none}   /* every set at once: the score needs the room, the pieces lie on the mat and in the tray */
 @media(max-width:699px){#top .tbtn{display:none!important}#seats[data-n="4"] .seat .nm{display:none!important}#seats:has(.seat:nth-child(3)) .seat,html.sk #seats:has(.seat:nth-child(3)) .seat{flex:1 1 0;gap:2px;padding:0 5px 0 1px;border-width:3px}#seats[data-n="4"],#seats[data-n="3"]{gap:4px!important}#seats:has(.seat:nth-child(3)) .seat .fl{display:block!important;flex-basis:32px;width:32px;height:36px}#seats:has(.seat:nth-child(3)) .seat .fl .fi{width:28px;height:28px}#seats:has(.seat:nth-child(3)) .seat .fl em{right:-1px}#seats:has(.seat:nth-child(3)) .seat b{font-size:20px!important}#seats:has(.seat:nth-child(3)) .seat .nm{max-width:none!important}#seats[data-n="4"] .seat .sl2,#seats[data-n="3"] .seat .sl2{display:none}}
 @media(min-width:1024px){#seats .seat .nm,html.sk #seats .seat .nm,#seats .seat .fl em{font-size:16px!important}html .seat,html.sk .seat,html .seat.cur,html.sk .seat.cur{flex-basis:190px}}
 html.sk #top #left{color:#fff3dc}html.sk #top #left b{background:#2b1a0d;padding:0 4px;font:800 20px/1 var(--ff)!important;color:#fff3dc}
@@ -457,10 +458,10 @@ html.sk #hand{min-height:132px;gap:14px;padding-top:10px;padding-bottom:calc(12p
 @media(max-width:699px){html.sk #hand{width:calc(100% + 76px);margin:0 -38px;border-image-width:0 38px}}
 .slot{width:108px;height:108px;border-radius:8px;border:2px dashed rgba(255,226,166,.45);background:rgba(0,0,0,.22)}
 /* own rule of one journey stop: the coming tile lies open beside the count, on the phone in the free corner of the tray */
-#left .nextt{display:inline-flex;align-items:center;gap:6px}
+#left:has(.nextt){opacity:1}#left .nextt{display:inline-flex;align-items:center;gap:6px}
 #left .nextt em{font:700 16px/1 var(--ff);font-style:normal;color:#fff3dc;text-shadow:0 1px 2px #1a0e05}
 #left .nextt svg{width:46px;height:46px;border-radius:4px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
-@media(max-width:1023px){#left .nextt{position:fixed;z-index:6;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:3px}#left .nextt svg{width:58px;height:58px}}
+@media(max-width:1023px){#left .nextt{position:fixed;z-index:60;pointer-events:none;right:16px;top:calc(72px + env(safe-area-inset-top,0px))}#left .nextt svg{width:46px;height:46px}}
 #htile.sent{opacity:.15}
 #hturn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:72px;min-height:88px;padding:4px;border:2px solid #b5883a;border-radius:12px;background:#f6e6c2;color:#2a1608;font:800 16px/1.1 var(--ff)}
 #hturn[hidden]{display:none}.tarr{display:grid;place-items:center;width:52px;height:52px;background:url(media/ui-rotate-btn.webp) center/contain no-repeat}.tarr svg{width:40px;height:40px;stroke:#fff6dc;stroke-width:3;filter:drop-shadow(0 0 1px #2a1608) drop-shadow(0 1px 2px #2a1608)}
