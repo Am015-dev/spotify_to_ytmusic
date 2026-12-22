@@ -30,7 +30,7 @@ function campAfter(def, r) {
 }
 function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); GXC.open(); }
 function campOn() { return !!(UI.camp && typeof GXC !== 'undefined' && GXC.active()); }
-{ const _ng = newGame; newGame = function (mode, o) { if (!(o && o.camp)) UI.camp = null; return _ng.apply(this, arguments); }; }
+{ const _ng = newGame; newGame = function (mode, o) { UI.camp = (o && o.camp) || null; return _ng.apply(this, arguments); }; }
 const CAMP_TELL = GXStory.hooks({ how: (def, r) => r.stars === 3 ? 'big' : r.stars === 1 && campMetrics(G).brakeMargin === 0 ? 'close' : '' });
 
 // ---- the hangar: miles, three paint jobs, three pieces of kit
@@ -72,7 +72,7 @@ function campInit() {
     journey: Object.assign({}, window.FA_PLACE, {
       markName: 'star', done: 'The route stays open.', figure: c => c ? FAS.picture(c) : null, me: () => campPlane(PAINT[hangar().paint].c),
       mark: on => `<path d="M12 1.6l3.1 5.9 6.7 1-4.8 4.6 1.1 6.4L12 16.4l-6.1 3.1L7 13.1 2.2 8.5l6.7-1z" fill="${on ? '#f2b01e' : '#d3dbe2'}" stroke="${on ? '#8d5c00' : '#8fa0af'}" stroke-width="1.4" stroke-linejoin="round"/>`,
-      strength: d => d.setup.role ? 'Ravi flies as Pilot, you are the Co-pilot' : 'You fly as Pilot, Ravi is your Co-pilot', lostLine: () => 'No landing this time. The runway is still there.',
+      strength: d => d.setup.role ? 'Ravi flies as Pilot, you are the Co-pilot' : 'You fly as Pilot, Ravi is your Co-pilot', lostLine: () => G && G.result && G.result.win ? 'Landed, but the wings tilted more than 1 on the way.' : (G && G.result && lossText(G.result)) || 'No landing this time.',
       levelSetup: d => { d.opponent.aiLevel = 'normal'; }, startLine: campHelpText, showReward: u => u.type === 'table' || u.type === 'cardback',
       beforeStop: CAMP_TELL.beforeStop, afterStop: campAfter,
       buttons: () => [btn('The tape', campTape), btn('Hangar', campHangar)]

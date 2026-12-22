@@ -22,7 +22,6 @@
 "r3":{"bg":"office","cast":"voss@20 ines@44 pell@66 ravi@88","lines":[
 "ines: It is you on the tape, Chief. Who is he? | ines!point",
 "voss(flat): Fuel?",
-"ines(cross): Chief.",
 "voss(sad): We flew this route first. Kestrel One, twenty-one landings in a month. | ~voss",
 "pell: And the last one? The page is gone. | pell>form",
 "voss: Mice. | voss!shrug",
@@ -31,7 +30,6 @@
 "pell(sad): Oh dear. This is worse than flying. | pell!hide"]},
 "r4":{"bg":"night","cast":"voss@22 ines@46 ravi@68 pell@88","lines":[
 "ines: He has kept the ninth line free for thirty-one years, Chief.",
-"voss(cross): He has kept the valley shut. That is not the same. | voss!hips",
 "pell: Form nine needs a witness at the last landing. It says: one chief pilot. | pell>form",
 "voss: It says nothing of the kind.",
 "pell(sly): It does now. | pell!nod",
