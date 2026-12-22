@@ -1,0 +1,389 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/redline-rally/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-22T14:03:03.218Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "resolve",
+   "round": 1,
+   "track": "sunline",
+   "laps": 1,
+   "seed": 1354036431,
+   "over": false,
+   "cars": [
+    {
+     "seat": 0,
+     "pos": 11,
+     "gear": 2,
+     "hand": [
+      "X",
+      "X",
+      "2",
+      "u:zero",
+      "4",
+      "1",
+      "3"
+     ]
+    },
+    {
+     "seat": 1,
+     "pos": 0,
+     "gear": 1,
+     "hand": [
+      "2",
+      "1",
+      "3",
+      "4",
+      "1",
+      "X",
+      "X"
+     ]
+    },
+    {
+     "seat": 2,
+     "pos": 9,
+     "gear": 2,
+     "hand": [
+      "1",
+      "1",
+      "3",
+      "2",
+      "4",
+      "u:zero",
+      "X"
+     ]
+    },
+    {
+     "seat": 3,
+     "pos": 13,
+     "gear": 3,
+     "hand": [
+      "u:zero",
+      "1",
+      "1",
+      "X",
+      "2",
+      "3",
+      "2"
+     ]
+    },
+    {
+     "seat": 4,
+     "pos": 7,
+     "gear": 2,
+     "hand": [
+      "3",
+      "3",
+      "1",
+      "2",
+      "4",
+      "X",
+      "X"
+     ]
+    }
+   ],
+   "lastLog": []
+  },
+  "G": {
+   "v": 1,
+   "track": "sunline",
+   "laps": 1,
+   "rs": 1354036431,
+   "cars": [
+    {
+     "i": 0,
+     "col": 0,
+     "upg": [],
+     "sup": [
+      "zero",
+      "five"
+     ],
+     "xh": 1,
+     "name": "You",
+     "drv": "",
+     "human": true,
+     "deck": [
+      "1",
+      "3",
+      "2",
+      "3",
+      "X",
+      "u:five",
+      "2"
+     ],
+     "hand": [
+      "X",
+      "X",
+      "2",
+      "u:zero",
+      "4",
+      "1",
+      "3"
+     ],
+     "disc": [
+      "H",
+      "1",
+      "4",
+      "4"
+     ],
+     "played": [],
+     "eng": 6,
+     "gear": 2,
+     "pos": 11,
+     "plan": null,
+     "tie": 5,
+     "stats": {
+      "heat": 1,
+      "spins": 0,
+      "slips": 0,
+      "boosts": 1
+     },
+     "pl2": null
+    },
+    {
+     "i": 1,
+     "col": 1,
+     "upg": [],
+     "sup": [
+      "zero",
+      "five"
+     ],
+     "xh": 1,
+     "name": "Juno Vega",
+     "drv": "juno",
+     "human": false,
+     "deck": [
+      "4",
+      "H",
+      "u:zero",
+      "u:five",
+      "X",
+      "2",
+      "3",
+      "1",
+      "X",
+      "X",
+      "1"
+     ],
+     "hand": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "disc": [],
+     "played": [],
+     "eng": 6,
+     "gear": 1,
+     "pos": 0,
+     "plan": {
+      "gear": 3,
+      "cards": [
+       "2",
+       "3",
+       "4"
+      ],
+      "boost": false,
+      "idx": [
+       1,
+       2,
+       6
+      ]
+     },
+     "tie": 4,
+     "stats": {
+      "heat": 0,
+      "spins": 0,
+      "slips": 0,
+      "boosts": 0
+     }
+    },
+    {
+     "i": 2,
+     "col": 2,
+     "upg": [],
+     "sup": [
+      "zero",
+      "five"
+     ],
+     "xh": 1,
+     "name": "Pia Rask",
+     "drv": "pia",
+     "human": false,
+     "deck": [
+      "4",
+      "3",
+      "X",
+      "1",
+      "X",
+      "u:five",
+      "2",
+      "2"
+     ],
+     "hand": [
+      "1",
+      "1",
+      "3",
+      "2",
+      "4",
+      "u:zero",
+      "X"
+     ],
+     "disc": [
+      "4",
+      "3"
+     ],
+     "played": [],
+     "eng": 7,
+     "gear": 2,
+     "pos": 9,
+     "plan": null,
+     "tie": 6,
+     "stats": {
+      "heat": 0,
+      "spins": 0,
+      "slips": 0,
+      "boosts": 0
+     },
+     "pl2": null
+    },
+    {
+     "i": 3,
+     "col": 3,
+     "upg": [],
+     "sup": [
+      "zero",
+      "five"
+     ],
+     "xh": 1,
+     "name": "Oto Lind",
+     "drv": "oto",
+     "human": false,
+     "deck": [
+      "X",
+      "H",
+      "4",
+      "2",
+      "3",
+      "X",
+      "4",
+      "4"
+     ],
+     "hand": [
+      "u:zero",
+      "1",
+      "1",
+      "X",
+      "2",
+      "3",
+      "2"
+     ],
+     "disc": [
+      "H",
+      "u:five",
+      "3",
+      "1"
+     ],
+     "played": [],
+     "eng": 5,
+     "gear": 3,
+     "pos": 13,
+     "plan": null,
+     "tie": 8,
+     "stats": {
+      "heat": 1,
+      "spins": 0,
+      "slips": 1,
+      "boosts": 0
+     },
+     "pl2": null
+    },
+    {
+     "i": 4,
+     "col": 4,
+     "upg": [],
+     "sup": [
+      "zero",
+      "five"
+     ],
+     "xh": 1,
+     "name": "Dax Orrin",
+     "drv": "dax",
+     "human": false,
+     "deck": [
+      "X",
+      "2",
+      "4",
+      "1",
+      "u:five",
+      "3",
+      "1",
+      "u:zero"
+     ],
+     "hand": [
+      "3",
+      "3",
+      "1",
+      "2",
+      "4",
+      "X",
+      "X"
+     ],
+     "disc": [
+      "2",
+      "4"
+     ],
+     "played": [],
+     "eng": 7,
+     "gear": 2,
+     "pos": 7,
+     "plan": null,
+     "tie": 7,
+     "stats": {
+      "heat": 0,
+      "spins": 0,
+      "slips": 0,
+      "boosts": 0
+     },
+     "pl2": null
+    }
+   ],
+   "round": 1,
+   "phase": "resolve",
+   "pend": null,
+   "order": [
+    0,
+    2,
+    4,
+    3,
+    1
+   ],
+   "ri": 4,
+   "adr": [
+    3,
+    1
+   ],
+   "tick": 9,
+   "over": false,
+   "rank": [],
+   "finN": 0,
+   "diff": "easy",
+   "hot": false,
+   "upg": false,
+   "drafting": false,
+   "pool": null,
+   "cl": 0,
+   "cmp": null,
+   "wx": "dry",
+   "sup": true
+  }
+ }
+}
