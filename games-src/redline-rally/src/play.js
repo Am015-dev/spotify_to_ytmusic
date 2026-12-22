@@ -61,7 +61,7 @@ function planInfo() {   /* what the cards on my mat would do */
 function outcome(c, from, to, speed, ul, eng, about, more) {   /* corners on the way with their price, and the place where the car would rest */
   var tk = T(G), ks = cornersIn(G, from, to), left = eng, tags = [], spin = null, paid = 0;
   ks.forEach(function (k) {
-    if (spin) return; var need = Math.max(0, speed - k.limit - ul), kk = tk.list.filter(function (q) { return q.idx === k.idx; })[0], t = 'Limit ' + (k.limit + ul) + ', you go ' + about + speed + ': ';
+    if (spin) return; var need = Math.max(0, speed - k.limit - ul), kk = tk.list.filter(function (q) { return q.idx === k.idx; })[0], t = 'Limit ' + (k.limit + ul) + (about ? ', ' + about : ', you go ') + speed + ': ';
     if (need > left) { spin = k; tags.push(cornerTag(kk, t + 'you spin!', 'bad')); } else { left -= need; paid += need; tags.push(cornerTag(kk, t + (need ? need + ' heat' : 'fine'), need ? 'bad' : 'good')); }
   });
   if (!ks.length) { var nc = nextCorner(to), n0 = nextCorner(from); if (nc && n0) { kk = tk.list.filter(function (q) { return q.idx === (from + n0.d) % tk.N; })[0]; tags.push(cornerTag(kk, plural(from + n0.d - 1 - to + 1, 'space') + ' to the corner', 'name')); } }
@@ -76,7 +76,7 @@ function drawPlan() {
   drawMat({ gear: UI.gear, from: c.gear, opts: opts, cards: h, sum: q ? (q.nx ? q.base + '+?' : q.speed) : '', paid: cost, acts: '<button class="btn go" id="goB"' + (full ? '' : ' disabled') + '>' + (full ? 'Ready' : 'Lay ' + (need - UI.sel.length) + (UI.sel.length ? ' more' : '')) + '</button>' });
   if (UI.hint) { var hb = $('#gears .g' + UI.hint.gear); if (hb) hb.classList.add('hint'); }
   drawHand({ sel: UI.sel, live: true, hint: UI.hint && UI.hint.idx }); where();
-  if (q && full && !stall) { ghost({ i: c.i, from: c.pos, to: q.rest }); setTags(q.tags); }
+  if (q && full && !stall) { ghost({ i: c.i, from: c.pos, to: q.rest }); setTags(q.tags); lookAt(c.pos, q.rest, 500); }
   else { ghost(null); var nc = nextCorner(c.pos), kk = nc && T(G).list.filter(function (z) { return z.idx === (c.pos + nc.d) % T(G).N; })[0]; setTags(kk ? [cornerTag(kk, 'Limit ' + nc.limit + ', ' + nc.d + ' ahead', 'name')] : []); }
   if (UI.note) { say(UI.note, 'warn'); UI.note = ''; }
   else if (stall && full) say('Too few cards: you would not move, and drop to gear 1.', 'warn');
@@ -134,7 +134,7 @@ async function startRound() {
   G.order.forEach(function (i) { var p = G.cars[i].plan; if (!p) return; UI.vis[i].gear = p.gear; UI.vis[i].cards = p.cards.map(function () { return { back: 1 }; }); });   /* everybody's stick and face-down cards, at the same moment */
   UI.last = { vis: JSON.parse(JSON.stringify(UI.vis)), turns: [] };
   if (G.cars.length > 1) { say('Everyone has chosen.'); drawRivals(); drawMat({}); drawHand(); await wait(900); if (off()) return; $('#mapw').insertAdjacentHTML('beforeend', '<div id="reveal"><b>Reveal!</b></div>'); sfx('go'); await wait(1000); if ($('#reveal')) $('#reveal').remove(); if (off()) return; } else { drawMat({}); drawHand(); }
-  $('#game').classList.toggle('moving', G.cars.length > 1); if (!UI.stage || UI.stage.n > 2) sideB('Skip to my turn', function () { UI.skip = true; UI.hurry = true; $('#againB').hidden = true; }); return driveResolve(null, g0, tok);
+  $('#game').classList.toggle('moving', G.cars.length > 1); UI.turnB = !UI.stage || UI.stage.n > 2; if (UI.turnB) sideB('Skip to my turn', function () { UI.skip = true; UI.hurry = true; $('#againB').hidden = true; }); return driveResolve(null, g0, tok);
 }
 /* ev0 = the events of a question already answered elsewhere (dev hook, lessons). A newer driver (UI.rtok) retires this one. */
 async function driveResolve(ev0, g0, tok) {
@@ -163,21 +163,20 @@ async function playEvents(ev, off) {
     if (off()) return; var e = ev[k]; if (e.car == null) continue;
     var i = e.car, v = UI.vis[i], c = G.cars[i], me = c.human, you = me && !G.hot, nm = nameOf(i), s = function (a, b) { return nm + ' ' + (you ? a : b); };
     if (UI.turn !== i) { UI.turn = i; UI.hurry = false; if (me) UI.seat = i; UI.act = i; ringCar(i); setTags(me && !G.hot ? [] : [carTag(i, nm, 'name')]); drawRivals(); if (me) { drawMat({}); drawHand(); } v.t0 = v.p; if (!me) say(nm + (e.t === 'stall' ? '...' : ' turns the cards over.'));
-      var far = ev.reduce(function (m, z) { return z.car === i && (z.t === 'move' || z.t === 'slip') ? Math.max(m, z.to) : m; }, Math.round(v.p)); await lookAt(i, Math.round(v.p), far); await wait(350); if (off()) return; }
+      var far = ev.reduce(function (m, z) { return z.car === i && (z.t === 'move' || z.t === 'slip') ? Math.max(m, z.to) : m; }, Math.round(v.p) + (me && e.t !== 'stall' ? ev.reduce(function (m, z) { return z.speed || m; }, 0) : 0)); if (UI.turnB) $('#againB').hidden = me || !!UI.skip; await lookAt(Math.round(v.p), far); await wait(350); if (off()) return; }
     if (e.t === 'shift') { v.gear = e.to; if (e.cost) { say(s('shift', 'shifts') + ' two gears: 1 heat.'); await payHeat(i, 1); await wait(500); } }
     else if (e.t === 'play') {
       if (v.cards.length !== e.cards.length) v.cards = e.cards.map(function () { return { back: 1 }; });
       for (var q = 0; q < e.cards.length; q++) { var x = e.cards[q]; v.cards[q] = { x: x.card === 'L' ? 'u:pit' : x.card, v: x.v, fresh: 1 }; if (x.flips) { v.deck = Math.max(0, v.deck - x.flips.length); v.disc += x.flips.length; } sfx('card'); refresh(i); v.cards[q].fresh = 0; await wait(e.cards.length > 1 ? 420 : 300); if (off()) return; }
       say(s('play', 'plays') + ' ' + (e.cards.length > 1 ? e.cards.map(function (x) { return x.v; }).join(' + ') + ': ' : '') + 'speed ' + e.speed + '.'); v.sp = e.speed; await wait(700);
-      if (me && G.pend && (G.pend.t === 'boost' || G.pend.t === 'adr')) { var L = landing(G, c, c.pos + e.speed); await lookAt(i, Math.round(v.p), L); sfx('engine'); await drive(i, L, driveMs(L - v.p)); }   /* my car drives first, then I may push further */
+      if (me && G.pend && (G.pend.t === 'boost' || G.pend.t === 'adr')) { var L = landing(G, c, c.pos + e.speed); sfx('engine'); lookAt(Math.round(v.p), L, driveMs(L - v.p)); await drive(i, L, driveMs(L - v.p)); }   /* my car drives first, then I may push further */
     }
     else if (e.t === 'cool') { say(s('cool', 'cools') + ' ' + e.n + ' heat back into the engine.', me ? 'good' : ''); await coolHeat(i, e.n); await wait(me ? 700 : 450); }
     else if (e.t === 'boost') { say(s('boost', 'boosts') + ' for 1 heat: +' + e.add + '.'); await payHeat(i, 1); sfx('boost'); v.deck = Math.max(0, v.deck - e.flips.length); v.disc += Math.max(0, e.flips.length - 1); v.cards.push({ x: String(e.add), v: e.add, fresh: 1 }); refresh(i); v.cards[v.cards.length - 1].fresh = 0; v.sp = e.speed; await wait(800); }
     else if (e.t === 'adr') { if (e.used) { v.adr = 1; v.sp++; refresh(i); say(s('are', 'is') + ' at the back: +1 speed.'); await wait(700); } }
     else if (e.t === 'move' || e.t === 'slip') {
       if (e.t === 'slip') { sfx('slip'); say(s('slipstream', 'slipstreams') + ' ' + plural(e.to - e.from, 'space') + ' further.'); }
-      if (e.to > v.p) { setTags([]); await lookAt(i, Math.round(v.p), e.to); if (off()) return; sfx('engine'); await drive(i, e.to, driveMs(e.to - v.p)); if (off()) return; } else if (e.to === e.from) { say(s('are', 'is') + ' boxed in and cannot move.'); await wait(700); }
-      if (!me && e.t === 'move') setTags([carTag(i, nm, 'name')]);
+      if (e.to > v.p) { setTags([]); sfx('engine'); lookAt(Math.round(v.p), e.to, driveMs(e.to - v.p)); await drive(i, e.to, driveMs(e.to - v.p)); if (off()) return; } else if (e.to === e.from) { say(s('are', 'is') + ' boxed in and cannot move.'); await wait(700); }
     }
     else if (e.t === 'corner') { var kk = T(G).list.filter(function (z) { return z.idx === e.idx; })[0]; setTags([cornerTag(kk, 'Limit ' + e.limit + ', speed ' + e.speed + ': ' + (e.cost ? e.cost + ' heat' : 'fine'), e.cost ? 'bad' : 'good')]); if (e.cost) { say(s('pay', 'pays') + ' ' + e.cost + ' heat: ' + e.speed + ' in a ' + e.limit + ' corner.', me ? 'warn' : ''); await payHeat(i, e.cost); await wait(500); } else if (me) { sfx('clean'); say('Corner ' + e.limit + ' at speed ' + e.speed + ': no heat.', 'good'); await wait(900); } }
     else if (e.t === 'spin') {
@@ -204,7 +203,7 @@ async function turnEnd(i, me, off) {   /* the played cards go to the discard, I 
 
 /* ---------- my questions, one at a time, answered on the mat or on the track ---------- */
 function ask(o) {   /* o: {say, yes, no, yesSmall, ghost, tags, on (selector that also says yes)} */
-  UI.asking = true; say(o.say); ghost(o.ghost || null); setTags(o.tags || []);
+  UI.asking = true; say(o.say); ghost(o.ghost || null); setTags(o.tags || []); if (o.ghost) lookAt(o.ghost.from, o.ghost.to, 500);
   drawMat({ acts: '<button class="btn slipq" id="noB">' + o.no + '</button><button class="btn go" id="' + (o.id || 'yesB') + '">' + o.yes + (o.small ? '<small>' + o.small + '</small>' : '') + '</button>' }); drawHand();
   return new Promise(function (res) {
     var fin = function (x) { ghost(null); setTags([]); drawMat({ acts: '' }); res(x); }, y = $('#' + (o.id || 'yesB')); y.onclick = function () { fin(true); }; $('#noB').onclick = function () { fin(false); };
@@ -243,7 +242,7 @@ function askDiscard() {   /* throw away cards I do not want, then draw back to s
 /* "Show again": the last round's rivals drive once more on the table, nothing changes in the game */
 async function replay() {
   var keep = UI.vis, L = UI.last, tok = UI.rtok = (UI.rtok || 0) + 1, g0 = G, off = function () { return G !== g0 || UI.rtok !== tok; }; if (!L || UI.busy) return;
-  UI.busy = true; UI.hurry = false; $('#againB').hidden = true; ghost(null); setTags([]); clearTrails(); var mine = keep[UI.seat]; UI.vis = JSON.parse(JSON.stringify(L.vis)); UI.vis[UI.seat] = mine; $('#game').classList.add('moving'); G.cars.forEach(function (c) { placeCar(c.i); }); drawMat({}); drawHand(); drawRivals();
+  UI.busy = true; UI.hurry = false; UI.turnB = false; $('#againB').hidden = true; ghost(null); setTags([]); clearTrails(); var mine = keep[UI.seat]; UI.vis = JSON.parse(JSON.stringify(L.vis)); UI.vis[UI.seat] = mine; $('#game').classList.add('moving'); G.cars.forEach(function (c) { placeCar(c.i); }); drawMat({}); drawHand(); drawRivals();
   for (var k = 0; k < L.turns.length; k++) if (!G.cars[L.turns[k][0] && L.turns[k][0].car] || !G.cars[L.turns[k][0].car].human) { await playEvents(L.turns[k], off); if (off()) return; }
   UI.vis = keep; UI.last = null; UI.busy = false; UI.act = -1; $('#game').classList.remove('moving'); G.cars.forEach(function (c) { placeCar(c.i); }); drawRivals(); planFor(UI.seat); UI.last = L; sideB('Show again', replay);
 }
