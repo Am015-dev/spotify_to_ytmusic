@@ -41,6 +41,8 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | vale-of-banners | "nice design but very confusing, gamers do not understand what they have to do on their turn; the gameplay is very boring; the rules do not apply correctly" (our review: gameplay 8) | design stays; gates A and B: real tiles, the turn told by the table, a plan (3.13) |
+| 22 Dec | wickdeep | "plays ok; give gamers more of a role in the turns; not much variety in the map tiles; very low number of scenarios and poor narrative; the game is incomplete" (22 scenarios existed, 21 of them behind locks; texts of 100 letters; every floor the same) | 3.15 |
 | 22 Dec | vinegrave | "gameplay is very bad, it is just tap anywhere, no strategy, there is no aim of the game, nothing to understand, not the rules of the real game" (new table; our review gave gameplay 8) | 3.5, 3.12, 3.13; the full real rules before anything else |
 | 22 Dec | redline-rally | "it looks like a spreadsheet, not a fun game; even pixel art games of 128 kB look much better" (the new table: right parts, white panels, flat shapes, half the screen empty; our review gave it 8) | 4.14 |
 | 22 Dec | gloamwar/Basileia | "has improved but it misses the fun and the joy of the board game, very stiff and boring, not like a strategy game; the gameplay needs to improve a lot" | the table is accepted as better; 3.12 |
@@ -183,6 +185,10 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
 
 3.14 New content must be noticed: on by default (a switch turns it off), some of it in the first hand and the first turns, marked and framed as new, and the
     result page says how much of it came into play (Doorkick, 22 Dec).
+
+3.15 Content that he cannot see does not exist (Wickdeep, 22 Dec). Several scenarios are open from the start, the others show what they are and what opens
+    them. No two places look or play alike: own floor, own objects, own rule, own goal. A story is people who want something, choices that come back later,
+    and it is told in the rooms, not in one line before and after.
 
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
