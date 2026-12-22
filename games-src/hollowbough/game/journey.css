@@ -20,3 +20,4 @@
 #start .more[open]{display:flex;flex-direction:column;gap:10px}#start .more[open]>*+*{margin-top:10px}
 #start .opts .seg .lbl,#start .more .seg .lbl{flex:0 0 100%}
 #start .opts{flex-direction:row;flex-wrap:wrap;gap:8px 22px}
+@media (min-width:1500px) and (min-height:900px){#start.art .scard{zoom:1.3}}

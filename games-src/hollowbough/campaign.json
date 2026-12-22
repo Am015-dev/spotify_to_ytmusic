@@ -352,11 +352,11 @@
      }
     },
     {
-     "text": "Win by 8 points",
+     "text": "End ahead of him",
      "test": {
       "k": "margin",
       "op": ">=",
-      "v": 8
+      "v": 1
      }
     }
    ],
@@ -870,19 +870,19 @@
      }
     },
     {
-     "text": "Claim 2 special goals",
+     "text": "Claim a special goal",
      "test": {
       "k": "specialEvents",
       "op": ">=",
-      "v": 2
+      "v": 1
      }
     },
     {
-     "text": "Win by 5 points",
+     "text": "End at most 9 points behind",
      "test": {
       "k": "margin",
       "op": ">=",
-      "v": 5
+      "v": -9
      }
     }
    ],
@@ -1201,7 +1201,8 @@
    "stop": {
     "line": "One animal keeps the fire on the longest night. It has always been him.",
     "new": "Ghastly: in autumn he sends one of your workers home for good, and one of his own.",
-    "after": "You kept the watch. He slept, and he snores like a saw."
+    "after": "You kept the watch. He slept, and he snores like a saw.",
+    "also": "Special goals that nobody reaches count for nobody."
    },
    "opponent": {
     "name": "Old Grimbeard",

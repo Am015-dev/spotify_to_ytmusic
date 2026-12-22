@@ -145,7 +145,7 @@
    "before": [
     "hazel: Breakfast! Letters! No breakfast for letters! | hazel>letter",
     "you: Hazel, you know everything. What happened in winter?",
-    "hazel(oh): Green cards! They pay again in spring and in autumn. Everybody gets an Allotment. That is all I know! | hazel!jump"
+    "hazel(oh): Green cards! They pay again in spring and in autumn. Everybody has an Allotment. That is all! | hazel!jump"
    ],
    "won": [
     "hazel: It was so cold, and then we all... Oh look, a bird! | hazel!point",
@@ -162,14 +162,14 @@
    "before": [
     "grim(cross): Go away. I am having soup.",
     "you(oh): You are eating off my front door! | you!point",
-    "grim: Good table. You play a card, I roll the die, I take one from the meadow.",
-    "you: I want my door back. With the bell. | you!hips"
+    "grim: Good table. You play a card, I roll, and I take one from the meadow.",
+    "grim: Nobody beats me. Come close, and the door is yours. | grim!shrug"
    ],
    "won": [
     "grim: Take it. It is the last one there is. | grim!shrug",
     "you(oh): The last one? What happened to the others?"
    ],
-   "close": "grim: Hm. By a whisker. And I have many.",
+   "close": "grim: Hm. Close by a whisker. And I have many.",
    "big": "grim(oh): My soup went cold. That never happens.",
    "lost": "grim: Off my hill. The door stays. | grim!point"
   },
@@ -277,7 +277,7 @@
     "hazel(oh): Oh no."
    ],
    "won": [
-    "hazel: We all lived in one room last winter! Forty of us, round one stove! It was lovely, apart from the snoring.",
+    "hazel: We all lived in one room last winter! Forty of us, one stove! Lovely, apart from the snoring.",
     "you: Who snored?",
     "hazel(oh): Guests! So many guests! | -hazel>"
    ],
@@ -293,7 +293,7 @@
     "grim: Do you snore? | grim>axe",
     "you: People say so. Why?",
     "grim: Hm. | grim!nod",
-    "grim: I am gruff today. Leave a special goal open, and it is worth six to me."
+    "grim: I am gruff today. A special goal you leave open is six for me. Come close, if you can."
    ],
    "won": [
     "grim: Good. You snore less when you win. | grim>axe",
@@ -386,8 +386,8 @@
    "before": [
     "grim: The longest night. Somebody has to keep the fire. | grim>poker",
     "you: And that was you? Every winter? Alone?",
-    "grim: The others snore. | grim!shrug",
-    "you: Tonight it is me. If I win, you go to bed. | you!point"
+    "grim: The others snore. Tonight open goals count for nobody. No tricks, only work.",
+    "you: This time I do not want to come close. If I win, you go to bed. | you!point"
    ],
    "won": [
     "grim: Hm. Here. Do not let it go out. | grim< you>poker",

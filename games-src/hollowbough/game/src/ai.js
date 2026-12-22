@@ -126,14 +126,14 @@ function V(W, seat, noOpp) {
     const cv = cardVal(W, p, id);
     v += (cv <= 0 ? 0.1 : HANDB + HANDW * aff * cv) * SEASONF[p.season];
   }
-  const rk = way === 'shiny' ? 1.3 : 1;
+  const rk = way === 'shiny' ? 1.12 : 1;
   for (const r of RES) v += rk * (RV[r] * Math.min(p.res[r], need[r] + 2) + 0.03 * Math.max(0, p.res[r] - need[r] - 2)) * SEASONF[p.season] / 0.7 * RESW;
   v += 0.3 * (p.workers - p.dep.length);
   // a built card keeps paying (events, combos, the 15-card race); a full hand is worth less than a growing city
   v += CITYB[p.season] * Math.min(p.city.length, 15);
   // events
   const grimPer = W.grim && !W.grim.calm ? (W.grim.diff === 1 ? 3 : 6) : 0.8;
-  const ek = way === 'goals' ? 1.8 : 1;   // goals: the event terms weigh more
+  const ek = way === 'goals' ? 1.35 : 1;   // goals: the event terms weigh more
   for (const e of W.bev) if (e.o === -1) { const nd = D.basicEvents[e.k].need; for (const c in nd) { const pr = Math.min(colorN(p, COLORKEY[c]), nd[c]) / nd[c]; v += ek * (1.65 + (W.grim ? 0.5 : 0)) * pr * pr; } }
   for (const e of W.sev) {
     const sp = D.specialEvents[e.k];
