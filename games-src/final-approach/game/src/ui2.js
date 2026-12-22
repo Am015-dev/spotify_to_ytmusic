@@ -225,7 +225,8 @@ function renderDock() {
     }
   }
   // actions
-  const ac = $('#acts'); if (ac) { ac.innerHTML = ''; ac.appendChild(actions(v));
+  const ac = $('#acts'); if (ac) { ac.innerHTML = ''; ac.appendChild(actions(v)); const cof = isPh() && si && si.querySelector('.cof'); if (cof) ac.insertBefore(cof, ac.firstChild);   // phone: the coffee stepper sits in the button row, also when only the dock is drawn again
+   
   }
   renderCheat(); fitDock();
 }
