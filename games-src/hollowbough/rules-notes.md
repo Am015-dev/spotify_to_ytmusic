@@ -175,3 +175,14 @@ Three years in a row (three escalating rounds); you must beat his score each yea
 
 ## 8. Inferred items summary
 All marked ASSUMPTION above: forest exclusivity, worker-on-event recall, destination capacity, Tinder Chipmunk self-target, solo tie, Lost Parchments leftover, unlimited resource supply. Everything else is stated by the rulebook or FAQ.
+
+## Small rules against print (22 Dec 2026)
+Source kind: the published rule book as a public PDF, for the ruins also a public question-and-answer collection of players.
+| Published | Ours before | Ours now |
+|---|---|---|
+| The swap card works on any card you play | only when you could not pay | on any card; paying the printed price stays the first choice |
+| You pass when you cannot act or do not wish to | only in Autumn | in every season; before Autumn the button is quiet and asks "Stop for the whole game?". Computers never do it |
+| Ruins: discard a Construction, take its spot, get its cost back, draw 2 | any Construction but another Ruins | any Construction |
+| The husband costs 3 | 3 berries | same (a public card wiki also says 3, worth 2) |
+510 computer games (2, 3 and 4 players): none stuck.
+Left out: the published expansions; the rules page says so. Not checked: cost and copies of every card against print.

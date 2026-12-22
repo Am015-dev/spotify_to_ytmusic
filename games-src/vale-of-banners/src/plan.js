@@ -5,10 +5,10 @@
   /* every region that still has empty spaces: what is missing, what closing it brings now and next season */
   V.fields = function (G, s) {
     var p = G.P[s], ph = Math.min(4, G.phase);
-    return V.REGIONS.map(function (r) {
+    var M = V.mapOf(p); return M.REGIONS.map(function (r) {
       var left = r.cells.filter(function (c) { return !p.estate[c]; }), size = r.cells.length, base = V.REGION_PTS[Math.min(8, size)];
       return { id: r.id, col: r.col, size: size, have: size - left.length, left: left, now: base + V.PHASE_BONUS[ph], next: G.phase + 1 < G.nPhases ? base + V.PHASE_BONUS[ph + 1] : 0,
-        reach: left.some(function (c) { return V.CELLS[c].nb.some(function (n) { return p.estate[n]; }); }) };
+        reach: left.some(function (c) { return M.CELLS[c].nb.some(function (n) { return p.estate[n]; }); }) };
     }).filter(function (f) { return f.left.length; });
   };
   /* the fields worth talking about: I can build there now; fewest missing first, then most points */
@@ -17,10 +17,10 @@
   };
   V.race = function (G, s) {
     var bonus = V.COLOUR_BONUS[Math.max(2, G.n)];
-    return Object.keys(V.COLCOUNT).map(function (col) {
-      var n = function (q) { var k = 0; for (var c in G.P[q].estate) if (V.CELLS[c].col === col) k++; return k; }, riv = null;
+    var all = V.mapOf(G.P[s]).COLCOUNT; return Object.keys(all).map(function (col) {
+      var n = function (q) { var k = 0; for (var c in G.P[q].estate) if (V.mapOf(G.P[q]).CELLS[c].col === col) k++; return k; }, riv = null;
       for (var i = 0; i < G.n; i++) if (i !== s) { var k = n(i); if (!riv || k > riv.n) riv = { s: i, n: k }; }
-      return { col: col, total: V.COLCOUNT[col], me: n(s), rival: riv, prize: bonus[G.colTaken[col] || 0] || 0, done: !!G.P[s].colDone[col] };
+      return { col: col, total: all[col], me: n(s), rival: riv, prize: bonus[G.colTaken[col] || 0] || 0, done: !!G.P[s].colDone[col] };
     });
   };
   /* my lore tiles: what each does, and for the end scrolls what it is worth on the table as it lies */
@@ -40,7 +40,7 @@
       var s = G.order[k], c = V.fclone(G), n = 0; c.ti = k; c.pend = [];
       while (!c.over && V.actor(c) === s && n++ < 12) {
         var m = V.aiMove(c, 'normal'); if (!m || m.k === 'end') break;
-        var t = m.k === 'take' || m.k === 'grab' ? c.depots[m.v][m.slot] : m.k === 'buy' ? c.black[m.slot] : null; if (t && out[t.id] == null) out[t.id] = s;
+        var t = m.k === 'take' || m.k === 'grab' ? c.depots[m.v][m.slot] : m.k === 'buy' ? V.buyTile(c, m) : null; if (t && out[t.id] == null) out[t.id] = s;
         V.performMove(c, m);
       }
     }

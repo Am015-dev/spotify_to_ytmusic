@@ -40,11 +40,11 @@ Checked against the official rulebook as I know it (from memory, no rulebook tex
 
 Result: 0 numbers changed, 15 verified, 3 unsure (rows 13, 15 and 18). The data and engine are unchanged for these rows; rules-test.js still passes (240 games, 0 invariant failures).
 
-## Upgrades mode (round 2, own design, default off)
+## Upgrades mode (round 2, own design, default off; removed on 22 Dec, see the garage below)
 Setup screen "Upgrades: Off / On". On: before the race each human drafts 3 upgrade cards one at a time from a shared pool (4 copies of each of 6), then the computer drivers pick 3 each. The picks are shuffled into that driver's deck; an upgrade is played like a speed card (it counts toward the gear's card count) and adds its own bonus. The six cards (names and numbers are this game's own): Coolant Line (speed 1, cools 2 more heat), Pit Crew (speed 0, cools 3), Grip Tyres (speed 2, corner limits +1 this move), Big Brakes (speed 1, limits +2), Rocket Pack (speed 5, adds a stress card to your discard), Tuned Engine (speed 3, cools 1). The count of upgrade cards per driver is checked as an invariant. Upgrades are not part of the official numbers above.
 
-## Left out (next)
-Weather and legends modules, online play, campaign. Tracks are 2; a track editor is not planned.
+## Left out
+Online play; the tournament variant (gear chosen after the cards) and the expansions.
 
 ## W424 additions (house values, see RULES-COVERAGE.md)
 - Starting upgrades: every car's deck adds a Brake card (speed 0), a Burst card (speed 5) and 1 heat card (18 cards). Not speed cards for a stress flip.
@@ -88,5 +88,38 @@ Boost is not asked when even the smallest flip (1) would spin you (no real choic
 | No slipstream over the finish line | right | unchanged | logic-test |
 | Too few playable cards: no move, gear 1 | right, matches a public summary | unchanged | logic-test |
 Read in public summaries: too few cards, gear steps, boost once a turn. NOT found in one that day, taken from the brief: the bonus for being last, the flips, the finish line.
-Differences left: Stress and Heat supply is unlimited, tracks are our own, weather, garage cards and championship points use house values.
+Differences left in the basic race: Stress and Heat supply is unlimited. The rest: gate A below.
 In the first game a part leaves out the rules it has not told yet (first.js); part 4 is the full race.
+
+## Gate A, 22 Dec 2026: the advanced half of the box
+Source kinds. BOOK = the publisher's own advanced rule booklet and basic rule booklet, both read in full, pictures included. LIST = component lists and player pages, read only through a search engine's
+summaries (the pages themselves refused an automated reader). PAGE = a public article read directly. SUM = follows from the others. "Ours" = made by us, marked in the data (pub 0, or the comment beside it).
+| Published | Ours before | Ours now | Source |
+|---|---|---|---|
+| Garage: 3 rounds of open drafting, one card per driver + 3; back to front, front to back, back to front; leftovers away; start cards stay out | pick 3 of 6 own kinds, start cards stayed in | as published | BOOK |
+| 34 regular + 62 advanced cards | 24 | 34 + 62 | BOOK |
+| 48 numbered kinds, two of each; 1-17 regular, 18-48 advanced | 6 kinds, 4 of each | same | LIST |
+| 12 families: four-wheel drive, body, brakes, cooling, revs, spare heat, fuel, pedal, suspension, tyres, turbo, wings | none | all 12 | BOOK |
+| Numbers on the 48 kinds | - | 41 read, 7 ours: 6, 15, 16, 29, 32, 41, 48 | 12 seen in BOOK pictures; the rest LIST, PAGE |
+| 12 symbols: flip, pay heat, scrap, corner limit, cool, slipstream, drop stress, come back, salvage, quick play, full gas, one use; which are musts; a card that cannot be paid is replaced by a flip | cool, limit, stress | all 12 | BOOK |
+| Reactions in any order after the car has moved | cooling, boost, bonus in a fixed order | any order in every race with a new part; the basic race keeps its order (no difference in result there) | BOOK |
+| 6 weather tokens: car setup + effect in weather zones | 4 own weathers | 6, as published | BOOK effects, LIST pairs, SUM (one page said "1 stress less" for the cold token; the booklet has six different setups for six tokens and an article says "1 heat less": taken) |
+| 12 road signs, one drawn per corner, six kinds; corner or sector | none | as published; two of each kind is ours | BOOK |
+| Automated rivals: one shared card, line before each corner, limit + number or top speed, never over two corners, no slipstream, count for the last-place bonus | own pace decks | as published | BOOK |
+| 10 rival cards | - | 2 as printed, 8 ours from the same two number rows | BOOK |
+| 4 circuits: 69, 63, 60, 54 spaces; 2, 2, 2, 3 laps; limits 7 3 3 2 / 10 6 5 4 3 / 5 2 4 3 4 / 5 2 3 | 48, 56, 64 | the same four, own names and drawings; the three short ones stay | BOOK (first), LIST |
+| Spaces between the corners | - | first circuit counted on the printed board (12, 21, 16, 8, 12; rival lines 10, 6, 6, 5 before the corners); the other three ours | BOOK |
+| Season: 10 events in seasons of 3, 3 and 4 races, circuit order | 3 races, points only | as published | BOOK, LIST |
+| Event rules | none | 6 published (e1 e3 e4 e7 e9, and that e2 is a speed record); e2's exact rule, e5 e6 e8 e10 ours. Setup numbers published for e1 only. Which race e3 and e9 belong to is our reading | BOOK, LIST |
+| One new garage card per race, last on the grid may swap, grid by points, unused sponsor cards stay, one card kept for the next season | none | as published | BOOK |
+| 35 sponsor cards, 5 kinds, 7 of each, one use; press corner | none | as published, firms ours | BOOK, LIST |
+| Points 9 6 4 3 2 1; level: better place in the last race | same points, wins first | as published | BOOK |
+| 37 stress cards in the box | unlimited | 37 in every race with a new part; unlimited in the basic race | LIST, PAGE |
+| Up to 6 cars | 5 in the menu | 6 | BOOK |
+| Start cards 0, 5 and one heat | same, called house values | confirmed | BOOK, PAGE |
+Not verified: the 7 kinds above, copies per road sign, 8 rival cards, corner spacing of three circuits, five event rules, and the corner limit order of the 63-space circuit (taken as listed).
+Reading of our own where the booklet is silent: an automated rival uses the corner limit with its road sign; it takes one of the three places of event e1 but no card.
+
+Tests: full-test.js (published rules, each kind in 3 games, whole races and seasons), golden-test.js (60 basic races, unchanged event for event). Run of 22 Dec: 960 races, 0 stuck, 0 broken counts.
+Rounds until the last car is home: 69 spaces 23.6 (18-38), 63: 21.5 (15-36), 60: 24.8 (20-38), 54 x 3: 29.8 (21-56), season race about 20 (14-31).
+Hard drivers against automated rivals, 3 against 3, 48 races: about 50 % each. Mixed drivers against them: the rivals win 340 where 167 would be fair, so easy and normal drivers are weaker than they are. Random taps: 0 of 64.

@@ -23,6 +23,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M10 | Judged on the phone only, or on the title and first screen only (a laptop campaign that could not be started, a title that lost its buttons) | "does not fit on my laptop" | gate E; 6.2 |
 | M11 | Our reviewers gave 7 to 9 to games he rejected within the hour (Redline, Sands, Vinegrave): they checked "old faults gone", readable, recognisable, not fun or rules | "I do not trust you" | 6.3b, 6.3c; our score is never his yes |
 | M12 | The coordinator called games "ready to try" from pictures and other people's scores | he lost his time | 6.7: nothing is "ready" that the coordinator has not played for three rounds |
+| M12b | A worker's "playable from start to end" and 77 % won in simulation: on the phone the first game stood still after the first fight, because the test plays through the engine, not through the screen (Hoardbreakers) | (found before he saw it) | gate F: play it with taps, always |
 | M13 | Worked on a twin of another game that is not on the shelf | "is it not exactly the same?" | 1.4 |
 | M14 | Fixed what he named in one game and waited for him to find it in the next | the same complaint in 3 games | 1.6: one complaint = check the whole suite the same day |
 
@@ -301,7 +302,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | 8 8 7 8 4 6 | 8 8 7 8 4 5 | owner NO (22 Dec, 4th): "a spreadsheet"; look redesign in work (feel and layout scores corrected) |
+| redline-rally | - | - | race day look; coordinator played 3 rounds on the laptop (gate F there: yes), phone only started; owner's word next. To do: boost, 1 further and slipstream are three questions in a row, make them one; new rules of the full box need screens |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
@@ -325,7 +326,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work |
-| hoardbreakers | - | - | NEW (owner, 22 Dec): co-op dungeon adventure, brief in hoardbreakers/BRIEF.md; slice in work |
+| hoardbreakers | - | - | NEW, first adventure playable; coordinator played: stage 1 and 2 on the phone, 3 turns of the full game on the laptop (gate F: yes for the slice); owner's word next. To do: the Try Again card covers the monster it is about; cards at the phone's right edge are cut |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

@@ -120,3 +120,8 @@ The base game has no optional rules or variant menu; rule 81 records that.
 ## Variants
 
 81. The base game ships no variant menus: a game given extra variant options plays by the same rules (deck, hands, rounds)
+
+## Printed variants (checked by game/variant-test.js)
+- Other way in round 2: left, right, left.
+- Third table for two: 3 hands of 9, the controller draws one and serves two tables, control changes every turn, the two diners swap hands, the third table never wins.
+- No story rival starts with extra points, cups or icons.

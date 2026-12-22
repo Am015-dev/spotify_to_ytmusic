@@ -50,7 +50,7 @@ function newGame(mode, o) {
   UI.news = [];
   UI.coach = { level: mode === 'tutorial' || !UI.prefs.hints ? 'off' : 'light', seen: {}, keep: false };
   UI.said = {}; UI.dlg = null; try { drawDlg(); } catch (e) { }
-  if (mode === 'vs' && !NET.on && !o.noGoal) UI.dlg = { who: 'mara', title: 'Goal', lead: 'Finish every job card to win the dive together.', body: ['Each job belongs to one diver.', 'A job is met by the tricks that diver wins.', 'One broken job ends the attempt.'], btn: 'Dive' }, drawDlg();
+  if (mode === 'vs' && !NET.on && !o.noGoal) UI.dlg = LD.noJobs(G.mission) ? { who: 'mara', title: 'Goal', lead: ruleShort(G.mission), body: ['This dive has no job cards.', 'The rule must hold until the last trick.', 'Break it once and the attempt ends.'], btn: 'Dive' } : { who: 'mara', title: 'Goal', lead: 'Finish every job card to win the dive together.', body: ['Each job belongs to one diver.', 'A job is met by the tricks that diver wins.', 'One broken job ends the attempt.'], btn: 'Dive' }, drawDlg();
   placePrompt(); render(); sndMusic(); autosave(); schedule();
 }
 function tutorialStack(t) {   // t = D.first (the first dive) or, for the lesson, D.tutorial
@@ -71,6 +71,7 @@ function nextAttempt(same) {
 // ---------- the turn driver ----------
 function aiWants() {
   if (!G || G.phase === 'over') return false;
+  if (UI.mode !== 'tutorial' && LD.AI.talkDue(G)) return true;   // open briefing: the partners speak first
   for (const s of LD.pending(G)) if (G.players[s].ai) return true;
   if (UI.mode === 'tutorial' && typeof tutPingDue === 'function' && tutPingDue()) return true;
   if (G.phase === 'play' && G.trick.plays.length === 0 && UI.mode !== 'tutorial') for (const p of G.players) if (p.ai && !p.helper && LD.canPing(G, p.seat) && LD.AI.pingChoice(G, p.seat)) return true;

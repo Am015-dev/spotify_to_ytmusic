@@ -75,10 +75,10 @@ function feelDrag() {
 /* ---------- estate: region outlines, zoom, camera ---------- */
 var DIRS = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];   /* axial neighbours at 0, 60, ... 300 degrees (y down) */
 function regionSvg(S, W, HH, p) {
-  var key = {}; VB.CELLS.forEach(function (c) { key[c.q + ',' + c.r] = c; });
+  var key = {}, MP = VB.mapOf(p); MP.CELLS.forEach(function (c) { key[c.q + ',' + c.r] = c; });
   var plain = [], full = [];
-  VB.CELLS.forEach(function (c) {
-    var xy = cellXY(c, S, W, HH), done = p && VB.REGIONS[c.reg].cells.every(function (x) { return p.estate[x]; });
+  MP.CELLS.forEach(function (c) {
+    var xy = cellXY(c, S, W, HH), done = MP.REGIONS[c.reg].cells.every(function (x) { return p.estate[x]; });
     DIRS.forEach(function (dv, k) {
       var n = key[(c.q + dv[0]) + ',' + (c.r + dv[1])]; if (n && n.reg === c.reg) return;
       var a1 = (k * 60 - 30) * Math.PI / 180, a2 = (k * 60 + 30) * Math.PI / 180, R = S * 1.0;
@@ -138,8 +138,8 @@ function moment(ev, p) {   /* after the tile has landed on its space, before its
   if (k === 'ship') { sfx('boat'); return spark(box(r, 70), box(rectOf('mk'), 70), hexEl(t, { size: 70 }), 800); }
   if (k === 'know') { sfx('page'); if (isHuman(ev.p)) popCard(t); return wait(animMs(isHuman(ev.p) ? 1500 : 300)); }
   if (k === 'pas') {   /* the meadow counts itself: each herd of the kind jumps and says its number */
-    var herd = VB.REGIONS[VB.CELLS[ev.cell].reg].cells.filter(function (c) { var x = p.estate[c]; return x && x.t === 'pas' && x.k === t.k; });
-    return herd.reduce(function (pr, c) { return pr.then(function () { var e = document.getElementById(pid(ev.p, 'ec-' + c)); if (!e) return; e.classList.add('hop'); e.appendChild(h('span.cnt', { text: '+' + p.estate[c].n })); sfx('take'); return wait(animMs(300)); }); }, Promise.resolve());
+    var MP = VB.mapOf(p), extra = p.know.pasVP ? 1 : 0, herd = MP.REGIONS[MP.CELLS[ev.cell].reg].cells.filter(function (c) { var x = p.estate[c]; return x && x.t === 'pas' && x.k === t.k; });
+    return herd.reduce(function (pr, c) { return pr.then(function () { var e = document.getElementById(pid(ev.p, 'ec-' + c)); if (!e) return; e.classList.add('hop'); e.appendChild(h('span.cnt', { text: '+' + (p.estate[c].n + extra) })); sfx('take'); return wait(animMs(300)); }); }, Promise.resolve());
   }
   sfx('page'); return wait(animMs(250));   /* the halls that hand on the action: what they opened lights up right after */
 }
@@ -149,9 +149,9 @@ function chainParty(n, s) {
   for (var i = 0; i < 18; i++) e.appendChild(h('i', { style: '--x:' + Math.round(Math.cos(i * .7) * (90 + i * 9)) + 'px;--y:' + Math.round(Math.sin(i * 1.3) * 90 - 60) + 'px;--c:' + ['#d9a21b', '#c0392b', '#2f5d3a', '#4f86c6'][i % 4] + ';animation-delay:' + i * 15 + 'ms' }));
   document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1900);
 }
-function flashRegion(ci, x) {
-  if (UI.fast) return;
-  VB.REGIONS[VB.CELLS[ci].reg].cells.forEach(function (c, k) { var e = document.getElementById((x || '') + 'ec-' + c); if (e) { e.classList.remove('rflash'); void e.offsetWidth; e.style.setProperty('--fd', k * 60 + 'ms'); e.classList.add('rflash'); } });
+function flashRegion(ci, x, s) {
+  if (UI.fast) return; var MP = VB.mapOf(G.P[s == null ? UI.view : s]);
+  MP.REGIONS[MP.CELLS[ci].reg].cells.forEach(function (c, k) { var e = document.getElementById((x || '') + 'ec-' + c); if (e) { e.classList.remove('rflash'); void e.offsetWidth; e.style.setProperty('--fd', k * 60 + 'ms'); e.classList.add('rflash'); } });
 }
 function flyPts(from, toEl, txt) {
   if (UI.fast || !from || !toEl) return Promise.resolve(); var to = toEl.getBoundingClientRect(); if (!to.width) return Promise.resolve();

@@ -12,7 +12,7 @@ exports.step = async (page, tap, policy) => {
     if (policy === 'hint') {
       const m = hintMove(); if (!m) return null;
       if (m.k === 'end') return '#endB'; if (m.k === 'skip') return '#skipB'; if (m.k === 'discard') return '#st-' + m.s;
-      if (m.k === 'buy') return UI.die !== 's' ? '#r-silver' : '#bl-' + m.slot;
+      if (m.k === 'buy') return UI.die !== 's' ? '#r-silver' : m.v && row(stall(m.v)) ? stall(m.v) : '#' + buyId(m);
       if (typeof m.die === 'number') {
         if (UI.die !== m.die) return '#die-' + m.die;
         const d = m.k === 'workers' || !m.w && !bumpOf(m.die) ? 0 : ((m.v - effDie(m.die)) % 6 + 6) % 6; if (d) return (d <= 3 ? '#up-' : '#dn-') + m.die;

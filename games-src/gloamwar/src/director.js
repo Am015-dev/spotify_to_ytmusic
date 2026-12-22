@@ -10,7 +10,7 @@ var DIR = { log: [], q: [], cur: null, waiting: null, mine: null, cap: '', off: 
 DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
 DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
 DIR.auto = function (s) {   // ms a rested move stays by itself, longer for longer words; 0 = until your tap (Speed: Your tap, and the first game's stages)
-  var m = PACE.mode(); if (m === 'tap' || window.FG && FG.on()) return 0; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
+  var m = PACE.mode(); if (T2.bagHeld()) return m === 'fast' ? 4000 : 0; if (m === 'tap' || window.FG && FG.on()) return 0; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
   return (m === 'fast' ? 1500 : 1900) + n * (m === 'fast' ? 12 : 30) + (s && s.side === T2.me() && !s.roll ? 700 : 0);
 };
 DIR.ms = function (x) { return Math.max(1, x / DIR.clock); };
@@ -219,7 +219,7 @@ DIR.rest = function (s) {
   DIR.waiting = s; document.body.classList.add('dirwait'); if (window.PH && PH.foot) PH.foot(); if (DIR.auto(s)) DIR.wait(DIR.auto(s), DIR.go);
 };
 DIR.go = function () {   // the tap
-  var s = DIR.waiting; if (!s || window.GWLIVE && GWLIVE.tap()) return;   // a hero's words are read first
+  var s = DIR.waiting; if (s && T2.bagHeld()) { T2.bagDraw(); clearTimeout(DIR.tm); if (DIR.auto(s)) DIR.wait(3400, DIR.go); return; } if (!s || window.GWLIVE && GWLIVE.tap()) return;   // a hero's words are read first
   DIR.waiting = null; DIR.userCam = false; clearTimeout(DIR.tm); document.body.classList.remove('dirwait');
   if (s.next) { var f = s.next; s.next = null; f(); } else DIR.done(s);
 };
@@ -268,7 +268,7 @@ DIR.stage = function (m, byAI, auto) {
   if (byAI && SIMPLE.skip) return false;   // Skip to my turn: the rest is applied at once
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = p.round.as || (G.pend && G.pend.d && G.pend.d.as) || side, from = p.round.from || G.pend && G.pend.d && G.pend.d.from;
-    var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
+    var me = T2.me(), bb = T2.sceneB(null, { to: to, from: from, as: as, B: B }), ba = bb && bArmies(G, bb), cap2 = function (n, a) { return n == null || !a ? n : Math.min(n, units(a)); }, tA = cap2(B.takenA, ba && ba.att), tD = cap2(B.takenD, ba && ba.def), myLoss = as === me ? tA : tD, foeLoss = as === me ? tD : tA, nm = rn(to);
     var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
     DIR.push({ kind: 'result', side: side, cap: c2, note: p.note, rids: [to], dur: 900 });
@@ -286,7 +286,7 @@ DIR.stage = function (m, byAI, auto) {
     var V = DIR.view(); if (rids.every(function (r) { return DIR.where(r, V) !== 'off'; })) { DIR.mine = { cap: p.cap, note: p.note, rids: rids }; return false; }
   }
   var to = p.moves.length ? p.moves[p.moves.length - 1].to : (m && (m.to || m.rid)) || rids[rids.length - 1];
-  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, note: p.note, card: p.card, die: p.die, moves: p.moves, to: to });
+  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, note: side === 'D' && T2.me() === 'D' && p.hunt && !FG.on() ? '' : p.note, card: p.card, die: p.die, moves: p.moves, to: to });
   return true;
 };
 // battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy)

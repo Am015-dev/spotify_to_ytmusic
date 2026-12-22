@@ -278,7 +278,7 @@ html.desk .kcb .ke{font-size:16px}
 /* laptop: each seat's place under its plate */
 html.desk .mat{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 html.desk .mat .mk{flex:1 1 45%;height:48px}
-html.desk .mat.big{min-height:206px}html.desk .mat.big .mk{flex:0 0 calc(33.3% - 4px);height:206px;flex-direction:column;align-items:stretch;gap:3px;padding:4px;text-align:center}
+html.desk .mat.big{min-height:180px}html.desk .mat.big .mk{flex:0 0 calc(33.3% - 4px);height:180px;flex-direction:column;align-items:stretch;gap:3px;padding:4px;text-align:center}
 html.desk .mat.big .kt{flex:1 1 auto}html.desk .mat.big .mt{flex:0 0 auto}html.desk .mat .mt b,html.desk .mat .mt>span{font-size:16px!important}
 .fcard .fpic{display:block;width:100%;height:96px;margin-bottom:8px;border-radius:8px;background:center 55%/cover}
 html:not(.desk) #rivals .rv{min-height:48px}   /* the row keeps its height with and without bid cards */
@@ -296,3 +296,4 @@ html:not(.bf-w):not(.short) #handw{height:calc(var(--ch,72px) + 6px)}html:not(.b
 @media (max-width:380px){html:not(.desk) #rivals .rv:has(.rv-k) .rv-e{display:none!important}}
 /* a very short phone has no room for the row: my cards are the small pictures on my plate, the road is one row of names */
 @media (max-height:619px){html.tb-road:not(.bf-w) #act,html.tb-road:not(.bf-w) #act:not(:has(.bidroad)){min-height:44px}html:not(.bf-w) .bidroad{grid-template-columns:repeat(4,1fr)}html:not(.bf-w) .brc .kt,html:not(.bf-w) .brc .mt>span{display:none}html.tb-road:not(.bf-w) #handw:has(.roadrow){height:calc(var(--ch,72px) + 2px)!important}html:not(.bf-w) .kcb .ke{display:none}}
+.gx-main:has(#tbgoal.side) .mat.big:not(:has(.mk)){display:none!important}   /* the goal card takes the empty places' room until it is read */

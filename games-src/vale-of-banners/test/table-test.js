@@ -22,7 +22,7 @@ async function run(b, mode, size) {
       if (myTurn() && typeof UI.die === 'number' && !pend()) {
         const die = UI.die, p = G.P[0], v = effDie(die), want = new Set(); G.depots[v].forEach((t, k) => t && want.add('mt-' + v + '-' + k)); if (p.goods[v]) want.add('gd-' + v);
         p.store.forEach(t => VB.placeTargets(p, t, v).forEach(ci => want.add('ec-' + ci)));
-        if (!Object.keys(p.know).some(k => /take1|place1/.test(k)) && !(UI.first && UI.sel != null)) { const got = new Set([...document.querySelectorAll('#mk .tilebtn.glow,#es .cell.glow,.gbtn.glow')].map(e => e.id)); if (UI.sel == null && [...want].sort().join() !== [...got].sort().join()) out.push('lit ' + [...got] + ' but the ' + v + ' can ' + [...want]); }
+        if (!Object.keys(p.know).some(k => /take1|place:/.test(k)) && !(UI.first && UI.sel != null)) { const got = new Set([...document.querySelectorAll('#mk .tilebtn.glow,#es .cell.glow,.gbtn.glow')].map(e => e.id)); if (UI.sel == null && [...want].sort().join() !== [...got].sort().join()) out.push('lit ' + [...got] + ' but the ' + v + ' can ' + [...want]); }
       }
       if (!UI.busy && !UI.vpHold) document.querySelectorAll('#barchips .och').forEach(e => { if (+e.querySelector('.pts').textContent !== G.P[+e.dataset.seat].vp) out.push('score on screen is not the score'); });
       const r = document.getElementById('es').getBoundingClientRect(); return { out, es: Math.round(r.width) + 'x' + Math.round(r.height) };

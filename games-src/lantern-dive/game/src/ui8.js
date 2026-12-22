@@ -124,6 +124,7 @@ function descResult(box, ok) {
 function showDlg(d) { UI.dlg = d; drawDlg(); }
 function drawDlg() {
   const el = $('#dlg'); if (!el) return; const d = UI.dlg;
+  document.documentElement.classList.toggle('dlgup', !!d && d.job == null);   // one thing at a time: the job cards and buttons wait until the talk is over
   if (!d) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false; el.innerHTML = '';
   if (d.job != null) { el.append(jobView(d.job)); return; }
@@ -158,7 +159,16 @@ function storyCheck() {
   return false;
 }
 // ---------- the boss bar on the table ----------
+// a dive without job cards: its one rule hangs over the table for the whole dive
+const ruleShort = m => m.gap ? 'Nobody may win two more ' + m.gap.v + 's than another diver.' : m.m12 ? 'Never lead a trick with Coral or a Lantern.' : m.m23 ? 'The winner of trick 1 must always have the most tricks.' : m.m27 ? 'The Sunstar 5 must be the very last card played.' : m.rule;
+function rulePlate() {
+  const fe = $('#table'); if (!fe) return; let rp = $('#ruleplate'); const on = LD.noJobs(G.mission) && G.phase !== 'over';
+  if (!on) { if (rp) rp.remove(); fe.classList.remove('ruleon'); return; }
+  if (!rp) { rp = h('div#ruleplate', { role: 'note' }); fe.prepend(rp); } fe.classList.add('ruleon');
+  rp.innerHTML = ''; rp.append(h('b', 'No jobs, one rule: '), ruleShort(G.mission));
+}
 function bossBar() {
+  rulePlate();
   const fe = $('#table'); if (!fe) return; let bb = $('#bossbar');
   if (!isBoss() || G.phase === 'assign') { if (bb) bb.remove(); fe.classList.remove('bosson'); return; }
   if (!bb) { bb = h('div#bossbar'); fe.prepend(bb); }

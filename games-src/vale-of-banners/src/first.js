@@ -2,7 +2,7 @@
    full game. A stage only decides which tiles lie in the stalls and which rules are on the table; the rules themselves are engine.js. Pure part: VB.FIRST. */
 (function (V) {
   var KINDS = {   /* what may lie in the stalls, per stage; bld lists the buildings by key */
-    1: { t: ['bld'], bld: ['inn', 'mint', 'tower'] },
+    1: { t: ['bld', 'mine'], bld: ['inn', 'mint', 'tower'] },
     2: { t: ['bld', 'mine', 'castle'], bld: ['inn', 'mint', 'tower', 'hall', 'carp', 'chapel'] },
     3: { t: ['bld', 'mine', 'castle', 'ship', 'pas'], bld: ['inn', 'mint', 'tower', 'hall', 'carp', 'chapel', 'mkt', 'store'] }
   };
@@ -14,11 +14,13 @@
   }
   function kinds(stage) { var k = KINDS[Math.min(LAST, stage)], t = k.t.slice(), first = key().col; if (t.indexOf(first) < 0) t.push(first); return { t: t, bld: k.bld }; }
   function fits(t, stage) { var k = kinds(stage); return k.t.indexOf(t.t) >= 0 && (t.t !== 'bld' || k.bld.indexOf(t.k) >= 0); }
-  function deal(G, stage) {   /* the stalls of this season again, only with tiles this stage knows; the others go back into the bag */
-    var want = [];
-    for (var d = 1; d <= 6; d++) G.depots[d].forEach(function (t) { if (t) G.bag.unshift(t); });
-    for (var i = G.bag.length - 1; i >= 0 && want.length < 6 * V.depotSize(G); i--) if (fits(G.bag[i], stage)) want.push(G.bag.splice(i, 1)[0]);
-    for (d = 1; d <= 6; d++) { G.depots[d] = []; for (var k = 0; k < V.depotSize(G); k++) G.depots[d].push(want.length ? want.pop() : null); }
+  function deal(G, stage) {   /* the stalls of this season again, only with tiles this stage knows; the others go back to their bags */
+    var pool = [], n = V.depotSize(G), d, k;
+    for (d = 1; d <= 6; d++) G.depots[d].forEach(function (t) { if (t) G.bag[t.t].unshift(t); });
+    Object.keys(G.bag).forEach(function (c) { var keep = []; G.bag[c].forEach(function (t) { (fits(t, stage) ? pool : keep).push(t); }); G.bag[c] = keep; });
+    for (k = pool.length - 1; k > 0; k--) { var j = Math.floor(V.rnd(G) * (k + 1)), x = pool[k]; pool[k] = pool[j]; pool[j] = x; }
+    for (d = 1; d <= 6; d++) { G.depots[d] = []; for (k = 0; k < n; k++) G.depots[d].push(pool.pop() || null); }
+    pool.forEach(function (t) { G.bag[t.t].push(t); });
   }
   function newGame(seed, rival) {
     var G = V.newGame({ n: 2, seed: seed, phases: LAST, rounds: ROUNDS, noBlack: true, seats: [{ name: 'You', human: true }, { name: rival || 'Tobin', ai: 'easy' }] });
@@ -29,7 +31,6 @@
     var from = c.num % 6 + 1, there = null; a.dice = [from, c.num];
     for (var d = 1; d <= 6; d++) G.depots[d].forEach(function (t, k) { if (t && t.t === c.col && !there) there = [d, k]; });
     if (there) { var x = G.depots[there[0]][there[1]]; G.depots[there[0]][there[1]] = G.depots[from][0]; G.depots[from][0] = x; }
-    else for (var i = 0; i < G.bag.length; i++) if (G.bag[i].t === c.col) { var y = G.bag[i]; G.bag[i] = G.depots[from][0]; G.depots[from][0] = y; break; }
     return G;
   }
   function open(G, stage) {   /* a stage begins: its tiles, and the goods from stage 3 on. Safe to call twice */

@@ -5,11 +5,11 @@
   function fclone(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   V.fclone = fclone;
   function rem(G) { return Math.max(0, 1 - (G.phase * 5 + G.round) / (G.nPhases * 5)); }
-  var STYLE = { keeps: { castle: 2.5 }, barges: { ship: 2.5, goods: 0.25 }, flocks: { pas: 2.5 }, silver: { mine: 2.5, silver: 0.3 } };
+  var STYLE = { keeps: { castle: 2.5 }, barges: { ship: 1.8, goods: 0.12 }, flocks: { pas: 2.5 }, silver: { mine: 2.5, silver: 0.3 } };
   function tileVal(G, p, t, r, st) {
     var phasesLeft = G.nPhases - G.phase - 1, b;
     switch (t.t) {
-      case 'castle': b = 5; break;
+      case 'castle': b = 6.2; break;
       case 'mine': b = 1.5 + 1.0 * phasesLeft; break;
       case 'know': var e = V.KNOWBY[t.k].e; b = e.indexOf('end:') === 0 ? 3 : 2 + 3 * r; break;
       case 'bld': b = { tower: 4.5, hall: 4.5, mint: 3.5, inn: 3.5, store: 3.5, carp: 3.5, chapel: 3.5, mkt: 3.5 }[t.k]; break;
@@ -20,7 +20,7 @@
     return b + ((st && st[t.t]) || 0);
   }
   V.evalSeat = function (G, s) {
-    var p = G.P[s], r = rem(G), st = STYLE[G.seats[s].style] || null, v = p.vp;
+    var p = G.P[s], M = V.mapOf(p), r = rem(G), st = STYLE[G.seats[s].style] || null, v = p.vp;
     if (G.over) { return p.vp * 1 + (G.winner === s ? 5 : 0); }
     v += p.silver * (1 + (st && st.silver || 0)) + Math.min(p.workers, 4) * (0.5 + 0.15 * r) + Math.max(0, p.workers - 4) * 0.08;
     var gsum = 0; V.goodsTypes(p).forEach(function (g) { gsum += p.goods[g]; });
@@ -28,20 +28,20 @@
     /* stored tiles: worth something only if they can still go somewhere and there is time */
     var tf = Math.min(1, r * 4);
     p.store.forEach(function (t) {
-      var spots = 0; for (var i = 0; i < V.CELLS.length; i++) if (V.CELLS[i].col === t.t && !p.estate[i]) spots++;
+      var spots = 0; for (var i = 0; i < 37; i++) if (M.CELLS[i].col === t.t && !p.estate[i]) spots++;
       if (!spots) return; var adj = V.placeTargets(p, t, 0).length;
       v += tileVal(G, p, t, r, st) * tf * (adj ? 0.45 : 0.25);
     });
     /* estate: region progress (finishing early is worth the season bonus), colour progress */
-    V.REGIONS.forEach(function (reg) {
+    M.REGIONS.forEach(function (reg) {
       if (p.regDone[reg.id]) return;
       var f = 0; reg.cells.forEach(function (x) { if (p.estate[x]) f++; });
       if (!f) return; var sz = reg.cells.length;
       v += (0.4 * f / sz + 0.6 * (f / sz) * (f / sz)) * (V.REGION_PTS[Math.min(8, sz)] + V.PHASE_BONUS[Math.min(4, G.phase)]) * 0.55 * Math.min(1, r * 2.5);
     });
-    for (var col in V.COLCOUNT) {
-      if (p.colDone[col]) continue; var f = 0, n = V.COLCOUNT[col];
-      for (var k in p.estate) if (V.CELLS[k].col === col) f++;
+    for (var col in M.COLCOUNT) {
+      if (p.colDone[col]) continue; var f = 0, n = M.COLCOUNT[col];
+      for (var k in p.estate) if (M.CELLS[k].col === col) f++;
       var bonus = (V.COLOUR_BONUS[Math.max(2, G.n)][G.colTaken[col] || 0] || 0); v += Math.pow(f / n, 3) * bonus * 0.6;
     }
     /* each built tile keeps a little value (frontier to build from) and lore keeps paying */
@@ -95,7 +95,7 @@
       case 'place': var c = V.CELLS[m.cell]; return 'Build ' + V.tileName(p.store[m.s]) + ' on a ' + c.num + ' space.';
       case 'sell': return 'Sell your ' + V.GOODS[m.v] + ' for points and silver.';
       case 'workers': return 'Take workers to bend later dice.';
-      case 'buy': return 'Buy ' + V.tileName(G.black[m.slot]) + ' from the back lane.';
+      case 'buy': return 'Buy ' + V.tileName(V.buyTile(G, m)) + (m.v ? ' from stall ' + m.v : ' from the back lane') + ' for silver.';
       case 'grab': return 'Grab ' + V.tileName(G.depots[m.v][m.slot]) + '.';
       case 'ship': return 'Load the goods from stall ' + m.v + '.';
       case 'end': return 'Both dice used: end your turn.';

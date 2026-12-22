@@ -11,14 +11,14 @@
     free.forEach(function (m) {
       if (m.k !== 'place') return; var r = sim(m); if (!r) return;
       var pts = 0; r.ev.forEach(function (e) { if (e.e === 'score' && e.p === s) pts += e.n; });
-      var reg = VB.REGIONS[VB.CELLS[m.cell].reg], f = reg.cells.filter(function (x) { return r.c.P[s].estate[x]; }).length;
+      var MP = VB.mapOf(r.c.P[s]), reg = MP.REGIONS[MP.CELLS[m.cell].reg], f = reg.cells.filter(function (x) { return r.c.P[s].estate[x]; }).length;
       var v = pts * 10 + 5 * f / reg.cells.length; if (v > bv) { bv = v; best = m; }
     });
     if (best) return best;
     var pref = { castle: 5, bld: 5, mine: 4, ship: 3, pas: 3, know: 2 };
     free.forEach(function (m) {
       if (m.k !== 'take' && m.k !== 'grab') return; var t = G.depots[m.v][m.slot]; if (!t) return;
-      var fits = 0; for (var i = 0; i < VB.CELLS.length; i++) if (VB.CELLS[i].col === t.t && VB.canPlace(p, t, i, 0)) fits = 1;
+      var fits = 0; for (var i = 0; i < 37; i++) if (VB.mapOf(p).CELLS[i].col === t.t && VB.canPlace(p, t, i, 0)) fits = 1;
       var v = (fits ? 10 : 0) + (pref[t.t] || 1); if (v > bv) { bv = v; best = m; }
     });
     if (best && p.store.length < 3) return best;

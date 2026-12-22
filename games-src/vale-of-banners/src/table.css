@@ -35,7 +35,7 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .hx{width:var(--hex);height:calc(var(--hex) * 1.1547);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;position:relative;cursor:inherit;color:#2a2014;line-height:1;background-size:cover;background-position:center;flex:none}
 .hx .nn{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);background:#fbf6ea;color:#1d140a;border-radius:8px;padding:0 5px;font-size:14px;font-weight:800}
 .hx.hasart .gl,.tilebtn.lab .nn{display:none}
-.hx.empty{background:rgba(90,60,20,.12)}
+.gone .tlab,.gone .tgiv{color:#4a3a22;font-weight:400}.row .gone{padding:0}
 .hx[data-art="tile-bld-tower"]::after{content:'';position:absolute;left:50%;top:2%;width:20%;height:26%;transform:translateX(-50%);background:radial-gradient(circle at 50% 70%,#ffe27a 0 30%,#f08a24 60%,#c0392b);clip-path:polygon(50% 0,78% 40%,92% 72%,70% 100%,30% 100%,8% 72%,26% 44%);pointer-events:none}
 .tilebtn{background:none;border:0;padding:0;color:var(--ink);cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .tlab{font-size:14px;line-height:17px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}

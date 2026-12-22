@@ -15,13 +15,13 @@ const B = '#tv .acts .btn:not(.alt)', AT = d => ({ stall: d });   // a stall mus
 const SOLVE = {
   take: { wrong: [AT(2), '#mt-2-0', B], right: ['#die-0', '#mt-4-0'] },
   build: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-11'] },
-  region: { wrong: ['#st-1', '#ec-11'], right: ['#st-0', '#ec-12'] },
-  pasture: { wrong: ['#st-0', '#ec-7'], right: ['#st-1', '#ec-7'] },
+  region: { wrong: ['#st-1', '#ec-25'], right: ['#st-0', '#ec-33'] },
+  pasture: { wrong: ['#st-0', '#ec-5'], right: ['#st-1', '#ec-5'] },
   sell: { wrong: ['#gd-1', B], right: ['#die-0', '#gd-3'] },
   bend: { wrong: ['#die-1', '#mt-3-0'], right: ['#die-0', '#up-0', '#mt-1-0'] },
   lane: { wrong: ['#die-0', '#r-workers'], right: ['#r-silver', '#bl-0'] },
-  hall: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-11', '#ec-12'] },
-  barge: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-4', AT(3), '#gs-3'] },
+  hall: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-11', '#ec-24'] },
+  barge: { wrong: ['#die-0', '#r-workers', '#die-1', '#r-workers'], right: ['#die-0', '#ec-17', AT(3), '#gs-3'] },
   game: { wrong: ['game:dumb'], right: ['game:ai'] }
 };
 async function run(b, W, H) {

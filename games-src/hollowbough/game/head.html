@@ -171,6 +171,7 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}  /* one instruction line: the t
 #acts .btn.dis{opacity:.4}
 #acts .btn.prep.glow{animation:glowp 1.3s ease-in-out 3}
 #acts .btn.pass{background:linear-gradient(180deg,#e8a08c,#b04a38)}
+#acts .btn.pass.early:not(.armed){background:none;color:inherit;box-shadow:none;border:2px solid currentColor;opacity:.8;min-width:0}
 #acts .btn.pass.armed{background:linear-gradient(180deg,#e3b02e,#c58f14);color:#2a1f19;text-shadow:none}
 .tchip{appearance:none;border:2px solid var(--ink);background:linear-gradient(180deg,#fff8e6,#ecdcba);border-radius:12px;min-height:44px;min-width:44px;padding:2px 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);max-width:100%}
 .tchip.glow{animation:glowp 1.3s ease-in-out 3}

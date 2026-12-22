@@ -7,12 +7,12 @@ const URL = 'file://' + path.join(__dirname, 'vale-of-banners.html') + '?fast=1'
     const ctx = await b.newContext({ viewport: vp, hasTouch: touch, isMobile: touch }), page = await ctx.newPage(), errs = [];
     page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
     await page.goto(URL); await page.waitForTimeout(400);
-    await page.evaluate(() => { const ng = VB.newGame; VB.newGame = o => ng(Object.assign({}, o, { seed: 11 })); });   // the same deal every run: chapter 2 opens only after a won chapter 1
     const tap = async loc => { if (touch) await loc.tap(); else await loc.click(); };
     const vis = async sel => page.locator(sel).filter({ visible: true });
     await tap(page.locator('#storyB')); await page.waitForTimeout(500);
     await page.screenshot({ path: `shots/story-${name}-map.png` });
-    for (const ch of ['c1', 'c2']) {
+    let c1Tries = 0; const todo = ['c1', 'c2'];
+    for (const ch of todo) {
       await page.evaluate(id => GXC.play(id), ch).catch(() => { });   // the map node opens the same call; tap path checked below for c1
       for (let i = 0; i < 12; i++) { const inGame = await page.evaluate(() => !!(window.G && GXC.active() && !document.querySelector('.gxc-screen,.gxc-scene-on'))); if (inGame) break; const bt = (await vis('.gxc-btn')).last(); if (await bt.count()) await tap(bt); await page.waitForTimeout(350); if (i === 0) await page.screenshot({ path: `shots/story-${name}-${ch}-intro.png` }); }
       const ok = await page.evaluate(() => !!(window.G && !G.over && GXC.active())); if (!ok) { console.log(name, ch, 'FAIL did not start'); fails++; continue; }
@@ -27,6 +27,7 @@ const URL = 'file://' + path.join(__dirname, 'vale-of-banners.html') + '?fast=1'
       await page.screenshot({ path: `shots/story-${name}-${ch}-gxc.png` });
       for (let i = 0; i < 8; i++) { const bt = (await vis('.gxc-btn')).first(); if (!(await bt.count())) break; const t = await bt.textContent(); if (/Play/.test(t)) break; await tap(bt); await page.waitForTimeout(350); }
       const prog = await page.evaluate(id => JSON.stringify(GXC.progress().ch[id] || {}), ch);
+      if (ch === 'c1' && !JSON.parse(prog).beaten && ++c1Tries < 6) todo.splice(todo.lastIndexOf('c1') + 1, 0, 'c1');   // the random tapper lost: chapter 2 stays locked, so play chapter 1 again
       console.log(name, ch, 'PASS', 'turns', turns, 'scores', sc, 'progress', prog);
     }
     console.log(name, 'errors', errs.length, errs.slice(0, 3).join(' | ')); if (errs.length) fails++;
