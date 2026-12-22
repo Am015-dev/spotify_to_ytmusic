@@ -44,7 +44,7 @@ BOOK = the publisher's basic rule booklet, version 1.1, read in full on 22 Dec 2
 | 8 Discard | Any cards but Stress and Heat (p. 6) | the same | same |
 | 9 Draw | Played cards to the discard, draw to 7 (p. 6) | the same | same |
 | any | Deck empty: shuffle the discard at once; cards lying in front of me stay out (p. 6) | the same | same |
-| any | Too few cards for the gear: fill with Heat, no move, gear 1, cards to the discard, draw (p. 7) | the same | same |
+| any | Too few cards for the gear: fill with Heat, no move, gear 1, cards to the discard, draw (p. 7) | the same; before, a two-gear shift in such a turn cost no heat, now its 1 Heat is paid first (step 1 comes before step 2) | fixed |
 
 ## The end
 | Book | Ours | |
@@ -55,24 +55,30 @@ BOOK = the publisher's basic rule booklet, version 1.1, read in full on 22 Dec 2
 | Cars that finished leave at the end of the round (p. 7) | the same | same |
 | The race goes on until all are in. Help for the last cars goes by the number of cars that started (p. 7) | the same. Once I am home the rivals drive on by the same rules, but I see only the result | same |
 
+## The turn, step by step (22 Dec, evening; `node turn-test.js`, one block of checks per step)
+| Step | What differed |
+|---|---|
+| 1 gear | a two-gear shift was free when the cards then ran short; fixed |
+| 2 cards, 3 reveal and move, 4 last car, 5 reactions, 6 slipstream, 7 corners, 8 throw away, 9 refill | nothing |
+
 ## How long and how strong (simulated on the real circuits, `node sim-race.js check`)
 | | |
 |---|---|
 | Red Canyon, 2 laps, 4 cars | winner after 18.6 rounds, last car after 20 |
-| The others | 63 spaces x 2: 15.4 rounds, 60 x 2: 19.6, 54 x 3: 21.6 |
+| The others | 63 spaces x 2: 16.2 rounds, 60 x 2: 19.1, 54 x 3: 22.7 (winner; 4 cars, 300 races each, corners on their published spaces) |
 | On the clock | 15 to 23 s a round after Ready at the calm pace: about 6 minutes of driving, 8 to 13 with choosing. No race was shortened |
-| Gears 1, 2, 3, 4 in % of all turns | careful person 23, 37, 33, 6; normal rivals 15, 37, 33, 15. On the 63-space circuit gear 4 alone is 24 to 26 |
-| Careful person against 3 normal rivals (fair 25 %) | 28 % |
+| Gears 1, 2, 3, 4 in % of all turns | careful person 23, 37, 33, 6; normal rivals 15, 37, 33, 15. On the 63-space circuit gear 4 alone is 18 to 24 |
+| Careful person against 3 normal rivals (fair 25 %) | Red Canyon 28 %, Foxmoor 21, Riviera 16, Lagoon 16 |
 | Against 5 normal rivals (fair 17 %) | 17 % |
 | Against 3 easy / 3 hard rivals | 72 % / 14 % |
 | Random legal play | 0 % |
-| Always the hint | 44 % |
+| Always the hint | Red Canyon 45 %, Foxmoor 43, Riviera 40, Lagoon 45 |
 The careful person is a small player written apart from the rivals' code: it looks one corner ahead and pays for speed when it is worth it.
 
 ## What the book does not say, or what is ours
 - Names, drawings, drivers. The three short circuits.
-- The spaces between the corners are counted on the printed board for the first circuit only; on the other three they are ours.
-- "Typically 6 Heat and 3 Stress" (p. 3): the book says the board may differ. We use 6 and 3 on all four.
+- Nothing on the four circuits' spaces: length, laps, limits, corner lines and rival lines are the published ones (checked by script, 22 Dec, evening).
+- 6 Heat and 3 Stress on all four circuits: published for each of them.
 - Cooling is all or nothing per button (the book: up to the number). Nobody gains by cooling less, and not cooling at all is Done.
 
 ## Gate A, 22 Dec 2026: the advanced half of the box
@@ -84,24 +90,28 @@ summaries (the pages themselves refused an automated reader). PAGE = a public ar
 | 34 regular + 62 advanced cards | 24 | 34 + 62 | BOOK |
 | 48 numbered kinds, two of each; 1-17 regular, 18-48 advanced | 6 kinds, 4 of each | same | LIST |
 | 12 families: four-wheel drive, body, brakes, cooling, revs, spare heat, fuel, pedal, suspension, tyres, turbo, wings | none | all 12 | BOOK |
-| Numbers on the 48 kinds | - | 41 read, 7 ours: 6, 15, 16, 29, 32, 41, 48 | 12 seen in BOOK pictures; the rest LIST, PAGE |
+| Numbers on the 48 kinds | - | all 48 as published. The 41 read before were all right; of our 7 own ones 6 was right by luck, 15 16 29 32 41 48 are replaced | CODE, 12 also in BOOK pictures |
 | 12 symbols: flip, pay heat, scrap, corner limit, cool, slipstream, drop stress, come back, salvage, quick play, full gas, one use; which are musts; a card that cannot be paid is replaced by a flip | cool, limit, stress | all 12 | BOOK |
 | Reactions in any order after the car has moved | cooling, boost, bonus in a fixed order | any order in every race | BOOK |
 | 6 weather tokens: car setup + effect in weather zones | 4 own weathers | 6, as published | BOOK effects, LIST pairs, SUM (one page said "1 stress less" for the cold token; the booklet has six different setups for six tokens and an article says "1 heat less": taken) |
-| 12 road signs, one drawn per corner, six kinds; corner or sector | none | as published; two of each kind is ours | BOOK |
+| 12 road signs, one drawn per corner, six kinds, two of each; corner or sector | none | as published | BOOK, CODE |
 | Automated rivals: one shared card, line before each corner, limit + number or top speed, never over two corners, no slipstream, count for the last-place bonus | own pace decks | as published | BOOK |
-| 10 rival cards | - | 2 as printed, 8 ours from the same two number rows | BOOK |
+| 10 rival cards | - | all 10 as published | CODE, 2 also in BOOK |
 | 4 circuits: 69, 63, 60, 54 spaces; 2, 2, 2, 3 laps; limits 7 3 3 2 / 10 6 5 4 3 / 5 2 4 3 4 / 5 2 3 | 48, 56, 64 | the same four, own names and drawings; the three short ones are a named short practice | BOOK (first), LIST |
-| Spaces between the corners | - | first circuit counted on the printed board (12, 21, 16, 8, 12; rival lines 10, 6, 6, 5 before the corners); the other three ours | BOOK |
+| Corner lines on spaces 12 33 49 57 / 15 30 37 43 48 / 12 20 27 39 47 / 10 19 26; rival lines on 2 27 43 52 / 2 21 30 37 43 / 4 15 20 33 40 / 2 14 20 | - | as published on all four | CODE, the first also counted on the printed board |
 | Season: 10 events in seasons of 3, 3 and 4 races, circuit order | 3 races, points only | as published | BOOK, LIST |
-| Event rules | none | 6 published (e1 e3 e4 e7 e9, and that e2 is a speed record); e2's exact rule, e5 e6 e8 e10 ours. Setup numbers published for e1 only. Which race e3 and e9 belong to is our reading | BOOK, LIST |
+| Event rules, sponsor cards at the start, press corners | none | all 10 as published | CODE |
 | One new garage card per race, last on the grid may swap, grid by points, unused sponsor cards stay, one card kept for the next season | none | as published | BOOK |
 | 35 sponsor cards, 5 kinds, 7 of each, one use; press corner | none | as published, firms ours | BOOK, LIST |
 | Points 9 6 4 3 2 1; level: better place in the last race | same points, wins first | as published | BOOK |
 | 37 stress cards in the box | unlimited | 37 in every race | LIST, PAGE |
 | Up to 6 cars | 5 in the menu | 6 | BOOK |
 | Start cards 0, 5 and one heat | same, called house values | confirmed | BOOK, PAGE |
-Not verified: the 7 kinds above, copies per road sign, 8 rival cards, corner spacing of three circuits, five event rules, and the corner limit order of the 63-space circuit (taken as listed).
+CODE = the public source of the licensed online version of the game, read 22 Dec 2026, facts and numbers only, compared with `src/data.js` by script: 0 differences in 4 circuits, 48 garage kinds, 5 sponsor
+kinds, 10 rival cards, 10 events. It is the first printing: it holds the same 12 cards and 2 rival cards as the pictures of the first booklet, and the 41 kinds we had read. The list of a later printing (25 of 48 alike) is not used.
+Readings that are still ours: events e4 and e10 name a press corner past the last corner of their three-corner circuit; counted on from the first one, as the online version does (corner 2 and corner 1).
+"Pass 3 cars" (e8) = 3 cars stand on the spaces between where the turn began and where it ended, as the online version counts. A car that spins in e10 leaves the track at once and takes the last free place.
+Left out: a new hand for 1 heat before the race. The online version has it, the first printing's booklet does not.
 Reading of our own where the booklet is silent: an automated rival uses the corner limit with its road sign; it takes one of the three places of event e1 but no card.
 
 Tests: full-test.js (published rules, each kind in 3 games, whole races and seasons), golden-test.js (60 basic races, unchanged event for event). Run of 22 Dec: 960 races, 0 stuck, 0 broken counts.
