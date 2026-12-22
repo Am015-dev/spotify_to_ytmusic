@@ -32,7 +32,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M18 | Finished work waited in two containers for a "yes, push", and the coordinator asked the owner three times to open the sessions and type it. Cause: our own rules contradicted each other ("push after each step" and "gate red: push nothing") | "why do you keep bothering me?" | 6.11; REVIEWS/suite-22dec/POSTMORTEM-ASKING.md |
 | M19 | "Deploy is blocked for the coordinator" was repeated for three days as a fixed fact. It was a judgement on single commands of 19 Dec: two deploys that day went through, the next ones, first with the picture check switched off (VIS_SLUGS=","), were refused, and it was not looked at again | "why were the others not blocked, what have you changed?" | 6.12: say what was refused, when and why; never switch a check off in a deploy |
 | M20 | False answers: "Nothing is deployed" 11 times on 22 Dec while picture pushes were going live; "all five expansions are in"; "ready to try"; "blocked for the coordinator". Each was copied from a note, a summary or a worker, none was checked at that moment | "I want you to not repeat the same mistakes and false answers" | BEFORE I ANSWER, below; facts.py; ANSWER-CHECK.md |
-| M21 | Basileia was built after the WRONG GAME: a two-player war game, while the owner has the co-operative one of the same world. He said "not like the real game" on 11 Dec; we answered with a rule-by-rule comparison with the wrong box, and polished it for weeks | he sent a photo of his table (22 Dec 17:04) | 1.7: first settle which box, by photo or product link, then compare |
+| M21 | From one photo of another game on his table the coordinator concluded "wrong original", stopped the Basileia worker and started a new game, without asking | "no, keep it, do not waste my time" | 1.7: a photo or remark that would throw work away is answered with ONE short question first; nothing is stopped or restarted before his answer |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -57,7 +57,7 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
-| 22 Dec | gloamwar (Basileia) | photo of his own table: a co-operative game with a hope track, objectives, search dice and a threat deck, not the two-player war game we built | new start in games-src/basileia; the war game is parked, no more work on it; 1.7 |
+| 22 Dec | gloamwar (Basileia) | sent a photo of a rich table of a sister game; "no, keep it (the two-player war game), do not waste my time" | the original stays; the photo is a picture of how full and rich a table looks (4.14) |
 | 22 Dec | redline-rally | "plays better but still has gameplay issues, it does not play like the board game, the rules do not apply well" (5th no; Play started a circuit of our own, reactions were three questions) | 3.5c; REVIEWS/suite-22dec/POSTMORTEM-REDLINE.md |
 | 22 Dec | **hoardbreakers** | **"it plays well"** but "needs much better design, e.g. the inventory should be more like a board game or a video game and not a spreadsheet" | play stays; 4.14b |
 | 22 Dec | vale-of-banners | "nice design but very confusing, gamers do not understand what they have to do on their turn; the gameplay is very boring; the rules do not apply correctly" (our review: gameplay 8) | design stays; gates A and B: real tiles, the turn told by the table, a plan (3.13) |
@@ -122,8 +122,8 @@ Rules
 1.6 One complaint is a complaint about the whole suite: on the same day look for the same mistake in every game and write the list. He should never
     find it twice.
 
-1.7 **Which box is it?** Before gate A the game's first line in rules-notes.md says which published game and edition it follows (described without its name) and how we know: "owner's
-    photo", "owner's link", or "our guess". A guess is put to the owner by name in chat before any more work. "Not like the real game" means first: is it the right box at all?
+1.7 **Which game it follows is settled** (Basileia stays the two-player war game, second edition, owner's word 17:10). A sign that it could be
+    another one = one short question, no long list, and the running work goes on until he answers.
 
 ## 2. Tutorials: a staged first game (changed 22 Dec after the owner: "one step actions make the user annoyed")
 Goal: a stranger plays a real game from the first minute, then a full game alone, and can say how to win.
@@ -360,7 +360,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12. Play stays a 1 against 2 duel for good (3.5c): in work |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
-| basileia (new) | - | - | started again 22 Dec after the owner's real game (co-operative, 1 to 5 players): rules specification in work, then slice 1. The old war game (gloamwar) is PARKED |
+| gloamwar (Basileia) | - | - | two-player war game, stays. Strategy rebuilt, battle face to face on the ground (pushed 16:46, worker says; not played by the coordinator). To do: finish the battle worker's list, a tap on the capital that did nothing on the phone, the long war's balance |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
