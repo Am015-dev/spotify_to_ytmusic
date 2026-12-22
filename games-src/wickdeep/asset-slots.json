@@ -12,7 +12,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The hero Wickwarden, front line: shields and burning hits, a candle-abbey adventurer",
+"shows": "The hero Wickwarden, front line: hauls foes in, hurts them with the shield, a candle-abbey adventurer",
 "where": "hero token on the board, hero portraits in the party bar and screens",
 "batch": 1
 },
@@ -27,7 +27,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The hero Bellringer, ranged: knockback and stuns, a candle-abbey adventurer",
+"shows": "The hero Bellringer, ranged: throws the clapper, then hunts its carrier, a candle-abbey adventurer",
 "where": "hero token on the board, hero portraits in the party bar and screens",
 "batch": 1
 },
@@ -42,7 +42,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The hero Ratcatcher, quick knives, poison and pet ferrets, a candle-abbey adventurer",
+"shows": "The hero Ratcatcher, breaks and builds cover, poison, pet ferrets, a candle-abbey adventurer",
 "where": "hero token on the board, hero portraits in the party bar and screens",
 "batch": 1
 },
@@ -57,7 +57,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The hero Lamplighter, healer: blessings and fire, a candle-abbey adventurer",
+"shows": "The hero Lamplighter, commander: sends friends, turns foes, heals, a candle-abbey adventurer",
 "where": "hero token on the board, hero portraits in the party bar and screens",
 "batch": 1
 },
@@ -1098,6 +1098,21 @@
 },
 {
 "slug": "wickdeep",
+"stem": "item-i39",
+"group": "item",
+"file": "item-i39.webp",
+"target": "games-src/wickdeep/art/own/item-i39.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Saint’s Censer (body gear: Shuffle a bless card into your deck)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
 "stem": "item-i40",
 "group": "item",
 "file": "item-i40.webp",
@@ -1138,6 +1153,156 @@
 "fit": "",
 "pos": "",
 "shows": "The item Wind Whistle (small gear: Make Wind strong)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i43",
+"group": "item",
+"file": "item-i43.webp",
+"target": "games-src/wickdeep/art/own/item-i43.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Ember Flask (small gear: Heal 2 now. 3 charges)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i44",
+"group": "item",
+"file": "item-i44.webp",
+"target": "games-src/wickdeep/art/own/item-i44.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Chalk Ward (body gear: When hit: take no damage from it)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i45",
+"group": "item",
+"file": "item-i45.webp",
+"target": "games-src/wickdeep/art/own/item-i45.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Oiled Lantern (hand gear: +1 on your next attack. 3 charges)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i46",
+"group": "item",
+"file": "item-i46.webp",
+"target": "games-src/wickdeep/art/own/item-i46.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Rope and Hook (hand gear: Your next attack pulls 2)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i47",
+"group": "item",
+"file": "item-i47.webp",
+"target": "games-src/wickdeep/art/own/item-i47.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Magpie Gloves (hand gear: Take every coin within 2)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i48",
+"group": "item",
+"file": "item-i48.webp",
+"target": "games-src/wickdeep/art/own/item-i48.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Frog Boots (legs gear: Your next move is a jump)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i49",
+"group": "item",
+"file": "item-i49.webp",
+"target": "games-src/wickdeep/art/own/item-i49.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Salt Circle (small gear: Take all curse cards out of your deck)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i50",
+"group": "item",
+"file": "item-i50.webp",
+"target": "games-src/wickdeep/art/own/item-i50.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Wick Trimmer (small gear: Ready all your spent items)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i51",
+"group": "item",
+"file": "item-i51.webp",
+"target": "games-src/wickdeep/art/own/item-i51.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Bell Mask (head gear: Next attack draws two, best counts. 2 charges)",
+"where": "item icon in the shop, the hero sheet and loot",
+"batch": 5
+},
+{
+"slug": "wickdeep",
+"stem": "item-i52",
+"group": "item",
+"file": "item-i52.webp",
+"target": "games-src/wickdeep/art/own/item-i52.webp",
+"w": 256,
+"h": 256,
+"transparent": true,
+"fit": "",
+"pos": "",
+"shows": "The item Ferry Pole (two gear: Your next attack pushes 3)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 5
 },
@@ -1724,7 +1889,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a heavy cudgel swung at a wax ghoul",
 "where": "painted picture on melee ability cards (replaces card picture \"borrow\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1739,7 +1904,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (earth cards): falling rocks from a cave roof",
 "where": "painted picture on earth ability cards (replaces card picture \"boulder\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1754,7 +1919,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (stn cards): a raised lantern driving back shadows",
 "where": "painted picture on stn ability cards (replaces card picture \"boulderitem\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1769,7 +1934,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a duellist lunging with a thin blade",
 "where": "painted picture on melee ability cards (replaces card picture \"buzzsaw\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1784,7 +1949,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (dark cards): a cloak melting into darkness",
 "where": "painted picture on dark ability cards (replaces card picture \"cloak\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1799,7 +1964,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a raised lantern driving back shadows",
 "where": "painted picture on light ability cards (replaces card picture \"courage\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1814,7 +1979,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a mace cracking a stone shield",
 "where": "painted picture on melee ability cards (replaces card picture \"cudgel\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1829,7 +1994,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ranged cards): an arrow loosed down a candlelit corridor",
 "where": "painted picture on ranged ability cards (replaces card picture \"dart\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1844,7 +2009,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (dark cards): a figure vanishing in smoke",
 "where": "painted picture on dark ability cards (replaces card picture \"dread\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1859,7 +2024,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a blessing of warm light",
 "where": "painted picture on light ability cards (replaces card picture \"favor\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -1874,7 +2039,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (poi cards): a green poison vial cracked open",
 "where": "painted picture on poi ability cards (replaces card picture \"fizz\")",
-"batch": 5
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2099,7 +2264,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (shield cards): a big wall shield braced",
 "where": "painted picture on shield ability cards (replaces card picture \"jerkin\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2114,7 +2279,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (retal cards): spiked knee guards",
 "where": "painted picture on retal ability cards (replaces card picture \"kneecaps\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2129,7 +2294,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (move cards): sandals splashing through a flooded hall",
 "where": "painted picture on move ability cards (replaces card picture \"kneepads\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2144,7 +2309,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a candle held high",
 "where": "painted picture on light ability cards (replaces card picture \"l1\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2159,7 +2324,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a ring that turns back time",
 "where": "painted picture on pers ability cards (replaces card picture \"l5\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2174,7 +2339,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (str cards): a roar of courage",
 "where": "painted picture on str ability cards (replaces card picture \"l6\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2189,7 +2354,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a brave knight lit from above",
 "where": "painted picture on light ability cards (replaces card picture \"lantern\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2204,7 +2369,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (move cards): a sprint up stairs",
 "where": "painted picture on move ability cards (replaces card picture \"leggings\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2219,7 +2384,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ranged cards): a thrown dart glinting in lamplight",
 "where": "painted picture on ranged ability cards (replaces card picture \"longbow\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2234,7 +2399,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a hat with a lucky feather",
 "where": "painted picture on pers ability cards (replaces card picture \"loophole\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2249,7 +2414,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a war hammer striking sparks",
 "where": "painted picture on melee ability cards (replaces card picture \"mace\")",
-"batch": 6
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2474,7 +2639,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (earth cards): a boulder rolling",
 "where": "painted picture on earth ability cards (replaces card picture \"stompy\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2489,7 +2654,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (shield cards): a moon-silver buckler",
 "where": "painted picture on shield ability cards (replaces card picture \"swash\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2504,7 +2669,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a war hammer striking sparks",
 "where": "painted picture on melee ability cards (replaces card picture \"tapsword\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2519,7 +2684,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (inv cards): a thief in the shadows",
 "where": "painted picture on inv ability cards (replaces card picture \"thief\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2534,7 +2699,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a sealed scroll",
 "where": "painted picture on pers ability cards (replaces card picture \"undoring\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2549,7 +2714,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (dark cards): dread eyes in the dark",
 "where": "painted picture on dark ability cards (replaces card picture \"vanish\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2564,7 +2729,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (shield cards): a swashbuckler parrying",
 "where": "painted picture on shield ability cards (replaces card picture \"wallshield\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2579,7 +2744,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (heal cards): a bandaged hand",
 "where": "painted picture on heal ability cards (replaces card picture \"water\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2594,7 +2759,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ranged cards): a burning arrow arcing over water",
 "where": "painted picture on ranged ability cards (replaces card picture \"wildfire\")",
-"batch": 7
+"batch": 8
 },
 {
 "slug": "wickdeep",
@@ -2609,7 +2774,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a loophole in a contract",
 "where": "painted picture on pers ability cards (replaces card picture \"zaphat\")",
-"batch": 7
+"batch": 8
 }
 ]
 }

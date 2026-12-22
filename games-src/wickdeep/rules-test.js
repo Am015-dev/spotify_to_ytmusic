@@ -34,8 +34,8 @@ eq('4 bosses', Object.keys(D.BOSS).length, 4);
 Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); eq('deck ' + f + ' has 2 reshuffle cards', D.MDECK[f].filter(c => c.sh).length, 2); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
 eq('22 scenarios', D.SCEN_LIST.length, 22);
 eq('4 boss scenarios', D.SCEN_LIST.filter(s => s.boss).length, 4);
-eq('42 items', D.ITEM.length, 42);
-eq('10 hero goals', D.GOAL.length, 10);
+eq('52 items', D.ITEM.length, 52);
+eq('32 hero goals', D.GOAL.length, 32);
 const amd = E.baseAmd(), cnt = v => amd.filter(c => String(c.v) === String(v)).length;
 eq('modifier deck 20 cards', amd.length, 20);
 eq('modifier mix', [cnt(0), cnt(1), cnt(-1), cnt(2), cnt(-2), cnt('x2'), cnt('null')], [6, 5, 5, 1, 1, 1, 1]);
@@ -59,11 +59,11 @@ ok('round starts with card choice', G.ask.h === 'sel' && G.round === 1);
 eq('heroes start with full hand', G.figs.filter(f => f.kind === 'hero').map(f => f.hand.length), [10, 10]);
 // scenario level from party level: ceil(avg/2)
 eq('scenario level', [E.newScenario(2, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 4 }]).L, E.newScenario(2, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }]).L], [2, 1]);
-eq('monsters scale by party size', [2, 3, 4].map(n => E.parseMap(D.SCEN[1], n).place.length), [4, 5, 5]);
+eq('monsters scale by party size', [2, 3, 4].map(n => E.parseMap(D.SCEN[1], n).place.length), [5, 6, 6]);   // scenario 1: one rat waits in the first room (review 12: no foe in sight in round 1)
 ok('elites at 4 heroes in scenario 1', E.parseMap(D.SCEN[1], 4).place.some(p => p.elite));
 // initiative order: lowest card first; ties -> heroes before monsters
 G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br01', 'br02'] }));
-eq('initiative order', G.order.map(o => o.id + ':' + o.init), ['h0:8', 'h1:22']);
+eq('initiative order', G.order.filter(o => o.id).map(o => o.id + ':' + o.init), ['h0:8', 'h1:22']);
 ok('hero with lowest card acts first', G.ask.id === 'h0');
 // top of one card forces bottom of the other
 let opts = E.validMoves(G).filter(m => m.t === 'half');

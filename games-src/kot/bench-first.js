@@ -13,7 +13,7 @@ const _mk=aiMarkLvl;aiMarkLvl=function(p){if(p.lvl!=='newbie')return _mk(p);cons
 const _y=aiYield;aiYield=function(q,l){if(q.lvl!=='newbie')return _y(q,l);return q.hp<=5};
 const _b=aiBuyStep;aiBuyStep=function(p){if(p.lvl!=='newbie')return _b(p);for(let k=0;k<G.market.length;k++)if(canBuy(p,k)){buy(k);return}endTurn()};`;
 const src=pre+['data.js','engine.js','exp.js','ai.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')+'\nfunction schedule(){}'+newbie;
-const ctx=vm.createContext({console,setTimeout:(f)=>{Q.push(f);return 0},clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{setItem(){},getItem(){return null}},document:{},window:{},Math});
+const ctx=vm.createContext({console,setTimeout:(f)=>{Q.push(f);return 0},clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{setItem(){},getItem(){return null}},document:{addEventListener(){},getElementById:()=>null},window:{},Math});
 const Q=[];vm.runInContext(src,ctx);const S=e=>vm.runInContext(e,ctx);
 let win=0,done=0,turns=0;
 for(let g=0;g<N;g++){S(`UI.n=${NP};UI.evo=false;UI.xp='base';DEFEX={};UI.lvl='${RV}';setSeed(${7000+g*13});newGame('ai');G.pl.forEach(p=>{p.human=false;p.lvl='${RV}'});G.pl[0].lvl='${SK}'`);
