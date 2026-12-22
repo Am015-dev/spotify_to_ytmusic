@@ -906,7 +906,7 @@ TB.map = function (opts) {
     pulse: function (id) { var g = locEls[id]; if (!g) return Promise.resolve(); var ring = g.querySelector('.tb-ring'); return anim(ring, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 0, transform: 'scale(1.4)' }], 900, 'ease-out'); },
     /* revealSlots(loc, [{seat, card:spec, value, winner}], */
     revealSlots: function (loc, entries, o) {
-      o = o || {}; var g = locEls[loc], p = S.pos[loc], p0 = Promise.resolve(), fx = g.querySelector('.tb-lfx');
+      o = o || {}; var g = locEls[loc], p = S.pos[loc], p0 = Promise.resolve(), fx = g._fx || g.querySelector('.tb-lfx');
       fx.innerHTML = '<g transform="translate(0 -4)" opacity="0">' + tokenInner('clash') + '</g>'; var mk = fx.firstChild;
       p0 = anim(mk, [{ opacity: 0, transform: 'translate(0,-4px) scale(.3)' }, { opacity: 1, transform: 'translate(0,-4px) scale(1.2)' }], 360, 'ease-out').then(function () { mk.setAttribute('opacity', '1'); });
       entries.forEach(function (en, k) {
@@ -927,7 +927,7 @@ TB.map = function (opts) {
         return wait(300);
       });
     },
-    resetReveal: function (loc) { var g = locEls[loc]; if (g) g.querySelector('.tb-lfx').innerHTML = ''; players.forEach(function (p, si) { var st = (S.slots[loc] || {})[si]; if (st) { st.winner = false; st.loser = false; drawSlot(loc, si); } }); },
+    resetReveal: function (loc) { var g = locEls[loc]; if (g) (g._fx || g.querySelector('.tb-lfx')).innerHTML = ''; players.forEach(function (p, si) { var st = (S.slots[loc] || {})[si]; if (st) { st.winner = false; st.loser = false; drawSlot(loc, si); } }); },
     destroy: function () { if (svg.parentNode) svg.parentNode.removeChild(svg); }
   };
   api.setLocations(opts.locations || TB.defaultLocations(10));
