@@ -61,7 +61,7 @@
     outro: ['He is alive, under the table, writing. The pieces lean toward each other, he says, like dogs to a whistle.', 'With one on a string you can find the rest. The string pulls two ways.'],
     lines: { start: ['Ringer: The lumps on the walls. Smash the lumps.', 'Lamp: Those were his rats, this morning.'], door: [['Ratter: More lumps. More rats. I am charging for this one twice.']] },
     foes: { a: 'mother 2n+1e / 2n+2e / 2n+3e; ooze 2n / 1n+1e / 2e', b: 'mother 1n+1e / 2n+1e / 2n+2e; ooze 2n / 1n+1e / 2e' }, legend: { g: thing('Growth', 'growth', function (L, C) { return (1 + L) * C; }) },
-    map: [' .S.S.    ', '.S..S.o.  ', '..o....g. ', '.g..o.a.. ', '..a..a..o.', '.o..o.a...', '.a.o...g..', '..a...oa. ', ' .g.o.... ', '####D#####', ' ..b.o.g. ', '.o...b..b.', '.b.o..g.. ', '..b...b.o.', ' .g.o.... '],
+    map: [' .S.S.    ', '.S..S.o.  ', '..o....g. ', '.g..o.a.. ', '..a..a..o.', '.o..o.a...', '.a.o...g..', '..a...oa. ', ' .g.o.... ', '####D#####', ' ..b.o.g. ', '.o...b..b.', '.b.o..g.. ', '..b...b...', ' .g.o.... '],
     win: function (Q) { return Q.gone('growth') >= 7; }, unlock: [307, 308], reward: { check: 1 } });
 
   function engine2(o) { return Object.assign({ boss: 'engine', drink: 1, goal: { t: 'pub', text: 'Destroy the Knell Engine' }, note: FEEDS,
@@ -104,7 +104,7 @@
     outro: ['You lie on the ledge and watch the flood carry everything that was chasing you out to sea.', 'When it falls, there is a door down there that no builder ever drew.'],
     lines: { start: ['Warden: Nobody is left behind. Nobody.', 'Ratter: Slime and spiders. This is the good part of the drain.'], door: [['Ratter: Rats too now. Hello, rats.'], ['Ringer: There is the gate. Clear a path to the ledge before I touch that lever.'], ['Lamp: Climb. Climb!']] },
     foes: { a: 'spider 2n+1e / 3n+2e / 2n+3e; ooze 1n / 1n / 1e', b: 'spider 2n / 2n+1e / 2n+2e; ooze 1e / 3n / 2n+1e; rat 1e', c: 'rat 2n+2e / 3n+3e / 2n+5e' }, legend: { l: { ob: 'lever', id: 'sluice' }, 4: { rm: 4 } },
-    map: ['  .S.S.   ', ' .S..S.   ', ' .o.:..a. ', '.a..:.o.. ', '..a.:.a.. ', ' .a..a..  ', '###D######', ' .b.:..b. ', '.b.o:.b.. ', '..b.:.o.b ', ' .b..:b.. ', '####D#####', '.c..c.#XX4', '..c...#...', '.c..l.#.B.', '..c..c#..C', '.....cL...', ' .....#.. '],
+    map: ['  .S.S.   ', ' .S..S.   ', ' .o.:..a. ', '.a..:.o.. ', '..a.:.a.. ', ' .a..a..  ', '###D######', ' .b.:..b. ', '.b.o:.b.. ', '..b.:.o.b ', ' .b..:b.. ', '####D#####', '.c..c.#XXX', '..c...#XX4', '.c..l.#.B.', '..c..c#..C', '.....cL...', ' .....#.. '],
     rules: [{ say: 'The gate screams open. The water comes.', if: function (Q) { return Q.pulled('sluice'); }, do: function (Q) { Q.openRoom(4); Q.place('spider 1n / 1n / 1e', 'B'); Q.place('spider 1n / 1n / 1e', 'B'); Q.place('spider 1n / 1e / 1e', 'C'); Q.place('spider 1n / 1e / 1e', 'C'); } },
       { on: 'end', every: 1, if: function (Q) { return Q.fired(0); }, do: function (Q) { Q.current(); } }],
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.fired(0) && Q.allOut(); }, unlock: [313, 319], reward: { item: 'i28' } });
@@ -217,7 +217,7 @@
     intro: ['The letter has no words. It is a drawing of a lamp, put out.', 'The Warden folds it very small. They have sent somebody, then.'],
     outro: ['Under the wax there is nobody at all. The Warden takes the seal from her neck and keeps it, or perhaps throws it away later.'],
     lines: { start: ['Warden: This one is mine. You may help.', 'Ratter: She is dropping spiders. She is made of spiders!'], boss: 'Matron: They miss you at home, little lamp.' },
-    deck: { banditB: 'banditB' }, foes: { a: 'spider 2e / 4n+1e / 2n+3e', b: 'banditB 2n / 1n+1e / 2e' }, legend: { W: { boss: 'matron' } },
+    roomOf: { b: 1 }, foes: { a: 'spider 2e / 4n+1e / 2n+3e', b: 'banditB 2n / 1n+1e / 2e' }, legend: { W: { boss: 'matron' } },
     map: ['  .S..S.   ', ' .S....S.  ', ' ...o...   ', '.a..:..a.  ', '..o...o..  ', '.a..W..a.  ', '...a...:.  ', '.o...o..   ', ' b......b  '],
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.round > 1 && Q.foes('matron') > 0; }, do: function (Q) { Q.wound('matron', Math.floor(Q.C / 2)); Q.place('spider 2n / 1n+1e / 2e', '#matron'); } }],
     lose: function (Q) { return Q.out('warden') && 'The Lantern Warden is down.'; }, unlock: [], reward: { item: 'i33' } });
@@ -247,7 +247,7 @@
     outro: ['Dust, a long groan, and then a very nice view of the harbour.', 'The monks go up with the dust. One of them waves.'],
     lines: { start: ['Ratter: Twelve pillars. Start at the back, or you will be under it.', 'Warden: Nobody stands about when it cracks.'], door: [['Lamp: They cannot be hurt. They are part of the house.'], ['Ringer: How many more rooms? Lovely!'], ['Ratter: This is the back. We start here.']] },
     foes: { a: 'monk 1n / 2n / 2n', b: 'monk 1n / 1n / 2n; bandit 1n / 2n / 2n; rat 2n+1e / 5n / 2n+3e', c: 'monk 1e / 1n+1e / 2n+1e', d: 'monk 1n / 1n / 2n; rat 2n+1e / 1n+3e / 4e' }, legend: { g: thing('Pillar', 'pillar', function (L, C) { return L + C; }) },
-    map: ['  XSSSX  ', ' ..S.S.. ', ' .g.a.g. ', '...o.a.. ', '###D#####', ' .b..b.. ', '.g.b.b.g.', '..b.o.b. ', '.g.b..bg.', ' ...b... ', '####D####', ' .c.g.c. ', '..g..c.. ', '###D#####', ' .d.g.d. ', '.g..d..g.', '..d.o.d. ', ' .g..d.. '],
+    map: ['  XXXXX  ', ' .SSSSS. ', ' .g.a.g. ', '...o.a.. ', '###D#####', ' .b..b.. ', '.g.b.b.g.', '..b.o.b. ', '.g.b..bg.', ' ...b... ', '####D####', ' .c.g.c. ', '..g..c.. ', '###D#####', ' .d.g.d. ', '.g..d..g.', '..d.o.d. ', ' .g..d.. '],
     rules: [1, 2, 3, 4].map(function (n) { return { say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.gone('pillar') >= 12 && Q.allOut(); }, unlock: [], reward: { item: 'i36' } });
 

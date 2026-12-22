@@ -75,5 +75,5 @@ const KINDS = ['clap', 'spikes', 'command:give', 'command:force', 'command:fmove
 t('more games until every new kind was in 3', () => { for (let i = 0; i < 60 && KINDS.some(k => !(seen[k] >= 3)); i++) play([1, 2, 5, 8, 9, 13][i % 6], 700 + i, [['ratter', 'lamp'], ['warden', 'lamp']][i % 2], { items: i % 3 ? [] : items, want: 1 }); });
 if (process.env.SHOW) console.log(JSON.stringify(seen), '\nnever met', D.GOAL.filter(g => !met[g.id]).map(g => g.n), 'never missed', D.GOAL.filter(g => !miss[g.id]).map(g => g.n));
 KINDS.forEach(k => t(k + ' in 3+ games', () => assert(seen[k] >= 3, k + ' ' + (seen[k] || 0))));
-t('every goal is met in some game and missed in another (b13 and b18 are rare: played on purpose in goals.test.js)', () => D.GOAL.filter(g => g.id !== 'b13' && g.id !== 'b18').forEach(g => assert(met[g.id] && miss[g.id], g.n + ' met ' + (met[g.id] || 0) + ' missed ' + (miss[g.id] || 0))));
+t('every goal is met in some game and missed in another (b13, b18, b26 are rare: played on purpose in goals.test.js)', () => D.GOAL.filter(g => ['b13', 'b18', 'b26'].indexOf(g.id) < 0).forEach(g => assert(met[g.id] && miss[g.id], g.n + ' met ' + (met[g.id] || 0) + ' missed ' + (miss[g.id] || 0))));
 console.log((bad ? 'FAIL' : 'PASS') + ' signature: ' + n + ' passed, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
