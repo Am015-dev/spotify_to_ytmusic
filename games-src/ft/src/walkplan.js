@@ -32,8 +32,11 @@ function f3Try(o,wantFirst){const snap=JSON.stringify(G);const sim=UI.sim;UI.sim
   G=JSON.parse(snap);UI.sim=sim;return ok?steps:null}
 function f3Ends(){const k=f3Key();if(F3.key===k&&F3.ends)return F3.ends;F3.key=k;F3.ends={};if(!f3Mine())return F3.ends;
   for(const o of f3Ranked()){(F3.ends[o.e]=F3.ends[o.e]||[]).push(o)}return F3.ends}
-// every way to end on tile e: the best route of each colour first, then other routes, at most 4 (A-D)
-function f3Opts(list){const ok=list.filter(o=>{if(o.steps===undefined)o.steps=f3Try(o,false)||f3Try(o,true);return !!o.steps});const by={};for(const x of ok)if(!by[x.c])by[x.c]=x;const first=Object.values(by);return first.concat(ok.filter(x=>!first.includes(x))).slice(0,4)}
+// one way per colour you could take on tile e: its best route
+function f3Opts(list){const ok=list.filter(o=>{if(o.steps===undefined)o.steps=f3Try(o,false)||f3Try(o,true);return !!o.steps});const by={};for(const x of ok)if(!by[x.c])by[x.c]=x;return Object.values(by).slice(0,4)}
+// points an ending adds now, and why (same counting as the start badges); the path is taken from here on, earlier drops already stand on the board
+function f3Pts(o){const ps=scParts(P(G.cur),Object.assign({},o,{s:-1,path:o.path.slice(G.move.path.length-1)})).filter(x=>x[0]>0);return {n:scTotal(ps),why:ps.sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]).join(', ')}}
+function f3Top(){const st=new Set(UI.pick||[]),at={};for(const o of [].concat(...Object.values(f3Ends()))){if(st.has(o.e))continue;const n=f3Pts(o).n;if(!(at[o.e]>=n))at[o.e]=n}return Object.keys(at).map(k=>[+k,at[k]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3)}
 function f3Plan(o,opts){const steps=o.steps||f3Try(o,false)||f3Try(o,true);if(!steps){toast('That path does not work. Try another tile.');return}
   F3.opts=opts&&opts.length>1?opts:null;F3.plan={key:f3Key(),e:o.e,c:o.c,n:o.n,steps,path:steps.map(m=>m.tile),o};render()}
 function f3Live(){return F3.plan&&F3.plan.key===f3Key()&&f3Mine()?F3.plan:null}
@@ -44,13 +47,11 @@ function f3Route(s,path,e){const els=[s].concat(path).map(tileEl);path.forEach((
   if(els[0])els[0].classList.add('f3start');const le=tileEl(e);if(le)le.classList.add('f3last');
   const pts=els.filter(Boolean).map(el=>{const r=el.getBoundingClientRect();return (r.left+r.width/2).toFixed(1)+','+(r.top+r.height/2).toFixed(1)}).join(' ');
   const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='f3line';sv.setAttribute('aria-hidden','true');sv.innerHTML='<defs><marker id="f3ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe45c" stroke="#3a1e00" stroke-width="1.2"/></marker></defs><polyline points="'+pts+'" fill="none" stroke="#2a1400" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><polyline points="'+pts+'" fill="none" stroke="#ffe45c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-mid="url(#f3ah)" marker-end="url(#f3ah)"/>';document.body.appendChild(sv)}
-function f3Draw(){document.querySelectorAll('#grid .f3num,#grid .f3alt,#f3line').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last,#grid .f3start').forEach(x=>x.classList.remove('f3end','f3last','f3start'));
+function f3Draw(){document.querySelectorAll('#grid .f3num,#f3line').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last,#grid .f3start').forEach(x=>x.classList.remove('f3end','f3last','f3start'));
   if(typeof hlpPreview==='function'&&hlpPreview())return;if(!f3Mine()||F3.playing)return;const pl=f3Live();
   if(pl){f3Route(G.move.at,pl.path,pl.e);
-    if(F3.opts){const at={};F3.opts.forEach((x,i)=>{if(x.ps===pl.o.ps)return;x.path.forEach(t=>{if(t!==pl.e&&!pl.path.includes(t))(at[t]=at[t]||new Set()).add(String.fromCharCode(65+i))})});
-      for(const t in at){const el=tileEl(+t);if(!el)continue;const b=document.createElement('i');b.className='f3num f3alt';b.textContent=[...at[t]].join('');b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)}}
     return}
-  const ends=f3Ends();const st=new Set(UI.pick||[]);for(const k in ends){if(st.has(+k))continue;const el=tileEl(+k);if(el)el.classList.add('f3end')}}
+  const ends=f3Ends();const st=new Set(UI.pick||[]);for(const k in ends){if(st.has(+k))continue;const el=tileEl(+k);if(el)el.classList.add('f3end')}f3Top().forEach(x=>scMark(x[0],x[1]))}
 // ---------- the end is announced a round ahead; a sale says what coins are worth ----------
 function f3Warn(){if(!G||G.over||G.tut||G.coach||online())return;const t=document.getElementById('trk');const r=t&&t.querySelector('.trk-r');
   const low=G.pl.reduce((a,p)=>p.camels<a.camels?p:a,G.pl[0]);const k=G.endTrig?'last':low.camels<=3?'soon':'';
@@ -81,11 +82,11 @@ function f3TileTap(i){if(F3.playing&&Date.now()-(F3.t0||0)<3000)return true;F3.p
     if(ends&&ends.length&&!stepHere){const os=f3Opts(ends);if(os.length){f3Plan(os[0],os);return true}}
     if(stepHere){F3.plan=null;F3.opts=null}}}catch(e){console.error(e)}return false}
 function f3ActsHtml(){try{const pl=f3Live();if(pl){const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];let h='';
-    if(F3.opts)h+=`<div class="arow f3opts" role="group" aria-label="Choose a path">`+F3.opts.map((x,i)=>`<button class="ab f3opt${x.ps===pl.o.ps&&x.c===pl.c?' on':''}" data-f3opt="${i}" aria-label="Path ${String.fromCharCode(65+i)}: take ${x.n} ${esc(MNAME[x.c])}"><b>${String.fromCharCode(65+i)}</b>${mdotHtml(x.c)}<small>take ${x.n}</small></button>`).join('')+`</div>`;
+    if(F3.opts)h+=`<div class="arow f3opts" role="group" aria-label="Choose who to take">`+F3.opts.map((x,i)=>`<button class="ab f3opt${x.ps===pl.o.ps&&x.c===pl.c?' on':''}" data-f3opt="${i}" aria-label="Take ${x.n} ${esc(x.n>1?MPLUR[x.c]:MNAME[x.c])}">${mdotHtml(x.c)}<small>${x.n} ${esc(x.n>1?MPLUR[x.c]:MNAME[x.c])}</small></button>`).join('')+`</div>`;
     return h+`<div class="arow f3row"><button class="ab go f3go" data-ui="f3go">✓ Drop along path · take ${pl.n} ${esc(nm)}</button><button class="ab ghost f3x" data-ui="f3x" aria-label="Clear the path">✕</button></div>`}}catch(e){}return ''}
-// tap a path chip (A-D): the board shows that path
+// tap a who-to-take chip: the board shows that path
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-f3opt]');if(!b||!F3.opts)return;e.stopPropagation();const i=+b.getAttribute('data-f3opt');const o=F3.opts[i];if(o)f3Plan(o,F3.opts)},true);
-function f3Line(){try{if(F3.playing&&G&&G.move)return 'Dropping along the path…';if(f3Live())return F3.opts?'Pick a path, then tap ✓':'Tap ✓ to drop along this path';if(f3Mine())return 'Tap a ringed tile where it ends'}catch(e){}return ''}
+function f3Line(){try{if(F3.playing&&G&&G.move)return 'Dropping along the path…';{const pl=f3Live();if(pl){const w=f3Pts(pl.o);return F3.opts?'Pick who to take, then tap ✓':w.n>0?'+'+w.n+' ('+w.why+'): tap ✓':'Tap ✓ to drop along this path'}}if(f3Mine())return G.move.drops.length?G.move.hand.length+' left: next tile, or a + tile to end on':'Tap a + tile to end there, or drop one by one'}catch(e){}return ''}
 // the 'who stays on this tile' chooser sits in the action row at the bottom, never over the goods row or the board
 function f3DockChz(){const el=document.getElementById('chz');if(!el||el.hidden||!UI.chz||!G||G.step!=='move'||!G.move||!UI.chz.opts.every(o=>!o.m||o.m.act==='step'))return;
   const ac=document.getElementById('acts');if(!ac)return;const r=ac.getBoundingClientRect();if(!r.width)return;const h=52;const S=(k,v)=>el.style.setProperty(k,v,'important');

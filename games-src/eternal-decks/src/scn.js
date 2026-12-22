@@ -8,11 +8,9 @@
     if (o.hand) G.seats[0].hand = o.hand;
     if (o.rows) o.rows.forEach(function (cs, r) { G.rows[r].cards = cs.map(function (c) { return { card: c, flip: false, by: 1 }; }); });
     if (o.f) o.f(G);
-    EDUI.anim = false; EDUI.quiet = true; EDUI.noAI = !o.ai; EDUI.set(G); return G;
+    EDUI.anim = false; EDUI.quiet = true; EDUI.auto = true; EDUI.noAI = !o.ai; EDUI.set(G); return G;
   }
   var G = function () { return EDUI.G; }, idle = function () { return !EDUI.busy; };
-  var SEEN = { 'gxh-eternal-decks': JSON.stringify({ on: true, seen: { start: 1, place: 1, wake: 1, gem: 1, gemto: 1, curse: 1, river: 1 } }) };
-  var add = GXS.add; GXS.add = function (o) { if (!o.ls && o.id !== 'ed-teach' ) o.ls = SEEN; return add.call(GXS, o); };
   GXS.boardOpen = function () { if (ready()) base(); };
 
   GXS.add({ id: 'ed-board', name: 'Stage A table', ask: 'Can you see where a card can go?', when: ready,
@@ -21,10 +19,31 @@
       { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
       { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || 'no glow'; } }] });
 
-  GXS.add({ id: 'ed-teach', name: 'First turn tip', ask: 'Does one short tip show once?', when: ready,
-    setup: function () { base(); return new Promise(function (r) { setTimeout(r, 1200); }); },
-    checks: [{ kind: 'fn', name: 'tip shows', fn: function () { return !!document.querySelector('.gxh-bub') || 'no tip'; } },
-      { kind: 'tap', sel: '.gxh-ok', name: 'Got it', state: function () { return !!document.querySelector('.gxh-bub'); }, expect: function (a, b) { return a && !b || 'still there'; } }] });
+  GXS.add({ id: 'ed-hint', name: 'Hint', ask: 'Does the bulb point at one card and say why?', when: ready,
+    setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); },
+    checks: [{ kind: 'play', name: 'line and ring', snap: function () { return document.querySelectorAll('.card.hand.hl').length + ' ' + document.querySelector('.line').textContent; }, steps: [{ sel: '#b-bulb' }], idle: idle, verify: function (a, b) { return /^[12] .*(fits|River)/.test(b) || b; } }] });
+
+  // Info at any time: every piece opens its sheet, and closing it leaves the game exactly as it was
+  var PIECES = ['.eternal.sleep', '.eternal.woke', '[data-rec="pair"]', '[data-plaque="0"]', '.plaque.river', '[data-what="bonus"]', '[data-use]', '.favor', '[data-crown]', '.starboard', '[data-src="g13"]', '.seat', '.pile.mine'];
+  function pieces(keep) {
+    var bad = [];
+    PIECES.forEach(function (q) {
+      var e = document.querySelector(q), was = JSON.stringify([G(), EDUI.sel, EDUI.pend, EDUI.cap, EDUI.rest]); if (!e) return bad.push(q + ' not on the table');
+      e.dispatchEvent(new MouseEvent('click', { bubbles: true })); var w = document.querySelector('.win.sheet'); if (!w) return bad.push(q + ' no sheet'); if (!/Now:|Win any/.test(w.textContent)) bad.push(q + ' does not say what it means now');
+      w.querySelector('.x').click(); if (document.querySelector('.win-bg')) bad.push(q + ' does not close'); if (JSON.stringify([G(), EDUI.sel, EDUI.pend, EDUI.cap, EDUI.rest]) !== was) bad.push(q + ' changed the state');
+    });
+    return !bad.length || bad.join('; ');
+  }
+  var awake = function (g) { g.woke = [{ id: 'mirror', gem: null, by: 1 }]; g.rows[2].et = ['maze', 'coil']; g.rows[2].lap = 1; g.decks.mirror = []; };
+  GXS.add({ id: 'ed-info', name: 'Info on my turn', ask: 'Tap any piece: does a sheet explain it?', when: ready,
+    setup: function () { base({ hand: [N(2, 'red'), N(5, 'blue'), N(4, 'red')], f: awake }); }, checks: [{ kind: 'fn', name: 'every piece, nothing picked', fn: pieces },
+      { kind: 'fn', name: 'eight cards on a Sleeper’s sheet', fn: function () { EDUI.sheet.sleeper('coil'); var n = document.querySelectorAll('.win.sheet .hrow .card').length, t = document.querySelector('.win.sheet').textContent; EDUI.closeWin(); return (n === 8 && /green/.test(t) && /River/.test(t)) || n + ' cards'; } }] });
+  GXS.add({ id: 'ed-info-picked', name: 'Info with a card picked', ask: 'Is the card still picked after reading a sheet?', when: ready,
+    setup: function () { base({ hand: [N(2, 'red'), N(5, 'blue'), N(4, 'red')], f: awake }); EDUI.sel = [G().seats[0].hand[1].id]; EDUI.render(); }, checks: [{ kind: 'fn', name: 'every piece, a card picked', fn: pieces }, { kind: 'visible', sel: '.card.hand.on', name: 'still picked' }] });
+  GXS.add({ id: 'ed-info-mate', name: 'Info while a teammate’s move rests', ask: 'Can you read a piece, then go on?', when: ready,
+    setup: function () { base({ ai: 1, f: function (g) { awake(g); g.cur = 1; } }); EDUI.auto = false; EDUI.runAI(); return new Promise(function (r) { var n = 0, iv = setInterval(function () { if (EDUI.rest || n++ > 80) { clearInterval(iv); setTimeout(r, 300); } }, 100); }); },
+    checks: [{ kind: 'fn', name: 'rests', fn: function () { return EDUI.rest || 'did not rest'; } }, { kind: 'fn', name: 'every piece, during a rest', fn: pieces }, { kind: 'visible', sel: '.line .go', name: 'Go on' },
+      { kind: 'play', name: 'one tap goes on', snap: function () { return G().turn; }, steps: [{ sel: '.line .go' }], idle: function () { return EDUI.rest || !EDUI.busy; }, verify: function (a, b) { return b === a + 1 || a + ' -> ' + b; } }] });
 
   GXS.add({ id: 'ed-place', name: 'Play a card to the Any row', ask: 'Tap a card, then the glowing Any-row space.', when: ready,
     setup: function () { base({ hand: [N(3, 'blue')], rows: [[], [], [N(4, 'red')]] }); },
@@ -39,14 +58,14 @@
   GXS.add({ id: 'ed-wake', name: 'Wake a Sleeper', ask: 'Fill the row, then pick who wakes.', when: ready,
     setup: function () { base({ hand: [N(6, 'green'), N(1, 'yellow')], rows: [[], [], [N(3, 'green'), N(2, 'red'), N(4, 'blue')]] }); },
     checks: [{ kind: 'play', name: 'Sleeper wakes, 8 cards come', snap: function () { return { w: G().woke.length, d: G().seats[0].deck.length + G().seats[0].hand.length }; },
-      steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }, { sel: '.eternal.sleep.tgt' }], idle: idle,
+      steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }, { sel: '.eternal.sleep.tgt' }, { sel: '[data-do]' }], idle: idle,
       verify: function (a, b) { return (b.w === 1 && b.d >= a.d + 7) || JSON.stringify([a, b]); } }] });
 
   GXS.add({ id: 'ed-gem', name: 'Make a Gem', ask: 'Pick the pair, tap Pair, then the Sleeper.', when: ready,
     setup: function () { base({ hand: [N(7, 'blue'), N(7, 'yellow'), N(2, 'green')], f: function (g) { g.woke = [{ id: 'mirror', gem: null, by: 1 }, { id: 'coil', gem: null, by: 2 }]; g.rows[2].et = ['maze']; } }); },
     checks: [{ kind: 'visible', sel: '.eternal.woke.cursed', name: 'cursed Sleeper' },
       { kind: 'play', name: 'Gem covers a curse', snap: function () { return G().woke.filter(function (w) { return w.gem; }).length; },
-      steps: [{ sel: '[data-hand]' }, { sel: function () { return document.querySelectorAll('[data-hand]')[1]; } }, { sel: '[data-rec="pair"].tgt' }, { sel: '.eternal.woke.tgt' }], idle: idle,
+      steps: [{ sel: '[data-hand]' }, { sel: function () { return document.querySelectorAll('[data-hand]')[1]; } }, { sel: '[data-rec="pair"].tgt' }, { sel: '.eternal.woke.tgt' }, { sel: '[data-do]' }], idle: idle,
       verify: function (a, b) { return b === a + 1 || 'gems ' + a + ' -> ' + b; } }] });
 
   GXS.add({ id: 'ed-river', name: 'Fifth River card', ask: 'Drop a card: does a Prism come?', when: ready,
@@ -72,7 +91,7 @@
   GXS.add({ id: 'ed-give', name: 'Give a card', ask: 'Give your 6 to Wren.', when: ready,
     setup: function () { base({ hand: [N(6, 'red'), N(2, 'red')] }); },
     checks: [{ kind: 'play', name: 'Favor spent, card given', snap: function () { return G().favors; },
-      steps: [{ sel: '[data-hand]' }, { sel: '.seat.tgt' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'favors ' + a + ' -> ' + b; } }] });
+      steps: [{ sel: '[data-hand]' }, { sel: '.seat.tgt' }, { sel: '[data-do]' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'favors ' + a + ' -> ' + b; } }] });
 
   GXS.add({ id: 'ed-ai', name: 'Teammates play', ask: 'Do teammates move one card at a time?', when: ready,
     setup: function () { base({ ai: 1, f: function (g) { g.cur = 1; } }); EDUI.speed = 4; EDUI.runAI(); return new Promise(function (r) { setTimeout(r, 6000); }); },
@@ -94,7 +113,7 @@
   GXS.add({ id: 'ed-lesson', name: 'Lesson 1: play a card', ask: 'Follow the bubble: does the lesson end with a card on the Up row?', when: lsOk,
     setup: function () { EDJ.lessons(0); return wait(600); },
     checks: [{ kind: 'fn', name: 'pointer on a hand card, beside it', fn: function () { var r = document.querySelector('.edt-ring'), t = document.querySelector('.edt-tip'); if (!r || !r.dataset.hand) return 'no ring on a hand card'; var a = r.getBoundingClientRect(), b = t.getBoundingClientRect(); return (b.bottom <= a.top + 1 || b.top >= a.bottom - 1 || b.right <= a.left + 1 || b.left >= a.right - 1) || 'bubble covers the card'; } },
-      { kind: 'play', name: 'river tap is held back', snap: function () { return G().river.length; }, steps: [{ sel: '.plaque.river' }], idle: idle, verify: function (a, b) { return b === a || 'river changed'; } },
+      { kind: 'play', name: 'a tap on the River explains it, nothing changes', snap: function () { return G().river.length; }, steps: [{ sel: '.plaque.river' }, { sel: '.win.sheet .x' }], idle: idle, verify: function (a, b) { return (b === a && !document.querySelector('.win-bg')) || 'river changed or sheet open'; } },
       { kind: 'play', name: 'two pointed taps win the lesson', snap: function () { return GXST.state().phase; }, steps: [{ sel: '.edt-ring' }, { sel: '.edt-ring' }], idle: idle, verify: function (a, b) { return (b === 'win' && G().rows[0].cards.length === 2 && G().seats[0].hand.length === 3) || 'phase ' + b; } }] });
   GXS.add({ id: 'ed-lesson-win', name: 'Lesson 5: light the fourth Star', ask: 'Tap both 6s, Pair: do the lessons end in a win?', when: lsOk,
     setup: function () { EDJ.lessons(4); return wait(600); },

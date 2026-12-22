@@ -46,8 +46,8 @@ html body.gwp #twActs .twr.gold { flex: 0 0 auto; width: 100%; justify-content: 
 .phcard.g { background: #3a1613; color: #f3dcc4; } .phcard.g em { color: #e9c48a; }
 /* the dice: only when they are the thing in the sheet */
 html body.gwp #t2tray { flex: 0 1 auto; max-height: none; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; z-index: auto; }
-html body.gwp #phSheet:is([data-mode=acts], [data-mode=cards], [data-mode=ask], [data-mode=pick]) #t2tray, html body.gwp #t2tray:empty, html body.gwp.dirshot :is(#t2tray, #twActs, #phTabs) { display: none !important; }
-html body.gwp #t2tray .t2rvrow:not(.big) { display: none; }
+html body.gwp #phSheet:is([data-mode=acts], [data-mode=cards], [data-mode=ask], [data-mode=pick]) #t2tray, html body.gwp #t2tray:empty, html body.gwp.dirshot :is(#twActs, #phTabs) { display: none !important; }
+html body.gwp #t2tray .t2rvrow:not(.big, .show) { display: none; }
 html body.gwp #t2tray::before, html body.gwp #t2tray::after { content: none !important; }
 html body.gwp #t2tray .t2dice { min-height: 0; padding: 2px 0 6px !important; gap: 10px; align-items: flex-start; }
 html body.gwp #t2tray .t2dice::before, html body.gwp #t2tray .t2dice::after { content: none !important; }
@@ -140,7 +140,7 @@ html body.gwp:not(.dirshot) #phSheet:has(> #twCoach:not([hidden])) #t2mat, html 
 #map #tbtrail { display: none; }   /* the steps walked in secret are on the relic's ticket */
 html body.gwp #t2L .t2g { fill-opacity: .4; }
 /* a rival step: the die it spends, who did what, the card's words */
-html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-content: start; align-items: center; } html body.gwp.dirshot #phShot:not([hidden]) { display: contents; }
+html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) { display: grid; grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; row-gap: 8px; align-content: start; align-items: center; } html body.gwp.dirshot #phShot:not([hidden]) { display: contents; }
 html body.gwp.dirshot #phShot .phdie { grid-column: 1; grid-row: 1 / 3; } html body.gwp.dirshot #phShot p { grid-column: 2; grid-row: 2; } html body.gwp.dirshot #phShot .phart { display: none; } html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) #t2mat { grid-area: 1 / 2 / 2 / 3 !important; } html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) .t2say { text-align: left; }
 html body.gwp.dirshot #phSheet { min-height: 88px; box-sizing: border-box; } html body.gwp.dirshot #phSheet:not(:has(#phShot:not([hidden]))) { justify-content: center; }
 #phSide { display: none; }
@@ -153,6 +153,16 @@ html body.gwp.dirshot #phSheet { min-height: 88px; box-sizing: border-box; } htm
 .t2d.bkd { display: inline-grid; width: 32px; height: 32px; margin-right: 8px; vertical-align: middle; } .bkp { width: 46px; height: 32px; margin-right: 8px; vertical-align: middle; } .bkl { list-style: none; padding: 0 !important; } .bkl li { margin: 6px 0; }
 html body.gwp #map .tok.off { visibility: visible; }   /* figures no longer pop in after a glide */
 html body.gwp #t2M .t2arrow, html body.gwp.dirshot #t2R { display: none; }   /* #gwP draws the arrow, the outline and the names */
-@media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) { html body.gwp #t2tray .t2rvrow { display: none !important; } }
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) { html body.gwp #t2tray .t2rvrow:not(.show) { display: none !important; } }
 #gwN .nm.cut, #gwN .nm.dup, #map .tok .plq.cut text { visibility: hidden; }
 #t2zoom.phfull .scard.phwar { display: flex; flex-direction: column; height: 100%; padding-bottom: 0; } #t2zoom.phfull .phwar h2 { min-height: 44px; margin-left: 10px; } .phwar .wscroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px calc(28px + var(--sab, 0px)); touch-action: pan-y; } .phwar .wr { width: calc(100% + 20px); margin-left: -10px; margin-right: -10px; padding: 6px 10px; }
+/* a move at rest: my own dice stay at my edge, and the table waits for a tap */
+html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) :is(#t2tray, #phFoot) { grid-area: 3 / 1 / 4 / 3 !important; } html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) #phFoot { grid-area: 4 / 1 / 5 / 3 !important; } html body.gwp.dirshot #phSheet:has(#phShot .phdie) { grid-template-columns: 54px minmax(0, 1fr); column-gap: 12px; }
+#t2tray .t2rvrow.show { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+#t2tray .t2rvrow.show .t2rvl { font: 700 15px/1.2 'Alegreya Sans', sans-serif; color: #f6ead0; } #t2tray .t2rvrow.show .t2d { width: 34px; height: 34px; }
+#t2tray .t2rvrow.cast .t2d { animation: t2tumble .85s cubic-bezier(.2, .8, .3, 1) both; }
+#phFoot { display: none; } html body.gwp.dirshot #phFoot { display: flex; order: 8; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+#phFoot span { font: 700 16px/1.2 'Alegreya Sans', sans-serif; color: #ffe9a8; visibility: hidden; } body.dirwait #phFoot span { visibility: visible; } #phFoot span:only-child { margin: 0 auto; }
+#phSkip { min-height: 44px; padding: 0 14px; border: 1px solid #a77a2a; border-radius: 10px; background: none; color: #f6ead0; font: 700 15px/1 'Alegreya Sans', sans-serif; }
+html body.gwp #phSheet > #twCoach p::after { content: ' \25BC'; color: #ffd24a; }
+html body.gwp #t2tray .t2dice { order: 1; } html body.gwp #t2tray .t2rvrow.show { order: 2; }

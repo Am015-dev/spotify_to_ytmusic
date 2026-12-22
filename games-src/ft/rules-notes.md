@@ -62,6 +62,13 @@ Implemented exactly as the rulebook describes. Details:
 - **Broke bidder:** a player who cannot afford any free spot takes the cheapest free spot and pays all their coins.
 - **Crafter majority:** tied players all count as "most".
 
+## Compared with two public rules summaries and the published rule text (22 Dec 2026)
+- **Same:** setup counts, bidding and the order of the free spots, movement, claiming, every tribe and tile action, djinn price and timing, sales, refill once per round, both end triggers, all scoring values, shared ties.
+- **Was wrong, fixed:** the card list gave goods sets as 1, 3, 6, 12, 20 ... and Nakhla's palm as 4 points. The engine always used 1, 3, 7, 13, 21, 30, 40, 50, 60 and 5.
+- **Different on purpose:** everyone's coins are open (the printed game hides them). A bidder who cannot pay any free spot takes the cheapest and pays what is left (the text does not cover it).
+- **Not in any text found:** value and number of each tile type, the 18, 12 and 8 bid spots, the count of each good, points printed on djinns.
+- **One summary disagrees:** it refills the rows inside each turn. The published text says after all players; we follow the published text.
+
 ## Tests
 - **gauntlet.js** (computer vs computer): 0 errors and 0 stalls with 2, 3, 4 and 5 players and with every expansion.
 - **cover.js:** 40 games mixing AI and random play. Every djinn power and passive, item, cutpurse, tile action and question kind fires, with invariants checked after every move: 0 failures.
