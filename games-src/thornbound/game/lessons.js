@@ -64,18 +64,18 @@
   var any = function (kind) { return pick(kind, function () { return true; }); };
   var lessons = [
     { id: 'bid', title: 'Bid', rule: 'Everyone bids one hidden card. The highest bid chooses first from the Great Road. Its power is yours to keep.', par: 3,
-      goal: 'Win the bid and take Ward Towers.',
+      goal: 'Most Influence wins. Tap your 7, then the crown spot, then take Ward Towers.',
       setup: function () { return stack({ at: 'bid', hands: [[2, 4, 10, 0, 1, 3], [9, 3, 5, 6, 7, 8]], road: [3, 5, 9, 12], ai: script(bidWith(9), pick('bidRes', function (m) { return m.t === 'take' && m.kc === 5; })) }); },
       success: function () { return hasKC(me(), 5); },
       fail: function () { if (!pastBids() || hasKC(me(), 5)) return false; return hasKC(rv(), 5) ? 'The Crown bid a 6 and chose first. It took Ward Towers. Your card was lower.' : 'You won the bid but took another card. Ward Towers was the goal.'; },
-      hints: ['The highest bid chooses first. One card in your hand beats a 6.', { say: 'Bid the 7, then take Ward Towers.', target: card(10) }],
+      hints: ['The highest bid chooses first. One card in your hand beats a 6.', { say: 'Tap the 7, tap the crown spot, then take Ward Towers.', target: card(10) }],
       debrief: 'The 7 outbid the 6, so you chose first.' },
     { id: 'steal', title: 'Steal a card', rule: 'To steal a Kingdom Card, your bid must beat its occupier\'s Strength. A tie is not enough.', par: 3,
       goal: 'Steal the Crown\'s Ribbon Charter.',
       setup: function () { return stack({ at: 'bid', hands: [[2, 5, 10, 0, 1, 3], [3, 4, 6, 7, 8, 9]], ks: [[], [{ kc: 3, occ: 5 }]], road: [9, 12, 13, 14], ai: script(bidWith(3), pick('bidRes', function (m) { return m.t === 'return'; })) }); },
       success: function () { return hasKC(me(), 3); },
       fail: function () { return pastBids() && !hasKC(me(), 3) ? 'A steal needs a bid above the occupier. The Crown\'s occupier is a 4, and your card was not higher.' : false; },
-      hints: ['Its occupier is a Reed Shields, Strength 4. You need more than that.', { say: 'Bid the 7, then choose Steal.', target: card(10) }],
+      hints: ['Its occupier is a Reed Shields, Strength 4. You need more than that.', { say: 'Tap the 7, tap the crown spot, then choose Steal.', target: card(10) }],
       debrief: '7 beats the occupier\'s 4: stolen, and it returns to the Crown\'s hand.' },
     { id: 'place', title: 'Hide your cards', rule: 'Place one face-down card at each Region. In the Clash the higher total Strength wins that Region.', par: 8,
       goal: 'Win two Regions. The Crown\'s Herald marks its Heir.',
@@ -151,7 +151,8 @@
     var os = saveGame; saveGame = function () { if (!GXST.active()) return os.apply(this, arguments); };
     var oh = humanMove; humanMove = function (k) { var r = oh.apply(this, arguments); if (r && GXST.active() && !/^(done|seldone)$/.test(k)) L.n++; return r; };
     window.TBL = { L: L, stack: stack, lessons: lessons, until: until };
-    if (lessons.length) GXST.init({ game: 'thornbound', noBtn: true,  scenarios: lessons, keepClear: ['#handw', '#rivals', '#tbturn', '#act', '#cstrip', '.gx-bar h1', 'h1.logo'], settled: function () { return !!(G && G.over) || (!UI.busy && !UI.card && !UI.pumping); } });
+    // portrait phones: the card docks under the top bar and the game area moves down, so it never covers the board, hand, crown spot or status line
+    if (lessons.length) GXST.init({ game: 'thornbound', noBtn: true, get dock() { return innerWidth < 700 && innerHeight > innerWidth ? 'top' : undefined; }, scenarios: lessons, keepClear: ['#handw', '#rivals', '#tbturn', '#act', '#cstrip', '.gx-bar h1', 'h1.logo'], settled: function () { return !!(G && G.over) || (!UI.busy && !UI.card && !UI.pumping); } });
   };
   setTimeout(go, 300);
 })();
