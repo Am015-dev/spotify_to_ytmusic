@@ -58,27 +58,27 @@
 | Option: early scoring at the first Herald, 2 coins and 1 coin |  | in | rules-test.js: early scoring |
 | Option: start without goods, 25 coins and up |  | in | rules-test.js: coins, no goods |
 
-### Two northern maps (2014, off by default): not started
+### Two northern maps (2014, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players | 23 | 0 | missing | PHOTO |
-| Misty Isle map: regions | 10 | 0 | missing | PHOTO |
-| River Forts map: cities, 2 to 5 players | 30 | 0 | missing | PHOTO |
-| River Forts map: regions | 12 | 0 | missing | PHOTO |
-| River Forts map: forts with a marker | 10 | 0 | missing | BOOK |
+| Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players | 23 | 23 | in | PHOTO |
+| Misty Isle map: regions | 10 | 10 | in | PHOTO |
+| River Forts map: cities, 2 to 5 players | 30 | 30 | in | PHOTO |
+| River Forts map: regions | 12 | 12 | in | PHOTO |
+| River Forts map: forts with a marker | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 30 city tokens in play | replaces: Misty Isle: the A tokens stay in the box | missing |  |
-| Everybody starts in the capital | replaces: Misty Isle: the cart starts in one harbour town, the ship in another | missing |  |
-| Herald and Settler: new pieces in the capital | replaces: Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too) | missing |  |
-| Bonus markers left over stay in the box | adds: River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game | missing |  |
-| Everybody starts in the capital | replaces: River Forts: cart and ship start in two different towns; new pieces of both kinds go to either | missing |  |
-| Herald: cards back, then a new piece | adds: River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece | missing |  |
-| Builder: 1 step per piece | replaces: River Forts: every ship gives 2 steps | missing |  |
-| One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | missing |  |
-| Houses in cities next to a piece | exception: River Forts: never on a fort | missing |  |
+| 30 city tokens in play | replaces: Misty Isle: the A tokens stay in the box | in | rules-test-x.js: misty: 23 cities, letters 0,8,10,5 |
+| Everybody starts in the capital | replaces: Misty Isle: the cart starts in one harbour town, the ship in another | in | rules-test-x.js: Misty Isle: cart and ship start in two towns |
+| Herald and Settler: new pieces in the capital | replaces: Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too) | in | rules-test-x.js: Misty Isle: a Herald puts carts in the first, ships in the second town; a Settler also in own cities |
+| Bonus markers left over stay in the box | adds: River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game | in | rules-test-x.js: River Forts: 10 forts with the markers left over |
+| Everybody starts in the capital | replaces: River Forts: cart and ship start in two different towns; new pieces of both kinds go to either | in | rules-test-x.js: River Forts: cart and ship start apart; new pieces of both kinds in either town |
+| Herald: cards back, then a new piece | adds: River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece | in | rules-test-x.js: River Forts: a Herald beside two forts chooses one; one marker only; no room, no marker |
+| Builder: 1 step per piece | replaces: River Forts: every ship gives 2 steps | in | rules-test-x.js: River Forts: a ship gives 2 steps |
+| One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | in | rules-test-x.js: River Forts: ships share a river line, carts never a road |
+| Houses in cities next to a piece | exception: River Forts: never on a fort | in | rules-test-x.js: River Forts: never a house on a fort |
 
 ### Salt and forum (2015, off by default): complete
 
@@ -161,38 +161,42 @@
 | Bonus good of a region | replaces: Bull Island: the one-city region gives a bonus good of your choice; its marker lies coin side up until coins are taken | missing |  |
 | Governor: coins on all markers | replaces: Bull Island: 2 more coins | missing |  |
 
-### Partners (2018, off by default): not started
+### Partners (2018, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Repeat card, 1 per player (solo play) | 5 | 0 | missing | BOOK |
-| Two-in-one market cards (solo play: decks I to IV) | 4 | 0 | missing | BOOK |
-| Starting cards for team play, 6 each for 6 seats | 36 | 0 | missing | BOOK |
-| Market cards for team play | 30 | 0 | not public: 22 of 30 are known to be the solo cards; the exact swapped cards are in no public list (searched publisher sheets, rule books, reviews) | PHOTO |
-| Sixth colour | 1 | 0 | missing | BOOK |
-| Archipelago map: cities (no D) | 25 | 0 | missing | PHOTO |
-| Two Seas map: cities | 30 | 0 | missing | PHOTO |
-| Copper Island map: cities | 30 | 0 | missing | PHOTO |
-| Card display with other extra costs | 1 | 0 | missing | BOOK |
+| Repeat card, 1 per player (solo play) | 5 | 5 | in | BOOK |
+| Two-in-one market cards (solo play: decks I to IV) | 4 | 4 | in | BOOK |
+| Starting cards for team play, 6 each for 6 seats | 36 | 36 | in | BOOK |
+| Market cards for team play | 30 | 30 | in: no public list; pinned down by the printed totals: 42 sale cards are 30 solo, 4 for the plain game and 8 team cards, the 4 Wardens and the 4 two-in-one cards worth 1 | LIST |
+| Sixth colour | 1 | 1 | in | BOOK |
+| Archipelago map: cities (A 7, B 8, C 10) | 25 | 25 | in | PHOTO |
+| Archipelago map: roads and sea lanes | 58 | 58 | in | PHOTO |
+| Two Seas map: cities | 30 | 30 | in | PHOTO |
+| Two Seas map: roads and sea lanes, 1 crossing, 1 double lane | 77 | 77 | in | PHOTO |
+| Copper Island map: cities | 30 | 30 | in | PHOTO |
+| Copper Island map: roads and sea lanes | 71 | 71 | in | PHOTO |
+| Card display with other extra costs | 1 | 0 | not public: the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches) | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Six patrons | adds: A seventh, Rose: 2 points per region with 2 or more of your houses, 14 at most per card | missing |  |
-| Seven starting cards | adds: Solo play: an eighth card repeats the card you played before, but never a Patron | missing |  |
-| One card, one action | adds: Two-in-one cards: choose one of the two | missing |  |
-| Market decks I and II | replaces: Potter moves from deck I to deck II; four cards of decks I to IV become two-in-one cards | missing |  |
-| Everybody for himself | replaces: Teams of 2: one plays a card, the partner does the same action; points are added | missing |  |
-| Own coins only | exception: Teams: missing coins may be taken from the partner, nothing else | missing |  |
-| Patron | replaces: Teams: each partner buys 1 card; refill after both | missing |  |
-| Censor | replaces: Teams: buy 1 card at its printed price, then the partner plays a card alone | missing |  |
-| Envoy | exception: Teams: not from the partner, and not the same card twice in a round | missing |  |
-| Start in the capital | replaces: Teams: the second partner starts in any city not next to the capital | missing |  |
-| Start coins 5 to 9 | replaces: Teams: 5, 6 or 7 for both partners | missing |  |
-| Patron Rose in teams | replaces: 1 point per region where both partners have a house | missing |  |
-| End: one last turn each | replaces: Teams: one last turn for every other team | missing |  |
-| Carts use roads only | exception: Two Seas: one sea crossing for carts, 1 step, never stop on it | missing |  |
-| All cities in play | exception: Two Seas with 2 or 3 players: the B cities may stay out | missing |  |
-| Forum and teams | combination: Tiles belong to one partner; a Herald gives both a tile from the shared number of cards | missing |  |
+| Six patrons | adds: A seventh, Rose: 2 points per region with 2 or more of your houses, 14 at most per card | in | rules-test-x.js: Rose: 2 points per region with 2 own houses; 14 at most per card |
+| Seven starting cards | adds: Solo play: an eighth card repeats the card you played before, but never a Patron | in | rules-test-x.js: the Scholar is an eighth starting card; the last played card once more; never a Patron |
+| One card, one action | adds: Two-in-one cards: choose one of the two | in | rules-test-x.js: four two-in-one cards; only its own two roles |
+| Market decks I and II | replaces: Potter moves from deck I to deck II; four cards of decks I to IV become two-in-one cards | in | rules-test-x.js: 7 cards in deck I, 8 in deck II, the Potter has moved |
+| Everybody for himself | replaces: Teams of 2: one plays a card, the partner does the same action; points are added | in | rules-test-x.js: teams: the partner does the same action; partners add up their points |
+| Own coins only | exception: Teams: missing coins may be taken from the partner, nothing else | in | rules-test-x.js: teams: missing coins come from the partner |
+| Patron | replaces: Teams: each partner buys 1 card; refill after both | in | rules-test-x.js: Quaestor: one card each, the market refills after both |
+| Censor | replaces: Teams: buy 1 card at its printed price, then the partner plays a card alone | in | rules-test-x.js: Warden: never another Warden; that card is for the partner alone |
+| Envoy | exception: Teams: not from the partner, and not the same card twice in a round | in | rules-test-x.js: Envoy in teams: never from the partner; the same card is not copied twice |
+| Start in the capital | replaces: Teams: the second partner starts in any city not next to the capital | in | rules-test-x.js: teams: the second partner starts in a town not next to the capital; two ships |
+| Start coins 5 to 9 | replaces: Teams: 5, 6 or 7 for both partners | in | rules-test-x.js: teams: 5, 6, 7 coins for both partners |
+| Patron Rose in teams | replaces: 1 point per region where both partners have a house | in | rules-test-x.js: Rose in teams: 1 per region where both have a house |
+| End: one last turn each | replaces: Teams: one last turn for every other team | in | rules-test-x.js: teams: the other team has one more turn |
+| Carts use roads only | exception: Two Seas: one sea crossing for carts, 1 step, never stop on it | in | rules-test-x.js: Two Seas: a cart never stops on the crossing; crossing costs 1 step |
+| All cities in play | exception: Two Seas with 2 or 3 players: the B cities may stay out | in | rules-test-x.js: seaseast: 22 cities |
+| Card asking the partner | adds: Courier: look at the partner's hand, name a card, he plays any card for both and acts first; it scores for three patrons | in | rules-test-x.js: Courier: the partner sees the wish; acts first; scores for Eagle, Sickle and Rose |
+| Forum and teams | combination: Tiles belong to one partner; a Herald gives both a tile from the shared number of cards | in | rules-test-x.js: forum in teams: the partners share the number of cards |
 
 ### Fish market (2019, off by default): not started
 

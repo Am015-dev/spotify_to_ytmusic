@@ -30,7 +30,9 @@ Five linked scenarios and pieces for every scenario. Same castaways and same num
 - *5 crew cards*, never counted as players: Boy (1 helping pawn, 5 life, weather hurts him, does not eat), Horse (1 helping pawn, any land counts as next to the camp, nothing hurts it), Parrot (first player +2 det in the morale phase, before morale), Lookout (the land pile lies face up), Surgeon (own pawn: one day picks a herb, a later day uses it: anybody heals 1; nothing hurts him).
 - *Missionary*, a castaway for any scenario, not advised alone. Life: 4 hearts, morale UP arrow, 5 hearts, morale down arrow, 1 heart. Own idea: Diary. Skills: 2 det no food spoils tonight; 1 det one castaway gives any number of det to another; 3 det discard any threat card without action or effect; 2 det no adventure card for a "?" just rolled.
 
-**Campaign**
+Built (`ship.js`, tests X1-1 to X1-35): the 14 cards, the marks, the 5 crew members, the Missionary. The Surgeon's pawn has nothing else to do, so he works by himself: herb one day, healing the next time somebody is hurt.
+
+**Campaign** (not built: the goals of its five scenarios stand on a page that no public source shows)
 - *The Naturalist* always plays, extra: 1 pawn, collects det, can be first player, eats, sleeps outside like all; not counted for costs or "number of players". Life 4 hearts, down arrow, 4 hearts (scenario 2 with bonus: 6, arrow, 4). Skills: 3 det cover a morale arrow on any sheet until the end of the scenario; 2 det when hunting: beast strength -1; own pawn + 2 det: remove a black marker from a place next to the camp (usable after the action phase).
 - *Crew* cards drawn per scenario: easy 2, standard 1, hard 0.
 - *6 event cards* only with him: no job today / action 1 pw + 1 det: morale -1, effect no job today; 2 wounds / 1 pw: he loses 1 det, effect 2 wounds; no skills today / 1 pw: 1 det, effect morale -1 and all -1 det; only Rest today / 1 pw + pot-herbs (medicine): 1 det, effect 2 wounds; must eat 1 more tonight or 2 wounds / 1 pw + 1 wood: 1 det, effect all 1 wound; if possible lose 1 find of any kind / 1 pw + 1 det: 1 fossil, effect he loses 2 det.
@@ -68,6 +70,13 @@ Book: every mood -1. Finds: 2 fur with a knife; weapon +2 with a knife; 1 food a
 
 ## x2, The Whispering Dark (2019)
 
+Not built. All cards can be read in public pictures (French), so nothing has to be guessed. Work order for whoever builds it:
+1. *Horror mode* for the islands of the base box: sanity track, magic weapon, stone, the 9 castaways as cards with helper sides, new die sides, 60 surprise cards, 27 madness cards, 48 mornings, 24 mystery cards, 10 cultists, 8 conditions, 3 wrecks, local guide. One switch, not together with the other boxes (the book advises against it).
+2. The two single scenarios (convicts; five lairs).
+3. The campaign of five with its diary, 34 mornings, 17 pieces of equipment, new lands.
+Useful from the other boxes: `XPARTS` with `b` (box), marks on jobs and lands (`ship.js`), `story()` and the branching leaflet (`driftwood-letters.js`), rules of an island as flags of `SCENARIOS[k]` and hooks of `SCEN[k]` (`driftwood-isles.js`).
+
+
 The book advises against using it with any other expansion.
 - 9 castaways as cards (2 skills; the other side is a helper: 1 skill once a day for 1 sanity). Dead or mad: go on as a helper; no helper left: lost. Dead: morale -2. Mad: the 3 madness cards of that castaway go into the adventure piles.
 - *Sanity* track beside life; its arrow puts a breakdown token on the night: before eating lose 2 resources or tokens, else all lose sanity. Stickers: 5 new die sides (1 sanity; 1 white paint stops it). Madness tokens on the adventure piles, delusion tokens (each sanity loss +1), 8 condition cards, one each.
@@ -97,7 +106,7 @@ Fourteen small modules, each its own part; "All of the box" and single parts can
 - *Sailor*: life 2, down, 8. Own idea Raft: rope + 2 wood: a gather or explore pawn. 2 det: river lands do not count as distance for explore or gather; 3 det: special gather on a totem land, once per land: 1 mystery card, only trap or treasure; 2 det: 1 food into lasting food; 1 det: reroll any wound die.
 - *Blank cards* (3 events, 6 adventures) and *food pieces*: no rules.
 - *5 scenarios*: treasure chart (6 days), poachers (10), two times (10), the boy's island (6, for children too), the lost doctor (10). Sheets read; rules in `coverage.json`.
-  Built: *The Cage Thieves* (sheet 10), *Yesterday and Today* (sheet 11), *The Clock and the Crocodile* (extra sheet). `driftwood-isles.js`, tests X3-180 to X3-214. The food for luring is paid even when the throw fails; a cage finished today is used from tomorrow on (hunts come before building).
+  Built: *The Cage Thieves* (sheet 10), *Yesterday and Today* (sheet 11), *The Clock and the Crocodile* (extra sheet). `driftwood-isles.js`, tests X3-180 to X3-214. *The Missing Surgeon* (sheet 8) and *The Old Captain’s Chart* (sheet 9): `driftwood-letters.js`, tests X3-220 to X3-278. Our readings where the sheets are silent: several slow markers all count for the next exploring job; the roof stops snow before rain; an ending that only says when we win counts as lost otherwise. The food for luring is paid even when the throw fails; a cage finished today is used from tomorrow on (hunts come before building).
 
 ## x4, The Thick Logbook (2024)
 

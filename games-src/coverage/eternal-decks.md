@@ -188,7 +188,7 @@
 |---|---|---|---|
 | F1s Top row up on all laps. Nine row cards (down, apart, ring, edges, odd, even, stairs, lowring, mirror) shuffled: 4 for the middle row, 4 for the bottom row, 1 out. Under the bottom four lie the four shuffled Ghost rules. |  | in | rules-test.js F1s |
 | F2s One Summit, one Hollow, one Hearth Sleeper in each row, three of each family at random. |  | in | rules-test.js F2s |
-| F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. 2 players: nothing of the second colour but its stone and its second own p |  | in | rules-test.js F3s |
+| F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. The colours are the players' own choice (option `bright`); two players get |  | in | rules-test.js F3s |
 | F4s Gems from the hand: any3, trip, 1-5-9 (no Star for it). All three made: a Key. |  | in | rules-test.js F4s |
 | F5s Gems from the River: when it holds 5 or more, before it is cleared, pick at most one of these that five of its cards make: `rv1` red blue green yellow + any; `rv2` red blue green yellow purple; `rv3` Prism, skull, red, blue + any; |  | in | rules-test.js F5s |
 | F6s Skulls may go into the River only once the River Prism of the Key Bonus lies there. |  | in | rules-test.js F6s |

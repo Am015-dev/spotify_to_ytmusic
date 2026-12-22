@@ -25,7 +25,7 @@
     future += p.houses.length * 5;
     future += VT.onBoard(p) * 1.5;
     p.houses.forEach(function (cid) { future += PRICE[G.city[cid].g] * 0.3; });
-    future += (p.hand.length + p.disc.length - D.START_HAND.length) * (G.deck.length === 0 ? 5 : 3);
+    future += (p.hand.length + p.disc.length - D.HAND(G, pi).length) * (G.deck.length === 0 ? 5 : 3);
     future += VT.nearCities(G, pi).filter(function (cid) { return G.city[cid].h.indexOf(pi) < 0; }).length * 0.5;
     if (VT.room(p) < 2) future -= 1.5;
     var hasTrib = p.hand.some(function (id) { return D.CARDS[id].act === 'trib'; });
@@ -39,19 +39,27 @@
   function finish(G, pi, lvl, budget) {
     var guard = 0;
     while (G.phase === 'play' && VT.sideToAct(G) === pi && (G.pend || (G.drop && G.drop.length)) && guard++ < 40) {
-      var m = bestStep(G, pi, lvl, budget);
+      var m = bestStep(G, pi, lvl, budget, true);
       VT.performMove(G, m);
     }
     return G;
   }
   VAI.finish = finish;
-  function bestStep(G, pi, lvl, budget) {
+  function bestStep(G, pi, lvl, budget, inHead) {   // inHead: an imagined future; forum tiles are only weighed for the real step
     var ms = VT.validMoves(G), pd = G.pend;
+    if (inHead && G.forum) ms = ms.filter(function (m) { return m.t !== 'tile'; });
     if (G.drop && G.drop.length) { // drop the cheapest good
       return ms.slice().sort(function (a, b) { return PRICE[a.g] - PRICE[b.g]; })[0];
     }
     if (pd.h === 'merc') { if (ms.some(function (m) { return m.id === 'bazaar'; }) && lvl !== 'easy') return { t: 'tile', id: 'bazaar' }; return { t: 'trade', ops: VAI.trade(G, pi, lvl) }; }
     if (pd.h === 'arch-move') return archMove(G, pi, lvl, ms);
+    if (pd.h === 'start') {   // teams: a first town with good towns around it
+      var bs = null, bsv = -1; ms.forEach(function (m) { var s = 0; D.ROUTES.forEach(function (r) { var o = r.a === m.c ? r.b : r.b === m.c ? r.a : null; if (o && G.city[o]) s += PRICE[G.city[o].g] + 2; }); s += PRICE[G.city[m.c].g]; if (s > bsv) { bsv = s; bs = m; } }); return bs;
+    }
+    if (pd.h === 'legat') {   // name the card the partner would do best with
+      var c0 = deepCopy(G); VT.performMove(c0, { t: 'done' }); if (VT.sideToAct(c0) !== VT.mate(G, pi) || c0.pend) return { t: 'done' };
+      var pm = VAI.choose(c0, 'easy'); return pm && pm.t === 'play' ? { t: 'suggest', i: pm.i } : { t: 'done' };
+    }
     var best = null, bv = -1e9;
     ms.forEach(function (m) {
       var c = deepCopy(G); VT.performMove(c, m);
@@ -78,6 +86,7 @@
   // how promising the cities around my colonists are (unbuilt by me, good value, cheap)
   function spotValue(G, pi) {
     var v = 0; VT.nearCities(G, pi).forEach(function (cid) { var c = G.city[cid]; if (c.h.indexOf(pi) < 0) v += 0.35 + PRICE[c.g] * 0.06 - c.h.length * 0.2; });
+    if (G.fort) G.pl[pi].cols.forEach(function (c) { if (c.t === 'L' && c.at && c.at.r != null) [VT.ROUTE[c.at.r].a, VT.ROUTE[c.at.r].b].forEach(function (id) { if (G.fort[id]) v += 0.3; }); });   // a marker to fetch with the next Herald
     return v;
   }
 
@@ -97,7 +106,7 @@
   // goods that unlock a build next to my colonists or a market card are worth more than their price
   function needBonus(G, pi) {
     var p = G.pl[pi], b = 0;
-    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && p.houses.length < D.HOUSES) { if (VT.canPay(p, VT.buildCost(G, pi, cid))) b += 1.2; } });
+    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && p.houses.length < D.HOUSES) { if (VT.canPay(G, pi, VT.buildCost(G, pi, cid))) b += 1.2; } });
     // late game: the market must empty for the game to end, so the leader wants goods for the last cards
     var lead = G.pl.every(function (q, o) { return o === pi || VT.score(G, pi).total >= VT.score(G, o).total; }), cardB = G.deck.length === 0 ? (lead || G.turn > 80 * G.np ? 4 : 1.5) : 0.5;
     G.disp.forEach(function (id, s) { if (id != null && VT.canBuyCard(G, pi, s, false)) b += cardB; });
@@ -128,6 +137,17 @@
     return a.high + 1 <= w(a.tiles[a.k]) - worst ? { t: 'bid', b: a.high + 1 } : { t: 'pass' };
   }
 
+  // teams: the partner's half of the turn is played on, then both positions count
+  function withMate(c, pi, lvl) {
+    var mate = VT.mate(c, pi), g = 0;
+    if (c.phase === 'play' && VT.sideToAct(c) === mate && !c.pend && !(c.drop && c.drop.length)) {   // he has to play a card of his own
+      var bv = -1e9, bc = c; VT.validMoves(c).forEach(function (m) { if (m.t !== 'play' || D.CARDS[c.pl[mate].hand[m.i]].act === 'legat') return; var d = deepCopy(c); VT.performMove(d, m); finish(d, mate, lvl, 0); while (d.phase === 'play' && d.pend && [pi, mate].indexOf(VT.sideToAct(d)) >= 0 && g++ < 60) finish(d, VT.sideToAct(d), lvl, 0); var v = VAI.value(d, pi, lvl) + VAI.value(d, mate, lvl); if (v > bv) { bv = v; bc = d; } });
+      return bc === c ? VAI.value(c, pi, lvl) + VAI.value(c, mate, lvl) : bv;
+    }
+    while (c.phase === 'play' && c.pend && [pi, mate].indexOf(VT.sideToAct(c)) >= 0 && g++ < 12) finish(c, VT.sideToAct(c), lvl, 0);
+    return VAI.value(c, pi, lvl) + VAI.value(c, mate, lvl);
+  }
+
   // choose the whole next step for the side to act (a 'play' or a sub-choice)
   VAI.choose = function (G, lvl) {
     var pi = VT.sideToAct(G), w = W[lvl] || W.normal;
@@ -142,12 +162,12 @@
     }
     ms.forEach(function (m) {
       var cd = D.CARDS[G.pl[pi].hand[m.i]], key = cd.act + cd.god + cd.spec + cd.coins; if (seen[key]) return; seen[key] = 1;   // two equal cards: look once
-      var c = deepCopy(G); VT.performMove(c, m); finish(c, pi, lvl, lvl === 'easy' ? 0 : 1);
-      var v = VAI.value(c, pi, lvl) + (w.noise ? (VT.rnd(c) - 0.5) * w.noise : 0);
+      var c = deepCopy(G); VT.performMove(c, m); finish(c, pi, lvl, lvl === 'easy' || G.team ? 0 : 1);   // teams: the partner's half is looked at as well, so no deeper here
+      var v = (G.team ? withMate(c, pi, lvl) : VAI.value(c, pi, lvl)) + (G.tt && G.tt.tip === G.pl[pi].hand[m.i] ? 8 : 0) + (w.noise ? (VT.rnd(c) - 0.5) * w.noise : 0);
       list.push({ m: m, v: v, c: c });
       if (v > bv) { bv = v; best = m; }
     });
-    return lvl === 'hard' && list.length ? deep(list, pi) : best;
+    return lvl === 'hard' && !G.team && list.length ? deep(list, pi) : best;
   };
   // the whole plan for a card play (for hints): the moves the computer would make, in order
   VAI.plan = function (G, lvl) {

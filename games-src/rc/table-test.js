@@ -3,7 +3,7 @@
 //  2 ideas(): legal plans, all different, each with a price, and the real plan is untouched
 //  3 every closed place has a reason in plain words (no engine jargon), every open one a chance
 // node table-test.js [games=6]
-const fs=require('fs'),vm=require('vm');const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','moves.js','ai.js','story.js','advisor.js','words.js'];
+const fs=require('fs'),vm=require('vm');const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','ai.js','story.js','advisor.js','words.js'];
 const ui=fs.readFileSync(__dirname+'/ui.js','utf8'),fn=n=>{const i=ui.indexOf('function '+n+'(');return ui.slice(i,ui.indexOf('\n',i))};
 const src='const esc=s=>String(s),$=()=>null;const ART_HAVE=[];'+files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+'\n'+fn('pawnLabel')+'\n'+fn('invNeedPlain');
 const N=+process.argv[2]||6;let nights=0,plans=0,reasons=0,bad=0;const seen={};const no=(k,m)=>{bad++;seen[k]=(seen[k]||0)+1;if(seen[k]<4)console.log('FAIL',k,m)};

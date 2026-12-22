@@ -11,7 +11,7 @@ const DEALS = [
 ];
 // at most two rule texts per stage, each told once, when its dish is in the hand
 const RULES = {
-  1: [{ k: 'take', of: ['squid', 'salmon'], text: 'Take any dish. Most points wins, and nigiri score at once.' }, { k: 'pair', of: ['tempura'], text: 'Two Crispy Prawns score 5. A single one scores nothing.' }],
+  1: [{ k: 'take', of: ['squid', 'salmon'], text: 'Nigiri score at once. Most points wins.' }, { k: 'pair', of: ['tempura'], text: 'Two Crispy Prawns score 5. A single one scores nothing.' }],
   2: [{ k: 'fish', of: ['sashimi'], text: 'Three Fish Slices score 10. One or two score nothing.' }, { k: 'bun', of: ['dumpling'], text: 'Steam Buns grow: 1, 3, 6, 10, then 15 points.' }],
   3: [{ k: 'roll', of: ['roll3', 'roll2', 'roll1'], text: 'Most rolls on a tray scores 6. Second most scores 3.' }, { k: 'paste', of: ['wasabi'], text: 'Fire Paste triples the next nigiri you take after it.' }],
   4: [{ k: 'custard', of: ['pudding'], text: 'Custard counts after round three: most +6, fewest \u22126.' }, { k: 'sticks', of: ['chop'], text: 'Twin Sticks: on a later turn you take two dishes.' }]

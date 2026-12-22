@@ -29,7 +29,8 @@
   var TINT = ['#cfe0b4', '#f0dcae', '#eec6a4', '#d6dfae', '#f3cfc0', '#e9d59c', '#d9d3ea', '#cde3c2', '#f0cda0', '#dcd0e6', '#f1d6c4', '#e6dc9e'];
   var TINT_S = ['#cfe0b4', '#f0dcae', '#eec6a4', '#f2bdb2', '#bcd6cc', '#e9d59c', '#d9d3ea', '#f3e3a2', '#f0c99a', '#cdbfe2', '#c9deb0'];   // the small map: no two neighbours alike
   var SEA = ['#9cc4d2'];
-  function tints(D) { return D.map === 'small' ? TINT_S : TINT; }
+  var TINT_L = ['#b9e0d2', '#d2dd86', '#f5c98c', '#f6e58e', '#cdb3dd', '#d9b896', '#a9cf9a', '#b8ecb4', '#b4c6ee', '#a8d6ec', '#f3b0ae', '#c4bb94'];   // signs in a corner: only the colour ties them to their land
+  function tints(D) { return D.M.legend ? TINT_L : D.map === 'small' ? TINT_S : TINT; }
   function hash(i, j, k) { var h = (i * 73856093) ^ (j * 19349663) ^ (k * 83492791); h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
   function shade(hex, f) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; var c = function (x) { return Math.max(0, Math.min(255, Math.round(x * f))); }; return 'rgb(' + c(r) + ',' + c(g) + ',' + c(b) + ')'; }
   window.VTART = {
@@ -47,6 +48,7 @@
         var blot = function (x, y, r) { m.beginPath(); for (var a = 0; a < 14; a++) { var q = r * (0.86 + 0.3 * hash(no, a, 5)), t = a * Math.PI / 7; m[a ? 'lineTo' : 'moveTo'](x + q * Math.cos(t) * 1.1, y + q * Math.sin(t)); } m.closePath(); m.fill(); no++; };
         D.CITIES.forEach(function (c) { by[c.id] = c; blot(c.x, c.y, 50); });
         D.ROUTES.forEach(function (r) { if (r.t !== 'land') return; var a = by[r.a], b = by[r.b]; for (var k = 1; k < 6; k++) blot(a.x + (b.x - a.x) * k / 6, a.y + (b.y - a.y) * k / 6, 40); });
+        if (D.M.rivers) m.fillRect(0, 0, W, H);   // rivers only: land everywhere
         (D.MAPS[D.map].LAND || []).forEach(function (p) { blot(p[0], p[1], p[2]); });
       }
       else {

@@ -58,10 +58,10 @@ const PAGES=[
   ['row',pc('meeple'),'Farmers','3 per finished town.'],
   ['note','Nothing scores twice.']]},
  {id:'setup',title:'Setting up',blocks:[
-  ['line','Pick 1 to 3 rivals, and Easy, Normal or Hard.'],
+   ['line','Pick 1 to 3 rivals, and Easy, Normal or Hard. Up to 6 players and more people: More players and boxes.'],
   ['row',pc('meeple'),'Seven followers','Each player, and 0 points.'],
   ['row',tl('BA_RCr'),'Start tile','A town side and a straight road. It lies in the middle. The base game has 72 tiles.'],
-  ['table',[['Switch','Adds'],['Abbot','Your abbot and 8 gardens'],['River','12 tiles'],['Taverns','18 tiles'],['Merchants','24 tiles']]]]},
+  ['table',[['Switch','Adds'],['Abbot','Your abbot and 8 gardens'],['River','12 tiles'],['Taverns','18 tiles'],['Merchants','24 tiles'],['Crown','5 tiles'],['Wyrm','30 tiles']]]]},
  {id:'river',title:'The River',blocks:[
   ['row',tl('RI_s'),'Spring','It takes the place of the start tile.'],
   ['row',tl('RI_1_II'),'River tiles first','Each one carries the river on from its open end. The lake comes last.'],
@@ -75,13 +75,30 @@ const PAGES=[
  {id:'merchants',title:'Merchants and Masons',blocks:[
   ['row',tl('TB_Cc_w'),'Goods','Whoever finishes a town takes its wine, grain and cloth, even with no follower there. At the end, the most of each kind gets 10 points. Ties all score.'],
   ['row',pc('mason'),'Mason','On your own road or town. A tile that extends it gives one extra turn.'],
-  ['row',pc('hog'),'Hog','In a field with your farmer: 4 per finished town, not 3.']]},
- {id:'special',title:'Special cases',blocks:[
-  ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
-  ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
-  ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.']]},
- {id:'about',title:'About this version',blocks:[
-  ['line','The base game, the river, the abbot and the first two big expansions are in. The later published expansions are not.'],
+   ['row',pc('hog'),'Hog','In a field with your farmer: 4 per finished town, not 3.']]},
+  {id:'crown',title:'Crown and Outlaw',blocks:[
+   ['row',()=>xpSvg('crown'),'Crown','Who finishes the first town takes it. Whoever finishes a bigger town takes it over.'],
+   ['row',()=>xpSvg('outlaw'),'Outlaw','The same for roads.'],
+   ['line','At the end the crown pays 1 point for every finished town in the valley, the outlaw 1 for every finished road.'],
+   ['note','Who finishes counts, not who stands there.']]},
+  {id:'wyrm',title:'The Wyrm',blocks:[
+   ['row',()=>xpSvg('wyrm'),'Fire hill','The wyrm flies to it. No figure on this tile now.'],
+   ['row',()=>xpSvg('wyrm'),'Wyrm mark','After your figure the wyrm walks 6 steps. Players take turns, one step each. It never visits a tile twice.'],
+   ['line','Every figure on its way goes home without points. Then the turn scores.'],
+   ['note','Wyrm tiles drawn before the first fire hill wait aside.']]},
+  {id:'lady',title:'Lady, gate and sprite',blocks:[
+   ['row',()=>xpSvg('lady'),'Lady','A lady tile that joins a town may send one knight home. Then you place nothing.'],
+   ['row',()=>xpSvg('gate'),'Gate','Your follower may go to any free, unfinished place in the valley.'],
+   ['row',()=>xpSvg('sprite'),'Sprite','Instead of a figure, stand it beside your follower. 1 point at each start of your turn, 3 when that place scores. The wyrm cannot enter its tile.'],
+   ['line','A mason or hog goes home when the last follower there leaves.']]},
+  {id:'special',title:'Special cases',blocks:[
+   ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
+   ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
+   ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
+   ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
+  {id:'about',title:'About this version',blocks:[
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box and the wyrm box are in.'],
+   ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],
   ['note','Open <b>Diary</b> to read what happened in this game.']]}];

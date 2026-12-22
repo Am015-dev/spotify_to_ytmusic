@@ -40,3 +40,5 @@ MF.ECHO = [
   { id: 67, name: 'Cabin Echo', pat: [{ d: -1, n: 'trunk1' }, { d: 3, n: 'build', cube: 1 }] }, { id: 68, name: 'Shore Echo', pat: [{ d: -1, n: 'field' }, { d: 3, n: 'water', cube: 1 }] },
   { id: 69, name: 'Grotto Echo', pat: [{ d: -1, n: 'water' }, { d: 3, n: 'mount1', cube: 1 }] }, { id: 70, name: 'Heath Echo', pat: [{ d: -1, n: 'mount1' }, { d: 3, n: 'tree1', cube: 1 }] }];
 MF.ECHO.forEach(function (c) { c.echo = 1; c.an = 'echo'; });
+// ---- launch gift: an 11th spirit card and clear pawns for the settled spirits. The bonus is the published one; the habitat is on no public picture, so this one is ours. ----
+MF.GIFT = { id: 43, an: 'gorilla', name: 'Spirit of the Full Clearing', sc: 'friends', pat: [{ d: -1, n: 'tree1' }, { d: 3, n: 'field', cube: 1 }, { d: 5, n: 'tree1' }] };
