@@ -129,7 +129,7 @@ function buildMap() {
   $('#mCars').innerHTML = G.cars.map(function (c) { return '<g class="car" id="car' + c.i + '" data-car="' + c.i + '"><g class="cz"><ellipse class="ring" rx="60" ry="37" fill="#fff" fill-opacity=".0" stroke="none"/><g transform="translate(4 6)" opacity=".25">' + CARS[c.col % 6]('#000') + '</g><g stroke="#fff" stroke-width="' + (c.i === UI.seat ? 9 : 5) + '" paint-order="stroke" stroke-linejoin="round">' + carBody(c.col) + '</g></g></g>'; }).join('');
   G.cars.forEach(function (c) { placeCar(c.i); }); sizeMap();
 }
-function laneFor(i, s) { var N = T(G).N, used = {}; UI.vis.forEach(function (v, k) { if (k !== i && !v.gone && Math.round(v.p) % N === s % N) used[v.lane] = 1; }); return used[0] ? 1 : 0; }
+function laneFor(i, s) { var N = T(G).N, used = {}; UI.vis.forEach(function (v, k) { if (k !== i && !v.gone && Math.round(v.dest != null ? v.dest : v.p) % N === s % N) used[v.dest != null ? v.destLane : v.lane] = 1; }); return used[0] ? 1 : 0; }
 function carXY(i) { var tk = T(G), v = UI.vis[i], a = tk.space(v.p, 0), b = tk.space(v.p, 1), l = v.lane || 0; return { x: a.x + (b.x - a.x) * l, y: a.y + (b.y - a.y) * l, a: a.a }; }
 function placeCar(i) {
   var e = $('#car' + i), v = UI.vis[i]; if (!e) return; if (v.gone) { e.style.display = 'none'; return; } e.style.display = '';
@@ -200,11 +200,15 @@ function ghost(p) {
 }
 function trail(i, a, b) { if (b <= a) return; $('#mTrail').insertAdjacentHTML('beforeend', '<path d="' + pathD(T(G), a, b, UI.vis[i].lane ? 1 : 0) + '" stroke="' + COLS[G.cars[i].col].hex + '" stroke-width="10" opacity=".45"/>'); }
 function clearTrails() { if ($('#mTrail')) $('#mTrail').innerHTML = ''; }
+function follow(i) {   /* phone: the camera may not run ahead of my moving car */
+  var c = MAP.cam; if (!c || isWide() || UI.whole) return; var q = carXY(i), hw = (MAP.W / 2 - 40) / c.s, up = (MAP.H / 2 - 36) / c.s, dn = (MAP.H / 2 - 70) / c.s;
+  var x = Math.max(q.x - hw, Math.min(q.x + hw, c.x)), y = Math.max(q.y - dn, Math.min(q.y + up, c.y)); if (x !== c.x || y !== c.y) applyCam({ x: x, y: y, s: c.s });
+}
 /* the car drives along the road, one even move */
 function drive(i, to, ms) {
   var v = UI.vis[i], from = v.p, l0 = v.lane || 0, l1 = laneFor(i, to), D = Math.abs(to - from); if (noAnim() || !D) { v.p = to; v.lane = l1; placeCar(i); return Promise.resolve(); }
-  return new Promise(function (res) { var x = 0, t = performance.now(), tick = 0; (function f() {
+  v.dest = to; v.destLane = l1; return new Promise(function (res) { var x = 0, t = performance.now(), tick = 0; (function f() {
     var n = performance.now(); x = Math.min(1, x + (n - t) / (ms * paceK())); t = n; var e = x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x); v.p = from + (to - from) * e; v.lane = l0 + (l1 - l0) * Math.min(1, e * 1.5);
     if (Math.floor(e * D) > tick) { tick = Math.floor(e * D); if (i === UI.seat) sfx('tick'); }
-    if (x >= 1) { v.p = to; v.lane = l1; } placeCar(i); if (x < 1) requestAnimationFrame(f); else res(); })(); });
+    if (x >= 1) { v.p = to; v.lane = l1; delete v.dest; } placeCar(i); if (i === UI.seat) follow(i); if (x < 1) requestAnimationFrame(f); else res(); })(); });
 }
