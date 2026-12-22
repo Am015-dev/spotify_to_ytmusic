@@ -28,10 +28,10 @@ function commit(seat, m) {
   if (!G || G.result) return false;
   const was = { round: G.round, phase: G.phase, slots: Object.assign({}, G.slots), axis: G.pl.axis, pos: G.pl.pos, planes: FA.planesOnTrack(G), sw: JSON.stringify(G.pl.sw) };
   UI.lastPlace = m.t === 'place' ? { seat, to: m.to, d: m.d } : null;
-  let chip = null; UI.lastWhy = ''; if (m.t === 'place') { try { chip = aiChip(m, seat); UI.lastWhy = chip || ''; } catch (e) { } } if (G.ai[seat] || (UI.fc && !UI.fc.ended)) chip = null;   // the rival's reason goes on its banner (ui8 tbAfter), not a second chip
-  const r = FA.performMove(G, m, seat); if (!r.ok) { if (mayAct(seat)) toast(r.error); return false; }
+  let chip = null; UI.lastWhy = ''; if (m.t === 'place') { try { chip = aiChip(m, seat); UI.lastWhy = chip || ''; } catch (e) { } } if (G.ai[seat]) chip = null;   // the rival's reason goes on its banner (ui8 tbAfter), not a second chip
+  ffBefore(seat, m); const r = FA.performMove(G, m, seat); if (!r.ok) { if (mayAct(seat)) toast(r.error); return false; }
   if (chip) showChip(m.to, chip);
-  if (!(UI.fc && !UI.fc.ended)) { UI.cpt = null; UI.askWhy = null; }
+  UI.cpt = null; UI.askWhy = null; ffAfter(was);
   sfxFor(m, was); UI.sel = -1; UI.cof = 0; UI.hint = null; if (m.t === 'rrpick') UI.rrm = [false, false, false, false];
   if (G.round !== was.round) { UI.rt = G.mods.real ? { left: 60000, last: 0 } : null; UI.sel = -1; }
   saveGame(); if (typeof netPush === 'function') netPush(); coachTick(); render(); schedule();
@@ -57,7 +57,8 @@ function schedule() {
   const aiSeat = seats.find(s => G.ai[s]);
   if (aiSeat != null) {
     const seq = UI.seq, delay = G.phase === 'brief' ? Math.min(AIDELAY, 500) : AIDELAY, aiS = aiSeat;
-    UI.tm = setTimeout(() => { if (seq !== UI.seq || !G || G.result) return; try { const m = FA.AI.move(G, aiS, G.ai[aiS], {}); if (!m) { console.warn('no AI move'); return; } commit(aiS, m); } catch (e) { console.error(e); } }, ANIM || UI.mode === 'net' ? delay : 0);
+    UI.tm = setTimeout(() => { if (seq !== UI.seq || !G || G.result) return; if (G.lad && (FT.due || FT.ro)) { schedule(); return; }   // early story stops have no briefing: the co-pilot waits until the round card is read
+      try { const m = FA.AI.move(G, aiS, G.ai[aiS], {}); if (!m) { console.warn('no AI move'); return; } commit(aiS, m); } catch (e) { console.error(e); } }, ANIM || UI.mode === 'net' ? delay : 0);
   }
 }
 // ---- human actions
@@ -73,7 +74,7 @@ function dieTap(s, d) {
 function slotTap(k) {
   const v = actSeat(); if (typeof v !== 'number' || v < 0 || !mayAct(v)) { if (G && !G.result) toast('Wait for your turn.'); return; }
   if (G.slots[k]) { toast(slotName(k) + ' is taken.'); return; }
-  if (UI.sel === -1 || UI.sel == null) { toast(SLOTG[FA.SLOT[k].grp] + ': pick a die first.'); return; }
+  if (UI.sel === -1 || UI.sel == null) { const o = FA.SLOT[k].s; toast(o !== null && o !== v ? slotName(k) + ' is for ' + name(o) + '.' : slotName(k) + ': pick a die first.'); return; }
   const m = { t: 'place', d: UI.sel, to: k, c: UI.cof };
   if (FA.validMoves(G, v).some(x => x.t === 'place' && x.d === m.d && x.to === k && (x.c || 0) === m.c)) {
     // the last dice are needed on the empty Axis / Engines: a second tap on the same space places anyway
@@ -121,9 +122,8 @@ setInterval(() => {
 }, 250);
 // ---- the end
 function onEnd() {
-  if (UI.cfg && UI.cfg.tutorial) return;   // the staged tutorial flight has its own last step and end card (part 12); nothing is saved, scored or won
-  if (UI.overShown) return; UI.overShown = true; clearSave(); hideRecap();   // no round card over the ending picture
-  const win = G.result.win; try { if (win) { UI.won[G.sid] = 1; savePrefs(); } snd(win ? 'win' : 'lose'); } catch (e) { }
-  const fin = () => { if (typeof campOn === 'function' && campOn()) campFinish(); else showEndBoard(); };
+  if (UI.overShown) return; UI.overShown = true; const ff = tutGame(); if (!ff) clearSave(); hideRecap();   // no round card over the ending picture
+  const win = G.result.win; try { if (win && !ff) { UI.won[G.sid] = 1; savePrefs(); } snd(win ? 'win' : 'lose'); } catch (e) { }
+  const fin = () => { if (ff) { if (tutGame() && G.result) ffEnd(); } else if (typeof campOn === 'function' && campOn()) campFinish(); else showEndBoard(); };
   if (typeof pxEnd === 'function' && ANIM && typeof PX !== 'undefined' && PX.on) { pxEnd(win, fin); } else setTimeout(fin, ANIM ? 500 : 0);
 }

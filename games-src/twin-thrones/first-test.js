@@ -44,6 +44,7 @@ for (var s = 1; s <= 400; s++) {
     if (G.age !== before) {
       reached[G.age] = 1;
       if (before < 3) check('rival took last card of age ' + before, G.lastTaker === 1, 'seed ' + s);
+      if (G.age === 3) { F.open(G, 3); var once = JSON.stringify(G.players.map(function (x) { return x.coins; })); F.open(G, 3); check('open is safe twice', G.purse === 1 && JSON.stringify(G.players.map(function (x) { return x.coins; })) === once, 'seed ' + s); }
     }
   }
   check('seed ' + s + ' reached age 2', !!reached[2], 'seed ' + s);
@@ -63,7 +64,7 @@ for (var s = 1; s <= 400; s++) {
 for (var q = 1; q <= 50; q++) {
   for (var st = 1; st <= 3; st++) {
     var H = F.newGame(q), rh = prng(q * 31 + st), g2 = 0;
-    while (H.age < st && !H.over && g2++ < 400) { var mv = pickMove(H, rh); if (!mv) break; E.apply(H, mv); }
+    while (H.age < st && !H.over && g2++ < 400) { var mv = pickMove(H, rh); if (!mv) break; E.apply(H, mv); if (H.age === 3) F.open(H, 3); }
     F.playOut(H, st);
     check('playOut stage ' + st + ' seed ' + q, H.over || H.age > st, 'age ' + H.age);
     var pe = E.checkInvariants(H);

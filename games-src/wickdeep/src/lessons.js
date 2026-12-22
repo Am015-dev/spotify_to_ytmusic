@@ -55,7 +55,7 @@
   // sp = { hand: [card ids], hp: hero hp or null, mons: [{ id, type, idx, hp, dist, shield, elite }],
   //        doorAt: n (hero n steps from a door, same room), coin: n (coin n steps from hero), realDeck: keep modifier deck }
   function stack(sp) {
-    UI.fast = true;
+    UI.fast = true; document.body.classList.add('wdl-on');   // the hand makes room for the lesson card before it is drawn
     var sb = document.getElementById('story'); if (sb && !sb.hidden) { sb.hidden = true; sb.innerHTML = ''; }
     localStorage.removeItem('wickdeep-game-v1');
     if (!window.__wdlSaveWrapped) {
@@ -106,7 +106,7 @@
     var seen = {};
     (sp.mons || []).forEach(function (m) {
       var pos = m.dist === 1 ? WD.nb(h.pos).filter(function (k) { return G.hex[k] && G.hex[k].t === 'f' && !WD.figAt(G, k); })[0] : hexAt(h.pos, m.dist);
-      var fig = { id: m.id, kind: 'mon', team: 'm', type: m.type, elite: !!m.elite, pos: pos, hp: m.hp, max: m.hp, cond: {}, rnd: {}, num: 1 };
+      var fig = { id: m.id, kind: 'mon', team: 'm', type: m.type, elite: !!m.elite, pos: pos, hp: m.hp, max: Math.max(m.hp, D.monStats(m.type, G.L, !!m.elite).hp), cond: {}, rnd: {}, num: 1 };
       if (m.shield) fig.shield = m.shield;
       G.figs.push(fig);
       if (!seen[m.type]) { seen[m.type] = true; G.md[m.type] = { fam: D.MON[m.type].deck, draw: [], disc: [], cur: null, resh: false }; }
@@ -123,7 +123,7 @@
       rule: 'The card you pick first leads: its initiative is when you act. Lowest first: a monster acts when its card comes up in that order.',
       goal: 'Win every dungeon to relight the town. Pick a low-number card first.',
       setup: function () {
-        return stack({ hand: ['ww06', 'ww02', 'ww08', 'ww10'], mons: [{ id: 'mx', type: 'rat', idx: 3, hp: 3, dist: 3 }] });
+        return stack({ hand: ['ww06', 'ww02', 'ww08', 'ww10'], mons: [{ id: 'mx', type: 'rat', idx: 3, hp: 2, dist: 3 }] });
       },
       play: [['ww06', 'bot'], ['ww02', 'top']],
       success: function () {
@@ -132,7 +132,7 @@
       fail: function () {
         if (G.phase !== 'turns' || !G.order.length || !G.order[0].mt) return false;
         var h = hero(), lead = cardInit(h.sel[0]);
-        return why('Your first card has initiative ' + lead + ' and the rat\'s card is 29, so the rat acts first. Pick a low card first.');
+        return why('Your first card has initiative ' + lead + ' and the rat\'s card is ' + G.order[0].init + ', so the rat acts first. Pick a low card first.');
       },
       par: 1,
       hints: [
@@ -146,7 +146,7 @@
       rule: 'Each card has a top and a bottom half. You play one half of each card, so you can use the top of one card and the bottom of the other.',
       goal: 'Play one card\'s Move half, then the other card\'s Attack half.',
       setup: function () {
-        return stack({ hand: ['ww01', 'ww04', 'ww03', 'ww05'], mons: [{ id: 'mx', type: 'rat', idx: 7, hp: 3, dist: 4 }] });
+        return stack({ hand: ['ww01', 'ww04', 'ww03', 'ww05'], mons: [{ id: 'mx', type: 'rat', idx: 7, hp: 2, dist: 4 }] });
       },
       success: function () { return !alive('mx'); },
       fail: function () {
@@ -309,8 +309,8 @@
     game: 'wickdeep',
     phoneSlot: function () {
       var d = document.getElementById('dock').getBoundingClientRect(), b = document.getElementById('board').getBoundingClientRect();
-      if (document.documentElement.classList.contains('desk')) return { left: d.left, top: d.top, width: d.width, height: over() ? d.height : 168 };
-      return !phone() ? null : over() ? d : { left: 6, top: b.top + 4, width: b.width - 12, height: 148 };
+      if (document.documentElement.classList.contains('desk')) return { left: d.left, top: d.top, width: d.width, height: 168 };
+      return !phone() ? null : { left: 6, top: b.top + 4, width: b.width - 12, height: 148 };
     },
     scenarios: lessons,
     settled: function () { markZone(); return !UI.busy && (!G.ask || G.ask.h !== 'anim'); },

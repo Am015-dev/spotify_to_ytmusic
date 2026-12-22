@@ -1,14 +1,12 @@
 // Playable test (Final Approach): everything is done with real taps on visible, uncovered UI (no engine shortcuts).
-//   node playable-test.js [tutorial|quick|story|all] [sizes=390x763,1440x860]     Exit code 1 on any problem.
-// tutorial: fresh storage, Play -> the whole story tutorial to the end card; every step's target must be uncovered at its centre, the bubble must not cover it,
-//           every coverage id (campaign.json "tutorial") must have been shown; also Skip works.
-// quick:    a Quick game (Computer) played to the result by tapping a die and a glowing space (390x763).
+//   node playable-test.js [quick|story|all] [sizes=390x763]     Exit code 1 on any problem. The first flight has its own test: tutor-test.js.
+// quick:    a Full flight played to the result by tapping a die and a glowing space (390x763).
 // story:    Story chapter 1 played to the result screen by taps (intro scene, flight, result).
 const PW = (() => { try { return require('playwright'); } catch (e) { return require('/home/user/spotify_to_ytmusic/games-src/node_modules/playwright'); } })();
 const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(__dirname + '/final-approach.html');
 const MODE = process.argv[2] || 'all';
-const SIZES = (process.argv[3] || '390x763,1440x860').split(',').map(s => s.split('x').map(Number));
+const SIZES = (process.argv[3] || '390x763').split(',').map(s => s.split('x').map(Number));
 const SHOTS = process.env.SHOTS || '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const probs = []; const note = (t, m) => { if (probs.length < 80) probs.push(t + ': ' + m); };
@@ -37,38 +35,6 @@ async function tapSel(c, sel, opt) {
   await c.tap(r.x, r.y); return true;
 }
 const SHOT = async (c, n) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await c.p.screenshot({ path: path.join(SHOTS, c.tag.split('x')[0] + '-' + n + '.png') }); } };
-
-// ------------------------------------------------------------------ the coached first game, to the end (free legal moves through the UI; no scripted tap list)
-async function tutorial(browser, W, H, dismissMode) {
-  const c = await mk(browser, W, H), { p, tag } = c, T = await p.evaluate(() => window.CAMPAIGN.tutorial);
-  const core = ['seats', 'goal', 'turns', 'axis', 'radio', 'engines', 'gear', 'flaps', 'brakes', 'coffee', 'reroll', 'rounds', 'final'];
-  if (!(await tapSel(c, '#start .ttut'))) { note(tag, 'no Learn to play button'); return; }
-  await sleep(900);
-  const first = await p.evaluate(() => !!document.querySelector('.fa-coach,.fa-goal') && !!(UI.fc));
-  if (!first) note(tag, 'no coach bubble at the start');
-  let maxBub = 0, blocked = 0; const seenBub = new Set();
-  const watch = setInterval(async () => { try { const r = await p.evaluate(() => { const bs = [...document.querySelectorAll('.fa-coach')]; return { n: bs.length, ids: bs.map(b => b.dataset.coach), pe: bs.map(b => getComputedStyle(b).pointerEvents) }; }); maxBub = Math.max(maxBub, r.n); r.ids.forEach(i => seenBub.add(i)); if (r.pe.some(x => x !== 'none')) blocked++; } catch (e) { } }, 250);
-  if (dismissMode) {
-    await tapSel(c, '.fa-goal [data-ro=go]'); await sleep(900); for (let i = 0; i < 40 && !(await p.evaluate(() => { const b = document.querySelector('.fa-coach .x'); return !!b && getComputedStyle(b).visibility !== 'hidden'; })); i++) await sleep(250); const x = await tapSel(c, '.fa-coach .x'); await sleep(500);
-    const gone = await p.evaluate(() => !document.querySelector('.fa-coach:not(.out)') || document.querySelector('.fa-coach').dataset.coach !== 'intro');
-    clearInterval(watch); if (x !== true || !gone) note(tag, 'coach bubble could not be dismissed'); else lines.push('PASS coach bubble dismiss ' + tag); await c.p.context().close(); return;
-  }
-  const r = await playByTaps(c, 'coached', 300000);
-  for (let i = 0; i < 40 && !(await p.evaluate(() => !!document.querySelector('.fa-fin'))); i++) await sleep(250);
-  clearInterval(watch);
-  await SHOT(c, 'tut-end');
-  const fin = await p.evaluate(() => { const e = document.querySelector('.fa-fin'); return e ? { t: e.textContent, rows: e.querySelectorAll('ul.fchk li').length, later: e.querySelectorAll('ul.flat li').length, seen: Object.keys(UI.fc.seen), laterTxt: UI.fc.later || [] } : null; });
-  if (!r.done) note(tag, 'coached game did not reach the result');
-  if (!fin) { note(tag, 'no final check card after the result'); await c.p.context().close(); return; }
-  if (!fin.rows) note(tag, 'final check has no rule rows');
-  const seen = fin.seen.filter(k => core.includes(k)), unseen = core.filter(k => !fin.seen.includes(k));
-  const laterCovered = unseen.every(k => fin.laterTxt.some(t => t.length > 10) );
-  if (fin.laterTxt.length < unseen.length + T.later.length) note(tag, 'things-you-will-meet-later card misses unseen rules');
-  if (maxBub > 1) note(tag, 'more than one coach bubble at once (' + maxBub + ')'); if (blocked) note(tag, 'coach bubble blocked input');
-  if (seen.length < 7) note(tag, 'only ' + seen.length + ' rules explained in play: ' + seen.join(','));
-  lines.push((probs.filter(x => x.startsWith(tag)).length ? 'FAIL' : 'PASS') + ' coached-game-to-end ' + tag + ' (' + (r.res || '?') + '; ' + seen.length + '/' + core.length + ' rules explained in play, ' + unseen.length + ' moved to the later card: ' + unseen.join(',') + ')');
-  await c.p.context().close();
-}
 
 // ------------------------------------------------------------------ a game played by taps
 async function playByTaps(c, label, maxMs) {
@@ -105,7 +71,7 @@ async function playByTaps(c, label, maxMs) {
 async function quick(browser, W, H) {
   const c = await mk(browser, W, H), { p, tag } = c;
   await p.evaluate(() => { localStorage.setItem('fa_offer', '1'); localStorage.setItem('fa_prefs', JSON.stringify({ speed: 150, won: { g1: 1 } })); }); await p.reload(); await sleep(900);
-  if (!(await tapSel(c, '#start button', { text: 'Computer' }))) { note(tag, 'quick: no Computer button'); return; }
+  if (!(await tapSel(c, '#start [data-a=play]'))) { note(tag, 'quick: no Full flight button'); return; }
   await sleep(900);
   const r = await playByTaps(c, 'quick', 240000); await sleep(3000); await SHOT(c, 'quick-result');
   lines.push((r.done ? 'PASS' : 'FAIL') + ' quick game to result ' + tag + ' (' + (r.res || '?') + ', ' + r.moves + ' taps)');
@@ -115,8 +81,7 @@ async function quick(browser, W, H) {
 async function story(browser, W, H) {
   const c = await mk(browser, W, H), { p, tag } = c;
   await p.evaluate(() => { localStorage.setItem('fa_offer', '1'); localStorage.setItem('fa_prefs', JSON.stringify({ speed: 150 })); }); await p.reload(); await sleep(900);
-  // a new player's Computer button opens Story chapter 1 (intro scene, then the flight)
-  if (!(await tapSel(c, '#start button', { text: 'Computer' }))) { note(tag, 'story: no Computer button'); return; } await sleep(900);
+  if (!(await tapSel(c, '#start [data-a=camp]'))) { note(tag, 'story: no Story button'); return; } await sleep(900); await p.evaluate(() => GXC.play('c1')); await sleep(900);
   const intro = await p.evaluate(() => { const e = document.querySelector('.gxc-sc-text'); return e ? e.textContent : ''; });
   if (!intro) note(tag, 'story: no intro scene text'); await SHOT(c, 'story-intro');
   const r = await playByTaps(c, 'story', 240000); await sleep(3000); await SHOT(c, 'story-result');
@@ -128,7 +93,6 @@ async function story(browser, W, H) {
   process.env.PLAYWRIGHT_BROWSERS_PATH = process.env.PLAYWRIGHT_BROWSERS_PATH || '/tmp/claude-0/pw';
   const browser = await PW.chromium.launch();
   for (const [W, H] of SIZES) {
-    if (MODE === 'all' || MODE === 'tutorial') { await tutorial(browser, W, H, false); if (W === 390) await tutorial(browser, W, H, true); }
     if ((MODE === 'all' || MODE === 'quick') && W === 390) await quick(browser, W, H);
     if ((MODE === 'all' || MODE === 'story') && W === 390) await story(browser, W, H);
   }

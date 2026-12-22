@@ -101,8 +101,8 @@
       swipeHint(fan); return;
     }
     if (isDesk()) {   // whole cards in rows beside the board; the picture goes when the rows would not fit the panel's height
-      var cols = Math.min(fan.clientWidth < 480 ? 3 : n > 6 ? 4 : 3, Math.max(3, n)), db = $('dockbody'), room = db.getBoundingClientRect().bottom - fan.getBoundingClientRect().top - 8;
-      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); return;
+      var cols = Math.min(fan.clientWidth < 480 ? 3 : n > 6 ? 4 : 3, Math.max(3, n)), db = $('dockbody'), fp = $('foeplan'), room = db.getBoundingClientRect().bottom - fan.getBoundingClientRect().top - 8 - (fp && fp.parentNode === db ? fp.offsetHeight + 12 : 0);
+      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); fan.style.setProperty('--art', Math.round(Math.max(78, Math.min(170, room / Math.ceil(n / cols) - 200))) + 'px'); return;
     }
     fan.classList.remove('dk', 'slimc');
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
@@ -156,7 +156,7 @@
   // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
   var _to = toast; toast = function (t) { if (UI.busy && UI.cap) return; _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP() || isDesk())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; el.style.setProperty('height', 'auto', 'important'); el.style.setProperty('min-height', Math.round(Math.max(nr.height, ns.scrollHeight)) + 'px', 'important'); ns.style.visibility = 'hidden'; clearTimeout(ns._tt); ns._tt = setTimeout(function () { ns.style.visibility = ''; }, 1700); } else if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
   var _rd = renderDock; renderDock = function () {
-    _rd(); toBar(); goInPlan(); pickGrid(); dockMode(); fitHand();
+    _rd(); toBar(); goInPlan(); pickGrid(); dockMode(); fitHand(); if (window.renderFoePlan && isDesk()) renderFoePlan();
   };
   addEventListener('resize', function () { toBar(); fitHand(); });
   var _rs = window.resize; if (typeof _rs === 'function') resize = function () { glide(_rs); fitHand(); };
@@ -167,8 +167,8 @@
   function placePlate(el) {
     if (!el || !G || !BH) return; var h = el.offsetHeight, w = el.offsetWidth; if (!h) return;
     var R = CAM.z, l = BW / 2 - w / 2 - 4, r = BW / 2 + w / 2 + 4, boxes = figKeys().map(function (k) { var p = toScreen(k); return [p.x - R, p.x + R, p.y - R * 1.2, p.y + R * 1.1]; });
-    var lo = topRes() + 6, hi = BH - underDock() - h - 8, free = function (y) { return !boxes.some(function (b) { return b[1] > l && b[0] < r && b[3] > y && b[2] < y + h; }); };
-    var y = lo; if (!free(lo)) { y = hi; for (var t = lo; t <= hi; t += 8) if (free(t)) { y = t; break; } }
+    var lo = topRes() + 6, hi = BH - underDock() - h - 8, hit = function (y) { return boxes.reduce(function (n, b) { return n + (b[1] > l && b[0] < r ? Math.max(0, Math.min(b[3], y + h) - Math.max(b[2], y)) : 0); }, 0); };
+    var y = lo, best = hit(lo); for (var t = lo; t <= hi && best > 0; t += 8) { var ht = hit(t); if (ht < best) { best = ht; y = t; } }   // the highest free band; none free = the one that hides least
     el.style.top = Math.max(0, Math.round(y)) + 'px';
   }
   if (window.WDFeel && WDFeel.card) { var _wc = WDFeel.card; WDFeel.card = function () { _wc.apply(this, arguments); var cs = document.querySelectorAll('#board .wdcard'); placePlate(cs[cs.length - 1]); }; }
