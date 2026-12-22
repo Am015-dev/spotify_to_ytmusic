@@ -36,7 +36,7 @@
   var _sc = showCamp; showCamp = function () { if (PLACE.scene(function () { showCamp(); })) return; town(); JOURNEY.draw(); };
   function town() {
     _sc(); if (!CAMP || $('camp').hidden) return;
-    var p = $('camp').querySelector('.townp'); if (!p) return;
+    var p = $('camp').querySelector('.townp'); if (!p || CAMP.road) return;
     var box = el('div', 'tact', '<h4>Sanctuary and enhancer</h4>');
     CAMP.party.forEach(function (h, i) {
       var row = el('div', 'tactr', '<b>' + esc(D.HERO[h.cls].n) + '</b> <small>' + h.gold + 'g' + (h.bless ? ' · blessed' : '') + '</small>');

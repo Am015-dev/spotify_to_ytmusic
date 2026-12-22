@@ -65,7 +65,7 @@ const PAGES=()=>[
   ['line','Rubies you keep stay with you.']]},
  {id:'rats',title:'The rat stone',blocks:[
   ['row',I('rat'),'A head start','From day 2, if you are behind the leader.'],
-  ['line','A rat tail hangs on the score track after every second point. Count the tails between you and the leader.'],
+  ['line','Rat tails are drawn on the score track, about one every second point. Count the tails between you and the leader.'],
   ['line','Your first chip starts that many spaces beyond the droplet. Tap the rat to use fewer.']]},
  {id:'fortune',title:'Fortune cards',blocks:[
   ['row',card('thick'),'Blue cards','They last the whole day. There are 11.'],
@@ -111,7 +111,7 @@ const PAGES=()=>[
  {id:'ways',title:'Ways to play',blocks:[
   ['row',()=>avHTML(0,56),'Against the computer','2 to 4 makers. Rivals are easy, normal or hard.'],
   ['row',()=>avHTML(1,56),'Friends','Hot-seat passes one device. Online, each uses their own.'],
-  ['row',()=>avHTML(2,56),'Story','Chapters with their own twists.'],
+  ['row',()=>avHTML(2,56),'Journey','20 stops, one new thing at each.'],
   ['line','Tap a rival’s small cauldron to watch it. The lightbulb gives a hint. Lessons are in the menu.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow a published push-your-luck bag game. Names, card text and art are ours.'],

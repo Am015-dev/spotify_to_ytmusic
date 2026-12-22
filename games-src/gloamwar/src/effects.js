@@ -7,7 +7,7 @@ function at1(k) { var a = AT[k]; return typeof a === 'string' ? a : k; }
 function landOf(rid) { return REG[rid] ? REG[rid].nat : null; }
 function tableHas(G, key) { return ['D', 'G'].some(function (s) { return G.table[s].some(function (c) { return CARD[c].tab === key; }); }); }
 function tableDrop(G, key) { ['D', 'G'].forEach(function (s) { G.table[s] = G.table[s].filter(function (c) { if (CARD[c].tab === key) { G.disc.push(c); log(G, s, CARD[c].n + ' leaves the table', 'table'); return false; } return true; }); }); }
-function tableCard(G, key) { return CARDS.filter(function (c) { return c.tab === key; })[0].id; }
+function tableCard(G, key) { var on = G.table.D.concat(G.table.G).filter(function (c) { return CARD[c].tab === key; })[0]; return on || CARDS.filter(function (c) { return c.tab === key; })[0].id; }
 function tableEndOfTurn(G) { tableCheck(G); }
 function tableCheck(G) {   // a card whose condition has ended leaves the table at once
   if (!G.table.D.length && !G.table.G.length) return; var F = function (c) { return G.C[c] === 'F'; };
@@ -16,7 +16,7 @@ function tableCheck(G) {   // a card whose condition has ended leaves the table 
 }
 function anyArmy(G, r, s) { return !!(armyAt(G, r, s) || G.IN[r] && armySide(G.IN[r]) === s && units(G.IN[r]) > 0); }
 function barred(G, side, rid) { return side === 'G' && (tableHas(G, 'vigil') && ['silverbough', 'lanternvale', 'sailhaven'].indexOf(rid) >= 0 || tableHas(G, 'oldman') && AT.wold.indexOf(rid) >= 0); }
-function compOnMap(G) { return COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return isOnMap(G, c); }); }
+function compOnMap(G) { return HEROES.filter(function (c) { return isOnMap(G, c) && (c !== 'oak' || oakHome(G.C.oak)); }); }
 function enemyNear(G, rid, side) { return [rid].concat(adj(rid)).filter(function (r) { return armyAt(G, r, other(side)); }); }
 function heir(G) { return isOnMap(G, 'queen') ? 'queen' : isOnMap(G, 'kestrel') ? 'kestrel' : null; }
 function wraithsAt(G, r) { var a = G.A[r]; return (a && a.pt ? a.pt[2] : 0) + (G.C.marshal === r ? 1 : 0); }   // the Marshal counts as a Lamp Wraith
@@ -175,6 +175,8 @@ function recSpots(G, side, op) {
   var at = op.at === 'east' ? AT.east : (op.at || []).map(at1);
   if (op.hero) at = isOnMap(G, op.hero) ? [G.C[op.hero]] : [];
   if (op.army) at = armyKeys(G, side).map(keyRid);
+  if (op.near) at = adj(op.near).concat(armyAt(G, op.near, side) ? [op.near] : []);   // the regions round a place, the place itself only beside an own army
+  if (op.withC) at = at.filter(function (r) { return compOnMap(G).some(function (c) { return G.C[c] === r; }); });
   if (op.coast) at = AT.coast.filter(function (r) { return anyArmy(G, r, side); });
   if (op.home) at = REGIONS.filter(function (r) { return r.nat === op.home && isSettle(r.id) && (!op.strong || r.set === 'strong'); }).map(function (r) { return r.id; });
   if (op.comp) at = at.concat(compOnMap(G).map(function (c) { return G.C[c]; }).filter(function (r) { return landOf(r) === op.comp && at.indexOf(r) < 0; }));
@@ -192,6 +194,7 @@ function recOpts(G, s, op, d) {
 }
 function putIn(G, s, r, n, k) {   // one unit by card; inside the walls when they are besieged
   var ki = k === 'r' ? 0 : k === 'e' ? 1 : 2, inside = inAt(G, r) && armySide(G.IN[r]) === s; if (G.R[n][ki] <= 0) return false; if (ki < 2 && units(inside ? G.IN[r] : G.A[r]) >= (inside ? 5 : 10)) return false;
+  if (G.mp) mpTouch(G, [n]);
   G.R[n][ki]--; if (n === 'pt' && ki === 2 && !inside) putRider(G, r, 1); else { if (!inside) evictLone(G, r, s); addUnits(G, inside ? 'IN' : 'A', r, n, ki === 0 ? 1 : 0, ki === 1 ? 1 : 0, ki === 2 ? 1 : 0); }
   if (!inside) clean(G, r); log(G, s, NATIONS[n].short + ' ' + ['skutatos', 'cataphract', n === 'pt' ? 'Lamp Wraith' : 'strategos'][ki] + ' joins at ' + REG[r].n, 'recruit'); ev(G, { k: 'recruit', rid: r, nat: n, u: k }); return true;
 }
@@ -240,7 +243,8 @@ var OPS = {
   eagles: { ask: 1, opts: function (G) { return eagleTargets(G).map(function (r) { return { t: 'ehit', r: r }; }); }, take: function (G, s, op, d, m) {
     nextOp(d); var p = G.A[m.r].pt, n = Math.min(5, p[2]), h = Math.min(p[2], hitsOf(dRoll(G, n), 5)); p[2] -= h; G.R.pt[2] += h; log(G, 'D', 'The eagles strike: ' + h + ' Lamp Wraith' + (h === 1 ? '' : 's') + ' gone', 'hit'); ev(G, { k: 'hit', rid: m.r, n: h }); if (p[2]) d.q.splice(d.i, 0, { o: 'roost', from: m.r }); } },
   roost: { opts: function (G) { return REGIONS.filter(function (r) { return r.set === 'strong' && r.nat === 'pt' && controller(G, r.id) === 'G'; }).map(function (r) { return { t: 'eopt', rid: r.id, w: r.n }; }); }, take: function (G, s, op, d, m) { nextOp(d); var p = G.A[op.from] && G.A[op.from].pt; if (!p) return; var n = p[2]; if (op.from !== m.rid) for (var i = 0; i < n; i++) moveRider(G, op.from, m.rid); } },
-  wood: { run: function (G, s) { var k = armyAt(G, 'corvel', 'G') ? 'corvel' : G.IN.corvel && armySide(G.IN.corvel) === 'G' && units(G.IN.corvel) ? 'in:corvel' : null; if (k) hitArmy(G, k, hitsOf(dRoll(G, 3), 4), s); if (!anyArmy(G, 'corvel', 'G')) killChar(G, 'vael', 'the wood'); } },
+  wood: { run: function (G, s) { var oak = isOnMap(G, 'oak'), k = armyAt(G, 'corvel', 'G') ? 'corvel' : G.IN.corvel && armySide(G.IN.corvel) === 'G' && units(G.IN.corvel) ? 'in:corvel' : null; if (oak) oakWakes(G);
+    if (k) { var roll = dRoll(G, 3); if (oak) for (var i = 0; i < 3; i++) if (roll[i] < 4) { roll[i] = d6(G); log(G, 'D', CHARS.oak.short + ' strikes again: ' + roll[i], 'hit'); break; } hitArmy(G, k, hitsOf(roll, 4), s); } if (!anyArmy(G, 'corvel', 'G')) killChar(G, 'vael', 'the wood'); } },
   freecard: { may: true, opts: function (G, s) { return G.hand[s].filter(function (c) { return CARD[c].type === 'C' && cardPre(G, s, CARD[c]); }).map(function (c) { return { t: 'eplay', c: c, w: CARD[c].n }; }); }, take: function (G, s, op, d, m) { nextOp(d); playCard(G, s, m.c, ''); } },
   legion: { ask: 1, opts: function (G, s, op, d) { var h = heir(G); if (!h) return []; var cs = groupsAt(G, G.C[h]).filter(function (c) { return d.got.indexOf(c) < 0; }), o = ['tomb', 'field', 'brinemouth'].map(at1).map(function (r) { return { t: 'cm', c: h, cs: cs, to: r }; }); cs.forEach(function (c) { if (c !== h) o.push({ t: 'epick', c: c, w: pickW(c) + ' stays' }); }); return o; },
     take: function (G, s, op, d, m) {
@@ -252,6 +256,7 @@ var OPS = {
   upgrade: { opts: function (G, s, op) { var h = heir(G), r = h && G.C[h], a = r && (armyAt(G, r, 'D') || G.IN[r]); if (!a) return []; return natsIn(a).filter(function (n) { return a[n][0] > 0 && G.R[n][1] > 0; }).map(function (n) { return { t: 'eopt', v: n, w: NATIONS[n].short }; }); },
     take: function (G, s, op, d, m) { nextOp(d); var r = G.C[heir(G)], a = armyAt(G, r, 'D') || G.IN[r]; a[m.v][0]--; loseUnit(G, m.v, 0); a[m.v][1]++; G.R[m.v][1]--; log(G, 'D', 'A cataphract of ' + NATIONS[m.v].n + ' takes the place of a skutatos', 'recruit'); ev(G, { k: 'recruit', rid: r, nat: m.v, u: 'e' }); } },
   rec: { opts: recOpts, take: function (G, s, op, d, m) { d.got.push(m.rid); if (op.pairs) { for (var i = 0; i < m.n; i++) putIn(G, s, m.rid, op.nat, m.k); return; } d.x = (d.x || 0) + 1; putIn(G, s, m.rid, op.nat, m.k); }, end: function (G, s, op, d) { d.x = null; } },
+  either: { ask: 1, opts: function (G, s, op) { return op.w.map(function (w, i) { return { t: 'eopt', v: i, w: w }; }); }, take: function (G, s, op, d, m) { nextOp(d); d.q.splice.apply(d.q, [d.i, 0].concat(op.q[m.v])); } },   // the player takes one half of the card
   forge: { opts: function (G, s, op, d) { return d.got.length >= op.n ? [] : forgeSpots(G).map(function (k) { return { t: 'erec', rid: keyRid(k), at: k, nat: 'pt', k: 'e' }; }); }, take: function (G, s, op, d, m) { d.got.push(m.rid); var a = keyArmy(G, m.at).pt; a[0]--; a[1]++; G.R.pt[0]++; G.R.pt[1]--; log(G, 'G', 'A Throne cataphract is armed at ' + REG[m.rid].n, 'recruit'); ev(G, { k: 'recruit', rid: m.rid, nat: 'pt', u: 'e' }); } },
   hitroll: { opts: function (G, s, op) { return hitTargets(G, s, op).map(function (k) { return { t: 'ehit', r: k }; }); }, take: function (G, s, op, d, m) { nextOp(d); hitArmy(G, m.r, hitsOf(dRoll(G, op.n), op.need), s); } },
   songs: { opts: function (G) { return songTargets(G).map(function (k) { return { t: 'ehit', r: k }; }); }, take: function (G, s, op, d, m) { nextOp(d); var n = Math.max.apply(null, songSources(G, m.r).map(function (r) { return wraithsAt(G, r); })); hitArmy(G, m.r, hitsOf(dRoll(G, Math.min(5, n)), 5), s); } },
@@ -279,7 +284,7 @@ var OPS = {
   tribes: { opts: function (G) { return tribeSpots(G).map(function (r) { return { t: 'erec', rid: r, nat: 'cv', k: 'r', n: 2 }; }); }, take: function (G, s, op, d, m) { nextOp(d); putIn(G, s, m.rid, 'cv', 'r'); putIn(G, s, m.rid, 'cv', 'r'); d.q.splice(d.i, 0, { o: 'follow', to: m.rid }); } },
   follow: { may: true, opts: function (G, s, op, d) { var o = []; if (d.got.length >= 4 || units(G.A[op.to]) >= 10) return o; ['nbrass', 'sbrass'].forEach(function (r) { var a = r !== op.to && armyAt(G, r, 'G'), x = a && a.cv; if (x) ['r', 'e'].forEach(function (k, i) { if (x[i] > 0) o.push({ t: 'eopt', rid: r, v: k, w: (i ? 'Cataphract' : 'Skutatos') + ' from ' + REG[r].n }); }); }); return o; },
     take: function (G, s, op, d, m) { d.got.push(1); moveArmy(G, s, m.rid, op.to, { cv: [m.v === 'r' ? 1 : 0, m.v === 'e' ? 1 : 0, 0] }); } },
-  pay: { opts: function (G, s, op) { return G.hand[s].filter(function (c) { return CARD[c].type === op.type; }).map(function (c) { return { t: 'discard', c: c }; }); }, ask: 1, take: function (G, s, op, d, m) { nextOp(d); G.hand[s].splice(G.hand[s].indexOf(m.c), 1); G.disc.push(m.c); log(G, s, 'A card is discarded', 'discard'); } },
+  pay: { opts: function (G, s, op) { return G.hand[s].filter(function (c) { return CARD[c].type === op.type && (!G.mp || mpOwns(G, seatToAct(G), c)); }).map(function (c) { return { t: 'discard', c: c }; }); }, ask: 1, take: function (G, s, op, d, m) { nextOp(d); G.hand[s].splice(G.hand[s].indexOf(m.c), 1); G.disc.push(m.c); log(G, s, 'A card is discarded', 'discard'); } },
   droptab: { run: function (G, s, op) { tableDrop(G, op.k); } }
 };
 function legionEnd(G, r) { charsAt(G, r, 'G').forEach(function (c) { killChar(G, c, 'the legion'); }); var a = G.A[r]; if (a && a.pt && a.pt[2]) { G.R.pt[2] += a.pt[2]; a.pt[2] = 0; clean(G, r); } }   // a Court army that cannot flee is lost with its wraiths and minions
@@ -385,14 +390,14 @@ function wraithLead(G, B) { if (B.white) return 0; var x = inBattle(G, B, 'G'), 
 function leadOf(G, B, side) {   // leadership now: leaders, wraiths, champions, and the Cult's cataphracts while Hierax is in play
   var x = inBattle(G, B, side), r = B.r || { restC: {}, restW: 0 };
   if (side === 'D') return x.l + bComps(G, B).reduce(function (t, c) { return t + (r.restC[c] || c === 'kindled' && B.white ? 0 : CHARS[c].ld); }, 0);
-  return x.l + wraithLead(G, B) + bChars(G, B, 'G').reduce(function (t, c) { return t + (c === 'marshal' ? 0 : CHARS[c].ld); }, 0) + (isOnMap(G, 'vael') ? x.cvE || 0 : 0);
+  return x.l + wraithLead(G, B) + bChars(G, B, 'G').reduce(function (t, c) { return t + (c === 'marshal' ? 0 : CHARS[c].ld); }, 0) + (isOnMap(G, 'vael') ? (x.cvE || 0) + (G.mp ? x.shE || 0 : 0) : 0);
 }
 var CAPTAINS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'queen'];   // +1 combat strength each
-function diceOf(G, B, side) { return Math.min(5, inBattle(G, B, side).u + (side === 'D' ? bComps(G, B).filter(function (c) { return CAPTAINS.indexOf(c) >= 0; }).length : 0)); }
+function diceOf(G, B, side) { return Math.min(5, inBattle(G, B, side).u + (side === 'D' ? bComps(G, B).filter(function (c) { return CAPTAINS.indexOf(c) >= 0 || c === 'oak' && inWood(B); }).length : 0)); }
 function baseNeed(G, B, side) { return side === B.as && (B.siege || B.round === 1 && !B.sortie && (REG[B.to].set === 'city' || REG[B.to].set === 'fort')) ? 6 : 5; }   // storming walls, or the first throw at a city or fortification
 function inWood(B) { return landOf(B.to) === 'va' || B.to === 'whisperwood' || B.to === 'corvel'; }
 function cbNeed(G, B, side, k) {   // may this battle half be played now
-  var x = inBattle(G, B, side), cs = side === 'D' ? bChars(G, B, 'D') : [], ld = side === 'D' && (x.l > 0 || cs.length > 0), w = side === 'G' ? wraithLead(G, B) : 0;
+  var x = inBattle(G, B, side), cs = side === 'D' ? bChars(G, B, 'D').filter(function (c) { return c !== 'oak' || oakHome(G.C.oak); }) : [], ld = side === 'D' && (x.l > 0 || cs.length > 0), w = side === 'G' ? wraithLead(G, B) : 0;
   switch (k) {
     case 'shine': case 'dark': return G.F.loc === B.to && G.F.road < 0;
     case 'blade': return cs.some(function (c) { return SMALL.indexOf(c) >= 0; }); case 'holy': return cs.indexOf('orrin') >= 0 || cs.indexOf('kindled') >= 0; case 'sword': return cs.indexOf('kestrel') >= 0 || cs.indexOf('queen') >= 0;
@@ -419,7 +424,7 @@ function cbLose(G, B, side, n) { B.hits = { att: 0, def: 0 }; B.hits[roleOf(B, s
 function cbHurt(G, B, side, n, what) { log(G, other(side), what + ': ' + n + ' hit' + (n === 1 ? '' : 's'), 'round'); if (!n) return false; B.r.x[other(side)] += n; cbLose(G, B, side, n); return true; }
 function cbRound(G, B) {
   B.r = { i: 0, op: {}, cancel: {}, x: { D: 0, G: 0 }, restC: {}, restW: 0, mute: null, plus: { D: 0, G: 0 }, lplus: { D: 0, G: 0 }, less: { D: 0, G: B.less || 0 }, max: { D: 5, G: 5 }, nolead: { D: 0, G: 0 }, auto: { D: 0, G: 0 }, hit: { D: 0, G: 0 }, cut: { D: 0, G: 0 } };
-  ['att', 'def'].forEach(function (r) { if (B.cards[r]) B.r.op[r === 'att' ? B.as : B.ds] = CARD[B.cards[r]].cb.op; }); B.r.used = { att: B.cards.att || null, def: B.cards.def || null };
+  ['att', 'def'].forEach(function (r) { if (B.cards[r]) B.r.op[r === 'att' ? B.as : B.ds] = CARD[B.cards[r]].cb.op; }); B.r.used = { att: B.cards.att || null, def: B.cards.def || null }; if (/^(roots|dusk|thorn)$/.test(B.r.op.D) && isOnMap(G, 'oak')) oakWakes(G);
   B.last = null; cbGo(G, B);
 }
 function cbNext(G, B) { B.r.i++; cbGo(G, B); }
@@ -531,11 +536,12 @@ function cbPick(G, B, L) {   // a sound answer for the computer player
 }
 // ================================================================ gifts of champions that use a die
 var GIFT = { darian: 'au', sylwen: 'gr', brokk: 'df' };   // in a city or stronghold of his own nation any die calls it one step toward war
+function giftAt(G, c, l) { return G.x && G.x.smithy && c === 'brokk' ? (l === 'ironreach' || l === 'westdelve') && controller(G, l) === 'D' : landOf(l) === GIFT[c] && dawnHold(G, l); }
 function heroActs(G, side, i, f, kinds, asFace) {
   var o = [];
   if (side === 'D') {
     if (!G.F.hid && guideOf(G) === 'kestrel' && f !== 'C' && !asFace) o.push({ a: 'chide' });
-    if (kinds.indexOf('M') < 0 && !asFace) for (var c in GIFT) { var n = GIFT[c], l = G.C[c]; if (isOnMap(G, c) && landOf(l) === n && dawnHold(G, l) && G.pol[n].s > 0 && (G.pol[n].a || G.pol[n].s > 1)) o.push({ a: 'dip', n: n, h: c }); }
+    if (kinds.indexOf('M') < 0 && !asFace) for (var c in GIFT) { var n = GIFT[c], l = G.C[c]; if (isOnMap(G, c) && giftAt(G, c, l) && G.pol[n].s > 0 && (G.pol[n].a || G.pol[n].s > 1)) o.push({ a: 'dip', n: n, h: c }); }
   } else {
     if (f === 'M' && isOnMap(G, 'voice') && !G.flags.turn.voice) dieActions(G, side, i, 'A').forEach(function (m) { if (m.a !== 'skip' && m.a !== 'dropt') o.push(m); });
     if (kinds.indexOf('M') >= 0 && isOnMap(G, 'vael') && controller(G, 'corvel') === 'G') { if (cultSpots(G).length) o.push({ a: 'cult', k: 'all' }); var a = G.A.corvel; if (a && a.cv && a.cv[0] > 0 && G.R.cv[1] > 0 && !inAt(G, 'corvel')) o.push({ a: 'cult', k: 'arms' }); }

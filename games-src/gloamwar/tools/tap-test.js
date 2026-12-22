@@ -16,6 +16,6 @@ const { chromium } = require('playwright'), path = require('path');
   ok(await p.evaluate(() => window.__t) === 1, 'a tap on the capital reaches the map after a lost finger'); ok(a0 !== a1, 'the capital answers: ' + a0 + ' -> ' + a1);
   await p.evaluate(() => { T2.zoomClose(); document.querySelectorAll('.rcard button').forEach(b => b.getClientRects().length && b.click()); PH.pick = null; T2.sel = -1; T2.from = null; const q = PH.plans().filter(x => x.steps[0].k !== 'attack')[0]; PH.pk = q.k; render(); }); await p.waitForTimeout(300);
   const h = await p.evaluate(() => { const r = document.getElementById('t2say').getBoundingClientRect(); return [r.x + 40, r.y + r.height / 2, PH.plan().t]; }); await p.touchscreen.tap(h[0], h[1]); await p.waitForTimeout(400);
-  const z = await p.evaluate(() => { const z = document.getElementById('t2zoom'), k = document.getElementById('bk'); return [z ? z.innerText : '', !!k && !k.hidden]; });
+  const z = await p.evaluate(() => { const z = document.getElementById('t2zoom'), k = document.getElementById('gxr'); return [z ? z.innerText : '', !!k && !k.hidden]; });
   ok(z[0].indexOf(h[2]) >= 0 && !z[1], 'the headline "' + h[2] + '" opens the plan, not the rulebook'); await b.close(); process.exit(bad ? 1 : 0);
 })();
