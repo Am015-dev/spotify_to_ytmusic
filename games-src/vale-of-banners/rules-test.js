@@ -27,7 +27,7 @@ const nbOf = (i, col) => C[i].nb.map(n => C[n]).find(c => !col || c.col === col)
   const others = reg.cells.filter(i => i !== home); others.slice(0, -1).forEach(i => { p.estate[i] = { id: 'c' + i, t: 'castle' }; }); Object.keys(p.estate).forEach(k => { if (!p.estate[k]) delete p.estate[k]; });
   const last = others[others.length - 1]; p.store = [{ id: 'cl', t: 'castle' }]; p.dice = [C[last].num, 1]; p.used = [false, false];
   const vp = p.vp, r = VB.performMove(G, { k: 'place', die: 0, v: C[last].num, s: 0, cell: last, w: 0 });
-  const pts = VB.REGION_PTS[reg.cells.length] + 10 + (VB.COLCOUNT.castle === reg.cells.length ? VB.COLOUR_BONUS[2][0] : 0);
+  const pts = VB.REGION_PTS[reg.cells.length] + 10 + VB.COLOUR_BONUS[2][0];   // the start keep is the 4th keep space: colour complete too
   ok(r.ok && p.vp === vp + pts, 'castle region: size + season 1 bonus + colour bonus (' + (p.vp - vp) + ' vs ' + pts + ')');
   ok(G.pend.length && G.pend[G.pend.length - 1].t === 'castle', 'keep gives a free action'); }
 // 6 Moot Hall chain: place again with any number
@@ -50,7 +50,7 @@ const nbOf = (i, col) => C[i].nb.map(n => C[n]).find(c => !col || c.col === col)
   VB.performMove(G, { k: 'place', die: 0, v: sc.num, s: 0, cell: sc.i, w: 0 }); VB.performMove(G, { k: 'ship', v: 4 });
   ok(p.goods[2] === 2 && p.pos === pos + 1 && !G.goodsAt[4].length, 'barge loads goods and moves up the track'); } else ok(true, 'skip'); }
 // 9 at most 3 kinds of goods
-{ const G = fresh(), p = P0(G); p.goods = { 1: 1, 2: 1, 3: 1 }; G.goodsAt[5] = [6]; G.pend = [{ t: 'ship' }]; VB.performMove(G, { k: 'ship', v: 5 }); ok(!p.goods[6], 'a 4th kind of goods is lost'); }
+{ const G = fresh(), p = P0(G); p.goods = { 1: 1, 2: 1, 3: 1 }; G.goodsAt[5] = [6]; G.pend = [{ t: 'ship' }]; VB.performMove(G, { k: 'ship', v: 5 }); ok(!p.goods[6], 'a 4th kind of goods is not loaded'); }
 // 10 workers action, back lane once per turn
 { const G = fresh(), p = P0(G); p.dice = [2, 2]; p.used = [false, false]; const w = p.workers; VB.performMove(G, { k: 'workers', die: 0, w: 0 }); ok(p.workers === w + 2, 'take 2 workers');
   p.silver = 5; G.black = [{ id: 'k', t: 'mine' }, { id: 'k2', t: 'mine' }, null, null]; VB.performMove(G, { k: 'buy', slot: 0 }); ok(p.silver === 3 && !VB.validMoves(G).some(m => m.k === 'buy'), 'back lane: 2 silver, once per turn'); }
@@ -90,7 +90,7 @@ ok(VB.KNOW.length === 26 && VB.BLDKEYS.length === 8 && VB.CELLS.length === 37, '
 const N = process.env.QUICK ? 40 : 300; let stuck = 0, bad = 0, done = 0, lens = [];
 for (let g = 0; g < N; g++) {
   const n = 2 + (g % 3), lv = ['easy', 'normal', 'random', 'first'][g % 4], seats = []; for (let i = 0; i < n; i++) seats.push({ human: false, ai: i === 0 && g % 7 === 0 ? 'hard' : lv });
-  const G = VB.newGame({ n, seed: 500 + g, seats, phases: g % 5 === 4 ? 2 : 5 }); let k = 0;
+  const G = VB.newGame({ n, seed: 500 + g, seats, phases: g % 5 === 4 ? 2 : 5, map: 1 + g % 9, keep: VB.MAPS[g % 9].KEEPS[g % 4] }); let k = 0;
   while (!G.over && k < 6000) { const m = VB.aiMove(G); if (!m || !VB.performMove(G, m).ok) { stuck++; break; } const inv = VB.checkInvariants(G); if (inv.length) { bad++; console.log('INV', inv); break; } k++; }
   if (G.over) { done++; lens.push(k); } else if (k >= 6000) stuck++;
 }
