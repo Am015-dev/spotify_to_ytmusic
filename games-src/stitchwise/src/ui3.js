@@ -1,6 +1,8 @@
 // ui3: title, setup, rules drawer, patch pictures, menu, result screen
 function logoHtml() { var cols = ['#c0527a', '#e0a82e', '#2a8a80', '#4a86b8', '#c8553d', '#6b8e4e', '#8a5ba6', '#d98a3d', '#3f6fa0', '#b0486a']; var s = ''; for (var i = 0; i < 10; i++) s += '<i style="background:' + cols[(i * 3) % 10] + '"></i>'; return '<div class="qlogo">' + s + '</div>'; }
 function firstTime() { try { return !localStorage.getItem('sw_seen'); } catch (e) { return true; } }
+// two looks, the owner keeps both (22 Dec): the choice loads the page again, a running quick game is saved and waits under Continue
+function lookRow() { return GX.row('Look', GX.seg([['classic', 'Classic'], ['fabric', 'Fabric']], CLOTH.on ? 'fabric' : 'classic', function (v) { try { localStorage.setItem('sw_look', v); } catch (e) { } saveGame(); location.replace(location.pathname + location.search.replace(/([?&])look=\w+&?/, '$1').replace(/[?&]$/, '')); }, 'Look')); }
 function showStart(view) {
   endRest(); var st = $('#start'); st.hidden = false; UI.started = UI.started && !!G; $('#rs').hidden = true; try { GX.close(); } catch (e) { } artBg(st, 'bg-title');
   if (view === 'setup') { artBg(st, 'bg-map'); st.style.backgroundSize = 'cover'; return renderSetup(st); }
@@ -13,7 +15,7 @@ function showStart(view) {
   if (window.CAMPAIGN && typeof GXC !== 'undefined') m.appendChild(h('button.btn', { type: 'button', 'data-a': 'story' }, 'Story: The Quilter’s Year', h('small', camp || 'Three county fairs, ten stages, three champions')));
   m.appendChild(h('button.btn', { type: 'button', 'data-a': 'start' }, 'Play', h('small', 'The full game, against the computer or a friend here')));
   m.appendChild(h('button.btn.alt', { type: 'button', 'data-a': 'rules' }, 'How to play'));
-  card.appendChild(m); st.innerHTML = ''; st.appendChild(card);
+  var lr = lookRow(); lr.classList.add('lookrow'); card.appendChild(m); card.appendChild(lr); st.innerHTML = ''; st.appendChild(card);
   try { GX.showDock && 0; } catch (e) { }
 }
 function renderSetup(st) {
@@ -64,7 +66,7 @@ function buildMenu() {
   GX.settings({ id: 'setd', title: 'Menu',
     menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['First game', function () { GX.close(); tutStart(); }, !!(G && UI.started && !G.over && !UI.tutorial)], ['New game', restart, !!(G && UI.started && !G.over && !UI.tutorial)], ['Leave', function () { GX.close(); showStart(); }]]; },
     sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(UI.sound, function (v) { UI.sound = !!v; try { localStorage.setItem('sw_sound', v ? '1' : '0'); } catch (e) { } if (v) sfx('pick'); }))); if (window.SW_MUSIC && window.SW_MUSIC.length) S.appendChild(GX.row('Music', [btn('Music picker', function () { try { GXMUS.open(); } catch (e) { } })])); },
-    help: function (S) { try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
+    help: function (S) { if (!UI.camp && !UI.tutorial) S.appendChild(lookRow()); try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
     about: { name: 'Stitchwise', version: '1.0', text: 'An original quilting duel. All names, patches and art are our own.' }, shelf: '../' });
 }
 function restart() { GX.close(); if (UI.tutorial || UI.coach) { tutStart(); return; } if (UI.camp && typeof GXC !== 'undefined') { var id = UI.camp.id; GXC.play(id); return; } newGame(UI.mode === 'hot' ? 'hot' : 'vs', { lvl: UI.lvl }); }
