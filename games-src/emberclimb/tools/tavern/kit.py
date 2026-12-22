@@ -106,8 +106,8 @@ def bark():
     h = n.ramp(a, [(.0, 0.0), (.22, 1.0)]); nz = n.noise(n.coord(), 5, 6); n.bsdf(n.mix(h, '#241509', n.mix(nz, '#54391f', '#8d6b45')), .92, n.bump(nz, .05, .7, n.bump(h, .22, .9)), spec=.1); return n.m
 
 @memo
-def flame():
-    n = N('flame'); z = n('SeparateXYZ', Vector=n('TexCoord').outputs['Generated']).outputs[2]; c = n.ramp(z, [(.0, '#4a50ff'), (.14, '#ff5a00'), (.42, '#ffb400'), (1, '#ff7200')]); e = n('Emission', Color=c, Strength=7.0); n.put(n.out.inputs[0], e.outputs[0]); return n.m
+def flame(k=7.0):
+    n = N('flame'); z = n('SeparateXYZ', Vector=n('TexCoord').outputs['Generated']).outputs[2]; c = n.ramp(z, [(.0, '#4a50ff'), (.14, '#ff5a00'), (.42, '#ffb400'), (1, '#ff7200')]); e = n('Emission', Color=c, Strength=k); n.put(n.out.inputs[0], e.outputs[0]); return n.m
 
 @memo
 def ember():

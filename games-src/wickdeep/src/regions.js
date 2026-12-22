@@ -78,7 +78,7 @@
   // ---------- fights ----------
   W.bonus = function (G, a, t) {
     init(); var r = reg(G), v = 0;
-    if (r === 'wax') { if (a.kind === 'hero' && W.lit(G, a.pos)) v++; if (a.team === 'm' && t.kind === 'hero' && !W.lit(G, t.pos)) v++; }
+    if (r === 'wax' && !G.plain) { if (a.kind === 'hero' && W.lit(G, a.pos)) v++; if (a.team === 'm' && t.kind === 'hero' && !W.lit(G, t.pos)) v++; }
     if (r === 'belfry' && E.dist(a.pos, t.pos) > 1 && G.hex[a.pos].hi && !(G.hex[t.pos] || {}).hi) v++;
     if (t.asleep) v += 2;
     return v;

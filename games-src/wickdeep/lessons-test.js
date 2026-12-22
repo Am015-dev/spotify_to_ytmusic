@@ -1,7 +1,7 @@
 // Wickdeep scenario lessons test (lessons.js on the shared gx-scenario-tutor). Pattern of tidewake/game/lessons-test.js.
 //   NODE_PATH=$(npm root -g) node games-src/wickdeep/lessons-test.js [sizes=402x874,1366x768]   prints PASS/FAIL + seconds, exit 1 on a problem.
 // Asserts: every lesson in WDL.lessons is solved with REAL touchscreen taps (finish: engine moves via WDAI.choose), phase 'win';
-// pick, shield and retal: one WRONG sequence ends in 'fail' with a message, GXST.retry() returns to 'play';
+// pick, shield and burst: one WRONG sequence ends in 'fail' with a message, GXST.retry() returns to 'play';
 // every tap lands on its target (elementFromPoint); Rules opens mid-lesson; hint twice draws a ring; 0 JS page errors.
 // No screenshots unless SHOTS=<dir>: then one PNG per lesson step (play, hint ring, fail, win) plus picker and rules, for a contact sheet.
 const PW = (() => { try { return require(process.env.PW_DIR || 'playwright'); } catch (e) { return require('../node_modules/playwright'); } })();
@@ -15,18 +15,18 @@ let sleep = ms => new Promise(r => setTimeout(r, ms)); const probs = []; const T
 const c = name => ({ sel: '#tray .cd', name }), h = (name, re) => ({ sel: '#tray .half.can', name, re }),
   ready = { sel: '#readybtn' }, play = { sel: '#playbtn', opt: 1 }, g = (sel, pick) => ({ sel, pick }), ENGINE = { engine: 1 };
 const SOLVE = {
-  pick: [c('Holdfast'), c('Candle Guard'), ready],
-  halves: [c('Lantern Swing'), c('Tallow Bash'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')],
-  shield: [c('Brazier Rush'), c('Tallow Bash'), ready, h('Brazier Rush', /(Hit|Attack) 4/), play, g('#hot .glow.atk')],
-  retal: [c('Hot Wax Hurl'), c('Tallow Bash'), ready, h('Hot Wax Hurl', /(Hit|Attack) 2/), play, g('#hot .glow.atk')],
-  door: [c('Lantern Swing'), c('Wickflare'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'door')],
-  coin: [c('Tallow Bash'), c('Holdfast'), ready, h('Tallow Bash', /Move 3/), play, g('#hot .glow', 'coin'), h('Holdfast', /Hit back|Retaliate/), play],
-  finish: [c('Tallow Bash'), c('Candle Guard'), ready, ENGINE]
+  pick: [c('Tallow Bash'), c('Lantern Swing'), ready],
+  halves: [c('Chain Haul'), c('Tallow Bash'), ready, h('Chain Haul', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')],
+  shield: [c('Tallow Bash'), c('Chain Haul'), ready, h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')],
+  burst: [c('Hooked Lantern'), c('Tallow Bash'), ready, h('Hooked Lantern', /(Hit|Attack) 3/), play, g('#hot .glow.atk')],
+  door: [c('Chain Haul'), c('Tallow Bash'), ready, h('Chain Haul', /Move 4/), play, g('#hot .glow', 'door')],
+  coin: [c('Tallow Bash'), c('Lantern Swing'), ready, h('Tallow Bash', /Move 3/), play, g('#hot .glow', 'coin'), h('Lantern Swing', /(Hit|Attack) 2/), play],
+  finish: [c('Tallow Bash'), c('Chain Haul'), ready, ENGINE]
 };
 const WRONG = {
-  pick: [c('Vigil'), c('Thorn Oath'), ready],
-  shield: [c('Tallow Bash'), c('Holdfast'), ready, h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk'), ENGINE],
-  retal: [c('Tallow Bash'), c('Lantern Swing'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')]
+  pick: [c('Hooked Lantern'), c('Lights Out'), ready],
+  shield: [c('Lantern Swing'), c('Chain Haul'), ready, h('Lantern Swing', /(Hit|Attack) 2/), play, ENGINE],
+  burst: [c('Tallow Bash'), c('Chain Haul'), ready, h('Chain Haul', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')]
 };
 
 async function run(b, W, H) {
@@ -96,7 +96,7 @@ async function run(b, W, H) {
     await p.evaluate(() => GXST.picker()); await shot('00-picker'); await p.evaluate(() => GXST.close());
   }
   const res = {}; let n = 1;
-  for (const lesson of ['pick', 'halves', 'shield', 'retal', 'door', 'coin', 'finish']) {
+  for (const lesson of ['pick', 'halves', 'shield', 'burst', 'door', 'coin', 'finish']) {
     const t0 = Date.now(), before = probs.length;
     if (process.env.DBG) console.log('lesson', lesson, ((Date.now() - T0) / 1000).toFixed(1));
     await p.evaluate(id => GXST.start(id), lesson);

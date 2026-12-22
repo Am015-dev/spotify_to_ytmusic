@@ -2,7 +2,7 @@
 """Art prompt packs for Basileia (gloamwar), Wildhaven (wildhaven) and Wickdeep (wickdeep): one ready-to-paste prompt per picture slot.
 
 Reads each game's slot list (gloamwar: ASSET-SLOTS.md tables + src/cards.js; wildhaven: asset-slots.json from slots.py; wickdeep: src/data.js,
-src/content.js, art/art-map.json and the card-art pools) and the style prefix in games-src/<game>/ART-BIBLE.md, then writes
+src/foes.js, src/gear.js, art/art-map.json and the card-art pools) and the style prefix in games-src/<game>/ART-BIBLE.md, then writes
   games-src/next-wave/flow-2d/<game>/prompts-art<B>-ratio-<W>x<H>.json    one file per production batch (<= 25 pictures) and picture-tool aspect,
         same {"style", "cards": {slot: prompt}, "meta": {slot: {...}}} format as the other waves; next-wave.py lists them on games/next-wave.html
         as "Art batch <B>"; the meta block carries save_as, target path, size, transparency and background colour for ingest-assets.py
@@ -168,7 +168,7 @@ CA_SUBJ = {'melee': ['a heavy cudgel swung at a wax ghoul', 'a duellist lunging 
     'inv': ['a thief in the shadows'], 'str': ['a giant fist flexing', 'a roar of courage'], 'pers': ['a ring that turns back time', 'a hat with a lucky feather', 'a sealed scroll', 'a loophole in a contract'], 'bless': [], 'other': []}
 def wickdeep():
     g = 'wickdeep'; W = f'{GS}/{g}'; own = f'{W}/art/own/'; out = []
-    data = rd(f'{W}/src/data.js') + rd(f'{W}/src/content.js')
+    data = rd(f'{W}/src/data.js') + rd(f'{W}/src/foes.js') + rd(f'{W}/src/gear.js')
     def block(name):
         m = re.search(r'D\.' + name + r' = \{(.*?)\n  \};', data, re.S); return m.group(1) if m else ''
     ent = lambda txt: re.findall(r"(\w+):\s*\{ n: '((?:[^'\\]|\\.)*)',(?: role: '((?:[^'\\]|\\.)*)',)?.*?(?:tip: '((?:[^'\\]|\\.)*)')?", txt)
@@ -177,13 +177,13 @@ def wickdeep():
     for sid, n in re.findall(r"(\w+): \{ n: '([^']+)', tile: 'dk:\w+'", block('SUMMON')):
         what = 'an allied companion' if sid in ('wren', 'hobb', 'ansel') else 'a summoned creature'
         out.append(S('sum-' + sid, 'bust', 256, 256, False, f'{n}, {what}', own + f'sum-{sid}.webp', 'summon or ally token on the board', 'summon'))
-    mons = re.findall(r"(\w+):\s*\{ n: '([^']+)', tile: 'dk:\w+'.*?tip: '((?:[^'\\]|\\.)*)'", block('MON') + '\n' + re.search(r'var NEW = \{(.*?)\n  \};', data, re.S).group(1))
+    mons = re.findall(r"(\w+):\s*\{ n: '([^']+)', tile: 'dk:\w+'.*?tip: '((?:[^'\\]|\\.)*)'", block('MON'))
     for mid, n, tip in mons:
         out.append(S('mon-' + mid, 'bust', 256, 256, False, f'The monster {n}: {tip.replace(chr(92), "")}', own + f'mon-{mid}.webp', 'monster token on the board, monster info card', 'monster'))
     for bid, n, tip in re.findall(r"(\w+): \{ n: '([^']+)', tile: 'dk:\w+'.*?tip: '((?:[^'\\]|\\.)*)'", block('BOSS')):
         out.append(S('boss-' + bid, 'bust', 256, 256, False, f'The boss {n}: {tip}, huge and menacing', own + f'boss-{bid}.webp', 'boss token on the board, boss intro', 'boss'))
     items = re.findall(r"\{ id: '(i\d+)', n: '([^']+)', slot: '(\w+)',.*?text: '([^']*)'", data)
-    items += [(a, b, c, d) for a, b, c, d in re.findall(r"it\('(i\d+)', '([^']+)', '(\w+)', [^\n]*'([^']*)'\)", data)]
+    items += [(a, b, c, d) for a, b, c, d in re.findall(r"it\('(i\d+)', '([^']+)', '(\w+)', [^\n]*?'([^']*)'(?:, \{[^}]*\})?\)", data)]
     for iid, n, slot, text in items:
         out.append(S('item-' + iid, 'object', 256, 256, True, f'The item {n} ({slot} gear: {text})', own + f'item-{iid}.webp', 'item icon in the shop, the hero sheet and loot', 'item'))
     EL = {'fire': 'a living flame', 'ice': 'a frost crystal', 'air': 'a swirl of wind', 'earth': 'a cracked rock with a sprout', 'light': 'a radiant candle star', 'dark': 'a black moon of smoke'}
@@ -219,12 +219,12 @@ def wickdeep():
     for k in have:
         kd = first.get(k, 'other'); lst = CA_SUBJ.get(kd) or CA_SUBJ['light']; subj = lst[used[kd] % len(lst)]; used[kd] += 1
         out.append(S('ca-' + k, 'card', 256, 256, False, f'Ability card art ({kd} cards): {subj}', own + f'ca-{k}.webp', f'painted picture on {kd} ability cards (replaces card picture "{k}")', 'card-art', 'cover', '50% 50%'))
-    b1 = ['bg-title', 'bg-title-phone', 'tile-floor', 'desk-tavern', 'hero-warden', 'hero-ringer', 'hero-ratter', 'hero-lamp', 'mon-rat', 'mon-spider', 'mon-wight', 'mon-ogre', 'mon-ghoul', 'mon-hound', 'mon-crab', 'mon-bandit',
+    b1 = ['bg-title', 'bg-title-phone', 'tile-floor', 'desk-tavern', 'hero-warden', 'hero-ringer', 'hero-ratter', 'hero-lamp', 'mon-rat', 'mon-spider', 'mon-wight', 'mon-ogre', 'mon-ghoul', 'mon-thrall', 'mon-ooze', 'mon-bandit',
           'boss-matron', 'boss-engine', 'boss-abbot', 'boss-unlit', 'tile-door', 'tile-chest', 'tile-trap', 'tile-rock-1', 'map-parchment']
     b2 = [s['stem'] for s in out if s['group'] in ('monster', 'summon') and s['stem'] not in b1] + ['el-' + e for e in EL]
     order = ['condition', 'item', 'prop', 'backdrop', 'map', 'card-art']
     refs = [S('style-sheet', 'scene', 1920, 1080, False, 'Style sheet for the whole game: on one panel, a hero bust with a lantern, a wax ghoul, a treasure chest, a flame token and a row of the palette swatches as painted shapes (no words)', '', 'Flow reference only', 'ref'),
-            S('sheet-monsters', 'sheet', 1920, 1080, False, 'Five dungeon monsters: a mire rat, a tallow wight made of candle wax, a quarry ogre, a brine crab, a chain ghoul, on a dark abbey background', '', 'Flow reference only', 'ref')]
+            S('sheet-monsters', 'sheet', 1920, 1080, False, 'Five dungeon monsters: a mire rat, a tallow wight made of candle wax, a quarry ogre, an ink ooze, a chain ghoul, on a dark abbey background', '', 'Flow reference only', 'ref')]
     return out, b1, b2, order, refs
 
 # ------------------------------------------------------------------ batches + files

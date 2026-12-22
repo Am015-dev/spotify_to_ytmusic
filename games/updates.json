@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-22",
+  "game": "crown-city-smash",
+  "title": "Crown City Smash: windows you can read",
+  "items": [
+   "20 stops through the city, Easy, Medium or Hard",
+   "Learn is a staged first game",
+   "Menu, log and how to play on one plain page",
+   "Settings and result page too"
+  ],
+  "check": "Open the menu and the log"
+ },
+ {
+  "date": "2026-12-22",
   "game": "stitchwise",
   "title": "Stitchwise: you find the place",
   "items": [
@@ -28,16 +40,6 @@
    "The abbot and his gardens are in, with a switch"
   ],
   "check": "Place ten tiles"
- },
- {
-  "date": "2026-12-22",
-  "game": "crown-city-smash",
-  "title": "Crown City Smash: a journey through the city",
-  "items": [
-   "20 stops through the city, Easy, Medium or Hard",
-   "Learn is a staged first game"
-  ],
-  "check": "Start the journey"
  },
  {
   "date": "2026-12-22",
