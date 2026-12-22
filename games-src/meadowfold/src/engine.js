@@ -18,7 +18,7 @@ var E = (function () {
   function nb0(side, k) { var C = cells(side), a = C.ax[k], out = []; DIRS.forEach(function (d) { var x = C.byAx[(a[0] + d[0]) + ',' + (a[1] + d[1])]; if (x) out.push(x); }); return out; }
   function step(side, k, d) { var C = cells(side), a = C.ax[k], dd = DIRS[((d % 6) + 6) % 6]; return C.byAx[(a[0] + dd[0]) + ',' + (a[1] + dd[1])] || null; }
   function on(x) { return !!(G.ex && G.ex[x]); }   // is this extra box in the game? (no G.ex in a base game and in old saves)
-  function card(id) { return id > 60 ? MF.ECHO[id - 61] : id > 50 ? MF.THREE[id - 51] : id > 32 ? MF.SPIRITS[id - 33] : MF.CARDS[id - 1]; }
+  function card(id) { return id > 60 ? MF.ECHO[id - 61] : id > 50 ? MF.THREE[id - 51] : id === 43 ? MF.GIFT : id > 32 ? MF.SPIRITS[id - 33] : MF.CARDS[id - 1]; }
   function size(id) { return card(id).echo ? 2 : card(id).pts.length; }   // blocks a card is filled with
   function draw(n) {   // n random tokens from the pouch
     var out = [];
@@ -28,7 +28,7 @@ var E = (function () {
   function bagCount() { var t = 0; MF.COLS.forEach(function (x) { t += G.bag[x]; }); return t; }
   function log(s) { G.log.push(s); if (G.log.length > 60) G.log.shift(); }
 
-  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], three, refuge, echo, side:'A'|'B'|'C'|'D', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
+  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], three, refuge, echo, gift, side:'A'|'B'|'C'|'D', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
   function newGame(o) {
     o = o || {};
     var np = o.np || 2, seats = [];
@@ -43,12 +43,12 @@ var E = (function () {
     var nsp = G.solo ? 3 : (o.pockets || 5);
     for (i = 0; i < nsp; i++) G.central.push(draw(3));
     var ids = o.animals ? o.animals.slice() : MF.CARDS.map(function (c) { return c.id; }), add = function (L) { L.forEach(function (c) { ids.push(c.id); }); };
-    ['three', 'refuge', 'echo'].forEach(function (x) { if (o[x]) (G.ex = G.ex || {})[x] = true; });
+    ['three', 'refuge', 'echo', 'gift'].forEach(function (x) { if (o[x]) (G.ex = G.ex || {})[x] = true; });
     if (on('three')) add(MF.THREE);
     if (on('echo')) { add(MF.ECHO); seats.forEach(function (s) { s.echo = {}; }); }   // hex -> echo card
     G.deck = shuffle(ids);
     G.row = G.deck.splice(0, G.solo ? 3 : 5);
-    if (G.spirits) { var sp = shuffle(MF.SPIRITS.map(function (c) { return c.id; })); seats.forEach(function (s) { s.offer = sp.splice(0, 2); }); }
+    if (G.spirits) { var sp = shuffle(MF.SPIRITS.concat(on('gift') ? [MF.GIFT] : []).map(function (c) { return c.id; })); seats.forEach(function (s) { s.offer = sp.splice(0, 2); }); }
     if (on('refuge')) { var rp = shuffle(MF.REFUGE.map(function (r) { return r.id; })); G.refuge = { side: rp.splice(0, 2), pile: rp }; seats.forEach(function (s) { s.ref = []; }); }
     startTurn();
     return G;
@@ -244,6 +244,7 @@ var E = (function () {
     if (k === 'fieldsAll') n = 5 * groups(s, F).length;
     if (k === 'buildGroups') n = 4 * groups(s, B).length;
     if (k === 'buildGroups2') n = 6 * groups(s, B).filter(function (g) { return g.length >= 2; }).length;
+    if (k === 'friends') { var at = Object.keys(s.cubes).filter(function (x) { return s.cubes[x] === 'S' + id; })[0]; if (at) nb(G.side, at).forEach(function (y) { var r = refAt(s, y); n += 2 * ((typeof s.cubes[y] === 'number' ? 1 : 0) + (r ? r.cubes.length : 0)); }); }   // 2 for each animal block next to the spirit
     if (k === 'waterGroups') n = 7 * groups(s, W).filter(function (g) { return g.length >= 2; }).length;
     C.list.forEach(function (x) {
       var t = treeH(s, x), m = mountH(s, x);

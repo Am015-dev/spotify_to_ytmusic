@@ -33,7 +33,12 @@ var BOX = [
       '<b>Policies.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.policy; }).join(' '),
       '<b>Bonuses on taking power.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.bonus + '.'; }).join(' '),
       '16 new cards and 5 companies join the piles. Many need a party in power, or two delegates of yours in it.', 'What an event counts stops at 5, before influence, unless it says otherwise. Oceans and warmth that an event brings pay nobody; a finished track is left alone.',
-      'The goal High Standing needs a rating of 26 instead of 35. At the end each party you lead and the chairman are worth 1 point.', 'Four events come only when the sister planet and the outposts are also in play.'.replace('Four', 'Five')] }
+      'The goal High Standing needs a rating of 26 instead of 35. At the end each party you lead and the chairman are worth 1 point.', 'Four events come only when the sister planet and the outposts are also in play.'.replace('Four', 'Five')] },
+  { k: 'x7', name: 'Second helping', line: 'More head starts. Needs that box.', opts: [[false, 'Off'], [true, 'On'], ['wide', 'Wide choice']],
+    rules: ['25 more head starts, 24 projects and 5 companies. It always comes together with the box Head start.',
+      'These head starts can have actions and effects that last. They work like blue cards but never count as blue cards.',
+      'Many cards belong to the sister planet, the outposts or the council. A card whose box is not in play stays out.',
+      'A head start you cannot carry out is dropped for 15 credits.', '<b>Wide choice:</b> you choose from three companies and six head starts instead of two and four, and keep one and two as always.'] }
 ];
 // ---------- the council ----------
 function delRow(k) { var y = OH.G.co.par[k], s = '', o = Object.keys(y.n).sort(function (a, b) { return (y.lead === +b) - (y.lead === +a) || y.n[b] - y.n[a]; }); o.forEach(function (p) { for (var i = 0; i < y.n[p]; i++) s += '<i class="dl' + (y.lead === +p && !i ? ' ld' : '') + '" style="' + (+p < 0 ? '--pc:#9a9a94' : pc(+p)) + '"></i>'; }); return s || '<small>nobody</small>'; }

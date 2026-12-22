@@ -193,21 +193,21 @@
 | Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | in | boxes-test.js x6: no council after the last harvest; each party led |
 | Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | in | boxes-test.js x6: alone: vote for builders 5 and 10 |
 
-### Head start, second helping (2024, off by default): not started
+### Head start, second helping (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Opener cards | 25 | 0 | missing | BOOK |
-| Project cards | 24 | 0 | missing | LIST |
-| Companies | 5 | 0 | missing | BOOK |
+| Opener cards | 25 | 25 | in | BOOK |
+| Project cards | 24 | 24 | in | LIST |
+| Companies | 5 | 5 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Needs x4 | adds: only with the openers | missing |  |
-| Openers | exception: may have actions and effects, never count as blue cards | missing |  |
-| Card needs other boxes | adds: leave out or discard and redraw | missing |  |
-| Opener that cannot be done | adds: discard for 15 mc | missing |  |
-| Variant longer start | adds: 3 companies and 6 openers | missing |  |
+| Needs x4 | adds: only with the openers | in | boxes-test.js x7: it brings the first box along |
+| Openers | exception: may have actions and effects, never count as blue cards | in | boxes-test.js x7: openers with actions are never blue cards |
+| Card needs other boxes | adds: leave out or discard and redraw | in | boxes-test.js x7: cards of a box that is not in play stay out |
+| Opener that cannot be done | adds: discard for 15 mc | in | boxes-test.js x7: an opener that cannot be carried out: 15 credits |
+| Variant longer start | adds: 3 companies and 6 openers | in | boxes-test.js x7: wide choice: 3 companies and 6 openers |
 
 ### The wide plain and the north sea (2024, off by default): not started
 
