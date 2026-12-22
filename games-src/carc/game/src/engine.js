@@ -12,6 +12,8 @@ const P=i=>G.pl[i];
 const PNAMES=['Garnet','Cobalt','Amber','Olive','Sable','Lilac'];
 const DX=[0,1,0,-1],DY=[-1,0,1,0],OPP=s=>(s+2)%4,SIDE=['north','east','south','west'];
 const key=(x,y)=>x+','+y;const unkey=k=>k.split(',').map(Number);
+// the abbey tile: not in any bag; it goes into a hole (a square with four neighbours) by its own move. Its edges fit anything.
+TT.push({id:'ABX',set:'abx',n:'Abbey',c:0,e:['A','A','A','A'],C:[],R:[],V:[],F:[],mon:1});const ABX=TT.length-1;
 const TSEG=TT.map((_,t)=>tileSegs(t));
 // local lookup: which town/road segment owns a side, which field owns a half-edge
 const SIDESEG=TT.map((d,t)=>{const o=[-1,-1,-1,-1];TSEG[t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')for(const e of s.e)o[e]=i});return o});
@@ -21,10 +23,10 @@ const isRiver=t=>TT[t].V.length>0;
 // the garden is a feature only when the abbots play: without them its segment does not exist (old saves count on that)
 const TSEG0=TSEG.map(a=>a.filter(s=>s.ty!=='G'));const segsOf=t=>G&&G.ex.abb?TSEG[t]:TSEG0[t];
 const ring=t=>TT[t].mon||(TT[t].gar&&G.ex.abb);   // a tile that waits for eight neighbours
-const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot'};
+const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve'};
 const ROLE={C:'follower',R:'follower',M:'follower',F:'farmer',G:'abbot'};
 const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
-const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers'};
+const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys'};
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
@@ -34,9 +36,10 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
     stack:[],rstack:[],lake:null,disc:[],rv:null,cur:null,step:null,total:0,halfway:false,stats:{placed:0,discards:0,bonus:0,scored:{}},story:[]};
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
+  if(ex.ab)G.abq=null;
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,
-      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0},goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
+      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0},abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
   if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
@@ -72,13 +75,15 @@ function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.o
   segsOf(t).forEach((s,i)=>{if(s.ty==='F')for(const c of s.ac)G.fd[s0+i].ct.push(s0+c)});
   for(let s=0;s<4;s++){const nk=key(x+DX[s],y+DY[s]),N=G.tiles[nk];if(!N){if(!G.frontier[nk])G.frontier[nk]=1;continue}
     const ty=edgeT(t,r,s);
+    // the abbey closes the road or town of the neighbour on that side: its open edge goes, the fields are not merged
+    if(ty==='A'){const i=SIDESEG[N.t][(OPP(s)-N.r+4)%4];if(i>=0){const root=find(N.s0+i);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==nk+','+OPP(s))}}
     if(ty==='C'||ty==='R'){const a=s0+SIDESEG[t][(s-r+4)%4],b=N.s0+SIDESEG[N.t][(OPP(s)-N.r+4)%4];const root=merge(a,b);const e1=k+','+s,e2=nk+','+OPP(s);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==e1&&e!==e2)}
     for(const [hh,nh] of [[2*s,2*OPP(s)+1],[2*s+1,2*OPP(s)]]){const a=HALFSEG[t][(hh-2*r+8)%8],b=HALFSEG[N.t][(nh-2*N.r+8)%8];if(a>=0&&b>=0)merge(s0+a,N.s0+b)}}
   if(G.tow&&TT[t].base&&!G.tow[k])G.tow[k]={h:0,f:null};
   G.stats.placed++}
 // ---------- placement rules ----------
 function canPlace(t,r,x,y){const k=key(x,y);if(G.tiles[k])return false;if(G.fix&&G.fix.t===t&&r!==G.fix.r&&!isRiver(t))return false;let nb=0;
-  for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;nb++;if(edgeT(t,r,s)!==edgeT(N.t,N.r,OPP(s)))return false}
+  for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;nb++;const a=edgeT(t,r,s),b=edgeT(N.t,N.r,OPP(s));if(a!==b&&a!=='A'&&b!=='A')return false}
   if(!nb)return false;
   if(isRiver(t)){const rv=G.rv;if(!rv)return false;if(x!==rv.x+DX[rv.d]||y!==rv.y+DY[rv.d])return false;const ws=TT[t].V[0].map(e=>(e+r)%4);if(!ws.includes(OPP(rv.d)))return false;
     if(ws.length===2){const nd=ws.find(e=>e!==OPP(rv.d));const turn=(nd-rv.d+4)%4;if(turn===2)return false;const lt=turn===1?1:turn===3?-1:0;if(lt&&lt===rv.lt)return false}}
@@ -93,10 +98,14 @@ function drawNext(){if(G.rstack.length)return G.rstack.shift();if(G.lake!=null){
 function nextTile(){if(G.rstack.length)return G.rstack[0];if(G.lake!=null)return G.lake;if(G.stack.length)return G.stack[0];return null}
 function tilesLeft(){return G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)}
 function nextPlayer(first){const p=first?G.first||0:(G.cur.p+1)%G.np;startTurn(p,false)}
-function startTurn(p,bonus){if(G.over)return;let t;
+function startTurn(p,bonus){if(G.over)return;
   // a sprite still on the board pays its owner 1 point at the start of each of his turns
   if(!bonus&&G.spr&&G.spr.id){const sf=G.figs.find(f=>f.s+f.k+f.p===G.spr.id);if(sf&&sf.p===p){const o=P(p);o.score+=1;o.sc.extra+=1;lg(`${o.nm}’s sprite brings 1 point.`,'good');fx('score',{r:find(sf.s),pts:1,win:[p],by:p,fs:[],extra:'sprite'})}}
-  while(true){t=drawNext();if(t==null){finish();return}
+  // with the abbey in hand and a hole on the board, the player first chooses: draw, or put the abbey on a hole
+  if(G.ex.ab&&P(p).abbey&&nextTile()!=null&&holes().length){G.cur={p,t:null,bonus:!!bonus,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='pre';return}
+  drawTurn(p,bonus)}
+function drawTurn(p,bonus){let t;
+  while(true){t=drawNext();if(t==null){finish(p);return}
     if(G.wyr&&TT[t].wyr&&G.wyr.at==null){G.wyr.aside.push(t);lg('The wyrm still sleeps. The tile is put aside; draw again.');continue}
     if(G.rules&&G.rules.noturn){const sr=symRots(t);G.fix={t,r:sr[rnd(sr.length)]}}
     if(legalPlacements(t).length)break;
@@ -118,8 +127,10 @@ function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!
   const ab=abbotOut(pi);if(ab!=null)o.push({act:'abb'});
   if(!TT[T.t].vol)segsOf(T.t).forEach((s,i)=>{if(nf&&s.ty==='F')return;const root=find(T.s0+i),fs=figsIn(root);
     if(!fs.length&&p.sup.abb>0&&(s.ty==='G'||s.ty==='M'))o.push({act:'fig',k:'abb',l:i});
-    if(!fs.length&&s.ty!=='G'){if(p.sup.f>0)o.push({act:'fig',k:'f',l:i});if(p.sup.big>0)o.push({act:'fig',k:'big',l:i})}
-    const mine=fs.some(f=>f.p===pi&&(f.k==='f'||f.k==='big'));
+     if(!fs.length&&s.ty!=='G'){if(p.sup.f>0)o.push({act:'fig',k:'f',l:i});if(p.sup.big>0)o.push({act:'fig',k:'big',l:i})}
+     // the reeve stands in a town of the new tile, only where no follower is
+     if(s.ty==='C'&&!fs.some(f=>isFol(f.k))&&p.sup.may>0)o.push({act:'fig',k:'may',l:i});
+     const mine=fs.some(f=>f.p===pi&&isFol(f.k));
     if(mine&&(s.ty==='C'||s.ty==='R')&&p.sup.bld>0)o.push({act:'fig',k:'bld',l:i});
     if(mine&&s.ty==='F'&&p.sup.pig>0)o.push({act:'fig',k:'pig',l:i})});
   if(G.wyr)wyrFigMoves(pi,T,o);
@@ -134,7 +145,8 @@ function wyrFigMoves(pi,T,o){const p=P(pi);
         if(F.done||occ.has(r)||(nf&&s.ty==='F'))return;
         if(p.sup.f>0&&s.ty!=='G')o.push({act:'gate',k:'f',s:sg});
         if(p.sup.big>0&&s.ty!=='G')o.push({act:'gate',k:'big',s:sg});
-        if(p.sup.abb>0&&(s.ty==='M'||s.ty==='G'))o.push({act:'gate',k:'abb',s:sg})})}}
+         if(p.sup.abb>0&&(s.ty==='M'||s.ty==='G'))o.push({act:'gate',k:'abb',s:sg});
+         if(p.sup.may>0&&s.ty==='C')o.push({act:'gate',k:'may',s:sg})})}}
   for(const f of G.figs)if(f.p===pi&&isFol(f.k)){const id=''+f.s+f.k+f.p;if(!(G.spr&&G.spr.id===id))o.push({act:'spr',s:f.s,k:f.k})}}
 // my abbot may come home early, on a turn in which I place no figure: it scores 1 for its tile and 1 for each neighbour there is now.
 // Not when this very tile finishes its ring: then it scores 9 by itself.
@@ -143,7 +155,7 @@ function doAbbot(){const c=G.cur,p=P(c.p),r=abbotOut(c.p),F=G.fd[r],pts=nbrCount
   lg(`${p.nm} takes the abbot back from the ${FEAT[F.ty]}: ${pts} points.`,'good');fx('score',{r,pts,win:[c.p],by:c.p,fs:fs.map(f=>[f.p,f.k]),early:1});
   for(const f of fs){if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;P(f.p).sup[f.k]++;G.figs.splice(G.figs.indexOf(f),1)}fx('home',r);G.stats.scored['abbot-early']=(G.stats.scored['abbot-early']||0)+1;c.scored.push({r,pts,win:[c.p],ty:F.ty});finishTurn()}
 function figsIn(root){return G.figs.filter(f=>find(f.s)===root)}
-function isFol(k){return k==='f'||k==='big'||k==='abb'}
+function isFol(k){return k==='f'||k==='big'||k==='abb'||k==='may'}
 // figures in the list go home; then masons and hogs left on the same roots without a follower of their owner go home too
 function sendHome(list){const roots=new Set(list.map(f=>find(f.s)));for(const f of list){P(f.p).sup[f.k]++;G.figs.splice(G.figs.indexOf(f),1)}
   for(const r of roots)for(const g of figsIn(r).slice()){if(g.k!=='bld'&&g.k!=='pig')continue;if(figsIn(r).some(q=>q.p===g.p&&isFol(q.k)))continue;P(g.p).sup[g.k]++;G.figs.splice(G.figs.indexOf(g),1)}}
@@ -165,6 +177,7 @@ function crownCheck(F,p){const K=G.kr;if(!K)return;
 function finishTurn(){const c=G.cur;
   if(G.wyr&&c.k&&TT[G.tiles[c.k].t].wyr&&G.wyr.at!=null&&!c.walked){c.walked=1;G.wyr.mv={seen:[G.wyr.at],left:6,p:c.p};if(wyrmDirs().length){G.step='wyrm';lg('The wyrm is loose. Six steps.','big');return}G.wyr.mv=null}
   scoreAfter();G.step=null;
+  if(G.abq){abAdvance();return}
   if(c.bonusEarned&&tilesLeft()>0){G.stats.bonus++;startTurn(c.p,true);return}
   nextPlayer(false)}
 // the wyrm walks up to six tiles, each to a neighbour it has not visited; the seats take turns to steer it
@@ -220,7 +233,8 @@ function doBuy(m){const c=G.cur,p=P(c.p),H=P(m.i),j=H.pris.findIndex(q=>q.p===c.
   lg(`${p.nm} buys back a ${FIGN[m.k]} from ${H.nm} for 3 points; ${H.nm} gets 3.`,'good');fx('buy',{i:m.i,k:m.k})}
 // ---------- scoring ----------
 function nbrCount(x,y){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(G.tiles[key(x+dx,y+dy)])n++;return n}
-function strength(fs){const s={};for(const f of fs){const v=f.k==='f'||f.k==='abb'?1:f.k==='big'?2:0;if(v)s[f.p]=(s[f.p]||0)+v}return s}
+// a reeve counts the banners of the town he stands in (none: nothing)
+function strength(fs){const s={};for(const f of fs){let v=f.k==='f'||f.k==='abb'?1:f.k==='big'?2:0;if(f.k==='may'){const F=G.fd[find(f.s)];v=F&&F.ty==='C'?F.pen:0}if(v)s[f.p]=(s[f.p]||0)+v}return s}
 function majority(fs){const s=strength(fs);const top=Math.max(0,...Object.values(s));return top>0?Object.keys(s).filter(k=>s[k]===top).map(Number):[]}
 function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;if(complete)return F.cat?3*(n+F.pen):2*(n+F.pen);return F.cat?0:n+F.pen}
   if(F.ty==='R'){const n=F.tiles.length;if(complete)return F.inn?2*n:n;return F.inn?0:n}
