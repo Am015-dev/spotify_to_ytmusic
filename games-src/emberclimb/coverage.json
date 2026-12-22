@@ -355,10 +355,10 @@
     {
      "what": "Relic for using another hero's orbs or stances (indicator cards)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "no such relic in items.js"
+     "note": "2 orb slots and a stance mark, read from the card picture on the component page; test: rules-test.js \"orbs of another hero\""
     },
     {
      "what": "Act boards (2 main boards)",
@@ -899,24 +899,21 @@
     },
     {
      "rule": "Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "no such relic"
+     "state": "in",
+     "test": "rules-test.js \"orbs of another hero: the special relic\" + \"a stance from another hero\"",
+     "source": "BOOK"
     },
     {
      "rule": "Golden ticket of another hero draws from that hero's rare deck",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "tickets use the deck they lie in; no test with another hero"
+     "state": "in",
+     "test": "rules-test.js \"a foreign ticket draws that hero's rare\"",
+     "source": "BOOK"
     },
     {
      "rule": "Transforming a colourless or foreign card gives a card from your own reward deck",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built in the transform rule; only own cards tested (\"transform: a card leaves, the top reward card comes; not for Curses\")"
+     "state": "in",
+     "test": "rules-test.js \"transform of another hero's card gives your own\"",
+     "source": "BOOK"
     },
     {
      "rule": "Played copies: free, same X, own targets; only one \"play twice\" effect per card; no copy of a copy",

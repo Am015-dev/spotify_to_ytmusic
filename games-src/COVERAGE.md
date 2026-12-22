@@ -63,7 +63,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| emberclimb | The base game | 43 of 58 | 79 of 131 | 44 | 4 | 19 | 0 | incomplete |
+| emberclimb | The base game | 44 of 58 | 82 of 131 | 42 | 4 | 17 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
@@ -1357,7 +1357,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Boss relic cards | 20 | 20 | in: one die face of one relic disputed between sources; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
 | Potion cards | 29 | 29 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
 | Solo relic (die) | 1 | 1 | in: test: rules-test.js "solo: 2 gold and the solo die" | BOOK |
-| Relic for using another hero's orbs or stances (indicator cards) | 4 | 0 | missing: no such relic in items.js | BOOK |
+| Relic for using another hero's orbs or stances (indicator cards) | 4 | 4 | in: 2 orb slots and a stance mark, read from the card picture on the component page; test: rules-test.js "orbs of another hero" | BOOK |
 | Act boards (2 main boards) | 2 | 2 | part: acts 1-3 boards drawn as maps, printed rooms from a fan copy; test "the act boards: rows, printed rooms, links and the token supply" covers the layout, not the board count | BOOK |
 | Act 1 map layouts | 2 | 2 | in: layouts from a card/board copy listed in rules-notes.md; test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
 | Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 2 treasures) | 15 | 15 | in: test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
@@ -1442,9 +1442,9 @@ Things and rules: how many are in with the published number and function. A box 
 | Miracles: max 5, +1 energy any time, may pass 6 if spent at once; one from the starting ability |  | in | rules-test.js "one Miracle at the start; a Miracle may pass the 6 energy" |
 | Stances: start neutral; leaving calm +2 energy; wrath +1 per hit and 1 damage at turn end; no re-entry |  | in | rules-test.js "Wrath +1 per hit and 1 damage at the end of the turn (Block helps); Calm gives 2 energy" |
 | Tokens gained from another hero follow that hero's rules; their limit is shared by all players |  | in | rules-test.js "Shivs and Miracles are one supply for the table" |
-| Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk |  | missing: no such relic |  |
-| Golden ticket of another hero draws from that hero's rare deck |  | part: tickets use the deck they lie in; no test with another hero |  |
-| Transforming a colourless or foreign card gives a card from your own reward deck |  | part: built in the transform rule; only own cards tested ("transform: a card leaves, the top reward card comes; not for Curses") |  |
+| Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk |  | in | rules-test.js "orbs of another hero: the special relic" + "a stance from another hero" |
+| Golden ticket of another hero draws from that hero's rare deck |  | in | rules-test.js "a foreign ticket draws that hero's rare" |
+| Transforming a colourless or foreign card gives a card from your own reward deck |  | in | rules-test.js "transform of another hero's card gives your own" |
 | Played copies: free, same X, own targets; only one "play twice" effect per card; no copy of a copy |  | in | rules-test.js "played twice: the next Attack only, one doubling per card" |
 | Trigger words: on death, start of turn, start of combat, next round, end of turn, end of combat, once per combat, once per room |  | part: each built where an item needs it; tested item by item, not as a list |  |
 | A card's text beats the rules |  | part: follows from per-card code; no test possible as one rule |  |

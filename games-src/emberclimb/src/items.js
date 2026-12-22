@@ -11,6 +11,8 @@
   r('spark-core', 'Spark Core', 's', 0, 'Start of a fight: Channel Lightning.', { sc: [['chan', 'L']] }, 'glass sphere with a trapped blue spark');
   r('prayer-beads', 'Prayer Beads', 's', 0, 'Start of a fight: 1 Miracle.', { sc: [['mir', 1]] }, 'string of wooden prayer beads');
   r('loaded-die', 'Weighted Die', 'solo', 0, 'Die 4-5: 1 Block. Die 6: 1 Block, or trigger a die relic.', { alt: [{ faces: [4, 5], do: [['blk', 1]] }, { faces: [6], again: 1, or: [['blk', 1]] }] }, 'bone die with one shiny side', 1, 'clover-dice');
+  // the special relic of a hero who can use orbs or enter stances taken from another hero (4 cards, one each): 2 orb slots and a stance mark
+  r('prism-shard', 'Many-Colour Glass', 'x', 0, 'Orbs and stances of other heroes: 2 orb slots.', { }, 'small glass that splits light into colours', 1, 'dawnstone');
   // ---------- die relics: they fire on the die of the round
   r('sun-seed', 'Sun Seed', 'c', 6, 'Die 3-4: gain 1 energy.', { die: { faces: [3, 4], do: [['nrg', 1]] } }, 'smiling sunflower in a clay pot', 1, 'healing-moss');
   r('red-scarf', 'Red Scarf', 'c', 7, 'Die 5-6: Weak 1 on a foe.', { die: { faces: [5, 6], do: [['foe', ['weak', 1]]] } }, 'red scarf with two eye holes', 1, 'gale-cloak');
