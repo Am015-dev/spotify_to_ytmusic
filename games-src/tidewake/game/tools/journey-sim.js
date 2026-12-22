@@ -11,11 +11,11 @@ function rate(v,vi,L,on,N,salt){let w=0;for(let g=0;g<N;g++){const o=V.voyageGam
       const s=X.ai.aiStep();if(s&&s.seat===0&&s.m.a!=='q')snap=JSON.stringify(X.G);if(!s||!X.performMove(s.m,s.seat).success){bad++;console.error('STUCK',v.id,L,g);break}}
     const iv=X.checkInvariants().filter(t=>/total|appears|Rift Gate count/.test(t));if(iv.length){bad++;console.error('INVARIANT',v.id,L,g,iv[0])}
     if(X.G.over&&X.G.over.win.includes(0))w+=v.alone||v.team?1:1/X.G.over.win.length}return Math.round(1000*w/N)/10}
-// TUNE=1: find c (or turns) for every level so that the win rate falls steadily: Easy 94 -> 66, Medium 80 -> 44, Hard 62 -> 22 over the 20 voyages
-const GOAL=[[94,66],[80,44],[62,22]],goal=(vi,L)=>GOAL[L][0]+(GOAL[L][1]-GOAL[L][0])*vi/19;
+// TUNE=1 (LV=2: only Hard): find c (or turns) for every level so that the win rate falls steadily: Easy 94 -> 66, Medium 80 -> 44, Hard 42 -> 14 over the 20 voyages
+const GOAL=[[94,66],[80,44],[42,14]],goal=(vi,L)=>GOAL[L][0]+(GOAL[L][1]-GOAL[L][0])*vi/19;
 if(process.env.TUNE){V.VOYAGES.forEach((v,vi)=>{if(vi%pn!==pt||only&&!only.includes(v.id))return;const out={id:v.id};
-  for(let L=0;L<3;L++){const T=goal(vi,L);let best=null;const f=v.alone?'turns':'c';if(!v[f])v[f]=[0,0,0];const at=x=>{v[f][L]=x;const r=rate(v,vi,L,1,N,13);if(!best||Math.abs(r-T)<Math.abs(best.r-T))best={x,r};return r};
-    if(v.alone){for(let x=5;x<=26;x++)if(at(x)<T-4)break}else{let lo=0,hi=100;for(let k=0;k<5;k++){const x=Math.round((lo+hi)/10)*5;if(at(x)<T)lo=x;else hi=x}at(lo)}
+  for(let L=+(process.env.LV||0);L<(process.env.LV?+process.env.LV+1:3);L++){const T=goal(vi,L);let best=null;const f=v.alone?'turns':'c';if(!v[f])v[f]=[0,0,0];const at=x=>{v[f][L]=x;const r=rate(v,vi,L,1,N,13);if(!best||Math.abs(r-T)<Math.abs(best.r-T))best={x,r};return r};
+    if(v.alone){for(let x=5;x<=40;x++)if(at(x)<T-4)break}else{let lo=0,hi=100;for(let k=0;k<5;k++){const x=Math.round((lo+hi)/10)*5;if(at(x)<T)lo=x;else hi=x}at(lo)}
     v[f][L]=best.x;(out[f]=out[f]||[]).push(best.x);(out.r=out.r||[]).push(best.r);(out.goal=out.goal||[]).push(Math.round(T))}
   console.log(JSON.stringify(out))});process.exit(bad?1:0)}
 V.VOYAGES.forEach((v,vi)=>{if(vi%pn!==pt||only&&!only.includes(v.id))return;const r={id:v.id};

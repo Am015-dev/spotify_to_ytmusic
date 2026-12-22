@@ -22,7 +22,7 @@ const [W, H] = (process.argv[2] || '390x844').split('x').map(Number); const PH =
   await p.waitForTimeout(1500); await sh('2-learn-first');
   await tap('#kkgoal .kgo'); await p.waitForTimeout(900); await sh('2b-learn-suzu');
   // Quick game: back to the title, start a game against two computer chefs
-  await p.evaluate(() => { UI.started = false; G = null; coachStop(); showStart(); goalCard.seen = 0; });
+  await p.evaluate(() => { UI.started = false; G = null; showStart(); });
   await p.waitForTimeout(400); await tap('[data-a=play]'); await p.waitForTimeout(400); await p.waitForTimeout(500); await sh('2c-setup');
   await p.evaluate(() => { UI.seed = 7; UI.opt.np = 3; setNp(3); renderStart(); }); await p.waitForTimeout(300); await tap('[data-start=vs]'); await p.waitForTimeout(1300);
   await sh('3-goal-card'); await tap('#kkgoal .kgo'); await p.waitForTimeout(500);

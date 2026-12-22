@@ -1,12 +1,11 @@
 // Sweep: full games against the computer through the REAL page (phone layout), with touch taps on glowing targets only (like a person on a phone).
 //   node sweep.js [games=20] [sizes=390x763,375x553] [workers=3]
-// Fails on: page errors, a glowing target (gold mark, tile, Place, option button) that does not respond, a bulb finger that is not the game's own advice or
-// does not lead to that move, nothing happening for 8 s, covered buttons, horizontal scroll, a board narrower than the screen, and (rotations) a layout that
+// Fails on: page errors, a glowing target (gold mark, tile, Place, option button) that does not respond, a Hint that
+// changes the game, nothing happening for 8 s, covered buttons, horizontal scroll, a board narrower than the screen, and (rotations) a layout that
 // breaks after turning the phone. Exit code 1 on any problem.
 // Help kit (gx-help): tips ON from a fresh profile in 4 of 5 games (every first-time bubble appears once, points at its target, never covers the target or a glowing
 // thing, is short, dismisses on a tap, and the game is still completed); the 5th game has tips OFF (no bubble may appear). The lightbulb is tapped with a finger:
-// its finger target must equal planned advice (startAdvice / recMove / aiMove), tapping the finger must perform exactly that move, the why <= 15 words, a tap
-// dismisses it, and the rules cards (2-4, <= 20 words, a picture each) open from "How does this work?".
+// it is the Hint: it explains a danger in the tray in 20 words or fewer, never changes the game or names a best move, and is gone on Hard.
 const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})();
 const fs=require('fs'),path=require('path');
 const gx = require('../../scripts/gx-serve.js');   // one shared http server (build-all passes GX_URL); never file://
@@ -15,7 +14,7 @@ let URL;
 const GAMES=+(process.argv[2]||(QUICK?2:20));const SIZES=(process.argv[3]||'390x763,375x553').split(',').map(s=>s.split('x').map(Number));const WORKERS=+(process.argv[4]||3);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const probs=[];const note=(tag,msg)=>{if(probs.length<60)probs.push(tag+': '+msg);else if(probs.length===60)probs.push('... more')};
-const totals={games:0,taps:0,hint:0,phases:{},bubbles:{},bulbs:0,bulbNull:0,bulbFollowed:0,rulesOpened:0,tipsOffGames:0,rot:0};
+const totals={games:0,taps:0,hint:0,phases:{},bubbles:{},bulbs:0,tipsOffGames:0,rot:0};
 const wc=t=>String(t||'').replace(/[^a-zA-Z0-9'’+]+/g,' ').trim().split(' ').filter(Boolean).length;
 const GLOW='.opip,.oring,#ps button.pt,#ps .pb:not(.zoom),#ppop .pb,#ppop .ph-t,#pc .btn,#pin .hc,#pin .btn,#dockbody .btn';
 
@@ -65,16 +64,6 @@ async function playGame(browser,W,H,gi){
   // ---------------- help kit checks
   const seenPh=new Set();let bulbN=0;
   const NEUTRAL=[24,24];     // the turn number in the top bar: a tap there does nothing else
-  const rulesCheck=async(ph)=>{totals.rulesOpened++;
-    const R=await p.evaluate(()=>{const e=document.querySelector('.gxh-rules');if(!e)return null;const out=[];const n=+e.dataset.count;const card=e.querySelector('.gxh-card').getBoundingClientRect();
-      for(let i=0;i<n;i++){out.push({t:e.querySelector('.gxh-rt').textContent,x:e.querySelector('.gxh-rx').textContent,pic:!!e.querySelector('.gxh-pic svg'),h:Math.round(card.height)});if(i<n-1)e.querySelector('.gxh-next').click()}
-      const r=e.querySelector('.gxh-card').getBoundingClientRect();return {n,cards:out,inside:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}});
-    if(!R){note(tag,'rules cards did not open ('+ph+')');return}
-    if(R.n<2||R.n>4)note(tag,'rules for '+ph+' have '+R.n+' cards (want 2-4)');
-    R.cards.forEach(c=>{if(wc(c.x)>20)note(tag,'rules card over 20 words ('+ph+'): '+c.x);if(!c.pic)note(tag,'rules card without a picture ('+ph+'): '+c.t)});
-    if(!R.inside)note(tag,'rules card outside the screen ('+ph+')');
-    await p.evaluate(()=>document.querySelector('.gxh-rules .gxh-x').click());await sleep(100);
-    if(await p.evaluate(()=>!!document.querySelector('.gxh-rules')))note(tag,'rules cards did not close')};
   const helpFlow=async(s)=>{
     const hs=await p.evaluate(()=>({ph:hlpPhase(),step:!!HLP_STEPS[hlpPhase()],st:GXH.state()}));
     if(hs.st.rules){note(tag,'rules overlay stuck open');await p.evaluate(()=>GXH.hide());return false}
@@ -98,49 +87,16 @@ async function playGame(browser,W,H,gi){
         await tapAt(...NEUTRAL);await sleep(120);
         if(await p.evaluate(()=>!!document.querySelector('.gxh-bub')))note(tag,'bubble did not dismiss on a tap ('+hs.ph+')');
         return true}}
-    // 2) the lightbulb: the first time in every phase, then a quarter of the time
+    // 2) the Hint: it says in the tray what is dangerous, and it never picks, turns or lays a tile (22 Dec: the "Safest" button played the game)
     if(hs.ph&&(!seenPh.has('bulb:'+hs.ph)||Math.random()<.25)&&bulbN<14){seenPh.add('bulb:'+hs.ph);bulbN++;totals.bulbs++;
-      const pre=await p.evaluate(()=>{let pl=null;try{pl=hlpPlan()}catch(e){}return {has:!!pl,key:pl&&pl.key,sig:G.logN+'|'+G.turn+'|'+(G.q&&G.q.kind)}});
-      const bb=await cen('#bulbbtn');if(!bb){note(tag,'no bulb button');return false}
-      await tapAt(...bb);await sleep(380);
-      const r=await p.evaluate(()=>{const f=document.querySelector('.gxh-finger'),b=document.querySelector('.gxh-bub.on'),ru=document.querySelector('.gxh-rules');
-        let pl=null,to=null,from=null;try{pl=hlpPlan();if(pl){const c=t=>{if(!t)return null;const e=typeof t==='function'?t():t;if(!e)return null;if(e.getBoundingClientRect){const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}return [e.x,e.y]};to=c(pl.to);from=pl.from?c(pl.from):null}}catch(e){}
-        return {f:f&&{...f.dataset},ring:document.querySelectorAll('.gxh-ring').length,why:b&&b.querySelector('.gxh-tx').textContent,link:!!(b&&b.querySelector('.gxh-link')),rules:!!ru,key:pl&&pl.key,to,from,sig:G.logN+'|'+G.turn+'|'+(G.q&&G.q.kind)}});
-      if(pre.has&&r.f&&r.to){
-        if(r.key!==pre.key)note(tag,'bulb advice changed between two reads: '+pre.key+' -> '+r.key+' ('+hs.ph+')');
-        if(Math.abs(+r.f.tx-r.to[0])>20||Math.abs(+r.f.ty-r.to[1])>20)note(tag,'bulb finger target '+r.f.tx+','+r.f.ty+' != the advice '+Math.round(r.to[0])+','+Math.round(r.to[1])+' ('+hs.ph+')');
-        if(r.from&&(!r.f.fx||Math.abs(+r.f.fx-r.from[0])>2||Math.abs(+r.f.fy-r.from[1])>2))note(tag,'bulb finger start != the advised tile ('+hs.ph+')');
-        if(!r.ring)note(tag,'bulb: nothing glows at the suggestion ('+hs.ph+')');
-        if(!r.why||wc(r.why)>15)note(tag,'bulb why '+wc(r.why)+' words: '+r.why);if(!r.link)note(tag,'bulb bubble has no "How does this work?"');
-        await checks('bulb '+hs.ph);
-        const roll=Math.random();
-        if(roll<.3&&r.link){const lk=await cen('.gxh-bub .gxh-link');if(lk){await tapAt(...lk);await sleep(250);await rulesCheck(hs.ph);await p.evaluate(()=>GXH.hide());return true}}
-        // follow the finger: it must lead to exactly that move
-        await followFinger(hs.ph,r);return true}
-      else if(!pre.has){totals.bulbNull++;if(r.f)note(tag,'bulb with no advice still pointed a finger ('+hs.ph+')');if(!r.rules)note(tag,'bulb with no advice did not open the rules ('+hs.ph+')');else await rulesCheck(hs.ph);await p.evaluate(()=>GXH.hide());return true}
-      else{note(tag,'bulb tapped, advice exists but no finger ('+hs.ph+') key='+pre.key);await p.evaluate(()=>{GXH.hide();const x=document.querySelector('.gxh-rules .gxh-x');if(x)x.click()});return true}}
+      const look=()=>p.evaluate(()=>({off:document.querySelector('#bulbbtn').hidden,hard:hardGame(),t:((document.querySelector('#ps .tray .cap')||{}).textContent||'').trim(),s:JSON.stringify([UI.sel,G.logN,G.turn,G.q&&G.q.kind,PH.pop])}));
+      const a=await look();if(a.hard!==a.off)note(tag,'Hint button shown on Hard or missing below it ('+hs.ph+')');if(a.off)return false;
+      const bb=await cen('#bulbbtn');if(!bb){note(tag,'no Hint button');return false}
+      await tapAt(...bb);await sleep(200);const r=await look();
+      if(r.s!==a.s)note(tag,'the Hint changed the game: '+a.s+' -> '+r.s);
+      if(!r.t||wc(r.t)>20)note(tag,'Hint text missing or over 20 words ('+hs.ph+'): '+r.t);if(/safest|best (move|tile)/i.test(r.t))note(tag,'the Hint picks a move: '+r.t);
+      await checks('hint '+hs.ph);return false}
     return false};
-  // tap where the finger points and check the game did exactly the advised move
-  const followFinger=async(ph,r)=>{totals.bulbFollowed++;const before=await p.evaluate(()=>{const d=sideToAct();const pl=hlpPlan();const o={key:pl&&pl.key,d,logN:G.logN};
-      if(pl&&/^place:/.test(pl.key)){const [,t,rr,sh]=pl.key.split(':').map((x,i)=>i?+x:x);const S=G.ships[sh];o.pl={card:G.hands[d][t],rot:rr,x:S.x,y:S.y,t}}return o});
-    const mid=r.f?[+r.f.tx,+r.f.ty]:r.to;const sig0=(await state()).sig;
-    if(process.env.DBGF)console.log(tag,'follow',before.key,mid,await p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);return (e&&(e.tagName+'.'+e.className+' '+(e.dataset&&e.dataset.a)))+' sel='+JSON.stringify(UI.sel)+' pop='+PH.pop+' acts='+window.__acts.length},mid));
-    const n0=await p.evaluate(()=>window.__acts.length);
-    await tapAt(mid[0],mid[1]);
-    if(/^start:/.test(before.key)){await sleep(300);
-      const pk=await p.evaluate(()=>({pop:PH.pop,pd:PH.pd&&{x:PH.pd.x,y:PH.pd.y}}));const [,x,y,e]=before.key.split(/[:,]/).map((v,i)=>i?+v:v);
-      if(pk.pop!=='start'||!pk.pd||pk.pd.x!==x||pk.pd.y!==y){note(tag,'tapping the bulb finger did not open the advised start mark ('+JSON.stringify(pk)+' want '+x+','+y+')');await p.evaluate(()=>GXH.hide());return}
-      const ok=await tapSel('#ppop [data-a=startmark][data-x="'+x+'"][data-y="'+y+'"][data-e="'+e+'"]');
-      if(!ok){note(tag,'advised start mark has no button in the pop-up');return}
-      if(!(await responded(sig0)))note(tag,'dead tap on the advised start mark');
-      else{const mk=await p.evaluate(([x,y,e,d])=>{const S=G.ships[d];return S.x===x&&S.y===y&&S.e===e},[x,y,e,before.d]);if(!mk)note(tag,'the start mark played is not the advised one')}
-      return}
-    if(!(await responded(sig0))){note(tag,'dead tap on the bulb finger target ('+ph+', '+before.key+')');await p.evaluate(()=>GXH.hide());return}
-    await sleep(200);const done=await p.evaluate(n0=>{const a=window.__acts;return a.length>n0?JSON.parse(a[n0]):null},n0);
-    const [kind,x1,x2,x3]=before.key.split(':');let ok=!!done;
-    if(done){if(kind==='place')ok=done.a==='place'&&done.t===+x1&&done.r===+x2&&done.s===+x3;else if(kind==='q')ok=done.a==='q'&&done.i===+x2;else if(kind==='cannon')ok=done.a==='cannon'&&done.m===+x1;else if(kind==='gate')ok=done.a==='gate'&&done.t===+x1;else if(kind==='pass')ok=done.a==='pass'}
-    if(!ok)note(tag,'bulb advised '+before.key+' but the move played was '+JSON.stringify(done));
-    await p.evaluate(()=>GXH.hide())};
   let dead=0;const hist=[];const HH=(...a)=>{hist.push(a.join(' ')+' @'+(Date.now()-t0));if(hist.length>14)hist.shift()};
   const layTurn=async(s)=>{
     const before=s.sig;const ver=Math.random();
@@ -199,23 +155,19 @@ async function playGame(browser,W,H,gi){
   await ctx.close();
   return {taps,dead,secs:Math.round((Date.now()-t0)/1000)}}
 
-// every phase has a step (title <= 4 words, text <= 20) and 2-4 rules cards (<= 20 words, a picture), plus 2+ general cards
+// every phase has a step (title <= 4 words, text <= 20) and a picture
 async function staticCheck(b){const ctx=await b.newContext({viewport:{width:390,height:763},isMobile:true,hasTouch:true});
   const p=await ctx.newPage();await p.goto(URL+'?phone=1&2d',{timeout:90000});await sleep(900);
-  const R=await p.evaluate(()=>({steps:Object.entries(HLP_STEPS).map(([k,v])=>({k,t:v.title,x:v.text,pic:!!(v.pic&&v.pic())})),rules:HLP_RULES.map(r=>({ph:r.phase||null,t:r.title,x:r.text,pic:!!(r.pic&&r.pic())}))}));
-  const phases=R.steps.map(s=>s.k);const sc={phases:phases.length,steps:R.steps.length,rules:R.rules.length};
+  const R=await p.evaluate(()=>({steps:Object.entries(HLP_STEPS).map(([k,v])=>({k,t:v.title,x:v.text,pic:!!(v.pic&&v.pic())}))}));
+  const phases=R.steps.map(s=>s.k);const sc={phases:phases.length,steps:R.steps.length};
   for(const s of R.steps){if(wc(s.t)>4)note('static','step '+s.k+' title over 4 words: '+s.t);if(wc(s.x)>20)note('static','step '+s.k+' text over 20 words: '+s.x);if(!s.pic)note('static','step '+s.k+' has no picture')}
-  for(const ph of phases){const l=R.rules.filter(r=>r.ph===ph);if(l.length<2||l.length>4)note('static','phase '+ph+' has '+l.length+' rules cards (want 2-4)')}
-  if(R.rules.filter(r=>!r.ph).length<2)note('static','fewer than 2 general rules cards');
-  for(const r of R.rules){if(wc(r.x)>20)note('static','rules card over 20 words: '+r.t+': '+r.x);if(wc(r.t)>5)note('static','rules card title over 5 words: '+r.t);if(!r.pic)note('static','rules card without a picture: '+r.t)}
-  const bad=R.rules.map(r=>r.ph).filter(ph=>ph&&!phases.includes(ph));if(bad.length)note('static','rules for unknown phases: '+bad.join());
   await ctx.close();return sc}
 (async()=>{URL=await gx.url('tidewake',{file:__dirname+'/tidewake.html'});const b=await PW.chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const T=Date.now();
-  const SC=await staticCheck(b);console.log('help kit: '+SC.phases+' phases, '+SC.steps+' coach steps, '+SC.rules+' rules cards');
+  const SC=await staticCheck(b);console.log('help kit: '+SC.phases+' phases, '+SC.steps+' coach steps');
   const jobs=[];for(const [W,H] of SIZES)for(let g=0;g<GAMES;g++)jobs.push([W,H,g]);
   let ji=0;const res=[];
   await Promise.all(Array.from({length:WORKERS},async()=>{while(ji<jobs.length){const j=jobs[ji++];try{const r=await playGame(b,...j);res.push(r);process.stdout.write('.')}catch(e){note(j[0]+'x'+j[1]+' g'+j[2],'CRASH '+String(e.message).split('\n')[0]);process.stdout.write('x')}}}));
   await b.close();
-  console.log('\nhelp: bubbles '+JSON.stringify(totals.bubbles)+', bulb taps '+totals.bulbs+' ('+totals.bulbNull+' with no advice, '+totals.bulbFollowed+' followed), rules opened '+totals.rulesOpened+', tips-off games '+totals.tipsOffGames);
+  console.log('\nhelp: bubbles '+JSON.stringify(totals.bubbles)+', hints asked '+totals.bulbs+', tips-off games '+totals.tipsOffGames);
   console.log(totals.games+' games, '+totals.taps+' taps, decisions '+JSON.stringify(totals.phases)+', rotations '+totals.rot+', '+Math.round((Date.now()-T)/1000)+' s');
   console.log(probs.length?'PROBLEMS '+probs.length+'\n  '+probs.join('\n  '):'PROBLEMS 0');process.exit(probs.length?1:0)})();

@@ -19,7 +19,7 @@ function coachTriggers(){if(!G||G.over&&false)return;const d=sideToAct();const m
     const S=G.ships[d];if(S&&S.x!=null&&G.mons.some(m=>m.k==='L'&&Math.abs(m.x-S.x)+Math.abs(m.y-S.y)<=2))UI.trig.lev=1}
   if(G.stats&&G.stats.refill)UI.trig.min3=1;if(G.over)UI.trig.end=1}
 function renderCoach(){const el=$('#coach');if(!el)return;UI.confirm=null;el.innerHTML='';return;
-  if(UI.confirm){const to=UI.confirm==='light';el.innerHTML=`<div class="coach"><h4>${to?'Turn the guide down?':'Resume the full guide?'}</h4><p>${to?'You will keep warnings and a "safest move" button, and lessons wait for you.':'Lessons you have not seen will continue where they stopped.'}</p><div class="row"><button class="btn small pri" data-a="guideyes">${to?'Yes, Light':'Yes, Full'}</button><button class="btn small" data-a="guideno">Keep ${to?'Full':'Light'}</button></div></div>`;return}
+  if(UI.confirm){const to=UI.confirm==='light';el.innerHTML=`<div class="coach"><h4>${to?'Turn the guide down?':'Resume the full guide?'}</h4><p>${to?'You will keep warnings and the Hint button, and lessons wait for you.':'Lessons you have not seen will continue where they stopped.'}</p><div class="row"><button class="btn small pri" data-a="guideyes">${to?'Yes, Light':'Yes, Full'}</button><button class="btn small" data-a="guideno">Keep ${to?'Full':'Light'}</button></div></div>`;return}
   if(UI.guide==='full'){const c=!UI.busy&&nextLesson();if(c){el.innerHTML=lessonHTML(c);return}el.innerHTML=`<div class="coach light"><button class="gsw full" data-a="guidetoggle" aria-label="Guide is Full: tap to turn it down">Guide: Full &#9662; tap to turn down</button> <span class="tiny">lessons appear as things happen</span></div>`;return}
   el.innerHTML=UI.guided?`<div class="coach light"><button class="gsw" data-a="guidetoggle" aria-label="Guide is Light: tap for full lessons">Guide: Light &#9662; tap for lessons</button></div>`:''}
 function kitOverlay(){if(!G||!kitOk())return;let legal=[];const gh=UI.gh;UI.gh=null;
@@ -75,7 +75,7 @@ function onPick(p){if(!p||!G||!UI.started)return;const d=sideToAct();if(d<0||!G.
   if(p.kind==='square')pickSquare(p.c,p.r)}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,d=G?sideToAct():-1;const D=t.dataset;
   if(netClick(a,t))return;
-  if(['card','rot','sugg','place','startmark'].indexOf(a)<0)sfx('click');
+  if(['card','rot','place','startmark'].indexOf(a)<0)sfx('click');
   switch(a){
   case 'card':{if(!UI.sel||UI.busy)break;const ti=+D.t;if(UI.sel.t===ti&&isCur(G.hands[d][ti]))UI.sel.r=(UI.sel.r+1)%4;else if(typeof phSelTile==='function')phSelTile(ti);else{UI.sel.t=ti}sfx('tile_rotate');try{if(typeof phCardNote==='function')phCardNote()}catch(e){}render();break}
   case 'rot':{if(!UI.sel)break;UI.sel.r=(UI.sel.r+(+D.d)+4)%4;sfx('tile_rotate');try{if(typeof phCardNote==='function')phCardNote()}catch(e){}render();break}
@@ -90,8 +90,6 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   case 'roll':if(UI.rollWait){sfx('confirm');UI.rollWait()}break;
   case 'skip':UI.skip=true;if(UI.rollWait)UI.rollWait();if(humans().length===1&&!NET.on)UI.skipAll=true;if(UI.busy&&!G.over)UI.res={text:'Skipping ahead.'};render();setTimeout(sleepFlush,40);break;
   case 'pause':UI.pause=!UI.pause;if(!UI.pause)schedule();render();break;
-  case 'hint':UI.hint=true;{const m=recMove(d);if(m&&m.a==='place'&&UI.sel){UI.sel={t:m.t,r:m.r,s:m.s}}}render();break;
-  case 'sugg':{const m=UI.recM||recMove(d);UI.hint=true;if(m&&m.t!=null&&UI.sel){UI.sel={t:m.t,r:m.r||0,s:m.s};sfx('tile_rotate')}render();break}
   case 'sunkok':{const id=D.id;UI.sunk=(UI.sunk||[]).filter(c=>c.id!==id);UI.marks=(UI.marks||[]).filter(c=>c.id!==id);renderCards();ovUpdate();break}
   case 'rewind':rewindLast();break;
   case 'coachok':{const c=nextLesson();if(c){UI.seen[c.id]=1;if(G&&G.phase==='play')UI.lessonT=G.turn;saveAll();render()}break}
