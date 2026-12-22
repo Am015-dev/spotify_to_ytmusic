@@ -172,7 +172,7 @@ Things and rules: how many are in with the published number and function. A box 
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Survey Ship | 1 of 20 | 0 of 29 | 0 | 0 | 47 | 1 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
-| shipwreck-isle | The Driftwood Box | 17 of 20 | 29 of 30 | 0 | 2 | 2 | 0 | incomplete |
+| shipwreck-isle | The Driftwood Box | 17 of 20 | 32 of 34 | 1 | 2 | 2 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | redline-rally | The base game | 19 of 19 | 46 of 46 | 0 | 0 | 0 | 0 | complete |
 | redline-rally | The rain box | 13 of 16 | 13 of 13 | 3 | 0 | 0 | 0 | incomplete |

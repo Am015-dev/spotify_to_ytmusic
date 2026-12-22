@@ -165,7 +165,7 @@ SCEN.raiders={
 const VPS={marooned:g=>({weapon:2,roof:3,pal:2,x:[['signal pile',4*PILE_CUM.filter(c=>c<=g.sc.pile).length]]}),hexed:g=>({weapon:2,roof:3,pal:2,x:[['crosses',3*g.sc.crosses.length],['fog left',-g.map.filter(m=>m.fog).length]]}),
  stranded:g=>({weapon:2,roof:4,pal:3,x:[['Ada saved',g.sc.rescued?5:0],['Lifeboat',g.inv.built.lifeboat?5:0]]}),volcano:g=>({weapon:2,roof:0,pal:0,x:[['Skiff',g.inv.built.skiff?5:0],['new lands',g.stats.explored-1],['shrines',3*g.sc.shrines.length]]}),
  raiders:g=>({weapon:3,roof:0,pal:3,x:[['villages burnt',3*g.sc.burnt],['the fort',g.sc.cityDown?5:0]]}),settlers:g=>({weapon:2,roof:3,pal:3,x:[['inventions',2*Object.keys(g.inv.built).length]]})};
-function vpRows(){const v=VPS[G.scen](G);return [['life',living().filter(c=>!c.npc).reduce((n,c)=>n+lifeN(c),0)],['weapon',v.weapon*G.weapon],['roof',v.roof*G.camp.roof],['palisade',v.pal*G.camp.pal]].concat(v.x)}
+function vpRows(){if(!VPS[G.scen])return [];const v=VPS[G.scen](G);return [['life',living().filter(c=>!c.npc).reduce((n,c)=>n+lifeN(c),0)],['weapon',v.weapon*G.weapon],['roof',v.roof*G.camp.roof],['palisade',v.pal*G.camp.pal]].concat(v.x)}
 function win(why){if(G.over)return;G.over={win:true,why};lg(' '+why,'big');fx('win')}
 function fogCandidates(){return G.map.filter(m=>!m.fog&&!m.down).map(m=>m.id)}
 FN.fogPick=fr=>{if(!fr.n)return;const o=fogCandidates().sort((a,b)=>fogHarm(a)-fogHarm(b)).map(p=>({l:`${tileAt(p)?'Tile '+tileAt(p).no+' ('+tileAt(p).terr+')':'Unexplored space '+p}${p===G.camp.pos?' — the camp!':''}`,frames:[{f:'fn',k:'fogPut',p,n:fr.n-1}],pos:p}));
