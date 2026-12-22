@@ -18,7 +18,7 @@ It is the boldest: strong colour, strong shapes, comedy, and it stays readable a
 
 ## Rules of C
 - Line: plum `#2a1830`, never black; 4 units on a 200 x 240 figure, round joins. Inner lines 2.5. No thin decoration that vanishes at 60 px.
-- Shapes: about two and a half heads tall. One big idea per figure (hat, axe, moustache, hood, bun). Test it as a black shadow first.
+- Shapes: about two and a half heads tall. One big idea per figure: Sefa the hat, Berta the axe, Anselm the moustache, Fitch the hood, Isaude the bun with its steel pin. Test it as a black shadow first.
 - Light: from the upper left, always, also when a figure is turned round. Light tone leans to `#ffd9a0`, shade to `#2b1a52`. No blur, no glow for its own sake.
 - Only fire, magic and gold may shine. If everything shines, nothing does.
 - Cave: cold and dark, `#151a36` to `#2f4668`, mushrooms teal `#5fd0c0`. Tiles: warm stone `#9a8a94` when lit, `#575478` when dark.

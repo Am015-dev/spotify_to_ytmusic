@@ -11,7 +11,7 @@ var TBSTORY={
   tut:{},
   // the Goal card (first screen of Learn to play, start of every quick game, Goal button): one sentence, at most 3 bullets
   goalCard:{learn:'Learn to play',win:'Have the most Influence when the last round ends.',
-    how:['Win a region\u2019s Clash to claim a location. It pays Influence.','Your Herald on that location adds +1 and steals from rivals.','Bid high to take a Kingdom Card first. You keep its power.']},
+    how:['Win a region\u2019s Clash to claim a location. It pays Influence.','Your Herald on that location adds +1 and steals from rivals.','Bid high to take a road card first. You keep its power.']},
   // coached first game (free play): one line the first time a rule matters; a function gets the live game. id = rule in TUTORIAL-COVERAGE.md
   coach:{
     welcome:'The king is dead. Three regions, six locations: hold them and you hold the Throne. Play any card you like; I will speak up when a rule matters.',
@@ -27,22 +27,33 @@ var TBSTORY={
     claim:'You won the region. Claim one of its two locations.',
     score:()=>'You have '+myInf()+' Influence now. Tamsin has '+rivInf()+'.',
     round:'Round over. Supporters on the map go to the Lost Pile and played cards are discarded.',
-    later:['Day and Night commands (Ambush, Retreat, Flank, Deadly)','Autumn: Govern and Journey, Lore, your Site of Power','Councils, the Favour and Tactics','Attrition when your deck runs out','Tied Clashes: the tied players may add a card and clash again; if nobody adds one, nobody scores']
+    later:['Day and Night commands (Ambush, Retreat, Flank, Deadly)','Autumn: Govern and Journey, Lore, your Site of Power','Councils, the Favour and Tactics','An empty deck: your hand gets one card smaller','Tied Clashes: the tied players may add a card and clash again; if nobody adds one, nobody scores']
   },
   // the always-visible line, by decision kind (<= 2 short lines)
-  ask:{bid:'Bid one card. The highest bid picks first.',
-    bidRes:'Take a glowing Kingdom Card, or keep yours.',
+  // what this move wins me and what the rival threatens: never the best move itself (the bulb gives advice when asked)
+  ask:{bid:()=>'Bid one hidden card. The highest bid takes a road card first.',
+    bidRes:'Take a road card and use its power every round. Or keep your card.',
     edict:'Halve every rival bid with Royal Audit?',
-    herald:'Tap a location for your Herald.',
-    place:'Hide one card per region, starting at top.',
-    clashOrder:'Which region fights first? Tap in order.',
-    location:'You won. Tap the location you claim.',
+    herald:()=>'Place your Herald: +1 if you win there. '+tbThreat(),
+    place:()=>'Hide one card per region, highest total wins. '+tbThreat(),
+    clashOrder:()=>'Tap the regions in the order they fight. '+tbThreat(),
+    location:()=>'You won. '+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[l]+' pays +'+tbPays(vs(),l)).join(', ')+'.',
     applause:'Pick your turn slot.',
     discardPick:'Tap a card to discard.',
-    menu:'Use a power, or tap Done.',
-    menuSpring:'Tap a region to send a Supporter.',
-    menuDay:'Use a power, or tap Done to count.',
-    menuAutumn:'Use a card, or tap Done.',
+    menu:'Use a power now, or go on.',
+    menuSpring:()=>'Tap a region: each Supporter adds +1. '+tbThreat(),
+    menuDay:()=>{const P=preview(),m=vs();if(!P||P.tot[m]==null)return 'Use a power now, or count the Clash.';const o=Math.max(0,...Object.keys(P.tot).filter(s=>+s!==m).map(s=>P.tot[s])),w=tbBest(m,P.r);
+      return P.tot[m]>o?'You lead '+P.tot[m]+' to '+o+'. Winning here pays +'+w+'.':P.tot[m]===o?'It is level at '+o+'. A power can win you +'+w+'.':'You are behind '+P.tot[m]+' to '+o+'. Only a power can turn it.'},
+    menuAutumn:'A card left in hand can still earn Lore or votes.',
     menuAutumnCard:'Choose what this card does.'},
+  // Kingdom Cards: what each one does, in one short line (the full text is one tap away)
+  kc:{1:'Lore from fighting cards',2:'2 Councils: +1 Influence',3:'Followers, riders +1 vote',4:'Saves hand size, once',5:'+3 to your bids',6:'Burn Tactic: +1 Influence',7:'+1 Influence, +2 Lore now',8:'Small cards: +1 Lore',9:'+2 when you steal a card',10:'Lore from one region',11:'Rival claims there: +1 Lore',12:'2-Lore card: +1 Influence',13:'+1 Lore each round',14:'A used card comes back',15:'Favour without its disc',16:'Lose a card: hand size +1',17:'Hand size +1',18:'After a Journey: 1 card',19:'New hand, one card more',20:'Take a laid card back',21:'Send equal cards home',22:'Move 2 Supporters',23:'Peek at hidden cards',24:'Push out a Council card',25:'Swap for a lost card',26:'Trade for a road card',27:'You pick who goes first',28:'Borrow a rival\u2019s Favour',29:'Copy any used card',30:'Move 2 Heralds, once',31:'3 lost cards come back',32:'Take a small card back',33:'Lose a card: +1 Lore',34:'See 3 more cards',35:'Your Heir removes cards',36:'A Follower comes back',37:'Engines stay on the map',38:'Small card wins a place',39:'Captains change region',40:'Swap with a Council card',41:'Your Heir stays on the map',42:'3 Supporters come back',43:'Rivals \u22123 in one region',44:'Leave a lost Clash',45:'Add a hidden card, +1',46:'+4 in one Clash, once',47:'No powers in one region',48:'A Tactic works again',49:'Rival cards lose powers',50:'Small card removes rivals',51:'Survive one Clash'},
   wait:'Waiting for {n} to choose...'
 };
+
+// Influence seat s gets for claiming location l now: the place, +1 for his own Herald there, +1 from every rival Herald on it
+function tbPays(s,l){const h=G.pl[s].herald===l;return DD.LOCS[l][2]+(h?1+G.pl.filter(p=>p.seat!==s&&p.herald===l&&p.inf>0).length:0)}
+function tbBest(s,r){return Math.max(tbPays(s,2*r),tbPays(s,2*r+1))}
+// what the strongest rival is after: his Herald is public, and a win there pays him; a very short phone has no room for it
+function tbThreat(){if(innerHeight<620)return '';const me=vs(),R=G.pl.filter(p=>p.seat!==me&&p.herald>=0&&!G.reg[p.herald>>1].done).sort((a,b)=>tbPays(b.seat,b.herald)-tbPays(a.seat,a.herald))[0];if(!R)return '';
+  const n=sideName(R.seat);return n+' wants '+LOCN[R.herald]+' for +'+tbPays(R.seat,R.herald)+'.'}

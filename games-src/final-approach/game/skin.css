@@ -78,3 +78,5 @@ html:not(.ph) .gstrip.chk{border:0;background:none;padding:0;min-height:0}html:n
 html:not(.ph) #acts{display:flex;flex-direction:row;align-items:center;gap:12px;padding:8px 20px;background:none;border:0}html:not(.ph) #acts .btn{min-height:60px;min-width:200px;font-size:20px!important}
 html:not(.ph) #acts:empty{display:none}
 }
+/* laptop: the landing goals are readable and clear of the screen's edge */
+html:not(.ph) #goal{padding:0 0 6px 8px;margin-top:-8px}html:not(.ph) #goal .ckrow{gap:3px 6px;padding-top:0}html:not(.ph) #goal .ck{height:28px;padding:0 8px}html:not(.ph) #goal .ck,html:not(.ph) #goal .ck *{font-size:16px}

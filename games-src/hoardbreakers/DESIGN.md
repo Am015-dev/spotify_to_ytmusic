@@ -10,7 +10,7 @@ the laptop, a row above my mat on the phone. Companion = across the table, top. 
 ```
 1 MY TURN                                                      2 STRIKE
 +--------------------------------------------------------+     +--------------------------------------------------------+
-| goal: find the bell          (Anselm 8)          menu  |     |                                                        |
+| goal: find the bell          (Marit 8)          menu  |     |                                                        |
 | +----+        ______ ______                            |     |              [newt]<- ring, "75%"                      |
 | |newt|       | .  . | . o  |     o = spaces I reach     |     |              (Berta)                                   |
 | |ord.|       |(B)o o|o o o [+]   [+] = edge: new tile   |     |                                                        |
@@ -55,11 +55,11 @@ The laptop shows the whole dungeon and re-fits only when a new tile would leave 
 drag to look around, two fingers to zoom.
 
 ## First game: "The Stolen Bell", one adventure, three stages, 10 to 15 minutes
-Miners' bell stolen from the village of Emberhold; it warned of the dragon. Berta (me) and Anselm (companion) go in.
+Miners' bell stolen from the village of Emberhold; it warned of the dragon. Berta (me) and Marit (companion) go in.
 | Stage | On the table | New rules | Not yet on the table |
 |---|---|---|---|
 | 1 Strike | start tile, one viper, my two at-will cards | move, then d20 against armour | piles, encounters, surges, daily cards, companion waits on the stairs |
-| 2 Explore | tile stack, my monster cards, Anselm, treasures | an open edge = new tile + monster; monsters act after me | encounters, daily and utility cards |
+| 2 Explore | tile stack, my monster cards, Marit, treasures | an open edge = new tile + monster; monsters act after me | encounters, daily and utility cards |
 | 3 The mountain wakes | all | staying or a black arrow = encounter; 0 hit points = surge | - |
 Stage 3 runs to the end: the bell tile, the chief, win or lose. The rules are the real ones all the time; only the start of the stacks is set.
 

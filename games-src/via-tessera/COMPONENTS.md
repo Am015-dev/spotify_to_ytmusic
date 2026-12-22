@@ -12,7 +12,6 @@ Every component of the original 2-player game, its count and effect, mapped to o
 | Trader | Trader | Wing | 1 x2 players | start (each player) | none | take 3 coins, trade 2 kinds |
 | Envoy | Envoy | Eagle | 1 x2 players | start (each player) | none | Copy the rival’s last card |
 | Patron | Patron | Hearth | 1 x2 players | start (each player) | none | Buy up to 2 cards from the market |
-| Settler | Settler | Shield | 1 x2 players | start (each player) | none | New carts or ships, or take coins |
 | Builder | Builder | Eagle | 1 | market deck I | 1 tools | Move carts and ships, then build houses |
 | Governor | Governor | Sickle | 1 | market deck I | 1 wine | A region produces, or collect taxes |
 | Trader | Trader | Wing | 1 | market deck I | 1 wine | take 5 coins, trade 2 kinds |
@@ -57,7 +56,7 @@ Decks III-V of the original (15 more cards) are only used with 3-5 players and a
 | component | count | notes |
 |---|--:|---|
 | city tokens | 30 | by letter: A 7 (brick, brick, food, food, tool, wine, cloth); B 8 (brick, brick, food, food, tool, tool, wine, cloth); C 10 (brick, brick, brick, food, food, tool, tool, wine, wine, cloth); D 5 (brick, food, tool, wine, cloth) [per-letter mix unverified] |
-| region bonus markers | 12 in play | good side = region's best good; coin side brick 1, grain 1, tools 2, wine 2, cloth 1 [coin values unverified] |
+| region bonus markers | 12 in play | good side = region's best good; coin side brick 2, grain 2, tools 2, wine 1, cloth 1 [grain, tools, cloth seen on photos; brick, wine inferred] |
 | houses | 15 per player | |
 | carts (land colonists) | 3 per player | 1 starts in Caput |
 | ships (sea colonists) | 3 per player | 1 starts in Caput |

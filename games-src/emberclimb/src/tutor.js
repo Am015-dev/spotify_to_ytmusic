@@ -34,12 +34,12 @@
   UI.coachRule = rule;
   // R7: also check on every render, so a room left quickly (the campfire) still gets its line
   var r0 = UI.render; UI.render = function () { var out = r0.apply(this, arguments); if (C.on) { try { tick(); } catch (e) { } } return out; };
-  // the rules the coached climb teaches (Warrior); hero-only tricks (Shivs, Orbs, stances, Scry, Retain), two-hero rules, Frail (act 2) and
+  // the rules the coached climb teaches (Warrior); hero-only tricks (Shivs, Orbs, stances, Scry, Retain), two-hero rules and
   // multi-act climbs are shown once, the first time they happen in a real game (tips below), never as a list
   var CORE = ['intent', 'energy', 'vuln', 'block', 'endturn', 'strength', 'power', 'weak', 'exhaust', 'poison', 'potion', 'reward', 'gold', 'map',
     'event', 'die', 'relic', 'rest', 'shop', 'elite', 'target', 'junk', 'piles', 'preview', 'boss', 'split', 'lose'];
   window.EC_TUT_CORE = CORE;
-  var TIPS = ['shiv', 'orbs', 'stance', 'scry', 'retain', 'frail', 'laststand', 'acts', 'split', 'die', 'junk', 'target'];
+  var TIPS = ['shiv', 'orbs', 'stance', 'scry', 'retain', 'laststand', 'acts', 'split', 'die', 'junk', 'target'];
   function tipSeen(k) { try { return localStorage.getItem('ec-tip-' + k) === '1'; } catch (e) { return true; } }
   function tip(k) { if (tipSeen(k) || !CO.rules[k] || $('.ec-say') || $('.gxt-bub')) return; try { localStorage.setItem('ec-tip-' + k, '1'); } catch (e) { } UI.say(CO.rules[k], 5200); }
   function tips() {
@@ -52,7 +52,7 @@
       if (h.k === 'a') tip('orbs'); if (h.k === 'm') tip('stance');
       if (h.hand.some(function (c) { return /scry/.test(JSON.stringify(E.eff(c).ops || [])); })) tip('scry');
       if (h.hand.some(function (c) { return (E.eff(c).fl || '').indexOf('t') >= 0; })) tip('retain');
-      if (h.st.frail > 0) tip('frail'); if (h.hand.some(function (c) { return c.id === 'dazed'; })) tip('junk');
+      if (h.hand.some(function (c) { return c.id === 'dazed'; })) tip('junk');
       if (h.hand.some(function (c) { return (E.eff(c).ops || []).some(function (o) { return o[0] === 'roll'; }); })) tip('die');
     });
     if (al.length > hs.length) tip('target'); if (G.b.kind === 'b' && G.hs.length > 1 && G.lastStand) tip('laststand');
@@ -88,7 +88,7 @@
     }
     if (al.some(function (e) { return e.st.vuln > 0; })) rule('vuln');
     if (al.some(function (e) { return e.st.weak > 0; }) || h.st.weak > 0) rule('weak');
-    if (h.st.frail > 0) rule('frail'); if (UI.sel >= 0 && C.seen.energy) rule('preview');
+    if (UI.sel >= 0 && C.seen.energy) rule('preview');
     if (al.some(function (e) { return e.st.poison > 0; })) rule('poison');
     if (h.st.str > 0) rule('strength');
     if (h.hp < h.mhp * 0.5) rule('lose');
@@ -141,8 +141,8 @@
     G.map.forEach(function (n) { G.map.forEach(function (o) { if (o.f === n.f + 1) n.nx.push(o.id); }); }); G.F = 6; G.pots = ['venom-vial']; G.boss = 'mire-behemoth';
     G.tutEnc = { 2: ['rust-tick'], 6: ['iron-warden', 'iron-warden'], 7: ['mire-behemoth'] }; G.tutHp = { 6: 55, 7: 40 };
     E.performMove({ t: 'go', n: 0 }); G = g();
-    // guided first fight: one slug with a fixed pattern (bite 8, then bite 8 + Weak), sized so it falls to the second Strike of turn 2 (16 + 2 x 32 = 80)
-    var e = G.b.en[0]; G.b.en = [e]; e.id = 'mire-slug'; e.hp = e.mhp = 72; e.blk = 0; e.st = {}; e.i = 0; e.intent = { atk: 8, tg: 0 };
+    // guided first fight: one slug with a fixed pattern (bite 1, then bite 1 + Weak), sized so it falls to the second Strike of turn 2
+    var e = G.b.en[0]; G.b.en = [e]; e.id = 'mire-slug'; e.hp = e.mhp = 9; e.blk = 0; e.st = {}; e.i = 0; e.intent = { atk: 1, tg: 0 };
     var h = G.hs[0], mk = E.mk; h.hand = [mk('w-hammer'), mk('w-defend'), mk('w-strike'), mk('w-strike'), mk('w-defend')]; h.en = 3; h.blk = 0;
     h.draw = [mk('w-strike'), mk('w-defend'), mk('w-strike'), mk('w-roar'), mk('w-kindle')]; h.disc = [];
     h.deck.push(mk('w-cleave'), mk('w-wild-swing'));   // a hit-all attack and a die card, so both rules come up by playing them
@@ -166,8 +166,8 @@
       { id: 'block', title: 'Block', target: function () { return cardEl('w-defend'); }, say: 'Tap Plate Guard twice. Block soaks hits, this turn only.', wait: tap('w-defend'), ready: battleP },
       { id: 'endturn', title: 'End turn', target: function () { return $('#end'); }, endOk: 1, onEnter: function () { setTimeout(function () { UI.render(); }, 30); }, say: 'Tap End turn. Leftover cards go to the discard pile.', wait: { type: 'tap', match: function (a) { return a.w === 'end'; } }, ready: battleP },
       info('pattern', intent, 'Foes repeat a pattern. Next: a bite that makes you Weak.', turn2),
-      { id: 'strength', title: 'Power', target: function () { return cardEl('w-kindle'); }, say: 'Tap Kindle twice. Strength adds 8 to every hit.', wait: tap('w-kindle'), ready: turn2 },
-      { id: 'exhaust', title: 'Weak', target: function () { return cardEl('w-roar'); }, say: 'Tap the Roar twice. Weak foes hit 8 less. Roar exhausts.', wait: tap('w-roar'), ready: turn2 },
+      { id: 'strength', title: 'Power', target: function () { return cardEl('w-kindle'); }, say: 'Tap Kindle twice. Strength adds 1 to every hit.', wait: tap('w-kindle'), ready: turn2 },
+      { id: 'exhaust', title: 'Weak', target: function () { return cardEl('w-roar'); }, say: 'Tap the Roar twice. Weak foes hit 1 less. Roar exhausts.', wait: tap('w-roar'), ready: turn2 },
       { id: 'potion', title: 'Potion', target: function () { return $('.ec-potpop .potdrink') || $('.pot.full'); }, say: 'Tap the potion, then Drink. Poison hurts through Block.', wait: { type: 'event', match: function (a) { return a.pots === 0; } }, ready: turn2 },
       { id: 'finish', title: 'Finish it', target: function () { return cardEl('w-strike'); }, say: 'Tap each Strike twice to finish it.', wait: tap('w-strike', 4), ready: turn2 },
       { id: 'reward', title: 'Card reward', target: function () { return $('.picks .card') && $('.picks .card').parentNode; }, say: 'Gold won! Pick 1 of 3 cards for your deck.', wait: { type: 'tap', match: function (a) { return a.w === 'pick'; } }, ready: scr('reward') },

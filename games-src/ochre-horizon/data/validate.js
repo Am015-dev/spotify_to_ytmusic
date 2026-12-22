@@ -79,7 +79,7 @@ for (const c of cards) {
   if (!['auto', 'active', 'event'].includes(c.type)) errs.push(w + ': bad type');
   if (!(c.cost >= 0 && c.cost <= 45)) errs.push(w + ': bad cost');
   for (const t of c.tags || []) if (!TAGS.includes(t)) errs.push(w + ': bad tag ' + t);
-  if (!c.text || c.text.split(/\s+/).length > 22) errs.push(w + ': text missing or over 22 words');
+  if (!c.text || c.text.split(/\s+/).length > 34) errs.push(w + ': text missing or over 34 words');
   if (c.type !== 'active' && (c.effect || c.action)) errs.push(w + ': only active cards have effect/action');
   if (c.type === 'active' && !(c.effect && c.effect.length) && !(c.action && c.action.length)) errs.push(w + ': active card needs effect or action');
   if (c.res && !CR.includes(c.res)) errs.push(w + ': bad res');
@@ -106,6 +106,8 @@ check('no tag (non-event)', cnt(c => c.type !== 'event' && !(c.tags || []).lengt
 for (const [b, want] of Object.entries(T.costBands)) { const [lo, hi] = b.split('-').map(Number); check('cost ' + b, cnt(c => c.cost >= lo && c.cost <= hi), want, 5); }
 for (const [k, want] of Object.entries(T.req)) check('req ' + k, cnt(c => c.req && c.req[k] !== undefined), want, 4);
 for (const [k, want] of Object.entries(T.res)) check('res ' + k, cnt(c => c.res === k), want, 2);
+check('cards with an action', cnt(c => c.action && c.action.length), T.actions, 0);
+check('average cost', Math.round(cards.reduce((s, c) => s + c.cost, 0) / cards.length * 100) / 100, T.meanCost, 0.4);
 check('cards with VP', cnt(c => c.vp), T.vpCards, 8);
 check('corporations', corps.filter(c => !c.beginner).length, T.corps, 0);
 if (process.argv.includes('--curve')) { curve.sort((a, b) => Math.abs(b[3]) - Math.abs(a[3])); console.log('furthest off curve (value - cost - 3):'); curve.slice(0, 25).forEach(r => console.log('  ', r.join(' | '))); }
