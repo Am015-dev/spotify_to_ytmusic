@@ -261,7 +261,7 @@
   UI.restart = function () { var g = G(); if (!g) return; var hs = g.hs.map(function (x) { return x.k; }), ga = g.acts || 1; E.clear(); E.newGame({ heroes: hs, acts: Math.min(3, ga), final: ga > 3 ? 1 : 0, bless: 1, asc: g.asc, lastStand: g.lastStand, chooseRelic: g.cyr, lock: g.lock ? E.lockOf(store('ec-log')) : null, gentle: g.gentle ? 1 : 0 }); UI.ov = null; UI.sel = -1; UI.mode = 'game'; render(); };
   UI.leave = function () { if (UI.camp) { UI.camp = null; window.EC_NOSAVE = 0; UI.mode = 'title'; UI.sub = ''; render(); try { GXC.open(); } catch (e) { } } else { UI.mode = 'title'; UI.sub = ''; render(); } };
   function diffDefault() { try { var v = localStorage.getItem('ec-diff2'); return v === 'g' ? 'g' : 't'; } catch (e) { return 't'; } }
-  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; render(); }
+  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, seq: O.sq, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; render(); }
   function resume() { var g = G(); if (g && g.scr === 'battle' && g.b.ph === 'e') enemyPhase(); }
   // hero HP + gold go in the shell bar (chips, not buttons); potions and the End turn button live in the dock
   function hud() {

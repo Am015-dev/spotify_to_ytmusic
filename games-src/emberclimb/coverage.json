@@ -355,10 +355,10 @@
     {
      "what": "Relic for using another hero's orbs or stances (indicator cards)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "no such relic in items.js"
+     "note": "2 orb slots and a stance mark, read from the card picture on the component page; test: rules-test.js \"orbs of another hero\""
     },
     {
      "what": "Act boards (2 main boards)",
@@ -604,7 +604,7 @@
      "state": "ours",
      "test": "",
      "source": "BOOK",
-     "note": "the engine resolves them in a fixed order"
+     "note": "the engine resolves them in the order a player would pick (block before damage); no chooser"
     },
     {
      "rule": "Play cards, potions and abilities in any order; discuss",
@@ -649,7 +649,7 @@
      "state": "part",
      "test": "",
      "source": "BOOK",
-     "note": "order is fixed in the engine; discard tested in \"hand is discarded, Dazed exhausts, Retain stays\""
+     "note": "fixed to the order a player would pick: Dull Rock first, then orbs, Block, relics, then Wrath and Burn damage"
     },
     {
      "rule": "Enemy turn: foes lose leftover block",
@@ -706,10 +706,9 @@
     },
     {
      "rule": "Players may switch rows between a combat and the next combat room",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "rows change only through card effects"
+     "state": "in",
+     "test": "rules-test.js \"Rows may be switched between fights, not inside one\"",
+     "source": "BOOK"
     },
     {
      "rule": "Each player has a row; one encounter card per row; summons to the right of their summoner",
@@ -900,24 +899,21 @@
     },
     {
      "rule": "Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "no such relic"
+     "state": "in",
+     "test": "rules-test.js \"orbs of another hero: the special relic\" + \"a stance from another hero\"",
+     "source": "BOOK"
     },
     {
      "rule": "Golden ticket of another hero draws from that hero's rare deck",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "tickets use the deck they lie in; no test with another hero"
+     "state": "in",
+     "test": "rules-test.js \"a foreign ticket draws that hero's rare\"",
+     "source": "BOOK"
     },
     {
      "rule": "Transforming a colourless or foreign card gives a card from your own reward deck",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built in the transform rule; only own cards tested (\"transform: a card leaves, the top reward card comes; not for Curses\")"
+     "state": "in",
+     "test": "rules-test.js \"transform of another hero's card gives your own\"",
+     "source": "BOOK"
     },
     {
      "rule": "Played copies: free, same X, own targets; only one \"play twice\" effect per card; no copy of a copy",
@@ -1281,15 +1277,14 @@
     },
     {
      "rule": "Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act",
-     "state": "part",
-     "test": "rules-test.js \"any hero at 0 HP: the party loses; optional rule for bosses\"",
-     "source": "BOOK",
-     "note": "fight goes on and the climb ends after that boss; retargeting order not tested"
+     "state": "in",
+     "test": "rules-test.js \"Last Stand: foes of an empty row turn to the nearest row below\"",
+     "source": "BOOK"
     },
     {
      "rule": "Sequential turns (optional): one player turn at a time from the bottom row, die rolled once",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"Sequential turns: one hero at a time from the bottom row\"",
      "source": "BOOK"
     },
     {

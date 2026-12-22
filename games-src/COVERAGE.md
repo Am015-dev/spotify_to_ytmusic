@@ -63,7 +63,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| emberclimb | The base game | 43 of 58 | 76 of 131 | 45 | 4 | 21 | 0 | incomplete |
+| emberclimb | The base game | 44 of 58 | 82 of 131 | 42 | 4 | 17 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
@@ -1357,7 +1357,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Boss relic cards | 20 | 20 | in: one die face of one relic disputed between sources; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
 | Potion cards | 29 | 29 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
 | Solo relic (die) | 1 | 1 | in: test: rules-test.js "solo: 2 gold and the solo die" | BOOK |
-| Relic for using another hero's orbs or stances (indicator cards) | 4 | 0 | missing: no such relic in items.js | BOOK |
+| Relic for using another hero's orbs or stances (indicator cards) | 4 | 4 | in: 2 orb slots and a stance mark, read from the card picture on the component page; test: rules-test.js "orbs of another hero" | BOOK |
 | Act boards (2 main boards) | 2 | 2 | part: acts 1-3 boards drawn as maps, printed rooms from a fan copy; test "the act boards: rows, printed rooms, links and the token supply" covers the layout, not the board count | BOOK |
 | Act 1 map layouts | 2 | 2 | in: layouts from a card/board copy listed in rules-notes.md; test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
 | Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 2 treasures) | 15 | 15 | in: test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
@@ -1395,14 +1395,14 @@ Things and rules: how many are in with the published number and function. A box 
 | Draw 5; no maximum hand size |  | in | rules-test.js "no hand limit; the discard pile becomes the draw pile" |
 | Empty draw pile: discard pile is shuffled into it; the card being played is set aside |  | part: reshuffle tested in "no hand limit..."; the set-aside card is not tested |  |
 | One die roll per round for all foes and die relics; die changers act before anything resolves |  | in | rules-test.js "die changers: a foe with a printed order already shows its move, one with die faces waits for the die; once per room" |
-| Start-of-turn, start-of-combat and die abilities trigger in the order players choose |  | ours: the engine resolves them in a fixed order |  |
+| Start-of-turn, start-of-combat and die abilities trigger in the order players choose |  | ours: the engine resolves them in the order a player would pick (block before damage); no chooser |  |
 | Play cards, potions and abilities in any order; discuss |  | in | rules-test.js "heroes play in any order inside one turn" |
 | To play: pay energy, choose targets, resolve top to bottom; triggers wait until the card is done |  | part: engine stack does this; no test of the trigger delay |  |
 | After play: card to discard; power stays on the table; exhaust card to its own pile |  | part: built; exhaust tested ("Exhaust chain..."), power pile has no own test |  |
 | Energy at most 6 |  | in | rules-test.js "caps: 6 energy, 20 Block, 8 Strength, 3 Weak, 5 Shivs, 5 Miracles" |
 | X cost: spend any amount including 0 |  | in | rules-test.js "X cards" |
 | Two copies of every common in a reward deck |  | in | rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" |
-| End of turn: end-of-turn abilities (players choose the order), then discard the hand |  | part: order is fixed in the engine; discard tested in "hand is discarded, Dazed exhausts, Retain stays" |  |
+| End of turn: end-of-turn abilities (players choose the order), then discard the hand |  | part: fixed to the order a player would pick: Dull Rock first, then orbs, Block, relics, then Wrath and Burn damage |  |
 | Enemy turn: foes lose leftover block |  | part: in order() of engine.js; no own test |  |
 | Foes act highest row first, left to right, one action each; bosses and "acts last" foes at the end |  | part: in order() of engine.js; no test of the order |  |
 | A foe hits the player of its row; area actions hit all players |  | in | rules-test.js "a foe hits the hero of its row; heroes may change rows" |
@@ -1411,7 +1411,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Combat ends when all foes are dead or gone, unless an on-death summon follows |  | part: built (split and late foes); covered only by single foe tests such as "split boss..." |  |
 | End of combat abilities, then rewards from the enemy in your own row (elite and boss: everybody) |  | in | rules-test.js "elite: gold, a relic per hero, a card (upgraded from act 2)" |
 | Reset after combat: powers, discard, exhaust back; status and daze removed; block, energy, all tokens but gold, orbs and stance reset |  | part: resetCombat in engine.js; no own test |  |
-| Players may switch rows between a combat and the next combat room |  | missing: rows change only through card effects |  |
+| Players may switch rows between a combat and the next combat room |  | in | rules-test.js "Rows may be switched between fights, not inside one" |
 | Each player has a row; one encounter card per row; summons to the right of their summoner |  | in | rules-test.js "one encounter card per hero, its summons in the same row" |
 | Elite in the bottom row; its summons in every row; elites and bosses hit everybody |  | in | rules-test.js "elites and bosses hit every hero" |
 | Boss counts as being in every row |  | in | rules-test.js "row attacks: one row and always the boss" |
@@ -1442,9 +1442,9 @@ Things and rules: how many are in with the published number and function. A box 
 | Miracles: max 5, +1 energy any time, may pass 6 if spent at once; one from the starting ability |  | in | rules-test.js "one Miracle at the start; a Miracle may pass the 6 energy" |
 | Stances: start neutral; leaving calm +2 energy; wrath +1 per hit and 1 damage at turn end; no re-entry |  | in | rules-test.js "Wrath +1 per hit and 1 damage at the end of the turn (Block helps); Calm gives 2 energy" |
 | Tokens gained from another hero follow that hero's rules; their limit is shared by all players |  | in | rules-test.js "Shivs and Miracles are one supply for the table" |
-| Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk |  | missing: no such relic |  |
-| Golden ticket of another hero draws from that hero's rare deck |  | part: tickets use the deck they lie in; no test with another hero |  |
-| Transforming a colourless or foreign card gives a card from your own reward deck |  | part: built in the transform rule; only own cards tested ("transform: a card leaves, the top reward card comes; not for Curses") |  |
+| Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk |  | in | rules-test.js "orbs of another hero: the special relic" + "a stance from another hero" |
+| Golden ticket of another hero draws from that hero's rare deck |  | in | rules-test.js "a foreign ticket draws that hero's rare" |
+| Transforming a colourless or foreign card gives a card from your own reward deck |  | in | rules-test.js "transform of another hero's card gives your own" |
 | Played copies: free, same X, own targets; only one "play twice" effect per card; no copy of a copy |  | in | rules-test.js "played twice: the next Attack only, one doubling per card" |
 | Trigger words: on death, start of turn, start of combat, next round, end of turn, end of combat, once per combat, once per room |  | part: each built where an item needs it; tested item by item, not as a list |  |
 | A card's text beats the rules |  | part: follows from per-card code; no test possible as one rule |  |
@@ -1503,8 +1503,8 @@ Things and rules: how many are in with the published number and function. A box 
 | Act 4 map: campfire, merchant, elite (rows may be swapped into), last boss; heal at the start |  | in | rules-test.js "finale: three keys, rest, merchant, heart" |
 | Quick start in act 2, 3 or 4: bonus blessing, gold, card rewards, transforms, die rolls, potion, relic, rare rewards, boss relics, removals 0/1/2, upgrades 2/4/6, merchant |  | missing: startAct option only starts in a later act with the starter deck |  |
 | Catch up: a new player joins at an act start using the quick start table |  | missing |  |
-| Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act |  | part: fight goes on and the climb ends after that boss; retargeting order not tested | rules-test.js "any hero at 0 HP: the party loses; optional rule for bosses" |
-| Sequential turns (optional): one player turn at a time from the bottom row, die rolled once |  | missing |  |
+| Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act |  | in | rules-test.js "Last Stand: foes of an empty row turn to the nearest row below" |
+| Sequential turns (optional): one player turn at a time from the bottom row, die rolled once |  | in | rules-test.js "Sequential turns: one hero at a time from the bottom row" |
 | Choose your relic (optional) |  | in | rules-test.js "choose your relic: the first hero may take the second relic" |
 
 ### Crowdfunding extras (2024, off by default): not started
