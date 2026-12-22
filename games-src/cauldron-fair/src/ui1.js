@@ -22,7 +22,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const PN = D.CHARS.map(c => c.name);
 const TEMPER = ['easy', 'easy', 'normal', 'normal', 'normal'];   // the default level of each fair-goer
 // default table: you against one easy rival (a sensible new player wins about half of these; newbie-bench.js). Normal and hard stay one tap away.
-const DEF = { np: 2, me: 0, seats: [1], lvBy: { 1: 'easy', 2: 'normal', 3: 'normal', 0: 'easy' }, sets: 1, tubes: 0, aunts: 0 };
+const DEF = { np: 2, me: 0, seats: [1], lvBy: { 1: 'easy', 2: 'normal', 3: 'normal', 0: 'easy' }, sets: 1, tubes: 0, aunts: 0, still: 0 };
 // tiny element builder: h('div.cls#id', {attr:..}, ...kids)
 function h(sel, at) {
   const m = /^([a-z0-9]*)((?:[.#][\w-]+)*)$/i.exec(sel) || [0, 'div', ''];
@@ -52,6 +52,7 @@ const hotSeat = () => !!G && !(typeof NET !== 'undefined' && NET.on) && humans()
 const watching = () => !!G && humans().length === 0;
 function viewSeat() { if (!G) return -1; if (typeof NET !== 'undefined' && NET.on) return NET.mySeat; if (hotSeat()) return UI.holder; const hs = humans(); return hs.length ? hs[0] : -1; }
 const pname = s => G && G.players[s] ? G.players[s].name : '?';
+const fcardOf = id => D.FORTUNE.concat(D.X3.fortune).find(x => x.id === id);
 const pcol = s => D.CHARS[chefOf(s) % D.CHARS.length].css;
 function focusSeat() { const v = viewSeat(); if (UI.focus == null || UI.focus < 0 || !G || UI.focus >= G.np) UI.focus = v >= 0 ? v : 0; return UI.focus; }
 const P = s => G.players[s];

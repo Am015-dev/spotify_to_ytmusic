@@ -15,26 +15,41 @@ Look at it: `?story=demo` (opening, stops 1 to 3), `?story=all`, `?story=s24:won
 - On a slow phone the first `STORY.quilt` with more than five blocks takes about a second: draw it once, keep the canvas.
 
 ## Which rule the words speak of
-Made before `journey.json` was there. If a stop gets another rule, change only the line that names it (marked here); all other lines stay.
+The stops, their rivals and rules are in `journey.json`; one line of every 'before' scene names the rule (checked by reading, 22 Dec). Change a rule there = change its line here.
 Regions: 1 the green s01-s06, 2 the wool hills s07-s12, 3 the harbour s13-s18, 4 the moth wood s19-s24, 5 the Grand Fair s25-s30.
 
-| Stop, rival | Rule told (line of 'before') | Stop, rival | Rule told (line of 'before') |
-|---|---|---|---|
-| s01 Poppy | plain game | s16 Coral | plain, faster rival |
-| s02 Tilly | patches with buttons pay (3) | s17 Tobias | you see only a few patches ahead (3) |
-| s03 Marden | plain, first duel | s18 Marden, boss | plain, his best game |
-| s04 Bram | free leather squares (4) | s19 Luna | torn squares (1, 3) |
-| s05 Hester | the wind moves the patches on offer (1) | s20 Nip and Tuck | two sew against you (4) |
-| s06 Fernsby, boss | she starts with a sewn corner (4) | s21 Bess | plain, winner eats first |
-| s07 Wat | he takes big, slow patches (3) | s22 Hem | no hints |
-| s08 Odette | she leaves no hole (3) | s23 Tilly | she starts with more buttons (4) |
-| s09 Mardella | she moves first (3) | s24 Wren, boss | plain, strongest so far |
-| s10 Gavel | every patch costs 1 more (3) | s25 Pleat | empty squares count double (3) |
-| s11 Posy | quick, short patches (1) | s26 Baker | shorter time track (3) |
-| s12 Marguerite, boss | torn squares (4) | s27 Mimi | plays as well as you (4) |
-| s13 Ivo | he starts ahead (3) | s28 Plumb | the full 7x7 square counts more (3) |
-| s14 Knott | several rules at once (3) | s29 Marden | plain, honest duel |
-| s15 his mother | plain, friendly | s30 Aurelia, boss | plain, the best player |
+| Stop | Rival | Rule for both |
+|---|---|---|
+| s01 Poppy's Kitchen | Dame Poppy | The plain game, nothing added. |
+| s02 Tilly's Doorstep | Tilly | Both earn 2 extra buttons at every gold spot. |
+| s03 The Closed Bridge | Marden | Both start with 12 buttons, not 5. |
+| s04 Bram's Workshop | Bram Seam | Eight leather patches lie on the track, not five. |
+| s05 Kite Hill | Hester Pinwheel | After every Advance the next patch in line blows away to the back. |
+| s06 The Champion's Green | Granny Fernsby | Both quilts have a sewn corner before the first turn. |
+| s07 The Sleepy Sheep | Sleepy Wat | Patches of 6 squares or more cost 2 buttons less. |
+| s08 The Loom House | Odette Loom | An empty square standing alone costs 3 points more. |
+| s09 Lady Mardella's Tea | Lady Mardella | Fill all four marked corners: 8 points. |
+| s10 The Auction | Mr Gavel | Every patch costs 1 button more. |
+| s11 The Post Road | Posy | Patches of 2 or 3 squares cost no buttons. |
+| s12 Marguerite's Door | Marguerite | Three torn squares on both quilts can never be covered. |
+| s13 The Leaky Boat | Captain Ivo | The boat is narrow: both quilts are 7 squares wide. |
+| s14 The Customs House | Mrs Knott | A new patch must touch what is already sewn. |
+| s15 The Forgotten Vest | Marden's mother | Pass space 26 and your marked squares, if still empty, are ruined. |
+| s16 The Fish Stall | Coral | First to reach the end of the track gets 7 points. |
+| s17 The Lighthouse | Tobias | Only 2 patches are for sale at a time. |
+| s18 Only Marden | Marden | At the end every button of income is also 1 point. |
+| s19 Luna's Moths | Lady Luna | Six squares are torn, and only leather patches can mend them. |
+| s20 Two Heads, One Needle | Nip and Tuck | Both carry a thimble: once, a patch costs 3 less and takes 1 more time. |
+| s21 The Mushroom Pot | Mushroom Bess | Every patch is half price, rounded up. |
+| s22 The Silent Brother | Brother Hem | Only 4 gold spots are left on the track, not 9. |
+| s23 The Queen's Purse | Tilly | Every full row, side to side, pays 3 buttons at once. |
+| s24 What Is in the Basket | Aunt Wren | First to fill the marked heart gets 12 points, the second 4. |
+| s25 The Tidy Gate | Sir Pleat | Every empty square costs 4 points, not 2. |
+| s26 The Royal Oven | The Royal Baker | When the cake is done, so are you: the track ends at space 41. |
+| s27 The Mirror Room | Mimi Mirror | As in a mirror: patches turn, but they never flip. |
+| s28 The Judge's Table | Judge Plumb | The 7×7 ribbon is worth 14 points today, not 7. |
+| s29 Nan's Own Piece | Marden | The quilt has a window: sew the marked frame around it, 10 points. |
+| s30 The Glass Hall | Queen Aurelia | The quilt is nine blocks of 3×3: each full block is 3 points. |
 
 ## The question
 **Why did Nan cut the famous quilt into thirty pieces?** Nan could say it, but sends you to ask: everybody tells you something else.
