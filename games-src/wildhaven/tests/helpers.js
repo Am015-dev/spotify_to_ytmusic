@@ -29,7 +29,10 @@ function upgrade(G, s, kind) { G.pl[s].up[kind] = true; }
 function build(G, s, type, filter) {
   const l = A.legalPlacements(G, s, type).filter(cs => !filter || filter(cs));
   if (!l.length) throw new Error('test setup: no placement for ' + type);
-  return A.place(G, s, type, l[0], 'test fixture');
+  const I = A.mapInfo(G.pl[s]), plain = l.find(cs => !cs.some(k => I.cells[k].bonus));   // a fixture: no placement bonus if there is a way without
+  const n = G.pend.length, b = A.place(G, s, type, plain || l[0], 'test fixture');
+  G.pend.length = n;   // the fixture leaves no open choice behind (card, move-in)
+  return b;
 }
 function mv(G, m) { WH.apply(G, m); return G; }
 // apply the first legal move matching a predicate

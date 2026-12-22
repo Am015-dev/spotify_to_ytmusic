@@ -67,7 +67,7 @@ X.city=(set,x,y,col,r)=>{const s=TS[set]*(r&&r.id==='citadel'?1.15:1),w=240*s,h=
 small('fire',32,34,[glow(16,20,16,'#ff8a2c',.8),B([[4,32,1],[6,18],[4,8,1],[12,14],[16,2,1],[20,14],[28,8,1],[26,20],[28,32,1]],C.orange,{h:1.6}),B([[9,32,1],[12,20],[16,12,1],[21,22],[23,32,1]],C.gold,{h:1})]);
 /* everything the first turn needs is cut while the title stands there */
 X.pre=()=>{if(PH.wide()){const w0=MV.laid||0;layBoard(Math.round(Math.max(1300,Math.min(2500,BOARD_H*innerWidth/(innerHeight-258)))));try{boardNow()}finally{layBoard(w0);if(MV.laid===0&&w0===0)MV.laid=null}}else boardNow();   /* 258: the two table edges of desk.js */
-  X.soon(Object.keys(X.FOLK).map(k=>'m-'+k).concat(['base-D','base-G','base-R','flag-D','flag-G','flag-N']));REGIONS.forEach(q=>q.set&&X.url('t-'+q.set+(q.nat||'au')))};
+  X.soon(Object.keys(X.FOLK).filter(k=>!/^lead/.test(k)).map(k=>'m-'+k).concat(['base-D','base-G','base-R','flag-D','flag-G','flag-N']));REGIONS.forEach(q=>q.set&&X.url('t-'+q.set+(q.nat||'au')))};
 addEventListener('load',()=>setTimeout(()=>X.pre(),60));
 X.boards=boards;
 })(typeof window!=='undefined'?window:globalThis);

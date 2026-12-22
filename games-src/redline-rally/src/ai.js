@@ -8,6 +8,7 @@ function aiLvl(G, c) { return (c && c.lvl) || G.diff; }   /* per car level; 'pro
 var AIP = { easy: { noise: 3, hw: 2.4, mis: 0.15, misBy: 3, lift: 0.1 }, normal: { noise: 1.8, hw: 1.6, mis: 0.08, misBy: 2 }, hard: { noise: 0.3, hw: 1.25, look: 1 }, pro: { noise: 0.15, hw: 1.25, look: 1 } };
 function aiP(G, c) { return AIP[aiLvl(G, c)] || AIP.normal; }
 function aiNoise(G, c) { return aiP(G, c).noise; }
+function spinLoss(G) { return G.out ? 60 : 16; }   /* the race where a spin ends it */
 function heatW(c, extra, G) { return (G ? aiP(G, c).hw : 1.25) + (c.eng - extra <= 2 ? 0.9 : 0); }
 function aiPlan(G, c) { return fullPlan(G, c); }
 /* look one round ahead (hard and Suggest): if even the slowest free choice next round (one gear down, the smallest cards left in the
@@ -18,7 +19,7 @@ function nextCornerRisk(G, c, idx, g, L2, avg, heatLeft) {
   var s = 0; for (var i = 0; i < k; i++) s += vals[i]; s = Math.round(s);
   var ks = cornersIn(G, L2, L2 + s); if (!ks.length) return 0;
   var over = 0; ks.forEach(function (q) { over += Math.max(0, s - q.limit); });
-  return over > heatLeft ? over + 4 : over * 0.6;
+  return over > heatLeft ? over + spinLoss(G) / 4 : over * 0.6;
 }
 /* Suggest: plans the player's own hand from the player's seat with the strongest planner ('pro'), on a copy of the game */
 function suggestPlan(G, c) { var g2 = JSON.parse(JSON.stringify(G)), c2 = g2.cars[c.i]; c2.lvl = 'pro'; c2.human = false; return aiPlan(g2, c2); }
@@ -49,7 +50,7 @@ function fullPlan(G, c) {   /* gear and cards: the average over all flips of spa
         nx += u.plus || 0; lim += u.lim; cool += u.cool; heat += u.heat || 0; slip += u.slip || 0; gas += u.gas || 0; extra += (u.back ? 1 : 0) - (u.once ? 0.7 : 0);
         if (u.vals) alts = [].concat.apply([], alts.map(function (a) { return u.vals.map(function (v) { return a + v; }); })); else base += u.sp; });
       cool = z.nocool ? 0 : Math.min(cool, hh); if (heat > c.eng + cool) return; var left = c.eng + cool - heat, hw = heatW(c, heat, G);
-      function drive(sp) { var L = landing(G, c, c.pos + sp), h = cornerCost(G, c.pos, L, sp, lim); if (h > left) return -16 - sp - (go.g > 2 ? 4 : 0);
+      function drive(sp) { var L = landing(G, c, c.pos + sp), h = cornerCost(G, c.pos, L, sp, lim); if (h > left) return -spinLoss(G) - sp - (go.g > 2 ? 4 : 0);
         var near = G.cars.some(function (o) { return o !== c && !gone(G, o) && (o.pos % N === L % N || o.pos % N === (L + 1) % N); }); return L - c.pos - hw * h + (near ? 1.4 + slip * 0.5 : 0); }
       var s = mean(odds[nx] = odds[nx] || flipOdds(c, nx), function (f) { return Math.max.apply(null, alts.map(function (a) { var sp = base + a + f + gas * nx, w = drive(sp); return adr ? Math.max(w, drive(sp + 1)) : w; })); });
       s += cool * 1.6 - hw * heat + extra; if (!easy) { var sp = Math.round(base + alts[alts.length - 1] + nx * avg); s -= (P.look || 0.6) * hw * nextCornerRisk(G, c, idx, go.g, landing(G, c, c.pos + sp), avg, left); }
@@ -62,10 +63,10 @@ function fullPlan(G, c) {   /* gear and cards: the average over all flips of spa
 }
 function aiWorth(G, c, add) {   /* value of going `add` faster from here: spaces won, less the heat the corners cost */
   var q = c.pl2, sp = q.speed + add, L = landing(G, c, c.pos + add), h = cornerCost(G, q.from, L, sp, q.lim), left = c.eng - q.heat;
-  return h > left ? -16 - sp : L - c.pos - heatW(c, 0, G) * h;
+  return h > left ? -spinLoss(G) - sp : L - c.pos - heatW(c, 0, G) * h;
 }
 function aiValue(G, c) {   /* the car has not moved yet: the speed already on the table counts too */
-  var best = null, q = c.pl2; UPG[q.need[0]].vals.forEach(function (v) { var sp = q.speed + v, L = landing(G, c, c.pos + sp), h = cornerCost(G, q.from, L, sp, q.lim), s = h > c.eng - q.heat ? -16 - sp : L - c.pos - heatW(c, 0, G) * h; if (!best || s > best.s) best = { s: s, v: v }; }); return best.v; }
+  var best = null, q = c.pl2; UPG[q.need[0]].vals.forEach(function (v) { var sp = q.speed + v, L = landing(G, c, c.pos + sp), h = cornerCost(G, q.from, L, sp, q.lim), s = h > c.eng - q.heat ? -spinLoss(G) - sp : L - c.pos - heatW(c, 0, G) * h; if (!best || s > best.s) best = { s: s, v: v }; }); return best.v; }
 function aiReact(G, c) {   /* the next reaction [id, arg], or null when done: cool, pay, tidy up, then every push that is worth its heat */
   var o = reactOpts(G, c), has = function (id) { return o.filter(function (y) { return y.id === id && y.ok; })[0]; }, now = aiWorth(G, c, 0), best = null;
   var easy = ['cool', 'adrcool', 'heat', 'scrap', 'calm'].filter(has)[0]; if (easy) return [easy];

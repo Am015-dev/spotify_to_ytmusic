@@ -11,3 +11,4 @@ Not checked by hand: Story chapters 2 to 10, a 3- or 4-player game to its end, s
 Test changed with the new rule: test/first-test.js asserted that each part shows only its own tiles; it now asserts full stalls, a full back lane, crates, workers and every kind of tile, against a normal game.
 prepush-gate: GATE PASS vale-of-banners (total 0)
 build-all --full: PASS vale-of-banners, 1/1 PASS, nothing deployed; no picture check line appeared in this run.
+Scenario run (build-all --quick) after the change: 5 of 9; red are the three missing pictures and "menu" (covered tags behind the menu window). The same four were red before.

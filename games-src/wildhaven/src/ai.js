@@ -193,7 +193,7 @@ var WHAI = (function () {
   function planMoves(G, s, L) {
     var p = G.pl[s], rp = readyProj(G, s);
     if (!rp) return null;
-    var at = slot(p, 'assoc'), mods = (p.venom.assoc || 0) + (p.constr.assoc || 0);
+    var at = slot(p, 'assoc'), mods = p.constr.assoc ? 2 : 0;
     var fire = L.filter(function (m) { return m.t === 'act' && m.a === 'assoc' && at + m.x - mods >= rp.cost; }).sort(function (a, b) { return a.x - b.x; });
     if (fire.length) return [fire[0]];
     var push = L.filter(function (m) { return (m.t === 'act' || m.t === 'xtok') && m.a !== 'assoc' && slot(p, m.a) > at; });
@@ -226,7 +226,7 @@ var WHAI = (function () {
     return false;
   }
   function noWeakBuild(G, s, L) {
-    var p = G.pl[s], at = slot(p, 'build'), mods = (p.venom.build || 0) + (p.constr.build || 0), ok = {};
+    var p = G.pl[s], at = slot(p, 'build'), mods = p.constr.build ? 2 : 0, ok = {};
     var R = L.filter(function (m) {
       if (m.t !== 'act' || m.a !== 'build') return true;
       var str = at + m.x - mods; if (str >= W.wbs) return true;

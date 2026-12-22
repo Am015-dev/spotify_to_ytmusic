@@ -63,7 +63,7 @@ button.pw{touch-action:none;cursor:grab;transition:transform .18s cubic-bezier(.
 .pl>em{font-style:normal;line-height:1.12;text-wrap:balance}.lvl{font-style:normal;background:var(--sand2);border-radius:8px;padding:0 .45em}
 .cell.no .pl{background:#f8efdd;box-shadow:inset 0 0 0 1.500px var(--line)}.cell.no .pic{filter:saturate(.35);opacity:.62}.cell.none .pl{background:transparent;box-shadow:inset 0 0 0 1.500px var(--sand2)}.cell.none .pic{opacity:.28}
 .cell.done .pl{background:var(--okbg)}.cell.lit .pl{background:var(--litbg);box-shadow:0 0 0 3px var(--lit)}.cell.lit small{color:var(--ok);font-weight:700}.cell.idea .pl{box-shadow:0 0 0 3px #d39a1e}.cell.open .pl{box-shadow:0 0 0 3px var(--ink)}.cell.ring .pl{box-shadow:0 0 0 4px var(--lit)}
-.cell>.st{position:absolute;left:4px;right:4px;top:4px}.cell.has .pic,.cell.idea .pic{opacity:.5}.later{color:var(--soft);text-align:center}
+.cell>.st{position:absolute;left:4px;right:4px;top:4px}.cell.has .pic,.cell.idea .pic{opacity:.5}#say .aimt{font-weight:700;font-size:1.12em}/* first game: explained on a later day = a little quieter; what wins is lit on day 1 */.cell.soft:not(.ring,.idea) .pl{opacity:.78}.cell.aim .pl,.sb.aim{box-shadow:0 0 0 3px #e0a526,0 0 14px rgba(224,165,38,.7)}@media (max-width:760px){.sb.aim{border-radius:8px;background:#fff3cf}}
 /* stores */
 #stores{display:flex;gap:8px}.store{background:var(--paper);border-radius:12px;display:flex;align-items:center;gap:5px;padding:3px 10px;min-height:44px;box-shadow:0 1px 3px rgba(60,45,30,.16)}.store b{font-variant-numeric:tabular-nums}.store em{font-style:normal;color:var(--ok);font-weight:700}
 /* explanations */
