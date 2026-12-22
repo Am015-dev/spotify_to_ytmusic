@@ -254,10 +254,12 @@ function renderFelt(v) {
     const slot = h('div.tslot' + (act === s ? '.turn' : '') + (winS === s ? '.winner' : ''), { 'data-seat': s, style: 'left:' + x + 'px;top:' + y + 'px;width:' + geo.cw + 'px;height:' + geo.ch + 'px' });
     const pl = shown.find(p => p.s === s);
     if (!pl && !isPh()) slot.append(h('span.pln.empty', pname(s)));   // PC: every place at the table is visible and named before anyone plays
-    if (pl) { const tc = h('div.tc', { 'data-px': 'card', 'data-id': pl.c, 'data-pk': 't:' + pl.c, 'data-seat': s, role: 'img', 'aria-label': pname(s) + ' played ' + cname(pl.c) }); tc.append(cardN(pl.c, 80)); slot.append(tc, h('span.pln', pname(s))); }
+    if (pl) { const tc = h('div.tc', { 'data-px': 'card', 'data-id': pl.c, 'data-pk': 't:' + pl.c, 'data-seat': s, role: 'img', 'aria-label': pname(s) + ' played ' + cname(pl.c) }); tc.append(cardN(pl.c, 80)); slot.append(tc); if (winS !== s) slot.append(h('span.pln', pname(s))); }
     if (winS === s) { const lan = UI.fz.plays.some(p => p.s === s && suitOf(p.c) === 4); slot.append(h('span.wtag', pname(s) === 'You' ? 'You win!' : pname(s) + ' wins', lan ? h('i', '★') : null)); }
     slots.append(slot);
   }
+  { const w = slots.querySelector('.wtag');   // seats close together (3 divers on a phone): the winner tag moves above its card rather than over a name
+    if (w) { const r = w.getBoundingClientRect(); if ([...slots.querySelectorAll('.pln')].some(e => { const q = e.getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; })) w.classList.add('up'); } }
   renderLead(lead, pile, v);
 }
 function renderLead(lead, pile, v) {
@@ -442,6 +444,7 @@ function renderActs(v) {
   const pr = $('#prompt'), ac = $('#acts'); if (!pr || !ac) return;
   const M = actModel(v); pr.className = (M.cls || '') + (M.warn ? ' warn' : '');
   if (UI.warn && Date.now() < UI.warn.until) { M.p = UI.warn.t; M.warn = 1; pr.className = (M.cls || '') + ' warn'; }
+  if (UI.hold) M.p = UI.hold;
   pr.textContent = M.p || '';
   const tr = $('#table'); if (tr) tr.classList.toggle('myturn', M.cls === 'mine');
   { const pl = $('#pile'); ac.classList.toggle('wide', !(G.phase === 'play' && iMustAct() && !UI.busy ) && !(pl && pl.childNodes.length)); }

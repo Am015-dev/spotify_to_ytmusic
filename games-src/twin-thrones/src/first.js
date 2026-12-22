@@ -10,7 +10,7 @@
     3: [{ xs: [-1, 1], up: 1 }, { xs: [-2, 0, 2], up: 0 }, { xs: [-3, -1, 1, 3], up: 1 }, { xs: [-4, -2, 0, 2, 4], up: 1 }]
   };
   var NAMES = {
-    1: [['Throne Palace'], ['Sky Obelisk', 'Council Hall'], ['Wayside Shrine', "Speaker's Podium", 'Brewhouse'], ['Open Stage', 'Roadside Inn', "Judges' Hall", 'Bathhouse']],
+    1: [['Council Hall'], ['Throne Palace', 'Sky Obelisk'], ["Judges' Hall", 'Bathhouse', 'Wayside Shrine'], ['Roadside Inn', 'Brewhouse', 'Open Stage', "Speaker's Podium"]],
     2: [['Terrace Gardens', 'Grand Port', 'Hall of Many Gods'], ['Trade Chamber', 'Kiln Yard', 'Caravan Post', 'Drying Rack'], ['Timber Stand', 'Mud Basin', 'Rock Face', 'Glassblower', 'Sawpit']],
     3: [['Planetarium', 'Arsenal'], ['War Pavilion', 'Herbarium', 'Armory'], ['Parade Ground', 'Star Gazers', 'Chart Room', 'City Wall'], ['Remedy Shop', 'Lookout', 'Herb Garden', 'Scribe Room', 'Weights Hall']]
   };
