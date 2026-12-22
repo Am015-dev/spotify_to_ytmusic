@@ -373,5 +373,33 @@ test('order: Regions of the current Root card',()=>{
   eq(solo.order(),[1,0,2],'order of ROOT[2]');
 });
 
+// ---- engine hooks: the first Spring, played by first legal moves
+
+test('first Spring: Bramble bids a seed, places 3 face-down cards and a Herald; invariants hold',()=>{
+  for(let seed=1;seed<=30;seed++){
+    const G=TB.newGame({players:[{faction:'clans',name:'Reedfolk'}],seed});
+    const s=G.sim.s;
+    let n=0;
+    while(G.phase!=='summer'&&n++<2000){
+      const p=TB.pending(G);
+      if(!p)throw new Error('seed '+seed+': no pending question before summer');
+      const mv=TB.moves(G,p.seats[0]);
+      if(!mv.length)throw new Error('seed '+seed+': no legal move for seat '+p.seats[0]);
+      const r=TB.apply(G,mv[0]);
+      if(!r.ok)throw new Error('seed '+seed+': apply failed '+r.err);
+      const E=TB.invariants(G);
+      if(E.length)throw new Error('seed '+seed+': '+E.join('; '));
+    }
+    if(G.phase!=='summer')throw new Error('seed '+seed+': never reached summer');
+    const P=G.pl[s];
+    ok(P.ks.some(T=>T)||G.sim.used.length>0,'seed '+seed+': no Kingdom Card and no used seed');
+    for(let r=0;r<3;r++){
+      const mine=G.reg[r].down.filter(id=>id>=0&&Math.floor(id/100)===s);
+      eq(mine.length,1,'seed '+seed+': Region '+r+' face-down cards of the Bramble');
+    }
+    ok(P.herald>=0&&P.herald<6,'seed '+seed+': Herald placed at '+P.herald);
+  }
+});
+
 console.log('solo tests: '+passed+' passed, '+failed+' failed');
 process.exit(failed?1:0);
