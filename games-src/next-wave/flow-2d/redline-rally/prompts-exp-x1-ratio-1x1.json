@@ -1,0 +1,28 @@
+{
+ "box": "x1",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x1-portrait-remy",
+   "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos. A driver badge: head and shoulders of a cheerful driver in a yellow rain hood and goggles with raindrops around, inside a cream ringed circle. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x1-car-tangerine",
+   "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos. A small vintage open racing car seen exactly from the side, bright tangerine orange body, two round wheels, facing right. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x1-icon-ice",
+   "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos. A simple game icon: a single blue snowflake shape melting into a cool drop. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ],
+ "skipped": [
+  "circuits and circuit cards: race circuits are drawn as clean geometry",
+  "flooded, tunnel and gravel spaces: road surface drawn on the circuit",
+  "speed, start, heat, stress and sponsor cards: equal to base pictures or share the new family picture",
+  "event cards: rule text cards",
+  "score pad, player mat and gear stick: no picture"
+ ]
+}

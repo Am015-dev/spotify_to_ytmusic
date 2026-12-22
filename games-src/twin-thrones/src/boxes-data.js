@@ -2,7 +2,8 @@
 (function () {
   var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./data.js') : TT;
   // sum: what it changes, said on the title. mark: the sign on every piece of the box
-  D.BOXES = { x3: { nm: 'The High Gods', sum: 'Choose gods in Age I, call on them later.' }, x6: { nm: 'The Assembly', sum: 'Win the six halls, and plot in secret.' } };
+  D.BOXES = { x3: { nm: 'The High Gods', sum: 'Choose gods in Age I, call on them later.' }, x6: { nm: 'The Assembly', sum: 'Win the six halls, and plot in secret.' }, x5: { nm: 'Playing Alone', sum: 'A leader plays by cards and pays nothing. Very hard.', alone: 1 },
+    x1: { nm: 'World Fair', sum: 'One more wonder: build from the far row.' }, x2: { nm: 'Harbour Torch', sum: 'One more wonder: open the cards left out.' }, x7: { nm: 'The Echo', sum: 'One more plot, for The Assembly.', needs: 'x6' }, x4: { nm: 'Two Pictures', sum: 'New pictures for Sky Tomb and Archive of Dust.' } };
   function cost(s) { var K = { W: 'wood', C: 'clay', S: 'stone', G: 'glass', P: 'papyrus' }, o = {}; s.split(' ').forEach(function (t) { o[K[t[0]]] = +t.slice(1); }); return o; }
   function add(list, o) { list.push(o); D.BYID[o.id] = o; return o; }
   D.XCARDS = []; D.XWONDERS = []; D.XTOKENS = []; D.GODS = [];
@@ -84,9 +85,27 @@
   T('x6', 't-purse', 'Open Purse', 'Speakers and plotters cost you nothing');
   T('x6', 't-net', 'Wide Net', 'When a plotter draws two plots, keep both');
 
+  // ---- x5 Playing Alone: five leaders and twelve decision cards. own = the leader's colour; sign: gives another turn to the leader who has it
+  D.LEADERS = [
+    { id: 'l-marshal', nm: 'The Marshal', col: 'purple', signs: [], tokens: ['t-strategy'] },
+    { id: 'l-lawgiver', nm: 'The Lawgiver', col: 'yellow', signs: ['ring'], tokens: ['t-economy'], late: 5 },
+    { id: 'l-river', nm: 'The River Queen', col: 'blue', signs: ['peak'], tokens: ['t-philosophy', 't-agriculture'] },
+    { id: 'l-sage', nm: 'The Sage', col: 'grey', signs: ['ring'], tokens: ['t-law', 't-mathematics'] },
+    { id: 'l-caravan', nm: 'The Caravan Queen', col: 'brown', signs: ['ring', 'peak'], tokens: ['t-economy'] }];
+  D.LEADERS.forEach(function (l) { l.stem = l.id; D.BYID[l.id] = l; });
+  D.DECISIONS = [['right', 'green', 'red', 'own'], ['right', 'green', 'red', 'own'], ['right', 'green', 'red', 'own'], ['right', 'red', 'green', 'own'], ['right', 'red', 'green', 'own'], ['right', 'own', 'red', 'green', 'peak'],
+    ['left', 'green', 'red', 'own'], ['left', 'red', 'green', 'own'], ['left', 'red', 'green', 'own'], ['left', 'red', 'green', 'own'], ['left', 'green', 'red', 'own'], ['left', 'own', 'green', 'red', 'ring']].map(function (q) { return { from: q[0], cols: q.slice(1, 4), sign: q[4] || '' }; });
+
+  // ---- the single cards. The build cost of the World Fair is not public: ours is that of Marble Barrow, the wonder nearest to it (2 points and a free card)
+  W('x1', 'w-worldfair', 'World Fair', 'C2 G2 P1', { vp: 2, ask: ['back'] }, '2 points, build a card of the far row free');
+  W('x2', 'w-torch', 'Harbour Torch', 'W1 C1 S1 G1 P1', { vp: 5, ask: ['lots'] }, '5 points. Of the 3 cards left out, you build 1, the rival 1');
+  plot('echo', 'The Echo', ['echo'], 'Do again what any used plot did, yours or the rival\'s', 'x7');
+  // the same two wonders with another picture: they take the place of the first ones
+  var again = {}; ['w-sky-tomb', 'w-archive-of-dust'].forEach(function (id) { var o = {}, b = D.BYID[id]; for (var k in b) o[k] = b[k]; o.id = o.stem = id + '-b'; o.x = 'x4'; again[id] = D.BYID[o.id] = o; });
+
   // what the sets hold with the boxes of x switched on
   function of(list, x) { return list.filter(function (o) { return x && x[o.x]; }); }
-  D.wondersOf = function (x) { return D.WONDERS.concat(of(D.XWONDERS, x)); };
+  D.wondersOf = function (x) { return (x && x.x4 ? D.WONDERS.map(function (w) { return again[w.id] || w; }) : D.WONDERS).concat(of(D.XWONDERS, x)); };
   D.tokensOf = function (x) { return D.TOKENS.concat(of(D.XTOKENS, x)); };
   if (typeof module !== 'undefined') module.exports = D;
 })();

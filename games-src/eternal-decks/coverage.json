@@ -938,7 +938,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. 2 players: nothing of the second colour but its stone and its second own p",
+     "rule": "F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. The colours are the players' own choice (option `bright`); two players get",
      "state": "in",
      "test": "rules-test.js F3s",
      "source": "BOOK"

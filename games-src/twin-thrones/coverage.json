@@ -565,9 +565,10 @@
     {
      "what": "Wonder card, 2 points",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js T1"
     },
     {
      "what": "Its build cost",
@@ -575,7 +576,7 @@
      "ours": 0,
      "state": "not public",
      "source": "FORUM",
-     "note": "searched retailer pages, fan database listings, publisher site results: not found"
+     "note": "searched the publisher's leaflet (effect and points only, no cost), retailer pages, fan listings; ours has the cost of the nearest wonder, 2 clay 2 glass 1 papyrus"
     }
    ],
    "rules": [
@@ -583,18 +584,17 @@
      "rule": "12 wonders in the draft pool",
      "change": "13th wonder joins the pool",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js T1",
      "source": "FORUM"
     },
     {
      "rule": "Only uncovered cards can be taken",
      "change": "When built: take one card from the row farthest from being free, even if covered, and build it free",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM",
-     "note": "sources disagree whether that is the top or the bottom row"
+     "state": "in",
+     "test": "boxes-test.js T1",
+     "source": "BOOK"
     }
    ]
   },
@@ -607,17 +607,18 @@
     {
      "what": "Wonder card, 5 points",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js T2"
     },
     {
      "what": "Its build cost",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "the one-page leaflet shows none; searched publisher downloads and fan listings"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "boxes-test.js T2"
     }
    ],
    "rules": [
@@ -625,24 +626,24 @@
      "rule": "12 wonders in the pool",
      "change": "One more wonder joins the pool",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js T2",
      "source": "BOOK"
     },
     {
      "rule": "Cards left out in set-up never return",
      "change": "Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js T2",
      "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "5 points",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js T2",
      "source": "BOOK"
     }
    ]
@@ -690,7 +691,7 @@
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK",
+     "source": "PHOTO",
      "test": "boxes-test.js B30 B31"
     },
     {
@@ -1106,29 +1107,28 @@
     {
      "what": "First alternate picture, same as the 9-point tomb wonder",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "FORUM",
-     "note": "year not confirmed"
+     "test": "boxes-test.js T4"
     },
     {
      "what": "Second alternate picture, same as the library wonder",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "FORUM",
-     "note": "year not confirmed"
+     "test": "boxes-test.js T4"
     }
    ],
    "rules": [
     {
      "rule": "A wonder card",
-     "change": "Only the picture differs; use in place of or beside the copied wonder",
+     "change": "Only the picture differs; takes the place of the copied wonder (whether both may be in one game is not public: the simplest reading)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM",
-     "note": "whether both may be in one game: not public"
+     "state": "in",
+     "test": "boxes-test.js T4",
+     "source": "FORUM"
     }
    ]
   },
@@ -1141,97 +1141,118 @@
     {
      "what": "Leader cards",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 5,
+     "state": "in",
+     "source": "FORUM",
+     "test": "boxes-test.js S1"
     },
     {
      "what": "Decision cards",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 12,
+     "state": "in",
+     "source": "FORUM",
+     "test": "boxes-test.js S1 S12"
     },
     {
      "what": "Leaflet",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 1,
+     "state": "in",
+     "source": "FORUM",
+     "test": "boxes-sheet-test.js"
     }
    ],
    "rules": [
     {
      "rule": "2 players",
-     "change": "1 player against a paper leader",
+     "change": "1 player against a paper leader; with the base game only",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S5 S7",
      "source": "FORUM"
     },
     {
      "rule": "Coins at start",
      "change": "you 7, leader 0",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S2",
      "source": "FORUM"
     },
     {
      "rule": "Wonder draft",
      "change": "3 drawn: you 2, leader 1; twice. Leader wonders count as already built; only shields, coins, coin loss and token effects apply",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S3 S4",
      "source": "FORUM"
     },
     {
      "rule": "First player",
      "change": "Leader opens Age I and chooses to start later Ages when it may",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S2 S10",
      "source": "FORUM"
     },
     {
      "rule": "Rival turn",
      "change": "Draw a decision card: it names a direction and up to 3 card colours; leader takes the first match, else the first free card from that side, and builds it free",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM"
+     "state": "in",
+     "test": "boxes-test.js S5 S7",
+     "source": "LIST"
     },
     {
      "rule": "Guild colour",
      "change": "skipped outside Age III",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S6",
      "source": "FORUM"
     },
     {
      "rule": "Extra turns",
      "change": "a symbol on the decision card matching the leader gives another turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S8",
      "source": "FORUM"
     },
     {
      "rule": "Progress",
-     "change": "each leader starts with 1 or 2 fixed tokens; a symbol pair gives another",
+     "change": "each leader starts with 1 or 2 fixed tokens; a symbol pair gives him the first bonus token on the side of his arrow",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S2 S9",
      "source": "FORUM"
     },
     {
      "rule": "Scoring",
      "change": "as normal; one leader adds 5 points if the game reaches the end of Age III",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js S11",
      "source": "FORUM"
+    },
+    {
+     "rule": "Which side is left, and two free cards at the same spot",
+     "change": "sides seen from the chair of the player; the nearer card first",
+     "kind": "adds",
+     "state": "not public",
+     "test": "boxes-test.js S5",
+     "source": "LIST",
+     "note": "both public sources name the side but not whose view; the official file needs a login; ours is the simplest reading"
+    },
+    {
+     "rule": "Coins printed on a leader's starting token",
+     "change": "the River Queen starts with the 6 coins of her token",
+     "kind": "adds",
+     "state": "not public",
+     "test": "boxes-test.js S2",
+     "source": "LIST",
+     "note": "sources say 0 coins and list the tokens, not whether their coins are paid; ours pays them, as the token says"
     }
    ]
   },
@@ -1807,10 +1828,10 @@
     {
      "what": "Plot card: repeat a plot already revealed, yours or the rival’s",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "FORUM",
-     "note": "exact wording not public; searched publisher shop, fan database and retailer listings"
+     "test": "boxes-test.js T3"
     }
    ],
    "rules": [
@@ -1818,8 +1839,8 @@
      "rule": "16 plot cards",
      "change": "17th card joins the plot deck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js T3",
      "source": "FORUM"
     }
    ]
