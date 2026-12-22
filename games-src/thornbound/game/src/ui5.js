@@ -90,7 +90,7 @@ document.addEventListener('click',e=>{
    case 'gfx':UI.lowGfx=!UI.lowGfx;try{localStorage.setItem('tb_gfx',UI.lowGfx?'low':'high')}catch(x){}UI.mapReset=true;renderAll();renderMenu();break;
    case 'savenow':saveGame();toast('Saved. You can continue from the start screen.');try{t.textContent='Saved ✓';t.setAttribute('aria-live','polite');clearTimeout(t._sv);t._sv=setTimeout(()=>{t.textContent='Save now'},2200)}catch(e){}break;
    case 'newgame':GX.close();showStart();break;
-   case 'spd':UI.speed=+t.dataset.v;renderMenu();break;
+   case 'spd':setPace(t.dataset.v);renderMenu();break;
     case 'logall':UI.logAll=!UI.logAll;renderLog();break;
     case 'lessons':if(typeof GX!=='undefined'&&GX.close)GX.close();GXST.picker();break;
 
@@ -115,7 +115,7 @@ function renderMenu(){const el=$('#setbody');if(!el)return;
   el.innerHTML=(NET.on?'<div class="mrow"><button class="btn pri" data-a="netopen">Online lobby</button>'+(isHost()?'<button class="btn" data-a="newgame">Change setup</button>':'')+'<button class="btn" data-a="netleave">Leave the room</button></div>':'<div class="mrow"><button class="btn pri" data-a="newgame">New game / main menu</button><button class="btn" data-a="savenow">Save now</button></div>')+
        (typeof tutBtn==='function'?'<div class="mrow">'+tutBtn('btn')+'</div>':'')+(typeof GXST!=='undefined'?'<div class="mrow"><button class="btn" data-a="lessons">Lessons: learn by playing</button></div>':'')+'<div class="mrow"><span>Hints</span>'+seg('gdset',UI.guide,[['full','On'],['light','Light'],['off','Off']])+'</div>'+
    (typeof hlpInit==='function'&&(hlpInit(),typeof GXH!=='undefined')?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):'')+
-   '<div class="mrow"><span>Computer speed</span>'+seg('spd',UI.speed,[[1,'x1'],[2,'x2'],[4,'x4']])+'</div>'+
+   '<div class="mrow"><span>Rival\'s moves</span>'+seg('spd',UI.pace,[['calm','Calm'],['fast','Fast'],['tap','Wait for my tap']])+'</div>'+
    '<div class="mrow"><span>Sound</span><button class="btn" data-a="snd" aria-pressed="'+UI.sound+'">'+(UI.sound?'On':'Off')+'</button><span>Music</span><button class="btn" data-a="mus" aria-pressed="'+UI.music+'">'+(UI.music?'On':'Off')+'</button><button class="btn" data-a="music">Pick the songs…</button></div>'+
    (()=>{let c='default';try{c=localStorage.getItem('tb_back')==='court'?'court':'default'}catch(e){}const st=GXC&&GXC.unlocked?GXC.unlocked().some(x=>x.type==='cardback'):false;return '<div class="mrow"><span>Card back</span><button class="btn" data-a="cback" data-v="default" aria-pressed="'+(c==='default')+'">Thorn crown</button><button class="btn" data-a="cback" data-v="court" aria-pressed="'+(c==='court')+'">Crowned stag</button>'+(st?'<span class="small">An unlocked story back is used while you have one.</span>':'')+'</div>'})()+
    '<div class="mrow"><span>Graphics</span><button class="btn" data-a="gfx" aria-pressed="'+!!UI.lowGfx+'">'+(UI.lowGfx?'Low (fast)':'High')+'</button>'+(window.PerfHUD?PerfHUD.buttonsHTML('btn'):'')+'</div>'+
@@ -152,7 +152,7 @@ const RULES_HTML=()=>`<div class="rules">
 </ol>
 <h3>Locations</h3><ul><li><b>Bell Tower</b> +2 and Govern with a card from hand or the table (every other card in that Council is discarded).</li><li><b>Standing Stones</b> no Influence, Journey and gain 1 extra Lore.</li><li><b>Market Cross</b> no Influence, claim the Kingdom's Favour.</li><li><b>Broken Shield</b> +3, nothing else.</li><li><b>Wishing Well</b> +1 and put up to two cards at the bottom of your deck.</li><li><b>Ash Heap</b> +1, reshuffle your discard pile and draw up to two from it.</li></ul>
 <h3>Councils</h3><p>Cards with votes go into Councils. <b>Purse</b>: when you claim a Herald reward you may cash in your cards there for 1 Influence per vote, at most 3. <b>Veil</b>: in Autumn spread markers on locations; five on one location claims its bonus effect. <b>Bond</b>: in Autumn bring Supporters back from the map or the Lost Pile, one per vote, at least two.</p>
-<h3>Attrition</h3><p>If you must draw and your deck is empty, your discard pile becomes your new deck and your hand size drops by one (never below 3, never above 8). A short game of 4 or 5 rounds usually hits this around round 3.</p>
+<h3>Empty deck</h3><p>If you must draw and your deck is empty, your discard pile becomes your new deck and your hand size drops by one (never below 3, never above 8). A short game of 4 or 5 rounds usually hits this around round 3.</p>
 <h3>The Kingdom's Favour</h3><p>A disc with three uses. Claim it at the Market Cross. While you hold it you may use your faction's Favour action; each use spends one of three charges.</p>
 <h3>Reading your cards</h3><p>Top left: Strength. Top right: the Lore cost (Site of Power cards only). Bottom line: votes and lore. Invulnerable cards cannot be eliminated, Resilient cards go to the discard instead of the Lost Pile, Pathfinder cards go to the discard when used for a Journey.</p>
 <h3>Kept simple</h3><p>There is no solo mode and no advanced setup. Starting hand size is 6, and a few trait icons are read from the card text.</p>

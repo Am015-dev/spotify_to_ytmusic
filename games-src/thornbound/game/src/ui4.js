@@ -57,7 +57,7 @@ function renderDeskRoad(){const el=$('#road');if(!el)return;
   const h='<h4 class="dk-h">The Great Road</h4>'+row;if(el._h!==h){el._h=h;el.innerHTML=h}}
 // ---------------------------------------------------------------- the seats: score, hand and the face-down bid, along the top
 function renderRivals(){const el=$('#rivals');if(!el)return;if(!G||!UI.V)return;const V=UI.V;
-  const act=G.q?new Set(G.q.seats):new Set();const me=vs();const n=G.np;
+  const K=rivalMarks();const act=G.q?new Set(G.q.seats):new Set();const me=vs();const n=G.np;
   const top=Math.max(...V.pl.map(p=>p.inf));const lead=V.pl.filter(p=>p.inf===top).length===1&&top>0;
   const ev=UI.card&&UI.card.kind==='event'&&UI.card.ev.t==='bids'?UI.card:null;
   const bidNow=G.q&&G.q.kind==='bid';UI._bidSeen=UI._bidSeen||{};if(UI._bidRound!==G.round){UI._bidRound=G.round;UI._bidSeen={}}
@@ -73,7 +73,7 @@ function renderRivals(){const el=$('#rivals');if(!el)return;if(!G||!UI.V)return;
       else bc='<span class="bidc back'+(isNew?' new':'')+'" data-b="'+FK[P.fac]+'" aria-label="Face-down bid"></span>'}
     const sb=P.supp&&P.supp.b?'<span class="rv-s" title="Supporters at home" aria-label="'+P.supp.b+' Supporters at home">'+pawnSVG(fcol(s),P.supp.b,34)+'</span>':'';
     return '<button class="rv'+(s===me?' me':'')+(turn?' turn':'')+'" data-a="rival" data-s="'+s+'" style="--fc:'+kfac.main+'" aria-label="'+esc(P.name)+': '+P.inf+' influence, '+P.hand.length+' cards in hand. Tap for details">'+
-      '<span class="rv-e">'+TBKit.tokenSVG('influence',{faction:fk(s)},34)+'</span><span class="rv-t"><b>'+(s===me&&(NET.on||humans().length===1)?'You':esc(shortName(s).replace(' (you)','')))+(lead&&P.inf===top?' <span class="rv-l" title="In the lead">'+(UI.lowGfx?ico('crown'):'<img class="rv-crown" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" onerror="this.remove()">')+'</span>':'')+'</b></span>'+(bc||sb)+'<span class="rv-n" data-s="'+s+'">'+P.inf+'</span>'+favs+'</button>'}).join('');
+      '<span class="rv-e">'+TBKit.tokenSVG('influence',{faction:fk(s)},34)+'</span><span class="rv-t"><b>'+(s===me&&(NET.on||humans().length===1)?'You':esc(shortName(s).replace(' (you)','')))+(lead&&P.inf===top?' <span class="rv-l" title="In the lead">'+(UI.lowGfx?ico('crown'):'<img class="rv-crown" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" onerror="this.remove()">')+'</span>':'')+'</b></span>'+(bc||sb)+(K.inf[s]?'<span class="rv-d">'+(K.inf[s]>0?'+':'\u2212')+Math.abs(K.inf[s])+'</span>':'')+'<span class="rv-n" data-s="'+s+'">'+P.inf+'</span>'+favs+'</button>'}).join('');
   const h='<div class="race-c'+(n>2?' many':'')+(n>3?' four':'')+'">'+chips+'</div>';if(el._h!==h){el._h=h;el.innerHTML=h}}
 // ---------------------------------------------------------------- pop-ups (live in the dock zone, never over the board)
 function openPop(kind,arg){if(!G)return;if(typeof hideGloss==='function')hideGloss();UI.pop=kind;UI.popArg=arg||{};renderPop();applyHl();if(typeof bfFinger==='function')bfFinger();if(typeof sfx==='function')sfx('tap')}
