@@ -55,7 +55,7 @@ def main():
     for l in lines: print(l)
     if '--md' in sys.argv:
         o = ['# Wildhaven art map', '',
-             'Every picture is reused repo art (resized, webp). Ids are research ids; subject = picture subject. Regenerate with `python3 games-src/wildhaven/check-art.py --md`.', '',
+             'Card pictures are 1890s engraved plates from public-domain natural history books (archive.org item/page in the source column), printed in one brown ink; the rest is reused repo art. Ids are research ids; subject = picture subject. Regenerate with `python3 games-src/wildhaven/check-art.py --md`.', '',
              '## Proof', ''] + ['- ' + l for l in lines] + ['']
         names = {'animal': 'Animals (a-<id>)', 'sponsor': 'Sponsors (s-<id>)', 'project': 'Conservation projects (p-<id>)',
                  'final': 'Final scoring (f-<id>)', 'university': 'Universities (u-<id>)', 'partner_zoo': 'Partner zoos (z-<id>)',
