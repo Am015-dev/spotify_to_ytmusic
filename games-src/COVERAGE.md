@@ -106,7 +106,7 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | The jubilee box | 0 of 49 | 0 of 27 | 0 | 76 | 0 | 0 | not started |
 | hollowbough | The mountain box | 0 of 61 | 0 of 22 | 0 | 83 | 0 | 0 | not started |
 | hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
-| hollowbough | The railway box | 0 of 89 | 0 of 19 | 0 | 0 | 107 | 1 | not started |
+| hollowbough | The railway box | 0 of 94 | 0 of 28 | 0 | 122 | 0 | 0 | not started |
 | hollowbough | The misty wood box | 0 of 92 | 0 of 28 | 0 | 0 | 117 | 3 | not started |
 | hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |

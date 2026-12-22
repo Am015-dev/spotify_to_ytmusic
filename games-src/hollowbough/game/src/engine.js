@@ -8,7 +8,7 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
-if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
+if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
