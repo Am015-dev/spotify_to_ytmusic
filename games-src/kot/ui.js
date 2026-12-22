@@ -92,9 +92,12 @@ function renderLegend(){document.getElementById('legend').innerHTML=[
   .map(([f,t])=>faceSVG(f)+`<span>${t}</span>`).join('')}
 
 // ---------- modal ----------
+// The title is drawn once, by the TITLE_READY=true;render() line at the end of dev.js, after every game script has defined its buttons.
+// Until then, render() (called by boot3D, flat3, rAF/timer callbacks) keeps the modal hidden: no half title.
+let TITLE_READY=false;
 function renderModal(){const m=document.getElementById('modal');
   if(NET.on&&NET.inLobby){m.classList.remove('hidden');m.innerHTML=lobbyHTML();return}
-  if(UI.info){m.classList.remove('hidden');m.innerHTML=startScreen();return}
+  if(UI.info){if(!TITLE_READY){m.classList.add('hidden');m.innerHTML='';return}m.classList.remove('hidden');m.innerHTML=startScreen();return}
   renderChoice(!(UI.stats&&G&&G.winner));
   if(UI.stats&&G&&G.winner){m.classList.remove('hidden');m.innerHTML=statsHTML();return}
   m.classList.add('hidden');m.innerHTML=''}
@@ -113,13 +116,11 @@ function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try
   return `<div class="dlg start" role="dialog" aria-modal="true"><h2>Crown City Smash</h2>
    <p class="lede">Giant monsters brawl for Crown City. First to <b>20 ★</b> wins.</p>
    <div class="acts" style="margin:.5rem 0">
-    ${typeof tutBtn==='function'&&tutFirst()?tutBtn('btn').replace('<button ','<button data-a="offeryes" '):''}
     <button class="btn primary big" data-start="solo" data-a="start"><span>▶ Play now (recommended)</span><small>You vs ${UI.n-1} computer monster${UI.n>2?'s':''}</small></button>
-    ${typeof campStartBtn==='function'?campStartBtn():''}
-    ${typeof tutBtn==='function'&&!tutFirst()?tutBtn('btn').replace('<button ','<button data-a="offeryes" '):''}
-    ${saved&&!saved.winner&&saved.pl?`<button class="btn" data-start="load">Continue saved game<small>Round ${saved.turn}, ${saved.pl.length} monsters</small></button>`:''}
+    ${tutBtn('btn big').replace('<button ','<button data-a="offeryes" ')}
+    ${campStartBtn()}
    </div>
-   <details class="custom" ${UI.custOpen?'open':''}><summary>Customise ▸ <span class="small muted">rules, expansions, players, other ways to play</span></summary>
+   <details class="custom" ${UI.custOpen?'open':''}><summary>Options ▸ <span class="small muted">rules, expansions, players, other ways to play</span></summary>
    <p style="margin:.3rem 0 .2rem"><b>Your monster</b> <span class="small muted">(tap to choose)</span></p>
    <div class="monpick">${pool.map(k=>`<button class="${UI.mon===k?'on':''}" data-mon="${k}" title="${esc(MONS[k].d)}">${monPic(k)}<span>${esc(MONS[k].n)}${MONS[k].x?' ':''}</span></button>`).join('')}</div>
    <p class="small muted" style="margin:.2rem 0">${esc(MONS[UI.mon].n)}: ${esc(MONS[UI.mon].d)}.</p>
@@ -134,6 +135,10 @@ function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try
     <button class="btn" data-start="hot">Everyone on one screen<small>${UI.n} players take turns on this device.</small></button>
     <button class="btn" data-start="ai">Watch the computer play<small>A quick way to see the rules in action.</small></button>
    </div>${onlineBlock()}</details>
+   <div class="acts" style="margin:.5rem 0">
+    <button class="btn" data-gx="dr-rules"><b>Rules</b><small>How to play and what each dice face does</small></button>
+    ${saved&&!saved.winner&&saved.pl?`<button class="btn" data-start="load">Continue saved game<small>Round ${saved.turn}, ${saved.pl.length} monsters</small></button>`:''}
+   </div>
    <p class="small muted">The names, card text and art are original, for copyright reasons. The rules follow the published rulebook.</p></div>`}
 function rulesHTML(){return `<div>
   <h3>How a turn works</h3><ol class="hat"><li>Roll the dice, up to 3 times.</li><li>Tap dice to keep them. Roll the rest.</li><li>Tap SMASH! to use the dice.</li><li>Buy a power card with ⚡, or skip.</li><li>Tap End turn.</li></ol>

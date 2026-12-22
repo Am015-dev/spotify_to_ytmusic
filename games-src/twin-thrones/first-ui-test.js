@@ -22,7 +22,7 @@ async function run(b, [W, H], seed) {
       ok(/\d/.test(s.win) && (/Next: /.test(s.win) || /This game is over/.test(s.win)) || /won (by war|with six)/.test(s.win), 'stage window without numbers or Next: ' + s.win); ok(!/★|☆/.test(s.win), 'stars'); Z.games++; Z.taps++;
       if (seed === 2 && s.stage === 1) { await T('[data-first-skip]'); await pause(150); const w = await idle(); ok(w.stage === 2 && /played on for you/.test(w.win), 'I know this did not finish stage 2'); const c = JSON.parse(w.G).players.map(q => q.cards.length); ok(c[0] > 6 && c[1] > 6, 'cities not filled ' + c); }
       if (s.stage === 3 && !stopped) { stopped = true; await T('[data-first-stop]'); await pause(200); ok(await p.evaluate(() => { const e = document.querySelector('#start'); return !!e && !e.hidden; }), 'Stop here did not go to the title'); await T('[data-first-go]'); await pause(150); const w2 = await idle(); ok(w2.stage === 3 && /This game is over/.test(w2.win || ''), 'First game on the title did not show the stage 3 window again'); }
-      await T('[data-first-next]'); await pause(120); if (s.stage === 2 || s.stage === 3 && !s.draft) turnKey = ''; continue;
+      await T('[data-first-next]'); await pause(120); ok(!(await p.locator('#again').count()), 'Show again offers a turn of the last stage'); if (s.stage === 2 || s.stage === 3 && !s.draft) turnKey = ''; continue;
     }
     if (s.stage === 4 && !s.draft && ++full > 3) break;
     const key = s.stage + ':' + s.n; if (key !== turnKey) { turnKey = key; turnTexts = new Set(); } turnTexts.add(s.line); ok(turnTexts.size <= 2, 'more than 2 texts in a turn'); Z.texts.add(s.line);

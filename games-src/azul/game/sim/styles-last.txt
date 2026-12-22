@@ -1,0 +1,9 @@
+I play \ rival    greedy  columns  careful  spoiler  colours
+plain               66%      55%      55%      51%      56%
+block it            67%      57%      53%      51%      57%
+end early           65%      54%      51%      46%      57%
+long racks          61%      52%      51%      49%      53%
+many colours        59%      53%      52%      46%      55%
+clean floor         61%      52%      53%      44%      53%
+columns             61%      53%      53%      49%      55%
+best plan against greedy: block it or plain or end early; columns: block it or plain or end early; careful: plain or block it or clean floor; spoiler: plain or block it or long racks; colours: end early or block it or plain  (1000 games per cell)

@@ -5,7 +5,7 @@
 // to its slot, other divers' cards fly from their portrait, a finished trick is swept to the winner. Sprites only mirror what the DOM shows,
 // so hidden hands stay hidden: a sprite exists only for a card the DOM shows face up.
 const PX = { on: false, app: null, q: 'high', res: 1, kind: '', B: null, cv: null, L: {}, objs: new Map(), tweens: [], parts: [], tex: {}, img: {}, faceP: {}, dirty: true, t: 0, last: 0, err: '', ready: false, raf: 0, nPlay: 0, nSweep: 0 };
-const PXQ = { high: { pr: 2, fx: 1, blur: true, parts: 1, bub: 1 }, medium: { pr: 1.5, fx: .55, blur: false, parts: .5, bub: .6 }, low: { pr: 1.5, fx: 0, blur: false, parts: 0, bub: 0 } };
+const PXQ = { high: { pr: 3, fx: 1, blur: true, parts: 1, bub: 1 }, medium: { pr: 3, fx: .55, blur: false, parts: .5, bub: .6 }, low: { pr: 2.5, fx: 0, blur: false, parts: 0, bub: 0 } };
 const pxRM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 function gfxAuto() { const n = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4, ph = isPh(); if (n <= 2 || mem <= 2) return 'low'; if (PX.soft) return 'low'; return ph ? 'medium' : 'high'; }
 function gfxPref() { return UI.prefs.gfx || 'auto'; }
@@ -85,7 +85,7 @@ function svgImgP(svg) { return pxLoadImg('data:image/svg+xml;charset=utf-8,' + e
 // a card face at w CSS px, drawn straight on a canvas (no SVG decoding, so it is ready at once): paper, frame, the painted emblem, crisp numerals
 const FACEC = [[.10, .92, .03, .92], [.075, .972, .029, .9665], [.055, .945, .01, .935], [.10, .90, .055, .935], [.04, .955, .005, .96]];   // per suit: the card area (x0,x1,y0,y1 as fractions) inside each painting's ragged paper edge
 function pxFace(id, w) {
-  const r = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), key = id + '|' + w + '|' + r;   // faces are always drawn at the screen's own sharpness (2x phones), whatever the graphics level
+  const r = Math.min(3, Math.max(1, window.devicePixelRatio || 1)), key = id + '|' + w + '|' + r;   // faces are always drawn at the screen's own sharpness (3x phones), whatever the graphics level
   if (PX.tex['f:' + key]) return PX.tex['f:' + key];
   const s = suitOf(id), v = valOf(id), lan = s === 4, su = D.suits[s], H = Math.round(w * 1.4);
   const c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(H * r); const x = c.getContext('2d'); x.scale(r, r);

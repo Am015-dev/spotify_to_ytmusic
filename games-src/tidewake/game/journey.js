@@ -9,7 +9,7 @@ const P=Object.assign({L:0,ex:1,v:{},met:{},got:[],look:{}},lsGet('tw_journey',{
 let sel=null,water=null,view='map',ease=false;
 const index=id=>VOYAGES.findIndex(v=>v.id===id),byId=id=>VOYAGES[index(id)],rec=id=>P.v[id]||{},won=id=>rec(id).full!=null||rec(id).base!=null;
 const open=i=>i<=0||won(VOYAGES[i-1].id)||(rec(VOYAGES[i-1].id).lost||0)>=2||won(VOYAGES[i].id);   // two losses open the next voyage: losing never blocks
-const next=()=>{const i=VOYAGES.findIndex((v,k)=>!won(v.id)&&open(k)&&!(open(k+1)&&k<19&&(rec(v.id).lost||0)>=2));return i<0?VOYAGES.findIndex(v=>!won(v.id)):i};
+const next=()=>{const i=VOYAGES.findIndex((v,k)=>!won(v.id)&&open(k)&&!(k<19&&open(k+1)&&(rec(v.id).lost||0)>=2));return i<0?VOYAGES.findIndex(v=>!won(v.id)):i};
 const cur=()=>{const n=next();return n<0?19:n};
 function line(){const n=next();return n<0?'The Far Light burns':n===0&&!rec('v1').lost?'Carry the flame to the Far Light':`Voyage ${n+1} of 20`}
 const goalOf=(v,o)=>v.alone?`Stay afloat for ${o.goalTurns} turns.`:v.team?'Be the last team afloat.':'Be the last junk afloat.';

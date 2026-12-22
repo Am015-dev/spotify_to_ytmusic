@@ -56,6 +56,9 @@ function p2Sum(T,f){const p=JSON.parse(f.g).pl[T.s],h=T.hits,key=h.find(x=>x.s!=
 function storyGear(){if(G.phase!=='setup'||G.mode==='net'||!p2Anim()||PB.skip)return false;const me=PB.me=mySeat();PB.sim=1;const n0=G.ln||0;let n=0;
   try{for(;n<200&&G.phase==='setup'&&!P(sideToAct()).human;n++){const s=sideToAct(),m=aiMove(s);if(!m||!performMove(m,s).success)break}}finally{PB.sim=0}
   if(!n)return false;const h=G.log.filter(l=>l.n>n0&&p2Hit(l,me)).reverse();
+  // rivals who gained a level unseen: up to two, oldest first, shown without waiting
+  const up=G.log.filter(l=>l.n>n0&&l.s>=0&&l.s!==me&&/plays .+?: go(?:es)? up a level|sells .*level/.test(l.t)).reverse().slice(0,2);
+  if(up.length){up.forEach(l=>PB.q.push({s:l.s,t:l.t,g:JSON.stringify(G),fx:1e18}));PB.gid=G.gid;UI.busy=1}
   if(h.length){const a=h.find(l=>l.s!==me)||h[0];PB.gid=G.gid;PB.q.push({s:a.s,t:`${P(a.s).nm} gears up.`,g:JSON.stringify(G),fx:1e18,w:1,hurt:p2Hurt(h),sum:'',card:p2Card(a.t),tgt:me});UI.busy=1}
   return true}
 function p2Reset(){clearTimeout(PB.t);PB.tn=null;PB.q=[];PB.cur=null;PB.last=null;UI.busy=0}

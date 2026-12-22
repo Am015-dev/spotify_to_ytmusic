@@ -179,19 +179,19 @@ function renderFelt(v) {
     const pw = Math.max(120, geo.pr - geo.pl);
     pool.style.left = geo.pl + 'px'; pool.style.right = 'auto'; pool.style.width = pw + 'px'; pool.style.top = geo.top + 'px'; pool.style.height = geo.zoneH - (myMoves().some(m => m.t !== 'take') ? 60 : 0) + 'px';   // room for Pass / Done under the cards
 
-    const cols = free <= 1 ? 1 : (pw < 260 ? 2 : (free <= 4 ? 2 : 3)), tw = Math.max(86, Math.min(pw >= 700 ? 230 : (free <= 2 ? 300 : 150), Math.floor((pw - 4 - 8 * (cols - 1)) / cols)));
+    const cols = free <= 1 || (free <= 2 && pw < 500) ? 1 : (pw < 700 || free <= 4 ? 2 : 3), tw = Math.max(86, Math.min(pw >= 700 ? 230 : (free <= 2 ? 300 : 150), Math.floor((pw - 4 - 8 * (cols - 1)) / cols)));
     pool.classList.toggle('few', free <= 2);   // W764: one or two jobs left: big cards fill the centre instead of one chip on empty water
     G.tasks.forEach((t, i) => {
       if (t.owner >= 0) return; const d = TASKS[t.id], can = mineTurn && mv.some(m => m.t === 'take' && m.i === i);
-      const c = h('button.jcard' + (can ? '.glow' : (mineTurn && mv.some(m => m.t === 'take') ? '.no' : '.off')), { type: 'button', 'data-a': 'pool', 'data-i': i, 'data-key': 'job' + i, style: 'width:' + tw + 'px', 'aria-label': d.s + ', difficulty ' + jobDiff(i) + (can ? '' : ', not available') });
+      const c = h('button.jcard' + (can ? '.glow' : (mineTurn && mv.some(m => m.t === 'take') ? '.no' : '.off')), { type: 'button', 'data-a': 'pool', 'data-i': i, 'data-key': 'job' + i, style: 'width:' + tw + 'px', 'aria-label': jobText(i) + ' Difficulty ' + jobDiff(i) + (can ? '' : ', not available') });
       const dd = h('span.dd', ...Array.from({ length: jobDiff(i) }, () => h('i')));
-      c.append(h('b', d.s), dd);
+      c.append(h('b', jobText(i)), dd);
       if (!d.cap) c.append(h('span.nocap', { title: 'Not for the Captain', html: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke-width="2.4"/><path d="M6 6L18 18" stroke-width="2.4"/></svg>' }));
       pool.append(c);
     });
     // W764: jobs already taken this dive stay in the centre, dimmed, with who took them, so the whole job set is visible at a glance
     const tk = G.tasks.map((t, i) => [t, i]).filter(x => x[0].owner >= 0);
-    if (tk.length) { const row = h('div.tjobs'); tk.forEach(([t]) => row.append(h('div.tjob', h('span.tav', { html: avatarS(t.owner, 40) }), h('b', TASKS[t.id].s), h('span.who', pname(t.owner))))); pool.append(row); }
+    if (tk.length) { const row = h('div.tjobs'); tk.forEach(([t]) => row.append(h('div.tjob', h('span.tav', { html: avatarS(t.owner, 40) }), h('b', jobText(G.tasks.indexOf(t))), h('span.who', pname(t.owner))))); pool.append(row); }
     return renderLead(lead, pile, v);
   }
   { let tp = $('#tpad'); if (!tp) { tp = h('div#tpad', { 'aria-hidden': 'true' }); felt.insertBefore(tp, felt.firstChild); }
@@ -336,7 +336,7 @@ function actModel(v) {
       if (A.mode === 'free') M.p = 'Take your jobs, then tap Done.';
       else if (A.mode === 'hardfirst') M.p = 'Take the hardest job first.';
       else if (A.mode === 'split') M.p = 'Share the jobs fairly.';
-      else M.p = G.players[act] && G.players[act].helper ? 'Tap a job for the drone.' : 'Tap a job to take it.';
+      else M.p = G.players[act] && G.players[act].helper ? 'Tap a job for the drone.' : 'Tap a job to read it.';
       if (mv.some(m => m.t === 'pass')) btn('Pass', 'pass', { cls: 'alt' });
       if (mv.some(m => m.t === 'done')) btn('Done', 'done', { cls: 'go' });
       return M;

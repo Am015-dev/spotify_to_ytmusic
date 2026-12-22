@@ -10,6 +10,7 @@
 @keyframes bfGlow{from{box-shadow:0 0 0 0 rgba(125,255,178,0)}to{box-shadow:0 0 18px 4px rgba(125,255,178,.65)}}
 [data-bfl]::after{content:attr(data-bfl);position:absolute;left:50%;top:-4px;translate:-50% -100%;z-index:6;white-space:nowrap;font:700 13px/1.2 var(--ui,system-ui);color:#06230f;background:#7dffb2;border-radius:8px;padding:2px 8px;box-shadow:0 2px 6px rgba(0,0,0,.5);pointer-events:none}
 .mine .top[data-bfl]::after,.mine .gear[data-bfl]::after{top:auto;bottom:-2px;translate:-50% 0}
+html.ph .mine .top[data-bfl]::after,html.ph .mine .gear[data-bfl]::after{display:none}
 .pile[data-bfl]::after{top:auto;bottom:0;translate:-50% 0}
 .phc[data-bfl]::after,.opp[data-bfl]::after{top:auto;bottom:1px;translate:-50% 0;font-size:12px;padding:1px 6px}
 .phopps:has(.bf-tgt){padding-top:6px;padding-bottom:6px}

@@ -47,3 +47,5 @@
     throw new Error('unknown action ' + name + ' (try list)');
   };
 })();
+// the one and only first draw of the title: every game script (tutor.js, campaign.js, paint.js ...) has run by now
+TITLE_READY=true;render();
