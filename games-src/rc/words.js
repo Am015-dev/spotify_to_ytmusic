@@ -17,7 +17,7 @@ const resW=(k,n)=>`${n} ${({food:'food',pfood:'dry food',wood:'wood',fur:'fur'})
 const costW=c=>Object.entries(c).filter(([,v])=>v).map(([k,v])=>resW(k,v)).join(' and ');
 const eaters=()=>living().filter(c=>!c.out);
 // ---------- why a place is closed, and what opens it ----------
-const itemN=n=>/^[AEIOU]/.test(n)?'an '+n:'a '+n;
+const itemN=n=>/[^s]s$/.test(n)?n:/^[AEIOU]/.test(n)?'an '+n:'a '+n;
 function whyWords(w,type,tgt){if(!w)return '';let m;
   if((m=/^needs (beach|river|plains|hills|mountains) explored/.exec(w)))return `Needs ${m[1]==='plains'?'a plain':m[1]==='beach'?'a beach':m[1]==='river'?'a river':m[1]}. Explore to find ${/s$/.test(m[1])&&m[1]!=='plains'?'them':'one'}.`;
   if(w==='needs a shelter first')return 'Needs a shelter first.';
@@ -96,7 +96,7 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   const rot=Math.min(own+sure,Math.max(0,lo-roof)),have=own+sure-committed().food-rot;
   if(have>=need)add('food','ok',`Food: we eat ${need} of our ${have}.`);
   else if(have+may>=need)add('food','maybe',`Food for all only if the dice help. We have ${have} of ${need}.`,2*(need-have)*.4,'food');
-  else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
+  else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}${rot?` (rain spoils ${rot} first)`:''}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
   if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe','Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
   if(G.wx.storm){const pal=G.camp.pal+planned(a=>a.type==='build'&&a.tgt.k==='pal'&&jobSure(a)===1).length,h=Math.max(0,G.wx.storm-pal);add('storm',h?'bad':'ok',h?`Storm tonight, palisade ${pal}: each loses ${h} life.`:'Storm tonight: our palisade holds.',h*all,'b_pal')}
   if(G.night.wound)add('bad','bad',`A bad night: each loses ${G.night.wound} life.`,G.night.wound*all);
