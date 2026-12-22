@@ -20,6 +20,8 @@ const plu=(n,w)=>n+' '+w+(n===1?'':'s');
 const evoGist=e=>(typeof EVOG!=='undefined'&&EVOG[e])||'';
 function evoWhy(e){const w=EVO[e]&&EVO[e].w;return w==='perm'?'it works by itself every turn, with no timing to learn.':w==='now'?'an instant boost you can play on any of your turns.':w==='react'?'you get a pop-up at the moment it can save you.':w==='city'?'strong once you hold Downtown.':w==='kw'?'a one-time power used at its keyword moment (you get a pop-up).':'a strong one-time play at the right moment.'}
 const exOn=k=>!!(G&&G.ex&&G.ex[k]);
+/* what the city pays: stars, or with the printed two-monster variant 1 energy for each */
+const payIn=()=>exOn('duo')?'+1⚡':'+1★',payStay=()=>exOn('duo')?'+1⚡':'+2★';
 const curseOn=k=>exOn('curse')&&G.curse===k;
 const gaze=()=>curseOn('k_sphinx');
 function rawCount(p,id){let n=0;for(const c of p.cards)if(base(c)===id)n++;return n}
@@ -96,10 +98,10 @@ function newGame(mode,n,mon){
     all.forEach((h,i)=>Object.assign(pl[i],{m:h.m,human:!!h.peer,peer:h.peer||null,uid:h.uid||null}))}
   pl.forEach(p=>p.edeck=shuffle(evoDeckOf(p.m)));
   const deck=xp==='exp'?MBDECK.slice():xp==='trial'?[...BASEDECK,...MBDECK]:BASEDECK.slice();
-  const ex=Object.assign({},DEFEX||UI.ex||{});ex.evo=evoOn;
+  const ex=Object.assign({},DEFEX||UI.ex||{});ex.evo=evoOn;if(n!==2)delete ex.duo;
   G={gid:Math.random(),ex,mode,n,xp,evoOn,pl,city:-1,bay:-1,bayOn:n>=5,deck:shuffle(deck),disc:[],market:[],dice:[],rolls:0,phase:'start',active:0,home:0,turn:1,tid:0,log:[],winner:null,winText:'',tf:{},less:0,rollId:0,step:1,
     cold:-1,bliz:-1,frz:null,tgt:{},xq:[],xturn:null,bug:null,revealed:[],scarab:-1,curse:null,curseDeck:[],curseDisc:[]};
-  refill();G.revealed=[];UI.choice=null;UI.roll=null;UI.pick=null;UI.busy=false;UI.info=false;UI.fx={};UI.banner='';UI.stats=false;clearTimeout(UI.statsT);
+  HITS=[];PENDING=[];refill();G.revealed=[];UI.choice=null;UI.roll=null;UI.pick=null;UI.busy=false;UI.info=false;UI.fx={};UI.banner='';UI.stats=false;clearTimeout(UI.statsT);
   lg(-1,`A new rampage begins with ${n} monsters: ${pl.map(mname).join(', ')}.`);
   if(xp!=='base')lg(-1,`Brainjack ${xp==='exp'?'Full Set (only the new cards)':'Taster (new cards mixed in)'}: every monster starts with 1 Brainjack token.`);
   if(evoOn)lg(-1,'Evolutions are on: each monster picks a starting evolution, and resolving three hearts lets it pick another.');
@@ -133,15 +135,15 @@ function startTurn(){
   if(G.cold===p.i){G.cold=-1;dropEvo(p,14)}
   if(G.bliz===p.i){G.bliz=-1;dropEvo(p,16)}
   startEffects(p);
-  deaths();
+  flushHits(()=>{deaths();
   if(checkWin(false)){refresh();return}
   if(!p.alive){endTurn();return}
   seq(startQuestions(p),(f,next)=>{if(G.winner||!p.alive){next();return}f(next)},()=>{
     if(G.winner){refresh();return}if(!p.alive){endTurn();return}
     if(G.tf.skip){lg(p.i,`${mname(p)} skips its roll.`);G.phase='buy';G.step=4;G.dice=[];refresh();return}
-    startRoll(p)})}
+    startRoll(p)})})}
 function startEffects(p){
-  if(inCity(p.i)){const b=2+has(p,'street')+hasE(p,47);if(has(p,'street'))cov('card:street');if(hasE(p,47))cov('evo:47');const g=gainVP(p,b);lg(p.i,`${mname(p)} starts in ${where(p.i)} and gains ${plu(g,'star')}.`);
+  if(inCity(p.i)){const duo=exOn('duo'),b=(duo?0:2)+has(p,'street')+hasE(p,47);if(duo){gainE(p,1);cov('duo:start')}if(has(p,'street'))cov('card:street');if(hasE(p,47))cov('evo:47');const g=gainVP(p,b);lg(p.i,`${mname(p)} starts in ${where(p.i)} and gains ${duo?'1 energy'+(g?' and ':''):''}${!duo||g?plu(g,'star'):''}.`);
     if(hasE(p,55)){others(p).forEach(q=>loseVP(q,hasE(p,55)));cov('evo:55');lg(p.i,`${mname(p)} guards the city: everyone else loses a star.`)}
     if(p.stats)p.stats.city++}
   if(exOn('tower')){const t0=G.tower[0]===p.i,t1=G.tower[1]===p.i;const h=(t0?1:0)+(t1?1:0);if(h){heal(p,h);cov('tower:heal')}if(t1)gainE(p,1);if(h)lg(p.i,`${mname(p)} draws power from the Crown Spire.`)}
@@ -221,9 +223,11 @@ function onLoseCard(p,c){if(p.tok.ufo)p.tok.ufo=p.tok.ufo.filter(x=>x!==c);if(ba
 function dropEvo(p,e){const k=p.evo.indexOf(e);if(k>=0){p.evo.splice(k,1);p.edisc.push(e)}}
 
 /* ---------- deferred questions (asked at the next calm moment of the flow) ---------- */
-let PENDING=[];
+let PENDING=[],HITS=[];
 function later(f){PENDING.push(f)}
-function flushQ(done){if(!PENDING.length){done();return}const L=PENDING;PENDING=[];seq(L,(f,next)=>{if(G.winner){next();return}f(next)},()=>flushQ(done))}
+/* heart losses of a person who may react wait here and are asked one by one at the next stop (see hitSync) */
+function flushHits(done){if(!HITS.length){done();return}const L=HITS;HITS=[];seq(L,(f,next)=>{if(G.winner){next();return}f(next)},()=>flushHits(done))}
+function flushQ(done){if(HITS.length){flushHits(()=>flushQ(done));return}if(!PENDING.length){done();return}const L=PENDING;PENDING=[];seq(L,(f,next)=>{if(G.winner){next();return}f(next)},()=>flushQ(done))}
 
 /* ---------- resolving ---------- */
 function canHealDice(p){if(curseOn('k_osiris'))return inCity(p.i);return !inCity(p.i)}
@@ -317,12 +321,13 @@ function resolveCore(p){
   steps.push(next=>{const woundedCity=R.hitList.some(h=>h.lost>0);if(inHand(p,43)>=0&&woundedCity&&!inCity(p.i)&&!bug)ask(p.i,evoName(43),'You wounded the city and did not move in. Play it to take another turn after this one?',[{k:'y',l:'Play it'},{k:'n',l:'Keep it'}],()=>'y',k=>{if(k==='y'){p.hand.splice(p.hand.indexOf(43),1);p.edisc.push(43);G.tf.jungle=true;cov('evo:43')}next()});else next()});
   steps.push(next=>exAfterResolve(p,R,next));
   steps.push(next=>{if(curseOn('k_false')){const n=new Set(G.dice.filter(d=>!d.t).map(d=>d.f)).size;if(n){hitSync(p,n,null,'fx');cov('curse:false');out.push(`poisoned gift: −${n}♥`)}}next()});
-  const go=()=>seq(steps,(f,next)=>{if(G.winner){next();return}f(next)},()=>finishResolve(R));
+  const go=()=>flushHits(()=>seq(steps,(f,next)=>{if(G.winner){next();return}f(()=>flushHits(next))},()=>finishResolve(R)));
   // rulebook: "you can resolve your dice in any order". The order that changes play is hearts versus claws (heal first, or heal what a claw hit costs you):
-  // automatic (hearts, then claws) unless the player switched Dice order to Ask in the menu
-  if(!bug&&p.human&&UI.order==='ask'&&c.H>0&&c.C>0&&canHealDice(p)&&steps.length>=5)
+  // Automatic asks only when it can matter (a monster I hit shows a card that strikes back, or my own claws can cost me hearts); Ask me asks every time
+  if(!bug&&p.human&&(UI.order==='ask'||orderMatters(p,c))&&c.H>0&&c.C>0&&canHealDice(p)&&steps.length>=5)
     ask(p.i,'Dice order','The rules let you resolve dice in any order. Which first?',[{k:'h',l:'♥ Hearts, then claws'},{k:'c',l:'Claws, then hearts'}],()=>'h',k=>{if(k==='c')steps.unshift(steps.splice(4,1)[0]);go()});
   else go()}
+const orderMatters=(p,c)=>!!(G.tf.exotic&&c.C<3)||others(p).some(q=>inCity(q.i)&&(kwCards(q,['Poison']).some(k=>k.src==='c')||hasE(q,66)));
 function finishResolve(R){const p=R.p;deaths();
   UI.banner=typeof storyBanner==='function'?storyBanner(R):`${R.bug?' ':''}<b>${esc(mname(p))}</b>${R.bug?' (Brainjack)':''}: ${R.out.length?esc(R.out.join(' · ')):'nothing useful'}`;
   if(R.out.length)lg(p.i,`${mname(p)} resolves${R.bug?' the stolen dice':''}: ${R.out.join(', ')}.`);
@@ -385,7 +390,7 @@ function yieldStep(p,R,done){const canYield=!curseOn('k_ego')&&G.bliz<0;if(!canY
       R.yielders.push(q);lg(q.i,`${mname(q)} yields and flees the city.`);fx(q.i,'YIELD','star');next()};
     if(!canAsk){next();return}
     const force=()=>{if(hasE(p,45)&&!inCity(p.i)){ask(p.i,evoName(45),`Force ${mname(q)} to yield the city?`,[{k:'y',l:'Force it out'},{k:'n',l:'Let it choose'}],()=>p.hp>=6?'y':'n',k=>{if(k==='y'){cov('evo:45');lg(p.i,`${mname(p)} bellows spores: ${mname(q)} must leave!`);doYield('force')}else choose()})}else choose()};
-    const choose=()=>{const rec=aiYield(q,h.lost);const opts=[{k:'stay',l:`Stay in ${where(q.i)}`,d:`+2 ★ next turn, but you keep getting hit.${rec?'':' Recommended.'}`},{k:'yield',l:'Yield and run!',d:`Safe outside; ${mname(p)} moves in.${has(q,'vjets')?' Vapor Jets cancel the damage.':''}${rec?' Recommended.':''}`}];
+    const choose=()=>{const rec=aiYield(q,h.lost);const opts=[{k:'stay',l:`Stay in ${where(q.i)}`,d:`${payStay()} next turn, but you keep getting hit.${rec?'':' Recommended.'}`},{k:'yield',l:'Yield and run!',d:`Safe outside; ${mname(p)} moves in.${has(q,'vjets')?' Vapor Jets cancel the damage.':''}${rec?' Recommended.':''}`}];
       if(scurry&&!has(q,'vjets'))opts.push({k:'scurry',l:`Yield with ${evoName(42)}`,d:'You lose no hearts this turn.'});
       ask(q.i,`Stay or yield? ♥${Math.max(0,q.hp)} left`,`${mname(p)} hit you for ${h.lost}: ${plu(Math.max(0,q.hp),'heart')} left.`,opts,()=>rec?(scurry&&q.hp<=0?'scurry':'yield'):'stay',k=>{
         if(k==='stay'){if(hasE(q,17)){gainVP(q,hasE(q,17));cov('evo:17:stay')}next()}else doYield(k)})};
@@ -461,11 +466,14 @@ function hitAll(items,done){const res=[];
     if(src&&src.i===G.active&&it.kind==='claw'&&hasE(src,35)&&inCity(q.i)&&a>=2&&!immuneNow(q))
       ask(src.i,evoName(35),`${mname(q)} must lose ${plu(a,'heart')}. Make it lose 2 fewer and take 1 star and 1 energy from it instead?`,[{k:'y',l:'Leash it'},{k:'n',l:'Full damage'}],()=>aiFood(src,q,a)?'y':'n',k=>{if(k==='y'){a-=2;gainVP(src,loseVP(q,1));src.en+=loseE(q,1);cov('evo:35')}opts()});
     else opts()},()=>done(res))}
-/* the immediate version (start/end-of-turn effects and chain reactions): reactions are picked automatically */
-function hitSync(q,a,src,kind){a=hitMods(q,a,src,kind);if(!q.alive||a<=0)return 0;const o=hitOptions(q,a,src,kind);const k=o.length?aiHit(q,a,src,kind,o):'take';return applyLoss(q,a,src,kind,k==='take'?null:parseRx(q,k,a))}
+/* the immediate version (start/end-of-turn effects and chain reactions). A person with a reaction is asked at the next stop; computers pick at once */
+function hitSync(q,a,src,kind){a=hitMods(q,a,src,kind);if(!q.alive||a<=0)return 0;const o=hitOptions(q,a,src,kind);
+  if(o.length&&isHuman(q.i)&&!G.winner){HITS.push(next=>{const o2=hitOptions(q,a,src,kind),fin=k=>{applyLoss(q,a,src,kind,k==='take'?null:parseRx(q,k,a));deaths();next()};if(!q.alive){next();return}if(!o2.length){fin('take');return}
+    ask(q.i,'You are about to lose hearts',`${src&&src.i!==q.i?mname(src):'An effect'} is about to make you lose ${a} heart${a===1?'':'s'} (you have ${q.hp}).`,[{k:'take',l:'Take it'},...o2],()=>aiHit(q,a,src,kind,o2),fin)});return 0}
+  const k=o.length?aiHit(q,a,src,kind,o):'take';return applyLoss(q,a,src,kind,k==='take'?null:parseRx(q,k,a))}
 
 /* ---------- the city ---------- */
-function onTakeCity(p,why){snd('stomp');const b=1+hasE(p,17)+hasE(p,47);if(hasE(p,17))cov('evo:17');if(hasE(p,47))cov('evo:47');const g=gainVP(p,b);lg(p.i,`${mname(p)} ${why||'storms'} into ${where(p.i)} (+${g} star${g===1?'':'s'}).`);
+function onTakeCity(p,why){snd('stomp');const duo=exOn('duo'),b=(duo?0:1)+hasE(p,17)+hasE(p,47);if(duo){gainE(p,1);cov('duo:in')}if(hasE(p,17))cov('evo:17');if(hasE(p,47))cov('evo:47');const g=gainVP(p,b);lg(p.i,`${mname(p)} ${why||'storms'} into ${where(p.i)} (${duo?'+1 energy'+(g?', ':''):''}${!duo||g?`+${g} star${g===1?'':'s'}`:''}).`);
   if(G.tf.burrow&&G.tf.burrow.length){G.tf.burrow.forEach(j=>{const y=P(j);if(y.alive&&y.i!==p.i&&has(y,'tunnel')){hitSync(p,has(y,'tunnel'),y,'fx');cov('card:tunnel:yield');lg(y.i,`${mname(y)}'s tunnels collapse under ${mname(p)}.`)}});G.tf.burrow=[]}}
 function enterCity(p,why){if(G.city>=0&&G.city!==p.i){const o=P(G.city);lg(o.i,`${mname(o)} is pushed out of Downtown.`);leaveCity(o,'kick')}
   if(G.bay===p.i){G.bay=-1;G.city=p.i;lg(p.i,`${mname(p)} moves up from the Harbor to Downtown.`);return}G.city=p.i;onTakeCity(p,why)}
@@ -745,14 +753,14 @@ function useCult(p,kind){if(!p.cult)return;if(kind==='r'&&G.phase!=='roll')retur
 function endTurn(){const p=cur();UI.pick=null;if(G.winner){refresh();return}G.step=5;G.phase='end';UI.busy=true;
   if(G.bug){endBrainjack();return}
   seq([next=>askFrenzy(p,next),next=>metamorph(p,next),next=>flushQ(next)],(f,n)=>{if(G.winner){n();return}f(n)},()=>{
-    if(!G.winner)endEffects(p);deaths();flushQ(()=>{UI.busy=false;if(checkWin(true)){refresh();return}nextTurn(p)})})}
+    if(!G.winner)endLosses(p);flushHits(()=>{if(!G.winner)endEffects(p);deaths();flushQ(()=>{deaths();UI.busy=false;if(checkWin(true)){refresh();return}nextTurn(p)})})})}
 function askFrenzy(p,next){if(!p.alive||G.tf.kwFrenzy){next();return}const L=kwCards(p,['Frenzy']);if(!L.length){next();return}
   ask(p.i,'ENCORE?',KWHELP.Frenzy,[...L.map(c=>({k:c.src+':'+c.id,l:`ENCORE: ${c.C.n}`,d:c.C.x})),{k:'n',l:'Not now'}],()=>aiFrenzy(p,L),k=>{if(k==='n'){next();return}const j=k.indexOf(':');const src=k.slice(0,j),id=src==='c'?k.slice(j+1):+k.slice(j+1);activateKw(p,src,id,'Frenzy',next)})}
 function metamorph(p,next){if(!p.alive||!has(p,'meta')){next();return}
   const loop=()=>{const L=p.cards.filter(c=>CARDS[base(c)].t==='K');if(!L.length){next();return}
     ask(p.i,'Sell a card for ⚡?',`${CARDS.meta.n}: discard a Keep card, get its cost back in energy.`,[{k:'n',l:'No, keep them all'},...L.map(c=>({k:c,l:`Discard ${CN(c)} (+${CARDS[base(c)].c} ⚡)`}))],()=>aiMeta(p,L),k=>{if(k==='n'){next();return}
       p.cards.splice(p.cards.indexOf(k),1);G.disc.push(k);onLoseCard(p,k);gainE(p,CARDS[base(k)].c);cov('card:meta');lg(p.i,`${mname(p)} sheds its ${CN(k)} for energy.`);deaths();loop()})};loop()}
-function endEffects(p){
+function endLosses(p){
   if(p.alive){
     const eh=has(p,'battery');if(eh&&p.en>=6){const v=Math.floor(p.en/6)*eh;gainVP(p,v);cov('card:battery');lg(p.i,`${mname(p)}'s Battery Belly hums (+${plu(v,'star')}).`)}
     if(has(p,'sun')&&p.en===0){gainE(p,has(p,'sun'));cov('card:sun')}
@@ -761,7 +769,8 @@ function endEffects(p){
     if(p.tok.poison>0){cov('card:pspit:tick');lg(p.i,`${mname(p)} suffers from poison (−${p.tok.poison}).`);hitSync(p,p.tok.poison,null,'fx')}
     const fr=G.tf.frenzyTurn;if(fr){const b=fr.src==='c'?base(fr.id):fr.id;
       if(b==='m_bold'){hitSync(p,5,p,'fx');cov('card:m_bold')}if(b==='m_gift'){loseVP(p,5);cov('card:m_gift')}if(b==='m_maxe'){p.dmod=(p.dmod||0)+1;cov('card:m_maxe')}
-      if(b===638){loseVP(p,2);hitSync(p,2,p,'fx');loseE(p,2);cov('evo:638')}retireKw(p,fr.src,fr.id);G.tf.frenzyTurn=null}}
+      if(b===638){loseVP(p,2);hitSync(p,2,p,'fx');loseE(p,2);cov('evo:638')}retireKw(p,fr.src,fr.id);G.tf.frenzyTurn=null}}}
+function endEffects(p){
   for(const q of G.pl){if(!q.alive)continue;
     if(q.evo.includes(48)&&inCity(q.i)){gainVP(q,1);cov('evo:48')}
     if(has(q,'c_ghost')&&(G.tf.lost[q.i]||0)>0){heal(q,1);cov('cost:ghost')}

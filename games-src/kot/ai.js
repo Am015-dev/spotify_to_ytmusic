@@ -22,10 +22,10 @@ function aiYield(q,lost){
   if(q.hp<=0)return true;
   if(G.twist&&G.twist.id==='stubborn'&&q.i===G.bossSeat&&q.hp>=G.twist.param)return false;
   if(q.lvl==='easy')return q.hp<=5?Math.random()<.7:Math.random()<.15;
-  if(q.lvl==='hard'&&!HYOLD){const pd=pDeath(q);if(q.vp+2+has(q,'street')>=winAt(q))return pd>PDW;if(has(q,'vjets')&&q.hp<=7)return true;return pd>PDY}
-  if((q.lvl==='hard'||q.lvl==='hard0')){const th=alive().filter(r=>r.i!==q.i&&!inCity(r.i)).length*1.25;if(q.vp+2+has(q,'street')>=winAt(q)&&q.hp>th+.5)return false;if(has(q,'vjets')&&q.hp<=7)return true;return q.hp<th+HYB}
+  if(q.lvl==='hard'&&!HYOLD){const pd=pDeath(q);if(q.vp+(exOn('duo')?0:2)+has(q,'street')>=winAt(q))return pd>PDW;if(has(q,'vjets')&&q.hp<=7)return true;return pd>PDY}
+  if((q.lvl==='hard'||q.lvl==='hard0')){const th=alive().filter(r=>r.i!==q.i&&!inCity(r.i)).length*1.25;if(q.vp+(exOn('duo')?0:2)+has(q,'street')>=winAt(q)&&q.hp>th+.5)return false;if(has(q,'vjets')&&q.hp<=7)return true;return q.hp<th+HYB}
   const threat=cityThreat(q);
-  if(q.vp>=18&&q.hp>Math.min(4,threat+1))return false;
+  if(q.vp>=18&&!exOn('duo')&&q.hp>Math.min(4,threat+1))return false;
   if(has(q,'vjets')&&q.hp<=7)return true;
   return q.hp<=Math.max(YA,threat+YB)}
 // Easy (the newcomer default): flips some keeps, stops rolling early, often skips the shop

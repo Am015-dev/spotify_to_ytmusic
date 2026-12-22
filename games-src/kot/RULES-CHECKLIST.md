@@ -182,3 +182,8 @@ Every numbered rule below has exactly one assertion in `logic-test.js` (same num
 ## Winning at turn end
 
 147. A monster that reaches 20 stars but is knocked out in the same turn does not win (Jet Squadron at 4 hearts).
+
+## Added 22 Dec 2026 (variant-test.js)
+- Two-monster variant (switch): entering the city 1 energy instead of 1 star, starting there 1 energy instead of 2 stars; never with 3 or more monsters.
+- A person with a reaction is asked before any heart loss at the start or end of a turn.
+- Dice order is asked when a monster I hit can strike back.
