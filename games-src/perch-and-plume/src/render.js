@@ -95,7 +95,7 @@ function render() {
   // F2: the 250 ms tap guard starts when a question (or a chosen bird) appears, changes or ends; the plain start of your turn is not guarded (its banner is the buffer)
   try { var qk = qKey(); if (qk !== UI.qk) { var was = UI.qk && UI.qk.split('|')[2] !== '-', now = !!(G.q || UI.sel != null || UI.pend || UI.gsDie != null); UI.qk = qk; if (was || now) UI.qT = Date.now(); } } catch (e) { }
   document.body.classList.toggle('p2', G.pl.length <= 2 && UI.mode !== 'tutfree');
-  document.body.classList.toggle('q-many', !!(G.q && /^pw(Gain|Give|Pick|Copy)$/.test(G.q.h) && myTurn()));   // many answers: they get their own full line
+  document.body.classList.toggle('q-many', !!(G.q && /^pw(Gain|Give|Pick|Copy|Move|Start)$/.test(G.q.h) && myTurn()));   // many answers: they get their own full line
   document.body.classList.toggle('q-egg', !!(G.q && G.q.h === 'egg' && myTurn()));
 }
 // live chapter goal: always visible during a story chapter, with the count and a tick once met
@@ -218,7 +218,7 @@ function renderDock(p, vs, cur) {
   var sc = $('#hand .bc.sel'); if (sc) { if (!picking) $('#hand').scrollLeft = sc.offsetLeft - $('#hand').offsetLeft - 4; }   // already picking: the cards lie still
   else { var bc = $('#hand .bc.bestc'); if (bc && (bc.offsetLeft - $('#hand').offsetLeft + bc.offsetWidth > $('#hand').scrollLeft + $('#hand').clientWidth || bc.offsetLeft - $('#hand').offsetLeft < $('#hand').scrollLeft)) $('#hand').scrollLeft = bc.offsetLeft - $('#hand').offsetLeft - 4; }   // the Best bird is never hidden off the strip
 }
-// keep the step's buttons (Play / Other food / Cancel, Skip, No thanks) just under the sticky prompt, never scrolled out of sight
+// keep the step's buttons (Play / Cancel, the payment and egg rows, Skip, No thanks) just under the sticky prompt, never scrolled out of sight
 function dockToActs() {   // the step's buttons and what glows in the panel sit just under the sticky prompt, so you never scroll to find them
   var db = $('#dockbody'), pr = $('#prompt'), ac = $('#acts'); if (!db || !ac || !myTurn() || db.scrollHeight <= db.clientHeight) return;
   var r = db.getBoundingClientRect(), lim = pr && pr.offsetHeight ? Math.max(r.top + pr.offsetHeight, pr.getBoundingClientRect().bottom) + 6 : r.top, els = [];
@@ -265,13 +265,35 @@ function promptText(mine) {
 function alwaysBtn(k) { return UI.mode === 'tutorial' || UI.mode === 'tutfree' ? '' : '<button type="button" class="btn alw" data-a="always" data-k="' + k + '">Always skip this kind</button>'; }
 function mvBtn(m, label, cls) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="mv" data-m="' + esc(JSON.stringify(m)) + '">' + label + '</button>'; }
 function birdPick(m, id, more) { return '<button type="button" class="bonc" data-a="mv" data-m="' + esc(JSON.stringify(m)) + '"><b>' + esc(B[id].n) + '</b>' + (more ? more + '<br>' : '') + esc(cap1(shortPower(id).txt)) + '</button>'; }
+// the confirm step: the bird's playInfo for the pending choice (in the 'play2' question only its habitat is open)
+function pendInf() { var Q = G && G.q; return UI.pend && G ? PP.playInfo(G, UI.view, G.pl[UI.view].hand[UI.pend.i], UI.pend.h, Q && Q.h === 'play2' ? Q.d.hab : null) : null; }
+// a new pending play: the first payment is preselected, the eggs start as the engine's default sources
+function openPend(i, h) { var p = G.pl[UI.view], inf = PP.playInfo(G, UI.view, p.hand[i], h, G.q && G.q.h === 'play2' ? G.q.d.hab : null); UI.pend = { i: i, h: h, k: 0, eggs: inf && inf.eggs ? PP.eggSources(p, inf.eggs) || [] : [] }; }
+// own birds that hold eggs, with how many of their eggs the choice takes
+function eggBirds(p) {
+  var list = UI.pend && UI.pend.eggs || [], out = [];
+  p.board.forEach(function (row, h) { row.forEach(function (s, c) { if (s && s.eggs > 0) out.push({ h: h, c: c, s: s, name: B[s.id].n, taken: list.filter(function (x) { return x[0] === h && x[1] === c; }).length }); }); });
+  return out.sort(function (a, b) { return b.s.eggs - a.s.eggs; });   // the fullest nests first: the preselected ones are in sight
+}
+function payBtn(pay, j, on) {
+  var foods = PP.FOODS.filter(function (f) { return pay[f]; }), names = foods.map(function (f) { return pay[f] + ' ' + f; }).join(', ') || 'no food';
+  return '<button type="button" class="pb" data-a="payset" data-k="' + j + '" aria-pressed="' + on + '" aria-label="Pay with ' + esc(names) + '">' + (foods.length ? foods.map(function (f) { return new Array(pay[f] + 1).join(foodIcon(f)); }).join('') : '<small>free</small>') + (on ? '<i class="ck" aria-hidden="true">&#10003;</i>' : '') + '</button>';
+}
+function eggBtn(b) {
+  return '<button type="button" class="pb" data-a="payegg" data-h="' + b.h + '" data-c="' + b.c + '" aria-pressed="' + (b.taken > 0) + '" aria-label="' + esc(b.name + ', ' + b.s.eggs + (b.s.eggs === 1 ? ' egg' : ' eggs') + ', ' + b.taken + ' taken') + '">' +
+    '<b>' + esc(b.name) + '</b>' + eggIcon() + '<b>' + (b.taken ? b.taken + ' of ' : '') + b.s.eggs + '</b>' + (b.taken ? '<i class="ck" aria-hidden="true">&#10003;</i>' : '') + '</button>';
+}
 function actsHTML() {
   var Q = G.q, p = G.pl[UI.view];
   if (UI.pend) {
-    var inf = PP.playInfo(G, UI.view, p.hand[UI.pend.i], UI.pend.h, Q && Q.h === 'play2' ? Q.d.hab : null); if (!inf) { UI.pend = null; return ''; }
-    var pay = inf.pays[UI.pend.k % inf.pays.length], paid = PP.FOODS.filter(function (f) { return pay[f]; }).map(function (f) { return new Array(pay[f] + 1).join(foodIcon(f)); }).join('');
+    var inf = pendInf(); if (!inf) { UI.pend = null; return ''; }
+    var k = UI.pend.k % inf.pays.length, pay = inf.pays[k], paid = PP.FOODS.filter(function (f) { return pay[f]; }).map(function (f) { return new Array(pay[f] + 1).join(foodIcon(f)); }).join('');
+    var rows = '';
+    if (inf.pays.length > 1) rows += '<div class="payrow"><span class="pl">Pay with</span><div class="pbs pscroll">' + inf.pays.map(function (x, j) { return payBtn(x, j, j === k); }).join('') + '</div></div>';
+    var eb = eggBirds(p);
+    if (inf.eggs > 0 && eb.length > 1) rows += '<div class="payrow"><span class="pl">' + (inf.eggs === 1 ? 'Egg from' : inf.eggs + ' eggs from') + '</span><div class="pbs pscroll">' + eb.map(eggBtn).join('') + '</div></div>';
     return '<div class="cfhint">' + esc(promptText(true)) + '</div><button type="button" class="btn pri" data-a="playgo">Play: ' + (paid || 'free') + (inf.eggs ? ' + ' + inf.eggs + eggIcon() : '') + '</button>' +
-      (inf.pays.length > 1 ? '<button type="button" class="btn" data-a="paycycle">Other food</button>' : '') + '<button type="button" class="btn" data-a="cancel">Cancel</button>';
+      '<button type="button" class="btn" data-a="cancel">Cancel</button>' + rows;   // Play stays in sight, the choice of payment under it
   }
   if (UI.gsDie != null) return mvBtn({ t: 'die', i: UI.gsDie, f: 'grub' }, foodIcon('grub') + 'Grub') + mvBtn({ t: 'die', i: UI.gsDie, f: 'seed' }, foodIcon('seed') + 'Seed') + '<button type="button" class="btn" data-a="cancel">Back</button>';
   if (!Q) return '<button type="button" class="btn" data-a="cancel">Back</button>' + (UI.sel != null ? '<button type="button" class="btn" data-a="zoom" data-i="' + UI.sel + '">Read card</button>' : '');

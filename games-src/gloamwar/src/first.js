@@ -127,7 +127,7 @@ FG.title = function () {
   var last = ls('gw-war'), short = function () { startWar(last ? nextWar(last) : WARS[0].id); }, full = function () { ls('gw-first', 4); startWar(null); };   // Play is the published game; the short war is a named extra
   sb.innerHTML = k < 4 ? 'Start<small>First game, stage ' + k + ' of 4</small>' : 'Play<small>The full war, all rules</small>'; sb.onclick = startMain = k < 4 ? FG.start : full;
   var add = function (id, t, f) { var b = document.getElementById(id); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn big'; row.appendChild(b); } b.textContent = t; b.onclick = f; return b; };
-  add('fullB', 'I know it: full war', full).hidden = k > 3; add('shortB', 'Short war', function () { ls('gw-first', 4); short(); }).title = 'Our own start in the middle of the war';
+  add('fullB', 'Play the full war', full).hidden = k > 3; add('shortB', 'Short war', function () { ls('gw-first', 4); short(); }).title = 'Our own start in the middle of the war';
   add('chapB', 'Chapters', function () { if (window.CAMP && CAMP.open) CAMP.open(); });
   if (sv && sv.G && sv.G.st) document.getElementById('contRow').style.display = 'none';
 };

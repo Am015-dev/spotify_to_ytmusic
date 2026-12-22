@@ -5,7 +5,7 @@
   function fclone(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   V.fclone = fclone;
   function rem(G) { return Math.max(0, 1 - (G.phase * 5 + G.round) / (G.nPhases * 5)); }
-  var STYLE = { keeps: { castle: 2.5 }, barges: { ship: 1.2, goods: 0.12 }, flocks: { pas: 2.5 }, silver: { mine: 2.5, silver: 0.3 } };
+  var STYLE = { keeps: { castle: 1.5 }, barges: { ship: 1.2, goods: 0.12 }, flocks: { pas: 0.8 }, silver: { mine: 2.5, silver: 0.3 } };
   function tileVal(G, p, t, r, st) {
     var phasesLeft = G.nPhases - G.phase - 1, b;
     switch (t.t) {
@@ -53,6 +53,11 @@
     return v;
   };
   function apply(G, m) { var c = fclone(G); V.performMove(c, m); return c; }
+  /* a tile taken into a full storage costs one: count the table after the best throw-away, not with four tiles */
+  function settle(c, s) {
+    var t = c.pend[c.pend.length - 1]; if (c.over || !t || t.t !== 'discard' || V.actor(c) !== s) return V.evalSeat(c, s);
+    return Math.max.apply(null, V.validMoves(c).map(function (m) { return V.evalSeat(apply(c, m), s); }));
+  }
   function noise(G) { return V.rnd(G); }
   /* search the rest of my turn: depth plies, beam = moves expanded per ply */
   function search(G, s, depth, beam) {
@@ -71,7 +76,7 @@
     lvl = lvl || G.seats[s].ai || 'normal';
     if (lvl === 'first') return M[0];
     if (lvl === 'random') return M[Math.floor(V.rnd(G) * M.length)];
-    var sc = M.map(function (m) { var c = apply(G, m); return { m: m, c: c, v: V.evalSeat(c, s) }; });
+    var sc = M.map(function (m) { var c = apply(G, m); return { m: m, c: c, v: settle(c, s) }; });
     if (lvl === 'easy') { sc.forEach(function (x) { x.v += noise(G) * 6; }); }
     /* gentle = first-game rival: steady but loose, so following the ★ (one-step best) wins about 2 in 3, and a careful reader can win too */
     if (lvl === 'gentle') {

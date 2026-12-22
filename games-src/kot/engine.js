@@ -120,7 +120,7 @@ function pickEvo(p,init,done){if(!G.evoOn||!p.alive){done();return}
   if(two.length===1){fin(two[0]);return}
   const rec=String(aiEvoPick(p,two));const opts=two.map(e=>({k:String(e),l:evoName(e)+(EVO[e].t==='P'?' · PERMANENT':' · ONE-SHOT'),g:evoGist(e),d:evoText(e),rec:String(e)===rec}));
   if(isHuman(p.i))opts.unshift({k:rec,l:' Pick for me',d:`Takes ${evoName(+rec)}: ${evoWhy(+rec)}`,primary:true});
-  ask(p.i,init?'Pick a secret power':'Evolution!',`${mname(p)}, evolutions are secret powers only you can see. Keep one of these two (the other is discarded). You play it later with the  button when it is allowed.`,
+  ask(p.i,init?'Pick a secret power':'Evolution!',`${mname(p)}, evolutions are secret powers only you can see. Keep one of these two (the other is discarded). You play it later with its button when it is allowed.`,
     opts,()=>rec,fin,{nocancel:true,why:`Take ${evoName(+rec)}: ${evoWhy(+rec)}`})}
 
 /* ---------- turn flow ---------- */
@@ -256,7 +256,7 @@ function brainjackWindow(roller,done){if(!mbOn()||G.bug){done(roller);return}
     if(isHuman(q.i)&&!rec&&typeof mbHold==='function'&&mbHold(q,mine)){next();return}
     const steal=[];if(q.mb>0)steal.push({k:'y',l:` Steal this roll (uses your ${q.mb===1?'only ':''}Brainjack token)`,d:`You would get: ${mine.text}. You resolve it and shop; your own turn still comes.`,rec:!!rec&&!has(q,'m_evade')});
     if(has(q,'m_evade'))steal.push({k:'e',l:` Steal it with ${CARDS.m_evade.n} (keeps your token)`,d:`You would get: ${mine.text}. The card goes to ${mname(roller)}.`,rec:!!rec});
-    const letgo={k:'n',l:rec?'Let it go':'Let it go (save your )',d:`${mname(roller)} gets: ${theirs.text}.${rec?'':' Save your token for a roll worth 3+ ★ or 4+ damage.'}`,rec:!rec};
+    const letgo={k:'n',l:rec?'Let it go':'Let it go (save your token)',d:`${mname(roller)} gets: ${theirs.text}.${rec?'':' Save your token for a roll worth 3+ ★ or 4+ damage.'}`,rec:!rec};
     const opts=rec?[...steal,letgo]:[letgo,...steal];
     const why=rec?`Steal it: ${mine.text}. You resolve these dice and shop, then ${mname(roller)} rolls again, and your own turn still comes.`:`Save your : for you this roll is only ${mine.text}. Spend it on a roll worth 3+ ★ or 4+ claws.`;
     ask(q.i,'Brainjack: steal this roll?',`${mname(roller)} finished rolling. You may spend your Brainjack token to use these dice as if you rolled them. ${mname(roller)} then rolls again from scratch.`,opts,

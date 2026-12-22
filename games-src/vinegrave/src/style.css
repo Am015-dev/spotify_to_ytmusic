@@ -56,7 +56,6 @@ html:root body .gx-app .gx-main{display:grid;grid-template-columns:minmax(0,1fr)
 .site.turn .pic{animation:turn .52s ease-in-out}
 @keyframes turn{50%{transform:scaleX(.04)}}
 .flag{position:absolute;right:-3%;top:-8%;width:max(26px,calc(var(--sw) * .24));height:max(26px,calc(var(--sw) * .24));border-radius:50% 50% 50% 8%;background:var(--gold);border:2px solid var(--ink);padding:3px;z-index:5;box-shadow:var(--sh);display:block}
-.no-ruins .site.l1,.no-ruins .site.l2{display:none}
 /* what a hidden place holds, who wants to go there, two explorers on one camp */
 .idl{position:absolute;left:33%;top:-7%;width:34%;aspect-ratio:1;z-index:2;filter:drop-shadow(0 2px 1px rgba(50,30,10,.35))}.idl.two::after{content:"+1";position:absolute;right:-55%;top:10%;background:var(--paper);border-radius:7px;padding:0 3px;font-size:14px;font-weight:800}
 .reg{position:absolute;left:37.5%;transform:translate(-50%,-50%);background:var(--paper);border-radius:9px;padding:0 7px;font-size:14px;line-height:19px;display:flex;gap:4px;align-items:center;box-shadow:0 0 0 1px var(--line);z-index:1}.reg .ic{width:16px;height:16px}
@@ -66,7 +65,6 @@ html:root body .gx-app .gx-main{display:grid;grid-template-columns:minmax(0,1fr)
 .site.soft .plate{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(233,180,58,.5),var(--sh)}.cd.soft{outline:2px dashed #e9b43a;outline-offset:1px}
 /* the climb */
 #track{position:absolute;top:0;bottom:0;border:0;background:none;padding:0;cursor:pointer}
-.no-ruins .trails,body:not(.no-ruins) .wild,.fog{display:none}
 .st{position:absolute;width:var(--st);height:calc(var(--st) * .8);transform:translate(-50%,-50%);display:grid;place-items:center;z-index:1}
 .st::after{content:"";position:absolute;inset:0;border-radius:50%;background:#e9e3d2;border:max(2px,calc(var(--sw) * .014)) solid var(--ink);box-shadow:0 3px 0 #a99f86;z-index:0}
 .st.nx::after{background:#ffe9a8;box-shadow:0 0 0 3px #e9b43a,0 4px 0 #a99f86}.st.sf::after{background:#fff4cf;box-shadow:0 0 0 2px rgba(233,180,58,.6),0 3px 0 #a99f86}
@@ -95,7 +93,6 @@ html:root body .gx-app .gx-main{display:grid;grid-template-columns:minmax(0,1fr)
 .btn:disabled{opacity:.5}
 #stallB.rung{outline:4px solid var(--go)}
 #stallB .flag{top:-18px;right:-10px;width:28px;height:28px}
-.no-stall #stallB,.no-stall #stall{display:none!important}
 /* cards: same card in the hand, at the stall, in flight, in help */
 .cd{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;border:0;border-radius:10px;background:var(--paper);box-shadow:0 0 0 1px var(--line),var(--sh);padding:4px 3px 5px;cursor:pointer;min-width:0;overflow:visible;text-align:center;width:100%;height:100%}
 .cd.item{background:#fff6dc}.cd.art{background:#e6f3f7}.cd.fear{background:#e9e2f1}
@@ -232,7 +229,6 @@ html:root body .gx-app .gx-dock{background:var(--tray);border-radius:18px 18px 0
 /* ---- laptop: the stall lies beside the chart, my side runs along the edge ---- */
 @media (min-width:760px){
   .gx-board{grid-template-columns:minmax(0,1fr) clamp(300px,27%,540px);gap:12px;padding:2px 14px 10px}
-  .no-stall .gx-board{grid-template-columns:minmax(0,1fr)}
   #stallB{display:none}.x{display:none}
   #row{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
   .gx-bar{padding:6px 14px}.op{min-width:190px;grid-template-columns:28px 1fr auto}.op .pwn{width:28px;height:42px}.op .who{font-size:18px}.op .pt{font-size:26px}.op small{font-size:16px!important}#barstat{font-size:18px;padding:9px 14px}
@@ -302,7 +298,7 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
   #aim:has(.jp:only-child){grid-template-columns:1fr}
   .jp{background:repeating-linear-gradient(0deg,transparent 0 25px,rgba(74,120,150,.13) 25px 26px),#fdf3dc;display:grid;grid-template-rows:auto minmax(0,1fr);padding:3px 12px 5px;min-height:0;min-width:0}.jm{border-radius:6px 2px 2px 8px}.jr{border-radius:2px 8px 6px 2px}
   .jp h4{display:flex;align-items:center;gap:7px;font-size:18px;line-height:28px;font-weight:800}.jp h4 .pw{width:18px;height:27px}
-  .js{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:0}.few .js{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
+  .js{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:0}
   #aim .am{display:grid;grid-template-columns:38px auto;grid-template-rows:minmax(0,1fr) 19px;column-gap:5px;min-height:0;justify-content:center;align-content:center;align-items:center}#aim .am .ic{width:44px;margin-left:-6px;height:min(58px,100%);grid-row:1;grid-column:1;display:block}#aim .am .me{font-size:26px;grid-row:1;grid-column:2;min-width:18px;text-align:center}#aim .am .an{grid-row:2;grid-column:1/3;font-size:16px;line-height:19px;color:var(--soft);text-align:center}
   .am .you{display:none}
   /* camp, bowls, shrines, deck on the woven mat */
@@ -343,9 +339,28 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 @media (max-width:759px) and (max-height:690px){.tpost .btn{padding-left:20px;padding-right:32px}.tcloth h1{font-size:30px}.tcloth p{font-size:14px}.tpost{bottom:calc(3% + 46px)}.tpost .btn{min-height:50px}.ttag{bottom:8px}}
 #hand.many{--tilt:.7deg;--dip:.8px}
 @media (max-width:759px){#hand{margin:0 3px}#hand.many{--cw:calc((100% - 2px * (var(--n) - 1)) / var(--n))}#hand.many .cd{padding-left:0;padding-right:0}#hand.many .cd .cn{letter-spacing:-.055em}.gotc:not(:last-child){display:none}}
-@media (min-width:760px){#aim.few .am{grid-template-columns:62px auto;grid-template-rows:70px 24px}#aim.few .am .ic{width:66px;height:70px}}
 #prompt .g{margin-right:5px;color:var(--ink)}#prompt .g .ic{width:19px;height:19px}#prompt .g b{font-size:inherit!important}
 @media (max-width:759px){#prompt{letter-spacing:-.02em}#prompt .g{line-height:15px;margin-right:3px}#prompt .g .ic{width:16px;height:16px}#pacts{gap:3px}}
 @media (max-width:390px){#prompt{font-size:14px;line-height:1.02}#prompt b{font-size:14px}}
 #hand .slot{border-radius:10px;border:2px dashed rgba(255,226,170,.34);background:rgba(45,22,6,.2);box-shadow:inset 0 3px 8px rgba(30,14,2,.35);pointer-events:none}
 @media (max-width:759px){#extra.lots{flex-wrap:wrap-reverse;align-content:flex-start;gap:1px 0}#extra.lots .fnd{flex:0 0 25%;width:25%;height:33px}#extra.lots .fnd .pi,#extra.lots .fnd.tv .ic{width:100%;height:33px}#extra.heaps .fnd{flex-basis:20%;width:20%}}
+/* ===== what I can go for: three notes, the price in real tokens, the same colour on the things themselves ===== */
+#goals{display:flex;gap:8px;z-index:4}#goals[hidden]{display:none}
+.gl{--gc:#b3472f;position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:8px;border:0;border-left:7px solid var(--gc);border-radius:4px 9px 9px 4px;background:linear-gradient(180deg,#fffaf0,#f6e8c8);box-shadow:0 0 0 2px #4b3626,0 4px 5px rgba(40,20,5,.35);color:var(--ink);cursor:pointer;padding:4px 10px 4px 7px;text-align:left}
+.g-climb,.l-climb{--gc:#2b6ca8}.g-card,.l-card{--gc:#b9770c}.g-guard,.l-guard{--gc:#6d4a9c}.l-ruin{--gc:#b3472f}
+.gl.sel{box-shadow:0 0 0 4px var(--go)}.gp{grid-row:1/3;display:grid;place-items:center}.gt{display:flex;align-items:center;gap:7px;white-space:nowrap}.gb{display:inline-flex;align-items:center;gap:1px}.mo{color:var(--soft)}
+.gw{display:flex;gap:3px;align-items:center}.nt{display:inline-flex;align-items:center;border-radius:7px;border:2px dashed #9c8261;padding:1px}.nt .ic{display:block;opacity:.42;filter:grayscale(.7)}.nt.ok{border:2px solid #2f6d2f;background:#dff0cf}.nt.ok .ic{opacity:1;filter:none}
+.gl.ready::after{content:"Ready";position:absolute;right:6px;bottom:-9px;background:#2f6d2f;color:#fff;font-weight:700;font-size:14px;line-height:18px;border-radius:9px;padding:0 8px}
+.flip{border:0;border-radius:9px;background:#fff1cf;box-shadow:0 0 0 2px #4b3626;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0}.flip .ic{width:26px;height:26px}
+.site.lit .pic{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px var(--gc))}.site.lit::after{content:"";position:absolute;left:3%;top:48%;width:12px;height:12px;border-radius:50%;background:var(--gc);border:2.5px solid #fff;box-shadow:0 0 0 2px #4b3626;z-index:5}
+.st.lit{outline:5px solid var(--gc);outline-offset:2px;border-radius:50%}.st.top.lit{border-radius:12px}.cd.lit{outline:3px solid var(--gc);outline-offset:-1px}
+.newt{background:var(--cream);border-radius:12px;padding:8px 12px;margin:8px 0 12px}.newt p{margin:6px 0 0}#stagec .sct{margin:4px 0 8px}#stagec .tpic,#stagec .tpic .pi{height:74px;max-height:74px}
+@media (min-width:760px){#goals{position:absolute;left:12px;bottom:14px;right:calc(27% + 90px);pointer-events:none}.gl{pointer-events:auto;flex:0 1 236px;min-width:0;height:clamp(62px,7.4vh,86px)}.gp{width:clamp(34px,3vw,58px)}.gp .pi{width:100%;height:auto;max-height:66px}.gn,.gb b{font-size:19px}.gb .ic{width:20px;height:20px}.mo{font-size:16px}.nt .ic{width:25px;height:25px}.nt b{font-size:17px;padding:0 2px}
+  .land #shore{left:min(752px,calc(73% - 200px));flex-wrap:nowrap}.land #extra{flex:0 1 auto;flex-wrap:wrap-reverse;justify-content:flex-end}#dock #goals{display:none}}
+@media (min-width:760px) and (max-width:1699px){.gl{flex-basis:160px;column-gap:5px;padding:3px 6px}.gn,.gb b{font-size:16px}.mo{display:none}.nt .ic{width:19px;height:19px}.gb .ic{width:17px;height:17px}.land #shore{left:520px}}
+@media (max-width:759px){#dock:not(.points) #aim{display:none}#dock.points #goals{display:none}.tell #goals{display:none!important}#goals{gap:6px;margin:0;padding:3px 0 1px}.gl{flex:1 1 0;min-width:0;height:44px;border-left-width:5px;padding:1px 3px 1px 3px;column-gap:3px}.gp{width:27px}.gp .pi{width:27px;height:34px}.gt{gap:3px}.gn,.gb b{font-size:14px;letter-spacing:-.03em}.gb .ic{width:14px;height:14px}.mo{display:none}.nt{border-width:1.5px;border-radius:5px;padding:0}.nt .ic{width:16px;height:16px}.nt b{font-size:14px}.gw{gap:1px}.gl.ready::after{content:"";width:12px;height:12px;padding:0;right:-3px;bottom:auto;top:-4px;border:2px solid #fff}#aim{grid-auto-flow:column}#dock.points #aim{display:flex}#dock.points #aim .jm{flex:1}#goals .flip,#aim .flip{flex:0 0 40px;min-width:40px}}
+/* half a laptop window (narrow and tall): my cards get their own row instead of being squeezed into strips */
+@media (min-width:760px) and (max-width:1300px) and (max-aspect-ratio:5/4){
+  html:root body .gx-app .gx-dock{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:58px 176px 190px;grid-template-areas:"say say" "mat ideas" "hand hand"}
+  #hand{margin:0;--cw:min(150px,calc(98% / var(--n)));--st:min(calc(var(--cw) * 1.03),calc((100% - var(--cw)) / (var(--n) - 1)))}.rc .bowl{max-height:70px}#mat{grid-template-columns:96px minmax(0,1fr) auto}.nic{width:34px}.shrs{gap:4px}
+}

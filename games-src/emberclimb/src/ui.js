@@ -67,7 +67,7 @@
   }
   function fxAt(w, stem) { if (!window.ANIM) return; var r = rectOf(w); if (!r) return; var d = A(stem, '', { noph: 1, cls: 'fxs' }); d.style.cssText = 'position:fixed;z-index:68;pointer-events:none;width:' + Math.min(110, r.width) + 'px;height:' + Math.min(110, r.width) + 'px;left:' + (r.left + r.width / 2 - Math.min(110, r.width) / 2) + 'px;top:' + (r.top + r.height * .25) + 'px;animation:fxfade .6s forwards'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 650); }
   // W420 juice helpers: motion gate, flying numbers, hit-stop + stage quake, ember bursts, fanfare
-  function moOk() { try { return !!window.ANIM && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return !!window.ANIM; } }
+  function moOk() { try { return !!window.ANIM && GX.pref('anim') !== 'off' && !GX.pref('reduce') && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return !!window.ANIM; } }
   function numAt(w, n, kind, label) {
     if (!window.ANIM) return; var r = rectOf(w); if (!r) return; n = Math.max(0, n | 0);
     var d = h('div', 'w4num k-' + kind, null, [h('b', '', (kind === 'blk' || kind === 'heal' ? '+' : '-') + n)]); if (label) d.appendChild(h('i', '', label));
@@ -113,17 +113,19 @@
       case 'dead': return w + ' falls.';
       case 'revive': return w + ' gets back up with ' + f.n + ' HP.';
       case 'add': return f.n + ' ' + f.x + ' for ' + w + (f.x === 'Dazed' ? ': on top of the draw pile.' : ': in the discard pile.');
-      case 'rel': return D.RELICS[f.x].name + ': ' + D.RELICS[f.x].t.replace(/^(Die [\d-]+|Start of a fight|End of turn|Once per fight[^:]*|Once per room): /, '');
+      case 'rel': return D.RELICS[f.x].name + ': ' + relWord(f.x).replace(/^(Die [\d-]+|Start of a fight|End of turn|Once per fight[^:]*|Once per room): /, '');
       case 'rise': return w + ' ' + f.x + ': ' + f.n + ' HP.'; case 'gold': return f.n < 0 ? 'The thief takes ' + -f.n + ' gold.' : '+' + f.n + ' gold.'; case 'evoke': return w + ' evokes ' + ({ L: 'Lightning', F: 'Frost', D: 'Dark' })[f.x] + '.'; case 'shuf': return w + ' shuffles the discard pile into a new draw pile.';
       case 'act': return f.x === 'idle' ? w + ' ' + (f.y || 'waits') + '.' : null;
     }
     return null;
   }
+  // a die relic says only the line of the face that is showing
+  function relWord(id) { var t = D.RELICS[id].t, n = G().b && G().b.die, L = t.split(/ (?=Die \d)/); return L.length < 2 ? t : L.filter(function (l) { var m = /^Die (\d)(?:-(\d))?/.exec(l); return m && n >= +m[1] && n <= +(m[2] || m[1]); })[0] || t; }
   // play the engine's events one after another, each with its caption; returns the ms until the last one has been read
   function drain() {
     var g = G(); if (!g) return 0; var q = g.q, now = Date.now(); g.q = []; if (g.b) UI.lastEn = g.b.en;
     if (!window.ANIM) { q.forEach(showEv); return 0; }
-    var m = []; q.forEach(function (f) { if (f.k === 'hp') return; var p = m[m.length - 1]; if (p && p.k === f.k && p.w === f.w && (f.k === 'hitme' || f.k === 'dmg') && !/spikes|burn|wrath|poison|enraged|price|beat/.test(f.x + p.x)) { p.n += f.n; p.b += f.b; p.hits = (p.hits || 1) + 1; if (p.n > p.b) p.x = ''; } else m.push(f); });
+    var m = []; q.forEach(function (f) { if (f.k === 'hp') return; var p = m[m.length - 1]; if (p && f.k === 'rel' && p.k === 'rel' && p.x === f.x) return; if (p && p.k === f.k && p.w === f.w && (f.k === 'hitme' || f.k === 'dmg') && !/spikes|burn|wrath|poison|enraged|price|beat/.test(f.x + p.x)) { p.n += f.n; p.b += f.b; p.hits = (p.hits || 1) + 1; if (p.n > p.b) p.x = ''; } else m.push(f); });
     m.forEach(function (f) {
       var t = evWords(f), at = Math.max(0, (UI.fxEnd || 0) - now), dur = t ? wt(f.k === 'die' ? 2000 : UI.phaseE ? 1300 : 950) : 0;
       setTimeout(function () { if (t) note(t, dur + wt(700)); showEv(f); }, at); if (dur) UI.fxEnd = now + at + dur;
@@ -265,9 +267,10 @@
     s.appendChild(h('div', '', null, [h('h1', '', 'EMBERCLIMB'), h('p', 'sub', 'Climb the tower. Build your deck.')]));
     var first = false; try { first = !GXT.status('emberclimb').seen && !localStorage.getItem('emberclimb.save3'); } catch (e) { }
     var main = h('div', 'tmain'), row = h('div', 'trow');
-    var story = on(h('button', first ? 'btn alt' : 'btn primary', 'Story'), function () { try { GXC.open(); } catch (e) { UI.sub = 'quick'; render(); } }); story.id = 'story';
-    if (first) { var tb = tutBtn('btn primary'); if (tb) main.appendChild(tb); row.appendChild(story); } else main.appendChild(story);
-    row.appendChild(on(h('button', 'btn alt', 'Quick game'), function () { UI.sub = 'quick'; render(); }));
+    var story = on(h('button', 'btn alt', 'Story'), function () { try { GXC.open(); } catch (e) { UI.sub = 'quick'; render(); } }); story.id = 'story';
+    var play = on(h('button', first ? 'btn alt' : 'btn primary', 'Play'), function () { UI.sub = 'quick'; render(); }); play.id = 'playT';   // Play is the full climb on the real rules
+    if (first) { var tb = tutBtn('btn primary'); if (tb) main.appendChild(tb); row.appendChild(play); } else main.appendChild(play);
+    row.appendChild(story);
     row.appendChild(on(h('button', 'btn alt', 'How to play'), function () { GXH.rules(null); }));
     var sv = null; try { sv = localStorage.getItem('emberclimb.save3'); } catch (e) { }
     if (sv) row.appendChild(on(h('button', 'btn alt', 'Continue'), function () { if (E.load()) { UI.mode = 'game'; render(); resume(); } }));
@@ -324,7 +327,7 @@
     if (g.scr !== 'over') a.appendChild(potRow());
     if ((g.scr === 'battle' || g.scr === 'map') && g.relics && g.relics.length) { var pi = h('div', 'pcinfo', null, [h('b', '', 'Relics')]); g.relics.forEach(function (id) { var um = useMove(id); pi.appendChild(on(h('div', 'rl' + (um ? ' can' : ''), null, [A('relic-' + id, '✦', { ph: '#8a6a2a' }), h('span', '', null, [h('b', '', D.RELICS[id].name + (um ? ' (tap to use)' : '')), document.createTextNode(D.RELICS[id].t)])]), function () { tellRelic(id); })); }); a.parentNode.appendChild(pi); }
     // PC side panel: the deck you climb with, as small card pictures (R1 polish: fill the panel with something useful)
-    if ((g.scr === 'battle' || g.scr === 'map') && window.innerWidth >= 1024) { var hd = g.hs[g.b && g.b.cur >= 0 ? g.b.cur : 0], cnt = {}, ord = []; hd.deck.forEach(function (c) { if (!cnt[c.id]) { cnt[c.id] = 0; ord.push(c); } cnt[c.id]++; }); var dp = h('div', 'pcinfo pcdeck', null, [h('b', '', 'Your deck (' + hd.deck.length + ')')]), dg = h('div', 'pcdg'); ord.forEach(function (c) { var t = h('div', 'pcdc', null, [A(c.id, '', { cls: 'pcda', kind: 'card', noph: 1 }), h('span', '', D.CARDS[c.id].name + (cnt[c.id] > 1 ? ' x' + cnt[c.id] : ''))]); dg.appendChild(t); }); dp.appendChild(dg); a.parentNode.appendChild(dp); }
+    if ((g.scr === 'battle' || g.scr === 'map') && window.innerWidth >= 1024) { var hd = g.hs[g.b && g.b.cur >= 0 ? g.b.cur : 0], cnt = {}, ord = [], ck9 = function (c) { return c.id + (c.u ? '+' : ''); }; hd.deck.forEach(function (c) { var k9 = ck9(c); if (!cnt[k9]) { cnt[k9] = 0; ord.push(c); } cnt[k9]++; }); var dp = h('div', 'pcinfo pcdeck', null, [h('b', '', 'Your deck (' + hd.deck.length + ')')]), dg = h('div', 'pcdg'); ord.forEach(function (c) { var t = h('div', 'pcdc', null, [A(c.id, '', { cls: 'pcda', kind: 'card', noph: 1 }), h('span', '', E.eff(c).name + (cnt[ck9(c)] > 1 ? ' x' + cnt[ck9(c)] : ''))]); dg.appendChild(t); }); dp.appendChild(dg); a.parentNode.appendChild(dp); }
   }
   var NODEG = { m: '', e: '', r: '', s: '', v: '?', t: '', b: '' }, NODEN = { m: 'node-monster', e: 'node-elite', r: 'node-rest', s: 'node-shop', v: 'node-event', t: 'node-treasure', b: 'node-boss' };
   var NODEHINT = { m: function () { return 'fight: card'; }, e: function () { return 'hard: relic, card'; }, r: function () { return 'heal ' + E.restHeal(G().hs[0]); }, s: function () { return 'shop: ' + G().gold + ' gold'; }, v: function () { return 'event'; }, t: function () { return 'free relic'; }, b: function () { return 'boss'; } };   // W420
@@ -402,11 +405,11 @@
   }
   UI.intentParts = intentParts;
   function intentBox(e) {
-    var P = UI.rolling === 1 && e.intent && e.intent.die ? [{ k: 'unk', s: 'intent-unknown', t: 'Rolling', say: 'The enemy die decides its next move.' }] : intentParts(e), main = P[0].k, cls = main === 'atk' ? 'atk' : main === 'blk' ? 'def' : (main === 'str' || main === 'sleep' || main === 'unk') ? 'buf' : 'deb';
+    var P = UI.acted && UI.acted.e === e ? UI.acted.P : UI.rolling === 1 && e.intent && e.intent.die ? [{ k: 'unk', s: 'intent-unknown', t: 'Rolling', say: 'The enemy die decides its next move.' }] : intentParts(e), main = P[0].k, cls = main === 'atk' ? 'atk' : main === 'blk' ? 'def' : (main === 'str' || main === 'sleep' || main === 'unk') ? 'buf' : 'deb';
     var b = h('button', 'intent ' + cls); b.type = 'button'; b.setAttribute('aria-label', 'Enemy intent: ' + P.map(function (p) { return p.say; }).join(' '));
     if (main === 'atk') { try { var it = e.intent, g = G(), tg = it.all ? g.hs : [g.hs[it.tg] || g.hs[0]], d0 = E.previewHit(g.b.en.indexOf(e), g.hs.indexOf(tg[0])) * (it.hits || 1), hot = tg.some(function (t) { return t && !t.dead && d0 >= t.hp * .25; }); if (hot) b.classList.add('w4hot'); if (moOk()) b.classList.add(hot ? 'w4danger' : 'w4atk'); } catch (x) { } }   // W420 pulse
     P.forEach(function (p, i) { b.appendChild(h('span', 'ip ic-' + p.k, null, [IA(p.s, p.k), h('span', '', (i || p.k === 'unk' || p.k === 'sleep' || G().b.ph === 'e' || G().hs.length > 1 ? '' : 'Next: ') + (p.t || ''))])); });   // a plan never reads as the foe's state now
-    on(b, function () { var g = G(), i = g.b.en.indexOf(e); if (g.b.ph === 'p' && (UI.sel === 's' || (g.b.pk && g.b.pk.k === 'foe') || (UI.sel >= 0 && needTarget()))) onEnemy(i); else UI.explain(P, D.ENEMIES[e.id].name + ': next move'); });
+    on(b, function () { var g = G(); if (!g.b || UI.busy) return; var i = g.b.en.indexOf(e); if (g.b.ph === 'p' && (UI.sel === 's' || (g.b.pk && g.b.pk.k === 'foe') || (UI.sel >= 0 && needTarget()))) onEnemy(i); else UI.explain(P, D.ENEMIES[e.id].name + ': next move'); });
     return b;
   }
   UI.explain = function (P, ttl) {
@@ -564,7 +567,7 @@
   // ---------- choices in the middle of a card: on the table where possible (foes, heroes), otherwise the cards are laid out
   var PKS = { disc: 'Discard', exh: 'Exhaust', top: 'Put on your draw pile', keep: 'Keep for next turn', free1: 'Make it cost 0', recycle: 'Exhaust a card for its energy' };
   function pickSay(g) {
-    var p = g.b.pk, who = g.hs.length > 1 ? D.H[g.hs[p.h].k].name.split(' ')[0] + ': ' : '', left = p.max - p.n; if (p.k === 'scry') return who + 'tap the cards you do not want.'; if (p.k === 'foe') return who + 'tap a foe: ' + E.ops([p.op1]); if (p.k === 'hero') return who + ({ blk: 'who gets ' + p.v + ' Block?', str: 'who gets ' + p.v + ' Strength?', draw: 'who draws ' + p.v + '?', nrg: 'who gets ' + p.v + ' energy?', heal: 'who heals ' + p.v + '?', clear: 'who loses Weak and Vulnerable?', swap: 'swap rows with a hero?' })[p.act];
+    var p = g.b.pk, who = g.hs.length > 1 ? D.H[g.hs[p.h].k].name.split(' ')[0] + ': ' : '', left = p.max - p.n; if (p.k === 'scry') return who + 'tap the cards you do not want.'; if (p.k === 'foe') return who + (who ? 't' : 'T') + 'ap a foe: ' + E.ops([p.op1]); if (p.k === 'hero') return who + ({ blk: 'who gets ' + p.v + ' Block?', str: 'who gets ' + p.v + ' Strength?', draw: 'who draws ' + p.v + '?', nrg: 'who gets ' + p.v + ' energy?', heal: 'who heals ' + p.v + '?', clear: 'who loses Weak and Vulnerable?', swap: 'swap rows with a hero?' })[p.act];
     if (p.k === 'orb') return who + 'tap an orb to evoke it.'; if (p.k === 'opt') return who + (p.rel ? 'trigger one of your die relics.' : 'choose one.'); if (p.act === 'fetch') return who + 'take ' + left + ' card' + (left > 1 ? 's' : '') + '.'; return who + PKS[p.act] + ' ' + (p.min < p.max ? 'up to ' : '') + (left > 90 ? 'any number' : left) + (/free1|recycle/.test(p.act) ? '' : ' card' + (left > 1 ? 's' : '')) + '.';
   }
   function chDo(i) { E.performMove({ t: 'ch', i: i }); UI.sel = -1; if (G().scr !== 'battle') return finishLook(); if (G().b.ph === 'e') return enemyPhase(); render(); }
@@ -675,7 +678,7 @@
   function kwBox(cs) { var t = cs.map(function (c) { return E.lines(E.eff(c)).join(' '); }).join(' '), l = KW.filter(function (k) { return k[0].test(t); }); return l.length ? h('div', 'kwb', null, l.slice(0, 4).map(function (k) { var i = k[1].indexOf(':'); return h('p', '', null, [h('b', '', k[1].slice(0, i + 1)), document.createTextNode(k[1].slice(i + 1))]); })) : null; }
   function whyNot(h0, c) { var e = E.eff(c), g = G(); if (e.fl.indexOf('u') >= 0) return 'This card cannot be played.'; if (h0.tn.nop) return 'No more cards this turn.'; if (h0.tn.cards >= E.limit(h0)) return 'The Hour Eater allows no more cards this round.'; if (e.cost !== 'X' && E.cost(h0, c) > h0.en) return 'Not enough energy: it costs ' + E.cost(h0, c) + '.'; return E.lines(e)[0]; }
   function onCard(i) {
-    var g = G(); if (g.b.ph !== 'p' || UI.busy || g.b.pk || g.b.dw) return; var cur = g.hs[g.b.cur], c = cur.hand[i];
+    var g = G(); if (!g.b || g.b.ph !== 'p' || UI.busy || g.b.pk || g.b.dw) return; var cur = g.hs[g.b.cur], c = cur.hand[i];
     if (!tutOk({ type: 'tap', w: 'card', id: c.id })) return;
     if (!(E.canPlay(cur, c) && (E.eff(c).cost === 'X' || E.cost(cur, c) <= cur.en))) { UI.sel = i; render(); toast(whyNot(cur, c)); UI.sel = -1; return; }
     if (UI.sel !== i) { UI.sel = i; render(); return; }
@@ -683,7 +686,7 @@
     if (E.eff(c).tgt && al.length > 1) { toast('Tap an enemy'); return; }
     playIt(i, E.eff(c).tgt ? al[0] : undefined);
   }
-  function onEnemy(i) { var g = G(); if (g.b.pk && g.b.pk.k === 'foe' && !UI.busy) { if (E.okPick(i)) chDo(i); return; } if (UI.sel === 's' && g.b.ph === 'p') return throwShiv(i); if (g.b.ph === 'p' && UI.sel >= 0 && needTarget()) playIt(UI.sel, i); else if (!UI.busy) tellFoe(i); }
+  function onEnemy(i) { var g = G(); if (!g.b) return; if (g.b.pk && g.b.pk.k === 'foe' && !UI.busy) { if (E.okPick(i)) chDo(i); return; } if (UI.sel === 's' && g.b.ph === 'p') return throwShiv(i); if (g.b.ph === 'p' && UI.sel >= 0 && needTarget()) playIt(UI.sel, i); else if (!UI.busy) tellFoe(i); }
   function playIt(ci, ti) {
     var g = G(), mv = { t: 'play', h: g.b.cur, c: ci }; if (ti != null) mv.e = ti;
     var hc0 = g.hs[g.b.cur], cc0 = hc0.hand[ci]; UI.lastCard = E.eff(cc0).name; SFX('play'); UI.busy = true; flyCard(ci, ti, function () {
@@ -731,7 +734,8 @@
   UI.banner = banner;
   // enemy turn, one thing at a time. For each foe: it glows and the line says what it does to whom, its attack token crosses the table,
   // then the result is written out. Every step lasts 1.2 s or more; a tap anywhere speeds the rest up.
-  function wt(ms) { return UI.fast ? Math.round(ms / 3) : ms; }
+  // Menu, Speed: "Computer players" sets the foes' turn, "Animations" the rest; never instant, so every loss can be read
+  function wt(ms) { var p = GX.pref(UI.phaseE ? 'ai' : 'anim'), k = p === 'slow' ? 1.6 : p === 'fast' || p === 'off' ? .5 : 1; return Math.round(ms * k / (UI.fast ? 3 : 1)); }
   function flyTok(k, from, to, done) {
     var a = rectOf(from), b = rectOf(to); if (!moOk() || !a || !b) return done();
     var t = h('div', 'flytok ic-' + k, null, [svgIc(k)]); document.body.appendChild(t); if (!t.animate) { t.remove(); return done(); }
@@ -742,7 +746,7 @@
     if (!window.ANIM) { E.settle(); render(); return; }
     UI.busy = true; UI.fast = false; UI.cap = 'Enemy turn. Tap to speed up.'; UI.actor = -1; UI.target = -1; UI.phaseE = 1;
     var spd = function () { UI.fast = true; }; document.addEventListener('pointerdown', spd, true);
-    var stop = function () { document.removeEventListener('pointerdown', spd, true); UI.fast = false; UI.actor = -1; UI.target = -1; UI.cap = ''; UI.phaseE = 0; };
+    var stop = function () { document.removeEventListener('pointerdown', spd, true); UI.fast = false; UI.actor = -1; UI.target = -1; UI.cap = ''; UI.phaseE = 0; UI.acted = null; };
     var done = function () { stop(); UI.busy = false; UI.fxEnd = 0; UI.note = null; render(); try { var gq = G(), hq = gq.hs[0]; if (UI.coachReact && gq.scr === 'battle' && UI.hp0 != null) { var lost = UI.hp0 - hq.hp; if (lost >= 1 && UI.bk0 === 0) UI.coachReact('poor', 'hurt'); else if (lost === 0 && UI.bk0 > 0 && UI.inc0 > 0) UI.coachReact('good', 'blocked'); UI.hp0 = null; } } catch (e) { } rollRound(); };
     render();
     function loop() {
@@ -750,13 +754,14 @@
       var ei = g.b.ei, e = g.b.en[ei];
       if (!e || e.dead) { E.step(); return setTimeout(loop, 30); }
       var it = e.intent || {}, ti = g.hs[it.tg] ? it.tg : 0, hits = it.atk || it.weak || it.vuln || it.add, tn = D.H[g.hs[ti].k].name.split(' ')[0];
-      UI.actor = ei; UI.target = hits && !it.idle ? ti : -1; UI.note = null;
+      UI.acted = null; UI.actor = ei; UI.target = hits && !it.idle ? ti : -1; UI.note = null;
       UI.cap = D.ENEMIES[e.id].name + ' ' + intentParts(e).map(function (p) { return p.cap || p.t; }).join(' and ').replace(/^attacks for/, 'attacks ' + (it.all && g.hs.length > 1 ? 'everyone' : tn) + ' for') + '.'; render();
       setTimeout(function () {
         var act = function () {
           var g1 = G(); if (!g1 || !g1.b || g1.scr !== 'battle') return done();   // R1: guard delayed callbacks
+          UI.acted = { e: e, P: intentParts(e) };   // the plan it is acting on stays as it was read, also when its Strength grows
           E.step();
-          if (G().scr !== 'battle') { finishLook(); stop(); return; }
+          if (G().scr !== 'battle') { UI.acted = null; finishLook(); stop(); return; }
           render(); setTimeout(loop, Math.max(wt(1200), (UI.fxEnd || 0) - Date.now()) + wt(150));
         };
         if (it.atk && !it.idle) flyTok('atk', 'e' + ei, 'h' + ti, act); else act();
