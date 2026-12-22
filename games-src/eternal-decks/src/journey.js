@@ -47,7 +47,7 @@
       debrief: 'Blue 5 shares the colour, red 7 shares the number. Only the green 4 was lower and different.' },
     { id: 'wake', title: 'Wake a Sleeper', rule: 'Filling the last open space of a row wakes one Sleeper of that row. Its 8 cards go under your deck; its curse starts.',
       goal: 'Fill the last space of the Any row (the triangle) and wake a Sleeper.',
-      setup: function () { var a = N(8, 'green'), b = N(5, 'yellow'), c = N(6, 'red'); L3 = { a: a }; table({ hand: [a, b, c], rows: [[], [], [N(2, 'red'), N(5, 'blue')]] }); },
+      setup: function () { var a = N(8, 'green'), b = N(5, 'yellow'), c = N(6, 'red'); L3 = { a: a }; table({ hand: [a, b, c], rows: [[], [], [N(3, 'yellow'), N(2, 'red'), N(5, 'blue')]] }); },
       step: function () {
         if (pend() && pend().k === 'wake') return { t: '.eternal.tgt', say: 'Choose who wakes. Its curse will block some cards. Your hand is red and yellow: Deepcoil only blocks green.' };
         if (!sel().length) return { t: '[data-row="2"]', say: 'One space left before the Sleepers. Pick a card that fits next to the blue 5.' };
@@ -141,7 +141,7 @@
   function endLessons() {
     if (EDJ.mode !== 'lesson') return; EDJ.mode = null; EDJ.armed = 0; U.noAI = false;
     if (stash) ls.set('ed2-game', stash); var old = null; try { old = JSON.parse(stash); } catch (e) { }
-    U.set(old && old.v === 1 && !old.over && old.seats ? old : ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players }));
+    U.set(old && old.v === 2 && !old.over && old.seats ? old : ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle }));
     showTitle();
   }
   if (window.GXST) {
@@ -161,7 +161,7 @@
     game: 'eternal-decks', data: CA,
     startChapter: function (def) {
       var s = def.setup || {}; EDJ.mode = 'journey'; U.nosave = true; U.noAI = false; hideTitle();
-      var g = ED.newGame({ seed: chapterSeed(), players: s.players || 2, prisms: s.prisms, favors: s.favors, stage: s.stage || undefined });
+      var g = ED.newGame({ seed: chapterSeed(), players: s.players || 2, prisms: s.prisms, favors: s.favors, level: s.level, gentle: s.gentle });
       U.set(g); if (g.cur !== 0) U.runAI();
     },
     isWon: function (g) { return g.over === 'win'; },
@@ -199,7 +199,7 @@
     TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [N(4, 'blue'), N(7, 'red'), N(9, 'yellow')].map(function (c) { return U.cardHTML(c, 0, 0, 84, 116, { cls: 'fan' }).replace('data-cid', 'data-z'); }).join('') + '</div>' +
       '<h1>Nine Sleepers</h1><p class="edj-tag">Wake them together. A cooperative card game.</p></div><div class="edj-go">' +
       (learned ? jour + learn : learn + jour) +
-      '<div class="edj-row"><span>Quick game</span>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], np) + '<button type="button" class="edj-b sec small" data-go="quick">Play</button></div>' +
+      '<div class="edj-row"><span>Quick game</span>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], np) + '</div><div class="edj-row">' + seg('lv', [['beginner', 'Beginner'], ['standard', 'Standard'], ['expert', 'Expert']], U.level) + '</div><div class="edj-row">' + seg('gentle', [['0', 'Real rows'], ['1', 'Gentle: 1 shorter']], U.gentle ? 1 : 0) + '<button type="button" class="edj-b sec small" data-go="quick">Play</button></div>' +
       (cont ? '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="continue">Continue the game in progress</button></div>' : '') +
       (tables.length > 1 ? '<div class="edj-row"><span>Table</span>' + seg('felt', tables.map(function (k) { return [k, REWARD.table[k] || k]; }), D.body.dataset.felt) + '</div>' : '') +
       (backs.length > 1 ? '<div class="edj-row"><span>Card back</span>' + seg('back', backs.map(function (k) { return [k, REWARD.cardback[k] || k]; }), D.body.dataset.back) + '</div>' : '') +
@@ -210,6 +210,8 @@
   function onTitle(e) {
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
     if (d.np) { U.players = +d.np; ls.set('ed2-np', U.players); return showTitle(); }
+    if (d.lv) { U.level = d.lv; ls.set('ed2-level', d.lv); return showTitle(); }
+    if (d.gentle) { U.gentle = d.gentle === '1'; ls.set('ed2-gentle', d.gentle); return showTitle(); }
     if (d.felt) { ls.set('ed2-felt', d.felt); return showTitle(); }
     if (d.back) { ls.set('ed2-back', d.back); return showTitle(); }
     if (d.go === 'learn') return startLessons(0);
