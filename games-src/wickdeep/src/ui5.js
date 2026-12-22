@@ -25,10 +25,10 @@
     try { localStorage.setItem(RKEY, '1'); localStorage.removeItem(RNOW); } catch (e) { }
     UI.room = 0; G = null;
     CAMP = C.load();
-    if (!CAMP) { CAMP = C.newCamp(['warden', 'ringer'], 0); C.save(CAMP); showBrief(1); } else showCamp();
+    if (!CAMP) showParty(); else showCamp();
   }
   function roomsDone() { try { return !!localStorage.getItem(RKEY); } catch (e) { return true; } }
-  window.WDROOMS = { start: startRoom, done: roomsDone };
+  window.WDROOMS = { start: startRoom, done: roomsDone, first: function () { var n = 1; try { n = +localStorage.getItem(RNOW) || 1; } catch (e) { } startRoom(D.ROOMS[n] ? n : 1); } };
   var _save = save; save = function () { if (UI.room) return; _save(); };
   var idleAt = Date.now(), lockTill = 0;
   // the tap on 'Next room' (or its double) must never land on a card of the next room
@@ -50,7 +50,6 @@
   var skipB = document.createElement('button'); skipB.id = 'roomskip'; skipB.type = 'button'; skipB.className = 'btn'; skipB.textContent = 'I know this'; skipB.hidden = true;
   skipB.addEventListener('click', function () { lockTill = Date.now() + 700; finishRooms(); }); document.querySelector('.gx-bar').insertBefore(skipB, document.querySelector('.gx-bar .gx-sp').nextSibling);
   startTutorial = function () { startRoom(1); };
-  var _qp = quickPlay; quickPlay = function () { if (!loadGame() && !C.load() && !roomsDone()) { var n = 1; try { n = +localStorage.getItem(RNOW) || 1; } catch (e) { } return startRoom(D.ROOMS[n] ? n : 1); } _qp(); };
   var _eb = enterBoard; enterBoard = function () { UI.rest = UI.foe = null; UI.foeT = null; UI.open = {}; var mc = $('modc'); if (mc) { mc.hidden = true; mc.innerHTML = ''; } _eb(); };
   var _sc = showCamp; showCamp = function () { UI.room = 0; _sc(); };
   var _ss = startScenario; startScenario = function (id, o) { UI.room = 0; _ss(id, o); };

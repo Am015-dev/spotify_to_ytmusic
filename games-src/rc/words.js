@@ -12,18 +12,21 @@ function plain(t){return String(t).replace(/\badd a (rain cloud|snow cloud|storm
   .replace(/\btakes? (\d+) (?:more )?wounds?(?: \(([^)]*)\))?/g,(m,n,w)=>`${/^take /.test(m)?'lose':'loses'} ${n} life${w?': '+w:''}`)
   .replace(/\beveryone lose\b/gi,x=>x+'s').replace(/\bheals? (\d+) wounds?/g,'gets $1 life back').replace(/\b(\d+) wounds?\b/g,'$1 life').replace(/\bthe acting character gains? (\d+) +determination/gi,'$1 determination for that person').replace(/\bthe acting character\b/gi,'whoever does it')
   .replace(/^Done for tonight$/,'No, keep what we have').replace(/^Night: treat the wounded\?/,'Night. Care for the wounded?').replace(/^Leave it \(discard the card\)/,'Leave it').replace(/\(the card goes into the event deck: (“[^”]+”) may strike later\)/,'But later it may come back as $1.')
-  .replace(/ \(arrives after the actions\)/,'').replace(/ \(usable after the actions\)/,'').replace(/ at place \d+/g,'').replace(/^New land:? ?/,'New land: ').replace(/;/g,',')}
+  .replace(/\breroll the (wound|success|adventure) die\b/gi,(m,d)=>`throw the ${{wound:'hurt',success:'work',adventure:'surprise'}[d.toLowerCase()]} die again`)
+  .replace(/ \(arrives after the actions\)/,'').replace(/ \(usable after the actions\)/,'').replace(/ at place \d+/g,'').replace(/^New land:? ?/,'New land: ').replace(/;/g,',').replace(/\bnon-perishable food\b/g,'dry food').replace(/, we get (?=\d)/g,' and ')}
 const resW=(k,n)=>`${n} ${({food:'food',pfood:'dry food',wood:'wood',fur:'fur'})[k]}`;
 const costW=c=>Object.entries(c).filter(([,v])=>v).map(([k,v])=>resW(k,v)).join(' and ');
 const eaters=()=>living().filter(c=>!c.out);
 // ---------- why a place is closed, and what opens it ----------
 const itemN=n=>/[^s]s$/.test(n)?n:/^[AEIOU]/.test(n)?'an '+n:'a '+n;
+// shelter, roof and palisade can be paid with fur instead of wood: the price always says both
+const furToo=(type,tgt)=>type==='build'&&['shelter','roof','pal'].includes(tgt.k)?' or '+costW(actCost({id:-1,type,tgt,alt:0,pw:[],pay:'fur'})):'';
 function whyWords(w,type,tgt){if(!w)return '';let m;
   if((m=/^needs (beach|river|plains|hills|mountains) explored/.exec(w)))return `Needs ${m[1]==='plains'?'a plain':m[1]==='beach'?'a beach':m[1]==='river'?'a river':m[1]}. Explore to find ${/s$/.test(m[1])&&m[1]!=='plains'?'them':'one'}.`;
   if(w==='needs a shelter first')return 'Needs a shelter first.';
   if((m=/^needs weapon (\d)/.exec(w)))return `Needs weapon ${m[1]}. Ours is ${G.weapon}.`;
-  if((m=/^needs (.+)$/.exec(w)))return `Needs ${itemN(m[1])}. Make it in the workshop.`;
-  if(/^not enough resources/.test(w)){const c=type?actCost({id:-1,type,tgt,alt:0,pw:[],pay:'wood'}):{},k=Object.keys(c).filter(x=>c[x]);return `Costs ${costW(c)}. We have ${k.map(x=>resW(x,Math.max(0,(x==='food'?food():G.res[x])-committed()[x]))).join(' and ')} free.`}
+  if((m=/^needs (.+)$/.exec(w)))return m[1]==='Fire'&&G.scen==='marooned'?'Needs a fire. Make it in our camp.':`Needs ${itemN(m[1])}. Make it in the workshop.`;
+  if(/^not enough resources/.test(w)){const c=type?actCost({id:-1,type,tgt,alt:0,pw:[],pay:'wood'}):{},k=Object.keys(c).filter(x=>c[x]);return `Costs ${costW(c)}${furToo(type,tgt)}. We have ${k.map(x=>resW(x,Math.max(0,(x==='food'?food():G.res[x])-committed()[x]))).join(' and ')} free.`}
   return ({'not next to an explored tile':'No path yet. Explore the land before it.','too far from camp':'Too far: we walk two places at most.','this source is used up':'Used up for now.','this terrain is spoiled':'Spoiled for now.',
     'no beasts in the hunting grounds yet':'No tracks yet. Some new land has animals.','no more beasts to hunt':'No more tracks today.','the camp tile produces by itself':'Our camp gives this every morning.','cut off':'Cut off for now.','no island tiles left':'All land is found.',
     'already built':'It stands.','this tile already gives shelter':'The cave shelters us.','this action is full':'Enough pawns here.','not enough free pawns left to finish this job':'Needs more pawns than we have free.','not enough free pawns left that can finish this job':'Needs more pawns than we have free.',
@@ -66,8 +69,8 @@ function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:a
 const sent=t=>cap(t.replace(/\.?$/,'.'));
 function cardTold(k,late){const c=CARD[k];
   // what depends on our tools, our weapon or an injury is settled now: say only what really happens
-  const real=o=>(o||[]).flatMap(x=>x[0]==='ifItem'?real(has(x[1])?x[2]:x[3]):x[0]==='ifWeapon'?real(G.weapon>=x[1]?x[2]:x[3]):x[0]==='spw'?(G.chars.some(p=>!p.dead&&p.sp&&p.sp[x[1]])?[x]:[]):[x]);
-  const say=o=>real(o).filter(x=>!(x[0]==='book'&&!bookText())).map(x=>plain(opText(x)).replace(/for that person/,'for whoever does it'));
+  const real=o=>(o||[]).flatMap(x=>x[0]==='ifItem'?real(has(x[1])?x[2]:x[3]):x[0]==='ifWeapon'?real(G.weapon>=x[1]?x[2]:x[3]):x[0]==='spw'?(G.chars.some(p=>!p.dead&&p.sp&&p.sp[x[1]])&&real(x[2]).length?[[x[0],x[1],real(x[2])]]:[]):[x]);
+  const say=o=>real(o).filter(x=>!(x[0]==='book'&&!bookText())).map(x=>plain(opText(x)).replace(/for that person/,'for whoever does it').replace(/: whoever has that injury/,''));
   const now=say(late?c.ev.ops:c.ev);
   if(!late){if(c.icon==='book'&&bookText())now.push(bookText());else if(['build','gather','explore'].includes(c.icon))now.push(tokText(c.icon,'adv'))}
   const n={};for(const x of now)if(x)n[x]=(n[x]||0)+1;
@@ -110,6 +113,9 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   if(G.ev.wait){const B=BEAST[G.ev.wait],w=G.weapon+planned(a=>a.type==='build'&&a.tgt.k==='weapon'&&jobSure(a)===1).length,h=Math.max(0,B.str-w);add('beast',h?'bad':'ok',h?`At dawn a ${B.n.toLowerCase()} attacks: strength ${B.str}, our weapon ${w}. ${h} life lost.`:`At dawn a ${B.n.toLowerCase()} attacks. Our weapon is enough.`,h,'b_weapon')}
   const rank={bad:0,maybe:1,ok:2};o.sort((a,b)=>rank[a.st]-rank[b.st]||b.life-a.life);
   return {items:o,life:o.filter(x=>x.st==='bad').reduce((s,x)=>s+Math.ceil(x.life),0)}}
+// ---------- what holds a castaway back today, and what still waits for them ----------
+function todayOf(c){const o=[];if(c.dead)return o;if(c.pawnMinus)o.push('Only 1 pawn today: a card or an old injury.');if(c.only)o.push(`Today only: ${c.only.map(x=>TNAME[x].toLowerCase()).join(', ')}.`);if(c.noSkills&&!c.npc)o.push('No skills today: a card forbids it.');if(c.pmNext)o.push('Tomorrow only 1 pawn.');
+  const s=Object.keys(c.sp||{}).filter(k=>c.sp[k]);if(s.length)o.push(`Injury: ${s.join(', ')}. A later card can make it hurt again; Medicine helps.`);return o}
 // ---------- soon: the one thing with a deadline ----------
 function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(d=>d!=='animals').length;const days=n=>n<=0?'Today is the last day':n===1?'1 day left':n+' days left';
   if(G.lesson)return {1:'Tomorrow we use the land you find today.',2:'Tomorrow we can build a shelter. Keep some wood.',3:'The ship comes on day 10 at the earliest.'}[r]||soonGoal();
