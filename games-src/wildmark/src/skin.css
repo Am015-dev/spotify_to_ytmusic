@@ -233,7 +233,7 @@ html.wm-clean #cards .ladder,html.wm-clean #bulbbtn{display:none}
   html:has(#whyp:not([hidden])) :is(#trow,#mk,#acts){visibility:visible}html:has(#whyp:not([hidden])) :is(#rivv,#terr){visibility:hidden}
   html.wm-les #lslot{height:240px}
   .rbox{width:min(680px,100%)}.logo{font-size:48px}
-  .tcard{width:min(880px,100%)}.tban{height:clamp(220px,40vh,460px)}.tcard .logo{font-size:72px}.tcard .tag{font-size:20px}.tcard .big,.tcard .tbot .ab{min-height:68px;font-size:22px}.tcard .big small,.tcard .trow small{font-size:17px}.tlink{font-size:18px}
+  .tcard{width:min(clamp(880px,54vw,1400px),100%)}.tban{height:clamp(220px,40vh,460px)}.tcard .logo{font-size:72px}.tcard .tag{font-size:20px}.tcard .big,.tcard .tbot .ab{min-height:68px;font-size:22px}.tcard .big small,.tcard .trow small{font-size:17px}.tlink{font-size:18px}
   #edgea .ea small{font-size:16px}
 }
 @media (min-width:1000px) and (max-width:1599px){.ccf{display:none}.cc{gap:4px 2px;padding:6px}.cc b{font-size:20px}.ccp svg{height:64px}#info{gap:8px}#cards{gap:6px}.ladder i{line-height:22px}#terr{gap:6px}}
