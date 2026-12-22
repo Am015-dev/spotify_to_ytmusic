@@ -171,28 +171,28 @@
 | Ascension 11: harder act 4 (boss and elites) |  | in | rules-test.js "ascension 1 to 13" |
 | Ascension 12: harder elites again |  | in | rules-test.js "ascension 1 to 13" |
 | Ascension 13: two act 3 bosses |  | in | rules-test.js "ascension 1 to 13" |
-| Daily climb: roll twice, one modifier from each of two lists |  | missing |  |
-| Daily modifier: start with 5 random colourless cards |  | missing |  |
-| Daily modifier: start with 5 random rares |  | missing |  |
-| Daily modifier: start with a random boss relic |  | missing |  |
-| Daily modifier: all upgrade rewards become transforms |  | missing |  |
-| Daily modifier: card rewards from encounters become another reward (icon not readable in our text copy) |  | missing |  |
-| Daily modifier: start with the other-hero relic; rewards come from other heroes' decks |  | missing |  |
-| Daily modifier: lose 1 HP at the end of combat |  | missing |  |
-| Daily modifier: transform a random card at the end of combat |  | missing |  |
-| Daily modifier: map tokens stay face down until you land |  | missing |  |
-| Daily modifier: start with 2 curses |  | missing |  |
-| Daily modifier: lose 2 HP after each event |  | missing |  |
-| Daily modifier: no resting |  | missing |  |
-| Custom run: pick modifiers instead of rolling |  | missing |  |
-| Achievements: 19 goals (limits reached, boss on turn 1, party of 4, tiny deck, each hero beats act 3, and so on) |  | missing |  |
+| Daily climb: roll twice, one modifier from each of two lists |  | in | rules-test.js "daily climb: one modifier of each list" |
+| Daily modifier: start with 5 random colourless cards |  | in | rules-test.js "modifiers at set-up" |
+| Daily modifier: start with 5 random rares |  | in | rules-test.js "modifiers at set-up" |
+| Daily modifier: start with a random boss relic |  | in | rules-test.js "modifiers at set-up" |
+| Daily modifier: all card rewards become transforms |  | in | rules-test.js "modifiers after a fight" |
+| Daily modifier: card rewards from encounters become relics |  | in | rules-test.js "modifiers after a fight" |
+| Daily modifier: start with the other-hero relic; rewards come from other heroes' decks |  | in | rules-test.js "modifier Many Colours" |
+| Daily modifier: lose 1 HP at the end of combat |  | in | rules-test.js "modifiers after a fight" |
+| Daily modifier: transform a random card at the end of combat |  | in | rules-test.js "modifiers after a fight" |
+| Daily modifier: map tokens stay face down until you land |  | in | rules-test.js "modifiers on the way" |
+| Daily modifier: start with 2 curses |  | in | rules-test.js "modifiers at set-up" |
+| Daily modifier: lose 2 HP after each event |  | in | rules-test.js "modifiers on the way" |
+| Daily modifier: no resting |  | in | rules-test.js "modifiers on the way" |
+| Custom run: pick modifiers instead of rolling |  | in | rules-test.js "daily climb: one modifier of each list; custom run" |
+| Achievements: 19 goals (limits reached, boss on turn 1, party of 4, tiny deck, each hero beats act 3, and so on) |  | in | rules-test.js "19 goals of the box, seen at the table" (the infinite combo is ticked by the player) |
 | Finale unlocked by the unlock sheet; needs all 3 keys after act 3 |  | in | rules-test.js "without the keys the climb ends after act 3" |
 | Red key: all players take no campfire action |  | in | rules-test.js "finale: three keys, rest, merchant, heart" |
 | Blue key: all players skip the relic at a treasure or merchant; relics may be looked at first |  | part: offered at rewards; the merchant side is empty in the code (engine.js shop moves); only the finale test covers keys |  |
-| Green key: beat the burning elite; each player shuffles a status card into the deck first |  | part: we shuffle 2 burns; number of cards is an icon in the book and was not readable here |  |
+| Green key: beat the burning elite; each player shuffles a status card into the deck first |  | in | rules-test.js "the green key: the burning elite shuffles 2 Status cards into each deck" |
 | Act 4 map: campfire, merchant, elite (rows may be swapped into), last boss; heal at the start |  | in | rules-test.js "finale: three keys, rest, merchant, heart" |
-| Quick start in act 2, 3 or 4: bonus blessing, gold, card rewards, transforms, die rolls, potion, relic, rare rewards, boss relics, removals 0/1/2, upgrades 2/4/6, merchant |  | missing: startAct option only starts in a later act with the starter deck |  |
-| Catch up: a new player joins at an act start using the quick start table |  | missing |  |
+| Quick start in act 2, 3 or 4: bonus blessing, gold, card rewards, transforms, die rolls, potion, relic, rare rewards, boss relics, removals 0/1/2, upgrades 2/4/6, merchant |  | in | rules-test.js "quick start in act 2 and 3" + "the quick start table as printed" |
+| Catch up: a new player joins at an act start using the quick start table |  | in | rules-test.js "catch up: a new hero joins at an act start" |
 | Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act |  | in | rules-test.js "Last Stand: foes of an empty row turn to the nearest row below" |
 | Sequential turns (optional): one player turn at a time from the bottom row, die rolled once |  | in | rules-test.js "Sequential turns: one hero at a time from the bottom row" |
 | Choose your relic (optional) |  | in | rules-test.js "choose your relic: the first hero may take the second relic" |
