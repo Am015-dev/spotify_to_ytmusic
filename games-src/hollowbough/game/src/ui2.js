@@ -426,6 +426,8 @@ function chipEl(s, n) {
 // a choice of which effect goes first: each option names the card and says in one line what it does
 const effQ = () => !!(G && G.q && (G.q.kind === 'trigger' || G.q.kind === 'production'));
 function effLine(id) { const w = String(cdef(id).text || '').replace(/\s*\([^)]*\)/g, '').replace(' in your own city', '').split(/\s+/); return w.length > 8 ? w.slice(0, 7).join(' ') + '…' : w.join(' '); }
+// a power that asks for one of a few cards shows them at hand size, with name and power
+const faceQ = () => { const n = G && G.q && !effQ() ? myMoves().filter(m => m.type === 'choose' && m.card !== undefined).length : 0; return !!(PV_ON && n && n <= 5) || !!(G && G.q && G.q.kind === 'teach'); };
 // ---- action row: Prepare / Pass / Undo, or (when something needs choosing) the choices as chips
 function trayChip(m, i, tg) {
   let inner;
@@ -437,12 +439,12 @@ function trayChip(m, i, tg) {
   } else if (m.type === 'worker' && m.k === 'journey') inner = [ic('road', 22), h('b', D.journey[m.i].points)];
   else if (m.type === 'choose') {
     if (m.card !== undefined && effQ()) inner = [h('b', cname(m.card)), h('span.eff', effLine(m.card))];
-    else if (m.card !== undefined && G.q && G.q.kind === 'teach') inner = PV_ON ? [pvFace(m.card, { small: true })] : [cardEl(m.card, 78), h('b.tcn', cname(m.card))];   // R39: the choices face up, with names
+    else if (m.card !== undefined && faceQ()) inner = PV_ON ? [pvFace(m.card, { small: true })] : [cardEl(m.card, 78), h('b.tcn', cname(m.card))];   // R39: the choices face up, with names
     else if (m.card !== undefined) inner = [cardEl(m.card, UI.trayCw || 44)];
     else if (m.res !== undefined) inner = [ic(m.res, 24), h('b', m.label ? chipText(m.label) : rname(m.res, 1))];
     else inner = [h('b', chipText(m.label) || 'OK')];
   } else inner = [h('b', chipText(m.label))];
-  const b = h('button.tchip.glow' + (m.type === 'choose' && m.card !== undefined ? (effQ() ? '.teff' : G.q && G.q.kind === 'teach' ? '.tcard.tbig' : '.tcard') : ''), { 'data-a': 'tm', 'data-mi': i, type: 'button', title: m.label || '' }, inner);
+  const b = h('button.tchip.glow' + (m.type === 'choose' && m.card !== undefined ? (effQ() ? '.teff' : faceQ() ? '.tcard.tbig' : '.tcard') : ''), { 'data-a': 'tm', 'data-mi': i, type: 'button', title: m.label || '' }, inner);
   if (m.label) b.setAttribute('aria-label', m.label);
   UI.tgEls[tg] = b; return b;
 }
@@ -469,8 +471,8 @@ function renderActs(mm, qm, qShown) {
     const big = hasCard && chips.some(c => c.classList.contains('tbig'));   // R39: face-up "Keep one" cards are hand-card size
     if (hasCard || many) {
       let rows;
-      if (hasCard) { const per = big ? 2 : Math.max(1, Math.floor((box.w - 8) / (UI.trayCw + 12 + 6))); rows = Math.ceil(chips.length / per); } else rows = Math.min(4, Math.ceil(chips.length * 150 / Math.max(120, box.w)));   // G8: chips carry words now
-      const hh = big ? rows * 128 + 10 : hasCard ? rows * (Math.round(UI.trayCw * CARD_AR) + 14) + 10 : Math.max(box.h, rows * 50 + 6);
+      if (hasCard) { const per = big ? Math.max(2, Math.floor((box.w - 8) / (R.tall ? 140 : 222))) : Math.max(1, Math.floor((box.w - 8) / (UI.trayCw + 12 + 6))); rows = Math.ceil(chips.length / per); } else rows = Math.min(4, Math.ceil(chips.length * 150 / Math.max(120, box.w)));   // G8: chips carry words now
+      const hh = big ? rows * (R.tall ? 176 : 244) + 10 : hasCard ? rows * (Math.round(UI.trayCw * CARD_AR) + 14) + 10 : Math.max(box.h, rows * 50 + 6);
       a.style.top = (box.y + box.h - hh) + 'px'; a.style.height = hh + 'px'; a.classList.add('tall', 'wrap');
     }
     chips.forEach(c => a.appendChild(c));
@@ -597,14 +599,14 @@ function pvSpot(kind, i) {
   if (kind === 'journey') return { main: 'Journey', sub: 'Autumn only · 2-5\u00a0pts', ico: 'road' };
   if (kind === 'bev') { const dd = D.basicEvents[G.bev[i].k], t = Object.keys(dd.need || {})[0]; return { main: dd.name, sub: t ? 'Needs ' + dd.need[t] + ' ' + (PV_TCOL[t] || t) + ' · ' + dd.pts + '\u00a0pts' : dd.pts + '\u00a0pts', ico: 'flag' }; }
   if (kind === 'sev') { const dd = D.specialEvents[G.sev[i].k], nm = (dd.req || []).map(k => { const c = D.cards.find(x => x.key === k); return c ? c.name.split(' ').pop() : k; });   // last word of each name keeps the plate under 8 words; the full names show when the goal is held
-    return { main: dd.name, sub: (nm.length ? 'Needs ' + nm.join('+') + ': ' : '') + sevPts(dd), ico: 'star' }; }
+    return { main: dd.name, sub: (nm.length ? 'Needs ' + nm.join(' + ') + ': ' : dd.colors ? 'Needs 2 of each colour: ' : '') + sevPts(dd), ico: 'star' }; }
   return { main: '', sub: '', ico: 'any' };
 }
 // ---- card faces: name, painted art, cost as big icons with numbers, points
 // painted art is keyed by card key (every card has one); the drawn kit art is only a fallback
 function pvArt(sp) { const a = h('div.pvc-art'); const u = HBKit.paintedHref && (HBKit.paintedHref(sp.key) || HBKit.paintedHref(sp.art)); if (u) a.style.backgroundImage = 'url("' + u + '")'; else { const g = HBKit.art(sp.art, 200); g.setAttribute('width', '100%'); g.setAttribute('height', '100%'); g.setAttribute('preserveAspectRatio', 'xMidYMid slice'); a.appendChild(g); } return a; }
 function pvCost(cost, px, lead) {
-  const w = h('span.pvc-cost'); let any = false, said = [];
+  const w = h('span.pvc-cost' + (RESK.filter(r => cost && cost[r]).length > 2 ? '.n3' : '')); let any = false, said = [];
   if (lead) w.appendChild(h('span.pvc-lead', 'Costs'));
   for (const r of RESK) if (cost && cost[r]) { any = true; said.push(cost[r] + ' ' + rname(r, cost[r])); w.appendChild(h('span.pvc-ci', { 'data-r': r }, ic(r, px), h('b', cost[r]), h('span.pvc-w', rname(r, cost[r])))); }   // words, not icon soup: "2 twigs"
   if (!any) w.appendChild(h('span.pvc-free', 'Free'));
@@ -613,6 +615,22 @@ function pvCost(cost, px, lead) {
 }
 const pvPts = (n, cls) => h('span.' + cls, { title: n + (n === 1 ? ' point' : ' points') }, h('b', n), h('span.pvc-w', n === 1 ? 'pt' : 'pts'));
 function pvNeed(cost, res) { const a = []; for (const r of RESK) { const d = (cost && cost[r] || 0) - (res[r] || 0); if (d > 0) a.push(d + ' ' + rname(r, d)); } return a; }
+// what a card does, in a line short enough for its face (the whole text is in the big card); the word in front says when it works
+const PV_WHEN = { traveler: 'Once', production: 'Produces', destination: 'Visit', governance: 'Always', prosperity: 'At the end' };
+const PV_DOES = {
+  master_lathwright: '1 pt per resin and pebble, up to 6', ballad_finch: 'discard up to 5 cards, 1 pt each', reedpunt_toad: '2 twigs per Allotment', tinder_chipmunk: 'repeat 1 green card',
+  poultice_badger: 'pay up to 3 berries, 1 pt each', mudpie_jester: 'goes to a rival: -2 pts', chronicle_owl: 'play a card, draw 1', goodman_vole: 'any 1, with Goodwife and Allotment',
+  hostler_hedgehog: 'send it off: critter 3 berries less', gavel_marten: 'pay 1 with any resource', bramble_sovereign: '1 pt per basic goal, 2 per special', echo_mole: 'copy a rival’s green card',
+  brother_moss: 'give up to 2 berries, 2 pts each', haggle_magpie: 'swap up to 2 resources', parcel_dove: 'see 2 cards, 1 may be free', thistle_regent: 'play a card up to 3 pts free',
+  trailwarden_fox: 'move 1 of your workers', crook_shrew: '3 berries, 1 pt per Shrine token', tallyshop_mouse: 'play a critter, get 1 berry', slate_schoolmarm: 'draw 2, keep 1, give 1',
+  hollow_sexton: 'change 3 meadow cards, take 1', footsore_drifter: 'draw 3 cards', goodwife_vole: '3 pts with a Goodman', whittle_beaver: 'pay up to 3 twigs, 1 pt each',
+  stonecrown_keep: '1 pt per common building', mossgrave_glade: 'see 4 cards, play 1 free', candlewick_shrine: '1 token, then 2 cards per token', dewdrop_belfry: 'has 3 tokens: 1 repeats a place',
+  mosswood_assize: 'build, get 1 (not a berry)', pulley_lift: 'take it down: building 3 less', thornhold_cells: 'lock up a critter: card 3 less', elderheart_oak: '1 pt per purple card',
+  midsummer_green: '2 cards', bramble_allotment: '1 berry', cranny_market: '1 berry, 2 with Allotment', lantern_rest: 'meadow card for 3 less', spyglass_perch: 'copy a basic or forest place',
+  flintpit: '1 pebble', quietstone_cloister: 'give 2 resources, get 4 pts', gildenfern_court: '1 pt per unique building', dovecote_depot: 'give 2 cards, refill hand', amber_still: '1 resin',
+  toppled_hall: 'swap out a building, get its cost and 2 cards', acorn_academy: '1 pt per common critter', hoard_cellar: 'stores goods, visit to take', glowworm_playhouse: '1 pt per unique critter',
+  kindling_raft: '2 twigs', lorewood_college: 'remove a card: its cost, any 1, 1 pt' };
+function pvDoes(sp) { return h('div.pvc-pw', h('b', PV_WHEN[sp.type] + ': '), PV_DOES[sp.key]); }
 function pvFace(id, o) {
   o = o || {}; const sp = spec(id), T = (HBKit.TYPES && HBKit.TYPES[sp.type]) || { c: '#a67c52', d: '#6b4a2a' };
   const f = h('div.pvc' + (o.small ? '.small' : ''), { style: `--tc:${T.c};--td:${T.d}` });
@@ -621,6 +639,7 @@ function pvFace(id, o) {
   art.appendChild(pvPts(sp.points || 0, 'pvc-pts'));
   if (o.small) f.appendChild(pvCost(sp.cost, 13));
   else { f.appendChild(h('div.pvc-row', pvCost(sp.cost, 24, true))); f.appendChild(h('div.pvc-type', (TYPEN[sp.type] || '') + (sp.unique ? ' · unique' : ''))); }
+  f.appendChild(pvDoes(sp));
   if (o.state) f.appendChild(h('div.pvc-aff.' + o.state[0], o.state[1]));
   return f;
 }
@@ -818,8 +837,8 @@ function pvRender() {
   // phone: when not all fit, a whole number k of cards fills the row exactly (no card half off the edge); the row snaps card by card
   const HW = 104, gapH = 6, fits = nH * ((tall ? HW : 118) + gapH) <= W - 16, kFit = Math.max(1, Math.floor((W - 8) / (HW + gapH)));   // R10: 96+ wide so 14px names fit whole
   const mini = (tiny && !UI.handOpen) || room > 0, hx = tiny ? 64 : 0;   // mini: name-only cards, 48 px high, after a Hand toggle on the left
-  const wideW = Math.max(104, Math.min(H >= 900 ? 156 : 118, Math.floor((W - 16) / 8) - gapH));   // laptop: 8 cards fit, as large as the height allows
-  const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? HW : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) : Math.round(cw * 1.22);
+  const wideW = Math.max(104, Math.min(H >= 900 ? 206 : 118, Math.floor((W - 16) / 8) - gapH));   // laptop: 8 cards fit, as large as the height allows
+  const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : H >= 900 ? 232 : Math.round(cw * 1.22);
   if (mini) ch = 48;
   if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', nH + '/8 ' + (mini ? '▴' : '▾'))));
