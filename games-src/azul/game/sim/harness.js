@@ -9,7 +9,7 @@ function makeCtx(){
   const ctx={Math:M,JSON,console,Object,Array,Number,String,Boolean,Infinity,NaN,setInterval(){},clearInterval(){},setTimeout(){}};
   vm.createContext(ctx);
   const code=['data.js','engine.js','ai.js','campaign.js'].map(f=>(f==='campaign.js'?'var beginGame=function(){};var $=()=>null;\n':'')+fs.readFileSync(path.join(SRC,f),'utf8')).join('\n')+
-    '\n;this.__={get G(){return G},set G(v){G=v},UI,LVL,newGame,setSeed,validMoves,performMove,aiMove,sideToAct,checkInvariants,endBonus,WALLCOL,P};';
+    '\n;this.__={get G(){return G},set G(v){G=v},UI,LVL,newGame,setSeed,validMoves,performMove,aiMove,sideToAct,checkInvariants,endBonus,WALLCOL,P,toolMoves,orderDone,orderState,floorPenalty,bonusOf,adjPts,STYLE,TOOLS,PAT,BONUS};';
   vm.runInContext(code,ctx,{filename:'sunglaze-rules.js'});
   const E=ctx.__;E.UI.sim=1;E.rng=rng;return E}
 let E=null;const eng=()=>E||(E=makeCtx());
