@@ -55,8 +55,9 @@
     setup: function () { fresh(1); var f = G.figs[0]; UI.sel[f.id] = f.hand.slice(0, 2); WDUI.refresh(); return calm(); },
     checks: [{ kind: 'visible', sel: '#readybtn.ready', name: 'Go lit' }, { kind: 'fn', name: 'board >= 40% of screen', fn: function () { return $('board').getBoundingClientRect().height >= innerHeight * 0.4 || 'board ' + Math.round($('board').getBoundingClientRect().height); } }] });
   GXS.add({ id: 'wd-tip', name: 'Keyword tip', ask: 'Does a new word explain itself?', seed: 5, when: booted,
-    setup: function () { window.WD_KWTEST = 1; localStorage.removeItem('wd-kw-seen'); fresh(1); return new Promise(function (r) { setTimeout(r, 1600); }); },
-    checks: [{ kind: 'visible', sel: '.kwtip', name: 'keyword tip' }] });
+    setup: function () { fresh(1); return new Promise(function (r) { setTimeout(r, 1600); }); },
+    checks: [{ kind: 'fn', name: 'no tip opens by itself', fn: function () { return !document.querySelector('.kwtip') || 'a tip opened by itself'; } },
+      { kind: 'tap', sel: '#tray .plan .slot', name: 'tap the 1st slot: what the number means', state: function () { return !!document.querySelector('.kwtip'); }, expect: function (b, a) { return (!b && a) || 'no tip'; } }] });
   GXS.add({ id: 'wd-title', name: 'Title', ask: 'Is there one Start button?', seed: 1, when: booted,
     setup: function () { localStorage.setItem('wickdeep-intro-v1', '1'); WDUI.showTitle(); return calm(); },
     checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'fn', name: 'one button', fn: function () { return document.querySelectorAll('#start .menu .btn, #start .menu button').length === 1 || 'more buttons'; } }] });

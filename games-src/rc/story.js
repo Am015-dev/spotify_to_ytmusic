@@ -10,7 +10,7 @@ function skippable(i){const b=UI.beats[i];const last=i===UI.beats.length-1;if(la
   if(!(G&&(G.tut||G.cmp))&&b.round===1&&(b.kind==='intro'||b.kind==='dawn'))return true;
   // the island screen shows every step that happens; only empty ones are left out
   if(typeof BF!=='undefined'&&BF.on){if(quickOn(b.round)&&['morning','prod','weather'].includes(b.kind))return true;
-    return !(G&&G.tut)&&(b.kind==='go'||b.kind==='dawn'&&b.round>=2)||!last&&['finds','morning'].includes(b.kind)&&!beatLines(i).filter(MEANINGFUL).length}
+    return b.kind==='go'||!last&&b.kind==='weather'&&beatLines(i).some(l=>/^Weather: calm/.test(l.t))||b.kind==='dawn'&&!(G&&G.cmp&&b.round===1)||!last&&['finds','morning'].includes(b.kind)&&!beatLines(i).filter(MEANINGFUL).length}
   // "quick days": from day 2 the automatic steps and the actions opener are left out (their results show in the day summary)
   if(quickOn(b.round)&&['morning','prod','weather','go'].includes(b.kind))return true;
   // routine results (no dice, nothing lost) are shown in the day summary instead of one tap each

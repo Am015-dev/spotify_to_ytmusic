@@ -7,19 +7,20 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 // --dial: maneuver-dial layout check at 375x667 and 390x844 against a served build (DIAL_URL, default http://127.0.0.1:8791/nebula-aces/).
 // Asserts: ship centre not covered by any dial chip, every chip fully inside the viewport and above the bottom bar, no two chips overlap,
 // the suggested move is the same on a second opening. Saves playable-shots/dial-<w>.png. usage: node overlap-375.js --dial
-if (process.argv.includes('--dial')) (async () => { const b = await chromium.launch(); let fails = 0;
+if (process.argv.includes('--dial')) (async () => { const b = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}); let fails = 0;
   for (const [w, h] of [[375, 667], [390, 844]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     const URL = process.env.DIAL_URL || 'http://127.0.0.1:8791/nebula-aces/';
     await p.goto(URL); await sleep(1500); await p.evaluate(() => { try { localStorage.setItem('na_played', '1'); } catch (e) { } }); await p.reload(); await sleep(2000);
     const tap = async q => { const e = await p.$(q); if (!e) return false; const bx = await e.boundingBox(); if (!bx) return false; await p.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2); return true; };
-    await tap('button.primary:visible:has-text("Launch")'); await sleep(1500); await tap('[data-bf="brief"]'); await sleep(1500);
+    await tap('[data-start]:visible'); await sleep(1500); await tap('[data-bf="brief"]'); await sleep(1500);
     const open = async () => { await tap('.bfring.need'); await sleep(1300); };
-    await open(); const first = await p.evaluate(() => document.querySelector('#bfdial .dwd').textContent);
+    await open(); if (await p.evaluate(() => UI.draft[BF.sel] != null || !document.querySelector('[data-bf=dlock]').disabled)) { console.log('a move was picked for the player'); fails++; }
+    const first = await p.evaluate(() => document.querySelector('#bfdial .dwd').textContent);
     await p.screenshot({ path: __dirname + '/playable-shots/dial-' + w + '.png' });
     const r = await p.evaluate(() => { const R = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }; const f = [];
       const chips = [...document.querySelectorAll('#bfdial .ditem,.bfm')].filter(e => e.offsetParent !== null || getComputedStyle(e).display !== 'none'); const win = document.querySelector('#bfdial .dwin');
-      const bar = R(document.getElementById('bfbar')), ring = R(document.querySelector('.bfring.sel')), cx = (ring.l + ring.r) / 2, cy = (ring.t + ring.b) / 2;
+      const bar = document.getElementById('bfbar').hidden ? { t: innerHeight } : R(document.getElementById('bfbar')), ring = R(document.querySelector('.bfring.sel')), cx = (ring.l + ring.r) / 2, cy = (ring.t + ring.b) / 2;
       if (!chips.length) f.push('no dial chips');
       const boxes = chips.map(R); boxes.forEach((q, i) => { if (q.l < 0 || q.t < 0 || q.r > innerWidth || q.b > innerHeight) f.push('chip ' + i + ' outside viewport'); if (q.b > bar.t + 1) f.push('chip ' + i + ' under the bottom bar');
         if (cx > q.l && cx < q.r && cy > q.t && cy < q.b) f.push('chip ' + i + ' covers the ship'); });
@@ -37,7 +38,7 @@ else
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + SITE + '/index.html'); await sleep(1500); await p.evaluate(() => { try { localStorage.setItem('na_played', '1'); } catch (e) { } }); await p.reload(); await sleep(2000);
   const tap = async q => { const e = await p.$(q); if (!e) return false; const bx = await e.boundingBox(); if (!bx) return false; await p.touchscreen.tap(bx.x + bx.width / 2, bx.y + bx.height / 2); return true; };
-  await tap('button.primary:visible:has-text("Launch")'); await sleep(1500); await tap('[data-bf="brief"]'); await sleep(1500);
+  await tap('[data-start]:visible'); await sleep(1500); await tap('[data-bf="brief"]'); await sleep(1500);
   let turns = 0, bad = [];
   for (let i = 0; i < 500 && turns < 22; i++) {
     const st = await p.evaluate(() => ({ win: G.winner, ph: G.phase })); if (st.win) break;

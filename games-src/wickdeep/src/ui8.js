@@ -168,7 +168,6 @@
   var _dp = dockPlay; dockPlay = function (f) { _dp(f); var tray = $('tray'); tray.classList.add('playrow'); };
   var _rd8 = renderDock; renderDock = function () {
     _rd8(); var tr = $('tray'); if (tr) tr.classList.remove('hand2'); setTimeout(ringInView, 80);
-    var dh = dockOver(); if (CAM.fit && G && Math.abs(dh - (UI.dockH || 0)) > 24) { UI.dockH = dh; fitCam(); draw(); }   // wide screens: the hand overlays the board bottom
   };   // ui5 adds the old 2-row mini-card grid
   // the ringed card (next-action ring, ui5) must be on screen: scroll its row when its centre is outside the row
   // once when a hero's hand opens (per round), and only as far as needed (46 px: clear of the scroll arrows): never move the hand after the player scrolls or picks
@@ -181,26 +180,6 @@
   }
   setInterval(ringInView, 500);
   var _st = startScenario; startScenario = function (id, o) { UI.fanX = null; _st(id, o); };
-  // ---------- board camera: the whole revealed room fits, with margins, under the top overlays ----------
-  function overlayTop() {
-    var b = $('board').getBoundingClientRect(), t = 0;
-    ['order', 'goalchip', 'coach'].forEach(function (id) { var e = $(id); if (!e || e.hidden || !e.offsetParent) return; var r = e.getBoundingClientRect(); if (r.height && r.top < b.top + b.height * 0.35) t = Math.max(t, r.bottom - b.top); });
-    return Math.min(t, BH * 0.3);
-  }
-  fitCam = function (force) {
-    if (!G || (!CAM.fit && !force)) return;
-    var ks = Object.keys(G.hex).filter(function (k) { return E.seen(G, k); }); if (!ks.length) return;
-    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    ks.forEach(function (k) { var w = hexWorld(k); x0 = Math.min(x0, w.x); x1 = Math.max(x1, w.x); y0 = Math.min(y0, w.y); y1 = Math.max(y1, w.y); });
-    var M = BW < 500 ? 10 : 18, top = overlayTop() + 6, bot = dockOver() + (BW < 500 ? 6 : 12);
-    var bw = x1 - x0 + SQ3 + 0.3, bh = y1 - y0 + 2.3;   // hex half-width sqrt3/2, half-height 1, plus wall and HP-bar room
-    var aw = BW - 2 * M, ah = BH - top - bot - M;
-    var z = Math.min(aw / bw, ah / bh);
-    CAM.z = Math.max(12, Math.min(BW >= 800 ? 72 : 60, z));
-    CAM.x = (x0 + x1) / 2;
-    var cy = (y0 + y1) / 2 + 0.15, yc = top + (BH - top - bot) / 2;
-    CAM.y = cy - (yc - BH / 2 - 18) / CAM.z;
-  };
   window.WD_ROOMBOX = function () {   // screen box of every revealed hex (tests: the room must sit inside the board)
     var ks = Object.keys(G.hex).filter(function (k) { return E.seen(G, k); }), R = CAM.z, b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 };
     ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * SQ3 / 2); b.r = Math.max(b.r, s.x + R * SQ3 / 2); b.t = Math.min(b.t, s.y - R); b.b = Math.max(b.b, s.y + R); });

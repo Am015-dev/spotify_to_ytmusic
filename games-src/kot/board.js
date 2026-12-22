@@ -44,8 +44,10 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
     return `${phOn()?'Roll':'Reroll'} ${nk} more, or SMASH`}
   if(G.phase==='buy'&&!G.bug&&p.vp>=GOAL())return GOAL()+'★ reached: End turn to win';
   if(G.phase==='buy'){if(BF.sel>=0&&G.market[BF.sel]!==undefined&&!canBuy(p,BF.sel))return whyNot(p,G.market[BF.sel])||'Can’t buy this one';
-    const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read it':'Not enough ⚡: End turn'}
+    const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read it':noBuyLine(p)}
   return ''}
+function noBuyLine(p){const c=G.market.map(id=>costOf(p,id));if(!c.length)return 'No cards for sale: End turn';const m=Math.min(...c);
+  return p.en<m?`You have ${p.en}⚡, cheapest card costs ${m}⚡`:(whyNot(p,G.market[c.indexOf(m)])||'Nothing to buy: End turn')}
 function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
   const rv=!!(t&&G&&!G.winner&&!humanTurn()&&!NET.on&&!UI.choice&&!UI.intro&&!bfOut());
   if(!fl&&G&&humanTurn()&&G.phase==='roll'&&BF.spin&&bfNow()<BF.spin.end&&!UI.choice&&!UI.intro)t='Rolling the dice…';
@@ -54,7 +56,10 @@ function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!
 function bfFlash(t,ms){if(!document.documentElement.classList.contains('pp-hints')||(G&&G.tut))return;ms=Math.max(ms||0,4000+String(t).split(/\s+/).length*100);BF.flash={t,until:bfNow()+ms};bfLine();clearTimeout(BF.flashT);BF.flashT=setTimeout(bfLine,ms+20)}
 // ---- what the dice would do, shown on the board ----
 function bfMarks(){const el=$bf('bmarks');if(!el)return;
-  if(!G||G.winner||G.phase!=='roll'||!G.dice.length||UI.intro||(BF.spin&&bfNow()<BF.spin.end)){if(el.innerHTML){el.innerHTML='';BF.marks=''}return}
+  const br0=el.getBoundingClientRect(),me=meSeat(),tags=[];const tag=(i,cls,t)=>{const xy=bfMonXY(i,cls==='you'?.3:5);if(xy)tags.push(`<b class="bm ${cls}" style="left:${Math.round(xy.x-br0.left)}px;top:${Math.round(xy.y-br0.top)}px">${t}</b>`)};
+  if(G&&!G.winner&&!UI.intro){if(me>=0&&G.pl[me].alive)tag(me,'you','You');if(UI.wait)tag(G.active,'who','▼ '+esc(mname(cur())))}
+  const mine=tags.join('');
+  if(!G||G.winner||G.phase!=='roll'||!G.dice.length||UI.intro||(BF.spin&&bfNow()<BF.spin.end)){if(BF.marks!==mine){el.innerHTML=mine;BF.marks=mine}return}
   const p=cur();let s;try{s=scoreDice(p,G.dice)}catch(e){return}
   const br=el.getBoundingClientRect();const items=[];const at=(xy,cls,html)=>{if(xy)items.push(`<b class="bm ${cls}" style="left:${Math.round(xy.x-br.left)}px;top:${Math.round(xy.y-br.top)}px">${html}</b>`)};
   if(s.dmg&&s.targets.length)s.targets.forEach(q=>at(bfMonXY(q.i,3.6),'hit',`${faceSVG('C')}<span>−${s.dmg}</span>`));
@@ -64,7 +69,7 @@ function bfMarks(){const el=$bf('bmarks');if(!el)return;
   if(!s.vp&&G.rolls>0)['1','2','3'].forEach(f=>{if((s.c&&s.c[f])===2)gain.push(`<span class="pair">one more ${f} → ★</span>`)});
   if(gain.length)at(bfMonXY(p.i,3.6),'gain',gain.join(''));
   if(G.city<0&&!inCity(p.i)&&(!G.bayOn||G.bay<0))at(bfCityXY(),'city','<i class="crn"></i> <span>+1★</span>');
-  const h=items.join('');if(h!==BF.marks){el.innerHTML=h;BF.marks=h}}
+  const h=mine+items.join('');if(h!==BF.marks){el.innerHTML=h;BF.marks=h}}
 // ---- the reroll: dice tumble and land one by one ----
 function bfRollWatch(){if(!G||G.rollId===BF.rid)return;const first=BF.rid<0;BF.rid=G.rollId;if(first||!bfAnim()||G.phase!=='roll')return;
   const idx=G.dice.map((d,k)=>d.k?-1:k).filter(k=>k>=0);if(!idx.length)return;const t0=bfNow();BF.spin={t0,idx,end:t0+520+idx.length*95};
@@ -125,7 +130,7 @@ function bfRecapWatch(){if(!G||G.winner||G.tut||NET.on){BF.rsA=-1;BF.recap='';re
   BF.bought=[];BF.rsA=a;const q=G.pl[a];BF.rs=q?{a,vp:q.vp,en:q.en,hp:G.pl.map(r=>r.hp),city:G.city}:null}
 // the recap and the skip hint sit in their own small lines just under the board line (each one short)
 function bfSub(rc,sk,ln){let w=document.getElementById('bsub');if(!w){w=document.createElement('div');w.id='bsub';w.setAttribute('aria-live','polite');w.innerHTML='<div id="brecap"></div><div id="bskip">⏩ Tap to skip</div>';document.body.appendChild(w)}
-  const r=w.firstChild,k=w.lastChild,on=!!(rc||sk)&&!!ln.textContent&&getComputedStyle(ln).display!=='none';if(r.textContent!==rc)r.textContent=rc;r.hidden=!rc;k.hidden=!sk;w.hidden=!on;
+  const r=w.firstChild,k=w.lastChild,on=!!(rc||sk)&&!!ln.textContent&&getComputedStyle(ln).display!=='none';if(r.textContent!==rc)r.textContent=rc;r.hidden=!rc||!!UI.wait;k.hidden=!sk||!!UI.wait;w.hidden=!on||!!UI.wait;
   if(on){const b=ln.getBoundingClientRect();w.style.top=Math.round(b.bottom+4)+'px'}}
 // at most 8 words and one phone line: drop card names, then rival names
 function bfShort(name,g,hit,bought){const wc=s=>s.replace(/[^a-zA-Z0-9'’]+/g,' ').trim().split(' ').filter(x=>/[a-z][a-z]/i.test(x)).length;
