@@ -191,22 +191,22 @@
 | 70: finishing a node | adds: The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link | in | game/x-test.js x2-17 |
 | 70: solo cut of four | exception: Both boxes of that value must be reachable | in | game/x-test.js x2-18 |
 
-### Pair job for two (71) (2025, off by default): not started
+### Pair job for two (71) (2025, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job card 71 | 1 | 0 | missing | BOOK |
-| Heart-shaped position tokens | 2 | 0 | missing | BOOK |
+| Job card 71 | 1 | 1 | in: test game/x-test.js x3-1 | BOOK |
+| Heart-shaped position tokens | 2 | 2 | in: test game/x-test.js x3-3 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 2 to 5 players | replaces: Exactly 2 players (two stands each) | missing |  |
-| Wire mix and deal | replaces: All blue, 1 red, 4 yellow; the yellows are dealt first, one face down to each stand | missing |  |
-| Set-up | adds: Each player puts their token beside one of their own stands | missing |  |
-| Equipment count equals player count | replaces: A real couple takes 1 or 2 cards picked by the digits of their years together (0 or a repeated digit: free choice of the second); others take 1 at random | missing |  |
-| Dual cut may target any teammate wire | exception: Only a wire on the partner stand that carries the partner token; your own matching wire may come from either stand | missing |  |
-| End of turn | adds: You may move your own token to your other stand, without any communication | missing |  |
-| Misses | adds: If you notice you cut on a stand without the token, the dial advances 1 | missing |  |
+| 2 to 5 players | replaces: Exactly 2 players (two stands each) | in | game/x-test.js x3-1 |
+| Wire mix and deal | replaces: All blue, 1 red, 4 yellow; the yellows are dealt first, one face down to each stand | in | game/x-test.js x3-2 |
+| Set-up | adds: Each player puts their token beside one of their own stands | in | game/x-test.js x3-3 |
+| Equipment count equals player count | replaces: A real couple takes 1 or 2 cards picked by the digits of their years together (0 or a repeated digit: free choice of the second); others take 1 at random | in: the second card is picked from the numbered base cards | game/x-test.js x3-4 x3-5 |
+| Dual cut may target any teammate wire | exception: Only a wire on the partner stand that carries the partner token; your own matching wire may come from either stand | in | game/x-test.js x3-6 x3-7 |
+| End of turn | adds: You may move your own token to your other stand, without any communication | in | game/x-test.js x3-8 |
+| Misses | adds: If you notice you cut on a stand without the token, the dial advances 1 | ours: the page does not let you point at a stand without the heart, so the slip and its fuse step cannot happen | game/x-test.js x3-6 |
 
 ### Big crowd job (12-30 players, print-and-play) (2025, off by default): not started
 

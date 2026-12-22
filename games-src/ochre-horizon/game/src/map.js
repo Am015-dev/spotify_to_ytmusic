@@ -62,7 +62,9 @@
   }
   var OFFMAP = {
     m1: { id: 'm1', name: 'Lantern Moon Port', offmap: true, adj: [], bonus: [] },
-    m2: { id: 'm2', name: 'Far-Moon Habitat', offmap: true, adj: [], bonus: [] }
+    m2: { id: 'm2', name: 'Far-Moon Habitat', offmap: true, adj: [], bonus: [] },
+    v1: { id: 'v1', name: 'Morning Station', offmap: true, sister: true, adj: [], bonus: [] }, v2: { id: 'v2', name: 'White Dust Moon', offmap: true, sister: true, adj: [], bonus: [] },
+    v3: { id: 'v3', name: 'Furnace Plain', offmap: true, sister: true, adj: [], bonus: [] }, v4: { id: 'v4', name: 'Cloudtop', offmap: true, sister: true, adj: [], bonus: [] }
   };
   // the published five and five, by what they count; the names are ours
   var MILESTONES = [
@@ -111,6 +113,13 @@
   var MAPS = { base: Object.assign(lay(ROWS, ['Mount Ember', 'Cinder Crown', 'Ash Throne', 'Red Anvil']), { MILESTONES: MILESTONES, AWARDS: AWARDS }),
     a: Object.assign(lay(BASIN, []), { MILESTONES: GOALS_A, AWARDS: PRIZES_A }), b: Object.assign(lay(PEAKS, ['Kettle Top', 'Twin Horn', 'Paper Mountain', 'Old Bellows']), { MILESTONES: GOALS_B, AWARDS: PRIZES_B }) };
   MAPS.a.spaces.s8_2.name = 'The Pole';
-  root.OH_MAP = Object.assign({ OFFMAP: OFFMAP, id: 'base', use: function (id) { if (this.id !== id) { this.id = id; Object.assign(this, MAPS[id]); } } }, MAPS.base);   // use(id): the map on the table
+  // x3 adds one goal and one prize to whatever map lies there
+  var SISTER = { goal: { k: 'float', name: 'Light as Air', text: '7 floaters on your cards', short: 'floaters', need: 7, m: 'floaters', i: 'floater', p: [] }, prize: { k: 'zohra', name: 'Friend of Zohra', text: 'Most Zohra tags', short: 'Zohra tags', m: 'zohraTags', i: 'Zohra', p: [] } }, made = {};
+  function table(x) {   // the map with the goals and prizes of the boxes in play (made once, so the lists stay the same objects)
+    var id = x.x2 || 'base', key = id + (x.x3 ? '3' : '');
+    if (!made[key]) { var M = MAPS[id]; made[key] = Object.assign({}, M, { id: id, key: key, MILESTONES: M.MILESTONES.concat(x.x3 ? [SISTER.goal] : []), AWARDS: M.AWARDS.concat(x.x3 ? [SISTER.prize] : []) }); }
+    return made[key];
+  }
+  root.OH_MAP = Object.assign({ OFFMAP: OFFMAP, use: function (x) { var t = table(x || {}); if (this.key !== t.key) Object.assign(this, t); } }, table({}));   // use(G.x): what lies on the table
   if (typeof module !== 'undefined') module.exports = root.OH_MAP;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,9 @@
 # The 25 published adventures: what is public, what our engine lacks (22 Dec 2026)
 
+> **Built on 22 Dec 2026.** All 25 are in: data `src/pub.js`, rules engine `src/pubrules.js`, campaign and events `src/pubcamp.js` + `src/pubevents.js`, tests `test/pub.test.js` + `test/pubcamp.test.js`.
+> What is published, what is ours and what is still open: `coverage.json`. Corrected since this plan was written: chest 14 is 3 coins (not "loot 3"); the 32 goal conditions and most adventure goals ARE public;
+> one lost ward lamp loses adventure 24 (player report; the open data says 2); foes that arrive always act the same round (rule book p. 17, 25).
+
 For the next task. The numbers below were written out by a script from the public data files; foes carry OUR ids (src/foes.js). Names, story, wording and
 pictures are to be written by us. `n` = normal, `e` = elite; three values = 2 / 3 / 4 heroes. C = number of heroes, L = adventure level.
 
