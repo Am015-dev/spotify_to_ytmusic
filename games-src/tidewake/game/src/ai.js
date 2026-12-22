@@ -168,3 +168,12 @@ function evFirst(K,seat){return ((seat-K.first+K.np)%K.np)+1}
 // the risk as words that never round a real chance down to "safe"
 function riskWord(p){if(p==null)return '';if(p<=0)return 'no leviathan can reach you before your next turn';const pc=Math.round(p*100);return (pc<1?'under 1%':pc+'%')+' chance you are sunk or blocked before your next turn'}
 function riskPct(p){if(p==null)return '';if(p<=0)return '0%';const pc=Math.round(p*100);return pc<1?'under 1%':pc+'%'}
+
+// ---------- the Hint: why a placement is dangerous (never which one is best). k: sinks | mon {id, f: its die faces that hit} | trap | wave | rival {i} ----------
+function monHits(mo,sqs){const f=[];if(!mo||mo.k!=='L')return f;for(let die=1;die<=5;die++){const a=LEV[mo.id].arr[die-1];if(a==='R')continue;const dd=DIR[(DIRN[a]+mo.r)%4],tx=mo.x+dd[0],ty=mo.y+dd[1];if(sqs.some(q=>q&&q[0]===tx&&q[1]===ty))f.push(die)}return f}
+function dangers(K,seat,m){const hand=K.hands[seat],h=hypo(K,K.ships[m.s],hand[m.t],m.r),S=h.B.ships[seat],out=[];if(!S.alive)return [{k:'sinks'}];if(S.x==null)return out;
+  for(const mo of h.B.mons){const f=monHits(mo,[[S.x,S.y],S.on]);if(f.length)out.push({k:'mon',id:mo.id,f})}
+  if(!safeOpts(h.B,S,hand.filter((c,i)=>i!==m.t)))out.push({k:'trap'});
+  if(h.B.wave&&inRowK([S.x,S.y],h.B))out.push({k:'wave'});
+  for(const R of h.B.ships)if(R.alive&&R.i!==seat&&R.x===S.x&&R.y===S.y&&!sameTeam(K,R.i,seat))out.push({k:'rival',i:R.i});
+  return out}

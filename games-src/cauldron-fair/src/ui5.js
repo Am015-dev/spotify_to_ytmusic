@@ -236,8 +236,9 @@ document.addEventListener('click', ev => {
     case 'ratopen': if (!tutAct({ what: 'ratopen' })) break; UI.ratOpen = !UI.ratOpen; render(); break;
     case 'focus': UI.focus = +d.seat; UI.potSig = ''; render(); break;
     case 'rscont': if (!tutAct({ what: 'rscont' })) break; repContinue(); break;
-    case 'shopsel': if (!tutAct({ what: 'shopsel', k: d.k })) break; UI.shopInfo = null; shopToggle(d.k); break;
-    case 'shopbuy': if (t.classList.contains('busy')) break; if (!tutAct({ what: 'shopbuy' })) break; pressFb(t); shopBuy(); break;
+    case 'shopinfo': UI.shopPick = d.k; UI.shopInfo = null; snd('click'); renderReport(); break;
+    case 'shopsel': if (!tutAct({ what: 'shopsel', k: d.k })) break; UI.shopInfo = null; UI.shopPick = d.k; shopToggle(d.k); break;
+    case 'shopbuy': if (t.classList.contains('busy')) break; if (!(UI.shopSel || []).length && UI.noBuyWarn !== G.round && !tutOn() && document.querySelector('#rs .tok.tglow')) { UI.noBuyWarn = G.round; UI.shopInfo = null; renderReport(); break; } if (!tutAct({ what: 'shopbuy' })) break; pressFb(t); shopBuy(); break;
     case 'rubysel': if (!tutAct({ what: 'rubysel', k: d.k })) break; UI.shopInfo = d.ri || null; rubySelect(d.k); break;
     case 'rubygo': if (t.classList.contains('busy')) break; if (!tutAct({ what: 'rubygo' })) break; pressFb(t); rubyGo(); break;
     case 'shopclear': UI.shopSel = []; renderReport(); break;

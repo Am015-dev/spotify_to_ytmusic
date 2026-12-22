@@ -163,7 +163,7 @@ function rulesHTML(){return `<div>
 
 function render(){if(isHost())netPush();if(G&&G.winner&&UI.wonSnd!==G.gid){UI.wonSnd=G.gid;snd('win');try{const me=G.pl.find(q=>q.human);if(G.mode==='solo'&&me&&G.winner==='P'+(me.i+1)&&!G.tut)localStorage.setItem('ccs_won','1')}catch(e){}if(ANIM){UI.statsT=setTimeout(()=>{UI.stats=true;render()},2600)}}if(V3.on)sync3D();else renderMap();renderScore();renderPanel();renderModal();
   if(window.GX&&GX.app&&G&&!G.winner&&!UI.info&&humanTurn()&&UI.dockTurn!==G.tid+':'+G.active){UI.dockTurn=G.tid+':'+G.active;GX.showDock()}
-  try{if(typeof ppAfter==='function')ppAfter()}catch(e){}}
+  try{if(typeof ppAfter==='function')ppAfter()}catch(e){}if(typeof FG!=='undefined')FG.paint()}
 const ORDERHTML=()=>'↕ Dice order: '+(UI.order==='ask'?'Ask me':'Automatic')+'<small>Ask lets you pick whether hearts or claws resolve first</small>';
 const SPEEDS=[['slow',1300],['normal',650],['fast',260]];
 function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];const b=document.getElementById('speedbtn');if(b)b.innerHTML='⏩ Speed: '+SPEEDS[k][0][0].toUpperCase()+SPEEDS[k][0].slice(1)+'<small>'+(k===2?'Rivals run on by themselves':'Rivals wait for your tap')+' (tap to change)</small>';try{localStorage.setItem('ccs_speed',k)}catch(e){}}
@@ -195,7 +195,7 @@ document.addEventListener('click',e=>{
   if(UI.intro&&ds.act&&!NET.on)UI.intro=false;
   uiAct({act:ds.act,die:ds.die,card:ds.card,opt:ds.opt,cid:ds.opt!==undefined&&UI.choice&&UI.choice.cid!==undefined?UI.choice.cid:undefined});});
 function c0Remote(){const c=UI.choice;return c&&!c.net&&c.who!==undefined&&c.who!==NET.mySeat}
-function gameAct(ds,seat){
+function gameAct(ds,seat){if(G&&G.first&&!FG.act(ds))return;
   if(ds.opt!==undefined){const c=UI.choice;if(!c)return;if(ds.cid!==undefined&&c.cid!==undefined&&String(c.cid)!==String(ds.cid))return;if(NET.on&&c.who!==undefined&&c.who!==seat)return;if(ds.opt==='x'&&!c.cancel)return;UI.choice=null;if(ds.opt==='x'){refresh();return}c.cb(ds.opt);if(!UI.choice)refresh();return}
   if(false){const p=null,hidden=0;
     UI.choice={title:mname(p),text:`${MONS[p.m].d}. ${p.alive?`${p.hp}/${maxhp(p)} hearts, ${p.vp} stars, ${p.en} energy${mbOn()?`, ${p.mb} Brainjack token${p.mb===1?'':'s'}`:''}, in ${where(p.i)}.`:'Knocked out.'} Cards: ${p.cards.length?p.cards.map(c=>CARDS[base(c)].n+' ('+CARDS[base(c)].x+')').join(' · '):'none'}.${p.evo.length?' Evolutions in play: '+p.evo.map(e=>evoName(e)+' ('+evoText(e)+')').join(' · ')+'.':''}${p.hand.length?` ${p.hand.length} evolution card${p.hand.length===1?'':'s'} in hand${hidden?' (hidden)':': '+p.hand.map(evoName).join(', ')}.`:''}`,options:[],cancel:true};render();return}

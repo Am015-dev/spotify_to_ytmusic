@@ -11,7 +11,7 @@ const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.spli
 const PROOF = path.join(__dirname, 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const probs = []; const dbg = m => { if (process.env.DBG) console.log(((Date.now() - T0) / 1000).toFixed(1) + 's ' + m); }; const T0 = Date.now();
 const T = { draw: { c: '#acts .bagb:not(.off)' }, stop: { c: '#acts .stopb:not(.off)' }, flask: { c: '#acts .flb' }, yes: { t: '#qbox [data-a=mv]', re: /put the white chip back/i }, no: { t: '#qbox [data-a=mv]', re: /leave it/i },
-  pts: { c: '#rs .dpv' }, coins: { c: '#rs .dpc' }, o: { c: '#rs .stall.cO .tok:not([disabled]):not(.off)' }, g: { c: '#rs .stall.cG .tok:not([disabled]):not(.off)' }, buy: { c: '#rs [data-a=shopbuy]' } };
+  pts: { c: '#rs .dpv' }, coins: { c: '#rs .dpc' }, o: { c: '#rs .stall.cO .tok:not(.no):not(.off)' }, g: { c: '#rs .stall.cG .tok:not(.no):not(.off)' }, buy: { c: '#rs [data-a=shopbuy]' }, pick: { c: '#rs .sbuy' } };
 const SOLVE = {
   walk: { wrong: [T.draw, T.stop], right: [T.draw, T.draw, T.draw, T.stop] },
   limit: { wrong: [T.draw], right: [T.stop] },
@@ -19,7 +19,7 @@ const SOLVE = {
   ruby: { wrong: [T.stop], right: [T.draw, T.stop] },
   power: { wrong: [T.draw, T.no], right: [T.draw, T.yes] },
   boom: { wrong: [T.coins], right: [T.pts] },
-  shop: { wrong: [T.o, T.buy], right: [T.o, T.g, T.buy] },
+  shop: { wrong: [T.o, T.pick, T.buy], right: [T.o, T.pick, T.g, T.pick, T.buy] },
   game: { wrong: 'lose', right: 'game' }
 };
 async function run(b, W, H) {

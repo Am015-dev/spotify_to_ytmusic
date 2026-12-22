@@ -86,7 +86,7 @@ function newGame(o) {
   const np = Math.max(2, Math.min(5, (o.players | 0) || 2));
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
   const G = { v: 1, np, seed, rng: seed, round: 1, turn: 1, hand: DATA.handSize[np], phase: 'pick', deck: [], discard: [], players: [], hist: [], rs: [], log: [], logN: 0, events: [], evN: 0, used: {}, winner: -1, winners: [], winText: '', final: null };
-  if (o.rounds) G.len = Math.max(1, Math.min(DATA.rounds, o.rounds | 0));   // staged tutorial only: a shorter meal
+  if (o.deals) { G.deals = clone(o.deals); G.len = Math.min(DATA.rounds, G.deals.length); }   // first game only: chosen dishes, one [hand per seat] per round
   for (let i = 0; i < np; i++) G.players.push({ seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, hand: [], table: [], pud: [], pick: null, picked: false, mem: [] });
   for (let i = 0; i < NCARDS; i++) G.deck.push(i);
   shuffle(G, G.deck);
@@ -97,8 +97,10 @@ function newGame(o) {
   return G;
 }
 function deal(G) {
-  const H = G.hand;
-  for (const p of G.players) { p.hand = G.deck.splice(G.deck.length - H, H); p.table = []; p.pick = null; p.picked = false; p.mem = [{ turn: 1, hand: p.hand.slice().sort((a, b) => a - b) }]; }
+  const set = G.deals && G.deals[G.round - 1];
+  if (set) G.hand = set[0].length;
+  const H = G.hand, take = k => G.deck.splice(G.deck.findIndex(id => key(id) === k), 1)[0];
+  for (const p of G.players) { p.hand = set ? shuffle(G, set[p.seat].map(take)) : G.deck.splice(G.deck.length - H, H); p.table = []; p.pick = null; p.picked = false; p.mem = [{ turn: 1, hand: p.hand.slice().sort((a, b) => a - b) }]; }
   G.turn = 1; G.hist = []; G.phase = 'pick';
   ev(G, { t: 'deal', round: G.round, size: H });
   lg(G, 'Round ' + G.round + ': everyone is dealt ' + H + ' cards.');

@@ -396,3 +396,27 @@ html.ph .gx-app,html.ph .gx-main{grid-template-columns:minmax(0,1fr);max-width:1
 /* phone on its side: the panel is a narrow rail, so the bag and Stop stack */
 html.ph-l .brow{flex-direction:column}html.ph-l body #acts .brow>*{flex:0 0 auto!important;width:100%;min-height:76px;height:76px}html.ph-l body #acts .bagwrap,html.ph-l body #acts .bagwrap .bagimg{width:62px;height:62px}
 html.ph-l body .meter .mboom{display:none}html.ph-l body .meter{gap:4px;padding:2px 4px}html.ph-l body .th .ti b{max-width:none}
+
+/* shop: tap a chip to read it, buy with its own button */
+html body .tok.no svg.chip{opacity:.5}
+html body .tok.no .pc{color:#e6d6b4}
+html body .tok.pick{outline:3px solid #ffe9a8;outline-offset:-3px;border-radius:10px}
+html body .mkt .sinfo.act{display:flex;align-items:center;gap:10px;max-height:none;overflow:visible;flex:0 0 auto}
+html body .mkt .sinfo.act .stx{flex:1}
+html body .mkt .sinfo .sbuy{flex:none;min-height:44px;min-width:110px;font-size:16px;margin:0}
+html body .mkt .sinfo .swhy{flex:none;max-width:40%;color:#ffc9b0}
+/* the rival's pot is not mine: blue table light, a blue rim and a plain name plate */
+#potowner{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:6;background:#24508f;color:#fff;font-weight:800;font-size:18px;padding:5px 16px;border-radius:8px;border:2px solid #dbe8ff;white-space:nowrap;pointer-events:none}
+#potowner[hidden]{display:none}
+#bd.rivalpot{box-shadow:inset 0 0 0 5px #3f74c4;border-radius:14px}
+html:not(.px) #bd.rivalpot #cpot{filter:hue-rotate(170deg)}
+/* laptop: the count and the stalls use the screen height */
+@media (min-width:1024px) and (min-height:900px){
+  html body .rsbox.stg-tally .rsbody,html body .rsbox.stg-market .rsbody{justify-content:center}
+  html body .rsbox.stg-tally .dtable,html body .rsbox.stg-tally .drace{zoom:1.35}
+  html body .mkt .stalls .tok svg.chip{width:110px;height:110px}
+  html body .mkt .stalls .stall{min-height:250px}
+  html body .mkt .stalls .tok .pc{font-size:20px!important}
+  html body .mkt .stalls .tok{min-height:150px}
+  html body .mkt .stalls .sdo,html body .mkt .sinfo,html body .mkt .sinfo *{font-size:19px!important}
+}
