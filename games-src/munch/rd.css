@@ -384,8 +384,8 @@ html.rd.ph-l .gx-bar{justify-content:flex-end}
 /* Lessons lives in Menu once a game is on the table (UI-BAR 4); the title screen keeps its own entry */
 html:has(.mine) .gx-bar .gxst-q{display:none!important}
 /* PC card / rival sheets hug their content instead of a tall empty parchment */
-html:not(.ph) #dkCard,html:not(.ph) #dkOpp{bottom:auto!important;height:auto!important;max-height:calc(100dvh - var(--gx-bar-h,56px) - 24px)}
-html:not(.ph) #dkCard .gx-drawer-body,html:not(.ph) #dkOpp .gx-drawer-body{flex:0 1 auto;overflow-y:auto}
+html:not(.ph) #dkCard,html:not(.ph) #dkTrade,html:not(.ph) #dkOpp{bottom:auto!important;height:auto!important;max-height:calc(100dvh - var(--gx-bar-h,56px) - 24px)}
+html:not(.ph) #dkCard .gx-drawer-body,html:not(.ph) #dkTrade .gx-drawer-body,html:not(.ph) #dkOpp .gx-drawer-body{flex:0 1 auto;overflow-y:auto}
 /* portrait phone card sheet: a smaller card so art, badge and the first rule line fit above the fold with no frame cut */
 html.ph-p #dkCard .zoom .card,html.ph-p #dkCard .card{--w:96px!important}
 html.ph-p #dkCard .gx-drawer-head{margin-bottom:4px}

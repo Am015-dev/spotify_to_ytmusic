@@ -922,8 +922,8 @@
    "boss": true,
    "twist": {
     "id": "boss-silver",
-    "param": 6,
-    "text": "Boss rule: Ivo Grath starts with 6 extra silver."
+    "param": 2,
+    "text": "Boss rule: Ivo Grath starts with 2 extra silver."
    },
    "hints": false,
    "id": "c10",
@@ -940,7 +940,7 @@
     },
     {
      "who": "odo",
-     "text": "He starts with 6 extra silver. Out-build him before he spends it."
+     "text": "He starts with 2 extra silver. Out-build him before he spends it."
     }
    ],
    "outro": [

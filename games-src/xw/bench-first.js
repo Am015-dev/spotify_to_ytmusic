@@ -28,7 +28,7 @@ run(`(function(){
 })()`);
 const rounds = [];let wins = 0, draws = 0, cap = 0;
 for (let g = 0; g < N; g++) {
-  run(`newGame({fac:[0,1],players:[{human:false,lvl:'normal'},{human:false,lvl:'${LVL}'}],sizeK:'${SIZE}',close:${SIZE==='core'},${SIZE==='core'&&!process.env.SQ0&&!process.env.SQ1?'squads:FIRST_GAME.sq,':''}${SIZE==='core'&&!process.env.EXX?'ex:FIRST_GAME.ex,':''}${(process.env.SQ1||process.env.SQ0)?`squads:[${process.env.SQ0||"CORE_DUEL[0]"},${process.env.SQ1||"CORE_DUEL[1]"}],`:''}${process.env.EXX?`ex:${process.env.EXX},`:''}seed:${1000 + g}});`);
+  run(`newGame({fac:[0,1],players:[{human:false,lvl:'normal'},{human:false,lvl:'${LVL}'}],sizeK:'${SIZE}',${SIZE==='core'&&!process.env.SQ0&&!process.env.SQ1?'squads:FIRST_GAME.sq,':''}${SIZE==='core'&&!process.env.EXX?'ex:FIRST_GAME.ex,':''}${(process.env.SQ1||process.env.SQ0)?`squads:[${process.env.SQ0||"CORE_DUEL[0]"},${process.env.SQ1||"CORE_DUEL[1]"}],`:''}${process.env.EXX?`ex:${process.env.EXX},`:''}seed:${1000 + g}});`);
   let n = 0;
   while (!run('G.winner') && n++ < 20000) { if (run("G.phase==='roundend'")) run('startRound()'); run('aiStep()'); if (run('G.round') > 40) break; }
   const w = run('G.winner'), r = run('G.round');

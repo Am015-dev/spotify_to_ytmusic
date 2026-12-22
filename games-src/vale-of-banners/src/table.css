@@ -233,3 +233,9 @@ body:has(.gx-drawer.on) .gxst-card{display:none}   /* one window at a time */
 .gxst-inslot :is(.gxst-hint,.gxst-msg,.gxst-rule){font-size:14px}
 @media (max-width:640px) and (orientation:portrait){.gxst-min.gxst-inslot .gxst-chip{width:100%;height:100%;max-width:none;border-radius:10px;white-space:normal;text-align:left;padding:2px 74px 2px 12px;font-size:16px;position:relative;box-shadow:none}
 .gxst-min .gxst-chip::after{content:'Hint';position:absolute;right:8px;top:7px;line-height:28px;padding:0 12px;border-radius:8px;background:#ffd23a;color:#1d140a}}
+/* the Story stands before the painted valley, not before a black wall */
+.gxc{background:#2f7ba4 url(media/bg-title.webp) center/cover no-repeat!important}
+/* Rules opened from the title lies above it, not behind it */
+body:has(#start:not([hidden])) :is(.gx-drawer.on,.gx-scrim.on){z-index:70}
+#mat:not(:has(#store *)),#prompt:not(:has(*)){visibility:hidden}   /* no empty boxes under the list of lessons */
+#rs .card h2{text-align:center}#rs .emb.flag{border:0;background-color:transparent!important}
