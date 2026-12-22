@@ -10,12 +10,12 @@ function tagsOf(p) { var o = {}; OH.TAGS_.forEach(function (t) { var n = OH.tagC
 OH.TAGS_ = OH.TAGS;
 // the sentence of a card with its condition in words
 function reqSay(q) {
-  var o = []; if (!q) return ''; [['temp', '°'], ['oxy', ' % oxygen'], ['ocean', ' oceans']].forEach(function (x) { var v = q[x[0]]; if (v) o.push(v.max !== undefined ? 'at most ' + v.max + x[1] : v.min + x[1].replace('oceans', v.min === 1 ? 'ocean' : 'oceans')); });
-  for (var t in q.tags || {}) o.push(q.tags[t] + ' ' + t + ' tag' + (q.tags[t] > 1 ? 's' : '')); for (var r in q.prod || {}) o.push(A.RES[r].one + ' production'); if (q.citiesAll) o.push(q.citiesAll + ' cities in play'); if (q.greeneries) o.push('a greenery of yours');
+  var o = []; if (!q) return ''; [['temp', '°'], ['oxy', ' % oxygen'], ['ocean', ' oceans'], ['sister', ' % on Zohra']].forEach(function (x) { var v = q[x[0]]; if (v) o.push(v.max !== undefined ? 'at most ' + v.max + x[1] : v.min + x[1].replace('oceans', v.min === 1 ? 'ocean' : 'oceans')); });
+  for (var t in q.tags || {}) o.push(q.tags[t] + ' ' + t + ' tag' + (q.tags[t] > 1 ? 's' : '')); for (var r in q.prod || {}) o.push(A.RES[r].one + ' production'); if (q.citiesAll) o.push(q.citiesAll + ' cities in play'); if (q.greeneries) o.push('a greenery of yours'); if (q.floaters) o.push(q.floaters + ' floaters'); if (q.tr) o.push('a rating of ' + q.tr);
   return 'Needs ' + o.join(' and ') + '. ';
 }
 function say(c) { return esc(reqSay(c.req) + c.text); }
-function opsSay(l, c) { return l.map(function (o) { var k = c.res || o.kind, n = o.n || 1, r = o.r && (o.r === 'mc' || o.r === 'plant' ? A.RES[o.r].one + (n > 1 ? 's' : '') : A.RES[o.r].name), t = function (k) { return n + ' ' + k + (n > 1 && k !== 'science' ? 's' : ''); }; return { gain: 'Gain ' + n + ' ' + r, prod: '+' + n + ' ' + (o.r && A.RES[o.r].one || r) + ' production', rres: 'Remove up to ' + n + ' ' + r, steal: 'Steal up to ' + n + ' ' + r, rcard: 'Remove up to ' + t(o.kind), draw: 'draw ' + n + ' card' + (n > 1 ? 's' : ''), useres: 'Take ' + t(k) + ' from here', addres: o.to === 'self' ? 'Add ' + t(k) + ' here' : o.to === 'played' ? 'Add 1 to the card just played' : 'Add ' + t(o.kind) + ' to a card' }[o.op]; }).join(' and '); }   // one choice in words
+function opsSay(l, c) { return l.map(function (o) { var k = c.res || o.kind, n = o.n || 1, r = o.r && (o.r === 'mc' || o.r === 'plant' ? A.RES[o.r].one + (n > 1 ? 's' : '') : A.RES[o.r].name), t = function (k) { return n + ' ' + k + (n > 1 && k !== 'science' ? 's' : ''); }; return { temp: 'raise the temperature ' + n + (n > 1 ? ' steps' : ' step'), oxy: 'raise oxygen ' + n + (n > 1 ? ' steps' : ' step'), sister: 'raise Zohra ' + n + (n > 1 ? ' steps' : ' step'), tr: '+' + n + ' rating', gain: 'Gain ' + n + ' ' + r, prod: '+' + n + ' ' + (o.r && A.RES[o.r].one || r) + ' production', rres: 'Remove up to ' + n + ' ' + r, steal: 'Steal up to ' + n + ' ' + r, rcard: 'Remove up to ' + t(o.kind), draw: 'draw ' + n + ' card' + (n > 1 ? 's' : ''), useres: 'Take ' + t(k) + ' from here', addres: o.to === 'self' ? 'Add ' + t(k) + ' here' : o.to === 'played' ? 'Add 1 to the card just played' : 'Add ' + t(o.kind || 'thing') + ' to a' + (o.tag ? ' ' + o.tag : '') + ' card' }[o.op]; }).join(' and '); }   // one choice in words
 // ---------- layout ----------
 var L = {};
 function box(id, x, y, w, h) { var s = $(id).style; s.left = x + 'px'; s.top = y + 'px'; s.width = w + 'px'; if (h) s.height = h + 'px'; else s.height = ''; }
@@ -43,16 +43,18 @@ function layout(m) {
   if (UI.on) render();
 }
 // ---------- the planet ----------
-var BON = { steel: 'steel', ti: 'ti', plant: 'plant', card: 'card' };
+var BON = { heat: 'heat', pole: 'pole', steel: 'steel', ti: 'ti', plant: 'plant', card: 'card' };
 function hexXY(s) { var S = OH.MAP.spaces[s]; return [19.05 * (S.q + S.r / 2), 16.5 * S.r]; }
 function pol(a, r) { a = a * Math.PI / 180; return [(Math.cos(a) * r).toFixed(1), (Math.sin(a) * r).toFixed(1)]; }
 function mapCube(k, x, y) {
+  if (k === 'pole') return '<g transform="translate(' + x + ' ' + y + ')"><g transform="translate(-4.600 -7.500)" style="color:#bfe6f4">' + A.gl('ocean').replace('class="gl"', 'width="9.2" height="9.2"') + '</g><rect x="-5" y="1.500" width="10" height="6" rx="3" fill="#f0b92f" stroke="#2a1a22" stroke-width=".5"/><text y="6.300" text-anchor="middle" font-size="5" font-weight="700" fill="#3a2405">-6</text></g>';
   var c = k === 'card' ? ['#fff3d2', '#6b4a2a'] : [A.RES[k].col, '#fff'];
   return '<g transform="translate(' + (x - 3) + ' ' + (y - 3) + ')"><rect width="6" height="6" rx="1.2" fill="' + c[0] + '" stroke="#2a1a22" stroke-width=".5"/><svg x=".6" y=".6" width="4.8" height="4.800" style="color:' + c[1] + '">' + A.gl(k).replace('class="gl"', 'width="4.8" height="4.8"') + '</svg></g>';
 }
 function mapSVG() {
   var G = OH.G, s = '<defs><radialGradient id="plg" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#f2a062"/><stop offset=".5" stop-color="#cf6236"/><stop offset=".85" stop-color="#8f3523"/><stop offset="1" stop-color="#5a2020"/></radialGradient><clipPath id="plc"><circle r="92"/></clipPath></defs><circle r="103" fill="rgba(42,14,20,.72)"/><circle r="93.5" fill="#2a1a22"/><circle r="92" fill="url(#plg)"/>', i, a;
-  s += '<g clip-path="url(#plc)" opacity=".55"><path d="M-95-30Q-40-60 10-42T95-50V-95H-95z" fill="#e0834c"/><path d="M-95 30Q-30 12 20 30T95 22V60Q20 80-40 62T-95 66z" fill="#a8482c"/><ellipse cx="30" cy="-14" rx="16" ry="6" fill="#9a3f28"/><ellipse cx="-44" cy="6" rx="11" ry="4.5" fill="#9a3f28"/><ellipse cx="0" cy="88" rx="40" ry="12" fill="#e9f3f2"/><ellipse cx="0" cy="-91" rx="44" ry="11" fill="#e9f3f2"/></g>';
+  var land = { a: '<ellipse cx="-8" cy="14" rx="62" ry="44" fill="#9a4a34"/><ellipse cx="-8" cy="16" rx="46" ry="31" fill="#b5623e"/><path d="M-95-40Q-40-70 20-48T95-58V-95H-95z" fill="#8f3f30"/><path d="M-52 74Q0 58 52 74L40 96H-40z" fill="#e9f3f2"/>', b: '<path d="M-95-10L-60-52-34-18-12-60 14-22 40-56 62-20 95-46V-95H-95z" fill="#8a3a33"/><path d="M-95 44Q-40 26 0 42T95 34V60Q30 74-20 62T-95 72z" fill="#c9784a"/><ellipse cx="-58" cy="-30" rx="12" ry="5" fill="#6d2a2a"/><ellipse cx="0" cy="88" rx="40" ry="12" fill="#e9f3f2"/>' }[OH.MAP.id];
+  if (land) s += '<g clip-path="url(#plc)" opacity=".6">' + land + '</g>'; else s += '<g clip-path="url(#plc)" opacity=".55"><path d="M-95-30Q-40-60 10-42T95-50V-95H-95z" fill="#e0834c"/><path d="M-95 30Q-30 12 20 30T95 22V60Q20 80-40 62T-95 66z" fill="#a8482c"/><ellipse cx="30" cy="-14" rx="16" ry="6" fill="#9a3f28"/><ellipse cx="-44" cy="6" rx="11" ry="4.5" fill="#9a3f28"/><ellipse cx="0" cy="88" rx="40" ry="12" fill="#e9f3f2"/><ellipse cx="0" cy="-91" rx="44" ry="11" fill="#e9f3f2"/></g>';
   // tracks round the planet: temperature left, oxygen right, seas below
   var pip = function (ang, on, big, col) { var q = pol(ang, 98); return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (big ? 3 : 2) + '" fill="' + (on ? col : '#5c3a3a') + '" stroke="' + (big ? '#fff3c4' : '#1d0f12') + '" stroke-width="' + (big ? .9 : .5) + '"/>'; };
   for (i = 0; i <= 19; i++) { a = 132 + i * 6; var t = -30 + i * 2; s += pip(a, G.temp >= t, t === -24 || t === -20 || t === 0, '#ff7a3a'); if (G.temp === t) var tp = a; }
@@ -65,7 +67,7 @@ function mapSVG() {
     var S = OH.MAP.spaces[id], xy = hexXY(id), T = G.tiles[id], tgt = pend.indexOf(id) >= 0;
     s += '<g class="hex' + (S.ocean ? ' oc' : '') + (S.volcanic ? ' vo' : '') + (S.reserved ? ' rs' : '') + (tgt ? ' tgt' : '') + (UI.sel === id ? ' sel' : '') + '" data-s="' + id + '" transform="translate(' + xy[0] + ' ' + xy[1] + ')"' + (tgt ? ' role="button" tabindex="0" aria-label="Place here: ' + esc(spaceSay(id)) + '"' : '') + '>';
     if (T) s += '<g class="' + (UI.fresh === id ? 'drop' : '') + '">' + A.tile(T.t, T.card) + '</g>';
-    else { s += '<path class="ho" d="' + A.HEX + '"/>'; var n = S.bonus.length; S.bonus.forEach(function (b, k) { s += mapCube(BON[b], (k - (n - 1) / 2) * 7, 0); }); if (!n && S.ocean) s += '<g style="color:#bfe6f4" opacity=".8" transform="translate(-4 -4)">' + A.gl('ocean').replace('class="gl"', 'width="8" height="8"') + '</g>'; if (S.volcanic) s += '<path d="M-3-4.500L-1.200-8h2.400L3-4.500z" fill="#ff8a4a" stroke="#2a1a22" stroke-width=".4"/>'; if (S.reserved && UI.sel !== id) s += '<g style="color:#fff" transform="translate(-3.500 -9.500)">' + A.gl('city').replace('class="gl"', 'width="7" height="7"') + '</g>'; }
+    else { s += '<path class="ho" d="' + A.HEX + '"/>'; var n = S.bonus.length; S.bonus.forEach(function (b, k) { s += mapCube(BON[b], (k - (n - 1) / 2) * (n > 2 ? 5.700 : 7), 0); }); if (!n && S.ocean) s += '<g style="color:#bfe6f4" opacity=".8" transform="translate(-4 -4)">' + A.gl('ocean').replace('class="gl"', 'width="8" height="8"') + '</g>'; if (S.volcanic) s += '<path d="M-3-4.500L-1.200-8h2.400L3-4.500z" fill="#ff8a4a" stroke="#2a1a22" stroke-width=".4"/>'; if (S.reserved && UI.sel !== id) s += '<g style="color:#fff" transform="translate(-3.500 -9.500)">' + A.gl('city').replace('class="gl"', 'width="7" height="7"') + '</g>'; }
     if (UI.ring['s:' + id]) s += '<path class="ringed" d="' + A.HEX + '"/>';
     s += '</g>';
   });
@@ -73,13 +75,15 @@ function mapSVG() {
   s += '<text x="0" y="88.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f2c3d">Sea ' + G.oceans + ' of 9</text>';
   for (var ck in G.claims || {}) { var cxy = hexXY(ck); s += '<g transform="translate(' + cxy[0] + ' ' + cxy[1] + ')" pointer-events="none"><path d="M-3 6V-6h7l-2 2.500 2 2.500h-7" fill="' + A.PCOL[G.claims[ck]] + '" stroke="#fff" stroke-width=".9"/></g>'; }   // a marked space
   // cities off the planet
-  Object.keys(OH.MAP.OFFMAP).forEach(function (id, k) { var T = G.tiles[id]; if (T) s += '<g transform="translate(' + (k ? 96 : -96) + ' -66) scale(.75)" data-s="' + id + '"><circle r="14" fill="#d2b58c" stroke="#2a1a22"/>' + A.tile('city') + '<rect x="2.6" y="4" width="5.6" height="5.6" rx="1" fill="' + A.PCOL[T.o] + '" stroke="#fff"/></g>'; });
+  Object.keys(OH.MAP.OFFMAP).forEach(function (id, k) { var T = G.tiles[id]; if (T && !OH.MAP.OFFMAP[id].sister) s += '<g transform="translate(' + (k ? 96 : -96) + ' -66) scale(.75)" data-s="' + id + '"><circle r="14" fill="#d2b58c" stroke="#2a1a22"/>' + A.tile('city') + '<rect x="2.6" y="4" width="5.6" height="5.6" rx="1" fill="' + A.PCOL[T.o] + '" stroke="#fff"/></g>'; });
+  if (G.x.x3 && L.wide) s += '<g class="sisb" data-w="sister" transform="translate(86 88) scale(.36)">' + sisterNow() + '<g transform="translate(0 50)"><rect x="-24" y="-9" width="48" height="22" rx="8" fill="#2c1611"/><text y="8" text-anchor="middle" font-size="17" font-weight="700" fill="#fbe9c4">' + G.sister + '%</text></g></g>';
   return s;
 }
+function sisterNow(big) { var G = OH.G; return A.sister(G.sister, ['v1', 'v2', 'v3', 'v4'].map(function (k) { return G.tiles[k] && A.PCOL[G.tiles[k].o]; }), big); }
 function spaceSay(id) {   // what I get if I put the waiting tile here, in one line
   var G = OH.G, S = OH.MAP.spaces[id] || OH.MAP.OFFMAP[id], o = [], t = G.pending ? G.pending.d.t : '', n = {}, sea = 0, mine = 0, grn = 0;
   S.bonus.forEach(function (b) { n[b] = (n[b] || 0) + 1; });
-  for (var b in n) o.push('+' + n[b] + ' ' + (b === 'card' ? (n[b] > 1 ? 'cards' : 'card') : b === 'plant' && n[b] === 1 ? 'plant' : A.RES[b].name));
+  for (var b in n) o.push('+' + n[b] + ' ' + (b === 'pole' ? 'ocean for 6 credits' : b === 'card' ? (n[b] > 1 ? 'cards' : 'card') : b === 'plant' && n[b] === 1 ? 'plant' : A.RES[b].name));
   S.adj.forEach(function (a) { var T = G.tiles[a]; if (!T) return; if (T.t === 'ocean') sea++; if (T.t === 'city' && T.o === 0) mine++; if (T.t === 'greenery') grn++; });
   if (sea) o.push('+' + 2 * sea + ' credits from the sea');
   if (t === 'greenery') o.push(mine ? '1 point, +' + mine + ' at your city' : '1 point'); if (t === 'city') { var room = S.adj.filter(function (a) { return !G.tiles[a] && !OH.MAP.spaces[a].ocean; }).length; o.push(grn ? grn + ' greenery beside it' : '', 'room for ' + room + ' greenery'); }
@@ -87,9 +91,9 @@ function spaceSay(id) {   // what I get if I put the waiting tile here, in one l
 }
 // ---------- mats ----------
 function goalsOf(p) { return Object.keys(OH.G.milestones).filter(function (k) { return OH.G.milestones[k] === p; }); }
-function kinds(p) { var k = { act: [], active: [], auto: [], event: [] }; OH.G.pl[p].played.forEach(function (id) { var c = C[id]; k[c.type === 'active' && c.action && c.action.length ? 'act' : c.type].push(id); }); return k; }
+function kinds(p) { var k = { act: [], active: [], auto: [], event: [], opener: [] }; OH.G.pl[p].played.forEach(function (id) { var c = C[id]; k[(c.type === 'active' || c.type === 'opener') && c.action && c.action.length ? 'act' : c.type].push(id); }); return k; }
 function rivalMat(p, one) {
-  var G = OH.G, P = G.pl[p], pl = OHAI.PLANS[P.plan], k = kinds(p), on = OH.sideToAct() === p && !G.over, near = ['act', 'active', 'auto', 'event'];
+  var G = OH.G, P = G.pl[p], pl = OHAI.PLANS[P.plan], k = kinds(p), on = OH.sideToAct() === p && !G.over, near = ['act', 'active', 'auto', 'event', 'opener'];
   return '<button class="rm wood' + (on ? ' on' : '') + (UI.ring['p:' + p] ? ' chg' : '') + '" data-riv="' + p + '" style="' + pc(p) + '" aria-label="' + esc(P.name) + ': table">' + A.portrait(p) +
     '<span class="who"><b>' + esc(P.name) + (P.passed ? ' <small>(passed)</small>' : '') + '</b><span>' + (pl && P.corp ? esc(pl.name) : 'Choosing a company') + '</span></span>' +
     '<span class="backs"><i></i><i></i><b>' + P.hand.length + '</b></span>' +
@@ -125,15 +129,15 @@ var GI = { terra: 'tr', cities: 'city', greens: 'greenery', build: 'building', h
 function bestOther(m) { return Math.max.apply(null, OH.others(0).map(function (q) { return OH.awardMetric(q, m); }).concat([0])); }
 function goalRow(m) {
   var G = OH.G, o = G.milestones[m.k], me = OH.mileMetric(0, m.m), ok = myTurn() && OH.mileOk(0, m.k), shut = o === undefined && Object.keys(G.milestones).length >= 3;
-  return '<button class="row' + (ok ? ' ready' : '') + (o !== undefined || shut ? ' gone' : '') + '" data-mile="' + m.k + '"><span class="ii">' + A.gl(GI[m.k]) + '</span><span><b>' + m.name + '</b></span><span class="nx">' + (o !== undefined ? chip(o, o ? esc(G.pl[o].name) : 'Yours') : shut ? 'closed' : chip(0, me) + chip(1, Math.max.apply(null, OH.others(0).map(function (q) { return OH.mileMetric(q, m.m); }))) + '<span class="of">' + m.need + '</span>') + '</span></button>';
+  return '<button class="row' + (ok ? ' ready' : '') + (o !== undefined || shut ? ' gone' : '') + '" data-mile="' + m.k + '"><span class="ii">' + A.gl(m.i || GI[m.k]) + '</span><span><b>' + m.name + '</b></span><span class="nx">' + (o !== undefined ? chip(o, o ? esc(G.pl[o].name) : 'Yours') : shut ? 'closed' : chip(0, me) + chip(1, Math.max.apply(null, OH.others(0).map(function (q) { return OH.mileMetric(q, m.m); }))) + '<span class="of">' + m.need + '</span>') + '</span></button>';
 }
 function prizeRow(a) {
   var G = OH.G, f = G.awards.indexOf(a.k) >= 0, me = OH.awardMetric(0, a.m), ok = myTurn() && OH.awardOk(0, a.k);
-  return '<button class="row' + (f ? ' ready' : '') + (!f && !ok ? ' gone' : '') + '" data-award="' + a.k + '"><span class="ii">' + A.gl(GI[a.k]) + '</span><span><b>' + a.name + '</b></span><span class="nx">' + (f ? '<span>counts</span>' : '') + chip(0, me) + chip(1, bestOther(a.m)) + '</span></button>';
+  return '<button class="row' + (f ? ' ready' : '') + (!f && !ok ? ' gone' : '') + '" data-award="' + a.k + '"><span class="ii">' + A.gl(a.i || GI[a.k]) + '</span><span><b>' + a.name + '</b></span><span class="nx">' + (f ? '<span>counts</span>' : '') + chip(0, me) + chip(1, bestOther(a.m)) + '</span></button>';
 }
-function goalsSign() { var G = OH.G; if (G.solo) return '<h3>Alone against time</h3><p>Finish the planet within 14 generations. No goals, no prizes.</p><p><b>' + OHAI.left(G) + ' steps</b> to go, ' + (14 - G.gen + 1) + ' generations left.</p>'; return '<h3>Goals: first come, 3 of 5</h3>' + OH.MAP.MILESTONES.map(goalRow).join('') + '<h3 style="margin-top:10px">Prizes: for the leader at the end</h3>' + OH.MAP.AWARDS.map(prizeRow).join(''); }
-var PRJ = [['power', '+1 energy production', 'power'], ['asteroid', '+1 temperature step', 'temp'], ['aquifer', 'Place an ocean', 'ocean'], ['greenery', 'Place a greenery', 'greenery'], ['city', 'City, +1 credit production', 'city'], ['sell', 'Sell cards, 1 credit each', 'card']];
-function projSign() { return '<h3>Always for sale</h3>' + PRJ.map(function (p) { var ok = p[0] === 'sell' ? P0().hand.length : OH.stdOk(0, p[0]); return '<button class="row' + (ok ? '' : ' gone') + (UI.idea === 'std:' + p[0] ? ' ring' : '') + '" data-std="' + p[0] + '"><span class="ii">' + A.gl(p[2] === 'power' ? 'energy' : p[2]) + '</span><span>' + p[1] + '</span><span class="nx">' + (p[0] === 'sell' ? '' : A.cube('mc', OH.stdCost(0, p[0]))) + '</span></button>'; }).join(''); }
+function goalsSign() { var G = OH.G; if (G.solo && G.opts.goal63) return '<h3>Alone against time</h3><p>Reach a rating of 63 within ' + OH.gens() + ' generations.</p><p>Now <b>' + P0().tr + '</b>, ' + (OH.gens() - G.gen + 1) + ' generations left.</p>'; if (G.solo) return '<h3>Alone against time</h3><p>Finish the planet within ' + OH.gens() + ' generations. No goals, no prizes.</p><p><b>' + OHAI.left(G) + ' steps</b> to go, ' + (OH.gens() - G.gen + 1) + ' generations left.</p>'; return '<h3>Goals: first come, 3 of ' + OH.MAP.MILESTONES.length + '</h3>' + OH.MAP.MILESTONES.map(goalRow).join('') + '<h3 style="margin-top:10px">Prizes: for the leader at the end</h3>' + OH.MAP.AWARDS.map(prizeRow).join(''); }
+var PRJ = [['power', '+1 energy production', 'power'], ['asteroid', '+1 temperature step', 'temp'], ['aquifer', 'Place an ocean', 'ocean'], ['greenery', 'Place a greenery', 'greenery'], ['city', 'City, +1 credit production', 'city'], ['rating', '+1 rating', 'tr'], ['air', 'Raise Zohra 1 step', 'Zohra'], ['sell', 'Sell cards, 1 credit each', 'card']];
+function projSign() { return '<h3>Always for sale</h3>' + PRJ.filter(function (p) { return p[0] === 'rating' ? OH.G.opts.goal63 : p[0] === 'air' ? OH.G.x.x3 : true; }).map(function (p) { var ok = p[0] === 'sell' ? P0().hand.length : OH.stdOk(0, p[0]); return '<button class="row' + (ok ? '' : ' gone') + (UI.idea === 'std:' + p[0] ? ' ring' : '') + '" data-std="' + p[0] + '"><span class="ii">' + A.gl(p[2] === 'power' ? 'energy' : p[2]) + '</span><span>' + p[1] + '</span><span class="nx">' + (p[0] === 'sell' ? '' : A.cube('mc', OH.stdCost(0, p[0]))) + '</span></button>'; }).join(''); }
 function mini(p, id, act) {
   var c = OH.card(id), P = OH.G.pl[p], n = P.res[id], corp = !c.type, used = act && P.used[id];
   var sy = act ? '<span class="ac">' + c.action.map(function (a) { return A.actSym(a, c); }).join('<b class="or">or</b>') + '</span>' : (c.effect || []).length ? c.effect.map(function (e) { return A.effSym(e, c); }).join(' ') : A.opsSym(c.play || c.start, c) || (c.vp ? 'Worth ' + A.vpSym(c).replace(' w"', '"') : '');
@@ -143,7 +147,7 @@ function tagRow(p) { var t = tagsOf(p), o = ''; for (var k in t) o += '<span>' +
 function cardRows(p, all) {
   var k = kinds(p), P = OH.G.pl[p], co = OH.card(P.corp), acts = (co && co.action && co.action.length ? [P.corp] : []).concat(k.act), s = tagRow(p), who = p ? esc(P.name) : 'My';
   var row = function (h, l, act) { return l.length ? '<div class="krow"><h4>' + h + '</h4><div class="kc">' + l.map(function (id) { return mini(p, id, act); }).join('') + '</div></div>' : ''; };
-  s += row('Actions, one use each generation', acts, 1) + row('Lasting effects', (co && co.effect ? [P.corp] : []).concat(k.active)) + row('Projects', k.auto) + row('Events, played and turned over', k.event);
+  s += row('Actions, one use each generation', acts, 1) + row('Lasting effects', (co && co.effect ? [P.corp] : []).concat(k.active)) + row('Projects', k.auto) + row('Events, played and turned over', k.event) + row('Head starts', k.opener);
   return s || '<p>Cards you play lie here, in rows by kind.</p>';
 }
 // ---------- everything ----------
@@ -151,8 +155,8 @@ function phaseOk() { return UI.on && OH.G && !OH.G.over; }
 function myTurn() { var G = OH.G; return !!(UI.on && G && !UI.busy && G.phase === 'action' && !G.pending && OH.sideToAct() === 0); }
 function render(v) {
   var G = OH.G; if (!UI.on || !G) return; ['sg', 'sp'].forEach(function (i) { $(i).classList.remove('ring'); }); var s = G.pl.map(function (P, i) { return OH.score(i).total; });
-  $('bar').innerHTML = '<button class="ib" id="bmenu" aria-label="Menu">' + A.gl('menu') + '</button><span id="gen">' + (L.wide ? 'Generation ' : 'Gen ') + G.gen + (G.solo ? '/14' : '') + '</span><button class="sc" id="syou" data-w="points" style="' + pc(0) + '"><small>You</small><span data-pts>' + s[0] + '</span></button>' + (G.solo || L.wide ? '' : '<button class="sc" data-w="points" style="' + pc(s.indexOf(Math.max.apply(null, s.slice(1)), 1)) + '"><small>' + (s.length > 2 ? 'Best' : 'Rival') + '</small><span>' + Math.max.apply(null, s.slice(1)) + '</span></button>');
-  var one = G.pl.length === 2; $('riv').className = one ? 'one' : G.pl.length === 5 ? 'many n4' : 'many'; $('riv').innerHTML = G.solo ? '<div class="rm wood" style="--pc:#9a9a94"><span class="who"><b>Solo game</b><span>' + OHAI.left(G) + ' steps to go, ' + (15 - G.gen) + ' generations left</span></span></div>' : OH.others(0).map(function (p) { return rivalMat(p, one); }).join('');
+  $('bar').innerHTML = '<button class="ib" id="bmenu" aria-label="Menu">' + A.gl('menu') + '</button><span id="gen">' + (L.wide ? 'Generation ' : 'Gen ') + G.gen + (G.solo ? '/' + OH.gens() : '') + '</span>' + (G.x.x3 && !L.wide ? '<button class="ib sisc' + (UI.ring.sister ? ' chg' : '') + '" data-w="sister" aria-label="Zohra, ' + G.sister + ' percent"><svg viewBox="-46 -46 92 92">' + sisterNow() + '</svg><span>' + G.sister + '%</span></button>' : '') + '<button class="sc" id="syou" data-w="points" style="' + pc(0) + '"><small>You</small><span data-pts>' + s[0] + '</span></button>' + (G.solo || L.wide ? '' : '<button class="sc" data-w="points" style="' + pc(s.indexOf(Math.max.apply(null, s.slice(1)), 1)) + '"><small>' + (s.length > 2 ? 'Best' : 'Rival') + '</small><span>' + Math.max.apply(null, s.slice(1)) + '</span></button>');
+  var one = G.pl.length === 2; $('riv').className = one ? 'one' : G.pl.length === 5 ? 'many n4' : 'many'; $('riv').innerHTML = G.solo ? '<div class="rm wood" style="--pc:#9a9a94"><span class="who"><b>Solo game</b><span>' + (G.opts.goal63 ? 'Rating ' + P0().tr + ' of 63, ' : OHAI.left(G) + ' steps to go, ') + (OH.gens() + 1 - G.gen) + ' generations left</span></span></div>' : OH.others(0).map(function (p) { return rivalMat(p, one); }).join('');
   $('map').innerHTML = mapSVG(); UI.fresh = null;
   $('rt').innerHTML = '<i class="gb temp' + (UI.ring.temp ? ' chg' : '') + '">' + A.gl('temp') + '</i>' + G.temp + '°' + (L.wide && G.temp < 8 ? '<small>to 8°</small>' : ''); $('ro').innerHTML = G.oxy + '%<i class="gb oxy' + (UI.ring.oxy ? ' chg' : '') + '">' + A.gl('oxy') + '</i>';
   $('sg').innerHTML = A.gl('cup') + '<span>' + (G.solo ? 'Points' : 'Goals') + '</span>'; $('sp').innerHTML = A.gl('special') + '<span>Projects</span>';

@@ -222,6 +222,7 @@ var WHJ = (function () {
     w.appendChild(el('h3', '', 'Zoo charter'));
     w.appendChild(el('p', 'wh-jbank', 'Stars to spend: ' + left() + ' (earned ' + earned() + ', spent ' + (S.spent || 0) + ')'));
     w.appendChild(el('p', 'wh-jnote', 'Every perk helps at every stop from now on.'));
+    var pl = el('div', 'wh-jlist'); w.appendChild(pl);
     (CAMPAIGN.perks || []).forEach(function (pk) {
       var lv = S.perks[pk.id] || 0, max = pk.levels.length, r = el('div', 'wh-jperk');
       var t = el('div', 'wh-jpt2'); t.appendChild(el('b', '', pk.name)); t.appendChild(el('span', '', pk.text));
@@ -232,7 +233,7 @@ var WHJ = (function () {
       var b = el('button', 'wh-jbuy'); b.type = 'button'; b.setAttribute('data-perk', pk.id);
       if (lv >= max) { b.textContent = 'Bought'; b.disabled = true; }
       else { var cost = pk.levels[lv].cost; b.textContent = 'Buy for ' + cost + ' stars'; b.disabled = left() < cost; if (b.disabled) b.setAttribute('aria-label', 'Needs ' + cost + ' stars'); b.onclick = function () { if (left() < cost) return; S.perks[pk.id] = lv + 1; S.spent = (S.spent || 0) + cost; save(); close(); shop(); }; }
-      r.appendChild(b); w.appendChild(r);
+      r.appendChild(b); pl.appendChild(r);
     });
     ov.appendChild(w); document.body.appendChild(ov);
     try { x.focus(); } catch (e) { }

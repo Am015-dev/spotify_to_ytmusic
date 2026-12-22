@@ -25,8 +25,9 @@ var SND = (function () {
 })();
 
 // ---------- geometry ----------
-function hexXY(k, r) { var p = E.cells(G.side).pos[k], c = p[0], row = p[1]; return [r + c * 1.5 * r, r * R3 / 2 + r * R3 * (row + (c & 1 ? .5 : 0))]; }
-function boardWH(r) { var cols = MF.BOARDS[G.side]; var maxH = 0; cols.forEach(function (n, c) { maxH = Math.max(maxH, (n + (c & 1 ? .5 : 0))); }); return [r * 2 + (cols.length - 1) * 1.5 * r, r * R3 * maxH]; }
+function hexXY(k, r) { var p = E.cells(G.side).pos[k]; return colXY(p[0], p[1], r); }
+function colXY(c, row, r) { return [r + c * 1.5 * r, r * R3 / 2 + r * R3 * (row + (c & 1 ? .5 : 0))]; }
+function boardWH(r) { var cols = MF.BOARDS[G.side], st = MF.START[G.side] || []; var maxH = 0; cols.forEach(function (n, c) { maxH = Math.max(maxH, (n + (st[c] || 0) + (c & 1 ? .5 : 0))); }); return [r * 2 + (cols.length - 1) * 1.5 * r, r * R3 * maxH]; }
 
 // ---------- new game / flow ----------
 function newGame(o) {
@@ -63,6 +64,8 @@ function act(m, how) {   // a human move
   if (m.t === 'card') { SND.card(); UI.tab = 'mine'; UI.sp = (E.active(me) - 1) >> 1; UI.said = E.card(me.cards[me.cards.length - 1].id).name + ' joins your cards.'; if (UI.pp) { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } }
   if (m.t === 'cube') { SND.animal(); UI.flash = m.k; buzz([10, 40, 10]); UI.sel = null; if (fx && fx.done) UI.said = 'Card finished! ' + (UI.said || ''); }
   if (m.t === 'spirit') UI.tab = 'mine';
+  if (m.t === 'refuge') { SND.card(); UI.tab = 'mine'; UI.sp = (E.active(me) - 1) >> 1; UI.said = E.tile(me.ref[me.ref.length - 1].id).name + ' joins your cards.'; if (UI.pp) { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } }
+  if (m.t === 'place' && !G.over) { var rn = E.refAt(me, m.k); if (rn) { if (rn.done) { UI.justRef = m.k; SND.end(); buzz([10, 40, 10]); } UI.said = rn.done ? E.tile(rn.id).name + ' is finished!' + (UI.said ? ' ' + UI.said : '') : E.tile(rn.id).name + ': next ' + A1[E.tile(rn.id).st[me.board[m.k].length]] + '.'; } }
   if (m.t !== 'end' && G.turn.took >= 0 && !G.turn.hand.length && E.moves().some(function (x) { return x.t === 'cube'; })) { UI.tab = 'mine'; UI.sp = 0; }   // the card to tap is on screen
   render();
   if (toks) flyHand(src, toks);
@@ -97,14 +100,15 @@ function runAI() {
     if (m.t === 'take') UI.say = { b: s.name + ' takes a pocket', s: words(toks) };
     if (m.t === 'place') UI.say = { b: s.name + ' places ' + A1[col], s: 'Token ' + (++n) + ' of ' + (n + G.turn.hand.length - 1) };
     if (m.t === 'card') { UI.tab = 'row'; UI.sp = m.i >> 1; UI.say = { b: s.name + ' invites ' + E.card(G.row[m.i]).name, s: 'It goes to ' + s.name + '\'s cards.' }; }
-    if (m.t === 'cube') { UI.tab = 'mine'; UI.sp = m.ci === 'S' ? 0 : (m.ci + (s.spirit && !s.spirit.placed ? 1 : 0)) >> 1; UI.say = { b: s.name + ': ' + E.card(fx.id).name + ' moves in', s: 'Its habitat is ready.' }; }
+    if (m.t === 'cube') { UI.tab = 'mine'; UI.sp = m.ci === 'S' ? 0 : (m.ci + (s.spirit && !s.spirit.placed ? 1 : 0)) >> 1; UI.say = { b: s.name + ': ' + E.card(fx.id).name + ' moves in', s: E.refAt(s, m.k) ? 'Its last block goes on the refuge.' : 'Its habitat is ready.' }; }
+    if (m.t === 'refuge') { UI.tab = 'refuge'; UI.sp = m.i >> 1; UI.say = { b: s.name + ' takes ' + E.tile(E.refTiles()[m.i]).name, s: 'A refuge: it goes to ' + s.name + '\'s cards.' }; }
     if (m.t === 'spirit') UI.say = { b: s.name + ' keeps a spirit card', s: '' };
     render();
     beat(m.t === 'place' ? 750 : 1400, function () {
       var src = sourceOf(m); E.apply(m); UI.look = null;
       if (m.k) { UI.rivalMark[m.k] = 1; if (moving()) UI.flash = m.k; }
       if (fx) UI.justCard = fx.id;
-      if (m.t === 'card') { UI.tab = 'mine'; UI.sp = (E.active(s) - 1) >> 1; }
+      if (m.t === 'card' || m.t === 'refuge') { UI.tab = 'mine'; UI.sp = (E.active(s) - 1) >> 1; }
       var ex = m.k ? explain(s, b0, E.score(s), m.k, fx ? { name: E.card(fx.id).name.split(' ').pop() } : null) : [];
       if (ex.length) UI.say.s = gainText(ex);
       if (toks) UI.fresh = true;
@@ -190,10 +194,10 @@ function closePanel() { if (!UI.pp) return; UI.pp = null; document.documentEleme
 function syncPanels() {
   ['dock', 'scorep'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.toggle('on', UI.pp === id); });
   $$('#rail [data-pp]').forEach(function (b) { var on = UI.pp === (b.dataset.pp === 'score' ? 'scorep' : 'dock') && (b.dataset.pp === 'score' || UI.tab === b.dataset.pp); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
-  var t = $('#ppt'); if (t) t.textContent = UI.tab === 'mine' ? 'My animal cards' : 'Animals to invite';
+  var t = $('#ppt'); if (t) t.textContent = UI.tab === 'mine' ? 'My animal cards' : UI.tab === 'refuge' ? 'Refuges' : 'Animals to invite';
 }
 function renderRail() {
-  if (!G) return; var s = G.seats[firstHuman()], act = s.cards.length + (s.spirit && !s.spirit.placed ? 1 : 0), cs = E.seat();
+  if (!G) return; var s = G.seats[firstHuman()], act = E.active(s), cs = E.seat();
   var ready = !s.ai && (s.cards.some(function (c) { return Object.keys(E.cubeSpots(s, c.id)).length; }) || (s.spirit && !s.spirit.placed && Object.keys(E.cubeSpots(s, s.spirit.id)).length > 0));
   var canTake = myTurn() && !G.turn.tookCard && !G.turn.swapped && E.active(cs) < 4;
   var rr = $('#railRow svg'); if (rr && G.row.length) { var an = E.card(G.row[0]).an; if (rr.dataset.an !== an) { rr.dataset.an = an; rr.setAttribute('viewBox', '0 0 30 30'); rr.setAttribute('class', 'an'); rr.innerHTML = ART.defs('rr') + ART.animal(an, 15, 15, 27, '#7a5a44', 'rr'); } }
@@ -207,13 +211,14 @@ function renderScorep() {
   var b = $('#scorebody'); if (!b || !G || UI.pp !== 'scorep') return;
   var ei = endInfo(), SC = G.seats.map(function (x) { return E.score(x); }), col = function (q) { return SC.map(function (o, i) { return '<td class="n' + (i ? ' foe' : '') + '">' + o[q] + '</td>'; }).join(''); };
   var rows = {
-    trees: ['A tree is leaves on 0-2 trunks.', ladder([['1 high', '1'], ['2 high', '3'], ['3 high', '7']]) + '<em>Bare trunks score 0.</em>'],
+    trees: ['A tree is leaves on 0-2 trunks.', G.side === 'D' ? ladder([['1 high', '2'], ['2 high', '4'], ['3 high', '9']]) + '<em>0 on a dry hex. Water next to it wakes it up.</em>' : ladder([['1 high', '1'], ['2 high', '3'], ['3 high', '7']]) + '<em>Bare trunks score 0.</em>'],
     mounts: ['Grey tokens stack up to 3.', ladder([['1 high', '1'], ['2 high', '3'], ['3 high', '7']]) + '<em>Only when touching another mountain.</em>'],
-    fields: ['Yellow fields never stack.', ladder([['group of 2+', '5']]) + '<em>A lone field scores 0.</em>'],
-    builds: ['A red building sits on one grey, trunk or red.', ladder([['3+ colours touch it', '5']])],
-    water: G.side === 'A' ? ['Blue water: your longest river counts.', ladder([['2', '2'], ['3', '5'], ['4', '8'], ['5', '11'], ['6', '15'], ['+1', '+4']])] : ['Water splits your valley into islands.', ladder([['each island', '5']]) + '<em>Empty hexes count as land.</em>'],
+    fields: ['Yellow fields never stack.', ladder([['group of 2+', G.side === 'D' ? '6' : '5']]) + (G.side === 'D' ? '<em>One hex of the group must not be dry.</em>' : '<em>A lone field scores 0.</em>')],
+    builds: ['A red building sits on one grey, trunk or red.', G.side === 'C' ? ladder([['4+ colours touch it', '8']]) : ladder([['3+ colours touch it', '5']])],
+    water: G.side !== 'B' ? ['Blue water: your longest river counts.', ladder([['2', '2'], ['3', '5'], ['4', '8'], ['5', '11'], ['6', '15'], ['+1', '+4']])] : ['Water splits your valley into islands.', ladder([['each island', '5']]) + '<em>Empty hexes count as land.</em>'],
     animals: ['Each animal card scores its highest number showing.', '<em>Settle animals to uncover bigger numbers.</em>'],
-    spirit: ['Your spirit card scores its own bonus once settled.', '<em>See it under My cards.</em>']
+    spirit: ['Your spirit card scores its own bonus once settled.', '<em>See it under My cards.</em>'],
+    refuge: ['A finished refuge scores its neighbours.', ladder([['each neighbour in its 2 colours', '3']]) + '<em>Only the token on top counts.</em>']
   };
   var h = '<div class="endbox ' + (ei && ei.last ? 'last' : '') + '"><h3>When the game ends</h3><p>' + (ei ? esc(ei.t) + ' ' : '') + 'It ends when the pouch cannot refill a pocket, or a player finishes a turn with 2 or fewer empty hexes. The round always finishes, so turns stay equal.</p></div>';
   h += '<table class="sctab"><tr><th></th><th></th>' + G.seats.map(function (x) { return '<th class="n">' + esc(x.name) + '</th>'; }).join('') + '</tr>';
@@ -248,15 +253,18 @@ function valleySVG(s, o) {
   var h = ART.defs(f);
   h += '<g filter="url(#' + f + 'sh2)">' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1] + 8, r + 9) + '" class="edge"/>'; }).join('') + '</g>';
   h += '<g>' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1], r + 9) + '" class="plate"/>'; }).join('') + '</g>';
+  Object.keys(MF.HOLES[G.side] || {}).forEach(function (k) { var p = k.split(','), xy = colXY(+p[0], +p[1], r); h += ART.pit(xy[0], xy[1], r); });
   var gh = '';   // the +N pills: drawn after every hex so no token covers them
   C.list.slice().sort(function (a, b) { return hexXY(a, r)[1] - hexXY(b, r)[1]; }).forEach(function (k) {
-    var xy = hexXY(k, r), st = s.board[k] || [], g = glow[k], cls = 'hx' + (g ? (o.still ? ' fitk' : ' glow') + (g === 2 ? ' home' : '') : '') + (o.flash === k ? ' land' : '') + (o.aim === k ? ' aim' : '') + (hp && hp.k === k ? ' hint' : '') + (plan[k] ? ' plan' : '');
+    var xy = hexXY(k, r), st = s.board[k] || [], g = glow[k], cls = 'hx' + (g ? (o.still ? ' fitk' : ' glow') + (g === 2 ? ' home' : '') : '') + (o.flash === k ? ' land' : '') + (o.aim === k ? ' aim' : '') + (hp && hp.k === k ? ' hint' : '') + (plan[k] ? ' plan' : '') + (E.dry(s, k) ? ' dry' : '') + (o.ref && o.ref[k] ? ' refg' : '');
     h += '<g class="' + cls + '"' + (o.still ? '' : ' data-k="' + k + '"') + (plan[k] ? ' data-need="' + esc(plan[k].t) + '"' : '') + (g && !o.still ? ' data-legal="1"' : '') + '>';
-    h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 2) + '" class="cell"/>';
+    h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 2) + '" class="cell"/>' + (E.dry(s, k) ? ART.cracks(xy[0], xy[1], r) : '');
     if (g) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="ring"/>';
     if (plan[k]) h += '<g class="ghost">' + ART.terrain(st.concat(plan[k].add), xy[0], xy[1], r, f) + '</g>';
     if (o.marks && o.marks[k]) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="rmark"/>';
+    var rf = E.refAt(s, k); if (rf) h += ART.refRing(xy[0], xy[1], r, rf.done);
     h += ART.terrain(st, xy[0], xy[1], r, f, false, o.z);
+    if (rf && rf.cubes.length) h += '<g class="cub">' + rf.cubes.slice(-3).map(function (id, i, a) { var q = r * (a.length > 1 ? .62 : .9); return ART.cube(E.card(id).an, xy[0] + (i - (a.length - 1) / 2) * r * .6, ART.topY(st, xy[1], r), q, '#ffe3b3', f); }).join('') + '</g>';
     if (s.cubes[k]) { var cv = s.cubes[k], an = typeof cv === 'number' ? E.card(cv).an : E.card(+String(cv).slice(1)).an; h += '<g class="cub">' + ART.cube(an, xy[0], ART.topY(st, xy[1], r), r * .9, typeof cv === 'number' ? '#ffe3b3' : '#e6d3fb', f) + '</g>'; }
     if (plan[k]) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="pring"/>';
     if (g === 2 && o.ghost) h += '<g class="ghost">' + ART.animal(o.ghost, xy[0], ART.topY(st, xy[1], r) - r * .05, r * .62, '#6b4e3a', f) + '</g>';
@@ -272,9 +280,10 @@ function renderMap() {
   var sel = UI.sel;
   if (mine && sel && sel.kind === 'tok' && G.turn.hand[sel.h]) E.spots(s, G.turn.hand[sel.h]).forEach(function (k) { if (UI.mode !== 'tut' || !window.tutAllow || tutAllow({ t: 'place', h: sel.h, k: k })) glow[k] = 1; });
   if (mine && sel && sel.kind === 'card') { var id = sel.ci === 'S' ? s.spirit.id : (s.cards[sel.ci] || {}).id; if (id) { ghost = E.card(id).an; Object.keys(E.cubeSpots(s, id)).forEach(function (k) { glow[k] = 2; }); if (!Object.keys(glow).length) { var pl = planFor(s, id); if (pl) plan = pl.labels; } } }
-  var gain = {}, base = (mine && sel) ? E.score(s).total : 0;
+  var refs = {}, gain = {}, base = (mine && sel) ? E.score(s).total : 0;
   if (mine && sel && Object.keys(glow).length) Object.keys(glow).forEach(function (k) {
-    var c = JSON.parse(JSON.stringify({ board: s.board, cubes: s.cubes, cards: s.cards, done: s.done, spirit: s.spirit }));
+    var c = JSON.parse(JSON.stringify({ board: s.board, cubes: s.cubes, cards: s.cards, done: s.done, spirit: s.spirit, ref: s.ref }));
+    if (glow[k] === 1) { var hc = G.turn.hand[sel.h], rr = E.refAt(c, k) || (!E.plain(c, k, hc) && E.refOpen(c, k, hc)); if (rr) { refs[k] = 1; rr.k = k; if ((c.board[k] || []).length === 3) rr.done = true; } }
     if (glow[k] === 1) (c.board[k] = c.board[k] || []).push(G.turn.hand[sel.h]);
     else if (sel.ci === 'S') { c.cubes[k] = 'S'; c.spirit.placed = true; } else { c.cubes[k] = 1; c.cards[sel.ci].left--; }
     gain[k] = E.score(c).total - base;
@@ -282,7 +291,7 @@ function renderMap() {
   var gv = Object.keys(gain).map(function (k) { return gain[k]; }), low = Math.min.apply(null, gv), all = Object.keys(gain).length;
   if (all > 3) Object.keys(gain).forEach(function (k) { if (gain[k] === low && low >= 0) delete gain[k]; });   // calm board: only the hexes that score more than the rest carry a number
   var wh = boardWH(40), box = $('#mapw').getBoundingClientRect(), sc = Math.min(box.width / (wh[0] + 24), box.height / (wh[1] + 50));   // small boards (short phones, 4 players): numbers keep 14 px
-  var v = valleySVG(s, { z: sc > 0 ? Math.min(1.7, Math.max(1, 14.4 / 18 / sc)) : 1, glow: glow, gain: gain, ghost: ghost, aim: UI.look && UI.look.k, hint: UI.hintMove, plan: plan, marks: G.seats[UI.view].ai || UI.view !== firstHuman() ? UI.rivalMark : null, flash: UI.flash, f: 'm' });
+  var v = valleySVG(s, { z: sc > 0 ? Math.min(1.7, Math.max(1, 14.4 / 18 / sc)) : 1, glow: glow, ref: refs, gain: gain, ghost: ghost, aim: UI.look && UI.look.k, hint: UI.hintMove, plan: plan, marks: G.seats[UI.view].ai || UI.view !== firstHuman() ? UI.rivalMark : null, flash: UI.flash, f: 'm' });
   svg.setAttribute('viewBox', v.vb); svg.innerHTML = v.html; UI.flash = null;
   $$('[data-k]', svg).forEach(function (g) { g.onclick = function () { }; });   // iOS Safari sends no click for plain SVG shapes: a handler makes hex taps work
   svg.setAttribute('aria-label', (UI.view === firstHuman() && !s.ai ? 'Your' : s.name + '\'s') + ' valley');
@@ -306,9 +315,9 @@ function renderRivals() {
   p.innerHTML = h; UI.miniFlash = null;
 }
 // ---------- score chips: every landscape for you and a rival, always on screen ----------
-var CATS = [['trees', 'Trees', 'leaf'], ['mounts', 'Mountains', 'mount'], ['fields', 'Fields', 'field'], ['builds', 'Buildings', 'build'], ['water', 'River', 'water'], ['animals', 'Animals', 'an'], ['spirit', 'Spirit', 'sp']];
-function cats() { return CATS.filter(function (c) { return c[0] !== 'spirit' || G.spirits; }).map(function (c) { return c[0] === 'water' && G.side === 'B' ? ['water', 'Islands', 'water'] : c; }); }
-function catIcon(c, f) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (c[2] === 'an' ? ART.cube('fox', 12, 13, 19, null, f) : c[2] === 'sp' ? ART.cube('lion', 12, 13, 19, '#e6d3fb', f) : ART.defs(f) + ART.token(c[2], 12, 10.5, 9.8)) + '</svg>'; }
+var CATS = [['trees', 'Trees', 'leaf'], ['mounts', 'Mountains', 'mount'], ['fields', 'Fields', 'field'], ['builds', 'Buildings', 'build'], ['water', 'River', 'water'], ['animals', 'Animals', 'an'], ['spirit', 'Spirit', 'sp'], ['refuge', 'Refuges', 'ref']];
+function cats() { return CATS.filter(function (c) { return c[0] === 'spirit' ? G.spirits : c[0] === 'refuge' ? !!G.refuge : true; }).map(function (c) { return c[0] === 'water' && G.side === 'B' ? ['water', 'Islands', 'water'] : c; }); }
+function catIcon(c, f) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (c[2] === 'an' ? ART.cube('fox', 12, 13, 19, null, f) : c[2] === 'ref' ? ART.pileIcon(['mount', 'mount', 'water', 'water'], f) : c[2] === 'sp' ? ART.cube('lion', 12, 13, 19, '#e6d3fb', f) : ART.defs(f) + ART.token(c[2], 12, 10.5, 9.8)) + '</svg>'; }
 function chipRow(s, i, cls) { var sc = E.score(s); return '<div class="' + cls + '">' + cats().map(function (c) { return '<span class="chip1" data-chip="' + c[0] + '" data-cs="' + i + '" title="' + c[1] + '">' + catIcon(c, 'q' + i + c[0]) + '<b>' + sc[c[0]] + '</b></span>'; }).join('') + '</div>'; }
 function chipFoe() { var me = firstHuman(); if (UI.view !== me) return UI.view; var best = -1, bv = -1; G.seats.forEach(function (s, i) { if (i === me) return; var v = E.score(s).total; if (v > bv) { bv = v; best = i; } }); return best; }
 function renderChips() {
@@ -323,13 +332,14 @@ function explain(s, b0, b1, k, mv) {
   cats().forEach(function (c) {
     var d = (b1[c[0]] || 0) - (b0[c[0]] || 0); if (!d) return;
     var why = '';
-    if (c[0] === 'trees') why = st[hgt - 1] === 'leaf' ? 'tree ' + hgt + ' tall' : 'taller tree';
+    if (c[0] === 'trees') why = G.side === 'D' && st[hgt - 1] === 'water' ? 'water reached it' : st[hgt - 1] === 'leaf' ? 'tree ' + hgt + ' tall' : 'taller tree';
     if (c[0] === 'mounts') why = d > 0 ? 'peaks touching' : 'peak changed';
-    if (c[0] === 'fields') why = d > 0 ? 'a group of 2+' : 'two groups joined';
-    if (c[0] === 'builds') why = '3 colours touch it';
-    if (c[0] === 'water') why = G.side === 'A' ? 'river ' + b1.river + ' long' : b1.islands + ' island' + (b1.islands > 1 ? 's' : '');
+    if (c[0] === 'fields') why = G.side === 'D' && st[hgt - 1] === 'water' ? 'water reached them' : d > 0 ? 'a group of 2+' : 'two groups joined';
+    if (c[0] === 'builds') why = (G.side === 'C' ? 4 : 3) + ' colours touch it';
+    if (c[0] === 'water') why = G.side !== 'B' ? 'river ' + b1.river + ' long' : b1.islands + ' island' + (b1.islands > 1 ? 's' : '');
     if (c[0] === 'animals') why = (mv && mv.name ? mv.name + ' moved in' : 'animal moved in');
     if (c[0] === 'spirit') why = 'spirit bonus';
+    if (c[0] === 'refuge') why = 'its neighbours';
     out.push({ c: c[0], d: d, why: why, label: c[1] });
   });
   return out;
@@ -361,19 +371,17 @@ function needFor(st, n, cube) {   // tokens to add so this hex shows n, or null 
   return null;
 }
 function planFor(s, id) {   // cheapest way to build this card's habitat on s: {cost, labels{k:'+1 grey'}, add{colour:n}}
-  var pat = E.card(id).pat, C = E.cells(G.side), best = null;
-  C.list.forEach(function (o) {
-    for (var rot = 0; rot < 6; rot++) {
-      var k = o, cost = 0, ok = true, adds = {};
+  var pat = E.card(id).pat, best = null;
+  E.ways(G.side, id).forEach(function (w) {
+      var k, cost = 0, ok = true, adds = {};
       for (var i = 0; i < pat.length; i++) {
-        if (i) { k = E.step(G.side, k, pat[i].d + rot); if (!k) { ok = false; break; } }
+        k = w.ks[i];
         var nd = needFor(s.board[k] || [], pat[i].n, !!s.cubes[k] && !(pat[i].cube && false));
         if (pat[i].cube && s.cubes[k]) nd = null;
         if (!nd) { ok = false; break; }
         if (nd.length) { adds[k] = nd; cost += nd.length; }
       }
       if (ok && (!best || cost < best.cost)) best = { cost: cost, adds: adds };
-    }
   });
   if (!best) return null;
   var labels = {}, tot = {};
@@ -420,10 +428,17 @@ function spiritText(k) { return { fieldsBig: 'Fields: 2 each, 10 if 3+', fieldsA
 function planBadge(pl) { if (!pl) return '<span class="rdy nob">No room</span>'; if (!pl.cost) return '<span class="rdy fitb">Fits now</span>'; return '<span class="rdy farb">Needs ' + pl.cost + '<i> token' + (pl.cost > 1 ? 's' : '') + '</i></span>'; }
 function cardHTML(id, o) {
   o = o || {}; var c = E.card(id);
-  return '<button type="button" class="acard' + (c.pts ? '' : ' spirit') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (c.pts ? ', animal card' : ', spirit card') + (o.ready ? ', home ready' : '') + '">' +
+  return '<button type="button" class="acard' + (c.pts ? '' : ' spirit') + (id > 50 ? ' box3' : '') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (c.pts ? ', animal card' : ', spirit card') + (o.ready ? ', home ready' : '') + '">' +
     '<span class="ahead"><svg viewBox="0 0 30 30" aria-hidden="true">' + ART.defs('a' + id) + ART.animal(c.an, 15, 15, 28, c.pts ? '#4a3020' : '#6a4496', 'a' + id) + '</svg><span class="nm">' + esc(c.name.replace(/^Spirit of the /, '')) + '</span></span>' +
     cardSVG(id) + trackHTML(id, o.left) + (o.ready ? '<span class="rdy">Ready</span>' : o.fit ? '<span class="rdy fitb">Fits now</span>' : o.showPlan ? planBadge(o.plan) : '') + '</button>';
 }
+// a refuge tile: its stack to build, its 2 colours, how far it is
+function tileHTML(id, o) {
+  o = o || {}; var t = E.tile(id), n = o.r && o.r.k ? (o.s.board[o.r.k] || []).length : 0;
+  return '<button type="button" class="acard tile' + (o.can ? ' playable' : '') + (o.hint ? ' hint' : '') + '" ' + o.attr + ' aria-label="' + esc(t.name) + ', refuge: ' + t.st.map(function (c) { return ART.NAME[c]; }).join(', then ') + '"><span class="ahead"><span class="nm">' + esc(t.name) + '</span></span>' +
+    '<svg class="pat" viewBox="0 0 60 56" aria-hidden="true">' + ART.pileIcon(t.st, 'tl' + id, true) + '</svg><div class="track rf"><b>3</b>' + t.cols.map(function (c) { return dotSVG(c); }).join('') + '</div>' + (o.r ? '<span class="rdy farb">' + (n ? n + ' of 4' : 'Not begun') + '</span>' : '') + '</button>';
+}
+function dotSVG(c) { return '<svg class="dot" viewBox="0 0 24 26" aria-hidden="true">' + ART.token(c, 12, 11, 10) + '</svg>'; }
 function undoBtn() { var can = UI.undo.length > 0 && !UI.busy; return '<button type="button" class="btn ghostb" id="undoB" aria-label="Undo last action" title="Undo last action"' + (can ? '' : ' disabled aria-disabled="true"') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>'; }
 function renderHand() {
   var T = G.turn, mine = myTurn(), HM = UI.look || UI.hintMove, h = '<div class="handrow">';
@@ -433,23 +448,23 @@ function renderHand() {
   if (mine) { var canEnd = E.legal({ t: 'end' }); h += '<span class="sp"></span>' + undoBtn() + '<button type="button" class="btn primary' + (canEnd ? ' go' : '') + '" id="endB"' + (canEnd ? '' : ' aria-disabled="true"') + '>End turn</button>'; }
   $('#central').innerHTML = h + '</div>';
 }
-function renderStrip(rowH, mineH, rowL, mineL) {   // the cards on the table; phone: pages of 2 cards (no sideways overflow)
+function renderStrip(rowH, mineH, rowL, mineL, refH, refL) {   // the cards on the table; phone: pages of 2 cards (no sideways overflow)
   var sp = $('#strip'); if (!sp) return;
   var cut = function (h) { return h.split(/(?=<button type="button" class="acard)|(?=<span class="(?:hn|donec)")/).filter(Boolean); };
   var grp = function (cls, l, a) { return '<div class="sgrp ' + cls + '"><h3>' + l + '</h3><div class="srow">' + a.join('') + '</div></div>'; };
-  if (!window.matchMedia('(max-width:759px)').matches) { sp.innerHTML = grp('sg-row', rowL, cut(rowH)) + grp('sg-mine', mineL, cut(mineH)); return; }
+  if (!window.matchMedia('(max-width:759px)').matches) { sp.innerHTML = grp('sg-row', rowL, cut(rowH)) + grp('sg-mine', mineL, cut(mineH)) + (refH ? grp('sg-ref', refL, cut(refH)) : ''); return; }
   // phones: one tab at a time, two cards to a page. While a rival's valley is on screen the header says whose it is.
-  var foe = UI.view !== firstHuman() && humans() === 1, vs = G.seats[UI.view], row = UI.tab === 'row' && (!foe || UI.busy), items = cut(row ? rowH : mineH), n = Math.max(1, Math.ceil(items.length / 2));
+  var foe = UI.view !== firstHuman() && humans() === 1, vs = G.seats[UI.view], row = UI.tab === 'row' && (!foe || UI.busy), rfT = UI.tab === 'refuge' && refH && (!foe || UI.busy), items = cut(row ? rowH : rfT ? refH : mineH), n = Math.max(1, Math.ceil(items.length / 2));
   UI.sp = ((UI.sp || 0) % n + n) % n;
   var tab = function (id, l) { return '<button type="button" role="tab" class="tab' + (UI.tab === id ? ' on' : '') + '" data-tab="' + id + '" aria-selected="' + (UI.tab === id) + '">' + l + '</button>'; };
   var ready = myTurn() && !row ? false : myTurn() && E.moves().some(function (m) { return m.t === 'cube'; });
-  sp.innerHTML = (foe ? '<div class="shead foe"><b>' + (row ? 'Animals to invite' : esc(vs.name) + '\'s valley and cards') + '</b>' + (UI.busy || E.seat().ai ? '' : '<button type="button" class="btn" id="backB">Back to mine</button>') + '</div>' :
-    '<div class="shead" role="tablist">' + tab('row', 'Animals') + tab('mine', 'My cards <em' + (ready ? ' class="rd"' : '') + '>' + (ready ? 'Ready' : E.active(vs) + '/4') + '</em>') + '<button type="button" class="tab sc" data-pp="score" aria-expanded="false">Scoring</button></div>') +
+  sp.innerHTML = (foe ? '<div class="shead foe"><b>' + (row ? 'Animals to invite' : rfT ? 'Refuges' : esc(vs.name) + '\'s valley and cards') + '</b>' + (UI.busy || E.seat().ai ? '' : '<button type="button" class="btn" id="backB">Back to mine</button>') + '</div>' :
+    '<div class="shead' + (refH ? ' four' : '') + '" role="tablist">' + tab('row', 'Animals') + (refH ? tab('refuge', 'Refuges') : '') + tab('mine', 'My cards <em' + (ready ? ' class="rd"' : '') + '>' + (ready ? 'Ready' : E.active(vs) + '/4') + '</em>') + '<button type="button" class="tab sc" data-pp="score" aria-expanded="false">Scoring</button></div>') +
     '<div class="srow">' + items.slice(UI.sp * 2, UI.sp * 2 + 2).join('') + (n > 1 && row ? '<button type="button" class="spg all" id="spAll" aria-label="Compare all ' + items.length + ' animals"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>All ' + items.length + '</b></button>' : n > 1 ? '<button type="button" class="spg" id="spNext" aria-label="More cards, page ' + (UI.sp + 1) + ' of ' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><b>' + (UI.sp + 1) + '/' + n + '</b></button>' : '') + '</div>';
 }
 function renderDock() {
   var T = G.turn, s = G.seats[UI.view], mine = myTurn(), h = '', cs = E.seat(), both = false, HM = UI.look || UI.hintMove;
-  var act = s.cards.length + (s.spirit && !s.spirit.placed ? 1 : 0);
+  var act = E.active(s);
   var canTake = mine && !T.tookCard && !T.swapped && E.active(cs) < 4;
   var rowL = 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL = (s.name === 'You' ? 'Your' : esc(s.name) + '\'s') + ' cards <em>' + act + '/4</em>' + (!both && UI.tab === 'row' && mine && s.cards.some(function (c) { return Object.keys(E.cubeSpots(s, c.id)).length; }) ? ' <em class="rd">home ready</em>' : '');
   var rowH = '', mineH = '', ps = cs.ai ? G.seats[firstHuman()] : cs;
@@ -457,15 +472,19 @@ function renderDock() {
   if (!G.row.length) rowH += '<span class="hn">No animals left to invite.</span>';
   if (s.spirit && !s.spirit.placed) { var rs = mine && Object.keys(E.cubeSpots(s, s.spirit.id)).length; mineH += cardHTML(s.spirit.id, { attr: 'data-ci="S"', sel: UI.sel && UI.sel.ci === 'S', ready: rs }); }
   s.cards.forEach(function (c, i) { var ready = mine && Object.keys(E.cubeSpots(s, c.id)).length, hint = HM && HM.t === 'cube' && HM.ci === i, pl = !ready ? planFor(s, c.id) : null; mineH += cardHTML(c.id, { attr: 'data-ci="' + i + '"' + (UI.justCard === c.id ? ' data-just="1"' : ''), left: c.left, sel: UI.sel && UI.sel.kind === 'card' && UI.sel.ci === i, ready: ready, hint: hint, plan: pl, showPlan: !ready && !s.ai }); });
+  if (s.ref) s.ref.forEach(function (r, i) { if (!r.done) mineH += tileHTML(r.id, { attr: 'data-myref="' + i + '"', r: r, s: s }); });
+  var refH = '', canRef = mine && E.moves().some(function (m) { return m.t === 'refuge'; }), nref = (s.ref || []).filter(function (r) { return r.done; }).length;
+  if (G.refuge) { E.refTiles().forEach(function (id, i) { if (id) refH += tileHTML(id, { attr: 'data-refuge="' + i + '"', can: canRef, hint: HM && HM.t === 'refuge' && HM.i === i }); }); if (!refH) refH = '<span class="hn">No refuges left.</span>'; }
   if (!act) mineH += '<span class="hn">No cards yet.' + (s.ai ? '' : ' Invite an animal.') + '</span>';
-  if (s.done.length || (s.spirit && s.spirit.placed)) mineH += '<span class="donec">' + s.done.length + ' done' + (s.spirit && s.spirit.placed ? ' + spirit' : '') + '</span>';
+  if (s.done.length || nref || (s.spirit && s.spirit.placed)) mineH += '<span class="donec">' + (s.done.length || !nref ? s.done.length + ' done' : '') + (nref ? (s.done.length ? ' + ' : '') + nref + ' refuge' + (nref > 1 ? 's' : '') : '') + (s.spirit && s.spirit.placed ? ' + spirit' : '') + '</span>';
   if (both) h = '<h2 class="dh">' + mineL + '</h2><div class="cards">' + mineH + '</div><h2 class="dh">' + rowL + '</h2><div class="cards">' + rowH + '</div>';
   else h = '<div class="tabs" role="tablist"><button type="button" role="tab" class="tab' + (UI.tab === 'row' ? ' on' : '') + '" data-tab="row" aria-selected="' + (UI.tab === 'row') + '">' + rowL + '</button>' +
-    '<button type="button" role="tab" class="tab' + (UI.tab === 'mine' ? ' on' : '') + '" data-tab="mine" aria-selected="' + (UI.tab === 'mine') + '">' + mineL + '</button></div><div class="cards">' + (UI.tab === 'row' ? rowH : mineH) + '</div>';
+    '<button type="button" role="tab" class="tab' + (UI.tab === 'mine' ? ' on' : '') + '" data-tab="mine" aria-selected="' + (UI.tab === 'mine') + '">' + mineL + '</button>' + (refH ? '<button type="button" role="tab" class="tab' + (UI.tab === 'refuge' ? ' on' : '') + '" data-tab="refuge" aria-selected="' + (UI.tab === 'refuge') + '">Refuges</button>' : '') + '</div><div class="cards">' + (UI.tab === 'row' ? rowH : UI.tab === 'refuge' && refH ? refH : mineH) + '</div>';
   $('#dockbody').innerHTML = h;
-  renderStrip(rowH, mineH, 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL);
+  renderStrip(rowH, mineH, 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL, refH, 'Refuges' + (canRef ? ' <em>take 1</em>' : ''));
   UI.justCard = null;
 }
+function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'On grey, trunk or red. 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
 var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'On grey, trunk or red. 3 colours around: 5.' };
 function renderLine() {   // one instruction (bold) and one short reason; during a rival's turn: what it does, then the result
   var b = '', t = '', T = G.turn, s = E.seat(), c = T.hand[UI.sel && UI.sel.kind === 'tok' ? UI.sel.h : 0] || T.hand[0];
@@ -475,8 +494,8 @@ function renderLine() {   // one instruction (bold) and one short reason; during
   else if (UI.view !== G.cur) { b = 'You are looking at ' + G.seats[UI.view].name; t = 'Tap Back to mine to play.'; }
   else if (s.offer) b = 'Keep one spirit card';
   else if (UI.sel && UI.sel.kind === 'card') { var gl = $$('#map .glow').length, pl = $$('#map .plan').length; b = gl ? 'Tap a yellow hex to move in' : pl ? 'This habitat is not ready' : 'This habitat no longer fits'; t = pl && !gl ? 'Build the faded tokens first.' : ''; }
-  else if (T.took < 0) { b = 'Tap a pocket: take 3 tokens'; t = UI.said || UI.recap || (!T.tookCard && E.active(s) < 4 ? 'You may also invite one animal.' : ''); }
-  else if (T.hand.length) { b = 'Place ' + A1[c] + ' on a yellow hex'; t = UI.said || TOKEN_TIP[c]; }
+  else if (T.took < 0) { b = 'Tap a pocket: take 3 tokens'; t = UI.said || UI.recap || (E.active(s) >= 4 ? '' : !T.tookCard ? G.refuge && !T.tookRefuge ? 'You may also invite an animal and take a refuge.' : 'You may also invite one animal.' : ''); }
+  else if (T.hand.length) { b = 'Place ' + A1[c] + ' on a yellow hex'; t = $$('#map .refg').length ? 'The hex with the blue ring builds your refuge.' : UI.said || tokenTip(c); }
   else if (E.moves().some(function (m) { return m.t === 'cube'; })) { b = 'An animal can move in'; t = 'Tap the card marked Ready.'; }
   else { b = 'All placed. End your turn'; t = UI.said; }
   $('#line').innerHTML = '<b>' + esc(b) + '</b>' + (t ? ' <span>' + esc(t) + '</span>' : ''); $('#tray').classList.toggle('rv', !!((UI.busy || s.ai) && !G.over));
@@ -519,6 +538,8 @@ function onTap(e) {
   if (t.closest('#spAll')) { openPanel('dock', 'row'); return; }   // every offered animal side by side
   if (t.closest('#spNext')) { UI.sp = (UI.sp || 0) + 1; render(); return; }
   var rw = t.closest('[data-row]'); if (rw) { bigCard(+rw.dataset.row); return; }
+  var rfb = t.closest('[data-refuge]'); if (rfb) { bigRefuge(+rfb.dataset.refuge); return; }
+  var mrf = t.closest('[data-myref]'); if (mrf) { bigRefuge(null, G.seats[UI.view].ref[+mrf.dataset.myref]); return; }
   var ci = t.closest('[data-ci]'); if (ci && myTurn()) { var v = ci.dataset.ci === 'S' ? 'S' : +ci.dataset.ci; UI.sel = (UI.sel && UI.sel.kind === 'card' && UI.sel.ci === v) ? null : { kind: 'card', ci: v }; if (UI.sel && UI.pp === 'dock') { UI.pp = null; document.documentElement.removeAttribute('data-pp'); syncPanels(); } render(); if (UI.sel && !$$('#map .glow').length) { var pl = planFor(G.seats[UI.view], ci.dataset.ci === 'S' ? G.seats[UI.view].spirit.id : G.seats[UI.view].cards[v].id); toast(pl ? 'Needs ' + planText(pl) + '. The faded tokens show where.' : 'This habitat no longer fits.'); } return; }
   if (ci) { var sv = G.seats[UI.view], cid = ci.dataset.ci === 'S' ? sv.spirit.id : (sv.cards[+ci.dataset.ci] || {}).id; if (cid) bigCard(null, cid); return; }
   var hx = t.closest('[data-k]');
@@ -559,18 +580,20 @@ function dragInit() {
 function bump(sel) { var e = $(sel); if (!e) return; e.classList.add('bump'); setTimeout(function () { e.classList.toggle('bump', false); }, 350); }
 // tap a piece on any valley: what it is and what it is worth
 function describe(s, k) {
-  var st = s.board[k] || [], h = st.length, top = st[h - 1], cv = s.cubes[k], v = [0, 1, 3, 7][h], t;
-  if (!h) return 'An empty hex.';
-  if (top === 'leaf') t = 'A tree ' + h + ' high: worth ' + v + '.';
+  var rf = E.refAt(s, k); if (rf) { var rt = E.tile(rf.id); return rt.name + ': ' + (rf.done ? E.refPts(s, rf) + ' points now, 3 for each ' + twoCols(rt) + ' next to it.' : 'a refuge, next ' + A1[rt.st[s.board[k].length]] + '.'); }
+  var st = s.board[k] || [], h = st.length, top = st[h - 1], cv = s.cubes[k], v = [0, 1, 3, 7][h], t, dry = E.dry(s, k);
+  if (!h) return dry ? 'A dry hex: trees here score 0 until water lies next to it.' : 'An empty hex.';
+  if (top === 'leaf') t = 'A tree ' + h + ' high: worth ' + (G.side !== 'D' ? v : dry ? '0 on dry land. Put water next to it' : [0, 2, 4, 9][h]) + '.';
   if (top === 'mount') t = 'A mountain ' + h + ' high: ' + (E.nb(G.side, k).some(function (y) { var q = s.board[y] || []; return q[q.length - 1] === 'mount'; }) ? 'worth ' + v + '.' : 'worth ' + v + ' once it touches another.');
   if (top === 'trunk') t = (h > 1 ? 'Two trunks' : 'A trunk') + ': worth 0 until leaves go on top.';
-  if (top === 'water') t = G.side === 'A' ? 'Water: your longest river scores.' : 'Water: it splits land into islands, 5 each.';
-  if (top === 'field') t = 'A field: each group of 2 or more scores 5.';
-  if (top === 'build') t = h > 1 ? 'A building: 5 when 3 colours touch it.' : 'A red token: it needs one more red to be a building.';
+  if (top === 'water') t = G.side !== 'B' ? 'Water: your longest river scores.' : 'Water: it splits land into islands, 5 each.';
+  if (top === 'field') t = G.side === 'D' ? 'A field: a group of 2 or more scores 6, if one of its hexes is not dry.' : 'A field: each group of 2 or more scores 5.';
+  if (top === 'build') t = h > 1 ? (G.side === 'C' ? 'A building: 8 when 4 colours touch it.' : 'A building: 5 when 3 colours touch it.') : 'A red token: it needs one more red to be a building.';
   return t + (cv ? ' ' + E.card(typeof cv === 'number' ? cv : +String(cv).slice(1)).name.replace(/^Spirit/, 'The Spirit') + ' lives here.' : '');
 }
 function whyNot(s, k, c) {
   var st = s.board[k] || [], top = st[st.length - 1], n = ART.NAME[c];
+  var rf = E.refAt(s, k); if (rf) return rf.done ? 'This refuge is finished. Nothing goes on top.' : E.tile(rf.id).name + ' needs ' + A1[E.tile(rf.id).st[st.length]] + ' next.';
   if (s.cubes[k]) return 'An animal lives there. Nothing stacks on it.';
   if (c === 'water' || c === 'field') return n.charAt(0).toUpperCase() + n.slice(1) + ' only goes on an empty hex.';
   if (top === 'water' || top === 'field') return 'Nothing stacks on ' + ART.NAME[top] + '.';
@@ -604,11 +627,24 @@ function bigCard(i, idOnly, owner) {
     (why ? '<p class="why">' + why + '</p>' : '') +
     '<div class="bigacts">' + (can ? '<button type="button" class="btn ' + (warn ? 'ghostb' : 'primary') + '" id="takeB">' + (warn ? 'Invite anyway' : 'Invite this animal') + '</button>' : '') + (mine && G.solo && E.legal({ t: 'swap', i: i }) ? '<button type="button" class="btn ghostb" id="swapB">Swap for a new card</button>' : '') + '</div>' +
     '<div class="bigrow"><figure>' + cardSVG(id, null, true) + '<figcaption>Habitat to build</figcaption></figure><figure><svg class="pvmap" viewBox="' + mv.vb + '" role="img" aria-label="Where it fits on ' + whose + '">' + mv.html + '</svg><figcaption>Where it fits</figcaption></figure></div>' +
-    '<p class="trk">' + (c.pts ? 'The animal lives where its picture is. Turn the habitat any way. Each animal you settle uncovers the next number; you score the highest one.' : 'Settle the spirit once. Its bonus counts at the end.') + '</p>';
+    '<p class="trk">' + (c.pts ? 'The animal lives where its picture is. Turn the habitat any way' + (id > 50 ? ' or mirror it' : '') + '. Each animal you settle uncovers the next number; you score the highest one.' : 'Settle the spirit once. Its bonus counts at the end.') + '</p>';
   GX.drawer('bigd', c.pts ? 'Animal card' : 'Spirit card', b, false); GX.show('bigd'); if (window.tutRender) tutRender();
   $$('#board .glow, #dock .playable').forEach(function (e) { e.classList.toggle('glow', false); e.classList.toggle('playable', false); });   // the sheet covers them; glows return on close
   var tk = $('#takeB'); if (tk) tk.onclick = function () { GX.close(); act({ t: 'card', i: i }); };
   var sw = $('#swapB'); if (sw) sw.onclick = function () { GX.close(); act({ t: 'swap', i: i }); };
+}
+function twoCols(t) { return t.cols.map(function (c) { return ONE[c]; }).join(' or '); }
+function bigRefuge(i, r) {   // a refuge up close: the stack from the ground up, what it does, Take
+  var id = r ? r.id : E.refTiles()[i], t = E.tile(id), s = E.seat(), can = !r && myTurn() && E.legal({ t: 'refuge', i: i }), n = r && r.k ? G.seats[UI.view].board[r.k].length : 0;
+  var why = r || can ? '' : !myTurn() ? 'Wait for your turn.' : G.turn.tookRefuge ? 'One refuge per turn.' : E.active(s) >= 4 ? 'You hold 4 cards: finish one first.' : '';
+  var b = document.createElement('div'); b.className = 'bigc bigref';
+  b.innerHTML = '<div class="bigtop"><svg viewBox="0 0 60 56" aria-hidden="true">' + ART.pileIcon(t.st, 'bt', true) + '</svg><div><h3>' + esc(t.name) + '</h3><p>' + (r ? n ? n + ' of 4 tokens lie. Next: ' + A1[t.st[n]] + '.' : 'Not begun yet.' : 'You may build this one stack, once.') + '</p></div></div>' +
+    (why ? '<p class="why">' + why + '</p>' : '') + '<div class="bigacts">' + (can ? '<button type="button" class="btn primary" id="takeB">Take this refuge</button>' : '') + '</div>' +
+    '<ol class="rfs">' + t.st.map(function (c, j) { return '<li' + (j < n ? ' class="on"' : '') + '><i>' + (j + 1) + '</i>' + dotSVG(c) + '<span>' + ART.NAME[c] + '</span></li>'; }).join('') + '</ol>' +
+    '<p class="trk">Build it from the ground up on one hex. Finished, it scores <b>3 for each ' + twoCols(t) + '</b> next to it. The last block of a ' + twoCols(t) + ' animal card may move in, habitat or not.</p>';
+  GX.drawer('bigd', 'Refuge', b, false); GX.show('bigd');
+  $$('#board .glow, #dock .playable').forEach(function (e) { e.classList.toggle('glow', false); e.classList.toggle('playable', false); });
+  var tk = $('#takeB'); if (tk) tk.onclick = function () { GX.close(); act({ t: 'refuge', i: i }); };
 }
 function showSpiritPick() {
   var s = E.seat(); if (!s.offer) return;
@@ -631,15 +667,16 @@ function hint() {
   if (m.t === 'place') UI.sel = { kind: 'tok', h: m.h };
   if (m.t === 'cube') { UI.sel = { kind: 'card', ci: m.ci }; UI.tab = 'mine'; }
   if (m.t === 'card') { UI.tab = 'row'; UI.sp = m.i >> 1; }   // the hinted card is on screen
+  if (m.t === 'refuge') { UI.tab = 'refuge'; UI.sp = m.i >> 1; }
   render();
-  toast({ take: 'Try the glowing pocket.', place: 'Try the glowing hex.', card: 'Invite the glowing animal.', cube: 'Settle the animal on the glowing hex.' }[m.t]);
+  toast({ refuge: 'Take the glowing refuge.', take: 'Try the glowing pocket.', place: 'Try the glowing hex.', card: 'Invite the glowing animal.', cube: 'Settle the animal on the glowing hex.' }[m.t]);
 }
 
 // ---------- results, scores (the rules book is rules.js) ----------
-function scoreRows(s) { var sc = E.score(s); return [['Trees', sc.trees], ['Mountains', sc.mounts], ['Fields', sc.fields], ['Buildings', sc.builds], [G.side === 'A' ? 'River (' + sc.river + ')' : 'Islands (' + sc.islands + ')', sc.water], ['Animals', sc.animals], ['Spirit', sc.spirit], ['Total', sc.total]]; }
+function scoreRows(s) { var sc = E.score(s); return [['Trees', sc.trees], ['Mountains', sc.mounts], ['Fields', sc.fields], ['Buildings', sc.builds], [G.side !== 'B' ? 'River (' + sc.river + ')' : 'Islands (' + sc.islands + ')', sc.water], ['Animals', sc.animals], ['Spirit', sc.spirit]].concat(G.refuge ? [['Refuges', sc.refuge]] : [], [['Total', sc.total]]); }
 function scoresHTML() {
-  var rows = scoreRows(G.seats[0]).map(function (r, j) { if (j === 6 && !G.spirits) return ''; return '<tr' + (j === 7 ? ' class="tot"' : '') + '><th>' + r[0].replace(/ \(.*/, '') + '</th>' + G.seats.map(function (s) { return '<td>' + scoreRows(s)[j][1] + '</td>'; }).join('') + '</tr>'; }).join('');   // no Spirit row when spirits are off
-  return '<table class="sct"><tr><th></th>' + G.seats.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join('') + '</tr>' + rows + '</table><p class="small">' + (G.side === 'A' ? 'River: longest line of water.' : 'Islands: land split by water.') + '</p>';
+  var rows = scoreRows(G.seats[0]).map(function (r, j) { if (j === 6 && !G.spirits) return ''; return '<tr' + (r[0] === 'Total' ? ' class="tot"' : '') + '><th>' + r[0].replace(/ \(.*/, '') + '</th>' + G.seats.map(function (s) { return '<td>' + scoreRows(s)[j][1] + '</td>'; }).join('') + '</tr>'; }).join('');   // no Spirit row when spirits are off
+  return '<table class="sct"><tr><th></th>' + G.seats.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join('') + '</tr>' + rows + '</table><p class="small">' + (G.side !== 'B' ? 'River: longest line of water.' : 'Islands: land split by water.') + '</p>';
 }
 function whyWin() {   // one line: where the game was won or lost
   if (G.solo || G.np < 2) return '';
@@ -670,7 +707,7 @@ function showResults() {
 function showTitle() {
   clearTimeout(UI.aiT); UI.go = UI.next = UI.say = UI.look = UI.recap = null; UI.said = ''; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
   var st = $('#start'); st.hidden = false; var hasSave = false; try { hasSave = !!localStorage.getItem('mf_save'); } catch (e) { }
-  var c = UI.setup || (UI.setup = { mode: 'quick', ai: 'easy', side: 'A', spirits: false, np: 2 });
+  var c = UI.setup || (UI.setup = Object.assign({ mode: 'quick', ai: 'easy', side: 'A', spirits: false, np: 2 }, boxesLoad()));
   var deco = '<svg class="tdeco" viewBox="0 0 360 170" aria-hidden="true">' + ART.defs('t') +
     '<path d="M0,120 C60,80 120,130 180,95 C240,60 300,110 360,80 L360,170 L0,170Z" fill="#cfe5c4" filter="url(#tsh2)"/>' +
     '<path d="M0,140 C80,115 150,150 220,125 C280,105 320,135 360,120 L360,170 L0,170Z" fill="#a9d39a" filter="url(#tsh2)"/>' +
@@ -682,22 +719,30 @@ function showTitle() {
     '<details class="opts"' + (UI.optOpen ? ' open' : '') + '><summary>Game options: ' + esc(optSum(c)) + '</summary><div class="setup"><label>Players</label>' + seg('mode', [['quick', 'Vs computer'], ['solo', 'Solo'], ['hot', 'Pass & play']], c.mode) +
     (c.mode === 'quick' ? '<label>Computer</label>' + seg('ai', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) + '<label>Rivals</label>' + seg('np', [[2, '1'], [3, '2'], [4, '3']], c.np) : '') +
     (c.mode === 'hot' ? '<label>Players</label>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], c.np) : '') +
-    '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands']], c.side) +
+    '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands']], c.valley ? '' : c.side) +
     '<label>Spirit cards</label>' + seg('spirits', [['false', 'Off'], ['true', 'On']], c.spirits) +
+    '<h3 class="xh">Extra boxes</h3>' + BOXES.map(function (b) { return '<label>' + b.name + '</label>' + seg(b.k, b.opts, c[b.k] || b.opts[0][0]); }).join('') +
     '</div></details></div>';
-  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; showTitle(); if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
+  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'side') c.valley = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; showTitle(); if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
   $('#goB').onclick = function () { startFromSetup(); };
   if (window.JY) $('#joB').onclick = function () { JY.map(); };
   $('#tutB').onclick = function () { if (window.GXST) GXST.picker(); };
   var rb = $('#resB'); if (rb) rb.onclick = function () { if (!load()) newGame(); };
 }
-function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & play' }[c.mode]; return m + (c.mode === 'quick' ? ', ' + c.ai.toLowerCase() + ', ' + (c.np - 1) + (c.np > 2 ? ' rivals' : ' rival') : c.mode === 'hot' ? ', ' + c.np + ' players' : '') + ', side ' + c.side + (c.spirits ? ', spirits' : ''); }
+function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & play' }[c.mode]; return m + (c.mode === 'quick' ? ', ' + c.ai.toLowerCase() + ', ' + (c.np - 1) + (c.np > 2 ? ' rivals' : ' rival') : c.mode === 'hot' ? ', ' + c.np + ' players' : '') + ', side ' + (c.valley || c.side) + (c.spirits ? ', spirits' : '') + BOXES.map(function (b) { return b.k !== 'valley' && c[b.k] ? ', ' + b.short : ''; }).join(''); }
+// the extra boxes: one switch each, all off at first, the choice is remembered
+var BOXES = [{ k: 'valley', name: 'New valleys', opts: [['', 'Off'], ['C', 'C: city'], ['D', 'D: dry land']] },
+  { k: 'three', name: 'Three-colour homes', short: 'three-colour homes', opts: [['', 'Off'], ['1', 'On: 10 animals']] },
+  { k: 'refuge', name: 'Refuges', short: 'refuges', opts: [['', 'Off'], ['1', 'On: 10 tiles']] }];
+function boxesOn(c) { var o = {}; BOXES.forEach(function (b) { if (b.k !== 'valley' && c[b.k]) o[b.k] = true; }); return o; }
+function boxesLoad() { try { var d = JSON.parse(localStorage.getItem('mf_boxes') || '{}'), o = {}; BOXES.forEach(function (b) { if (b.opts.some(function (x) { return x[0] && x[0] === d[b.k]; })) o[b.k] = d[b.k]; }); return o; } catch (e) { return {}; } }
+function boxesSave(c) { var o = {}; BOXES.forEach(function (b) { if (c[b.k]) o[b.k] = c[b.k]; }); try { localStorage.setItem('mf_boxes', JSON.stringify(o)); } catch (e) { } }
 function startFromSetup() {
-  var c = UI.setup; UI.mode = c.mode;
-  if (c.mode === 'solo') return newGame({ np: 1, humans: 1, side: c.side, spirits: c.spirits });
-  if (c.mode === 'hot') return newGame({ np: c.np, humans: c.np, side: c.side, spirits: c.spirits, seats: Array.apply(null, Array(c.np)).map(function (x, i) { return { name: 'Player ' + (i + 1), ai: null }; }) });
+  var c = UI.setup, side = c.valley || c.side; UI.mode = c.mode;
+  if (c.mode === 'solo') return newGame(Object.assign(boxesOn(c), { np: 1, humans: 1, side: side, spirits: c.spirits }));
+  if (c.mode === 'hot') return newGame(Object.assign(boxesOn(c), { np: c.np, humans: c.np, side: side, spirits: c.spirits, seats: Array.apply(null, Array(c.np)).map(function (x, i) { return { name: 'Player ' + (i + 1), ai: null }; }) }));
   var names = ['You', 'Wren', 'Basil', 'Juniper'];
-  return newGame({ np: c.np, humans: 1, ai: c.ai, side: c.side, spirits: c.spirits, seats: names.slice(0, c.np).map(function (n, i) { return { name: c.np === 2 && i ? 'Rival' : n, ai: i ? c.ai : null }; }) });
+  return newGame(Object.assign(boxesOn(c), { np: c.np, humans: 1, ai: c.ai, side: side, spirits: c.spirits, seats: names.slice(0, c.np).map(function (n, i) { return { name: c.np === 2 && i ? 'Rival' : n, ai: i ? c.ai : null }; }) }));
 }
 function saveKey(m) { return m === 'journey' ? 'mf_save_j' : 'mf_save'; }   // a journey game never overwrites a normal one
 function save() { if (!G || G.over || UI.mode === 'tut' || UI.fast) return; try { localStorage.setItem(saveKey(UI.mode), JSON.stringify({ G: G, cfg: UI.cfg, mode: UI.mode })); } catch (e) { } }

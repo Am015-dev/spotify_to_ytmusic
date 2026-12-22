@@ -8,7 +8,8 @@ function checkReport() {
   if (UI.rsMode === 'pass') closeRS(true);
   if (UI.rsMode === 'final') return;
   const R = G.rep;
-  const v0 = viewSeat(), needs = G.phase === 'eval' && v0 >= 0 && G.players[v0].q && EVAL_Q[G.players[v0].q.h];   // a decision of mine is waiting: its report must be open (hot-seat: after the pass card, online: after a rejoin)
+  const v0 = viewSeat(), needs = G.phase === 'eval' && v0 >= 0 && evalQ(G.players[v0]);   // a decision of mine is waiting: its report must be open (hot-seat: after the pass card, online: after a rejoin)
+  if (R && G.ev && G.ev.step === 'ess') { if (needs) { UI.rsOpen = true; UI.rsMode = 'report'; UI.stgPlay = false; renderReport(); } return; }   // box x3: essence questions come before the count is shown
   if (R && ((UI.repSeen !== R.round && (G.phase === 'eval' || G.round > R.round || G.phase === 'over')) || (needs && !UI.rsOpen))) { UI.repSeen = R.round; UI.rsOpen = true; UI.rsMode = 'report'; UI.stgPlay = true; }
   if (UI.rsOpen && UI.rsMode === 'report') renderReport();
 }
@@ -25,7 +26,7 @@ function dayRow(p, R) {
 function renderReport() {
   const rs = $('#rs'); if (!rs || !G || !G.rep) return; const R = G.rep;
   if (STG.run && STG.round === R.round) { STG.dirty = true; return; }       // the day-end sequence is playing: it re-draws itself when it ends
-  const v = viewSeat(), me = v >= 0 ? G.players[v] : null, myq = me && me.q && EVAL_Q[me.q.h] ? me.q : null;
+  const v = viewSeat(), me = v >= 0 ? G.players[v] : null, myq = me && me.q && evalQ(me) ? me.q : null;
   const oldBody = rs.querySelector('.rsbody'), keepTop = oldBody ? oldBody.scrollTop : 0;
   const hotShared = hotSeat() && G.phase === 'eval' && UI.hotShared !== R.round, hotPriv = hotSeat() && !!myq && !hotShared;   // hot-seat: the table is shown once to everybody, then each maker decides in private
   const play = !!UI.stgPlay && !hotPriv && bfAnim() && G.players.some(p => dayRow(p, R)); UI.stgPlay = false;

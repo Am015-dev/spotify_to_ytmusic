@@ -458,85 +458,85 @@
     {
      "what": "Salt (good)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Salt city tokens (one each A, B, C, D)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Forum tiles, blue, stay all game",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
+     "ours": 13,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Forum tiles, green, used once",
      "published": 14,
-     "ours": 0,
-     "state": "missing",
+     "ours": 14,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Strait map: cities (A 8, B 9, C 11)",
      "published": 28,
-     "ours": 0,
-     "state": "missing",
+     "ours": 28,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Strait map: regions",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Strait map: roads",
      "published": 37,
-     "ours": 0,
-     "state": "missing",
+     "ours": 37,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Strait map: sea lanes",
      "published": 33,
-     "ours": 0,
-     "state": "missing",
+     "ours": 33,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Western Coast map: cities (A 8, B 9, D 6)",
      "published": 23,
-     "ours": 0,
-     "state": "missing",
+     "ours": 23,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Western Coast map: regions",
      "published": 9,
-     "ours": 0,
-     "state": "missing",
+     "ours": 9,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Western Coast map: roads",
      "published": 34,
-     "ours": 0,
-     "state": "missing",
+     "ours": 34,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Western Coast map: sea lanes",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
+     "ours": 24,
+     "state": "in",
      "source": "PHOTO"
     }
    ],
@@ -545,112 +545,112 @@
      "rule": "Five goods",
      "change": "Salt is a sixth good: it stands for any other good at any time; it is never bought or sold",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: salt becomes any good at any time; salt is never bought or sold",
      "source": "BOOK"
     },
     {
      "rule": "One token of its letter per city",
      "change": "1 salt city token joins every letter in play; on older maps it takes the place of 1 token of its letter",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: salt tokens: one salt city per letter on every map",
      "source": "BOOK"
     },
     {
      "rule": "House cost by good",
      "change": "A salt city costs 1 tool, 1 wine and 5 coins times the houses there",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: salt city: 1 tool, 1 wine, 5 coins",
      "source": "BOOK"
     },
     {
      "rule": "Patrons Eagle and Sickle",
      "change": "Salt cities count for both",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: salt city counts for Eagle and Sickle",
      "source": "BOOK"
     },
     {
      "rule": "Patron Owl",
      "change": "Each Maker card may count a salt city as one kind of good; with several Makers every card counts the salt cities again",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: a salt city counts for every Maker card",
      "source": "BOOK"
     },
     {
      "rule": "Patron Wing",
      "change": "Salt is no kind of good for Wing",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: salt is no kind of good for Wing",
      "source": "BOOK"
     },
     {
      "rule": "Set-up",
      "change": "4 forum tiles lie open; every player starts with 1 blue tile",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: forum set-up",
      "source": "BOOK"
     },
     {
      "rule": "Herald",
      "change": "Then take 1 open forum tile: with 4 or 5 cards taken back the first, 6 or 7 one of two, 8 or 9 one of three, 10 any; gaps close, a new tile comes on the right; used green tiles are mixed again when the stack is empty",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Herald: 4 / 6 / 8 / 10 cards; Herald with 6 cards; the row closes up",
      "source": "BOOK"
     },
     {
      "rule": "One card per turn",
      "change": "Any number of forum tiles may be used in a turn; most need their own card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: green tile: used once; tests of all 27 tiles by name",
      "source": "BOOK"
     },
     {
      "rule": "Builder: move, then build",
      "change": "A tile may be used between moving and building, not between two houses",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: a tile may be used between moving and building; no tile between two houses",
      "source": "BOOK"
     },
     {
      "rule": "Capital",
      "change": "Strait and Western Coast: the start town of the map takes the place of the capital",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: start town of the map",
      "source": "BOOK"
     },
     {
      "rule": "Salt and forum together",
      "change": "Salt without forum, forum without salt (salt then means any good, salt city any city) or both",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: forum without salt",
      "source": "BOOK"
     },
     {
      "rule": "Salt maps without salt",
      "change": "Salt tokens become A tools, B wine, C cloth, D brick",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: salt maps without salt",
      "source": "BOOK"
     },
     {
      "rule": "Dealt blue tiles",
      "change": "Option: auction of the blue tiles, bids in points",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: auction",
      "source": "BOOK"
     }
    ]
@@ -749,15 +749,15 @@
     {
      "what": "Forum tiles, blue",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Forum tiles, green",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "PHOTO"
     }
    ],
@@ -766,8 +766,8 @@
      "rule": "Forum: 27 tiles",
      "change": "The 8 tiles are mixed in; they need no other box",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: the small box is mixed in, or used alone",
      "source": "BOOK"
     }
    ]

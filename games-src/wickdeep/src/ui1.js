@@ -212,7 +212,7 @@ function drawNow() {
     else if (h.t === 'diff') { CX.globalAlpha = 0.8; CX.drawImage(sprite(TILE.rubble), s.x - sz / 2, s.y - sz / 2, sz, sz); CX.globalAlpha = 1; }
     else if (h.t === 'door') { CX.drawImage(sprite(h.open ? TILE.doorOpen : TILE.door), s.x - sz / 2, s.y - sz / 2, sz, sz); if (h.lock) [-0.2, 0.2].forEach(function (d) { CX.fillStyle = '#1d1008'; CX.fillRect(s.x - R * 0.72, s.y + R * (d - 0.09), R * 1.44, R * 0.18); CX.fillStyle = '#c9cdd2'; CX.fillRect(s.x - R * 0.68, s.y + R * (d - 0.05), R * 1.36, R * 0.1); }); }   // iron bars: only a floor plate opens it
     if (h.plate) { hexPath(s.x, s.y, R * 0.6); CX.fillStyle = '#8f949b'; CX.fill(); CX.strokeStyle = '#1d1008'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); hexPath(s.x, s.y, R * 0.36); CX.strokeStyle = '#ffd98a'; CX.stroke(); }
-    var gt = (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot') || (h.ob && (gt === 'light' && h.ob.t === 'candle' && !(h.ob.lit > 0) || gt === 'free' && h.ob.t === 'cage' && !h.ob.open));   // fixall: the goal hex is lit
+    var gt = (WDR.pub.aim(G) || {}).t || (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot') || (h.ob && (gt === 'light' && h.ob.t === 'candle' && !(h.ob.lit > 0) || gt === 'free' && h.ob.t === 'cage' && !h.ob.open || gt === 'look' && h.ob.t === 'crate' || gt === 'pull' && h.ob.t === 'lever'));   // fixall: the goal hex is lit
     if (goalHex) { CX.save(); CX.shadowColor = '#ffd98a'; CX.shadowBlur = R * 0.6; CX.strokeStyle = 'rgba(255,217,138,.95)'; CX.lineWidth = Math.max(2, R * 0.09); hexPath(s.x, s.y, R * 0.86); CX.stroke(); CX.restore(); }
     if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.38)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); var xf = Math.max(14, Math.round(R * 0.44)), xw = xf * 2.5, xh = xf * 1.35; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.roundRect ? CX.roundRect(s.x - xw / 2, s.y - xh / 2, xw, xh, 5) : CX.rect(s.x - xw / 2, s.y - xh / 2, xw, xh); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + xf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + 1); }
     if (h.tr) CX.drawImage(sprite(TILE.chest), s.x - sz / 2, s.y - sz / 2, sz, sz);
@@ -258,7 +258,8 @@ function drawCoin(x, y, r, n) {
 }
 // one token family: heroes = round, allies = rounded square, foes = shield, things to smash = diamond. Elite foes wear a gold rim, all other foes red.
 function tokShape(f) { return f.kind === 'hero' ? 'round' : f.kind === 'sum' ? 'square' : f.kind === 'obj' ? 'diamond' : 'shield'; }
-function tokRim(f) { return f.kind === 'hero' ? D.HERO[f.cls].col : f.kind === 'sum' ? '#6fbf4a' : f.kind === 'obj' ? '#a884f0' : f.elite ? '#ffcf4a' : '#d8402c'; }
+var THINGS = { 'Standing stone': 'statue', Growth: 'growth', Pillar: 'column', 'Great pillar': 'column', Nest: 'nest', Table: 'table', 'Glass table': 'table', 'Ward lamp': 'ward' };   // things to break look like what they are (look.js)
+function tokRim(f) { return f.ours ? '#6fbf4a' : f.kind === 'hero' ? D.HERO[f.cls].col : f.kind === 'sum' ? '#6fbf4a' : f.kind === 'obj' ? '#a884f0' : f.elite ? '#ffcf4a' : '#d8402c'; }
 function tokPath(x, sh, cx, cy, r) {
   x.beginPath();
   if (sh === 'round') x.arc(cx, cy, r, 0, 7);
@@ -268,10 +269,10 @@ function tokPath(x, sh, cx, cy, r) {
   x.closePath();
 }
 function tokSprite(f) {
-  var tile = figTile(f), tint = figTint(f), sh = tokShape(f), rim = tokRim(f), key = 'tok|' + tile + '|' + tint + '|' + sh + '|' + rim; if (SPR[key]) return SPR[key];
+  var art = f.kind === 'obj' && window.WDLOOK && THINGS[f.name], tile = art ? 'thing:' + art : figTile(f), tint = figTint(f), sh = tokShape(f), rim = tokRim(f), key = 'tok|' + tile + '|' + tint + '|' + sh + '|' + rim; if (SPR[key]) return SPR[key];
   var c = document.createElement('canvas'); c.width = c.height = 160; var x = c.getContext('2d'), i = DK[String(tile).replace('dk:', '')]; x.imageSmoothingQuality = 'high';
   x.save(); tokPath(x, sh, 80, 80, 70); x.clip(); x.fillStyle = '#efe0bf'; x.fillRect(0, 0, 160, 160);
-  var ok = i && i.complete && i.naturalWidth; if (ok) { var kw = i.naturalWidth / 128, kh = i.naturalHeight / 128; x.drawImage(i, 22 * kw, 8 * kh, 84 * kw, 84 * kh, 8, 8, 144, 144); if (tint) { x.fillStyle = tint; x.fillRect(0, 0, 160, 160); } }
+  var ok = art || i && i.complete && i.naturalWidth; if (art) x.drawImage(WDLOOK.thing(art, null, 150), 5, 5); else if (ok) { var kw = i.naturalWidth / 128, kh = i.naturalHeight / 128; x.drawImage(i, 22 * kw, 8 * kh, 84 * kw, 84 * kh, 8, 8, 144, 144); if (tint) { x.fillStyle = tint; x.fillRect(0, 0, 160, 160); } }
   x.restore(); tokPath(x, sh, 80, 80, 72); x.lineWidth = 16; x.strokeStyle = '#1d1008'; x.stroke(); tokPath(x, sh, 80, 80, 71); x.lineWidth = 10; x.strokeStyle = rim; x.stroke();
   return ok ? (SPR[key] = c) : c;
 }

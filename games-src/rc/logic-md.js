@@ -18,13 +18,9 @@ Every rule of the base game that the engine has to apply, numbered. \`logic-test
 2. **Scenario rules (sections V):** the four scenario sheets as summarised in \`rules-notes.md\` and \`data.js\` (goal, round count, weather dice per round, totems, specials). They could not be checked against the sheets themselves, so the tests confirm that the engine does what the sheet summary says.
 3. **Starting items and discovery token texts:** the item texts in \`data.js\` (what each token does), cross-checked with the discovery-token list in the summary where it prints one.
 
-## Not covered (no source to check against, so no assertion would be evidence)
+## Checked against the published cards (22 Dec 2026)
 
-- The exact face counts of each of the 12 dice (rules-notes.md already flags the build wound die as a point where sources disagree). The tests force faces, they do not check the tables.
-- The invention requirement lines (terrain, items, resources) for each of the 30 inventions, except where a rule above uses one.
-- The text and numbers of each individual event, adventure and mystery card (about 200 cards). The engine generates card text from the same data it executes (\`force.js\` runs every card for crashes only).
-- Character life-track lengths and the positions of the morale-down symbols (only the behaviour is asserted).
-- Scenarios 4, 5 and the bonus sheet are not in the game.
+Section "Checked again" (PB1 to PB59): every event, adventure, mystery, animal and starting item card, the 30 inventions, 11 land tiles, 12 dice, four life tracks and the six scenario sheets were compared one by one with card pictures of two printings and with the second-edition rule book. The table is \`coverage.json\`.
 
 `;
  for(const s of secs){o+=`## ${s}\n\n| # | Rule | Expected in the test |\n|---|---|---|\n`;

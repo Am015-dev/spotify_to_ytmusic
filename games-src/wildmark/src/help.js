@@ -24,11 +24,13 @@ function helpInit() {
       if (!G || G.over || G.seats[G.cur].ai || !myTurn()) return null;
       if (G.stage === 'tile' && UI.ghost && quickTok()) {   // F3: step 3 points at a real ringed tile (the one that scores most), or at Place tile when every ring loses points
         var env = G.seats[G.cur].env, bc = null, bd = -1e9; Object.keys(env).filter(quickTarget).forEach(function (c) { var d = pvTok(env, c, G.hold.tok).d; if (d > bd) { bd = d; bc = c; } });
-        if (ghostTakes()) { env[UI.ghost.c] = { id: G.hold.tile.id, t: G.hold.tile.t, a: G.hold.tile.a, key: G.hold.tile.key, rot: UI.ghost.rot, tok: null }; var dg = pvTok(env, UI.ghost.c, G.hold.tok).d; delete env[UI.ghost.c]; if (dg > bd) { bd = dg; bc = UI.ghost.c; } }
+        if (ghostTakes()) { env[UI.ghost.c] = WM.cell(G.hold.tile, UI.ghost.rot); var dg = pvTok(env, UI.ghost.c, G.hold.tok).d; delete env[UI.ghost.c]; if (dg > bd) { bd = dg; bc = UI.ghost.c; } }
         if (bc == null || bd < 0) { var ok = document.getElementById('okB'); return ok ? { target: ok, why: 'Every ringed tile loses points: place the tile, then Skip the animal.' } : null; }
         var tg = bc === UI.ghost.c ? document.querySelector('#map .ghost') : document.querySelector('#map g.tgt[data-c="' + bc + '"]');
         return tg ? { target: tg, why: 'This tile scores the most for the ' + WM.ANI_NAME[G.hold.tok] + ' (' + (bd > 0 ? '+' + bd : '0') + ').' } : null;
       }
+      if (G.stage === 'key' || G.stage === 'row') { var xp = WM.AI.choose(WM.clone(G), 'hard'), xe = document.querySelector(xp.t === 'skip' ? '[data-act=rowskip]' : '#mk .mt[data-i="' + xp.i + '"]'); return xe ? { target: xe, why: xp.t === 'skip' ? 'None of them fits well yet: keep them.' : 'This one fits your valley best.' } : null; }
+      if (wayPend()) { var wv = null; wayPend().forEach(function (m) { var v = WM.wayWorth(G, G.cur, m.ter, m.card); if (!wv || v > wv.v) wv = { v: v, m: m }; }); var we = document.querySelector('[data-act=way][data-t=' + wv.m.ter + '][data-c="' + wv.m.card + '"]'); return we ? { target: we, why: 'This card promises the most by the end.' } : null; }
       var sa = G.seats[G.cur].acorns, plan; if (G.stage === 'pick') G.seats[G.cur].acorns = 0;   // the Tip is one plain tap on a column: no acorn swaps, so a newcomer can follow it exactly
       try { if (G.stage === 'pick') plan = WM.AI.plan(G, 'hard'); } finally { G.seats[G.cur].acorns = sa; }
       if (G.stage === 'pick') G._plan = plan;   // the same plan then drives the tile and animal tips: the three steps agree (planning on a copy lost ~25 points a game)

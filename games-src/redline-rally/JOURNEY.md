@@ -76,3 +76,7 @@ On Riviera and Lagoon this player wins only 16 % of a race against three normal 
 | 14 n5 | 51 % | 38 % | 21 % | 23.9 |
 
 Longest: 24 rounds. Estimated 12 to 16 minutes from the measured 15 to 23 s a round plus choosing; not timed with a person.
+
+## Where the added boxes could come in (a note only: nothing in the journey uses them)
+Rain (Storm Bridge) after stop 10: the notes get wet and one cannot be read. Tunnels (Blackrock Pass) between stops 12 and 13: a long night race, nobody sees who drives in front.
+Gravel (Ochre Valley) as a side race after stop 9, for prize money. All three need a new measurement of the win rates.
