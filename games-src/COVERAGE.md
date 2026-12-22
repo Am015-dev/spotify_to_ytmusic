@@ -4,8 +4,8 @@ Things and rules: how many are in with the published number and function. A box 
 
 | Game | Box | Things in | Rules in | Part | Our own | Missing | Not public | State |
 |---|---|---|---|---|---|---|---|---|
-| sunglaze | The base game | 14 of 16 | 33 of 38 | 2 | 5 | 0 | 0 | incomplete |
-| sunglaze | Prism tiles (wild tiles promo) | 0 of 3 | 0 of 9 | 12 | 0 | 0 | 0 | incomplete |
+| sunglaze | The base game | 14 of 16 | 35 of 38 | 0 | 5 | 0 | 0 | incomplete |
+| sunglaze | Prism tiles (wild tiles promo) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
 | sunglaze | The two odd kilns and doubling chips | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
 | sunglaze | Glass-frame boards | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
 | sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
@@ -196,6 +196,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
 | vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
 | vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
+| via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | The base game | 15 of 22 | 115 of 126 | 15 | 3 | 0 | 0 | incomplete |
 | vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |

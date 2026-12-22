@@ -15,11 +15,11 @@ async function one(b, id, W, H) {
       const from = (sel, pick) => { const l = [...document.querySelectorAll(sel)].filter(e => !e.disabled && vis(e)); const e = pick ? pick(l) : l[0]; return e && { at: vis(e), k: (e.dataset.a || e.dataset.act || e.dataset.k || '') + '|' + e.textContent.trim().slice(0, 22) }; };
       const st = G ? [G.round, G.phase, G.oi, G.ships.map(s => s.dial).join('')].join() : ''; let r;
       if (window.GXStory && GXStory.now) r = from('.gxs-go'); else if (document.querySelector('.gxj-card')) { const t = document.querySelector('.gxj-card').textContent; if (/Not this time|Stop \d+ done/.test(t)) return { end: t.slice(0, 60) }; r = from('.gxj-row .gxj-go'); }
-      else r = from('#modal button', l => l.find(b => b.classList.contains('primary')) || l[0]) || from('[data-bf="fly"]') || from('[data-bf="auto"]') || from('#bfbtns button', l => { l = l.filter(b => !/^(back|stats|briefset)$/.test(b.dataset.bf || '')); return l.find(b => b.dataset.act === 'fire' && b.dataset.w !== 'skip') || l.find(b => b.classList.contains('primary')) || l[0]; }) || from('#bfl button,#bfl [data-act],[data-bf="skiprival"]');
+      else r = from('#modal button', l => l.find(b => b.classList.contains('primary')) || l[0]) || from('.bftgt.rec') || from('.bftgt') || from('.bfact.rec') || from('[data-bf="fly"]') || from('[data-bf="auto"]') || from('#bfbtns button', l => { l = l.filter(b => !/^(back|stats|briefset)$/.test(b.dataset.bf || '')); return l.find(b => b.dataset.act === 'fire' && b.dataset.w !== 'skip') || l.find(b => b.classList.contains('primary')) || l[0]; }) || from('#bfl button,#bfl [data-act],[data-bf="skiprival"]');
       return { ...(r || {}), st, over: G && G.winner };
     }).catch(() => ({}));
     if (s.end) { res = s.end; break; }
-    if (s.at) await tap(...s.at); await p.waitForTimeout(s.at ? 25 : 120);
+    if (s.at) { if (process.env.LOG) console.log(name, s.st, '->', s.k); await tap(...s.at); } await p.waitForTimeout(s.at ? 25 : 120);
     if (DIR && !shot && /combat/.test(s.st || '')) { shot = 1; await p.screenshot({ path: path.join(DIR, 'play-' + id + '-' + W + '.png') }); }
     const sig = s.st + s.k; same = sig === last ? same + 1 : 0; last = sig; if (same > 120) { res = ''; break; }
   }
