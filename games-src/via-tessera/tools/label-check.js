@@ -9,12 +9,12 @@ const srv = http.createServer((q, s) => { let p = decodeURIComponent(q.url.split
 function measure() {
   const vis = e => { let n = e; while (n && n.nodeType === 1) { const c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return false; n = n.parentElement; } const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const R = r => ({ l: r.left, t: r.top, r: r.right, b: r.bottom });
-  const labs = [...document.querySelectorAll('#lbl text')].filter(vis).map(e => ({ n: 'L:' + e.textContent, r: R(e.getBoundingClientRect()), fs: parseFloat(getComputedStyle(e).fontSize), own: e._g || null }));
+  const labs = [...document.querySelectorAll('#lbl text')].filter(vis).map(e => ({ n: 'L:' + e.textContent, r: R(e.getBoundingClientRect()), fs: parseFloat(getComputedStyle(e).fontSize), own: [...document.querySelectorAll('#map .city')].find(g => VT.CITY[g.getAttribute('data-c')].n === e.textContent) || null }));
   // prov label owner = prov g with same name? match by order: we can't; use proximity rule: owner = own marker skipped if label belongs to region
   const obs = [];
   document.querySelectorAll('#map .city').forEach(g => { const c = g.getAttribute('data-c'); g.querySelectorAll('.ring').forEach(e => vis(e) && obs.push({ n: 'disc:' + c, g, r: R(e.getBoundingClientRect()) })); g.querySelectorAll('.house').forEach(e => vis(e) && obs.push({ n: 'house:' + c, g, r: R(e.getBoundingClientRect()) })); });
   document.querySelectorAll('#map .prov').forEach(g => { const e = g.querySelector('.mk'); if (e && vis(e)) obs.push({ n: 'mk:' + g.getAttribute('data-p'), g, r: R(e.getBoundingClientRect()) }); });
-  document.querySelectorAll('#map .col').forEach(g => { if (vis(g)) obs.push({ n: 'piece:' + g.getAttribute('data-pk') + (g.getAttribute('data-cc') ? '@' + g.getAttribute('data-cc') : ''), g: null, r: R(g.querySelector('circle:nth-child(2)').getBoundingClientRect()) }); });
+  document.querySelectorAll('#map .col').forEach(g => { if (vis(g)) obs.push({ n: 'piece:' + g.getAttribute('data-pk') + (g.getAttribute('data-cc') ? '@' + g.getAttribute('data-cc') : ''), g: null, r: R(g.querySelector('.pc').getBoundingClientRect()) }); });
   // region labels: own the nearest .prov marker
   const provs = [...document.querySelectorAll('#map .prov')];
   labs.forEach(l => { if (l.own) return; let best = null, bd = 1e9; provs.forEach(g => { const r = g.querySelector('.mk').getBoundingClientRect(); const d = Math.hypot((r.left + r.right) / 2 - (l.r.l + l.r.r) / 2, (r.top + r.bottom) / 2 - (l.r.t + l.r.b) / 2); if (d < bd) { bd = d; best = g; } }); l.own = best; });
