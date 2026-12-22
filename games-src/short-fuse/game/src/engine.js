@@ -8,11 +8,12 @@ function rnd(n){let t=(G.rng=(G.rng+0x6D2B79F5)|0);t=Math.imul(t^t>>>15,t|1);t^=
 function setSeed(s){DEFSEED=s>>>0;if(G)G.rng=s>>>0}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function lg(t,c){G.logN++;G.log.unshift({t,c:c||'',i:G.logN,turn:G.turn});if(G.log.length>400)G.log.length=400}
-const VN=v=>v==='Y'?'yellow':v==='R'?'red':String(v);
+const VN=v=>v==='Y'?'yellow':v==='R'?'red':v==='E'?'end-wire':String(v);
+const VK=v=>v==='Y'||v==='E'?v:+v;   // an object key back to a wire value
 const NUMS=[1,2,3,4,5,6,7,8,9,10,11,12];
 const clone=o=>JSON.parse(JSON.stringify(o));
 // ---------- wires ----------
-function cv(id){const w=WIRES[id];if(w.c==='r')return 'R';if(w.c==='y')return 'Y';if(G.ms.fakeRed===w.v)return 'R';return w.v}
+function cv(id){const w=WIRES[id];if(w.c==='r')return 'R';if(w.c==='y')return 'Y';if(w.c==='e')return 'E';if(G.ms.fakeRed===w.v)return 'R';return w.v}
 const sv=id=>WIRES[id].s;
 const isRed=id=>cv(id)==='R';
 // ---------- seats, positions, stands ----------
@@ -49,6 +50,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
     dial:0,eq:[],eqPool:[],eqDeck:[],tokSup:clone(INFO_TOKENS),tokBox:{},valid:[],fin:{},validOff:0,ann:[],hist:[],marks:[],ms:{},markers:{},tot:{},clock:0,ag:[],agI:0,q:null,over:null,winText:'',
     log:[],logN:0,uid:0,tfx:{},prompt:null,blockRun:0,stats:{dual:0,dualOk:0,solo:0,miss:0,eqUse:0,turns:0},opts:{turnSec:o.turnSec||12,realtime:!!o.realtime,full:!!o.full},eqOut:[],tokFam:M.tok};
   if(o.years)G.opts.years=Math.min(99,o.years|0);
+  if(o.up)G.up=1;if(o.ew&&ewOK(n))G.ew=o.ew;   // the upright kit: G.ew 1 = end wires, 2 = a wrong number on one explodes
   G.captain=o.captain!=null?o.captain:rnd(np);
   for(let i=0;i<np;i++){G.pos.push(i);const h=o.seats?o.seats[i]==='human':(o.mode==='hot'||(o.mode==='solo'&&i===0));
     G.seats.push({i,nm:(o.names&&o.names[i])||SEAT_NAMES[i],human:!!h,lv:(o.lv&&o.lv[i])||o.level||'normal',ch:null,chUsed:0,chDown:0,noItem:0,role:null,con:null,conDown:0,ox:0,cards:[],out:0})}
@@ -83,8 +85,9 @@ function setupWires(M){const np=G.np;
   const R=drawCol(M,np,'red'),Y=drawCol(M,np,'yel');
   G.markers={red:R.marks,redQ:R.q,redN:R.inPlay.length,yel:Y.marks,yelQ:Y.q,yelN:Y.inPlay.length};
   G.aside=R.aside.concat(Y.aside);
-  for(const id of WIRES.map(w=>w.id))if(!blue.includes(id)&&!R.inPlay.includes(id)&&!Y.inPlay.includes(id)&&!G.aside.includes(id))G.box.push(id);
-  const inPlay=blue.concat(R.inPlay,Y.inPlay);
+  for(const id of WIRES.map(w=>w.id))if((id<WIRE_COUNT||G.ew)&&!blue.includes(id)&&!R.inPlay.includes(id)&&!Y.inPlay.includes(id)&&!G.aside.includes(id))G.box.push(id);
+  const ends=G.ew?END_IDS.slice():[];if(ends.length)G.box=G.box.filter(id=>!ends.includes(id));
+  const inPlay=blue.concat(R.inPlay,Y.inPlay,ends);
   for(const id of inPlay){const v=cv(id);if(v!=='R')G.tot[v]=(G.tot[v]||0)+1}
   const pre={};G.st.forEach(s=>pre[s.i]=[]);const order=standOrder();
   let rest=blue.slice();let specials=[];
@@ -95,7 +98,7 @@ function setupWires(M){const np=G.np;
     if(d.startsWith('one_per_player'))dealt[col]=oneEach(C.inPlay,d);else if(d==='facedown_pile_not_dealt')G.pile=C.inPlay.slice();else if(d==='per_stand')C.inPlay.forEach((id,i)=>pre[i%G.st.length].push(id));else specials=specials.concat(C.inPlay)}
   if(dealt.red||dealt.yel)G.ms.dealt=dealt;
   // the hard-wired job: one blue per stand, unsorted at the far right, before reds/yellows go in
-  shuffle(rest);const xIds={};if(xr&&xr.mode==='extra')for(const s of G.st){xIds[s.i]=rest.shift()}
+  specials=specials.concat(ends);shuffle(rest);const xIds={};if(xr&&xr.mode==='extra')for(const s of G.st){xIds[s.i]=rest.shift()}
   let pool=shuffle(rest.concat(specials));
   if(hasRule(G.mission,'robotPatrol')){const k={2:5,3:4,4:4,5:3}[np];G.robot={at:1,dir:1,w:pool.splice(0,k)}}
   // round-robin deal per stand, captain's first stand first
@@ -156,7 +159,7 @@ function returnTok(t){if(t.sp)return;if(t.t==='n'||t.t==='f')G.tokSup[t.v==='Y'?
 function mkTok(kind,v){const o={t:kind,v};if(kind==='n'||kind==='y'||kind==='f'){if(!tokFromSupply(kind==='y'?'Y':v)){o.sp=1;if(G.ms.redm)lg(`No ${VN(v)} token is left: the number is only said out loud.`)}}return o}
 function countOnStand(si,v){return G.st[si].w.filter(x=>cv(x.id)===v).length}
 // the token a wire gets for showing its value, in this job's token family
-function trueTok(si,sl,called){const v=cv(sl.id);const fam=G.tokFam;
+function trueTok(si,sl,called){const v=cv(sl.id);const fam=G.tokFam;if(v==='E')return {t:'w',v:'E'};   // no token: its owner only says what it is
   if(fam==='none')return null;
   if(fam==='false'||(SP(ownerOf(si)).role==='liar'&&hasRule(G.mission,'liar')))return called!=null&&called!==v?mkTok('f',called):null;
   if(fam==='par'){if(v==='Y')return mkTok('y','Y');return {t:'p',v:v%2===0?'e':'o'}}
@@ -225,12 +228,12 @@ function explode(why){if(G.over)return;G.over={win:false,why,by:G.actor!=null?G.
 function checkWin(){if(G.over)return;if(G.st.some(s=>s.w.some(x=>!x.cut)))return;if(G.robot&&G.robot.w.length)return;const r=hookAny('winBlock');if(r){explode(r);return}
   G.over={win:true,why:'every wire is safe'};G.winText='Defused! Every wire is safe.';G.phase='over';G.q=null;G.ag=[];lg('Defused! The crew made it.','big')}
 // ---------- cutting ----------
-function cutSlot(sl){if(sl.cut)return;sl.cut=1;for(const t of sl.tok.splice(0))if(t.t==='n'||t.t==='y'||t.t==='f')returnTok(t);else sl.tok.push(t);
+function cutSlot(sl){if(sl.cut)return;sl.cut=1;for(const t of sl.tok.splice(0))if(t.t==='n'||t.t==='y'||t.t==='f')returnTok(t);else if(t.t!=='w')sl.tok.push(t);
   if(G.tokFam==='cnt')sl.tok=sl.tok.filter(t=>t.t==='c')}
 function revealReds(seat){const u=uncutOf(seat);for(const x of u)cutSlot(x.sl);lg(`${SP(seat).nm} reveals ${u.length} red wire${u.length>1?'s':''} and is done.`);G.hist.push({seat,kind:'reveal',turn:G.turn});afterCut({seat,v:'R',n:u.length,kind:'reveal',ok:1});endAction()}
 // every cut ends here: validation tokens, finished values, unlocks, rule hooks, challenge checks, win
 function afterCut(ev){if(ev.kind!=='reveal'&&ev.kind!=='mass')G.hist.push({seat:ev.seat,kind:ev.kind,v:ev.v,ok:ev.ok?1:0,turn:G.turn});
-  for(const v of NUMS.concat(['Y']))if(!G.fin[v]&&G.tot[v]&&remaining(v)===0){G.fin[v]=1;if(v!=='Y'){if(!G.validOff&&!G.ms.memory){G.valid.push(v);lg(`All four ${v}s are cut: validation token ${v} goes on the track.`,'good');hook('valid',v)}hook('finish',v)}}
+  for(const v of NUMS.concat(['Y','E']))if(!G.fin[v]&&G.tot[v]&&remaining(v)===0){G.fin[v]=1;if(typeof v==='number'){if(!G.validOff&&!G.ms.memory){G.valid.push(v);lg(`All four ${v}s are cut: validation token ${v} goes on the track.`,'good');hook('valid',v)}hook('finish',v)}}
   if(ev.ok)hook('cut',ev);checkUnlocks();if(G.ms.chal)checkChallenges();checkWin()}
 // done = how many of that number the speaker had already cut: the clue "holds N" ends when one more is cut
 function ownCut(s,v){return G.st.reduce((n,st,i)=>n+(ownerOf(i)===s?st.w.filter(x=>x.cut&&x.v===v).length:0),0)}
@@ -250,8 +253,8 @@ function vaporise(){const bag=[];for(const k in G.tokSup)if(k!=='Y')for(let i=0;
 // ---------- restrictions (constraint cards) ----------
 function consOf(seat){const o=[];const p=SP(seat);if(p.con&&!p.conDown&&(!G.ms.mole||(p.role==='weak'&&G.ms.mole.hidden)))o.push(p.con);if(G.ms.gcon)o.push(G.ms.gcon);return o}
 function conFlag(seat,f){return consOf(seat).some(c=>CONSTRAINTS[c][f])}
-function conVal(seat,v){return consOf(seat).every(c=>!CONSTRAINTS[c].val||CONSTRAINTS[c].val(v))}
-function canName(seat,v,ctx){if(!(v==='Y'||NUMS.includes(v)))return 'not a value';if(!G.tot[v]||remaining(v)<=0)return 'no such wire left';
+function conVal(seat,v){return consOf(seat).every(c=>!CONSTRAINTS[c].val||CONSTRAINTS[c].val(v==='E'?'Y':v))}
+function canName(seat,v,ctx){if(!(v==='Y'||v==='E'&&G.ew||NUMS.includes(v)))return 'not a value';if(!G.tot[v]||remaining(v)<=0)return 'no such wire left';
   if(!conVal(seat,v))return 'your restriction forbids that value';return hookAny('name',seat,v,ctx||{})||''}
 function edgeUncut(si,side){const w=G.st[si].w;const idx=w.map((x,k)=>k).filter(k=>!w[k].cut);return side==='L'?idx[0]:idx[idx.length-1]}
 function canTarget(seat,si,k,ctx){const s=G.st[si];if(!s)return 'no stand';const sl=s.w[k];if(!sl)return 'no slot';if(sl.cut)return 'already cut';if(ownerOf(si)===seat)return 'that is your own stand';
@@ -314,12 +317,16 @@ function dualMiss(d){const seat=d.seat;const T=d.us.map(u=>findU(u));const owner
   if(d.ownFlip){explode(`${SP(seat).nm} missed while cutting their own flipped wire`);return}
   if(T.every(x=>isRed(x.sl.id))){if(damper){lg(`The Damper smothers it: that was red! Nothing happens.`,'good');G.stats.miss++;afterMiss({seat,v:d.v,kind:'dual'});endAction();return}
     explode(`${SP(seat).nm} pointed at ${T.length>1?'only red wires':'a red wire'}`);return}
+  const isEnd=x=>cv(x.sl.id)==='E',ends=G.ew?T.filter(isEnd):[];
+  if(ends.length&&T.every(x=>isEnd(x)||isRed(x.sl.id))){lg(`${SP(owner).nm}: "That is an end wire."`);   // only end and red wires were pointed at
+    if(G.ew===2){if(!damper){explode(`${SP(seat).nm} named a wrong number at an end wire`);return}
+      lg('The Damper smothers it: nothing happens.','good');G.stats.miss++;for(const x of ends)putTok(x.s,x.sl,trueTok(x.s,x.sl));afterMiss({seat,v:d.v,kind:'dual'});endAction();return}}
   G.stats.miss++;for(const x of T){for(const v of d.vals)if(!x.sl.not.includes(v))x.sl.not.push(v)}
   const boom=hookAny('missExplode',{seat,owner,d});if(boom&&!damper){explode(boom);return}
   let steps=conFlag(seat,'double')?2:1;steps+=hookAny('missExtra',{seat,owner,d})||0;
   lg(`Miss: none of those is ${d.vals.map(VN).join(' or ')}.`,'bad');
   const silent=conFlag(seat,'silent')||conFlag(owner,'silent');
-  const nonRed=T.filter(x=>!isRed(x.sl.id));
+  let nonRed=T.filter(x=>!isRed(x.sl.id));if(ends.length&&nonRed.length>ends.length)nonRed=nonRed.filter(x=>!isEnd(x));   // an end wire takes no token while another wire can
   const fin=()=>{if(damper)lg('The Damper holds the fuse still.','good');else advance(steps,'missed cut',{miss:1});if(G.over)return;afterMiss({seat,v:d.v,kind:'dual'});if(!G.q&&!G.over)endAction();else if(!G.over)G.tfx.endAfterQ=1};
   if(silent||G.tokFam==='none'){fin();return}
   if(nonRed.length>1){ask(owner,'tagPick','Choose which pointed wire gets the info token',nonRed.map(x=>({l:`Tag slot ${x.k+1}`,h:'tagMiss',d:{u:x.sl.u,called:d.v,seat,steps,damper:damper?1:0}})));G.tfx.missFin={steps,damper:damper?1:0,v:d.v};return}
@@ -340,7 +347,7 @@ function doSolo(seat,m){hook('pay',seat,m.v,m);let own=uncutOf(seat).filter(x=>!
 // ---------- move lists ----------
 function teamStands(seat){return G.st.filter(s=>ownerOf(s.i)!==seat).map(s=>s.i)}
 function targetable(seat,si,ctx){return G.st[si].w.map((x,k)=>k).filter(k=>!canTarget(seat,si,k,ctx))}
-function nameable(seat,ctx){const h=heldVals(seat);return Object.keys(h).map(v=>v==='Y'?'Y':+v).filter(v=>v!=='R'&&!canName(seat,v,ctx))}
+function nameable(seat,ctx){const h=heldVals(seat);return Object.keys(h).map(VK).filter(v=>v!=='R'&&!canName(seat,v,ctx))}
 // all main actions for the actor; any=true returns as soon as one non-pass action is found (stall detection)
 function mainMoves(seat,any,plainOnly){const o=[];const push=m=>{const extra=hookAny('dualParams',seat,m);if(extra===false)return false;if(extra)Object.assign(m,extra);if(any&&legalAny(m,seat))return false;o.push(m);return any&&!m.pass};
   if(G.step!=='act'&&!any)return o;
@@ -357,7 +364,7 @@ function mainMoves(seat,any,plainOnly){const o=[];const push=m=>{const extra=hoo
     for(const t of twos)for(let a=0;a<vs.length;a++)for(let b=a+1;b<vs.length;b++)for(const k of tgT)push({a:'dual',st:si,ks:[k],v:vs[a],v2:vs[b],two:t})}
   const myFlips=hasRule(G.mission,'flip')?slotsOf(seat).filter(x=>x.sl.flip&&!x.sl.cut):[];
   for(const f of myFlips)for(const si of teamStands(seat))for(const k of targetable(seat,si,{}))for(const v of NUMS.concat(['Y'])){if(canName(seat,v,{kind:'dual'}))continue;if(push({a:'dual',st:si,ks:[k],v,own:'flip',fu:f.sl.u}))return o}
-  for(const v of Object.keys(heldVals(seat)).map(v=>v==='Y'?'Y':+v)){if(v==='R')continue;if(push({a:'solo',v}))return o;if(push({a:'solo',v,ep:1}))return o}
+  for(const v of Object.keys(heldVals(seat)).map(VK)){if(v==='R')continue;if(push({a:'solo',v}))return o;if(push({a:'solo',v,ep:1}))return o}
   for(const f of myFlips)for(const v of NUMS)if(push({a:'solo',v,flip:1,fu:f.sl.u}))return o;
   const u=uncutOf(seat);if(u.length&&u.every(x=>!x.sl.flip&&isRed(x.sl.id))&&!hookAny('noReveal',seat))if(push({a:'reveal'}))return o;
   for(const r of rules())if(RH[r.k].moves)for(const m of RH[r.k].moves(r,seat))if(push(m))return o;
@@ -484,7 +491,7 @@ function legalMulti(seat,m,n,own){if(G.step!=='act'||seat!==G.actor||G.tfx.acted
 function multiSlots(m){return m.tg.map(t=>G.st[t.s].w[t.k])}
 function doMulti(seat,m,want,label,onFail){const S=multiSlots(m);lg(`${SP(seat).nm} points at ${S.length} wires and calls them all ${label}.`);
   if(S.every(sl=>cv(sl.id)===want)){for(const sl of S)cutSlot(sl);lg(`All ${S.length} are ${label}!`,'good');afterCut({seat,v:want,n:S.length,kind:'special',ok:1});if(!G.over&&!G.q)endAction();else if(!G.over)G.tfx.endAfterQ=1;return true}
-  if(onFail==='explode'||S.some(sl=>isRed(sl.id))&&want!=='R'){explode(`${SP(seat).nm}'s ${label} call was wrong`);return false}
+  if(onFail==='explode'||S.some(sl=>isRed(sl.id)||G.ew===2&&cv(sl.id)==='E')&&want!=='R'){explode(`${SP(seat).nm}'s ${label} call was wrong`);return false}
   for(const t of m.tg){const sl=G.st[t.s].w[t.k];if(cv(sl.id)!==want&&!sl.not.includes(want))sl.not.push(want);if(!sl.cut&&!isRed(sl.id)&&!sl.tok.length)putTok(t.s,sl,trueTok(t.s,sl,want))}
   advance(1,`wrong ${label} call`,{miss:1});if(G.over)return false;afterMiss({seat,v:want,kind:'special'});endAction();return false}
 // ---------- 9, 16: the cut order ----------
@@ -871,7 +878,7 @@ function knowledge(seat){if(!G)return null;const M=MISSIONS[G.mission];
     ann:clone(G.ann),hist:clone(G.hist),seats:G.seats.map(q=>seatView(seat,q)),ms:{},rules:M.rules.map(r=>r.k),
     tfx:{damper:!!G.tfx.damper,acted:!!G.tfx.acted,force:G.tfx.force||null,accused:!!G.tfx.accused},
     q:G.q?(G.q.who===seat?{who:seat,kind:G.q.kind,title:G.q.title,opts:G.q.opts.map(o=>({l:o.l,d:clone(o.d||{})}))}:{who:G.q.who,kind:G.q.kind}):null};
-  for(const v of NUMS.concat(['Y']))K.cut[v]=cutCount(v);
+  for(const v of NUMS.concat(['Y']))K.cut[v]=cutCount(v);if(G.ew){K.ew=G.ew;K.cut.E=cutCount('E')}
   for(const r of M.rules)if(RH[r.k].pub)K.ms[r.k]=clone(RH[r.k].pub(r,seat)||{});
   // the seat's own legal options (computed from public facts and its own hand only; the hidden-state test checks this)
   if(!G.q&&G.phase==='turn'&&G.step==='act'&&seat===G.actor&&!G.over)K.legal=legalSummary(seat);
@@ -882,7 +889,7 @@ function legalSummary(seat){const mm=mainMoves(seat,false,true);const o={plain:[
   o.tools={dd:itemOK(seat,'dd'),pt3:itemOK(seat,'pt3'),pt10:itemOK(seat,'pt10'),eq3:!!(eqEntry('eq3')&&eqOK(seat,'eq3')),eq5:!!(eqEntry('eq5')&&eqOK(seat,'eq5')),eq10:!!(eqEntry('eq10')&&eqOK(seat,'eq10'))};
   o.eq=eqMoves(seat).filter(m=>!(m.a==='eq'&&m.id==='eq11'));return o}
 // ===================== invariants =====================
-function checkInvariants(){const v=[];if(!G)return v;const seen=new Array(WIRE_COUNT).fill(0);const add=id=>{if(id<0||id>=WIRE_COUNT||!Number.isInteger(id))v.push('bad wire id '+id);else seen[id]++};
+function checkInvariants(){const v=[];if(!G)return v;const WC=WIRE_COUNT+(G.ew?2:0),seen=new Array(WC).fill(0);const add=id=>{if(id<0||id>=WC||!Number.isInteger(id))v.push('bad wire id '+id);else seen[id]++};
   for(const s of G.st)for(const x of s.w)add(x.id);if(G.robot)G.robot.w.forEach(add);G.pile.forEach(add);G.aside.forEach(add);G.box.forEach(add);G.gone.forEach(add);
   seen.forEach((n,id)=>{if(n!==1)v.push(`wire ${id} is in ${n} places`)});
   const us=new Set();for(const s of G.st)for(const x of s.w){if(us.has(x.u))v.push('duplicate slot uid '+x.u);us.add(x.u)}

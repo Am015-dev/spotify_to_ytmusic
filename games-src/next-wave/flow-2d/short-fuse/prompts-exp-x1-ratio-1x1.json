@@ -1,0 +1,12 @@
+{
+ "box": "x1",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Workshop gouache illustration for a cheerful bomb-defusal crew game, warm lamplight against cool blueprint blues, brass and copper wire, slightly wobbly dark ink outline, matte paper texture, simple readable silhouette. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [],
+ "skipped": [
+  "job card 67: rule text card",
+  "no new pieces"
+ ]
+}

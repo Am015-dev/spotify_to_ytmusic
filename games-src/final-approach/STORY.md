@@ -1,5 +1,7 @@
 # Final Approach: story bible (W392)
 
+**Old (15 chapters, until 22 Dec). The journey of today is in `JOURNEY.md`; only the first flight (the tutorial block) below is still in use.**
+
 All story text is data, in one file: `campaign.json` (cast, acts, chapters with intro/outro scenes, opponent `praise` / `taunt` lines for the result card, and the
 `tutorial` block with chapter beats, one line per step, reactions and the end card). Edit it there; no code change needed. Original names only.
 

@@ -211,18 +211,115 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 160. [APP] Fishing and hunting birds count for the hunter card, birds that tuck for a flock count for the flock card, 2 points each.
 161. [APP] The first-egg card counts birds with at least 1 egg: 7 birds 3 points, 9 birds 6.
 162. [APP] Between turns: when a rival's hunt succeeds, take 1 die; once.
-163. [APP] Every power has the published colour: 116 brown, 36 when played, 12 between turns, 6 birds without a power; a paid power asks first.
+163. [APP] Every power has the published colour: 125 brown, 37 when played, 12 between turns, 6 birds without a power; a paid power asks first.
 
 ## Content counts and the added scoring cards
 
-164. [RB] 170 bird cards, 26 bonus cards, 8 double-sided goal tiles.
+164. [RB] 180 bird cards (170 and the 10 learner birds of newer printings), 26 bonus cards, 8 double-sided goal tiles.
 165. [RB] The 4 round goals come from 4 different tiles, so never both sides of one tile; both sides are used.
 166. [RB] Nest bonus cards count birds with that nest (star nests too), with or without eggs: 4 birds 4 points, 6 birds 7.
 167. [RB] Eggs-in-nest goals count every egg in that nest type.
 168. [RB] Friendlier goal board: 1 point per item, at most 5.
 169. [RB] The shortest row, cards in hand, any-food costs and name cards count what they say.
 
+## The order of a turn, and powers that are offered
+
+170. [RB] The trade of a row comes after what the row gives, in all three rows.
+171. [RB] A gain may be declined: "no more" ends it.
+172. [RB] Every brown power is offered first; saying no changes nothing.
+173. [HOUSE] "Use all" accepts the helpful powers for the rest of the turn; the next turn asks again.
+174. [RB] A between-turns power that was not used can still answer a later rival in the same span.
+175. [APP] A bird that moves into a row was not played there: no between-turns power answers.
+176. [RB] Two birds that wait for a hunt take their dice in turn order, from the hunter's left.
+177. [RB] A power that names a nest also takes the star nest: lay on every, lay for all, between turns.
+178. [RB] Solo: the rival counts exactly 2 leftover food in a tie.
+
 ## Not testable here (known size differences, see rules-notes.md)
 
-- The mix of the 170 birds, 26 bonus cards and 16 goals is counted against the published deck in tests/deck-mix.js; names, words and pictures are our own.
+- The mix of the 180 birds, 26 bonus cards and 16 goals is counted against the published deck in tests/deck-mix.js; names, words and pictures are our own.
 - The solo rival's action cards are our own; its goal counts follow the published table.
+
+## The add-on boxes (tests/box-rules.js)
+
+- B1 Powers for the end of a round work after the last turn and before the goal is counted, in turn order from the first player.
+- B2 Two such birds: the owner says which comes first.
+- B3 Powers at the end of a round never wake between-turns birds.
+- B4 The cubes stay in their rows until the round is scored: a power counts them.
+- B5 Set-up: the new birds, bonus cards and goal tiles are shuffled in, 4 goals are drawn; all boxes mix.
+- B6 The new birds alone are enough for a game.
+- B7 A marked price may be paid with hand cards: they are tucked under the bird and it counts as a tuck and as a hunt.
+- B8 A hunter may be laid on one of your birds for nothing: that bird is a tucked card, its eggs are gone, its own tucked cards stay.
+- B9 A wide bird lies over 2 spaces for the lower price; the next bird lies to its right.
+- B10 In the fifth space it is played like any bird.
+- B11 The wide bird is 1 bird for goals that count birds, and fills 2 spaces for full columns.
+- B12 Some birds count twice for a goal about birds, never for one about eggs, bonus cards or points.
+- B13 Pay 1 food, a card or an egg to play one more bird in the named row.
+- B14 All 4 actions used: play one more bird when the round ends; its own round-end power works at once.
+- B15 Draw a bonus card, then a die, an egg or a card.
+- B16 Draw a bonus card, then draw 3 cards and keep 1.
+- B17 Take 1 food from another player and store it; that player takes 1 die.
+- B18 Take any die out and gain a seed.
+- B19 Throw all 5 dice again, then take the named food if it shows.
+- B20 Take every grub in the feeder.
+- B21 Gain 1 more food of a kind gained this turn.
+- B22 When a rival gathers food, take the named food from the feeder at the end of that turn.
+- B23 Stored seed that may be spent pays for a bird and is no food in the supply for goals.
+- B24 Store seed of yours on several birds of the forest.
+- B25 End of the round: store food for each cube another player has at the grassland; a rodent for each hunter of a player.
+- B26 Lay on each bird of a column; on each bird of a row without eggs; here for each other hole nest.
+- B27 Pay a seed for 2 eggs here; a hunt with the dice may bring an egg.
+- B28 A nest of two named kinds: the bird that lays elsewhere finds either, and a star nest.
+- B29 Clear the birds for sale, lay out 3 new ones and take 1.
+- B30 Take a bird for sale that lives in the named habitat.
+- B31 Draw 2, all others draw 1 from the deck.
+- B32 One card for each free space of the row, put aside until the turn ends, then keep 1.
+- B33 Tuck a hand card behind each of several birds of the row; with the swan 1 card is drawn.
+- B34 Draw 2 from the deck, tuck 1, keep 1; pay up to 5 food to tuck as many.
+- B35 Tuck a hand card here for each cube another player has at the wetland, draw as many.
+- B36 When a rival tucks: tuck from the deck; or tuck a hand card and draw at the end of that turn.
+- B37 Throw the dice outside the feeder: store as many fish as show.
+- B38 Solo: the rival looks for birds worth 3 or 4 (keeps 2) or 5 to 7 (keeps 1) instead of a bonus card.
+- B39 Solo: the published counts of round 1 for the ten new goals.
+- B40 Solo: food is taken from the rival only when it has a goal cube; "another player" counts its goal cubes.
+- B41 The name cards find birds of the new boxes, with one or two of the words.
+- B42 Bonus cards of the box: 3-food birds, birds with tucked cards, birds of several habitats, colours in a row, columns of 3 colours.
+- B43 Goals of the box count what they say.
+- B51 Nectar is the sixth food and the new dice show it: grub, fish, rodent, grub or seed, nectar or seed, nectar or berry.
+- B52 Set-up: after the choice of 5 things everyone also gets 1 nectar.
+- B53 Nectar pays for any food of a bird, for a trade of a row, and for "any food" in a power.
+- B54 Nectar is not wild where a power names a food.
+- B55 Some birds cost nectar; 2 other foods may stand in, but nectar is never traded 2 for 1.
+- B56 Spent nectar lies in the row where it was used; nectar paid with 2 foods does not.
+- B57 Unused nectar is thrown away when a round ends; stored and spent nectar stay.
+- B58 Final score: in each row the most spent nectar 5, the second 2; ties share rounded down; at least 1.
+- B59 The new mats: gains, trades and the renewal in the second and fourth space.
+- B60 The grassland trade takes a card or a food, the fourth space trades twice; the wetland takes an egg or a nectar.
+- B61 The new mats may be used without the rest of the box.
+- B62 Powers for the end of the game work once, after round 4 is fully scored.
+- B63 A flightless bird fits any wing limit and any place in a line of wings.
+- B64 Next door means left, right, above or below.
+- B65 No goal: nothing is scored and every later round has one turn more.
+- B66 Both gain, everyone gains, a gift for eggs: the shared powers.
+- B67 Every player may give an egg from the wetland for 1 food of any kind.
+- B68 If the neighbour has it, gain 1 from the supply; the neighbour loses nothing.
+- B69 Take every seed, keep half rounded up, share the rest.
+- B70 New dice first, then take or store.
+- B71 When played: new dice, 1 of each food they show.
+- B72 Draw 2 and give 1 away; pay food for cards; take a bird for sale by its nest after new ones are laid out.
+- B73 The other lays an egg, you draw 2; both lay 1.
+- B74 When a rival lays eggs: lay on a small bird, or here; when a rival gains nectar, gain 1.
+- B75 Tuck for food, tuck the smallest bird for sale, eggs into double tucks, a card behind each bird of a row.
+- B76 Draw 2 from the discarded birds: tuck or keep 1. Look at 3: keep or tuck a wetland bird.
+- B77 Hunts by food, by habitat, by wings under or over a limit; 5 cards turned up for fish.
+- B78 Bonus cards: swap 1 for 4 keep 2; draw 3 and put away any 2; one per grassland bird; from the discarded ones.
+- B79 Copy a brown power from the forest of the neighbour: it works on the copying bird.
+- B91 A copied power that also helps others works after "yes" and ends after "no": it never asks to copy again.
+- B80 Give a nectar away for 2 eggs here or 2 dice.
+- B81 It may take the place of a forest bird without eggs: 4 eggs and 2 berries; in a free space it is played normally.
+- B82 One more bird for 1 egg less; at the end of the game one more bird.
+- B83 End of the game: store food of yours; take the eggs of the row and column for 2 seed each.
+- B84 Solo: 3, 4 or 5 nectar lie in each row of the rival by its level; one more action card; "no goal" adds 1 to each.
+- B85 Both boxes: round-end powers, then nectar goes away, then the goal; at the end of round 4 the powers for the end of the game.
+- B86 Goals of the box: foods on the cards, small birds, beaks, cubes on Play a bird.
+- B87 Bonus cards of the box: sets of nests, columns with matching nests.
+- B90 With every box off a game is the game without boxes, move for move.

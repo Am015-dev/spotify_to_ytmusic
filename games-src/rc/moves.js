@@ -5,7 +5,7 @@ function planOpen(){return G&&!G.over&&!G.q&&G.phase==='plan'}
 function whereGo(pid){let r=null;const c=(t,g,alt)=>!placeWhy(pid,t,g,alt)&&(r=[t,g,alt||0],true);if(c('rest',null)||c('camp',null)||c('hunt',null)||c('tmap',null))return r;
   for(const i of [0,1])if(G.ev.threat[i]){const q=CARD[G.ev.threat[i]].th.req||{};for(let j=0;j<(q.alt?q.alt.length:1);j++)if(c('threat',i,j))return r}
   for(const m of G.map){if(tileAt(m.id)){for(const x of srcs(m.id))if(c('gather',{pos:m.id,i:x.i}))return r;if(G.scen==='hexed'&&c('build',{k:'cross',cross:m.id}))return r}if(c('explore',m.id))return r}
-  for(const k of ['shelter','roof','pal','weapon',...G.inv.board,...Object.keys(SCENARIOS[G.scen].invs||{}).filter(k=>k!=='cross'),...G.chars.map(x=>CHARS[x.k].inv).filter(Boolean)])if(c('build',{k}))return r;
+  for(const k of ['shelter','roof','pal','weapon',...G.inv.board,...Object.keys(SCENARIOS[G.scen].invs||{}).filter(k=>k!=='cross'),...G.chars.map(x=>ownInv(x.k)).filter(Boolean)])if(c('build',{k}))return r;
   for(const k in SPECS())if(c('special',k))return r;return null}
 const canGo=pid=>!!whereGo(pid);
 // find or make the planned action for a target

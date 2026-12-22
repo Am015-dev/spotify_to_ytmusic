@@ -187,3 +187,6 @@ Every numbered rule below has exactly one assertion in `logic-test.js` (same num
 - Two-monster variant (switch): entering the city 1 energy instead of 1 star, starting there 1 energy instead of 2 stars; never with 3 or more monsters.
 - A person with a reaction is asked before any heart loss at the start or end of a turn.
 - Dice order is asked when a monster I hit can strike back.
+
+## The later boxes and the rows added 22 Dec 2026
+`node box-test.js --ids` lists every check, `V=1 node box-test.js` prints them with their text; coverage.json names the check of every rule and card.
