@@ -28,7 +28,7 @@ const HLP_RULES = [
 ];
 function hlpSticks() { return document.querySelector('#tbl .seat.me .grp.usable') || document.querySelector('#tbl .grp.usable'); }
 function hlpPhase() {
-  if (!G || !UI.started || UI.cards.length || tutOn()) return null;
+  if (!G || !UI.started || UI.cards.length) return null;
   const st = $('#start'); if (st && !st.hidden) return null;
   if (UI.rsOpen) return document.querySelector('#rs [data-a=rsnext]') ? 'tally' : null;
   if (G.phase !== 'pick' || !canPick() || UI.drag) return null;
@@ -52,7 +52,7 @@ function hlpWhy(v, mv) {
   return hlpCap(t.replace(/:\s*\+/, ': +'), 15);
 }
 function hlpSuggest() {
-  if (tutOn() || !G || !canPick() || UI.drag || UI.twin && UI.sel.length >= 2) return null;
+  if (!G || !canPick() || UI.drag || UI.twin && UI.sel.length >= 2) return null;
   const v = viewSeat(); let mv; try { mv = KK.AI.choose(G, v, 'normal'); } catch (e) { return null; }
   if (!mv || !mv.pick || !mv.pick.length) return null;
   const why = hlpWhy(v, mv), cardAt = i => () => document.querySelector('#belt .hc[data-i="' + i + '"]');
@@ -70,8 +70,7 @@ function hlpAfter() { hlpInit(); if (typeof GXH !== 'undefined') GXH.phase(hlpPh
 hlpInit(); setInterval(() => { try { hlpAfter(); } catch (e) { } }, 450);
 { const _ng = newGame; newGame = function (mode) { if (mode === 'guided' && typeof GXH !== 'undefined') { hlpInit(); GXH.reset(); GXH.setEnabled(true); } return _ng.apply(this, arguments); }; }
 // ---- game feel (8 Nov): the Goal card, readable messages, a vibrate tick ----
-// Nothing here changes the rules. The Goal card says how you win in one sentence and three short bullets. It opens first in
-// Learn to play, at the start of a Quick game, and whenever the round label in the top bar is tapped. It stays until tapped.
+// Nothing here changes the rules. The Goal card says how you win in one sentence and three short bullets. It opens whenever the round label in the top bar is tapped. It stays until tapped.
 const GOAL = {
   win: 'Have the most points after three rounds.',
   how: [

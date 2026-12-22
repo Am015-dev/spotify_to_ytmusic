@@ -199,6 +199,7 @@ html.short #tb #tray{gap:3px;padding:3px 4px}html.short #tb #tray .chip{padding:
 /* clues.js: my notes are paper strips (info tokens are round), a hint is a blue strip; the pad floats over the table and moves nothing */
 #tb .tile{position:relative}
 #tb .nte{position:absolute;left:2px;right:2px;bottom:2px;z-index:3;border-radius:2px;background:#fff3c4;color:#1d1712;font:700 15px/19px var(--fb);font-style:normal;text-align:center;white-space:nowrap;overflow:hidden;letter-spacing:-.3px}
+#tb .nte.lg{left:0;right:0;font-size:14px;letter-spacing:-.8px}
 #tb .nte.hnt{bottom:auto;top:2px;background:#9fe0ff}
 #tb .tile.hring{outline:3px solid #9fe0ff;outline-offset:0;z-index:4}
 #tb .tile.npick{outline:3px solid #fff3c4;outline-offset:0;z-index:4}

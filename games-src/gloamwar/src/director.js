@@ -11,7 +11,7 @@ DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
 DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
 DIR.auto = function (s) {   // ms a rested move stays by itself, longer for longer words; 0 = until your tap (Speed: Your tap, and the first game's stages)
   var m = PACE.mode(); if (m === 'tap' || window.FG && FG.on()) return 0; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
-  return (m === 'fast' ? 1500 : 1900) + n * (m === 'fast' ? 12 : 30) + (s && s.kind === 'mine' ? 700 : 0);
+  return (m === 'fast' ? 1500 : 1900) + n * (m === 'fast' ? 12 : 30) + (s && s.side === T2.me() && !s.roll ? 700 : 0);
 };
 DIR.ms = function (x) { return Math.max(1, x / DIR.clock); };
 DIR.vt = function () { return Math.round(performance.now() * DIR.clock); };
@@ -139,7 +139,7 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
     case 'taint': var t = x.match(/\+(\d+)/); return 'The relic gains ' + (t ? T2.num(t[1]) + ' ' : '') + 'corruption';
     case 'heal': return 'The relic rests: corruption goes down';
     case 'card': return DIR.w10(who + (me ? ' play ' : ' plays ') + tail(/plays (.+)$/), who + (me ? ' play a card' : ' plays a card'));
-    case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10('Envoys stir ' + tail(/stir (.+)$/), 'Envoys stir a nation');
+    case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10(who + (me ? ' call ' : ' calls ') + tail(/stir (.+)$/) + ' nearer war', who + (me ? ' call' : ' calls') + ' a nation nearer war');
     case 'war': return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) goes to war/) + ' to war', 'A nation goes to war!');
     case 'recruit': return (me ? 'You raise troops at ' : who + ' raises troops at ') + tail(/joins at (.+)$/);
     case 'hit': return DIR.w10(tail(/^(.+) takes/) + ' is hit', 'A town is hit');
@@ -171,7 +171,7 @@ DIR.preview = function (m, side) {
   var round = evs.filter(function (e) { return e.k === 'round' && e.B; })[0], hunt = evs.filter(function (e) { return e.k === 'hunt' && e.rolls && e.rolls.length; })[0];
   if (G.F && c.F && (c.F.loc !== G.F.loc || hunt || (best && (best.e.k === 'company' || best.e.k === 'reveal' || best.e.k === 'taint')))) { add(G.F.road < 0 ? G.F.loc : null); add(c.F.road < 0 ? c.F.loc : null); }
   if (round) { add(round.to || (G.pend && G.pend.d && G.pend.d.to)); }
-  if (best && (best.e.k === 'war' || best.e.k === 'pol')) Object.keys(NATIONS).forEach(function (n) { if (best.e.x.indexOf(NATIONS[n].n) === 0) { try { add(T2.capOf(n)); } catch (e) { } } });
+  if (best && (best.e.k === 'war' || best.e.k === 'pol')) Object.keys(NATIONS).forEach(function (n) { if (best.e.x.indexOf(NATIONS[n].n) >= 0) { try { add(T2.capOf(n)); } catch (e) { } } });
   var win = ents.filter(function (e) { return e.k === 'win'; })[0];
   if (win || c.win) { (G.scn && G.scn.goal && (G.scn.goal.rids || [G.scn.goal.rid]) || []).forEach(add); best = { e: win || { k: 'win', x: '' }, s: DIR.w10(String((win && win.x) || '').replace(/\.$/, ''), (c.win && c.win.side === T2.me() ? 'You win this chapter!' : T2.rival() + ' wins this chapter')) }; bp = 9; }
   var cap = best ? DIR.w10(best.s) : '';
@@ -244,7 +244,7 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
     if (!human(sideToAct(G)) && !SIMPLE.pending) { DIR.settle(); return; }
     DIR.closeStretch(); DIR.userCam = false; DIR.homing = true; document.body.classList.remove('dirshot');
     if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) step();   // the rival is done but the table still holds: let the turn come to you
-    DIR.setCap(''); var hr = DIR.homeRids(), cam = DIR.on() && !DIR.dec && !(hr.length && hr.every(function (r) { return DIR.where(r) !== 'off'; })) && DIR.homeCam();
+    DIR.setCap(''); var hr = DIR.homeRids(), cam = DIR.on() && !DIR.dec && !(hr.length && hr.every(function (r) { return DIR.where(r) !== 'off'; }) && !(window.PH && PH.on && !PH.wide() && !PH.whole && !FG.on() && MV.k < PH.read() * .78)) && DIR.homeCam();   // a phone that zoomed out for a far move comes back to a zoom you can read
     var end = function () { DIR.homing = false; DIR.homeK = MV.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); };
     if (cam) DIR.glide(cam, 420, 'home', end); else end();
   }, DIR.ms(140));
@@ -276,7 +276,7 @@ DIR.stage = function (m, byAI, auto) {
   }
   var silent = !p.cap || (!p.rids.length && p.pri < 5);
   if (silent) {   // a die choice or a step nobody needs to watch: it starts the next shot (its actor joins that frame)
-    if (byAI && m && (m.from || m.rid)) DIR.carry = [m.from || m.rid];
+    if (byAI && m && (m.from || m.rid)) DIR.carry = [m.from || m.rid]; if (!byAI && !auto && p.cap) DIR.mine = { cap: p.cap, note: p.note, rids: p.rids };   // my own small move rests too: it can still be taken back
     return false;
   }
   if (!(p.moves.length || p.battle)) carry = null;

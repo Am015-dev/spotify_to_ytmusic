@@ -46,12 +46,11 @@ async function game(b, gi, [W, H]) {
   const stats = { turns: 0, rounds: 0, twin: 0, hints: 0, hurry: 0, rot: 0, board: 999 };
   try {
     await p.goto(URL); await p.waitForTimeout(1200); await p.evaluate(LIB);
-    await p.evaluate(s => { try { localStorage.clear(); } catch (e) { } UI.seed = s; }, seed);
+    await p.evaluate(s => { try { localStorage.clear(); localStorage.setItem("kk_seen", "1"); } catch (e) { } UI.seed = s; showStart(); }, seed);
     if (FAST) await p.evaluate(() => { AIDELAY = 120; });
     let c = await ev(`__sw.btn('[data-a=play]')`); if (!c) { fail('no Play button'); throw 0; } await tap(c.x, c.y); await p.waitForTimeout(400);
     const np = 3 + Math.floor(R() * 2); await p.evaluate(n => { UI.opt = UI.opt || {}; UI.opt.np = n; setNp(n); renderStart(); }, np);
     c = await ev(`__sw.btn('[data-start=vs]')`); if (!c) { fail('no vs button'); throw 0; } await tap(c.x, c.y); await p.waitForTimeout(900);
-    c = await ev(`__sw.btn('#kkgoal .kgo')`); if (c) { await tap(c.x, c.y); await p.waitForTimeout(400); }   // the Goal card (how you win) opens the first game
     await p.evaluate(LIB);
 
     // ---- help kit checks: tips ON from a fresh profile in 4 of 5 games (each first-time bubble once, short, pointing at its target, never covering the target or

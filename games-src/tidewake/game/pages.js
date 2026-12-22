@@ -14,11 +14,11 @@ const sheet=(title,body,back,foot)=>`<div class="pg"><header><button type="butto
 const levelOf=s=>{const l=s.seats.slice(1,Math.max(2,s.np)).map(x=>x.lv);return l.every(x=>x===l[0])?{easy:'easy',normal:'medium',hard:'hard'}[l[0]]:''};
 const soloV=v=>v==='solo'||v==='easysolo';
 function contLine(){const g=savedGame();if(!g)return '';const j=lsGet('tw_ui1',{}).jr,v=j&&JR.byId(j.id);return `${v?'Voyage '+(JR.index(j.id)+1):'Quick game'}, turn ${g.turn}`}
-function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,first=firstTime();
+function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done();const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game','data-fg="go"',{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
   return `<div class="home"><div class="nm"><h1>Tidewake</h1><p>Lay the current, sail its line. The last junk afloat wins.</p></div><nav>
-   ${NET.on?'':bt('Journey','data-pg="journey" id="storybtn"',{go:1,sub:JR.line()})}
+   ${NET.on?'':first?F(1):J(1)}
    ${savedGame()&&!NET.on?bt('Continue','data-a="cont"',{sub:contLine()}):''}
-   <div class="rw big">${bt('Quick game','data-pg="quick" id="quickgo"',{sub:n===1?'Solo':`${r} rival${r>1?'s':''}`})}${NET.on?'':bt('Lessons','data-pg="lessons"',{sub:first?'New here?':'One rule each'})}</div>
+   <div class="rw big">${bt('Quick game','data-pg="quick" id="quickgo"',{sub:n===1?'Solo':`${r} rival${r>1?'s':''}`})}${NET.on?'':first?J():F()}</div>
    <div class="rw">${bt(NET.on?'Online game':'Friends','data-pg="friends"')}${bt('Settings','data-gx="optd"')}${bt('Rules','data-gx="rulesd"')}</div></nav></div>`}
 function quickHTML(){const s=UI.setup,onl=isHost(),solo=soloV(s.variant),n=solo?1:teamN(s),ppl=s.seats.slice(0,n).filter(x=>x.h).length,lv=levelOf(s);
   const what=solo?'Alone against the deep':s.variant==='teams'?`${n} captains, two teams`:ppl>1?`${ppl} people at this screen, ${n-ppl} computer${n-ppl===1?'':'s'}`:ppl===0?'The computers play, you watch':'';
@@ -58,9 +58,9 @@ function startAction(a,t){const s=UI.setup=UI.setup||defaultSetup();const D=t.da
 function renderMenu(){const play=!!(G&&UI.started),cl=isClient();$('#setbody').innerHTML=`<nav class="mn">
   ${bt('Continue','data-gx="close"',{go:1})}
   ${bt('Rules','data-gx="rulesd"')}
-  ${cl||NET.on?'':bt('Lessons','data-m="lessons"')}
+  ${cl||NET.on?'':bt('Practise one rule','data-m="lessons"')}
   ${bt('Settings','data-gx="optd"')}
-  ${cl||!play?'':bt(UI.jr?'Start this voyage again':'New game','data-m="again"')}
+  ${cl||!play?'':bt(UI.jr?'Start this voyage again':UI.fg?'Start this stage again':'New game','data-m="again"')}
   ${cl||NET.on?bt('Leave the online game','data-a="netleave"'):bt(UI.jr?'Leave to the sea chart':'Leave to the title','data-m="leave"')}</nav>`}
 const REVEAL=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very fast']];
 function renderSettings(){const b=$('#optbody');if(!b)return;const tips=typeof GXH!=='undefined'&&GXH.enabled(),dev=/[?&]dev=1/.test(location.search);
@@ -70,7 +70,7 @@ function renderSettings(){const b=$('#optbody');if(!b)return;const tips=typeof G
 const K3D=()=>lsGet('tw_3d',0)===1;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-m]');if(!b||!b.closest('.gx-drawer'))return;const m=b.dataset.m;
   if(m==='lessons'){GX.close();tutStart()}
-  else if(m==='again'){GX.close();if(UI.jr)JR.sail();else{UI.page='quick';showStart();goPage('quick')}}
+  else if(m==='again'){GX.close();if(UI.jr)JR.sail();else if(UI.fg)FG.begin(UI.fg.stage);else{UI.page='quick';showStart();goPage('quick')}}
   else if(m==='leave'){const j=UI.jr;GX.close();showStart();if(j)goPage('journey')}
   else if(m==='tips'){GXH.setEnabled(!GXH.enabled());renderSettings()}
   else if(m==='3d'){lsSet('tw_3d',K3D()?0:1);saveAll();location.reload()}

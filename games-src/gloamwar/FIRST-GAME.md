@@ -38,3 +38,24 @@ where everything still wins, so it is an upper limit. Stage 4 is the full game a
 
 Checks: `node tools/first-play.js` plays the stages by tapping the screen, `node tools/fit-check.js` checks both his sizes and 1366x768.
 Open one stage directly: `?stage=1` to `?stage=4`.
+
+# The full game's table (22 Dec 2026, `src/desk.js`, `src/desk.css`). Owner status: please retest.
+
+**The real table.** Two players sit across one very wide painted map. On it: armies as figures, cities, the relic's figure, the road to the
+furnace. In front of each side: its action dice. Beside the map: the hunt box with the dice that search the relic, the heroes who travel with
+it, a track on which every nation creeps towards war, the tracks for the relic and its corruption. In each hand: cards from two decks.
+What a player does with his hands: picks up a die, moves figures with it, lays the die in the box, plays a card.
+
+**Ours.** Far edge = the rival's dice and cards, the hunt box, relic road, corruption, city points. Middle = the map. My edge = my dice, the one
+line, at most four choices, my cards, both decks, my heroes, the nations' road to war.
+- One set of map data, laid two ways (`layBoard` in mapview.js): wide on a wide screen (Empire left, Furnace right, sea along my edge), upright
+  on a phone, where one front shows and the small map opens the whole board.
+- Both edges have a fixed height, so the map never changes size during a turn.
+- Tap a die, its places light up, tap one. One kind of thing is lit at a time, so a tap means one thing. The Any die first becomes a face.
+- A choice that is a place is made on the map, never in a list. Seen relic: gold keeps all steps, the others say what they lose.
+- Only an attack asks once ("Attack X? Wins 53 times in 100"). Everything that rolled nothing and drew nothing can be undone.
+- "Best aim" is the highest-scored order of the engine's own weighing, with its number or reason. A tap on it lifts that die.
+- The rival moves by himself and rests about 2 to 5 s by length of the text; what he changed stays ringed until my move; "Show again".
+  Menu > Speed: Calm, Fast, Wait for my tap. The first game's stages always wait for a tap.
+- Pieces: 1 to 3 figures by size of the army, the shield or diamond counts all troops, the gold disc the cataphracts among them, a pennant = a leader.
+- Cards without a picture of the owner show a scene built from the game's own pieces (`src/cardart.js`); `own-<card id>.webp` replaces it.
