@@ -44,8 +44,8 @@
       { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: '#t2L .t2g.go, #t2L .t2g.atk' }], assist: function () { return document.querySelector(window.PH && PH.on ? '#phSheet[data-mode=ask] .twr' : '[data-sp="0"]'); }, idle: function () { return !(T2.split && T2.split.length); }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
   GXS.add({ id: 'gw-battle', name: 'Battle tray', ask: 'Do both armies roll dice beside the region, hits lit?', seed: 3, when: booted,
     setup: function () {
-      chapterAct('c09', 3); G.A.ottercrag = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
-      startBattle(G, 'D', 'ferrystone', 'ottercrag', null, {}); var k = 0, evs = [];
+      chapterAct('c09', 3); G.A.drakeford = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
+      startBattle(G, 'D', 'ferrystone', 'drakeford', null, {}); var k = 0, evs = [];
       while (G.pend && G.pend.h === 'battle' && k++ < 20) { performMove(G, AI.move(G, 'normal')); evs = G.ev.slice(); G.ev = []; if (evs.some(function (e) { return e.k === 'round'; })) break; }
       UI.hold = false; playEvents(evs, false); SIMPLE.pending = 'round'; render(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#t2bt.on .btray', name: 'battle tray' },

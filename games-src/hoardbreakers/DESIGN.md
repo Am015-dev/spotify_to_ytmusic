@@ -53,7 +53,32 @@ Miners' bell stolen from the village of Emberhold; it warned of the dragon. Bert
 | 3 The mountain wakes | all | staying or a black arrow = encounter; 0 hit points = surge | - |
 Stage 3 runs to the end: the bell tile, the chief, win or lose. The rules are the real ones all the time; only the start of the stacks is set.
 
-## Win rates of the thirteen adventures, simulated
+## Win rates of the road, simulated at printed numbers (22 Dec, evening)
+`node sim-road.js [numbers] [heroes] [games] [level]`, companion brain in every seat, Normal (2 surges), 200 games a number (campaigns: 200 whole campaigns), so give or take 3 to 7 points. Printed numbers are not changed.
+| No | Adventure | 1 hero | 2 heroes | 4 heroes | Campaign, 4 heroes |
+|---|---|---|---|---|---|
+| 1 | Left Behind | 24% | - | - |  |
+| 2 | Twelve Before Dawn | 57% | 74% | 98% |  |
+| 3 | The Satchel | 23% | 37% | 73% |  |
+| 4 | Behind the First Gate | 14% | 15% | 25% |  |
+| 5 | Shut Doors | 3% | 3% | 6% |  |
+| 6 | Three Masters | 1% | 0% | 0% | 12% of 228 games, 0.1 chambers a campaign |
+| 7 | The Old Guard | 25% | 38% | 48% |  |
+| 8 | Five from Emberhold | 5% | 10% | 18% |  |
+| 9 | The Dragon's Crown | 23% | 24% | 9% |  |
+| 10 | Five Candles | 9% | 13% | 17% |  |
+| 11 | Out, All of You! | 34% | 4% | 4% |  |
+| 12 | The Red One | 4% | 0% | 2% |  |
+| 13 | The Whole Mountain | 0% | 0% | 0% | 14% of 465 games, 0.3 chambers a campaign |
+
+What it says, and what it does not:
+- Half of all two-hero games never see the chamber: a turn costs 1.4 hit points (monsters .8, encounters .5, poison .1) and gives back .8.
+- In the campaigns monsters leave gold instead of treasure (published), and most games are lost without better things: 12 of 60 becomes 2 of 60 with the same three chambers.
+- It is not a matter of the brain's weights: 25 settings, bolder and more careful, are all within a few points or worse. Playing four options ahead over two rounds with shuffled piles was no better (0 of 24): it stays put too often.
+- What helped: once the chamber is open the team goes for those who must be beaten (13 to 22 % over six places).
+- Measured BEFORE the 25 missing published powers, 11 treasures and 6 encounters are in (slices 1, 2, 4). Measure again then; that is the honest lever, together with Easy (3 surges).
+
+## Win rates of the thirteen places beside the road, simulated
 `node sim-adv.js <id> <levels> <heroes> <games>`, companion brain in every seat, 22 Dec, with the published decks and the new brain. Our own thirteen places. Two heroes: 100 games a number (give or take 10 points); other party sizes: 24 to 30 (give or take 18).
 Average with two heroes: **76 / 54 / 34** (aim 75 / 55 / 35). Random legal play wins next to nothing (`node random-play.js`). A new player will win less often than this brain.
 The published adventures keep their printed numbers and are far harder: `node sim-road.js`, normal, two heroes, 40 games: 60, 40, 28, 10 % for no 2 to 5, 25, 13, 18, 23, 8, 5 % for no 7 to 12; no 1 alone 18 % of 60; the campaigns 6 and 13 were never won (12 and 8 tries).
@@ -85,12 +110,13 @@ was clearly better, 4 times staying.
 Title > Play (camp, the adventure chosen last) or The mountain (journey) > a place's card > Go here > camp > the story > the table > what became of it > the mountain.
 | Screen | Where | What lies on it |
 |---|---|---|
-| The mountain | `journey()`, `HB2.map`, `HB2.PLACES` | a cut through the mountain, 13 drawn places on one road, wooden signs; three open, one more with every win; my team stands at the next place |
+| The mountain | `journey()`, `HB2.map`, `HB2.PLACES` | a cut through the mountain: the 13 published adventures on a road of planks, beside each of them a path of stones to an extra place of ours (`D.ROAD`, `D.SIDE`); four and three open from the start, one more with every win; old wins stay |
+| The market | `market()`, `HB2.market`, camp.js | between the games of a campaign: three things (five) with their price, the purse, the boons, the team; Next chamber, Change cards |
 | A place | `placeCard()`, `HB2.place` | its picture, goal, rule, what an earlier choice brings, what opens it |
 | The camp | `setup()`, `HB2.camp` | five heroes at the mine, my five cards in the hand, the other five on the rug; a touch on one, a touch on a lit one, they change places |
 | The story | `tale()` before, `hear()` in the rooms, `over()` after | speakers: `D.FOLK`, villains, heroes; texts `D.ADV[k].says`, each once a game (`G.said`) |
 | The choice | `over()`, `HB2.fate` | two drawn answers; kept in `hb_way.gifts`, shown on the map, on the place's card and in the story where it counts |
 | Level 2 | `deal()` | the new cards rise above the hand |
-Saved: `hb_way` = {done, gifts, at}, `hb_team` = {lvl, seats, decks}. Things on tiles: `HB2.thingOf(marker)`; the button is the small round middle, the picture round it takes no touch.
+Saved: `hb_camp` = one campaign of each kind (camp.js), `hb_way` = {done, gifts, at}, `hb_team` = {lvl, seats, decks}. Things on tiles: `HB2.thingOf(marker)`; the button is the small round middle, the picture round it takes no touch.
 A class name of a screen must not be one the table already uses (`.land` pushed every new tile out of its place, 22 Dec): `play-test.js` now checks the floor after every tap.
 Tests: `node way-test.js` (the way in, four sizes), `FILM=<folder> node play-test.js <phone|laptop> <adventure> <seed>` (over the mountain to the end, a picture every fourth tap).

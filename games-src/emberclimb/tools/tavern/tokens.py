@@ -2,8 +2,8 @@
 from kit import *
 
 def lump(r, seed, mat, sq=(1, 1, .8), jag=.35, cut=.12):   # a stone, a coal: a ball knocked into shape
-    random.seed(seed); b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=4, radius=1)
-    pl = [(Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1))).normalized(), 1 - jag * random.random()) for _ in range(16)]
+    rn = random.Random(seed); b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=4, radius=1)   # its own dice: who calls keeps his
+    pl = [(Vector((rn.gauss(0, 1), rn.gauss(0, 1), rn.gauss(0, 1))).normalized(), 1 - jag * rn.random()) for _ in range(16)]
     for v in b.verts:
         n = v.co.normalized(); d = 1.0
         for q, k in pl:

@@ -6,7 +6,9 @@ var WHY = {   // STORY.md, the heroes
   warden: 'Had the watch on the night the flames died. Was asleep. Has told nobody.',
   ringer: 'Carries a cracked handbell. Since Tuesday it rings by itself.',
   ratter: 'Paid by the tail. For a week every rat has been leaving town.',
-  lamp: 'Keeps the oil ledger. The wax was signed for, and nobody delivered it.'
+  lamp: 'Keeps the oil ledger. The wax was signed for, and nobody delivered it.',
+  digger: 'Our own hero, not from the box. Buried half the town and remembers where.',
+  veil: 'Our own hero, not from the box. Came up the back stair and stayed.'
 };
 function standee(cls, on) { var H = D.HERO[cls]; return '<span class="stnd' + (on ? ' on' : '') + '" style="--hc:' + H.col + '"><span class="arch"><img alt="" src="' + heroPortrait(cls) + '"></span><span class="foot"><b>' + esc(H.n) + '</b></span></span>'; }
 function handFull(h) { return h.hand.length === D.HERO[h.cls].hand; }
@@ -15,13 +17,17 @@ function showParty() {
   var s = $('start'), pick = [], last = null; s.innerHTML = ''; s.scrollTop = 0; s.classList.add('pty');
   s.appendChild(el('h2', 'ptyh', 'Who goes down?')); s.appendChild(el('p', 'ptys', 'Take 2 to 4. Playing alone? You lead two or more.'));
   var row = el('div', 'stands'), info = el('div', 'sheet'), menu = el('div', 'menu ptym');
-  D.HERO_ORDER.forEach(function (h) {
+  var house = false, cast = function () { return D.HERO_ORDER.concat(house ? D.HERO_UNLOCK : []); };
+  function stand(h) {
     var b = el('button', 'hpick', standee(h)); b.type = 'button'; b.dataset.h = h; b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); else pick.push(h); last = h; sfx('tick'); draw(); });
+    b.addEventListener('click', function () { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); else if (pick.length > 3) { toast('Four at most. Leave one behind first.'); return; } else pick.push(h); last = h; sfx('tick'); draw(); });
     row.appendChild(b);
-  });
+  }
+  D.HERO_ORDER.forEach(stand);
+  // our own two heroes stay outside until somebody asks for them
+  var hb = btn('House heroes: two of our own', 'housebtn', function () { house = !house; hb.setAttribute('aria-pressed', house ? 'true' : 'false'); row.classList.toggle('six', house); if (house) D.HERO_UNLOCK.forEach(stand); else { D.HERO_UNLOCK.forEach(function (h) { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); if (last === h) last = null; }); while (row.children.length > D.HERO_ORDER.length) row.lastChild.remove(); } draw(); }, 'housebtn'); hb.setAttribute('aria-pressed', 'false');
   var go = btn('', 'go', function () {
-    CAMP = C.newCamp(D.HERO_ORDER.filter(function (h) { return pick.indexOf(h) >= 0; }), 0); C.save(CAMP); G = null; UI.room = 0; UI.tut = false;
+    CAMP = C.newCamp(cast().filter(function (h) { return pick.indexOf(h) >= 0; }), 0); if (house) CAMP.house = 1; C.save(CAMP); G = null; UI.room = 0; UI.tut = false;
     try { localStorage.removeItem(GKEY); } catch (e) { } showHero(0, true);
   }, 'startcamp');
   function draw() {
@@ -30,7 +36,7 @@ function showParty() {
     var H = D.HERO[last]; info.classList.toggle('none', !H);
     info.innerHTML = H ? '<h3>' + esc(H.n) + '</h3><p class="why">' + esc(WHY[last]) + '</p><p>' + esc(H.role) + '.</p><p class="own">' + hearts(H.hp[0]) + '<span class="cds"><i></i>' + H.hand + ' cards</span></p>' : '<p>Tap a hero to hear why they came.</p>';
   }
-  s.appendChild(row); s.appendChild(info); menu.appendChild(go); menu.appendChild(btn('Back', '', function () { showTitle(); }, 'ptyback')); s.appendChild(menu);
+  s.appendChild(row); s.appendChild(info); s.appendChild(hb); menu.appendChild(go); menu.appendChild(btn('Back', '', function () { showTitle(); }, 'ptyback')); s.appendChild(menu);
   draw(); showOnly('start');
 }
 
@@ -88,7 +94,7 @@ function showHero(i, first) {
 
   // the shop: things on a shelf with a price tag; first tap tells, second tap buys
   var sp = el('div', 'mshop'); sp.appendChild(el('h3', '', 'The chandler\'s shelf')); var sg = el('div', 'shelf');
-  CAMP.shop.filter(function (id) { return h.items.indexOf(id) < 0; }).forEach(function (id) {
+  CAMP.shop.filter(function (id) { return h.items.indexOf(id) < 0 && C.left(CAMP, id) > 0; }).forEach(function (id) {
     var it = D.ITEM_BY[id], why = C.canBuy(CAMP, h, id), b = el('button', 'ware' + (why ? ' no' : ''), artImg('item', id) + '<b>' + it.cost + '</b>'); b.type = 'button'; b.setAttribute('aria-label', it.n + ', ' + it.cost + ' gold: ' + it.text);
     b.addEventListener('click', function () {
       if (UI.matSel !== id) { UI.matSel = id; [].forEach.call(sg.children, function (x) { x.classList.toggle('on', x === b); }); note.textContent = it.n + ': ' + it.text + (it.use === 'lost' ? ', once' : '') + '. ' + (why ? 'Not now: ' + why + '.' : 'Tap again to buy.'); return; }

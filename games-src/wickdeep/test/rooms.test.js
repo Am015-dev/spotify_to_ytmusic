@@ -14,5 +14,5 @@ function play(n, seed, first) {
 const N = 200, run = (n, first) => { const o = []; for (let s = 1; s <= N; s++) o.push(play(n, s * 37, first)); o.sort((a, b) => a.r - b.r); return { win: o.filter(x => x.won).length / N, median: o[N / 2].r, hp: +(o.reduce((s, x) => s + x.hp, 0) / N).toFixed(1) }; };
 [1, 2, 3].forEach(n => { const a = run(n); console.log('room ' + n, JSON.stringify(a)); assert.ok(a.win >= 0.9, 'room ' + n + ' wins ' + a.win); assert.ok(a.median <= 6, 'room ' + n + ' takes ' + a.median + ' rounds'); });
 // two sensible openings each: go before the foe, or let it come and strike after it
-[[1, ['ww05', 'ww04']], [1, ['ww04', 'ww01']], [2, ['ww05', 'ww01']], [2, ['ww07', 'ww02']]].forEach(([n, f]) => { const a = run(n, f); console.log('room ' + n + ' opening ' + f.join('+'), JSON.stringify(a)); assert.ok(a.win >= 0.85, 'opening ' + f + ' in room ' + n + ' wins ' + a.win); });
+[[1, ['wa2', 'wa4']], [1, ['wa4', 'wa3']], [2, ['wa4', 'wa2']], [2, ['wa3', 'wb1']]].forEach(([n, f]) => { const a = run(n, f); console.log('room ' + n + ' opening ' + f.join('+'), JSON.stringify(a)); assert.ok(a.win >= 0.85, 'opening ' + f + ' in room ' + n + ' wins ' + a.win); });
 console.log('rooms ok');

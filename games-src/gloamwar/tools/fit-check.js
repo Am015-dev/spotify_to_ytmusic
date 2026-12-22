@@ -16,9 +16,7 @@ const probe = () => {
   });
   const g = [...document.querySelectorAll('#phSheet .gold, #phSheet #t2roll')].filter(vis)[0];
   if (g) { const r = g.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) bad.push('main button cut off'); }
-  if (FG.on()) {   // a stage shows its corner: every army, goal and road step stands inside the free part of the board
-    const V = PH.view(); Object.keys(G.A).filter(r => units(G.A[r])).concat(FG.d().path || [], FG.d().goal.rids || []).forEach(r => { const x = MV.tx + REG[r].x * MV.k, y = MV.ty + REG[r].y * MV.k; if (x < V.l + 8 || x > V.r - 8 || y < V.t + 8 || y > V.b - 8) bad.push(rn(r) + ' off the board'); });
-  } else {   // the map reaches all four edges of its place (no bare table); on a computer all of it is in view (2 px of sea may be cut)
+  {   // the map reaches all four edges of its place (no bare table); on a computer all of it is in view (2 px of sea may be cut)
     const V = PH.view(), m = [MV.tx, MV.ty, MV.tx + MAPW * MV.k, MV.ty + MAPH * MV.k], q = [m[0] - V.l, m[1] - V.t, V.r - m[2], V.b - m[3]];
     if (q.some(x => x > 1)) bad.push('bare table beside the map ' + q.map(Math.round)); if (wide && innerWidth >= 900 && q.some(x => x < -14)) bad.push('map cropped ' + q.map(Math.round));
     if (!wide && V.h < innerHeight * .54) bad.push('map only ' + Math.round(V.h / innerHeight * 100) + '% of the screen');
@@ -27,14 +25,14 @@ const probe = () => {
 };
 (async () => {
   const b = await chromium.launch(); let fail = 0;
-  await Promise.all([[2048, 1085, 1.25], [1366, 768, 1], [402, 724, 2]].flatMap(z => [1, 3, 4].map(async k0 => {
+  await Promise.all([[2048, 1085, 1.25], [1366, 768, 1], [402, 724, 2]].flatMap(z => ['first', 'full'].map(async k0 => {
     const [w, h, d] = z;
     const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: d, isMobile: w < 700, hasTouch: w < 700 }), p = await c.newPage();
     p.on('pageerror', e => { fail++; console.log(w + 'x' + h, 'page error', e.message); });
-    await p.addInitScript(k => localStorage.setItem('gw-first', k), k0); await p.goto(url); await p.waitForTimeout(900); await p.click('#startB'); await p.waitForTimeout(2600);
+    await p.goto(url); await p.waitForTimeout(900); await p.click(k0 === 'first' ? '#startB' : '#fullB'); await p.waitForTimeout(2600);
     for (let k = 0; k < 4; k++) {
       const bad = await p.evaluate(probe); if (bad.length) fail++;
-      console.log(`${w}x${h} ${k0 < 4 ? 'stage ' + k0 : 'full game'} step ${k}: ${bad.length ? 'FAIL ' + bad.join('; ') : 'fits'}`);
+      console.log(`${w}x${h} ${k0} step ${k}: ${bad.length ? 'FAIL ' + bad.join('; ') : 'fits'}`);
       if (out) await p.screenshot({ path: path.join(out, `${w}-s${k0}-${k}.png`) });
       await p.evaluate(() => { const g = [...document.querySelectorAll('#phSheet .gold, #phSheet #t2roll')].filter(e => e.getClientRects().length)[0]; if (g) g.click(); else if (window.DIR && DIR.waiting) DIR.go(); }); await p.waitForTimeout(1500);
     }
