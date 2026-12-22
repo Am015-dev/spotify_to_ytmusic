@@ -4,17 +4,17 @@ var JY = (function () {
   'use strict';
   var KEY = 'sw_journey';
   function progress() { var s = null; try { s = localStorage.getItem(KEY); } catch (e) { } return JYC.load(s); }
-  function save(st) { try { localStorage.setItem(KEY, JYC.save(st)); } catch (e) { } }
+  function save(st) { try { localStorage.setItem(KEY, JYC.save(st)); } catch (e) { } if (window.JYLOOK) JYLOOK(); }
   function stopOf(i) { return JOURNEY.stops[i] || null; }
   var JG = 'sw_jgame';   // the one journey game in progress; never sw_save
   function campOf(i, P, opt) {
     var stop = stopOf(i), cast = P.cast || { name: stop.rival || 'Computer', style: null };
     return {
       id: 'j' + i, jy: i, boss: P.boss,
-      goal: { type: 'rule', text: P.rule ? P.text : '' },   // no rule, no goal line
+      goal: { type: 'rule', text: P.rule ? stop.short || P.text : '' },   // no rule, no goal line
       twist: null,
       opponent: { name: cast.nick || cast.name, cast: P.rival, portrait: 'portrait-' + P.rival + '.webp', aiLevel: aiSkill(P.k, P.style) },
-      jyopt: { easier: !!(opt && opt.easier) }   // kept with the saved game, so a resumed rival plays at the same skill
+      jyopt: { easier: !!(opt && opt.easier), lvl: opt && opt.lvl }   // kept with the saved game, so a resumed rival plays at the same skill
     };
   }
   // the saved game, or null when there is none (or it is not a valid unfinished journey game)
@@ -39,8 +39,8 @@ var JY = (function () {
     saveNow: saveNow,
     // i is the 0-based stop index; opt: {seed, easier}
     play: function (i, opt) {
-      opt = opt || {};
-      var stop = stopOf(i), P = stop ? JYC.setup(progress(), i, opt) : null;
+      opt = opt || {}; if (opt.lvl == null) opt.lvl = progress().lvl;
+      var stop = stopOf(i), P = stop ? JYC.setup(Object.assign(progress(), { lvl: opt.lvl }), i, opt) : null;
       if (!P) return null;
       var camp = campOf(i, P, opt);
       var keepLvl = UI.lvl;   // the normal game keeps its string level; the rival's skill lives in camp only
@@ -54,7 +54,8 @@ var JY = (function () {
     // restores the saved journey game exactly as it was after its last move
     resume: function () {
       var s = readJG(); if (!s) return null;
-      var P = JYC.setup(progress(), s.i, s.opt); if (!P) return null;
+      if (s.opt.lvl == null) s.opt.lvl = progress().lvl;
+      var P = JYC.setup(Object.assign(progress(), { lvl: s.opt.lvl }), s.i, s.opt); if (!P) return null;
       var keepLvl = UI.lvl;
       UI.seq++; clearTimeout(UI.tm.ai); endRest();
       UI.camp = campOf(s.i, P, s.opt); UI.mode = 'vs'; UI.tutorial = false; UI.started = true;
@@ -69,10 +70,16 @@ var JY = (function () {
     // the name of a tool as its card names it (journey.json)
     toolName: function (id) { var t = (JOURNEY.tools || []).filter(function (x) { return x.id === id; })[0]; return t ? t.name : 'tool'; },
     toolText: function (id) { var t = (JOURNEY.tools || []).filter(function (x) { return x.id === id; })[0]; return t ? t.text : ''; },
-    // the stop's game is over: the normal result for now; Continue goes to the title
+    // the stop's game is over: it is written down at once, then the judging, the scene, the end card
     end: function (g) {
+      var i = UI.camp.jy, o = UI.camp.jyopt, st = progress(), sc = swStats(g, 0), nick = UI.names[1];
+      var r = JYC.finish(st, i, o.easier ? 0 : o.lvl, sc); save(st);
       try { localStorage.removeItem(JG); } catch (e) { }
-      showResult({ after: function () { $('#rs').hidden = true; UI.camp = null; G = null; UI.started = false; showStart(); } });
+      showResult({ after: function () {
+        STORY.play(JYS.sid(i), sc.won ? 'won' : 'lost', function () {
+          $('#rs').hidden = true; UI.camp = null; G = null; UI.started = false; showStart(); JYS.end(i, r, sc, nick);
+        }, !sc.won ? undefined : sc.margin <= 5 ? 'close' : sc.margin >= 20 ? 'big' : undefined);
+      } });
     }
   };
   return JYX;
@@ -93,12 +100,12 @@ window.JY = JY;
   }
   // rain, pattern, rows, finish, mend and tool events of the last move become one label each
   var NOTE = {
-    rain: function (e) { return 'Rain! ' + nameOf(e.s) + ' loses ' + (e.cells || []).length + ' squares.'; },
-    pat: function (e) { return nameOf(e.s) + ' completes the pattern: +' + e.pts + '.'; },
-    rows: function (e) { return nameOf(e.s) + ' fills ' + e.n + ' row' + (e.n === 1 ? '' : 's') + ': +' + e.pay + ' buttons.'; },
-    finish: function (e) { return nameOf(e.s) + ' reaches the end first.'; },
-    mend: function (e) { return nameOf(e.s) + ' mends a torn square.'; },
-    tool: function (e) { return nameOf(e.s) + ' uses a tool.'; }
+    rain: function (e) { return 'Rain! ' + nameOf(e.s) + (e.s ? ' loses ' : ' lose ') + (e.cells || []).length + ' squares.'; },
+    pat: function (e) { return nameOf(e.s) + (e.s ? ' completes' : ' complete') + ' the pattern: +' + e.pts + '.'; },
+    rows: function (e) { return nameOf(e.s) + (e.s ? ' fills ' : ' fill ') + e.n + ' row' + (e.n === 1 ? '' : 's') + ': +' + e.pay + ' buttons.'; },
+    finish: function (e) { return nameOf(e.s) + (e.s ? ' reaches' : ' reach') + ' the end first.'; },
+    mend: function (e) { return nameOf(e.s) + (e.s ? ' mends' : ' mend') + ' a torn square.'; },
+    tool: function (e) { return nameOf(e.s) + (e.s ? ' uses' : ' use') + ' the ' + JY.toolName(e.id).toLowerCase() + '.'; }
   };
   function notesFor(evs) {
     var out = [];
@@ -156,24 +163,19 @@ window.JY = JY;
   var saveGame0 = saveGame;
   saveGame = function () { if (UI.camp && typeof UI.camp.jy === 'number') return JY.saveNow(); return saveGame0(); };
 
-  // the tool button beside Advance: shown on my turn when no patch is chosen and the tool can be used now
-  var renderDock0 = renderDock;
-  renderDock = function () {
-    renderDock0();
-    try {
-      var ac = $('#acts'); if (!ac || !G || !UI.camp || typeof UI.camp.jy !== 'number') return;
-      var s = 0, id = G.tool && G.tool[s];
-      if (!id || G.over || UI.sel >= 0 || G.pend || !isHuman(swWho(G)) || UI.peek >= 0) return;
-      var ok = swToolOk(G, s);
-      var b = h('button.btn.alt.sm.jytool' + (ok ? '' : '.dim'), { type: 'button', 'data-a': 'jytool', 'data-tool': id, 'aria-disabled': ok ? null : 'true' }, JY.toolName(id));
-      ac.insertBefore(b, ac.firstChild);
-    } catch (e) { console.error(e); }
+  // the tool in my bag lies beside the quilt (on the laptop beside Advance's row): shown on my turn, dim when it cannot be used now
+  var render0 = render;
+  render = function (fit) {
+    render0(fit); var old = $('#jytool'); if (old) old.remove();
+    if (!G || G.over || !UI.camp || !G.tool || !G.tool[0] || UI.sel >= 0 || G.pend || !isHuman(swWho(G)) || UI.peek >= 0) return;
+    var id = G.tool[0], it = JOURNEY.tools.filter(function (x) { return x.id === id; })[0];
+    $('#bd').appendChild(h('button#jytool' + (swToolOk(G, 0) ? '' : '.dim'), { type: 'button', 'data-a': 'jytool', 'data-tool': id, 'aria-label': it.name, 'aria-disabled': swToolOk(G, 0) ? null : 'true' }, h('img', { src: CLOTH.url(it.art, 40), alt: '' }), h('span', it.name.split(' ').pop())));
   };
 
   // the tool card: name, its one sentence, Use it, Not now
   function toolCard(id) {
     closeToolCard();
-    var card = h('div#jytoolcard', { role: 'dialog', 'aria-label': JY.toolName(id) }, h('div.jtc', h('h3', JY.toolName(id)), h('p', JY.toolText(id)), h('div.jtcb', h('button.btn.go', { type: 'button', 'data-a': 'jyuse', 'data-tool': id }, 'Use it'), h('button.btn.alt', { type: 'button', 'data-a': 'jynot' }, 'Not now'))));
+    var card = h('div#jytoolcard', { role: 'dialog', 'aria-label': JY.toolName(id) }, h('div.jtc', h('img', { src: CLOTH.url(JOURNEY.tools.filter(function (x) { return x.id === id; })[0].art, 90), alt: '' }), h('h3', JY.toolName(id)), h('p', JY.toolText(id)), h('div.jtcb', h('button.btn.go', { type: 'button', 'data-a': 'jyuse', 'data-tool': id }, 'Use it'), h('button.btn.alt', { type: 'button', 'data-a': 'jynot' }, 'Not now'))));
     document.body.appendChild(card);
   }
   function closeToolCard() { var c = $('#jytoolcard'); if (c) c.remove(); }
@@ -183,7 +185,7 @@ window.JY = JY;
     if (!G || G.over || G.pend || G.arm) return 'Not now: wait for your turn.';
     if (id === 'square') return G.btn[0] < 3 ? 'Too few buttons: the spare square costs 3.' : 'No empty square to sew on.';
     if (id === 'basket') return G.btn[0] < 1 ? 'Too few buttons: the basket costs 1.' : 'Nothing to move: the basket needs a full ring.';
-    if (id === 'thimble' || id === 'needle') return 'Nothing to buy: no patch fits the thimble price.';
+    if (id === 'thimble' || id === 'needle') return 'Nothing to buy: no patch you could pay or fit.';
     return 'Not now.';
   }
 

@@ -16,12 +16,12 @@ SRC = {'gx-scenario.js': sh('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js
 SRC['journey-story.js'] = os.path.join(S, 'journey-story.js')   # the story of the journey (STORY-JOURNEY.md)
 SRC['cloth.js'] = os.path.join(S, 'cloth.js'); SRC['fabric.js'] = os.path.join(S, 'fabric.js')   # the fabric look
 SRC['journey.json'] = os.path.join(D, 'journey.json'); SRC['journey-core.js'] = os.path.join(S, 'journey-core.js')   # the journey: data, pure progress core, map, table
-SRC['journey-scene.js'] = os.path.join(S, 'journey-scene.js'); SRC['journey-map.js'] = os.path.join(S, 'journey-map.js'); SRC['journey-ui.js'] = os.path.join(S, 'journey-ui.js'); SRC['journey-screens.js'] = os.path.join(S, 'journey-screens.js'); SRC['journey-stall.js'] = os.path.join(S, 'journey-stall.js')
+SRC['journey-scene.js'] = os.path.join(S, 'journey-scene.js'); SRC['journey-map.js'] = os.path.join(S, 'journey-map.js'); SRC['journey-ui.js'] = os.path.join(S, 'journey-ui.js'); SRC['journey-looks.js'] = os.path.join(S, 'journey-looks.js'); SRC['journey-screens.js'] = os.path.join(S, 'journey-screens.js'); SRC['journey-stall.js'] = os.path.join(S, 'journey-stall.js')
 for n in range(1, 9):
     p = os.path.join(S, 'ui%d.js' % n)
     if os.path.exists(p): SRC['ui%d.js' % n] = p
 css = '\n'.join(rd(sh(f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css'))
-SLIM = ('cloth.js', 'fabric.js', 'art.js', 'engine.js', 'ai.js', 'ui1.js', 'ui2.js', 'ui3.js', 'ui4.js', 'journey-core.js', 'journey-scene.js', 'journey-map.js', 'journey-ui.js', 'journey-stall.js')
+SLIM = ('cloth.js', 'fabric.js', 'art.js', 'engine.js', 'ai.js', 'ui1.js', 'ui2.js', 'ui3.js', 'ui4.js', 'journey-core.js', 'journey-scene.js', 'journey-map.js', 'journey-ui.js', 'journey-stall.js', 'journey-looks.js')
 def slim(t):   # these files travel without comments, indents and line ends
     t = re.sub(r'(?m)^\s*/\*(?:(?!\*/)[\s\S])*\*/', '', t); t = re.sub(r'(?m)(^|\s)//\s.*$', '', t); return re.sub(r'\n\s*', '\n', t)
 TOK = r"""('(?:\\.|[^'\\\n])*'|(?<=[(,=] )/(?![ */])(?:\\.|\[[^\]\n]*\]|[^/\\\n])+/\w*|(?<=\()/(?![ */])(?:\\.|\[[^\]\n]*\]|[^/\\\n])+/\w*)"""

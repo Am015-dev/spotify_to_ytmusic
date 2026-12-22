@@ -26,4 +26,19 @@
 /* laptop: no bar over the map, only cloth labels */
 #jymap.wide .jy-bar { background: none; pointer-events: none; font-size: 22px; padding: 12px 18px; height: 80px; } #jymap.wide .jy-bar > * { pointer-events: auto; }
 #jymap.wide .jy-btn { font-size: 20px; min-height: 56px; } #jymap.wide .jy-name { display: none; } #jymap.wide .jy-coins { min-height: 56px; padding: 0 18px; border-radius: 8px; background: #f7eedb var(--cl-cotton); }
-#jymap.wide .jy-card { font-size: 20px; max-width: 560px; }
+#jymap.wide .jy-card { font-size: 23px; max-width: 680px; padding: 30px; gap: 16px; }
+/* the cards of a stop */
+#jymap .jy-card { position: relative; max-height: 100%; overflow-y: auto; } #jymap .jy-card h2 { margin: 0; font-size: 24px; line-height: 1.15; } #jymap .jy-card small { font-size: 14px; }
+#jymap .jy-x { position: absolute; right: -4px; top: -4px; padding: 0; width: 44px; background: none; border: 0; z-index: 1; } #jymap .jy-x svg { width: 24px; fill: none; stroke: #33261f; stroke-width: 3; stroke-linecap: round; }
+#jymap .jy-top { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; padding-right: 30px; box-sizing: border-box; } #jymap .jy-top img { width: 96px; height: 96px; flex: none; }
+#jymap .jy-rule { width: 100%; box-sizing: border-box; padding: 10px 14px; background: #efc66b var(--cl-felt); border-radius: 8px; font-weight: 700; font-size: 18px; box-shadow: 1px 2px 4px #3a241855; } #jymap .jy-rule small { font-weight: 400; }
+#jymap .jy-goals { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 4px; } #jymap .jy-goals li { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+#jymap .jy-goals svg { width: 24px; fill: #e9dcc0; stroke: #a0764c; stroke-width: 1.4; } #jymap .jy-goals .on svg { fill: #e5a83e; stroke: #8a5a1e; } #jymap .jy-new { color: #a83a4a; }
+#jymap .jy-tool { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; min-height: 52px; padding: 6px 12px; text-align: left; font: inherit; color: inherit; border: 2px dashed #a0764c; border-radius: 8px; background: #fffaf0; cursor: pointer; } #jymap .jy-tool img { width: 40px; } #jymap .jy-tool b, #jymap .jy-tool small { display: block; }
+#jymap .jy-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; } #jymap .jy-acts .jy-btn { white-space: nowrap; padding: 0 6px; }
+#jymap .jy-btn.go { background-color: #23706b; color: #fdf6e4; border-image-source: var(--cl-st-cream); font-size: 20px; min-height: 60px; min-width: 200px; } #jymap .jy-dim { color: #5f4a3c; font-size: 15px; } #jymap .jy-pay { font-weight: 700; font-size: 20px; }
+#jymap .jy-piece { position: relative; width: 140px; height: 140px; display: grid; place-items: center; } #jymap .jy-piece:not(.won) canvas { opacity: .35; filter: grayscale(1); }
+#jymap .jy-piece svg { position: absolute; inset: 0; } #jymap .jy-piece rect { fill: none; stroke: #b9473c; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 3 2; clip-path: inset(0); animation: jysew .9s ease-out; } @keyframes jysew { from { clip-path: inset(0 100% 100% 0); } }
+@media (prefers-reduced-motion: reduce) { #jymap .jy-piece rect { animation: none; } }
+#jymap .jy-end { gap: 8px; }
+#jymap.wide .jy-card h2 { font-size: 40px; } #jymap.wide .jy-card small, #jymap.wide .jy-dim { font-size: 19px; } #jymap.wide .jy-rule { font-size: 26px; } #jymap.wide .jy-goals svg { width: 30px; } #jymap.wide .jy-top img { width: 130px; height: 130px; }

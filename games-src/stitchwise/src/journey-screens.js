@@ -4,7 +4,7 @@ var JYS = (function () {
   'use strict';
   var KEY = 'sw_journey', OLD = 'gns-campaign-stitchwise', BAR = 52, N = 30;
   var root = null, bar = null, stage = null, quilt = null, coinsEl = null, stallBtn = null, noteEl = null;
-  var noteT = 0, oldCount = 0, onKey = null, onResize = null, cssDone = false;
+  var noteT = 0, mapCv = null, oldCount = 0, onKey = null, onResize = null, cssDone = false;
 
   function wide() { return innerWidth >= 1024 && innerWidth > innerHeight; }
   function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -51,11 +51,10 @@ var JYS = (function () {
     coinsEl.textContent = '';
     if (window.CLOTH && CLOTH.url) { var im = mk('img'); im.alt = ''; im.src = CLOTH.url('button', 24); coinsEl.appendChild(im); }
     coinsEl.appendChild(document.createTextNode(String(st.coins || 0)));
-    if (stallBtn) stallBtn.hidden = !window.JYSTALL;
   }
 
   // the world: the map drawn at its scale, stops as transparent buttons, the quilt on the map (laptop) or fixed at the right (phone)
-  function buildMap(st) {
+  function buildMap(st, fresh) {
     if (!stage) return;
     stage.textContent = '';
     if (quilt) { quilt.remove(); quilt = null; }
@@ -65,7 +64,8 @@ var JYS = (function () {
     if (W) { world.style.left = (innerWidth - S[0] * s) / 2 + 'px'; world.style.top = (innerHeight - S[1] * s) + 'px'; }
     stage.appendChild(world);
     var cv = mk('canvas'); world.appendChild(cv);
-    JYMAP.draw(cv, W, st, { w: S[0] * s, live: true, sew: null });
+    mapCv = { cv: cv, W: W, w: S[0] * s };
+    JYMAP.draw(cv, W, st, { w: mapCv.w, live: true, sew: fresh ? 0 : null });
 
     var nx = JYC.next(st), d = Math.max(44, 46 * s), nextSpot = null;
     JYMAP.spots(W).forEach(function (p) {
@@ -98,18 +98,67 @@ var JYS = (function () {
     card(i);
   }
 
-  // a stop: for now the stop is played at once (step 7 adds its card)
+  // ---------- windows over the map
+  function win(cls) {
+    var w = mk('div', 'jy-win'), box = mk('div', 'jy-card ' + (cls || '')); w.setAttribute('role', 'dialog'); w.appendChild(box); root.appendChild(w); box.close = function () { w.remove(); }; return box;
+  }
+  function btn(txt, f, cls) { var b = mk('button', 'jy-btn' + (cls ? ' ' + cls : ''), txt); b.type = 'button'; b.onclick = f; return b; }
+  function closeX(box, f) { var b = btn('', f || box.close, 'jy-x'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'; b.setAttribute('aria-label', 'Close'); box.appendChild(b); }
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8z"/></svg>';
+  function goals(i, have, fresh) { // three lines: won, first goal, second goal
+    var ul = mk('ul', 'jy-goals'); ['Win'].concat(JOURNEY.stops[i].goals.map(function (g) { return g.t; })).forEach(function (t, k) {
+      var on = have >> k & 1, li = mk('li', on ? 'on' : ''); li.innerHTML = STAR; li.appendChild(mk('span', null, t)); if (fresh >> k & 1) li.appendChild(mk('b', 'jy-new', 'new')); ul.appendChild(li); });
+    return ul;
+  }
+  function begin(i, opt) { // the scene the first time, then the game
+    var st = prog(), go = function () { hide(); JY.play(i, opt); };
+    if (st.seen >> i & 1) return go();
+    st.seen |= 1 << i; JY.save(st); STORY.play(sid(i), 'before', go);
+  }
   function card(i) {
-    hide();
-    if (!JY.play(i)) showStart();
+    var st = prog(), S = JOURNEY.stops[i], C = JOURNEY.cast[S.rival], P = JYC.setup(st, i, {}), e = st.done[i], box = win('jy-stopcard'), top = mk('div', 'jy-top'), im = mk('img');
+    closeX(box); im.src = CLOTH.url('doll:' + S.rival, 110); im.alt = ''; top.appendChild(im);
+    var t = mk('div'); t.appendChild(mk('small', null, 'Stop ' + (i + 1) + (S.boss ? ', the champion here' : ''))); t.appendChild(mk('h2', null, S.name)); t.appendChild(mk('p', null, C.name + '. ' + C.plays)); top.appendChild(t); box.appendChild(top);
+    var ru = mk('div', 'jy-rule'); if (S.rule) ru.appendChild(mk('small', null, 'Rule for both')); ru.appendChild(mk('p', null, S.text)); box.appendChild(ru);
+    box.appendChild(goals(i, e ? e.s : 0, 0));
+    var own = JOURNEY.tools.filter(function (x) { return st.own[x.id]; });
+    if (own.length && !(S.rule && S.rule.tool)) {
+      var tb = mk('button', 'jy-tool'), show = function () { var it = own.filter(function (x) { return x.id === st.tool; })[0]; tb.textContent = ''; if (it) { var p = mk('img'); p.src = CLOTH.url(it.art, 40); p.alt = ''; tb.appendChild(p); } var d = mk('span'); d.appendChild(mk('b', null, it ? it.name : 'No tool')); d.appendChild(mk('small', null, it ? it.text : 'Tap to take one along.')); tb.appendChild(d); };
+      tb.type = 'button'; tb.onclick = function () { var k = own.map(function (x) { return x.id; }).indexOf(st.tool) + 1; st.tool = k < own.length ? own[k].id : null; JY.save(st); show(); }; show(); box.appendChild(tb);
+    }
+    var a = mk('div', 'jy-acts'); a.appendChild(btn('Play', function () { begin(i); }, 'go'));
+    if (st.seen >> i & 1) a.appendChild(btn('Watch the scene', function () { STORY.play(sid(i), 'before', function () { }); }));
+    box.appendChild(a); box.appendChild(mk('p', 'jy-dim', P.first ? C.nick ? C.nick + ' starts.' : C.name + ' starts.' : 'You start.'));
+  }
+  // the end of a stop, over the map. r = result of JYC.finish, sc = swStats of my quilt
+  function end(i, r, sc, nick) {
+    var walkedNew = r.first; map(walkedNew); var st = prog(), last = i === N - 1, box = win('jy-end'), nx = i + 1, leave = function (then) { box.close(); if (walkedNew) { walkedNew = false; sew(then); } else if (then) then(); }; closeX(box, function () { leave(); });
+    box.appendChild(mk('h2', null, r.won ? 'You win by ' + sc.margin : sc.margin ? nick + ' wins by ' + -sc.margin : 'A draw: ' + nick + ' got home first')); box.appendChild(mk('p', null, 'You ' + sc.score + ', ' + nick + ' ' + (sc.score - sc.margin)));
+    if (last && r.won) { var q = mk('canvas'); drawQuilt(st, q, Math.min(420, innerWidth - 110)); box.appendChild(q); box.appendChild(mk('p', null, JYC.count(st) === N ? 'The quilt is whole again.' : 'The way is walked. ' + (N - JYC.count(st)) + ' pieces still wait for you.')); }
+    else {
+      var w = mk('div', 'jy-piece' + (r.won ? ' won' : '')), px = 132, bl = STORY.block(sid(i), px); if (bl.style) bl.style.width = bl.style.height = px + 'px'; w.appendChild(bl);
+      if (r.won) w.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 140 140" aria-hidden="true"><rect x="3" y="3" width="134" height="134" rx="5" pathLength="100"/></svg>'); box.appendChild(w); if (!r.won) box.appendChild(mk('p', 'jy-dim', st.done[i].w >= 0 ? 'The piece is yours already.' : 'Not yet yours.'));
+    }
+    box.appendChild(goals(i, r.stars, r.fresh)); if (r.coins) box.appendChild(mk('p', 'jy-pay', '+' + r.coins + ' coins'));
+    var a = mk('div', 'jy-acts'), a2 = mk('div', 'jy-acts');
+    if (r.won) { if (!last) a.appendChild(btn('Next stop', function () { leave(function () { card(nx); }); }, 'go')); }
+    else { a.appendChild(btn('Try again', function () { hide(); JY.play(i); }, 'go')); a2.appendChild(btn('Easier', function () { hide(); JY.play(i, { easier: true }); })); }
+    a2.appendChild(btn('Map', function () { leave(); })); a2.appendChild(btn('Stall', stall));
+    if (r.canGo && !last) { a2.insertBefore(btn('Go on', function () { leave(function () { card(nx); }); }), a2.firstChild); box.appendChild(mk('p', 'jy-dim', 'You can go on and come back for the piece.')); }
+    if (a.firstChild) box.appendChild(a); box.appendChild(a2);
+  }
+  function sew(then) { // the new part of the way, once
+    var t0 = performance.now(), dur = GX.animMs ? GX.animMs(1200) : 1200, st = prog(), m = mapCv, nx = JYMAP.spots(m.W)[Math.min(N - 1, JYC.next(st) < 0 ? N - 1 : JYC.next(st))];
+    if (!m.W) stage.scrollTo({ top: nx.y * m.w / JYMAP.size(false)[0] - innerHeight / 2 + BAR / 2, behavior: dur ? 'smooth' : 'auto' });
+    (function step() { if (!root || mapCv !== m) return; var k = dur ? Math.min(1, (performance.now() - t0) / dur) : 1; JYMAP.draw(m.cv, m.W, st, { w: m.w, live: true, sew: k < 1 ? k : null }); if (k < 1) requestAnimationFrame(step); else if (then) then(); })();
   }
 
   // the quilt window: the quilt large, its pieces and stars, and the level for the whole journey
   function openQuilt() {
     if (!root) return;
-    var st = prog(), win = mk('div', 'jy-win'), box = mk('div', 'jy-card');
+    var st = prog(), box = win(); closeX(box);
     var big = mk('canvas');
-    drawQuilt(st, big, Math.min(340, innerWidth - 80));
+    drawQuilt(st, big, wide() ? 480 : innerWidth - 90);
     box.appendChild(big);
     box.appendChild(mk('p', null, JYC.count(st) + ' of ' + N + ' pieces won. ' + JYC.stars(st) + ' of ' + (N * 3) + ' stars.'));
     var seg = mk('div', 'jy-seg');
@@ -121,17 +170,12 @@ var JYS = (function () {
       };
       seg.appendChild(b);
     });
-    box.appendChild(seg);
-    var close = mk('button', 'jy-btn', 'Close'); close.type = 'button';
-    close.onclick = function () { win.remove(); };
-    box.appendChild(close);
-    win.appendChild(box);
-    root.appendChild(win);
+    box.appendChild(mk('p', null, 'How well do the others play?')); box.appendChild(seg);
   }
 
   function hide() {
     if (root) root.remove();
-    root = null; bar = stage = quilt = coinsEl = stallBtn = noteEl = null;
+    root = mapCv = null; bar = stage = quilt = coinsEl = stallBtn = noteEl = null;
     clearTimeout(noteT);
     if (onKey) window.removeEventListener('keydown', onKey);
     if (onResize) window.removeEventListener('resize', onResize);
@@ -141,7 +185,8 @@ var JYS = (function () {
   function back() { hide(); showStart(); }
 
   // the journey map as a screen over the page
-  function map() {
+  function stall() { JYSTALL.open(prog(), function (s) { JY.save(s); refreshBar(s); }); }
+  function map(fresh) {
     if (root) return;
     cssOnce();
     var st = prog();
@@ -154,11 +199,7 @@ var JYS = (function () {
     var nm = mk('span', 'jy-name', JOURNEY.title || 'Journey');
     coinsEl = mk('span', 'jy-coins');
     stallBtn = mk('button', 'jy-btn', 'Stall'); stallBtn.type = 'button';
-    stallBtn.onclick = function () {
-      if (!window.JYSTALL) return;
-      var cur = prog();
-      JYSTALL.open(cur, function (s) { JY.save(s); refreshBar(s); });
-    };
+    stallBtn.onclick = stall;
     bar.appendChild(backBtn); bar.appendChild(nm); bar.appendChild(coinsEl); bar.appendChild(stallBtn);
     root.appendChild(bar);
 
@@ -169,10 +210,10 @@ var JYS = (function () {
     document.body.appendChild(root);
 
     refreshBar(st);
-    buildMap(st);
+    buildMap(st, fresh);
     if (oldCount > 0) { note('Your old story counts: ' + oldCount + ' stops are done.', 4000); oldCount = 0; }
 
-    onKey = function (e) { if (e.key === 'Escape') back(); };
+    onKey = function (e) { if (e.key !== 'Escape' || document.getElementById('jystall')) return; var w = root.querySelector('.jy-win'); if (w) w.querySelector('.jy-x').click(); else back(); };
     window.addEventListener('keydown', onKey);
     onResize = function () {
       if (!root) return;
@@ -190,5 +231,5 @@ var JYS = (function () {
     return 'Stop ' + (k + 1) + ' of ' + N + ': ' + stopName(k);
   }
 
-  return { map: map, card: card, quilt: openQuilt, titleLine: titleLine, prog: prog, hide: hide };
+  return { map: map, card: card, end: end, sid: sid, quilt: openQuilt, titleLine: titleLine, prog: prog, hide: hide };
 })();

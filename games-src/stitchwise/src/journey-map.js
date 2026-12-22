@@ -165,8 +165,8 @@
   function drawWay(g, wide, walk, sew) {
     var secs = sections(wide), walked = [], ahead = [];
     secs.forEach(function (s, k) {
-      if (k < walk - 1) walked.push(s);
-      else if (k === walk - 1 && sew != null) { // the newest section, sewn only to the share sew
+      if (k < walk - 1 || k === walk - 1 && sew == null) walked.push(s); // the thread reaches the stop I am on
+      else if (k === walk - 1) { // the newest section, sewn only to the share sew
         var cut = Math.max(2, Math.round(s.length * Math.max(0, Math.min(1, sew)))); walked.push(s.slice(0, cut)); ahead.push(s.slice(cut - 1));
       } else ahead.push(s);
     });
