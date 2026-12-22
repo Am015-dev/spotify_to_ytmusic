@@ -322,11 +322,10 @@ async function sweepTo(w) {
     el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.3)', opacity: 0 }], { duration: 300, delay: i * 20, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'forwards' }); });
   await wait(300 + els.length * 20);
 }
-// a job done or broken gets its own beat: the chip pops with a ring and a big word rises from its owner
+// a job done or broken gets its own beat: the chip pops with a ring
 function jobBeat(jb) {
   for (const j of jb) {
-    const ok = j.st > 0, own = G.tasks[j.i] && G.tasks[j.i].owner;
-    if (own != null && own >= 0) floatAt(own, ok ? 'Job done!' : 'Job broken', ok ? 'jobok' : 'jobbad');
+    const ok = j.st > 0;   // the line says it in words, the chip shows it
     if (!ANIM || !document.body.animate) continue;   // job chips are DOM on both tables
     document.querySelectorAll('[data-job="' + j.i + '"], [data-a="job"][data-i="' + j.i + '"]').forEach(el => el.animate([{ transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(0,0,0,0)' }, { transform: 'scale(1.35)', boxShadow: '0 0 0 6px ' + (ok ? 'rgba(80,220,140,.85)' : 'rgba(240,80,80,.85)') }, { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(0,0,0,0)' }], { duration: 700, easing: 'ease-out' }));
   }
