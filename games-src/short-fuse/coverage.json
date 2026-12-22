@@ -251,9 +251,9 @@
      "what": "Rule stickers (spots A, B, C in the rule book)",
      "published": 3,
      "ours": 3,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "all three effects built; B and A tested (R100, R124); no test that double cards stay out before job 55"
+     "note": "test logic-test.js R100 R124 R164"
     },
     {
      "what": "Resealable bags",
@@ -274,10 +274,10 @@
     {
      "what": "Audio tracks of the sound jobs (19, 30, 42, 54, 66)",
      "published": 5,
-     "ours": 0,
+     "ours": 5,
      "state": "ours",
      "source": "PHOTO",
-     "note": "our own timed text prompts, taken from a machine transcription of moderate accuracy"
+     "note": "five told jobs in our own words: device voice, a sound for each event, a card with the text; the printed recordings are not ours to use"
     },
     {
      "what": "Job 1: Boot Camp I",
@@ -315,25 +315,25 @@
      "what": "Job 5: Field Day Two",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "no test of its wire mix (R7 only starts it at 2-5 players)"
+     "note": "test logic-test.js R158"
     },
     {
      "what": "Job 6: Field Day Three",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "no test of its wire mix (R7 only starts it at 2-5 players)"
+     "note": "test logic-test.js R159"
     },
     {
      "what": "Job 7: Last Lesson",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "no test of its wire mix (R7 only starts it at 2-5 players)"
+     "note": "test logic-test.js R160"
     },
     {
      "what": "Job 8: Graduation",
@@ -427,9 +427,9 @@
      "what": "Job 19: Cave Lair",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+     "note": "told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168"
     },
     {
      "what": "Job 20: Odd One Out",
@@ -475,9 +475,9 @@
      "what": "Job 25: Big Ears",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "no test; the \"no numbers out loud\" rule has nothing to enforce on screen"
+     "note": "the crew signs its numbers, no caption says one; test logic-test.js R161"
     },
     {
      "what": "Job 26: Dwindling Options",
@@ -515,9 +515,9 @@
      "what": "Job 30: No Brakes",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+     "note": "told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168"
     },
     {
      "what": "Job 31: Handicap",
@@ -611,9 +611,9 @@
      "what": "Job 42: Big Top",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+     "note": "told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168"
     },
     {
      "what": "Job 43: Robo-Pal",
@@ -707,9 +707,9 @@
      "what": "Job 54: Red Tide",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "timed text prompts in place of the sound track; timing from machine transcription; music-only stretches unknown"
+     "note": "told aloud over its own sounds, clock and crew wait; timings from a machine transcription; seven leaks heard, so four reds stay in the pile; test logic-test.js R168"
     },
     {
      "what": "Job 55: Dare Board",
@@ -803,17 +803,17 @@
      "what": "Job 66: Bunker Showdown",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "timed text prompts in place of the sound track; timing from machine transcription"
+     "note": "told aloud over its own sounds, clock and crew wait; timings from a machine transcription; test logic-test.js R168"
     },
     {
      "what": "Per-job two-player wire mixes and removed equipment",
-     "published": "not public",
-     "ours": "built",
-     "state": "part",
+     "published": 33,
+     "ours": 33,
+     "state": "in",
      "source": "PHOTO",
-     "note": "built from the card scans (MISSION_SETUP); no test compares every job with the card"
+     "note": "every job whose card gives a two-player line; test logic-test.js R162 R163"
     }
    ],
    "rules": [
@@ -947,8 +947,8 @@
     },
     {
      "rule": "Info tokens run short (official answer)",
-     "state": "part",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R165",
      "source": "BOOK",
      "note": "engine takes tokens from a supply; no test of the empty-supply case"
     },
@@ -1003,8 +1003,8 @@
     },
     {
      "rule": "Value-probe card (two values) combines with two-, three-wire or whole-stand probe",
-     "state": "part",
-     "test": "logic-test.js R108",
+     "state": "in",
+     "test": "logic-test.js R108 R166",
      "source": "BOOK",
      "note": "two-wire pairing tested; no test with the three-wire or whole-stand probe"
     },
@@ -1034,22 +1034,22 @@
     },
     {
      "rule": "Red handling and miss token for three-wire and whole-stand probes",
-     "state": "part",
+     "state": "ours",
      "test": "logic-test.js R111 R112",
      "source": "BOOK",
      "note": "our extension of the two-wire ruling"
     },
     {
      "rule": "No talking about hands, memory or guesses; tactics and reminders allowed",
-     "state": "part",
+     "state": "ours",
      "test": "",
      "source": "BOOK",
-     "note": "no test; no chat on screen, computer players use only public facts (game/hidden-test.js)"
+     "note": "the page has no chat; computer players use only public facts (game/hidden-test.js)"
     },
     {
      "rule": "Jobs may be played in any order (recommended in order); retry after failure with a new deal",
-     "state": "part",
-     "test": "logic-test.js R27",
+     "state": "in",
+     "test": "logic-test.js R27 R167",
      "source": "BOOK",
      "note": "no test of free job choice"
     },
@@ -1063,9 +1063,9 @@
     {
      "rule": "Sound jobs can be played with the recording (web code on the card)",
      "state": "ours",
-     "test": "",
+     "test": "logic-test.js R168",
      "source": "BOOK",
-     "note": "our own text prompts; see jobs 19, 30, 42, 54, 66"
+     "note": "told by the page itself, no phone or code needed; our own words and sounds"
     },
     {
      "rule": "Solo play (not in the rule book)",
