@@ -41,7 +41,7 @@
 "voss: Then I will get my hat. | -voss<"]},
 "end":{"bg":"tower","cast":"kade@18 ines@42 ravi@62 pell@86","lines":[
 "ines: Eight names and one free line. I thought that line was for me. | ines!point",
-"kade: The best pilots? No. It is a list of people who came to ask me down again. | kade!shake",
+"kade: The best pilots? No. It is a list of people who climbed up here to ask me down. | kade!shake",
 "kade(sad): Eight came. I was waiting for the one who threw me out.",
 "voss: Fuel? | +voss@32 voss>mug",
 "kade: Hedda. That is thirty-one years of coffee you owe me. | kade!hips",
@@ -63,7 +63,7 @@
 "won":["molly: Down in one piece! Pell too, I think.","tape: Two thousand feet. Nicely done, Kestrel. | -pell> +tape@58","ravi: That was not Molly. Molly never says nicely. | ravi!shrug"],
 "close":"molly: One good bounce and two bad ones. Welcome!","big":"molly(oh): That was so smooth, I spilt nothing. | molly>mug",
 "lost":"molly: Have another go. I will say I was pouring. | molly>mug"},
-"c7":{"foe":"nell","bg":"city","cast":"ines@16 ravi@38 voss@60 nell@84","before":[
+"c7":{"foe":"nell","bg":"city","cast":"ines@16 ravi@38 voss@60 nell@84","after":"ines@16 ravi@39 nell@82","before":[
 "voss: From here on, my rule. You plan first. Then you roll, and then not a word. | voss!point",
 "ravi(oh): Not even bless you?",
 "voss: Not even that. | -voss>",

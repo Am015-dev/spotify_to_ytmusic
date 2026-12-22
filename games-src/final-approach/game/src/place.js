@@ -81,5 +81,5 @@ window.FA_PLACE = (function () {
     extra: [[1500, at(196, 1500, .6, F.stump())]],
     weather: at(190, 1868, .7, F.cloud('#8793a8', .9)) + rain(140, 1876, 90, 50, 10) + at(212, 1640, .6, F.cloud('#7c89a1', .9)) + rain(170, 1650, 80, 40, 9) + at(206, 1392, .6, F.cloud('#7c89a1', .9)) + at(60, 60, .8, F.cloud('#fff', .95)) + at(350, 20, .7, F.cloud('#fff', .9)) + flakes(0, 20, 402, 440, 50) + at(200, 2440, .55, F.cloud('#fff3ea', .9))
   });
-  return { wide, tall };
+  return { wide, tall, MARK };
 })();

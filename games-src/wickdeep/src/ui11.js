@@ -102,7 +102,10 @@
     }
     if (isDesk()) {   // whole cards in rows beside the board; the picture goes when the rows would not fit the panel's height
       var cols = Math.min(fan.clientWidth < 480 ? 3 : n > 6 ? 4 : 3, Math.max(3, n)), db = $('dockbody'), fp = $('foeplan'), room = db.getBoundingClientRect().bottom - fan.getBoundingClientRect().top - 8 - (fp && fp.parentNode === db ? fp.offsetHeight + 12 : 0);
-      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); fan.style.setProperty('--art', Math.round(Math.max(50, Math.min(170, room / Math.ceil(n / cols) - 200))) + 'px'); WDHAND.arc(fan); return;
+      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); fan.style.setProperty('--art', Math.round(Math.max(50, Math.min(170, room / Math.ceil(n / cols) - 200))) + 'px');
+      // the cards tell how tall they really are: smaller pictures until the last row stands in the panel, no pictures when that is not enough
+      for (var t = 0, over; t < 3 && (over = fan.getBoundingClientRect().top + fan.scrollHeight - db.getBoundingClientRect().bottom + 8) > 0 && !fan.classList.contains('slimc'); t++) { var art = parseInt(fan.style.getPropertyValue('--art'), 10) - Math.ceil(over / Math.ceil(n / cols)); if (art < 34) fan.classList.add('slimc'); else fan.style.setProperty('--art', art + 'px'); }
+      WDHAND.arc(fan); return;
     }
     fan.classList.remove('dk', 'slimc');
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);

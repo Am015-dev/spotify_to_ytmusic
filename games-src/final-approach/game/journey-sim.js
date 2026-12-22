@@ -17,7 +17,7 @@ const rate = (c, h) => { let w = 0; for (let i = 0; i < N; i++) w += fly(c, h, i
 for (const n of pick) {
   const c = C[n - 1];
   if (!fit) { console.log(String(n).padStart(2), c.setup.scenario, c.title.padEnd(26), LV.map(l => l + ' ' + String(Math.round(100 * rate(c, J.helpOf(c, l)))).padStart(3) + '%').join('  ')); continue; }
-  const lad = J.ladder(c), pts = []; for (let k = 0; k < lad.length; k += 2) { pts.push([k, rate(c, lad[k])]); if (pts[pts.length - 1][1] > .95) break; }
+  const lad = J.ladder(c), pts = []; for (let k = 0; k < lad.length; k += 2) { pts.push([k, rate(c, lad[k])]); if (pts[pts.length - 1][1] > Math.min(.96, J.goal(n) + .22)) break; }
   let best = null; for (let a = -9; a < 5; a += .1) for (let b = 0; b < 1.2; b += .02) { let e = 0; for (const [k, y] of pts) { const p = 1 / (1 + Math.exp(-a - b * k)); e -= y * Math.log(p) + (1 - y) * Math.log(1 - p); } if (!best || e < best[0]) best = [e, a, b]; }
   const goal = J.goal(n), at = t => { let q = 0, d = 9; for (let k = 0; k < lad.length; k++) { const p = 1 / (1 + Math.exp(-best[1] - best[2] * k)); if (Math.abs(p - t) < d - 1e-6) { d = Math.abs(p - t); q = k; } } return q; };
   console.log(n, c.setup.scenario, JSON.stringify([goal + .15, goal, goal - .15].map(at)), pts.map(p => p[0] + ':' + Math.round(p[1] * 100)).join(' '));

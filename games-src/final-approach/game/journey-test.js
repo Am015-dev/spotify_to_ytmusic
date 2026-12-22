@@ -10,7 +10,7 @@ async function page(b, W, H) {
   const touch = W < 600, c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: touch, isMobile: touch }), p = await c.newPage(), at = W + ': ';
   const T = { c, p, touch, W, ok: (x, m) => { n++; if (!x) { bad++; console.log('  FAIL ' + at + m); } }, J: (f, a) => p.evaluate(f, a), tap: s => touch ? p.tap(s) : p.click(s), txt: s => p.textContent(s) };
   p.on('pageerror', e => T.ok(false, 'page error ' + e.message)); p.setDefaultTimeout(20000);
-  T.skip = async () => { for (let i = 0; i < 6; i++) { if (!(await T.J(() => typeof GXS !== 'undefined' && !!GXS.now))) return; await T.J(() => GXS.close()); await p.waitForTimeout(80); } };
+  T.skip = async () => { for (let i = 0; i < 6; i++) { if (!(await T.J(() => !!GXStory.now))) return; await T.J(() => GXStory.close()); await p.waitForTimeout(80); } };
   T.save = (k, o) => T.J(([k, o]) => { const ch = {}; GXC.data().chapters.slice(0, k).forEach(q => ch[q.id] = { beaten: true, stars: 2 }); localStorage.setItem('gns-campaign-approach', JSON.stringify(Object.assign({ v: 1, ch, unlocked: [], last: null, route: 1 }, o || {}))); GXC.open(); }, [k, o]);
   await p.goto('http://127.0.0.1:' + srv.address().port + '/', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#start [data-a=camp]'); return T;
 }
@@ -23,7 +23,7 @@ async function screens(b, W, H) {
   const end = win => J(win => { G.result = { win, why: win ? 'landed' : 'speed', msg: '', checks: {} }; G.phase = 'over'; UI.overShown = true; campFinish(); }, win), card = async () => { await p.waitForTimeout(250); await T.skip(); await p.waitForSelector('.gxj-card'); return txt('.gxj-card'); };
   for (let k = 0; k < 2; k++) { await end(false); ok(/Not this time/.test(await card()), 'lost: says so'); ok(!!(await p.$('.gxj-row .gxj-sec:has-text("Easier")')) === (k === 1), 'easier try only after 2 losses'); ok(!!(await p.$('.gxj-row .gxj-sec:has-text("Go on")')) === (k === 1), 'Go on only after 2 losses'); if (!k) { await tap('.gxj-row .gxj-go'); await p.waitForFunction(() => campOn() && G && !G.result); } }
   await tap('.gxj-row .gxj-sec:has-text("Go on")'); await p.waitForSelector('.gxj-card h3:has-text("Lights on the River")'); await tap('.gxj-x'); ok(/Stop 2/.test(await txt('.gxj-call')), 'went on to stop 2'); ok(await J(() => GXC.progress().ch.c6.stars === 0), 'without a star');
-  await J(() => { GXJ.card(GXC.data().chapters[0]); }); await tap('.gxj-row .gxj-go'); await p.waitForTimeout(200); await T.skip(); await p.waitForFunction(() => campOn() && G && !G.result); await end(true); ok(/Stop 1 done/.test(await card()) && /3 more/.test(await txt('.gxj-card')), 'won later: done, miles'); ok(await J(() => GXC.progress().ch.c6.beaten && !GXC.progress().ch.c6.skipped && GXC.progress().ch.c6.lv === 'medium'), 'saved with its level');
+  await J(() => { GXJ.card(GXC.data().chapters[0]); }); await tap('.gxj-row .gxj-go'); await p.waitForTimeout(200); await T.skip(); await p.waitForFunction(() => campOn() && G && !G.result); await end(true); ok(/Stop 1 done/.test(await card()) && /3 more/.test(await txt('.gxj-card')), 'won later: done, miles'); ok(await J(() => GXC.progress().ch.c6.beaten && !GXC.progress().ch.c6.passed && GXC.progress().ch.c6.lv === 'medium'), 'saved with its level');
   // the check flight: landed, but tilted too far, does not count
   ok(await J(() => { const c = campStop('c10'); return !FAJ.won({ result: { win: true }, used: { maxTilt: 2 } }, c) && FAJ.won({ result: { win: true }, used: { maxTilt: 1 } }, c); }), 'the Chief\'s check');
   // the 15-chapter save: up to Down Into the Bowl
@@ -41,12 +41,12 @@ async function screens(b, W, H) {
 }
 async function fly(b, W, H, stop) {
   const T = await page(b, W, H), { p, ok, J } = T, me = await J(k => GXC.data().chapters[k - 1].setup.role || 0, stop), name = 'flight ' + stop + ': ';
-  await T.save(stop - 1); await T.tap('.gxj-call .gxj-go'); await T.tap('.gxj-row .gxj-go'); await p.waitForTimeout(400); await T.skip(); await p.waitForFunction(() => campOn() && G && !G.result); await J(s => { UI.seed = s; }, 5);
+  await J(([k, s]) => { GXC.data().chapters[k - 1].setup.seed = s; }, [stop, +process.env.SEED || 5]); await T.save(stop - 1); await T.tap('.gxj-call .gxj-go'); await T.tap('.gxj-row .gxj-go'); await p.waitForTimeout(400); await T.skip(); await p.waitForFunction(() => campOn() && G && !G.result);
   const tapEl = async sel => { const r = await J(s => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); if (!q.width) return null; const x = q.left + q.width / 2, y = q.top + q.height / 2, t = document.elementFromPoint(x, y); return { x, y, ok: !!t && (t === e || e.contains(t) || t.contains(e)) }; }, sel); if (!r || !r.ok) return false; if (T.touch) await p.touchscreen.tap(r.x, r.y); else await p.mouse.click(r.x, r.y); return true; };
   let last = Date.now(), sig = '', taps = 0, shot = 0;
   for (let k = 0; k < 1500; k++) {
     const s = await J(me => ({ res: !!G.result, ph: G.phase, turn: G.turn, round: G.round, pend: G.pend && G.pend.h, ps: G.pend && G.pend.d && G.pend.d.seat, rdy: G.ready[me], placed: Object.keys(G.slots).length, say: [...document.querySelectorAll('#acts [data-a=say]')].length, un: FA.unusedDice(G, me).length, over: ['.fa-goal [data-ro=go]', '.fa-ro [data-ro=go]', '.gxh-ok'].find(q => { const e = document.querySelector(q); return e && e.getBoundingClientRect().width; }) || null }), me);
-    if (s.res) break; const q = JSON.stringify(s); if (q !== sig) { sig = q; last = Date.now(); } else if (Date.now() - last > 20000) { ok(false, name + 'stuck ' + q); break; }
+    if (s.res) break; const q = JSON.stringify(s); if (q !== sig) { sig = q; last = Date.now(); } else if (Date.now() - last > 20000) { ok(false, name + 'stuck ' + q); await p.screenshot({ path: path.join(SHOTS, 'stuck-' + stop + '-' + W + '.png') }); console.log(await J(me => JSON.stringify([UI.sel, UI.cof, UI.busy, UI.hold, FA.AI.move(G, me, 'normal', { noMC: true }), G.dice[me], (document.querySelector('#toast') || {}).textContent, (document.querySelector('#prompt') || {}).textContent]), me)); break; }
     if (s.over) { await tapEl(s.over); await p.waitForTimeout(200); continue; }
     if (s.ph === 'brief' && !s.rdy) { if (stop === 14) ok(!s.say, name + 'nobody plans'); if (await tapEl('#acts [data-a=ready]')) taps++; await p.waitForTimeout(250); continue; }
     if (s.pend === 'rr') { await tapEl('#acts [data-a=rrpick]'); await p.waitForTimeout(300); continue; }

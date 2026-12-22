@@ -18,21 +18,20 @@ function campMetrics(g) {
   return { won: !!(g.result && g.result.win), maxTilt: u.maxTilt || 0, coffee: g.coffee, rerolls: g.rrHand, fuel: g.pl.kero, coffeeSpent: u.coffeeSpend || 0, radio: u.radioClear || 0, brakeMargin: g.landSpeed >= 0 ? (g.landBrake >= 0 ? g.landBrake : FA.brakeVal(g)) - g.landSpeed : 0 };
 }
 function campStart(def) {
-  const s = def.setup; UI.seed = null; closeRS(); try { GX.close(); } catch (e) { }
+  const s = def.setup; UI.seed = s.seed == null ? null : s.seed; closeRS(); try { GX.close(); } catch (e) { }
   newGame('vs', { scenario: s.scenario, role: s.role || 0, level: 'normal', abil: s.abil || [], camp: def, tipsOff: !def.hints });
   UI.camp = def; UI.coach.level = def.hints ? 'full' : 'off'; toast(def.goal.text);
 }
-// after the landing: what happened is told first, then the kit's card shows what it earned
-function campFinish() {
-  const def = UI.camp, g = G, won = FAJ.won(g, def), m = campMetrics(g), n = won ? 1 + def.stars.slice(1).filter(x => GXC.testStar(x.test, m)).length : 0;
-  const hg = hangar(), got = won ? def.boss ? 5 : 3 : 1; hg.miles += got; hangarSave(hg);
-  campTell(def.id, won ? 'won' : 'lost', n === 3 ? 'big' : n === 1 && m.brakeMargin === 0 ? 'close' : '').then(() => { try { GXC.finish(g); const l = document.querySelector('.gxj-card dl'); if (l) l.insertAdjacentHTML('beforeend', '<dt>Miles</dt><dd>' + got + ' more, ' + hg.miles + ' in all</dd>'); } catch (e) { console.error(e); } });
+function campFinish() { try { GXC.finish(G); } catch (e) { console.error(e); } }
+// after the landing: what happened is told first (the shared stage), then the card shows what it earned
+function campAfter(def, r) {
+  const hg = hangar(), got = r.won ? def.boss ? 5 : 3 : 1; hg.miles += got; hangarSave(hg);
+  return CAMP_TELL.afterStop(def, r).then(() => { setTimeout(() => { const l = document.querySelector('.gxj-card dl'); if (l) l.insertAdjacentHTML('beforeend', '<dt>Miles</dt><dd>' + got + ' more, ' + hg.miles + ' in all</dd>'); }, 0); });
 }
 function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); GXC.open(); }
 function campOn() { return !!(UI.camp && typeof GXC !== 'undefined' && GXC.active()); }
 { const _ng = newGame; newGame = function (mode, o) { if (!(o && o.camp)) UI.camp = null; return _ng.apply(this, arguments); }; }
-// the acted scenes run on the shared stage (shell/gx-story.js)
-function campTell(id, phase, how) { return new Promise(done => { if (typeof GXS === 'undefined' || !GXS.play) return done(); GXS.play(id, phase, done, how); }); }
+const CAMP_TELL = GXStory.hooks({ how: (def, r) => r.stars === 3 ? 'big' : r.stars === 1 && campMetrics(G).brakeMargin === 0 ? 'close' : '' });
 
 // ---- the hangar: miles, three paint jobs, three pieces of kit
 const PAINT = { blue: { name: 'Mail blue', c: '#2f6fd0', miles: 0 }, orange: { name: 'Ravi orange', c: '#e07a1f', miles: 8 }, rose: { name: 'Harbour rose', c: '#d0577b', miles: 8 }, green: { name: 'Lake green', c: '#2f8f74', miles: 10 } };
@@ -50,7 +49,7 @@ function campHangar() {
 }
 // ---- the tape: one piece for every landing, played as one talk
 function campTape() {
-  const P = GXC.progress(), T = window.FA_STORY.tape, L = window.CAMPAIGN.chapters, got = c => { const s = P.ch[c.id]; return s && s.beaten && !s.skipped; }, n = L.filter(got).length, known = got(campStop('c13'));
+  const P = GXC.progress(), T = window.FA_STORY.tape, L = window.CAMPAIGN.chapters, got = c => { const s = P.ch[c.id]; return s && s.beaten && !s.passed; }, n = L.filter(got).length, known = got(campStop('c13'));
   const two = c => T[c.id].length > 1;
   GXJ.sheet('The tape', `<h3>The tape</h3><p class="gxj-line fa-x">${n ? n + ' of ' + L.length + ' pieces.' : 'Empty.'} Every landing adds one.</p><ol class="fa-tape">${L.map((c, i) => got(c) ? `<li><b>${i + 1}</b><div>${T[c.id].map(t => `<p${t[0] === '+' ? ' class="her"' : ''}>${two(c) ? `<i>${t[0] === '+' ? known ? 'Left seat' : 'New voice' : 'Right seat'}</i>` : ''}${t.replace('+', '')}</p>`).join('')}</div></li>` : '').join('')}</ol>`, [], GXJ.shut);
 }
@@ -59,23 +58,23 @@ function campLine() { try { const p = GXC.progress(), ch = window.CAMPAIGN.chapt
 function campOldSave() {
   try {
     const P = JSON.parse(localStorage.getItem(CAMP_KEY)); if (!P || P.v !== 1 || P.route) return; const L = window.CAMPAIGN.chapters, last = L.reduce((a, c, i) => P.ch[c.id] && P.ch[c.id].beaten ? i : a, -1);
-    for (let i = 0; i < last; i++) if (!(P.ch[L[i].id] && P.ch[L[i].id].beaten)) P.ch[L[i].id] = Object.assign({ stars: 0 }, P.ch[L[i].id], { beaten: true, skipped: true });
+    for (let i = 0; i < last; i++) if (!(P.ch[L[i].id] && P.ch[L[i].id].beaten)) P.ch[L[i].id] = Object.assign({ stars: 0 }, P.ch[L[i].id], { beaten: true, passed: true });
     P.route = 1; localStorage.setItem(CAMP_KEY, JSON.stringify(P));
   } catch (e) { }
 }
 function campInit() {
   if (typeof GXC === 'undefined' || !window.CAMPAIGN) return;
-  campOldSave();
+  campOldSave(); GXStory.init(Object.assign({ story: window.FA_STORY }, window.FA_STAGE));
   const btn = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', f); return b; };
   GXC.init({
     game: 'approach', data: window.CAMPAIGN, startChapter: campStart, isWon: (g, def) => FAJ.won(g, def), metrics: campMetrics,
     onExit: () => { UI.camp = null; showStart(); }, scores: g => [g.result && g.result.win ? 1 : 0, 0], seats: CAMP_SEATS,
     journey: Object.assign({}, window.FA_PLACE, {
-      markName: 'star', goOn: true, done: 'The route stays open.', figure: c => c ? FAS.picture(c) : null, me: () => campPlane(PAINT[hangar().paint].c),
+      markName: 'star', done: 'The route stays open.', figure: c => c ? FAS.picture(c) : null, me: () => campPlane(PAINT[hangar().paint].c),
       mark: on => `<path d="M12 1.6l3.1 5.9 6.7 1-4.8 4.6 1.1 6.4L12 16.4l-6.1 3.1L7 13.1 2.2 8.5l6.7-1z" fill="${on ? '#f2b01e' : '#d3dbe2'}" stroke="${on ? '#8d5c00' : '#8fa0af'}" stroke-width="1.4" stroke-linejoin="round"/>`,
       strength: d => d.setup.role ? 'Ravi flies as Pilot, you are the Co-pilot' : 'You fly as Pilot, Ravi is your Co-pilot', lostLine: () => 'No landing this time. The runway is still there.',
       levelSetup: d => { d.opponent.aiLevel = 'normal'; }, startLine: campHelpText, showReward: u => u.type === 'table' || u.type === 'cardback',
-      beforeStop: d => { const s = GXC.progress().ch[d.id]; return s && s.tries > 1 ? null : campTell(d.id, 'before'); },
+      beforeStop: CAMP_TELL.beforeStop, afterStop: campAfter,
       buttons: () => [btn('The tape', campTape), btn('Hangar', campHangar)]
     })
   });

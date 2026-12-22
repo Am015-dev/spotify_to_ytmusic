@@ -1,8 +1,8 @@
 // The journey's difficulty: how much help from the ground a stop gives (engine: FA.groundHelp). Used by the game (ui9.js) and by journey-sim.js.
 (function (g) {
   const FA = g.FA;
-  // one step more help each time; what a flight cannot use is left out. Ice first: the plough clears a column
-  const STEPS = ['c', 'r', 'p', 'c', 'f', 'p', 'g', 'r', 'c', 'f', 'p', 'g', 'b', 'f', 'p', 'g', 'b', 'f', 'p', 'b'], ICE = ['i', 'c', 'i', 'r', 'p', 'i', 'c', 'f', 'p', 'i', 'g', 'r', 'c', 'f', 'g', 'p', 'f', 'g', 'f', 'p'];
+  // one step more help each time. Ice first: the plough clears a column. Never more than 2 flaps and 2 wheels: a plane with everything out is too slow to arrive in time
+  const STEPS = ['c', 'r', 'p', 'c', 'f', 'p', 'g', 'r', 'c', 'f', 'p', 'g', 'b', 'p', 'b', 'p', 'p', 'b', 'p'], ICE = ['i', 'c', 'i', 'r', 'p', 'i', 'c', 'f', 'p', 'i', 'g', 'r', 'c', 'f', 'p', 'g', 'p', 'p'];
   const J = {
     // kit from the hangar: one piece flies along; every piece gives something and takes something, open on the table for both seats
     KIT: {
