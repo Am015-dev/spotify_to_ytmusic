@@ -5,7 +5,7 @@
 const HB = g.HB || (typeof require === 'function' ? require('./engine.js') : null);
 const HBJ = g.HBJ = {};
 // noise per skill step (0 careless .. 10 as well as Normal); from 10 to 11 the rival thinks ahead like Hard more and more often
-HBJ.SLACK = [14, 9, 6.5, 5, 3.8, 2.9, 2.1, 1.4, 0.8, 0.3, 0.04];
+HBJ.SLACK = [30, 20, 14, 10, 7.5, 5.5, 4, 2.8, 1.5, 0.5, 0.04];
 const idx = lv => Math.max(0, ['easy', 'medium', 'hard'].indexOf(lv || 'medium'));
 const r2 = x => +x.toFixed(2);
 HBJ.skill = (def, lv) => Math.max(0, def.setup.skill[idx(lv)] - (def.setup.easier ? 2.5 : 0));
@@ -21,6 +21,10 @@ HBJ.solo = (def, lv) => {
   if (!def.setup.solo) return null;
   return Math.max(1, def.setup.solo[idx(lv)] - (def.setup.easier ? 1 : 0));
 };
+// how far ahead of the best rival I must end: 1 = win; below 0 = coming that close is enough (Old Grimbeard, whose published levels are hard)
+HBJ.margin = (def, lv) => def.setup.margin ? def.setup.margin[idx(lv)] - (def.setup.easier ? 6 : 0) : 1;
+HBJ.lead = G => { const o = G.over; return o.scores[0].total - (o.grim ? o.grim.total : Math.max(...o.scores.slice(1).map(s => s.total))); };
+HBJ.won = (G, def, lv) => !!G.over && (def.setup.margin ? HBJ.lead(G) >= HBJ.margin(def, lv) : G.over.winner === 0 && !G.over.tie);
 // a card of kind k out of the deck; when none is left there, a copy from the meadow or a hand swaps places with a deck card
 function takeCopy(G, k) {
   const di = G.deck.findIndex(id => HB.cardKey(id) === k);
@@ -40,6 +44,7 @@ HBJ.apply = (G, def) => {
     case 'farm': build(G, 'bramble_allotment'); break;
     case 'inn': build(G, 'lantern_rest'); break;
     case 'thin': G.forest = G.forest.slice(0, 2); break;
+    case 'calm': if (G.grim) G.grim.calm = true; break;
     case 'soup': G.players.forEach(p => { p.res.berry += 2; }); break;
     case 'pantry': G.players.forEach(p => { p.res.twig++; p.res.resin++; p.res.pebble++; p.res.berry++; }); break;
     case 'plans': G.players.forEach((p, i) => HB._.withG(G, () => HB._.draw(i, HB.HAND))); break;

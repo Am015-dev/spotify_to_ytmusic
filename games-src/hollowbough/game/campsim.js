@@ -37,8 +37,8 @@ for (const n of STOPS) {
       HBJ.apply(G, d);
       play(G);
       const o = G.over;
-      if (solo) { if (o.win) won++; me += o.scores[0].total; best += o.grim.total; }
-      else { if (o.winner === 0 && !o.tie) won++; me += o.scores[0].total; best += Math.max(...o.scores.slice(1).map(s => s.total)); }
+      if (solo) { if (HBJ.won(G, d, lv)) won++; me += o.scores[0].total; best += o.grim.total; }
+      else { if (HBJ.won(G, d, lv)) won++; me += o.scores[0].total; best += Math.max(...o.scores.slice(1).map(s => s.total)); }
     }
     out.push(lv + ' ' + (100 * won / N).toFixed(0) + '% (' + (me / N).toFixed(0) + ':' + (best / N).toFixed(0) + ')');
   }

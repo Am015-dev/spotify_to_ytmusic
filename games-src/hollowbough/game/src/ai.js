@@ -132,7 +132,7 @@ function V(W, seat, noOpp) {
   // a built card keeps paying (events, combos, the 15-card race); a full hand is worth less than a growing city
   v += CITYB[p.season] * Math.min(p.city.length, 15);
   // events
-  const grimPer = W.grim ? (W.grim.diff === 1 ? 3 : 6) : 0.8;
+  const grimPer = W.grim && !W.grim.calm ? (W.grim.diff === 1 ? 3 : 6) : 0.8;
   const ek = way === 'goals' ? 1.8 : 1;   // goals: the event terms weigh more
   for (const e of W.bev) if (e.o === -1) { const nd = D.basicEvents[e.k].need; for (const c in nd) { const pr = Math.min(colorN(p, COLORKEY[c]), nd[c]) / nd[c]; v += ek * (1.65 + (W.grim ? 0.5 : 0)) * pr * pr; } }
   for (const e of W.sev) {
@@ -308,7 +308,7 @@ function lookahead(Wc, seat, rng) {
   let b = -1e9; r2.forEach((x, j) => { if (j !== p2 && x.v > b) b = x.v; });
   return p2 >= 0 && b > -1e9 ? b : Math.max.apply(null, r2.map(x => x.v));
 }
-function chooseHard(G, seat, rng, budget) {
+function chooseHard(G, seat, rng, budget, worlds) {
   const t0 = nowMs();
   const ms = HB.moves(G, seat);
   if (ms.length === 1) return ms[0];
@@ -321,7 +321,7 @@ function chooseHard(G, seat, rng, budget) {
   const K = Math.min(6, order.length), cand = order.slice(0, K).filter(i => !isPass(ranks[i].m));
   if (!cand.length) return ms[order[0]];
   const sum = new Array(ranks.length).fill(0); let nw = 0;
-  for (let w = 0; w < 8; w++) {
+  for (let w = 0; w < (worlds || 8); w++) {
     if (w >= 1 && nowMs() - t0 > budget * 0.6) break;
     let rk = ranks, Wb = W0;
     if (w > 0) { Wb = world(G, seat, rng); rk = rankMoves(Wb, seat, HB.moves(Wb, seat)); if (!G.q) fixPass(rk, Wb, seat); }
@@ -339,7 +339,7 @@ function chooseJourney(G, seat, level, rng) {
   const [, n, way, th] = level.split(':'), think = +th || 0;
   const hard = !G.q && think > 0 && rng() < think;
   WAYV = { seat, way: way || '' };
-  try { return hard ? chooseHard(G, seat, rng, Infinity) : chooseNormal0(G, seat, rng, +n); }
+  try { return hard ? chooseHard(G, seat, rng, Infinity, 2) : chooseNormal0(G, seat, rng, +n); }
   finally { WAYV = null; }
 }
 function choose(G, seat, level, opts) {

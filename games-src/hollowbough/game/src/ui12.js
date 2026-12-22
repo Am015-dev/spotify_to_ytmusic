@@ -174,7 +174,7 @@ function tutStart(o) {
   newGame('tutorial');
   // Learn to play: one step at a time. Each step names the exact thing to tap, glows it, and waits for that tap.
   if (typeof GXT !== 'undefined') GXT.start({ game: TUT_GAME, steps: tutSteps(), endTitle: 'You know the rules', endText: HBS.end.text,
-    endButtons: pro && window.CAMPAIGN && window.CAMPAIGN.chapters ? [{ id: 'chapter', label: 'Start chapter 1' }] : null,
+    endButtons: pro && window.CAMPAIGN && window.CAMPAIGN.chapters ? [{ id: 'chapter', label: 'Start the journey' }] : null,
     onDone: o => { tutLeave(); const c = o && o.choice; if (c === 'play') { newGame('vs'); return; } if (c === 'chapter' || c === 'story') { const f = window.CAMPAIGN && window.CAMPAIGN.chapters && window.CAMPAIGN.chapters[0]; if (c === 'chapter' && f && typeof GXC !== 'undefined') GXC.play(f.id); else campOpen(); } else showStart(); },
     onExit: () => { tutLeave(); showStart(); } });
 }

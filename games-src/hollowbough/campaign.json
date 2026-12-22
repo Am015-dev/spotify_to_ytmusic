@@ -318,17 +318,22 @@
     "rivals": [
      "grim"
     ],
+    "margin": [
+     -16,
+     -12,
+     -6
+    ],
     "solo": [
      1,
      1,
-     2
+     1
     ]
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Have more points than Old Grimbeard."
+    "text": "Have the most points at the end."
    },
    "hints": false,
    "stars": [
@@ -839,17 +844,22 @@
     "rivals": [
      "grim"
     ],
+    "margin": [
+     -22,
+     -17,
+     -9
+    ],
     "solo": [
-     1,
      2,
-     3
+     2,
+     2
     ]
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Have more points than Old Grimbeard."
+    "text": "Have the most points at the end."
    },
    "hints": false,
    "stars": [
@@ -1207,17 +1217,23 @@
     "rivals": [
      "grim"
     ],
+    "margin": [
+     -6,
+     1,
+     6
+    ],
     "solo": [
-     2,
+     3,
      3,
      3
-    ]
+    ],
+    "rule": "calm"
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Have more points than Old Grimbeard."
+    "text": "Have the most points at the end."
    },
    "hints": false,
    "stars": [
