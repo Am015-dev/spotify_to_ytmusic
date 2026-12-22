@@ -25,4 +25,4 @@ async function run(b, W, H) {
   }
   await c.close();
 }
-srv.listen(0, async () => { const b = await chromium.launch(); await Promise.all(SIZES.map(s => run(b, s[0], s[1]).catch(e => { bad++; console.log('  FAIL ' + s[0] + ': stopped, ' + e.message.split('\n').slice(0, 4).join(' ')); }))); await b.close(); srv.close(); console.log((bad ? 'FAIL' : 'PASS') + ' journey-taps: ' + (n - bad) + ' of ' + n); process.exit(bad ? 1 : 0); });
+srv.listen(0, async () => { const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}); await Promise.all(SIZES.map(s => run(b, s[0], s[1]).catch(e => { bad++; console.log('  FAIL ' + s[0] + ': stopped, ' + e.message.split('\n').slice(0, 4).join(' ')); }))); await b.close(); srv.close(); console.log((bad ? 'FAIL' : 'PASS') + ' journey-taps: ' + (n - bad) + ' of ' + n); process.exit(bad ? 1 : 0); });

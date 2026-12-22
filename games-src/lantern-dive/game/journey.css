@@ -1,0 +1,14 @@
+/* ===== The journey "Lantern Four": deep blue, brass and the cream of the cards. The map is src/place.js, the people src/figures.js, the screens shell/gx-journey.css ===== */
+.gxc.gxj-on{--gxj-card:#fbf1d9;--gxj-ink:#12263a;--gxj-dim:#4b5a66;--gxj-line:#dccfa9;--gxj-go:#b4481c;--gxj-road:#f1dfb0;--gxj-road-edge:#3f5a68;--gxj-walk:#ffc648;--gxj-walk-edge:#b06a14;--gxj-ahead:#8d7a4c;--gxj-next:#e0622c;--gxj-done:#2f8f86;--gxj-head:#0f2a44}
+.gxj-on .gxj-card,.gxj-on .gxj-call,.gxj-on .gxj-sign{border:2px solid #0b1c2c}
+.gxj-on .gxj-lv{background:#081a2c}
+.gxj-on .gxj-puck.done .rim{fill:#17544f}.gxj-on .gxj-puck.done .in{fill:#5cb8a8}.gxj-on .gxj-puck.next .rim{fill:#8f3510}.gxj-on .gxj-puck.next .in{fill:#ff9a5c}
+.gxj-on .gxj-face{border-radius:14px}
+.gxc.gxj-on .gxj-row .ld-glass{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;background:#17405a;color:#fff}.ld-glass svg{width:120px;height:120px}
+@media (max-width:899px){.gxc.gxj-on .ld-learn{padding:6px 10px;font-size:16px}}
+.qseg.jseg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.qseg.jseg b{display:block}.qseg.jseg small{display:block;font-size:14px;line-height:1.15;font-weight:600}
+.camair{font-weight:800}
+/* the stage: night-blue room, brass and red cloth, card paper for the words */
+.ld-story{--gxs-room:#0f2a44;--gxs-cloth:#b4481c;--gxs-cloth2:#8f3510;--gxs-sky:#4fb0bd;--gxs-paper:#fbf1d9;--gxs-ink:#12263a;--gxs-go:#b4481c;--gxs-go-ink:#fff8ea;--gxs-mark:#b4481c;--gxs-mark-off:#dccfa9;--gxs-font:inherit}
+.ld-story .gxs-stage,.ld-story .gxs-label{border:2px solid #0b1c2c}
+@media (min-width:900px) and (max-width:1500px){.gxj-on .gxj-sign{font-size:16px;padding:4px 9px}}

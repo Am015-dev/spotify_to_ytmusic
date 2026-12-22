@@ -178,7 +178,7 @@ function missionInfo(o, opt) {
   if (o.kind === 'free') return { kind: 'free', id: 0, name: o.jobs ? 'Job practice' : 'Free dive', d: Math.max(0, o.jobs ? 0 : (o.d | 0 || 6)), cmt: o.cmt || 'normal', sel: o.jobs ? 'fixed' : (o.sel || 'draft'), fixed: o.jobs ? o.jobs.slice() : undefined, jobs: o.jobs || undefined, rule: '', brief: o.jobs ? 'Practice with job cards of your choice.' : 'A practice dive with job cards of your choice.' };
   if (o.kind === 'deep') return { kind: 'deep', id: 100 + (o.level | 0), name: 'Deep dive ' + (o.level | 0), d: o.level | 0, cmt: 'normal', sel: 'free', rule: 'Open briefing: talk freely about who takes which job, but never about your cards.', brief: 'Beyond the last chart. Each success raises the stakes.' };
   const m = MISSIONS[(o.id | 0) - 1] || MISSIONS[0];
-  return Object.assign({ kind: 'log' }, clone(m));
+  return Object.assign({ kind: 'log' }, clone(m), o.plus && !m.d && m.sel !== 'fixed' ? { d: o.plus, plus: o.plus, rule: m.rule.replace(/No job cards: the rule must hold to the last trick\./, m.m27 ? 'It is played to the last trick.' : 'The rule must hold until the last job is done.') } : null);   // plus: a journey stop puts job cards on top of a dive that has only a rule
 }
 function dealHands(G) {
   const ids = shuffle(G, Array.from({ length: 40 }, (_, i) => i));
@@ -300,7 +300,7 @@ function newGame(o) {
 function startAttempt(G, o) {
   const m0 = G.mission; G.att++;
   // effective communication / difficulty / clock for this attempt
-  const base = missionInfo(m0.kind === 'log' ? { kind: 'log', id: m0.id } : m0.kind === 'deep' ? { kind: 'deep', level: m0.d } : { kind: 'free', d: m0.d, cmt: m0.cmtBase || m0.cmt, sel: m0.jobs ? 'draft' : m0.sel, jobs: m0.jobs });
+  const base = missionInfo(m0.kind === 'log' ? { kind: 'log', id: m0.id, plus: m0.plus } : m0.kind === 'deep' ? { kind: 'deep', level: m0.d } : { kind: 'free', d: m0.d, cmt: m0.cmtBase || m0.cmt, sel: m0.jobs ? 'draft' : m0.sel, jobs: m0.jobs });
   let cmt = base.cmt, d = base.d, clock = 0;
   if (base.timer) { if (G.timerOn) clock = base.timer.sec; else { if (base.timer.alt) cmt = base.timer.alt; if (base.timer.altD) d = base.timer.altD; } }
   Object.assign(G, { clock, clockLeft: clock });

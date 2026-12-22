@@ -1,6 +1,6 @@
 // Doorkick Dungeon lessons: ten short scenario games on the shared engine (shell/gx-scenario-tutor.js, docs shell/GXST.md). Replaces the old staged tutorial.
 // Each lesson stacks a tiny real position (the game's own engine and board), gives ONE goal, scripts the rivals, judges the real state.
-// RULE -> LESSON TABLE (rules drawer rules-html.js, rules-notes.md, engine.js):
+// RULE -> LESSON TABLE (rules drawer rules.js, rules-notes.md, engine.js):
 //   goal: level 10, the last level only from a monster ... game        | start: level 1, hand of cards ........................ gear, game
 //   items: slots, two hands, ONE Big item, strength = level + items ... gear
 //   sell items worth 1,000 gold for a level ............................. sell

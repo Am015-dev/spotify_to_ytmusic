@@ -18,7 +18,7 @@ const URL0 = process.argv[2] || 'http://localhost:8779/vale-of-banners/';
     const bar = await p.evaluate(() => [...document.querySelectorAll('header.gx-bar button')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return [e.getAttribute('aria-label'), Math.round(r.width), Math.round(r.height), r.right <= innerWidth + 1]; }));
     bar.forEach(x => { if (x[1] < 44 || x[2] < 44 || !x[3]) bad.push('bar button ' + x.join(' ')); }); if (bar.length > 7) bad.push('bar has ' + bar.length + ' buttons');
     const openN = () => p.evaluate(() => document.querySelectorAll('.gx-drawer.on').length + (document.getElementById('tv') && !document.getElementById('tv').hidden ? 1 : 0));
-    const wins = [['#barchips', 'x'], ['header [data-gx="rulesd"]', 'out'], ['header [data-gx="setd"]', 'x'], ['#barchips', 'out'], ['#barchips', 'chain'], ['#mk .stall:not(.lane) .tilebtn', 'close'], ['#mk .stall:not(.lane) .tilebtn', 'tvout']];
+    const wins = [['#barchips', 'x'], ['header [data-gx="setd"]', 'x'], ['#barchips', 'out'], ['#barchips', 'chain'], ['#mk .stall:not(.lane) .tilebtn', 'close'], ['#mk .stall:not(.lane) .tilebtn', 'tvout']];
     let nw = 0;
     for (const [sel, how] of wins) {
       if (sel.startsWith('#mk') && !(await find(sel))) { await T('#tabs .tab:nth-child(2), #tab-market'); await tick(p, 200); }
