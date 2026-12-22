@@ -122,17 +122,17 @@ PH.plans = function () {   // asked anew only when the table changed
 PH.plan = function () { return T2.sel < 0 && !T2.lamp && PH.free() && PH.plans().filter(function (p) { return p.k === PH.pk; })[0] || null; };   // the plan I touched: it stays until I let it go
 PH.step = function (x) {   // one touch on a marked place does the step; then all plans lie open again
   PH.pk = null;
-  if (x.k === 'attack') { T2.play(x.m, x.m.a === 'sortie' ? null : { to: x.to, from: x.from }); return; }   // the plan already says the odds and the price
+  if (x.k === 'attack') { PH.askAtk(x.m, x.to, x.from); return; }
   PH.rest = x.k === 'march' && x.u ? { from: x.from, to: x.to, u: JSON.stringify(x.u) } : null; if (x.k === 'card') { if (!/\. \S/.test(CARD[x.c].text)) { T2.play(x.m); return; } T2.sfx('card'); T2.cardZoom(x.c); return; }
   T2.play(x.m, x.k === 'march' ? { from: x.from, to: x.to } : null);
 };
 PH.planChips = function () {
-  var on = PH.plan(); return PH.plans().map(function (p) { var x = p.steps[0]; return { id: 'pl' + p.k, t: p.t, s: p.gain, r: p.risk, on: !!on && on.k === p.k, pl: 1, go: function () { PH.pk = PH.pk === p.k ? null : p.k; T2.sfx('lift'); render(); } }; });
+  var on = PH.plan(); return PH.plans().map(function (p) { var x = p.steps[0]; return { id: 'pl' + p.k, t: p.t, s: p.gain, r: p.risk, on: !!on && on.k === p.k, pl: 1, go: function () { if (x.k === 'attack') { PH.step(x); return; } PH.pk = PH.pk === p.k ? null : p.k; T2.sfx('lift'); render(); } }; });
 };
 PH.DO = { walk: 'Walk one step', hide: 'Hide it now', march: 'March', attack: 'Strike', raise: 'Raise troops', levy: 'Send the envoy', card: 'Play it', hero: 'Call now', hunt: 'Fly there', draw: 'Draw' };
-PH.askAtk = function (m, rid, from) {   // an attack is the one thing asked twice: it cannot be taken back
-  var o = WAR.odds(G, T2.me(), m.a === 'sortie' ? rid : from || m.from, rid), pc = WAR.pc(o.p), wall = controller(G, rid) !== T2.me() && /^(city|fort)$/.test(REG[rid].set);
-  PH.pick = { id: 'atk' + rid, o: { t: 'Attack ' + rn(rid) + (from && from !== rid ? ' from ' + rn(from) : '') + '?', cta: 'Attack', s: (o.siege ? 'This storm takes it ' : 'You win ') + pc, y: 'Your ' + o.ua + ' against ' + o.ud + '. You would lose about ' + Math.round(o.la) + '. ' + (o.siege ? 'Behind the walls: only a 6 hits them.' : wall ? 'City walls: you hit on 6 first, then on 5.' : o.walls ? 'They may fall back behind the walls.' : '5 or 6 hits.'), atk: 1, rids: [rid], from: from && from !== rid ? [from] : [], go: function () { T2.play(m, m.t === 'die' && m.a !== 'sortie' ? { to: rid, from: from } : null); } } };
+PH.askAtk = function (m, rid, from) {   // the field of battle opens: both armies, the odds, my cards. My throw is the order, until then nothing is spent
+  var me = T2.me(), so = m.a === 'sortie' || rid === (from || m.from) && inAt(G, rid) && armySide(G.IN[rid]) === me, f = so ? rid : from || m.from || rid;
+  PH.pick = { id: 'atk' + rid, o: { t: 'Attack ' + rn(rid), s: '', atk: 1, rids: [rid], from: f !== rid ? [f] : [], pre: { as: me, ds: other(me), from: f, to: rid, siege: !so && f === rid, sortie: so, round: 0, stage: 'pre', cards: {} }, go: function () { T2.play(m, m.t === 'die' && m.a !== 'sortie' ? { to: rid, from: f } : null); } } };
   T2.sfx('lift'); render();
 };
 PH.hint = function () { var h = null; try { h = WAR.hint(G, validMoves(G).filter(function (m) { return m.t === 'die' && T2.inPlayMove(m); })); } catch (e) { } if (!h) return; PH.plans(); PH.adv = h.t; if (h.rid && REG[h.rid]) { T2.rings = {}; T2.rings[h.rid] = Date.now() + 2600; PH.look([h.rid], .6); } T2.sfx('card'); render(); };
@@ -497,7 +497,8 @@ PH.explain = function (k) {
     if (PH.whole) { PH.all(false, rid); return true; } if (T2.split && T2.split.length && T2.split[0].to === rid) { T2.play(T2.split[0]); return true; }   // the place again = all of them
     var pl = !PH.pick && PH.plan(), st = pl && pl.steps[0]; if (st && (st.to === rid || st.from === rid || (st.k === 'walk' || st.k === 'hide') && rid === G.F.loc)) { PH.step(st); return true; }
     var o = PH.pick && PH.pick.o; if (o) { if ((o.rids || [])[0] === rid) { PH.pick = null; o.go(); return true; } if (!FG.on()) PH.pick = null; }
-    var a = !FG.on() && T2.myTurn() && T2.tg && (T2.tg.r[rid] || []).filter(function (x) { return x.kind === 'atk' && /^(die|atk|eatk)$/.test(x.m.t); })[0]; if (!a) return old.call(T2, rid);
+    var hit = function (r) { return !FG.on() && T2.myTurn() && T2.tg && (T2.tg.r[r] || []).filter(function (x) { return x.kind === 'atk' && /^(die|atk|eatk)$/.test(x.m.t); })[0]; }, a = hit(rid), f0 = T2.from, one, r0;
+    if (!a) { r0 = old.call(T2, rid); one = T2.from && T2.from !== f0 ? Object.keys(T2.tg.r) : []; if (one.length !== 1 || !(a = hit(one[0]))) return r0; rid = one[0]; }   // this army has one target: the field of battle opens at once
     var m = a.m, from = T2.from || m.from || G.pend && G.pend.d && G.pend.d.from, me = T2.me();
     if (m.t === 'die' && m.a !== 'sortie' && m.a !== 'attack' && m.a !== 'lattack') m = validMoves(G).filter(function (x) { return x.t === 'die' && (x.a === 'attack' || x.a === 'lattack') && x.from === from && G.dice[me][x.i] === G.dice[me][T2.sel]; })[0] || m;
     PH.askAtk(m, rid, from); return true;

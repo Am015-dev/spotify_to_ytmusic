@@ -15,7 +15,7 @@ const SIZES = (process.argv[2] || '1366x768,2048x1085,402x724').split(',').map(s
       const seen = (sel, ms) => p.waitForSelector(sel, { state: 'visible', timeout: ms }).then(() => 1, () => 0);
       if (await seen('#storyskip', 4000)) await p.click('#storyskip');
       if (replay) await p.evaluate(() => { const c = WDC.newCamp(['warden', 'ringer'], 0); c.done[1] = true; c.unlocked.push(2); WDC.save(c); CAMP = c; showBrief(1); });
-      else if (!await seen('#enterbtn', 2500)) await p.click('#playbtn0', { timeout: 6000 });
+      else if (!await seen('#enterbtn', 2500)) { for (const c of ['#playbtn0', '.hpick[data-h=warden]', '.hpick[data-h=ringer]', '#startcamp', '#packnext', '#packnext']) await p.click(c, { timeout: 6000 }); }
       try { await p.click('#enterbtn', { timeout: 6000 }); } catch (e) { probs.push(tag + ': Enter can not be clicked'); await ctx.close(); continue; }
       await p.waitForTimeout(900);
       const r = await p.evaluate(() => { const c = document.getElementById('camp'), q = document.querySelector('#board').getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2), ban = document.getElementById('sbanner'); return { camp: c.getClientRects().length > 0, top: !!(t && t.closest('#board')), g: !!G, casual: !!(G && G.casual), foe: G && G.figs.some(f => f.team === 'm' && f.pos && WD.seen(G, f.pos)), ban: !!ban && !ban.hidden }; });

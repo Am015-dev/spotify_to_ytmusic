@@ -140,3 +140,37 @@ Difficulty: reviewers say the default Sim is hard (Clans/Nobility easiest).
 
 Must keep: simultaneous face-down placement of exactly 3 cards + 1 bid card; public Herald; Day/Night steps with Ambush/Retreat/Flank then mandatory Deadly; tied-Clash re-clash; Supporters' first-Clash-only +1; last-place Clash ordering; Location choice after win; Herald +1/-1 swing; Attrition shrink; Order Track ties reversed; Favour tiebreak; Lost Pile permanence; 2-slot Kingdom Card limit with steal-by-higher-bid; Great Road conveyor discards.
 Open mechanical edge cases to decide (ASSUMPTION): in Round 1 there are no Start-of-the-Year draws; Hand Size at game start 6; simultaneous Deadly mutual kill; Retreat of the Herald - Herald returns to board and stops being on the Location (rewards lost); when a player has fewer than 3 cards they place before others.
+
+## 15. Gate A table: published / ours before / ours now (22 Dec 2026)
+
+Source kinds: BOOK = published rule book, read again on 22 Dec from a public copy. CARD = our own transcription of 2 Oct from the printed cards and tiles
+(first version of cards.json in this repository's history). The publisher's card library refuses automated readers, so CARD rows were not looked up a second time.
+
+| Published | Ours before | Ours now | Source |
+|---|---|---|---|
+| Six places pay 1/1/1/2/1/1 | 2/0/0/3/1/1 | 1/1/1/2/1/1 | BOOK |
+| Journey place: Journey with an Active or Hand card, nothing extra | +1 extra Lore | as published | BOOK |
+| Deck place: up to 3 cards under the deck; discard place: draw up to 3 | 2 and 2 | 3 and 3 | BOOK |
+| Council 1: cash in any number of votes | at most 3 | no cap | BOOK |
+| Council 2: 4 markers claim a place, text only | 5 | 4 | BOOK |
+| Council 3: Supporters = votes, 1 more for most votes | at least 2, no bonus | as published | BOOK |
+| 14 basic cards: strengths, votes, Lore, traits, commands | strengths right, all 14 with other votes or Lore, Rally 3 | 14 of 14 as published | CARD, two of them BOOK |
+| 20 Site of Power cards (14 with Strength, 6 HQ) | 0 of 20 as published | 20 of 20 | CARD |
+| 16 tactics | 0 of 16 | 16 of 16 | CARD |
+| 4 Favour actions | 0 of 4 | 4 of 4 | CARD |
+| 51 road cards, 17 per suit | number right, functions our own | 51 of 51 functions and numbers | CARD, four of them BOOK |
+| Tokens on an Active card: one leaves each Winter | all left at once | one each Winter | BOOK |
+
+Still our own: every name, sentence and picture. Our reading: starting hand 6, meaning of the trait icons, Reed Ambush counts as a steal (so not for a Ward Towers
+holder, and Knife Guild is paid). Data flag: `pub: true` in cards.json; the solo part has no flag, it is our own and not in the game. Missing: solo mode, a switch
+for the advanced set-up.
+
+Balance, computer players, 5 rounds: see balance.js (one plan against Normal) and gauntlet.js.
+| Measure | Result |
+|---|---|
+| Random play against Normal, 2 players, 200 games | 0 % |
+| A player who thinks like the hint: against Normal (700 games) / Hard (60 games) | 50 % / 47 % |
+| Six plans (journey, govern, high bids, low bids, all Supporters, few Supporters), 350 games each | 45 to 53 % |
+| Factions, 2 players, 800 games: Salt Crown / Reedfolk / Ember Guild / Hollow Synod | 60 / 48 / 46 / 45 % |
+| Factions, 3 players, 300 games (same order) | 36 / 38 / 33 / 25 % |
+| Factions, 4 players, 240 games (same order) | 23 / 33 / 27 / 18 % |

@@ -15,7 +15,7 @@ gate does not pass?". Nobody could answer them from the coordinator's session. T
 
 ## The fix
 - prepush-gate.sh: 0 means "may be called ready". Red never means "keep it" or "ask": no worse than before = push and list it; worse = side branch.
-- scripts/save-work.sh puts any commit on a branch work/<game>-<time>, always allowed, never forced. The coordinator merges or repairs it.
+- scripts/save-work.sh puts any commit on a branch saved/<game>-<time>, always allowed, never forced. The coordinator merges or repairs it.
 - .claude/hooks/no-stranded-work.py: a cloud session that wants to end with commits that exist nowhere else is sent back once, with what to do.
 - CLAUDE.md and playbook 6.11: nobody asks the owner to open a session, press a button or type an answer.
 - The two jobs were started again. Cost of the mistake: about 80 minutes of work done twice.

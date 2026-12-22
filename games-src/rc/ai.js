@@ -19,8 +19,9 @@ function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>
   case 'loseitem':return best(o=>-invValue(o.frames[0].key));
   case 'exh':return best((o,i)=>o.frames&&o.frames[0]&&o.frames[0].p!=null?dist(G.camp.pos,o.frames[0].p)+(/wood/.test(o.l)?.5:0):i);
   case 'tile':return best(o=>{const p=o.frames[0].p;return dist(G.camp.pos,p)*2-(tileAt(p)?tileAt(p).src.length:0)});
+  case 'ash':case 'chart':case 'mysskip':return 0;
   case 'fog':return best(o=>-fogHarm(o.pos));
-  case 'move':return best(o=>{if(!o.frames.length)return 0;const p=o.frames[0].p;const t=tileAt(p);return (t.shelter?3:0)+t.src.length-(G.camp.shelter?2:0)});
+  case 'move':return best(o=>{if(!o.frames.length)return 0;const p=o.frames[0].p;if(SC().aiMove){const w=SC().aiMove();if(w!=null)return p===w?1:-1}const t=tileAt(p);return (t.shelter?3:0)+t.src.length-(G.camp.shelter?2:0)});
   case 'boost':{const f=G.stk.length;const m=/strength (\d+) with weapon (\d+)(?: \+(\d+))?/.exec(title);const short=m?(+m[1])-(+m[2])-(+(m[3]||0)):0;const who=c;const danger=who&&(CHARS[who.k].die-who.w)<=short+2;
     if(short>=2||danger){const i=opts.findIndex(o=>/Pistol|Musket|Blade|Old Pistol/.test(o.l));if(i>=0)return i;const r=opts.findIndex(o=>/Rage/.test(o.l));if(r>=0&&short>=3)return r;const w=opts.findIndex(o=>/wound/.test(o.l));if(w>=0&&short>=3&&!danger)return w}return opts.length-1}
   case 'dice':{const d=extra.dice;const who=c;let bi=0;opts.forEach((o,i)=>{if(!i)return;if(/success die/.test(o.l)&&!d.s)bi=i;else if(/wound die/.test(o.l)&&d.w&&who&&(CHARS[who.k].die-who.w)<=3&&bi===0)bi=i});return bi}
@@ -40,14 +41,14 @@ function weatherAhead(){const S=SCENARIOS[G.scen];for(let r=G.round;r<=Math.min(
 // how many clouds the roof should hold in the next rounds
 function cloudsAhead(){const S=SCENARIOS[G.scen];let m=0;for(let r=G.round;r<=Math.min(G.rounds,G.round+3);r++){const d=wxTab()[r]||[];let c=0;if(d.includes('rain'))c+=1.5;if(d.includes('snow'))c+=1.7;m=Math.max(m,c)}return m+G.wx.rain+G.wx.snow}
 const INV_BASE={fire:5,knife:7,rope:7,shovel:5,pot:5,medicine:3,map:3,bricks:4,dam:4,snare:9,fireplace:4,shortcut:6,spear:5,basket:5,sack:5,bed:2,belts:3,bow:4,cellar:3,corral:5,diary:3,drums:4,furnace:2,lantern:3,moat:3,pit:3,raft:3,shield:2,sling:3,wall:3,
-  hatchet:5,mast:8,cross:10,bell:3,jraft:13,lifeboat:22,fence:3,garden:4};
+  hatchet:5,mast:8,cross:10,bell:3,jraft:13,lifeboat:22,ladder:7,skiff:30,fence:3,garden:4};
 function invValue(k){if(!k)return 0;let v=INV_BASE[k]||2;const I=invReq(k)||{};
   // enablers: worth more when other boards cards need them
-  for(const b of G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{}))){const J=invReq(b);if(J&&(J.it||[]).includes(k)&&!has(b))v+=b==='jraft'||b==='lifeboat'||b==='mast'?4:1.2}
+  for(const b of G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{}))){const J=invReq(b);if(J&&(J.it||[]).includes(k)&&!has(b))v+=['jraft','lifeboat','mast','skiff'].includes(b)?4:1.2}
   if(G.scen==='marooned'&&k==='fire')v+=G.round>=5?10:5;if(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k))v+=6;if(k==='furnace'&&!Object.values(SCENARIOS[G.scen].wx).some(d=>d.includes('snow')))v=0;
   if(k==='bell')v+=G.map.filter(m=>m.fog).length*1.5;if(['bricks','fire','wall','moat','fence'].includes(k)&&!hasShelter())v-=1;
-  if(G.round>G.rounds-2&&!['cross','lifeboat','jraft','mast','fire'].includes(k)&&!(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k)))v*=.4;return v}
-function aiMoveCamp(){const m=G.map[G.camp.pos];const t=campTile();if(!t)return null;const bad=m.fog||t.src.every((s,i)=>m.exh[i]);if(!bad||G.camp.shelter)return null;
+  if(G.round>G.rounds-2&&!['cross','lifeboat','jraft','mast','fire','skiff'].includes(k)&&!(G.scen==='settlers'&&G.sc.goals&&G.sc.goals.includes(k)))v*=.4;return v}
+function aiMoveCamp(){if(SC().aiMove)return SC().aiMove();const m=G.map[G.camp.pos];const t=campTile();if(!t)return null;const bad=m.fog||t.src.every((s,i)=>m.exh[i]);if(!bad||G.camp.shelter)return null;
   let best=null,bv=0;for(const p of MAP[G.camp.pos].adj){const u=tileAt(p);if(!u||G.map[p].fog)continue;const v=u.src.filter((s,i)=>!G.map[p].exh[i]).length+(u.shelter?2:0);if(v>bv){bv=v;best=p}}return best}
 // ---------- the planner ----------
 var AIW=Object.assign({wp:2.2,ap:1.4,stop:.9,food:6,wood:2,camp:1.2,roof:8,hunt:4,expl:3.5},typeof AIWX!=='undefined'?AIWX:{});
@@ -70,7 +71,7 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   // gathering
   const rainNow=(wxTab()[G.round]||[]).filter(d=>d!=='animals').length*1.5+G.wx.rain+G.wx.snow;const soak=Math.max(0,Math.round(rainNow)-G.camp.roof);
   const fneed=Math.max(0,eatersNeed()+soak-st.food);
-  const wdef=(hasShelter()?0:2)+Math.max(0,Math.ceil(cl)-G.camp.roof)*2+soak+((wxTab()[G.round]||[]).includes('snow')?2:0)+(G.scen==='marooned'&&G.sc.pile<15?2:0)+(G.scen==='hexed'?2:0)-st.wood;
+  const wdef=(hasShelter()?0:2)+Math.max(0,Math.ceil(cl)-G.camp.roof)*2+soak+((wxTab()[G.round]||[]).includes('snow')?2:0)+(G.scen==='marooned'&&G.sc.pile<15?2:0)+(G.scen==='hexed'?2:0)+(SC().woodNeed?SC().woodNeed():0)-st.wood;
   for(const m of G.map){const t=tileAt(m.id);if(!t||m.id===G.camp.pos)continue;for(const s of srcs(m.id)){if(s.ex)continue;const d=dist(G.camp.pos,m.id);const pen=d>=2?1.5:0;
     if(s.s==='wood')add('gather',{pos:m.id,i:s.i},AIW.wood+Math.max(0,Math.min(4,wdef))*.9-pen*.5);
     else add('gather',{pos:m.id,i:s.i},(fneed>0?AIW.food+2*fneed:has('cellar')?1.5:.6)-pen*.5)}}
@@ -80,11 +81,11 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   for(const c of living())if(!c.npc&&c.w>=CHARS[c.k].die*.4&&!G.plan.acts.some(a=>a.type==='rest'&&a.pw.some(p=>pawnInfo(p)&&pawnInfo(p).c===c.i)))add('rest',null,1.5+c.w/CHARS[c.k].die*6,{owner:c.i})
   // exploring
   const need=new Set();for(const k of G.inv.board.concat(Object.keys(SCENARIOS[G.scen].invs||{})))if(!has(k)){const I=invReq(k);if(I&&I.t&&!ex.has(I.t))need.add(I.t)}
-  if(G.tileDeck.length)for(const m of MAP){if(G.map[m.id].tile!=null)continue;if(!m.adj.some(p=>tileAt(p)))continue;add('explore',m.id,(need.size?AIW.expl+need.size*.6:2)+(r<=3?1.5:0)+(G.scen==='hexed'?1.2:0)-(G.round>G.rounds-2?2:0))}
+  if(G.tileDeck.length)for(const m of MAP){if(G.map[m.id].tile!=null)continue;if(!m.adj.some(p=>tileAt(p)))continue;add('explore',m.id,(need.size?AIW.expl+need.size*.6:2)+(r<=3?1.5:0)+(G.scen==='hexed'?1.2:0)+(SC().exploreWorth?SC().exploreWorth(m.id):0)-(G.round>G.rounds-2?2:0))}
   // hunting
   if(G.hunt.length){const top=BEAST[G.hunt[0]];const short=Math.max(0,4-G.weapon);add('hunt',null,AIW.hunt-short*1.8+(G.res.fur<2?1:0))}
   // scenario actions
-  for(const k in (SC().specials||{})){const v={temple:6,ada:18,reclaim:1.5}[k]||3;add('special',k,v)}
+  for(const k in (SC().specials||{})){const v={temple:6,ada:18,reclaim:1.5}[k]||(SPEC(k).worth?SPEC(k).worth():3);add('special',k,v)}
   if(G.kept.m_tmap)add('tmap',null,4);
   return o}
 function aiPawnPool(forChars){const placed=placedIds();return allPawns().filter(p=>!placed.has(p.id)&&(p.c==null?(typeof helperAI!=='function'||helperAI()):forChars.includes(p.c)))}
@@ -99,7 +100,7 @@ function aiPlan(forChars){if(!planOpen())return;forChars=forChars||G.chars.filte
     for(const cd of cands){const probe={id:-9,type:cd.type,tgt:cd.tgt,alt:cd.alt||0,pw:[],pay:'wood'};const n=actNeed(probe);
       // affordability
       if(cd.type==='build'&&['shelter','roof','pal'].includes(cd.tgt.k)){if(!afford(probe)){probe.pay='fur';if(!afford(probe))continue}cd.pay=probe.pay}else if(!afford(probe))continue;
-      const dt=dtype(probe);const typed=pool.filter(p=>p.x&&p.t.includes(cd.type)).length+(pool.some(p=>p.f)?1:0);
+      const dt=dtype(probe);const typed=pool.filter(p=>p.x&&(p.t.includes(cd.type)||p.t.includes(actKind(cd)))).length+(pool.some(p=>p.f)?1:0);
       const opts=[{k:n.max,sure:true}];if(n.roll&&n.max>n.need)opts.push({k:n.need,sure:false});
       for(const op of opts){const helpers=Math.min(typed,op.k-1);const cp=op.k-helpers;if(cp>chars.length)continue;
         let ev=cd.v;if(!op.sure&&dt){ev=cd.v*PSUCC[dt]-PWOUND[dt]*AIW.wp-PADV[dt]*AIW.ap+(1-PSUCC[dt])*.8}
@@ -109,7 +110,7 @@ function aiPlan(forChars){if(!planOpen())return;forChars=forChars||G.chars.filte
     const cd=best.cd;const life=p=>CHARS[P(p.c).k].die-P(p.c).w;const leadP=cd.owner!=null?chars.find(p=>p.c===cd.owner):chars.slice().sort((a,b)=>best.k<actNeed({type:cd.type,tgt:cd.tgt,alt:cd.alt||0,pw:[]}).max?life(b)-life(a):(P(a.c).det-P(b.c).det)||(life(b)-life(a)))[0];
     if(!leadP)break;let err=place(leadP.id,cd.type,cd.tgt,cd.alt,cd.pay);if(err){if(globalThis.AIDBG)console.log('fail',cd.type,JSON.stringify(cd.tgt),err);bad.add(cd.type+JSON.stringify(cd.tgt));continue}
     const act=G.plan.acts.find(x=>x.id===UI.lastAct);let left=best.k-1;const addTo=pid=>{const why=pawnWhy(pid,act);if(why)return why;const p=pawnInfo(pid);if(p.c!=null)act.pw.unshift(pid);else act.pw.push(pid);return null};
-    for(const p of aiPawnPool(forChars).filter(p=>p.x&&p.t.includes(cd.type)))if(left>0&&!addTo(p.id))left--;
+    for(const p of aiPawnPool(forChars).filter(p=>p.x&&(p.t.includes(cd.type)||p.t.includes(actKind(cd)))))if(left>0&&!addTo(p.id))left--;
     if(left>0){const f=aiPawnPool(forChars).find(p=>p.f);if(f&&!addTo(f.id))left--}
     for(const p of aiPawnPool(forChars).filter(p=>p.c!=null&&!P(p.c).npc).sort((a,b)=>(a.c===leadP.c?-1:1)))if(left>0&&!addTo(p.id))left--;
     if(planProblems().some(x=>x.startsWith(actLabel(act))&&!/still has/.test(x))){if(globalThis.AIDBG)console.log('prob',planProblems());for(const pid of act.pw.slice())unplace(pid);bad.add(cd.type+JSON.stringify(cd.tgt));continue}
@@ -150,6 +151,7 @@ function stateScore(g){if(g.over)return g.over.win?5000:-5000+g.round*60;let s=0
   if(g.scen==='marooned')s+=g.sc.pile*2.5+(g.inv.built.fire?15:0);
   if(g.scen==='hexed')s+=g.sc.crosses.length*25-g.map.filter(m=>m.fog).length*2;
   if(g.scen==='stranded')s+=(g.sc.rescued?70:0)+(g.inv.built.jraft?20:0)+(g.inv.built.lifeboat?40:0)+(g.inv.built.rope?5:0)+(g.inv.built.knife?4:0)-(g.sc.rescued?0:g.sc.ada*2);
+  if(SCEN[g.scen].score)s+=SCEN[g.scen].score(g);
   if(g.scen==='settlers')s+=g.sc.goals.filter(k=>g.inv.built[k]).length*8-(g.sc.kids||0)*2;
   return s}
 // what today's plan is worth so far (the planner's own job values, scaled by the odds of a dice job): a half-staffed job is wasted pawns

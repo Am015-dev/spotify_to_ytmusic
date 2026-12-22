@@ -246,13 +246,14 @@
 
   // ---------- new scenario ----------
   // party: [{cls, lvl, xp, gold, cards:[ids in hand], perks:[perk index], items:[item ids]}]
+  function hpF(T, i, d) { return !T ? 1 : d > 0 && T.hd ? T.hd[i] : T.h[i] * (d < 0 ? 0.9 : 1); }   // factor on foe HP (tune.js)
   function newScenario(scId, party, o) {
     o = o || {};
     var sc = D.SCEN[scId], np = Math.max(2, party.length);
     if (o.tut && sc.map) { sc = Object.assign({}, sc, { map: sc.map.map(function (r, i) { return i === 3 ? '...o.a.' : r; }) }); }  // tutorial: a rat in the first room, two steps away
     var avg = party.reduce(function (s, p) { return s + (p.lvl || 1); }, 0) / party.length;
-    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0) + ((D.TUNE[scId] || {}).l || [0, 0, 0])[np - 2]));   // D.TUNE: per-scenario tuning (tune.js)
-    var G = { v: 1, sc: scId, np: np, nh: party.length, flags: o.flags || {}, hf: D.TUNE[scId] ? D.TUNE[scId].h[np - 2] * ((o.diff || 0) < 0 ? 0.9 : 1) : 1, L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
+    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0)));   // the published rule; tune.js never touches it
+    var G = { v: 1, sc: scId, np: np, nh: party.length, flags: o.flags || {}, hf: hpF(D.TUNE[scId], np - 2, o.diff || 0), L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
     if (o.hands) G.hands = 1;   // the player answers every open question himself (end of turn, foes' ties, order of targets, rests while picking cards)
     EL.forEach(function (e) { G.el[e] = 0; });
     var m = parseMap(sc, np, G.flags); G.hex = m.hex; G.place = m.place; G.starts = m.starts; G.rooms = m.rooms; G.rev = {}; W.setup(G, (D.TUNE[scId] || {}).x);
@@ -271,6 +272,7 @@
     heroes(G).forEach(function (f, i) { f.pos = G.starts[i] || G.starts[0]; });
     var r0 = G.hex[G.starts[0]].room; reveal(G, r0);
     if (sc.goal.t === 'survive' || sc.goal.t === 'protect') Object.keys(G.hex).forEach(function (k) { if (G.hex[k].t === 'door') { G.hex[k].open = true; G.hex[k].rooms.forEach(function (r) { reveal(G, r); }); } });   // hold-outs: the doors are already open
+    if (o.knock) G.knock = firstDoor(G);   // the page and balance.js
     // start penalties and gifts: the scenario's own (sc.start) and what the last town event left behind (o.start)
     G.startFx = (sc.start || []).concat(o.start || []);
     G.startFx.forEach(function (x) { heroes(G).forEach(function (f) { if (x.dmg) { f.hp = Math.max(1, f.hp - x.dmg); f.minhp = f.hp; } if (x.crs) for (var i = 0; i < x.crs; i++) addTmp(G, f.amd, 'curse'); if (x.bless) for (var j = 0; j < x.bless; j++) addTmp(G, f.amd, 'bless'); if (x.cond) f.cond[x.cond] = TIMED[x.cond] ? 'go' : 1; }); });
@@ -290,8 +292,16 @@
       if (!canPlay(f) && !canRest(f)) exhaust(G, f, 'cards');
     });
     ev(G, { e: 'round', n: G.round }); W.fire(G, 'round', G.round); W.flush(G);
+    if (G.round === 1 && G.knock) { ev(G, { e: 'door', k: G.knock, self: 1 }); W.door(G); W.flush(G); }   // it counts as the first door: its line, its surprise
     if (checkEnd(G)) return;
     G.ask = { h: 'sel' };
+  }
+  // nobody waits in the first room: then the nearest door stands open from the set-up on, so I place my heroes and pick my first cards against somebody
+  function firstDoor(G) {
+    if (G.figs.some(function (f) { return f.team === 'm' && f.pos; })) return 0;
+    var ds = Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open && !G.hex[k].lock && seen(G, k); }), far = function (k) { return G.starts.reduce(function (s, x) { return s + dist(x, k); }, 0); };
+    if (!ds.length) return 0; ds.sort(function (a, b) { return far(a) - far(b); });
+    G.hex[ds[0]].open = true; G.hex[ds[0]].rooms.forEach(function (r) { reveal(G, r); }); return ds[0];
   }
   function exhaust(G, f, why) {
     if (f.exh) return;
