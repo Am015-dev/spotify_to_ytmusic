@@ -1,5 +1,5 @@
-// ===================== scenery.js: ink-and-wash landscape pieces, like the backgrounds of old bird plates. Used by the mat rows (rowScene) and by the
-// journey map (place.js). Every piece stands with its foot on (x, y); k = size. Strings of SVG, drawn from a fixed seed, so a picture never changes. =====================
+// ===================== scenery.js: the landscape pieces of the journey map (place.js); their colours and line pass through inkWrap (comic.js).
+// Every piece stands with its foot on (x, y); k = size. Strings of SVG, drawn from a fixed seed, so a picture never changes. =====================
 var SCN = (function () {
   var INK = '#3b2c1c', f1 = function (n) { return Math.round(n * 10) / 10; };
   function rng(n) { return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; }
@@ -72,30 +72,8 @@ var SCN = (function () {
   function cloud(x, y, k) { return at(x, y, k, P('M-50 6Q-62 -8 -40 -14Q-34 -34 -10 -26Q8 -44 26 -24Q50 -28 48 -8Q60 4 44 8Z', '#fbf5e4', 'stroke="#a99a7c" stroke-width="1.2"') + L('M-30 0H20M-12 -8H34M-20 7H10', '#c9bc9c', 1.2)); }
   function flock(x, y, k) { return at(x, y, k, L('M0 0q6 -7 11 0q5 -7 11 0M26 -12q5 -6 9 0q4 -6 9 0M-20 -10q4 -5 8 0q4 -5 8 0M8 -24q4 -5 8 0q4 -5 8 0M48 -28q4 -5 7 0q4 -5 7 0', INK, 2)); }
   function rose(x, y, k) { var s = E(0, 0, 40, 40, '#f4ead0') + E(0, 0, 33, 33, 'none'); [45, 135, 225, 315].forEach(function (a) { s += '<g transform="rotate(' + a + ')">' + P('M0 -30L5 -6H-5Z', '#a98f5c') + '</g>'; }); [0, 90, 180, 270].forEach(function (a) { s += '<g transform="rotate(' + a + ')">' + P('M0 -46L8 -8L0 0Z', '#3b2c1c') + P('M0 -46L-8 -8L0 0Z', a ? '#f4ead0' : '#b5452c') + '</g>'; }); return at(x, y, k, s); }
-  function bird(sp, x, y, h, flip) { var g = birdKit(sp, 'F', true); return g ? '<g transform="translate(' + f1(x + (flip ? h / 2 : -h / 2)) + ' ' + f1(y - h * .88) + ') scale(' + (flip ? -h / 100 : h / 100) + ' ' + h / 100 + ')">' + g + '</g>' : ''; }
-  function wrap(s) { return '<g stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">' + s + '</g>'; }
+  function bird(sp, x, y, h, flip) { return '<g transform="translate(' + f1(x + (flip ? h / 2 : -h / 2)) + ' ' + f1(y - h * .88) + ') scale(' + (flip ? -h / 200 : h / 200) + ' ' + h / 200 + ')">' + toonCut(birdOf(sp)).replace(/#/g, '%') + '</g>'; }
   function hill(d, c, x) { return P(d, c, x || 'stroke-width="1.6"'); }
 
-  // ---- the three rows of the mat: calm in the middle, where cards lie; tall things behind them
-  function rowScene(h) {
-    var r = rng([11, 23, 37][h]), s = '', i, x, y, W = 1500;
-    if (h === 0) {
-      s = '<rect x="-20" y="-20" width="1540" height="320" fill="#dfe3c0" stroke="none"/>' + hill('M-20 120Q200 70 420 110T860 96T1240 112T1520 92V300H-20Z', '#b9c795') + hill('M-20 176Q240 140 500 172T1000 160T1520 172V300H-20Z', '#9cb274');
-      for (i = 0; i < 30; i++) { x = i * 52 + r() * 24 - 10; s += larch(x, 134 + r() * 12, .62 + r() * .2, ['#b4c48a', '#a5b87c', '#c3cf9a'][i % 3]); }
-      for (i = 0; i < 15; i++) { x = i * 106 + r() * 40 - 10; y = 214 + r() * 14; s += i % 4 === 1 ? birch(x, y, 1.25 + r() * .2) : i % 4 === 3 ? oak(x, y, 1.15 + r() * .2, '#9db565', i % 8 === 3) : larch(x, y, 1.2 + r() * .35, LARCH[i % 3]); }
-      s += hill('M-20 232Q260 206 560 230T1100 222T1520 234V300H-20Z', '#7f9a55'); for (i = 0; i < 46; i++) { x = r() * W; y = 246 + r() * 32; s += i % 3 === 0 ? fern(x, y, .7 + r() * .4) : i % 3 === 1 ? bell(x, y, .9 + r() * .3) : tuft(x, y, .8, '#55692f'); }
-    } else if (h === 1) {
-      s = '<rect x="-20" y="-20" width="1540" height="320" fill="#f1e2b8" stroke="none"/>' + E(1220, 44, 26, 26, '#fbf1cf') + cloud(300, 46, .9) + cloud(860, 34, .7) + flock(1040, 60, .8) + hill('M-20 104Q160 60 380 92T760 80T1160 96T1520 74V300H-20Z', '#d9cf96') + hill('M-20 150Q300 104 640 140T1240 128T1520 146V300H-20Z', '#d8bd6c');
-      [120, 470, 930, 1390].forEach(function (a, n) { s += oak(a, 118 + n % 2 * 8, .55, '#a9ad5a'); }); s += wall(180, 150, 260, 1) + wall(980, 146, 240, 1) + hay(620, 164, .8) + hay(690, 170, .7) + hut(1300, 160, .8);
-      s += hill('M-20 188Q300 160 700 186T1520 176V300H-20Z', '#c9a64c'); for (i = 0; i < 120; i++) { x = r() * W; y = 192 + r() * 90; s += i % 5 === 0 ? flower(x, y, .9 + r() * .4, ['#d9694a', '#f6efdc', '#7f8fc4', '#e0a03c'][i % 4]) : tuft(x, y, 1 + r() * .6, i % 2 ? '#8a7428' : '#a88a34'); }
-    } else {
-      s = '<rect x="-20" y="-20" width="1540" height="320" fill="#dfe6d8" stroke="none"/>' + cloud(420, 40, .9) + cloud(1180, 48, .8) + flock(760, 56, .8) + hill('M-20 92Q200 64 460 84T960 76T1520 88V140H-20Z', '#b3c2a0') + '<rect x="-20" y="106" width="1540" height="200" fill="#a7c9c6" stroke="none"/>' + windmill(1040, 100, .55) + punt(300, 156, .8) + sail(780, 124, .5);
-      for (i = 0; i < 40; i++) s += ripple(r() * W, 124 + r() * 130, .8 + r() * .5);
-      s += hill('M-20 130Q60 118 130 134Q150 146 -20 150Z', '#8fa468') + hill('M520 150Q610 134 700 150Q720 164 510 162Z', '#8fa468') + hill('M1220 160Q1330 140 1520 154V178Q1300 176 1220 160Z', '#8fa468');
-      for (i = 0; i < 34; i++) { x = r() * W; s += lily(x, 200 + r() * 60, .9 + r() * .5, i % 4 === 0); }
-      [20, 70, 120, 540, 590, 660, 1250, 1310, 1370, 1430, 1480].forEach(function (a, n) { s += reed(a, 152 + n % 3 * 8, .8 + n % 2 * .2); }); s += hill('M-20 270Q300 246 700 268T1520 260V300H-20Z', '#7d9560'); for (i = 0; i < 26; i++) s += reed(i * 60 + r() * 30, 286 + r() * 8, .85 + r() * .4);
-    }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + wrap(s) + '</svg>';
-  }
-  return { INK: INK, rng: rng, P: P, poly: poly, L: L, E: E, at: at, larch: larch, birch: birch, oak: oak, stump: stump, fern: fern, tuft: tuft, flower: flower, bell: bell, reed: reed, lily: lily, ripple: ripple, rock: rock, heather: heather, wall: wall, hay: hay, cabin: cabin, feeder: feeder, windmill: windmill, lighthouse: lighthouse, hide: hide, punt: punt, sail: sail, hall: hall, balloon: balloon, stones: stones, hut: hut, cloud: cloud, flock: flock, rose: rose, bird: bird, wrap: wrap, hill: hill, rowScene: rowScene, LARCH: LARCH, AUT: AUT };
+  return { rowScene: rowScene, wrap: inkWrap, INK: INK, rng: rng, P: P, poly: poly, L: L, E: E, at: at, larch: larch, birch: birch, oak: oak, stump: stump, fern: fern, tuft: tuft, flower: flower, bell: bell, reed: reed, lily: lily, ripple: ripple, rock: rock, heather: heather, wall: wall, hay: hay, cabin: cabin, feeder: feeder, windmill: windmill, lighthouse: lighthouse, hide: hide, punt: punt, sail: sail, hall: hall, balloon: balloon, stones: stones, hut: hut, cloud: cloud, flock: flock, rose: rose, bird: bird, hill: hill, LARCH: LARCH, AUT: AUT };
 })();

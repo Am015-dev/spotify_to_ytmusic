@@ -3,9 +3,9 @@
 // Stage 1 (generation 1): company, cards, income. Stage 2 (2 and 3): the planet, tiles, projects. Stage 3 (4 and 5): goals, prizes, card actions.
 // Stage 4 (from 6): everything, and how it ends. Each rule is said once, when it first matters, with its reason. Free choice all the time.
 var FG = {
-  corps: ['c02', 'c04'], cards: ['p001', 'p012', 'p042', 'p025', 'p031', 'p145', 'p185', 'p019', 'p070', 'p148'], rival: { corp: 'c03', cards: ['p002', 'p021', 'p181', 'p187', 'p005', 'p154', 'p150', 'p014', 'p032', 'p047'] },
+  corps: ['c02', 'c04'], cards: ['p012', 'p095', 'p065', 'p082', 'p014', 'p120', 'p147', 'p148', 'p164', 'p200'], rival: { corp: 'c03', cards: ['p088', 'p189', 'p022', 'p127', 'p047', 'p101', 'p145', 'p039', 'p086', 'p170'] },
   // new cards of generations 2 to 4: mine, then the rival's (generation bonuses may shift them a little)
-  next: [['p005', 'p137', 'p149', 'p066'], ['p028', 'p041', 'p161', 'p196'], ['p136', 'p014', 'p143', 'p044'], ['p106', 'p192', 'p084', 'p008'], ['p097', 'p018', 'p176', 'p120'], ['p022', 'p036', 'p129', 'p155']],
+  next: [['p041', 'p007', 'p003', 'p158'], ['p024', 'p179', 'p161', 'p067'], ['p115', 'p021', 'p042', 'p029'], ['p154', 'p192', 'p099', 'p008'], ['p187', 'p046', 'p168', 'p013'], ['p087', 'p036', 'p185', 'p155']],
   stage: [0, 1, 2, 2, 3, 3],
   end: [null,
     ['Your company earns', function (e) { return 'Each harvest now brings you <b>' + e + ' credits</b>. The brown boxes on your cards made it grow.'; }, 'Now explained: the planet. Raise its warmth, air and seas, and put tiles on it.'],
@@ -26,7 +26,7 @@ function fgLine() {
   var G = OH.G, P = P0(), st = UI.fg, can = P.hand.filter(function (id) { return OH.playable(0, id); }), t = null, prod = can.filter(function (id) { return C[id].play.some(function (o) { return o.op === 'prod' && o.n > 0; }); });
   if (st === 1) { t = prod.length && once('prod', 'Play a card. Brown boxes pay you at every harvest.') || G.acts && once('two', 'One more action, or end your turn.') || !can.length && !G.acts && once('nopay', 'Nothing more you can pay for? Pass: the harvest comes.'); }
   if (st === 2) t = once('planet', 'Projects raise the planet: +1 rating is a point and 1 credit each harvest.') || canGreen() && once('green', 'You have 8 plants: tap them for a greenery, it makes oxygen.') || canHeat() && once('heat', 'You have 8 heat: tap it to warm the planet one step.') || OH.cities(0) && once('city', 'Your city scores 1 point for each greenery beside it.');
-  if (st === 3) t = Object.keys(G.milestones).length < 3 && once('goals', 'Goals are first come, first served: 8 credits for 5 points.') || OH.actionSources(0).length && once('acts', 'A card with a red arrow works once each generation, for free.') || G.acts === 0 && once('prizes', 'A prize gives 5 points to whoever leads it at the end.');
+  if (st === 3) t = Object.keys(G.milestones).length < 3 && once('goals', 'Goals are first come, first served: 8 credits for 5 points.') || OH.actionSources(0).length && once('acts', 'A card with a red arrow works once each generation.') || G.acts === 0 && once('prizes', 'A prize gives 5 points to whoever leads it at the end.');
   if (st === 4) t = once('all', 'The planet needs ' + OHAI.left(G) + ' more steps. Then the points count.');
   if (t) { var r = { prod: '#hand .card.can', planet: L.wide ? '#proj' : '#sp', green: '.well.plant', heat: '.well.heat', goals: L.wide ? '#goals' : '#sg', acts: L.wide ? '#mine .mini' : '#me' }[UI.tell]; if (r) setTimeout(function () { ringOn(r); }, 30); }
   return t;

@@ -36,16 +36,22 @@
     cup: '<path d="M6 3h12v5a6 6 0 0 1-12 0zM9 18h6v3H9zM11 13h2v5h-2z" fill="currentColor"/>'
   };
   g.power = g.energy;
+  var ARW = function (d) { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; };
+  g.look = '<path d="M2 12q10-11 20 0q-10 11-20 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>';
+  g.swap = ARW('M4 8h14M14 4l4 4-4 4') + ARW('M20 16H6M10 12l-4 4 4 4'); g.cycle = ARW('M19 12a7 7 0 1 1-2.100-5M19 3v4.500h-4.500');
+  g.claim = '<path d="M6 21V3" stroke="currentColor" stroke-width="2.6"/><path d="M6 4h13l-3.500 4 3.500 4H6z" fill="currentColor"/>'; g.protect = '<path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6z" fill="currentColor"/>';
   function gl(k) { return '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true">' + (g[k] || '') + '</svg>'; }
   // one cube / coin: the same object in the stock, on cards, on the map and in the harvest
   function cube(r, n) { var R = RES[r]; return '<i class="cu ' + r + '" style="--c:' + R.col + ';--d:' + R.dark + ';color:' + R.fg + '">' + (r === 'mc' && n !== undefined ? '<b>' + n + '</b>' : gl(r)) + '</i>'; }
   function tag(t, any) { return '<i class="tg' + (any ? ' any' : '') + '" style="background:' + TAG[t][0] + ';color:' + (t === 'science' ? '#27323a' : '#fff') + '" title="' + TAG[t][1] + '">' + gl(t) + '</i>'; }
   function hx(t) { return '<i class="hx ' + t + '">' + gl(t) + '</i>'; }
+  function gb(k) { return '<i class="gb cd">' + gl(k) + '</i>'; }
+  function q(t) { return '<b class="q">' + t + '</b>'; }
   function kindIcon(k) { return '<i class="cu" style="--c:#efe2c0;--d:#a08a5c;color:' + ({ microbe: '#5f7a20', animal: '#2f6343', science: '#27507a', fighter: '#8a2f2f' }[k] || '#333') + '">' + gl(k) + '</i>'; }
   // ---------- effect symbols (the sentence comes on touch) ----------
   function many(n, f) { var a = Math.abs(n), s = ''; if (a > 3) return '<b class="q">' + a + '</b>' + f; for (var i = 0; i < a; i++) s += f; return s; }
   function amount(r, n) { return r === 'mc' ? cube('mc', Math.abs(n)) : many(n, cube(r)); }
-  function per(o) { var k = o.per.split(':'), d = o.div || 1, t = k[0] === 'tag' || k[0] === 'tagAll' ? tag(k[1], k[0] === 'tagAll') : hx(k[0].indexOf('cit') === 0 ? 'city' : k[0] === 'oceans' ? 'ocean' : 'greenery'); return '<b class="q">/</b>' + (d > 1 ? '<b class="q">' + d + '</b>' : '') + t; }
+  function per(o) { var k = o.per.split(':'), d = o.div || 1, t = k[0] === 'tag' || k[0] === 'tagOthers' ? tag(k[1], k[0] === 'tagOthers') : k[0] === 'events' ? tag('event', 1) : '<span class="anyt">' + hx('city') + '</span>'; return '<b class="q">/</b>' + (d > 1 ? '<b class="q">' + d + '</b>' : '') + t; }
   function box(s, red) { return '<span class="pb' + (red ? ' red' : '') + '">' + s + '</span>'; }
   function opSym(o, card) {
     var n = o.n || 1;
@@ -58,45 +64,63 @@
       case 'rres': return '<span class="red2"><b class="q">-' + n + '</b>' + cube(o.r) + '</span>';
       case 'temp': return many(n, '<i class="gb temp">' + gl('temp') + '</i>');
       case 'oxy': return many(n, '<i class="gb oxy">' + gl('oxy') + '</i>');
-      case 'ocean': return many(n, hx('ocean'));
+      case 'ocean': return many(n, hx('ocean')) + (o.where ? q('*') : '') + (o.flood ? ' <span class="red2">' + q('-') + cube('mc', o.flood) + '</span>' : '');
+      case 'steal': return '<span class="red2">' + q('-') + amount(o.r, n) + '</span>' + q('➜') + amount(o.r, n);
+      case 'rcard': return '<span class="red2">' + q('-' + n) + kindIcon(o.kind) + '</span>';
+      case 'take': return '<span class="red2">' + kindIcon(o.kind) + '</span>' + q('➜') + kindIcon(o.kind);
+      case 'trper': return opSym({ op: 'tr', n: n }, card) + per(o);
+      case 'look': return gb('look') + (o.pay ? gb('card') + q(':') + cube('mc', o.pay) : q(n + '➜' + o.keep) + gb('card'));
+      case 'choose': return o.opts.map(function (l) { return opsSym(l, card); }).join('<b class="or">or</b>');
+      case 'copyprod': return box(tag('building') + q('x2'));
+      case 'swap': return o.what === 'prod' ? box(q('X') + cube(o.r)) + q('➜') + box(q('X') + cube(o.to, 1)) : q('X') + cube(o.r) + q('➜') + q('X') + cube(o.to, 1);
+      case 'iftags': return opsSym(o.other, card) + ' ' + q(o.n) + tag(o.tag) + q(':') + opsSym(o.then, card);
+      case 'claim': return gb('claim');
+      case 'next': return gb('card') + q(':') + (o.disc ? q('-') + cube('mc', o.disc) : slackSym(o.slack));
+      case 'reveal': return gb('look') + tag(o.tag) + q(':') + opsSym(o.do, card);
+      case 'cycle': return gb('cycle') + gb('card');
       case 'tr': return many(n, '<i class="gb tr">' + gl('tr') + '</i>');
-      case 'tile': return hx(o.t);
-      case 'draw': return many(n, '<i class="gb cd">' + gl('card') + '</i>') + (o.tag ? tag(o.tag) : '');
-      case 'addres': return many(n, kindIcon(o.kind || card.res)) + (o.to === 'self' ? '' : '<b class="q">*</b>');
+      case 'tile': return hx(o.t) + (o.where && !/^(noctis|offmap)/.test(o.where) ? q('*') : '') + (o.mine ? box(cube('steel') + q('/') + cube('ti')) : '');
+      case 'draw': return many(n, gb('card'));
+      case 'addres': return o.to === 'used' || o.to === 'played' ? q('+1') + gb('card') : many(n, kindIcon(o.kind || card.res)) + (o.to === 'self' ? '' : q('*'));
       case 'useres': return many(n, kindIcon(card.res));
     }
     return '';
   }
+  function slackSym(n) { return q('±' + n) + '<i class="gb temp">' + gl('temp') + '</i><i class="gb oxy">' + gl('oxy') + '</i>' + hx('ocean'); }
   function opsSym(l, card) { return (l || []).map(function (o) { return opSym(o, card); }).join(' '); }
   function effSym(e, card) {
     var to = '<b class="q">:</b>';
     if (e.e === 'disc') return (e.tag ? tag(e.tag) : '<i class="gb cd">' + gl('card') + '</i>') + to + '<b class="q">-</b>' + cube('mc', e.n);
-    if (e.e === 'onTag') return tag(e.tag) + to + opsSym(e.do, card);
+    if (e.e === 'onTag') return (e.any ? '<span class="anyt">' : '') + (e.event ? tag('event') : '') + [].concat(e.tag).map(function (t) { return tag(t); }).join(q('/')) + (e.any ? '</span>' : '') + to + opsSym(e.do, card);
     if (e.e === 'onTile') return '<span class="' + (e.any ? 'anyt' : '') + '">' + hx(e.t) + '</span>' + to + opsSym(e.do, card);
     if (e.e === 'steelVal' || e.e === 'tiVal') return cube(e.e === 'tiVal' ? 'ti' : 'steel') + to + '<b class="q">+</b>' + cube('mc', e.n);
-    if (e.e === 'reqSlack') return '<b class="q">±' + e.n + '</b><i class="gb temp">' + gl('temp') + '</i><i class="gb oxy">' + gl('oxy') + '</i>' + hx('ocean');
-    if (e.e === 'stdDisc') return (e.which ? hx('city') : hx('special')) + to + '<b class="q">-</b>' + cube('mc', e.n);
+    if (e.e === 'reqSlack') return slackSym(e.n);
+    if (e.e === 'protect') return gb('protect') + cube('plant') + kindIcon('microbe') + kindIcon('animal');
+    if (e.e === 'onStd') return hx('special') + to + opsSym(e.do, card);
+    if (e.e === 'onBonus') return cube('steel') + q('/') + cube('ti') + to + opsSym(e.do, card);
+    if (e.e === 'stdDisc') return hx('special') + tag(e.which) + to + '<b class="q">-</b>' + cube('mc', e.n);
     if (e.e === 'greenCost') return '<b class="q">' + e.n + '</b>' + cube('plant') + to + hx('greenery');
     if (e.e === 'heatAsMc') return cube('heat') + '<b class="q">=</b>' + cube('mc', 1);
     if (e.e === 'onPay') return cube('mc', e.min + '+') + to + opsSym(e.do, card);
     return '';
   }
-  function actSym(a, card) { return opsSym(a.cost, card) + '<b class="ar">➜</b>' + opsSym(a.do, card); }
+  function actSym(a, card) { return a.cost.map(function (o) { return opSym(o, card) + (o.pay ? q('(') + cube(o.pay) + q(')') : ''); }).join(' ') + (a.need ? '<i class="gb tr">' + gl('tr') + '</i>' + q('?') : '') + '<b class="ar">➜</b>' + opsSym(a.do, card); }
   function reqSym(q) {
     if (!q) return '';
     var o = [];
     ['temp', 'oxy', 'ocean'].forEach(function (k) { var v = q[k]; if (!v) return; o.push((v.max !== undefined ? 'max ' + v.max : v.min) + (k === 'temp' ? '°' : k === 'oxy' ? '% O₂' : hx('ocean'))); });
     for (var t in q.tags || {}) o.push((q.tags[t] > 1 ? q.tags[t] : '') + tag(t));
     for (var r in q.prod || {}) o.push(box(cube(r)));
-    if (q.cities) o.push(hx('city')); if (q.greeneries) o.push(hx('greenery'));
+    if (q.citiesAll) o.push(q.citiesAll + '<span class="anyt">' + hx('city') + '</span>'); if (q.greeneries) o.push(hx('greenery'));
     return '<span class="rq' + (/max/.test(o.join()) ? ' mx' : '') + '">' + o.join(' ') + '</span>';
   }
   function vpSym(c) {
     var v = c.vp; if (!v) return '';
     if (typeof v === 'number') return '<b class="vp">' + v + '</b>';
-    return '<b class="vp w">1/' + ((v.every || 1) > 1 ? v.every : '') + (v.per === 'res' ? kindIcon(c.res) : v.per === 'tag' ? tag(v.tag) : hx(v.per === 'adjOcean' ? 'ocean' : 'city')) + '</b>';
+    if (v.per === 'found') return '<b class="vp w">' + v.n + ':' + kindIcon(c.res) + '</b>';
+    return '<b class="vp w">' + (v.n || 1) + '/' + ((v.every || 1) > 1 ? v.every : '') + (v.per === 'res' ? kindIcon(c.res) : v.per === 'tag' ? tag(v.tag) : hx(v.per === 'adjOcean' ? 'ocean' : 'city')) + '</b>';
   }
-  function symbols(c) { return [opsSym(c.play || c.start, c)].concat((c.effect || []).map(function (e) { return '<span class="ef">' + effSym(e, c) + '</span>'; }), (c.action || []).length ? ['<span class="ac">' + c.action.map(function (a) { return actSym(a, c); }).join('<b class="or">or</b>') + '</span>'] : []).filter(Boolean).join(' '); }
+  function symbols(c) { return [opsSym(c.play || c.start, c) + (c.first ? ' <b class="q">1.</b>' + opsSym(c.first, c) : '')].concat((c.effect || []).map(function (e) { return '<span class="ef">' + effSym(e, c) + '</span>'; }), (c.action || []).length ? ['<span class="ac">' + c.action.map(function (a) { return actSym(a, c); }).join('<b class="or">or</b>') + '</span>'] : []).filter(Boolean).join(' '); }
   // o: {cls, attr, cost, n (resources lying on it)}
   function face(c, o) {
     o = o || {}; var corp = !c.type;

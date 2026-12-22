@@ -3,9 +3,8 @@
 var PP_PLACE = (function () {
   var S = SCN, P = S.P, E = S.E, L = S.L, BIRD = { you: 'Bluebird', pip: 'Chickadee', ottilie: 'Hoopoe', mags: 'Pelican', tobias: 'Curlew', corvin: 'Raven', delphine: 'Osprey', barnaby: 'Eagle', flock: 'Starling' };
   // every traveller is a bird of the game, cut out of its plate
-  var FIG = {};
-  function figure(who) { return FIG[who] || (FIG[who] = { ar: 1.12, src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 93">' + S.wrap(birdKit(BIRD[who] || 'Bluebird', 'F', true)) + '</svg>') }); }
-  function face(who) { return '<svg viewBox="2 6 88 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-50" y="-50" width="200" height="200" fill="#eadfc2"/>' + S.wrap(birdKit(BIRD[who] || 'Bluebird', 'F', true)) + '</svg>'; }
+  function figure(who) { return { ar: 1.06, src: cutURL(playerBird(who)) }; }
+  function face(who) { return '<img class="art toon" alt="" src="' + toonURL(playerBird(who)) + '">'; }
   function field(o) {   // the road as points, and what must stay free of things that stand
     var p = [o.start].concat(o.stops), pts = [], i, t, u, k = function (q, a, b, c, d) { return u * u * u * a[q] + 3 * u * u * t * b[q] + 3 * u * t * t * c[q] + t * t * t * d[q]; };
     for (i = 0; i < p.length - 1; i++) { var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c, c1 = [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6], c2 = [c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6]; for (t = 0; t < 1; t += .05) { u = 1 - t; pts.push([k(0, b, c1, c2, c), k(1, b, c1, c2, c)]); } }
@@ -26,11 +25,11 @@ var PP_PLACE = (function () {
   function marsh(k) { return function (x, y, a, b, c) { return [a < .34 ? T(44 * k, 74 * k, function (X, Y) { return S.reed(X, Y, k * (.8 + b * .4), 7); }) : a < .6 ? T(34, 12, function (X, Y) { return S.lily(X, Y, .9 + b * .5, c > .6); }) : T(34, 8, function (X, Y) { return S.ripple(X, Y, 1); })]; }; }
   function autumn(k) { return function (x, y, a, b, c) { var z = k * (.8 + b * .4); return [a < .26 ? T(92 * z, 118 * z, function (X, Y) { return S.oak(X, Y, z, S.AUT[Math.floor(c * 4)]); }) : a < .36 ? T(54 * z, 122 * z, function (X, Y) { return S.birch(X, Y, z, '#d8ab48'); }) : a < .46 ? T(50, 46, function (X, Y) { return S.hay(X, Y, .85 + b * .3); }) : a < .56 ? T(50, 26, function (X, Y) { return S.rock(X, Y, .7 + b * .6); }) : null, a < .85 ? T(44, 24, function (X, Y) { return S.heather(X, Y, .8 + b * .5); }) : null, T(20, 24, function (X, Y) { return S.tuft(X, Y, 1.2, '#8a6a24'); })].filter(Boolean); }; }
   // three real plates of the game, pinned to the page like the ones in a travel book
-  function plate(x, y, w, rot, id, box) { var h = w * 1.25, c = 'pl' + id.replace(/\W/g, ''); return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')">' + P('M' + -w / 2 + ' ' + -h / 2 + 'H' + w / 2 + 'V' + h / 2 + 'H' + -w / 2 + 'Z', '#3b2c1c', 'opacity=".25" stroke="none" transform="translate(5 7)"') + P('M' + -w / 2 + ' ' + -h / 2 + 'H' + w / 2 + 'V' + h / 2 + 'H' + -w / 2 + 'Z', '#f8f0dc') + '<svg x="' + (-w / 2 + 6) + '" y="' + (-h / 2 + 6) + '" width="' + (w - 12) + '" height="' + (h - 12) + '" viewBox="' + box + '" preserveAspectRatio="xMidYMid slice"><image href="media/bird-' + id + '.webp" width="100" height="100"/></svg>' + E(0, -h / 2 + 5, 5, 5, '#b5452c') + E(-1.5, -h / 2 + 3.5, 1.5, 1.5, '#f3c9b8', 'stroke="none"') + '</g>'; }
+  function plate(x, y, w, rot, id, box) { var h = w * 1.25, c = 'pl' + id.replace(/\W/g, ''); return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')">' + P('M' + -w / 2 + ' ' + -h / 2 + 'H' + w / 2 + 'V' + h / 2 + 'H' + -w / 2 + 'Z', '#3b2c1c', 'opacity=".25" stroke="none" transform="translate(5 7)"') + P('M' + -w / 2 + ' ' + -h / 2 + 'H' + w / 2 + 'V' + h / 2 + 'H' + -w / 2 + 'Z', '#f8f0dc') + '<svg x="' + (-w / 2 + 6) + '" y="' + (-h / 2 + 6) + '" width="' + (w - 12) + '" height="' + (h - 12) + '" viewBox="' + '0 0 100 96' + '" preserveAspectRatio="xMidYMid slice">' + '<g transform="scale(.5)">' + toonSVG(id).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/#/g, '%') + '</g>' + '</svg>' + E(0, -h / 2 + 5, 5, 5, '#b5452c') + E(-1.5, -h / 2 + 3.5, 1.5, 1.5, '#f3c9b8', 'stroke="none"') + '</g>'; }
   function build(o) { var memo = null; o.f = field(o); o.under = function () { return memo || (memo = S.wrap(o.draw(o))); }; o.over = function () { return ''; }; return o; }
 
   /* ================= laptop: 2048 x 1000 ================= */
-  var wide = build({ w: 2048, h: 1000, free: 48, pave: 30, bleed: '#dfe3c0', start: [30, 890],
+  var wide = build({ w: 2048, h: 1000, free: 48, pave: 30, bleed: '#e3f0d3', start: [30, 890],
     stops: [[190, 822], [402, 700], [548, 500], [742, 640], [905, 800], [1088, 690], [1246, 500], [1470, 650], [1650, 800], [1812, 560]],
     signs: [[330, 975], [985, 975], [1690, 975]], boss: { 2: [660, 462, 150], 6: [1372, 462, 150], 9: [1936, 516, 170] },
     keep: [[90, 420, 330, 610], [1540, 200, 1880, 470], [560, 150, 720, 260], [1170, 215, 1330, 400]],
@@ -63,7 +62,7 @@ var PP_PLACE = (function () {
     } });
 
   /* ================= phone: 402 x 1640, bottom to top ================= */
-  var tall = build({ w: 402, h: 1640, free: 34, pave: 22, bleed: '#c9a65a', start: [210, 1625],
+  var tall = build({ w: 402, h: 1640, free: 34, pave: 22, bleed: '#ecd08f', start: [210, 1625],
     stops: [[112, 1500], [292, 1408], [136, 1258], [284, 1106], [108, 1004], [286, 884], [122, 742], [288, 590], [104, 482], [240, 316]],
     signs: [[300, 1560], [86, 1168], [90, 655]], boss: { 2: [246, 1240, 96], 6: [236, 726, 96], 9: [342, 300, 112] }, keep: [[250, 1262, 402, 1352], [120, 120, 300, 262]],
     draw: function (o) {
@@ -82,6 +81,6 @@ var PP_PLACE = (function () {
       scatter(o, out, [-20, 280, 420, 640], 46, 32, 83, autumn(.56)); scatter(o, out, [-20, 730, 420, 1180], 42, 30, 53, marsh(.7)); scatter(o, out, [-20, 1216, 420, 1680], 42, 32, 17, spring(.62));
       return s + paint(out);
     } });
-  return { wide: wide, tall: tall, figure: figure, face: face, me: function () { return figure('you'); }, markName: 'feather', extra: 'rival', done: 'A whole year, one full notebook.',
+  return { wide: wide, tall: tall, figure: figure, face: face, species: function (w) { return BIRD[w] || 'Bluebird'; }, me: function () { return figure('you'); }, markName: 'feather', extra: 'rival', done: 'A whole year, one full notebook.',
     mark: function (on) { return '<path d="M3 18C5 9 11 3 21 2C20 11 14 16 6 16.500Z" fill="' + (on ? '#c9562f' : '#ddd2bb') + '" stroke="' + (on ? '#7a2c14' : '#a99c80') + '" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 18.500L15 7" stroke="' + (on ? '#7a2c14' : '#a99c80') + '" stroke-width="1.4" fill="none"/>'; } };
 })();

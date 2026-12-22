@@ -1,10 +1,14 @@
-/* Vinegrave data: every card, place, guardian, idol, helper and the climb. Names, words and pictures are our own; structure, costs and scale follow
-   the published rules (rules-notes.md: the table "real / ours / fix"). Works in node (module.exports) and the page (window.VD).
+/* Vinegrave data: every card, place, guardian, idol, helper and the climb. Names, words and pictures are our own; price, points, trip signs and what a thing DOES
+   follow the published game (rules-notes.md). The last field of a row (i01, a01, g01, r01, d01) is its neutral number in card-test.js. No value is a guess: pub:0 would mark one. Works in node (module.exports) and the page (window.VD).
    Effects are small op lists, read by engine.js:
    {g:{res:n}} gain · {p:{res:n}} pay (nothing after it happens if you cannot) · {pt:['boot']} pay a trip sign · {d:n} draw · {x:1} exile (hand or play area)
    {u:[ops]} use up a hand card, then ops · {tv:['plane']} trip signs for this turn · {r:'n'} free notebook step · {rd:{res:n}} research, cheaper
    {b:'i'|'a', o:n} buy cheaper · {fd:1} send an explorer to a known place, trip free · {mv:lvl} move an explorer to a free place up to that level and use it
-   {act:n} use n different camps · {beat:1} beat a guardian for nothing (any:1 = also where nobody stands) · {as:1} hire a helper · {up:1} train one to gold
+   {act:n, l:lvl, un:1} use n different places of that level (un = only where nobody stands) · {own:2} use a place where I stand (a deep one costs 2 compasses)
+   {go:['car'], cp:n} dig or discover as a part of the effect: those trip signs are already paid, a discovery costs n compasses less · {fd:1, l:0, tw:1} ... to a camp, used twice
+   {b:'i', o:9, to:'hand'|'deck'} a free item into the hand / on top of the deck · {end:1} this ends my round (pass) · {bk:1} an explorer comes home · {wild:1} all my trip signs are Planes this round
+   {cr:1} move a guardian from my place to a free one and use that · {brave:1} no Dread from guardians this round · {off:1} an idol comes out of its shrine · {sw:1} change a helper · {fear:1} take a Dread card
+   {beat:1} beat a guardian for nothing (any:1 = also where nobody stands) · {as:1} hire a helper · {up:1} train one to gold
    {rf:1} wake a helper · {use:'s'|'g'} use a waiting helper's silver / gold skill · {per:'idol'|'guard', g:{}, max:n} · {two:[ops..]} pick two · {or:[ops..]} pick one · {ex:1} exile this card */
 (function (root) {
   var RES = ['coin', 'compass', 'tablet', 'arrow', 'jewel'];
@@ -13,6 +17,7 @@
   var TNAME = { boot: 'Boot', car: 'Jeep', ship: 'Boat', plane: 'Plane' };
   var g = function (coin, compass, tablet, arrow, jewel) { var o = {}; [coin, compass, tablet, arrow, jewel].forEach(function (n, i) { if (n) o[RES[i]] = n; }); return { g: o }; };
   var pay = function (coin, compass) { var o = {}; if (coin) o.coin = coin; if (compass) o.compass = compass; return { p: o }; };
+  var UPG = { or: [[{ p: { tablet: 1 } }, g(0, 0, 0, 1)], [{ p: { arrow: 1 } }, g(0, 0, 0, 0, 1)]], better: 1 };   // a tablet into an arrowhead, or an arrowhead into a jewel
   // ---- starting cards: two letters, two notes (one Jeep, one Boat each) and two Dread. Letters and notes are free actions. ----
   var BASIC = {
     dread: { id: 'dread', t: 'fear', name: 'Creeping Dread', tr: ['boot'], vp: -1, ops: [], text: 'No effect. Worth -1 point. Use it for one Boot of travel.' },
@@ -24,102 +29,102 @@
   var START_DECK = ['dread', 'dread', 'grant', 'grant2', 'trail', 'trail2'];
   // ---- items: bought with coins, under your deck. [id, name, cost, trip signs, points, ops, free action?] ----
   var I = [
-    ['machete', 'Brush Machete', 1, 'c', 1, [g(0, 1)], 1],
-    ['canteen', 'Dented Canteen', 1, 's', 1, [{ d: 1 }], 1],
-    ['rope', 'Coil of Rope', 1, 'c', 1, [g(0, 2)]],
-    ['lamp', 'Tin Lamp', 1, 's', 1, [g(1, 0, 1)]],
-    ['pickaxe', 'Short Pickaxe', 1, 'c', 1, [g(0, 0, 0, 1)]],
-    ['whistle', 'Bone Whistle', 1, 's', 1, [{ rf: 1 }], 1],
-    ['satchel', 'Field Satchel', 2, 'c', 1, [{ d: 2 }, g(1)]],
-    ['sextant', 'Brass Sextant', 2, 's', 1, [g(0, 3)]],
-    ['ledger', 'Trade Ledger', 2, 'c', 1, [g(3)]],
-    ['tarp', 'Oilcloth Tarp', 2, 's', 1, [{ x: 1 }, g(0, 0, 1)]],
-    ['hammock', 'Jungle Hammock', 2, 's', 1, [{ x: 1 }], 1],
-    ['kettle', 'Camp Kettle', 2, 'c', 1, [g(1, 1)], 1],
-    ['lantern', 'Storm Lantern', 2, 's', 1, [g(0, 0, 1)], 1],
-    ['codebook', 'Cipher Codebook', 2, 's', 1, [g(0, 0, 2)]],
-    ['sling', 'Pocket Sling', 2, 'c', 2, [{ per: 'guard', g: { compass: 1 }, max: 3 }]],
-    ['scale', 'Jeweller Scale', 2, 's', 1, [{ u: [g(0, 0, 0, 0, 1)] }]],
-    ['quiver', 'Hunter Quiver', 2, 'c', 1, [{ ex: 1 }, { beat: 1, any: 1 }]],
-    ['radio', 'Field Radio', 2, 's', 2, [{ b: 'i', o: 3, top: 1 }]],
-    ['flares', 'Signal Flares', 2, 'p', 1, [g(1, 1)]],
-    ['spyglass', 'Folding Spyglass', 3, 's', 1, [g(0, 2)], 1],
-    ['brush', 'Soft Brush', 3, 'c', 3, [{ per: 'idol', g: { compass: 1 }, max: 3 }]],
-    ['jeepkey', 'Spare Jeep Key', 3, 'cc', 1, [{ fd: 1 }]],
-    ['chisel', 'Mason Chisel', 3, 'c', 1, [pay(0, 1), g(0, 0, 0, 0, 1)]],
-    ['journal', 'Dusty Journal', 3, 'cs', 1, [{ ex: 1 }, { r: 'n' }]],
-    ['crate', 'Supply Crate', 3, 'c', 1, [g(1, 0, 1)], 1],
-    ['tent', 'Canvas Tent', 3, 'c', 2, [{ x: 1 }, g(2)]],
-    ['dinghy', 'Rubber Dinghy', 3, 'ss', 1, [g(0, 1, 0, 1)]],
-    ['ropebridge', 'Rope Bridge Kit', 3, 'cc', 1, [g(0, 3)]],
-    ['hatchet', 'Trail Hatchet', 3, 'c', 1, [g(1, 0, 0, 1)]],
-    ['camera', 'Box Camera', 3, 's', 2, [g(1), { rf: 1 }], 1],
-    ['theodolite', 'Theodolite', 3, 'cs', 1, [{ two: [[{ x: 1 }], [g(1)], [g(0, 1)], [g(0, 0, 1)]] }]],
-    ['gramophone', 'Camp Gramophone', 3, 's', 2, [{ x: 1 }, { rf: 1 }]],
-    ['almanac', 'Tide Almanac', 4, 's', 3, [{ d: 2 }, g(0, 0, 1)]],
-    ['mule', 'Pack Mule', 4, 'cc', 2, [g(1, 1, 1)]],
-    ['seaplane', 'Seaplane Ticket', 4, 'pp', 2, [{ fd: 1 }, g(1)]],
-    ['lockbox', 'Iron Lockbox', 4, 's', 2, [g(0, 0, 0, 0, 1)]],
-    ['permit', 'Dig Permit', 4, 's', 1, [{ b: 'a', o: 3, top: 1 }]],
-    ['mapcase', 'Leather Map Case', 4, 'cs', 2, [g(0, 4)]],
-    ['airship', 'Survey Airship', 4, 'pp', 2, [g(0, 0, 1), { d: 1 }]],
-    ['sledge', 'Rock Sledge', 4, 'c', 2, [g(0, 0, 1, 1)]]
+    ['journal', 'Dusty Journal', 3, 'cs', 1, [{ ex: 1 }, { r: 'n' }], 0, 'i01'],
+    ['whistle', 'Bone Whistle', 3, 'c', 1, [g(0, 1), { act: 1, l: 0, un: 1 }], 0, 'i02'],
+    ['canteen', 'Dented Canteen', 2, 's', 1, [{ ex: 1 }, { d: 3 }], 0, 'i03'],
+    ['spyglass', 'Folding Spyglass', 4, 's', 1, [{ act: 1, l: 1 }], 0, 'i04'],
+    ['mule', 'Pack Mule', 4, 'cc', 1, [{ d: 1 }, g(1, 1)], 0, 'i05'],
+    ['codebook', 'Cipher Codebook', 2, 's', 1, [g(0, 0, 2)], 1, 'i06'],
+    ['chisel', 'Mason Chisel', 1, 'c', 1, [pay(0, 1), g(0, 0, 0, 0, 1)], 0, 'i07'],
+    ['ledger', 'Trade Ledger', 1, 's', 1, [{ or: [[g(2)], [g(3), { end: 1 }]] }], 1, 'i08'],
+    ['satchel', 'Field Satchel', 2, 's', 1, [{ u: [{ d: 2 }] }], 0, 'i09'],
+    ['jeepkey', 'Spare Jeep Key', 3, 'cc', 1, [{ d: 1 }, { go: ['car'] }], 0, 'i10'],
+    ['ropebridge', 'Rope Bridge Kit', 1, 'cc', 1, [g(0, 1), { go: ['boot', 'boot'] }], 0, 'i11'],
+    ['crate', 'Supply Crate', 2, 'p', 1, [{ ex: 1 }, { b: 'i', o: 9, to: 'hand' }], 0, 'i12'],
+    ['flares', 'Signal Flares', 4, 'ss', 1, [pay(0, 1), { beat: 1 }], 0, 'i13'],
+    ['brush', 'Soft Brush', 3, 'c', 3, [{ per: 'idol', g: { compass: 1 }, max: 3 }], 0, 'i14'],
+    ['rope', 'Coil of Rope', 3, 'c', 1, [g(1), { look: 1, low: 1 }], 0, 'i15'],
+    ['mapcase', 'Leather Map Case', 1, 's', 1, [{ ex: 1 }, g(0, 3)], 0, 'i16'],
+    ['sledge', 'Rock Sledge', 4, 'cc', 1, [{ d: 2 }], 0, 'i17'],
+    ['lamp', 'Tin Lamp', 2, 's', 2, [{ x: 1 }, g(0, 0, 1)], 0, 'i18'],
+    ['pickaxe', 'Short Pickaxe', 1, 'c', 1, [pay(0, 1), g(0, 0, 1, 1)], 0, 'i19'],
+    ['permit', 'Dig Permit', 4, 's', 1, [{ b: 'a', o: 3, top: 1 }], 0, 'i20'],
+    ['tarp', 'Oilcloth Tarp', 2, 's', 2, [{ x: 1 }, g(0, 1)], 0, 'i21'],
+    ['lantern', 'Storm Lantern', 3, 'c', 2, [{ act: 1, l: 0 }], 0, 'i22'],
+    ['sling', 'Pocket Sling', 2, 'c', 2, [{ per: 'guard', g: { compass: 1 }, max: 3 }], 0, 'i23'],
+    ['airship', 'Survey Airship', 2, 'p', 1, [{ ex: 1 }, { go: ['plane'], cp: 3 }], 0, 'i24'],
+    ['theodolite', 'Theodolite', 3, 'cc', 3, [g(0, 2)], 1, 'i25'],
+    ['hatchet', 'Trail Hatchet', 3, 'cs', 1, [{ two: [[{ x: 1 }], [g(1)], [g(0, 1)], [g(0, 0, 1)]] }], 0, 'i26'],
+    ['dinghy', 'Rubber Dinghy', 3, 'ss', 1, [{ d: 1 }, { go: ['ship'] }], 0, 'i27'],
+    ['tent', 'Canvas Tent', 4, 'c', 2, [{ own: 2 }], 0, 'i28'],
+    ['hammock', 'Jungle Hammock', 2, 'c', 2, [{ u: [{ d: 1 }, { x: 1 }] }], 0, 'i29'],
+    ['scale', 'Jeweller Scale', 1, 'ss', 1, [g(2)], 1, 'i30'],
+    ['seaplane', 'Seaplane Ticket', 4, 'pp', 3, [{ go: ['plane'], cp: 2 }], 0, 'i31'],
+    ['almanac', 'Tide Almanac', 3, 'ss', 2, [{ or: [[g(1, 1)], [g(0, 3), { end: 1 }]] }], 1, 'i32'],
+    ['quiver', 'Hunter Quiver', 2, 'c', 1, [{ ex: 1 }, { beat: 1, any: 1 }], 0, 'i33'],
+    ['machete', 'Brush Machete', 4, 'c', 1, [{ x: 1 }, g(0, 2)], 0, 'i34'],
+    ['radio', 'Field Radio', 2, 's', 2, [{ b: 'i', o: 3, top: 1 }], 0, 'i35'],
+    ['kettle', 'Camp Kettle', 1, 's', 1, [g(1, 1)], 1, 'i36'],
+    ['gramophone', 'Record Player', 2, 'c', 1, [{ ex: 1 }, { b: 'a', o: 4 }], 0, 'i37'],
+    ['lockbox', 'Iron Lockbox', 2, 's', 2, [{ u: [g(0, 0, 0, 0, 1)] }], 0, 'i38'],
+    ['camera', 'Box Camera', 3, 's', 1, [g(1), { per: 'out', g: { compass: 1 }, max: 2 }], 0, 'i39'],
+    ['sextant', 'Brass Sextant', 3, 'ss', 3, [g(0, 2)], 1, 'i40']
   ];
   // ---- artifacts: bought with compasses, work at once; from your hand they cost 1 tablet. Always a main action, always a Plane. ----
   var A = [
-    ['reed-flute', 'Reed Flute', 1, 'p', 1, [g(2)]],
-    ['clay-cup', 'Clay Cup', 1, 'p', 1, [{ d: 1 }]],
-    ['ember-mask', 'Ember Mask', 2, 'p', 1, [g(0, 0, 0, 1)]],
-    ['bone-dice', 'Bone Dice', 2, 'p', 1, [{ or: [[g(0, 0, 2)], [g(0, 0, 0, 1)]] }]],
-    ['moss-idol', 'Moss Figurine', 2, 'p', 1, [{ x: 1 }, g(1)]],
-    ['sun-disc', 'Sun Disc', 2, 'p', 1, [g(0, 0, 2)]],
-    ['rain-drum', 'Rain Drum', 4, 'p', 2, [{ or: [[{ look: 1, low: 1 }], [{ look: 2, low: 1 }]] }]],
-    ['thorn-key', 'Thorn Key', 2, 'p', 1, [{ fd: 1 }]],
-    ['owl-totem', 'Owl Totem', 2, 'p', 1, [{ or: [[{ rd: { arrow: 1 } }], [{ rd: { tablet: 2 } }]] }]],
-    ['serpent-ring', 'Serpent Ring', 2, 'p', 1, [pay(1), g(0, 0, 0, 0, 1)]],
-    ['spirit-bowl', 'Spirit Bowl', 2, 'p', 1, [{ use: 's' }]],
-    ['wind-chime', 'Wind Chime', 2, 'p', 1, [g(3)]],
-    ['vine-crown', 'Vine Crown', 3, 'p', 1, [g(0, 0, 0, 0, 1)]],
-    ['tide-shell', 'Tide Shell', 3, 'p', 1, [{ rd: { jewel: 1 } }]],
-    ['jade-frog', 'Jade Frog', 3, 'p', 1, [g(1, 0, 0, 1)]],
-    ['ash-urn', 'Ash Urn', 3, 'p', 2, [{ x: 1 }, { x: 1 }]],
-    ['glyph-stone', 'Glyph Stone', 3, 'p', 1, [{ peek: 1 }]],
-    ['moon-comb', 'Moon Comb', 3, 'p', 2, [{ b: 'a', o: 3 }]],
-    ['bat-wing-fan', 'Bat Wing Fan', 3, 'p', 1, [{ use: 'g' }, g(1)]],
-    ['feather-cloak', 'Feather Cloak', 3, 'p', 1, [{ mv: 0 }]],
-    ['tusk-horn', 'Tusk Horn', 3, 'p', 1, [{ rf: 1 }, g(0, 0, 1)]],
-    ['sky-lens', 'Sky Lens', 3, 'p', 1, [{ up: 1 }]],
-    ['obsidian-mirror', 'Obsidian Mirror', 4, 'p', 1, [{ mv: 1 }]],
-    ['star-chart', 'Star Chart', 4, 'p', 2, [pay(1), { act: 2 }]],
-    ['root-sceptre', 'Root Sceptre', 4, 'p', 3, [g(0, 0, 0, 2)]],
-    ['lava-blade', 'Lava Blade', 4, 'p', 2, [{ beat: 1 }]],
-    ['gilded-beetle', 'Gilded Beetle', 4, 'pp', 2, [g(1, 0, 0, 0, 1)]],
-    ['storm-horn', 'Storm Horn', 4, 'p', 1, [{ r: 'n' }]],
-    ['coral-throne', 'Coral Throne', 4, 'p', 2, [g(1, 0, 1, 1)]],
-    ['ancestor-mask', 'Ancestor Mask', 4, 'p', 3, [{ x: 1 }, { d: 2 }]],
-    ['twin-idols', 'Twin Statuettes', 4, 'p', 3, [{ per: 'idol', g: { coin: 1 }, max: 3 }]],
-    ['old-codex', 'Old Codex', 4, 'p', 1, [pay(0, 1), { peek: 2 }]],
-    ['gold-mask', 'Sunken Gold Mask', 4, 'p', 3, [{ u: [g(0, 0, 0, 0, 1)] }]],
-    ['stone-heart', 'Stone Heart', 4, 'p', 2, [{ dug: 1 }]],
-    ['world-seed', 'World Seed', 4, 'p', 2, [{ look: 3, back: 1 }]]
+    ['gold-mask', 'Sunken Gold Mask', 4, 'p', 3, [{ d: 1 }, g(1)], 0, 'a01'],
+    ['old-codex', 'Old Codex', 4, 'p', 1, [pay(0, 1), { peek: 2 }], 0, 'a02'],
+    ['ancestor-mask', 'Ancestor Mask', 4, 'p', 1, [{ fear: 1 }, g(0, 0, 0, 2)], 0, 'a03'],
+    ['ash-urn', 'Ash Urn', 4, 'p', 1, [{ fear: 1 }, g(1, 0, 3)], 0, 'a04'],
+    ['obsidian-mirror', 'Obsidian Mirror', 4, 'p', 1, [{ mv: 1 }], 0, 'a05'],
+    ['root-sceptre', 'Root Sceptre', 4, 'p', 2, [{ x: 1 }, g(0, 0, 0, 1)], 0, 'a06'],
+    ['gilded-beetle', 'Gilded Beetle', 4, 'p', 2, [{ b: 'i', o: 9, to: 'deck' }], 0, 'a07'],
+    ['coral-throne', 'Coral Throne', 4, 'p', 2, [{ x: 1 }, { act: 1, l: 0, un: 1 }], 0, 'a08'],
+    ['storm-horn', 'Storm Horn', 4, 'p', 1, [{ u: [{ rf: 2 }] }], 0, 'a09'],
+    ['lava-blade', 'Lava Blade', 4, 'p', 1, [{ beat: 1 }], 0, 'a10'],
+    ['rain-drum', 'Rain Drum', 4, 'p', 2, [{ or: [[{ look: 1, low: 1 }], [{ look: 2, low: 1 }]] }], 0, 'a11'],
+    ['jade-frog', 'Jade Frog', 4, 'p', 2, [UPG, g(3)], 0, 'a12'],
+    ['stone-heart', 'Stone Heart', 4, 'p', 2, [{ dug: 1 }], 0, 'a13'],
+    ['world-seed', 'World Seed', 4, 'p', 2, [{ or: [[{ look: 1 }], [{ look: 2, back: 1 }], [{ look: 3, back: 1 }]] }], 0, 'a14'],
+    ['vine-crown', 'Vine Crown', 4, 'p', 2, [{ cr: 1 }], 0, 'a15'],
+    ['star-chart', 'Star Chart', 4, 'p', 2, [pay(1), { act: 2, l: 0 }], 0, 'a16'],
+    ['feather-cloak', 'Feather Cloak', 4, 'pp', 2, [{ bk: 1 }, { wild: 1 }], 0, 'a17'],
+    ['ember-mask', 'Ember Mask', 3, 'p', 2, [{ fear: 1 }, g(4)], 0, 'a18'],
+    ['bone-dice', 'Bone Dice', 3, 'p', 1, [UPG, g(2)], 0, 'a19'],
+    ['wind-chime', 'Wind Chime', 3, 'p', 1, [{ d: 1 }, { x: 1 }], 0, 'a20'],
+    ['moss-idol', 'Moss Figurine', 3, 'p', 1, [{ x: 1 }, g(2)], 0, 'a21'],
+    ['bat-wing-fan', 'Bat Wing Fan', 3, 'p', 1, [g(1), { use: 'g' }], 0, 'a22'],
+    ['thorn-key', 'Thorn Key', 3, 'p', 1, [{ fd: 1, l: 0, tw: 1 }], 0, 'a23'],
+    ['tide-shell', 'Tide Shell', 3, 'p', 1, [{ rd: { jewel: 1 } }], 0, 'a24'],
+    ['moon-comb', 'Moon Comb', 3, 'p', 1, [{ mv: 0 }], 0, 'a25'],
+    ['tusk-horn', 'Tusk Horn', 3, 'p', 1, [g(0, 0, 0, 1), { brave: 1 }], 0, 'a26'],
+    ['spirit-bowl', 'Spirit Bowl', 3, 'p', 2, [g(2), { use: 's' }], 0, 'a27'],
+    ['glyph-stone', 'Glyph Stone', 3, 'p', 1, [{ peek: 1 }], 0, 'a28'],
+    ['twin-idols', 'Twin Statuettes', 3, 'p', 2, [{ off: 1 }], 0, 'a29'],
+    ['sky-lens', 'Sky Lens', 3, 'p', 2, [{ rf: 1 }], 0, 'a30'],
+    ['serpent-ring', 'Serpent Ring', 2, 'p', 1, [{ fear: 1 }, g(0, 0, 0, 0, 1)], 0, 'a31'],
+    ['clay-cup', 'Clay Cup', 2, 'p', 1, [{ d: 1 }], 0, 'a32'],
+    ['owl-totem', 'Owl Totem', 2, 'p', 1, [{ or: [[{ rd: { arrow: 1 } }], [{ rd: { tablet: 2 } }]] }], 0, 'a33'],
+    ['reed-flute', 'Reed Flute', 2, 'p', 1, [{ sw: 1 }], 0, 'a34'],
+    ['sun-disc', 'Sun Disc', 2, 'p', 1, [{ or: [[g(0, 0, 2)], [g(0, 0, 0, 0, 1), { end: 1 }]] }], 0, 'a35']
   ];
-  // ---- guardians: 5 points each. [id, name, price in goods, price in trip signs, gift (once, a free action)] ----
+  // ---- guardians: 5 points each. [id, name, price in goods, price in trip signs, gift (once, a free action), number, 1 = the price is also a used-up hand card] ----
   var GU = [
-    ['mire-crawler', 'Mire Crawler', { arrow: 1, coin: 1 }, '', [{ tv: ['car'] }]],
-    ['stone-ape', 'Stone Ape', { arrow: 1 }, 'c', [{ d: 1 }]],
-    ['glass-moth', 'Glass Moth', { jewel: 1 }, 'b', [g(0, 1)]],
-    ['rootback-boar', 'Rootback Boar', { arrow: 1, compass: 1 }, '', [g(1)]],
-    ['tide-serpent', 'Tide Serpent', { arrow: 1 }, 's', [{ tv: ['ship'] }]],
-    ['ember-hound', 'Ember Hound', { arrow: 1, coin: 2 }, '', [{ x: 1 }]],
-    ['moss-golem', 'Moss Golem', { tablet: 2, compass: 1 }, '', [g(0, 0, 1)]],
-    ['howl-bat', 'Howler Bat', { arrow: 1 }, 'p', [{ x: 1 }]],
-    ['vine-widow', 'Vine Widow', { jewel: 1, coin: 1 }, '', [{ rf: 1 }]],
-    ['thunder-toad', 'Thunder Toad', { arrow: 1, tablet: 1 }, '', [{ tv: ['car'] }]],
-    ['bone-heron', 'Bone Heron', { tablet: 3 }, '', [{ tv: ['plane'] }]],
-    ['ash-jaguar', 'Ash Jaguar', { coin: 4 }, '', [{ d: 1 }]],
-    ['canopy-wyrm', 'Canopy Wyrm', { arrow: 2 }, '', [{ tv: ['plane'] }]],
-    ['temple-cat', 'Temple Lynx', { compass: 2, tablet: 1 }, '', [{ tv: ['ship'] }]],
-    ['old-warden', 'The Old Warden', { jewel: 1, tablet: 1 }, '', [{ tv: ['plane'] }]]
+    ['ash-jaguar', 'Ash Jaguar', { compass: 1, arrow: 1 }, '', [{ d: 1 }], 'g01', 1],
+    ['bone-heron', 'Bone Heron', { tablet: 3 }, '', [{ tv: ['plane'] }], 'g02'],
+    ['glass-moth', 'Glass Moth', { jewel: 1 }, 'b', [{ tv: ['plane'] }], 'g03'],
+    ['temple-cat', 'Temple Lynx', { compass: 2, arrow: 1 }, '', [{ tv: ['ship'] }], 'g04'],
+    ['moss-golem', 'Moss Golem', { compass: 1 }, 'bb', [{ x: 1 }], 'g05'],
+    ['howl-bat', 'Howler Bat', { arrow: 1 }, 'p', [{ x: 1 }], 'g06'],
+    ['vine-widow', 'Vine Widow', { coin: 1, arrow: 1 }, '', [{ x: 1 }], 'g07', 1],
+    ['ember-hound', 'Ember Hound', { coin: 2, arrow: 1 }, '', [{ tv: ['car'] }], 'g08'],
+    ['thunder-toad', 'Thunder Toad', { tablet: 1, arrow: 1 }, 'b', [{ x: 1 }], 'g09'],
+    ['stone-ape', 'Stone Ape', { arrow: 1 }, 'c', [{ tv: ['ship'] }], 'g10'],
+    ['tide-serpent', 'Tide Serpent', { arrow: 1 }, 's', [{ tv: ['car'] }], 'g11'],
+    ['mire-crawler', 'Mire Crawler', { coin: 1, arrow: 1 }, 'b', [{ tv: ['car'] }], 'g12'],
+    ['canopy-wyrm', 'Canopy Wyrm', { arrow: 1 }, 'p', [{ x: 1 }], 'g13'],
+    ['old-warden', 'The Old Warden', { coin: 4 }, '', [UPG], 'g14'],
+    ['rootback-boar', 'Rootback Boar', { coin: 1, compass: 1, arrow: 1 }, '', [{ tv: ['ship'] }], 'g15']
   ];
   // ---- places. Camps are open from the start: one Boot, and a second space for two Boots with 3 or 4 players. ----
   var CAMP = [
@@ -132,21 +137,22 @@
   var CAMP2 = ['boot', 'boot'];
   var SLOT1 = [['car'], ['car'], ['ship'], ['ship'], ['car'], ['car'], ['ship'], ['ship']], SLOT2 = [['car', 'car'], ['car', 'car'], ['ship', 'ship'], ['ship', 'ship']];   // the first side of the board; the second side: BOARDS[2]
   var DISC = { 1: 3, 2: 6 };   // compasses to discover a level-1 / level-2 place
+  // [id, name, goods, what else it does, number]; the wreck in the tree gives compasses OR an item, so its goods only say what it is good for
   var S1 = [
-    ['fern-steps', 'Fern Steps', { tablet: 1, compass: 1, coin: 1 }], ['frog-pool', 'Frog Pool', { arrow: 1, coin: 1 }], ['broken-arch', 'Broken Arch', { tablet: 2, coin: 1 }],
-    ['hollow-tree', 'Hollow Tree', { compass: 2, coin: 1 }], ['snake-ford', 'Snake Ford', { arrow: 1, compass: 1 }], ['moth-cave', 'Moth Cave', { jewel: 1 }],
-    ['sunken-well', 'Sunken Well', { coin: 3 }], ['statue-row', 'Statue Row', { arrow: 1, tablet: 1 }], ['root-gate', 'Root Gate', { tablet: 2 }], ['echo-pit', 'Echo Pit', { compass: 3 }]
+    ['fern-steps', 'Fern Steps', { coin: 1, tablet: 1 }, [{ d: 1 }], 'r01'], ['statue-row', 'Statue Row', { tablet: 1, arrow: 1 }, 0, 'r02'], ['snake-ford', 'Snake Ford', { tablet: 1, jewel: 1 }, [{ fear: 1 }], 'r03'],
+    ['hollow-tree', 'Hollow Tree', { compass: 2 }, [{ or: [[g(0, 2)], [{ b: 'i', o: 9 }]] }], 'r04', 1], ['frog-pool', 'Frog Pool', { coin: 1, arrow: 1 }, 0, 'r05'], ['echo-pit', 'Echo Pit', { compass: 1, jewel: 1 }, [{ fear: 1 }], 'r06'],
+    ['moth-cave', 'Moth Cave', { jewel: 1 }, 0, 'r07'], ['sunken-well', 'Sunken Well', { arrow: 1 }, [{ d: 1 }], 'r08'], ['root-gate', 'Root Gate', { compass: 1, arrow: 1 }, 0, 'r09'], ['broken-arch', 'Broken Arch', { coin: 1, tablet: 2 }, 0, 'r10']
   ];
   var S2 = [
-    ['crystal-vault', 'Crystal Vault', { jewel: 2 }], ['lava-stair', 'Lava Stair', { arrow: 1, jewel: 1 }], ['sky-altar', 'Sky Altar', { tablet: 2, jewel: 1 }], ['drowned-hall', 'Drowned Hall', { jewel: 1, coin: 2, compass: 1 }],
-    ['thorn-palace', 'Thorn Palace', { arrow: 2, tablet: 1 }], ['star-pool', 'Star Pool', { arrow: 1, tablet: 2, compass: 1 }]
+    ['lava-stair', 'Lava Stair', { arrow: 1, jewel: 1 }, 0, 'd01'], ['sky-altar', 'Sky Altar', { tablet: 2, jewel: 1 }, 0, 'd02'], ['star-pool', 'Star Pool', { coin: 1, compass: 1, tablet: 1, arrow: 1 }, 0, 'd03'],
+    ['crystal-vault', 'Crystal Vault', { tablet: 1, jewel: 1 }, [{ d: 1 }], 'd04'], ['thorn-palace', 'Thorn Palace', { tablet: 2, arrow: 2 }, [{ fear: 1 }], 'd05'], ['drowned-hall', 'Drowned Hall', { compass: 2, jewel: 1 }, 0, 'd06']
   ];
   // ---- idols: they lie face up on the hidden places from the start (a second one, face down, on the deep ones). 3 points each. ----
   var ID = [
-    ['idol-owl', 'Owl Idol', [g(2)]], ['idol-frog', 'Frog Idol', [{ d: 1 }]], ['idol-sun', 'Sun Idol', [g(0, 0, 1)]], ['idol-snake', 'Snake Idol', [{ x: 1 }]],
-    ['idol-moon', 'Moon Idol', [g(1, 1)]], ['idol-boar', 'Boar Idol', [g(0, 0, 1)]], ['idol-fish', 'Fish Idol', [g(2)]], ['idol-bat', 'Bat Idol', [g(0, 1)]],
-    ['idol-cat', 'Lynx Idol', [g(0, 0, 1)]], ['idol-bird', 'Heron Idol', [{ d: 1 }]], ['idol-ape', 'Ape Idol', [{ x: 1 }]], ['idol-star', 'Star Idol', [g(0, 0, 0, 1)]],
-    ['idol-turtle', 'Turtle Idol', [g(1)]], ['idol-crane', 'Crane Idol', [g(0, 1)]], ['idol-ram', 'Ram Idol', [g(0, 0, 1)]], ['idol-moth', 'Moth Idol', [g(1, 1)]]
+    ['idol-owl', 'Owl Idol', [g(1)]], ['idol-frog', 'Frog Idol', [{ rf: 1 }]], ['idol-sun', 'Sun Idol', [g(0, 0, 1)]], ['idol-snake', 'Snake Idol', [{ x: 1 }]],
+    ['idol-moon', 'Moon Idol', [g(0, 1)]], ['idol-boar', 'Boar Idol', [g(0, 0, 1)]], ['idol-fish', 'Fish Idol', [g(1)]], ['idol-bat', 'Bat Idol', [g(0, 1)]],
+    ['idol-cat', 'Lynx Idol', [{ x: 1 }]], ['idol-bird', 'Heron Idol', [{ rf: 1 }]], ['idol-ape', 'Ape Idol', [{ x: 1 }]], ['idol-star', 'Star Idol', [UPG]],
+    ['idol-turtle', 'Turtle Idol', [g(1)]], ['idol-crane', 'Crane Idol', [g(0, 1)]], ['idol-ram', 'Ram Idol', [g(0, 0, 1)]], ['idol-moth', 'Moth Idol', [UPG]]
   ];
   // an idol set in one of your four shrines gives one of these five gifts; a shrine left empty scores 1, 2, 3, 4
   var SHRINE = [{ id: 'sh-jewel', ops: [pay(1), g(0, 0, 0, 0, 1)], text: 'a coin for a jewel' }, { id: 'sh-arrow', ops: [g(0, 0, 0, 1)], text: '1 arrowhead' },
@@ -164,7 +170,7 @@
     ['h-driver', 'Noor', 'driver', [{ or: [[g(0, 1)], [{ tv: ['car'] }]] }], [{ or: [[g(1, 1)], [{ tv: ['car', 'car'] }]] }]],
     ['h-skipper', 'Oskar', 'skipper', [{ or: [[g(0, 1)], [{ tv: ['ship'] }]] }], [{ or: [[g(1, 1)], [{ tv: ['ship', 'ship'] }]] }]],
     ['h-buyer', 'Tomas', 'buyer', [{ or: [[{ b: 'i', o: 1 }], [{ b: 'a', o: 1 }]] }], [{ or: [[{ b: 'i', o: 2 }], [{ b: 'a', o: 2 }]] }], 1],
-    ['h-polisher', 'Imani', 'polisher', [{ or: [[{ p: { tablet: 1 } }, g(0, 0, 0, 1)], [{ p: { arrow: 1 } }, g(0, 0, 0, 0, 1)]] }], [g(0, 1), { or: [[{ p: { tablet: 1 } }, g(0, 0, 0, 1)], [{ p: { arrow: 1 } }, g(0, 0, 0, 0, 1)]] }]],
+    ['h-polisher', 'Imani', 'polisher', [UPG], [g(0, 1), UPG]],
     ['h-scout', 'Mei', 'scout', [g(0, 1)], [g(0, 2)]]
   ];
   // ---- the climb: 7 steps and the temple. Each step has 1 to 3 stones; a bridge (from = stones of the step below) has its price.
@@ -182,7 +188,7 @@
     { sp: [c({ coin: 1, compass: 1, jewel: 1 }, [0, 1])], g: [], n: [] }
   ];
   // 18 extras for the first on a stone; one waits in the temple for each player
-  var TILES = [[g(1)], [g(1)], [g(1)], [g(0, 1)], [g(0, 1)], [g(0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [g(0, 0, 0, 1)], [g(0, 0, 0, 1)], [{ x: 1 }], [{ x: 1 }], [{ d: 1 }], [{ d: 1 }], [{ rf: 1 }], [{ rf: 1 }]];
+  var TILES = [[g(1)], [g(1)], [g(1)], [g(0, 1)], [g(0, 1)], [g(0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [UPG], [UPG], [UPG], [{ x: 1 }], [{ x: 1 }], [{ x: 1 }], [{ d: 1 }], [{ d: 1 }], [{ d: 1 }]];   // six kinds, three of each
   var DREAD_SUPPLY = 19;   // Dread cards in the box (2 start in each deck); when they run out, a fear tile worth -2 instead
   var GLASS_VP = [0, 1, 2, 4, 6, 9, 12, 16, 23], NOTE_VP = [0, 0, 1, 2, 4, 6, 8, 10, 10], TOP = 8;
   // temple tiles: three prices (a coin and 2 tablets | a jewel | a compass and an arrowhead); 2 points for one, 6 for two next to each other, 11 for all three
@@ -213,18 +219,20 @@
   // ---- rivals with a style: what they like, in words, and the weights the computer plays with (ai.js) ----
   var STYLES = { research: { name: 'scholar', say: 'climbs to the temple' }, explore: { name: 'explorer', say: 'finds ruins and beats guardians' }, cards: { name: 'collector', say: 'collects strong cards' }, mixed: { name: 'all-rounder', say: 'takes what is best' } };
   var signs = function (t) { return t.split('').map(function (x) { return TL[x]; }); };
-  function mk(arr, t) { var o = {}; arr.forEach(function (r) { o[r[0]] = { id: r[0], t: t, name: r[1], cost: r[2], tr: signs(r[3]), vp: r[4], ops: r[5], free: !!r[6] }; }); return o; }
+  function mk(arr, t) { var o = {}; arr.forEach(function (r) { o[r[0]] = { id: r[0], t: t, name: r[1], cost: r[2], tr: signs(r[3]), vp: r[4], ops: r[5], free: !!r[6], ref: r[7] }; }); return o; }
   var CARDS = Object.assign({}, BASIC, mk(I, 'item'), mk(A, 'art'));
-  var GUARD = {}; GU.forEach(function (r) { GUARD[r[0]] = { id: r[0], name: r[1], cost: r[2], tr: signs(r[3]), boon: r[4] }; });
-  var SITE = {}; S1.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: 1, name: r[1], rew: r[2] }; }); S2.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: 2, name: r[1], rew: r[2] }; });
-  CAMP.forEach(function (c) { SITE[c.id] = { id: c.id, lvl: 0, name: c.name, rew: c.rew, use: c.use }; });
+  var GUARD = {}; GU.forEach(function (r) { GUARD[r[0]] = { id: r[0], name: r[1], cost: r[2], tr: signs(r[3]), boon: r[4], ref: r[5], use: r[6] || 0 }; });
+  var SITE = {}; [S1, S2].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
+  CAMP.forEach(function (c) { SITE[c.id] = { id: c.id, lvl: 0, name: c.name, rew: c.rew, use: c.use, more: [] }; });
   var IDOL = {}; ID.forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; });
   var HELP = {}; AS.forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
+  // everything a place does, as one op list: goods first, then the rest
+  function siteOps(S) { return S.use ? [{ u: [{ g: S.rew }] }] : (S.alt ? [] : [{ g: S.rew }]).concat(S.more); }
   // plain-words text of an op list
   var n1 = function (t) { return t.map(function (x) { return TNAME[x]; }).join(' and '); };
   function opText(ops) {
     return (ops || []).map(function (o) {
-      if (o.per) return 'gain ' + resText(o.g) + ' for each ' + (o.per === 'idol' ? 'idol you have' : 'guardian you beat') + ', up to ' + o.max;
+      if (o.per) return 'gain ' + resText(o.g) + ' for each ' + (o.per === 'idol' ? 'idol you have' : o.per === 'out' ? 'explorer you have out' : 'guardian you beat or stand beside') + ', up to ' + o.max;
       if (o.g) return 'gain ' + resText(o.g);
       if (o.p) return 'pay ' + resText(o.p);
       if (o.pt) return 'pay a ' + n1(o.pt);
@@ -236,21 +244,32 @@
       if (o.rd) return 'climb one step for ' + resText(o.rd) + ' less';
       if (o.res) return 'rescue a lost explorer, who joins you as a helper';
       if (o.fear) return 'take a Dread card';
+      if (o.better) return 'change a tablet into an arrowhead, or an arrowhead into a jewel';
+      if (o.go) return 'dig or discover now, with ' + (o.go.length > 1 ? o.go.length + ' ' + TNAME[o.go[0]] + 's' : 'a ' + TNAME[o.go[0]]) + ' paid' + (o.cp ? '; a discovery costs ' + o.cp + ' compasses less' : '');
+      if (o.own) return 'take the goods of a place where you stand; a deep ruin costs ' + o.own + ' compasses';
+      if (o.end) return 'pass for this round';
+      if (o.bk) return 'one of your explorers comes home';
+      if (o.wild) return 'all your trip signs are Planes this round';
+      if (o.cr) return 'send a guardian from your place to a free camp or ruin, and take the goods there';
+      if (o.brave) return 'guardians give you no Dread this round';
+      if (o.off) return 'take an idol out of its shrine again';
+      if (o.sw) return 'change one of your helpers for a waiting one, ready to work';
+      if (o.look === 1 && !o.low) return 'draw a card';
       if (o.look) return o.low ? (o.look > 1 ? 'look at the bottom ' + o.look + ' cards of your deck and keep one' : 'draw the bottom card of your deck') : 'look at the top ' + o.look + ' cards of your deck, keep one and put one back';
       if (o.peek) return 'take the goods of the next hidden ' + (o.peek === 2 ? 'deep ruin' : 'ruin') + ' in the stack';
       if (o.dug) return 'the last item of the stall is dropped, then take any dropped item for nothing';
-      if (o.b) return o.o >= 9 ? 'take ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for nothing' : 'buy ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for ' + o.o + ' less' + (o.top ? ', the next one of the stack too' : '');
-      if (o.fd) return 'send an explorer to a known place, the trip is free';
+      if (o.b) return o.o >= 9 ? 'take ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for nothing' + (o.to === 'hand' ? ', into your hand' : o.to ? ', on top of your deck' : '') : 'buy ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for ' + o.o + ' less' + (o.top ? ', the next one of the stack too' : '');
+      if (o.fd) return o.tw ? 'send an explorer to a camp for nothing and take its goods twice' : 'send an explorer to a known place, the trip is free';
       if (o.mv != null) return 'move an explorer to a free ' + (o.mv ? 'camp or ruin' : 'camp') + ' and dig there';
-      if (o.act) return 'take the goods of ' + o.act + ' different camps';
+      if (o.act) return 'take the goods of ' + (o.act > 1 ? o.act + ' different camps' : (o.un ? 'a free ' : 'any known ') + (o.l ? 'ruin' : 'camp')).replace('known camp', 'camp');
       if (o.beat) return 'beat a guardian ' + (o.any ? '' : 'where you stand ') + 'for nothing';
       if (o.as) return 'hire a helper';
       if (o.up) return 'train a helper to gold';
-      if (o.rf) return 'wake one of your helpers';
+      if (o.rf) return o.rf > 1 ? 'wake two of your helpers' : 'wake one of your helpers';
       if (o.use) return 'use the ' + (o.use === 's' ? 'silver' : 'gold') + ' skill of a waiting helper';
       if (o.ex) return 'this card leaves the game';
       if (o.two) return 'pick two: ' + o.two.map(opText).join(' / ');
-      if (o.or) return o.or.map(function (x) { return x.length ? opText(x) : 'nothing'; }).join(' OR ');
+      if (o.or) return o.or.map(function (x) { var e = x.length && x[x.length - 1].end; return e ? 'pass for this round and ' + opText(x.slice(0, -1)) : x.length ? opText(x) : 'nothing'; }).join(' OR ');
       return '';
     }).join(', then ');
   }
@@ -317,6 +336,6 @@
   var VD = { STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }),
     GUARD: GUARD, GUARDS: GU.map(function (r) { return r[0]; }), SITE: SITE, CAMP: CAMP, CAMP2: CAMP2, SLOT1: SLOT1, SLOT2: SLOT2, DISC: DISC, S1: S1.map(function (r) { return r[0]; }), S2: S2.map(function (r) { return r[0]; }),
     IDOL: IDOL, IDOLS: ID.map(function (r) { return r[0]; }), SHRINE: SHRINE, SLOTS: SLOTS, HELP: HELP, HELPERS: AS.map(function (r) { return r[0]; }), BOARDS: BOARDS, bd: bd, TRACK: TRACK, TILES: TILES, DREAD_SUPPLY: DREAD_SUPPLY, NOTE_VP: NOTE_VP, GLASS_VP: GLASS_VP, TOP: TOP, TEMPLE: TEMPLE, TEMPLE_ARRIVE: TEMPLE_ARRIVE,
-    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, STYLES: STYLES, opText: opText, resText: resText };
+    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
   if (typeof module !== 'undefined' && module.exports) module.exports = VD; else root.VD = VD;
 })(typeof window !== 'undefined' ? window : this);

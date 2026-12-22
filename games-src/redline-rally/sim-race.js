@@ -12,7 +12,7 @@ if (process.argv[2] === 'check') {
   })(); return;
 }
 if (process.argv[2] === 'journey' && !process.env.CH) {   // node sim-race.js journey [races] [c6,c9]: how often a careful person reaches the goal of each journey race. Limits: act 3 and the boss of act 2 40 to 60 %. EASY=1: the easier offer after two losses, no limits
-  const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8')).chapters, ids = process.argv[4] ? process.argv[4].split(',') : C.map(c => c.id), n = process.argv[3] || 200;
+  const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8')).chapters, ids = process.argv[4] ? process.argv[4].split(',') : C.map(c => c.id), n = process.argv[3] || 500;   // 200 races swing by 3 points
   const one = id => new Promise((ok, no) => require('child_process').execFile(process.execPath, [__filename, 'journey', n], { env: Object.assign({}, process.env, { CH: id }) }, (e, out) => { if (e) return no(e); process.stdout.write(out); ok([id, +out.match(/goal (\d+)%/)[1]]); }));
   (async () => { const q = ids.slice(), res = []; await Promise.all([1, 2, 3, 4].map(async () => { while (q.length) res.push(await one(q.shift())); }));
     const bad = process.env.EASY ? [] : res.filter(r => +r[0].slice(1) > 5 && (r[1] < 40 || r[1] > 60)); bad.forEach(r => console.log('FAIL', r[0], r[1] + '%, not 40 to 60')); console.log(bad.length ? 'FAIL journey' : 'PASS journey'); process.exit(bad.length ? 1 : 0); })(); return;

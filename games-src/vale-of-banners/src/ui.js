@@ -866,12 +866,9 @@ function drawers() {
   try {
     GX.settings({
       id: 'setd', title: 'Menu',
-      game: function (S) {
-        S.appendChild(GX.row('This game', [
-          h('button.btn.alt', { type: 'button', text: 'Rules', onclick: function () { GX.show('rulesd'); } }),
-          h('button.btn.alt', { type: 'button', text: 'Restart', onclick: function () { GX.close(); if (UI.camp && GXC.active()) startChapter(GXC.active()); else if (UI.first) FG.start(); else startGame(Object.assign({}, UI.lastOpts)); } }),
-          h('button.btn.alt', { type: 'button', text: 'Leave', onclick: function () { GX.close(); showTitle(); } })]));
-      },
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Lessons', function () { GX.close(); lessonsOpen(); }],
+        ['New game', function () { GX.close(); if (UI.camp && GXC.active()) startChapter(GXC.active()); else if (UI.first) FG.start(); else startGame(Object.assign({}, UI.lastOpts)); }, !!(G && !G.over)],
+        ['Leave', function () { GX.close(); showTitle(); }]]; },
       sound: function (S) {
         S.appendChild(GX.row('Sound', GX.onoff(!UI.mute, function (v) { UI.mute = !v; try { localStorage.setItem('vob_mute', UI.mute ? '1' : '0'); } catch (e) { } musSync(); })));
         if ((window.VB_MUSIC || []).length) S.appendChild(GX.row('Music', [GX.onoff(UI.music, function (v) { UI.music = v; try { localStorage.setItem('vob_music', v ? '1' : '0'); } catch (e) { } musSync(); }), h('button.btn.alt', { type: 'button', text: 'Songs', onclick: function () { try { GXMUS.open(); } catch (e) { } } })]));

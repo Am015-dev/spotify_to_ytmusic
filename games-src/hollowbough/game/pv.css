@@ -507,6 +507,7 @@ html:has(#bd.pv.tall) .gxst-card .gxst-ft{padding:4px 10px 8px}
 #logd .gx-drawer-body,#rivald .gx-drawer-body{flex:0 1 auto}
 html.ph #logd,html.ph #rivald{top:auto;bottom:0;max-height:88dvh}
 #logbody .ll{font-size:16px;padding:8px 0}
+#logbody .lt{font-size:16px;opacity:1;font-weight:700}
 #bd.pv .resrow .rs .rsw{display:none}
 #bd.pv .resrow .rs>b,#bd.pv .resrow .pv-wn b{font-size:26px}
 #bd.pv .resrow .rs.zero>b{color:var(--pv-ink);opacity:.85}
@@ -532,7 +533,7 @@ html.ph .gx-bar .gxst-q{width:0;min-width:0;padding:0;border:0;overflow:hidden} 
 
 #finger.on-pic svg{width:20px;height:24px}
 /* the rival's move: one line at the table edge; tap anywhere to go on */
-#rivalhold{position:fixed;left:0;right:0;top:48px;bottom:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+#rivalhold{position:fixed;left:0;right:0;top:48px;bottom:0;z-index:39;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
 #rivalhold .rh{display:flex;align-items:center;gap:8px;min-height:106px;box-sizing:border-box;padding:6px 8px;background:#f8edd2;color:#2a1f19;border-top:3px solid #5b4026}
 #rivalhold p{flex:1;margin:0;font-size:16px;line-height:1.2;font-weight:700}
 #rivalhold small{display:block;font-size:14px;font-weight:600}
