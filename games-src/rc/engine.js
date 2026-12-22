@@ -15,7 +15,7 @@ const CARD={};for(const c of [...EVENTS,...WRECKS,...ADVENTURES,...MYSTERIES])CA
 const BEAST={};for(const b of BEASTS){BEAST[b.k]=b}
 const cname=k=>(CARD[k]||BEAST[k]||{}).n||k;
 const TYPES=['threat','hunt','build','gather','explore','camp','rest'];
-const TNAME={threat:'Face a threat',hunt:'Hunt',build:'Build',gather:'Gather',explore:'Explore',camp:'Arrange the camp',rest:'Rest'};
+const TNAME={threat:'Face a threat',hunt:'Hunt',build:'Build',gather:'Gather',explore:'Explore',camp:'Tidy the camp',rest:'Rest'};
 const RES=['food','pfood','wood','fur'];const RNAME={food:'food',pfood:'dry food',wood:'wood',fur:'fur'};
 // ---------- setup ----------
 function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);
@@ -126,7 +126,7 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'halfRoofOrPal':{const o=[{l:`Lose half the roof (${Math.floor(G.camp.roof/2)})`,ops:[['roof',-Math.floor(G.camp.roof/2)]],d:`Roof ${G.camp.roof} to ${G.camp.roof-Math.floor(G.camp.roof/2)}. Rain then spoils more food and wood.`},{l:`Lose half the palisade (${Math.floor(G.camp.pal/2)})`,ops:[['pal',-Math.floor(G.camp.pal/2)]],d:`Palisade ${G.camp.pal} to ${G.camp.pal-Math.floor(G.camp.pal/2)}. Storms and beasts hit the camp harder.`}];ask('team','Which one takes the damage?',o,{kind:'roofpal',sign:-1});break}
   case 'halfRoof':roofPal('roof',-Math.floor(G.camp.roof/2),false,true);break;
   case 'wx':G.wx[a]++;lg(`${{rain:'A rain cloud',snow:'A snow cloud',storm:'A storm',animals:'The hungry-animals die'}[a]} is added to this round's weather.`,'bad');break;
-  case 'actTok':G.tok[a][b]=1;lg(`A ${{adv:'"?" adventure',reroll:'reroll-a-success',time:'slow-work (+1 pawn)',wood:'+1 wood cost',black:'wasted-effort',beast:'danger'}[b]} marker goes on the ${TNAME[a].toLowerCase()} action.`);break;
+  case 'actTok':G.tok[a][b]=1;lg(cap(tokText(a,b))+'.');break;
   case 'actTokOff':delete G.tok[a][b];break;
   case 'beastStr':G.beastStr++;lg('The next beast you hunt is stronger (+1).','bad');break;
   case 'nightFood':G.night.food++;lg('Tonight everyone needs 1 more food.','bad');break;
