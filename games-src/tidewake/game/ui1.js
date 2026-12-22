@@ -10,7 +10,16 @@ let KS={tiles:{},mons:{},ships:{},gates:{},mael:{},wave:null,hold:{}};
 const SLP=new Set();const sleep=ms=>new Promise(r=>{const f=()=>{clearTimeout(t);SLP.delete(f);r()};const t=setTimeout(f,Math.max(0,ms)/(UI.speed||1));SLP.add(f)});const sleepFlush=()=>{for(const f of [...SLP])f()};
 const nm=i=>G&&G.seats[i]?G.seats[i].nm:'?';
 const colOf=i=>COL[(UI.cols[i]!=null?UI.cols[i]:i)%8];
-const dot=i=>`<i style="background:${colOf(i).sail}"></i>`;
+// one token family: every captain is a colour AND a shape, the same on the board, the race row, the captions, the crews and the log
+const TOK_SH=['M10 4l6 11H4z','M10 5.2a4.8 4.8 0 1 0 .01 0z','M10 3.6l5.6 6.4L10 16.4 4.4 10z','M5.4 5.4h9.2v9.2H5.4z','M10 3.4l2 4.6 4.9.4-3.7 3.2 1.1 4.9-4.3-2.6-4.3 2.6 1.1-4.9L3.1 8.4 8 8z','M7 4.6h6l3.2 5.4-3.2 5.4H7L3.8 10z','M10 16L4.4 10a3.3 3.3 0 0 1 5.6-3.6A3.3 3.3 0 0 1 15.6 10z','M8 4h4v4h4v4h-4v4H8v-4H4V8h4z'];
+const TOK_INK=[0,1,0,0,0,1,1,1];
+const tokSVG=k=>`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="${COL[k].sail}" stroke="#fff6d8" stroke-width="1.4"/><path d="${TOK_SH[k]}" fill="${TOK_INK[k]?'#14232b':'#fff'}"/></svg>`;
+const colIx=i=>(UI.cols[i]!=null?UI.cols[i]:i)%8;
+const dot=i=>`<i class="tok">${tokSVG(colIx(i))}</i>`;
+// one die design: a rounded cube with pips. Gold and blue = the turn's two dice (column, row); red = a leviathan's own die
+const PIPS=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const DIEC={g:['#f3c957','#3a2208'],b:['#2f66bd','#fff8e2'],r:['#b3362a','#fff8e2']};
+const dieHTML=(v,k,roll)=>`<span class="die ${k}${roll?' roll':''}" role="img" aria-label="${roll?'rolling':'die shows '+v}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="8" fill="${DIEC[k][0]}" stroke="#14232b" stroke-width="2.5"/>${PIPS[v].map(p=>`<circle cx="${10+p%3*10}" cy="${10+(p/3|0)*10}" r="3.7" fill="${DIEC[k][1]}"/>`).join('')}</svg></span>`;
 const sid=i=>'s'+i;
 const humans=()=>G?G.seats.filter(s=>s.human).map(s=>s.i):[];
 const hotSeat=()=>!NET.on&&humans().length>=2;
@@ -20,7 +29,7 @@ const kitOk=()=>{try{return !!TWKit.getState}catch(e){return false}};
 function rec(e){if(UI.rec)UI.rec.push(e)}
 function wrapAG(k,f){const o=AG[k];AG[k]=function(d){return f(o,d)}}
 function installRecorders(){
-  const _lg=lg;lg=function(t,c){_lg(t,c);rec({t:'log',text:t,c:c||''})};
+  const _lg=lg;lg=function(t,c){_lg(t,c);{const a=UI.actor,S=G&&G.ships&&G.ships[a];if(S&&S.x!=null&&/ sets out from /.test(t)){rec({t:'start',seat:a,x:S.x,y:S.y,e:S.e});return}}rec({t:'log',text:t,c:c||''})};
   wrapAG('turnStart',(o,d)=>{o(d);if(G&&G.phase==='play')rec({t:'turn',seat:G.cur,n:G.turn})});
   wrapAG('roll',(o,d)=>{const was=G.dice;o(d);if(G.dice!==was)rec({t:'dice',d:G.dice.slice(),seat:G.cur})});
   wrapAG('monAct',(o,d)=>{const m=monById(d.id);const before=m?[m.x,m.y,m.r]:null;o(d);const m2=monById(d.id);rec({t:'monact',id:d.id,die:d.die,r:m2?m2.r:null,turned:!!(m2&&before&&before[2]!==m2.r)})});
