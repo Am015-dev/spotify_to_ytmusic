@@ -1,149 +1,121 @@
 {
  "game": "vale-of-banners",
- "title": "The Steward's Valley",
- "version": 1,
+ "title": "Who Took the Well?",
+ "version": 2,
+ "journey": true,
  "cast": {
-  "wren": {
-   "name": "Wren",
-   "portrait": "portrait-wren",
-   "emoji": "",
-   "color": "#4f86c6"
+  "you": {
+   "name": "You",
+   "emoji": ""
   },
   "odo": {
    "name": "Old Odo",
-   "portrait": "portrait-odo",
-   "emoji": "",
-   "color": "#7a5c3e"
+   "emoji": ""
+  },
+  "wren": {
+   "name": "Wren",
+   "emoji": ""
+  },
+  "tobin": {
+   "name": "Tobin Reed",
+   "emoji": ""
   },
   "cass": {
    "name": "Cass Ferrow",
-   "portrait": "portrait-cass",
-   "emoji": "",
-   "color": "#2f6fa8"
-  },
-  "hask": {
-   "name": "Lord Haskel",
-   "portrait": "portrait-hask",
-   "emoji": "",
-   "color": "#2f5d3a"
-  },
-  "ivo": {
-   "name": "Ivo Grath",
-   "portrait": "portrait-ivo",
-   "emoji": "",
-   "color": "#b8892b"
+   "emoji": ""
   },
   "marla": {
    "name": "Marla Venn",
-   "portrait": "portrait-marla",
-   "emoji": "",
-   "color": "#8fbf5a"
+   "emoji": ""
+  },
+  "hask": {
+   "name": "Lord Haskel",
+   "emoji": ""
+  },
+  "ivo": {
+   "name": "Ivo Grath",
+   "emoji": ""
   }
  },
  "acts": [
   {
    "act": 1,
-   "title": "Thaw",
-   "blurb": "Learn to build, sell and close a field."
+   "title": "The Bare Field"
   },
   {
    "act": 2,
-   "title": "High Summer",
-   "blurb": "Chains, flocks and a castle-builder."
+   "title": "The Long Meadow"
   },
   {
    "act": 3,
-   "title": "First Frost",
-   "blurb": "Full strength, and the silver baron."
+   "title": "The Castle Road"
+  },
+  {
+   "act": 4,
+   "title": "First Frost"
   }
  ],
  "twists": [
   {
-   "id": "boss-silver",
-   "where": "setup",
-   "how": "After newGame, add param silver to the boss seat."
-  },
-  {
-   "id": "boss-workers",
-   "where": "setup",
-   "how": "After newGame, add param workers to the boss seat."
-  },
-  {
-   "id": "boss-vp",
-   "where": "setup",
-   "how": "After newGame, set the boss seat's points to param."
-  },
-  {
-   "id": "boss-first",
-   "where": "setup",
-   "how": "The boss goes first in the turn order at the start of the game."
-  },
-  {
    "id": "no-black",
    "where": "setup",
-   "how": "The back-lane stall is closed for the whole game."
-  },
-  {
-   "id": "you-workers",
-   "where": "setup",
-   "how": "The player starts with param fewer workers (param 1)."
+   "how": "The back lane is closed for everybody."
   }
  ],
  "chapters": [
   {
-   "boss": false,
-   "twist": null,
-   "hints": true,
    "id": "c1",
    "act": 1,
-   "title": "First Furrow",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "Welcome to the Vale, steward! Your first spring, and a bare patch of land."
-    },
-    {
-     "who": "odo",
-     "text": "Roll two dice. Each die is one action: take a tile, build it, sell goods, or take workers."
-    },
-    {
-     "who": "odo",
-     "text": "Build only on a space with the die's number, next to land you already own."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odo",
-     "text": "Good. A tidy estate grows from its edges. Remember that."
-    }
-   ],
+   "title": "Who Took the Well?",
+   "boss": false,
+   "stop": {
+    "line": "He builds whatever lies closest.",
+    "new": "The game lasts two seasons.",
+    "after": "A roof of your own. It has a hole."
+   },
    "opponent": {
     "name": "Tobin Reed",
-    "emoji": "",
     "cast": "tobin",
-    "personality": "Cheerful neighbour. Builds whatever is closest and sells late.",
+    "personality": "He builds whatever lies closest.",
     "aiLevel": "easy",
-    "aiStyle": null
+    "aiStyle": null,
+    "skill": [
+     -30,
+     -14.0,
+     -2.5
+    ]
    },
    "setup": {
     "players": 2,
     "phases": 2,
-    "map": 1
+    "map": 1,
+    "rule": {
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14"
+     ]
+    }
    },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
     "text": "Win the game."
    },
+   "hints": true,
    "stars": [
     {
-     "text": "Win the game",
+     "text": "Win",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Build 8 or more tiles",
+     "text": "Build 8 tiles",
      "test": {
       "k": "land",
       "op": ">=",
@@ -151,188 +123,7 @@
      }
     },
     {
-     "text": "Score 25 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 25
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Same gentle game; the coach keeps every tip on."
-   },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "odo",
-     "text": "Old Odo's portrait"
-    }
-   ]
-  },
-  {
-   "boss": false,
-   "twist": null,
-   "hints": true,
-   "id": "c2",
-   "act": 1,
-   "title": "Market Day",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "Goods pile up in your barns. Silver only comes if you sell them."
-    },
-    {
-     "who": "odo",
-     "text": "Sell one kind of goods when a die shows its number. Every tile of that kind pays."
-    },
-    {
-     "who": "wren",
-     "text": "Try it three times this year. Dilly will be selling beside you."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odo",
-     "text": "Silver in the purse buys from the back lane. Use it."
-    }
-   ],
-   "opponent": {
-    "name": "Dilly Hart",
-    "emoji": "",
-    "cast": "dilly",
-    "personality": "Chatty trader. Sells early, rarely plans a field.",
-    "aiLevel": "easy",
-    "aiStyle": null
-   },
-   "setup": {
-    "players": 2,
-    "phases": 3,
-    "map": 1
-   },
-   "goal": {
-    "type": "custom",
-    "value": 3,
-    "text": "Win the game and sell goods at least 3 times."
-   },
-   "stars": [
-    {
-     "text": "Win and sell goods 3 times",
-     "test": {
-      "k": "winSales",
-      "op": ">=",
-      "v": 3
-     }
-    },
-    {
-     "text": "Win by 10 or more",
-     "test": {
-      "k": "margin",
-      "op": ">=",
-      "v": 10
-     }
-    },
-    {
-     "text": "Score 45 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 45
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Dilly plays gently; the coach keeps every tip on."
-   },
-   "unlock": [
-    {
-     "type": "title",
-     "id": "trader",
-     "text": "Title: Fair Trader"
-    }
-   ]
-  },
-  {
-   "boss": true,
-   "twist": {
-    "id": "boss-workers",
-    "param": 2,
-    "text": "Boss rule: Cass starts with 2 extra workers."
-   },
-   "hints": true,
-   "id": "c3",
-   "act": 1,
-   "title": "Barge Down the Reach",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "Cass Ferrow runs the river barges. She wants every landing on the Reach."
-    },
-    {
-     "who": "odo",
-     "text": "Close a field and score big: the earlier the season, the bigger the bonus."
-    },
-    {
-     "who": "cass",
-     "text": "Close a field, steward, or I will fill it for you."
-    }
-   ],
-   "outro": [
-    {
-     "who": "cass",
-     "text": "You took the bank before I did. Fair enough."
-    },
-    {
-     "who": "odo",
-     "text": "Summer now. Different dice, harder neighbours."
-    }
-   ],
-   "opponent": {
-    "name": "Cass Ferrow",
-    "emoji": "",
-    "cast": "cass",
-    "personality": "Brash barge-mistress. Rushes barges and bonus landings.",
-    "aiLevel": "easy",
-    "aiStyle": "barges",
-    "portrait": "portrait-cass",
-    "taunt": "The river carries me first, steward. Better luck next year.",
-    "praise": "You built faster than my barges. The Reach is yours."
-   },
-   "setup": {
-    "players": 2,
-    "phases": 3,
-    "map": 2
-   },
-   "goal": {
-    "type": "win",
-    "value": null,
-    "text": "Win the game."
-   },
-   "stars": [
-    {
-     "text": "Win the game",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Close a field",
-     "test": {
-      "k": "regions",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win by 8 or more",
+     "text": "Win by 8",
      "test": {
       "k": "margin",
       "op": ">=",
@@ -342,170 +133,68 @@
    ],
    "easier": {
     "aiLevel": "easy",
-    "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "Cass plays gently and starts with no extra workers."
-   },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "cass",
-     "text": "Cass Ferrow's portrait"
-    },
-    {
-     "type": "act",
-     "id": "act2",
-     "text": "Act 2: High Summer"
-    }
-   ]
+    "text": "The rival plays gently.",
+    "twist": null
+   }
   },
   {
+   "id": "c2",
+   "act": 1,
+   "title": "The Full Barn",
    "boss": false,
-   "twist": null,
-   "hints": false,
-   "id": "c4",
-   "act": 2,
-   "title": "A Keep of Your Own",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "High summer, longer days. Four seasons of building ahead of us."
-    },
-    {
-     "who": "odo",
-     "text": "A Keep gives you an extra action. A Moot Hall lets you build again at once."
-    },
-    {
-     "who": "odo",
-     "text": "String them together: one build can pull a second, then a third."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odo",
-     "text": "That is a chain. One good turn does the work of three."
-    }
-   ],
+   "stop": {
+    "line": "The barn is full, and nobody says whose crates they are.",
+    "new": "Everybody starts with six crates.",
+    "after": "The barn is empty, and it is yours."
+   },
    "opponent": {
-    "name": "Brannoc Dyer",
-    "emoji": "",
-    "cast": "brannoc",
-    "personality": "Steady dyer. Fills one colour at a time and never rushes.",
-    "aiLevel": "normal",
-    "aiStyle": null
-   },
-   "setup": {
-    "players": 2,
-    "phases": 4,
-    "map": 3
-   },
-   "goal": {
-    "type": "custom",
-    "value": 2,
-    "text": "Win the game and build at least 2 tiles by chain (Keep or Moot Hall)."
-   },
-   "stars": [
-    {
-     "text": "Win and build 2 tiles by chain",
-     "test": {
-      "k": "winChain",
-      "op": ">=",
-      "v": 2
-     }
-    },
-    {
-     "text": "Win by 12 or more",
-     "test": {
-      "k": "margin",
-      "op": ">=",
-      "v": 12
-     }
-    },
-    {
-     "text": "Score 75 or more",
-     "test": {
-      "k": "score",
-      "op": ">=",
-      "v": 75
-     }
-    }
-   ],
-   "easier": {
+    "name": "Wren",
+    "cast": "wren",
+    "personality": "The barn is full, and nobody says whose crates they are.",
     "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Brannoc plays gently."
-   },
-   "unlock": [
-    {
-     "type": "cardback",
-     "id": "keep",
-     "text": "Card back: Keepstone"
-    }
-   ]
-  },
-  {
-   "boss": false,
-   "twist": {
-    "id": "no-black",
-    "text": "Rule: the back-lane stall is closed this game."
-   },
-   "hints": false,
-   "id": "c5",
-   "act": 2,
-   "title": "The Flock Road",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "Marla Venn drives the biggest flocks in the Vale. Her pastures fill fast."
-    },
-    {
-     "who": "marla",
-     "text": "Sheep need no silver, steward. Only grass and patience."
-    },
-    {
-     "who": "odo",
-     "text": "The back-lane stall is closed this year. Plan your tiles; silver will not rescue you."
-    }
-   ],
-   "outro": [
-    {
-     "who": "marla",
-     "text": "You finish what you start. I do not forget that."
-    },
-    {
-     "who": "wren",
-     "text": "Lord Haskel is next. He builds in stone."
-    }
-   ],
-   "opponent": {
-    "name": "Marla Venn",
-    "emoji": "",
-    "cast": "marla",
-    "personality": "Patient shepherd queen. Closes fields of pasture, sells wool.",
-    "aiLevel": "normal",
-    "aiStyle": "flocks",
-    "portrait": "portrait-marla"
+    "aiStyle": null,
+    "skill": [
+     -30,
+     -13.3,
+     -8.1
+    ]
    },
    "setup": {
     "players": 2,
-    "phases": 4,
-    "map": 4
+    "phases": 3,
+    "map": 2,
+    "rule": {
+     "goods": 6,
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25"
+     ]
+    }
    },
+   "twist": null,
    "goal": {
-    "type": "score",
-    "value": 85,
-    "text": "Win with at least 85 points."
+    "type": "win",
+    "value": null,
+    "text": "Win, and sell goods 3 times."
    },
+   "hints": true,
    "stars": [
     {
-     "text": "Score 85 or more and win",
+     "text": "Win and sell 3 times",
      "test": {
-      "k": "score",
+      "k": "winSales",
       "op": ">=",
-      "v": 85
+      "v": 3
      }
     },
     {
@@ -517,7 +206,7 @@
      }
     },
     {
-     "text": "Win by 10 or more",
+     "text": "Win by 10",
      "test": {
       "k": "margin",
       "op": ">=",
@@ -527,278 +216,157 @@
    ],
    "easier": {
     "aiLevel": "easy",
-    "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "Marla plays gently and the back lane is open."
-   },
-   "unlock": [
-    {
-     "type": "table",
-     "id": "meadow",
-     "text": "Table: Green Meadow"
-    }
-   ]
+    "text": "The rival plays gently.",
+    "twist": null
+   }
   },
   {
+   "id": "c3",
+   "act": 1,
+   "title": "A Boat in the Attic",
    "boss": true,
-   "twist": {
-    "id": "boss-first",
-    "text": "Boss rule: Lord Haskel goes first in the turn order."
+   "stop": {
+    "line": "She rushes for barges and crates.",
+    "new": "Every barge built brings 2 points more.",
+    "after": "The boat is out. The attic window is not a window any more."
    },
-   "hints": false,
-   "id": "c6",
-   "act": 2,
-   "title": "The Castle Builder",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "Lord Haskel is raising keeps across the whole valley."
-    },
-    {
-     "who": "hask",
-     "text": "Stone first, steward. Always stone. I shall move before you do."
-    },
-    {
-     "who": "odo",
-     "text": "He goes first and chains his Keeps. Beat him to the fields."
-    }
-   ],
-   "outro": [
-    {
-     "who": "hask",
-     "text": "Bold work. Even a keep must bow to a good harvest."
-    },
-    {
-     "who": "odo",
-     "text": "First frost next. Ivo Grath holds the silver."
-    }
-   ],
    "opponent": {
-    "name": "Lord Haskel",
-    "emoji": "",
-    "cast": "hask",
-    "personality": "Proud castle-builder. Packs Keeps and Moot Halls into long chains.",
-    "aiLevel": "normal",
-    "aiStyle": "keeps",
-    "portrait": "portrait-hask",
-    "taunt": "A fine estate, steward, but mine has walls.",
-    "praise": "You out-built me. Take the best acre."
-   },
-   "setup": {
-    "players": 2,
-    "phases": 4,
-    "map": 5
-   },
-   "goal": {
-    "type": "margin",
-    "value": 5,
-    "text": "Beat Lord Haskel by 5 points or more."
-   },
-   "stars": [
-    {
-     "text": "Win by 5 or more",
-     "test": {
-      "k": "margin",
-      "op": ">=",
-      "v": 5
-     }
-    },
-    {
-     "text": "Build 4 tiles by chain",
-     "test": {
-      "k": "chain",
-      "op": ">=",
-      "v": 4
-     }
-    },
-    {
-     "text": "Build 20 or more tiles",
-     "test": {
-      "k": "land",
-      "op": ">=",
-      "v": 20
-     }
-    }
-   ],
-   "easier": {
+    "name": "Cass Ferrow",
+    "cast": "cass",
+    "personality": "She rushes for barges and crates.",
     "aiLevel": "easy",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Haskel plays gently and takes no early lead."
-   },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "hask",
-     "text": "Lord Haskel's portrait"
-    },
-    {
-     "type": "act",
-     "id": "act3",
-     "text": "Act 3: First Frost"
-    }
-   ]
-  },
-  {
-   "boss": false,
-   "twist": null,
-   "hints": false,
-   "id": "c7",
-   "act": 3,
-   "title": "The Silver Road",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "First frost. Five seasons, the full year. Every rival plays at full strength."
-    },
-    {
-     "who": "marla",
-     "text": "I came for the wool price, steward. Sell well and we shall both eat."
-    },
-    {
-     "who": "odo",
-     "text": "Sell often, and the silver follows. No tricks this time: just a clean game."
-    }
-   ],
-   "outro": [
-    {
-     "who": "marla",
-     "text": "You sold as well as I did. That is rare."
-    },
-    {
-     "who": "wren",
-     "text": "Haskel wants a rematch."
-    }
-   ],
-   "opponent": {
-    "name": "Marla Venn",
-    "emoji": "",
-    "cast": "marla",
-    "personality": "Patient shepherd queen. Closes fields of pasture, sells wool.",
-    "aiLevel": "hard",
-    "aiStyle": "flocks",
-    "portrait": "portrait-marla"
+    "aiStyle": "barges",
+    "skill": [
+     -10.3,
+     -4.3,
+     -0.9
+    ],
+    "taunt": "Not this year.",
+    "praise": "Well built."
    },
    "setup": {
     "players": 2,
-    "phases": 5,
-    "map": 6
+    "phases": 3,
+    "map": 3,
+    "rule": {
+     "gift": {
+      "ship": 2
+     },
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25",
+      "k5",
+      "k11"
+     ]
+    }
    },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
     "text": "Win the game."
    },
+   "hints": true,
    "stars": [
     {
-     "text": "Win the game",
+     "text": "Win",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Sell goods 8 times",
+     "text": "Close 3 fields",
      "test": {
-      "k": "sales",
+      "k": "regions",
       "op": ">=",
-      "v": 8
+      "v": 3
      }
     },
     {
-     "text": "Score 115 or more",
+     "text": "Win by 12",
      "test": {
-      "k": "score",
+      "k": "margin",
       "op": ">=",
-      "v": 115
+      "v": 12
      }
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "twist": null,
+    "aiLevel": "easy",
     "setup": {},
     "maxStars": 2,
-    "text": "Marla plays at normal strength."
-   },
-   "unlock": [
-    {
-     "type": "title",
-     "id": "drover",
-     "text": "Title: Drover's Friend"
-    }
-   ]
+    "text": "The rival plays gently.",
+    "twist": null
+   }
   },
   {
+   "id": "c4",
+   "act": 2,
+   "title": "A Door Without a House",
    "boss": false,
-   "twist": {
-    "id": "boss-workers",
-    "param": 3,
-    "text": "Boss rule: Lord Haskel starts with 3 extra workers."
+   "stop": {
+    "line": "He knows your ground a little too well.",
+    "new": "Four seasons. A Keep or a Moot Hall lets you build again at once.",
+    "after": "The door has a house again."
    },
-   "hints": false,
-   "id": "c8",
-   "act": 3,
-   "title": "Keep Against Keep",
-   "intro": [
-    {
-     "who": "hask",
-     "text": "A rematch, steward. This time I bring workers by the dozen."
-    },
-    {
-     "who": "wren",
-     "text": "He starts with 3 extra workers. He can bend every die."
-    },
-    {
-     "who": "odo",
-     "text": "Do not race his chains. Close your fields first."
-    }
-   ],
-   "outro": [
-    {
-     "who": "hask",
-     "text": "Hm. You built a bigger valley than I did."
-    },
-    {
-     "who": "odo",
-     "text": "One more. The silver baron."
-    }
-   ],
    "opponent": {
-    "name": "Lord Haskel",
-    "emoji": "",
-    "cast": "hask",
-    "personality": "Proud castle-builder. Packs Keeps and Moot Halls into long chains.",
-    "aiLevel": "hard",
-    "aiStyle": "keeps",
-    "portrait": "portrait-hask"
+    "name": "Tobin Reed",
+    "cast": "tobin",
+    "personality": "He knows your ground a little too well.",
+    "aiLevel": "normal",
+    "aiStyle": null,
+    "skill": [
+     -30,
+     -5.7,
+     -1.5
+    ]
    },
    "setup": {
     "players": 2,
-    "phases": 5,
-    "map": 9
+    "phases": 4,
+    "map": 4,
+    "rule": {
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25",
+      "k5",
+      "k11",
+      "k1"
+     ]
+    }
    },
+   "twist": null,
    "goal": {
-    "type": "score",
-    "value": 120,
-    "text": "Win with at least 120 points."
+    "type": "win",
+    "value": null,
+    "text": "Win, and build 1 tile with a free action."
    },
+   "hints": false,
    "stars": [
     {
-     "text": "Score 120 or more and win",
+     "text": "Win and build 1 for free",
      "test": {
-      "k": "score",
+      "k": "winChain",
       "op": ">=",
-      "v": 120
-     }
-    },
-    {
-     "text": "Build 6 tiles by chain",
-     "test": {
-      "k": "chain",
-      "op": ">=",
-      "v": 6
+      "v": 1
      }
     },
     {
@@ -808,191 +376,617 @@
       "op": ">=",
       "v": 4
      }
-    }
-   ],
-   "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "setup": {},
-    "maxStars": 2,
-    "text": "Haskel plays at normal strength with no extra workers."
-   },
-   "unlock": [
-    {
-     "type": "cardback",
-     "id": "stone",
-     "text": "Card back: Stonework"
-    }
-   ]
-  },
-  {
-   "boss": false,
-   "twist": {
-    "id": "no-black",
-    "text": "Rule: the back-lane stall is closed this game."
-   },
-   "hints": false,
-   "id": "c9",
-   "act": 3,
-   "title": "Closed Lanes",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "Frost has shut the back lane. Silver is worth only what you earn selling."
     },
     {
-     "who": "odo",
-     "text": "Sibyl Quarry hoards workers and builds in bursts. Watch her storage."
-    },
-    {
-     "who": "odo",
-     "text": "Without the back lane, every tile you take must count."
-    }
-   ],
-   "outro": [
-    {
-     "who": "odo",
-     "text": "You waste nothing. Ivo Grath will notice."
-    },
-    {
-     "who": "wren",
-     "text": "The Silver Baron has asked for you by name."
-    }
-   ],
-   "opponent": {
-    "name": "Sibyl Quarry",
-    "emoji": "",
-    "cast": "sibyl",
-    "personality": "Dry quarry-master. Hoards workers, then builds in bursts.",
-    "aiLevel": "hard",
-    "aiStyle": null
-   },
-   "setup": {
-    "players": 2,
-    "phases": 5,
-    "map": 7
-   },
-   "goal": {
-    "type": "margin",
-    "value": 8,
-    "text": "Beat Sibyl by 8 points or more."
-   },
-   "stars": [
-    {
-     "text": "Win by 8 or more",
+     "text": "Win by 15",
      "test": {
       "k": "margin",
       "op": ">=",
-      "v": 8
-     }
-    },
-    {
-     "text": "Sell goods 10 times",
-     "test": {
-      "k": "sales",
-      "op": ">=",
-      "v": 10
-     }
-    },
-    {
-     "text": "Build 26 or more tiles",
-     "test": {
-      "k": "land",
-      "op": ">=",
-      "v": 26
+      "v": 15
      }
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "twist": null,
+    "aiLevel": "easy",
     "setup": {},
     "maxStars": 2,
-    "text": "Sibyl plays at normal strength and the back lane is open."
-   },
-   "unlock": [
-    {
-     "type": "table",
-     "id": "frost",
-     "text": "Table: Frosted Oak"
-    }
-   ]
+    "text": "The rival plays gently.",
+    "twist": null
+   }
   },
   {
-   "boss": true,
-   "twist": {
-    "id": "boss-silver",
-    "param": 2,
-    "text": "Boss rule: Ivo Grath starts with 2 extra silver."
+   "id": "n1",
+   "act": 2,
+   "title": "The Man with the Purse",
+   "boss": false,
+   "stop": {
+    "line": "He likes mines and silver. He also likes your field.",
+    "new": "Every mine gives 2 silver a season.",
+    "after": "He leaves with his purse. He looks back twice."
    },
-   "hints": false,
-   "id": "c10",
-   "act": 3,
-   "title": "The Silver Baron",
-   "intro": [
-    {
-     "who": "wren",
-     "text": "Ivo Grath owns half the silver in the Vale. He means to buy the rest."
-    },
-    {
-     "who": "ivo",
-     "text": "Everything has a price, steward. Even your estate."
-    },
-    {
-     "who": "odo",
-     "text": "He starts with 2 extra silver. Out-build him before he spends it."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ivo",
-     "text": "Hm. Not for sale, then. I shall remember that."
-    },
-    {
-     "who": "wren",
-     "text": "You did it. The Vale has a new steward."
-    },
-    {
-     "who": "odo",
-     "text": "A fine first year."
-    }
-   ],
    "opponent": {
     "name": "Ivo Grath",
-    "emoji": "",
     "cast": "ivo",
-    "personality": "Cold silver baron. Buys from the back lane every round and sells late.",
-    "aiLevel": "hard",
+    "personality": "He likes mines and silver. He also likes your field.",
+    "aiLevel": "normal",
     "aiStyle": "silver",
-    "portrait": "portrait-ivo",
-    "taunt": "Silver wins every year, steward. Mark my words.",
-    "praise": "Your estate outshines my coffers. Well built."
+    "skill": [
+     -9.9,
+     -1.5,
+     1.1
+    ]
    },
    "setup": {
     "players": 2,
-    "phases": 5,
-    "map": 1
+    "phases": 4,
+    "map": 5,
+    "rule": {
+     "mine": 2,
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25",
+      "k5",
+      "k11",
+      "k1",
+      "k2",
+      "k6"
+     ]
+    }
    },
+   "twist": null,
    "goal": {
-    "type": "score",
-    "value": 125,
-    "text": "Win with at least 125 points."
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
    },
+   "hints": false,
    "stars": [
     {
-     "text": "Score 125 or more and win",
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Close 4 fields",
+     "test": {
+      "k": "regions",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Score 90",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 125
+      "v": 90
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "The Flock Road",
+   "boss": false,
+   "stop": {
+    "line": "She fills her meadows, one kind of animal at a time.",
+    "new": "The back lane is closed. It is full of sheep.",
+    "after": "The sheep go home. Three stay."
+   },
+   "opponent": {
+    "name": "Marla Venn",
+    "cast": "marla",
+    "personality": "She fills her meadows, one kind of animal at a time.",
+    "aiLevel": "normal",
+    "aiStyle": "flocks",
+    "skill": [
+     -3,
+     2.3,
+     3.4
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "phases": 4,
+    "map": 6,
+    "rule": {
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25",
+      "k5",
+      "k11",
+      "k1",
+      "k2",
+      "k6",
+      "k7",
+      "k24"
+     ]
+    }
+   },
+   "twist": {
+    "id": "no-black",
+    "text": "The back lane is closed."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
      }
     },
     {
-     "text": "Win by 10 or more",
+     "text": "Close 4 fields",
+     "test": {
+      "k": "regions",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Win by 15",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 15
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": {
+     "id": "no-black",
+     "text": "The back lane is closed."
+    }
+   }
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Stone First",
+   "boss": true,
+   "stop": {
+    "line": "He builds keeps, and every keep is a free action.",
+    "new": "Every keep built brings 3 points more.",
+    "after": "The kitchen wall has something to say."
+   },
+   "opponent": {
+    "name": "Lord Haskel",
+    "cast": "hask",
+    "personality": "He builds keeps, and every keep is a free action.",
+    "aiLevel": "normal",
+    "aiStyle": "keeps",
+    "skill": [
+     -6.6,
+     -1.4,
+     1.4
+    ],
+    "taunt": "Not this year.",
+    "praise": "Well built."
+   },
+   "setup": {
+    "players": 2,
+    "phases": 4,
+    "map": 7,
+    "rule": {
+     "gift": {
+      "castle": 3
+     },
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25",
+      "k5",
+      "k11",
+      "k1",
+      "k2",
+      "k6",
+      "k7",
+      "k24",
+      "k16",
+      "k17",
+      "k18",
+      "k23"
+     ]
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Build 4 for free",
+     "test": {
+      "k": "chain",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Build 20 tiles",
+     "test": {
+      "k": "land",
+      "op": ">=",
+      "v": 20
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "n2",
+   "act": 3,
+   "title": "Not a Word",
+   "boss": false,
+   "stop": {
+    "line": "Wren knows something, and it hurts.",
+    "new": "Five seasons. A tile in the back lane costs 1 silver.",
+    "after": "Wren said nothing, loudly."
+   },
+   "opponent": {
+    "name": "Wren",
+    "cast": "wren",
+    "personality": "Wren knows something, and it hurts.",
+    "aiLevel": "normal",
+    "aiStyle": null,
+    "skill": [
+     -9,
+     -3.4,
+     -1.6
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "phases": 5,
+    "map": 8,
+    "rule": {
+     "lane": 1,
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25",
+      "k5",
+      "k11",
+      "k1",
+      "k2",
+      "k6",
+      "k7",
+      "k24",
+      "k16",
+      "k17",
+      "k18",
+      "k23",
+      "k19",
+      "k20"
+     ]
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Close 5 fields",
+     "test": {
+      "k": "regions",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "Score 115",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 115
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "c7",
+   "act": 3,
+   "title": "Nine Sheep and a Kitchen",
+   "boss": false,
+   "stop": {
+    "line": "She is in no hurry. That is the trouble.",
+    "new": "Every pasture built brings 2 points more.",
+    "after": "So it was carts."
+   },
+   "opponent": {
+    "name": "Marla Venn",
+    "cast": "marla",
+    "personality": "She is in no hurry. That is the trouble.",
+    "aiLevel": "normal",
+    "aiStyle": "flocks",
+    "skill": [
+     -7.0,
+     -4.0,
+     -0.3
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "phases": 5,
+    "map": 9,
+    "rule": {
+     "gift": {
+      "pas": 2
+     },
+     "lore": [
+      "k3",
+      "k4",
+      "k8",
+      "k9",
+      "k12",
+      "k14",
+      "k10",
+      "k13",
+      "k15",
+      "k25",
+      "k5",
+      "k11",
+      "k1",
+      "k2",
+      "k6",
+      "k7",
+      "k24",
+      "k16",
+      "k17",
+      "k18",
+      "k23",
+      "k19",
+      "k20",
+      "k21",
+      "k22"
+     ]
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Sell goods 7 times",
+     "test": {
+      "k": "sales",
+      "op": ">=",
+      "v": 7
+     }
+    },
+    {
+     "text": "Score 115",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 115
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "n3",
+   "act": 3,
+   "title": "Two Witnesses",
+   "boss": false,
+   "stop": {
+    "line": "Cass and Tobin were there that night. They remember two different nights.",
+    "new": "Three at the table, and three tiles on every stall.",
+    "after": "Carts and singing. That is agreed."
+   },
+   "opponent": {
+    "name": "Cass Ferrow",
+    "cast": "cass",
+    "personality": "Cass and Tobin were there that night. They remember two different nights.",
+    "aiLevel": "normal",
+    "aiStyle": "barges",
+    "skill": [
+     -15,
+     -6.1,
+     -3.4
+    ]
+   },
+   "setup": {
+    "players": 3,
+    "phases": 4,
+    "map": 2,
+    "rule": {},
+    "with": [
+     {
+      "cast": "tobin",
+      "name": "Tobin Reed",
+      "style": null
+     }
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Close 4 fields",
+     "test": {
+      "k": "regions",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Win by 10",
      "test": {
       "k": "margin",
       "op": ">=",
       "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "Keep Against Keep",
+   "boss": true,
+   "stop": {
+    "line": "Beat him, and he will tell you who carried his keep.",
+    "new": "Everybody starts with 5 workers.",
+    "after": "Now you know what the wall means."
+   },
+   "opponent": {
+    "name": "Lord Haskel",
+    "cast": "hask",
+    "personality": "Beat him, and he will tell you who carried his keep.",
+    "aiLevel": "normal",
+    "aiStyle": "keeps",
+    "skill": [
+     -5,
+     0,
+     2.2
+    ],
+    "taunt": "Not this year.",
+    "praise": "Well built."
+   },
+   "setup": {
+    "players": 2,
+    "phases": 5,
+    "map": 3,
+    "rule": {
+     "workers": 5
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Build 6 for free",
+     "test": {
+      "k": "chain",
+      "op": ">=",
+      "v": 6
      }
     },
     {
@@ -1005,24 +999,229 @@
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "twist": null,
+    "aiLevel": "easy",
     "setup": {},
     "maxStars": 2,
-    "text": "Ivo plays at normal strength with no extra silver."
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "c9",
+   "act": 4,
+   "title": "Something for the Barn",
+   "boss": false,
+   "stop": {
+    "line": "He taught them all. He is slow and hard to beat.",
+    "new": "You leave one thing in the barn for the next steward. It makes the rule.",
+    "after": "It lies in the barn, under a cloth."
    },
-   "unlock": [
+   "opponent": {
+    "name": "Old Odo",
+    "cast": "odo",
+    "personality": "He taught them all. He is slow and hard to beat.",
+    "aiLevel": "hard",
+    "aiStyle": null,
+    "skill": [
+     -4.7,
+     -1.2,
+     1.1
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "phases": 5,
+    "map": 8,
+    "rule": {}
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
     {
-     "type": "title",
-     "id": "steward",
-     "text": "Title: Steward of the Vale"
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
     },
     {
-     "type": "portrait",
-     "id": "ivo",
-     "text": "Ivo Grath's portrait"
+     "text": "Close 5 fields",
+     "test": {
+      "k": "regions",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "Score 120",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 120
+     }
     }
-   ]
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "n4",
+   "act": 4,
+   "title": "Many Hands",
+   "boss": false,
+   "stop": {
+    "line": "Lord Haskel plays with you. Ivo has hired Tobin.",
+    "new": "Two against two. Partners share silver, workers and crates.",
+    "after": "Tobin has given the money back. Most of it."
+   },
+   "opponent": {
+    "name": "Ivo Grath",
+    "cast": "ivo",
+    "personality": "Lord Haskel plays with you. Ivo has hired Tobin.",
+    "aiLevel": "hard",
+    "aiStyle": "silver",
+    "skill": [
+     1.8,
+     2.9,
+     3.6
+    ]
+   },
+   "setup": {
+    "players": 4,
+    "phases": 3,
+    "map": 5,
+    "rule": {},
+    "teams": 1,
+    "with": [
+     {
+      "cast": "hask",
+      "name": "Lord Haskel",
+      "style": "keeps",
+      "skill": 5
+     },
+     {
+      "cast": "tobin",
+      "name": "Tobin Reed",
+      "style": null
+     }
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win with Lord Haskel."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 20 together",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Close 3 fields yourself",
+     "test": {
+      "k": "regions",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
+  },
+  {
+   "id": "c10",
+   "act": 4,
+   "title": "The Last Field",
+   "boss": true,
+   "stop": {
+    "line": "He stood on this ground once, with one tile missing.",
+    "new": "Nothing. The first estate, the plain game, the best player.",
+    "after": "The trees stand in a row, and none is missing."
+   },
+   "opponent": {
+    "name": "Ivo Grath",
+    "cast": "ivo",
+    "personality": "He stood on this ground once, with one tile missing.",
+    "aiLevel": "hard",
+    "aiStyle": "silver",
+    "skill": [
+     0.6,
+     2.4,
+     3.3
+    ],
+    "taunt": "Not this year.",
+    "praise": "Well built."
+   },
+   "setup": {
+    "players": 2,
+    "phases": 5,
+    "map": 1,
+    "rule": {}
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Close 5 fields",
+     "test": {
+      "k": "regions",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "Win by 15",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 15
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rival plays gently.",
+    "twist": null
+   }
   }
  ]
 }
