@@ -99,7 +99,7 @@ var OST = (function () {
   function headBtn(t, f) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', f); return b; }
   function line() { var i = D.chapters.findIndex(function (c) { return !beaten(c.id); }); return i < 0 ? 'All 20 stops done' : i ? 'Stop ' + (i + 1) + ' of 20' : '20 stops, one locked box'; }
   // how well he plays: the stop's skill at this level; after two losses an easier try is offered
-  function levelSetup(d, l) { var s = d.opponent.skill[['easy', 'medium', 'hard'].indexOf(l)]; d.skill = d.easy ? Math.max(0, +(s - .3).toFixed(2)) : s; d.opponent.aiLevel = d.skill < .3 ? 'easy' : d.skill < .7 ? 'normal' : 'hard'; }
+  function levelSetup(d, l) { var s = d.opponent.skill[['easy', 'medium', 'hard'].indexOf(l)]; d.skill = d.easy ? Math.max(0, +(s - .3).toFixed(2)) : s; d.opponent.aiLevel = d.skill < .3 ? 'easy' : d.skill < .65 ? 'normal' : 'hard'; }
   GXC.init({
     game: 'onyx-atelier', data: D, startChapter: start, isWon: isWon, metrics: metrics, onExit: function () { UI.showTitle(); },
     scores: function (G) { return [E.points(G.pl[0]), E.points(G.pl[1])]; },

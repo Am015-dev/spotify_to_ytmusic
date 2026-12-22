@@ -141,7 +141,7 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
     case 'card': return DIR.w10(who + (me ? ' play ' : ' plays ') + tail(/plays (.+)$/), who + (me ? ' play a card' : ' plays a card'));
     case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10(who + (me ? ' call ' : ' calls ') + tail(/stir (.+)$/) + ' nearer war', who + (me ? ' call' : ' calls') + ' a nation nearer war');
     case 'war': return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) goes to war/) + ' to war', 'A nation goes to war!');
-    case 'recruit': return (me ? 'You raise troops at ' : who + ' raises troops at ') + tail(/joins at (.+)$/);
+    case 'recruit': return (me ? 'You raise troops' : who + ' raises troops') + (tail(/ at (.+)$/) ? ' at ' + tail(/ at (.+)$/) : '');
     case 'hit': return DIR.w10(tail(/^(.+) takes/) + ' is hit', 'A town is hit');
     case 'death': return DIR.w10(tail(/^(.+) falls/) + ' falls', 'A hero falls');
     case 'hero': case 'minion': return DIR.w10(tail(/^(.+?) (?:rises|enters)/) + ' joins at ' + tail(/at (.+)$/), 'A new hero joins the war');

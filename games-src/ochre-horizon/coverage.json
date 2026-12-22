@@ -1,0 +1,1332 @@
+{
+ "slug": "ochre-horizon",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2016,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Project cards, all",
+     "published": 208,
+     "ours": 208,
+     "state": "in",
+     "source": "LIST",
+     "note": "price, tags, requirement, effect, points: data/compare.js (run by rules-test.js)"
+    },
+    {
+     "what": "One-time (green) cards",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
+     "source": "LIST",
+     "note": "rules-test.js: 112 automated / 59 active / 37 events"
+    },
+    {
+     "what": "Lasting (blue) cards",
+     "published": 59,
+     "ours": 59,
+     "state": "in",
+     "source": "LIST",
+     "note": "rules-test.js: 112 automated / 59 active / 37 events"
+    },
+    {
+     "what": "Event (red) cards",
+     "published": 37,
+     "ours": 37,
+     "state": "in",
+     "source": "LIST",
+     "note": "rules-test.js: 112 automated / 59 active / 37 events"
+    },
+    {
+     "what": "Blue cards with an action",
+     "published": 35,
+     "ours": 35,
+     "state": "in",
+     "source": "LIST",
+     "note": "rules-test.js: 35 cards with an action"
+    },
+    {
+     "what": "Cards of the corporate block inside the 208",
+     "published": 71,
+     "ours": 71,
+     "state": "in",
+     "source": "LIST",
+     "note": "data/compare.js (run by rules-test.js); cannot be switched off, see the rules"
+    },
+    {
+     "what": "Companies",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "LIST",
+     "note": "data/compare.js (run by rules-test.js)"
+    },
+    {
+     "what": "Beginner company (book: 5 identical cards, one a player)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js: 12 corporations + 1 beginner"
+    },
+    {
+     "what": "Game board: map spaces",
+     "published": 61,
+     "ours": 61,
+     "state": "in",
+     "source": "LIST",
+     "note": "rules-test.js: 61 map spaces; all spaces and bonuses compared with LIST on 22 Dec"
+    },
+    {
+     "what": "Sea-only spaces",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js: 12 ocean spaces"
+    },
+    {
+     "what": "Volcano spaces, reserved city site, off-planet city spaces",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js: 4 named volcanic spaces, 1 reserved, 2 off-map"
+    },
+    {
+     "what": "Goals on the board",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js: milestones: rating 35, 3 cities"
+    },
+    {
+     "what": "Prizes on the board",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js: awards: tiles, credit production"
+    },
+    {
+     "what": "Sea tiles",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js: ocean max 9"
+    },
+    {
+     "what": "City/greenery tiles",
+     "published": 60,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "drawn on screen, no limit"
+    },
+    {
+     "what": "Special tiles, each its own picture",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "test": "looked at: 11 different tiles on one map (art.js SPECIAL)"
+    },
+    {
+     "what": "Player boards",
+     "published": 5,
+     "ours": 5,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "screen mats; production and stock as published; no separate test of the picture"
+    },
+    {
+     "what": "Player marker colours",
+     "published": 5,
+     "ours": 5,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "digital markers"
+    },
+    {
+     "what": "Resource cubes (200) and the 3 big track markers",
+     "published": 203,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "digital numbers and tracks"
+    },
+    {
+     "what": "Reference cards",
+     "published": 8,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "replaced by the rules page and the coach"
+    },
+    {
+     "what": "First-player marker",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "shown on screen"
+    },
+    {
+     "what": "Standard projects (6, incl. selling cards)",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "rules-test.js: standard project costs; sell cards"
+    },
+    {
+     "what": "Tags (building space power science jovian earth plant microbe animal city event)",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "note": "data/compare.js (run by rules-test.js)"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: 10 cards each, keep any at 3 each; company gives money and powers",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: setup: cards cost 3 each"
+    },
+    {
+     "rule": "Set-up: 2 companies dealt, beginner gets 10 cards free",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: setup: each player offered 2 corps"
+    },
+    {
+     "rule": "Rating starts 20, no production in the extended game",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: setup: rating starts at 20"
+    },
+    {
+     "rule": "Temperature -30, oxygen 0, no seas",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: globals start"
+    },
+    {
+     "rule": "Generation 1 has no research and no order change",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: after production: research with 4 cards each"
+    },
+    {
+     "rule": "First player moves on clockwise each generation",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: turn order runs clockwise"
+    },
+    {
+     "rule": "Research: draw 4, buy any at 3, rest discarded; no hand limit",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: research: buying costs 3 each"
+    },
+    {
+     "rule": "Action phase: 1 or 2 actions, pass = out for the generation",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: a passed player is skipped"
+    },
+    {
+     "rule": "Card requirements (min and max, tags, production, tiles)",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: requirements block play; max requirement"
+    },
+    {
+     "rule": "Steel 2 on building, titanium 3 on space, no change given",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: payment: my own mix"
+    },
+    {
+     "rule": "Event cards turn face down: their tags stop counting",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: event tags do not count"
+    },
+    {
+     "rule": "Blue card action once a generation",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: card action once per round"
+    },
+    {
+     "rule": "Standard projects 11/14/18/23/25, city gives 1 mc production, selling 1 each",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: standard project costs"
+    },
+    {
+     "rule": "8 plants -> greenery; 8 heat -> temperature",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: 8 heat -> +1 temperature; 8 plants"
+    },
+    {
+     "rule": "Production: energy to heat, mc = production + rating",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: production: energy becomes heat"
+    },
+    {
+     "rule": "Credit production may go to -5, no other below 0",
+     "state": "in",
+     "source": "BOOK",
+     "test": "effects-test.js: production, stock, attacks checks; rules-test.js: negative production needs the production"
+    },
+    {
+     "rule": "Each track step gives +1 rating to whoever raised it",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: comet strike raises temp"
+    },
+    {
+     "rule": "Full track: no more rating, the card may still be played",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: maxed global: a card that raises it"
+    },
+    {
+     "rule": "Track bonuses: -24 and -20 heat production, 0 sea, 8 % oxygen temperature",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: temp bonus; oxygen bonus"
+    },
+    {
+     "rule": "Sea only on sea spaces, max 9, owned by nobody",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: oceans only on ocean spaces"
+    },
+    {
+     "rule": "City never beside a city (reserved site excepted)",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: cities never next to cities"
+    },
+    {
+     "rule": "Greenery beside own tiles if possible, else anywhere; raises oxygen",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: greenery next to your own tile"
+    },
+    {
+     "rule": "Placement bonus and 2 mc per neighbouring sea",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: placement bonus paid; each adjacent ocean"
+    },
+    {
+     "rule": "Reserved and off-planet spaces only by their card",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: reserved and off-map spaces"
+    },
+    {
+     "rule": "A card that cannot place its tile cannot be played",
+     "state": "in",
+     "source": "BOOK",
+     "test": "effects-test.js: reserved site, the two places off the map"
+    },
+    {
+     "rule": "Decrease any production: somebody (maybe me) loses the full amount, else unplayable",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: production cut: nobody has it"
+    },
+    {
+     "rule": "Remove resources from any player: all, part or nothing, any one player",
+     "state": "in",
+     "source": "BOOK",
+     "test": "effects-test.js: removing cubes is up to me; a production loss cannot be declined"
+    },
+    {
+     "rule": "Protected resources cannot be taken",
+     "state": "in",
+     "source": "LIST",
+     "test": "effects-test.js: protected plants, animals and microbes stay"
+    },
+    {
+     "rule": "Goals: 8 mc, need it now, one owner, 3 in the game, 5 points",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: milestone: 8 credits"
+    },
+    {
+     "rule": "Prizes: 8/14/20, 3 in the game, 5 and 2 points, ties in full, no second at 2 players",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: award with 3 players"
+    },
+    {
+     "rule": "Game ends after the generation in which all three are full; production still happens",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: end: all globals maxed"
+    },
+    {
+     "rule": "After the end each may still turn plants into greenery, in turn order",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: end: all globals maxed -> final greenery"
+    },
+    {
+     "rule": "Score: rating, goals, prizes, 1 per greenery, 1 per greenery beside own city, cards",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: scoring: greenery 1 each"
+    },
+    {
+     "rule": "Tie: most mc (full tie shared)",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: tie-break: most credits"
+    },
+    {
+     "rule": "Players 1 to 5",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: 20 random games with 5 player(s)"
+    },
+    {
+     "rule": "Variant draft: take 1 of 4, direction alternates, not in generation 1",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: draft: even generations pass"
+    },
+    {
+     "rule": "Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: simple start: 137 cards, 10 companies"
+    },
+    {
+     "rule": "Solo: rating 14, 14 generations, no goals or prizes, win = planet finished",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: solo: 14 generations exactly"
+    },
+    {
+     "rule": "Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: solo towns: the prices of four cards count the spaces"
+    },
+    {
+     "rule": "Solo: a neutral opponent takes attacks and can be stolen from",
+     "state": "in",
+     "source": "BOOK",
+     "test": "effects-test.js: solo: attacks hit a neutral company"
+    },
+    {
+     "rule": "Solo: last greenery after generation 14 does not raise oxygen",
+     "state": "in",
+     "source": "BOOK",
+     "test": "rules-test.js: solo: a greenery after the last harvest does not raise oxygen"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Extra cards",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Extra project cards (3 of them replace base cards and bring a tile)",
+     "published": 73,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Extra opener cards",
+     "published": 11,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Extra companies",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Tiles for the 3 replacement cards",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Card pool",
+     "change": "the extra cards are shuffled in; openers only with x4",
+     "kind": "adds",
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "rule": "Three base cards",
+     "change": "replaced by versions that put a tile on the map",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Two more maps",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Map boards",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Goals (5 per map)",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Prizes (5 per map)",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Base board, goals and prizes",
+     "change": "one of the new maps with its own five goals and five prizes",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Volcano and reserved-city cards",
+     "change": "no restriction on a map without those spaces",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Placement bonuses",
+     "change": "heat bonuses; a pole space costs 6 mc and gives a free sea",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Prize order",
+     "change": "the highest-rating prize is scored before the others",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "The sister planet",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Project cards",
+     "published": 49,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Companies",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Sister board with track and 4 city spaces",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Track marker",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra goal and prize tile",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra standard project",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "New resource (floater) and tag",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Three planet tracks",
+     "change": "a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 %",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of game",
+     "change": "the fourth track does not end the game",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Standard projects",
+     "change": "15 mc raises the new track",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "5 goals, 5 prizes, 3 of each",
+     "change": "a sixth goal (7 floaters) and prize (most new tags), still 3",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Requirement changers",
+     "change": "also change the new track's requirements",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn order: production then next generation",
+     "change": "solar phase: end check, then the first player raises one track or places a sea for nobody",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo goal",
+     "change": "all four tracks must be full",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Variants",
+     "change": "skip the government step; deal one new company each",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Head start",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Opener cards",
+     "published": 35,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Project cards",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Companies",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "4 openers dealt, keep 2 free, played after companies in player order",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wild tag",
+     "change": "chosen when used; nothing when played, not for prizes or scoring",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo 14 generations",
+     "change": "12 generations with openers",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo goal",
+     "change": "variant: reach rating 63; extra project 16 mc = 1 rating",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Use without openers",
+     "change": "projects and companies may be used alone",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Moon outposts",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Project cards",
+     "published": 49,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Companies",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Outpost tiles",
+     "published": 11,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Trade fleets",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Track markers",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Fleet and reference tiles",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Settle standard project",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Closed tiles",
+     "change": "three tiles open only when a card can hold their resource",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Standard projects",
+     "change": "settle for 17 mc; 3 per tile, 1 per player",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Actions",
+     "change": "trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "After production",
+     "change": "solar phase: fleets return, markers +1",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo",
+     "change": "mc production -2; draw 4 tiles keep 3",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "The council",
+   "year": 2019,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Event cards",
+     "published": 31,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Project cards",
+     "published": 16,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Companies",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Parties and policy tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Neutral delegates",
+     "published": 14,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Player delegates",
+     "published": 35,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Council board and event board",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Dominance marker",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rating-goal replacement tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Reference cards",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Promo event cards (need x3 and x5)",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Goal: rating 35",
+     "change": "rating 26",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Actions",
+     "change": "lobby a delegate: free from the lobby once, else 5 mc",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leader, dominance, chairman",
+     "change": "strictly more delegates takes the post",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Influence",
+     "change": "0-3, changes event results; event counts capped at 5",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ruling policy",
+     "change": "each party has an effect or action during action phase",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Party requirements",
+     "change": "card needs that party ruling or 2 delegates of mine there",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rating",
+     "change": "everyone loses 1 rating each generation",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "After production",
+     "change": "council step: rating loss, event, new government and bonus, event cards move",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First-player placements by events",
+     "change": "give no bonus or rating",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Full track",
+     "change": "events cannot lower or raise it",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "each leader and the chairman 1 point; no council step in the last generation",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo",
+     "change": "some events and one bonus have solo forms; choose normal or rating-63 goal",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "Head start, second helping",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Opener cards",
+     "published": 25,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Project cards",
+     "published": 24,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Companies",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Needs x4",
+     "change": "only with the openers",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Openers",
+     "change": "may have actions and effects, never count as blue cards",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Card needs other boxes",
+     "change": "leave out or discard and redraw",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Opener that cannot be done",
+     "change": "discard for 15 mc",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Variant longer start",
+     "change": "3 companies and 6 openers",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x8",
+   "name": "The wide plain and the north sea",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Map boards",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Goals",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Prizes",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra sea tiles",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra city/greenery tiles",
+     "published": 13,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Standard project tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Longer sister-planet board",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Planet tracks",
+     "change": "wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "rule": "Track bonuses",
+     "change": "wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "rule": "Board, goals, prizes",
+     "change": "own spaces, five goals, five prizes per map",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Placement bonuses",
+     "change": "delegate, energy, any-resource, paid temperature step",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Volcano and reserved cards",
+     "change": "no reserved city; own volcano spaces",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x9",
+   "name": "The north flats and the southern heights",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Map boards",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Goals",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Prizes",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Board, goals, prizes",
+     "change": "own spaces, five goals, five prizes per map",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Placement bonuses",
+     "change": "2 cards on two sites; an outpost for 5 mc",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Volcano and reserved cards",
+     "change": "flats: no restriction; heights: own volcanoes",
+     "kind": "exception",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "name": "Goals and prizes box",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Goal tiles",
+     "published": 35,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Prize tiles",
+     "published": 35,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "The map's goals and prizes",
+     "change": "5 and 5 chosen or drawn before dealing",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3",
+     "change": "its goal and prize are still added",
+     "kind": "combination",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "name": "The lone rival",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Rival boards (per map)",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rival bonus cards",
+     "published": 32,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rival company cards",
+     "published": 46,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Solo goal and neutral opponent",
+     "change": "a card-driven rival you must outscore",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rival turn",
+     "change": "action deck from unbought cards and bonus cards; tag tracks, no card text, no production",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End",
+     "change": "loss at generation 20 (18 with openers); rival scores its mc at a falling rate",
+     "kind": "replaces",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Difficulty",
+     "change": "four levels",
+     "kind": "adds",
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3, x4, x5, x6, x7",
+     "change": "each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet)",
+     "kind": "combination",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  }
+ ]
+}

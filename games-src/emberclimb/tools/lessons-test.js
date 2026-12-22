@@ -18,7 +18,7 @@ async function run(b, W, H) {
   await p.addInitScript(() => { try { localStorage.setItem('gns-prefs', JSON.stringify({ anim: 'fast', ai: 'fast' })); } catch (e) { } });   // the foes' turn is played out now, also in lessons
   p.on('pageerror', e => note('PAGE ERROR ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|favicon|404/.test(m.text())) note('console error ' + m.text().slice(0, 140)); });
-  await p.goto('https://ec.test/?lessons=1' + (process.env.LOOK ? '&look=tavern' : ''));
+  await p.goto('https://ec.test/?lessons=1');
   await p.waitForFunction(() => window.GXST && GXST.state() && GXST.state().open, null, { timeout: 20000 });
   await p.evaluate(() => { window.__ev = []; addEventListener('gxst', e => __ev.push(e.detail.type + ':' + (e.detail.id || ''))); });
   const st = () => p.evaluate(() => GXST.state());
@@ -98,8 +98,7 @@ async function run(b, W, H) {
   // 7) close, Lessons reopens the picker
   await tap('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
   s = await st(); if (await p.evaluate(() => UI.mode) !== 'game') note('closing the last lesson did not start a real game');   // R13: Close from the last lesson goes on into a real climb
-  await p.evaluate(() => { var g = document.querySelector('.ec-goal'); if (g) g.remove(); });   // the new game's goal card sits where the pill is until dismissed
-  await tap('.gxst-q'); s = await st(); if (!s.open || s.phase !== 'picker') note('the Lessons button did not open the lesson picker');
+  await tap('[data-gx=setd]'); await sleep(400); for (const b of await p.$$('.gx-mi')) if (/^Lessons/.test(await b.innerText())) { await b.click(); break; } await sleep(300); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons in the menu did not open the lesson picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   // contact sheet of lesson starts
   const cols = phone ? 5 : 3, cw = phone ? 240 : 455, ch = Math.round(cw * H / W);

@@ -7,18 +7,18 @@ rd = lambda p: open(p, encoding='utf-8').read()
 parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
 mus = sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(REPO, 'games', 'vinegrave', 'music', '*.mp3')))
-have = sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(REPO, 'games', 'vinegrave', 'media', 'portrait-*.webp')))   # story portraits; the play screen is drawn by src/pics.js
-pre = 'window.VG_HAVE=' + json.dumps(have) + ';window.VG_MUSIC=' + json.dumps(mus) + ';\n'
+pre = 'window.VG_MUSIC=' + json.dumps(mus) + ';\n'
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'),
-       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(D, 'lessons.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
-       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'pics.js': os.path.join(S, 'pics.js'), 'ui.js': os.path.join(D, 'ui.js')}
-css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css'))
+       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(D, 'lessons.js'), 'gx-journey.js': SH('gx-journey.js'), 'gx-story.js': SH('gx-story.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
+       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'pics.js': os.path.join(S, 'pics.js'), 'cast.js': os.path.join(S, 'cast.js'), 'place.js': os.path.join(S, 'place.js'), 'journey.js': os.path.join(S, 'journey.js'), 'ui.js': os.path.join(D, 'ui.js'), 'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
+css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css')) + '\n' + rd(SH('gx-rules.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
-    if f == 'campaign-data.js': src = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
+    if f == 'campaign-data.js': src = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'\
+        + '\nwindow.JSTORY = ' + json.dumps(json.load(open(os.path.join(D, 'journey-story.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
     else: src = rd(p)
     if f == 'data.js': src = pre + src
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
@@ -27,4 +27,4 @@ for _f in (os.path.join(S, 'dev.js'), os.path.join(SP, 'shell', 'gx-devreport.js
 out = (h + body).replace('__GX_BUILD_MD5__', __import__('hashlib').md5((h + body).encode('utf-8')).hexdigest())
 open(os.path.join(D, 'vinegrave.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
-print('vinegrave.html', len(out.encode('utf-8')), 'bytes;', len(have), 'story portraits;', len(mus), 'music files')
+print('vinegrave.html', len(out.encode('utf-8')), 'bytes;', len(mus), 'music files')

@@ -59,7 +59,7 @@ function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.
   const gl=g.plates.has(q.i);const star=q.i===G.captain?'<span class="star" title="Foreman">★</span>':'';
   const tool=q.ch&&ITEMS[CHARS[q.ch].item]?`<u class="tl${q.chUsed?' used':''}" style="--ai:var(--a-${CHARS[q.ch].item})" title="${esc(ITEMS[CHARS[q.ch].item].n)}"></u>`:'';
   const tag=gl?'button':'div';
-  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:''}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em${q.nUncut===1?' class="one"':''}>${q.nUncut}</em>${mine?'':plateHolds(V,q.i)}${tool}${con}${ox}</${tag}>`}
+  return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${campFace(q)||(q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:'')}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em${q.nUncut===1?' class="one"':''}>${q.nUncut}</em>${mine?'':plateHolds(V,q.i)}${tool}${con}${ox}</${tag}>`}
 // a miss proves its speaker holds that number: a public fact, shown until one of that number is cut on their stands
 function plateHolds(V,s){const cut=v=>V.stands.reduce((n,st)=>n+(st.owner===s?st.slots.filter(x=>x.cut&&x.v===v).length:0),0);
   const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&cut(h.v)<=(h.done||0)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':esc(v)).join(', ')}</u>`:''}
@@ -314,7 +314,7 @@ function announce(m,seat){if(!ANIM||!m)return 0;const n=nm(seat);let t='';
     if(TBL.zm&&!me&&UI.zoom!==ow&&ow!==seat){UI.zoom=ow;const c=document.getElementById('crew');if(c)c._s=null;renderTable(UI.V)}
     const vv=m.v===undefined?'?':VNm(m.v)+(m.v2!=null?' or '+VNm(m.v2):'');
     const whose=me?'your':ow===seat?'their own':nm(ow)+"'s";
-    t=m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} says ${vv} at ${whose} wire: ${factWhy(UI.V,m.st,m.ks[0],m.v)}.`}
+    t=m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} ${signs()?'signs':'says'} ${vv} at ${whose} wire: ${factWhy(UI.V,m.st,m.ks[0],m.v)}.`}
   else if(m.a==='solo')t=`${n} holds every ${VNm(m.v)} that is left, so ${n} cuts them.`;
   else if(m.a==='eq'||m.a==='item')t=`${n} uses ${keyName(m)}.`;
   if(!t)return 0;const ms=Math.max(1800/(UI.speed||1),plRead(t)*.8);

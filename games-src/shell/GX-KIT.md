@@ -282,3 +282,27 @@ Pilot: Thornbound (`thornbound/game/src/ui12.js`, 19 steps, ~5 minutes).
 - **Goal card** `GX.goalCard({title, goal, bullets:[<=3], go, onGo, pic})` (or `GX.goalHTML(o)` for markup): one plain sentence, at most 3 bullets, one primary button.
 - Panels: the phone dock is capped at 40dvh (34dvh landscape) so the art stays visible. `prefers-reduced-motion` stops every shell loop animation.
 - Proof: `design-shots/` holds before/after shots at 390x844 and 1440x900 for wildmark, sands-of-qamar, hollowbough, short-fuse.
+
+## 12. Rules book (`gx-rules.js` + `gx-rules.css`): one book for every game (owner, 22 Dec)
+
+Fonts: the shelf faces only (the menu scenario checks it); leave `font` out and the titles are bold in the reading face.
+Contents at the left on the laptop, one short page at a time, Back and "Next: ..." always in the same place. On the phone the page fills the screen, with
+Back, Contents and Next under the thumb. It opens at the page read last. Pilot: Nebula Aces (`xw/rules.js`). Test page: `shell/gx-rules-test.html`.
+
+Include it: `gx-rules.css` after the other kit styles, `gx-rules.js` and then the game's `rules.js` as the **last** scripts. Delete the old rules window (text, function, CSS).
+```js
+GXR.init({ key: 'my-game', title: 'Rules', pages: PAGES,            // or a function, when the pages depend on the game (an expansion that is on)
+  opens: '#rulesbtn,[data-a="rules"]',                              // buttons that opened the old window: the book takes the tap before the game hears it
+  drawer: 'rulesd',                                                 // the old GX drawer, if there was one: GX.show('rulesd') and data-gx="rulesd" open the book
+  colors: { paper, ink, soft, line, head, headInk, go, goInk, tile },   // tile = ground behind a picture, for pale icons
+  onClose: () => schedule() });                                      // rivals wait while GXR.isOpen()
+```
+A page: `{ id, title, blocks, on: () => bool, size: [w, h] }`. `size` = the size of ALL pictures of that page (default 72x72, phone 56x56).
+Blocks: `['heading', t]` `['line', t]` `['step', t]` (numbered by itself) `['row', picture, bold line, sentence]` `['table', [[head], [row], ...]]` `['example', picture, sentence]` `['note', t]`.
+A picture is an SVG or html string, an image address, or a function that returns one of them or an element: draw it with the game's own functions, never a second copy.
+`[[page-id|words]]` in any text jumps to a page. A "?" beside a thing: `data-gxr-open="page-id"` or `GXR.open('page-id')`.
+
+Writing: How you win / Your turn in steps / each action with its picture / scoring or fighting / one worked example / setting up / special cases / sets and expansions / about this version.
+At most 90 words a page, words of the game itself, short sentences, every icon shown beside its name. Nothing of the old rules is lost: detail goes to a later page. More than 12 pages: a search field appears by itself.
+
+Check: `scripts/build-all.py <slug> --no-check`, then `node shell/test/rules-test.js <slug> --shots DIR` (taps every contents entry and every Next at both sizes; words, pictures, cuts, links, closing) and `scripts/panel-check.js <slug>`.

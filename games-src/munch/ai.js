@@ -165,7 +165,7 @@ const tradeWorth=p=>pStr(p)*3+p.eq.reduce((a,e)=>a+(cd(e.id).g||0)/300+(e.on?(cd
 function aiTrade(f,p,give,get){const a=tradeWorth(p),b=tradeWorth(f);const [x,y]=tradeTry(f,p,give,get,()=>[tradeWorth(p)-a,tradeWorth(f)-b]);return x>.5&&(f.lvl<R.WIN-2||x>y)}
 // ---- the scheduler: the computer acts one step at a time so humans can follow ----
 let aiTimer=null;
-function schedule(){if(aiTimer||!G||G.winner||UI.pause||PB.cur||PB.q.length)return;if(G.mode==='net'&&(G.nw||typeof isHost!=='function'||!isHost()))return;const s=sideToAct();if(s<0)return;if(P(s).human)return;if(UI.busy)return;
+function schedule(){if(aiTimer||!G||G.winner||UI.pause||PB.cur||PB.q.length||window.GXR&&GXR.isOpen())return;if(G.mode==='net'&&(G.nw||typeof isHost!=='function'||!isHost()))return;const s=sideToAct();if(s<0)return;if(P(s).human)return;if(UI.busy)return;
   const base=ANIM?(G.mode==='net'?Math.max(AIDELAY,1500):Math.min(AIDELAY,250))/(UI.speed||1):0;const hold=ANIM&&UI.hold?UI.hold-Date.now():0;aiTimer=setTimeout(()=>{aiTimer=null;aiStep()},Math.max(base,hold))}
 function aiStep(){if(!G||G.winner)return;const s=sideToAct();if(s<0||P(s).human)return;if(storyGear(s)){refresh();return}const m=aiMove(s);if(!m){console.error('AI has no move in '+G.phase);return}
   const r=performMove(m,s);if(!r.success){console.error('AI move rejected: '+r.error+' '+mvKey(m));const vm=validMoves(s).filter(x=>x.act!=='sell');if(vm.length)performMove(vm[vm.length-1],s)}

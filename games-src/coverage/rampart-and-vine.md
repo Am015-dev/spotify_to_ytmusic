@@ -1,0 +1,894 @@
+# rampart-and-vine: what is in, what is missing (made by scripts/coverage.py)
+
+### The base box (2000, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles of the base box (start tile included) | 72 | 72 | in: test: logic-test.js R1 | BOOK |
+| Tile kind BA_L: Priory in the fields | 4 | 4 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_LR: Priory at the lane end | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RCr_start: Starting tile: town edge over a road | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RCr: Town edge over a straight road | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Ccccp: Walled heart (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CccRp: Town gate (banner) | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CccR: Town gate | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CFcp: Town bridge (banner) | not public | 2 | part: we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box | LIST |
+| Tile kind BA_CFc_1: Town bridge | not public | 1 | part: we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box | LIST |
+| Tile kind BA_Cc_1: Corner town | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcG: Corner town with herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Ccp: Corner town (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcpG: Corner town (banner, herb garden) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcRr: Corner town with a bending road | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcRrp: Corner town with a bending road (banner) | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Ccc: Three-sided town | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CccG: Three-sided town with herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Cccp: Three-sided town (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CRr: Town edge, road bending east to south | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CRRR: Town edge over a three-way junction | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RrC: Town edge, road bending south to west | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_C: Town edge | 4 | 4 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CG: Town edge with herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CFC_2: Two town edges facing | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CFCG: Two town edges facing, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CC_2: Two town edges at a corner | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CCG: Two town edges at a corner, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RRRR: Four-way crossroads | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RRR: Three-way junction | 4 | 4 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Rr: Bend in the road | 8 | 8 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RrG: Bend in the road, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RFr: Straight road | 7 | 7 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RFrG: Straight road, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tiles with a garden (current printing) | 8 | 8 | in: test: game/abbot-test.js | BOOK |
+| Followers: 5 colours x 8 (7 in play, 1 marks the score) | 40 | 42 | part: engine has 6 colours of 7 and shows the score as a number; test R10 | LIST |
+| Abbot figures, one per colour | 5 | 6 | part: engine gives 6 colours one; check is game/abbot-test.js | BOOK |
+| Score board | 1 | 1 | ours: ours: the score stands on each seat chip | BOOK |
+| 50/100 score tiles | not public | 0 | ours: the running number replaces them; count for the single base box not found (compilation box: 8) | LIST |
+| Rule book and supplement sheet | 2 | 1 | ours: ours: in-game rules page, tutorial and coach | LIST |
+| Player count: fewest and most | 5 | 4 | part: engine seats 5 (test R11) but the start screen offers 1 to 3 computer rivals only | BOOK |
+| Several people at one screen (the published game is people only) | 1 | 0 | missing: start screen has no second human seat; engine can (mode hot) | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: the start tile lies first, the rest are shuffled face down |  | in | logic-test.js R8 |
+| Each player takes the figures of one colour |  | in | logic-test.js R10 |
+| Start player: the youngest |  | ours: ours: drawn at random (game/abbot-test.js); the current supplement says free choice |  |
+| Turns go clockwise |  | in | logic-test.js R12 |
+| A turn is: place a tile, may place one figure, score |  | in | logic-test.js R29 |
+| Draw exactly one tile and place it next to a tile already down |  | in | logic-test.js R13 |
+| Every touching edge must continue (town, road, field) |  | in | logic-test.js R17 |
+| A tile that fits nowhere goes back to the box; draw again |  | in | logic-test.js R20 |
+| At most one follower, only on the tile just placed; placing is optional |  | in | logic-test.js R24 |
+| No follower on a road, town, monastery or field that already holds one, counted over the whole joined feature |  | in | logic-test.js R25 |
+| Joined features may end up with several followers |  | in | logic-test.js R44 |
+| No follower in supply: none can be placed |  | in | logic-test.js R28 |
+| A follower on the finishing tile scores at once and comes home |  | in | logic-test.js R30 |
+| All features finished by the tile are scored in the same turn, for every player with followers there |  | in | logic-test.js R31 |
+| A road is finished when both ends stop at a crossing, town, monastery or it loops |  | in | logic-test.js R34 |
+| Finished road: 1 point per tile |  | in | logic-test.js R31 |
+| A town is finished when its wall closes with no gap |  | in | logic-test.js R37 |
+| Finished town: 2 per tile and 2 per banner (a 2-tile town = 4) |  | in | logic-test.js R36 |
+| A monastery is finished when all 8 squares round it are filled: 9 points |  | in | logic-test.js R38 |
+| After scoring, the followers of the feature return |  | in | logic-test.js R41 |
+| Most followers takes all points; a tie pays every tied player in full |  | in | logic-test.js R44 |
+| Game ends when the last tile has been placed |  | in | logic-test.js R21 |
+| End: unfinished road 1 per tile |  | in | logic-test.js R48 |
+| End: unfinished town 1 per tile and 1 per banner |  | in | logic-test.js R49 |
+| End: unfinished monastery 1 plus 1 per neighbour |  | in | logic-test.js R50 |
+| Farmers lie down, stay to the end and score only then |  | in | logic-test.js R42 |
+| Fields are cut by roads, towns and the river; a field runs on through shared edges |  | in | logic-test.js R4 |
+| End: each field pays its majority 3 per finished town touching it |  | in | logic-test.js R51 |
+| A town touching two fields pays both |  | in | logic-test.js R54 |
+| Most points wins |  | in | logic-test.js R59 |
+| Passing 50 or 100: take a score tile |  | ours: the running number replaces it |  |
+| A first game may leave farmers out |  | missing: no switch in a normal game (lessons only) |  |
+| Gardens count like monasteries, but only the abbot stands there |  | in | game/abbot-test.js |
+| Place the abbot instead of a follower, on a monastery or garden of the new tile |  | in | game/abbot-test.js |
+| Turn without placing: the abbot may come home and score 1 per tile of its 3x3 |  | in | game/abbot-test.js |
+| End: the abbot scores like a monk |  | in | game/abbot-test.js |
+
+### River (first set) (2001, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| River tiles | 12 | 12 | in: test: game/graph_test.js section 10 | BOOK |
+| of these: source tile | 1 | 1 | in: game/graph_test.js section 10 | BOOK |
+| of these: end pond | 1 | 1 | in: game/graph_test.js section 10 | BOOK |
+| of these: the middle tiles | 10 | 10 | in: game/graph_test.js section 10 | BOOK |
+| Current compilation box variant: a longer river with a fork and two ponds (its text says 17, its tile list shows 12) | not public | 0 | not public: the compilation rule book contradicts itself; count the tiles on a box | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| The start tile lies first | replaces: The source tile starts instead | in | game/graph_test.js |
+| The start tile | replaces: Current book: it goes back to the box. First printing: it may be shuffled in | part: we shuffle it into the main stack (73 tiles drawn after the river) | game/graph_test.js |
+| Draw from the main stack | replaces: River tiles are drawn and placed first, the pond last | part: built; no test that the pond comes last |  |
+| Tiles must match edges | adds: A river tile must also continue the river | in | logic-test.js R70 |
+| Free rotation | exception: The river may not turn back on itself: no two turns the same way | in | logic-test.js R70 |
+| Followers on the new tile | exception: Allowed on river tiles (road, town, field, monastery), never on the water | part: no segment for water; no test |  |
+| Fields | adds: The river separates fields; fields run round the source and the pond (some printings) | part: no test |  |
+
+### Taverns and basilicas (2002, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 18 | 18 | part: all there; no test counts them | BOOK |
+| of these: tiles with a tavern by a road | 6 | 6 | part: no count test | BOOK |
+| of these: basilica towns | 2 | 2 | part: no count test | BOOK |
+| of these: the other 10 (special splits of towns, roads, fields) | 10 | 10 | part: no count test | BOOK |
+| Champion, one per colour | 6 | 6 | part: rule tested (R61); no count test | BOOK |
+| Sixth player colour: 8 followers | 8 | 7 | part: engine seats 6 (R71); start screen offers at most 4 players | BOOK |
+| Sixth player abbot | 1 | 1 | part: as above; no test | BOOK |
+| 50/100 score tiles | 6 | 0 | ours: running number | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished road: 1 per tile | exception: With one or more taverns: 2 per tile (not more for two taverns) | in | logic-test.js R62 |
+| End: unfinished road 1 per tile | exception: With a tavern: 0 | in | logic-test.js R63 |
+| Finished town: 2 per tile and banner | exception: With one or two basilicas: 3 per tile and banner | in | logic-test.js R64 |
+| End: unfinished town 1 per tile and banner | exception: With a basilica: 0 | in | logic-test.js R64 |
+| Each follower counts 1 | adds: Champion counts 2 for majority; placed by the same rules, returns after scoring | in | logic-test.js R61 |
+| Farmers count 1 | combination: A champion farmer counts 2 | part: built in strength(); no field test |  |
+| 2 to 5 players | replaces: Up to 6 | part: engine only; the start screen stops at 4 | logic-test.js R71 |
+| Special tiles | exception: Short road stubs only cut fields and take no follower; a monastery may cut a road in two | part: geometry tested (R4); no behaviour test |  |
+
+### Merchants and masons (2003, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 24 | 24 | part: all there; no count test | BOOK |
+| Wine symbols | 9 | 9 | part: no count test | BOOK |
+| Grain symbols | 6 | 6 | part: no count test | BOOK |
+| Cloth symbols | 5 | 5 | part: no count test | BOOK |
+| Goods tokens | 20 | 20 | part: counted per player, supply never runs out; no count test | BOOK |
+| Mason, one per colour | 6 | 6 | part: rule tested R65; no count test | BOOK |
+| Hog, one per colour | 6 | 6 | part: rule tested R66; no count test | BOOK |
+| Cloth draw bag (in the single expansion box, not in compilations) | 1 | 0 | ours: the computer stack is the bag | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Score a finished town | adds: The player who finished it also takes 1 token per goods symbol, with or without followers there | in | logic-test.js R68 |
+| Final scoring | adds: For each of the three goods, most tokens = 10; ties all get 10 | in | logic-test.js R69 |
+| Place a follower | adds: Or place the mason: on a road or town of the new tile that already holds your follower | part: built; no test of the placement condition |  |
+| One tile per turn | adds: If your tile extends your mason's road or town, take a second full turn | in | logic-test.js R65 |
+| Extra turn | exception: Never a third tile; figure and scoring on both halves | in | logic-test.js R65 |
+| Returned figures | adds: Mason comes home when the feature scores (or your last follower leaves it); may be replaced on the second tile | part: return built; no test |  |
+| Majority | exception: Mason and hog never count | in | logic-test.js R67 |
+| Place a follower | adds: Or place the hog: on a field of the new tile that already holds your farmer | part: built; no placement test |  |
+| Field pays 3 per town | exception: With your hog there and you in the majority (ties included): 4 per town for you | in | logic-test.js R66 |
+| Hog stays | adds: Goes home only if your last farmer leaves the field | missing: nothing removes farmers yet |  |
+| Field adjacency of 7 new tiles | adds: Whether the field across a road stub touches the town | not public: known open in RULES-CHECKLIST.md; needs the real tiles |  |
+| With x2 | combination: The champion also lets you place a mason or hog | part: built (mine = follower or champion); no test |  |
+
+### Crown and outlaw (2003, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 5 | 0 | missing | LIST |
+| Crown tile and marker | 1 | 0 | missing | LIST |
+| Outlaw tile and marker | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town | adds: First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over | missing |  |
+| Finished road | adds: Same for the outlaw and the longest road | missing |  |
+| Final scoring | adds: Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road | missing |  |
+| With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | missing |  |
+| With x17 | combination: A keep is not a finished town for the crown | missing |  |
+
+### The walled capital (2004, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Big city tiles, 2x3 each (one city, 12 squares) | 2 | 0 | missing | BOOK |
+| First printing: separate small city tiles | 12 | 0 | missing | LIST |
+| Overseer figure | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Start tile | replaces: The two city tiles start the map (flag side = with effects); tiles next to them match edges and grid | missing |  |
+| After scoring | adds: If your tile gave points to others and none to you, you may put 1 figure from supply into one of 4 quarters (keep, market, smithy, minster), then move the overseer to any quarter; once per turn | missing |  |
+| Scoring a finished feature | adds: Before it is scored, from your left round to you, each may move figures from the matching quarter onto it, even past the one-follower limit (keep: town; smithy: road; minster: monastery/shrine; market: none) | missing |  |
+| Quarter with the overseer | exception: Nobody may take figures out of it | missing |  |
+| Game end | adds: If the overseer is not in the market, players in turn move market figures one by one to fields as farmers | missing |  |
+| Fields | adds: The city counts as a finished town for the fields round it | missing |  |
+| Abbot | exception: May enter the minster only | missing |  |
+| With x2 / x11 / x41 | combination: Champion, cart (not market), reeve (keep only), showmaster may enter | missing |  |
+| With x3 | combination: Each half of a double turn may send a figure in | missing |  |
+| With x7 | combination: Wyrm, sprite and portal cannot go in | missing |  |
+| With x8 | exception: Not to be combined: the river may become impossible | missing |  |
+| With x9 | combination: No captures inside the city | missing |  |
+| With x34 | combination: No shepherd inside; a figure from a quarter may go to an unfinished hill feature and gets the hill effect | missing |  |
+
+### Besieged towns (magazine set) (2004, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town 2 per tile and banner | exception: A town with a siege tile: 1 per tile and banner (with basilica 2) | missing |  |
+| End: unfinished town | exception: Besieged: 0 | missing |  |
+| Farmers 3 per finished town | exception: A besieged finished town pays double (6, with hog 8) | missing |  |
+| Followers stay until scoring | adds: At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home | missing |  |
+
+### The wyrm and the lady (2005, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 30 | 0 | missing | BOOK |
+| of these: volcano | 6 | 0 | missing | BOOK |
+| of these: wyrm-moves | 12 | 0 | missing | BOOK |
+| of these: magic gate | 6 | 0 | missing | BOOK |
+| of these: lady | 6 | 0 | missing | BOOK |
+| Wyrm | 1 | 0 | missing | BOOK |
+| Sprite (guardian) | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Placing a follower | exception: Not on a volcano tile; the wyrm moves onto that tile instead | missing |  |
+| Turn | adds: A wyrm tile: after your figure, players in turn from you move the wyrm 1 orthogonal step, 6 steps in all, never back onto a tile visited in this move and never onto the sprite; it stops early if stuck | missing |  |
+| Followers stay until scoring | adds: Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the capital's city | missing |  |
+| Draw order | exception: Wyrm tiles drawn before the first volcano are set aside and shuffled back once the wyrm is in | missing |  |
+| Joined town | adds: A lady tile joined to an occupied town may send home 1 knight of your choice; then you place or move no figure this turn | missing |  |
+| Only the new tile takes a figure | exception: A magic gate lets the follower go onto any earlier tile, unoccupied and unfinished | missing |  |
+| Turn without placing | adds: You may stand the sprite beside one of your followers instead | missing |  |
+| Sprite | adds: +1 at the start of your turn if still beside yours; +3 to you when that follower's feature is scored; its tile is closed to the wyrm | missing |  |
+| Tile kinds | adds: Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart | missing |  |
+| With x3 | combination: Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog | missing |  |
+| With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | missing |  |
+| With x17 | combination: The wyrm cannot eat keep figures; the sprite may join one and scores as usual | missing |  |
+| With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | missing |  |
+
+### River (second set) (2005, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| River tiles | 12 | 0 | missing | BOOK |
+| of these: source | 1 | 0 | missing | BOOK |
+| of these: fork | 1 | 0 | missing | BOOK |
+| of these: pond with volcano | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| River set-up | replaces: Source first, fork is the first turn, pond with volcano at the bottom; tiles may go on either branch | missing |  |
+| River | exception: No turning back; the two branches may not be joined | missing |  |
+| Last river tile | adds: No follower on the volcano pond; the same player takes another turn from the main stack | missing |  |
+| Fields | adds: A hog-herd tile adds 1 per town to farmers of its field (on top of the hog, not to granaries) | missing |  |
+| With x1 | combination: May be joined to one long river with one source and one pond | missing |  |
+| With x7 | combination: The wyrm starts on the volcano pond | missing |  |
+
+### Watch keeps and hostages (2006, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles with a tower base | 18 | 0 | missing | BOOK |
+| Tower floors | 30 | 0 | missing | BOOK |
+| Tile-dispenser tower | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6) | missing |  |
+| Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | missing |  |
+| Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | missing |  |
+| Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | missing |  |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | missing |  |
+| With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | missing |  |
+
+### Magazine river set (second publisher) (2006, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles, 1 source included | 12 | 0 | missing | LIST |
+| Tile functions (mirrored or plain versions of known tiles; a source with a road) | not public | 0 | not public: fan compilation gives pictures only; it says the set had no rule sheet | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| River | replaces: The source has a road leaving it, so it cuts the field; use only one source | missing |  |
+
+### Abbeys and reeves (2007, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 12 | 0 | missing | BOOK |
+| Abbey tiles | 6 | 0 | missing | BOOK |
+| Reeve figures | 6 | 0 | missing | BOOK |
+| Cart figures | 6 | 0 | missing | BOOK |
+| Granary figures | 6 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary | missing |  |
+| Draw a tile | replaces: Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides | missing |  |
+| Monastery scoring | adds: The abbey scores like a monastery | missing |  |
+| Majority | adds: Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged | missing |  |
+| Place a follower | adds: Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end | missing |  |
+| Farmers score only at the end | exception: Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field | missing |  |
+| Final scoring | adds: Each granary: 4 per finished town of its field; several granaries all score | missing |  |
+| Returned follower | adds: Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order | missing |  |
+| With x3 | combination: Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home | missing |  |
+| With x7 | combination: Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates | missing |  |
+| With x17 | combination: Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it | missing |  |
+| With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | missing |  |
+
+### Shrines and heretics (2008, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Shrine tiles | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Tile placement | exception: A shrine may not touch 2 monasteries, nor a monastery 2 shrines | missing |  |
+| Monastery | adds: A shrine works like a monastery; a follower there is a heretic (abbot may use it) | missing |  |
+| Monastery scores 9 | exception: Heretic and monk on touching tiles duel: the first finished scores 9, the other then 0; both at once: both 9; both go home | missing |  |
+| Final scoring | adds: Open duels are ignored; both score as usual | missing |  |
+| With x2/x11/x34/x41 | combination: Champion, cart, showmaster may use shrines; a monk in an abbey can duel; vineyards count for the duel winner only | missing |  |
+
+### Shrines, sieges and blank tiles (second publisher) (2008, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Shrine tiles (x12 again plus one crossroads) | 6 | 0 | missing | LIST |
+| Siege tiles (x6 redrawn) | 4 | 0 | missing | LIST |
+| Blank tiles | 2 | 0 | missing | LIST |
+| Land tiles in all (two sources of one compilation say 10 plus 2 blanks) | 10 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Besieged town | replaces: As x6, but the escape monastery may touch any tile of the besieged town | missing |  |
+| Shrines | adds: As x12 | missing |  |
+
+### The fair and the sling (2008, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles with a fair | 12 | 0 | missing | BOOK |
+| Throwing tokens, 4 kinds for 6 colours | 24 | 0 | missing | BOOK |
+| Sling | 1 | 0 | missing | BOOK |
+| Measuring board | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Turn | adds: After a turn with a fair tile, a round: the active player picks a token kind, each throws once in turn order | missing |  |
+| Knock-down | adds: Every follower the token touches (and followers they hit) goes home, the thrower's too | missing |  |
+| Swap | adds: Token lying on the map: the thrower may trade one own follower (supply or map) for the nearest opponent follower | missing |  |
+| Aim | adds: Closest token to the new fair tile: 5 points, ties all 5 | missing |  |
+| Catch | adds: Each in turn throws to the left neighbour: caught 5 to catcher; far enough but missed 5 to thrower; too short 5 to catcher; touched not held 5 to thrower | missing |  |
+| Hand skill | replaces: A screen needs our own aiming gesture | missing: design decision before building |  |
+
+### Wheel of luck (stand-alone set) (2009, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 72 | 0 | missing | LIST |
+| of these: tiles with a wheel mark | 19 | 0 | missing | LIST |
+| Wheel board (4x4 tiles, also start tile) | 1 | 0 | missing | LIST |
+| Big pig marker | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Start tile | replaces: The wheel board starts the map; its edges count as land | missing |  |
+| Draw | adds: A wheel tile first moves the pig and triggers the sector it stops on, then the tile is placed | missing |  |
+| Sector: luck | adds: Active player +3 | missing |  |
+| Sector: tax | adds: Each player: per knight 1 plus 1 per banner in that town | missing |  |
+| Sector: famine | adds: Each farmer: 1 per finished town of the field, no majority needed | missing |  |
+| Sector: storm | adds: Each player 1 per follower in supply | missing |  |
+| Sector: inquisition | adds: Each player 2 per monk | missing |  |
+| Sector: plague | adds: Each player returns 1 follower from a tile (not from a crown space), active first | missing |  |
+| Place a follower | adds: Or on a free crown space of the wheel | missing |  |
+| Crown spaces | adds: When the pig stops on a sector: single space 3; in a 2-space sector a lone follower 6, two followers 3 each; then they go home | missing |  |
+
+### Underpasses (magazine set) (2009, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 4 | 0 | missing | LIST |
+| Underpass tokens, 6 colours | 12 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 2 players take 3 pairs each, 3 players 2 pairs | missing |  |
+| Turn | adds: You may put a token on a free tunnel mouth anywhere, besides your follower | missing |  |
+| Road | exception: A road at a mouth is not finished; two tokens of one colour join two mouths into one road for everyone | missing |  |
+
+### Spans, keeps and market auctions (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 12 | 0 | missing | BOOK |
+| of these: bazaar | 8 | 0 | missing | BOOK |
+| of these: other | 4 | 0 | missing | BOOK |
+| Keeps | 12 | 0 | missing | BOOK |
+| Bridges | 12 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 2-4 players 3 bridges and 3 keeps each; 5-6 players 2 and 2 | missing |  |
+| Edges must match | exception: A road may run into a field if you bridge it on that turn | missing |  |
+| Turn | adds: You may lay 1 bridge on the new tile or a tile touching it: both ends in field, straight across, 1 per tile, stays; counts as road, cuts no field or town | missing |  |
+| Place a follower | adds: On the new tile's bridge like a road | missing |  |
+| Finished 2-tile town scores 4 | replaces: Its owner may instead cover it with a keep and move the knight in; no points now | missing |  |
+| Scoring | adds: The first feature finished afterwards on the 6 squares round the keep (the two keep tiles and two beside each long side) pays its full value also to the keep owner, even if nobody stood there; the follower goes home; compulsory; several in one tile: keep owner picks; keeps can trigger each other | missing |  |
+| Final scoring | adds: Unpaid keep 0; a keep is worth 4 to farmers and cuts fields | missing |  |
+| Draw | adds: A bazaar tile: after your turn draw as many tiles as players (skip if too few left); left neighbour picks one and bids, others raise or pass once; picker buys from or sells to the top bidder; winner of a tile is out; last tile free; then place in order from the first buyer. No follower on the bazaar; an auctioned bazaar starts no new auction; scores may go below 0 | missing |  |
+| Bazaar variant | adds: No bidding: from the left each takes and places one of the drawn tiles | missing |  |
+| With x2/x3/x11/x41 | combination: Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5 | missing |  |
+| With x3 | combination: Finish the auction before the double turn | missing |  |
+| With x7 | combination: A wyrm tile placed during an auction moves the wyrm at once | missing |  |
+| With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | missing |  |
+
+### Field signs (first set) (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
+| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+
+### The fever (magazine set) (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Outbreak tiles | 6 | 0 | missing | LIST |
+| Outbreak markers | 6 | 0 | missing | LIST |
+| Flea markers | 18 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 17 base tiles are drawn before any outbreak tile can appear | missing |  |
+| Turn | adds: An outbreak tile gets the next numbered marker, no follower there; from then each turn the active player spreads one flea to a tile orthogonally next to an active area | missing |  |
+| Followers stay | adds: Followers on a tile that gets a flea go home unscored | missing |  |
+| Turn | adds: Each player may move 1 own follower along the same road, town or field, not over or onto infected tiles; travellers not past crossings; monks cannot flee | missing |  |
+| Areas | adds: Only the newest of merged outbreaks stays active; used-up outbreaks stay safe; all 18 fleas in one area: move one each turn | missing |  |
+
+### The arcade (single tile) (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Final scoring | adds: Placer picks one of two uses of the tile; one gives a follower owner of the finished town a bonus at game end | not public: only partly given in the compilation; unofficial set |  |
+
+### Jubilee festival (2011, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 10 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither | missing |  |
+| With x5/x15 | combination: Figures may leave the capital's city or a crown space; prisoners not | missing |  |
+
+### The shadow helper (2011, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Shadow figures, 6 colours | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One figure per turn | adds: You may place the shadow as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse | missing |  |
+| With x3/x7/x21 | combination: It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate | missing |  |
+
+### The schoolhouse (2011, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| School tiles (one block by the start tile) | 2 | 0 | missing | LIST |
+| Teacher figure | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Two school tiles stand beside the start tile | missing |  |
+| Finished road | adds: Whoever finishes a road leading to the school takes the teacher after scoring | missing |  |
+| Next scoring | adds: Teacher holder gets the same points as the next scoring (twice if it is theirs), then returns the teacher; all school roads finished: teacher stays | missing |  |
+| Combinations | exception: Made for base and x2 only | missing |  |
+
+### Gliders (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 8 | 0 | missing | BOOK |
+| Die with 1,1,2,2,3,3 | 1 | 0 | missing | BOOK |
+| Field-sign bonus tile (not sold alone) | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Only the new tile takes a follower | exception: On a flyer tile you may launch instead: roll, move 1-3 tiles the way it points, place on any unfinished road, town or monastery there, even occupied; never a field; else the follower returns and the turn places nothing | missing |  |
+
+### Royal messengers (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Message tiles | 8 | 0 | missing | BOOK |
+| Messenger figures (second score marker) | 6 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Score track | replaces: Each scoring moves your normal OR your messenger marker; both are added before final scoring | missing |  |
+| Scoring | adds: Ending alone on 0 or a multiple of 5 draws a message: do it or take 2; card goes to the bottom | missing |  |
+| Message 1 | adds: Score your least valuable road you stand on, as at game end; stay | missing |  |
+| Message 2 | adds: Same for your least valuable town | missing |  |
+| Message 3 | adds: Same for your least valuable monastery | missing |  |
+| Message 4 | adds: Draw and place one more tile with a figure | missing |  |
+| Message 5 | adds: 2 per banner in towns where you have a knight | missing |  |
+| Message 6 | adds: 2 per knight | missing |  |
+| Message 7 | adds: 2 per farmer | missing |  |
+| Message 8 | adds: Score one of your features as at game end for you alone and take the follower back (may decline points) | missing |  |
+| With x2 | combination: Tavern road/basilica town unfinished count 0 in messages; champion counts 1 in messages 6 and 7 | missing |  |
+| With x3 | combination: Each half of a double turn may draw | missing |  |
+
+### River crossings by ferry (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Lake tiles | 8 | 0 | missing | BOOK |
+| Ferries | 8 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: A traveller on a new lake tile: also lay a ferry joining 2 of its road ends; the others end there | missing |  |
+| Road | adds: When you extend a road with a ferry you may re-lay the nearest one (two if the road goes two ways); once per ferry per turn; finished roads can reopen | missing |  |
+| Turn order | replaces: Tile, figure, place ferry, move ferry, score | missing |  |
+| With x2/x3 | combination: Lake tiles of x2 are not ferry lakes; moving a ferry gives no double turn | missing |  |
+
+### Buried silver-and-gold (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Gold tiles | 8 | 0 | missing | BOOK |
+| Gold bars | 16 | 0 | missing | BOOK |
+| Value table tile | 1 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: On a gold tile put 1 bar on it and 1 on a neighbour | missing |  |
+| Scoring | adds: Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first | missing |  |
+| Final scoring | adds: Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+) | missing |  |
+
+### The two spellcasters (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Marked tiles | 8 | 0 | missing | BOOK |
+| Mage | 1 | 0 | missing | BOOK |
+| Witch | 1 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: On a marked tile you must first put or move mage or witch onto an unfinished road or town, never both on one; none possible: remove one | missing |  |
+| Feature score | exception: Mage: +1 per tile; witch: half, rounded up (after tavern/basilica bonus); then that figure leaves | missing |  |
+| Final scoring | combination: Same; an unfinished tavern road with mage pays 1 per tile; no banners for the mage | missing |  |
+
+### Toll thieves (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bag tiles | 8 | 0 | missing | BOOK |
+| Robber figures, 6 colours | 6 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: On a bag tile put your robber on a track square with another player's marker (or move it); the next player without a robber out does the same | missing |  |
+| Scoring | adds: When that marker moves you also score half, rounded up; robber goes home; compulsory; own points cannot be stolen; stolen points cannot be stolen again | missing |  |
+| Final scoring | adds: Robber still on the track: 3 | missing |  |
+| With x25 | combination: Robbed points can trigger a message | missing |  |
+
+### Field signs (second set) (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
+| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+
+### Compass roses (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Compass tiles | 6 | 0 | missing | LIST |
+| of these: compass start tile | 1 | 0 | missing | LIST |
+| of these: quarter compass tiles | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Start tile | replaces: The compass tile starts and splits the table into 4 quarters (its row and column count for both) | missing |  |
+| Scoring | adds: A quarter tile placed in its own quarter scores its placer 3 at once | missing |  |
+| Compass tile drawn later | adds: It becomes the new centre | missing |  |
+| Magazine printing | replaces: Only north/south halves | missing |  |
+
+### Little buildings (magazine set) (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Building tokens (6 houses, 6 towers, 6 sheds) | 18 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Shared out evenly, rest back | missing |  |
+| Place a follower | adds: Or lay one building on the new tile | missing |  |
+| Scoring | adds: Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1 | missing |  |
+
+### Camped armies (2013, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town | exception: Besieged: 1 per tile and banner (basilica 2) | missing |  |
+| End | exception: Unfinished besieged town 0 | missing |  |
+| Farmers | exception: A finished besieged town pays double | missing |  |
+| Turn | adds: A monastery touching a besieger tile lets one knight go home at turn end | missing |  |
+
+### Hills, flocks and vineyards (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 18 | 0 | missing | BOOK |
+| of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary | 18 | 0 | missing | LIST |
+| Flock tokens | 18 | 0 | missing | BOOK |
+| of these: 1 sheep | 4 | 0 | missing | BOOK |
+| of these: 2 sheep | 5 | 0 | missing | BOOK |
+| of these: 3 sheep | 5 | 0 | missing | BOOK |
+| of these: 4 sheep | 2 | 0 | missing | BOOK |
+| of these: wolf | 2 | 0 | missing | BOOK |
+| Bag | 1 | 0 | missing | BOOK |
+| Shepherds | 6 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home | missing |  |
+| Turn | adds: When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown | missing |  |
+| Joined flocks | adds: Wolf empties all; driving home pays every shepherd of the field the whole total | missing |  |
+| Closed field | adds: A field fully closed by roads and towns drives home at once | missing |  |
+| Final scoring | adds: Flocks still out score 0 | missing |  |
+| Draw a tile | adds: A hill tile gets a second unseen tile under it (that tile is out of the game) | missing |  |
+| Majority | exception: Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too) | missing |  |
+| Monastery 9 | adds: +3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot | missing |  |
+| With x2/x3/x11/x41 | combination: Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills | missing |  |
+| With x7 | combination: Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd | missing |  |
+| With x9 | combination: Shepherds cannot be captured | missing |  |
+| With x11 | combination: No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards | missing |  |
+| With x17 | combination: Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing | missing |  |
+
+### Famous monasteries (first country set) (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Monastery tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Monastery | adds: Place as monk (normal) or as abbot (lying marker), decided when placing | missing |  |
+| Final scoring | exception: Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game | missing |  |
+| With x17/x12 | combination: An abbot monastery never counts as finished (no keep pay, no duel) | missing |  |
+
+### Famous monasteries (second country set) (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Monastery tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Monastery | adds: Place as monk (normal) or as abbot (lying marker), decided when placing | missing |  |
+| Final scoring | exception: Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game | missing |  |
+| With x17/x12 | combination: An abbot monastery never counts as finished (no keep pay, no duel) | missing |  |
+
+### Half tiles (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Triangle tiles, magazine set | 12 | 0 | missing | LIST |
+| Triangle tiles, shop set | 12 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Each player holds 2 triangle tiles | missing |  |
+| Draw a tile | replaces: Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile | missing |  |
+| Monastery | exception: Triangles count as tiles; two in one square count once | missing |  |
+| Game end | replaces: After the turn with the last square tile; unplayed triangles are lost | missing |  |
+
+### City festival promo (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 3 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town | adds: With the congress hall: majority +3 | missing |  |
+| Churches | adds: Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all) | missing |  |
+
+### Fair promo tile (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rules | adds: No rules of its own | not public: compilation: the tile came without rules |  |
+
+### Lookout towers (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles (one summary says 12 in parts, 6 in set-up) | 12 | 0 | missing | LIST |
+| Kinds of bonus | 5 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: On the tower tile as road, town or field follower, never on the tower | missing |  |
+| Scoring | adds: When your road or town with a follower on the tower tile finishes, you also score the tower over its 3x3: 2 per follower, or 2 per banner, or 3 per monastery, or 1 per tile with a road, or 1 per tile with town; farmers never trigger | missing |  |
+
+### The big tent (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 20 | 0 | missing | LIST |
+| of these: circus tiles | 12 | 0 | missing | LIST |
+| of these: acrobat tiles | 8 | 0 | missing | LIST |
+| Animal tokens | 16 | 0 | missing | LIST |
+| of these: worth 7 | 1 | 0 | missing | LIST |
+| of these: worth 6 | 2 | 0 | missing | LIST |
+| of these: worth 5 | 3 | 0 | missing | LIST |
+| of these: worth 4 | 5 | 0 | missing | LIST |
+| of these: worth 3 | 4 | 0 | missing | LIST |
+| of these: worth 1 | 1 | 0 | missing | LIST |
+| Tent | 1 | 0 | missing | LIST |
+| Showmaster figures | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Animal tokens stacked face down; each player gets a showmaster | missing |  |
+| Circus tile | adds: First one gets a hidden token and the tent; no follower on the circus spot; spots close roads and cut fields | missing |  |
+| Turn | adds: Next circus tile: score finished features, reveal the token, each figure on the 3x3 round the tent scores its value and stays; tent moves to the new tile with a new token; once more before final scoring | missing |  |
+| Place a follower | adds: Acrobat tile has 2 spots; also usable when you later place next to it; a third on top completes the stack (mixed colours, followers only) | missing |  |
+| Turn | adds: Instead of placing, score any full stack: 5 per acrobat to its owner | missing |  |
+| Final scoring | adds: Every acrobat 5 | missing |  |
+| Majority | adds: Showmaster works as a follower; when scored or at the end also 2 per circus/acrobat tile on or round it, even without the majority; never an acrobat | missing |  |
+| With x2/x3/x11 | combination: Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not | missing |  |
+| With x17 | combination: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17 | missing |  |
+
+### Fair-city markets (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-size tiles | 4 | 0 | missing | LIST |
+| Rules | not public | 0 | not public: searched the web (shop listings only) | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Final scoring | adds: Followers moved to market quarters score at game end | not public: only a one-line summary found |  |
+
+### Orchards (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Tree tiles | 6 | 0 | missing | BOOK |
+| Fruit tokens (values 5,4,3,2 for each of 6 fruits) | 24 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: A tree tile gets 4 tokens of one fruit | missing |  |
+| Turn | adds: Follower on the tree tile, or later on a tile next to it (also diagonal): harvest (score the top token and keep it) or sell 1-4 tokens of different fruit for 3/6/10/15 | missing |  |
+| Final scoring | adds: Each unsold token 1 | missing |  |
+| Combinations | exception: Made for the base box; none official | missing |  |
+
+### Toll houses (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | LIST |
+| Toll tokens | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Road | adds: Toll crossroads | not public: searched the web and publisher pages; only counts from an encyclopedia |  |
+
+### Country maps (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map sheets (sold singly, several countries) | not public | 0 | not public: count of maps not in the general sheet | BOOK |
+| Map markers | 30 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Map is open | replaces: Tiles only on printed squares; start with tiles on at least 2 marked start squares | missing |  |
+| 7 followers | replaces: 9 per player suggested | missing |  |
+| Scoring | adds: Extra per-country rules with markers | not public: per-map sheets not opened |  |
+
+### Peasant risings (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 12 | 0 | missing | BOOK |
+| of these: town sign | 5 | 0 | missing | BOOK |
+| of these: road sign | 4 | 0 | missing | BOOK |
+| of these: monastery sign | 3 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 3 of the 12 go back unseen | missing |  |
+| Draw | adds: A rising tile: from the active player on, each sends home all own unprotected followers on that feature kind and scores 2 per protected one; stops after the first player who had to return one | missing |  |
+| Place a follower | adds: May lie down to be protected; farmers are never hit; protection ends when scored | missing |  |
+
+### Gift cards (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Cards | 25 | 0 | missing | BOOK |
+| 5 kinds x 5 cards | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: If your tile adds to another player's road or town, draw 1 card (max 1); before placing on a later turn you may play exactly 1 | missing |  |
+| Cards: synod | adds: A follower from supply onto any unfinished monastery, even occupied | missing |  |
+| Cards: road sweeper | adds: Score any unfinished road now; the follower goes home | missing |  |
+| Cards: cash out | adds: Take back one of your followers and score 2 per follower on that feature | missing |  |
+| Cards: change of front and take two | adds: Effects are on the second page (German/English) | not public: sheet page not read in full |  |
+
+### Way markers (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles (each shows 2 of 3 sign types) | 12 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished road | adds: Also score signs the road obeys on the next tile (left, straight, right): 1 each if one type, 2 if two, 3 if all three; a road ending on the next tile does not count | missing |  |
+| Final scoring | adds: 1 per correct sign on your roads | missing |  |
+| Combinations | exception: None official | missing |  |
+
+### Wagers (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bookmaker tiles | 10 | 0 | missing | LIST |
+| Chips | 36 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Turn | adds: Betting | not public: searched the web; rule sheet exists, not found |  |
+
+### Fog and ghosts (stand-alone) (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 60 | 0 | missing | LIST |
+| Guards | 30 | 0 | missing | LIST |
+| Ghosts | 15 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Game | replaces: Cooperative or competitive stand-alone game, can be mixed with the base | not public: rules not collected: a different game |  |
+
+### Other promo tiles and regional sets (after 2014) (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Fair, magazine and country promos, building sets, sheds | not public | 0 | not public: no open complete list: the two fan wikis refused (bot wall, payment wall); encyclopedia page lists none | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rules | adds: Unknown | not public: as above |  |

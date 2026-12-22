@@ -43,7 +43,7 @@ function lineNow() {   // {t: text, b: buttons}
   if (UI.gsDie != null) return { t: 'This die is grub or seed. Which one?', b: mvBtn({ t: 'die', i: UI.gsDie, f: 'grub' }, foodIcon('grub') + 'Grub') + mvBtn({ t: 'die', i: UI.gsDie, f: 'seed' }, foodIcon('seed') + 'Seed') + aBtn('cancel', 'Back') };
   if (x && x.k === 'row' && !Q) {
     var n = PP.rowYield(p, x.h), brown = p.board[x.h].filter(function (s) { return PP.power(s.id).col === 'brown'; }).length, room = roomFor(p), t;
-    t = x.h === 0 ? 'Take ' + n.n + ' food from the feeder' : x.h === 1 ? (room ? 'Lay ' + pl(Math.min(n.n, room), 'egg') + ' on your birds' : 'No nest has room for an egg') : 'Take ' + pl(n.n, 'bird card');
+    t = x.h === 0 ? 'Take ' + n.n + ' food' : x.h === 1 ? (room ? 'Lay ' + pl(Math.min(n.n, room), 'egg') + ' on your birds' : 'No nest has room for an egg') : 'Take ' + pl(n.n, 'bird card');
     if (brown) t += brown === 1 ? ', then 1 bird uses its power' : ', then ' + brown + ' birds use their power';
     return { t: t + '.', b: aBtn('go', 'Use the ' + HABN[x.h], 'pri') + aBtn('cancel', 'Cancel') };
   }
@@ -122,7 +122,7 @@ function planNow() {
   if (!m) return;
   var t = m.t === 'act' ? 'Use the ' + HABN[ACTS.indexOf(m.a)] : m.t === 'play' ? 'Play ' + B[G.pl[UI.view].hand[m.i]].n + ' in the ' + HABN[m.h] : 'One way';
   var at = m.t === 'act' ? '#mat .mhd[data-h="' + ACTS.indexOf(m.a) + '"]' : m.t === 'play' ? '#hand .bird[data-id="' + G.pl[UI.view].hand[m.i] + '"]' : m.t === 'die' ? '#fdr' : m.t === 'tray' ? '#shop .bird[data-i="' + m.i + '"]' : m.t === 'egg' ? '#mat .pc[data-h="' + m.h + '"][data-c="' + m.c + '"]' : '#line';
-  tip($(at), 'One good plan: ' + t.charAt(0).toLowerCase() + t.slice(1) + '.' + (why ? ' ' + why : ''), 'plan');
+  tip($(at), 'A plan: ' + t.charAt(0).toLowerCase() + t.slice(1) + '.' + (why ? ' ' + why : ''), 'plan');
 }
 
 // ---------------- taps
@@ -143,7 +143,7 @@ document.addEventListener('click', function (e) {
   var a = t.dataset.a, h = +t.dataset.h, c = +t.dataset.c, i = +t.dataset.i, id = t.dataset.id;
   if (a === 'popx') { $('#pop').hidden = true; return; }
   if (!G) return;
-  if (a === 'tab') { UI.tab = t.dataset.t; UI.need = null; UI.tabOver = 1; document.body.dataset.tab = UI.tab; $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); return; }
+  if (a === 'tab') { UI.tab = t.dataset.t; UI.need = null; document.body.dataset.tab = UI.tab; $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); return; }
   if (a === 'rvtab') { UI.rv = +t.dataset.s; $('#rvl')._h = null; drawRivals(S()); if (isPhone()) openOpp(UI.rv); return; }
   if (a === 'oppb') { var s0 = S(), ob = id ? null : s0.pl[+t.dataset.s].board[h][c]; if (id || ob) showCard(id || ob.id, ob); return; }
   if (a === 'skiprv') return;

@@ -486,6 +486,7 @@ async function play(evs, again) {
       else if (F && /^(turn|round|endround)$/.test(ev.e)) F.on = F.skip = false;
       if (F && F.on) { F.evs.push(ev); foeMark(F, ev); }
     }
+    while (window.GXR && GXR.isOpen()) await new Promise(function (r) { setTimeout(r, 200); });   // the table waits while the rules book is open
     var foes = !!(again || (F && F.on)); UI.skip = !!(foes && F && F.skip); skipRow(foes); if (foes && mode === 'run') UI.quick = true;
     try { await Promise.race([PLACE.step(ev, playEv), new Promise(function (r) { setTimeout(r, 12000); })]); } catch (e) { console.error(e); }
     if (window.renderDesk) renderDesk(); if (window.heroBar) heroBar(); if (window.renderFoePlan) renderFoePlan();

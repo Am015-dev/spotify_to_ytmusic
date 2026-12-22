@@ -5,7 +5,7 @@ var CAMP_STYLE = {
   barley: { ani: { bear: 1.4 } }, pocket: { ani: { fox: 1.4 } }, tine: { ani: { elk: 1.4 } }, dash: { ani: { salmon: 1.4 } }, vesper: { ani: { hawk: 1.4 } }, linnet: { ani: { hawk: 1.2 } }, sorrel: { hab: 1.3 },
   bram: { key: 2 }, quill: { hab: 1.5 }, oake: { ani: { bear: 1.4 }, hab: 1.2 }, hazel: { deny: 0.6 }
 };
-var CAMP_LV = ['easy', 'medium', 'hard'], CAMP_SCORE = [80, 85, 90];
+var CAMP_LV = ['easy', 'medium', 'hard'], CAMP_SCORE = [82, 85, 88];
 function campLevel(def, l) {   // the level of the whole journey: how closely the rivals look, or the points to reach alone
   var i = Math.max(0, CAMP_LV.indexOf(l)), s = def.setup;
   if (def.goal.type === 'score') def.goal = Object.assign({}, def.goal, { value: CAMP_SCORE[i] - (s.soft ? 10 : 0) });
