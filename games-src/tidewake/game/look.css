@@ -291,3 +291,5 @@ body:has(#setd.on) #start{visibility:hidden}
 html.twl:not(.ph-w) .pcard [data-qkind]>p{display:none}html.twl:not(.ph-w) .pcard [data-qkind]>h4{font-size:19px;margin:0 0 6px}
 /* the painted title is a picture, not a backdrop: drawn over the same CSS background on a wide screen */
 .tart{display:none}@media (min-width:1000px) and (orientation:landscape){.tart{display:block;position:absolute;inset:0;width:100%;height:100%}}
+/* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
+#rulesbody :is(p,li){max-width:29em}#optbody small{font-size:16px!important}

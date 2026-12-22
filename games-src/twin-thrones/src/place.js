@@ -127,6 +127,7 @@ var TT_PLACE = (function () {
     var b = near(326, TY[3] + 24, TY[4] - 40, 2650, 24, [[48, TY[2] + 10]]), r = near(316, TY[13] + 30, TY[14] - 40, TY[9] - 110, 24, [[196, TY[11] + 10], [48, TY[12] - 34]]);
     o.blue = b.slice(0, 20); o.monB = b.slice(20); o.red = r.slice(0, 20); o.monR = r.slice(20);
   })(PL.tall);
+  PL.art = { P: P, L: L, prism: prism, cone: cone, win: win, tower: tower, house: house, castle: castle, tree: tree, palm: palm, rock: rock, peak: peak, tent: tent, stall: stall, flagpole: flagpole, gate: gate, dome: dome, statue: statue, ruin: ruin, pillar: pillar, stairs: stairs, pyramid: pyramid, SAND: SANDST };   // the same things stand behind the scenes (backdrops.js)
   return PL;
 })();
 if (typeof module !== 'undefined') module.exports = TT_PLACE;

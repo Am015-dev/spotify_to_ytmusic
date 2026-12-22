@@ -184,9 +184,9 @@ html:root body .gx-app .gx-dock{background:var(--tray);border-radius:18px 18px 0
 #qbox h3{margin:0 0 4px;font-size:20px}#qbox p{margin:0 0 8px}
 .ch.cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));max-height:50vh;overflow:auto;padding:6px 3px}.ch.cds .cd{height:128px}
 /* pieces in the air */
-.fly,.carry{position:fixed;z-index:50;pointer-events:none;transform-origin:center}.pw{display:block;width:100%;height:100%}
+.fly,.carry{position:fixed;z-index:38;pointer-events:none;transform-origin:center}.pw{display:block;width:100%;height:100%}
 .fly.got .cd{outline:5px solid var(--c);outline-offset:0;box-shadow:0 14px 34px rgba(40,20,5,.55)}.fly>.cd,.carry>*{width:100%!important;height:100%!important;opacity:1!important}
-.vpop{position:fixed;z-index:51;background:#2f6d2f;color:#fff;font-weight:800;font-size:17px;border-radius:10px;padding:4px 11px;pointer-events:none;box-shadow:var(--sh)}
+.vpop{position:fixed;z-index:39;background:#2f6d2f;color:#fff;font-weight:800;font-size:17px;border-radius:10px;padding:4px 11px;pointer-events:none;box-shadow:var(--sh)}
 .vpop.neg{background:#8b2f1d}.wide{width:100%;margin-top:9px}
 .c-pawn .site.glow .pic{filter:drop-shadow(0 0 6px #fff)}
 #toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:9px 16px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70;max-width:86vw;text-align:center}#toast.on{opacity:1}
@@ -371,3 +371,6 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 .qb{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 @media (min-width:760px){#qbox .cds{display:flex;flex-wrap:wrap;gap:12px}#qbox .cds .cd{width:150px;height:212px;flex:0 0 150px}#qbox .cds .cd .pic{height:92px}}
 @media (max-width:759px){.gotc{display:none}}
+/* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
+#rulesd .rules :is(p,li){max-width:29em}#prefd .gx-row-l small{font-size:16px!important}
+#prefd :is([aria-pressed=true],[aria-checked=true]):is(button){background:#f0c04a;color:#241a12;box-shadow:inset 0 0 0 2px #241a12}
