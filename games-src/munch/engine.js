@@ -335,7 +335,7 @@ function dunEnter(k,keep){G.dunX=G.dunX||[];if(k){G.xd=G.xd||[];if(!G.xd.include
   const was=dunKeys(),out=keep?[]:was;G.dun=k||null;G.dun2=keep?was:[];fx('dungeon',k||'');
   if(k)lg(-1,`New dungeon: ${DUN[k].n}. ${DUN[k].x}`);else lg(-1,'You are out of the dungeon. No dungeon rule for now.');
   for(const d of out){dunEffect(DUN[d].leave);G.dunX.push(d)}
-  dunEffect(k?DUN[k].enter:'');if(k&&keep&&was.length)lg(-1,`${was.map(d=>DUN[d].n).join(' and ')} stay${was.length>1?'':'s'} open too: all rules count.`);topWins()}
+  dunEffect(k?DUN[k].enter:'');if(k&&keep&&was.length)lg(-1,`${was.length+1} dungeons are open: all rules count.`);topWins()}
 function dunLeave(k){const o=dunKeys().filter(d=>d!==k);G.dun=o[0]||null;G.dun2=o.slice(1);G.dunX.push(k);lg(-1,`${DUN[k].n} is left behind.`);dunEffect(DUN[k].leave);topWins()}
 // the winning level came down to where somebody already stands [a dungeon that moves the last level]
 function topWins(){if(G.winner)return;for(let j=0;j<G.pl.length;j++){const p=P((G.active+j)%G.pl.length);if(!p.gone&&p.lvl>=R.WIN){G.winner='P'+(p.i+1);G.winText=`${p.nm} stands on level ${R.WIN}, and that is the last one again!`;lg(p.i,G.winText);fx('win',p.i);return}}}
@@ -901,4 +901,4 @@ function render_game_to_text(){if(!G)return JSON.stringify({screen:'start'});con
     players:G.pl.map(p=>({nm:p.nm,lvl:p.lvl,str:pStr(p),sex:p.sex,race:races(p),cls:classes(p),dead:p.dead,hand:p.i===me?p.hand.map(cname):p.hand.length,eq:p.eq.map(e=>cname(e.id)+(e.on?'':' (carried)'))})),
     combat:G.cb?{who:G.cb.who,help:G.cb.help,mons:G.cb.mons.map(m=>mdef(m).n),side:sideStr(G.cb),mon:monStr(G.cb),stage:G.cb.stage}:null,
     moves:me>=0?validMoves(me).slice(0,20).map(mvKey):[],log:G.log.slice(0,5).map(l=>l.t)})}
-function getPlayerView(g,seat){const v=JSON.parse(JSON.stringify(g));v.pl.forEach(p=>{if(p.i!==seat)p.hand=p.hand.map(()=>-1)});v.door=v.door.length;if(v.dunD)v.dunD=[];v.tr=v.tr.length;delete v.rng;return v}
+function getPlayerView(g,seat){const v=JSON.parse(JSON.stringify(g));v.pl.forEach(p=>{if(p.i!==seat)p.hand=p.hand.map(()=>-1)});v.door=v.door.length;if(v.dunD)v.dunD=[];v.tr=v.tr.length;delete v.rng;delete v.now;delete v.got;if(v.q&&v.q.kind==='now'&&v.q.who!==seat)delete v.q.card;return v}

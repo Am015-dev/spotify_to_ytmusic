@@ -193,7 +193,7 @@ const DUNS=[
  {k:'brass',n:'The Brass Corridor',pic:'m:back-corridor-brass',guests:1,tag:'monsters may join',x:'Anyone may add a monster from their hand to any fight.',pub:1},
  {k:'vault',n:'The Golden Vault',pic:'m:table-golden-vault',tr:1,tag:'+1 treasure',x:'Every won fight gives 1 extra treasure.',pub:1},
  {k:'slab',n:'The Cold Stone Floor',pic:'m:table-vault-stone',mon:-2,tag:'monsters -2',x:'Every monster is 2 weaker.',pub:1},
- {k:'tavern',n:'The Tavern Table',pic:'m:table-tavern',enter:'treat',tag:'',x:'Everyone draws a treasure on the way in. No other rule.',pub:2},
+ {k:'tavern',n:'The Tavern Table',pic:'m:table-tavern',enter:'treat',tag:'a treasure for everyone',x:'Everyone draws a treasure on the way in. No other rule.',pub:2},
  {k:'pool',n:'The Flooded Cave',pic:'fishing',mon:2,tag:'monsters +2',x:'Every monster is 2 stronger.'},
  {k:'glue',n:'The Glue Corridor',pic:'paste',run:-1,tag:'-1 to run',x:'Everyone has -1 to run away.',pub:1},
  // with the epic rules this one also gives everybody the epic powers [public: one dungeon does]
