@@ -1,0 +1,13 @@
+// Pictures of the journey: node journey-shots.js <dir> [sizes]   map at the start, half way, at the end; a stop card; a result; the monument choice; the table of a stop
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), OUT = process.argv[2], LIVE = path.join(__dirname, '../../games/twin-thrones');
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/' ? path.join(__dirname, 'twin-thrones.html') : path.join(LIVE, u); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': u === '/' ? 'text/html' : /webp$/.test(f) ? 'image/webp' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+srv.listen(0, async () => { const b = await chromium.launch();
+  await Promise.all((process.argv[3] || '2048x1146,402x724').split(',').map(async s => { const [W, H] = s.split('x').map(Number), c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: W < 600, isMobile: W < 600 }), p = await c.newPage(); p.on('pageerror', e => console.log(s, 'ERR', e.message));
+    const shot = async n => { await p.waitForTimeout(250); await p.screenshot({ path: path.join(OUT, n + '-' + W + '.png') }); };
+    await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForSelector('[data-story]'); await shot('title');
+    const at = n => p.evaluate(n => { const ch = {}; CAMPAIGN.chapters.slice(0, n).forEach((c, i) => ch[c.id] = { beaten: true, stars: 1 + i % 3, tries: 1, losses: 0 }); localStorage.setItem('gns-campaign-twin-thrones', JSON.stringify({ v: 1, road: 1, ch, unlocked: [] })); localStorage.setItem('tt_monuments', JSON.stringify(['garden', 'statue', 'dome', 'obelisk'].slice(0, Math.floor(n / 5)))); GXC.load(); GXC.open(); }, n);
+    for (const n of [0, 9, 20]) { await at(n); await shot('map' + n); }
+    await at(9); await p.evaluate(() => GXJ.card(CAMPAIGN.chapters[9])); await shot('card');
+    await p.evaluate(() => { GXC.play('c6'); }); await p.waitForSelector('.gxs-skip'); await p.click('.gxs-skip'); await p.waitForTimeout(500); await p.evaluate(() => TT_TEST.toPlay(0)); await p.waitForTimeout(1200); await shot('table');
+    await p.evaluate(() => { const U = TT_TEST.U; U.G.over = true; U.G.winner = 0; U.G.reason = 'points'; U.G.players[0].coins = 60; GXC.finish(U.G); }); await p.waitForSelector('.gxs-skip'); await p.waitForTimeout(400); await shot('won'); await p.click('.gxs-skip'); await p.waitForTimeout(500); await shot('choice');
+    const m = await p.$('.tt-mon'); if (m) { await m.click(); await p.waitForTimeout(400); } await shot('result'); await c.close(); })); await b.close(); srv.close(); });
