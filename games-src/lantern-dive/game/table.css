@@ -88,6 +88,7 @@
 #mine .dnl{width:16px;height:16px;flex:0 0 auto;display:inline-block}
 html.ph-short #mine .sigst .sgt{display:none}html.ph-short #mine .sigst{padding:3px 5px}
 html.ph-short #mine .mjobs .jc{min-height:34px}
+@media (max-width:599px){#mine .mjobs.many{flex:1 1 100%;display:grid;grid-template-columns:repeat(var(--mj,3),minmax(0,1fr))}#acts.pocket{flex-wrap:nowrap}#mine .mjobs.many.slide{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:31%;overflow-x:auto;scrollbar-width:none}html body #mine .mjobs.many .jc{font-size:14px;min-height:44px;padding:2px 5px}#mine .mjobs.many .jc .df{display:none}#mine .mjobs.many .jc:not(.ok,.bad) .sm{display:none}}
 #bd #handz{background:none}
 html.dk #bd #dock{background:none;border-top:0}
 
