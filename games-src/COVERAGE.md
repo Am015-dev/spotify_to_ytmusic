@@ -4,9 +4,20 @@ Things and rules: how many are in with the published number and function. A box 
 
 | Game | Box | Things in | Rules in | Part | Our own | Missing | Not public | State |
 |---|---|---|---|---|---|---|---|---|
+| sunglaze | The base game | 14 of 16 | 33 of 38 | 2 | 5 | 0 | 0 | incomplete |
+| sunglaze | Prism tiles (wild tiles promo) | 0 of 3 | 0 of 9 | 12 | 0 | 0 | 0 | incomplete |
+| sunglaze | The two odd kilns and doubling chips | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| sunglaze | Glass-frame boards | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
+| sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
+| sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
 | emberclimb | The base game | 41 of 58 | 75 of 131 | 48 | 4 | 21 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| kaiten-kitchen | The base game | 13 of 14 | 27 of 31 | 1 | 3 | 0 | 1 | incomplete |
+| kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
+| lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
+| lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
@@ -16,6 +27,179 @@ Things and rules: how many are in with the published number and function. A box 
 | stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
 | tidewake | The base game | 4 of 8 | 26 of 31 | 5 | 2 | 0 | 2 | incomplete |
 | tidewake | Deepwater Perils | 4 of 6 | 27 of 37 | 10 | 0 | 1 | 1 | incomplete |
+
+## sunglaze
+
+### The base game (2017, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Tiles: Blue (cobalt) (test logic-test.js R1) | 20 | 20 | in | BOOK |
+| Tiles: Yellow (saffron) (test logic-test.js R1) | 20 | 20 | in | BOOK |
+| Tiles: Red (garnet) (test logic-test.js R1) | 20 | 20 | in | BOOK |
+| Tiles: Black (obsidian) (test logic-test.js R1) | 20 | 20 | in | BOOK |
+| Tiles: White-teal (snowflake) (test logic-test.js R1) | 20 | 20 | in | BOOK |
+| Kilns: most used, at 4 players (test logic-test.js R2-R4: 5 / 7 / 9) | 9 | 9 | in | BOOK |
+| Player boards, two-sided (test logic-test.js R4 R8: one board per player, up to 4) | 4 | 4 | in | LIST |
+| Painted wall side: 25 printed spaces (test logic-test.js R9) | 25 | 25 | in | BOOK |
+| Blank wall side: 25 free spaces (test sim/rules.test.js "200 random mixes end" (invariants)) | 25 | 25 | in | BOOK |
+| Pattern lines per board, capacity 1 to 5 (test logic-test.js R8) | 5 | 5 | in | BOOK |
+| Floor spaces per board (test logic-test.js R27 R40) | 7 | 7 | in | BOOK |
+| First-player marker (test logic-test.js R7 R15) | 1 | 1 | in | BOOK |
+| Bag (test logic-test.js R6 R48) | 1 | 1 | in | BOOK |
+| Box lid used as discard (test logic-test.js R33 R48) | 1 | 1 | in | BOOK |
+| Score markers | 4 | 0 | ours: scores are shown as numbers; no marker is moved | BOOK |
+| Score track on each board | 4 | 0 | ours: no track drawn; the number replaces it | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: all players use the same side of the board |  | in | sim/rules.test.js "200 random mixes end" (invariants) |
+| Set-up: kilns in a ring, 5 / 7 / 9 for 2 / 3 / 4 players |  | in | logic-test.js R2 R3 R4 |
+| Set-up: 100 tiles in the bag, every kiln gets 4 drawn at random |  | in | logic-test.js R1 R5 R6 |
+| Set-up: scores start at 0, boards empty |  | in | logic-test.js R8 |
+| Player counts 2, 3, 4; no solo mode in the book |  | in | logic-test.js R2 R3 R4 |
+| First player of the game: who last visited a given country |  | ours: picked at random |  |
+| The marker starts the offer in the middle |  | in | logic-test.js R7 |
+| Turns go clockwise, one take each |  | in | logic-test.js R19 |
+| Take all tiles of one colour from one kiln; the rest go to the middle |  | in | logic-test.js R10 R11 R12 R13 R18 |
+| Or take all tiles of one colour from the middle |  | in | logic-test.js R14 R31 |
+| First take from the middle each round also takes the marker, onto the leftmost free floor space |  | in | logic-test.js R15 R16 R28 |
+| Taken tiles go to one pattern line, filled right to left |  | in | logic-test.js R20 R25 |
+| A part-filled line accepts only its colour; a full line accepts nothing |  | in | logic-test.js R22 R24 R25 |
+| Tiles that do not fit go to the floor line |  | in | logic-test.js R21 |
+| A line cannot take a colour its wall row already has |  | in | logic-test.js R23 |
+| A player may put tiles on the floor on purpose; no passing |  | in | logic-test.js R26 R29 |
+| Floor fills left to right; beyond 7 the tiles go to the lid |  | in | logic-test.js R27 |
+| Offer ends when middle and all kilns are empty |  | in | logic-test.js R30 |
+| Wall-tiling: full lines, top to bottom, move the rightmost tile to its colour space |  | in | logic-test.js R9 R32 R45 |
+| The rest of a full line goes to the lid; unfinished lines stay |  | in | logic-test.js R33 R34 |
+| A tile with no neighbour scores 1 |  | in | logic-test.js R35 |
+| Scoring: length of the joined row, plus length of the joined column |  | in | logic-test.js R36 R37 R38 R39 |
+| Floor penalties -1 -1 -2 -2 -2 -3 -3, after wall scoring |  | in | logic-test.js R40 R41 |
+| Score never drops below 0 |  | in | logic-test.js R41 |
+| Floor tiles go to the lid; the marker does not |  | in | logic-test.js R42 R43 |
+| Marker holder starts the next round |  | in | logic-test.js R44 |
+| New round only if nobody has a full row; kilns refilled with 4 |  | in | logic-test.js R46 R47 R52 |
+| Empty bag is refilled from the lid, then filling continues |  | in | logic-test.js R48 R49 |
+| Bag and lid both empty: start the round with kilns short |  | in | logic-test.js R50 |
+| Game ends after the tiling of a round with a full row |  | in | logic-test.js R51 R53 R61 |
+| End bonuses: +2 row, +7 column, +10 colour |  | in | logic-test.js R54 R55 R56 R57 |
+| Most points wins; tie: more full rows; then shared |  | in | logic-test.js R58 R59 R60 |
+| Blank side: a moved tile may go on any free space of its row |  | part: built (engine wallCells); no test asserts that every free space is offered |  |
+| Blank side: a colour appears once per column (and per row) |  | in | sim/rules.test.js "200 random mixes end" (invariants) |
+| Blank side: a full line with no legal space sends all its tiles to the floor |  | part: built (engine lineToFloor) as the later edition book states it; no direct test |  |
+| Blank side: all other rules as normal |  | in | sim/base.test.js (24 seeded games, gray included) |
+| Marker taken when the floor is already full (not covered by the book) |  | ours: last floor tile goes to the lid, the marker takes its space; no test |  |
+| Blank side: two rounds with no tile set end the game (not in the book) |  | ours: our guard against an endless game | sim/rules.test.js "two rounds without a tile set end the game" |
+
+### Prism tiles (wild tiles promo) (2017, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Wild tiles, 3 or 4 players | 10 | 10 | part: built (data.js PRISMSET); no test counts them | BOOK |
+| Wild tiles, 2 players | 5 | 5 | part: built; no test counts them | BOOK |
+| Coloured tiles removed per colour (2 players / 3-4 players: 1 / 2) | 2 | 2 | part: built; no test | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 20 tiles of each colour | replaces: remove 2 per colour and add 10 wild (3-4 players), or remove 1 and add 5 (2 players) | part: built; no test |  |
+| Take one colour from one place | adds: you may take all wild tiles of one place, and with them all of one other colour of that place | part: built (takeSets); no test |  |
+| A pattern line holds one colour | exception: a line holds one colour plus any wild tiles; all go to one line, overflow to floor | part: built; no test |  |
+| Move the rightmost tile to the wall | replaces: a full line with a wild tile is re-ordered so that a wild tile is the one that moves | part: built (placeWall); no test |  |
+| Tile goes on its colour space | adds: wild from a line with a colour goes on that colour space; from an all-wild line on any free space of the row | part: built; no test |  |
+| No colour already in the row | adds: a wild tile standing on a colour space closes that colour for that line | part: built (eff); no test |  |
+| Scoring of a placed tile | adds: unchanged; a row or column may hold several wild tiles and they count for rows and columns | part: built; no test |  |
+| +10 per colour with all 5 tiles | exception: a wild tile never counts as a colour, so a covered colour space loses that bonus | part: built (endBonus); no test |  |
+| Blank wall side with wild tiles (book only speaks of the painted side for the colour space) | combination: we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour | part: our reading; random-mix test only checks no crash and no repeats |  |
+
+### The two odd kilns and doubling chips (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Special kiln with a wall round it | 1 | 0 | missing | BOOK |
+| Special kiln that shares with its neighbours | 1 | 0 | missing | BOOK |
+| Doubling chips, one per colour | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 5 / 7 / 9 normal kilns | replaces: two of them are swapped for the two special kilns; the total stays | missing |  |
+| Set-up | adds: the 5 doubling chips lie beside the kilns as a shared supply | missing |  |
+| Left-over tiles of a kiln go to the middle | exception: walled kiln: they stay on it, and it stays a kiln to take from | missing |  |
+| Left-over tiles of a kiln go to the middle | exception: sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together | missing |  |
+| Walled kiln next to the sharing kiln | combination: it may receive shared tiles | missing |  |
+| Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | missing |  |
+| A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | missing |  |
+
+### Glass-frame boards (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Two-sided replacement boards | 4 | 0 | missing | BOOK |
+| Doubling side: printed coloured x2 spaces per board | 5 | 0 | missing | BOOK |
+| Bonus side: printed coloured spaces per board | 5 | 0 | missing | BOOK |
+| Floor spaces with new values, both sides | 7 | 0 | missing | FORUM |
+| Clear frames that hold tiles and marker in place | 4 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Use the base boards | replaces: all players swap to the new boards and agree on one side; other set-up unchanged | missing |  |
+| Painted wall: every space has its colour | replaces: only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule) | missing |  |
+| Printed space | adds: only its own colour may go there (positions in EXPANSION-RULES.md) | missing |  |
+| Floor penalties -1 -1 -2 -2 -2 -3 -3 | replaces: -1 0 -1 -2 -1 -2 -3 on both sides (full floor -10) | missing |  |
+| Doubling side: a placed tile scores its lines | adds: on an x2 space the score of that placement is doubled | missing |  |
+| Doubling side: end bonuses 2 / 7 / 10 | adds: unchanged | missing |  |
+| Bonus side: end bonuses 2 / 7 / 10 | replaces: 3 per row, 10 per column, 12 per colour; no x2 spaces | missing |  |
+| End, winner and tie-break | adds: unchanged | missing |  |
+
+### Five gold kilns (from a later special edition of the base game) (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Kilns that are two-sided (normal / gold) | 9 | 0 | missing | BOOK |
+| Gold kiln: one extra tile | 1 | 0 | missing: count per type from the book icons, not stated in words: 1 + 5 + 1 + 1 + 1 = 9 | PHOTO |
+| Gold kiln: pulls one colour from both neighbours (one per colour) | 5 | 0 | missing: count read from the icon stack | PHOTO |
+| Gold kiln: keeps left-overs | 1 | 0 | missing | PHOTO |
+| Gold kiln: shares left-overs left and right | 1 | 0 | missing | PHOTO |
+| Gold kiln: becomes a spare floor space | 1 | 0 | missing | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Kilns are all the same | replaces: before the first round and again in every refill: shuffle all 9 normal side up, lay the usual number, turn as many gold side up as there are players | missing |  |
+| Fill every kiln with 4 | exception: extra-tile kiln gets one more tile from the bag after set-up | missing |  |
+| Fill every kiln with 4 | adds: pulling kiln: after set-up, take one tile of its colour from each direct neighbour, if there is one | missing |  |
+| Left-overs go to the middle | exception: keeping kiln: they stay on it | missing |  |
+| Left-overs go to the middle | exception: sharing kiln: the taker splits them between both neighbours, one colour never split | missing |  |
+| Floor line has 7 spaces | adds: spare kiln: left-overs go to the middle, then the taker puts this kiln by their floor line until the round ends; their next floor tile lies on it with no penalty | missing |  |
+| Two gold kilns act on each other at set-up | combination: order is not stated | not public: searched the edition rule book |  |
+| Keeping and sharing kilns | combination: same function as the two kilns of x2; using both boxes together is not stated | not public: searched both rule sheets |  |
+
+### Two festival kilns (promo set) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Kiln: one of each colour | 1 | 0 | missing | BOOK |
+| Kiln: six tiles, opens last | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: normal kilns | replaces: one normal kiln is replaced by the special kiln you choose | missing |  |
+| Take all tiles of one colour | replaces: mixed kiln: take one tile of each different colour instead; the rest go to the middle | missing |  |
+| All taken tiles go to one line | replaces: mixed kiln: each taken tile goes to a pattern line or the floor by the normal rules, so different colours go to different places | missing |  |
+| Fill every kiln with 4 | exception: big kiln is filled with 6 at the start of each round | missing |  |
+| Any kiln may be taken from | exception: big kiln may not be taken from while any other kiln still has tiles (the middle does not block it) | missing |  |
+| Both special kilns in one game | combination: the sheet speaks of replacing one kiln with one of your choice; two at once is not stated | not public: searched the promo rule sheet |  |
+
+### Cosmetic extras (not public, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Alternate tile sets, 20 tiles each, that replace one colour | 6 | 0 | missing: number of sets from shop listings only | LIST |
+| Resin first-player marker (replaces the card one of the first print) | 1 | 1 | ours: our sun token is already a solid piece | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Tile look | replaces: a set only replaces the look of one colour; no rule changes | missing |  |
+
 
 ## emberclimb
 
@@ -257,6 +441,203 @@ Things and rules: how many are in with the published number and function. A box 
 | Set-up and turn order | exception: changes not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
 | Scoring, unlock sheet, ascension | exception: changes not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
 | Mixing old and new heroes in one party; use with the crowdfunding extras | combination: not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
+
+
+## kaiten-kitchen
+
+### The base game (2013, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Playing cards in all | 108 | 108 | in: test: logic-test.js R1 | BOOK |
+| Crispy Prawn | 14 | 14 | in: test: logic-test.js R1 | BOOK |
+| Fish Slice | 14 | 14 | in: test: logic-test.js R1 | BOOK |
+| Steam Bun | 14 | 14 | in: test: logic-test.js R1 | BOOK |
+| Seaweed Roll, 2 icons | 12 | 12 | in: test: logic-test.js R1, 26 | BOOK |
+| Seaweed Roll, 3 icons | 8 | 8 | in: test: logic-test.js R1, 26 | BOOK |
+| Seaweed Roll, 1 icon | 6 | 6 | in: test: logic-test.js R1, 26 | BOOK |
+| Sunset Nigiri | 10 | 10 | in: test: logic-test.js R1 | BOOK |
+| Moon Nigiri | 5 | 5 | in: test: logic-test.js R1 | BOOK |
+| Sun Nigiri | 5 | 5 | in: test: logic-test.js R1 | BOOK |
+| Fire Paste | 6 | 6 | in: test: logic-test.js R1 | BOOK |
+| Twin Sticks | 4 | 4 | in: test: logic-test.js R1 | BOOK |
+| Custard Cup | 10 | 10 | in: test: logic-test.js R1 | BOOK |
+| Rule sheet | 1 | 1 | ours: our own rules page and lessons, own words | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 2 to 5 diners; deal 10 / 9 / 8 / 7 cards |  | in | logic-test.js R2-5 |
+| Three rounds |  | in | logic-test.js R6 |
+| All pick one card in secret, then reveal together |  | in | logic-test.js R7-8 |
+| Pass the rest to the left |  | in | logic-test.js R9-10 |
+| A round ends when the last card is on the table |  | in | logic-test.js R11 |
+| Crispy Prawn: 5 per pair |  | in | logic-test.js R15-18 |
+| Fish Slice: 10 per set of three |  | in | logic-test.js R19-22 |
+| Steam Bun: 1 / 3 / 6 / 10 / 15 |  | in | logic-test.js R23-24 |
+| Most roll icons 6, second 3 |  | in | logic-test.js R25-26, 32-34 |
+| Tie for most splits 6, rounded down, no second place |  | in | logic-test.js R27-29 |
+| Tie for second splits 3, rounded down |  | in | logic-test.js R30-31 |
+| Nigiri 1 / 2 / 3 points |  | in | logic-test.js R35-37 |
+| A nigiri on Fire Paste is tripled; one nigiri per paste; an empty paste scores 0 |  | in | logic-test.js R38-44, 46 |
+| Twin Sticks: on a later turn take two cards, then the sticks go back into the hand and pass on |  | in | logic-test.js R48-53, 55-57 |
+| Only one Twin Sticks may be used in a turn |  | in | logic-test.js R51-55 |
+| Round end: score, discard all but Custard Cups, deal the same number again from the rest |  | in | logic-test.js R13-14, 75 |
+| Game end: Custard Cups most +6 (ties split, rounded down) |  | in | logic-test.js R60-64, 70 |
+| Fewest Custard Cups, none included, lose 6 (ties split) |  | in | logic-test.js R65-68 |
+| With 2 diners nobody loses custard points |  | in | logic-test.js R69 |
+| All equal in Custard Cups: nobody scores |  | in | logic-test.js R71-72 |
+| Cards left in the deck are ignored |  | in | logic-test.js R13 |
+| Highest total wins; a tie goes to most Custard Cups |  | in | logic-test.js R76-78, 80 |
+| Twin Sticks user calls out a phrase |  | ours: no spoken call on a screen; the pick is shown at the reveal |  |
+| Nigiri is laid onto a waiting Fire Paste |  | in: placed automatically, oldest paste first | logic-test.js R38, R43 |
+| Full tie after the custard tie-break |  | ours: sheet does not say; the win is shared | logic-test.js R79 |
+| Variant: pass left in rounds 1 and 3, right in round 2 |  | in | game/variant-test.js (direction in round) |
+| Variant for two: three hands of 9, the third kept face down as a draw pile |  | in | game/variant-test.js (3 hands of 9) |
+| Variant for two: the controller draws the top card, then picks one card for their own table and one for the third |  | in | game/variant-test.js (the controller must serve the third table) |
+| Variant for two: after the reveal the two players swap hands; control alternates; three rounds, normal scoring |  | in | game/variant-test.js (control changes) |
+| Variant for two: no custard points are lost in a two-player game |  | part: MISMATCH TO CHECK: engine.js treats the third table as a third diner, so fewest cups lose 6; the sheet says no custard loss with two players and names no exception for this variant | game/variant-test.js |
+| Variant for two: Twin Sticks on the third table, and whether it can win |  | not public: sheet does not say; ours never uses them and never wins |  |
+
+### Dipping Bowl promo (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Dipping Bowl cards | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| The deck has 108 cards | adds: four Dipping Bowl cards join it | missing |  |
+| Deal, passing, three rounds, player counts 2-5 | exception: no change found | missing |  |
+| Cards score by their own set | adds: at round end a Dipping Bowl scores 4 if its owner has the most different card background colours on the table among all diners (diners without a bowl are compared too) | missing |  |
+| Card colour has no meaning | adds: the background colour of each card now counts; the bowl's own colour counts too | missing |  |
+| Custard Cups are kept to the end | exception: a Custard Cup counts as a colour only in the round it was played | missing |  |
+| Ties are split (rolls, custard) | exception: tie for most colours: sources disagree (each tied owner scores 4 / the 4 are split rounded down) | not public: searched publisher-style rules of the later standalone box, retailer pages and forum reports; the promo sheet itself was not found |  |
+| Each card scores | exception: several Dipping Bowls with one diner: sources disagree (each scores / only one) | not public: same search |  |
+| Deck composition by card | exception: how many bowls are shuffled in for each player count, and any set-up change | not public: only the number of cards in the promo (4) is public |  |
+| Card colours | adds: which base cards share a background colour (needed to score) | not public: no written source found; needs a photo of the cards |  |
+| Printed variants | combination: how the bowl counts for the third table in the two-player variant | not public: no source found |  |
+
+
+## lantern-dive
+
+### The base game (2021, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Colour cards: 4 colours, values 1-9 | 36 | 36 | in: test: logic-test.js R1-2 | BOOK |
+| Lantern trump cards 1-4 | 4 | 4 | in: test: logic-test.js R3-4 | BOOK |
+| Job cards with three difficulty numbers (3 / 4 / 5 divers) | 96 | 96 | in: test: logic-test.js R23, 111-206; the 96 numbers and functions come from two community tables, not from printed cards | BOOK |
+| Job cards: trick-count comparisons with others or the Commander | 6 | 6 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: one trick by its values or total | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win with, or win a value with, a given value | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win named cards | 15 | 15 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win a number of one value | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win a number of cards of a colour | 6 | 6 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win no card of a colour | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: one of every colour, or a whole colour | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win certain Lanterns or a Lantern count | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win no Lantern | 1 | 1 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win a card using a Lantern | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: never lead some colours | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win none of a value | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: none of the first tricks | 3 | 3 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: win no trick | 1 | 1 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: tricks in a row | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: first / last trick positions | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: exact number of tricks | 3 | 3 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: predict the trick count | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: equal numbers of two colours | 3 | 3 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Job cards: more of one colour than another | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
+| Dives in the logbook | 32 | 32 | in: test: logic-test.js R108; dive numbers from a mission sheet and a retailer text, which differ on dive 3 (3 or 4; we use 3) | BOOK |
+| Large reminder cards | 5 | 0 | part: drawn only in the reference drawer (ui5.js); no card goes to a diver when they signal; no test | BOOK |
+| Sonar signal tokens | 5 | 5 | in: test: game/rules-test.js: ping: one per diver per dive | BOOK |
+| Distress flare token | 1 | 1 | in: test: logic-test.js R45-52 | BOOK |
+| Commander token | 1 | 1 | in: test: logic-test.js R11 (function; the drawn token itself is not tested) | BOOK |
+| Logbook (team, attempts, flare mark per dive) | 1 | 1 | part: attempts and flare are saved per dive (ui4.js, ui1.js); no test | BOOK |
+| Rule book | 1 | 1 | ours: our own rules page and first-dive lessons, own words | BOOK |
+| Two-diver drone: double row, 7 face-up over 7 face-down | 14 | 14 | in: test: logic-test.js R15-16 | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: all 40 cards are dealt as evenly as possible; 3 divers get 14/13/13 and one card is never played |  | in | logic-test.js R5-10 |
+| 4 divers play 10 tricks, 5 divers play 8 |  | in | logic-test.js R6-9 |
+| The holder of Lantern 4 is the Commander for this attempt and leads the first trick |  | in | logic-test.js R11-12 |
+| Hands are secret |  | in | logic-test.js R14 |
+| Jobs are drawn until the numbers for the team size add up exactly; a card that would overshoot is skipped |  | in | logic-test.js R22, 24 |
+| Commander picks a job first, then clockwise, one each turn until all are taken |  | in | logic-test.js R26-27 |
+| Passing only with fewer jobs than divers, and every job is taken within one round |  | in | logic-test.js R28-29 |
+| The Commander may not take the three jobs that compare with the Commander |  | in | logic-test.js R30 |
+| Jobs two different divers could never both do are replaced by another of the same difficulty |  | in | logic-test.js R39 |
+| Some Lantern jobs can be impossible in a deal: deal again, no attempt counted |  | in | logic-test.js R40-41 |
+| Leader plays any card; clockwise; everyone follows the led suit if able, else plays anything |  | in | logic-test.js R72-75, 78 |
+| Lanterns are a suit of their own: not played on a colour lead while holding the colour; a Lantern lead must be followed |  | in | logic-test.js R76-77 |
+| Highest card of the led colour wins; a Lantern beats every colour; highest Lantern wins |  | in | logic-test.js R79-82 |
+| Nobody is forced to win |  | in | logic-test.js R83 |
+| The winner takes the trick and leads the next |  | in | logic-test.js R84-85 |
+| A job is done when met and unable to fail; the dive is won when all are done |  | in | logic-test.js R90, 93-94 |
+| A job that can no longer be done loses the attempt at once |  | in | logic-test.js R91 |
+| Only the owner of a job can complete it |  | in | logic-test.js R92 |
+| After a failure deal again; keep the same jobs or draw new ones |  | in | logic-test.js R42, 95 |
+| No signalling until the jobs are taken |  | in | logic-test.js R53 |
+| Signal one colour card that is your highest, lowest or only one; Lanterns never |  | in | logic-test.js R54-55 |
+| Token at top = highest, middle = only, bottom = lowest |  | in | logic-test.js R56 |
+| One signal per diver per attempt; the card stays in hand, face up |  | in | logic-test.js R57-58, 61 |
+| Signal before any trick, never during one |  | in | logic-test.js R59-60, 65-66 |
+| Distress flare: after jobs are taken and before any signal, optional, a team decision |  | in | logic-test.js R45-46 |
+| Flare: all pass one card the same way (left or right) or none; Lanterns never passed |  | in | logic-test.js R47-50 |
+| Flare stays on until the dive is won, may be used at each new attempt, adds one attempt in the logbook |  | in | logic-test.js R51-52 |
+| Murky water: show the card without a token mark |  | in | logic-test.js R62 |
+| Deep narcosis: two tokens fewer than divers, shared; one diver may take several |  | in | logic-test.js R63-64 |
+| Unknown waters: a random colour card decides 1-3 normal, 4-6 murky, 7-9 narcosis; a Lantern is redrawn |  | in | logic-test.js R68 |
+| Real-time dives: the clock starts after the jobs are taken; time out loses |  | in | logic-test.js R97 |
+| Without a clock the real-time dives use their alternative rule |  | in | logic-test.js R98 |
+| One-volunteer dives (14-16): asked clockwise, yes or no only, the yes takes every job |  | in | logic-test.js R36 |
+| Two-volunteer dive (26): the two share all jobs, at least one each |  | in | logic-test.js R37 |
+| Open briefing: talk about jobs, never about cards; one diver may take all |  | in | logic-test.js R38 |
+| Two divers: Lantern 4 set aside, 14 cards to the drone, Lantern 4 shuffled back, 13 each |  | in | logic-test.js R15-16 |
+| Two divers: the drone is a third team member (3-diver numbers); the Commander takes its jobs and plays its cards alone |  | in | logic-test.js R17-19, 21 |
+| Two divers: a face-down drone card turns up only after its cover was played, after the trick |  | in | logic-test.js R20 |
+| Dive 6: the team agrees on one diver for all jobs |  | in | logic-test.js R35 |
+| Dives 10 and 13: Commander keeps all jobs or hands all to a willing diver; then signal before trick 1 |  | in | logic-test.js R33-34, 70 |
+| Dive 19: Commander takes the hardest job first |  | in | logic-test.js R31 |
+| Dive 25: Commander takes no job |  | in | logic-test.js R32 |
+| Dive 8: nobody may win two more 9s than another |  | in | logic-test.js R99-100 |
+| Dive 21: the same limit for 1s |  | in | logic-test.js R101 |
+| Dive 12: no trick is led with Coral or a Lantern |  | in | logic-test.js R102-103 |
+| Dive 23: the first winner always has more tricks than anyone; no signal before trick 2 |  | in | logic-test.js R71, 104 |
+| Dive 27: the Sunstar 5 is the very last card played |  | in | logic-test.js R105-106 |
+| Dive 32: four fixed jobs |  | in | logic-test.js R25 |
+| Prediction jobs: state the number before the first trick, openly or secretly |  | in | logic-test.js R43-44 |
+| Endless challenge after dive 32: difficulty 18, one higher after each win |  | in | logic-test.js R107 |
+| Player counts 2 to 5; no published solo mode |  | in | logic-test.js R5-7, 15 |
+| Only the last won trick may be looked at |  | part: built (ui4.js Last trick); no test |  |
+| Missions may be played out of order |  | part: every dive is pickable (ui5.js); no test |  |
+| Used job cards are reshuffled only when the job deck runs out |  | part: in engine.js drawTasks; no test |  |
+| A failure nobody could have avoided is not counted: swap jobs or deal again |  | part: only the named impossible Lantern deals and job pairs are free; every other failure counts |  |
+| No talk or hints about your cards outside the signals |  | ours: a table rule: computer divers use only public knowledge; people are on their honour |  |
+| Two divers: the players choose where the third member sits |  | ours: the drone has a fixed seat |  |
+| Two divers: flare passing and number of shared narcosis tokens |  | not public: rule book does not say; we swap between the two divers and use one token |  |
+
+### Stand-in Commander dives (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Promo sheet (one card) | 1 | 0 | missing | BOOK |
+| Extra dives, played between dives 16 and 17 or alone | 2 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| The logbook has 32 dives | adds: two more dives sit between 16 and 17 (dive 16a and 16b); each may also be played on its own | missing |  |
+| The holder of Lantern 4 is the Commander | replaces: 16a only: the holder of Lantern 1 is the Commander; if that diver holds all four Lanterns, deal again | missing |  |
+| Dives are solved by job cards | replaces: 16a: no job cards; the Commander must win exactly 2 tricks, and those may hold no 7, 8 or 9 | missing |  |
+| A dive is over when it is won | adds: 16a: after a success play it again, now with exactly 3 tricks (same limit); the dive has these two stages | missing |  |
+| The overall difficulty is fixed by the dive | replaces: 16b: the difficulty total equals the number of tricks: 13 with 3 divers, 10 with 4, 8 with 5 | missing |  |
+| Job cards are read and done | replaces: 16b: jobs stay face down; only their difficulty number counts, the fronts are ignored | missing |  |
+| A diver wins when the jobs are met | replaces: 16b: each diver must win exactly as many tricks as the sum of the numbers on the cards they took (cards 2 and 4 = 6 tricks) | missing |  |
+| Jobs are taken Commander first, clockwise, with passing when allowed | exception: 16b: unchanged | missing |  |
+| Signalling, flare, set-up, player counts | exception: no change is printed on the sheet: normal rules | missing |  |
+| A diver with no job has no condition | exception: 16b: whether that diver must win no trick | not public: follows from the totals but is not printed |  |
+| Two divers use the 3-diver numbers | exception: two-diver difficulty total and the drone in these two dives | not public: sheet shows only 3, 4 and 5 divers; searched publisher sheet and web |  |
 
 
 ## onyx-atelier
