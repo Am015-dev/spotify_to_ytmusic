@@ -144,7 +144,7 @@ function rivalStep(text, next) {
   if (UI.aiSkip) { UI.aiT = setTimeout(go, 0); return; }
   ['pop', 'verdict', 'why', 'toast', 'banner'].forEach(hqDrop); UI.banText = null;
   UI.showAI = { seat: UI.view, sum: 1, text: text }; UI.aiHold = go; render();
-  if (G.seats[UI.view].ai) fitView(true);
+  fitView(true);   // the line and the table-edge buttons never cover a tile
   if (aiAuto()) UI.aiT = setTimeout(go, 1500);
 }
 function rivalView(seat) { if (!phoneUI() || UI.aiSkip) return; if (UI.view !== seat) { UI.view = seat; render(); fitView(true); } }
@@ -325,7 +325,7 @@ function fitView(now, force) {   // F2: your own valley gets one frame per turn 
   var sr = safeRect(), aw = sr.r - sr.l, ah = sr.b - sr.t, zMin = Math.max(ZMIN, HEX_MIN / (SZ * SQ3));
   function zFor(b) { return Math.min(aw / (b.x1 - b.x0 + SZ * SQ3 + 4), ah / (b.y1 - b.y0 + SZ * 2 + 4)); }
   var b = box(cells.concat(spots)), z = Math.min(2.2, zFor(b));   // F3: the whole valley AND every open spot fit the safe area, zooming out as the valley grows (no panning late)
-  zMin = (!hum ? 40 : phoneUI() ? 54 : HEX_FIT) / (SZ * SQ3);   // phone faces read at a 54 px hex, so the whole valley stays in view for longer
+  zMin = (!hum || UI.aiHold ? 40 : phoneUI() ? 54 : HEX_FIT) / (SZ * SQ3);   // phone faces read at a 54 px hex, so the whole valley stays in view for longer
   if (z < zMin) { var bc = box(cells), zc = zFor(bc); z = Math.max(zMin, zc < z ? z : Math.min(zc, z)); if (z <= zMin) b = bc; }   // W684: clamped: centre on the valley itself   // never below a 30 px hex: past that, spots outside get edge arrows
   if (!isFinite(z) || b.x0 > b.x1) z = 1;
   var t = { z: z, tx: sr.l + aw / 2 - (b.x0 + b.x1) / 2 * z, ty: sr.t + ah / 2 - (b.y0 + b.y1) / 2 * z };
