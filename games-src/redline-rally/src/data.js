@@ -26,49 +26,33 @@ TRACKDEFS.practice = { name: 'Practice Loop', blurb: 'Short loop for learning.',
 /* The four full-length circuits (22 Dec). Lengths, laps and corner limits in racing order follow the published circuits; names and drawings are ours.
    legs = spaces between a rival line and its corner line, per corner. pub: 'all' = corner spacing published too (counted, 12+21+16+8+12 = 69);
    'limits' = length, laps and limits published, the spacing between corners is ours. behind = the grid stands behind the start line (positions below 0). */
-TRACKDEFS.canyon = { name: 'Red Canyon', blurb: 'Fast run, then two hairpins. The full race to start with.', N: 69, laps: 2, full: true, behind: true, legs: [10, 6, 6, 5], pub: 'all',
+TRACKDEFS.canyon = { land: 'hairpin', name: 'Red Canyon', blurb: 'Fast run, then two hairpins. The full race to start with.', N: 69, laps: 2, full: true, behind: true, legs: [10, 6, 6, 5], pub: 'all',
   pts: [[1437, 119], [1689, 160], [1772, 406], [1786, 955, 7], [1349, 1080], [979, 937], [379, 1069], [154, 762, 3], [325, 615], [780, 775], [1234, 666], [1264, 455, 3], [1119, 366], [918, 455], [597, 388, 2], [608, 180], [959, 122]] };
-TRACKDEFS.moor = { name: 'Foxmoor Park', blurb: 'One very fast bend, then four corners in a row.', N: 63, laps: 2, full: true, behind: true, legs: [6, 6, 5, 5, 5], pub: 'limits',
+TRACKDEFS.moor = { land: 'practice', name: 'Foxmoor Park', blurb: 'One very fast bend, then four corners in a row.', N: 63, laps: 2, full: true, behind: true, legs: [6, 6, 5, 5, 5], pub: 'limits',
   pts: [[343, 863], [870, 1059], [1197, 1010], [1781, 1009, 10], [1862, 294], [1623, 131], [1054, 212], [791, 218], [747, 377, 6], [1146, 627, 5], [801, 858, 4], [489, 476, 3], [384, 336], [263, 333], [159, 450], [241, 639]] };
-TRACKDEFS.riviera = { name: 'Riviera Coast', blurb: 'A long straight and slow corners of every kind.', N: 60, laps: 2, full: true, behind: true, legs: [6, 6, 6, 6, 6], pub: 'limits',
+TRACKDEFS.riviera = { land: 'sunline', wet: [860, 250, 1620, 480], name: 'Riviera Coast', blurb: 'A long straight and slow corners of every kind.', N: 60, laps: 2, full: true, behind: true, legs: [6, 6, 6, 6, 6], pub: 'limits',
   pts: [[318, 448], [692, 417], [1474, 112], [1862, 310, 5], [1826, 615], [1554, 611, 2], [1497, 739], [1652, 989], [1324, 1093, 4], [989, 900], [950, 708, 3], [767, 635], [530, 963], [392, 973, 4], [342, 903], [267, 639]] };
-TRACKDEFS.lagoon = { name: 'Lagoon Straight', blurb: 'A huge straight, three slow corners, three laps.', N: 54, laps: 3, full: true, behind: true, legs: [6, 6, 5], pub: 'limits',
+TRACKDEFS.lagoon = { land: 'harbour', name: 'Lagoon Straight', blurb: 'A huge straight, three slow corners, three laps.', N: 54, laps: 3, full: true, behind: true, legs: [6, 6, 5], pub: 'limits',
   pts: [[264, 473], [314, 129], [697, 167], [1142, 254], [1804, 186], [1867, 667], [1663, 1003, 5], [1243, 1018], [1005, 915, 2], [1106, 596], [916, 511, 3], [613, 807], [445, 980], [237, 836]] };
 var HAND = 7, GEARS = 4, ENGINE0 = 6;
 var COOL = { 1: 3, 2: 1, 3: 0, 4: 0 };   /* heat cards returned from hand to engine when you play in this gear */
 
-/* Upgrade cards (optional "Upgrades" mode): drafted before the race, shuffled into your deck, played like a speed card. Card string = 'u:<id>'.
-   sp = speed it adds, cool = extra heat cards returned from hand to engine when played, lim = corner limits raised this move, stress = stress cards added to your discard. */
-var UPG = {
-  coolant: { sn: 'Cool', name: 'Coolant Line', sp: 1, cool: 2, lim: 0, stress: 0, txt: 'Speed 1. Cools 2 more heat.' },
-  pit: { sn: 'Pit', name: 'Pit Crew', sp: 0, cool: 3, lim: 0, stress: 0, txt: 'Speed 0. Cools 3 heat.' },
-  grip: { sn: 'Grip', name: 'Grip Tyres', sp: 2, cool: 0, lim: 1, stress: 0, txt: 'Speed 2. Corner limits +1 this move.' },
-  brakes: { sn: 'Brakes', name: 'Big Brakes', sp: 1, cool: 0, lim: 2, stress: 0, txt: 'Speed 1. Corner limits +2 this move.' },
-  rocket: { sn: 'Rocket', name: 'Rocket Pack', sp: 5, cool: 0, lim: 0, stress: 1, txt: 'Speed 5. Adds a stress card to your discard.' },
-  tuned: { sn: 'Tuned', name: 'Tuned Engine', sp: 3, cool: 1, lim: 0, stress: 0, txt: 'Speed 3. Cools 1 heat.' }
-};
-/* Starting upgrades (rulebook: every car shuffles 3 starting upgrade cards into its deck). The booklet gives no values: HOUSE VALUES here.
+/* Garage cards, sponsor cards and the two start cards. Card string = 'u:<id>'. Filled below (cardFull). */
+var UPG = {};
+/* Start cards of the basic race: every car shuffles these 3 into its deck (published: 0, 5 and one heat).
    zero = speed 0 (a safe brake card for corners), five = speed 5 (a burst), plus one heat card in the draw deck. They are not speed cards for a stress flip. */
 UPG.zero = { sn: 'Brake', name: 'Brake card', sp: 0, cool: 0, lim: 0, stress: 0, start: 1, txt: 'Speed 0. A safe card for corners (starting upgrade).' };
 UPG.five = { sn: 'Burst', name: 'Burst card', sp: 5, cool: 0, lim: 0, stress: 0, start: 1, txt: 'Speed 5. A big burst (starting upgrade).' };
 var START_UPG = ['zero', 'five'], START_HEAT = 1;
-/* Weather (optional module, HOUSE RULES, own design): one condition for the whole race. */
-var WEATHER = {
-  dry: { name: 'Dry', txt: 'Normal grip.', cl: 0, slip: 2, eng: 0 },
-  rain: { name: 'Rain', txt: 'Wet road: corner limits 1 lower (never below 2).', cl: -1, slip: 2, eng: 0 },
-  heat: { name: 'Heatwave', txt: 'Hot engines: every car starts with 1 heat card already in its discard.', cl: 0, slip: 2, eng: -1 },
-  wind: { name: 'Tailwind', txt: 'Slipstream carries you 3 spaces instead of 2.', cl: 0, slip: 3, eng: 0 }
-};
-var WX_IDS = ['dry', 'rain', 'heat', 'wind'];
-/* Championship (HOUSE VALUES): points per finishing place, tracks in order */
-var CHAMP_PTS = [9, 6, 4, 3, 2, 1], CHAMP_TRACKS = ['sunline', 'hairpin', 'harbour'];
-var UPG_IDS = ['coolant', 'pit', 'grip', 'brakes', 'rocket', 'tuned'], DRAFT_PICKS = 3, UPG_COPIES = 4;
+/* Points per finishing place (published) */
+var CHAMP_PTS = [9, 6, 4, 3, 2, 1];
 /* ===== THE FULL RULES (22 Dec 2026): garage, weather, road signs, automated rivals, season. Sources and what is ours: rules-notes.md =====
    Card string = 'u:<id>'. Fields, all optional: sp speed; vals choose one speed; plus = '+' symbols, each flips the deck to a speed card; heat pay; scrap = top cards of the
    deck to the discard; cool; lim corner limits this turn; slip extra slipstream spaces; calm = stress cards to throw away; back = may return on top of the deck; dig = cards from the
    discard into the deck; now = may be played from the hand in the reaction step; gas = +1 speed per '+' used this turn; once = leaves the game when played; hot = it IS a heat card.
    adv = advanced set. pub: 1 = function and numbers read on public pages, 0 = ours, made in the same kind and strength because the card could not be read. */
 var FAMILIES = { drive: 'Four-Wheel Drive', body: 'Body', brake: 'Brakes', cool: 'Cooling', rev: 'Revs', heat: 'Spare Heat', fuel: 'Race Fuel', pedal: 'Quick Pedal', spring: 'Suspension', tyre: 'Tyres', turbo: 'Turbo', wing: 'Wings' };
+var FAMSHORT = { drive: '4 x 4', cool: 'Cooler', fuel: 'Fuel', pedal: 'Pedal', spring: 'Spring' };   /* under the picture on a card */
 var GARAGE = [   /* 48 kinds, two copies of each = 96 cards: 1-17 regular (34), 18-48 advanced (62) */
   [1, 'drive', { sp: 4, plus: 1 }], [2, 'drive', { plus: 3 }], [3, 'drive', { plus: 1, cool: 3 }],
   [4, 'body', { sp: 3, calm: 2 }], [5, 'body', { sp: 5, calm: 1 }], [6, 'body', { sp: 1, calm: 3 }, 0],
@@ -99,7 +83,7 @@ var SYMBOLS = [
 ];
 function symText(k, n, long) { var y = SYMBOLS.filter(function (q) { return q[0] === k; })[0]; return y[long ? 2 : 4].replace('#', k === 'lim' && n > 0 ? '+' + n : n).replace('(s)', n === 1 ? '' : 's'); }
 function cardFull(id, name, fam, f, more) {
-  var u = { id: id, sn: FAMILIES[fam], name: name, fam: fam, sp: 0, cool: 0, lim: 0, stress: 0, full: 1, pub: 1 }, k;
+  var u = { id: id, sn: FAMSHORT[fam] || FAMILIES[fam], name: name, fam: fam, sp: 0, cool: 0, lim: 0, stress: 0, full: 1, pub: 1 }, k;
   for (k in f) u[k] = f[k]; for (k in more) u[k] = more[k];
   if (u.vals) u.sp = Math.max.apply(null, u.vals);   /* old readers show the highest value */
   var t = u.hot ? ['Works like any heat card. It starts in your deck.'] : [u.vals ? 'Speed ' + u.vals.join(', ').replace(/, (\d)$/, ' or $1') + '.' : u.sp ? 'Speed ' + u.sp + '.' : ''];

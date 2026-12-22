@@ -94,8 +94,8 @@ Tags: [CORE] must match the original. [EXT] house extension, not in the original
 63. [CORE] Equal distance: the car that arrived first on that space ranks higher (the original uses the lane; this game has no lane tie-break) [EXT tie rule].
 
 ## Modules of the original
-64. [EXT] Championship (3 tracks, points 9-6-4-3-2-1 per place; ties: more wins, then the better last race). House values (logic-test R64).
-65. [EXT] Weather (option): Rain = corner limits -1, never below 2; Heatwave = 1 engine heat starts in the discard; Tailwind = slipstream 3. House values, not the original's weather cards (logic-test R65).
+64. [EXT] Season: points 9-6-4-3-2-1 per place; level on points: the better place in the last race (logic-test R64; the rest in full-test.js).
+65. [EXT] Weather: six tokens, each with a car setup and an effect in weather zones (logic-test R65 and full-test.js).
 66. [EXT] Automated rivals (option `legends:k`): one shared card a round; past the rival line they move the corner limit plus the corner number, before it they drive their top speed or stop on the numbered space before the corner; never over two corner lines; they count for the last-place bonus but get none.
 67. [EXT] Garage (option `garage`): three rounds of open drafting, one card per driver + 3 on the table, order back to front, front to back, back to front; the start cards stay out. 34 regular and 62 advanced cards.
 68. [CORE] Finishers leave the track at the end of the round they cross: they no longer fill a space or offer slipstream.

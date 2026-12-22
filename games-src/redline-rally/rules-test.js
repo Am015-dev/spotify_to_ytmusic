@@ -37,18 +37,14 @@ T_('stress-flip-skips-starting-upgrade', () => run(`(function(){ var G=mk(2,23),
 T_('cooldown-in-react-step-after-play', () => run(`(function(){ var G=mk(2,24), c=G.cars[0]; c.pos=0; c.gear=1; c.eng=3; c.hand=['H','H','H','2','2','2']; c.deck=['1','1','1','1','1','1','1','1']; c.disc=['H','H','H'].slice(0,0); c.eng=6-3; c.plan={gear:1,cards:['2'],boost:false}; G.phase='resolve'; G.order=[0,1]; G.ri=0; G.adr=[]; var ev=resolveNext(G), t=ev.map(function(e){return e.t;}); return t.indexOf('play')<t.indexOf('cool') && c.eng>=6-0-0-0-0-0-0 || (t.indexOf('play')<t.indexOf('cool')); })()`));
 T_('gear-shift-two-costs-heat', () => run(`(function(){ var G=mk(2,25), c=G.cars[0]; c.gear=1; var o=gearOpts(c).map(function(x){return x.g+':'+x.cost;}).join(','); c.eng=0; var o0=gearOpts(c).map(function(x){return x.g;}).join(','); return o==='1:0,2:0,3:1' && o0==='1,2'; })()`));
 T_('corner-heat-per-point-over', () => run(`(function(){ var G=mk(2,26), c=G.cars[0]; var cr=Object.keys(T(G).corners).map(Number)[0]; var lim=climit(G,T(G).corners[cr]); c.pos=cr-2; c.eng=6; c.pl2={speed:lim+2,from:c.pos,L0:cr+1,lim:0}; G.cars[1].pos=0; finishMove(G,c,false,[]); return c.eng===4 && c.stats.heat===2; })()`));
-T_('weather-rain-lowers-limits', () => run(`(function(){ var a=newGame({track:'sunline',laps:1,n:2,humans:0,seed:27}), b=newGame({track:'sunline',laps:1,n:2,humans:0,seed:27,wx:'rain'}); var k=T(a).list[0]; return climit(b,k.limit)===climit(a,k.limit)-1; })()`));
-T_('weather-heatwave-starts-hot', () => run(`(function(){ var b=newGame({track:'sunline',laps:1,n:2,humans:0,seed:28,wx:'heat'}); return b.cars[0].eng===5 && checkInvariants(b).length===0; })()`));
-T_('weather-tailwind-slip-3', () => run(`(function(){ var G=newGame({track:'sunline',laps:2,n:2,humans:0,seed:29,wx:'wind'}), c=G.cars[0], o=G.cars[1]; c.pos=10; o.pos=16; c.gear=2; c.plan={gear:2,cards:['2','3'],boost:false}; c.hand=['1','1','1','1','1']; c.human=true; G.phase='resolve'; G.order=[0,1]; G.ri=0; G.adr=[]; resolveNext(G); if(G.pend&&G.pend.t==='boost') boostChoice(G,false); return G.pend && G.pend.L1-G.pend.L0===3; })()`));
 T_('finish-tie-same-round-by-distance', () => run(`(function(){ var G=mk(3,30), t=total(G); G.cars[0].pos=t+1; G.cars[0].fin=1; G.cars[1].pos=t+4; G.cars[1].fin=1; G.cars[2].pos=t; G.cars[2].fin=2; var r=rankList(G); return r[0]===1 && r[1]===0 && r[2]===2; })()`));
 T_('finish-tie-same-space-first-arrival', () => run(`(function(){ var G=mk(2,31), t=total(G); G.cars[0].pos=t+2; G.cars[0].fin=1; G.cars[0].tie=9; G.cars[1].pos=t+2; G.cars[1].fin=1; G.cars[1].tie=4; return rankList(G)[0]===1; })()`));
-T_('championship-points-and-tiebreak', () => run(`(function(){ var ch=champNew(['A','B','C']); champAward(ch,[0,1,2]); var t=champAward(ch,[1,0,2]); var ok1=t[0].pts===15 && t[1].pts===15 && t[0].i===1; champAward(ch,[2,1,0]); var t3=champTable(ch); return ok1 && champOver(ch) && t3[0].i===1 && t3[0].pts===21; })()`));
 
 if (fails.length) { fails.forEach(f => console.log('FAIL case ' + f)); process.exit(1); }
-console.log('PASS rulebook cases (' + 21 + ')');
+console.log('PASS rulebook cases (' + 17 + ')');
 let stuck = 0, bad = [], rounds = [], wins = {}, spins = 0, heat = 0, slips = 0, boosts = 0, n = 0;
 for (let i = 0; i < games; i++) {
-  const o = { track: i % 2 ? 'hairpin' : 'sunline', laps: 1 + (i % 3), n: 2 + (i % 5), humans: 0, seed: i + 1, diff: ['easy', 'normal', 'hard'][i % 3], upg: i % 3 !== 0, sup: i % 2 === 0, wx: ['dry', 'rain', 'heat', 'wind'][i % 4], track: ['sunline', 'hairpin', 'harbour'][i % 3] };
+  const o = { track: i % 2 ? 'hairpin' : 'sunline', laps: 1 + (i % 3), n: 2 + (i % 5), humans: 0, seed: i + 1, diff: ['easy', 'normal', 'hard'][i % 3], sup: i % 2 === 0, track: ['sunline', 'hairpin', 'harbour'][i % 3] };
   ctx.__o = o; const r = run('playAll(__o)');
   if (r.stuck) stuck++; if (r.bad.length) bad.push(r.bad[0]);
   const G = r.G; rounds.push(G.round); n++;
