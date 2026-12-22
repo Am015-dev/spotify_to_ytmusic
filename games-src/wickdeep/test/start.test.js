@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), path = require('path'), { chromium } = require('playwright');
 const SZ = { phone: { viewport: { width: 402, height: 724 }, isMobile: true, hasTouch: true }, laptop: { viewport: { width: 2048, height: 1085 }, deviceScaleFactor: 1.25 } };
 for (const size of Object.keys(SZ)) test('start, ' + size, async () => {
-  const b = await chromium.launch(); try {
+  const EXE = '/opt/pw-browsers/chromium', b = await chromium.launch(require('fs').existsSync(EXE) ? { executablePath: EXE } : {}); try {
     const p = await (await b.newContext(SZ[size])).newPage(), err = []; p.on('pageerror', e => err.push(e.message)); p.setDefaultTimeout(5000);
     const tap = s => size === 'phone' ? p.tap(s) : p.click(s);
     await p.goto('file://' + path.resolve(__dirname, '../wickdeep.html')); await tap('#storyskip');

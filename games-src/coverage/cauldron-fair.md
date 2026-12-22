@@ -135,38 +135,38 @@
 | Cards that upgrade a chip | exception: never orange | in | x2-test.js: orange 6 is sold and moves 6; orange is never swapped |
 | Test-tube side | combination: "your droplet" in the new books means either droplet | in | x2-test.js: test tubes and aunts together |
 
-### The Night Distillers (2020, off by default): not started
+### The Night Distillers (2020, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Distilling boards, spaces 0 to 10 | 5 | 0 | missing | BOOK, PHOTO |
-| Essence markers | 5 | 0 | missing | BOOK |
-| Patient tokens | 8 | 0 | missing | BOOK |
-| Patient sheets | 8 | 0 | missing | BOOK, PHOTO |
-| Essence cards, 4 for each player, two-sided: 8 patients, 10 glasses each | 20 | 0 | missing: all glasses are readable; the prices on the last patient (3 4 5 6 7 8 10 12 14) come from a small picture | PHOTO |
-| Teal book pages: 11, 16, 10, 12 | 4 | 0 | missing | BOOK, PHOTO |
-| Teal chips | 30 | 0 | missing | BOOK |
+| Distilling boards, spaces 0 to 10 | 5 | 5 | in | BOOK, PHOTO |
+| Essence markers | 5 | 5 | in | BOOK |
+| Patient tokens | 8 | 8 | in | BOOK |
+| Patient sheets | 8 | 8 | in | BOOK, PHOTO |
+| Essence cards, 4 for each player, two-sided: 8 patients, 10 glasses each | 20 | 20 | in: all glasses are readable; the prices on the last patient (3 4 5 6 7 8 10 12 14) come from a small picture | PHOTO |
+| Teal book pages: 11, 16, 10, 12 | 4 | 4 | in | BOOK, PHOTO |
+| Teal chips | 30 | 30 | in | BOOK |
 | White chips: 25 x 1, 10 x 2, 5 x 3 | 40 | 0 | ours: the book: they only replace worn chips; nothing wears out here | BOOK |
-| Fortune cards readable in public pictures | 3 | 0 | missing | PHOTO |
+| Fortune cards readable in public pictures | 3 | 3 | in | PHOTO |
 | Fortune cards with a text that is not public | 17 | 0 | not public: only the 20 titles are public (10 purple, 10 blue); searched: rule book, three rules sites, two German forums, card compendium, review pictures | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: 3 of 8 patients are drawn; each player picks one of them (the same one is allowed) and lays its essence card on the board | missing |  |
-| Fortune deck of 24 | adds: 20 more cards; those with a hat only with x2, those with a flask only with x3, the others also with the base game alone | missing |  |
-| Colours: seven | adds: a teal book is chosen, any page with any set | missing |  |
-| After brewing comes the scoring | adds: first the essence phase for everybody, exploded or not: marker to 0, then one space for each colour in the pot without white, one for whites exactly 7, one for each exploded neighbour (2 players: at most one) | missing |  |
-| A lower space | adds: you may stop on any lower space before you take the bonus | missing |  |
-| Bonus of a glass | adds: points at once; a rat stone is 1 space more next day; both on top of the patient | missing |  |
-| Last day | exception: no bonus: 1 point for every space reached | missing |  |
-| Patient 1 | adds: next day draw 2 to 10 chips first, whites go back, the others lie open and may be placed instead of drawing; not after an explosion | missing |  |
-| Patient 2 | exception: at once draw 1 to 6 more chips into the pot with their powers; they cannot explode it | missing |  |
-| Patient 3 | adds: starts with one more orange 1; next day an orange chip may go to the next free ruby space for 2 essence | missing |  |
-| Patient 4 | adds: next day a white chip may move double for 2 essence or go back for 3; not the one that explodes | missing |  |
-| Patient 5 | adds: ten prizes: ruby, orange 1, a 1 becomes a 2, flask, red 1, 3 rubies, 2 die rolls, 2 droplet steps, a 1 becomes a 4, 4 die rolls | missing |  |
-| Patient 6 | adds: next day a chip on a ruby space may pay for 2 essence: 1 a ruby; 2 or black a die roll; 3 or purple a yellow 1; 4 or teal 3 points; not for red chips added after the stop | missing |  |
-| Patient 7 | adds: starts with one more blue 1 and red 1; next day coloured chips (not white, not teal) may go back for their number in essence | missing |  |
-| Patient 8 | adds: at once buy one more chip for 3 to 14 coins | missing |  |
-| Teal powers | adds: 1 space and 1 more essence each; or as many spaces as colours in the pot; or 1 space and a coloured chip may go back; or as many spaces as white in the pot, at least 1 | missing |  |
-| Red book 2 with patients 1, 2 and 6 | combination: red chips laid open are placed only after the stop; a red chip counts as one of the drawn chips; red chips added after the stop pay nothing | missing |  |
-| With x2 | combination: may be mixed; the book advises to learn this box alone first; 5 players then too | missing |  |
+| Set-up | adds: 3 of 8 patients are drawn; each player picks one of them (the same one is allowed) and lays its essence card on the board | in | x3-test.js: set-up: 3 of 8 patients |
+| Fortune deck of 24 | adds: 20 more cards; those with a hat only with x2, those with a flask only with x3, the others also with the base game alone | part: the 3 cards whose text can be read are in; the rule for the marks works; 17 texts are not public | x3-test.js: fortune deck: the readable |
+| Colours: seven | adds: a teal book is chosen, any page with any set | in | x3-test.js: Moonbell pages: any page |
+| After brewing comes the scoring | adds: first the essence phase for everybody, exploded or not: marker to 0, then one space for each colour in the pot without white, one for whites exactly 7, one for each exploded neighbour (2 players: at most one) | in | x3-test.js: essence: one space for each colour / essence: whites exactly 7 / essence: also for an exploded |
+| A lower space | adds: you may stop on any lower space before you take the bonus | in: asked only when a lower glass can be worth it: a rat stone just below, or the prizes of patient 5 | x3-test.js: a lower glass may be taken |
+| Bonus of a glass | adds: points at once; a rat stone is 1 space more next day; both on top of the patient | in | x3-test.js: glasses: points at once |
+| Last day | exception: no bonus: 1 point for every space reached | in | x3-test.js: last day: no bonus |
+| Patient 1 | adds: next day draw 2 to 10 chips first, whites go back, the others lie open and may be placed instead of drawing; not after an explosion | in | x3-test.js: The Jitters: next day / The Jitters: not after |
+| Patient 2 | exception: at once draw 1 to 6 more chips into the pot with their powers; they cannot explode it | in | x3-test.js: Stuck Tune: that many |
+| Patient 3 | adds: starts with one more orange 1; next day an orange chip may go to the next free ruby space for 2 essence | in | x3-test.js: Root Nose: one more |
+| Patient 4 | adds: next day a white chip may move double for 2 essence or go back for 3; not the one that explodes | in | x3-test.js: Kite Ears: a white |
+| Patient 5 | adds: ten prizes: ruby, orange 1, a 1 becomes a 2, flask, red 1, 3 rubies, 2 die rolls, 2 droplet steps, a 1 becomes a 4, 4 die rolls | in | x3-test.js: Goose Stare: ten prizes |
+| Patient 6 | adds: next day a chip on a ruby space may pay for 2 essence: 1 a ruby; 2 or black a die roll; 3 or purple a yellow 1; 4 or teal 3 points; not for red chips added after the stop | in | x3-test.js: Camel Back: a chip on |
+| Patient 7 | adds: starts with one more blue 1 and red 1; next day coloured chips (not white, not teal) may go back for their number in essence | in | x3-test.js: Lost Thread: starts |
+| Patient 8 | adds: at once buy one more chip for 3 to 14 coins | in | x3-test.js: Long Tooth: one more |
+| Teal powers | adds: 1 space and 1 more essence each; or as many spaces as colours in the pot; or 1 space and a coloured chip may go back; or as many spaces as white in the pot, at least 1 | in | x3-test.js: Moonbell 3: / Moonbell 4: / Moonbell 5: / Moonbell 6: |
+| Red book 2 with patients 1, 2 and 6 | combination: red chips laid open are placed only after the stop; a red chip counts as one of the drawn chips; red chips added after the stop pay nothing | in | x3-test.js: The Jitters: not after an explosion; red chips / Stuck Tune with red book 2 / Camel Back: red chips |
+| With x2 | combination: may be mixed; the book advises to learn this box alone first; 5 players then too | in | x3-test.js: both boxes: five makers |

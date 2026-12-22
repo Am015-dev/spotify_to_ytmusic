@@ -38,7 +38,7 @@ function whyWords(w,type,tgt){if(!w)return '';let m;
 function givesWords(type,tgt,alt){switch(type){
   case 'explore':return 'Finds new land and what lives there.';
   case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i),n=gatherYield(tgt.pos,tgt.i),x=['basket','sack'].filter(k=>has(k)&&!G.plan.used[k]).length;return `Gives ${n+x} ${s&&s.s==='wood'?'wood':'food'} this evening.`}
-  case 'hunt':return `An animal: 2 to 5 food, some fur. We lose 1 life for each point it is stronger than our weapon (${G.weapon}).`;
+  case 'hunt':return `An animal: 2 to 5 food, some fur. We lose 1 life for each point it is stronger than our weapon (${G.weapon}).${crewIs('tribesman')&&G.hunt.length?` The guide sees: ${G.hunt.slice(0,3).map(k=>cname(k)+(BEAST[k]?', strength '+BEAST[k].str:'')).join('; ')}.`:''}`;
   case 'camp':return G.np===4?'Better morale, or 2 determination for one person.':'Morale up by 1, and 2 determination for that person.';
   case 'rest':return has('bed')?'Gets 2 life back and 1 determination.':living().some(c=>c.w)?'Gets 1 life back.':'Gets 1 life back. Nobody is hurt now.';
   case 'tmap':return 'Follow the pirate’s map: 2 treasures.';
@@ -120,7 +120,7 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   return {items:o,more:o.some(x=>x.st==='maybe'||x.k==='sky'&&x.st==='bad'),life:o.filter(x=>x.st==='bad').reduce((s,x)=>s+Math.ceil(x.life),0)}}
 // ---------- what holds a castaway back today, and what still waits for them ----------
 function todayOf(c){const o=[];if(c.dead)return o;if(c.pawnMinus)o.push('Only 1 pawn today: a card or an old injury.');if(c.only)o.push(`Today only: ${c.only.map(x=>TNAME[x].toLowerCase()).join(', ')}.`);if(c.noSkills&&!c.npc)o.push('No skills today: a card forbids it.');if(c.pmNext)o.push('Tomorrow only 1 pawn.');
-  const s=Object.keys(c.sp||{}).filter(k=>c.sp[k]);if(s.length)o.push(`Injury: ${s.join(', ')}. A later card can make it hurt again; Medicine helps.`);return o}
+  const s=Object.keys(c.sp||{}).filter(k=>c.sp[k]);if(s.length)o.push(`Injury: ${s.join(', ')}. A later card can make it hurt again; Medicine helps.`);if(c.tr)o.push(`${XTRAITS[c.tr].n}: ${XTRAITS[c.tr].x} But: ${XTRAITS[c.tr].y}`);if(c.sec)o.push(netOn()&&c.i!==NET.lens?'This castaway has a secret.':`Secret: ${XSECRETS[c.sec].x}`);return o}
 // ---------- soon: the one thing with a deadline ----------
 function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(d=>d!=='animals').length;const days=n=>n<=0?'Today is the last day':n===1?'1 day left':n+' days left';
   if(G.lesson)return {1:'It rains from day 2. A roof keeps us dry.',2:'A shelter ends the cold nights. Keep some wood.',3:'The ship comes on day 10 at the earliest.'}[r]||soonGoal();
