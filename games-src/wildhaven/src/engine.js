@@ -63,6 +63,7 @@ var WH = (function () {
   function bonus(G, s, code, why) {
     var p = P(G, s);
     switch (code) {
+      case 'm2': return gainMoney(G, s, 2, why);
       case 'm5': return gainMoney(G, s, 5, why);
       case 'm10': return gainMoney(G, s, 10, why);
       case 'x': return gainX(G, s, 1, why);
@@ -78,8 +79,21 @@ var WH = (function () {
       case 'mult': return push(G, { k: 'multTok', seat: s, why: why });
       case 'uni': return push(G, { k: 'freeUni', seat: s, why: why });
       case 'zoo': return push(G, { k: 'freeZoo', seat: s, why: why });
-      case 'inc3': return;   // income only (uncovered left-edge income space)
+      case 'kiosk': return push(G, { k: 'freeBuild', seat: s, types: ['kiosk'], n: 1, why: why });
+      case 'house': return push(G, { k: 'freeBuild', seat: s, types: ['reptile', 'aviary'], n: 1, why: why });   // no Build II needed
+      case 'patron': return findPatron(G, s, why);
+      // left-edge income spaces: paid at once and again in every break (H.income)
+      case 'inc3': return gainMoney(G, s, 3, why);
+      case 'inccp': return gainCons(G, s, 1, why);
+      case 'tuck2': return push(G, { k: 'pouch', seat: s, n: 2, on: 'map', why: why });
     }
+  }
+
+  function findPatron(G, s, why) {   // turn deck cards over until a sponsor shows: it goes to the hand, the others are discarded
+    var c, over = 0, out = [];
+    while ((c = drawOne(G))) { if (CARD[c].type === 'sponsor') { P(G, s).hand.push(c); break; } out.push(c); over++; if (over > 220) break; }
+    out.forEach(function (x) { discard(G, x); });
+    log(G, s, c && CARD[c].type === 'sponsor' ? 'finds the sponsor ' + nameOf(c) : 'finds no sponsor', why);
   }
 
   // ---------------------------------------------------------------- icons
@@ -121,9 +135,30 @@ var WH = (function () {
   function mapInfo(p) { return M.info(p.map); }
   function cellSize(p, b) {   // standard enclosure size incl. map D outdoor areas (+2)
     var t = b.type, n = D.buildings[t] ? D.buildings[t].size : b.cells.length;
-    if (/^enc/.test(t) && mapInfo(p).m.ability === 'outdoor' && M.adjOf(p.map, b.cells, 'O').length) n += 2;
+    if (/^enc/.test(t) && mapPower(p).on && mapPower(p).ability === 'outdoor' && M.adjOf(p.map, b.cells, 'O').length) n += 2;
     return n;
   }
+  // the special ability of a zoo map: {ability, on}. Tower, open areas, lake and kitchen work from the start, the others once connected / covered
+  function mapPower(p) {
+    var I = mapInfo(p), a = I.m.ability, on = !!a, f = { tower: 'T', outdoor: 'O', restaurant: 'K', harbour: 'H', institute: 'I' }[a], cov;
+    if (!a) return { ability: null, on: false };
+    if (f || a === 'kiosks' || a === 'patrons') cov = covered(p);
+    if (f) {
+      var ks = I.keys.filter(function (k) { return I.cells[k].t === f; });
+      if (ks.every(function (k) { return cov[k]; })) on = false;   // built over: gone
+      else if (f === 'H' || f === 'I') on = ks.some(function (k) { return I.nb[k].some(function (n) { return cov[n]; }); });
+    }
+    if (a === 'kiosks' || a === 'patrons') { var b = a === 'kiosks' ? 'kiosk' : 'patron'; on = Object.keys(I.m.bonus).every(function (k) { return I.m.bonus[k] !== b || cov[k]; }); }
+    return { ability: a, on: on };
+  }
+  function powerOn(p, a) { return mapInfo(p).m.ability === a && mapPower(p).on; }
+  function kitchenIncome(G, s) {   // 1 money per space next to the garden kitchen that has a building
+    var p = P(G, s); if (!powerOn(p, 'restaurant')) return 0;
+    var I = mapInfo(p), cov = covered(p), n = 0;
+    I.keys.forEach(function (k) { if (I.cells[k].t === 'K') I.nb[k].forEach(function (x) { if (cov[x]) n++; }); });
+    return n;
+  }
+  function kioskLane(G, s) { var p = P(G, s); return powerOn(p, 'kiosks') ? p.bld.filter(function (b) { return b.type === 'kiosk'; }).length : 0; }
   function adjCount(p, cells, t) { return M.adjOf(p.map, cells, t).length; }
   function covered(p) { var s = {}; p.bld.forEach(function (b) { b.cells.forEach(function (k) { s[k] = 1; }); }); return s; }
   function hasSp(p, n) { return p.spons.some(function (id) { return CARD[id].n === n; }); }
@@ -158,12 +193,12 @@ var WH = (function () {
     // placement bonuses + per-space sponsor money
     cells.forEach(function (k) {
       var c = I.cells[k];
-      if (c.t === 'R' || c.t === 'W') return;
-      if (hasSp(p, 241) && I.nb[k].some(function (n) { return I.cells[n].t === 'W'; })) gainMoney(G, s, 1, 'Water Engineer');
-      if (hasSp(p, 242) && I.nb[k].some(function (n) { return I.cells[n].t === 'R'; })) gainMoney(G, s, 1, 'Stone Surveyor');
+      if (/[RWTOK]/.test(c.t)) return;
+      if (hasSp(p, 241) && I.nb[k].some(function (n) { return M.isT(I.cells[n].t, 'W'); })) gainMoney(G, s, 1, 'Water Engineer');
+      if (hasSp(p, 242) && I.nb[k].some(function (n) { return M.isT(I.cells[n].t, 'R'); })) gainMoney(G, s, 1, 'Stone Surveyor');
       if (c.bonus && !p.got[k]) {
         p.got[k] = 1; bonus(G, s, c.bonus, 'map space bonus');
-        if (I.border[k] && hasSp(p, 221)) push(G, { k: 'choose', seat: s, opts: ['x', 'm5', 'card', 'rep'], why: 'Dig Site' });
+        if (c.bonus !== 'patron' && I.border[k] && hasSp(p, 221)) push(G, { k: 'choose', seat: s, opts: ['x', 'm5', 'card', 'rep'], why: 'Dig Site' });
       }
     });
     if (!p.full && I.keys.every(function (k) { return !I.buildable(k) || covered(p)[k]; })) { p.full = true; gainAppeal(G, s, 7, 'map fully covered'); }
@@ -186,6 +221,7 @@ var WH = (function () {
     }
     var free = 0;
     if (a.type === 'animal' && a.size >= 4 && hasSp(p, 263)) free++;
+    if (a.type === 'animal' && miss && powerOn(p, 'institute')) free++;
     if (a.type === 'animal' && p.waza) { var small = a.size <= 2, large = a.size >= 4; if ((p.waza === 'small' && large) || (p.waza === 'large' && small)) return false; }
     return miss <= free;
   }
@@ -229,7 +265,7 @@ var WH = (function () {
     if (p.spons.indexOf(sp.id) >= 0) return false;
     return true;
   }
-  function sponsorLvl(p, sp) { return sp.lvl; }
+  function sponsorLvl(p, sp) { return Math.max(0, sp.lvl - (powerOn(p, 'patrons') ? 1 : 0)); }
 
   // ---------------------------------------------------------------- scoring
   function vpOf(p) { return p.appeal + 2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0) - (p.meet || 114); }   // p.meet: optional short-game finish line
@@ -291,13 +327,26 @@ var WH = (function () {
   function legal(G) {
     if (G.over) return [];
     var e = G.pend[G.pend.length - 1]; if (!e) return [];
-    return H[e.k].moves(G, e);
+    return movesOf(G, e);
   }
+  // trade dock (map F): once per own turn, before, during or after an action, 1 hand card for 3 money
+  function dockOpen(G, s) { var p = P(G, s); return !p.sold && p.hand.length > 0 && powerOn(p, 'harbour'); }
+  function movesOf(G, e) {
+    var ms = H[e.k].moves(G, e);
+    if (!ms.length || e.seat !== G.cur || !DOCK[e.k] || mapInfo(P(G, e.seat)).m.ability !== 'harbour' || !dockOpen(G, e.seat)) return ms;
+    return ms.concat(uniq(P(G, e.seat).hand).map(function (c) { return { t: 'dock', c: c }; }));
+  }
+  var DOCK = { turn: 1, animals: 1, build: 1, cards: 1, assoc: 1, sponsors: 1, dockLast: 1 };
   function apply(G, mv) {
     var e = G.pend[G.pend.length - 1];
     if (!e) throw new Error('no pending decision');
-    var ms = H[e.k].moves(G, e), key = JSON.stringify(mv);
+    var ms = movesOf(G, e), key = JSON.stringify(mv);
     if (!ms.some(function (m) { return JSON.stringify(m) === key; })) throw new Error('illegal move ' + key + ' for ' + e.k);
+    if (mv.t === 'dock') {   // the decision itself stays open
+      var q = P(G, e.seat); q.hand.splice(q.hand.indexOf(mv.c), 1); q.sold = true; discard(G, mv.c); gainMoney(G, e.seat, 3, 'Trade Dock');
+      if (e.k === 'dockLast') G.pend.pop();
+      flow(G); return G;
+    }
     G.pend.pop();
     H[e.k].apply(G, e, mv);
     flow(G);
@@ -394,11 +443,13 @@ var WH = (function () {
     else if (G.endLeft < 0 && G.roundLim && s === G.n - 1 && G.turn >= G.roundLim * G.n) { G.endLeft = 0; G.endBy = s; log(G, s, 'last round played', 'short game'); }   // optional round limit (short game); off by default
     else if (G.endLeft > 0) G.endLeft--;
     var list = [];
-    if (G.breakBy != null) list.push({ k: 'break', seat: s });
+    if (G.breakBy != null) { if (dockOpen(G, s)) list.push({ k: 'dockLast', seat: s }); list.push({ k: 'break', seat: s }); }
     list.push({ k: 'nextTurn', seat: s });
     seq(G, list);
   } };
+  H.dockLast = { moves: function () { return [{ t: 'skip' }]; }, apply: function () { } };   // last chance to sell before the break's hand limit
   H.nextTurn = { auto: function (G, e) {
+    delete P(G, G.cur).sold;
     if (!G.solo && G.endLeft === 0) return finish(G);
     G.cur = (G.cur + 1) % G.n;
   } };
@@ -452,7 +503,9 @@ var WH = (function () {
     var s = e.seat, p = P(G, s);
     gainMoney(G, s, incomeOf(G, s), 'appeal income');
     gainMoney(G, s, kioskIncome(G, s), 'kiosk income');
-    p.left.forEach(function (c, i) { if (p.leftUsed[i] && c === 'inc3') gainMoney(G, s, 3, 'uncovered income space'); });
+    gainMoney(G, s, kitchenIncome(G, s), 'garden kitchen');
+    gainMoney(G, s, kioskLane(G, s), 'kiosk lane');
+    p.left.forEach(function (c, i) { if (p.leftUsed[i] && /^(inc3|inccp|tuck2)$/.test(c)) bonus(G, s, c, 'uncovered income space'); });
     FX.income(API, G, s);
   } };
   H.breakEnd = { auto: function (G, e) {
@@ -641,7 +694,7 @@ var WH = (function () {
     else if (b.occ) { b.an.push(a.id); b.flock = (b.flock || []).concat([a.id]); }
     else {
       b.occ = true; b.an.push(a.id);
-      if (mapInfo(p).m.ability === 'tower' && M.adjOf(p.map, b.cells, 'T').length) gainAppeal(G, s, 2, 'lookout tower');
+      if (powerOn(p, 'tower') && M.adjOf(p.map, b.cells, 'T').length) gainAppeal(G, s, 2, 'lookout tower');
     }
     p.zoo.push(a.id);
     log(G, s, 'plays ' + a.name, 'paid ' + cost);
@@ -921,7 +974,7 @@ var WH = (function () {
   FX.install(API);
 
   return { newGame: newGame, legal: legal, apply: apply, flow: flow, toMove: toMove, score: score, vp: function (G, s) { return vpOf(G.pl[s]); }, isOver: function (G) { return G.over; },
-    clone: clone, view: view, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, finalPoints: finalPoints, legalPlacements: legalPlacements,
+    clone: clone, view: view, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, kitchenIncome: kitchenIncome, kioskLane: kioskLane, mapPower: function (G, s) { return mapPower(P(G, s)); }, finalPoints: finalPoints, legalPlacements: legalPlacements,
     animalCost: animalCost, reqOk: reqOk, homes: homes, sponsorOk: sponsorOk, projectSlots: projectSlots, donationCost: donationCost, feasible: feasible,
     folderMax: folderMax, finish: finish, KINDS: KINDS, CARD: CARD, DATA: D, MAP: M, API: API };
 })();

@@ -106,14 +106,15 @@ var WHW = (function () {
       'You win if your final score is 0 or more.'
     ] },
     { h: 'Components', p: [
-      '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards, 3 university kinds, 5 partner zoos, 9 bonus tiles and 4 zoo maps.',
+      '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards, 3 university kinds, 5 partner zoos, 9 bonus tiles and 10 zoo maps.',
       'The zoo deck is the animal, sponsor and non-starting project cards together (212 cards).'
     ] },
     { h: 'Setup', p: [
       'Everyone starts with 25 money, 0 conservation and reputation 1. Appeal starts at 0, 1, 2 or 3 by seat.',
       'Everyone has 1 active helper (4 at most). One Animals card goes in slot 1 of your action row; the other cards are shuffled into the rest.',
       'Draw 8 cards and keep 4. Take 2 final scoring cards. The display has 6 cards. Put 3 base projects out (4 with 4 players).',
-      'With 2 players, three base project levels and the left donation column are not used. Map A starts with a kiosk and an empty size-3 enclosure.'
+      'With 2 players, three base project levels and the left donation column are not used. Zoo map: you are dealt two of the eight special maps and keep one, before you see your cards. The first-game map starts with a kiosk and an empty size-3 enclosure.',
+      'What each special map does follows the published rules. How its spaces lie and which small bonuses are printed on it is our own drawing.'
     ] },
     { h: 'Map bonus spaces', bonus: true }
   ];

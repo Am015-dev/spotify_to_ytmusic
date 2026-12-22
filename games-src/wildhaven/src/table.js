@@ -237,11 +237,12 @@ var WHT = (function () {
   }
   function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
   // review 8: a printed space answers a tap with what it is (the sentence line, <= 10 words)
-  var SPACE = { x: 'X-token space: build over it to take one', m5: 'Coin space: build over it for 5 money', card: 'Card space: build over it to take a card', rep: 'Shield space: build over it for reputation', worker: 'Helper space: build over it for a helper', cp: 'Leaf space: build over it for conservation', upgrade: 'Upgrade space: build over it to upgrade a card', inc3: 'Income space: more money at closing time' };
+  var SPACE = { x: 'X-token space: build over it to take one', m5: 'Coin space: build over it for 5 money', card: 'Card space: build over it to take a card', rep: 'Shield space: build over it for reputation', worker: 'Helper space: build over it for a helper', cp: 'Leaf space: build over it for conservation', upgrade: 'Upgrade space: build over it to upgrade a card', inc3: 'Income space: more money at closing time', m2: 'Small coin: build over it for 2 money', kiosk: 'Kiosk space: build over it for a free kiosk', patron: 'Patron space: build over it to find a sponsor card' };
   function spaceWord(G, cell) {
     var p = G.pl[WHP.seat()], c = WH.MAP.info(p.map).cells[cell]; if (!c) return '';
     if (/\d/.test(c.t)) return 'Locked: upgrade your Build card to build here';
     if (c.bonus && !(p.got && p.got[cell])) return SPACE[c.bonus] || '';
+    if (/[TOKHI]/.test(c.t)) return WHR.mapInfo(p.map).text + (/[HI]/.test(c.t) ? (WH.mapPower(G, WHP.seat()).on ? ' Connected.' : ' Not connected yet.') : '');
     if (c.t === 'R') return 'Rocks: rock-loving animals need a pen beside them';
     if (c.t === 'W') return 'Pond: water animals need a pen beside it';
     return '';
@@ -268,7 +269,7 @@ var WHT = (function () {
   function lift(id, fn, picked) {
     WHP.zoom(id);
     var z = document.querySelector('.gx-drawer.on .wh-zoom'); if (!z) return;
-    var k = (top(WHP.game()) || {}).k;
+    var k = WHP.plan().dock ? 'sell' : (top(WHP.game()) || {}).k;
     if (!fn) { var w = k === 'sponsors' && mineNow() && WHP.sponsorWhy(id); if (w) z.insertBefore(el('p', 'wht-nowhy', w), z.firstChild); return; }
     var b = el('button', 'wht-liftgo wht-pulse', picked && (k === 'keep' || WHP.plan().pickDrop) ? 'Put it back' : (LIFT[k] || 'Play this card'));
     b.type = 'button'; b.setAttribute('data-gx-primary', '1');
@@ -289,10 +290,11 @@ var WHT = (function () {
     if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
     if ((x = t.closest('[data-tok]'))) { stop(); var f = TOK[+x.getAttribute('data-tok')]; if (f) { sfx('knock'); f(); } return; }
     if ((x = t.closest('[data-deck]'))) { stop(); if (DECK) { sfx('slide'); DECK(); } else shake(x); return; }
-    if ((x = t.closest('[data-chip]'))) { stop(); var ch = (P.chips || []).filter(function (c) { return c.b === x.getAttribute('data-chip'); })[0]; if (ch) { sfx('select'); ch.fn(); } else shake(x); return; }
+    if ((x = t.closest('[data-chip]'))) { stop(); if (window.WHL && WHL.tapPen && WHL.tapPen(x.getAttribute('data-chip'))) { shake(x); return; } var ch = (P.chips || []).filter(function (c) { return c.b === x.getAttribute('data-chip'); })[0]; if (ch) { sfx('select'); ch.fn(); } else shake(x); return; }
     if ((x = t.closest('[data-xd]'))) { stop(); var u = WHP.ui(); if (P.xstep && P.xstep.x < P.xstep.max) { u.x = (u.x || 0) + 1; sfx('clack'); WHP.set(u); } else if (P.xstep && u.x > P.xstep.min) { u.x = P.xstep.min; sfx('clack'); WHP.set(u); } else shake(x); return; }
     if ((x = t.closest('[data-act]'))) {
       var k = x.getAttribute('data-act'), U = WHP.ui();
+      if (window.WHL && WHL.tapAct && WHL.tapAct(k)) { stop(); return; }
       if (U.act === k && P.primary) { stop(); sfx('slide'); P.primary.fn(); return; }
       if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(why(G, k)); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'Finish this step before another card'); return; }
       sfx('slide'); return;   // play.js plays it (one tap) and re-renders
@@ -655,10 +657,11 @@ var WHT = (function () {
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     var L = window.WHL && WHL.cur && WHL.cur(); if (L && WHL.say && WHL.say()) return 'Lesson: ' + (L.short || L.title);   // the coach bubble on the target says the step (review r6: the generic line pointed at blank slots)
+    if (P.dock) return P.prompt;
     if (k === 'keep') return P.keepWhy || (P.primary ? 'Keep the marked cards, or choose your own' : 'Pick your starting cards, then tap Keep');
     if (k === 'turn' && !U.act) {
-      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : G.turn < 2 * G.n ? (narrow() ? 'Most points wins: pick a card, 5 is best' : innerHeight < 900 ? 'Most points wins: pick a card, slot 5 is strongest' : 'Most appeal plus conservation wins. Pick a card: slot 5 is strongest') : 'Your turn: pick a card, slot 5 is strongest'; }
-      if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card: bigger number, stronger action';
+      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : G.turn < 2 * G.n ? 'Pick a card. Its number is its strength this turn' : 'Your turn: the number is the strength of the card'; }
+      if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card. Its number is its strength this turn';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
       if (a === 'build') return an ? 'Pick Build: your animal needs a pen' : 'Pick Build: animals need a pen first';
@@ -667,6 +670,7 @@ var WHT = (function () {
       if (a === 'assoc') return 'Pick Association: send a helper for rewards';
       return 'Pick an action card to play';
     }
+    if (k === 'handLimit') { var hl = p.hand.length - p.handLimit, bb = G.breakBy; return 'Break!' + (bb != null && !G.solo ? (bb === H ? ' You' : ' ' + who(G, bb)) + ' filled the track:' : '') + ' discard ' + numw(Math.max(1, hl)); }
     if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, p.hand.length - p.handLimit); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Tap the card you want to discard'; }
     if (k === 'turn' && U.act) return 'Tap Play to use ' + ACT[U.act] + ' now';
     if (P.step === 2 && P.ghost && P.ghost.length && P.primary) return k === 'animals' ? 'Tap the lit pen to place it' : 'Tap the lit spot to build';
@@ -692,7 +696,7 @@ var WHT = (function () {
   }
   function mineNow() { var G = WHP.game(), t = top(G); return !!(G && t && !G.over && !WHP.state().ai && !(G.seats[t.seat] && G.seats[t.seat].ai)); }
   function setNews(t, ms, force) { if (DIET && !force && mineNow()) return;   // diet: on your turn the sentence says what to do, never a recap
-    news = { t: fit(t), until: Date.now() + (ms || 3000) * slow, force: !!force }; clearTimeout(newsT); newsT = setTimeout(function () { if (WHP.game()) WHP.render(); }, (ms || 3000) * slow + 30); if (R.line) { R.line.textContent = news.t; R.line.classList.add('wht-news'); } }
+    news = { t: force ? String(t) : fit(t), until: Date.now() + (ms || 3000) * slow, force: !!force }; clearTimeout(newsT); newsT = setTimeout(function () { if (WHP.game()) WHP.render(); }, (ms || 3000) * slow + 30); if (R.line) { R.line.textContent = news.t; R.line.classList.add('wht-news'); } }
 
   // ------------------------------------------------------------------ motion: FLIP every keyed piece from where it was
   function rects() { var o = {}; if (!root) return o; root.querySelectorAll('[data-k]').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) o[e.getAttribute('data-k')] = r; }); root.querySelectorAll('[data-rk]').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) o['@' + e.getAttribute('data-rk')] = r; }); o.__view = view; return o; }
