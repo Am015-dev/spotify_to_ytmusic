@@ -183,7 +183,7 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
 | short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Three pencil jobs (68-70) | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
-| short-fuse | Pair job for two (71) | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| short-fuse | Pair job for two (71) | 2 of 2 | 6 of 7 | 0 | 1 | 0 | 0 | incomplete |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
 | short-fuse | Upright wires and end wires kit | 0 of 19 | 0 of 15 | 0 | 0 | 23 | 11 | not started |
 | stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
