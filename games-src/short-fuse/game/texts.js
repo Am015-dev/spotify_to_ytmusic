@@ -70,7 +70,8 @@ const BRIEFS={
 67:'A sloppy bomb builder left the labels on. Two reds on every rack, and everybody knows which.',
 68:'Two builders pulled at one fuse. Every pair of numbers pulls it one way or the other.',
 69:'Five ribbons of numbers, each wound up tight. Start at the left end of any of them.',
-70:'The wiring plan is only half drawn. You hold the pencil.'};
+70:'The wiring plan is only half drawn. You hold the pencil.',
+71:'One bomb, two people, no words. The heart says where to look.'};
 const BOXES=[[1,3,'Boot camp'],[4,8,'Field days'],[9,19,'Box 1: trouble in town'],[20,30,'Box 2: strange days'],[31,42,'Box 3: crew games'],[43,54,'Box 4: deep trouble'],[55,66,'Box 5: the final season']];
 // short name + icon + one line for each job rule (the job card shows these as visual chips)
 const RULE_DOC={
@@ -114,6 +115,7 @@ const RULE_DOC={
  dialGrid:['fuse','Tug of war','Each cut pair ticks a box. A full pair burns a step or turns the fuse back. Never turn it past its start.'],
  leftRight:['order','Left to right','Only the first open box of a row may be cut. A full row opens a break cup: pass, and name who goes next.'],
  linkMap:['map','Loose ends','Cut only numbers in a pair linked to the start. A full pair gives you one more link.'],
+ hearts:['star','Two hearts','Point only at the stand with your partner\'s heart. After your turn you may move your own.'],
  markedReds:['bomb','Marked reds','Two reds on every stand. The red coins beside it say where: a 2 is red 2.5. Never point there.'],
  unlimitedDD:['probe','Probe party','Every Twin Probe works every turn.'],
  robotLine:['robot','Robot guide','Move the robot forward along the number line. Then cut the value under it.'],
