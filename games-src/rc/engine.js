@@ -15,7 +15,7 @@ const CARD={};for(const c of [...EVENTS,...WRECKS,...ADVENTURES,...MYSTERIES])CA
 const BEAST={};for(const b of BEASTS){BEAST[b.k]=b}
 const cname=k=>(CARD[k]||BEAST[k]||{}).n||k;
 const TYPES=['threat','hunt','build','gather','explore','camp','rest'];
-const TNAME={threat:'Face a threat',hunt:'Hunt',build:'Build',gather:'Gather',explore:'Explore',camp:'Tidy the camp',rest:'Rest'};
+const TNAME={threat:'Face a threat',hunt:'Hunt',build:'Build',gather:'Gather',explore:'Explore',camp:'Tidy the camp',rest:'Rest',special:'Explore'};
 const RES=['food','pfood','wood','fur'];const RNAME={food:'food',pfood:'dry food',wood:'wood',fur:'fur'};
 // ---------- setup ----------
 function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);
@@ -226,9 +226,9 @@ FN.inaccess=fr=>{const o=MAP[G.camp.pos].adj.filter(p=>tileAt(p)).map(p=>({l:`Pl
 FN.down=fr=>makeDown(fr.p,'ev');
 function makeDown(p,why){const m=G.map[p];m.down=why;m.tok={};m.exh={};lg(`Place ${p+1} is cut off and turned face down.`,'bad');if(p===G.camp.pos){G.over={win:false,why:'The camp was cut off.'};lg('The camp itself is lost!','bad')}}
 FN.moveCamp=fr=>{const o=MAP[G.camp.pos].adj.filter(p=>tileAt(p)&&!G.map[p].fog).map(p=>({l:`Move to place ${p+1} (${tileAt(p).terr}${tileAt(p).shelter?', natural shelter':''})`,frames:[{f:'fn',k:'doMove',p}]}));
-  if(!fr.forced)o.push({l:'Stay where you are',frames:[]});
+  const must=!fr.forced&&SC().mustMove&&SC().mustMove();if(!fr.forced)o.push({l:'Stay where you are',d:must?'The lava takes the camp at dawn and we lose.':undefined,frames:[]});
   if(!o.length){if(fr.forced){lg('There is nowhere to move the camp.','bad');for(const c of living())wound(c,1,'no place to move the camp')}return}
-  ask('team',fr.forced?'The camp must move. Where to?':'Move the camp?',o,{kind:'move'})};
+  ask('team',fr.forced?'The camp must move. Where to?':must?'Lava comes to our camp at dawn. Where do we move?':'Move the camp?',o,{kind:'move'})};
 FN.doMove=fr=>{const built=G.camp.shelter;G.camp.moved={roof:G.camp.roof,pal:G.camp.pal};
   if(built){G.camp.roof=Math.floor(G.camp.roof/2);G.camp.pal=Math.floor(G.camp.pal/2)}else{G.camp.roof=0;G.camp.pal=0}
   // camp tokens (+1 wood/food from items) move with the camp
@@ -241,6 +241,10 @@ function drawDisc(ctx){if(!G.discs.length)return;const k=G.discs.shift();if(G.ke
 function discName(k){const d=DISCS[k];if(d.sc!=null)return SCENARIOS[G.scen].finds[d.sc].n;return d.n}
 function discValue(k){return {larvae:3,fallentree:2,goat:2,machete:3,poison:3,thorns:3,tobacco:3,treasure:2,veggies:2,herbs:2,healherbs:3,candles:2,leaves:2}[k]||3}
 // use a token: returns true if it had an effect
+// finds that wait for their moment (find.hold): the engine offers or uses them by itself, they are never "used" while planning
+const holdOf=k=>{const d=DISCS[k];return d&&d.sc!=null?SCENARIOS[G.scen].finds[d.sc].hold:null};
+const heldAt=h=>G.own.findIndex(o=>!o.fut&&holdOf(o.k)===h);
+function useHeld(h){const i=heldAt(h);if(i<0)return false;lg(`Used: ${discName(G.own[i].k)}.`);G.own.splice(i,1);return true}
 function useDisc(i,auto){const o=G.own[i];if(!o||o.fut)return false;const k=o.k,d=DISCS[k];const ctx={};
   if(d.pot&&!has('pot'))return false;
   const rm=()=>G.own.splice(G.own.indexOf(o),1);
@@ -263,7 +267,7 @@ function invWhy(k,forC){const I=invReq(k);if(!I)return 'unknown';if(has(k)&&!I.m
   if(I.t&&!ex.has(I.t))return `needs ${I.t} explored`;for(const it of I.it||[])if(!has(it))return `needs ${(INVENTIONS[it]||{}).n||it}`;
   if(I.kind==='personal'&&forC&&forC.k!==I.owner)return `only the ${CHARS[I.owner].n} can make it`;
   if(I.kind==='personal'&&!G.chars.some(c=>c.k===I.owner&&!c.dead))return 'nobody here can make it';
-  return null}
+  return SC().invWhy&&SC().invWhy(k)||null}
 function invCost(k){const I=invReq(k);return I.alt?I.alt[0]:(I.r||{})}
 // defer: an item made during the Action phase goes to the future space; it works from the end of the phase (rulebook: Building)
 function completeInv(k,builder,free,defer){const I=invReq(k);if(I.multi){SC().built&&SC().built(k,builder);return}
@@ -286,8 +290,13 @@ FN.mystery=fr=>{const sp=fr.spec;if(fr.stop)return finishMys(fr);
   if(!ok){lg(`Mystery: ${m.n} (${m.type}) is put back.`);fr.back=(fr.back||[]).concat(k);push(fr);return}
   beat('mystery',{card:k});lg(`Mystery: ${m.n} (${m.type}).`,m.type==='treasure'?'good':'bad');fx('mystery');
   if(m.type==='treasure')fr.got.push(k);
-  if(m.stop)fr.stop=1;
-  const ctx=Object.assign({},fr.ctx,{card:k});push(fr);
+  push(fr);const h={trap:'skipTrap',creature:'skipCreature'}[m.type],hi=h?heldAt(h):-1;
+  if(hi>=0){const n=discName(G.own[hi].k);ask(fr.ctx.actor>=0?fr.ctx.actor:'team',`${m.n} (${m.type}): use the ${n}?`,[{l:`Use the ${n}`,d:'This card then does nothing.',frames:[{f:'fn',k:'mysSkip',h,card:k}]},{l:'Face it',d:cap(plain0(opsText(m.ops)))||'Nothing happens now.',frames:[{f:'fn',k:'mysDo',card:k}]}],{kind:'mysskip',card:k});return}
+  FN.mysDo({card:k})};
+const plain0=t=>typeof plain==='function'?plain(t):t;
+FN.mysSkip=f=>{useHeld(f.h);G.mys.disc.push(f.card)};
+// the drawn card does what it says; the search it belongs to is the frame on top of the stack
+FN.mysDo=f=>{const k=f.card,m=CARD[k],fr=G.stk[G.stk.length-1];if(m.stop)fr.stop=1;const ctx=Object.assign({},fr.ctx,{card:k});
   if(m.keep)G.kept[k]=m.uses||1;else if(m.shuffle){G.ev.deck.push(k);shuffle(G.ev.deck)}else if(!m.keep)G.mys.disc.push(k);
   ops(m.ops,ctx)};
 function finishMys(fr){if(fr.back){G.mys.deck.push(...fr.back);shuffle(G.mys.deck)}if(G.mysLost){G.mysLost=0;for(const k of fr.got){if(G.kept[k]){delete G.kept[k];lg(`${cname(k)} falls through the trapdoor.`,'bad')}}}}

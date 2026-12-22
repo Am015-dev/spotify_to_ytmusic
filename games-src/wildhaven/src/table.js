@@ -512,9 +512,9 @@ var WHT = (function () {
   // the two score tokens: the same picture as on cards, tracks and in the rules, with the number beside it
   function scoreTok(kind, n) { var i = el('i', kind === 'appeal' ? 'wht-tka' : 'wht-tkc'); i.appendChild(WHR.ic(kind)); i.appendChild(document.createTextNode(String(n))); return i; }
   function drawSeats(G, P) {   // one small board per player (marker, name, zoo, appeal and conservation tokens); laptop: the rivals' parks lie here large, yours is the middle
-    var S = R.seats; S.innerHTML = ''; S.setAttribute('data-n', G.n); S.hidden = G.n < 2; if (S.hidden) return;
+    var S = R.seats; S.innerHTML = ''; S.setAttribute('data-n', G.n); S.hidden = G.n < 2 && !(pcBig() && window.WHM && WHM.full(G)); if (S.hidden) return;   // solo on a laptop: no other zoo, but the shared middle still lies there
     var H = WHP.seat(), t = top(G), shown = view === 'rival' ? rseat : H;
-    for (var s = 0; s < G.n; s++) {
+    for (var s = 0; s < (G.n < 2 ? 0 : G.n); s++) {
       var p = G.pl[s], b = el('button', 'wht-seat' + (s === shown ? ' wht-on' : '') + (t && t.seat === s && !G.over ? ' wht-turnnow' : '')); b.type = 'button'; b.setAttribute('data-seat', s); b.style.setProperty('--sc', SEATC[s]);
       b.setAttribute('aria-label', (s === H ? 'Your zoo' : who(G, s) + "'s zoo") + ': appeal ' + p.appeal + ', conservation ' + p.cons + (s === shown ? ' (in the middle of the table)' : ' (tap to look)'));
       var nb = el('span', 'wht-seatnm'); nb.appendChild(el('i', 'wht-seatmk wht-mk' + s)); nb.appendChild(el('b', '', pcBig() ? parkName(G, s) : s === H ? 'You' : who(G, s))); b.appendChild(nb);
