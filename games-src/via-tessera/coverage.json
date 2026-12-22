@@ -664,36 +664,36 @@
     {
      "what": "Twin Coasts map: cities (A 7, B 8, C 10)",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
+     "ours": 25,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Twin Coasts map: regions",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Twin Coasts map: harbour towns with an anchor",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Narrow Island map: cities (A 7, B 8, D 5)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Narrow Island map: regions",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "PHOTO"
     }
    ],
@@ -702,40 +702,40 @@
      "rule": "30 city tokens in play",
      "change": "Twin Coasts: no D tokens. Narrow Island: no C tokens",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: coasts: 25 cities, letters 7,8,10,0; narrow: 20 cities, letters 7,8,0,5",
      "source": "BOOK"
     },
     {
      "rule": "Cart and ship start in the capital",
      "change": "Twin Coasts: the ship waits; it comes into play in the first harbour town you build in",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Twin Coasts: the cart starts, the ship waits; the first harbour house brings the ship there",
      "source": "BOOK"
     },
     {
      "rule": "Carts use roads only",
      "change": "Twin Coasts: a dashed crossing over the strait, 1 step, never stop on it",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Twin Coasts: carts cross the strait for 1 step, never stop on it",
      "source": "BOOK"
     },
     {
      "rule": "Governor: coins on all markers",
      "change": "Narrow Island: 2 more coins",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Narrow Island: taxes pay 2 coins more",
      "source": "BOOK"
     },
     {
      "rule": "Salt",
      "change": "On both maps 1 token of each letter becomes the salt city of that letter",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: coasts / narrow with salt: 1 salt city per letter",
      "source": "BOOK"
     }
    ]
@@ -781,22 +781,22 @@
     {
      "what": "Great River map: cities (A 7, C 10, D 5)",
      "published": 22,
-     "ours": 0,
-     "state": "missing",
+     "ours": 22,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Great River map: special squares (incense, gold)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bull Island map: cities (A 7, B 8, D 5)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "PHOTO"
     }
    ],
@@ -805,56 +805,56 @@
      "rule": "One piece per line",
      "change": "Great River: any number of ships share a sea lane",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: ships share a lane",
      "source": "BOOK"
     },
     {
      "rule": "Governor: a region produces",
      "change": "Great River: the region with the flood marker gives 1 grain more; the marker moves one region down the river, from the last back to the first",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: the flood gives 1 grain and moves down the river; from the last region back to the first",
      "source": "BOOK"
     },
     {
      "rule": "Ships move everywhere",
      "change": "Great River: the eastern sea is not joined to the river; ships come there only with a Settler",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: the eastern sea is not joined to the river",
      "source": "BOOK"
     },
     {
      "rule": "Pieces stay on lines",
      "change": "Great River: a ship next to the incense or gold square goes onto it at the end of your Builder turn, 1 per player and square, and stays; 7 points each",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: one ship per player goes onto the incense square, 7 points; never moves again",
      "source": "BOOK"
     },
     {
      "rule": "Governor",
      "change": "Great River: a ship on incense brings its owner 5 coins whenever anybody makes one of the three eastern regions produce",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: incense pays 5 coins when anybody rules a region of the eastern sea",
      "source": "BOOK"
     },
     {
      "rule": "Bonus good of a region",
      "change": "Bull Island: the one-city region gives a bonus good of your choice; its marker lies coin side up until coins are taken",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Bull Island: a bonus good of your choice; its marker lies there coin side up; taxes take the marker away",
      "source": "BOOK"
     },
     {
      "rule": "Governor: coins on all markers",
      "change": "Bull Island: 2 more coins",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Bull Island: taxes pay 2 coins more",
      "source": "BOOK"
     }
    ]

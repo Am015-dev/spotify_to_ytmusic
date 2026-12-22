@@ -67,3 +67,6 @@ Rivals differ only in how well they play (`setup.skills`, a scale j0 to j100 in 
 | 15 The Lamp (boss) | 59 % | 44 % | 23 % | 56, 58 |
 
 A person who learns on the way does better than this fixed beginner; how much is not measured.
+
+## Where the boxes could come in (a note only: nothing of the journey is changed)
+- New finds and leaders (x4): the finds from stop 4 (Market Day), one's own leader from stop 7 (Three Camps), when the base turn is known. The Ape stairs would suit stop 11, the Fire mountain stop 13, the red moon stop 14.

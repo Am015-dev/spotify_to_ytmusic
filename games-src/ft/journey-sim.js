@@ -1,7 +1,7 @@
 // The Journey measured: a sensible beginner (bot 'pbeg', test/jsim.js) plays every stage on the real engine, headless, seeded, on all cores.
 //   node journey-sim.js [games=100] [stops|extras|all|1,6,14]  win rate on Easy, Medium, Hard, points of the beginner and the best rival on Medium; writes journey-sim.json
 //   node journey-sim.js tune [games=100] [stops|extras|all]   finds how well the rivals must play for the wanted win rate and writes J_SKILL into src/journey.js
-//   node journey-sim.js perks [games=200]                     what each thing from the camp does to the win rate (nobody should start ahead)
+//   node journey-sim.js perks [games=200]                     what each thing from the camp that is not just coins does to the win rate (nobody should start ahead)
 const {fork}=require('child_process'),os=require('os'),fs=require('fs'),J=require('./src/journey.js');
 const WANT=[83,81,80,78,76,73,73,72,70,69,67,63,64,62,61,59,58,54,54,53,51,49,46,40];   // Medium, stop 1 to 24, in percent
 const want=(st,lv)=>{const m=WANT[st.stop>=0?st.stop:J.jStopOf(st.id)]-(st.stop>=0?0:2);return lv==='easy'?Math.min(96,m+15):lv==='hard'?m-15:m};
@@ -25,7 +25,7 @@ async function tune(N,which){const S=pick(which),T=J.J_SKILL.map(r=>r.slice()),X
     J.J_LEVELS.forEach((lv,i)=>{const w=want(st,lv);let s=w>=y[0]?0:100;for(let k=0;k<X.length-1;k++)if(y[k]>=w&&w>y[k+1]){s=X[k]+(X[k+1]-X[k])*(y[k]-w)/(y[k]-y[k+1]);break}T[st.id-1][i]=Math.round(s)});
     console.log(st.id,'stop',st.stop+1,'curve',y.map(v=>Math.round(v)).join(' '),'->',T[st.id-1].join(' '))}));
   const f=__dirname+'/src/journey.js';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/^const J_SKILL=.*?\];(?= \/\/)/m,'const J_SKILL='+JSON.stringify(T)+';'))}
-async function perks(N){for(const id of [57,98]){const b=await run({id,n:N,o:{level:'medium'}});console.log('stage',id,'without',pc(b.win));for(const [k,r] of await Promise.all(J.J_PERKS.map(async p=>[p,await run({id,n:N,perks:[p.id],o:{level:'medium'}})])))console.log('  '+k.id.padEnd(9),pc(r.win),J.jPerkText(k))}}
+async function perks(N){for(const id of [57]){const b=await run({id,n:N,o:{level:'medium'}});console.log('stage',id,'without',pc(b.win));for(const [k,r] of await Promise.all(J.J_PERKS.filter(p=>p.w!==p.e.coins&&!p.e.rival).map(async p=>[p,await run({id,n:N,perks:[p.id],o:{level:'medium'}})])))console.log('  '+k.id.padEnd(9),pc(r.win),J.jPerkText(k))}}
 if(process.argv[2]==='--child')child();
 else if(require.main===module){const a=process.argv.slice(2),k=/^(tune|perks)$/.test(a[0])?a.shift():'',N=+a[0]||(k==='perks'?200:100),t0=Date.now();(k==='tune'?tune(N,a[1]):k==='perks'?perks(N):measure(N,a[1])).then(()=>{stop();console.log('seconds',Math.round((Date.now()-t0)/1000))})}
 module.exports={run,stop,want};

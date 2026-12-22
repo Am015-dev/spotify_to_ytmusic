@@ -129,7 +129,7 @@
       { sp: [sp({ tablet: 1, arrow: 2 }, [0, 1])], g: [{ fear: 1 }, { fear: 1 }], n: [{ beat: 1 }] },
       { sp: [sp({ jewel: 2 }, [0])], g: [], n: [] }
     ] };
-  T.add({ item: I, art: A, guard: GU, s1: S1, s2: S2, idol: ID, help: AS, cards: LC });
+  T.add({ item: I, art: A, guard: GU, s1: S1, s2: S2, idol: ID, help: AS, cards: LC }, 'x4');
   var ids = function (L) { return L.map(function (r) { return r[0]; }); };
   V.X4 = { ITEMS: ids(I), ARTS: ids(A).slice(0, 11), GUARDS: ids(GU), S1: ids(S1), S2: ids(S2), IDOLS: ids(ID), HELPERS: ids(AS).slice(0, 3), SWAP: { 'twin-idols': 'twin-idols2', 'h-digger': 'h-digger2' }, CARDS: Object.keys(LC) };
   V.LEAD = LEAD; V.LEADS = Object.keys(LEAD); V.RIT = RIT; V.BIRD = BIRD; V.SNACK = SNACK; V.CASE = CASE; V.CLIMBS = { mimic: MIMIC, ember: EMBER };
