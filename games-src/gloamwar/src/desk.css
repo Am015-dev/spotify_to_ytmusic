@@ -247,3 +247,7 @@ body.gwp #t2mat.hl { cursor: pointer; } body.gwp #t2mat.hl .t2say::after { conte
 .trsheet .phdo[disabled] { opacity: .55; } .trsheet .trf.on { background: rgba(190, 140, 40, .22); }
 @media (orientation: landscape) { html body.gwp #phSheet #dkTroop:not([hidden]) { grid-area: 2 / 2; } body.trow #dkAim { display: none; } }
 @media (orientation: portrait) { body.trow :is(#dkObj, #t2tray) { display: none !important; } #dkTroop { order: 2; } .trf { width: 40px; height: 56px; } .trf:has(b) { width: 49px; height: 68px; } .trf:has(b) svg { height: 52px; } body.trow #dkAim { display: none !important; } }
+/* cards: every sentence of a card is printed in full and large enough on both sizes (cards.js) */
+#t2zoom .card.face .ctype, #t2zoom .card.face .cdeck, #t2zoom .card.face .cb, #t2zoom .card.face .cb b, #t2zoom .card.face .cb span { font-size: 14.5px !important; line-height: 1.22; }
+@media (min-width: 900px) { #t2zoom .card.face .ctype, #t2zoom .card.face .cdeck, #t2zoom .card.face .cb, #t2zoom .card.face .cb b, #t2zoom .card.face .cb span { font-size: 16px !important; } body .bcd { width: 176px; height: 214px; } body .bcd i { height: 60px; } }
+@media (max-width: 899px) { body .bcd { width: 164px; height: 136px; } body .bcd i { height: 26px; } body .bcd em { line-height: 1.06; } }

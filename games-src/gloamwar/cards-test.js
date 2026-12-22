@@ -7,7 +7,7 @@ let pass = 0, fail = 0; const done = {}, D6 = W.d6;
 const ok = (c, m) => { if (c) pass++; else { fail++; if (fail < 60) console.log('FAIL', m); } };
 const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + ': got ' + JSON.stringify(a) + ', want ' + JSON.stringify(b));
 const clone = o => JSON.parse(JSON.stringify(o)), EMP = ['gr', 'df', 'au', 'hl', 'va'], COURT = ['pt', 'cv', 'sh'];
-let rolls = [], feed = null; const dice = f => { rolls = []; feed = f; W.d6 = G => { const v = typeof feed === 'number' ? feed : feed.length ? feed.shift() : D6(G); rolls.push(v); return v; }; };
+const dump = {}; let rolls = [], feed = null; const dice = f => { rolls = []; feed = f; W.d6 = G => { const v = typeof feed === 'number' ? feed : feed.length ? feed.shift() : D6(G); rolls.push(v); return v; }; };
 const ge = (n, need) => rolls.slice(0, n).filter(x => x >= need).length;
 // ---- positions
 function base(seed) { const G = W.newGame({ seed: seed || 5 }); G.pend = null; G.phase = 'act'; G.A = {}; G.IN = {}; G.N = {}; G.hand = { D: [], G: [] }; G.ctl = {}; W.NAT_ORDER.forEach(n => { G.R[n] = [20, 12, 10]; G.dead[n] = [0, 0, 0]; }); return G; }
@@ -23,6 +23,7 @@ function T(id, pos, check, o) {
   (o.no || []).forEach((f, i) => { const G = base(7); f(G); const s = deal(G, id); ready(G, s, 'E'); ok(!can(G, id), id + ' is offered although its condition does not hold (' + (i + 1) + ')'); });
   (o.rolls || [6, 1, [5, 2, 4, 6, 1, 3, 5, 2, 4, 3]]).forEach((d, i) => {
     const G = base(11 + i); pos(G, i); const s = deal(G, id); ready(G, s, o.face || W.CARD[id].type); if (!can(G, id)) { ok(false, id + ' cannot be played in its position'); return; }
+    if (process.env.EXPORT && !i) (dump[id] = dump[id] || []).push(clone(G));
     const B = clone(G), t0 = sum(G); dice(Array.isArray(d) ? d.slice() : d); W.performMove(G, { t: 'die', i: 0, a: 'card', c: id }); run(G, o.pick, o.stop); W.d6 = D6;
     const r = check(B, G, rolls.slice(), i); ok(!r, id + ' ' + W.CARD[id].n + ' [' + i + ']: ' + r); eq(sum(G), t0, id + ' figures'); done[id]++;
     const inv = W.checkInvariants(G).filter(x => !/^count|^tiles/.test(x)); ok(!inv.length, id + ' ' + inv[0]);
@@ -166,5 +167,6 @@ T('gs24', G => war(G, ['pt']), (B, A) => { const rs = Object.keys(A.A); return V
 // ================================================================ the battle halves
 if (!only || only === 'CB') require('./battle-cards-test.js')({ W, ok, eq, base, put, war, clone, dice, D6, P });
 const miss = W.CARDS.filter(c => (!only || c.deck === only) && !(done[c.id] >= 3)).map(c => c.id); if (only !== 'CB') ok(!miss.length, 'not played three times: ' + miss.join(' '));
+if (process.env.EXPORT) require('fs').writeFileSync(process.env.EXPORT, JSON.stringify(dump));   // the positions, for tools/cards-page.js
 console.log(`cards-test ${only || 'all'}: ${pass} passed, ${fail} failed, ${Object.keys(done).length} cards each at least 3 times`);
 process.exit(fail ? 1 : 0);

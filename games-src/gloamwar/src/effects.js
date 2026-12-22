@@ -64,6 +64,12 @@ function farGo(G, s, m, steps) {
   var w = farWays(G, s, m.from, steps, m.u)[m.to] || []; w.forEach(function (r) { var n = REG[r].nat; if (n && natSide(n) !== s) wake(G, n, 'invaded'); if (isSettle(r) && controller(G, r) !== s && !inAt(G, r)) capture(G, r, s); });
   moveArmy(G, s, m.from, m.to, m.u, m.cs);
 }
+function sepxTo(G, op, list, from) { var lv = op.lvl || Math.max.apply(null, list.map(function (c) { return charLv(G, c, list); })) + (op.extra || 0); return from === 'F' ? walkFrom(G, G.F.loc, G.F.prog + lv, op.siege) : walkFrom(G, from, lv, op.siege); }
+function cardMarchOK(G, m) {   // a march ordered by a card with any part of the army: the way is one the card offers, and nobody is left who may not stay
+  var p = G.pend, s = p.side, op = p.d.cur, a = G.A[m.from], u = m.u, cs = m.cs || []; if (!a || !u || !units(u) || !hasArmy(a, u) || !effectMoves(G).some(function (o) { return o.t === 'mv' && o.from === m.from && o.to === m.to; })) return false;
+  var rest = subArmy(a, u); if (s === 'D' && !units(rest) && leaders(rest) || !belligerentOK(G, u, m.to) || op.o !== 'ride' && units(G.A[m.to]) + units(u) > 10) return false; if (!cs.every(function (c) { return charsAt(G, m.from, s).indexOf(c) >= 0 && CHARS[c].lv > 0; })) return false;
+  return op.comp ? cs.length > 0 : op.o === 'ride' ? cs.indexOf('marshal') >= 0 || !op.c && !!(u.pt && u.pt[2]) : true;
+}
 function groupsAt(G, r) { var cs = compOnMap(G).filter(function (c) { return G.C[c] === r; }); return cs; }
 function walkFrom(G, from, n, siege) {   // like walk() of the engine; siege: the card lets them end in a besieged stronghold of ours
   if (shut(G, from, 'D')) return [from]; var d = dist(from, n, function (x) { return !(REG[x].set === 'strong' && controller(G, x) === 'G') && !shut(G, x, 'D'); }); return Object.keys(d).filter(function (r) { return siege || !shut(G, r, 'D'); });
@@ -159,6 +165,8 @@ function effectMoves(G) { var p = G.pend, d = p.d, op = d.cur, X = OPS[op.o], o 
 function nextOp(d) { d.i++; d.got = []; d.x = null; }
 function effectMove(G, mv) {
   var p = G.pend, d = p.d, op = d.cur, X = OPS[op.o];
+  if (mv.t === 'mv' && !cardMarchOK(G, mv)) return;   // not a march this card allows: the question stays
+  if ((mv.t === 'sep' || mv.t === 'cm') && op.o === 'sepx' && sepxTo(G, op, mv.cs, mv.t === 'sep' ? 'F' : G.C[mv.cs[0]]).indexOf(mv.to) < 0) return;
   if (mv.t === 'eskip') { nextOp(d); if (X.end) X.end(G, d.s, op, d); } else X.take(G, d.s, op, d, mv);
   if (G.pend === p) runEffects(G);
 }
@@ -212,12 +220,12 @@ var OPS = {
   wretchgo: { may: true, opts: function (G) { if (guideOf(G) !== 'wretch') return []; return G.F.hid ? [{ t: 'eopt', v: 'move', w: 'Move the Relic' }] : [{ t: 'eopt', v: 'hide', w: 'Hide the Relic' }]; }, take: function (G, s, op, d, m) { nextOp(d); if (m.v === 'hide') { G.F.hid = true; G.F.tried = true; log(G, 'D', 'The Relic hides', 'company'); } else companyMove(G, true); } },
   // one companion or a group, away from the Relic or (map) already on the board; 'epick' adds one more to the group
   sepx: { opts: function (G, s, op, d) {
-    var out = [], F = G.F, cs = companions(G), g = d.got, go = function (list, from, base) { var lv = op.lvl || Math.max.apply(null, list.map(function (c) { return charLv(G, c, list); })) + (op.extra || 0); return walkFrom(G, from, base + lv, op.siege); };
+    var out = [], F = G.F, cs = companions(G), g = d.got, go = function (list, from) { return sepxTo(G, op, list, from); };
     if (F.road < 0 && cs.length) {
-      if (!g.length || g[0].at === 'F') { var ids = g.map(function (x) { return x.c; }); (g.length ? [ids] : cs.map(function (c) { return [c]; }).concat(cs.length > 1 ? [cs] : [])).forEach(function (l) { go(l, F.loc, F.prog).forEach(function (r) { out.push({ t: 'sep', cs: l, to: r }); }); }); if (cs.length > 2) cs.forEach(function (c) { if (ids.indexOf(c) < 0) out.push({ t: 'epick', c: c, at: 'F', w: (g.length ? 'And ' : 'Group with ') + pickW(c) }); }); }
+      if (!g.length || g[0].at === 'F') { var ids = g.map(function (x) { return x.c; }); (g.length ? [ids] : cs.map(function (c) { return [c]; }).concat(cs.length > 1 ? [cs] : [])).forEach(function (l) { go(l, 'F').forEach(function (r) { out.push({ t: 'sep', cs: l, to: r }); }); }); if (cs.length > 2) cs.forEach(function (c) { if (ids.indexOf(c) < 0) out.push({ t: 'epick', c: c, at: 'F', w: (g.length ? 'And ' : 'Group with ') + pickW(c) }); }); }
     }
-    if (op.map) compOnMap(G).forEach(function (c) { var at = G.C[c], mates = groupsAt(G, at); if (g.length) { if (g[0].at !== at || g[0].c !== c) return; var l = g.map(function (x) { return x.c; }); go(l, at, 0).forEach(function (r) { if (r !== at) out.push({ t: 'cm', c: c, cs: l, to: r }); }); mates.forEach(function (x) { if (l.indexOf(x) < 0) out.push({ t: 'epick', c: x, at: at, w: 'And ' + pickW(x) }); }); return; }
-      go([c], at, 0).forEach(function (r) { if (r !== at) out.push({ t: 'cm', c: c, cs: [c], to: r }); }); if (mates.length > 1) out.push({ t: 'epick', c: c, at: at, w: 'Group with ' + pickW(c) }); });
+    if (op.map) compOnMap(G).forEach(function (c) { var at = G.C[c], mates = groupsAt(G, at); if (g.length) { if (g[0].at !== at || g[0].c !== c) return; var l = g.map(function (x) { return x.c; }); go(l, at).forEach(function (r) { if (r !== at) out.push({ t: 'cm', c: c, cs: l, to: r }); }); mates.forEach(function (x) { if (l.indexOf(x) < 0) out.push({ t: 'epick', c: x, at: at, w: 'And ' + pickW(x) }); }); return; }
+      go([c], at).forEach(function (r) { if (r !== at) out.push({ t: 'cm', c: c, cs: [c], to: r }); }); if (mates.length > 1) out.push({ t: 'epick', c: c, at: at, w: 'Group with ' + pickW(c) }); });
     return out; },
     take: function (G, s, op, d, m) { if (m.t === 'epick') { d.got.push({ c: m.c, at: m.at }); return; } nextOp(d); if (m.t === 'sep') separate(G, m.cs, m.to); else (m.cs || [m.c]).forEach(function (c) { moveChar(G, c, m.to); }); } },
   charmove: { run: function (G, s, op, d) { if (compOnMap(G).some(function (c) { return charTargets(G, c).length; })) G.pend = { h: 'charmove', side: s, d: { done: [], back: G.pend } }; } },
