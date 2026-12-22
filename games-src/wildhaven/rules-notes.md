@@ -63,11 +63,12 @@ nobody reached 10), sponsor end effects. Tie: most project supports.
 Solo: no break marker; 27 turns in rounds 7,6,5,4,3,2 with a break after the first five (each blocks the lowest donation); win at score >= 0.
 
 ## HOUSE / UNVERIFIED points (be honest)
-- UNVERIFIED Sting (-1 strength on next use) and Squeeze (-1 strength, no X-tokens on that card); victim picks the card. Double = action twice (FAQ quote of glossary, so verified).
-- HOUSE map layouts, bonus hex icons, left-edge bonus order for all 10 maps (`pub:"ability"` in the data = only the power is published); building shapes (standard, special and the 15 unique buildings).
+- Sting, Squeeze, Trance, Swipe follow the published icon sheet (table "Tokens" below); two readings of ours: Sting with less than 2 money pays what is there, and
+  a tie for the highest appeal has no target.
+- HOUSE map B (River Bend): spaces are ours on the published grid, no public picture of that board was found. HOUSE shapes of the 15 unique buildings of the sponsors.
 - HOUSE hidden sponsor lines: research archive now takes 1 card; patronage cards pay their income once when played; water engineer /
   stone surveyor pay 1 per covered space already next to water/rock when played. Reputation requirement 3 (6 for the three pledge cards),
-  appeal requirement 20 where the source hides the number.
+  the six sponsors with an appeal limit now read "at most 25 appeal", as on the published icon sheet (before: at least 20, wrong).
 - HOUSE breeding projects: level needs 3/2/1 animals of the category whose continent matches one of your partner zoos.
 - HOUSE non-base projects give no extra card-play bonus (source lacks it). Bonus tile set: x3, enc3, card3, m10, mult, uni, zoo, upgrade, rep2.
 - HOUSE solo: Sting/Squeeze do nothing; Swipe takes 1 card in range; Trance uses one of your own slot 1-3 cards.
@@ -91,9 +92,29 @@ Solo: no break marker; 27 turns in rounds 7,6,5,4,3,2 with a break after the fir
 | J patrons | 3 spaces: turn cards over until a sponsor; all covered: sponsors 1 level lower, also when paid | missing | same | glossary, FAQ |
 | Left-edge income spaces | pay at once AND at every break | only at the break | both | rule book, FAQ |
 | Beginner maps | 1 conservation at once and at every break on the left edge | 3 money at the break | same | shop review |
-Still ours: where the hexes, rocks, water, locked and bonus spaces lie, and the order and mix of the other left-edge bonuses. Not built: extra bonuses some
-maps print for the last helper, partner zoos or universities (found only as "certain maps", without a list).
+Evening of 22 Dec: the boards themselves. Grid of 9 columns, 7 and 6 spaces in turn, 58 spaces, hexes flat side up (before: our own shapes).
 
+| Point | Published | Ours before | Ours now | Source kind |
+|---|---|---|---|---|
+| Terrain, water, rock, locked and bonus spaces of A, C to J | nine printed boards | our own layouts | copied space by space | A: rule book pages at full size; C, D, F to J: large board pictures on a public hobby blog; E: an annotated picture there |
+| Printed left edge, 7 bonuses per board | differs per board | our order and mix | as printed, drawn at the edge of the map | same pictures, order checked with the rule book page for A |
+| Extra bonus for the last helper, 2nd to 4th partner zoo, 2nd and 3rd university | on the eight special boards | missing | built, shown beside the map | pictures; sum of 3 per board agrees with a public article |
+| E lake | the 11 spaces around the lake pay 2 money | amount was a guess | the same 2 money, now read from the picture | picture (11 spaces = exactly the neighbours of the lake) |
+| Special pens: petting yard, reptile house, aviary | printed shapes | our shapes | as printed | rule book |
+
+Doubtful: B (see above). A: the bonus for the last helper is cut off in every picture found, we give none. C to J: one picture each. A second source agrees only in part:
+C and H with a public set-up photo, E with the count of lake spaces, G with the number of spaces around the kitchen, all eight with the article's sum of extra bonuses.
+
+| Tokens | Published | Ours before | Ours now | Source kind |
+|---|---|---|---|---|
+| Sting | lies on a card; pay 2 at the end of a turn in which you removed none; using the card removes it; gone at the break | -1 strength | as published | public icon sheet, rule book |
+| Squeeze | the card has 2 strength less, X-tokens may be added | -1 strength, no X-tokens | as published | public icon sheet |
+| Which card | Sting on the lowest slots, Squeeze on the highest | victim picks | as published | public icon sheet |
+| Target | whoever has the highest appeal; nobody if that is you | differed | as published | public icon sheet |
+| Trance | use a card of the target in slot 1 to 3, X-tokens allowed, it then goes to that player's slot 1 | differed | as published | public icon sheet |
+| Double | the action twice | same | same | glossary quote |
+
+Older simulation, on our own layouts (the boards have changed since):
 Simulation 22 Dec, computer (easy) on both sides, 64 games per map against the other special maps, seats swapped, 512 games, none stuck, 53 to 59 turns and 8 breaks each:
 C 58 %, D 66 %, E 38 %, F 47 %, G 56 %, H 41 %, I 55 %, J 22 %. Patron Heights is weak for the computer (it covers all three patron spaces in half of its games).
 
@@ -109,3 +130,7 @@ C 58 %, D 66 %, E 38 %, F 47 %, G 56 %, H 41 %, I 55 %, J 22 %. Patron Heights i
 | Start player | drawn at random, appeal 0, 1, 2, 3 in turn order (rule book p. 5) | always me | drawn |
 | Rummage | throw away a display card or swap a hand card, stop at any time | the card said "Take", no stop and no hand on the phone | says what it does, both sides and Stop in reach |
 18 rounds stays as a named house rule at the bottom of the window, off by default.
+
+## Balance after the published boards (22 Dec 2026)
+Random legal play against Normal: 0 of 77 games won. Suggested starting hand against a random one, rest equal: 22 of 45. First seat 38 of 77 against random play.
+Journey: 45 stops measured again on the new boards (8 to 16 tries each); 14 goals or limits moved so that every stop is won by the stand-in in 35 to 85 % of the tries.
