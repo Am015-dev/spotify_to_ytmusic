@@ -9,8 +9,9 @@ function icon(name, cls) { return '<svg viewBox="0 0 512 512" class="ic ' + (cls
 function gIcon(g, extra) { return '<span class="g ' + g + (extra ? ' ' + extra : '') + '" title="' + D.GOOD_NAME[g] + '">' + icon(g) + '</span>'; }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 var GOOD_COL = { brick: '#a8451f', food: '#e0b040', tool: '#55636f', wine: '#6e2a5e', cloth: '#2765a5' };
-var PCOL = ['#c0301f', '#0f6b5f'], PDARK = ['#6e1509', '#053a33'];
-var PDOT = { house: [0, 0.2], cart: [0, -0.06], ship: [0.14, -0.08] };   // the white dot on the second player's pieces
+var PCOL = ['#c0301f', '#0f6b5f', '#2f4fa8', '#e3b016', '#3b3733'], PDARK = ['#6e1509', '#053a33', '#152556', '#7a5a00', '#0d0b0a'];
+var PDOT = { house: [0, 0.2], cart: [0, -0.06], ship: [0.14, -0.08] };   // where the mark sits: every seat but the first has its own, so colour is never the only sign
+var PMARK = ['', 'M0-46A46 46 0 1 1 0 46A46 46 0 1 1 0-46Z', 'M-70-22H70V22H-70Z', 'M-22-66H22V66H-22Z', 'M-20-64H20V-20H64V20H20V64H-20V20H-64V-20H-20Z'];   // dot, bar, post, plus (512 units)
 // simple solid drawings for the things a player reads all the time (they replace the fine-lined ones, and look the same at every size)
 var OWN_ICONS = {
   house: 'M256 44L476 226H432V462H80V226H36Z',
@@ -59,14 +60,22 @@ var LPOS = {};  // city names (centre)
 function plaqueW(pv) { return 38 + pv.n.length * 9; }
 function hitArea(a, b) { var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h : 0; }
 function boxAt(x, y, w, h) { return [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; }
-function capSpot(pi, t) { return { x: pi ? 53 : -53, y: t === 'L' ? -19 : 23 }; }   // piles at a city: yours left, the rival's right, carts above ships
+function many() { return !!G && G.np > 2; }
+// piles at a city, carts above ships. Two players: yours left, the rival's right. More: smaller pieces in columns, the fifth seat below
+function capSpot(pi, t) {
+  if (!many()) return { x: pi ? 53 : -53, y: t === 'L' ? -19 : 23 };
+  return pi === 4 ? { x: t === 'L' ? -19 : 19, y: 50 } : { x: [-47, 47, -81, 81][pi], y: t === 'L' ? -17 : 19 };
+}
+var PLOT = [[-31, -17], [31, -17], [0, -31], [-37, 10], [37, 10]];   // 3 to 5 players: every seat has its own plot around the plate
+function plot(pi) { return many() ? { x: PLOT[pi][0], y: PLOT[pi][1], s: 30 } : { x: pi ? 21 : -21, y: -28, s: 41 }; }
 // where stops and names go so that nothing covers anything else (greedy, a few passes; same result every time)
 function layoutBoard() {
-  if (GEO.done) return;
+  var key = D.map + (many() ? G.np : 2); if (GEO.done === key) return;
+  GEO = {}; PPOS = {}; LPOS = {};
   var solid = [];
   D.CITIES.forEach(function (c) {
-    if (c.id === D.CAPITAL) { solid.push(boxAt(c.x, c.y, 60, 60)); [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); return; }
-    solid.push(boxAt(c.x, c.y, 44, 44), boxAt(c.x, c.y - 28, 80, 36));   // plate, two house plots
+    if (c.id === D.CAPITAL) { solid.push(boxAt(c.x, c.y, 60, 60)); if (!many()) [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); else { solid.push(boxAt(c.x, c.y, G.np > 3 ? 200 : 180, 76)); if (G.np > 4) solid.push(boxAt(c.x, c.y + 50, 78, 36)); } return; }
+    solid.push(boxAt(c.x, c.y, 44, 44), many() ? boxAt(c.x, c.y - 12, G.np > 3 ? 112 : 96, 68) : boxAt(c.x, c.y - 28, 80, 36));   // plate, house plots
   });
   var stops = {};
   function stopCost(rid, x, y) {
@@ -100,15 +109,35 @@ function layoutBoard() {
   }
   D.CITIES.forEach(function (c) {
     var cap = c.id === D.CAPITAL, w = c.n.length * 9 + 4, r = cap ? CAP_R : CITY_R;
-    LPOS[c.id] = place([[c.x, c.y + r + 12], [c.x + r + w / 2 + 4, c.y + 8, 30], [c.x - r - w / 2 - 4, c.y + 8, 30], [c.x + w / 2, c.y + r + 12, 30], [c.x - w / 2, c.y + r + 12, 30], [c.x + w / 2 + r - 6, c.y + r + 2, 40], [c.x - w / 2 - r + 6, c.y + r + 2, 40], [c.x, c.y - 53, 900]], w, 21);
+    LPOS[c.id] = place([[c.x, c.y + r + 12], [c.x + r + w / 2 + 4, c.y + 8, 30], [c.x - r - w / 2 - 4, c.y + 8, 30], [c.x + w / 2, c.y + r + 12, 30], [c.x - w / 2, c.y + r + 12, 30], [c.x + w / 2 + r - 6, c.y + r + 2, 40], [c.x - w / 2 - r + 6, c.y + r + 2, 40], [c.x, c.y - 53, 900]].concat(cap && many() ? [[c.x, c.y - r - 13, 12], [c.x, c.y + r + 19, 2], [c.x, c.y + r + 52, 10]] : []), w, 21);
+    if (cap && many()) taken.push(boxAt(LPOS[c.id].x, LPOS[c.id].y, w + 40, 21));   // air around the capital's name
   });
-  D.PROVS.forEach(function (pv) { PPOS[pv.id] = { x: PLAQUE[pv.id][0], y: PLAQUE[pv.id][1] }; });
-  GEO.done = true;
+  if (D.map === 'large' && !many()) D.PROVS.forEach(function (pv) { PPOS[pv.id] = { x: PLAQUE[pv.id][0], y: PLAQUE[pv.id][1] }; });
+  else D.PROVS.forEach(function (pv) {   // the nearest free place to the middle of its cities, stops kept clear
+    var cs = D.CITIES.filter(function (c) { return c.p === pv.id; }), mx = 0, my = 0, w = plaqueW(pv), best = null;
+    cs.forEach(function (c) { mx += c.x / cs.length; my += c.y / cs.length; });
+    var hand = D.map === 'large' && PLAQUE[pv.id], R = hand ? 95 : 170; if (hand) { mx = hand[0]; my = hand[1]; }   // the large map: near its hand-made place
+    for (var dx = -R; dx <= R; dx += 5) for (var dy = -R; dy <= R; dy += 5) {
+      var x = mx + dx, y = my + dy, b = boxAt(x, y, w + 6, 38), s = Math.hypot(dx, dy) * 3, near = null;
+      if (b[0] < 14 || b[1] < 14 || b[2] > VTART.W - 14 || b[3] > VTART.H - 14) continue;
+      taken.forEach(function (o) { s += hitArea(b, o) * (hand ? 24 : 8); }); stopBoxes.forEach(function (o) { s += hitArea(b, o) * (hand ? 4 : 2); });
+      D.CITIES.forEach(function (c) { var d = Math.hypot(c.x - x, c.y - y); if (!near || d < near.d) near = { d: d, p: c.p }; });
+      if (!hand && near.p !== pv.id) s += 220;   // the nearest city should be one of its own
+      if (!best || s < best.s) best = { s: s, x: x, y: y, b: b };
+    }
+    taken.push(best.b); PPOS[pv.id] = { x: best.x, y: best.y };
+  });
+  GEO.done = key;
+}
+function mosaic(id) {   // one picture per map; the title shows the map you picked, whatever game lies on the table
+  var was = D.map; id = id || was; UI.mosaic = UI.mosaic || {};
+  if (!UI.mosaic[id]) { D.useMap(id); UI.mosaic[id] = VTART.mosaic(D, 2); D.useMap(was); }
+  return UI.mosaic[id];
 }
 function buildMap() {
   var svg = $('#map'); svg.innerHTML = '';
   layoutBoard();
-  var img = UI.mosaic || (UI.mosaic = VTART.mosaic(D, 2));
+  var img = mosaic();
   if (img) el('image', { href: img, x: 0, y: 0, width: VTART.W, height: VTART.H, preserveAspectRatio: 'none' }, svg);
   else el('rect', { x: 0, y: 0, width: VTART.W, height: VTART.H, fill: '#a9c9d6' }, svg);
   ['routes', 'cities', 'provs', 'cols', 'slots', 'lbl', 'over'].forEach(function (k) { L[k] = el('g', { 'class': 'ly-' + k }, svg); });
@@ -126,13 +155,13 @@ function goodSVG(g, x, y, s, parent) {
   if (!coin) el('use', { href: '#i-' + g, x: -s * 0.38, y: -s * 0.38, width: s * 0.76, height: s * 0.76, fill: g === 'food' ? '#2b2018' : '#fff' }, a);
   return a;
 }
-// one wooden piece: house, cart or ship. The rival's (second player's) pieces also carry a white dot, so colour is never the only sign
+// one wooden piece: house, cart or ship. Every seat after the first carries its own mark (PMARK), so colour is never the only sign
 function pieceSVG(kind, pi, x, y, s, parent) {
   var a = el('g', { 'class': 'pc', transform: 'translate(' + x + ' ' + y + ')' }, parent), o = { href: '#i-' + kind, x: -s / 2, y: -s / 2, width: s, height: s };
   el('ellipse', { cx: 1, cy: s * 0.45, rx: s * 0.46, ry: s * 0.13, fill: 'rgba(30,20,10,.35)' }, a);
   el('use', Object.assign({}, o, { y: -s / 2 + 3, fill: PDARK[pi], stroke: PDARK[pi], 'stroke-width': 30 }), a);
   el('use', Object.assign({}, o, { fill: PCOL[pi], stroke: '#fff8ec', 'stroke-width': 16 }), a);
-  if (pi) el('circle', { cx: PDOT[kind][0] * s, cy: PDOT[kind][1] * s, r: s * 0.09, fill: '#fff' }, a);
+  if (pi) el('path', { d: PMARK[pi], transform: 'translate(' + PDOT[kind][0] * s + ' ' + PDOT[kind][1] * s + ') scale(' + s / 512 + ')', fill: pi === 3 ? '#2b2018' : '#fff' }, a);
   return a;
 }
 function renderMap() {
@@ -140,13 +169,17 @@ function renderMap() {
   var tg = targets();
   // regions: a plaque with the good it makes when ruled; coins once it has produced
   L.provs.innerHTML = '';
-  D.PROVS.forEach(function (pv) {
-    var p = provPos(pv), st = G.prov[pv.id], w = plaqueW(pv), g = el('g', { 'class': 'prov' + (tg.prov[pv.id] ? ' glow' : '') + (UI.selProv === pv.id ? ' sel' : '') + (st.up ? '' : ' flipped'), 'data-p': pv.id, transform: 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')' }, L.provs);
+  var me = VT.sideToAct(G);
+  D.PROVS.forEach(function (pv, pn) {
+    var mine = tg.prov[pv.id] ? D.CITIES.filter(function (c) { return c.p === pv.id && G.city[c.id] && G.city[c.id].h.indexOf(me) >= 0; }).length : 0;
+    var p = provPos(pv), st = G.prov[pv.id], w = plaqueW(pv), g = el('g', { 'class': 'prov' + (tg.prov[pv.id] ? ' glow' : '') + (mine ? ' mine' : '') + (UI.selProv === pv.id ? ' sel' : '') + (st.up ? '' : ' flipped'), 'data-p': pv.id, transform: 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')' }, L.provs);
     el('rect', { 'class': 'mkring', x: -w / 2 - 4, y: -20, width: w + 8, height: 40, rx: 11 }, g);
     el('rect', { 'class': 'mk', x: -w / 2, y: -16, width: w, height: 32, rx: 8 }, g);
+    if (!mine && UI.selProv !== pv.id) g.lastChild.style.fill = VTART.tint(D, pn);   // the sign has the colour of its land
     goodSVG(st.up ? st.g : 'coins', -w / 2 + 16, 0, 25, g);
     if (!st.up) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = D.BONUS_COIN[st.g];
     el('text', { 'class': 'pl', x: 14, y: 1 }, g).textContent = pv.n;
+    if (mine) { pieceSVG('house', me, w / 2 + 2, -16, 30, g); el('text', { x: w / 2 + 2, y: -14, 'class': 'num lt' }, g).textContent = mine; }
     el('rect', { 'class': 'hit', x: -w / 2 - 4, y: -23, width: w + 8, height: 46 }, g);
   });
   // stops on the lines (where the picked cart or ship can go)
@@ -154,21 +187,22 @@ function renderMap() {
   for (var rid in tg.slot) {
     var gg = GEO[rid], s = el('g', { 'class': 'slotg', 'data-r': rid }, L.slots), canB = tg.slotB && tg.slotB[rid];
     el('circle', { 'class': 'slot glow' + (canB ? ' canb' : ''), cx: gg.mx, cy: gg.my, r: 16 }, s);
-    if (canB) el('use', { href: '#i-house', x: gg.mx - 10, y: gg.my - 11, width: 20, height: 20, fill: '#fff', 'pointer-events': 'none' }, s);
+    if (canB) el('path', { 'class': 'plus', d: 'M' + (gg.mx - 8) + ' ' + gg.my + 'h16M' + gg.mx + ' ' + (gg.my - 8) + 'v16' }, s);
     else el('text', { 'class': 'num', x: gg.mx, y: gg.my + 1 }, s).textContent = tg.slot[rid];
     el('circle', { 'class': 'slothit glow', cx: gg.mx, cy: gg.my, r: 21, 'data-r': rid }, s);
   }
   // cities: a stone plate with the good it makes; houses stand on it
   L.cities.innerHTML = '';
+  var priced = [];
   D.CITIES.forEach(function (c) {
     var cap = c.id === D.CAPITAL, st = G.city[c.id], g = el('g', { 'class': 'city' + (tg.city[c.id] ? ' glow' : ''), 'data-c': c.id, transform: 'translate(' + c.x + ' ' + c.y + ')' }, L.cities);
     el('circle', { 'class': 'ring', r: (cap ? CAP_R : CITY_R) + 4 }, g);
     el('circle', { r: cap ? CAP_R : CITY_R, cy: 2.5, fill: '#6b5236' }, g);
     el('circle', { 'class': 'disc', r: cap ? CAP_R : CITY_R }, g);
     if (cap) el('use', { href: '#i-gate', x: -19, y: -20, width: 38, height: 38, fill: '#3b2416' }, g); else goodSVG(st.g, 0, 0, 27, g);
-    if (st) st.h.forEach(function (pi) { var h = pieceSVG('house', pi, pi ? 21 : -21, -28, 41, g); h.classList.add('house'); h.setAttribute('data-own', pi); });
+    if (st) st.h.forEach(function (pi) { var q = plot(pi), h = pieceSVG('house', pi, q.x, q.y, q.s, g); h.classList.add('house'); h.setAttribute('data-own', pi); });
     el('circle', { 'class': 'hit', r: 25 }, g);
-    if (tg.city[c.id] && tg.city[c.id].cost) costBadge(g, tg.city[c.id].cost, c);
+    if (tg.city[c.id] && tg.city[c.id].cost) costBadge(g, tg.city[c.id].cost, c, priced);
   });
   fitLabels();
   // carts and ships: one piece per spot; a pile in a city shows its number
@@ -181,7 +215,7 @@ function renderMap() {
       var g = el('g', { 'data-pk': pi + ':' + k, 'data-ks': ks.join(' '), 'data-t': col.t, 'class': 'col' + (isT ? ' glow' : '') + (sel ? ' sel' : ''), transform: 'translate(' + at.x + ' ' + at.y + ')' }, L.cols);
       if (col.at.c) g.setAttribute('data-cc', col.at.c);
       el('circle', { 'class': 'halo', r: 21 }, g);
-      pieceSVG(col.t === 'L' ? 'cart' : 'ship', pi, 0, 0, PC, g);
+      pieceSVG(col.t === 'L' ? 'cart' : 'ship', pi, 0, 0, col.at.c && many() ? 32 : PC, g);
       if (ks.length > 1) { el('circle', { cx: 14, cy: -14, r: 11, fill: '#2b2018', stroke: '#fff8ec', 'stroke-width': 1.5 }, g); el('text', { x: 14, y: -13.5, 'class': 'num lt' }, g).textContent = ks.length; }
       el('circle', { 'class': isT ? 'colhit glow' : 'colhit', r: 21, 'data-k': isT ? k : null }, g);
       if (!isT) g.lastChild.removeAttribute('data-k');
@@ -189,9 +223,17 @@ function renderMap() {
   });
 }
 // the full price of a house, over the city: coins and the goods it takes
-function costBadge(g, cost, c) {
+function costBadge(g, cost, c, priced) {
   var gs = []; for (var k in cost.goods) for (var i = 0; i < cost.goods[k]; i++) gs.push(k);
-  var w = 34 + gs.length * 25, x = Math.max(w / 2 + 6, Math.min(VTART.W - w / 2 - 6, c.x)) - c.x, b = el('g', { 'class': 'cost', transform: 'translate(' + x + ' ' + (c.y > 80 ? -58 : 42) + ')' }, g);
+  var w = 34 + gs.length * 25, avoid = priced.slice(), best = null;
+  D.CITIES.forEach(function (o) { var l = LPOS[o.id]; if (l && l.b) avoid.push(l.b); avoid.push(boxAt(o.x, o.y, 2 * CITY_R, 2 * CITY_R)); });
+  D.PROVS.forEach(function (pv) { avoid.push(boxAt(PPOS[pv.id].x, PPOS[pv.id].y, plaqueW(pv), 32)); });
+  [[0, -58], [0, 42], [w / 2 + 30, 0], [-w / 2 - 30, 0], [w / 2, -58], [-w / 2, -58], [w / 2, 42], [-w / 2, 42], [0, -88], [0, 72]].forEach(function (d, n) {
+    var x = Math.max(w / 2 + 6, Math.min(VTART.W - w / 2 - 6, c.x + d[0])), y = Math.max(22, Math.min(VTART.H - 22, c.y + d[1])), b = boxAt(x, y, w, 32);
+    var score = n; avoid.forEach(function (o) { score += hitArea(b, o); }); if (!best || score < best.s) best = { s: score, x: x, y: y, b: b };
+  });
+  priced.push(best.b);
+  var b = el('g', { 'class': 'cost', transform: 'translate(' + (best.x - c.x) + ' ' + (best.y - c.y) + ')' }, g);
   el('rect', { x: -w / 2, y: -16, width: w, height: 32, rx: 8 }, b);
   goodSVG('coins', -w / 2 + 17, 0, 24, b); el('text', { x: -w / 2 + 17, y: 1, 'class': 'num' }, b).textContent = cost.coins;
   gs.forEach(function (q, i) { goodSVG(q, -w / 2 + 43 + i * 25, 0, 22, b); });
@@ -325,18 +367,18 @@ function wireCamera() {
 }
 
 // ---------- the dock ----------
-function pIcon(kind, pi) { return '<svg viewBox="0 0 512 512" class="pi p' + pi + '" aria-hidden="true"><use href="#i-' + kind + '"/>' + (pi ? '<circle cx="' + (256 + PDOT[kind][0] * 512) + '" cy="' + (256 + PDOT[kind][1] * 512) + '" r="46" fill="#fff"/>' : '') + '</svg>'; }
+function pIcon(kind, pi) { return '<svg viewBox="0 0 512 512" class="pi p' + pi + '" aria-hidden="true"><use href="#i-' + kind + '"/>' + (pi ? '<path class="mark" transform="translate(' + (256 + PDOT[kind][0] * 512) + ' ' + (256 + PDOT[kind][1] * 512) + ')" d="' + PMARK[pi] + '"/>' : '') + '</svg>'; }
 var COIN = '<span class="g coin">' + icon('coins') + '</span>';
 function renderRace() {
   if (!G) return;
   var h = '', cur = G.phase === 'play' ? VT.sideToAct(G) : -1;
-  [0, 1].forEach(function (i) {
-    var p = G.pl[i], turn = cur === i;
+  G.pl.forEach(function (p, i) {
+    var turn = cur === i;
     h += '<button type="button" class="strip pl' + i + (turn ? ' turn' : '') + '" data-pl="' + i + '" aria-label="' + esc(p.name) + ': ' + VT.score(G, i).total + ' points. Open details">' + pIcon('house', i) + '<span class="nm">' + esc(p.name) + '</span><b class="sc" data-engine-score="' + i + '">' + VT.score(G, i).total + '</b>' +
       '<span class="cnt"><span title="Coins">' + COIN + p.coins + '</span><span title="Houses built">' + icon('house') + p.houses.length + '</span><span title="Carts and ships on the map">' + icon('cart') + VT.onBoard(p) + '</span><span title="Cards in hand">' + icon('cards') + p.hand.length + '</span></span>' +
-      (i === 1 && UI.mode !== 'hot' && UI.lastRecap ? '<span class="rc">' + esc(UI.lastRecap) + '</span>' : '') + '</button>';
+      (UI.recaps && UI.recaps[i] ? '<span class="rc">' + esc(UI.recaps[i]) + '</span>' : '') + '</button>';
   });
-  $('#race').innerHTML = h;
+  $('#race').innerHTML = h; $('#race').style.setProperty('--np', G.np); document.body.classList.toggle('many', G.np > 2); renderPts();
   var mleft = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   $('#mktn').textContent = mleft; $('#mktb').setAttribute('aria-label', 'Market: ' + mleft + ' cards left, the game ends at 0'); $('#mktb').classList.toggle('low', mleft <= 3);
 }

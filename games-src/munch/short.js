@@ -24,3 +24,4 @@ wall:'Running away works, for your helper too.',lantern:'One monster vanishes, e
 'xc-hooves':'For your steed. +1 to run away.','xc-pepper':'For your steed. Fire and flame.','xc-steps':'For your steed.','xd-stripes':'For your steed.','xc-print':LVUP,'xc-party':LVUP,
 'xd-ranger':'Pay cards to ride the monster, not fight it.','xd-laugh':'Undead. Weak to fire, Wizards and Bards.','xd-costume':'Discard a class. With none, lose a level.','xd-swagger':LVUP,'xd-rich':LVUP,
 'xe-tunnel':'The lowest go up a level. Then a new dungeon.','xe-sign':'The dungeon stays. Draw a treasure.','xe-light':'Out of the dungeon: no rule until a portal.'};
+if(typeof SHORTY!=='undefined'){Object.assign(SHORT,SHORTY);CARDS.forEach(c=>{if(c.y&&c.t==='level'&&!c.sp)SHORT[c.k]=LVUP})}   // cards-y.js

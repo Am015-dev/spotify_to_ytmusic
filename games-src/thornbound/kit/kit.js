@@ -142,7 +142,6 @@ function flame(x, y, s, glow) {
   return G(x, y, s, (glow === false ? '' : '<circle cy="-8" r="26" fill="url(#tb-glow-warm)"/>') + '<path d="M0 0 C-6 -3 -6.5 -10 0 -18 C2 -13 6.5 -10 6 -4 C5 -1 2.5 0 0 0Z" fill="#f28a2a"/><path d="M0 0 C-3.4 -2 -3.4 -6.5 0 -11 C1.5 -8 3.8 -6 3 -3 C2.4 -1 1.2 0 0 0Z" fill="#ffd36a"/><path d="M0 -.5 C-1.6 -1.5 -1.4 -4 0 -6 C1.2 -4 1.6 -2 0 -.5Z" fill="#fff6cf"/>');
 }
 function glowAt(x, y, r, kind) { return '<circle cx="' + n2(x) + '" cy="' + n2(y) + '" r="' + r + '" fill="url(#tb-glow-' + (kind || 'warm') + ')"/>'; }
-function shadowE(x, y, rx, ry) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="#000" opacity=".38" filter="url(#tb-soft)"/>'; }
 function stars(R, n, y1) { var s = ''; for (var i = 0; i < n; i++) s += '<circle cx="' + n2(R() * 220) + '" cy="' + n2(R() * y1) + '" r="' + n2(.4 + R() * .9) + '" fill="#f4f1ff" opacity="' + n2(.4 + R() * .6) + '"/>'; return s; }
 function moon(x, y, r) { return glowAt(x, y, r * 3.2, 'cool') + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#f1f1ff"/><circle cx="' + (x - r * .3) + '" cy="' + (y + r * .15) + '" r="' + r * .22 + '" fill="#cfcfe8" opacity=".6"/><circle cx="' + (x + r * .35) + '" cy="' + (y - r * .3) + '" r="' + r * .15 + '" fill="#cfcfe8" opacity=".5"/>'; }
 
@@ -815,9 +814,13 @@ TB.map = function (opts) {
     s += '<rect x="2" y="3" width="' + sw + '" height="' + sh + '" rx="5" fill="#000" opacity=".5"/>';
     s += '<g class="tb-slotcard">';
     if (st.faceDown !== false && !st.card && st.value == null) s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.main + '" stroke="' + P.dark + '" stroke-width="1.5"/><g transform="translate(' + sw / 2 + ' ' + sh / 2 + ') scale(.7)">' + emblem(f, P.glyph) + '</g>' + (opts.backs && opts.backs[f] ? '<image href="' + opts.backs[f] + '" x="4" y="4" width="' + (sw - 8) + '" height="' + (sh - 8) + '" preserveAspectRatio="xMidYMid slice"/>' : '');
-    else { // a card you can read: its number on top; the lower half is the faction's cloth while it still lies face down
-      var v = st.card ? st.card.value : st.value;
-      s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.paper + '" stroke="' + P.dark + '" stroke-width="2"/><rect x="3" y="30" width="' + (sw - 6) + '" height="' + (sh - 33) + '" rx="3" fill="' + P.main + '"/><g transform="translate(' + sw / 2 + ' ' + (sh - 24) + ') scale(.5)">' + emblem(f, P.glyph) + '</g><text x="' + sw / 2 + '" y="25" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="27" fill="' + P.dark + '">' + esc(v) + '</text>'; }
+    else { // a card you can read: its number on top, its picture below (or the faction cloth), framed in the faction colour
+      var v = st.card ? st.card.value : st.value, iu = IMG[(st.card && st.card.img) || st.img], pw = sw - 6, ph = sh - 33;
+      s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.paper + '"/>';
+      if (iu) s += '<image href="' + iu + '" x="3" y="30" width="' + pw + '" height="' + ph + '" preserveAspectRatio="xMidYMid slice"/>';
+      else s += '<rect x="3" y="30" width="' + pw + '" height="' + ph + '" rx="3" fill="' + P.main + '"/><g transform="translate(' + sw / 2 + ' ' + (sh - 24) + ') scale(.5)">' + emblem(f, P.glyph) + '</g>';
+      s += '<rect x="1.5" y="1.5" width="' + (sw - 3) + '" height="' + (sh - 3) + '" rx="4" fill="none" stroke="' + P.main + '" stroke-width="3"/>';
+      s += '<text x="' + sw / 2 + '" y="25" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="' + (String(v).length > 1 ? 23 : 27) + '" fill="' + P.dark + '">' + esc(v) + '</text>'; }
     s += '</g>';
     if (st.winner) s += '<rect x="-3" y="-3" width="' + (sw + 6) + '" height="' + (sh + 6) + '" rx="7" fill="none" stroke="#ffe9a0" stroke-width="3.4" class="tb-win"/>';
     if (st.count > 1) s += '<g transform="translate(' + (sw - 3) + ' 6)"><circle r="13" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="1.8"/><text y="6.6" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="19" fill="#f6e6b4">' + st.count + '</text></g>';
@@ -903,7 +906,7 @@ TB.map = function (opts) {
     pulse: function (id) { var g = locEls[id]; if (!g) return Promise.resolve(); var ring = g.querySelector('.tb-ring'); return anim(ring, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 0, transform: 'scale(1.4)' }], 900, 'ease-out'); },
     /* revealSlots(loc, [{seat, card:spec, value, winner}], */
     revealSlots: function (loc, entries, o) {
-      o = o || {}; var g = locEls[loc], p = S.pos[loc], p0 = Promise.resolve(), fx = g.querySelector('.tb-lfx');
+      o = o || {}; var g = locEls[loc], p = S.pos[loc], p0 = Promise.resolve(), fx = g._fx || g.querySelector('.tb-lfx');
       fx.innerHTML = '<g transform="translate(0 -4)" opacity="0">' + tokenInner('clash') + '</g>'; var mk = fx.firstChild;
       p0 = anim(mk, [{ opacity: 0, transform: 'translate(0,-4px) scale(.3)' }, { opacity: 1, transform: 'translate(0,-4px) scale(1.2)' }], 360, 'ease-out').then(function () { mk.setAttribute('opacity', '1'); });
       entries.forEach(function (en, k) {
@@ -924,7 +927,7 @@ TB.map = function (opts) {
         return wait(300);
       });
     },
-    resetReveal: function (loc) { var g = locEls[loc]; if (g) g.querySelector('.tb-lfx').innerHTML = ''; players.forEach(function (p, si) { var st = (S.slots[loc] || {})[si]; if (st) { st.winner = false; st.loser = false; drawSlot(loc, si); } }); },
+    resetReveal: function (loc) { var g = locEls[loc]; if (g) (g._fx || g.querySelector('.tb-lfx')).innerHTML = ''; players.forEach(function (p, si) { var st = (S.slots[loc] || {})[si]; if (st) { st.winner = false; st.loser = false; drawSlot(loc, si); } }); },
     destroy: function () { if (svg.parentNode) svg.parentNode.removeChild(svg); }
   };
   api.setLocations(opts.locations || TB.defaultLocations(10));

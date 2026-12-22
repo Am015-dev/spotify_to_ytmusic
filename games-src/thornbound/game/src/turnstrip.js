@@ -22,12 +22,15 @@ html.bf-w #tbturn{height:auto;min-height:72px}
 #tbturn .tbt-term:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:3px}
 #tbturn .tbt-info{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid #f0c860;background:transparent;color:#f0c860;font:700 italic 18px Georgia,serif}
 #tbturn .tbt-goal{flex:0 0 auto;min-height:44px;min-width:56px;padding:0 10px;border-radius:8px;border:2px solid #f0c860;background:transparent;color:#f0c860;font:700 14px Cinzel,Georgia,serif}
+#tbturn .tbt-again{flex:0 0 auto;width:62px;min-height:44px;padding:0 6px;border-radius:8px;border:2px solid #b98a3a;background:#4a3020;color:#f6ecd2;font:700 14px/1.1 'Alegreya Sans',system-ui,sans-serif;cursor:pointer}
+html.desk #tbturn .tbt-again{width:auto;padding:0 12px;font-size:16px}
 #tbgoal{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:rgba(16,8,4,.8);padding:16px}
 #tbgoal .gc{box-sizing:border-box;max-width:420px;width:100%;background:#2a1712;border:2px solid #f0c860;border-radius:14px;padding:22px 20px 18px;color:#f8efd6;font-weight:500;font-size:17px;line-height:1.4;box-shadow:0 12px 40px rgba(0,0,0,.6)}
 #tbgoal .win{margin:0 0 16px;font-weight:700;font-size:24px;line-height:1.25;color:#fff;text-wrap:balance}
 #tbgoal ul{margin:0 0 18px;padding:0;list-style:none}#tbgoal li{position:relative;padding:0 0 10px 32px}
 #tbgoal li b{position:absolute;left:6px;top:8px;width:10px;height:10px;background:#f0c860;transform:rotate(45deg)}
 #tbgoal button{width:100%;min-height:52px;border-radius:10px;border:0;background:#f0c860;color:#2a1a05;font-weight:700;font-size:18px;cursor:pointer}
+#tbgoal button.alt{margin-top:8px;min-height:44px;background:none;color:#f0c860;font-size:16px;text-decoration:underline}
 #tbgoal button:focus-visible,#tbturn button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#tbgoal .gc{animation:tbgin .3s ease-out}@keyframes tbgin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}
 #tbturn .tbt-face{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--c,#8e5bb5);border:2px solid #f0c860}
@@ -43,11 +46,11 @@ html.tb-dim .tb-loc:not(.glow){opacity:.45;transition:opacity .25s}
 @media (prefers-reduced-motion:reduce){#tbturn.pulse .tbt-chip{animation:none}}
 `;document.head.appendChild(css);
 let el=null;const strip=()=>{if(el&&el.isConnected)return el;const rv=document.getElementById('rivals');if(!rv)return null;el=document.createElement('div');el.id='tbturn';el.setAttribute('role','status');el.setAttribute('aria-live','polite');rv.parentNode.insertBefore(el,rv.nextSibling);
-  el.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.tbt-skip2')){try{window.tbRush();window.tbTapAhead()}catch(x){}return;}const jt=ev.target.closest&&ev.target.closest('.tbt-term');if(jt){showTerm(jt.dataset.tbterm);return}const ib=ev.target.closest&&ev.target.closest('.tbt-info');if(ib){const id=+ib.dataset.tbinfo;UI.hand=null;openPop('card',{id,read:1});return}if(ev.target.closest&&ev.target.closest('.tbt-goal')){showGoal(false,true);return}if(ev.target.closest&&ev.target.closest('.tbt-skip')){skipTut();return}if(vNow){nextVoice();return}if(UI._tbHold){UI._tbHold=0;paint();try{pump()}catch(x){}return}if(UI.card&&UI.card.kind!=='pass'&&!(typeof tutHold==='function'&&tutHold(UI.card))){if(bfSkip())return}speedUp()});return el};
+  el.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.tbt-skip2')){if(UI.replay){replayEnd();return}try{window.tbRush();window.tbTapAhead()}catch(x){}return;}const jt=ev.target.closest&&ev.target.closest('.tbt-term');if(jt){showTerm(jt.dataset.tbterm);return}const ib=ev.target.closest&&ev.target.closest('.tbt-info');if(ib){const id=+ib.dataset.tbinfo;UI.hand=null;openPop('card',{id,read:1});return}if(ev.target.closest&&ev.target.closest('[data-tbagain]')){replayTurn();return}if(ev.target.closest&&ev.target.closest('.tbt-goal')){showGoal(false,true);return}if(ev.target.closest&&ev.target.closest('.tbt-skip')){skipTut();return}if(vNow){nextVoice();return}if(UI._tbHold){UI._tbHold=0;paint();try{pump()}catch(x){}return}if(UI.card&&UI.card.kind!=='pass'&&!(typeof tutHold==='function'&&tutHold(UI.card))){if(bfSkip())return}speedUp()});return el};
 function skipTut(){try{GXT.markDone('thornbound')}catch(e){}const pro=UI.coachPro;UI.coachOn=0;clearVoice();tutLeave();if(pro&&typeof GXC!=='undefined'){showStart();GXC.open()}else{UI.sv='setup';UI.cfgOpen=false;showStart();renderStart()}}
 function speedUp(){if(!G||G.over)return;if(window.tbTapAhead)window.tbTapAhead()}
 // read time (owner, 20 Nov 2026): one rival step shows ~1.2-1.5 s, then the next one starts by itself; a tap on Skip plays the rest of the rivals' turn at once
-const readMs=t=>{const w=String(t||'').trim().split(/\s+/).filter(Boolean).length;return Math.min(2600,1300+80*w)/Math.max(1,Math.min(UI.speed||1,4))/(UI.rush?3:1)};   // one step stays up 1.4 to 2.6 s by its length; 'Skip' plays the rest 3x faster
+const readMs=t=>{const w=String(t||'').trim().split(/\s+/).filter(Boolean).length;return Math.min(3200,1500+120*w)/Math.max(1,Math.min(UI.speed||1,4))/(UI.rush?3:1)};   // one step rests 1.6 to 3.2 s by its length; 'Skip' plays the rest 3x faster
 window.tbReadMs=readMs;
 const poss=n=>String(n)+(/s$/i.test(n)?'\u2019':'\u2019s');
 const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -67,12 +70,13 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
   else if(G.over){key='over';html='<span class="tbt-chip">Game over</span><span class="tbt-line">The last round is done.</span>'}
   else if(G.q){const s=viewSeatForQ();
     if(s!=null){const k=G.q.kind;const ask=(ST().ask||{});const mph=(k==='menu'||G.q.t==='menu')?menuPhase(G.q):'';key='me'+k+(G.q.t||'')+mph+(UI.autCard!=null?'c':'');const line=mph?(UI.autCard!=null&&ask.menuAutumnCard?ask.menuAutumnCard:(ask['menu'+mph]||ask.menu)):ask[k];
-      const bn=k==='bidRes'?bidNote():null;const t=bn?bn.why+': your '+bn.pr+' is '+bn.v+'. Take or keep.':line||(typeof promptText==='function'?(t0=>t0.replace(/[.!?…]+$/,'')+'.')(String(promptText(G.q,s)).trim()):'Make your move.');html='<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(t)))+'</span>';
+      const bn=k==='bidRes'?bidNote():null;const t=bn?bn.why+': your '+bn.pr+' is '+bn.v+'. Take or keep.':(typeof line==='function'?line():line)||(typeof promptText==='function'?(t0=>t0.replace(/[.!?…]+$/,'')+'.')(String(promptText(G.q,s)).trim()):'Make your move.');key+=t;html='<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(t,20)))+'</span>';
       if(UI.hand!=null&&typeof cardLine==='function'){try{const ci=cinfo(UI.hand),tt=cardTitle(ci);key+='h'+UI.hand;html='<span class="tbt-chip">'+esc2(ci.strength)+'</span><span class="tbt-line"><b>'+esc2(tt)+'</b>: '+esc2(cardSay(UI.hand))+'</span><button class="tbt-info" data-tbinfo="'+UI.hand+'" type="button" aria-label="Full text of '+esc2(tt)+'">i</button>'}catch(x){}}}
     else{const w=whoActs();const a=w.ai[0];if(a!=null){if(UI._aiAt!==G.logN){UI._aiAt=G.logN;UI._aiT=Date.now();setTimeout(paint,600)}if(e.dataset.key&&Date.now()-UI._aiT<550)return;
       key='ai'+a;e.style.setProperty('--c',fcol(a));html='<span class="tbt-chip rv">'+esc2(shortName(a))+'</span><span class="tbt-line">'+esc2(shortName(a))+' is thinking\u2026</span><button class="tbt-skip2" data-tbskip type="button" aria-label="Skip the rest of the rivals\u2019 turn">Skip</button>'}
       else{key='w';html='<span class="tbt-chip wt">Wait</span><span class="tbt-line">Waiting for the other players.</span>'}}}
-  if(!G.over&&!coachOn()&&UI.hand==null&&!/tbt-skip2/.test(html))html+='<button class="tbt-goal" data-tbgoal type="button" aria-label="Show the goal">Goal</button>';
+  if(!coachOn()&&UI.hand==null&&canReplay()){key+='again';html+='<button class="tbt-again" data-tbagain type="button" aria-label="Show the rival\u2019s last moves again">Show again</button>'}
+  else if(!G.over&&!coachOn()&&UI.hand==null&&!/tbt-skip2/.test(html))html+='<button class="tbt-goal" data-tbgoal type="button" aria-label="Show the goal">Goal</button>';
   if(coachOn()&&!G.over)html+='<button class="tbt-skip" data-gxt-skip type="button" aria-label="Skip tutorial">Skip tutorial</button>';
   if(e.dataset.key!==key&&/^me/.test(key)&&UI.pop&&UI._popRival){try{closePop(true)}catch(x){}}   // an info card opened during the rival's turn must not cover your own move
   if(cls==='voice')e.removeAttribute('data-fa-skip');else e.setAttribute('data-fa-skip','');
@@ -148,7 +152,7 @@ function resultLine(){const Q=ST().quick||{};const o=G&&G.over;if(!o)return '';c
 window.tbResultLine=resultLine;
 // ---- quick game: a one-line flavour intro; the result line in the game's voice on the result card
 (function(){const o=newGame;newGame=function(mode,opt){const r=o.apply(this,arguments);
-  try{clearVoice();if(mode!=='tutorial'&&!(UI.camp)&&!(UI.cfg&&UI.cfg.tutorial)&&UI.mode==='me'&&window.ANIM&&!NET.on)showGoal()}catch(e){}return r}})();
+  try{clearVoice();if(mode==='first')firstCard();else if(mode!=='tutorial'&&!(UI.camp)&&!(UI.cfg&&UI.cfg.tutorial)&&UI.mode==='me'&&window.ANIM&&!NET.on)showGoal()}catch(e){}return r}})();
 (function(){const o=renderCard;renderCard=function(){const r=o.apply(this,arguments);
   try{const c=UI.card,pc=document.getElementById('pc');if(c&&c.kind==='over'&&pc&&!pc.querySelector('.tbq')&&!(UI.camp)){const t=resultLine();const sc=pc.querySelector('.cd-sc');if(t&&sc){const p=document.createElement('p');p.className='tbq';p.style.cssText='font:700 16px/1.3 "EB Garamond",Georgia,serif;margin:6px 0 10px;color:inherit';p.textContent=t;sc.insertBefore(p,sc.firstChild)}}}catch(e){}
   return r}})();
@@ -205,8 +209,14 @@ function showGoal(first,asked){if(document.getElementById('tbgoal'))return;if(!a
   const kd=e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
   b.addEventListener('click',e=>{if(e.target===b||e.target.closest('button'))close()})}
 window.tbShowGoal=showGoal;
+// the same card with other words (the first game's window between two rounds): head, points, button, second button
+window.tbCard=function(head,li,ok,alt,onAlt){const old=document.getElementById('tbgoal');if(old)old.remove();const b=document.createElement('div');b.id='tbgoal';
+  b.innerHTML='<div class="gc" role="dialog" aria-modal="true" aria-label="'+esc2(head)+'"><h2 class="win">'+esc2(head)+'</h2><ul>'+li.map(x=>'<li><b aria-hidden="true"></b>'+esc2(x)+'</li>').join('')+'</ul><button type="button">'+esc2(ok)+'</button>'+(alt?'<button type="button" class="alt" data-alt>'+esc2(alt)+'</button>':'')+'</div>';
+  document.body.appendChild(b);try{b.querySelector('button').focus({preventScroll:true})}catch(e){}b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b.remove();if(t.hasAttribute('data-alt'))onAlt();try{renderAll();pump()}catch(x){}})};
+// a new round of the first game opens its window before anything else happens
+(function(){const o=pump;pump=function(){try{if(G&&UI.started&&!UI.card&&!UI.replay&&!UI.evq.some(e=>e.t==='event'))firstCard()}catch(e){}return o.apply(this,arguments)}})();
 (function(){const o=humanMove;humanMove=function(){const g=document.getElementById('tbgoal'),r=o.apply(this,arguments);if(r&&g)g.remove();return r}})();   // your first move puts the Goal card away
-// ---- a rival's step (news card) stays until the player taps (no timer); the other messages (bids, clash, round end) keep their read time; a tap still skips
+// ---- every message rests for its read time, then the next one starts; a tap hurries it. Menu > Rival's moves > Wait for my tap holds a rival's step (holdRival)
 (function(){const o=showNews;showNews=function(first){const r=o.apply(this,arguments);const c=UI.card;
   if(window.ANIM&&c&&c.kind==='news'&&!holdRival(c))setTimeout(()=>{if(UI.card!==c)return;const tx=cardMsg(c).t;
     clearTimeout(UI._nt);UI._nt=setTimeout(()=>{if(UI.card===c&&!(typeof tutHold==='function'&&tutHold(c))){UI.card=null;pump()}},readMs(tx))},0);return r}})();

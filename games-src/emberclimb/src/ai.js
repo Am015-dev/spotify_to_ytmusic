@@ -1,6 +1,6 @@
 // Bot used by tests and the "Auto turn" helper. Enemy AI is the intent patterns in engine.js.
 (function () {
-  var D = EC.D, E = EC.E;
+  var D = EC.D, E = EC.E, SC = D.SCALE;
   function threat(G, hi) { var t = 0; G.b.en.forEach(function (e, i) { if (!e.dead && e.intent && e.intent.atk && (e.intent.all || e.intent.tg === hi)) t += E.previewHit(i, hi) * (e.intent.hits || 1); }); return t; }
   function score(G, mv) {
     var h = G.hs[G.b.cur], c = h.hand[mv.c], e = E.eff(c), s = 0, ops = e.ops, need = Math.max(0, threat(G, G.b.cur) - h.blk), en = mv.e != null ? G.b.en[mv.e] : null;
@@ -10,11 +10,11 @@
       else if (k === 'blk') s += need > 0 ? 8 : 2;
       else if (k === 'str' || k === 'power' || k === 'dblStr') s += G.b.turn <= 3 ? 9 : 4;
       else if (k === 'draw' || k === 'nrg') s += 5; else if (k === 'vuln' || k === 'weak' || k === 'poison' || k === 'poisonAll' || k === 'weakAll') s += 5;
-      else if (k === 'stance') { s += o[1] === 'w' ? (h.stance === 'w' ? 0 : (need > 8 ? -3 : 4)) : (h.stance === 'w' ? 9 : (h.stance === 'c' && o[1] === 'c' ? 0 : 4)); }
+      else if (k === 'stance') { s += o[1] === 'w' ? (h.stance === 'w' ? 0 : (need > SC ? -3 : 4)) : (h.stance === 'w' ? 9 : (h.stance === 'c' && o[1] === 'c' ? 0 : 4)); }
       else if (k === 'chan' || k === 'shiv' || k === 'roll' || k === 'evoke2' || k === 'mir' || k === 'scry') s += 5;
       else s += 1;
     });
-    if (en && en.hp > 0 && en.hp <= 12) s += 3; if (en) s += 8 / (1 + en.hp / 20) ;
+    if (en && en.hp > 0 && en.hp <= 2 * SC) s += 3; if (en) s += 8 / (1 + en.hp / (3 * SC)) ;
     return s / Math.max(0.5, e.cost === 'X' ? 1.5 : e.cost + 0.3);
   }
   function aiMove(rndf) {

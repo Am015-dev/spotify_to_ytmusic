@@ -7,6 +7,7 @@ function acts(list) {
 function say(t, wait) { var p = $('#prompt'); p.textContent = t; p.classList.toggle('wait', !!wait); }
 function taxSum() { var s = 0; for (var k in G.prov) if (!G.prov[k].up && G.prov[k].g) s += D.BONUS_COIN[G.prov[k].g]; return s; }
 function renderPrompt() {
+  var row = $('#ptrow'); if (row) row.remove();
   if (!G) return;
   if (G.phase !== 'play') { say('Game over'); acts([{ t: 'Scores', f: showResult }]); return; }
   var pi = VT.sideToAct(G);
@@ -21,14 +22,14 @@ function renderPrompt() {
   computeHint();
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
-    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); }
+    if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
     else { var c = D.CARDS[p.hand[UI.sel]]; say(cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); }
     return;
   }
   var h = pd.h;
   if (h === 'arch-move') {
     if (pd.steps <= 0) say('No steps left: build now');
-    else if (UI.selCol != null) say('Tap a stop. Green ones let you build');
+    else if (UI.selCol != null) say('Tap a stop. A + stop lets you build');
     else say('Move a cart or ship: ' + word(pd.steps, 'step', 'steps'));
     var canB = VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); });   // never offer a build that leads nowhere
     acts([{ t: canB ? 'Build' : pd.steps <= 0 ? 'End moves' : 'Skip moving', alt: !canB && pd.steps > 0, glow: pd.steps <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }]);
@@ -39,7 +40,7 @@ function renderPrompt() {
   } else if (h === 'pref') {
     var tx = taxSum();
     if (UI.selProv) { var pv = prodPreview(UI.selProv); say(pv); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv; UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { move({ t: 'pcoins' }); } }]); }
-    else { say('Tap a region to make it produce. Drag for more'); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { move({ t: 'pcoins' }); } }]); }
+    else { say('Tap a region to make it produce.' + (UI.view && UI.view.w >= homeW() - 1 ? ' Your houses pay you.' : ' Drag for more')); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { move({ t: 'pcoins' }); } }]); }
   } else if (h === 'merc') { say('Trade up to 2 kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
     if (!UI.sheet && !(ls && ls.id === 'play') && UI._auto !== 'm' + G.turn) { UI._auto = 'm' + G.turn; openTrade(); } }
   else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn) { UI._auto = 'b' + G.turn; openMarket(true); } }
@@ -55,8 +56,9 @@ function renderPrompt() {
     if (VT.canPlaceCol(G, pi, D.CAPITAL, 'S')) a2.push({ t: 'Ship', f: function () { move({ t: 'place', c: D.CAPITAL, k: 'S' }); } });
     a2.push({ t: 'No', alt: true, f: function () { move({ t: 'done' }); } }); acts(a2);
   } else if (h === 'dipl') {
-    var o = G.pl[1 - pi], top = o.disc[o.disc.length - 1], ok = VT.validMoves(G).some(function (m) { return m.t === 'copy'; });
-    if (ok) { say('Copy ' + o.name + '’s ' + D.CARDS[top].n + '?'); acts([{ t: 'Copy', glow: true, f: function () { move({ t: 'copy', o: 1 - pi }); } }, { t: 'Skip', alt: true, f: function () { move({ t: 'done' }); } }]); }
+    var cp = VT.validMoves(G).filter(function (m) { return m.t === 'copy'; }), topOf = function (m) { var d = G.pl[m.o].disc; return D.CARDS[d[d.length - 1]].n; };
+    if (cp.length > 1) { say('Copy whose last card?'); acts([{ t: 'Choose', glow: true, f: openCopy }, { t: 'Skip', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'd' + G.turn) { UI._auto = 'd' + G.turn; openCopy(); } }
+    else if (cp.length) { say('Copy ' + G.pl[cp[0].o].name + '’s ' + topOf(cp[0]) + '?'); acts([{ t: 'Copy', glow: true, f: function () { move(cp[0]); } }, { t: 'Skip', alt: true, f: function () { move({ t: 'done' }); } }]); }
     else { say('Nothing to copy right now'); acts([{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }]); }
   }
 }
@@ -72,7 +74,7 @@ function prodPreview(pid) {
   var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid];
   D.CITIES.forEach(function (c) { if (c.p === pid) G.city[c.id].h.forEach(function (o) { gains[o]++; }); });
   gains[pi] += G.pm === pi ? 2 : 1;
-  return 'You +' + gains[pi] + ', ' + G.pl[1 - pi].name + ' +' + gains[1 - pi] + ' goods';
+  return 'You +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
 }
 
 // ---------- taps ----------
@@ -133,7 +135,7 @@ function phrase(m, pi) {
   if (m.t === 'take') return v('store') + ' 1 ' + gn(m.g, 1);
   if (m.t === 'place') return v('add') + ' a ' + (m.k === 'L' ? 'cart' : 'ship') + ' in ' + VT.CITY[m.c].n;
   if (m.t === 'buy') return v('buy') + ' the ' + D.CARDS[G.disp[m.s]].n + ' card';
-  if (m.t === 'copy') { var d = G.pl[m.o].disc; return v('copy') + ' ' + (G.pl[m.o].name === 'You' ? 'your ' : 'the ') + D.CARDS[d[d.length - 1]].n; }
+  if (m.t === 'copy') { var d = G.pl[m.o].disc; return v('copy') + ' ' + (G.pl[m.o].name === 'You' ? 'your ' : G.np > 2 ? G.pl[m.o].name + '’s ' : 'the ') + D.CARDS[d[d.length - 1]].n; }
   return '';
 }
 // the result in numbers: goods, coins and points that changed
@@ -191,7 +193,8 @@ function move(m) {
   if (G.phase !== 'play' || VT.sideToAct(G) !== pi) UI.undo = [];
   if (m.t !== 'mv') UI.selCol = null;
   hideNote(); mark();
-  if (G.pend && G.pend.h !== 'buy' && G.pend.h !== 'merc') closeSheet();
+  if (G.pend && G.pend.h !== 'buy' && G.pend.h !== 'merc' && G.pend.h !== 'dipl') closeSheet();
+  if (m.t === 'copy') closeSheet();
   if (!G.pend && !(G.drop && G.drop.length)) closeSheet();
   render(); save();
   var res = changes(before, pi, m.t === 'build' || m.t === 'trade');
@@ -222,11 +225,11 @@ function hideNote() { $('#note').classList.remove('on'); }
 var STEP = { look: 700, read: 1500 };
 var _wait = null;
 function testing() { return UI.fast || UI.skipR || (window.GXS && GXS.on); }   // tests and Skip run without taps or timers
-function wait(ms, f) { var w = { f: f }; _wait = w; w.t = setTimeout(function () { if (_wait === w) _wait = null; f(); }, testing() ? 10 : ms); }
+function wait(ms, f) { var w = { f: f }; _wait = w; w.t = setTimeout(function () { if (_wait === w) _wait = null; f(); }, testing() ? 10 : ms === STEP.look && G && G.np > 2 ? 400 : ms); }   // several rivals: a shorter lead-in, the same time to read
 function hurry() { var w = _wait; if (!w) return; _wait = null; UI._tapw = false; clearTimeout(w.t); w.f(); }
 // after a rival step is read: wait for a tap (default), or run on after the read time (Menu > Speed). Tests never wait.
-function afterRead(f) {
-  if (testing() || UI.speed === 'run') { wait(STEP.read, f); return; }
+function afterRead(f, on) {   // on: read time only, no stop
+  if (on || testing() || UI.speed === 'run') { wait(STEP.read, f); return; }
   _wait = { f: f }; UI._tapw = true; render();
 }
 function skipRival() { UI.skipR = true; UI._tapw = false; hurry(); render(); }
@@ -240,24 +243,26 @@ function runAI() {
   if (!G || G.phase !== 'play') return;
   var pi = VT.sideToAct(G); if (isHuman(pi)) { render(); return; }
   UI.busy = true; UI.cap = G.pl[pi].name + ' is thinking…'; UI._aiCard = null; $('#banner').classList.remove('on'); render();
-  var game = G, start = snap(), list = [], grp = null;   // grp: what the rival did since the last tap
+  var game = G, start = snap(), lists = G.pl.map(function () { return []; }), list = null, grp = null;   // grp: what the rival did since the last tap
   var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; UI.skipR = false; UI._tapw = false; mark(); };
   // one line for the whole group, every stop ringed, then the tap
-  var tell = function (p2, f) {
+  var tell = function (p2, f, on) {
     var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = g.line;
     if (g.k === 'mv' && n > 1) line = G.pl[g.pi].name + ' moves carts and ships ' + n + ' times';
     else if (g.k === 'build' && n > 1) line = G.pl[g.pi].name + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
-    grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f);
+    grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f, on);
   };
   var step = function () {
     if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); } return; }
     var p2 = VT.sideToAct(G);
     if (isHuman(p2) && grp) { tell(p2, step); return; }
-    if (isHuman(p2)) { end(); recap(pi, start, list); render(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
+    if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; render(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
+    list = lists[p2];
+    if (grp && grp.pi !== p2) { tell(p2, step); return; }   // the next rival begins only after this one is read
     var m = VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
     if (m.t === 'play') { UI._aiCard = G.pl[p2].hand[m.i]; renderRival(); }
     if (!t) { VT.performMove(G, m); render(); save(); wait(20, step); return; }   // "done" steps: nothing changes on the table
-    if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step); return; }   // the choice is made again after the tap
+    if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step, G.np > 2); return; }   // the choice is made again after the tap
     caption(t); fitPoints(pts); mark(pts);
     if (m.t === 'play') fly('<span class="flycard">' + esc(D.CARDS[UI._aiCard].n) + '</span>', mid('#race [data-pl="' + p2 + '"]'), mid('#rivalcard'));
     wait(STEP.look, function () {
@@ -266,7 +271,7 @@ function runAI() {
       VT.performMove(G, m);
       if (m.t === 'play') list.push(D.CARDS[UI._aiCard].n); else if (m.t === 'build') list.push('house in ' + VT.CITY[m.c].n); else if (m.t === 'buy') list.push('bought ' + D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n); else if (m.t === 'prov') list.push(D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ' produced');
       if (!grp || grp.k === 'play') grp = { k: m.t, pi: p2, before: before, ms: [], pts: [], line: t };
-      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('the rival’s', 'your');
+      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('a rival’s', G.np > 2 ? 'another player’s' : 'your');
       grp.ms.push(m); grp.pts = grp.pts.concat(m.t === 'mv' ? pts.slice(1) : pts);
       render(); mark(pts); showMove(m, p2, before, src); bumpScores(before); warnMarket(); save();
       if (G.phase === 'end') { end(); setTimeout(showResult, UI.fast ? 50 : 1800); return; }
@@ -330,7 +335,7 @@ function needText(pi, s, consul) {
 // one line after the rival's turn: what they did and what it scored
 function recap(pi, start, list) {
   var now = VT.score(G, pi).total, d = now - start[pi].score, txt = G.pl[pi].name + ': ' + (list.length ? list.join(', ') : 'passed') + (d ? ' (' + (d > 0 ? '+' : '−') + word(Math.abs(d), 'point', 'points') + ')' : '');
-  UI.lastRecap = txt;
+  UI.recaps = UI.recaps || []; UI.recaps[pi] = txt;
 }
 function openTrade() {
   var pi = VT.sideToAct(G), p = G.pl[pi];
@@ -358,6 +363,13 @@ function drawTrade() {
   $('#sheet').querySelectorAll('.step').forEach(function (b) { b.onclick = function () { var g = b.getAttribute('data-g'); q[g] += +b.getAttribute('data-d'); sfx('tick'); drawTrade(); }; });
   $('#tgo').onclick = function () { var ops = tradeOps(); closeSheet(); UI.trade = null; move({ t: 'trade', ops: ops }); };
   var sg = $('#tsug'); if (sg) sg.onclick = function () { D.GOODS.forEach(function (g) { q[g] = 0; }); UI.hintTrade.forEach(function (o) { q[o[0]] = o[1]; }); drawTrade(); };
+}
+// the Envoy with several rivals: their top cards side by side
+function openCopy() {
+  var h = '<p class="lead">You do its action. The card stays with its owner</p><div class="mrow">';
+  VT.validMoves(G).forEach(function (m) { if (m.t !== 'copy') return; var q = G.pl[m.o]; h += '<div class="mc can">' + cardHTML(q.disc[q.disc.length - 1], 'glow', 'data-o="' + m.o + '"') + '<div class="note">' + pIcon('house', m.o) + ' ' + esc(q.name) + '</div></div>'; });
+  openSheet('Copy whose card?', h + '</div>');
+  $('#sheet').querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { move({ t: 'copy', o: +b.getAttribute('data-o') }); }; });
 }
 function openPlace(cid) {
   var pi = VT.sideToAct(G), h = '<p class="lead">Costs 1 grain + 1 tool</p><div class="choice">';
@@ -400,9 +412,10 @@ function hintTarget() {
   if (m.t === 'take') return document.querySelector('#sheet [data-g="' + m.g + '"]');
   if (m.t === 'prov') return UI.selProv === m.p ? $('#acts .btn') : document.querySelector('.prov[data-p="' + m.p + '"] .hit');
   if (m.t === 'buy') return UI.sheet ? document.querySelector('#sheet .cd[data-s="' + m.s + '"]') : $('#acts .btn');
+  if (m.t === 'copy' && UI.sheet === 'Copy whose card?') return document.querySelector('#sheet [data-o="' + m.o + '"]');
   if (m.t === 'done' && UI.sheet === 'Buy a card') return $('#mdone');
   if (m.t === 'mdone' || m.t === 'done' || m.t === 'pcoins' || m.t === 'ccoins' || m.t === 'copy') {
-    var lab = { mdone: /^Build/, done: /^(Done|No)$/, pcoins: /^Taxes/, ccoins: /coins$/, copy: /^Copy/ }[m.t];
+    var lab = { mdone: /^Build/, done: /^(Done|No)$/, pcoins: /^Taxes/, ccoins: /coins$/, copy: /^(Copy|Choose)/ }[m.t];
     var bs = document.querySelectorAll('#acts .btn'); for (var i = 0; i < bs.length; i++) if (lab.test(bs[i].textContent)) return bs[i];
   }
   return null;

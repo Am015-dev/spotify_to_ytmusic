@@ -91,12 +91,27 @@ merge on every placement).
 9. **Pig:** only pays if its owner is a majority holder of that field.
 10. **Goods tokens** are taken even when the city has no followers; token supply equals the symbols so it never
     runs out.
-11. **Start player:** seat 1 (Garnet) starts; turn order is seat order.
-12. **Garden tiles** (3rd-edition art for the Abbot) are kept as separate tile types with the same function;
-    they show a small herb garden only.
+11. **Start player:** drawn at random in a normal game and told on the first turn; lessons, story chapters and tests start with seat 1. Turn order is seat order.
+12. **Garden tiles** are their own tile types. With the option "Abbot" (on in a normal new game) the garden is a feature; without it, it is only a picture.
+    The place of the garden on the tile is ours (as far as possible from the follower spots, so both can be tapped).
 13. **Fields at the edge of the map**: a field only continues through a shared edge; unplaced neighbours do not
     join fields (standard).
 
 ## Not included
-The Abbot, the Princess & Dragon, and other expansions. Online play. Undo of a confirmed tile (the tile is
+The later published expansions. Online play. Undo of a confirmed tile (the tile is
 confirmed explicitly with a ghost preview instead).
+
+## Abbot and gardens, start player (22 Dec 2026)
+Source kind: the supplementary rule sheet of the current box (public PDF at a shop).
+| Published | Ours before | Ours now |
+|---|---|---|
+| Each player has an abbot; 8 garden tiles in the box, more in the river and the expansions | gardens drawn only, no abbot | in, switch "Abbot" on the start screen, on by default |
+| The abbot stands only on a priory or a garden; a normal figure never on a garden | - | same |
+| A garden scores like a priory: 9 when surrounded, at the end 1 and 1 per neighbour | - | same (counted under "Priories") |
+| On a turn without placing a figure the abbot may be taken back and scores at once by the tiles around him | - | same: the button "Abbot home +N". Not offered when this very tile finishes the ring (it then scores 9 by itself) |
+| The start player is a free choice | seat 1 always | drawn |
+Not said on the sheet, ours: calling the abbot home also counts as "no figure placed" on a mason's extra turn, once per tile.
+360 computer games (2, 3 and 5 players, half of them with every expansion): none stuck, 98 turns, 126 points on average, 5.7 abbots placed and 2.3 called home early per game.
+Picture slot: `media/piece-abbot-red|blue|yellow|green.webp` (empty; until then the painted follower wears a drawn mitre). Prompt: "wooden game figure of an abbot,
+flat cut-out like the follower, tall cream mitre with a gold cross, crook in the right hand, painted <colour>, transparent ground, 256 px".
+Test: `node abbot-test.js [games]`.

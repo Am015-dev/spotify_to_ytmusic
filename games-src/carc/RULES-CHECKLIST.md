@@ -109,3 +109,9 @@ Seven Merchants & Masons field pieces (TB_CcRRx_c x2, TB_CcRR_wG, TB_CcRC_c, TB_
 by corner geometry, does not reach it (the field lies across a road stub or hedge). The drawn art agrees with the data, and the rulebook text available here does not
 say which is right, so the data was NOT changed: a wrong guess would change farmer scores, and a fix would also need the tile drawings (UI, owned by W426).
 Effect: at game end a farmer on one of those fields might get 3 extra points per such town. Needs the physical tiles to settle.
+
+## Abbot, gardens, start player (checked by game/abbot-test.js)
+- Only the abbot stands on a garden; he may also stand on a priory; nowhere else.
+- Garden: 9 when eight tiles surround it, at the end 1 and 1 per neighbour; early return on a turn without a figure pays the same count.
+- Without the option there is no abbot and no garden feature.
+- The start player of a normal game is drawn evenly.

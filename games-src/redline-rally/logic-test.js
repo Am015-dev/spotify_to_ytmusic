@@ -140,28 +140,11 @@ R[63] = () => { const G = mk(3); G.cars[1].pos = 30; G.cars[2].pos = 30; G.cars[
 R[68] = () => { const G = mk(3); G.cars[1].fin = 1; G.cars[1].pos = 12; G.cars[2].fin = 1; G.cars[2].pos = 12; G.round = 2; /* two finishers left the track last round: space 12 is free again */ return eq([12, 0], [X.landing(G, G.cars[0], 12), X.occ(G, 12, G.cars[0])]); };
 R[69] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(6), deck: ['3', '2'], gear: 1, pos: 3 }); c.plan = { gear: 1, cards: ['X'], boost: false }; G.phase = 'resolve'; G.order = [0]; G.ri = 0; G.adr = []; const ev = X.resolveNext(G); /* boost is asked after the reveal: the stress flip already showed speed 2 */ const a = [ev.some(e => e.t === 'play' && e.speed === 2), G.pend && G.pend.t, G.pend && G.pend.speed]; X.boostChoice(G, true); if (G.pend && G.pend.t === 'disc') X.discardChoice(G, 0, []); return eq([[true, 'boost', 2], 8, 5], [a, c.pos, c.eng]); };
 
-/* ---- Legends (option legends:k, house design of the module) ---- */
-const legendTurn = (G, li, pos, pace) => { const L = G.cars[li]; L.pos = pos; L.pace = [pace]; G.cars.forEach(c => { if (c !== L) c.pos = 30 + c.i * 3; }); G.phase = 'resolve'; G.order = [li]; G.ri = 0; G.adr = []; X.resolveNext(G); return L; };
-R[66] = () => {
-  const G = X.newGame({ track: 'sunline', laps: 2, n: 3, humans: 0, seed: 2, legends: 2 }); const L = G.cars[3];
-  const a = eq([5, true, 0, 0, 6], [G.cars.length, G.cars.slice(3).every(c => c.legend), L.hand.length, L.deck.length, L.eng]); if (a !== true) return a;
-  const free = legendTurn(X.newGame({ track: 'sunline', laps: 2, n: 3, humans: 0, seed: 2, legends: 1 }), 3, 0, 3);       /* open road: moves exactly the pace card */
-  const b = eq(3, free.pos); if (b !== true) return b;
-  const G2 = X.newGame({ track: 'sunline', laps: 2, n: 3, humans: 0, seed: 2, legends: 1 }), brk = legendTurn(G2, 3, CR - 4, 9);   /* pace 9 before a limit-5 corner: brakes to 5, no heat, no spin */
-  const c = eq([CR - 4 + CL, 6, 0, 0, 0], [brk.pos, brk.eng, brk.hand.length, brk.stats.spins, brk.stats.heat]); if (c !== true) return c;
-  const G3 = X.newGame({ track: 'sunline', laps: 2, n: 2, humans: 0, seed: 2, legends: 1 }); G3.cars.forEach(k => { k.pos = k.legend ? 0 : 30; }); G3.phase = 'resolve';
-  return eq([], X.adrenalineFor(G3).filter(i => G3.cars[i].legend)); };   /* a Legend never gets the last-place boost */
-/* ---- Original-style garage (option garage:true, replaces the draft) ---- */
-R[67] = () => {
-  const G = X.newGame({ track: 'sunline', laps: 2, n: 3, humans: 0, seed: 5, garage: true }); const own = G.cars.map(c => c.upg.length);
-  const a = eq([2, 2, 2, 7], [...own.slice(0, 2), own[2], G.cars[0].hand.length]); if (a !== true) return a;
-  const tot = {}; G.cars.forEach(c => c.upg.forEach(u => tot[u] = (tot[u] || 0) + 1)); const b = eq(true, Object.values(tot).every(v => v <= 2)); if (b !== true) return b;   /* two copies of each type only */
-  const H = X.newGame({ track: 'sunline', laps: 2, n: 3, humans: 1, seed: 5, garage: true }), g = H.garage;
-  const turn = g.order[g.pi], other = [0, 1, 2].find(i => i !== turn);
-  const c = eq(['turn', true, 6], [X.garagePick(H, other, g.market[0]), H.drafting, g.market.length]); if (c !== true) return c;
-  const picked = g.order.slice(0, g.pi).every(i => H.cars[i].tie > H.cars[0].tie);   /* the back of the grid chooses before the human here */
-  const id = g.market[0], n0 = g.pi, r = X.garagePick(H, turn, id);
-  return eq([true, '', true, 6], [picked, r, g.pi > n0 && H.cars[turn].upg.indexOf(id) >= 0, g.market.length]); };
+/* ---- Automated rivals (option legends:k) and the garage (option garage), published rules. Every detail is in full-test.js ---- */
+R[66] = () => { const G = X.newGame({ track: 'sunline', n: 3, humans: 0, seed: 2, legends: 2 }), L = G.cars[3]; G.cars.forEach((c, i) => { c.pos = 30 - i; }); L.pos = 0;
+  G.leg = { deck: [0], card: null, round: 0 }; G.phase = 'resolve'; G.order = [3]; G.ri = 0; X.resolveNext(G);   /* top speed 18 would cross the corner at 14: it stops on corner space 3 */
+  return eq([5, true, 0, CR - 1 - 3], [G.cars.length, G.cars.slice(3).every(c => c.legend), L.hand.length, L.pos]); };
+R[67] = () => { const G = X.newGame({ track: 'sunline', n: 3, humans: 1, seed: 5, garage: 'regular' }), t = X.garageTurn(G); return eq([0, 6, 'turn', 'pick'], [t, G.garage.market.length + G.garage.pi, X.garagePick(G, 1, G.garage.market[0]), X.garagePick(G, 0, 'g48')]); };
 /* W496: simultaneous planning. Every computer car commits its gear and cards face down in startResolve, from the start-of-round board,
    before any car moves; the human's plan (cards, gear) cannot change what the rivals committed. */
 R[70] = () => { const plans = []; [{ gear: 1, n: 1 }, { gear: 3, n: 3 }].forEach(hp => { const G = X.newGame({ track: 'sunline', laps: 2, n: 4, humans: 1, seed: 77, diff: 'normal' }); const h = G.cars.find(c => c.human); const idx = []; h.hand.forEach((x, j) => { if (x !== 'H' && x !== 'X' && idx.length < hp.n) idx.push(j); }); X.submitPlan(G, h.i, { gear: Math.min(hp.gear, 2), idx: idx.slice(0, Math.min(hp.gear, 2)), boost: false }); X.startResolve(G); const committed = G.cars.filter(c => !c.human).every(c => c.plan && c.plan.cards.length && c.hand.length === 7 - c.plan.cards.length); plans.push([committed, G.cars.filter(c => !c.human).map(c => [c.plan.gear, c.plan.cards.slice().sort()])]); }); return eq([true, true, plans[0][1]], [plans[0][0], plans[1][0], plans[1][1]]); };

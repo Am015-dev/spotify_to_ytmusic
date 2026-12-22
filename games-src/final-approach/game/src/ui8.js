@@ -1,6 +1,7 @@
 // ===================== part 8: board-first layer (one short line, round animation, drag a die onto a space, ghost finger) =====================
 // The board is the screen. The dock holds a thin goal strip, ONE line of at most 8 words, and one row of buttons. Explanations, the log and the phrases live in the drawers.
 function phPrompt() {
+  UI.aim = null;
   if (!G) return '';
   if (UI.flash && UI.flash.until > Date.now()) return UI.flash.t;
   { const c = ffLine(); if (c) return c; }
@@ -9,13 +10,13 @@ function phPrompt() {
   if (G.phase === 'brief') return mine ? (G.ready[v] ? 'Waiting for your crewmate.' : (crewPlan(v) || 'Tap Roll to start.')) : 'Crew getting ready.';
   if (G.pend) {
     const p = G.pend, me = mine && pend.includes(v);
-    if (p.h === 'rr') return me && !p.d.m[v] ? 'Tap dice to reroll, or keep.' : 'Waiting for the reroll.';
+    if (p.h === 'rr') return me && !p.d.m[v] ? (p.d.by !== v ? name(p.d.by) + ' used a reroll: tap dice, or keep.' : 'Tap dice to reroll, or keep.') : 'Waiting for the reroll.';
     if (p.h === 'intern') return me && v === p.d.seat ? 'Tap the token, then a space.' : 'Trainee token being placed.';
     if (p.h === 'sync') return me && v === 1 ? 'Place the cross-check die.' : 'Cross-check die being placed.';
     if (p.h === 'wt') return me && v === 1 - p.d.a ? 'Pick one die to swap.' : 'Waiting for the hand-over.';
   }
   if (mine && G.turn === v && G.lad === 1) return UI.sel === -1 || UI.sel == null ? (G.slots['ax' + (1 - v)] ? 'Pick the die that levels it.' : 'Pick a die for the axis.') : 'Drop it on the glowing axis.';
-  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left!'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) return 'Save a die for ' + needNames(mi.need) + '.'; return dieHint(v) || (UI.sel === -1 || UI.sel == null ? 'Drag a die onto a space.' : 'Drop it on a glowing space.'); }
+  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left!'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) { UI.aim = { keys: mi.need }; return 'Save a die for ' + needNames(mi.need) + '.'; } return dieHint(v) || (UI.sel === -1 || UI.sel == null ? 'Drag a die onto a space.' : 'Drop it on a glowing space.'); }
   if (v === 'all') return name(G.turn) + ' is placing.';
   return name(G.turn) + ' is placing...';
 }
@@ -24,10 +25,10 @@ function phPrompt() {
 function dieHint(v) {
   try {
     const sel = typeof UI.sel === 'number' && UI.sel >= 0 ? UI.sel : null, key = G.seed + ':' + G.evN + ':' + v + ':' + sel + ':' + G.round;
-    if (UI._dh && UI._dh.k === key) return UI._dh.t;
+    if (UI._dh && UI._dh.k === key) { UI.aim = UI._dh.a; return UI._dh.t; }
     const V = FA.stripView(G, v); V.nolog = true; let d = sel;
     if (d == null) { const m = FA.AI.move(V, v, 'normal', { noMC: true }); d = m && m.t === 'place' && typeof m.d === 'number' ? m.d : null; }
-    let t = '';
+    let t = '', a = null;
     if (d != null && G.dice[v][d] && !G.dice[v][d].u) {
       const val = G.dice[v][d].v, best = {};
       for (const m of FA.validMoves(V, v)) {
@@ -40,10 +41,11 @@ function dieHint(v) {
         if (g === 'axis') { const o = G.slots['ax' + (1 - v)]; return o && o.v === val ? 'axis to level' : 'axis'; }
         return { engines: 'engines', gear: 'gear', flaps: 'flaps', brakes: 'brake ' + val, conc: 'coffee', kero: 'fuel', intern: 'trainee', ice: 'icy brake' }[g] || g;
       };
-      const ws = Object.keys(best).sort((a, b) => best[a].c - best[b].c).map(g => word(g, best[g].k)).filter(Boolean).slice(0, 2);
+      const said = Object.keys(best).sort((a, b) => best[a].c - best[b].c).map(g => [word(g, best[g].k), best[g].k]).filter(x => x[0]).slice(0, 2), ws = said.map(x => x[0]);
+      if (said.length) a = { d, keys: said.map(x => x[1]) };
       if (ws.length) t = 'Your ' + val + ': ' + ws[0] + (ws[1] ? ', or ' + ws[1] : '') + '.';
     }
-    UI._dh = { k: key, t }; return t;
+    UI._dh = { k: key, t, a }; UI.aim = a; return t;
   } catch (e) { return ''; }
 }
 // ---------- the overlay layer: round animation, ghost finger, dragged die ----------
@@ -67,6 +69,7 @@ const CHK_S = { speed: 'Too fast to stop', planes: 'Planes still on the track', 
 function endWords() {
   const R = G.result; if (!R) return ''; if (R.win) return 'Landed! Well flown.';
   if (R.why === 'checks' || R.why === 'speed') { const bad = Object.keys(R.checks || {}).filter(k => !R.checks[k]); if (bad.length) return CHK_S[bad[0]] || 'The landing failed'; }
+  if (R.why === 'mandatory' && R.miss) return R.miss.map(k => lossWho(+k[2]) + ' left ' + (k[0] === 'a' ? 'Axis' : 'Engines') + ' empty').join(', ');
   return LOSS_S[R.why] || 'The flight is over';
 }
 function engineEv() { if (!G || !G.events) return null; for (let i = G.events.length - 1; i >= 0; i--) if (G.events[i].t === 'engine') return G.events[i]; return null; }
@@ -152,7 +155,7 @@ function showEndBoard() {
   f.appendChild(h('button.endb.' + (G.result.win ? 'win' : 'lose'), { type: 'button', 'data-a': 'lookpanel', 'aria-label': endWords() + '. ' + endVoice() + ' Tap to look at the panel.' }, h('b', endWords()), h('span.ev', endVoice())));
 }
 // one line of the crew's voice under the result (campaign.json tutorial.voice), picked by the round count so it varies
-function endVoice() { try { const v = window.CAMPAIGN.tutorial.voice[G.result.win ? 'win' : 'lose']; return v[(G.round + (G.pl.pos | 0)) % v.length]; } catch (e) { return ''; } }
+function endVoice() { const story = G.result.win ? '' : missStory(G.result); if (story) return story; try { const v = window.CAMPAIGN.tutorial.voice[G.result.win ? 'win' : 'lose']; return v[(G.round + (G.pl.pos | 0)) % v.length]; } catch (e) { return ''; } }
 function lookPanel() { if (typeof pxClearEnd === 'function') pxClearEnd(); const b = $('#fx .endb'); if (b) b.classList.add('small'); render(); }
 // ---------- playable layer: turn banner, the rival's caption, tap to speed up (owner, 7 Nov 2026). TEST: ../playable-test.js ----------
 // Every turn is a short sequence: banner ("Your turn" / "<Rival>'s turn") -> one instruction line (phPrompt) -> glowing targets -> the move animates -> a caption says why.
@@ -191,7 +194,8 @@ function tbHide() { clearTimeout(TB.t); clearTimeout(TB.t2); const e = $('#fx .t
 const tbHuman = s => !G.ai[s] && mayAct(s);
 function tbTurn(delay) {
   clearTimeout(TB.t2);
-  if (!G || G.result || !UI.started || G.phase !== 'place' || G.pend) return;
+  if (G && G.pend) { tbHide(); return; }   // a choice is waiting for me: no "tap to speed up" over it
+  if (!G || G.result || !UI.started || G.phase !== 'place') return;
   const s = G.turn, key = G.round + '|' + s + '|' + Object.keys(G.slots).length;
   if (key === TB.key) return; TB.key = key;
   const mine = tbHuman(s), hot = UI.mode === 'hot';

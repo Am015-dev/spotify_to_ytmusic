@@ -134,106 +134,7 @@
    "prompt": "A warm sandy-tan tile showing a raised timber granary on staddle stones with sacks of grain beside it. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k1",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Drover's Almanac (contain)",
-   "prompt": "A golden saffron-yellow tile showing an open almanac book with a drover's staff and a small cart wheel. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k2",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Merchant's Ledger (contain)",
-   "prompt": "A golden saffron-yellow tile showing an open ledger with a quill and a pair of silver coins. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k3",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Weigher's Scale (contain)",
-   "prompt": "A golden saffron-yellow tile showing a brass balance scale with two pans. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k4",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Pilot's Chart (contain)",
-   "prompt": "A golden saffron-yellow tile showing a rolled river chart with a brass compass. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k5",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Delver's Lamp (contain)",
-   "prompt": "A golden saffron-yellow tile showing a miner's oil lamp with a glowing flame and a pickaxe. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k6",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Carter's Rule (contain)",
-   "prompt": "A golden saffron-yellow tile showing a wooden cart wheel crossed with a measuring rule. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k7",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Mason's Rule (contain)",
-   "prompt": "A golden saffron-yellow tile showing a stone mason's square, mallet and chisel on a block. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k8",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Larder Plans (contain)",
-   "prompt": "A golden saffron-yellow tile showing a rolled plan of shelves with a hanging ham and jars. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k9",
-   "kind": "token",
-   "w": 256,
-   "h": 256,
-   "ratio": "1:1",
-   "alpha": true,
-   "wave": 2,
-   "slot": "Lore tile Smuggler's Wink (contain)",
-   "prompt": "A golden saffron-yellow tile showing a hooded lantern and a small cask hidden behind a curtain. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
-  },
-  {
-   "stem": "tile-lore-k10",
+   "stem": "tile-know-k1",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -241,32 +142,32 @@
    "alpha": true,
    "wave": 2,
    "slot": "Lore tile Charter of Guilds (contain)",
-   "prompt": "A golden saffron-yellow tile showing a sealed charter scroll with a red wax seal and two crossed tools. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "prompt": "A golden saffron-yellow tile showing two identical barrel-roofed inns side by side. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k11",
+   "stem": "tile-know-k2",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Shepherd's Psalter (contain)",
-   "prompt": "A golden saffron-yellow tile showing a small book with a shepherd's crook and a lamb. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Delver's Lamp (contain)",
+   "prompt": "A golden saffron-yellow tile showing a stone mine entrance with one wooden worker figure beside it. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k12",
+   "stem": "tile-know-k3",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Purse Strings (contain)",
-   "prompt": "A golden saffron-yellow tile showing a drawstring coin purse with silver coins spilling out. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Merchant's Ledger (contain)",
+   "prompt": "A golden saffron-yellow tile showing a wooden crate of goods with two silver coins. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k13",
+   "stem": "tile-know-k4",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -274,32 +175,43 @@
    "alpha": true,
    "wave": 2,
    "slot": "Lore tile Dockhand's Pact (contain)",
-   "prompt": "A golden saffron-yellow tile showing two hands shaking over a mooring rope and bollard. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "prompt": "A golden saffron-yellow tile showing a wooden crate of goods with one wooden worker figure. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k14",
+   "stem": "tile-know-k5",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Harbour Toll (contain)",
-   "prompt": "A golden saffron-yellow tile showing a toll chain across a quay with a small coin dish. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Twin Moorings (contain)",
+   "prompt": "A golden saffron-yellow tile showing two small sailing barges moored side by side, one red sail, one blue. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k15",
+   "stem": "tile-know-k6",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Seam Map (contain)",
-   "prompt": "A golden saffron-yellow tile showing a parchment map of mine tunnels with a red marker. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Market Pass (contain)",
+   "prompt": "A golden saffron-yellow tile showing a market stall with a striped awning and two silver coins in front. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k16",
+   "stem": "tile-know-k7",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Shepherd's Psalter (contain)",
+   "prompt": "A golden saffron-yellow tile showing two sheep resting, with a small golden star above them. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k8",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -307,87 +219,87 @@
    "alpha": true,
    "wave": 2,
    "slot": "Lore tile Steady Hands (contain)",
-   "prompt": "A golden saffron-yellow tile showing two open hands holding a balanced small stone. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "prompt": "A golden saffron-yellow tile showing one wooden worker figure pushing a large white die. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k17",
+   "stem": "tile-know-k9",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Roll of the Moot (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny timber hall. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Mason's Rule (contain)",
+   "prompt": "A golden saffron-yellow tile showing a small chapel with one white die in front. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k18",
+   "stem": "tile-know-k10",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Roll of the Joiners (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny woodworker's mallet and plank. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Ferryman's Rule (contain)",
+   "prompt": "A golden saffron-yellow tile showing a small sailing barge and a sheep with one white die in front. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k19",
+   "stem": "tile-know-k11",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Roll of the Bells (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny bronze bell. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Warden's Rule (contain)",
+   "prompt": "A golden saffron-yellow tile showing a castle keep with red roofs with one white die in front. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k20",
+   "stem": "tile-know-k12",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Roll of the Fair (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny striped awning. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Carter's Rule (contain)",
+   "prompt": "A golden saffron-yellow tile showing a market stall with one white die in front. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k21",
+   "stem": "tile-know-k13",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Roll of the Drovers (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny hanging inn lantern. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Purse Strings (contain)",
+   "prompt": "A golden saffron-yellow tile showing two wooden worker figures and one large silver coin. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k22",
+   "stem": "tile-know-k14",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Roll of the Counters (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny stack of coins. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Drover's Almanac (contain)",
+   "prompt": "A golden saffron-yellow tile showing four wooden worker figures standing in two rows. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k23",
+   "stem": "tile-know-k15",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Roll of the Beacons (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny beacon flame. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Sample Chest (contain)",
+   "prompt": "A golden saffron-yellow tile showing three different goods tokens in a row (wool, honey, linen) above a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k24",
+   "stem": "tile-know-k16",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -395,21 +307,87 @@
    "alpha": true,
    "wave": 2,
    "slot": "Lore tile Roll of the Granaries (contain)",
-   "prompt": "A golden saffron-yellow tile showing a scroll beside a tiny grain sack. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "prompt": "A golden saffron-yellow tile showing a windmill granary behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k25",
+   "stem": "tile-know-k17",
    "kind": "token",
    "w": 256,
    "h": 256,
    "ratio": "1:1",
    "alpha": true,
    "wave": 2,
-   "slot": "Lore tile Tradebook (contain)",
-   "prompt": "A golden saffron-yellow tile showing a thick ledger tied with string and a bundle of wool, cheese and honey jar. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "slot": "Lore tile Roll of the Beacons (contain)",
+   "prompt": "A golden saffron-yellow tile showing a stone beacon tower with a fire on top behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-lore-k26",
+   "stem": "tile-know-k18",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Roll of the Joiners (contain)",
+   "prompt": "A golden saffron-yellow tile showing a joiner's timber workshop behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k19",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Roll of the Bells (contain)",
+   "prompt": "A golden saffron-yellow tile showing a small chapel with a bell tower behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k20",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Roll of the Fair (contain)",
+   "prompt": "A golden saffron-yellow tile showing a market fair stall behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k21",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Roll of the Drovers (contain)",
+   "prompt": "A golden saffron-yellow tile showing a barrel-roofed inn behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k22",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Roll of the Counters (contain)",
+   "prompt": "A golden saffron-yellow tile showing a mint with a smoking furnace behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k23",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Roll of the Moot (contain)",
+   "prompt": "A golden saffron-yellow tile showing a blue-roofed moot hall behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k24",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -417,7 +395,29 @@
    "alpha": true,
    "wave": 2,
    "slot": "Lore tile Bestiary (contain)",
-   "prompt": "A golden saffron-yellow tile showing an open illuminated book with a sheep, a goat, a pig and a goose peeking out. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+   "prompt": "A golden saffron-yellow tile showing a sheep, a goat, a pig and a goose together behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k25",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Tradebook (contain)",
+   "prompt": "A golden saffron-yellow tile showing a stack of three cider crates behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
+  },
+  {
+   "stem": "tile-know-k26",
+   "kind": "token",
+   "w": 256,
+   "h": 256,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "Lore tile Roll of Colours (contain)",
+   "prompt": "A golden saffron-yellow tile showing six pennants in green, grey, yellow, tan, light green and blue behind a rolled parchment. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
    "stem": "tile-pas-sheep-2",
