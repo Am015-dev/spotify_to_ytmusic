@@ -3,14 +3,31 @@
 (function (root) { 'use strict';
 var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./data.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, A = {};
 var hk = function (o) { return E.key(o.x, o.y); }, nm = function (m) { return (D.MON[m.k].villain ? '' : 'the ') + D.MON[m.k].nm.replace(/^The /, 'the '); };
+A.W = { open: .5, aim: 1.4, on: 2.2 };   // how hard they press on: per tile to the next open edge, per tile to the thing they want, for standing on it
 var ENC = 1.25, NEW = .85;   // what an encounter and a fresh monster cost on average, in hit points
 function threat(G, h) {   // what the figures that act after this turn will do, in hit points; a hero close to 0 weighs more
   var kinds = h.cards.map(function (c) { return c.k; }), s = 0; G.mons.forEach(function (m) { var v = D.MON[m.k].villain; if (!v && kinds.indexOf(m.k) < 0) return; var o = E.order(G, m); if (!o) return; if (!o.o) { s -= .05; return; } if (o.o.do === 'open') { s += .5; return; }
     o.tg.forEach(function (t) { var b = o.o.b, c = E.chance(b[0], E.ac(G, t)), d = c * b[1] + (1 - c) * (b[2] || 0) + (b[3] ? c * .6 : 0); s += d * (t.hp <= 2 ? 2 : t.hp <= 4 ? 1.25 : 1); }); }); return s; }
+var isLoad = function (id) { return D.E[id] && D.E[id].load; };
+A.aims = function (G, h) {   // where this hero should go for the adventure: {L: [tiles], w: word, all: everybody goes} or null = look for new tiles
+  var c = G.c, T = Object.keys(G.tiles), id = function (k) { return G.tiles[k].marker; }, foe = E.foe(G), n = c.n || 0, load = E.loads(G), L;
+  if (c.win === 'bring' && load + G.got >= n) return { L: T.filter(function (k) { return D.TILE[G.tiles[k].id].kind === 'start' || /^start/.test(G.tiles[k].id); }), w: 'Home now, all together.', all: 1 };
+  if (c.win === 'out' && load >= n) { L = T.filter(function (k) { return G.tiles[k].id === c.tile; }); if (L.length) return { L: L, w: 'Out, quick!', all: 1 }; return null; }
+  if (foe && c.dark && E.shut(G, foe)) { L = T.filter(function (k) { return id(k) === 'lit'; }); if (L.length) return { L: L, w: 'Into the light. Let him come.', all: 1 }; }
+  L = T.filter(function (k) { return id(k) && (isLoad(id(k)) || id(k) === 'fire' || id(k) === 'seal' && G.done < n || id(k) === 'lamp' && !foe || id(k) === 'rift' && E.roomDone(G)); });
+  if (id && L.some(function (k) { return id(k) === 'rift'; })) return { L: L, w: 'To the gate!', all: 1 };
+  L = L.filter(function (k) { var d = E.tileDist(G, k), me = d[hk(h)]; return me !== undefined && !G.heroes.some(function (o) { return o !== h && o.hp > 0 && (d[hk(o)] < me || d[hk(o)] === me && o.i < h.i); }); });
+  if (L.length) { var w = id(L[0]); return { L: L, w: { miner: 'There is one of ours.', sack: 'That sack comes with us.', gold: 'That heap is ours.', fire: 'I put that fire out.', seal: 'I see to that seal.', lamp: 'We need that lamp.' }[w] }; }
+  if (!T.some(function (k) { return E.openSides(G, k).length; })) { L = T.filter(function (k) { return G.tiles[k].shut !== undefined; }); if (L.length) return { L: L, w: 'The door is the only way.', all: 1 }; }
+  return null; };
+var memo = { G: null, k: '' };
+function aim(G, h) { var k = [G.turn, G.phase, h.i, G.cur, G.done, G.got, E.loads(G), G.stat.tiles, G.mons.length, G.act && G.act.mv, G.act && G.act.atk].join(); if (memo.G !== G || memo.k !== k) memo = { G: G, k: k, a: A.aims(G, h) }; return memo.a; }
 function place(G, h) {   // how good it is to end the move here
-  var s = -threat(G, h), d = E.tileDist(G, hk(h)), boss = G.mons.filter(function (m) { return D.MON[m.k].villain; })[0], weak = G.heroes.reduce(function (a, o) { return a + o.hp / E.maxhp(o); }, 0) / G.heroes.length;
+  var s = -threat(G, h), d = E.tileDist(G, hk(h)), boss = G.mons.filter(function (m) { return D.MON[m.k].villain && !E.shut(G, m) && !G.c.hunter; })[0], ai = aim(G, h), t = G.tiles[hk(h)], wk, weak = G.heroes.reduce(function (a, o) { return a + o.hp / E.maxhp(o); }, 0) / G.heroes.length;
   var open = E.sidesAt(G, h.x, h.y).length && G.stack.length;
-  if (open) s += (boss ? -.6 : 1.5 + weak * .5) - NEW - ENC * .45 - Math.max(0, G.mons.length - 2) * .35; else { s -= ENC; if (!boss) { var best = 9; for (var k in d) if (E.openSides(G, k).length) best = Math.min(best, d[k]); s -= best * .25; } }
+  if (ai) { var near = Math.min.apply(null, ai.L.map(function (k) { return d[k] === undefined ? 9 : d[k]; })); s += (near ? -near * A.W.aim : A.W.on); }
+  if (t.smoke) s -= 1.4; if (G.c.smoke) { var ds = E.tileDist(G, '0,0')[hk(h)]; s += (ds || 0) * .2; } if (G.c.noise && !G.woke && !open) s -= .3; if ((wk = E.work(G, h)) && (wk.k === 'door' || wk.k === 'lock')) s += ai ? 1.5 : .5;
+  if (open) s += (boss ? -.6 : ai ? .1 : 1.5 + weak * .5) - NEW - ENC * .45 - Math.max(0, G.mons.length - 2) * .35; else { s -= ENC; if (!boss && !ai && !G.c.siege) { var best = 9; for (var k in d) if (E.openSides(G, k).length) best = Math.min(best, d[k]); s -= best * A.W.open; } }
   if (boss) s -= (d[hk(boss)] === undefined ? 5 : d[hk(boss)]) * .5;
   G.heroes.forEach(function (o) { if (o !== h && o.hp > 0) s -= Math.min(4, d[hk(o)] === undefined ? 4 : d[hk(o)]) * .13; });
   var mk = G.tiles[hk(h)].marker; if (mk) s -= mk === 'vapour' ? 1 : 1.6; return s; }
@@ -44,8 +61,9 @@ A.think = function (G) { var P = G.pend, h = G.heroes[G.cur];
   if (G.phase !== 'hero') return { m: E.legal(G)[0], why: '' };
   var wk = E.work(G, h), H = helpful(G, h); if (H) return { m: H.m, why: H.why };
   if (wk && wk.k === 'door' && h.hp > 1) return { m: { t: 'trap' }, why: 'A door. Let me try it.' };
+  if (wk && wk.k === 'work' && E.canAtk(G) && !atks(G, h).some(function (a) { return a.pk > .7 && G.mons.some(function (m) { return m.uid === a.uid && E.order(G, m) && D.MON[m.k].xp > 1; }); })) return { m: { t: 'trap' }, why: { fire: 'Out with it.', seal: 'This seal has held long enough.', lamp: 'Light!', rift: 'Push!' }[wk.id] };
   var L = A.score(G), b = L[0]; if (wk && wk.act && E.canAtk(G) && !L.some(function (p) { return p.k === 'hit' && p.pk > .6; })) return { m: { t: 'trap' }, why: wk.k === 'lock' ? 'Locked. Not for long.' : 'First I stop this trap.' };
   if (b.k === 'stay' || !b.m || b.k === 'walk' && b.s <= L.filter(function (p) { return p.k === 'stay'; })[0].s + .02) { var s = E.legal(G).filter(function (m) { return m.t === 'end'; })[0]; return { m: s, why: s.d === undefined ? 'I hold this place.' : 'Let us see what is behind this.' }; }
-  var tg = b.uid && G.mons.filter(function (m) { return m.uid === b.uid; })[0]; return { m: b.m, why: b.k === 'hit' ? nm(tg).replace(/^t/, 'T') + ' is mine.' : b.k === 'near' ? 'I go for ' + nm(tg) + '.' : at(G, h, b.x, b.y, function () { return E.sidesAt(G, h.x, h.y).length; }) ? 'I look for the next way on.' : 'I step back from trouble.' }; };
+  var tg = b.uid && G.mons.filter(function (m) { return m.uid === b.uid; })[0]; return { m: b.m, why: b.k === 'hit' ? nm(tg).replace(/^t/, 'T') + ' is mine.' : b.k === 'near' ? 'I go for ' + nm(tg) + '.' : at(G, h, b.x, b.y, function () { return E.sidesAt(G, h.x, h.y).length; }) ? 'I look for the next way on.' : aim(G, h) ? aim(G, h).w : 'I step back from trouble.' }; };
 if (N) module.exports = A; else root.HBAI = A;
 })(typeof window !== 'undefined' ? window : globalThis);
