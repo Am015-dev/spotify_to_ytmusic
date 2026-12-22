@@ -1,6 +1,6 @@
 /* Expansion boxes: the switchboard, and the box "smithy" (The fallen smithy, 2021): its map and its set-up. Plain ES5, one scope with the engine.
    G.x = { box: true } holds the boxes a game has on (newGame sets it only when one is on). With no box, every function here gives the base answer. */
-var XBOX = { smithy: { n: 'The fallen smithy', year: 2021 } }, XCARDS = [];
+var XBOX = { smithy: { n: 'The fallen smithy', year: 2021, line: 'The Throne holds ' + REG.hammerdeep.n + '. Six other cards.', opts: [{ k: 'towns', n: 'Two more cities', line: REG.westdelve.n + ' and ' + REG.steppegate.n + ' count as cities' }] } }, XCARDS = [];
 var XMAP = { smithy: { hammerdeep: { nat: 'pt', set: 'strong' }, brightwater: { nat: null, set: 'fort' }, ironreach: { set: 'city' } }, towns: { westdelve: { set: 'city' }, steppegate: { set: 'city' } } };
 var XSETUP = { smithy: { hammerdeep: { pt: [2, 0, 0] }, brightwater: null, ferrystone: { hl: [2, 0, 1] }, westdelve: { df: [2, 0, 0] }, ironreach: { df: [2, 0, 1] } } };
 var XKEY = '', XORIG = {};   // XKEY: the boxes whose map is now in REG; XORIG: region -> {field: [was it there, original value]}
