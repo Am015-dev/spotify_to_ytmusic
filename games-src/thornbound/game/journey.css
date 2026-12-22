@@ -1,0 +1,16 @@
+/* ===== The journey: ink, parchment and moss like the table. The map is src/place.js, the people src/folk.js, the screens shell/gx-journey.css ===== */
+.gxc.gxj-on{--gxj-card:#f6ecd0;--gxj-ink:#23170f;--gxj-dim:#5c4a34;--gxj-line:#d8c69a;--gxj-go:#8c2331;--gxj-road:#e6d3a0;--gxj-road-edge:#4a3620;--gxj-walk:#d8455a;--gxj-walk-edge:#8c2331;--gxj-ahead:#8a7146;--gxj-next:#c03a48;--gxj-done:#5c8a4a;--gxj-head:#2c3a26;--gxj-title:'TB Display','Cinzel',Georgia,serif;font-family:'TB Body','EB Garamond',Georgia,serif}
+.gxj-on .gxj-card,.gxj-on .gxj-call{border:2px solid #4a3620}
+.gxj-on .gxj-sign{border:2px solid #23170f;font-family:var(--gxj-title)}
+.gxj-on .gxj-face{border-radius:12px;border:2px solid #4a3620}
+.tb-courts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:20px}
+.gxc.gxj-on .tb-courts button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border:2px solid #b9a26c;border-radius:12px;background:#fff8e4;color:var(--gxj-ink);font:inherit;min-height:84px}
+.gxc.gxj-on .tb-courts button[aria-pressed=true]{border-color:var(--gxj-go);box-shadow:inset 0 0 0 2px var(--gxj-go)}
+.gxc.gxj-on .tb-courts button:disabled{opacity:1;background:#e6d9b4}.tb-courts button:disabled img{filter:grayscale(1);opacity:.6}
+.tb-courts img{width:56px;height:56px;flex:none}.tb-courts b{display:block;font-size:20px}.tb-courts small{font-size:16px;line-height:1.25;display:block}
+@media (max-width:899px){.tb-courts{grid-template-columns:1fr;gap:8px}.gxc.gxj-on .tb-courts button{min-height:70px;padding:8px 10px}.tb-courts img{width:44px;height:44px}.tb-courts b{font-size:18px}}
+.gxj-on .gxj-lv{background:#1b2618}.gxc.gxj-on .gxj-lv button[aria-pressed=true]{background:#f0cf6a;color:#23170f}
+.gxj-on .gxj-card h3+.gxj-line{margin-right:34px}
+/* the story's stage: the hall's burgundy curtain, parchment label */
+.tb-tale{--gxs-room:#2c3a26;--gxs-cloth:#8c2331;--gxs-cloth2:#6f1826;--gxs-sky:#c5dede;--gxs-paper:#f6ecd0;--gxs-ink:#23170f;--gxs-go:#8c2331;--gxs-go-ink:#fff6e0;--gxs-mark:#8c2331;--gxs-mark-off:#d8c69a;--gxs-font:'TB Body','EB Garamond',Georgia,serif}
+.tb-tale .gxs-stage,.tb-tale .gxs-label{border:2px solid #23170f}.tb-tale .gxs-text{font-weight:600}

@@ -239,7 +239,7 @@
   };
   GXS.add({
     id: 'dk-menu-rows', sizes: 'phone', name: 'Menu rows: text clear of the painted frame', ask: 'Do menu rows read cleanly?', ls: { dkd_offer: '1' }, seed: 31, when: booted, group: 'UI',
-    setup: function () { table(31); document.querySelector('[data-gx="dkMenu"]').click(); return GXS.wait(function () { var d = document.querySelector('#dkMenuBody .menu'); return d && GXS.vis(d); }, 5000).then(function () { return idle(700); }); },
+    setup: function () { table(31); document.querySelector('[data-gx="dkMenu"]').click(); document.querySelector('#dkMenuBody [data-gx-page=settings]').click(); return GXS.wait(function () { var d = document.querySelector('#dkMenuBody .menu'); return d && GXS.vis(d); }, 5000).then(function () { return idle(700); }); },
     mut: [
       { name: 'row text under the frame', js: 'var st = document.createElement("style"); st.textContent = "#dkMenuBody .btn{padding-left:2px!important;padding-right:2px!important}"; document.head.appendChild(st)' },
       { name: 'tips row unframed', js: 'var st = document.createElement("style"); st.textContent = "#dkMenuBody .mrow{border-image:none!important;margin-left:-10px!important}"; document.head.appendChild(st)' },

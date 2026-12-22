@@ -150,6 +150,15 @@ html.sheet #app,html.sheet #app *{pointer-events:none!important}
 .modal p,.modal li{margin:0 0 7px}.modal ul{padding-left:18px;margin:0 0 6px}
 .mapb{display:block;margin:0 auto;padding:4px 18px}
 .menul{display:flex;flex-direction:column;gap:9px}
+/* the short menu (GX.menuList) and its settings page: flat ground, words on one left edge */
+.gx-menu{display:grid;gap:10px}
+.gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px 20px;border:2px solid var(--line);border-radius:10px;background:var(--card);box-shadow:none;color:var(--ink);font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}
+.gx-mi.go{background:var(--you);border-color:var(--ink);color:#fff}
+.menul .btn{background:var(--card);border:2px solid var(--line);box-shadow:none;text-align:left;padding:8px 20px}
+.modal:has(.gx-menu,.menul,.log,.tokens) h2{text-align:left;padding:0 44px 0 0}.modal .mapb{margin:0}.modal:has(.gx-menu,.menul) h2{padding-left:22px}   /* over the words on the buttons */
+
+.modal:has(.tokens) .tokens{grid-template-columns:repeat(2,1fr)}.modal .tokens>span{display:flex;align-items:center;gap:8px;text-align:left}.modal .tokens .gm{margin:0;flex:none}
+@media (min-width:1024px){.modal:has(.gx-menu,.menul,.log,.tokens){width:min(94vw,680px);padding:24px}.modal:has(.log,.tokens) :is(p,li,.tokens){font-size:18px;line-height:1.5;max-width:29em}}
 .zoom{display:flex;gap:14px;align-items:flex-start}.zoom .card{--cw:124px;--ch:168px}.zoom .card.back{--dw:90px}
 .zoom .info{flex:1 1 auto;min-width:0}.zoom h3{margin:0 0 6px;font-family:var(--deco);font-size:20px;line-height:1.1;padding-right:36px}.zoom p{margin:0 0 7px}
 .goldswap p{margin:6px 0 4px;font-size:16px}.gsr{display:flex;flex-wrap:wrap;gap:6px}.gsw{width:44px;height:44px;padding:5px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit}.gsw>*{display:block;width:100%;height:100%}.gsw.on{border-color:#e3b23c;box-shadow:0 0 0 2px #e3b23c}.gsw:disabled{opacity:.45}

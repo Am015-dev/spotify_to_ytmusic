@@ -158,7 +158,7 @@
   function shut() { if (!W) return; var s = W.map.parentNode && W.map.parentNode.querySelector('.gxj-scrim'); if (s) s.remove(); W.head.inert = W.map.inert = false; W.back.setAttribute('data-gxc-esc', ''); }
   GXJ.sheet = sheet; GXJ.shut = shut;
   function reward(c) { return (c.unlock || []).filter(function (u) { return J().showReward ? J().showReward(u) : u.type !== 'act' && u.type !== 'portrait' && u.type !== 'title'; }).map(function (u) { return u.text; }); }
-  function face(c) { var f = J().figure(c.opponent.cast); return f ? '<img class="gxj-face" src="' + esc(f.src) + '" alt="">' : ''; }
+  function face(c) { var f = (J().face || J().figure)(c.opponent.cast); return f ? '<img class="gxj-face" src="' + esc(f.src) + '" alt="">' : ''; }
 
   GXJ.card = function (c) {
     if (!W || !W.svg.isConnected) GXJ.map();
@@ -168,10 +168,12 @@
       '<p class="gxj-line">' + esc(c.stop.line) + '</p><dl><dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd><dt>New</dt><dd>' + esc(c.stop.new) + '</dd>' + (start ? '<dt>Start</dt><dd>' + esc(start) + '</dd>' : '') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + '</dl>' +
       '<div class="gxj-more">' + marks(s.stars || 0) + '<span>' + (s.beaten && s.lv ? 'Won on ' + cap(s.lv) + '. ' : '') + (s.stars === 3 ? 'All three ' + J().markName + 's.' : '1 for the goal. More: ' + esc(more.join(', ')) + '.') + '</span></div>';
     var b = [];
-    if (open) { b.push(btn('gxj-go', s.beaten ? 'Play again' : 'Play', function () { GXJ.play(c.id); })); if (s.losses >= 2 && !s.beaten) b.push(btn('gxj-sec', 'Easier game', function () { GXJ.play(c.id, { easy: true }); })); }
+    if (open) { b.push(btn('gxj-go', s.beaten ? 'Play again' : 'Play', function () { GXJ.play(c.id); })); if (s.losses >= 2 && !s.beaten) { b.push(btn('gxj-sec', 'Easier game', function () { GXJ.play(c.id, { easy: true }); })); if (list[i + 1]) b.push(btn('gxj-sec', 'Go on', function () { pass(c); shut(); GXJ.map(); GXJ.card(list[i + 1]); })); } }
     else h += '<p class="gxj-lock">Win stop ' + i + ' first.</p>';
     sheet(c.title, h, b, shut);
   };
+
+  function pass(c) { var s = A.rec(c.id); s.beaten = s.passed = true; s.stars = s.stars || 0; A.save(); }   // never stuck: after two losses the road goes on; a later win still brings the prize
 
   GXJ.play = function (id, opt) {
     var c = A.byId(id); if (BUSY || !c || !A.isOpen(c)) return Promise.resolve();
@@ -182,6 +184,10 @@
 
   // after a game: what came of it, on the map; a first win ends with my piece walking on. Resolves next | map | retry | easier
   GXJ.result = function (r) {
+    if (!J().afterStop) return result(r);
+    return Promise.resolve().then(function () { return J().afterStop(r.def, r); }).catch(function () { }).then(function () { return result(r); });
+  };
+  function result(r) {
     var list = A.chapters(), i = list.indexOf(A.byId(r.def.id)), c = list[i], n = i + 2, last = i === list.length - 1, rw = reward({ unlock: r.unlocks });
     GXJ.map({ at: i });
     return new Promise(function (done) {
@@ -190,11 +196,11 @@
       var h = '<p class="gxj-k">' + esc(c.title) + '</p><h3>' + (r.won ? 'Stop ' + (i + 1) + ' done' : 'Not this time') + '</h3><div class="gxj-who res">' + face(c) + (r.won ? marks(r.stars) : '') + '</div>' +
         '<p class="gxj-line">' + esc(r.won ? c.stop.after : (c.boss || c.setup.n < 3 ? c.opponent.name + ' keeps' : 'The rivals keep') + ' the road closed for now.') + '</p><dl>' + (r.won ? '' : '<dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd>') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + (r.won && more.length ? '<dt>Next time</dt><dd>' + esc(cap(more.join(', '))) + '.</dd>' : '') + '</dl>';
       var b = r.won ? [btn('gxj-go', last ? 'See the map' : 'On to stop ' + n, pick(last ? 'map' : 'next'))] : [btn('gxj-go', 'Try again', pick('retry'))];
-      if (!r.won && r.losses >= 2) b.push(btn('gxj-sec', 'Easier game', pick('easier')));
+      if (!r.won && r.losses >= 2) { b.push(btn('gxj-sec', 'Easier game', pick('easier'))); if (!last && !st(c).beaten) b.push(btn('gxj-sec', 'Go on', function () { if (once) return; once = true; pass(c); shut(); walk(i, i + 1).then(function () { done('next'); }); })); }
       if (!last || !r.won) b.push(btn('gxj-sec', 'Map', pick('map')));
       sheet(r.won ? 'Stop done' : 'Stop lost', h, b);
     });
-  };
+  }
 
   if (root && root.addEventListener) root.addEventListener('resize', function () {
     if (!W || !W.svg.isConnected || !SHOWN || (SHOWN.w === root.innerWidth && SHOWN.h === root.innerHeight) || W.map.parentNode.querySelector('.gxj-scrim')) return;
