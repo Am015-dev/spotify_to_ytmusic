@@ -413,7 +413,7 @@ var TT_TEST = {};
     $('bd').classList.toggle('drafting', G.phase === 'draft' || U.hold === 'draft'); $('bd').classList.toggle('fgcalm', stg() === 1 || stg() === 2);
     if (G.phase === 'draft') renderDraft(); else renderPyr(flips);
     dock(); logRender();
-    SND.sync(); if (G.over && !U.narr) showResult();
+    SND.sync(); if (G.over && !U.narr && !(stg() && stg() < 4)) showResult();   // stages 1 to 3 end in their own window
   }
 
   // ---------- moves + animation
@@ -549,7 +549,7 @@ var TT_TEST = {};
     var s = $('start'); if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); clearRest(); clearTimeout(U.aiTimer); U.busy = true; U.camp = null; U.first = null; TT_FG.ring(); $('res').hidden = true; s.hidden = false; bgSlot(s, 'table-wood'); $('zoom').hidden = true;
     var lv = U.lvl, prog = '';
     try { if (window.GXC && window.CAMPAIGN) { var p = GXC.progress(), n = window.CAMPAIGN.chapters.filter(function (c) { return p.ch[c.id] && p.ch[c.id].beaten; }).length; prog = n ? n + ' of ' + window.CAMPAIGN.chapters.length + ' chapters done' : 'The Twin Crowns: 10 chapters'; } } catch (e) { }
-    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? 'Continue: stage ' + sv.stage + ' of 4' : 'Learn while you play, 4 short stages';
+    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? (sv.stage === 3 && sv.G.over ? 'Next: stage 4, the full game' : 'Continue: stage ' + sv.stage + ' of 4') : 'Learn while you play, 4 short stages';
     var seg = '<div class="seg" id="lvls">' + ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === lv ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === lv) + '">' + l + '</button>'; }).join('') + '</div>';
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
       (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +

@@ -2,7 +2,7 @@
 var TT_FG = (function () {
   var UI = TT_UI, U = UI.U, E = UI.E, BY = UI.BY, $ = UI.$, F = TT.FIRST, KEY = 'tt_first';
   var COLW = { blue: 'blue cards', green: 'green cards', yellow: 'yellow cards', coins: 'coins', mil: 'the war pawn', token: 'science bonuses', guild: 'guilds', wonder: 'wonders' };
-  var NEXT = { 1: 'goods. Some cards pay for later cards.', 2: 'two more ways to win, war and science.', 3: 'wonders and the full game. Both cities begin empty again.' };
+  var NEXT = { 1: 'goods. Some cards pay for later cards.', 2: 'war and science, two more ways to win. Each city gets 7 coins.' };
   function st() { return U.first.stage; }
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   function saved() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && s.G && s.G.players && s.stage >= 1 && s.stage <= 4 ? s : null; } catch (e) { return null; } }
@@ -84,7 +84,10 @@ var TT_FG = (function () {
     return (me ? 'You ' : 'Your rival ') + (G.over ? 'win' + (me ? '' : 's') : 'lead' + (me ? '' : 's')) + ' ' + x.total + ' to ' + y.total + ', because of ' + r + '.';
   }
   function windowHtml(G, skipped) {
-    var s = st(); return '<div id="fgend" role="dialog" aria-label="Stage ' + s + ' done"><h3>Stage ' + s + ' of 4 done</h3>' + (skipped ? '<p>Both cities were played on for you.</p>' : '') + '<p><b>' + verdict(G) + '</b></p><p>Next: ' + NEXT[s] + '</p><button class="btn" data-first-next="1">Go on</button>' + (s < 3 ? '<button class="btn alt" data-first-skip="1">I know this</button>' : '') + '</div>';
+    var s = st(), last = s === 3;
+    var body = last ? '<p>This game is over. Stage 4 is a new full game with wonders. Both cities start empty.</p>' : '<p>Next: ' + NEXT[s] + '</p>' + (s === 2 ? '<p>Stage 3 ends this game. Stage 4 is a new full game with empty cities: play it or stop there.</p>' : '');
+    var btn = last ? '<button class="btn" data-first-next="1">Play the full game</button><button class="btn alt" data-first-stop="1">Stop here</button>' : '<button class="btn" data-first-next="1">Go on</button>' + (s < 3 ? '<button class="btn alt" data-first-skip="1">I know this</button>' : '');
+    return '<div id="fgend" role="dialog" aria-label="Stage ' + s + ' done"><h3>Stage ' + s + ' of 4 done</h3>' + (skipped ? '<p>Both cities were played on for you.</p>' : '') + '<p><b>' + verdict(G) + '</b></p>' + body + btn + '</div>';
   }
   // true = the stage is over and its window is up; the old, empty table stays until "Go on"
   function stageEnd(skipped) {
@@ -94,12 +97,12 @@ var TT_FG = (function () {
   }
   function next() {
     if (st() === 3) { full(); return; }
-    var G = U.G, f = U.first; f.stage++; f.n = 0; f.tip = ''; if (G.pend.length) E.apply(G, { t: 'first', who: 0 });
+    var G = U.G, f = U.first; f.stage++; f.n = 0; f.tip = ''; F.open(G, st());
     U.hold = null; U.busy = false; UI.render(); UI.after();
   }
-  function know() {   // "I know this": the real engine plays the rest of the stage for both sides
-    if (st() > 3) return; UI.reset(); var G = U.G; if (G.pend.length && G.pend[0].type === 'first') E.apply(G, { t: 'first', who: 0 }); F.playOut(G, st());
-    if (st() === 3) { full(); return; } UI.render(); stageEnd(true);
+  function know() {   // "I know this": the real engine plays the rest of the stage for both sides; stage 3 ends in its own window too
+    if (st() > 3) return; UI.reset(); var G = U.G; F.open(G, st()); F.playOut(G, st());
+    UI.render(); stageEnd(true);
   }
   function click(q) {   // true = handled
     if (q('[data-first-go]')) { resume(); return true; }
@@ -107,11 +110,12 @@ var TT_FG = (function () {
     if (q('#fgundo')) { undo(); return true; }
     if (q('[data-know]')) { know(); return true; }
     if (q('[data-first-next]')) { next(); return true; }
-    if (q('[data-first-skip]')) { var f = U.first; f.stage++; f.n = 0; f.tip = ''; know(); return true; }
+    if (q('[data-first-stop]')) { UI.showStart(); return true; }   // the save stays: the title offers it again
+    if (q('[data-first-skip]')) { var f = U.first; f.stage++; f.n = 0; f.tip = ''; F.open(U.G, st()); know(); return true; }
     return false;
   }
   if (typeof TT_TEST !== 'undefined') TT_TEST.first = function (stage, seed) {
-    var G = F.newGame(seed == null ? 5 : seed); for (var s = 1; s < Math.min(stage, 4); s++) { F.playOut(G, s); if (G.pend.length) E.apply(G, { t: 'first', who: 0 }); }
+    var G = F.newGame(seed == null ? 5 : seed); for (var s = 1; s < Math.min(stage, 4); s++) { F.playOut(G, s); F.open(G, s + 1); }
     begin(stage, stage < 4 ? G : null);
   };
   return { start: start, saved: saved, done: done, save: save, finished: finished, legal: legal, rival: rival, before: before, line: line, ring: ring, poor: poor, why: why, stageEnd: stageEnd, click: click };

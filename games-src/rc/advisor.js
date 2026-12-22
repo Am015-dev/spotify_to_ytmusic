@@ -74,7 +74,7 @@ function allPriorities(){const o=[];if(!planOpen())return o;const S=SCENARIOS[G.
   // the story chapter's checkpoint (campaign only)
   if(G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'){const v=G.cmp.goal.value;const late=v.byDay&&G.round>=v.byDay-1;
     if(v.build==='shelter'&&!hasShelter())add({w:92,red:late,icon:'',title:'Chapter goal: build the Shelter',why:`Build ▸ Shelter by the end of day ${v.byDay}. It costs wood: gather some first if you are short. Two pawns make it certain.`,act:{type:'build',tgt:{k:'shelter'}},done:G.plan.acts.some(x=>x.type==='build'&&x.tgt&&x.tgt.k==='shelter')});
-    if(v.explored&&G.stats.explored<v.explored){let t=null;try{const r=catRows('explore').find(x=>!x.why);if(r)t=r.tgt}catch(e){}
+    if(v.explored&&G.stats.explored<v.explored){const t=bestExplore();
       add({w:91,red:late,icon:'',title:`Chapter goal: explore (${G.stats.explored}/${v.explored} places)`,why:`Explore ${v.explored-G.stats.explored} more place${v.explored-G.stats.explored>1?'s':''} by the end of day ${v.byDay}. Each explored ❔ place turns over a new tile.`,act:t!=null?{type:'explore',tgt:t}:null,cant:t==null?'no unexplored place in reach':null,done:G.plan.acts.some(x=>x.type==='explore')})}}
   // food for tonight
   // rain above the roof ruins food before supper: count the likely loss too
@@ -204,22 +204,3 @@ function lookSuggest(){if(UI.sim||typeof stateScore!=='function')return null;con
   const lines=[],why={};if(cands[0].pn>0)lines.push(`${cands[0].pn} wood → signal pile (${G.sc.pile}/15)`);
   for(const a of G.plan.acts){const ids=a.pw.filter(id=>!before0.has(id));if(!ids.length)continue;lines.push(`${pawnGroup(ids)} → ${actLabel(a)}`);why[JSON.stringify([a.type,a.tgt])]='the safest plan for tonight'}
   return {lines,why}}
-// plan step 2: the job the advisor would give each free pawn, worked out on a copy of the game (the real plan is untouched)
-// The advice stays the same while you follow it; it is worked out again only when the plan leaves it (or resources change).
-function recValid(r){if(!r||r.round!==G.round||r.res!==JSON.stringify(G.res)||r.logN!==G.logN)return false;const now={};for(const a of G.plan.acts)for(const id of a.pw)now[id]=JSON.stringify([a.type,a.tgt]);
-  for(const id in r.bkey)if(now[id]!==r.bkey[id])return false;for(const id in now){if(id in r.bkey)continue;const m=r.map[id];if(!m||JSON.stringify([m.type,m.tgt])!==now[id])return false}return true}
-function recPlan(){if(!planOpen())return {map:{}};if(recValid(UI.rec))return UI.rec;if(UI.recBusy)return {map:{}};const bkey={};for(const a of G.plan.acts)for(const id of a.pw)bkey[id]=JSON.stringify([a.type,a.tgt]);const res0=JSON.stringify(G.res),log0=G.logN;
-  const save=JSON.stringify(G),fx=UI.fx.length,la=UI.lastAct,mate=UI.mate,sw=UI.sugWhy;const before=placedIds();const map={};UI.recBusy=1;
-  try{const r=suggestCore(true);for(const a of G.plan.acts){const n=actNeed(a);const k=a.pw.length;const key=JSON.stringify([a.type,a.tgt]);const dt=dtype(a);
-      for(const id of a.pw)if(!before.has(id))map[id]={type:a.type,tgt:a.tgt,alt:a.alt||0,label:actLabel(a),why:r.why[key]||'',sure:!n.roll||k>=n.max,k,with:a.pw.filter(x=>x!==id).map(x=>{const p=pawnInfo(x);return p?pawnLabel(p):'?'}),odds:n.roll&&k<n.max&&dt&&typeof diceOdds==='function'?diceOdds(dt):null}}}
-  catch(e){console.error(e)}finally{G=JSON.parse(save);UI.fx.length=Math.min(UI.fx.length,fx);UI.lastAct=la;UI.mate=mate;UI.sugWhy=sw;UI.recBusy=0}
-  UI.rec={round:G.round,res:res0,logN:log0,bkey,map};return UI.rec}
-// ---------- first-game walkthrough ----------
-UI.tut=0;try{UI.tut=localStorage.getItem('swi_tut')==='done'?99:0}catch(e){}
-// the first-game walkthrough and the guided-game tips are now the help kit's coach bubbles (hlp.js)
-function tutHtml(){return ''}
-// ---------- the guided first game: one idea per screen, each shown once ----------
-UI.guide={on:false,seen:{}};
-function guideTip(k){return ''}
-function tutAdvance(to){if(UI.tut<99)UI.tut=Math.max(UI.tut,to)}
-function tutDone(){UI.tut=99;try{localStorage.setItem('swi_tut','done')}catch(e){}}

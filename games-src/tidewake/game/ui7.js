@@ -58,7 +58,7 @@ function trayHTML(cap,o){o=o||{};const T=UI.tray,r=UI.rest=UI.rest||{g:1,b:1,r:1
   const dice=G.opts.noMon?`<span class="felt who">${dot(o.who!=null?o.who:Math.max(0,UI.curTurn!=null?UI.curTurn:UI.actor||0))}</span>`:`<span class="felt">${['g','b','r'].map(k=>dieHTML(r[k],k,!!(T&&T.roll&&live[k])).replace('class="die','class="die'+(live[k]?' live':''))).join('')}</span>`;
   return `<div class="tray${o.bad?' bad':''}">${dice}<div class="cap ps-line" ${o.log===false?'':'data-gx="logd" title="Tap for the log"'}>${cap}</div>${o.btn||''}</div>`}
 // the dice of the last roll rest next to "Your turn"
-function phStripHTML(){if(!G||!UI.started)return '';const d=sideToAct(),me=youSeat(),mats=wide()?matsHTML():'',slot=lessonOn()?'<div class="ps-slot"></div>':'';
+function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.querySelectorAll('[data-shoal]'))e.style.display=G.opts.noMon?'none':'';const d=sideToAct(),me=youSeat(),mats=wide()?matsHTML():'',slot=lessonOn()?'<div class="ps-slot"></div>':'';
   const c0=UI.res,said=c0&&c0.text?esc(c0.text):'',bad=!!(c0&&c0.cls==='bad');const out=(tray,rest)=>mats+'<div class="mymat">'+slot+(slot&&!wide()&&!UI.busy?'':tray)+(slot&&!wide()&&UI.busy?'':rest||'')+'</div>';
   if(UI.charmAsk&&!UI.busy)return out(trayHTML('',{log:false}));
   if(G.over&&!UI.busy)return out(trayHTML('<b>The voyage is over.</b>'),`<div class="ps-main"><div class="ps-ctl">${PH.ovHide===G.over?'<button class="pb pri" data-ph="showover">See the result</button>':''}<button class="pb" data-a="again">Play again</button></div></div>`);
@@ -125,6 +125,7 @@ function phTileNote(K,d,hand,sel,rm){const N={h:'Drag a tile onto your junk, or 
   N.best=!!(rm&&rm.a==='place'&&rm.t===m.t&&rm.r===m.r&&rm.s===m.s);const pc=x=>riskPct(x.rk)||'0%',dg=dangerMons(),near=dg.length?`<b class="warn-l">${esc(levName(dg[0].id))} is close.</b> `:'';
   const hit=o.sinks.length?`<b>This sinks ${o.sinks.map(i=>esc(nm(i))).join(' and ')}!</b> `:'';
   N.h=o.bad?'<b class="warn-l">This way sinks you.</b> Turn the tile.':hit+(hit?'':near)+(N.best?`Safest move: ${pc(o)} risk.`:`${pc(o)} risk this way.`);
+  if(G.opts.noMon){if(!o.bad)N.h=hit||'No leviathans here. Keep off the edge.';return N}   // calm sea: there is no risk to talk about
   N.full=(N.best?'<b>Safest move:</b> ':'This way: ')+phNoteTxt(o)+'.';
   if(!N.best&&rm&&rm.a==='place'){const ob=phNote(K,d,rm);if(!ob.bad){if(!o.bad&&!hit)N.h=near+`${pc(o)} risk this way. ${rm.t===m.t?'Turned right':'Tile '+(rm.t+1)}: ${pc(ob)}.`;const w=o.bad?'':phWhyBest(K,ob,o);N.full+=` <b>Best: ${rm.t===m.t?'turn this tile':'tile '+(rm.t+1)}</b>, ${phNoteTxt(ob)}${w?' ('+w+')':''}.`}}}catch(e){console.error(e)}return N}
 // each tile keeps its own turn (Turn used to turn all three previews at once)

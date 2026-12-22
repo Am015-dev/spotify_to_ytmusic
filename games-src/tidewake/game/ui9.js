@@ -92,7 +92,7 @@ function hlpPlan(){const d=hlpSeat();if(d==null)return null;const ph=hlpPhaseRaw
     return {ph,why,key:'start:'+m.x+','+m.y+','+m.e,to:()=>hproj(adv.o.w[0],adv.o.w[1]),from:null}}
   if(G.q){const q=G.q;let r=null;try{r=aiMove(d,'hard')}catch(e){}if(!r||r.a!=='q'||!q.opts[r.i])return null;const i=r.i;
     const why=capW(hlpQWhy(q,q.opts[i]),15);if(!why)return null;
-    return {ph,why,key:'q:'+q.kind+':'+i,to:hqv('[data-a=q][data-i="'+i+'"]'),from:null}}
+    return {ph,why,key:'q:'+q.kind+':'+i,to:()=>{unfold(document.querySelector('#pc [data-a=q][data-i="'+i+'"]'));return hqv('[data-a=q][data-i="'+i+'"]')()},from:null}}
   const m=recMove(d);if(!m)return null;
   if(m.a==='place'){const A=analyse(K,d,m);
     const why=capW(A.st==='ok'?'Safest tile: sails '+A.n+' current'+(A.n>1?'s':'')+', stops at column '+(A.end[0]+1)+', row '+(A.end[1]+1)+'.':A.st==='gate'?'It leads into the Rift Gate.':'Every tile is risky; this one is the least bad.',15);if(!why)return null;
@@ -120,3 +120,6 @@ function hlpAfter(){hlpInit();if(typeof GXH==='undefined'||HLP.quiet||UI.tut||!G
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{hlpAfter()}catch(e){console.error(e)}return r};
  const _pa=phAfter;phAfter=function(){const r=_pa.apply(this,arguments);try{hlpAfter()}catch(e){console.error(e)}return r}}
 hlpInit();
+
+// the advised answer can lie folded away under "Other free marks": open the fold, so the finger points at something you can see
+function unfold(e){const d=e&&e.closest('details:not([open])');if(d){d.open=true;e.scrollIntoView({block:'nearest'})}}

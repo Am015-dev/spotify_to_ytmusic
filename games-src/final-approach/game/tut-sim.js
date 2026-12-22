@@ -1,14 +1,16 @@
-// Tutorial plan check: node tut-sim.js -> plays the guided first landing (tut-plan.js) through the engine, prints every move and the result (must be a landing).
-const FA = require('./src/engine.js'); const P = require('./tut-plan.js');
-const G = FA.newGame(P.setup); const idx = [0, 0]; let rrDone = false; const log = [];
-const go = (s, m) => { const r = FA.performMove(G, m, s); if (!r.ok) { console.log('REFUSED', s, JSON.stringify(m), r.error, 'round', G.round); process.exit(1); } };
-for (let n = 0; n < 200 && !G.result; n++) {
-  if (G.phase === 'brief') { for (const s of [0, 1]) if (!G.ready[s]) go(s, { t: 'ready' }); idx[0] = idx[1] = 0; continue; }
-  if (G.pend && G.pend.h === 'rr') { if (!G.pend.d.m[0]) go(0, { t: 'rrpick', m: [0, 1, 2, 3].map(i => i === P.rrDie) }); if (G.pend && !G.pend.d.m[1]) go(1, { t: 'rrpick', m: [false, false, false, false] }); continue; }
-  const s = G.turn;
-  if (s === 0 && G.round === P.rrAt[0] && idx[0] === P.rrAt[1] && !rrDone) { rrDone = true; go(0, { t: 'rr' }); continue; }
-  const q = s ? P.cop[G.round][idx[1]++] : P.pil[G.round][idx[0]++];
-  const before = G.pl.pos; go(s, { t: 'place', d: q[0], to: q[1], c: q[2] || 0 });
-  log.push('r' + (G.round + 1) + (s ? 'C' : 'P') + ':' + q[1] + ' pos' + before + '>' + G.pl.pos + ' ax' + G.pl.axis + ' cof' + G.coffee);
+// First flight check: node tut-sim.js [games=200] -> an easy computer pilot with Ravi at "hard"; exit 1 when fewer than 80% land.
+// Four processes share the games; the hard co-pilot thinks for real, so 200 games take a few minutes on one core.
+const cp = require('child_process');
+if (!process.argv[3]) {
+  const N = +process.argv[2] || 200, K = Math.max(1, Math.min(4, require('os').cpus().length)); let won = 0, n = 0, left = K; const why = [];
+  for (let i = 0; i < K; i++) cp.execFile(process.execPath, [__filename, Math.ceil(N / K), i * 1000 + 1], (e, out) => { if (e) { console.error(e.message); process.exit(1); } const r = JSON.parse(out); won += r.won; n += r.n; why.push(JSON.stringify(r.why)); if (!--left) { console.log('landed ' + won + ' of ' + n, why.join(' ')); process.exit(won >= n * .8 ? 0 : 1); } });
+  return;
 }
-console.log(log.join('\n')); console.log(JSON.stringify(G.result));
+const FA = require('./src/engine.js'); require('./src/ai.js'); const P = require('./tut-plan.js'); const N = +process.argv[2], S0 = +process.argv[3];
+let won = 0; const why = {};
+for (let g = 0; g < N; g++) {
+  const G = FA.newGame(Object.assign({ seed: (S0 + g) * 7919, ai: ['easy', 'hard'] }, P.setup));
+  for (let n = 0; n < 300 && !G.result; n++) { const s = FA.pending(G)[0], m = FA.AI.move(G, s, G.ai[s], {}); if (!FA.performMove(G, m, s).ok) throw new Error('refused ' + JSON.stringify(m)); }
+  if (G.result && G.result.win) won++; else { const k = G.result ? G.result.why + ':' + Object.keys(G.result.checks || {}).filter(c => !G.result.checks[c]) : 'stuck'; why[k] = (why[k] || 0) + 1; }
+}
+console.log(JSON.stringify({ won, n: N, why }));
