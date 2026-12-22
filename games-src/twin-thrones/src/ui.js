@@ -616,7 +616,7 @@ var TT_TEST = {};
   }
   function showResult() {
     var G = U.G, r = $('res'); if (!r.hidden) return; clearToast(); clearTimeout(U.aiTimer); U.busy = true;
-    if (U.camp && window.GXC && GXC.active()) { if (!U.finished) { U.finished = true; if (!U.tut) SND.play(G.winner === 0 ? 'win' : 'lose'); setTimeout(function () { TT_JOURNEY.over(G, U.camp); }, 900); } return; }
+    if (U.camp && window.GXC && GXC.active()) { if (!U.finished) { U.finished = true; if (!U.tut) SND.play(G.winner === 0 ? 'win' : 'lose'); setTimeout(function () { GXC.finish(G); }, 900); } return; }
     r.hidden = false;
     var win = G.winner >= 0 && (U.mode !== 'cpu' || G.winner === 0); if (!U.tut) SND.play(win ? 'win' : 'lose');
     var head = G.winner < 0 ? 'A draw' : U.mode === 'cpu' ? (G.winner === 0 ? 'You win!' : name(1) + ' wins') : name(G.winner) + ' wins!';

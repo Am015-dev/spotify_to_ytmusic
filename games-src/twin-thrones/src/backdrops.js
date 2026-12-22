@@ -1,5 +1,5 @@
 /* Twin Thrones: what stands behind the people of the story, made of the same cut stones and hexes as the map. (FLAG: none)
-   TT_BACK(name, w, h) svg text for a stage of w x h: 100 units high, as wide as it needs; the people stand from y 80 to 96. */
+   TT_BACK(name, w, h) -> {box, svg} for a stage of w x h: 100 units high, as wide as it needs; the people stand from y 80 to 96. */
 var TT_BACK = (function () {
   var A = TT_PLACE.art, P = A.P, L = A.L, F = TT_FIG, dk = F.dk, lt = F.lt, BLUE = '#2f74c0', RED = '#c9372c', GOLD = '#f2b52c';
   function R(x, y, w, h, f) { return '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + h + '" fill="' + f + '"/>'; }
@@ -37,6 +37,6 @@ var TT_BACK = (function () {
     stairs: function (W) { return sky(W, '#e8c49a', '#f2dbb0') + P([[-2, 66], [W * .3, 60], [W * .7, 66], [W + 2, 58], [W + 2, 80], [-2, 80]], '#e6cb90') + A.pillar(W * .07, 80, 1.300, 40) + A.pillar(W * .94, 80, 1.300, 26) + A.stairs(W * .5 - 13, 78, .85) + ground(W, 76, '#e3c27c'); },
     throne: function (W) { return wall(W, '#cbb088', 78) + P([[W * .5 - 30, -2], [W * .5 + 24, -2], [W * .5 + 15, 13], [W * .5 + 4, 9], [W * .5 - 9, 18], [W * .5 - 20, 8]], '#8cc6dc') + P([[W * .5 - 20, 8], [W * .5 - 9, 18], [W * .5 + 12, 78], [W * .5 - 34, 78]], '#f7e6b8') + throne(W * .5, 80, 1.250, '#7b4aa8') + A.pillar(W * .08, 80, 1.500, 44) + A.pillar(W * .92, 80, 1.500, 44) + (W > 130 ? A.pillar(W * .24, 78, 1.300, 44) + A.pillar(W * .76, 78, 1.300, 20) : '') + ground(W, 78, '#d9bd88'); }
   };
-  return function (name, w, h) { var W = 100 * w / h; return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W.toFixed(2) + ' 100" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">' + (B[name] || B.hill)(W) + '</svg>'; };
+  return function (name, w, h) { var W = 100 * w / h; return { box: [W, 100], svg: (B[name] || B.hill)(W) }; };
 })();
 if (typeof module !== 'undefined') module.exports = TT_BACK;
