@@ -208,7 +208,9 @@ DIR.act = function (s, rids, cut) {
   DIR.wait(s.dur || 650, function () { DIR.rest(s); });
 };
 // ---------------------------------------------------------------- the rest: the move is done and lies on the table until you tap
-DIR.needTap = function (s) { return s.side !== T2.me() || /^(watch|result|battle|roll|mine)$/.test(s.kind) || !(G && !G.win && human(sideToAct(G))); };
+DIR.needTap = function (s) {
+  if (s.kind === 'event' && !s.card && s.side !== 'replay' && G && G.pend && G.pend.h !== 'battle' && !human(sideToAct(G))) return false;   // more troops of the same rival move: they follow each other, the last one rests
+  return s.side !== T2.me() || /^(watch|result|battle|roll|mine)$/.test(s.kind) || !(G && !G.win && human(sideToAct(G))); };
 DIR.rest = function (s) {
   if (DIR.cur !== s) return; if (!DIR.needTap(s)) { DIR.wait(700, function () { DIR.done(s); }); return; }
   DIR.waiting = s; document.body.classList.add('dirwait'); if (DIR.auto()) DIR.wait(DIR.auto(), DIR.go);
