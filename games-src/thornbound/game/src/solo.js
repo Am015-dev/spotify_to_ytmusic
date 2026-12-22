@@ -294,20 +294,62 @@ function win(){
   I.now('regionDone');
 }
 
-// Herald reward at Location l, only when the Bramble's Herald stands there.
+// Herald reward at Location l, only when the Bramble's Herald stands there. Thorn 12 doubles it in the Region of l.
 function heraldReward(l){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
   if(P.herald!==l)return;
-  I.gainInf(s,1,'Herald Reward');
+  const m=mult(l>>1);
+  I.gainInf(s,m,'Herald Reward');
   for(const o of G.order){
     if(o===s)continue;
-    if(G.pl[o].herald===l)I.stealInf(s,o,1,'Herald Reward');
+    if(G.pl[o].herald===l)I.stealInf(s,o,m,'Herald Reward');
   }
   if(sim.co.relics>0){
-    I.gainInf(s,sim.co.relics,'its Council tokens');
+    I.gainInf(s,sim.co.relics*m,'its Council tokens');
     sim.co.relics-=1;
   }
 }
+
+// ---- Thorn effects. A Thorn is open when it is the main Thorn or a side Thorn; a Briar in Region r turns it on there.
+// These read the live game through TB.internal and are all false or neutral when no Bramble is in play.
+
+// Thorn n is open and a Briar stands in Region r.
+function on(n,r){
+  const sim=TB.internal.G.sim;
+  if(!sim)return false;
+  return (sim.main===n||sim.side.includes(n))&&sim.briar[r]!==0;
+}
+
+// Thorn traits and commands on a Bramble card in Region r (id is the card): Bare Spikes gives Deadly, Thick Bark gives Invulnerable.
+function mods(id,r,tr,addCm){
+  if(on(1,r))addCm({n:'deadly'});
+  if(on(2,r))tr.add('inv');
+}
+
+// Extra Strength for the Bramble in Region r: Tall Growth +3, Wall of Green +5.
+function strength(r){return (on(5,r)?3:0)+(on(10,r)?5:0);}
+
+// Whether seat may use command name with card p. Tangled Feet forbids Rally and Retreat, No Way Through forbids Ambush and Flank, only where the card is Active next to a Briar.
+function allows(seat,name,p){
+  const I=TB.internal;
+  const r=I.regOf(p.card);
+  if(r>=0){
+    if(on(7,r)&&(name==='cmd:rally'||name==='cmd:retreat'))return false;
+    if(on(19,r)&&(name==='cmd:ambush'||name==='cmd:flank'))return false;
+  }
+  return true;
+}
+
+// Overgrown Paths: a player gets no Location Reward on the side of the open Will card's arrow (L even, R odd) in a Region with a Briar.
+function blocked(seat,l){
+  const I=TB.internal,G=I.G,sim=G.sim;
+  if(!sim||seat===sim.s||!(sim.cw>=0))return false;
+  const side=l%2===0?'L':'R';
+  return on(21,l>>1)&&S.WILL[sim.cw].a===side;
+}
+
+// Herald reward multiplier in Region r: Heavy Hearts doubles it.
+function mult(r){return on(12,r)?2:1;}
 
 // ---- Autumn, Winter, Cleanup procedures.
 
@@ -526,6 +568,7 @@ function view(sim,deck,downs){
 }
 
 TB.solo={setup,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
-  day,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup};
+  day,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
+  on,mods,strength,allows,blocked,mult};
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
