@@ -34,8 +34,11 @@ function aMs(ms) {
 }
 
 // ---------------- the picture of the game: all the table shows, in one plain object
+function mineG(g, seat) { return !g.grp || PP.grpOf(g, seat) === g.gi; }   // big table: is this the group whose cards and dice lie in g now?
+function pileOf(g) { return mineG(g, UI.view) ? g : g.grp[PP.grpOf(g, UI.view)]; }   // I see the feeder and the birds of my own group, always
 function snap(g) {
-  return { round: g.round, phase: g.phase, first: g.first, feeder: g.feeder.slice(), tray: g.tray.slice(), deckN: g.deck.length, gres: PP.clone(g.gres),
+  var P = pileOf(g);
+  return { round: g.round, phase: g.phase, first: g.first, feeder: P.feeder.slice(), tray: P.tray.slice(), deckN: P.deck.length, own: P === g, map: g.pair ? g.pair.m.slice() : null, kept: g.pair ? g.pair.sp.slice() : null, gres: PP.clone(g.gres),
     pl: g.pl.map(function (p, i) { return { board: PP.clone(p.board), food: Object.assign({}, p.food), hand: p.hand.slice(), bonus: p.bonus.slice(), cubes: p.cubes, spent: (p.spent || [0, 0, 0, 0]).slice(), nec: (p.auto ? p.auto.nec : p.nec || null),
       auto: p.auto ? PP.clone(p.auto) : null, score: PP.scoreOf(g, i), gc: g.goals.map(function (id) { return PP.goalCount(g, i, id); }) }; }) };
 }
@@ -62,8 +65,8 @@ function handOrder(seat, ids) {
 }
 
 // ---------------- pieces
-var CUBEC = [['#e9604c', '#ff9a80'], ['#3f8fe8', '#8cc2fb'], ['#8e5bd0', '#c3a1ee'], ['#3aa564', '#8dd6a6'], ['#e58a1f', '#ffc471']];
-function cube(seat, cls) { var c = CUBEC[seat % 5]; return '<i class="qube ' + (cls || '') + '">' + cSVG(CK.p('M16 3 L28 9.500 V22.500 L16 29 L4 22.500 V9.500Z', c[0]) + CK.p('M16 3 L28 9.500 L16 16 L4 9.500Z', c[1]) + CK.l('M16 16 V29', 2.6), '0 0 32 32') + '</i>'; }
+var CUBEC = [['#e9604c', '#ff9a80'], ['#3f8fe8', '#8cc2fb'], ['#8e5bd0', '#c3a1ee'], ['#3aa564', '#8dd6a6'], ['#e58a1f', '#ffc471'], ['#2fa5a5', '#8fdcd8'], ['#d4579a', '#f5a5cc']];
+function cube(seat, cls) { var c = CUBEC[seat % CUBEC.length]; return '<i class="qube ' + (cls || '') + '">' + cSVG(CK.p('M16 3 L28 9.500 V22.500 L16 29 L4 22.500 V9.500Z', c[0]) + CK.p('M16 3 L28 9.500 L16 16 L4 9.500Z', c[1]) + CK.l('M16 16 V29', 2.6), '0 0 32 32') + '</i>'; }
 function cubes(seat, n) { var h = ''; for (var i = 0; i < n; i++) h += cube(seat); return h; }
 function portraitHTML(face) { return '<span class="art pbird">' + PP_PLACE.face(face) + '</span>'; }   // every player is a bird of the game: the same one walks the journey map
 function backs(n) { return '<i class="cardback"></i><b>' + n + '</b>'; }
@@ -114,7 +117,7 @@ function render() {
   layTable();
   var s = S(), me = UI.view; syncDice(s.feeder);
   $('#rnd').textContent = 'Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + (UI.counting ? ' is over' : ': ') + (UI.counting ? '' : s.phase === 'over' ? 'the end' : UI.rvOn && !myTurn() ? G.pl[UI.rv].name + ' plays' : 'your turn');
-  drawFeeder(s); drawShop(s); drawRivals(s); drawGoals(s); drawPad(s); drawMine(s, me); drawMat(s, me); drawHand(s, me); drawLine(); drawTabs(s); lightUp(s);
+  drawFeeder(s); drawShop(s); drawRivals(s); drawGoals(s); drawPad(s); drawMine(s, me); drawMat(s, me); drawHand(s, me); drawLine(); mapSheet(); drawTabs(s); lightUp(s);
   try { coachLook(); } catch (e) { }
 }
 function drawFeeder(s) {
@@ -130,7 +133,7 @@ function drawShop(s) {
 function foodPieces(food) { return PP.PURSE.filter(function (f) { return food[f]; }).map(function (f) { return '<span class="fq" data-f="' + f + '">' + foodIcon(f) + '<b>' + food[f] + '</b></span>'; }).join(''); }
 function drawRivals(s) {
   var R = rivals(), el = $('#rvl'); if (UI.rv == null || R.indexOf(UI.rv) < 0) UI.rv = R[0]; if (UI.rv == null) { setH(el, ''); return; }
-  var i = UI.rv, q = G.pl[i], p = s.pl[i], m = UI.mark[i] || {}, h = '<div class="rh">' + R.map(function (k) {
+  var i = UI.rv, q = G.pl[i], p = s.pl[i], m = UI.mark[i] || {}, h = '<div class="rh' + (R.length > 4 ? ' many' : '') + '">' + R.map(function (k) {
     return '<button type="button" class="rp' + (k === i ? ' on' : '') + '" data-a="rvtab" data-s="' + k + '" aria-label="' + esc(G.pl[k].name) + ', ' + s.pl[k].score.total + ' points">' + portraitHTML(G.pl[k].face) + '<b>' + esc(G.pl[k].name) + '</b>' + (s.first === k ? firstToken() : '') + '<em>' + s.pl[k].score.total + '</em></button>'; }).join('') +
     '<span class="rs" data-seat="' + i + '"><span class="rf">' + (p.auto ? '' : foodPieces(p.food) || '<small>no food</small>') + '</span><span class="rc">' + (p.auto ? eggIcon() + '<b>' + p.auto.eggs + '</b>' : backs(p.hand.length)) + '</span><span class="rq">' + cube(i) + '<b>' + heapOf(s, i) + '</b></span></span></div>';
   if (p.auto && p.nec) h += '<div class="anec">Spent nectar ' + p.nec.map(function (n, k) { return actIcon(ACTS[k]) + '<b>' + n + '</b>'; }).join('') + '</div>';
@@ -145,24 +148,26 @@ function drawRivals(s) {
   setH(el, h + '<div class="rl"><span id="rvline" role="status" aria-live="polite">' + esc(UI.rvcap[i] || (p.auto ? 'Plays from a pile of action cards.' : esc(q.name) + ' collects birds too.')) + '</span>' + (UI.last && UI.last.seat === i && !UI.rvOn && G.phase === 'play' ? '<button type="button" class="btn sm" data-a="again">Show again</button>' : '') + (UI.rvOn && !UI.fast ? '<button type="button" class="btn sm" data-a="skiprv">Skip</button>' : '') + '</div>');
 }
 // the goal board: a line per round; the 1st and 2nd place hold a cube once counted, before that the faces of those who would stand there now
+function crowd(l, cnt) { if (!l.length) return ''; var i = l.indexOf(UI.view) >= 0 ? UI.view : l[0]; return '<u class="' + (i === UI.view ? 'me' : '') + '">' + esc(whoIs(i)) + ' ' + cnt[i] + '</u>' + (l.length > 1 ? '<u>+' + (l.length - 1) + '</u>' : ''); }   // a full table: one name and how many more
 function drawGoals(s) {
+  document.body.classList.toggle('pair', !!s.map); if (s.map) { drawPairGoals(s); return; }
   var N = G.pl.length, blue = G.goalSide === 'blue', camp = UI.camp && UI.camp.goal ? campGoalLive(G, UI.camp) : null, th = ['1st', '2nd', '3rd'];
   setH($('#goals'), '<div class="gh"><b>Round ' + Math.min(s.round + 1, G.rounds) + ' of ' + G.rounds + '</b><span>Goals</span></div>' + (camp ? '<div class="gc' + (camp.met ? ' met' : '') + '"><b>Chapter goal</b><span>' + esc(camp.label) + ': ' + esc(camp.cur) + (camp.met ? ', met' : '') + '</span></div>' : '') +
     G.goals.map(function (gid, r) {
-      var res = s.gres[r], now = r === s.round && s.phase !== 'over', cnt = res ? res.cnt : s.pl.map(function (p) { return p.gc[r]; }), pts = PP.GOALPTS[Math.min(r, 3)];
-      var place = function (k) { return G.pl.map(function (p, i) { return i; }).filter(function (i) { return cnt[i] > 0 && cnt.filter(function (x) { return x > cnt[i]; }).length === k; }); };
+      var res = s.gres[r], now = r === s.round && s.phase !== 'over', cnt = res ? res.cnt : s.pl.map(function (p) { return p.gc[r]; }), pts = (G.grp ? PP.BIGPTS : PP.GOALPTS)[Math.min(r, 3)];
+      var place = function (k) { return G.pl.map(function (p, i) { return i; }).filter(function (i) { return cnt[i] > 0 && cnt.filter(function (x, j) { return x > cnt[i] && (!G.grp || cnt.indexOf(x) === j); }).length === k; }); };
       return '<div class="gr' + (now ? ' now' : '') + (res ? ' done' : '') + '" data-r="' + r + '" data-gx="goalsd" role="button" tabindex="0"><i>' + (r + 1) + '</i><div class="gtx"><b>' + esc(PP.GOL[gid].n) + '</b><span>' + (PP.GOL[gid].test.t === 'none' ? 'no points, 1 more turn in later rounds' : blue ? 'each 1 point, up to 5' : 'most: ' + pts[0] + ' points, second: ' + pts[1]) + '</span></div>' +
         '<div class="gp">' + (blue ? G.pl.map(function (p, i) { return '<span class="pl"><small>' + esc(whoIs(i)) + '</small><b>' + Math.min(5, cnt[i]) + '</b></span>'; }).join('') : (N > 2 ? [0, 1, 2] : [0, 1]).map(function (k) {
-          return '<span class="pl p' + k + '"><small>' + th[k] + '</small><small class="wp">+' + pts[k] + '</small><span class="pt">' + place(k).map(function (i) { return res ? cube(i) : '<u class="' + (i === UI.view ? 'me' : '') + '">' + esc(whoIs(i)) + ' ' + cnt[i] + '</u>'; }).join('') + '</span></span>'; }).join('')) + '</div></div>';
+          return '<span class="pl p' + k + '"><small>' + th[k] + '</small><small class="wp">+' + pts[k] + '</small><span class="pt">' + (N > 4 && !res ? crowd(place(k), cnt) : '') + place(k).filter(function () { return N < 5 || res; }).map(function (i) { return res ? cube(i) : '<u class="' + (i === UI.view ? 'me' : '') + '">' + esc(whoIs(i)) + ' ' + cnt[i] + '</u>'; }).join('') + '</span></span>'; }).join('')) + '</div></div>';
     }).join(''));
 }
 // the score pad: the six sources of points, one column for each player
 var SRC6 = [['birds', 'Birds', 'the number on each bird'], ['eggs', 'Eggs', '1 point each'], ['goals', 'Round goals', 'counted after each round'], ['bonus', 'Bonus card', 'counts at the end'], ['cache', 'Stored food', '1 point each'], ['tuck', 'Tucked cards', '1 point each']];
-function srcs() { return G && G.box && G.box.x2 ? SRC6.concat([['nectar', 'Spent nectar', 'most in a row 5, second 2']]) : SRC6; }
+function srcs() { return SRC6.concat(G && G.box && G.box.x2 ? [['nectar', 'Spent nectar', 'most in a row 5, second 2']] : [], G && G.pair ? [['map', 'Map group', '1 point for each token of the largest group']] : []); }
 function firstToken() { return '<span class="fst" title="Starts this round" aria-label="starts this round">' + cSVG(CK.p('M8 34 Q4 16 20 5 Q36 16 32 34Z', '#ffd34d') + CK.l('M20 14 V28 M15 18 L20 13', 3.6), 0) + '</span>'; }   // the first player's token: it goes to the left after each round
 function drawPad(s) {
   var me = UI.view, o = [me].concat(rivals()), SRC6 = srcs();
-  setH($('#pad'), '<table><tr class="ph"><th>Points</th>' + o.map(function (i) { return '<th class="' + (i === me ? 'me' : '') + '">' + esc(whoIs(i)) + '</th>'; }).join('') + '</tr>' + SRC6.map(function (r) { return '<tr data-k="' + r[0] + '"><td>' + r[1] + '</td>' + o.map(function (i) { return '<td>' + s.pl[i].score[r[0]] + '</td>'; }).join('') + '</tr>'; }).join('') +
+  setH($('#pad'), '<table' + (o.length > 5 ? ' class="many"' : '') + '><tr class="ph"><th>Points</th>' + o.map(function (i) { return '<th class="' + (i === me ? 'me' : '') + '">' + esc(whoIs(i)) + '</th>'; }).join('') + '</tr>' + SRC6.map(function (r) { return '<tr data-k="' + r[0] + '"><td>' + (o.length > 5 ? r[1].replace(/^Round g|^Bonus c|^Stored f|^Tucked c|^Spent n/, function (x) { return { R: 'G', B: 'Bonus', S: x[1] === 'p' ? 'N' : 'Stored', T: 'Tucked' }[x[0]] + (x[0] === 'B' || x[0] === 'T' || x === 'Stored f' ? '|' : ''); }).replace(/\|.*/, '') : r[1]) + '</td>' + o.map(function (i) { return '<td>' + s.pl[i].score[r[0]] + '</td>'; }).join('') + '</tr>'; }).join('') +
     '<tr class="pt0"><td>Total</td>' + o.map(function (i) { return '<td data-s="' + i + '">' + s.pl[i].score.total + '</td>'; }).join('') + '</tr></table>' + bonusHTML());
 }
 function bonusHTML() {   // my bonus cards, face up at my edge
