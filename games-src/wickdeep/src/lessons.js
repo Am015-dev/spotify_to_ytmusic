@@ -120,7 +120,7 @@
     {
       id: 'pick', title: 'Pick two cards',
       rule: 'The card you pick first leads: its initiative is when you act. Lowest first: a monster acts when its card comes up in that order.',
-      goal: 'Act before the rat this round.',
+      goal: 'Win every dungeon to relight the town. Pick a low-number card first.',
       setup: function () {
         return stack({ hand: ['ww06', 'ww02', 'ww08', 'ww10'], mons: [{ id: 'mx', type: 'rat', idx: 3, hp: 3, dist: 3 }] });
       },
@@ -135,14 +135,14 @@
       par: 1,
       hints: [
         'Initiative is the big number on each card. The card you pick first sets when you act; lower acts first.',
-        { say: 'Pick two cards with low initiative, then tap Ready.', target: '#tray .cd' }
+        { say: 'Pick two cards with low initiative, then tap Go.', target: '#tray .cd' }
       ],
       debrief: 'You act at your first card\'s initiative. Lead with a low card to get in before the rat.'
     },
     {
       id: 'halves', title: 'Top and bottom',
       rule: 'Each card has a top and a bottom half. You play one half of each card, so you can use the top of one card and the bottom of the other.',
-      goal: 'Defeat the rat this turn.',
+      goal: 'Play one card\'s Move half, then the other card\'s Attack half.',
       setup: function () {
         return stack({ hand: ['ww01', 'ww04', 'ww03', 'ww05'], mons: [{ id: 'mx', type: 'rat', idx: 7, hp: 3, dist: 4 }] });
       },
@@ -161,7 +161,7 @@
     {
       id: 'shield', title: 'Shield',
       rule: 'A shield soaks that much damage from every hit before the monster loses hit points.',
-      goal: 'Defeat the crab this turn.',
+      goal: 'Play an attack big enough to beat the crab\'s Shield 2.',
       setup: function () {
         return stack({ hand: ['ww01', 'ww09', 'ww06', 'ww03'], mons: [{ id: 'cr', type: 'crab', idx: 7, hp: 2, dist: 1, shield: 2 }] });
       },
@@ -180,7 +180,7 @@
     {
       id: 'retal', title: 'Hits back',
       rule: 'Some monsters retaliate: when you hit them in melee, they strike back. A ranged attack gets no retaliation.',
-      goal: 'Hurt the ghoul and stay alive.',
+      goal: 'Hit the ghoul from 3 hexes away, so it cannot hit back.',
       setup: function () {
         return stack({ hp: 1, hand: ['ww07', 'ww01', 'ww04', 'ww03'], mons: [{ id: 'gh', type: 'ghoul', idx: 7, hp: 4, dist: 2 }] });
       },
@@ -203,7 +203,7 @@
     {
       id: 'door', title: 'Open the door',
       rule: 'Doors stay shut until a hero moves into them. Moving through a door reveals the room beyond.',
-      goal: 'Open the door and see the next room.',
+      goal: 'Move into the door to open it.',
       setup: function () {
         return stack({ hand: ['ww04', 'ww03', 'ww05', 'ww06'], doorAt: 4 });
       },
@@ -222,7 +222,7 @@
     {
       id: 'coin', title: 'Coins',
       rule: 'Coins lie on the floor. You pick one up by ending your turn on its hex.',
-      goal: 'End your turn on the coin.',
+      goal: 'Move onto the coin and end your turn there.',
       setup: function () {
         return stack({ hand: ['ww01', 'ww03', 'ww05', 'ww06'], coin: 3 });
       },
@@ -241,7 +241,7 @@
     {
       id: 'finish', title: 'Win the fight',
       rule: 'A fight is won when every monster is defeated. Plan your cards so you can reach and defeat each one.',
-      goal: 'Defeat both rats.',
+      goal: 'Move close to each rat and attack until both fall.',
       setup: function () {
         return stack({ realDeck: true, hand: ['ww01', 'ww02', 'ww03', 'ww04', 'ww05', 'ww06'], mons: [
           { id: 'r1', type: 'rat', idx: 3, hp: 2, dist: 2 },
@@ -296,8 +296,13 @@
     zone.style.left = b[0] + 'px'; zone.style.top = b[1] + 'px'; zone.style.width = (b[2] - b[0]) + 'px'; zone.style.height = (b[3] - b[1]) + 'px';
   }
 
+  // phones: while playing the card is a band above the board; won or lost it lies over the hand, the board keeps its size
+  var phone = function () { return window.innerWidth < 600; }, over = function () { var s = window.GXST.state(); return s.open && (s.phase === 'win' || s.phase === 'fail'); };
+  window.addEventListener('gxst', function (e) { if (e.detail && e.detail.type === 'close') document.documentElement.classList.remove('gxst-dock-top'); });
   GXST.init({
     game: 'wickdeep',
+    get dock() { return phone() && !over() ? 'top' : null; },
+    phoneSlot: function () { return phone() && over() ? document.getElementById('dock').getBoundingClientRect() : null; },
     scenarios: lessons,
     settled: function () { markZone(); return !UI.busy && (!G.ask || G.ask.h !== 'anim'); },
     keepClear: ['.gx-bar', '#tray .cd', '#pbtns', '#wdl-zone', '#lcol .hsheet', '#rcol > *', '.sc', '#readybtn'],   // #lcol: the PC party panel

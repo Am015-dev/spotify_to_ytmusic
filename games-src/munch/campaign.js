@@ -18,7 +18,7 @@ function campApplyTwist(def){const t=def.twist;if(!t)return;const B=campBoss(def
   if(t.id==='boss-head-start'){P(B).lvl=Math.min(9,1+t.param);lg(-1,`Boss rule: ${nm} starts at level ${P(B).lvl}.`)}
   else if(t.id==='boss-extra-treasure'){drawTo(P(B),'treasure',t.param);lg(-1,`Twist: ${nm} starts with ${t.param} extra treasure cards.`)}
   else if(t.id==='boss-first'){G.active=G.first=B;G.setupOrd=G.pl.map((_,j)=>(B+j)%n);G.setupI=0;
-    for(const e of G.log)if(/rolls highest and goes first/.test(e.t)){e.t=`${nm} takes the first turn (Vault rule).`;break}}
+    for(const e of G.log)if(/rolls highest and goes first|^You go first/.test(e.t)){e.t=`${nm} takes the first turn (Vault rule).`;break}}
   else if(t.id==='light-pack'){const me=P(0);let k=0;for(let i=0;i<t.param;i++){const tr=me.hand.filter(id=>D(G.C[id]).d!=='door');if(!tr.length)break;const id=tr[rnd(tr.length)];me.hand.splice(me.hand.indexOf(id),1);G.td.push(id);k++}
     lg(-1,`Vault rule: you start with ${k} fewer treasure card${k===1?'':'s'}.`)}}
 // ---- starting a chapter ----

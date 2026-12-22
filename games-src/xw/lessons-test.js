@@ -89,6 +89,7 @@ async function run(size, base) {
       if (process.env.DEBUG) console.log('  q', JSON.stringify(q));
       const sig = JSON.stringify(q); if (sig === last) same++; else { same = 0; last = sig; }
       if (same > 40) { ok(false, 'stuck at ' + sig + ' buttons ' + await p.evaluate(() => JSON.stringify({ rings: [...document.querySelectorAll('.bfring')].map(e => e.className), sel: BF.sel, info: UI.info, g: GXST.state().phase, draft: UI.draft, dial: !!document.querySelector('#bfdial:not([hidden])'), fly: (document.querySelector('[data-bf=fly]') || {}).disabled, top: [...document.querySelectorAll('[data-bf]')].map(e => e.dataset.bf).join() }))); return s; }
+      if (await rectOf('#bftap span')) { await tap('#bftap span', 'go on'); same = 0; continue; }   // a rival step waits for the player's tap
       if (q.ph === 'plan' && q.r >= 2) return await st();
       if (q.cur && q.cur !== 's1' && q.ph !== 'amod' && q.ph !== 'dmod') continue;
       if (q.ph === 'action') { const a = sp.act; if (a && await tap('.bfact[data-bfa="' + a + '"]', 'action ' + a, 6)) { } else if (a && (did.aw = (did.aw || 0) + 1) < 8) { } else await tap('.bfact[data-bfa="skip"]', 'skip action'); continue; }
