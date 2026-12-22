@@ -8,7 +8,7 @@ const rnd = a => a[Math.floor(Math.random() * a.length)];
 function randomMove() {
   const p = OH.sideToAct(), P = OH.G.pl[p]; let m = rnd(OH.validMoves());
   if (m.t === 'buy') m = { t: 'buy', ids: P.research.slice(0, Math.min(Math.floor(Math.random() * 5), Math.floor(P.mc / 3))) };
-  if (m.t === 'setup') m = { t: 'setup', corp: m.corp, buy: P.offer.cards.slice(0, 4) };
+  if (m.t === 'setup') m = Object.assign({}, m, { buy: P.offer.cards.slice(0, 4) });
   if (m.t === 'pass' && Math.random() < .7) { const o = OH.validMoves().filter(x => x.t !== 'pass' && x.t !== 'sell'); if (o.length) m = rnd(o); }
   return m;
 }
