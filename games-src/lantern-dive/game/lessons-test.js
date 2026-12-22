@@ -109,10 +109,13 @@ async function run(b, W, H) {
   await tap('.gxst-hd .gxst-ib[aria-label="Minimise"]'); if (!(await st()).min || !(await p.$('.gxst-chip'))) note('minimise gave no chip');
   await tap('.gxst-chip'); if ((await st()).min) note('chip did not restore');
   const hd = await p.evaluate(() => { const r = document.querySelector('.gxst-hd b').getBoundingClientRect(); return [r.left + 10, r.top + r.height / 2]; });
+  const at = () => p.evaluate(() => { const e = document.querySelector('.gxst-card'), r = e.getBoundingClientRect(); return { docked: e.classList.contains('gxst-docked'), x: Math.round(r.left), y: Math.round(r.top) }; }), was = await at();
   await p.mouse.move(hd[0], hd[1]); await p.mouse.down(); await p.mouse.move(hd[0] + 4, hd[1] + 30, { steps: 4 }); await p.mouse.move(hd[0] + 8, hd[1] + 60, { steps: 4 }); await p.mouse.up(); await sleep(300);
-  if (!(await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('gxst-lantern-dive')).pos; } catch (e) { return null; } }))) note('drag position not saved');
+  const now = await at(); if (was.docked) { if (now.x !== was.x || now.y !== was.y) note('the docked card moved when dragged'); }   // docked at the top of the table (lessons.js dock): it must stay there
+  else if (!(await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('gxst-lantern-dive')).pos; } catch (e) { return null; } }))) note('drag position not saved');
   await tap('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-  await tap('.gxst-q'); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
+  if (phone) await tap('.gxst-q'); else { await tap('[data-gx="setd"]'); await sleep(300); await tap('#setbody [data-lessons-open]'); }   // phone: the dock button; wide screens: the Lessons row in the Menu
+  await sleep(200); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   // contact sheet of lesson starts
   const cols = phone ? 5 : 3, cw = phone ? 250 : 455, ch = Math.round(cw * H / W);

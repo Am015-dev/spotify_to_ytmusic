@@ -66,7 +66,8 @@ var JY = (function () {
   function wideMap() { return innerWidth >= 900 && innerWidth > innerHeight; }
   function layout() {
     var w = wideMap(), p = [];
-    if (w) { var Y = [600, 480, 350, 300, 430, 590, 610, 480, 340, 290, 430, 580, 600, 470, 320, 300, 450, 590, 520, 330]; for (var i = 0; i < N; i++) p.push([78 + i * 76, Y[i]]); return { w: 1, W: 1600, H: 740, up: Math.max(0, Math.min(420, Math.round(1600 * (innerHeight - 76) / innerWidth) - 740)), p: p }; }
+    if (w) { var Y = [600, 480, 350, 300, 430, 590, 610, 480, 340, 290, 430, 580, 600, 470, 320, 300, 450, 590, 520, 330]; var up = Math.max(0, Math.min(420, Math.round(1600 * (innerHeight - 76) / innerWidth) - 740)), k = 1.13 + up / 740 * .85, sy = function (y) { return Math.round(740 - (740 - y) * k); };   // a taller window stretches the valley, not the sky
+      for (var i = 0; i < N; i++) p.push([78 + i * 76, sy(Y[i] + 12)]); return { w: 1, W: 1600, H: 740, up: up, p: p, sy: sy }; }
     var X = [110, 236, 306, 226, 104, 92, 214, 312, 252, 120, 92, 206, 310, 272, 140, 90, 204, 312, 262, 201], y = 0, H = 130 + 19 * 88 + 3 * 54 + 190;
     for (i = 0; i < N; i++) { y = H - 120 - i * 88 - Math.floor(i / 5) * 54; p.push([X[i], y]); }
     return { w: 0, W: 402, H: H, p: p };
@@ -81,16 +82,17 @@ var JY = (function () {
     var h = '', W = L.W, H = L.H, p = L.p, i;
     h += '<rect y="-430" width="' + W + '" height="' + (H + 430) + '" fill="#d9ecf5"/>';
     if (L.w) {
-      h += '<circle cx="1490" cy="92" r="46" fill="#f8dc7a"/>';
-      var top = [250, 215, 150, 170, 190], mid = [];   // far hills, then the four lands from right to left so each one's cut edge shows
-      h += '<path d="M0,250 C150,170 280,230 420,200 S 700,120 860,180 S 1080,40 1200,130 S 1460,90 1600,170 V740 H0Z" fill="#bcd6c0"/>';
+      h += '<circle cx="1490" cy="' + L.sy(118) + '" r="46" fill="#f8dc7a"/>';
+      var top = [250, 215, 150, 170].map(L.sy), fy = function (d) { return d.replace(/,(\d+)/g, function (m, y) { return ',' + L.sy(+y); }); };   // far hills, then the four lands from right to left so each one's cut edge shows
+      h += '<path d="' + fy('M0,250 C150,170 280,230 420,200 S 700,120 860,180 S 1080,40 1200,130 S 1460,90 1600,170') + ' V740 H0Z" fill="#bcd6c0"/>';
       for (i = 3; i >= 0; i--) { var x1 = i === 3 ? W + 20 : 78 + (i * 5 + 4.5) * 76, t = top[i], x0 = i ? 0 : 0;
         h += '<g filter="url(#jmsh2)"><path d="M' + x0 + ',' + (t + 40) + ' C' + x1 * .3 + ',' + (t - 10) + ' ' + x1 * .7 + ',' + (t + 60) + ' ' + (x1 - 60) + ',' + t + ' C' + (x1 + 40) + ',' + (t + 120) + ' ' + (x1 - 50) + ',' + (t + 260) + ' ' + (x1 + 8) + ',' + (t + 360) + ' S ' + (x1 - 30) + ',' + H + ' ' + x1 + ',' + (H + 20) + ' H0Z" fill="' + LAND[i][1] + '"/><path d="M' + x0 + ',' + (t + 40) + ' C' + x1 * .3 + ',' + (t - 10) + ' ' + x1 * .7 + ',' + (t + 60) + ' ' + (x1 - 66) + ',' + (t + 2) + ' C' + (x1 + 30) + ',' + (t + 120) + ' ' + (x1 - 60) + ',' + (t + 260) + ' ' + (x1 - 2) + ',' + (t + 360) + ' S ' + (x1 - 40) + ',' + H + ' ' + (x1 - 10) + ',' + (H + 20) + ' H0Z" fill="' + LAND[i][0] + '"/></g>'; }
-      h += river('M520,190 C470,300 560,360 500,470 S 520,650 470,760', 40);
+      h += river(fy('M520,190 C470,300 560,360 500,470 S 520,650 470,760'), 40);
       var D = [['field', 150, 290], ['field', 210, 268], ['leaf', 60, 400], ['home', 250, 620], ['field', 320, 640], ['field', 372, 600], ['leaf', 180, 670], ['leaf', 395, 330], ['field', 60, 690],
         ['tree2', 580, 300], ['leaf', 640, 330], ['leaf', 700, 660], ['tree2', 760, 610], ['water', 590, 690], ['leaf', 800, 560], ['home', 600, 400],
         ['m2', 870, 250], ['m3', 930, 620], ['m1', 985, 660], ['m1', 1000, 250], ['m3', 1140, 230], ['m2', 1100, 640], ['m1', 1160, 560], ['m2', 880, 400],
         ['tree3', 1260, 640], ['tree2', 1310, 300], ['tree3', 1400, 250], ['tree3', 1460, 660], ['tree2', 1330, 670], ['tree3', 1560, 620], ['tree2', 1540, 230], ['tree3', 1250, 440], ['tree2', 1400, 440]];
+      D.forEach(function (d) { d[2] = L.sy(d[2]); });
       D = D.filter(function (d) { return p.every(function (q) { return Math.hypot(q[0] - d[1], q[1] - d[2]) > 68; }) && !(d[2] > 640 && p.some(function (q, j) { return j % 5 === 0 && d[1] > q[0] - 60 && d[1] < q[0] + 180; })); });
       D.sort(function (a, b) { return a[2] - b[2]; }).forEach(function (d) { h += pile(d[0], d[1], d[2], 32); });
     } else {
@@ -106,9 +108,12 @@ var JY = (function () {
     return h;
   }
   function river(d, w) { return '<path d="' + d + '" fill="none" stroke="#2f7db5" stroke-width="' + (w + 8) + '"/><path d="' + d + '" fill="none" stroke="#5ea6d3" stroke-width="' + w + '"/><path d="' + d + '" fill="none" stroke="#b9def0" stroke-width="3" stroke-dasharray="26 34" stroke-linecap="round"/>'; }
+  function signBox(L, i) {   // the box a region sign covers on the map (the panel and its post); flags keep off it
+    var q = L.p[i * 5], f = L.w ? 24 : 17, t = R[i].name, w = t.length * f * .56 + 28, y = L.w ? 684 : q[1] + 38, x = L.w ? q[0] - 46 + (i ? 26 : 0) : q[0] < 201 ? 392 - w : 10;
+    return { x: x, y: y, w: w, f: f, t: t, top: y - 6, bot: y + 10 + f * 1.7 };
+  }
   function sign(L, i) {   // a wooden signpost at the start of a region
-    var q = L.p[i * 5], x = L.w ? q[0] - 46 + (i ? 26 : 0) : q[0] < 201 ? 236 : 20, y = L.w ? 684 : q[1] + 38, t = R[i].name, f = L.w ? 24 : 17, w = t.length * f * .56 + 28, on = open(i * 5);
-    if (!L.w) x = q[0] < 201 ? 392 - w : 10;
+    var b = signBox(L, i), x = b.x, y = b.y, t = b.t, f = b.f, w = b.w, on = open(i * 5);
     return '<g class="sign' + (on ? '' : ' off') + '"><rect x="' + (x + w / 2 - 4) + '" y="' + (y + 10) + '" width="8" height="' + (f * 1.7) + '" fill="#5a371c"/><rect x="' + x + '" y="' + (y - 3) + '" width="' + w + '" height="' + f * 1.65 + '" rx="6" fill="#5a371c"/><rect x="' + x + '" y="' + (y - 6) + '" width="' + w + '" height="' + f * 1.65 + '" rx="6" fill="#a8713f"/><text x="' + (x + w / 2) + '" y="' + (y - 6 + f * 1.17) + '" font-size="' + f + '">' + t + '</text></g>';
   }
   function stopArt(L, i) {
@@ -129,12 +134,17 @@ var JY = (function () {
   }
   function num(x, y, r, n) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fffaf0" stroke="#33291c" stroke-width="1.6"/><text class="sn" x="' + x + '" y="' + (y + r * .4) + '" font-size="' + r * 1.18 + '" fill="#33291c">' + n + '</text>'; }
   function flag(L, i) {   // the label over the next stop: its name, and the word Play
-    if (i < 0) return ''; var q = L.p[i], f = L.w ? 24 : 18, t = S[i].name, w = Math.max(t.length * f * .6 + 92, 170), h = f * 2, up = L.w ? 58 : 42, x, y, tip = '';
-    var free = function (a, b) { return a > 4 && a + w < L.W - 4 && L.p.every(function (z, k) { return k === i || z[0] + 40 < a || z[0] - 40 > a + w || z[1] + 40 < b || z[1] - 46 > b + h; }); };
-    x = Math.max(6, Math.min(L.W - w - 6, q[0] - w / 2)); y = q[1] - up - h;   // above it, or below or beside when a neighbour stop is in the way
-    if (free(x, y)) tip = 'M' + (q[0] - 9) + ',' + (y + h - 1) + ' h18 l-9,11z';
-    else if (free(x, q[1] + up)) { y = q[1] + up; tip = 'M' + (q[0] - 9) + ',' + (y + 1) + ' h18 l-9,-11z'; }
-    else { y = q[1] - h / 2; x = free(q[0] + up, y) ? q[0] + up : free(q[0] - up - w, y) ? q[0] - up - w : x; if (x === q[0] + up || x === q[0] - up - w) tip = x > q[0] ? 'M' + (x + 1) + ',' + (q[1] - 9) + ' v18 l-11,-9z' : 'M' + (x + w - 1) + ',' + (q[1] - 9) + ' v18 l11,-9z'; else y = q[1] - up - h; }
+    if (i < 0) return ''; var q = L.p[i], f = L.w ? 24 : 18, t = S[i].name, w = t.length * f * .56 + 92, h = f * 2, up = L.w ? 58 : 42, x, y, tip = '';
+    var rb = (L.w ? 33 : 27) * 1.18, m = Math.ceil(rb * 1.28) + 2;   // clearance from a neighbour: its number badge reaches 1.28 x its radius, and a boss is 1.18 x
+    var sg = [0, 1, 2, 3].map(function (g) { return signBox(L, g); });
+    var free = function (a, b) { return a > 4 && a + w < L.W - 4 && L.p.every(function (z, k) { return k === i || z[0] + m < a || z[0] - m > a + w || z[1] + m < b || z[1] - m > b + h; }) && sg.every(function (s) { return a + w < s.x || a > s.x + s.w || b + h < s.top || b > s.bot; }); };
+    // above it, below it (straight or shifted), or beside it: the first place where no other stop is covered. No room for the name: just Play.
+    var find = function () { var A = q[1] - up - h, B = q[1] + up, c = Math.max(6, Math.min(L.W - w - 6, q[0] - w / 2)), l = q[0] + 22 - w, r = q[0] - 22, M = q[1] - h / 2;
+    return [[c, A], [l, A], [r, A], [q[0] + up, M], [q[0] - up - w, M], [c, B], [l, B], [r, B]].filter(function (z) { return free(z[0], z[1]); })[0]; };
+    var at = find(), A = q[1] - up - h, B = q[1] + up; if (!at) { t = ''; w = 72; at = find() || [q[0] - 36, A]; }
+    x = at[0]; y = at[1];
+    if (y === A) tip = 'M' + (q[0] - 9) + ',' + (y + h - 1) + ' h18 l-9,11z'; else if (y === B) tip = 'M' + (q[0] - 9) + ',' + (y + 1) + ' h18 l-9,-11z';
+    else tip = x > q[0] ? 'M' + (x + 1) + ',' + (q[1] - 9) + ' v18 l-11,-9z' : 'M' + (x + w - 1) + ',' + (q[1] - 9) + ' v18 l11,-9z';
     return '<g class="flag" data-stop="' + i + '"><path d="' + tip + '" fill="#fffaf0"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="#fffaf0" filter="url(#jmsh)"/><text x="' + (x + 12) + '" y="' + (y + h * .66) + '" font-size="' + f + '" text-anchor="start" fill="#33291c">' + esc(t) + '</text><rect x="' + (x + w - 66) + '" y="' + (y + 5) + '" width="60" height="' + (h - 10) + '" rx="7" fill="#a83c28"/><text x="' + (x + w - 36) + '" y="' + (y + h * .66) + '" font-size="' + f + '" fill="#fff">Play</text></g>';
   }
   function mapSVG() {
@@ -148,11 +158,12 @@ var JY = (function () {
   var el = function () { return $('#jy'); };
   function total() { var n = 0; for (var i = 0; i < N; i++) n += flowers(i); return n; }
   function map(at) {
+    try { if (window.GXST && GXST.active && GXST.active()) GXST.close(); } catch (e) { }
     clearTimeout(UI.aiT); UI.go = UI.next = null; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
     var j = el(), sv = saved(), nx = next(); j.hidden = false; j.className = 'jmapv';
     var set = sv && sv.cfg && S[sv.cfg.jstop];
     j.innerHTML = '<header class="jh"><button type="button" class="btn" data-j="title" aria-label="Back to the title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="jt"><h2>Journey</h2><p>' + (nx < 0 ? 'All ' + N + ' stops done' : 'Stop ' + (nx + 1) + ' of ' + N) + '<i>, </i><br>' + total() + ' of ' + N * 3 + ' flowers</p></div><button type="button" class="btn" data-j="album">Album</button><button type="button" class="btn" data-j="table">My table</button></header>' +
-      '<div class="jscroll">' + mapSVG() + '</div>' + (set ? '<button type="button" class="btn primary" id="jres" data-j="resume">Continue stop ' + (set.i + 1) + ': ' + esc(set.name) + '</button>' : '');
+      '<div class="jscroll">' + mapSVG() + '</div>' + (set ? '<button type="button" class="btn primary" id="jres" data-j="resume">Continue stop ' + (set.i + 1) + '</button>' : '');
     var sc = $('.jscroll', j), svg = $('#jmap', j), i = at != null ? at : nx < 0 ? N - 1 : nx, L = layout();
     $$('[data-stop]', svg).forEach(function (g) { g.onclick = function () { card(+g.dataset.stop); }; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card(+g.dataset.stop); } }; });
     sc.scrollTop = L.p[i][1] / L.H * svg.getBoundingClientRect().height - sc.clientHeight * .55; pop = -1;
@@ -175,7 +186,7 @@ var JY = (function () {
     var s = S[i], f = flowers(i), b = P.best[s.id], ok = open(i), lost = P.lost[s.id] || 0, rw = [s.reward, s.reward2].filter(Boolean), need = inPlay ? UI.cfg.need : s.need;
     if (inPlay) { el().hidden = false; el().className = 'jinfo'; el().innerHTML = ''; }
     sheet('<div class="jch"><div><p>Stop ' + (i + 1) + ', ' + R[s.r].name + (inPlay && UI.cfg.easier ? ', easier game' : '') + '</p><h2>' + esc(s.name) + '</h2></div>' + X + '</div><div class="jcb">' + '<div class="jrs">' + rivalRow(s) + '</div>' +
-      '<dl><dt>Goal</dt><dd>' + esc(goalText(s, need)) + '</dd><dt>New</dt><dd>' + esc(s.neu) + '</dd></dl>' +
+      '<p class="jstory">' + esc(s.tell) + '</p><dl><dt>Goal</dt><dd>' + esc(goalText(s, need)) + '</dd><dt>New</dt><dd>' + esc(s.neu) + '</dd></dl>' +
       '<div class="jfl">' + flowerRow(f) + '<span>' + (b ? 'Best: ' + b.p + ' points. ' : '') + (f === 3 ? 'All three flowers bloom.' : 'Third flower: reach the goal with ' + s.gold + ' points.') + '</span></div>' +
       (rw.length ? '<div class="jrw">' + rw.map(function (r) { return '<span class="smp ' + r.split(':')[0] + '">' + sample(r) + '</span>'; }).join('') + '<span>' + (f ? 'Unlocked: ' : 'You win: ') + list(rw.map(rname)) + '.</span></div>' : '') + (inPlay ? '<p class="jtip"><b>Tip</b> ' + esc(s.tip) + '</p>' : '') + '</div>' +
       '<div class="jbt">' + (inPlay ? '<button type="button" class="btn primary" data-j="shut">Back to the game</button><button type="button" class="btn" data-j="map">Leave to the map</button>' : ok ? '<button type="button" class="btn primary" data-j="play:' + i + '">' + (f ? 'Play again' : 'Play this stop') + '</button>' + (lost && !f ? '<button type="button" class="btn" data-j="easy:' + i + '">Easier game</button>' : '') : '<p class="jlock">Reach the goal at stop ' + i + ' to open this one.</p>') + '</div>');
@@ -196,7 +207,8 @@ var JY = (function () {
       t = { river: 'river ' + q[0] + ' of ' + n.n, cubes: q[0] + ' of ' + n.n + ' animals settled', tall: q[0] + ' of ' + n.n + ' tall mountains', all: 'points in ' + q[0] + ' of ' + n.n, islands: q[0] + ' of ' + n.n + ' islands', points: q[0] + ' of ' + n.n + ' points', margin: 'win by ' + n.n + ', now ' + (q[0] > 0 ? '+' : q[0] < 0 ? '\u2212' : '') + Math.abs(q[0]) }[n.k];
       if (s.win !== false && n.k !== 'margin') t = 'win + ' + t; }
     else t = 'beat ' + list(s.rivals.map(function (r) { return r.name; }));
-    e.className = done ? 'ok' : ''; e.innerHTML = '<b>Goal</b><span>' + esc(t) + '</span>' + (done ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''); e.setAttribute('aria-label', 'Goal: ' + t + '. Open the stop card.');
+    var easy = !!UI.cfg.easier, lab = easy ? 'Easy goal' : 'Goal';
+    e.className = done ? 'ok' : ''; e.innerHTML = '<b>' + lab + '</b><span>' + esc(t) + '</span>' + (done ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''); e.setAttribute('aria-label', lab + ': ' + t + (easy ? '. Easier game. ' : '. ') + 'Open the stop card.');
   }
   function pileOn() {   // only once a card back was chosen or on a journey: the normal table stays as it was
     var e = $('#jpile'), on = G && !G.over && (UI.mode === 'journey' || using('back') !== 'plain') && !phone();
@@ -216,6 +228,16 @@ var JY = (function () {
     else { var sc = G.result.scores[0].sc, b = cats().map(function (c) { return [c[1].toLowerCase(), sc[c[0]]]; }).sort(function (x, y) { return y[1] - x[1]; }); t.push('Most came from ' + b[0][0] + ' (' + b[0][1] + ') and ' + b[1][0] + ' (' + b[1][1] + ').'); }
     return t.join(' ');
   }
+  var ADVICE = { trees: 'Put a leaf on trunks: tall trees score most.', mounts: 'Build mountains beside each other, then stack them.', fields: 'Make groups of 2 touching fields: each group scores 5.', builds: 'Put buildings where 3 colours touch them.', water: 'Make one long river.', animals: 'Invite a second card early and build its habitat.', spirit: 'Build your spirit card\'s habitat first.' };
+  function lossTip(s, need, v) {   // after a loss: the category where the best rival beats the player most, else the stop's own tip
+    if (need && need.k !== 'margin' && !v.reached) return s.tip;
+    var R = G.result, me = firstHuman(), a = R.scores[me], o = R.scores.filter(function (r) { return r.i !== me; }).sort(function (x, y) { return y.total - x.total; })[0];
+    if (!o) return s.tip;
+    var worst = cats().map(function (c) { return [c[0], o.sc[c[0]] - a.sc[c[0]]]; }).sort(function (x, y) { return y[1] - x[1]; })[0];
+    if (worst[1] <= 0) return s.tip;
+    if (worst[0] === 'water' && G.side === 'B') return 'Use water to cut off more islands.';
+    return ADVICE[worst[0]] || s.tip;
+  }
   function result() {
     var i = UI.cfg.jstop, s = S[i], need = UI.cfg.need, v = JOURNEY.judge(s, need, G), pts = G.result.scores[0].total, was = flowers(i), f = !v.ok ? 0 : UI.cfg.easier ? 1 : pts >= s.gold ? 3 : 2, b = P.best[s.id];
     try { localStorage.removeItem('mf_save_j'); } catch (e) { }
@@ -225,9 +247,9 @@ var JY = (function () {
     var fresh = v.ok && !was ? [s.reward, s.reward2].filter(Boolean) : [], nx = S[i + 1];
     var j = el(); j.hidden = false; j.className = 'jresv'; j.innerHTML = '';
     sheet('<div class="jch c"><div><p>Stop ' + (i + 1) + ', ' + esc(s.name) + (UI.cfg.easier ? ', easier game' : '') + '</p><h2>' + esc(h2) + '</h2></div></div><div class="jcb">' +
-      (v.ok ? '<div class="jbig">' + flowerRow(f) + '</div><p class="jnote">' + (f === 3 ? 'All three flowers bloom.' : f === 2 ? 'Third flower: ' + s.gold + ' points. You had ' + pts + '.' : 'Second flower: reach the goal without the easier game.') + '</p>' : '') +
+      (v.ok ? '<div class="jbig">' + flowerRow(f) + '</div><p class="jstory">' + esc(s.after) + '</p><p class="jnote">' + (f === 3 ? 'All three flowers bloom.' : f === 2 ? 'Third flower: ' + s.gold + ' points. You had ' + pts + '.' : 'Second flower: reach the goal without the easier game.') + '</p>' : '') +
       '<p class="jwhy">' + esc(why(s, need, v)) + '</p>' +
-      (v.ok ? '' : '<p class="jtip"><b>Tip</b> ' + esc(s.tip) + '</p>') +
+      (v.ok ? '' : '<p class="jtip"><b>Tip</b> ' + esc(lossTip(s, need, v)) + '</p>') +
       fresh.map(function (r) { return '<div class="jrw new"><span class="smp ' + r.split(':')[0] + '">' + sample(r) + '</span><span><b>New: ' + rname(r) + '</b></span><button type="button" class="btn" data-j="wear:' + r + '">Use it</button></div>'; }).join('') +
       (v.ok && !was && nx ? '<p class="jnote">' + (nx.r !== s.r ? '<b>' + R[nx.r].name + ' is open.</b> ' + R[nx.r].say : 'Stop ' + (i + 2) + ' is open: ' + esc(nx.name) + '.') + '</p>' : '') + (v.ok && next() < 0 && !nx ? '<p class="jnote"><b>The whole valley is yours.</b> Go back for the flowers you missed.</p>' : '') +
       scoresHTML() + '</div><div class="jbt">' + (v.ok ? '<button type="button" class="btn primary" data-j="map">' + (next() < 0 ? 'Back to the map' : was || !nx ? 'On to the map' : 'On to stop ' + (i + 2)) + '</button><button type="button" class="btn" data-j="play:' + i + '">Play again</button>' :

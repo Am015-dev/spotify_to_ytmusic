@@ -112,7 +112,8 @@ function rankList(G) {   /* car ids, best first: finishers in finishing order (s
     return (B.pos - A.pos) || (A.tie - B.tie); });
 }
 function racing(G) { return rankList(G).filter(function (i) { return !G.cars[i].fin; }); }
-function adrenalineFor(G) {   /* last car to move each round gets it; the last two when 5+ cars started (rulebook: counted from starting cars) */
+function adrenalineFor(G) { if (G.noAdr || G.cars.length < 2) return [];   /* alone on the track nobody is last; noAdr = a first-game part that has not told this rule yet */
+    /* last car to move each round gets it; the last two when 5+ cars started (rulebook: counted from starting cars) */
   var r = racing(G).filter(function (i) { return !G.cars[i].legend; }), k = G.cars.filter(function (c) { return !c.legend; }).length >= 5 ? 2 : 1; return r.slice(Math.max(0, r.length - k));
 }
 function discardOptional(G, ci, idxs) {   /* replenish step: discard chosen non-heat, non-stress cards face up, then draw back to a full hand. Plan phase, once per round, before the plan */
@@ -139,12 +140,20 @@ function submitPlan(G, ci, plan) {
 function needPlans(G) { return G.cars.filter(function (c) { return c.human && !c.plan && !c.fin; }).map(function (c) { return c.i; }); }
 
 /* ---- resolving a round ---- */
+function rivalPlans(G) {   /* every racing computer car without a plan commits its gear and cards face down (aiPlan); shared by commitRivals and startResolve */
+  racing(G).forEach(function (ci) { var c = G.cars[ci]; if (!c.human && !c.legend && !c.plan) c.plan = aiPlan(G, c); });
+}
+function commitRivals(G) {   /* plan phase: rivals fix gear and cards before the human chooses. Called by the page; not by newGame or endRound */
+  if (G.phase !== 'plan' || G.drafting) return;
+  G.adr = adrenalineFor(G); rivalPlans(G);   /* aiPlan reads G.adr */
+}
 function startResolve(G) {
   G.cars.forEach(function (c) { if (c.fin && c.plan) { c.hand = c.hand.concat(c.plan.cards); c.plan = null; } });   /* a finished car does not play */
   G.phase = 'resolve'; G.order = racing(G); G.ri = 0; G.adr = adrenalineFor(G);
   /* simultaneous planning (rulebook steps 1-2): every computer car shifts and commits its cards face down now, from the same
-     start-of-round board the human saw, before any car moves or any card is revealed. Boost stays a react choice (afterReact). */
-  G.order.forEach(function (ci) { var c = G.cars[ci]; if (!c.human && !c.legend && !c.plan) c.plan = aiPlan(G, c); });
+     start-of-round board the human saw, before any car moves or any card is revealed. Boost stays a react choice (afterReact).
+     Normally commitRivals has already done this in the plan phase; this is the safety net. */
+  rivalPlans(G);
 }
 function curCar(G) { return G.phase === 'resolve' && G.ri < G.order.length ? G.cars[G.order[G.ri]] : null; }
 
@@ -179,16 +188,28 @@ function resolveNext(G) {
   return ev.concat(afterReact(G, c, aiBoost(G, c)));   /* computer boost: decided now, in its own react step, from its revealed speed */
 }
 function boostChoice(G, use) { var p = G.pend; if (!p || p.t !== 'boost') return []; G.pend = null; return afterReact(G, G.cars[p.car], !!use); }
-function afterReact(G, c, boost) {   /* boost, then adrenaline speed, move, slipstream offer */
+function afterReact(G, c, boost) {   /* react step: boost, played cards to the discard, then the adrenaline question (a human) or the automatic rule (a computer car) */
   var ev = [], pl = c.plan, q = c.pl2, speed = q.speed, from = q.from, lim = q.lim, addX = q.addX;
   if (boost && c.eng >= 1) { c.eng--; c.disc.push('H'); c.stats.heat++; c.stats.boosts++; var fb = []; var bv = flipSpeed(G, c, fb); speed += bv; ev.push({ t: 'boost', car: c.i, flips: fb, add: bv, speed: speed }); }
   c.disc = c.disc.concat(pl.cards);   /* played cards reach the discard only now: a boost flip must not reshuffle them into the deck */
   for (var sx = 0; sx < addX; sx++) c.disc.push('X');
-  var adr = 0;
-  if (G.adr.indexOf(c.i) >= 0) {   /* adrenaline: +1 speed (it counts at corners) and +1 cooldown above; the speed is optional: taken unless it costs more corner heat */
-    var cNo = cornerCost(G, from, landing(G, c, from + speed), speed, lim), cYes = cornerCost(G, from, landing(G, c, from + speed + 1), speed + 1, lim);
-    adr = cYes <= cNo ? 1 : 0; ev.push({ t: 'adr', car: c.i, used: adr }); speed += adr;
-  }
+  c.pl2 = { speed: speed, from: from, lim: lim };   /* JSON-safe state for the adrenaline answer (adrChoice) */
+  if (G.adr.indexOf(c.i) < 0) return ev.concat(afterAdr(G, c, speed));
+  if (c.human) { G.pend = { t: 'adr', car: c.i, speed: speed }; return ev; }   /* the +1 speed is optional for a human: adrChoice(G, use) */
+  var use = adrAuto(G, c, speed); ev.push({ t: 'adr', car: c.i, used: use ? 1 : 0 });
+  return ev.concat(afterAdr(G, c, speed + (use ? 1 : 0)));
+}
+function adrAuto(G, c, speed) {   /* the automatic adrenaline rule: take the +1 unless it costs more corner heat (it counts at corners) */
+  var q = c.pl2, cNo = cornerCost(G, q.from, landing(G, c, q.from + speed), speed, q.lim), cYes = cornerCost(G, q.from, landing(G, c, q.from + speed + 1), speed + 1, q.lim);
+  return cYes <= cNo;
+}
+function adrChoice(G, use) {   /* answers a pending adrenaline question: +1 speed when use, then landing, move, slipstream offer */
+  var p = G.pend; if (!p || p.t !== 'adr') return [];
+  G.pend = null; var c = G.cars[p.car], took = !!use;
+  return [{ t: 'adr', car: c.i, used: took ? 1 : 0 }].concat(afterAdr(G, c, c.pl2.speed + (took ? 1 : 0)));
+}
+function afterAdr(G, c, speed) {   /* landing, move, slipstream offer. speed is final (adrenaline already decided) */
+  var ev = [], q = c.pl2, from = q.from, lim = q.lim;
   var L0 = landing(G, c, from + speed);
   c.pl2 = { speed: speed, from: from, L0: L0, lim: lim };
   /* 5 slipstream offer */
@@ -218,6 +239,7 @@ function legendTurn(G, c) {   /* a Legend's whole turn: next pace card, brake fo
 function slipChoice(G, use) {   /* answers a slipstream question; any other pending question gets its default (no boost, keep every card) */
   var p = G.pend; if (!p) return [];
   if (p.t === 'boost') return boostChoice(G, false);
+  if (p.t === 'adr') return adrChoice(G, adrAuto(G, G.cars[p.car], p.speed));   /* generic answer: the automatic adrenaline rule */
   if (p.t === 'disc') return discardChoice(G, p.car, []); G.pend = null; var c = G.cars[p.car]; return finishMove(G, c, !!use, []);
 }
 function finishMove(G, c, slip, evSoFar) {

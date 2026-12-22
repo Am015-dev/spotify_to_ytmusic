@@ -37,14 +37,6 @@ const nameOf=s=>G.pl[s].name;
 const tname=s=>G.pl[s].ai?(G.pl[s].name):(NET.on?(s===vs()?'You':G.pl[s].name):hotSeat()||humans().length>1?G.pl[s].name:'You');
 const ordinal=n=>['first','second','third','fourth'][n]||n+'th';
 // ---------------------------------------------------------------- card specs for TBKit
-const ART={ruse:{nobility:'herald',clans:'ravens',uprising:'mob',gathering:'moonmoth'},trader:{_:'merchant'},
-  follower:{nobility:'guard',clans:'clan_warrior',uprising:'rioter',gathering:'choir'},
-  agent:{nobility:'duelist',clans:'hunter',uprising:'thief',gathering:'moonmoth'},
-  cavalry:{nobility:'knight',clans:'stag',uprising:'mob',gathering:'spirit'},
-  war_machine:{nobility:'ruin_tower',clans:'standing_stones',uprising:'barricade',gathering:'vigil'},
-  captain:{nobility:'noble',clans:'clan_chief',uprising:'bellringer',gathering:'moon_priest'},
-  champion:{nobility:'knight',clans:'boar',uprising:'lantern_bearer',gathering:'eclipse'},
-  heir:{nobility:'regent',clans:'bear',uprising:'beacon',gathering:'eclipse'}};
 const ARCH_TYPE={ruse:'ploy',trader:'trade',agent:'ploy',follower:'unit',cavalry:'unit',war_machine:'unit',captain:'unit',champion:'unit',heir:'unit'};
 const ARCH_LBL={ruse:'Ruse',trader:'Trader',agent:'Agent',follower:'Follower',cavalry:'Cavalry',war_machine:'War machine',captain:'Captain',champion:'Champion',heir:'Heir',scheme:'Scheme'};
 const TRAIT_N={inv:'Invulnerable',res:'Resilient',path:'Pathfinder'};
@@ -57,12 +49,11 @@ function cinfo(id){return TB.cardInfo(G,id)}
 function cardSpec(id,opt){opt=opt||{};
   if(id<0)return {faceDown:true,faction:FK[G.pl[-id-1].fac]};
   const i=cinfo(id),P=G.pl[i.owner],f=FK[P.fac];
-  const ar=i.archetype||(i.kind==='hq'?'':'ruse');const art=(ART[ar]&&(ART[ar][P.fac]||ART[ar]._))||(i.kind==='hq'?'ruin_arch':'banner');
+  const ar=i.archetype||(i.kind==='hq'?'':'ruse');const art='c_'+f+'_'+id%100;   // every card has its own drawing (kit.js)
   const tr=(i.traits||[]).map(t=>TRAIT_N[t]||t);
   const txt=((tr.length?tr.join(', ')+'. ':'')+(i.text||'')).trim();
   const bits=[];if(i.votes)bits.push(i.votes+' vote'+(i.votes>1?'s':''));if(i.lore)bits.push(i.lore+' lore');
   const spec={faction:f,title:i.name,value:i.kind==='hq'?null:i.strength,cost:i.cost>0?i.cost:null,type:i.kind==='hq'?'relic':(ARCH_TYPE[ar]||'unit'),typeLabel:i.kind==='hq'?'HQ':(ARCH_LBL[ar]||'Card'),art,text:txt||'No special ability.',tag:bits.join(' · ')||undefined};
-  if(i.kind==='basic'||i.kind==='heir')spec.img='basic-'+f;
   return spec}
 function kcSpec(n){const k=TB.kingdomInfo(n),arts=SUIT_ART[k.suit]||['banner'];
   return {faction:'neutral',title:k.name,value:null,cost:null,type:SUIT_TYPE[k.suit]||'omen',typeLabel:SUIT_N[k.suit]+' · Kingdom',art:arts[n%arts.length],img:'kc'+String(n).padStart(2,'0'),text:k.text,num:'No. '+n}}
@@ -86,6 +77,15 @@ function cardLineI(i){const cp=i.cmp||{};const L=(i.commands||[]).map(n=>cmdLine
   if(extra)return extra;
   if((i.traits||[]).includes('inv'))return 'Cannot be Eliminated. Fights with its Strength.';return 'No power: fights with its Strength.'}
 function cardLine(id){return cardLineI(cinfo(id))}
+// one short whole sentence for the hand-card line (never cut); cardLine stays the full text
+const SAY_N={'Salt Chancellor':"Stealing with it halves the occupier's Strength.",'Reed Herald':"Stealing with it halves the occupier's Strength.",'Guild Firebrand':"Stealing with it halves the occupier's Strength.",'Synod Inquisitor':"Stealing with it halves the occupier's Strength.",'Shifting Bench':'In Autumn, it changes Council and gains 1 Lore.','Salt Exchange':'Each of your Followers counts 1 more Vote.','Ferry Network':'Your Traders and Ruses can move by day.','Stilt Village':'Your lost cards go to Discard instead.','Blast Charge':'At night, it removes rival Captains and Cavalry.','Secret Foundry':'You can hold one more Kingdom Card.','Guild Ledger':'Each new suit you take adds 1 Vote.','Keeper of Seals':'In Autumn, it seals a Council for 1 Vote.','Relic Theft':'By day, it copies a card from your Discard.','Vow of Smallness':'Here the lowest total of 4 or more wins.','Hidden Cloister':'Spend a seal to give a card Ambush.'};
+const SAY_C={ambush:'By day, it adds a hidden card to this fight.',retreat:'By day, it takes your cards here back to hand.',ambret:'By day, add a hidden card or take yours back.',flank:'By day, it moves to a region still to fight.',deploy:'In Autumn, place it face-up beside a region.',deadly:'At night, it removes every rival card here.'};
+function cardSay(id){const i=cinfo(id);if(Object.prototype.hasOwnProperty.call(SAY_N,i.name))return SAY_N[i.name];
+  const c=(i.commands||[])[0];const P=(i.cmp||{})[c]||{};
+  if(c==='rally'){if(P.self)return 'In Autumn, it comes back to your hand.';const N=P.x||1;return N===1?'In Autumn, take back one of your cards.':'In Autumn, take back up to '+N+' of your cards.'}
+  if(c&&Object.prototype.hasOwnProperty.call(SAY_C,c))return SAY_C[c];
+  if((i.traits||[]).includes('inv'))return 'Nothing can remove it. It fights with its Strength.';
+  return 'No power. It fights with its Strength.'}
 function cardBand(id){const w=cardWords(id);return '<span class="hcb" aria-hidden="true"><b>'+esc(w.role)+'</b><i>'+esc(w.fx)+'</i></span>'}
 function kcEl(n,w){return TBKit.card(kcSpec(n),w)}
 // plain-words detail of a faction card (HTML), used by the enlarged card pop-up

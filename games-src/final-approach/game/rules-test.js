@@ -362,16 +362,16 @@ t('ladder 2-4: checklist items grow, speed uses auto-brakes 6 before chapter 5',
 t('ladder: checklist matches the engine fields', () => { const G = FA.newGame({ lad: 4, seed: 3 }); G.pl.axis = 1; G.pl.sw.lg = [1, 1, 1]; const c = Object.fromEntries(FA.checklist(G).map(x => [x.k, x])); eq(c.axis.ok, false); eq(c.gear.ok, true); eq(c.gear.n, 3); eq(c.flaps.ok, false); eq(c.planes.n, FA.planesOnTrack(G)); });
 t('ladder: the real game is untouched (no lad): keys, dice, briefing', () => { const G = FA.newGame({ scenario: 'g1', seed: 2 }); eq(G.lad, 0); eq(G.phase, 'brief'); ok(!G.open); eq(G.keys.length, FA.slotKeys(G.mods).length); });
 
-t('tutorial flight: 4 rounds from 3000 ft on the 4-space strip, one plane on space 3; playing the guided plan (tut-plan.js) move by move lands the plane', () => {
-  const P = require('./tut-plan.js'); const G = FA.newGame(P.setup); eq(D.rounds - G.row0, 4); eq(G.planes.join(''), '0010'); eq(FA.altRow(G)[0], 3000);
-  const idx = [0, 0]; let rr = false; const go = (s, m) => ok(FA.performMove(G, m, s).ok, 'refused ' + JSON.stringify(m) + ' round ' + G.round);
-  for (let n = 0; n < 200 && !G.result; n++) {
-    if (G.phase === 'brief') { for (const s of [0, 1]) if (!G.ready[s]) go(s, { t: 'ready' }); idx[0] = idx[1] = 0; continue; }
-    if (G.pend && G.pend.h === 'rr') { if (!G.pend.d.m[0]) go(0, { t: 'rrpick', m: [0, 1, 2, 3].map(i => i === P.rrDie) }); if (G.pend && !G.pend.d.m[1]) go(1, { t: 'rrpick', m: [false, false, false, false] }); continue; }
-    const s = G.turn; if (s === 0 && G.round === P.rrAt[0] && idx[0] === P.rrAt[1] && !rr) { rr = true; go(0, { t: 'rr' }); continue; }
-    const q = s ? P.cop[G.round][idx[1]++] : P.pil[G.round][idx[0]++]; go(s, { t: 'place', d: q[0], to: q[1], c: q[2] || 0 });
+t('first flight: 4 rounds from 3000 ft on the 4-space strip, one plane on space 3; the controls open round by round and any legal order of dice is allowed', () => {
+  const P = require('./tut-plan.js'), G = FA.newGame(Object.assign({ seed: 5 }, P.setup)); eq(D.rounds - G.row0, 4); eq(G.planes.join(''), '0010'); eq(FA.altRow(G)[0], 3000);
+  eq(P.opens.reduce((a, x) => a.concat(x), []).sort().join(), FA.slotKeys(G.mods).slice().sort().join(), 'every control opens');
+  const at = []; for (let n = 0; n < 200 && !G.result && G.round < 3; n++) {
+    if (!at[G.round]) at[G.round] = G.keys.slice(); const s = FA.pending(G)[0];
+    if (G.phase === 'brief') { ok(FA.performMove(G, { t: 'ready' }, s).ok); continue; }
+    ok(FA.validMoves(G, s).every(m => m.t !== 'place' || G.keys.includes(m.to)), 'a closed control is never a legal move');
+    const k = (s ? ['ax1', 'en1'] : ['ax0', 'en0']).find(k => !G.slots[k]), mv = FA.validMoves(G, s).filter(m => m.t === 'place'); const m = mv.find(m => m.to === k && Math.abs(G.dice[s][m.d].v - 4) < 2) || mv.find(m => m.to === k) || mv[0] || { t: 'toss', d: FA.unusedDice(G, s)[0] }; if (!FA.performMove(G, m, s).ok) break;
   }
-  ok(rr, 'the reroll was used'); ok(G.result && G.result.win, 'tutorial flight should land: ' + JSON.stringify(G.result));
+  ok(!at[0].includes('lg0') && !at[0].includes('br0'), 'round 1: gear and brakes are closed'); if (at[1]) ok(at[1].includes('lg0') && !at[1].includes('br0'), 'round 2: gear open, brakes closed'); if (at[2]) ok(at[2].includes('br0'), 'round 3: brakes open'); ok(at[1], 'round 2 was reached');
 });
 
 console.log('rules-test: ' + pass + ' passed, ' + fail + ' failed');

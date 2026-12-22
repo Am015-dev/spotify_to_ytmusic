@@ -19,7 +19,7 @@ const T = {
   go: { c: '#gobtn' }, lookout: { t: '#map .site', re: /Lookout/ }, spring: { t: '#map .site', re: /Clear Spring/ }, wreck: { t: '#map .site', re: /Old Wreck/ },
   ruin: { c: '#map .site.l1.hid' }, ledger: { t: '#row .cd', re: /Trade Ledger/ }, journal: { t: '#row .cd', re: /Dusty Journal/ },
   site5: { c: '#map .site[data-i="5"]' }, track: { c: '#track' }, pass: { c: '#passbtn' },
-  notebook: { t: '#qbox [data-a=mv]', re: /notebook/i }, magnifier: { t: '#qbox [data-a=mv]', re: /magnif|glass/i }
+  notebook: { c: '#slip section:last-of-type .btn' }, magnifier: { c: '#gobtn' }
 };
 const SOLVE = {
   play: { wrong: [T.patron, T.go], right: [T.trail, T.go] },
@@ -48,7 +48,7 @@ async function run(b, W, H) {
     await tick(p, 260);   // 260 ms (game time) apart so two taps are never read as a double-tap; measure after the wait (the card may have moved)
     const pt = await p.evaluate(s => {
       let e = null;
-      if (s.c) e = [...document.querySelectorAll(s.c)].find(x => x.getBoundingClientRect().width > 3); else e = [...document.querySelectorAll(s.t)].find(x => s.re.test(x.textContent));
+      if (s.c) e = [...document.querySelectorAll(s.c)].find(x => x.getBoundingClientRect().width > 3); else e = [...document.querySelectorAll(s.t)].find(x => s.re.test(x.textContent + ' ' + (x.getAttribute('aria-label') || '')));
       if (!e) return null; const r = e.getBoundingClientRect(); if (r.width < 3) return null;
       const x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y); return { x, y, ok: !!u && (u === e || e.contains(u)), u: u && (u.className || u.tagName) };
     }, s);
@@ -119,8 +119,9 @@ async function run(b, W, H) {
   if (!(await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('gxst-vinegrave')).pos; } catch (e) { return null; } }) || phone)) note('drag position not saved');   // on a phone the saved spot is dropped when it would cover the board (place() keeps the board clear)
   await tapStep({ c: '.gxst-hd .gxst-ib[aria-label="Close"]' }); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
   // the Menu has the Lessons button, which reopens the picker
-  const lb = await p.evaluate(() => !!document.querySelector('.gx-bar .gxst-q'));
-  if (!lb) note('no Lessons button in the top bar'); else { await tapStep({ c: '.gx-bar .gxst-q' }); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker ' + JSON.stringify(s)); }
+  await tapStep({ c: '[data-gx="setd"]' }); await p.waitForFunction(() => { const e = document.querySelector('#setd .btn'), r = e && e.getBoundingClientRect(), y = window.__my; window.__my = r && r.top + r.left; return r && r.width > 3 && r.left >= 0 && r.bottom <= innerHeight && y === window.__my; }, null, { polling: 120 });   // the menu has slid in
+  await tick(p, 1500);
+  { if (!await tapStep({ t: '#setd .btn', re: /Practise one rule/ })) note('no Practise one rule in the Menu'); await tick(p, 600); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker ' + JSON.stringify(s)); }
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   // contact sheet of lesson starts
   const cols = phone ? 4 : 3, cw = phone ? 250 : 455, ch = Math.round(cw * H / W);

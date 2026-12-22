@@ -21,6 +21,9 @@ function campApplyTwist(def){const t=def.twist;if(!t)return;const B=campBoss(def
     for(const e of G.log)if(/rolls highest and goes first|^You go first/.test(e.t)){e.t=`${nm} takes the first turn (Vault rule).`;break}}
   else if(t.id==='light-pack'){const me=P(0);let k=0;for(let i=0;i<t.param;i++){const tr=me.hand.filter(id=>D(G.C[id]).d!=='door');if(!tr.length)break;const id=tr[rnd(tr.length)];me.hand.splice(me.hand.indexOf(id),1);G.td.push(id);k++}
     lg(-1,`Vault rule: you start with ${k} fewer treasure card${k===1?'':'s'}.`)}}
+// the first chapter with an expansion puts its new card in your hand, so the new thing matters from the first turn (setup.give; the rivals may draw theirs)
+function campGive(def){const k=(def.setup||{}).give;if(!k)return;const p=P(0),id=Object.keys(G.C).map(Number).find(i=>G.C[i]===k);if(id==null||p.hand.includes(id))return;
+  for(const z of [G.door,G.tr].concat(G.pl.map(q=>q.hand))){const j=z.indexOf(id);if(j<0)continue;const back=p.hand.findIndex(i=>D(G.C[i]).d==='door');if(back<0)return;z[j]=p.hand[back];p.hand[back]=id;return}}
 // ---- starting a chapter ----
 function campStart(def){const s=def.setup||{};const n=Math.max(3,Math.min(6,s.n||(s.names&&s.names.length)||3));
   const names=(s.names||[null].concat(HERO_NAMES.filter(h=>h!==def.opponent.name).slice(0,n-1))).slice(0,n);names[0]=names[0]||'Rookie';
@@ -28,9 +31,10 @@ function campStart(def){const s=def.setup||{};const n=Math.max(3,Math.min(6,s.n|
   const lv=(s.lvmix&&s.lvmix.slice(0,n))||null;
   if(UI.hintsUser==null)UI.hintsUser=UI.hints;
   const kNames=UI.names,kLvl=UI.lvl;UI.names=names;if(s.lvl)UI.lvl=s.lvl;LVMIX=lv;CMP_GO=true;UI.pass=null;UI.lastSeat=-1;UI.mode='F';
-  try{newGame('F',n)}finally{UI.names=kNames;UI.lvl=kLvl;LVMIX=null;CMP_GO=false}
+  const kEx=DEFEX;DEFEX=Object.assign({},s.ex);
+  try{newGame('F',n)}finally{DEFEX=kEx;UI.names=kNames;UI.lvl=kLvl;LVMIX=null;CMP_GO=false}
   G.campId=def.id;G.camp={sold:0,helped:0};G.learn=!!def.hints;UI.cmp=def;CMP_OVER=0;UI.hints=false;
-  campApplyTwist(def);G.ex=Object.assign({},DEFEX);render();clearInterval(CMP_FIN);CMP_FIN=setInterval(campWatch,400)}
+  campApplyTwist(def);campGive(def);render();clearInterval(CMP_FIN);CMP_FIN=setInterval(campWatch,400)}
 // a normal game leaves story mode and gives the player their own hints setting back
 {const _ng=newGame;newGame=function(){if(!CMP_GO){if(UI.cmp||UI.hintsUser!=null){UI.cmp=null;clearInterval(CMP_FIN);if(UI.hintsUser!=null)UI.hints=UI.hintsUser;UI.hintsUser=null}LVMIX=null}return _ng.apply(this,arguments)}}
 // the chapter's result screen replaces the normal end dialog

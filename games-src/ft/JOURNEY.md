@@ -1,10 +1,9 @@
 # Sands of Qamar: The Journey
 
 ## What it is
-- Start screen: **Start/Continue the journey**, **Journey map**, **Classic game**. Classic keeps the old menu (lessons, Play vs computer, Story mode, More ways to play) with everything open.
+- Title: **Play** (the full game, 2 players), **Learn**, **Journey**. Map, Menu and Settings always lead back to the running game.
 - 8 regions x 14 stages (13 + boss) = **112 stages**. Each stage is the real game with a goal and a twist. Data: one row per stage in `src/journey.js` `J_ROWS` (`'goal|ai|twists'`). To add a stage, add a row.
-- **Features unlock one at a time** (`J_FEAT`): stage 1 = walk and claim only. Then Players (2), tribe powers (3), tile actions + market (5), bidding + log (7), selling (9), djinns (11), 3 seats (15), Crafters (29), Cutpurses (43), Wonder Cities (57), rare djinns (71), 4 seats (85), 5 seats (99).
-  Until a feature unlocks, its dock/header buttons are hidden and that decision is made for you by the computer (`jAutoNow` in `src/journeyui.js`). The coach strip above the line shows the stage, the goal, what is new and the one next action. The glowing targets are the existing highlight.
+- **Nothing is hidden and nothing is played for you** (owner, 22 Dec): bids, market, selling and djinns are on the table at every stop. `J_FEAT` only gives the tip on the start card (stops 1 to 11) and brings in seats and expansions later.
 - Goals: win, score N, win by N, win before round R, own N tiles / N tiles of a kind, goods points, coins left, djinns. Twists: gift/cut coins, rival purse, rival starts with goods or a djinn, short game, scarce market, round limit, double-counting tile kind, 2-5 seats.
 - Rival strength 1-10 = new AI levels `j1`..`j10` (noise/depth/bid interpolated, `j10` = the existing hard).
 - Stars: 1 = goal met, 2 = also win by 10+, 3 = win by 25+ (margin goals shift both).

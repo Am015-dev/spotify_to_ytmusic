@@ -15,8 +15,8 @@
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
-    if (name === 'list') return { actions: { legal: 'legal moves (or answers to a pending question) of the acting seat: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (doMove: render, rival turns, save); only on a human seat', newGame: '{players: 2-4 (default 2), seed?}: start a quick game vs rivals' } };
-    if (name === 'newGame') { startGame('quick', { np: args.players || 2, seed: args.seed }); return { ok: true }; }
+    if (name === 'list') return { actions: { legal: 'legal moves (or answers to a pending question) of the acting seat: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (doMove: render, rival turns, save); only on a human seat', newGame: '{players: 2-4 (default 2), seed?, first?}: start a quick game vs rivals, or the first game' } };
+    if (name === 'newGame') { if (args.first) { startFirst(); return { ok: true }; } startGame('vs', { np: args.players || 2, seed: args.seed }); return { ok: true }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
     if (name === 'legal') return VG.moves(G).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') {

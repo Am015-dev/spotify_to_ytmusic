@@ -18,7 +18,7 @@ const SCEN={
   setup(){G.sc={pile:0,stageRound:0}},
   goal(){return `Fire ${has('fire')?'✓':'✗'}. Signal pile ${G.sc.pile}/15. Rescue on day 10 to 12.`},
   pileRoom(){if(G.sc.pile>=15||G.sc.stageRound===G.round||G.phase!=='plan')return 0;const s=PILE_CUM.findIndex(c=>c>G.sc.pile);return PILE_CUM[s]-G.sc.pile},
-  pileAdd(n){const room=this.pileRoom();const free=G.res.wood-committed().wood;n=Math.min(n,room,free);if(n<=0)return false;G.res.wood-=n;G.sc.pile+=n;if(PILE_CUM.includes(G.sc.pile))G.sc.stageRound=G.round;lg(`${n} wood goes onto the signal pile (${G.sc.pile}/15).`,'good');fx('build');return true},
+  pileAdd(n){const room=this.pileRoom();const free=G.res.wood-committed().wood;n=Math.min(n,room,free);if(n<=0)return false;G.res.wood-=n;G.sc.pile+=n;G.sc.today=G.sc.today&&G.sc.today.r===G.round?{r:G.round,n:G.sc.today.n+n}:{r:G.round,n};if(PILE_CUM.includes(G.sc.pile))G.sc.stageRound=G.round;lg(`${n} wood goes onto the signal pile (${G.sc.pile}/15).`,'good');fx('build');return true},
   pileWood(n){G.sc.pile=Math.min(15,G.sc.pile+n);lg(`+${n} wood straight onto the signal pile (${G.sc.pile}/15).`,'good')},
   check(){if(G.round>=10&&has('fire')&&G.sc.pile>=15)win('A sail on the horizon! The signal fire blazes and the ship turns toward the island.')},
   afterActions(){this.check()},endRound(){this.check()}},

@@ -37,6 +37,44 @@ html.sk .gxh-a-top .gxh-arr{top:-14px;transform:rotate(-110deg)}
 html.sk .gxh-a-bottom .gxh-arr{bottom:-14px;transform:rotate(70deg)}
 html.sk .gxh-a-left .gxh-arr{left:-17px;transform:rotate(160deg)}
 html.sk .gxh-a-right .gxh-arr{right:-17px;transform:rotate(-20deg)}
-html:root{--gxt-z:10000}   /* the tutorial layer sits above every game overlay (end scene, round card, skip) */
 .slot.off{opacity:.38}
-html:root{--gxt-dim:rgba(8,4,10,.24)}   /* lesson: the gauges stay readable behind the dim */
+/* titled groups of controls: a calm card each; the four spaces of every round on the gold one. The Pixi panel paints the same grounds (pxCards in ui7.js) */
+.grp{position:absolute;border-radius:12px;border:2px solid #56697a;background:rgba(13,27,38,.86);color:#f2f6f9;font-weight:900;line-height:1.15}
+.grp.p{border-color:#2f6fd0;background:rgba(16,36,62,.88)}.grp.c{border-color:#c8650f;background:rgba(48,31,16,.88)}
+.grp.m{border:3px solid #f2b92c;background:rgba(52,66,78,.94)}
+html.fapx .grp{background:transparent;border-color:transparent}
+.grp .gt{position:absolute;left:12px;top:.28em;white-space:nowrap}
+.grp.m .gt{color:#ffd76a}.grp .gt.mid{left:50%;transform:translateX(-50%)}
+.grp .gh2{position:absolute;top:.28em;transform:translateX(-50%);white-space:nowrap}
+/* the glow of a space passes behind the title */
+.grp .gt,.grp .gh2{z-index:6;padding:0 5px;margin-left:-5px;border-radius:6px;background:rgba(13,27,38,.92);pointer-events:none}.grp .gt.mid,.grp .gh2{margin-left:0}
+.grp.full::after{content:'\2713';position:absolute;right:12px;top:.28em;color:#7ff0a0}
+.grp.shut{cursor:help;color:#cfd8e0}
+.grp .gshut{position:absolute;left:8px;right:8px;top:58%;transform:translateY(-50%);text-align:center;color:#e6edf2}
+#pz .badge.brk{background:transparent!important;border:0;justify-content:flex-start;align-items:flex-end;padding:calc(var(--gt,14px)*.28) 12px 0 0}#pz .badge.brk span{line-height:1.15;font-size:max(14px,var(--gt,14px));background:none;font-weight:800;color:#ffd9a0;white-space:nowrap}
+#pz .slot .sl{font-size:max(18px,calc(var(--u)*.38))!important;background:none!important;padding:0!important}
+html.ph #pz .slot.nov .r1{opacity:1}
+/* the coach's line of the first flight */
+#prompt.coach{background:#fff4d6!important;color:#2a1c00!important;border-radius:10px;padding:5px 10px!important}
+.ffspot{outline:4px solid #ffd76a!important;outline-offset:2px;animation:ffr 1.2s ease-in-out infinite}@keyframes ffr{50%{outline-color:rgba(255,215,106,.35)}}
+.fa-fin.ffend .fc{display:flex;flex-direction:column;gap:10px}.fa-fin.ffend h2{font-size:26px;margin:0}.fa-fin.ffend p{margin:0;font-size:16px}.fa-fin.ffend .tbtn{min-height:52px}
+/* checklist: two rows of three words, never cut */
+.gstrip.chk .ckrow,html.ph .gstrip.chk .ckrow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;padding:0;width:100%}
+.gstrip.chk .ck{height:24px;justify-content:center;padding:0 2px}.gstrip.chk .ck .mk{position:static;flex:0 0 14px}
+html.ph .gstrip.chk{height:auto;min-height:56px!important}
+.ck .cw{letter-spacing:-.2px;padding:0 2px!important}
+/* laptop: one bar under the board (checklist, what to do now, buttons), right below the dice */
+@media (min-width:700px){
+html:not(.ph) .gx-main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 128px!important}
+html:not(.ph) .gx-dock{display:grid;grid-template-columns:minmax(0,1fr) auto;visibility:visible!important;max-height:none!important;align-self:stretch!important;border:0;border-top:3px solid #1b2e3c;border-radius:0;background:#0c1822;color:#f2f6f9}
+html:not(.ph) .gx-dock-head,html:not(.ph) .gx-reopen{display:none!important}
+html:not(.ph) .gx-dock-body{display:grid!important;grid-template-columns:clamp(440px,32%,640px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4px 24px;padding:8px 16px;overflow:hidden}
+html:not(.ph) #ftrk{grid-area:1/1;margin:0;padding:0;background:none}html:not(.ph) #goal{grid-area:2/1}
+html:not(.ph) #promptDock{grid-area:1/2;min-height:52px;display:flex;align-items:center;justify-content:center}
+html:not(.ph) #prompt,html:not(.ph) #prompt.mine{font-size:24px!important;line-height:1.2;color:#ffd27a;text-align:center}
+html:not(.ph) #selinfo,html:not(.ph) #says,html:not(.ph) #fprev{grid-area:2/2;align-self:center;justify-self:center;margin:0}
+html:not(.ph) #says{flex-wrap:nowrap}html:not(.ph) #says .say,html:not(.ph) #selinfo .cof,html:not(.ph) #selinfo .cof .chipb{background:#eef6f6!important}html:not(.ph) #says .sbub{background:#ffe9c2!important}html:not(.ph) #says>*,html:not(.ph) #selinfo .cof,html:not(.ph) #selinfo .cof *{color:#14202c!important}
+html:not(.ph) .gstrip.chk{border:0;background:none;padding:0;min-height:0}html:not(.ph) .gstrip.chk .gi{display:none}html:not(.ph) .gstrip.chk .ck{height:28px}
+html:not(.ph) #acts{display:flex;flex-direction:row;align-items:center;gap:12px;padding:8px 20px;background:none;border:0}html:not(.ph) #acts .btn{min-height:60px;min-width:200px;font-size:20px!important}
+html:not(.ph) #acts:empty{display:none}
+}

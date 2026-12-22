@@ -1,0 +1,886 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/sands-of-qamar/?dev=1",
+ "scn": null,
+ "build": "df528732bf1300a891e0470231d90e18",
+ "t": "2026-12-22T12:17:33.139Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "turn",
+   "round": 1,
+   "toMove": 0,
+   "side": 0,
+   "step": "move",
+   "turn": 1,
+   "modal": null,
+   "seed": 1738360621,
+   "over": false,
+   "winText": null,
+   "scn": null,
+   "players": [
+    {
+     "seat": 0,
+     "name": "You",
+     "human": true
+    },
+    {
+     "seat": 1,
+     "name": "Farid",
+     "human": false
+    }
+   ],
+   "lastLog": [
+    {
+     "t": "You bids nothing for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 5
+    },
+    {
+     "t": "You bids 1 coin for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 4
+    },
+    {
+     "t": "Farid bids nothing for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 3
+    },
+    {
+     "t": "Farid bids nothing for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 2
+    },
+    {
+     "t": "A new sultanate opens for 2 players.",
+     "r": 1,
+     "c": "big",
+     "i": 1
+    }
+   ]
+  },
+  "G": {
+   "v": 1,
+   "sup": {
+    "palm": 12,
+    "pal": 10
+   },
+   "rng": 412009102733,
+   "seed": 1738360621,
+   "np": 2,
+   "ex": {
+    "artisans": false,
+    "sultan": false,
+    "thieves": false,
+    "promos": false
+   },
+   "tut": 0,
+   "coach": 0,
+   "round": 1,
+   "phase": "turn",
+   "log": [
+    {
+     "t": "— You's turn —",
+     "r": 1,
+     "c": "turn",
+     "i": 6
+    },
+    {
+     "t": "You bids nothing for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 5
+    },
+    {
+     "t": "You bids 1 coin for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 4
+    },
+    {
+     "t": "Farid bids nothing for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 3
+    },
+    {
+     "t": "Farid bids nothing for turn order.",
+     "r": 1,
+     "c": "",
+     "i": 2
+    },
+    {
+     "t": "A new sultanate opens for 2 players.",
+     "r": 1,
+     "c": "big",
+     "i": 1
+    }
+   ],
+   "logN": 6,
+   "q": null,
+   "over": null,
+   "winner": null,
+   "winText": "",
+   "turn": 1,
+   "W": 6,
+   "H": 5,
+   "walls": {},
+   "pl": [
+    {
+     "i": 0,
+     "nm": "You",
+     "human": true,
+     "lv": "j7",
+     "coins": 129,
+     "camels": 11,
+     "tent": 0,
+     "vz": 0,
+     "el": 0,
+     "art": 0,
+     "dj": [],
+     "res": [],
+     "fk": 0,
+     "items": [],
+     "thieves": [],
+     "used": {},
+     "markers": 2,
+     "itemUsed": 0,
+     "__nz": null
+    },
+    {
+     "i": 1,
+     "nm": "Farid",
+     "human": false,
+     "lv": "j1",
+     "coins": 50,
+     "camels": 11,
+     "tent": 0,
+     "vz": 0,
+     "el": 0,
+     "art": 0,
+     "dj": [],
+     "res": [],
+     "fk": 0,
+     "items": [],
+     "thieves": [],
+     "used": {},
+     "markers": 2
+    }
+   ],
+   "board": [
+    {
+     "k": "large",
+     "v": 4,
+     "blue": false,
+     "ex": "base",
+     "i": 0,
+     "m": [
+      "elder",
+      "assassin",
+      "builder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "oasis",
+     "v": 8,
+     "blue": false,
+     "ex": "base",
+     "i": 1,
+     "m": [
+      "builder",
+      "merchant",
+      "assassin"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "sacred",
+     "v": 15,
+     "blue": true,
+     "ex": "base",
+     "i": 2,
+     "m": [
+      "vizier",
+      "builder",
+      "assassin"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "oasis",
+     "v": 8,
+     "blue": false,
+     "ex": "base",
+     "i": 3,
+     "m": [
+      "assassin",
+      "vizier",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "large",
+     "v": 4,
+     "blue": false,
+     "ex": "base",
+     "i": 4,
+     "m": [
+      "merchant",
+      "builder",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "village",
+     "v": 5,
+     "blue": true,
+     "ex": "base",
+     "i": 5,
+     "m": [
+      "builder",
+      "elder",
+      "merchant"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 6,
+     "m": [
+      "vizier",
+      "assassin",
+      "builder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "oasis",
+     "v": 8,
+     "blue": false,
+     "ex": "base",
+     "i": 7,
+     "m": [
+      "assassin",
+      "assassin",
+      "merchant"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 8,
+     "m": [
+      "elder",
+      "elder",
+      "builder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "sacred",
+     "v": 10,
+     "blue": true,
+     "ex": "base",
+     "i": 9,
+     "m": [
+      "vizier",
+      "merchant",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "large",
+     "v": 4,
+     "blue": false,
+     "ex": "base",
+     "i": 10,
+     "m": [
+      "builder",
+      "assassin",
+      "vizier"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 11,
+     "m": [
+      "builder",
+      "builder",
+      "merchant"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 12,
+     "m": [
+      "vizier",
+      "elder",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "village",
+     "v": 5,
+     "blue": true,
+     "ex": "base",
+     "i": 13,
+     "m": [
+      "builder",
+      "vizier",
+      "merchant"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "oasis",
+     "v": 8,
+     "blue": false,
+     "ex": "base",
+     "i": 14,
+     "m": [
+      "builder",
+      "assassin",
+      "assassin"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "village",
+     "v": 5,
+     "blue": true,
+     "ex": "base",
+     "i": 15,
+     "m": [
+      "merchant",
+      "assassin",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "sacred",
+     "v": 6,
+     "blue": true,
+     "ex": "base",
+     "i": 16,
+     "m": [
+      "elder",
+      "merchant",
+      "vizier"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "sacred",
+     "v": 6,
+     "blue": true,
+     "ex": "base",
+     "i": 17,
+     "m": [
+      "merchant",
+      "merchant",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "sacred",
+     "v": 6,
+     "blue": true,
+     "ex": "base",
+     "i": 18,
+     "m": [
+      "vizier",
+      "elder",
+      "assassin"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "large",
+     "v": 4,
+     "blue": false,
+     "ex": "base",
+     "i": 19,
+     "m": [
+      "elder",
+      "assassin",
+      "assassin"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 20,
+     "m": [
+      "vizier",
+      "vizier",
+      "builder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "oasis",
+     "v": 8,
+     "blue": false,
+     "ex": "base",
+     "i": 21,
+     "m": [
+      "merchant",
+      "vizier",
+      "assassin"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "oasis",
+     "v": 8,
+     "blue": false,
+     "ex": "base",
+     "i": 22,
+     "m": [
+      "merchant",
+      "elder",
+      "builder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "sacred",
+     "v": 6,
+     "blue": true,
+     "ex": "base",
+     "i": 23,
+     "m": [
+      "assassin",
+      "vizier",
+      "builder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 24,
+     "m": [
+      "assassin",
+      "builder",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "village",
+     "v": 5,
+     "blue": true,
+     "ex": "base",
+     "i": 25,
+     "m": [
+      "vizier",
+      "merchant",
+      "elder"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "sacred",
+     "v": 12,
+     "blue": true,
+     "ex": "base",
+     "i": 26,
+     "m": [
+      "elder",
+      "builder",
+      "merchant"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "village",
+     "v": 5,
+     "blue": true,
+     "ex": "base",
+     "i": 27,
+     "m": [
+      "builder",
+      "merchant",
+      "merchant"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 28,
+     "m": [
+      "elder",
+      "assassin",
+      "vizier"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    },
+    {
+     "k": "small",
+     "v": 6,
+     "blue": false,
+     "ex": "base",
+     "i": 29,
+     "m": [
+      "vizier",
+      "elder",
+      "merchant"
+     ],
+     "camel": null,
+     "tent": null,
+     "palm": 0,
+     "pal": 0,
+     "block": 0
+    }
+   ],
+   "market": [
+    "fakir",
+    "fakir",
+    "ivory",
+    "fakir",
+    "papyrus",
+    "gold",
+    "gold",
+    "fakir",
+    "pottery"
+   ],
+   "rdeck": [
+    "fakir",
+    "fish",
+    "fakir",
+    "pottery",
+    "fish",
+    "spice",
+    "pottery",
+    "silk",
+    "ivory",
+    "fakir",
+    "fakir",
+    "fish",
+    "pottery",
+    "wheat",
+    "fakir",
+    "fish",
+    "spice",
+    "silk",
+    "fakir",
+    "fakir",
+    "fakir",
+    "papyrus",
+    "wheat",
+    "pottery",
+    "silk",
+    "fakir",
+    "fish",
+    "pottery",
+    "silk",
+    "fakir",
+    "papyrus",
+    "fish",
+    "fakir",
+    "jewels",
+    "wheat",
+    "wheat",
+    "fakir",
+    "wheat",
+    "jewels",
+    "wheat",
+    "papyrus",
+    "spice",
+    "fakir",
+    "spice",
+    "fakir"
+   ],
+   "rdisc": [],
+   "djRow": [
+    "tamuz",
+    "nakhla",
+    "qasra"
+   ],
+   "djDeck": [
+    "ruya",
+    "harith",
+    "suqra",
+    "qirsh",
+    "hikma",
+    "burhan",
+    "wazira",
+    "sirra",
+    "tariq",
+    "nuraya",
+    "rawda",
+    "fath",
+    "khanjar",
+    "ghulam",
+    "sadim",
+    "jamal",
+    "wahha",
+    "zarifa",
+    "dalil"
+   ],
+   "djDisc": [],
+   "bag": [],
+   "items": [],
+   "itemDisc": [],
+   "thRow": [],
+   "thDeck": [],
+   "bids": [
+    {
+     "mk": {
+      "p": 1,
+      "k": 0
+     },
+     "spot": 6,
+     "n": 0
+    },
+    {
+     "mk": {
+      "p": 1,
+      "k": 1
+     },
+     "spot": 7,
+     "n": 1
+    },
+    {
+     "mk": {
+      "p": 0,
+      "k": 1
+     },
+     "spot": 5,
+     "n": 2
+    },
+    {
+     "mk": {
+      "p": 0,
+      "k": 0
+     },
+     "spot": 8,
+     "n": 3
+    }
+   ],
+   "bidQueue": [],
+   "order": [
+    {
+     "p": 0,
+     "k": 1
+    },
+    {
+     "p": 0,
+     "k": 0
+    },
+    {
+     "p": 1,
+     "k": 1
+    },
+    {
+     "p": 1,
+     "k": 0
+    }
+   ],
+   "nextBid": [
+    {
+     "p": 0,
+     "k": 1
+    }
+   ],
+   "turnIdx": 0,
+   "cur": 0,
+   "step": "move",
+   "move": null,
+   "act": null,
+   "turnFx": {},
+   "endTrig": false,
+   "stats": {
+    "kills": 0,
+    "djinns": 0,
+    "moves": 4
+   },
+   "meepleTotal": 90,
+   "track": [
+    {
+     "cost": 18
+    },
+    {
+     "cost": 12
+    },
+    {
+     "cost": 8
+    },
+    {
+     "cost": 5
+    },
+    {
+     "cost": 3
+    },
+    {
+     "cost": 1
+    },
+    {
+     "cost": 0
+    },
+    {
+     "cost": 0
+    },
+    {
+     "cost": 0
+    }
+   ],
+   "jst": 1
+  }
+ }
+}
