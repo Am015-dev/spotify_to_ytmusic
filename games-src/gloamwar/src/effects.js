@@ -1,4 +1,4 @@
-/* Gloamwar card effects: preconditions, the event half of each card, table cards ("stays in play"). Combat halves are in combat.js.
+/* Gloamwar card effects: preconditions, the event half of each card, table cards ("stays in play"). The battle halves (combatOK, cardOps) and what heroes add in battle (charMods) are at the end; combat.js calls them (INTERFACE.md 4).
    A played card queues its ops in G.pend = {h:'effect', side, d:{cid, q, i, cur, back}}; ops that need a choice wait for a move. */
 function tableHas(G, key) { return ['D', 'G'].some(function (s) { return G.table[s].some(function (c) { return CARD[c].tab === key; }); }); }
 function tableDrop(G, key) { ['D', 'G'].forEach(function (s) { G.table[s] = G.table[s].filter(function (c) { if (CARD[c].tab === key) { G.disc.push(c); log(G, s, CARD[c].n + ' leaves play', 'table'); return false; } return true; }); }); }
@@ -16,7 +16,7 @@ function attackers(G, side, op) {   // armies that may attack now for an event
     if (op.lead && !hasLeader(G, r, side)) return false; if (op.nat && !(anyAt(G, r, side) || {})[op.nat]) return false; if (op.min && units(G.A[r]) < op.min) return false;
     if (op.c && G.C[op.c] !== r) return false; return attackTargets(G, side, r).length > 0; });
 }
-function riderRegions(G) { return Object.keys(G.A).filter(function (r) { return G.A[r].pt && G.A[r].pt[2] > 0; }).concat(isOnMap(G, 'marshal') ? [G.C.marshal] : []); }
+function riderRegions(G) { return REGIONS.map(function (r) { return r.id; }).filter(function (r) { return ridersAt(G, r) > 0; }).concat(isOnMap(G, 'marshal') ? [G.C.marshal] : []); }
 function hitTargets(G, side, op) {   // regions holding an enemy army that this op may hit
   var foe = other(side), res = [];
   Object.keys(G.A).forEach(function (r) {
@@ -159,11 +159,49 @@ function effectMove(G, mv) {
     case 'erec': recruit(G, mv.rid, mv.k, mv.nat); d.got.push(mv.rid); if (!recOpts(G, s, op, d).length) next(); return;
     case 'ehit':
       var ins = mv.r.indexOf('in:') === 0, rid = ins ? mv.r.slice(3) : mv.r, a = ins ? G.IN[rid] : G.A[rid];
-      takeHits(G, a, op.n, other(s) === 'G', null, { evt: true }, false); log(G, s, REG[rid].n + ' takes ' + op.n + ' hit', 'hit'); ev(G, { k: 'hit', rid: rid });
+      takeHits(G, a, op.n); log(G, s, REG[rid].n + ' takes ' + op.n + ' hit', 'hit'); ev(G, { k: 'hit', rid: rid });
       if (!units(a)) { var bb = { as: s, ds: other(s), from: rid, to: rid, siege: ins }; wipe(G, bb, false); }
       clean(G, rid); if (ins && !inAt(G, rid) && armyAt(G, rid, s)) capture(G, rid, s); if (!ins) releaseSiege(G, rid); next(); return;
     case 'ewake': wake(G, mv.n, 'card'); next(); return;
     case 'epol': polStep(G, mv.n, 1, 'card'); d.got.push(mv.n); log(G, s, NATIONS[mv.n].n + ' steps toward war', 'pol'); if (d.got.length >= op.n || !polAnyOpts(G, d).length) { d.i++; d.got = []; runEffects(G); } return;
     case 'ekill': killChar(G, mv.c, 'spite'); next(); return;
   }
+}
+// ---------------------------------------------------------------- the battle half of the cards, and the heroes in battle
+function combatOK(G, B, side, cid) {
+  var c = CARD[cid]; if (!c || !c.cb) return false; var role = side === B.as ? 'att' : 'def', k = c.cb.need || '';
+  if (k === 'att' && role !== 'att') return false; if (k === 'def' && role !== 'def') return false;
+  if (k === 'siege' && !B.siege) return false; if (c.cb.op === 'siege' && role !== 'att') return false;   // 'hit on 5+ in a siege' only helps the side storming the walls
+  if (k === 'field' && B.siege) return false;
+  if (k === 'lead') { var ar = bArmies(G, B), a = role === 'att' ? ar.att : ar.def; if (!leaders(a) && !bChars(G, B, side).length) return false; }
+  if (k.indexOf('nat:') === 0) { var ar2 = bArmies(G, B), a2 = role === 'att' ? ar2.att : ar2.def; if (!a2 || !a2[k.slice(4)]) return false; }
+  if (k === 'char' && !bChars(G, B, side).length) return false;
+  return true;
+}
+function cardOps(G, B, role) {   // combat card effects for both sides, resolved by initiative (lower first, defender first on ties)
+  var list = []; ['att', 'def'].forEach(function (r) { var c = B.cards[r]; if (c) list.push({ r: r, c: CARD[c] }); });
+  list.sort(function (x, y) { return x.c.cb.i - y.c.cb.i || (x.r === 'def' ? -1 : 1); });
+  var cx = list.filter(function (x) { return x.c.cb.op === 'cancel'; })[0];   // a cancel card always wins over the other card (the lower initiative cancel if both)
+  var m = { att: { plus: 0, dice: 0, lead: 0, shield: 0, hit: 0, minus: 0, nolead: 0, reroll: 0, stop: 0, siege: 0 }, def: { plus: 0, dice: 0, lead: 0, shield: 0, hit: 0, minus: 0, nolead: 0, reroll: 0, stop: 0, siege: 0 } }, cancelled = {}; if (cx) cancelled[cx.r === 'att' ? 'def' : 'att'] = 1;
+  list.forEach(function (x) {
+    if (cancelled[x.r]) return; var o = x.c.cb, me = m[x.r], foe = x.r === 'att' ? 'def' : 'att';
+    switch (o.op) {
+      case 'cancel': break;
+      case 'plus': me.plus += o.a; break; case 'dice': me.dice += o.a; break; case 'lead': me.lead += o.a; break;
+      case 'shield': me.shield += o.a; break; case 'hit': me.hit += o.a; break; case 'minus': m[foe].minus += o.a; break;
+      case 'nolead': m[foe].nolead = 1; break; case 'reroll': me.reroll = 1; break; case 'stop': me.stop = 1; break; case 'siege': me.siege = 1; break;
+      case 'charge': if (B.round === 1) me.plus += 1; break;
+    }
+  });
+  return m;
+}
+function charMods(G, B, side) {   // what heroes and minions add besides their leadership: {dice, lead, shield, hit}
+  var cs = bChars(G, B, side), has = function (c) { return cs.indexOf(c) >= 0; }, r1 = B.round === 1, m = { dice: 0, lead: 0, shield: 0, hit: 0 };
+  if (has('orrin') || has('kestrel') || has('queen')) m.dice++;
+  if (side === 'D' && side === B.ds && B.siege && tableHas(G, 'walls')) m.dice++;
+  if (has('darian') && ['au', 'va'].indexOf(REG[B.to].nat) >= 0) m.lead++;
+  if (has('sylwen') && r1) m.hit++;
+  if (has('brokk') && r1) m.shield++; if (has('vael')) m.shield++;
+  if (r1 && has('kindled')) B.kindledNull = true;
+  return m;
 }
