@@ -13,7 +13,7 @@
       case 'mine': b = 1.5 + 1.0 * phasesLeft; break;
       case 'know': var e = V.KNOWBY[t.k].e; b = e.indexOf('end:') === 0 ? 3 : 2 + 3 * r; break;
       case 'bld': b = { tower: 4.5, hall: 4.5, mint: 3.5, inn: 3.5, store: 3.5, carp: 3.5, chapel: 3.5, mkt: 3.5 }[t.k]; break;
-      case 'pas': b = 1 + t.n * 0.9; break;
+      case 'pas': b = 1.8 + t.n * 1.15; break;
       case 'ship': b = 3.5; break;
       default: b = 2;
     }
@@ -65,8 +65,8 @@
     for (var i = 0; i < Math.min(beam, sc.length); i++) { var v = search(sc[i].c, s, depth - 1, beam); if (v > best) best = v; }
     return best;
   }
-  V.aiMove = function (G, lvl) {
-    var s = V.actor(G), M = V.validMoves(G);
+  V.aiMove = function (G, lvl, ok) {   /* ok(m, all) = only these moves (first game) */
+    var s = V.actor(G), M = V.validMoves(G); if (ok) M = M.filter(function (m, i, a) { return ok(m, a); });
     if (!M.length) return null; if (M.length === 1) return M[0];
     lvl = lvl || G.seats[s].ai || 'normal';
     if (lvl === 'first') return M[0];
