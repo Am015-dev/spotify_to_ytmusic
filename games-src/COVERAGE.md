@@ -251,10 +251,10 @@ Things and rules: how many are in with the published number and function. A box 
 | wildmark | Waymarks (the big box) | 9 of 11 | 30 of 31 | 3 | 0 | 0 | 0 | incomplete |
 | wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 3 | 0 | 0 | 0 | incomplete |
 | nebula-aces | The base game | 12 of 14 | 36 of 46 | 9 | 1 | 0 | 2 | incomplete |
-| nebula-aces | Wave 1 | 0 of 13 | 1 of 3 | 14 | 0 | 0 | 1 | incomplete |
-| nebula-aces | Wave 2 | 0 of 16 | 0 of 7 | 22 | 0 | 0 | 1 | incomplete |
-| nebula-aces | Wave 3 | 0 of 18 | 0 of 3 | 20 | 0 | 0 | 1 | incomplete |
-| nebula-aces | Armada aces pack | 0 of 7 | 0 of 1 | 0 | 0 | 7 | 1 | not started |
+| nebula-aces | Wave 1 | 11 of 13 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 2 | 14 of 16 | 4 of 7 | 3 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 3 | 16 of 18 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Armada aces pack | 5 of 7 | 1 of 1 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: transport | 0 of 14 | 0 of 14 | 0 | 0 | 27 | 1 | not started |
 | nebula-aces | Large ship: frigate | 0 of 13 | 0 of 4 | 0 | 0 | 15 | 2 | not started |
 | nebula-aces | Wave 4 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |

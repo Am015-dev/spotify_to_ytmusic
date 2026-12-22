@@ -57,7 +57,7 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   const moveActs=acts.filter(a=>a.a==='BR'||a.a==='BO'||a.a==='EH'||a.a==='DD').map(a=>a.a==='DD'?Object.assign({},a,{opts:a.opts.map(o=>({p:finalPose(s,B(s),o.m)}))}):a);let bestMove=null,bm=0;
   const base=enemiesOf(s).reduce((t,e)=>t+threatTo(s,here,e,EP(e))*2-threatTo(e,EP(e),s,here)*1.5,0);
   for(const a of moveActs)aiOpts(s,a).forEach(([o,i])=>{const p=o.p;let gain=0;for(const e of enemiesOf(s)){gain+=threatTo(s,p,e,EP(e))*2-threatTo(e,EP(e),s,p)*1.5}
-    const pen=a.a==='DD'?(onBar(s,'BO')?.6:1.6):(a.a==='EH'&&!onBar(s,'BR')?.6:0);if(gain-base-pen>bm+.3){bm=gain-base-pen;bestMove=[a.a,i]}});
+    const pen=o.bk?1:a.a==='DD'?(onBar(s,'BO')?.6:1.6):(a.a==='EH'&&!onBar(s,'BR')?.6:0);if(gain-base-pen>bm+.3){bm=gain-base-pen;bestMove=[a.a,i]}});
   if(bestMove&&(!shots.length||bm>1.2))return bestMove;
   const has=k=>acts.find(a=>a.a===k);
   if(has('PR')&&enemiesOf(envoy()).some(e=>threatTo(e,EP(e),envoy(),envoy())>0))return ['PR'];
@@ -66,6 +66,7 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   const sab=acts.find(a=>a.a==='SB');if(sab&&!shots.length)return ['SB',sab.targets[0]];
   if(shots.length&&has('MK')&&(!threats.length||!has('F')))return ['MK'];// deadshot beats focus when nothing shoots back
   if(threats.length&&!shots.length&&has('JK'))return ['JK'];
+  if(pilotHas(s,'vika')&&has('E')&&shots.some(e=>!within(e,s,1)))return ['E'];// her evade token is a hit at range 2-3
   if(shots.length&&has('F'))return ['F'];
   if(has('TL')){const w=s.ups.some(u=>UPGRADES[u.id]&&UPGRADES[u.id].wpn&&UPGRADES[u.id].wpn.need==='TL'&&!u.gone);const t=has('TL').targets.map(ship).sort((a,b)=>remaining(a)-remaining(b));if(w||(!shots.length&&!threats.length))return ['TL',t[0].id]}
   if(threats.length&&has('E'))return ['E'];if(has('F'))return ['F'];if(has('E'))return ['E'];if(has('TL'))return ['TL',has('TL').targets[0]];
@@ -83,6 +84,7 @@ function aiLockPick(f,ts){const t=ts.map(ship);const inArc=o=>{const r=arcReach(
 function aiJan(j,s,d){return j.alive&&!j.stress}// an extra attack die is worth her stress token
 // stand guard when an enemy could shoot both the guardian and a friend beside it, and the guardian can take it
 function aiBrink(s,fr){const can=(e,o)=>{const r=arcReach(e,B(e),o,B(o),e.arc);return !!r&&rangeOf(r.d)<=3};return remaining(s)>1&&enemiesOf(s).some(e=>can(e,s)&&fr.some(f=>can(e,f)))}
+function aiPrey(s,d){return remaining(d)<=3}// stress is worth it when the extra die may finish the target
 function aiOrrin(y,s){return y.stress===0}// take a friend's stress only while unstressed
 function aiBrakk(d,c,faceup){const D=DAMAGE[c];if(hullDmg(d)+(faceup&&D.k==='direct'?2:1)>=d.hull)return true;return faceup&&critRank(c)>=2}// save it for a nasty crit or a killing blow
 function critRank(c){return ({direct:5,cockpit:4,blinded:3,weak:3,engine:2,frame:2,fire:2,noact:2,wounded:2,breach:2,stunned:1}[DAMAGE[c].k]||1)}
@@ -102,7 +104,7 @@ function aiAmod(){const A=G.atk,s=ship(A.a);const mods=atkMods();const has=k=>mo
   for(const k of ['horace','wailer','joren','krell','iveth'])if(has(k)&&aiRerollAtk(s,rerollPool(k),REROLL_MAX[k]).length)return k;
   if(has('jax')&&cnt(A.dice,'hit')+cnt(A.dice,'crit')<A.dice.length/3)return 'jax';
   if(has('tl')&&aiRerollAtk(s,rerollPool('tl'),99).length)return 'tl';
-  for(const k of ['gutter','hired','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
+  for(const k of ['vika','gutter','hired','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
   if(has('focus'))return 'focus';return 'done'}
 function aiDmod(){const A=G.atk,d=ship(A.d);const mods=defMods();const r=preview(A);if(r.hits+r.crits===0)return 'done';
   for(const k of ['instr','ibtd'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='kael'))return 'kael';
