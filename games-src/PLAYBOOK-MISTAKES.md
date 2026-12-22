@@ -114,9 +114,25 @@ stops after 2 h or a restart, check it before asking the owner to test; deploy i
 
 ## 7. Suite scores
 Film review of 22 Dec, phone 402x724, 0-10 (5 = a stranger struggles, 7 = fine). Faults per game: REVIEWS/suite-22dec/. Nothing here was
-played to the end. PENDING: groups 1-3.
+played to the end. Bold = 7 or more in every row, waiting for the owner's retest. PENDING: group 3 (8 games).
 | Game | Tutorial | Gameplay | Pacing | Pieces | Feel | Layout |
 |---|---|---|---|---|---|---|
+| **redline-rally** | 9 | 8 | 8 | 8 | 7 | 8 |
+| **sunglaze** | 8 | 8 | 7 | 8 | 9 | 8 |
+| **meadowfold** | 7 | 7 | 9 | 9 | 8 | 7 |
+| onyx-atelier | 6 | 8 | 9 | 9 | 7 | 6 |
+| wildmark | 6 | 8 | 7 | 9 | 6 | 8 |
+| crown-city-smash | 6 | 7 | 6 | 8 | 8 | 7 |
+| wildhaven | 8 | 6 | 6 | 6 | 7 | 7 |
+| wickdeep | 6 | 7 | 7 | 7 | 7 | 6 |
+| via-tessera | 6 | 7 | 7 | 7 | 7 | 6 |
+| emberclimb | 6 | 7 | 8 | 7 | 6 | 7 |
+| doorkick-dungeon | 6 | 7 | 7 | 7 | 7 | 6 |
+| nebula-aces | 5 | 7 | 7 | 7 | 7 | 6 |
+| twin-thrones | 5 | 7 | 6 | 6 | 7 | 6 |
+| gloamwar (Basileia) | 6 | 6 | 5 | 6 | 7 | 6 |
+| eternal-decks (Nine Sleepers) | 7 | 6 | 5 | 7 | 6 | 5 |
+| vale-of-banners | 6 | 5 | 5 | 6 | 4 | 4 |
 | thornbound | 5 | 5 | 6 | 4 | 8 | 5 |
 | hollowbough | 5 | 7 | 5 | 8 | 9 | 6 |
 | stitchwise | 8 | 6 | 7 | 8 | 7 | 6 |
@@ -124,3 +140,16 @@ played to the end. PENDING: groups 1-3.
 | final-approach | 7 | 7 | 8 | 6 | 8 | 6 |
 | lantern-dive | 5 | 6 | 5 | 6 | 6 | 6 |
 | deep-signal | 5 | 6 | 7 | 7 | 4 | 5 |
+
+Faults that repeat across the suite (22 of 22 reviewed games miss at least one):
+- The lesson card covers or squeezes the board, often at the moment of success (2.4).
+- The lesson gives a goal ("score 3 stars") but not the action, and never says how the whole game is won (2.1, 2.3).
+- The rival runs on a timer; only onyx-atelier and meadowfold wait for a tap (4.5).
+- A number changes with no reason given (3.3). One thing has two names (4.2). A refused tap gives no or a wrong reason (2.7).
+
+Copy from
+- Tutorial: redline-rally (one sentence, arrow on the target, rest dimmed, a wrong tap answered), stitchwise, wildhaven.
+- Gameplay: wildmark (points and the reason on every spot before you commit), vinegrave (gain and price in one line).
+- Pacing: onyx-atelier and meadowfold (each rival step ringed, named, moved, then waits), final-approach.
+- Pieces: meadowfold, crown-city-smash (same dice for everyone, a word under each symbol).
+- Feel: hollowbough, sunglaze.
