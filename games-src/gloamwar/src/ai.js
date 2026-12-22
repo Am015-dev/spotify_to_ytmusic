@@ -256,7 +256,7 @@ function effectChoice(G, s, ms, L) {
 // Armies march on places worth points and guard places in danger; every march is scored by the difference it makes to the two regions it touches.
 var WAR = { memo: {}, odd: {} };
 WAR.on = function (G) { return !G.scn; };
-WAR.W = { step: 1.75, taint: 0.9, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: { D: 0.44, G: 1 }, def: { D: 0.75, G: 1 }, pol: 0.4, raise: { D: 1, G: 0.6 }, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.6, front: 2.6, press: 1.6, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
+WAR.W = { step: 2.2, taint: 1.4, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: { D: 0.34, G: 1.4 }, def: { D: 0.75, G: 1.15 }, pol: 0.4, raise: { D: 0.7, G: 0.35 }, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.6, front: 2.6, press: 2.2, burden: 0.55, hero: 0.06, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
 WAR.PLAN = { D: { relic: { step: 1.35, off: 0.75, def: 0.8 }, war: { step: 0.95, off: 1.4, def: 0.9 }, mix: { step: 1, off: 1, def: 1 } } };
 WAR.FRONTS = { au: ['citadel', 'seawatch', 'brinemouth'], va: ['shieldkeep', 'hallowmead'], west: ['lanternvale', 'sailhaven', 'thistledown'], north: ['silverbough', 'oakthrone', 'hammerdeep', 'brightwater'] };
 WAR.SPOTS = REGIONS.filter(function (r) { return VP[r.set] && r.nat; }).map(function (r) { return r.id; });
@@ -415,7 +415,8 @@ WAR.pend = function (G, s, ms, L) {
   switch (p.h) {
     case 'guide': return ms[0]; case 'trim': return trimPick(ms);
     case 'discard': return by(function (m) { return -WAR.keep(G, s, m.c); });
-    case 'damage': var ab = ms.filter(function (m) { return m.t === 'absorb'; }), g = ab.filter(function (m) { return m.c !== 'random'; })[0]; if (ab.length && (F.taint + d.dmg >= 9 || d.dmg >= 2 && F.taint + d.dmg >= 4)) return g && (CHARS[g.c].lv <= d.dmg || F.taint + d.dmg >= 11) ? g : ab[ab.length - 1]; return { t: 'taint' };   // the heroes are there to spare the bearer
+    case 'damage': var ab = ms.filter(function (m) { return m.t === 'absorb'; }), g = ab.filter(function (m) { return m.c !== 'random'; })[0]; var cost = function (n) { n = Math.max(0, n); return F.taint + n >= 12 ? 99 : n * (WAR.W.burden + F.taint * 0.07); }, hero = function (lv) { return cost(d.dmg - lv) + lv * WAR.W.hero; }, cs = companions(G), av = cs.reduce(function (t, c) { return t + CHARS[c].lv; }, 0) / Math.max(1, cs.length), lot = ab.filter(function (m) { return m.c === 'random'; })[0];
+      var gv = g ? hero(CHARS[g.c].lv) : 1e3, rv = lot ? hero(av) : 1e3; if (Math.min(gv, rv) < cost(d.dmg)) return gv <= rv ? g : lot; return { t: 'taint' };   // the heroes are there to spare the bearer
     case 'reveal': x = strongPath(G, F.loc, F.prog); return by(function (m) { return -gateDist(m.to) - (x[m.to] || 0) * 1.6 - (armyAt(G, m.to, 'G') ? 0.4 : 0); });
     case 'sep': x = WAR.send(G); return ms.filter(function (m) { return m.cs.length === 1 && m.cs[0] === x.c && m.to === x.to; })[0] || ms[0];
     case 'charmove': x = WAR.moveHero(G, d.done); return x.v > 0.05 && ms.filter(function (m) { return m.t === 'cm' && m.c === x.c && m.to === x.to; })[0] || end('cmdone') || ms[0];
