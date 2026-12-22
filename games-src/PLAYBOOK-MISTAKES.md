@@ -58,6 +58,7 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 18:22 | **hoardbreakers** | **"plays well, I think we can include now all the expansions and all scenarios. Journey for the mountains. Make sure all rules and cards, enemies, tokens are included"** | first BOX-CHECK.md (the base box counted line by line) and its gaps, then BOXES.md (the compatible boxes), one region of the map per box |
 | 22 Dec 18:02 | **hoardbreakers, paper craft** | **"Yes, paper craft"** (hero choice and dungeon table) | the whole game gets it; it becomes the default when no old screen is left, then the old drawings are deleted. The proof of two real screens first was the right way: do it like this for every new look |
 | 22 Dec 17:55 | gloamwar (full war, turn 1, laptop, still the old map) | "super confusing. Everything is placed like a mess. UNPLAYABLE" | order on the table: nothing overlaps, one kind of thing in one place, turn 1 leads me by the hand of the table; next worker after the running one |
 | 22 Dec 17:52 | hoardbreakers (mountain map) | "12 is not placed correctly" | done 18:00: 12 lies between 11 and 13 at both sizes |
