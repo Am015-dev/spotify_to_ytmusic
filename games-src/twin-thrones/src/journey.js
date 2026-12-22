@@ -13,7 +13,7 @@ var TT_JOURNEY = (function () {
     p.road = 1; write(KEY, p);
   }
   function progress() { return GXC.progress().ch; }
-  function wonStops() { var P = progress(); return D.chapters.filter(function (c) { return P[c.id] && P[c.id].beaten && !P[c.id].skipped; }).length; }
+  function wonStops() { var P = progress(); return D.chapters.filter(function (c) { return P[c.id] && P[c.id].beaten && !P[c.id].passed; }).length; }
   function line() { var P = progress(), l = D.chapters, k = l.findIndex(function (c) { return !(P[c.id] && P[c.id].beaten); }); return k < 0 ? 'All ' + l.length + ' stops done' : k ? 'Stop ' + (k + 1) + ' of ' + l.length : 'One Behind: ' + l.length + ' stops'; }
   function monuments() { return read(MKEY) || []; }
   function grow() { GXC.load(); TT_PLACE.grown = { n: wonStops(), mon: monuments() }; }
@@ -50,7 +50,7 @@ var TT_JOURNEY = (function () {
     if (!window.GXC || !D) return;
     migrate();
     GXC.init({ game: 'twin-thrones', data: D, startChapter: start, isWon: isWon, metrics: metrics,
-      journey: { wide: TT_PLACE.wide, tall: TT_PLACE.tall, markName: 'crown', done: 'Both cities are one behind.', goOn: true, figure: fig, me: function () { return fig('you'); },
+      journey: { wide: TT_PLACE.wide, tall: TT_PLACE.tall, markName: 'crown', done: 'Both cities are one behind.', figure: fig, me: function () { return fig('you'); },
         mark: function (on) { return '<path d="M3 18 1.500 5l6 4.600L12 1.500l4.500 8.100 6-4.600L21 18z" fill="' + (on ? '#f2b52c' : '#d8c79d') + '" stroke="' + (on ? '#8a5a00' : '#97845a') + '" stroke-width="1.400" stroke-linejoin="round"/>'; },
         levelSetup: function (d, l) { var s = d.opponent.skill[['easy', 'medium', 'hard'].indexOf(l)]; if (d.easy) s = Math.max(0, s - 1.5); d.opponent.skill = s; d.opponent.aiLevel = s < 3.6 ? 'easy' : s < 5.6 ? 'normal' : 'hard'; },
         beforeStop: function (d) { return (progress()[d.id] || {}).tries > 1 ? null : tell(d.id, 'before'); } },

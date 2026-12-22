@@ -1,4 +1,4 @@
-// Wickdeep data: our own heroes, cards, monsters, items and story. All names and designs are original to this game.
+// Wickdeep data: heroes, conditions, areas, events and helpers. Function and numbers of heroes follow the published game (cards.js, foes.js, gear.js); names, words and maps are our own.
 // Card text is a tiny language (see engine.js parse): m3 move, a3 attack, r3 range, h2 heal, s1 shield, R1 retaliate, I:fire infuse, C:fire:+2 consume...
 (function (g) {
   'use strict';

@@ -2,7 +2,7 @@
 
 Every component picture is Doorkick Dungeon art already in this repo (`games/doorkick-dungeon/cards`, `media`, `models`). No emoji, no placeholder squares.
 Where it lives:
-- Heroes, monsters, bosses, summons, board tiles: the `tile: 'dk:<name>'` field in `src/data.js` / `src/content.js` / `TILE` in `src/ui1.js`; images in `art/dk/` (made by `art/make-dk.py`, inlined as `WD_DK`).
+- Heroes, monsters, bosses, summons, board tiles: the `tile: 'dk:<name>'` field in `src/data.js` / `src/foes.js` / `TILE` in `src/ui1.js`; images in `art/dk/` (made by `art/make-dk.py`, inlined as `WD_DK`).
 - Items, elements, conditions: `art/art-map.json` (id to `art/dk` name, inlined as `WD_ARTN`). Page code calls `artImg(kind, id)` (ui1.js); the board draws condition icons from `DK[...]`.
 - Campaign map pins and parchment: `art/map/` (`WD_MAP`, ui13.js). Painted card art: `art/cards/`. Desk and title: `art/desk/`, `art/wd-*.webp`.
 - Owner art in `assets-inbox/wickdeep` is not touched (empty). To use owner art for an id later, point that id at it.

@@ -804,7 +804,7 @@ var TURN = (function () {
     var t = UI.aim && E.fig(G, UI.aim), h = t && hitSum(f, t, A.a), items = q('#tray>.side'), b = document.createElement('button'), w = document.createElement('div');
     if (!t) { UI.hl = null; setPrompt(hn(f) + ': who do you hit?' + (A.left > 1 ? ' (' + A.left + ' hits)' : ''), [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return; }
     UI.hl = { a: f.id, t: t.id };
-    setPrompt('Turn your card to hit ' + figName(t) + '.', (E.canClap(G, f) ? [{ t: 'Throw the Clapper +3', id: 'clapbtn', fn: function () { var keep = UI.aim; doMove({ t: 'clap' }); UI.aim = keep; } }] : []).concat([{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]));
+    setPrompt('Turn your card to hit ' + figName(t) + '.', (E.canClap(G, f) ? [{ t: 'Throw the Clapper +3', id: 'clapbtn', fn: function () { var keep = UI.aim; doMove({ t: 'clap' }); UI.aim = keep; if (!UI.busy) renderDock(); } }] : []).concat([{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]));
     tr.innerHTML = ''; tr.className = 'aimp'; b.type = 'button'; b.id = 'mycard'; b.className = 'mback'; b.innerHTML = '<span>Turn</span>'; b.setAttribute('aria-label', 'Turn your modifier card to hit ' + figName(t)); b.addEventListener('click', turnCard);
     w.className = 'aimt'; w.innerHTML = '<b>Attack ' + h.base + (h.sh ? ' against shield ' + h.sh : '') + '</b><span>' + esc(figName(t)) + ' has ' + t.hp + ' HP</span><span>Your ' + deckWords(f) + '</span>' + (h.mode ? '<span>' + (h.mode > 0 ? 'Advantage: turn 2, the better counts' : (h.near ? 'Too close to shoot well' : 'Muddled') + ': turn 2, the worse counts') + '</span>' : '') + (E.dist(f.pos, t.pos) === 1 && back(t) ? '<span class="warn">It hits back for ' + back(t) + '</span>' : '');
     tr.appendChild(b); tr.appendChild(w); if (items) tr.appendChild(items);
@@ -851,7 +851,7 @@ var TURN = (function () {
   function tap(k) {
     if (!mine()) return false; var A = G.ask, t = E.figAt(G, k);
     if (A.h === 'place' && A.hexes.indexOf(k) >= 0) doMove({ t: 'hex', k: k });
-    else if (A.h === 'target' && t && A.ids.indexOf(t.id) >= 0) { if (UI.aim === t.id) turnCard(); else { UI.aim = t.id; sfx('tick'); renderDock(); draw(); } }
+    else if (A.h === 'target' && t && A.ids.indexOf(t.id) >= 0) { if (UI.aim === t.id && $('mycard')) turnCard(); else { UI.aim = t.id; sfx('tick'); renderDock(); draw(); } }
     else if (!t && G.act && G.act.more && E.validMoves(G).some(function (m) { return m.t === 'more' && m.k === k; })) doMove({ t: 'more', k: k });
     else return false;
     return true;

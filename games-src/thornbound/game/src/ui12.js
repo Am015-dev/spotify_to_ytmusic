@@ -159,7 +159,7 @@ function tutStart(o){if(typeof GXST!=='undefined'&&!NET.on){try{GX.close()}catch
   if(typeof GXT==='undefined'||window.TB_COACH_TUT){if(window.tbCoachStart)window.tbCoachStart(o);return}
   const pro=!!(o&&o.prologue);
   GXT.start({game:TUT_GAME,steps:tutSteps().map(st=>{const oe=st.onEnter;st.onEnter=function(){if(oe)oe.apply(this,arguments);try{if(window.tbStripPaint)window.tbStripPaint()}catch(e){}};return st}),endTitle:'You know the rules',endText:'Bid, steal, Herald, hide, fight, ties, Autumn, Lore. Now play for real.',
-    endButtons:pro&&window.CAMPAIGN?[{id:'chapter',label:'Start chapter 1'}]:null,story:!!(window.CAMPAIGN&&typeof GXC!=='undefined'),
+    endButtons:pro&&window.CAMPAIGN?[{id:'chapter',label:'Start the journey'}]:null,story:!!(window.CAMPAIGN&&typeof GXC!=='undefined'),
     setup:()=>{try{GX.close()}catch(e){}try{GXC.close()}catch(e){}try{hideStart()}catch(e){}try{hideGloss()}catch(e){}closePop(true);newGame('tutorial');tutStage();UI.coachOn=0;try{clearVoice()}catch(e){}renderAll()},
     onDone:r=>{const c=r&&r.choice;tutLeave();
       if(c==='chapter'&&window.CAMPAIGN&&typeof GXC!=='undefined'){showStart();GXC.play(window.CAMPAIGN.chapters[0].id);return}
