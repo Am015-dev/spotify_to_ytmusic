@@ -1,5 +1,5 @@
 READY
-Played by taps on 22 Dec, looked at before each move: all 10 lessons to the end at 402x724; job 1 (won, 12 turns) and story chapter 1 (won) to the end at 2048x1085; job 4, 51 wires, to its end at 402x724 (lost: four misses, all by the computers).
+Played by hand with taps on 22 Dec: all 10 lessons to the end at 402x724; job 1 (won, 12 turns) and story chapter 1 (won) to the end at 2048x1085; job 4, 51 wires, to its end at 402x724 (lost: four misses, all by the computers).
 Pressed: Play, Learn to play, Story, job arrows, More on the phone; Play, Story, Rules, Next/Jobs on the laptop. Not played: story chapters 2 to 10, jobs 5 to 66, online, one phone for all.
 Fixed: lessons said "Job 68"; the title had an empty hint button that did nothing; the win card lay half under the lesson result; "1 wires"; the header said "Setup" after the end.
 Fixed: names of locked chapters unreadable; "A guided first job" was a list of 10 lessons; the gear lesson now says how to do it.
