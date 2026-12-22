@@ -56,10 +56,10 @@
   var T = function (i) { return tvis('[data-a=card][data-t="' + i + '"],[data-ph=pcard][data-t="' + i + '"]'); };
   var lessons = [
     { id: 'mark', title: 'Set out', rule: 'Every junk picks a gold start mark on the edge before any tile is laid. Leviathans roam the chart, so start away from them.', par: 1,
-      goal: 'Start at a mark at least 3 squares from every leviathan.',
+      goal: 'The last junk afloat wins, so start safe: 3 squares or more from every leviathan.',
       setup: function () { return stack({ setup: 1, first: 1, sp: 1, ships: [{}, { x: 5, y: 6, e: 5 }], mons: [{ id: 0, x: 1, y: 4 }, { id: 3, x: 5, y: 2 }, { id: 6, x: 3, y: 3 }], hands: [[4, 7, 5], [8, 9, 10]] }); },
       success: function () { var m = me(); return did() && m.alive && m.x != null && G.mons.every(function (l) { return dist(m, l) >= 3; }); },
-      fail: function () { var m = me(); if (!did() || m.x == null) return false; if (!m.alive) return 'Your junk was lost. ' + why(); var l = G.mons.filter(function (v) { return dist(m, v) < 3; })[0]; return l ? 'A leviathan is only ' + dist(m, l) + ' squares from your start. When they wake it can reach your bow.' : false; },
+      fail: function () { var m = me(); if (!did() || m.x == null) return false; if (!m.alive) return 'Your junk was lost. ' + why(); var l = G.mons.filter(function (v) { return dist(m, v) < 3; })[0]; return l ? 'A leviathan is only ' + dist(m, l) + (dist(m, l) === 1 ? ' square' : ' squares') + ' from your start. When they wake it can reach your bow.' : false; },
       hints: ['Leviathans are the dark monsters on the chart. Look for a mark far from all three.', { say: 'The bottom middle is far from every leviathan.', target: function () { return tvis('[data-a=startmark][data-x="3"][data-y="6"][data-e="4"]') || rectEl(tcell(3, 6)); } }],
       debrief: 'Far from the leviathans, you have room to sail.' },
     { id: 'lay', title: 'Lay a current', rule: 'Pick a current tile, turn it, then Place it on the square in front of your junk. Your junk sails along its line.', par: 1,
@@ -98,7 +98,7 @@
       hints: ['You hold a Deck Cannon. A question asks what to do.', { say: 'Choose to fire the Deck Cannon.', target: function () { return tqbtn('dCannon'); } }],
       debrief: 'The cannon destroyed the leviathan. Keep one for emergencies.' },
     { id: 'gate', title: 'Rift Gate', rule: 'A Rift Gate saves a junk that is about to be lost: it is thrown to a random square and rides a wake from there.', par: 5,
-      goal: 'A leviathan blocks your bow. Escape through the Rift Gate.',
+      goal: 'Blocked! Escape through the Rift Gate.',
       setup: function () { return stack({ exp: { rift: 1 }, bow: 1, ships: [{ x: 3, y: 4, e: 5, on: [3, 5] }, { x: 6, y: 0, e: 1 }], bd: [[3, 5, 0, 0]], mons: [{ id: 0, x: 3, y: 4 }, { id: 3, x: 5, y: 1 }, { id: 6, x: 0, y: 0 }, { id: 7, x: 6, y: 5 }], hands: [[56, 4, 3], [8, 9, 10]] }); },
       success: function () { return did() && me().alive && G.gates.length > 0 && !G.q; },
       fail: function () { return did() && !me().alive ? 'Your junk was lost. The Rift Gate could have thrown it clear.' : false; },
@@ -140,6 +140,9 @@
     var oc = act; act = function (m, seat) { var ok = oc.apply(this, arguments); if (ok && seat === 0 && GXST.active()) L.n++; return ok; };
     var os = saveAll; saveAll = function () { if (!GXST.active()) return os.apply(this, arguments); };
     addEventListener('gxst', function (e) { if (e.detail.type === 'close' || e.detail.type === 'picker') { document.documentElement.classList.remove('twl'); phApply(); } if (e.detail.type === 'close' && L.qt != null) { UI.qTime = L.qt; L.qt = null; } });
+    // the answer is on the table: the game waits, and the tray and tiles are put away (they slid off the phone's screen under the longer card)
+    var osc = schedule; schedule = function () { if (lessonDone()) { clearTimeout(UI.tm); return; } return osc.apply(this, arguments); };
+    addEventListener('gxst', function () { try { phStrip(); schedule(); } catch (e) { } });
     window.TWL = { L: L, build: build, stack: stack };
   }
   // the lesson card has its own place on every screen: between the board and the tray (ui7 .ps-slot), never over the board
