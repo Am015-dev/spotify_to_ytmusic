@@ -46,7 +46,7 @@ Rivals sail more or less carelessly (`c` in voyages.js) and more or fewer leviat
 | 5 Harrow's Toll | 84 | 72 | 38 | – | – | – |
 | 6 Powder and Shot | 86 | 77 | 58 | 83 | 71 | 39 |
 | 7 The Patrol | 84 | 72 | 30 | 82 | 78 | 29 |
-| 8 The Loose Gate | 78 | 68 | 38 | 76 | 51 | 29 |
+| 8 The Loose Gate | 78 | 68 | 38 | 74 | 70 | 30 |
 | 9 Side by Side | 86 | 67 | 41 | 86 | 62 | 42 |
 | 10 The Riftwright | 82 | 63 | 38 | 85 | 70 | 45 |
 | 11 The Great Wave | 77 | 60 | 41 | 82 | 67 | 29 |
