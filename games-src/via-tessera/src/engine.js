@@ -39,7 +39,7 @@
       var p = { name: names[i], ai: (o.ai && o.ai[i]) || null, coins: 0, goods: emptyGoods(), hand: D.HAND(G, i), disc: [], houses: [], cols: [], laurel: false };
       if (!G.rich) for (var g in D.START_GOODS) p.goods[g] = D.START_GOODS[g];
       if (G.salt) p.goods.salt = 0;
-      D.START_COLS.forEach(function (c) { p.cols.push({ t: c.t, at: c.board ? { c: D.START[c.t][0] } : null }); });
+      D.START_COLS.forEach(function (c) { p.cols.push({ t: c.t, at: c.board ? (c.t === 'S' && D.M.wait ? { w: 1 } : { c: D.START[c.t][0] }) : null }); });
       G.pl.push(p);
     }
     // city tokens: each lettered city gets one random token of its letter (rules-notes: city tokens)
@@ -59,8 +59,10 @@
     D.PROVS.forEach(function (pv) {
       var best = null;
       D.CITIES.forEach(function (c) { if (c.p === pv.id && G.city[c.id] && G.city[c.id].g !== 'salt' && (!best || PRICE[G.city[c.id].g] > PRICE[best])) best = G.city[c.id].g; });
-      if (best) G.prov[pv.id] = { g: best, up: true };   // up = good side showing
+      if (D.M.any === pv.id) G.prov[pv.id] = { g: null, any: 1, up: true };   // a region with a free bonus good
+      else if (best) G.prov[pv.id] = { g: best, up: true };   // up = good side showing
     });
+    if (D.M.flood) G.flood = 0;
     if (D.M.forts) {   // River Forts: the markers the regions did not use go onto the forts, two are left over
       var pool = []; for (var fg in D.MARKERS) { var left = D.MARKERS[fg]; for (var pk in G.prov) if (G.prov[pk].g === fg) left--; while (left-- > 0) pool.push(fg); }
       shuffle(G, pool); G.fort = {}; D.CITIES.forEach(function (c) { if (c.fort) G.fort[c.id] = pool.shift(); });
@@ -142,7 +144,7 @@
   // Colonists may pass through occupied routes but never stop on one.
   VT.reach = function (G, pi, k, steps) {
     var col = G.pl[pi].cols[k], t = col.t === 'L' ? 'land' : 'sea', dist = {}, out = {}, q = [];
-    if (!col.at) return out;
+    if (!col.at || col.at.w || col.at.q) return out;   // a ship that waits, or one on a square, does not move
     var free = has(G.pl[pi], 'short');   // Shortcut: a busy line costs no step
     function go(r, d) { d += free && occupied(G, r.id) ? 0 : 1; if (dist[r.id] == null || d < dist[r.id]) { dist[r.id] = d; q.push(r.id); } }
     if (col.at.c != null) routesAt(col.at.c, t).forEach(function (r) { go(r, 0); });
@@ -251,6 +253,7 @@
     });
     if (p.bid) { out.by.bid = { n: 1, pts: -p.bid }; out.total -= p.bid; }   // points bid for the first tile
     if (has(p, 'triumph')) { out.by.triumph = { n: 1, pts: 5 }; out.total += 5; }
+    var sq = p.cols.filter(function (c) { return c.at && c.at.q; }).length; if (sq) { out.by.square = { n: sq, pts: sq * D.SQUARE_VP }; out.total += sq * D.SQUARE_VP; }
     if (p.laurel) { out.by.laurel = { n: 1, pts: D.LAUREL_VP }; out.total += D.LAUREL_VP; }
     return out;
   };
@@ -300,7 +303,7 @@
       m.push({ t: 'done' });
     } else if (h === 'pref') {
       D.PROVS.forEach(function (pv) {
-        if (!(G.prov[pv.id].up && G.prov[pv.id].g)) return;
+        if (!(G.prov[pv.id].up && (G.prov[pv.id].g || G.prov[pv.id].any))) return;
         VT.bonusChoice(G, pi, pv.id).forEach(function (g) { var a = { t: 'prov', p: pv.id }; if (g !== G.prov[pv.id].g) a.g = g; m.push(a); if (has(p, 'clerk')) m.push(Object.assign({ sell: 1 }, a)); });
       });
       m.push({ t: 'pcoins' });
@@ -353,6 +356,7 @@
   VT.mayCensor = function (G, pi) { var pd = G.pend; return has(G.pl[pi], 'veteran') && pd && pd.h === 'buy' && !pd.consul && pd.left === 2; };   // Old Patron
   // goods a Governor may take as the bonus of a region (Connoisseur: any good made there)
   VT.bonusChoice = function (G, pi, pid) {
+    if (G.prov[pid].any) return GOODS.slice();
     var out = [G.prov[pid].g];
     if (has(G.pl[pi], 'taste')) D.CITIES.forEach(function (c) { var g = c.p === pid && G.city[c.id] && G.city[c.id].g; if (g && g !== 'salt' && out.indexOf(g) < 0) out.push(g); });
     return out;
@@ -449,7 +453,8 @@
     if (h === 'start' && m.t === 'begin') {
       if (!VT.canStart(G, m.c)) throw new Error('not next to the capital');
       var l = routesAt(m.c, 'land').length, s = routesAt(m.c, 'sea').length, kinds2 = l && s ? ['L', 'S'] : l ? ['L', 'L'] : ['S', 'S'];
-      kinds2.forEach(function (k) { putCol(G, pi, m.c, k); }); G.pend = null; nextStep(G); return G;
+      if (D.M.wait) { putCol(G, pi, m.c, 'L'); p.cols.filter(function (c) { return c.t === 'S'; })[0].at = { w: 1 }; }
+      else kinds2.forEach(function (k) { putCol(G, pi, m.c, k); }); G.pend = null; nextStep(G); return G;
     }
     if (h === 'legat') {
       if (m.t === 'suggest') { G.tt.tip = G.pl[VT.mate(G, pi)].hand[m.i]; }
@@ -472,16 +477,19 @@
         if (guest) pd.guest = 1; if (m.by) pd.fx[m.by] = 0; if (G.forum) pd.built = 1;
         return G;
       }
-      if (m.t === 'done') return endTurn(G);
+      if (m.t === 'done') { toSquares(G, pi); return endTurn(G); }
     }
     if (h === 'pref') {
       if (m.t === 'prov') {
-        var pv = G.prov[m.p]; if (!pv || !pv.up) throw new Error('province used');
+        var pv = G.prov[m.p]; if (!pv || !pv.up || (pv.any && !m.g)) throw new Error('province used');
         // every house in the province makes one good for its owner, the governor also takes the bonus good
         D.CITIES.forEach(function (c) { if (c.p === m.p && G.city[c.id]) G.city[c.id].h.forEach(function (o) { gain(G, o, G.city[c.id].g, 1); }); });
         var bonus = G.pm === pi ? 2 : 1, bg = m.g || pv.g;   // the Grand Governor doubles the bonus good, then passes to the right
         if (VT.bonusChoice(G, pi, m.p).indexOf(bg) < 0 || (m.sell && !has(p, 'clerk'))) throw new Error('bad bonus');
+        if (pv.any) pv.g = bg;   // the marker lies there, coin side up, until taxes are collected
         if (m.sell) { bonus--; p.coins += PRICE[bg]; }
+        if (D.M.flood && D.M.flood[G.flood] === m.p) { gain(G, pi, 'food', 1); G.flood = (G.flood + 1) % D.M.flood.length; lg(G, 'The flood brings 1 grain and moves on.'); }
+        if (D.M.INC && D.M.INC.indexOf(m.p) >= 0) G.pl.forEach(function (q) { if (onSquare(q, 'incense')) { q.coins += D.INCENSE_COINS; lg(G, q.name + ' sells incense for ' + D.INCENSE_COINS + ' coins.'); } });
         if (has(p, 'tax')) p.coins += D.BONUS_COIN[pv.g];
         if (bonus) gain(G, pi, bg, bonus);
         if (G.pm === pi) G.pm = (pi + G.np - 1) % G.np;
@@ -490,8 +498,8 @@
         return endTurn(G);
       }
       if (m.t === 'pcoins') {
-        var sum = 0; for (var k2 in G.prov) if (!G.prov[k2].up && G.prov[k2].g) { sum += D.BONUS_COIN[G.prov[k2].g]; G.prov[k2].up = true; }
-        p.coins += sum; lg(G, p.name + ' collects ' + sum + ' coins of taxes.');
+        var sum = 0; for (var k2 in G.prov) if (!G.prov[k2].up && G.prov[k2].g) { sum += D.BONUS_COIN[G.prov[k2].g]; G.prov[k2].up = true; if (G.prov[k2].any) G.prov[k2].g = null; }
+        sum += D.M.tax || 0; p.coins += sum; lg(G, p.name + ' collects ' + sum + ' coins of taxes.');
         return endTurn(G);
       }
     }
@@ -556,9 +564,16 @@
     if (h === 'after' && m.t === 'done') return endTurn(G);
     throw new Error('illegal move ' + JSON.stringify(m) + ' in ' + h);
   };
+  // Great River: a ship beside a special square goes onto it at the end of its owner's Builder, one per player and square, and stays there
+  function onSquare(p, q) { return p.cols.some(function (c) { return c.at && c.at.q === q; }); }
+  function toSquares(G, pi) {
+    var p = G.pl[pi]; if (!D.M.SQ) return;
+    p.cols.forEach(function (c) { if (!c.at || c.at.r == null) return; [ROUTE[c.at.r].a, ROUTE[c.at.r].b].forEach(function (id) { if (CITY[id].sq && c.at.r != null && !onSquare(p, id)) { c.at = { q: id }; lg(G, p.name + '\'s ship trades ' + CITY[id].n.toLowerCase() + ': 7 points.'); } }); });
+  }
   function addHouse(G, pi, cid) {
     var p = G.pl[pi]; G.city[cid].h.push(pi); p.houses.push(cid);
     lg(G, p.name + ' builds in ' + CITY[cid].n + '.');
+    if (D.M.HARB && D.M.HARB.indexOf(cid) >= 0) p.cols.forEach(function (c) { if (c.at && c.at.w) { c.at = { c: cid }; lg(G, p.name + '\'s waiting ship sails to ' + CITY[cid].n + '.'); } });
     if (p.houses.length >= D.HOUSES) triggerEnd(G, pi, 'built the last house');
   }
   function heraldPiece(G, pi, id, fort) {

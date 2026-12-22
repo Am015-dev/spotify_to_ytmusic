@@ -545,83 +545,96 @@
 | Solo optional variants | adds: purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card | missing |  |
 | Great beasts of the mountain box | combination: player powers do not combine with them | missing |  |
 
-### The mountain box (2020, off by default): not started
+### The mountain box (2020, off by default (The Bell Ridge, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Mountain board | 1 | 0 | missing | BOOK |
-| Weather cards (3 per season) | 12 | 0 | missing | BOOK |
-| Find cards (11 per area) | 33 | 0 | missing | BOOK |
-| Great beast figures | 5 | 0 | missing | BOOK |
-| Home map tiles | 6 | 0 | missing | BOOK |
-| Map tiles | 24 | 0 | missing | BOOK |
-| Traveller rabbits | 15 | 0 | missing | BOOK |
-| 3-point tokens | 12 | 0 | missing | BOOK |
-| Fox workers | 6 | 0 | missing | BOOK |
-| Frog ambassador | 1 | 0 | missing | BOOK |
-| Saddles (1 spare) | 6 | 0 | missing | BOOK |
-| Cost and points of each of the 24 map tiles | 24 | 0 | not public: shown only as pictures on the tiles; not listed in the book or web search | BOOK |
-| Weather (winter): 1 good less from a forest place (not cards) | 1 | 0 | missing | BOOK |
-| Weather (winter): 1 extra good to play a card from hand; free plays stay free | 1 | 0 | missing | BOOK |
-| Weather (winter): no forest places (Lizard own places still open) | 1 | 0 | missing | BOOK |
-| Weather (spring): 1 good or card less at basic places | 1 | 0 | missing | BOOK |
-| Weather (spring): buildings cost 1 extra good even with a card ability | 1 | 0 | missing | BOOK |
-| Weather (spring): after each card played into your city discard 1 | 1 | 0 | missing | BOOK |
-| Weather (summer): green cards do not fire when played | 1 | 0 | missing | BOOK |
-| Weather (summer): critters cost 1 extra berry even with an ability | 1 | 0 | missing | BOOK |
-| Weather (summer): no playing from the Meadow (drawing into hand is fine) | 1 | 0 | missing | BOOK |
-| Weather (autumn): each Meadow card costs 1 extra good | 1 | 0 | missing | BOOK |
-| Weather (autumn): after a basic or forest visit discard 1 | 1 | 0 | missing | BOOK |
-| Weather (autumn): at autumn Prepare one worker stays on the card for good | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 3: 4 pts with 3 purple cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 4: each berry gained draws 1 card | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 5: 4 pts with 4 green cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 7: 4 pts with 3 travelers | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 8: 4 pts with 3 governance cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 10: 4 pts with 3 destination cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 1: worker spot: 5 berries | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 2: 4 pts if you pay every map of your expedition | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3 | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 2: same for a building | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 3: 6 pts, -1 per purple card | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 4: 4 pts with 2 events | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 5: 6, -1 per 2 green cards | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 6: 1 pt per journey point, max 7 | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 7: 6, -1 per traveler | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 9: 6, -1 per destination card | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 10: 6, -1 per governance card | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 11: goes last; discard 6 cards | 1 | 0 | missing | BOOK |
+| Mountain board | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather cards (3 per season) | 12 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Find cards (11 per area) | 33 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Great beast figures | 5 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Home map tiles | 6 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Map tiles | 24 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Traveller rabbits | 15 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| 3-point tokens | 12 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Fox workers | 6 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Frog ambassador | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Saddles (1 spare) | 6 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Cost and points of each of the 24 map tiles | 24 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (winter): 1 good less from a forest place (not cards) | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (winter): 1 extra good to play a card from hand; free plays stay free | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (winter): no forest places (Lizard own places still open) | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (spring): 1 good or card less at basic places | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (spring): buildings cost 1 extra good even with a card ability | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (spring): after each card played into your city discard 1 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (summer): green cards do not fire when played | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (summer): critters cost 1 extra berry even with an ability | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (summer): no playing from the Meadow (drawing into hand is fine) | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (autumn): each Meadow card costs 1 extra good | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (autumn): after a basic or forest visit discard 1 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (autumn): at autumn Prepare one worker stays on the card for good | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 3: 4 pts with 3 purple cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 4: each berry gained draws 1 card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 5: 4 pts with 4 green cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 7: 4 pts with 3 travelers | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 8: 4 pts with 3 governance cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 10: 4 pts with 3 destination cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 1: worker spot: 5 berries | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 2: 4 pts if you pay every map of your expedition | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 2: same for a building | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 3: 6 pts, -1 per purple card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 4: 4 pts with 2 events | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 5: 6, -1 per 2 green cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 6: 1 pt per journey point, max 7 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 7: 6, -1 per traveler | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 9: 6, -1 per destination card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 10: 6, -1 per governance card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 11: goes last; discard 6 cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Ours: city cards, 6 kinds | 0 | 14 | ours: our own piece | OWN |
+| Ours: ledges, 8 of 12 in play | 0 | 12 | ours: our own piece | OWN |
+| Ours: skies, 4 of 7 in play | 0 | 7 | ours: our own piece | OWN |
+| Ours: songs, players + 2 in play | 0 | 8 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Setup | adds: mountain board under the lower half; 1 face-down weather card per season; 3 find decks; home tile per player; players+1 map tiles face up on area 1, same number face down on areas 2 and 3; travellers on area 1; reveal winter weather | missing |  |
-| Prepare for Season ends the action | adds: after every Prepare: explore = chart, discover, travel | missing |  |
-| (no base rule) | adds: chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all) | missing |  |
-| (no base rule) | adds: discover: reveal 3 find cards, keep 1: first free, second 1 card or 1 good, third 2 cards, 2 goods or one of each; others under their deck; find cards take no city space | missing |  |
-| Card-playing abilities do not stack | adds: find-card discounts are card-playing abilities too | missing |  |
-| (no base rule) | adds: travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather | missing |  |
-| Same rules all game | exception: only the weather of your own season binds you; players can differ | missing |  |
-| Costs and places as printed | exception: weather changes them; extra costs are ignored for free plays; forced discards happen at turn end; copy cards such as Spyglass Perch ignore weather on places | missing |  |
-| A worker is a worker | replaces: a great beast replaces one of your workers, goes anywhere a worker may, movable by Trailwarden Fox | missing |  |
-| Game ends on pass, then score | adds: right after passing you may pay your maps in order; you score every paid map | missing |  |
-| Solo setup | adds: rival gets a home tile and traveller; 2 maps per area (first face up) | missing |  |
-| Solo rival | adds: takes the map you leave; ignores weather; gets 3/2/1 point tokens when you take the free/1-cost/2-cost find card (book text says 3-cost for the third); at end scores all his maps | missing |  |
-| Other boxes | combination: book advises no other expansion material | missing |  |
+| Setup | adds: mountain board under the lower half; 1 face-down weather card per season; 3 find decks; home tile per player; players+1 map tiles face up on area 1, same number face down on areas 2 and 3; travellers on area 1; reveal winter weather | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Prepare for Season ends the action | adds: after every Prepare: explore = chart, discover, travel | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| (no base rule) | adds: chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all) | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| (no base rule) | adds: discover: reveal 3 find cards, keep 1: first free, second 1 card or 1 good, third 2 cards, 2 goods or one of each; others under their deck; find cards take no city space | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Card-playing abilities do not stack | adds: find-card discounts are card-playing abilities too | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| (no base rule) | adds: travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Same rules all game | exception: only the weather of your own season binds you; players can differ | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Costs and places as printed | exception: weather changes them; extra costs are ignored for free plays; forced discards happen at turn end; copy cards such as Spyglass Perch ignore weather on places | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| A worker is a worker | replaces: a great beast replaces one of your workers, goes anywhere a worker may, movable by Trailwarden Fox | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Game ends on pass, then score | adds: right after passing you may pay your maps in order; you score every paid map | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Solo setup | adds: rival gets a home tile and traveller; 2 maps per area (first face up) | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Solo rival | adds: takes the map you leave; ignores weather; gets 3/2/1 point tokens when you take the free/1-cost/2-cost find card (book text says 3-cost for the third); at end scores all his maps | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Other boxes | combination: book advises no other expansion material | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Ours: set-up: 2 ledges on each of 4 steps, 4 open skies, players + 2 songs |  | ours: our own rule | ridge-test.js: off by default; on |
+| Ours: a climb is a turn, 1 step up, 2 ledges to pick from, paid with any goods |  | ours: our own rule | ridge-test.js: a climb is a turn |
+| Ours: two climbs a season, the climber stays at Prepare |  | ours: our own rule | ridge-test.js: two climbs a season |
+| Ours: cairns score 1, 1, 2, 2 and make the ledge 1 good cheaper |  | ours: our own rule | ridge-test.js: the first on a ledge |
+| Ours: each player follows the sky of their own season |  | ours: our own rule | ridge-test.js: skies |
+| Ours: the bell gives 4, 3, 2, 1 points and one song, then the climber slides home |  | ours: our own rule | ridge-test.js: the bell |
+| Ours: no song left, no more climbing |  | ours: our own rule | ridge-test.js: the bell |
+| Ours: solo rival stacks a cairn at each Prepare |  | ours: our own rule | ridge-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | ridge-test.js: 10 computer games together with High Water |
 
 ### Mountain box extras (2020, off by default): not started
 
