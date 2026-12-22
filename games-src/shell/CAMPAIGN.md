@@ -156,7 +156,7 @@ GXC.init({ /* as in 2 */ journey: { wide: WIDE, tall: TALL, beforeStop: story.be
 - `cast`: `"you@24 baker@76"`, places 0 to 100. Without it: the first id of the cast and the foe. Another usual cast: `GXStory.init({cast: stop => 'you@20 wren@42 ' + stop.foe + '@78'})`.
 - A line: `"who(mood): words | acts"`, acts with blanks between them. Up to about 95 letters fit.
 - Moods: `oh sad cross sly flat`, or any the figure draws.
-- Acts: `+who@50` comes in, `who@30` walks, `-who` goes (`-who<` left, `-who>` right), `~who` turns, `who>loaf` holds, `who>` gives it away, `who<` drops it, `*moths5` five things fly about,
+- Acts: `+who@50` comes in (whoever acts without it comes to the middle), `who@30` walks, `-who` goes (`-who<` left, `-who>` right), `~who` turns, `who>loaf` holds, `who>` gives it away, `who<` drops it, `*moths5` five things fly about,
   `who!move` with wave point cheer shrug jump nod shake laugh bow stitch sulk hips hide fall hug flap.
 
 **The pictures**: one of `canvas(g, w, h, mood)`, `svg` (what goes inside the svg tag, or a function of the mood) or `src` (address, or `{'': url, sad: url}`), drawn in `box` units (default 100 x 100).
@@ -167,5 +167,5 @@ GXC.init({ /* as in 2 */ journey: { wide: WIDE, tall: TALL, beforeStop: story.be
 **Play it yourself**: `GXStory.play(stopId, 'before' | 'won' | 'lost', done, how)` or `GXStory.play('r2', '', done)`. `done` runs once, at once if there are no words. `hooks()` plays 'before' only the
 first time a stop is opened and 'won' / 'lost' after every game.
 **The look**: `--gxs-room` round the stage, `--gxs-cloth` and `--gxs-cloth2` the curtain, `--gxs-sky`, `--gxs-paper` and `--gxs-ink` the label, `--gxs-go`, `--gxs-go-ink`, `--gxs-mark`, `--gxs-mark-off`, `--gxs-font`, `--gxs-round`.
-`frame: 'none'`, or an own frame as a picture that is stretched over the stage. `theme: 'my-class'` puts a class on the whole stage.
+`frame: 'none'`, or an own frame as a picture that is stretched over the stage (`edge: 2` keeps the figures 2 % away from its sides). `theme: 'my-class'` puts a class on the whole stage.
 **Read it all**: `?story=all`; one moment: `?story=c4:before`, `?story=c4:won:big,r2`. `?story=none` keeps it quiet.
