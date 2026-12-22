@@ -710,38 +710,38 @@
     {
      "what": "Double-sided tiles (in progress / complete), each with 2 token colours and one special stack",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Tile: grey, grey, blue, blue from the bottom; colours blue and grey",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
-     "what": "Tile with red and yellow, four high; order looks like 2 yellow under 2 red",
+     "what": "Tile: yellow, brown, brown, red from the bottom; colours red and yellow",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO",
-     "note": "low-resolution picture; confirm the order"
+     "note": "corrected: two photos show brown in the middle"
     },
     {
      "what": "Other 8 tiles: colour pairs and stack order",
      "published": 8,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "searched the rule book, publisher page, reviews and guides"
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read on publisher photos and two photos of players; all 10 pairs of the 5 colours occur once"
     },
     {
      "what": "Scoresheet line for this module",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -750,131 +750,132 @@
      "rule": "Set-up",
      "change": "shuffle the tiles into a pile, in-progress side up, lay 2 beside it: 3 are visible (pile top plus 2)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: set-up: a pile and 2 beside it, 3 on view",
      "source": "BOOK"
     },
     {
      "rule": "Optional turn actions: take a card, place cubes",
      "change": "also once per turn take 1 of the 3 visible tiles (on top of the card action)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: a refuge is taken besides the animal card; one refuge a turn",
      "source": "BOOK"
     },
     {
      "rule": "At most 4 unfinished cards",
      "change": "at most 4 cards and tiles together",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: 4 cards and tiles together: no more of either",
      "source": "BOOK"
     },
     {
      "rule": "End of turn refill",
      "change": "if a side tile was taken, refill it from the pile; once 2 or fewer remain no refill keeps 3 visible",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: end of turn: the gap is filled; empty pile: the gap stays",
      "source": "BOOK"
     },
     {
      "rule": "No other stacking is allowed",
      "change": "while you hold an unfinished tile you may build its one special stack, once; a second start of the same stack elsewhere is not allowed",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: water on a mountain of exactly 2; once begun, not on another hex",
      "source": "BOOK"
     },
     {
      "rule": "A finished stack",
      "change": "flip the tile and keep it beside your board; several tiles may be taken and completed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: the fourth token finishes it; each of the 10 tiles built token by token",
      "source": "BOOK"
     },
     {
      "rule": "A cube goes on the home space of a habitat; one cube per space",
      "change": "if a card has exactly 1 cube left and its colour is one of a completed tile pair, the cube may go on that tile stack without the habitat; no cube limit there; the card is then complete",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: last cube: only cards with exactly 1 cube left and one of the 2 colours",
      "source": "BOOK"
     },
     {
      "rule": "Crowded stack",
      "change": "cubes may be kept on the tile but count as on the stack",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: any number of cubes on one refuge",
      "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "each completed tile: 3 per neighbouring space whose top token has one of its 2 colours",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: scoring: the book's example, 12",
      "source": "BOOK"
     },
     {
      "rule": "Landscape scoring",
      "change": "tile stacks are no river, mountain or field (and no other landscape); they do not extend or connect them",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: a refuge is no river; no field, mountain or tree",
      "source": "BOOK"
     },
     {
      "rule": "Building and tile neighbour counting",
      "change": "a neighbouring tile stack counts with its top token, complete or not",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: a building sees the top token; a refuge sees another refuge, finished or not",
      "source": "BOOK"
     },
     {
      "rule": "Spirit and echo cubes",
      "change": "may never go on a tile stack; only animal cubes",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: a spirit cube never goes on a refuge; an echo never goes on a refuge",
      "source": "BOOK"
     },
     {
      "rule": "Unfinished tile at the end",
      "change": "no points, no penalty",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: unfinished: no points, no penalty",
      "source": "BOOK"
     },
     {
      "rule": "Habitats on a tile stack",
      "change": "not stated",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js: our reading: the top of a refuge is no part of a habitat",
      "source": "BOOK",
-     "note": "does a tile stack top count for a habitat? searched the rule book of this box, the publisher page and web reviews"
+     "note": "not in the book; we read \"no specific element of a landscape\" as no habitat either, and as land on side B"
     },
     {
      "rule": "Pouch, end trigger, solo",
      "change": "not stated",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js: 40 games",
      "source": "BOOK",
-     "note": "not mentioned: solo use and solo suns; searched the rule book of this box, the publisher page and web reviews"
+     "note": "not in the book; pouch, end and solo suns stay as in the base game"
     },
     {
      "rule": "With the mini expansion, spirits and other modules",
      "change": "any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "boxes-test.js: refuges mix with spirits, any side and the other boxes",
+     "source": "BOOK",
+     "note": "echo cubes come with the echo box"
     }
    ]
   },
@@ -1023,23 +1024,23 @@
     {
      "what": "Echo cards (2 cube spaces each, one habitat)",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Echo card faces (habitat and track)",
      "published": 10,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "searched the rule book (example picture too small), publisher page, reviews, guides"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "all ten homes read on publisher pictures; every card has the same 2 and 5 points"
     },
     {
      "what": "Echo cubes (own colour)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1048,73 +1049,73 @@
      "rule": "Set-up: animal deck",
      "change": "shuffle the 10 echo cards into the deck before dealing 5 face up (42, or 52 with the mini expansion)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: set-up: 42 cards, 52 with the three-colour box",
      "source": "BOOK"
     },
     {
      "rule": "Take 1 animal card per turn",
      "change": "take an echo card instead of an animal card; needs fewer than 4 cards and tiles; put 2 echo cubes on it",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: an echo card is taken instead of an animal card and gets 2 blocks; echo cards share the 4 places",
      "source": "BOOK"
     },
     {
      "rule": "Place a cube on the home space",
      "change": "echo cubes are placed like animal cubes, optional, any number, any time, when the habitat is there",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: each of the 10 echoes settles on its home hex",
      "source": "BOOK"
     },
     {
      "rule": "One cube per space",
      "change": "one echo cube and one animal or spirit cube may share a space, in either order; never two echo cubes",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: an animal joins an echo; the other order too; never two echoes",
      "source": "BOOK"
     },
     {
      "rule": "Completing a card",
      "change": "both cubes placed: card complete, leaves the 4 limit",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: both blocks placed: the card is finished",
      "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "each echo cube: 2 points alone, 5 points if its space also holds an animal or spirit cube; no card track points are stated",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: an echo alone = 2; with an animal 5; no points of its own",
      "source": "BOOK"
     },
     {
      "rule": "Unplaced echo cubes",
      "change": "no penalty",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: blocks left on the card cost nothing",
      "source": "BOOK"
     },
     {
      "rule": "Token on an echo cube, tie-break, solo",
      "change": "not stated",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js: our reading: nothing stacks on a hex with an echo; echoes do not count when tied",
      "source": "BOOK",
-     "note": "whether a token may cover a lone echo cube, whether echo cubes count in the tie-break, and solo use are not stated; searched the rule book of this box, the publisher page and web reviews"
+     "note": "not in the book; read like the animal blocks for stacking, and \"animal cubes\" literally for the tie-break; solo suns unchanged"
     },
     {
      "rule": "With spirits and refuges",
      "change": "a spirit cube also makes the 5-point pair; echo cubes never go on tiles",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: a spirit block makes the 5 too; an echo never goes on a refuge",
      "source": "BOOK"
     }
    ]

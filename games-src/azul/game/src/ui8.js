@@ -49,7 +49,7 @@ function phBoardSVG(p,o){o=o||{};const U=100,X0=44,XW=X0+5*U+36;let s='';
     for(let k=0;k<cap(r);k++){const x=X0+(4-k)*U;const t=p.lines[r][k];s+=`${SGC('rack',x,y,`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="12" fill="#d8c6a2" stroke="#9a7a4e" stroke-width="4"/>`)}`;if(t!=null)s+=tileSVG(t,x+5,y+5,90)}
     s+=`<path d="M${X0+5*U+8} ${y+30}L${X0+5*U+30} ${y+50}L${X0+5*U+8} ${y+70}Z" fill="#8a5a2b" opacity=".6"/>`;
     for(let c=0;c<5;c++){const x=XW+c*U,v=p.wall[r][c],pc=printAt(r,c);s+=G.ex.gray&&pc<0?`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="12" fill="#b9b2a6" stroke="#8e877a" stroke-width="3"/>`:`${SGC('wall',x,y,`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="12" fill="#fff" stroke="#c9b99a" stroke-width="3"/>`)}${tileSVG(pc>=0?pc:WALLC(r,c),x+14,y+14,72,' opacity=".13"')}`;
-      if(v>=0)s+=tileSVG(v<5?v:PRISM,x+5,y+5,90);if(G.ex.glass==='x2')s+=`<text x="${x+80}" y="${y+26}" font-size="24" font-weight="900" text-anchor="middle" fill="#15275a">×2</text>`}}
+      if(v>=0)s+=tileSVG(v<5?v:PRISM,x+5,y+5,90);if(G.ex.glass==='x2'&&pc>=0)s+=`<text x="${x+80}" y="${y+26}" font-size="24" font-weight="900" text-anchor="middle" fill="#15275a">×2</text>`}}
   const fy=5*U+26;for(let k=0;k<7;k++){const x=X0+k*U,t=p.floor[k];s+=`${SGC('floor',x,fy,`<rect x="${x+3}" y="${fy+3}" width="94" height="94" rx="12" fill="#e3cfc4" stroke="#a0493a" stroke-width="4"/>`)}`;
     if(t!=null)s+=tileSVG(t,x+5,fy+5,90);else s+=`<text x="${x+50}" y="${fy+66}" font-size="48" font-weight="800" fill="#a0302a" text-anchor="middle">${floorAt(k)}</text>`}
   s+=`<text x="${X0+7*U+34}" y="${fy+66}" font-size="44" font-style="italic" fill="#6b4a2a">floor</text>`;
@@ -60,7 +60,7 @@ function phWallSVG(p,o){o=o||{};const U=100;let s='';const cand={};for(const c o
     for(let c=0;c<5;c++){const x=c*U,y=r*U,v=p.wall[r][c],k=r+','+c;const cd=cand[k],m=mk[k],pc=printAt(r,c);
       s+=`<g ${cd?`data-cell="${k}" class="hit" role="button" aria-label="Row ${r+1}, column ${c+1}${cd.pts!=null?', plus '+cd.pts:''}"`:''}>`;
       s+=G.ex.gray&&pc<0?`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="12" fill="#b9b2a6" stroke="#8e877a" stroke-width="3"/>`:`${SGC('wall',x,y,`<rect x="${x+3}" y="${y+3}" width="94" height="94" rx="12" fill="#fff" stroke="#c9b99a" stroke-width="3"/>`)}${tileSVG(pc>=0?pc:WALLC(r,c),x+14,y+14,72,' opacity=".15"')}`;
-      if(v>=0)s+=tileSVG(v<5?v:PRISM,x+5,y+5,90);if(G.ex.glass==='x2')s+=`<text x="${x+80}" y="${y+26}" font-size="24" font-weight="900" text-anchor="middle" fill="#15275a">×2</text>`;
+      if(v>=0)s+=tileSVG(v<5?v:PRISM,x+5,y+5,90);if(G.ex.glass==='x2'&&pc>=0)s+=`<text x="${x+80}" y="${y+26}" font-size="24" font-weight="900" text-anchor="middle" fill="#15275a">×2</text>`;
       if(m)s+=`<rect x="${x+1}" y="${y+1}" width="98" height="98" rx="13" fill="none" stroke="#2f7d46" stroke-width="7"/><circle cx="${x+78}" cy="${y+22}" r="24" fill="#2f7d46"/><text x="${x+78}" y="${y+33}" font-size="32" font-weight="800" fill="#fff" text-anchor="middle">+${m.pts}</text>`;
       if(cd){const adv=o.adv===cd.c;s+=`<rect x="${x+2}" y="${y+2}" width="96" height="96" rx="13" fill="${adv?'#fff':'#ffd24a'}" fill-opacity="${adv?.35:.22}" stroke="${adv?'#fff':'#ffb400'}" stroke-width="8"><animate attributeName="stroke-opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
         if(cd.pts!=null)s+=`<text x="${x+50}" y="${y+66}" font-size="44" font-weight="800" fill="#1d4a2a" stroke="#fff" stroke-width="7" paint-order="stroke" text-anchor="middle">+${cd.pts}</text>`}

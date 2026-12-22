@@ -63,7 +63,7 @@ function flowLog(side,t){let m;const by=n=>byName(n,side);
   if(m=t.match(/^(.+) flies off the battlefield/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'off',hold:true,t:`<b>${nm(s)}${youTag(s)} flew off the battlefield and is lost.</b> A move that ends outside the mat destroys the ship.`});return}
   if(m=t.match(/^(.+) is ionised and drifts/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'ion',lost:true,t:`${nm(s)}${youTag(s)} was ionised: it drifted straight 1 instead of its dial and gets no action.`});return}}
 // why a ship has no legal target (read-only, the same checks weaponsFor makes)
-function whyNot(s,e){if(s.flags.noAtk)return 'it is sitting on an asteroid, so it can\'t attack this round';
+function whyNot(s,e){if(s.cloak)return 'it is cloaked, so it can\'t attack until it decloaks';if(s.flags.rest)return 'it attacked late last round, so it can\'t attack this round';if(s.flags.noAtk)return 'it is sitting on an asteroid, so it can\'t attack this round';
   const dc=s.dmg.find(x=>x.up&&DAMAGE[x.c].k==='noatk');if(dc)return `its damage card ${esc(DAMAGE[dc.c].n)} stops it attacking`;
   if(G.touch.some(p=>(p[0]===s.id&&p[1]===e.id)||(p[1]===s.id&&p[0]===e.id))&&!exTouchOK(s,e))return `touching ${nm(s)} (ships in contact can't shoot each other)`;
   const r=arcReach(s,B(s),e,B(e),s.arc);if(!r){const rr=rangeOf(baseDist(s,B(s),e,B(e)));return rr<=3?`outside the firing arc (it is at range ${rr}, but not in front)`:'outside the firing arc and too far'}

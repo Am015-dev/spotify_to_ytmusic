@@ -114,6 +114,16 @@ const PAGES=[
   ['row',M('icon-act-threat'),'New mornings','Seven more event cards. Some switch off Rest, tidying or skills for a day.'],
   ['row',M('back-default'),'New mystery cards','The chart marks the next new land: one exploring job there digs for 3 treasures.'],
   ['row',act('explore'),'New finds','Bandage and grog help after a throw, the pistol in a fight.']]},
+ {id:'driftwood2',title:'Driftwood: camp and tools',blocks:[
+  ['row',res('shelter'),'Better shelters','With a shelter, the workshop offers one more job for the land under our camp. It stays behind when we move to other land.'],
+  ['row',A('inv-pot'),'Glass','Make Glass first. Eight new tools need it.'],
+  ['row',act('gather'),'Beach, garden and pen','Search the beach once a day. Plains bring herbs that heal. Birds can go into the pen: two give 1 food a day.'],
+  ['line','On The Smoking Mountain we can climb the volcano on days 1 to 3.']]},
+ {id:'driftwood3',title:'Driftwood: people',blocks:[
+  ['row',()=>XFACE('gamer'),'Gamer and Sailor','Two more castaways, with their own skills and life.'],
+  ['row',()=>XFACE('artist'),'The crew','One may come along, or a hunting dog. They make the game easier and do not count as castaways.'],
+  ['row',M('camp-log'),'Traits','Each castaway gets one: something harder, something easier. Tap a castaway to read it.'],
+  ['row',M('camp-whisper'),'Secrets','A trouble or a hope until it is settled. At one table, read only your own.']]},
  scen('marooned','Marooned',[
   ['example',goal('marooned'),'1. Marooned, 12 days.'],
   ['line','Make <b>Fire</b>, and build a <b>signal pile</b> of 15 wood.'],

@@ -99,6 +99,7 @@ The cards, places, guardians, idols and extras are compared one by one in `card-
 - **H6** A card that exiles itself leaves the game.
 - **H7** Pick two of four: two different ones.
 - **H8** Relocate: an explorer on the board moves to a free place without a trip and uses it.
+- **H8b** An effect with two parts works as far as it can: the gold polisher brings his compass also when there is nothing to change.
 - **H9** Use the goods of places without going there, also when a rival stands there.
 - **H10** Beat a guardian for nothing: only where you stand (the trap: also where nobody stands).
 - **H11** Buy cheaper: the price never drops below nothing.
@@ -180,4 +181,4 @@ The cards, places, guardians, idols and extras are compared one by one in `card-
 - **P6** The next hidden ruin of the stack gives its goods and goes to the bottom; no guardian, no idol.
 - **P7** The same with a deep ruin, for a compass.
 
-TOTAL 133
+TOTAL 134

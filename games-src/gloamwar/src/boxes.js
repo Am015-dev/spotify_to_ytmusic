@@ -17,7 +17,7 @@ function oakWakes(G) { if (G.oakAwake) return; G.oakAwake = 1; useMap(G); log(G,
 // REG holds the map of the boxes on in G. Called first by every entry point of the engine; the map is rewritten only when the set of boxes changes.
 function useMap(G) {
   var act = xActive(G), key = act.filter(function (k) { return XMAP[k]; }).join('+');
-  CHARS.oak.lv = G && G.oakAwake ? 2 : 0;   // levels that change in a war
+  CHARS.oak.lv = G && G.oakAwake ? 2 : 0; kpLevels(G);   // levels that change in a war
   if (key === XKEY) return;
   Object.keys(XORIG).forEach(function (r) { var o = XORIG[r]; ['nat', 'set'].forEach(function (f) { if (o[f]) { if (o[f][0]) REG[r][f] = o[f][1]; else delete REG[r][f]; } }); });
   XORIG = {}; XKEY = key;

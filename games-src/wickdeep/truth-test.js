@@ -195,7 +195,7 @@ t('COND-14', () => { const G = G0(), f = hero(G); G.cur = null; T.addCond(G, f, 
 t('COND-15', () => { const G = G0(), f = hero(G); G.cur = 'h0'; T.addCond(G, f, 'str'); T.endFigTurn(G, f); return !!f.cond.str; });
 t('COND-16', () => { const G = G0(), f = hero(G), m = mon(G, 'ogre', hx(6, 4)); T.addCond(G, m, 'crs'); const c = G.mamd.draw.find(x => x.curse); return c && c.v === 'null' && (() => { amdFix(G.mamd, [c]); E._t.drawOne(G, G.mamd); return !G.mamd.disc.includes(c) && !G.mamd.draw.includes(c); })(); });
 t('COND-17', () => { const G = G0(), f = hero(G); E.addTmp(G, f.amd, 'bless'); const c = f.amd.draw.find(x => x.bless); return c && c.v === 'x2'; });
-t('COND-18', () => { const G = G0(), f = hero(G); for (let i = 0; i < 14; i++) E.addTmp(G, f.amd, 'curse'); return E.tmpCount(G, 'curse') === 10; });
+t('COND-18', () => { const G = G0(), f = hero(G); for (let i = 0; i < 14; i++) E.addTmp(G, f.amd, 'curse'); const a = E.tmpCount(G, 'curse'); for (let i = 0; i < 14; i++) { E.addTmp(G, G.mamd, 'curse'); E.addTmp(G, i % 2 ? f.amd : G.mamd, 'bless'); } return a === 10 && E.tmpCount(G, 'curse') === 20 && E.tmpCount(G, 'bless') === 10; });
 t('COND-19', () => { const G = G0(), f = hero(G); amdFix(f.amd, [{ v: 'x2', tmp: 1, bless: 1 }]); E._t.drawOne(G, f.amd); return !f.amd.resh; });
 t('COND-20', () => { const G = G0(), f = hero(G); E.addTmp(G, f.amd, 'bless'); const G2 = G0(); return !hero(G2).amd.draw.some(c => c.bless); });
 t('COND-21', () => { const G = G0(), f = hero(G); f.cond.stn = 'go'; G.blockAsk = false; const hp = f.hp; T.damage(G, f, 2, null); return f.hp === hp - 2; });
