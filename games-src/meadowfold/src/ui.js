@@ -30,7 +30,7 @@ function boardWH(r) { var cols = MF.BOARDS[G.side]; var maxH = 0; cols.forEach(f
 
 // ---------- new game / flow ----------
 function newGame(o) {
-  clearTimeout(UI.aiT); UI.hold = UI.next = UI.say = UI.look = UI.recap = null; UI.said = ''; o = Object.assign({ np: 2, humans: 1, ai: 'normal', side: 'A', spirits: false }, o || {});
+  clearTimeout(UI.aiT); UI.go = UI.next = UI.say = UI.look = UI.recap = null; UI.said = ''; o = Object.assign({ np: 2, humans: 1, ai: 'normal', side: 'A', spirits: false }, o || {});
   if (o.seed != null && window.GXS && GXS.seed) GXS.seed(o.seed);
   UI.cfg = o; UI.sel = null; UI.undo = []; UI.busy = false; UI.tab = 'row'; UI.hintMove = null;
   E.newGame(o); UI.view = firstHuman(); hideOverlays(); document.documentElement.classList.add('mf-play');
@@ -74,9 +74,14 @@ function act(m, how) {   // a human move
   return true;
 }
 function undo() { if (!UI.undo.length || UI.busy) return; G = JSON.parse(UI.undo.pop()); UI.sel = G.turn.hand.length ? { kind: 'tok', h: 0 } : null; render(); }
-// The rival's turn, one event at a time: say it and point at the source, then move the piece, then rest on the result. A tap skips ahead.
-function beat(ms, fn) { clearTimeout(UI.aiT); UI.next = fn; UI.aiT = setTimeout(function () { UI.next = null; fn(); }, UI.fast ? 0 : !ANIM ? 60 : UI.skip ? 250 : ms * Math.max(1, AIDELAY / 650)); }
-function hurry() { var f = UI.next; UI.skip = true; if (f) { clearTimeout(UI.aiT); UI.next = null; f(); } }
+// The rival's turn, one event at a time: say it and point at the source, then move the piece, then wait for Continue. Skip plays the rest quickly up to the result.
+function beat(ms, fn) { clearTimeout(UI.aiT); UI.next = fn; UI.aiT = setTimeout(function () { UI.next = null; fn(); }, UI.fast ? 0 : !ANIM ? 60 : UI.skip ? 450 : ms * Math.max(1, AIDELAY / 650)); }
+// the result rests, then the player decides when the next step starts
+function noWait() { return UI.fast || !ANIM || !!(window.GXST && GXST.active && GXST.active()); }   // a lesson judges the player's move: the rival does not hold it up
+function waitGo(ms, fn) { beat(ms, noWait() || UI.skip ? fn : function () { UI.go = fn; renderSide(); }); }
+function goOn() { var f = UI.go; UI.go = null; if (f) f(); }
+function skipTurn() { UI.skip = true; if (UI.go) goOn(); else hurry(); }
+function hurry() { var f = UI.next; if (f) { clearTimeout(UI.aiT); UI.next = null; f(); } }
 function words(a) { var m = {}, o = []; a.forEach(function (x) { m[x] = (m[x] || 0) + 1; }); Object.keys(m).forEach(function (k) { o.push(m[k] > 1 ? m[k] + ' ' + PLURAL[k] : ONE[k]); }); return o.join(', '); }
 function runAI() {
   if (!G || G.over) return; var s = E.seat(); if (!s.ai) return nextActor();
@@ -108,17 +113,17 @@ function runAI() {
       if (col) flyTok(col, src, hexTop(m.k, '#map'), FLY);
       if (ex.length) flyGains(s, si, m.k, ex, '#map', fx ? 1100 : FLY);
       if (fx) settleFx(m.k, fx, s, '#map');
-      beat(m.t === 'cube' ? 2400 : m.t === 'place' ? (ex.length ? 1900 : 1300) : 1200, stepAI);
+      waitGo(m.t === 'cube' ? 2400 : ex.length ? 1900 : 1200, stepAI);
     });
   })();
-  function endAI() {   // the result in words; it stays until a tap, or 5 seconds
+  function endAI() {   // the result in words; it stays until Continue
     E.apply({ t: 'end' });
     var sc = E.score(s), d = sc.total - start.total, why = cats().map(function (c) { return [c[1].toLowerCase(), (sc[c[0]] || 0) - (start[c[0]] || 0)]; }).filter(function (q) { return q[1]; }).sort(function (a, b) { return Math.abs(b[1]) - Math.abs(a[1]); }).slice(0, 3).map(function (q) { return q[0] + ' ' + (q[1] > 0 ? '+' : '\u2212') + Math.abs(q[1]); }).join(', ');
     UI.recap = s.name + (d > 0 ? ' scored ' + d + ': ' + why + '.' : d < 0 ? ' lost ' + (-d) + ' points.' : ' scored no points.'); UI.look = null;
     save(); if (UI.fast || G.over) { UI.busy = false; UI.say = null; UI.tab = 'row'; return nextActor(); }
-    SND.card(); UI.say = { b: d > 0 ? s.name + ' scored ' + d + ' this turn' : UI.recap.replace(/\.$/, ''), s: d > 0 ? why : 'Its new pieces are ringed in blue.', done: 1 }; render();
-    UI.hold = function () { if (!UI.hold) return; UI.hold = null; clearTimeout(UI.aiT); UI.busy = false; UI.rivalMark = null; UI.say = null; UI.tab = 'row'; UI.sp = 0; UI.view = G.cur; nextActor(); };
-    clearTimeout(UI.aiT); UI.aiT = setTimeout(UI.hold, !ANIM ? 600 : UI.skip ? 2500 : Math.max(5000, AIDELAY * 7));
+    SND.card(); UI.say = { b: d > 0 ? s.name + ' scored ' + d + ' this turn' : UI.recap.replace(/\.$/, ''), s: d > 0 ? why : 'Its new pieces are ringed in blue.', done: 1 };
+    UI.go = function () { UI.busy = false; UI.rivalMark = null; UI.say = null; UI.tab = 'row'; UI.sp = 0; UI.view = G.cur; nextActor(); };
+    clearTimeout(UI.aiT); render(); if (noWait()) UI.aiT = setTimeout(goOn, 600);
   }
 }
 // ---------- pieces travel: from the pocket to the hand, from the hand to the hex ----------
@@ -230,7 +235,7 @@ function renderCentral() {
 // beside the instruction: what is left in the pouch, or Undo after an early card, or how to move the rival's turn along
 function renderSide() {
   var e = $('#tside'); if (!e) return;
-  e.innerHTML = UI.say && UI.say.done ? '<button type="button" class="btn primary" id="goOn">Go on</button>' : UI.busy ? '<span class="pouch">Tap to<br>speed up</span>' : myTurn() && G.turn.took < 0 && UI.undo.length ? undoBtn() :
+  e.innerHTML = UI.busy ? (UI.say && UI.say.done || UI.skip ? '' : '<button type="button" class="btn ghostb" id="skipB" aria-label="Skip to the end of this turn">Skip</button>') + (UI.go ? '<button type="button" class="btn primary" id="goOn">Continue</button>' : '') : myTurn() && G.turn.took < 0 && UI.undo.length ? undoBtn() :
     '<span class="pouch" title="Tokens left in the pouch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1.5 3h-3zM7.5 8.5C4 11 3.5 20 12 20s8-9 4.5-11.5z"/></svg><span><b>' + E.bagCount() + '</b> left</span></span>';
 }
 function phone() { return window.matchMedia('(max-width:759px)').matches; }
@@ -444,7 +449,7 @@ function renderDock() {
   if (!G.row.length) rowH += '<span class="hn">No animals left to invite.</span>';
   if (s.spirit && !s.spirit.placed) { var rs = mine && Object.keys(E.cubeSpots(s, s.spirit.id)).length; mineH += cardHTML(s.spirit.id, { attr: 'data-ci="S"', sel: UI.sel && UI.sel.ci === 'S', ready: rs }); }
   s.cards.forEach(function (c, i) { var ready = mine && Object.keys(E.cubeSpots(s, c.id)).length, hint = HM && HM.t === 'cube' && HM.ci === i, pl = !ready ? planFor(s, c.id) : null; mineH += cardHTML(c.id, { attr: 'data-ci="' + i + '"' + (UI.justCard === c.id ? ' data-just="1"' : ''), left: c.left, sel: UI.sel && UI.sel.kind === 'card' && UI.sel.ci === i, ready: ready, hint: hint, plan: pl, showPlan: !ready && !s.ai }); });
-  if (!act) mineH += '<span class="hn">No cards yet. Invite an animal.</span>';
+  if (!act) mineH += '<span class="hn">No cards yet.' + (s.ai ? '' : ' Invite an animal.') + '</span>';
   if (s.done.length || (s.spirit && s.spirit.placed)) mineH += '<span class="donec">' + s.done.length + ' done' + (s.spirit && s.spirit.placed ? ' + spirit' : '') + '</span>';
   if (both) h = '<h2 class="dh">' + mineL + '</h2><div class="cards">' + mineH + '</div><h2 class="dh">' + rowL + '</h2><div class="cards">' + rowH + '</div>';
   else h = '<div class="tabs" role="tablist"><button type="button" role="tab" class="tab' + (UI.tab === 'row' ? ' on' : '') + '" data-tab="row" aria-selected="' + (UI.tab === 'row') + '">' + rowL + '</button>' +
@@ -493,8 +498,9 @@ function onTap(e) {
   if (rb) { if (!G) return; var w = rb.dataset.pp, id = w === 'score' ? 'scorep' : 'dock', same = UI.pp === id && (id === 'scorep' || UI.tab === w); if (same) closePanel(); else openPanel(id, id === 'dock' ? w : null); return; }
   if (UI.pp && !t.closest('.pp') && !t.closest('.gx-drawer') && !t.closest('#tbub') && !t.closest('[data-k],.pocket,.htok,#endB,#undoB,.pill')) { closePanel(); return; }
   if (UI.dragged && Date.now() - UI.dragged < 400) return;
-  if (UI.hold && !t.closest('.gx-drawer,.gx-bar')) { UI.hold(); return; }
-  if (UI.busy && G && !G.over && E.seat().ai && !t.closest('.gx-drawer,.gx-bar')) { hurry(); return; }
+  if (t.closest('#goOn')) { goOn(); return; }
+  if (t.closest('#skipB')) { skipTurn(); return; }
+  if (UI.busy && UI.next && !t.closest('.gx-drawer,.gx-bar')) { hurry(); return; }   // a tap during a move finishes that move
   if (t.closest('#backB')) { UI.view = firstHuman(); UI.sel = null; render(); return; }
   var rc = t.closest('[data-rc]'); if (rc) { var pr = rc.dataset.rc.split(':'), so = G.seats[+pr[0]], rid = pr[1] === 'S' ? so.spirit.id : (so.cards[+pr[1]] || {}).id; if (rid) bigCard(null, rid, +pr[0]); return; }
   var seatB = t.closest('[data-seat]'); if (seatB) { if (UI.mode === 'tut' && TUT) { toast('Finish the lesson first.'); return; } var v = +seatB.dataset.seat; if (v === UI.view) { toast(v === firstHuman() ? 'This is your valley.' : 'Showing ' + G.seats[v].name + '.'); return; } UI.view = v; UI.sel = null; render(); toast(v === G.cur || v === firstHuman() ? 'Back to your valley.' : 'Showing ' + G.seats[v].name + '. Tap your name to return.'); return; }
@@ -662,7 +668,7 @@ function fillRules() { var b = $('#rulesb'); if (!b) return; if (!b.dataset.f) {
 
 // ---------- title ----------
 function showTitle() {
-  clearTimeout(UI.aiT); UI.hold = UI.next = UI.say = UI.look = UI.recap = null; UI.said = ''; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
+  clearTimeout(UI.aiT); UI.go = UI.next = UI.say = UI.look = UI.recap = null; UI.said = ''; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
   var st = $('#start'); st.hidden = false; var hasSave = false; try { hasSave = !!localStorage.getItem('mf_save'); } catch (e) { }
   var c = UI.setup || (UI.setup = { mode: 'quick', ai: 'easy', side: 'A', spirits: false, np: 2 });
   var deco = '<svg class="tdeco" viewBox="0 0 360 170" aria-hidden="true">' + ART.defs('t') +

@@ -1,4 +1,5 @@
 # Coordinator protocol (written 19 Dec 2026 after 4 hours of mistakes; read before anything else)
+> **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 
 ## Never ask the owner
 - Decide, act, report results in a few lines. No questions, no option lists, no "your go-ahead". He is angry about being asked.
@@ -49,7 +50,7 @@
 - A fixer's report without the gate output for its game at all 4 viewports is rejected ("not verified" = not done; send back, never accept).
 - Add an owner-persona reviewer (Sonnet): open game at 2048x1146 and phone, play 60 s from the title, list the first 5 things that look broken, no scoring. Opus scores only games that pass the script.
 - Fix bugs shared across games ONCE in games-src/shell, not per game. Don't score before the script passes.
-- Worker count: owner ordered 10 (24 Nov/19 Dec); advisor says 4 verified ones beat 10 unverified. Keep up to 10 but every worker must deliver evidence; never start a new worker for a game whose last report lacked it.
+- Worker count: up to 20 (owner, 22 Dec); before that: advisor says 4 verified ones beat 10 unverified. Every worker must deliver evidence; never start a new worker for a game whose last report lacked it.
 - Owner notes: copy games-src/.reports/<ts>/ to games-src/OWNER-NOTES/<ts>/ and push (cloud workers cannot see .reports); local test server: devserve.py --builds (see HANDOFF).
 
 ## Four gates before the owner sees a game (advisor, 19 Dec 18:20; owner: "you keep making the same mistakes")

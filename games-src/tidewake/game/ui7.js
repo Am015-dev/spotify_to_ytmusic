@@ -268,9 +268,10 @@ function pgClip(){try{const R=pgRects();for(const e of document.querySelectorAll
   near=R.some(r=>cx>=r.left-36&&cx<=r.right+36&&cy>=r.top-36&&cy<=r.bottom+36)}e.classList.toggle('nearbub',near)}}catch(e){}}
 let pgSig='';setInterval(()=>{if(PH.on&&G&&G.phase==='setup'){pgClip();try{const s=[...document.querySelectorAll('#ov .opip')].map(e=>{const q=e.getBoundingClientRect();return (q.left|0)+','+(q.top|0)}).join(';');if(s!==pgSig){pgSig=s;GXH.relayout()}}catch(_){}}},250);   // the help bubble is placed again whenever the start marks move
 document.addEventListener('pointerdown',e=>{const t=e.target,inG=!!(t&&t.closest&&t.closest(PG_SEL))||(pgBoard(t)&&pgNear(e.clientX,e.clientY,12));
-  const ch=!inG&&PG.up>0&&Date.now()-PG.up<600;PG.on=inG||ch;PG.chain=ch&&!(Math.abs(e.clientX-PG.x)<30&&Math.abs(e.clientY-PG.y)<30);PG.up=0;if(inG)PH.closeT=Date.now();if(PG.on&&!ch){PG.x=e.clientX;PG.y=e.clientY}},true);
+  const ch=!inG&&PG.up>0&&Date.now()-PG.up<600;PG.on=inG||ch;PG.ch=ch;PG.chain=ch&&!(Math.abs(e.clientX-PG.x)<30&&Math.abs(e.clientY-PG.y)<30);PG.up=0;if(inG)PH.closeT=Date.now();if(PG.on&&!ch){PG.x=e.clientX;PG.y=e.clientY}},true);
 // every press that started on a bubble/card (it may close it) blocks board picks for a short while after it ends (R42: PH.closeT was no longer set)
-document.addEventListener('pointerup',e=>{if(PG.on){PG.up=Date.now();PH.closeT=Date.now()}},true);
+// a swallowed second tap does not start the wait again (quick taps used to keep the board deaf for as long as they went on)
+document.addEventListener('pointerup',e=>{if(PG.on&&!PG.ch){PG.up=Date.now();PH.closeT=Date.now()}},true);
 document.addEventListener('pointercancel',e=>{if(PG.on){PG.up=Date.now();PH.closeT=Date.now()}},true);
 document.addEventListener('click',e=>{if(!PG.on)return;if(PG.up&&Date.now()-PG.up>1000){PG.on=false;return}const t=e.target;
   if(t&&t.isConnected&&t.closest&&t.closest(PG_SEL))return;

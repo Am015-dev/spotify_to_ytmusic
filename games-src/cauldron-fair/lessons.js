@@ -53,7 +53,7 @@
   function toQ(sp, h, ms) {
     return stack(sp).then(function () {
       var n = 0; (sp.auto || []).forEach(function (m) { var r = CF.apply(G, 0, m); if (!r.ok) throw new Error('auto: ' + r.error); }); G.events = []; UI.evN = G.evN; afterApply(false);
-      return until(function () { return me().q && me().q.h === h && !(typeof STG !== 'undefined' && STG.run); }, ms || 15000);
+      return until(function () { return me().q && me().q.h === h && UI.rsOpen && !(typeof STG !== 'undefined' && STG.run); }, ms || 15000);
     }).then(function () { return new Promise(function (r) { setTimeout(r, 600); }); });
   }
   var plays = function () { return L.n; };

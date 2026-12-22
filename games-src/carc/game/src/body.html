@@ -9,12 +9,14 @@
   </header>
   <div id="sheet" aria-label="Score breakdown"></div>
   <div id="main">
+    <aside id="matL" class="mats" aria-label="Your mat"></aside>
     <main id="board" data-board aria-label="The valley. Drag to move, pinch to zoom, tap a glowing square to place your tile.">
       <div id="world"></div>
       <div id="ov"></div>
       <div id="status"></div>
       <div id="srlive" data-gx-skip role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
     </main>
+    <aside id="matR" class="mats" aria-label="Rival mats"></aside>
     <footer id="hand"></footer>
   </div>
 </div>
@@ -42,6 +44,7 @@
 <script src="tutor.js"></script>
 <script src="coach.js"></script>
 <script src="preview.js"></script>
+<script src="show.js"></script>
 <script src="bf.js"></script>
 <script src="camp.js"></script>
 <script src="three.min.js"></script>

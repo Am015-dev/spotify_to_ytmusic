@@ -57,7 +57,7 @@ const avatarS = (i, size) => avatarC(chefOf(i), size);
 // the painted portrait of chef c (media/camp-<name>.webp) inside el; el keeps the drawn avatar until the picture has loaded
 function campPic(el, c) { const im = new Image(); im.alt = ''; im.className = 'campp'; im.decoding = 'async'; im.onload = () => { el.replaceChildren(im); }; im.src = 'media/camp-' + PN[c % 5].toLowerCase() + '.webp'; return el; }
 const iconS = (name, size, type) => cached('i|' + name + '|' + size + '|' + (type || ''), () => KIT.iconSVG(name, type ? { size, type } : { size }));
-const counterURL = s => { const seat = chefOf(s); return KIT.ART.counter ? 'linear-gradient(180deg,rgba(42,18,12,.16),rgba(42,18,12,0) 22%),linear-gradient(0deg,' + KIT.PLAYERS[seat % 5].c + ' 6px,transparent 6px),url("' + KIT.ART.counter + '") 0 0/auto 170% repeat-x' : cached('c|' + seat, () => 'url("' + KIT.dataURL(KIT.counterSVG({ w: 360, h: 120, seat, standalone: true }).replace('<svg ', '<svg preserveAspectRatio="none" ')) + '") center/100% 100%'); };
+const counterURL = s => { const seat = chefOf(s); return KIT.ART.counter ? 'linear-gradient(180deg,rgba(42,18,12,.16),rgba(42,18,12,0) 22%),linear-gradient(0deg,' + KIT.PLAYERS[seat % 5].c + ' 6px,transparent 6px),url("' + KIT.ART.counter + '") 0 0/auto 100% repeat-x' : cached('c|' + seat, () => 'url("' + KIT.dataURL(KIT.counterSVG({ w: 360, h: 120, seat, standalone: true }).replace('<svg ', '<svg preserveAspectRatio="none" ')) + '") center/100% 100%'); };
 function cardNode(type, w, on) { return KIT.cardEl(type, on ? { w, variant: 'nigiri', on } : { w }); }
 function cardDiv(type, w, on) { const d = h('div.cd'); d.style.width = w + 'px'; d.style.height = Math.round(w * 1.4) + 'px'; d.appendChild(cardNode(type, w, on)); return d; }
 // ---- game helpers
@@ -96,22 +96,23 @@ function makiRank(icons) {
   return icons.map((x, i) => x <= 0 ? 0 : x === max ? 1 : pts[i] > 0 ? 2 : 0).map((r, i) => ({ rank: r, pts: pts[i] }));
 }
 const ORD = ['', '1st', '2nd'];
+const ptsT = n => '+' + n;   // points read the same on every tag: +5
 // group descriptors for one seat: what the counter shows (grouped by type, with live hints)
 function groupsOf(s, tab, sc) {
   const t = tab[s], c = KK.tableCounts(t), out = [];
   const mk = (k, o) => out.push(Object.assign({ k, seat: s }, o));
-  if (c.tempura) { const n = c.tempura, p = Math.floor(n / 2) * 5; mk('tempura', { type: 'tempura', n, pts: p, hint: n % 2 === 0 ? '= ' + p : (p ? '= ' + p : 'need 1'), cls: p ? 'ok' : 'wait', tip: n + ' Crispy Prawn' + (n > 1 ? 's' : '') + '. Each pair scores 5.' + (n % 2 ? ' One more makes a pair.' : '') }); }
-  if (c.sashimi) { const n = c.sashimi, p = Math.floor(n / 3) * 10, r = n % 3; mk('sashimi', { type: 'sashimi', n, pts: p, hint: r === 0 ? '= ' + p : (p ? '= ' + p : 'need ' + (3 - r)), cls: p ? 'ok' : 'wait', tip: n + ' Fish Slice' + (n > 1 ? 's' : '') + '. Three score 10.' + (r ? ' ' + (3 - r) + ' more for a set.' : '') }); }
-  if (c.dumpling) { const n = c.dumpling, p = KK.dumplingPts(n); mk('dumpling', { type: 'dumpling', n, pts: p, hint: '= ' + p, cls: 'ok', tip: n + ' Steam Bun' + (n > 1 ? 's' : '') + ' = ' + p + ' points.' + (n < 5 ? ' Next bun: ' + KK.dumplingPts(n + 1) + '.' : ' That is the top.') }); }
-  if (c.icons) { const rk = sc.mk[s]; mk('roll', { type: 'roll2', n: c.icons, pts: rk.pts, hint: rk.rank ? ORD[rk.rank] + ' +' + rk.pts : 'no pts', cls: rk.rank ? 'ok' : 'wait', tip: c.icons + ' roll icons. ' + (rk.rank === 1 ? 'Most right now: ' + rk.pts + ' points.' : rk.rank === 2 ? 'Second right now: ' + rk.pts + ' points.' : 'Most scores 6, second 3.') + (rk.rank && sc.rs.filter(r => r.icons === c.icons).length > 1 ? ' Tied, so points split.' : '') }); }
+  if (c.tempura) { const n = c.tempura, p = Math.floor(n / 2) * 5; mk('tempura', { type: 'tempura', n, pts: p, hint: p ? ptsT(p) : '1 of 2', cls: p ? 'ok' : 'wait', tip: n + ' Crispy Prawn' + (n > 1 ? 's' : '') + '. Each pair scores 5.' + (n % 2 ? ' One more makes a pair.' : '') }); }
+  if (c.sashimi) { const n = c.sashimi, p = Math.floor(n / 3) * 10, r = n % 3; mk('sashimi', { type: 'sashimi', n, pts: p, hint: p ? ptsT(p) : r + ' of 3', cls: p ? 'ok' : 'wait', tip: n + ' Fish Slice' + (n > 1 ? 's' : '') + '. Three score 10.' + (r ? ' ' + (3 - r) + ' more for a set.' : '') }); }
+  if (c.dumpling) { const n = c.dumpling, p = KK.dumplingPts(n); mk('dumpling', { type: 'dumpling', n, pts: p, hint: ptsT(p), cls: 'ok', tip: n + ' Steam Bun' + (n > 1 ? 's' : '') + ' = ' + p + ' points.' + (n < 5 ? ' Next bun: ' + KK.dumplingPts(n + 1) + '.' : ' That is the top.') }); }
+  if (c.icons) { const rk = sc.mk[s]; mk('roll', { type: 'roll2', n: c.icons, pts: rk.pts, hint: rk.rank ? ORD[rk.rank] + ' ' + ptsT(rk.pts) : '+0', cls: rk.rank ? 'ok' : 'wait', tip: c.icons + ' roll icons. ' + (rk.rank === 1 ? 'Most right now: ' + rk.pts + ' points.' : rk.rank === 2 ? 'Second right now: ' + rk.pts + ' points.' : 'Most scores 6, second 3.') + (rk.rank && sc.rs.filter(r => r.icons === c.icons).length > 1 ? ' Tied, so points split.' : '') }); }
   const by = { salmon: [0, 0], squid: [0, 0], egg: [0, 0] };
   for (const e of t) { const k = tkey(e.id); if (NIG[k]) by[k][e.w >= 0 ? 1 : 0]++; }
   for (const k of ['salmon', 'squid', 'egg']) {
-    if (by[k][0]) mk('n-' + k, { type: k, n: by[k][0], pts: NIG[k] * by[k][0], hint: '= ' + NIG[k] * by[k][0], cls: 'ok', tip: by[k][0] + ' ' + TY[k].name + ': ' + NIG[k] + ' point' + (NIG[k] > 1 ? 's' : '') + ' each.' });
-    if (by[k][1]) mk('pn-' + k, { type: 'wasabi', on: k, n: by[k][1], pts: 3 * NIG[k] * by[k][1], hint: '= ' + 3 * NIG[k] * by[k][1], cls: 'ok', tip: by[k][1] + ' ' + TY[k].name + ' on Fire Paste: tripled to ' + 3 * NIG[k] + ' each.' });
+    if (by[k][0]) mk('n-' + k, { type: k, n: by[k][0], pts: NIG[k] * by[k][0], hint: ptsT(NIG[k] * by[k][0]), cls: 'ok', tip: by[k][0] + ' ' + TY[k].name + ': ' + NIG[k] + ' point' + (NIG[k] > 1 ? 's' : '') + ' each.' });
+    if (by[k][1]) mk('pn-' + k, { type: 'wasabi', on: k, n: by[k][1], pts: 3 * NIG[k] * by[k][1], hint: ptsT(3 * NIG[k] * by[k][1]), cls: 'ok', tip: by[k][1] + ' ' + TY[k].name + ' on Fire Paste: tripled to ' + 3 * NIG[k] + ' each.' });
   }
-  if (c.wasabiUnused) mk('wasabi', { type: 'wasabi', n: c.wasabiUnused, pts: 0, hint: '×3', cls: 'wait', pulse: true, tip: c.wasabiUnused + ' Fire Paste waiting. Your next nigiri scores triple.' });
-  if (c.chop) mk('chop', { type: 'chop', n: c.chop, pts: 0, hint: 'grab 2', cls: 'ok', tip: 'Twin Sticks: later, take two dishes in one turn.' });
+  if (c.wasabiUnused) mk('wasabi', { type: 'wasabi', n: c.wasabiUnused, pts: 0, hint: 'next ×3', cls: 'wait', pulse: true, tip: c.wasabiUnused + ' Fire Paste waiting. Your next nigiri scores triple.' });
+  if (c.chop) mk('chop', { type: 'chop', n: c.chop, pts: 0, hint: 'take 2', cls: 'ok', tip: 'Twin Sticks: later, take two dishes in one turn.' });
   const pud = t.filter(e => tkey(e.id) === 'pudding').length;
   return { list: out, pudNow: pud };
 }
@@ -157,8 +158,21 @@ function savePrefs() { lsSet('kk_prefs', JSON.stringify(Object.assign({}, UI.pre
 // UI.fast: the player tapped the table to hurry this reveal / pass along
 const PACE = .34;   // default pause scale: a pick -> reveal -> pass cycle is about 2 s; tap the table to skip the rest
 const wait = ms => ANIM ? new Promise(r => setTimeout(r, ms * PACE * (AIDELAY > 0 ? Math.max(.35, AIDELAY / 650) : .35) * (UI.fast ? .3 : 1))) : Promise.resolve();
+// a pause the player reads in: real time (not scaled by PACE), stretched or cut by the speed setting; a tap (UI.fast) cuts what is left to a quarter
+async function hold(ms) {
+  if (!ANIM) return; let left = ms * (AIDELAY > 0 ? Math.max(.35, AIDELAY / 650) : .35);
+  while (left > 0) { const t0 = performance.now(), d = Math.min(50, left); await new Promise(r => setTimeout(r, d)); left -= (performance.now() - t0) * (UI.fast ? 4 : 1); }
+}
+const say = m => { if (UI.fz) UI.fz.msg = m; renderDock(); };
+const dishes = n => n + (n === 1 ? ' dish' : ' dishes');
+// the diner whose step is playing: their row is lit, the others step back
+function markCur(s) {
+  if (s !== undefined) UI.cur = s; const c = UI.cur == null ? -1 : UI.cur;
+  for (const e of $$('#tbl .seat')) { e.classList.toggle('kkcur', +e.dataset.seat === c); e.classList.toggle('kkdim', c >= 0 && +e.dataset.seat !== c); }
+  if (PX.on) { PX.dirty = true; pxDirty(); }
+}
 // ---- "what just happened": after every reveal, one line per diner with the score change and its cause
-const CATN = { maki: 'roll race', tempura: 'prawn pair', sashimi: 'fish set', dumpling: 'buns', nigiri: 'nigiri', wasabi: 'Fire Paste ×3' };
+const CATN = { maki: 'roll race', tempura: 'a pair of prawns', sashimi: 'a set of three fish', dumpling: 'each bun is worth more', nigiri: 'a nigiri scores at once', wasabi: 'tripled by Fire Paste' };
 function buildNews(before, after, picks, scored) {
   const a = liveScores(before), b = liveScores(after), mkA = makiRank(a.map(r => r.icons)), mkB = makiRank(b.map(r => r.icons));
   const lines = picks.map(pk => {
@@ -167,7 +181,7 @@ function buildNews(before, after, picks, scored) {
     const plays = keys.some(k => ICONS[k]);
     for (const k of ['tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi']) { const x = b[s][k] - a[s][k]; if (x) why.push((x > 0 ? '+' : '−') + Math.abs(x) + ' ' + CATN[k]); }
     const mx = b[s].maki - a[s].maki;
-    if (mx) why.push((mx > 0 ? '+' : '−') + Math.abs(mx) + ' roll race' + (mkB[s].rank ? ' (now ' + ORD[mkB[s].rank] + ')' : ' (lost the lead)'));
+    if (mx) why.push((mx > 0 ? '+' : '−') + Math.abs(mx) + ' roll race' + (mkB[s].rank === 1 ? ': most rolls' : mkB[s].rank === 2 ? ': second most rolls' : ': overtaken'));
     const notes = [];
     if (keys.includes('wasabi') && !pk.cards.some(c => NIG[c.key])) notes.push('the Fire Paste waits to triple ' + (s === viewSeat() ? 'your' : 'their') + ' next nigiri');
     if (keys.includes('chop') && keys.length === 1) notes.push('Twin Sticks: two plates on a later turn');

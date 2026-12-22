@@ -16,10 +16,10 @@ KK.STORY = {
     twin2: 'Your turn|Tap a second dish.',
     tap2: 'Your turn|Tap it again.',
     wait: '%R\'s turn|Waiting for %R.',
-    cover: 'Picks are in|Covers lift one by one.',
+    cover: 'Picks are in|Everyone has chosen.',
     land: 'Scoring|Dishes land on counters.',
     pass: 'Hands pass|Leftovers go to %N.',
-    roundEnd: 'Round over|Counting the counters.'
+    roundEnd: 'Round over|Now each tray is counted.'
   },
   // tutorial chapters: a beat before (open) and a payoff after (done). Shown as story cards in the bubble.
   chapters: {

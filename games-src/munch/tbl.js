@@ -102,7 +102,7 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w);let ov=0;if(w<100){w=100;g=Math.floor((room-n*w)/Math.max(1,n-1));if(g<0){ov=g;g=0}}hd.style.setProperty('--rdhgap',g+'px');hd.style.setProperty('--rdhov',ov+'px')}  // PC: always one row (overlap a little past 100px)
   if(ph&&innerWidth<=innerHeight&&innerHeight<600)w=Math.min(w,82);  // small portrait phone: a smaller hand so the table keeps its room
   if(ph&&innerWidth>innerHeight)w=Math.min(w,Math.max(50,Math.floor((innerHeight-250)*.34)));  // phone landscape: cards sized to the free band under the board
-  const five=ph&&n===5&&innerHeight>innerWidth&&room>=350;if(five)w=Math.floor((room+4*8)/5);hd.classList.toggle('p2five',five);   // five cards: one row, each tucked 8 px under the next, so the table keeps the height of a second row
+  const five=ph&&n===5&&![...hd.querySelectorAll('.cn')].some(e=>/\S{11,}/.test(e.textContent))&&innerHeight>innerWidth&&room>=350;if(five)w=Math.floor((room+4*8)/5);hd.classList.toggle('p2five',five);   // five cards: one row, each tucked 8 px under the next, so the table keeps the height of a second row
   hd.style.setProperty('--rdhw',w+'px');
   // short phones: a hand wider than one row never hides row 2 under the bar: 2 rows overlap vertically (names stay on top, every card's centre stays tappable);
   // 9+ cards (3 rows) fan sideways instead

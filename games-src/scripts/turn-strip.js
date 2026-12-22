@@ -1,6 +1,7 @@
 // Films real turns on the owner's phone size, for a human (or critic) to LOOK at. It never says PASS.
 // node scripts/turn-strip.js <url> <outdir> ["Start" "Start turn" "Tap to roll" ...]   (texts to tap, first visible one wins)
-// Taps, then watches 5 s without touching. Output: strip.png (time and tap under each frame) + the changes nobody tapped for.
+// No tap text on screen: plays the first legal move through GXDEV_ACT (needs ?dev=1). STEPS=n for a longer film (default 8).
+// Taps, then watches 4 s without touching. Output: strip.png (time and tap under each frame) + the changes nobody tapped for.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const [url, out, ...taps] = process.argv.slice(2);
@@ -11,17 +12,22 @@ if (!url || !out || !taps.length) { console.error('usage: turn-strip.js <url> <o
   const p = await b.newPage({ viewport: { width: 402, height: 724 }, isMobile: true, hasTouch: true });
   await p.goto(url); await p.waitForTimeout(2000);
   const text = () => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
-  const frames = [], auto = []; const t0 = Date.now(); let last = await text(), stuck = 0;
-  const snap = async label => { const s = ((Date.now() - t0) / 1000).toFixed(1); frames.push({ label: `${s}s ${label}`, img: (await p.screenshot({ type: 'jpeg', quality: 70 })).toString('base64') }); return +s; };
+  const frames = [], auto = []; let size = 0; const t0 = Date.now(); let last = await text(), stuck = 0;
+  const snap = async label => {   // a frame that looks like the one before it is dropped (same label-less moment, JPEG size within 0.7%)
+    const t = +((Date.now() - t0) / 1000).toFixed(1), buf = await p.screenshot({ type: 'jpeg', quality: 70 });
+    if (!label && Math.abs(buf.length - size) < size * 0.007) return t;
+    size = buf.length; frames.push({ label: `${t}s ${label}`, img: buf.toString('base64') }); return t; };
   await snap('open');
-  for (let step = 0; step < 6 && stuck < 2; step++) {
+  for (let step = 0; step < (+process.env.STEPS || 8) && stuck < 2; step++) {
     let hit = null;
     for (const t of taps) {
-      const l = p.getByText(t, { exact: false }).locator('visible=true').first();
+      const btn = p.locator('button, [role=button]').filter({ hasText: t }).locator('visible=true').first();   // a real button before a sentence that only mentions it
+      const l = await btn.count() ? btn : p.getByText(t, { exact: false }).locator('visible=true').first();
       if (await l.count() && await l.tap({ timeout: 1000 }).then(() => true, () => false)) { hit = t; break; }
     }
+    if (!hit && await p.evaluate(() => { try { return !!(window.GXDEV_ACT && GXDEV_ACT('move', { index: 0 })); } catch (e) { return false; } })) hit = '(auto move)';
     stuck = hit ? 0 : stuck + 1;
-    let n = 0; const end = Date.now() + 5000;   // steady film: a frame every 0.6 s, whether or not the text changed (dice and pieces move without text)
+    let n = 0; const end = Date.now() + 4000;   // steady film: a frame every 0.6 s, whether or not the text changed (dice and pieces move without text)
     while (Date.now() < end) {
       await p.waitForTimeout(600);
       const now = await text(), changed = now !== last;
@@ -36,6 +42,6 @@ if (!url || !out || !taps.length) { console.error('usage: turn-strip.js <url> <o
     `<div style="width:236px"><img width=236 src="data:image/jpeg;base64,${f.img}"><br><b style="color:${/BY ITSELF/.test(f.label) ? '#c00' : '#000'}">${f.label.replace(/</g, '&lt;')}</b></div>`).join(''));
   await v.screenshot({ path: path.join(out, 'strip.png'), fullPage: true });
   console.log(`${frames.length} frames -> ${path.join(out, 'strip.png')}\ntext changes nobody tapped for: ${auto.length}\n` + auto.join('\n'));
-  if (stuck >= 2) console.log('STOPPED: none of the tap texts is on screen any more; add the next one');
+  if (stuck >= 2) console.log('STOPPED: no tap text on screen and no legal move; add the next text');
   await b.close();
 })();

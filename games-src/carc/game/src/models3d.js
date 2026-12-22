@@ -10,7 +10,7 @@ function m3Init(){if(M3.r)return M3.ok;try{if(typeof THREE==='undefined'||typeof
   M3.cam=new T.PerspectiveCamera(28,1,.1,50);M3.cam.position.set(0,2.05,4.7);M3.cam.lookAt(0,.8,0);M3.ok=true}catch(e){M3.ok=false}return M3.ok}
 // one sprite: the model (meeples are dyed in the player colour, the others keep their paint) on a player-coloured round base
 function m3Sprite(n,col,px){const T=THREE,src=M3.src[n];if(!src)return null;
-  const g=GXGLB.prep(src,{h:n==='hog'?1.35:2.15,yaw:n==='hog'?Math.PI*.5+.6:Math.PI+.3,ground:true}),c=new T.Color(col);
+  const g=GXGLB.prep(src,{h:n==='hog'?1.35:2.15,yaw:n==='hog'?Math.PI*.5+.6:n==='meeple'?-.45:Math.PI+.3,ground:true}),c=new T.Color(col);
   g.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();if(n==='meeple'){o.material.map=null;o.material.color.copy(c).multiplyScalar(1.15);o.material.roughness=.62;o.material.needsUpdate=true}}});
   const base=new T.Mesh(new T.CylinderGeometry(1.02,1.08,.2,40),new T.MeshStandardMaterial({color:c,roughness:.5}));base.position.y=-.1;
   M3.scene.add(base);M3.scene.add(g);M3.r.setSize(px,px,false);M3.r.render(M3.scene,M3.cam);M3.scene.remove(g);M3.scene.remove(base);
@@ -24,6 +24,8 @@ async function m3Load(){if(typeof THREE==='undefined'||typeof GXGLB==='undefined
   await Promise.all(M3K.map(n=>GXGLB.load('models/piece-'+n+'-lite.glb').then(s=>{M3.src[n]=s}).catch(()=>{})));m3Bake(160);
   const full={};await Promise.all(M3K.map(n=>GXGLB.load('models/piece-'+n+'.glb').then(s=>{full[n]=s}).catch(()=>{})));
   for(const n in full)M3.src[n]=full[n];if(Object.keys(full).length)m3Bake(224)}
-// board followers and follower-spot buttons use the 3D sprite; seat chips keep the painted pictures
-(function(){const o=pcHtml;pcHtml=function(n,seat){const u=PAINT_ON&&seat!==undefined&&M3.spr[n+seat];return u?`<span class="pc g3"><img src="${u}" alt="" draggable="false"></span>`:o(n,seat)}})();
+// one look for a follower everywhere (board, score strip, tray, help): the painting in the player's colour. The 3D sprite is the fallback, and the winner's four 3D pieces stand on the result picture.
+(function(){const o=pcHtml;pcHtml=function(n,seat){const u=PAINT_ON&&seat!==undefined&&M3.spr[n+seat];const h=o(n,seat);return u&&!/pc pp/.test(h)?`<span class="pc g3"><img src="${u}" alt="" draggable="false"></span>`:h}})();
 if(document.readyState==='complete')setTimeout(m3Load,300);else addEventListener('load',()=>setTimeout(m3Load,300));
+(function(){const o=endBanner;endBanner=function(box,won){o(box,won);const a=box&&box.querySelector('.endart');if(!a||a.querySelector('.band')||!G||!G.over)return;const w=G.over.win[0],u=M3K.map(n=>M3.spr[n+w]).filter(Boolean);if(!u.length)return;
+  const d=document.createElement('div');d.className='band';d.innerHTML=u.map(s=>`<img src="${s}" alt="">`).join('');a.appendChild(d)}})();

@@ -283,7 +283,7 @@ function rvSummary(s, done) {
 function dropEl(x) { if (x && x.parentNode) x.parentNode.removeChild(x); }
 // the turn hand-over: a rival's mat comes onto the table under its name; your own turn starts with one short banner. A tap goes on.
 function turnBanner(s) {
-  if (UI.fast) { pump(); return; }
+  if (UI.fast || (isHuman(s) && UI.mode === 'tutfree')) { UI.show = null; pump(); return; }   // the guided game says it itself
   var me = isHuman(s), solo = humans().length <= 1, nm = me && solo ? 'Your turn' : G.pl[s].name + "'s turn", cb = G.pl[s].cubes;
   UI.busy = true; UI.show = me || !humans().length && s === UI.view ? null : s; UI.cap = me ? null : nm + ': choosing an action.'; render();
   var fresh = UI.banRound !== G.seed + ':' + G.round; if (me) UI.banRound = G.seed + ':' + G.round;   // the round's goal is said once, when the round starts

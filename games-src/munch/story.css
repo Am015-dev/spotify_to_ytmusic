@@ -28,7 +28,7 @@ html.rd.rd .arena .p2st .rollbox{position:static!important;translate:none!import
 html.rd .arena .rollbox{position:absolute!important;left:50%;top:50%;translate:-50% -50%;z-index:9;width:max-content!important;max-width:220px;display:grid!important;justify-items:center;gap:10px;padding:18px 20px 12px;border-radius:18px;
   background:radial-gradient(circle at 50% 30%,#24563f,#123424)!important;border:5px solid #6b3f1d;box-shadow:inset 0 3px 10px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.6)}
 html.rd .arena .rollbox .small{font-size:16px!important;line-height:1.25!important;color:#fff4d8!important;background:none!important;padding:0!important;text-align:center;white-space:normal}
-html.rd .arena .rollbox:has(.roll) .small,html.rd .p2cap.roll :is(.p2t,.p2die){animation:p2show .25s .9s both}
+html.rd .arena .rollbox:has(.roll) .small,html.rd .p2cap.roll .p2t{animation:p2show .25s .9s both}
 @keyframes p2show{from{opacity:0}to{opacity:1}}
 
 /* ---------- the level track ---------- */
@@ -76,8 +76,7 @@ html.rd #prompt.p2cap{display:flex!important;flex-direction:row!important;align-
 .p2cap .p2av{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--c);box-sizing:border-box;background:#2a1208;overflow:hidden}
 html.rd.rd #prompt.p2cap>*{order:0!important}
 html.rd.rd #prompt.p2cap .p2t{display:block!important;flex:1 1 auto;margin:0!important;text-align:left!important;font:700 19px/1.25 "Alegreya Sans",var(--hand)!important;color:#2b1405!important;text-shadow:none!important;text-wrap:balance}
-.p2cap .p2die{width:34px;height:34px;padding:5px;border-radius:7px}
-html.rd #prompt.p2cap .p2next{flex:none!important;width:auto!important;min-width:64px;min-height:44px;padding:4px 10px!important;font-size:16px!important}
+html.rd #prompt.p2cap .p2next{flex:none!important;width:auto!important;min-width:112px;min-height:52px;padding:4px 14px!important;font-size:18px!important;justify-content:center}
 html.rd:not(.ph) #prompt.p2cap{max-width:760px;margin:0 auto}html.rd.rd:not(.ph) #prompt.p2cap .p2t{font-size:22px!important;color:#fff4d8!important}
 /* the one line of what to do: sentence case, readable */
 html.rd.rd #prompt .bfline{font:700 18px/1.2 "Alegreya Sans",var(--hand)!important;text-transform:none!important;letter-spacing:0!important;font-variant:normal!important}
@@ -155,3 +154,25 @@ html.dk-chip.rd .opp.seat{background-size:cover!important}
 #dkgoal .dkg{background-size:cover!important}
 @media (min-width:1500px) and (min-height:850px){html:not(.ph) .dlg.start:not(:has(.qopts)){zoom:1.6}}
 html.rd #prompt.p2cap .fbtns{display:none!important}
+/* the die rests with its result square to the player */
+html.rd .die3{transform:rotateX(-14deg) rotateY(12deg)!important}
+html.rd .bffloat{animation-duration:2.4s!important}
+.bfrev .bfgo{position:relative;font:700 18px/1.2 "Alegreya Sans",sans-serif;color:#fff4d8;background:rgba(18,8,3,.9);padding:8px 16px;border-radius:10px;border:2px solid #c08a1a}
+html.rd.rd.rd.rd .gx-bar .ph-chip.p2skip{cursor:pointer;flex:0 1 auto!important;height:40px;align-self:center;display:flex!important;align-items:center;white-space:nowrap!important;max-height:none!important;padding:0 12px!important;border-radius:10px;background:#f3e5c4;color:#2b1405!important;text-shadow:none!important;border:2px solid #8a5a2c}
+html.rd.ph .felt.rd-short .arena .row.mons .card.stg .cx{line-height:1.12!important;padding:3px 6px!important;margin-top:3px!important}
+html.rd.ph .felt.rd-short:has(>.arena>.vs){padding-top:68px!important}
+/* very small phones (under 620 px tall): the levels stay on the seats' coins, the table gets the track's room; while a rival acts my idle hand only peeks */
+@media (max-height:620px) and (orientation:portrait){html.rd.ph .trk{display:none}
+html.rd.ph.p2-play .mine .hand{max-height:64px!important;min-height:0!important;overflow:hidden!important}
+html.rd.ph .arena .p2st .p2h{width:62px;margin:2px 0 30px}html.rd.ph .felt .p2st,html.rd.ph .felt.rd-short .p2st{--pc:92px}
+html.rd.ph .arena .row.mons .card.stg .cx{display:none!important}html.rd.ph .arena .row.mons .card.stg{--awmin:58px!important}html.rd.ph .arena .row.mons .card.stg .cn{font-size:16px!important}
+html.rd.ph .felt:has(>.arena>.vs),html.rd.ph .felt.rd-short:has(>.arena>.vs){padding-top:58px!important}html.rd.ph .felt:has(>.arena>.vs) .arena>.sline{top:0!important}html.rd.ph .arena .sline .sl1 .n{font-size:22px!important}
+html.rd.ph .felt.rd-short>.pile :is(.dn,.lbl){display:none!important}}
+/* phone landscape: the dock is a narrow rail, so the caption stacks; the track gives its height to the table */
+html.rd.ph-l .trk{display:none}
+html.rd.ph-l #prompt.p2cap{flex-direction:column!important;text-align:center}html.rd.rd.ph-l #prompt.p2cap .p2t{flex:none;text-align:center!important}html.rd.ph-l #prompt.p2cap .p2next{width:100%!important}
+html.rd.rd.rd.rd.ph-l .gx-bar .ph-chip.p2skip{display:none!important}
+/* laptop height: the score plate and the monster card share the table without touching */
+@media (max-height:850px){html.rd:not(.ph) .arena .row.mons .card.stg.stg:not(#x){min-height:210px!important;--w:200px!important;width:200px!important;--stn:18px;--stx:16px;--awmin:70px!important}html.rd:not(.ph) .arena .row.mons .card.stg .kind{display:none!important}
+html.rd:not(.ph) .arena:has(>.vs)>.row.mons{align-self:start!important}html.rd:not(.ph) .arena:has(>.vs) .row.mons .mon{flex-direction:row!important}
+html.rd:not(.ph) .arena:has(>.vs){--hav:84px}}

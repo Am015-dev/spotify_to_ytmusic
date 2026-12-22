@@ -21,7 +21,7 @@ function newGame(mode, o) {
     else if (i === 0) { names.push('You'); ai.push(null); }
     else { names.push(PN[c]); ai.push(mode === 'tutorial' ? 'easy' : mode === 'guided' ? 'normal' : lv); }
   }
-  UI.chefs = chefs;
+  UI.chefs = chefs; UI.cur = null; stageClear(); padClear();
   clearTimeout(UI.tm); UI.seq++; UI.rq = [];
   const seed = mode === 'tutorial' ? 23 : UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0;
   G = KK.newGame({ players: np, seed, names, ai, twist: o.twist || null, rounds: mode === 'tutorial' ? 1 : 0 });
@@ -55,19 +55,7 @@ function aiPick(seat) {
   if (!G || UI.busy || G.phase !== 'pick') return;
   const p = G.players[seat]; if (!p || p.picked || !p.ai) { schedule(); return; }
   let mv; try { mv = KK.AI.choose(G, seat, undefined, UI.camp && UI.camp.twist && UI.camp.twist.id === 'long-think' ? { units: UI.camp.twist.param || 250 } : undefined); } catch (e) { console.error(e); mv = KK.moves(G, seat)[0]; }
-  flyAI(seat); commit(seat, mv);
-}
-// a computer's pick: a covered plate hops from its diner to its seat (about half a second), then the cover lands
-function flyAI(seat) {
-  try {
-    if (!ANIM || !document.body.animate || pxRM() || seat === viewSeat()) return;
-    const sh = document.querySelector('.seat[data-seat="' + seat + '"] .sh'), sl = document.querySelector('.seat[data-seat="' + seat + '"] .slot .sbox'); if (!sh || !sl) return;
-    const a = sh.getBoundingClientRect(), b = sl.getBoundingClientRect(); if (!a.width || !b.width) return;
-    const c = h('div.flyc'); c.style.cssText = 'left:' + (a.left + a.width / 2 - 16) + 'px;top:' + (a.top + a.height / 2 - 22) + 'px;width:32px;height:45px'; c.innerHTML = KIT.backSVG({ w: 32 }); document.body.appendChild(c);
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    const an = c.animate([{ transform: 'translate(0,0) scale(.8)', opacity: .2 }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - 18) + 'px) scale(1.1)', opacity: 1, offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.9)', opacity: .9 }], { duration: Math.round(480 * Math.max(.5, Math.min(1.6, AIDELAY / 650))), easing: 'ease-in-out' });
-    const done = () => c.remove(); an.onfinish = done; setTimeout(done, 1200);
-  } catch (e) { }
+  commit(seat, mv);
 }
 function commit(seat, mv) {
   try { coachPicked(seat, mv); } catch (e) { }
@@ -166,14 +154,14 @@ async function playResolve(evs, preHand) {
     const pudSub = sc ? T.map(t => t.filter(e => tkey(e.id) === 'pudding').length) : new Array(np).fill(0);
     UI.fz = { tables: before, slots: rv.picks.map(() => ({ mode: 'cover' })), hand: hand || (hotSeat() || v < 0 ? null : []), backN, pudSub, roundEnd: false, scoring: !!sc, say: 'Everyone has chosen. The plates are under covers…' };
     if (!hand && v < 0) UI.fz.hand = null;
+    UI.fz.msg = v >= 0 && ANIM ? 'You|You serve ' + rv.picks[v].cards.map(c => TY[c.key].name).join(' + ') + '.' : sayT('cover');
     UI.sel = []; UI.twin = false; UI.rec = null;
     UI.fast = false; render(); { const t0 = (PX.on && PX.serveT) || UI.serveT || 0, left = t0 ? 500 - (performance.now() - t0) : 0; await wait(Math.max(120, left)); } if (tok !== UI.seq) return;   // let your dish land on your tray first
     // 2: the covers lift together, big, in the middle of the table (ui8: the reveal stage); without it, in the seats
-    try { UI.fz.news0 = buildNews(before, T, rv.picks, !!sc); } catch (e) { UI.fz.news0 = null; }
-    UI.fz.msg = sayT('cover'); renderDock(); try { coachMove(); } catch (e) { }
+    try { coachMove(); } catch (e) { }
     UI.fz.say = 'Reveal! ' + rv.picks.map(p => pname(p.seat) + ': ' + p.cards.map(c => TY[c.key].name).join(' + ')).join(' · ');
-    const gains = (() => { try { const a = liveScores(before), b = liveScores(T); return b.map((x, s) => x.total - a[s].total); } catch (e) { return null; } })();
-    if (ANIM && stageOK()) { try { await stageReveal(rv.picks, tok, gains); } catch (e) { console.error(e); stageClear(); } }
+    const staged = ANIM && stageOK();
+    if (staged) { try { await stageReveal(rv.picks, tok, before, T); } catch (e) { console.error(e); stageClear(); } }
     else {
       UI.fz.slots = rv.picks.map(p => ({ mode: 'faces', cards: p.cards }));
       render();
@@ -181,13 +169,12 @@ async function playResolve(evs, preHand) {
     }
     if (tok !== UI.seq) return;
     // 3: plates land on the counters
-    const land = new Set(); rv.picks.forEach(p => p.cards.forEach(c => land.add(p.seat + '|' + keyOfCard(c)))); UI.land = land;
+    const land = new Set(); if (!staged) rv.picks.forEach(p => p.cards.forEach(c => land.add(p.seat + '|' + keyOfCard(c)))); UI.land = land;
     try { UI.news = buildNews(before, T, rv.picks, !!sc); } catch (e) { UI.news = null; }
-    UI.fz.msg = sayT(sc ? 'roundEnd' : 'land'); UI.fz.slots = null; UI.fz.tables = T; UI.fz.say = ps ? 'The plates land. Hands slide to the left…' : 'The plates land. The round is over!';
+    if (sc || !staged) UI.fz.msg = sayT(sc ? 'roundEnd' : 'land'); UI.cur = null; UI.fz.slots = null; UI.fz.tables = T; UI.fz.say = ps ? 'The plates land. Hands slide to the left…' : 'The plates land. The round is over!';
     if (sc) { UI.fz.roundEnd = true; UI.fz.hand = []; UI.fz.backN = 0; }
-    render(); stageClear(); snd('clink'); try { scorePops(before, T); } catch (e) { } await wait(450); if (tok !== UI.seq) return;
+    render(); stageClear(); if (!staged) snd('clink'); await wait(300); if (tok !== UI.seq) return;
     if (ps) {
-      UI.fz.msg = sayT('pass'); renderDock();
       // 4: every hand moves one seat on, visibly: your dishes ride the belt off to the next diner, the next hand rides in
       if (ANIM) { try { await passAlong(ps.sizes); } catch (e) { console.error(e); } }
       UI.fz = null; UI.enter = v >= 0 ? 'pass' : ''; render(); passDone();
@@ -219,7 +206,7 @@ function animatePass(sizes) {
 function afterRound(ge) {
   if (UI.rsInfo) UI.rsInfo.skip = true;
   UI.fz = null; UI.busy = false; UI.enter = G.phase === 'over' ? '' : 'deal';
-  const rs = $('#rs'); rs.hidden = true; rs.innerHTML = ''; UI.rsOpen = false; clearTimeout(UI.rsT);
+  const rs = $('#rs'); rs.hidden = true; rs.innerHTML = ''; UI.rsOpen = false; clearTimeout(UI.rsT); UI.cur = null; padClear();
   render();
   if (G.phase === 'over') { showFinal(); return; }
   snd('slide', { vol: .5 }); schedule(); drainQ(); if (NET.on && isHost()) netPush(true);

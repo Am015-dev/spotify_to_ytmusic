@@ -176,6 +176,7 @@ function trGoalHTML() {
 function goalLineHTML() {   // phones: the round and its goal, beside the scores
   if (UI.mode === 'tutfree' || G.phase === 'over' || !G.goals || !G.goals[G.round]) return '';
   var gid = G.goals[G.round], me = UI.view, cnt = G.pl.map(function (p, i) { return (i === me ? 'you ' : p.name + ' ') + PP.goalCount(G, i, gid); }); cnt.unshift(cnt.splice(me, 1)[0]);
+  if (cnt.length > 2) cnt = [cnt[0], 'best rival ' + Math.max.apply(null, G.pl.map(function (p, i) { return i === me ? 0 : PP.goalCount(G, i, gid); }))];
   return '<button type="button" class="goalln" data-gx="goalsd"><b>Round ' + (G.round + 1) + ' of ' + G.rounds + ' goal: ' + esc(cnt.join(', ')) + '</b><span>' + esc(PP.GOL[gid].n) + '</span></button>';
 }
 function scoreHTML() {   // F2: real points now, in plain words ("You 32 · Fern 28"); tap a name: you = how it adds up, a rival = their board

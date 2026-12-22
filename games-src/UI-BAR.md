@@ -1,10 +1,11 @@
 # UI bar: every screen, every size (owner, 14 Oct 2026: "all games are sloppy", "unreadable", "ugly")
+> **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 
 Applies to EVERY surface: title/start screen, top bar, each top-bar panel (menu, rules, diary/log, rivals, settings), side dock,
 campaign map, chapter/boss intros, board, hand, end/win/lose screen. At 5 sizes: 375x553, 390x763, 768x1024, 1366x768, 1920x1080
 (Playwright projects phone-s, phone, tablet, pc, wide).
 
-1. Text: >= 13px on phones, >= 16px at >= 1024px wide (bars, chips, labels, log lines included). Dark ink on light / light on dark,
+1. Text: >= 14px on phones (body 16), >= 16px at >= 1024px wide (bars, chips, labels, log lines included). Dark ink on light / light on dark,
    axe colour-contrast AA. No pale-brown-on-parchment.
 2. Inset: 16px between text and any panel edge; nothing flush to an edge. Text and icons never on painted frame art (gems, borders).
 3. One button style per role: primary (one per screen), secondary, icon. No mixed art, no squeezed or stretched button art.

@@ -131,7 +131,7 @@
 
   var go = function () {
     if (!(typeof UI !== 'undefined' && typeof GX !== 'undefined' && window.GXH && typeof render === 'function')) { setTimeout(go, 200); return; }
-    GXST.init({ game: 'nebula-aces', scenarios: lessons, keepClear: ['.bfring', '#bfdial', '#bfbtns', '#bfdice', '.bfm', '.bfact', '.bftgt', '#bftop', '.bfdial'],
+    GXST.init({ game: 'nebula-aces', scenarios: lessons, noBtn: true, keepClear: ['.bfring', '#bfdial', '#bfbtns', '#bfdice', '.bfm', '.bfact', '.bftgt', '#bftop', '.bfdial'],
       settled: function () { return !!G && G.phase !== 'setup' && !UI.busy; } });
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;

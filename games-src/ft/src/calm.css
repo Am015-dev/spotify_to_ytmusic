@@ -115,3 +115,13 @@ html body #bd #grid#grid#grid.tiny .tile .tv{height:20px!important;line-height:2
  html.land body #bd .ccard img{width:30px;height:30px}html.land body #bd .ccard b{font-size:16px;color:#2a1608}html.land body #bd .ccard small{font-size:14px;color:#4a2a14}html.land body #bd .ccard{background:#fff6dc;border-radius:10px;padding:4px 8px}html.land.skipcard body #bd .ccard{padding-right:100px}
 }
 @media (max-height:600px){html:not(.land) body #bd #seats:not([data-n="2"]) .sch{height:48px}html:not(.land) body #bd #seats:not([data-n="2"]) .sch .s3.tray{display:none!important}}
+html:not(.land) body #bd#bd .bidt .spot .ord,html:not(.land) body #bd#bd .bidt .sp-b .ord,html:not(.land) body #bd#bd .dcard .dinfo{font-size:14px!important}
+/* lessons on a phone: the same header and rows, and a board that uses the space above the lesson card */
+html:not(.land) body.lesson #trk{flex:0 0 auto;min-height:30px;margin:0;padding:0 10px 0 4px;pointer-events:none}
+html:not(.land) body.lesson #trk .trk-w,html:not(.land) body.lesson #trk .trk-p i:not(.on),html:not(.land) body.lesson #bd #lastmv{display:none!important}
+html:not(.land) body.lesson #gw{margin-bottom:150px!important}
+html body #seats .sch .ss.bump{animation:none!important}   /* the growing star covered the camel count; the number still counts up and the mat glows */
+@media (min-width:1024px){html body #bd #grid#grid#grid .tile .ms .mg b,html body #bd #grid#grid#grid .tile .bms .bm small,.chand .mg b{font-size:16px!important;line-height:18px!important;height:20px!important;min-width:18px!important}
+ html body .gx-drawer-body .stat .st small,html body .gx-drawer-body .sheet,html body .gx-drawer-body .sheet .small,html body .gx-drawer-body .log li{font-size:16px!important}}
+html body #bd#bd .bidt .spot .sp-c{overflow:visible!important;line-height:1.2!important}
+html.land body #bd#bd #mkt .mcard .mn{letter-spacing:-.6px;overflow:visible}

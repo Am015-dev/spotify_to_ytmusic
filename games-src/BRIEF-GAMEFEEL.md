@@ -1,4 +1,5 @@
 # Brief: make <SLUG> a real game (owner, 8 Nov 2026)
+> **PLAYBOOK-MISTAKES.md (22 Dec) wins where this file differs: sizes, text, pacing, tutorials, worker count, looking at pictures.**
 
 Owner, word for word: "none of the games must be ugly looking or play like a spreadsheet; the aim of the game in the tutorial must
 be clear; I need to understand what to do; do not distract me with lots of pop-ups that move fast and leave no time to read; no
