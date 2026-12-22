@@ -162,6 +162,7 @@ const idAt = (p, v) => p[v.z][v.i];
 const UIACT = {};
 UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck'); UIACT.shr = () => peek('shr'); UIACT.gotcard = t => peek('got', t.dataset.id);
 UIACT.flip = () => { UI.face = !UI.face; UI.sel = null; render(); };
+UIACT.qtop = () => { G.q.d.shut = 0; render(); };
 UIACT.qstall = () => { G.q.d.shut = 1; UI.stall = true; render(); };
 UIACT.slipx = () => { UI.sel = null; closeSlip(); if (G) render(); }; UIACT.pawn = () => { UI.sel = null; render(); $$('.site.glow').forEach(e => { e.classList.add('call'); setTimeout(() => e.classList.remove('call'), 900); }); };
 UIACT.help = t => pick('help', +t.dataset.k); UIACT.aim = t => solo('aim', t.dataset.k); UIACT.who = t => solo('who', +t.dataset.s); UIACT.hint = () => solo('plan', 0);
@@ -170,7 +171,7 @@ UIACT.pass = () => { const me = G.p[UI.view]; if (!me.hand.length && !me.ex && !
 UIACT.freepass = () => { const q = freeLeft().map(x => x.m); if (!q.length) return; UI.auto = q.slice(1).concat({ t: 'pass', keep: [] }); act(q[0]); };
 UIACT.chain = t => { const k = t.dataset.k, c = chainWay(k); if (c && c.filter(m => m.t === 'idol').length < 2) { UI.auto = c.slice(1); act(c[0]); } else if (UI.sel) { UI.sel.ask = k; render(); } };
 UIACT.chpick = t => { if (!UI.sel) return; const d = t.dataset, C = UI.sel.ch = Object.assign({ key: d.key }, chainPick(d.key)); if (d.idk != null) C.k = +d.idk; else C.sh = +d.idsh; const W = idolWays(reach().by[d.key]); if (C.k != null && C.sh != null && !W.some(m => m.k === C.k && m.sh === C.sh)) { if (d.idk != null) delete C.sh; else delete C.k; } sfx.play('tap'); render(); };
-UIACT.stall = () => { UI.stall = !UI.stall; UI.sel = null; render(); }; UIACT.stallx = () => { UI.stall = false; UI.sel = null; render(); };
+UIACT.stall = () => { UI.stall = !UI.stall; UI.sel = null; render(); }; UIACT.stallx = () => { if (G && G.q && G.q.d.top) G.q.d.shut = 0; UI.stall = false; UI.sel = null; render(); };
 UIACT.mv = t => act(UI.mv[+t.dataset.m]);
 UIACT.undo = () => undo(); UIACT.replay = () => replay(); UIACT.skip = () => { UI.skip = true; hurry(); };
 function act(m) { if (!m || !myTurn()) return; const S = UI.sel; if (S && S.own && m === S.go || S && S.own && m.s === S.x && m.t !== 'ans') m = Object.assign({}, m, { pay: { cards: S.pay, coins: S.coins } }); UI.sel = null; try { GX.buzz && GX.buzz(12); } catch (x) { } closeSlip(); doMove(m); }
