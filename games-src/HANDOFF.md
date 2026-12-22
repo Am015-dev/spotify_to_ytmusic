@@ -2,6 +2,7 @@
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
 ## 22 Dec 18:27 UTC
+- Basileia: owner wants paper craft with comic humour (18:26). Art worker started: two screens first (gloamwar/proof/paper/sheet.jpg), send them to him; the order-and-clarity worker runs beside it.
 - READY by their workers and looked at by me (first screens and pictures, not played): crown-city-smash, emberclimb, onyx-atelier, rampart-and-vine, sands-of-qamar, short-fuse, stitchwise.
   Sheet sent to the owner 18:27; publish what he names: per game build (staged), --approve-visual, then --deploy a few at a time, DEPLOYS.md, add-update.py.
 - READY by their workers but the first game hides the table: twin-thrones, eternal-decks, shipwreck-isle (and check vale): worker "first game shows the whole table" since 18:23.
