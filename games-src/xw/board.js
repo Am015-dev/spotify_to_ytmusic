@@ -11,16 +11,17 @@ const net=()=>typeof NET!=='undefined'&&NET.on;
 const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO]};
 const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',EH:'⇆',DD:'⤺',JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
 const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',EH:'Roll',skip:'Skip'};
+const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',skip:'do nothing'};   // what it gives, in a few words
 const off=/[?&]bf=0/.test(location.search||'');// ?bf=0: the older dock interface
 function want(){return !off&&!!(window.PHN&&PHN.on&&(!PHN.land||(typeof tutOn==='function'&&tutOn()))&&v3())}   // the lesson keeps the board-first layer in landscape too: every step points at the board
 function playing(){return !!G&&!UI.info&&UI.build==null&&!UI.rules&&!UI.stats&&!(G.phase==='plan'&&UI.pass!=null&&UI.pass!==planSide()&&planSide()>=0&&bothHuman())}
 const mineS=s=>!!s&&isHuman(s.side)&&(!net()||s.side===NET.mySide);
 const me=()=>{const k=soloSide();return k>=0?k:(planSide()>=0?planSide():0)};
 // ---- DOM ----
-let ov,svg,lay,bar,hint,btns,dice,top,ban,fing;
+let ov,svg,lay,bar,hint,btns,dice,top,ban,fing,again;
 function build(){if(ov)return;const st=$('stage');if(!st)return;ov=document.createElement('div');ov.id='bf';
-  ov.innerHTML='<svg id="bfsvg" aria-hidden="true"></svg><div id="bfl"></div><div id="bftop" aria-live="polite"></div><div id="bfdice" hidden></div><div id="bfban" hidden></div><div id="bffing" hidden aria-hidden="true">👆</div><div id="bfbar"><p id="bfhint" aria-live="polite"></p><div id="bfbtns"></div></div>';
-  st.appendChild(ov);svg=$('bfsvg');lay=$('bfl');bar=$('bfbar');hint=$('bfhint');btns=$('bfbtns');dice=$('bfdice');top=$('bftop');ban=$('bfban');fing=$('bffing');
+  ov.innerHTML='<svg id="bfsvg" aria-hidden="true"></svg><div id="bfl"></div><div id="bftop" aria-live="polite"></div><div id="bfdice" hidden></div><button id="bfagain" type="button" data-bf="again" hidden>↻ Show again</button><div id="bfban" hidden></div><div id="bffing" hidden aria-hidden="true">👆</div><div id="bfbar"><p id="bfhint" aria-live="polite"></p><div id="bfbtns"></div></div>';
+  st.appendChild(ov);svg=$('bfsvg');lay=$('bfl');bar=$('bfbar');hint=$('bfhint');btns=$('bfbtns');dice=$('bfdice');top=$('bftop');ban=$('bfban');fing=$('bffing');again=$('bfagain');
   ov.addEventListener('click',onClick);ov.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-bf],[data-bfm],[data-bfship],[data-bfa],[data-bfarg],[data-bfw],[data-bfq]');BF.pd=t?{t,x:e.clientX,y:e.clientY,at:performance.now()}:null},true);ov.addEventListener('pointerup',e=>{const d=BF.pd;BF.pd=null;if(d&&!document.body.contains(d.t)&&d.t.dataset&&d.t.dataset.bfq!=null&&performance.now()-d.at<=700){const n=ov.querySelector('[data-bfq="'+d.t.dataset.bfq+'"]');if(n&&n.classList.contains('pick')){e.preventDefault();n.click()}return}if(!d||!document.body.contains(d.t)||performance.now()-d.at>700||Math.hypot(e.clientX-d.x,e.clientY-d.y)>14)return;const u=document.elementFromPoint(e.clientX,e.clientY);if(u&&d.t.contains(u))return;BF.pdHit=d.t;BF.pdSup=performance.now();setTimeout(()=>{if(BF.pdHit===d.t){BF.pdHit=null;d.t.click()}},0)},true);requestAnimationFrame(loop)}
 // ---- projection ----
 function px(x,y,h){const v=W(x,y,h||0).project(V3.camera);const c=V3.r.domElement;return [(v.x+1)/2*c.clientWidth,(1-v.y)/2*c.clientHeight,v.z]}
@@ -29,26 +30,28 @@ function shipR(s){V3.camera.updateMatrixWorld();const a=px(s.x,s.y),f=fwd(s.h),b
 function shownXY(s){const m=V3.ships[s.id];if(!m)return {x:s.x,y:s.y};return {x:m.position.x*10,y:MAT-m.position.z*10}}
 // ---- camera: frame the points that matter, inside the part of the board that is not under the bars ----
 function rayGround(sx,sy){const c=V3.r.domElement;const v=new THREE.Vector2(sx/c.clientWidth*2-1,-(sy/c.clientHeight)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,V3.camera);const p=new THREE.Vector3();return rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),p)?p:null}
-function fit(pts,minW,side,topPad,botPad){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
-  const tp=topPad||64,bt=(bar?bar.offsetHeight:70)+46+(botPad||0),sd=(side||12)+(WIDE()?Wd*.17:0);minW=minW||230;
+// the part of the screen the mat gets: the same through a whole battle, whatever the tray, the dial or the caption need right now
+const rows=s=>{const v=dialOf(s).map(m=>m.s);return Math.max(...v)-Math.min(...v)+1};
+function reserve(){if(WIDE())return 104;const my=alive().filter(mineS);return Math.max(290,82+47*Math.max(1,...my.map(rows)))}
+const les=()=>typeof GXST!=='undefined'&&!!GXST.active();
+const dockTop=()=>R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;   // the lesson card above the board
+function fit(pts,minW){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
+  const dh=dockTop();
+  const tp=Math.max(WIDE()?14:48,dh+6),bt=Math.min(reserve(),Ht*.5),sd=6+(WIDE()?Wd*.165:0);
   let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);d=Math.min(d,p.y);e=Math.max(e,p.y)}
-  if(b-a<minW){const m=(a+b)/2;a=m-minW/2;b=m+minW/2}if(e-d<minW){const m=(d+e)/2;d=m-minW/2;e=m+minW/2}
+  const grow=(l,h)=>{const w=Math.min(MAT,Math.max(minW,h-l)),m=Math.max(w/2,Math.min(MAT-w/2,(l+h)/2));return [m-w/2,m+w/2]};[a,b]=grow(a,b);[d,e]=grow(d,e);
   const box=[{x:a,y:d},{x:b,y:d},{x:a,y:e},{x:b,y:e}];C.tx=S3((a+b)/2);C.tz=S3(MAT-(d+e)/2);
-  for(let i=0;i<14;i++){placeCam();cam.updateMatrixWorld();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of box){const q=px(p.x,p.y);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
-    const k=Math.max((x1-x0)/(Wd-2*sd),(y1-y0)/(Ht-tp-bt));C.dist=Math.max(34,Math.min((V3.fitDist||122)*1.3,C.dist*Math.pow(k,.85)));
-    placeCam();cam.updateMatrixWorld();const g0=rayGround(Wd/2,tp+(Ht-tp-bt)/2);if(g0){C.tx+=S3((a+b)/2)-g0.x;C.tz+=S3(MAT-(d+e)/2)-g0.z}if(Math.abs(k-1)<.015&&i>2)break}
-  C.tx=Math.max(-6,Math.min(97.4,C.tx));C.tz=Math.max(-6,Math.min(97.4,C.tz));
-  if(ANIM&&!reduceMotion())V3.ez={from,t0:performance.now(),dur:520};else V3.ez=null}
-const LOW=()=>innerHeight<620;/* a short phone frames the chosen move only, so the ship stays big */
+  for(let i=0;i<24;i++){placeCam();cam.updateMatrixWorld();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of box){const q=px(p.x,p.y);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+    const k=Math.max((x1-x0)/(Wd-2*sd),(y1-y0)/(Ht-tp-bt));C.dist=Math.max(34,Math.min(900,C.dist*Math.pow(k,.85)));
+    placeCam();cam.updateMatrixWorld();const g0=rayGround((x0+x1)/2,(y0+y1)/2),g1=rayGround(Wd/2,tp+(Ht-tp-bt)/2);if(g0&&g1){C.tx+=g0.x-g1.x;C.tz+=g0.z-g1.z}if(Math.abs(k-1)<.01&&i>3)break}
+  V3.fitDist=Math.max(C.dist,V3.fitDist||0);if(ANIM&&!reduceMotion())V3.ez={from,t0:performance.now(),dur:520};else V3.ez=null}
 const XY=s=>({x:s.x,y:s.y});
 function around(s,r){r=r||B(s)*1.2;return [{x:s.x-r,y:s.y-r},{x:s.x+r,y:s.y+r}]}
-function framePts(k){const all=alive();const pts=[];const add=a=>{for(const p of a)pts.push(p)};
-  if(k==='plan'&&BF.sel){const s=ship(BF.sel);add(around(s,B(s)*.9));alive().filter(e=>e.side!==s.side).forEach(e=>add(around(e,B(e)*1.2)));/* every living rival stays in view while aiming */dialList(s).forEach(o=>{const p=finalPose(s,B(s),o.m);add(around(p,B(s)*.75))});return dialOn()?{pts,min:200,sd:16,tp:LOW()?48:58,bp:()=>BF.dial?BF.dial.offsetHeight+6:270}:{pts,min:200,sd:30,tp:104}}
-  if(k==='action'||k==='sub'){const s=ship(G.cur);add(around(s,B(s)*1.6));if(k==='action')all.forEach(o=>add(around(o)));if(k==='sub'&&BF.sub){if(BF.sub.opts)BF.sub.opts.forEach(o=>o.p&&add(around(o.p,B(s)*.8)));if(BF.sub.targets)BF.sub.targets.forEach(id=>add(around(ship(id))))}return {pts,min:400,tp:80,sd:34,bp:k==='action'?96:0}}
-  if(k==='target'){const s=ship(G.cur);add(around(s));for(const w of weaponsFor(s))for(const t of w.targets)add(around(ship(t.id)));return {pts,min:340,tp:140,sd:50}}
-  if(k==='dice'&&G.atk){add(around(ship(G.atk.a),B(ship(G.atk.a))*1.3));add(around(ship(G.atk.d),B(ship(G.atk.d))*1.3));return {pts,min:220,sd:40,tp:64,bp:()=>dice.offsetHeight+Math.max(0,132-(bar?bar.offsetHeight:0))}}
-  if(k==='setup'&&G.q){G.q.opts.forEach(o=>o.p&&pts.push(XY(o.p)));all.forEach(s=>add(around(s)));return {pts,min:300}}
-  all.forEach(s=>add(around(s)));if(BF.wave&&BF.wave.path)BF.wave.path.forEach(p=>add(around(p,30)));return {pts,min:300,sd:26,tp:70}}
+// one framing per round: every ship and every place it can fly to. Set by the player's first tap of the round, then the camera stands still
+function roundFrame(whole){BF.frR=G.round;const pts=[{x:0,y:0},{x:MAT,y:MAT}],cl=v=>Math.max(0,Math.min(MAT,v));
+  if(!whole){pts.length=0;for(const s of alive()){const b=B(s),ps=[XY(s),...dialOf(s).map(m=>finalPose(s,b,m))];for(const p of ps)for(const q of around(p,b*.5+30))pts.push({x:cl(q.x),y:cl(q.y)})}}
+  BF.fitP=1;requestAnimationFrame(()=>{BF.fitP=0;if(G&&pts.length)fit(pts,520)})}
+function tapFrame(){if(G.phase==='plan'&&G.round>1&&BF.frR!==G.round)roundFrame()}
 // ---- what is going on ----
 function ctx(){if(!G)return 'none';if(G.winner&&!BF.wave)return 'over';
   if(UI.hold)return UI.hold.kind==='res'?'res':'note';
@@ -65,59 +68,70 @@ function ctx(){if(!G)return 'none';if(G.winner&&!BF.wave)return 'over';
 // board, its own effects, and at least 1.2 s on screen. The engine (next ship, next shot, the computer, a new round) waits until the queue is empty.
 // BF.wave is the step on screen (null = nothing is playing). A tap moves on to the next step.
 const Q=[];let stepT=0,stepN=0,then={};
-const ms1=n=>AIDELAY<200?Math.min(n,AIDELAY*3+60):Math.round(n*(UI.speed==='slow'?1.4:1));
+const ms1=n=>AIDELAY<200?Math.min(n,AIDELAY*3+60):Math.round(n*(UI.speed==='slow'?1.4:UI.speed==='fast'?.6:1));
 const nmS=s=>`<b class="${mineS(s)?'y':'e'}">${esc(shortName(s))}</b>`;
-const flyW=m=>m.s===0?'holds still':m.t==='S'?`flies straight ${m.s}`:m.t==='K'?`flips around, speed ${m.s}`:`${m.t==='B'?'banks':'turns'} ${m.d<0?'left':'right'} ${m.s}`;
-const byN=(n,side)=>G.ships.find(s=>s.name===n&&(side==null||s.side===side))||G.ships.find(s=>s.name===n);
+const flyW=m=>m.s===0?'holds still':m.t==='S'?`flies straight ${m.s}`:m.t==='K'?`flips around, speed ${m.s}`:`${m.t==='B'?'banks':'turns'} ${m.s} to its ${m.d<0?'left':'right'}`;   // as seen from the pilot's own seat
+// a name can be shared by two pilots: prefer the ones the log line was about (ids)
+const byN=(n,side,ids)=>{const L=G.ships.filter(s=>s.name===n),M=side==null?L:L.filter(s=>s.side===side),P=M.length?M:L;return P.find(s=>(ids||[]).includes(s.id))||P[0]};
+// the first stress a player ever sees is explained, and stays 5 s
+function firstStress(){try{if(localStorage.getItem('na_stress'))return false;localStorage.setItem('na_stress','1');return true}catch(e){return false}}
 // the battle log line as a caption of at most 8 words; null = nothing to show
-function caption(side,t){let m;const S=n=>{const s=byN(n,side);return s?nmS(s):esc(n)},O=n=>{const s=byN(n,1-side)||byN(n);return s?nmS(s):esc(n)};const id=n=>(byN(n,side)||{}).id,oid=n=>(byN(n,1-side)||byN(n)||{}).id;
-  const faces=x=>x.replace(/(\d+) (hit|crit|evade)\b/g,(q,n,f)=>n+' '+(f==='evade'?'dodge':f)+(n==='1'?'':'s')).replace(/,? ?\d+ blank/,'').replace(/^, /,'')||'all blank';
+function caption(side,t,ids){const bn=(n,k)=>byN(n,k,ids);let m;const S=n=>{const s=bn(n,side);return s?nmS(s):esc(n)},O=n=>{const s=bn(n,1-side)||bn(n);return s?nmS(s):esc(n)};const id=n=>(bn(n,side)||{}).id,oid=n=>(bn(n,1-side)||bn(n)||{}).id;
+  const faces=x=>x.replace(/(\d+) (hit|crit|evade|focus)\b/g,(q,n,f)=>n+' '+(f==='evade'?'dodge':f==='focus'?'eye':f)+(n==='1'?'':'s')).replace(/,? ?\d+ blank/,'').replace(/^, /,'')||'all blank';
   if(/^(Round|End of round|All dials|Asteroids|Timed)/.test(t))return null;
   if(/^Combat: /.test(t))return {h:'Combat: the best pilot shoots first'};
   if(m=t.match(/^(.+) focuses\.$/))return {h:`${S(m[1])} takes ${tok('focus')} Focus`,a:id(m[1])};
   if(m=t.match(/^(.+) readies an evade\.$/))return {h:`${S(m[1])} takes ${tok('evade')} Evade`,a:id(m[1])};
   if(m=t.match(/^(.+) locks onto (.+)\.$/))return {h:`${S(m[1])} ${tok('lock')} locks onto ${O(m[2])}`,a:id(m[1]),d:oid(m[2])};
-  if(m=t.match(/^(.+) holds its course\.$/))return {h:`${S(m[1])} takes no action`,a:id(m[1])};
+  if(/ holds its course\.$/.test(t))return null;
   if(m=t.match(/^(.+) bumps into (.+) and skips/))return {h:`${S(m[1])} bumps ${O(m[2])}: no action`,a:id(m[1]),d:oid(m[2])};
   if(m=t.match(/^(.+) is stressed and can't take/))return {h:`${S(m[1])} is ${tok('stress')} stressed: no action`,a:id(m[1])};
-  if(m=t.match(/^(.+) flies a red maneuver/))return {h:`Hard move: ${S(m[1])} takes ${tok('stress')} stress`,a:id(m[1])};
+  if(m=t.match(/^(.+) flies a red maneuver/))return firstStress()?{h:`${tok('stress')} Stress: no actions until a green move`,a:id(m[1]),ms:5000}:{h:`Hard move: ${S(m[1])} takes ${tok('stress')} stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies a green maneuver and clears/))return {h:`Easy move: ${S(m[1])} clears ${tok('stress')} stress`,a:id(m[1])};
   if(m=t.match(/^(.+) (?:lands on|flies through) an asteroid: rolls (\w+)/))return {h:`${S(m[1])} hits a rock: ${m[2]==='hit'?'1 damage':m[2]==='crit'?'critical damage':'no damage'}`,a:id(m[1])};
   if(m=t.match(/^(.+) flies off the battlefield/))return {h:`${S(m[1])} flew off the mat: lost`,a:id(m[1])};
   if(m=t.match(/^(.+) is destroyed!/))return {h:`${S(m[1])} is destroyed!`,a:id(m[1])};
-  if(m=t.match(/^(.+) fires .*at (.+?) \(range/)){const s=byN(m[1],side),d=byN(m[2],1-side);return {h:`${S(m[1])} shoots at ${O(m[2])}`,a:s&&s.id,d:d&&d.id,shot:1,ms:1900}}
+  if(m=t.match(/^(.+) fires .*at (.+?) \(range/)){const s=bn(m[1],side),d=bn(m[2],1-side);return {h:`${S(m[1])} shoots at ${O(m[2])}`,a:s&&s.id,d:d&&d.id,shot:1,ms:1900}}
   if(m=t.match(/^(.+) rolls \d+ defense dic?e: (.+)\.$/)||t.match(/^(.+) rolls \d+ defense die: (.+)\.$/))return {h:`${S(m[1])} dodges: ${faces(m[2])}`,a:null,d:id(m[1]),shot:1,ms:1900};
   if(m=t.match(/^(.+) jinks: /))return {h:`${S(m[1])} turns 1 eye into a dodge`,a:id(m[1]),shot:1};
   if(m=t.match(/^(.+) spends focus: (.+)\.$/))return {h:`${S(m[1])} uses ${tok('focus')} focus: ${faces(m[2].replace(/,? ?\d+ focus/,''))}`,a:id(m[1]),shot:1};
   if(m=t.match(/^(.+) spends an evade token/))return {h:`${S(m[1])} uses ${tok('evade')} Evade: 1 more dodge`,a:id(m[1]),shot:1};
   if(m=t.match(/^(.+) (?:spends its lock and )?rerolls \d+ \w+: (.+)\.$/))return {h:`${S(m[1])} rerolls: ${faces(m[2])}`,a:id(m[1]),shot:1,ms:1700};
   if(m=t.match(/^(.+) suffers a critical hit: ([^.]+)\./))return {h:`${S(m[1])}: critical hit, ${esc(m[2])}`,a:id(m[1])};
-  const s=G.ships.find(x=>t.startsWith(x.name)&&x.side===side)||G.ships.find(x=>t.startsWith(x.name));const rest=(s?t.slice(s.name.length):t).split(/[.;:(]/)[0].trim();
+  const s=G.ships.find(x=>t.startsWith(x.name)&&x.side===side&&(ids||[]).includes(x.id))||G.ships.find(x=>t.startsWith(x.name)&&x.side===side)||G.ships.find(x=>t.startsWith(x.name));const rest=(s?t.slice(s.name.length):t).split(/[.;:(]/)[0].trim();
   if(rest.split(/\s+/).length>7)return s?{h:'',a:s.id}:null;return {h:s?nmS(s)+(/^['’]/.test(rest)?'':' ')+esc(rest):esc(rest),a:s&&s.id}}
-{const o=lg;lg=function(side,t){o(side,t);if(G&&G.round>=1)fx('say',{side,t})}}   // the log line travels with the effects, so both keep their order (and reach the other player online)
+{const o=lg;lg=function(side,t){o(side,t);if(G&&G.round>=1)fx('say',{side,t,ids:[G.cur].concat(G.atk?[G.atk.a,G.atk.d]:[])})}}   // the log line travels with the effects, so both keep their order (and reach the other player online)
 function dropOld(){if(BF.wave&&BF.wave.g!==G){clearTimeout(stepT);BF.wave=null;Q.length=0;then={};BF.skipAll=false;tapOn(false)}}
 function capture(){dropOld();if(!UI.fx.length)return;const L=UI.fx.splice(0);const R=UI.results[0];
   if(G.round<1){L.forEach(f=>{if(f.k!=='say')UI.fx.push(f)});return}
   const out=[];const fxs=L.filter(f=>f.k!=='say');
   if(R&&BF.resT!==R.t&&R.r===G.round&&L.some(f=>f.k==='say'&&/ hits | evades | is hit by /.test(f.t))){BF.resT=R.t;out.push({R,fx:fxs,a:R.a,d:R.d,ms:2600,h:resWords(R)})}   // the outcome of a shot is one step, with everything it caused
   else for(const f of L){let cur=out[out.length-1];
-    if(f.k==='move'&&f.m){const s=ship(f.id);if(!s)continue;out.push({fx:[f],a:f.id,path:f.path,ms:1900,h:`${nmS(s)} ${flyW(f.m)}`});continue}
+    if(f.k==='move'&&f.m){const s=ship(f.id);if(!s)continue;out.push({fx:[f],a:f.id,path:f.path,ms:2950,h:`${nmS(s)} ${flyW(f.m)}`});continue}
     if(f.k==='move'){const p=[...out,...Q].find(x=>x.path&&x.a===f.id);if(p){const mv=p.fx.find(x=>x.k==='move');mv.path=mv.path.concat(f.path.slice(1));continue}
-      const s=ship(f.id);const h=`${nmS(s)} ${f.roll?'rolls sideways':'boosts forward'}`;if(cur&&cur.a===f.id&&!cur.path){cur.fx.push(f);cur.path=f.path;cur.h=h;cur.ms=1600}else out.push({fx:[f],a:f.id,path:f.path,ms:1600,h});continue}
-    if(f.k==='say'){const c=caption(f.side,f.t);if(c)out.push(Object.assign({fx:[],ms:1500},c));continue}
+      const s=ship(f.id);const h=`${nmS(s)} ${f.roll?'rolls sideways':'boosts forward'}`;if(cur&&cur.a===f.id&&!cur.path){cur.fx.push(f);cur.path=f.path;cur.h=h;cur.ms=2600}else out.push({fx:[f],a:f.id,path:f.path,ms:2600,h});continue}
+    if(f.k==='say'){const c=caption(f.side,f.t,f.ids);if(c)out.push(Object.assign({fx:[],ms:1500},c));continue}
     if(cur)cur.fx.push(f);else out.push({fx:[f],a:null,ms:0,h:''})}
   V3.keep=V3.keep||{};
   for(const s of out){if(s.path){const p0=s.path[0];if(!V3.anim[s.a]||V3.anim[s.a].dur<1e9)V3.anim[s.a]={path:[p0,p0],t0:performance.now(),dur:1e9}}   // the ship waits where it was until its step
     for(const f of s.fx)if(f.k==='boom')V3.keep[f.id]=1;s.g=G;s.n=++stepN;s.ms=s.h||s.R?ms1(Math.max(1200,s.ms)):0;Q.push(s)}
   if(!BF.wave)nextStep()}
 function nextStep(){clearTimeout(stepT);const s=Q.shift();if(!s||s.g!==G){Q.length=0;BF.wave=null;const t=then;then={};if(!s)for(const k in t)t[k]();return}
+  if(BF.skipAll&&rivalStep(s))s.ms=1;if(!s.replay&&rivalStep(s)){if(BF.hg!==G)forget();BF.hist.push({path:s.path,h:s.h,a:s.a,d:s.d,R:s.R,ms:s.ms,shot:s.shot});if(s.path&&s.a)BF.chg.push({id:s.a,path:s.path})}
   BF.wave=s;s.t0=performance.now();BF.flyUntil=s.t0+s.ms;BF.capAt=s.t0;(BF.capLog=BF.capLog||[]).push({n:s.n,h:s.h,t:s.t0,ms:s.ms,R:!!s.R});if(BF.capLog.length>60)BF.capLog.shift();
-  const go=()=>{if(BF.wave!==s||s.gone)return;s.gone=1;for(const f of s.fx){if(f.k==='move')f.dur=Math.max(1,Math.min(1100,s.ms*.6));if(f.k==='boom'&&V3.keep)delete V3.keep[f.id];UI.fx.push(f)}try{drainFx()}catch(e){console.error(e)}};
+  const go=()=>{if(BF.wave!==s||s.gone)return;s.gone=1;for(const f of s.fx){if(f.k==='move')f.dur=Math.max(1,Math.min(1100,s.ms*.37));if(f.k==='boom'&&V3.keep)delete V3.keep[f.id];UI.fx.push(f)}try{drainFx()}catch(e){console.error(e)}};
   s.go=go;if(!rivalStep(s))BF.skipAll=false;const lead=s.path&&ANIM&&!reduceMotion()?Math.min(450,s.ms*.25):0;if(lead)setTimeout(go,lead);else go();stepT=setTimeout(waits(s)?()=>{if(BF.wave===s){s.wait=1;tapOn(true)}}:done,s.ms)}
 const rivalStep=s=>{const x=ship(s.R?s.R.a:s.a||s.d);return !!x&&!mineS(x)};
-const waits=s=>ANIM&&AIDELAY>=250&&!(typeof NET!=='undefined'&&NET.on)&&!bothHuman()&&!BF.skipAll&&rivalStep(s);
+const waits=s=>ANIM&&AIDELAY>=250&&!(typeof NET!=='undefined'&&NET.on)&&!bothHuman()&&!BF.skipAll&&rivalStep(s)&&(UI.speed==='tap'||(!s.replay&&hurtStop(s.R)));
+// nothing waits for a tap, except the first shot of a round that damaged one of my ships
+function hurtStop(R){if(!R||!R.dmg||!mineS(ship(R.d)))return false;const k=G.seed+'|'+G.round;if(BF.hsK!==k){BF.hsK=k;BF.hsT=R.t}return BF.hsT===R.t}
+// what the rivals did since my last move: their flights stay drawn on the mat, and "Show again" plays the steps once more
+function forget(){BF.hg=G;BF.hist=[];BF.chg=[]}
+function replay(){if(BF.wave||BF.hg!==G||!BF.hist.length)return;BF.sel=null;BF.skipAll=false;const held={};
+  for(const h of BF.hist){if(h.path&&!held[h.a]){held[h.a]=1;holdAt(h.a,h.path[0])}Q.push(Object.assign({},h,{fx:h.path?[{k:'move',id:h.a,path:h.path,dur:1}]:[],replay:1,g:G,n:++stepN,ms:Math.max(h.ms,ms1(1500))}))}nextStep();render()}
+function holdAt(id,p){V3.anim[id]={path:[p,p],t0:performance.now(),dur:1e9}}
 function tapOn(on){let el=$('bftap');if(el)el.remove();if(!on||!btns)return;el=document.createElement('div');el.id='bftap';el.innerHTML='<span>Tap to go on</span><button type="button">Skip to my turn</button>';btns.appendChild(el);if(btns._h!=null)btns._h=null;el.querySelector('button').addEventListener('click',e=>{e.stopPropagation();BF.skipAll=true;if(UI.hold)releaseHold();if(BF.wave)done()})}
-function done(){tapOn(false);clearTimeout(stepT);const s=BF.wave;if(s&&!s.gone)s.go();if(s&&s.path&&V3.anim[s.a]&&V3.anim[s.a].path){delete V3.anim[s.a]}nextStep();render()}
+function done(){tapOn(false);clearTimeout(stepT);const s=BF.wave;if(s&&!s.gone)s.go();if(s&&s.path&&V3.anim[s.a]&&V3.anim[s.a].path){delete V3.anim[s.a]}if(s&&s.replay&&s.path){const nx=Q.find(x=>x.path&&x.a===s.a);if(nx)holdAt(s.a,nx.path[0])}nextStep();render()}
 BF.skip=()=>{const s=BF.wave;if(!s||performance.now()-s.t0<300)return false;done();return true};   // a tap: this step is over, the next one starts
 function flush(){while(BF.wave||Q.length){const s=BF.wave;if(s&&!s.gone)s.go();if(s&&s.a)delete V3.anim[s.a];clearTimeout(stepT);nextStep()}}
 // the engine's own next steps wait for the queue. Each is kept once, however often it is asked for.
@@ -161,10 +175,11 @@ BF.placeCoach=function(e){if(!e||e.hidden||!ov||!(typeof v3==='function'&&v3()&&
   let best=null;for(const y of ys){const a=area(y);if(best==null||a<best[0]){best=[a,y];if(!a)break}}
   e.style.top=(best?best[1]:50).toFixed(0)+'px';clearTimeout(BF.coachT);BF.coachT=setTimeout(()=>BF.placeCoach(e),100)};
 BF.circ=()=>{const c=V3.r.domElement.getBoundingClientRect();return alive().map(s=>{const p=XY(s),q=px(p.x,p.y,1);return[q[0]+c.left,q[1]+c.top,shipR(s)]})};
-function mvLabel(m,s,deg){if(!m)return '';if(m.s===0)return '■';const a=ARROW[m.t]||['↑','↑'];return rotIco(m.d>0?a[1]:a[0],s,deg)+'<b>'+m.s+'</b>'}
+// arrows as printed on a real dial: forward is up, left is the pilot's left. The ghost on the mat shows where the move ends
+function mvLabel(m){if(!m)return '';if(m.s===0)return '■';const a=ARROW[m.t]||['↑','↑'];return rotIco(m.d>0?a[1]:a[0])+'<b>'+m.s+'</b>'}
 // ---- render: rebuild the overlay when the situation changes ----
 function legend(h){const el=document.createElement('div');el.className='bfleg';el.innerHTML=h;ov.appendChild(el);BF.leg=el}
-function clear(){if(BF.dial&&!(G&&G.phase==='plan'&&BF.sel))BF.dial.hidden=true;if(BF.leg){BF.leg.remove();BF.leg=null}BF.items=BF.items.filter(it=>{if(it.tmp)return true;it.el.remove();return false});svg.innerHTML='';BF.paths=[];BF.shot=null;BF.fing=null;if(fing)fing.hidden=true;setBtns('')}
+function clear(){if(BF.dial&&!(G&&G.phase==='plan'&&BF.sel))BF.dial.hidden=true;if(BF.leg){BF.leg.remove();BF.leg=null}BF.items=BF.items.filter(it=>{if(it.tmp)return true;it.el.remove();return false});svg.innerHTML='';BF.paths=[];BF.mark={};BF.shot=null;BF.fing=null;if(fing)fing.hidden=true;setBtns('')}
 function setBtns(h){if(btns&&btns._h!==h){btns._h=h;btns.innerHTML=h}}
 function item(html,cls,o){const el=document.createElement(o&&o.tag||'button');if(el.tagName==='BUTTON')el.type='button';el.className=cls;el.innerHTML=html;for(const k in (o&&o.data)||{})el.dataset[k]=o.data[k];if(o&&o.label)el.setAttribute('aria-label',o.label);el.style.visibility='hidden';lay.appendChild(el);const it=Object.assign({el},o||{});BF.items.push(it);return it}
 function pathW(pts,cls,h){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',cls);svg.appendChild(p);BF.paths.push({el:p,pts,h:h||.4});return p}
@@ -175,13 +190,13 @@ function ghostW(s,m,cls,solid){const b=B(s),p=finalPose(s,b,m),c=corners(p,b),f=
 let GHM=null;
 function ghost3D(){const want=BF.g3w||[];BF.g3w=[];const key=want.map(g=>g.id+':'+g.p.x.toFixed(1)+','+g.p.y.toFixed(1)+','+g.p.h.toFixed(2)).join('|');if(BF.g3k===key)return;BF.g3k=key;
   for(const o of (BF.g3||[]))if(o.parent)o.parent.remove(o);BF.g3=[];if(!v3()||typeof W!=='function')return;
-  if(!GHM)GHM=new THREE.MeshBasicMaterial({color:0xaee9ff,transparent:true,opacity:.38,depthWrite:false});
+  if(!GHM)GHM=new THREE.MeshBasicMaterial({color:0x1457d9,transparent:true,opacity:.42,depthWrite:false});
   for(const g of want){const src=V3.ships[g.id];if(!src||!src.parent||!src.userData.mdl)continue;const mdl=src.userData.mdl,c=new THREE.Group(),mc=mdl.clone(true);mc.position.copy(mdl.position);mc.rotation.copy(mdl.rotation);mc.scale.copy(mdl.scale);c.add(mc);c.traverse(o=>{if(o.isMesh){o.material=GHM;o.castShadow=false;o.receiveShadow=false}else if(o.isSprite||o.isPoints||o.isLight)o.visible=false});
     c.position.copy(W(g.p.x,g.p.y));c.rotation.y=g.p.h;c.userData.bfGhost=1;c.userData.src=src;src.parent.add(c);BF.g3.push(c)}}
 function sideCol(s){return s.side===me()?'mine':'foe'}
 function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classList.toggle('bf',on);if(!on){R.classList.remove('bf-play','bf-sheet');if(ov)ov.hidden=true;flush()}requestAnimationFrame(()=>{try{resize3D()}catch(e){}BF.key='';BF.fkey='';if(BF.on)bfRender()})}
   if(!on)return;build();if(!ov)return;ov.hidden=false;if(G&&G.winner){if(BF.overG!==G){BF.overG=G;BF.wantStats=false}if(UI.stats&&!BF.wantStats){UI.stats=false;setTimeout(render,0)}}const play=playing();R.classList.toggle('bf-play',play);
-  if(!play){R.classList.remove('bf-sheet','bf-wide');if($('bfside'))$('bfside').hidden=true;clear();BF.key='';bar.hidden=true;top.innerHTML='';top._h='';fing.hidden=true;return}bar.hidden=ctx()==='plan'&&!!BF.sel&&dialOn();/* the dial has its own Lock button: the mat gets the bar's height */
+  if(!play){R.classList.remove('bf-sheet','bf-wide');if($('bfside'))$('bfside').hidden=true;clear();BF.key='';bar.hidden=true;again.hidden=true;top.innerHTML='';top._h='';fing.hidden=true;return}bar.hidden=ctx()==='plan'&&!!BF.sel&&dialOn();/* the dial has its own Lock button: the mat gets the bar's height */
   // my ship had nobody to shoot: say so on the board, with the fix
   {const N=(UI.notes&&UI.notes[G.round])||[];for(const n of N){if(n.kind==='noshot'&&!n.bf){n.bf=1;const s=ship(n.id);if(s&&ANIM&&!UI.hold)Q.push({fx:[],a:s.id,g:G,n:++stepN,ms:ms1(1700),h:`${nmS(s)} has no enemy ahead: no shot`})}}if(Q.length&&!BF.wave)nextStep()}
   // the round summary between rounds is a board banner here, not a page of text
@@ -193,24 +208,27 @@ function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classLis
   const key=[k,G.round,G.phase,G.cur,G.q&&G.q.kid,BF.sel,BF.sub&&BF.sub.a,k==='plan'?JSON.stringify(UI.draft):'',G.atk&&[G.atk.step,(G.atk.dice||[]).join(),(G.atk.def||[]).join(),G.atk.rr&&JSON.stringify(G.atk.rr)].join('/'),UI.hold&&UI.hold.kind,alive().length,PHN.pop&&PHN.pop.kind,BF.wave&&BF.wave.n].join('|');
   const sheet=k==='ask'||(!!PHN.pop&&PHN.pop.kind==='info');R.classList.toggle('bf-sheet',sheet);
   topLine(k);
-  if(!G.atk)BF.myDice='';else if(k==='dice'&&!BF.wave&&humanTurn())BF.myDice=G.atk.a+G.atk.d+G.phase;/* my buttons make the bar taller: frame once more, so the dice tray never lies on a ship */
-  const fk=[k,BF.sel,LOW()&&BF.sel?UI.draft[BF.sel]:'',k==='fly'||k==='watch'?'':G.cur,G.round,BF.sub&&BF.sub.a,G.atk&&G.atk.a+G.atk.d,BF.myDice,k==='fly'&&BF.wave.path?BF.wave.n:''].join('|');if(fk!==BF.fkey&&k!=='res'&&k!=='note'){BF.fkey=fk;BF.fitP=1;requestAnimationFrame(()=>{BF.fitP=0;if(!G)return;const f=framePts(k==='sub'?'sub':k),dh=R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;fit(f.pts,f.min,f.sd,f.tp+dh,typeof f.bp==='function'?f.bp():f.bp)})}
+  {const dh=dockTop();if(BF.dhS!==G.seed){BF.dhS=G.seed;BF.dh=0}if(dh>(BF.dh||0)+12)BF.dh=dh;const fk=[G.seed,G.ships.length,BF.dh].join('|');if(fk!==BF.fkey){BF.fkey=fk;roundFrame(G.round<2&&!les())}}
   if(key===BF.key)return;BF.key=key;clear();dice.hidden=true;
   BF.fingT=null;
   if(k==='brief')briefUI();else if(k==='setup')setupUI();else if(k==='plan')planUI();else if(k==='action'||k==='sub')actionUI(s);else if(k==='target')targetUI(s);
-  else if(k==='dice')diceUI();else if(k==='res')resUI();else if(k==='note')noteUI();else if(k==='over')overUI();else if(k==='ask')askUI();else if(k==='fly')stepUI();else watchUI(s);try{ghost3D()}catch(e){console.error(e)}}
+  else if(k==='dice')diceUI();else if(k==='res')resUI();else if(k==='note')noteUI();else if(k==='over')overUI();else if(k==='ask')askUI();else if(k==='fly')stepUI();else watchUI(s);trails(k);try{ghost3D()}catch(e){console.error(e)}}
+function trails(k){if(BF.hg!==G)forget();for(const c of BF.chg){if(BF.wave&&BF.wave.a===c.id||!ship(c.id).alive)continue;const p0=c.path[0],q=corners(p0,B(ship(c.id))*.5);pathW(c.path,'bfp trail');pathW(q.concat([q[0]]),'bfp trail st');if(!BF.mark[c.id])BF.mark[c.id]='#e0304a'}
+  again.hidden=!(BF.hist.length&&!BF.wave&&!UI.hold&&!BF.sel&&(k==='plan'||k==='action'||k==='target'||k==='dice'&&WIDE()&&humanTurn()));again.style.top=WIDE()?'':(ov.clientHeight-Math.min(reserve(),ov.clientHeight*.5)+4)+'px'}
 // wide screens: each player's mat lies beside the board with a card per ship (picture, hull, shields, dice, tokens); tap a card for the full one
 const WIDE=()=>innerWidth>=1200&&innerWidth>innerHeight*1.4;
-function sideMats(){let e=$('bfside');const on=WIDE();R.classList.toggle('bf-wide',on);if(!on){if(e)e.hidden=true;return}
-  if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;
+function sideMats(k){let e=$('bfside');const wide=WIDE();R.classList.toggle('bf-wide',wide);const on=wide||!!G&&(k==='target'||k==='fly'||k==='watch'||k==='sub'||k==='plan'&&!BF.sel)&&!PHN.pop;   // on a phone the pilot cards lie in the tray whenever the dial, the dice or the actions do not need it
+  if(!on){if(e)e.hidden=true;return}
+  if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;e.className=wide?'':'strip';if(!wide)e.style.maxHeight=(reserve()-(bar?bar.offsetHeight:90)-6)+'px',e.style.setProperty('--y',G.ships.filter(s=>s.side===me()).length),e.style.setProperty('--e',G.ships.filter(s=>s.side!==me()).length);
   const k0=me(),card=s=>{const art=typeof paintedShip==='function'&&paintedShip(s),hp=Math.max(0,s.hull-hullDmg(s)),tk=[s.stress?tok('stress')+s.stress:'',s.focus?tok('focus')+s.focus:'',s.evade?tok('evade')+s.evade:'',s.tl&&ship(s.tl)?tok('lock')+esc(shortName(ship(s.tl))):''].filter(Boolean).join(' ');
-    return `<button type="button" class="scard${s.alive?'':' dead'}${G.cur===s.id&&G.phase!=='plan'?' on':''}" data-card-ship="${s.id}" aria-label="${esc(s.name)}: open the ship card"><b>${esc(shortName(s))}</b>${art?`<img src="${art}" alt="">`:''}<span>${s.alive?`${tok('hull')}${hp}/${s.hull}${s.shMax?` ${tok('shield')}${s.sh}/${s.shMax}`:''}`:'destroyed'}</span><span>${die('hit','atk')}${primary(s)} ${die('evade','def')}${agility(s)} <small>skill ${psOf(s)}</small></span>${tk?`<span>${tk}</span>`:''}</button>`};
+    return `<button type="button" class="scard${s.alive?'':' dead'}${G.cur===s.id&&G.phase!=='plan'?' on':''}" data-card-ship="${s.id}" aria-label="${esc(s.name)}: open the ship card"><b>${esc(shortName(s))}</b>${wide&&art?`<img src="${art}" alt="">`:''}<span>${s.alive?`${tok('hull')}${hp}/${s.hull}${s.shMax?` ${tok('shield')}${s.sh}/${s.shMax}`:''}`:'destroyed'}</span><span>${die('hit','atk')}${primary(s)} ${die('evade','def')}${agility(s)} <small>skill ${psOf(s)}</small></span>${tk?`<span>${tk}</span>`:''}</button>`};
   const h=[k0,1-k0].map((k,i)=>`<section class="${i?'e':'y'}"><h3>${i?'Rival':mineS({side:k0})?'You':'Side 1'}</h3>${G.ships.filter(s=>s.side===k).map(card).join('')}</section>`).join('');if(e._h!==h){e._h=h;e.innerHTML=h}}
-function topLine(k){sideMats();if(!G||G.round<1){top.innerHTML='';top._h='';return}const k0=me();
+function topLine(k){sideMats(k);if(!G||G.round<1){top.innerHTML='';top._h='';return}const k0=me();
   const n=side=>alive().filter(s=>s.side===side).length,sum=(side,f)=>alive().filter(s=>s.side===side).reduce((a,s)=>a+f(s),0);
   const mat=(side,c,l)=>`<span class="mat ${c}"><em>${l}</em>${ICO['🛩']}<b title="ships left">${n(side)}</b>${tok('hull')}<i data-v="hull">${sum(side,s=>Math.max(0,s.hull-hullDmg(s)))}</i>${tok('shield')}<i data-v="shield">${sum(side,s=>s.sh)}</i></span>`;
   const h=mat(k0,'y',mineS({side:k0})?'You':'Side 1')+mat(1-k0,'e','Rival');if(top._h!==h){top._h=h;top.innerHTML=h}}
 // ---- the guided first game: a ghost finger shows the one thing to tap ----
+const GOLD='#ffb400';
 function finger(el){BF.fing=(guided()||(typeof TUT!=='undefined'&&TUT.coach&&typeof tutStaged==='function'&&tutStaged()))&&el?el:null}
 // ---- screens ----
 function briefUI(){const k0=me();const foe=G.ships.filter(s=>s.side!==k0).length;setHint('');banner(`<div data-keep><b class="na-gt">Destroy ${foe===1?'the enemy ship':'every enemy ship'} to win.</b><ul class="na-goal"><li>Pick a secret move for each ship.</li><li>Fly, then shoot enemies in front of you.</li><li>Hits break shields first, then the hull.</li></ul><span>You start at the bottom.</span></div>`,1e9);
@@ -220,14 +238,14 @@ function setupUI(){const q=G.q;const rock=q.key==='rock';setHint(rock?'Tap a squ
   setBtns(`<button class="btn big" data-a="autoplace">✨ Auto-place all</button>`)}
 function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draft={};UI.draftR=G.round;UI.sugCache=null}/* a new round starts with no move set: last round's move must never stay pre-picked (it flew newcomers into rocks and off the mat) */const ps=planSide();const my=alive().filter(s=>s.side===ps);const all=my.every(s=>UI.draft[s.id]!=null);
   if(BF.sel&&!my.some(s=>s.id===BF.sel))BF.sel=null;
-  for(const s of my){const pk=UI.draft[s.id];if(pk!=null&&s.id!==BF.sel){const m=dialOf(s)[pk];pathW(tplPoints(s,B(s),m,4),'bfp set '+exColor(s,m).c);const gp=ghostW(s,m,exColor(s,m).c,true),lp=add(gp,mul(leftOf(gp.h),B(s)*1.05));item(mvLabel(m,s),'bfm small set '+exColor(s,m).c,{x:lp.x,y:lp.y,data:{bfship:s.id},label:s.name+': '+mvWords(m)})}
-    if(s.id!==BF.sel){const it=item('','bfring'+(pk==null?' need':' done'),{ship:s.id,data:{bfship:s.id},label:s.name+(pk==null?': plan its move':': change its move'),ring:true});if(pk==null&&!BF.fingT){BF.fingT=it.el}}}
+  for(const s of my){const pk=UI.draft[s.id];if(pk!=null&&s.id!==BF.sel){const m=dialOf(s)[pk];pathW(tplPoints(s,B(s),m,4),'bfp set '+exColor(s,m).c);const gp=ghostW(s,m,exColor(s,m).c,true),lp=add(gp,mul(leftOf(gp.h),B(s)*1.05));item(mvLabel(m),'bfm small set '+exColor(s,m).c,{x:lp.x,y:lp.y,data:{bfship:s.id},label:s.name+': '+mvWords(m)})}
+    if(s.id!==BF.sel){const it=item('','bfring'+(pk==null?' need':' done'),{ship:s.id,data:{bfship:s.id},label:s.name+(pk==null?': plan its move':': change its move'),ring:true});if(pk==null)BF.mark[s.id]=GOLD;if(pk==null&&!BF.fingT){BF.fingT=it.el}}}
   if(BF.sel&&dialOn()){dialPlan(ship(BF.sel));return}
   if(BF.sel){const s=ship(BF.sel);const b=B(s),d=dialOf(s),sug=(UI.hints||(typeof tutStaged==='function'&&tutStaged()))?suggestDial(s):-1,pick=UI.draft[s.id];
     d.forEach((m,i)=>{const c=exColor(s,m).c;if(c==='r'&&s.stress)return;const tp=tplPoints(s,b,m,4);pathW(tp,'bfp '+c+(pick===i?' on':'')+(sug===i&&pick==null?' sug':''));
-      const p=finalPose(s,b,m);if(pick===i||(pick==null&&sug===i)||m.t==='K')ghostW(s,m,c+(pick===i?' on':''),pick===i);const om=offBoard(p,b),rk=rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,p).length>0}catch(e){}const it=item(mvLabel(m,s)+(sug===i?'<em class="st">★</em>':'')+(om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':'')+(aim?`<em class="tg">${SHOOT}</em>`:''),'bfm '+c+(pick===i?' on':'')+(sug===i?' sug':'')+(rk||offBoard(p,b)?' danger':''),{x:pick===i?p.x+leftOf(p.h).x*b*1.05:p.x,y:pick===i?p.y+leftOf(p.h).y*b*1.05:p.y,data:{bfm:i},label:mvWords(m)+(sug===i?', suggested':'')+(om?', leaves the mat: the ship is destroyed':rk?', hits an asteroid':'')+(aim?', ends with an enemy in your sights':''),relax:true});
+      const p=finalPose(s,b,m);if(pick===i||(pick==null&&sug===i)||m.t==='K')ghostW(s,m,c+(pick===i?' on':''),pick===i);const om=offBoard(p,b),rk=rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,p).length>0}catch(e){}const it=item(mvLabel(m)+(sug===i?'<em class="st">★</em>':'')+(om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':'')+(aim?`<em class="tg">${SHOOT}</em>`:''),'bfm '+c+(pick===i?' on':'')+(sug===i?' sug':'')+(rk||offBoard(p,b)?' danger':''),{x:pick===i?p.x+leftOf(p.h).x*b*1.05:p.x,y:pick===i?p.y+leftOf(p.h).y*b*1.05:p.y,data:{bfm:i},label:mvWords(m)+(sug===i?', suggested':'')+(om?', leaves the mat: the ship is destroyed':rk?', hits an asteroid':'')+(aim?', ends with an enemy in your sights':''),relax:true});
       if(sug===i&&(pick==null||(pick!==sug&&typeof tutStaged==='function'&&tutStaged())))BF.fingT=it.el});
-    item('','bfring sel',{ship:s.id,ring:true,tag:'div'});legend('<b class="g">●</b> easy <b class="r">●</b> hard · '+SHOOT+' enemy ahead · <b class="rk">!</b> rock · <b class="rk">off mat!</b> lost');
+    BF.mark[s.id]=GOLD;legend('<b class="g">●</b> easy <b class="r">●</b> hard · '+SHOOT+' enemy ahead · <b class="rk">!</b> rock · <b class="rk">off mat!</b> lost');
     setHint(pick==null?`Tap where ${esc(shortName(s))} flies`:all?'Ready? Tap <b>Fly</b>':'Tap your next ship')}
   else setHint(all?'Ready? Tap <b>Fly</b>':`Round ${G.round}: tap ${my.length>1?'a glowing':'your'} ship`);
   setBtns(`<button class="btn" data-bf="auto" aria-label="Suggested moves for every ship">★ Auto</button><button class="btn primary big" data-bf="fly" ${all?'':'disabled'}>Fly ▶</button>`);
@@ -235,43 +253,41 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
 // ---- the secret dial: a grid of the moves (row = speed). Nothing is picked for you; a picked move is shown on the mat with what it gives and what it risks ----
 const AIM='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.2"/><path d="M8 1.5v4M8 10.5v4M1.5 8h4M10.5 8h4"/></svg>';   // a rival would be in my arc: gold, like the arc and the outline on the mat
 function dialOn(){return !/[?&]dial=0/.test(location.search||'')&&!(typeof tutOn==='function'&&tutOn())&&!(typeof tutStaged==='function'&&tutStaged())}
-function dialList(s){const dk=m=>m.s*10+(m.t==='K'?5:m.t==='S'?2:m.t==='B'?(m.d<0?1:3):(m.d<0?0:4));return dialOf(s).map((m,i)=>({m,i})).filter(o=>!(exColor(s,o.m).c==='r'&&s.stress)).sort((a,b)=>dk(a.m)-dk(b.m))}
+function dialList(s){const dk=m=>m.s*10+(m.t==='K'?5:m.t==='S'?2:m.t==='B'?(m.d<0?1:3):(m.d<0?0:4));return dialOf(s).map((m,i)=>({m,i,no:exColor(s,m).c==='r'&&!!s.stress})).sort((a,b)=>dk(a.m)-dk(b.m))}
 function dialPick(i){UI.draft[BF.sel]=i;sfx('click');try{GX.buzz(8)}catch(e){}render()}
 function dialEl(){if(BF.dial)return BF.dial;const el=document.createElement('div');el.id='bfdial';el.hidden=true;el.innerHTML='<div class="dwin" aria-live="polite"></div><div class="dface"></div>';ov.appendChild(el);BF.dial=el;
-  el.querySelector('.dface').addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.ditem');if(it&&BF.sel&&BF.dlist)dialPick(BF.dlist[+it.dataset.k].i)});return el}
+  el.querySelector('.dface').addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.ditem');if(!it||!BF.sel||!BF.dlist)return;const o=BF.dlist[+it.dataset.k];if(o.no){el.querySelector('.dwd').innerHTML=`<b class="bad">Stressed: no red moves</b><span>Fly a green move first.</span>`;return}dialPick(o.i)});return el}
 // what a move gives and risks, measured against the rivals where they stand now: [class, words] per line
 function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,m))return [['bad','Off the mat: ship lost']];const a=inArcOf(s,p),t=arcsOnMe(s,p);
   return [rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['','No rival ahead: no shot'],
     c==='r'?['bad','Hard move: stress, no action']:c==='g'&&s.stress?['ok','Easy move: clears stress']:t.length?['bad',t.length>1?t.length+' rivals can shoot you':shortName(t[0].e)+' can shoot you']:['ok','No rival can shoot you']]}
-function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i).join(',')+'@'+Math.round(shipDeg(s)/5);BF.dlist=L;
+function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i+(o.no?'x':'')).join(',')+'@'+s.x.toFixed(0)+','+s.y.toFixed(0)+','+s.h.toFixed(2);BF.dlist=L;
   if(BF.dkey!==key){BF.dkey=key;const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
-      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5)};grid-row:${1+top-m.s}">${mvLabel(m,s)}${rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',L.some(o=>o.m.t==='K'))}
+      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5)};grid-row:${1+top-m.s}">${mvLabel(m)}${rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',L.some(o=>o.m.t==='K'))}
   face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
   el.hidden=false;const m=pick!=null&&dialOf(s)[pick];
-  el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>${esc(mvWords(m))}</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> danger</span><span>The rivals will move too</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Lock ✓</button>`;
-  if(m){const p=finalPose(s,b,m);pathW(tplPoints(s,b,m,4),'bfp on '+exColor(s,m).c);ghostW(s,m,exColor(s,m).c+' on',true);if(!offMat(s,m))inArcOf(s,p).forEach(x=>item('','bfring dst',{ship:x.e.id,ring:true,tag:'div'}))}
-  item('','bfring sel',{ship:s.id,ring:true,tag:'div'});setHint('');setBtns('');finger(null)}
-function actionUI(s){if(!s)return;const acts=actionsFor(s);const rec=recAct(s);
+  el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>${esc(mvWords(m))}</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> danger</span><span>${s.stress?'Stressed: only green moves clear it':Math.abs(shipDeg(s))>45?'Left and right as the pilot sees them':'The rivals will move too'}</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Lock ✓</button>`;
+  if(m){const p=finalPose(s,b,m);pathW(tplPoints(s,b,m,4),'bfp on '+exColor(s,m).c);ghostW(s,m,exColor(s,m).c+' on',true);if(!offMat(s,m))inArcOf(s,p).forEach(x=>BF.mark[x.e.id]=GOLD)}
+  BF.mark[s.id]=GOLD;setHint('');setBtns('');finger(null)}
+function actionUI(s){if(!s)return;BF.mark[s.id]=GOLD;const acts=actionsFor(s);const rec=recAct(s);
   if(BF.sub){const a=BF.sub;setHint(a.a==='TL'?'Tap the enemy to lock on':'Tap where to go');
     if(a.targets)a.targets.forEach(id=>{const t=ship(id);const it=item(`<span>${tok('lock')}</span><i>Lock</i>`,'bftgt lock',{ship:id,data:{bfarg:id},label:'Lock onto '+t.name});finger(it.el)});
     if(a.opts)a.opts.forEach((o,i)=>{const p=o.p||(o.m?finalPose(s,B(s),o.m):null);if(!p)return;pathW(corners(p,B(s)).concat([corners(p,B(s))[0]]),'bfp ghost');const it=item(a.a==='BR'||a.a==='EH'?(o.dir<0?'⇠':'⇢'):'⇑','bfm w',{x:p.x,y:p.y,data:{bfarg:i},label:actLabel(a,o),relax:true});if(i===0)finger(it.el)});
     setBtns(`<button class="btn" data-bf="back">◀ Back</button>`);return}
-  const why={F:`Focus: each eye you roll becomes a ${inArcOf(s).length?'hit':'dodge'}`,E:'Evade: dodge one hit',TL:'Lock: reroll your missed dice'}[rec];setHint(why?`Tap ${why}`:`Pick an action for ${esc(shortName(s))}`);
-  const list=acts.slice();list.push({a:'skip',l:'Skip'});const n=list.length;
-  list.forEach((a,i)=>{const ic=ACT_ICO[a.a]||(/^RP\d/.test(a.a)?tok('hull'):'★');const w=ACT_W[a.a]||(/^RP\d/.test(a.a)?'Repair':String(a.l||a.a).split(/[ :]/)[0]);
-    const it=item(`<span>${ic}</span><i>${esc(w)}</i>`,'bfact'+(a.a===rec?' rec':'')+(a.a==='skip'?' skip':''),{ship:s.id,ring:false,arc:{i,n},data:{bfa:a.a},label:(a.l||a.a)+(a.d?': '+a.d:'')});
-    if(a.a===rec)finger(it.el)});
-  if(!rec)finger(null);setBtns('')}
+  setHint(`Pick an action for ${esc(shortName(s))}`);
+  setBtns(acts.concat({a:'skip',l:'Skip'}).map(a=>{const ic=ACT_ICO[a.a]||(/^RP\d/.test(a.a)?tok('hull'):'★'),w=ACT_W[a.a]||(/^RP\d/.test(a.a)?'Repair':String(a.l||a.a).split(/[ :]/)[0]),g=a.a==='F'?`eyes become ${inArcOf(s).length?'hits':'dodges'}`:ACT_G[a.a]||'';
+    return `<button type="button" class="bfact${a.a===rec?' rec':''}${a.a==='skip'?' skip':''}" data-bfa="${esc(a.a)}" aria-label="${esc((a.l||a.a)+(a.d?': '+a.d:''))}"><span>${ic}</span><i>${esc(w)}</i>${g?`<small>${g}</small>`:''}</button>`}).join(''));finger(btns.querySelector('.bfact.rec'))}
 // range ruler: bands 1, 2 and 3 measured from the attacker's base edge, like laying the ruler on the table
 function rangeBands(s){const b=B(s);for(let k=1;k<=3;k++){const p=add(add(s,mul(fwd(s.h),(b/2+RANGE*(k-.5))*.8)),mul(leftOf(s.h),(b/2+RANGE*(k-.5))*.55));item(String(k),'bfrlab',{x:p.x,y:p.y,tag:'div'})}}
-function targetUI(s){if(!s)return;try{rangeBands(s)}catch(e){console.error(e)}const ws=weaponsFor(s);const opts=[];for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);opts.push({w,t,d,n:sd.atk,m:sd.def,e:expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)})}
+function targetUI(s){if(!s)return;BF.mark[s.id]=GOLD;try{rangeBands(s)}catch(e){console.error(e)}const ws=weaponsFor(s);const opts=[];for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);opts.push({w,t,d,n:sd.atk,m:sd.def,e:expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)})}
   const best=opts.slice().sort((a,b)=>b.e-a.e)[0];const per={};
   for(const o of opts){const j=per[o.d.id]=(per[o.d.id]||0)+1;
     const it=item(`<span>Shoot</span><i>${o.n}${die('hit','atk')}<small>vs</small>${o.m}${die('evade','def')}</i>${o.w.k!=='P'?`<em>${esc(o.w.n.split(' ')[0])}</em>`:''}`,'bftgt'+(o===best?' rec':''),{ship:o.d.id,dy:-1.35-1.05*(j-1),data:{bfw:o.w.k,bft:o.d.id},label:`Shoot ${o.d.name}: ${o.n} attack dice against ${o.m} defence`});if(o===best)finger(it.el)}
   setHint(opts.length?`${esc(shortName(s))}: tap a glowing enemy to shoot`:'No enemy in your arc');
   setBtns(`<button class="btn" data-act="fire" data-w="skip">Hold fire</button>`)}
 // the dice tray: a die tumbles only when it is rolled (or rerolled), then rests; the sum under it appears once the dice are still
-function rollRow(faces,k,key){const P=BF.seen&&BF.seen.key===key?BF.seen:(BF.seen={key,atk:[],def:[]});const h=faces.map((f,i)=>{const o=P[k][i],roll=o==null||(G.atk&&((k==='atk'?G.atk.rr:G.atk.rrd)||[])[i]&&o!==f);return die(f,k).replace('class="die',`style="--i:${i}" class="die${roll?' roll':o!==f?' turned':''}`)}).join('');
+const DW={hit:'hit',crit:'crit',focus:'eye',evade:'dodge'};
+function rollRow(faces,k,key){const P=BF.seen&&BF.seen.key===key?BF.seen:(BF.seen={key,atk:[],def:[]});const h=faces.map((f,i)=>{const o=P[k][i],roll=o==null||(G.atk&&((k==='atk'?G.atk.rr:G.atk.rrd)||[])[i]&&o!==f);return (die(f,k).replace('class="die',`style="--i:${i}" class="die${roll?' roll':o!==f?' turned':''}`)).replace(/^/,'<span class="dw">')+`<em>${DW[f]||'blank'}</em></span>`}).join('');
   if(faces.some((f,i)=>P[k][i]==null))P.t=performance.now();P[k]=faces.slice();return h}
 function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:0}:preview(A);const rolled=!!(A.def&&A.def.length)||A.step!=='amod';const key=G.round+A.a+A.d;
   const c=(L,f)=>(L||[]).filter(x=>x===f).length,D=(res||A).dice||[],E=(res||A).def||[],h0=c(D,'hit')+c(D,'crit'),ev=c(E,'evade'),pl=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -281,9 +297,13 @@ function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:
   return `<div class="bfd-r atk"><span class="who"><b class="${mineS(a)?'y':'e'}">${esc(shortName(a))}</b>attack</span><div class="dice">${ar||'<i class="muted">no dice</i>'}</div></div>
   <div class="bfd-r def"><span class="who"><b class="${mineS(d)?'y':'e'}">${esc(shortName(d))}</b>dodge</span><div class="dice">${dr||(rolled?'<i class="muted">no dice</i>':'<i class="muted">rolls next</i>')}</div></div>
   <div class="bfd-out${late}">${out}</div>`}
+// on a wide table the tray stands in the middle, or the nearest free place when the shooter or the target stands there; it keeps its place for the whole shot
+function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}const k=[G.round,a.id,d.id].join(),h=320,w=720,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
+  if(BF.dpK!==k){BF.dpK=k;const hit=(x,y)=>[a,d].reduce((n,s)=>{const p=shownXY(s),q=px(p.x,p.y,2),r=62;return n+Math.max(0,r-Math.hypot(q[0]-Math.max(x,Math.min(x+w,q[0])),q[1]-Math.max(y,Math.min(y+h,q[1]))))},0),all=[];
+    for(const x of [(Wd-w)/2,x0,Wd-x0-w])for(const y of [(Ht-h)/2,Ht-h-8,10])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m)}dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
 function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;BF.shot=[shownXY(a),shownXY(d)];pathW(BF.shot,'bfshot fire',2.5)}
-function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';
-  if(BF.wave){setHint(BF.wave.h,capSide());setBtns('');return}
+function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';placeDice(a,d);
+  if(BF.wave){setHint(BF.wave.h,capSide());setBtns(skipB());return}
   if(G.phase==='ask'){const q=G.q;setHint(esc(q.title));
     // picking dice to reroll: tap the dice themselves
     if(q.key==='dice'){const row=dice.querySelector(/Defen/.test(q.opts[0]&&q.opts[0].l)?'.def .dice':'.atk .dice');const els=row?row.querySelectorAll('.die'):[];
@@ -307,11 +327,12 @@ function shortMod(m){const l=String(m.l);if(/^Spend focus/i.test(l))return 'Use 
 function critCards(R){if(!R.crits||!R.crits.length||BF.critT===R.t||typeof DAMAGE==='undefined')return;BF.critT=R.t;R.crits.forEach((c,i)=>{const D=DAMAGE[c];if(!D)return;
   const it=item(`<div class="in" style="animation-delay:${(.45+i*.5).toFixed(2)}s"><div class="cb">✦</div><div class="cf"><b>${esc(D.n)}</b><span>${esc(String(D.t).split('. ')[0].slice(0,70))}</span></div></div>`,'bfcard',{ship:R.d,dy:-1.9-i*1.2,tag:'div',tmp:true});
   setTimeout(()=>{it.el.remove();BF.items=BF.items.filter(x=>x!==it)},5200)})}
-function resUI(){const R=(UI.hold&&UI.hold.R)||BF.wave.R;try{critCards(R)}catch(e){console.error(e)}shotLine(R.a,R.d);marks(R.a,R.d);dice.innerHTML=diceBox({a:R.a,d:R.d,dice:R.dice,def:R.def,step:'done'},R);dice.hidden=false;dice.className='res';setHint(resWords(R),mineS(ship(R.a))?'mine':'foe');setBtns('')}
+function resUI(){const R=(UI.hold&&UI.hold.R)||BF.wave.R;try{critCards(R)}catch(e){console.error(e)}shotLine(R.a,R.d);marks(R.a,R.d);dice.innerHTML=diceBox({a:R.a,d:R.d,dice:R.dice,def:R.def,step:'done'},R);dice.hidden=false;dice.className='res';placeDice(ship(R.a),ship(R.d));setHint(resWords(R),mineS(ship(R.a))?'mine':'foe');setBtns('')}
 const capSide=()=>{const s=BF.wave&&ship(BF.wave.a||BF.wave.d);return s?mineS(s)?'mine':'foe':''};
-// who acts (solid ring) and who it happens to (dashed ring)
-function marks(a,d){if(a&&ship(a))item('','bfring src'+(mineS(ship(a))?' mine':''),{ship:a,ring:true,tag:'div'});if(d&&ship(d))item('','bfring dst'+(mineS(ship(d))?' mine':''),{ship:d,ring:true,tag:'div'})}
-function stepUI(){const w=BF.wave;if(!w)return;if(w.h||!hint.innerHTML)setHint(w.h,capSide());setBtns('');marks(w.a,w.d);if(w.path)pathW(w.path,'bfp set '+(w.fx[0]&&w.fx[0].m?exColor(ship(w.a),w.fx[0].m).c:'w'))}
+// a square under the base: gold = acting or tap me, white = the one it happens to
+function marks(a,d){if(a&&ship(a))BF.mark[a]=GOLD;if(d&&ship(d))BF.mark[d]='#ffffff'}
+const skipB=()=>BF.wave&&rivalStep(BF.wave)&&!bothHuman()?'<button type="button" class="bfskip" data-bf="skiprival">Skip to my turn</button>':'';
+function stepUI(){const w=BF.wave;if(!w)return;if(w.h||!hint.innerHTML)setHint(w.h,capSide());setBtns(skipB());marks(w.a,w.d);if(w.path)pathW(w.path,'bfp set '+(w.fx[0]&&w.fx[0].m?exColor(ship(w.a),w.fx[0].m).c:'w'))}
 function noteUI(){const n=UI.hold.n;const s=n&&ship(n.id);setHint(s?`${esc(shortName(s))}: ${n.kind==='noshot'?'no enemy to shoot':'…'}`:'');setBtns('')}
 function autoHold(k){if(BF.holdT)return;if(k==='res'&&UI.hold&&UI.hold.R&&waits({R:UI.hold.R})){tapOn(true);return}const ms=k==='res'?2800:1500;BF.holdT=setTimeout(()=>{BF.holdT=0;if(typeof tutHold==='function'&&tutHold(k))return;if(UI.hold&&BF.on)releaseHold()},ANIM?ms*(UI.speed==='slow'?1.5:UI.speed==='fast'?.6:1):0)}
 function overUI(){const w=winLine();const k0=me();const won=G.winner==='P'+(k0+1);{const Q=LORE.quick,pick=a=>a[(((G.seed|0)%a.length)+a.length)%a.length]||a[0];const line=G.winner==='draw'?Q.draw:won?pick(Q.win):pick(Q.lose);banner(`<div data-keep><b>${won?'VICTORY!':G.winner==='draw'?'DRAW':'DEFEAT'}</b><span>${line}</span><span>${esc(w)}</span><span>Round ${G.round}. Ships left: you ${alive().filter(s=>s.side===k0).length}, rival ${alive().filter(s=>s.side!==k0).length}.</span></div>`,1e9)};setHint('');
@@ -324,8 +345,11 @@ function watchUI(s){if(performance.now()-(BF.flyUntil||0)<1500&&hint.innerHTML&&
 function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq]')){if(G&&G.phase==='ask'&&G.q&&G.q.key==='dice'){const dd=[...dice.querySelectorAll('[data-bfq].pick')];const hit=dd.find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-10&&e.clientY<=r.bottom+10});if(hit){e.preventDefault();hit.click()}return}if(typeof tutOn==='function'&&tutOn()&&!tutGate({what:'dicebox'}))return;const b=btns.querySelector('.btn.primary')||btns.querySelector('.btn');if(b&&!b.disabled){e.preventDefault();b.click();return}if(UI.hold){if(BF.holdT){clearTimeout(BF.holdT);BF.holdT=0}releaseHold();BF.skip();return}if(BF.skip())return}const t=e.target.closest('[data-bf],[data-bfm],[data-bfship],[data-bfa],[data-bfarg],[data-bfw],[data-bfq]');if(!t||t.disabled)return;const ds=t.dataset;if(typeof tutOn==='function'&&tutOn()){const ta=ds.bf?{what:ds.bf}:ds.bfship!=null?{what:'ship',id:ds.bfship}:ds.bfm!=null?{what:'dial',i:+ds.bfm}:ds.bfa!=null?{what:'action',a:ds.bfa}:ds.bfarg!=null?{what:'arg',v:ds.bfarg}:ds.bfw!=null?{what:'fire',w:ds.bfw,t:ds.bft}:{what:'ask',k:ds.bfq};if(!tutGate(ta)){e.preventDefault();e.stopPropagation();return}}if(typeof tutAllow==='function'&&!tutAllow(ds)){e.preventDefault();e.stopPropagation();try{GX.buzz(30)}catch(_){}if(BF.fing)BF.fing.classList.add('na-nudge');return}if(typeof tutStaged==='function'&&tutStaged()&&typeof NCH!=='undefined'&&NCH.cur)try{coachHide()}catch(_){}e.preventDefault();e.stopPropagation();BF.taps++;sfx('click');
   if(ds.bf==='brief'||ds.bf==='briefset'){BF.seenBrief=G.seed;PHN.briefSeen=G.seed;ban.hidden=true;if(ds.bf==='brief'&&G.round===0&&G.phase==='ask'&&humanTurn()){autoPlaceAll();bfRender()}else bfRender();return}
   if(ds.bf==='dlock'||ds.bf==='dclose'){BF.sel=null;if(BF.dial)BF.dial.hidden=true;sfx('token');try{GX.buzz(18)}catch(e){}render();return}
-  if(ds.bf==='auto'){alive().filter(s=>s.side===planSide()).forEach(s=>UI.draft[s.id]=suggestDial(s));BF.sel=null;render();return}
-  if(ds.bf==='fly'){const ps=planSide();if(ps<0)return;const my=alive().filter(s=>s.side===ps);if(!my.every(s=>UI.draft[s.id]!=null))return;BF.sel=null;try{GX.buzz(18)}catch(e){}const b=document.querySelector('[data-a="lock"]');lockIn();return}
+  if(ds.bf==='auto'){tapFrame();alive().filter(s=>s.side===planSide()).forEach(s=>UI.draft[s.id]=suggestDial(s));BF.sel=null;render();return}
+  if(ds.bf==='fly'){const ps=planSide();if(ps<0)return;const my=alive().filter(s=>s.side===ps);if(!my.every(s=>UI.draft[s.id]!=null))return;tapFrame();forget();BF.sel=null;try{GX.buzz(18)}catch(e){}const b=document.querySelector('[data-a="lock"]');lockIn();return}
+  if(ds.bf==='again'){replay();return}
+  if(ds.bf==='skiprival'){BF.skipAll=true;if(UI.hold)releaseHold();if(BF.wave)done();return}
+  if(ds.bfa!=null||ds.bfarg!=null||ds.bfw!=null)forget();
   if(ds.bf==='stats'){BF.wantStats=true;UI.stats=true;render();return}
   if(ds.bf==='back'){BF.sub=null;render();return}
   if(ds.bfship!=null){try{GX.buzz(8)}catch(e){}selShip(ds.bfship);return}
@@ -338,12 +362,12 @@ function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq
   if(ds.bfw!=null){uiAct({act:'fire',w:ds.bfw,t:ds.bft});return}
   if(ds.bfq!=null){uiAct({act:'ask',k:ds.bfq});return}}
 function lockIn(){const ps=planSide();const dials={};alive().filter(s=>s.side===ps).forEach(s=>dials[s.id]=UI.draft[s.id]);UI.pass=null;sfx('token');uiAct({act:'dials',dials});if(G&&G.phase==='plan'&&planSide()>=0)UI.pass=ps;render()}
-function selShip(id){const s=ship(id);if(!s||!s.alive||G.phase!=='plan'||planSide()<0||s.side!==planSide())return;BF.selAt=performance.now();BF.sel=BF.sel===id&&UI.draft[id]!=null?null:id;UI.sel=id;sfx('click');render()}
+function selShip(id){const s=ship(id);if(!s||!s.alive||G.phase!=='plan'||planSide()<0||s.side!==planSide())return;tapFrame();BF.selAt=performance.now();BF.sel=BF.sel===id&&UI.draft[id]!=null?null:id;UI.sel=id;sfx('click');render()}
 // a tap on the board itself (a ship, or empty space)
 PHN.tapBF=function(e){if(!BF.on||!G)return false;if(performance.now()-(BF.pdSup||0)<400)return true;if(typeof tutOn==='function'&&tutOn())return true;const r=V3.r.domElement.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
   if(UI.hold){if(BF.holdT){clearTimeout(BF.holdT);BF.holdT=0}releaseHold();return true}
   if(BF.wave){BF.skip();return true}
-  if(BF.sel&&dialOn()&&ctx()==='plan'){const s=ship(BF.sel),me0=px(s.x,s.y,1.2);let g=null,gd=34;for(const o of dialList(s)){const e=finalPose(s,B(s),o.m),q=px(e.x,e.y,.5),d=Math.hypot(q[0]-x,q[1]-y);if(d<gd){gd=d;g=o}}if(g&&Math.hypot(me0[0]-x,me0[1]-y)>gd){BF.selAt=performance.now();dialPick(g.i);return true}}   // tap where a move ends: the same as its key on the dial
+  if(BF.sel&&dialOn()&&ctx()==='plan'){const s=ship(BF.sel),me0=px(s.x,s.y,1.2);let g=null,gd=34;for(const o of dialList(s).filter(o=>!o.no)){const e=finalPose(s,B(s),o.m),q=px(e.x,e.y,.5),d=Math.hypot(q[0]-x,q[1]-y);if(d<gd){gd=d;g=o}}if(g&&Math.hypot(me0[0]-x,me0[1]-y)>gd){BF.selAt=performance.now();dialPick(g.i);return true}}   // tap where a move ends: the same as its key on the dial
   let best=null,bd=1e9;for(const s of alive()){const p=px(s.x,s.y,1.2);const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<Math.max(30,shipR(s)*1.4)&&dd<bd){bd=dd;best=s}}
   const k=ctx();
   if(best){if(k==='plan'&&best.side===planSide()){selShip(best.id);return true}
@@ -361,18 +385,17 @@ function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G
   const cam=V3.camera,glide=!!(V3.ez&&!V3.debugCam);let sp0,sq0;if(glide){sp0=cam.position.clone();sq0=cam.quaternion.clone();placeCam(0,0,V3.cam);cam.updateMatrixWorld()}
   if(BF.fitP){if(glide){cam.position.copy(sp0);cam.quaternion.copy(sq0);cam.updateMatrixWorld()}return}// the camera target is set next frame: keep new chips hidden until then
   const rel=[];for(const it of BF.items){let x,y,r=0;if(it.ship){const s=ship(it.ship);if(!s||!s.alive){it.el.style.display='none';continue}const p=it.ring?shownXY(s):XY(s);const q=px(p.x,p.y,1);r=shipR(s);x=q[0];y=q[1];
-      if(it.ring){const rm=V3.ships[s.id]&&V3.ships[s.id].userData.room,b=S3(B(s)),d=Math.round(rm&&rm<b*.85?Math.min(Math.max(56,r*2.6),4*rm/b*r):Math.max(56,r*2.6));it.el.style.width=it.el.style.height=d+'px'}
-      if(it.arc){const n=it.arc.n,i=it.arc.i;const base=y<Ht-(bar?bar.offsetHeight:50)-165?Math.PI/2:-Math.PI/2,R0=Math.max(r*1.5+40,86)+(base>0?46:0);const span=Math.min(Math.PI*1.1,(n-1)*74/R0);const ang=base+(n>1?(i/(n-1)-.5)*span:0);x+=Math.cos(ang)*R0;y+=Math.sin(ang)*R0}
+      if(it.ring){const d=Math.round(Math.max(56,r*2.6));it.el.style.width=it.el.style.height=d+'px'}
       if(it.dy)y+=it.dy*(r*1.3+26);
       else if(/\block\b/.test(it.el.className)&&G.cur&&G.cur!==it.ship){const m=ship(G.cur);if(m){const mq=px(XY(m).x,XY(m).y,1);y+=(y<=mq[1]?-1:1)*(r*1.3+26)*.6}}}   // the Lock chip sits on the far side of the enemy from your ship, clear of your name plate
     else{const q=px(it.x,it.y,.5);x=q[0];y=q[1]}
-    it.sx=x;it.sy=y;const cl=it.el.className;it.r=it.relax?23:/bftgt/.test(cl)?46:/bfact/.test(cl)?(/skip/.test(cl)?28:38):0;it.hw=/bfact/.test(cl)?(/skip/.test(cl)?28:37):/bftgt/.test(cl)?54:0;if(it.relax||it.r)rel.push(it)}
+    it.sx=x;it.sy=y;const cl=it.el.className;it.r=it.relax?23:/bftgt/.test(cl)?46:0;it.hw=/bftgt/.test(cl)?54:0;if(it.relax||it.r)rel.push(it)}
   relaxItems(rel,Wd,Ht);
   for(const it of BF.items){if(it.sx==null)continue;const hw=it.hw||22,x=Math.max(hw,Math.min(Wd-hw,it.sx)),y=Math.max(22,Math.min(/bfm/.test(it.el.className)?Ht-(bar?bar.offsetHeight:90)-20:Ht-22,it.sy));it.el.style.display='';it.el.style.visibility='';it.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`}
   if(glide){cam.position.copy(sp0);cam.quaternion.copy(sq0);cam.updateMatrixWorld()}
   svg.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);for(const p of BF.paths){const d=p.pts.map((q,i)=>{const v=px(q.x,q.y,p.h);return (i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}).join('');if(p.el._d!==d){p.el._d=d;p.el.setAttribute('d',d)}}
-  if(!dice.hidden)dice.style.setProperty('--dbar',(bar?bar.offsetHeight:70)+'px');
-  if(BF.fing&&document.body.contains(BF.fing)&&BF.fing.offsetParent&&!BF.fing.querySelector('.msub')/* a button full of words: its colour marks it, a hand would cover them */&&!(window.GXH&&GXH.state().cur&&GXH.state().cur.kind==='bulb')){const b=BF.fing.getBoundingClientRect(),o=ov.getBoundingClientRect();fing.hidden=false;const L=b.left-o.left,T=b.top-o.top,low=T+b.height+34>o.height,cy=T+b.height/2;
+  ov.style.setProperty('--dbar',(bar?bar.offsetHeight:70)+'px');
+  if(BF.fing&&document.body.contains(BF.fing)&&BF.fing.offsetParent&&!BF.fing.querySelector('.msub,small')/* a button full of words: its colour marks it, a hand would cover them */&&!(window.GXH&&GXH.state().cur&&GXH.state().cur.kind==='bulb')){const b=BF.fing.getBoundingClientRect(),o=ov.getBoundingClientRect();fing.hidden=false;const L=b.left-o.left,T=b.top-o.top,low=T+b.height+34>o.height,cy=T+b.height/2;
     // the hand stands beside or under its target, never on the words or numbers: right of it when that place is free, else under it; on a bottom button, at its empty end
     const side=!low&&L+b.width+42<o.width&&!BF.items.some(it=>it.el!==BF.fing&&(it.r||it.ring)&&it.sx!=null&&Math.abs(it.sx-(L+b.width+20))<20+(it.hw||22)&&Math.abs(it.sy-cy)<48);fing.classList.toggle('lf',side);
     fing.style.transform=side?`translate(${(L+b.width-6).toFixed(0)}px,${(cy-26).toFixed(0)}px)`:low?`translate(${(L+b.width-58).toFixed(0)}px,${(T+8).toFixed(0)}px)`:`translate(${(L+b.width/2-24).toFixed(0)}px,${(T+b.height-8).toFixed(0)}px)`}else fing.hidden=true}
