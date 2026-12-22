@@ -46,18 +46,19 @@
     var add = function (k, text) { L.push({ k: k, text: text }); };
     var can = up.filter(function (x) { return M.some(function (m) { return m.t === 'build' && m.i === x.i; }); }).map(function (x) { return { i: x.i, c: D.BYID[x.id] }; });
     var by = function (f) { return can.filter(function (x) { return f(x.c); }).sort(function (x, y) { return f(y.c) - f(x.c); }); };
+    var steps = function (x) { var g = E.clone(G); E.apply(g, { t: 'build', i: x.i }); return Math.max(1, g.mil - G.mil); };   // a bonus token can add a step
     var own = E.sciCounts(G, 0), kinds = Object.keys(own).length, red = by(function (c) { return c.shields || 0; })[0], vp = by(function (c) { return c.vp || 0; })[0];
     if (stage >= 3 && G.mil <= -3) {
-      if (red) add('war', 'Red cards push the pawn back: ' + red.c.nm + ' moves it ' + n(red.c.shields, 'step') + '.');
-      else if (G.pyr.some(function (x) { return !x.taken && x.up && D.BYID[x.id].shields; })) add('war', 'Danger: pawn ' + n(9 + G.mil, 'step') + ' from you. Red cards push it back.');
+      if (red) add('war', red.c.nm + ' pushes the pawn back ' + n(steps(red), 'step') + '.');
+      else if (G.pyr.some(function (x) { return !x.taken && x.up && D.BYID[x.id].shields; })) add('war', 'Watch the pawn: red cards push it back.');
     }
     if (stage >= 3) can.forEach(function (x) { if (x.c.sci && own[x.c.sci] === 1 && G.players[0].pairs.indexOf(x.c.sci) < 0 && G.tokensUp.length) add('pair', x.c.nm + ' makes a pair of symbols and earns a bonus.'); });
     if (stage >= 3 && kinds >= 2) can.forEach(function (x) { if (x.c.sci && !own[x.c.sci]) add('symbol', x.c.nm + ' gives symbol ' + (kinds + 1) + ' of 6. Six different ones win.'); });
     if (stage >= 2) can.filter(function (x) { return x.c.prod; }).map(function (x) { var g = Object.keys(x.c.prod)[0]; return { x: x, g: g, k: E.fixedProd(G, 0)[g] ? 0 : needers(G, g, x.i) }; }).filter(function (q) { return q.k > 1; }).sort(function (p, q) { return q.k - p.k; })
       .forEach(function (q) { add('good', q.k + ' cards here need ' + q.g + '. You make none: ' + q.x.c.nm + ' does.'); });
-    by(function (c) { return c.vp >= 3 && E.buildInfo(G, 1, c).ok ? c.vp : 0; }).forEach(function (x) { add('rival', x.c.nm + ' gives ' + n(x.c.vp, 'point') + ', to you or to your rival.'); });
-    if (stage >= 3) by(function (c) { return c.shields || 0; }).forEach(function (x) { add('red', x.c.nm + ' pushes the pawn ' + n(x.c.shields, 'step') + ' toward your rival.'); });
-    if (vp) add('gap', (a < b ? 'You trail ' : a > b ? 'You lead ' : 'It is level, ') + a + ' to ' + b + '. ' + vp.c.nm + ' adds ' + n(vp.c.vp, 'point') + '.');
+    by(function (c) { return c.vp >= 3 && E.buildInfo(G, 1, c).ok ? c.vp : 0; }).forEach(function (x) { add('rival', x.c.nm + ': ' + n(x.c.vp, 'point') + ' for you or your rival.'); });
+    if (stage >= 3) by(function (c) { return c.shields || 0; }).forEach(function (x) { add('red', x.c.nm + ' pushes the pawn ' + n(steps(x), 'step') + ' toward your rival.'); });
+    if (vp) add('gap', (a === b ? 'Level at ' + a : (a < b ? 'You trail ' : 'You lead ') + a + ' to ' + b) + '. ' + vp.c.nm + ' adds ' + n(vp.c.vp, 'point') + '.');
     by(function (c) { return c.coin || 0; }).forEach(function (x) { add('coins', 'You have ' + n(coins, 'coin') + '. ' + x.c.nm + ' pays ' + x.c.coin + ' more.'); });
     if (!can.length) add('save', 'You can pay for nothing here. Selling a card gives ' + E.discardGain(G, 0) + ' coins.');
     can.forEach(function (x) { if (!E.buildInfo(G, 0, x.c).coins) add('cheap', x.c.nm + ' costs you nothing now. Keep your coins for later.'); });
