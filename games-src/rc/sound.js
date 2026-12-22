@@ -73,7 +73,7 @@ function musicStop(){if(window.GA){GA.music(null);musicForget()}clearInterval(SN
 // the recorded track owns the music unless it failed to decode: then the synth groove below plays instead
 function gaMusicOk(){if(!window.GA)return false;const s=GA.state();return !!(s&&s.audio&&(!MUS.want||MUS.want==='-'||s.failed.indexOf(MUS.want)<0))}
 function musicTick(){const c=SND.ctx;if(!c||c.state!=='running')return;const bar=4.8;if(gaMusicOk()){SND.nextT=c.currentTime+.1;return}
-  while(SND.nextT<c.currentTime+.6){const at=SND.nextT-c.currentTime,k=SND.beat;const storm=(typeof V3!=='undefined'&&V3.weather)?V3.weather.storm:0;const rain=(typeof V3!=='undefined'&&V3.weather)?V3.weather.rain:0;
+  while(SND.nextT<c.currentTime+.6){const at=SND.nextT-c.currentTime,k=SND.beat;const storm=(moodNow()||{}).storm||0;const rain=(moodNow()||{}).rain||0;
     noise(bar*.9,{ft:'lowpass',f:500+storm*600,fto:180,v:.18+storm*.2,a:bar*.4,at,bus:SND.musBus});
     if(k%2===0)PAD[(k/2)%4].forEach((f,i)=>tone(f,bar*1.9,{type:'sine',v:.05,a:1.2,at:at+i*.05,bus:SND.musBus}));
     if(k%4===1)tone(PAD[(k>>1)%4][2]*2,.9,{type:'triangle',v:.035,a:.05,at:at+1.2,bus:SND.musBus});
@@ -81,7 +81,7 @@ function musicTick(){const c=SND.ctx;if(!c||c.state!=='running')return;const bar
     SND.nextT+=bar;SND.beat++}}
 function toggleSound(){SND.on=!SND.on;try{localStorage.setItem('swi_snd',SND.on?'1':'0')}catch(e){}audioInit();if(window.GA){GA.setSfx(SND.on);GA.setMusic(SND.on&&SND.music);musicForget();musicSync();audioMood()}if(SND.master)SND.master.gain.value=SND.on?SND.vol:0;if(SND.on)sfx('click');soundBtns()}
 function toggleMusic(){SND.music=!SND.music;try{localStorage.setItem('swi_mus',SND.music?'1':'0')}catch(e){}if(window.GA)GA.setMusic(SND.on&&SND.music);if(SND.music){audioInit();musicStart()}else musicStop();soundBtns()}
-function soundBtns(){const a=document.getElementById('sndbtn'),b=document.getElementById('musbtn');if(typeof setBtn==='function'){setBtn(a,SND.on?'snd':'mute','');setBtn(b,'wave',SND.music?'On':'Off');return}if(a)a.textContent=SND.on?'Sound':'Muted';if(b)b.textContent=SND.music?' On':' Off'}
+function soundBtns(){}
 // ---------- recorded audio: init, and the weather / night / camp-fire mood ----------
 // GA shares the synth's AudioContext (created on the first gesture only), so nothing plays before the player touches the page.
 if(window.GA&&typeof GA_DATA!=='undefined'){GA.init({sfx:GA_DATA.sfx,music:GA_DATA.music,key:'swi',ctx:()=>{audioInit();return SND.ctx}});GA.setSfx(SND.on);GA.setMusic(SND.on&&SND.music)}
