@@ -13,7 +13,6 @@ Shared design (every step keeps to it):
 - Every gain is booked with gainInf/gainLore reasons; every step writes a short plain log line (max 12 words).
 - D.FNAME/FSHORT/FCOLOR/FBLURB/TACTICS/FAVOUR get a 'bramble' entry in solo-data's loader or data.js; D.FACTIONS stays the four player factions.
 
-# Thornbound solo engine
 ## 1 The seat and the set-up
 files: games-src/thornbound/game/src/engine.js, games-src/thornbound/game/src/solo.js, games-src/thornbound/game/solo-test.js
 difficulty: hard

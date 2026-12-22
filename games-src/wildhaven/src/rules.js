@@ -163,7 +163,10 @@ var WH_RULEBOOK = (function () {
     { id: 'about', sec: 'About', title: 'About this version', blocks: [
       ['line', 'Names, words and drawings are ours. Numbers, costs and card effects follow the published game.'],
       ['line', 'Nine of the ten zoo maps have the published spaces. River Bend is our own drawing on the same grid, because we found no public picture of that one.']] }];
+  // every page ends with a picture of the book; it is drawn when its page is opened (String() of the line asks for it)
+  var PIC = { win: 'f-007', turn: 's-262', xtok: 's-209', strength: 's-230', actions: 's-254', animals: 'ui-act-animals', animals2: 'a-426', build: 'ui-act-build', place: 's-217', cards: 'ui-act-cards', assoc: 'ui-act-association', partners: 'z-PZ-Africa', projects: 'p-113', sponsors: 'ui-act-sponsors', tokens: 'a-475', appeal: 's-261', income: 's-220', cons: 'f-005', rep: 's-215', break: 's-256', kiosk: 's-246', end: 'f-009', end2: 's-264', example: 's-207', finals: 'f-001', setup: 's-208', setup2: 's-219', solo: 'a-410', bonus1: 's-262', bonus2: 'f-004', bonus3: 's-257', box: 's-229', about: 's-222' };
+  PAGES.forEach(function (p) { if (PIC[p.id]) p.blocks.push(['line', { toString: function () { return '<img class="wh-rulepic" alt="" src="' + WHART.url(PIC[p.id]) + '">'; } }]); });
   return PAGES;
 })();
 GXR.init({ key: 'wildhaven', title: 'Rules', pages: WH_RULEBOOK, drawer: 'rulesd',
-  colors: { paper: '#f6efdc', ink: '#2b2418', soft: '#514734', line: '#dccfa8', head: '#1f3a2b', headInk: '#f6efdc', go: '#e0a93b', goInk: '#2b2418', tile: '#eadfbe' } });
+  font: 'var(--head)', colors: { paper: '#fffaf0', ink: '#4a3540', soft: '#7a5f6c', line: '#f0dcb8', head: '#fde3ad', headInk: '#4a3540', go: '#f7c23c', goInk: '#4a3540', tile: '#fdf0dc' } });

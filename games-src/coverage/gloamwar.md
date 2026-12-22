@@ -49,7 +49,7 @@
 | Steps of the relic and corruption track | 12 | 12 | in | BOOK |
 | Steps of the last road | 5 | 5 | in | BOOK |
 | Boxes for armies too large for a region | 3 | 0 | ours: The badge of a region counts all its figures, so no box is needed | BOOK |
-| Tokens of the leading player (three and four players) | 2 | 0 | missing | BOOK |
+| Tokens of the leading player (three and four players) | 2 | 2 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -132,15 +132,15 @@
 | Last road: from either gate, in the relic phase; Watch and special tiles into the cup |  | in | rules-test.js: the Unlit Road starts at a gate; Watch tiles come back |
 | Last road: a tile for each step; Watch = dice in the box; stop mark; nobody leaves; +1 corruption for standing still |  | in | tools/board-test.js: p. 43; rules-test.js: on the Unlit Road |
 | Win at once: 12 corruption or the Furnace; at the end of the round: 10 points or 4 points; in this order |  | in | rules-test.js: 12 corruption; fifth road step; 10 VP wins; Empire wins at 4 VP |
-| Four players: who holds which nations and champions |  | missing |  |
-| Four players: leading player changes every round and decides relic, watch dice and tiles |  | missing |  |
-| Four players: order of play, other player first, side by side |  | missing |  |
-| Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap |  | missing |  |
-| Four players: only own nations march, fight, rise and step; cards with a player's sign only for him |  | missing |  |
-| Four players: mixed armies, who leads them |  | missing |  |
-| Four players: elites of Cult and Corsairs lead while the hierophant is in play |  | missing |  |
-| Three players: one Empire player, never twice in a row the same nation or army |  | missing |  |
-| Three and four players: who of the winning side has won |  | missing |  |
+| Four players: who holds which nations and champions |  | in | party-test.js: the nations; the champions |
+| Four players: leading player changes every round and decides relic, watch dice and tiles |  | in | party-test.js: the leading player changes every round; the relic phase |
+| Four players: order of play, other player first, side by side |  | in | party-test.js: the other player of the Empire first, then in turn |
+| Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap |  | in | party-test.js: one card from each deck; four in hand; a swap is offered |
+| Four players: only own nations march, fight, rise and step; cards with a player's sign only for him |  | part: The printed sign on each card is not public: our 36 one-player cards follow from the nation or champion the card names | party-test.js: a Levy steps only his own nations; cards for one player |
+| Four players: mixed armies, who leads them |  | in | party-test.js: a mixed army; more than ten |
+| Four players: elites of Cult and Corsairs lead while the hierophant is in play |  | in | party-test.js: with the hierophant the elites of the Corsairs lead too |
+| Three players: one Empire player, never twice in a row the same nation or army |  | in | party-test.js: not the same nation twice running; the same mixed army |
+| Three and four players: who of the winning side has won |  | in | party-test.js: the Court: own conquests minus own losses; equal: both |
 
 ### The old oak (small set) (2012, off by default): not started
 
@@ -262,7 +262,7 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Tile for three regions | 1 | 1 | in | BOOK |
-| Walls of the fallen stronghold | 1 | 0 | part: Works in the rules; not yet drawn on the page | BOOK |
+| Walls of the fallen stronghold | 1 | 1 | in | BOOK |
 | City tiles (choice) | 2 | 2 | in | BOOK |
 | Cards that replace, Empire | 4 | 4 | in | BOOK |
 | Cards that replace, Court | 2 | 2 | in | BOOK |
