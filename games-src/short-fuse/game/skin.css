@@ -297,7 +297,9 @@ html #start .jobcur span{font-weight:800;color:#2a1a08}
 /* review 6.3 fixes: title top bar tappable, result buttons readable, PC text >=16px, locked chapter names legible */
 #start{top:var(--gx-bar-h)}
 .gxc-res-on .gxc-res .gxc-btn:not(.go){color:#fff4d8;background:rgba(246,239,220,.16);border-color:rgba(246,239,220,.7);text-shadow:0 1px 2px rgba(0,0,0,.7)}
-.gxc-node.locked .gxc-lab{opacity:1;color:#d8ccb0}
+.gxc-node.locked .gxc-lab{opacity:1;color:#5a4a30}
+/* no game yet = no hint; a lesson has its own result card */
+body:has(#start:not([hidden])) #bulbbtn,html.lesson #over{display:none!important}
 @media (min-width:1024px){
  html:root body .gxc-act small,html:root body .gxc-res-k,html:root body .gxc-res h2+*,html:root body .gxc-slist,html:root body .gxc-slist li,html:root body .gxc-quote b,html:root body .gxc-quote p,html:root body .gxc-unl>b,html:root body .gxc-unl-i,html:root body .gxc-tag,html:root body .gxc-small,html:root body .gxc-lab,html:root body .gxc-res .gxc-btn{font-size:16px!important}
  .gxc-res h2{font-size:32px}

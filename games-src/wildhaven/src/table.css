@@ -1121,3 +1121,11 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 .wh-mapcard b { font-size: 18px; } .wh-mcpic { display: block; pointer-events: none; } .wh-mcpic svg { display: block; width: 100%; height: auto; }
 @media (max-width: 719px) { .gx-drawer .wh-mapcards { grid-template-columns: 1fr 1fr; gap: 8px; } .gx-drawer .wh-mapcards.wh-mc-first { grid-template-columns: 1fr; } .wh-mapcard { padding: 6px; font-size: 14px; } .wh-mapcard b { font-size: 16px; } }
 .gx-drawer .wh-quick > #wh-qstart { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 8px #f6efdc; }
+#wht .wht-card .wht-chome { font-size: 13px; line-height: 1.05; white-space: nowrap; font-weight: 700; color: #5a4a30; text-align: left; }   /* lives in a special building, not in a pen of N spaces */
+#wht .wht-tray > .wht-card { --cw: 92px; --ch: 128px; position: relative; margin: 0; }   /* revealed cards to choose from */
+/* title: three animal cards fanned on the green */
+#wh-title .wh-thero.wh-tfan { display: flex; align-items: center; justify-content: center; border: 0; box-shadow: none; border-radius: 0; filter: none; overflow: visible; container-type: size; }
+.wh-tcard { flex: 0 0 auto; height: min(86cqh, 45cqw); aspect-ratio: 5 / 7; box-sizing: border-box; display: flex; flex-direction: column; padding: 2.2cqmin; border-radius: 3cqmin; background: #fbf5e6; box-shadow: 0 8px 22px rgba(0, 0, 0, .5); margin: 0 -.3cqw; }
+.wh-tcard img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; border-radius: 1.6cqmin; filter: sepia(.35) contrast(1.1); }
+.wh-tcard b { flex: 0 0 auto; padding-top: 1.4cqmin; text-align: center; color: #2b2418; font-size: clamp(14px, 3.4cqmin, 26px); line-height: 1.1; }
+.wh-tcard:nth-child(1) { rotate: -7deg; translate: 0 3%; } .wh-tcard:nth-child(2) { z-index: 1; scale: 1.05; } .wh-tcard:nth-child(2) img { object-position: 82% 50%; } .wh-tcard:nth-child(3) { rotate: 7deg; translate: 0 3%; }

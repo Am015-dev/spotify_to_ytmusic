@@ -250,7 +250,7 @@
       case 'brew': gemTargets(G).forEach(function (w) { G.recipes.forEach(function (rec) { if (!G.used[rec] && rec !== 'r159') m({ rec: rec, to: w }); }); }); break;
       case 'mirror': if (G.discard.some(function (c) { return c.k === 'p'; })) m({}); break;
       case 'maze': G.rows.forEach(function (row, r) { row.cards.forEach(function (x, i) { if (x.card.k !== 'camp') m({ row: r, idx: i }); }); }); break;   // R40: closed rows too, no curse stops it
-      case 'coil': if (G.river.length) { m({ take: G.river.slice(-2).map(function (c) { return c.id; }) }); if (G.river.length > 1) m({ take: [G.river[G.river.length - 1].id] }); } break;
+      case 'coil': G.river.forEach(function (a, i) { G.river.slice(i + 1).forEach(function (b) { m({ take: [a.id, b.id] }); }); m({ take: [a.id] }); }); break;   // any one or two, wherever they lie
       case 'dust':   // F3: every mix of decks, 3 cards or as many as there are
         var left = G.seats.map(function (S) { return S.deck.length; }), n = Math.min(3, left.reduce(function (a, b) { return a + b; }, 0));
         if (n) (function go(from, d) { if (d.length === n) { m({ draw: d }); return; } for (var s = from; s < G.np; s++) if (d.filter(function (x) { return x === s; }).length < left[s]) go(s, d.concat([s])); })(0, []);
