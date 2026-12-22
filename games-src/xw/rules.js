@@ -36,7 +36,7 @@ const PAGES=[
   ['note','The red move that turns back flies straight, then turns the ship around.']]},
  {id:'way',title:'Things in the way',blocks:[
   ['row',mv.bump,'Another ship','You stop just before it and lose your action. Ships that touch cannot shoot each other.'],
-  ['row',H('rock'),'An asteroid','Fly through or onto it: you lose your action and roll one attack die. A hit is 1 damage, a crit is a critical. While you stand on it you cannot shoot.'],
+  ['row',H('rock'),'An asteroid','Fly through or onto it: you lose your action and roll one attack die for each asteroid touched. A hit is 1 damage, a crit is a critical. While you stand on it you cannot shoot.'],
   ['row',mv.edge,'The edge','If any part of the ship leaves the battlefield, the ship is destroyed.'],
   ['note','A ship that is stopped while turning back keeps facing the old way.']]},
  {id:'actions',title:'Actions',blocks:[
@@ -82,7 +82,7 @@ const PAGES=[
   ['note','First game: one ship against two. Play: 100 points on each side.']]},
  {id:'special',title:'Special cases',blocks:[
   ['heading','Same pilot skill'],['line','The side with initiative goes first. In combat both still shoot, even if the first shot destroys the other ship.'],
-  ['heading','Both sides destroyed'],['line','The side with initiative wins.'],
+  ['heading','Both sides destroyed'],['line','If both last ships are destroyed in the same round, the game is a draw.'],
   ['heading','Who changes the dice'],['line','The defender may change the attack dice first, then the attacker. Defence dice are rolled after that.'],
   ['heading','Target locks'],['line','A new lock replaces the old one. Locks on a destroyed ship are gone.'],
   ['heading','Timed battle'],['line','In Options you can play 20 minutes. Then the most points destroyed wins.']]},

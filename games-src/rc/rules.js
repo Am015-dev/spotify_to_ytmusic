@@ -108,6 +108,12 @@ const PAGES=[
   ['heading','Ours, on Marooned'],['line','<b>Late storms</b> and <b>Gentle island</b>.'],
   ['note','It is a hard game. Most games by the book are lost.'],
   ['line','<b>Journey</b> tells one story in 15 stops, from the first night to the way home.']]},
+ {id:'driftwood',title:'The Driftwood Box',blocks:[
+  ['line','More cards for any island. Off at first: tap <b>Change</b> under Play and switch on all of it, or single parts. The rules of the island stay.'],
+  ['row',act('hunt'),'New animals and stories','They lie among the beasts. A hunt can find a story: do what it says. A card that asks for a beast skips the stories.'],
+  ['row',M('icon-act-threat'),'New mornings','Seven more event cards. Some switch off Rest, tidying or skills for a day.'],
+  ['row',M('back-default'),'New mystery cards','The chart marks the next new land: one exploring job there digs for 3 treasures.'],
+  ['row',act('explore'),'New finds','Bandage and grog help after a throw, the pistol in a fight.']]},
  scen('marooned','Marooned',[
   ['example',goal('marooned'),'1. Marooned, 12 days.'],
   ['line','Make <b>Fire</b>, and build a <b>signal pile</b> of 15 wood.'],

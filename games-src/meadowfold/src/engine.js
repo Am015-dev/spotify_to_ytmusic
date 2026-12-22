@@ -9,14 +9,16 @@ var E = (function () {
   function cells(side) {
     if (CELLS[side]) return CELLS[side];
     var o = { list: [], ax: {}, byAx: {}, pos: {} };
-    MF.BOARDS[side].forEach(function (n, c) { for (var r = 0; r < n; r++) { var k = c + ',' + r, q = c, ar = r - (c - (c & 1)) / 2; o.list.push(k); o.ax[k] = [q, ar]; o.byAx[q + ',' + ar] = k; o.pos[k] = [c, r]; } });
+    var st = (MF.START || {})[side] || [], hole = (MF.HOLES || {})[side] || {};
+    MF.BOARDS[side].forEach(function (n, c) { for (var r = st[c] || 0, e = r + n; r < e; r++) { var k = c + ',' + r, q = c; if (hole[k]) continue; var ar = r - (c - (c & 1)) / 2; o.list.push(k); o.ax[k] = [q, ar]; o.byAx[q + ',' + ar] = k; o.pos[k] = [c, r]; } });
     return (CELLS[side] = o);
   }
   var NB = {}, WAYS = {};
   function nb(side, k) { var m = NB[side] || (NB[side] = {}); return m[k] || (m[k] = nb0(side, k)); }
   function nb0(side, k) { var C = cells(side), a = C.ax[k], out = []; DIRS.forEach(function (d) { var x = C.byAx[(a[0] + d[0]) + ',' + (a[1] + d[1])]; if (x) out.push(x); }); return out; }
   function step(side, k, d) { var C = cells(side), a = C.ax[k], dd = DIRS[((d % 6) + 6) % 6]; return C.byAx[(a[0] + dd[0]) + ',' + (a[1] + dd[1])] || null; }
-  function card(id) { return id > 32 ? MF.SPIRITS[id - 33] : MF.CARDS[id - 1]; }
+  function on(x) { return !!(G.ex && G.ex[x]); }   // is this extra box in the game? (no G.ex in a base game and in old saves)
+  function card(id) { return id > 50 ? MF.THREE[id - 51] : id > 32 ? MF.SPIRITS[id - 33] : MF.CARDS[id - 1]; }
   function draw(n) {   // n random tokens from the pouch
     var out = [];
     for (var i = 0; i < n; i++) { var tot = 0, c; MF.COLS.forEach(function (x) { tot += G.bag[x]; }); if (!tot) break; var p = Math.floor(rnd() * tot); for (var j = 0; j < MF.COLS.length; j++) { c = MF.COLS[j]; if (p < G.bag[c]) break; p -= G.bag[c]; } G.bag[c]--; out.push(c); }
@@ -25,7 +27,7 @@ var E = (function () {
   function bagCount() { var t = 0; MF.COLS.forEach(function (x) { t += G.bag[x]; }); return t; }
   function log(s) { G.log.push(s); if (G.log.length > 60) G.log.shift(); }
 
-  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], side:'A'|'B', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
+  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], three, side:'A'|'B'|'C'|'D', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
   function newGame(o) {
     o = o || {};
     var np = o.np || 2, seats = [];
@@ -39,7 +41,10 @@ var E = (function () {
       seats: seats, cur: 0, first: 0, turn: null, last: false, over: false, log: [], round: 1, result: null };
     var nsp = G.solo ? 3 : (o.pockets || 5);
     for (i = 0; i < nsp; i++) G.central.push(draw(3));
-    G.deck = shuffle(o.animals ? o.animals.slice() : MF.CARDS.map(function (c) { return c.id; }));
+    var ids = o.animals ? o.animals.slice() : MF.CARDS.map(function (c) { return c.id; }), add = function (L) { L.forEach(function (c) { ids.push(c.id); }); };
+    ['three'].forEach(function (x) { if (o[x]) (G.ex = G.ex || {})[x] = true; });
+    if (on('three')) add(MF.THREE);
+    G.deck = shuffle(ids);
     G.row = G.deck.splice(0, G.solo ? 3 : 5);
     if (G.spirits) { var sp = shuffle(MF.SPIRITS.map(function (c) { return c.id; })); seats.forEach(function (s) { s.offer = sp.splice(0, 2); }); }
     startTurn();
@@ -88,11 +93,12 @@ var E = (function () {
   // every way this card's pattern lies on the board: [{ks:[hexes], tgt:home hex}], same order as trying each hex and rotation in turn
   function ways(side, id) {
     var w = side + id; if (WAYS[w]) return WAYS[w];
-    var pat = card(id).pat, out = [];
+    var pat = card(id).pat, out = [], mir = id > 50 ? MF.MIRROR : null, seen = {};   // only the three-colour habitats differ from their mirror image
     cells(side).list.forEach(function (o) {
-      for (var rot = 0; rot < 6; rot++) {
+      for (var rot = 0; rot < (mir ? 12 : 6); rot++) {
         var k = o, ks = [], tgt = null;
-        for (var i = 0; i < pat.length; i++) { if (i) { k = step(side, k, pat[i].d + rot); if (!k) break; } ks.push(k); if (pat[i].cube) tgt = k; }
+        for (var i = 0; i < pat.length; i++) { if (i) { k = step(side, k, (rot > 5 ? mir[pat[i].d] : pat[i].d) + rot); if (!k) break; } ks.push(k); if (pat[i].cube) tgt = k; }
+        if (mir && ks.length === pat.length) { if (seen[ks.join()]) continue; seen[ks.join()] = 1; }   // a straight line is its own mirror image
         if (ks.length === pat.length && tgt) out.push({ ks: ks, tgt: tgt });
       }
     });
@@ -178,6 +184,8 @@ var E = (function () {
   function isBuild(s, k) { var st = s.board[k] || []; return st.length === 2 && st[1] === 'build'; }
   function treeH(s, k) { return top(s, k) === 'leaf' ? s.board[k].length : 0; }
   function mountH(s, k) { return top(s, k) === 'mount' ? s.board[k].length : 0; }
+  // side D: a hex is dry until water lies next to it
+  function dry(s, k) { var F = (MF.FRESH || {})[G.side]; return !!F && !F[k] && !nb(G.side, k).some(function (y) { return top(s, y) === 'water'; }); }
   function river(s) {
     var best = 0, W = function (k) { return top(s, k) === 'water'; };
     groups(s, W).forEach(function (g) {
@@ -187,14 +195,14 @@ var E = (function () {
   }
   function riverPts(n) { return n <= 6 ? MF.RIVER[n] : 15 + 4 * (n - 6); }
   function score(s) {
-    var C = cells(G.side), o = { trees: 0, mounts: 0, fields: 0, builds: 0, water: 0, animals: 0, spirit: 0, total: 0, river: 0, islands: 0 };
+    var C = cells(G.side), D = G.side === 'D', city = G.side === 'C', o = { trees: 0, mounts: 0, fields: 0, builds: 0, water: 0, animals: 0, spirit: 0, total: 0, river: 0, islands: 0 };
     C.list.forEach(function (k) {
-      var t = treeH(s, k); if (t) o.trees += [0, 1, 3, 7][t];
+      var t = treeH(s, k); if (t) o.trees += !D ? [0, 1, 3, 7][t] : dry(s, k) ? 0 : [0, 2, 4, 9][t];
       var m = mountH(s, k); if (m && nb(G.side, k).some(function (y) { return mountH(s, y) > 0; })) o.mounts += [0, 1, 3, 7][m];
-      if (isBuild(s, k)) { var cols = {}; nb(G.side, k).forEach(function (y) { var tp = top(s, y); if (tp) cols[tp] = 1; }); if (Object.keys(cols).length >= 3) o.builds += 5; }
+      if (isBuild(s, k)) { var cols = {}; nb(G.side, k).forEach(function (y) { var tp = top(s, y); if (tp) cols[tp] = 1; }); if (Object.keys(cols).length >= (city ? 4 : 3)) o.builds += city ? 8 : 5; }
     });
-    o.fields = 5 * groups(s, function (k) { return top(s, k) === 'field'; }).filter(function (g) { return g.length >= 2; }).length;
-    if (G.side === 'A') { o.river = river(s); o.water = riverPts(o.river); }
+    o.fields = (D ? 6 : 5) * groups(s, function (k) { return top(s, k) === 'field'; }).filter(function (g) { return g.length >= 2 && (!D || g.some(function (k) { return !dry(s, k); })); }).length;
+    if (G.side !== 'B') { o.river = river(s); o.water = riverPts(o.river); }
     else { o.islands = Math.max(1, groups(s, function (k) { return top(s, k) !== 'water'; }).length); o.water = 5 * o.islands; }
     s.cards.concat(s.done.map(function (id) { return { id: id, left: 0 }; })).forEach(function (c) { var p = card(c.id).pts, n = p.length - c.left; if (n > 0) o.animals += p[n - 1]; });
     if (s.spirit && s.spirit.placed) o.spirit = spiritPts(s, s.spirit.id);
@@ -245,6 +253,6 @@ var E = (function () {
     }
     return null;
   }
-  return { newGame: newGame, moves: moves, cubeMoves: cubeMoves, apply: apply, legal: legal, score: score, cardPts: cardPts, spiritPts: spiritPts, cubeSpots: cubeSpots, canStack: canStack, spots: spots, shows: shows,
-    cells: cells, nb: nb, step: step, ways: ways, labels: labels, card: card, seat: seat, active: active, empties: empties, bagCount: bagCount, river: river, riverPts: riverPts, suns: suns, check: check, cubesPlaced: cubesPlaced, DIRS: DIRS };
+  return { on: on, newGame: newGame, moves: moves, cubeMoves: cubeMoves, apply: apply, legal: legal, score: score, cardPts: cardPts, spiritPts: spiritPts, cubeSpots: cubeSpots, canStack: canStack, spots: spots, shows: shows,
+    cells: cells, nb: nb, step: step, ways: ways, labels: labels, card: card, seat: seat, active: active, empties: empties, bagCount: bagCount, river: river, dry: dry, riverPts: riverPts, suns: suns, check: check, cubesPlaced: cubesPlaced, DIRS: DIRS };
 })();
