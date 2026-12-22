@@ -78,7 +78,7 @@ function levelRow(){return `<div class="lvl"><span>Difficulty of the journey</sp
 function html(){if(water==null)water=cur()/5|0;if(!sel||view==='map'&&(index(sel)/5|0)!==water)sel=VOYAGES[(cur()/5|0)===water?cur():water*5].id;
   if(view==='cabin')return cabin();const v=byId(sel),i=index(sel);
   const head=`<header class="jh"><button type="button" class="bn bk" data-pg="home"><span>Back</span></button><div class="wn"><button type="button" data-j="water" data-d="-1" aria-label="The water before"${water?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><h1>${WATERS[water].nm}</h1><button type="button" data-j="water" data-d="1" aria-label="The next water"${water<3?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button></div><button type="button" class="bn bk" data-j="cabin"><span>Cabin</span></button></header>`;
-  const go=open(i)?bt('Set sail','data-j="sail"',{go:1}):bt('Set sail','disabled',{go:1});
+  const go=open(i)?bt('Start voyage '+(i+1),'data-j="sail"',{go:1}):bt('Start voyage '+(i+1),'disabled',{go:1});
   if(isLand())return head+`<div class="sea"></div><aside class="jp">${levelRow()}<div class="jb">${brief(v)}</div>${go}</aside>`;
   if(view==='brief')return `<div class="pg"><header><button type="button" class="bn bk" data-j="map"><span>Back</span></button><h1>${WATERS[i/5|0].nm}</h1></header><div class="pgb">${brief(v)}</div><footer>${go}</footer></div>`;
   return head+`<div class="sea"></div><footer class="jf">${levelRow()}${bt(`${won(v.id)?'Sail again':'Voyage '+(i+1)}: ${esc(v.nm)}`,'data-j="brief"',{go:1})}</footer>`}

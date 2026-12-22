@@ -47,7 +47,7 @@ function phExtras(c){const mv=UI.moves||[];const cm={};for(const x of mv.filter(
   for(const x of Object.values(cm))h+=`<button class="pb pri" data-a="cannon" data-t="${x.t}" data-m="${x.m}" data-s="${x.s}">Fire at ${esc(levName(x.m))}</button>`;
   const gs={};for(const g of mv.filter(m=>m.a==='gate')){const k=g.t+':'+g.s;if(gs[k])continue;gs[k]=1;h+=`<button class="pb pri" data-a="gate" data-t="${g.t}" data-s="${g.s}">Open the gate${g.s!==c.d?' for '+esc(nm(g.s)):''}</button>`}
   if(mv.find(m=>m.a==='pass'))h+=`<button class="pb" data-a="pass">Pass</button>`;return h}
-function phTargets(c){const fr=[...new Set(c.pl.map(m=>m.s))];if(fr.length<2)return '';return `<div class="ps-x">${fr.map(s=>`<button class="pb${c.sel&&c.sel.s===s?' on':''}" data-a="target" data-s="${s}">${dot(s)} ${esc(nm(s))}</button>`).join('')}</div>`}
+function phTargets(c){const fr=[...new Set(c.pl.map(m=>m.s))];if(fr.length<2)return '';return `<div class="ps-for">${fr.map(s=>`<button class="pb${c.sel&&c.sel.s===s?' on':''}" data-a="target" data-s="${s}" aria-pressed="${c.sel&&c.sel.s===s?'true':'false'}">${dot(s)} ${esc(nm(s))}</button>`).join('')}</div>`}
 // ---------- the control strip ----------
 // your tiles stay in view (not tappable) while the dice roll and the rivals move, so the panel never empties before your turn
 function phIdleHand(){const me=youSeat();if(me<0||hotSeat()||!G.ships[me].alive)return '';const h=G.hands[me]||[];if(!h.length)return '';
@@ -88,7 +88,9 @@ function phStripHTML(){if(!G||!UI.started)return '';const d=sideToAct(),me=youSe
   if(can&&isCur(hand[sel.t])){const m={a:'place',t:sel.t,r:sel.r,s:sel.s},err=legal(m,dd);note=phTileNote(K,dd,hand,sel,rm);
     ctl=`<button class="pb" data-a="rot" data-d="1" title="Turn right (R)">${PH_ICO.rr}<span class="lbl">Turn</span></button><button class="pb pri" data-a="place"${err?' disabled':''}>Place</button>${rm&&!note.best?'<button class="pb" data-a="sugg">Safest</button>':''}`}
   const why=note.full?`<button class="pb small sdet" data-ph="stardet" aria-label="Why" aria-expanded="${PH.det?'true':'false'}">Why?</button>`:'';
-  return out(trayHTML((PH.toast?esc(PH.toast):PH.det&&note.full?note.full:who+note.h),{who:dd,log:false,btn:PH.toast?'':why}),`<div class="ps-main"><div class="ps-tiles">${tiles}</div>${phTargets(c)}<div class="ps-ctl">${ctl}${ext}</div></div>`)}
+  const tg=phTargets(c),keep=PH.toast||(PH.det&&note.full);
+  if(tg&&!keep)return out(trayHTML('<b>Lay for</b> '+tg,{who:dd,log:false,btn:wide()?why:''}),`<div class="ps-main"><div class="ps-tiles">${tiles}</div><div class="ps-ctl">${ctl}${ext}</div></div>`);
+  return out(trayHTML((PH.toast?esc(PH.toast):PH.det&&note.full?note.full:who+note.h),{who:dd,log:false,btn:PH.toast?'':why}),`<div class="ps-main"><div class="ps-tiles">${tiles}</div>${wide()?tg:''}<div class="ps-ctl">${ctl}${ext}</div></div>`)}
 const lessonOn=()=>{try{return !!(typeof GXST!=='undefined'&&GXST.active())}catch(e){return false}};
 // the other captains' mats across the table: who they are, afloat or sunk, and their tiles face down
 function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
