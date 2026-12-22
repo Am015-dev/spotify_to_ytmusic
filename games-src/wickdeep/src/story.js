@@ -22,18 +22,18 @@
   S.VILLAIN = 'corvane';
   // ---------- acts: the town you rest in, and what you learn at the end (turn) ----------
   S.ACTS = [
-    { a: 1, title: 'The Candles Fail', town: 'Wickdeep', say: 'Wren: No flame will stay lit in town. Find out what is putting them out.',
+    { a: 1, title: 'The Candles Fail', art: 'pharaoh', town: 'Wickdeep', say: 'Wren: No flame will stay lit in town. Find out what is putting them out.',
       turn: ['Mother Tallow was not putting the candles out. She was the one keeping them lit.', 'There is light in Wickdeep for eleven days. The Abbot sent her. Ask him for more, or ask him why.'] },
-    { a: 2, title: 'The Abbot\'s Bell', town: 'Saltmere Locks', say: 'Wren: She worked for the Abbot. I would like a word with the Abbot.',
+    { a: 2, title: 'The Abbot\'s Bell', art: 'primordial', town: 'Saltmere Locks', say: 'Wren: She worked for the Abbot. I would like a word with the Abbot.',
       turn: ['The bell is silent, and for one night the whole town sleeps well.', 'Then something under the hill begins to count. The bell never woke the drowned. It held them down.'] },
-    { a: 3, title: 'The Drowned Abbot', town: 'Lantern Hill', say: 'Wren: It counts at night. Whatever he was holding shut, he can explain it to my face.',
+    { a: 3, title: 'The Drowned Abbot', art: 'tentacles', town: 'Lantern Hill', say: 'Wren: It counts at night. Whatever he was holding shut, he can explain it to my face.',
       turn: ['Two names stand under the old bargain. Corvane\'s, and Wren\'s own grandfather\'s.', 'A hundred years of light for one drowned abbey. The hundred years were up last Tuesday.'] },
     { a: 4, title: 'The Last Candle', town: 'The Last Candle', say: 'Wren: It is coming up to be paid. Let us not be out when it knocks.', turn: null }
   ];
   // ---------- choices: each sets a flag; STORY.md lists where each one comes back ----------
   var BARGAIN = { q: 'The bargain has two signatures. One is the Abbot\'s. The other is Wren\'s grandfather\'s.',
-    opts: [{ t: 'Read it out in town', flag: 'read', say: 'Nobody shouts. A few people go home and look at their candles.', back: 'The town knows. Things cost more, but there will be lamps on the shore.' },
-           { t: 'Burn it', flag: 'burnt', say: 'It burns very well. Wren watches and does not ask what it was.', back: 'The shops stay friendly. Nobody will be ready when the tide comes.' }] };
+    opts: [{ t: 'Read it out in town', flag: 'read', rep: -3, say: 'Nobody shouts. A few people go home and look at their candles.', back: 'The town knows. Things cost more, but there will be lamps on the shore.' },
+           { t: 'Burn it', flag: 'burnt', rep: 3, say: 'It burns very well. Wren watches and does not ask what it was.', back: 'The shops stay friendly. Nobody will be ready when the tide comes.' }] };
   S.CHOICE = {
     1: { q: 'The old wight has stopped fighting. It is looking for its broom.',
       opts: [{ t: 'Give it the broom', flag: 'broom', say: 'It nods, and starts on the far corner.', back: 'It will be sweeping by the vats when you get there.' },
@@ -42,8 +42,8 @@
       opts: [{ t: 'Let Hobb go', flag: 'hobb', say: 'Hobb: I will not forget this. I would like to, but I will not.', back: 'He owes you. He has a boat, a crew that hates him, and kennels.' },
              { t: 'Hand him to the Abbey', flag: 'abbey', gold: 10, say: 'The Abbey pays in wet coins. Hobb looks at you the whole way down.', back: 'Gold now. His crew will remember.' }] },
     4: { q: 'Mother Tallow\'s last candle is still burning. It is warm, and it is about the size of a hand.',
-      opts: [{ t: 'Keep it burning', flag: 'tallow', say: 'Lamp: It leans towards Wren. Candles do not do that.', back: 'It burns beside you in dark places. Her children will know you by it.' },
-             { t: 'Blow it out', flag: 'snuffed', say: 'Somebody sighs. It was none of you.', back: 'One of her idols goes cold. So do a few rooms ahead.' }] },
+      opts: [{ t: 'Keep it burning', flag: 'tallow', say: 'Lamp: It leans towards Wren. Candles do not do that.', back: 'It never goes out. It will light the catacombs and the last stair for you.' },
+             { t: 'Blow it out', flag: 'snuffed', say: 'Somebody sighs. It was none of you.', back: 'One of her idols goes cold. You will only have to face the other.' }] },
     6: { q: 'In the drowned hymn book: the choir list for next winter. The last name on it is Wren\'s.',
       opts: [{ t: 'Show it to her', flag: 'told', say: 'Wren: They spelled it right, at least.', back: 'She knows. She will be steadier for it.' },
              { t: 'Close the book', flag: 'hid', say: 'Wren: What did it say? ... All right. You are a bad liar.', back: 'She will find out from someone less kind.' }] },
@@ -65,7 +65,7 @@
   S.REMEMBER = {
     2: { broom: 'Wren: It swept the shop in the night. I gave it a biscuit. I do not think it eats.', rest: 'Wren: I buried the old sweeper by the wall. It had been polite.' },
     4: { broom: 'Wren: Your friend with the broom went ahead. It seemed to know the way.', rest: 'Lamp: The brass key has a candle stamped on it. There will be a chest.' },
-    6: { tallow: 'Lamp: Her candle pulls to the left. I think it wants to go in.', snuffed: 'Lamp: I keep thinking I hear her humming.' },
+    6: { tallow: 'Lamp: Her candle pulls towards the sea. I had to tie it down.', snuffed: 'Lamp: I keep thinking I hear her humming.' },
     10: { hobb: 'Hobb: They sing in there. It is lovely, until you know the words.', abbey: 'Wren: Hobb\'s crew say he never said a word against us. That is worse.' },
     11: { told: 'Wren: My name is on their list. I would like it off.', hid: 'Wren: You have all gone very quiet around me.' },
     16: { hobb: 'Hobb: I rowed him out once. I was nine. I will row you in.', abbey: 'Corvane: You sold me a smuggler. I thought: those people will understand.' },
@@ -76,7 +76,18 @@
   // ---------- things to read in the rooms ----------
   S.NOTES = {
     n01: { t: 'Scratched into the wax', x: 'Swept Monday. Swept Tuesday. Something under the floor said thank you. Swept Wednesday.' },
-    n02: { t: 'Mother Tallow\'s ledger', x: 'Delivered to Wickdeep: ten crates. They never ask why the candles last. I would tell them, if they asked.' }
+    n02: { t: 'Mother Tallow\'s ledger', x: 'Delivered to Wickdeep: ten crates. They never ask why the candles last. I would tell them, if they asked.' },
+    n03: { t: 'A smuggler\'s list', x: 'Salt, 40 crates, to the Abbey. Rope. Nails. One bell clapper, wrapped, do not let it swing. Bread for the lads. NOT the good bread.' },
+    n04: { t: 'Wax on the mould', x: 'For the day the other one stops. Hang it where she can find it. Tell her nothing until then. She has her mother\'s temper.' },
+    n05: { t: 'Hymn 212', x: 'Tomas, Willem, Ansel, Pieter, Jan the younger, Jan the elder. (Slowly. Bass voices only.)' },
+    n06: { t: 'A weaver\'s tally', x: 'Monday: twelve ells. Tuesday: slept. Wednesday: slept. The cloth is getting longer. Whose hands are these?' },
+    n07: { t: 'Pinned to the engine', x: 'Do NOT oil the third wheel. Do NOT stop for Sundays. If it misses a stroke, wake me. If I do not wake, ring it by hand, and do not listen.' },
+    n08: { t: 'Abbot Corvane\'s journal, volume two', x: 'I asked what would happen when the hundred years were up. It said: then you may ask me again. It was not a threat. It was looking forward to it.' },
+    n09: { t: 'A letter, never sent', x: 'Dear Mother, they have elected me to carry the candle. I put my hand up with the others. It is a great honour and I have been sick twice. Ansel.' },
+    n10: { t: 'The bargain', x: 'One abbey, entire. In exchange: light, for one hundred years. Signed for the town: Joost, bell-founder. Signed for the abbey: Corvane. Signed for the other side: a thumbprint, burnt through the page.' },
+    n11: { t: 'On a cage door', x: 'Biscuit. Bites. (Below, in another hand:) So would you.' },
+    n12: { t: 'A price list, whispered', x: 'A laugh: three silver. A lullaby: five. Your own name, said by someone who loves you: ask at the back.' },
+    n13: { t: 'Cut into the last step', x: 'I was here. I was awake. C.' }
   };
 
   // ---------- what heroes say when it happens (one line, the hero it happens to or the one who did it) ----------
@@ -105,7 +116,52 @@
     4: [{ who: ['lamp'], l: ['Lamp: The ledger has my grandmother\'s signature. And her mother\'s. "Received with thanks."', 'Wren: Eleven days. I counted twice.', 'Lamp: They never asked what it was made of.', 'Wren: Would you have?'] },
         { who: ['warden', 'ringer'], l: ['Warden: I was asleep. On Tuesday. I had the watch and I was asleep.', 'Ringer: I know. You snore. I could hear it with the bad ear.', 'Warden: You never said.', 'Ringer: You looked like you were getting round to it.'] },
         { l: ['Wren: She said she kept us warm. She was not lying, was she?', 'Wren: Eleven days. Then we find out what an ordinary winter is like.'] }],
-    5: [{ who: ['ringer'], l: ['Wren: He made two. The same weight, the same note. Why would you make two?', 'Ringer: In case the first one stops.', 'Wren: Bells do not stop.', 'Ringer: No. People stop ringing them.'] }]
+    5: [{ who: ['ringer'], l: ['Wren: He made two. The same weight, the same note. Why would you make two?', 'Ringer: In case the first one stops.', 'Wren: Bells do not stop.', 'Ringer: No. People stop ringing them.'] },
+        { l: ['Wren: Two moulds, one bell. My father was not a man who did things twice.', 'Wren: He hung a coat over the second one. I always thought it was a stove.'] }],
+    6: [{ who: ['ringer'], if: 'told', l: ['Wren: Alto. They have me down as an alto.', 'Ringer: Are you?', 'Wren: I have never sung a note in my life. That is what frightens me. They were so sure.'] },
+        { if: 'hid', l: ['Wren: Nobody has looked at me since the chapel.', 'Wren: I can wait. I sell candles. I am very good at waiting for something to burn down.'] },
+        { l: ['Wren: He wrote back so quickly. As if the letter was already finished.'] }],
+    7: [{ who: ['warden'], l: ['Hobb: He gave me a penny. I kept it. Do you want to see it?', 'Warden: It is wet.', 'Hobb: It has been in my pocket sixty years, lad. It has never once been dry.'] },
+        { l: ['Hobb: I dream of oars. Not the abbey, not the bell. Just oars.', 'Wren: Did they shout?', 'Hobb: They sang. That is the thing. They all went singing.'] }],
+    8: [{ who: ['lamp'], l: ['Lamp: I have written it in the book. Hobb, one. Paid, ten gold.', 'Warden: Cross it out.', 'Lamp: That is not how a book works.'] },
+        { l: ['Wren: His sister gave me the fish for nothing today.', 'Wren: She did not say why. I did not eat it.'] }],
+    9: [{ who: ['ratter'], l: ['Ratter: One of the weavers gave me a scarf. No charge.', 'Wren: That is what people do.', 'Ratter: I know. I have been checking it for pins.'] },
+        { l: ['Wren: They wove a coat while they were asleep. Eleven of them, one coat.', 'Wren: It would fit somebody about twelve feet tall.'] }],
+    10: [{ who: ['warden', 'lamp'], l: ['Lamp: He could have dropped the whole loft on us. He dropped one plank at a time.', 'Warden: You think he wants to lose?', 'Lamp: I think he wants somebody to insist.'] },
+         { l: ['Wren: He said please. Did you notice? Every time. He said please and then he tried to kill us.'] }],
+    11: [{ who: ['ringer'], l: ['Ringer: It has started again. Not the bell. Under it.', 'Wren: What does it sound like?', 'Ringer: Somebody counting. They are on forty-one.', 'Wren: Counting up or down?', 'Ringer: I was hoping you would not ask that.'] },
+         { l: ['Wren: First quiet night since I was born. I hated it.', 'Wren: I sat up and rang the shop bell. Just to have something.'] }],
+    12: [{ who: ['ratter'], l: ['Ansel: What year is it, please?', 'Ratter: Do you want the number, or do you want to sit down first?', 'Ansel: I will sit.'] },
+         { l: ['Ansel: I had a cat. I have just remembered. A grey one.', 'Wren: There are a lot of grey cats in Wickdeep.', 'Ansel: Are there? Oh. Oh, that is good.'] }],
+    13: [{ who: ['warden'], l: ['Ansel: There was a vote. I should say so before you read it somewhere. I put my hand up.', 'Warden: For the bargain.', 'Ansel: It was very cold. There were children. I would like to say I did not understand it.'] },
+         { if: 'hid', l: ['Wren: The choir list was in there too. With my name on it.', 'Wren: You knew. In the chapel. You all went quiet and I thought, somebody has died.', 'Wren: Next time, tell me. I would have made better soup.'] },
+         { l: ['Wren: My grandfather used to say our family were always good at a deal.', 'Wren: He laughed when he said it. Nobody else did.'] }],
+    14: [{ who: ['digger'], l: ['Digger: You cannot bury ink. I tried. It just makes a very dark hole.', 'Wren: Why would you try?', 'Digger: It seemed only fair.'] },
+         { l: ['Wren: You are all blue to the elbows. Do not touch the wall.', 'Wren: Do not touch me either.'] }],
+    15: [{ if: 'hid', l: ['Wren: The page has his name on it, and mine is in the hymn book. Yes. I found it.', 'Wren: You are allowed to tell me things. I am not made of wax.'] },
+         { l: ['Wren: He signed for all of us, and then he came home and had his supper.', 'Wren: I have his chair in the shop. I think I will sell it.'] }],
+    16: [{ if: 'chair', who: ['lamp'], l: ['Lamp: I left him a blanket.', 'Wren: He has not been warm for a hundred years. He will not know what it is.', 'Lamp: He asked me to do the corners.'] },
+         { if: 'ended', l: ['Wren: The counting has stopped.', 'Wren: I liked it better when it was counting.'] },
+         { l: ['Wren: So he was the bolt on the door, and we were so pleased to get it open.'] }],
+    17: [{ l: ['Hobb: Biscuit has eaten your boot.', 'Wren: Which one?', 'Hobb: She is not a dog who stops at one.'] }],
+    18: [{ if: 'read', l: ['Wren: The baker came. With a lamp and a rolling pin. He said, is this the right queue?', 'Wren: I have never liked that man before today.'] },
+         { who: ['warden'], l: ['Warden: I counted eleven steps under water. It stopped at the twelfth.', 'Wren: What is special about the twelfth?', 'Warden: I was standing on it.'] },
+         { l: ['Wren: It could have come up. It stopped and looked at us.', 'Wren: I think it is being polite. I hate that.'] }],
+    19: [{ who: ['warden'], l: ['Warden: I hit myself in the face today. The wax one.', 'Wren: How did it feel?', 'Warden: Overdue.'] },
+         { if: 'broom', l: ['Wren: It is out there now, doing the step. I told it to come in.', 'Wren: It pointed at the step.'] },
+         { l: ['Wren: She gave mine kind eyes. I do not have kind eyes. Do I?', 'Wren: Nobody answer that.'] }],
+    20: [{ who: ['ringer'], l: ['Ringer: My bell has stopped. The little one. Your father\'s rang, and mine just stopped, as if somebody had answered it.', 'Wren: Do you miss it?', 'Ringer: I can hear you breathing. With the bad ear. I did not know that was what people sounded like.'] },
+         { l: ['Wren: The same terms, it says. As if we were buying a cow.', 'Wren: The worst of it is that I did the sum. It is a fair price. That is why he signed.'] }],
+    22: [{ l: ['Ansel: They have all got their voices back. Now they will not stop.', 'Wren: What are they talking about?', 'Ansel: Breakfast, mostly. A hundred years of missed breakfasts.'] }],
+    23: [{ who: ['lamp'], l: ['Lamp: Every lantern was wrapped in a cloth. You do not wrap what you mean to sell.', 'Wren: You wrap what you mean to keep.', 'Lamp: Or what you do not want seen.'] },
+         { l: ['Wren: The thief says something looks up at the lights at night. From under the boats.', 'Wren: I told him he was drunk. He asked me to come and see. I did not go.'] }],
+    24: [{ who: ['ratter'], l: ['Ratter: Best evening of my life. I hit a man with a barrel.', 'Wren: Several men.', 'Ratter: I am trying to be modest.'] },
+         { l: ['Wren: Forty crates of salt, and it is not for fish. Salt keeps things from going off.', 'Wren: Or from getting up.'] }],
+    25: [{ who: ['lamp'], l: ['Lamp: "Paid: one." Every year, on the same day.', 'Wren: One coin? One barrel?', 'Lamp: There is a name next to each. I know some of the names. They are on the benches in the park.'] },
+         { l: ['Wren: The clerk before you, what happened to him?', 'Wren: Went for a walk by the abbey. Yes. They do seem to.'] }],
+    29: [{ l: ['Wren: The stones have next winter\'s date on them.', 'Wren: Forty. He had ordered forty. He must have been hoping to pay in advance.'] }],
+    33: [{ l: ['Wren: They stand in the window all day. People wave. They have started waving back.', 'Wren: I have moved the stove. Just a bit further off.'] }],
+    34: [{ who: ['warden'], l: ['Wren: You stayed awake.', 'Warden: Yes.', 'Wren: All night.', 'Warden: Yes. It is mostly just standing there. I had no idea.'] }]
   };
 
   S.flags = function (c) { return (c && c.flags) || {}; };
@@ -208,7 +264,7 @@
       boss: L.boss ? { s: parse(L.boss).s, l: parse(L.boss).t } : null, half: L.half ? parse(L.half) : null,
       outro: beats(sc.outro),
       q: ch ? ch.q : '',
-      choice: ch ? ch.opts.map(function (o) { return { t: o.t, back: o.back, why: c ? S.optWhy(c, o) : '', fx: { flag: o.flag, gold: o.gold || 0 }, after: o.say }; }) : null
+      choice: ch ? ch.opts.map(function (o) { return { t: o.t, back: o.back, why: c ? S.optWhy(c, o) : '', fx: { flag: o.flag, gold: o.gold || 0, rep: o.rep || 0 }, after: o.say }; }) : null
     };
   };
   g.WD_STORY = W;

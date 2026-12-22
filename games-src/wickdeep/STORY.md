@@ -44,13 +44,13 @@ bargain again, to you, in the same words. It is a fair offer. That is the troubl
 ## Choices that come back
 | After | Choice | Comes back |
 |---|---|---|
-| 1 Candle Cellar | The old wight still sweeps. **Give him his broom** / **lay him to rest** | *broom*: he sweeps beside you in 4 and holds the door in 19. *rest*: his key opens the side room in 4 (a chest) |
-| 3 Salt Stair | Hobb is tied up. **Let him go** / **hand him over** | *hobb*: 7, 17, boat prices, he fights in 16. *abbey*: 8, gold now, his crew ambush you in 11 |
-| 4 Mother Tallow | Her last candle. **Keep it** / **blow it out** | *tallow*: it burns with you in 6, 14 and 21, and her children know you in 19. *snuffed*: 19 has one idol fewer, darker rooms |
-| 6 Drowned Chapel | Wren's name is in the hymn book. **Tell her** / **say nothing** | *told*: she is steadier in 20 (more life). *hid*: she finds out in 13 or 14, and 20 starts late |
-| 11 Knell Engine | The bell hangs by one chain. **Ring it backwards** / **smash it** | *free*: Ansel, 12, 13, 22. *smash*: 14, 15, the cloister is on its feet |
+| 1 Candle Cellar | The old wight still sweeps. **Give him his broom** / **lay him to rest** | *broom*: he fights beside you in 4 and 19. *rest*: his key fits a chest in 4 |
+| 3 Salt Stair | Hobb is tied up. **Let him go** / **hand him over** | *hobb*: 7 and 17 open, he fights in 16. *abbey*: 8 opens, gold now, his crew are waiting in 11 |
+| 4 Mother Tallow | Her last candle. **Keep it** / **blow it out** | *tallow*: it never goes out in 19 and 21, and the third ending needs it. *snuffed*: 19 has one idol fewer |
+| 6 Drowned Chapel | Wren's name is in the hymn book. **Tell her** / **say nothing** | *told*: she is steadier (4 more life in 20). *hid*: she finds out by the fire after 13 or 15, and 20 takes a round longer |
+| 11 Knell Engine | The bell hangs by one chain. **Ring it backwards** / **smash it** | *free*: Ansel, 12, 13, 22, and the third ending. *smash*: 14 and 15 |
 | 13 or 15 | The bargain with two names on it. **Read it out in town** / **burn it** | *read*: the town knows: dearer goods, but lamps on the shore help you in 18. *burnt*: cheaper goods, no lamps |
-| 16 Drowned Abbot | Corvane kneels. **Finish it** / **leave him in his chair** | *ended*: the Unlit starts awake in 21. *chair*: he holds the door in 21 for four rounds |
+| 16 Drowned Abbot | Corvane kneels. **Finish it** / **leave him in his chair** | *ended*: one more foe in 21. *chair*: in 21 the floor holds four rounds longer, and there is an altar |
 | 20 Last Belfry | The offer. **Refuse** / **sign** / **send them home** (needs the freed monks and Mother Tallow's candle) | the three endings |
 
 ## Three endings

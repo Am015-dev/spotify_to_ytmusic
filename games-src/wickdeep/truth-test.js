@@ -4,7 +4,7 @@
 global.window = global;
 const fs = require('fs'), store = {};
 global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'content', 'stats', 'heroes2', 'story', 'engine', 'ai', 'camp', 'town', 'legacy'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'content', 'stats', 'heroes2', 'regions', 'tune', 'story', 'engine', 'ai', 'camp', 'town', 'legacy'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, T = E._t, AI = WDAI, C = WDC, TW = WDT, L = WDL;
 const R = {};
 function t(id, fn) { try { R[id] = fn() ? 'pass' : 'FAIL'; } catch (e) { R[id] = 'FAIL ' + e.message.slice(0, 80); } }
@@ -46,7 +46,7 @@ function atk(G, a, tg, text) { const ac = E.parse(text)[0]; T.doAttack(G, a, tg,
 const RUN = (G, n) => { let i = 0; while (G.ask && !G.done && i++ < (n || 400)) E.apply(G, AI.choose(G)); return G; };
 
 // ================= SET =================
-t('SET-1', () => { const c = C.newCamp(['warden', 'ringer']); return C.available(c).join() === '1'; });
+t('SET-1', () => { const c = C.newCamp(['warden', 'ringer']); return C.available(c).join() === '1,23,24'; });
 t('SET-2', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1 }); const d = Object.keys(G.hex).find(k => G.hex[k].t === 'door'); return !G.hex[d].open && Object.keys(G.rev).length === 1; });
 t('SET-3', () => { const n = np => E.newScenario(1, Array.from({ length: np }, (_, i) => ({ cls: D.HERO_ORDER[i] })), { seed: 1 }).place.length; return n(2) < n(4); });
 t('SET-4', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1, pickStart: 1 }); const k = E.validMoves(G)[1].k; E.apply(G, { t: 'hex', k }); return hero(G).pos === k && E.validMoves(G).every(m => m.k !== k); });
@@ -415,7 +415,7 @@ t('CAMP-11', () => TW.EVENTS.every(e => e.a && e.b) && TW.EVENTS.some(e => (e.a.
 t('CAMP-12', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; L.donate(c, h); const p = C.partyFor(c)[0]; const G = E.newScenario(1, C.partyFor(c), {}); return h.gold === 20 && p.bless === 2 && hero(G).amd.draw.filter(x => x.bless).length === 2; });
 t('CAMP-13', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; const p0 = c.town.pros; for (let i = 0; i < 10; i++) { h.gold = 50; h.bless = 0; L.donate(c, h); } return c.town.pros === p0 + 1; });
 t('CAMP-14', () => Object.keys(WDS.CHOICE).length >= 2 && D.SCEN_LIST.some(s => s.needs));
-t('CAMP-15', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; h.gold = 200; const r = L.enhance(c, h, 'ww01', 'top', 'atk'); const G = E.newScenario(1, C.partyFor(c), {}); const f = hero(G); const m = mon(G, 'ogre', E.nb(f.pos)[0]); amdFix(f.amd, [0]); stage(G, 'h0', 'ww01', 'ww02'); const hp = m.hp; play(G, 'ww01', 'top'); return r === '' && h.gold === 150 && m.hp === hp - 4; });
+t('CAMP-15', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; h.gold = 200; const r = L.enhance(c, h, 'ww01', 'top', 'atk'); const G = E.newScenario(3, C.partyFor(c), {}); const f = hero(G); const m = mon(G, 'ogre', E.nb(f.pos)[0]); amdFix(f.amd, [0]); stage(G, 'h0', 'ww01', 'ww02'); const hp = m.hp; play(G, 'ww01', 'top'); return r === '' && h.gold === 150 && m.hp === hp - 4; });
 t('CAMP-16', () => typeof C.buy === 'function' && typeof L.donate === 'function' && typeof L.enhance === 'function' && typeof C.pickCard === 'function');
 
 // ================= SCALE =================

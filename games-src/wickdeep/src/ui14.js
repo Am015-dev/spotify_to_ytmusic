@@ -84,7 +84,7 @@
   function renderHead() {
     var hd = $('dkscen'); if (!hd) { hd = document.createElement('div'); hd.id = 'dkscen'; var bar = document.querySelector('.gx-bar'), sp = bar.querySelector('.gx-sp'); bar.insertBefore(hd, sp); }
     var sc = D.SCEN[G.sc]; if (!sc) { hd.innerHTML = ''; return; }
-    hd.innerHTML = '<span class="dgk">Scenario ' + G.sc + ' · Level ' + G.L + '</span><b>' + esc(sc.n || '') + '</b><span class="dgg">' + esc((sc.goal && sc.goal.text) || goalLine()) + ' <em>' + esc(goalLine()) + '</em></span>' +
+    hd.innerHTML = '<span class="dgk">' + esc(sc.place || 'Wickdeep') + ' · Level ' + G.L + '</span><b>' + esc(sc.n || '') + '</b><span class="dgg">' + esc(E.goal(G).text || goalLine()) + ' <em>' + esc(goalLine()) + '</em></span>' +
       '<span class="dgk" title="Scenario level rules">Trap ' + D.trapDmg(G.L) + ' dmg · Coin ' + D.goldPerCoin(G.L) + 'g · Bonus ' + D.bonusXp(G.L) + ' XP</span>';
   }
   function renderR() {

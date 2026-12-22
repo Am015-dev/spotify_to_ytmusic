@@ -92,12 +92,13 @@ function showChoice(id) {
   var p = el('div', 'panel'); p.appendChild(el('h3', '', 'Your choice')); p.appendChild(el('p', '', esc(ch.q)));
   var m = el('div', 'menu');
   ch.opts.forEach(function (o, i) {
-    m.appendChild(btn(o.t, i ? '' : 'go', function () {
+    var why = WDS.optWhy(CAMP, o), cb = btn(o.t, i ? '' : 'go', function () {
       var r = WDS.choose(CAMP, id, i); C.save(CAMP);
       s.innerHTML = ''; var q = el('div', 'panel'); q.appendChild(el('p', '', esc(r.say)));
       if (r.unlocked.length) q.appendChild(el('p', '', 'New: ' + r.unlocked.map(function (u) { return esc(D.SCEN[u].n); }).join(', ')));
       s.appendChild(q); var m2 = el('div', 'menu'); m2.style.marginTop = '10px'; m2.appendChild(btn('Continue', 'go', showCamp, 'choicenext')); s.appendChild(m2);
-    }, 'choice' + i));
+    }, 'choice' + i);
+    cb.appendChild(el('small', 'sback', esc(o.back || ''))); if (why) cb.disabled = true; m.appendChild(cb);
   });
   p.appendChild(m); s.appendChild(p);
   showOnly('camp'); s.scrollTop = 0;
@@ -149,7 +150,7 @@ function storyLine(l) { var m = /^([A-Z][A-Za-z ]{1,16}): (.*)$/.exec(l); return
 function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
-  G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, tut: !!o.tut, pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
+  G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, flags: (CAMP && CAMP.flags) || {}, tut: !!o.tut, pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
   UI.busy = false; UI.view = null; UI.actId = null;   // a fresh board: nothing of the last game is still playing out
   UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null;
   enterBoard();
@@ -178,7 +179,7 @@ function showResult() {
     s.appendChild(m0); showOnly('rs'); return;
   }
   var wasDone = C.finished(CAMP), sum = C.result(CAMP, G.sc, G.done); C.save(CAMP); try { localStorage.removeItem(GKEY); } catch (e) { }
-  if (won && !wasDone && C.finished(CAMP)) { s.firstChild.textContent = 'THE LIGHT RETURNS'; s.firstChild.className += ' final'; s.children[1].textContent = 'The last wick is lit and the Wickdeep sleeps again. Your campaign is complete: every scenario stays open to replay.'; }
+  if (won && !wasDone && C.finished(CAMP)) { s.firstChild.textContent = 'THE LIGHT RETURNS'; s.firstChild.className += ' final'; s.children[1].textContent = WDS.ending(CAMP).t + '. The campaign is over; every adventure stays open.'; }
   if (typeof GXSE !== 'undefined' && !won) { stageEnd(sum, won, wasDone); return; }
   sum.heroes.forEach(function (h) {
     var r = el('div', 'rsrow'); r.appendChild(tileCanvas(D.HERO[h.cls].tile));
@@ -199,8 +200,8 @@ function showResult() {
 
 // the shared stage card (shell/gx-stage-end.js): stars with why, XP and gold count-up, campaign strip, Next scenario
 function scenStrip(id, nextId) {
-  var ids = Object.keys(D.SCEN).map(Number).sort(function (a, b) { return a - b; }), st = CAMP.stars || {};
-  return { label: 'Scenario ' + id + ' of ' + ids.length + ' · ' + D.SCEN[id].n, i: ids.indexOf(+id), nodes: ids.map(function (x) {
+  var ids = D.SCEN_LIST.filter(function (x) { return x.act === (D.SCEN[id] || {}).act; }).map(function (x) { return x.id; }).sort(function (a, b) { return a - b; }), st = CAMP.stars || {};
+  return { label: D.SCEN[id].n, i: ids.indexOf(+id), nodes: ids.map(function (x) {
     return { label: x, stars: st[x] || 0, state: x === +id ? 'cur' : x === nextId ? 'next' : CAMP.done[x] ? 'done' : CAMP.unlocked.indexOf(x) >= 0 || CAMP.unlocked.indexOf(String(x)) >= 0 ? 'open' : 'lock' }; }) };
 }
 function stageEnd(sum, won, wasDone) {
@@ -342,12 +343,13 @@ function initDrawers() {
       help: function (S) { if (window.WDGuide) { var gm = WDGuide.mode(), gb = function (m, t) { var b = btn(t, '', function () { WDGuide.set(m); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); b.setAttribute('aria-pressed', gm === m ? 'true' : 'false'); return b; }; S.appendChild(GX.row('Guide', [gb('auto', 'Auto'), gb('on', 'Always'), gb('off', 'Off')], 'Auto: the glowing next step for the lessons and your first two scenarios, then only when you tap Hint.')); }
         S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
       speed: function (S) { var k = 'wickdeep-rival', cur = rivalMode;
+        if (CAMP) S.appendChild(GX.row('Adventures', GX.seg([['road', 'Open one by one'], ['all', 'All open']], CAMP.all ? 'all' : 'road', function (v) { CAMP.all = v === 'all'; C.save(CAMP); if (UI.mode === 'camp') showCamp(); }, 'Adventures')));
         S.appendChild(GX.row('Monster turn', GX.seg([['calm', 'Calm'], ['run', 'Fast'], ['tap', 'Wait for my tap']], cur(), function (v) { localStorage.setItem(k, v); }, 'Monster turn'))); },
       sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
   } catch (e) { }
 }
-$('goalchip') && $('goalchip').addEventListener('click', function () { if (!G) return; var sc = D.SCEN[G.sc]; showInsp('Goal', '<p>' + esc(sc.goal.text) + '</p><p>' + esc(goalLine()) + ' · Round ' + G.round + '</p>' + WDS.intro(CAMP || { flags: {} }, sc).map(storyLine).join('')); });
+$('goalchip') && $('goalchip').addEventListener('click', function () { if (!G) return; var sc = D.SCEN[G.sc]; showInsp('Goal', '<p>' + esc(E.goal(G).text) + '</p><p>' + esc(goalLine()) + ' · Round ' + G.round + '</p>' + WDS.intro(CAMP || { flags: {} }, sc).map(storyLine).join('')); });
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-el]'); if (!b || !G) return; var x = b.dataset.el, s = G.el[x]; showInsp(D.EL_NAME[x], '<p>' + (s === 2 ? 'Strong: can be used this round and next.' : s === 1 ? 'Fading: last round to use it.' : 'Not active. Cards with “+' + D.EL_NAME[x] + '” make it strong.') + '</p>'); });
 
 // ---------- boot ----------

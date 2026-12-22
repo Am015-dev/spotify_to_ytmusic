@@ -3,7 +3,7 @@
 const { D, E, AI } = require('./load');
 function rng(s) { return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x80000000; }; }
 function play(scId, seed, bot, nHeroes) {
-  const cls = D.HERO_ORDER.slice(0, nHeroes), lvl = Math.min(9, 1 + Math.floor((scId - 1) / 3));
+  const cls = D.HERO_ORDER.slice(0, nHeroes), lvl = D.lvOf(scId);
   const G = E.newScenario(scId, cls.map(c => ({ cls: c, lvl })), { seed }), r = rng(seed);
   let n = 0;
   while (!G.done) {

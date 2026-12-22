@@ -3,7 +3,7 @@
   'use strict';
   var D = g.WDD, KEY = 'wickdeep-camp-v2';
   var C = {};
-  C.load = function () { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } };
+  C.load = function () { try { var s = localStorage.getItem(KEY), c = s ? JSON.parse(s) : null; if (c && c.unlocked) D.OPEN.forEach(function (i) { if (c.unlocked.indexOf(i) < 0) c.unlocked.push(i); }); return c; } catch (e) { return null; } };
   C.save = function (c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { } };
   C.clear = function () { try { localStorage.removeItem(KEY); } catch (e) { } };
   C.newCamp = function (classes, diff) {
