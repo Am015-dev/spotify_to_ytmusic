@@ -236,7 +236,7 @@ function pxDisc(ak, d) {
 function pxPlateTex(o) {
   const dis = o.dishes;   // a Seaweed Roll pile: each plate shows its own roll (roll1/2/3), in the order taken
   if (dis && dis.length) {
-    while (o.sp.length < 3) { const sp = new PIXI.Sprite(PIXI.Texture.EMPTY); sp.anchor.set(.5); o.c.addChild(sp); o.sp.push(sp); }
+    while (o.sp.length < 5) { const sp = new PIXI.Sprite(PIXI.Texture.EMPTY); sp.anchor.set(.5); o.c.addChild(sp); o.sp.push(sp); }
     o.sp.forEach((sp, i) => { const t = pxDisc(dis[Math.min(i, dis.length - 1)], o.d || 44); if (sp.texture !== t) sp.texture = t; });
     return;
   }
@@ -283,22 +283,6 @@ function pxStepTweens(now) {
   for (const tw of done) { tw.o.busy = Math.max(0, (tw.o.busy || 0) - 1); if (tw.done) try { tw.done(); } catch (er) { console.error(er); } }
 }
 // ---- the moments ----
-// a served plate flies from the belt to the diner's covered slot (face down halfway), then slips under the cover
-function pxServe() {
-  if (!PX.on || !ANIM) return false;
-  const v = viewSeat(), so = PX.seats.get(v); if (!so || !so.slot) return false;
-  const sels = [...document.querySelectorAll('#belt .hc.sel')]; if (!sels.length) return false;
-  sels.forEach((el, n) => {
-    const o = PX.objs.get('h:' + el.dataset.id); if (!o) return; PX.nServe = (PX.nServe || 0) + 1;
-    o.detached = true; o.c.parent && o.c.parent.removeChild(o.c); PX.L.fly.addChild(o.c); o.a = 1;
-    if (n === 0 && UI.flyFrom && PX.B) { const F = UI.flyFrom; o.x = F.left - PX.B.left; o.y = F.top - PX.B.top; o.w = F.width; UI.flyFrom = null; }   // dragged: it leaves from the finger
-    const C = PX.beltR || so.ctr || so.slot, tw = Math.min(150, C.h * .6);   // the dish comes forward to where the reveal shows it
-    const tx = C.x + C.w * .5 - tw * 1.1 + n * (tw * .55), ty = C.y + C.h / 2 - tw * .7;
-    PX.serveT = performance.now();
-    pxTween(o, { x: tx, y: ty, w: tw }, 640, 'io', () => { o.sq = .18; pxTween(o, { sq: 0 }, 180, 'out', () => { setTimeout(() => { if (PX.objs.get(o.key) === o) pxTween(o, { a: 0 }, 220, 'out', () => pxKill(o)); }, 500); }); }, { arc: 60, spin: n ? -.12 : .12, delay: n * 90 });
-  });
-  return true;
-}
 // a plate lands from the reveal slot onto its group (new group, or one more plate on the stack)
 function pxFlyPlate(o, from, fresh, gain) {
   const d0 = Math.min(from.w, from.h / 1.4) * .9;
@@ -404,7 +388,7 @@ function pxFrame(ts) {
   let moving = PX.tweens.length > 0 || PX.parts.length > 0, riding = false;
   // belt scroll (right to left, like the hands); still on Low and with reduced motion
   if (PX.belt && PX.belt.visible && q.belt && !snap) { PX.belt.tilePosition.x -= dt * 26; moving = true; }
-  const kf = snap ? 1 : 1 - Math.exp(-dt * 13), dimOf = s => UI.cur != null && s !== UI.cur ? .45 : 1;   // the diners who wait step back
+  const kf = snap ? 1 : 1 - Math.exp(-dt * 13);
   for (const [, o] of PX.objs) {
     if (o.kind === 'card') {
       if (!o.detached && !(o.delay && now < o.delay)) { const tw = o.tw; o.x += (o.tx - o.x) * kf; o.y += (o.ty - o.y) * kf; o.w += (tw - o.w) * kf; if (o.flip && Math.abs(o.y - o.ty) < 6) o.flip = 0; if (o.rot && !o.busy) o.rot *= (1 - kf); }
@@ -427,7 +411,7 @@ function pxFrame(ts) {
       const d = o.w, c = o.c, sq = o.sq || 0, pul = o.pulse && q.fx && !snap ? 1 + .05 * Math.sin(PX.t * 4.5) : 1;
       // a dish pile fans right by .68*d per plate, like the DOM plates in grpEl (.pl is left-aligned; plate i at i*.68*d)
       const dish = !!o.dishes, step = (d < 46 ? .42 : .68) * d;
-      c.x = o.x + d / 2; c.y = o.y + d / 2; c.alpha = dimOf(o.seat) * (o.dim ? .45 : 1) * (o.a == null ? 1 : o.a) * (o.vis === 0 && !o.flying ? 0 : 1); c.rotation = o.rot || 0;
+      c.x = o.x + d / 2; c.y = o.y + d / 2; c.alpha = (o.dim ? .45 : 1) * (o.a == null ? 1 : o.a) * (o.vis === 0 && !o.flying ? 0 : 1); c.rotation = o.rot || 0;
       const sc = (o.s == null ? 1 : o.s) * pul;
       const nL = Math.max(1, o.layers - (o.hideTop ? 1 : 0));
       o.sp.forEach((sp, i) => { sp.visible = i < nL; sp.x = dish ? i * step : i * 6 * d / 44 - (nL - 1) * 3 * d / 44; sp.y = -i * 2 * d / 44; sp.width = d * 1.12 * sc * (1 + sq * .3); sp.height = d * 1.12 * sc * (1 - sq * .25); });
@@ -435,7 +419,7 @@ function pxFrame(ts) {
     } else if (o.single) { o.c.x = o.x + (o.w || 0) / 2; o.c.y = o.y + (o.w || 0) * .7; o.c.alpha = o.a; o.c.rotation = o.rot || 0; o.c.scale.set(o.s || 1); }
   }
   // the choosing diners breathe a soft gold glow (High / Medium)
-  for (const [, so] of PX.seats) { so.c.alpha = dimOf(so.s); const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx) moving = true; }
+  for (const [, so] of PX.seats) { const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx) moving = true; }
   PX.moving = moving;
   if (PX.riding !== riding) { PX.riding = riding; document.documentElement.classList.toggle('kkmoving', riding); }   // names and tags appear once their dish has arrived
   if (moving || PX.dirty || PerfHUDtesting()) { PX.dirty = false; try { PX.app.renderer.render(PX.app.stage); PX.frames = (PX.frames || 0) + 1; } catch (e) { pxOff('render: ' + (e && e.message)); } }

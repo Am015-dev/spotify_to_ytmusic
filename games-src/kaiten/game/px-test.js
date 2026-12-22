@@ -60,9 +60,9 @@ const RUNS = ONLY >= 0 ? [RUNS0[ONLY]] : RUNS0;
           const backs = document.querySelectorAll('#belt .hc.back').length, sb = cards.filter(o => o.back).length; if (backs !== sb) out.push('back sprites ' + sb + ' != DOM backs ' + backs);
           // counters: every group the engine scores (groupsOf on the engine tables) has a plate sprite with the right stack at its button
           const tab = G.players.map(q => q.table), info = seatScoreInfo(tab), pc = pudCounts();
-          const want = new Map(); G.players.forEach((q, s) => { groupsOf(s, tab, info).list.forEach(g => want.set('g:' + s + '|' + g.k, { n: g.n, type: g.type })); if (pc[s] || document.querySelector('.seat[data-seat="' + s + '"] .grp.shelf')) want.set('g:' + s + '|pud', { n: pc[s], type: 'pudding' }); });   // phones show the custard spot from the first cup
+          const want = new Map(); G.players.forEach((q, s) => { groupsOf(s, tab, info).list.forEach(g => want.set('g:' + s + '|' + g.k, { n: g.n, l: layersOf(g), type: g.type })); if (pc[s] || document.querySelector('.seat[data-seat="' + s + '"] .grp.shelf')) want.set('g:' + s + '|pud', { n: pc[s], type: 'pudding' }); });   // phones show the custard spot from the first cup
           const plates = S.objs.filter(o => o.kind === 'plate');
-          for (const [k, w] of want) { const o = plates.find(q => q.key === k); if (!o) { out.push('no plate sprite for ' + k); continue; } if (o.layers !== Math.min(Math.max(w.n, 1), 3)) out.push(k + ' layers ' + o.layers + ' for ' + w.n); if (o.type !== w.type) out.push(k + ' type ' + o.type); }
+          for (const [k, w] of want) { const o = plates.find(q => q.key === k); if (!o) { out.push('no plate sprite for ' + k); continue; } if (o.layers !== (w.l || Math.min(Math.max(w.n, 1), 3))) out.push(k + ' layers ' + o.layers + ' for ' + w.n); if (o.type !== w.type) out.push(k + ' type ' + o.type); }
           for (const o of plates) if (!want.has(o.key)) out.push('extra plate sprite ' + o.key);
           for (const g of document.querySelectorAll('#tbl .grp')) { const k = 'g:' + g.dataset.seat + '|' + g.dataset.k, o = plates.find(q => q.key === k), pl = g.querySelector('.pl'); if (!o || !pl) continue; const [x, y, w, hh] = rel(pl); if (o.vis && (!near(o.x, x) || !near(o.y, y) || !near(o.w, hh))) out.push('plate ' + k + ' at ' + [o.x, o.y, o.w].map(Math.round) + ' not at ' + [x, y, hh].map(Math.round)); if (o.vis && o.shown !== o.layers) out.push(k + ' shows ' + o.shown + ' of ' + o.layers); }
           if (S.tweens) out.push('tweens still running: ' + S.tweens);
@@ -91,6 +91,7 @@ const RUNS = ONLY >= 0 ? [RUNS0[ONLY]] : RUNS0;
       const fl = await p.evaluate(() => PX.on ? PX.state().nServe : 0); if (!R.dom && fl > flights) flights = fl;
       turns++;
     }
+    if (!R.dom && turns) { await settle('end'); flights = Math.max(flights, await p.evaluate(() => PX.state().nServe)); }   // dishes now fly during the reveal, after the tap
     if (!R.dom && turns && flights < turns) fail('serve flights ' + flights + ' for ' + turns + ' served turns');
     // every completed table turn lands one plate (or two with Twin Sticks) per diner from the reveal slots
     if (!R.dom) { await settle('end'); const ln = await p.evaluate(t0 => ({ nl: PX.state().nLand, done: (G.round - 1) * G.hand + G.turn - 1 - t0, np: G.np }), 0); if (ln.nl < ln.done * ln.np) fail('landing flights ' + ln.nl + ' for ' + ln.done + ' table turns x ' + ln.np + ' diners'); }

@@ -28,7 +28,6 @@
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); } catch (e) { }
-    try { goalCard.seen = 1; } catch (e) { }
     UI.seed = 5; newGame('vs'); UI.coach.level = 'off'; UI.coach.userOff = true; render();
     try { localStorage.removeItem('gxf-kaiten'); } catch (e) { }   // the demo always starts fresh
     GXF.init({ game: 'kaiten', steps: steps, hud: hud }).open();
