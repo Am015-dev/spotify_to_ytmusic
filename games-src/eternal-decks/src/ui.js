@@ -1,13 +1,15 @@
 // Nine Sleepers page: the table is the interface. Absolute layout on a fixed logical table (portrait 400x720 and taller, landscape 1280x720) scaled to fit,
-// cards fly between places (FLIP), AI teammates play one move at a time, coach bubbles once per phase (gx-help.js), synth table sounds.
+// cards fly between places (FLIP), a teammate's move rests until a tap, every piece opens an info sheet at any time (info.js), synth table sounds.
 (function () {
   var ED = window.ED, BOT = window.EDBOT, D = document;
-  var U = window.EDUI = { why: null, G: null, sel: [], flip: {}, pend: null, busy: false, speed: 1, sound: true, players: 4, anim: true, view: null, cap: null, hl: null, seq: 0 };
+  var U = window.EDUI = { why: null, G: null, sel: [], flip: {}, pend: null, busy: false, speed: 1, auto: false, sound: true, players: 4, anim: true, view: null, cap: null, hl: null, seq: 0 };
   var NAMES = ['You', 'Wren', 'Tamsin', 'Ilse'];
   var COL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#946700', purple: '#7a4aa3' };
   var FILL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#e2a614', purple: '#7a4aa3' };   // card faces: yellow reads as yellow; text never sits on it
   // owner art slots (ASSET-SLOTS.md): add a file name here to use it instead of the drawn emblem, e.g. ash: 'media/eternal-ash.webp'
   var ART = {};
+  U.show = null;   // null = the whole table; else {rows: [..], wake, stars, gems, river, mates, favor, stones, crown}
+  function shows(k) { return !U.show || !!U.show[k]; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   var SUIT = {
@@ -112,7 +114,7 @@
 
   // ---------------------------------------------------------------- legal targets for the current selection
   function myTurn() { var G = U.G; return G && !G.over && G.cur === 0 && !U.busy; }
-  function moves() { return myTurn() ? ED.legalMoves(U.G) : []; }
+  function moves() { var M = myTurn() ? ED.legalMoves(U.G) : []; return U.allow ? M.filter(U.allow) : M; }
   function hcard(id) { var S = U.G.seats[0]; for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
   function sameSet(a, b) { return a.length === b.length && a.slice().sort().join() === b.slice().sort().join(); }
   // Dustwrap (F3): which decks may give the next card, after the ones already tapped
@@ -178,20 +180,25 @@
   // printed mark in an empty space: which way this row runs
   var MARK = { up: '<path d="M5 13l5-6 5 6"/>', down: '<path d="M5 7l5 6 5-6"/>', river: '<path d="M3 10c2.300-3 4.600 3 7 0s4.600 3 7 0"/>' };
   function mark(k) { return svg(MARK[k] || '<circle cx="10" cy="10" r="1.6"/>', 0, 'mark'); }
+  function tagHTML(x, y, w) { return '<span class="who" style="left:' + (x + w / 2 - 40) + 'px;top:' + (y - 15) + 'px;background:' + COL[(U.view || U.G).seats[U.tagBy].color] + '">' + NAMES[U.tagBy] + '</span>'; }
   function render() {
     var G = U.view || U.G, T = targets(), h = [], S0 = G.seats[0], ord = [], k;
     for (var s = 1; s < G.np; s++) ord.push(s);
     // the printed board
-    var bz = L.board; h.push('<div class="board" style="' + pos(bz.x, bz.y, bz.w, bz.h) + '"></div>');
-    if (L.tray) h.push('<div class="tray" style="' + pos(L.tray.x, L.tray.y, L.tray.w, L.tray.h) + '"></div>');
+    var bz = L.board, r0 = U.show ? U.show.rows[0] : 0, by = shows('wake') ? bz.y : L.rows[r0].y - 9, be = shows('river') ? bz.y + bz.h : L.rows[2].y + L.ch + 9;
+    h.push('<div class="board" style="' + pos(bz.x, by, bz.w, be - by) + '"></div>');
+    if (U.felt) h.push(U.felt(L, pos, by));   // words on the felt above the board (first game)
+    if (L.tray && shows('gems')) h.push('<div class="tray" style="' + pos(L.tray.x, L.tray.y, L.tray.w, L.tray.h) + '"></div>');
     // goal strip
     var gz = L.goal, nS = ED.nStars(G);
+    if (shows('stars')) {
       h.push('<div class="starboard" style="' + pos(gz.x, gz.y, gz.w, gz.h) + '" data-what="stars"><b>Stars ' + nS + ' of 4</b>');
       for (k = 0; k < 4; k++) h.push(starIcon(k < nS, 'goal'));
       h.push('</div>');
+    }
     // teammates' mats: name, hand, deck, stones at home
     var zs = L.seat, n0 = ord.length, mw = zs.col ? zs.w : (zs.w - zs.gap * (n0 - 1)) / n0, mh = zs.col ? Math.min(200, (zs.h - zs.gap * (n0 - 1)) / n0) : zs.h;
-    ord.forEach(function (s, i) {
+    if (shows('mates')) ord.forEach(function (s, i) {
       var S = G.seats[s], x = zs.x + (zs.col ? 0 : i * (mw + zs.gap)), y = zs.y + (zs.col ? i * (mh + zs.gap) : 0), P = L.port;
       var reveal = G.reveal >= 0 && G.turn - G.reveal <= 1, cw = P ? 22 : 54, ch = P ? 32 : 78, hy = P ? 25 : Math.max(66, mh / 2 - 30), span = P ? 20 : 54;
       h.push('<div class="seat' + (G.cur === s && !G.over && !U.cap ? ' active' : '') + (T.seats[s] || T.decks[s] ? ' tgt' : '') + '" style="' + pos(x, y, mw, mh) + ';--sc:' + COL[S.color] + '" data-seat="' + s + '"><span class="sname">' + NAMES[s] + '</span>');
@@ -200,43 +207,47 @@
       if (!(reveal && P)) {
         h.push('<div class="pile' + (S.deck.length ? '' : ' none') + '" style="' + pos(P ? 46 : 128, hy, cw, ch) + ';--n:' + Math.min(4, S.deck.length) + '" data-pile="' + s + '"><span class="pn">' + S.deck.length + '</span></div>');
         var home = S.discs.filter(function (d) { return d == null; }).length, fk = S.discs[0] == null ? 0 : 1;
-        if (home) h.push(stoneHTML(s, fk, P ? 71 : 200, P ? 24 : hy + 17, P ? 32 : 44, { n: home > 1 ? home : 0 }));
+        if (home && shows('stones')) h.push(stoneHTML(s, fk, P ? 71 : 200, P ? 24 : hy + 17, P ? 32 : 44, { n: home > 1 ? home : 0 }));
       }
       h.push('</div>');
     });
     // Favor token with its count
     var fz = L.fav;
-    h.push('<i class="favor' + (G.favors ? '' : ' spent') + '" style="' + pos(fz.x, fz.y, fz.s, fz.s) + '" data-what="favor">' + svg('<path d="M10 17S2 12 2 7a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/>') + '<em>' + G.favors + '</em></i>');
-    h.push('<span class="ptag on-felt" style="left:' + (fz.x - 12) + 'px;top:' + (fz.y + fz.s + 2) + 'px;width:' + (fz.s + 24) + 'px">Favor</span>');
+    if (shows('favor')) {
+      h.push('<i class="favor' + (G.favors ? '' : ' spent') + '" style="' + pos(fz.x, fz.y, fz.s, fz.s) + '" data-what="favor">' + svg('<path d="M10 17S2 12 2 7a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/>') + '<em>' + G.favors + '</em></i>');
+      h.push('<span class="ptag on-felt" style="left:' + (fz.x - 12) + 'px;top:' + (fz.y + fz.s + 2) + 'px;width:' + (fz.s + 24) + 'px">Favor</span>');
+    }
     // waking line + star sources
     var wk = L.wake;
-    for (k = 0; k < 9; k++) {
+    if (shows('wake')) for (k = 0; k < 9; k++) {
       var w = G.woke[k], x = wakeX(k), tk = w && T.eternals['w' + k];
       if (w) h.push(eternalHTML(w.id, x, wk.y, wk.sw, wk.sh, { gem: !!w.gem, noCurse: !!w.gem, cls: 'woke' + (tk ? ' tgt' : '') + (w.gem ? '' : ' cursed'), attr: ' data-woke="' + k + '"' }));
       else h.push('<div class="slot wk" style="' + pos(x, wk.y, wk.sw, wk.sh) + '" data-what="wake"><b>' + (k + 1) + '</b></div>');
     }
-    ['g13', 'g46', 'e9'].forEach(function (id, q) {
+    if (shows('stars') && shows('wake')) ['g13', 'g46', 'e9'].forEach(function (id, q) {
       h.push('<div class="src" data-what="src" data-src="' + id + '" style="left:' + (wakeX(q * 3 + 2) + wk.sw + (L.port ? 1 : 6)) + 'px;top:' + (wk.y + wk.sh / 2 - (L.port ? 11 : 14)) + 'px">' + starIcon(G.stars[id]) + '</div>');
     });
     // Field rows
     G.rows.forEach(function (row, r) {
+      if (U.show && U.show.rows.indexOf(r) < 0) return;
       var y = L.rows[r].y, pl = T.plaques[r];
       h.push('<div class="plaque ' + row.rule + (pl ? ' tgt' : '') + (row.closed ? ' closed' : '') + '" style="' + pos(L.plaq.x, y, L.plaq.w, L.ch) + '" data-plaque="' + r + '"><span class="pic">' +
-        rulePic(ED.ruleOf(row)) + (r === 2 ? starIcon(G.stars.lap4, 'mini') : '') + '</span><span class="plbl">' + ED.RULES[ED.ruleOf(row)].name + '</span></div>');
+        rulePic(ED.ruleOf(row)) + (r === 2 && shows('stars') ? starIcon(G.stars.lap4, 'mini') : '') + '</span><span class="plbl">' + ED.RULES[ED.ruleOf(row)].name + '</span></div>');
       for (var col = 0; col < row.w; col++) {
         var x = L.cx + col * L.cstep, ei = col - (row.w - row.et.length);
-        if (col < row.cards.length) { var X = row.cards[col]; h.push(cardHTML(X.card, x, y, L.cw, L.ch, { flip: X.flip, cls: T.fieldCards[r + ':' + col] ? 'tgt' : '', attr: ' data-fc="' + r + ':' + col + '"' })); }
-        else if (ei >= 0) h.push(eternalHTML(row.et[ei], x, y, L.cw, L.ch, { cls: 'sleep' + (U.pend && U.pend.k === 'wake' && T.eternals[row.et[ei]] && U.pend.row === r ? ' tgt' : '') }));
+        if (col < row.cards.length) { var X = row.cards[col]; h.push(cardHTML(X.card, x, y, L.cw, L.ch, { flip: X.flip, cls: T.fieldCards[r + ':' + col] ? 'tgt' : '', attr: ' data-fc="' + r + ':' + col + '"' })); if (U.tag === X.card.id) h.push(tagHTML(x, y, L.cw)); }
+        else if (ei >= 0) h.push(eternalHTML(row.et[ei], x, y, L.cw, L.ch, { noCurse: !shows('wake'), cls: 'sleep' + (U.pend && U.pend.k === 'wake' && T.eternals[row.et[ei]] && U.pend.row === r ? ' tgt' : '') }));
         else h.push('<div class="slot' + (col === row.cards.length && T.rows[r] ? ' tgt' : '') + '" style="' + pos(x, y, L.cw, L.ch) + '" data-row="' + r + '">' + mark(ED.ruleOf(row)) + '</div>');
       }
     });
     // River, then its Prisms, the used pile and the crown pile
     var ry = L.river.y, pz = L.piles, nr = Math.max(5, G.river.length), rst = L.rstep * 5 / nr;
+    if (shows('river')) {
     h.push('<div class="riverbed' + (T.river ? ' on' : '') + '" style="' + pos(bz.x + 6, ry - 5, bz.w - 12, L.ph + 9) + '" data-river="1"></div>');
     h.push('<div class="plaque river' + (T.riverStone ? ' tgt' : '') + '" style="' + pos(L.plaq.x, ry, L.plaq.w, L.ph) + '" data-plaque="3"><span class="pic">' + svg('<path d="M1 7c3-3 6 3 9 0s6 3 9 0M1 13c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2.6"/>') + '</span><span class="plbl">River</span></div>');
     for (k = 0; k < nr; k++) {
       var rc = G.river[k], x2 = L.cx + k * rst;
-      if (rc) h.push(cardHTML(rc, x2, ry, L.rw, L.ph, { cls: T.riverCards ? 'tgt' : '', attr: T.riverCards ? ' data-coil="1"' : ' data-river="1"' }));
+      if (rc) h.push(cardHTML(rc, x2, ry, L.rw, L.ph, { cls: T.riverCards ? 'tgt' : '', attr: T.riverCards ? ' data-coil="1"' : ' data-river="1"' }) + (U.tag === rc.id ? tagHTML(x2, ry, L.rw) : ''));
       else h.push('<div class="slot rs' + (T.river && k === G.river.length ? ' tgt' : '') + '" style="' + pos(x2, ry, L.rw, L.ph) + '" data-river="1">' + mark('river') + '</div>');
     }
     var px = function (q) { return pz.x + q * pz.step; }, lbl = function (q, t) { h.push('<span class="ptag" style="left:' + (px(q) - 10) + 'px;top:' + (ry + pz.h) + 'px;width:' + (pz.w + 20) + 'px">' + t + '</span>'); };
@@ -248,25 +259,28 @@
     h.push('<div class="slot dpile' + (T.use ? ' tgt' : '') + '" style="' + pos(px(1), ry, pz.w, pz.h) + '" data-use="1"></div>');
     if (top) h.push(cardHTML(top, px(1), ry, pz.w, pz.h, { nocap: 1, cls: 'discard mid' + (T.use ? ' tgt' : ''), attr: ' data-use="1"' }));
     lbl(1, 'Used');
+    }
     var nc = G.crown.length;
+    if (shows('crown')) {
     h.push('<div class="slot cs' + (T.crown ? ' tgt' : '') + (nc ? ' has' : '') + '" style="' + pos(px(2), ry, pz.w, pz.h) + '" data-crown="1" data-what="crown">' + svg(EMB.crown, '0 0 40 40', 'ghost') + '<b>' + nc + '/3</b></div>');
     h.push('<div class="src cr" data-what="src" data-src="crown3" style="left:' + (px(2) + pz.w - 12) + 'px;top:' + (ry - 5) + 'px">' + starIcon(G.stars.crown3, 'mini') + '</div>');
     lbl(2, 'Crown');
+    }
     // Signal stones lie on the next free space of the row (or River) they point at
-    [0, 1, 2, 3].forEach(function (d) {
+    if (shows('stones')) [0, 1, 2, 3].forEach(function (d) {
       var j = 0, R = d === 3 ? null : G.rows[d], at = R ? Math.min(R.w - 1, R.cards.length) : Math.min(4, G.river.length), sx = L.cx + at * (R ? L.cstep : L.rstep), sy = (R ? L.rows[d].y + L.ch : ry + L.ph) - 32;
       G.seats.forEach(function (S, s) { S.discs.forEach(function (v, k) { if (v !== d) return; h.push(stoneHTML(s, k, sx - 3 + (j % 2) * 24, sy - Math.floor(j / 2) * 30, 32, { cls: 'placed' })); j++; }); });
     });
     // Gem recipes: paper slips, each with its cut gem until it is made
-    G.recipes.forEach(function (rec, i) {
+    if (shows('gems')) G.recipes.forEach(function (rec, i) {
       var g = L.gems, x = g.x + (i % g.perRow) * g.step, y = g.y + Math.floor(i / g.perRow) * g.rowStep, used = G.used[rec];
       h.push('<div class="rec' + (used ? ' used' : '') + (T.recs[rec] ? ' tgt' : '') + '" style="' + pos(x, y, g.w, g.h) + '" data-rec="' + rec + '">' + (used ? svg('<path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3"/>', 0, 'done') : '<i class="gem"></i>') + '<span>' + REC_LABEL[rec] + '</span>' + (rec === 'r159' ? starIcon(G.stars.r159, 'mini') : '') + '</div>');
     });
     // the one line
-    h.push('<div class="line' + (U.why ? ' warn' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + prompt() + '</span>' + (U.cap ? svg('<path d="M3 4l6 6-6 6M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/>', 0, 'ff') : '') + '</div>');
+    h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest ? ' rest' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + prompt() + '</span>' + (U.rest ? '<button class="go" data-go="1">Go on</button>' : '') + '</div>');
     // my seat: deck, stones, hand
     h.push('<div class="pile mine' + (S0.deck.length ? '' : ' none') + (T.decks[0] ? ' tgt' : '') + (G.cur === 0 && !G.over ? ' active' : '') + '" style="' + pos(L.deck.x, L.deck.y, L.deck.w, L.deck.h) + ';--n:' + Math.min(6, S0.deck.length) + ';--sc:' + COL[S0.color] + '" data-pile="0"><span class="pn">' + S0.deck.length + '</span></div>');
-    S0.discs.forEach(function (d, k) { var q = L.stones; if (d == null) h.push(stoneHTML(0, k, q.x + k * q.dx, q.y + k * q.dy, q.s, { cls: 'mine' + (U.pend && U.pend.k === 'stone' && U.pend.i === k ? ' lift' : ''), attr: ' data-stone="' + k + '"' })); });
+    if (shows('stones')) S0.discs.forEach(function (d, k) { var q = L.stones; if (d == null) h.push(stoneHTML(0, k, q.x + k * q.dx, q.y + k * q.dy, q.s, { cls: 'mine' + (U.pend && U.pend.k === 'stone' && U.pend.i === k ? ' lift' : ''), attr: ' data-stone="' + k + '"' })); });
     var n = S0.hand.length, hz = L.hand, step = n > 1 ? Math.min(hz.cw + 8, (hz.w - hz.cw) / (n - 1)) : 0, x0 = hz.x + (hz.w - (hz.cw + step * (n - 1))) / 2;
     S0.hand.forEach(function (c, i) {
       var on = U.sel.indexOf(c.id) >= 0;
@@ -276,15 +290,16 @@
     bd.innerHTML = h.join('');
     if (U.why) U.why.bad.forEach(function (q) { bd.querySelectorAll(q).forEach(function (e) { e.classList.add('bad'); }); });
     if (U.hl) U.hl.forEach(function (q) { bd.querySelectorAll(q).forEach(function (e) { e.classList.add('hl'); }); });
-    U.flew = false; flip(before); clearTimeout(U.tipT);
-    if (window.GXH) { if (U.flew && phaseId()) { GXH.phase(null); U.tipT = setTimeout(function () { GXH.phase(phaseId()); }, 720 / U.speed); } else GXH.phase(phaseId()); }   // a tip waits until its piece has landed
+    U.flew = false; flip(before);
+    var sk = D.getElementById('b-bulb'); if (sk) { var isSkip = !!(U.busy && G.cur && G.np > 2); sk.classList.toggle('skip', isSkip); sk.setAttribute('aria-label', isSkip ? 'Skip to my turn' : 'Hint'); sk.innerHTML = isSkip ? 'Skip' : BULB; }
+    if (U.onRender) U.onRender();
   }
   function prompt() {
-    var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
-    if (U.pend) return { wake: 'Choose the Sleeper to wake', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Give the Gem to a Sleeper', stone: 'Put your stone on a row', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
+    var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
+    if (U.pend) return { wake: 'Row full! Tap a Sleeper to read it and wake it', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem', stone: 'Put your stone on a row', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
     if (U.sel.length > 1) return 'Tap a glowing Gem recipe';
-    if (U.sel.length) return 'Tap a glowing spot';
-    return 'Your turn: tap a card';
+    if (U.sel.length) return U.line && U.line() || 'Tap a glowing spot';
+    return U.line && U.line() || 'Your turn: tap a card';
   }
   // FLIP: cards, Sleepers and stones travel from where they were; cards that leave the table fly to the used pile
   var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -337,7 +352,7 @@
     }
     B.log.forEach(function (e) {
 if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) + ': any order there for this lap.', ['[data-cid="camp"]', '[data-plaque="' + e.row + '"]'], function (v) { v.rows[e.row].cards.push({ card: { id: 'camp', k: 'camp' }, flip: false, by: s }); v.rows[e.row].anyLap = true; }, 'card');
-      if (e.ev === 'wake') step('Row full! ' + ED.ETERNALS[e.id].name + ' wakes: ' + curseShort(e.id) + ' on the rows. ' + (me ? 'You get' : who + ' gets') + ' its 8 cards.', ['[data-woke][data-eid="' + e.id + '"]', seat], function (v) {
+      if (e.ev === 'wake') step('Row full! ' + ED.ETERNALS[e.id].name + ' wakes: ' + curseShort(e.id) + '. ' + (me ? 'You get' : who + ' gets') + ' 8 cards.', ['[data-woke][data-eid="' + e.id + '"]', seat], function (v) {
         var r = v.rows[e.row]; v.discard = v.discard.concat(r.cards.map(function (x) { return x.card; }).filter(function (c) { return c.k !== 'camp'; })); v.rows[e.row] = ED.clone(B.rows[e.row]); v.woke.push({ id: e.id, gem: null, by: s }); v.seats[s].deck = v.seats[s].deck.concat(A.decks[e.id]); }, 'wake');
       if (e.ev === 'closed') step(e.row === 1 ? 'The middle row is done. All Favors come back.' : e.row === 0 ? 'The top row is done and stays.' : 'The bottom row is done and stays.', ['[data-plaque="' + e.row + '"]', e.row === 1 ? '.favor' : '.none'], function (v) { v.rows[e.row].closed = true; v.rows[e.row].lap = 4; if (e.row === 1) v.favors = B.favors; }, 'wake');
       if (e.ev === 'gem') step('The Gem covers ' + ED.ETERNALS[A.woke[e.to].id].name + ': its curse stops.', ['[data-woke="' + e.to + '"]', '[data-rec="' + e.rec + '"]'], function (v) { v.used[e.rec] = 1; v.woke[e.to].gem = e.rec; }, 'gem');
@@ -347,30 +362,33 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     return F;
   }
   function rectOf(q) { var e = bd.querySelector(q); return e ? e.getBoundingClientRect() : null; }
-  // hold a frame; a tap on the table ends it early, an open window pauses it
+  // hold a frame for ms (a tap ends it early, an open window pauses it); ms = 0: rest until a tap
   function hold(ms) {
+    if (U.fast) return Promise.resolve();
     return new Promise(function (ok) {
-      var left = ms / U.speed, iv = setInterval(function () { if (D.querySelector('.win-bg')) return; left -= 50; if (left <= 0) done(); }, 50);
+      var left = ms / U.speed, iv = ms ? setInterval(function () { if (D.querySelector('.win-bg')) return; left -= 50; if (left <= 0) done(); }, 50) : 0;
       function done() { clearInterval(iv); U.skip = null; ok(); } U.skip = done;
     });
   }
   async function tell(A, m, s, src) {   // returns false when another game replaced this one meanwhile
     var tok = U.seq, B = ED.clone(U.G), F = frames(A, m, B, s);
+    if (s) { F[F.length - 1].view.seats[s].discs = B.seats[s].discs; U.tag = m.card || (m.cards && m.cards[0]); U.tagBy = s; if (U.fast) U.missed.push(F.map(function (f) { return f.cap; }).join(' ')); }
     for (var i = 0; i < F.length; i++) {
-      U.view = F[i].view; U.cap = F[i].cap; U.hl = F[i].hl; U.from = i ? null : src; sfx(F[i].snd); render();
-      await hold(s ? 1700 : F.length > 1 ? 1400 : 900); if (tok !== U.seq) return false;
+      var last = i === F.length - 1; U.rest = !!(s && last && !U.auto);
+      U.view = F[i].view; U.cap = F[i].cap; U.hl = F[i].hl; U.from = i ? null : src; if (!U.fast) { sfx(F[i].snd); render(); }
+      await hold(U.rest ? 0 : s ? 1800 : F.length > 1 ? 1500 : 900); if (tok !== U.seq) return false;
     }
-    U.view = U.cap = U.hl = null; U.from = s ? null : rectOf('.pile.mine'); return true;
+    U.view = U.cap = U.hl = null; U.rest = false; U.from = s ? null : rectOf('.pile.mine'); return true;
   }
-  function stopTell() { U.seq++; U.view = U.cap = U.hl = null; U.busy = false; if (U.skip) U.skip(); }
+  function stopTell() { U.seq++; U.view = U.cap = U.hl = U.tip = U.tag = null; U.rest = U.fast = false; U.busy = false; if (U.skip) U.skip(); }
 
   // ---------------------------------------------------------------- input
   function act(m, src) {
     if (!myTurn()) return false;
     var G = U.G, A = ED.clone(G);
     if (!ED.play(G, m)) return false;
-    U.sel = []; U.pend = null; save();
-    var after = function () { U.busy = false; render(); if (U.G.over) setTimeout(endWin, 900 / U.speed); else runAI(); };
+    U.sel = []; U.pend = null; U.tip = U.hl = U.tag = null; save(); if (U.onMove) U.onMove(A, m);
+    var after = function () { U.busy = false; if (U.onSettled && U.onSettled(A, m)) return; render(); if (U.G.over) setTimeout(endWin, 900 / U.speed); else runAI(); };
     if (!U.anim) { after(); return true; }
     U.busy = true; tell(A, m, 0, src || null).then(function (ok) { if (ok) after(); });
     return true;
@@ -402,12 +420,6 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     }
   }
   var REC_NEED = { any2: 'two cards', any3: 'three cards', col3: 'three of one colour', dif3: 'three different colours', n19: 'a 1 or a 9', pair: 'two of the same number', trip: 'three of the same number', r159: 'a 1, a 5 and a 9' };
-  function whyGem(rec, sel) {
-    var G = U.G, bad = ['[data-rec="' + rec + '"]']; sel.forEach(function (id) { bad.push('[data-hand="' + id + '"]'); });
-    if (G.used[rec]) return { txt: 'That Gem is already made', bad: bad };
-    if (!ED.RECIPES[rec] || G.woke.every(function (w) { return w.gem; })) return { txt: G.woke.length ? 'Every awake Sleeper has a Gem' : 'No Sleeper is awake yet', bad: bad };
-    return { txt: 'Needs ' + REC_NEED[rec], bad: bad };
-  }
   function whyAb(c) {
     var G = U.G;
     if (c.ab === 'mirror' && !G.discard.some(function (x) { return x.k === 'p'; })) return { txt: 'No Prism in the Used pile', bad: ['[data-use="1"]'] };
@@ -418,13 +430,17 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     return { txt: { crown: 'Tap the Crown pile', lantern: 'Tap the Used pile', bones: 'Tap the Used pile', mirror: 'Tap the Used pile', dust: 'Tap the Used pile', maze: 'Tap a Field card to swap', coil: 'Tap a River card', brew: 'Tap a Gem recipe' }[c.ab] || 'Tap a glowing spot', bad: [] };
   }
   function onTap(e) {
-    var t = e.target.closest('[data-hand],[data-row],[data-river],[data-coil],[data-seat],[data-rec],[data-use],[data-crown],[data-fc],[data-eid],[data-plaque],[data-stone],[data-what],[data-pile],#b-menu,#b-rules');
-    if (t && U.sel.length) t = t.closest('[data-seat]') || t;   // a picked card goes to the teammate, wherever their mat is tapped
+    var t = e.target.closest('[data-hand],[data-row],[data-river],[data-coil],[data-seat],[data-rec],[data-use],[data-crown],[data-fc],[data-eid],[data-plaque],[data-stone],[data-what],[data-pile],[data-go],.line,#b-menu,#b-rules,#b-bulb');
+    if (t) t = t.closest('[data-seat]') || t;   // a teammate's mat is one thing, wherever it is tapped
+    if (U.pressed) { U.pressed = false; return; }   // that was a long press: its sheet is open
+    if (t && t.classList.contains('line')) t = null;
     if (!t && U.busy) { if (U.skip) U.skip(); return; }
     if (!t) { U.why = null; if (U.sel.length || U.pend) { U.sel = U.pend && U.pend.card && (U.pend.k === 'wake' || U.pend.k === 'bonus') ? [U.pend.card] : []; U.pend = null; render(); } else if (document.querySelector('.line.warn')) render(); return; }
     if (t.id === 'b-menu') return menuWin();
     if (t.id === 'b-rules') return rulesWin();
-    if (U.busy) { if (U.skip) U.skip(); return; }   // a tap while others play moves on to the next step
+    if (t.id === 'b-bulb') { if (U.busy && U.G.np > 2) { U.fast = true; if (U.skip) U.skip(); } else hint(); return; }
+    if (U.busy) { if (U.info(t)) return; if (U.skip) U.skip(); return; }   // others play: a piece opens its sheet, any other tap goes on
+    if (U.tip) U.tip = U.hl = null;
     var G = U.G, d = t.dataset, M = moves(), sel = U.sel; U.why = null; clearTimeout(U.whyT);
     if (d.stone != null) { if (G.over) return; U.pend = U.pend && U.pend.k === 'stone' && U.pend.i === +d.stone ? null : { k: 'stone', i: +d.stone }; U.sel = []; sfx('clack'); return render(); }
     if (U.pend && U.pend.k === 'stone') {
@@ -432,15 +448,15 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       if (at != null) { ED.setDisc(G, 0, U.pend.i, at); U.pend = null; sfx('clack'); save(); return render(); }
     }
     
-    if (U.pend && U.pend.k === 'wake' && d.eid && U.pend.opts.some(function (m) { return m.wake === d.eid; })) return act(U.pend.opts.filter(function (m) { return m.wake === d.eid; })[0], U.pend.src);
+    if (U.pend && U.pend.k === 'wake' && d.eid && U.pend.opts.some(function (m) { return m.wake === d.eid; })) return U.info(t, { label: 'Wake ' + ED.ETERNALS[d.eid].name, go: function () { act(U.pend.opts.filter(function (m) { return m.wake === d.eid; })[0], U.pend.src); } });
     if (U.pend && U.pend.k === 'bonus' && d.plaque != null) { var bm = U.pend.opts.filter(function (m) { return m.bonusRow === +d.plaque; });
       if (bm.length === 1) return act(bm[0], U.pend.src); if (bm.length) { U.pend = { k: 'wake', opts: bm, row: +d.plaque, src: U.pend.src, card: U.pend.card }; return render(); } }
     if (U.pend && U.pend.k === 'draw' && (d.seat != null || d.pile != null)) { var ds = +(d.seat != null ? d.seat : d.pile);
       if (drawNext().indexOf(ds) < 0) return refuse('That deck has no more cards', []); U.pend.got.push(ds); sfx('card');
       var dm = U.pend.opts[0].draw.length === U.pend.got.length && U.pend.opts.filter(function (m) { return m.draw.join() === U.pend.got.slice().sort().join(); })[0]; if (dm) return act(dm, U.pend.src); return render(); }
-    if (U.pend && U.pend.k === 'gemTo' && d.woke != null) { var gm = U.pend.opts.filter(function (m) { return m.to === +d.woke; })[0]; if (gm) return act(gm); }
+    if (U.pend && U.pend.k === 'gemTo' && d.woke != null) { var gm = U.pend.opts.filter(function (m) { return m.to === +d.woke; })[0]; if (gm) return U.info(t, { label: 'Give the Gem to ' + ED.ETERNALS[d.eid].name, go: function () { act(gm); } }); }
     if (d.hand) {
-      if (!myTurn()) return inspectCard(hcard(d.hand));
+      if (!myTurn()) return U.info(t);
       U.pend = null;
       var c = hcard(d.hand), i = sel.indexOf(c.id);
       if (i >= 0) {
@@ -457,8 +473,8 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       }
       return render();
     }
-    if (U.pend && U.pend.k !== 'stone' && myTurn() && !d.hand) return refuse({ wake: 'Pick a glowing Sleeper', bonus: 'Pick a glowing row', gemTo: 'Pick a glowing Sleeper', draw: 'Tap a glowing deck' }[U.pend.k], []);
-    if (!myTurn() || !sel.length) return inspect(t);
+    if (U.pend && U.pend.k !== 'stone' && myTurn() && !d.hand) return U.info(t) || refuse({ wake: 'Pick a glowing Sleeper', bonus: 'Pick a glowing row', gemTo: 'Pick a glowing Sleeper', draw: 'Tap a glowing deck' }[U.pend.k], []);
+    if (!myTurn() || !sel.length) { if (!U.info(t) && (d.row != null) && myTurn()) refuse('Pick a card from your hand first', []); return; }
     var c0 = hcard(sel[0]), src = tb.querySelector('[data-hand="' + c0.id + '"]'), sr = src && src.getBoundingClientRect();
     var pick = function (f) { return M.filter(function (m) { return m.card === c0.id && f(m); }); };
     if (d.row != null && sel.length === 1) {
@@ -472,7 +488,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       if (cm) return act(cm); return refuse('Only the last two River cards', []);
     }
     if ((d.river || d.coil) && sel.length === 1) { var rm = pick(function (m) { return m.t === 'river'; })[0]; if (rm) return act(rm, sr); }
-    if (d.seat != null && sel.length === 1) { var gv = pick(function (m) { return m.t === 'give' && m.to === +d.seat; })[0]; if (gv) return act(gv, sr); }
+    if (d.seat != null && sel.length === 1) { var gv = pick(function (m) { return m.t === 'give' && m.to === +d.seat; })[0]; if (gv) return U.info(t, { label: 'Give ' + cname(c0) + ' (1 Favor)', go: function () { act(gv, sr); } }); }
     if (d.use && sel.length === 1 && c0.ab === 'dust') { var dr = pick(function (m) { return m.t === 'ab'; }); if (dr.length) { U.pend = { k: 'draw', opts: dr, got: [], src: sr, card: c0.id }; U.sel = []; sfx('tick'); return render(); } }
     if (d.use && sel.length === 1) { var um = pick(function (m) { return m.t === 'ab'; })[0]; if (um && ['lantern', 'bones', 'mirror'].indexOf(c0.ab) >= 0) return act(um, sr); }
     if (d.crown && c0.ab === 'crown') { var crm = pick(function (m) { return m.t === 'ab'; })[0]; if (crm) return act(crm, sr); }
@@ -482,71 +498,46 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       if (opts.length === 1) return act(opts[0]);
       if (opts.length > 1) { U.pend = { k: 'gemTo', opts: opts }; U.sel = []; sfx('tick'); return render(); }
     }
-    // nothing happened: say why on the table
-    var c1 = c0, r1 = d.row != null ? +d.row : d.fc ? +d.fc.split(':')[0] : d.plaque != null && +d.plaque < 3 ? +d.plaque : d.eid && t.classList.contains('sleep') ? rowOfSleeper(d.eid) : null, why = null;
-    if (sel.length > 1) {
-      if (d.rec) why = whyGem(d.rec, sel);
-      else if (d.river || d.coil || d.seat != null || r1 != null || d.use || d.crown) why = { txt: d.seat != null ? 'Give one card at a time' : d.river || d.coil ? 'One card goes in the River' : 'Only a Gem takes these cards', bad: [] };
-    } else if (c1.k === 'ab') {
-      if (d.row != null || d.fc || d.plaque != null || d.eid || d.use || d.crown || d.rec || d.river || d.coil || d.seat != null) why = whyAb(c1);
-      if (d.seat != null && !G.favors) why = { txt: 'No Favor left', bad: ['.favor'] };
-    } else if (d.rec) why = whyGem(d.rec, sel);
-    else if (d.seat != null) why = !G.favors ? { txt: 'No Favor left', bad: ['.favor'] } : null;
-    else if (r1 != null) why = whyField(c1, r1);
-    else if (d.use || d.crown) why = { txt: 'Only power cards go there', bad: [] };
-    if (why) return refuse(why.txt, why.bad);
-    inspect(t);
+    // not a place for this card: a piece opens its sheet (the card stays picked), a free space says why
+    if (U.info(t)) return;
+    if (sel.length > 1) return refuse('Only a Gem takes these cards', []);
+    if (c0.k === 'ab') { var wa = whyAb(c0); return refuse(wa.txt, wa.bad); }
+    var why = d.row != null ? whyField(c0, +d.row) : null; if (why) refuse(why.txt, why.bad);
   }
-  function rowOfSleeper(id) { var r = -1; U.G.rows.forEach(function (row, i) { if (row.et.indexOf(id) >= 0) r = i; }); return r < 0 ? null : r; }
-
   // ---------------------------------------------------------------- inspect (tap to read) and windows
   function win(html, cls) {
-    closeWin(); if (window.GXH) GXH.hide(); var w = D.createElement('div'); w.className = 'win-bg'; w.innerHTML = '<div class="win ' + (cls || '') + '" role="dialog"><button class="x" aria-label="Close" data-gx-close>' + svg('<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4"/>') + '</button>' + html + '</div>';
+    closeWin(); var w = D.createElement('div'); w.className = 'win-bg'; w.innerHTML = '<div class="win ' + (cls || '') + '" role="dialog"><button class="x" aria-label="Close" data-gx-close>' + svg('<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4"/>') + '</button>' + html + '</div>';
     w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.x')) closeWin(); });
     D.body.appendChild(w); return w;
   }
-  function closeWin() { var w = D.querySelector('.win-bg'); if (w) { w.remove(); if (window.GXH && U.G) GXH.phase(phaseId()); } }
-  function zoomCard(c, flip) { return '<div class="zoom">' + cardHTML(c, 0, 0, 150, 210, { flip: flip }).replace('data-cid', 'data-z') + '</div>'; }
-  function inspectCard(c, flip) {
-    if (!c) return; var t;
-    if (c.k === 'n') t = c.c.length > 1 ? 'Two-colour ' + c.n + '. Turn it before you place it: the touching edges count.' : 'A ' + c.c[0] + ' ' + c.n + '.';
-    else if (c.k === 'p') t = 'Prism card. On the Field it fits anywhere. In a Gem it is any colour and number.';
-    else { var E = ED.ETERNALS[c.of]; t = E.name + ': ' + (c.ab === 'crown' ? 'put it on the Crown stand. The third one lights a Star.' : E.pow + '. Or drop it in the River with no power.'); }
-    win(zoomCard(c, flip) + '<p>' + t + '</p>', 'small');
+  function closeWin() { var w = D.querySelector('.win-bg'); if (w) w.remove(); }
+  // hold a finger on anything for its sheet, whatever is picked
+  function longPress() {
+    var tm, x, y;
+    tb.addEventListener('pointerdown', function (e) { var t = e.target; x = e.clientX; y = e.clientY; U.pressed = false; clearTimeout(tm); tm = setTimeout(function () { if (!D.querySelector('.win-bg')) U.pressed = !!U.info(t.closest('[data-seat]') || t.closest('[data-hand],[data-eid],[data-rec],[data-plaque],[data-what],[data-pile],[data-use],[data-crown],[data-cid]') || t, null, true); }, 480); });
+    ['pointerup', 'pointercancel'].forEach(function (k) { D.addEventListener(k, function () { clearTimeout(tm); }); });
+    tb.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) clearTimeout(tm); });
+    tb.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   }
-  function inspect(t) {
-    var G = U.G, d = t.dataset;
-    if (d.cid) { var all = [].concat(G.river, G.discard, G.crown, G.bonus); G.rows.forEach(function (r) { r.cards.forEach(function (x) { all.push(x.card); }); }); G.seats.forEach(function (S) { all = all.concat(S.hand); });
-      var c = all.filter(function (x) { return x.id === d.cid; })[0]; if (c && !t.classList.contains('back')) return inspectCard(c); }
-    if (d.eid) { var E = ED.ETERNALS[d.eid], w = G.woke.filter(function (x) { return x.id === d.eid; })[0];
-      return win('<div class="zoom">' + eternalHTML(d.eid, 0, 0, 150, 210, { gem: w && w.gem }) + '</div><h3>' + E.name + '</h3><p>' + (w ? (w.gem ? 'Awake. A Gem covers its curse.' : 'Awake. Curse: ' + curseText(d.eid)) : 'Asleep. Fill this row to wake it. Its curse then: ' + curseText(d.eid)) + '</p><p>Its 8 cards go to whoever wakes it.</p>', 'small'); }
-    if (d.rec) return win('<h3>Gem recipe: ' + REC_LABEL[d.rec] + '</h3><p>' + REC_HELP[d.rec] + '</p><p>' + (G.used[d.rec] ? 'Already used.' : 'Pick the cards in your hand, then tap this.') + '</p>', 'small');
-    if (d.plaque != null) { if (+d.plaque === 3) return win('<h3>River</h3><p>Any card can go here. The fifth card brings a River Prism to your hand. When none are left, the Last Light goes out and you all lose.</p>', 'small');
-      var row = G.rows[+d.plaque]; return win('<h3>' + ruleName(row) + '</h3><p>' + ED.RULES[ED.ruleOf(row)].how + ' Neighbours never share a colour or a number.</p><p>' + (row.closed ? 'Filled four times: closed. Its cards stay.' : 'Lap ' + (row.lap + 1) + ' of 4.') + (+d.plaque === 2 ? ' Filling its fourth lap lights a Star.' : '') + '</p>', 'small'); }
-    if (d.seat != null) { var S = G.seats[+d.seat], rev = G.reveal >= 0 && G.turn - G.reveal <= 1, ws = ['Up row', 'Down row', 'Any row', 'the River'];
-      var hc = S.hand.map(function (c) { return cardHTML(c, 0, 0, 56, 80, { back: !rev, nocap: 1, cls: 'seen' }).replace('data-cid', 'data-z'); }).join('');
-      var out = S.discs.filter(function (x) { return x != null; }).map(function (x) { return ws[x]; }), st = out.length ? out.join(' and ') + (out.length < 2 ? ', one in hand' : '') : 'both in hand';
-      return win('<h3>' + NAMES[+d.seat] + '</h3><div class="hrow">' + hc + '</div><p>' + (rev ? 'Cards shown by Pale Lantern.' : 'Hand hidden: you may not say your cards.') + '</p><p>' + S.deck.length + ' cards in the deck. Signal stones: ' + st + '.</p>', 'small'); }
-    if (d.what === 'src') return win('<h3>Star' + (G.stars[d.src] ? ' lit' : '') + '</h3><p>' + ED.STARS[d.src] + '</p>', 'small');
-    if (d.what === 'wake') return win('<h3>Waking line</h3><p>' + G.woke.length + ' of 9 Sleepers awake. Each one you wake lands here. A Gem on it covers its curse.</p>', 'small');
-    if (d.pile != null) { var P = G.seats[+d.pile]; return win('<h3>' + (+d.pile ? NAMES[+d.pile] + '’s deck' : 'Your deck') + '</h3><p>' + P.deck.length + ' cards left. You draw back to 3 after each turn. No card on your turn and the game is lost.</p>', 'small'); }
-    if (d.what === 'stars') return win('<h3>Stars: ' + ED.nStars(G) + ' of 4</h3><p>' + Object.keys(ED.STARS).map(function (k) { return (G.stars[k] ? 'Lit: ' : '') + ED.STARS[k]; }).join('<br>') + '</p>', 'small');
-    if (d.what === 'bonus') return win('<h3>River Prisms: ' + G.bonus.length + '</h3><p>Each full River gives one. Under them waits the Last Light: taking it ends the game.</p>', 'small');
-    if (d.what === 'favor') return win('<h3>Favors: ' + G.favors + '</h3><p>Spend one to give a card to a teammate.</p>', 'small');
-    if (d.crown || d.what === 'crown') return win('<h3>Crown pile: ' + G.crown.length + ' of 3</h3><p>Crown cards of the Up row Sleepers go here. The third one lights a Star.</p>', 'small');
-    if (d.use) return win('<h3>Used cards</h3><p>' + G.discard.length + ' cards. Cleared rows and full Rivers end up here.</p>', 'small');
+  // one suggestion, on the line and ringed on the table
+  function hint() {
+    if (!myTurn() || U.pend) return; var M = moves(), m = null, bv = -1e9; M.forEach(function (x) { var v = BOT.score(U.G, x); if (v > bv) { bv = v; m = x; } }); if (!m) return;
+    var ids = m.cards || [m.card], c = hcard(ids[0]); U.sel = []; if (m.t === 'field' && m.flip) U.flip[c.id] = true;
+    U.tip = m.t === 'field' ? cname(c) + ' fits the ' + ruleName(U.G.rows[m.row]) + (ED.openSpaces(U.G.rows[m.row]) === 1 ? ' and fills it' : '') + '.' : m.t === 'gem' ? 'These make the “' + REC_LABEL[m.rec] + '” Gem.' : m.t === 'river' ? cname(c) + ' helps least: the River can take it.' : m.t === 'give' ? NAMES[m.to] + ' needs a card more than you.' : 'Use this power card now.';
+    U.tip = U.tip.charAt(0).toUpperCase() + U.tip.slice(1);
+    U.hl = ids.map(function (id) { return '[data-hand="' + id + '"]'; }).concat(m.t === 'field' ? ['[data-plaque="' + m.row + '"]'] : m.t === 'gem' ? ['[data-rec="' + m.rec + '"]'] : m.t === 'river' ? ['.plaque.river'] : m.t === 'give' ? ['[data-seat="' + m.to + '"]'] : []); render();
   }
+  U.hint = hint;
   function menuWin() {
     var w = win('<h3>Menu</h3><div class="mrow"><span>New game, same level: players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
-      '<div class="mrow"><span>Teammates’ pace</span><span><button class="btn" data-speed="1" aria-pressed="' + (U.speed === 1) + '">Normal</button><button class="btn" data-speed="2.5" aria-pressed="' + (U.speed > 1) + '">Fast</button></span></div>' +
+'<div class="mrow"><span>Teammates’ moves</span><span><button class="btn" data-auto="0" aria-pressed="' + !U.auto + '">I tap</button><button class="btn" data-auto="1" aria-pressed="' + !!U.auto + '">On their own</button></span></div>' +
       '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
-      (window.GXH ? GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }) : '') +
       (window.EDJ ? '<div class="mrow"><span>Lessons, Journey</span><span><button class="btn" data-home="1">Title screen</button></span></div>' : ''));
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.home) { closeWin(); EDJ.home(); return; }
       if (b.dataset.new) { closeWin(); newGame(+b.dataset.new); }
-      if (b.dataset.speed) { U.speed = +b.dataset.speed; lsSet('ed2-speed', U.speed); closeWin(); }
+      if (b.dataset.auto) { U.auto = b.dataset.auto === '1'; lsSet('ed2-auto', b.dataset.auto); closeWin(); if (U.auto && U.rest && U.skip) U.skip(); }
       if (b.dataset.snd) { U.sound = b.dataset.snd === '1'; lsSet('ed2-snd', U.sound ? 1 : 0); closeWin(); }
     });
   }
@@ -577,18 +568,21 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
 
   // ---------------------------------------------------------------- AI turns
   async function runAI() {
-    if (U.busy || U.noAI) return; var tok = U.seq;
+    if (U.busy || U.noAI) return; var tok = U.seq; U.missed = [];
     while (U.G && !U.G.over && U.G.cur !== 0 && !U.noAI) {
       var G = U.G, s = G.cur, q = '[data-seat="' + s + '"]'; U.busy = true;
-      U.cap = NAMES[s] + '’s turn'; U.hl = [q]; render(); await hold(700); if (tok !== U.seq) return;
-      var m = BOT.teamMove(G) || BOT.best(G), A = ED.clone(G), was = G.seats[s].discs.slice();
-      ED.play(G, m);
+      U.cap = NAMES[s] + '’s turn'; U.hl = [q]; U.tag = null; if (!U.fast) render(); await hold(600); if (tok !== U.seq) return;
+      var m = BOT.teamMove(G) || BOT.best(G), A = ED.clone(G); ED.play(G, m); BOT.signal(G, s);
       if (!await tell(A, m, s, rectOf(q))) return;
-      BOT.signal(G, s); var at = -1; G.seats[s].discs.forEach(function (d, k) { if (d != null && d !== was[k]) at = d; });
-      if (at >= 0 && !G.over) { U.cap = NAMES[s] + '’s stone says: next, the ' + (at === 3 ? 'River' : rowName(G.rows[at])) + '.'; U.hl = ['[data-plaque="' + at + '"]', '.stone.placed[data-fly^="s' + s + '-"]']; sfx('clack'); render(); await hold(1400); if (tok !== U.seq) return; U.cap = U.hl = null; }
+      if (U.onSettled) U.onSettled(A, m);
     }
-    U.busy = false; save(); render();
-    if (U.G.over) setTimeout(endWin, 900 / U.speed);
+    var missed = U.fast ? U.missed : []; U.fast = false; U.busy = false; save(); render();
+    if (U.G.over) return void setTimeout(endWin, 900 / U.speed);
+    if (missed.length) win('<h3>While you skipped</h3><p>' + missed.join('</p><p>') + '</p>', 'small');
+    else if (!U.auto && !U.show && U.G.turn >= 3 * U.G.np && !lsGet('ed2-asked')) {
+      lsSet('ed2-asked', '1'); var w = win('<h3>Teammates</h3><p>Let the others play on by themselves? You can change it in the menu.</p><button class="btn big" data-auto="1">Yes, play on</button><button class="btn big sec" data-auto="0">No, I tap</button>', 'small');
+      w.addEventListener('click', function (e) { var b = e.target.closest('[data-auto]'); if (b) { U.auto = b.dataset.auto === '1'; lsSet('ed2-auto', b.dataset.auto); closeWin(); } });
+    }
   }
 
   // ---------------------------------------------------------------- sound (synth tabletop)
@@ -609,37 +603,6 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     } catch (e) { }
   }
 
-  // ---------------------------------------------------------------- coach bubbles (say once)
-  function phaseId() {
-    var G = U.G; if (!G || G.over || !myTurn() || D.querySelector('.win-bg')) return null;
-    if (U.pend) return U.pend.k === 'wake' ? 'wake' : U.pend.k === 'gemTo' ? 'gemto' : U.pend.k === 'stone' ? null : null;
-    if (U.sel.length > 1) return 'gem';
-    if (U.sel.length) return 'place';
-    if (G.river.length >= 3) return 'river';
-    return 'start';
-  }
-  function initHelp() {
-    if (!window.GXH) return;
-    var q = function (s) { return function () { return tb.querySelector(s); }; };
-    GXH.init({ game: 'eternal-decks', defaultOn: true, avoid: '.tgt,.hand,.riverbed,.line,.slot.cs,.lastlight,.dpile,.discard,.rec,.favor,.starboard,.pile.mine',
-      steps: {
-        start: { target: q('.card.hand'), title: 'Light four Stars', text: 'Wake the Sleepers together. Tap a card in your hand to see where it fits.' },
-        place: { target: function () { return tb.querySelector('.slot.tgt'); }, title: 'Glowing spots', text: 'Neighbours never share a colour or number. The Up row climbs, the Down row falls.' },
-        wake: { target: q('.eternal.tgt'), title: 'Wake a Sleeper', text: 'Its 8 cards go under your deck. Its curse starts now.' },
-        gem: { target: q('.rec.tgt'), title: 'Make a Gem', text: 'These cards fit a recipe. Tap it, then give the Gem to a Sleeper.' },
-        gemto: { target: q('.eternal.tgt'), title: 'Cover a curse', text: 'The Gem stops that curse. Some Gems also light a Star.' },
-        river: { target: q('.riverbed'), title: 'Mind the River', text: 'Five cards bring a Prism. When Prisms run out, the game ends.' }
-      },
-      rules: [
-        { title: 'The goal', text: 'Light 4 Stars together before a player has no card on their turn.' },
-        { phase: 'place', title: 'Placing', text: 'Leftmost free space. No same colour or number side by side.' },
-        { phase: 'gem', title: 'Gems', text: 'Cards that fit a recipe go to the River; the Gem covers a curse.' }] });
-    GXH.bulb({ el: '#b-bulb', suggest: function () {
-      if (!myTurn() || U.sel.length || U.pend) return null; var m = BOT.best(U.G); if (!m) return null;
-      var id = m.card || (m.cards && m.cards[0]); return { target: function () { return tb.querySelector('[data-hand="' + id + '"]'); }, why: m.t === 'field' ? 'This card fits the ' + ruleName(U.G.rows[m.row]) + '.' : m.t === 'gem' ? 'These cards can make a Gem.' : m.t === 'river' ? 'This card fits nowhere else today.' : 'This one helps the team most now.' };
-    }, rulesFor: phaseId });
-  }
-
   // ---------------------------------------------------------------- game life
   function save() { if (U.nosave) return; try { lsSet('ed2-game', JSON.stringify(U.G)); } catch (e) { } }
   function newGame(np) {
@@ -647,23 +610,25 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     U.players = np || U.players; lsSet('ed2-np', U.players);
     U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle }); U.sel = []; U.pend = null; U.flip = {}; U.why = null; save(); render();
   }
+  var BULB = svg('<path d="M10 2a6 6 0 0 1 3.500 10.900V15h-7v-2.100A6 6 0 0 1 10 2zM7 16h6v2H7z"/>');
   function boot() {
     D.body.insertAdjacentHTML('afterbegin', '<div id="felt"></div><div id="tb"></div>');
     tb = D.getElementById('tb');
     tb.innerHTML = '<button class="ib" id="b-menu" aria-label="Menu" data-help>' + svg('<path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2"/>') + '</button>' +
       '<button class="ib" id="b-rules" aria-label="Rules" data-help>' + svg('<path d="M3 3h6a2 2 0 0 1 1 1v13a2 2 0 0 0-1-1H3zM17 3h-6a2 2 0 0 0-1 1v13a2 2 0 0 1 1-1h6z"/>') + '</button>' +
-      '<button class="ib" id="b-bulb" aria-label="Hint" data-help></button><div id="bd"></div>';
+      '<button class="ib" id="b-bulb" aria-label="Hint">' + BULB + '</button><div id="bd"></div>';
     bd = D.getElementById('bd'); var app = D.getElementById('app'); if (app) app.remove();
-    U.speed = +lsGet('ed2-speed') || 1; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 4; U.level = lsGet('ed2-level') || 'beginner'; U.gentle = lsGet('ed2-gentle') === '1';
+    U.auto = lsGet('ed2-auto') === '1'; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 4; U.level = lsGet('ed2-level') || 'beginner'; U.gentle = lsGet('ed2-gentle') === '1';
     fit();
     var old = null; try { old = JSON.parse(lsGet('ed2-game')); } catch (e) { }
     if (old && old.v === 2 && !old.over && old.seats) U.G = old; else U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle });
     tb.addEventListener('click', onTap); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWin(); });
     var relay = function () { fit(); var a = U.anim; U.anim = false; render(); U.anim = a; };
     if (window.GXV) GXV.watch(relay); else addEventListener('resize', relay);
-    initHelp(); render(); if (U.G.cur !== 0 && !U.G.over) runAI();
+    longPress(); render(); if (U.G.cur !== 0 && !U.G.over) runAI();
     window.EDREADY = 1;
   }
+  U.h = { svg: svg, svgPrism: PRISM, emblem: emblem, cardHTML: cardHTML, eternalHTML: eternalHTML, starIcon: starIcon, rulePic: rulePic, ruleName: ruleName, curseText: curseText, cname: cname, win: win, closeWin: closeWin, shows: shows, hcard: hcard, moves: moves, sameSet: sameSet, NAMES: NAMES, REC_LABEL: REC_LABEL, REC_HELP: REC_HELP, REC_NEED: REC_NEED, sfx: sfx, frames: frames, endWin: endWin, myTurn: myTurn };
   U.render = function () { render(); }; U.fit = fit; U.newGame = newGame; U.runAI = runAI; U.act = act; U.targets = targets;
   U.closeWin = closeWin; U.set = function (G) { stopTell(); closeWin(); U.why = null; clearTimeout(U.whyT); U.G = G; U.sel = []; U.pend = null; U.flip = {}; render(); };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();

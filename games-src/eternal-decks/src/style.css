@@ -10,7 +10,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--felt2)
 button { font: inherit; }
 .ib { width: 40px; height: 40px; border-radius: 12px; border: 0; background: rgba(0,0,0,.28); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .ib svg { width: 24px; height: 24px; fill: currentColor; }
-.ib.gxh-bulb svg { width: 26px; height: 26px; }
 
 /* One set of materials: printed parchment board in a walnut frame, paper slips, cream-panel cards, glass stones. Ink on paper, never on colour. */
 /* cards */
@@ -141,7 +140,11 @@ button { font: inherit; }
 .lastlight svg { width: 56%; fill: #ffcf6e; }
 .line { color: #fff3d8; display: flex; align-items: center; justify-content: center; text-align: center; font-size: calc(18px * var(--tz, 1)); line-height: 1.15; font-weight: 700; padding: 0 6px; pointer-events: none; border-radius: 8px; }
 .line span { flex: 1; text-wrap: balance; }
-.line .ff { width: 20px; height: 20px; flex: none; color: var(--gold); }
+.line.rest { background: rgba(0,0,0,.32); gap: 8px; padding: 0 4px 0 10px; text-align: left; pointer-events: auto; cursor: pointer; }
+.line .go { flex: none; min-width: 84px; height: 44px; border-radius: 10px; border: 0; background: var(--gold); color: var(--dk); font: 700 calc(17px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; cursor: pointer; }
+/* who just played this card */
+.who { z-index: 25; width: 80px; text-align: center; color: #fff; font: 700 calc(15px * var(--tz, 1))/1.3 'Alegreya Sans', sans-serif; border-radius: 7px; box-shadow: 0 0 0 2px #fff8e6, 0 3px 6px rgba(0,0,0,.5); pointer-events: none; }
+.ib.skip { background: var(--gold); color: var(--dk); font: 700 calc(16px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; }
 .line:has(span:empty) { visibility: hidden; }
 
 /* windows */
@@ -153,6 +156,27 @@ html body .win.small { font-size: 18px !important; }
 .win p { margin: 8px 0; line-height: 1.35; }
 .win .x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #2a1d12; cursor: pointer; }
 .win .x svg { width: 22px; height: 22px; }
+/* info sheet: picture beside the name, 8 cards in two rows, then what it means now */
+.win.sheet { width: min(92vw, 420px); font-size: 17px; padding: 14px 16px 16px; }
+.win.sheet h3 { margin: 6px 44px 6px 0; }
+.win.sheet p { margin: 6px 0; line-height: 1.3; }
+.spic { position: relative; float: left; width: 84px; height: 116px; margin: 0 14px 6px 0; }
+.spic > * { position: absolute; box-sizing: border-box; }
+.spic .plaque.big { inset: 0 0 auto 0; height: 84px; }
+.spic .plaque.big svg { width: 44px; height: 44px; fill: currentColor; }
+.spic .plaque.big .rt { font-size: 22px; }
+.spic:has(.plaque) { height: 84px; }
+.fpic { width: 72px; height: 72px; border-radius: 50%; background: #e9cfa0; box-shadow: inset 0 0 0 3px #8a5a24; display: grid; place-items: center; }
+.fpic svg { width: 44px; height: 44px; fill: #b3261e; }
+.spic:has(.fpic) { width: 72px; height: 72px; }
+.win.sheet .hrow { clear: both; flex-wrap: wrap; justify-content: flex-start; gap: 6px 8px; margin: 4px 0 8px; max-width: 260px; }
+.win.sheet .hrow .card { left: auto !important; top: auto !important; box-sizing: border-box; cursor: default; }
+.win.sheet .now { clear: both; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: #fff8e6; border: 1.5px solid #c9a55a; }
+.slist { list-style: none; margin: 8px 0 0; padding: 0; }
+.slist li { display: flex; gap: 10px; align-items: center; padding: 5px 6px; border-radius: 8px; line-height: 1.25; }
+.slist li.one { background: #ffeaa6; }
+.slist .star { flex: none; }
+.btn.big.sec { background: #fff8ea; color: #2a1d12; border-color: #7a5532; }
 .zoom { position: relative; width: 150px; height: 210px; margin: 0 auto 8px; }
 .zoom > * { position: absolute; }
 .zoom > * { box-sizing: border-box; }
@@ -174,7 +198,6 @@ html body .win.small { font-size: 18px !important; }
 .hrow { display: flex; gap: 8px; justify-content: center; margin: 6px 0; }
 .hrow .card.seen { position: relative; }
 /* bubbles on big screens: 16px floor */
-@media (min-width: 1024px) { .gxh-bub .gxh-tt { font-size: 17px; } .gxh-bub .gxh-tx, .gxh-bub.gxh-compact .gxh-tx { font-size: 16px; } .gxh-bub .gxh-ok { font-size: 16px; } }
 
 /* Menu rows: on phones a wrapped button group is indented so labels never sit flush with the buttons' edge (UI-BAR 2) */
 .mrow > span:last-child { margin-left: auto; }
@@ -214,7 +237,6 @@ html body .win.small { font-size: 18px !important; }
 .edt-tip.nudge { animation: edtNudge .3s ease-in-out 2; }
 @keyframes edtNudge { 50% { transform: translateX(6px); } }
 .edt-ring { outline: 4px solid #fff7e0 !important; outline-offset: 3px; z-index: 5; }
-body.edt .gxh-bub, body.edt .gxh-dot, body.edj-on .gxh-bub, body.edj-on .gxh-dot, body.edj-on .gxh-ring { display: none !important; }
 @media (max-width: 600px) { .edt-tip { font-size: 15px; padding: 10px 14px; } }
 
 /* Journey rewards: table felts and card backs (cosmetic only) */
@@ -265,4 +287,5 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .tight .stone em { right: -4px; bottom: -9px; padding: 0 2px; }
 .tight .plaque .plbl { letter-spacing: -.04em; }
 /* tips: "Got it" sits under the text on the left, so it stays on one side of the table from tip to tip */
-html body .gxh-bub .gxh-ok { margin-left: 0; margin-right: auto; align-self: flex-start; justify-self: start; float: none; }
+.win.sheet .btn.big { position: sticky; bottom: -4px; width: 100%; box-shadow: 0 -8px 12px #f3ead7; }
+.win.sheet .x { position: sticky; float: right; top: 0; right: 0; margin: -8px -10px 0 0; z-index: 2; background: #f3ead7; border-radius: 10px; }
