@@ -11,8 +11,8 @@
       phone: { name: 'Friend in the tower', text: '2 planes fewer ahead, but you start tilted one step to the left.', miles: 12, gives: { p: 2, tilt: -1 } }
     },
     ladder: c => { const h = {}, out = [{}], ice = /^(y4|r4|b1)$/.test(c.setup.scenario); (ice ? ICE : STEPS).forEach(k => { h[k] = (h[k] || 0) + 1; out.push(Object.assign({}, h)); }); return out; },
-    // c.help = [easy, medium, hard], steps on the ladder (measured, see JOURNEY.md); below 0: so many planes more
-    helpAt: (c, k) => { const l = J.ladder(c); return k < 0 ? { p: k } : l[Math.min(l.length - 1, k)]; },
+    // c.help = [easy, medium, hard], steps on the ladder (measured, see JOURNEY.md); below 0: so many planes more; an object: exactly this help
+    helpAt: (c, k) => { if (typeof k === 'object') return k; const l = J.ladder(c); return k < 0 ? { p: k } : l[Math.min(l.length - 1, k)]; },
     helpOf: (c, lv) => J.helpAt(c, c.help[['easy', 'medium', 'hard'].indexOf(lv)]),
     // a stop's own rule, applied right after FA.newGame; it holds for both seats and is said on the card (stop.also)
     prepare: (G, s, help, kit) => {

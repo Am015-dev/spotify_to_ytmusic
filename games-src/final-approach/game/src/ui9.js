@@ -5,7 +5,7 @@ const CAMP_KEY = 'gns-campaign-approach', HANGAR_KEY = 'fa-hangar';
 const CAMP_SEATS = () => [{ name: 'You', me: true }, { name: 'Ravi', ai: 'normal' }];
 const campStop = id => window.CAMPAIGN.chapters.find(c => c.id === id);
 // the easier try after two losses: three more steps of help
-function campHelp(def) { return FAJ.helpAt(def, def.help[['easy', 'medium', 'hard'].indexOf(def.level || 'medium')] + (def.easy ? 3 : 0)); }
+function campHelp(def) { const lv = ['easy', 'medium', 'hard'].indexOf(def.level || 'medium'), k = def.help[def.easy && typeof def.help[lv] === 'object' ? Math.max(0, lv - 1) : lv]; return FAJ.helpAt(def, def.easy && typeof k === 'number' ? k + 3 : k); }
 function campSetup(g, def) { FAJ.prepare(g, def.setup, campHelp(def), hangar().kit); }   // right after FA.newGame (ui3.js)
 function campHelpText(def) {
   const h = campHelp(def), n = (k, one, many) => h[k] ? h[k] + ' ' + (h[k] === 1 ? one : many) : '', k = FAJ.KIT[hangar().kit], and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -23,11 +23,9 @@ function campStart(def) {
   UI.camp = def; UI.coach.level = def.hints ? 'full' : 'off'; toast(def.goal.text);
 }
 function campFinish() { try { GXC.finish(G); } catch (e) { console.error(e); } }
-// after the landing: what happened is told first (the shared stage), then the card shows what it earned
-function campAfter(def, r) {
-  const hg = hangar(), got = r.won ? def.boss ? 5 : 3 : 1; hg.miles += got; hangarSave(hg);
-  return CAMP_TELL.afterStop(def, r).then(() => { setTimeout(() => { const l = document.querySelector('.gxj-card dl'); if (l) l.insertAdjacentHTML('beforeend', '<dt>Miles</dt><dd>' + got + ' more, ' + hg.miles + ' in all</dd>'); }, 0); });
-}
+// miles are paid once, before the story of the landing; the result card only reads them
+function campAfter(def, r) { const hg = hangar(); r.miles = r.won ? def.boss ? 5 : 3 : 1; hg.miles += r.miles; hangarSave(hg); return CAMP_TELL.afterStop(def, r); }
+function campEarn(r) { return r.miles + (r.miles === 1 ? ' mile, ' : ' miles, ') + hangar().miles + ' in the hangar.'; }
 function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); GXC.open(); }
 function campOn() { return !!(UI.camp && typeof GXC !== 'undefined' && GXC.active()); }
 { const _ng = newGame; newGame = function (mode, o) { UI.camp = (o && o.camp) || null; return _ng.apply(this, arguments); }; }
@@ -74,7 +72,7 @@ function campInit() {
       mark: on => `<path d="M12 1.6l3.1 5.9 6.7 1-4.8 4.6 1.1 6.4L12 16.4l-6.1 3.1L7 13.1 2.2 8.5l6.7-1z" fill="${on ? '#f2b01e' : '#d3dbe2'}" stroke="${on ? '#8d5c00' : '#8fa0af'}" stroke-width="1.4" stroke-linejoin="round"/>`,
       whoLine: d => d.setup.role ? 'Ravi flies as Pilot, you are the Co-pilot' : 'You fly as Pilot, Ravi is your Co-pilot', lostLine: () => (G && G.result && lossText(G.result)) || 'No landing this time.',
       levelSetup: d => { d.opponent.aiLevel = 'normal'; }, startLine: campHelpText, showReward: u => u.type === 'table' || u.type === 'cardback',
-      beforeStop: CAMP_TELL.beforeStop, afterStop: campAfter,
+      beforeStop: CAMP_TELL.beforeStop, afterStop: campAfter, earned: campEarn,
       buttons: () => [btn('The tape', campTape), btn('Hangar', campHangar)]
     })
   });
