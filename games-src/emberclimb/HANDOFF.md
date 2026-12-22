@@ -1,12 +1,12 @@
 # Emberclimb handoff (W332, branch shelf/W332-emberclimb)
 
 ## 22 Dec 2026: the full table edition (read this, everything below is older and partly outdated)
-- Table numbers, 381 cards, 78 relics, 29 potions, 20 blessings, 50 events, 69 foes, 3 bosses per act, 1 to 4 heroes, keys and finale, ascension 0 to 13, unlock sheet. What is published and what is ours: `rules-notes.md`.
+- Table numbers, 381 cards, 78 relics, 29 potions, 20 blessings, 41 events on 51 cards, 64 foes, 3 bosses per act, 1 to 4 heroes, keys and finale, ascension 0 to 13, unlock sheet. What is published and what is ours: `rules-notes.md`.
 - Data: `src/cards.js`, `items.js`, `events.js`, `foes.js` (each entry has `pub`), tables in `data.js`. Card texts are written by the engine from the ops (`E.lines`), never by hand.
 - Screens: `src/ui.js` + `src/ui-screens.js` (setup, options sheet, shop, events, result; put into the same closure by build.py).
 - Tests: `rules-test.js`, `force-test.js`, `sim.js [games] [asc] [miss]`, `bot.js [games] [samples] [asc]` (EASY=1), `smoke.js`, `tools/lessons-test.js`.
 - Pictures: 350 new slots with prompts (wave 4, `assets.json`, list in `ASSETS.md`); until then the game borrows older pictures, turned and tinted.
-- Open: story chapters 4 to 10 (hidden) are not balanced for a starter deck in a later act; no computer player has won a full climb on the real rules yet.
+- Open: story chapters 4 to 10 (hidden) are not balanced for a starter deck in a later act.
 
 Deck-building tower climb. Slug `emberclimb`, source `games-src/emberclimb/`. Not deployed.
 

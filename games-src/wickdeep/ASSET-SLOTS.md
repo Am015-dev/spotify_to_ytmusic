@@ -5,30 +5,30 @@ Every picture Wickdeep shows has a stable slot name. Drop `<slot>.png` (or webp/
 build.py inlines every file in `art/own/` and it replaces the borrowed picture for that id; a missing slot keeps the current picture.
 Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the picture, props as rounded plaques, so keep faces in the middle.
 
-185 slots. Prompts: `games-src/next-wave/flow-2d/wickdeep/prompts-art*.json` (art bible: `ART-BIBLE.md`).
+158 slots. Prompts: `games-src/next-wave/flow-2d/wickdeep/prompts-art*.json` (art bible: `ART-BIBLE.md`).
 
 | Slot | Batch | Size (px) | Transparent | Shows | Where |
 |---|---:|---|---|---|---|
 | `bg-title` | 1 | 1600x900 | no | A drowned candle abbey at night, thousands of candles on the steps, four tiny heroes at the gate | title screen backdrop (PC) |
 | `bg-title-phone` | 1 | 720x1280 | no | The same drowned candle abbey seen tall, candles on the steps, four tiny heroes at the gate | title screen backdrop (phone) |
-| `boss-abbot` | 1 | 256x256 | no | The boss Drowned Abbot: He leads the drowned choir., huge and menacing | boss token on the board, boss intro |
-| `boss-engine` | 1 | 256x256 | no | The boss Knell Engine: A bell machine. Never moves., huge and menacing | boss token on the board, boss intro |
-| `boss-matron` | 1 | 256x256 | no | The boss Wax Matron: Mother of the tallow dead., huge and menacing | boss token on the board, boss intro |
+| `boss-abbot` | 1 | 256x256 | no | The boss Drowned Abbot: He leads the drowned choir. His dead do not stay down., huge and menacing | boss token on the board, boss intro |
+| `boss-engine` | 1 | 256x256 | no | The boss Knell Engine: A bell machine. Never moves, and mends itself., huge and menacing | boss token on the board, boss intro |
+| `boss-matron` | 1 | 256x256 | no | The boss Wax Matron: Mother of the tallow dead. A hard crust of wax., huge and menacing | boss token on the board, boss intro |
 | `boss-unlit` | 1 | 256x256 | no | The boss The Unlit: The dark that ate the abbey., huge and menacing | boss token on the board, boss intro |
 | `desk-tavern` | 1 | 1376x768 | no | A tavern table seen from above, worn oak planks, candle wax, mugs at the far edges only | PC desk around the board (tavern) |
 | `hero-lamp` | 1 | 256x256 | no | The hero Lamplighter, commander: sends friends, turns foes, heals, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
-| `hero-ratter` | 1 | 256x256 | no | The hero Ratcatcher, breaks and builds cover, poison, pet ferrets, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
+| `hero-ratter` | 1 | 256x256 | no | The hero Ratcatcher, up close: breaks obstacles, stuns, blows things up, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
 | `hero-ringer` | 1 | 256x256 | no | The hero Bellringer, ranged: throws the clapper, then hunts its carrier, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
-| `hero-warden` | 1 | 256x256 | no | The hero Wickwarden, front line: hauls foes in, hurts them with the shield, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
+| `hero-warden` | 1 | 256x256 | no | The hero Wickwarden, front line: pulls foes in, pins them, holds the line, a candle-abbey adventurer | hero token on the board, hero portraits in the party bar and screens |
 | `map-parchment` | 1 | 512x512 | no | Old water-stained parchment with faint ink coastlines, seamless | campaign map paper |
-| `mon-bandit` | 1 | 256x256 | no | The monster Saltknife: A smuggler with a salt-crusted blade. | monster token on the board, monster info card |
-| `mon-crab` | 1 | 256x256 | no | The monster Brine Crab: Hard shell: shield 2. | monster token on the board, monster info card |
-| `mon-ghoul` | 1 | 256x256 | no | The monster Chain Ghoul: Covered in chains: hits back for 1. | monster token on the board, monster info card |
-| `mon-hound` | 1 | 256x256 | no | The monster Bilge Hound: Runs you down. | monster token on the board, monster info card |
-| `mon-ogre` | 1 | 256x256 | no | The monster Quarry Ogre: Huge. Keep away from its fists. | monster token on the board, monster info card |
-| `mon-rat` | 1 | 256x256 | no | The monster Mire Rat: Fast and weak. Comes in packs. | monster token on the board, monster info card |
-| `mon-spider` | 1 | 256x256 | no | The monster Loom Spider: Its bite poisons. | monster token on the board, monster info card |
-| `mon-wight` | 1 | 256x256 | no | The monster Tallow Wight: A body of old candle wax. Hits hard. | monster token on the board, monster info card |
+| `mon-bandit` | 1 | 256x256 | no | The monster Saltknife: A smuggler: throws from range and leaves traps. | monster token on the board, monster info card |
+| `mon-ghoul` | 1 | 256x256 | no | The monster Chain Ghoul: Bursts when it falls: 1 damage to everybody next to it. | monster token on the board, monster info card |
+| `mon-ogre` | 1 | 256x256 | no | The monster Quarry Ogre: Stone skin. Slow, and its big blows cost it blood. | monster token on the board, monster info card |
+| `mon-ooze` | 1 | 256x256 | no | The monster Ink Ooze: Slow and shielded. Spits, and sometimes needs no reach at all. | monster token on the board, monster info card |
+| `mon-rat` | 1 | 256x256 | no | The monster Mire Rat: Quick and weak. Comes in packs and steals coins. | monster token on the board, monster info card |
+| `mon-spider` | 1 | 256x256 | no | The monster Loom Spider: Leaps, and every bite poisons. Worse with friends beside you. | monster token on the board, monster info card |
+| `mon-thrall` | 1 | 256x256 | no | The monster Tide Thrall: Fast and strong. Uses up every element you leave in the air. | monster token on the board, monster info card |
+| `mon-wight` | 1 | 256x256 | no | The monster Tallow Wight: A body of old candle wax. Slow, hits hard. | monster token on the board, monster info card |
 | `tile-chest` | 1 | 256x256 | yes | A small treasure chest with candle stubs and coins | board prop drawn on its hex (rounded plaque) |
 | `tile-door` | 1 | 256x256 | yes | A heavy iron-banded oak dungeon door in a stone arch | board prop drawn on its hex (rounded plaque) |
 | `tile-floor` | 1 | 256x256 | no | Old abbey flagstone floor with wax drips | board floor texture under every hex |
@@ -40,24 +40,13 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `el-fire` | 2 | 256x256 | yes | Element token fire: a living flame | element token in the element bar and on cards |
 | `el-ice` | 2 | 256x256 | yes | Element token ice: a frost crystal | element token in the element bar and on cards |
 | `el-light` | 2 | 256x256 | yes | Element token light: a radiant candle star | element token in the element bar and on cards |
-| `mon-acolyte` | 2 | 256x256 | no | The monster Ash Acolyte: Burns you from range. | monster token on the board, monster info card |
-| `mon-archer` | 2 | 256x256 | no | The monster Wax Archer: Shoots from far away. | monster token on the board, monster info card |
-| `mon-bat` | 2 | 256x256 | no | The monster Bell Bat: Flies over traps and walls of foes. | monster token on the board, monster info card |
-| `mon-hush` | 2 | 256x256 | no | The monster Hush: A floating silence. Muddles from afar. | monster token on the board, monster info card |
-| `mon-lancer` | 2 | 256x256 | no | The monster Bell Lancer: Pierce 2: its spear goes through shields. Shield 1. | monster token on the board, monster info card |
-| `mon-mimic` | 2 | 256x256 | no | The monster Lid Biter: A chest with teeth. Bites back. | monster token on the board, monster info card |
-| `mon-mole` | 2 | 256x256 | no | The monster Grave Mole: Burrower: tunnels under rocks and traps, pops up next to you. | monster token on the board, monster info card |
-| `mon-monk` | 2 | 256x256 | no | The monster Drowned Monk: Throws brine from range. | monster token on the board, monster info card |
-| `mon-mother` | 2 | 256x256 | no | The monster Rat Mother: Summoner: calls new Mire Rats every few turns. | monster token on the board, monster info card |
-| `mon-nun` | 2 | 256x256 | no | The monster Wick Nun: Healer: mends the most hurt monster near her. Kill her first. | monster token on the board, monster info card |
-| `mon-ooze` | 2 | 256x256 | no | The monster Ink Ooze: Slow, tough, soaks up hits. | monster token on the board, monster info card |
-| `mon-thrall` | 2 | 256x256 | no | The monster Tide Thrall: Sea-soaked guard: shield 1. | monster token on the board, monster info card |
+| `mon-acolyte` | 2 | 256x256 | no | The monster Ash Acolyte: Burns and curses, close up and from range. Drinks back what it hurts. | monster token on the board, monster info card |
+| `mon-bat` | 2 | 256x256 | no | The monster Bell Bat: Shrieks from range: every hit muddles. | monster token on the board, monster info card |
+| `mon-hush` | 2 | 256x256 | no | The monster Hush: A small floating silence. Slow, poisons from range. | monster token on the board, monster info card |
+| `mon-monk` | 2 | 256x256 | no | The monster Drowned Monk: Hard to hurt, throws brine from range. | monster token on the board, monster info card |
+| `mon-mother` | 2 | 256x256 | no | The monster Rat Mother: Swollen. Bursts when it falls and hurts everybody next to it. | monster token on the board, monster info card |
 | `sum-ansel` | 2 | 256x256 | no | Brother Ansel, an allied companion | summon or ally token on the board |
-| `sum-ferret` | 2 | 256x256 | no | Ferret, a summoned creature | summon or ally token on the board |
-| `sum-ferret2` | 2 | 256x256 | no | Ferret Pack, a summoned creature | summon or ally token on the board |
 | `sum-hobb` | 2 | 256x256 | no | Old Hobb, an allied companion | summon or ally token on the board |
-| `sum-ratking` | 2 | 256x256 | no | Rat King, a summoned creature | summon or ally token on the board |
-| `sum-ratswarm` | 2 | 256x256 | no | Rat Swarm, a summoned creature | summon or ally token on the board |
 | `sum-wren` | 2 | 256x256 | no | Sister Wren, an allied companion | summon or ally token on the board |
 | `cond-bls` | 3 | 256x256 | yes | Condition icon Bless: a halo of warm light | condition badge above a figure on the board and in the info card |
 | `cond-crs` | 3 | 256x256 | yes | Condition icon Curse: a black candle with a purple flame | condition badge above a figure on the board and in the info card |
@@ -71,85 +60,69 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `cond-stn` | 3 | 256x256 | yes | Condition icon Stun: circling stars over a bell | condition badge above a figure on the board and in the info card |
 | `cond-str` | 3 | 256x256 | yes | Condition icon Strong: a flexed arm with a glow | condition badge above a figure on the board and in the info card |
 | `cond-wnd` | 3 | 256x256 | yes | Condition icon Wound: a bleeding cut on a bandage | condition badge above a figure on the board and in the info card |
-| `item-i01` | 3 | 256x256 | yes | The item Tallow Helm (head gear: Shield 1 this round) | item icon in the shop, the hero sheet and loot |
-| `item-i02` | 3 | 256x256 | yes | The item Lantern Hood (head gear: +1 range on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i03` | 3 | 256x256 | yes | The item Bell-Iron Cap (head gear: Shield 3 this round) | item icon in the shop, the hero sheet and loot |
-| `item-i04` | 3 | 256x256 | yes | The item Waxed Coat (body gear: Shield 1 this round) | item icon in the shop, the hero sheet and loot |
-| `item-i05` | 3 | 256x256 | yes | The item Thornleather (body gear: Retaliate 1 this round) | item icon in the shop, the hero sheet and loot |
-| `item-i06` | 3 | 256x256 | yes | The item Deepmail (body gear: Shield 2 this round) | item icon in the shop, the hero sheet and loot |
-| `item-i07` | 3 | 256x256 | yes | The item Ratskin Boots (legs gear: +1 move on your next move) | item icon in the shop, the hero sheet and loot |
-| `item-i08` | 3 | 256x256 | yes | The item Wading Boots (legs gear: +2 move on your next move) | item icon in the shop, the hero sheet and loot |
-| `item-i09` | 3 | 256x256 | yes | The item Spring Greaves (legs gear: +2 move on your next move) | item icon in the shop, the hero sheet and loot |
-| `item-i10` | 3 | 256x256 | yes | The item Rusty Shiv (hand gear: +1 on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i11` | 3 | 256x256 | yes | The item Hook Blade (hand gear: Next attack draws two, best counts) | item icon in the shop, the hero sheet and loot |
-| `item-i12` | 3 | 256x256 | yes | The item Bell Hammer (hand gear: +2 on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i13` | 3 | 256x256 | yes | The item Small Buckler (hand gear: Shield 1 this round) | item icon in the shop, the hero sheet and loot |
-| `item-i14` | 4 | 256x256 | yes | The item Salt Pike (two gear: +2 on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i15` | 4 | 256x256 | yes | The item Wick Crossbow (two gear: +2 range on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i16` | 4 | 256x256 | yes | The item Minor Tonic (small gear: Heal 3 now) | item icon in the shop, the hero sheet and loot |
-| `item-i17` | 4 | 256x256 | yes | The item Stamina Tea (small gear: Take 2 played cards back) | item icon in the shop, the hero sheet and loot |
-| `item-i18` | 4 | 256x256 | yes | The item Strength Draught (small gear: Become Strong) | item icon in the shop, the hero sheet and loot |
-| `item-i19` | 4 | 256x256 | yes | The item Cure Salve (small gear: Cure poison and wounds, heal 1) | item icon in the shop, the hero sheet and loot |
-| `item-i20` | 4 | 256x256 | yes | The item Fire Flask (small gear: Make Fire strong) | item icon in the shop, the hero sheet and loot |
-| `item-i21` | 4 | 256x256 | yes | The item Lamp Oil (small gear: Make Light strong) | item icon in the shop, the hero sheet and loot |
-| `item-i22` | 4 | 256x256 | yes | The item Greater Tonic (small gear: Heal 5 now) | item icon in the shop, the hero sheet and loot |
-| `item-i23` | 4 | 256x256 | yes | The item Whetstone (small gear: +1 on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i24` | 4 | 256x256 | yes | The item Smoke Pellet (small gear: Become Hidden) | item icon in the shop, the hero sheet and loot |
-| `item-i25` | 4 | 256x256 | yes | The item Brine Shield (hand gear: Shield 2 this round) | item icon in the shop, the hero sheet and loot |
-| `item-i26` | 4 | 256x256 | yes | The item Night Cloak (body gear: Become Hidden) | item icon in the shop, the hero sheet and loot |
-| `item-i27` | 4 | 256x256 | yes | The item Crown of Wicks (head gear: Next attack draws two, best counts) | item icon in the shop, the hero sheet and loot |
-| `item-i28` | 4 | 256x256 | yes | The item Tidewalkers (legs gear: +3 move on your next move) | item icon in the shop, the hero sheet and loot |
-| `item-i29` | 4 | 256x256 | yes | The item Grand Stamina Tea (small gear: Take 3 played cards back) | item icon in the shop, the hero sheet and loot |
-| `item-i30` | 4 | 256x256 | yes | The item Abbey Relic (two gear: +3 on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i31` | 4 | 256x256 | yes | The item Lancet Spike (hand gear: Pierce 2 on your next attack) | item icon in the shop, the hero sheet and loot |
-| `item-i32` | 4 | 256x256 | yes | The item Viper Fang (hand gear: Your next attack poisons) | item icon in the shop, the hero sheet and loot |
-| `item-i33` | 4 | 256x256 | yes | The item Barbed Hook (hand gear: Your next attack wounds) | item icon in the shop, the hero sheet and loot |
-| `item-i34` | 4 | 256x256 | yes | The item Stun Bell (small gear: Your next attack stuns) | item icon in the shop, the hero sheet and loot |
-| `item-i35` | 4 | 256x256 | yes | The item Snare Net (small gear: Your next attack pins the foe in place) | item icon in the shop, the hero sheet and loot |
-| `item-i36` | 4 | 256x256 | yes | The item Fog Lantern (head gear: Your next attack muddles) | item icon in the shop, the hero sheet and loot |
-| `item-i37` | 4 | 256x256 | yes | The item Ram Gauntlet (hand gear: Your next attack pushes 2) | item icon in the shop, the hero sheet and loot |
-| `item-i38` | 4 | 256x256 | yes | The item Candle of Grace (small gear: Shuffle a bless card into your deck) | item icon in the shop, the hero sheet and loot |
+| `item-i01` | 3 | 256x256 | yes | The item Polished Lens (head gear: Your whole attack draws two, best counts) | item icon in the shop, the hero sheet and loot |
+| `item-i02` | 3 | 256x256 | yes | The item Bell-Iron Cap (head gear: A x2 card drawn against you counts as +0) | item icon in the shop, the hero sheet and loot |
+| `item-i03` | 3 | 256x256 | yes | The item Deepmail (body gear: Shield 1 this round) | item icon in the shop, the hero sheet and loot |
+| `item-i04` | 3 | 256x256 | yes | The item Waxed Coat (body gear: When attacked: they draw two, worse counts, and you have Shield 1) | item icon in the shop, the hero sheet and loot |
+| `item-i05` | 3 | 256x256 | yes | The item Wading Boots (legs gear: +1 on one move) | item icon in the shop, the hero sheet and loot |
+| `item-i06` | 3 | 256x256 | yes | The item Frog Boots (legs gear: Your whole move is a jump) | item icon in the shop, the hero sheet and loot |
+| `item-i07` | 3 | 256x256 | yes | The item Small Buckler (hand gear: When hurt by an attack: Shield 1 against it) | item icon in the shop, the hero sheet and loot |
+| `item-i08` | 3 | 256x256 | yes | The item Stun Bell (hand gear: A ranged attack also stuns one foe) | item icon in the shop, the hero sheet and loot |
+| `item-i09` | 3 | 256x256 | yes | The item Rusty Shiv (hand gear: A melee attack also poisons one foe) | item icon in the shop, the hero sheet and loot |
+| `item-i10` | 3 | 256x256 | yes | The item Boat Hook (hand gear: A melee attack on one foe reaches 2 hexes) | item icon in the shop, the hero sheet and loot |
+| `item-i11` | 3 | 256x256 | yes | The item Hot Broth (small gear: Heal yourself 3) | item icon in the shop, the hero sheet and loot |
+| `item-i12` | 3 | 256x256 | yes | The item Smelling Salts (small gear: Take one played card back into your hand) | item icon in the shop, the hero sheet and loot |
+| `item-i13` | 3 | 256x256 | yes | The item Lamp Spirit (small gear: +1 on your whole attack) | item icon in the shop, the hero sheet and loot |
+| `item-i14` | 4 | 256x256 | yes | The item Jar of Weather (small gear: Call any one element) | item icon in the shop, the hero sheet and loot |
+| `item-i15` | 4 | 256x256 | yes | The item Saint’s Medal (head gear: Heal yourself 1) | item icon in the shop, the hero sheet and loot |
+| `item-i16` | 4 | 256x256 | yes | The item Weather Cloak (body gear: Use up any element: +1 on your whole attack) | item icon in the shop, the hero sheet and loot |
+| `item-i17` | 4 | 256x256 | yes | The item Old Slippers (legs gear: Your plain Move 2 is a Move 3) | item icon in the shop, the hero sheet and loot |
+| `item-i18` | 4 | 256x256 | yes | The item Cellar Axe (hand gear: A melee attack on one foe hits two hexes side by side) | item icon in the shop, the hero sheet and loot |
+| `item-i19` | 4 | 256x256 | yes | The item Tallow Doll (hand gear: A ranged attack also curses one foe) | item icon in the shop, the hero sheet and loot |
+| `item-i20` | 4 | 256x256 | yes | The item Pepper Pot (small gear: An attack also stuns one foe) | item icon in the shop, the hero sheet and loot |
+| `item-i21` | 4 | 256x256 | yes | The item Lantern Hood (head gear: +1 range on your whole ranged attack) | item icon in the shop, the hero sheet and loot |
+| `item-i22` | 4 | 256x256 | yes | The item Thornleather (body gear: When hurt by an attack: Shield 2 against it, and it hurts them for 2) | item icon in the shop, the hero sheet and loot |
+| `item-i23` | 4 | 256x256 | yes | The item Spring Greaves (legs gear: +2 on one move) | item icon in the shop, the hero sheet and loot |
+| `item-i24` | 4 | 256x256 | yes | The item Bottle of Trouble (hand gear: A ranged attack on one foe hits three hexes) | item icon in the shop, the hero sheet and loot |
+| `item-i25` | 4 | 256x256 | yes | The item Rope and Hook (hand gear: A ranged attack also pulls one foe 2) | item icon in the shop, the hero sheet and loot |
+| `item-i26` | 4 | 256x256 | yes | The item Acorn on a String (small gear: Bless yourself or a friend within 5) | item icon in the shop, the hero sheet and loot |
+| `item-i27` | 4 | 256x256 | yes | The item Wrong-Way Compass (small gear: Walk a foe within 3 up to 2 hexes) | item icon in the shop, the hero sheet and loot |
+| `item-i28` | 4 | 256x256 | yes | The item Moth-Eaten Blanket (body gear: Foes choose their target as if your number were 99) | item icon in the shop, the hero sheet and loot |
+| `item-i29` | 4 | 256x256 | yes | The item Cellar Door (hand gear: When hurt by an attack: Shield 2 against it) | item icon in the shop, the hero sheet and loot |
+| `item-i30` | 4 | 256x256 | yes | The item Second Hand (small gear: End of your turn: play one more card from your hand, its bottom half) | item icon in the shop, the hero sheet and loot |
+| `item-i31` | 4 | 256x256 | yes | The item Iron Thumb (small gear: Get Strong) | item icon in the shop, the hero sheet and loot |
+| `item-i32` | 4 | 256x256 | yes | The item Kind Locket (small gear: Heal 3, you or a friend within 5) | item icon in the shop, the hero sheet and loot |
+| `item-i33` | 4 | 256x256 | yes | The item Lucky Horseshoe (small gear: When hurt by an attack: Shield 4 against it) | item icon in the shop, the hero sheet and loot |
+| `item-i34` | 4 | 256x256 | yes | The item Barbed Hook (hand gear: Your whole attack also wounds) | item icon in the shop, the hero sheet and loot |
+| `item-i35` | 4 | 256x256 | yes | The item Foreman’s Coat (body gear: A friend next to you attacks for 2) | item icon in the shop, the hero sheet and loot |
+| `item-i36` | 4 | 256x256 | yes | The item Firecracker Heels (legs gear: +1 on one move, and it is a jump) | item icon in the shop, the hero sheet and loot |
+| `tile-rock-2` | 4 | 256x256 | yes | A pile of fallen rocks | board prop drawn on its hex (rounded plaque) |
+| `tile-rock-3` | 4 | 256x256 | yes | A broken stone pillar stump | board prop drawn on its hex (rounded plaque) |
 | `bg-end-lose` | 5 | 1280x720 | no | Snuffed candles in a flooded crypt, a dropped lantern floating | result screen: lose |
 | `bg-end-win` | 5 | 1280x720 | no | Heroes raising lanterns in a sunrise-lit abbey hall, the dark retreating | result screen: win |
 | `ca-blazing` | 5 | 256x256 | no | Ability card art (fire cards): a hand wreathed in flame | painted picture on fire ability cards (replaces card picture "blazing") |
+| `ca-borrow` | 5 | 256x256 | no | Ability card art (melee cards): a heavy cudgel swung at a wax ghoul | painted picture on melee ability cards (replaces card picture "borrow") |
+| `ca-boulder` | 5 | 256x256 | no | Ability card art (earth cards): falling rocks from a cave roof | painted picture on earth ability cards (replaces card picture "boulder") |
+| `ca-boulderitem` | 5 | 256x256 | no | Ability card art (stn cards): a raised lantern driving back shadows | painted picture on stn ability cards (replaces card picture "boulderitem") |
+| `ca-buzzsaw` | 5 | 256x256 | no | Ability card art (melee cards): a duellist lunging with a thin blade | painted picture on melee ability cards (replaces card picture "buzzsaw") |
+| `ca-cloak` | 5 | 256x256 | no | Ability card art (dark cards): a cloak melting into darkness | painted picture on dark ability cards (replaces card picture "cloak") |
+| `ca-courage` | 5 | 256x256 | no | Ability card art (light cards): a raised lantern driving back shadows | painted picture on light ability cards (replaces card picture "courage") |
+| `ca-cudgel` | 5 | 256x256 | no | Ability card art (melee cards): a mace cracking a stone shield | painted picture on melee ability cards (replaces card picture "cudgel") |
+| `ca-dart` | 5 | 256x256 | no | Ability card art (ranged cards): an arrow loosed down a candlelit corridor | painted picture on ranged ability cards (replaces card picture "dart") |
+| `ca-dread` | 5 | 256x256 | no | Ability card art (dark cards): a figure vanishing in smoke | painted picture on dark ability cards (replaces card picture "dread") |
+| `ca-favor` | 5 | 256x256 | no | Ability card art (light cards): a blessing of warm light | painted picture on light ability cards (replaces card picture "favor") |
+| `ca-fizz` | 5 | 256x256 | no | Ability card art (poi cards): a green poison vial cracked open | painted picture on poi ability cards (replaces card picture "fizz") |
+| `ca-flipflops` | 5 | 256x256 | no | Ability card art (move cards): quick boots on wet stone | painted picture on move ability cards (replaces card picture "flipflops") |
+| `ca-frosty` | 5 | 256x256 | no | Ability card art (ice cards): frost spreading over a font | painted picture on ice ability cards (replaces card picture "frosty") |
+| `ca-furious` | 5 | 256x256 | no | Ability card art (area cards): a ring of fire bursting across flagstones | painted picture on area ability cards (replaces card picture "furious") |
+| `ca-gargantuan` | 5 | 256x256 | no | Ability card art (str cards): a giant fist flexing | painted picture on str ability cards (replaces card picture "gargantuan") |
+| `ca-halberd` | 5 | 256x256 | no | Ability card art (melee cards): a halberd sweeping low | painted picture on melee ability cards (replaces card picture "halberd") |
 | `desk-vault` | 5 | 1376x768 | no | A stone vault slab seen from above, cracks and candle wax at the edges only | PC desk around the board (vault) |
-| `item-i39` | 5 | 256x256 | yes | The item Saint’s Censer (body gear: Shuffle a bless card into your deck) | item icon in the shop, the hero sheet and loot |
-| `item-i40` | 5 | 256x256 | yes | The item Earth Charm (small gear: Make Earth strong) | item icon in the shop, the hero sheet and loot |
-| `item-i41` | 5 | 256x256 | yes | The item Frost Vial (small gear: Make Frost strong) | item icon in the shop, the hero sheet and loot |
-| `item-i42` | 5 | 256x256 | yes | The item Wind Whistle (small gear: Make Wind strong) | item icon in the shop, the hero sheet and loot |
-| `item-i43` | 5 | 256x256 | yes | The item Ember Flask (small gear: Heal 2 now. 3 charges) | item icon in the shop, the hero sheet and loot |
-| `item-i44` | 5 | 256x256 | yes | The item Chalk Ward (body gear: When hit: take no damage from it) | item icon in the shop, the hero sheet and loot |
-| `item-i45` | 5 | 256x256 | yes | The item Oiled Lantern (hand gear: +1 on your next attack. 3 charges) | item icon in the shop, the hero sheet and loot |
-| `item-i46` | 5 | 256x256 | yes | The item Rope and Hook (hand gear: Your next attack pulls 2) | item icon in the shop, the hero sheet and loot |
-| `item-i47` | 5 | 256x256 | yes | The item Magpie Gloves (hand gear: Take every coin within 2) | item icon in the shop, the hero sheet and loot |
-| `item-i48` | 5 | 256x256 | yes | The item Frog Boots (legs gear: Your next move is a jump) | item icon in the shop, the hero sheet and loot |
-| `item-i49` | 5 | 256x256 | yes | The item Salt Circle (small gear: Take all curse cards out of your deck) | item icon in the shop, the hero sheet and loot |
-| `item-i50` | 5 | 256x256 | yes | The item Wick Trimmer (small gear: Ready all your spent items) | item icon in the shop, the hero sheet and loot |
-| `item-i51` | 5 | 256x256 | yes | The item Bell Mask (head gear: Next attack draws two, best counts. 2 charges) | item icon in the shop, the hero sheet and loot |
-| `item-i52` | 5 | 256x256 | yes | The item Ferry Pole (two gear: Your next attack pushes 3) | item icon in the shop, the hero sheet and loot |
 | `map-node-boss` | 5 | 256x256 | yes | A black candle with a skull-shaped wax drip (a boss location pin) | campaign map location pin |
 | `map-node-done` | 5 | 256x256 | yes | A burnt-down candle stub with a ribbon (a finished location pin) | campaign map location pin |
 | `map-node-locked` | 5 | 256x256 | yes | An unlit candle with a small padlock (a locked location pin) | campaign map location pin |
 | `map-node-open` | 5 | 256x256 | yes | A lit candle on a brass holder (an open location pin) | campaign map location pin |
-| `tile-rock-2` | 5 | 256x256 | yes | A pile of fallen rocks | board prop drawn on its hex (rounded plaque) |
-| `tile-rock-3` | 5 | 256x256 | yes | A broken stone pillar stump | board prop drawn on its hex (rounded plaque) |
 | `tile-rubble` | 5 | 256x256 | yes | Loose rubble and broken tiles (difficult ground) | board prop drawn on its hex (rounded plaque) |
-| `ca-borrow` | 6 | 256x256 | no | Ability card art (melee cards): a heavy cudgel swung at a wax ghoul | painted picture on melee ability cards (replaces card picture "borrow") |
-| `ca-boulder` | 6 | 256x256 | no | Ability card art (earth cards): falling rocks from a cave roof | painted picture on earth ability cards (replaces card picture "boulder") |
-| `ca-boulderitem` | 6 | 256x256 | no | Ability card art (stn cards): a raised lantern driving back shadows | painted picture on stn ability cards (replaces card picture "boulderitem") |
-| `ca-buzzsaw` | 6 | 256x256 | no | Ability card art (melee cards): a duellist lunging with a thin blade | painted picture on melee ability cards (replaces card picture "buzzsaw") |
-| `ca-cloak` | 6 | 256x256 | no | Ability card art (dark cards): a cloak melting into darkness | painted picture on dark ability cards (replaces card picture "cloak") |
-| `ca-courage` | 6 | 256x256 | no | Ability card art (light cards): a raised lantern driving back shadows | painted picture on light ability cards (replaces card picture "courage") |
-| `ca-cudgel` | 6 | 256x256 | no | Ability card art (melee cards): a mace cracking a stone shield | painted picture on melee ability cards (replaces card picture "cudgel") |
-| `ca-dart` | 6 | 256x256 | no | Ability card art (ranged cards): an arrow loosed down a candlelit corridor | painted picture on ranged ability cards (replaces card picture "dart") |
-| `ca-dread` | 6 | 256x256 | no | Ability card art (dark cards): a figure vanishing in smoke | painted picture on dark ability cards (replaces card picture "dread") |
-| `ca-favor` | 6 | 256x256 | no | Ability card art (light cards): a blessing of warm light | painted picture on light ability cards (replaces card picture "favor") |
-| `ca-fizz` | 6 | 256x256 | no | Ability card art (poi cards): a green poison vial cracked open | painted picture on poi ability cards (replaces card picture "fizz") |
-| `ca-flipflops` | 6 | 256x256 | no | Ability card art (move cards): quick boots on wet stone | painted picture on move ability cards (replaces card picture "flipflops") |
-| `ca-frosty` | 6 | 256x256 | no | Ability card art (ice cards): frost spreading over a font | painted picture on ice ability cards (replaces card picture "frosty") |
-| `ca-furious` | 6 | 256x256 | no | Ability card art (area cards): a ring of fire bursting across flagstones | painted picture on area ability cards (replaces card picture "furious") |
-| `ca-gargantuan` | 6 | 256x256 | no | Ability card art (str cards): a giant fist flexing | painted picture on str ability cards (replaces card picture "gargantuan") |
-| `ca-halberd` | 6 | 256x256 | no | Ability card art (melee cards): a halberd sweeping low | painted picture on melee ability cards (replaces card picture "halberd") |
 | `ca-heist` | 6 | 256x256 | no | Ability card art (loot cards): a pile of gold and candle stubs | painted picture on loot ability cards (replaces card picture "heist") |
 | `ca-hellmouse` | 6 | 256x256 | no | Ability card art (summon cards): a rat crawling from a hole | painted picture on summon ability cards (replaces card picture "hellmouse") |
 | `ca-hexgust` | 6 | 256x256 | no | Ability card art (area cards): a gust of wind blowing out candles | painted picture on area ability cards (replaces card picture "hexgust") |
@@ -159,22 +132,22 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `ca-hugjuice` | 6 | 256x256 | no | Ability card art (heal cards): a healing draught glowing gold | painted picture on heal ability cards (replaces card picture "hugjuice") |
 | `ca-imp` | 6 | 256x256 | no | Ability card art (fire cards): wildfire licking up a tapestry | painted picture on fire ability cards (replaces card picture "imp") |
 | `ca-inferno` | 6 | 256x256 | no | Ability card art (area cards): a furious whirl of blades | painted picture on area ability cards (replaces card picture "inferno") |
-| `ca-jerkin` | 7 | 256x256 | no | Ability card art (shield cards): a big wall shield braced | painted picture on shield ability cards (replaces card picture "jerkin") |
-| `ca-kneecaps` | 7 | 256x256 | no | Ability card art (retal cards): spiked knee guards | painted picture on retal ability cards (replaces card picture "kneecaps") |
-| `ca-kneepads` | 7 | 256x256 | no | Ability card art (move cards): sandals splashing through a flooded hall | painted picture on move ability cards (replaces card picture "kneepads") |
-| `ca-l1` | 7 | 256x256 | no | Ability card art (light cards): a candle held high | painted picture on light ability cards (replaces card picture "l1") |
-| `ca-l5` | 7 | 256x256 | no | Ability card art (pers cards): a ring that turns back time | painted picture on pers ability cards (replaces card picture "l5") |
-| `ca-l6` | 7 | 256x256 | no | Ability card art (str cards): a roar of courage | painted picture on str ability cards (replaces card picture "l6") |
-| `ca-lantern` | 7 | 256x256 | no | Ability card art (light cards): a brave knight lit from above | painted picture on light ability cards (replaces card picture "lantern") |
-| `ca-leggings` | 7 | 256x256 | no | Ability card art (move cards): a sprint up stairs | painted picture on move ability cards (replaces card picture "leggings") |
-| `ca-longbow` | 7 | 256x256 | no | Ability card art (ranged cards): a thrown dart glinting in lamplight | painted picture on ranged ability cards (replaces card picture "longbow") |
-| `ca-loophole` | 7 | 256x256 | no | Ability card art (pers cards): a hat with a lucky feather | painted picture on pers ability cards (replaces card picture "loophole") |
-| `ca-mace` | 7 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "mace") |
-| `ca-moonsilver` | 7 | 256x256 | no | Ability card art (ice cards): a silver moon blade cold as ice | painted picture on ice ability cards (replaces card picture "moonsilver") |
-| `ca-notmine` | 7 | 256x256 | no | Ability card art (heal cards): holy water poured on a wound | painted picture on heal ability cards (replaces card picture "notmine") |
-| `ca-parrot` | 7 | 256x256 | no | Ability card art (summon cards): a parrot on a shoulder | painted picture on summon ability cards (replaces card picture "parrot") |
-| `ca-pile` | 7 | 256x256 | no | Ability card art (loot cards): a coin purse | painted picture on loot ability cards (replaces card picture "pile") |
-| `ca-pole` | 7 | 256x256 | no | Ability card art (melee cards): a knife fight in a narrow cell | painted picture on melee ability cards (replaces card picture "pole") |
+| `ca-jerkin` | 6 | 256x256 | no | Ability card art (shield cards): a big wall shield braced | painted picture on shield ability cards (replaces card picture "jerkin") |
+| `ca-kneecaps` | 6 | 256x256 | no | Ability card art (retal cards): spiked knee guards | painted picture on retal ability cards (replaces card picture "kneecaps") |
+| `ca-kneepads` | 6 | 256x256 | no | Ability card art (move cards): sandals splashing through a flooded hall | painted picture on move ability cards (replaces card picture "kneepads") |
+| `ca-l1` | 6 | 256x256 | no | Ability card art (light cards): a candle held high | painted picture on light ability cards (replaces card picture "l1") |
+| `ca-l5` | 6 | 256x256 | no | Ability card art (pers cards): a ring that turns back time | painted picture on pers ability cards (replaces card picture "l5") |
+| `ca-l6` | 6 | 256x256 | no | Ability card art (str cards): a roar of courage | painted picture on str ability cards (replaces card picture "l6") |
+| `ca-lantern` | 6 | 256x256 | no | Ability card art (light cards): a brave knight lit from above | painted picture on light ability cards (replaces card picture "lantern") |
+| `ca-leggings` | 6 | 256x256 | no | Ability card art (move cards): a sprint up stairs | painted picture on move ability cards (replaces card picture "leggings") |
+| `ca-longbow` | 6 | 256x256 | no | Ability card art (ranged cards): a thrown dart glinting in lamplight | painted picture on ranged ability cards (replaces card picture "longbow") |
+| `ca-loophole` | 6 | 256x256 | no | Ability card art (pers cards): a hat with a lucky feather | painted picture on pers ability cards (replaces card picture "loophole") |
+| `ca-mace` | 6 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "mace") |
+| `ca-moonsilver` | 6 | 256x256 | no | Ability card art (ice cards): a silver moon blade cold as ice | painted picture on ice ability cards (replaces card picture "moonsilver") |
+| `ca-notmine` | 6 | 256x256 | no | Ability card art (heal cards): holy water poured on a wound | painted picture on heal ability cards (replaces card picture "notmine") |
+| `ca-parrot` | 6 | 256x256 | no | Ability card art (summon cards): a parrot on a shoulder | painted picture on summon ability cards (replaces card picture "parrot") |
+| `ca-pile` | 6 | 256x256 | no | Ability card art (loot cards): a coin purse | painted picture on loot ability cards (replaces card picture "pile") |
+| `ca-pole` | 6 | 256x256 | no | Ability card art (melee cards): a knife fight in a narrow cell | painted picture on melee ability cards (replaces card picture "pole") |
 | `ca-rapier` | 7 | 256x256 | no | Ability card art (melee cards): a heavy cudgel swung at a wax ghoul | painted picture on melee ability cards (replaces card picture "rapier") |
 | `ca-rascal` | 7 | 256x256 | no | Ability card art (melee cards): a duellist lunging with a thin blade | painted picture on melee ability cards (replaces card picture "rascal") |
 | `ca-rod` | 7 | 256x256 | no | Ability card art (ranged cards): a wand firing a bolt of light | painted picture on ranged ability cards (replaces card picture "rod") |
@@ -184,13 +157,13 @@ Board figures are drawn as round tokens cut from x 17-83%, y 6-72% of the pictur
 | `ca-sour` | 7 | 256x256 | no | Ability card art (poi cards): a sour cloud of fumes | painted picture on poi ability cards (replaces card picture "sour") |
 | `ca-sousaphone` | 7 | 256x256 | no | Ability card art (stn cards): a blessing of warm light | painted picture on stn ability cards (replaces card picture "sousaphone") |
 | `ca-stepstool` | 7 | 256x256 | no | Ability card art (jump cards): a jump between ledges | painted picture on jump ability cards (replaces card picture "stepstool") |
-| `ca-stompy` | 8 | 256x256 | no | Ability card art (earth cards): a boulder rolling | painted picture on earth ability cards (replaces card picture "stompy") |
-| `ca-swash` | 8 | 256x256 | no | Ability card art (shield cards): a moon-silver buckler | painted picture on shield ability cards (replaces card picture "swash") |
-| `ca-tapsword` | 8 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "tapsword") |
-| `ca-thief` | 8 | 256x256 | no | Ability card art (inv cards): a thief in the shadows | painted picture on inv ability cards (replaces card picture "thief") |
-| `ca-undoring` | 8 | 256x256 | no | Ability card art (pers cards): a sealed scroll | painted picture on pers ability cards (replaces card picture "undoring") |
-| `ca-vanish` | 8 | 256x256 | no | Ability card art (dark cards): dread eyes in the dark | painted picture on dark ability cards (replaces card picture "vanish") |
-| `ca-wallshield` | 8 | 256x256 | no | Ability card art (shield cards): a swashbuckler parrying | painted picture on shield ability cards (replaces card picture "wallshield") |
-| `ca-water` | 8 | 256x256 | no | Ability card art (heal cards): a bandaged hand | painted picture on heal ability cards (replaces card picture "water") |
-| `ca-wildfire` | 8 | 256x256 | no | Ability card art (ranged cards): a burning arrow arcing over water | painted picture on ranged ability cards (replaces card picture "wildfire") |
-| `ca-zaphat` | 8 | 256x256 | no | Ability card art (pers cards): a loophole in a contract | painted picture on pers ability cards (replaces card picture "zaphat") |
+| `ca-stompy` | 7 | 256x256 | no | Ability card art (earth cards): a boulder rolling | painted picture on earth ability cards (replaces card picture "stompy") |
+| `ca-swash` | 7 | 256x256 | no | Ability card art (shield cards): a moon-silver buckler | painted picture on shield ability cards (replaces card picture "swash") |
+| `ca-tapsword` | 7 | 256x256 | no | Ability card art (melee cards): a war hammer striking sparks | painted picture on melee ability cards (replaces card picture "tapsword") |
+| `ca-thief` | 7 | 256x256 | no | Ability card art (inv cards): a thief in the shadows | painted picture on inv ability cards (replaces card picture "thief") |
+| `ca-undoring` | 7 | 256x256 | no | Ability card art (pers cards): a sealed scroll | painted picture on pers ability cards (replaces card picture "undoring") |
+| `ca-vanish` | 7 | 256x256 | no | Ability card art (dark cards): dread eyes in the dark | painted picture on dark ability cards (replaces card picture "vanish") |
+| `ca-wallshield` | 7 | 256x256 | no | Ability card art (shield cards): a swashbuckler parrying | painted picture on shield ability cards (replaces card picture "wallshield") |
+| `ca-water` | 7 | 256x256 | no | Ability card art (heal cards): a bandaged hand | painted picture on heal ability cards (replaces card picture "water") |
+| `ca-wildfire` | 7 | 256x256 | no | Ability card art (ranged cards): a burning arrow arcing over water | painted picture on ranged ability cards (replaces card picture "wildfire") |
+| `ca-zaphat` | 7 | 256x256 | no | Ability card art (pers cards): a loophole in a contract | painted picture on pers ability cards (replaces card picture "zaphat") |
