@@ -3,7 +3,7 @@
 var GKEY = 'wickdeep-game-v1';
 function save() { try { if (G && !G.done && !UI.tut) localStorage.setItem(GKEY, JSON.stringify({ G: G, goals: UI.goals || null })); else localStorage.removeItem(GKEY); } catch (e) { } if (CAMP && !UI.tut) C.save(CAMP); }
 function loadGame() { try { var s = localStorage.getItem(GKEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
-function showOnly(id) { ['start', 'camp', 'rs'].forEach(function (x) { $(x).hidden = x !== id; }); UI.mode = id || 'play'; document.documentElement.classList.toggle('gx-play', !id); if (!id) setTimeout(resize, 30); }
+function showOnly(id) { ['start', 'camp', 'rs'].forEach(function (x) { $(x).hidden = x !== id; }); UI.mode = id || 'play'; document.documentElement.classList.toggle('gx-play', !id); if (id) $('sctitle').textContent = 'Wickdeep'; else setTimeout(resize, 30); }
 function btn(t, cls, fn, id) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = t; if (id) b.id = id; b.addEventListener('click', fn); return b; }
 function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
@@ -111,11 +111,13 @@ function showBrief(id) {
   m.appendChild(btn(pend ? 'Level up your heroes first' : CAMP.done[id] ? 'Replay (no rewards)' : 'Enter', 'go', function () { if (pend) { showHero(CAMP.party.findIndex(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; })); return; } startScenario(id); }, 'enterbtn'));
   s.appendChild(m);
   // secret goals: each hero picks one of two
-  var seed = (CAMP.history.length + 1) * 7 + id * 3;
-  UI.goals = CAMP.party.map(function (h, i) { return C.goalsFor(seed + i * 5)[0]; });
+  var seed = (CAMP.history.length + 1) * 7 + id * 3, bad = [], tg = E.newScenario(id, C.partyFor(CAMP), { seed: 1, diff: CAMP.diff, flags: CAMP.flags || {}, knock: true });   // goals this adventure cannot offer
+  if (!tg.figs.some(function (f) { return f.elite; }) && !tg.place.some(function (p) { return p.elite; }) && !(sc.ev || []).some(function (x) { return (x.do || []).some(function (a) { return a[0] === 'spawn' && a[2] === 'e'; }); })) bad.push('g11');
+  if (!Object.keys(tg.hex).some(function (k) { var h = tg.hex[k]; return h.t === 'door' && !h.open && k !== tg.knock; })) bad.push('g18');
+  UI.goals = CAMP.party.map(function (h, i) { return C.goalsFor(seed + i * 5, bad)[0]; });
   var gp = el('div', 'panel'); gp.appendChild(el('h3', '', 'Secret goals'));
   CAMP.party.forEach(function (h, i) {
-    var opts = C.goalsFor(seed + i * 5), row = el('div', 'goalpick');
+    var opts = C.goalsFor(seed + i * 5, bad), row = el('div', 'goalpick');
     row.appendChild(el('div', 'chip', esc(D.HERO[h.cls].n))); row.lastChild.style.width = '100%';
     opts.forEach(function (gid) { var b = btn(D.GOAL_BY[gid].text + (D.GOAL_BY[gid].c > 1 ? ' (2 checks)' : ''), UI.goals[i] === gid ? 'on' : '', function () { UI.goals[i] = gid; row.querySelectorAll('.btn').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); x.disabled = false; }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.disabled = true; }); if (UI.goals[i] === gid) b.disabled = true; row.appendChild(b); });
     gp.appendChild(row);
@@ -288,10 +290,10 @@ function initDrawers() {
   GX.drawer('rulesd', 'How to play', el('div', '', rulesHTML()), true);
   GX.drawer('refd', 'Monsters and items', el('div', '', ''), true);
   var prev = GX.onShow;
-  GX.onShow = function (id) { if (prev) try { prev(id); } catch (e) { } if (id === 'logd') $('logd').querySelector('.gx-drawer-body').innerHTML = logHTML(); if (id === 'refd') $('refd').querySelector('.gx-drawer-body').innerHTML = refHTML(); };
+  GX.onShow = function (id) { if (prev) try { prev(id); } catch (e) { } if (id === 'logd') $('logd').querySelector('.gx-drawer-body').innerHTML = logHTML(); if (id === 'refd') $('refd').querySelector('.gx-drawer-body').innerHTML = refHTML(); if (id === 'setd') { var nc = $('setnewc'); $('setcamp').hidden = !(UI.tut || (CAMP || (CAMP = C.load()))); $('setrestart').hidden = !(G && !G.done); nc.dataset.sure = ''; nc.textContent = 'New campaign'; } };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { GX.close(); save(); showParty(); })])); },
+      game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }, 'setcamp'), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }, 'setrestart'), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { var nc = $('setnewc'); if (CAMP && !nc.dataset.sure) { nc.dataset.sure = 1; nc.textContent = 'Your campaign ends. Tap again'; return; } GX.close(); save(); showParty(); }, 'setnewc')])); },
       help: function (S) { if (window.WDGuide) { var gm = WDGuide.mode(), gb = function (m, t) { var b = btn(t, '', function () { WDGuide.set(m); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); b.setAttribute('aria-pressed', gm === m ? 'true' : 'false'); return b; }; S.appendChild(GX.row('Guide', [gb('auto', 'Auto'), gb('on', 'Always'), gb('off', 'Off')], 'Auto: the glowing next step for the lessons and your first two scenarios, then only when you tap Hint.')); }
         S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
       speed: function (S) { var k = 'wickdeep-rival', cur = rivalMode;

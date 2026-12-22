@@ -31,7 +31,7 @@ A bird-collecting engine-building card game for 1-5 players (solo against an aut
   (birds-in-a-row goal capped at 5); a pink icon fires all your pink powers; hidden birds 3/4/5 points (easy/normal/hard); its bonus card
   scores nothing; tie = it has 2 leftover food. Card faces and base values are this game's own (tuned so a mixed newcomer wins ~half on Easy).
 - Brown powers are optional: the game asks when a power also helps others (everyone gains/draws); others fire by themselves.
-- Payment and egg sources are chosen automatically (cheapest food first; eggs from the fullest nests); "Other food" cycles the payment.
+- Payment and egg sources are chosen by the player at the confirm step: "Pay with" lists the food payments (the first is preselected), "Egg from" lists the own birds holding eggs (the default takes from the fullest nests). The engine accepts both as given.
 
 ## Cross-check against the online rulebook (7 Nov 2026)
 Sources (read only, nothing copied): the extracted text of the official base rulebook and an online rules summary (URLs not written here because they carry the original title).

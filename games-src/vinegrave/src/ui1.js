@@ -8,7 +8,6 @@ try { UI.prefs = JSON.parse(localStorage.getItem(PREFKEY) || '{}') || {}; } catc
 function savePrefs() { try { localStorage.setItem(PREFKEY, JSON.stringify(UI.prefs)); } catch (e) { } }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const phone = () => innerWidth < 760 || innerHeight > innerWidth;
-const gate = () => (G && G.gate) || 3;                        // first game: what is on the table so far
 const inLesson = () => !!(window.GXST && GXST.active && GXST.active());
 // ---------------------------------------------------------------- words
 const PL = { coin: 'coins', compass: 'compasses', tablet: 'tablets', arrow: 'arrowheads', jewel: 'jewels' };
@@ -71,7 +70,7 @@ function movesFor(k, x) {
 const mkey = m => m.t === 'dig' || m.t === 'disc' ? 's' + m.s : m.t === 'beat' ? 'b' + m.s : m.t === 'buy' ? 'r' + m.r : m.t === 'res' ? m.k + m.n : m.t === 'temple' ? 't' + m.k : '';
 const draws = ops => (ops || []).some(o => o.d || o.x || o.b || o.rf || o.u || o.r || o.rd || (o.or && o.or.some(draws)));
 function reach() {
-  const none = { now: {}, by: {}, max: {} }; if (!myTurn() || G.q) return none; const s = UI.view, key = turnKey() + JSON.stringify(G.p[s].res) + G.p[s].hand.join() + G.p[s].trav.join() + G.p[s].helpers.map(h => +h.used).join('') + G.row.join() + gate(); if (reach.k === key) return reach.v;
+  const none = { now: {}, by: {}, max: {} }; if (!myTurn() || G.q) return none; const s = UI.view, key = turnKey() + JSON.stringify(G.p[s].res) + G.p[s].hand.join() + G.p[s].trav.join() + G.p[s].helpers.map(h => +h.used).join('') + G.row.join(); if (reach.k === key) return reach.v;
   const R = { now: {}, by: {}, max: Object.assign({}, G.p[s].res) }, Q = [{ H: VG.sim(G), q: [] }], late = [], seen = {};   // late: ways that spend an idol, only when nothing cheaper leads there
   for (let n = 0; (Q.length || late.length) && n < 110; n++) {
     const { H, q } = Q.shift() || late.shift(), p = H.p[s]; V.RES.forEach(k => { R.max[k] = Math.max(R.max[k], p.res[k]); });
@@ -84,9 +83,9 @@ function reach() {
 // what is missing for a price, and where to get it now
 function lack(cost, tr) { const me = G.p[UI.view], L = {}; Object.keys(cost || {}).forEach(k => { if (me.res[k] < cost[k]) L[k] = cost[k] - me.res[k]; }); if (tr && tr.length && !VG.payPlan(G, UI.view, tr, (cost && cost.coin) || 0)) L.trip = tr; return L; }
 function sources(k) {
-  const me = G.p[UI.view], o = [], gives = ops => (ops || []).some(x => (x.g && x.g[k]) || (x.or && x.or.some(gives))); if (gate() >= 2 && me.idols.some(d => !d.used) && me.idols.filter(d => d.used).length < V.SLOTS && V.SHRINE.some(z => gives(z.ops))) o.push('an idol in a shrine');
+  const me = G.p[UI.view], o = [], gives = ops => (ops || []).some(x => (x.g && x.g[k]) || (x.or && x.or.some(gives))); if (me.idols.some(d => !d.used) && me.idols.filter(d => d.used).length < V.SLOTS && V.SHRINE.some(z => gives(z.ops))) o.push('an idol in a shrine');
   me.hand.forEach(id => { if (gives(V.CARDS[id].ops) && o.indexOf(V.CARDS[id].name) < 0) o.push(V.CARDS[id].name); }); me.helpers.forEach(h => { if (!h.used && gives(V.HELP[h.id][h.gold ? 'g' : 's'])) o.push(V.HELP[h.id].name); });
-  if (me.ex) G.sites.forEach((x, i) => { if (x.tile && V.SITE[x.tile].rew[k] && VG.freeSite(G, UI.view, i)) o.push('the ' + V.SITE[x.tile].name); }); if (gate() >= 3) G.row.forEach(id => { if (id && V.CARDS[id].t === 'art' && gives(V.CARDS[id].ops)) o.push(V.CARDS[id].name + ' at the stall'); });
+  if (me.ex) G.sites.forEach((x, i) => { if (x.tile && V.SITE[x.tile].rew[k] && VG.freeSite(G, UI.view, i)) o.push('the ' + V.SITE[x.tile].name); }); G.row.forEach(id => { if (id && V.CARDS[id].t === 'art' && gives(V.CARDS[id].ops)) o.push(V.CARDS[id].name + ' at the stall'); });
   return o.slice(0, 2);
 }
 function lackHTML(L) { const ks = Object.keys(L); if (!ks.length) return ''; return '<div class="lack">' + ks.map(k => k === 'trip' ? `<p><b>You lack a trip: ${esc(list(L.trip.map(t => V.TNAME[t])))}.</b> A card with that sign, or 2 coins for a Plane.</p>` : (s => `<p><b>You lack ${L[k]} ${rw(k, L[k])}.</b> ${s.length ? 'Look at: ' + esc(s.join(' or ')) + '.' : 'Nothing gives it right now.'}</p>`)(sources(k))).join('') + '</div>'; }
@@ -118,11 +117,6 @@ function drawChart() {
   // small plants only where no place, plate or step stands
   const all = [].concat(P[0], P[1], P[2]).map(a => [w * a[0] / 100, h * a[1] / 100]); let n = 0;
   for (let t = 0; t < 500 && n < (CH.o === 'l' ? 46 : 16); t++) { const x = rnd() * w * (hx - .02), y = h * (.05 + rnd() * (shore - .16)); if (all.some(a => Math.abs(a[0] - x) < CH.sw * .62 && y > a[1] - CH.sw * .6 && y < a[1] + CH.sw * .95)) continue; n++; const kk = (.16 + .42 * u) * (.8 + rnd() * .5), r = rnd(); s += `<g opacity=".8" stroke="#4b3626" stroke-width="2" stroke-linejoin="round">${r < .45 ? k.tree(x, y, kk, y < h * .32 ? '#5a9d55' : '#79b661') : r < .7 ? k.palm(x, y, kk) : k.fern(x, y, kk * 1.2, '#7cb65c')}</g>`; }
-  // round 1 and 2 of the first game: wild forest and clouds stand where ruins and the climb will be
-  const W2 = (x, y, z) => `<g stroke="#4b3626" stroke-width="2" stroke-linejoin="round" transform="translate(${x} ${y}) scale(${z.toFixed(2)})">${k.tree(-34, 6, .95, '#6cab58')}${k.tree(34, 2, 1.05, '#5a9d55')}${k.palm(4, 14, 1)}${k.fern(-14, 22, .8)}${k.fern(26, 22, .8)}</g>`;
-  s += '<g class="wild">' + P[1].concat(P[2]).map(a => W2(X(a[0] / 100), Y(a[1] / 100), .35 + u * .75)).join('') + '</g>';
-  s += '<g class="fog">' + [[.3, .2], [.6, .42], [.35, .64], [.65, .84]].map(a => `<g transform="translate(${X(hx + (1 - hx) * a[0])} ${Y(a[1])}) scale(${(.45 + u * .9).toFixed(2)})" stroke="#c9b98f" stroke-width="2">${e.P('M-40 14Q-54 -4 -34 -10Q-30 -30 -8 -24Q8 -38 24 -20Q46 -20 42 0Q50 14 34 14Z', '#fffdf6')}</g>`).join('') + '</g>';
-  if (CH.o === 'l') s += `<g transform="translate(${X(.56)} ${Y(.935)}) scale(${(.45 + u * .35).toFixed(2)})" stroke="#4b3626" stroke-width="3">${e.C(0, 0, 40, '#fff6e0')}${e.star(0, 0, 36, 9, 4, '#4a9ad6', 2)}${e.p('M0 -36L8 -8L0 0L-8 -8Z', '#dc5844')}</g>`;
   // the climb: a dotted line under the stepping stones
   const tx = f => X(hx + .012 + (1 - hx - .012) * f / 100); s += '<g class="climbline">'; for (let r = 1; r <= V.TOP; r++) V.TRACK[r].sp.forEach((z, n) => z.from.forEach(f => { const a = stoneAt(r - 1, f), b = stoneAt(r, n); s += `<path d="M${tx(a[0])} ${Y(a[1] / 100)}L${tx(b[0])} ${Y(b[1] / 100)}" stroke="#b98a52" stroke-width="${Math.max(4, 11 * u)}" stroke-linecap="round" opacity=".6"/>`; })); s += '</g>';
   $('#land').innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;
@@ -142,27 +136,27 @@ function siteHTML(x, i, o) {
 }
 // ---------------------------------------------------------------- render
 function render() {
-  if (!G) return; UI.mv = []; const L = legal(), q = G.q && myTurn() ? G.q : null, me = G.p[UI.view], g = gate(), B = document.body.classList;
+  if (!G) return; UI.mv = []; const L = legal(), q = G.q && myTurn() ? G.q : null, me = G.p[UI.view], B = document.body.classList;
   if (UI.sel && (!myTurn() || UI.sel.at !== turnKey())) { UI.sel = null; }
-  B.toggle('no-stall', g < 3); B.toggle('no-ruins', g < 2); B.toggle('stall-open', UI.stall && g >= 3); B.toggle('vg-mine', myTurn());
+  B.toggle('stall-open', !!UI.stall); B.toggle('vg-mine', myTurn());
   drawChart();
   const S = UI.sel || {}, RC = reach();
   $('#barstat').innerHTML = G.phase === 'over' ? (phone() ? '5' : 'The end') : `<span class="rw">Round </span>${G.round}<span class="ofw"> of ${G.rounds}</span>`;
   renderScores();
   const gS = {}, gR = {}, sS = {}, sR = {}; L.forEach(m => { if (m.s != null && m.t !== 'ans') gS[m.s] = 1; if (m.t === 'buy') gR[m.r] = 1; if (q && m.v != null) { if (SITEQ[q.h]) gS[m.v] = 1; if (q.h === 'buy') gR[m.v] = 1; } });
   Object.keys(RC.by).forEach(k => { const n = +k.slice(1); if (k[0] === 's' || k[0] === 'b') sS[n] = 1; if (k[0] === 'r') sR[n] = 1; });
-  $('#map').innerHTML = (g < 2 || !phone() ? '' : `<span class="reg" style="top:22%">deep ruin ${price({ compass: V.DISC[2] })}, 2 idols</span><span class="reg" style="top:64%">ruin ${price({ compass: V.DISC[1] })}</span>`) + G.sites.map((x, i) => x.lvl && g < 2 ? '' : siteHTML(x, i, { glow: gS[i], soft: sS[i], sel: S.k === 'site' && S.x === i, ghost: S.k === 'site' && S.x === i && S.go && x.occ === -1 })).join('');
-  renderClimb(L, me, S, RC, g);
+  $('#map').innerHTML = (!phone() ? '' : `<span class="reg" style="top:22%">deep ruin ${price({ compass: V.DISC[2] })}, 2 idols</span><span class="reg" style="top:64%">ruin ${price({ compass: V.DISC[1] })}</span>`) + G.sites.map((x, i) => siteHTML(x, i, { glow: gS[i], soft: sS[i], sel: S.k === 'site' && S.x === i, ghost: S.k === 'site' && S.x === i && S.go && x.occ === -1 })).join('');
+  renderClimb(L, me, S, RC);
   $('#row').innerHTML = G.row.map((id, r) => id ? cardHTML(id, { a: 'row', r, glow: gR[r], sel: S.k === 'row' && S.x === r, cls: (UI.rung['m' + r] ? 'rung ' : '') + (sR[r] ? 'soft' : '') }) : '<span class="cd none">Sold out</span>').join('');
   $('#stallB').classList.toggle('rung', Object.keys(UI.rung).some(k => k[0] === 'm'));
-  renderMat(L, q, me, S, RC); renderSay(L, q, me); renderAim(S); renderQ(q);
+  renderMat(L, q, me, S, RC); renderSay(L, q, me); renderAim(S); renderGoals(S); renderQ(q);
   if (UI.sel) openSlip(); else closeSlip();
 }
 // the climb: stones, bridges, who stands where; the extra for the first lies on its stone
-function renderClimb(L, me, S, RC, g) {
-  const nx = {}, sf = {}, tb = $('#track'), w = tb.clientWidth || 90; ['g', 'n'].forEach(k => VG.steps(G, UI.view, k).forEach(z => { if (k === 'n' && g < 2) return; const id = z.r + '.' + z.n; if (RC.now[k + z.n]) nx[id] = 1; else if (RC.by[k + z.n]) sf[id] = 1; })); if (L.some(m => m.t === 'temple')) nx['8.0'] = 1;
+function renderClimb(L, me, S, RC) {
+  const nx = {}, sf = {}, tb = $('#track'), w = tb.clientWidth || 90; ['g', 'n'].forEach(k => VG.steps(G, UI.view, k).forEach(z => { const id = z.r + '.' + z.n; if (RC.now[k + z.n]) nx[id] = 1; else if (RC.by[k + z.n]) sf[id] = 1; })); if (L.some(m => m.t === 'temple')) nx['8.0'] = 1;
   let h = ''; for (let r = 0; r <= V.TOP; r++) V.TRACK[r].sp.forEach((z, n) => {
-    const at = stoneAt(r, n), id = r + '.' + n, t = G.tiles[id], mk = G.p.map((p, i) => (p.glass === r && (p.gs === n || r === V.TOP) ? `<i class="mk mg" data-p="${i}">${PIC.glass(HEX[i])}</i>` : '') + (g >= 2 && p.note === r && p.ns === n ? `<i class="mk nb" data-p="${i}">${PIC.note(HEX[i])}</i>` : '')).join('') + (G.rival && G.rival.row === r && (G.rival.rs === n || r === V.TOP) ? `<i class="mk mg">${PIC.glass(GREY)}</i>` : '');
+    const at = stoneAt(r, n), id = r + '.' + n, t = G.tiles[id], mk = G.p.map((p, i) => (p.glass === r && (p.gs === n || r === V.TOP) ? `<i class="mk mg" data-p="${i}">${PIC.glass(HEX[i])}</i>` : '') + (p.note === r && p.ns === n ? `<i class="mk nb" data-p="${i}">${PIC.note(HEX[i])}</i>` : '')).join('') + (G.rival && G.rival.row === r && (G.rival.rs === n || r === V.TOP) ? `<i class="mk mg">${PIC.glass(GREY)}</i>` : '');
     h += `<span class="st${r === V.TOP ? ' top' : r === 0 ? ' base' : ''}${nx[id] ? ' nx' : sf[id] ? ' sf' : ''}${UI.rung['r' + id] ? ' rung' : ''}" data-r="${id}" style="left:${at[0]}%;top:${at[1]}%">${r === V.TOP ? PIC.temple() : t != null ? '<span class="xt">' + tileHTML(V.TILES[t]) + '</span>' : ''}<span class="mks">${mk}</span></span>`;
     if (r && !phone()) { const f = stoneAt(r - 1, z.from[Math.floor((z.from.length - 1) / 2)]); h += `<span class="br" style="left:${at[0]}%;top:${at[1] + (r === V.TOP ? 7.4 : 5)}%">${Object.keys(z.c).map(k => `<span class="g">${z.c[k] > 1 ? '<b>' + z.c[k] + '</b>' : ''}${ic(k)}</span>`).join('')}</span>`; }
   });
@@ -184,11 +178,54 @@ function table() {   // every player with points and the reason of the leader
 }
 // the field journal: where points come from, my page beside the best rival's, the same drawing at the same place. A pencil ring marks who is ahead. A touch says what the next step costs and brings
 function renderAim(S) {
-  const T = table(), me = T.P.find(x => x.i === UI.view), o = T.P.filter(x => x.i !== UI.view).sort((a, b) => b.n - a.n)[0], g = gate(), n = v => String(v).replace('-', '−'), on = k => k === 'research' || (k === 'cards' ? g >= 3 : k === 'temple' ? 1 : g >= 2), L = SRC.filter(z => on(z[0])), hue = o && o.i >= 0 ? HEX[o.i] : GREY;
+  const T = table(), me = T.P.find(x => x.i === UI.view), o = T.P.filter(x => x.i !== UI.view).sort((a, b) => b.n - a.n)[0], n = v => String(v).replace('-', '−'), L = SRC, hue = o && o.i >= 0 ? HEX[o.i] : GREY;
   const cell = (z, x, y) => { const v = x.sc[z[0]], w = y ? y.sc[z[0]] : v; return `<button type="button" class="am${S.k === 'aim' && S.x === z[0] ? ' sel' : ''}${v ? '' : ' nil'}" data-a="aim" data-k="${z[0]}" aria-label="${z[2]}: you ${me.sc[z[0]]}${o ? ', ' + esc(short(o.i)) + ' ' + o.sc[z[0]] : ''} points">${catPic(z[1])}<b class="me${v > w ? ' up1' : ''}">${n(v)}</b>${x === me && o ? `<span class="you${w > v ? ' up1' : ''}" style="--c:${hue}">${n(w)}</span>` : ''}<span class="an">${z[2]}</span></button>`; };
   const page = (x, y, cls) => `<div class="jp ${cls}"><h4><span class="pw">${PIC.pawn(x.i >= 0 ? HEX[x.i] : GREY)}</span>${esc(short(x.i))}</h4><div class="js">${L.map(z => cell(z, x, y)).join('')}</div></div>`;
-  $('#aim').innerHTML = page(me, o, 'jm') + (o ? page(o, me, 'jr') : ''); $('#aim').classList.toggle('few', L.length < 4);
+  $('#aim').innerHTML = page(me, o, 'jm') + (o ? page(o, me, 'jr') : '');
 }
+// ---------------------------------------------------------------- what is worth going for: three notes on the table with the price in real tokens (solid = I have it) and what it brings.
+// The situation, never a move: it says "a ruin", not which one, and all places it could be are lit
+function goals(H, s) {
+  const me = H.p[s], T = [], tok = (k, n) => Array.from({ length: n }, (x, i) => ({ k, ok: (k === 'idol' ? me.idols.filter(d => !d.used).length : me.res[k]) > i })), cost = c => [].concat.apply([], Object.keys(c).map(k => tok(k, c[k]))), lacks = g => g.need.filter(z => !z.ok).length;
+  const trip = (tr, c) => { const ok = !!VG.payPlan(H, s, tr, c.coin || 0); return tr.map(k => ({ k, ok, trip: 1 })); }, out = me.ex ? [] : [{ k: 'ex', ok: false }];
+  let hid = H.sites.map((x, i) => ({ x, i })).filter(z => !z.x.tile); const lv = hid.some(z => z.x.lvl === 1) ? 1 : 2; hid = hid.filter(z => z.x.lvl === lv).map(z => Object.assign(z, { tr: trip(z.x.cost, {}) })); const can = hid.filter(z => z.tr[0].ok);
+  if (hid.length) T.push({ k: 'ruin', aim: 'idols', nm: lv === 1 ? 'Ruin' : 'Deep ruin', verb: 'discover a ' + (lv === 1 ? 'ruin' : 'deep ruin'), need: tok('compass', V.DISC[lv]).concat((can[0] || hid[0]).tr, out), vp: lv === 1 ? 3 : 6, more: '<span class="mo">+ gift</span>', lit: (can.length ? can : hid).map(z => 's' + z.i) });
+  if (me.glass < V.TOP) { const Z = VG.steps(H, s, 'g').map(z => ({ z, need: cost(z.cost) })).sort((a, b) => lacks(a) - lacks(b)), r = me.glass + 1, B = V.GLASS_VP; if (Z[0]) T.push({ k: 'climb', aim: 'research', nm: 'Climb', verb: r === V.TOP ? 'enter the temple' : 'climb to step ' + r, need: Z[0].need, vp: (r === V.TOP ? VG.V.TEMPLE_ARRIVE[Math.min(3, H.templeOrder.length)] : B[r]) - B[r - 1], more: r === V.TOP ? '' : `<span class="mo">top ${V.TEMPLE_ARRIVE[Math.min(3, H.templeOrder.length)]}</span>`, lit: Z.map(q => 'r' + r + '.' + q.z.n) }); }
+  else { const Z = V.TEMPLE.map((t, k) => ({ k, t, need: cost(t.cost) })).filter(q => H.temple[q.k] > 0).sort((a, b) => lacks(a) - lacks(b) || b.t.vp - a.t.vp)[0]; if (Z) T.push({ k: 'climb', aim: 'temple', nm: 'Temple', verb: 'take a temple tile', need: Z.need, vp: Z.t.vp, more: '', lit: ['r' + V.TOP + '.0'] }); }
+  const gd = H.sites.map((x, i) => ({ x, i })).filter(z => z.x.guard && VG.mine(z.x, s)).map(z => { const g = V.GUARD[z.x.guard]; return { k: 'guard', aim: 'guards', id: z.x.guard, nm: 'Guardian', verb: 'beat the ' + g.name.replace(/^The /, ''), need: cost(g.cost).concat(trip(g.tr, g.cost)), vp: V.GUARD_VP, more: '', lit: ['s' + z.i] }; }).sort((a, b) => lacks(a) - lacks(b))[0];
+  if (gd) T.push(gd);
+  else { const R = H.row.map((id, r) => ({ id, r })).filter(z => z.id).map(z => Object.assign(z, { need: cost(VG.cardCost(z.id)) })), ok = R.filter(z => !lacks(z)), c = R.slice().sort((a, b) => lacks(a) - lacks(b) || a.need.length - b.need.length)[0]; if (c) { const P = (ok.length ? ok : [c]).map(z => V.CARDS[z.id].vp), lo = Math.min(...P), hi = Math.max(...P); T.push({ k: 'card', aim: 'cards', nm: 'Stall', verb: 'buy ' + (ok.length > 1 ? 'one of ' + ok.length + ' cards' : 'a card'), need: c.need, vp: lo === hi ? hi : lo + '–' + hi, more: '', lit: (ok.length ? ok : [c]).map(z => 'm' + z.r) }); } }
+  T.forEach(g => { g.lack = lacks(g); }); return T;
+}
+const goalPic = g => g.k === 'ruin' ? PIC.hidden(1, 0) : g.k === 'climb' ? (g.aim === 'temple' ? PIC.temple() : PIC.glass(HEX[UI.view])) : g.k === 'guard' ? PIC.guard(g.id) : PIC.obj('crate');
+const tokIc = z => z.k === 'ex' ? `<i class="ic">${PIC.pawn(HEX[UI.view])}</i>` : ic(z.k);
+const needWords = g => list(Object.keys(countOf(g.need)).map(k => k === 'ex' ? 'an explorer at home' : V.TNAME[k] ? 'a ' + V.TNAME[k] : countOf(g.need)[k] + ' ' + rw(k, countOf(g.need)[k])));
+const countOf = L => L.reduce((o, z) => { o[z.k] = (o[z.k] || 0) + 1; return o; }, {});
+function renderGoals(S) {
+  const h = $('#goals'), host = phone() ? $('#dock') : $('#chart'); if (h.parentNode !== host) { if (phone()) host.insertBefore(h, $('#mat')); else host.insertBefore(h, $('#shore')); }
+  const show = !inLesson() && UI.humans.length > 0 && G.phase === 'play', L = show ? goals(G, UI.view) : [], face = !!UI.face; $('#dock').classList.toggle('points', !show || face); h.hidden = !show;
+  const flip = (t, l) => `<button type="button" class="flip" data-a="flip" aria-label="${l}">${t}</button>`;
+  h.innerHTML = L.map(g => { const many = g.need.filter(z => z.k === 'compass').length > 3, me = G.p[UI.view], T = many ? [`<span class="nt${me.res.compass >= 6 ? ' ok' : ''}"><b>${Math.min(6, me.res.compass)}/6</b>${ic('compass')}</span>`].concat(g.need.filter(z => z.k !== 'compass').map(z => `<span class="nt${z.ok ? ' ok' : ''}">${tokIc(z)}</span>`)) : g.need.map(z => `<span class="nt${z.ok ? ' ok' : ''}">${tokIc(z)}</span>`);
+    return `<button type="button" class="gl g-${g.k}${g.lack ? '' : ' ready'}${S.k === 'aim' && S.x === g.aim ? ' sel' : ''}" data-a="aim" data-k="${g.aim}" aria-label="${esc(`${cap1(g.verb)}: needs ${needWords(g)}. ${g.lack ? g.lack + ' missing' : 'You have it all'}. Brings ${g.vp} points.`)}"><span class="gp">${goalPic(g)}</span><span class="gt"><b class="gn">${g.nm}</b><span class="gb"><b>${g.vp}</b>${ic('star', 'points')}</span>${g.more}</span><span class="gw">${T.join('')}</span></button>`; }).join('') + (phone() && show ? flip(ic('star'), 'Show the points') : '');
+  $('#aim').querySelectorAll('.flip').forEach(e => e.remove()); if (phone() && show && face) $('#aim').insertAdjacentHTML('beforeend', flip(ic('compass'), 'Show what you can go for'));
+  const lit = show && myTurn() && !G.q ? L.filter(g => S.k === 'aim' ? S.x === g.aim : !UI.sel && UI.mode === 'first' && UI.acted !== G.round) : []; $$('.lit').forEach(e => e.classList.remove('lit', 'l-ruin', 'l-climb', 'l-card', 'l-guard'));
+  lit.forEach(g => g.lit.forEach(k => { const e = keyEl(k); if (e) e.classList.add('lit', 'l-' + g.k); }));
+}
+// after my move: one line that ties it to the aim. a = the table before my turn
+function whyLine(a) {
+  const s = UI.view, p = G.p[s], o = a.p[s], up = VG.score(G, s).total - VG.score(a, s).total, n = p.idols.length - o.idols.length; if (a.round !== G.round || p.passed) return null;
+  if (p.guards.length > o.guards.length) return ['A guardian beaten: 5 points.', 'It cannot hurt you tonight.'];
+  if (n > 0) return [n > 1 ? 'Two idols: 6 points.' : 'An idol: 3 points.', G.sites.some(x => x.guard && VG.mine(x, s)) ? 'Beat its guardian for 5 more.' : ''];
+  if (p.temple.length > o.temple.length) return ['A temple tile: ' + pts(p.temple[p.temple.length - 1]) + '.', ''];
+  if (p.glass > o.glass) return p.glass === V.TOP ? ['You are in the temple.', 'Every tile you take there is points.'] : ['Step ' + p.glass + ' of ' + V.TOP + '.', 'The temple at the top gives ' + templeVP() + ' points.'];
+  if (p.helpers.length > o.helpers.length) return ['A helper joins you.', 'Free work, once every round.'];
+  if (p.note > o.note) return ['The notebook is on step ' + p.note + '.', up > 0 ? 'That is ' + pts(up) + ' more.' : ''];
+  const own = q => q.deck.concat(q.hand, q.play), had = own(o), nw = own(p).find(id => V.CARDS[id].cost && had.indexOf(id) < 0); if (nw) return [V.CARDS[nw].name + ': ' + pts(V.CARDS[nw].vp) + ' at the end.', 'It comes to your hand in a later round.'];
+  const A = goals(a, s), near = goals(G, s).filter(g => { const b = A.find(z => z.k === g.k); return b && b.verb === g.verb && real(g) < real(b); }).sort((x, y) => real(x) - real(y))[0], gain = V.RES.filter(k => p.res[k] > o.res[k]);
+  if (near) { const c = countOf(near.need.filter(z => !z.ok && z.k !== 'ex' && !z.trip)), tr = near.need.find(z => z.trip && !z.ok), hv = V.RES.filter(k => near.need.some(z => z.k === k && z.ok)).map(k => p.res[k] + ' ' + rw(k, p.res[k])), miss = Object.keys(c).map(k => c[k] + ' ' + rw(k, c[k])).concat(tr ? ['a ' + V.TNAME[tr.k]] : []); return [cap1(list(hv)) + ':', miss.length ? list(miss) + ' more and you can ' + near.verb + '.' : (near.need.some(z => z.k === 'ex') ? 'next round' : 'now') + ' you can ' + near.verb + '.']; }
+  return gain.length ? ['+' + list(gain.map(k => p.res[k] - o.res[k] + ' ' + rw(k, p.res[k] - o.res[k]))) + '.', { coin: 'Coins buy cards. Two hire a Plane.', compass: 'Compasses find ruins and buy artifacts.', tablet: 'Tablets pay for the climb.', arrow: 'Arrowheads beat guardians and climb.', jewel: 'Jewels climb and buy temple tiles.' }[gain[gain.length - 1]]] : null;
+}
+const real = g => g.need.filter(z => !z.ok && z.k !== 'ex' && !z.trip).length;   // goods only: a card spent on a trip does not count against me
 function renderScores() {
   const T = table(), a = VG.actor(G), n = T.P.length;
   $('#opp').className = 'n' + n;
@@ -200,7 +237,7 @@ function renderMat(L, q, me, S, RC) {
   $('#pawns').innerHTML = `<span class="camp" aria-hidden="true">${PIC.camp()}</span>` + [0, 1].map(k => k < me.ex ? `<button type="button" class="pawn mine${canGo ? ' glow' : ''}" data-a="pawn" aria-label="Your explorer. Drag it to a place">${PIC.pawn(HEX[UI.view])}</button>` : `<span class="pawn gone" aria-label="This explorer is out">${PIC.steps()}</span>`).join('');
   $('#myres').innerHTML = V.RES.map(k => { const up = (RC.max[k] || 0) > me.res[k] ? RC.max[k] : 0; return `<button type="button" class="rc" data-a="res" data-k="${k}" aria-label="${me.res[k]} ${rw(k, me.res[k])}${up ? ', up to ' + up + ' this turn' : ''}"><span class="bowl">${PIC.heap(k, me.res[k])}</span><b data-rn="${k}">${me.res[k]}</b></button>`; }).join('');
   $('#deck').innerHTML = `<button type="button" class="pile" data-a="deck" aria-label="Your deck: ${me.deck.length} cards"><i></i><b>${me.deck.length}</b></button>`;
-  { const used = me.idols.filter(d => d.used); $('#shr').innerHTML = gate() < 2 ? '' : '<button type="button" class="shrs" data-a="shr" aria-label="Your four shrines">' + V.IDOL_SLOT_VP.map((v, i) => `<span class="nic">${used[i] ? PIC.idol(used[i].id) : `<b>${v}</b>${ic('star', 'points')}`}</span>`).join('') + '</button>'; }
+  { const used = me.idols.filter(d => d.used); $('#shr').innerHTML = '<button type="button" class="shrs" data-a="shr" aria-label="Your four shrines">' + V.IDOL_SLOT_VP.map((v, i) => `<span class="nic">${used[i] ? PIC.idol(used[i].id) : `<b>${v}</b>${ic('star', 'points')}`}</span>`).join('') + '</button>'; }
   $('#extra').innerHTML = me.trav.map(t => `<span class="fnd tv" aria-label="${V.TNAME[t]} ready">${ic(t)}</span>`).join('') + me.helpers.map((h, k) => `<button type="button" class="fnd hp${h.used ? ' used' : ''}${has('asst', k) ? ' glow' : ''}" data-a="help" data-k="${k}" aria-label="${esc(helpName(h.id))}${h.gold ? ', gold' : ''}${h.used ? ', rests until next round' : ', ready'}">${PIC.help(V.HELP[h.id].job, h.gold)}</button>`).join('')
     + me.idols.map((d, k) => d.used ? '' : `<button type="button" class="fnd${has('idol', k) ? ' glow' : ''}" data-a="idol" data-k="${k}" aria-label="${esc(V.IDOL[d.id].name)}, not in a shrine yet">${PIC.idol(d.id)}</button>`).join('') + me.guards.map((d, k) => d.used ? '' : `<button type="button" class="fnd${has('boon', k) ? ' glow' : ''}" data-a="guard" data-k="${k}" aria-label="${esc(V.GUARD[d.id].name)}, beaten, gift ready">${PIC.guard(d.id)}</button>`).join('');
   { const n = $('#extra').children.length; $('#extra').classList.toggle('lots', n > 3); $('#extra').classList.toggle('heaps', n > 8); }
