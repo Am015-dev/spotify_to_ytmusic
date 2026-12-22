@@ -90,7 +90,7 @@ html.ph .gx-scrim{background:rgba(0,0,0,.18)}
 html.ph .gx-drawer-head{padding:4px 6px 4px 12px;min-height:48px}
 html.ph .gx-drawer-head h2{font-size:1.05rem}
 html.ph .gx-x{min-width:44px;min-height:44px}
-html.ph-p #dkCard,html.ph-p #dkOpp{top:auto;left:0;right:0;bottom:0;width:auto;height:auto;max-height:calc(100dvh - var(--ph-tb))}
+html.ph-p #dkCard,html.ph-p #dkTrade,html.ph-p #dkOpp{top:auto;left:0;right:0;bottom:0;width:auto;height:auto;max-height:calc(100dvh - var(--ph-tb))}
 html.ph-l #dkCard,html.ph-l #dkOpp{top:0;bottom:0;right:0;left:auto;width:var(--ph-rail);height:auto;max-height:none;border-radius:14px 0 0 14px;transform:translateX(105%);padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 html.ph-l #dkCard.on,html.ph-l #dkOpp.on{transform:none}
 html.ph .gx-drawer-body{padding:8px 10px 12px;font-size:15px}

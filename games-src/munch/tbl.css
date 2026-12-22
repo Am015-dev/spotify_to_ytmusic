@@ -371,3 +371,22 @@ html:not(.ph) .mine .hand{gap:14px}
 html:not(.ph) .mine .hand .card,html:not(.ph) .mine .hand .card:hover{rotate:0deg;translate:0 0}
 /* phone: the Lessons pill never floats over the action bar; Lessons lives in the Menu there */
 html.ph-p .gxst-q.gxst-qfix{display:none!important}
+
+/* trade: item tiles in rows, the deal in one line */
+.trade h3{margin:10px 0 6px}.trr{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 10px}
+.trn{flex:0 0 100%;font-weight:700}.trn small{margin-left:8px;font-weight:400;font-size:14px}
+.tri{width:104px;min-height:44px;padding:5px;border:2px solid #7a5a34;border-radius:10px;background:#f6e7c4;color:#2b1a0c;font:inherit;font-size:14px;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.tri b{font-size:14px}.tri.on{background:#ffd86b;border-color:#fff3d2;box-shadow:0 0 0 3px #b8430f}.tri.gift{justify-content:center;border-style:dashed}
+.tra{display:block;width:100%;height:58px;border-radius:6px;overflow:hidden}.tra>*{width:100%;height:100%;object-fit:cover;display:block}
+.trade .btn.primary{justify-content:center;text-align:center}.trs{margin:10px 0;font-weight:700;font-size:16px}.trade>.btn{width:100%}
+/* phone, in a fight: the two decks step aside, so the monster's whole text fits on its card */
+html.rd.rd.rd.ph-p .felt:has(>.arena>.vs){grid-template-columns:0 minmax(0,1fr) 0!important}html.rd.rd.rd.ph-p .felt:has(>.arena>.vs)>.pile{visibility:hidden}
+html.rd.rd.rd.ph-p .arena .row.mons .card.stg{--w:min(100%,340px)!important;width:min(100%,340px)!important}
+/* phone: Run, Help and a third way out (bribe, charm, shoo) share one row */
+html.rd.rd.ph-p #prompt:has(.fbtns~.acts.main){flex-flow:row wrap!important;gap:0 6px}html.rd.rd.ph-p #prompt:has(.fbtns~.acts.main)>*{flex:0 0 100%}
+html.rd.rd.ph-p #prompt:has(.fbtns~.acts.main)>.fbtns{flex:2 1 0!important;min-width:0}html.rd.rd.ph-p #prompt .fbtns~.acts.main{flex:1.3 1 0!important;min-width:0}
+html.rd.rd.ph-p #prompt:has(.fbtns~.acts.main) .btn{padding:4px 6px!important;font-size:14px!important;white-space:normal!important;line-height:1.1!important}
+/* laptop, many items in play: more room and no set names on the chips, so my mat stays low and the table keeps its height */
+@media (min-width:1700px){html.rd.rd:not(.ph) .mine .gear{max-width:900px}}
+html.rd.rd:not(.ph) .mine .gear:has(.gchip:nth-of-type(4)) .gchip .xr{display:none}
+html body .gx-bar h1 span{font-family:inherit!important}
