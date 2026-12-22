@@ -289,11 +289,14 @@ function fitLabels() {
   L.lbl.querySelectorAll('.lab').forEach(function (t, i) {
     var c = D.CITIES[i], p = LPOS[c.id], hw = t.getComputedTextLength() / 2 + 3, x = Math.max(v.x + hw, Math.min(v.x + v.w - hw, p.x));
     t.setAttribute('x', x);
-    t.style.visibility = c.x < v.x || c.x > v.x + v.w || under(x, p.y, hw, 10) ? 'hidden' : '';
+    t.style.visibility = c.x < v.x || c.x > v.x + v.w || p.y - 12 < v.y || p.y + 12 > v.y + v.h || under(x, p.y, hw, 10) ? 'hidden' : '';
   });
   L.provs.querySelectorAll('.prov').forEach(function (g) {
     var id = g.getAttribute('data-p'), p = PPOS[id];
-    g.style.visibility = !g.classList.contains('glow') && under(p.x, p.y, g.getBBox().width / 2, 16) ? 'hidden' : '';
+    // a sign near the edge slides in and stays whole; one that would slide over its neighbours (or lies outside the view) is not drawn; a region I can tap may slide further
+    var gw = plaqueW(D.PROVS.filter(function (x) { return x.id === id; })[0]) / 2 + 4, q = { x: Math.max(v.x + gw, Math.min(v.x + v.w - gw, p.x)), y: Math.max(v.y + 20, Math.min(v.y + v.h - 20, p.y)) }, glow = g.classList.contains('glow'), off = Math.abs(q.x - p.x) > (glow ? 60 : 12) || Math.abs(q.y - p.y) > (glow ? 24 : 12);
+    g.setAttribute('transform', 'translate(' + (off ? p : q).x.toFixed(1) + ' ' + (off ? p : q).y.toFixed(1) + ')');
+    g.style.visibility = off || !glow && under(q.x, q.y, gw, 16) ? 'hidden' : '';
   });
 }
 // how much of the board the action bar covers when it needs two rows
@@ -393,11 +396,17 @@ function renderStore() {
   $('#store').innerHTML = h;
 }
 function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+// a played card leaves its place empty: the others lie still until my turn is over or cards come back (the played pile waits too)
+function handPlaces(p, pi) {
+  var S = UI.places, k = G.turn + ':' + pi; if (!S || S.k !== k || p.hand.some(function (id) { return S.ids.indexOf(id) < 0; })) S = UI.places = { k: k, ids: p.hand.slice(), pile: p.disc.length > 0 };
+  return S;
+}
 function renderHand() {
   var pi = UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0, p = G.pl[pi], t = targets(), h = '', hd = $('#hand'), sl = hd.scrollLeft;
   var hintI = UI.hint && UI.learn && UI.hint.t === 'play' ? UI.hint.i : -1;
-  p.hand.forEach(function (id, i) { h += cardHTML(id, (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i ? 'hint' : ''), 'data-i="' + i + '"'); });
-  if (p.disc.length) h += '<button type="button" class="pile" id="pileb" aria-label="Played cards"><b>' + p.disc.length + '</b>played</button>';
+  var P = handPlaces(p, pi);
+  P.ids.forEach(function (id) { var i = p.hand.indexOf(id); if (i < 0) h += '<span class="cd gap"></span>'; else h += cardHTML(id, (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i ? 'hint' : ''), 'data-i="' + i + '"'); });
+  if (P.pile && p.disc.length) h += '<button type="button" class="pile" id="pileb" aria-label="Played cards"><b>' + p.disc.length + '</b>played</button>';
   hd.innerHTML = h; fanHand(); hd.scrollLeft = sl;
   var s = hd.querySelector('.cd.sel'); if (s) { var r = s.getBoundingClientRect(), q = hd.getBoundingClientRect(); if (r.right > q.right) hd.scrollLeft += r.right - q.right + 6; else if (r.left < q.left) hd.scrollLeft -= q.left - r.left + 6; }
 }

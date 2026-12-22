@@ -25,7 +25,7 @@ and at the bottom sleeps a red dragon on its hoard. Everybody wins or loses toge
 Hits: d20 + bonus against the armour class. Beaten monsters give a treasure (one per turn) and lie in our experience pile. 5 experience cancel an encounter;
 5 experience with a natural 20 make a hero level 2. A hero at 0 hit points uses a healing surge at the start of his turn; two surges for all; none left = lost.
 
-## Parts and shared ids (data.js and art.js use exactly these)
+## Parts and shared ids (data.js and the pictures use exactly these)
 - Heroes: `cleric`, `fighter`, `paladin`, `rogue`, `wizard` (own names, faces and voices; different build, age and temper).
 - Monsters, three figures each: `newt` (small lizard trapper), `archer` (tusked archer), `brute` (tusked club swinger), `cultist` (hooded dragon worshipper),
   `digger` (deep dwarf guard), `jelly` (floating, tentacles), `murmur` (slime of many mouths), `fiend` (ember soldier with a blade), `bear`, `viper`.
@@ -36,14 +36,13 @@ Hits: d20 + bonus against the armour class. Beaten monsters give a treasure (one
 
 ## Files
 `hoardbreakers/src/`: `data.js` (ids, numbers, texts), `engine.js` (node-safe, one JSON state, no drawing), `ai.js` (companion heroes), `table.js` + `table.css` (the
-screen), `first.js` (staged first game), `scn.js`, `dev.js` (GXDEV_ACT as in the other games), `art.js` (all drawing). `build.py` as in vinegrave; register the slug
+screen), `first.js` (staged first game), `scn.js`, `dev.js` (GXDEV_ACT as in the other games), the pictures (see ART-BIBLE.md). `build.py` as in vinegrave; register the slug
 `hoardbreakers` in scripts/build-all.py. NOT on the shelf (games/index.html) and no files under games/ until the owner says yes.
 
-`art.js` gives SVG strings with a transparent ground, all in one style and light:
+The picture files give SVG strings with a transparent ground, all in one style and light:
 `HBART.hero(id, pose)`, `HBART.monster(id, pose)`, `HBART.villain(id, pose)` (standing figures on a base, feet at the bottom centre; poses `stand`, `strike`, `hurt`,
 `down`), `HBART.face(id)` (portrait), `HBART.tile(t)` (one tile seen from above at a slight angle, from its data: exits, walls, pillars, mark, arrow),
 `HBART.card(kind, id)` (picture of a card), `HBART.back(kind)`, `HBART.d20(n)`, `HBART.token(id)`, `HBART.world()` (the cave around the board), `HBART.title()`.
-An owner's picture `art/<id>.webp` wins over the drawing when it exists.
 
 ## Order of work
 1. Slice (first thing the owner sees): one hero of mine plus one companion, first adventure, staged first game, both of his sizes, rich as the journey map.
