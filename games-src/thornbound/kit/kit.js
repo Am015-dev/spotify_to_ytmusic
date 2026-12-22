@@ -814,7 +814,7 @@ TB.map = function (opts) {
     s += '<rect x="2" y="3" width="' + sw + '" height="' + sh + '" rx="5" fill="#000" opacity=".5"/>';
     s += '<g class="tb-slotcard">';
     if (st.faceDown !== false && !st.card && st.value == null) s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.main + '" stroke="' + P.dark + '" stroke-width="1.5"/><g transform="translate(' + sw / 2 + ' ' + sh / 2 + ') scale(.7)">' + emblem(f, P.glyph) + '</g>' + (opts.backs && opts.backs[f] ? '<image href="' + opts.backs[f] + '" x="4" y="4" width="' + (sw - 8) + '" height="' + (sh - 8) + '" preserveAspectRatio="xMidYMid slice"/>' : '');
-    else { // a card you can read: its number on top, its picture below (the faction cloth and emblem until the picture is there); 3 px frame in the faction colour
+    else { // a card you can read: its number on top, its picture below (or the faction cloth), framed in the faction colour
       var v = st.card ? st.card.value : st.value, iu = IMG[(st.card && st.card.img) || st.img], pw = sw - 6, ph = sh - 33;
       s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="' + P.paper + '"/>';
       if (iu) s += '<image href="' + iu + '" x="3" y="30" width="' + pw + '" height="' + ph + '" preserveAspectRatio="xMidYMid slice"/>';
@@ -906,7 +906,7 @@ TB.map = function (opts) {
     pulse: function (id) { var g = locEls[id]; if (!g) return Promise.resolve(); var ring = g.querySelector('.tb-ring'); return anim(ring, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1.15)' }, { opacity: 0, transform: 'scale(1.4)' }], 900, 'ease-out'); },
     /* revealSlots(loc, [{seat, card:spec, value, winner}], */
     revealSlots: function (loc, entries, o) {
-      o = o || {}; var g = locEls[loc], p = S.pos[loc], p0 = Promise.resolve(), fx = g.querySelector('.tb-lfx');
+      o = o || {}; var g = locEls[loc], p = S.pos[loc], p0 = Promise.resolve(), fx = g._fx || g.querySelector('.tb-lfx');
       fx.innerHTML = '<g transform="translate(0 -4)" opacity="0">' + tokenInner('clash') + '</g>'; var mk = fx.firstChild;
       p0 = anim(mk, [{ opacity: 0, transform: 'translate(0,-4px) scale(.3)' }, { opacity: 1, transform: 'translate(0,-4px) scale(1.2)' }], 360, 'ease-out').then(function () { mk.setAttribute('opacity', '1'); });
       entries.forEach(function (en, k) {
@@ -927,7 +927,7 @@ TB.map = function (opts) {
         return wait(300);
       });
     },
-    resetReveal: function (loc) { var g = locEls[loc]; if (g) g.querySelector('.tb-lfx').innerHTML = ''; players.forEach(function (p, si) { var st = (S.slots[loc] || {})[si]; if (st) { st.winner = false; st.loser = false; drawSlot(loc, si); } }); },
+    resetReveal: function (loc) { var g = locEls[loc]; if (g) (g._fx || g.querySelector('.tb-lfx')).innerHTML = ''; players.forEach(function (p, si) { var st = (S.slots[loc] || {})[si]; if (st) { st.winner = false; st.loser = false; drawSlot(loc, si); } }); },
     destroy: function () { if (svg.parentNode) svg.parentNode.removeChild(svg); }
   };
   api.setLocations(opts.locations || TB.defaultLocations(10));

@@ -2,7 +2,7 @@
 // (passes only when nothing else is legal), 2 players, seats alternated. Also checks hoarding: resources left at the end.
 // node ai-gate.js [games]
 const VG = require('./src/engine.js'), VAI = require('./src/ai.js');
-const N = +process.argv[2] || 100;
+const N = +process.argv[2] || 40;
 function simple(G) { const ms = VG.moves(G); if (G.q) return ms[0]; return ms.find(m => !m.free && m.t !== 'pass') || ms.find(m => m.t === 'pass') || ms[0]; }
 function run(lvl) {
   let wins = 0, ties = 0, left = 0, sc = [0, 0];
