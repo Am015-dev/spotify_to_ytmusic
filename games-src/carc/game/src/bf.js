@@ -3,10 +3,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#c8372d','#2d62b8','#e2ae22','#3b8a45','#34323b','#a064c0'];
 const MINC=30,MAXC=118;// cell size in screen pixels
-const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog'};
+const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
 Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{},mp:{},fxSeen:0,view:{s:.4,x:0,y:0},camp:null,first:false,moved:false,
-  legal:[],rots:[],figs:[],ov:[],setup:{rivals:1,lv:'easy',river:false,ic:false,tb:false},tween:0,overT:0,lastKey:null,humanTurns:0});
+  legal:[],rots:[],figs:[],ov:[],setup:{rivals:1,lv:'easy',river:false,ic:false,tb:false,abb:true},tween:0,overT:0,lastKey:null,humanTurns:0});
 try{UI.first=localStorage.getItem('rv_seen')!=='1';UI.speed=localStorage.getItem('rv_fast')==='1'?3:1}catch(e){}
 const human=()=>G&&G.pl.some(p=>p.human);
 // Addendum 7: PLAY is clean; HINTS (top-bar toggle, off by default) turns on previews, badges, ratings and the bulb; the coached game always teaches
@@ -17,17 +17,17 @@ const seatName=p=>p.human&&G.pl.filter(q=>q.human).length===1?'You':p.nm;
 function say(t,tn,rc){const el=$('#status');const p=UI.step&&!myTurn()?P(UI.step.p):G&&G.cur&&!G.over?P(G.cur.p):null;el.style.setProperty('--c',p?PCOL[p.i]:'#e0a83a');
   el.innerHTML=(tn?`<b class="tn">${p?fi('meeple',p.i):'<i class="tdot"></i>'}${esc(tn)}</b>`:'')+`<span class="ins">${esc(t)}</span>`+(rc?`<span class="rc">${esc(rc)}</span>`:'');el.classList.toggle('mine',myTurn());{const sr=$('#srlive'),tx=(tn&&!(UI.step&&!myTurn())?tn+'. ':'')+t;if(sr&&sr.textContent!==tx)sr.textContent=tx}if(G)try{spreadFigs();keepPops();layoutTags();layoutFlabs()}catch(e){}}
 // rival steps: a short caption per step (what it drew, where it put it, what it claimed, what it scored), shown ~1.4 s each
-function lastFig(){for(const e of G.log.slice(0,8)){const m=e.t.match(/^(.+?) (?:sets|puts) a .*on the (\w+)\.$/);if(m)return {nm:m[1],ty:m[2],p:G.pl.findIndex(p=>p.nm===m[1])}}return null}
+function lastFig(){for(const e of G.log.slice(0,8)){const m=e.t.match(/^(.+?) (?:sets|puts) an? .*on the (\w+)\.$/);if(m)return {nm:m[1],ty:m[2],p:G.pl.findIndex(p=>p.nm===m[1])}}return null}
 function readMs(t){return 4000+Math.ceil(String(t).split(/\s+/).length/10)*1000}
 function capSet(t,ms,score,intro,step){UI.capQ=UI.capQ||[];ms=step?Math.round((ms||1500)/(UI.speed||1)):Math.max(readMs(t),ms||0);UI.capQ.push({t,ms,score:!!score,intro:!!intro});if(!UI.capCur)capNext()}
 function capNext(){const n=(UI.capQ||[]).shift();clearTimeout(UI.capT);if(!n){UI.cap=null;UI.capCur=0;if(G)try{renderStatus()}catch(e){}return}
   UI.cap={t:n.t,score:n.score,intro:n.intro,until:Date.now()+n.ms};UI.capCur=1;if(G&&G.cur)try{renderStatus()}catch(e){}UI.capT=setTimeout(capNext,n.ms)}
 function capRemain(){if(!UI.capCur)return 0;return Math.max(0,(UI.cap?UI.cap.until-Date.now():0)+(UI.capQ||[]).reduce((a,q)=>a+q.ms,0))}
 function capNow(){return UI.cap&&Date.now()<UI.cap.until?UI.cap.t:''}
-const FEATW={C:'town',R:'road',M:'priory',F:'field'};
-function scoreCap(d,final){const F=G.fd[d.r];const ty=F?FEATW[F.ty]:'feature',n=F&&F.ty!=='M'?(F.tiles||[]).length:0;
+const FEATW={C:'town',R:'road',M:'priory',F:'field',G:'garden'},isRing=F=>!!F&&(F.ty==='M'||F.ty==='G');
+function scoreCap(d,final){const F=G.fd[d.r];const ty=F?FEATW[F.ty]:'feature',n=F&&!isRing(F)?(F.tiles||[]).length:0;
   const ws=d.win&&d.win.length?d.win:[d.by||0],nm=ws.length>2?ws.length+' players':ws.length===2?(ws.some(i=>P(i).human)?'You both':'Both'):who(ws[0]);   // a shared score stays short
-  const why=F&&F.ty==='F'?`field, ${d.n||d.pts/3|0} town${(d.n||d.pts/3|0)===1?'':'s'}`:F&&F.ty==='M'?(d.pts>=9?'full priory':'unfinished priory'):`${final?'unfinished ':'finished '}${ty}, ${n} tile${n===1?'':'s'}`;
+  const why=F&&F.ty==='F'?`field, ${d.n||d.pts/3|0} town${(d.n||d.pts/3|0)===1?'':'s'}`:isRing(F)?d.early?'abbot called home':(d.pts>=9?'full ':'unfinished ')+ty:`${final?'unfinished ':'finished '}${ty}, ${n} tile${n===1?'':'s'}`;
   return `${nm} +${d.pts}: ${why}`}
 // ---------- view: world units are 100 per tile; the world div is translated and scaled ----------
 const boardEl=()=>$('#board');
@@ -182,11 +182,11 @@ function updateGhost(){const old=$('#ghost');if(old)old.remove();if(!hintOn()||!
     else{const [wx,wy]=spotWorld(G.cur.k,UI.hintFig.l);const b=UI.figs.find(q=>q._m.k===UI.hintFig.k&&q._m.l===UI.hintFig.l);if(b)b.classList.add('hintspot');showGhost(wx,wy,null,null,b?b._o.dx:0)}}}
 // ---------- top strip, hand, status ----------
 function renderTop(){const el=$('#seats'),cur=UI.step&&!myTurn()?UI.step.p:sideToAct();el.dataset.n=G.pl.length;el.innerHTML=G.pl.map(p=>{const s=p.sup,wait=UI.show?goneFrom().filter(([,e])=>e._f.p===p.i&&e._f.k==='f').length:0;   // followers whose walk home has not been shown yet
-    return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}</span></div>`}).join('');
+    return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${s.abb?fi('abbot',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}</span></div>`}).join('');
   $('#left').innerHTML=`<i class="pile"></i><svg class="plain" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span class="lt"><b>${tilesLeft()}</b><small>tiles</small></span>`;renderMats()}
 // wide screens: a player mat on each side of the board (you left, rivals right) with the pieces still in hand and the points by kind
 function renderMats(){if(innerWidth<1200||UI.show&&$('#matL').firstChild)return;const me=Math.max(0,G.pl.findIndex(p=>p.human)),n=G.pl.length-1;
-  const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q])+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,all[q]-s[q]))).join('');   // a faded slot = that piece is on the board
+  const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig'],['abbot','abb']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q]||0)+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,(all[q]||0)-(s[q]||0)))).join('');   // a faded slot = that piece is on the board
     return `<section class="mat" style="--c:${PCOL[p.i]}"><div class="mhead"><img src="${rivalPic(p)||MEDIA+'camp-tamsin.webp'}" alt=""><h2>${esc(who(p.i))}</h2></div><h3>Followers</h3><div class="mset">${set}</div><dl>${[['road','Roads'],['town','Towns'],['priory','Priories']].concat(G.over?[['field','Farms']]:[],G.ex.tb&&G.over?[['goods','Goods']]:[]).map(([k,l])=>`<div><dt>${l}</dt><dd>${v(k)}</dd></div>`).join('')}</dl></section>`};
   $('#matL').innerHTML=mat(G.pl[me]);const r=$('#matR');r.dataset.n=n;r.innerHTML=G.pl.filter(p=>p.i!==me).map(mat).join('')}
 // feedback: a tile lands with a thud + dust ring; a follower pops, then hops home to its owner's chip
@@ -209,7 +209,7 @@ function renderHand(){const h=$('#hand');
     b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`;let hp=$('#hplace');const want=!!(UI.sel&&myTurn('place'));h.classList.toggle('hassel',want);
     if(want&&!hp){hp=document.createElement('button');hp.id='hplace';hp.type='button';hp.textContent='Place here';hp.addEventListener('click',()=>{if(UI.sel)placeAt(UI.sel.x,UI.sel.y)});h.appendChild(hp)}else if(!want&&hp)hp.remove()}
   else if(G.step==='fig'){UI.handKey=null;
-    if(myTurn()){const s=P(G.cur.p).sup,can=new Set(figMoves(G.cur.p).map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}</div><button id="hskip">Skip</button>`;$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
+    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,can=new Set(figMoves(G.cur.p).map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}}
 function holdFig(k){if(UI.figK===k||!myTurn('fig'))return;UI.figK=k;sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
 // ---------- drag the real tile from the tray onto a glowing square (a tap still turns it) ----------
@@ -234,7 +234,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='place'&&UI.prev)t=UI.prev.t;
     else if(me&&G.step==='place'&&UI.sel){let l='';try{l=prevCalc(UI.sel.x,UI.sel.y,UI.sel.r).line}catch(e){}t=(hintsOn()&&l&&!/^Nothing/.test(l)?l+' ':'')+'Place here, or turn the tile.'}
     else if(me&&G.step==='place'){const f=G.pl[G.cur.p].sup.f;t=(G.cur.bonus?'Extra turn! Place your tile.':isRiver(G.cur.t)?'Place it to continue the river.':'Place it on a yellow square.')+(f===0?' No followers left: just the tile.':f===1?' Last follower in hand.':'')}
-    else if(me)t=`Add a ${FIGN[UI.figK]||'follower'}, or Skip.`;
+    else if(me)t=!UI.figs.length?'Call your abbot home, or Skip.':UI.figK==='abb'?'Add your abbot, or Skip.':`Add a ${FIGN[UI.figK]||'follower'}, or Skip.`;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
@@ -261,13 +261,14 @@ function onGlow(x,y){if(UI.moved||!myTurn('place'))return;if(!isLegal({act:'plac
 function placeAt(x,y){if(!myTurn('place'))return;{const gc=$('#goal');if(gc)gc.remove()}const m={act:'place',x,y,r:UI.rot};if(!isLegal(m,sideToAct()))return;if(!tutGate({what:'place',x,y}))return;UI.sel=null;UI.hint=null;UI.humanTurns++;pvHide();buzz(14);ratingBegin(x,y,UI.rot);performMove(m,sideToAct())}
 function onFig(m){if(UI.moved||!myTurn('fig'))return;if(!tutGate({what:'fig',k:m.k,l:m.l}))return;UI.hintFig=null;ratingFig(m);buzz(10);const k=G.cur.k;performMove(m,sideToAct());ratingEnd();markSeen();camArea(k)}
 function onSkip(){if(!myTurn('fig'))return;if(!tutGate({what:'skip'}))return;UI.hintFig=null;ratingFig(null);const k=G.cur.k;performMove({act:'skip'},sideToAct());ratingEnd();markSeen();camArea(k)}
+function onAbbot(){if(!myTurn('fig'))return;UI.hintFig=null;ratingFig(null);const k=G.cur.k;performMove({act:'abb'},sideToAct());ratingEnd();markSeen();camArea(k)}   // my abbot comes home early and scores what stands around him
 function buzz(ms){try{if(navigator.vibrate&&!UI.sim)navigator.vibrate(ms)}catch(e){}}
 function markSeen(){if(UI.first&&UI.humanTurns>=2){UI.first=false;try{localStorage.setItem('rv_seen','1')}catch(e){}}}
 // ---------- computer turns: show its tile, then place, then the follower, each about half a second ----------
 function aiAct(){UI.aiT=0;if(!G||G.over||UI.aiFly)return;const s=sideToAct();if(s<0||P(s).human)return;const m=aiMove(s);if(!m)return;
   if(showOn()){showAI(m,s);return}
   const r=performMove(m,s);if(!r.success)console.error('ai move failed',r.error)}
-function schedAI(){if(UI.aiT||!G||G.over)return;const s=sideToAct();if(s<0||P(s).human)return;const on=showOn();if(on&&G.step==='place')showCap(s,`${who(s)} draws a tile.`);UI.aiT=setTimeout(aiAct,on?pace(1300):Math.max((G.step==='place'?AIDELAY:AIDELAY*1.1)/UI.speed,capRemain()))}
+function schedAI(){if(UI.aiT||!G||G.over)return;const s=sideToAct();if(s<0||P(s).human)return;const on=showOn();if(on&&G.step==='place')showCap(s,G.turn===1&&G.log.some(l=>/drawn to start/.test(l.t))?`${who(s)} was drawn to start.`:`${who(s)} draws a tile.`);UI.aiT=setTimeout(aiAct,on?pace(1300):Math.max((G.step==='place'?AIDELAY:AIDELAY*1.1)/UI.speed,capRemain()))}
 function aiNow(){if(hurry())return;if(UI.capQ&&UI.capQ.length)UI.capQ.length=0;if(UI.aiT){clearTimeout(UI.aiT);aiAct()}}
 // ---------- effects: scores light up the feature and fly to the seat chip ----------
 function playFx(){const list=UI.fx.slice(UI.fxSeen);UI.fxSeen=UI.fx.length;let n=0;
@@ -285,7 +286,7 @@ function rvTrack(f){const R=UI.rv;
   else if(f.t==='score'){const d=f.x,w=d.win&&d.win.length?d.win:[d.by];if(w.includes(R.p))R.pts+=d.pts}}
 function rvFlush(){const R=UI.rv;UI.rv=null;if(!R||!R.ty||!G)return;const nm=who(R.p);   // R9: a long story name ("The Sable Baron") keeps the caption to 8 words
   const line=`${nm} placed a ${R.ty}${R.fig?' and a '+R.fig:''}${R.pts?': +'+R.pts:'.'}`;UI.rvLine=line;if(!showOn())capSet(line,3400,false,true,true)}
-function featCells(r){const F=G.fd[r];if(!F)return [];if(F.ty==='M')return [[F.x,F.y]];return (F.tiles||[]).map(unkey)}
+function featCells(r){const F=G.fd[r];if(!F)return [];if(isRing(F))return [[F.x,F.y]];return (F.tiles||[]).map(unkey)}
 function scorePop(d,final){if(!G)return;const cells=featCells(d.r);if(!cells.length)return;sfx('score');
   for(const [x,y] of cells){const e=UI.tl[key(x,y)];if(e){e.classList.remove('lit');void e.offsetWidth;e.classList.add('lit')}}
   const cx=cells.reduce((a,c)=>a+c[0],0)/cells.length+.5,cy=cells.reduce((a,c)=>a+c[1],0)/cells.length+.5;
@@ -328,7 +329,7 @@ function showStart(){closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame
   $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${tutFirst()?tutBtn('btn alt'):''}<button class="btn big" data-a="play">Play vs computer</button>
     <button class="btn alt" data-a="story">Story</button>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${tutFirst()?'':tutBtn('btn alt')}
     <div class="opts">${chips('rivals',[[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals']])}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
-    <div class="opts">${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div></div></div>`;
+    <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div><p class="sub xn">Abbot: 1 figure each, 8 gardens. More tiles: River 12, Taverns 18, Merchants 24.</p></div></div>`;
   const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else o[b.dataset.t]=!o[b.dataset.t];showStart()});
   m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};
   const c=m.querySelector('[data-a=cont]');if(c)c.onclick=loadSaved}
@@ -342,7 +343,7 @@ function menuAway(e){if(!e.target.closest('#menu,#menubtn'))closeMenu()}
 function closeMenu(){const d=$('#menu');if(d)d.remove();document.removeEventListener('pointerdown',menuAway,true);if(d)hlpAfter()}
 function closeWin(){const m=$('#modal');if(m&&m.querySelector('.card[data-win]'))m.innerHTML=''}
 function openWin(label,body){closeMenu();$('#modal').innerHTML=`<div class="scrim" data-win-scrim><div class="card drawer" data-win role="dialog" aria-label="${label}"><button type="button" class="winx" aria-label="Close ${label}" data-a="x">&times;</button><h2>${label}</h2>${body}</div></div>`;const sc=$('#modal .scrim');sc.addEventListener('click',e=>{if(e.target===sc||e.target.closest('[data-a=x]'))closeWin()})}
-function showRules(){openWin('How to play','<p class="raim">Score the most points by finishing roads and towns.</p><ul><li>Draw a tile. Turn it and lay it so edges match.</li><li>Then put a follower on a road, town, priory or field.</li><li>Or skip and keep your follower.</li><li>Finish a road or town. Its owner scores and the follower goes home.</li><li>A priory with eight tiles around it scores 9.</li><li>At the end, a farmer scores 3 per finished town.</li><li>Most followers on a road, town or field takes its points.</li><li>Equal followers: each scores in full.</li><li>A tile that fits nowhere is swapped for a new one.</li><li>Most points wins.</li></ul>')}
+function showRules(){openWin('How to play','<p class="raim">Score the most points by finishing roads and towns.</p><ul><li>Draw a tile. Turn it and lay it so edges match.</li><li>Then put a follower on a road, town, priory or field.</li><li>Or skip and keep your follower.</li><li>Finish a road or town. Its owner scores and the follower goes home.</li><li>A priory with eight tiles around it scores 9.</li><li>With the abbot: a garden scores like a priory, but only an abbot may stand there. On a turn without a new follower you may call him home. He scores 1 for his tile and 1 for each tile around it.</li><li>Who starts is drawn.</li><li>At the end, a farmer scores 3 per finished town.</li><li>Most followers on a road, town or field takes its points.</li><li>Equal followers: each scores in full.</li><li>A tile that fits nowhere is swapped for a new one.</li><li>Most points wins.</li></ul><h3>What is left out</h3><p>The base game, the river, the abbot and the first two big expansions are in. The later published expansions are not. Names, pictures, story and chapter twists are ours.</p>')}
 function youSay(t){const p=G.pl.filter(q=>q.human);if(p.length!==1)return t;const n=p[0].nm;return t.replace(new RegExp(n+' (draw|place|put|score|take|win)s\\b','g'),'You $1').replace(new RegExp('(^|\\. )'+n+'’s','g'),'$1Your').split(n).join('You')}
 function showLog(){const L=(G&&G.log||[]).slice(0,40);openWin('Diary',L.length?`<ul class="dlog">${L.map(e=>{const p=G.pl.find(q=>e.t.startsWith(q.nm));return `<li>${p?fi('meeple',p.i):'<i></i>'}<span>${esc(youSay(e.t))}</span></li>`}).join('')}</ul>`:'<p class="raim">Nothing has happened yet.</p>')}
 // ---------- new game / continue ----------
@@ -350,7 +351,7 @@ function beginGame(o){UI.lesson=!!(o&&o.lesson);UI.camp=o&&o.camp?o.camp:null;if
 function showGoal(){const o=$('#goal');if(o)o.remove();return;if(UI.coach||UI.tut||UI.sim||!G||!human()||/[?&]scn=/.test(location.search))return;const d=document.createElement('section');d.id='goal';d.setAttribute('aria-label','Goal');
   d.innerHTML='<h2>How you win</h2><p class="gwin">Have the most points when the last tile is laid.</p><ul><li>Put a follower on a road, town or priory.</li><li>Finish it, and you score. Towns pay double.</li><li>Farmers in fields score at the very end.</li></ul><button type="button" id="goalok">Got it, start</button>';
   $('#app').appendChild(d);$('#goalok').addEventListener('click',()=>d.remove())}
-function setupOpts(){const s=UI.setup,np=1+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i?'ai':'human');return {np,seats,lv:seats.map(()=>s.lv),ex:{river:s.river,ic:s.ic,tb:s.tb}}}
+function setupOpts(){const s=UI.setup,np=1+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i?'ai':'human');return {np,seats,lv:seats.map(()=>s.lv),draw:true,ex:{river:s.river,ic:s.ic,tb:s.tb,abb:s.abb}}}
 function resetUI(){stopShow();UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
 function loadSaved(){const g=savedGame();if(!g)return;resetUI();G=g;UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);schedAI()}
 // ---------- gestures: drag to move, pinch / wheel to zoom, tap during a computer turn to speed it up ----------

@@ -49,8 +49,16 @@ function jobView(i) {
   const more = d.k === 'pred' && t.pn >= 0 ? h('p', 'Prediction: ' + (d.open || G.phase === 'over' || ctlSeat(t.owner) === viewSeat() ? (t.pn === -2 ? 'secret' : t.pn) : 'secret')) : null;
   return h('div.dbox.jview', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Job card' },
     h('small', who + (st > 0 ? ' \u00b7 done' : st < 0 ? ' \u00b7 failed' : '') + ' \u00b7 difficulty ' + jobDiff(i)),
-    h('h3', jobText(i)), h('p.ex', h('b', 'Example: '), exampleFor(d)), h('p.sm', hintFor(d)), more, why ? h('p.why', why) : null,
+    h('h3', jobText(i)), talkRow(i), h('p.ex', h('b', 'Example: '), exampleFor(d)), h('p.sm', hintFor(d)), more, why ? h('p.why', why) : null,
     h('div.cbtns', can ? h('button.btn.go', { 'data-a': 'takejob', 'data-i': i, type: 'button' }, 'Take this job') : null, h('button.btn' + (can ? '.alt' : '.go'), { 'data-a': 'jobback', type: 'button' }, 'Back')));
+}
+// open briefing: say that you would like this job, or ask a partner to take it (talk about jobs only, it binds nobody)
+function talkRow(i) {
+  const t = G.tasks[i], v = viewSeat(); if (!LD.talking(G) || t.owner >= 0 || v < 0 || hotSeat() || !LD.isDiver(G, v)) return null;
+  const mine = t.want && t.want[v] === 1, row = h('div.talk');
+  if (LD.canTake(G, v, i)) row.append(h('button.btn.alt', { 'data-a': 'wish', 'data-i': i, 'data-v': mine ? 0 : 1, type: 'button' }, mine ? 'I changed my mind' : 'I would like this one'));
+  if (!isClient()) for (const p of G.players) if (p.ai && !p.helper && LD.canTake(G, p.seat, i)) { const w = t.want && t.want[p.seat]; row.append(h('button.btn.alt', { 'data-a': 'askjob', 'data-i': i, 'data-v': p.seat, type: 'button', disabled: t['asked' + p.seat] ? '' : null }, w === 2 ? p.name + ' takes it' : t['asked' + p.seat] ? p.name + ' would rather not' : 'Ask ' + p.name)); }
+  return row;
 }
 // one sentence that shows the job being met, built from the job's own data
 function exampleFor(d) {
@@ -132,10 +140,11 @@ function showResult() {
     const st = R.tasks[i], det = R.det && R.det[i], nb = ok || st > 0 ? '' : st < 0 ? (det || 'It could not be met before the dive ended.') : 'Not finished. The dive ended first.';
     box.append(h('div.rjob' + (st > 0 ? '.ok' : st < 0 ? '.bad' : '.open'), h('span.mk', { html: st > 0 ? KIT.iconSVG('tick', 24) : st < 0 ? KIT.iconSVG('cross', 24) : '<svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12H18"/></svg>' }), h('span', h('b', pname(t.owner) + ': '), jobText(i), nb ? h('small.why', nb) : null)));
   });
-  if (!ok) box.append(h('p.sm', 'The red cross marks the job that broke. Grey jobs were still open.'));
+  if (LD.noJobs(m)) box.append(h('div.rjob' + (ok ? '.ok' : '.bad'), h('span.mk', { html: KIT.iconSVG(ok ? 'tick' : 'cross', 24) }), h('span', h('b', 'The rule: '), ruleShort(m), ok ? h('small.why', 'It held to the last trick.') : null)));
+  else if (!ok) box.append(h('p.sm', 'The red cross marks the job that broke. Grey jobs were still open.'));
   if (m.kind === 'log') {
     if (ok) { const n = p.done[m.id]; box.append(h('p', 'Logged: dive ' + m.id + ' done in ' + n + ' attempt' + (n === 1 ? '' : 's') + (p.flare[m.id] ? ' (the flare counts one).' : '.'))); }
-    else box.append(h('p.sm', 'Attempts on this dive: ' + (p.tries[m.id] || 0) + '. Stuck from the start? Try new jobs.'));
+    else box.append(h('p.sm', 'Attempts on this dive: ' + (p.tries[m.id] || 0) + (LD.noJobs(m) ? '.' : '. Stuck from the start? Try new jobs.')));
   } else if (m.kind === 'deep' && ok) box.append(h('p', 'Deep dive ' + m.d + ' complete. The next one is difficulty ' + (m.d + 1) + '.'));
   if (UI.camp && typeof GXC !== 'undefined' && GXC.active()) { campResult(box, ok); rs.append(box); snd(ok ? 'win' : 'lose'); return; }
   if (UI.mode === 'descent') { descResult(box, ok); rs.append(box); snd(ok ? 'win' : 'lose'); return; }
@@ -147,8 +156,8 @@ function showResult() {
     else if (host && m.kind === 'deep') bt.append(h('button.btn.go', { 'data-a': 'nextdive', type: 'button' }, 'Next: deep dive ' + (m.d + 1)));
     else if (host) bt.append(h('button.btn.go', { 'data-a': 'retrysame', type: 'button' }, 'Play again'));
   } else if (host) {
-    bt.append(h('button.btn.go', { 'data-a': 'retrysame', type: 'button' }, 'Try again (same jobs)'));
-    bt.append(h('button.btn', { 'data-a': 'retrynew', type: 'button' }, 'Try again (new jobs)'));
+    bt.append(h('button.btn.go', { 'data-a': 'retrysame', type: 'button' }, LD.noJobs(m) ? 'Try again' : 'Try again (same jobs)'));
+    if (!LD.noJobs(m)) bt.append(h('button.btn', { 'data-a': 'retrynew', type: 'button' }, 'Try again (new jobs)'));
   }
   bt.append(h('button.btn.alt', { 'data-a': 'rsclose', type: 'button' }, 'Look at the table'));
   bt.append(h('button.btn.alt', { 'data-a': NET.on ? 'netopen' : 'menu', type: 'button' }, NET.on ? 'Lobby' : 'Menu'));

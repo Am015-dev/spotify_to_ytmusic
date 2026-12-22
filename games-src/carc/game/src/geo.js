@@ -1,10 +1,10 @@
 // ---------- tile geometry: every tile is drawn from its feature data (no pictures). Units 0..100, north at y=0. ----------
-// Local segment order (shared with the engine): towns, roads, fields, then the priory.
+// Local segment order (shared with the engine): towns, roads, fields, then the priory or the garden (the garden counts only when the abbots play).
 function tileSegs(t){const d=TT[t],o=[];
   for(const c of d.C)o.push({ty:'C',e:c.e,p:c.p||0,g:c.g||null,cat:c.cat||0});
   for(const r of d.R)o.push({ty:'R',e:r.e,inn:r.inn||0});
   for(const f of d.F)o.push({ty:'F',h:f.h,ac:f.ac.slice(),inner:f.in||0});
-  if(d.mon)o.push({ty:'M'});return o}
+  if(d.mon)o.push({ty:'M'});if(d.gar)o.push({ty:'G'});return o}
 const GEO={};
 const GRID=50;// raster cells per side (2 units each)
 function rotP(p,k){let x=p[0],y=p[1];for(let i=0;i<((k%4)+4)%4;i++){const nx=100-y,ny=x;x=nx;y=ny}return [x,y]}
@@ -37,6 +37,10 @@ const GEO_FIX={
   TB_CCc_c:{bandB:64},TB_CCc_w:{bandB:64},
 };
 const EDGE_HALF=[[25,1],[75,1],[99,25],[99,75],[75,99],[25,99],[1,75],[1,25]];
+// the garden lies in a field, as far as it can from the follower spots, so that both circles can be tapped
+function gardenSpot(g,segs){const N=GRID,own=q=>g.lab[q]===-1;let best=[50,50],bv=-1e9;
+  for(let j=5;j<N-5;j++)for(let i=5;i<N-5;i++){if(!own(j*N+i))continue;let room=0;for(let k=0;k<12;k++){const a=k*Math.PI/6;if(own(Math.round(j+Math.sin(a)*4)*N+Math.round(i+Math.cos(a)*5)))room++}
+    const x=(i+.5)*100/N,y=(j+.5)*100/N;let far=99;g.spots.forEach((p,l)=>{if(segs[l]&&segs[l].ty!=='G')far=Math.min(far,Math.hypot(p[0]-x,p[1]-y))});const v=room*4+Math.min(34,far)-Math.max(0,20-Math.min(x,y,100-x,100-y))*1.5;if(v>bv){bv=v;best=[x,y]}}return best}
 function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t],segs=tileSegs(t),fix=GEO_FIX[d.id]||{};
   const nC=d.C.length,nR=d.R.length,nF=d.F.length;const ctx={capD:nC>1?24:26,c3D:30,bandT:32,bandB:68,cornerC:45};if(fix.bandB)ctx.bandB=fix.bandB;
   const g={towns:[],roads:[],rivers:[],ponds:[],hubs:[],hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
@@ -90,6 +94,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t],segs=tileSegs(t),fix=
     if(s.ty==='C')p=dist(q=>lab[q]===li);
     else if(s.ty==='R'){const R=g.roads.find(r=>r.seg===li);p=along(R.pts,R.pts.length>2||r2len(R)>90?.5:.42)}
     else if(s.ty==='F'){const c=g.fieldComp[li-nC-nR];p=c>=0?dist(q=>comp[q]===c):[50,50]}
+    else if(s.ty==='G')p=g.gar=gardenSpot(g,segs);
     else p=[g.mon.x,g.mon.y+g.mon.r*.9];
     g.spots[li]=[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]});
   // decorations: taverns beside their road, basilica/goods/banner inside the town, herb garden in a field
@@ -130,7 +135,8 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   d.C.forEach((c,i)=>{const sp=g.spots[i];if(c.cat)s+=`<path d="M${sp[0]-6} ${sp[1]+6}V${sp[1]-3}L${sp[0]} ${sp[1]-11}L${sp[0]+6} ${sp[1]-3}V${sp[1]+6}Z" fill="#f4ecdc" stroke="#6b4b2a"/>`;
     if(c.p)s+=`<path d="M${sp[0]+7} ${sp[1]-17}h13v9l-6.5 5l-6.5-5z" fill="#23509f" stroke="#ffd76a" stroke-width="1.8"/><path d="M${sp[0]+13.5} ${sp[1]-15}v8M${sp[0]+10} ${sp[1]-12}h7" stroke="#ffd76a" stroke-width="1.7"/>`;
     if(c.g)s+=`<path transform="translate(${sp[0]-12} ${sp[1]+8})" d="${GOODS_SH[c.g]}" fill="${GOODS_COL[c.g]}" stroke="#fff3dc" stroke-width="1.5"/>`});
-  if(d.gar){const fs=g.spots[d.C.length+d.R.length];if(fs)s+=`<rect x="${fs[0]-5}" y="${fs[1]+5}" width="10" height="7" rx="2" fill="${TX('garden','#6e9a3c')}" stroke="#3f5f22" stroke-width="1"/>`}
+  if(g.gar){const [x,y]=g.gar;s+=`<rect x="${x-10}" y="${y-8}" width="20" height="16" rx="3" fill="${TX('garden','#6e9a3c')}" stroke="#3f5f22" stroke-width="2"/><path d="M${x} ${y-7}v14M${x-9} ${y}h18" stroke="#e9d9a8" stroke-width="2"/>`;   // four beds and a cross of paths
+    [[-5,-4,'#d9476a'],[5,-4,'#f0c23c'],[-5,4,'#8d62c9'],[5,4,'#f2f0e4']].forEach(([a,b,c])=>{s+=`<circle cx="${x+a}" cy="${y+b}" r="2.3" fill="${c}" stroke="#2f4a1c" stroke-width=".8"/>`})}
   
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}

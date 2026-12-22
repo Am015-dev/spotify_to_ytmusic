@@ -1,40 +1,12 @@
-<body>
-<div id="guide" role="status"><span class="k" id="gdK">Guided game</span></div>
-<div id="gdB" role="status" aria-live="polite" data-side="below"><span id="gdT"></span><button type="button" id="gdM" aria-label="More detail" aria-expanded="false">?</button><span id="gdW"></span><i class="ar"></i></div>
-<div id="gdR" role="status" aria-live="polite" data-side="below"><span id="gdRT"></span><i class="ar"></i></div>
-<div id="app" class="gx-app">
-  <div id="bw" class="gx-board">
-    <svg id="board" aria-label="Map of Ochre"></svg>
-    <div id="hint"><span id="hintt">Pick your company</span></div>
-    <button id="hintbtn" aria-label="Suggest a move"></button>
-    <div id="zoom"><button id="zin" aria-label="Zoom in"></button><button id="zout" aria-label="Zoom out"></button><button id="zfit" aria-label="Fit map"></button></div>
-    <div id="confirm"><button id="confirmb">Place here</button></div>
-  </div>
-  <div id="top">
-    <div class="tl"><button class="ib" id="bmenu" aria-label="Menu"></button><button class="ib" id="blog" aria-label="Game log">Log</button></div>
-    <nav id="tabs3" aria-label="Board panels"><button id="tMile" data-pn="mile">Goals</button><button id="bProj" data-pn="std"><span class="lg">Standard projects</span><span class="sm">Projects</span></button><button id="tAward" data-pn="award">Awards</button></nav>
-  </div>
-  <div id="strips">
-    <button class="sc riv" id="sriv" aria-label="Rival details"><span class="lb"><span class="nm" id="nmRiv">Rival</span><span class="sub" id="vpRiv">TR 20</span></span><span class="tr" id="trRiv">20</span></button>
-    <div class="strip you"><button class="sc you" id="syou" aria-label="Your score"><span class="lb"><span class="nm" id="nmYou">You</span><span class="sub" id="vpYou">TR 20</span></span><span class="tr" id="trYou">20</span></button>
-      <div class="turnrow"><span id="actL">Waiting</span><button class="pass" id="bPass"><span id="bPassT">Pass</span><small id="bPassS">end round</small></button></div></div>
-  </div>
-  <div id="glob" role="button" tabindex="0" aria-label="Planet gauges: tap to expand"><div id="gen" aria-label="Generation">Gen<b>1</b></div><div class="gauge" id="gTemp"></div><div class="gauge" id="gOxy"></div><div class="gauge" id="gOcean"></div></div>
-  <div id="bbar">
-    <button id="corpB" aria-label="Your company"><span class="ci"></span><span class="cn" id="corpN">Company</span></button>
-    <div id="res"></div>
-    <button id="bCards" aria-label="Your hand"><span class="fan" id="fan"></span><span class="hc"><b id="handN">0</b><small id="bCardsS">0 in hand</small></span></button>
-    <div id="ctrs"><button id="cPlayed" data-pn="played"><b id="nPlayed">0</b><small>Cards played</small></button><button id="cTags" data-pn="tags"><b id="nTags">0</b><small>Tags</small></button><button id="cVP" data-pn="vp"><b id="nVP">0</b><small>VP</small></button><button id="bAct"><b id="nAct">0</b><small id="bActS">Actions</small></button><button id="cEff" data-pn="effects"><b id="nEff">0</b><small>Effects</small></button></div>
-  </div>
-</div>
-<aside id="rpanel" aria-label="Rival"></aside>
-<div id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh"><h2 id="shT">Cards</h2><button class="x" id="shX" aria-label="Close"></button></div><div class="tabs" id="shTabs"></div><div class="sb" id="shB"></div></div>
-<div id="chP" aria-live="polite"></div>
-<div id="modal" role="dialog" aria-modal="true"><div class="mb" id="mb"></div></div>
-<div id="toast"></div>
-<div class="coach" id="coach"><div><span id="coachT"></span><button id="coachB">OK</button></div></div>
-<div id="start"></div>
+<body class="t">
+<svg id="world" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div id="pl"><svg id="map" viewBox="-104 -104 208 208" aria-label="The planet"></svg><div class="ro" id="rt"></div><div class="ro" id="ro"></div><button class="sign wood" id="sg"></button><button class="sign wood" id="sp"></button></div>
+<div id="bar"></div><div id="riv"></div><div id="left"></div><div id="right"></div>
+<div id="line" class="wood" role="status" aria-live="polite"><span id="lt"></span><span id="lb" style="display:flex;gap:6px"></span></div>
+<div id="mat" class="wood"></div><div id="hand" aria-label="My hand"></div>
+<div id="show" class="wood"></div>
+<div id="title"></div>
+<div id="shade"></div><div id="win" class="wood" role="dialog" aria-modal="true"></div><div id="fx"></div><div id="turn">Please hold the phone upright.</div>
 <script src="gx-scenario.js"></script>
 <script src="scn.js"></script>
 <script src="gx-viewport.js"></script>
@@ -42,9 +14,10 @@
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="ai.js"></script>
-<script src="charters.js"></script>
+<script src="pics.js"></script>
 <script src="art.js"></script>
-<script src="ui.js"></script>
-<script src="gx-scenario-tutor.js"></script>
-<script src="lessons.js"></script>
+<script src="view.js"></script>
+<script src="play.js"></script>
+<script src="first.js"></script>
+<script src="dev.js"></script>
 </body></html>

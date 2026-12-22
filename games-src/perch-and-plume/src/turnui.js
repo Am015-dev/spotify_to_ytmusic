@@ -16,6 +16,10 @@ function shortPower(id) {
     tuckFood: 'tuck a card here, then gain 1 ' + f + '.', flock: 'tuck the top deck card here (1 point).', laySelf: 'lay 1 egg on this bird.',
     layNest: 'lay 1 egg on each ' + (NESTW[x[0]] || x[0]) + '-nest bird.', draw1: 'draw 1 card.', hunt: 'maybe tuck the top deck card (1 point).',
     huntDie: 'roll for ' + f + ', maybe store 1 here.', allFood: 'everyone gains 1 ' + f + '.', allDraw: 'everyone draws 1 card.', trade: 'pay 1 egg to draw 2 cards.',
+    roam: 'if last in its row, it may move to another habitat.', echo: 'use another brown power in this row again.', mimic: 'use a brown power from the next player\'s ' + hab(x[0]) + '.',
+    share: 'everyone takes 1 die. You pick who starts.', fewest: 'fewest birds in the ' + hab(x[0]) + (x[1] === 'card' ? ': draw 1 card.' : ': gain 1 ' + x[1] + '.'), swap: 'swap 1 food for any other.',
+    eggFood: 'pay 1 egg to gain any ' + x[0] + ' food.', payTuck: 'pay 1 ' + f + ' to tuck 2 cards here (2 points).', fan: 'turn up 1 card per player plus 1. All pick 1, you get 2.', sift: 'draw 2 cards, discard 1 when your turn ends.',
+    layAll: 'everyone lays 1 egg on a ' + (NESTW[x[0]] || x[0]) + ' nest, you lay 2.', layAny: 'lay 1 egg on any bird.', either: 'gain 1 ' + f + ' or 1 ' + (FOODW[x[1]] || x[1]) + '.', pickF: 'take any 1 die from the feeder.', pHunt: 'when a rival\'s hunt succeeds, take 1 die.',
     wDraw: 'draw ' + x[0] + ' card' + (x[0] > 1 ? 's' : '') + '.', wFood: 'gain ' + x[1] + ' ' + (FOODW[x[0]] || x[0]) + '.', wLaySelf: 'lay ' + x[0] + ' eggs here.',
     wLayNest: 'lay 1 egg on each ' + (NESTW[x[0]] || x[0]) + '-nest bird.', wBonus: 'pick 1 of 2 bonus cards.', wFeeder: 'take every ' + f + ' in the feeder.',
     wPlay: 'play another bird in your ' + hab(x[0]) + '.', pEgg: 'when a rival lays eggs, lay 1 here.', pFood: 'when a rival gains food, gain 1 ' + f + '.',
@@ -48,11 +52,11 @@ function markBest() {   // Best badge on the sub-choice the hint picks (die, egg
   var m = hintMove(); if (!m) return;
   var el = null;
   if (G.q && m.t === 'die' && UI.gsDie != null) el = UI.gsDie === m.i ? $$('#acts [data-a="mv"]').filter(function (x) { try { return JSON.parse(x.dataset.m).f === m.f; } catch (e) { return false; } })[0] : null;   // grub-or-seed die: Best moves to the right button
-  else if (G.q && /^(die|egg|trade|tray|deck|tuck)$/.test(m.t)) el = moveTarget(m);
+  else if (G.q && /^(die|egg|trade|tray|deck|tuck|toss)$/.test(m.t)) el = moveTarget(m);
   else if (G.q && m.t === 'bonus' && m.yes && m.i != null) el = $('#hand .bc[data-i="' + m.i + '"]');
   else if (G.q && m.t === 'bonus' && m.yes && m.h != null) el = $('.bc[data-a="bird"][data-h="' + m.h + '"][data-c="' + m.c + '"]');
   else if (G.q) el = $$('#acts [data-a="mv"]').filter(function (x) {   // a button choice (No thanks, Pay food, Skip, Reroll, a bonus card): the button whose move matches
-    try { var b = JSON.parse(x.dataset.m); return b.t === m.t && ['yes', 'f', 'i'].every(function (k) { return m[k] == null || b[k] === m[k]; }) && (m.yes !== false || b.yes === false); } catch (e) { return false; }
+    try { var b = JSON.parse(x.dataset.m); return b.t === m.t && ['yes', 'f', 'i', 's', 'h'].every(function (k) { return m[k] == null || b[k] === m[k]; }) && (m.yes !== false || b.yes === false); } catch (e) { return false; }
   })[0] || null;
   else if (m.t === 'play' && UI.sel === m.i && !UI.pend) el = $('.row[data-h="' + m.h + '"] .slot.next');
   if (!el) return;

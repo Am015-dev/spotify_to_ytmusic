@@ -245,8 +245,8 @@ function genMoves(seat) {
   if (availW(p) > 0) for (const l of locOpts(seat)) { const m = { type: 'worker' }; for (const k in l) if (k !== 'label') m[k] = l[k]; m.label = 'Place a worker: ' + l.label; out.push(m); }
   for (const m of playMoves(seat)) out.push(m);
   if (availW(p) === 0 && p.season < 3) out.push({ type: 'prepare', label: 'Prepare for ' + SEASONS[p.season + 1] + ' (recall workers' + (p.season === 0 ? ', +1 worker, run production' : p.season === 1 ? ', +1 worker, draw from the meadow' : ', +2 workers, run production') + ')' });
-  // you pass only once you are in Autumn (the last season); before that the year goes on. G.tale: the tutorial's short year may end early.
-  if (p.season >= 3 || G.tale || !out.length) out.push({ type: 'pass', label: 'Pass (you are done for the game)' });
+  // the rule book: you pass when you cannot or do not wish to act any more, in any season; passing ends the game for you
+  out.push({ type: 'pass', label: 'Pass (you are done for the game)' });
   return out;
 }
 function occCount(k, i) {
@@ -347,7 +347,7 @@ function placeable(seat, id, excl) {
   const p = P(seat), k = key(id), c = def(id);
   if (c.unique && p.city.some(e => key(e.id) === k && !(excl && excl.has(e.id)))) return false;
   if (k === 'mudpie_jester') return G.grim ? true : foolTargets(seat).length > 0;
-  if (k === 'toppled_hall') return p.city.some(e => def(e.id).kind === 'construction' && key(e.id) !== 'toppled_hall' && !(excl && excl.has(e.id)));
+  if (k === 'toppled_hall') return p.city.some(e => def(e.id).kind === 'construction' && !(excl && excl.has(e.id)));
   if (k === 'footsore_drifter') return true;
   if (k === 'goodman_vole' || k === 'goodwife_vole') { const pk = k === 'goodman_vole' ? 'goodwife_vole' : 'goodman_vole'; if (p.city.some(e => key(e.id) === pk && e.pair == null && !(excl && excl.has(e.id)))) return true; }
   return cityCount(p, excl) < CITY;
@@ -383,7 +383,7 @@ function howOptions(seat, id) {
     if (c.kind === 'critter' && cost.berry > 0) { const ih = p.city.find(e => key(e.id) === 'hostler_hedgehog'); if (ih && afford(p.res, Object.assign(plain(cost), { berry: Math.max(0, cost.berry - 3) }), 0) && placeable(seat, id, new Set([ih.id]))) out.push({ how: 'hostler_hedgehog', via: ih.id }); }
     if (c.kind === 'construction') { const cr = p.city.find(e => key(e.id) === 'pulley_lift'); if (cr && afford(p.res, cost, 3) && placeable(seat, id, new Set([cr.id]))) out.push({ how: 'pulley_lift', via: cr.id }); }
     if (afford(p.res, cost, 3) && dungeonPrisoners(seat, id).length) out.push({ how: 'thornhold_cells' });
-    if (!canPay && plainOK && hasKey(p, 'gavel_marten') && judgeSwaps(p.res, cost).length) out.push({ how: 'gavel_marten' });
+    if (plainOK && hasKey(p, 'gavel_marten') && judgeSwaps(p.res, cost).length) out.push({ how: 'gavel_marten' });
   }
   return out;
 }
@@ -650,7 +650,7 @@ H.place = d => {
     return;
   }
   if (k === 'toppled_hall') {
-    const tg = p.city.filter(e => def(e.id).kind === 'construction' && key(e.id) !== 'toppled_hall');
+    const tg = p.city.filter(e => def(e.id).kind === 'construction');
     G.limbo.push(id);
     ask(s, 'toppled_hall', 'Choose a construction to raze', tg.map(e => ({ label: 'Raze ' + cn(e.id) + ' (regain ' + rtxt(def(e.id).cost) + ')', card: e.id, h: 'ruinsDo', d: { seat: s, id, target: e.id } })));
     return;

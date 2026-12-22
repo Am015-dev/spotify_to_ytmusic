@@ -70,7 +70,7 @@ var SKIN = ['#f6cfa6', '#c98a5e', '#8a5a3a', '#ffe0bd'];
 function drawCrowd(c, box, t) {   /* one path per colour: hundreds of people cost sixteen fills */
   var up = LIVE.cheer, gs = LIVE.gasp, b = CROWD.map(function () { return new Path2D(); }), hd = SKIN.map(function () { return new Path2D(); }), arms = new Path2D(), any = 0;
   WORLD.crowd.forEach(function (p, k) {
-    if (p.x < box[0] || p.x > box[2] || p.y < box[1] || p.y > box[3]) return; var s = p.s, j = up > .02 ? Math.abs(Math.sin(t * 8 + p.p)) * 8 * up : Math.sin(t * .9 + p.p * 7) > .97 ? 2.5 : 0, y = p.y - j - gs * 3;
+    if (p.x < box[0] || p.x > box[2] || p.y < box[1] || p.y > box[3] || MAP.free && MAP.free.some(function (r) { return p.x > r[0] && p.x < r[2] && p.y > r[1] && p.y < r[3]; })) return; var s = p.s, j = up > .02 ? Math.abs(Math.sin(t * 8 + p.p)) * 8 * up : Math.sin(t * .9 + p.p * 7) > .97 ? 2.5 : 0, y = p.y - j - gs * 3;
     b[p.c].moveTo(p.x + 3.6 * s, y); b[p.c].ellipse(p.x, y, 3.6 * s, 5 * s, 0, 0, 7); var h = hd[k % 4]; h.moveTo(p.x + 2.7 * s, y - 6.6 * s); h.arc(p.x, y - 6.6 * s, 2.7 * s, 0, 7);
     if (up > .15 && k % 2 || gs > .2) { any = 1; arms.moveTo(p.x - 3 * s, y - 2 * s); arms.lineTo(p.x - (gs > .2 ? 1 : 5) * s, y - (gs > .2 ? 7 : 11) * s); arms.moveTo(p.x + 3 * s, y - 2 * s); arms.lineTo(p.x + (gs > .2 ? 1 : 5) * s, y - (gs > .2 ? 7 : 11) * s); }
   });
@@ -85,7 +85,7 @@ function liveSize() { var cv = LIVE.cv = $('#live'); if (!cv) return; var d = Ma
 function drawLive(dt) {
   var c = LIVE.c, m = MAP.cam; if (!c || !m || !G) return; var d = LIVE.d, t = LIVE.t, s = m.s; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height); c.setTransform(d * s, 0, 0, d * s, (MAP.W / 2 - m.x * s) * d, (MAP.H / 2 - m.y * s) * d);
   var hw = MAP.W / 2 / s, hh = MAP.H / 2 / s, box = [m.x - hw - 20, m.y - hh - 20, m.x + hw + 20, m.y + hh + 30], inb = function (q, r) { return q.x > box[0] - r && q.x < box[2] + r && q.y > box[1] - r && q.y < box[3] + r; };
-  if (G.wx === 'rain') { c.fillStyle = 'rgba(34,52,96,.3)'; c.fillRect(box[0], box[1], box[2] - box[0], box[3] - box[1]); }   /* a wet, grey light over everything */
+  var wx = G.weather && $('#title').hidden ? G.weather : '', air = { rain: 'rgba(34,52,96,.2)', storm: 'rgba(28,40,84,.36)', fog: 'rgba(240,240,238,.3)', cloud: 'rgba(60,64,92,.22)', snow: 'rgba(214,230,246,.16)', sun: 'rgba(255,190,60,.12)' }[wx]; if (air) { c.fillStyle = air; c.fillRect(box[0], box[1], box[2] - box[0], box[3] - box[1]); }   /* the light of the day lies over everything */
   c.fillStyle = '#fff3c9'; WORLD.glints.forEach(function (g) { if (!inb(g, 0)) return; var a = Math.sin(t * 1.4 + g.p); if (a > .2) { c.globalAlpha = (a - .2) * .9; c.fillRect(g.x - 9 * a, g.y, 18 * a, 2.2); } }); c.globalAlpha = 1;
   WORLD.boats.forEach(function (b) { if (inb(b, 130)) drawBoat(c, b, t); });
   WORLD.mills.forEach(function (q) { if (!inb(q, 80)) return; c.save(); c.translate(q.x, q.y); c.rotate(t * .5); for (var i = 0; i < 4; i++) { c.rotate(Math.PI / 2); c.fillStyle = '#4a2a3c'; c.fillRect(-1.5, 0, 3, q.r); c.fillStyle = '#fff6e0'; c.fillRect(1.5, 8, q.r * .24, q.r - 10); } c.restore(); });
@@ -94,7 +94,8 @@ function drawLive(dt) {
   c.strokeStyle = '#fffaf0'; c.lineWidth = 2.6; c.lineCap = 'round'; if (WORLD.gulls) for (var i = 0; i < 4; i++) { var u = t * .11 + i * 1.7, gx = WORLD.gulls[0] + Math.cos(u) * (210 + i * 40), gy = WORLD.gulls[1] + Math.sin(u) * 70 + i * 12, fl = Math.sin(t * 7 + i * 2) * 5; c.beginPath(); c.moveTo(gx - 11, gy - fl); c.quadraticCurveTo(gx - 4, gy - 5, gx, gy); c.quadraticCurveTo(gx + 4, gy - 5, gx + 11, gy - fl); c.stroke(); }
   for (i = LIVE.dust.length - 1; i >= 0; i--) { var p = LIVE.dust[i]; p.a -= dt / p.d; if (p.a <= 0) { LIVE.dust.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.g * dt; c.globalAlpha = Math.min(1, p.a * 1.4) * .5; c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); } c.globalAlpha = 1;
   carsLive(c, dt, s);
-  if (G.wx === 'rain' && !CALM) { c.setTransform(d, 0, 0, d, 0, 0); c.strokeStyle = 'rgba(226,240,250,.75)'; c.lineWidth = 1.7; c.beginPath(); for (i = 0; i < 90; i++) { var rx = (i * 97.3 + t * 260) % (MAP.W + 60) - 30, ry = (i * 53.7 + t * 780 + i * i) % (MAP.H + 40) - 20; c.moveTo(rx, ry); c.lineTo(rx - 5, ry - 17); } c.stroke(); }
+  if (wx === 'snow' && !CALM) { c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#ffffff'; for (i = 0; i < 80; i++) c.fillRect((i * 97.3 + Math.sin(t + i) * 24 + t * 20) % (MAP.W + 40) - 20, (i * 53.7 + t * 62 + i * i) % (MAP.H + 20) - 10, 3.4, 3.4); }
+  if ((wx === 'rain' || wx === 'storm') && !CALM) { c.setTransform(d, 0, 0, d, 0, 0); c.strokeStyle = 'rgba(226,240,250,.75)'; c.lineWidth = 1.7; c.beginPath(); for (i = 0; i < 90; i++) { var rx = (i * 97.3 + t * 260) % (MAP.W + 60) - 30, ry = (i * 53.7 + t * 780 + i * i) % (MAP.H + 40) - 20; c.moveTo(rx, ry); c.lineTo(rx - 5, ry - 17); } c.stroke(); }
 }
 function carsLive(c, dt, s) {
   var tk = T(G), t = LIVE.t, list = []; UI.vis.forEach(function (v, i) { if (!v.gone) { var q = carXY(i); list.push({ i: i, v: v, x: q.x + (v.ox || 0), y: q.y + (v.oy || 0), a: q.a }); } });
