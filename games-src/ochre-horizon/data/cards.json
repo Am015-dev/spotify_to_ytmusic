@@ -61,6 +61,7 @@
   "vp": {
    "per": "cityAdj"
   },
+  "block": 1,
   "text": "-1 energy production. +4 credit production. Place a special tile. 1 point per city next to it."
  },
  {
@@ -85,6 +86,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Each time you play an event: gain 3 credits."
  },
  {
@@ -100,6 +102,7 @@
    }
   ],
   "vp": -1,
+  "block": 1,
   "text": "Your next card this generation costs 8 less. Costs you 1 point at the end."
  },
  {
@@ -125,6 +128,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Action: turn any amount of energy into as many credits."
  },
  {
@@ -152,6 +156,7 @@
     "power": 2
    }
   },
+  "block": 1,
   "text": "+1 energy production. One player you choose loses 1 energy production."
  },
  {
@@ -171,6 +176,7 @@
    }
   ],
   "vp": 1,
+  "block": 1,
   "text": "+1 titanium production. Worth 1 point."
  },
  {
@@ -207,6 +213,7 @@
     "per": "tag:earth"
    }
   ],
+  "block": 1,
   "text": "+1 credit production per earth tag you have."
  },
  {
@@ -222,6 +229,7 @@
     "op": "copyprod"
    }
   ],
+  "block": 1,
   "text": "Repeat the production of one of your building cards."
  },
  {
@@ -268,6 +276,7 @@
     "n": 1
    }
   ],
+  "block": 1,
   "text": "+1 steel production."
  },
  {
@@ -318,6 +327,7 @@
     "n": 1
    }
   ],
+  "block": 1,
   "text": "+1 titanium production."
  },
  {
@@ -388,6 +398,7 @@
     "per": "tagOthers:space"
    }
   ],
+  "block": 1,
   "text": "+1 credit production per space tag the others have."
  },
  {
@@ -415,6 +426,7 @@
     "n": 1
    }
   ],
+  "block": 1,
   "text": "-1 energy production. +1 titanium production. +1 credit production."
  },
  {
@@ -535,6 +547,7 @@
    }
   },
   "vp": 2,
+  "block": 1,
   "text": "+2 credit production. Worth 2 points."
  },
  {
@@ -713,6 +726,7 @@
     "tag": "space"
    }
   ],
+  "block": 1,
   "text": "+4 energy production. Your space cards cost 2 less."
  },
  {
@@ -755,7 +769,7 @@
     "n": 6
    }
   ],
-  "text": "Raise the temperature 2 steps. Place 2 oceans. Remove up to 6 plants from another player."
+  "text": "Raise the temperature 2 steps. Place 2 oceans. You may remove up to 6 plants from a player."
  },
  {
   "id": "p033",
@@ -1057,6 +1071,7 @@
    }
   ],
   "vp": 2,
+  "block": 1,
   "text": "-2 heat production. +3 credit production. Worth 2 points."
  },
  {
@@ -1187,6 +1202,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "+1 titanium production. Action: pay 1 steel to gain 5 credits. Worth 2 points."
  },
  {
@@ -1327,6 +1343,7 @@
     "self": true
    }
   ],
+  "block": 1,
   "text": "Each time you play a science tag, this card too: you may drop a card to draw one. Worth 1 point."
  },
  {
@@ -1371,6 +1388,7 @@
     "n": 2
    }
   ],
+  "block": 1,
   "text": "Your cards cost 2 less. Worth 3 points."
  },
  {
@@ -1455,6 +1473,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Place a special tile. Action: pay 2 credits to draw 1 card."
  },
  {
@@ -1501,6 +1520,7 @@
     "self": true
    }
   ],
+  "block": 1,
   "text": "Each time you play a science tag, this card too: choose: add 1 science to this card, or take 1 science from here and draw 1 card. Worth 1 point."
  },
  {
@@ -1516,6 +1536,7 @@
     "to": "used"
    }
   ],
+  "block": 1,
   "text": "Add 1 to a card of yours that already holds something."
  },
  {
@@ -1552,7 +1573,8 @@
     ]
    }
   ],
-  "text": "Choose: remove up to 3 titanium from another player, or remove up to 4 steel from another player, or remove up to 7 credits from another player."
+  "block": 1,
+  "text": "Choose: you may remove up to 3 titanium from a player, or you may remove up to 4 steel from a player, or you may remove up to 7 credits from a player."
  },
  {
   "id": "p062",
@@ -1601,6 +1623,7 @@
    }
   },
   "vp": 1,
+  "block": 1,
   "text": "One player you choose loses 1 titanium production. +1 titanium production. Worth 1 point."
  },
  {
@@ -1637,6 +1660,7 @@
     "n": 3
    }
   ],
+  "block": 1,
   "text": "+3 credit production."
  },
  {
@@ -1660,6 +1684,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Each time you buy a project (not when selling cards): gain 3 credits."
  },
  {
@@ -1678,6 +1703,7 @@
     "per": "tag:space"
    }
   ],
+  "block": 1,
   "text": "+1 credit production per space tag you have."
  },
  {
@@ -1696,6 +1722,7 @@
    }
   ],
   "vp": 1,
+  "block": 1,
   "text": "Draw 2 cards. Worth 1 point."
  },
  {
@@ -1726,6 +1753,7 @@
     "tag": "space"
    }
   ],
+  "block": 1,
   "text": "+6 energy production. Your space cards cost 2 less."
  },
  {
@@ -1744,6 +1772,7 @@
    }
   ],
   "vp": 1,
+  "block": 1,
   "text": "Draw 1 card. Worth 1 point."
  },
  {
@@ -1780,6 +1809,7 @@
   ],
   "play": [],
   "vp": 1,
+  "block": 1,
   "text": "Worth 1 point."
  },
  {
@@ -1806,6 +1836,7 @@
    }
   ],
   "vp": -1,
+  "block": 1,
   "text": "-1 energy production. One player you choose loses 2 credit production. +2 credit production. Costs you 1 point at the end."
  },
  {
@@ -1826,6 +1857,7 @@
    }
   ],
   "vp": 1,
+  "block": 1,
   "text": "+1 credit production per earth tag you have. Worth 1 point."
  },
  {
@@ -1853,6 +1885,7 @@
    "per": "tag",
    "tag": "jovian"
   },
+  "block": 1,
   "text": "+2 titanium production. +2 credit production. 1 point per jovian tag you have."
  },
  {
@@ -1949,6 +1982,7 @@
    }
   ],
   "vp": 2,
+  "block": 1,
   "text": "+3 credit production. Worth 2 points."
  },
  {
@@ -2113,6 +2147,7 @@
     "self": true
    }
   ],
+  "block": 1,
   "text": "Each time you play a plant, microbe or animal tag, this card too: choose: gain 1 plant, or add 1 to the card you just played."
  },
  {
@@ -2308,6 +2343,7 @@
     "e": "protect"
    }
   ],
+  "block": 1,
   "text": "Others cannot remove your plants, animals and microbes."
  },
  {
@@ -2352,6 +2388,7 @@
     "n": 10
    }
   ],
+  "block": 1,
   "text": "-1 credit production. Gain 10 credits."
  },
  {
@@ -2369,6 +2406,7 @@
     "n": 2
    }
   ],
+  "block": 1,
   "text": "+2 credit production."
  },
  {
@@ -2476,6 +2514,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Action: add 1 microbe to this card. 1 point per 4 microbes here."
  },
  {
@@ -3030,6 +3069,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Action: pay 1 energy to draw 1 card."
  },
  {
@@ -3108,6 +3148,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Action: pay 1 titanium to add 1 fighter to this card. 1 point per fighter here."
  },
  {
@@ -3126,6 +3167,7 @@
     "n": 2
    }
   ],
+  "block": 1,
   "text": "Your cards cost 2 less. Worth 2 points."
  },
  {
@@ -3165,6 +3207,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Action: look at the top card: buy it for 3, or drop it."
  },
  {
@@ -3183,6 +3226,7 @@
     "tag": "earth"
    }
   ],
+  "block": 1,
   "text": "Your earth cards cost 3 less."
  },
  {
@@ -3213,6 +3257,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "-1 credit production. Action: look at the top card: buy it for 3, or drop it."
  },
  {
@@ -3281,6 +3326,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Place a special tile next to a city. Action: pay 7 credits to get +1 steel production."
  },
  {
@@ -3298,6 +3344,7 @@
    }
   ],
   "vp": -2,
+  "block": 1,
   "text": "+2 rating. Costs you 2 points at the end."
  },
  {
@@ -3492,6 +3539,7 @@
    }
   ],
   "vp": 2,
+  "block": 1,
   "text": "+1 rating per jovian tag you have. Worth 2 points."
  },
  {
@@ -3624,6 +3672,7 @@
     "n": 1
    }
   ],
+  "block": 1,
   "text": "Your steel is worth 1 more. Your titanium is worth 1 more."
  },
  {
@@ -3744,6 +3793,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Action: pay 6 energy to add 1 science to this card. 2 points per science here."
  },
  {
@@ -3763,6 +3813,7 @@
     "tag": "space"
    }
   ],
+  "block": 1,
   "text": "Your space cards cost 2 less. Worth 1 point."
  },
  {
@@ -3788,7 +3839,7 @@
     "n": 3
    }
   ],
-  "text": "Raise the temperature 1 step. Place an ocean. Remove up to 3 plants from another player."
+  "text": "Raise the temperature 1 step. Place an ocean. You may remove up to 3 plants from a player."
  },
  {
   "id": "p146",
@@ -3830,7 +3881,7 @@
     "n": 3
    }
   ],
-  "text": "Raise the temperature 1 step. Gain 2 titanium. Remove up to 3 plants from another player."
+  "text": "Raise the temperature 1 step. Gain 2 titanium. You may remove up to 3 plants from a player."
  },
  {
   "id": "p148",
@@ -3845,6 +3896,7 @@
     "n": 5
    }
   ],
+  "block": 1,
   "text": "Gain 5 steel."
  },
  {
@@ -3944,7 +3996,7 @@
     "n": 2
    }
   ],
-  "text": "Raise oxygen 1 step. Remove up to 2 plants from another player. Gain 2 steel."
+  "text": "Raise oxygen 1 step. You may remove up to 2 plants from a player. Gain 2 steel."
  },
  {
   "id": "p153",
@@ -4034,7 +4086,8 @@
     ]
    }
   ],
-  "text": "Choose: remove up to 2 animals from a card of another player, or remove up to 5 plants from another player."
+  "block": 1,
+  "text": "Choose: you may remove up to 2 animals from a card of a player, or you may remove up to 5 plants from a player."
  },
  {
   "id": "p156",
@@ -4060,7 +4113,7 @@
     "n": 8
    }
   ],
-  "text": "Raise the temperature 3 steps. Gain 4 steel. Remove up to 8 plants from another player."
+  "text": "Raise the temperature 3 steps. Gain 4 steel. You may remove up to 8 plants from a player."
  },
  {
   "id": "p157",
@@ -4088,6 +4141,7 @@
    }
   },
   "vp": 1,
+  "block": 1,
   "text": "+1 energy production. +1 credit production. Worth 1 point."
  },
  {
@@ -4188,6 +4242,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "-1 energy production. Action: pay 1 plant to gain 7 credits, or pay 1 steel to gain 7 credits. Worth 1 point."
  },
  {
@@ -4273,6 +4328,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Action: pay 8 heat to get +1 rating."
  },
  {
@@ -4381,6 +4437,7 @@
     "n": 2
    }
   ],
+  "block": 1,
   "text": "Draw 2 cards."
  },
  {
@@ -4609,6 +4666,7 @@
     "pay": 0
    }
   ],
+  "block": 1,
   "text": "Look at 4 cards, keep 2."
  },
  {
@@ -4683,6 +4741,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "-1 energy production. Action: draw 2 cards. Worth 1 point."
  },
  {
@@ -4728,7 +4787,7 @@
     "n": 4
    }
   ],
-  "text": "Raise the temperature 2 steps. Gain 4 titanium. Remove up to 4 plants from another player."
+  "text": "Raise the temperature 2 steps. Gain 4 titanium. You may remove up to 4 plants from a player."
  },
  {
   "id": "p181",
@@ -4751,6 +4810,7 @@
    }
   ],
   "vp": -1,
+  "block": 1,
   "text": "+1 energy production. One player you choose loses 1 energy production. Costs you 1 point at the end."
  },
  {
@@ -4787,6 +4847,7 @@
     "n": 2
    }
   ],
+  "block": 1,
   "text": "-1 energy production. +2 steel production."
  },
  {
@@ -4805,6 +4866,7 @@
     "mine": 1
    }
   ],
+  "block": 1,
   "text": "Place a special tile on a steel or titanium space next to a tile of yours. +1 production of that metal."
  },
  {
@@ -4824,6 +4886,7 @@
    "citiesAll": 2
   },
   "vp": 1,
+  "block": 1,
   "text": "+1 credit production. Worth 1 point."
  },
  {
@@ -4902,6 +4965,7 @@
     "per": "events"
    }
   ],
+  "block": 1,
   "text": "Gain 1 credit per event played so far, by anyone."
  },
  {
@@ -4946,6 +5010,7 @@
    }
   ],
   "vp": 1,
+  "block": 1,
   "text": "+1 credit production per 2 building tags you have. Worth 1 point."
  },
  {
@@ -5171,6 +5236,7 @@
    }
   ],
   "vp": -2,
+  "block": 1,
   "text": "-1 energy production. +3 credit production. Place a city. Costs you 2 points at the end."
  },
  {
@@ -5217,6 +5283,7 @@
     ]
    }
   ],
+  "block": 1,
   "text": "Choose: steal up to 2 steel from another player, or steal up to 3 credits from another player."
  },
  {
@@ -5319,6 +5386,7 @@
     "steel": 1
    }
   },
+  "block": 1,
   "text": "One player you choose loses 1 steel production. +1 steel production."
  },
  {
@@ -5332,6 +5400,7 @@
     "op": "claim"
    }
   ],
+  "block": 1,
   "text": "Mark a free land space: only you may build there."
  },
  {
@@ -5350,6 +5419,7 @@
    }
   },
   "vp": 4,
+  "block": 1,
   "text": "Worth 4 points."
  },
  {
@@ -5368,6 +5438,7 @@
     "pay": 0
    }
   ],
+  "block": 1,
   "text": "Look at 3 cards, keep 1."
  },
  {

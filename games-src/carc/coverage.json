@@ -1,0 +1,4165 @@
+{
+ "slug": "rampart-and-vine",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base box",
+   "year": 2000,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Land tiles of the base box (start tile included)",
+     "published": 72,
+     "ours": 72,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: logic-test.js R1"
+    },
+    {
+     "what": "Tile kind BA_L: Priory in the fields",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_LR: Priory at the lane end",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RCr_start: Starting tile: town edge over a road",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RCr: Town edge over a straight road",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_Ccccp: Walled heart (banner)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CccRp: Town gate (banner)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CccR: Town gate",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CFcp: Town bridge (banner)",
+     "published": "not public",
+     "ours": 2,
+     "state": "part",
+     "source": "LIST",
+     "note": "we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box"
+    },
+    {
+     "what": "Tile kind BA_CFc_1: Town bridge",
+     "published": "not public",
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box"
+    },
+    {
+     "what": "Tile kind BA_Cc_1: Corner town",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CcG: Corner town with herb garden",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_Ccp: Corner town (banner)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CcpG: Corner town (banner, herb garden)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CcRr: Corner town with a bending road",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CcRrp: Corner town with a bending road (banner)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_Ccc: Three-sided town",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CccG: Three-sided town with herb garden",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_Cccp: Three-sided town (banner)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CRr: Town edge, road bending east to south",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CRRR: Town edge over a three-way junction",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RrC: Town edge, road bending south to west",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_C: Town edge",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CG: Town edge with herb garden",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CFC_2: Two town edges facing",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CFCG: Two town edges facing, herb garden",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CC_2: Two town edges at a corner",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_CCG: Two town edges at a corner, herb garden",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RRRR: Four-way crossroads",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RRR: Three-way junction",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_Rr: Bend in the road",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RrG: Bend in the road, herb garden",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RFr: Straight road",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tile kind BA_RFrG: Straight road, herb garden",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "test: logic-test.js R3"
+    },
+    {
+     "what": "Tiles with a garden (current printing)",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: game/abbot-test.js"
+    },
+    {
+     "what": "Followers: 5 colours x 8 (7 in play, 1 marks the score)",
+     "published": 40,
+     "ours": 42,
+     "state": "part",
+     "source": "LIST",
+     "note": "engine has 6 colours of 7 and shows the score as a number; test R10"
+    },
+    {
+     "what": "Abbot figures, one per colour",
+     "published": 5,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "engine gives 6 colours one; check is game/abbot-test.js"
+    },
+    {
+     "what": "Score board",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "ours: the score stands on each seat chip"
+    },
+    {
+     "what": "50/100 score tiles",
+     "published": "not public",
+     "ours": 0,
+     "state": "ours",
+     "source": "LIST",
+     "note": "the running number replaces them; count for the single base box not found (compilation box: 8)"
+    },
+    {
+     "what": "Rule book and supplement sheet",
+     "published": 2,
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "ours: in-game rules page, tutorial and coach"
+    },
+    {
+     "what": "Player count: fewest and most",
+     "published": 5,
+     "ours": 4,
+     "state": "part",
+     "source": "BOOK",
+     "note": "engine seats 5 (test R11) but the start screen offers 1 to 3 computer rivals only"
+    },
+    {
+     "what": "Several people at one screen (the published game is people only)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "start screen has no second human seat; engine can (mode hot)"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: the start tile lies first, the rest are shuffled face down",
+     "state": "in",
+     "test": "logic-test.js R8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each player takes the figures of one colour",
+     "state": "in",
+     "test": "logic-test.js R10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start player: the youngest",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "ours: drawn at random (game/abbot-test.js); the current supplement says free choice"
+    },
+    {
+     "rule": "Turns go clockwise",
+     "state": "in",
+     "test": "logic-test.js R12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A turn is: place a tile, may place one figure, score",
+     "state": "in",
+     "test": "logic-test.js R29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw exactly one tile and place it next to a tile already down",
+     "state": "in",
+     "test": "logic-test.js R13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Every touching edge must continue (town, road, field)",
+     "state": "in",
+     "test": "logic-test.js R17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A tile that fits nowhere goes back to the box; draw again",
+     "state": "in",
+     "test": "logic-test.js R20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At most one follower, only on the tile just placed; placing is optional",
+     "state": "in",
+     "test": "logic-test.js R24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No follower on a road, town, monastery or field that already holds one, counted over the whole joined feature",
+     "state": "in",
+     "test": "logic-test.js R25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Joined features may end up with several followers",
+     "state": "in",
+     "test": "logic-test.js R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No follower in supply: none can be placed",
+     "state": "in",
+     "test": "logic-test.js R28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A follower on the finishing tile scores at once and comes home",
+     "state": "in",
+     "test": "logic-test.js R30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All features finished by the tile are scored in the same turn, for every player with followers there",
+     "state": "in",
+     "test": "logic-test.js R31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A road is finished when both ends stop at a crossing, town, monastery or it loops",
+     "state": "in",
+     "test": "logic-test.js R34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finished road: 1 point per tile",
+     "state": "in",
+     "test": "logic-test.js R31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A town is finished when its wall closes with no gap",
+     "state": "in",
+     "test": "logic-test.js R37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finished town: 2 per tile and 2 per banner (a 2-tile town = 4)",
+     "state": "in",
+     "test": "logic-test.js R36",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monastery is finished when all 8 squares round it are filled: 9 points",
+     "state": "in",
+     "test": "logic-test.js R38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "After scoring, the followers of the feature return",
+     "state": "in",
+     "test": "logic-test.js R41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Most followers takes all points; a tie pays every tied player in full",
+     "state": "in",
+     "test": "logic-test.js R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game ends when the last tile has been placed",
+     "state": "in",
+     "test": "logic-test.js R21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: unfinished road 1 per tile",
+     "state": "in",
+     "test": "logic-test.js R48",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: unfinished town 1 per tile and 1 per banner",
+     "state": "in",
+     "test": "logic-test.js R49",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: unfinished monastery 1 plus 1 per neighbour",
+     "state": "in",
+     "test": "logic-test.js R50",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Farmers lie down, stay to the end and score only then",
+     "state": "in",
+     "test": "logic-test.js R42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fields are cut by roads, towns and the river; a field runs on through shared edges",
+     "state": "in",
+     "test": "logic-test.js R4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: each field pays its majority 3 per finished town touching it",
+     "state": "in",
+     "test": "logic-test.js R51",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A town touching two fields pays both",
+     "state": "in",
+     "test": "logic-test.js R54",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Most points wins",
+     "state": "in",
+     "test": "logic-test.js R59",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Passing 50 or 100: take a score tile",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "the running number replaces it"
+    },
+    {
+     "rule": "A first game may leave farmers out",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "note": "no switch in a normal game (lessons only)"
+    },
+    {
+     "rule": "Gardens count like monasteries, but only the abbot stands there",
+     "state": "in",
+     "test": "game/abbot-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place the abbot instead of a follower, on a monastery or garden of the new tile",
+     "state": "in",
+     "test": "game/abbot-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn without placing: the abbot may come home and score 1 per tile of its 3x3",
+     "state": "in",
+     "test": "game/abbot-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: the abbot scores like a monk",
+     "state": "in",
+     "test": "game/abbot-test.js",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "River (first set)",
+   "year": 2001,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "River tiles",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: game/graph_test.js section 10"
+    },
+    {
+     "what": "of these: source tile",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "game/graph_test.js section 10"
+    },
+    {
+     "what": "of these: end pond",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "game/graph_test.js section 10"
+    },
+    {
+     "what": "of these: the middle tiles",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "note": "game/graph_test.js section 10"
+    },
+    {
+     "what": "Current compilation box variant: a longer river with a fork and two ponds (its text says 17, its tile list shows 12)",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "the compilation rule book contradicts itself; count the tiles on a box"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "The start tile lies first",
+     "change": "The source tile starts instead",
+     "kind": "replaces",
+     "state": "in",
+     "test": "game/graph_test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The start tile",
+     "change": "Current book: it goes back to the box. First printing: it may be shuffled in",
+     "kind": "replaces",
+     "state": "part",
+     "test": "game/graph_test.js",
+     "source": "BOOK",
+     "note": "we shuffle it into the main stack (73 tiles drawn after the river)"
+    },
+    {
+     "rule": "Draw from the main stack",
+     "change": "River tiles are drawn and placed first, the pond last",
+     "kind": "replaces",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test that the pond comes last"
+    },
+    {
+     "rule": "Tiles must match edges",
+     "change": "A river tile must also continue the river",
+     "kind": "adds",
+     "state": "in",
+     "test": "logic-test.js R70",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Free rotation",
+     "change": "The river may not turn back on itself: no two turns the same way",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R70",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Followers on the new tile",
+     "change": "Allowed on river tiles (road, town, field, monastery), never on the water",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no segment for water; no test"
+    },
+    {
+     "rule": "Fields",
+     "change": "The river separates fields; fields run round the source and the pond (some printings)",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "note": "no test"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Taverns and basilicas",
+   "year": 2002,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 18,
+     "ours": 18,
+     "state": "part",
+     "source": "BOOK",
+     "note": "all there; no test counts them"
+    },
+    {
+     "what": "of these: tiles with a tavern by a road",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no count test"
+    },
+    {
+     "what": "of these: basilica towns",
+     "published": 2,
+     "ours": 2,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no count test"
+    },
+    {
+     "what": "of these: the other 10 (special splits of towns, roads, fields)",
+     "published": 10,
+     "ours": 10,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no count test"
+    },
+    {
+     "what": "Champion, one per colour",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "rule tested (R61); no count test"
+    },
+    {
+     "what": "Sixth player colour: 8 followers",
+     "published": 8,
+     "ours": 7,
+     "state": "part",
+     "source": "BOOK",
+     "note": "engine seats 6 (R71); start screen offers at most 4 players"
+    },
+    {
+     "what": "Sixth player abbot",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "as above; no test"
+    },
+    {
+     "what": "50/100 score tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "running number"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Finished road: 1 per tile",
+     "change": "With one or more taverns: 2 per tile (not more for two taverns)",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R62",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: unfinished road 1 per tile",
+     "change": "With a tavern: 0",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R63",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finished town: 2 per tile and banner",
+     "change": "With one or two basilicas: 3 per tile and banner",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R64",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: unfinished town 1 per tile and banner",
+     "change": "With a basilica: 0",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R64",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each follower counts 1",
+     "change": "Champion counts 2 for majority; placed by the same rules, returns after scoring",
+     "kind": "adds",
+     "state": "in",
+     "test": "logic-test.js R61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Farmers count 1",
+     "change": "A champion farmer counts 2",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built in strength(); no field test"
+    },
+    {
+     "rule": "2 to 5 players",
+     "change": "Up to 6",
+     "kind": "replaces",
+     "state": "part",
+     "test": "logic-test.js R71",
+     "source": "BOOK",
+     "note": "engine only; the start screen stops at 4"
+    },
+    {
+     "rule": "Special tiles",
+     "change": "Short road stubs only cut fields and take no follower; a monastery may cut a road in two",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "geometry tested (R4); no behaviour test"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Merchants and masons",
+   "year": 2003,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 24,
+     "ours": 24,
+     "state": "part",
+     "source": "BOOK",
+     "note": "all there; no count test"
+    },
+    {
+     "what": "Wine symbols",
+     "published": 9,
+     "ours": 9,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no count test"
+    },
+    {
+     "what": "Grain symbols",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no count test"
+    },
+    {
+     "what": "Cloth symbols",
+     "published": 5,
+     "ours": 5,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no count test"
+    },
+    {
+     "what": "Goods tokens",
+     "published": 20,
+     "ours": 20,
+     "state": "part",
+     "source": "BOOK",
+     "note": "counted per player, supply never runs out; no count test"
+    },
+    {
+     "what": "Mason, one per colour",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "rule tested R65; no count test"
+    },
+    {
+     "what": "Hog, one per colour",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "rule tested R66; no count test"
+    },
+    {
+     "what": "Cloth draw bag (in the single expansion box, not in compilations)",
+     "published": 1,
+     "ours": 0,
+     "state": "ours",
+     "source": "LIST",
+     "note": "the computer stack is the bag"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Score a finished town",
+     "change": "The player who finished it also takes 1 token per goods symbol, with or without followers there",
+     "kind": "adds",
+     "state": "in",
+     "test": "logic-test.js R68",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "For each of the three goods, most tokens = 10; ties all get 10",
+     "kind": "adds",
+     "state": "in",
+     "test": "logic-test.js R69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "Or place the mason: on a road or town of the new tile that already holds your follower",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test of the placement condition"
+    },
+    {
+     "rule": "One tile per turn",
+     "change": "If your tile extends your mason's road or town, take a second full turn",
+     "kind": "adds",
+     "state": "in",
+     "test": "logic-test.js R65",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Extra turn",
+     "change": "Never a third tile; figure and scoring on both halves",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R65",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Returned figures",
+     "change": "Mason comes home when the feature scores (or your last follower leaves it); may be replaced on the second tile",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "return built; no test"
+    },
+    {
+     "rule": "Majority",
+     "change": "Mason and hog never count",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R67",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "Or place the hog: on a field of the new tile that already holds your farmer",
+     "kind": "adds",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no placement test"
+    },
+    {
+     "rule": "Field pays 3 per town",
+     "change": "With your hog there and you in the majority (ties included): 4 per town for you",
+     "kind": "exception",
+     "state": "in",
+     "test": "logic-test.js R66",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hog stays",
+     "change": "Goes home only if your last farmer leaves the field",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "note": "nothing removes farmers yet"
+    },
+    {
+     "rule": "Field adjacency of 7 new tiles",
+     "change": "Whether the field across a road stub touches the town",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "known open in RULES-CHECKLIST.md; needs the real tiles"
+    },
+    {
+     "rule": "With x2",
+     "change": "The champion also lets you place a mason or hog",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "note": "built (mine = follower or champion); no test"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Crown and outlaw",
+   "year": 2003,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Crown tile and marker",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Outlaw tile and marker",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Finished town",
+     "change": "First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Finished road",
+     "change": "Same for the outlaw and the longest road",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With x2",
+     "change": "No extra for a basilica or tavern; the capital's city counts for the crown",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x17",
+     "change": "A keep is not a finished town for the crown",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "The walled capital",
+   "year": 2004,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Big city tiles, 2x3 each (one city, 12 squares)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "First printing: separate small city tiles",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Overseer figure",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Start tile",
+     "change": "The two city tiles start the map (flag side = with effects); tiles next to them match edges and grid",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "After scoring",
+     "change": "If your tile gave points to others and none to you, you may put 1 figure from supply into one of 4 quarters (keep, market, smithy, minster), then move the overseer to any quarter; once per turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring a finished feature",
+     "change": "Before it is scored, from your left round to you, each may move figures from the matching quarter onto it, even past the one-follower limit (keep: town; smithy: road; minster: monastery/shrine; market: none)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Quarter with the overseer",
+     "change": "Nobody may take figures out of it",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game end",
+     "change": "If the overseer is not in the market, players in turn move market figures one by one to fields as farmers",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fields",
+     "change": "The city counts as a finished town for the fields round it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Abbot",
+     "change": "May enter the minster only",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x2 / x11 / x41",
+     "change": "Champion, cart (not market), reeve (keep only), showmaster may enter",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3",
+     "change": "Each half of a double turn may send a figure in",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x7",
+     "change": "Wyrm, sprite and portal cannot go in",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x8",
+     "change": "Not to be combined: the river may become impossible",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x9",
+     "change": "No captures inside the city",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x34",
+     "change": "No shepherd inside; a figure from a quarter may go to an unfinished hill feature and gets the hill effect",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "Besieged towns (magazine set)",
+   "year": 2004,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Finished town 2 per tile and banner",
+     "change": "A town with a siege tile: 1 per tile and banner (with basilica 2)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "End: unfinished town",
+     "change": "Besieged: 0",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Farmers 3 per finished town",
+     "change": "A besieged finished town pays double (6, with hog 8)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Followers stay until scoring",
+     "change": "At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "The wyrm and the lady",
+   "year": 2005,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 30,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: volcano",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: wyrm-moves",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: magic gate",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: lady",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Wyrm",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Sprite (guardian)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Placing a follower",
+     "change": "Not on a volcano tile; the wyrm moves onto that tile instead",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn",
+     "change": "A wyrm tile: after your figure, players in turn from you move the wyrm 1 orthogonal step, 6 steps in all, never back onto a tile visited in this move and never onto the sprite; it stops early if stuck",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Followers stay until scoring",
+     "change": "Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the capital's city",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw order",
+     "change": "Wyrm tiles drawn before the first volcano are set aside and shuffled back once the wyrm is in",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Joined town",
+     "change": "A lady tile joined to an occupied town may send home 1 knight of your choice; then you place or move no figure this turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only the new tile takes a figure",
+     "change": "A magic gate lets the follower go onto any earlier tile, unoccupied and unfinished",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn without placing",
+     "change": "You may stand the sprite beside one of your followers instead",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sprite",
+     "change": "+1 at the start of your turn if still beside yours; +3 to you when that follower's feature is scored; its tile is closed to the wyrm",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tile kinds",
+     "change": "Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3",
+     "change": "Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x9",
+     "change": "The sprite does not protect from capture; the wyrm eats a tower guard",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x17",
+     "change": "The wyrm cannot eat keep figures; the sprite may join one and scores as usual",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x41",
+     "change": "The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x8",
+   "name": "River (second set)",
+   "year": 2005,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "River tiles",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: source",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: fork",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: pond with volcano",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "River set-up",
+     "change": "Source first, fork is the first turn, pond with volcano at the bottom; tiles may go on either branch",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "River",
+     "change": "No turning back; the two branches may not be joined",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Last river tile",
+     "change": "No follower on the volcano pond; the same player takes another turn from the main stack",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fields",
+     "change": "A hog-herd tile adds 1 per town to farmers of its field (on top of the hog, not to granaries)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x1",
+     "change": "May be joined to one long river with one source and one pond",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x7",
+     "change": "The wyrm starts on the volcano pond",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x9",
+   "name": "Watch keeps and hostages",
+   "year": 2006,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles with a tower base",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tower floors",
+     "published": 30,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tile-dispenser tower",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Followers stay until scoring",
+     "change": "After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score",
+     "change": "Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x2/x11/abbot",
+     "change": "Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x41",
+     "change": "Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "name": "Magazine river set (second publisher)",
+   "year": 2006,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles, 1 source included",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Tile functions (mirrored or plain versions of known tiles; a source with a road)",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "fan compilation gives pictures only; it says the set had no rule sheet"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "River",
+     "change": "The source has a road leaving it, so it cuts the field; use only one source",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "name": "Abbeys and reeves",
+   "year": 2007,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Abbey tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Reeve figures",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Cart figures",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Granary figures",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw a tile",
+     "change": "Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monastery scoring",
+     "change": "The abbey scores like a monastery",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Majority",
+     "change": "Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Farmers score only at the end",
+     "change": "Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Each granary: 4 per finished town of its field; several granaries all score",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Returned follower",
+     "change": "Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3",
+     "change": "Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x7",
+     "change": "Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x17",
+     "change": "Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3 abbey",
+     "change": "An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x12",
+   "name": "Shrines and heretics",
+   "year": 2008,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Shrine tiles",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Tile placement",
+     "change": "A shrine may not touch 2 monasteries, nor a monastery 2 shrines",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monastery",
+     "change": "A shrine works like a monastery; a follower there is a heretic (abbot may use it)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monastery scores 9",
+     "change": "Heretic and monk on touching tiles duel: the first finished scores 9, the other then 0; both at once: both 9; both go home",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Open duels are ignored; both score as usual",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x2/x11/x34/x41",
+     "change": "Champion, cart, showmaster may use shrines; a monk in an abbey can duel; vineyards count for the duel winner only",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x13",
+   "name": "Shrines, sieges and blank tiles (second publisher)",
+   "year": 2008,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Shrine tiles (x12 again plus one crossroads)",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Siege tiles (x6 redrawn)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Blank tiles",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Land tiles in all (two sources of one compilation say 10 plus 2 blanks)",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Besieged town",
+     "change": "As x6, but the escape monastery may touch any tile of the besieged town",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Shrines",
+     "change": "As x12",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x14",
+   "name": "The fair and the sling",
+   "year": 2008,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles with a fair",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Throwing tokens, 4 kinds for 6 colours",
+     "published": 24,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Sling",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Measuring board",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Turn",
+     "change": "After a turn with a fair tile, a round: the active player picks a token kind, each throws once in turn order",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Knock-down",
+     "change": "Every follower the token touches (and followers they hit) goes home, the thrower's too",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Swap",
+     "change": "Token lying on the map: the thrower may trade one own follower (supply or map) for the nearest opponent follower",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Aim",
+     "change": "Closest token to the new fair tile: 5 points, ties all 5",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Catch",
+     "change": "Each in turn throws to the left neighbour: caught 5 to catcher; far enough but missed 5 to thrower; too short 5 to catcher; touched not held 5 to thrower",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hand skill",
+     "change": "A screen needs our own aiming gesture",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "note": "design decision before building"
+    }
+   ]
+  },
+  {
+   "id": "x15",
+   "name": "Wheel of luck (stand-alone set)",
+   "year": 2009,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 72,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: tiles with a wheel mark",
+     "published": 19,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Wheel board (4x4 tiles, also start tile)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Big pig marker",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Start tile",
+     "change": "The wheel board starts the map; its edges count as land",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Draw",
+     "change": "A wheel tile first moves the pig and triggers the sector it stops on, then the tile is placed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Sector: luck",
+     "change": "Active player +3",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Sector: tax",
+     "change": "Each player: per knight 1 plus 1 per banner in that town",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Sector: famine",
+     "change": "Each farmer: 1 per finished town of the field, no majority needed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Sector: storm",
+     "change": "Each player 1 per follower in supply",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Sector: inquisition",
+     "change": "Each player 2 per monk",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Sector: plague",
+     "change": "Each player returns 1 follower from a tile (not from a crown space), active first",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "Or on a free crown space of the wheel",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Crown spaces",
+     "change": "When the pig stops on a sector: single space 3; in a 2-space sector a lone follower 6, two followers 3 each; then they go home",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x16",
+   "name": "Underpasses (magazine set)",
+   "year": 2009,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Underpass tokens, 6 colours",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "2 players take 3 pairs each, 3 players 2 pairs",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Turn",
+     "change": "You may put a token on a free tunnel mouth anywhere, besides your follower",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Road",
+     "change": "A road at a mouth is not finished; two tokens of one colour join two mouths into one road for everyone",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x17",
+   "name": "Spans, keeps and market auctions",
+   "year": 2010,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: bazaar",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: other",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Keeps",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Bridges",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "2-4 players 3 bridges and 3 keeps each; 5-6 players 2 and 2",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Edges must match",
+     "change": "A road may run into a field if you bridge it on that turn",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn",
+     "change": "You may lay 1 bridge on the new tile or a tile touching it: both ends in field, straight across, 1 per tile, stays; counts as road, cuts no field or town",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "On the new tile's bridge like a road",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finished 2-tile town scores 4",
+     "change": "Its owner may instead cover it with a keep and move the knight in; no points now",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "The first feature finished afterwards on the 6 squares round the keep (the two keep tiles and two beside each long side) pays its full value also to the keep owner, even if nobody stood there; the follower goes home; compulsory; several in one tile: keep owner picks; keeps can trigger each other",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Unpaid keep 0; a keep is worth 4 to farmers and cuts fields",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw",
+     "change": "A bazaar tile: after your turn draw as many tiles as players (skip if too few left); left neighbour picks one and bids, others raise or pass once; picker buys from or sells to the top bidder; winner of a tile is out; last tile free; then place in order from the first buyer. No follower on the bazaar; an auctioned bazaar starts no new auction; scores may go below 0",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bazaar variant",
+     "change": "No bidding: from the left each takes and places one of the drawn tiles",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x2/x3/x11/x41",
+     "change": "Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3",
+     "change": "Finish the auction before the double turn",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x7",
+     "change": "A wyrm tile placed during an auction moves the wyrm at once",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x34/x41",
+     "change": "Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x18",
+   "name": "Field signs (first set)",
+   "year": 2010,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a follower",
+     "change": "After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Kinds",
+     "change": "Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Shapes",
+     "change": "The shapes cut roads and fields and take no follower",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x19",
+   "name": "The fever (magazine set)",
+   "year": 2010,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Outbreak tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Outbreak markers",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Flea markers",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "17 base tiles are drawn before any outbreak tile can appear",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Turn",
+     "change": "An outbreak tile gets the next numbered marker, no follower there; from then each turn the active player spreads one flea to a tile orthogonally next to an active area",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Followers stay",
+     "change": "Followers on a tile that gets a flea go home unscored",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Turn",
+     "change": "Each player may move 1 own follower along the same road, town or field, not over or onto infected tiles; travellers not past crossings; monks cannot flee",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Areas",
+     "change": "Only the newest of merged outbreaks stays active; used-up outbreaks stay safe; all 18 fleas in one area: move one each turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x20",
+   "name": "The arcade (single tile)",
+   "year": 2010,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Final scoring",
+     "change": "Placer picks one of two uses of the tile; one gives a follower owner of the finished town a bonus at game end",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "only partly given in the compilation; unofficial set"
+    }
+   ]
+  },
+  {
+   "id": "x21",
+   "name": "Jubilee festival",
+   "year": 2011,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a follower",
+     "change": "On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With x5/x15",
+     "change": "Figures may leave the capital's city or a crown space; prisoners not",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x22",
+   "name": "The shadow helper",
+   "year": 2011,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Shadow figures, 6 colours",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One figure per turn",
+     "change": "You may place the shadow as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With x3/x7/x21",
+     "change": "It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x23",
+   "name": "The schoolhouse",
+   "year": 2011,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "School tiles (one block by the start tile)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Teacher figure",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Two school tiles stand beside the start tile",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Finished road",
+     "change": "Whoever finishes a road leading to the school takes the teacher after scoring",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Next scoring",
+     "change": "Teacher holder gets the same points as the next scoring (twice if it is theirs), then returns the teacher; all school roads finished: teacher stays",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Combinations",
+     "change": "Made for base and x2 only",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x24",
+   "name": "Gliders",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Die with 1,1,2,2,3,3",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Field-sign bonus tile (not sold alone)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Only the new tile takes a follower",
+     "change": "On a flyer tile you may launch instead: roll, move 1-3 tiles the way it points, place on any unfinished road, town or monastery there, even occupied; never a field; else the follower returns and the turn places nothing",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x25",
+   "name": "Royal messengers",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Message tiles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Messenger figures (second score marker)",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Field-sign bonus tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Score track",
+     "change": "Each scoring moves your normal OR your messenger marker; both are added before final scoring",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "Ending alone on 0 or a multiple of 5 draws a message: do it or take 2; card goes to the bottom",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 1",
+     "change": "Score your least valuable road you stand on, as at game end; stay",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 2",
+     "change": "Same for your least valuable town",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 3",
+     "change": "Same for your least valuable monastery",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 4",
+     "change": "Draw and place one more tile with a figure",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 5",
+     "change": "2 per banner in towns where you have a knight",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 6",
+     "change": "2 per knight",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 7",
+     "change": "2 per farmer",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Message 8",
+     "change": "Score one of your features as at game end for you alone and take the follower back (may decline points)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x2",
+     "change": "Tavern road/basilica town unfinished count 0 in messages; champion counts 1 in messages 6 and 7",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x3",
+     "change": "Each half of a double turn may draw",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x26",
+   "name": "River crossings by ferry",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Lake tiles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Ferries",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Field-sign bonus tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a follower",
+     "change": "A traveller on a new lake tile: also lay a ferry joining 2 of its road ends; the others end there",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Road",
+     "change": "When you extend a road with a ferry you may re-lay the nearest one (two if the road goes two ways); once per ferry per turn; finished roads can reopen",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn order",
+     "change": "Tile, figure, place ferry, move ferry, score",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x2/x3",
+     "change": "Lake tiles of x2 are not ferry lakes; moving a ferry gives no double turn",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x27",
+   "name": "Buried silver-and-gold",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Gold tiles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Gold bars",
+     "published": 16,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Value table tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Field-sign bonus tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a tile",
+     "change": "On a gold tile put 1 bar on it and 1 on a neighbour",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x28",
+   "name": "The two spellcasters",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Marked tiles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Mage",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Witch",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Field-sign bonus tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a tile",
+     "change": "On a marked tile you must first put or move mage or witch onto an unfinished road or town, never both on one; none possible: remove one",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Feature score",
+     "change": "Mage: +1 per tile; witch: half, rounded up (after tavern/basilica bonus); then that figure leaves",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Same; an unfinished tavern road with mage pays 1 per tile; no banners for the mage",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x29",
+   "name": "Toll thieves",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Bag tiles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Robber figures, 6 colours",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Field-sign bonus tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a tile",
+     "change": "On a bag tile put your robber on a track square with another player's marker (or move it); the next player without a robber out does the same",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "When that marker moves you also score half, rounded up; robber goes home; compulsory; own points cannot be stolen; stolen points cannot be stolen again",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Robber still on the track: 3",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x25",
+     "change": "Robbed points can trigger a message",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x30",
+   "name": "Field signs (second set)",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a follower",
+     "change": "After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Kinds",
+     "change": "Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shapes",
+     "change": "The shapes cut roads and fields and take no follower",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x31",
+   "name": "Compass roses",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Compass tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: compass start tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: quarter compass tiles",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Start tile",
+     "change": "The compass tile starts and splits the table into 4 quarters (its row and column count for both)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Scoring",
+     "change": "A quarter tile placed in its own quarter scores its placer 3 at once",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Compass tile drawn later",
+     "change": "It becomes the new centre",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Magazine printing",
+     "change": "Only north/south halves",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x32",
+   "name": "Little buildings (magazine set)",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Building tokens (6 houses, 6 towers, 6 sheds)",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Shared out evenly, rest back",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "Or lay one building on the new tile",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Scoring",
+     "change": "Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x33",
+   "name": "Camped armies",
+   "year": 2013,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Finished town",
+     "change": "Besieged: 1 per tile and banner (basilica 2)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "End",
+     "change": "Unfinished besieged town 0",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Farmers",
+     "change": "A finished besieged town pays double",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Turn",
+     "change": "A monastery touching a besieger tile lets one knight go home at turn end",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x34",
+   "name": "Hills, flocks and vineyards",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Flock tokens",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: 1 sheep",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: 2 sheep",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: 3 sheep",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: 4 sheep",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: wolf",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Bag",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Shepherds",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a follower",
+     "change": "Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn",
+     "change": "When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Joined flocks",
+     "change": "Wolf empties all; driving home pays every shepherd of the field the whole total",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Closed field",
+     "change": "A field fully closed by roads and towns drives home at once",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Flocks still out score 0",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw a tile",
+     "change": "A hill tile gets a second unseen tile under it (that tile is out of the game)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Majority",
+     "change": "Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monastery 9",
+     "change": "+3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x2/x3/x11/x41",
+     "change": "Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x7",
+     "change": "Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x9",
+     "change": "Shepherds cannot be captured",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x11",
+     "change": "No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With x17",
+     "change": "Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x35",
+   "name": "Famous monasteries (first country set)",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Monastery tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Monastery",
+     "change": "Place as monk (normal) or as abbot (lying marker), decided when placing",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With x17/x12",
+     "change": "An abbot monastery never counts as finished (no keep pay, no duel)",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x36",
+   "name": "Famous monasteries (second country set)",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Monastery tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Monastery",
+     "change": "Place as monk (normal) or as abbot (lying marker), decided when placing",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With x17/x12",
+     "change": "An abbot monastery never counts as finished (no keep pay, no duel)",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x37",
+   "name": "Half tiles",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Triangle tiles, magazine set",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Triangle tiles, shop set",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Each player holds 2 triangle tiles",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Draw a tile",
+     "change": "Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Monastery",
+     "change": "Triangles count as tiles; two in one square count once",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Game end",
+     "change": "After the turn with the last square tile; unplayed triangles are lost",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x38",
+   "name": "City festival promo",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Finished town",
+     "change": "With the congress hall: majority +3",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Churches",
+     "change": "Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x39",
+   "name": "Fair promo tile",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Rules",
+     "change": "No rules of its own",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "compilation: the tile came without rules"
+    }
+   ]
+  },
+  {
+   "id": "x40",
+   "name": "Lookout towers",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles (one summary says 12 in parts, 6 in set-up)",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Kinds of bonus",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a follower",
+     "change": "On the tower tile as road, town or field follower, never on the tower",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Scoring",
+     "change": "When your road or town with a follower on the tower tile finishes, you also score the tower over its 3x3: 2 per follower, or 2 per banner, or 3 per monastery, or 1 per tile with a road, or 1 per tile with town; farmers never trigger",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x41",
+   "name": "The big tent",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 20,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: circus tiles",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: acrobat tiles",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Animal tokens",
+     "published": 16,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: worth 7",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: worth 6",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: worth 5",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: worth 4",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: worth 3",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "of these: worth 1",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Tent",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Showmaster figures",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Animal tokens stacked face down; each player gets a showmaster",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Circus tile",
+     "change": "First one gets a hidden token and the tent; no follower on the circus spot; spots close roads and cut fields",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Turn",
+     "change": "Next circus tile: score finished features, reveal the token, each figure on the 3x3 round the tent scores its value and stays; tent moves to the new tile with a new token; once more before final scoring",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "Acrobat tile has 2 spots; also usable when you later place next to it; a third on top completes the stack (mixed colours, followers only)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Turn",
+     "change": "Instead of placing, score any full stack: 5 per acrobat to its owner",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Every acrobat 5",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Majority",
+     "change": "Showmaster works as a follower; when scored or at the end also 2 per circus/acrobat tile on or round it, even without the majority; never an acrobat",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With x2/x3/x11",
+     "change": "Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With x17",
+     "change": "Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x42",
+   "name": "Fair-city markets",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Double-size tiles",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Rules",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "searched the web (shop listings only)"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Final scoring",
+     "change": "Followers moved to market quarters score at game end",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "only a one-line summary found"
+    }
+   ]
+  },
+  {
+   "id": "x43",
+   "name": "Orchards",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Tree tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Fruit tokens (values 5,4,3,2 for each of 6 fruits)",
+     "published": 24,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a tile",
+     "change": "A tree tile gets 4 tokens of one fruit",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn",
+     "change": "Follower on the tree tile, or later on a tile next to it (also diagonal): harvest (score the top token and keep it) or sell 1-4 tokens of different fruit for 3/6/10/15",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "Each unsold token 1",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Combinations",
+     "change": "Made for the base box; none official",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x44",
+   "name": "Toll houses",
+   "year": 2019,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Toll tokens",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Road",
+     "change": "Toll crossroads",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "searched the web and publisher pages; only counts from an encyclopedia"
+    }
+   ]
+  },
+  {
+   "id": "x45",
+   "name": "Country maps",
+   "year": 2019,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Map sheets (sold singly, several countries)",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "count of maps not in the general sheet"
+    },
+    {
+     "what": "Map markers",
+     "published": 30,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Map is open",
+     "change": "Tiles only on printed squares; start with tiles on at least 2 marked start squares",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "7 followers",
+     "change": "9 per player suggested",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "Extra per-country rules with markers",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "per-map sheets not opened"
+    }
+   ]
+  },
+  {
+   "id": "x46",
+   "name": "Peasant risings",
+   "year": 2020,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: town sign",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: road sign",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "of these: monastery sign",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "3 of the 12 go back unseen",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw",
+     "change": "A rising tile: from the active player on, each sends home all own unprotected followers on that feature kind and scores 2 per protected one; stops after the first player who had to return one",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a follower",
+     "change": "May lie down to be protected; farmers are never hit; protection ends when scored",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x47",
+   "name": "Gift cards",
+   "year": 2020,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Cards",
+     "published": 25,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "5 kinds x 5 cards",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Place a tile",
+     "change": "If your tile adds to another player's road or town, draw 1 card (max 1); before placing on a later turn you may play exactly 1",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards: synod",
+     "change": "A follower from supply onto any unfinished monastery, even occupied",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards: road sweeper",
+     "change": "Score any unfinished road now; the follower goes home",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards: cash out",
+     "change": "Take back one of your followers and score 2 per follower on that feature",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards: change of front and take two",
+     "change": "Effects are on the second page (German/English)",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "sheet page not read in full"
+    }
+   ]
+  },
+  {
+   "id": "x48",
+   "name": "Way markers",
+   "year": 2021,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles (each shows 2 of 3 sign types)",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Finished road",
+     "change": "Also score signs the road obeys on the next tile (left, straight, right): 1 each if one type, 2 if two, 3 if all three; a road ending on the next tile does not count",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final scoring",
+     "change": "1 per correct sign on your roads",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Combinations",
+     "change": "None official",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x49",
+   "name": "Wagers",
+   "year": 2022,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Bookmaker tiles",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Chips",
+     "published": 36,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Turn",
+     "change": "Betting",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "searched the web; rule sheet exists, not found"
+    }
+   ]
+  },
+  {
+   "id": "x50",
+   "name": "Fog and ghosts (stand-alone)",
+   "year": 2023,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Land tiles",
+     "published": 60,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Guards",
+     "published": 30,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Ghosts",
+     "published": 15,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Game",
+     "change": "Cooperative or competitive stand-alone game, can be mixed with the base",
+     "kind": "replaces",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "rules not collected: a different game"
+    }
+   ]
+  },
+  {
+   "id": "x51",
+   "name": "Other promo tiles and regional sets (after 2014)",
+   "year": 2015,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Fair, magazine and country promos, building sets, sheds",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "no open complete list: the two fan wikis refused (bot wall, payment wall); encyclopedia page lists none"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Rules",
+     "change": "Unknown",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "LIST",
+     "note": "as above"
+    }
+   ]
+  }
+ ]
+}

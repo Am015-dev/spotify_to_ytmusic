@@ -4,11 +4,11 @@ One line per rule or count; each is an `ok(...)` check in `rules-test.js` (run `
 
 - [x] 7 starting cards: Herald, Builder, TWO Governors, Trader, Envoy, Patron (publisher's card overview, read 22 Dec); no Settler
 - [x] every Settler is a market card for 1 grain
-- [x] tax coins on the region markers: brick 2, grain 2, tools 2, wine 1, cloth 1
+- [x] tax coins on the region markers: cloth 1, every other good 2
 - [x] decks I (8) and II (7) for 2 players; 15 / 21 / 26 / 30 market cards for 2 / 3 / 4 / 5 players
 - [x] decks III (6), IV (5) and V (4) card by card: kind, patron, cost
 - [x] patron counts per number of players match the table printed on the board
-- [x] small map: 25 cities (A7 B8 C10), 11 regions of 2-3 cities, 40 roads, 22 sea lanes; every city can be reached on both maps
+- [x] small map: 25 cities (A7 B8 C10), 11 regions of 2-3 cities, 40 roads, 23 sea lanes; every city can be reached on both maps
 - [x] 2 players use the small map, 3 to 5 the large one, 3 and 4 may choose the small one
 - [x] coins 5 to 9 in turn order; the Grand Governor starts with the last player and passes to the right
 - [x] Envoy: the top card of any other player, never an Envoy or an empty pile
@@ -83,3 +83,6 @@ One line per rule or count; each is an `ok(...)` check in `rules-test.js` (run `
 - [x] tie goes to the Grand Governor holder
 - [x] the 15th house ends the game
 - [x] gauntlet: computer-vs-computer games end with no broken invariant (storehouse <= 12, one colonist per line, right line type, card count, houses match)
+- [x] option Early scoring: first Herald only, best 2 coins, second 1, ties all paid, once
+- [x] option Coins instead of goods: 25 coins and up, no goods
+- [x] both options off = the base game

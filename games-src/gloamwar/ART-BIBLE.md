@@ -25,7 +25,8 @@ Proof: `proof/paper/` (sheet.jpg = old beside new). The prompts of the older pai
 
 ## Cards and leaders
 - A card scene is one line of words in `cardart.js` (`night|b:fort 60 104 1.5 #3f6b3a|f:archer 130 110 1.6`). paper-cards.js builds the same line as a stage of card: change the line, both looks follow.
-- The 36 cards with a picture of the owner keep it, in every look. They are painted, not cut: he decides whether they get a paper picture (say the card ids).
+- One style (owner, 22 Dec): in the paper look all 96 cards are scenes of card, also the 30 that had a painted picture (`PAPER` in cardart.js, by card id). The paintings stay in `?look=old`;
+  `src/art/cards/own-<card id>.webp` still wins in every look. A picture that is not cut yet is a plain sheet, a medal shows its sign: never empty, never the old drawing.
 - A leader has one shape and one joke; name and power are read from `CHARS`. A tap on the face in the hero window opens the poster. The jokes stand in `WHO`.
 
 ## The comic

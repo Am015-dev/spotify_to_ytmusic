@@ -35,7 +35,7 @@ function zoneTxt() { return Object.keys(WEATHERS[G.weather].zone).map(function (
 function raceInfo() {
   var me = G.cars[UI.seat]; sheet('<h2>This race</h2>' + condHtml() + (me.upg.length ? '<h3>Your garage cards</h3>' + lot(me.upg) : '') + '<div class="col"><button class="btn" id="wordB">What the cards say</button></div>'); $('#wordB').onclick = function () { words(raceInfo); };
 }
-function wordsHtml(all) { return '<ul>' + SYMBOLS.filter(function (y) { return all || !y[5] || (G.exp || []).indexOf(y[5]) >= 0; }).map(function (y) { return '<li><b>' + esc(y[4].replace('#', 'n').replace('(s)', 's').replace(/\.$/, '')) + '</b>: ' + esc(y[2].replace(/#/g, 'n').replace('(s)', 's')) + (y[3] ? ' <i>Must be done.</i>' : '') + '</li>'; }).join('') + '</ul>'; }
+function wordsHtml() { return '<ul>' + SYMBOLS.filter(function (y) { return !y[5] || (G.exp || []).indexOf(y[5]) >= 0; }).map(function (y) { return '<li><b>' + esc(y[4].replace('#', 'n').replace('(s)', 's').replace(/\.$/, '')) + '</b>: ' + esc(y[2].replace(/#/g, 'n').replace('(s)', 's')) + (y[3] ? ' <i>Must be done.</i>' : '') + '</li>'; }).join('') + '</ul>'; }
 function words(back) { sheet('<h2>What the cards say</h2>' + wordsHtml() + '<div class="col"><button class="btn go" id="bkB">Back</button></div>', true); $('#bkB').onclick = back; }
 function fullIntro(done) {   /* season: the event first; then the garage; then go */
   var ch = UI.season, go = function () { G.drafting ? garageSheet(done) : done(); };

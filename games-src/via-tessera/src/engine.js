@@ -24,10 +24,13 @@
     G.seed = G.rs;
     G.map = D.mapsFor(G.np).indexOf(o.map) >= 0 ? o.map : D.mapsFor(G.np)[0]; VT.useMap(G.map);
     var names = o.names || ['You', 'Rival', 'Third', 'Fourth', 'Fifth'];
+    // options (off by default; a game with both off is the base game, move for move): rich = coins 25 to 29 and no goods at the start;
+    // early = each player's points are noted at their first Herald and paid once in coins (the points never count for the score)
+    if (o.rich) G.rich = true;
     G.pl = [];
     for (var i = 0; i < G.np; i++) {
-      var p = { name: names[i], ai: (o.ai && o.ai[i]) || null, coins: D.START_COINS[i], goods: emptyGoods(), hand: D.START_HAND.slice(), disc: [], houses: [], cols: [], laurel: false };
-      for (var g in D.START_GOODS) p.goods[g] = D.START_GOODS[g];
+      var p = { name: names[i], ai: (o.ai && o.ai[i]) || null, coins: (G.rich ? D.RICH_COINS : D.START_COINS)[i], goods: emptyGoods(), hand: D.START_HAND.slice(), disc: [], houses: [], cols: [], laurel: false };
+      if (!G.rich) for (var g in D.START_GOODS) p.goods[g] = D.START_GOODS[g];
       D.START_COLS.forEach(function (c) { p.cols.push({ t: c.t, at: c.board ? { c: D.CAPITAL } : null }); });
       G.pl.push(p);
     }
@@ -53,7 +56,8 @@
     while (G.disp.length < D.DISPLAY && G.deck.length) G.disp.push(G.deck.shift());
     if (o.first != null) G.cur = o.first;
     G.pm = (G.cur + G.np - 1) % G.np;   // the Grand Governor tile starts with the last player in turn order
-    for (var t = 0; t < G.np; t++) G.pl[(G.cur + t) % G.np].coins = D.START_COINS[t];
+    for (var t = 0; t < G.np; t++) G.pl[(G.cur + t) % G.np].coins = (G.rich ? D.RICH_COINS : D.START_COINS)[t];
+    if (o.early) G.early = { pts: G.pl.map(function () { return null; }) };   // one entry per player: points noted at the first Herald
     lg(G, 'A new game begins.');
     return G;
   };
@@ -352,6 +356,7 @@
       var n = p.disc.length; p.hand = p.hand.concat(p.disc); p.disc = [];
       var bonus = Math.max(0, n - D.TRIBUNE_FREE); p.coins += bonus;
       lg(G, p.name + ' takes ' + n + ' cards back' + (bonus ? ' and ' + bonus + ' coins' : '') + '.');
+      if (G.early && !copied && G.early.pts[pi] == null) earlyNote(G, pi);   // the player's first Herald of the game (an Envoy copy does not count)
       G.pend = { h: 'trib', card: id };
       if (!VT.canPlaceCol(G, pi, D.CAPITAL, 'L') && !VT.canPlaceCol(G, pi, D.CAPITAL, 'S')) return endTurn(G);
       return G;
@@ -369,6 +374,18 @@
       return endTurn(G);
     }
     throw new Error('unknown action ' + a);
+  }
+  // early scoring: note the points at the first Herald; once every player has noted theirs, pay once.
+  // Top points get 2 coins, the next distinct value gets 1. The noted points never count for the final score.
+  function earlyNote(G, pi) {
+    var e = G.early, pts = VT.score(G, pi).total;
+    e.pts[pi] = pts;
+    lg(G, G.pl[pi].name + ' notes ' + pts + ' points (early scoring).');
+    if (e.paid || e.pts.some(function (x) { return x == null; })) return;
+    var top = Math.max.apply(null, e.pts), below = e.pts.filter(function (x) { return x < top; }), second = below.length ? Math.max.apply(null, below) : null;
+    e.pts.forEach(function (x, i) { if (x === top) G.pl[i].coins += 2; else if (x === second) G.pl[i].coins += 1; });
+    e.paid = true;
+    lg(G, 'Early scoring pays: 2 coins to the top' + (second == null ? ' (all tied)' : ', 1 to the next') + '.');
   }
   function triggerEnd(G, pi, why) {
     if (G.ender >= 0) return;

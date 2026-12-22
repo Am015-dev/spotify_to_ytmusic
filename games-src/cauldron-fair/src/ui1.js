@@ -39,7 +39,7 @@ function add(e, k) { if (k == null || k === false) return; if (Array.isArray(k))
 function svgEl(s) { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstChild; }
 const chipHTML = (key, size, o) => KIT.chipSVG(key[0], +key.slice(1), Object.assign({ size: size || 30 }, o || {}));
 const chipN = (key, size) => svgEl(chipHTML(key, size));
-const avHTML = (i, size) => KIT.avatarSVG(chefOf(i), { size: size || 40 });
+const avHTML = (i, size) => campCast(i) ? campHead(campCast(i), size || 40) : KIT.avatarSVG(chefOf(i), { size: size || 40 });
 const chefOf = s => G && G.players[s] ? G.players[s].char : s;
 const ico = (n, s, a) => KIT.icon(n, s || 18, a);
 const nameList = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
