@@ -1,6 +1,6 @@
 // The journey with real taps: node journey-test.js [402x724,2048x1146,375x667,1366x768]. After games-src/kot/journey-test.js.
 // title -> map -> card -> scenes -> game -> scene -> result; lost twice: easier game or go on; a shut stop; an old save; the levels; all 20 cards and plates; Pocket's bag.
-const { chromium } = require('playwright'), path = require('path');
+const { chromium } = require('playwright'), path = require('path'), { EXE } = require('./smoke.js');
 const SIZES = (process.argv[2] || '402x724,2048x1146,375x667,1366x768').split(',').map(s => s.split('x').map(Number)); let bad = 0, n = 0;
 async function run(b, W, H) {
   const touch = W < 600, ok = (c, m) => { n++; if (!c) { bad++; console.log('  FAIL ' + W + ': ' + m); } };
@@ -32,4 +32,4 @@ async function run(b, W, H) {
   }
   await c.close();
 }
-(async () => { const b = await chromium.launch(); await Promise.all(SIZES.map(s => run(b, s[0], s[1]).catch(e => { bad++; console.log('  FAIL ' + s[0] + ': stopped, ' + e.message.split('\n').slice(0, 3).join(' ')); }))); await b.close(); console.log((bad ? 'FAIL ' : 'PASS ') + (n - bad) + ' of ' + n); process.exit(bad ? 1 : 0); })();
+(async () => { const b = await chromium.launch(EXE); await Promise.all(SIZES.map(s => run(b, s[0], s[1]).catch(e => { bad++; console.log('  FAIL ' + s[0] + ': stopped, ' + e.message.split('\n').slice(0, 3).join(' ')); }))); await b.close(); console.log((bad ? 'FAIL ' : 'PASS ') + (n - bad) + ' of ' + n); process.exit(bad ? 1 : 0); })();

@@ -121,7 +121,8 @@ unlocked:[ids], last}`. Stars keep the best ever. `GNS.result({..., mode:'campai
    quiet?: [[x0,y0,x1,y1]...] scenery the plate of the next stop must not cover, under(): SVG below the road, over(): SVG above it (the front half of a gate), bleed: colour outside}`. Draw past the box on all sides, other screen shapes show it.
 4. Hooks: `figure(castId)` -> `{src, ar}` cut-out picture and width/height · `me()` -> my piece, same shape · `mark(on)` -> SVG in a 24x20 box, `markName`
    ("crown"; never the word for the game's own points) · `startLine(def)` every head start in words (3.10) · `levelSetup(def, 'easy'|'medium'|'hard')` ·
-   `beforeStop(def)` -> Promise, e.g. a clip · `afterStop(def, result)` -> Promise, after a game and before its result (`result.won`, `.first`, `.stars`) · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line.
+   `beforeStop(def)` -> Promise, e.g. a clip · `afterStop(def, result)` -> Promise, after a game and before its result (`result.won`, `.first`, `.stars`) · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line ·
+   `earned(result)` a line "Earned" on the result, won or lost (redline-rally's prize money).
 5. Easy / Medium / Hard is the whole journey's level: the rivals' `aiLevel` goes one step down / as written / one step up; the best level won is kept (`lv`).
    Measure it (`kot/campsim.js 20 all normal hard`).
    Played together: `whoLine(def)` who sits at the table (in place of "Good rival") · `lostLine(chapter)` the line after a loss.

@@ -28,47 +28,15 @@ function musicSlot() {
 }
 function musicSync() { if (MUS_ON) try { GXMUS.sync(); } catch (e) { } }
 // ---------------- help kit: first-time bubbles per phase + the hint bulb (from the computer's own choice)
-function helpPhase() {
-  if (!G || !myTurn() || (typeof tutOn === 'function' && tutOn())) return null;
-  if (panelUp()) return null;   // never over a drawer, the story map or a full-screen panel
-  var Q = G.q; if (UI.sel != null && !Q) return 'play';
-  if (!Q) return 'act'; return { die: 'die', egg: 'egg', draw: 'draw', bonus: 'bonus', pwTuck: 'power', pwTrade: 'power', pwMay: 'power', pwGive: 'power', pwGain: 'power', pwMove: 'power', pwCopy: 'power', play2: 'play', bonusPick: null }[Q.h] || null;
-}
 function panelUp() { var m = document.querySelector('.gxc'); return !!((window.GX && GX.open) || (m && !m.hidden) || !$('#title').hidden || !$('#setup').hidden || !$('#result').hidden || !$('#pass').hidden || !$('#pop').hidden); }
-function hideHelp() { try { if (window.GXH) GXH.hide(); } catch (e) { } }
-function moveTarget(m) {
-  if (!m) return null;
-  if (m.t === 'act') return $('.ract[data-h="' + ['food', 'eggs', 'cards'].indexOf(m.a) + '"]');
-  if (m.t === 'play') return UI.sel === m.i ? $('.row[data-h="' + m.h + '"] .slot.next') : $('#hand .bc[data-i="' + m.i + '"]');
-  if (m.t === 'die') return $('.die[data-i="' + m.i + '"]');
-  if (m.t === 'egg' || m.t === 'trade') return $('.bc[data-a="bird"][data-h="' + m.h + '"][data-c="' + m.c + '"]');
-  if (m.t === 'tray') return $('.bc[data-a="tray"][data-i="' + m.i + '"]');
-  if (m.t === 'deck') return $('#deckb');
-  if (m.t === 'tuck' || m.t === 'toss') return $('#hand .bc[data-i="' + m.i + '"]');
-  return $('#acts .btn');
-}
-function helpInit() {
-  if (!window.GXH) return;
-  try {
-    GXH.init({ game: 'perch-and-plume', defaultOn: false, avoid: '.glow,[data-legal],#acts .btn,#feeder,#tray',
-      steps: {
-        act: { target: function () { return $('.ract[data-h="0"]'); }, title: 'One action a turn', text: 'Use a habitat row, or play a bird from your hand.' },
-        play: { target: function () { return $('.slot.next[data-legal]') || $('#mat'); }, title: 'Place your bird', text: 'A bird goes in the leftmost free space. Spaces further right cost eggs.' },
-        die: { target: function () { return $('#feeder'); }, title: 'The birdfeeder', text: 'Each die is one food. An empty feeder rolls all five dice again.' },
-        egg: { target: function () { return $('.bc[data-a="bird"][data-legal]') || $('#mat'); }, title: 'Lay eggs', text: 'Each egg is a point. A bird holds only as many eggs as its nest shows.' },
-        draw: { target: function () { return $('#tray'); }, title: 'Draw birds', text: 'The tray shows three birds; the deck is a surprise.' },
-        bonus: { target: function () { return $('#acts'); }, title: 'A trade', text: 'This space offers a trade for one more. Yes or no thanks.' },
-        power: { target: function () { return $('.bc.firing') || $('#hand'); }, title: 'A bird power', text: 'This bird asks for a decision. Skip is always allowed.' }
-      },
-      rules: RULES.map(function (r) { return { title: r[0], text: r[1].split('. ')[0].slice(0, 120) + '.' }; }).slice(0, 4)
-        .concat([{ phase: 'act', title: 'Rows grow', text: 'More birds in a row means a bigger action, and every brown power in it fires.' },
-          { phase: 'play', title: 'Paying for birds', text: 'Pay the food shown. Any two food can stand in for one.' },
-          { phase: 'die', title: 'Food dice', text: 'The food your birds in hand need is the best food.' },
-          { phase: 'egg', title: 'Nests', text: 'Each bird holds as many eggs as its nest shows.' },
-          { phase: 'draw', title: 'The tray', text: 'The tray refills at the end of your turn.' }]) });
-    GXH.bulb({ el: '#whatbtn', rulesFor: function () { return helpPhase() || 'act'; },
-      suggest: function () { if (!myTurn()) return null; var m = hintAny(); if (!m) return null; var el = moveTarget(m); if (!el) return null; return { target: function () { return moveTarget(m); }, why: PPAI.why(G, UI.view, m) }; } });
-  } catch (e) { }
+// live chapter goal: always visible during a story chapter, with the count and a tick once met
+var GOAL_LABEL = { forest: 'Forest birds', eggs: 'Eggs', birds: 'Birds played', goals: 'Round-goal points', bonus: 'Bonus points', score: 'Score', margin: 'Lead over the best rival' };
+function campGoalLive(g, def) {
+  var gl = def.goal || {}, m = campMetrics(g), k = gl.type === 'score' ? 'score' : gl.type === 'margin' ? 'margin' : gl.type === 'custom' ? gl.k : null;
+  if (!k) return { label: 'Win the year', cur: m.margin > 0 ? 'ahead by ' + m.margin : m.margin === 0 ? 'level' : 'behind by ' + (-m.margin), met: m.won && g.phase === 'over', pending: g.phase !== 'over', lead: m.margin > 0 };
+  var v = Math.max(0, m[k]); if (k === 'margin') v = m.margin;
+  var met = campIsWon(g, def);
+  return { label: GOAL_LABEL[k] || k, cur: v + ' of ' + gl.value, met: k === 'margin' ? m.won && m.margin >= gl.value : (v >= gl.value && (gl.winNotNeeded || m.won)), pending: g.phase !== 'over', num: v, need: gl.value, winNeeded: !gl.winNotNeeded };
 }
 // ---------------- story (shell/gx-campaign.js)
 function campStart(def) {
@@ -76,7 +44,6 @@ function campStart(def) {
   if (su.solo) seats.push({ name: op.name, kind: 'automa', lvl: op.aiLevel, face: op.cast });
   else seats.push({ name: op.name, kind: 'ai', lvl: op.aiLevel, face: op.cast });
   (su.extra || []).forEach(function (x) { seats.push({ name: x.name, kind: 'ai', lvl: def.easy ? 'easy' : (x.lvl || op.aiLevel), face: x.face }); });
-  UI.hints = def.hints !== false;
   startGame({ seats: seats, mode: 'campaign', camp: def, twist: def.twist || null, seed: su.seed == null ? undefined : su.seed });
   if (def.twist) setTimeout(function () { if (G && G.phase !== 'over' && $('#setup').hidden) toast(def.twist.text, 3600); }, 1500);   // the goal itself lives in the live tracker and on the starting-hand screen
 }
@@ -98,7 +65,7 @@ function campJourney() {
     levelSetup: function (d, l) { var by = { easy: -1, medium: 0, hard: 1 }[l]; (d.setup.extra || []).forEach(function (x) { x.lvl = CAMP_AI[Math.max(0, Math.min(2, CAMP_AI.indexOf(x.lvl || 'normal') + by))]; }); },
     startLine: function (d) { return d.easy && !d.twist ? 'No head start for anyone.' : ''; },
     showReward: function () { return false; },
-    buttons: function () { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Learn to play'; b.addEventListener('click', function () { GXC.close(); tutStart(); }); return innerWidth >= 900 ? [b] : []; }
+    buttons: function () { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'First game'; b.addEventListener('click', function () { GXC.close(); tutStart(); }); return innerWidth >= 900 ? [b] : []; }
   });
 }
 function campInit() {
@@ -106,8 +73,8 @@ function campInit() {
   try {
     GXC.init({ game: 'perch-and-plume', data: window.CAMPAIGN, startChapter: campStart, isWon: campIsWon, metrics: campMetrics, journey: campJourney(),
       portrait: function (who, size, c) { var d = document.createElement('span'); d.style.cssText = 'display:block;width:100%;height:100%'; d.innerHTML = portraitHTML(who in window.CAMPAIGN.cast ? who : c && c.cast); return d; },
-      headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'Tutorial'; b.setAttribute('aria-label', 'Replay the tutorial'); b.addEventListener('click', function () { GXC.close(); tutStart(); }); return [b]; },
-      onExit: function () { if (G && G.phase !== 'over' && UI.mode !== 'tutorial' && $('#title').hidden) { render(); return; } UI.camp = null; showTitle(); },   // opened from a running game's Menu: Back returns to that game
+      headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'First game'; b.setAttribute('aria-label', 'Play the first game'); b.addEventListener('click', function () { GXC.close(); tutStart(); }); return [b]; },
+      onExit: function () { if (G && G.phase !== 'over' && $('#title').hidden) { render(); return; } UI.camp = null; showTitle(); },   // opened from a running game's Menu: Back returns to that game
       scores: function (g) { return (g.final || g.pl.map(function (p, i) { return PP.scoreOf(g, i); })).map(function (s) { return s.total; }); },
       seats: function (g) { return g.pl.map(function (p, i) { return { name: p.name, me: i === 0, ai: p.kind !== 'human' ? p.lvl : undefined }; }); } });
   } catch (e) { }
@@ -115,9 +82,9 @@ function campInit() {
 // ---------------- boot
 function boot() {
   try { GX.init({ key: 'pp' }); } catch (e) { }
-  rowArtInit(); bootDrawers(); campInit(); helpInit(); musicInit();
-  try { var go = GXC.open; GXC.open = function () { hideHelp(); return go.apply(this, arguments); }; } catch (e) { }
-  try { var gs = GX.show; GX.show = function () { hideHelp(); return gs.apply(this, arguments); }; } catch (e) { }
+  rowArtInit(); bootDrawers(); campInit(); musicInit();
+  try { var go = GXC.open; GXC.open = function () { return go.apply(this, arguments); }; } catch (e) { }
+  try { var gs = GX.show; GX.show = function () { return gs.apply(this, arguments); }; } catch (e) { }
   try { if (GX.onResize) GX.onResize(function () { if (G) render(); }); } catch (e) { }
   try { if (window.GNS && GNS.achievements) GNS.achievements('perch-and-plume', [
     { id: 'win', name: 'Field champion', how: 'Win a game against the computer.', test: function (r) { return r.won && r.mode === 'vs'; } },

@@ -93,7 +93,8 @@ function sources(k) {
   if (me.ex) G.sites.forEach((x, i) => { if (x.tile && V.SITE[x.tile].rew[k] && VG.freeSite(G, UI.view, i)) o.push('the ' + V.SITE[x.tile].name); }); G.row.forEach(id => { if (id && V.CARDS[id].t === 'art' && gives(V.CARDS[id].ops)) o.push(V.CARDS[id].name + ' at the stall'); });
   return o.slice(0, 2);
 }
-function lackHTML(L) { const ks = Object.keys(L); if (!ks.length) return ''; return '<div class="lack">' + ks.map(k => k === 'trip' ? `<p><b>You lack a trip: ${esc(list(L.trip.map(t => V.TNAME[t])))}.</b> A card with that sign, or 2 coins for a Plane.</p>` : (s => `<p><b>You lack ${L[k]} ${rw(k, L[k])}.</b> ${s.length ? 'Look at: ' + esc(s.join(' or ')) + '.' : 'Nothing gives it right now.'}</p>`)(sources(k))).join('') + '</div>'; }
+const planeWords = () => G.planeCost > 9 ? 'Coins hire no Plane at this stop.' : G.planeCost + ' coins hire a Plane.';
+function lackHTML(L) { const ks = Object.keys(L); if (!ks.length) return ''; return '<div class="lack">' + ks.map(k => k === 'trip' ? `<p><b>You lack a trip: ${esc(list(L.trip.map(t => V.TNAME[t])))}.</b> A card with that sign helps. ${planeWords()}</p>` : (s => `<p><b>You lack ${L[k]} ${rw(k, L[k])}.</b> ${s.length ? 'Look at: ' + esc(s.join(' or ')) + '.' : 'Nothing gives it right now.'}</p>`)(sources(k))).join('') + '</div>'; }
 // ---------------------------------------------------------------- the chart: an island drawn at the real size of its frame
 /* spots in % of the chart. Shore camps along the beach, ruins behind them, deep ruins at the back, the climb on the right. */
 const SPOT = {
@@ -147,7 +148,7 @@ function render() {
   B.toggle('stall-open', !!UI.stall); B.toggle('vg-mine', myTurn());
   drawChart();
   const S = UI.sel || {}, RC = reach();
-  $('#barstat').innerHTML = G.phase === 'over' ? (phone() ? '5' : 'The end') : `<span class="rw">Round </span>${G.round}<span class="ofw"> of ${G.rounds}</span>`;
+  $('#barstat').innerHTML = G.phase === 'over' ? (phone() ? G.rounds : 'The end') : `<span class="rw">Round </span>${G.round}<span class="ofw"> of ${G.rounds}</span>` + campToday();
   renderScores();
   const gS = {}, gR = {}, sS = {}, sR = {}; L.forEach(m => { if (m.s != null && m.t !== 'ans') gS[m.s] = 1; if (m.t === 'buy') gR[m.r] = 1; if (q && m.v != null) { if (SITEQ[q.h]) gS[m.v] = 1; if (q.h === 'buy') gR[m.v] = 1; } });
   Object.keys(RC.by).forEach(k => { const n = +k.slice(1); if (k[0] === 's' || k[0] === 'b') sS[n] = 1; if (k[0] === 'r') sR[n] = 1; });
@@ -212,7 +213,7 @@ function renderGoals(S) {
   const show = !inLesson() && UI.humans.length > 0 && G.phase === 'play', L = show ? goals(G, UI.view) : [], face = !!UI.face; $('#dock').classList.toggle('points', !show || face); h.hidden = !show;
   const flip = (t, l) => `<button type="button" class="flip" data-a="flip" aria-label="${l}">${t}</button>`;
   h.innerHTML = L.map(g => { const many = g.need.filter(z => z.k === 'compass').length > 3, me = G.p[UI.view], T = many ? [`<span class="nt${me.res.compass >= 6 ? ' ok' : ''}"><b>${Math.min(6, me.res.compass)}/6</b>${ic('compass')}</span>`].concat(g.need.filter(z => z.k !== 'compass').map(z => `<span class="nt${z.ok ? ' ok' : ''}">${tokIc(z)}</span>`)) : g.need.map(z => `<span class="nt${z.ok ? ' ok' : ''}">${tokIc(z)}</span>`);
-    return `<button type="button" class="goal g-${g.k}${g.lack ? '' : ' ready'}${S.k === 'aim' && S.x === g.aim ? ' sel' : ''}" data-a="aim" data-k="${g.aim}" aria-label="${esc(`${cap1(g.verb)}: needs ${needWords(g)}. ${g.lack ? g.lack + ' missing' : 'You have it all'}. Brings ${g.vp} points.`)}"><span class="gp">${goalPic(g)}</span><span class="gt"><b class="gn">${g.nm}</b><span class="gb"><b>${g.vp}</b>${ic('star', 'points')}</span>${g.more}</span><span class="gw">${T.join('')}</span></button>`; }).join('') + (phone() && show ? flip(ic('star'), 'Show the points') : '');
+    return `<button type="button" class="goal g-${g.k}${g.lack ? '' : ' ready'}${campAim() && campAim().k === g.k ? ' today' : ''}${S.k === 'aim' && S.x === g.aim ? ' sel' : ''}" data-a="aim" data-k="${g.aim}" aria-label="${esc(`${cap1(g.verb)}: needs ${needWords(g)}. ${g.lack ? g.lack + ' missing' : 'You have it all'}. Brings ${g.vp} points.`)}"><span class="gp">${goalPic(g)}</span><span class="gt"><b class="gn">${g.nm}</b><span class="gb"><b>${g.vp}</b>${ic('star', 'points')}</span>${g.more}</span><span class="gw">${T.join('')}</span></button>`; }).join('') + (phone() && show ? flip(ic('star'), 'Show the points') : '');
   $('#aim').querySelectorAll('.flip').forEach(e => e.remove()); if (phone() && show && face) $('#aim').insertAdjacentHTML('beforeend', flip(ic('compass'), 'Show what you can go for'));
   const lit = show && myTurn() && !G.q ? L.filter(g => S.k === 'aim' ? S.x === g.aim : !UI.sel && UI.mode === 'first' && UI.acted !== G.round) : []; $$('.lit').forEach(e => e.classList.remove('lit', 'l-ruin', 'l-climb', 'l-card', 'l-guard'));
   lit.forEach(g => g.lit.forEach(k => { const e = keyEl(k); if (e) e.classList.add('lit', 'l-' + g.k); }));
