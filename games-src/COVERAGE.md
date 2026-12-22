@@ -130,7 +130,7 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
 | meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 4 of 5 | 0 | 2 | 1 | 0 | incomplete |
-| meadowfold | Refuge tiles (module) | 0 of 5 | 0 of 16 | 0 | 0 | 18 | 3 | not started |
+| meadowfold | Refuge tiles (module) | 5 of 5 | 12 of 16 | 2 | 2 | 0 | 0 | incomplete |
 | meadowfold | New valleys, sides C and D (module) | 4 of 5 | 9 of 11 | 0 | 2 | 1 | 0 | incomplete |
 | meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
