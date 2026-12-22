@@ -1,7 +1,7 @@
 # Expansion rules (read before coding)
 
 ## x1: Dipping Bowl promo (2014, 4 cards)
-State: not built. Sources are second-hand (LIST, FORUM); the promo's own rule sheet was not found.
+State: built, a switch at set-up (quick game, hot-seat, watch, online host), off by default. Sources are second-hand (LIST, FORUM); the promo's own rule sheet was not found.
 
 - Adds **4 Dipping Bowl cards** to the deck. They are drafted like any card.
 - At the end of a round, count the **different background colours** of the cards each diner has on the table. The bowl's own colour counts.
@@ -9,14 +9,10 @@ State: not built. Sources are second-hand (LIST, FORUM); the promo's own rule sh
 - A Custard Cup counts as a colour only in the round it was played.
 - Set-up, hand sizes, passing, three rounds, 2-5 diners, winner: no change found.
 
-### Not public: the builder needs a decision or a better source
-| Question | What sources say |
-|---|---|
-| Tie for most colours | each tied owner scores 4 (rules of the later stand-alone box) / the 4 are split, rounded down (retailer, forum) |
-| Two bowls on one table | each scores (later box) / only one scores (retailer) |
-| Which base cards share a colour | no written source; needs a photo of the cards |
-| Any change to the deal or deck by player count | nothing found |
-| Two-player third table | nothing found |
+### Decided (ours; not public)
+- Tie for most colours: every tied bowl scores 4. Several bowls with one diner: each scores (both as in the later stand-alone box).
+- Colours, from the card pictures on the published rule sheet: nigiri and Fire Paste yellow, rolls red, prawn purple, fish green, bun blue, sticks teal, custard pink. The bowl is its own brown (ours).
+- All 4 bowls go in at every player count. The third table's counter is compared like a diner's.
 
 One switch, off by default; with it off the game is move for move as before. No second expansion, so no combinations between expansions.
 
