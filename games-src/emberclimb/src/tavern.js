@@ -140,6 +140,13 @@
     g.map.forEach(function (n) { n.nx.forEach(function (q) { var a = pos(n), b = pos(g.map[q]), dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy), u = a.s * .44, v = b.s * .44; if (l < u + v) return; var P = [a.x + dx / l * u, a.y + dy / l * u], Z = [b.x - dx / l * v, b.y - dy / l * v], walked = n.vis && g.map[q].vis, open = n.id === g.at; S([P, Z], walked ? 5.6 : open ? 4.2 : 2.6, walked ? 1 : open ? 1 : .8); }); });
     ct.putImageData(im, 0, 0);
   }
+  // between fights the heroes may change rows: top row first, a tap moves a hero one row down (the bottom one goes up)
+  function rowSwitch(m, g) {
+    var b = h('button', 'btn alt tvrowb', 'Rows'); b.id = 'rows'; on(b, function () { UI.rowsOpen = 1; render(); }); m.appendChild(b); if (!UI.rowsOpen) return;
+    var ov = h('div', 'ov'), L = g.hs.filter(function (x) { return !x.dead; }).sort(function (p, q) { return p.row - q.row; }); ov.appendChild(h('h2', '', 'Rows, top to bottom')); ov.appendChild(h('div', 'sub', 'Tap a hero to move one row down.'));
+    L.forEach(function (x, i) { var t = h('button', 'btn alt', (i + 1) + '. ' + D.H[x.k].name.split(' ')[0]); on(t, function () { var y = i + 1 < L.length ? L[i + 1] : L[i - 1]; E.performMove({ t: 'rows', h: g.hs.indexOf(x), j: g.hs.indexOf(y) }); E.save(); render(); }); ov.appendChild(t); });
+    var d = h('button', 'btn', 'Done'); on(d, function () { UI.rowsOpen = 0; render(); }); ov.appendChild(d); m.appendChild(ov);
+  }
   function mapScr() {
     var g = G(), m = h('div', 'tv'), W = wide(), rc = E.reachable(), F = g.F || 9; hud(); m.id = 'map'; m.setAttribute('data-board', '1'); m.appendChild(backdrop()); m.appendChild(party(g)); m.appendChild(tag(g)); m.appendChild(line()); var hide = h('div', 'hide', null, [pic(W ? 'leatherw' : 'leathert', 'skin')]), inn = h('div', 'in'), cv, ck; hide.appendChild(inn); m.appendChild(hide); app.appendChild(m);
     var w = inn.clientWidth, hh = inn.clientHeight, S = W ? Math.min(70, hh / (F + 1) * .92) : Math.min(46, hh / (F + 1) * .98), foot = W ? .9 : .75;
@@ -155,6 +162,7 @@
     });
     var at = g.at >= 0 && g.map[g.at] ? pos(g.map[g.at]) : { x: w / 2, y: hh * .99 }, nh = g.hs.length; g.hs.forEach(function (x, i) { var pw = put(h('div', 'pawn', null, [A('hero-' + x.k, '', { noph: 1 })]), at); pw.style.setProperty('--i', nh === 1 ? .8 : i - (nh - 1) / 2 + (i >= nh / 2 ? .35 : -.35)); pw.setAttribute('aria-hidden', 'true'); inn.appendChild(pw); });
     m.appendChild(h('div', 'tvleg', null, 'mersvt'.split('').map(function (k) { return h('span', 't-' + k, null, [h('i', '', null, [pic('st-' + k), nodeIc(k)]), h('b', '', NODEL[k])]); })));
+    if (g.hs.length > 1) rowSwitch(m, g);
     if (!W) m.classList.add('ph'); m.appendChild(h('div', 'tvhs', null, g.hs.map(function (x, i) { var s = slab(D.H[x.k].name.split(' ')[0], x, 1); return s; })));
     var QI = (window.EC_STORY || {}).quick; if (QI && UI.hints && !UI.camp && g.at < 0 && !(window.GXT && GXT.active()) && UI.qIntro !== g.seed && UI.say) { UI.qIntro = g.seed; setTimeout(function () { UI.say(QI.intro[Math.abs(g.seed | 0) % QI.intro.length], 4200); }, 200); }
   }

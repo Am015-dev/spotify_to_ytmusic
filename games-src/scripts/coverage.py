@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Reads every */coverage.json (format: BRIEF-COMPLETE.md), checks the claims and writes COVERAGE.md. Exit 1 if a claim does not hold."""
+"""Reads every */coverage.json (format: BRIEF-COMPLETE.md), checks the claims, writes the overview COVERAGE.md and one page per game in coverage/. Exit 1 if a claim does not hold."""
 import json, pathlib, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 ST = ['in', 'part', 'ours', 'missing', 'not public']
 bad, top, body = [], [], []
+(R / 'coverage').mkdir(exist_ok=True)
 fs = sorted(p for p in R.glob('*/**/coverage.json') if 'node_modules' not in p.parts and '.staging' not in p.parts)
 for p in fs:
     try: d = json.loads(p.read_text())
     except Exception as e: bad.append(f'{p.relative_to(R)}: {e}'); continue
-    g = d.get('slug', p.parent.name); body.append(f'\n## {g}\n')
+    g = d.get('slug', p.parent.name); body = [f'# {g}: what is in, what is missing (made by scripts/coverage.py)\n']
     for b in d.get('boxes', []):
         n = f"{g} / {b.get('name', b.get('id'))}"; I, U = b.get('items', []), b.get('rules', [])
         for r in I + U:
@@ -24,7 +25,8 @@ for p in fs:
         body.append(f"### {b.get('name', b.get('id'))} ({b.get('year', '?')}, {b.get('switch', '?')}): {state}\n")
         if I: body += ['| Thing | Published | Ours | State | Source |', '|---|---|---|---|---|'] + [f"| {r.get('what')} | {r.get('published', '')} | {r.get('ours', '')} | {r.get('state')}{': ' + r['note'] if r.get('note') else ''} | {r.get('source', '')} |" for r in I] + ['']
         if U: body += ['| Rule | Change by this box | State | Test |', '|---|---|---|---|'] + [f"| {r.get('rule')} | {(r.get('kind', '') + ': ' if r.get('change') else '') + r.get('change', '')} | {r.get('state')}{': ' + r['note'] if r.get('note') else ''} | {r.get('test', '')} |" for r in U] + ['']
-head = ['# What is in, what is missing (made by scripts/coverage.py, do not edit by hand)', '', 'Things and rules: how many are in with the published number and function. A box is complete only when nothing is left in the other columns.', '',
+    (R / 'coverage' / f'{g}.md').write_text('\n'.join(body).rstrip() + '\n')
+head = ['# What is in, what is missing (made by scripts/coverage.py, do not edit by hand)', '', 'Things and rules: how many are in with the published number and function. A box is complete only when nothing is left in the other columns. Every thing and rule of a game: coverage/<game>.md.', '',
         '| Game | Box | Things in | Rules in | Part | Our own | Missing | Not public | State |', '|---|---|---|---|---|---|---|---|---|'] + ['| ' + ' | '.join(map(str, t)) + ' |' for t in top]
-(R / 'COVERAGE.md').write_text('\n'.join(head + body).rstrip() + '\n')
+(R / 'COVERAGE.md').write_text('\n'.join(head).rstrip() + '\n')
 print(f'{len(fs)} games, {len(top)} boxes, {sum(t[-1] == "complete" for t in top)} complete'); [print('WRONG', b) for b in bad]; sys.exit(bool(bad))
