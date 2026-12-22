@@ -39,7 +39,7 @@
 "corwin(sad): And not one of us dared to go back and say so.",
 "you: Then come along. All of you. | you!cheer"]},
 "end":{"bg":"throne","cast":"odile@20 you@46 corwin@80","post":"end2","lines":[
-"odile: It goes under the short leg. This throne has wobbled for thirty years. | odile>pebble",
+"odile: It goes under the short leg. This throne has wobbled for thirty years. | odile>pebble:s",
 "you(oh): That is all? A pebble for a chair? | you!jump",
 "odile: I asked every apprentice for one. Each of them looked inside, and never came home. | odile!shake",
 "corwin(sad): I threw mine into the harbour. I was afraid to tell you. | corwin!bow",
@@ -142,7 +142,7 @@
 "corwin: Customs. Rule four: nobody holds more than eight gems. | corwin!hips",
 "pip: I have a spoon, a sock and a bun. Do they count? | pip!shrug",
 "corwin(flat): Rule four is about gems. | corwin!shake"],
-"won":["corwin: Everything is in order. How annoying.","you: Did this pebble always have a stripe? | you>pebble"],
+"won":["corwin: Everything is in order. How annoying.","you: Did this pebble always have a stripe? | you>pebble:s"],
 "close":"corwin: By one gem. I shall count again.","big":"corwin(oh): There is no rule against that. There should be.",
 "lost":"corwin: Rule five. The loser fills in the form again."},
 "n4":{"foe":"verena","gem":"p","before":[
