@@ -291,3 +291,4 @@ html body #pool .tjob b{white-space:normal;line-height:1.2}
 .jcard .wish i{font-style:normal}.jcard .wish .y,.jcard .wish .l{color:#1d5a35}.jcard .wish .n{color:#8c2f1f}
 @media (max-width:1023px){html body #pool .jcard:has(.wish){min-height:0;padding:6px 8px 6px 14px;gap:4px}}
 .talk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.talk .btn{min-height:44px;font-size:16px}.talk .btn[disabled]{opacity:.65}
+html.dlgup #pool,html.dlgup #acts{visibility:hidden}html.dlgup #dlg{background:none}

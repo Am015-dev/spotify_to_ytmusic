@@ -124,6 +124,7 @@ function descResult(box, ok) {
 function showDlg(d) { UI.dlg = d; drawDlg(); }
 function drawDlg() {
   const el = $('#dlg'); if (!el) return; const d = UI.dlg;
+  document.documentElement.classList.toggle('dlgup', !!d && d.job == null);   // one thing at a time: the job cards and buttons wait until the talk is over
   if (!d) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false; el.innerHTML = '';
   if (d.job != null) { el.append(jobView(d.job)); return; }

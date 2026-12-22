@@ -118,7 +118,7 @@ function tableGeo() {
   const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh(), wide = W >= 1000, flat = W > H * 1.9 && H < 420, low = wide && !flat && H < 600, short = document.documentElement.classList.contains('ph-short');
   const drone = G.players.findIndex(p => p.helper), from = Math.max(0, viewSeat()), list = seatsClockwise(from), dIdx = list.indexOf(drone);
   const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0) + (LD.noJobs(G.mission) ? (wide ? 44 : 60) : 0), small = flat || short;
-  const TW = wide ? Math.min(W - 40, 1640) : W;   // the wooden table's width (#tbl)
+  const TW = wide ? Math.min(Math.round(W * .94), 1640) : W;   // the wooden table's width (#tbl)
   const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((wide ? 520 : W - 16) / 7) - 4)), droneW = Math.min(W - 8, dw * 7 + 60), dh = (wide ? 66 : 58) + Math.round(dw * 1.4) + 14;
   const stack = dIdx >= 0 && !wide && !flat;      // a phone with the drone: its rows lie across the top, the other diver sits beside the mat
   const sp = Math.min(TW / k, wide ? (dIdx >= 0 ? 620 : 350) : 1e9), seatW = Math.floor(Math.min(stack ? 104 : sp - 6, wide ? 300 : 190));
