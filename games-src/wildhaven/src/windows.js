@@ -57,15 +57,17 @@ var WHW = (function () {
     ] },
     { h: 'Association card', p: [
       'Tasks cost strength: reputation 2 (gain 2 reputation), partner zoo 3, university 4, conservation project 5.',
-      'Side I: one task. Side II: several different tasks within your strength, and one donation after a task. Donation cost goes up: 2, 2, 5, 5, 7, 7, 10, 10, then 12 (2 players: 2, 5, 7, 10, 12).',
+      'Side I: one task. Side II: several different tasks within your strength, and one donation after a task. Donation cost goes up: 2, 5, 5, 7, 7, 10, 10, then 12 (2 players: 2, 5, 7, 10, 12).',
       'A second worker on the same task costs 2 workers. The 3rd and 4th partner zoos need side II.',
       'The 2nd partner zoo and the 2nd university upgrade an action card, the 3rd partner zoo wakes a helper. The 4th partner zoo, the 3rd university and the last helper pay conservation on some maps.',
+      'An animal that asks for a partner zoo wants one of its own continent. A sponsor that asks for partner zoos takes any.',
       'Project support: once per project, you may take a free level if you meet its condition. Move a left-edge token to gain its bonus: some pay once, others now and again at every break. Played projects above the board are capped at the player count (at least 2); the oldest is discarded.',
-      'Return projects need an enclosure of size 4+, 3 or 2- for their level. Lose the animal\'s appeal first, then gain conservation. The enclosure flips to empty.'
+      'Return projects need an enclosure of size 4+, 3 or 2- for their level. Lose the animal\'s appeal first, then gain conservation. The enclosure flips to empty. Putting out a new Return project also gives 1 reputation.',
+      'Breeding projects: have one animal of the kind and a partner zoo of its continent. Then any free level is open to you.'
     ] },
     { h: 'Sponsors card', p: [
       'Side I: play one sponsor whose level is at most your strength.',
-      'Side II: play several sponsors with total level at most your strength + 1. Sponsors taken from the display in reach give money.',
+      'Side II: play several sponsors with total level at most your strength + 1. Sponsors from the display in your reach cost their place number in money.',
       'Break option: take money instead. Move the break marker +X and gain X money (2X money on side II).'
     ] },
     { h: 'X-tokens', p: [
@@ -74,7 +76,8 @@ var WHW = (function () {
     { h: 'Sting and Squeeze tokens', p: [
       'They hit zoos with 5 appeal or more. A card never holds two of the same kind, using the card removes them, and so does the break.',
       'Sting lies on the cards in the lowest slots. If your turn removes none while one still lies there, you pay 2 money.',
-      'Squeeze lies on the cards in the highest slots. That card has 2 strength less the next time.'
+      'Squeeze lies on the cards in the highest slots. That card has 2 strength less the next time.',
+      'Friendly game: choose it when you start. Every attack card then has its solo effect, also against rivals.'
     ] },
     { h: 'Appeal track', p: [
       'Appeal runs from 0 to 113. Your appeal is your main score and pays income at each break.',
@@ -109,7 +112,9 @@ var WHW = (function () {
       'You play alone against the clock. The game has six rounds of 7, 6, 5, 4, 3 and 2 turns (27 turns in all).',
       'A break happens after each of the first five rounds.',
       'Start appeal depends on difficulty: easy and normal 20, hard 10, expert 0.',
-      'You win if your final score is 0 or more.'
+      'You win if your final score is 0 or more.',
+      'Cards that attack other zoos do what their solo line says. One final scoring card compares you with a neighbour: it stays in the box.',
+      '3 in a row: play three solo games. Used cards, projects, both maps you were offered and the bonus tiles stay out of the next game. All three scores together must be 0 or more.'
     ] },
     { h: 'Components', p: [
       '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards, 3 university kinds, 5 partner zoos, 9 bonus tiles and 10 zoo maps.',
@@ -120,7 +125,7 @@ var WHW = (function () {
       'Everyone has 1 active helper (4 at most). One Animals card goes in slot 1 of your action row; the other cards are shuffled into the rest.',
       'Draw 8 cards and keep 4. Take 2 final scoring cards. The display has 6 cards. Put 3 base projects out (4 with 4 players).',
       'With 2 players, three base project levels and the left donation column are not used. Zoo map: you are dealt two of the eight special maps and keep one, before you see your cards. The first-game map starts with a kiosk and an empty size-3 enclosure.',
-      'Nine of the ten zoo maps have the published spaces: where rock, water, locked and bonus spaces lie, what each map can do, and every bonus on its edges. River Bend is our own drawing on the same grid, because we found no public picture of that one.'
+      'All ten zoo maps have the published spaces: where rock, water, locked and bonus spaces lie, what each map can do, and every bonus on its edges.'
     ] },
     { h: 'Map bonus spaces', bonus: true }
   ];

@@ -94,19 +94,6 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 27 of 31 | 1 | 3 | 0 | 1 | incomplete |
 | kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
-| crown-city-smash | The base game | 11 of 14 | 30 of 38 | 8 | 2 | 0 | 1 | incomplete |
-| crown-city-smash | Gift cards of the first year | 0 of 11 | 0 of 1 | 0 | 0 | 12 | 0 | not started |
-| crown-city-smash | Secret powers | 0 of 11 | 0 of 10 | 16 | 0 | 5 | 0 | incomplete |
-| crown-city-smash | Costume Party | 0 of 7 | 0 of 7 | 5 | 1 | 7 | 1 | incomplete |
-| crown-city-smash | Cult pack | 0 of 4 | 0 of 6 | 4 | 0 | 6 | 0 | incomplete |
-| crown-city-smash | Spire pack | 0 of 4 | 0 of 6 | 6 | 0 | 4 | 0 | incomplete |
-| crown-city-smash | Curse pack | 0 of 5 | 0 of 7 | 10 | 0 | 2 | 0 | incomplete |
-| crown-city-smash | Rampage pack | 0 of 6 | 0 of 8 | 7 | 0 | 7 | 0 | incomplete |
-| crown-city-smash | Anniversary crate | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
-| crown-city-smash | Menace gauge | 0 of 4 | 0 of 5 | 6 | 0 | 3 | 0 | incomplete |
-| crown-city-smash | Mask pack | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
-| crown-city-smash | Brainjack | 0 of 12 | 0 of 9 | 19 | 0 | 1 | 1 | incomplete |
-| crown-city-smash | Stray gifts (later promo cards and monsters) | 0 of 6 | 0 of 1 | 0 | 0 | 3 | 4 | not started |
 | lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
 | meadowfold | The base game | 16 of 29 | 30 of 49 | 26 | 6 | 0 | 0 | incomplete |
@@ -117,18 +104,6 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
 | meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| ochre-horizon | The base game | 16 of 23 | 37 of 41 | 4 | 6 | 1 | 0 | incomplete |
-| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
-| ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
-| ochre-horizon | The sister planet | 0 of 7 | 0 of 8 | 0 | 0 | 15 | 0 | not started |
-| ochre-horizon | Head start | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
-| ochre-horizon | Moon outposts | 0 of 7 | 0 of 6 | 0 | 0 | 13 | 0 | not started |
-| ochre-horizon | The council | 0 of 11 | 0 of 13 | 0 | 0 | 24 | 0 | not started |
-| ochre-horizon | Head start, second helping | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
-| ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
-| ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
-| ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
-| ochre-horizon | The lone rival | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
@@ -152,22 +127,7 @@ Things and rules: how many are in with the published number and function. A box 
 | twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
 | twin-thrones | The Assembly | 0 of 40 | 0 of 29 | 0 | 0 | 68 | 1 | not started |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
-| vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
-| vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
-| vale-of-banners | Four odd tiles | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
-| vale-of-banners | Contest estate one | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| vale-of-banners | Boundary stones | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
-| vale-of-banners | Pale halls | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
-| vale-of-banners | Waystations | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
-| vale-of-banners | Contest estate two | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| vale-of-banners | Pedlar's road | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
-| vale-of-banners | Two against two on one estate | 0 of 3 | 1 of 7 | 3 | 2 | 4 | 0 | incomplete |
-| vale-of-banners | Lone steward | 0 of 2 | 3 of 12 | 1 | 0 | 9 | 1 | incomplete |
-| vale-of-banners | Crests | 0 of 1 | 0 of 22 | 0 | 0 | 23 | 0 | not started |
-| vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
-| vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
-| vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
-| wildhaven | The base game | 16 of 37 | 142 of 157 | 24 | 6 | 6 | 0 | incomplete |
+| wildhaven | The base game | 32 of 37 | 161 of 163 | 0 | 6 | 1 | 0 | incomplete |
 | wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
 | wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
 | wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
@@ -3047,314 +3007,6 @@ Things and rules: how many are in with the published number and function. A box 
 | Printed variants | combination: how the bowl counts for the third table in the two-player variant | not public: no source found |  |
 
 
-## crown-city-smash
-
-### The base game (2016, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| City board with two places (Downtown, Harbor) | 1 | 1 | in | BOOK |
-| Monster boards with star and heart dials | 6 | 6 | in: shown as score chips | BOOK |
-| Monster figures with stands | 6 | 6 | in | BOOK |
-| Black dice | 6 | 6 | in | BOOK |
-| Green extra dice (only with cards) | 2 | 2 | in | BOOK |
-| Die faces: 1, 2, 3, energy, claw, heart | 6 | 6 | in | BOOK |
-| Energy cubes | not public | None | not public: rule book gives no number; fan lists say 48, one shop says 50; ours is an unlimited counter | BOOK |
-| Smoke counters (use of one card) | 3 | 3 | in | BOOK |
-| Copy token | 1 | 1 | in: shown on the card | BOOK |
-| Shrink tokens | 12 | 12 | part: unlimited counter, no 12 limit | BOOK |
-| Poison tokens | 12 | 12 | part: unlimited counter, no 12 limit | BOOK |
-| Power cards in the deck | 66 | 66 | in | BOOK |
-| Keep cards (logic-test R95-R144; 47 different, one twice) | 48 | 48 | in: split and card list from an online implementation (rules-notes.md), not re-checked against a second list | LIST |
-| Use-at-once cards (logic-test R75-R94; 17 different, one twice) | 18 | 18 | in: same source as the keep cards | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: each monster starts at 10 hearts, 0 stars |  | in | logic-test.js R1 |
-| Set-up: three power cards face up, rest is a face-down deck |  | in | logic-test.js R3,R4 |
-| 2-4 monsters use one city place; 5-6 use both |  | in | logic-test.js R5,R6,R7 |
-| First player: everyone rolls the black dice, most claws starts, ties roll again |  | ours: random seat instead of the claw roll-off |  |
-| Play goes clockwise |  | in | logic-test.js R72,R73 |
-| Roll up to three times; set aside and re-roll any die, also one kept before |  | in | logic-test.js R10,R11,R12,R13,R14 |
-| Extra dice are rolled only when a card gives them |  | in | logic-test.js R109 |
-| Dice are resolved in any order, all must be resolved |  | ours: stars and energy resolve first on their own; only hearts against claws is asked (rules-test.js) |  |
-| Three equal numbers score that number, each extra equal die +1 |  | in | logic-test.js R16,R17,R18,R19,R20,R21,R22,R23 |
-| Energy dice give energy which is kept until spent |  | in | logic-test.js R24,R25 |
-| Hearts heal outside the city, up to 10 |  | in | logic-test.js R26,R27 |
-| Hearts on dice do nothing in the city; card healing still works |  | in | logic-test.js R28,R85 |
-| Nobody goes above 10 hearts unless a keep card says so |  | in | logic-test.js R27,R108 |
-| Claws from outside hit only monsters in the city |  | in | logic-test.js R29,R30 |
-| Claws from the city hit all monsters outside, never each other |  | in | logic-test.js R31,R32,R47 |
-| At 0 hearts a monster is out; its keep cards are discarded |  | in | logic-test.js R53,R54,R55,R56 |
-| A monster that is out also loses its energy |  | part | no test |
-| Empty city after dice: you must move in, +1 star (so the first player always does) |  | in | logic-test.js R34,R40,R41 |
-| Only a monster hit by claws may leave; it still loses the hearts |  | in | logic-test.js R37,R38,R39,R42 |
-| Heart loss from cards never lets the city monster leave |  | part | no test |
-| Starting your turn in the city: +2 stars |  | in | logic-test.js R36,R74 |
-| Harbor: must be entered when Downtown is taken and it is free; same effects |  | in | logic-test.js R44,R45,R46,R48,R49,R50 |
-| At 4 or fewer monsters the Harbor is left at once (move to Downtown if empty) |  | in | logic-test.js R51,R52 |
-| Buy one or more face-up cards; each is replaced at once |  | in | logic-test.js R63,R64,R65,R70 |
-| Pay 2 energy to replace all three face-up cards, as often as you can pay |  | in | logic-test.js R68,R69 |
-| Keep cards stay; use-at-once cards act and are discarded |  | in | logic-test.js R66,R67 |
-| End-of-turn card effects happen in the end step |  | in | logic-test.js R107,R116,R135 |
-| Win with 20 stars (the book says at the end of the round/turn) |  | in | logic-test.js R9,R58,R59,R60,R62 |
-| Win as the last monster standing |  | in | logic-test.js R57 |
-| You must survive your own turn to win |  | in | logic-test.js R147 |
-| All monsters out together: nobody wins |  | in | logic-test.js R61 |
-| Neighbour-burn card with 2 players: the opponent loses only 1 |  | part: code uses a set of neighbours; no test | no test |
-| Two buy-first cards (by copy): first monster clockwise from the active one goes first |  | part | no test |
-| Copy card acts as if the card were just played, with its tokens or counters; stops when the source is discarded; moved at turn start for 1 energy |  | part: ours does not copy when-bought effects or counters (house choice in rules-notes.md): differs from the book | logic-test.js R142 |
-| Poison and shrink tokens stay after the card is gone; removed by hearts, only outside the city |  | part: removal and staying have no test | logic-test.js R128,R129 |
-| Sell-keep-cards card: end step, full printed cost |  | in | logic-test.js R122 |
-| Two monsters, variant: energy instead of stars for entering and starting in the city |  | in | variant-test.js (two monsters: 4 checks) |
-| Player count 2 to 6 |  | in | logic-test.js R5,R6,R7 |
-
-### Gift cards of the first year (2011, not built): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Gift card: use at once, cost 6, gain 4 stars | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: cost 2 (effect not public) | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 5, gain 1 heart whenever you make others lose hearts | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 3, monsters you hurt in the city must leave | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 4, when out you return at 10 hearts and lose your stars | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 6, whoever makes you lose hearts loses 1 | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 3, spend 3 energy for 1 star | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 4, pay 1 energy to stop 1 heart loss each turn | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 4, +2 stars on a turn you take 3 or more hearts | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 3, after you score big others roll fewer dice (exact trigger not certain) | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-| Gift card: keep, cost 3, swap cards with the monster that takes the city from you | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Power deck holds the base cards only | adds: these 11 cards are shuffled into the power deck; no other rule changes | missing |  |
-
-### Secret powers (2012, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Secret power cards of Glacyx (5 permanent, 3 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
-| Secret power cards of Squidrik (5 permanent, 3 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
-| Secret power cards of Voltusk (4 permanent, 4 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
-| Secret power cards of Shroomhulk (4 permanent, 4 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
-| Secret power cards of Magmaw (4 permanent, 4 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
-| Secret power cards of Boltbox (5 permanent, 3 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
-| Extra monster of this box (board and figure) | 1 | 0 | missing | BOOK |
-| Secret power cards of that extra monster | 8 | 0 | missing: card functions not public in the rule book | BOOK |
-| The two monsters of the older printing, with board art | 2 | 0 | missing: boards are in older base printings | LIST |
-| Secret power cards of those two monsters | 16 | 0 | missing: functions not public in the rule book | BOOK |
-| Tokens of this box | 8 | 8 | part: symbols lost in the public text; ours uses counters on the cards; no test | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| No secret cards in the base game | adds: each monster gets its own face-down deck of its 8 cards; unused monsters stay in the box | part: no test |  |
-| Set-up | adds: draw 2, keep 1 in hand; the other is shuffled back into your deck | part: ours puts the other card in the discard (follows an online version), differs from the book; no test |  |
-| Turn: resolve dice | adds: after resolving, 3 or more hearts: draw 2, keep 1, discard the other; once per turn; hearts still do their normal work | part: no test |  |
-| Hearts do nothing in the city | exception: they still count for drawing a card while in the city | part: no test |  |
-| Deck | adds: an empty personal deck is refilled from its discard | part: no test |  |
-| Timing | adds: cards are hidden and may be played at any time, also in others' turns, unless the card says when | part: ours offers them at fixed moments only; no test |  |
-| Two card types | adds: one-shot: discard after use; permanent: stays face up like a keep card | part: no test |  |
-| Power cards that speak of cards | exception: they never apply to secret cards (copy, buy-from-others, sell) | part: no test |  |
-| Set-up: draw 2 keep 1 | replaces: optional variant: deal 8 cards from all monsters in play to each, draft one at a time passing left, shuffle your 8 into your deck | missing |  |
-| With the older printing | combination: the newer box also serves the two older monsters | part: those two monsters are missing |  |
-
-### Costume Party (2013, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Costume cards | 12 | 12 | part: costs and functions from an online version; no test | LIST |
-| Special dice set (same faces, new colour) | 6 | 0 | missing: looks only | LIST |
-| Extra monster: lantern-head (board and figure) | 1 | 0 | missing | BOOK |
-| Extra monster: bedtime bogey (board and figure) | 1 | 0 | missing | BOOK |
-| Secret power cards of the lantern-head | 8 | 0 | missing: functions not public | BOOK |
-| Secret power cards of the bedtime bogey | 8 | 0 | missing: one gift card example public: its holder rolls 1 die fewer | BOOK |
-| Promo card for another game of the family | 1 | 0 | not public: belongs to a different game, not needed here | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Power deck | adds: the 12 costumes are shuffled into the power deck and bought like keep cards | part: no test |  |
-| Set-up | adds: optional rule: each monster starts with 1 random costume, rest shuffled into the deck | ours: ours deals 2 and you keep 1 |  |
-| Number of keep cards | adds: no limit on costumes | part: no test |  |
-| Claws | adds: if your roll ends with 3 or more claws you may buy any costume from each monster you damage, paying that monster its cost; as many as you can pay; the damage still counts | part: no test |  |
-| Secret cards: two types | adds: a third type, the gift card: once shown you may pass it to a monster you damage; it works on the holder; it stays owned by who first played it | missing |  |
-| Secret power cards need the Secret powers box | combination: without that box the two monsters play without cards | missing |  |
-| Secret powers optional rules | combination: any of them may be used instead of the set-up here | part: only the normal draw is built; no test |  |
-
-### Cult pack (2016, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Double-sided tiles (cult side used here; other side only in the sister game) | 15 | 15 | part: ours is an unlimited counter; no test | BOOK |
-| Madness tokens | 12 | 0 | missing: one shop text says 16 | BOOK |
-| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
-| Its secret power cards for this game | 8 | 0 | missing: functions not public in the rule sheet | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Turn: after resolving | adds: four identical faces: take a cult tile | part: ours gives one per face shown 4 or more times; no test |  |
-| Any time | adds: discard a tile for 1 heart, 1 energy or 1 extra roll | part: ours only on your own turn, and uses them by itself to survive; no test |  |
-| Turn: start | adds: roll one die per madness token, set them aside: they cannot be re-rolled; resolve them with the rest after rolling | missing |  |
-| Hearts | adds: a heart die may remove a madness token instead of healing 1 | missing |  |
-| Parts can be used apart | combination: tiles without the monster, or the monster without tiles; but its secret cards require the tiles | part: tiles without monster built; no test |  |
-| Monster cards | combination: need the Secret powers box | missing |  |
-
-### Spire pack (2017, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Spire with 3 levels | 3 | 3 | part: level bonuses are printed on the pieces; ours: level 1 = 1 heart, level 2 = 1 heart and 1 energy at turn start (to check by photo); no test | BOOK |
-| Two-sided sweetheart card | 1 | 0 | missing | BOOK |
-| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
-| Its secret power cards for this game | 8 | 0 | missing: functions not public | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Numbers score stars | adds: in the city, four 1s also claim a spire level; the dice still score as normal | part: no test |  |
-| Claiming | adds: always from the bottom: take the lowest level you do not have, from its owner if needed | part: no test |  |
-| Turn: start | adds: holders of lower levels get their bonuses | part: no test |  |
-| Winning | adds: holding the two lower levels and claiming the top wins at once | part: no test |  |
-| Sweetheart card | adds: set aside until the pack monster plays its matching card; effect depends on holder; returns if the holder is out; removed if the pack monster is out | missing |  |
-| Used with or without the pack monster | combination: the spire works alone; monster cards need the Secret powers box; the card only with that monster | part: spire alone is built; no test |  |
-
-### Curse pack (2018, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Curse cards | 24 | 24 | part: texts from an online version; no per-card test | LIST |
-| Four-sided omen die | 1 | 1 | part: no test | BOOK |
-| Golden beetle card | 1 | 1 | part: no test | BOOK |
-| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
-| Its secret power cards for this game | 8 | 0 | missing: functions not public | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: shuffle curses, show one: it affects everyone until replaced; only one at a time | part: no test |  |
-| Set-up | adds: the beetle goes to the player who plays last | part: no test |  |
-| Roll | adds: the omen die is rolled and re-rolled with the other dice | part: no test |  |
-| Keep cards that change dice | exception: neither keep cards nor secret cards affect the omen die | part: no test |  |
-| Resolve any order | exception: the omen die is resolved first: eye = next curse, water = nothing, snake = punishment, ankh = blessing | part: no test |  |
-| Conflicting effects | exception: between curse, power and secret cards the forbidding one wins | part: no test |  |
-| Parts can be used apart | combination: curses and die without the monster; monster without curses; die also without secret cards | part: curses without monster built; no test |  |
-
-### Rampage pack (2019, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Rampage die | 1 | 1 | part: faces from an online version; no test | LIST |
-| Rampage tokens | 6 | 6 | part: a flag per monster; no test | BOOK |
-| Two-form monster (board) | 1 | 0 | missing | BOOK |
-| Its figures, one per form | 2 | 0 | missing | BOOK |
-| Form card (two sides) | 1 | 0 | missing | BOOK |
-| Its secret power cards for this game | 8 | 0 | missing: one example public: a permanent start-of-turn tail hit on the city | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Claws | adds: 4 or more claws: take a rampage token | part: no test |  |
-| Roll | adds: while on a rampage you also roll the rampage die on your turn; re-roll or keep it like the others | part: no test |  |
-| Die face for pain | adds: you lose 1 heart | part: no test |  |
-| Healing | adds: healing yourself ends the rampage | part: no test |  |
-| Buy step (form monster) | adds: once per turn pay 1 energy before buying to flip the form card; the new form applies at once; starts in the first form; only with secret cards | missing |  |
-| Form effects | exception: one form can buy power cards; the other gets 1 extra re-roll and cannot buy (card text not in the rule sheet) | missing |  |
-| Secret powers variant (draft) | combination: when drafting, every monster takes a form card | missing |  |
-| Used with or without the pack monster | combination: die and tokens work alone | part: built alone; no test |  |
-
-### Anniversary crate (2021, not built): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Young lizard monster (board, figure, counter) | 1 | 0 | missing | LIST |
-| Its secret power cards | 8 | 0 | missing: functions not public (searched rule books on two hosts, shops, wiki) | LIST |
-| Extra power cards only in this crate | 11 | 0 | missing: names and effects not public (searched shops, reviews) | LIST |
-| Dice tray | 1 | 0 | missing: looks only | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Box | adds: bundles the base game, Secret powers and Costume Party with one more monster and 11 more power cards shuffled into the deck | missing |  |
-
-### Menace gauge (2022, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Gauge board | 1 | 1 | part: no test | BOOK |
-| Monster counters for the gauge | 15 | 9 | part: one per our monster; no test | BOOK |
-| Tile faces, first side (4 at level 3, 4 at level 6, 2 at level 10) | 10 | 10 | part: texts from an online version; no per-tile test | LIST |
-| Tile faces, second side | 10 | 0 | missing: partly public: see EXPANSION-RULES.md; several texts are pictures only | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Numbers score stars | adds: each three 1s also gives 2 points, each three 2s gives 1 point; gauge ends at 10 | part: no test |  |
-| Reaching 3, 6, 10 | adds: you may take any one free tile of that level and keep it to the end | part: no test |  |
-| Limit | adds: at most one tile per level | part: no test |  |
-| Tile sides | adds: choose first side (first game), second side, or a mix at set-up; a tile is never flipped during play | missing |  |
-| Discard all cards effects | exception: tiles are removed too where an effect says so (see clarifications) | missing |  |
-
-### Mask pack (2025, not built): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Masks with clips | 6 | 0 | missing | BOOK |
-| Challenge cards | 18 | 0 | missing: single card values not public beyond examples | BOOK |
-| Challenge token | 1 | 0 | missing | BOOK |
-| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
-| Its secret power cards for this game | 8 | 0 | missing: one example public: a die combination adds a bonus | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: each monster puts on 1 mask; shuffle challenge cards, each player draws 1 in secret | missing |  |
-| City monster stays after a hit | adds: the attacker may challenge it; with 5-6 only if both city monsters stayed, attacker picks one | missing |  |
-| Challenge | adds: both play a card face down; challenger then champion may each call one volunteer ally; reveal together or keep hidden | missing |  |
-| Challenge result | adds: strength plus the ally bonus; higher wins, tie goes to champion; loser gives 1 mask; if only one side reveals it wins but gets no mask; none reveal: nothing | missing |  |
-| Rewards | adds: winner gets the card reward, ally the team reward; a winning challenger takes the city | missing |  |
-| Upkeep | adds: all involved discard their challenge card and draw anew; reshuffle when empty | missing |  |
-| Stars | adds: each mask beyond the worn one is worth 2 stars; lose spare masks first; no mask to lose: lose 2 stars | missing |  |
-| Monster knocked out | adds: whoever knocks it out takes all its masks | missing |  |
-| Used with or without the pack monster and secret cards | combination: masks and challenges work alone | missing |  |
-
-### Brainjack (2025, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Brainjack monster Cortexa: board and figure | 1 | 1 | part: no test | LIST |
-| Brainjack monster Clampede: board and figure | 1 | 1 | part: no test | LIST |
-| Brainjack monster Bramblebat: board and figure | 1 | 1 | part: no test | LIST |
-| Secret power cards of Cortexa | 8 | 8 | part: no test | LIST |
-| Secret power cards of Clampede | 8 | 8 | part: no test | LIST |
-| Secret power cards of Bramblebat | 8 | 8 | part: no test | LIST |
-| New keep cards | 3 | 3 | part: no test | LIST |
-| New use-at-once cards | 4 | 4 | part: no test | LIST |
-| New one-use keyword cards | 17 | 17 | part: no test | LIST |
-| Brainjack tokens | 8 or 10 | None | part: shops disagree; ours is a counter; no test | LIST |
-| Gauge counters for the three monsters | 3 | 3 | part: no test | LIST |
-| Player aid cards | 6 | 0 | missing: our rules page instead | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: every monster starts with 1 token | part: no test |  |
-| After another monster's last roll | replaces: in seat order others may spend a token; the first to do so resolves that roll as its own | part: no test |  |
-| Brainjacker turn | adds: does its own enter and buy steps, no end step | part: no test |  |
-| Brainjacked monster | replaces: rolls again from scratch and plays the rest of its turn, no second start bonus | part: no test |  |
-| Keywords | adds: lock-on: your claws go to one chosen monster; slink: others lose stars equal to your number score; venom: attacker loses as much as you; hardened: lose nothing; encore: extra turn with a drawback | part: no test |  |
-| One-use cards | adds: bought like other cards, kept, used once, discarded | part: no test |  |
-| Card mix | combination: new cards shuffled into the base deck, or only the new cards | part: no test |  |
-| Secret powers box | combination: the three monsters need it for their cards; keyword secret cards act like one-use cards | part: no test |  |
-| Official rule text | exception: full rule book to check every line above | not public: maker page answered 503, fan site refused (403) |  |
-
-### Stray gifts (later promo cards and monsters) (2019, not built): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Gift card: keep, cost 5, 3 or more claws: draw 2 secret cards, keep 1 (needs Secret powers) | 1 | 0 | missing | LIST |
-| Gift card from another game bundle | 1 | 0 | not public: effect not found (search, shops) | LIST |
-| Gift monsters with board only, no cards | not public | 0 | not public: several names listed by shops; no complete list | FORUM |
-| Video game edition gift monster (board and figure) | 1 | 0 | missing | LIST |
-| Its secret power cards | 8 | 0 | not public: functions not found | LIST |
-| Small later card sets | not public | 0 | not public: shop listings mention two more gift cards without text | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Gift monsters | adds: play like base monsters; no own secret cards | missing |  |
-
-
 ## lantern-dive
 
 ### The base game (2021, always): incomplete
@@ -3690,280 +3342,6 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | One base card | replaces: other picture only; no rule change | missing |  |
-
-
-## ochre-horizon
-
-### The base game (2016, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Project cards, all | 208 | 208 | in: price, tags, requirement, effect, points: data/compare.js (run by rules-test.js) | LIST |
-| One-time (green) cards | 112 | 112 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
-| Lasting (blue) cards | 59 | 59 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
-| Event (red) cards | 37 | 37 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
-| Blue cards with an action | 35 | 35 | in: rules-test.js: 35 cards with an action | LIST |
-| Cards of the corporate block inside the 208 | 71 | 71 | in: data/compare.js (run by rules-test.js); cannot be switched off, see the rules | LIST |
-| Companies | 12 | 12 | in: data/compare.js (run by rules-test.js) | LIST |
-| Beginner company (book: 5 identical cards, one a player) | 1 | 1 | in: rules-test.js: 12 corporations + 1 beginner | BOOK |
-| Game board: map spaces | 61 | 61 | in: rules-test.js: 61 map spaces; all spaces and bonuses compared with LIST on 22 Dec | LIST |
-| Sea-only spaces | 12 | 12 | in: rules-test.js: 12 ocean spaces | BOOK |
-| Volcano spaces, reserved city site, off-planet city spaces | 7 | 7 | in: rules-test.js: 4 named volcanic spaces, 1 reserved, 2 off-map | BOOK |
-| Goals on the board | 5 | 5 | in: rules-test.js: milestones: rating 35, 3 cities | BOOK |
-| Prizes on the board | 5 | 5 | in: rules-test.js: awards: tiles, credit production | BOOK |
-| Sea tiles | 9 | 9 | in: rules-test.js: ocean max 9 | BOOK |
-| City/greenery tiles | 60 | 0 | ours: drawn on screen, no limit | BOOK |
-| Special tiles, each its own picture | 11 | 1 | part: one look for all special tiles (the capital counts and works) | BOOK |
-| Player boards | 5 | 5 | ours: screen mats; production and stock as published; no separate test of the picture | BOOK |
-| Player marker colours | 5 | 5 | ours: digital markers | BOOK |
-| Resource cubes (200) and the 3 big track markers | 203 | 0 | ours: digital numbers and tracks | BOOK |
-| Reference cards | 8 | 0 | ours: replaced by the rules page and the coach | BOOK |
-| First-player marker | 1 | 1 | ours: shown on screen | BOOK |
-| Standard projects (6, incl. selling cards) | 6 | 6 | in: rules-test.js: standard project costs; sell cards | BOOK |
-| Tags (building space power science jovian earth plant microbe animal city event) | 11 | 11 | in: data/compare.js (run by rules-test.js) | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: 10 cards each, keep any at 3 each; company gives money and powers |  | in | rules-test.js: setup: cards cost 3 each |
-| Set-up: 2 companies dealt, beginner gets 10 cards free |  | in | rules-test.js: setup: each player offered 2 corps |
-| Rating starts 20, no production in the extended game |  | in | rules-test.js: setup: rating starts at 20 |
-| Temperature -30, oxygen 0, no seas |  | in | rules-test.js: globals start |
-| Generation 1 has no research and no order change |  | in | rules-test.js: after production: research with 4 cards each |
-| First player moves on clockwise each generation |  | in | rules-test.js: turn order runs clockwise |
-| Research: draw 4, buy any at 3, rest discarded; no hand limit |  | in | rules-test.js: research: buying costs 3 each |
-| Action phase: 1 or 2 actions, pass = out for the generation |  | in | rules-test.js: a passed player is skipped |
-| Card requirements (min and max, tags, production, tiles) |  | in | rules-test.js: requirements block play; max requirement |
-| Steel 2 on building, titanium 3 on space, no change given |  | in | rules-test.js: payment: my own mix |
-| Event cards turn face down: their tags stop counting |  | in | rules-test.js: event tags do not count |
-| Blue card action once a generation |  | in | rules-test.js: card action once per round |
-| Standard projects 11/14/18/23/25, city gives 1 mc production, selling 1 each |  | in | rules-test.js: standard project costs |
-| 8 plants -> greenery; 8 heat -> temperature |  | in | rules-test.js: 8 heat -> +1 temperature; 8 plants |
-| Production: energy to heat, mc = production + rating |  | in | rules-test.js: production: energy becomes heat |
-| Credit production may go to -5, no other below 0 |  | in | effects-test.js: production, stock, attacks checks; rules-test.js: negative production needs the production |
-| Each track step gives +1 rating to whoever raised it |  | in | rules-test.js: comet strike raises temp |
-| Full track: no more rating, the card may still be played |  | in | rules-test.js: maxed global: a card that raises it |
-| Track bonuses: -24 and -20 heat production, 0 sea, 8 % oxygen temperature |  | in | rules-test.js: temp bonus; oxygen bonus |
-| Sea only on sea spaces, max 9, owned by nobody |  | in | rules-test.js: oceans only on ocean spaces |
-| City never beside a city (reserved site excepted) |  | in | rules-test.js: cities never next to cities |
-| Greenery beside own tiles if possible, else anywhere; raises oxygen |  | in | rules-test.js: greenery next to your own tile |
-| Placement bonus and 2 mc per neighbouring sea |  | in | rules-test.js: placement bonus paid; each adjacent ocean |
-| Reserved and off-planet spaces only by their card |  | in | rules-test.js: reserved and off-map spaces |
-| A card that cannot place its tile cannot be played |  | in | effects-test.js: reserved site, the two places off the map |
-| Decrease any production: somebody (maybe me) loses the full amount, else unplayable |  | in | rules-test.js: production cut: nobody has it |
-| Remove resources from any player: all, part or nothing, any one player |  | part: ours takes the full amount, always from another player, and cannot be declined | rules-test.js: removing plants with 4 players |
-| Protected resources cannot be taken |  | in | effects-test.js: protected plants, animals and microbes stay |
-| Goals: 8 mc, need it now, one owner, 3 in the game, 5 points |  | in | rules-test.js: milestone: 8 credits |
-| Prizes: 8/14/20, 3 in the game, 5 and 2 points, ties in full, no second at 2 players |  | in | rules-test.js: award with 3 players |
-| Game ends after the generation in which all three are full; production still happens |  | in | rules-test.js: end: all globals maxed |
-| After the end each may still turn plants into greenery, in turn order |  | in | rules-test.js: end: all globals maxed -> final greenery |
-| Score: rating, goals, prizes, 1 per greenery, 1 per greenery beside own city, cards |  | in | rules-test.js: scoring: greenery 1 each |
-| Tie: most mc (full tie shared) |  | in | rules-test.js: tie-break: most credits |
-| Players 1 to 5 |  | in | rules-test.js: 20 random games with 5 player(s) |
-| Variant draft: take 1 of 4, direction alternates, not in generation 1 |  | in | rules-test.js: draft: even generations pass |
-| Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six |  | missing |  |
-| Solo: rating 14, 14 generations, no goals or prizes, win = planet finished |  | in | rules-test.js: solo: 14 generations exactly |
-| Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards |  | part: ours places them at random, not by revealed card costs | rules-test.js: solo: rating 14, two neutral cities |
-| Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
-| Solo: last greenery after generation 14 does not raise oxygen |  | part: ours lets it raise a non-full oxygen track; only matters for a lost game; no test |  |
-
-### Extra cards (2016, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 0 | missing | LIST |
-| Extra opener cards | 11 | 0 | missing | LIST |
-| Extra companies | 10 | 0 | missing | LIST |
-| Tiles for the 3 replacement cards | 3 | 0 | missing | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
-| Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
-
-### Two more maps (2017, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals (5 per map) | 10 | 0 | missing | BOOK |
-| Prizes (5 per map) | 10 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | missing |  |
-| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | missing |  |
-| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | missing |  |
-| Prize order | exception: the highest-rating prize is scored before the others | missing |  |
-
-### The sister planet (2017, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Project cards | 49 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Sister board with track and 4 city spaces | 1 | 0 | missing | BOOK |
-| Track marker | 1 | 0 | missing | BOOK |
-| Extra goal and prize tile | 2 | 0 | missing | BOOK |
-| Extra standard project | 1 | 0 | missing | BOOK |
-| New resource (floater) and tag | 2 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Three planet tracks | adds: a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 % | missing |  |
-| End of game | exception: the fourth track does not end the game | missing |  |
-| Standard projects | adds: 15 mc raises the new track | missing |  |
-| 5 goals, 5 prizes, 3 of each | adds: a sixth goal (7 floaters) and prize (most new tags), still 3 | missing |  |
-| Requirement changers | adds: also change the new track's requirements | missing |  |
-| Turn order: production then next generation | adds: solar phase: end check, then the first player raises one track or places a sea for nobody | missing |  |
-| Solo goal | replaces: all four tracks must be full | missing |  |
-| Variants | adds: skip the government step; deal one new company each | missing |  |
-
-### Head start (2018, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Opener cards | 35 | 0 | missing | BOOK |
-| Project cards | 7 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: 4 openers dealt, keep 2 free, played after companies in player order | missing |  |
-| Wild tag | adds: chosen when used; nothing when played, not for prizes or scoring | missing |  |
-| Solo 14 generations | replaces: 12 generations with openers | missing |  |
-| Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | missing |  |
-| Use without openers | adds: projects and companies may be used alone | missing |  |
-
-### Moon outposts (2018, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Project cards | 49 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Outpost tiles | 11 | 0 | missing | BOOK |
-| Trade fleets | 8 | 0 | missing | BOOK |
-| Track markers | 8 | 0 | missing | BOOK |
-| Fleet and reference tiles | 2 | 0 | missing | BOOK |
-| Settle standard project | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | missing |  |
-| Closed tiles | adds: three tiles open only when a card can hold their resource | missing |  |
-| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | missing |  |
-| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | missing |  |
-| After production | adds: solar phase: fleets return, markers +1 | missing |  |
-| Solo | exception: mc production -2; draw 4 tiles keep 3 | missing |  |
-
-### The council (2019, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Event cards | 31 | 0 | missing | BOOK |
-| Project cards | 16 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Parties and policy tiles | 6 | 0 | missing | BOOK |
-| Neutral delegates | 14 | 0 | missing | BOOK |
-| Player delegates | 35 | 0 | missing | BOOK |
-| Council board and event board | 2 | 0 | missing | BOOK |
-| Dominance marker | 1 | 0 | missing | BOOK |
-| Rating-goal replacement tile | 1 | 0 | missing | BOOK |
-| Reference cards | 2 | 0 | missing | BOOK |
-| Promo event cards (need x3 and x5) | 5 | 0 | missing | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party | missing |  |
-| Goal: rating 35 | replaces: rating 26 | missing |  |
-| Actions | adds: lobby a delegate: free from the lobby once, else 5 mc | missing |  |
-| Leader, dominance, chairman | adds: strictly more delegates takes the post | missing |  |
-| Influence | adds: 0-3, changes event results; event counts capped at 5 | missing |  |
-| Ruling policy | adds: each party has an effect or action during action phase | missing |  |
-| Party requirements | adds: card needs that party ruling or 2 delegates of mine there | missing |  |
-| Rating | adds: everyone loses 1 rating each generation | missing |  |
-| After production | adds: council step: rating loss, event, new government and bonus, event cards move | missing |  |
-| First-player placements by events | exception: give no bonus or rating | missing |  |
-| Full track | exception: events cannot lower or raise it | missing |  |
-| Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | missing |  |
-| Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | missing |  |
-
-### Head start, second helping (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Opener cards | 25 | 0 | missing | BOOK |
-| Project cards | 24 | 0 | missing | LIST |
-| Companies | 5 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Needs x4 | adds: only with the openers | missing |  |
-| Openers | exception: may have actions and effects, never count as blue cards | missing |  |
-| Card needs other boxes | adds: leave out or discard and redraw | missing |  |
-| Opener that cannot be done | adds: discard for 15 mc | missing |  |
-| Variant longer start | adds: 3 companies and 6 openers | missing |  |
-
-### The wide plain and the north sea (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals | 10 | 0 | missing | BOOK |
-| Prizes | 10 | 0 | missing | BOOK |
-| Extra sea tiles | 2 | 0 | missing | BOOK |
-| Extra city/greenery tiles | 13 | 0 | missing | BOOK |
-| Standard project tile | 1 | 0 | missing | BOOK |
-| Longer sister-planet board | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Planet tracks | replaces: wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33 | missing |  |
-| Track bonuses | replaces: wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22 | missing |  |
-| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
-| Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | missing |  |
-| Volcano and reserved cards | exception: no reserved city; own volcano spaces | missing |  |
-
-### The north flats and the southern heights (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals | 10 | 0 | missing | BOOK |
-| Prizes | 10 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
-| Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | missing |  |
-| Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | missing |  |
-
-### Goals and prizes box (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Goal tiles | 35 | 0 | missing | BOOK |
-| Prize tiles | 35 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | missing |  |
-| With x3 | combination: its goal and prize are still added | missing |  |
-
-### The lone rival (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Rival boards (per map) | 6 | 0 | missing | BOOK |
-| Rival bonus cards | 32 | 0 | missing | BOOK |
-| Rival company cards | 46 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Solo goal and neutral opponent | replaces: a card-driven rival you must outscore | missing |  |
-| Rival turn | adds: action deck from unbought cards and bonus cards; tag tracks, no card text, no production | missing |  |
-| End | replaces: loss at generation 20 (18 with openers); rival scores its mc at a falling rate | missing |  |
-| Difficulty | adds: four levels | missing |  |
-| With x3, x4, x5, x6, x7 | combination: each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet) | missing |  |
 
 
 ## onyx-atelier
@@ -4931,347 +4309,6 @@ Things and rules: how many are in with the published number and function. A box 
 | 16 plot cards | adds: 17th card joins the plot deck | missing |  |
 
 
-## vale-of-banners
-
-### The base game (first edition) (2011, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Hex tiles in all | 164 | 164 | in | BOOK |
-| Building tiles (8 kinds x 7; 16 black-backed) | 56 | 56 | in | BOOK |
-| Pasture tiles (4 animal kinds x 7; 8 black-backed) | 28 | 28 | in | BOOK |
-| Animals shown on each pasture tile (split of 2/3/4 within a kind) | None | None | not public: books say 2 to 4 per tile, the split is not given; ours 2,2,3,3,3,4,4. not public: searched the rule books of three printings and their component pictures | BOOK |
-| Mine tiles (2 black-backed) | 12 | 12 | in | BOOK |
-| Barge tiles (6 black-backed) | 26 | 26 | in | BOOK |
-| Lore tiles, all different (6 black-backed: 7,12,14,15,24,25) | 26 | 26 | in | BOOK |
-| Keep tiles, start keeps included (2 black-backed) | 16 | 16 | in | BOOK |
-| Building kinds | 8 | 8 | in | BOOK |
-| Goods crates (6 kinds x 7) | 42 | 42 | in | BOOK |
-| Colour bonus tiles (large and small, 6 colours) | 12 | 12 | in | BOOK |
-| Estate layouts, first edition | 9 | 9 | in | LIST |
-| Estate layouts, later printings (ten numbered, 1 to 10) | 10 | 9 | part: tenth layout not built; we follow the first edition | BOOK |
-| Estate spaces per layout | 37 | 37 | in | BOOK |
-| Numbered market stalls | 6 | 6 | in | BOOK |
-| Back lane spaces (4 players; 4/6 with 2/3) | 8 | 8 | in | BOOK |
-| Seasons on the board | 5 | 5 | in | BOOK |
-| Rounds per season | 5 | 5 | in | BOOK |
-| Storage spaces for tiles per player | 3 | 3 | in | BOOK |
-| Goods stores per player (kinds held) | 3 | 3 | in | BOOK |
-| Seat dice (2 x 4) and 1 white die | 9 | 9 | in | BOOK |
-| Silver coins (supply not limited by rule) | 24 | 24 | in: ours is an unlimited counter, as the rule allows | BOOK |
-| Worker tokens (supply not limited by rule) | 26 | 26 | in: ours is an unlimited counter, as the rule allows | BOOK |
-| Banner (turn order) track | 1 | 1 | in: space count not written in the books; ours has no upper end, which cannot differ with six barge spaces | BOOK |
-| Points track with 100/200 markers | 1 | 1 | part: no test | BOOK |
-| Player counts of the box (2, 3, 4) | 3 | 3 | in | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: tiles sorted by back and colour; stalls filled from light backs, back lane from black backs |  | in | logic-test.js 198-199 |
-| Set-up: 25 goods crates in 5 stacks of 5, one stack per season |  | in | logic-test.js 25, 27 |
-| Set-up: each player 1 silver, 3 random goods, a start keep |  | in | logic-test.js 14-17 |
-| Set-up: workers 1, 2, 3, 4 by starting order; start order random |  | in | logic-test.js 18-19 |
-| First game: all on estate 1 (or 2), keep on the middle 6 |  | in | logic-test.js 6-7 |
-| Experienced set-up: each player gets a random estate, chooses a side and the keep space |  | part: only the first seat chooses estate and keep space; other seats get a random estate and a fixed keep | logic-test.js 8 |
-| Stall colours per space; spaces marked 3 and 4 used only with that many players |  | in | logic-test.js 9-12 |
-| 3 players: stall 6 keep space holds a mine in seasons 2 and 4 |  | in | logic-test.js 11 |
-| Season start: unbought tiles removed, stalls and back lane refilled, goods left on stalls stay |  | in | logic-test.js 140-143 |
-| Round: all roll two dice; start player rolls the white die and places the next crate on that stall |  | in | logic-test.js 20, 36-37 |
-| The white die cannot be used or changed for an action |  | in | logic-test.js 36, 38-42 |
-| Turn order follows the banner track; same space: top goes first |  | in | logic-test.js 31-34 |
-| Two dice, two actions, any order, same action twice allowed |  | in | logic-test.js 38-42 |
-| Workers change a die by 1 each, 6 and 1 are neighbours, several allowed |  | in | logic-test.js 45-50 |
-| Action: take a tile from the stall of the die into storage |  | in | logic-test.js 43-44 |
-| Full storage: discard one older tile first |  | in | logic-test.js 51-54 |
-| Action: place a stored tile on matching colour and number, touching a filled space |  | in | logic-test.js 55-64 |
-| Placed tiles never move |  | in | logic-test.js 61 |
-| Action: sell one whole stack: 1 silver, 2/3/4 points per crate |  | in | logic-test.js 65-72 |
-| Action: take 2 workers with any die |  | in | logic-test.js 73 |
-| Once a turn, buy one back-lane tile for 2 silver, no die, at any moment of the turn |  | in | logic-test.js 74-78 |
-| Keep: immediate extra action with a die of any value |  | in | logic-test.js 79-83 |
-| Mine: 1 silver at each season end |  | in | logic-test.js 84-87 |
-| Barge: all goods of any one stall, then 1 step up the banner track |  | in | logic-test.js 88-96 |
-| At most 3 goods kinds; what does not fit stays on the stall |  | in | logic-test.js 92-94 |
-| Pasture: score the new tile plus same animals already in that meadow |  | in | logic-test.js 97-101 |
-| One building of each kind per quarter |  | in | logic-test.js 114-116 |
-| Moot Hall: place a second stored tile at once, its effect applies |  | in | logic-test.js 102-103 |
-| Joiner: take a building from a numbered stall |  | in | logic-test.js 104, 107 |
-| Chapel: take a keep, mine or lore tile from a stall |  | in | logic-test.js 105, 107 |
-| Fair: take a barge or pasture tile from a stall |  | in | logic-test.js 106-107 |
-| Granary: sell one kind at once without a die |  | in | logic-test.js 111-113 |
-| Inn 4 workers, Mint 2 silver, Beacon 4 points |  | in | logic-test.js 108-110 |
-| A building may be placed even if its effect cannot be used |  | in | logic-test.js 113 |
-| Region complete: 1-36 points by size plus 10/8/6/4/2 by season |  | in | logic-test.js 117-133 |
-| Colour complete: first 5/6/7, second 2/3/4, others nothing |  | in | logic-test.js 134-138 |
-| Game end: silver, unsold crates, 2 workers = 1 point, end-scoring lore on the estate only |  | in | logic-test.js 147-152 |
-| Tie: more empty spaces (first printings say fewest; latest printing and two rules pages say most), then further back on the banner track |  | in | logic-test.js 154-156 |
-| Lore tile 1: Same building twice in a quarter |  | in | logic-test.js 160 |
-| Lore tile 2: Mines also give a worker at season end |  | in | logic-test.js 161 |
-| Lore tile 3: 2 silver per sale |  | in | logic-test.js 162 |
-| Lore tile 4: 1 extra worker per sale |  | in | logic-test.js 163 |
-| Lore tile 5: Barge loads a neighbouring stall too |  | in | logic-test.js 164 |
-| Lore tile 6: Silver buys from any stall too (first edition; later printings differ, see notes) |  | in | logic-test.js 165 |
-| Lore tile 7: +1 point per scoring animal tile |  | in | logic-test.js 167 |
-| Lore tile 8: A worker changes a die by 2 |  | in | logic-test.js 168 |
-| Lore tile 9: Free 1 step when placing a building |  | in | logic-test.js 169 |
-| Lore tile 10: Free 1 step when placing a barge or pasture |  | in | logic-test.js 170 |
-| Lore tile 11: Free 1 step when placing keep, mine or lore |  | in | logic-test.js 171 |
-| Lore tile 12: Free 1 step when taking a tile |  | in | logic-test.js 172 |
-| Lore tile 13: +1 silver when taking workers |  | in | logic-test.js 174 |
-| Lore tile 14: 4 workers instead of 2 |  | in | logic-test.js 175 |
-| Lore tile 15: End: points per goods kind sold (first edition 3, later 2) |  | in | logic-test.js 176 |
-| Lore tile 16: End: 4 points per building of one kind (tile 16) |  | in | logic-test.js 177 |
-| Lore tile 17: End: 4 points per building of one kind (tile 17) |  | in | logic-test.js 178 |
-| Lore tile 18: End: 4 points per building of one kind (tile 18) |  | in | logic-test.js 179 |
-| Lore tile 19: End: 4 points per building of one kind (tile 19) |  | in | logic-test.js 180 |
-| Lore tile 20: End: 4 points per building of one kind (tile 20) |  | in | logic-test.js 181 |
-| Lore tile 21: End: 4 points per building of one kind (tile 21) |  | in | logic-test.js 182 |
-| Lore tile 22: End: 4 points per building of one kind (tile 22) |  | in | logic-test.js 183 |
-| Lore tile 23: End: 4 points per building of one kind (tile 23) |  | in | logic-test.js 184 |
-| Lore tile 24: End: 4 points per animal kind |  | in | logic-test.js 185 |
-| Lore tile 25: End: 1 point per crate sold |  | in | logic-test.js 186 |
-| Lore tile 26: End: points per colour bonus tile owned (first edition 2, later 3) |  | in | logic-test.js 187 |
-
-### More estates (2011, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Estate layouts 11 to 18 | 8 | 0 | missing | BOOK |
-| Space-by-space plan of each new estate | None | 0 | not public: pictures too small to read colours and numbers; not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: estates 1 to 9 | replaces: each player gets one random estate from 11 to 18 | missing |  |
-| A tile touches any filled space | exception: optional: it must touch a keep, or reach one through an unbroken chain of its own colour; new keeps are exempt | missing |  |
-| Turn actions | adds: optional: give both die actions and 5 points to fetch a set-aside keep tile into storage | missing |  |
-| Combination | combination: the two optional rules work only with estates 11 to 18 | missing |  |
-
-### Four odd tiles (2012, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Lore tiles 27 and 28 | 2 | 0 | missing | BOOK |
-| Hoist (black-backed building) | 1 | 0 | missing | BOOK |
-| Roaming flock (black-backed pasture, value 2) | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: tile bags | adds: the four tiles are mixed into the lore bag and the back-lane bag | missing |  |
-| Tile 27: banner stack order | exception: your marker is always on top of its space, also when another marker arrives | missing |  |
-| Tile 28: workers come from a die or a building | adds: at any time buy 2 workers for 1 silver | missing |  |
-| Hoist | adds: when placed use the effect of any building kind, owned or not; at game end counts as one building of your choice for lore 16-23 and 29 (may differ from the first choice) | missing |  |
-| Roaming flock | adds: when placed score 2 plus one other animal kind in the meadow; scores 2 again whenever a pasture tile joins the meadow; counts as an extra kind for lore 24 (and 7 in the newest collected book) | missing: one printing names only lore 24 |  |
-
-### Contest estate one (2013, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Estate layout 19 | 1 | 0 | missing | BOOK |
-| Space-by-space plan | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: estates 1 to 9 | adds: one extra layout, four copies; no rule change | missing |  |
-
-### Boundary stones (2013, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Stone estates (23 to 30; the 2019 collection has only 6) | 8 | 0 | missing | BOOK |
-| Boundary bonus tiles (large, small) | 2 | 0 | missing | BOOK |
-| Plan of each estate with its 3 stone places | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: estates 1 to 9 | replaces: everyone gets a random stone estate; boundary bonus tiles laid on the board | missing |  |
-| Scoring during play | adds: joining two boundary stones with placed tiles scores the season value 10/8/6/4/2 | missing |  |
-| Scoring during play | adds: first to join all three takes the large bonus 5/6/7, second the small 2/3/4; newest printing also scores the season value again for the third stone | missing: printings differ on the season value for the third stone |  |
-| Combination | combination: the stones belong to the player board, so other estates may be used with them | missing |  |
-
-### Pale halls (2014, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Pale hall tiles (6 in the building bag, 2 black-backed) | 8 | 0 | missing | BOOK |
-| Lore tile 29 | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: tile bags | adds: 9 tiles mixed in: 6 building, 1 lore, 2 back lane | missing |  |
-| Pale hall | adds: when placed take an action with the white die value at once; workers may change it, the white die itself stays | missing |  |
-| Lore 29 | adds: 4 points per pale hall on your estate at game end | missing |  |
-| Placement of pale halls | adds: they are building-bag tiles; whether the one-per-quarter limit applies is not written | missing: not stated in any printing searched; decide before coding |  |
-
-### Waystations (2015, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Waystation tiles | 5 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Season start | adds: one waystation is put beside the back lane each season; unsold ones stay and stack | missing |  |
-| Back lane: 2 silver a tile | adds: a waystation is bought the same way, into storage | missing |  |
-| Tile goes on its own colour | exception: a waystation goes on any empty space (normal touching rule), at most one per colour region | missing |  |
-| Region size 1 to 8, 36 points at 8 | replaces: the region counts one larger; 9 scores 45 (newest printing caps at 8) | missing: printings differ on size 9 |  |
-| Combination | combination: not usable with the paper steward | missing |  |
-
-### Contest estate two (2016, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Estate layout 20 | 1 | 0 | missing | BOOK |
-| Space-by-space plan | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: one extra layout; no rule change | missing |  |
-
-### Pedlar's road (2017, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Road tiles of 3 spaces | 12 | 0 | missing | BOOK |
-| Die number and reward of each of the 36 spaces | None | 0 | not public: rule pictures show only example tiles; not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: each player draws road tiles: 5 with 2, 4 with 3, 3 with 4 players, laid in random order (optional: chosen order) | missing |  |
-| Sold crates go to the sold pile | replaces: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once | missing |  |
-| Road full | adds: further sold crates go to the sold pile | missing |  |
-| Combination | combination: the paper steward uses no road; it gets 1 extra point per sale | missing |  |
-
-### Two against two on one estate (2017, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Shared team estate sheets (two halves per team, two sides) | 4 | 0 | missing | BOOK |
-| Shared storage spaces per team | 2 | 0 | missing | BOOK |
-| Private storage spaces per player | 2 | 3 | part: ours keeps 3 private spaces and none shared | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Each player has an estate, a start keep | replaces: each team builds one shared two-half estate with one keep on the centre space (advanced side: the 1 or the 6 space) | ours: ours: every player builds an own estate | rules-test.js MISSING newGame team |
-| Start: 1 silver, 1-4 workers each | replaces: team starts with 2 silver, 3 goods; first team 3 workers, second 5 | ours: ours pools the two players' normal starts | rules-test.js MISSING newGame team |
-| Start order random | replaces: first round A1, B1, A2, B2; later rounds by the banner track | missing |  |
-| Resources are your own | replaces: silver, workers, goods and 2 storage spaces shared; dice and private storage are not | part: silver, workers, goods shared; shared storage missing | rules-test.js MISSING newGame team |
-| Banner track | exception: on the last space with more than 6 barges, move to the top of the stack | missing |  |
-| Most points wins | replaces: team totals are added | in | rules-test.js MISSING newGame team |
-| Tie on points | replaces: team with more empty spaces wins | part: ours compares single players' spaces, not the team's |  |
-
-### Lone steward (2018, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Solo estates (beginner side, advanced side) | 2 | 0 | missing | BOOK |
-| Plan of the two solo estates | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Start | replaces: 1 silver, 2 workers, 3 goods, no limit on goods kinds | in | rules-test.js MISSING newGame solo |
-| 5 seasons x 5 rounds | exception: 25 rounds with the white die yours to place the crate | in | rules-test.js MISSING newGame solo |
-| Highest score wins | replaces: win only by filling all 37 spaces | in | rules-test.js MISSING newGame solo |
-| Start keep on a keep space | exception: any keep space of the solo estate | part: ours uses the normal estates and picker |  |
-| Stalls only empty when tiles are taken | adds: each round remove one tile from the white-die stall (next stall clockwise if empty); 2-player board | missing |  |
-| Grow from any filled space | replaces: you can only spread to other regions through the river (barge) spaces | missing |  |
-| Barge takes one stall's goods | adds: then all goods on the other stalls leave the game; you may trade 5 crates for one back-lane tile, stored face down, usable on any colour, with no effect | missing |  |
-| End-scoring lore scores at game end | replaces: scores at once when placed | missing |  |
-| Colour bonus points | replaces: no points: take a back-lane tile and place it directly with its effect; repeats if that completes a colour | missing |  |
-| Points only count up | adds: target marker at 50; after scoring you may buy points at 1 silver each; reaching the target resets the counter to 0 (excess lost), lowers the target by 5 (minimum 5 in the newest collected book) and gives a free die action | missing |  |
-| Difficulty | adds: start the target below 50 (easier) or above (harder) | missing |  |
-| Combination | combination: paper steward does not use these estates | missing |  |
-
-### Crests (2019, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Crest tokens, all different | 18 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: crests face up on the goods spaces of the stalls: 1 each with 2 players; 1,2,1,2,1,2 with 3; 2 each with 4; never refilled | missing |  |
-| Two die actions | adds: on doubles (workers may make them) you may instead take one crest from that stall onto one of your keep tiles; replacing one removes it | missing |  |
-| Season end | adds: before mine income pay 1 silver per crest, else discard the unpaid ones | missing |  |
-| Crest 1 | adds: all pastures count as one meadow; worth 12 points at game end | missing |  |
-| Crest 2 | adds: you gain a worker whenever another player gains workers; worth 12 points at game end | missing |  |
-| Crest 3 | adds: upkeep may be paid in workers, silver or both; worth 12 points at game end | missing |  |
-| Crest 4 | adds: unlimited tile storage; worth 12 points at game end | missing |  |
-| Crest 5 | adds: on placing a barge also take all crates of one chosen kind from all stalls; worth 12 points at game end | missing |  |
-| Crest 6 | adds: copy every lore tile of one chosen player (not tile 27), including its end scoring with your own buildings; worth 12 points at game end | missing |  |
-| Crest 7 | adds: your new colour bonuses score double; worth 8 points at game end | missing |  |
-| Crest 8 | adds: mines pay double; worth 8 points at game end | missing |  |
-| Crest 9 | adds: 1 silver per crate sold; worth 8 points at game end | missing |  |
-| Crest 10 | adds: your end-scoring lore scores double; worth 8 points at game end | missing |  |
-| Crest 11 | adds: when placing a keep you may take a crest as the extra action; worth 8 points at game end | missing |  |
-| Crest 12 | adds: double points per crate sold; worth 8 points at game end | missing |  |
-| Crest 13 | adds: double the end points of all your crests; worth 4 points at game end | missing |  |
-| Crest 14 | adds: season end: place a tile from a numbered stall directly, with effect; worth 4 points at game end | missing |  |
-| Crest 15 | adds: season end: place a back-lane tile directly, with effect; worth 4 points at game end | missing |  |
-| Crest 16 | adds: set one die of your turn to any value; worth 4 points at game end | missing |  |
-| Crest 17 | adds: a completed region scores as the next larger size; worth 4 points at game end | missing |  |
-| Crest 18 | adds: place anywhere, no touching needed; worth 4 points at game end | missing |  |
-| Combination | combination: paper steward: crest 2 removed; crest 6 copies abilities only; it collects crests without using them and scores 8/15/25/40 for 1/2/3/4+ | missing |  |
-
-### Third-collection extras (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Estate layouts 21 and 22 | 2 | 0 | missing | BOOK |
-| Castle miniatures (look only) | 16 | 0 | missing | BOOK |
-| Score-marker figures (look only) | 4 | 0 | missing | BOOK |
-| Plans of estates 21 and 22 | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: two extra layouts and figures; no rule change | missing |  |
-
-### Orchard terraces (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Double tiles (two fruit halves) | 51 | 0 | missing | BOOK |
-| Fruit bonus tiles (6 kinds) | 24 | 0 | missing | BOOK |
-| Orchard boards | 4 | 0 | missing | BOOK |
-| Orchard stall row | 1 | 0 | missing | BOOK |
-| Orchard store | 1 | 0 | missing | BOOK |
-| Draw bag | 1 | 0 | missing | BOOK |
-| Board plan, bonus icons, die numbers, fruit mix of each double tile | None | 0 | not public: only an example picture; not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: each player one orchard board and one random bonus tile of a set of six; optional with 3 players remove one fruit (16 doubles), with 2 remove two (29 doubles) | missing |  |
-| Season start | adds: clear and refill: 4 players 6 doubles in the row and 3 in the store; 2-3 players 3 in the row and 1 or 3 in the store | missing |  |
-| Action list | adds: new die action: take the double with that number (2-3 players: each double answers two numbers); it fills 2 storage spaces | missing |  |
-| Action list | adds: new die action: place a stored double on your orchard board at the matching number, any rotation; first on the bottom layer (number 1 or 4), later ones touching an earlier one | missing |  |
-| Orchard placement | adds: resolve both covered bonuses in any order: building and keep effects, or take one back-lane/store tile free, or take one double from the row | missing |  |
-| Layer filled | adds: covering every space of a layer lets you take one bonus tile of your choice | missing |  |
-| Back lane buy, once a turn | replaces: may buy one double from the store instead; back-lane effects apply to the store | missing |  |
-| Game end | adds: each bonus tile scores one separate connected area of its fruit: 1,3,6,10,15,21,28,36,45,55,66,78,91 for sizes 1-13; an area scores only once | missing |  |
-| Combination | combination: with the paper steward: see its rules (cards 1 and 10-17, doubles pile scored by count) | missing |  |
-
-### Paper steward (printed opponent) (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Steward board (two sides) | 1 | 0 | missing | BOOK |
-| Steward cards | 9 | 0 | missing | BOOK |
-| Extra cards for orchard play | 8 | 0 | missing | BOOK |
-| Aid sheet | 1 | 0 | missing | BOOK |
-| Spaces, bonus icons and point values of the 17 cards and the board | None | 0 | not public: only a blank example card shown; not public: searched the rule books of three printings and their component pictures | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Player counts | adds: plays alone against you, or joins a 2 or 3 player game; counts as a player for set-up; moves last at the start | missing |  |
-| Set-up | adds: own board with one crate of each kind and 1 silver, two open cards (slot 1-4 and 5-6), first card must show a keep; keep tile placed; difficulty of three tiers and optional modifiers A-D | missing |  |
-| Turns: two dice | replaces: white die picks the open card; the steward rolls one die, takes the first tile on that stall (then clockwise) that fits the card's first open space, else uses its reserve, a wild tile, or a face-down back-lane tile, else 2 silver | missing |  |
-| Workers and lore effects | removes: it uses neither; several equal buildings allowed | missing |  |
-| Tile effects | replaces: per building its own effect (2 silver, 2 points, take tiles to reserve, move a reserve tile, sell, 4 points); barge takes the fullest stall and moves up; pasture scores all same animals it has; keep gives a second take | missing |  |
-| Card done | replaces: scores the card value, tiles move to its board; a colour filled there takes the bonus tile | missing |  |
-| Sales | adds: card symbols make it sell its largest stack: 1 silver, 2/3/4 points per crate | missing |  |
-| End of its turn | adds: with 2 silver it buys one back-lane tile into the reserve | missing |  |
-| Game end | replaces: it scores 4 per lore tile, 1 per crate, silver and reserve tile, 2 per tile on unfinished cards; you win only with more points | missing |  |
-| Combination | combination: no waystations, no team or solo estates; crest, road, orchard, stone and odd-tile adaptations in the rules file | missing |  |
-
-
 ## wildhaven
 
 ### The base game (2021, always): incomplete
@@ -5281,34 +4318,34 @@ Things and rules: how many are in with the published number and function. A box 
 | Predator animal cards (401-425): cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R146-R170 | PHOTO |
 | Grazer animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R171-R195 | PHOTO |
 | Primate animal cards: cost, size, printed gain, category, continent, rock/water | 18 | 18 | in: test: logic-test.js R196-R213 | PHOTO |
-| Reptile animal cards | 25 | 24 | part: 482 misses its 1 water need (and water icon) | PHOTO |
+| Reptile animal cards | 25 | 25 | in | PHOTO |
 | Bird animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R239-R263 | PHOTO |
-| Petting animal cards (519-528) | 10 | 0 | part: all 10 give a flat 3 appeal; published 0 printed appeal and +3 per petting icon in your zoo | PHOTO |
-| Animal cards: play conditions and ability numbers | 128 | 0 | part: only spot-checked against the card pictures (those seen agree); not compared one by one | PHOTO |
-| Sponsors 201-209 research | 9 | 4 | part: 203: no money on play, no end point for 3 universities. 204: no money per research icon on play. 206: no appeal per supported project on play. 208: draws a card instead of 1 appeal per research icon (replaced printing). 209: no X-token on play, no end point for 3 universities | PHOTO |
-| Sponsors 210-214 continent scouts | 5 | 0 | part: none gives 1 appeal per own icon of its continent on play; end effects missing on 210 (5 kiosks: 1 cons), 211 (5 occupied size-1: 1 cons), 214 (1 appeal per X-token) | PHOTO |
-| Sponsors 215-230 staff and pledges | 16 | 5 | part: end missing: 216 (9 reputation: 1), 217 (map full: 5 appeal), 219 (up to 3 water+rock pairs: 2 appeal), 220 (9 reputation: 1), 221 (all border spaces: 1). Play effects missing: 220 (3 money), 224, 225 (1 X-token), 228 (2 money per small animal), 229 (1 appeal per small), 230 (2 appeal per large). 222 has no max of 3. 228 asks reputation 6, published 3 | PHOTO |
-| Sponsors 231-235 patronages | 5 | 0 | part: on play ours pays the break income; published: 1 appeal per icon of that kind | PHOTO |
+| Petting animal cards (519-528) | 10 | 10 | in | PHOTO |
+| Animal cards: play conditions and ability numbers | 128 | 128 | in | PHOTO |
+| Sponsors 201-209 research | 9 | 9 | in | PHOTO |
+| Sponsors 210-214 continent scouts | 5 | 5 | in | PHOTO |
+| Sponsors 215-230 staff and pledges | 16 | 16 | in | PHOTO |
+| Sponsors 231-235 patronages | 5 | 5 | in | PHOTO |
 | Sponsors 236-240 experts | 5 | 5 | in: test: logic-test.js R274-R337 | PHOTO |
-| Sponsors 241-242 water and rock staff | 2 | 0 | part: on play: published 1 appeal per water icon (241) and 3 appeal per 2 rock icons (242); ours pays money per covered space | PHOTO |
-| Sponsors 243-253 unique buildings | 11 | 5 | part: 243-247 miss the end point for 6 icons of their kind; 251 misses its water need and its end points (3/6 bears: 1/2) | PHOTO |
-| Sponsors 254-264 | 11 | 9 | part: 256 gives 0 appeal (published 4); 261 lacks its 1 conservation and 1 appeal (replaced printing seen) | PHOTO |
+| Sponsors 241-242 water and rock staff | 2 | 2 | in | PHOTO |
+| Sponsors 243-253 unique buildings | 11 | 11 | in | PHOTO |
+| Sponsors 254-264 | 11 | 11 | in | PHOTO |
 | Base conservation projects (101-112) | 12 | 12 | in: test: logic-test.js R338-R349 | PHOTO |
-| Release projects (113-122) | 10 | 0 | part: values right, but the player who puts one out should get 1 reputation; missing on all 10 | PHOTO |
-| Breeding projects (123-127) | 5 | 0 | part: rewards right; each space asks 1 animal of the kind with a matching partner zoo, ours asks 3/2/1 | PHOTO |
-| Other zoo-deck projects (128-132) | 5 | 4 | part: 129 middle space asks 3 rock icons, ours 4 | PHOTO |
+| Release projects (113-122) | 10 | 10 | in | PHOTO |
+| Breeding projects (123-127) | 5 | 5 | in | PHOTO |
+| Other zoo-deck projects (128-132) | 5 | 5 | in | PHOTO |
 | Final scoring cards (001-011) | 11 | 11 | in: test: logic-test.js R370-R380 | PHOTO |
 | Action cards (5 types, 2 sides, 4 colours) | 20 | 20 | in: test: logic-test.js R22-R70 | BOOK |
 | Universities: kinds (4 tiles each) | 3 | 3 | in: test: logic-test.js R381-R383 | BOOK |
 | Partner zoos: continents (4 tiles each) | 5 | 5 | in: test: logic-test.js R384-R388 | BOOK |
-| Bonus tiles (9, 4 per game) | 9 | 9 | part: count and placement right; what each tile does is our own list, not checked against a picture | BOOK |
-| Zoo maps for first games (A and 0) | 2 | 1 | part: map 0 spaces are our own (no public picture found); A: last-worker bonus unreadable, none given | PHOTO |
+| Bonus tiles (9, 4 per game) | 9 | 9 | in | PHOTO |
+| Zoo maps for first games (A and 0) | 2 | 2 | in | PHOTO |
 | Advanced zoo maps (1-8) | 8 | 8 | in: test: logic-test.js R113-R145 | PHOTO |
 | Game board, association board (tracks, display, break, donations) | 2 | 2 | in: test: logic-test.js R71-R89 | BOOK |
 | Standard enclosures (sizes 1-5) | 90 | 90 | ours: digital supply without limit; the book allows substitutes when tiles run out | BOOK |
 | Special enclosures (petting yard, reptile house, aviary; 4 each) | 12 | 12 | in: test: logic-test.js R130 | BOOK |
 | Kiosk / pavilion tiles | 34 | 34 | ours: digital supply without limit | BOOK |
-| Unique buildings | 15 | 15 | part: outlines are our own; the card pictures show the published ones | PHOTO |
+| Unique buildings | 15 | 15 | in | PHOTO |
 | X-tokens, double, sting and squeeze tokens (20 + 8 + 8 + 8) | 44 | 44 | ours: kept as counters without supply limit | BOOK |
 | Break token | 1 | 1 | in: test: logic-test.js R11 | BOOK |
 | Per player: 3 counters, 4 workers, 25 tokens | 32 | 32 | in: test: logic-test.js R10 | BOOK |
@@ -5329,7 +4366,7 @@ Things and rules: how many are in with the published number and function. A box 
 | The Animals card starts in slot 1; the other four are shuffled into slots 2-5. |  | in | logic-test.js R9 |
 | Each player starts with 1 active helper (association worker); 3 more are asleep. |  | in | logic-test.js R10 |
 | The break track is 9 / 12 / 15 spaces long for 2 / 3 / 4 players. |  | in | logic-test.js R11 |
-| Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo. |  | part: printed kiosk rests on a public FAQ reading | logic-test.js R12 |
+| Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo. |  | in | logic-test.js R12 |
 | 4 bonus tiles are in play: 2 beside conservation space 5 and 2 beside space 8. |  | in | logic-test.js R13 |
 | The zoo deck has 212 cards (128 animals, 64 sponsors, 20 conservation projects). |  | in | logic-test.js R14 |
 | After an action the used card goes to slot 1 and the cards left of its old slot shift one slot right. |  | in | logic-test.js R15 |
@@ -5377,8 +4414,8 @@ Things and rules: how many are in with the published number and function. A box 
 | A second worker of yours on the same task needs 2 workers. |  | in | logic-test.js R57 |
 | A 3rd and 4th partner zoo need Association side II. |  | in | logic-test.js R58 |
 | Side II: after at least one task you may make one donation: pay, gain 1 conservation. |  | in | logic-test.js R59 |
-| Donation costs rise 2, 2, 5, 5, 7, 7, 10, 10, then 12 each. |  | in | logic-test.js R60 |
-| 2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12. |  | part: layout of the 2-player donation column is read from art | logic-test.js R61 |
+| Donation costs rise 2, 5, 5, 7, 7, 10, 10, then 12 each. |  | in | logic-test.js R60 |
+| 2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12. |  | in | logic-test.js R61 |
 | Supporting a project gives its conservation and moves a left-edge token, gaining the bonus it uncovered. |  | in | logic-test.js R62 |
 | A player supports each project at most once. |  | in | logic-test.js R63 |
 | Played projects above the board are capped at the player count (2 for 2 players); the oldest is discarded. |  | in | logic-test.js R64 |
@@ -5396,7 +4433,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Reputation above 15 turns into appeal. |  | in | logic-test.js R76 |
 | Reputation 5 gives an upgrade, reputation 8 wakes a helper. |  | in | logic-test.js R77 |
 | Appeal stops at 113 and conservation at 41. |  | in | logic-test.js R78 |
-| Reputation range: reputation 1 reaches folder 1, 4 reaches folder 3, 10 reaches folder 5 (other steps HOUSE), 13 reaches folder 6. |  | part: middle steps of the reputation range are our reading of the printed track | logic-test.js R79 |
+| Reputation range: reputation 1, 2-3, 4-6, 7-9, 10-12, 13-15 reach folders 1 to 6. |  | in | logic-test.js R768 |
 | The break happens after the turn of the player who filled the track; that player gains 1 X-token. |  | in | logic-test.js R80 |
 | Break step 1: discard down to 3 cards (5 with the hand-limit university). |  | in | logic-test.js R81 |
 | Break: all helpers come back. |  | in | logic-test.js R82 |
@@ -5463,18 +4500,24 @@ Things and rules: how many are in with the published number and function. A box 
 | Patron heights: a building on a patron space turns deck cards over until a sponsor shows; the others are discarded. |  | in | logic-test.js R143 |
 | Patron heights: patron spaces are no placement bonus (Dig Site ignores them). |  | in | logic-test.js R144 |
 | Patron heights: with all three covered every sponsor counts 1 level lower, also when you pay for it. |  | in | logic-test.js R145 |
-| Solo and friendly play: the sting ability becomes "gain X-tokens" (1 or 2) |  | missing: ours does nothing in solo |  |
-| Solo and friendly play: the squeeze ability becomes "one action card to slot 1" |  | missing: ours does nothing in solo |  |
-| Solo and friendly play: the stealing ability becomes "draw 1 or 2 deck cards" |  | part: ours takes a display card in range; no test |  |
-| Solo and friendly play: the trance ability becomes "take one other action" |  | part: ours uses an own slot 1-3 card; no test |  |
-| Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | missing |  |
-| Groups that dislike attacks may use the solo effects instead (option) |  | missing |  |
-| Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | missing |  |
+| Solo and friendly play: the sting ability becomes "gain X-tokens" (1 or 2) |  | in | logic-test.js R751 |
+| Solo and friendly play: the squeeze ability becomes "one action card to slot 1" |  | in | logic-test.js R756 |
+| Solo and friendly play: the stealing ability becomes "draw 1 or 2 deck cards" |  | in | logic-test.js R752 |
+| Solo and friendly play: the trance ability becomes "take one other action" |  | in | logic-test.js R757 |
+| Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | in | logic-test.js R763 |
+| Groups that dislike attacks may use the solo effects instead (option) |  | in | logic-test.js R762 |
+| Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | in | logic-test.js R764 |
 | Advanced maps may also be laid out (players + 1) and picked in reverse turn order |  | missing |  |
 | Suggested starting decks for a first game |  | ours: ours suggests a hand picked by the computer player |  |
-| A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | part: built (engine.js moveIn), no test |  |
-| A released animal in a special enclosure gives its token spaces back |  | part: no test found for the special-enclosure case |  |
-| The display is refilled only after the whole turn |  | part: no test row found |  |
+| A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | in | logic-test.js R765 |
+| A released animal in a special enclosure gives its token spaces back |  | in | logic-test.js R766 |
+| The display is refilled only after the whole turn |  | in | logic-test.js R767 |
+| An animal's partner-zoo condition asks for a zoo of its own continent; a sponsor's for any |  | in | logic-test.js R741 |
+| Bonus action from a card: used like a turn (X-tokens, double token), then that card goes to slot 1; no X-token action instead |  | in | logic-test.js R744 |
+| Double token on the X-token action: 2 X-tokens |  | in | logic-test.js R745 |
+| Final cards: only the drop at 10 conservation (or at the end) removes one; every other one kept scores |  | in | logic-test.js R749 |
+| A base project played from the hand lies above the board: it can be pushed off, and any-icon tokens do not work on it |  | in | logic-test.js R748 |
+| Empty-space sponsor: every group of 6 connected spaces counts for itself |  | in | logic-test.js R732 |
 
 ### Ravine Maps (2022, off by default): not started
 
