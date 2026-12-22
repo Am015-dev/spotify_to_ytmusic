@@ -59,6 +59,7 @@
   Object.keys(DECK).forEach(function (t) { D.MDECK[t] = DECK[t]; D.MON[t].deck = t; });
 
   // ---------- 12 more items with their own effects (pierce, condition on hit, push, bless, more elements) ----------
+  function ch(o, n) { o.ch = n; return o; }
   function it(id, n, slot, cost, use, k, v, text) { return { id: id, n: n, slot: slot, cost: cost, use: use, k: k, v: v, text: text }; }
   [it('i31', 'Lancet Spike', 'hand', 30, 'spent', 'prc', 2, 'Pierce 2 on your next attack'),
    it('i32', 'Viper Fang', 'hand', 25, 'spent', 'cnd', 'poi', 'Your next attack poisons'),
@@ -68,13 +69,24 @@
    it('i36', 'Fog Lantern', 'head', 35, 'spent', 'cnd', 'mud', 'Your next attack muddles'),
    it('i37', 'Ram Gauntlet', 'hand', 30, 'spent', 'psh', 2, 'Your next attack pushes 2'),
    it('i38', 'Candle of Grace', 'small', 20, 'lost', 'bls', 1, 'Shuffle a bless card into your deck'),
-   it('i39', "Saint's Censer", 'body', 50, 'spent', 'bls', 1, 'Shuffle a bless card into your deck'),
+   it('i39', 'Saint’s Censer', 'body', 50, 'spent', 'bls', 1, 'Shuffle a bless card into your deck'),
    it('i40', 'Earth Charm', 'small', 15, 'lost', 'inf', 'earth', 'Make Earth strong'),
    it('i41', 'Frost Vial', 'small', 15, 'lost', 'inf', 'ice', 'Make Frost strong'),
-   it('i42', 'Wind Whistle', 'small', 15, 'lost', 'inf', 'air', 'Make Wind strong')
+   it('i42', 'Wind Whistle', 'small', 15, 'lost', 'inf', 'air', 'Make Wind strong'),
+   // charged items (n uses, then gone until the next scenario), a ward that swallows a hit, and tools with new effects. All ours.
+   ch(it('i43', 'Ember Flask', 'small', 30, 'charge', 'heal', 2, 'Heal 2 now. 3 charges'), 3),
+   it('i44', 'Chalk Ward', 'body', 40, 'lost', 'neg', 1, 'When hit: take no damage from it'),
+   ch(it('i45', 'Oiled Lantern', 'hand', 35, 'charge', 'atk', 1, '+1 on your next attack. 3 charges'), 3),
+   it('i46', 'Rope and Hook', 'hand', 25, 'spent', 'pll', 2, 'Your next attack pulls 2'),
+   it('i47', 'Magpie Gloves', 'hand', 20, 'spent', 'loo', 2, 'Take every coin within 2'),
+   it('i48', 'Frog Boots', 'legs', 30, 'spent', 'jmp', 1, 'Your next move is a jump'),
+   it('i49', 'Salt Circle', 'small', 15, 'lost', 'unc', 1, 'Take all curse cards out of your deck'),
+   it('i50', 'Wick Trimmer', 'small', 35, 'lost', 'rfr', 1, 'Ready all your spent items'),
+   ch(it('i51', 'Bell Mask', 'head', 40, 'charge', 'adv', 1, 'Next attack draws two, best counts. 2 charges'), 2),
+   it('i52', 'Ferry Pole', 'two', 40, 'spent', 'psh', 3, 'Your next attack pushes 3')
   ].forEach(function (x) { D.ITEM.push(x); D.ITEM_BY[x.id] = x; });
-  D.SHOP_START.push('i32', 'i35', 'i40');
-  var REWARD = { 4: 'i31', 6: 'i36', 8: 'i33', 9: 'i41', 10: 'i34', 11: 'i42', 12: 'i37', 14: 'i38', 16: 'i39' };
+  D.SHOP_START.push('i32', 'i35', 'i40', 'i46', 'i47', 'i49');
+  var REWARD = { 4: 'i31', 6: 'i36', 8: 'i33', 9: 'i41', 10: 'i34', 11: 'i42', 12: 'i37', 14: 'i38', 16: 'i39', 3: 'i48', 5: 'i43', 7: 'i45', 13: 'i44', 15: 'i51', 17: 'i52', 18: 'i50' };
   Object.keys(REWARD).forEach(function (id) { var sc = D.SCEN[id]; sc.reward = sc.reward || {}; sc.reward.items = (sc.reward.items || []).concat(REWARD[id]); });
 
   // variety (3+ monster types per scenario) now lives in scen.js itself

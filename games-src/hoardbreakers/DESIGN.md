@@ -3,39 +3,30 @@
 The question of every turn: **explore (a monster for sure, perhaps a card) or stay (a card for sure)?** It is shown by the thing I touch to end my move: on an open edge the
 TILE STACK lights up, anywhere else the ENCOUNTER PILE does. So the choice is made with my feet, on the board, before I touch anything else.
 
-What lies where, always: dungeon = middle. My hero mat, my cards = my edge. Piles (tiles, encounters), surges, experience = right of me. Monsters I run = left of the board on
-the laptop, a row above my mat on the phone. Companion = across the table, top. d20 = in front of my cards.
-
-## Laptop 2048x1085
+## Three sketches of the whole screen (22 Dec, after the owner: "more like a board game or a video game and not a spreadsheet")
 ```
-1 MY TURN                                                      2 STRIKE
-+--------------------------------------------------------+     +--------------------------------------------------------+
-| goal: find the bell          (Anselm 8)          menu  |     |                                                        |
-| +----+        ______ ______                            |     |              [newt]<- ring, "75%"                      |
-| |newt|       | .  . | . o  |     o = spaces I reach     |     |              (Berta)                                   |
-| |ord.|       |(B)o o|o o o [+]   [+] = edge: new tile   |     |                                                        |
-| +----+       |______|______|                           |     |                  __                                    |
-|                                                        |     |                 /20\   "6 or more hits"               |
-| one line: what I can do                                |     |                 \__/   throw me                        |
-| [face 8/8 | arm.17] [card][card][card][card]  [T][E] oo|     | [mat]     [card raised][card][card]        [T][E] oo   |
-+--------------------------------------------------------+     +--------------------------------------------------------+
-touch: a lit space, a monster, a card, a pile                  touch: other card = other chance; die = it tumbles, "14 + 11 = 25 against 16: hit"
-moves: figure walks space by space                             moves: figure lunges, monster falls, its card slides to experience, treasure turns over
-
-3 EXPLORE                                                      4 ENCOUNTER
-|   ______ ______  ______                                |     |        +-----------------+                             |
-|  |      |   (B)||  ?   | <- tile flies from the stack, |     |        | picture         |  turned over by my touch    |
-|  |______|______||__ark_|    turns, lands; dust         |     |        | Falling rock    |                             |
-|          monster card turns over beside it, figure     |     |        | +8: 2, miss 1   |                             |
-|          steps out on the mark                         |     |        +-----------------+                             |
-|          black arrow = the encounter pile lights up    |     |        [Face it]  [Buy it off: 5 experience]           |
-
-5 MONSTERS ACT                                                 6 END
-|  card 1 of 2 lifted, its order that fits is underlined |     |  cave, heroes standing (or lying) beside the bell      |
-|  figure steps, d20 rolls by itself, one line,          |     |  "You won." + three lines: what decided it             |
-|  rests 1.5 s, a touch hurries; ring stays on what      |     |  [Again]  [Other heroes]                               |
-|  changed; "Show again"                                 |     |                                                        |
+A  A SHELF OF ROCK (chosen)              B  TWO SIDES                          C  THE CORNER
++------------------------------------+   +------+----------------------+------+  +------------------------------------+
+| notes     lit dungeon, close       |   | hero |                      | pack |  |        lit dungeon                 |
+| of the    figures 150 px     mate  |   | from |   lit dungeon        | open |  |                                    |
+| monsters                     mate  |   | head |                      |      |  |                  [c][c][c][c]      |
+|/hero\__________fan___________decks_|   | to   |                      | mates|  |  hero, pack and                    |
+|waist | shield| pack |/c c c c\|die |   | toe  |   [ cards ]   die    | decks|  |  shield in one heap      die decks |
++------------------------------------+   +------+----------------------+------+  +------------------------------------+
+the dungeon has the full width; my       she is largest, but the dungeon       roomy, but the heap hides the dungeon
+place is one shelf, read left to right:  loses a third of its width and        where I walk most, and it does not
+who I am, what I own, what I can do,     stands in a frame: a form again       fit the phone at all
+luck, the unknown
 ```
+What lies where, always (A): dungeon = the whole upper screen, close; it opens when it grows, slides only when somebody would leave the picture. My place = a shelf of cave rock:
+my hero waist up in what she wears, hearts in her shield, surges as bottles on her belt, her open pack, my cards as a fan on a rug, the d20 in its bowl, two stacks, a string of
+trophies. Companions stand at the right edge, monsters I run hang as notes at the left. Phone: the same shelf; a touch on my hero brings her page and the pack from below.
+Worn = everything whose drawing has a place on a body (`HB2.wears`); all else lies in the pack. A thing goes to a companion when it is found, or when its text says so (salve,
+salts): the rules know no other handing over.
+Light: one small canvas over the tiles (`light()`), redrawn only when somebody walks or a tile is laid. Cards held up lie on the other side of the figures they are about; on the phone
+they lie over my shelf, never over the dungeon.
+Whole games with real taps: `node play-test.js <phone|laptop> <first|full> [seed] [speed]`.
+
 ## Phone 402x724
 ```
 1            2            3            4            5            6
@@ -51,8 +42,7 @@ moves: figure walks space by space                             moves: figure lun
 |mat T E   | |mat       | |          | |          | |          | |          |
 +----------+ +----------+ +----------+ +----------+ +----------+ +----------+
 ```
-The laptop shows the whole dungeon and re-fits only when a new tile would leave the screen. The phone keeps its scale, slides to the hero whose turn it is and to a new tile;
-drag to look around, two fingers to zoom.
+Both sizes keep the figures large and slide to the hero whose turn it is and to a new tile; drag to look around, two fingers or the wheel to zoom.
 
 ## First game: "The Stolen Bell", one adventure, three stages, 10 to 15 minutes
 Miners' bell stolen from the village of Emberhold; it warned of the dragon. Berta (me) and Anselm (companion) go in.

@@ -69,12 +69,38 @@ push/pull hexes are chosen by the attacker; element use is optional (wild consum
 and range is counted around walls; printed area shapes (D.AOE) replace the old "splash"; stat cards are printed tables per level (stats.js);
 the hero picks the lead card and the start hex; monsters keep one focus per turn and only attack it; rolling cards follow the
 advantage/disadvantage rule; a null still applies the attack's conditions (truth AMD-5; disputed by the diff reviewer, kept per the truth list).
-Still simplified (deferred, listed in truth-coverage.md with reasons): wound damage at the start of a turn cannot be negated with cards;
-armour items are used on your own turn, not as a reaction; two monster types on the same initiative act in a fixed order; persistent cards
-cannot be removed early; no pressure plates, charged items, random item deck or casual replays.
+Still simplified: wound damage at the start of a turn cannot be negated with cards; armour items are offered when you are hit and on your own turn.
 Hold-out scenarios (survive / protect) start with their doors open and some get end-of-round reinforcements (scenario special rules).
 
 ## [unverified]
 - The starter edition's exact counts of monster types, items, perks per class and secret goals; we use 16 types + 4 bosses,
-  30 items, 7-10 perk slots per hero and 10 goals. Flagged to the orchestrator.
+  7-10 perk slots per hero. (Items 52, secret goals 32 and events 22 now match the published counts.)
 - Exact level-up card rule (we let a hero pick any unpicked card of its level or lower, one per level).
+
+## Gate A, 22 Dec 2026: the gaps of the rules audit closed
+Source kinds: RB = public rulebook PDF, G = public guides and reviews (fan wiki refused our reader), O = our own design in the same kind and strength.
+| Published | Ours before | Ours now | Source |
+|---|---|---|---|
+| Each hero has one signature way of playing: a thrown weapon that sticks (+3), hits its carrier harder and comes back | Bellringer: attack N, push | the Clapper: throw with any ranged attack +3, it sticks in the foe, `cl+2` hits the carrier harder, `fetch` / `call` bring it back, a dead carrier drops it, walk over it to pick it up | G; card texts O |
+| Pulls foes in; a lasting shield whose armour hurts foes that attack from next to you (no hit back needed, works at 0 damage) | Wickwarden: attack N, shield | `pull3`, `drag` (every foe), `p:spk` barbed shield, `+shd` (your Shield adds to the hit) | G; card texts O |
+| Makes a foe attack the foe next to it with the hero's own modifier deck; lets friends attack; lays curses | Lamplighter: attack N, heal N | `force`, `give`, `fmove`, `hexes` | G; card texts O |
+| Breaks obstacles for bonuses | Ratcatcher: attack N with poison | `dig` (bless, damage around), `br+2`, `heap` raises one (never cuts the room in two) | G for breaking; raising is O |
+| 52 item cards | 42 | 52 (i43 to i52: three charged, one ward that swallows a hit, pull, loot, jump, curse remover, refresher, push 3) | count RB; items O |
+| 32 battle goals, deal 2 keep 1, some worth 2 checks | 10 | 32 (`pub: 1` = 5 kinds found on public pages; the other new ones O) | count RB, kinds G |
+| 22 event cards, one after a won scenario, two choices, not used again | 12 | 22 (e13 to e22, some change how the next scenario starts) | count RB; events O |
+| Players order two foe groups at the same number | built 22 Dec by the turn rework, still listed as missing | tested (truth TURN-13) | RB |
+| A lasting card can be put away at any time by its owner | no button | tap your hero: Put it away (truth ACT-38) | RB |
+| Scenario and event effects at the start (damage, curse, condition) | none | scenarios 14, 18, 22 and 9 event choices (SET-14) | RB; which ones O |
+| Pressure plates | none | `P` plate and `L` barred door in scenarios 13 and 19: end a walk on it (TERR-14) | RB; placement O |
+| Charged items | none | i43, i45, i51 (ITEM-13) | RB |
+| Effects that negate damage come before the choice to lose cards | none | i44 Chalk Ward in the hit question (DMG-9) | RB |
+| Random item from a treasure | fixed lists | scenarios 9, 13, 17 (LOOT-7) | RB |
+| Casual replay without rewards | rewards again | Replay (no rewards); only the stars can improve (SCEN-10) | RB |
+| Town level, reputation, retirement, personal quests, card upgrades | not said that they are from elsewhere | the rules page says they come from the bigger sister of this box | audit |
+
+Not verified: the real hero cards one by one, the other published goals, the exact events. Boss HP factors went up (matron 1.35, engine .6,
+abbot .75, unlit .5) because the heroes hit harder; these factors were always our own tuning.
+
+Simulated with the helper playing (5 parties of 2, 3 and 4 heroes, all 22 scenarios): 880 games, 614 won (70 %; the same helper before: 71 % of 176),
+then 660 games, 462 won (70 %). No stuck game, no illegal move. Average length 4 to 15 rounds. Hardest for the helper: scenarios 11, 18, 19 (40 to 50 %).
+Three heroes in scenario 11: the helper won 0 of 12, the same as before this change.

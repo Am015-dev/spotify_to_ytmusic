@@ -47,7 +47,28 @@
     { id: 'e11', n: 'The Mayor’s Feast', text: 'The mayor throws a feast in your honour, if your name is good enough to be invited.',
       a: { t: 'Attend and give a speech', fx: { gold: 10, rep: 1 }, need: { rep: 3 } }, b: { t: 'Stay home and sharpen blades', fx: { xp: 3 } } },
     { id: 'e12', n: 'Shadows in the Shrine', text: 'Someone snuffed the shrine candles and wrote UNLIT on the wall in soot.',
-      a: { t: 'Keep watch through the night', fx: { xp: 4, rep: 2 } }, b: { t: 'Relight them and say nothing', fx: { pros: 1 } } }
+      a: { t: 'Keep watch through the night', fx: { xp: 4, rep: 2 } }, b: { t: 'Relight them and say nothing', fx: { pros: 1 } } },
+    // these also reach into the next scenario (fx.next: every hero starts it damaged, cursed, blessed or with a condition)
+    { id: 'e13', n: 'The Glass Eye', text: 'A pedlar sells a glass eye that weeps before danger. It is weeping now.',
+      a: { t: 'Buy it and carry it down', fx: { gold: -8, next: { bless: 1 } }, need: { gold: 8 } }, b: { t: 'Tell the pedlar to leave town', fx: { rep: 1 } } },
+    { id: 'e14', n: 'Ash on the Doorstep', text: 'Someone draws your names in ash on the shrine step. The keeper says it is a curse, and cheap to lift.',
+      a: { t: 'Pay for the washing', fx: { gold: -5, rep: 1 }, need: { gold: 5 } }, b: { t: 'Laugh and walk over it', fx: { xp: 5, next: { crs: 1 } } } },
+    { id: 'e15', n: 'The Collapsed Cellar', text: 'A cellar falls in with a family underneath. The beams are still moving.',
+      a: { t: 'Dig until your hands bleed', fx: { rep: 3, next: { dmg: 2 } } }, b: { t: 'Shore up the street for the diggers', fx: { pros: 1 } } },
+    { id: 'e16', n: 'Black Honey', text: 'The beekeeper offers honey from hives that touch the abbey wall. It hums in the jar.',
+      a: { t: 'Eat a spoonful each', fx: { next: { cond: 'str' }, rep: -1 } }, b: { t: 'Burn the hives', fx: { rep: 1, gold: 3 } } },
+    { id: 'e17', n: 'The Clerk’s Ledger', text: 'A tax clerk finds that the abbey paid for forty coffins last spring. Nobody died last spring.',
+      a: { t: 'Read the ledger with him', fx: { xp: 6 } }, b: { t: 'Nail the ledger to the town hall door', fx: { rep: 2, pros: 1, gold: -5 }, need: { gold: 5 } } },
+    { id: 'e18', n: 'Fog at Noon', text: 'Fog rolls out of the drains and does not lift. The market will not open in it.',
+      a: { t: 'Light every lamp you own', fx: { pros: 2, next: { cond: 'mud' } } }, b: { t: 'Wait it out by the fire', fx: { xp: 3 } } },
+    { id: 'e19', n: 'A Duel at Dusk', text: 'A young knight wants to fight the famous heroes, first blood, in front of everyone.',
+      a: { t: 'Give the crowd a fight', fx: { rep: 2, next: { dmg: 1 } } }, b: { t: 'Teach the knight three good parries', fx: { xp: 4 } } },
+    { id: 'e20', n: 'The Salt Priest', text: 'A priest will bless your blades if the town trusts you, or sell you the blessing if it does not.',
+      a: { t: 'Kneel with the town watching', fx: { next: { bless: 2 } }, need: { rep: 5 } }, b: { t: 'Pay for a quick prayer', fx: { gold: -10, next: { bless: 1 } }, need: { gold: 10 } } },
+    { id: 'e21', n: 'Children of the Drain', text: 'Three children know a way under the wall. They want to come with you.',
+      a: { t: 'Let them show you the way, then send them home', fx: { xp: 5, rep: -1 } }, b: { t: 'Brick the hole up', fx: { rep: 1, pros: 1 } } },
+    { id: 'e22', n: 'The Last Good Barrel', text: 'The inn has one barrel left from before the candles died. The keeper pours for you first.',
+      a: { t: 'Share it with the whole street', fx: { rep: 2 } }, b: { t: 'Drink like it is the end of the world', fx: { checks: 1, next: { cond: 'mud' } } } }
   ];
   T.EVENT_BY = {}; T.EVENTS.forEach(function (e) { T.EVENT_BY[e.id] = e; });
   function rnd(c) { c.town.seed = (c.town.seed * 16807) % 2147483647; return c.town.seed / 2147483647; }
@@ -55,6 +76,7 @@
   T.init = function (c) {
     if (!c) return c;
     if (!c.town) c.town = { pros: 0, rep: 0, seed: 97 + (c.party || []).length * 31, deck: [], pending: null, log: [] };
+    if (c.town.deck && c.town.evn !== T.EVENTS.length) { var old = c.town.evn || 12; c.town.evn = T.EVENTS.length; if (c.town.deck.length) c.town.deck = shuffle(c, c.town.deck.concat(T.EVENTS.slice(old).map(function (e) { return e.id; }))); }   // an older save gets the newer events
     if (!c.town.deck || !c.town.deck.length) c.town.deck = shuffle(c, T.EVENTS.map(function (e) { return e.id; }));
     (c.party || []).forEach(function (h, i) { if (!h.quest) newQuest(c, h, i); if (!h.qp) h.qp = {}; if (!h.qdone) h.qdone = 0; });
     return c;
@@ -70,18 +92,23 @@
     c.party.forEach(function (h) { if (fx.gold) h.gold = Math.max(0, h.gold + fx.gold); if (fx.xp) h.xp += fx.xp; if (fx.checks) h.checks += fx.checks; });
     if (fx.rep) c.town.rep = Math.max(-20, Math.min(20, c.town.rep + fx.rep));
     if (fx.pros) c.town.pros += fx.pros;
+    if (fx.next) (c.town.next = c.town.next || []).push(fx.next);
     if (T.prosLevel(c) > before) restock(c);
   };
   function restock(c) { var cap = T.stockCap(c); D.ITEM.forEach(function (it) { if (it.cost <= cap && c.shop.indexOf(it.id) < 0) c.shop.push(it.id); }); }
+  // what the heroes start a scenario with (sc.start and event effects), in words
+  T.startText = function (list) { return (list || []).map(function (x) { return x.dmg ? 'start with ' + x.dmg + ' damage' : x.crs ? 'a curse card in each deck' : x.bless ? (x.bless > 1 ? x.bless + ' bless cards' : 'a bless card') + ' in each deck' : 'start ' + { str: 'Strong', mud: 'Muddled', poi: 'Poisoned', wnd: 'Wounded', imm: 'Stuck' }[x.cond]; }).join(', '); };
   T.fxText = function (fx) {
     var t = []; fx = fx || {};
     if (fx.gold) t.push((fx.gold > 0 ? '+' : '') + fx.gold + ' gold each'); if (fx.xp) t.push('+' + fx.xp + ' XP each'); if (fx.checks) t.push('+' + fx.checks + ' perk check each');
     if (fx.rep) t.push((fx.rep > 0 ? '+' : '') + fx.rep + ' reputation'); if (fx.pros) t.push('+' + fx.pros + ' prosperity');
+    if (fx.next) t.push('next scenario: ' + T.startText([fx.next]));
     return t.join(', ');
   };
   // after each scenario: quest progress, prosperity for a win, a town event waits for the next visit to town
   T.after = function (c, scId, done, out) {
-    T.init(c); var sc = D.SCEN[scId] || {}, boss = sc.goal && sc.goal.t === 'boss';
+    T.init(c); if (scId < 100) c.town.next = [];   // event effects last for one scenario
+    var sc = D.SCEN[scId] || {}, boss = sc.goal && sc.goal.t === 'boss';
     out.quests = [];
     (done.res || []).forEach(function (r, i) {
       var h = c.party[i]; if (!h) return; var p = h.qp;
@@ -101,7 +128,7 @@
   // wrap the campaign so every camp carries a town
   var _nc = C.newCamp; C.newCamp = function () { return T.init(_nc.apply(C, arguments)); };
   var _ld = C.load; C.load = function () { return T.init(_ld.apply(C, arguments)); };
-  var _rs = C.result; C.result = function (c, scId, done) { var out = _rs.apply(C, arguments); return T.after(c, scId, done, out); };
+  var _rs = C.result; C.result = function (c, scId, done) { var out = _rs.apply(C, arguments); return done.casual ? out : T.after(c, scId, done, out); };
   var _cb = C.canBuy; C.canBuy = function (c, h, id) { if (!c || !c.town || !D.ITEM_BY[id]) return _cb.apply(C, arguments); var d = D.ITEM_BY[id].cost - T.price(c, D.ITEM_BY[id].cost); return _cb(c, Object.assign({}, h, { gold: h.gold + d }), id); };
   var _by = C.buy; C.buy = function (c, h, id) { if (!c || !c.town || !D.ITEM_BY[id]) return _by.apply(C, arguments); var d = D.ITEM_BY[id].cost - T.price(c, D.ITEM_BY[id].cost); h.gold += d; var why = _by(c, h, id); if (why) h.gold -= d; return why; };
 })(typeof window !== 'undefined' ? window : global);

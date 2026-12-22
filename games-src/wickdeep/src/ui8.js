@@ -11,6 +11,8 @@
     heal: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>', retal: '<path d="M4 20l3-9 3 9 2-14 2 14 3-9 3 9"/>',
     loot: '<circle cx="12" cy="12" r="7"/><path d="M12 8v8"/>', summon: '<path d="M12 3v18M3 12h18"/>',
     star: '<path d="M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.4L12 17l-5.6 3.3 1.4-6.4L3 9.6 9.4 9z"/>', lost: '<path d="M5 5l14 14M19 5L5 19"/>',
+    call: '<path d="M6 17c2-2 2-4 2-7a4 4 0 0 1 8 0c0 3 0 5 2 7zM11 20h2"/>', drag: '<path d="M21 12H8M13 7l-5 5 5 5M4 5v14"/>', give: '<path d="M4 12h13M12 7l5 5-5 5"/><circle cx="4" cy="12" r="1"/>', force: '<path d="M3 8h12M11 4l4 4-4 4M21 16H9M13 12l-4 4 4 4"/>',
+    fmove: '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>', dig: '<path d="M4 20L14 10M8 5c5-2 9 1 11 6"/>', heap: '<path d="M3 19h18l-4-8-4 3-4-7z"/>', hexes: '<path d="M12 3a7 7 0 0 0-4 13v4h8v-4a7 7 0 0 0-4-13zM9 11h.1M15 11h.1"/>',
     other: '<circle cx="12" cy="12" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>'
   };
   function ico(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[k] || ICO.other) + '</svg>'; }
@@ -35,7 +37,7 @@
       case 'atk': if (a.cond && a.cond[0] && POOL[a.cond[0]]) return a.cond[0]; return a.all || a.aoe || a.tg > 1 ? 'area' : a.r ? 'ranged' : 'melee';
       case 'move': return a.jump ? 'jump' : 'move';
       case 'selfc': return a.c === 'inv' ? 'inv' : 'str';
-      case 'blessall': return 'bless';
+      case 'blessall': return 'bless'; case 'call': return 'stn'; case 'hexes': return 'dark'; case 'dig': case 'heap': return 'earth'; case 'give': return 'str'; case 'force': case 'fmove': return 'light';
       case 'heal': case 'shield': case 'retal': case 'loot': case 'summon': case 'pers': return a.t;
     }
     return 'other';
@@ -85,10 +87,29 @@
     if (a.tg > 1) m.push(a.tg + ' targets'); if (a.all) m.push('all next to you'); if (a.aoe && D.AOE[a.aoe]) m.push('area: ' + D.AOE[a.aoe].n.toLowerCase());
     if (a.pierce) m.push('pierce ' + a.pierce); if (a.push) m.push('push ' + a.push); if (a.pull) m.push('pull ' + a.pull);
     (a.cond || []).forEach(function (c) { m.push(D.COND_NAME[c] || c); });
+    if (a.t === 'atk') m = m.concat(sigMods(a));
     if (a.use) m.push('uses ' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b));
     return m;
   }
   var VERB = { move: 'Move', atk: 'Attack', heal: 'Heal', shield: 'Shield', retal: 'Hit back', loot: 'Loot' };
+  // the signature actions on a printed card: two or three bold words, the detail in small type (the full sentence is in actText)
+  function sigRow(a) {
+    var r = 'range ' + a.r;
+    switch (a.t) {
+      case 'call': return ['Clapper back', ''];
+      case 'drag': return ['Pull all ' + a.v, r];
+      case 'hexes': return [a.v + ' curses', 'into the foes\' deck'];
+      case 'give': return ['Friend hits ' + a.v, r + (a.w > 1 ? ' · its reach ' + a.w : '')];
+      case 'force': return ['Foe hits foe ' + a.v, r + ' · with your deck'];
+      case 'fmove': return ['Walk a foe ' + a.v, r];
+      case 'dig': return ['Break rock', (a.v > 1 ? 'range ' + a.v : 'next to you') + (a.bless ? ' · bless card' : '') + (a.blast ? ' · ' + a.blast + ' damage around it' : '')];
+      case 'heap': return ['Raise rock', 'next to you'];
+      case 'pers': if (a.k === 'spk') return ['Barbs, ' + a.n + ' hits', 'a foe that hits you from next to you suffers your Shield'];
+    }
+    return null;
+  }
+  // phone hand: one short line under an attack says what makes it different
+  function sg(a) { if (a.t !== 'atk') return ''; var t = a.cl ? '+' + a.cl + ' Clapper' : a.fetch ? 'Clapper back' : a.addShd ? '+ Shield' : a.br ? '+' + a.br + ' rubble' : a.all || a.aoe ? 'area' : a.cond ? D.COND_NAME[a.cond[0]] : a.push ? 'push ' + a.push : a.pull ? 'pull ' + a.pull : a.r ? 'range ' + a.r : ''; return t ? '<i class="sg">' + esc(t) + '</i>' : ''; }
   function rowsHTML(text) {
     var rows = '', tags = '';
     E.parse(text).forEach(function (a) {
@@ -100,8 +121,9 @@
       else if (a.t === 'heal') word = 'Heal' + (a.all ? ' all' : '');
       else if (a.t === 'loot') { word = 'Loot'; v = false; a = Object.assign({}, a, { r: 0 }); }
       else word = v ? VERB[a.t] : (actText(a).txt || '');
-      var m = a.t === 'loot' ? [actText(a).txt.replace(/^Loot /, '')] : a.t === 'heal' ? (a.r ? ['range ' + a.r] : a.all ? [] : ['yourself']).concat(a.use ? ['uses ' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b)] : []) : a.t === 'shield' && a.r ? ['friends in range ' + a.r] : mods(a);
-      rows += '<div class="ar ' + a.t + '"><span class="ai">' + ico(k) + '</span>' + (v ? '<b class="av">' + a.v + '</b>' : '') + '<span class="aw">' + esc(word) + '</span>' +
+      var m = a.t === 'loot' ? [actText(a).txt.replace(/^Loot /, '')] : a.t === 'heal' ? (a.r ? ['range ' + a.r] : a.all ? [] : ['yourself']).concat(a.use ? ['uses ' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b)] : []) : a.t === 'shield' && a.r ? ['friends in range ' + a.r] : /^(drag|give|force|fmove|dig|pers)$/.test(a.t) ? [] : mods(a);
+      var sr = sigRow(a); if (sr) { word = sr[0]; m = sr[1] ? [sr[1]] : []; }
+      rows += '<div class="ar ' + a.t + '"><span class="ai">' + ico(k) + '</span>' + (v ? '<b class="av">' + a.v + '</b>' : '') + '<span class="aw">' + esc(word) + '</span>' + sg(a) +
         (m.length ? '<span class="am">' + esc(m.join(' · ')) + '</span>' : '') + (a.aoe ? aoeSvg(a.aoe) : '') + '</div>';
     });
     return rows + (tags ? '<div class="tgs">' + tags + '</div>' : '');
