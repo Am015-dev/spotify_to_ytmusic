@@ -1,0 +1,847 @@
+{
+ "slug": "thornbound",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2025,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Factions",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Basic faction cards (14 for each faction)",
+     "published": 56,
+     "ours": 56,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Advanced faction cards",
+     "published": 14,
+     "ours": 14,
+     "state": "part",
+     "source": "LIST",
+     "note": "one card of 14 has Votes and Lore swapped (published 2 Votes, 0 Lore)"
+    },
+    {
+     "what": "Headquarters cards",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Tactics (4 for each faction)",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Favour actions",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Kingdom Cards, coin suit",
+     "published": 17,
+     "ours": 17,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Kingdom Cards, book suit",
+     "published": 17,
+     "ours": 17,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Kingdom Cards, sword suit",
+     "published": 17,
+     "ours": 17,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Locations in 3 Regions",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Councils",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Influence tokens (32 of one, 16 of five; no limit in the rules)",
+     "published": 48,
+     "ours": 48,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Lore tokens (no limit in the rules)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Faction markers (no limit in the rules)",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Heralds",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Supporters",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Clash Markers",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Favour disc with 3 uses",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Solo: opponent faction cards (12 basic, 8 advanced)",
+     "published": 20,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12)",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Solo: threat cards with a fog back",
+     "published": 24,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Solo: sides of the 30 two-sided difficulty cards",
+     "published": 60,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Solo: wish cards",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Solo: plan cards",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Solo: Herald",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Solo: Supporters",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Solo: board and site tile",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Solo: ready-made opponents",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Solo: trophies (8 kinds, 4 materials)",
+     "published": 32,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up for 2, 3 and 4 players, game length 4, 5 or 6 Rounds",
+     "state": "in",
+     "test": "logic-test.js 1-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start of the Year: draw to Hand Size, Order Track by Influence, ties turn round",
+     "state": "in",
+     "test": "logic-test.js 12-20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Attrition: reshuffle and Hand Size -1; if the hand is still not full it happens again, down to 3",
+     "state": "part",
+     "test": "",
+     "source": "FORUM",
+     "note": "happens only once in a draw today"
+    },
+    {
+     "rule": "Bids: strict order, take, steal, take back, occupy, replace",
+     "state": "in",
+     "test": "logic-test.js 21-34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Great Road: one card or two leave, refill, reshuffle",
+     "state": "in",
+     "test": "game/rules-test.js Great Road refill",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heralds, one face-down card for each Region, short hands place first",
+     "state": "in",
+     "test": "logic-test.js 35-39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Spring, Day and Autumn Action Steps in turn order, every Action optional and once a Round",
+     "state": "in",
+     "test": "logic-test.js 40-41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Clash Markers by the last player, Clash steps, Strength, ties and new Clashes",
+     "state": "in",
+     "test": "logic-test.js 42-63",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Commands: Ambush, Retreat, Flank, Deploy, Rally, Deadly",
+     "state": "in",
+     "test": "logic-test.js 62-73, 94-96",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Traits: Invulnerable, Resilient, Pathfinder",
+     "state": "in",
+     "test": "logic-test.js 64-65, 88",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rewards: choose a Location, then the Herald Reward, then the Location Reward",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "today the Location Reward comes first"
+    },
+    {
+     "rule": "The six Location Rewards",
+     "state": "in",
+     "test": "logic-test.js 49-54",
+     "source": "LIST"
+    },
+    {
+     "rule": "Kingdom's Favour: claim, take, 3 uses, back after the third",
+     "state": "in",
+     "test": "logic-test.js 74-82",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Govern and Journey, buying Site cards, headquarters to the Supply",
+     "state": "in",
+     "test": "logic-test.js 83-93",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The three Councils, \"most\" means strictly most",
+     "state": "in",
+     "test": "logic-test.js 97-106",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Winter clean-up, tokens on Active cards",
+     "state": "in",
+     "test": "logic-test.js 107-114",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End: empty Site turns 2 Lore into 1 Influence, most Influence wins, Favour, Order Track",
+     "state": "in",
+     "test": "logic-test.js 115-123",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Printed, gained and blank information",
+     "state": "in",
+     "test": "game/rules-test.js Soot Saboteurs, Bramble Feast",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hidden, private and public information",
+     "state": "in",
+     "test": "game/hidden-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Every Kingdom Card, Tactic, Favour and advanced card does what its text says",
+     "state": "in",
+     "test": "game/rules-test.js card tests",
+     "source": "LIST"
+    },
+    {
+     "rule": "Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban",
+     "state": "part",
+     "test": "",
+     "source": "FORUM",
+     "note": "treated as a steal today"
+    },
+    {
+     "rule": "The Tactic that pays for Eliminating pays once for each Clash",
+     "state": "part",
+     "test": "",
+     "source": "FORUM",
+     "note": "pays for each killing card today"
+    },
+    {
+     "rule": "Advanced Set-up with one mulligan",
+     "state": "in",
+     "test": "logic-test.js 154-155",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S1 Set-up of the opponent",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S2 Start of the Year: threats",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S3 Spring: bid tokens, wish card, steal or take, suit bonus",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S3 Spring: Herald, tiers, plan card, fog, Supporters",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S4 Summer: Clash order, Day texts, ties always played on",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S4 Summer: its own six Location Rewards",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S5 Autumn: texts, Govern with tokens, two Councils, Journey",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S6 Winter: cellar effect, 3 Supporters back, decks",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S6 End, length, advanced set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S7 Difficulty cards and the difficulty number",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S7 Ready-made, random and self-made opponents",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S7 Trophies and scores",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S8 As a rival in a game of 2 or 3 players",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S8 Together against it",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "The first expansion: Strange Season",
+   "year": 2025,
+   "switch": "one switch for each of its 7 parts, off by default",
+   "items": [
+    {
+     "what": "Neutral crew cards of the flying ship",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Flying ship piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Great creature cards",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Great creature pieces",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Negotiation tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Trade deal and alliance cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Night Location tiles",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Location chips and bag",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Walking city piece and card with 2 card spaces",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tower piece and tile with 3 floors",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Boon tokens",
+     "published": 20,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Strange Kingdom Cards, coin suit",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Strange Kingdom Cards, book suit",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Strange Kingdom Cards, sword suit",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Metal Influence tokens (looks only)",
+     "published": 48,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Winning a Location gives its Location Reward",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "You may (ship, city) or must (tower) Visit a piece there instead; only one of them; the Herald Reward stays",
+     "kind": "replaces"
+    },
+    {
+     "rule": "A Council claim ignores the Influence of the reward",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "change": "A Visit through the Council keeps all its gains",
+     "kind": "exception"
+    },
+    {
+     "rule": "Pieces stay where they are",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Ship (until claimed) and city move each Winter: one Region down, other side; from the lowest Region to the top",
+     "kind": "adds"
+    },
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Start Locations of ship, tower and city are drawn from a bag without putting back",
+     "kind": "adds"
+    },
+    {
+     "rule": "Cards belong to the faction on their back",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Allies: a card you gain from others is yours to the end of the game",
+     "kind": "adds"
+    },
+    {
+     "rule": "Bids are placed at the same time",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Players with Allies in hand say in turn order: bid with an Ally or pass; the others bid after that",
+     "kind": "exception"
+    },
+    {
+     "rule": "Cards go to Regions at the same time",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Allies first, in turn order, at most one for each Region; then the rest as usual",
+     "kind": "exception"
+    },
+    {
+     "rule": "Ship set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "One of the 4 crew cards leaves the game unseen",
+     "kind": "adds"
+    },
+    {
+     "rule": "Ship visit",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "1 Influence or 1 Lore, then look at the crew deck and take one card to hand as an Ally",
+     "kind": "adds"
+    },
+    {
+     "rule": "Ship visit with an empty crew deck",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "You may ready one used Tactic and you claim the ship",
+     "kind": "adds"
+    },
+    {
+     "rule": "A Supporter gives 1 Strength and goes to the Lost Pile in Winter",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "The claimed ship is a sixth Supporter with 3 Strength and always comes home in Winter",
+     "kind": "exception"
+    },
+    {
+     "rule": "One Herald for each player",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "The creature is a second Herald with all rewards and risks; the two never share a Location",
+     "kind": "adds"
+    },
+    {
+     "rule": "Losing a Clash gives nothing",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Lose in the Region of your creature: its card goes to your hand before rewards",
+     "kind": "adds"
+    },
+    {
+     "rule": "Creature card: Strength 13, wins next to its piece pay 1 Influence and 1 Lore, back to the Supply each Winter",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "kind": "adds"
+    },
+    {
+     "rule": "Spring: after the bids the Heralds follow",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "3 or 4 players: a negotiation step between bids and placing",
+     "kind": "adds"
+    },
+    {
+     "rule": "Goods never change hands freely",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Trade: Influence, Lore, Site cards, Kingdom Cards, Supporters, hand cards, Tactics, boons, the Favour (at 3), markers, unused deal cards",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "A broken deal gives your deal card to the other player",
+     "kind": "adds"
+    },
+    {
+     "rule": "End of the game with deal cards: 0 = -6, 1 = -3, 2 = 0, 3 = +3, 4 or more = +6 Influence",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "kind": "adds"
+    },
+    {
+     "rule": "Everybody fights alone",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Alliance for one Round: hands may be shown, no Elimination, no choosing the ally, Strength is added, one of the two is named winner or nobody wins",
+     "kind": "exception"
+    },
+    {
+     "rule": "The six Locations have fixed places",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Night map: drawn at random or agreed; Regions stay",
+     "kind": "replaces"
+    },
+    {
+     "rule": "City visit",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Take all Influence on it, then a Great Road card: bold text at once, or into one of its 2 spaces with your marker (full: replace one)",
+     "kind": "adds"
+    },
+    {
+     "rule": "Two Kingdom Cards on your board, held by a card",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "City cards are extra, need no card and can never be stolen",
+     "kind": "exception"
+    },
+    {
+     "rule": "Winter of the city",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "1 Influence on it, 1 more if nobody came, 1 on its Location, then it moves; whoever claims that Location takes what lies there",
+     "kind": "adds"
+    },
+    {
+     "rule": "Tower visit, a must",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Entrance: 1 boon. Labyrinth: look at 2, keep 1, give 1 away. Pinnacle: pay 1 Influence, take 3, discard 2. Stop after any floor. Refill",
+     "kind": "adds"
+    },
+    {
+     "rule": "Tower moves after each visit",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "To a Location of your choice in another Region",
+     "kind": "adds"
+    },
+    {
+     "rule": "Face-down cards carry nothing",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "Spring: any boons onto your own face-down cards, at most 2 each; revealed together, gone when the card leaves",
+     "kind": "adds"
+    },
+    {
+     "rule": "Kingdom Deck of 51 cards",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "With strange cards: 1-15 of them at random, base cards at random up to 30 in all",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Every strange Kingdom Card does what its text says",
+     "state": "missing",
+     "test": "",
+     "source": "LIST",
+     "kind": "adds"
+    },
+    {
+     "rule": "Solo and the expansion",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "change": "Every part but the negotiation works against the solo opponent",
+     "kind": "combination"
+    },
+    {
+     "rule": "Several parts at once",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "All combine freely; several pieces on one Location: a must-visit comes before a may-visit; boons can be traded",
+     "kind": "combination"
+    },
+    {
+     "rule": "Advanced Set-up with strange cards",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "change": "Build the Kingdom Deck first, then deal the 5 cards",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The second expansion",
+   "year": 2027,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Two new factions, neutral cards, solo scenarios",
+     "published": "?",
+     "ours": "0",
+     "state": "not public",
+     "source": "FORUM",
+     "note": "announced for delivery in 2027; the publisher says the contents may still change; searched campaign page, updates, shops"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Rule book",
+     "state": "not public",
+     "test": "",
+     "source": "FORUM",
+     "note": "not printed yet"
+    }
+   ]
+  },
+  {
+   "id": "promo",
+   "name": "Promo cards",
+   "year": 2025,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Promo cards with a function",
+     "published": "?",
+     "ours": "0",
+     "state": "not public",
+     "source": "LIST",
+     "note": "the publisher's card library, campaign add-ons and shops list none; a metal coin and art prints are looks only"
+    }
+   ],
+   "rules": []
+  }
+ ]
+}

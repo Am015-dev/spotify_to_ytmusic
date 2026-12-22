@@ -63,7 +63,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| emberclimb | The base game | 41 of 58 | 75 of 131 | 48 | 4 | 21 | 0 | incomplete |
+| emberclimb | The base game | 43 of 58 | 76 of 131 | 45 | 4 | 21 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
@@ -94,6 +94,19 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 27 of 31 | 1 | 3 | 0 | 1 | incomplete |
 | kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
+| crown-city-smash | The base game | 11 of 14 | 30 of 38 | 8 | 2 | 0 | 1 | incomplete |
+| crown-city-smash | Gift cards of the first year | 0 of 11 | 0 of 1 | 0 | 0 | 12 | 0 | not started |
+| crown-city-smash | Secret powers | 0 of 11 | 0 of 10 | 16 | 0 | 5 | 0 | incomplete |
+| crown-city-smash | Costume Party | 0 of 7 | 0 of 7 | 5 | 1 | 7 | 1 | incomplete |
+| crown-city-smash | Cult pack | 0 of 4 | 0 of 6 | 4 | 0 | 6 | 0 | incomplete |
+| crown-city-smash | Spire pack | 0 of 4 | 0 of 6 | 6 | 0 | 4 | 0 | incomplete |
+| crown-city-smash | Curse pack | 0 of 5 | 0 of 7 | 10 | 0 | 2 | 0 | incomplete |
+| crown-city-smash | Rampage pack | 0 of 6 | 0 of 8 | 7 | 0 | 7 | 0 | incomplete |
+| crown-city-smash | Anniversary crate | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| crown-city-smash | Menace gauge | 0 of 4 | 0 of 5 | 6 | 0 | 3 | 0 | incomplete |
+| crown-city-smash | Mask pack | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
+| crown-city-smash | Brainjack | 0 of 12 | 0 of 9 | 19 | 0 | 1 | 1 | incomplete |
+| crown-city-smash | Stray gifts (later promo cards and monsters) | 0 of 6 | 0 of 1 | 0 | 0 | 3 | 4 | not started |
 | lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
 | meadowfold | The base game | 16 of 29 | 30 of 49 | 26 | 6 | 0 | 0 | incomplete |
@@ -104,6 +117,18 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
 | meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| doorkick-dungeon | The base box | 5 of 15 | 196 of 214 | 25 | 0 | 3 | 0 | incomplete |
+| doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 10 | 0 | 4 | 0 | incomplete |
+| doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 9 | 0 | 2 | 0 | incomplete |
+| doorkick-dungeon | Saddle Up | 2 of 12 | 9 of 16 | 10 | 0 | 7 | 0 | incomplete |
+| doorkick-dungeon | Wild Things | 4 of 13 | 10 of 18 | 9 | 0 | 8 | 0 | incomplete |
+| doorkick-dungeon | Beyond Level Ten | 0 of 3 | 0 of 17 | 0 | 0 | 20 | 0 | not started |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 4 of 11 | 3 | 0 | 6 | 0 | incomplete |
+| doorkick-dungeon | Stacked Decks | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| doorkick-dungeon | Hooves and Scales | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 16 of 23 | 37 of 41 | 4 | 6 | 1 | 0 | incomplete |
 | ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
@@ -119,6 +144,14 @@ Things and rules: how many are in with the published number and function. A box 
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
+| perch-and-plume | The base game | 55 of 65 | 31 of 42 | 15 | 5 | 1 | 0 | incomplete |
+| perch-and-plume | Old World birds | 0 of 18 | 0 of 31 | 0 | 0 | 47 | 2 | not started |
+| perch-and-plume | Southern Isles | 0 of 18 | 0 of 36 | 0 | 0 | 50 | 4 | not started |
+| perch-and-plume | Eastern birds, pairs and big table | 0 of 24 | 0 of 23 | 0 | 0 | 44 | 3 | not started |
+| perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
+| perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
+| perch-and-plume | Learner pack | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
 | short-fuse | The base game | 82 of 101 | 31 of 41 | 16 | 9 | 0 | 4 | incomplete |
 | short-fuse | Extra job A: marked reds (job 67) | 1 of 2 | 0 of 5 | 0 | 0 | 6 | 0 | incomplete |
 | short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
@@ -129,6 +162,10 @@ Things and rules: how many are in with the published number and function. A box 
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
 | stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
+| thornbound | The base game | 17 of 29 | 19 of 37 | 5 | 0 | 25 | 0 | incomplete |
+| thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
+| thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
 | tidewake | The base game | 4 of 8 | 26 of 31 | 5 | 2 | 0 | 2 | incomplete |
 | tidewake | Deepwater Perils | 4 of 6 | 27 of 37 | 10 | 0 | 1 | 1 | incomplete |
 | twin-thrones | The base game | 10 of 32 | 42 of 48 | 23 | 4 | 1 | 0 | incomplete |
@@ -139,6 +176,29 @@ Things and rules: how many are in with the published number and function. A box 
 | twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
 | twin-thrones | The Assembly | 0 of 40 | 0 of 29 | 0 | 0 | 68 | 1 | not started |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
+| vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| vale-of-banners | Four odd tiles | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| vale-of-banners | Contest estate one | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| vale-of-banners | Boundary stones | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
+| vale-of-banners | Pale halls | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| vale-of-banners | Waystations | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
+| vale-of-banners | Contest estate two | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| vale-of-banners | Pedlar's road | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| vale-of-banners | Two against two on one estate | 0 of 3 | 1 of 7 | 3 | 2 | 4 | 0 | incomplete |
+| vale-of-banners | Lone steward | 0 of 2 | 3 of 12 | 1 | 0 | 9 | 1 | incomplete |
+| vale-of-banners | Crests | 0 of 1 | 0 of 22 | 0 | 0 | 23 | 0 | not started |
+| vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
+| vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
+| vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
+| vinegrave | The base game | 15 of 22 | 115 of 126 | 15 | 3 | 0 | 0 | incomplete |
+| vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
+| vinegrave | Two solo add-ons: crew goals and fierce crew | 0 of 2 | 0 of 11 | 0 | 0 | 13 | 0 | not started |
+| vinegrave | Leaders and two temples | 0 of 19 | 0 of 40 | 0 | 0 | 57 | 2 | not started |
+| vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
+| vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
 | wildhaven | The base game | 16 of 37 | 142 of 157 | 24 | 6 | 6 | 0 | incomplete |
 | wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
 | wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
@@ -151,6 +211,33 @@ Things and rules: how many are in with the published number and function. A box 
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | Waymarks (the big box) | 0 of 11 | 0 of 31 | 0 | 0 | 42 | 0 | not started |
 | wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| nebula-aces | The base game | 11 of 14 | 32 of 46 | 14 | 1 | 0 | 2 | incomplete |
+| nebula-aces | Wave 1 | 0 of 13 | 0 of 3 | 15 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 2 | 0 of 16 | 0 of 7 | 22 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 3 | 0 of 18 | 0 of 3 | 20 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Armada aces pack | 0 of 7 | 0 of 1 | 0 | 0 | 7 | 1 | not started |
+| nebula-aces | Large ship: transport | 0 of 14 | 0 of 14 | 0 | 0 | 27 | 1 | not started |
+| nebula-aces | Large ship: frigate | 0 of 13 | 0 of 4 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 4 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Compact aces pack | 0 of 10 | 0 of 2 | 0 | 0 | 11 | 1 | not started |
+| nebula-aces | Wave 5 | 0 of 12 | 0 of 2 | 0 | 0 | 13 | 1 | not started |
+| nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
+| nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
+| nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
+| nebula-aces | Second core set | 0 of 11 | 0 of 5 | 0 | 0 | 15 | 1 | not started |
+| nebula-aces | Wave 8 | 0 of 25 | 0 of 4 | 0 | 0 | 28 | 1 | not started |
+| nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
+| nebula-aces | Armada veterans pack | 0 of 8 | 0 of 2 | 0 | 0 | 9 | 1 | not started |
+| nebula-aces | Wave 9 | 0 of 18 | 0 of 2 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Compact heroes pack | 0 of 12 | 0 of 3 | 0 | 0 | 14 | 1 | not started |
+| nebula-aces | Wave 10 | 0 of 17 | 0 of 5 | 0 | 0 | 21 | 1 | not started |
+| nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 11 | 0 of 16 | 0 of 3 | 0 | 0 | 18 | 1 | not started |
+| nebula-aces | Outlaw aces pack | 0 of 9 | 0 of 2 | 0 | 0 | 10 | 1 | not started |
+| nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Combinations of expansions | 0 of 0 | 0 of 8 | 2 | 0 | 6 | 0 | incomplete |
 
 ## sunglaze
 
@@ -1255,8 +1342,8 @@ Things and rules: how many are in with the published number and function. A box 
 | Gilded Tokens in the reward decks (2 per hero) | 8 | 8 | in: test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
 | Curse cards | 17 | 17 | in: test: rules-test.js "cards in the box" | BOOK |
 | Colourless cards | 22 | 22 | in: 17 uncommon, 5 rare; test: rules-test.js "cards in the box" | BOOK |
-| Status cards (two-sided: burn or slime) | 36 | 0 | part: the effects exist, but the game makes them without a supply limit; no test of the number | BOOK |
-| Daze cards | 10 | 0 | part: effect exists, no supply limit of 10; no test | BOOK |
+| Status cards (two-sided: burn or slime) | 36 | 36 | in: test: rules-test.js "10 Daze and 36 Status cards in the box" | BOOK |
+| Daze cards | 10 | 10 | in: test: rules-test.js "10 Daze and 36 Status cards in the box" | BOOK |
 | First-encounter cards | 4 | 4 | in: test: rules-test.js "encounter, elite and boss decks" | BOOK |
 | Encounter cards, acts 1/2/3 | 34 | 34 | in: 12/12/10; test: rules-test.js "encounter, elite and boss decks" | BOOK |
 | Encounter cards added by ascension | 9 | 9 | in: 3/3/3; test: rules-test.js "encounter, elite and boss decks" | BOOK |
@@ -1354,7 +1441,7 @@ Things and rules: how many are in with the published number and function. A box 
 | A shiv gained with none left may be used at once or skipped |  | part: not checked by this count; no test |  |
 | Miracles: max 5, +1 energy any time, may pass 6 if spent at once; one from the starting ability |  | in | rules-test.js "one Miracle at the start; a Miracle may pass the 6 energy" |
 | Stances: start neutral; leaving calm +2 energy; wrath +1 per hit and 1 damage at turn end; no re-entry |  | in | rules-test.js "Wrath +1 per hit and 1 damage at the end of the turn (Block helps); Calm gives 2 energy" |
-| Tokens gained from another hero follow that hero's rules; their limit is shared by all players |  | part: poison limit is shared and tested; shiv and miracle limits are per hero |  |
+| Tokens gained from another hero follow that hero's rules; their limit is shared by all players |  | in | rules-test.js "Shivs and Miracles are one supply for the table" |
 | Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk |  | missing: no such relic |  |
 | Golden ticket of another hero draws from that hero's rare deck |  | part: tickets use the deck they lie in; no test with another hero |  |
 | Transforming a colourless or foreign card gives a card from your own reward deck |  | part: built in the transform rule; only own cards tested ("transform: a card leaves, the top reward card comes; not for Curses") |  |
@@ -3019,6 +3106,314 @@ Things and rules: how many are in with the published number and function. A box 
 | Printed variants | combination: how the bowl counts for the third table in the two-player variant | not public: no source found |  |
 
 
+## crown-city-smash
+
+### The base game (2016, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| City board with two places (Downtown, Harbor) | 1 | 1 | in | BOOK |
+| Monster boards with star and heart dials | 6 | 6 | in: shown as score chips | BOOK |
+| Monster figures with stands | 6 | 6 | in | BOOK |
+| Black dice | 6 | 6 | in | BOOK |
+| Green extra dice (only with cards) | 2 | 2 | in | BOOK |
+| Die faces: 1, 2, 3, energy, claw, heart | 6 | 6 | in | BOOK |
+| Energy cubes | not public | None | not public: rule book gives no number; fan lists say 48, one shop says 50; ours is an unlimited counter | BOOK |
+| Smoke counters (use of one card) | 3 | 3 | in | BOOK |
+| Copy token | 1 | 1 | in: shown on the card | BOOK |
+| Shrink tokens | 12 | 12 | part: unlimited counter, no 12 limit | BOOK |
+| Poison tokens | 12 | 12 | part: unlimited counter, no 12 limit | BOOK |
+| Power cards in the deck | 66 | 66 | in | BOOK |
+| Keep cards (logic-test R95-R144; 47 different, one twice) | 48 | 48 | in: split and card list from an online implementation (rules-notes.md), not re-checked against a second list | LIST |
+| Use-at-once cards (logic-test R75-R94; 17 different, one twice) | 18 | 18 | in: same source as the keep cards | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: each monster starts at 10 hearts, 0 stars |  | in | logic-test.js R1 |
+| Set-up: three power cards face up, rest is a face-down deck |  | in | logic-test.js R3,R4 |
+| 2-4 monsters use one city place; 5-6 use both |  | in | logic-test.js R5,R6,R7 |
+| First player: everyone rolls the black dice, most claws starts, ties roll again |  | ours: random seat instead of the claw roll-off |  |
+| Play goes clockwise |  | in | logic-test.js R72,R73 |
+| Roll up to three times; set aside and re-roll any die, also one kept before |  | in | logic-test.js R10,R11,R12,R13,R14 |
+| Extra dice are rolled only when a card gives them |  | in | logic-test.js R109 |
+| Dice are resolved in any order, all must be resolved |  | ours: stars and energy resolve first on their own; only hearts against claws is asked (rules-test.js) |  |
+| Three equal numbers score that number, each extra equal die +1 |  | in | logic-test.js R16,R17,R18,R19,R20,R21,R22,R23 |
+| Energy dice give energy which is kept until spent |  | in | logic-test.js R24,R25 |
+| Hearts heal outside the city, up to 10 |  | in | logic-test.js R26,R27 |
+| Hearts on dice do nothing in the city; card healing still works |  | in | logic-test.js R28,R85 |
+| Nobody goes above 10 hearts unless a keep card says so |  | in | logic-test.js R27,R108 |
+| Claws from outside hit only monsters in the city |  | in | logic-test.js R29,R30 |
+| Claws from the city hit all monsters outside, never each other |  | in | logic-test.js R31,R32,R47 |
+| At 0 hearts a monster is out; its keep cards are discarded |  | in | logic-test.js R53,R54,R55,R56 |
+| A monster that is out also loses its energy |  | part: no test |  |
+| Empty city after dice: you must move in, +1 star (so the first player always does) |  | in | logic-test.js R34,R40,R41 |
+| Only a monster hit by claws may leave; it still loses the hearts |  | in | logic-test.js R37,R38,R39,R42 |
+| Heart loss from cards never lets the city monster leave |  | part: no test |  |
+| Starting your turn in the city: +2 stars |  | in | logic-test.js R36,R74 |
+| Harbor: must be entered when Downtown is taken and it is free; same effects |  | in | logic-test.js R44,R45,R46,R48,R49,R50 |
+| At 4 or fewer monsters the Harbor is left at once (move to Downtown if empty) |  | in | logic-test.js R51,R52 |
+| Buy one or more face-up cards; each is replaced at once |  | in | logic-test.js R63,R64,R65,R70 |
+| Pay 2 energy to replace all three face-up cards, as often as you can pay |  | in | logic-test.js R68,R69 |
+| Keep cards stay; use-at-once cards act and are discarded |  | in | logic-test.js R66,R67 |
+| End-of-turn card effects happen in the end step |  | in | logic-test.js R107,R116,R135 |
+| Win with 20 stars (the book says at the end of the round/turn) |  | in | logic-test.js R9,R58,R59,R60,R62 |
+| Win as the last monster standing |  | in | logic-test.js R57 |
+| You must survive your own turn to win |  | in | logic-test.js R147 |
+| All monsters out together: nobody wins |  | in | logic-test.js R61 |
+| Neighbour-burn card with 2 players: the opponent loses only 1 |  | part: code uses a set of neighbours; no test | no test |
+| Two buy-first cards (by copy): first monster clockwise from the active one goes first |  | part: no test |  |
+| Copy card acts as if the card were just played, with its tokens or counters; stops when the source is discarded; moved at turn start for 1 energy |  | part: ours does not copy when-bought effects or counters (house choice in rules-notes.md): differs from the book | logic-test.js R142 |
+| Poison and shrink tokens stay after the card is gone; removed by hearts, only outside the city |  | part: removal and staying have no test | logic-test.js R128,R129 |
+| Sell-keep-cards card: end step, full printed cost |  | in | logic-test.js R122 |
+| Two monsters, variant: energy instead of stars for entering and starting in the city |  | in | variant-test.js (two monsters: 4 checks) |
+| Player count 2 to 6 |  | in | logic-test.js R5,R6,R7 |
+
+### Gift cards of the first year (2011, not built): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Gift card: use at once, cost 6, gain 4 stars | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: cost 2 (effect not public) | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 5, gain 1 heart whenever you make others lose hearts | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 3, monsters you hurt in the city must leave | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 4, when out you return at 10 hearts and lose your stars | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 6, whoever makes you lose hearts loses 1 | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 3, spend 3 energy for 1 star | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 4, pay 1 energy to stop 1 heart loss each turn | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 4, +2 stars on a turn you take 3 or more hearts | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 3, after you score big others roll fewer dice (exact trigger not certain) | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+| Gift card: keep, cost 3, swap cards with the monster that takes the city from you | 1 | 0 | missing: seller listing only; wording to check against a photo | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Power deck holds the base cards only | adds: these 11 cards are shuffled into the power deck; no other rule changes | missing |  |
+
+### Secret powers (2012, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Secret power cards of Glacyx (5 permanent, 3 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
+| Secret power cards of Squidrik (5 permanent, 3 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
+| Secret power cards of Voltusk (4 permanent, 4 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
+| Secret power cards of Shroomhulk (4 permanent, 4 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
+| Secret power cards of Magmaw (4 permanent, 4 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
+| Secret power cards of Boltbox (5 permanent, 3 one-shot) | 8 | 8 | part: right number; no per-card test; texts not checked one by one against printed cards | LIST |
+| Extra monster of this box (board and figure) | 1 | 0 | missing | BOOK |
+| Secret power cards of that extra monster | 8 | 0 | missing: card functions not public in the rule book | BOOK |
+| The two monsters of the older printing, with board art | 2 | 0 | missing: boards are in older base printings | LIST |
+| Secret power cards of those two monsters | 16 | 0 | missing: functions not public in the rule book | BOOK |
+| Tokens of this box | 8 | 8 | part: symbols lost in the public text; ours uses counters on the cards; no test | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No secret cards in the base game | adds: each monster gets its own face-down deck of its 8 cards; unused monsters stay in the box | part: no test |  |
+| Set-up | adds: draw 2, keep 1 in hand; the other is shuffled back into your deck | part: ours puts the other card in the discard (follows an online version), differs from the book; no test |  |
+| Turn: resolve dice | adds: after resolving, 3 or more hearts: draw 2, keep 1, discard the other; once per turn; hearts still do their normal work | part: no test |  |
+| Hearts do nothing in the city | exception: they still count for drawing a card while in the city | part: no test |  |
+| Deck | adds: an empty personal deck is refilled from its discard | part: no test |  |
+| Timing | adds: cards are hidden and may be played at any time, also in others' turns, unless the card says when | part: ours offers them at fixed moments only; no test |  |
+| Two card types | adds: one-shot: discard after use; permanent: stays face up like a keep card | part: no test |  |
+| Power cards that speak of cards | exception: they never apply to secret cards (copy, buy-from-others, sell) | part: no test |  |
+| Set-up: draw 2 keep 1 | replaces: optional variant: deal 8 cards from all monsters in play to each, draft one at a time passing left, shuffle your 8 into your deck | missing |  |
+| With the older printing | combination: the newer box also serves the two older monsters | part: those two monsters are missing |  |
+
+### Costume Party (2013, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Costume cards | 12 | 12 | part: costs and functions from an online version; no test | LIST |
+| Special dice set (same faces, new colour) | 6 | 0 | missing: looks only | LIST |
+| Extra monster: lantern-head (board and figure) | 1 | 0 | missing | BOOK |
+| Extra monster: bedtime bogey (board and figure) | 1 | 0 | missing | BOOK |
+| Secret power cards of the lantern-head | 8 | 0 | missing: functions not public | BOOK |
+| Secret power cards of the bedtime bogey | 8 | 0 | missing: one gift card example public: its holder rolls 1 die fewer | BOOK |
+| Promo card for another game of the family | 1 | 0 | not public: belongs to a different game, not needed here | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Power deck | adds: the 12 costumes are shuffled into the power deck and bought like keep cards | part: no test |  |
+| Set-up | adds: optional rule: each monster starts with 1 random costume, rest shuffled into the deck | ours: ours deals 2 and you keep 1 |  |
+| Number of keep cards | adds: no limit on costumes | part: no test |  |
+| Claws | adds: if your roll ends with 3 or more claws you may buy any costume from each monster you damage, paying that monster its cost; as many as you can pay; the damage still counts | part: no test |  |
+| Secret cards: two types | adds: a third type, the gift card: once shown you may pass it to a monster you damage; it works on the holder; it stays owned by who first played it | missing |  |
+| Secret power cards need the Secret powers box | combination: without that box the two monsters play without cards | missing |  |
+| Secret powers optional rules | combination: any of them may be used instead of the set-up here | part: only the normal draw is built; no test |  |
+
+### Cult pack (2016, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-sided tiles (cult side used here; other side only in the sister game) | 15 | 15 | part: ours is an unlimited counter; no test | BOOK |
+| Madness tokens | 12 | 0 | missing: one shop text says 16 | BOOK |
+| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
+| Its secret power cards for this game | 8 | 0 | missing: functions not public in the rule sheet | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Turn: after resolving | adds: four identical faces: take a cult tile | part: ours gives one per face shown 4 or more times; no test |  |
+| Any time | adds: discard a tile for 1 heart, 1 energy or 1 extra roll | part: ours only on your own turn, and uses them by itself to survive; no test |  |
+| Turn: start | adds: roll one die per madness token, set them aside: they cannot be re-rolled; resolve them with the rest after rolling | missing |  |
+| Hearts | adds: a heart die may remove a madness token instead of healing 1 | missing |  |
+| Parts can be used apart | combination: tiles without the monster, or the monster without tiles; but its secret cards require the tiles | part: tiles without monster built; no test |  |
+| Monster cards | combination: need the Secret powers box | missing |  |
+
+### Spire pack (2017, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Spire with 3 levels | 3 | 3 | part: level bonuses are printed on the pieces; ours: level 1 = 1 heart, level 2 = 1 heart and 1 energy at turn start (to check by photo); no test | BOOK |
+| Two-sided sweetheart card | 1 | 0 | missing | BOOK |
+| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
+| Its secret power cards for this game | 8 | 0 | missing: functions not public | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Numbers score stars | adds: in the city, four 1s also claim a spire level; the dice still score as normal | part: no test |  |
+| Claiming | adds: always from the bottom: take the lowest level you do not have, from its owner if needed | part: no test |  |
+| Turn: start | adds: holders of lower levels get their bonuses | part: no test |  |
+| Winning | adds: holding the two lower levels and claiming the top wins at once | part: no test |  |
+| Sweetheart card | adds: set aside until the pack monster plays its matching card; effect depends on holder; returns if the holder is out; removed if the pack monster is out | missing |  |
+| Used with or without the pack monster | combination: the spire works alone; monster cards need the Secret powers box; the card only with that monster | part: spire alone is built; no test |  |
+
+### Curse pack (2018, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Curse cards | 24 | 24 | part: texts from an online version; no per-card test | LIST |
+| Four-sided omen die | 1 | 1 | part: no test | BOOK |
+| Golden beetle card | 1 | 1 | part: no test | BOOK |
+| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
+| Its secret power cards for this game | 8 | 0 | missing: functions not public | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: shuffle curses, show one: it affects everyone until replaced; only one at a time | part: no test |  |
+| Set-up | adds: the beetle goes to the player who plays last | part: no test |  |
+| Roll | adds: the omen die is rolled and re-rolled with the other dice | part: no test |  |
+| Keep cards that change dice | exception: neither keep cards nor secret cards affect the omen die | part: no test |  |
+| Resolve any order | exception: the omen die is resolved first: eye = next curse, water = nothing, snake = punishment, ankh = blessing | part: no test |  |
+| Conflicting effects | exception: between curse, power and secret cards the forbidding one wins | part: no test |  |
+| Parts can be used apart | combination: curses and die without the monster; monster without curses; die also without secret cards | part: curses without monster built; no test |  |
+
+### Rampage pack (2019, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Rampage die | 1 | 1 | part: faces from an online version; no test | LIST |
+| Rampage tokens | 6 | 6 | part: a flag per monster; no test | BOOK |
+| Two-form monster (board) | 1 | 0 | missing | BOOK |
+| Its figures, one per form | 2 | 0 | missing | BOOK |
+| Form card (two sides) | 1 | 0 | missing | BOOK |
+| Its secret power cards for this game | 8 | 0 | missing: one example public: a permanent start-of-turn tail hit on the city | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Claws | adds: 4 or more claws: take a rampage token | part: no test |  |
+| Roll | adds: while on a rampage you also roll the rampage die on your turn; re-roll or keep it like the others | part: no test |  |
+| Die face for pain | adds: you lose 1 heart | part: no test |  |
+| Healing | adds: healing yourself ends the rampage | part: no test |  |
+| Buy step (form monster) | adds: once per turn pay 1 energy before buying to flip the form card; the new form applies at once; starts in the first form; only with secret cards | missing |  |
+| Form effects | exception: one form can buy power cards; the other gets 1 extra re-roll and cannot buy (card text not in the rule sheet) | missing |  |
+| Secret powers variant (draft) | combination: when drafting, every monster takes a form card | missing |  |
+| Used with or without the pack monster | combination: die and tokens work alone | part: built alone; no test |  |
+
+### Anniversary crate (2021, not built): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Young lizard monster (board, figure, counter) | 1 | 0 | missing | LIST |
+| Its secret power cards | 8 | 0 | missing: functions not public (searched rule books on two hosts, shops, wiki) | LIST |
+| Extra power cards only in this crate | 11 | 0 | missing: names and effects not public (searched shops, reviews) | LIST |
+| Dice tray | 1 | 0 | missing: looks only | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Box | adds: bundles the base game, Secret powers and Costume Party with one more monster and 11 more power cards shuffled into the deck | missing |  |
+
+### Menace gauge (2022, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Gauge board | 1 | 1 | part: no test | BOOK |
+| Monster counters for the gauge | 15 | 9 | part: one per our monster; no test | BOOK |
+| Tile faces, first side (4 at level 3, 4 at level 6, 2 at level 10) | 10 | 10 | part: texts from an online version; no per-tile test | LIST |
+| Tile faces, second side | 10 | 0 | missing: partly public: see EXPANSION-RULES.md; several texts are pictures only | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Numbers score stars | adds: each three 1s also gives 2 points, each three 2s gives 1 point; gauge ends at 10 | part: no test |  |
+| Reaching 3, 6, 10 | adds: you may take any one free tile of that level and keep it to the end | part: no test |  |
+| Limit | adds: at most one tile per level | part: no test |  |
+| Tile sides | adds: choose first side (first game), second side, or a mix at set-up; a tile is never flipped during play | missing |  |
+| Discard all cards effects | exception: tiles are removed too where an effect says so (see clarifications) | missing |  |
+
+### Mask pack (2025, not built): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Masks with clips | 6 | 0 | missing | BOOK |
+| Challenge cards | 18 | 0 | missing: single card values not public beyond examples | BOOK |
+| Challenge token | 1 | 0 | missing | BOOK |
+| Pack monster (board and figure) | 1 | 0 | missing | BOOK |
+| Its secret power cards for this game | 8 | 0 | missing: one example public: a die combination adds a bonus | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: each monster puts on 1 mask; shuffle challenge cards, each player draws 1 in secret | missing |  |
+| City monster stays after a hit | adds: the attacker may challenge it; with 5-6 only if both city monsters stayed, attacker picks one | missing |  |
+| Challenge | adds: both play a card face down; challenger then champion may each call one volunteer ally; reveal together or keep hidden | missing |  |
+| Challenge result | adds: strength plus the ally bonus; higher wins, tie goes to champion; loser gives 1 mask; if only one side reveals it wins but gets no mask; none reveal: nothing | missing |  |
+| Rewards | adds: winner gets the card reward, ally the team reward; a winning challenger takes the city | missing |  |
+| Upkeep | adds: all involved discard their challenge card and draw anew; reshuffle when empty | missing |  |
+| Stars | adds: each mask beyond the worn one is worth 2 stars; lose spare masks first; no mask to lose: lose 2 stars | missing |  |
+| Monster knocked out | adds: whoever knocks it out takes all its masks | missing |  |
+| Used with or without the pack monster and secret cards | combination: masks and challenges work alone | missing |  |
+
+### Brainjack (2025, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Brainjack monster Cortexa: board and figure | 1 | 1 | part: no test | LIST |
+| Brainjack monster Clampede: board and figure | 1 | 1 | part: no test | LIST |
+| Brainjack monster Bramblebat: board and figure | 1 | 1 | part: no test | LIST |
+| Secret power cards of Cortexa | 8 | 8 | part: no test | LIST |
+| Secret power cards of Clampede | 8 | 8 | part: no test | LIST |
+| Secret power cards of Bramblebat | 8 | 8 | part: no test | LIST |
+| New keep cards | 3 | 3 | part: no test | LIST |
+| New use-at-once cards | 4 | 4 | part: no test | LIST |
+| New one-use keyword cards | 17 | 17 | part: no test | LIST |
+| Brainjack tokens | 8 or 10 | None | part: shops disagree; ours is a counter; no test | LIST |
+| Gauge counters for the three monsters | 3 | 3 | part: no test | LIST |
+| Player aid cards | 6 | 0 | missing: our rules page instead | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: every monster starts with 1 token | part: no test |  |
+| After another monster's last roll | replaces: in seat order others may spend a token; the first to do so resolves that roll as its own | part: no test |  |
+| Brainjacker turn | adds: does its own enter and buy steps, no end step | part: no test |  |
+| Brainjacked monster | replaces: rolls again from scratch and plays the rest of its turn, no second start bonus | part: no test |  |
+| Keywords | adds: lock-on: your claws go to one chosen monster; slink: others lose stars equal to your number score; venom: attacker loses as much as you; hardened: lose nothing; encore: extra turn with a drawback | part: no test |  |
+| One-use cards | adds: bought like other cards, kept, used once, discarded | part: no test |  |
+| Card mix | combination: new cards shuffled into the base deck, or only the new cards | part: no test |  |
+| Secret powers box | combination: the three monsters need it for their cards; keyword secret cards act like one-use cards | part: no test |  |
+| Official rule text | exception: full rule book to check every line above | not public: maker page answered 503, fan site refused (403) |  |
+
+### Stray gifts (later promo cards and monsters) (2019, not built): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Gift card: keep, cost 5, 3 or more claws: draw 2 secret cards, keep 1 (needs Secret powers) | 1 | 0 | missing | LIST |
+| Gift card from another game bundle | 1 | 0 | not public: effect not found (search, shops) | LIST |
+| Gift monsters with board only, no cards | not public | 0 | not public: several names listed by shops; no complete list | FORUM |
+| Video game edition gift monster (board and figure) | 1 | 0 | missing | LIST |
+| Its secret power cards | 8 | 0 | not public: functions not found | LIST |
+| Small later card sets | not public | 0 | not public: shop listings mention two more gift cards without text | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Gift monsters | adds: play like base monsters; no own secret cards | missing |  |
+
+
 ## lantern-dive
 
 ### The base game (2021, always): incomplete
@@ -3354,6 +3749,492 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | One base card | replaces: other picture only; no rule change | missing |  |
+
+
+## doorkick-dungeon
+
+### The base box (2001, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 95 | 94 | part: the rest still has effects of our own; being replaced by the published ones | LIST |
+| Treasure cards | 73 | 74 | part: the rest still has effects of our own; being replaced by the published ones | LIST |
+| Races (3 kinds, 3 each) | 9 | 6 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Classes (4 kinds, 3 each) | 12 | 6 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Two-race and two-class cards | 4 | 4 | in | PHOTO |
+| Monsters | 37 | 37 | in | PHOTO |
+| Monster boosts | 6 | 5 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Curses | 19 | 18 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Other door cards | 8 | 5 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Level cards | 9 | 9 | in | PHOTO |
+| Items worn or carried | 38 | 35 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| One-shots | 23 | 21 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Hireling, treasure pile, level thief | 3 | 2 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Die | 1 | 1 | in | BOOK |
+| Players (from, to) | 3 to 6 | 3 to 6 | in | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Every hero starts at level 1. |  | in | logic-test.js 1 |
+| Every hero is dealt 4 door and 4 treasure cards. |  | in | logic-test.js 2 |
+| The deck has 94 door and 74 treasure cards (168 in all). |  | in | logic-test.js 3 |
+| A new hero has no race (so is Human) and no class. |  | in | logic-test.js 4 |
+| Before the first turn heroes may play race, class and item cards. |  | in | logic-test.js 5 |
+| Turns pass to the player on the left (next seat). |  | in | logic-test.js 6 |
+| The first player is the one who rolled highest. |  | in | logic-test.js 7 |
+| Kicking open a door that shows a monster starts a fight with it. |  | in | logic-test.js 8 |
+| A curse found by kicking open the door hits the kicker at once. |  | in | logic-test.js 9 |
+| Any other door card found by kicking goes to the hand. |  | in | logic-test.js 10 |
+| With no monster met you may loot the room: draw a face-down door card into your hand. |  | in | logic-test.js 11 |
+| With no monster met you may instead look for trouble: play a monster from your hand and fight it. |  | in | logic-test.js 12 |
+| You cannot look for trouble after you have fought a monster this turn. |  | in | logic-test.js 13 |
+| You cannot loot the room after you have fought a monster this turn. |  | in | logic-test.js 14 |
+| You cannot loot the room AND look for trouble: only one of the two. |  | in | logic-test.js 15 |
+| Charity: with more than 5 cards at end of turn, give the extras to the lowest-level player. |  | in | logic-test.js 16 |
+| Charity: if you are the lowest level (or tied for lowest) you discard the extras instead. |  | in | logic-test.js 17 |
+| Charity: ties for lowest level may be given to any of the tied players. |  | in | logic-test.js 18 |
+| Charity stops as soon as you are back down to 5 cards. |  | in | logic-test.js 19 |
+| Exactly 5 cards in hand is fine at end of turn: no charity. |  | in | logic-test.js 20 |
+| A dead hero cannot receive charity. |  | in | logic-test.js 21 |
+| A hero's strength is level plus the bonuses of worn items. |  | in | logic-test.js 22 |
+| A monster's strength is its level (Limping Imp = 1, Hairy Hat-Muncher = 12). |  | in | logic-test.js 23 |
+| Items only count when worn: an item in the hand adds nothing. |  | in | logic-test.js 24 |
+| The hero wins only with strictly MORE strength than the monster. |  | in | logic-test.js 25 |
+| A hero with more strength can fight and win. |  | in | logic-test.js 26 |
+| A hero who is not stronger cannot fight: the only way out is to run away. |  | in | logic-test.js 27 |
+| A Warrior wins ties. |  | in | logic-test.js 28 |
+| Winning a fight earns 1 level per monster (Limping Imp = 1 level). |  | in | logic-test.js 29 |
+| Big monsters give 2 levels (Horned Inferno). |  | in | logic-test.js 30 |
+| Winning draws the monster's treasure count (Limping Imp = 1, Stampeding Skygrif = 4). |  | in | logic-test.js 31 |
+| Level and treasure come only when the fight ends, then the monster is discarded. |  | in | logic-test.js 32 |
+| A monster enhancer adds to the monster's strength (Furious +5). |  | in | logic-test.js 33 |
+| A monster enhancer gives extra treasure if the monster is killed (Furious +1). |  | in | logic-test.js 34 |
+| Tiny (-5) cannot take a monster below level 1. |  | part: current book: combat strength may fall below 1; ours stops at 1 | logic-test.js 35 |
+| Tiny takes away a treasure but never below 1. |  | in | logic-test.js 36 |
+| A monster enhancer is played on a monster in a fight, never outside one. |  | in | logic-test.js 37 |
+| A one-shot item gives its bonus to the hero side for this fight only (Zappy Dart +5). |  | in | logic-test.js 38 |
+| A one-shot item can be played to help the monsters instead (+5 to the monster). |  | in | logic-test.js 39 |
+| A used one-shot goes to the treasure discard pile after the fight. |  | in | logic-test.js 40 |
+| Several monsters in one fight add their strengths (Uninvited Guest). |  | in | logic-test.js 41 |
+| Killing several monsters gives the levels of each. |  | in | logic-test.js 42 |
+| When the hero says Fight, every other player in turn order gets a chance to interfere. |  | in | logic-test.js 43 |
+| Interfering (a curse, a boost) hands the choice back to the hero, who may then run. |  | in | logic-test.js 44 |
+| Worn items cannot be changed during a fight. |  | in | logic-test.js 45 |
+| Race and class cards cannot be played during a fight. |  | in | logic-test.js 46 |
+| A fight ends with the monster discarded when the hero escapes too (no level, no treasure). |  | in | logic-test.js 47 |
+| The monsters' special "vs" bonus applies against the named race (Kissy Leech +6 vs Elf). |  | in | logic-test.js 48 |
+| The "vs" bonus applies against a named class (Off-Key Sirens +5 vs Wizard). |  | in | logic-test.js 49 |
+| No "vs" bonus applies to a hero of another race. |  | in | logic-test.js 50 |
+| Winning at level 9 with a kill reaches level 10 and wins the game. |  | in | logic-test.js 51 |
+| Level 10 only comes from killing a monster: monsters run from or sent away give no level. |  | in | logic-test.js 52 |
+| A hero who cannot win may ask any other player for help. |  | in | logic-test.js 53 |
+| The helper adds their level and items to the hero's strength. |  | in | logic-test.js 54 |
+| The helper may refuse. |  | in | logic-test.js 55 |
+| Only one player may help. |  | in | logic-test.js 56 |
+| A helper that wins with you gets no level (the hero alone levels up). |  | in | logic-test.js 57 |
+| An Elf helper goes up a level for each monster killed while helping. |  | in | logic-test.js 58 |
+| The helper takes the number of treasures bargained for, the hero the rest. |  | in | logic-test.js 59 |
+| The helper cannot be promised more treasure than the monsters give. |  | in | logic-test.js 60 |
+| Nobody can help against Menacing Pergola. |  | in | logic-test.js 61 |
+| If hero and helper still lose, both must run away, each rolling separately. |  | in | logic-test.js 62 |
+| A helper's Mishap applies to the helper only; a helper caught gets it too. |  | in | logic-test.js 63 |
+| A roll of 5 or 6 escapes. |  | in | logic-test.js 64 |
+| A roll of 4 or less is caught. |  | in | logic-test.js 65 |
+| A caught hero suffers the monster's Mishap (Limping Imp: lose a level). |  | in | logic-test.js 66 |
+| An escaped hero suffers nothing. |  | in | logic-test.js 67 |
+| Mishap that kills (Horned Inferno): the hero dies. |  | in | logic-test.js 68 |
+| A level can never drop below 1. |  | in | logic-test.js 69 |
+| With two monsters, roll once for EACH monster. |  | in | logic-test.js 70 |
+| Escaping one monster but not the other: Mishap only from the one that caught you. |  | in | logic-test.js 71 |
+| Elves get +1 to run away. |  | in | logic-test.js 72 |
+| Items that help running away add to the roll (Sprint Sneakers +2). |  | in | logic-test.js 73 |
+| A monster's own run-away modifier applies (Kamikaze Toads -1; Limping Imp +1). |  | in | logic-test.js 74 |
+| A hero who fails the roll but holds a way out may use it (Vanishing Tonic). |  | in | logic-test.js 75 |
+| Pop-Up Wall: you and your helper escape automatically. |  | in | logic-test.js 76 |
+| No hero can be chased by a monster that "won't pursue" their level (Horned Inferno, level 4 or lower). |  | in | logic-test.js 77 |
+| "Won't pursue" does not protect a hero above that level (level 5 vs Inferno rolls). |  | in | logic-test.js 78 |
+| A dead hero keeps level, race and class. |  | in | logic-test.js 79 |
+| A dead hero loses all items and the whole hand. |  | in | logic-test.js 80 |
+| Others loot the body, highest level first, one card each. |  | in | logic-test.js 81 |
+| The best level loots first, so it gets the first pick of the body. |  | in | logic-test.js 82 |
+| Cards nobody can loot are discarded. |  | in | logic-test.js 83 |
+| A dead hero keeps the curses on them and the Mixed Heritage / Double Major cards. |  | in | logic-test.js 84 |
+| The new hero appears at the next player's turn, and draws 4 door + 4 treasure at the start of their own. |  | in | logic-test.js 85 |
+| Only one headgear may be worn. |  | in | logic-test.js 86 |
+| Only one armor may be worn. |  | in | logic-test.js 87 |
+| Only one footgear may be worn. |  | in | logic-test.js 88 |
+| Two hands: two 1-hand weapons, or one 2-hand weapon; not more. |  | in | logic-test.js 89 |
+| A 2-hand weapon uses both hands (cannot be worn with a 1-hand weapon). |  | in | logic-test.js 90 |
+| Only one Big item may be carried. |  | in | logic-test.js 91 |
+| A Dwarf may carry any number of Big items. |  | in | logic-test.js 92 |
+| Items a hero is not allowed to use are carried but give no bonus (Elves-only bow on a Human). |  | in | logic-test.js 93 |
+| Class-restricted items need the class (Holy Cheese Grater: Clerics only). |  | in | logic-test.js 94 |
+| Sex-restricted items need the sex (Dame's Blade: women only). |  | in | logic-test.js 95 |
+| Items worn by an allowed hero give their bonus (women get Dame's Blade +3). |  | in | logic-test.js 96 |
+| "Not for" items may not be used by the named class (Leggings: not Warriors). |  | in | logic-test.js 97 |
+| Loophole lets a hero use one item they would not be allowed to. |  | in | logic-test.js 98 |
+| Selling: 1,000 gold of items buys one level. |  | in | logic-test.js 99 |
+| Selling: no change given (1,200 gold still buys only one level). |  | in | logic-test.js 100 |
+| Selling: 2,000 gold buys two levels. |  | in | logic-test.js 101 |
+| Selling: less than 1,000 gold at once is not allowed. |  | in | logic-test.js 102 |
+| Selling: 900 gold is not enough, exactly 1,000 is. |  | in | logic-test.js 103 |
+| Selling: you cannot sell to reach level 10. |  | in | logic-test.js 104 |
+| Selling cannot push the level past 9. |  | in | logic-test.js 105 |
+| Sold cards go to the discard pile. |  | in | logic-test.js 106 |
+| Selling is not allowed during a fight. |  | in | logic-test.js 107 |
+| Selling is only for the hero whose turn it is. |  | in | logic-test.js 108 |
+| A Halfling sells ONE item for double price once per turn. |  | in | logic-test.js 109 |
+| The Halfling double price works only once per turn. |  | in | logic-test.js 110 |
+| Dwarf hand limit is 6 cards, not 5. |  | in | logic-test.js 111 |
+| A Porter allows one extra Big item. |  | part: current card: carries and uses any one extra item, +1, and may be sent away to escape a monster | logic-test.js 112 |
+| A Go-Up-A-Level card gives one level. |  | in | logic-test.js 113 |
+| A Go-Up-A-Level card cannot take anyone to level 10. |  | in | logic-test.js 114 |
+| A Go-Up-A-Level card may be played on another player. |  | in | logic-test.js 115 |
+| Levels can never go below 1. |  | in | logic-test.js 116 |
+| Level Heist: victim goes down 1, thief goes up 1. |  | in | logic-test.js 117 |
+| Reaching level 10 by killing a monster wins the game. |  | in | logic-test.js 118 |
+| Heavenly Favor: all Clerics go up a level when it is drawn, even to win. |  | in | logic-test.js 119 |
+| Treasure Pile! gives 3 more treasures as soon as you get it. |  | in | logic-test.js 120 |
+| Mixed Heritage with a single Halfling: no -1 to run away. |  | in | logic-test.js 121 |
+| Mixed Heritage with a single Elf: monsters get no "vs Elf" bonus against you. |  | in | logic-test.js 122 |
+| Double Major with a single class: no class drawback (monster "vs Warrior" bonus ignored). |  | in | logic-test.js 123 |
+| Level Heist cannot be used by a hero at level 9 (it would not be allowed to reach 10). |  | in | logic-test.js 124 |
+| Level Heist cannot target a hero at level 1. |  | in | logic-test.js 125 |
+| An Elf helper at level 9 cannot win the game by helping (stays at 9). |  | in | logic-test.js 126 |
+| Heavenly Favor kicked from the door: all Clerics go up a level at once. |  | in | logic-test.js 127 |
+| Anyone may play a curse on any player, during a fight, as an interference. |  | in | logic-test.js 128 |
+| Rotten Luck: lose a level. |  | in | logic-test.js 129 |
+| Goose of Gloom: lose 2 levels. |  | in | logic-test.js 130 |
+| Sudden Gust with no headgear worn does nothing. |  | in | logic-test.js 131 |
+| Rust Storm: lose the armor you wear. |  | in | logic-test.js 132 |
+| Sock Goblin: lose the footgear you wear. |  | in | logic-test.js 133 |
+| A curse takes only worn items: a carried item is not lost (Sudden Gust). |  | in | logic-test.js 134 |
+| Butterfingers: lose the Big item. |  | in | logic-test.js 135 |
+| Light-Fingered Gremlin: lose a small item of your choice. |  | in | logic-test.js 136 |
+| Utterly Rotten Hex: lose the item that gives the biggest bonus. |  | in | logic-test.js 137 |
+| Career Crisis: lose a class card; with none, lose a level. |  | in | logic-test.js 138 |
+| Identity Crisis: lose your race and become a Human. |  | in | logic-test.js 139 |
+| Career Change: your class becomes the first class card found in the door discards. |  | in | logic-test.js 140 |
+| Family Tree Hex: your race becomes the first race card found in the door discards. |  | in | logic-test.js 141 |
+| A Change-class/race curse does nothing to a hero with none. |  | in | logic-test.js 142 |
+| Gender Swap: your sex changes. |  | in | logic-test.js 143 |
+| Hen Hat Hex: -1 to your die rolls while you wear no headgear-losing event. |  | in | logic-test.js 144 |
+| Hen Hat Hex ends when the headgear is lost. |  | in | logic-test.js 145 |
+| Hen Hat Hex applies to a run-away roll. |  | in | logic-test.js 146 |
+| Tax Collector: every player pays an item of equal value or loses all items and a level. |  | in | logic-test.js 147 |
+| Grabby Neighbours: the players on each side take a random card from your hand. |  | in | logic-test.js 148 |
+| Spiteful Mirror: no weapon bonus in the next fight only. |  | part: current card: only armor still counts | logic-test.js 149 |
+| A curse played on someone is discarded after it takes effect (not kept). |  | in | logic-test.js 150 |
+| Ring of Undoing cancels a curse (the victim is asked). |  | in | logic-test.js 151 |
+| Lucky Flip-Flops block curses you kick open, but not curses other players play. |  | in | logic-test.js 152 |
+| Mishap: Pinch Mites take armor and everything worn below the waist. |  | in | logic-test.js 153 |
+| You cannot run away from Pinch Mites. |  | in | logic-test.js 154 |
+| Hairy Hat-Muncher takes your headgear if you are caught. |  | in | logic-test.js 155 |
+| Kamikaze Toads: lose 2 levels. |  | in | logic-test.js 156 |
+| The Endless Goblin Horde: roll 1-2 and you die, otherwise lose that many levels. |  | in | logic-test.js 157 |
+| Gnawers: no items or bonuses count against them, level only. |  | in | logic-test.js 158 |
+| Gnawers Mishap: your level drops to the lowest at the table. |  | in | logic-test.js 159 |
+| Timeshare Pitchman: your level does not count. |  | in | logic-test.js 160 |
+| Hovering Sniffer: an item worth 200+ gold bribes it away. |  | in | logic-test.js 161 |
+| Garlic Gargle kills a Hovering Sniffer outright. |  | in | logic-test.js 162 |
+| Shieldmaiden: a woman fighter just gets 1 treasure and no fight. |  | in | logic-test.js 163 |
+| Litigation Lizards never attack a Thief. |  | in | logic-test.js 164 |
+| Sleepy Boulderman: you may skip past him (a Halfling may not). |  | in | logic-test.js 165 |
+| Bat-Cape Poser: a Cleric can shoo him away and take the treasure, with no level. |  | in | logic-test.js 166 |
+| Furious Rooster: an extra level if beaten with fire. |  | in | logic-test.js 167 |
+| Barfabunny: extra level if beaten with no help or bonuses. |  | in | logic-test.js 168 |
+| Undead monsters (Rattlebones): fleeing costs a level even when you get away. |  | in | logic-test.js 169 |
+| Pharaoh: fleeing costs 2 levels (above level 3) even when you get away. |  | in | logic-test.js 170 |
+| Forum Troll / Pixie / Skygrif: others take items from you; the Nameless Dread kills all but a Wizard. |  | in | logic-test.js 171 |
+| Warrior Berserking: discard up to 3 cards, +1 each in the fight. |  | in | logic-test.js 172 |
+| Wizard Flight: discard up to 3 cards, +1 each to run away. |  | part: current card: discarded after the roll, not before | logic-test.js 173 |
+| Wizard Charm needs the whole hand and at least 3 cards. |  | in | logic-test.js 174 |
+| Wizard Charm with 3+ cards: discards the whole hand, takes the monster's treasure but no level. |  | in | logic-test.js 175 |
+| Thief Backstab: discard a card to give a player in a fight -2, once per victim per fight. |  | in | logic-test.js 176 |
+| Thief Steal: discard a card, roll 4+ to steal a small item, fail and lose a level. |  | in | logic-test.js 177 |
+| A failed Thief steal costs a level. |  | in | logic-test.js 178 |
+| Thieves cannot steal a Big item. |  | in | logic-test.js 179 |
+| Cleric Turning: discard up to 3 cards, +3 each against Undead. |  | in | logic-test.js 180 |
+| Turning works only against Undead. |  | in | logic-test.js 181 |
+| Cleric Resurrection: instead of kicking, take the top door discard and discard a card from hand. |  | part: current card: for any face-up draw, doors and treasures, some or all of them | logic-test.js 182 |
+| A hero may hold only one class (a new class card replaces the old). |  | in | logic-test.js 183 |
+| A hero may hold only one race (a new race card replaces the old). |  | in | logic-test.js 184 |
+| Mixed Heritage allows two races. |  | in | logic-test.js 185 |
+| Double Major allows two classes. |  | in | logic-test.js 186 |
+| Mixed Heritage can only be played once you have a race. |  | in | logic-test.js 187 |
+| Elf: +1 to run away. |  | in | logic-test.js 188 |
+| Class and race cards may be dropped (discarded) at any time on your turn. |  | part: the book allows it at any time, in a fight too | logic-test.js 189 |
+| Gone Fishing: all monsters leave and the fighter draws 2 treasures. |  | in | logic-test.js 190 |
+| Plus-One: the monster brings an identical date and both must be beaten. |  | in | logic-test.js 191 |
+| Smoke and Mirrors: swap a monster for another from your hand. |  | in | logic-test.js 192 |
+| Hug Juice: all monsters leave, no treasure. |  | part: current card: you may still loot the room | logic-test.js 193 |
+| Parrotify Potion: monster leaves, you take its treasure, no level. |  | in | logic-test.js 194 |
+| Not-My-Problem Potion: another player takes over the fight and its rewards. |  | in | logic-test.js 195 |
+| Mirror Twin: doubles your strength when fighting alone. |  | in | logic-test.js 196 |
+| Wishing Lantern: on your own turn a monster vanishes. |  | in | logic-test.js 197 |
+| Rummaging Rod: take any card from the discard piles. |  | in | logic-test.js 198 |
+| Uninvited Guest can only be played during a fight, with a monster from your hand. |  | in | logic-test.js 199 |
+| Sticky Paste: a hero who gets away must roll again. |  | in | logic-test.js 200 |
+| Porter can be played at any time, even in a fight. |  | in | logic-test.js 201 |
+| Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer. |  | in | logic-test.js 202 |
+| Halfling: no minus to run; after a failed first roll discard a card and roll once more |  | missing |  |
+| The hero who runs chooses the order of the monsters |  | part: always in the order they arrived |  |
+| A helper may be paid with items you carry, not only with treasures |  | part: only a number of treasures can be promised |  |
+| You and the helper agree who picks treasure first |  | part: the helper always takes the promised number first |  |
+| Treasure is drawn face up when somebody helped, face down when you won alone |  | part: treasure always goes to the hand unseen; the log names the number |  |
+| Items may be traded at any time outside a fight, not only on your own turn |  | part: only on your own turn |  |
+| Cards that pay for a power may come from the table too, not only from the hand |  | part: only from the hand |  |
+| A forced helper may leave when the fight is for the win; nobody can be forced to help you win |  | missing |  |
+| A treasure may be put on the table as soon as you get it, also by the helper |  | part: at once on your own turn; a helper waits for the next own turn |  |
+| The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one |  | part: cheat cards are thrown away, not looted |  |
+| A monster boost also counts for its double, whatever the order they are played in |  | in | rules-test.js plus-one doubles the monster |
+| Undead from the hand may join a fight with undead without a guest card |  | missing |  |
+
+### Orcs at the Door (2002, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 15 | 15 | in | LIST |
+| Orc cards | 4 | 4 | in | PHOTO |
+| Monsters | 27 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts and moods | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 11 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other door cards | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 23 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Item boosters | 1 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 8 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Blank cards (2 doors, 2 treasures) | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Races are Human, Elf, Dwarf, Halfling | adds: Orc: when a curse hits, lose a level instead (not at level 1) | in | x-test.js |
+| One level for each monster | adds: Orc: beat a monster alone by more than 10 and go up one more | in | x-test.js |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+| Curses are over at once or last one fight | adds: Lasting curses: no footgear, no two-handed items, a cursed item, fear of the undead, no treasure | missing |  |
+| A removed card goes to the discards | exception: One card takes any card in play out of the game for good | missing |  |
+| A mood goes on any monster | combination: Sleepy, furious and friendly shut each other out in one fight | missing |  |
+
+### Songs and Small Folk (2003, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 16 | 16 | in | LIST |
+| Gnome and Bard cards | 10 | 10 | in | PHOTO |
+| Monsters | 27 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 8 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other door cards | 1 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 17 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Item boosters | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 12 | 3 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Monsters are fought | adds: Gnome: alone in a fight, play one monster from the hand as an illusion and add its level | in | x-test.js |
+| Items give what is printed | adds: Gnome: +1 for each lasting item whose name starts with G or N | in | x-test.js |
+| Monsters look at your race | exception: They take a Gnome for a Halfling; noses never catch one | in | x-test.js |
+| A helper may refuse | exception: Bard: discard a card, both roll, the higher roll makes a rival help for nothing; again with another rival; never for the win | in | x-test.js |
+| You draw the treasure of the monster | adds: Bard: win on your own turn, draw one more, throw one back | in | x-test.js |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+| Two heads, two boots | combination: Some gear goes over other gear and is lost together with it | missing |  |
+
+### Saddle Up (2006, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 18 | 18 | in | LIST |
+| Steeds | 9 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Hirelings | 14 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monsters | 27 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts | 8 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 12 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Boosters for items, steeds and hirelings | 8 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
+| Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+| A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
+| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
+| Items can be traded | exception: A hireling cannot be traded or stolen unless it has a price | in | x-test.js |
+| No steeds | adds: A steed is an item from the door deck; one at a time | in | x-test.js |
+| One Big item | exception: A steed is Big but does not count for that limit; a thief cannot take it | in | x-test.js |
+| One steed | exception: A cheat card allows a second one | missing |  |
+| Run bonuses of race and items add up | replaces: A run number on the steed replaces them all; curses and mishaps still count | in | x-test.js |
+| You roll with what you wear | adds: A steed with a minus may be left behind before the roll | in | x-test.js |
+| A door card that is no monster goes to the hand | adds: A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it | in | x-test.js |
+| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+
+### Wild Things (2007, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 13 | 13 | in | LIST |
+| Ranger cards | 6 | 6 | in | PHOTO |
+| Steeds | 2 | 2 | in | PHOTO |
+| Hirelings | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monsters | 27 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 9 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 25 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Boosters for items and steeds | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 9 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| A monster is fought or fled from | adds: Ranger: tame it instead; discard as many cards as it has treasures, and your old steed; no level, no treasure; it is your steed with that number as bonus | in | x-test.js |
+| No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
+| Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+| A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
+| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
+| Items can be traded | exception: A hireling cannot be traded or stolen unless it has a price | in | x-test.js |
+| No steeds | adds: A steed is an item from the door deck; one at a time | in | x-test.js |
+| One Big item | exception: A steed is Big but does not count for that limit; a thief cannot take it | in | x-test.js |
+| One steed | exception: A cheat card allows a second one | missing |  |
+| Run bonuses of race and items add up | replaces: A run number on the steed replaces them all; curses and mishaps still count | in | x-test.js |
+| You roll with what you wear | adds: A steed with a minus may be left behind before the roll | in | x-test.js |
+| A door card that is no monster goes to the hand | adds: A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it | in | x-test.js |
+| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | missing |  |
+| Two hands | exception: A three-handed weapon, extra hands and a lost hand | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+
+### Beyond Level Ten (2007, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Epic powers: Human, 4 classes, 3 races of the base box | 8 | 0 | missing | LIST |
+| Epic powers: Orc, Gnome, Bard, Ranger | 4 | 0 | missing | LIST |
+| Epic steed | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Level 10 wins | replaces: Play to level 20; level 10 needs no kill, levels 19 and 20 do | missing |  |
+| Open one door | replaces: At level 10 and more turn over two cards: curses first, then other cards, then the monsters and boosts together | missing |  |
+| Two monsters mean a guest card | replaces: Both doors a monster: fight both at once. A monster and a boost: the boost counts | missing |  |
+| No powers for Humans | adds: Human: keep a monster of level 5 or less as a pet; use it once, for its level or as a guest monster | missing |  |
+| Cleric | adds: Any time: two cards from hand or table for the top treasure, unseen | missing |  |
+| Thief | adds: Once a turn: one card for a random card from a rival, no roll | missing |  |
+| Warrior | replaces: Two-handed items need one hand; two Big items | missing |  |
+| Wizard | adds: Discard a card and run from a curse, again and again | missing |  |
+| Elf | adds: Two arrows of -2 each into a fight of others | missing |  |
+| Dwarf | replaces: No hand limit | missing |  |
+| Halfling | replaces: Two items at double price each turn | missing |  |
+| Orc | adds: Eat a level 1 monster: it counts as a kill | missing |  |
+| Gnome | adds: Two unseen treasures for every escape | missing |  |
+| Bard | replaces: Draw two more treasures, throw two back | missing |  |
+| Ranger | adds: Tame any monster that is discarded for the whole hand (3 or more) | missing |  |
+| Below level 10 again | exception: All epic powers are gone | missing |  |
+| Steed | adds: An epic steed carries one more Big item | missing |  |
+
+### Shifting Cellars (2008, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Dungeons | 20 | 4 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Portals (8 kinds, 2 each) | 16 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 36 | 36 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No room rules | adds: A deck of dungeon cards; one lies open from the start and counts for everybody | in | x-test.js |
+| A door card goes to the hand | replaces: A portal behind the door acts at once, then another door is opened | in | x-test.js |
+| A door card goes to the hand | adds: A portal drawn unseen may be kept and played on your own turn, outside a fight, once a turn; then draw a new door card unseen | in | x-test.js |
+| One rule for all | adds: Several dungeons can lie open at once and all count; when two contradict, the newer one wins | missing |  |
+| Discards buy powers | adds: On your turn discard four cards for a new dungeon; you may throw an old one away, but need not | part: the four weakest cards are taken for you and the old dungeon always goes | x-test.js |
+| The winning level is 10 | exception: One dungeon moves it to 11; when it goes, a hero on 10 wins | missing |  |
+| Levels come from everywhere | exception: Levels for entering or leaving a dungeon never give the last one | in | x-test.js |
+| What was legal stays legal | exception: Between two dungeons there is no moment without one | missing |  |
+| Everybody is in the same place | exception: One portal lets the others follow only at their own turn: until then no help and no trade between the two places | missing |  |
+| Base box only | combination: Eight portals, one of each kind; with any other set all sixteen | missing |  |
+| Epic rules | combination: One dungeon switches the epic powers on for every level | missing |  |
+
+### Stacked Decks (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 70 | 0 | missing | LIST |
+| Treasure cards | 42 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Two races or two classes at most | replaces: Three with one card, any number with another; one such card at a time; it may be swapped for a better one | missing |  |
+| A boost goes on a monster | adds: A new kind goes only on a boosted monster and makes the boost stronger | missing |  |
+| One guest monster | adds: Some guest cards bring several monsters | missing |  |
+| A cheat card goes on one item | adds: Stronger cheat cards; everything said about cheating counts for them too | missing |  |
+| Epic powers start at level 10 | exception: One card gives them to a hero of any level | missing |  |
+| How many doors to mix in | combination: A third with the base box alone, half with one set, all with more | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+
+### Hooves and Scales (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 77 | 0 | missing | LIST |
+| Treasure cards | 35 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Races | adds: Two new races, seven and eight cards: one may ride any number of steeds, one with scales | missing |  |
+| A race or class card stands alone | adds: Boosters for races and classes; never two with the same name | missing |  |
+| A small mix | combination: Take out some of the new race cards when few sets are in | missing |  |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+
+### Deeper Cellars (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Dungeons | 20 | 0 | not public: names are listed, effects not; fan wiki closed to us, no pictures found | LIST |
+| Portals (8 kinds, 2 each) | 16 | 0 | not public: names are listed, effects not | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Sixteen portals | combination: With both cellar boxes: 32 portals and 40 dungeons; base box alone: one of each kind | missing |  |
+| One dungeon needs the epic rules | replaces: A later printing swaps it for a tavern: everybody draws a treasure | missing |  |
+
+### Tooth and Fossil (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 67 | 0 | not public: names are listed, levels and effects not | LIST |
+| Treasure cards | 45 | 0 | not public: names are listed, bonuses and effects not | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Hirelings are never items | exception: One of them is and may be traded | missing |  |
+| Steed boosters go on steeds only | exception: One booster goes on a steed or on an item | missing |  |
+
+### Out of Time (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| All cards | 112 | 0 | not public: not even the card names are listed | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rules of the other sets | adds: The rule sheet holds no new rule; what the cards do is not public | not public: rule sheet read: no rules in it |  |
 
 
 ## ochre-horizon
@@ -3801,6 +4682,386 @@ Things and rules: how many are in with the published number and function. A box 
 | Combination with the alternate patron art | combination: no rule change | missing: art only, no rule; our patrons have their own art |  |
 
 
+## perch-and-plume
+
+### The base game (2019, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 170 | 170 | in: tests/deck-mix.js | BOOK |
+| Extra learner birds in newer printings (on top of the 170) | 10 | 0 | missing: not in the deck | LIST |
+| Learner guide cards for the first 4 turns | 4 | 0 | ours: our coached first game (coach.js) does this job; no test tag | LIST |
+| Bonus cards | 26 | 26 | in: tests/deck-mix.js | BOOK |
+| Round goal tiles, two-sided | 8 | 8 | in: logic-test.js R165 | BOOK |
+| Round goals (tile sides) | 16 | 16 | in: tests/deck-mix.js | BOOK |
+| Goal board sides (place points / 1 point each) | 2 | 2 | in: logic-test.js R114 R124 | BOOK |
+| Player mats | 5 | 5 | in: rules-test.js (1 to 5 players) | BOOK |
+| Action cubes (8 per player, 5 colours) | 40 | 40 | in: logic-test.js R12 | BOOK |
+| Food dice | 5 | 5 | in: logic-test.js R2 R3 | BOOK |
+| Food tokens | 103 | unlimited | ours: screen counters; the book says supply is unlimited | BOOK |
+| Egg pieces | 75 | unlimited | ours: drawn eggs; the book says supply is unlimited | BOOK |
+| Food types | 5 | 5 | in: logic-test.js R3 | BOOK |
+| Nest types plus wild nest | 5 | 5 | in: tests/deck-mix.js | BOOK |
+| Habitats | 3 | 3 | in: tests/deck-mix.js | BOOK |
+| Card tray with face-up birds | 3 | 3 | in: logic-test.js R1 | BOOK |
+| Dice feeder | 1 | 1 | in: logic-test.js R2 | BOOK |
+| First player token | 1 | 0 | part: the order rotates in the engine (R111); no token found in table.js, turn.js or flow.js | BOOK |
+| Score pad | 1 | 1 | ours: live points table on the table and result screen | BOOK |
+| Rule book and card appendix | 2 | 1 | part: our rules page is short; appendix clarifications are not all on it | BOOK |
+| Solo rival action cards (plus 1 expert card) | 11 | 11 | part: counts match; card faces are our own, not the published ones; R141-R145 | BOOK |
+| Solo rival summary and goal-count cards | 4 | 0 | ours: 2 summary and 2 goal cards; goal counts are in the engine | BOOK |
+| Birds with power: no power | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: all draw 1 from the deck | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: all gain 1 food | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: all lay 1 on a nest type, you 1 more on another bird | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: store 1 seed | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: seed from the feeder, keep it or store it | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: egg from another bird for food | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: any egg for 2 cards | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: pay a food, tuck 2 from the deck | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw 1 (tray or deck) | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw, discard 1 at the end of the turn | 7 | 7 | in: tests/deck-mix.js | LIST |
+| Birds with power: all take 1 die, you say who starts | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: food from the supply | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: food from the feeder (one or a choice of two) | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: move the last bird of a row | 8 | 8 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on any bird | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on this bird | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: peek at the deck, tuck if small enough | 10 | 10 | in: tests/deck-mix.js | LIST |
+| Birds with power: roll the dice outside the feeder, store | 12 | 12 | in: tests/deck-mix.js | LIST |
+| Birds with power: fewest birds in a habitat gain | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: repeat a power in the row (or a hunt only) | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: trade 1 food | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, draw 1 | 9 | 9 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, lay 1 here | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, gain food (one or a choice of two) | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival plays in a habitat, gain food | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival plays in a habitat, tuck from hand | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival gathers a rodent, store 1 | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival lays eggs, lay 1 on another nest of a type | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival hunt succeeds, take 1 die | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw 2 | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: 2 bonus cards, keep 1 | 15 | 15 | in: tests/deck-mix.js | LIST |
+| Birds with power: cards for all, you get 2 | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: gain 3 of a food | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: gain all of a food in the feeder | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on each nest of a type | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: play a second bird (a named row, or this row) | 10 | 10 | in: tests/deck-mix.js | LIST |
+| Bonus cards by nest type | 4 | 4 | in: logic-test.js R166 | BOOK |
+| Bonus cards by food eaten | 6 | 6 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by habitat (one-habitat birds, fewest row) | 4 | 4 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by eggs on birds | 2 | 2 | in: logic-test.js R134 R161 | BOOK |
+| Bonus cards by size, value, power and hand | 6 | 6 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by words in bird names | 4 | 4 | part: qualifying birds in our deck differ: colour 57 vs 58, body word 36 vs 40, person 21 vs 19, place 35 vs 37; word groups are ours | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 3 face-up birds, feeder rolled, 4 goals from 4 different tiles on random sides |  | in | logic-test.js R1 R2 R4 R165 |
+| Set-up: 5 birds, 1 of each food, 2 bonus cards; keep birds+food = 5 and 1 bonus card |  | in | logic-test.js R5 R6 R7 R8 R9 R10 R11 |
+| First player is chosen at random |  | part: default is "You"; Random is an option | rules-test.js |
+| 4 rounds with 8, 7, 6, 5 actions per player |  | in | logic-test.js R12 R13 |
+| One of four actions per turn, clockwise; players without cubes are skipped |  | in | logic-test.js R14 R15 R16 R17 |
+| Play a bird: matching habitat, leftmost space, at most 5 per row |  | in | logic-test.js R19 R20 R21 R22 |
+| Egg cost by column 0,1,1,2,2, eggs from any of your birds |  | in | logic-test.js R23 R24 R25 R26 R27 |
+| Food cost from your supply: exact, either-or, any, none; cached food cannot pay |  | in | logic-test.js R28 R29 R30 R31 R33 R34 |
+| Any 2 food count as 1, only when playing a bird |  | in | logic-test.js R32 |
+| Playing a bird uses only its when-played power and no row powers |  | in | logic-test.js R35 R36 R37 |
+| Forest: food by birds in row 1,1,2,2,3,3; 1 die per food; a two-food die gives one of them |  | in | logic-test.js R40 R41 R42 R43 |
+| Grassland: eggs 2,2,3,3,4,4, within egg limits, extra eggs are lost |  | in | logic-test.js R55 R56 R57 R58 R59 |
+| Wetland: cards 1,1,2,2,3,3 from tray or deck; no hand limit; tray refills at turn end |  | in | logic-test.js R63 R64 R65 R68 R70 |
+| Row trades: 1 card for +1 food, 1 food for +1 egg, 1 egg for +1 card, optional, at most one |  | in | logic-test.js R44 R46 R47 R60 R61 R66 R67 |
+| Row trade is taken after the row gain |  | part: ours offers the trade before the gain (rules-notes.md) |  |
+| Empty feeder is rerolled; one face showing may be rerolled before gaining; two-food face is its own face |  | in | logic-test.js R48 R49 R50 R51 R52 R53 R76 |
+| Food and eggs are unlimited and public |  | in | logic-test.js R54 |
+| Hands may be private or public; other supplies are public |  | part: ours keeps rival hands hidden; no test |  |
+| Empty deck: shuffle the discards |  | in | logic-test.js R69 |
+| Brown powers right to left in the used row |  | in | logic-test.js R71 R72 R73 |
+| Every bird power is optional |  | part: ours runs purely helpful brown powers without asking; tucks, trades and shared gains ask | logic-test.js R74 R92 R163 |
+| When-played powers fire once and never again |  | in | logic-test.js R36 R101 |
+| Between-turns powers: once between your turns, never on your own turn |  | in | logic-test.js R102 R105 R106 R107 R108 |
+| A bird that moves into a habitat does not count as played for between-turns powers |  | part: engine only fires on a play (doPlay); no test |  |
+| Several between-turns powers on one hunt resolve in turn order left of the hunter |  | part: no test |  |
+| A power that reads a nest type also matches the wild nest |  | part: covered for goals and bonus cards; no test for powers |  |
+| Food stored on a bird is worth 1 point and cannot be spent |  | in | logic-test.js R34 R78 |
+| Round end: remove cubes, score goal, replace tray, pass first player |  | in | logic-test.js R109 R110 R111 R112 |
+| Place goals 4/1/0, 5/2/1, 6/3/2, 7/4/3; ties add places and split rounded down; need at least 1 |  | in | logic-test.js R114 R115 R116 R117 R118 R119 R120 R121 R122 R123 |
+| Friendly goal side: 1 point per item, at most 5 |  | in | logic-test.js R124 R168 |
+| Goal counting: birds in row, eggs in row, nests with an egg, eggs in nest, egg sets, all birds; wild nest counts |  | in | logic-test.js R125 R126 R127 R128 R129 R167 |
+| Bonus cards are scored at game end only; ties for fewest row still score |  | in | logic-test.js R135 |
+| Size bonus cards: 30 cm counts as small, exactly 65 cm does not count as large |  | in | tests/deck-mix.js |
+| Final score: birds, bonus, goals, 1 per egg, stored food and tucked card |  | in | logic-test.js R136 R137 R138 |
+| Tie: most unused food, else shared win |  | in | logic-test.js R139 R140 |
+| 2 to 5 players |  | in | rules-test.js |
+| Solo: you always start; rival takes one turn per action and loses one card after rounds 1-3 |  | in | logic-test.js R141 R142 |
+| Solo rival actions: play by its bonus card (highest value, else hidden), draw clears the tray, take all dice of one face by key, lay eggs, add or remove goal cube, wake your pink powers |  | part: no one test per action; card faces are ours | rules-test.js |
+| Solo rival bonus card is drawn from cards about bird cards themselves |  | part: it never scores; R143 covers the egg exclusion only | logic-test.js R143 |
+| Solo scoring: hidden birds 3/4/5 by level, eggs 1 each, goal base value plus cubes, birds-in-row capped at 5 |  | in | logic-test.js R144 R145 |
+| Solo: what the rival gets or gives when your power involves other players |  | part: ours leaves it out of everyone/fewest powers; the published base wording was not read (only a later rule book with food tokens for the rival) |  |
+| Solo tie: rival wins if it holds more tokens than your unused food |  | part: ours gives it a flat 2 leftover food |  |
+
+### Old World birds (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 81 | 0 | missing | BOOK |
+| Bonus cards | 5 | 0 | missing | BOOK |
+| Goal tiles, two-sided (10 goals) | 5 | 0 | missing | BOOK |
+| Egg pieces, new colour | 15 | 0 | missing | BOOK |
+| Food tokens | 38 | 0 | missing | BOOK |
+| Solo rival cards (2 of them solo-only bonus cards) | 4 | 0 | missing | BOOK |
+| Solo goal-count cards | 2 | 0 | missing | BOOK |
+| Reference tile | 1 | 0 | missing | BOOK |
+| Score pad (multiplayer and solo sides) | 1 | 0 | missing | BOOK |
+| Storage tray with lid | 1 | 0 | missing: box part, no play function | BOOK |
+| Goals: food in supply; bird cards in hand; birds worth over 4; birds without eggs; birds in fullest row | 5 | 0 | missing | BOOK |
+| Goals: full columns; brown birds; white or powerless birds; birds with tucked cards; food in bird costs | 5 | 0 | missing | BOOK |
+| Bonus: birds costing 3 food (2-3 birds 3 pts, 4+ 6 pts) | 1 | 0 | missing: tier numbers read from a garbled page layout: check a card picture | BOOK |
+| Bonus: birds with tucked cards (4-6 birds 3 pts, 7+ 6 pts) | 1 | 0 | missing: tier numbers read from a garbled page layout | BOOK |
+| Bonus: per power colour in one row, powerless counts as white | 1 | 0 | missing: points per colour not clear in the text | BOOK |
+| Bonus: columns holding 3 different power colours | 1 | 0 | missing: points per column not clear in the text | BOOK |
+| Fifth bonus card | not public | 0 | not public: searched the rule book text: its condition could not be told apart | BOOK |
+| How many birds carry each new power | not public | 0 | not public: rule book names example species only; no card table searched out | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Round end | adds: New round-end power colour (teal), used after the last turn of a round and before the goal is scored | missing |  |
+| Round end order | adds: Round-end powers resolve in player order from the round starter; one owner picks the order of their own | missing |  |
+| Between-turns powers react to other players | exception: Round-end powers never trigger between-turns powers | missing |  |
+| Cubes move to the left end and are removed at round end | replaces: Action cubes stay in their rows until round end because some powers count them | missing |  |
+| Either goal side may be chosen | exception: Friendly goal side is not recommended: some new goals do not work with it | missing |  |
+| Set-up | adds: New birds, bonus cards, goals, eggs and food are shuffled in; no other set-up change; 4 goals still drawn | missing |  |
+| One deck | adds: New birds alone are enough for a game of 1 to 3 | missing |  |
+| Food cost is paid from the supply | exception: Some costs carry a mark: when played you may tuck hand cards instead of paying each food; counts as a tuck and as a successful hunt | missing |  |
+| Birds go on the leftmost empty space | adds: Hunter may be placed on top of your own bird instead of paying (no food, no eggs); covered bird becomes a tucked card, its eggs are lost, its tucks stay | missing |  |
+| One bird per space | exception: Wide bird lies sideways over 2 spaces and pays the lower egg cost; next bird goes to the right; in column 5 it is played normally without this | missing |  |
+| Goal counting | adds: Sideways bird is one bird for bird-count goals but fills two spaces for full-column goals | missing |  |
+| Each bird counts once | exception: Some birds count twice toward the round goal (bird counts only, not eggs, not bonus or final points) | missing |  |
+| One bird per action | adds: Play a second bird after discarding 1 named food; or at round end after using all 4 actions; a when-played or round-end power of that bird fires | missing |  |
+| Bonus card powers draw 2 keep 1 | adds: Draw a new bonus card then gain food, lay an egg or draw a card; or draw 3 keep 1 | missing |  |
+| Supplies are your own | adds: Steal 1 food from another player (keep or store it); the victim takes 1 die from the feeder | missing |  |
+| Food powers | adds: Take any die and get a supply food; reset the feeder then gain; take all of one food; gain a food type already gained this turn | missing |  |
+| Pink powers | adds: Between turns: take a named die at the end of a rival's gain-food turn | missing |  |
+| Stored food cannot be spent | exception: Store supply food on several chosen birds; some stored food may be spent later and does not count as supply for goals | missing |  |
+| Food powers | adds: Round end: reset feeder and take all of a food; store food per unit a chosen player holds | missing |  |
+| Egg powers | adds: Eggs: per cubes of another player on a row; per other bird of yours; on each bird of an egg-free row; on each bird in this column; pay food for 2 eggs; dice roll for an egg | missing |  |
+| One nest type per bird | adds: Some birds' nests count as two named types | missing |  |
+| Draw powers | adds: Cards: discard the whole tray, refill and draw 1; draw a tray card that lives in a named habitat; you draw 2 and others 1 from deck | missing |  |
+| Draw powers | adds: Draw 1 per empty space in this row, keep 1 at end of turn; kept apart and unusable that turn | missing |  |
+| Flock powers | adds: Tucks: behind several chosen birds; behind 1-3 birds of a row then draw 1; up to 3 at round end drawing as many; draw 2 tuck 1 keep 1; discard up to 5 food to tuck as many | missing |  |
+| Flock powers | adds: Round end: tuck per cubes a chosen player has on a row and draw as many | missing |  |
+| Pink triggers | adds: Between turns: react to any rival tuck by tucking from deck, or from hand and drawing at end of turn | missing |  |
+| A dice hunt stores at most 1 | adds: Hunt: roll the dice outside the feeder and store as many fish as show | missing |  |
+| Solo rival set-up | adds: Solo: two solo-only bonus cards and two new goal-count cards | missing |  |
+| Solo rival has no food | exception: Solo: stealing works only if the rival has a cube on the current goal; round-end "another player" counts equal its goal cubes | missing |  |
+| Base word lists | adds: Name-word bonus cards gain words (place, body and colour words of the new birds) | missing |  |
+| Round end order | combination: With x2: round-end powers come first, then unused nectar is thrown away, then the goal | missing |  |
+
+### Southern Isles (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 95 | 0 | missing | BOOK |
+| Bonus cards | 5 | 0 | missing | BOOK |
+| Goal tiles, two-sided | 4 | 0 | missing | BOOK |
+| New player mats (replace the old ones) | 5 | 0 | missing | BOOK |
+| New food dice (replace all 5) | 5 | 0 | missing | BOOK |
+| Nectar tokens | 69 | 0 | missing | BOOK |
+| Egg pieces, new colour | 15 | 0 | missing | BOOK |
+| Solo rival cards | 7 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | BOOK |
+| Score pad | 1 | 0 | missing | BOOK |
+| Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8) | 1 | 0 | missing | BOOK |
+| Bonus: columns with matching nests (pair 1, trio 3) | 1 | 0 | missing | BOOK |
+| Bonus: run of rising or falling wing widths in one row, one card per row (3 birds 3, 4 birds 5, 5 birds 8) | 3 | 0 | missing: numbers read from a garbled layout | BOOK |
+| Goals: beak left, beak right, cubes on play-a-bird, no goal | 4 | 0 | missing | BOOK |
+| Goals: named food symbols in bird costs (the other sides) | not public | 0 | not public: the food pairs are pictures in the rule book; text does not name them | BOOK |
+| Die faces of the new dice | not public | 0 | not public: searched the rule book text; faces are pictures | BOOK |
+| Row yields and trades on the new mats | not public | 0 | not public: searched the rule book text; numbers are pictures (only the reset option in columns 2 and 4 is written) | BOOK |
+| How many birds carry each new power | not public | 0 | not public: rule book names example species only | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 5 food types | adds: Nectar is a sixth food; new dice include it | missing |  |
+| Set-up | adds: Set-up: new dice and mats, nectar to supply; after keeping the usual 5 items every player also gets 1 nectar | missing |  |
+| Food must match | adds: Nectar is wild for playing birds, "any food" abilities and row trades | missing |  |
+| Nectar is wild | exception: Nectar is not wild where a power names a food | missing |  |
+| Any food | exception: The any-food symbol always includes nectar; two ravens may be removed if too strong | missing |  |
+| 2 for 1 when playing | adds: Some birds cost nectar; 2 other food may pay for it | missing |  |
+| 2 for 1 trade | exception: Nectar cannot be traded 2 for 1 away | missing |  |
+| Spent food returns to the supply | adds: Spent nectar goes to the spent space of the row where it was used (not nectar that never entered your supply) | missing |  |
+| No limit and no decay | exception: Unused nectar in your supply is thrown away at every round end; cached and spent nectar stay | missing |  |
+| Final score | adds: Game end: per row most spent nectar 5 points, second 2; at least 1 needed; ties split rounded down | missing |  |
+| Base player mats | replaces: New mats: forest and wetland columns 2 and 4 let you pay 1 food to reset the feeder or the tray, before taking | missing |  |
+| Base player mats | adds: New mats may be used without the rest of this box | missing |  |
+| Game ends after round 4 goal | adds: Game-end powers (yellow) fire once after round 4 is fully done, in any order, no between-turns triggers | missing |  |
+| Wing width numbers | exception: Flightless birds: wing width is wild for hunts and wing width bonus cards | missing |  |
+| Bird positions | adds: "Adjacent" means directly left, right, above or below | missing |  |
+| 8,7,6,5 actions | exception: No-goal tile: nothing is scored and the cube is kept, so later rounds have one more turn | missing |  |
+| Food powers | adds: Shared powers: all gain food (you extra); all may give an egg for nectar; you and one rival gain the same | missing |  |
+| Food powers | adds: Spend food for nectar or supply food; copy the neighbour's food by taking it from supply; take all seed and deal half out | missing |  |
+| Feeder reset only when empty or one face | adds: Reset the feeder first, then take or store food (several hunters and one-of-three choices) | missing |  |
+| Food powers | adds: When played: reset the feeder and gain 1 of each type shown | missing |  |
+| Draw powers | adds: Cards: give a rival an egg to draw 2; both draw; draw 2 give 1; discard eggs to draw as many; draw a tray bird of a nest type after resetting or refilling | missing |  |
+| Egg powers | adds: Eggs: both lay; discard food for up to 2 or for as many eggs; lay on an adjacent bird; lay on each bird of a row, nest type or wing width class | missing |  |
+| Pink powers | adds: Between turns: lay on a small bird or on itself when a rival lays eggs; take food when a rival gains food | missing |  |
+| Flock powers | adds: Tucks: rival resets the feeder so you tuck 2; pay food to tuck; tuck then others gain or lay; tuck smallest tray bird; turn eggs into double tucks; tuck behind each bird of a row | missing |  |
+| Discards stay unused until the deck is empty | adds: Peek at 3 cards or draw 2 from the shuffled discard pile and keep or tuck | missing |  |
+| Hunt powers | adds: New hunts: by food in cost, by habitat, by wing width over or under a limit, 5 discarded cards counted for fish | missing |  |
+| Draw 2 keep 1 | adds: Bonus powers: swap a bonus card, draw many keep 1 or 2, take from discarded bonus cards | missing |  |
+| Repeat powers use your own row | adds: Copy a brown power from the neighbour's row | missing |  |
+| Supplies are your own | adds: Give a rival food to lay 2 eggs or take 2 food | missing |  |
+| Birds go on empty spaces | adds: When played: replace one of your birds (no egg cost) and gain eggs and food | missing |  |
+| One bird per action | adds: Play another bird with a food discount or ignoring eggs; at game end play one more bird | missing |  |
+| Final score | adds: Game end: store food from supply, discard eggs across a row and column to store food | missing |  |
+| Base word lists | adds: Name-word bonus cards gain new words | missing |  |
+| Solo rival | adds: Solo gets 7 extra cards and its own rules | missing: the solo rule book was over the download limit and not read |  |
+| Round end order | combination: With x1: round-end powers, discard nectar, score goal, remove cubes, new tray, then game-end powers or pass first player | missing |  |
+| One deck | combination: Old decks mix with this one or any two decks may be chosen; all are balanced for base bonus cards | missing |  |
+
+### Eastern birds, pairs and big table (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 90 | 0 | missing | LIST |
+| Bonus cards (3 are reprints of the base name-word cards; one source says 13) | 14 | 0 | missing | LIST |
+| Pair map with big-table goal board on the back | 1 | 0 | missing | LIST |
+| Pair-mode goal tiles | 6 | 0 | missing | LIST |
+| Pair-mode map tokens (15 each) | 30 | 0 | missing | LIST |
+| Big-table turn dial | 1 | 0 | missing | LIST |
+| Food dice | 5 | 0 | missing | LIST |
+| Dice feeder | 1 | 0 | missing | LIST |
+| Card tray | 1 | 0 | missing | LIST |
+| Player mats | 2 | 0 | missing | LIST |
+| Action cubes | 16 | 0 | missing | LIST |
+| Egg pieces | 30 | 0 | missing | LIST |
+| Food tokens | 81 | 0 | missing | LIST |
+| First player token | 1 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | LIST |
+| Score pad | 1 | 0 | missing | LIST |
+| Pair-mode learner guides | 2 | 0 | missing | LIST |
+| Solo rival cards | 10 | 0 | missing | BOOK |
+| Solo-only pair-mode card | 1 | 0 | missing | BOOK |
+| Solo-only bonus cards | 2 | 0 | missing | BOOK |
+| Solo summary cards | 3 | 0 | missing | BOOK |
+| Solo tracker cards (round and map) | 2 | 0 | missing | BOOK |
+| The pair-mode goals and map spaces | not public | 0 | not public: searched the online rule page and the publisher FAQ: not listed | LIST |
+| New bonus card conditions and how many birds carry each power | not public | 0 | not public: appendix not found; online rule page lists none | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base box needed | adds: This box plays alone for 1-2, or mixes with base and other boxes | missing |  |
+| Set-up goal tiles | replaces: Pair mode (exactly 2): 4 of 6 pair goals replace the 4 goal tiles | missing |  |
+| Play a bird | adds: Pair mode: each player covers the 15 bird spaces with map tokens; playing a bird places one on a free map space | missing |  |
+| Play a bird | adds: Map space must match the row's region and one of: nest type (wild nest fits), a food actually spent (2-for-1 counts as the food needed), wing width 50 cm or more / under 50 | missing |  |
+| Feeder and tray resets | adds: One token per space; if you cannot or will not place, use the reset space; later you may take it back to reset tray or feeder | missing |  |
+| Gains come from actions | adds: Some spaces give an egg, a card or a die when used | missing |  |
+| Place goals | replaces: Pair goals: only the leader scores; second scores 0 and takes the first-player token next round; on a tie both score and the token goes to the one without it | missing |  |
+| Final score | adds: Game end: 1 point per token in your largest connected group on the map | missing |  |
+| One token per bird | combination: With x1: double-counting birds place 2 tokens on different spaces | missing |  |
+| Sets mix freely | exception: Pair goals are only for pair mode; any birds and bonus cards may be used with it; pair mode is optional at 2 | missing |  |
+| 1-5 players | adds: Big table (6-7): two groups (3+3 or 3+4), fixed for the game, seats set by the dial | missing |  |
+| One deck, tray, feeder | replaces: Each group has its own half deck, tray and feeder with 5 dice (with x2: 2 new dice and 3 old per feeder) | missing |  |
+| Turns clockwise | replaces: Two players take turns at once; the dial moves when both finish | missing |  |
+| Two active players | exception: 7 players: in rounds 2 and 4 one player takes a last turn alone, and paired turns resolve one after the other | missing |  |
+| Pink powers | exception: Pink powers never fire for an active player but any active player can trigger them | missing |  |
+| All players | exception: All-player powers affect the whole table, the other active player after their turn; dice and tray powers only your group | missing |  |
+| Goal ties skip places | replaces: One bonus deck without the person-name card; shared goal board on the back of the map; goal ties are friendly (next place still paid) | missing |  |
+| Big-table goal board points |  | not public: picture on the board; not in the online rule page |  |
+| Base word cards | replaces: Name-word bonus cards are reprinted with fuller text; leave out the base person-name card when mixing | missing |  |
+| Power kinds | adds: New power shapes: players may pay, discard, tuck or store to join your power; give a card to draw; others keep a drawn card only if it matches; borrow another player's bonus cards or a power from a tray bird | missing |  |
+| Solo rival | adds: Solo: rival plays both board types, places pair tokens by map order, gets tokens when your power gives it something; at end 1 egg per 5/4/3 tokens by level | missing |  |
+| Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | missing |  |
+| Unused nectar is discarded | combination: With x2: nectar may be stored where a bird stores any food and is not thrown away | missing |  |
+
+### Guest painters pack (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Alternate-art bird cards (same rules as existing birds) | 255 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Card art | replaces: Only the pictures change; each card plays exactly like the bird it shows | missing: our pictures are our own, so this box may stay out |  |
+
+### Six region promo packs (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Region promo packs | 6 | 0 | missing | LIST |
+| New birds (25 per pack) | 150 | 0 | missing | LIST |
+| Clarification cards (2-3 per pack) | not public | 0 | not public: exact number per pack not listed | FORUM |
+| Powers and numbers on the 150 birds | not public | 0 | not public: searched store pages and one review; no card list | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One deck | adds: Each pack is shuffled into the bird deck; bonus cards and set-up unchanged | missing |  |
+| Hunt powers | adds: Discard the top card and store food if its cost holds that food | missing |  |
+| Bonus cards score at game end | adds: When played: draw and discard 3 bonus cards; one may be scored at once as stored seed equal to its points | missing |  |
+| Birds are played from hand | adds: When played: play another bird in the row from the tray | missing |  |
+| One action per turn | adds: A power runs the whole row action of its habitat again, brown powers included | missing |  |
+| Bonus cards are yours | adds: When played: draw 2 bonus cards, then everyone passes one to the left | missing |  |
+| Discards are dead | adds: Some birds use the bird and bonus discard piles; one tucks a brown bird and uses it at once | missing |  |
+| Whether a "fruit or nectar" cost must be paid with nectar when nectar is in play |  | not public: open question in a review; no official ruling found |  |
+
+### Southern Garden hummingbirds (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards (89 of them work without the small birds) | 111 | 0 | missing | BOOK |
+| Hummingbird mini cards | 40 | 0 | missing | LIST |
+| Shared garden board | 1 | 0 | missing | LIST |
+| Player mat overlays | 5 | 0 | missing | LIST |
+| Hummingbird track boards | 5 | 0 | missing | LIST |
+| Track tokens | 25 | 0 | missing | LIST |
+| Bonus cards | 8 | 0 | missing | LIST |
+| Goal tiles, two-sided | 5 | 0 | missing | LIST |
+| Egg pieces | 15 | 0 | missing | LIST |
+| Solo hummingbird cards | 12 | 0 | missing | LIST |
+| Solo summary cards | 2 | 0 | missing | LIST |
+| Solo bonus card | 1 | 0 | missing | LIST |
+| Solo tracker card | 1 | 0 | missing | LIST |
+| Solo scoring cards | 2 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | LIST |
+| Score pad | 1 | 0 | missing | LIST |
+| Extra nectar tokens | not public | 0 | not public: listed without a number | LIST |
+| Card lists: benefits on the small cards, bonus and goal conditions, bird powers | not public | 0 | not public: searched store page, publisher page and five reviews; the rule book download is a 7 GB archive that did not reach it | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base box | adds: Needs the base box, or x3 alone | missing |  |
+| Set-up | adds: Set-up: 5 small birds face up in the garden; small birds gained in set-up give no benefit | missing |  |
+| Player mat | adds: Each player takes a track board (5 family tracks) and a mat overlay with 1 extra space per habitat | missing |  |
+| Turn ends when the cube reaches the left end | adds: After the row and its powers you must attract (space empty) or release (space full) a small bird | missing |  |
+| Row rewards | adds: Attract: put a garden bird on the space and take its benefit (card, nectar, egg) or a track step | missing |  |
+| Row rewards | adds: Release: return the bird to an empty garden space or on top of another; advance the track of the returned bird or of the covered one | missing |  |
+| Row rewards | adds: Passing a mark on a track grants one more attract or release, every time it is passed going up; never going down | missing: from the publisher page |  |
+| Tracks | adds: A full track passes further steps to another track | missing |  |
+| Powers act on the used row | adds: Card powers that attract or release may target any row | missing: from the publisher page |  |
+| Tray refill | adds: Garden refills at the end of each turn and is fully replaced at round end | missing |  |
+| Final score | adds: Game end: each track scores where its token stands (from -3 to 10) | missing |  |
+| Track lengths, start spot and point steps, round-end bonus on the track board |  | not public: picture on the board; reviews give only the range |  |
+| Only mat birds count | adds: Small birds are birds for goals and bonus cards such as beak direction | missing |  |
+| Empty spaces | exception: Empty small-bird spaces count for powers about empty spaces but not for "leftmost empty space" | missing: from the publisher page |  |
+| 5 columns | exception: Full-column goals count the small-bird column | missing: from the publisher page |  |
+| Food types | adds: Nectar is wild food here; no majority points for spent nectar and no nectar dice | missing |  |
+| 8,7,6,5 actions | removes: Optional: everyone gives up 1 action cube to keep the game short | missing: from the publisher page |  |
+| One deck | adds: The box can be played without the small-bird part; birds that need it are discarded and redrawn | missing: from the publisher page |  |
+| Pair map and big table | combination: With x3: attracting gives no pair-map token; the 6-7 player mode is not supported | missing: from the publisher page |  |
+| Final score | combination: With x2: both nectar rules meet; no score pad covers both | missing |  |
+| Solo rival | adds: Solo adds 12 small cards that act only on the small birds | missing |  |
+
+### Learner pack (not public, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Learner bird cards | 10 | 0 | missing | LIST |
+| Learner guides | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| First game | adds: Guides walk new players through the first 4 turns of round 1; the 10 birds join the deck afterwards | missing: our coached first game covers the lesson |  |
+
+
 ## short-fuse
 
 ### The base game (2024, always): incomplete
@@ -4195,6 +5456,153 @@ Things and rules: how many are in with the published number and function. A box 
 | Win and tie | exception: you win with more points; tie as in the base game | missing |  |
 | Leather patches taken by the opponent |  | not public: the rule book text read (English, German) does not mention them |  |
 | With the five-by-five card | combination: the solo rules give it no board, so it cannot earn the card; nothing is published for the pair | not public: searched the card sheet and the solo rule book |  |
+
+
+## thornbound
+
+### The base game (2025, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Factions | 4 | 4 | in | BOOK |
+| Basic faction cards (14 for each faction) | 56 | 56 | in | LIST |
+| Advanced faction cards | 14 | 14 | part: one card of 14 has Votes and Lore swapped (published 2 Votes, 0 Lore) | LIST |
+| Headquarters cards | 6 | 6 | in | LIST |
+| Tactics (4 for each faction) | 16 | 16 | in | LIST |
+| Favour actions | 4 | 4 | in | LIST |
+| Kingdom Cards, coin suit | 17 | 17 | in | LIST |
+| Kingdom Cards, book suit | 17 | 17 | in | LIST |
+| Kingdom Cards, sword suit | 17 | 17 | in | LIST |
+| Locations in 3 Regions | 6 | 6 | in | LIST |
+| Councils | 3 | 3 | in | LIST |
+| Influence tokens (32 of one, 16 of five; no limit in the rules) | 48 | 48 | in | BOOK |
+| Lore tokens (no limit in the rules) | 20 | 20 | in | BOOK |
+| Faction markers (no limit in the rules) | 40 | 40 | in | BOOK |
+| Heralds | 4 | 4 | in | BOOK |
+| Supporters | 20 | 20 | in | BOOK |
+| Clash Markers | 3 | 3 | in | BOOK |
+| Favour disc with 3 uses | 1 | 1 | in | BOOK |
+| Solo: opponent faction cards (12 basic, 8 advanced) | 20 | 0 | missing | LIST |
+| Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12) | 8 | 0 | missing | PHOTO |
+| Solo: threat cards with a fog back | 24 | 0 | missing | LIST |
+| Solo: sides of the 30 two-sided difficulty cards | 60 | 0 | missing | LIST |
+| Solo: wish cards | 12 | 0 | missing | BOOK |
+| Solo: plan cards | 12 | 0 | missing | BOOK |
+| Solo: Herald | 1 | 0 | missing | BOOK |
+| Solo: Supporters | 10 | 0 | missing | BOOK |
+| Solo: board and site tile | 2 | 0 | missing | BOOK |
+| Solo: ready-made opponents | 5 | 0 | missing | BOOK |
+| Solo: trophies (8 kinds, 4 materials) | 32 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up for 2, 3 and 4 players, game length 4, 5 or 6 Rounds |  | in | logic-test.js 1-11 |
+| Start of the Year: draw to Hand Size, Order Track by Influence, ties turn round |  | in | logic-test.js 12-20 |
+| Attrition: reshuffle and Hand Size -1; if the hand is still not full it happens again, down to 3 |  | part: happens only once in a draw today |  |
+| Bids: strict order, take, steal, take back, occupy, replace |  | in | logic-test.js 21-34 |
+| Great Road: one card or two leave, refill, reshuffle |  | in | game/rules-test.js Great Road refill |
+| Heralds, one face-down card for each Region, short hands place first |  | in | logic-test.js 35-39 |
+| Spring, Day and Autumn Action Steps in turn order, every Action optional and once a Round |  | in | logic-test.js 40-41 |
+| Clash Markers by the last player, Clash steps, Strength, ties and new Clashes |  | in | logic-test.js 42-63 |
+| Commands: Ambush, Retreat, Flank, Deploy, Rally, Deadly |  | in | logic-test.js 62-73, 94-96 |
+| Traits: Invulnerable, Resilient, Pathfinder |  | in | logic-test.js 64-65, 88 |
+| Rewards: choose a Location, then the Herald Reward, then the Location Reward |  | part: today the Location Reward comes first |  |
+| The six Location Rewards |  | in | logic-test.js 49-54 |
+| Kingdom's Favour: claim, take, 3 uses, back after the third |  | in | logic-test.js 74-82 |
+| Govern and Journey, buying Site cards, headquarters to the Supply |  | in | logic-test.js 83-93 |
+| The three Councils, "most" means strictly most |  | in | logic-test.js 97-106 |
+| Winter clean-up, tokens on Active cards |  | in | logic-test.js 107-114 |
+| End: empty Site turns 2 Lore into 1 Influence, most Influence wins, Favour, Order Track |  | in | logic-test.js 115-123 |
+| Printed, gained and blank information |  | in | game/rules-test.js Soot Saboteurs, Bramble Feast |
+| Hidden, private and public information |  | in | game/hidden-test.js |
+| Every Kingdom Card, Tactic, Favour and advanced card does what its text says |  | in | game/rules-test.js card tests |
+| Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban |  | part: treated as a steal today |  |
+| The Tactic that pays for Eliminating pays once for each Clash |  | part: pays for each killing card today |  |
+| Advanced Set-up with one mulligan |  | in | logic-test.js 154-155 |
+| Solo S1 Set-up of the opponent |  | missing |  |
+| Solo S2 Start of the Year: threats |  | missing |  |
+| Solo S3 Spring: bid tokens, wish card, steal or take, suit bonus |  | missing |  |
+| Solo S3 Spring: Herald, tiers, plan card, fog, Supporters |  | missing |  |
+| Solo S4 Summer: Clash order, Day texts, ties always played on |  | missing |  |
+| Solo S4 Summer: its own six Location Rewards |  | missing |  |
+| Solo S5 Autumn: texts, Govern with tokens, two Councils, Journey |  | missing |  |
+| Solo S6 Winter: cellar effect, 3 Supporters back, decks |  | missing |  |
+| Solo S6 End, length, advanced set-up |  | missing |  |
+| Solo S7 Difficulty cards and the difficulty number |  | missing |  |
+| Solo S7 Ready-made, random and self-made opponents |  | missing |  |
+| Solo S7 Trophies and scores |  | missing |  |
+| Solo S8 As a rival in a game of 2 or 3 players |  | missing |  |
+| Solo S8 Together against it |  | missing |  |
+
+### The first expansion: Strange Season (2025, one switch for each of its 7 parts, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Neutral crew cards of the flying ship | 4 | 0 | missing | LIST |
+| Flying ship piece | 1 | 0 | missing | BOOK |
+| Great creature cards | 4 | 0 | missing | LIST |
+| Great creature pieces | 4 | 0 | missing | BOOK |
+| Negotiation tile | 1 | 0 | missing | BOOK |
+| Trade deal and alliance cards | 8 | 0 | missing | BOOK |
+| Night Location tiles | 6 | 0 | missing | LIST |
+| Location chips and bag | 7 | 0 | missing | BOOK |
+| Walking city piece and card with 2 card spaces | 2 | 0 | missing | BOOK |
+| Tower piece and tile with 3 floors | 2 | 0 | missing | LIST |
+| Boon tokens | 20 | 0 | missing | LIST |
+| Strange Kingdom Cards, coin suit | 5 | 0 | missing | LIST |
+| Strange Kingdom Cards, book suit | 5 | 0 | missing | LIST |
+| Strange Kingdom Cards, sword suit | 5 | 0 | missing | LIST |
+| Metal Influence tokens (looks only) | 48 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Winning a Location gives its Location Reward | replaces: You may (ship, city) or must (tower) Visit a piece there instead; only one of them; the Herald Reward stays | missing |  |
+| A Council claim ignores the Influence of the reward | exception: A Visit through the Council keeps all its gains | missing |  |
+| Pieces stay where they are | adds: Ship (until claimed) and city move each Winter: one Region down, other side; from the lowest Region to the top | missing |  |
+| Set-up | adds: Start Locations of ship, tower and city are drawn from a bag without putting back | missing |  |
+| Cards belong to the faction on their back | adds: Allies: a card you gain from others is yours to the end of the game | missing |  |
+| Bids are placed at the same time | exception: Players with Allies in hand say in turn order: bid with an Ally or pass; the others bid after that | missing |  |
+| Cards go to Regions at the same time | exception: Allies first, in turn order, at most one for each Region; then the rest as usual | missing |  |
+| Ship set-up | adds: One of the 4 crew cards leaves the game unseen | missing |  |
+| Ship visit | adds: 1 Influence or 1 Lore, then look at the crew deck and take one card to hand as an Ally | missing |  |
+| Ship visit with an empty crew deck | adds: You may ready one used Tactic and you claim the ship | missing |  |
+| A Supporter gives 1 Strength and goes to the Lost Pile in Winter | exception: The claimed ship is a sixth Supporter with 3 Strength and always comes home in Winter | missing |  |
+| One Herald for each player | adds: The creature is a second Herald with all rewards and risks; the two never share a Location | missing |  |
+| Losing a Clash gives nothing | adds: Lose in the Region of your creature: its card goes to your hand before rewards | missing |  |
+| Creature card: Strength 13, wins next to its piece pay 1 Influence and 1 Lore, back to the Supply each Winter |  | missing |  |
+| Spring: after the bids the Heralds follow | adds: 3 or 4 players: a negotiation step between bids and placing | missing |  |
+| Goods never change hands freely | replaces: Trade: Influence, Lore, Site cards, Kingdom Cards, Supporters, hand cards, Tactics, boons, the Favour (at 3), markers, unused deal cards | missing |  |
+| Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken | adds: A broken deal gives your deal card to the other player | missing |  |
+| End of the game with deal cards: 0 = -6, 1 = -3, 2 = 0, 3 = +3, 4 or more = +6 Influence |  | missing |  |
+| Everybody fights alone | exception: Alliance for one Round: hands may be shown, no Elimination, no choosing the ally, Strength is added, one of the two is named winner or nobody wins | missing |  |
+| The six Locations have fixed places | replaces: Night map: drawn at random or agreed; Regions stay | missing |  |
+| City visit | adds: Take all Influence on it, then a Great Road card: bold text at once, or into one of its 2 spaces with your marker (full: replace one) | missing |  |
+| Two Kingdom Cards on your board, held by a card | exception: City cards are extra, need no card and can never be stolen | missing |  |
+| Winter of the city | adds: 1 Influence on it, 1 more if nobody came, 1 on its Location, then it moves; whoever claims that Location takes what lies there | missing |  |
+| Tower visit, a must | adds: Entrance: 1 boon. Labyrinth: look at 2, keep 1, give 1 away. Pinnacle: pay 1 Influence, take 3, discard 2. Stop after any floor. Refill | missing |  |
+| Tower moves after each visit | adds: To a Location of your choice in another Region | missing |  |
+| Face-down cards carry nothing | adds: Spring: any boons onto your own face-down cards, at most 2 each; revealed together, gone when the card leaves | missing |  |
+| Kingdom Deck of 51 cards | replaces: With strange cards: 1-15 of them at random, base cards at random up to 30 in all | missing |  |
+| Every strange Kingdom Card does what its text says |  | missing |  |
+| Solo and the expansion | combination: Every part but the negotiation works against the solo opponent | missing |  |
+| Several parts at once | combination: All combine freely; several pieces on one Location: a must-visit comes before a may-visit; boons can be traded | missing |  |
+| Advanced Set-up with strange cards | combination: Build the Kingdom Deck first, then deal the 5 cards | missing |  |
+
+### The second expansion (2027, none): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Two new factions, neutral cards, solo scenarios | ? | 0 | not public: announced for delivery in 2027; the publisher says the contents may still change; searched campaign page, updates, shops | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rule book |  | not public: not printed yet |  |
+
+### Promo cards (2025, none): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Promo cards with a function | ? | 0 | not public: the publisher's card library, campaign add-ons and shops list none; a metal coin and art prints are looks only | LIST |
 
 
 ## tidewake
@@ -4593,6 +6001,734 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | 16 plot cards | adds: 17th card joins the plot deck | missing |  |
+
+
+## vale-of-banners
+
+### The base game (first edition) (2011, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Hex tiles in all | 164 | 164 | in | BOOK |
+| Building tiles (8 kinds x 7; 16 black-backed) | 56 | 56 | in | BOOK |
+| Pasture tiles (4 animal kinds x 7; 8 black-backed) | 28 | 28 | in | BOOK |
+| Animals shown on each pasture tile (split of 2/3/4 within a kind) | None | None | not public: books say 2 to 4 per tile, the split is not given; ours 2,2,3,3,3,4,4. not public: searched the rule books of three printings and their component pictures | BOOK |
+| Mine tiles (2 black-backed) | 12 | 12 | in | BOOK |
+| Barge tiles (6 black-backed) | 26 | 26 | in | BOOK |
+| Lore tiles, all different (6 black-backed: 7,12,14,15,24,25) | 26 | 26 | in | BOOK |
+| Keep tiles, start keeps included (2 black-backed) | 16 | 16 | in | BOOK |
+| Building kinds | 8 | 8 | in | BOOK |
+| Goods crates (6 kinds x 7) | 42 | 42 | in | BOOK |
+| Colour bonus tiles (large and small, 6 colours) | 12 | 12 | in | BOOK |
+| Estate layouts, first edition | 9 | 9 | in | LIST |
+| Estate layouts, later printings (ten numbered, 1 to 10) | 10 | 9 | part: tenth layout not built; we follow the first edition | BOOK |
+| Estate spaces per layout | 37 | 37 | in | BOOK |
+| Numbered market stalls | 6 | 6 | in | BOOK |
+| Back lane spaces (4 players; 4/6 with 2/3) | 8 | 8 | in | BOOK |
+| Seasons on the board | 5 | 5 | in | BOOK |
+| Rounds per season | 5 | 5 | in | BOOK |
+| Storage spaces for tiles per player | 3 | 3 | in | BOOK |
+| Goods stores per player (kinds held) | 3 | 3 | in | BOOK |
+| Seat dice (2 x 4) and 1 white die | 9 | 9 | in | BOOK |
+| Silver coins (supply not limited by rule) | 24 | 24 | in: ours is an unlimited counter, as the rule allows | BOOK |
+| Worker tokens (supply not limited by rule) | 26 | 26 | in: ours is an unlimited counter, as the rule allows | BOOK |
+| Banner (turn order) track | 1 | 1 | in: space count not written in the books; ours has no upper end, which cannot differ with six barge spaces | BOOK |
+| Points track with 100/200 markers | 1 | 1 | part: no test | BOOK |
+| Player counts of the box (2, 3, 4) | 3 | 3 | in | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: tiles sorted by back and colour; stalls filled from light backs, back lane from black backs |  | in | logic-test.js 198-199 |
+| Set-up: 25 goods crates in 5 stacks of 5, one stack per season |  | in | logic-test.js 25, 27 |
+| Set-up: each player 1 silver, 3 random goods, a start keep |  | in | logic-test.js 14-17 |
+| Set-up: workers 1, 2, 3, 4 by starting order; start order random |  | in | logic-test.js 18-19 |
+| First game: all on estate 1 (or 2), keep on the middle 6 |  | in | logic-test.js 6-7 |
+| Experienced set-up: each player gets a random estate, chooses a side and the keep space |  | part: only the first seat chooses estate and keep space; other seats get a random estate and a fixed keep | logic-test.js 8 |
+| Stall colours per space; spaces marked 3 and 4 used only with that many players |  | in | logic-test.js 9-12 |
+| 3 players: stall 6 keep space holds a mine in seasons 2 and 4 |  | in | logic-test.js 11 |
+| Season start: unbought tiles removed, stalls and back lane refilled, goods left on stalls stay |  | in | logic-test.js 140-143 |
+| Round: all roll two dice; start player rolls the white die and places the next crate on that stall |  | in | logic-test.js 20, 36-37 |
+| The white die cannot be used or changed for an action |  | in | logic-test.js 36, 38-42 |
+| Turn order follows the banner track; same space: top goes first |  | in | logic-test.js 31-34 |
+| Two dice, two actions, any order, same action twice allowed |  | in | logic-test.js 38-42 |
+| Workers change a die by 1 each, 6 and 1 are neighbours, several allowed |  | in | logic-test.js 45-50 |
+| Action: take a tile from the stall of the die into storage |  | in | logic-test.js 43-44 |
+| Full storage: discard one older tile first |  | in | logic-test.js 51-54 |
+| Action: place a stored tile on matching colour and number, touching a filled space |  | in | logic-test.js 55-64 |
+| Placed tiles never move |  | in | logic-test.js 61 |
+| Action: sell one whole stack: 1 silver, 2/3/4 points per crate |  | in | logic-test.js 65-72 |
+| Action: take 2 workers with any die |  | in | logic-test.js 73 |
+| Once a turn, buy one back-lane tile for 2 silver, no die, at any moment of the turn |  | in | logic-test.js 74-78 |
+| Keep: immediate extra action with a die of any value |  | in | logic-test.js 79-83 |
+| Mine: 1 silver at each season end |  | in | logic-test.js 84-87 |
+| Barge: all goods of any one stall, then 1 step up the banner track |  | in | logic-test.js 88-96 |
+| At most 3 goods kinds; what does not fit stays on the stall |  | in | logic-test.js 92-94 |
+| Pasture: score the new tile plus same animals already in that meadow |  | in | logic-test.js 97-101 |
+| One building of each kind per quarter |  | in | logic-test.js 114-116 |
+| Moot Hall: place a second stored tile at once, its effect applies |  | in | logic-test.js 102-103 |
+| Joiner: take a building from a numbered stall |  | in | logic-test.js 104, 107 |
+| Chapel: take a keep, mine or lore tile from a stall |  | in | logic-test.js 105, 107 |
+| Fair: take a barge or pasture tile from a stall |  | in | logic-test.js 106-107 |
+| Granary: sell one kind at once without a die |  | in | logic-test.js 111-113 |
+| Inn 4 workers, Mint 2 silver, Beacon 4 points |  | in | logic-test.js 108-110 |
+| A building may be placed even if its effect cannot be used |  | in | logic-test.js 113 |
+| Region complete: 1-36 points by size plus 10/8/6/4/2 by season |  | in | logic-test.js 117-133 |
+| Colour complete: first 5/6/7, second 2/3/4, others nothing |  | in | logic-test.js 134-138 |
+| Game end: silver, unsold crates, 2 workers = 1 point, end-scoring lore on the estate only |  | in | logic-test.js 147-152 |
+| Tie: more empty spaces (first printings say fewest; latest printing and two rules pages say most), then further back on the banner track |  | in | logic-test.js 154-156 |
+| Lore tile 1: Same building twice in a quarter |  | in | logic-test.js 160 |
+| Lore tile 2: Mines also give a worker at season end |  | in | logic-test.js 161 |
+| Lore tile 3: 2 silver per sale |  | in | logic-test.js 162 |
+| Lore tile 4: 1 extra worker per sale |  | in | logic-test.js 163 |
+| Lore tile 5: Barge loads a neighbouring stall too |  | in | logic-test.js 164 |
+| Lore tile 6: Silver buys from any stall too (first edition; later printings differ, see notes) |  | in | logic-test.js 165 |
+| Lore tile 7: +1 point per scoring animal tile |  | in | logic-test.js 167 |
+| Lore tile 8: A worker changes a die by 2 |  | in | logic-test.js 168 |
+| Lore tile 9: Free 1 step when placing a building |  | in | logic-test.js 169 |
+| Lore tile 10: Free 1 step when placing a barge or pasture |  | in | logic-test.js 170 |
+| Lore tile 11: Free 1 step when placing keep, mine or lore |  | in | logic-test.js 171 |
+| Lore tile 12: Free 1 step when taking a tile |  | in | logic-test.js 172 |
+| Lore tile 13: +1 silver when taking workers |  | in | logic-test.js 174 |
+| Lore tile 14: 4 workers instead of 2 |  | in | logic-test.js 175 |
+| Lore tile 15: End: points per goods kind sold (first edition 3, later 2) |  | in | logic-test.js 176 |
+| Lore tile 16: End: 4 points per building of one kind (tile 16) |  | in | logic-test.js 177 |
+| Lore tile 17: End: 4 points per building of one kind (tile 17) |  | in | logic-test.js 178 |
+| Lore tile 18: End: 4 points per building of one kind (tile 18) |  | in | logic-test.js 179 |
+| Lore tile 19: End: 4 points per building of one kind (tile 19) |  | in | logic-test.js 180 |
+| Lore tile 20: End: 4 points per building of one kind (tile 20) |  | in | logic-test.js 181 |
+| Lore tile 21: End: 4 points per building of one kind (tile 21) |  | in | logic-test.js 182 |
+| Lore tile 22: End: 4 points per building of one kind (tile 22) |  | in | logic-test.js 183 |
+| Lore tile 23: End: 4 points per building of one kind (tile 23) |  | in | logic-test.js 184 |
+| Lore tile 24: End: 4 points per animal kind |  | in | logic-test.js 185 |
+| Lore tile 25: End: 1 point per crate sold |  | in | logic-test.js 186 |
+| Lore tile 26: End: points per colour bonus tile owned (first edition 2, later 3) |  | in | logic-test.js 187 |
+
+### More estates (2011, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Estate layouts 11 to 18 | 8 | 0 | missing | BOOK |
+| Space-by-space plan of each new estate | None | 0 | not public: pictures too small to read colours and numbers; not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: estates 1 to 9 | replaces: each player gets one random estate from 11 to 18 | missing |  |
+| A tile touches any filled space | exception: optional: it must touch a keep, or reach one through an unbroken chain of its own colour; new keeps are exempt | missing |  |
+| Turn actions | adds: optional: give both die actions and 5 points to fetch a set-aside keep tile into storage | missing |  |
+| Combination | combination: the two optional rules work only with estates 11 to 18 | missing |  |
+
+### Four odd tiles (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Lore tiles 27 and 28 | 2 | 0 | missing | BOOK |
+| Hoist (black-backed building) | 1 | 0 | missing | BOOK |
+| Roaming flock (black-backed pasture, value 2) | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: tile bags | adds: the four tiles are mixed into the lore bag and the back-lane bag | missing |  |
+| Tile 27: banner stack order | exception: your marker is always on top of its space, also when another marker arrives | missing |  |
+| Tile 28: workers come from a die or a building | adds: at any time buy 2 workers for 1 silver | missing |  |
+| Hoist | adds: when placed use the effect of any building kind, owned or not; at game end counts as one building of your choice for lore 16-23 and 29 (may differ from the first choice) | missing |  |
+| Roaming flock | adds: when placed score 2 plus one other animal kind in the meadow; scores 2 again whenever a pasture tile joins the meadow; counts as an extra kind for lore 24 (and 7 in the newest collected book) | missing: one printing names only lore 24 |  |
+
+### Contest estate one (2013, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Estate layout 19 | 1 | 0 | missing | BOOK |
+| Space-by-space plan | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: estates 1 to 9 | adds: one extra layout, four copies; no rule change | missing |  |
+
+### Boundary stones (2013, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Stone estates (23 to 30; the 2019 collection has only 6) | 8 | 0 | missing | BOOK |
+| Boundary bonus tiles (large, small) | 2 | 0 | missing | BOOK |
+| Plan of each estate with its 3 stone places | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: estates 1 to 9 | replaces: everyone gets a random stone estate; boundary bonus tiles laid on the board | missing |  |
+| Scoring during play | adds: joining two boundary stones with placed tiles scores the season value 10/8/6/4/2 | missing |  |
+| Scoring during play | adds: first to join all three takes the large bonus 5/6/7, second the small 2/3/4; newest printing also scores the season value again for the third stone | missing: printings differ on the season value for the third stone |  |
+| Combination | combination: the stones belong to the player board, so other estates may be used with them | missing |  |
+
+### Pale halls (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Pale hall tiles (6 in the building bag, 2 black-backed) | 8 | 0 | missing | BOOK |
+| Lore tile 29 | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: tile bags | adds: 9 tiles mixed in: 6 building, 1 lore, 2 back lane | missing |  |
+| Pale hall | adds: when placed take an action with the white die value at once; workers may change it, the white die itself stays | missing |  |
+| Lore 29 | adds: 4 points per pale hall on your estate at game end | missing |  |
+| Placement of pale halls | adds: they are building-bag tiles; whether the one-per-quarter limit applies is not written | missing: not stated in any printing searched; decide before coding |  |
+
+### Waystations (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Waystation tiles | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Season start | adds: one waystation is put beside the back lane each season; unsold ones stay and stack | missing |  |
+| Back lane: 2 silver a tile | adds: a waystation is bought the same way, into storage | missing |  |
+| Tile goes on its own colour | exception: a waystation goes on any empty space (normal touching rule), at most one per colour region | missing |  |
+| Region size 1 to 8, 36 points at 8 | replaces: the region counts one larger; 9 scores 45 (newest printing caps at 8) | missing: printings differ on size 9 |  |
+| Combination | combination: not usable with the paper steward | missing |  |
+
+### Contest estate two (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Estate layout 20 | 1 | 0 | missing | BOOK |
+| Space-by-space plan | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: one extra layout; no rule change | missing |  |
+
+### Pedlar's road (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Road tiles of 3 spaces | 12 | 0 | missing | BOOK |
+| Die number and reward of each of the 36 spaces | None | 0 | not public: rule pictures show only example tiles; not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: each player draws road tiles: 5 with 2, 4 with 3, 3 with 4 players, laid in random order (optional: chosen order) | missing |  |
+| Sold crates go to the sold pile | replaces: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once | missing |  |
+| Road full | adds: further sold crates go to the sold pile | missing |  |
+| Combination | combination: the paper steward uses no road; it gets 1 extra point per sale | missing |  |
+
+### Two against two on one estate (2017, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Shared team estate sheets (two halves per team, two sides) | 4 | 0 | missing | BOOK |
+| Shared storage spaces per team | 2 | 0 | missing | BOOK |
+| Private storage spaces per player | 2 | 3 | part: ours keeps 3 private spaces and none shared | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Each player has an estate, a start keep | replaces: each team builds one shared two-half estate with one keep on the centre space (advanced side: the 1 or the 6 space) | ours: ours: every player builds an own estate | rules-test.js MISSING newGame team |
+| Start: 1 silver, 1-4 workers each | replaces: team starts with 2 silver, 3 goods; first team 3 workers, second 5 | ours: ours pools the two players' normal starts | rules-test.js MISSING newGame team |
+| Start order random | replaces: first round A1, B1, A2, B2; later rounds by the banner track | missing |  |
+| Resources are your own | replaces: silver, workers, goods and 2 storage spaces shared; dice and private storage are not | part: silver, workers, goods shared; shared storage missing | rules-test.js MISSING newGame team |
+| Banner track | exception: on the last space with more than 6 barges, move to the top of the stack | missing |  |
+| Most points wins | replaces: team totals are added | in | rules-test.js MISSING newGame team |
+| Tie on points | replaces: team with more empty spaces wins | part: ours compares single players' spaces, not the team's |  |
+
+### Lone steward (2018, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Solo estates (beginner side, advanced side) | 2 | 0 | missing | BOOK |
+| Plan of the two solo estates | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Start | replaces: 1 silver, 2 workers, 3 goods, no limit on goods kinds | in | rules-test.js MISSING newGame solo |
+| 5 seasons x 5 rounds | exception: 25 rounds with the white die yours to place the crate | in | rules-test.js MISSING newGame solo |
+| Highest score wins | replaces: win only by filling all 37 spaces | in | rules-test.js MISSING newGame solo |
+| Start keep on a keep space | exception: any keep space of the solo estate | part: ours uses the normal estates and picker |  |
+| Stalls only empty when tiles are taken | adds: each round remove one tile from the white-die stall (next stall clockwise if empty); 2-player board | missing |  |
+| Grow from any filled space | replaces: you can only spread to other regions through the river (barge) spaces | missing |  |
+| Barge takes one stall's goods | adds: then all goods on the other stalls leave the game; you may trade 5 crates for one back-lane tile, stored face down, usable on any colour, with no effect | missing |  |
+| End-scoring lore scores at game end | replaces: scores at once when placed | missing |  |
+| Colour bonus points | replaces: no points: take a back-lane tile and place it directly with its effect; repeats if that completes a colour | missing |  |
+| Points only count up | adds: target marker at 50; after scoring you may buy points at 1 silver each; reaching the target resets the counter to 0 (excess lost), lowers the target by 5 (minimum 5 in the newest collected book) and gives a free die action | missing |  |
+| Difficulty | adds: start the target below 50 (easier) or above (harder) | missing |  |
+| Combination | combination: paper steward does not use these estates | missing |  |
+
+### Crests (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Crest tokens, all different | 18 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: crests face up on the goods spaces of the stalls: 1 each with 2 players; 1,2,1,2,1,2 with 3; 2 each with 4; never refilled | missing |  |
+| Two die actions | adds: on doubles (workers may make them) you may instead take one crest from that stall onto one of your keep tiles; replacing one removes it | missing |  |
+| Season end | adds: before mine income pay 1 silver per crest, else discard the unpaid ones | missing |  |
+| Crest 1 | adds: all pastures count as one meadow; worth 12 points at game end | missing |  |
+| Crest 2 | adds: you gain a worker whenever another player gains workers; worth 12 points at game end | missing |  |
+| Crest 3 | adds: upkeep may be paid in workers, silver or both; worth 12 points at game end | missing |  |
+| Crest 4 | adds: unlimited tile storage; worth 12 points at game end | missing |  |
+| Crest 5 | adds: on placing a barge also take all crates of one chosen kind from all stalls; worth 12 points at game end | missing |  |
+| Crest 6 | adds: copy every lore tile of one chosen player (not tile 27), including its end scoring with your own buildings; worth 12 points at game end | missing |  |
+| Crest 7 | adds: your new colour bonuses score double; worth 8 points at game end | missing |  |
+| Crest 8 | adds: mines pay double; worth 8 points at game end | missing |  |
+| Crest 9 | adds: 1 silver per crate sold; worth 8 points at game end | missing |  |
+| Crest 10 | adds: your end-scoring lore scores double; worth 8 points at game end | missing |  |
+| Crest 11 | adds: when placing a keep you may take a crest as the extra action; worth 8 points at game end | missing |  |
+| Crest 12 | adds: double points per crate sold; worth 8 points at game end | missing |  |
+| Crest 13 | adds: double the end points of all your crests; worth 4 points at game end | missing |  |
+| Crest 14 | adds: season end: place a tile from a numbered stall directly, with effect; worth 4 points at game end | missing |  |
+| Crest 15 | adds: season end: place a back-lane tile directly, with effect; worth 4 points at game end | missing |  |
+| Crest 16 | adds: set one die of your turn to any value; worth 4 points at game end | missing |  |
+| Crest 17 | adds: a completed region scores as the next larger size; worth 4 points at game end | missing |  |
+| Crest 18 | adds: place anywhere, no touching needed; worth 4 points at game end | missing |  |
+| Combination | combination: paper steward: crest 2 removed; crest 6 copies abilities only; it collects crests without using them and scores 8/15/25/40 for 1/2/3/4+ | missing |  |
+
+### Third-collection extras (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Estate layouts 21 and 22 | 2 | 0 | missing | BOOK |
+| Castle miniatures (look only) | 16 | 0 | missing | BOOK |
+| Score-marker figures (look only) | 4 | 0 | missing | BOOK |
+| Plans of estates 21 and 22 | None | 0 | not public: not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: two extra layouts and figures; no rule change | missing |  |
+
+### Orchard terraces (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double tiles (two fruit halves) | 51 | 0 | missing | BOOK |
+| Fruit bonus tiles (6 kinds) | 24 | 0 | missing | BOOK |
+| Orchard boards | 4 | 0 | missing | BOOK |
+| Orchard stall row | 1 | 0 | missing | BOOK |
+| Orchard store | 1 | 0 | missing | BOOK |
+| Draw bag | 1 | 0 | missing | BOOK |
+| Board plan, bonus icons, die numbers, fruit mix of each double tile | None | 0 | not public: only an example picture; not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: each player one orchard board and one random bonus tile of a set of six; optional with 3 players remove one fruit (16 doubles), with 2 remove two (29 doubles) | missing |  |
+| Season start | adds: clear and refill: 4 players 6 doubles in the row and 3 in the store; 2-3 players 3 in the row and 1 or 3 in the store | missing |  |
+| Action list | adds: new die action: take the double with that number (2-3 players: each double answers two numbers); it fills 2 storage spaces | missing |  |
+| Action list | adds: new die action: place a stored double on your orchard board at the matching number, any rotation; first on the bottom layer (number 1 or 4), later ones touching an earlier one | missing |  |
+| Orchard placement | adds: resolve both covered bonuses in any order: building and keep effects, or take one back-lane/store tile free, or take one double from the row | missing |  |
+| Layer filled | adds: covering every space of a layer lets you take one bonus tile of your choice | missing |  |
+| Back lane buy, once a turn | replaces: may buy one double from the store instead; back-lane effects apply to the store | missing |  |
+| Game end | adds: each bonus tile scores one separate connected area of its fruit: 1,3,6,10,15,21,28,36,45,55,66,78,91 for sizes 1-13; an area scores only once | missing |  |
+| Combination | combination: with the paper steward: see its rules (cards 1 and 10-17, doubles pile scored by count) | missing |  |
+
+### Paper steward (printed opponent) (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Steward board (two sides) | 1 | 0 | missing | BOOK |
+| Steward cards | 9 | 0 | missing | BOOK |
+| Extra cards for orchard play | 8 | 0 | missing | BOOK |
+| Aid sheet | 1 | 0 | missing | BOOK |
+| Spaces, bonus icons and point values of the 17 cards and the board | None | 0 | not public: only a blank example card shown; not public: searched the rule books of three printings and their component pictures | PHOTO |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Player counts | adds: plays alone against you, or joins a 2 or 3 player game; counts as a player for set-up; moves last at the start | missing |  |
+| Set-up | adds: own board with one crate of each kind and 1 silver, two open cards (slot 1-4 and 5-6), first card must show a keep; keep tile placed; difficulty of three tiers and optional modifiers A-D | missing |  |
+| Turns: two dice | replaces: white die picks the open card; the steward rolls one die, takes the first tile on that stall (then clockwise) that fits the card's first open space, else uses its reserve, a wild tile, or a face-down back-lane tile, else 2 silver | missing |  |
+| Workers and lore effects | removes: it uses neither; several equal buildings allowed | missing |  |
+| Tile effects | replaces: per building its own effect (2 silver, 2 points, take tiles to reserve, move a reserve tile, sell, 4 points); barge takes the fullest stall and moves up; pasture scores all same animals it has; keep gives a second take | missing |  |
+| Card done | replaces: scores the card value, tiles move to its board; a colour filled there takes the bonus tile | missing |  |
+| Sales | adds: card symbols make it sell its largest stack: 1 silver, 2/3/4 points per crate | missing |  |
+| End of its turn | adds: with 2 silver it buys one back-lane tile into the reserve | missing |  |
+| Game end | replaces: it scores 4 per lore tile, 1 per crate, silver and reserve tile, 2 per tile on unfinished cards; you win only with more points | missing |  |
+| Combination | combination: no waystations, no team or solo estates; crest, road, orchard, stone and odd-tile adaptations in the rules file | missing |  |
+
+
+## vinegrave
+
+### The base game (2020, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Island board, two printed sides (near shore, far shore) | 2 | 2 | in: test logic-test.js A15, N1 | BOOK |
+| Player colours / boards | 4 | 4 | in: test logic-test.js A3, A4 | BOOK |
+| Explorer figures (2 per colour) | 8 | 8 | in: test logic-test.js A4 | BOOK |
+| Research markers (magnifier and notebook per colour) | 8 | 8 | in: test logic-test.js A5 | BOOK |
+| Starting cards per player: 2 coin, 2 compass, 2 Dread | 6 | 6 | in: test logic-test.js A1 | BOOK |
+| Item cards | 40 | 40 | in: test card-test.js i01-i40 | LIST |
+| Artifact cards | 35 | 35 | in: test card-test.js a01-a35 | LIST |
+| Dread cards | 19 | 19 | in: test logic-test.js A13 | BOOK |
+| Guardian tiles | 15 | 15 | in: test card-test.js g01-g15 | LIST |
+| Ruin tiles (level 1) | 10 | 10 | in: test card-test.js r01-r10 | LIST |
+| Deep ruin tiles (level 2) | 6 | 6 | in: test card-test.js d01-d06 | LIST |
+| Printed camp sites | 5 | 5 | in: test logic-test.js C1 | BOOK |
+| Idol tiles | 16 | 16 | in: test logic-test.js A7 | BOOK |
+| Helper tiles (silver and gold side) | 12 | 12 | in: test logic-test.js A10 | LIST |
+| Research bonus tiles | 18 | 18 | in: test logic-test.js A12 | BOOK |
+| Temple tiles (2, 6 and 11 points) | 24 | 24 | part: stacks tested (A11); total of 24 = six stacks of up to 4, no test of the total | BOOK |
+| Camp blocking tiles | 5 | 5 | ours: the program closes the spaces itself (test A8), no tiles to see | BOOK |
+| Fear tiles (-2) for an empty Dread deck | 10 | None | part: unlimited in code; the box has 10, the book calls them a rare reserve (test E9) | BOOK |
+| Rival action tiles (5 camp tiles, 5 pairs calm/bold) | 15 | 15 | part: 10 card ids with a bold flag; which tiles rest in round 5, and the discover/guardian details, are partly our reading | BOOK |
+| Coin, compass, tablet, arrowhead, jewel tokens | 91 | None | ours: counted numbers on screen, unlimited; the book says tokens are not meant to be limited | BOOK |
+| Moon marker | 1 | 1 | part: round and row behaviour tested (B12-B14); no separate test of the object | BOOK |
+| Start player marker | 1 | 1 | part: marker passing tested (B6); no test of the object | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Each deck: 2 Dread, 2 letters (coin), 2 notes (compass); one letter and one note show a Jeep, the others a Boat; Dread shows a Boot. |  | in | logic-test.js A1 |
+| Opening hand of 5 cards, 1 card stays in the deck. |  | in | logic-test.js A2 |
+| Starting goods by turn order: 2 coins | 1 coin 1 compass | 2 coins 1 compass | 1 coin 2 compasses. |  | in | logic-test.js A3 |
+| Each player has 2 explorers. |  | in | logic-test.js A4 |
+| Magnifier and notebook start below the climb; no helper yet. |  | in | logic-test.js A5 |
+| 5 open camps, 8 hidden ruins, 4 hidden deep ruins. |  | in | logic-test.js A6 |
+| An idol lies face up on every hidden place, a second one face down on the deep ones: 16 idols. |  | in | logic-test.js A7 |
+| Second space of a camp: none with 2 players, two with 3, all five with 4. |  | in | logic-test.js A8 |
+| Card row in round 1: 5 items and 1 artifact. |  | in | logic-test.js A9 |
+| 12 helpers in three stacks of 4, silver side up. |  | in | logic-test.js A10 |
+| Temple tiles: six stacks (11, 6, 6, 2, 2, 2), each as high as there are players. |  | in | logic-test.js A11 |
+| 18 extras for the first: one per player waits in the temple, one on most stones; step 7 only with 3 or more, two stones only with 4 players. |  | in | logic-test.js A12 |
+| Component counts: 40 items, 35 artifacts, 19 Dread, 15 guardians, 10 ruin tiles, 6 deep ruin tiles. |  | in | logic-test.js A13 |
+| The Dread supply holds what the starting decks do not use. |  | in | logic-test.js A14 |
+| One main action, then the next player. |  | in | logic-test.js B1 |
+| Any number of free actions before the main action: they do not end the turn. |  | in | logic-test.js B2 |
+| A turn cannot consist of free actions alone: you then do a main action or pass. |  | in | logic-test.js B3 |
+| Passing ends your round; the others go on, also several turns in a row. |  | in | logic-test.js B4 |
+| The round ends when all have passed: explorers come home, helpers wake. |  | in | logic-test.js B5 |
+| The start marker moves one seat each round. |  | in | logic-test.js B6 |
+| 5 rounds, then scoring. |  | in | logic-test.js B7 |
+| You draw up to 5 cards at the start of a round. |  | in | logic-test.js B8 |
+| Cards left when you pass: each one is kept or goes to the play area, as you choose. |  | in | logic-test.js B9 |
+| The play area is shuffled and goes under the deck; a card bought this round lies above it. |  | in | logic-test.js B10 |
+| The deck is never shuffled inside a round: when it is empty you draw nothing. |  | in | logic-test.js B11 |
+| Card row by round: items 5 4 3 2 1, artifacts 1 2 3 4 5. |  | in | logic-test.js B12 |
+| At the end of a round the item and the artifact beside the moon marker leave the game. |  | in | logic-test.js B13 |
+| After a purchase the row slides towards the marker and a card of the same kind comes in at the far end. |  | in | logic-test.js B14 |
+| Camps: 2 coins, 2 compasses, 2 tablets, 1 arrowhead, and a jewel for a used-up card; each costs a Boot. |  | in | logic-test.js C1 |
+| The jewel camp: use up one more hand card for the jewel, or leave it. |  | in | logic-test.js C2 |
+| A Boot is paid by any sign, a Jeep or a Boat by itself or a Plane, a Plane only by a Plane. |  | in | logic-test.js C3 |
+| 2 coins hire a Plane at any time; 1 coin does not. |  | in | logic-test.js C4 |
+| Two signs: two cards, or one card that shows two signs. |  | in | logic-test.js C5 |
+| You may pay with a better sign and choose the cards yourself; a wrong choice is refused. |  | in | logic-test.js C6 |
+| An occupied space is closed for the round. |  | in | logic-test.js C7 |
+| A second space costs two Boots and may be taken by the same player. |  | in | logic-test.js C8 |
+| With both explorers out you cannot dig or discover. |  | in | logic-test.js C9 |
+| Signs that were made ready are lost at the end of the turn. |  | in | logic-test.js C10 |
+| A ruin costs 3 compasses, a deep one 6, plus the trip. |  | in | logic-test.js D1 |
+| Order: pay, idol and its gift, the place and its goods, then the guardian wakes. |  | in | logic-test.js D2 |
+| A deep ruin gives two idols; only the face-up one gives its gift. |  | in | logic-test.js D3 |
+| A found place is open to all from the next visit, for the trip alone, also beside its guardian. |  | in | logic-test.js D4 |
+| You beat a guardian where your explorer stands, as your main action: 5 points and it lies in front of you. |  | in | logic-test.js E1 |
+| Not where only a rival stands, and not without its price. |  | in | logic-test.js E2 |
+| Some guardians also cost a trip sign. |  | in | logic-test.js E3 |
+| Its gift works once, as a free action; some gifts are a trip sign for this turn. |  | in | logic-test.js E4 |
+| It stays worth 5 points when the gift is used. |  | in | logic-test.js E5 |
+| Coming home from a place with a guardian: one Dread card per explorer, also when a rival woke it. |  | in | logic-test.js E6 |
+| No Dread when the guardian was beaten. |  | in | logic-test.js E7 |
+| A Dread card is -1 point, has no effect, and pays one Boot. |  | in | logic-test.js E8 |
+| When the supply is empty you take a fear tile worth -2 instead. |  | in | logic-test.js E9 |
+| An idol is 3 points, in a shrine or not. |  | in | logic-test.js F1 |
+| Empty shrines score 1, 2, 3 and 4; they fill from the left. |  | in | logic-test.js F2 |
+| Setting an idol is free and gives one of five: a jewel for a coin, an arrowhead, 2 tablets, a coin and a compass, or a card. |  | in | logic-test.js F3 |
+| Four shrines, each used once; several idols in one turn are fine. |  | in | logic-test.js F4 |
+| An item costs coins and goes under your deck. |  | in | logic-test.js G1 |
+| An artifact costs compasses and works at once, without its tablet. |  | in | logic-test.js G2 |
+| Not without the price. |  | in | logic-test.js G3 |
+| Prices 1 to 4, points 1 to 3; every artifact shows a Plane. |  | in | logic-test.js G4 |
+| When a stack is empty its cards are no longer replaced. |  | in | logic-test.js G5 |
+| Letters and notes are free actions; a card without the free sign is your main action. |  | in | logic-test.js H1 |
+| An artifact from your hand costs 1 tablet and is always a main action. |  | in | logic-test.js H2 |
+| Exile takes a card from the hand or the play area for good; Dread returns to the supply. |  | in | logic-test.js H3 |
+| A fear tile can be exiled in place of a card. |  | in | logic-test.js H4 |
+| Use up a card: it goes to the play area without effect, then you get the reward. |  | in | logic-test.js H5 |
+| A card that exiles itself leaves the game. |  | in | logic-test.js H6 |
+| Pick two of four: two different ones. |  | in | logic-test.js H7 |
+| Relocate: an explorer on the board moves to a free place without a trip and uses it. |  | in | logic-test.js H8 |
+| Use the goods of places without going there, also when a rival stands there. |  | in | logic-test.js H9 |
+| Beat a guardian for nothing: only where you stand (the trap: also where nobody stands). |  | in | logic-test.js H10 |
+| Buy cheaper: the price never drops below nothing. |  | in | logic-test.js H11 |
+| You pay the bridge you cross. Prices, step by step. |  | in | logic-test.js I1 |
+| You only reach stones joined to yours: from the right stone of step 1 only the right one of step 2. |  | in | logic-test.js I2 |
+| The notebook never passes the magnifier; the same step is fine. |  | in | logic-test.js I3 |
+| The magnifier gets a coin on step 1, a compass on steps 2, 3, 4, 5 and 7, a card on step 6. |  | in | logic-test.js I4 |
+| The notebook on steps 5 to 7: 3 compasses, an artifact for nothing, a guardian beaten for nothing. Its points: 0, 1, 2, 4, 6, 8, 10. |  | in | logic-test.js I13 |
+| Travel signs of the ruins on the first side: Jeep, Jeep, Boat, Boat twice; deep ruins two Jeeps or two Boats. |  | in | logic-test.js A15 |
+| The notebook hires a helper on steps 1 and 2 and trains one to gold on steps 3 and 4. |  | in | logic-test.js I5 |
+| Only the first marker on a stone takes its extra; the step effect is for everyone, after the price is paid. |  | in | logic-test.js I6 |
+| Temple by order of arrival: 23, 21, 20, 19 points. |  | in | logic-test.js I7 |
+| On arrival you choose one of the extras waiting there. |  | in | logic-test.js I8 |
+| The notebook cannot enter the temple. |  | in | logic-test.js I9 |
+| In the temple a research action buys a tile: 2 points for a coin and 2 tablets, for a jewel, or for a compass and an arrowhead; 6 for two of these side by side; 11 for all three. |  | in | logic-test.js I10 |
+| A tile leaves its stack; an empty stack sells nothing. |  | in | logic-test.js I11 |
+| Research at a discount counts for steps and for temple tiles. |  | in | logic-test.js I12 |
+| A helper works once a round as a free action, then rests. |  | in | logic-test.js L1 |
+| The buyer is the exception: using him is your main action (1 cheaper, trained 2). |  | in | logic-test.js L2 |
+| A trip sign can pay a helper: a Boot for an arrowhead. |  | in | logic-test.js L3 |
+| Coin or Plane: a helper can bring trip signs for this turn. |  | in | logic-test.js L4 |
+| At most two helpers. |  | in | logic-test.js L5 |
+| A card can use a waiting helper without taking it. |  | in | logic-test.js L6 |
+| Both markers score their last step. |  | in | logic-test.js J1 |
+| Total = climb + temple tiles + idols + empty shrines + guardians + cards - Dread. |  | in | logic-test.js J2 |
+| Goods left over score nothing. |  | in | logic-test.js J3 |
+| Most points win. |  | in | logic-test.js J4 |
+| Tie: first in the temple, then the higher climb, then it stays a tie. |  | in | logic-test.js J5 |
+| After round 5 explorers still come home and take their Dread before the count. |  | in | logic-test.js J6 |
+| You are second: 1 coin and 1 compass, and the crew starts every round. |  | in | logic-test.js K1 |
+| 10 tiles a round: 5 that block a place by its goods, 5 that act. |  | part: tile behaviour partly our reading | logic-test.js K2 |
+| It plays one tile after each of your main actions, and all the rest after you pass. |  | in | logic-test.js K3 |
+| Level = how many of its five acting tiles are the bold ones: 0, 2 or 5. |  | part: the book has bold levels 0 to 5, we offer 0, 2 and 5 | logic-test.js K4 |
+| It scores its marker, temple tiles, guardians, cards and idols (a double idol 2), never Dread. |  | in | logic-test.js K5 |
+| Travel signs of its ruins: Jeep, Jeep, Boat, Boat, Jeep, two Boots, Plane, Boat; deep: two Jeeps, Boot and Plane, Jeep and Boat, two Boats. |  | in | logic-test.js N1 |
+| Prices of its climb, step by step. |  | in | logic-test.js N2 |
+| Its points: magnifier 1, 2, 3, 4, 5, 10, 15, then the temple; notebook 0, 3, 4, 5, 8, 12, 15. |  | in | logic-test.js N3 |
+| Step 4 costs an idol that is not in a shrine; it leaves the game with its 3 points. |  | in | logic-test.js N4 |
+| There the magnifier rescues a helper from a stack of one per player: silver, tired, the others stay in order. |  | in | logic-test.js N5 |
+| Steps 6 and 7 give the magnifier a Dread card in the play area; the notebook draws a card and gets a jewel. |  | in | logic-test.js N6 |
+| On step 7 each marker picks one of 2 extras (3 with 3 or 4 players); only that one goes. |  | in | logic-test.js N7 |
+| Its temple tiles: a compass and 2 tablets | a jewel | a coin and an arrowhead. |  | in | logic-test.js N8 |
+| An item for 3 less: the top card of the item stack can be bought too, also when nothing in the row can. |  | in | logic-test.js P1 |
+| The same for artifacts; if you refuse, the card stays on the stack. |  | in | logic-test.js P2 |
+| Look at the top 3 of your deck, keep one, put one back on top, the rest is played without effect. |  | in | logic-test.js P3 |
+| Draw one or two cards from the bottom of your deck: of two you keep one, the other is played without effect. |  | in | logic-test.js P4 |
+| The item beside the moon marker is dropped, then you take any dropped item for nothing, under your deck. |  | in | logic-test.js P5 |
+| The next hidden ruin of the stack gives its goods and goes to the bottom; no guardian, no idol. |  | in | logic-test.js P6 |
+| The same with a deep ruin, for a compass. |  | in | logic-test.js P7 |
+| Set-up: the start player is chosen by the table (who last travelled somewhere new) |  | ours: the human in seat 1 always starts round 1 |  |
+| Alone: the decision arrow on the next rival tile picks left or right in every tie |  | part: we draw the side at random |  |
+| Alone: rival Dig prefers the higher row |  | part: built in rivalTurn; no own test |  |
+| Alone: rival Discover narrows to one row first (bottom row for deep ruins), then the arrow; level and guardian are shown on the tile; round-5 symbol means no action |  | part: levels and guardian rounds are our schedule |  |
+| Alone: rival Research takes the bonus tile and the top helper of the highest stack; past the temple it takes a 6-point tile |  | part: built in rivalTurn; no own test; on the far shore it also takes a waiting lost explorer |  |
+| Alone: rival Overcome with no guarded ruin of its own researches instead, taking no helper |  | part: built; no own test |  |
+| Alone: rival buys the lowest value card (calm) or highest (bold) |  | part: built; no own test |  |
+| Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones |  | part: built; no own test |  |
+| Player counts 1 to 4 (alone against the rival crew, or 2 to 4) |  | part: all offered on the title; seats and camp blocking tested (A8), no whole-game test listed per count |  |
+
+### The lost scholar (free solo story) (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Solo story chapters | 4 | 0 | missing | BOOK |
+| Story cards and tiles to print | None | 0 | not public: count not found: the official address now redirects to the publisher shop page; a file-share copy did not load; web search gave only the chapter count | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One solo game, no chapters | adds: four chapters played in order, each with its own set-up, goal and special rules | missing |  |
+| Chapter set-ups and goals | replaces: not public: see the note | not public: searched the official campaign address, publisher page, file-share copy, web search; its content was rebuilt as the six-chapter story of x5 |  |
+
+### Three extra cards of 2021 (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Extra card A (first crowdfunding extra) | 1 | 0 | not public: type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | LIST |
+| Extra card B (second crowdfunding extra): a relic that can copy a rival card effect | 1 | 0 | not public: only that one sentence is public; type, price, points, signs not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | FORUM |
+| Extra card C (autumn 2021 fair extra) | 1 | 0 | not public: type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Market decks as in the box | adds: each extra card is shuffled into its deck (item or artifact) | not public: how to add them is not written on the pages read |  |
+
+### Two solo add-ons: crew goals and fierce crew (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Crew goal cards | 5 | 0 | missing | BOOK |
+| Fierce rival tiles (one per action kind) | 5 | 0 | missing: also in the x7 box | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rival has no goals | adds: each round, before your first turn, 3 of 5 goals are laid face up; a goal the rival already met is swapped | missing |  |
+| Rival score | adds: first to meet a goal: you flip it and nothing happens; the rival flips it and takes a 2-point temple tile. Six spare 2-point tiles; three of them change into one 6-point tile when they run out | missing |  |
+| Goals | adds: buy an item; buy an artifact; discover a ruin; move the magnifier; have many figures on the board (rival 3, you 2). Free actions count; one turn can meet several | missing |  |
+| 3 goals per round | adds: options: 2 or 4 goals; or the first goal is worth 4 | missing |  |
+| Calm or bold rival tiles only | replaces: each pair may now be calm, bold or fierce: +1 per bold, +2 per fierce, difficulty 0 to 10 | missing |  |
+| Rival has one marker | adds: rival also gets a notebook | missing |  |
+| Fierce research | replaces: in round 5 the magnifier moves twice (can take two temple tiles) | missing |  |
+| Fierce guardian tile | replaces: after beating a guardian (or researching when none) the rival also moves its notebook, never above the magnifier; the notebook takes bonus tiles and scores | missing |  |
+| Fierce buy | replaces: one tile buys two cards of the shown type: highest and lowest value | missing |  |
+| Fierce discover | replaces: if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack) | missing |  |
+| The two add-ons | combination: may be used alone or together; with both, the notebook does not count for the magnifier goal | missing |  |
+
+### Leaders and two temples (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Item cards | 18 | 0 | missing: functions not public | BOOK |
+| Artifact cards | 12 | 0 | missing: functions not public | BOOK |
+| Ruin tiles level 1 | 5 | 0 | missing: rewards not public | BOOK |
+| Deep ruin tiles level 2 | 3 | 0 | missing: rewards not public | BOOK |
+| Guardian tiles | 5 | 0 | missing: prices and gifts not public | BOOK |
+| Idol tiles (4 spare; needed for the ember track) | 4 | 0 | missing: gifts not public | BOOK |
+| Helper tiles | 3 | 0 | missing: skills not public | BOOK |
+| New card details of this box | 46 | 0 | not public: function of each new card, ruin, guardian, idol and helper is not in the rule book text; searched rule book and web; the hobby database refused access (403) | BOOK |
+| Replacement artifact and replacement digging helper (used with leaders) | 2 | 0 | missing | BOOK |
+| Research overlay board with two new tracks (mimic, ember) | 1 | 0 | missing | BOOK |
+| Leader boards | 6 | 0 | missing | BOOK |
+| Leader starting cards | 24 | 0 | missing | BOOK |
+| Extra figure (marshal) | 1 | 0 | missing | BOOK |
+| Bird marker (hawker) | 1 | 0 | missing | BOOK |
+| Case tile (scholar) | 1 | 0 | missing | BOOK |
+| Snack tokens (rambler) | 3 | 0 | missing | BOOK |
+| Random leader tokens | 6 | 0 | missing | BOOK |
+| Camp tent tiles | 4 | 0 | missing | BOOK |
+| Second moon marker (variant) | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up of helpers: 3 stacks of 4 | replaces: stacks of 5; far shore: 4, 4 and one of 3 to 5 | missing |  |
+| All idols used up in set-up | adds: 4 spare idols (used by the ember track, else boxed) | missing |  |
+| New cards and tiles | adds: are mixed into the base decks at once; no other rule change | missing |  |
+| One digging helper and one key artifact as printed | replaces: with leaders both are swapped for their new printings | missing |  |
+| Same deck and board for all | replaces: each player takes a leader (pick freely or draw); own board and 4 starting cards plus the usual 2 Dread; any colour; turn order and starting goods as usual | missing |  |
+| 4 idol slots, filled from the left, five gifts | replaces: leader slots have a blue kind with one extra gift per leader (only in blue slots); slots may be used in any order; the five old gifts work in every slot | missing |  |
+| Marshal: set-up | exception: 3 figures. Empty-slot values 1,2,3,4; blue gift: coin-or-compass side shows compass plus Plane sign | missing |  |
+| Marshal: camp action | adds: main action once a round: put a free figure on the camp space and use the silver side of a helper still in supply; that figure counts for nothing else and cannot be moved; home at round end | missing |  |
+| Marshal: cards | replaces: coin card (car sign); trip card: a compass, or pay 1 coin for two Plane signs (car or plane sign as printed); radio card (free): 1 figure placed coin, 2 coin or compass, 3 coin or compass or tablet, none = cannot be played; hidden-dread card: -2 points, no effect, when exiled gain a Dread card to play area and a compass | missing |  |
+| Hawker: bird track | adds: bird marker starts on the first space and moves 1 at the start of every round, also round 1; also by 2 starting cards, the blue gift (compass + bird), or instead of a guardian gift; stays at the last space | missing |  |
+| Hawker: calling the bird back | adds: any turn take the reward of its space or any earlier one, bird goes to start; early rewards are free actions; the two ruin rewards (use any found level 1 / level 2 ruin, even occupied) are main actions; not reset at round end; from the last reward choose any of the first three | missing |  |
+| Hawker: cards | replaces: coin card; compass or bird +1; bond card (free) by guardians beaten: 0 coin, 1+ coin or exile, 3+ coin or exile or third option (bird and coin); tracking: compass, and if you discover this turn draw 2 guardians keep 1, other to the bottom | missing |  |
+| Patron: set-up | exception: coins on rounds II to V of the row; a delivery card starts in hand, then draw 4 | missing |  |
+| Patron: income | adds: at the start of rounds II-V after drawing, take that round's coin | missing |  |
+| Patron: delivery card | exception: when you buy or gain an item it goes to your hand; never in the deck; back in hand at each round start even from exile | missing |  |
+| Patron: cards | replaces: coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ any of three (the third shown on the card: a discounted buy) | missing |  |
+| Scholar: own artifact shelf | adds: 3 artifacts from the deck face up beside the board; any artifact buy may take from the row or the shelf | missing |  |
+| Scholar: shelf refill | adds: first time the shelf is empty: 1 compass to the case and 3 new artifacts; only once | missing |  |
+| Scholar: case | adds: case compasses only buy artifacts; case tablets only pay the use-from-hand price of an artifact; round II, IV give a compass, III, V a tablet to the case | missing |  |
+| Scholar: cards | replaces: coin; compass or case-resource/exile option; compass and may swap a shelf artifact with a row one; language card by artifacts in play area (not shelf): 0 coin, 1 coin or case compass, 2+ all three | missing |  |
+| Rambler: one figure | replaces: only 1 figure and 3 snack tokens: 2 on the board, the third arrives in round III | missing |  |
+| Rambler: reuse | exception: spend a snack to send the placed figure to another ruin: pay the snack price (none, 1 coin or 1 compass) and the usual trip; the left site keeps the snack; you may never return there; others ignore it; leaving a guarded site this way gives no Dread; snacks come back at round end; not used for relocate effects | missing |  |
+| Rambler: cards | replaces: coin; compass or (snack on card) use a ruin; coin or (snack on card) tablet plus the gift of an idol on an undiscovered site; scouting: compass, and on discovery draw 2 ruin tiles keep 1, other to the bottom | missing |  |
+| Seer: extra Dread | adds: after every draw-up add a Dread card to hand (6 cards); skipped if the deck is empty | missing |  |
+| Exiled Dread returns to the supply | replaces: the Seer keeps exiled Dread (also fear tiles) in a ritual pile: no minus points | missing |  |
+| Seer: rituals | adds: return 2 Dread: coin and compass; 3: buy an artifact 3 compasses cheaper; 4: beat your guardian for free. Ritual via card effect or blue gift is a main action, not free | missing |  |
+| Seer: 4 idol slots | exception: 5 slots with values 1,2,2,3,4; the first and the blue 2 give a Dread card when used (an exile gift may remove it at once) | missing |  |
+| Seer: cards | replaces: four cards, each with a travel/compass or coin side, an exile side, or exile-this-card to perform a ritual (only if the pile can pay); the fourth also lets a discovery this turn swap the idol gift for an exile | missing |  |
+| Temple of the near or far board | replaces: mimic track overlay, either board side (far side advised): all bonus tiles are secret stacks (one per player), chooser picks one; a second from the same stack is possible by the notebook | missing |  |
+| Research track | replaces: mimic: one space holds a face-up artifact of price exactly 3 compasses (redraw until found); only the magnifier goes there, may use it free when arriving; notebook takes the other path even above; nobody can buy it; its row rewards include: use a supply helper then put it under its stack; new silver helper or upgrade; use any found level 1 ruin; refresh two helpers | missing |  |
+| Temple reachable only at the top | adds: new tracks: one row below the temple you may research-buy a 6 or 2 tile, two rows below a 2 tile; 11 only from the temple | missing |  |
+| Research costs are goods | adds: some steps also cost travel signs | missing |  |
+| Track | adds: ember: a face-down guardian bars a row; revealed when any magnifier reaches it; nobody passes until beaten; a research marker there counts as a figure (pay as main action, or card effects; not guardian-moving effects); round end: 1 Dread per own marker beside it unbeaten | missing |  |
+| Track | replaces: ember rewards: use any empty level 1 ruin then destroy it and its guardian and put a spare idol there (rediscoverable); one row gives 2 Dread; one gives coin or compass; some idol costs; temple arrival points 28, 26, 25, 24 | missing |  |
+| Mimic and ember track numbers | replaces: row prices, row points and tile places are printed only as pictures (book p.19-20): transcribe before building; ember picture is readable, mimic board is not shown large | not public: rule book pictures; web search |  |
+| At round end exile 1 item and 1 artifact beside the moon marker | replaces: variant second marker: exile 2 and 2 | missing |  |
+| Alone: rival idols | adds: a new idol kind counts 3 for the rival too | missing |  |
+| Alone: ember track | exception: rival does not reveal the guardian; its Overcome tile beats the temple guardian first of all; its research passes it | missing |  |
+| With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | missing |  |
+| Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | missing |  |
+
+### The second story and two more temples (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Item cards | 21 | 0 | missing: functions mostly not public | BOOK |
+| Artifact cards | 13 | 0 | missing: functions mostly not public | BOOK |
+| Guardian tiles | 3 | 0 | missing: two are birds used in story chapter 1 | BOOK |
+| Helper tiles | 4 | 0 | missing | BOOK |
+| Idol tiles | 8 | 0 | missing | BOOK |
+| Ruin tiles level 1 that draw encounter cards | 4 | 0 | missing | BOOK |
+| Deep ruin tile that draws an encounter card | 1 | 0 | missing | BOOK |
+| Research overlay board with two tracks (cascade, root) | 1 | 0 | missing | BOOK |
+| Waterfall tiles (cascade prices) | 2 | 0 | missing | BOOK |
+| Encounter cards (6 story decks: 10, 10, 8, 10, 10, 8) | 56 | 0 | missing | BOOK |
+| Function of the new cards, helpers, idols, guardians and encounters | None | 0 | not public: rule book and story book give names and a few notes only; web search found no list; the hobby database refused access (403) | BOOK |
+| Leader boards (reporter, tinkerer) | 2 | 0 | missing | BOOK |
+| Leader starting cards | 8 | 0 | missing | BOOK |
+| Monkey helper of the tinkerer | 1 | 0 | missing | BOOK |
+| Gold cogs | 8 | 0 | missing | BOOK |
+| Newspaper tiles | 4 | 0 | missing | BOOK |
+| Article tokens | 15 | 0 | missing | BOOK |
+| Random leader tokens | 2 | 0 | missing | BOOK |
+| Story: message birds | 2 | 0 | missing | BOOK |
+| Story: chapter overview cards (solo and two-player) | 12 | 0 | missing | BOOK |
+| Story: rival figures in red | 4 | 0 | missing | BOOK |
+| Story: score sheet pad | 1 | 0 | missing | BOOK |
+| Story: fog / tide tile | 1 | 0 | missing | BOOK |
+| Story: track reward overlay tiles | None | 0 | not public: shown in the component picture without a number; chapters 2 and 4 use one each | BOOK |
+| Story: achievement cards (3 per chapter, among the new cards) | 18 | 0 | missing | BOOK |
+| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| New cards and tiles | adds: for a standard game mix all into the base decks (1 to 4 players); they stay usable for the story | missing |  |
+| Ruin stacks | adds: 5 new ruin tiles make you draw from an encounter deck: choose the left effect now or keep the card for the right effect (free action if marked, else your main action), then discard; story marks have no effect in a standard game; chapter 6 cards are story only | missing |  |
+| New idols | adds: mixed with the old ones; needed for the root track; one gift: take a 2-point temple tile free (nothing if none) | missing |  |
+| Leaders | adds: two more leaders, combinable with x4 leaders; without x4 two simple leaders (panner: base deck with a pan and a hat card; walker: with boots and a watch card, base board) fill 3 to 4 players | missing |  |
+| Notebook never above the magnifier | exception: Reporter: may be one row higher; notebook starts on top | missing |  |
+| Reporter: articles | adds: one article token under each level 1 and deep ruin space; 2 (two players: 3) feature articles on the board; write = free action: pay one of the site trip signs while standing there; feature articles only by the investigate card | missing |  |
+| Reporter: newspapers | adds: draw 2 of 4 tiles, random side; spend a written article on an action (free or main as marked), each once; rows fill top down; a full row of 4 articles opens a blue idol slot (values 2,3,4) | missing |  |
+| Reporter: cards | replaces: coin and may move a top supply helper under its stack; reporting by written articles: 0-1 coin, 2+ coin or tablet, 5+ coin and tablet; a compass card; investigate: compass and may pay a sign to write a feature. Blue gift: tablet and Plane sign | missing |  |
+| Tinkerer: wheel | adds: wheel with 4 fixed silver cogs and 4 empty gold places; silver turn = rotate 90 degrees, pick 1 of the 2 silver effects on the right; gold turn = rotate, then if the right gold place is filled use that gold cog or both neighbouring silver ones, else one silver | missing |  |
+| Tinkerer: gold cogs | adds: 8 cogs in 4 pairs; 3 pairs on rounds I, III, V (pick 1, place in any empty place, box the other), 1 pair for the teamwork card | missing |  |
+| Tinkerer: monkey helper | exception: joins at round III; may make 3 helpers; refreshable but never exchanged or dropped | missing |  |
+| Tinkerer: cards | replaces: tinkering by gold cogs: 1 coin; 2 adds silver turn; 3+ adds gold turn; other 3 cards include a teamwork card that adds a spare cog; blue gift: coin, compass, silver turn (values 1,2,3,4) | missing |  |
+| Draw from the top | adds: new effect: draw from the bottom of your deck | missing |  |
+| Cascade track | adds: shortcut bridge straight to the temple, paid with an unused idol | missing |  |
+| Cascade track | adds: one level 1 ruin tile per player lies face down on a hidden space: only the magnifier goes there, looks, uses one, puts it under the stack; notebook goes around (may pass it); solo: rival discards the top one | missing |  |
+| Cascade track | replaces: two waterfall tiles cover two prices; each time the space above is researched the tile slides, changing the price; temple arrival 20, 18, 17, 16 | missing |  |
+| Root track | adds: two stacks of 1 idol per player face down; a notebook arriving picks one, gains gift and idol | missing |  |
+| Root track | adds: two idol chambers: a magnifier arriving may put an unused idol on a free slot for its reward, else loses the chance; extra temple-tile rows before the top; one price exiles an artifact; rewards include refresh a used guardian, use an undiscovered idol gift, discounted item then bottom draw; arrival 27, 25, 24, 23 | missing |  |
+| Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | not public: text of the book has no numbers |  |
+| Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | missing |  |
+| Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | missing |  |
+| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | missing |  |
+| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | missing |  |
+| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing |  |
+| Story: achievements and paths | adds: 3 achievement cards per chapter go on top of your deck when earned; story marks from encounters and achievements are filled on 3 paths; reaching a point gives a card at the bottom of the next chapter deck | missing |  |
+| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | missing |  |
+| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | missing |  |
+| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | missing |  |
+| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | missing |  |
+| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | missing |  |
+| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | missing |  |
+| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | missing |  |
+
+### Extra card of 2024 (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Extra card D (2024 fair extra): retrieves a placed explorer | 1 | 0 | not public: price, points, signs, type and exact function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Market decks as in the box | adds: shuffled into its deck | not public: not written on the pages read |  |
+
+### Night and day temples (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-sided island board (night temple / day temple), larger | 1 | 0 | missing | BOOK |
+| Ruin tiles level 1 | 2 | 0 | missing: rewards not public | BOOK |
+| Deep ruin tiles level 2 | 2 | 0 | missing: rewards not public | BOOK |
+| Guardian tiles | 4 | 0 | missing: prices and gifts not public | BOOK |
+| Helper tiles | 8 | 0 | missing: skills not public | BOOK |
+| Idol tiles | 10 | 0 | missing: gifts not public | BOOK |
+| Day temple tiles (1, 5, 10 points) | 24 | 0 | missing | BOOK |
+| Research bonus tiles | 6 | 0 | missing | BOOK |
+| Lantern markers | 4 | 0 | missing | BOOK |
+| Dark tablets | 28 | 0 | missing | BOOK |
+| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 0 | missing | BOOK |
+| Crew goal cards (from x3) | 5 | 0 | missing | BOOK |
+| Card dividers | 4 | 0 | missing: storage only | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base island board | replaces: replaced by the new board; old board stays in the box; new tracks are not to be used with x4 or x5 track overlays; made for leaders, hard without | missing |  |
+| Night: tablets | adds: 1 dark tablet per player on each dark supply space | missing |  |
+| Gaining a tablet | adds: dark tablet from the leftmost filled space, else a normal one; works as a tablet; spent ones refill right to left | missing |  |
+| Night: four ruins with a dark effect | adds: after digging, relocating or discovering there with a figure you may take it (not on remote activation) | missing |  |
+| Night: altars | adds: 5 altar places for artifacts; main action: with a dark tablet and a marker above the altar, pay the tablet under it: empty altar takes a row (or scholar shelf) artifact, may use it at once; filled altar uses its artifact; max 3 per player per altar | missing |  |
+| Night scoring | adds: unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points | missing |  |
+| Night supply values | adds: the points per supply space and per altar are printed on the board only | not public: rule book example shows -3/-4 and 2/3 only |  |
+| Temple tiles as in the box | replaces: day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players) | missing |  |
+| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more | missing |  |
+| All new idols usable | removes: day: two x5 idol kinds are removed | missing |  |
+| Day: secret passages | adds: 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player | missing |  |
+| Day: buying tiles | replaces: a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing | missing |  |
+| Day: tile power | adds: two day tiles make an extra idol slot (five normal gifts only, no minus points) | missing |  |
+| Temple arrival and rows | replaces: day scores the magnifier, notebook and lantern positions; tie: research plus tile points; row numbers on the board only | missing |  |
+| Day and night numbers | replaces: all track prices and points are on the board; not in the rule book text | not public: rule book mirror, publisher page |  |
+| Solo night | adds: one extra rival tile (11 in all): invoke the highest filled altar and/or put a row artifact (arrow) on the lowest empty altar below its magnifier; no minus points but majority points; 2-player set-up | missing |  |
+| Solo day | adds: one extra rival tile: takes the lowest temple tile on the track (1: then magnifier +1; 5: take; 10: first marks it and moves 2, later takes); enters a passage when arrow and position allow and then moves a lantern | missing |  |
+| Solo add-ons of x3 | combination: in this box; with the day temple, spare base tiles are needed for goal rewards; rambler snacks count as figures | missing |  |
+| With x4 / x5 | combination: leaders and new cards combine; track overlays do not (at own risk); Scholar may use the shelf on altars | missing |  |
 
 
 ## wildhaven
@@ -5076,3 +7212,734 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | 12 waymark cards per land | adds: up to 3 more join each pile | missing: 14 of 15 built |  |
+
+
+## nebula-aces
+
+### The base game (2012, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box (1 heavy fighter, 2 light fighters) | 3 | 3 | in: logic-test.js R10-R11; core duel in data.js | LIST |
+| Ship classes | 2 | 2 | in: stats, actions, dials match the list; logic-test.js R10, R11, R13, R14 | LIST |
+| Maneuver dials (physical; 2 kinds) | 3 | 3 | in: digital: one dial per ship; logic-test.js R13, R14 | FORUM |
+| Pilot cards (10 different) | 13 | 13 | in: 10 different, copies are unlimited in the game; logic-test.js R12 | LIST |
+| Upgrade cards | 5 | 5 | in: logic-test.js R118-R124 | LIST |
+| Damage cards (14 kinds) | 33 | 33 | part: count, names by function and Ship/Pilot traits match (logic-test.js R15); the blinding Pilot card differs, see rules | LIST |
+| Maneuver templates (straight 1-5, bank 1-3, turn 1-3) | 11 | 11 | in: drawn by the engine; logic-test.js R22-R25 | FORUM |
+| Range ruler | 1 | 1 | in: logic-test.js R55-R56 | BOOK |
+| Attack dice (3 hit, 1 crit, 2 focus, 2 blank) | 3 | 3 | in: faces logic-test.js R62; digital, no dice shortage | FORUM |
+| Defence dice (3 evade, 2 focus, 3 blank) | 3 | 3 | in: logic-test.js R62 | FORUM |
+| Asteroid obstacles placed per game | 6 | 6 | in: logic-test.js R5 | BOOK |
+| Ship tokens, ID tokens, pegs, bases | not public | 0 | not public: forum lists disagree or omit counts; searched forum archive, fan wiki (blocked), web search | FORUM |
+| Focus, evade, stress, lock, shield, critical and mission tokens (counts) | not public | 0 | not public: same search; digital tokens are unlimited here | FORUM |
+| Missions of the core booklet | 3 | 3 | in: missions-test.js | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Play area 3 ft square; small base, range bands |  | in | logic-test.js R1 |
+| Squad cost is pilots plus upgrades; 100 points standard |  | in | logic-test.js R2 |
+| Upgrade slots, unique names once per squad, one faction per squad |  | in | unit.js (unique character pilot+crew) |
+| Initiative: lower total has it |  | part: the later reference lets the lower player CHOOSE who has it | logic-test.js R3 |
+| Initiative tie: an attack die decides who chooses |  | ours: owner decision W391: second-named side, no die | logic-test.js R4 |
+| Six obstacles, players in turn, beyond range 1 of each other and range 1-2 of edges |  | in | logic-test.js R5, R6 |
+| After the obstacles the player without initiative chooses the edge |  | part: not seen in our set-up; not checked |  |
+| Deploy in ascending pilot skill within range 1 of own edge |  | in | logic-test.js R7, R8 |
+| Shields set to shield value, no tokens at start |  | in | logic-test.js R9 |
+| Planning: one secret dial per ship |  | in | logic-test.js R16, R17 |
+| Activation ascending pilot skill, initiative breaks ties |  | in | logic-test.js R18, R19 |
+| Move, then stress check, then one action |  | in | logic-test.js R20, R21, R28-R30 |
+| Straight, bank, turn, K-turn movement |  | in | logic-test.js R22-R27 |
+| Stressed ship with a red maneuver: opponent picks a non-red one |  | in | logic-test.js R31 |
+| Stressed ship: no actions, not even free ones |  | in | logic-test.js R32, R33 |
+| Harder difficulty wins when two effects conflict |  | part: Adrenaline overrides after other colour changes; no test |  |
+| Overlap: back along the template, touch, skip action, no rotation on K-turn |  | in | logic-test.js R34-R36 |
+| Free actions remain possible after an overlap or an asteroid |  | part: not tested |  |
+| Touching ships cannot attack each other |  | in | logic-test.js R37 |
+| Leaving the play area destroys the ship |  | in | logic-test.js R38, R39 |
+| Asteroid: skip action, roll 1 die; no attack while on it |  | in | logic-test.js R41, R43, R44 |
+| Several obstacles overlapped: each one has its effect |  | part: ours rolls one die per maneuver; the later reference applies every obstacle in order | logic-test.js R42 |
+| Actions: focus, evade, lock at range 1-3, one lock at a time |  | in | logic-test.js R45-R49 |
+| Barrel roll with straight-1; not onto ships or off the table |  | in | logic-test.js R50, R51 |
+| Barrel roll or boost may not cross an obstacle |  | part: poseFree not asserted against rocks by a test |  |
+| Each action once per round, only those on the action bar |  | in | logic-test.js R53, R54 |
+| Range measured closest point to closest point, inside arc |  | in | logic-test.js R55-R59 |
+| Combat descending pilot skill, one attack each |  | in | logic-test.js R78, R79, R104 |
+| Simultaneous attack at equal pilot skill |  | in | logic-test.js R105, R106 |
+| Attack dice = weapon value, range 1 +1 attack, range 3 +1 defence, primary only |  | in | logic-test.js R63-R67 |
+| Defender modifies attack dice first, attacker modifies defence dice first |  | part: order in code, no test |  |
+| Focus, evade, lock spending; a die rerolls once |  | in | logic-test.js R68-R72 |
+| Evades cancel hits before crits; hit if anything remains |  | in | logic-test.js R73, R76 |
+| Obstructed attack +1 defence die |  | in | logic-test.js R77 |
+| Shields first, then facedown / faceup cards; destroyed at hull |  | in | logic-test.js R74, R75, R81-R86 |
+| Empty damage deck reshuffles the discard pile |  | in | logic-test.js R87 |
+| Damage card effects (13 kinds) |  | part: blinding card: published core card = roll no attack dice on the next attack; ours only forbids modifying | logic-test.js R88-R103 |
+| End phase removes focus and evade; stress, locks, damage stay |  | in | logic-test.js R107-R109 |
+| Win by destroying every enemy ship |  | in | logic-test.js R110, R112 |
+| Both last ships destroyed in one round |  | part: ours gives it to initiative; the later reference says draw | logic-test.js R111 |
+| Core pilot abilities (5) |  | part: the protector ability lacks the later once-per-game limit of the current card | logic-test.js R113-R117 |
+| Core upgrade functions (5) |  | in | logic-test.js R118-R124 |
+| Missions: three scenarios with own objectives |  | in | missions-test.js |
+| Optional: teams of players, each plans own ships |  | part: two against two on one screen only; no online teams; no test named |  |
+| Optional: round or time limit, score by destroyed points, tie = draw |  | part: timed 20 min option exists; round limit not offered; no test |  |
+| Player counts: 2, or two teams |  | part: solo against computer and hot seat; teams as above |  |
+
+### Wave 1 (2012, on by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Anvil, Talon Prime | 2 | 2 | part: number and values match the list; no test | LIST |
+| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
+| New maneuver dials (one kind per new class) | 2 | 2 | part: number and values match the list; no test | LIST |
+| New pilot cards, Lancer | 2 | 2 | part: number and values match the list; no test | LIST |
+| New pilot cards, Anvil | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Talon | 3 | 3 | part: number and values match the list; no test | LIST |
+| New pilot cards, Talon Prime | 4 | 4 | part: number and values match the list; no test | LIST |
+| New turret upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New mech upgrade cards | 4 | 4 | part: number and values match the list; no test | LIST |
+| New talent upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
+| New missile upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 23 | part: ours holds each card once; no test | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Secondary weapons fire in the front arc | exception: turret upgrades may fire in any direction | part: built; no test named |  |
+| Ionised ship: white straight 1, then may act and attack as normal | adds: ion weapons put this token on ships; large ships need 2 | part: ours takes away the action (logic-test.js R125 asserts that); rules reference keeps actions and attack |  |
+| Primary weapons only get range dice | adds: missiles and torpedoes: discard on use, some need a lock or focus | part: built; torpedo only tested (R118, R119) |  |
+
+### Wave 2 (2013, on by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Needle, Longhaul, Razor, Warden | 4 | 4 | part: number and values match the list; no test | LIST |
+| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Razor | 6 | 6 | part: number and values match the list; no test | LIST |
+| New pilot cards, Needle | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Longhaul | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Warden | 4 | 4 | part: number and values match the list; no test | LIST |
+| New talent upgrade cards | 7 | 7 | part: number and values match the list; no test | LIST |
+| New missile upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New crew upgrade cards | 6 | 6 | part: number and values match the list; no test | LIST |
+| New cannon upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New bomb upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New title upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New modification upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 52 | 42 | part: ours holds each card once; no test | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Small ships only | adds: large ships: 80 mm base, two ion tokens to ionise (R126), barrel roll with the long side, may overhang the set-up band | part: ion and roll built (R126, unit.js); set-up overhang not checked |  |
+| Primary weapon needs the front arc | exception: turret primary: any direction; secondary weapons still need the arc | part: built; logic-test.js R60 |  |
+| Front arc only | adds: rear auxiliary arc for the primary weapon only | part: built; logic-test.js R61 |  |
+| Actions on the bar | adds: boost: straight 1 or bank 1 (logic-test.js R52) | part: built; obstacle/table-edge limits not tested |  |
+| No dropped tokens | adds: bombs and mines dropped behind with straight-1; at most one bomb a round; some detonate at end of Activation, mines on overlap | part: built; one-per-round not tested |  |
+| Upgrades only in printed slots | adds: 1 modification per ship without a slot; 1 title; size and ship restrictions | part: built (unit.js: title adds slot) |  |
+| One-person ships | adds: crew upgrades; some unique crew share a pilot name | part: built (unit.js) |  |
+
+### Wave 3 (2013, on by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Kestrel, Herald, Keel, Talon Maul | 4 | 4 | part: number and values match the list; no test | LIST |
+| Ship models in the box set | 4 | 4 | part: digital: classes are built; no test | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Keel | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Kestrel | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Talon Maul | 4 | 4 | part: number and values match the list; no test | LIST |
+| New pilot cards, Herald | 4 | 4 | part: number and values match the list; no test | LIST |
+| New torpedo upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New cannon upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New system upgrade cards | 3 | 3 | part: number and values match the list; no test | LIST |
+| New turret upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New crew upgrade cards | 7 | 7 | part: number and values match the list; no test | LIST |
+| New bomb upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New talent upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| New title upgrade cards | 2 | 2 | part: number and values match the list; no test | LIST |
+| New modification upgrade cards | 1 | 1 | part: number and values match the list; no test | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 44 | 34 | part: ours holds each card once; no test | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No system slot | adds: system and cannon slots appear | part: built; no test per card |  |
+| Every ship moves | adds: stationary speed-0 maneuver counts as a maneuver; needs no template | part: in the shuttle dial; no test |  |
+| Lock range 1-3 | exception: one title locks any enemy on the table | part: built; no test |  |
+
+### Armada aces pack (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Razor | 5 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 2 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 20 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 1 modification per ship | exception: one title allows 2 different modifications on its ship (pilot skill above 4) | missing |  |
+
+### Large ship: transport (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Ox transport | 1 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Ox transport | 1 | 0 | missing | LIST |
+| New pilot cards, Lancer | 4 | 0 | missing | LIST |
+| New cargo upgrade cards | 9 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New mech upgrade cards | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 4 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 31 | 0 | missing | LIST |
+| Transport damage decks fore and aft | 20 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Standard play 100 points, small and large ships | adds: Epic play: 300 points, huge ships allowed, 6 x 3 ft table, at most 5 epic points | missing |  |
+| Activation: all ships by pilot skill | exception: huge ships activate after all small and large ships | missing |  |
+| Normal templates, dial gives bearing and difficulty | adds: huge template for straight and bank; dial also shows energy gained | missing |  |
+| No energy | adds: huge ships gain, allocate and use energy each activation; limited per card | missing |  |
+| Actions focus, evade, lock and so on | adds: recover (energy into shields), reinforce fore or aft (+1 E, removed in End phase), coordinate (friend at R1-2 does a free action), jam (enemy at R1-2 is filled up to 2 stress) | missing |  |
+| Tokens affect every ship | exception: huge ships ignore focus, evade, stress; ion lowers next energy gain by 1 each; no free actions; agility 0 | missing |  |
+| A ship is one target | replaces: huge ship: target one section, centre-to-centre line may not cross the middle line; lock names a section | missing |  |
+| Range 1-3 | adds: ruler extended to 4 and 5 (defender +2, +3 dice for primary) | missing |  |
+| One attack per round | replaces: huge ship: primary once and each secondary weapon once | missing |  |
+| Overlapping ships stop | replaces: a huge ship destroys small/large ships it ends on (then 1 die per small, 2 per large against its fore); two huge ships each take a faceup card | missing |  |
+| Asteroid: skip action, 1 die | replaces: huge ship takes 1 faceup card and removes the obstacle | missing |  |
+| One damage deck | replaces: each huge ship section has its own damage deck (20 cards in this box) | missing |  |
+| One copy of a card may be doubled | adds: Limited trait: one per ship | missing |  |
+| Obstacles are asteroids | adds: optional: a huge ship token as one big obstacle instead of 3 asteroids | missing |  |
+
+### Large ship: frigate (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Bastion frigate, fore, Bastion frigate, aft | 2 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Bastion frigate, fore | 1 | 0 | missing | LIST |
+| New pilot cards, Bastion frigate, aft | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 6 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 2 | 0 | missing | LIST |
+| New cargo upgrade cards | 1 | 0 | missing | LIST |
+| New team upgrade cards | 3 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 26 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One ship card | adds: a huge ship may have two cards, fore and aft, each with slots, energy, damage and its own action | missing |  |
+| One action per activation | replaces: two-card ship: one action from fore, then one from aft | missing |  |
+| Destroyed at hull | replaces: a section at hull is crippled (card flipped, fewer slots, cannot be targeted); ship lost when both are | missing |  |
+| Primary range 1-3 | exception: this primary works at R3-5 only, four side arcs | missing |  |
+
+### Wave 4 (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Midge, Trident, Heron, Shade | 4 | 0 | missing | LIST |
+| Ship models in the box set | 4 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Midge | 4 | 0 | missing | LIST |
+| New pilot cards, Trident | 4 | 0 | missing | LIST |
+| New pilot cards, Heron | 4 | 0 | missing | LIST |
+| New pilot cards, Shade | 4 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 4 | 0 | missing | LIST |
+| New mech upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 36 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No cloak | adds: cloak action: 1 token, +2 agility, no attacks; token stays through End phase | missing |  |
+| Activation starts with the lowest skill dial | adds: before it, each cloaked ship may decloak: barrel roll or boost with straight-2; not a maneuver; allowed while stressed; not onto ships, obstacles or off table | missing |  |
+| Ion weapon gives 1 ion token | exception: ion missile gives 2 | missing |  |
+
+### Compact aces pack (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Needle | 2 | 0 | missing | LIST |
+| New pilot cards, Keel | 2 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Upgrades cost 0 or more | adds: negative-cost upgrade lowers squad total | missing |  |
+| Pilot skill from the card | exception: a system sets skill 0 in Activation; latest effect wins | missing |  |
+
+### Wave 5 (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Drifter, Anvilhead | 2 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Drifter | 4 | 0 | missing | LIST |
+| New pilot cards, Anvilhead | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 7 | 0 | missing | LIST |
+| New talent upgrade cards | 4 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 34 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Obstacles affect every ship | exception: some cards ignore obstacles or shoot from on them | missing |  |
+| Large ships block nothing | exception: a modification lets a large ship obstruct | missing |  |
+
+### Wave 6 (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Adder, Gnat, Reaver drone | 3 | 0 | missing | LIST |
+| Ship models in the box set | 6 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
+| New pilot cards, Warden | 4 | 0 | missing | LIST |
+| New pilot cards, Adder | 4 | 0 | missing | LIST |
+| New pilot cards, Midge | 4 | 0 | missing | LIST |
+| New pilot cards, Gnat | 4 | 0 | missing | LIST |
+| New pilot cards, Reaver drone | 4 | 0 | missing | LIST |
+| New pilot cards, Anvil | 4 | 0 | missing | LIST |
+| New pilot cards, Kestrel | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 4 | 0 | missing | LIST |
+| New talent upgrade cards | 2 | 0 | missing | LIST |
+| New salvaged mech upgrade cards | 5 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 77 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Two factions | adds: third faction; a squad still takes one faction; mirror matches allowed | missing |  |
+| Mech slot | adds: salvaged mech and illicit slots | missing |  |
+| Bearings: straight, bank, turn, K-turn | adds: loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship | missing |  |
+
+### Large ship: raider frigate (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft | 2 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Talon Prime | 4 | 0 | missing | LIST |
+| New pilot cards, Marauder frigate, fore | 1 | 0 | missing | LIST |
+| New pilot cards, Marauder frigate, aft | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 5 | 0 | missing | LIST |
+| New title upgrade cards | 4 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Epic ships of one faction | adds: the second faction gets a huge ship; its deck is in the box | missing |  |
+
+### Wave 7 (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Barge, Jackal, Mule, Bulwark | 4 | 0 | missing | LIST |
+| Ship models in the box set | 4 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Barge | 4 | 0 | missing | LIST |
+| New pilot cards, Midge | 1 | 0 | missing | LIST |
+| New pilot cards, Jackal | 4 | 0 | missing | LIST |
+| New pilot cards, Mule | 4 | 0 | missing | LIST |
+| New pilot cards, Bulwark | 4 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 2 | 0 | missing | LIST |
+| New bomb upgrade cards | 3 | 0 | missing | LIST |
+| New torpedo upgrade cards | 2 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 4 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 53 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Attack every round | adds: weapons-disabled token: no attacks; removed at End phase | missing |  |
+| Actions never move twice | adds: slam: fly another dial maneuver of the same speed as an action, then take weapons-disabled; never as a free action | missing: same-speed limit not confirmed here: check the card |  |
+| A discarded weapon is gone | adds: ordnance token: spare use on torpedo, missile, bomb | missing |  |
+| Bomb tokens: proton, seismic, mine | adds: new tokens: ion (2 ion at R1), net (1 damage, 2 ion, skip action), scatter mines (3 tokens, 2 attack dice each after erratum) | missing |  |
+| Destroyed ship leaves | exception: one title launches a new small ship from the wreck | missing |  |
+
+### Second core set (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Lancer II, Talon II | 2 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Talon II | 6 | 0 | missing | LIST |
+| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
+| New mech upgrade cards | 2 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New tech upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
+| Replacement damage deck (14 kinds) | 33 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Damage deck of the first core set | replaces: new 33-card deck replaces it; each player uses own deck if two are on the table | missing |  |
+| Two factions of the first core | adds: new sub-factions share their side's squad | missing |  |
+| Bearings as before | adds: half roll: turn template, then turned 90 degrees at the end (180 total); skipped if it cannot avoid a ship | missing |  |
+| No tech slot | adds: tech upgrades | missing |  |
+| Obstacles: asteroids | adds: debris cloud: take 1 stress after stress check; after action roll 1 die, C = 1 crit; may still attack | missing: which box first brought the debris tokens is not confirmed |  |
+
+### Wave 8 (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Homestead, Skiff, Scow, Lurker, Talon Seed | 5 | 0 | missing | LIST |
+| Ship models in the box set | 7 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 5 | 0 | missing | LIST |
+| New pilot cards, Talon II | 3 | 0 | missing | LIST |
+| New pilot cards, Lancer II | 2 | 0 | missing | LIST |
+| New pilot cards, Homestead | 4 | 0 | missing | LIST |
+| New pilot cards, Scow | 4 | 0 | missing | LIST |
+| New pilot cards, Lurker | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Seed | 4 | 0 | missing | LIST |
+| New pilot cards, Skiff | 4 | 0 | missing | LIST |
+| New talent upgrade cards | 6 | 0 | missing | LIST |
+| New tech upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New cannon upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 11 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 2 | 0 | missing | LIST |
+| New mech upgrade cards | 1 | 0 | missing | LIST |
+| New salvaged mech upgrade cards | 2 | 0 | missing | LIST |
+| New bomb upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 83 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No tractor | adds: tractor token: -1 agility each, removed at End phase; on a small ship the opponent may also move it | missing: the move effect (roll or boost by the opponent) not confirmed in a source |  |
+| Every ship deploys separately | adds: docking: a small ship rides a mother ship and is deployed after its maneuver | missing |  |
+| Cloak only on ships with the icon | exception: an illicit upgrade gives cloak, can break at end of round | missing |  |
+| Bomb tokens | adds: thermal token: 1 damage and 1 stress at R1 | missing |  |
+
+### Large ship: brood carrier (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Brood carrier | 1 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Brood carrier | 1 | 0 | missing | LIST |
+| New pilot cards, Talon | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New team upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| New cargo upgrade cards | 3 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 39 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Docking for one small ship | adds: carrier holds up to 4 small ships of one type and deploys 2 a round | missing |  |
+
+### Armada veterans pack (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Talon Maul | 3 | 0 | missing | LIST |
+| New pilot cards, Trident | 3 | 0 | missing | LIST |
+| New title upgrade cards | 3 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Costs positive or small refit | adds: titles with cost -2 that remove slots | missing |  |
+| Lock at R1-3 | replaces: a modification locks only at R3 and beyond | missing |  |
+
+### Wave 9 (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 | 0 | missing | LIST |
+| Ship models in the box set | 4 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Steadfast | 4 | 0 | missing | LIST |
+| New pilot cards, Duelist | 6 | 0 | missing | LIST |
+| New pilot cards, Prowler | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Ops | 4 | 0 | missing | LIST |
+| New title upgrade cards | 4 | 0 | missing | LIST |
+| New mech upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 4 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New tech upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 2 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Turret or fixed rear arc | adds: movable arc in one of four quarters, turned by the rotate-arc action | missing |  |
+| Rear arc on one large ship | adds: rear arcs on small ships | missing |  |
+
+### Compact heroes pack (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
+| New pilot cards, Longhaul | 4 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New tech upgrade cards | 2 | 0 | missing | LIST |
+| New talent upgrade cards | 2 | 0 | missing | LIST |
+| New mech upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Deploy within range 1 of own edge | exception: one pilot deploys anywhere beyond range 3 of enemies | missing |  |
+| Stressed: no actions | exception: a tech allows boost/roll with up to 2 stress | missing |  |
+| Stress check right after the move | replaces: a tech moves it after the action | missing |  |
+
+### Wave 10 (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Tall shuttle, Grappler, Hatchet, Dropship | 4 | 0 | missing | LIST |
+| Ship models in the box set | 5 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
+| New pilot cards, Talon | 4 | 0 | missing | LIST |
+| New pilot cards, Tall shuttle | 4 | 0 | missing | LIST |
+| New pilot cards, Grappler | 4 | 0 | missing | LIST |
+| New pilot cards, Dropship | 4 | 0 | missing | LIST |
+| New pilot cards, Hatchet | 6 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New crew upgrade cards | 12 | 0 | missing | LIST |
+| New talent upgrade cards | 3 | 0 | missing | LIST |
+| New illicit upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| New tech upgrade cards | 2 | 0 | missing | LIST |
+| New condition cards | 4 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 65 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No condition cards | adds: condition cards assigned by a card to any ship, removed as they say | missing |  |
+| Ships move forward | adds: reverse maneuvers (straight and banks) on one dial | missing: how the template is laid: not public (web search) |  |
+| One face per upgrade | adds: two-faced upgrades flipped during play | missing |  |
+| Set-up in own band | exception: some cards place friends anywhere near one ship or change placing order | missing |  |
+| Attack on your turn only | exception: one talent lets an ally spend the lock, one card guesses enemy dials | missing |  |
+
+### Large ship: trader cruiser (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Trader cruiser | 1 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Trader cruiser | 1 | 0 | missing | LIST |
+| New pilot cards, Gnat | 4 | 0 | missing | LIST |
+| New hardpoint upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New title upgrade cards | 4 | 0 | missing | LIST |
+| New cargo upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New team upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
+| Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Bombs are the only dropped tokens | adds: container and cargo tokens | missing: token rules not public (web search) |  |
+| Upgrades fixed after squad building | exception: some crew swap an equipped card during play | missing |  |
+
+### Wave 11 (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
+| New pilot cards, Raptor bomber | 5 | 0 | missing | LIST |
+| New pilot cards, Talon Brute | 4 | 0 | missing | LIST |
+| New pilot cards, Bulldog gunship | 4 | 0 | missing | LIST |
+| New missile upgrade cards | 2 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New turret upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New talent upgrade cards | 3 | 0 | missing | LIST |
+| New bomb upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New salvaged mech upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Reinforce only on huge ships | adds: small ship reinforce: fore or aft, +1 E against attackers on that side until end of round | missing |  |
+| Bomb tokens | adds: bomblet: each ship at R1 rolls 2 attack dice | missing |  |
+| Bombs dropped in play | adds: one system places bombs during set-up | missing |  |
+
+### Outlaw aces pack (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New pilot cards, Jackal | 2 | 0 | missing | LIST |
+| New pilot cards, Adder | 3 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New condition cards | 3 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One title per ship | exception: one title allows a second | missing |  |
+| Own pilot ability | adds: a condition lends ability or skill | missing |  |
+
+### Wave 12 (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
+| New pilot cards, Harbinger gunboat | 4 | 0 | missing | LIST |
+| New pilot cards, Stinger heavy | 4 | 0 | missing | LIST |
+| New pilot cards, Cradle shuttle | 4 | 0 | missing | LIST |
+| New title upgrade cards | 5 | 0 | missing | LIST |
+| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New illicit upgrade cards | 1 | 0 | missing | LIST |
+| New crew upgrade cards | 2 | 0 | missing | LIST |
+| New mech upgrade cards | 2 | 0 | missing | LIST |
+| New missile upgrade cards | 1 | 0 | missing | LIST |
+| New salvaged mech upgrade cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Discarded ordnance stays discarded | adds: reload action: flip discarded torpedo/missile cards back, take weapons-disabled | missing |  |
+| No jam on small ships | adds: jam token: removed together with a focus, evade or own lock the ship has or gets | missing |  |
+| Arcs: primary, rear, movable | adds: bullseye arc for some cards | missing: its width is not public in the sources reached |  |
+| Never attack or lock friends | exception: one mech allows both | missing |  |
+
+### Wave 13 (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Talon Whisper, Heavy bomber | 2 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
+| New pilot cards, Talon Whisper | 4 | 0 | missing | LIST |
+| New pilot cards, Heavy bomber | 4 | 0 | missing | LIST |
+| New bomb upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 0 | missing | LIST |
+| New title upgrade cards | 2 | 0 | missing | LIST |
+| New tech upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 0 | missing | LIST |
+| New talent upgrade cards | 1 | 0 | missing | LIST |
+| New condition cards | 1 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 33 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Bombs dropped behind | exception: launch forward with straight-5 (non-action bombs) | missing |  |
+| At most one of each bomb card effect | adds: a rack title gives 3 spare charges | missing |  |
+| No damage from upkeep | adds: a condition makes bomb hits worse | missing |  |
+
+### Wave 14 (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New ship classes (model, stats): Talon Ferry | 1 | 0 | missing | LIST |
+| Ship models in the box set | 3 | 0 | missing | LIST |
+| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
+| New pilot cards, Lancer | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Ferry | 4 | 0 | missing | LIST |
+| New pilot cards, Dropship | 4 | 0 | missing | LIST |
+| New system upgrade cards | 2 | 0 | missing | LIST |
+| New crew upgrade cards | 6 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 0 | missing | LIST |
+| New modification upgrade cards | 3 | 0 | missing | LIST |
+| New title upgrade cards | 1 | 0 | missing | LIST |
+| New condition cards | 2 | 0 | missing | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 0 | missing | LIST |
+| Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Ship abilities fixed | adds: wing configuration upgrades: flip between open and closed at start of Activation | missing |  |
+| Coordinate and jam on huge or few ships | exception: crew give coordinate; small ships jam | missing |  |
+| Lock stays until replaced | exception: a modification may shed an enemy lock when placed | missing |  |
+
+### Combinations of expansions (2018, off by default): incomplete
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Combination x1+x2 | combination: turret primary ship with turret upgrade: both ignore the arc; large ship needs 2 ion | part: built; R126 |  |
+| Combination x2+x7 | combination: a large ion-immune-to-one ship and 2-token ion missile: ionised at once | missing |  |
+| Combination x7+x14 | combination: tractor lowers agility after the +2 of cloak (all modifiers add up, floor 0) | missing |  |
+| Combination x10+x23 | combination: loop bearings may be turned into half rolls by one pilot only | missing |  |
+| Combination x13+base | combination: use one damage deck: the newer one replaces the first | missing |  |
+| Combination x5/x6/x11/x15/x20 | combination: huge ships only in Epic or missions, never in 100-point play | missing |  |
+| Combination x5+x12 | combination: bombs and huge ships: an effect that hits both sections, the opponent picks one | missing |  |
+| Combination any | combination: a squad never mixes factions; unique names once across pilots and upgrades | part: built for two factions (unit.js) |  |

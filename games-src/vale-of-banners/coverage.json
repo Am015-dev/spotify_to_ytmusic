@@ -1,0 +1,1755 @@
+{
+ "slug": "vale-of-banners",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game (first edition)",
+   "year": 2011,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Hex tiles in all",
+     "published": 164,
+     "ours": 164,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 189"
+    },
+    {
+     "what": "Building tiles (8 kinds x 7; 16 black-backed)",
+     "published": 56,
+     "ours": 56,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 195"
+    },
+    {
+     "what": "Pasture tiles (4 animal kinds x 7; 8 black-backed)",
+     "published": 28,
+     "ours": 28,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 194"
+    },
+    {
+     "what": "Animals shown on each pasture tile (split of 2/3/4 within a kind)",
+     "published": null,
+     "ours": null,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "books say 2 to 4 per tile, the split is not given; ours 2,2,3,3,3,4,4. not public: searched the rule books of three printings and their component pictures"
+    },
+    {
+     "what": "Mine tiles (2 black-backed)",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 191"
+    },
+    {
+     "what": "Barge tiles (6 black-backed)",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 190"
+    },
+    {
+     "what": "Lore tiles, all different (6 black-backed: 7,12,14,15,24,25)",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 193"
+    },
+    {
+     "what": "Keep tiles, start keeps included (2 black-backed)",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 192"
+    },
+    {
+     "what": "Building kinds",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 195"
+    },
+    {
+     "what": "Goods crates (6 kinds x 7)",
+     "published": 42,
+     "ours": 42,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 201"
+    },
+    {
+     "what": "Colour bonus tiles (large and small, 6 colours)",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 203-208"
+    },
+    {
+     "what": "Estate layouts, first edition",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "LIST",
+     "test": "logic-test.js 2-3"
+    },
+    {
+     "what": "Estate layouts, later printings (ten numbered, 1 to 10)",
+     "published": 10,
+     "ours": 9,
+     "state": "part",
+     "source": "BOOK",
+     "note": "tenth layout not built; we follow the first edition"
+    },
+    {
+     "what": "Estate spaces per layout",
+     "published": 37,
+     "ours": 37,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 1"
+    },
+    {
+     "what": "Numbered market stalls",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 21"
+    },
+    {
+     "what": "Back lane spaces (4 players; 4/6 with 2/3)",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 24"
+    },
+    {
+     "what": "Seasons on the board",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 29"
+    },
+    {
+     "what": "Rounds per season",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 28"
+    },
+    {
+     "what": "Storage spaces for tiles per player",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 51"
+    },
+    {
+     "what": "Goods stores per player (kinds held)",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 92"
+    },
+    {
+     "what": "Seat dice (2 x 4) and 1 white die",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 20"
+    },
+    {
+     "what": "Silver coins (supply not limited by rule)",
+     "published": 24,
+     "ours": 24,
+     "state": "in",
+     "source": "BOOK",
+     "note": "ours is an unlimited counter, as the rule allows",
+     "test": "logic-test.js 202"
+    },
+    {
+     "what": "Worker tokens (supply not limited by rule)",
+     "published": 26,
+     "ours": 26,
+     "state": "in",
+     "source": "BOOK",
+     "note": "ours is an unlimited counter, as the rule allows",
+     "test": "logic-test.js 202"
+    },
+    {
+     "what": "Banner (turn order) track",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "space count not written in the books; ours has no upper end, which cannot differ with six barge spaces",
+     "test": "logic-test.js 31"
+    },
+    {
+     "what": "Points track with 100/200 markers",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "what": "Player counts of the box (2, 3, 4)",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js 18-23"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: tiles sorted by back and colour; stalls filled from light backs, back lane from black backs",
+     "state": "in",
+     "test": "logic-test.js 198-199",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: 25 goods crates in 5 stacks of 5, one stack per season",
+     "state": "in",
+     "test": "logic-test.js 25, 27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: each player 1 silver, 3 random goods, a start keep",
+     "state": "in",
+     "test": "logic-test.js 14-17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: workers 1, 2, 3, 4 by starting order; start order random",
+     "state": "in",
+     "test": "logic-test.js 18-19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First game: all on estate 1 (or 2), keep on the middle 6",
+     "state": "in",
+     "test": "logic-test.js 6-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Experienced set-up: each player gets a random estate, chooses a side and the keep space",
+     "state": "part",
+     "test": "logic-test.js 8",
+     "source": "BOOK",
+     "note": "only the first seat chooses estate and keep space; other seats get a random estate and a fixed keep"
+    },
+    {
+     "rule": "Stall colours per space; spaces marked 3 and 4 used only with that many players",
+     "state": "in",
+     "test": "logic-test.js 9-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "3 players: stall 6 keep space holds a mine in seasons 2 and 4",
+     "state": "in",
+     "test": "logic-test.js 11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Season start: unbought tiles removed, stalls and back lane refilled, goods left on stalls stay",
+     "state": "in",
+     "test": "logic-test.js 140-143",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Round: all roll two dice; start player rolls the white die and places the next crate on that stall",
+     "state": "in",
+     "test": "logic-test.js 20, 36-37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The white die cannot be used or changed for an action",
+     "state": "in",
+     "test": "logic-test.js 36, 38-42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn order follows the banner track; same space: top goes first",
+     "state": "in",
+     "test": "logic-test.js 31-34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two dice, two actions, any order, same action twice allowed",
+     "state": "in",
+     "test": "logic-test.js 38-42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Workers change a die by 1 each, 6 and 1 are neighbours, several allowed",
+     "state": "in",
+     "test": "logic-test.js 45-50",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Action: take a tile from the stall of the die into storage",
+     "state": "in",
+     "test": "logic-test.js 43-44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Full storage: discard one older tile first",
+     "state": "in",
+     "test": "logic-test.js 51-54",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Action: place a stored tile on matching colour and number, touching a filled space",
+     "state": "in",
+     "test": "logic-test.js 55-64",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Placed tiles never move",
+     "state": "in",
+     "test": "logic-test.js 61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Action: sell one whole stack: 1 silver, 2/3/4 points per crate",
+     "state": "in",
+     "test": "logic-test.js 65-72",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Action: take 2 workers with any die",
+     "state": "in",
+     "test": "logic-test.js 73",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Once a turn, buy one back-lane tile for 2 silver, no die, at any moment of the turn",
+     "state": "in",
+     "test": "logic-test.js 74-78",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Keep: immediate extra action with a die of any value",
+     "state": "in",
+     "test": "logic-test.js 79-83",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mine: 1 silver at each season end",
+     "state": "in",
+     "test": "logic-test.js 84-87",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Barge: all goods of any one stall, then 1 step up the banner track",
+     "state": "in",
+     "test": "logic-test.js 88-96",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At most 3 goods kinds; what does not fit stays on the stall",
+     "state": "in",
+     "test": "logic-test.js 92-94",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pasture: score the new tile plus same animals already in that meadow",
+     "state": "in",
+     "test": "logic-test.js 97-101",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One building of each kind per quarter",
+     "state": "in",
+     "test": "logic-test.js 114-116",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Moot Hall: place a second stored tile at once, its effect applies",
+     "state": "in",
+     "test": "logic-test.js 102-103",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Joiner: take a building from a numbered stall",
+     "state": "in",
+     "test": "logic-test.js 104, 107",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chapel: take a keep, mine or lore tile from a stall",
+     "state": "in",
+     "test": "logic-test.js 105, 107",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fair: take a barge or pasture tile from a stall",
+     "state": "in",
+     "test": "logic-test.js 106-107",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Granary: sell one kind at once without a die",
+     "state": "in",
+     "test": "logic-test.js 111-113",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Inn 4 workers, Mint 2 silver, Beacon 4 points",
+     "state": "in",
+     "test": "logic-test.js 108-110",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A building may be placed even if its effect cannot be used",
+     "state": "in",
+     "test": "logic-test.js 113",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Region complete: 1-36 points by size plus 10/8/6/4/2 by season",
+     "state": "in",
+     "test": "logic-test.js 117-133",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Colour complete: first 5/6/7, second 2/3/4, others nothing",
+     "state": "in",
+     "test": "logic-test.js 134-138",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game end: silver, unsold crates, 2 workers = 1 point, end-scoring lore on the estate only",
+     "state": "in",
+     "test": "logic-test.js 147-152",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tie: more empty spaces (first printings say fewest; latest printing and two rules pages say most), then further back on the banner track",
+     "state": "in",
+     "test": "logic-test.js 154-156",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 1: Same building twice in a quarter",
+     "state": "in",
+     "test": "logic-test.js 160",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 2: Mines also give a worker at season end",
+     "state": "in",
+     "test": "logic-test.js 161",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 3: 2 silver per sale",
+     "state": "in",
+     "test": "logic-test.js 162",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 4: 1 extra worker per sale",
+     "state": "in",
+     "test": "logic-test.js 163",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 5: Barge loads a neighbouring stall too",
+     "state": "in",
+     "test": "logic-test.js 164",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 6: Silver buys from any stall too (first edition; later printings differ, see notes)",
+     "state": "in",
+     "test": "logic-test.js 165",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 7: +1 point per scoring animal tile",
+     "state": "in",
+     "test": "logic-test.js 167",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 8: A worker changes a die by 2",
+     "state": "in",
+     "test": "logic-test.js 168",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 9: Free 1 step when placing a building",
+     "state": "in",
+     "test": "logic-test.js 169",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 10: Free 1 step when placing a barge or pasture",
+     "state": "in",
+     "test": "logic-test.js 170",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 11: Free 1 step when placing keep, mine or lore",
+     "state": "in",
+     "test": "logic-test.js 171",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 12: Free 1 step when taking a tile",
+     "state": "in",
+     "test": "logic-test.js 172",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 13: +1 silver when taking workers",
+     "state": "in",
+     "test": "logic-test.js 174",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 14: 4 workers instead of 2",
+     "state": "in",
+     "test": "logic-test.js 175",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 15: End: points per goods kind sold (first edition 3, later 2)",
+     "state": "in",
+     "test": "logic-test.js 176",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 16: End: 4 points per building of one kind (tile 16)",
+     "state": "in",
+     "test": "logic-test.js 177",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 17: End: 4 points per building of one kind (tile 17)",
+     "state": "in",
+     "test": "logic-test.js 178",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 18: End: 4 points per building of one kind (tile 18)",
+     "state": "in",
+     "test": "logic-test.js 179",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 19: End: 4 points per building of one kind (tile 19)",
+     "state": "in",
+     "test": "logic-test.js 180",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 20: End: 4 points per building of one kind (tile 20)",
+     "state": "in",
+     "test": "logic-test.js 181",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 21: End: 4 points per building of one kind (tile 21)",
+     "state": "in",
+     "test": "logic-test.js 182",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 22: End: 4 points per building of one kind (tile 22)",
+     "state": "in",
+     "test": "logic-test.js 183",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 23: End: 4 points per building of one kind (tile 23)",
+     "state": "in",
+     "test": "logic-test.js 184",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 24: End: 4 points per animal kind",
+     "state": "in",
+     "test": "logic-test.js 185",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 25: End: 1 point per crate sold",
+     "state": "in",
+     "test": "logic-test.js 186",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lore tile 26: End: points per colour bonus tile owned (first edition 2, later 3)",
+     "state": "in",
+     "test": "logic-test.js 187",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "More estates",
+   "year": 2011,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Estate layouts 11 to 18",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Space-by-space plan of each new estate",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "pictures too small to read colours and numbers; not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: estates 1 to 9",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "each player gets one random estate from 11 to 18",
+     "kind": "replaces"
+    },
+    {
+     "rule": "A tile touches any filled space",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "optional: it must touch a keep, or reach one through an unbroken chain of its own colour; new keeps are exempt",
+     "kind": "exception"
+    },
+    {
+     "rule": "Turn actions",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "optional: give both die actions and 5 points to fetch a set-aside keep tile into storage",
+     "kind": "adds"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "the two optional rules work only with estates 11 to 18",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Four odd tiles",
+   "year": 2012,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Lore tiles 27 and 28",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Hoist (black-backed building)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Roaming flock (black-backed pasture, value 2)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: tile bags",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "the four tiles are mixed into the lore bag and the back-lane bag",
+     "kind": "adds"
+    },
+    {
+     "rule": "Tile 27: banner stack order",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "your marker is always on top of its space, also when another marker arrives",
+     "kind": "exception"
+    },
+    {
+     "rule": "Tile 28: workers come from a die or a building",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "at any time buy 2 workers for 1 silver",
+     "kind": "adds"
+    },
+    {
+     "rule": "Hoist",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "when placed use the effect of any building kind, owned or not; at game end counts as one building of your choice for lore 16-23 and 29 (may differ from the first choice)",
+     "kind": "adds"
+    },
+    {
+     "rule": "Roaming flock",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "when placed score 2 plus one other animal kind in the meadow; scores 2 again whenever a pasture tile joins the meadow; counts as an extra kind for lore 24 (and 7 in the newest collected book)",
+     "kind": "adds",
+     "note": "one printing names only lore 24"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Contest estate one",
+   "year": 2013,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Estate layout 19",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Space-by-space plan",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: estates 1 to 9",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "one extra layout, four copies; no rule change",
+     "kind": "adds"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Boundary stones",
+   "year": 2013,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Stone estates (23 to 30; the 2019 collection has only 6)",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Boundary bonus tiles (large, small)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Plan of each estate with its 3 stone places",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: estates 1 to 9",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "everyone gets a random stone estate; boundary bonus tiles laid on the board",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Scoring during play",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "joining two boundary stones with placed tiles scores the season value 10/8/6/4/2",
+     "kind": "adds"
+    },
+    {
+     "rule": "Scoring during play",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "first to join all three takes the large bonus 5/6/7, second the small 2/3/4; newest printing also scores the season value again for the third stone",
+     "kind": "adds",
+     "note": "printings differ on the season value for the third stone"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "the stones belong to the player board, so other estates may be used with them",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Pale halls",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Pale hall tiles (6 in the building bag, 2 black-backed)",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Lore tile 29",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: tile bags",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "9 tiles mixed in: 6 building, 1 lore, 2 back lane",
+     "kind": "adds"
+    },
+    {
+     "rule": "Pale hall",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "when placed take an action with the white die value at once; workers may change it, the white die itself stays",
+     "kind": "adds"
+    },
+    {
+     "rule": "Lore 29",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "4 points per pale hall on your estate at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Placement of pale halls",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "they are building-bag tiles; whether the one-per-quarter limit applies is not written",
+     "kind": "adds",
+     "note": "not stated in any printing searched; decide before coding"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "Waystations",
+   "year": 2015,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Waystation tiles",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Season start",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "one waystation is put beside the back lane each season; unsold ones stay and stack",
+     "kind": "adds"
+    },
+    {
+     "rule": "Back lane: 2 silver a tile",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "a waystation is bought the same way, into storage",
+     "kind": "adds"
+    },
+    {
+     "rule": "Tile goes on its own colour",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "a waystation goes on any empty space (normal touching rule), at most one per colour region",
+     "kind": "exception"
+    },
+    {
+     "rule": "Region size 1 to 8, 36 points at 8",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "the region counts one larger; 9 scores 45 (newest printing caps at 8)",
+     "kind": "replaces",
+     "note": "printings differ on size 9"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "not usable with the paper steward",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "Contest estate two",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Estate layout 20",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Space-by-space plan",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "one extra layout; no rule change",
+     "kind": "adds"
+    }
+   ]
+  },
+  {
+   "id": "x8",
+   "name": "Pedlar's road",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Road tiles of 3 spaces",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Die number and reward of each of the 36 spaces",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "rule pictures show only example tiles; not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "each player draws road tiles: 5 with 2, 4 with 3, 3 with 4 players, laid in random order (optional: chosen order)",
+     "kind": "adds"
+    },
+    {
+     "rule": "Sold crates go to the sold pile",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Road full",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "further sold crates go to the sold pile",
+     "kind": "adds"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "the paper steward uses no road; it gets 1 extra point per sale",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x9",
+   "name": "Two against two on one estate",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Shared team estate sheets (two halves per team, two sides)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Shared storage spaces per team",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Private storage spaces per player",
+     "published": 2,
+     "ours": 3,
+     "state": "part",
+     "source": "BOOK",
+     "note": "ours keeps 3 private spaces and none shared"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Each player has an estate, a start keep",
+     "state": "ours",
+     "test": "rules-test.js MISSING newGame team",
+     "source": "BOOK",
+     "change": "each team builds one shared two-half estate with one keep on the centre space (advanced side: the 1 or the 6 space)",
+     "kind": "replaces",
+     "note": "ours: every player builds an own estate"
+    },
+    {
+     "rule": "Start: 1 silver, 1-4 workers each",
+     "state": "ours",
+     "test": "rules-test.js MISSING newGame team",
+     "source": "BOOK",
+     "change": "team starts with 2 silver, 3 goods; first team 3 workers, second 5",
+     "kind": "replaces",
+     "note": "ours pools the two players' normal starts"
+    },
+    {
+     "rule": "Start order random",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "first round A1, B1, A2, B2; later rounds by the banner track",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Resources are your own",
+     "state": "part",
+     "test": "rules-test.js MISSING newGame team",
+     "source": "BOOK",
+     "change": "silver, workers, goods and 2 storage spaces shared; dice and private storage are not",
+     "kind": "replaces",
+     "note": "silver, workers, goods shared; shared storage missing"
+    },
+    {
+     "rule": "Banner track",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "on the last space with more than 6 barges, move to the top of the stack",
+     "kind": "exception"
+    },
+    {
+     "rule": "Most points wins",
+     "state": "in",
+     "test": "rules-test.js MISSING newGame team",
+     "source": "BOOK",
+     "change": "team totals are added",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Tie on points",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "team with more empty spaces wins",
+     "kind": "replaces",
+     "note": "ours compares single players' spaces, not the team's"
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "name": "Lone steward",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Solo estates (beginner side, advanced side)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Plan of the two solo estates",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Start",
+     "state": "in",
+     "test": "rules-test.js MISSING newGame solo",
+     "source": "BOOK",
+     "change": "1 silver, 2 workers, 3 goods, no limit on goods kinds",
+     "kind": "replaces"
+    },
+    {
+     "rule": "5 seasons x 5 rounds",
+     "state": "in",
+     "test": "rules-test.js MISSING newGame solo",
+     "source": "BOOK",
+     "change": "25 rounds with the white die yours to place the crate",
+     "kind": "exception"
+    },
+    {
+     "rule": "Highest score wins",
+     "state": "in",
+     "test": "rules-test.js MISSING newGame solo",
+     "source": "BOOK",
+     "change": "win only by filling all 37 spaces",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Start keep on a keep space",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "change": "any keep space of the solo estate",
+     "kind": "exception",
+     "note": "ours uses the normal estates and picker"
+    },
+    {
+     "rule": "Stalls only empty when tiles are taken",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "each round remove one tile from the white-die stall (next stall clockwise if empty); 2-player board",
+     "kind": "adds"
+    },
+    {
+     "rule": "Grow from any filled space",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "you can only spread to other regions through the river (barge) spaces",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Barge takes one stall's goods",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "then all goods on the other stalls leave the game; you may trade 5 crates for one back-lane tile, stored face down, usable on any colour, with no effect",
+     "kind": "adds"
+    },
+    {
+     "rule": "End-scoring lore scores at game end",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "scores at once when placed",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Colour bonus points",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "no points: take a back-lane tile and place it directly with its effect; repeats if that completes a colour",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Points only count up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "target marker at 50; after scoring you may buy points at 1 silver each; reaching the target resets the counter to 0 (excess lost), lowers the target by 5 (minimum 5 in the newest collected book) and gives a free die action",
+     "kind": "adds"
+    },
+    {
+     "rule": "Difficulty",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "start the target below 50 (easier) or above (harder)",
+     "kind": "adds"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "paper steward does not use these estates",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "name": "Crests",
+   "year": 2019,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Crest tokens, all different",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "crests face up on the goods spaces of the stalls: 1 each with 2 players; 1,2,1,2,1,2 with 3; 2 each with 4; never refilled",
+     "kind": "adds"
+    },
+    {
+     "rule": "Two die actions",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "on doubles (workers may make them) you may instead take one crest from that stall onto one of your keep tiles; replacing one removes it",
+     "kind": "adds"
+    },
+    {
+     "rule": "Season end",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "before mine income pay 1 silver per crest, else discard the unpaid ones",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 1",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "all pastures count as one meadow; worth 12 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 2",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "you gain a worker whenever another player gains workers; worth 12 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 3",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "upkeep may be paid in workers, silver or both; worth 12 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 4",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "unlimited tile storage; worth 12 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 5",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "on placing a barge also take all crates of one chosen kind from all stalls; worth 12 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 6",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "copy every lore tile of one chosen player (not tile 27), including its end scoring with your own buildings; worth 12 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 7",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "your new colour bonuses score double; worth 8 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 8",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "mines pay double; worth 8 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 9",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "1 silver per crate sold; worth 8 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 10",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "your end-scoring lore scores double; worth 8 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 11",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "when placing a keep you may take a crest as the extra action; worth 8 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 12",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "double points per crate sold; worth 8 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 13",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "double the end points of all your crests; worth 4 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 14",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "season end: place a tile from a numbered stall directly, with effect; worth 4 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 15",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "season end: place a back-lane tile directly, with effect; worth 4 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 16",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "set one die of your turn to any value; worth 4 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 17",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "a completed region scores as the next larger size; worth 4 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Crest 18",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "place anywhere, no touching needed; worth 4 points at game end",
+     "kind": "adds"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "paper steward: crest 2 removed; crest 6 copies abilities only; it collects crests without using them and scores 8/15/25/40 for 1/2/3/4+",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x12",
+   "name": "Third-collection extras",
+   "year": 2023,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Estate layouts 21 and 22",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Castle miniatures (look only)",
+     "published": 16,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score-marker figures (look only)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Plans of estates 21 and 22",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "two extra layouts and figures; no rule change",
+     "kind": "adds"
+    }
+   ]
+  },
+  {
+   "id": "x13",
+   "name": "Orchard terraces",
+   "year": 2023,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Double tiles (two fruit halves)",
+     "published": 51,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Fruit bonus tiles (6 kinds)",
+     "published": 24,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Orchard boards",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Orchard stall row",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Orchard store",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Draw bag",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Board plan, bonus icons, die numbers, fruit mix of each double tile",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "only an example picture; not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "each player one orchard board and one random bonus tile of a set of six; optional with 3 players remove one fruit (16 doubles), with 2 remove two (29 doubles)",
+     "kind": "adds"
+    },
+    {
+     "rule": "Season start",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "clear and refill: 4 players 6 doubles in the row and 3 in the store; 2-3 players 3 in the row and 1 or 3 in the store",
+     "kind": "adds"
+    },
+    {
+     "rule": "Action list",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "new die action: take the double with that number (2-3 players: each double answers two numbers); it fills 2 storage spaces",
+     "kind": "adds"
+    },
+    {
+     "rule": "Action list",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "new die action: place a stored double on your orchard board at the matching number, any rotation; first on the bottom layer (number 1 or 4), later ones touching an earlier one",
+     "kind": "adds"
+    },
+    {
+     "rule": "Orchard placement",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "resolve both covered bonuses in any order: building and keep effects, or take one back-lane/store tile free, or take one double from the row",
+     "kind": "adds"
+    },
+    {
+     "rule": "Layer filled",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "covering every space of a layer lets you take one bonus tile of your choice",
+     "kind": "adds"
+    },
+    {
+     "rule": "Back lane buy, once a turn",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "may buy one double from the store instead; back-lane effects apply to the store",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Game end",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "each bonus tile scores one separate connected area of its fruit: 1,3,6,10,15,21,28,36,45,55,66,78,91 for sizes 1-13; an area scores only once",
+     "kind": "adds"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "with the paper steward: see its rules (cards 1 and 10-17, doubles pile scored by count)",
+     "kind": "combination"
+    }
+   ]
+  },
+  {
+   "id": "x14",
+   "name": "Paper steward (printed opponent)",
+   "year": 2023,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Steward board (two sides)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Steward cards",
+     "published": 9,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra cards for orchard play",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Aid sheet",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Spaces, bonus icons and point values of the 17 cards and the board",
+     "published": null,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "only a blank example card shown; not public: searched the rule books of three printings and their component pictures"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Player counts",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "plays alone against you, or joins a 2 or 3 player game; counts as a player for set-up; moves last at the start",
+     "kind": "adds"
+    },
+    {
+     "rule": "Set-up",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "own board with one crate of each kind and 1 silver, two open cards (slot 1-4 and 5-6), first card must show a keep; keep tile placed; difficulty of three tiers and optional modifiers A-D",
+     "kind": "adds"
+    },
+    {
+     "rule": "Turns: two dice",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "white die picks the open card; the steward rolls one die, takes the first tile on that stall (then clockwise) that fits the card's first open space, else uses its reserve, a wild tile, or a face-down back-lane tile, else 2 silver",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Workers and lore effects",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "it uses neither; several equal buildings allowed",
+     "kind": "removes"
+    },
+    {
+     "rule": "Tile effects",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "per building its own effect (2 silver, 2 points, take tiles to reserve, move a reserve tile, sell, 4 points); barge takes the fullest stall and moves up; pasture scores all same animals it has; keep gives a second take",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Card done",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "scores the card value, tiles move to its board; a colour filled there takes the bonus tile",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Sales",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "card symbols make it sell its largest stack: 1 silver, 2/3/4 points per crate",
+     "kind": "adds"
+    },
+    {
+     "rule": "End of its turn",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "with 2 silver it buys one back-lane tile into the reserve",
+     "kind": "adds"
+    },
+    {
+     "rule": "Game end",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "it scores 4 per lore tile, 1 per crate, silver and reserve tile, 2 per tile on unfinished cards; you win only with more points",
+     "kind": "replaces"
+    },
+    {
+     "rule": "Combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "change": "no waystations, no team or solo estates; crest, road, orchard, stone and odd-tile adaptations in the rules file",
+     "kind": "combination"
+    }
+   ]
+  }
+ ]
+}
