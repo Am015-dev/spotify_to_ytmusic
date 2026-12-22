@@ -20,6 +20,10 @@
     [2, 3, 4, 5, 6].forEach(function (n, r) { for (var i = 0; i < n; i++) h += '<rect x="' + (150 - n * 25 + i * 50 + 2) + '" y="' + (r * 34 + 2) + '" width="44" height="52" rx="6" fill="' + (r % 2 ? '#2f405a' : '#fff1cd') + '" stroke="' + (r === 4 ? '#f2c230' : '#2b1d0e') + '" stroke-width="' + (r === 4 ? 4 : 2) + '"/>'; });
     return '<svg viewBox="0 0 300 192">' + h + '</svg>';
   };
+  var lay = function (a) { return function () {   // the real layout of an age (data.js)
+    var L = TT.LAYOUT[a], m = Math.max.apply(null, L.map(function (r) { return Math.max.apply(null, r.xs.map(Math.abs)); })), h = '';
+    L.forEach(function (r, y) { r.xs.forEach(function (x) { h += '<rect x="' + (x + m) * 6 + '" y="' + y * 9 + '" width="11" height="15" rx="1.5" fill="' + (r.up ? '#fff1cd' : '#2f405a') + '" stroke="#2b1d0e" stroke-width=".8"/>'; }); });
+    return '<svg viewBox="-1 -1 ' + (m * 12 + 13) + ' ' + (L.length * 9 + 8) + '">' + h + '</svg>'; }; };
   var row = function (stem, b, t) { return ['row', u(stem), b, t]; };
   var list = function (id, title, items, from, to) { return { id: id, title: title, blocks: items.slice(from, to).map(function (c) { return row(c.stem, c.nm, c.text + '.'); }) }; };
 
@@ -60,6 +64,7 @@
         row('coin', 'Take coins', '2 coins, plus 1 for each yellow card you own.'),
         row('a1-roadside-inn', 'Yellow cards', 'With two of them, selling pays 4.'),
         ['line', 'The card is thrown away. It is gone from your city and your rival\'s.'],
+        ['line', 'Anyone may look through the thrown-away cards at any time: tap the pile on the mat.'],
         ['note', 'Marble Barrow can rebuild a thrown card for free.']] },
       { id: 'wonder', title: 'Wonder', blocks: [
         row('w-bronze-titan', 'Raise it', 'Pay one of your wonders\' cost and tuck the card under it.'),
@@ -80,7 +85,13 @@
         row('g-merchants', 'Guilds', 'Age III has 3 purple guild cards. They score from the richer city.'),
         row('icon-shield', 'Who starts', 'The pawn is closer to the weaker player, who chooses who starts the next age.'),
         ['line', 'With the pawn in the middle, whoever took the last card chooses.'],
+        ['line', 'An extra turn earned on the last card of an age is lost.'],
         ['note', 'The first player opens Age I.']] },
+      { id: 'layouts', title: 'How the cards lie', size: [150, 104], blocks: [
+        ['row', lay(1), 'Age I', 'Six cards are open at the start. Light cards lie face up, dark ones face down.'],
+        ['row', lay(2), 'Age II', 'It stands on its head: two cards are open at the start.'],
+        ['row', lay(3), 'Age III', 'Two cards are open, and only two hold the middle together.'],
+        ['line', 'Three cards of each age and four of the seven guilds stay in the box unseen. Guild cards have their own back.']] },
       { id: 'score', title: 'Scoring and ties', blocks: [
         row('icon-vp', 'Count', 'Points on cards, wonders and tokens.'),
         row('coin', 'Coins', '1 point per 3 coins.'),
@@ -102,6 +113,15 @@
         ['line', '<b>Practise one rule</b> is in the Menu and on the title.']] },
       list('tokens', 'Progress tokens', TT.TOKENS, 0, 5), list('tokens2', 'More progress tokens', TT.TOKENS, 5, 10),
       list('wonders', 'Wonders 1', TT.WONDERS, 0, 4), list('wonders2', 'Wonders 2', TT.WONDERS, 4, 8), list('wonders3', 'Wonders 3', TT.WONDERS, 8, 12),
+      { id: 'symbols', title: 'Symbols: goods and coins', size: [56, 56], blocks: [
+        row('res-wood', 'Wood', ''), row('res-clay', 'Clay', ''), row('res-stone', 'Stone', ''), row('res-glass', 'Glass', ''), row('res-papyrus', 'Papyrus', ''),
+        row('coin', 'Coins', 'A price at the bottom left, a gain at the top.'),
+        row('icon-vp', 'Points', 'They count at the end of the game.'),
+        row('icon-shield', 'Shields', 'The pawn moves that many steps.')] },
+      { id: 'symbols2', title: 'Symbols: science', size: [56, 56], blocks: [
+        row('sci-wheel', 'Wheel', ''), row('sci-scale', 'Scale', ''), row('sci-quill', 'Quill', ''), row('sci-mortar', 'Mortar', ''), row('sci-sundial', 'Sundial', ''), row('sci-globe', 'Globe', ''),
+        row('sci-law', 'Law', 'Only on the Code of Law token.'),
+        ['line', 'A pair earns a progress token, six different ones win.']] },
       { id: 'about', title: 'About this version', blocks: [
         ['line', 'This is the base game, complete: 73 cards, 12 wonders, 10 tokens.'],
         ['line', 'The two published expansions (one with gods, one with a senate) are not in.'],

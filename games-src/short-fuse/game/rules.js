@@ -79,6 +79,12 @@ const PAGES=[
   ['row',I('bubble'),'Oxygen','Cuts cost oxygen.'],
   ['row',I('robot'),'Robots','A robot walks the track, or is the fuse.'],
   ['note','A hand with no legal cut skips. Only jobs 9, 16 and 36 then blow the bomb.']]},
+ {id:'x1',on:()=>xOn('x1'),title:'Extra: marked reds',blocks:[
+  ['line','Job 67. All 48 blue wires, no yellow, and <b>two reds on every stand</b>.'],
+  ['row',H('tile','R','r'),'Red coins','Beside each stand lie the numbers of its two reds. A 2 means red 2.5, between the 2s and 3s.'],
+  ['line','There are no red markers on the track.'],
+  ['row',H('token',7),'Fewer tokens','Those numbers come out of the token supply. Your opening token comes from what is left.'],
+  ['line','No token left after a miss? The number is said out loud: a dotted coin.']]},
  {id:'words',title:'Words used here',blocks:[
   ['table',[['Word','Means'],['Stand','Your rack of wires'],['Foreman ★','Takes the first turn'],['Tag','Put an info token before a wire'],['Gear','Equipment cards'],['Personal tool','The tool on your crew card'],['Validation token','That value is finished']]]]},
  {id:'page',title:'On this page',blocks:[

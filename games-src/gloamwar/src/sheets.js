@@ -16,15 +16,15 @@ function openCards(discard) { try { if (window.TUT && TUT.on) TUT.act({ what: 'c
   UI.discardMode = !!discard; var me = UI.side, ms = human(sideToAct(G)) && !UI.hold ? validMoves(G) : [], body = '';
   if (discard) body += '<p>Your hand holds more than 6 cards. Tap one to discard it.</p>';
   else body += '<p>' + (UI.die != null ? 'Cards your ' + FACE_NAME[G.dice[me][UI.die]] + ' die can play glow red.' : 'Pick a die first to play a card. A Decree die plays any card; Envoy, March and Levy dice play their own type.') + '</p>';
-  var order = G.hand[me].slice().sort(function (a, b) { var pa = ms.some(function (m) { return m.a === 'card' && m.c === a && (UI.die == null || m.i === UI.die); }) ? 0 : 1, pb = ms.some(function (m) { return m.a === 'card' && m.c === b && (UI.die == null || m.i === UI.die); }) ? 0 : 1; return pa - pb; });
-  body += '<div class="cgrid" style="--cols:' + Math.max(1, Math.min(3, G.hand[me].length)) + '">';
+  var order = handOf(G, me).slice().sort(function (a, b) { var pa = ms.some(function (m) { return m.a === 'card' && m.c === a && (UI.die == null || m.i === UI.die); }) ? 0 : 1, pb = ms.some(function (m) { return m.a === 'card' && m.c === b && (UI.die == null || m.i === UI.die); }) ? 0 : 1; return pa - pb; });
+  body += '<div class="cgrid" style="--cols:' + Math.max(1, Math.min(3, handOf(G, me).length)) + '">';
   order.forEach(function (cid) {
     var play = ms.filter(function (m) { return m.a === 'card' && m.c === cid && (UI.die == null || m.i === UI.die); })[0], dm = ms.filter(function (m) { return m.t === 'discard' && m.c === cid; })[0];
     var btn = discard && dm ? '<button class="btn red play" type="button" data-d="' + cid + '">Discard</button>' : play && UI.die != null ? '<button class="btn pri play" type="button" data-p="' + cid + '">Play</button>' : '';
     body += cardHtml(cid, btn, play && UI.die != null ? 'can' : (!discard && !cardPre(G, me, CARD[cid]) ? 'no' : ''));
   });
   body += '</div>';
-  if (!G.hand[me].length) body += '<p>No cards in hand.</p>';
+  if (!handOf(G, me).length) body += '<p>No cards in hand.</p>';
   var tb = G.table.D.concat(G.table.G); if (tb.length) { body += '<h3 class="sub">In play</h3><div class="cgrid" style="--cols:' + Math.min(3, tb.length) + '">'; tb.forEach(function (c) { body += cardHtml(c); }); body += '</div>'; }
   body += '<p style="color:var(--ink2)">Decks left: your character ' + G.deck[me + 'C'].length + ', strategy ' + G.deck[me + 'S'].length + '. Rival holds ' + G.hand[other(me)].length + ' cards.</p>';
   openSheet('cards', { title: discard ? 'Discard a card' : 'Your cards', body: body, wire: function (s) {

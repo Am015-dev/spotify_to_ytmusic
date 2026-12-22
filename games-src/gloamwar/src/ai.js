@@ -152,7 +152,10 @@ function pickBest(list, L, G) {
 function evalMoves(G, s, ms, L) {   // exact one-step lookahead on a clone
   return pickBest(ms.map(function (m) { var c = aiClone(G); try { performMove(c, m); } catch (e) { return { m: m, v: -1e6 }; } return { m: m, v: posVal(c, s) }; }), L, G);
 }
-AI.move = function (G, L) { var pl = AI._lv; AI._lv = L || 'normal'; var m; try { m = aiPick(G, L); } finally { AI._lv = pl; } if (m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return c; } return m; };
+AI.move = function (G, L) { var pl = AI._lv; AI._lv = L || 'normal'; var m; try { m = G.mp ? aiSeat(G, L) : aiPick(G, L); } finally { AI._lv = pl; } if (m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return c; } return m; };
+function aiSeat(G, L) {   // three or four players: the same head for every seat, held to what the seat may do
+  var ms = validMoves(G), m; if (G.pend && /^mp/.test(G.pend.h)) return mpPick(G, ms); m = aiPick(G, L); if (m && mpFilter(G, [m]).indexOf(m) >= 0 && !(m.t === 'mv' && G.pend.h === 'amove' && !okMarch(G, G.pend.side, m, G.pend.d))) return m; return ms.filter(function (x) { return /done|cancel|eskip/.test(x.t); })[0] || ms[0];
+}
 function aiPick(G, L) {
   L = L || 'normal'; var s = sideToAct(G), ms = validMoves(G); if (!ms.length) return null; if (ms.length === 1) return ms[0];
   if (G.pend) { var ca = cardAnswer(G, s, ms, L); if (ca) return ca; }   // questions of cards and guides: effects.js

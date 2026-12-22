@@ -5,7 +5,7 @@
 var WHM = (function () {
   'use strict';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  var COL = ['#3f7fb8', '#c94a36', '#a5710f', '#37814a'], line = '';
+  var COL = ['#2f6ca3', '#b93d2a', '#8a5c08', '#2f7642'], line = '';
   var UNI = { u1: 'Hand limit 5, 1 rep.', u2: '2 science', u3: '1 science, 2 rep.' };
   function icon(k) { var u = window.WHART && WHART.icon(k); if (!u) return null; var i = el('img', 'whm-ic'); i.src = u; i.alt = ''; return i; }
   function iname(k) { return (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; }
