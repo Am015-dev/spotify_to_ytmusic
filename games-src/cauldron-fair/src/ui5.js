@@ -53,7 +53,6 @@ function buildRules() {
     'The ring shows where you would score now. The box under the buttons shows your explosion chance.',
     'The small cauldrons at the top are the other players. Tap one to watch it. Hot-seat passes the device between players. Online, everybody brews at once.',
     'The lightbulb gives a hint for right now. The Menu turns tips on or off.'])));
-  sec('What is left out', h('p', 'The published expansions (a fifth player, witches, new books) are not in. The bonus die has two sides with 1 point: that is our best reading of the real die. Names, pictures and texts are ours.'));
   return root;
 }
 // the card reference: every chip, book, fortune card, the track
