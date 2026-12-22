@@ -47,7 +47,7 @@ function fitTarget(){const m=measure();if(!G.order.length)return {s:.4,x:0,y:0};
 function ensureGlowVisible(){if(!myTurn('place')||UI.tw||UI.user)return;if([...document.querySelectorAll('#world .glow')].some(g=>g.style.visibility!=='hidden'))return;
   const g=UI.legal.filter(q=>q.r===UI.rot);if(!g.length)return;const last=unkey(G.order[G.order.length-1]);g.sort((a,b)=>Math.hypot(a.x-last[0],a.y-last[1])-Math.hypot(b.x-last[0],b.y-last[1]));
   const m=measure();tweenView(viewFor({c:Math.max(MINC,UI.view.s*100),cx:g[0].x+.5,cy:g[0].y+.5},m),300)}
-function refit(anim){if(!G||!G.order.length)return;UI.user=false;tweenView(fitTarget(),anim?420:0)}
+function refit(anim){if(!G||!G.order.length)return;UI.user=false;if(!anim)UI.free=1;try{tweenView(fitTarget(),anim?420:0)}finally{if(!anim)UI.free=0}}   // a loaded game or a new window size may zoom in: the old view means nothing there
 function zoomTile(k,anim){const m=measure(),[x,y]=unkey(k),ph=PHONE();
   if(innerWidth>=1024){camSpot(x,y,anim?380:0);return}   // PC: same scale at a placement, a pan only when the tile is off screen (follower spots are screen-sized)
   const room=m.H-topSafe()-botSafe(),c=Math.min(Math.max(UI.view.s*100,Math.min(m.W*(ph?.64:.2),room*(ph?.55:.45),ph?270:220)),room-16);tweenView(focusView(x+.5,y+.5,c),anim?380:0)}   // phone: close up, or the follower spots cannot be told apart
@@ -55,7 +55,7 @@ function zoomTile(k,anim){const m=measure(),[x,y]=unkey(k),ph=PHONE();
 const PHONE=()=>innerWidth<700;
 function topSafe(){const s=$('#status'),b=boardEl();if(!s||!b||!s.offsetHeight)return 76;const i=s.querySelector('.ins'),bt=Math.max(s.getBoundingClientRect().bottom,i?i.getBoundingClientRect().bottom:0);return Math.max(40,bt-b.getBoundingClientRect().top+8)}   // the instruction line can overflow the banner box
 const LESSON_BAND=156;   // phone: the lesson card lives in the band just above the hand (lessons.js phoneSlot), so the camera frames the target above it
-function lessonBand(){return innerWidth<700&&window.GXST&&GXST.active&&GXST.active()?LESSON_BAND:0}
+function lessonBand(){return innerWidth<700&&window.GXST&&GXST.active&&GXST.active()?Math.max(LESSON_BAND,(($('.gxst-inslot.gxst-win,.gxst-inslot.gxst-fail')||{}).offsetHeight||0)+8):0}   // the closing card is taller
 function botSafe(){const h=$('#hand'),rc=$('#recentre'),rh=rc&&rc.offsetHeight&&getComputedStyle(rc).bottom!=='auto'?rc.offsetHeight+14:0;if(!h||getComputedStyle(h).position!=='absolute')return rh+lessonBand();return h.offsetHeight+18+rh+lessonBand()}   // keep glows clear of the Recentre button too
 function frameCells(cells,cmin,cmax){UI.camBot=botSafe();const m=measure();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   if(innerWidth>=1024&&G&&G.order.length>1&&!UI.free){cmax=Math.min(cmax,UI.view.s*100);cmin=Math.min(cmin,cmax)}   // the board never zooms in by itself
@@ -121,7 +121,8 @@ function renderGlows(){const w=$('#world');for(const e of w.querySelectorAll('.g
 function addOv(el,wx,wy,o){o=o||{};el._o={wx,wy,dx:o.dx||0,dy:o.dy||0};$('#ov').appendChild(el);return el}
 // follower spots stay hidden while the camera moves, so a button never slides away under a finger
 function figShow(){for(const e of document.querySelectorAll('#ov .fglow.wait'))e.classList.remove('wait')}
-function spreadFigs(){const f=[...$('#ov').children].filter(e=>e.classList.contains('fglow')&&e._o);if(f.length<2)return;const P=f.map(e=>{const [x,y]=toScreen(e._o.wx,e._o.wy);return {e,x:x+e._o.dx,y:y+e._o.dy,ox:0,oy:0}}),D=64;
+function spreadFigs(){const f=[...$('#ov').children].filter(e=>e.classList.contains('fglow')&&e._o);if(f.length<2)return;const P=f.map(e=>{const [x,y]=toScreen(e._o.wx,e._o.wy);return {e,x:x+e._o.dx,y:y+e._o.dy,ox:0,oy:0}}),D=f[0].offsetWidth<48?46:64;   // smaller circles with a mouse (skin.css), so the tile stays visible
+ 
   for(let it=0;it<24;it++){let moved=false;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];let dx=(b.x+b.ox)-(a.x+a.ox),dy=(b.y+b.oy)-(a.y+a.oy),d=Math.hypot(dx,dy);if(d>=D)continue;if(d<.01){dx=0;dy=1;d=1}const k=(D-d)/2/d;a.ox-=dx*k;a.oy-=dy*k;b.ox+=dx*k;b.oy+=dy*k;moved=true}if(!moved)break}
   for(const q of P)q.e.style.transform=`translate(${q.x+q.ox}px,${q.y+q.oy}px) translate(-50%,-50%)`}
 const mpSize=()=>Math.max(34,Math.min(60,UI.view.s*42));   // followers: never under 34 px
@@ -136,6 +137,7 @@ function edgeArrows(){const bd=boardEl();if(!bd)return;let box=bd.querySelector(
   const on=G&&!G.over&&myTurn('place')&&!UI.aiFly&&!UI.sel;const m=measure(),c=UI.view.s*100,top=Math.max(34,topSafe()),bot=m.H-botSafe(),side={l:[],r:[],t:[],b:[]};
   if(on)for(const g of $('#world').querySelectorAll('.glow')){if(g.style.visibility!=='hidden')continue;const gx=+g.dataset.x,gy=+g.dataset.y,x=gx*c+UI.view.x,y=gy*c+UI.view.y;
     const o={l:-x,r:x+c-m.W,t:top-y,b:y+c-bot};let k='l';for(const q in o)if(o[q]>o[k])k=q;side[k].push([gx,gy,x+c/2,y+c/2])}
+  box._side=side;
   const br=bd.getBoundingClientRect(),avoid=[];if(on){for(const g of $('#world').querySelectorAll('.glow'))if(g.style.visibility!=='hidden'){const x=+g.dataset.x*c+UI.view.x,y=+g.dataset.y*c+UI.view.y;avoid.push({l:x,t:y,r:x+c,b:y+c})}
     for(const r of fixedRects())avoid.push({l:r.left-br.left,t:r.top-br.top,r:r.right-br.left,b:r.bottom-br.top})}
   for(const k in side){let e=box.querySelector('[data-s='+k+']');const L=side[k];if(!L.length){if(e)e.hidden=true;continue}
@@ -147,8 +149,9 @@ function edgeArrows(){const bd=boardEl();if(!bd)return;let box=bd.querySelector(
     const hit=(x,y)=>avoid.some(r=>x<r.r&&x+w>r.l&&y<r.b&&y+h>r.t),vert=k==='l'||k==='r';let best=null;
     for(let d=0;d<=Math.max(m.W,m.H);d+=12){for(const sg of d?[1,-1]:[1]){const x=vert?X:X+sg*d,y=vert?Y+sg*d:Y;if(x<4||x+w>m.W-4||y<top+2||y+h>bot-2)continue;if(!hit(x,y)){best=[x,y];break}}if(best)break}
     if(!best){e.hidden=true;continue}[X,Y]=best;avoid.push({l:X-4,t:Y-4,r:X+w+4,b:Y+h+4});e.style.transform='translate('+Math.round(X)+'px,'+Math.round(Y)+'px)'}}
+// goes to a square this very arrow counted (another set made two arrows send the view back and forth)
 function edgeGo(k){if(!myTurn('place'))return;sfx('click');const m=measure(),c=UI.view.s*100,cx=(m.W/2-UI.view.x)/c,cy=((topSafe()+m.H-botSafe())/2-UI.view.y)/c;
-  const L=[...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y]).filter(([x,y])=>k==='l'?x+.5<cx:k==='r'?x+.5>cx:k==='t'?y+.5<cy:y+.5>cy);if(!L.length)return;
+  const L=(($('.gedges')||{})._side||{})[k]||[];if(!L.length)return;
   L.sort((a,b)=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy)-Math.hypot(b[0]+.5-cx,b[1]+.5-cy));UI.user=true;tweenView(focusView(L[0][0]+.5,L[0][1]+.5,c),380)}
 function spotWorld(k,l){const T=G.tiles[k],[x,y]=unkey(k),sp=rotP(buildGeo(T.t).spots[l],T.r);if(TSEG[T.t][l].ty==='M')return [x*100+80,y*100+70];return [x*100+sp[0],y*100+sp[1]]}   // on a priory the follower stands beside the church, not on it
 function renderMeeples(){const live={};
@@ -158,9 +161,12 @@ function renderMeeples(){const live={};
   if(!UI.show)for(const id in UI.mp)if(!live[id]){const e=UI.mp[id];delete UI.mp[id];flyHome(e)}
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
+  for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
   UI.figs=[];if(!myTurn('fig'))return;const p=sideToAct(),T=G.tiles[G.cur.k],all=figMoves(p).filter(m=>m.act==='fig');if(!all.some(m=>m.k===UI.figK))UI.figK=all.length?all[0].k:'f';const moves=all.filter(m=>m.k===UI.figK);
   const byL={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);
-  for(const l in byL){const [wx,wy]=spotWorld(G.cur.k,+l),ms=byL[l];
+  const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
+  if(up>1&&UI.tl[G.cur.k]){const e=UI.tl[G.cur.k];e.classList.add('lift');e.style.scale=up;for(const id in UI.mp){const o=UI.mp[id]._o;if(o&&Math.max(Math.abs(o.wx-cx),Math.abs(o.wy-cy))<50*up+20)UI.mp[id].classList.add('under')}}
+  for(const l in byL){const [sx,sy]=spotWorld(G.cur.k,+l),wx=cx+(sx-cx)*up,wy=cy+(sy-cy)*up,ms=byL[l];
     ms.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+(TSEG[T.t][+l].ty==='F'&&m.k!=='pig'?' lie':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
       b.setAttribute('aria-label',`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(nm&&ms.length===1||nm&&i===0){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
       addOv(b,wx,wy,{dx:ms.length>1?(i-(ms.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}

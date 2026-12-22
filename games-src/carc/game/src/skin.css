@@ -50,7 +50,7 @@ html.sk .endart.win::after{content:'';position:absolute;right:6px;bottom:4px;wid
 html.sk .card[aria-label=Result] h2,html.sk .gxc-res h2{background:url(media/ui-ribbon.webp) center/100% 100% no-repeat;padding:20px 44px;color:#2a3a14;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 /* the top-bar menu opens over the title: hide the title card under it so no button sits covered */
 body:has(#menu) #modal .scrim:has(.card[aria-label=Start]){visibility:hidden}
-html.sk .gxc-btn.go{background:#b5532f padding-box}
+html.sk .gxc-btn.go{background:#b5532f content-box}
 @media(max-width:400px){html.sk .seat{flex:0 0 auto;padding-right:12px}html.sk .seat:not(.cur) .nm{display:none}html.sk .seat .nm{max-width:none;overflow:visible}}
 html.sk #hskip{padding:0}
 html.sk .seat .nm,html.sk .seat .fl{font-size:13px}html.sk .seat .dot{font-size:13px}
@@ -509,3 +509,5 @@ html.sk #modal .card .btn.big{background-color:#a8431f}
 .abbot{position:relative;display:block;width:100%;height:100%}.fi.abbot{display:inline-block}.abbot>.fi,.abbot>.ic,.abbot>.pc{width:100%!important;height:100%!important}.abbot .mitre{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #habb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px 12px;border:2px solid #ffe2a6;border-radius:12px;background:#2f6a22;color:#fff;font:700 16px/1.15 var(--ff)}#habb span{font-weight:800}
 #modal .card .xn{font-size:16px;line-height:1.3;margin:6px 0 0}
+@media (min-width:1024px) and (pointer:fine){.fglow{width:36px!important;height:36px!important;padding:3px}}   /* mouse: small circles, or six of them hide the tile */
+.tl.lift{z-index:5;transition:scale .25s;filter:drop-shadow(0 calc(8px/var(--sc)) calc(8px/var(--sc)) rgba(20,10,0,.55))}.mp.under{visibility:hidden!important}
