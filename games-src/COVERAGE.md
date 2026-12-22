@@ -80,7 +80,7 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
 | gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
 | gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
-| gloamwar | The fallen smithy | 0 of 6 | 0 of 10 | 0 | 0 | 16 | 0 | not started |
+| gloamwar | The fallen smithy | 4 of 6 | 8 of 10 | 2 | 0 | 2 | 0 | incomplete |
 | gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
 | gloamwar | The seeing glass (small set) | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
