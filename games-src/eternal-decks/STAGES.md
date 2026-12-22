@@ -85,7 +85,7 @@ Clay One, Two, Three `c1 c2 c3` (Practice, Solo). The Old Wyrm `wyrm` (stage F).
 ## Stage F, The Old Egg (one level)
 - F1s Top row up on all laps. Nine row cards (down, apart, ring, edges, odd, even, stairs, lowring, mirror) shuffled: 4 for the middle row, 4 for the bottom row, 1 out. Under the bottom four lie the four shuffled Ghost rules. BOOK
 - F2s One Summit, one Hollow, one Hearth Sleeper in each row, three of each family at random. BOOK
-- F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. 2 players: nothing of the second colour but its stone and its second own place. BOOK
+- F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. The colours are the players' own choice (option `bright`); two players get green and yellow by default, measured as the strongest pair. 2 players: nothing of the second colour but its stone and its second own place. BOOK
 - F4s Gems from the hand: any3, trip, 1-5-9 (no Star for it). All three made: a Key. BOOK
 - F5s Gems from the River: when it holds 5 or more, before it is cleared, pick at most one of these that five of its cards make: `rv1` red blue green yellow + any; `rv2` red blue green yellow purple; `rv3` Prism, skull, red, blue + any; `rv4` Prism, skull, green, yellow + any; `rkey` five cards of 5 or 7: a Key; `rstar` two green 3 and three 8: a Star; `rdisc` Prism, purple skull, two purple, any: the Doorkeeper stone. Prisms stand in for any card but a skull; skulls count as their colour. The four Gems go to a Sleeper without one. Each once. The normal River bonus follows. BOOK
 - F6s Skulls may go into the River only once the River Prism of the Key Bonus lies there. BOOK
@@ -121,6 +121,17 @@ Clay One, Two, Three `c1 c2 c3` (Practice, Solo). The Old Wyrm `wyrm` (stage F).
 ### What M4 needs
 - Gifts for one player: start with 8 Drift cards; power cards may go face down as Prisms; refill to 4; red is any colour and number in Gems; blue 2 4 6 8 may go face down as Prisms; green odd cards given without a Favor; yellow past all curses; giving without Favors. Limits: no Prisms on the rows; own powers do nothing; no Favors; refill to 2; no talking.
 - Goals: A one player wins four Stars, a 5th, all six; or win with two Stars taken out. B one player takes all Keys; top row without Prisms; all three 4th laps; Dusk Fair. C one player; Pro; silent; no stand-ins. D one player; no 8 or 9; four exact hits; every player their own colour. E Pro; no stones; all start tasks. Ticks for decks won, recipes, decks in one stage (3 to 5), hand size (4 to 9), stages by level.
+
+## Win rates (Beginner, `STAGES=B,C,D,E,F node rules-test.js`, 22 Dec 2026)
+Teammates with look-ahead, 16 games a cell (about +/-12 points). Random play: 0 % in 200 games in every cell. The rules are not bent for balance.
+| Chapter | 2 players | 3 | 4 |
+|---|---|---|---|
+| B | 25% | 6% | 0% |
+| C | 56% | 38% | 38% |
+| D | 50% | 25% | 13% |
+| E | 69% | 19% | 6% |
+| F | 0% (red and blue 0.8 Keys, green and yellow 1.9 of 4, 8 games each) | 0% | 0% |
+Open: the teammates never won chapter F; nobody has shown yet that it can be won with them. It needs its own job on `bot.js`. A deeper look-ahead (10 moves) did not help.
 
 ## Expansions and promos
 None with rules. Looked 22 Dec 2026: the publisher's product page and shared folder, three web searches, the designer's answer that no expansion is planned (FORUM). Sold extras change only the look: shiny pictures of the 24 Sleepers, wooden pieces, stickers.

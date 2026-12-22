@@ -61,7 +61,7 @@ function campIsWon(g,def){const m=campMetrics(g);if(!m.won)return false;const gl
 /* the monsters a player can be in Story: the six classics, plus the ones the story unlocks (unlock ids 'mon-<index>') */
 function campRoster(){const r=[0,1,2,3,4,5];try{GXC.unlocked().forEach(u=>{const m=/^mon-(\d)$/.exec(u.id||'');if(m&&!r.includes(+m[1]))r.push(+m[1])})}catch(e){}return r}
 /* who I am at a stop: my choice, unless that monster is the rival there */
-function campPlayAs(s){const pool=MONS.map((m,k)=>k).filter(k=>(s.xp||'base')!=='base'||k<6),own=campRoster();
+function campPlayAs(s){const pool=MONS.map((m,k)=>k).filter(k=>k<6||k<9&&(s.xp||'base')!=='base'),own=campRoster();
   let mon=campMon();if(mon===null||mon===s.rival)mon=UI.mon;if((!pool.includes(mon)&&!own.includes(mon))||mon===s.rival)mon=pool.find(k=>k!==s.rival);return mon}
 function campMon(){try{const v=localStorage.getItem('ccs-story-mon');return v===null?null:+v}catch(e){return null}}
 /* the journey map (shell/gx-journey.js): place.js draws the city, these hooks supply figures and words */

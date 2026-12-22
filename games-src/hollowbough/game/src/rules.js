@@ -1,6 +1,6 @@
 // The rules book (shell/gx-rules.js). Follows rules-notes.md and engine.js. Pictures are the game's own cards, goods and workers.
 (function () {
-const cid = k => { for (let i = 0; i < HB.NCARDS; i++) if (HB.cardKey(i) === k) return i; return 0; };
+const cid = k => { for (let i = 0; i < HB.NALL; i++) if (HB.cardKey(i) === k) return i; return 0; };
 const cardPic = (k, w) => () => cardEl(cid(k), w || 72), I = (k, px) => () => ic(k, px || 52), Wk = () => pawn(0, 56), Se = i => () => seasonIcon(i, 60);
 // the worked example: a city the game scores at 27
 const EX = () => '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px">' + ['bramble_allotment', 'kindling_raft', 'reedpunt_toad', 'goodman_vole', 'goodwife_vole', 'tallyshop_mouse', 'chronicle_owl', 'glowworm_playhouse'].map(k => cardPic(k, 68)().outerHTML).join('') + '</div>';
@@ -104,8 +104,17 @@ const PAGES = [
     ['row', I('card'), 'Keep cheap cards in hand', 'Watch the meadow too.'],
     ['row', I('star'), 'Ask for help', 'Tap the lightbulb for a good move and why.'],
     ['note', 'Press and hold a card or place to read it big.']], size: CARD },
+  { id: 'water', title: 'Extra box: High Water', blocks: [
+    ['line', 'Switch it on at the title. A stream with five landings runs past the city, and 14 more cards join the deck.'],
+    ['step', '<b>Sail</b>, instead of a worker or a card: move your skiff 1 to 3 landings on and use the one you reach. Twice a season, never back.'],
+    ['line', 'Cannot pay there? You may still moor. Next to a rival skiff, both of you get 1 berry.'],
+    ['step', '<b>Build a float part</b>, as a turn: pay lanterns and goods. Hull 2 points, Figure 4, Lights 8. Anyone may build the next part.'],
+    ['line', 'Before the first turn, pick 1 of 2 <b>secret promises</b>. It scores at the end if you kept it.'],
+    ['note', 'Prepare takes your skiff back to the spring. Two unused lanterns score 1 point.']] },
+  { id: 'water2', title: 'High Water: its cards, and solo', blocks: HB.WATER.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+    ['line', 'Solo: at each of his Prepares the bear builds the next part of the first unfinished float.']]), size: CARD },
   { id: 'about', title: 'About this version', blocks: [
-    ['line', 'This is the base game with solo play. The published expansions are not in.'],
+    ['line', 'This is the base game with solo play. High Water is an extra box of our own design.'],
     ['line', 'Names, pictures, texts and the story are ours.'],
     ['heading', 'Changes in this version'],
     ['line', 'Resources never run out. Mossgrave Glade and Quietstone Cloister take a second worker with their critter.'],

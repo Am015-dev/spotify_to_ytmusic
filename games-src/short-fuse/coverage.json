@@ -1391,42 +1391,48 @@
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "what": "Job card (printed once per table plus one)",
      "published": 4,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "what": "Value fuse cards, one per value 1-12",
      "published": 12,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "what": "Two-value wire cards",
      "published": 18,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "what": "Shared dial with an end mark on both sides",
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "what": "Small markers per table, one per value (players supply)",
      "published": 12,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     }
    ],
    "rules": [
@@ -1436,7 +1442,8 @@
      "kind": "replaces",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Each table has its own dial",
@@ -1444,7 +1451,8 @@
      "kind": "replaces",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Set-up per table",
@@ -1452,7 +1460,8 @@
      "kind": "exception",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Equipment in play",
@@ -1460,7 +1469,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Card unlock",
@@ -1468,7 +1478,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Two-value card effect",
@@ -1476,7 +1487,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Fuse card effect",
@@ -1484,7 +1496,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Cutting the second pair of a value",
@@ -1492,7 +1505,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Difficulty",
@@ -1500,7 +1514,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Lose on red or dial end",
@@ -1508,7 +1523,8 @@
      "kind": "replaces",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     },
     {
      "rule": "Win/lose",
@@ -1516,7 +1532,8 @@
      "kind": "replaces",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "needs 12 to 30 people at several tables with a coordinator; one page seats five"
     }
    ]
   },
@@ -1529,59 +1546,66 @@
     {
      "what": "Replacement upright wire tiles, blue",
      "published": 48,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 48,
+     "state": "in",
+     "source": "BOOK",
+     "note": "the same 48 wires stand on the table when the kit is on; test game/x-test.js x5-1 x5-2"
     },
     {
      "what": "Replacement upright wire tiles, red",
      "published": 11,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "note": "as above; test game/x-test.js x5-2"
     },
     {
      "what": "Replacement upright wire tiles, yellow",
      "published": 11,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "note": "as above; test game/x-test.js x5-2"
     },
     {
      "what": "End wires (one sorts as 0, one as 13)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test game/x-test.js x5-1"
     },
     {
      "what": "Draw bags (red, yellow, black)",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the page mixes and deals; there is nothing to draw from by hand"
     },
     {
      "what": "New job cards",
      "published": 11,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "not public",
+     "source": "BOOK",
+     "note": "the 11 kit jobs are on sealed cards, one row each below; searched the kit rule book, publisher pages, shops"
     },
     {
      "what": "Rule and job booklet",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "part",
+     "source": "BOOK",
+     "note": "the public rules are on our own page (game/rules.js, page x5); the job part is not public"
     },
     {
      "what": "Score sheet",
      "published": 1,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "LIST",
-     "note": "one shop list only"
+     "note": "the job list on the start page ticks what you have won"
     },
     {
      "what": "Kit job 1 of 11 (end wires may be swapped by the swap or hook cards)",
@@ -1677,120 +1701,126 @@
      "rule": "Wires sit in plastic stands",
      "change": "Tiles stand upright in a row on the table; \"stand\" means such a row (two rows for a two-stand player)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "game/x-test.js x5-1 x5-2",
+     "source": "BOOK",
+     "note": "look of the table, class \"up\""
     },
     {
      "rule": "Mission reds/yellows are drawn from the face-down pile",
      "change": "Bags hold the extra wires; they are mixed in the black bag before dealing",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "ours",
+     "test": "game/x-test.js x5-1",
+     "source": "BOOK",
+     "note": "the end wires go into the same shuffled pool as the reds and yellows; no bags to handle"
     },
     {
      "rule": "Sorting uses blue numbers and decimals",
      "change": "End wires sort as 0 (far left) and 13 (far right)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-1",
      "source": "BOOK"
     },
     {
      "rule": "Wire values: 1-12, red, yellow",
      "change": "Once play starts both end wires share one value of their own and must be cut together",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-3",
      "source": "BOOK"
     },
     {
      "rule": "Jobs 1-66 (optional spice, level 1)",
      "change": "End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-4",
      "source": "BOOK"
     },
     {
      "rule": "Jobs 1-66 (optional spice, level 2)",
      "change": "As level 1, and naming a wrong value on an end wire explodes, like red",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-5",
      "source": "BOOK"
     },
     {
      "rule": "Some jobs",
      "change": "Jobs with very special rules do not allow the added end wires (list not public)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "ours",
+     "test": "game/x-test.js x5-6",
+     "source": "BOOK",
+     "note": "which jobs is not public; ours: jobs whose own rule picks the number, turns wires round or changes what a token means (32 of 66)"
     },
     {
      "rule": "Multi-wire probes",
      "change": "May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-7 x5-8",
      "source": "BOOK"
     },
     {
      "rule": "Note card (4)",
      "change": "May not be used on an end wire",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-9",
      "source": "BOOK"
     },
     {
      "rule": "Sweep card (8)",
      "change": "Asks only blue 1-12, never end wires",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-10",
      "source": "BOOK"
     },
     {
      "rule": "Damper card (9)",
      "change": "Also prevents the explosion from a wrong call on an end wire (level 2 or jobs where that explodes)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-test.js x5-11",
      "source": "BOOK"
     },
     {
      "rule": "Swap card (2) and hook card (11-11)",
      "change": "Official answers for kit jobs 1, 3 and 4: end wires may be moved by them",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "game/x-test.js x5-12",
+     "source": "BOOK",
+     "note": "the official answer is for kit jobs; ours: the same in jobs 1 to 66"
     },
     {
      "rule": "Upright/lying wires (kit job 10)",
      "change": "Probes only point at standing wires; moved wires keep their posture; vaporiser (10-10) cuts lying ones too",
      "kind": "exception",
-     "state": "missing",
+     "state": "not public",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "only a hint about kit job 10; its set-up is on a sealed card"
     },
     {
      "rule": "Two towers (kit job 11)",
      "change": "Equipment cannot be used on tower wires",
      "kind": "exception",
-     "state": "missing",
+     "state": "not public",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "only a hint about kit job 11; its set-up is on a sealed card"
     },
     {
      "rule": "Order of play",
      "change": "No need to finish jobs 1-66 before the kit jobs",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R167",
      "source": "LIST"
     }
    ]

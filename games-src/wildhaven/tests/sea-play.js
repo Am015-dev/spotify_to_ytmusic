@@ -8,12 +8,12 @@ const { chromium } = require('playwright'), path = require('path'), H = process.
   await p.tap('#wh-qstart'); await p.waitForTimeout(600); if (!(await p.evaluate(() => WHP.game().sets.sea))) er.push('switch did nothing');
   await p.evaluate(s => WHP.newGame({ rivals: 1, seed: s, level: 'normal', sets: { sea: 1 }, maps: ['A', 'A'], first: 0 }), seed); await p.waitForTimeout(300);
   let taps = 0, helped = {}, t0 = Date.now(), n = 0, key = '', tries = 0, shot = 0, tanks = 0;
-  while (Date.now() - t0 < 540000) {
+  while (Date.now() - t0 < +process.env.MS || 540000) {
     const s = await p.evaluate(() => {   // what the advice wants, and where a finger would go now
       const G = WHP.game(); if (G.over) return { over: 1 }; const t = G.pend[G.pend.length - 1], S = e => { if (!e) return null; e.scrollIntoView && !(e instanceof SVGElement) && e.closest('.gx-drawer,.wht-hand,.wht-tray') && e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, q = document.elementFromPoint(x, y); return r.width > 4 && q && (e === q || e.contains(q) || q.contains(e)) ? { x, y } : null; }, Q = x => S(document.querySelector(x));
       const br = document.querySelector('#wh-brkgo,#wh-break button,#wh-brkpay button,#wh-beat button'); if (br && S(br)) return { k: 'beat', key: 'beat' + G.log.length, at: S(br) };
       if (t.seat !== 0) return { wait: 1, at: { x: innerWidth / 2, y: innerHeight * .4 } };
-      if (window.__k !== G.turn + '/' + G.pend.length + '/' + G.log.length + '/' + (t.kept || []).length) { window.__k = G.turn + '/' + G.pend.length + '/' + G.log.length + '/' + (t.kept || []).length; window.__m = WHAI.choose(G, 'normal'); }
+      if (window.__k !== G.turn + '/' + G.pend.length + '/' + G.log.length + '/' + (t.kept || []).length + t.k + (t.n || '') + (t.opts || []).length) { window.__k = G.turn + '/' + G.pend.length + '/' + G.log.length + '/' + (t.kept || []).length + t.k + (t.n || '') + (t.opts || []).length; window.__m = WHAI.choose(G, 'normal'); }
       const m = window.__m, o = { k: t.k, m, key: window.__k }, lift = document.querySelector('.gx-drawer.on .wht-liftgo'); if (lift) { o.at = S(lift); return o; }
       const U = WHP.ui(), PL = WHP.plan(), has = f => [...document.querySelectorAll('.wht-tok,.wh-choice,.wht-choice,.gx-drawer.on button')].filter(e => f((e.textContent || '').replace(/\s+/g, ' ').trim())).map(S).filter(Boolean)[0], prim = Q('.wht-tok.wht-prim'), hex = k => Q('.wht-board:not(.wht-rival) .wh-hex[data-cell="' + k + '"]') || Q('.wh-hex[data-cell="' + k + '"]');
       if (m.t === 'act') o.at = U.act === m.a && PL.xstep && PL.xstep.x < m.x ? Q('[data-xd]') : Q('[data-act="' + m.a + '"].wht-lit') || Q('[data-act="' + m.a + '"]');
@@ -28,7 +28,7 @@ const { chromium } = require('playwright'), path = require('path'), H = process.
       function tries0() { return window.__t || 0; } return o;
     });
     if (s.over) break; if (s.wait) { await p.touchscreen.tap(s.at.x, s.at.y).catch(() => { }); await p.waitForTimeout(40); continue; }
-    if (s.key !== key) { key = s.key; tries = 0; n++; } else tries++;
+    if (s.key !== key) { key = s.key; tries = 0; n++; if (n % 25 === 0) console.log(tag, n, 'decisions', JSON.stringify(helped), er[0] || ''); } else tries++;
     await p.evaluate(t => { window.__t = t; }, tries);
     if (tries > 8) { const l = s.k + ':' + (s.m && s.m.t); helped[l] = (helped[l] || 0) + 1; if (out && Object.keys(helped).length < 4) await p.screenshot({ path: out + '/sea-help-' + tag + Object.keys(helped).length + '.png' }); await p.evaluate(() => { try { GX.close(); } catch (e) { } if (window.__m) WHP.act(window.__m); }); await p.waitForTimeout(60); continue; }
     if (s.at) { await p.touchscreen.tap(s.at.x, s.at.y); taps++; } await p.waitForTimeout(45);
