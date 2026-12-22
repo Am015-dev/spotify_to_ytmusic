@@ -15,12 +15,12 @@ html.bf #tags .tag .tgl{display:none}
 #bfl>*{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
 /* ghost paths */
 .bfp{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
-.bfp.g{stroke:#46f08a}.bfp.w{stroke:#e8eeff}.bfp.r{stroke:#ff5a5a}
+.bfp.g{stroke:#0a7a3c}.bfp.w{stroke:#24324f}.bfp.r{stroke:#c3142a}
 .bfp.sug{opacity:.85;stroke-dasharray:7 5}
 .bfp.on{stroke-width:6;opacity:1;filter:drop-shadow(0 0 6px currentColor)}
 .bfp.set{stroke-width:4;opacity:.8}
-.bfp.ghost{stroke:#66ddff;stroke-width:2.5;opacity:.9;stroke-dasharray:5 4}
-.bfp.ghost.g{stroke:#46f08a}.bfp.ghost.w{stroke:#e8eeff}.bfp.ghost.r{stroke:#ff6b6b}.bfp.ghost.on{stroke-dasharray:none;fill:rgba(255,255,255,.12)}
+.bfp.ghost{stroke:#1457d9;stroke-width:2.5;opacity:.9;stroke-dasharray:5 4}
+.bfp.ghost.g{stroke:#0a7a3c}.bfp.ghost.w{stroke:#24324f}.bfp.ghost.r{stroke:#c3142a}.bfp.ghost.on{stroke-dasharray:none;fill:rgba(255,255,255,.12)}
 .bfnose{fill:#e8eeff;stroke:#0a1020;stroke-width:1.5;opacity:.95}.bfnose.g{fill:#46f08a}.bfnose.r{fill:#ff6b6b}
 .bfshot{fill:none;stroke-linecap:round}
 .bfshot.aim{stroke:#ff6070;stroke-width:2.5;stroke-dasharray:8 7;opacity:.85;animation:bfdash 1s linear infinite}
@@ -37,18 +37,8 @@ html.bf #tags .tag .tgl{display:none}
 .bfm em{position:absolute;font-style:normal;font-size:11px;line-height:1}
 .bfm em.st{top:-6px;right:-5px;color:#7fd4ff;text-shadow:0 0 4px #000}
 .bfm em.rk{bottom:-5px;right:-4px;background:#ff5a5a;color:#fff;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-weight:800}
-/* rings around your ships */
-.bfring{border-radius:50%;border:3px solid #ffc86b;background:transparent;padding:0;box-sizing:border-box;cursor:pointer;touch-action:manipulation}
-.bfring.need{animation:bfpulse 1.2s ease-in-out infinite;box-shadow:0 0 14px #ffc86b,inset 0 0 14px rgba(255,200,107,.5)}
-.bfring.done{border-color:rgba(70,240,138,.8);border-style:dashed}
-#bfl>.bfring.sel{pointer-events:none}
-.bfring.sel{border-color:#fff;box-shadow:0 0 16px #fff}
-@keyframes bfpulse{50%{box-shadow:0 0 26px #ffc86b,inset 0 0 20px rgba(255,200,107,.7);border-width:4px}}
-/* action icons next to the ship */
-.bfact{width:66px;height:62px;border-radius:16px;border:2px solid rgba(127,212,255,.8);background:rgba(10,14,40,.9);color:#cfefff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.6);cursor:pointer;touch-action:manipulation}
-.bfact span{font-size:26px;line-height:1}.bfact i{font:800 13px/1.1 "Exo 2",sans-serif;font-style:normal;margin-top:2px;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bfact.rec{border-color:#ffc86b;color:#ffe2a8;box-shadow:0 0 16px rgba(255,200,107,.8)}
-.bfact.skip{width:44px;height:44px;border-radius:50%;opacity:.8;border-color:rgba(255,255,255,.35);color:#bbb}.bfact.skip span{font-size:16px}.bfact.skip i{font-size:9px}
+/* the tap area of a ship: nothing is drawn, the mark is the square under its base (three3d.js) */
+.bfring{border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}
 /* targets */
 .bftgt{min-width:62px;height:50px;border-radius:14px;border:3px solid #ff5a6c;background:rgba(40,6,14,.88);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 0 16px rgba(255,80,100,.8);animation:bftg 1s ease-in-out infinite;cursor:pointer;touch-action:manipulation}
 .bftgt span{font-size:18px;line-height:1}.bftgt i{font:800 13px/1.1 "Exo 2",sans-serif;font-style:normal}.bftgt i small{font-size:10px;margin:0 2px;opacity:.75}.bftgt em{font-size:9px;font-style:normal}
@@ -64,7 +54,7 @@ html.bf #tags .tag .tgl{display:none}
 @keyframes bfflip{from{transform:scaleY(0)}}
 /* top strip: the race */
 #bftop{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font:700 13px/1 "Exo 2",sans-serif;color:#fff;background:rgba(6,6,20,.72);border-radius:999px;padding:5px 12px;white-space:nowrap}
-#bftop:empty{display:none}#bftop .y{color:#ffb86b}#bftop .e{color:#ff7a8c}#bftop .vs{opacity:.75;font-size:13px}
+#bftop:empty{display:none}#bftop .y{color:#9cc6ff}#bftop .e{color:#ff7a8c}#bftop .vs{opacity:.75;font-size:13px}
 /* bottom bar: one line + the real buttons */
 #bfbar{position:absolute;left:0;right:0;bottom:0;padding:6px 10px calc(8px + var(--sab,0px));background:linear-gradient(180deg,rgba(5,4,15,0),rgba(5,4,15,.82) 30%,rgba(5,4,15,.95));pointer-events:none;display:flex;flex-direction:column;gap:6px;align-items:stretch}
 #bfbar[hidden]{display:none}
@@ -103,9 +93,9 @@ html.bf #tags .tag .tgl{display:none}
 #bffing[hidden]{display:none}
 @keyframes bftap{0%,100%{margin:12px 0 0 6px}50%{margin:0}}
 @media (prefers-reduced-motion:reduce){#bf *{animation:none!important}}
-#bfl>.bfm,#bfl>.bftgt,#bfl>.bfact{z-index:2}
+#bfl>.bfm,#bfl>.bftgt{z-index:2}
 .bfm em.tg{bottom:-7px;left:-7px;font-size:13px;filter:drop-shadow(0 0 2px #000)}
-.bfd-h{font:700 14px/1.2 "Exo 2",sans-serif;color:#dfe3ff;margin-bottom:2px}.bfd-h i{font-style:normal;opacity:.7;font-size:12px}.bfd-h .y{color:#ffb86b}.bfd-h .e{color:#ff7a8c}
+.bfd-h{font:700 14px/1.2 "Exo 2",sans-serif;color:#dfe3ff;margin-bottom:2px}.bfd-h i{font-style:normal;opacity:.7;font-size:12px}.bfd-h .y{color:#9cc6ff}.bfd-h .e{color:#ff7a8c}
 .bfdmg{pointer-events:none!important;font:900 34px/1 Orbitron,"Exo 2",sans-serif;color:#ffd27a;text-shadow:0 0 10px #ff5020,0 3px 6px #000;animation:bfrise 2.4s ease-out forwards}
 .bfdmg.miss{color:#9db4ff;font-size:24px;text-shadow:0 0 8px #3050ff,0 3px 6px #000}
 @keyframes bfrise{0%{opacity:0;margin-top:20px;font-size:60px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-30px}}
@@ -278,7 +268,7 @@ html.ph #bfbtns .btn small.msub{font-size:11px}
 button.mv em.om,button.mv em.rk{position:absolute;right:1px;bottom:1px;font-style:normal;font-size:9px;font-weight:800;background:#d92b2b;color:#fff;border-radius:4px;padding:0 3px;line-height:1.3;white-space:nowrap;pointer-events:none}
 button.mv{position:relative}
 /* new tappable chips fade in where they will stay (opacity only: a chip that moves under the finger eats the tap) */
-.bfact,.bftgt,.bfm,.bfspot{animation-name:bffade;animation-duration:.18s;animation-timing-function:ease-out}
+.bftgt,.bfm,.bfspot{animation-name:bffade;animation-duration:.18s;animation-timing-function:ease-out}
 .bftgt{animation:bffade .18s ease-out,bftg 1s ease-in-out .18s infinite}
 @keyframes bffade{from{opacity:0}}
 html.bf #bftap{pointer-events:auto;display:flex;gap:14px;align-items:center;justify-content:center;width:100%;white-space:nowrap;font:700 15px "Exo 2",sans-serif;color:#ffe2a8}

@@ -210,23 +210,23 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | meadowfold | **7 9 8 9 9 8** | 5 8 8 9 8 6 | owner YES; journey 8 phone, 7 laptop; lesson card on the laptop to fix |
 | vale-of-banners | 8 8 6 8 8 8 | 8 8 6 8 8 8 | 6 to 7 stops per rival turn to fix; not on the shelf yet |
 | onyx-atelier | 7 8 9 7 8 7 | 7 8 9 9 8 8 | rival without Continue can be followed (4.5 works); owner's retest |
-| via-tessera | **7 7 7 8 7 7** | 6 7 7 8 7 6 | round 2 |
-| cauldron-fair | **7 9 7 8 8 8** | - | please retest |
-| rampart-and-vine | **7 8 7 9 9 7** | - | please retest |
-| short-fuse | **7 8 9 8 8 7** | - | please retest |
+| via-tessera | 7 8 8 8 7 8 | 7 8 8 7 7 7 | show the owner; build markers look like the rival's houses: in work |
+| cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
+| rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
+| short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
 | redline-rally | 8 8 7 8 8 7 | 8 8 7 8 8 8 | new table, recognised; owner's retest; long rounds and Boost button: in work |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
-| kaiten-kitchen | 9 8 8 6 8 9 | - | in work |
-| tidewake | 6 7 8 7 7 7 | - | owner: look rejected; look + journey in work |
+| kaiten-kitchen | 5 8 6 8 7 8 | 5 8 6 8 6 5 | lesson is 27 forced taps: staged first game in work |
+| tidewake | 6 7 8 8 8 8 | 6 7 8 8 8 8 | new look and journey; owner's retest; "Safest" button plays the game, lessons: in work |
 | wildmark | 6 8 8 8 8 7 | 6 8 8 8 8 8 | matches Meadowfold; tray tiles shrink late on the phone: in work |
 | wickdeep | 5 7 6 7 8 7 | 5 7 6 7 8 7 | first room is six taps without a decision: in work |
 | wildhaven | 7 6 7 5 6 7 | 7 6 6 5 6 6 | round 2 |
-| doorkick-dungeon | 5 7 4 7 7 6 | 5 7 4 8 7 5 | round 2 |
+| doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | five expansions in; portal texts, cut powers: in work |
 | emberclimb | 4 7 7 7 7 7 | 4 7 7 7 6 6 | round 2 |
 | nebula-aces | 6 6 5 5 6 6 | 6 6 5 5 6 5 | ships cannot be seen, camera moves by itself: in work |
-| crown-city-smash | 6 7 6 8 8 7 | - | owner NO to the story map (22 Dec); in review and in work |
+| crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
@@ -236,7 +236,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | shipwreck-isle | 6 7 6 7 6 5 | 6 7 6 7 7 7 | owner NO (22 Dec); scores are of the build before the redesign in work |
 | vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
 | final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
-| lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
+| lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

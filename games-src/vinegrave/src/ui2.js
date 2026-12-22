@@ -36,7 +36,7 @@ function slipFor(S, ms) {
     if (gd) h += `<div class="grow">${PIC.guard(x.guard)}<p><b>${esc(gd.name)}</b><br>Beat it: 5 points. If you stay beside it, you take a Dread card.</p></div>`;
     if (gd && (x.occ === UI.view || x.occ !== -1)) return h + pg(W1(gd.cost), star(5) + `<span class="g"><b>later, once: ${esc(V.opText(gd.boon))}</b></span>`) + (m ? btn(m, 'Beat it') : no(x.occ === UI.view ? (VG.has(me, gd.cost) ? '' : 'You cannot pay this yet.') : whyNotSite(x)));
     const pl = VG.payPlan(G, UI.view, x.cost), pay = (T ? '' : W1({ compass: V.DISC[x.lvl] })) + (m && pl ? payHTML(pl) : x.cost.map(t => `<span class="g">${ic(t)}<b>${V.TNAME[t]}</b></span>`).join(''));
-    if (T) return h + pg(pay, W1(T.rew)) + (m ? btn(m, 'Dig here') : no(whyNotSite(x)));
+    if (T) return h + pg(pay, W1(T.rew)) + (m && noGain(S.x) ? '<p>You gain nothing: the coins pay the trip.</p>' : '') + (m ? btn(m, 'Dig here') : no(whyNotSite(x)));
     return h + pg(pay, `<span class="g">${ic('idol')}<b>an idol, 3 points</b></span><span class="g"><b>its gift and the loot</b></span>`) + '<p>A guardian wakes here.</p>' + (m ? btn(m, 'Discover it') : no(whyNotSite(x)));
   }
   if (S.k === 'hand' || S.k === 'row') {
@@ -213,7 +213,7 @@ function travel(m, s, was, F) {   // returns how long it takes
   return Math.max(last, 500) + 100;
 }
 function bump(e) { if (!e || !e.isConnected) return; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
-function pop(e, t) { const r = Rc(e); if (!r || !t || UI.fast) return; const d = document.createElement('div'); d.className = 'vpop'; d.textContent = t; document.body.appendChild(d); d.style.left = Math.max(6, Math.min(innerWidth - d.offsetWidth - 6, r.left)) + 'px'; d.style.top = r.bottom + 4 + 'px'; setTimeout(() => d.remove(), 2200); }
+function pop(e, t) { const r = Rc(e); if (!r || !t || UI.fast) return; const d = document.createElement('div'); d.className = 'vpop'; d.textContent = t; document.body.appendChild(d); d.style.left = Math.max(6, Math.min(innerWidth - d.offsetWidth - 6, r.left)) + 'px'; let y = r.bottom + 4; $$('.vpop').forEach(o => { const q = o.getBoundingClientRect(), x = parseFloat(d.style.left); if (o !== d && x < q.right && x + d.offsetWidth > q.left && y < q.bottom && y + d.offsetHeight > q.top) y = q.bottom + 3; }); d.style.top = y + 'px'; setTimeout(() => d.remove(), 2200); }
 // ---------------------------------------------------------------- a ruin I found: the one moment worth stopping for
 function found(was, s, next) {
   const e = (G.ev || []).find(x => x.k === 'discover' && x.s === s), g = (G.ev || []).find(x => x.k === 'guardian'), d = (G.ev || []).find(x => x.k === 'idolfind'); if (!e || UI.fast || s !== UI.view) return rivalCrew(was, next);
@@ -228,9 +228,13 @@ function rivalCrew(was, next) {   // solo: the rival crew answers inside my move
   render(); say(t); UI.lastR = t; wait(beatMs(1800), () => { UI.rivalOn = false; next(); });
 }
 // ---------------------------------------------------------------- strong moves, for the ideas and the first game's feedback
+function noGain(i) {   // a trip that costs as many coins as the place gives back
+  const x = G.sites[i], rew = x.tile && V.SITE[x.tile].rew, pl = rew && VG.payPlan(G, UI.view, x.cost);
+  return !!pl && !pl.cards.length && Object.keys(rew).every(k => k === 'coin' && rew[k] <= pl.coins);
+}
 function evalMoves() {
   if (!G || G.phase !== 'play' || !myTurn() || G.q) return []; const s = VG.actor(G), key = turnKey() + JSON.stringify(G.p[s].res) + G.row.join() + gate(); if (evalMoves.k === key) return evalMoves.v; const out = [];
-  VG.moves(G).forEach(m => { if (m.free || m.t === 'pass') return; try { const c = VG.clone(G), r = VG.apply(c, m); if (r && r.ok) out.push({ m, v: VAI.value(c, s, 'hard') }); } catch (x) { } });
+  VG.moves(G).forEach(m => { if (m.free || m.t === 'pass' || (m.t === 'dig' && noGain(m.s))) return; try { const c = VG.clone(G), r = VG.apply(c, m); if (r && r.ok) out.push({ m, v: VAI.value(c, s, 'hard') }); } catch (x) { } });
   out.sort((x, y) => y.v - x.v); evalMoves.k = key; evalMoves.v = out; return out;
 }
 // ---------------------------------------------------------------- sound: small synth, silent until the first tap

@@ -25,11 +25,11 @@ html.ph .bftgt .die svg,html.ph .bfm .tg .die svg,html.ph .bfleg .die svg{width:
 #bftop,html.ph #bftop{top:0;left:0;right:0;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;border-radius:0;background:#0c0f20;border-bottom:2px solid #59627e;font:700 16px/1 "Exo 2",sans-serif}
 #bftop:empty{display:none!important}
 #bftop .mat{display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding:0 6px;color:#fff;box-sizing:border-box}
-#bftop .mat.y{border-top:4px solid #f08a3a;background:#2a1a12}
+#bftop .mat.y{border-top:4px solid #3f8cff;background:#10203c}
 #bftop .mat.e{border-top:4px solid #e0304a;background:#2b1019;border-left:2px solid #59627e}
 html.ph #bftop .mat *,html.ph #bftop .mat{font-size:16px!important}
 #bftop em,#bftop i{font-style:normal}#bftop em{margin-right:4px}
-#bftop .y em{color:#ffb86b}#bftop .e em{color:#ff9aa6}
+#bftop .y em{color:#9cc6ff}#bftop .e em{color:#ff9aa6}
 #bftop .ico{width:20px;height:20px}#bftop .tok{width:22px;height:22px;margin-left:5px}
 .bfleg{top:48px}
 
@@ -49,8 +49,8 @@ html.ph #tags .tag .tok{width:18px;height:18px;vertical-align:-3px;margin-right:
 #bfbar{background:#0c0f20;border-top:2px solid #59627e;padding:8px 10px calc(10px + var(--sab,0px));gap:8px}
 html.ph #bfhint,html.ph #bfhint:not(:empty){width:auto;max-width:none;margin:0;padding:4px 6px;min-height:26px;background:none;border-radius:0;color:#fff;font:700 18px/1.35 "Exo 2",sans-serif;text-align:center}
 html.ph #bfhint:empty{display:none}
-#bfhint b{font-weight:800;color:#ffd27a}#bfhint b.y,.bfd-r .who .y{color:#ffb86b}#bfhint b.e,.bfd-r .who .e{color:#ff9aa6}
-html.ph #bfhint.mine{box-shadow:inset 0 -3px #f08a3a}html.ph #bfhint.foe{box-shadow:inset 0 -3px #e0304a}
+#bfhint b{font-weight:800;color:#ffd27a}#bfhint b.y,.bfd-r .who .y{color:#9cc6ff}#bfhint b.e,.bfd-r .who .e{color:#ff9aa6}
+html.ph #bfhint.mine{box-shadow:inset 0 -3px #3f8cff}html.ph #bfhint.foe{box-shadow:inset 0 -3px #e0304a}
 #bfhint .tok{width:22px;height:22px;vertical-align:-5px}
 
 /* buttons: centred, one filled button per screen, a waiting button is plain grey with readable text */
@@ -60,22 +60,21 @@ html.ph #bfhint.mine{box-shadow:inset 0 -3px #f08a3a}html.ph #bfhint.foe{box-sha
 html #bfbtns .btn small.msub,html.ph #bfbtns .btn small.msub{flex:1 0 100%;font-size:14px;opacity:1}
 html.sk #bfbtns .btn.primary:disabled{opacity:1;filter:none;border-image:none;border-color:#262c40;border-radius:12px;background:#262c40;box-shadow:inset 0 0 0 20px #262c40,0 0 0 2px #59627e;color:#c9cfdf;text-shadow:none}
 
-/* rings: gold = tap me, solid = acting, dashed = target */
-.bfring.src,.bfring.dst{pointer-events:none!important;border:4px solid #ff6b78;box-shadow:none}
-.bfring.src.mine,.bfring.dst.mine{border-color:#ffb86b}
-.bfring.dst{border-style:dashed}
-.bfring.need{box-shadow:none;border-width:4px}
-.bfring.sel{box-shadow:none}
-@keyframes bfpulse{50%{border-color:#fff}}
 .bfp.on,.bfshot.fire{filter:none}
 .bfshot.fire{stroke-width:4;stroke-dasharray:none}
 .bfrlab,html .bfrlab{width:26px;height:26px;background:#0c0f20;color:#ffd27a;border:2px solid #ffd27a;font:800 14px/1 "Exo 2",sans-serif;box-shadow:none}
 
 /* action chips and the shoot button on the board */
-.bfact{background:#0c0f20;border-color:#8fa0c8;box-shadow:0 3px 6px rgba(0,0,0,.5);color:#fff;border-radius:12px;width:70px;height:66px}
-.bfact .tok{width:32px;height:32px}.bfact i:not(.tok){font-size:14px;max-width:64px;margin-top:4px}
-.bfact.rec{border:3px solid #ffc86b;box-shadow:0 3px 6px rgba(0,0,0,.5);color:#fff}
-.bfact.skip{width:52px;height:52px;border-radius:12px;opacity:1;color:#fff;border-color:#59627e}.bfact.skip i{font-size:14px}
+#bfbtns:has(.bfact){flex-wrap:wrap}
+.bfact{flex:1 1 30%;min-width:104px;max-width:240px;min-height:76px;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;align-content:center;gap:2px 8px;padding:6px 4px;border:2px solid #8fa0c8;border-radius:12px;background:#1b2338;color:#fff;font:800 18px/1.1 "Exo 2",sans-serif;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.bfact span{font-size:24px;line-height:1}.bfact .tok{width:28px;height:28px;vertical-align:middle}.bfact i:not(.tok){font-style:normal}
+.bfact small{grid-column:1/-1;font:600 14px/1.15 "Exo 2",sans-serif;color:#dfe3f2}
+.bfact.rec{border:3px solid #ffc86b}
+html.bf-wide .bfact small{font-size:16px}html.bf-wide #bfbtns:has(.bfact){flex-wrap:nowrap}html.bf-wide .bfact{flex:1 1 0;min-height:72px}
+#bfagain{position:absolute;right:8px;top:48px;min-height:44px;padding:0 14px;border:2px solid #59627e;border-radius:10px;background:#0c0f20;color:#fff;font:700 16px/1 "Exo 2",sans-serif;pointer-events:auto;cursor:pointer;z-index:7}#bfagain[hidden]{display:none}#bfagain:not([hidden])~#bfside.strip section{margin-top:50px}
+html.bf-wide #bfagain{right:calc(16.5% + 12px);top:12px}
+.bfskip{min-height:44px;padding:0 16px;border:2px solid #59627e;border-radius:10px;background:#1b2338;color:#fff;font:700 16px/1 "Exo 2",sans-serif;pointer-events:auto;cursor:pointer}
+.bfp.trail{stroke:#c3142a;stroke-width:4;stroke-dasharray:9 7;opacity:.85}.bfp.trail.st{stroke-width:3;stroke-dasharray:none}
 .bftgt{min-width:104px;height:56px;border-radius:12px;background:#0c0f20;border-color:#ff6b78;box-shadow:0 3px 6px rgba(0,0,0,.5);animation:none}
 .bftgt span{font:800 16px/1.1 "Exo 2",sans-serif}.bftgt i{font:800 16px/1.2 "Exo 2",sans-serif}.bftgt i small,.bftgt em{font-size:14px;opacity:1;margin:0 5px}
 .bftgt.rec{border-color:#ffc86b}
@@ -106,6 +105,9 @@ html.ph:not(.ph-big) .ph-chip i.you{display:none}
 #bfdial .ditem.g{background:#7fe0a5}#bfdial .ditem.r{background:#c62839;color:#fff}
 #bfdial .ditem b{font-size:18px}
 #bfdial .ditem.danger{box-shadow:none}
+#bfdial .ditem.no,#bfdial .ditem.no.r{background:#3a2a34;color:#a9a3b5}
+html.bf-wide #bfdial{left:8px;bottom:8px;transform:none;width:max(330px,calc(16.5% - 16px))}
+html.bf-wide #bfdial .dwin{flex-wrap:wrap}html.bf-wide #bfdial .dwd{height:66px;flex:1 1 200px}html.bf-wide #bfdial .dwin .btn.primary{flex:1 0 100%}html.bf-wide #bfdial .ditem{height:52px}
 #bfdial .ditem.on{background:#ffc86b;color:#10131f;outline:3px solid #fff}
 #bfdial .ditem em{position:absolute;top:-4px;right:-3px;width:18px;height:18px;border-radius:50%;font:800 14px/18px "Exo 2",sans-serif;text-align:center;background:#0c0f20;color:#ffd27a}
 #bfdial .ditem em.rk{background:#a01020;color:#fff}
@@ -114,12 +116,23 @@ html.ph:not(.ph-big) .ph-chip i.you{display:none}
 /* the dice tray: docked above the caption, never over the ships */
 #bfdice,#bfdice.res{left:0;right:0;top:auto;bottom:calc(var(--dbar,70px) - 1px);transform:none;transition:none;animation:none;min-width:0;max-width:520px;margin:0 auto;border-radius:14px 14px 0 0;border:3px solid #59627e;border-bottom:0;background:#141a33;box-shadow:inset 0 6px 14px rgba(0,0,0,.55);padding:10px 12px;display:grid;gap:6px;text-align:left}
 #bfdice[hidden]{display:none}
-.bfd-r{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;justify-content:stretch}
+#bfdice{contain:paint}/* tumbling dice stay inside the tray (their layers blanked a strip of the mat for a moment) */
+.bfd-r{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;justify-content:stretch}
 .bfd-r .who{width:auto;text-align:left;font:600 14px/1.2 "Exo 2",sans-serif;color:#dfe3f2;white-space:normal}
 .bfd-r .who b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}
 .bfd-r .dice{min-height:50px;gap:4px;margin:0}
 .bfd-r .muted{font:600 16px/1 "Exo 2",sans-serif;font-style:normal;color:#c9cfdf}
-#bfdice .die,#bfdice .die svg{width:46px;height:50px}
+#bfdice .die,#bfdice .die svg{width:58px;height:62px}
+#bfdice .dw{display:grid;justify-items:center;gap:1px}#bfdice .dw em{font:700 14px/1 "Exo 2",sans-serif;color:#fff}
+#bfdice .dice:has(.dw:nth-child(5)) :is(.die,.die svg){width:46px;height:50px}
+html.bf-wide #bfdice,html.bf-wide #bfdice.res{bottom:auto;right:auto;margin:0;width:720px;max-width:720px;border:3px solid #59627e;border-radius:14px;padding:12px 18px}
+html.bf-wide #bfdice .die,html.bf-wide #bfdice .die svg{width:86px;height:92px}html.bf-wide #bfdice .dw em{font-size:18px}
+html.bf-wide #bfdice .dice:has(.dw:nth-child(7)) :is(.die,.die svg){width:62px;height:66px}
+html.bf-wide .bfd-r{grid-template-columns:130px 1fr}html.bf-wide .bfd-r .who{font-size:16px}html.bf-wide .bfd-r .who b{font-size:20px}html.bf-wide .bfd-out,html.bf-wide .bfd-out b{font-size:24px!important}
+#bfside.strip{position:absolute;left:0;right:0;bottom:calc(var(--dbar,90px) + 2px);display:flex;gap:6px;padding:0 6px;box-sizing:border-box;overflow:auto;pointer-events:auto;align-items:flex-start}#bfside.strip[hidden]{display:none}
+html #bfside.strip section{position:static;width:auto;flex:min(3,var(--y,1)) 1 0;padding:5px;gap:5px;flex-direction:row;flex-wrap:wrap;border:0;border-top:4px solid #3f8cff;border-radius:10px;overflow:visible}html #bfside.strip section.e{border-top-color:#e0304a;flex-grow:min(3,var(--e,1))}
+#bfside.strip h3{display:none}#bfside.strip .scard{flex:1 1 84px;width:auto;min-width:0;gap:3px;padding:6px;font-size:15px;border-radius:8px}#bfside.strip .scard b{font-size:16px}#bfside.strip .scard small{display:none}
+html.ph #bfside.strip .tok{width:18px;height:18px;vertical-align:-3px;margin:0 2px 0 5px}html.ph #bfside.strip span>.tok:first-child{margin-left:0}html.ph #bfside.strip .die,html.ph #bfside.strip .die svg{width:18px;height:20px;vertical-align:-4px;margin-right:2px}
 #bfdice .dice .die:nth-child(n){animation:none}
 #bfdice .dice .die.roll:nth-child(n){animation:dtumble .8s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i)*50ms)}
 #bfdice .dice .die.turned:nth-child(n){animation:dturn .4s ease-out}
@@ -158,9 +171,9 @@ html #modal .dlg.start .launchbar .na-play{font-size:26px!important}
 
 /* wide screens: the two player mats beside the board */
 #bfside[hidden]{display:none}
-#bfside section{position:absolute;top:0;bottom:0;width:16.5%;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto;pointer-events:auto;background:#1b1410;border-top:5px solid #f08a3a}
+#bfside section{position:absolute;top:0;bottom:0;width:16.5%;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto;pointer-events:auto;background:#0e1a30;border-top:5px solid #3f8cff}
 #bfside section.y{left:0;border-right:3px solid #59627e}#bfside section.e{right:0;border-left:3px solid #59627e;background:#1d1016;border-top-color:#e0304a}
-#bfside h3{margin:0;font:800 22px/1.2 "Exo 2",sans-serif;color:#ffb86b}#bfside .e h3{color:#ff9aa6}
+#bfside h3{margin:0;font:800 22px/1.2 "Exo 2",sans-serif;color:#9cc6ff}#bfside .e h3{color:#ff9aa6}
 #bfside .scard{flex:0 0 auto;display:grid;gap:6px;width:100%;text-align:left;padding:10px 12px;border:2px solid #59627e;border-radius:12px;background:#0c0f20;color:#fff;font:700 18px/1.3 "Exo 2",sans-serif;cursor:pointer}
 #bfside .scard:hover,#bfside .scard:focus-visible{border-color:#fff}#bfside .scard.on{border-color:#ffc86b}
 #bfside .scard b{font-size:20px}#bfside .scard small{font-size:16px;color:#dfe3f2;margin-left:8px}
@@ -181,3 +194,12 @@ html.ph body .gx-bar>button[data-a="rules"]::after{content:"Rules"}
 html.ph body .gx-bar>button.ph-cam::after{content:"View"}
 html.ph body .gx-bar>button#bulbbtn::after{content:"Hint"}
 html.ph body .gx-bar>button.gx-gear::after{content:"Menu"}
+/* a computer has room for the name beside the picture; the phone keeps it under it, both whole */
+html.ph.ph-big body .gx-bar>button:is([data-gx="d-squads"],[data-a="rules"],.ph-cam,#bulbbtn,.gx-gear){flex-direction:row;width:auto;min-width:92px;gap:6px}
+html.ph.ph-big body .gx-bar>button:is([data-gx="d-squads"],[data-a="rules"],.ph-cam,#bulbbtn,.gx-gear)::after{font-size:16px;line-height:1.3}
+html.ph.ph-p:not(.ph-big) body .gx-bar>button:is([data-gx="d-squads"],[data-a="rules"],.ph-cam,#bulbbtn,.gx-gear)>*{max-height:17px}
+html.bf-wide #bfdial .dwin .btn.primary{justify-content:center;text-align:center}
+/* the caption bar keeps its height through a turn, so the cards and the dice under the mat never jump */
+html.bf.bf-play #bfbar{min-height:104px;box-sizing:border-box}html.bf-wide.bf.bf-play #bfbar{min-height:100px}
+/* phone: hull and shields are on the pilot cards under the mat, so the plate is only the name and the tokens */
+html.ph.ph-p:not(.ph-big) #tags .tag{padding:2px 5px}html.ph.ph-p:not(.ph-big) #tags .tag :is(.h,.sh){display:none}html.ph.ph-p:not(.ph-big) #tags .tag span:not(:has(.st,.f,.e,.l,.io)){display:none}

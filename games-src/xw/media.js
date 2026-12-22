@@ -11,13 +11,12 @@ function artVars(){const set=(k,f)=>pre(f,()=>R.style.setProperty(k,'url('+MEDIA
   set('--na-title',phone()?'title-phone':'title');set('--na-end-win','end-win');set('--na-end-lose','end-lose');
   const t=unl('table')==='nebula7'?'table-nebula7':'arena-floor';pre(t,()=>{R.style.setProperty('--tbl-img','url('+MEDIA+t+'.webp)');if(tblWant!==t){tblWant=t;skin()}});
   pre(phone()?'table-default-phone':'table-default',()=>R.style.setProperty('--tbl-flat','url('+MEDIA+(phone()?'table-default-phone':'table-default')+'.webp)'))}
-// ---- 3D mat: a painted plane just under the holographic grid (the unlock Nebula-7 dust swaps it); plain dark plate while loading and on Low
+// ---- 3D mat: the painting is a faint print on the light mat (the unlock Nebula-7 dust swaps it)
 let tblWant='',skinPl=null,skinFile='';
 function skin(){if(typeof V3==='undefined'||!V3.mat||typeof THREE==='undefined')return;const f=tblWant||'arena-floor';
   if(skinFile!==f&&IMG_OK[f]){skinFile=f;new THREE.TextureLoader().load(MEDIA+f+'.webp',tx=>{try{tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
-      if(!skinPl){const M=91.4,g=new THREE.PlaneGeometry(M,M).translate(M/2,M/2,0);skinPl=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.92,depthWrite:false,toneMapped:false}));
-        skinPl.rotation.x=-Math.PI/2;skinPl.position.set(0,.01,M);skinPl.renderOrder=-2;V3.mat.add(skinPl)}else{if(skinPl.material.map)skinPl.material.map.dispose();skinPl.material.map=tx;skinPl.material.needsUpdate=true}}catch(e){}})}
-  if(skinPl){const lo=V3.q==='low';if(skinPl.material.transparent===lo){skinPl.material.transparent=!lo;skinPl.material.opacity=lo?1:.92;skinPl.material.depthWrite=lo;skinPl.material.needsUpdate=true}if(V3.plate)V3.plate.visible=!lo}}   /* low: the painting is opaque and the plate under it is not drawn, so it costs no extra fill */
+      if(!skinPl){const M=91.4,g=new THREE.PlaneGeometry(M,M).translate(M/2,M/2,0);skinPl=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.16,depthWrite:false,toneMapped:false}));
+        skinPl.rotation.x=-Math.PI/2;skinPl.position.set(0,.01,M);skinPl.renderOrder=-2;V3.mat.add(skinPl)}else{if(skinPl.material.map)skinPl.material.map.dispose();skinPl.material.map=tx;skinPl.material.needsUpdate=true}}catch(e){}})}}
 // ---- end banner class on the debrief panel (win / lose)
 function endMark(){const d=document.querySelector('#modal .dlg.debrief');if(!d)return;const me=typeof soloSide==='function'?soloSide():-1,w=G&&G.winner;d.dataset.end=(me<0||w==='P'+(me+1)||!w)?'win':'lose'}
 // ---- music: five slots, two songs each
