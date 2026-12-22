@@ -7,11 +7,18 @@
 
   var counted = 0, turn0 = 0, wired = false;
 
-  // id of the START_HAND card with this action (every starting card has a unique id)
+  // id of the START_HAND card with this action (the first Governor of the two)
   function cardId(act) {
     var ids = VT.D.START_HAND;
     for (var i = 0; i < ids.length; i++) if (VT.D.CARDS[ids[i]].act === act) return ids[i];
     return -1;
+  }
+  // a Settler is a bought card: take one out of the market (display or deck) and return its id
+  function boughtSettler() {
+    var id = VT.D.CARDS.filter(function (c) { return c.act === 'colo' && c.deck === 1; })[0].id;
+    G.deck = G.deck.filter(function (x) { return x !== id; }); G.disp = G.disp.filter(function (x) { return x !== id; });
+    while (G.disp.length < VT.D.DISPLAY && G.deck.length) G.disp.push(G.deck.shift());
+    return id;
   }
   function cardName(id) { return id == null ? 'no card' : VT.D.CARDS[id].n; }
   function live() { return !!(window.GXST && GXST.active()); }
@@ -37,7 +44,7 @@
   function start(seed) {
     VTUI.UI.fast = true;
     VTUI.startGame('vs', { lvl: 'easy', seed: seed, first: 0 });
-    return new Promise(function (r) { setTimeout(r, 400); });
+    return Promise.resolve();   // staged before the first paint: a lesson never shows another state first
   }
   function settle() { return !VTUI.UI.busy; }
   function onMap() { return VT.onBoard(G.pl[0]); }
@@ -50,13 +57,13 @@
   window.VTSCN.push({
     id: 'settle',
     title: 'Settler',
-    rule: 'Settler sends a cart or ship for 1 grain + 1 tool each, or takes coins instead of a piece.',
+    rule: 'You bought a Settler. It sends a cart or ship for 1 grain + 1 tool each, or takes coins instead of a piece.',
     goal: 'Have 3 carts or ships on the map',
     setup: function () {
       wire();
       return start(11).then(function () {
         var p = G.pl[0], D = VT.D;
-        p.hand = [cardId('colo'), cardId('trib'), cardId('arch'), cardId('pref'), cardId('merc'), cardId('dipl'), cardId('sen')];
+        p.hand = [boughtSettler()].concat(VT.D.START_HAND);
         p.disc = [];
         p.goods = { brick: 0, food: 2, tool: 2, wine: 0, cloth: 0 };
         p.cols = [
@@ -70,7 +77,7 @@
     success: function () { return settle() && onMap() >= 3; },
     fail: function () {
       if (!counted || !turnOver() || onMap() >= 3) return false;
-      if (G.lastPlayed === cardId('colo')) return 'The Settler sent no piece (coins or nothing): the turn ended with ' + onMap() + ' of 3 on the map.';
+      if (G.lastPlayed != null && VT.D.CARDS[G.lastPlayed].act === 'colo') return 'The Settler sent no piece (coins or nothing): the turn ended with ' + onMap() + ' of 3 on the map.';
       return 'Played the ' + cardName(G.lastPlayed) + ', not the Settler: no piece was sent, so the turn ended with ' + onMap() + ' of 3 on the map.';
     },
     step: function () {
@@ -101,7 +108,7 @@
       return start(12).then(function () {
         var p = G.pl[0], D = VT.D;
         p.hand = [cardId('trib'), cardId('pref')];
-        p.disc = [cardId('arch'), cardId('dipl'), cardId('sen'), cardId('merc'), cardId('colo')];
+        p.disc = [cardId('arch'), cardId('dipl'), cardId('sen'), cardId('merc'), VT.D.START_HAND[6]];
         p.cols = [
           { t: 'L', at: { c: D.CAPITAL } }, { t: 'S', at: { c: D.CAPITAL } },
           { t: 'L', at: null }, { t: 'L', at: null }, { t: 'S', at: null }, { t: 'S', at: null }];

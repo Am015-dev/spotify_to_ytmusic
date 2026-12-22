@@ -45,7 +45,7 @@ mk.en = 6; mk.stance = 'c'; playId(G, 'm-empty-fist', 0); ok(mk.en === 6, 'R18 e
 mk.en = 3; mk.stance = 'c'; mk.hand.push(E.mk('m-empty-fist')); E.performMove({ t: 'play', h: 0, c: mk.hand.length - 1, e: 0 }); ok(mk.en === 4, 'R06 calm exit still gives 2 energy');
 // R17 strength cap 8, block cap 60
 G = fresh(['w'], 15); hw = G.hs[0]; hw.st.str = 7; playId(G, 'w-kindle'); ok(hw.st.str === 8, 'R17 strength capped at 8');
-hw.blk = 20 * SC - 2; playId(G, 'w-defend'); ok(hw.blk === 20 * SC, 'R17 player block capped at 20 x SCALE');
+hw.blk = 20 * SC; playId(G, 'w-defend'); ok(hw.blk === 20 * SC, 'R17 player block capped at 20 x SCALE');
 // R01 no hand cap
 hw.hand = []; for (let i = 0; i < 11; i++) hw.hand.push(E.mk('w-defend')); hw.draw = []; for (let i = 0; i < 6; i++) hw.draw.push(E.mk('w-strike'));
 playId(G, 'w-second-wind'); ok(hw.hand.length === 13, 'R01 no hand cap (' + hw.hand.length + ' cards)');
@@ -122,9 +122,12 @@ ok(G.b.en[0].mhp >= Math.round(D.ENEMIES[G.b.en[0].id].hp[0] * 1.25), 'R22 act 2
 E.newGame({ heroes: ['w'], seed: 32, acts: 3, final: 1 }); G = E.G(); ok(G.acts === 4, 'R25 final act makes 4 acts');
 E.newGame({ heroes: ['w'], seed: 33, startAct: 4 }); G = E.G(); ok(G.act === 4 && G.boss === 'ember-tyrant', 'R25 a chapter can start in the final act');
 E.performMove({ t: 'go', n: E.validMoves()[0].n }); const a4ids = Object.keys(D.ENCA[4]).reduce((a, k) => a.concat(...D.ENCA[4][k]), []); ok(G.b.en.every(e => a4ids.indexOf(e.id) >= 0), 'R25 final-act fights use the act 4 deck');
-// R26 frail: an enemy applies Frail, block cards give 25% less while it lasts
-E.newGame({ heroes: ['w'], seed: 34, startAct: 2 }); E.performMove({ t: 'go', n: E.validMoves()[0].n }); G = E.G(); G.hs[0].st = { frail: 1 }; G.hs[0].blk = 0; playId(G, 'w-iron-skin'); ok(G.hs[0].blk === Math.floor(2 * SC * 0.75), 'R26 frail: 2 x SCALE block loses 25%');
-ok(D.ENEMIES['ash-wisp'].pat[0].frail === 2 && D.ENEMIES['tomb-king'].pat[0].frail === 2, 'R26 act 2/3 foes apply Frail');
+// R26 Frail is a video-game rule the table game does not have: no foe, card or engine line may use it
+ok(!/frail/i.test(JSON.stringify([D.ENEMIES, D.CARDS, D.EVENTS, D.RELICS])) && !/frail/i.test(fs.readFileSync(path.join(__dirname, 'src', 'engine.js'), 'utf8')), 'R26 no Frail anywhere');
+// R26b a changed number says why
+{ const g = fresh(['w'], 52), e = g.b.en[0]; e.st = { vuln: 1 }; g.hs[0].st = { str: 1 }; g.q.length = 0; playId(g, 'w-strike', 0); const f = g.q.filter(x => x.k === 'dmg')[0]; ok(f.n === 4 * SC && f.y === '1, +1 Strength, doubled by Vulnerable', 'R26b the hit says why: ' + f.y); }
+// R26c the normal game: real HP, 2 coins solo, none for two heroes, no free potions
+{ E.newGame({ heroes: ['w'], seed: 3 }); let g = E.G(); ok(g.hs[0].mhp === 10 && g.gold === 2 && !g.pots.length, 'R26c solo start: 10 HP, 2 gold, no potions'); E.newGame({ heroes: ['w', 's'], seed: 3 }); ok(E.G().gold === 0, 'R26c two heroes start with 0 gold'); }
 // R27 last stand: boss fight, 2 heroes, the first fall leaves that hero at 1 HP with Weak 3; the second fall loses
 E.newGame({ heroes: ['w', 's'], seed: 35, boss: 'mire-behemoth' }); G = E.G(); E.debug.boss();
 ok(G.b && G.b.kind === 'b', 'R27 boss fight starts'); E.debug.hurt(0, 999); ok(G.scr === 'battle' && G.hs[0].hp === 1 && G.hs[0].st.weak === 3, 'R27 last stand: first fall keeps 1 HP, Weak 3');
@@ -136,12 +139,12 @@ ok(its.filter(x => x.t === 'card' && D.CARDS[x.id].hero === 'w').length === 3 &&
 ok(pts[0].p === pts[1].p - SC && rel[0].p === SC * (D.RELICS[rel[0].id].rar === 'u' ? 8 : 5), 'R23 merchant: first relic and potion one coin (SCALE gold) cheaper');
 // UI contract: plain-word keyword lines
 const ln = id => E.lines(E.eff({ id, u: 0 })).join(' ');
-ok(/Retain/.test(ln('m-judgment')) && /Scry 3/.test(ln('m-third-eye')) && /Miracle/.test(ln('m-zen-burst')) && /Shivs \(8-damage/.test(ln('s-blade-fan')), 'lines: Retain, Scry, Miracle, Shiv described');
+ok(/Retain/.test(ln('m-judgment')) && /Scry 3/.test(ln('m-third-eye')) && /Miracle/.test(ln('m-zen-burst')) && /Shivs \(1-damage/.test(ln('s-blade-fan')), 'lines: Retain, Scry, Miracle, Shiv described');
 // dice: clover relic and lucky potion
 E.newGame({ heroes: ['w'], seed: 1 }); E.performMove({ t: 'go', n: E.validMoves()[0].n }); G = E.G();
 { const h = G.hs[0];
 G.lucky = 1; const before = G.q.length; h.hand = [E.mk('w-wild-swing')]; h.en = 3; h.st = {}; const t0 = G.b.en[0]; t0.blk = 0; t0.st = {}; t0.hp = t0.mhp = 100; const hp0 = t0.hp;
-E.performMove({ t: 'play', h: 0, c: 0, e: 0 }); ok(G.q.slice(before).some(f => f.k === 'die' && f.n === 6) && hp0 - t0.hp >= 14, 'fortune die forces a 6: wild swing deals 14');
+E.performMove({ t: 'play', h: 0, c: 0, e: 0 }); ok(G.q.slice(before).some(f => f.k === 'die' && f.n === 6) && hp0 - t0.hp === 3 * SC, 'fortune die forces a 6: wild swing deals 3');
 h.hand = [E.mk('wound'), E.mk('burn')]; ok(!E.validMoves().some(m => m.t === 'play'), 'status cards are unplayable'); }
 // orbs
 E.newGame({ heroes: ['a'], seed: 5 }); E.performMove({ t: 'go', n: E.validMoves()[0].n }); G = E.G(); G.b.en.forEach(e => { e.hp = e.mhp = 200; });   // sturdy foe so evokes cannot end the fight

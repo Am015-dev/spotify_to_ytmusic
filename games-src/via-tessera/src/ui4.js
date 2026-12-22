@@ -17,7 +17,7 @@ var LESSONS = [
   { id: 'merc', t: 'Trader', s: 'Take 3 coins (5 on bought Traders), then buy or sell up to 2 kinds of goods.', why: 'Prices: brick 3, grain 4, tools 5, wine 6, cloth 7.', card: 'merc', ev: 'trade' },
   { id: 'sen', t: 'Patron', s: 'Buy up to 2 market cards for their printed goods plus the slot’s extra.', why: 'Far slots cost more; bought cards go to your hand.', card: 'sen', tg: '#mktb', ev: 'buy' },
   { id: 'cons', t: 'Censor', s: 'This market card buys 1 card for its printed goods only.', why: 'It skips the costly slot extras.', tg: '#mktb' },
-  { id: 'colo', t: 'Settler', s: 'Pay 1 grain and 1 tool per new cart or ship in Caput or your cities, or take 5 coins plus 1 per piece on the map.', why: 'More pieces mean more Builder steps.', card: 'colo', ev: 'colo' },
+  { id: 'colo', t: 'Settler', s: 'Buy one in the market. Then pay 1 grain and 1 tool per new cart or ship in Caput or your cities, or take 5 coins plus 1 per piece on the map.', why: 'More pieces mean more Builder steps.', card: 'colo', ev: 'colo' },
   { id: 'dipl', t: 'Envoy', s: 'Do the action of the card on top of the rival’s played pile.', why: 'You cannot copy an Envoy or an empty pile.', card: 'dipl', ev: 'copy' },
   { id: 'trib', t: 'Herald', s: 'Take all played cards back, get 1 coin per card over 3, then you may buy a cart or ship.', why: 'Play it once your best cards are used.', card: 'trib', ev: 'play:trib' },
   { id: 'spec', t: 'Makers', s: 'Potter, Reaper, Tinker, Presser and Dyer make 1 good in each of your cities of that good.', why: 'Only you produce, and each Maker scores for the Owl.', tg: '#mktb' },

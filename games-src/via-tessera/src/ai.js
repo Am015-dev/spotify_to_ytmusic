@@ -100,7 +100,7 @@
     if (G.pend || (G.drop && G.drop.length)) return bestStep(G, pi, lvl, lvl === 'easy' ? 0 : 1);
     var ms = VT.validMoves(G), best = null, bv = -1e9, seen = {};
     ms.forEach(function (m) {
-      var id = G.pl[pi].hand[m.i]; if (seen[id]) return; seen[id] = 1;
+      var cd = D.CARDS[G.pl[pi].hand[m.i]], key = cd.act + cd.god + cd.spec + cd.coins; if (seen[key]) return; seen[key] = 1;   // two equal cards: look once
       var c = VT.clone(G); VT.performMove(c, m); finish(c, pi, lvl, lvl === 'easy' ? 0 : 1);
       var v = VAI.value(c, pi, lvl) + (w.noise ? (VT.rnd(c) - 0.5) * w.noise : 0);
       if (v > bv) { bv = v; best = m; }
