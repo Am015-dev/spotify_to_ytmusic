@@ -24,6 +24,28 @@ function xpSvg(n){
       '<path d="M19 26 C22 18 42 18 45 26 C40 22 24 22 19 26 Z" fill="#c4861c" stroke="#3a1a10" stroke-width="1.2"/>'+
       '<circle cx="26" cy="32" r="1.6" fill="#3a1a10"/><circle cx="38" cy="32" r="1.6" fill="#3a1a10"/>'+
       '<path d="M27 40 Q32 44 37 40" fill="none" stroke="#a8322a" stroke-width="2" stroke-linecap="round"/>',
+    reeve:'<path d="M14 58 V40 Q14 30 24 28 L40 28 Q50 30 50 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="21" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
+      '<ellipse cx="32" cy="15" rx="18" ry="4" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M24 15 Q32 6 40 15 Z" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#3a1a10" stroke-width="4.4"/>'+
+      '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#f0c040" stroke-width="2"/>'+
+      '<circle cx="32" cy="42" r="3.2" fill="#f0c040" stroke="#3a1a10" stroke-width="1"/>',
+    cart:'<path d="M6 32 Q6 14 24 14 L40 14 Q56 14 56 32 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="6" y="32" width="50" height="10" rx="1.5" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M56 38 L62 46" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle cx="18" cy="48" r="9" fill="#5a3a20" stroke="#3a1a10" stroke-width="2"/><circle cx="18" cy="48" r="2.5" fill="#d9b070" stroke="#3a1a10" stroke-width="1"/>'+
+      '<circle cx="46" cy="48" r="9" fill="#5a3a20" stroke="#3a1a10" stroke-width="2"/><circle cx="46" cy="48" r="2.5" fill="#d9b070" stroke="#3a1a10" stroke-width="1"/>',
+    granary:'<rect x="11" y="32" width="42" height="24" fill="#e8d9b0" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M6 34 L32 10 L58 34 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="22" y="38" width="20" height="18" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 38 V56" stroke="#3a1a10" stroke-width="1.4"/>',
+    abbey:'<ellipse cx="32" cy="52" rx="29" ry="9" fill="#9cc476" stroke="#3a1a10" stroke-width="2.2"/>'+
+      '<rect x="16" y="32" width="26" height="20" fill="#ece4d2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<rect x="38" y="14" width="14" height="38" fill="#d8cfbb" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M37 14 L45 4 L53 14 Z" fill="#5f6670" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="43" y="22" width="4" height="6" fill="#3a1a10"/>'+
+      '<path d="M26 52 V42 Q29 37 32 42 V52" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>',
     crown:'<path d="M10 46 L12 22 L22 34 L32 16 L42 34 L52 22 L54 46 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
       '<rect x="10" y="44" width="44" height="7" rx="2" fill="#d99a22" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<circle cx="12" cy="22" r="3" fill="#c8372d" stroke="#3a1a10" stroke-width="1"/><circle cx="32" cy="16" r="3" fill="#2d62b8" stroke="#3a1a10" stroke-width="1"/><circle cx="52" cy="22" r="3" fill="#3b8a45" stroke="#3a1a10" stroke-width="1"/>',
@@ -128,6 +150,96 @@ function capCam(){
   for(const m of validMoves(sideToAct()))if(m.act==='cap'||m.act==='captop')keys.add(xpKey(m));
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+
+// ---------- the abbey box: the abbey tile, the reeve, the cart and the granaries ----------
+// a figure's piece in its player's colour (the reeve's coat, the cart's cover, the granary roof)
+function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary'}[k])+'</span>'}
+function xpClearSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove()}
+function xpGlowBtn(m,s,wx,wy,html,label,aria,onClick){
+  const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[s]);
+  b.setAttribute('aria-label',aria);b.innerHTML=html;
+  const a=document.createElement('span');a.className='flab';a.textContent=label;b.appendChild(a);
+  b.addEventListener('click',onClick);addOv(b,wx,wy);return b}
+
+// the draw step: a button on every hole where the abbey can go
+function preSpots(){
+  xpClearSpots();
+  if(!G||!myTurn('pre'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='abbey')continue;
+    xpGlowBtn(m,s,m.x*100+50,m.y*100+50,xpSvg('abbey'),'Abbey','Lay the abbey here',()=>{if(!UI.moved)performMove(m,sideToAct())});
+  }
+  placeOverlay()}
+// the big button under the map: draw a tile, or keep the abbey when only pass is offered
+function preHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('pre'))return;
+  const ms=validMoves(sideToAct()),draw=ms.find(m=>m.act==='draw'),pass=ms.find(m=>m.act==='pass');
+  const m=draw||pass;if(!m)return;
+  const b=document.createElement('button');b.id='hskip';b.type='button';b.className='btn big';
+  b.textContent=draw?'Draw a tile':'No abbey';
+  b.addEventListener('click',()=>{if(!UI.moved)performMove(m,sideToAct())});
+  h.appendChild(b)}
+// the camera frames the holes of the abbey and the newest tile
+function preCam(){
+  if(!G||!myTurn('pre'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of validMoves(sideToAct()))if(m.act==='abbey')keys.add(key(m.x,m.y));
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+
+// the cart step: a glowing cart on each feature the cart can drive to
+function cartSpots(){
+  xpClearSpots();
+  if(!G||!myTurn('cart'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='cart'||m.s<0)continue;
+    const k=G.sk[m.s],T=G.tiles[k],[wx,wy]=spotWorld(k,G.sl[m.s]);
+    const label=FEATW[TSEG[T.t][G.sl[m.s]].ty]||'';
+    xpGlowBtn(m,s,wx,wy,xpPiece('car',s),label,'Drive the cart here',()=>onCart(m));
+  }
+  placeOverlay()}
+// the big button: the cart goes home (s -1)
+function cartHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('cart'))return;
+  const m=validMoves(sideToAct()).find(q=>q.act==='cart'&&q.s===-1);if(!m)return;
+  const b=document.createElement('button');b.id='hskip';b.type='button';b.className='btn big';
+  b.textContent='Take the cart home';
+  b.addEventListener('click',()=>{if(!UI.moved)performMove(m,sideToAct())});
+  h.appendChild(b)}
+// the camera frames the features the cart can reach and the newest tile
+function cartCam(){
+  if(!G||!myTurn('cart'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of validMoves(sideToAct()))if(m.act==='cart'&&m.s>=0)keys.add(G.sk[m.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+function onCart(m){if(UI.moved||!myTurn('cart'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+
+// the granary step: a glowing granary on each grid corner where one can be built
+function barnSpots(p){
+  xpClearSpots();
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='barn')continue;
+    xpGlowBtn(m,p,m.x*100,m.y*100,xpPiece('brn',p),'Granary','Build a granary here',()=>onExtra(m));
+  }
+  placeOverlay()}
+// the granaries on the map (the abbey tiles are on the grid already)
+function barnPlace(f){return [f.x*100,f.y*100]}
+function renderAbbey(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.barn'))have[e._id]=e;
+  for(const f of G.figs||[]){
+    if(f.k!=='brn')continue;
+    const id=f.x+','+f.y+'|'+f.p;
+    let el=have[id];
+    if(!el){el=document.createElement('div');el.className='npc barn';el.setAttribute('role','img');el.setAttribute('aria-label','Granary');el.style.setProperty('--c',PCOL[f.p]);el.innerHTML=xpSvg('granary');el._id=id}
+    const [wx,wy]=barnPlace(f);xpPlace(el,wx,wy,{});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 
 // the moves of the chosen expansion piece (UI.figK): lady, spr, tower, top, or gate with that piece
 function xpMoves(p){
@@ -238,10 +350,18 @@ function xpAI(m,s,end){
     cap:`${who(s)} takes a prisoner.`,
     captop:`${who(s)} takes a prisoner.`,
     nocap:`${who(s)} takes nobody.`,
-    buy:`${who(s)} buys a follower back.`
+    buy:`${who(s)} buys a follower back.`,
+    draw:`${who(s)} draws a tile.`,
+    abbey:`${who(s)} lays an abbey.`,
+    pass:`${who(s)} keeps the abbey.`,
+    barn:`${who(s)} builds a granary.`,
+    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
-  if(['tower','top','captop'].includes(m.act)&&G){
+  if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
+  else if(m.act==='abbey'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100+50,m.y*100+50);placeOverlay()}
+  else if(m.act==='cart'&&m.s>=0&&G){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay()}
+  else if(['tower','top','captop'].includes(m.act)&&G){
     const b=towBase(m.q);
     if(b){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,b[0],b[1]);placeOverlay()}
   }else if(!['wyrm','nocap','buy'].includes(m.act)&&G&&m.s!=null){
@@ -253,7 +373,7 @@ function xpAI(m,s,end){
 
 // small crown / outlaw icons for the seat that holds them
 function xpHeld(i){
-  if(!G||(!G.kr&&!G.tow))return '';
+  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)))return '';
   let h='';
   if(G.kr){
     if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
@@ -264,6 +384,7 @@ function xpHeld(i){
     h+=`<span class="xpheld" title="Tower floors left">${xpSvg('tower')}<em>${p.fl}</em></span>`;
     for(const q of p.pris||[])h+=`<span class="xpheld pr" title="Prisoner">${fi('meeple',q.p)}</span>`;
   }
+  if(G.ex&&G.ex.ab&&P(i).abbey)h+=`<span class="xpheld" title="Abbey tile left">${xpSvg('abbey')}</span>`;
   return h;
 }
 
@@ -282,7 +403,7 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);

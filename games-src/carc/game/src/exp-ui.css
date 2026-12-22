@@ -29,6 +29,10 @@
 .xpheld{display:inline-block;position:relative;width:22px;height:22px;max-width:100%;vertical-align:middle;margin-left:2px;overflow:hidden}
 .xpheld em{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:11px;font-weight:700;line-height:1;color:#3a1a10;background:#fff6e0;border-radius:6px;padding:1px 3px}
 
+.npc.barn{width:calc(var(--sc,.6)*48px);min-width:32px}
+.fglow.xp .xpp{display:block;width:100%;height:100%}
+.fglow.xp .xpp svg{display:block;width:100%;height:100%}
+.xpp svg{overflow:visible}
 .npc.tower{width:calc(var(--sc,.6)*48px);min-width:30px;height:auto;aspect-ratio:auto}
 .tw-top{position:absolute;left:10%;width:60%}
 
