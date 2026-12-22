@@ -30,10 +30,10 @@ const spl=(p,closed)=>{const n=p.length,at=i=>closed?p[(i+n)%n]:p[Math.max(0,Mat
 const D=(d,c,w,x)=>`<path d="${d}" fill="${F(c)}"${ink(w)}${x||''}/>`;                                   /* free path */
 const B=(p,c,w,x)=>D(spl(p,1),c,w,x);                                                                        /* soft shape through points; [x,y,1] is a corner */
 const P=(p,c,w,x)=>D('M'+p.map(q=>n1(q[0])+' '+n1(q[1])).join('L')+'z',c,w,x);
-const E=(x,y,a,b,c,w,r)=>`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(a)}" ry="${n1(b)}" fill="${F(c)}"${ink(w)}${r?` transform="rotate(${r} ${n1(x)} ${n1(y)})"`:''}/>`;
+const E=(x,y,a,b,c,w,r)=>`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(a)}" ry="${n1(b)}" fill="${a<8.5&&b<8.5?c:F(c)}"${ink(w)}${r?` transform="rotate(${r} ${n1(x)} ${n1(y)})"`:''}/>`;
 const R=(x,y,w,h,c,s,r)=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${F(c)}"${ink(s)}${r?` rx="${r}"`:''}/>`;
 const L=(p,c,w,x)=>`<path d="${typeof p==='string'?p:spl(p)}" fill="none" stroke="${c||INK}" stroke-width="${w||2.5}"${x||''}/>`;
-const M=(p,w,c)=>{const q=p.map(a=>[a[0]-w*.17,a[1]-w*.17]);return L(p,INK,w+7)+L(p,dark(c,.22),w)+L(q,c,w*.62)+L(q.map(a=>[a[0]-w*.09,a[1]-w*.09]),lite(c,.3),w*.2)};    /* limb */
+const M=(p,w,c)=>{const q=p.map(a=>[a[0]-w*.17,a[1]-w*.17]);return L(p,INK,w+7)+L(p,dark(c,.22),w)+L(q,c,w*.62)+(w>13?L(q.map(a=>[a[0]-w*.09,a[1]-w*.09]),lite(c,.3),w*.2):'')};    /* limb */
 const T=(p,a,b,c,w)=>{const n=p.length,u=[],l=[];p.forEach((q,i)=>{const o=p[Math.max(0,i-1)],e=p[Math.min(n-1,i+1)],dx=e[0]-o[0],dy=e[1]-o[1],m=Math.hypot(dx,dy)||1,r=(a+(b-a)*i/(n-1))/2;u.push([q[0]-dy/m*r,q[1]+dx/m*r,i===n-1&&b<3?1:0]);l.unshift([q[0]+dy/m*r,q[1]-dx/m*r])});return B(u.concat(l),c,w)};   /* tapering tail */
 const G=(x,y,r,s,k,ky)=>`<g transform="translate(${n1(x)} ${n1(y)})${r?` rotate(${n1(r)})`:''}${k&&(k!==1||ky)?` scale(${k}${ky?' '+ky:''})`:''}">${s}</g>`;
 const A=(o,s)=>`<g opacity="${o}">${s}</g>`;
