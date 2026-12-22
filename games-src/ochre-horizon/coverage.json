@@ -772,51 +772,58 @@
     {
      "what": "Project cards",
      "published": 49,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 49,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: the cards; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: companies"
     },
     {
      "what": "Outpost tiles",
      "published": 11,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: trade on every step; what a settler gets at once"
     },
     {
      "what": "Trade fleets",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: one ship on a tile, one ship each; k36 k39: one more ship"
     },
     {
      "what": "Track markers",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: the marker is pushed up"
     },
     {
      "what": "Fleet and reference tiles",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: after the harvest the ships come home; looked at (boxes.js outWin)"
     },
     {
      "what": "Settle standard project",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: settle: 17 credits"
     }
    ],
    "rules": [
@@ -824,43 +831,49 @@
      "rule": "Set-up",
      "change": "players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: set-up: 5 tiles for two"
     },
     {
      "rule": "Closed tiles",
      "change": "three tiles open only when a card can hold their resource",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: a closed tile opens"
     },
     {
      "rule": "Standard projects",
      "change": "settle for 17 mc; 3 per tile, 1 per player",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: settle: 17 credits, one each, three in all"
     },
     {
      "rule": "Actions",
      "change": "trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: a trade costs 9 credits; every settler is paid once for each cube"
     },
     {
      "rule": "After production",
      "change": "solar phase: fleets return, markers +1",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: after the harvest the ships come home"
     },
     {
      "rule": "Solo",
      "change": "mc production -2; draw 4 tiles keep 3",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: alone: credit production -2, four tiles, one goes back"
     }
    ]
   },

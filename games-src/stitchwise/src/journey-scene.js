@@ -73,7 +73,7 @@
     ['church', 330, 1192, 72, 0, 1], ['sheep', 165, 1180, 40, 0, 1], ['sheep', 215, 1168, 34, 0, 1], ['cottage', 155, 1262, 74, 'teal', 1], ['stall', 262, 1290, 68, 'rose', 1], ['sheep', 45, 1240, 48, 0, 1], ['yarn', 55, 1284, 34, 0, 1], ['arch', 40, 1330, 60, 0, 1], ['cake', 240, 1352, 40, 0, 1], ['mill', 358, 1396, 74, 0, 1], ['stall', 180, 1388, 70, 'gold', 1], ['sheep', 285, 1390, 44, 0, 1], ['sheep', 120, 1396, 38, 0, 1],
     ['cottage', 205, 1464, 78, 'red', 0], ['tree', 275, 1462, 56, 'moss', 0], ['mill', 345, 1492, 84, 0, 0], ['cottage', 60, 1560, 84, 'blue', 0], ['pine', 125, 1548, 44, 0, 0], ['wash', 215, 1580, 100, 0, 0], ['cake', 110, 1612, 42, 0, 0], ['tree', 372, 1622, 62, 'sage', 0], ['bush', 30, 1622, 48, 0, 0], ['tree', 30, 1722, 62, 'moss', 0], ['cottage', 300, 1712, 88, 'gold', 0], ['flowers', 200, 1716, 54, 0, 0], ['goose', 130, 1716, 38, 0, 0], ['pine', 372, 1718, 50, 0, 0]
   ];
-  function list(wide) { return (wide ? LAP : PHO).slice().sort(function (a, b) { return a[2] - b[2]; }); } // back to front
+  function list(wide, here) { var far = function (a) { return Math.abs(a[5] - here); }; return (wide ? LAP : PHO).slice().sort(function (a, b) { return far(a) - far(b) || a[2] - b[2]; }); } // the land I am in first, each land from back to front
   function one(g, a, reached) { // every thing is sewn on its own small canvas (a piece of cloth costs as much as its canvas is large), then laid on the map
     var sc = g.getTransform().a, u = a[3] / 100, c = K.cv(140 * u * sc, 150 * u * sc), q = c.getContext('2d'); pale = a[5] >= reached ? .25 : 0;
     q.setTransform(u * sc, 0, 0, u * sc, 70 * u * sc, 138 * u * sc); T[a[0]](q, a[4]); g.drawImage(c, a[1] - 70 * u, a[2] - 138 * u, 140 * u, 150 * u); pale = 0;

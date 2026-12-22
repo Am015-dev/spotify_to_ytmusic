@@ -258,4 +258,11 @@ Every rule below has exactly one assertion block in `logic-test.js` with the sam
 215. Passing is allowed in every season, when you cannot or do not wish to act; computers never pass before Autumn while they can act.
 216. Every Critter names a real Construction (or any) as its free home: no broken links in the card data.
 217. Mudpie Jester (fool) moves in free when its Midsummer Green (fair_grounds) is open, and is planted in a rival city.
-218. Player text: rules drawer says when you may Pass, the coach speaks of it in Autumn, production pays in Spring and Autumn, Summer gives up to 2 meadow cards.
+218. Player text: the rules book says when you may Pass, the coach speaks of it in Autumn, production pays in Spring and Autumn, Summer gives up to 2 meadow cards.
+219. Taking several Meadow cards in one action: all are taken first, the row is refilled only after the last one.
+220. A gift of cards must go to a rival with room: a rival with a full hand is not offered.
+221. Point tokens on a card are lost when that card leaves the city.
+222. A full city takes no other card than the Toppled Hall: nothing may be thrown out just to make room.
+223. Solo die: 1 to 8 name the Meadow cards from the first to the last place of the row.
+224. Solo run: three years in a row, a harder rival each year; a lost year starts again at year 1.
+225. No code hides behind a comment on its own line in the page scripts.
