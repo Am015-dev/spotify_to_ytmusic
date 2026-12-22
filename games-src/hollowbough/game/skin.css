@@ -34,7 +34,6 @@ html.sk .gx-drawer-head{padding-left:16px;padding-right:12px}
 #hbturn{position:fixed;left:50%;top:92px;transform:translate(-50%,-14px) scale(.96);z-index:9997;padding:8px 22px;border-radius:999px;font-size:18px;font-weight:800;letter-spacing:.02em;background:#f3c64a;color:#3a2410;border:2px solid #5a3b1f;box-shadow:0 5px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap}
 #hbturn.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #hbturn.rv{background:#2f5e8e;color:#fff;border-color:#10253d}
-@media (min-width:1024px){.rules h3{font-size:17px}.rules p,.rules li{font-size:16px}}
 
 /* ui-audit fixes (W406b): contrast on photos, no stretched images, readable help on wide screens */
 .btn:not(.alt):not(.on):not(.dis){background:linear-gradient(180deg,#437430,#315c24);color:#fff;text-shadow:none}
@@ -48,7 +47,6 @@ html.sk .gx-drawer-head{padding-left:16px;padding-right:12px}
 .gxc-head{background-size:auto 88px!important;background-repeat:repeat-x!important;background-color:#3b2a1a}
 .gxc-htitle b{background:rgba(25,35,18,.82);color:#fff;padding:2px 10px;border-radius:10px}
 #acts .btn span{color:inherit}
-@media (min-width:1024px){.gx-drawer-body .rules,.gx-drawer-body .rules *{font-size:16px!important}}
 #start .sbtn.big{background:linear-gradient(180deg,#437430,#2c5420)!important;color:#fff!important}#start .sbtn.big b{color:#fff!important;text-shadow:none}
 #bd .btn:not(.alt):not(.on):not(.dis){background:linear-gradient(180deg,#437430,#2c5420)!important;color:#fff!important;text-shadow:none}
 #bd .btn:not(.alt):not(.on) span,#bd .btn:not(.alt):not(.on) b{color:#fff!important}

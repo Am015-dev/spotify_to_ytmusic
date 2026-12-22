@@ -98,7 +98,7 @@ function playEvents(first) {
 // ---------- the computer players ----------
 function aiOK() { return !(typeof NET !== 'undefined' && NET.on && !isHost()); }
 function schedule() {
-  if (!G || !UI.started || G.phase === 'over' || !aiOK()) return;
+  if (!G || !UI.started || G.phase === 'over' || !aiOK() || window.GXR && GXR.isOpen()) return;
   let pend = CF.pending(G); const brew = G.phase === 'brew';
   if (!UI.sim && G.phase !== 'eval') {                                      // one thing at a time: the makers brew after you, one maker after the other
     if ($('#goalcard.dayc')) return;                                          // a card is being read (closing it calls schedule() again)
@@ -120,7 +120,7 @@ function schedule() {
 function aiStep(s) {
   if (!G || G.phase === 'over' || !G.players[s] || !G.players[s].ai) return;
   if (CF.pending(G).indexOf(s) < 0) return;
-  if (UI.rsOpen && G.phase !== 'eval' && !UI.sim) return;
+  if (window.GXR && GXR.isOpen() || UI.rsOpen && G.phase !== 'eval' && !UI.sim) return;
   let m; try { m = CF.AI.choose(G, s); } catch (e) { console.error(e); m = null; }
   if (!m) { const l = CF.moves(G, s); m = l[0]; }
   if (!m) return;

@@ -49,7 +49,7 @@ var OTUT = (function () {
     { sel: '#menubtn', name: 'Menu', say: 'New game, this guide, sound and the title screen.' },
     { sel: '#logbtn', name: 'Status', say: 'Says whose turn it is and what you can do now. Tap it for the log of every move.' },
     { sel: '#hintbtn', name: 'Hint', say: 'Shows you one good move.' },
-    { sel: '#rulesbtn', name: 'Rules', say: 'All the rules on one page, and this map again.' },
+    { sel: '#rulesbtn', name: 'Rules', say: 'All the rules, page by page.' },
     { sel: '#rival', name: 'Rival', say: 'Your rival\'s gems, bonuses, points and crowns.' },
     { sel: '#pyr', name: 'Jewels', say: 'Jewels for sale: Rings at the bottom, Tiaras on top. Tap one to see it up close.' },
     { sel: '#board', name: 'Gem board', say: 'Take gems from here: 1 to 3 touching, in one straight line.' },
@@ -294,7 +294,7 @@ var OTUT = (function () {
     T.timer = setInterval(function () { if (!U.tut) return clearInterval(T.timer); paint(); }, 300);
     if (!start.hooked) { start.hooked = true; document.addEventListener('click', function () { setTimeout(function () { if (U.tut) paint(); }, 0); }); }   // a sheet opened by a tap moves the ring at once
   }
-  // the screen map on its own (the ? in the Rules panel), outside the guide
+  // the screen map on its own (Menu, Settings), outside the guide
   function mapOnly() {
     if (U.tut) { showMap(true); return; }
     var old = $('#coach'); if (old) old.remove();

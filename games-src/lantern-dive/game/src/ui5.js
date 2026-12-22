@@ -125,8 +125,7 @@ function titleEl() {
       sv ? h('button.tbtn.res', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), ' ', h('span', 'your saved dive')) : null,
       h('div.qg',
         h('div.qrow',
-          window.CAMPAIGN ? h('button.qseg', { 'data-a': 'story', type: 'button' }, 'Story') : null,
-          window.CAMPAIGN ? h('button.qseg', { 'data-a': 'descent', type: 'button' }, 'Descent') : null,
+          window.CAMPAIGN ? h('button.qseg.jseg', { 'data-a': 'story', type: 'button' }, h('b', 'Journey'), h('small', campLine())) : null,
           firstTime() ? h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Play') : null,
           h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'),
           firstTime() ? null : h('div.tutw', { html: firstBtn('qseg') }))))));

@@ -114,8 +114,8 @@ function put(G, cells) { Object.keys(cells).forEach(s => { const i = G.bag.index
 // the Rules panel and the guided first game say the rules in the same words (src/data.js TXT)
 { const T = D.TXT; ok(/20 points/.test(T.win) && /10 crowns/.test(T.win) && /10 points on jewels of one colour/.test(T.win), 'win text: 20 points, 10 crowns, 10 points in one colour');
   ok(/1 to 3/.test(T.take) && /never gold/.test(T.take) && /3 at most/.test(T.keep) && /3 crowns/.test(T.crowns) && /6/.test(T.crowns) && /10 tokens/.test(T.limit), 'rule text matches the engine numbers');
-  const ui = require('fs').readFileSync(__dirname + '/src/ui.js', 'utf8'), tu = require('fs').readFileSync(__dirname + '/src/tutor.js', 'utf8');
-  ok(['win', 'take', 'takeFav', 'keep', 'buy', 'bonus', 'fav', 'refill', 'limit', 'power', 'crowns'].every(k => ui.includes('X.' + k) || ui.includes('TXT.' + k)), 'Rules panel uses every shared rule sentence');
+  const ui = require('fs').readFileSync(__dirname + '/src/rules.js', 'utf8'), tu = require('fs').readFileSync(__dirname + '/src/tutor.js', 'utf8');
+  ok(['win', 'take', 'takeFav', 'keep', 'buy', 'bonus', 'fav', 'refill', 'limit', 'power', 'crowns'].every(k => ui.includes('X.' + k) || ui.includes('TXT.' + k)), 'the rules book uses every shared rule sentence');
   ok(['take', 'buy', 'keep', 'fav', 'refill', 'limit', 'power', 'crowns', 'win', 'takeFav', 'bonus'].every(k => tu.includes('X.' + k)), 'the guided game says the same sentences'); }
 // ---- full games, invariants after every move
 const N = +process.argv[2] || (process.env.QUICK ? 4 : 30), LV = ['easy', 'normal', 'hard'];

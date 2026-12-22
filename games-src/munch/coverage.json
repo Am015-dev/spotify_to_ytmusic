@@ -1,0 +1,2785 @@
+{
+ "slug": "doorkick-dungeon",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base box",
+   "year": 2001,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Door cards",
+     "published": 95,
+     "ours": 94,
+     "state": "part",
+     "source": "LIST",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Treasure cards",
+     "published": 73,
+     "ours": 74,
+     "state": "part",
+     "source": "LIST",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Races (3 kinds, 3 each)",
+     "published": 9,
+     "ours": 6,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "Classes (4 kinds, 3 each)",
+     "published": 12,
+     "ours": 6,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "Two-race and two-class cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Monsters",
+     "published": 37,
+     "ours": 37,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 6,
+     "ours": 5,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "Curses",
+     "published": 19,
+     "ours": 18,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "Other door cards",
+     "published": 8,
+     "ours": 5,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "Level cards",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Items worn or carried",
+     "published": 38,
+     "ours": 35,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "One-shots",
+     "published": 23,
+     "ours": 21,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "Hireling, treasure pile, level thief",
+     "published": 3,
+     "ours": 2,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+    },
+    {
+     "what": "Die",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Players (from, to)",
+     "published": "3 to 6",
+     "ours": "3 to 6",
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Every hero starts at level 1.",
+     "state": "in",
+     "test": "logic-test.js 1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Every hero is dealt 4 door and 4 treasure cards.",
+     "state": "in",
+     "test": "logic-test.js 2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The deck has 94 door and 74 treasure cards (168 in all).",
+     "state": "in",
+     "test": "logic-test.js 3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A new hero has no race (so is Human) and no class.",
+     "state": "in",
+     "test": "logic-test.js 4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Before the first turn heroes may play race, class and item cards.",
+     "state": "in",
+     "test": "logic-test.js 5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turns pass to the player on the left (next seat).",
+     "state": "in",
+     "test": "logic-test.js 6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The first player is the one who rolled highest.",
+     "state": "in",
+     "test": "logic-test.js 7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Kicking open a door that shows a monster starts a fight with it.",
+     "state": "in",
+     "test": "logic-test.js 8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A curse found by kicking open the door hits the kicker at once.",
+     "state": "in",
+     "test": "logic-test.js 9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any other door card found by kicking goes to the hand.",
+     "state": "in",
+     "test": "logic-test.js 10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With no monster met you may loot the room: draw a face-down door card into your hand.",
+     "state": "in",
+     "test": "logic-test.js 11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With no monster met you may instead look for trouble: play a monster from your hand and fight it.",
+     "state": "in",
+     "test": "logic-test.js 12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You cannot look for trouble after you have fought a monster this turn.",
+     "state": "in",
+     "test": "logic-test.js 13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You cannot loot the room after you have fought a monster this turn.",
+     "state": "in",
+     "test": "logic-test.js 14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You cannot loot the room AND look for trouble: only one of the two.",
+     "state": "in",
+     "test": "logic-test.js 15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Charity: with more than 5 cards at end of turn, give the extras to the lowest-level player.",
+     "state": "in",
+     "test": "logic-test.js 16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Charity: if you are the lowest level (or tied for lowest) you discard the extras instead.",
+     "state": "in",
+     "test": "logic-test.js 17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Charity: ties for lowest level may be given to any of the tied players.",
+     "state": "in",
+     "test": "logic-test.js 18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Charity stops as soon as you are back down to 5 cards.",
+     "state": "in",
+     "test": "logic-test.js 19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Exactly 5 cards in hand is fine at end of turn: no charity.",
+     "state": "in",
+     "test": "logic-test.js 20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A dead hero cannot receive charity.",
+     "state": "in",
+     "test": "logic-test.js 21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero's strength is level plus the bonuses of worn items.",
+     "state": "in",
+     "test": "logic-test.js 22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster's strength is its level (Limping Imp = 1, Hairy Hat-Muncher = 12).",
+     "state": "in",
+     "test": "logic-test.js 23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items only count when worn: an item in the hand adds nothing.",
+     "state": "in",
+     "test": "logic-test.js 24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The hero wins only with strictly MORE strength than the monster.",
+     "state": "in",
+     "test": "logic-test.js 25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero with more strength can fight and win.",
+     "state": "in",
+     "test": "logic-test.js 26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero who is not stronger cannot fight: the only way out is to run away.",
+     "state": "in",
+     "test": "logic-test.js 27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Warrior wins ties.",
+     "state": "in",
+     "test": "logic-test.js 28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Winning a fight earns 1 level per monster (Limping Imp = 1 level).",
+     "state": "in",
+     "test": "logic-test.js 29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Big monsters give 2 levels (Horned Inferno).",
+     "state": "in",
+     "test": "logic-test.js 30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Winning draws the monster's treasure count (Limping Imp = 1, Stampeding Skygrif = 4).",
+     "state": "in",
+     "test": "logic-test.js 31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Level and treasure come only when the fight ends, then the monster is discarded.",
+     "state": "in",
+     "test": "logic-test.js 32",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster enhancer adds to the monster's strength (Furious +5).",
+     "state": "in",
+     "test": "logic-test.js 33",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster enhancer gives extra treasure if the monster is killed (Furious +1).",
+     "state": "in",
+     "test": "logic-test.js 34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tiny (-5) cannot take a monster below level 1.",
+     "state": "part",
+     "test": "logic-test.js 35",
+     "source": "BOOK",
+     "note": "current book: combat strength may fall below 1; ours stops at 1"
+    },
+    {
+     "rule": "Tiny takes away a treasure but never below 1.",
+     "state": "in",
+     "test": "logic-test.js 36",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster enhancer is played on a monster in a fight, never outside one.",
+     "state": "in",
+     "test": "logic-test.js 37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A one-shot item gives its bonus to the hero side for this fight only (Zappy Dart +5).",
+     "state": "in",
+     "test": "logic-test.js 38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A one-shot item can be played to help the monsters instead (+5 to the monster).",
+     "state": "in",
+     "test": "logic-test.js 39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A used one-shot goes to the treasure discard pile after the fight.",
+     "state": "in",
+     "test": "logic-test.js 40",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Several monsters in one fight add their strengths (Uninvited Guest).",
+     "state": "in",
+     "test": "logic-test.js 41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Killing several monsters gives the levels of each.",
+     "state": "in",
+     "test": "logic-test.js 42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "When the hero says Fight, every other player in turn order gets a chance to interfere.",
+     "state": "in",
+     "test": "logic-test.js 43",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Interfering (a curse, a boost) hands the choice back to the hero, who may then run.",
+     "state": "in",
+     "test": "logic-test.js 44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Worn items cannot be changed during a fight.",
+     "state": "in",
+     "test": "logic-test.js 45",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Race and class cards cannot be played during a fight.",
+     "state": "in",
+     "test": "logic-test.js 46",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A fight ends with the monster discarded when the hero escapes too (no level, no treasure).",
+     "state": "in",
+     "test": "logic-test.js 47",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The monsters' special \"vs\" bonus applies against the named race (Kissy Leech +6 vs Elf).",
+     "state": "in",
+     "test": "logic-test.js 48",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The \"vs\" bonus applies against a named class (Off-Key Sirens +5 vs Wizard).",
+     "state": "in",
+     "test": "logic-test.js 49",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No \"vs\" bonus applies to a hero of another race.",
+     "state": "in",
+     "test": "logic-test.js 50",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Winning at level 9 with a kill reaches level 10 and wins the game.",
+     "state": "in",
+     "test": "logic-test.js 51",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Level 10 only comes from killing a monster: monsters run from or sent away give no level.",
+     "state": "in",
+     "test": "logic-test.js 52",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero who cannot win may ask any other player for help.",
+     "state": "in",
+     "test": "logic-test.js 53",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The helper adds their level and items to the hero's strength.",
+     "state": "in",
+     "test": "logic-test.js 54",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The helper may refuse.",
+     "state": "in",
+     "test": "logic-test.js 55",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only one player may help.",
+     "state": "in",
+     "test": "logic-test.js 56",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A helper that wins with you gets no level (the hero alone levels up).",
+     "state": "in",
+     "test": "logic-test.js 57",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An Elf helper goes up a level for each monster killed while helping.",
+     "state": "in",
+     "test": "logic-test.js 58",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The helper takes the number of treasures bargained for, the hero the rest.",
+     "state": "in",
+     "test": "logic-test.js 59",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The helper cannot be promised more treasure than the monsters give.",
+     "state": "in",
+     "test": "logic-test.js 60",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Nobody can help against Menacing Pergola.",
+     "state": "in",
+     "test": "logic-test.js 61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If hero and helper still lose, both must run away, each rolling separately.",
+     "state": "in",
+     "test": "logic-test.js 62",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A helper's Mishap applies to the helper only; a helper caught gets it too.",
+     "state": "in",
+     "test": "logic-test.js 63",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A roll of 5 or 6 escapes.",
+     "state": "in",
+     "test": "logic-test.js 64",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A roll of 4 or less is caught.",
+     "state": "in",
+     "test": "logic-test.js 65",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A caught hero suffers the monster's Mishap (Limping Imp: lose a level).",
+     "state": "in",
+     "test": "logic-test.js 66",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An escaped hero suffers nothing.",
+     "state": "in",
+     "test": "logic-test.js 67",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mishap that kills (Horned Inferno): the hero dies.",
+     "state": "in",
+     "test": "logic-test.js 68",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A level can never drop below 1.",
+     "state": "in",
+     "test": "logic-test.js 69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With two monsters, roll once for EACH monster.",
+     "state": "in",
+     "test": "logic-test.js 70",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Escaping one monster but not the other: Mishap only from the one that caught you.",
+     "state": "in",
+     "test": "logic-test.js 71",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Elves get +1 to run away.",
+     "state": "in",
+     "test": "logic-test.js 72",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items that help running away add to the roll (Sprint Sneakers +2).",
+     "state": "in",
+     "test": "logic-test.js 73",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster's own run-away modifier applies (Kamikaze Toads -1; Limping Imp +1).",
+     "state": "in",
+     "test": "logic-test.js 74",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero who fails the roll but holds a way out may use it (Vanishing Tonic).",
+     "state": "in",
+     "test": "logic-test.js 75",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pop-Up Wall: you and your helper escape automatically.",
+     "state": "in",
+     "test": "logic-test.js 76",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No hero can be chased by a monster that \"won't pursue\" their level (Horned Inferno, level 4 or lower).",
+     "state": "in",
+     "test": "logic-test.js 77",
+     "source": "BOOK"
+    },
+    {
+     "rule": "\"Won't pursue\" does not protect a hero above that level (level 5 vs Inferno rolls).",
+     "state": "in",
+     "test": "logic-test.js 78",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A dead hero keeps level, race and class.",
+     "state": "in",
+     "test": "logic-test.js 79",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A dead hero loses all items and the whole hand.",
+     "state": "in",
+     "test": "logic-test.js 80",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Others loot the body, highest level first, one card each.",
+     "state": "in",
+     "test": "logic-test.js 81",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The best level loots first, so it gets the first pick of the body.",
+     "state": "in",
+     "test": "logic-test.js 82",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards nobody can loot are discarded.",
+     "state": "in",
+     "test": "logic-test.js 83",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A dead hero keeps the curses on them and the Mixed Heritage / Double Major cards.",
+     "state": "in",
+     "test": "logic-test.js 84",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The new hero appears at the next player's turn, and draws 4 door + 4 treasure at the start of their own.",
+     "state": "in",
+     "test": "logic-test.js 85",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only one headgear may be worn.",
+     "state": "in",
+     "test": "logic-test.js 86",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only one armor may be worn.",
+     "state": "in",
+     "test": "logic-test.js 87",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only one footgear may be worn.",
+     "state": "in",
+     "test": "logic-test.js 88",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two hands: two 1-hand weapons, or one 2-hand weapon; not more.",
+     "state": "in",
+     "test": "logic-test.js 89",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A 2-hand weapon uses both hands (cannot be worn with a 1-hand weapon).",
+     "state": "in",
+     "test": "logic-test.js 90",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only one Big item may be carried.",
+     "state": "in",
+     "test": "logic-test.js 91",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Dwarf may carry any number of Big items.",
+     "state": "in",
+     "test": "logic-test.js 92",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items a hero is not allowed to use are carried but give no bonus (Elves-only bow on a Human).",
+     "state": "in",
+     "test": "logic-test.js 93",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Class-restricted items need the class (Holy Cheese Grater: Clerics only).",
+     "state": "in",
+     "test": "logic-test.js 94",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sex-restricted items need the sex (Dame's Blade: women only).",
+     "state": "in",
+     "test": "logic-test.js 95",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items worn by an allowed hero give their bonus (women get Dame's Blade +3).",
+     "state": "in",
+     "test": "logic-test.js 96",
+     "source": "BOOK"
+    },
+    {
+     "rule": "\"Not for\" items may not be used by the named class (Leggings: not Warriors).",
+     "state": "in",
+     "test": "logic-test.js 97",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Loophole lets a hero use one item they would not be allowed to.",
+     "state": "in",
+     "test": "logic-test.js 98",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling: 1,000 gold of items buys one level.",
+     "state": "in",
+     "test": "logic-test.js 99",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling: no change given (1,200 gold still buys only one level).",
+     "state": "in",
+     "test": "logic-test.js 100",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling: 2,000 gold buys two levels.",
+     "state": "in",
+     "test": "logic-test.js 101",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling: less than 1,000 gold at once is not allowed.",
+     "state": "in",
+     "test": "logic-test.js 102",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling: 900 gold is not enough, exactly 1,000 is.",
+     "state": "in",
+     "test": "logic-test.js 103",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling: you cannot sell to reach level 10.",
+     "state": "in",
+     "test": "logic-test.js 104",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling cannot push the level past 9.",
+     "state": "in",
+     "test": "logic-test.js 105",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sold cards go to the discard pile.",
+     "state": "in",
+     "test": "logic-test.js 106",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling is not allowed during a fight.",
+     "state": "in",
+     "test": "logic-test.js 107",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Selling is only for the hero whose turn it is.",
+     "state": "in",
+     "test": "logic-test.js 108",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Halfling sells ONE item for double price once per turn.",
+     "state": "in",
+     "test": "logic-test.js 109",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The Halfling double price works only once per turn.",
+     "state": "in",
+     "test": "logic-test.js 110",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dwarf hand limit is 6 cards, not 5.",
+     "state": "in",
+     "test": "logic-test.js 111",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Porter allows one extra Big item.",
+     "state": "part",
+     "test": "logic-test.js 112",
+     "source": "BOOK",
+     "note": "current card: carries and uses any one extra item, +1, and may be sent away to escape a monster"
+    },
+    {
+     "rule": "A Go-Up-A-Level card gives one level.",
+     "state": "in",
+     "test": "logic-test.js 113",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Go-Up-A-Level card cannot take anyone to level 10.",
+     "state": "in",
+     "test": "logic-test.js 114",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Go-Up-A-Level card may be played on another player.",
+     "state": "in",
+     "test": "logic-test.js 115",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Levels can never go below 1.",
+     "state": "in",
+     "test": "logic-test.js 116",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Level Heist: victim goes down 1, thief goes up 1.",
+     "state": "in",
+     "test": "logic-test.js 117",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Reaching level 10 by killing a monster wins the game.",
+     "state": "in",
+     "test": "logic-test.js 118",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heavenly Favor: all Clerics go up a level when it is drawn, even to win.",
+     "state": "in",
+     "test": "logic-test.js 119",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Treasure Pile! gives 3 more treasures as soon as you get it.",
+     "state": "in",
+     "test": "logic-test.js 120",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mixed Heritage with a single Halfling: no -1 to run away.",
+     "state": "in",
+     "test": "logic-test.js 121",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mixed Heritage with a single Elf: monsters get no \"vs Elf\" bonus against you.",
+     "state": "in",
+     "test": "logic-test.js 122",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Double Major with a single class: no class drawback (monster \"vs Warrior\" bonus ignored).",
+     "state": "in",
+     "test": "logic-test.js 123",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Level Heist cannot be used by a hero at level 9 (it would not be allowed to reach 10).",
+     "state": "in",
+     "test": "logic-test.js 124",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Level Heist cannot target a hero at level 1.",
+     "state": "in",
+     "test": "logic-test.js 125",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An Elf helper at level 9 cannot win the game by helping (stays at 9).",
+     "state": "in",
+     "test": "logic-test.js 126",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heavenly Favor kicked from the door: all Clerics go up a level at once.",
+     "state": "in",
+     "test": "logic-test.js 127",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Anyone may play a curse on any player, during a fight, as an interference.",
+     "state": "in",
+     "test": "logic-test.js 128",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rotten Luck: lose a level.",
+     "state": "in",
+     "test": "logic-test.js 129",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Goose of Gloom: lose 2 levels.",
+     "state": "in",
+     "test": "logic-test.js 130",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sudden Gust with no headgear worn does nothing.",
+     "state": "in",
+     "test": "logic-test.js 131",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rust Storm: lose the armor you wear.",
+     "state": "in",
+     "test": "logic-test.js 132",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sock Goblin: lose the footgear you wear.",
+     "state": "in",
+     "test": "logic-test.js 133",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A curse takes only worn items: a carried item is not lost (Sudden Gust).",
+     "state": "in",
+     "test": "logic-test.js 134",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Butterfingers: lose the Big item.",
+     "state": "in",
+     "test": "logic-test.js 135",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Light-Fingered Gremlin: lose a small item of your choice.",
+     "state": "in",
+     "test": "logic-test.js 136",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Utterly Rotten Hex: lose the item that gives the biggest bonus.",
+     "state": "in",
+     "test": "logic-test.js 137",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Career Crisis: lose a class card; with none, lose a level.",
+     "state": "in",
+     "test": "logic-test.js 138",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Identity Crisis: lose your race and become a Human.",
+     "state": "in",
+     "test": "logic-test.js 139",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Career Change: your class becomes the first class card found in the door discards.",
+     "state": "in",
+     "test": "logic-test.js 140",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Family Tree Hex: your race becomes the first race card found in the door discards.",
+     "state": "in",
+     "test": "logic-test.js 141",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A Change-class/race curse does nothing to a hero with none.",
+     "state": "in",
+     "test": "logic-test.js 142",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gender Swap: your sex changes.",
+     "state": "in",
+     "test": "logic-test.js 143",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hen Hat Hex: -1 to your die rolls while you wear no headgear-losing event.",
+     "state": "in",
+     "test": "logic-test.js 144",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hen Hat Hex ends when the headgear is lost.",
+     "state": "in",
+     "test": "logic-test.js 145",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hen Hat Hex applies to a run-away roll.",
+     "state": "in",
+     "test": "logic-test.js 146",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tax Collector: every player pays an item of equal value or loses all items and a level.",
+     "state": "in",
+     "test": "logic-test.js 147",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Grabby Neighbours: the players on each side take a random card from your hand.",
+     "state": "in",
+     "test": "logic-test.js 148",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Spiteful Mirror: no weapon bonus in the next fight only.",
+     "state": "part",
+     "test": "logic-test.js 149",
+     "source": "BOOK",
+     "note": "current card: only armor still counts"
+    },
+    {
+     "rule": "A curse played on someone is discarded after it takes effect (not kept).",
+     "state": "in",
+     "test": "logic-test.js 150",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ring of Undoing cancels a curse (the victim is asked).",
+     "state": "in",
+     "test": "logic-test.js 151",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lucky Flip-Flops block curses you kick open, but not curses other players play.",
+     "state": "in",
+     "test": "logic-test.js 152",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mishap: Pinch Mites take armor and everything worn below the waist.",
+     "state": "in",
+     "test": "logic-test.js 153",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You cannot run away from Pinch Mites.",
+     "state": "in",
+     "test": "logic-test.js 154",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hairy Hat-Muncher takes your headgear if you are caught.",
+     "state": "in",
+     "test": "logic-test.js 155",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Kamikaze Toads: lose 2 levels.",
+     "state": "in",
+     "test": "logic-test.js 156",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The Endless Goblin Horde: roll 1-2 and you die, otherwise lose that many levels.",
+     "state": "in",
+     "test": "logic-test.js 157",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gnawers: no items or bonuses count against them, level only.",
+     "state": "in",
+     "test": "logic-test.js 158",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gnawers Mishap: your level drops to the lowest at the table.",
+     "state": "in",
+     "test": "logic-test.js 159",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Timeshare Pitchman: your level does not count.",
+     "state": "in",
+     "test": "logic-test.js 160",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hovering Sniffer: an item worth 200+ gold bribes it away.",
+     "state": "in",
+     "test": "logic-test.js 161",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Garlic Gargle kills a Hovering Sniffer outright.",
+     "state": "in",
+     "test": "logic-test.js 162",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shieldmaiden: a woman fighter just gets 1 treasure and no fight.",
+     "state": "in",
+     "test": "logic-test.js 163",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Litigation Lizards never attack a Thief.",
+     "state": "in",
+     "test": "logic-test.js 164",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sleepy Boulderman: you may skip past him (a Halfling may not).",
+     "state": "in",
+     "test": "logic-test.js 165",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bat-Cape Poser: a Cleric can shoo him away and take the treasure, with no level.",
+     "state": "in",
+     "test": "logic-test.js 166",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Furious Rooster: an extra level if beaten with fire.",
+     "state": "in",
+     "test": "logic-test.js 167",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Barfabunny: extra level if beaten with no help or bonuses.",
+     "state": "in",
+     "test": "logic-test.js 168",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Undead monsters (Rattlebones): fleeing costs a level even when you get away.",
+     "state": "in",
+     "test": "logic-test.js 169",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pharaoh: fleeing costs 2 levels (above level 3) even when you get away.",
+     "state": "in",
+     "test": "logic-test.js 170",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Forum Troll / Pixie / Skygrif: others take items from you; the Nameless Dread kills all but a Wizard.",
+     "state": "in",
+     "test": "logic-test.js 171",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Warrior Berserking: discard up to 3 cards, +1 each in the fight.",
+     "state": "in",
+     "test": "logic-test.js 172",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wizard Flight: discard up to 3 cards, +1 each to run away.",
+     "state": "part",
+     "test": "logic-test.js 173",
+     "source": "BOOK",
+     "note": "current card: discarded after the roll, not before"
+    },
+    {
+     "rule": "Wizard Charm needs the whole hand and at least 3 cards.",
+     "state": "in",
+     "test": "logic-test.js 174",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wizard Charm with 3+ cards: discards the whole hand, takes the monster's treasure but no level.",
+     "state": "in",
+     "test": "logic-test.js 175",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Thief Backstab: discard a card to give a player in a fight -2, once per victim per fight.",
+     "state": "in",
+     "test": "logic-test.js 176",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Thief Steal: discard a card, roll 4+ to steal a small item, fail and lose a level.",
+     "state": "in",
+     "test": "logic-test.js 177",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A failed Thief steal costs a level.",
+     "state": "in",
+     "test": "logic-test.js 178",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Thieves cannot steal a Big item.",
+     "state": "in",
+     "test": "logic-test.js 179",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cleric Turning: discard up to 3 cards, +3 each against Undead.",
+     "state": "in",
+     "test": "logic-test.js 180",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turning works only against Undead.",
+     "state": "in",
+     "test": "logic-test.js 181",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cleric Resurrection: instead of kicking, take the top door discard and discard a card from hand.",
+     "state": "part",
+     "test": "logic-test.js 182",
+     "source": "BOOK",
+     "note": "current card: for any face-up draw, doors and treasures, some or all of them"
+    },
+    {
+     "rule": "A hero may hold only one class (a new class card replaces the old).",
+     "state": "in",
+     "test": "logic-test.js 183",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero may hold only one race (a new race card replaces the old).",
+     "state": "in",
+     "test": "logic-test.js 184",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mixed Heritage allows two races.",
+     "state": "in",
+     "test": "logic-test.js 185",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Double Major allows two classes.",
+     "state": "in",
+     "test": "logic-test.js 186",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mixed Heritage can only be played once you have a race.",
+     "state": "in",
+     "test": "logic-test.js 187",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Elf: +1 to run away.",
+     "state": "in",
+     "test": "logic-test.js 188",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Class and race cards may be dropped (discarded) at any time on your turn.",
+     "state": "part",
+     "test": "logic-test.js 189",
+     "source": "BOOK",
+     "note": "the book allows it at any time, in a fight too"
+    },
+    {
+     "rule": "Gone Fishing: all monsters leave and the fighter draws 2 treasures.",
+     "state": "in",
+     "test": "logic-test.js 190",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Plus-One: the monster brings an identical date and both must be beaten.",
+     "state": "in",
+     "test": "logic-test.js 191",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Smoke and Mirrors: swap a monster for another from your hand.",
+     "state": "in",
+     "test": "logic-test.js 192",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hug Juice: all monsters leave, no treasure.",
+     "state": "part",
+     "test": "logic-test.js 193",
+     "source": "BOOK",
+     "note": "current card: you may still loot the room"
+    },
+    {
+     "rule": "Parrotify Potion: monster leaves, you take its treasure, no level.",
+     "state": "in",
+     "test": "logic-test.js 194",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Not-My-Problem Potion: another player takes over the fight and its rewards.",
+     "state": "in",
+     "test": "logic-test.js 195",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mirror Twin: doubles your strength when fighting alone.",
+     "state": "in",
+     "test": "logic-test.js 196",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wishing Lantern: on your own turn a monster vanishes.",
+     "state": "in",
+     "test": "logic-test.js 197",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rummaging Rod: take any card from the discard piles.",
+     "state": "in",
+     "test": "logic-test.js 198",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Uninvited Guest can only be played during a fight, with a monster from your hand.",
+     "state": "in",
+     "test": "logic-test.js 199",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sticky Paste: a hero who gets away must roll again.",
+     "state": "in",
+     "test": "logic-test.js 200",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Porter can be played at any time, even in a fight.",
+     "state": "in",
+     "test": "logic-test.js 201",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer.",
+     "state": "in",
+     "test": "logic-test.js 202",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Halfling: no minus to run; after a failed first roll discard a card and roll once more",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "The hero who runs chooses the order of the monsters",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "always in the order they arrived"
+    },
+    {
+     "rule": "A helper may be paid with items you carry, not only with treasures",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "only a number of treasures can be promised"
+    },
+    {
+     "rule": "You and the helper agree who picks treasure first",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "the helper always takes the promised number first"
+    },
+    {
+     "rule": "Treasure is drawn face up when somebody helped, face down when you won alone",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "treasure always goes to the hand unseen; the log names the number"
+    },
+    {
+     "rule": "Items may be traded at any time outside a fight, not only on your own turn",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "only on your own turn"
+    },
+    {
+     "rule": "Cards that pay for a power may come from the table too, not only from the hand",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "only from the hand"
+    },
+    {
+     "rule": "A forced helper may leave when the fight is for the win; nobody can be forced to help you win",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A treasure may be put on the table as soon as you get it, also by the helper",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "at once on your own turn; a helper waits for the next own turn"
+    },
+    {
+     "rule": "The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "cheat cards are thrown away, not looted"
+    },
+    {
+     "rule": "A monster boost also counts for its double, whatever the order they are played in",
+     "state": "in",
+     "test": "rules-test.js plus-one doubles the monster",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Undead from the hand may join a fight with undead without a guest card",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Orcs at the Door",
+   "year": 2002,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Orc cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Monsters",
+     "published": 27,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Monster boosts and moods",
+     "published": 7,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Curses",
+     "published": 11,
+     "ours": 2,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Other door cards",
+     "published": 3,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Items",
+     "published": 23,
+     "ours": 2,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Item boosters",
+     "published": 1,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "One-shots",
+     "published": 8,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Level cards",
+     "published": 7,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Other treasures",
+     "published": 2,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Blank cards (2 doors, 2 treasures)",
+     "published": 4,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Races are Human, Elf, Dwarf, Halfling",
+     "change": "Orc: when a curse hits, lose a level instead (not at level 1)",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One level for each monster",
+     "change": "Orc: beat a monster alone by more than 10 and go up one more",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No boosters for items",
+     "change": "An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Curses are over at once or last one fight",
+     "change": "Lasting curses: no footgear, no two-handed items, a cursed item, fear of the undead, no treasure",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A removed card goes to the discards",
+     "change": "One card takes any card in play out of the game for good",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A mood goes on any monster",
+     "change": "Sleepy, furious and friendly shut each other out in one fight",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Songs and Small Folk",
+   "year": 2003,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Gnome and Bard cards",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Monsters",
+     "published": 27,
+     "ours": 2,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 7,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Curses",
+     "published": 8,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Other door cards",
+     "published": 1,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Items",
+     "published": 17,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Item boosters",
+     "published": 3,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "One-shots",
+     "published": 12,
+     "ours": 3,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Level cards",
+     "published": 7,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Other treasures",
+     "published": 4,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Monsters are fought",
+     "change": "Gnome: alone in a fight, play one monster from the hand as an illusion and add its level",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items give what is printed",
+     "change": "Gnome: +1 for each lasting item whose name starts with G or N",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monsters look at your race",
+     "change": "They take a Gnome for a Halfling; noses never catch one",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A helper may refuse",
+     "change": "Bard: discard a card, both roll, the higher roll makes a rival help for nothing; again with another rival; never for the win",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You draw the treasure of the monster",
+     "change": "Bard: win on your own turn, draw one more, throw one back",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No boosters for items",
+     "change": "An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two heads, two boots",
+     "change": "Some gear goes over other gear and is lost together with it",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Saddle Up",
+   "year": 2006,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Steeds",
+     "published": 9,
+     "ours": 2,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Hirelings",
+     "published": 14,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Monsters",
+     "published": 27,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 8,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Curses",
+     "published": 5,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Items",
+     "published": 12,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Boosters for items, steeds and hirelings",
+     "published": 8,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "One-shots",
+     "published": 4,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Level cards",
+     "published": 5,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Other treasures",
+     "published": 2,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "No hirelings in the turn order of the base box beyond one porter",
+     "change": "A hireling is played at any time, also in a fight; one at a time",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Losing a fight means rolling the die",
+     "change": "Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items belong to the hero",
+     "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items belong to the hero",
+     "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster looks at your race and class",
+     "change": "It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A mishap hits what you have",
+     "change": "It touches a hireling only when it says so",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A cheat card makes one item legal",
+     "change": "It may also give you a second hireling, or let one carry a forbidden item (never the budget one)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items can be traded",
+     "change": "A hireling cannot be traded or stolen unless it has a price",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No steeds",
+     "change": "A steed is an item from the door deck; one at a time",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One Big item",
+     "change": "A steed is Big but does not count for that limit; a thief cannot take it",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One steed",
+     "change": "A cheat card allows a second one",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Run bonuses of race and items add up",
+     "change": "A run number on the steed replaces them all; curses and mishaps still count",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You roll with what you wear",
+     "change": "A steed with a minus may be left behind before the roll",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card that is no monster goes to the hand",
+     "change": "A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Item boosters go on any item",
+     "change": "Steed boosters stay on one steed and leave with it; item boosters never go on them",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No boosters for items",
+     "change": "An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Wild Things",
+   "year": 2007,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Ranger cards",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Steeds",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Hirelings",
+     "published": 2,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Monsters",
+     "published": 27,
+     "ours": 1,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 4,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Curses",
+     "published": 9,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Items",
+     "published": 25,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Boosters for items and steeds",
+     "published": 5,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "One-shots",
+     "published": 9,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Level cards",
+     "published": 7,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Other treasures",
+     "published": 3,
+     "ours": 0,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "A monster is fought or fled from",
+     "change": "Ranger: tame it instead; discard as many cards as it has treasures, and your old steed; no level, no treasure; it is your steed with that number as bonus",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No hirelings in the turn order of the base box beyond one porter",
+     "change": "A hireling is played at any time, also in a fight; one at a time",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Losing a fight means rolling the die",
+     "change": "Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items belong to the hero",
+     "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items belong to the hero",
+     "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster looks at your race and class",
+     "change": "It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A mishap hits what you have",
+     "change": "It touches a hireling only when it says so",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A cheat card makes one item legal",
+     "change": "It may also give you a second hireling, or let one carry a forbidden item (never the budget one)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items can be traded",
+     "change": "A hireling cannot be traded or stolen unless it has a price",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No steeds",
+     "change": "A steed is an item from the door deck; one at a time",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One Big item",
+     "change": "A steed is Big but does not count for that limit; a thief cannot take it",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One steed",
+     "change": "A cheat card allows a second one",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Run bonuses of race and items add up",
+     "change": "A run number on the steed replaces them all; curses and mishaps still count",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "You roll with what you wear",
+     "change": "A steed with a minus may be left behind before the roll",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card that is no monster goes to the hand",
+     "change": "A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Item boosters go on any item",
+     "change": "Steed boosters stay on one steed and leave with it; item boosters never go on them",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two hands",
+     "change": "A three-handed weapon, extra hands and a lost hand",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No boosters for items",
+     "change": "An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "epic",
+   "name": "Beyond Level Ten",
+   "year": 2007,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Epic powers: Human, 4 classes, 3 races of the base box",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Epic powers: Orc, Gnome, Bard, Ranger",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Epic steed",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Level 10 wins",
+     "change": "Play to level 20; level 10 needs no kill, levels 19 and 20 do",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Open one door",
+     "change": "At level 10 and more turn over two cards: curses first, then other cards, then the monsters and boosts together",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two monsters mean a guest card",
+     "change": "Both doors a monster: fight both at once. A monster and a boost: the boost counts",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No powers for Humans",
+     "change": "Human: keep a monster of level 5 or less as a pet; use it once, for its level or as a guest monster",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cleric",
+     "change": "Any time: two cards from hand or table for the top treasure, unseen",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Thief",
+     "change": "Once a turn: one card for a random card from a rival, no roll",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Warrior",
+     "change": "Two-handed items need one hand; two Big items",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wizard",
+     "change": "Discard a card and run from a curse, again and again",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Elf",
+     "change": "Two arrows of -2 each into a fight of others",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dwarf",
+     "change": "No hand limit",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Halfling",
+     "change": "Two items at double price each turn",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Orc",
+     "change": "Eat a level 1 monster: it counts as a kill",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gnome",
+     "change": "Two unseen treasures for every escape",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bard",
+     "change": "Draw two more treasures, throw two back",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ranger",
+     "change": "Tame any monster that is discarded for the whole hand (3 or more)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Below level 10 again",
+     "change": "All epic powers are gone",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Steed",
+     "change": "An epic steed carries one more Big item",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Shifting Cellars",
+   "year": 2008,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Dungeons",
+     "published": 20,
+     "ours": 4,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "Portals (8 kinds, 2 each)",
+     "published": 16,
+     "ours": 2,
+     "state": "part",
+     "source": "PHOTO",
+     "note": "the rest still has effects of our own; being replaced by the published ones"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 36,
+     "ours": 36,
+     "state": "in",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "No room rules",
+     "change": "A deck of dungeon cards; one lies open from the start and counts for everybody",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card goes to the hand",
+     "change": "A portal behind the door acts at once, then another door is opened",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card goes to the hand",
+     "change": "A portal drawn unseen may be kept and played on your own turn, outside a fight, once a turn; then draw a new door card unseen",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One rule for all",
+     "change": "Several dungeons can lie open at once and all count; when two contradict, the newer one wins",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Discards buy powers",
+     "change": "On your turn discard four cards for a new dungeon; you may throw an old one away, but need not",
+     "kind": "adds",
+     "state": "part",
+     "test": "x-test.js",
+     "note": "the four weakest cards are taken for you and the old dungeon always goes",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The winning level is 10",
+     "change": "One dungeon moves it to 11; when it goes, a hero on 10 wins",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Levels come from everywhere",
+     "change": "Levels for entering or leaving a dungeon never give the last one",
+     "kind": "exception",
+     "state": "in",
+     "test": "x-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "What was legal stays legal",
+     "change": "Between two dungeons there is no moment without one",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Everybody is in the same place",
+     "change": "One portal lets the others follow only at their own turn: until then no help and no trade between the two places",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Base box only",
+     "change": "Eight portals, one of each kind; with any other set all sixteen",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Epic rules",
+     "change": "One dungeon switches the epic powers on for every level",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "Stacked Decks",
+   "year": 2014,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Door cards",
+     "published": 70,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Treasure cards",
+     "published": 42,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Two races or two classes at most",
+     "change": "Three with one card, any number with another; one such card at a time; it may be swapped for a better one",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A boost goes on a monster",
+     "change": "A new kind goes only on a boosted monster and makes the boost stronger",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One guest monster",
+     "change": "Some guest cards bring several monsters",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A cheat card goes on one item",
+     "change": "Stronger cheat cards; everything said about cheating counts for them too",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Epic powers start at level 10",
+     "change": "One card gives them to a hero of any level",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "How many doors to mix in",
+     "change": "A third with the base box alone, half with one set, all with more",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No boosters for items",
+     "change": "An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "Hooves and Scales",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Door cards",
+     "published": 77,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Treasure cards",
+     "published": 35,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Races",
+     "change": "Two new races, seven and eight cards: one may ride any number of steeds, one with scales",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A race or class card stands alone",
+     "change": "Boosters for races and classes; never two with the same name",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A small mix",
+     "change": "Take out some of the new race cards when few sets are in",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items belong to the hero",
+     "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items belong to the hero",
+     "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster looks at your race and class",
+     "change": "It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x8",
+   "name": "Deeper Cellars",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Dungeons",
+     "published": 20,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "names are listed, effects not; fan wiki closed to us, no pictures found"
+    },
+    {
+     "what": "Portals (8 kinds, 2 each)",
+     "published": 16,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "names are listed, effects not"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Sixteen portals",
+     "change": "With both cellar boxes: 32 portals and 40 dungeons; base box alone: one of each kind",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One dungeon needs the epic rules",
+     "change": "A later printing swaps it for a tavern: everybody draws a treasure",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x9",
+   "name": "Tooth and Fossil",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Door cards",
+     "published": 67,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "names are listed, levels and effects not"
+    },
+    {
+     "what": "Treasure cards",
+     "published": 45,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "names are listed, bonuses and effects not"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Hirelings are never items",
+     "change": "One of them is and may be traded",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Steed boosters go on steeds only",
+     "change": "One booster goes on a steed or on an item",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "name": "Out of Time",
+   "year": 2022,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "All cards",
+     "published": 112,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "not even the card names are listed"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Rules of the other sets",
+     "change": "The rule sheet holds no new rule; what the cards do is not public",
+     "kind": "adds",
+     "state": "not public",
+     "note": "rule sheet read: no rules in it",
+     "source": "BOOK",
+     "test": ""
+    }
+   ]
+  }
+ ]
+}
