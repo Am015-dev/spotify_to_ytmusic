@@ -77,7 +77,7 @@ Things and rules: how many are in with the published number and function. A box 
 | eternal-decks | Base box: stage E | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: stage F | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: Dusk versions of A to E | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
-| eternal-decks | Base box: Practice, Solo, story, titles | 2 of 3 | 2 of 4 | 0 | 0 | 3 | 0 | incomplete |
+| eternal-decks | Base box: Practice, Solo, story, titles | 3 of 3 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
 | final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
 | final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |

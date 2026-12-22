@@ -53,21 +53,22 @@
     TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [N(4, 'blue'), N(7, 'red'), N(9, 'yellow')].map(function (c) { return U.cardHTML(c, 0, 0, 84, 116, { cls: 'fan' }).replace('data-cid', 'data-z'); }).join('') + '</div>' +
       '<h1>Nine Sleepers</h1><p class="edj-tag">Together, win 4 stars before anyone is stuck without a move.</p></div><div class="edj-go">' +
       (learned ? quick + jour + first : first + quick + jour) +
-      '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="setup">Chapter and level</button></div>' +
+      '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="setup">Chapter and level</button><button type="button" class="edj-b sec small wide" data-go="record">My record</button></div>' +
       (cont ? '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="continue">Continue the game in progress</button></div>' : '') +
       (tables.length > 1 ? '<div class="edj-row"><span>Table</span>' + seg('felt', tables.map(function (k) { return [k, REWARD.table[k] || k]; }), D.body.dataset.felt) + '</div>' : '') +
       (backs.length > 1 ? '<div class="edj-row"><span>Card back</span>' + seg('back', backs.map(function (k) { return [k, REWARD.cardback[k] || k]; }), D.body.dataset.back) + '</div>' : '') +
       '</div></div>';
     TT.style.display = 'grid'; EDJ.title = true; D.body.classList.add('edj-on');
   }
-  function quick() { hideTitle(); U.newGame(U.players); if (U.G.stage || U.G.mode || U.G.plus || U.G.solo) U.stage.intro(); if (U.G.cur !== 0) U.runAI(); }
+  function quick() { if (U.mode === 'story') return U.story.win(); hideTitle(); U.newGame(U.players); if (U.G.stage || U.G.mode || U.G.plus || U.G.solo) U.stage.intro(); if (U.G.cur !== 0) U.runAI(); }
   function chosen() {   // what Play starts
-    var st = U.stageId || 'A', n = U.mode === 'solo' ? 'solo' : (U.players || 2) + ' players'; if (U.mode === 'practice') return 'Practice, ' + n;
+    var st = U.stageId || 'A', n = U.mode === 'solo' ? 'solo' : (U.players || 2) + ' players'; if (U.mode === 'story') { var y = U.story.load(); return 'Solo story' + (y && y.at < 5 ? ', ' + U.stage.STAGES['ABCDE'[y.at]].name : ''); } if (U.mode === 'practice') return 'Practice, ' + n;
     return U.stage.STAGES[st].name + (U.plus && st !== 'F' ? ' at Dusk' : '') + ', ' + n + (st === 'F' || U.plus ? '' : ', ' + { beginner: 'Beginner', standard: 'Standard', expert: 'Expert', pro: 'Pro' }[U.level]) + (U.gentle && !U.plus && (st === 'A' || st === 'B') ? ', gentle rows' : '');
   }
   function setup() {   // chapter (A to F, easier first), players, level, Dusk version, mode
     var X = U.stage, st = U.stageId || 'A', md = U.mode || '', prac = md === 'practice', solo = md === 'solo', lvOff = prac || st === 'F' || U.plus, h = '<h3>Chapter and level</h3>';
-    h += '<p>How</p>' + seg('md', [['', 'Together'], ['solo', 'Solo'], ['practice', 'Practice']], md) + (prac ? '<p class="edj-how">' + X.MODES.practice.win + ' ' + X.MODES.practice.lines.join(' ') + '</p>' : solo ? '<p class="edj-how">' + X.MODES.solo.lines[0] + ' ' + X.MODES.solo.lines[2] + '</p>' : '');
+    h += '<p>How</p>' + seg('md', [['', 'Together'], ['solo', 'Solo'], ['story', 'Story'], ['practice', 'Practice']], md) + (prac ? '<p class="edj-how">' + X.MODES.practice.win + ' ' + X.MODES.practice.lines.join(' ') + '</p>' : solo ? '<p class="edj-how">' + X.MODES.solo.lines[0] + ' ' + X.MODES.solo.lines[2] + '</p>' : '');
+    if (md === 'story') return storySetup(h);
     if (!prac) h += '<p>Chapter, easier first</p><div class="edj-ch">' + Object.keys(X.STAGES).map(function (k) { return '<button type="button" class="btn" data-st="' + k + '" aria-pressed="' + (k === st) + '"><b>' + k + '</b><span>' + X.STAGES[k].name + (ls.get('ed2-won' + k) ? ' ✓' : '') + '</span></button>'; }).join('') + '</div><p class="edj-how">' + X.STAGES[st].win + '</p>';
     if (!solo) h += '<p>Players</p>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], U.players || 2);
     if (!prac && st === 'F') h += '<p>My Bright Sleeper</p><div class="edj-ch">' + ED.FAMILIES[3].map(function (id, i) { return '<button type="button" class="btn" data-br="' + i + '" aria-pressed="' + (i === U.bright) + '"><span>' + ED.ETERNALS[id].name + '</span></button>'; }).join('') + '</div><p class="edj-how">' + ED.ETERNALS[ED.FAMILIES[3][U.bright]].pow.replace('Everyone draws', 'You draw') + '. The teammates take one that goes well with it.</p>';
@@ -75,15 +76,21 @@
     if (!lvOff) h += '<p>Level</p>' + seg('lv', [['beginner', 'Beginner'], ['standard', 'Standard'], ['expert', 'Expert'], ['pro', 'Pro']], U.level) +
       '<p class="edj-how">' + { beginner: 'The rows below keep their rule.', standard: 'The bottom row changes its rule each time a Sleeper wakes there.', expert: 'The middle and the bottom row change their rules.', pro: 'As Expert, and purple 1, 5 and 9 replace the River Prisms.' }[U.level].replace(st === 'C' && U.level === 'standard' ? 'The bottom row changes its rule' : '~', 'The middle and bottom rows change their rules').replace(st === 'C' && U.level === 'beginner' ? 'The rows below keep their rule.' : '~', 'Only the bottom row changes its rule.') + '</p>';
     if (!lvOff && (st === 'A' || st === 'B')) h += '<p>Rows</p>' + seg('gentle', [['0', 'Full length'], ['1', 'Gentle: 1 shorter']], U.gentle ? 1 : 0);
+    if (!md) h += '<p>Title and goal</p><button type="button" class="btn" data-titles="1">' + (U.titleId ? ED.TITLES[U.titleId].name : 'No title') + (U.goalId && !U.plus && ED.GOALS[U.goalId].st === st ? ', ' + ED.GOALS[U.goalId].name : '') + ': change</button>' + (U.titleId ? '<p class="edj-how">' + ED.TITLES[U.titleId].how + '</p>' : '');
     if (ls.get('ed2-wonF') && !prac && st !== 'F') h += '<p>My starting cards</p>' + seg('dk', [['0', 'My colour'], ['1', 'Doorkeeper’s purple']], U.dkdeck ? 1 : 0);
     var w = U.h.win(h + '<button type="button" class="btn big" data-go="quick">Play</button>', 'small setup');
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var d = b.dataset, y = w.querySelector('.win').scrollTop;
+      if (d.titles) return U.titlesWin(setup);
       if (d.np) { U.players = +d.np; ls.set('ed2-np', U.players); } else if (d.lv) { U.level = d.lv; ls.set('ed2-level', d.lv); } else if (d.gentle) { U.gentle = d.gentle === '1'; ls.set('ed2-gentle', d.gentle); }
       else if (d.st) { U.stageId = d.st; ls.set('ed2-stage', d.st); } else if (d.md != null) { U.mode = d.md; ls.set('ed2-mode', d.md); } else if (d.plus) { U.plus = d.plus === '1'; ls.set('ed2-plus', d.plus); } else if (d.br) { U.bright = +d.br; ls.set('ed2-bright', d.br); } else if (d.dk) { U.dkdeck = d.dk === '1'; ls.set('ed2-dkdeck', d.dk); }
       else if (d.go) { U.closeWin(); return quick(); } else return;
       showTitle(); setup(); D.querySelector('.win.setup').scrollTop = y;
     });
+  }
+  function storySetup(h) {
+    var w = U.h.win(h + '<p class="edj-how">Three Clay seats, chapters A to E in a row. They grow, and a sheet of 100 points tells how well it went.</p><button type="button" class="btn big" data-go="story">' + (U.story.load() ? 'Go on with the story' : 'Open the story') + '</button>', 'small setup');
+    w.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.md != null) { U.mode = b.dataset.md; ls.set('ed2-mode', U.mode); showTitle(); setup(); } else if (b.dataset.go) U.story.win(); });
   }
   function hideTitle() { if (TT) TT.style.display = 'none'; EDJ.title = false; U.noAI = false; D.body.classList.remove('edj-on'); }
   function onTitle(e) {
@@ -92,6 +99,7 @@
     if (d.back) { ls.set('ed2-back', d.back); return showTitle(); }
     if (d.go === 'first') { hideTitle(); return U.first.open(); }
     if (d.go === 'setup') return setup();
+    if (d.go === 'record') return U.recordWin();
     if (d.go === 'quick') return quick();
     if (d.go === 'journey') { hideTitle(); U.noAI = true; return GXC.open(); }
     if (d.go === 'continue') { hideTitle(); if (U.G.cur !== 0) U.runAI(); }

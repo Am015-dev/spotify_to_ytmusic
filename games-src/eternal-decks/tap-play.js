@@ -1,8 +1,9 @@
 // Plays whole games on the built page by real taps, one per configuration: node tap-play.js <filter|all> [402x724|2048x1146] [seed] [shot folder]
 // The moves come from the teammates' own look-ahead, every tap goes through the screen; it fails when a tap changes nothing, on page errors and on games that do not end.
 const { chromium } = require('playwright'), path = require('path');
+const LAW = { t: 0, d: [], waits: 0, silent: [] };   // laws 1 and 2, measured on the way
 const [, , filter = 'all', size = '402x724', seed = '7', shots] = process.argv, [w, h] = size.split('x').map(Number);
-const CFG = []; for (const st of 'ABCDEF') CFG.push({ id: st, players: 2, stage: st }); for (const st of 'ABCDE') CFG.push({ id: st + '+', players: 3, stage: st, plus: true });
+const FAR = {}, CFG = []; for (const st of 'ABCDEF') CFG.push({ id: st, players: 2, stage: st }); for (const st of 'ABCDE') CFG.push({ id: st + '+', players: 3, stage: st, plus: true });
 CFG.push({ id: 'practice', players: 2, mode: 'practice' }); for (const st of 'ABCDEF') CFG.push({ id: 'solo' + st, stage: st, mode: 'solo' }); CFG.push({ id: 'C-pro', players: 4, stage: 'C', level: 'pro' }, { id: 'E-pro', players: 3, stage: 'E', level: 'pro' }, { id: 'B-exp', players: 4, stage: 'B', level: 'expert' }, { id: 'D-exp', players: 3, stage: 'D', level: 'expert' });
 (async () => {
   const b = await chromium.launch(); let bad = 0;
@@ -13,14 +14,18 @@ CFG.push({ id: 'practice', players: 2, mode: 'practice' }); for (const st of 'AB
     await p.evaluate(c => { EDJ.hideTitle(); const U = EDUI; U.speed = innerWidth > 900 ? 2 : 8;   // faster than this and the flights end before they begin
       U.auto = true; U.sound = false; U.nosave = true; U.set(ED.newGame(c)); if (U.G.cur !== U.me) U.runAI(); }, { ...c, seed: +seed });
     const spot = (sel, last) => p.evaluate(({ sel, last }) => { const L = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length), e = last ? L[L.length - 1] : L[0]; if (!e) return null; if (e.style.transform || e.getAnimations().some(a => a.playState === 'running')) return 'moving'; if (e.closest('.win')) e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); for (const [fx, fy] of [[.5, .5], [.5, .2], [.5, .8], [.2, .5], [.8, .3]]) { const x = r.left + r.width * fx, y = r.top + r.height * fy, t = document.elementFromPoint(x, y); if (t && (t === e || e.contains(t))) return [x, y]; } return 'covered'; }, { sel, last });
-    const tap = async (sel, last) => { let a = null, q = null; for (let i = 0; i < 40; i++) { q = await spot(sel, last); if (Array.isArray(q) && a && Math.abs(a[0] - q[0]) + Math.abs(a[1] - q[1]) < 0.5) break; a = Array.isArray(q) ? q : null; q = a ? 'moving' : q; await p.waitForTimeout(20); } if (!Array.isArray(q)) throw new Error('cannot tap ' + sel + ' (' + q + ')'); await p.touchscreen.tap(q[0], q[1]); await p.waitForTimeout(15); };   // a piece must lie still and free
+    const tap = async (sel, last) => { let a = null, q = null; for (let i = 0; i < 40; i++) { q = await spot(sel, last); if (Array.isArray(q) && a && Math.abs(a[0] - q[0]) + Math.abs(a[1] - q[1]) < 0.5) break; a = Array.isArray(q) ? q : null; q = a ? 'moving' : q; await p.waitForTimeout(20); } if (!Array.isArray(q)) throw new Error('cannot tap ' + sel + ' (' + q + ')'); 
+      const nb = await p.evaluate(({ sel, last }) => { const L = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length), e = last ? L[L.length - 1] : L[0]; for (const b of document.querySelectorAll('[data-near]')) { const t = document.querySelector('#bd ' + b.dataset.near.replace(/^#bd /, '')); if (t && e && (t === e || (t.className.includes('riverbed') && /river/.test(JSON.stringify(e.dataset))))) { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; } } return null; }, { sel, last });
+      if (nb) q = nb; LAW.t++; if (at) LAW.d.push(Math.round(Math.hypot(at[0] - q[0], at[1] - q[1]))); if (LAW.d[LAW.d.length - 1] > (w < 900 ? 362 : 700)) FAR[sel.replace(/\d+/g, '0').replace(/"[^"]*"/, '')] = (FAR[sel.replace(/\d+/g, '0').replace(/"[^"]*"/, '')] || 0) + 1; at = q;
+      await p.touchscreen.tap(q[0], q[1]); await p.waitForTimeout(15); };   // a piece must lie still and free
     const S = () => p.evaluate(() => ({ over: EDUI.G.over, why: EDUI.G.why, mine: EDUI.G.cur === EDUI.me || !!EDUI.G.solo, busy: EDUI.busy, asks: EDUI.G.asks.length, win: !!document.querySelector('.win'), pend: EDUI.pend && EDUI.pend.k, key: JSON.stringify([EDUI.G.turn, EDUI.G.asks, EDUI.G.half, EDUI.G.seats.map(s => [s.hand.length, s.deck.length, s.draws]), EDUI.G.river.length, EDUI.G.over]) }));
-    let n = 0, why = '', m = null, t0 = Date.now();
+    let at = null, n = 0, why = '', m = null, t0 = Date.now();
     try {
       for (; n < 400; n++) {
         let s; for (let i = 0; i < 1500; i++) { s = await S(); if (s.over || (s.mine && !s.busy)) break; await p.waitForTimeout(10); }
         if (s.over) break; if (!s.mine || s.busy) throw new Error('waits for ever');
         m = await p.evaluate(() => { const G = EDUI.G, L = ED.legalMoves(G); const b = EDBOT.teamMove(G); return { m: b, i: L.findIndex(x => JSON.stringify(x) === JSON.stringify(b)), flip: b.card ? !!EDUI.flip[b.card] : false, two: (G.seats[EDUI.me].hand.find(c => c.id === b.card) || { c: [] }).c }; });
+        { const L = await p.evaluate(() => { const l = document.querySelector('.line'), r = l && l.getBoundingClientRect(), win = document.querySelector('.win h3'); return { at: r && [r.left + r.width / 2, r.top + r.height / 2], txt: win ? win.textContent : l ? l.textContent : '', lit: document.querySelectorAll('#bd .tgt, #bd .can, #bd .go, .win button').length }; }); at = s.win ? null : L.at; LAW.waits++; if (!L.txt.trim() || !L.lit) LAW.silent.push(c.id + ' move ' + n + ': ' + L.txt); }
         const x = m.m; kinds[x.t + (x.k ? ':' + x.k : '')] = 1;
         if (s.win && x.t !== 'pick') { await tap('.win .x, .win [data-ok]'); }
         if (shots && [3, 14].includes(n)) await p.screenshot({ path: path.join(shots, c.id + '-' + w + '-' + n + '.png') });
@@ -43,5 +48,6 @@ CFG.push({ id: 'practice', players: 2, mode: 'practice' }); for (const st of 'AB
     console.log(c.id.padEnd(9), size, why, '[' + Object.keys(kinds).join(' ') + ']', Math.round((Date.now() - t0) / 1000) + 's'); await ctx.close();
   };
   const next = async () => { while (todo.length) await run(todo.shift()); }; await Promise.all([1, 2, 3, 4].map(next));
+  LAW.d.sort((a, b) => a - b); console.log('laws ' + size + ': touches ' + LAW.t + ', median ' + LAW.d[LAW.d.length >> 1] + ' px, far ' + LAW.d.filter(x => x > (w < 900 ? 362 : 700)).length + ' ' + JSON.stringify(FAR) + ', waits ' + LAW.waits + ', silent ' + LAW.silent.length + ' ' + LAW.silent.slice(0, 5).join(' | '));
   console.log(bad ? 'FAILED ' + bad : 'tap-play OK'); await b.close(); process.exit(bad ? 1 : 0);
 })();

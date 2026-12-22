@@ -107,10 +107,10 @@ Clay One, Two, Three `c1 c2 c3` (Practice, Solo). The Old Wyrm `wyrm` (stage F).
 ## Other modes
 - M1 Practice (stage A): wake all nine. No Stars, no power cards, no Gem action, giving is free, rows close after lap 3. Bottom row: Clay One, Two, Three with 8 Drift cards each; waking one puts its Gem on a woken Sleeper of choice (none: it is lost). BOOK
 - M2 Solo: one person plays three seats, all hands open, 3 player set-up. First seat refills to 3, the others to 2. Each seat has two stones; a stone is a free draw of one card for that seat, at any time, once each. "Show hands" becomes "every seat draws one". In E all tasks are open and a draw from the task pile is a choice. In F the seats refill to 3 (lamp 4), one stone is a draw of 2, the other is for F7s. BOOK
-- M3 Solo story (NOT BUILT): stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. BOOK
-- M4 Titles and achievements (NOT BUILT): personal gifts and limits, goals for all, a tick sheet. BOOK
+- M3 Solo story: stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. BOOK
+- M4 Titles and achievements: personal gifts and limits, goals for all, a tick sheet. BOOK
 
-### What M3 needs (read from the book, so nobody has to look again)
+### M3 in detail
 - Every stage also needs all six Gems made and given to six Sleepers before it counts as won. Stones are used in the own turn only, before the refill; one use each per stage.
 - After a stage: 1 point per Star (at most 4), per Favor left (at most 2), per River Prism left on the pile or in a hand (at most 2); -1 for a lost try, a second loss gives 0 and goes on. Stars are also growth points; what is left of them after stage E counts up to 15. Stored cards count 2 points each (a Prism stored in C or D 3 or 2 more), at most 15 per seat. Sheet of 100; 60 is a success.
 - Fourth action, once per stage and seat: store one number card or Prism under the seat (all stored cards of a seat show the same number). A card stored in A or B opens one of three special gifts; one stored in E gives a Gem of its own.
@@ -118,8 +118,14 @@ Clay One, Two, Three `c1 c2 c3` (Practice, Solo). The Old Wyrm `wyrm` (stage F).
 - Clay Two: draw 2; grows to give a card, give any number of cards, past all curses, take a River card, hand over a stone. Gifts: green 1 5 9 given without a Favor; two blue starting cards more; one blue stone more.
 - Clay Three: draw 2 from the Drift deck; grows to give a card, past all curses, discard the last card of a row, a hand card face down as a Prism (2 stones). Gifts: yellow past all curses; refill to 4 (2 stones); choose the Sleepers at set-up.
 - Stage B: the Brewmother place holds only her power card with a Key; free once the other three woke; used once in C to E, it also brings the Stage card Gem. Stage C Expert takes B Sleepers in place of E. Stage D: at 4 Keys without six Gems the Doorkeeper stops acting. Stage E: no start tasks, two tasks per seat, all nine Sleepers need Gems (six, three stored ones, hers).
-### What M4 needs
+- Prices of the growth steps (engine `GROW`): the first step of each seat is free, "draw 2" costs 1 and "Drift deck" 2 (BOOK, its example); the others are DESIGNED, because the sheet's marks are lost in every public text: give 1, many 1, past curses 2, River card 2, last card 1, face down 2, hand over a stone 1, store on other seats 1. Clay One has four special powers in the book's list; three are gifts, "store on other seats" is grown (DESIGNED reading).
+- A stone is used before the action. The book also allows it between action and refill; that would ask for one more tap in every turn (DESIGNED).
+- After a lost try the grown steps stay, Stars of that try and cards stored in it are given back (steps: BOOK, the rest DESIGNED). The level is chosen at the start (the book names none).
+- Chapter D: with four Keys but Gems missing the Doorkeeper rests, and more damage does nothing. Chapter E: when all nine have a Gem the last recipe may go to the Cat. BOOK
+### M4 in detail
 - Gifts for one player: start with 8 Drift cards; power cards may go face down as Prisms; refill to 4; red is any colour and number in Gems; blue 2 4 6 8 may go face down as Prisms; green odd cards given without a Favor; yellow past all curses; giving without Favors. Limits: no Prisms on the rows; own powers do nothing; no Favors; refill to 2; no talking.
+- On the screen: 15 titles for the person (engine `TITLES`), 19 goals (`GOALS`). Five Stars, six Stars, two Stars less and the busy Fair change the game and are chosen before it; all others tick by themselves (`goalsWon`). "Without talking" means without a hint (C), without stones and hints (E). DESIGNED
+- Face down as a Prism: tap the picked card once more. In chapter A crowns cannot lie face down. BOOK
 - Goals: A one player wins four Stars, a 5th, all six; or win with two Stars taken out. B one player takes all Keys; top row without Prisms; all three 4th laps; Dusk Fair. C one player; Pro; silent; no stand-ins. D one player; no 8 or 9; four exact hits; every player their own colour. E Pro; no stones; all start tasks. Ticks for decks won, recipes, decks in one stage (3 to 5), hand size (4 to 9), stages by level.
 
 ## Win rates (Beginner, `STAGES=B,C,D,E,F node rules-test.js`, 22 Dec 2026)

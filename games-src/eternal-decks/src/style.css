@@ -376,3 +376,23 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .slist .rv5 { padding-top: 4px; }
 .eternal.woke .curse.once { display: none; } .port .eternal.woke .curse.good b { font-size: 0; } .port .eternal.woke .curse.good b::after { content: '✓'; font-size: calc(16px * var(--tz, 1)); }
 .win.setup .btn.big { position: sticky; bottom: -4px; width: 100%; margin: 14px 0 0; box-shadow: 0 0 0 8px #f3ead7; }
+
+/* titles.js: the record, the titles and the Solo story sheet */
+.tk { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border: 2px solid #7a5532; border-radius: 5px; background: #fff8e6; box-sizing: border-box; vertical-align: -5px; } .tk.on { background: #2c8048; border-color: #1d5a32; color: #fff; } .tk svg { width: 16px; height: 16px; }
+.tks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 10px; align-items: center; } .tks span { display: inline-flex; gap: 6px; align-items: center; }
+.btn.tt { display: block; width: 100%; min-height: 48px; text-align: left; margin: 0 0 6px; padding: 6px 14px; line-height: 1.2; } .btn.tt span { display: block; font-weight: 400; } .btn.tt[aria-pressed=true], .tks .btn[aria-pressed=true] { background: #7a5532; color: #fff; }
+.ysheet { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; } .ysheet :is(td, th) { padding: 5px 4px; border-bottom: 1px solid #d8c49a; text-align: center; } .ysheet :is(td, th):first-child { text-align: left; } .ysheet tr.on { background: #f7e3a8; } .ysheet .sum td { border: 0; font-weight: 700; }
+.askl .have { margin: 0; }
+.edj-row .edj-b.wide { flex: 1; }
+@media (max-width: 600px) { .ysheet { font-size: 14px; } .ysheet :is(td, th) { padding: 5px 2px; } }
+
+/* Law 1 and 2: what I may touch is lit, and the places for a picked card stand right above the hand */
+.card.hand.can { box-shadow: 0 0 0 3px #ffe9a8, 0 0 12px 2px rgba(255,220,120,.55), 0 4px 8px rgba(10,8,4,.5); }
+.line.nearby { gap: 10px; pointer-events: auto; background: rgba(0,0,0,.32); padding: 0 4px 0 10px; }
+.near { flex: none !important; display: flex; gap: 6px; justify-content: center; }
+.nb { appearance: none; min-width: 52px; height: 36px; padding: 0 10px; border-radius: 9px; border: 2px solid #2a1d12; box-shadow: 0 0 0 2px var(--gold); background: #ffeaa6; color: #2a1d12; font: 700 calc(16px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; white-space: nowrap; cursor: pointer; }
+.nb.ng { background: #cfe8f7; }
+.land .line.nearby > span:first-child { flex: 0 1 auto; padding: 0 10px; }
+.port .line.nearby { flex-direction: column; justify-content: space-between; align-items: stretch; gap: 0; padding: 0 2px; } .port .line.nearby > span:first-child { flex: 1; display: grid; place-items: center; font-size: calc(15px * var(--tz, 1)); line-height: 1.25; white-space: nowrap; }
+.port .near { gap: 5px; padding: 0 2px 2px; } .port .nb { flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 4px; font-size: calc(15px * var(--tz, 1)); } .port .near.many .nb { letter-spacing: -.03em; padding: 0 1px; }
+.line.rest.nearby { cursor: default; }
