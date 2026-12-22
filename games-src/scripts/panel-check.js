@@ -7,7 +7,7 @@
 // Measured on the PICTURE behind the text (text hidden, screenshot), first three screens of each panel, at 2048x1146 dpr 1.25 and 402x724:
 //   contrast  worst quarter of the pixels behind a text < 4.5:1 (3:1 from 24 px, or bold from 18.66 px)
 //   small     text under 14 px, or a sentence (40+ letters) under 16 px
-//   long      a paragraph of 3+ lines with more than 80 letters a line
+//   long      a paragraph of 2+ lines with more than 80 letters a line
 //   texture   the ground behind the text is not plain (spread of its lightness > 9 of 255 between the 10th and 90th percentile, x2.5)
 //   entries   more than 6 entries in the menu (close button not counted)
 //   edges     more than 4 different left edges among the lines that start a block
@@ -48,6 +48,7 @@ const FIND = ({ re, fresh, not }) => {
 };
 // the panel: every text that was not there before; its lines, entries and scroller
 const READ = () => {
+  for (const a of document.getAnimations()) if (a.effect && a.effect.getComputedTiming().endTime !== Infinity) try { a.finish(); } catch (e) { }   // a window that is still sliding in is measured where it lands
   const P = window.__pc; let T = P.texts().filter(t => !P.old.has(t.n)); if (T.length < 2) return null;
   // the panel = the biggest group of new texts that lie ON TOP, in one element that holds no text of the table (a text that was there before or is covered now)
   const top = t => t.r.some(q => { const x = q.left + q.width / 2, y = q.top + q.height / 2; return x > 0 && y > 0 && x < innerWidth && y < innerHeight && P.onScreen(x, y, t.e); }), inView = t => t.r.some(q => q.top > 0 && q.bottom < innerHeight && q.left > 0 && q.right < innerWidth);
@@ -56,15 +57,15 @@ const READ = () => {
   const table = P.texts().filter(t => P.old.has(t.n) || inView(t) && !top(t) && !cut(t)), clean = new Map(), free = e => { if (!clean.has(e)) clean.set(e, !table.some(o => e.contains(o.n) && (P.old.has(o.n) || !e.contains(hit(o))))); return clean.get(e); }, G = new Map();
   const up = t => { let a = t.e; while (a.parentElement && a.parentElement !== document.body && free(a.parentElement)) a = a.parentElement; return a; };
   for (const t of T) if (top(t)) { const a = up(t); if (free(a)) G.set(a, (G.get(a) || 0) + 1); }
-  for (const [a] of G) G.set(a, [G.get(a), T.filter(t => a.contains(t.n))]);
+  for (const [a] of G) G.set(a, [G.get(a), T.filter(t => a.contains(t.n)), a]);
   const best = [...G.values()].sort((a, b) => b[0] - a[0])[0]; if (!best || best[0] < 3) return null; T = best[1];
-  const mine = new Set(T.map(t => t.n)), rest = P.texts().filter(t => inView(t) && !mine.has(t.n)), still = rest.filter(top).length; if (rest.length > 8 && still > rest.length * .5) return null;   // the table still lies open: nothing was opened, it only moved
+  const mine = new Set(T.map(t => t.n)), rest = P.texts().filter(t => inView(t) && !mine.has(t.n)), still = rest.filter(top).length; if (rest.length > 8 && still > rest.length * .5 && !best[2].closest('[role=dialog]')) return null;   // the table still lies open: nothing was opened, it only moved (a small dialog may lie beside it)
   const vis = [], W = innerWidth, H = innerHeight;
   const box = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/(auto|scroll)/.test(getComputedStyle(a).overflowY) && a.scrollHeight > a.clientHeight + 2) return a.getBoundingClientRect(); return { top: 0, bottom: H }; };
   for (const t of T) {
     const B = box(t.e), r = t.r.filter(q => q.top >= B.top && q.bottom <= B.bottom && q.left + q.width / 2 > 0 && q.top > 0 && q.left + q.width / 2 < W && q.bottom < H && P.onScreen(q.left + q.width / 2, q.top + q.height / 2, t.e)); if (!r.length) continue;
     const c = getComputedStyle(t.e), col = t.e.closest('svg') ? c.fill : c.webkitTextFillColor || c.color, m = (col.match(/[\d.]+/g) || [0, 0, 0]).map(Number); let a = m[3] === undefined ? 1 : m[3]; for (let x = t.e; x; x = x.parentElement) a *= +getComputedStyle(x).opacity;
-    if (t.e.closest('svg')) continue;   // letters inside a drawing are part of the picture
+    if (t.e.closest('svg,[role=img]')) continue;   // letters inside a drawing or a card picture are part of the picture
     let b = t.e; while (b.parentElement && /^inline/.test(getComputedStyle(b).display) && !/^(BUTTON|A)$/.test(b.tagName)) b = b.parentElement;
     vis.push({ t: t.t, fs: parseFloat(c.fontSize), bold: +c.fontWeight >= 700, c: [m[0], m[1], m[2], a], r: r.slice(0, 3).map(q => [q.left, q.top, q.width, q.height]), b });
   }
@@ -88,17 +89,18 @@ const PIX = async ({ b64, vis }) => {
 
 async function measure(page, name, shot) {
   const m = { min: 99, minT: '', contrast: [], small: [], long: [], texture: [], entries: 0, edges: 0, n: 0, sevenLow: 0 }, seen = new Set(), lefts = {};
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0, moved = 0; k < 3; k++) {
     const R = await page.evaluate(READ); if (!R) break; if (shot && k === 0) await page.screenshot({ path: shot });
     if (!k) m.btn = R.btn;
     const st = await page.addStyleTag({ content: HIDE }); const b64 = (await page.screenshot({ scale: 'css' })).toString('base64'); await st.evaluate(e => e.remove());
+    const R2 = moved < 4 && await page.evaluate(READ), at = q => JSON.stringify(q.vis.map(t => [t.t, t.r])); if (R2 && at(R2) !== at(R)) { moved++; k--; await sleep(150); continue; }   // the window moved between the two pictures: measure again
     const px = await page.evaluate(PIX, { b64, vis: R.vis });
     R.vis.forEach((t, i) => { const key = t.t + t.fs; if (seen.has(key)) return; seen.add(key); m.n++; const [c, s] = px[i], q = `"${t.t.slice(0, 34)}"`;
       if (c < m.min) { m.min = c; m.minT = q; } if (c < 7) m.sevenLow++;
       if (c < (t.fs >= 24 || t.bold && t.fs >= 18.66 ? 3 : 4.5)) m.contrast.push(`${q} ${c.toFixed(1)}:1`);
       if (t.fs < 13.95 || t.t.length >= 40 && t.fs < 15.95) m.small.push(`${q} ${t.fs.toFixed(1)}px`);
       if (s > 22) m.texture.push(`${q} ${Math.round(s)}`); });
-    R.blocks.forEach(b => { if (b.lines >= 3 && b.len / b.lines > 80) m.long.push(`"${b.txt.slice(0, 34)}" ${Math.round(b.len / b.lines)}`); if (b.edge) { const x = Math.round(b.left / 6) * 6; lefts[x] = (lefts[x] || 0) + 1; } });
+    R.blocks.forEach(b => { if (b.lines >= 2 && b.len / b.lines > 80) m.long.push(`"${b.txt.slice(0, 34)}" ${Math.round(b.len / b.lines)}`); if (b.edge) { const x = Math.round(b.left / 6) * 6; lefts[x] = (lefts[x] || 0) + 1; } });
     if (R.more < 20) break; await page.evaluate(() => { __pcS.scrollTop += __pcS.clientHeight * .9; }); await sleep(120);
   }
   if (!m.n) return null; m.edges = Object.keys(lefts).length; m.long = [...new Set(m.long)];

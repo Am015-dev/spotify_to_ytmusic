@@ -37,11 +37,11 @@ const GX={key:'gx',open:null,
     const f=d.querySelector('.gx-x');if(f)f.focus({preventScroll:true});if(this.onShow)this.onShow(id)},
   close(){if(!this.open)return;const id=this.open;const d=document.getElementById(this.open);if(d)d.classList.remove('on');for(const b of document.querySelectorAll('[data-gx="'+this.open+'"]'))b.setAttribute('aria-expanded','false');this.open=null;this.bg(false);this.scrim&&this.scrim.classList.remove('on');if(this._back&&this._back.focus)this._back.focus({preventScroll:true});if(this.onClose)this.onClose(id)},
   // ---- the short menu (opt-in, owner 22 Dec): Continue, the game's entries, Settings before New game / Restart / Leave; at most 6, all alike ----
-  // list: [[label, fn or data-a value (or 'lessonsOpen:1' = data-lessons-open), sure], ...]; sure = the second tap does it. settings: opens the settings page.
-  menuList(list,settings){const m=document.createElement('div');m.className='gx-menu';
+  // list: [[label, fn or data-a value (or 'lessonsOpen:1' = data-lessons-open), sure], ...]; sure = the second tap does it. settings: opens the settings page. close: for a window that is no GX drawer.
+  menuList(list,settings,close){const m=document.createElement('div');m.className='gx-menu';
     const add=(label,act,sure,cls)=>{const b=document.createElement('button');b.type='button';b.className='gx-mi'+(cls||'');b.textContent=label;const wire=()=>{if(typeof act==='string'){const p=act.split(':');b.dataset[p[1]?p[0]:'a']=p[1]||act}else b.addEventListener('click',act)};
       if(sure)b.addEventListener('click',()=>{b.textContent='Tap again: '+label;setTimeout(wire,0)},{once:true});else wire();m.appendChild(b);return b};
-    add('Continue',()=>this.close(),0,' go');let done=0;const set=()=>{done=1;add('Settings',settings).dataset.gxPage='settings'};
+    add('Continue',close||(()=>this.close()),0,' go');let done=0;const set=()=>{done=1;add('Settings',settings).dataset.gxPage='settings'};
     for(const x of list){if(!done&&/^(New |Restart|Leave)/.test(x[0]))set();add(x[0],x[1],x[2])}if(!done)set();return m},
   // a drawer that the game draws itself: GX.short('setd', hostEl, ()=>list, drawSettings) draws the menu or, behind it, the game's settings page
   short(id,host,list,rest){const st=this._short=this._short||{},d=document.getElementById(id),draw=()=>{this.short(id,host,list,rest);const b=d&&d.querySelector('.gx-drawer-body');if(b)b.scrollTop=0},menu=(st[id]||'menu')==='menu',h=d&&d.querySelector('.gx-drawer-head h2');

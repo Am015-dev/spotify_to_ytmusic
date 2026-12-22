@@ -351,3 +351,4 @@ html body #foodrow{align-items:center}html body #foodrow .fl{display:inline-flex
 @media (max-width:999px){html body #acts .btn{align-self:center;margin-top:0;margin-bottom:0}}
 @media (max-width:999px){html body #foodrow.n4 .fl,html body #foodrow.n5 .fl{display:none}}
 html body .bc .mt.t b{align-self:center;margin:0 0 0 2px;padding:0;transform:none;height:auto}
+#setd .gx-row-l small{font-size:16px!important}

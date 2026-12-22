@@ -371,3 +371,6 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 .qb{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 @media (min-width:760px){#qbox .cds{display:flex;flex-wrap:wrap;gap:12px}#qbox .cds .cd{width:150px;height:212px;flex:0 0 150px}#qbox .cds .cd .pic{height:92px}}
 @media (max-width:759px){.gotc{display:none}}
+/* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
+#rulesd .rules :is(p,li){max-width:29em}#prefd .gx-row-l small{font-size:16px!important}
+#prefd :is([aria-pressed=true],[aria-checked=true]):is(button){background:#f0c04a;color:#241a12;box-shadow:inset 0 0 0 2px #241a12}

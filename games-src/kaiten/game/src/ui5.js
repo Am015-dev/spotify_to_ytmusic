@@ -87,7 +87,7 @@ function renderPrefs() {
   row('Help on the belt', tog('hints', UI.prefs.hint, 'Show +N scores'), tog('grab1', UI.prefs.grab1 !== false, 'One tap grabs'), UI.prefs.grab1 === false ? tog('tap2', UI.prefs.tap2, 'Tap twice to serve') : null);
   row('Sound', tog('sound', UI.prefs.sound, 'Sound effects'), tog('music', UI.prefs.music, 'Music'), h('button.btn.alt', { 'data-a': 'musicopen', type: 'button' }, 'Pick the songs\u2026'));
   { const g = gfxPref(); row('Graphics' + (PX.on ? (g === 'auto' ? ' (now ' + PX.q + ')' : '') : ' (simple view)'), ...[['auto', 'Auto'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']].map(([v, n]) => h('button.btn' + (g === v ? '' : '.alt'), { 'data-a': 'gfx', 'data-v': v, type: 'button', 'aria-pressed': g === v ? 'true' : 'false' }, n))); }
-  if (!NET.on && fgOn() && FG.stage < 4) row('First game', h('button.btn', { 'data-a': 'fgknow', type: 'button' }, 'I know this: skip stage ' + FG.stage));
+  if (!NET.on) b.appendChild(h('div.mrow', fgOn() ? FG.stage < 4 ? h('button.btn.gxt-menu', { 'data-a': 'fgknow', type: 'button' }, 'I know this: skip stage ' + FG.stage) : null : fgBtn('btn.gxt-menu')));
 }
 // ---------- start screens: painted title -> setup (diner cards) / online ----------
 // the four chefs who can join you (you are seat 0 with Mina's portrait). Default level = the character's temper; every level can be changed.
