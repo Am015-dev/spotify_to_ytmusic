@@ -266,3 +266,4 @@ Every rule below has exactly one assertion block in `logic-test.js` with the sam
 223. Solo die: 1 to 8 name the Meadow cards from the first to the last place of the row.
 224. Solo run: three years in a row, a harder rival each year; a lost year starts again at year 1.
 225. No code hides behind a comment on its own line in the page scripts.
+226. Level on points: the result names and highlights the player who wins the tie-break.

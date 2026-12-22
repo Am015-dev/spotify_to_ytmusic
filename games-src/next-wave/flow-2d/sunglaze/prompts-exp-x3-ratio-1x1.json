@@ -1,0 +1,11 @@
+{
+ "box": "x3",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Hand-painted gouache illustration for a glazed-tile mosaic workshop, jewel-bright glaze colours, warm kiln glow, matte texture, slightly wobbly dark ink outline, simple readable silhouette. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [],
+ "skipped": [
+  "glass-frame boards, printed spaces and floor values: board grid drawn as clean geometry"
+ ]
+}

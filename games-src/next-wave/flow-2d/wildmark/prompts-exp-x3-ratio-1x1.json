@@ -1,0 +1,29 @@
+{
+ "box": "x3",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x3-way-peak",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A single tall lone grey rock spire with a little grass at its foot. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x3-way-forest",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A single huge ancient gnarled tree with a thick trunk. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x3-way-meadow",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A single round golden tuft of tall dry grass. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x3-way-marsh",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A single tiny island of green reeds and cattails in a ring of water. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x3-way-river",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A single tall waterfall tumbling between two dark rocks into a pool. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ]
+}

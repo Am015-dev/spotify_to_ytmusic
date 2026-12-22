@@ -8,21 +8,26 @@
 .jh{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:#8d5d33;border-bottom:4px solid #6b4221;color:#fffaf0;z-index:1}
 .jh .jt{flex:1 1 auto;min-width:0}.jh .jt h2{font-size:22px!important}.jh .jt p{font-size:14px;line-height:1.15}.jh .jt i{display:none;font-style:normal}
 .jh .btn{padding:6px 10px;white-space:nowrap}.jh svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.jscroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center}
-#jmap{display:block;flex:0 0 auto}#jmap.tall{width:min(100%,520px);height:max-content;aspect-ratio:auto}#jmap.wide{width:100%;height:100%}
+.jscroll{background:#d9ecf5;flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center}
+#jmap{display:block;flex:0 0 auto;overflow:visible}#jmap.tall{width:min(100%,520px);height:max-content;aspect-ratio:auto}#jmap.wide{width:100%;height:100%}
 #jmap text{font-family:'Alegreya Sans','Trebuchet MS',system-ui,sans-serif;font-weight:800;text-anchor:middle}#jmap .flag text[text-anchor=start]{text-anchor:start}
-#jmap .road0{fill:none;stroke:#8a6a3c;stroke-width:22;stroke-linecap:round;opacity:.55}
-#jmap .road{fill:none;stroke:#e6d3a4;stroke-width:15;stroke-linecap:round}
-#jmap .road:not(.walked){stroke:#cdb98c;stroke-dasharray:1 21;stroke-width:12}
+#jmap .road0{fill:none;stroke:#9c7f4e;stroke-width:26;stroke-linecap:round;opacity:.5}
+#jmap .road{fill:none;stroke:#dcc896;stroke-width:19;stroke-linecap:round}
 #jmap .road.walked{stroke:#fff1c4}
-#jmap .sign text{fill:#fffaf0}#jmap .sign.off{opacity:.92}
-#jmap .stop,#jmap .flag{cursor:pointer}#jmap .stop:focus{outline:none}#jmap .stop:focus-visible polygon,#jmap .stop:focus-visible circle{stroke:#1f5f8f;stroke-width:4}
+#jmap .sign text{fill:#fffaf0}
+#jmap .stop,#jmap .flag{cursor:pointer}#jmap .stop:focus{outline:none}#jmap .stop:focus-visible ellipse{stroke:#1f5f8f;stroke-width:4}
 #jmap .halo{fill:none;stroke:#ffd23f;stroke-width:7;animation:jhalo 1.5s ease-in-out infinite alternate}
 @keyframes jhalo{from{stroke-opacity:1}to{stroke-opacity:.35}}
 #jmap .pop{transform-box:fill-box;transform-origin:center;animation:jpop .7s cubic-bezier(.2,.9,.3,1) .25s both}
 @keyframes jpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 .fl{fill:#d9c8a4;stroke:#8f7748;stroke-width:1}.fl.on{fill:#e2557a;stroke:#8e2444}.fl .fc{fill:#c4ae80;stroke:none}.fl.on .fc{fill:#ffd23f}
 #jres{flex:0 0 auto;align-self:center;margin:6px 12px calc(8px + env(safe-area-inset-bottom,0px));min-height:52px;max-width:calc(100% - 24px);box-shadow:0 4px 14px rgba(40,25,10,.45)}
+/* Easy, Medium, Hard for the whole journey */
+.jh{flex-wrap:wrap}.jlv{flex:1 0 100%;display:flex;gap:6px}.jlv button{flex:1;min-height:44px;border:0;border-radius:9px;background:#6b4221;color:#fffaf0;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.jlv button.on{background:#fffaf0;color:#33291c}
+.jh .jt h2{white-space:nowrap}@media (max-width:759px){.jh .jt h2{font-size:19px!important}.jh .jt+.btn,.jh .jt+.btn+.btn{font-size:15px;padding:6px 8px}}
+@media (min-width:900px){.jh{flex-wrap:nowrap}.jlv{flex:0 0 auto;order:1;margin-right:24px}.jh .jlv~*,.jh .jt~.btn{order:2}.jlv button{min-width:104px;min-height:50px;font-size:18px}}
+/* the story stage: the same wood and paper */
+.jstage{--gxs-room:#6b4221;--gxs-cloth:#a83c28;--gxs-cloth2:#8e3020;--gxs-sky:#d9ecf5;--gxs-paper:#fffaf0;--gxs-ink:#33291c;--gxs-go:#a83c28;--gxs-go-ink:#fff;--gxs-mark:#a83c28;--gxs-mark-off:#e2d2b0;--gxs-font:'Alegreya Sans','Trebuchet MS',system-ui,sans-serif}
 /* sheets */
 .jover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(40,26,10,.45);padding:12px 8px calc(8px + env(safe-area-inset-bottom,0px))}
 .jresv .jover{background:rgba(211,173,124,.9)}

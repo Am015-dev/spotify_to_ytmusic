@@ -886,79 +886,90 @@
     {
      "what": "Event cards",
      "published": 31,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 31,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: event v01 to v36, one check each"
     },
     {
      "what": "Project cards",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: t01 to t16; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: companies"
     },
     {
      "what": "Parties and policy tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: policy tests; bonus of each party when it takes power"
     },
     {
      "what": "Neutral delegates",
      "published": 14,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 14,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: set-up: 14 neutral"
     },
     {
      "what": "Player delegates",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: a delegate: seven in all"
     },
     {
      "what": "Council board and event board",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: set-up; looked at (boxes.js councilWin)"
     },
     {
      "what": "Dominance marker",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: leader and strongest party change only for strictly more"
     },
     {
      "what": "Rating-goal replacement tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: the rating goal needs 26"
     },
     {
      "what": "Reference cards",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "replaced by the rules book pages and the texts in the council window"
     },
     {
      "what": "Promo event cards (need x3 and x5)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js x6: event v04 v05 v15 v16 v34"
     }
    ],
    "rules": [
@@ -966,92 +977,105 @@
      "rule": "Set-up",
      "change": "lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: set-up: 7 delegates each"
     },
     {
      "rule": "Goal: rating 35",
      "change": "rating 26",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: the rating goal needs 26, only that one"
     },
     {
      "rule": "Actions",
      "change": "lobby a delegate: free from the lobby once, else 5 mc",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: a delegate: free from the lobby once, then 5"
     },
     {
      "rule": "Leader, dominance, chairman",
      "change": "strictly more delegates takes the post",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: leader and strongest party change only for strictly more"
     },
     {
      "rule": "Influence",
      "change": "0-3, changes event results; event counts capped at 5",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: influence 0 to 3"
     },
     {
      "rule": "Ruling policy",
      "change": "each party has an effect or action during action phase",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: policy tests (six parties)"
     },
     {
      "rule": "Party requirements",
      "change": "card needs that party ruling or 2 delegates of mine there",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: party cards"
     },
     {
      "rule": "Rating",
      "change": "everyone loses 1 rating each generation",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: council step"
     },
     {
      "rule": "After production",
      "change": "council step: rating loss, event, new government and bonus, event cards move",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: council step; government, ships and council in one turn"
     },
     {
      "rule": "First-player placements by events",
      "change": "give no bonus or rating",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: event v01 sea; event v35 warmer"
     },
     {
      "rule": "Full track",
      "change": "events cannot lower or raise it",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: a full track is left alone by events"
     },
     {
      "rule": "Scoring",
      "change": "each leader and the chairman 1 point; no council step in the last generation",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: no council after the last harvest; each party led"
     },
     {
      "rule": "Solo",
      "change": "some events and one bonus have solo forms; choose normal or rating-63 goal",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: alone: vote for builders 5 and 10"
     }
    ]
   },
