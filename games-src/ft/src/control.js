@@ -21,7 +21,10 @@ function tellWalk(r){const n=r.n,w=[];
 function walks(s){const key=G.logN+'|'+G.step+'|'+G.board.map(t=>t.m.length).join('');if(UI.wk!==key){UI.wk=key;UI.wc={}}if(!UI.wc[s]){const L=outcomes(s,G.board[s].m.length>6?4000:20000);UI.wc[s]=L.map(foresee).filter(Boolean).sort((a,b)=>b.pts-a.pts||worth(b)-worth(a))}return UI.wc[s]}
 const worth=r=>r.pts+(r.dj?Math.max(0,r.djv):0)+(r.buy?1.5*r.buy:0)+(r.goods?r.goods*1.2:0)+(r.c==='assassin'?3:0)+(r.other&&r.built?-4:0);
 // at most three ideas, each for another reason and on another tile
-function ideas(){if(!UI.ideas||G.over)return [];const key=G.logN+'|'+G.cur;if(UI.ik===key)return UI.iv;const all=[];for(const s of legalStarts())all.push(...walks(s));const out=[],used=new Set();
+// the flags and the +N are advice: only after Hint (for this turn), and in Learn, where the helper proposes
+const hintKey=()=>G.seed+':'+G.turn+':'+G.cur;
+const hinted=()=>!!G.learn||UI.hint===hintKey();
+function ideas(){if(!hinted()||G.over)return [];const key=G.logN+'|'+G.cur;if(UI.ik===key)return UI.iv;const all=[];for(const s of legalStarts())all.push(...walks(s));const out=[],used=new Set();
   const add=(k,f,ok)=>{const b=all.filter(r=>!used.has(r.s)&&ok(r)).sort((x,y)=>f(y)-f(x))[0];if(b){used.add(b.s);out.push(Object.assign({idea:k},b))}};
   add('pts',r=>r.pts+worth(r)*.05,r=>r.pts>0);add('dj',r=>r.djv+r.pts,r=>r.dj&&r.djv>1);add('goods',r=>r.goods*3+r.buy*2+r.pts*.4,r=>r.goods>=2||(r.goods&&r.buy));UI.ik=key;return UI.iv=out}
 const IDEA={pts:r=>`<b>+${r.pts}</b>`,dj:()=>pic('icon-djinn'),goods:r=>pic('icon-basket')+(r.goods>1?`<b>${r.goods}</b>`:'')};
@@ -33,7 +36,7 @@ function lights(){const L={lit:new Set(),soft:false,dim:false,flag:{},sel:null,w
   if(UI.pend){for(const m of pendMoves(vm)){if(m.t!=null&&m.t>=0)L.lit.add(m.t);if(m.from!=null)L.lit.add(UI.pend.from==null?m.from:m.to);if(m.dj)L.dj.push(m)}L.dim=L.lit.size>0;return L}
   if(G.step==='move'){
     if(G.move){const lead=G.pl[0]&&0;for(const m of vm)if(m.act==='step')L.lit.add(m.tile);L.dim=true;return L}
-    if(UI.from!=null){const w=walks(UI.from),by={};for(const r of w)(by[r.e]=by[r.e]||[]).push(r);for(const e in by){L.lit.add(+e);const r=by[e][0];L.flag[e]={k:'end',h:pawn(r.c)+(r.n>1?`<i>${r.n}</i>`:'')+(r.pts>0?`<b>+${r.pts}</b>`:'')}}L.dim=true;
+    if(UI.from!=null){const w=walks(UI.from),by={};for(const r of w)(by[r.e]=by[r.e]||[]).push(r);for(const e in by){L.lit.add(+e);const r=by[e][0];L.flag[e]={k:'end',h:pawn(r.c)+(r.n>1?`<i>${r.n}</i>`:'')+(hinted()&&r.pts>0?`<b>+${r.pts}</b>`:'')}}L.dim=true;
       if(UI.pick2){L.sel=UI.pick2.e;L.way=UI.pick2.path;L.flag[L.sel]={k:'end on',h:pawn(UI.pick2.c)+(UI.pick2.n>1?`<i>${UI.pick2.n}</i>`:'')+(UI.pick2.pts>0?`<b>+${UI.pick2.pts}</b>`:'')}}return L}
     for(const m of vm)if(m.act==='start')L.lit.add(m.tile);L.soft=true;for(const r of ideas())L.flag[r.s]={k:'idea',h:IDEA[r.idea](r)};return L}
   if(G.step==='tribe'&&G.act.color==='assassin'){for(const m of vm)if(m.act==='tribe'&&m.kill){if(m.kill.tile!=null)L.lit.add(m.kill.tile);else L.foe.push(m)}L.dim=true;if(UI.shot)L.sel=UI.shot[0].kill.tile;return L}
@@ -60,8 +63,10 @@ function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);
   switch(G.step){
   case 'move':
     if(G.move){if(UI.plan)return {text:'Your people walk.'};const mv=G.move,h=sortP(mv.hand),one=h.length===1;return {text:one?`Last one: it must join another ${MNAME[h[0]]}.`:'Pick who to drop, then touch the next tile.',btns:`<span class="hand">${h.map((c,i)=>`<button type="button" class="hp${UI.handC===c&&h.indexOf(c)===i?' on':''}" data-hand="${c}" aria-label="${MNAME[c]}">${pawn(c)}</button>`).join('')}</span>`+(mv.drops.length?undoBtn():doBtn({act:'undo'},'Put back',''))}}
-    if(UI.from!=null&&UI.pick2){const r=UI.pick2,alt=walks(UI.from).filter(x=>x.e===r.e);return {text:tellWalk(r),pts:r.pts,btns:ui('walk','Walk there','go')+(alt.length>1?`<span class="hand">${alt.map(x=>`<button type="button" class="hp${x.c===r.c?' on':''}" data-alt="${x.c}" aria-label="${nPeople(x.n,x.c)}">${pawn(x.c)}${x.n>1?`<b>${x.n}</b>`:''}</button>`).join('')}</span>`:'')+ui('hand','By hand','')+ui('cancel','Cancel','')}}
-    {const again=p.markers>1&&G.order.slice(0,G.turnIdx).some(k=>k.p===p.i);return {text:(UI.sayLog===G.logN?esc(UI.say)+' Now':again?'Your second turn:':'Your turn:')+' touch a tile to see where its people can go.',btns:UI.mode==='pc'?'':powBtns(L)}}
+    if(UI.from!=null&&UI.pick2){const r=UI.pick2,alt=walks(UI.from).filter(x=>x.e===r.e);return {text:tellWalk(r),pts:r.pts,btns:ui('walk','Walk there','go')+(alt.length>1?`<span class="hand">${alt.map(x=>`<button type="button" class="hp${x.c===r.c?' on':''}" data-alt="${x.c}" aria-label="${nPeople(x.n,x.c)}">${pawn(x.c)}${x.n>1?`<b>${x.n}</b>`:''}</button>`).join('')}</span>`:'')+ui('hand','By hand','')+ui('cancel','Cancel','')+(hinted()?'':ui('hint','Hint','quiet'))}}
+    const hint=hinted()?'':ui('hint','Hint','quiet');
+    if(UI.from!=null)return {text:'Touch a lit tile to end your walk there.',btns:ui('hand','By hand','')+ui('cancel','Cancel','')+hint};
+    {const again=p.markers>1&&G.order.slice(0,G.turnIdx).some(k=>k.p===p.i);return {text:(UI.sayLog===G.logN?esc(UI.say)+' Now':again?'Your second turn:':'Your turn:')+' touch a tile to see where its people can go.',btns:hint+(UI.mode==='pc'?'':powBtns(L))}}
   case 'tribe':{const a=G.act,tr=by('tribe'),th=by('thief').map(m=>doBtn(m,'Send the '+esc(THIEVES[m.k].n),'')).join('');
     if(a.color==='assassin'){if(UI.shot){const ks=UI.shot.map(m=>doBtn(m,[m.kill.c,m.kill.c2].filter(Boolean).map(c=>pawn(c)).join('')+(m.kill.fk?`<small>−${m.kill.fk}</small>${pic('good-fakir')}`:''),'pick')).join('');return {text:'Whom do your Shadows remove?',btns:ks+ui('cancel','Back','')}}
       if(tr[0]&&tr[0].none)return {text:'Nobody is in reach of your Shadows.',btns:doBtn(tr[0],'Go on','go')+th};return {text:`Your ${a.n===1?'Shadow removes':'Shadows remove'} one person: touch a lit tile${L.foe.length?', or a rival’s Advisor or Sage':''}.`,btns:(UI.mode!=='pc'?L.foe.map(m=>doBtn(m,pawn(m.kill.c)+`<small>${esc(P(m.kill.pl).nm)}</small>`,'pick')).join(''):'')+th+undoBtn()}}
@@ -181,7 +186,7 @@ function onTile(i){const p=me();const info=()=>showInfo('tile:'+i);if(UI.replayi
   if(G.step==='move'){
     if(G.move){const cs=vm.filter(m=>m.act==='step'&&m.tile===i).map(m=>m.c);if(!cs.length)return bump(i,i===G.move.prev?'Not straight back.':ADJ(G.move.at).includes(i)?'From there nobody could end on their own colour.':'Only to a neighbour tile, never slantwise.');const c=cs.includes(UI.handC)?UI.handC:cs[0];return go({act:'step',tile:i,c})}
     if(UI.from!=null){const w=walks(UI.from).filter(r=>r.e===i);if(UI.pick2&&UI.pick2.e===i)return walkNow();if(w.length){UI.pick2=w[0];return render()}if(i===UI.from){clearPick();return render()}}
-    if(vm.some(m=>m.act==='start'&&m.tile===i)){UI.from=i;const w=walks(i);if(!w.length)return go({act:'start',tile:i});const id=ideas().find(r=>r.s===i);UI.pick2=id?w.find(r=>r.e===id.e&&r.c===id.c):w.slice().sort((a,b)=>worth(b)-worth(a))[0];return render()}
+    if(vm.some(m=>m.act==='start'&&m.tile===i)){UI.from=i;const w=walks(i);if(!w.length)return go({act:'start',tile:i});const id=ideas().find(r=>r.s===i);UI.pick2=id?w.find(r=>r.e===id.e&&r.c===id.c):null;return render()}
     return info()}
   if(G.step==='tribe'&&G.act.color==='assassin'){const ks=vm.filter(m=>m.act==='tribe'&&m.kill&&m.kill.tile===i);if(!ks.length)return bump(i,G.board[i].m.length?'Too far for your Shadows.':'Nobody stands there.');if(ks.length===1)return go(ks[0]);UI.shot=UI.shot&&UI.shot[0].kill.tile===i?null:ks;return render()}
   if(G.step==='tile'){const m=vm.find(m=>m.act==='tile'&&m.place===i);if(m&&vm.filter(m=>m.place!=null).length>1)return go(m)}
@@ -208,6 +213,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(UI.info){hideInf
 function uiDo(a,v){switch(a){
   case 'noinfo':hideInfo();schedule();autoStep();return;
   case 'walk':return walkNow();
+  case 'hint':UI.hint=hintKey();UI.ik=null;return render();
   case 'hand':{const s=UI.from;clearPick();UI.plan=null;return go({act:'start',tile:s})}
   case 'cancel':clearPick();return render();
   case 'pay':UI.pend.pay=JSON.parse(v);{const m=pendMoves(validMoves(me().i));if(m.length&&m[0].t<0)return go(m[0])}return render();
