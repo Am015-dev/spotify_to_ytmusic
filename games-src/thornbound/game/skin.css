@@ -190,7 +190,7 @@ html.bf-w:not(.desk) #handw{height:calc(var(--ch,72px) + 24px)}
 #rivals .bidc.back,.fly .bidc.back,.fxfly .bidc.back{border:3px solid var(--fc,#7c1b2c)}
 .tb-map .tb-loc.glow .tb-ring{stroke:#ffb300;stroke-width:11;stroke-dasharray:none}
 .hcb{background:#1c100d}
-.logo small{font-family:var(--fd)!important}
+.logo small{font-family:Cinzel,Georgia,serif!important}
 #rivals .four .rv{padding:2px 3px;gap:2px;justify-content:space-between}html:not(.desk) #rivals .four .rv-e svg{width:25px;height:25px}html:not(.desk) #rivals .four .rv-n{margin-left:0;min-width:31px;height:31px;line-height:27px!important;padding:0 2px!important}html:not(.desk) #rivals .four .bidc{width:22px;height:34px}
 html.desk.bf-w body .gx-main{background:linear-gradient(rgba(8,18,12,.45),rgba(8,18,12,.45)),#16331f var(--tbl-img,none) center/cover!important}
 html.desk #road,html.desk #act,html.desk #handw,html.desk #tbturn{background:transparent!important;border-color:transparent!important}
@@ -220,3 +220,4 @@ html.desk .gxh-bub{left:12px!important;top:auto!important;bottom:calc(var(--ch,1
 html.desk .gxh-bub [class*=arr],html.desk .gxh-bub::before,html.desk .gxh-bub::after{display:none!important}
 html.desk .gxh-bub .gxh-tt{font-size:18px}html.desk .gxh-bub .gxh-tx{font-size:16px}
 html.desk #road{align-self:start!important;justify-content:flex-start!important}
+body:has(.gx-drawer.on) #tbturn,body:has(.gx-drawer.on) #tbgoal.side{visibility:hidden}
