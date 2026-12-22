@@ -1,0 +1,402 @@
+{
+ "cast": {
+  "you": "You",
+  "hazel": "Hazel",
+  "bramble": "Bramble",
+  "fern": "Fern",
+  "quill": "Quill",
+  "thistle": "Thistle the Regent",
+  "grim": "Old Grimbeard"
+ },
+ "bg": [
+  "meadow",
+  "boughs",
+  "wood",
+  "hill"
+ ],
+ "scenes": {
+  "open": {
+   "bg": "meadow",
+   "cast": "you@30",
+   "lines": [
+    "you(sleep): Mmm. Five more minutes.",
+    "you: What a night! I slept all winter, warm as toast. | you!cheer",
+    "bramble(oh): You are awake! So early! It is only spring! | +bramble@74 bramble!jump",
+    "you(oh): Bramble, where is the city? Forty houses! They stood right here. | you!point",
+    "bramble(flat): Ah. That city. | bramble!hide",
+    "hazel: Post! Oh. You are up. Oh dear. Must run! | +hazel@52 hazel>letter",
+    "you(cross): Somebody took a whole city, and nobody wants to talk about it? | -hazel> you!hips",
+    "you: Then I will find out who it was. Right after breakfast."
+   ]
+  },
+  "r2": {
+   "bg": "boughs",
+   "cast": "you@20 hazel@48 quill@80",
+   "lines": [
+    "you: A doorknob, a chimney pot and a front door. | you>knob",
+    "hazel: That is nearly a house! Are you happy? Can we stop now? | hazel!cheer",
+    "you: No! Somebody has all the rest. | you!hips",
+    "quill: I saw carts, in the snow, night after night. | quill>book",
+    "you(oh): Where did they go?",
+    "quill: Into the great tree, where the Regent lives. I tell you nothing. I read aloud. | quill!nod",
+    "hazel(oh): Is that a letter? For me? Far away? Must run! | hazel!jump -hazel>",
+    "you(cross): The Regent! I knew it. I have known it for almost a minute."
+   ]
+  },
+  "r3": {
+   "bg": "cellar",
+   "cast": "you@22 thistle@78",
+   "lines": [
+    "you(cross): Ash! You burned it? My house, and all the others? | you!point",
+    "thistle: Not we alone. We gave the order, and forty animals carried. | thistle!nod",
+    "bramble(sad): I carried your sofa. It was heavy. | +bramble@50",
+    "you: You said you found that doorknob!",
+    "bramble(sad): I did find it. Afterwards. | bramble!hide",
+    "you: But why? Who burns down his own city?",
+    "thistle(cross): You will not ask that again. That is an order. | thistle!point",
+    "you(sad): Then I shall build a new one. Alone. | -you<"
+   ]
+  },
+  "r4": {
+   "bg": "hall",
+   "cast": "quill@24 you@72",
+   "lines": [
+    "quill: Page forty. The wood is gone. Today we burn the house of Bramble. He cried, and he carried. | quill>book",
+    "quill: Then Fern's house. Then mine. Forty houses, one stove.",
+    "you: But why?",
+    "quill: The dormouse does not wake. And a dormouse that gets cold does not wake up at all.",
+    "you(oh): That is me. | you!jump",
+    "quill(sad): Your bed stood beside the stove. We agreed that you must never know.",
+    "you(sad): And I said: what a night. Warm as toast.",
+    "bramble: It was a draughty house anyway. | +bramble@48 bramble!shrug"
+   ]
+  },
+  "r5": {
+   "bg": "hill",
+   "cast": "you@16 fern@40 thistle@64 bramble@87",
+   "lines": [
+    "fern: Wood for this winter. It lasts until Thursday. | fern>pot",
+    "thistle: Then we burn the houses again. We have practice.",
+    "you(cross): No! This time we build a city that holds. And I stay awake! | you!hips",
+    "bramble: You? In winter? | bramble!laugh",
+    "fern: You fell asleep at your own birthday. Between two candles.",
+    "you: I will sit by the fire, wide awake, and I will not even...",
+    "you(sleep): ...blink.",
+    "bramble: Leave it to me. I have the back for it. | bramble!cheer"
+   ]
+  },
+  "end": {
+   "bg": "spring",
+   "cast": "you@24 hazel@74",
+   "lines": [
+    "hazel: Post! It is spring! And look, they are all still there! Forty houses! | hazel>letter hazel!cheer",
+    "you: I saw all of it! Did you know that snow is blue at night? | you!cheer",
+    "bramble: Did I sleep well? Was I good at it? | +bramble@50",
+    "you: You talk. There are eleven doorknobs under your bed.",
+    "bramble(oh): Who told you that? Oh. Me. | bramble!hide",
+    "fern: Shh! Grimbeard is still asleep. He snores like a saw. | -hazel> +fern@76",
+    "you: Let him. I know how good that is. Warm as...",
+    "you(sleep): ...toast.",
+    "thistle: Nobody wakes the dormouse. That is an... please. | -fern> +thistle@76 thistle!bow"
+   ]
+  }
+ },
+ "stops": {
+  "c1": {
+   "foe": "bramble",
+   "bg": "meadow",
+   "cast": "you@24 bramble@74",
+   "before": [
+    "bramble: I took nothing! I only find things. This doorknob, for example. | bramble>knob",
+    "you: That is my doorknob!",
+    "bramble: Let us both build. A worker fetches twigs, and twigs make a house. | bramble!shrug",
+    "you: If mine is better, the knob comes home. | you!point"
+   ],
+   "won": [
+    "bramble(sad): Here. It was lying in the ash. In the grass! I said grass. | bramble< you>knob",
+    "you: One side is black. Why is it black?"
+   ],
+   "close": "bramble: That was close! I nearly dropped it.",
+   "big": "bramble(oh): So many houses! Are you sure you are awake?",
+   "lost": "bramble: I win! The knob stays with me. It likes me. Once more? | bramble!cheer",
+   "pre": "open"
+  },
+  "c2": {
+   "foe": "fern",
+   "bg": "meadow",
+   "cast": "you@24 fern@74",
+   "before": [
+    "fern: One hundred and twelve. Mind the parsley, you are number one hundred and thirteen. | fern>pot",
+    "you: That pot is my chimney!",
+    "fern: It is a good pot. Build a house that an animal loves, and it moves in free. I like free. | fern!nod"
+   ],
+   "won": [
+    "fern: Forty houses in autumn. None in spring. I counted twice.",
+    "fern(sad): I only count. I do not do why. | fern!hide"
+   ],
+   "close": "fern: That was one parsley leaf. I shall count again.",
+   "big": "fern(oh): I need a bigger number for this.",
+   "lost": "fern: One to me. I have written it down. Again? | fern!nod"
+  },
+  "c3": {
+   "foe": "hazel",
+   "bg": "meadow",
+   "cast": "you@24 hazel@74",
+   "before": [
+    "hazel: Breakfast! Letters! No breakfast for letters! | hazel>letter",
+    "you: Hazel, you know everything. What happened in winter?",
+    "hazel(oh): Green cards! They pay again in spring and in autumn. Everybody has an Allotment. That is all! | hazel!jump"
+   ],
+   "won": [
+    "hazel: It was so cold, and then we all... Oh look, a bird! | hazel!point",
+    "you(flat): Hazel. There is no bird."
+   ],
+   "close": "hazel: So close that I forgot to run!",
+   "big": "hazel(oh): You ate the whole breakfast. With the plate.",
+   "lost": "hazel: Breakfast is mine! Again? Quickly? | hazel!cheer"
+  },
+  "c4": {
+   "foe": "grim",
+   "bg": "hill",
+   "cast": "you@24 grim@74",
+   "before": [
+    "grim(cross): Go away. I am having soup.",
+    "you(oh): You are eating off my front door! | you!point",
+    "grim: Good table. You play a card, I roll, and I take one from the meadow.",
+    "grim: Nobody beats me. Come close, and the door is yours. | grim!shrug"
+   ],
+   "won": [
+    "grim: Take it. It is the last one there is. | grim!shrug",
+    "you(oh): The last one? What happened to the others?"
+   ],
+   "close": "grim: Hm. Close by a whisker. And I have many.",
+   "big": "grim(oh): My soup went cold. That never happens.",
+   "lost": "grim: Off my hill. The door stays. | grim!point"
+  },
+  "c5": {
+   "foe": "quill",
+   "bg": "boughs",
+   "cast": "you@24 quill@74",
+   "before": [
+    "quill: The book of the valley. Everything is in it. Wash your paws, please. | quill>book",
+    "you: This page is stuck.",
+    "quill(oh): With jam. An accident. A very thorough one. | quill!hide",
+    "quill: Goals now. Reach one, send a worker, and I write your name on it. Only one name fits."
+   ],
+   "won": [
+    "quill: The carts went in full, and they came out empty. I only write what is true.",
+    "you: Into the great tree. With my city on them!"
+   ],
+   "close": "quill: A close one. I shall write it in small letters.",
+   "big": "quill(oh): I have run out of ink. And of excuses.",
+   "lost": "quill: The victor is me. That is correct grammar. Again? | quill!nod",
+   "pre": "r2"
+  },
+  "n1": {
+   "foe": "bramble",
+   "bg": "boughs",
+   "cast": "you@18 bramble@50 fern@81",
+   "before": [
+    "bramble: It was Fern! | bramble!point",
+    "fern: It was Bramble. I have a list. | fern!point",
+    "you: What was?",
+    "bramble(oh): What? Nothing was! Let us play, all three. Four clearings, and nobody talks! | bramble!jump"
+   ],
+   "won": [
+    "fern(sad): Ask the Regent. She gave the order.",
+    "bramble(cross): Fern! We say nothing! I have said nothing all day! | bramble!hips"
+   ],
+   "close": "bramble: By one hair! I have plenty.",
+   "big": "fern: Both of us together have less than you. I added it.",
+   "lost": "bramble: I win, and it was still Fern! Again? | bramble!laugh"
+  },
+  "c6": {
+   "foe": "fern",
+   "bg": "stumps",
+   "cast": "you@24 fern@74",
+   "before": [
+    "you(oh): There was a wood here! | you!point",
+    "fern: Two hundred stumps. I gave each one a number.",
+    "you: Who needs that much wood?",
+    "fern: Two clearings are left. We must share them. | fern!shrug"
+   ],
+   "won": [
+    "fern(sad): Two hundred trees. And it was not enough.",
+    "you: Not enough for what?",
+    "fern(oh): My parsley! It needs me. Now. | fern!jump -fern>"
+   ],
+   "close": "fern: One twig between us. I still have it.",
+   "big": "fern(oh): You build faster than I count.",
+   "lost": "fern: Mine, by a carrot. Again? | fern!nod"
+  },
+  "c7": {
+   "foe": "thistle",
+   "bg": "boughs",
+   "cast": "you@24 thistle@74",
+   "before": [
+    "thistle: We do not receive visitors. | thistle!hips",
+    "you: All the cart tracks end at your cellar. | you!point",
+    "thistle: We save up. Purple cards pay at the very end, and they pay best.",
+    "you: If I win, you open that door."
+   ],
+   "won": [
+    "thistle(flat): So be it. Go and look. | thistle>key",
+    "you(oh): It is empty. There is only ash! | you!jump"
+   ],
+   "close": "thistle: That was unpleasantly close. We felt it.",
+   "big": "thistle(oh): We are not used to this. Is there a form for it?",
+   "lost": "thistle: We have won. You may bow. Or try again. | thistle!nod",
+   "post": "r3"
+  },
+  "c8": {
+   "foe": "fern",
+   "bg": "wood",
+   "cast": "you@24 fern@74",
+   "before": [
+    "fern(sad): Soup. Two berries for everybody. I am sorry. | fern>pot",
+    "you(cross): Sorry for what?",
+    "fern: I may not say. I may only say numbers.",
+    "fern: In autumn a worker can walk the Long Road. It does not come back, so count well."
+   ],
+   "won": [
+    "fern: Sixty-one. That is my number.",
+    "you: Sixty-one what?",
+    "fern(sad): Nights."
+   ],
+   "close": "fern: Within one spoon. I measured.",
+   "big": "fern(oh): Take the pot as well. You have everything else.",
+   "lost": "fern: I win. Eat your soup, and then again. | fern!nod"
+  },
+  "n2": {
+   "foe": "hazel",
+   "bg": "wood",
+   "cast": "you@24 hazel@74",
+   "before": [
+    "hazel: Welcome to the inn! Yours is open and mine is open. Anybody may visit! | hazel!wave",
+    "you(sly): You have guests today, Hazel. You cannot run away.",
+    "hazel(oh): Oh no."
+   ],
+   "won": [
+    "hazel: We all lived in one room last winter! Forty of us, one stove! Lovely, apart from the snoring.",
+    "you: Who snored?",
+    "hazel(oh): Guests! So many guests! | -hazel>"
+   ],
+   "close": "hazel: One bed short! I mean one point.",
+   "big": "hazel: Fully booked! By you! | hazel!cheer",
+   "lost": "hazel: I win! And I must... no. I stay. Again? | hazel!shrug"
+  },
+  "c9": {
+   "foe": "grim",
+   "bg": "wood",
+   "cast": "you@24 grim@74",
+   "before": [
+    "grim: Do you snore? | grim>axe",
+    "you: People say so. Why?",
+    "grim: Hm. | grim!nod",
+    "grim: I am gruff today. A special goal you leave open is six for me. Come close, if you can."
+   ],
+   "won": [
+    "grim: Good. You snore less when you win. | grim>axe",
+    "you(oh): How do you know how I snore?",
+    "grim(oh): Off my hill. | grim!point"
+   ],
+   "close": "grim: Hm. That was half a whisker.",
+   "big": "grim(oh): Who taught you that? Hm. Life, probably.",
+   "lost": "grim: To bed with you. Then come again. | grim!point"
+  },
+  "n3": {
+   "foe": "quill",
+   "bg": "boughs",
+   "cast": "you@24 quill@74",
+   "before": [
+    "quill: The jam is gone. Steam, and patience. | quill>book",
+    "you: Then read it to me.",
+    "quill: First we play. I want every goal there is. A book likes a full page.",
+    "you(flat): So do I. | you!hips"
+   ],
+   "won": [
+    "quill(sad): Sit down, please. It is not a long page.",
+    "you: I am sitting."
+   ],
+   "close": "quill: That was a comma, not a victory. But it counts.",
+   "big": "quill(oh): You have filled the page. And the margin.",
+   "lost": "quill: Page forty stays shut. I regret it. Again? | quill!shrug",
+   "post": "r4"
+  },
+  "n4": {
+   "foe": "bramble",
+   "bg": "hill",
+   "cast": "you@24 bramble@74",
+   "before": [
+    "you(sleep): More toast, please.",
+    "bramble: Wake up, it snows! | bramble!jump",
+    "you(oh): I was awake! I was only looking inwards. | you!jump",
+    "bramble: One of every good for everybody. We share. I still get the shiny ones. | bramble!cheer"
+   ],
+   "won": [
+    "bramble: Not one house less! And I only had to poke you twice.",
+    "you: Three times. I counted, so I was awake. | you!cheer"
+   ],
+   "close": "bramble: That was one spike! I have five thousand.",
+   "big": "bramble(oh): And you did that with your eyes open?",
+   "lost": "bramble: I win! You slept through the last part. Again? | bramble!laugh",
+   "pre": "r5"
+  },
+  "n5": {
+   "foe": "hazel",
+   "bg": "hall",
+   "cast": "you@14 hazel@39 fern@63 bramble@87",
+   "before": [
+    "hazel: There is so much snow on my roof that I cannot find the roof. May we stay? | hazel!wave",
+    "fern: Three guests, nine pots. Ten. | fern>pot",
+    "bramble: And I bring my doorknobs! | bramble>knob",
+    "you: Then squeeze in, all four of us. Two workers fit on every clearing."
+   ],
+   "won": [
+    "fern: Forty beds, forty roofs, none burned. What a beautiful sum. | fern!cheer",
+    "hazel: I stayed the whole evening! I have never seen the end of one before."
+   ],
+   "close": "hazel: Four in one kitchen, and it was that close!",
+   "big": "bramble: You won, and you did the dishes. Who are you?",
+   "lost": "hazel: I win! I would run, but look at the snow. Again? | hazel!cheer"
+  },
+  "c10": {
+   "foe": "thistle",
+   "bg": "hall",
+   "cast": "you@18 thistle@50 quill@81",
+   "before": [
+    "thistle: The wood is nearly gone. Tomorrow a house burns. We begin with our own. | thistle>order",
+    "you: Did you ask anybody?",
+    "thistle: We do not ask. We order. Quill! Eight cards for everybody. | thistle!point",
+    "you: If I win, nothing burns. | you!hips"
+   ],
+   "won": [
+    "thistle(sad): I was so afraid that you would not wake up. | thistle<",
+    "quill(oh): I? Not we? That goes into the book. | quill>book",
+    "you: Next time, tell me. And ask me. | you!nod"
+   ],
+   "close": "thistle: A very near thing. We are trembling. With dignity.",
+   "big": "thistle(oh): We have been outbuilt. In our own tree.",
+   "lost": "thistle: We have won. Fetch the axe. Or play again. Please hurry. | thistle!nod"
+  },
+  "n6": {
+   "foe": "grim",
+   "bg": "hall",
+   "cast": "you@24 grim@74",
+   "before": [
+    "grim: The longest night. Somebody has to keep the fire. | grim>poker",
+    "you: And that was you? Every winter? Alone?",
+    "grim: The others snore. Tonight open goals count for nobody. No tricks, only work.",
+    "you: This time I do not want to come close. If I win, you go to bed. | you!point"
+   ],
+   "won": [
+    "grim: Hm. Here. Do not let it go out. | grim< you>poker",
+    "grim: You may wake me in spring. Quietly. | grim!nod"
+   ],
+   "close": "grim: By one spark. It counts.",
+   "big": "grim(oh): Hm. You are wide awake. I had not planned for that.",
+   "lost": "grim: To bed with you. I will do it, as always. Unless you try again. | grim!point",
+   "post": "end"
+  }
+ }
+}

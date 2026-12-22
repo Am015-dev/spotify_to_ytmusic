@@ -20,6 +20,11 @@ KK.DATA = {
     { id: 'chop', name: 'Twin Sticks', copies: 4, group: 'chop', text: 'Keep it on the table. On a later turn pick two cards from your hand, then put Twin Sticks back into that hand.' },
     { id: 'pudding', name: 'Custard Cup', copies: 10, group: 'pudding', text: 'Kept until the game ends. Most Custard Cups score 6, fewest lose 6 (nobody loses points in a 2-player game).' }
   ],
+  // extra set x1 (a switch, off by default): four bowls join the deck after card 107
+  x1: { id: 'soy', name: 'Dipping Bowl', copies: 4, group: 'soy', pts: 4, text: 'At the end of the round: 4 points if your counter shows the most different colours at the table. Ties all score.' },
+  // the colour group of every dish (read from the card pictures on the published rule sheet); only x1 counts them
+  colour: { tempura: 'purple', sashimi: 'green', dumpling: 'blue', roll1: 'red', roll2: 'red', roll3: 'red', salmon: 'yellow', squid: 'yellow', egg: 'yellow', wasabi: 'yellow', chop: 'teal', pudding: 'pink', soy: 'brown' },
+  colourHex: { purple: '#a259c4', green: '#8fc31f', blue: '#2f6fd6', red: '#d8262f', yellow: '#f7b500', teal: '#14c4b0', pink: '#ff7fa6', brown: '#5a2c14' },
   dumplingPts: [0, 1, 3, 6, 10, 15],
   tempuraPair: 5, sashimiSet: 10, makiFirst: 6, makiSecond: 3, puddingMost: 6, puddingFewest: 6
 };

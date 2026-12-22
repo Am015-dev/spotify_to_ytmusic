@@ -1,0 +1,16 @@
+{
+ "box": "x1",
+ "ratio": "7:5",
+ "flow_aspect": "4:3",
+ "style": "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos.",
+ "wired": true,
+ "cards": [
+  [
+   "exp-x1-w-worldfair",
+   "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos. A grand fair ground with striped pavilions, banners and a tall ring-shaped arch, gold and teal background. Full-bleed scene, one strong subject in the middle, readable small."
+  ]
+ ],
+ "skipped": [
+  "wonder cost: drawn by code"
+ ]
+}

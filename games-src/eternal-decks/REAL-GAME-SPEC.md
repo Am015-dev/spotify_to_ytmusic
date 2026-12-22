@@ -7,15 +7,6 @@ The official rulebook files on the board game database were blocked (HTTP 403). 
 Each rule id (R1...) has a unit test with the same id in `rules-test.js`.
 
 ## Our names
-| Thing | Our name | Thing | Our name |
-|---|---|---|---|
-| Eternal | Sleeper | Jewel | Gem |
-| Rare card | Prism card | River Rare card | River Prism |
-| Game Over card | Last Light | Heart | Favor token |
-| Communication Disc | Signal stone | Stage Card Area | Crown stand |
-| Ascending row | Up row | Descending row | Down row |
-| Free row | Any row | Revival Area | Waking line |
-
 Three families of four. Curse in brackets; * = the fourth one, never in a Beginner game.
 Summit family: Ashwing [no 1s], Saltsinger [no 4s], Hollow Crown [no 6s], *Foxglove [no 9s].
 Hollow family: Pale Lantern [no 5s or 7s], Rattlebones [no 2s or 8s], Brewmother [no Prism cards], *Night Count [no purple; no power card].
@@ -27,11 +18,11 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - R3 Each player has 2 Signal stones. STATED(HTP)
 - R4 Two players: each also shuffles a second colour's Starting Deck, removes 3 unseen and puts the other 2 under their Player Deck (7 cards). STATED(RB)
 - R5 Three players: 6 Gems. The recipes "any two" and "any three" are not in the game. STATED(CO, RB: 6 Gems) (the 3 player card in the rule book shows these six)
-- R6 Each of the 3 rows has 7 spaces. Three sleeping Eternals stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Eternals leave. STATED(CO, RB)
+- R6 Each of the 3 rows has 7 spaces. Three sleeping Sleepers stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Sleepers leave. STATED(CO, RB)
 - R7 Beginner rows: top = Summit (each number higher than the last), middle = Hollow (each lower), bottom = Hearth (no order), the same on all four laps. Other levels: see L1-L4. STATED(HTP, RB, CO)
 - R8 The River Bonus pile holds 3 River Prisms on top of the Last Light card. STATED(RB)
 - R9 3 Favor tokens, 8 Gems (one per recipe), 6 Stars on the board. STATED(RB)
-- R10 Each Eternal's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it is won. Its name, curse, power and the list of its 8 cards are public BEFORE it wakes; their order is not. STATED(CO, RB: shuffled at setup). Numbers and colours of all 12 decks: PUBLISHED, read from the rulebook pictures on the publisher's product page (gamemarket.jp/game/184921, pictures dated Dec 2024; curse pages 11-12 show the cards). All 12 curses there match ours. Later printings changed some colours (the page says so for the 4th edition); not compared.
+- R10 Each Sleeper's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it is won. Its name, curse, power and the list of its 8 cards are public BEFORE it wakes; their order is not. STATED(CO, RB: shuffled at setup). Numbers and colours of all 12 decks: PUBLISHED, read from the rulebook pictures on the publisher's product page (pictures dated Dec 2024; checked against the 4th edition of the rule book, 22 Dec 2026: same cards). All 12 curses there match ours. 
 
 ## The turn
 - R11 Turns go clockwise from the starting player. STATED(HTP)
@@ -48,19 +39,19 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - R20 A Prism card may always be played on an open row (unless the no-Prism curse is active), next to anything, also after a 9 on the Up row or a 1 on the Down row, any number of times. Afterwards it stands for whatever number and colour the row needs: the next card may touch any colour, and its number only has to leave a legal number for each Prism before it. Up row: first Prism, then 2 or higher; 7, Prism, then 9. Down row: first Prism, then 8 or lower. Any row: anything. STATED(RB: counts as any number, first-Prism example; PUB: the Prism must have a legal number in its row); reading that ruling as "fits between its neighbours" is DESIGNED
 - R21 An active curse stops matching cards from going to the Field (they can still go to the River or into a Gem). STATED(HTP, RB)
 
-## Waking an Eternal (revival)
-- R22 Filling the last open space of a row (the one next to the Eternals) wakes ONE Eternal of that row; the player who placed the card picks which. STATED(HTP, RB)
-- R23 That Eternal goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split). STATED(HTP, RB)
-- R24 The row's cards go to the discard pile (a Hearth bonus card leaves the game); the other Eternals shift right, so the next lap has one more space (4, 5, 6, then 7). STATED(RB, CO)
-- R25 The woken Eternal's curse is active from now until a Gem covers it. STATED(HTP, RB)
-- R26 Filling a row on its 4th lap (no Eternals left) gives a bonus and closes the row. Its cards STAY on the table; no more cards may be added. Top row: the player at once puts the Hearth bonus card into the next space of another open row; it counts as a Prism there and the rest of that lap follows the Any row rule (the next lap goes back to the row's own rule). Middle row: all Favor tokens come back. Bottom row: gain a Star. STATED(RB, CO); that the bonus card takes a space and can fill the row, which then wakes a Sleeper or closes as usual, is DESIGNED (strongly implied)
+## Waking an Sleeper (revival)
+- R22 Filling the last open space of a row (the one next to the Sleepers) wakes ONE Sleeper of that row; the player who placed the card picks which. STATED(HTP, RB)
+- R23 That Sleeper goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split). STATED(HTP, RB)
+- R24 The row's cards go to the discard pile (a Hearth bonus card leaves the game); the other Sleepers shift right, so the next lap has one more space (4, 5, 6, then 7). STATED(RB, CO)
+- R25 The woken Sleeper's curse is active from now until a Gem covers it. STATED(HTP, RB)
+- R26 Filling a row on its 4th lap (no Sleepers left) gives a bonus and closes the row. Its cards STAY on the table; no more cards may be added. Top row: the player at once puts the Hearth bonus card into the next space of another open row; it counts as a Prism there and the rest of that lap follows the Any row rule (the next lap goes back to the row's own rule). Middle row: all Favor tokens come back. Bottom row: gain a Star. STATED(RB, CO); that the bonus card takes a space and can fill the row, which then wakes a Sleeper or closes as usual, is DESIGNED (strongly implied)
 
 ## The River
 - R27 Any card may go to the River; no placement rules apply there. STATED(HTP, FAQ)
 - R28 When the River reaches 5 cards, the active player takes the top River Prism into hand, then all River cards go to the discard pile. If no River Prism is left, the Last Light is taken and you lose together. STATED(HTP, RB)
 
 ## Gems
-- R29 Make a Gem: put hand cards that fit one unused recipe into the River and give the Gem to a woken Eternal without one (your choice). Not allowed if no such Eternal exists. STATED(HTP, RB)
+- R29 Make a Gem: put hand cards that fit one unused recipe into the River and give the Gem to a woken Sleeper without one (your choice). Not allowed if no such Sleeper exists. STATED(HTP, RB)
 - R30 Recipes, each used once: any 2 cards; any 3 cards; 3 of one colour; 3 of different colours; one 1 or 9; a pair (same number); three of a kind; one each of 1, 5 and 9 (this one also gives a Star). STATED(RB)
 - R31 In a recipe a two-colour card counts as one colour of your choice; a Prism counts as any colour and number; ability cards count only toward "any" recipes. STATED(FAQ, RB)
 - R32 Gem cards entering the River can trigger the River Bonus (5 or more). STATED(HTP, RB)
@@ -70,7 +61,7 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 
 ## Ability cards
 - R34 An ability card is played to the discard pile and its power happens; or it may go to the River with no power. STATED(FAQ, RB)
-- R35 Summit Eternal ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star. STATED(RB)
+- R35 Summit Sleeper ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star. STATED(RB)
 - R36 Pale Lantern: everyone shows their hand until the end of the turn. STATED(RB). On screen the teammates' hands stay face up through the next player's turn so you can read them. DESIGNED (digital timing)
 - R37 Rattlebones: get back one spent Favor token. STATED(RB)
 - R38 Brewmother: make any unused Gem without spending cards (not the 1-5-9 recipe). STATED(RB)
@@ -79,9 +70,9 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - R41 Deepcoil: take any two cards from the River into your hand, one when only one lies there. STATED(BOOK, 4th edition)
 
 ## Stars (Stage A: gain 4 of 6)
-- R42 A Gem given to the 1st, 2nd or 3rd woken Eternal: Star. STATED(RB)
-- R43 A Gem given to the 4th, 5th or 6th woken Eternal: Star. STATED(RB)
-- R44 The 9th Eternal wakes: Star. STATED(RB)
+- R42 A Gem given to the 1st, 2nd or 3rd woken Sleeper: Star. STATED(RB)
+- R43 A Gem given to the 4th, 5th or 6th woken Sleeper: Star. STATED(RB)
+- R44 The 9th Sleeper wakes: Star. STATED(RB)
 - R45 The 1-5-9 Gem: Star. STATED(RB)
 - R46 Hearth row filled on its 4th lap: Star. STATED(RB)
 - R47 Third Summit ability card on the Crown stand: Star. STATED(RB)

@@ -32,9 +32,9 @@ last day of our own. Friday also helps three castaways (the book: only one or tw
 | Stop, id | Island | Goal | The one new thing |
 |---|---|---|---|
 | **1 Washed Ashore** | | | |
-| 1 c1 | first | 3 days, 3 wood left | eating |
+| 1 c1 | first | 3 days, nobody hungry | eating |
 | 2 c2 | first | shelter and roof 2 by day 5 | two pawns are safe, one rolls |
-| 3 c3 | first | 5 new places by day 4 | exploring |
+| 3 c3 | first | 5 new places by day 3 | exploring |
 | 4 c4 boss | **first, whole** | fire and 15 wood, seen on day 10 to 12 | the long game |
 | **2 The Grey Wood** | | | |
 | 5 c5 | cursed | 3 crosses by day 6 | crosses |
@@ -60,3 +60,24 @@ Old saves: c1 to c10 keep their ids and shells; new stops before the furthest ol
 ## Difficulty
 Only by help, and all of it stands on the card under "Start": what is already in camp, how many items, the dog, kinder or harsher morning cards (the book's own easier and harder decks).
 After two lost games: an easier start, or go on.
+
+Win rates in percent on the corrected base box, 50 games a cell, played by the computer partner of the game, who plans every day with some care (`node journey-sim.js 50`).
+Not checked with people. Neighbours on Medium lie more than 10 points apart at stops 1 to 2, 6 to 7, 9 to 10 and 10 to 11.
+
+| Stop | Easy | Medium | Hard | last day |
+|---|---|---|---|---|
+| 1 Driftwood Dawn | 98 | 94 | 74 | 2.9 |
+| 2 A Roof Overhead | 90 | 72 | 60 | 4.3 |
+| 3 Beyond the Treeline | 100 | 82 | 38 | 2.6 |
+| 4 Smoke on the Hill | 96 | 74 | 38 | 9.9 |
+| 5 Strange Crosses | 80 | 76 | 52 | 5.1 |
+| 6 The Dark Temple | 98 | 76 | 54 | 4.9 |
+| 7 The Fifth Cross | 84 | 64 | 48 | 8.2 |
+| 8 The Mountain Coughs | 100 | 72 | 56 | 3.3 |
+| 9 Two Planks and a Wish | 76 | 66 | 46 | 7.3 |
+| 10 Not the Pot | 90 | 48 | 42 | 3.3 |
+| 11 The Last Page | 84 | 62 | 28 | 7.0 |
+| 12 Signal in the Gale | 72 | 56 | 42 | 6.4 |
+| 13 Hearth and Home | 96 | 56 | 30 | 8.0 |
+| 14 Four Good Logs | 84 | 52 | 52 | 3.5 |
+| 15 Is Everybody Alive? | 66 | 44 | 28 | 7.3 |

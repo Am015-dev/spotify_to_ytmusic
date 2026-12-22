@@ -1,17 +1,19 @@
-// The journey's win rates by simulation: the player's seat is played by the computer (skill), against each stop's rivals, twist and level.
-//   node tests/camp-sim.js [games per stop=40] [skill=normal|hint] [level=easy|medium|hard]
-const PP = require('../src/engine.js'), AI = require('../src/ai.js'), C = require('../campaign.json');
-const N = +process.argv[2] || 40, SK = process.argv[3] || 'normal', LV = process.argv[4] || 'medium', L = ['easy', 'normal', 'hard'], by = { easy: -1, medium: 0, hard: 1 }[LV];
-const step = l => L[Math.max(0, Math.min(2, L.indexOf(l) + by))], out = [];
-C.chapters.forEach((c, i) => {
-  let won = 0, goal = 0;
+// The journey's win rates by simulation. The player's seat is a sensible beginner: the 'Best' plan of the help (points now, never plans ahead).
+// TAPS=1 in front: the player touches anything that is allowed instead (law 3: under 10 % on Medium, under 20 % on Easy).
+//   node tests/camp-sim.js [games per stop=100] [level=easy|medium|hard|all] [stops=all|1,4-6] [skill for all rivals, to try one out]
+const PP = require('../src/engine.js'), AI = require('../src/ai.js'), R = require('../src/journey-rules.js'), C = require('../campaign.json').chapters;
+const N = +process.argv[2] || 100, LV = ['easy', 'medium', 'hard'], lv = process.argv[3] || 'all', T = process.argv[5];
+const S = (process.argv[4] || 'all') === 'all' ? C.map((c, i) => i) : process.argv[4].split(',').flatMap(s => { const [a, b] = s.split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i - 1); });
+const rows = {};
+LV.filter(l => lv === 'all' || l === lv).forEach(l => { const k = LV.indexOf(l); S.forEach(i => {
+  const c = JSON.parse(JSON.stringify(C[i])), at = o => { o.skill = T ? +T : o.skill && o.skill[k]; }; at(c.opponent); (c.setup.extra || []).forEach(at); if (c.opponent.levels) c.opponent.aiLevel = c.opponent.levels[k];
+  let won = 0, goal = 0, sc = 0, best = 0;
   for (let g = 0; g < N; g++) {
-    const seats = [{ name: 'You', kind: 'ai', lvl: SK }].concat(c.setup.solo ? [{ name: 'F', kind: 'automa', lvl: step(c.opponent.aiLevel) }] : [{ name: 'R', kind: 'ai', lvl: step(c.opponent.aiLevel) }], (c.setup.extra || []).map(x => ({ name: x.name, kind: 'ai', lvl: step(x.lvl || 'normal') })));
-    const G = PP.newGame({ seats, seed: 7000 + i * 500 + g, twist: c.twist }); let k = 0;
-    while (G.phase !== 'over' && k++ < 6000) { const s = PP.sideToAct(G); if (!PP.performMove(G, AI.choose(G, s, G.pl[s].lvl), s).ok) throw new Error('stuck at ' + c.id); }
-    const me = G.final[0], best = Math.max(...G.final.slice(1).map(f => f.total)), w = G.winner === 0, q = c.goal, v = { forest: G.pl[0].board[0].length, score: me.total }[q.k || q.type];
-    if (w) won++; if (q.type === 'margin' ? w && me.total - best >= q.value : q.type === 'win' ? w : v >= q.value && (q.winNotNeeded || w)) goal++;
+    const o = R.options(c); Object.assign(o.seats[0], { kind: 'ai', lvl: 'hint', taste: c.goal.k }); o.seed = 7000 + i * 1000 + g;
+    const G = PP.newGame(o); o.prep(G); let n = 0;
+    while (G.phase !== 'over') { if (n++ > 6000) throw new Error('stuck at ' + c.id); const s = PP.sideToAct(G), l = process.env.TAPS && !s && G.phase === 'play' ? PP.validMoves(G, 0) : []; if (!PP.performMove(G, l.length ? l[Math.floor(Math.random() * l.length)] : AI.choose(G, s, G.pl[s].lvl), s).ok) throw new Error('stuck at ' + c.id); }
+    const w = G.winner === 0; if (w) won++; if (w && (!c.goal.k || G.pl[0].board[0].length >= c.goal.value)) goal++; sc += G.final[0].total; best += Math.max(...G.final.slice(1).map(f => f.total));
   }
-  out.push(goal / N); console.log(`${LV} stop ${String(i + 1).padStart(2)}${c.boss ? ' boss' : '     '} ${c.title.padEnd(22)} goal ${Math.round(100 * goal / N)}%  won ${Math.round(100 * won / N)}%`);
-});
-[1, 2, 3].forEach(a => { const l = out.filter((x, i) => C.chapters[i].act === a); console.log(`${LV} region ${a}: goal ${Math.round(100 * l.reduce((x, y) => x + y, 0) / l.length)}%`); });
+  (rows[i] = rows[i] || [])[k] = Math.round(100 * goal / N); console.log(`${l.padEnd(6)} stop ${String(i + 1).padStart(2)} ${c.boss ? 'boss' : '    '} ${c.title.padEnd(22)} goal ${rows[i][k]}%  won ${Math.round(100 * won / N)}%  points ${Math.round(sc / N)} : ${Math.round(best / N)}`);
+}); });
+if (lv === 'all') S.forEach(i => console.log('| ' + (i + 1) + ' ' + C[i].title + ' | ' + rows[i].join(' | ') + ' |'));

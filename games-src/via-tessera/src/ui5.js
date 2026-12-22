@@ -47,7 +47,7 @@ drawer = function (title, html) {
 };
 // ---------- card detail sheet (tap a card inside a tab, right-click, long-press, or press i on a focused card) ----------
 function cardDetail(id) {
-  var c = D.CARDS[id], gd = D.GODS.filter(function (x) { return x.id === c.god; })[0], cost = '';
+  var c = D.CARDS[id], gd = D.ALLGODS.filter(function (x) { return x.id === c.god; })[0], cost = '';
   for (var g in c.cost) for (var i = 0; i < c.cost[g]; i++) cost += gIcon(g);
   var act = c.act === 'spec' ? 'Maker' : D.ACTS[c.act].n;
   drawer(c.n, '<div class="cdet"><div class="big">' + cardHTML(id, '', 'tabindex="-1" disabled aria-hidden="true"').replace('<button', '<span').replace('</button>', '</span>') + '</div><dl>' +
@@ -72,7 +72,7 @@ document.addEventListener('keydown', function (e) { if ((e.key === 'i' || e.key 
 function hideTip() { var t = $('#cdtip'); if (t) t.classList.remove('on'); }
 document.addEventListener('pointerover', function (e) {
   if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('.cd[data-card]'); if (!b) { hideTip(); return; }
-  var c = D.CARDS[+b.getAttribute('data-card')], gd = D.GODS.filter(function (x) { return x.id === c.god; })[0], t = $('#cdtip');
+  var c = D.CARDS[+b.getAttribute('data-card')], gd = D.ALLGODS.filter(function (x) { return x.id === c.god; })[0], t = $('#cdtip');
   if (!t) { t = document.createElement('div'); t.id = 'cdtip'; t.setAttribute('aria-hidden', 'true'); document.body.appendChild(t); }
   t.innerHTML = '<b>' + esc(c.n) + '</b><span>' + esc(cardWhat(c)) + '</span><span>' + icon(gd.icon) + ' ' + esc(gd.n) + ': ' + esc(gd.rule) + '</span><i>Right-click for details</i>';
   var r = b.getBoundingClientRect(); t.classList.add('on');

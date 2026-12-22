@@ -128,7 +128,7 @@
 | Forest rummage_hollow: discard limit is only the hand; drawing respects the 8-card limit. |  | in | logic-test.js R43 |
 | Forest barter_stump: at most 3 cards may be discarded (1 resource each). |  | in | logic-test.js R44 |
 | Forest meadow_bazaar: take 2 Meadow cards, then may play one of them for 1 fewer resource. |  | in | logic-test.js R45 |
-| Forest slots: 2- and 3-player games have one worker slot per Forest card. |  | part: forest places all exclusive: assumption, art icons not seen | logic-test.js R46 |
+| Forest slots: 2- and 3-player games have one worker slot per Forest card. |  | ours: every forest place takes one worker: our ruling, the place icons were not seen | logic-test.js R46 |
 | Forest slots: 4-player games have two slots per Forest card, never both for the same player. |  | in | logic-test.js R47 |
 | Haven: discard any number of cards, gain 1 resource of your choice per 2 discarded (odd card is wasted). |  | in | logic-test.js R48 |
 | Haven is shared: any number of workers may use it. |  | in | logic-test.js R49 |
@@ -136,7 +136,7 @@
 | Journey spots 5/4/3 are exclusive, the 2 spot is shared. |  | in | logic-test.js R51 |
 | Journey: you must discard cards equal to the spot value (needs that many in hand); worker stays forever and scores its value. |  | in | logic-test.js R52 |
 | A player may send more than one worker to the Journey. |  | in | logic-test.js R53 |
-| A worker may be placed on an unoccupied Destination card in your own city (each holds one worker). |  | part: one worker per destination card: assumption, book silent | logic-test.js R54 |
+| A worker may be placed on an unoccupied Destination card in your own city (each holds one worker). |  | ours: one worker per destination card: our ruling, the book is silent | logic-test.js R54 |
 | Opponents may only visit Lantern Rest and Dovecote Depot in your city (marked Open); other Destinations are closed to them. |  | in | logic-test.js R55 |
 | Visiting an opponent's open Lantern Rest/Dovecote Depot gives the owner 1 point token. |  | in | logic-test.js R56 |
 | Dovecote Depot needs at least 2 cards in hand to be used. |  | in | logic-test.js R57 |
@@ -148,14 +148,14 @@
 | A basic event cannot be claimed without the required cards. |  | in | logic-test.js R63 |
 | Each event can be achieved by only one player. |  | in | logic-test.js R64 |
 | Basic events: each colour requirement counts the right colour (Destination=red, Governance=blue, Traveler=tan). |  | in | logic-test.js R65 |
-| Claiming an event consumes a worker that is recalled normally at Prepare for Season. |  | part: worker on an event returns at Prepare: assumption, book silent | logic-test.js R66 |
+| Claiming an event consumes a worker that is recalled normally at Prepare for Season. |  | ours: the worker comes home at Prepare: our ruling, the book is silent | logic-test.js R66 |
 | Once achieved, an event stays yours even if you later lose the cards. |  | in | logic-test.js R67 |
 | Special event requirements: each special event needs its two named cards in your city (checked for all 15 pair events). |  | in | logic-test.js R68 |
 | Special events: all 16 exist with the published card pairs. |  | in | logic-test.js R69 |
 | Event Grand Market Scheme: give up to 3 resources to rivals, take 2 point tokens for each. |  | in | logic-test.js R70 |
 | Event Hurry-Scurry Dash: return one deployed worker to hand; worth 4 points. |  | in | logic-test.js R71 |
 | Event Night of Sparklers: place up to 3 of your twigs on it; 2 points each at game end. |  | in | logic-test.js R72 |
-| Event Lost Parchments Unearthed: reveal 5 cards; each goes to hand or beneath the event (1 point each). |  | part: fate of unchosen revealed cards: assumption | logic-test.js R73 |
+| Event Lost Parchments Unearthed: reveal 5 cards; each goes to hand or beneath the event (1 point each). |  | ours: every revealed card goes to hand or beneath the event, none is thrown away: our ruling | logic-test.js R73 |
 | Event Acorn Bandits Seized: move up to 2 Critters from your city beneath it; 3 points each. |  | in | logic-test.js R74 |
 | Event Marsh Fever Remedy: pay 2 berries and discard 2 cards from your city; worth 6 points. |  | in | logic-test.js R75 |
 | Event Wingborne Healers: 3 points per Goodman Vole+Goodwife Vole pair in all cities. |  | in | logic-test.js R76 |
@@ -202,7 +202,7 @@
 | Midsummer Green: draw 2 cards. |  | in | logic-test.js R117 |
 | Reedpunt Toad: gain 2 twigs per Bramble Allotment in your city. |  | in | logic-test.js R118 |
 | Goodman Vole: if paired with a Goodwife Vole and you own a Bramble Allotment, gain any 1 resource on play and every production; unpaired gives nothing. |  | in | logic-test.js R119 |
-| Tinder Chipmunk: re-run one other Production card in your city (not itself). |  | part: self-copy barred: assumption | logic-test.js R120 |
+| Tinder Chipmunk: re-run one other Production card in your city (not itself). |  | ours: it may not pick itself: our ruling, stops an endless loop | logic-test.js R120 |
 | Tinder Chipmunk (re-run): copying Kindling Raft gives 2 extra twigs. |  | in | logic-test.js R121 |
 | Echo Mole: mimic one Production card in a rival's city. |  | in | logic-test.js R122 |
 | Poultice Badger: spend up to 3 berries, take a point token for each. |  | in | logic-test.js R123 |
@@ -255,7 +255,7 @@
 | Solo: Old Grimbeard blocks the top-left Forest card and the 3-twig space at start. |  | in | logic-test.js R170 |
 | Solo: after each card you play, a d8 roll takes that Meadow slot's card into his city (colours/totals only). |  | in | logic-test.js R171 |
 | Solo: his score is 2 per card in his city (3 per Prosperity card), plus 3 per basic event he holds, plus point tokens given to him. |  | in | logic-test.js R172 |
-| Solo: you win only with strictly more points than Old Grimbeard (tie = loss). |  | part: solo tie counts as loss: assumption, book says beat | logic-test.js R173 |
+| Solo: you win only with strictly more points than Old Grimbeard (tie = loss). |  | ours: a tie is a loss: our ruling, the book only says beat | logic-test.js R173 |
 | Solo: he receives resources/cards you must give a rival as discards; Lantern Rest and Dovecote Depot in his city may be visited, giving him 1 point. |  | in | logic-test.js R174 |
 | Solo: Prepare for Season moves his Forest/basic workers and blocks Meadow slots 1,2,3,4 over the year. |  | in | logic-test.js R175 |
 | Solo difficulty: each special event you did not achieve scores 3 for him (Grumpy) or 6 (Gruff, Ghastly) -- with 4 events in play. |  | in | logic-test.js R176 |
@@ -301,12 +301,12 @@
 | Every critter names a real building (or any) as its free home. |  | in | logic-test.js R216 |
 | The card that is planted in a rival city can move in free through its named building. |  | in | logic-test.js R217 |
 | First player: the most humble player starts. |  | ours: seat 1 starts |  |
-| Solo is a run of three games in a row, each with a harder rival; you must win each year. |  | part: each difficulty can be chosen, no three-game run | logic-test.js R176 |
-| When several Meadow cards are taken in one action, take all first, then refill. |  | part: no test names it |  |
-| A card or goods given to a player with no room are discarded; an opponent with room must be chosen if there is one. |  | part: no test for the must-choose-one-with-room part | logic-test.js R22 |
-| Point tokens on a card are lost if the card leaves the city. |  | part: no test |  |
-| Toppled Hall may be played in a full city; no other card may be discarded just to make room. |  | part: only the Hall half has its own test | logic-test.js R102 |
-| Meadow cards numbered 1 to 8 for the solo die, top left to bottom right. |  | part: no test of the numbering order | logic-test.js R171 |
+| Solo is a run of three games in a row, each with a harder rival; you must win each year. |  | in | logic-test.js R176, R224 |
+| When several Meadow cards are taken in one action, take all first, then refill. |  | in | logic-test.js R219 |
+| A card or goods given to a player with no room are discarded; an opponent with room must be chosen if there is one. |  | in | logic-test.js R22, R220 |
+| Point tokens on a card are lost if the card leaves the city. |  | in | logic-test.js R221 |
+| Toppled Hall may be played in a full city; no other card may be discarded just to make room. |  | in | logic-test.js R102, R222 |
+| Meadow cards numbered 1 to 8 for the solo die, top left to bottom right. |  | in | logic-test.js R171, R223 |
 
 ### Old schemer cards (2018, off by default): not started
 
@@ -372,91 +372,91 @@
 | Cards can be discarded or removed | exception: renowned cards can never leave your city | missing |  |
 | Solo rival plays 1 card after yours | replaces: when you play a renowned card give him 3 point tokens and he plays 2 cards | missing |  |
 
-### The river box (2019, off by default): not started
+### The river box (2019, off by default (High Water, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Frog ambassadors (9 colours) | 9 | 0 | missing | BOOK |
-| New worker sets | 4 | 0 | missing | BOOK |
-| River board | 1 | 0 | missing | BOOK |
-| Board overlays for great works | 2 | 0 | missing | BOOK |
-| Pearls | 25 | 0 | missing | BOOK |
-| Point tokens (24 of 3, 32 of 1) | 56 | 0 | missing | BOOK |
-| River destination cards (6 citizens, 6 places; 4 in play) | 12 | 0 | missing | BOOK |
-| Free river spot | 1 | 0 | missing | BOOK |
-| Keepsake cards | 12 | 0 | missing | BOOK |
-| Great work models | 4 | 0 | missing | BOOK |
-| New deck cards | 20 | 0 | missing | BOOK |
-| New special events | 6 | 0 | missing | BOOK |
-| New forest places | 4 | 0 | missing | BOOK |
-| X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | 0 | missing | BOOK |
-| X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 | 0 | missing | BOOK |
-| X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | 0 | missing | BOOK |
-| X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | 0 | missing | BOOK |
-| X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | 0 | missing | BOOK |
-| X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | 0 | missing | BOOK |
-| X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | 0 | missing | BOOK |
-| X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | 0 | missing | BOOK |
-| X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | 0 | missing | BOOK |
-| X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | 0 | missing | BOOK |
-| X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | 0 | missing | BOOK |
-| X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | 0 | missing | BOOK |
-| X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 0 | missing | LIST |
-| X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 0 | missing | LIST |
-| X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 0 | missing | LIST |
-| X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 0 | missing | LIST |
-| X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 0 | missing | LIST |
-| X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 0 | missing | LIST |
-| X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 0 | missing | LIST |
-| X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 0 | missing | LIST |
-| X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 0 | missing | LIST |
-| X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 0 | missing | LIST |
-| X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 0 | missing | LIST |
-| X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 0 | missing | LIST |
-| X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 0 | missing | LIST |
-| X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 0 | missing | LIST |
-| X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 0 | missing | LIST |
-| X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 0 | missing | LIST |
-| X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 0 | missing | LIST |
-| X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 0 | missing | LIST |
-| Forest place A: 2 pebbles and 1 card | 1 | 0 | missing | LIST |
-| Forest place B: 1 resin + 1 pebble, or draw 4 | 1 | 0 | missing | LIST |
-| Forest place C: 1 berry, 1 pebble, 1 card | 1 | 0 | missing | LIST |
-| Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | 0 | missing | LIST |
+| Frog ambassadors (9 colours) | 9 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New worker sets | 4 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| River board | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Board overlays for great works | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Pearls | 25 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Point tokens (24 of 3, 32 of 1) | 56 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| River destination cards (6 citizens, 6 places; 4 in play) | 12 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Free river spot | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Keepsake cards | 12 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Great work models | 4 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New deck cards | 20 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New special events | 6 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New forest places | 4 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place A: 2 pebbles and 1 card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place B: 1 resin + 1 pebble, or draw 4 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place C: 1 berry, 1 pebble, 1 card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Setup | adds: river board beside the board; pearl supply on the free spot | missing |  |
-| 4 basic events on the board | removes: covered by 4 great works: basic events are not used | missing |  |
-| No river | adds: set aside 2 random citizens and 2 places, shuffle the 4, one face down per river spot with 1 pearl on each; rest to the box | missing |  |
-| Deck | adds: 20 new cards shuffled in before dealing | missing |  |
-| No keepsakes | adds: each player gets 2 keepsake cards, private, not counted for the hand limit | missing |  |
-| 4 special events at random | exception: at least 1 of them from this box | missing |  |
-| Each player has workers only | adds: plus a frog ambassador: river spots only, never a worker; returns at Prepare for Season | missing |  |
-| Visit a place | adds: river card needs your city to meet the spot requirement (e.g. 3 green cards); one frog per card; hidden cards may be visited | missing |  |
-| (no base rule) | adds: first visit: take the pearl on the card, flip it, and use the card at once if you can | missing |  |
-| (no base rule) | adds: free river spot: shared; pay 2 any goods and discard 2 cards for 1 pearl | missing |  |
-| A turn is worker, card or Prepare | adds: new action: play one keepsake for 1 pearl; no city space; at most one per turn; both may be played; none drawn later | missing |  |
-| A turn is worker, card or Prepare | adds: new action: place a worker on a great work: pay goods, pearls and cards; no card ability may help; worker returns next Prepare; a player may build several; each work only once | missing |  |
-| Scoring | adds: add great work points, keepsake end values and 2 pts per unused pearl | missing |  |
-| Solo setup | adds: roll the die for the rival frog: 1-2 top river spot, 3-4 second, 5-6 third, 7-8 fourth; he takes that pearl plus 1 more; the card is revealed and blocked | missing |  |
-| Solo rival | adds: you play a keepsake: he gets 5 point tokens | missing |  |
-| Solo rival Prepare | adds: frog moves down one (wraps): unrevealed gives him 2 pearls, revealed 1 | missing |  |
-| Solo end | adds: after you pass he builds great works paying pearls only, highest value first; leftover pearls 2 pts | missing |  |
-| Solo optional | adds: purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare | missing |  |
-| Other boxes | combination: book advises no other expansion material with this box | missing |  |
+| Setup | adds: river board beside the board; pearl supply on the free spot | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| 4 basic events on the board | removes: covered by 4 great works: basic events are not used | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| No river | adds: set aside 2 random citizens and 2 places, shuffle the 4, one face down per river spot with 1 pearl on each; rest to the box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Deck | adds: 20 new cards shuffled in before dealing | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| No keepsakes | adds: each player gets 2 keepsake cards, private, not counted for the hand limit | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| 4 special events at random | exception: at least 1 of them from this box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Each player has workers only | adds: plus a frog ambassador: river spots only, never a worker; returns at Prepare for Season | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Visit a place | adds: river card needs your city to meet the spot requirement (e.g. 3 green cards); one frog per card; hidden cards may be visited | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| (no base rule) | adds: first visit: take the pearl on the card, flip it, and use the card at once if you can | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| (no base rule) | adds: free river spot: shared; pay 2 any goods and discard 2 cards for 1 pearl | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| A turn is worker, card or Prepare | adds: new action: play one keepsake for 1 pearl; no city space; at most one per turn; both may be played; none drawn later | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| A turn is worker, card or Prepare | adds: new action: place a worker on a great work: pay goods, pearls and cards; no card ability may help; worker returns next Prepare; a player may build several; each work only once | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Scoring | adds: add great work points, keepsake end values and 2 pts per unused pearl | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo setup | adds: roll the die for the rival frog: 1-2 top river spot, 3-4 second, 5-6 third, 7-8 fourth; he takes that pearl plus 1 more; the card is revealed and blocked | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo rival | adds: you play a keepsake: he gets 5 point tokens | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo rival Prepare | adds: frog moves down one (wraps): unrevealed gives him 2 pearls, revealed 1 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo end | adds: after you pass he builds great works paying pearls only, highest value first; leftover pearls 2 pts | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo optional | adds: purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Other boxes | combination: book advises no other expansion material with this box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
 
 ### River box extras (2019, off by default): not started
 

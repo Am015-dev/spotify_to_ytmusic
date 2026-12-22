@@ -38,7 +38,7 @@ const { chromium } = require('playwright'), path = require('path');
             if (!G.q) { if (c === 'pink') break; await sleep(8); if (!G.q && G.turn === T0) { why = 'my turn hangs'; break; } continue; }
             const opt = [].slice.call(document.querySelectorAll('#pick>*,#line .btn.pri,#fdr [data-legal],#shop [data-legal],#mat [data-legal],#line [data-a="mv"]')).filter(seen).concat([].slice.call(document.querySelectorAll('#hand [data-legal]')));
             if (G.q.h === 'play2') { if (!UI.sel) { const y = $q('#hand .bird.can'); await click(y); if (UI.sel && UI.sel.h == null) await click('#mat .cell>[data-legal]'); await click('#line [data-a="go"]'); } continue; }
-            if (!opt.length) { why = 'nothing answers ' + G.q.h; break; } if (!$q('#line .lt').textContent) { why = 'no words for ' + G.q.h; break; } await click(opt[0]);
+            if (!opt.length) { why = 'nothing answers ' + G.q.h; break; } if (!$q('#line .lt').textContent) { why = 'no words for ' + G.q.h; break; } await click(opt.find(o => !/^No/.test(o.textContent)) || opt[0]);
           }
           if (guard >= 60) why = 'never ends'; const inv = PP.checkInvariants(G); if (inv && inv.length) why = 'broken: ' + inv[0];
           if (!why && !G.log.slice(log0).some(l => l.includes(bird.n + ' ') || l.includes(bird.n + ':'))) why = 'the power never spoke';
