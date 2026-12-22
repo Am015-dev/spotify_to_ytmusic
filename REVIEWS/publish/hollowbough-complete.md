@@ -7,3 +7,5 @@
 5. **The owner could photograph:** nothing is needed for our own boxes.
 
 Next worker: a box = `game/src/data-<box>.js` + `game/src/<box>.js` (hooks: `HB.BOX.<box>` = setup, moves, act, prepare, score, grimPrep, strip, check, value), a panel like `streamPanel` in `ui2.js`, a test like `water-test.js`. Run `node game/golden.js` after every engine change. Only one box exists, so two boxes together were never tested.
+
+Known, not fixed: on a phone the board turns to the panel where the rival just moved. In the tap test (all delays at zero) one tap on the Stream missed because of the Meadow turning up; most likely this feature, not proven. The tap worked on the second try.
