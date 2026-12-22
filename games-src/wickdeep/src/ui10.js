@@ -62,7 +62,7 @@
     if (!G || UI.room || UI.tut || G.done) return; var e = entry(G.sc); if (!e) return;
     var rooms = Object.keys(G.rev || {}).filter(function (r) { return G.rev[r]; }).length, boss = G.figs.some(function (f) { return f.kind === 'boss' && f.pos && f.hp > 0 && E.seen(G, f.pos); });
     if (TR.sc !== G.sc + ':' + G.rs) { TR = { sc: G.sc + ':' + G.rs, rooms: rooms, boss: boss, dn: 0 };
-      if (G.round <= 1) banner('<b>' + esc((S.acts[D.SCEN[G.sc].act] || {}).place || 'Wickdeep') + '</b> · ' + esc(D.SCEN[G.sc].n)); return; }
+      return; }   // no place-name banner on entering: the briefing just said it
     if (rooms > TR.rooms) { TR.rooms = rooms; var dl = e.doors ? e.doors[TR.dn++] : e.door; banner(esc(dl || S.defaults.door)); }
     if (boss && !TR.boss) { TR.boss = true; if (e.boss) banner(dlg({ s: e.boss.s, l: [e.boss.l] }, 'mini')); }
   };

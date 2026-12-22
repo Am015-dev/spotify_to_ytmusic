@@ -111,6 +111,8 @@ function showBrief(id) {
   var ml = el('div', 'monlist');
   monTypes(sc).forEach(function (t) { var d = el('span', 'mon'); d.appendChild(tileCanvas(D.MON[t] ? D.MON[t].tile : D.BOSS[t].tile, D.BOSS[t] ? 'rgba(160,30,20,.25)' : '')); d.appendChild(document.createTextNode(D.MON[t] ? D.MON[t].n : D.BOSS[t].n)); ml.appendChild(d); });
   p.appendChild(el('h3', '', 'Foes')); p.appendChild(ml);
+  var st = WDT.startText((sc.start || []).concat(CAMP.done[id] ? [] : (CAMP.town || {}).next || []));
+  if (st || sc.note) p.insertAdjacentHTML('beforeend', '<h3>Mind this</h3>' + (st ? '<p>Every hero: ' + esc(st) + '.</p>' : '') + (sc.note ? '<p>' + esc(sc.note) + '</p>' : ''));
   s.appendChild(p);
   // teaching ladder: the first five scenarios each teach one part of the real rules before you enter
   var NEW = {
@@ -123,7 +125,7 @@ function showBrief(id) {
   if (NEW && !CAMP.done[id]) { var np = el('div', 'panel newhere'); np.innerHTML = '<h3>New in this scenario: ' + NEW[0] + '</h3><ul>' + NEW[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; s.appendChild(np); }
   var pend = CAMP.party.some(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; });
   var m = el('div', 'menu entermenu'); m.style.marginTop = '10px';
-  m.appendChild(btn(pend ? 'Level up your heroes first' : 'Enter', 'go', function () { if (pend) { showHero(CAMP.party.findIndex(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; })); return; } startScenario(id); }, 'enterbtn'));
+  m.appendChild(btn(pend ? 'Level up your heroes first' : CAMP.done[id] ? 'Replay (no rewards)' : 'Enter', 'go', function () { if (pend) { showHero(CAMP.party.findIndex(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; })); return; } startScenario(id); }, 'enterbtn'));
   s.appendChild(m);
   // secret goals: each hero picks one of two
   var seed = (CAMP.history.length + 1) * 7 + id * 3;
@@ -132,7 +134,7 @@ function showBrief(id) {
   CAMP.party.forEach(function (h, i) {
     var opts = C.goalsFor(seed + i * 5), row = el('div', 'goalpick');
     row.appendChild(el('div', 'chip', esc(D.HERO[h.cls].n))); row.lastChild.style.width = '100%';
-    opts.forEach(function (gid) { var b = btn(D.GOAL_BY[gid].text, UI.goals[i] === gid ? 'on' : '', function () { UI.goals[i] = gid; row.querySelectorAll('.btn').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); x.disabled = false; }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.disabled = true; }); if (UI.goals[i] === gid) b.disabled = true; row.appendChild(b); });
+    opts.forEach(function (gid) { var b = btn(D.GOAL_BY[gid].text + (D.GOAL_BY[gid].c > 1 ? ' (2 checks)' : ''), UI.goals[i] === gid ? 'on' : '', function () { UI.goals[i] = gid; row.querySelectorAll('.btn').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); x.disabled = false; }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.disabled = true; }); if (UI.goals[i] === gid) b.disabled = true; row.appendChild(b); });
     gp.appendChild(row);
   });
   gp.appendChild(el('p', '', '<small style="color:var(--dim)">Finish a goal and win: 1 check. 3 checks = a perk.</small>'));
@@ -149,7 +151,8 @@ function storyLine(l) { var m = /^([A-Z][A-Za-z ]{1,16}): (.*)$/.exec(l); return
 function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
-  G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, tut: !!o.tut, hands: !o.tut && !(window.GXST && GXST.active && GXST.active()) && !/[?&]scn=/.test(location.search), pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
+  G = E.newScenario(id, party, { start: !o.party && !CAMP.done[id] && CAMP.town ? CAMP.town.next : [], seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, tut: !!o.tut, hands: !o.tut && !(window.GXST && GXST.active && GXST.active()) && !/[?&]scn=/.test(location.search), pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
+  G.casual = !o.tut && !!(CAMP && CAMP.done[id]);   // a won scenario replayed: for fun, no campaign rewards (truth SCEN-10)
   UI.busy = false; UI.view = null; UI.actId = null;   // a fresh board: nothing of the last game is still playing out
   UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null;
   enterBoard();
@@ -177,7 +180,7 @@ function showResult() {
     m0.appendChild(btn('Title', '', function () { UI.tut = false; G = null; showTitle(); }));
     s.appendChild(m0); showOnly('rs'); return;
   }
-  var wasDone = C.finished(CAMP), sum = C.result(CAMP, G.sc, G.done); C.save(CAMP); try { localStorage.removeItem(GKEY); } catch (e) { }
+  G.done.casual = G.casual; var wasDone = C.finished(CAMP), sum = C.result(CAMP, G.sc, G.done); C.save(CAMP); try { localStorage.removeItem(GKEY); } catch (e) { }
   if (won && !wasDone && C.finished(CAMP)) { s.firstChild.textContent = 'THE LIGHT RETURNS'; s.firstChild.className += ' final'; s.children[1].textContent = 'The last wick is lit and the Wickdeep sleeps again. Your campaign is complete: every scenario stays open to replay.'; }
   if (typeof GXSE !== 'undefined' && !won) { stageEnd(sum, won, wasDone); return; }
   sum.heroes.forEach(function (h) {
@@ -207,7 +210,7 @@ function stageEnd(sum, won, wasDone) {
   var id = G.sc, sc = D.SCEN[id], fin = won && !wasDone && C.finished(CAMP), pth = CAMP.story && CAMP.story.next, nx = !won ? null : pth && !CAMP.done[pth] && C.available(CAMP).map(Number).indexOf(+pth) >= 0 ? +pth : C.nextScen(CAMP);   // a story choice can pick the next path
   var final = +id === (window.WDS ? WDS.FINAL : 21), next = !won || final ? { last: true } : nx != null ? { id: nx, locked: false, why: '' } : C.finished(CAMP) ? { last: true } : { id: 0, locked: true, why: 'pick a path on the campaign map.' };
   var xp = 0, gold = 0; sum.heroes.forEach(function (h) { xp += h.xp; gold += h.gold; });
-  var ex = [sum.stars > sum.prevStars ? '+' + (sum.stars - sum.prevStars) + ' new star' + (sum.stars - sum.prevStars > 1 ? 's' : '') : '']
+  var ex = [sum.casual ? 'Replay: no XP, gold or checks' : '', sum.stars > sum.prevStars ? '+' + (sum.stars - sum.prevStars) + ' new star' + (sum.stars - sum.prevStars > 1 ? 's' : '') : '']
     .concat(sum.heroes.filter(function (h) { return h.lvlUp; }).map(function (h) { return D.HERO[h.cls].n + ' reached level ' + h.lvl; }))
     .concat(sum.items.length ? ['Found: ' + sum.items.map(function (i) { return D.ITEM_BY[i].n; }).join(', ')] : [])
     .concat(sum.unlocked.length ? ['New: ' + sum.unlocked.map(function (u) { return D.SCEN[u].n; }).join(', ')] : []).filter(Boolean).join(' · ');
@@ -319,7 +322,10 @@ function rulesHTML() {
     '<h4>Conditions</h4>' + Object.keys(D.COND_NAME).map(function (c) { return '<p><b>' + D.COND_NAME[c] + '</b>: ' + esc(D.COND_TIP[c]) + '</p>'; }).join('') +
     '<h4>Monsters</h4><p>Monsters pick the foe they can reach with the least movement (ties: closest, then lowest number). Elites have gold rings. Tap any monster to see its numbers and this round\'s card.</p>' +
     '<h4>Map</h4><p>Doors open when you step in, revealing the next room. Traps hurt once; brine hurts each time; rubble costs 2 moves. Coins are picked up at the end of your turn.</p>' +
-    '<h4>Campaign</h4><p>Win to unlock new scenarios. XP levels you up: a new card and a perk each level. Gold buys gear. Secret goals give checks; 3 checks = a perk.</p>';
+    '<h4>The four heroes</h4><p><b>Wickwarden</b>: pull foes in, then make them suffer your Shield when they hit you. <b>Bellringer</b>: throw the Clapper with a ranged attack (+3), hit its carrier harder, call it back or fetch it from the floor. <b>Ratcatcher</b>: break obstacles for bonus damage and bless cards, raise new ones for cover. <b>Lamplighter</b>: make foes hit each other, walk them into traps, let friends attack, and curse the foes\' deck.</p><p>Tap your hero to see lasting cards. You may put one away at any time.</p>' +
+    '<h4>Plates, treasure, charges</h4><p>A barred door opens only when a hero ends a walk on the floor plate. Some chests hold a random item. A charged item works 2 or 3 times in a scenario.</p>' +
+    '<h4>Campaign</h4><p>Win to unlock new scenarios. XP levels you up: a new card and a perk each level. Gold buys gear. Secret goals give checks; 3 checks = a perk. You can replay a won scenario without rewards. Some town events change how the next scenario starts.</p>' +
+    '<h4>Where the rules come from</h4><p>Cards, turns, foes, conditions, items, secret goals and town events follow a well-known boxed dungeon game. Town level, reputation, retirement, personal quests and card upgrades come from its bigger sister, not from that box. All names, maps, stories, card texts, items and events here are our own, and so are most secret goals.</p>';
 }
 function refHTML() {
   var L = G ? G.L : 1, h = '<h4>Monsters at danger ' + L + ' (normal / elite)</h4>';

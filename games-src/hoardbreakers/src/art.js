@@ -1,22 +1,17 @@
 /* Hoardbreakers: every picture of the game, drawn in code. Look and rules: ../ART-BIBLE.md. Slots for later paintings: ../ART-FLOW.md.
    HBART.hero(id,pose) monster(id,pose,v) villain(id,pose)  a figure on its base; size and anchor: HBART.box(id) = {w,h,ax,ay}, feet at bottom centre
      poses stand strike hurt down; v 0..2 = the three figures of a kind; heroes look right, the others left; last argument {flip:1} turns one round.
-     On a tile a figure is good at .8 to .9 space for 100 units of its width; weapons reach over the box (overflow is visible, do not clip).
    HBART.face(id) 100x100   HBART.tile(t) 400x400, 100 per space, joins edge to edge   HBART.back(kind or hero) 200x280   HBART.d20(n) 100x100, 0 = blank
    HBART.card(kind,id,pic) 300x200, kind encounter treasure power monster villain; pic = a scene from HBART.scenes[kind]; without it words in the id choose.
-     A power needs its hero in the id ('cleric-heal') or as kind. Give each card of a deck its own pic and no two are alike.
    HBART.token(id) 60x60: hp surge xp gold treasure trap slow immobile poison burn stun weak blind curse shield daily turn key skull level door power, or any figure id
    HBART.world(w,h,{awake:1}) the cave; awake = the dragon has left its bed (use it when it stands on the table)   HBART.title(w,h) no lettering, free wall at the top
    HBART.img(svg) the same picture as an <img>: one layer, cheapest to move and to animate.
-   t = {id, exits:'NESW' (any of), walls:[[x,y]] solid spaces, pillars:[[x,y]], mark:[x,y], markKind:'bones'|'mushroom', arrow:'white'|'black', dir:'S', feat:[[kind,x,y]],
-        name, room, theme, start, rot:0..3 quarter turns clockwise (walls keep facing us, so never turn a tile with CSS), lit:false}; x and y run 0..3 from the top left.
-     feat: water lava pit bridge door chest runes rubble mushroom bones gold fire crystal barrel crate spikes egg books altar throne cage cauldron coffin statue rail cart stairs carpet pillar
-     room (or a word of it in name): hoard throne altar forge books kitchen crypt garden cell lake mine statue   theme: stone moss mine crypt cult crystal ember
+   What a tile t may hold (exits, walls, feat, room, theme): ../ART-BIBLE.md, "Tile data".
    Strings are cached; every call gets its own gradient ids, so never compare two strings to see whether a picture changed.
    HBART.own['cleric-stand']='art/cleric-stand.webp': a painting that wins over the drawing; names in ART-FLOW.md. */
 (function(root){'use strict';
 /* ===== the pen: every shape gets three flat tones of light and one plum line ===== */
-const INK='#2a1830';let cur=null,iw=1,gear=null;   /* iw = thickness of the line (a large picture takes a finer one); gear = what a hero wears, drawn by art2.js */
+const INK='#2a1830';let cur=null,iw=1,gear=null;   /* iw = line, gear = worn things: art2.js */
 const held=d=>gear&&gear.hold?gear.hold():d,worn=(id,r,l,p)=>gear?gear.on(id,r,l,p):'';
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mix=(c,d,t)=>{const a=hex(c),b=hex(d);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const lite=(c,t)=>mix(c,'#ffd9a0',t),dark=(c,t)=>mix(c,'#2b1a52',t),n1=v=>Math.round(v*10)/10;
@@ -103,7 +98,7 @@ cleric(p,x,y){const C=HC.cleric,CR='#f3e4c4',s=p==='strike',hd=pick(p,[[152,136]
   const tab=B([[80,124,1],[120,124,1],[124,168],[128,212,1],[100,218],[72,212,1],[76,168]],C)+L([[76,204],[100,209],[125,204]],GOLD,5)+E(100,176,12,12,GOLD,3.5)+[0,1,2,3,4,5,6,7].map(i=>G(100,176,i*45,L('M0 -17V-23',GOLD,4.5))).join('')+R(60,150,80,10,LEA,3.5,4)+R(122,154,20,20,'#9a6238',3.5,4);
   const head=B([[66,100],[68,80],[98,68],[128,80],[131,102],[124,124],[100,134],[74,124]],'#edb78f')+E(82,114,8,5,'#e8866a',0)+E(121,114,7,5,'#e8866a',0)+eyes(88,113,100,7.5,p,'#4a6f9a')+L('M97 100h6',INK,3)+E(88,100,13,13,'rgba(220,240,255,.18)',3.2)+E(114,100,12.5,13,'rgba(220,240,255,.18)',3.2)+brows(88,113,83,8,'#e8e4f0',p,7)+B([[99,104],[97,115],[106,117],[108,111]],'#f4c49e',2.5);
   const hair=B([[66,104],[54,100],[52,84],[62,74],[72,82],[72,100]],'#e8e4f0',3.5)+B([[128,82],[138,76],[147,86],[145,102],[132,105]],'#e8e4f0',3.5)+L([[84,74],[94,68]],'#fff0dc',5)+L([[100,66],[96,54],[104,48],[109,55],[103,58]],INK,3.5)+B([[104,119],[92,115],[76,121],[56,114,1],[58,131],[78,139],[96,131],[105,124],[114,131],[130,138],[148,129],[149,112,1],[133,120],[116,115]],'#fbf6ee')+L([[72,130],[86,127],[96,122]],'#b9b4cc',2.5)+L([[114,122],[124,128],[136,126]],'#b9b4cc',2.5)+(p==='strike'?B([[95,133],[105,130],[115,133],[105,143]],'#6b1f35',3):'');
-  return robe+tab+hair.slice(0,0)+arm(136,138,hd[0],hd[1],s?-.2:-.25,19,CR,'')+(s?swish('M112 60Q214 44 228 134Q190 84 112 60z','#ffe6a0'):'')+G(hd[0],hd[1],wa,held(W.mace()))+E(hd[0],hd[1],9,9,'#edb78f',3.5)+head+hair+arm(66,140,sh[0]+4,sh[1],.2,18,CR,'')+G(sh[0],sh[1],-6,round(C,GOLD))+worn('cleric',hd,sh,p)},
+  return robe+tab+arm(136,138,hd[0],hd[1],s?-.2:-.25,19,CR,'')+(s?swish('M112 60Q214 44 228 134Q190 84 112 60z','#ffe6a0'):'')+G(hd[0],hd[1],wa,held(W.mace()))+E(hd[0],hd[1],9,9,'#edb78f',3.5)+head+hair+arm(66,140,sh[0]+4,sh[1],.2,18,CR,'')+G(sh[0],sh[1],-6,round(C,GOLD))+worn('cleric',hd,sh,p)},
 /* Isaude. Seventy, spotless, has never once stepped back. */
 paladin(p,x,y){const C=HC.paladin,s=p==='strike',hd=pick(p,[[146,140],[158,118],[142,112],[144,158]]),wa=pick(p,[10,74,-30,18]),sh=pick(p,[[58,146],[48,138],[82,128],[54,150]]);
   const cape=B([[72,94],[56,140],[48,196],[72,204],[100,196],[130,204],[140,180],[130,96]],C)+L([[60,150],[56,190]],dark(C,.4),3);
@@ -425,7 +420,7 @@ function cave(w,h,away){const tall=h>w,k=tall?.5*Math.max(1,w/402):Math.max(.62,
   /* old paths to a carved ring in the middle; ledges left and right; teal by the water, warm by the camp */
   const mx=w*(tall?.5:.49),my=h*(tall?.52:.6),pth=(p,q)=>L(p,'#24305f',q+12*k)+L(p,'#4a5ea6',q)+L(p,'#586fba',q*.55,` stroke-dasharray="${n1(34*k)} ${n1(22*k)}"`);
   s+=(tall?[[.33,.02],[.62,-.02]]:[[.275,.04],[.465,-.02],[.635,.03]]).map(q=>pth([[w*q[0],top],[w*(q[0]+q[1]),(top*1.6+my)/2],[mx,my]],84*k)).join('')+pth([[mx,my],[w*(tall?.6:.7),h*.86],[w*(tall?.8:.84),h*1.02]],84*k)+(tall?'':pth([[mx,my],[w*.3,h*.56],[w*.1,h*.5]],76*k));
-  [[1,'#24305f'],[.965,'#566bb2'],[.8,'#24305f'],[.78,'#3f5192'],[.42,'#24305f'],[.4,'#566bb2'],[.2,'#24305f'],[.185,'#3f5192']].forEach(q=>s+=E(mx,my,(tall?330:440)*k*q[0],(tall?300:330)*k*q[0],q[1].replace('#','#')+'ff',0));
+  [[1,'#24305f'],[.965,'#566bb2'],[.8,'#24305f'],[.78,'#3f5192'],[.42,'#24305f'],[.4,'#566bb2'],[.2,'#24305f'],[.185,'#3f5192']].forEach(q=>s+=E(mx,my,(tall?330:440)*k*q[0],(tall?300:330)*k*q[0],q[1]+'ff',0));
   for(let i=0;i<24;i++){const a=i*Math.PI/12,A=(tall?330:440)*k,Bb=(tall?300:330)*k,c=Math.cos(a),d=Math.sin(a);s+=L(`M${n1(mx+c*A*.79)} ${n1(my+d*Bb*.79)}L${n1(mx+c*A*.96)} ${n1(my+d*Bb*.96)}`,'#24305f',6*k)+(i%3===0?G(mx+c*A*.6,my+d*Bb*.6,i*15+90,L('M-16 16Q-20 -10 0 -22Q20 -10 16 16M-9 2Q0 -8 9 2Q0 12 -9 2M0 0v4','#24305f',6),k):'')}
   const led=(p,c,d)=>`<path d="${spl(p,1)}" fill="#12173a" transform="translate(0 ${n1(20*k)})"/>`+flatP(p,c)+L(p.slice(1,-1),d,4*k);
   s+=tall?led([[-60,h*.2,1],[w*.12,h*.24],[w*.16,h*.42],[w*.08,h*.6],[w*.17,h*.8],[w*.1,h*1.1,1],[-60,h*1.1,1]],'#2f6a80','#62a8b4'):led([[-60,h*.18,1],[w*.17,h*.2],[w*.185,h*.34],[w*.14,h*.48],[w*.175,h*.66],[w*.15,h*.82],[w*.2,h*1.1,1],[-60,h*1.1,1]],'#2f6a80','#62a8b4')+led([[w+60,h*.12,1],[w*.8,h*.22],[w*.775,h*.36],[w*.84,h*.5],[w*.83,h*.66],[w*.78,h*.84],[w*.76,h*1.1,1],[w+60,h*1.1,1]],'#65529a','#a48ccc');
@@ -444,7 +439,7 @@ function cave(w,h,away){const tall=h>w,k=tall?.5*Math.max(1,w/402):Math.max(.62,
   /* the hoard, the camp, the mine */
   if(tall){put(w*.93,top+58*k,sleeper(1,away),k*.62);put(w*.86,h*.965,Q.fire());put(w*.62,h*.985,Q.pack(1));put(w*.32,h*.99,Q.mush(1.2,'#8f74e0'));put(w*.2,h*.975,Q.shrooms(1.1))}
   else{put(w*.888,top+150*k,sleeper(1,away),k*.98);put(w*.945,h*.93,Q.tent(1.5));put(w*.872,h*.955,Q.fire(),k*1.05);put(w*.822,h*.975,G(0,0,0,Q.log(8),1.5));put(w*.985,h*.985,Q.pack(1.3));
-    const ry=h*.635;out2.push([ry-40*k,G(w*.905,ry,0,[...Array(8)].map((_,i)=>R(-10+i*26,-24,12,50,'#7a4a32',3,2)).join('')+L('M-22 -14H230M-22 14H230',INK,9)+L('M-22 -14H230M-22 14H230','#a8b0c6',4),k)]);put(w*.945,ry+16*k,Q.cart(1.25));put(w*.915,ry-40*k,G(0,0,0,Q.pick?'':'' ));
+    const ry=h*.635;out2.push([ry-40*k,G(w*.905,ry,0,[...Array(8)].map((_,i)=>R(-10+i*26,-24,12,50,'#7a4a32',3,2)).join('')+L('M-22 -14H230M-22 14H230',INK,9)+L('M-22 -14H230M-22 14H230','#a8b0c6',4),k)]);put(w*.945,ry+16*k,Q.cart(1.25));
     const by=h*.5,bx=w*.056;out2.push([by-60,G(bx,by,-7,[...Array(9)].map((_,i)=>R(-92+i*21,-30+((i*7)%4),19,62,i%2?'#a3683c':'#b57a48',3.5,2)).join('')+L('M-98 -34Q0 -48 104 -34M-98 34Q0 46 104 34',INK,8)+L('M-98 -34Q0 -48 104 -34M-98 34Q0 46 104 34','#d9c3a0',4)+[-96,100].map(x=>R(x-6,-56,12,34,WOOD,3.5,3)+R(x-6,12,12,36,WOOD,3.5,3)).join(''),k)])}
   /* everything that grows or fell down, only round the rim */
   const L0=tall?.09:.16,R0=tall?.92:.83,n=tall?60:260,done=[];for(let i=0;i<n;i++){const side=r(),v=r(),x=side<.42?w*v*L0:side<.84?w*(R0+v*(1-R0)):w*(.18+v*.62),y=side<.84?top+50*k+r()*(h-top-20*k):h*(1.0+r()*.012);
@@ -663,7 +658,7 @@ const TK={hp:['#d8405a',()=>heart('#ff8a9a')],surge:['#3fa58a',()=>heart('#fffaf
 const TKA=[['surge',/surge|heal/],['hp',/hp|hit|health|heart|wound|damage/],['xp',/xp|exp/],['immobile',/immob|hold|root|stuck/],['slow',/slow/],['daze',/daz/],['poison',/pois|venom/],['burn',/burn|fire/],['stun',/stun|daz/],['weak',/weak/],['blind',/blind/],['curse',/curs/],['shield',/ac|armou?r|shield|def/],['daily',/daily|day/],['turn',/turn|active|first/],['level',/level|lvl/],['trap',/trap/],['gold',/gold|coin/],['treasure',/treas|item/]];
 const token=id=>{const s=String(id||'').toLowerCase(),fg=H[s]||X[s]||V[s],k=fg?s:TK[s]?s:(TKA.find(q=>q[1].test(s))||['power'])[0],e=TK[k]||TK.stun;return out('token-'+k,()=>make(60,60,()=>E(31,35,26,25,'rgba(12,8,34,.4)',0)+(fg?E(30,33,26,25,dark(HC[s]||'#7a2438',.3),3.5)+E(30,29,26,25,HC[s]||'#7a2438',3.5)+`<svg x="8" y="7" width="44" height="44" viewBox="0 0 44 44"><clipPath id="~fc"><circle cx="22" cy="22" r="20"/></clipPath><g clip-path="url(#~fc)">${own['face-'+s]?`<image href="${own['face-'+s]}" width="44" height="44"/>`:face(s).replace(/hb[0-9a-z]+_/g,'~f').replace(/^<svg /,'<svg x="0" y="0" ').replace('width="100" height="100"','width="44" height="44"')}</g></svg>`+`<circle cx="30" cy="29" r="20.5" fill="none" stroke="${INK}" stroke-width="3"/>`:E(30,33,26,25,dark(e[0],.45),3.5)+E(30,29,26,25,e[0],3.5)+`<ellipse cx="30" cy="29" rx="21" ry="20" fill="none" stroke="${lite(e[0],.5)}" stroke-width="2"/>`+G(30,29,0,e[1]()))),60,60)};
 const img=s=>/^<img/.test(s)?s:`<img alt="" class="hba" width="${(s.match(/width="([\d.]+)"/)||[])[1]}" height="${(s.match(/height="([\d.]+)"/)||[])[1]}" src="data:image/svg+xml,${encodeURIComponent(s)}">`;
-/* for art2.js: the pen, the parts, and one drawing made with another line and other things worn */
+/* for art2.js: pen, parts, drawings with another line and things worn */
 const itemKey=id=>{const x={discus:'round',frogs:'wand',tacks:'tacks',rug:'rug',flask:'fireflask'}[id];if(x)return x;const m=MAP.treasure&&MAP.treasure[id],q=String(m||id).toLowerCase();return (ITEM.find(a=>a[0]===m||a[0]===id)||pickBy(ITEM,q,1)||ITEM[0])[0]};
 const draw=(key,w,h,o,fn)=>out(key,()=>{const a=iw,b=gear;iw=o.iw||1;gear=o.gear||null;const s=make(w,h,fn,o);iw=a;gear=b;return s},w,h);
 const pen={INK,B,P,E,R,L,D,G,A,T,W,Q,H,IT,HC,STEEL,GOLD,WOOD,LEA,lite,dark,mix,rng,def,glow,kite,round,spark,heart,potion,figure,flatP,rays,hash,flame,draw,itemKey,cloudP};
