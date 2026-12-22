@@ -5,7 +5,8 @@ const OUT = process.argv[2] || '/tmp/claude-0/shots';
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 375, height: 667 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
-  const p = await ctx.newPage(); const errs = [];
+  const p = await ctx.newPage(); await p.addInitScript(() => localStorage.setItem('wickdeep-rival', 'run'));   // bots do not tap through the monsters' turn
+   const errs = [];
   p.on('pageerror', e => errs.push('PAGEERROR ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
   await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html'));
   await p.waitForTimeout(600); await p.screenshot({ path: OUT + '/1-title.png' });

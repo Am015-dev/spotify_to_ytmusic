@@ -42,7 +42,8 @@ async function run(b, W, H) {
   await p.evaluate(() => { try { window.AIDELAY = 40; UI.speed = 8; } catch (e) { } });
   const lg = m => { if (process.env.DBG) console.log('   ', ((Date.now() - T0) / 1000).toFixed(1), m); };
   const st = () => p.evaluate(() => GXST.state());
-  const busy = () => p.waitForFunction(() => !UI.busy, null, { timeout: 3000 }).catch(() => { });
+  // the monsters' turn waits for a tap: give it, as a player does
+  const busy = async () => { for (let i = 0; i < 40; i++) { if (!await p.evaluate(() => UI.busy)) return; if (await p.locator('#goon').count()) await p.locator('#goon span').tap().catch(() => { }); await sleep(300); } };
   const phaseIs = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 15000 }).then(() => true, () => false);
   const live = id => p.waitForFunction(id => { const s = GXST.state(); return s.id === id && s.phase === 'play' && s.live; }, id, { timeout: 20000 });
 
@@ -104,6 +105,7 @@ async function run(b, W, H) {
 
     if (WRONG[lesson]) {
       lg('wrong start'); await runSteps(WRONG[lesson]); lg('wrong done ' + JSON.stringify(await st()) + probs.join('|'));
+      await busy();
       const failed = await phaseIs('fail', 3000);
       const s = await st();
       if (!failed) note(lesson + ': wrong sequence did not end in fail (phase ' + s.phase + ')');

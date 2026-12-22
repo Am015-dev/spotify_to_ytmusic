@@ -17,9 +17,10 @@ function showTitle() {
   s.appendChild(row);
   var m = el('div', 'menu'); m.style.marginTop = '16px';
   var saved = loadGame(), camp = C.load();
-  m.appendChild(btn(saved ? 'Continue' : 'Start', 'go', function () { quickPlay(); }, 'playbtn0'));   // fixall: ONE start button; lessons, tutorial and new campaign live under Menu
+  m.appendChild(btn(saved ? 'Continue' : 'Start', 'go', function () { quickPlay(); }, 'playbtn0'));
+  m.appendChild(btn('Learn to play', '', function () { startTutorial(); }, 'learnbtn'));
   s.appendChild(m);
-  s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all. Lessons and a new campaign: Menu (top right).'));
+  s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all. A new campaign: Menu (top right).'));
   showOnly('start');
 }
 function quickPlay() {
@@ -271,7 +272,7 @@ function nextLesson() {
   if (A.h === 'sel') {
     if (G.round > 1 && h && h.disc.length >= 2 && h.hand.length <= 6) { var r = L('rest', 'Resting', 'Played cards wait in your played pile. <b>Rest</b> takes your turn: you lose one played card for good, take the rest back and heal 2. A short rest after a round does the same, losing a random card.'); if (r) return r; }
     if (h && (UI.sel[h.id] || []).length === 2) { var i = L('init', 'Initiative', 'The small number in a card corner is its <b>initiative</b>. The card you pick first sets when you act. Lowest goes first; monsters have numbers too (top left bar).'); if (i) return i; }
-    return L('cards', 'Two cards', 'Each round you secretly choose <b>2 cards</b> from your hand. Tap two cards, then Ready.');
+    return L('cards', 'Two cards', 'Each round you secretly choose <b>2 cards</b> from your hand. Tap two cards, then Go.');
   }
   if (A.h === 'first') return L('halves', 'Top and bottom', 'Every card has a <b>top half</b> and a <b>bottom half</b>. On your turn play the top of one card and the bottom of the other, in either order.');
   if (A.h === 'second') { var lo = L('lost', 'Lost or played', 'A half marked <b>LOST</b> removes its card from the scenario for good. Other cards go to your played pile and come back when you rest.'); if (lo) return lo; }
@@ -292,7 +293,7 @@ function coachLine() {
   var dl = doorLine();
   var plan = !fo ? (dl || 'Pick 2 cards.') : fo.d <= 1 ? 'A ' + nm + ' is next to you. Pick 2 cards and hit it.' : 'A ' + nm + ' is in the room. Pick 2 cards: one to move, one to hit.';
   switch (A.h) {
-    case 'sel': { var heroes = E.liveHeroes(G), h = heroes[UI.tab] || heroes[0], n = (UI.sel[h.id] || []).length; if (G.round > 2 && h.disc.length >= 2 && h.hand.length <= 3) return 'Low on cards? Rest to get them back.'; return n === 0 ? plan : n === 1 ? 'Pick one more card.' : 'Tap Ready.'; }
+    case 'sel': { var heroes = E.liveHeroes(G), h = heroes[UI.tab] || heroes[0], n = (UI.sel[h.id] || []).length; if (G.round > 2 && h.disc.length >= 2 && h.hand.length <= 3) return 'Low on cards? Rest to get them back.'; return n === 0 ? plan : n === 1 ? 'Pick one more card.' : 'Tap Go.'; }
     case 'first': case 'second': {
       if (UI.pick) return 'Tap Play.';
       if (!fo) return dl || 'No foe in sight: play any half (a move heads for the door).';
@@ -340,6 +341,8 @@ function initDrawers() {
       game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { GX.close(); save(); showParty(); })])); },
       help: function (S) { if (window.WDGuide) { var gm = WDGuide.mode(), gb = function (m, t) { var b = btn(t, '', function () { WDGuide.set(m); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); b.setAttribute('aria-pressed', gm === m ? 'true' : 'false'); return b; }; S.appendChild(GX.row('Guide', [gb('auto', 'Auto'), gb('on', 'Always'), gb('off', 'Off')], 'Auto: the glowing next step for the lessons and your first two scenarios, then only when you tap Hint.')); }
         S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
+      speed: function (S) { var k = 'wickdeep-rival', cur = function () { return localStorage.getItem(k) === 'run' ? 'run' : 'tap'; };
+        S.appendChild(GX.row('Monster turn', GX.seg([['tap', 'Tap to go on'], ['run', 'Run on']], cur(), function (v) { localStorage.setItem(k, v); }, 'Monster turn'))); },
       sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
   } catch (e) { }
