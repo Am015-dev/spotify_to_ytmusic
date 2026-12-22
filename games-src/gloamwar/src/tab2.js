@@ -189,8 +189,7 @@ T2.tapRegion = function (rid) {
   if (!acts || !acts.length) {
     if (tg.relic && G.F && G.F.road < 0 && rid === G.F.loc) { T2.play(tg.relic.m); return true; }   // a tap beside the lit relic, on its own region, is a tap on the relic
     if (T2.from && rid === T2.from) { T2.shake('#t2tray .t2d.up'); return true; }   // the lifted army stays lifted; tap the die to put everything back
-    if (T2.sel >= 0 || T2.from) { T2.sfx('knock'); return true; }   // the die stays lifted; tap the die again to put it down
-    return false;   // not a target: the board's inspect card opens (long-press is the same)
+    return false;   // not a target: the board says what the place is, a lifted die or army stays lifted
   }
   var a = acts.filter(function (x) { return x.kind === 'atk'; })[0] || acts[0], m = a.m;
   if (a.kind === 'from') {
@@ -848,7 +847,6 @@ T2.wire = function () {
     var r = kind === 'k' ? null : rid;
     if (r && T2.tapRegion(r)) return;
     if (under && under !== r && T2.tapRegion(under)) return;
-    if (T2.myTurn() && (T2.sel >= 0 || T2.from || G.pend || T2.lamp || Object.keys((T2.tg || { r: {} }).r).length)) { T2.sfx('knock'); return; }   // mid-move: an off-target tap does nothing (long-press reads a place)
     if (document.querySelector('#t2bt.on')) return;
     return mt(kind, rid, extra, ev, under);
   };

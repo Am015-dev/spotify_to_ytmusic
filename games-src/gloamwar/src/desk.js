@@ -308,6 +308,7 @@ PH.paint = function () {
   aim.disabled = true; var pl0 = PH.plan(), free = !stg && PH.free() && T2.sel < 0 && !PH.pick && !T2.lamp, seat = (T2.tg || {}).seat, hh = !free ? '' : pl0 ? '<button type="button" data-h="all">All plans</button>' : (seat ? '<button type="button" data-h="wait">Wait</button>' : '') + (PH.adv ? '' : '<button type="button" data-h="hint">Hint</button>');
   hb.hidden = !hh; if (hb._h !== hh) { hb._h = hh; hb.innerHTML = hh; } hb.querySelectorAll('button').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var k = b.getAttribute('data-h'); if (k === 'hint') PH.hint(); else if (k === 'all') { PH.pk = null; T2.sfx('knock'); render(); } else T2.play(seat.m); }; }); var pd = PH.plan(), dd = pd ? pd.dice : []; document.querySelectorAll('#t2tray .t2d[data-i]').forEach(function (d) { d.classList.toggle('pl', dd.indexOf(+d.getAttribute('data-i')) >= 0); });
   document.querySelectorAll('#t2tray .t2d[data-i]').forEach(function (d) { d.setAttribute('data-w', DICE.word(G.dice[T2.me()][+d.getAttribute('data-i')])); });
+  var hm = document.getElementById('t2mat'), hl = !stg && PH.free() && !PH.pick; hm.classList.toggle('hl', hl); hm.onclick = hl ? function () { T2.sfx('card'); PH.planWin(); } : null;
   FG.words(sh); PH.objects(); PH.size();
   var cup = document.getElementById('t2cup'); if (cup && T2.huntNow()) { var hn = T2.huntN(); cup.textContent = hn ? 'Hunt with ' + hn + (hn === 1 ? ' die' : ' dice') : 'Send no dice'; }
   var pp = !PH.pick && !DIR.cur && PH.plan(), mk = PH.pick ? PH.pick.o : pp ? { plan: 1, rids: pp.steps[0].to && REG[pp.steps[0].to] ? [pp.steps[0].to] : [], from: pp.steps[0].from && pp.steps[0].from !== pp.steps[0].to ? [pp.steps[0].from] : [], atk: pp.steps[0].k === 'attack' } : T2.split && T2.split.length ? { rids: [T2.split[0].to], from: [T2.split[0].from] } : DIR.cur ? PH.shotMk : G.pend && G.pend.h === 'battle' ? { rids: [G.pend.d.to], from: REG[G.pend.d.from] && G.pend.d.from !== G.pend.d.to ? [G.pend.d.from] : [], atk: 1 } : null;
@@ -443,6 +444,11 @@ PH.war = function () {
   var z = document.getElementById('t2zoom'); z.classList.add('phfull'); z.setAttribute('aria-label', 'The war');
   z.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var r = b.getAttribute('data-go'); T2.zoomClose(); if (REG[r]) { PH.look([r], .5); T2.rings = {}; T2.rings[r] = Date.now() + 2400; T2.paint(); } }; });
   document.getElementById('phRules').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[T2.phase().i][0]] || 'turn'); };
+};
+PH.planWin = function () {   // the headline over a plan opens the plan: what it wins, what it risks, its first step; without one, the state of the war
+  var p = PH.plan(); if (!p) return PH.war(); var x = p.steps[0], n = p.dice.length;
+  T2.zoom('<div class="scard"><h3>' + T2.esc(p.t) + '</h3><p><b>You gain:</b> ' + T2.esc(p.gain) + '</p><p><b>The risk:</b> ' + T2.esc(p.risk) + '</p><p>' + (x.from && REG[x.from] && x.to && x.to !== x.from ? 'First step: from ' + T2.esc(rn(x.from)) + ' to ' + T2.esc(rn(x.to)) + '. ' : x.to && REG[x.to] ? 'First step: at ' + T2.esc(rn(x.to)) + '. ' : '') + n + ' of your dice can do it.' + '</p><button type="button" class="phdo" id="phStep">' + T2.esc(PH.DO[x.k] || 'Do it') + '</button></div>', null);
+  document.getElementById('phStep').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); PH.step(x); };
 };
 PH.explain = function (k) {
   if (k === 'hunt') return PH.huntWin(); if (k !== 'goal') return T2.trackZoom(k);
