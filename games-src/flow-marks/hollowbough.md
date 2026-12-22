@@ -129,56 +129,59 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x6: The jubilee box
 
-36 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 12. Pictures in: 0. Prompt cards: `exp-x6-contest_big_voice`, `exp-x6-contest_bright_ribbon`, `exp-x6-contest_full_basket`, `exp-x6-contest_odd_find`, `exp-x6-contest_pie_table`, `exp-x6-contest_shiny_stone`, `exp-x6-contest_snug_home`, `exp-x6-contest_tall_tower`, `exp-x6-jury_bench`, `exp-x6-pumpkin_boar`, `exp-x6-ribbon_loom`, `exp-x6-toffee_toad`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Jubilee board | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Player boards | 6 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Market board | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Market tokens | 4 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Ribbon prize tiles (1 per game) | 7 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Flower feast basic event (4 pts) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New special events | 9 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | New forest places | 4 |  | missing |
-| **FLOW** | Player power cards | 15 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Any-good tokens | 8 | token picture, 1:1 (Flow 1:1) | missing |
-| no picture | Old schemer marker |  |  | missing |
-| **FLOW** | Extra critter figures (2 new colours, 6 each) | 12 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | Frog ambassadors for the river box | 2 |  | missing |
-| **FLOW** | Ribbon: most green cards: 6 first, 3 second | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Ribbon: most buildings: 6 / 3 | 1 | tile, 1:1 (Flow 1:1) | missing |
-| ? | Ribbon: most critters: 6 / 3 | 1 |  | missing |
-| ? | The other four ribbon categories | 4 |  | not public |
-| **FLOW** | Goods and cards on the 4 market tokens | 4 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Forest place E: activate 2 green cards of yours | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Forest place F: 3 resin | 1 |  | missing |
-| ? | Forest place G: 2 resin or 2 berries | 1 |  | missing |
-| ? | Forest place H: pay the full 3 twigs, gain 3 any goods | 1 |  | missing |
-| **FLOW** | X6 special event 1: needs 4 unique buildings; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 3: needs 5 common buildings; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 4: needs 5 common critters; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 5: needs 4 unique critters; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Axolotl power: one any-good token on each basic place; take it when you visit; each usable once | 1 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Cardinal power: hand limit +2; after any draw you may draw 1 more | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times | 1 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Mouse power: after a basic or forest visit gain 1 good you have none of | 1 |  | missing |
-| **FLOW** | Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble | 1 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Otter power: for buildings resin counts as any good | 1 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good | 1 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck | 1 |  | missing |
-| **FLOW** | Toad power: when playing a green card discard 1 to activate it twice, once per card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Jubilee board |  |  | ours |
+| no picture | Player boards |  |  | ours |
+| no picture | Market board |  |  | ours |
+| no picture | Market tokens |  |  | ours |
+| no picture | Ribbon prize tiles (1 per game) |  |  | ours |
+| no picture | Flower feast basic event (4 pts) |  |  | ours |
+| no picture | New special events |  |  | ours |
+| no picture | New forest places |  |  | ours |
+| no picture | Player power cards |  |  | ours |
+| no picture | Any-good tokens |  |  | ours |
+| no picture | Old schemer marker |  |  | ours |
+| no picture | Extra critter figures (2 new colours, 6 each) |  |  | ours |
+| no picture | Frog ambassadors for the river box |  |  | ours |
+| no picture | Ribbon: most green cards: 6 first, 3 second |  |  | ours |
+| no picture | Ribbon: most buildings: 6 / 3 |  |  | ours |
+| no picture | Ribbon: most critters: 6 / 3 |  |  | ours |
+| no picture | The other four ribbon categories |  |  | ours |
+| no picture | Goods and cards on the 4 market tokens |  |  | ours |
+| no picture | Forest place E: activate 2 green cards of yours |  |  | ours |
+| no picture | Forest place F: 3 resin |  |  | ours |
+| no picture | Forest place G: 2 resin or 2 berries |  |  | ours |
+| no picture | Forest place H: pay the full 3 twigs, gain 3 any goods |  |  | ours |
+| no picture | X6 special event 1: needs 4 unique buildings; 5 pts |  |  | ours |
+| no picture | X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts |  |  | ours |
+| no picture | X6 special event 3: needs 5 common buildings; 5 pts |  |  | ours |
+| no picture | X6 special event 4: needs 5 common critters; 5 pts |  |  | ours |
+| no picture | X6 special event 5: needs 4 unique critters; 5 pts |  |  | ours |
+| no picture | X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts |  |  | ours |
+| no picture | X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts |  |  | ours |
+| no picture | X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts |  |  | ours |
+| no picture | X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts |  |  | ours |
+| no picture | Axolotl power: one any-good token on each basic place; take it when you visit; each usable once |  |  | ours |
+| no picture | Cardinal power: hand limit +2; after any draw you may draw 1 more |  |  | ours |
+| no picture | Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) |  |  | ours |
+| no picture | Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times |  |  | ours |
+| no picture | Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied |  |  | ours |
+| no picture | Mouse power: after a basic or forest visit gain 1 good you have none of |  |  | ours |
+| no picture | Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble |  |  | ours |
+| no picture | Otter power: for buildings resin counts as any good |  |  | ours |
+| no picture | Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 |  |  | ours |
+| no picture | Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score |  |  | ours |
+| no picture | Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo |  |  | ours |
+| no picture | Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good |  |  | ours |
+| no picture | Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck |  |  | ours |
+| no picture | Toad power: when playing a green card discard 1 to activate it twice, once per card |  |  | ours |
+| no picture | Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end |  |  | ours |
+| **FLOW** | Ours: city cards, 4 kinds | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: contests, 4 of 8 in play | 0 | tile, 1:1 (Flow 1:1) | ours |
+| no picture | Ours: talents, keep 1 of 2 |  |  | ours |
 
 ## x7: The mountain box
 
@@ -263,99 +266,104 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x9: The railway box
 
-83 rows need pictures. Prompts ready: 0. Pictures in: 0.
+4 rows need pictures. Prompts ready: 14. Pictures in: 0. Prompt cards: `exp-x9-acorn_depot`, `exp-x9-platform_stork`, `exp-x9-signal_box`, `exp-x9-station_amber_tunnel`, `exp-x9-station_gravel_yard`, `exp-x9-station_honey_bridge`, `exp-x9-station_market_loop`, `exp-x9-station_meadow_end`, `exp-x9-station_mossy_halt`, `exp-x9-station_orchard_stop`, `exp-x9-station_reading_room`, `exp-x9-station_view_point`, `exp-x9-stoker_shrew`, `exp-x9-whistle_wren`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Station board | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Guest cards | 32 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Forest places | 3 |  | missing |
-| **FLOW** | New deck cards | 59 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New special events | 9 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New basic events | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Train car reward tiles | 18 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| no picture | Station bag |  |  | missing |
-| **FLOW** | Golden occupied tokens | 18 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Reservation tokens | 6 | token picture, 1:1 (Flow 1:1) | missing |
-| ? | Train tickets | 6 |  | missing |
-| **FLOW** | 6-point tokens | 20 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Player power cards | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Critter figures | 24 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Rewards on the 18 car tiles | 18 | figure (3D source), 1:1 (Flow 1:1) | not public |
-| **FLOW** | X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Basic event: high flight: 3 purple cards: 3 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 2: needs 9 buildings; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 5: needs 9 critters; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X9 special event 9: needs 3 events achieved; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 destination cards: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 2 of each colour: 9 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 15 cards: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 2 pebble left: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: more buildings than critters: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 unique cards: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 4 destination cards: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 purple cards: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 4 travelers: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 1 of each colour: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 4 resin left: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 4 purple cards: 4 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 travelers: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 5 green cards: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 2 workers on journey: 6 pts | 1 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Guest: more critters than buildings: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: at most 2 green cards: 10 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 5 twigs left: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 4 governance cards: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 critters and 6 buildings: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 3 basic events: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 governance cards: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 2 special events: 8 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 common cards: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 1 of each good left: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 10 point tokens: 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 2 basic + 1 special event: 8 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 6 cards of one non-green colour: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 7 unique cards: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 9 common cards: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 7 travelers: 7 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Guest: 3 berries left: 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Forest place I: 4 twigs | 1 |  | missing |
-| ? | Forest place J: 2 twigs and 1 resin | 1 |  | missing |
-| ? | Forest place K: copy any forest place | 1 |  | missing |
+| no picture | Station board |  |  | ours |
+| no picture | Guest cards |  |  | ours |
+| no picture | Forest places |  |  | ours |
+| no picture | New deck cards |  |  | ours |
+| no picture | New special events |  |  | ours |
+| no picture | New basic events |  |  | ours |
+| no picture | Train car reward tiles |  |  | ours |
+| no picture | Station bag |  |  | ours |
+| no picture | Golden occupied tokens |  |  | ours |
+| no picture | Reservation tokens |  |  | ours |
+| no picture | Train tickets |  |  | ours |
+| no picture | 6-point tokens |  |  | ours |
+| no picture | Player power cards |  |  | ours |
+| no picture | Critter figures |  |  | ours |
+| no picture | Rewards on the 18 car tiles |  |  | ours |
+| no picture | X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned |  |  | ours |
+| no picture | X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 |  |  | ours |
+| no picture | X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it |  |  | ours |
+| no picture | X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) |  |  | ours |
+| no picture | X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card |  |  | ours |
+| no picture | X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned |  |  | ours |
+| no picture | X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card |  |  | ours |
+| no picture | X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token |  |  | ours |
+| no picture | X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy |  |  | ours |
+| no picture | X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards |  |  | ours |
+| no picture | X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing |  |  | ours |
+| no picture | X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability |  |  | ours |
+| no picture | X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability |  |  | ours |
+| no picture | X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station |  |  | ours |
+| no picture | X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) |  |  | ours |
+| no picture | X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability |  |  | ours |
+| no picture | X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good |  |  | ours |
+| no picture | X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated |  |  | ours |
+| no picture | X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces |  |  | ours |
+| no picture | X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens |  |  | ours |
+| no picture | X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 |  |  | ours |
+| no picture | X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city |  |  | ours |
+| no picture | X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first |  |  | ours |
+| no picture | X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card |  |  | ours |
+| no picture | Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts |  |  | ours |
+| no picture | Basic event: high flight: 3 purple cards: 3 pts |  |  | ours |
+| no picture | X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included |  |  | ours |
+| no picture | X9 special event 2: needs 9 buildings; 5 pts |  |  | ours |
+| no picture | X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each |  |  | ours |
+| no picture | X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each |  |  | ours |
+| no picture | X9 special event 5: needs 9 critters; 5 pts |  |  | ours |
+| no picture | X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card |  |  | ours |
+| no picture | X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card |  |  | ours |
+| no picture | X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card |  |  | ours |
+| no picture | X9 special event 9: needs 3 events achieved; 5 pts |  |  | ours |
+| no picture | Guest: 6 destination cards: 7 pts |  |  | ours |
+| no picture | Guest: 2 of each colour: 9 pts |  |  | ours |
+| no picture | Guest: 15 cards: 6 pts |  |  | ours |
+| no picture | Guest: 2 pebble left: 6 pts |  |  | ours |
+| no picture | Guest: more buildings than critters: 5 pts |  |  | ours |
+| no picture | Guest: 6 unique cards: 5 pts |  |  | ours |
+| no picture | Guest: 4 destination cards: 5 pts |  |  | ours |
+| no picture | Guest: 6 purple cards: 6 pts |  |  | ours |
+| no picture | Guest: 4 travelers: 5 pts |  |  | ours |
+| no picture | Guest: 1 of each colour: 5 pts |  |  | ours |
+| no picture | Guest: 4 resin left: 6 pts |  |  | ours |
+| no picture | Guest: 4 purple cards: 4 pts |  |  | ours |
+| no picture | Guest: 6 travelers: 7 pts |  |  | ours |
+| no picture | Guest: 5 green cards: 5 pts |  |  | ours |
+| no picture | Guest: 2 workers on journey: 6 pts |  |  | ours |
+| no picture | Guest: more critters than buildings: 5 pts |  |  | ours |
+| no picture | Guest: at most 2 green cards: 10 pts |  |  | ours |
+| no picture | Guest: 5 twigs left: 6 pts |  |  | ours |
+| no picture | Guest: 4 governance cards: 5 pts |  |  | ours |
+| no picture | Guest: 6 critters and 6 buildings: 6 pts |  |  | ours |
+| no picture | Guest: 3 basic events: 7 pts |  |  | ours |
+| no picture | Guest: 6 governance cards: 7 pts |  |  | ours |
+| no picture | Guest: 2 special events: 8 pts |  |  | ours |
+| no picture | Guest: 6 common cards: 5 pts |  |  | ours |
+| no picture | Guest: 1 of each good left: 7 pts |  |  | ours |
+| no picture | Guest: 10 point tokens: 5 pts |  |  | ours |
+| no picture | Guest: 2 basic + 1 special event: 8 pts |  |  | ours |
+| no picture | Guest: 6 cards of one non-green colour: 6 pts |  |  | ours |
+| no picture | Guest: 7 unique cards: 7 pts |  |  | ours |
+| no picture | Guest: 9 common cards: 7 pts |  |  | ours |
+| no picture | Guest: 7 travelers: 7 pts |  |  | ours |
+| no picture | Guest: 3 berries left: 6 pts |  |  | ours |
+| no picture | Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded |  |  | ours |
+| no picture | Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned |  |  | ours |
+| no picture | Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned |  |  | ours |
+| no picture | Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) |  |  | ours |
+| no picture | Forest place I: 4 twigs |  |  | ours |
+| no picture | Forest place J: 2 twigs and 1 resin |  |  | ours |
+| no picture | Forest place K: copy any forest place |  |  | ours |
+| **FLOW** | Ours: city cards, 5 kinds | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: stations, 6 of 9 in play | 0 | tile, 1:1 (Flow 1:1) | ours |
+| no picture | Ours: parcels, 4 open |  |  | ours |
+| **FLOW** | Ours: the train | 0 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Ours: lamp posts, 3 for each player | 0 | token picture, 1:1 (Flow 1:1) | ours |
 
 ## x10: The misty wood box
 

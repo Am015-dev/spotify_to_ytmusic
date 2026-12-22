@@ -1,8 +1,66 @@
 {
  "ridge": {
   "about": "a shared climb of four steps, cairns, open skies, a bell with scarce songs",
-  "items": [["city cards, 6 kinds", 14, "card"], ["ledges, 8 of 12 in play", 12, "tile"], ["skies, 4 of 7 in play", 7, "none"], ["songs, players + 2 in play", 8, "none"]],
-  "rules": [["set-up: 2 ledges on each of 4 steps, 4 open skies, players + 2 songs", "off by default; on"], ["a climb is a turn, 1 step up, 2 ledges to pick from, paid with any goods", "a climb is a turn"], ["two climbs a season, the climber stays at Prepare", "two climbs a season"], ["cairns score 1, 1, 2, 2 and make the ledge 1 good cheaper", "the first on a ledge"], ["each player follows the sky of their own season", "skies"], ["the bell gives 4, 3, 2, 1 points and one song, then the climber slides home", "the bell"], ["no song left, no more climbing", "the bell"], ["solo rival stacks a cairn at each Prepare", "solo"], ["may be mixed with the other extra boxes", "10 computer games together with High Water"]],
+  "items": [
+   [
+    "city cards, 6 kinds",
+    14,
+    "card"
+   ],
+   [
+    "ledges, 8 of 12 in play",
+    12,
+    "tile"
+   ],
+   [
+    "skies, 4 of 7 in play",
+    7,
+    "none"
+   ],
+   [
+    "songs, players + 2 in play",
+    8,
+    "none"
+   ]
+  ],
+  "rules": [
+   [
+    "set-up: 2 ledges on each of 4 steps, 4 open skies, players + 2 songs",
+    "off by default; on"
+   ],
+   [
+    "a climb is a turn, 1 step up, 2 ledges to pick from, paid with any goods",
+    "a climb is a turn"
+   ],
+   [
+    "two climbs a season, the climber stays at Prepare",
+    "two climbs a season"
+   ],
+   [
+    "cairns score 1, 1, 2, 2 and make the ledge 1 good cheaper",
+    "the first on a ledge"
+   ],
+   [
+    "each player follows the sky of their own season",
+    "skies"
+   ],
+   [
+    "the bell gives 4, 3, 2, 1 points and one song, then the climber slides home",
+    "the bell"
+   ],
+   [
+    "no song left, no more climbing",
+    "the bell"
+   ],
+   [
+    "solo rival stacks a cairn at each Prepare",
+    "solo"
+   ],
+   [
+    "may be mixed with the other extra boxes",
+    "10 computer games together with High Water"
+   ]
+  ],
   "pics": {
    "rope_bridge": "a plank and rope bridge over a misty gorge between two cliffs, a small lantern on one post",
    "ledge_porter": "a stout bear porter in a blue cap carrying a tall rolled pack up a rocky path, walking stick in hand",
@@ -22,6 +80,158 @@
    "ledge_eagle_window": "a natural stone arch with a soaring eagle framed in it",
    "ledge_amber_vein": "a glowing vein of amber running through dark rock, a pickaxe leaning nearby",
    "ledge_warm_hut": "a snowy log hut with one bright window and a smoking chimney"
+  }
+ },
+ "fair": {
+  "about": "open contests for spare hand cards and a talent for every player",
+  "items": [
+   [
+    "city cards, 4 kinds",
+    10,
+    "card"
+   ],
+   [
+    "contests, 4 of 8 in play",
+    8,
+    "tile"
+   ],
+   [
+    "talents, keep 1 of 2",
+    8,
+    "none"
+   ]
+  ],
+  "rules": [
+   [
+    "set-up: 4 contests, everybody keeps 1 of 2 talents",
+    "off by default; on"
+   ],
+   [
+    "entering 1 hand card is a turn: its worth counts, the gift comes at once",
+    "entering is a turn"
+   ],
+   [
+    "a card that counts nothing cannot be entered",
+    "a card that counts nothing"
+   ],
+   [
+    "two entries a season, at most 3 cards at one contest",
+    "two entries a season"
+   ],
+   [
+    "best total 7 points, second 3, level totals share the higher prize",
+    "prizes"
+   ],
+   [
+    "each talent does what it says",
+    "Forager; Tinkerer; Show-off; Early Riser; Old Favourite; Collector; Crowd Pleaser"
+   ],
+   [
+    "solo rival adds 1 to 3 at every contest at each Prepare and takes prizes",
+    "solo"
+   ],
+   [
+    "may be mixed with the other extra boxes",
+    "9 computer games with all boxes"
+   ]
+  ],
+  "pics": {
+   "ribbon_loom": "a wooden loom strung with ribbons of many colours, balls of yarn in the grass, bunting above",
+   "toffee_toad": "a smiling toad in a red cap holding a big toffee apple on a stick",
+   "jury_bench": "three small animals of the jury sitting behind a wooden bench decorated with rosettes",
+   "pumpkin_boar": "a friendly boar carrying a large pumpkin on its back through a fair",
+   "contest_pie_table": "two steaming berry pies on a table with a red scalloped cloth",
+   "contest_tall_tower": "a wobbly tower of stacked twigs and planks with a red flag on top, a beetle looking up",
+   "contest_shiny_stone": "a polished shining stone on a red cushion between two plain pebbles",
+   "contest_snug_home": "a small model cottage with lit windows on a show table, a rosette beside it",
+   "contest_big_voice": "a little yellow bird singing loudly on a small stage with red curtains",
+   "contest_odd_find": "a show table with three curious finds: a curled shell, an old boot with a flower, a grinning wooden mask",
+   "contest_full_basket": "a woven basket overflowing with pumpkins, apples and plums",
+   "contest_bright_ribbon": "a ribbon pole with long coloured ribbons and a large red rosette"
+  }
+ },
+ "rails": {
+  "about": "one shared train on a ring of six stations, parcels to deliver, lamp posts",
+  "items": [
+   [
+    "city cards, 5 kinds",
+    13,
+    "card"
+   ],
+   [
+    "stations, 6 of 9 in play",
+    9,
+    "tile"
+   ],
+   [
+    "parcels, 4 open",
+    18,
+    "none"
+   ],
+   [
+    "the train",
+    1,
+    "token"
+   ],
+   [
+    "lamp posts, 3 for each player",
+    12,
+    "token"
+   ]
+  ],
+  "rules": [
+   [
+    "set-up: 6 stations in a ring, 4 open parcels, one train",
+    "off by default; on"
+   ],
+   [
+    "driving is a turn: 1 to 3 stations on, the driver uses the station",
+    "driving is a turn; station"
+   ],
+   [
+    "the first station is free, each further one costs any 1 good",
+    "the first station is free"
+   ],
+   [
+    "two drives a season",
+    "two drives a season"
+   ],
+   [
+    "the driver may take 1 open parcel, at most 2 in care",
+    "after the stop"
+   ],
+   [
+    "a parcel is delivered whoever drives, the thank-you is for its driver only",
+    "a parcel is delivered"
+   ],
+   [
+    "lamp post: any 2 goods, 2 points, 1 berry when a rival stops there, at most 3",
+    "lamp post"
+   ],
+   [
+    "solo rival drives 1 station and delivers the dearest open parcel at each Prepare",
+    "solo"
+   ],
+   [
+    "may be mixed with the other extra boxes",
+    "6 computer games with all boxes"
+   ]
+  ],
+  "pics": {
+   "signal_box": "a small wooden railway signal house on a tall base with glowing windows, a red signal arm beside narrow rails",
+   "stoker_shrew": "a shrew in a red headband shovelling into the round glowing furnace of a kettle-shaped engine",
+   "acorn_depot": "a round goods shed whose roof looks like an acorn cup, crates and acorns by its door",
+   "whistle_wren": "a small round wren in a blue cap blowing a brass whistle on a branch",
+   "platform_stork": "a tall stork in a blue cap checking a pocket watch on a stone platform, a tied parcel nearby",
+   "station_mossy_halt": "a tiny halt with a thick moss roof, a kettle-shaped engine with an acorn-cup roof pulling half a walnut shell",
+   "station_honey_bridge": "a honey-coloured arched bridge over a stream, the kettle engine crossing, a beehive hanging above",
+   "station_gravel_yard": "a gravel yard with two stone heaps, a small wooden crane and a loaded cart",
+   "station_amber_tunnel": "a hillside tunnel with glowing amber set in the rock and a headlamp coming out of the dark",
+   "station_reading_room": "a cosy waiting room open to the platform with bookshelves, a red armchair and a lamp",
+   "station_market_loop": "two striped market stalls inside a small loop of track with the kettle engine",
+   "station_orchard_stop": "a stop between two apple trees with a basket of apples and a blank wooden sign",
+   "station_view_point": "a lookout tower with a brass telescope on a curving mountain track",
+   "station_meadow_end": "the end of the rails in a meadow full of flowers, a red buffer and a blank sign"
   }
  }
 }
