@@ -380,7 +380,7 @@ function pendUI(ms, hl, acts) {
     case 'damage':
       ms.forEach(function (m) {
         if (m.t === 'taint') acts.push({ t: 'Take ' + d.dmg + ' corruption', s: 'now ' + G.F.taint + ' → ' + (G.F.taint + d.dmg) + ' of 12', cls: 'red', key: 'taint', f: function () { apply(m); } });
-        else acts.push({ t: m.c === 'random' ? 'A random hero' : CHARS[m.c].short + ' falls', s: m.c === 'random' ? 'cuts corruption by their level' : 'cuts ' + Math.min(d.dmg, CHARS[m.c].lv) + ' corruption', key: 'absorb-' + m.c, f: function () { apply(m); } });
+        else if (m.c === 'random' || CHARS[m.c]) acts.push({ t: m.c === 'random' ? 'A random hero' : CHARS[m.c].short + ' falls', s: m.c === 'random' ? 'cuts corruption by their level' : 'cuts ' + Math.min(d.dmg, CHARS[m.c].lv) + ' corruption', key: 'absorb-' + m.c, f: function () { apply(m); } });
       });
       return 'The Watch strikes: ' + d.dmg + ' corruption';
     case 'reveal': return regionPick(ms, 'to', hl, acts, 'Revealed: tap where the Relic is seen');

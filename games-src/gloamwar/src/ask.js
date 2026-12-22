@@ -13,7 +13,7 @@
   T2.kindOf = function (m) { return m.a === 'cult' ? 'raise' : m.a === 'dropt' ? 'skip' : old.kind(m); };
   T2.targets = function () {   // a lifted die: what a champion adds, and cards on the table it can end
     var tg = old.tg.call(T2), me = T2.me(); if (!G || G.pend || G.phase !== 'act' || T2.sel < 0 || T2.lamp || T2.from || !T2.myTurn() || SIMPLE.pending || T2.auto()) return tg; var f = G.dice[me][T2.sel];
-    validMoves(G).forEach(function (m) { if (m.t !== 'die' || m.i !== T2.sel || f === 'W' && m.as && m.as !== T2.as) return; if (m.a === 'cult' && tg.kind === 'raise' || m.a === 'dropt') { var L = SIMPLE.label({ m: m }); tg.btok.push({ m: m, w: L[0], s: L[1], ico: m.a === 'cult' ? 'army' : 'event' }); } });
+    validMoves(G).forEach(function (m) { if (m.t !== 'die' || m.i !== T2.sel || f === 'W' && m.as && m.as !== T2.as && !T2.all()) return; if (m.a === 'cult' && (tg.kind === 'raise' || T2.all()) || m.a === 'dropt') { var L = SIMPLE.label({ m: m }); tg.btok.push({ m: m, w: L[0], s: L[1], ico: m.a === 'cult' ? 'army' : 'event' }); } });
     return tg;
   };
   var sepx = function (d) { return d && d.cur && d.cur.o === 'sepx' ? d.cur : null; };

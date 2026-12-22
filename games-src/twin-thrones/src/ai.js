@@ -2,15 +2,17 @@
 (function () {
   var E = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./engine.js') : TT.E;
   var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./data.js') : TT;
-  var PRM = { cw1: 0.55, cw2: 0.1, cardv: 3.1, wv: 6.1, prod12: 2.05, prod3: 0.6, choice: 2.5, sci: 0.86, sci4: 5, sci1: 0.7, mil: 0.3, mil7: 14, sci5: 40, tok: 1.5, yel: 0.7, sellpen: 1.5, topk: 4, h3: 0.5, opp: 0.54 };
+  var PRM = { cw1: 0.55, cw2: 0.1, cardv: 3.1, wv: 6.1, prod12: 2.05, prod3: 0.6, choice: 2.5, sci: 0.86, sci4: 5, sci1: 0.7, mil: 0.3, mil7: 14, sci5: 40, tok: 1.5, yel: 0.7, sellpen: 1.5, topk: 4, h3: 0.5, opp: 0.54, blue: 0 };
+  // how a rival of the journey likes to win: a few weights changed while his move is chosen
+  var STYLES = { war: { mil: 2.2, mil7: 30 }, science: { sci: 4, sci1: 2.4, sci4: 12, tok: 3 }, wonders: { wv: 10 }, trade: { cw1: 0.8, yel: 2.2 }, civic: { blue: 0.5 } };
   function feat(G, p) {
-    var s = E.score(G, p).total, P = G.players[p], v = s + PRM.cw1 * Math.min(P.coins, 10) + PRM.cw2 * Math.max(0, P.coins - 10);
+    var sc0 = E.score(G, p), s = sc0.total + PRM.blue * sc0.blue, ns = G.rule && G.rule.noSudden, P = G.players[p], v = s + PRM.cw1 * Math.min(P.coins, 10) + PRM.cw2 * Math.max(0, P.coins - 10);
     v += PRM.cardv * P.cards.length + PRM.wv * E.builtWonders(G, p).length;
     var fp = E.fixedProd(G, p); for (var r in fp) v += (G.age >= 3 ? PRM.prod3 : PRM.prod12) * fp[r];
     v += PRM.choice * E.choiceProd(G, p).length;
-    var sc = E.sciCounts(G, p), d = Object.keys(sc).length; v += PRM.sci * d + (d >= 4 ? PRM.sci4 * (d - 3) : 0) + (d >= 5 ? PRM.sci5 : 0);
+    var sc = E.sciCounts(G, p), d = Object.keys(sc).length; v += PRM.sci * d + (d >= 4 && !ns ? PRM.sci4 * (d - 3) : 0) + (d >= 5 && !ns ? PRM.sci5 : 0);
     for (var k in sc) if (sc[k] === 1 && k !== 'law') v += PRM.sci1;
-    var dm = p === 0 ? G.mil : -G.mil; v += PRM.mil * dm + (dm >= 7 ? PRM.mil7 : 0);
+    var dm = p === 0 ? G.mil : -G.mil; v += PRM.mil * dm + (dm >= 7 && !ns ? PRM.mil7 : 0);
     v += PRM.tok * P.tokens.length; v += PRM.yel * E.count(G, p, 'yellow');
     return v;
   }
@@ -35,8 +37,16 @@
   }
   var SLIP = { easy: [0.6, 5], medium: [0.42, 4], normal: [0.1, 3] };
   // FIXED1: 'hint' = the greedy one-ply pick with no slips (the star you see with Hints on); Normal searches like Hard but slips, so a star-follower wins about half
-  function deep(level) { return level === 'hard' || level === 'normal'; }
-  function pick(G, level, rng) {
+  // a number is a finer level (journey): 0 to 10 looks one move ahead and slips less and less, 10 to 14 searches like Normal
+  function deep(level) { return level === 'hard' || level === 'normal' || level > 10; }
+  function slip(level) { return typeof level !== 'number' ? SLIP[level] : level > 10 ? [(14 - level) / 8, 3] : [0.95 * (1 - level / 10), 6]; }
+  function pick(G, level, rng, style) {
+    var st = STYLES[style], old = {}, k;
+    if (!st) return choose(G, level, rng);
+    for (k in st) { old[k] = PRM[k]; PRM[k] = st[k]; }
+    try { return choose(G, level, rng); } finally { for (k in old) PRM[k] = old[k]; }
+  }
+  function choose(G, level, rng) {
     var p = E.sideToAct(G), M = E.validMoves(G);
     if (!M.length) return null; if (M.length === 1) return M[0];
     if (G.phase === 'draft' && !G.pend.length) { var b = M[0], bv = -1e9; M.forEach(function (m) { var v = wval(m.w) + rng() * 0.3; if (v > bv) { bv = v; b = m; } }); return b; }
@@ -76,16 +86,16 @@
         if (worst < 1e9) sc[0] = (1 - PRM.h3) * sc[0] + PRM.h3 * (worst + dn[sc[1].i] * 0.5);
       });
       top.sort(function (a, b) { return b[0] - a[0]; });
-      var sh = SLIP[level]; if (sh && top.length > 1 && rng() < sh[0]) return top[1 + Math.floor(rng() * Math.min(sh[1], top.length - 1))][1];
+      var sh = slip(level); if (sh && top.length > 1 && rng() < sh[0]) return top[1 + Math.floor(rng() * Math.min(sh[1], top.length - 1))][1];
       return top[0][1];
     }
     if (!scored.length) return M[0];
     // W492: Easy and Normal slip like a human: sometimes they take a lesser move from their top few (Normal ~2 of 3 vs a sensible new player)
-    var sl = SLIP[level]; if (sl && scored.length > 1 && rng() < sl[0]) return scored[1 + Math.floor(rng() * Math.min(sl[1], scored.length - 1))][1];
+    var sl = slip(level); if (sl && scored.length > 1 && rng() < sl[0]) return scored[1 + Math.floor(rng() * Math.min(sl[1], scored.length - 1))][1];
     return scored[0][1];
   }
   // value of a move for p after its own follow-up choices (token / revive / burn) are settled; used to rate your move
   function value(G, m, p) { var g = tryApply(G, m); if (!g) return null; settle(g, p); return ev(g, p); }
-  var API = { SLIP: SLIP, pick: pick, ev: ev, wval: wval, PRM: PRM, value: value };
+  var API = { SLIP: SLIP, STYLES: STYLES, pick: pick, ev: ev, wval: wval, PRM: PRM, value: value };
   if (typeof module !== 'undefined') module.exports = API; else TT.AI = API;
 })();
