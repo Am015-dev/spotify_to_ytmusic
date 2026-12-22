@@ -584,7 +584,7 @@
   function evTurn() { var e = G.evn, h = G.hs[e.who], r = h && myRel(h); if (h) e.rr = r.length ? r[ri(r.length)] : null; }   // one card draws a relic of yours before you choose
   function evNext() {
     var e = G.evn; if (e.sub) return; if (e.start) { if (e.phase !== 2) return; e.who++; if (e.who < e.bl.length) { bless(); return; } e.res = e.out.join(' ') || 'Good luck.'; return; }
-    if (!e.act) return; e.act = 0; e.who++; while (e.who < G.hs.length && G.hs[e.who].dead) e.who++; if (e.who >= G.hs.length || e.nx || D.EVENTS[e.id].party) e.res = e.out.join(' ') || 'Nothing changed.'; else evTurn();
+    if (!e.act) return; e.act = 0; e.who++; while (e.who < G.hs.length && G.hs[e.who].dead) e.who++; if (e.who >= G.hs.length || e.nx || D.EVENTS[e.id].party) e.res = e.out.join(' ') || (e.nx ? { fly: 'Take any higher room.', shop: 'The wares are on the table.' }[e.nx] || 'They draw their blades.' : 'Nothing changed.'); else evTurn();
   }
   function bless() { var e = G.evn, b = D.BLESS[e.bl[e.who]], s; e.phase = 1; s = grant(e.who, b.red.do); if (s) e.out.push(s); }   // the red gift first, then one of three
   function evOpts() {

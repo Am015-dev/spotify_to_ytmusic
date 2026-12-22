@@ -274,7 +274,7 @@ playEvents = function (evs, byAI) {
   if (SIMPLE.active()) evs.forEach(function (e) {
     if (e.k === 'round') SIMPLE.onRound(e);
     if (e.k === 'hunt' && e.rolls && e.rolls.length && !SIMPLE.pending) { SIMPLE.hunt = { e: e, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }
-    if (e.k === 'tile' && e.why === 'road' && !SIMPLE.pending && !(window.FG && FG.on())) { SIMPLE.hunt = { e: { k: 'hunt', rolls: [], need: 0, hits: 1, road: 1 }, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }   // the Furnace Road: a tile at every step, no dice
+    if (e.k === 'tile' && e.why === 'road' && !SIMPLE.pending) { SIMPLE.hunt = { e: { k: 'hunt', rolls: [], need: 0, hits: 1, road: 1 }, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }   // the Furnace Road: a tile at every step, no dice
     if (e.k === 'tile' && SIMPLE.hunt && SIMPLE.pending === 'hunt') { SIMPLE.hunt.dmg = e.dmg; SIMPLE.hunt.tile = tileName(e.t); SIMPLE.hunt.t = e.t; SIMPLE.hunt.bag = [G.pool.length + 1, G.pool.concat([e.t]).filter(function (x) { return x.v === 3; }).length]; }
   });
   return _gwPlay(evs, byAI);

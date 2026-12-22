@@ -25,7 +25,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(e.message));
     pg.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errs.push(m.text()); });
-    await pg.goto(base + 'emberclimb.html?anim=0');
+    await pg.goto(base + 'emberclimb.html?anim=0' + (process.env.LOOK ? '&look=tavern' : ''));
     await pg.waitForSelector('#title');
     const at = async (x, y) => { if (touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); await sleep(80); };
     const tapEl = async el => { const b = await el.boundingBox(); await at(b.x + b.width / 2, b.y + b.height / 2); };

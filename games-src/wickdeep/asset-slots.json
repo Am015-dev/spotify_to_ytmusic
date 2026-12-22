@@ -12,7 +12,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The hero Wickwarden, front line: hauls foes in, hurts them with the shield, a candle-abbey adventurer",
+"shows": "The hero Wickwarden, front line: pulls foes in, pins them, holds the line, a candle-abbey adventurer",
 "where": "hero token on the board, hero portraits in the party bar and screens",
 "batch": 1
 },
@@ -42,7 +42,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The hero Ratcatcher, breaks and builds cover, poison, pet ferrets, a candle-abbey adventurer",
+"shows": "The hero Ratcatcher, up close: breaks obstacles, stuns, blows things up, a candle-abbey adventurer",
 "where": "hero token on the board, hero portraits in the party bar and screens",
 "batch": 1
 },
@@ -60,66 +60,6 @@
 "shows": "The hero Lamplighter, commander: sends friends, turns foes, heals, a candle-abbey adventurer",
 "where": "hero token on the board, hero portraits in the party bar and screens",
 "batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "sum-ferret",
-"group": "summon",
-"file": "sum-ferret.webp",
-"target": "games-src/wickdeep/art/own/sum-ferret.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "Ferret, a summoned creature",
-"where": "summon or ally token on the board",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "sum-ferret2",
-"group": "summon",
-"file": "sum-ferret2.webp",
-"target": "games-src/wickdeep/art/own/sum-ferret2.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "Ferret Pack, a summoned creature",
-"where": "summon or ally token on the board",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "sum-ratswarm",
-"group": "summon",
-"file": "sum-ratswarm.webp",
-"target": "games-src/wickdeep/art/own/sum-ratswarm.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "Rat Swarm, a summoned creature",
-"where": "summon or ally token on the board",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "sum-ratking",
-"group": "summon",
-"file": "sum-ratking.webp",
-"target": "games-src/wickdeep/art/own/sum-ratking.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "Rat King, a summoned creature",
-"where": "summon or ally token on the board",
-"batch": 2
 },
 {
 "slug": "wickdeep",
@@ -177,24 +117,9 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Mire Rat: Fast and weak. Comes in packs.",
+"shows": "The monster Mire Rat: Quick and weak. Comes in packs and steals coins.",
 "where": "monster token on the board, monster info card",
 "batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "mon-bat",
-"group": "monster",
-"file": "mon-bat.webp",
-"target": "games-src/wickdeep/art/own/mon-bat.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Bell Bat: Flies over traps and walls of foes.",
-"where": "monster token on the board, monster info card",
-"batch": 2
 },
 {
 "slug": "wickdeep",
@@ -207,142 +132,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Loom Spider: Its bite poisons.",
-"where": "monster token on the board, monster info card",
-"batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "mon-ooze",
-"group": "monster",
-"file": "mon-ooze.webp",
-"target": "games-src/wickdeep/art/own/mon-ooze.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Ink Ooze: Slow, tough, soaks up hits.",
-"where": "monster token on the board, monster info card",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "mon-hush",
-"group": "monster",
-"file": "mon-hush.webp",
-"target": "games-src/wickdeep/art/own/mon-hush.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Hush: A floating silence. Muddles from afar.",
-"where": "monster token on the board, monster info card",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "mon-monk",
-"group": "monster",
-"file": "mon-monk.webp",
-"target": "games-src/wickdeep/art/own/mon-monk.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Drowned Monk: Throws brine from range.",
-"where": "monster token on the board, monster info card",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "mon-wight",
-"group": "monster",
-"file": "mon-wight.webp",
-"target": "games-src/wickdeep/art/own/mon-wight.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Tallow Wight: A body of old candle wax. Hits hard.",
-"where": "monster token on the board, monster info card",
-"batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "mon-ogre",
-"group": "monster",
-"file": "mon-ogre.webp",
-"target": "games-src/wickdeep/art/own/mon-ogre.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Quarry Ogre: Huge. Keep away from its fists.",
-"where": "monster token on the board, monster info card",
-"batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "mon-crab",
-"group": "monster",
-"file": "mon-crab.webp",
-"target": "games-src/wickdeep/art/own/mon-crab.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Brine Crab: Hard shell: shield 2.",
-"where": "monster token on the board, monster info card",
-"batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "mon-hound",
-"group": "monster",
-"file": "mon-hound.webp",
-"target": "games-src/wickdeep/art/own/mon-hound.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Bilge Hound: Runs you down.",
-"where": "monster token on the board, monster info card",
-"batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "mon-mimic",
-"group": "monster",
-"file": "mon-mimic.webp",
-"target": "games-src/wickdeep/art/own/mon-mimic.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Lid Biter: A chest with teeth. Bites back.",
-"where": "monster token on the board, monster info card",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "mon-ghoul",
-"group": "monster",
-"file": "mon-ghoul.webp",
-"target": "games-src/wickdeep/art/own/mon-ghoul.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Chain Ghoul: Covered in chains: hits back for 1.",
+"shows": "The monster Loom Spider: Leaps, and every bite poisons. Worse with friends beside you.",
 "where": "monster token on the board, monster info card",
 "batch": 1
 },
@@ -357,24 +147,9 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Saltknife: A smuggler with a salt-crusted blade.",
+"shows": "The monster Saltknife: A smuggler: throws from range and leaves traps.",
 "where": "monster token on the board, monster info card",
 "batch": 1
-},
-{
-"slug": "wickdeep",
-"stem": "mon-archer",
-"group": "monster",
-"file": "mon-archer.webp",
-"target": "games-src/wickdeep/art/own/mon-archer.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Wax Archer: Shoots from far away.",
-"where": "monster token on the board, monster info card",
-"batch": 2
 },
 {
 "slug": "wickdeep",
@@ -387,7 +162,82 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Ash Acolyte: Burns you from range.",
+"shows": "The monster Ash Acolyte: Burns and curses, close up and from range. Drinks back what it hurts.",
+"where": "monster token on the board, monster info card",
+"batch": 2
+},
+{
+"slug": "wickdeep",
+"stem": "mon-hush",
+"group": "monster",
+"file": "mon-hush.webp",
+"target": "games-src/wickdeep/art/own/mon-hush.webp",
+"w": 256,
+"h": 256,
+"transparent": false,
+"fit": "",
+"pos": "",
+"shows": "The monster Hush: A small floating silence. Slow, poisons from range.",
+"where": "monster token on the board, monster info card",
+"batch": 2
+},
+{
+"slug": "wickdeep",
+"stem": "mon-bat",
+"group": "monster",
+"file": "mon-bat.webp",
+"target": "games-src/wickdeep/art/own/mon-bat.webp",
+"w": 256,
+"h": 256,
+"transparent": false,
+"fit": "",
+"pos": "",
+"shows": "The monster Bell Bat: Shrieks from range: every hit muddles.",
+"where": "monster token on the board, monster info card",
+"batch": 2
+},
+{
+"slug": "wickdeep",
+"stem": "mon-ooze",
+"group": "monster",
+"file": "mon-ooze.webp",
+"target": "games-src/wickdeep/art/own/mon-ooze.webp",
+"w": 256,
+"h": 256,
+"transparent": false,
+"fit": "",
+"pos": "",
+"shows": "The monster Ink Ooze: Slow and shielded. Spits, and sometimes needs no reach at all.",
+"where": "monster token on the board, monster info card",
+"batch": 1
+},
+{
+"slug": "wickdeep",
+"stem": "mon-ghoul",
+"group": "monster",
+"file": "mon-ghoul.webp",
+"target": "games-src/wickdeep/art/own/mon-ghoul.webp",
+"w": 256,
+"h": 256,
+"transparent": false,
+"fit": "",
+"pos": "",
+"shows": "The monster Chain Ghoul: Bursts when it falls: 1 damage to everybody next to it.",
+"where": "monster token on the board, monster info card",
+"batch": 1
+},
+{
+"slug": "wickdeep",
+"stem": "mon-mother",
+"group": "monster",
+"file": "mon-mother.webp",
+"target": "games-src/wickdeep/art/own/mon-mother.webp",
+"w": 256,
+"h": 256,
+"transparent": false,
+"fit": "",
+"pos": "",
+"shows": "The monster Rat Mother: Swollen. Bursts when it falls and hurts everybody next to it.",
 "where": "monster token on the board, monster info card",
 "batch": 2
 },
@@ -402,69 +252,54 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Tide Thrall: Sea-soaked guard: shield 1.",
+"shows": "The monster Tide Thrall: Fast and strong. Uses up every element you leave in the air.",
 "where": "monster token on the board, monster info card",
-"batch": 2
+"batch": 1
 },
 {
 "slug": "wickdeep",
-"stem": "mon-nun",
+"stem": "mon-wight",
 "group": "monster",
-"file": "mon-nun.webp",
-"target": "games-src/wickdeep/art/own/mon-nun.webp",
+"file": "mon-wight.webp",
+"target": "games-src/wickdeep/art/own/mon-wight.webp",
 "w": 256,
 "h": 256,
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Wick Nun: Healer: mends the most hurt monster near her. Kill her first.",
+"shows": "The monster Tallow Wight: A body of old candle wax. Slow, hits hard.",
 "where": "monster token on the board, monster info card",
-"batch": 2
+"batch": 1
 },
 {
 "slug": "wickdeep",
-"stem": "mon-mother",
+"stem": "mon-monk",
 "group": "monster",
-"file": "mon-mother.webp",
-"target": "games-src/wickdeep/art/own/mon-mother.webp",
+"file": "mon-monk.webp",
+"target": "games-src/wickdeep/art/own/mon-monk.webp",
 "w": 256,
 "h": 256,
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Rat Mother: Summoner: calls new Mire Rats every few turns.",
+"shows": "The monster Drowned Monk: Hard to hurt, throws brine from range.",
 "where": "monster token on the board, monster info card",
 "batch": 2
 },
 {
 "slug": "wickdeep",
-"stem": "mon-mole",
+"stem": "mon-ogre",
 "group": "monster",
-"file": "mon-mole.webp",
-"target": "games-src/wickdeep/art/own/mon-mole.webp",
+"file": "mon-ogre.webp",
+"target": "games-src/wickdeep/art/own/mon-ogre.webp",
 "w": 256,
 "h": 256,
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The monster Grave Mole: Burrower: tunnels under rocks and traps, pops up next to you.",
+"shows": "The monster Quarry Ogre: Stone skin. Slow, and its big blows cost it blood.",
 "where": "monster token on the board, monster info card",
-"batch": 2
-},
-{
-"slug": "wickdeep",
-"stem": "mon-lancer",
-"group": "monster",
-"file": "mon-lancer.webp",
-"target": "games-src/wickdeep/art/own/mon-lancer.webp",
-"w": 256,
-"h": 256,
-"transparent": false,
-"fit": "",
-"pos": "",
-"shows": "The monster Bell Lancer: Pierce 2: its spear goes through shields. Shield 1.",
-"where": "monster token on the board, monster info card",
-"batch": 2
+"batch": 1
 },
 {
 "slug": "wickdeep",
@@ -477,7 +312,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The boss Wax Matron: Mother of the tallow dead., huge and menacing",
+"shows": "The boss Wax Matron: Mother of the tallow dead. A hard crust of wax., huge and menacing",
 "where": "boss token on the board, boss intro",
 "batch": 1
 },
@@ -492,7 +327,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The boss Knell Engine: A bell machine. Never moves., huge and menacing",
+"shows": "The boss Knell Engine: A bell machine. Never moves, and mends itself., huge and menacing",
 "where": "boss token on the board, boss intro",
 "batch": 1
 },
@@ -507,7 +342,7 @@
 "transparent": false,
 "fit": "",
 "pos": "",
-"shows": "The boss Drowned Abbot: He leads the drowned choir., huge and menacing",
+"shows": "The boss Drowned Abbot: He leads the drowned choir. His dead do not stay down., huge and menacing",
 "where": "boss token on the board, boss intro",
 "batch": 1
 },
@@ -537,7 +372,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Tallow Helm (head gear: Shield 1 this round)",
+"shows": "The item Polished Lens (head gear: Your whole attack draws two, best counts)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -552,7 +387,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Lantern Hood (head gear: +1 range on your next attack)",
+"shows": "The item Bell-Iron Cap (head gear: A x2 card drawn against you counts as +0)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -567,7 +402,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Bell-Iron Cap (head gear: Shield 3 this round)",
+"shows": "The item Deepmail (body gear: Shield 1 this round)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -582,7 +417,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Waxed Coat (body gear: Shield 1 this round)",
+"shows": "The item Waxed Coat (body gear: When attacked: they draw two, worse counts, and you have Shield 1)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -597,7 +432,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Thornleather (body gear: Retaliate 1 this round)",
+"shows": "The item Wading Boots (legs gear: +1 on one move)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -612,7 +447,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Deepmail (body gear: Shield 2 this round)",
+"shows": "The item Frog Boots (legs gear: Your whole move is a jump)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -627,7 +462,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Ratskin Boots (legs gear: +1 move on your next move)",
+"shows": "The item Small Buckler (hand gear: When hurt by an attack: Shield 1 against it)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -642,7 +477,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Wading Boots (legs gear: +2 move on your next move)",
+"shows": "The item Stun Bell (hand gear: A ranged attack also stuns one foe)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -657,7 +492,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Spring Greaves (legs gear: +2 move on your next move)",
+"shows": "The item Rusty Shiv (hand gear: A melee attack also poisons one foe)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -672,7 +507,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Rusty Shiv (hand gear: +1 on your next attack)",
+"shows": "The item Boat Hook (hand gear: A melee attack on one foe reaches 2 hexes)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -687,7 +522,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Hook Blade (hand gear: Next attack draws two, best counts)",
+"shows": "The item Hot Broth (small gear: Heal yourself 3)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -702,7 +537,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Bell Hammer (hand gear: +2 on your next attack)",
+"shows": "The item Smelling Salts (small gear: Take one played card back into your hand)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -717,7 +552,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Small Buckler (hand gear: Shield 1 this round)",
+"shows": "The item Lamp Spirit (small gear: +1 on your whole attack)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 3
 },
@@ -732,7 +567,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Salt Pike (two gear: +2 on your next attack)",
+"shows": "The item Jar of Weather (small gear: Call any one element)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -747,7 +582,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Wick Crossbow (two gear: +2 range on your next attack)",
+"shows": "The item Saint’s Medal (head gear: Heal yourself 1)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -762,7 +597,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Minor Tonic (small gear: Heal 3 now)",
+"shows": "The item Weather Cloak (body gear: Use up any element: +1 on your whole attack)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -777,7 +612,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Stamina Tea (small gear: Take 2 played cards back)",
+"shows": "The item Old Slippers (legs gear: Your plain Move 2 is a Move 3)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -792,7 +627,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Strength Draught (small gear: Become Strong)",
+"shows": "The item Cellar Axe (hand gear: A melee attack on one foe hits two hexes side by side)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -807,7 +642,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Cure Salve (small gear: Cure poison and wounds, heal 1)",
+"shows": "The item Tallow Doll (hand gear: A ranged attack also curses one foe)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -822,7 +657,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Fire Flask (small gear: Make Fire strong)",
+"shows": "The item Pepper Pot (small gear: An attack also stuns one foe)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -837,7 +672,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Lamp Oil (small gear: Make Light strong)",
+"shows": "The item Lantern Hood (head gear: +1 range on your whole ranged attack)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -852,7 +687,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Greater Tonic (small gear: Heal 5 now)",
+"shows": "The item Thornleather (body gear: When hurt by an attack: Shield 2 against it, and it hurts them for 2)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -867,7 +702,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Whetstone (small gear: +1 on your next attack)",
+"shows": "The item Spring Greaves (legs gear: +2 on one move)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -882,7 +717,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Smoke Pellet (small gear: Become Hidden)",
+"shows": "The item Bottle of Trouble (hand gear: A ranged attack on one foe hits three hexes)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -897,7 +732,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Brine Shield (hand gear: Shield 2 this round)",
+"shows": "The item Rope and Hook (hand gear: A ranged attack also pulls one foe 2)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -912,7 +747,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Night Cloak (body gear: Become Hidden)",
+"shows": "The item Acorn on a String (small gear: Bless yourself or a friend within 5)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -927,7 +762,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Crown of Wicks (head gear: Next attack draws two, best counts)",
+"shows": "The item Wrong-Way Compass (small gear: Walk a foe within 3 up to 2 hexes)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -942,7 +777,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Tidewalkers (legs gear: +3 move on your next move)",
+"shows": "The item Moth-Eaten Blanket (body gear: Foes choose their target as if your number were 99)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -957,7 +792,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Grand Stamina Tea (small gear: Take 3 played cards back)",
+"shows": "The item Cellar Door (hand gear: When hurt by an attack: Shield 2 against it)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -972,7 +807,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Abbey Relic (two gear: +3 on your next attack)",
+"shows": "The item Second Hand (small gear: End of your turn: play one more card from your hand, its bottom half)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -987,7 +822,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Lancet Spike (hand gear: Pierce 2 on your next attack)",
+"shows": "The item Iron Thumb (small gear: Get Strong)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -1002,7 +837,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Viper Fang (hand gear: Your next attack poisons)",
+"shows": "The item Kind Locket (small gear: Heal 3, you or a friend within 5)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -1017,7 +852,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Barbed Hook (hand gear: Your next attack wounds)",
+"shows": "The item Lucky Horseshoe (small gear: When hurt by an attack: Shield 4 against it)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -1032,7 +867,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Stun Bell (small gear: Your next attack stuns)",
+"shows": "The item Barbed Hook (hand gear: Your whole attack also wounds)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -1047,7 +882,7 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Snare Net (small gear: Your next attack pins the foe in place)",
+"shows": "The item Foreman’s Coat (body gear: A friend next to you attacks for 2)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
 },
@@ -1062,249 +897,9 @@
 "transparent": true,
 "fit": "",
 "pos": "",
-"shows": "The item Fog Lantern (head gear: Your next attack muddles)",
+"shows": "The item Firecracker Heels (legs gear: +1 on one move, and it is a jump)",
 "where": "item icon in the shop, the hero sheet and loot",
 "batch": 4
-},
-{
-"slug": "wickdeep",
-"stem": "item-i37",
-"group": "item",
-"file": "item-i37.webp",
-"target": "games-src/wickdeep/art/own/item-i37.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Ram Gauntlet (hand gear: Your next attack pushes 2)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 4
-},
-{
-"slug": "wickdeep",
-"stem": "item-i38",
-"group": "item",
-"file": "item-i38.webp",
-"target": "games-src/wickdeep/art/own/item-i38.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Candle of Grace (small gear: Shuffle a bless card into your deck)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 4
-},
-{
-"slug": "wickdeep",
-"stem": "item-i39",
-"group": "item",
-"file": "item-i39.webp",
-"target": "games-src/wickdeep/art/own/item-i39.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Saint’s Censer (body gear: Shuffle a bless card into your deck)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i40",
-"group": "item",
-"file": "item-i40.webp",
-"target": "games-src/wickdeep/art/own/item-i40.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Earth Charm (small gear: Make Earth strong)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i41",
-"group": "item",
-"file": "item-i41.webp",
-"target": "games-src/wickdeep/art/own/item-i41.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Frost Vial (small gear: Make Frost strong)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i42",
-"group": "item",
-"file": "item-i42.webp",
-"target": "games-src/wickdeep/art/own/item-i42.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Wind Whistle (small gear: Make Wind strong)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i43",
-"group": "item",
-"file": "item-i43.webp",
-"target": "games-src/wickdeep/art/own/item-i43.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Ember Flask (small gear: Heal 2 now. 3 charges)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i44",
-"group": "item",
-"file": "item-i44.webp",
-"target": "games-src/wickdeep/art/own/item-i44.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Chalk Ward (body gear: When hit: take no damage from it)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i45",
-"group": "item",
-"file": "item-i45.webp",
-"target": "games-src/wickdeep/art/own/item-i45.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Oiled Lantern (hand gear: +1 on your next attack. 3 charges)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i46",
-"group": "item",
-"file": "item-i46.webp",
-"target": "games-src/wickdeep/art/own/item-i46.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Rope and Hook (hand gear: Your next attack pulls 2)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i47",
-"group": "item",
-"file": "item-i47.webp",
-"target": "games-src/wickdeep/art/own/item-i47.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Magpie Gloves (hand gear: Take every coin within 2)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i48",
-"group": "item",
-"file": "item-i48.webp",
-"target": "games-src/wickdeep/art/own/item-i48.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Frog Boots (legs gear: Your next move is a jump)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i49",
-"group": "item",
-"file": "item-i49.webp",
-"target": "games-src/wickdeep/art/own/item-i49.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Salt Circle (small gear: Take all curse cards out of your deck)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i50",
-"group": "item",
-"file": "item-i50.webp",
-"target": "games-src/wickdeep/art/own/item-i50.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Wick Trimmer (small gear: Ready all your spent items)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i51",
-"group": "item",
-"file": "item-i51.webp",
-"target": "games-src/wickdeep/art/own/item-i51.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Bell Mask (head gear: Next attack draws two, best counts. 2 charges)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
-},
-{
-"slug": "wickdeep",
-"stem": "item-i52",
-"group": "item",
-"file": "item-i52.webp",
-"target": "games-src/wickdeep/art/own/item-i52.webp",
-"w": 256,
-"h": 256,
-"transparent": true,
-"fit": "",
-"pos": "",
-"shows": "The item Ferry Pole (two gear: Your next attack pushes 3)",
-"where": "item icon in the shop, the hero sheet and loot",
-"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1649,7 +1244,7 @@
 "pos": "",
 "shows": "A pile of fallen rocks",
 "where": "board prop drawn on its hex (rounded plaque)",
-"batch": 5
+"batch": 4
 },
 {
 "slug": "wickdeep",
@@ -1664,7 +1259,7 @@
 "pos": "",
 "shows": "A broken stone pillar stump",
 "where": "board prop drawn on its hex (rounded plaque)",
-"batch": 5
+"batch": 4
 },
 {
 "slug": "wickdeep",
@@ -1889,7 +1484,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a heavy cudgel swung at a wax ghoul",
 "where": "painted picture on melee ability cards (replaces card picture \"borrow\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1904,7 +1499,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (earth cards): falling rocks from a cave roof",
 "where": "painted picture on earth ability cards (replaces card picture \"boulder\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1919,7 +1514,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (stn cards): a raised lantern driving back shadows",
 "where": "painted picture on stn ability cards (replaces card picture \"boulderitem\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1934,7 +1529,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a duellist lunging with a thin blade",
 "where": "painted picture on melee ability cards (replaces card picture \"buzzsaw\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1949,7 +1544,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (dark cards): a cloak melting into darkness",
 "where": "painted picture on dark ability cards (replaces card picture \"cloak\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1964,7 +1559,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a raised lantern driving back shadows",
 "where": "painted picture on light ability cards (replaces card picture \"courage\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1979,7 +1574,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a mace cracking a stone shield",
 "where": "painted picture on melee ability cards (replaces card picture \"cudgel\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -1994,7 +1589,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ranged cards): an arrow loosed down a candlelit corridor",
 "where": "painted picture on ranged ability cards (replaces card picture \"dart\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2009,7 +1604,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (dark cards): a figure vanishing in smoke",
 "where": "painted picture on dark ability cards (replaces card picture \"dread\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2024,7 +1619,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a blessing of warm light",
 "where": "painted picture on light ability cards (replaces card picture \"favor\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2039,7 +1634,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (poi cards): a green poison vial cracked open",
 "where": "painted picture on poi ability cards (replaces card picture \"fizz\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2054,7 +1649,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (move cards): quick boots on wet stone",
 "where": "painted picture on move ability cards (replaces card picture \"flipflops\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2069,7 +1664,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ice cards): frost spreading over a font",
 "where": "painted picture on ice ability cards (replaces card picture \"frosty\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2084,7 +1679,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (area cards): a ring of fire bursting across flagstones",
 "where": "painted picture on area ability cards (replaces card picture \"furious\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2099,7 +1694,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (str cards): a giant fist flexing",
 "where": "painted picture on str ability cards (replaces card picture \"gargantuan\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2114,7 +1709,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a halberd sweeping low",
 "where": "painted picture on melee ability cards (replaces card picture \"halberd\")",
-"batch": 6
+"batch": 5
 },
 {
 "slug": "wickdeep",
@@ -2264,7 +1859,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (shield cards): a big wall shield braced",
 "where": "painted picture on shield ability cards (replaces card picture \"jerkin\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2279,7 +1874,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (retal cards): spiked knee guards",
 "where": "painted picture on retal ability cards (replaces card picture \"kneecaps\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2294,7 +1889,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (move cards): sandals splashing through a flooded hall",
 "where": "painted picture on move ability cards (replaces card picture \"kneepads\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2309,7 +1904,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a candle held high",
 "where": "painted picture on light ability cards (replaces card picture \"l1\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2324,7 +1919,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a ring that turns back time",
 "where": "painted picture on pers ability cards (replaces card picture \"l5\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2339,7 +1934,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (str cards): a roar of courage",
 "where": "painted picture on str ability cards (replaces card picture \"l6\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2354,7 +1949,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (light cards): a brave knight lit from above",
 "where": "painted picture on light ability cards (replaces card picture \"lantern\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2369,7 +1964,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (move cards): a sprint up stairs",
 "where": "painted picture on move ability cards (replaces card picture \"leggings\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2384,7 +1979,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ranged cards): a thrown dart glinting in lamplight",
 "where": "painted picture on ranged ability cards (replaces card picture \"longbow\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2399,7 +1994,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a hat with a lucky feather",
 "where": "painted picture on pers ability cards (replaces card picture \"loophole\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2414,7 +2009,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a war hammer striking sparks",
 "where": "painted picture on melee ability cards (replaces card picture \"mace\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2429,7 +2024,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ice cards): a silver moon blade cold as ice",
 "where": "painted picture on ice ability cards (replaces card picture \"moonsilver\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2444,7 +2039,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (heal cards): holy water poured on a wound",
 "where": "painted picture on heal ability cards (replaces card picture \"notmine\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2459,7 +2054,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (summon cards): a parrot on a shoulder",
 "where": "painted picture on summon ability cards (replaces card picture \"parrot\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2474,7 +2069,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (loot cards): a coin purse",
 "where": "painted picture on loot ability cards (replaces card picture \"pile\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2489,7 +2084,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a knife fight in a narrow cell",
 "where": "painted picture on melee ability cards (replaces card picture \"pole\")",
-"batch": 7
+"batch": 6
 },
 {
 "slug": "wickdeep",
@@ -2639,7 +2234,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (earth cards): a boulder rolling",
 "where": "painted picture on earth ability cards (replaces card picture \"stompy\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2654,7 +2249,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (shield cards): a moon-silver buckler",
 "where": "painted picture on shield ability cards (replaces card picture \"swash\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2669,7 +2264,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (melee cards): a war hammer striking sparks",
 "where": "painted picture on melee ability cards (replaces card picture \"tapsword\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2684,7 +2279,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (inv cards): a thief in the shadows",
 "where": "painted picture on inv ability cards (replaces card picture \"thief\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2699,7 +2294,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a sealed scroll",
 "where": "painted picture on pers ability cards (replaces card picture \"undoring\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2714,7 +2309,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (dark cards): dread eyes in the dark",
 "where": "painted picture on dark ability cards (replaces card picture \"vanish\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2729,7 +2324,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (shield cards): a swashbuckler parrying",
 "where": "painted picture on shield ability cards (replaces card picture \"wallshield\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2744,7 +2339,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (heal cards): a bandaged hand",
 "where": "painted picture on heal ability cards (replaces card picture \"water\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2759,7 +2354,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (ranged cards): a burning arrow arcing over water",
 "where": "painted picture on ranged ability cards (replaces card picture \"wildfire\")",
-"batch": 8
+"batch": 7
 },
 {
 "slug": "wickdeep",
@@ -2774,7 +2369,7 @@
 "pos": "50% 50%",
 "shows": "Ability card art (pers cards): a loophole in a contract",
 "where": "painted picture on pers ability cards (replaces card picture \"zaphat\")",
-"batch": 8
+"batch": 7
 }
 ]
 }

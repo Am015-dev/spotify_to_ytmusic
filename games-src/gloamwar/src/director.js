@@ -10,7 +10,7 @@ var DIR = { log: [], q: [], cur: null, waiting: null, mine: null, cap: '', off: 
 DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
 DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
 DIR.auto = function (s) {   // ms a rested move stays by itself, longer for longer words; 0 = until your tap (Speed: Your tap, and the first game's stages)
-  var m = PACE.mode(); if (T2.bagHeld()) return m === 'fast' ? 4000 : 0; if (m === 'tap') return 0; if (T2.bs && s && (s.battle2 || s.kind === 'result')) return m === 'fast' ? 900 : s.battle2 ? 1500 : 1700; if (window.FG && FG.on()) return 0; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
+  var m = PACE.mode(); if (T2.bagHeld()) return m === 'fast' ? 4000 : 0; if (m === 'tap') return 0; if (T2.bs && s && (s.battle2 || s.kind === 'result')) return m === 'fast' ? 900 : s.battle2 ? 1500 : 1700; var n = String((s && s.cap) || '').length + String((s && s.note) || '').length + (s && s.card && CARD[s.card] ? CARD[s.card].text.length : 0);
   return (m === 'fast' ? 1500 : 1900) + n * (m === 'fast' ? 12 : 30) + (s && s.side === T2.me() && !s.roll ? 700 : 0);
 };
 DIR.ms = function (x) { return Math.max(1, x / DIR.clock); };
@@ -244,7 +244,7 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
     if (!human(sideToAct(G)) && !SIMPLE.pending) { DIR.settle(); return; }
     DIR.closeStretch(); DIR.userCam = false; DIR.homing = true; document.body.classList.remove('dirshot');
     if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) step();   // the rival is done but the table still holds: let the turn come to you
-    DIR.setCap(''); var hr = DIR.homeRids(), cam = DIR.on() && !DIR.dec && !(hr.length && hr.every(function (r) { return DIR.where(r) !== 'off'; }) && !(window.PH && PH.on && !PH.wide() && !PH.whole && !FG.on() && MV.k < PH.read() * .78)) && DIR.homeCam();   // a phone that zoomed out for a far move comes back to a zoom you can read
+    DIR.setCap(''); var hr = DIR.homeRids(), cam = DIR.on() && !DIR.dec && !(hr.length && hr.every(function (r) { return DIR.where(r) !== 'off'; }) && !(window.PH && PH.on && !PH.wide() && !PH.whole && MV.k < PH.read() * .78)) && DIR.homeCam();   // a phone that zoomed out for a far move comes back to a zoom you can read
     var end = function () { DIR.homing = false; DIR.homeK = MV.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); };
     if (cam) DIR.glide(cam, 420, 'home', end); else end();
   }, DIR.ms(140));
@@ -286,7 +286,7 @@ DIR.stage = function (m, byAI, auto) {
     var V = DIR.view(); if (rids.every(function (r) { return DIR.where(r, V) !== 'off'; })) { DIR.mine = { cap: p.cap, note: p.note, rids: rids }; return false; }
   }
   var to = p.moves.length ? p.moves[p.moves.length - 1].to : (m && (m.to || m.rid)) || rids[rids.length - 1];
-  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, note: side === 'D' && T2.me() === 'D' && p.hunt && !FG.on() ? '' : p.note, card: p.card, die: p.die, moves: p.moves, to: to });
+  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, note: side === 'D' && T2.me() === 'D' && p.hunt ? '' : p.note, card: p.card, die: p.die, moves: p.moves, to: to });
   return true;
 };
 // battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy)
@@ -316,7 +316,7 @@ DIR.skip = function () {   // a tap: a rested move goes on; a moving one only co
 };
 DIR.catcher = function () {
   if (DIR._c) return; DIR._c = 1; var st = null;
-  var inUI = function (e) { return e.target && e.target.closest && e.target.closest('#phFoot button, #t2top, #t2zoom, #sheetlayer, #setd, .gx-scrim, #gx-scrim, [role=dialog], .gxc-screen'); };
+  var inUI = function (e) { return e.target && e.target.closest && e.target.closest((DIR.cur || DIR.q.length ? '' : '#phSheet button, ') + '#phFoot button, #t2top, #t2zoom, #sheetlayer, #setd, .gx-scrim, #gx-scrim, [role=dialog], .gxc-screen'); };   // while only the camera travels, my buttons work at the first tap
   document.addEventListener('pointerdown', function (e) { if (!DIR.busy() || inUI(e)) { st = null; return; } st = { x: e.clientX, y: e.clientY, n: 0 }; if (!e.target.closest('#board')) { e.stopPropagation(); } }, true);
   document.addEventListener('pointermove', function (e) { if (!st) return; if (Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 10 && !st.drag) { st.drag = true; DIR.userCam = true; DIR.userPanned = true; var m = document.getElementById('map'); if (m && DIR.moving) { clearTimeout(DIR.gt); m.style.transition = ''; DIR.moving = false; } DIR.L({ ev: 'usercam' }); } }, true);
   var up = function (e) { if (!st) return; var s = st; st = null; if (s.drag) return; e.stopPropagation(); e.preventDefault(); DIR.swallow = Date.now(); DIR.skip(); };

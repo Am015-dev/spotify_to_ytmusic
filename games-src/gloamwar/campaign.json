@@ -228,10 +228,10 @@
    "boss": false,
    "theatre": "Mountain Monks",
    "regions": [
-    "hobstead",
     "bramwash",
-    "flintbarrow",
-    "cinderwold"
+    "fernlea",
+    "ottercrag",
+    "hollinfen"
    ],
    "intro": [
     {
@@ -334,12 +334,12 @@
      "rnd": 0
     }
    },
-   "brief": "Varkas's hired spears came over the frontier for the monks' lamp oil and stayed for the wine. Kosmas wants the Relic out of the bakehouse at Artopoli before anyone asks why its gold is frosting in a warm kitchen. Slip past them, keep it hooded, and walk it toward the Furnace.",
-   "sum": "Kosmas and Lukas took Nikon and the Relic out of Artopoli, past Varkas's drinking mercenaries.",
-   "bg": "hobstead",
+   "brief": "Varkas's hired spears came over the frontier for the monks' lamp oil and stayed for the wine. Kosmas wants the Relic out of the bakehouse at Vrysoula before anyone asks why its gold is frosting in a warm kitchen. Slip past them, keep it hooded, and walk it toward the Furnace.",
+   "sum": "Kosmas and Lukas took Nikon and the Relic out of Vrysoula, past Varkas's drinking mercenaries.",
+   "bg": "bramwash",
    "why": "They must leave before Varkas notices the frost.",
    "stage": {
-    "lan": "hobstead",
+    "lan": "bramwash",
     "cut": [
      "cut",
      "cragmaw",
@@ -350,15 +350,15 @@
     ],
     "foe": [
      "put",
-     "bramwash",
+     "fernlea",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "hobstead",
+    "cam": "bramwash",
     "mark": {
-     "region": "hobstead",
+     "region": "bramwash",
      "kind": "cart",
      "label": "Oil carts"
     }
@@ -374,7 +374,7 @@
     "ev": {
      "title": "The smugglers’ boat",
      "who": "pell",
-     "text": "Nikon has found a boatman below Artopoli who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
+     "text": "Nikon has found a boatman below Vrysoula who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
      "a": [
       "Take the boat",
       "+2 steps now, but +2 corruption",
@@ -543,7 +543,7 @@
    "bg": "woods",
    "why": "Pontika and Dendropolis are the Relic's road west.",
    "stage": {
-    "lan": "heronmarsh",
+    "lan": "ashhollow",
     "cam": "ferrystone",
     "mark": {
      "region": "ferrystone",
@@ -774,10 +774,10 @@
    "bg": "cragmaw",
    "why": "Varkas left Spilia thin while his men sleep it off.",
    "stage": {
-    "lan": "ashhollow",
+    "lan": "drakeford",
     "foe": [
      "put",
-     "coldstead",
+     "haredowns",
      "pt",
      2,
      0,
@@ -978,7 +978,7 @@
    "bg": "camp",
    "why": "Kapnikon is burning its doors for heat; Pontika has an oil barge.",
    "stage": {
-    "lan": "hazelbarrow",
+    "lan": "cinderwold",
     "foe": [
      "put",
      "ashhollow",
@@ -1058,7 +1058,7 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "coldmoor",
+    "briarreach",
     "spire"
    ],
    "intro": [
@@ -1154,7 +1154,7 @@
     ],
     [
      "put",
-     "coldmoor",
+     "briarreach",
      "pt",
      3,
      0,
@@ -1197,9 +1197,9 @@
    "why": "Comfortable people only fight when the raiders are close.",
    "stage": {
     "lan": "kettlecross",
-    "cam": "coldmoor",
+    "cam": "briarreach",
     "mark": {
-     "region": "northmarch",
+     "region": "larkridge",
      "kind": "bell",
      "label": "Anatol bells"
     }
@@ -1212,22 +1212,22 @@
       "n": "Muster field of Nyktos"
      },
      {
-      "rid": "northmarch",
+      "rid": "larkridge",
       "k": "muster",
-      "n": "Barracks of Boreon"
+      "n": "Barracks of Korydalla"
      }
     ],
     "ev": {
      "title": "Deserters at the gate",
      "who": "darian",
-     "text": "Forty men from Nyktos walk up to Boreon under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "text": "Forty men from Nyktos walk up to Korydalla under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
      "a": [
       "Take them in",
-      "+2 soldiers at Boreon, but the rival gets +1 action die for 2 turns",
+      "+2 soldiers at Korydalla, but the rival gets +1 action die for 2 turns",
       [
        [
         "put",
-        "northmarch",
+        "larkridge",
         "gr",
         2,
         0,
@@ -1264,7 +1264,7 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "coldmoor",
+    "coldstead",
     "kettlecross",
     "thistledown",
     "northmarch"
@@ -1361,7 +1361,7 @@
     ],
     [
      "put",
-     "coldmoor",
+     "coldstead",
      "pt",
      5,
      0,
@@ -1433,12 +1433,12 @@
      "rnd": 0
     }
    },
-   "brief": "Varkas has spent his pay and his patience. He comes down from Psychra for the granaries of Akanthi and Lebetos, which feed half the Anatol through winter. The Relic can't move until the roads clear, so the Embassy waits in a mill and listens. Raise the levies and hold Akanthi and Lebetos.",
+   "brief": "Varkas has spent his pay and his patience. He comes down from Chionia for the granaries of Akanthi and Lebetos, which feed half the Anatol through winter. The Relic can't move until the roads clear, so the Embassy waits in a mill and listens. Raise the levies and hold Akanthi and Lebetos.",
    "sum": "The Anatol held their granaries at Akanthi and Lebetos against Varkas.",
    "bg": "river",
    "why": "Varkas is out of money and wants the granaries.",
    "stage": {
-    "lan": "tansytor",
+    "lan": "wrenhollow",
     "cam": "thistledown",
     "mark": {
      "region": "thistledown",
@@ -1551,9 +1551,9 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "coldmoor",
+    "coldstead",
     "kettlecross",
-    "northmarch"
+    "ferrystone"
    ],
    "intro": [
     {
@@ -1593,10 +1593,10 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Boreon and Lebetos by the end of turn 9.",
+    "text": "Take Pontika and Lebetos by the end of turn 9.",
     "k": "take",
     "rids": [
-     "northmarch",
+     "ferrystone",
      "kettlecross"
     ]
    },
@@ -1641,7 +1641,7 @@
     ],
     [
      "put",
-     "coldmoor",
+     "coldstead",
      "pt",
      4,
      0,
@@ -1657,7 +1657,7 @@
     ],
     [
      "put",
-     "northmarch",
+     "ferrystone",
      "hl",
      1,
      0,
@@ -1665,7 +1665,7 @@
     ],
     [
      "put",
-     "northmarch",
+     "ferrystone",
      "hl",
      1,
      0,
@@ -1696,15 +1696,15 @@
      "rnd": 0
     }
    },
-   "brief": "Playing the Night Court again. Varkas wants to get paid, Nyssa wants to feed children, and both want the granaries at Boreon and Lebetos. The Anatol have locked their doors and lit their stoves. Nobody in Kalyva has slept for a week. Take Boreon and Lebetos.",
+   "brief": "Playing the Night Court again. Varkas wants to get paid, Nyssa wants to feed children, and both want the granaries at Pontika and Lebetos. The Anatol have locked their doors and lit their stoves. Nobody in Kalyva has slept for a week. Take Pontika and Lebetos.",
    "sum": "Playing the Night Court, Varkas and Nyssa took the Anatol granaries and argued over who eats.",
    "bg": "camp",
    "why": "Varkas wants payment, Nyssa wants grain; both want the granaries.",
    "stage": {
-    "lan": "flintbarrow",
-    "cam": "northmarch",
+    "lan": "redheath",
+    "cam": "ferrystone",
     "mark": {
-     "region": "northmarch",
+     "region": "ferrystone",
      "kind": "granary",
      "label": "Granary"
     }
@@ -1765,8 +1765,8 @@
    "boss": false,
    "theatre": "Anatol",
    "regions": [
-    "redheath",
-    "frostdowns"
+    "heronmarsh",
+    "northmarch"
    ],
    "intro": [
     {
@@ -1851,7 +1851,7 @@
     ],
     [
      "put",
-     "redheath",
+     "heronmarsh",
      "sh",
      3,
      0,
@@ -1899,10 +1899,10 @@
    "bg": "hills",
    "why": "Ostrak rides for Chaldon iron; the clans need a push.",
    "stage": {
-    "lan": "frostdowns",
-    "cam": "redheath",
+    "lan": "northmarch",
+    "cam": "heronmarsh",
     "mark": {
-     "region": "redheath",
+     "region": "heronmarsh",
      "kind": "banner",
      "label": "Corsair camp"
     }
@@ -2001,8 +2001,8 @@
    "boss": false,
    "theatre": "Anatol",
    "regions": [
-    "redheath",
-    "kellcrag",
+    "heronmarsh",
+    "cinderwold",
     "brightwater",
     "hammerdeep"
    ],
@@ -2104,7 +2104,7 @@
     ],
     [
      "put",
-     "redheath",
+     "heronmarsh",
      "sh",
      5,
      0,
@@ -2112,7 +2112,7 @@
     ],
     [
      "put",
-     "kellcrag",
+     "cinderwold",
      "pt",
      3,
      0,
@@ -2187,7 +2187,7 @@
    "bg": "hills",
    "why": "Sideros has the last forge hot enough for steel.",
    "stage": {
-    "lan": "stagheath",
+    "lan": "bramwash",
     "cam": "hammerdeep",
     "mark": {
      "region": "hammerdeep",
@@ -2293,7 +2293,7 @@
    "boss": false,
    "theatre": "Anatol",
    "regions": [
-    "redheath",
+    "heronmarsh",
     "brightwater"
    ],
    "intro": [
@@ -2381,7 +2381,7 @@
     ],
     [
      "put",
-     "redheath",
+     "heronmarsh",
      "sh",
      6,
      1,
@@ -2412,7 +2412,7 @@
      "rnd": 0
     }
    },
-   "brief": "Playing the Night Court. Ostrak's Salt Corsairs ride from beyond the frontier, where the grass has grown grey and thin for forty years. Hydrea has hay, wells that never freeze, and walls nobody has mended in years. Ride in from Kokkina and take Hydrea.",
+   "brief": "Playing the Night Court. Ostrak's Salt Corsairs ride from beyond the frontier, where the grass has grown grey and thin for forty years. Hydrea has hay, wells that never freeze, and walls nobody has mended in years. Ride in from Erodia and take Hydrea.",
    "sum": "Playing the Night Court, Ostrak took Hydrea's hay for his starving horses.",
    "bg": "steppe",
    "why": "Beyond the frontier the grass is grey; Hydrea has hay.",
@@ -2488,8 +2488,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "badgermarsh",
-    "grimmere"
+    "glimwash",
+    "coppertor"
    ],
    "intro": [
     {
@@ -2569,7 +2569,7 @@
    "ops": [
     [
      "comp",
-     "badgermarsh",
+     "glimwash",
      0
     ],
     [
@@ -2610,15 +2610,15 @@
    "stage": {
     "foe": [
      "put",
-     "ashfen",
+     "bramwash",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "badgermarsh",
+    "cam": "glimwash",
     "mark": {
-     "region": "badgermarsh",
+     "region": "glimwash",
      "kind": "fern",
      "label": "Frosted ferns"
     }
@@ -2681,9 +2681,9 @@
    "boss": false,
    "theatre": "Anatol",
    "regions": [
-    "coldstead",
-    "tansytor",
-    "umbermere"
+    "haredowns",
+    "quarryglen",
+    "briarreach"
    ],
    "intro": [
     {
@@ -2698,7 +2698,7 @@
    "outro": [
     {
      "who": "hobb",
-     "text": "Thirty-one candles, and you've eaten with your gloves on since Chionia. Show me your hands, Nikon."
+     "text": "Thirty-one candles, and you've eaten with your gloves on since Lagovouni. Show me your hands, Nikon."
     },
     {
      "who": "pell",
@@ -2763,7 +2763,7 @@
    "ops": [
     [
      "comp",
-     "coldstead",
+     "haredowns",
      0
     ],
     [
@@ -2807,12 +2807,12 @@
      "rnd": 0
     }
    },
-   "brief": "Past Chionia the road is open and the wind comes straight off the grey country. Kosmas has six lamps from the Chrysopolis lamp-house, each filled by his own hand. When the dice go against them, Kosmas lights one and chooses the road himself: a lamp turns any die to any face. Walk the Relic on toward the Furnace.",
+   "brief": "Past Lagovouni the road is open and the wind comes straight off the grey country. Kosmas has six lamps from the Chrysopolis lamp-house, each filled by his own hand. When the dice go against them, Kosmas lights one and chooses the road himself: a lamp turns any die to any face. Walk the Relic on toward the Furnace.",
    "sum": "Kosmas taught the bearers to feed lamps to the Relic; Nikon's fingers had turned white.",
    "bg": "river",
    "why": "Kosmas's lamps let him choose the road: each turns one die to any face.",
    "stage": {
-    "lan": "coldstead",
+    "lan": "haredowns",
     "cut": [
      "cut",
      "cragmaw",
@@ -2823,15 +2823,15 @@
     ],
     "foe": [
      "put",
-     "umbermere",
+     "briarreach",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "coldstead",
+    "cam": "haredowns",
     "mark": {
-     "region": "tansytor",
+     "region": "quarryglen",
      "kind": "lamp",
      "label": "Six lamps"
     }
@@ -2857,7 +2857,7 @@
     "ev": {
      "title": "A guide who knows too much",
      "who": "kestrel",
-     "text": "A shepherd from Chionia offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "text": "A shepherd from Lagovouni offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
      "a": [
       "Trust the shepherd",
       "+1 step now, but the Watch rolls 1 die more from now on",
@@ -2893,18 +2893,18 @@
   {
    "id": "c13",
    "act": 1,
-   "title": "Chionia Ambush",
+   "title": "Lagovouni Ambush",
    "boss": false,
    "theatre": "Anatol",
    "regions": [
-    "ottercrag",
-    "rookwold",
+    "drakeford",
+    "northmarch",
     "pikefen"
    ],
    "intro": [
     {
      "who": "grell",
-     "text": "The little ones walk near Chionia. I can smell the frost on their Relic from here."
+     "text": "The little ones walk near Lagovouni. I can smell the frost on their Relic from here."
     },
     {
      "who": "marshal",
@@ -2979,7 +2979,7 @@
    "ops": [
     [
      "comp",
-     "ottercrag",
+     "drakeford",
      0
     ],
     [
@@ -3005,8 +3005,8 @@
      "rnd": 0
     }
    },
-   "brief": "Playing the Night Court. Nyssa has found the Embassy's trail at Chionia: frost on the fence posts, a child's mitten in a ditch. The Wraith-Marshal wants the bearers frozen solid. Nyssa wants the Relic, not dead children. She hunts anyway. Wear the bearers down.",
-   "sum": "Playing the Night Court, Nyssa hunted the bearers at Chionia, hating every step of it.",
+   "brief": "Playing the Night Court. Nyssa has found the Embassy's trail at Lagovouni: frost on the fence posts, a child's mitten in a ditch. The Wraith-Marshal wants the bearers frozen solid. Nyssa wants the Relic, not dead children. She hunts anyway. Wear the bearers down.",
+   "sum": "Playing the Night Court, Nyssa hunted the bearers at Lagovouni, hating every step of it.",
    "bg": "camp",
    "why": "Cold works faster on frightened people.",
    "echo": [
@@ -3021,15 +3021,15 @@
    "stage": {
     "foe": [
      "put",
-     "coldstead",
+     "haredowns",
      "hl",
      2,
      0,
      0
     ],
-    "cam": "ottercrag",
+    "cam": "drakeford",
     "mark": {
-     "region": "ottercrag",
+     "region": "drakeford",
      "kind": "mitten",
      "label": "A mitten in a ditch"
     }
@@ -3090,8 +3090,8 @@
    "boss": false,
    "theatre": "Anatol",
    "regions": [
-    "coldstead",
-    "heronmarsh",
+    "haredowns",
+    "drakeford",
     "cragmaw"
    ],
    "intro": [
@@ -3195,7 +3195,7 @@
     ],
     [
      "put",
-     "coldstead",
+     "haredowns",
      "gr",
      1,
      2,
@@ -3203,7 +3203,7 @@
     ],
     [
      "put",
-     "heronmarsh",
+     "drakeford",
      "hl",
      3,
      0,
@@ -3239,7 +3239,7 @@
      "b": [
       [
        "put",
-       "heronmarsh",
+       "drakeford",
        "hl",
        2,
        0,
@@ -3290,10 +3290,10 @@
     }
    ],
    "stage": {
-    "lan": "pikefen",
+    "lan": "ottercrag",
     "foe": [
      "put",
-     "ottercrag",
+     "grimmere",
      "pt",
      2,
      0,
@@ -3405,15 +3405,15 @@
    "boss": false,
    "theatre": "Chaldon Smiths",
    "regions": [
-    "duskhollow",
-    "wrenhollow",
+    "umbermere",
+    "aldertor",
     "sailhaven",
     "westdelve"
    ],
    "intro": [
     {
      "who": "sylwen",
-     "text": "Grey sails off Limanos. Varkas's friends from Hespera want the harbour."
+     "text": "Grey sails off Limanos. Varkas's friends from Ombria want the harbour."
     },
     {
      "who": "brokk",
@@ -3508,7 +3508,7 @@
     ],
     [
      "put",
-     "duskhollow",
+     "umbermere",
      "pt",
      5,
      1,
@@ -3516,7 +3516,7 @@
     ],
     [
      "put",
-     "wrenhollow",
+     "aldertor",
      "pt",
      3,
      0,
@@ -3545,12 +3545,12 @@
      "rnd": 0.05
     }
    },
-   "brief": "Limanos ships timber west and silver comes back. Varkas has hired every leaky boat in Hespera to cut the trade, and the Chaldon mine at Dytika sends its silver through the same harbour. Five days of storm will end the raid either way. Hold Limanos and Dytika.",
+   "brief": "Limanos ships timber west and silver comes back. Varkas has hired every leaky boat in Ombria to cut the trade, and the Chaldon mine at Dytika sends its silver through the same harbour. Five days of storm will end the raid either way. Hold Limanos and Dytika.",
    "sum": "Limanos and Dytika held against Varkas's hired boats.",
    "bg": "coast",
    "why": "Varkas hired boats to cut the timber and silver trade.",
    "stage": {
-    "lan": "rookwold",
+    "lan": "birchmarsh",
     "cam": "sailhaven",
     "mark": {
      "region": "sailhaven",
@@ -3561,22 +3561,22 @@
    "arc": {
     "fronts": [
      {
-      "rid": "northmarch",
+      "rid": "stagheath",
       "k": "muster",
-      "n": "Barracks of Boreon"
+      "n": "Barracks of Elafonisi"
      }
     ],
     "ev": {
      "title": "A miracle at the walls",
      "who": "sylwen",
-     "text": "The icon over the gate of Boreon wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "text": "The icon over the gate of Elafonisi wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
      "a": [
       "Proclaim the miracle",
-      "+1 cataphract at Boreon and +1 card, but 1 turn less on the clock",
+      "+1 cataphract at Elafonisi and +1 card, but 1 turn less on the clock",
       [
        [
         "put",
-        "northmarch",
+        "stagheath",
         "gr",
         0,
         1,
@@ -3643,18 +3643,18 @@
   {
    "id": "c49",
    "act": 1,
-   "title": "Kelionas Watch",
+   "title": "Sapropolis Watch",
    "boss": false,
    "theatre": "Chaldon Smiths",
    "regions": [
-    "kellcrag",
+    "cinderwold",
     "ironreach",
     "hammerdeep"
    ],
    "intro": [
     {
      "who": "brokk",
-     "text": "Corsairs on two sides of my hills. Kelionas is watching both and it's out of beer."
+     "text": "Corsairs on two sides of my hills. Sapropolis is watching both and it's out of beer."
     },
     {
      "who": "sylwen",
@@ -3749,7 +3749,7 @@
     ],
     [
      "put",
-     "kellcrag",
+     "cinderwold",
      "pt",
      3,
      0,
@@ -3786,12 +3786,12 @@
      "rnd": 0
     }
    },
-   "brief": "Ostrak's riders have learned the Chaldon passes. One band sits at Kelionas, another circles Chalkeia, waiting for the forges to run cold. Stavros says his people can hold anything if they're fed. Theodora sends barrels down from Lychnia. Hold Sideros and Chalkeia.",
-   "sum": "The Smiths held the hills round Kelionas; Zoe adopted Fava, a starving Corsair horse.",
+   "brief": "Ostrak's riders have learned the Chaldon passes. One band sits at Sapropolis, another circles Chalkeia, waiting for the forges to run cold. Stavros says his people can hold anything if they're fed. Theodora sends barrels down from Lychnia. Hold Sideros and Chalkeia.",
+   "sum": "The Smiths held the hills round Sapropolis; Zoe adopted Fava, a starving Corsair horse.",
    "bg": "hills",
    "why": "Ostrak waits for the Chaldon forges to run cold.",
    "stage": {
-    "lan": "redheath",
+    "lan": "heronmarsh",
     "cam": "hammerdeep",
     "mark": {
      "region": "hammerdeep",
@@ -3895,7 +3895,7 @@
    "theatre": "the Night Throne",
    "regions": [
     "hollowdeep",
-    "stagheath",
+    "briarreach",
     "lanternvale",
     "silverbough"
    ],
@@ -3999,7 +3999,7 @@
     ],
     [
      "put",
-     "stagheath",
+     "briarreach",
      "pt",
      3,
      0,
@@ -4033,7 +4033,7 @@
    "bg": "woods",
    "why": "Beyond the frontier, firewood is worth more than gold.",
    "stage": {
-    "lan": "wetherbarrow",
+    "lan": "larkridge",
     "cam": "lanternvale",
     "mark": {
      "region": "lanternvale",
@@ -4125,11 +4125,11 @@
   {
    "id": "c51",
    "act": 1,
-   "title": "Kriokastro Road",
+   "title": "Korydalla Road",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "wetherbarrow",
+    "larkridge",
     "kettlecross",
     "thistledown"
    ],
@@ -4220,7 +4220,7 @@
     ],
     [
      "put",
-     "wetherbarrow",
+     "larkridge",
      "pt",
      5,
      1,
@@ -4259,15 +4259,15 @@
      "rnd": 0
     }
    },
-   "brief": "Playing the Night Court. Varkas has noticed the Empire's armies are all in the hills and the woods. The Anatol road through Kriokastro has nobody on it but farmers. Nyssa's grain carts need a granary on the way home to Kapnikon. Take Lebetos or Akanthi.",
+   "brief": "Playing the Night Court. Varkas has noticed the Empire's armies are all in the hills and the woods. The Anatol road through Korydalla has nobody on it but farmers. Nyssa's grain carts need a granary on the way home to Kapnikon. Take Lebetos or Akanthi.",
    "sum": "Playing the Night Court, Varkas taxed the Anatol road and quietly sent half the grain to Kapnikon.",
    "bg": "camp",
    "why": "The Empire's armies are away; the farm road is open.",
    "stage": {
-    "lan": "belllea",
+    "lan": "thornholt",
     "foe": [
      "put",
-     "rookwold",
+     "umbermere",
      "hl",
      2,
      0,
@@ -4344,8 +4344,8 @@
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
-    "hazelbarrow",
-    "redheath",
+    "cinderwold",
+    "heronmarsh",
     "brightwater",
     "oakthrone"
    ],
@@ -4447,7 +4447,7 @@
     ],
     [
      "put",
-     "hazelbarrow",
+     "cinderwold",
      "sh",
      6,
      1,
@@ -4455,7 +4455,7 @@
     ],
     [
      "put",
-     "redheath",
+     "heronmarsh",
      "sh",
      3,
      0,
@@ -4484,7 +4484,7 @@
      "rnd": 0
     }
    },
-   "brief": "Ostrak has emptied his camps. Six bands of Salt Corsairs ride up from Karydia and Kokkina for the hay of Hydrea and the halls of Dendropolis. Lukas counted the riders, then counted again, because the riders look like they're dying. Hold Hydrea and Dendropolis.",
+   "brief": "Ostrak has emptied his camps. Six bands of Salt Corsairs ride up from Sapropolis and Erodia for the hay of Hydrea and the halls of Dendropolis. Lukas counted the riders, then counted again, because the riders look like they're dying. Hold Hydrea and Dendropolis.",
    "sum": "Hydrea and Dendropolis held; a Corsair's note said the grass beyond the frontier is grey.",
    "bg": "river",
    "why": "The Corsairs are starving; Hydrea has hay.",
@@ -4597,8 +4597,8 @@
    "regions": [
     "cragmaw",
     "ferrystone",
-    "coldstead",
-    "heronmarsh"
+    "haredowns",
+    "ashhollow"
    ],
    "intro": [
     {
@@ -4741,7 +4741,7 @@
     ],
     [
      "put",
-     "coldstead",
+     "haredowns",
      "hl",
      4,
      1,
@@ -4749,7 +4749,7 @@
     ],
     [
      "put",
-     "heronmarsh",
+     "ashhollow",
      "df",
      2,
      1,
@@ -4802,7 +4802,7 @@
    "bg": "cragmaw",
    "why": "The Marshal came over the frontier to find the Relic himself.",
    "stage": {
-    "lan": "briarreach",
+    "lan": "sorrelcrag",
     "cam": "cragmaw",
     "mark": {
      "region": "cragmaw",
@@ -4899,9 +4899,9 @@
    "theatre": "the Night Throne",
    "regions": [
     "wraithpass",
-    "quarryglen",
+    "flintbarrow",
     "citadel",
-    "crossing"
+    "mossdale"
    ],
    "intro": [
     {
@@ -4910,7 +4910,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Hold Chrysopolis and Porthmos. And stop calling it your city."
+     "text": "Hold Chrysopolis and Vryonas. And stop calling it your city."
     }
    ],
    "outro": [
@@ -4941,11 +4941,11 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Chrysopolis and Porthmos and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Chrysopolis and Vryonas and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "citadel",
-     "crossing"
+     "mossdale"
     ]
    },
    "twist": null,
@@ -5003,7 +5003,7 @@
     ],
     [
      "put",
-     "quarryglen",
+     "flintbarrow",
      "pt",
      5,
      0,
@@ -5061,12 +5061,12 @@
      "rnd": 0
     }
    },
-   "brief": "Chrysopolis has never fallen. Leon's grandfather held it with the Relic round his neck, and the story is set in gold mosaic over the main gate. Now the Night Court come down from Phasma Pass and Latomia, and Leon wants the Relic opened. Kosmas says no. Hold Chrysopolis and Porthmos.",
+   "brief": "Chrysopolis has never fallen. Leon's grandfather held it with the Relic round his neck, and the story is set in gold mosaic over the main gate. Now the Night Court come down from Phasma Pass and Pyritis, and Leon wants the Relic opened. Kosmas says no. Hold Chrysopolis and Vryonas.",
    "sum": "Chrysopolis held without the Relic, though Leon wanted it opened.",
    "bg": "citadel",
    "why": "Leon's city is the Night Court's first real target.",
    "stage": {
-    "lan": "mallowwick",
+    "lan": "bramwash",
     "cam": "citadel",
     "mark": {
      "region": "citadel",
@@ -5140,7 +5140,7 @@
        "k": "hold",
        "rids": [
         "citadel",
-        "crossing"
+        "mossdale"
        ],
        "gar": 3
       }
@@ -5169,8 +5169,8 @@
    "regions": [
     "citadel",
     "wraithpass",
-    "oxendale",
-    "teaselwick"
+    "marrowmere",
+    "flintbarrow"
    ],
    "intro": [
     {
@@ -5302,10 +5302,10 @@
    "bg": "pass",
    "why": "The pass was emptied for a supply run.",
    "stage": {
-    "lan": "nabbrook",
+    "lan": "fernlea",
     "foe": [
      "put",
-     "charglen",
+     "cinderplain",
      "pt",
      2,
      0,
@@ -5418,9 +5418,9 @@
    "theatre": "Golden City",
    "regions": [
     "citadel",
-    "charglen",
+    "coppertor",
     "wraithpass",
-    "barleycombe"
+    "belllea"
    ],
    "intro": [
     {
@@ -5522,7 +5522,7 @@
     ],
     [
      "put",
-     "charglen",
+     "coppertor",
      "pt",
      2,
      0,
@@ -5550,7 +5550,7 @@
    "bg": "pass",
    "why": "The Marshal walked out of that fire forty winters ago.",
    "stage": {
-    "lan": "ravenreach",
+    "lan": "quarryglen",
     "cam": "wraithpass",
     "mark": {
      "region": "wraithpass",
@@ -5615,8 +5615,8 @@
    "theatre": "Dark Lamp Cult",
    "regions": [
     "sbrass",
-    "belllea",
-    "birchmarsh"
+    "stagheath",
+    "thornholt"
    ],
    "intro": [
     {
@@ -5736,7 +5736,7 @@
    "bg": "plains",
    "why": "The Thrakans ride for whoever feeds them best.",
    "stage": {
-    "lan": "birchmarsh",
+    "lan": "thornholt",
     "cam": "sbrass",
     "mark": {
      "region": "sbrass",
@@ -5960,7 +5960,7 @@
    "bg": "plains",
    "why": "Hierax tests his bronze soldiers on the river crossing.",
    "stage": {
-    "lan": "larkridge",
+    "lan": "yarrowdale",
     "cam": "fords",
     "mark": {
      "region": "fords",
@@ -6211,10 +6211,10 @@
    "bg": "brass",
    "why": "Hierax wants the plains for his foundries.",
    "stage": {
-    "lan": "umbermere",
+    "lan": "gorsebrook",
     "foe": [
      "put",
-     "barleycombe",
+     "fernlea",
      "gr",
      2,
      0,
@@ -6292,7 +6292,7 @@
    "theatre": "Thrakans",
    "regions": [
     "fords",
-    "larkridge",
+    "yarrowdale",
     "nbrass",
     "sbrass"
    ],
@@ -6397,7 +6397,7 @@
     ],
     [
      "put",
-     "larkridge",
+     "yarrowdale",
      "va",
      3,
      1,
@@ -6447,10 +6447,10 @@
    "bg": "brass",
    "why": "The foundry towns feed Pyrgion.",
    "stage": {
-    "lan": "willowholt",
+    "lan": "gorsebrook",
     "foe": [
      "put",
-     "birchmarsh",
+     "barleycombe",
      "cv",
      2,
      0,
@@ -6561,8 +6561,8 @@
    "boss": false,
    "theatre": "Thrakans",
    "regions": [
-    "fernlea",
-    "nabbrook"
+    "mirelea",
+    "duskhollow"
    ],
    "intro": [
     {
@@ -6641,7 +6641,7 @@
    "ops": [
     [
      "comp",
-     "fernlea",
+     "mirelea",
      0
     ],
     [
@@ -6713,15 +6713,15 @@
    "stage": {
     "foe": [
      "put",
-     "aldertor",
+     "belllea",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "fernlea",
+    "cam": "mirelea",
     "mark": {
-     "region": "nabbrook",
+     "region": "duskhollow",
      "kind": "candle",
      "label": "Nineteen candles"
     }
@@ -6789,8 +6789,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "aldertor",
-    "briarreach"
+    "flintbarrow",
+    "stagheath"
    ],
    "intro": [
     {
@@ -6870,7 +6870,7 @@
    "ops": [
     [
      "comp",
-     "aldertor",
+     "flintbarrow",
      0
     ],
     [
@@ -6917,18 +6917,18 @@
     }
    ],
    "stage": {
-    "lan": "emberwaste",
+    "lan": "coppertor",
     "foe": [
      "put",
-     "rowanfield",
+     "scorchford",
      "au",
      2,
      0,
      0
     ],
-    "cam": "emberwaste",
+    "cam": "coppertor",
     "mark": {
-     "region": "emberwaste",
+     "region": "coppertor",
      "kind": "ash",
      "label": "Ash on the road"
     }
@@ -6936,9 +6936,9 @@
    "arc": {
     "fronts": [
      {
-      "rid": "crossing",
+      "rid": "charglen",
       "k": "levy",
-      "n": "Muster field of Porthmos"
+      "n": "Muster field of Kapnikon"
      },
      {
       "rid": "wraithpass",
@@ -6989,15 +6989,15 @@
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
-    "sorrelcrag",
-    "thornholt",
+    "mallowwick",
+    "scorchford",
     "brinemouth",
     "lampfield"
    ],
    "intro": [
     {
      "who": "darian",
-     "text": "Ostrak's ships are in Oxala bay. Kerostasi is the last harbour with a wall."
+     "text": "Ostrak's ships are in Molocha bay. Kerostasi is the last harbour with a wall."
     },
     {
      "who": "orrin",
@@ -7086,7 +7086,7 @@
     ],
     [
      "put",
-     "sorrelcrag",
+     "mallowwick",
      "sh",
      5,
      1,
@@ -7094,7 +7094,7 @@
     ],
     [
      "put",
-     "thornholt",
+     "scorchford",
      "sh",
      4,
      0,
@@ -7135,12 +7135,12 @@
      "rnd": 0
     }
    },
-   "brief": "The Voice told the bearers the Empire stole the Furnace's fire. Nikon has not spoken since. The Embassy sits in Kerostasi's lamp-house while Kosmas tries to explain, and Ostrak's corsairs land at Oxala to take the harbour from under them. Nobody leaves until the old man finishes. Hold Halmyra and Kerostasi.",
+   "brief": "The Voice told the bearers the Empire stole the Furnace's fire. Nikon has not spoken since. The Embassy sits in Kerostasi's lamp-house while Kosmas tries to explain, and Ostrak's corsairs land at Molocha to take the harbour from under them. Nobody leaves until the old man finishes. Hold Halmyra and Kerostasi.",
    "sum": "At Kerostasi Kosmas admitted he carried the fire out of the Furnace as a boy, for Leon's grandfather.",
    "bg": "coast",
    "why": "The Embassy will not move until Kosmas explains.",
    "stage": {
-    "lan": "yarrowdale",
+    "lan": "briarreach",
     "cam": "brinemouth",
     "mark": {
      "region": "lampfield",
@@ -7255,19 +7255,19 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "quarryglen",
-    "crossing",
+    "flintbarrow",
+    "mossdale",
     "marrowmere",
     "citadel"
    ],
    "intro": [
     {
      "who": "darian",
-     "text": "A Night Court host camps in Latomia. The Marshal leads it. He asked for me by name."
+     "text": "A Night Court host camps in Pyritis. The Marshal leads it. He asked for me by name."
     },
     {
      "who": "kestrel",
-     "text": "Hold Porthmos and the City. And maybe don't answer him, Leon."
+     "text": "Hold Vryonas and the City. And maybe don't answer him, Leon."
     }
    ],
    "outro": [
@@ -7298,10 +7298,10 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Porthmos and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Vryonas and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
-     "crossing",
+     "mossdale",
      "citadel"
     ]
    },
@@ -7352,7 +7352,7 @@
     ],
     [
      "put",
-     "quarryglen",
+     "flintbarrow",
      "pt",
      8,
      2,
@@ -7360,7 +7360,7 @@
     ],
     [
      "put",
-     "crossing",
+     "mossdale",
      "au",
      2,
      1,
@@ -7397,15 +7397,15 @@
      "rnd": 0
     }
    },
-   "brief": "The Wraith-Marshal has brought eight banners to Latomia and sent one message: a Kalas for a Kalas. Leon has looked up at his grandfather's mosaic every day of his life. Tonight he looked again and it showed something different. Hold Porthmos and Chrysopolis.",
+   "brief": "The Wraith-Marshal has brought eight banners to Pyritis and sent one message: a Kalas for a Kalas. Leon has looked up at his grandfather's mosaic every day of his life. Tonight he looked again and it showed something different. Hold Vryonas and Chrysopolis.",
    "sum": "The Marshal besieged Chrysopolis for a Kalas; Leon began to doubt the mosaic over his gate.",
    "bg": "citadel",
    "why": "The Marshal wants a Kalas; Leon learns why.",
    "stage": {
-    "lan": "duskhollow",
-    "cam": "crossing",
+    "lan": "wetherbarrow",
+    "cam": "mossdale",
     "mark": {
-     "region": "quarryglen",
+     "region": "flintbarrow",
      "kind": "banner",
      "label": "Eight banners"
     }
@@ -7481,7 +7481,7 @@
       "goal": {
        "k": "hold",
        "rids": [
-        "crossing",
+        "mossdale",
         "citadel"
        ],
        "gar": 3
@@ -7511,7 +7511,7 @@
    "regions": [
     "whisperwood",
     "hallowmead",
-    "willowholt"
+    "gorsebrook"
    ],
    "intro": [
     {
@@ -7626,10 +7626,10 @@
    "bg": "brass",
    "why": "Hierax wants Agrinia's copper and its feast hall.",
    "stage": {
-    "lan": "barleycombe",
+    "lan": "fernlea",
     "foe": [
      "put",
-     "oxenbrook",
+     "yarrowdale",
      "hl",
      2,
      0,
@@ -7706,7 +7706,7 @@
    "boss": false,
    "theatre": "Thrakans",
    "regions": [
-    "fernlea",
+    "whisperwood",
     "emberholt"
    ],
    "intro": [
@@ -7786,7 +7786,7 @@
    "ops": [
     [
      "comp",
-     "fernlea",
+     "whisperwood",
      0
     ],
     [
@@ -7841,7 +7841,7 @@
     "lan": "emberholt",
     "foe": [
      "put",
-     "dunridge",
+     "fernlea",
      "pt",
      2,
      0,
@@ -7943,7 +7943,7 @@
    "theatre": "Thrakans",
    "regions": [
     "fords",
-    "ravenreach",
+    "whisperwood",
     "shieldkeep",
     "hallowmead"
    ],
@@ -8057,7 +8057,7 @@
     ],
     [
      "put",
-     "ravenreach",
+     "whisperwood",
      "cv",
      3,
      0,
@@ -8132,7 +8132,7 @@
    "bg": "plains",
    "why": "Hierax throws everything at Aspida.",
    "stage": {
-    "lan": "whisperwood",
+    "lan": "yarrowdale",
     "cam": "shieldkeep",
     "mark": {
      "region": "shieldkeep",
@@ -8245,8 +8245,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "scorchford",
-    "yarrowdale"
+    "whisperwood",
+    "briarreach"
    ],
    "intro": [
     {
@@ -8326,7 +8326,7 @@
    "ops": [
     [
      "comp",
-     "yarrowdale",
+     "briarreach",
      0
     ],
     [
@@ -8359,15 +8359,15 @@
    "stage": {
     "foe": [
      "put",
-     "aldertor",
+     "belllea",
      "au",
      2,
      0,
      0
     ],
-    "cam": "scorchford",
+    "cam": "whisperwood",
     "mark": {
-     "region": "scorchford",
+     "region": "whisperwood",
      "kind": "banner",
      "label": "Voice's hunters"
     }
@@ -8428,8 +8428,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "quarryglen",
-    "nettlemoor",
+    "flintbarrow",
+    "mallowwick",
     "lampfield",
     "citadel"
    ],
@@ -8531,7 +8531,7 @@
     ],
     [
      "put",
-     "quarryglen",
+     "flintbarrow",
      "pt",
      5,
      1,
@@ -8539,7 +8539,7 @@
     ],
     [
      "put",
-     "nettlemoor",
+     "mallowwick",
      "sh",
      4,
      1,
@@ -8568,12 +8568,12 @@
      "rnd": 0.05
     }
    },
-   "brief": "The Night Court know Kerostasi now: the place where the old lamplighter confessed. Two hosts march on it, one from Latomia, one up the coast from Knesia. Kosmas has asked for one thing in this war. He asked for his lamp-house. Hold Kerostasi and Chrysopolis.",
+   "brief": "The Night Court know Kerostasi now: the place where the old lamplighter confessed. Two hosts march on it, one from Pyritis, one up the coast from Molocha. Kosmas has asked for one thing in this war. He asked for his lamp-house. Hold Kerostasi and Chrysopolis.",
    "sum": "Kerostasi and its lamp-house held; Leon and Kosmas made a kind of peace.",
    "bg": "coast",
    "why": "Two hosts converge on the coast road.",
    "stage": {
-    "lan": "drakeford",
+    "lan": "scorchford",
     "cam": "lampfield",
     "mark": {
      "region": "lampfield",
@@ -8589,9 +8589,9 @@
       "n": "Muster field of Phasma Pass"
      },
      {
-      "rid": "crossing",
+      "rid": "marrowmere",
       "k": "muster",
-      "n": "Barracks of Porthmos"
+      "n": "Barracks of Marmaros"
      },
      {
       "rid": "brinemouth",
@@ -8625,11 +8625,11 @@
      ],
      "b": [
       "Burn the letter",
-      "+1 soldier at Porthmos; the rival keeps his men",
+      "+1 soldier at Marmaros; the rival keeps his men",
       [
        [
         "put",
-        "crossing",
+        "marrowmere",
         "au",
         1,
         0,
@@ -8680,8 +8680,8 @@
    "boss": false,
    "theatre": "Dark Lamp Cult",
    "regions": [
-    "larkridge",
-    "ravenreach",
+    "yarrowdale",
+    "whisperwood",
     "sbrass"
    ],
    "intro": [
@@ -8775,7 +8775,7 @@
     ],
     [
      "put",
-     "larkridge",
+     "yarrowdale",
      "va",
      3,
      2,
@@ -8783,7 +8783,7 @@
     ],
     [
      "put",
-     "ravenreach",
+     "whisperwood",
      "va",
      2,
      0,
@@ -8833,10 +8833,10 @@
    "bg": "plains",
    "why": "The Thrakans want to settle with the bronze.",
    "stage": {
-    "lan": "mossdale",
+    "lan": "marrowmere",
     "foe": [
      "put",
-     "willowholt",
+     "gorsebrook",
      "cv",
      2,
      0,
@@ -8945,7 +8945,7 @@
    "theatre": "Thrakans",
    "regions": [
     "fords",
-    "mallowwick",
+    "gorsebrook",
     "corvel",
     "nbrass"
    ],
@@ -9056,7 +9056,7 @@
     ],
     [
      "put",
-     "mallowwick",
+     "gorsebrook",
      "au",
      3,
      1,
@@ -9084,7 +9084,7 @@
    "bg": "brass",
    "why": "Hierax defends his tower with what bronze he has left.",
    "stage": {
-    "lan": "oxenbrook",
+    "lan": "yarrowdale",
     "cam": "corvel",
     "mark": {
      "region": "nbrass",
@@ -9156,8 +9156,8 @@
    "boss": false,
    "theatre": "Thrakans",
    "regions": [
-    "dunridge",
     "whisperwood",
+    "yarrowdale",
     "hallowmead",
     "windmere"
    ],
@@ -9253,7 +9253,7 @@
     ],
     [
      "put",
-     "dunridge",
+     "whisperwood",
      "pt",
      5,
      1,
@@ -9261,7 +9261,7 @@
     ],
     [
      "put",
-     "whisperwood",
+     "yarrowdale",
      "pt",
      3,
      0,
@@ -9295,7 +9295,7 @@
    "bg": "plains",
    "why": "The Voice wants the harvest to starve the City.",
    "stage": {
-    "lan": "bramwash",
+    "lan": "quarryglen",
     "cam": "hallowmead",
     "mark": {
      "region": "hallowmead",
@@ -9404,10 +9404,10 @@
    "theatre": "Dark Lamp Cult",
    "regions": [
     "corvel",
-    "mallowwick",
+    "gorsebrook",
     "fords",
-    "whisperwood",
-    "oxenbrook"
+    "yarrowdale",
+    "lindenfield"
    ],
    "intro": [
     {
@@ -9525,7 +9525,7 @@
     ],
     [
      "put",
-     "mallowwick",
+     "gorsebrook",
      "au",
      3,
      2,
@@ -9541,7 +9541,7 @@
     ],
     [
      "put",
-     "whisperwood",
+     "yarrowdale",
      "va",
      3,
      2,
@@ -9549,7 +9549,7 @@
     ],
     [
      "put",
-     "oxenbrook",
+     "lindenfield",
      "au",
      3,
      1,
@@ -9734,7 +9734,7 @@
    "theatre": "the Sundered South",
    "regions": [
     "saltfang",
-    "drakeford",
+    "mallowwick",
     "brinemouth",
     "seawatch"
    ],
@@ -9838,7 +9838,7 @@
     ],
     [
      "put",
-     "drakeford",
+     "mallowwick",
      "sh",
      5,
      0,
@@ -9887,7 +9887,7 @@
    "bg": "coast",
    "why": "Ostrak's hired corsairs come back with a bigger fleet.",
    "stage": {
-    "lan": "thornholt",
+    "lan": "scorchford",
     "cam": "brinemouth",
     "mark": {
      "region": "seawatch",
@@ -9992,16 +9992,16 @@
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
-    "thornholt",
+    "mallowwick",
     "brinemouth",
     "dunesreach",
     "khazmar",
-    "saltreach"
+    "coppertor"
    ],
    "intro": [
     {
      "who": "hobb",
-     "text": "Their camp at Vatoussa feeds the raids. Boats, rope, salt fish."
+     "text": "Their camp at Molocha feeds the raids. Boats, rope, salt fish."
     },
     {
      "who": "darian",
@@ -10011,7 +10011,7 @@
    "outro": [
     {
      "who": "hobb",
-     "text": "No more raids from Vatoussa. The families walked out first. Zoe saw to it."
+     "text": "No more raids from Molocha. The families walked out first. Zoe saw to it."
     },
     {
      "who": "kestrel",
@@ -10036,9 +10036,9 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Destroy the army at Vatoussa and stand there by the end of turn 13.",
+    "text": "Destroy the army at Molocha and stand there by the end of turn 13.",
     "k": "clear",
-    "rid": "thornholt",
+    "rid": "mallowwick",
     "occ": 1
    },
    "twist": null,
@@ -10088,7 +10088,7 @@
     ],
     [
      "put",
-     "thornholt",
+     "mallowwick",
      "sh",
      4,
      0,
@@ -10119,14 +10119,14 @@
      "rnd": 0
     }
    },
-   "brief": "Vatoussa is a fishing camp turned corsair base, the last dry beach on the grey coast. Everything the raiders burn comes out of it, and so does everything they eat. Leon wants it gone. Zoe wants the families out first. Break the army camped at Vatoussa.",
-   "sum": "The Empire broke the Vatoussa corsair camp, letting the families walk out first.",
+   "brief": "Molocha is a fishing camp turned corsair base, the last dry beach on the grey coast. Everything the raiders burn comes out of it, and so does everything they eat. Leon wants it gone. Zoe wants the families out first. Break the army camped at Molocha.",
+   "sum": "The Empire broke the Molocha corsair camp, letting the families walk out first.",
    "bg": "coast",
-   "why": "The Vatoussa camp feeds the raids.",
+   "why": "The Molocha camp feeds the raids.",
    "stage": {
-    "cam": "thornholt",
+    "cam": "mallowwick",
     "mark": {
-     "region": "thornholt",
+     "region": "mallowwick",
      "kind": "banner",
      "label": "Corsair camp"
     }
@@ -10204,11 +10204,11 @@
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
-    "sorrelcrag",
-    "thornholt",
+    "cairncombe",
+    "coppertor",
     "brinemouth",
     "redsand",
-    "haredowns"
+    "nettlemoor"
    ],
    "intro": [
     {
@@ -10295,7 +10295,7 @@
     ],
     [
      "put",
-     "sorrelcrag",
+     "cairncombe",
      "sh",
      4,
      1,
@@ -10303,7 +10303,7 @@
     ],
     [
      "put",
-     "thornholt",
+     "coppertor",
      "sh",
      2,
      0,
@@ -10369,10 +10369,10 @@
    "bg": "steppe",
    "why": "Ostrak wants a harbour that stays open in the cold.",
    "stage": {
-    "lan": "nabbrook",
+    "lan": "duskhollow",
     "foe": [
      "put",
-     "drakeford",
+     "mallowwick",
      "au",
      2,
      0,
@@ -10441,11 +10441,11 @@
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
-    "hazelbarrow",
-    "redheath",
+    "heronmarsh",
+    "heronmoor",
     "steppegate",
-    "ironwold",
-    "mirelea"
+    "saltreach",
+    "dunridge"
    ],
    "intro": [
     {
@@ -10544,7 +10544,7 @@
     ],
     [
      "put",
-     "hazelbarrow",
+     "heronmarsh",
      "gr",
      2,
      2,
@@ -10552,7 +10552,7 @@
     ],
     [
      "put",
-     "redheath",
+     "heronmoor",
      "hl",
      3,
      1,
@@ -10699,8 +10699,8 @@
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
-    "hazelbarrow",
-    "ashfen",
+    "heronmarsh",
+    "heronmoor",
     "oakthrone",
     "brightwater"
    ],
@@ -10802,7 +10802,7 @@
     ],
     [
      "put",
-     "hazelbarrow",
+     "heronmarsh",
      "sh",
      6,
      1,
@@ -10810,7 +10810,7 @@
     ],
     [
      "put",
-     "ashfen",
+     "heronmoor",
      "sh",
      4,
      1,
@@ -10961,9 +10961,9 @@
    "theatre": "Golden City",
    "regions": [
     "lampfield",
-    "sorrelcrag",
-    "nettlemoor",
-    "mossdale"
+    "mallowwick",
+    "coppertor",
+    "oxendale"
    ],
    "intro": [
     {
@@ -11063,7 +11063,7 @@
     ],
     [
      "put",
-     "sorrelcrag",
+     "mallowwick",
      "sh",
      6,
      1,
@@ -11071,7 +11071,7 @@
     ],
     [
      "put",
-     "nettlemoor",
+     "coppertor",
      "sh",
      4,
      1,
@@ -11099,10 +11099,10 @@
    "bg": "steppe",
    "why": "Ostrak grabs what he can before winter.",
    "stage": {
-    "lan": "ravenreach",
+    "lan": "yarrowdale",
     "foe": [
      "put",
-     "nabbrook",
+     "duskhollow",
      "gr",
      2,
      0,
@@ -11180,9 +11180,9 @@
    "theatre": "Mountain Monks",
    "regions": [
     "silverbough",
-    "glimwash",
+    "mirelea",
     "gallowmere",
-    "ashhollow"
+    "drakeford"
    ],
    "intro": [
     {
@@ -11289,7 +11289,7 @@
     ],
     [
      "put",
-     "glimwash",
+     "mirelea",
      "df",
      3,
      2,
@@ -11338,10 +11338,10 @@
    "bg": "woods",
    "why": "The Marshal has ridden to the gate; Thanatra is half empty.",
    "stage": {
-    "lan": "coldstead",
+    "lan": "badgermarsh",
     "foe": [
      "put",
-     "hobstead",
+     "bramwash",
      "pt",
      2,
      0,
@@ -11450,8 +11450,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "aldertor",
-    "gorsebrook"
+    "flintbarrow",
+    "mallowwick"
    ],
    "intro": [
     {
@@ -11530,7 +11530,7 @@
    "ops": [
     [
      "comp",
-     "aldertor",
+     "flintbarrow",
      0
     ],
     [
@@ -11582,18 +11582,18 @@
    "bg": "road",
    "why": "The bearers must climb while the armies hold the gate.",
    "stage": {
-    "lan": "gorsebrook",
+    "lan": "mallowwick",
     "foe": [
      "put",
-     "quarryglen",
+     "ashfen",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "gorsebrook",
+    "cam": "mallowwick",
     "mark": {
-     "region": "gorsebrook",
+     "region": "mallowwick",
      "kind": "ash",
      "label": "Falling ash"
     }
@@ -11606,9 +11606,9 @@
       "n": "Watchtower of Phasma Pass"
      },
      {
-      "rid": "crossing",
+      "rid": "kestlestead",
       "k": "supply",
-      "n": "Supply road of Porthmos"
+      "n": "Supply road of Kastron"
      },
      {
       "rid": "khazmar",
@@ -11619,7 +11619,7 @@
     "ev": {
      "title": "A guide who knows too much",
      "who": "kestrel",
-     "text": "A shepherd from Spartos offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "text": "A shepherd from Molocha offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
      "a": [
       "Trust the shepherd",
       "+1 step now, but the Watch rolls 1 die more from now on",
@@ -11687,8 +11687,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "glimwash",
-    "bleakmoor"
+    "fernlea",
+    "cinderplain"
    ],
    "intro": [
     {
@@ -11768,7 +11768,7 @@
    "ops": [
     [
      "comp",
-     "glimwash",
+     "fernlea",
      0
     ],
     [
@@ -11799,18 +11799,18 @@
    "bg": "road",
    "why": "Nyssa and the Voice close in near the Furnace.",
    "stage": {
-    "lan": "bleakmoor",
+    "lan": "cinderplain",
     "foe": [
      "put",
-     "rowanfield",
+     "coppertor",
      "au",
      2,
      0,
      0
     ],
-    "cam": "bleakmoor",
+    "cam": "cinderplain",
     "mark": {
-     "region": "bleakmoor",
+     "region": "cinderplain",
      "kind": "banner",
      "label": "Nyssa's hounds"
     }
@@ -11872,9 +11872,9 @@
    "theatre": "Golden City",
    "regions": [
     "citadel",
-    "charglen",
+    "coppertor",
     "wraithpass",
-    "kestlestead"
+    "ashfen"
    ],
    "intro": [
     {
@@ -11981,7 +11981,7 @@
     ],
     [
      "put",
-     "charglen",
+     "coppertor",
      "va",
      2,
      0,
@@ -12042,10 +12042,10 @@
     }
    ],
    "stage": {
-    "lan": "larkridge",
+    "lan": "bramwash",
     "foe": [
      "put",
-     "rowanfield",
+     "charglen",
      "pt",
      2,
      0,
@@ -12158,17 +12158,17 @@
   {
    "id": "c43",
    "act": 3,
-   "title": "Kapnikon Dark",
+   "title": "Drakontion Dark",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "glimwash",
-    "lindenfield"
+    "fernlea",
+    "hollinfen"
    ],
    "intro": [
     {
      "who": "pell",
-     "text": "Nyssa's village. Kapnikon. No lit window anywhere."
+     "text": "Nyssa's village. Drakontion. No lit window anywhere."
     },
     {
      "who": "orrin",
@@ -12242,7 +12242,7 @@
    "ops": [
     [
      "comp",
-     "glimwash",
+     "fernlea",
      0
     ],
     [
@@ -12278,39 +12278,39 @@
      "rnd": 0
     }
    },
-   "brief": "The last road to Mavropyle runs through Kapnikon, Nyssa's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Embassy walks through on its last two candles. Keep the frost off the bearers.",
-   "sum": "The Embassy walked through Kapnikon on its last two candles; Zoe found her aunt's grave.",
-   "bg": "charglen",
+   "brief": "The last road to Mavropyle runs through Drakontion, Nyssa's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Embassy walks through on its last two candles. Keep the frost off the bearers.",
+   "sum": "The Embassy walked through Drakontion on its last two candles; Zoe found her aunt's grave.",
+   "bg": "drakeford",
    "why": "The last road to the gate runs through Nyssa's village.",
    "echo": [
     {
      "f": "coal",
      "v": "a",
      "who": "kestrel",
-     "text": "The oil boy from Spilia is here. Tasos. He knows a lit way through Kapnikon.",
+     "text": "The oil boy from Spilia is here. Tasos. He knows a lit way through Drakontion.",
      "tag": "Because you let Tasos keep the oil"
     },
     {
      "f": "coal",
      "v": "b",
      "who": "kestrel",
-     "text": "Nobody in Kapnikon will open a door to us. Somebody remembers Spilia.",
+     "text": "Nobody in Drakontion will open a door to us. Somebody remembers Spilia.",
      "tag": "Because you took Tasos's oil"
     }
    ],
    "stage": {
-    "lan": "lindenfield",
+    "lan": "hollinfen",
     "foe": [
      "put",
-     "ashfen",
+     "hobstead",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "lindenfield",
+    "cam": "hollinfen",
     "mark": {
-     "region": "lindenfield",
+     "region": "hollinfen",
      "kind": "grave",
      "label": "Graves"
     }
@@ -12331,7 +12331,7 @@
     "ev": {
      "title": "A guide who knows too much",
      "who": "kestrel",
-     "text": "A shepherd from Filyra offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "text": "A shepherd from Prinari offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
      "a": [
       "Trust the shepherd",
       "+1 step now, but the Watch rolls 1 die more from now on",
@@ -12402,8 +12402,8 @@
    "theatre": "Golden City",
    "regions": [
     "citadel",
-    "quarryglen",
-    "aldertor",
+    "charglen",
+    "kestlestead",
     "blackgate",
     "wraithpass"
    ],
@@ -12520,7 +12520,7 @@
     ],
     [
      "put",
-     "quarryglen",
+     "charglen",
      "au",
      4,
      2,
@@ -12528,7 +12528,7 @@
     ],
     [
      "put",
-     "aldertor",
+     "kestlestead",
      "gr",
      3,
      2,
@@ -12556,7 +12556,7 @@
    "bg": "camp",
    "why": "The King himself takes the field at the black gate.",
    "stage": {
-    "lan": "hazelbarrow",
+    "lan": "drakeford",
     "cam": "blackgate",
     "mark": {
      "region": "blackgate",
@@ -12629,8 +12629,8 @@
    "theatre": "the Night Throne",
    "regions": [
     "cinderplain",
-    "charglen",
-    "emberwaste"
+    "coppertor",
+    "cairncombe"
    ],
    "intro": [
     {
@@ -12735,7 +12735,7 @@
     ],
     [
      "put",
-     "charglen",
+     "coppertor",
      "au",
      3,
      2,
@@ -12743,7 +12743,7 @@
     ],
     [
      "put",
-     "emberwaste",
+     "cairncombe",
      "va",
      3,
      1,
@@ -12790,7 +12790,7 @@
    "bg": "road",
    "why": "A host waits on the plain below the Furnace.",
    "stage": {
-    "lan": "mallowwick",
+    "lan": "heronmarsh",
     "cam": "cinderplain",
     "mark": {
      "region": "cinderplain",
@@ -12806,9 +12806,9 @@
       "n": "Muster field of Tephra"
      },
      {
-      "rid": "crossing",
+      "rid": "ashfen",
       "k": "muster",
-      "n": "Barracks of Porthmos"
+      "n": "Barracks of Elodes"
      },
      {
       "rid": "wraithpass",
@@ -12819,14 +12819,14 @@
     "ev": {
      "title": "Deserters at the gate",
      "who": "darian",
-     "text": "Forty men from Tephra walk up to Porthmos under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "text": "Forty men from Tephra walk up to Elodes under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
      "a": [
       "Take them in",
-      "+2 soldiers at Porthmos, but the rival gets +1 action die for 2 turns",
+      "+2 soldiers at Elodes, but the rival gets +1 action die for 2 turns",
       [
        [
         "put",
-        "crossing",
+        "ashfen",
         "au",
         2,
         0,
@@ -12893,8 +12893,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "glimwash",
-    "sootcombe"
+    "belllea",
+    "cinderplain"
    ],
    "intro": [
     {
@@ -12979,7 +12979,7 @@
    "ops": [
     [
      "comp",
-     "glimwash",
+     "belllea",
      0
     ],
     [
@@ -13043,15 +13043,15 @@
    "stage": {
     "foe": [
      "put",
-     "scorchford",
+     "hollinfen",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "glimwash",
+    "cam": "belllea",
     "mark": {
-     "region": "glimwash",
+     "region": "belllea",
      "kind": "banner",
      "label": "King's guard"
     }
@@ -13147,7 +13147,7 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "aldertor"
+    "sootcombe"
    ],
    "intro": [
     {
@@ -13226,7 +13226,7 @@
    "ops": [
     [
      "comp",
-     "aldertor",
+     "sootcombe",
      0
     ],
     [
@@ -13278,18 +13278,18 @@
    "bg": "kiln",
    "why": "The heat of the Furnace fights the Relic's cold.",
    "stage": {
-    "lan": "rowanfield",
+    "lan": "coppertor",
     "foe": [
      "put",
-     "emberwaste",
+     "cinderplain",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "rowanfield",
+    "cam": "coppertor",
     "mark": {
-     "region": "aldertor",
+     "region": "sootcombe",
      "kind": "candle",
      "label": "The empty candle box"
     }
@@ -13302,9 +13302,9 @@
       "n": "Watchtower of Phasma Pass"
      },
      {
-      "rid": "crossing",
+      "rid": "kestlestead",
       "k": "supply",
-      "n": "Supply road of Porthmos"
+      "n": "Supply road of Kastron"
      },
      {
       "rid": "ashfields",
@@ -13315,7 +13315,7 @@
     "ev": {
      "title": "The smugglers’ boat",
      "who": "pell",
-     "text": "Nikon has found a boatman below Sorbia who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
+     "text": "Nikon has found a boatman below Orichal who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
      "a": [
       "Take the boat",
       "+2 steps now, but +2 corruption",
@@ -13380,14 +13380,14 @@
   {
    "id": "c57",
    "act": 3,
-   "title": "Salina Blockade",
+   "title": "Flogera Blockade",
    "boss": false,
    "theatre": "Golden City",
    "regions": [
     "brinemouth",
-    "drakeford",
+    "mallowwick",
     "saltfang",
-    "heronmoor"
+    "cairncombe"
    ],
    "intro": [
     {
@@ -13488,7 +13488,7 @@
     ],
     [
      "put",
-     "drakeford",
+     "mallowwick",
      "au",
      2,
      1,
@@ -13525,15 +13525,15 @@
      "rnd": 0
     }
    },
-   "brief": "Halikarna is the corsairs' last harbour, a ring of black rock past Salina where Ostrak's hired ships winter. While the Embassy climbs, the Empire's fleets must cut off the raiders so nothing reaches Mavropyle by sea. The fire-ships are ready. Take Halikarna.",
+   "brief": "Halikarna is the corsairs' last harbour, a ring of black rock past Flogera where Ostrak's hired ships winter. While the Embassy climbs, the Empire's fleets must cut off the raiders so nothing reaches Mavropyle by sea. The fire-ships are ready. Take Halikarna.",
    "sum": "The fleets took Halikarna and freed the refugee boats.",
    "bg": "coast",
    "why": "Halikarna is the last harbour feeding the raids.",
    "stage": {
-    "lan": "wetherbarrow",
+    "lan": "briarreach",
     "foe": [
      "put",
-     "saltreach",
+     "scorchford",
      "sh",
      2,
      0,
@@ -13645,11 +13645,11 @@
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
-    "coppertor",
-    "rowanfield",
-    "ashfields",
+    "charglen",
     "cairncombe",
-    "hollinfen"
+    "ashfields",
+    "saltreach",
+    "scorchford"
    ],
    "intro": [
     {
@@ -13748,7 +13748,7 @@
     ],
     [
      "put",
-     "coppertor",
+     "charglen",
      "au",
      3,
      2,
@@ -13756,7 +13756,7 @@
     ],
     [
      "put",
-     "rowanfield",
+     "cairncombe",
      "va",
      3,
      1,
@@ -13798,10 +13798,10 @@
    "bg": "road",
    "why": "Tephra feeds the King's guard in Nyktos.",
    "stage": {
-    "lan": "yarrowdale",
+    "lan": "haredowns",
     "foe": [
      "put",
-     "cairncombe",
+     "saltreach",
      "pt",
      2,
      0,
@@ -13904,8 +13904,8 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
+    "mirelea",
     "glimwash",
-    "badgermarsh",
     "gallowmere",
     "blackgate"
    ],
@@ -14008,7 +14008,7 @@
     ],
     [
      "put",
-     "glimwash",
+     "mirelea",
      "gr",
      4,
      2,
@@ -14016,7 +14016,7 @@
     ],
     [
      "put",
-     "badgermarsh",
+     "glimwash",
      "df",
      3,
      1,
@@ -14044,7 +14044,7 @@
    "bg": "camp",
    "why": "The Marshal defends the Throne's lake and gate.",
    "stage": {
-    "lan": "stagheath",
+    "lan": "drakeford",
     "cam": "gallowmere",
     "mark": {
      "region": "gallowmere",
@@ -14116,9 +14116,9 @@
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
-    "quarryglen",
-    "charglen",
-    "crossing",
+    "flintbarrow",
+    "cairncombe",
+    "mossdale",
     "citadel"
    ],
    "intro": [
@@ -14159,10 +14159,10 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Porthmos and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Vryonas and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
     "k": "hold",
     "rids": [
-     "crossing",
+     "mossdale",
      "citadel"
     ]
    },
@@ -14213,7 +14213,7 @@
     ],
     [
      "put",
-     "quarryglen",
+     "flintbarrow",
      "pt",
      6,
      2,
@@ -14221,7 +14221,7 @@
     ],
     [
      "put",
-     "charglen",
+     "cairncombe",
      "pt",
      5,
      0,
@@ -14250,7 +14250,7 @@
      "rnd": 0
     }
    },
-   "brief": "The Unlit King has thrown everything left at Chrysopolis, hoping a fallen city will call the Embassy back from the Furnace. Leon stands under his grandfather's mosaic. Today he will hold the walls the hard way, with soldiers and no relic. Hold Porthmos and Chrysopolis.",
+   "brief": "The Unlit King has thrown everything left at Chrysopolis, hoping a fallen city will call the Embassy back from the Furnace. Leon stands under his grandfather's mosaic. Today he will hold the walls the hard way, with soldiers and no relic. Hold Vryonas and Chrysopolis.",
    "sum": "Chrysopolis held the last attack the hard way, without the Relic.",
    "bg": "citadel",
    "why": "Everything the Night Court have left comes for Chrysopolis.",
@@ -14271,8 +14271,8 @@
     }
    ],
    "stage": {
-    "lan": "tansytor",
-    "cam": "crossing",
+    "lan": "briarreach",
+    "cam": "mossdale",
     "mark": {
      "region": "citadel",
      "kind": "banner",
@@ -14345,7 +14345,7 @@
       "goal": {
        "k": "hold",
        "rids": [
-        "crossing",
+        "mossdale",
         "citadel"
        ],
        "gar": 3
@@ -14372,7 +14372,7 @@
    "boss": true,
    "theatre": "the Night Throne",
    "regions": [
-    "aldertor"
+    "hollinfen"
    ],
    "intro": [
     {
@@ -14463,7 +14463,7 @@
    "ops": [
     [
      "comp",
-     "aldertor",
+     "hollinfen",
      0
     ],
     [
@@ -14558,15 +14558,15 @@
    "stage": {
     "foe": [
      "put",
-     "quarryglen",
+     "flintbarrow",
      "pt",
      2,
      0,
      0
     ],
-    "cam": "aldertor",
+    "cam": "hollinfen",
     "mark": {
-     "region": "aldertor",
+     "region": "hollinfen",
      "kind": "crown",
      "label": "The Unlit King"
     }
