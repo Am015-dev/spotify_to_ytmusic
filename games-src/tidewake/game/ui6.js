@@ -48,7 +48,7 @@ function causeOf(why){const w=String(why||'');let m;
   if(/rift/.test(w))return {k:'rift',t:'the Rift Gate could not find it a safe landing.'};
   return {k:'other',t:w+'.'}}
 const youSeat=()=>{try{return viewSeat()}catch(e){return -1}};
-function sunkAdd(e){if(!G||UI.sunkSeen&&UI.sunkSeen[e.key])return;(UI.sunkSeen=UI.sunkSeen||{})[e.key]=1;const c=causeOf(e.why);
+function sunkAdd(e){if(UI.toSink)UI.toSink=UI.toSink.filter(i=>i!==e.seat);if(!G||UI.sunkSeen&&UI.sunkSeen[e.key])return;(UI.sunkSeen=UI.sunkSeen||{})[e.key]=1;const c=causeOf(e.why);
   let card=c.k==='collision'?UI.sunk.find(x=>x.k==='collision'&&x.key0===e.key0):null;
   if(card){if(!card.seats.includes(e.seat))card.seats.push(e.seat)}
   else{card={id:Math.random().toString(36).slice(2),seats:[e.seat],k:c.k,t:c.t,key0:e.key0,cur:e.cur,actor:e.actor};UI.sunk.push(card);if(UI.sunk.length>4)UI.sunk.shift()}
