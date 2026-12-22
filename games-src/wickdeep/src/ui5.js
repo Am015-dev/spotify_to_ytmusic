@@ -9,26 +9,20 @@
   // the banner states the step without giving the answer; Hint shows the answer once). 'on' / 'off' force it. Menu > Help > Guide.
   var GKEY = 'wickdeep-coach';
   function guideMode() { try { return localStorage.getItem(GKEY) || 'auto'; } catch (e) { return 'auto'; } }
-  function guideOn() { var m = guideMode(); if (m === 'on') return true; if (m === 'off') return !!NX.hint; return !!UI.room || !CAMP || Object.keys(CAMP.done || {}).length < 2 || !!NX.hint; }
+  function guideOn() { var m = guideMode(); if (m === 'on') return true; if (m === 'off') return !!NX.hint; if (UI.room) return !!NX.hint; return !CAMP || Object.keys(CAMP.done || {}).length < 2 || !!NX.hint; }
   window.WDGuide = { mode: guideMode, set: function (m) { try { localStorage.setItem(GKEY, m); } catch (e) { } nxUpdate(); }, on: guideOn };
   var RKEY = 'wickdeep-rooms-v1';
-  // ---------- tutorial rooms (presentation only: ordinary scenarios with tiny maps) ----------
-  var M = function (m) { return { m: m, n: ['n', 'n', 'n'] }; };
-  D.SCEN[101] = { id: 101, n: 'First Steps', act: 0, goal: { t: 'reach', text: 'Walk to the exit' }, intro: [], outro: '', legend: {}, unlock: [], reward: {},
-    map: ['.....', '.S...', '..X..'] };
-  D.SCEN[102] = { id: 102, n: 'First Foe', act: 0, goal: { t: 'kill', text: 'Beat the rat' }, intro: [], outro: '', unlock: [], reward: {},
-    map: ['......', '.S..a.', '......'], legend: { a: M('rat') } };
-  D.SCEN[103] = { id: 103, n: 'Two Heroes', act: 0, goal: { t: 'kill', text: 'Beat the rats' }, intro: [], outro: '', unlock: [], reward: {},
-    map: ['........', '.S.S..$.', '.....a..', '..a.....'], legend: { a: M('rat') } };
+  // ---------- the first game: three small fights (D.ROOMS in scen.js), free choice, no ring unless 8 s pass without a tap ----------
+  var RNOW = 'wickdeep-room-v1';   // the room to go on with after closing the page
   function startRoom(n) {
-    UI.room = n; UI.tut = false; UI.goals = null; UI.roomT = 0; CAMP = CAMP || C.load();
-    var party = n < 3 ? [{ cls: 'warden', lvl: 1, cards: ['ww01', 'ww05', 'ww04', 'ww07'].concat(n === 2 ? ['ww02', 'ww03'] : []) }] : [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }];
-    G = E.newScenario(100 + n, party, { seed: 4240 + n, diff: -2 });
-    UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null; NX.sel = {};
+    UI.room = n; UI.tut = false; UI.goals = null; CAMP = CAMP || C.load();
+    try { localStorage.setItem(RNOW, n); } catch (e) { }
+    G = D.newRoom(E, n, 4240 + n + (Date.now() % 1000) * 10);
+    UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null; NX.sel = {}; NX.hint = null; idleAt = Date.now();
     enterBoard();
   }
   function finishRooms() {
-    try { localStorage.setItem(RKEY, '1'); } catch (e) { }
+    try { localStorage.setItem(RKEY, '1'); localStorage.removeItem(RNOW); } catch (e) { }
     UI.room = 0; G = null;
     CAMP = C.load();
     if (!CAMP) { CAMP = C.newCamp(['warden', 'ringer'], 0); C.save(CAMP); showBrief(1); } else showCamp();
@@ -36,20 +30,32 @@
   function roomsDone() { try { return !!localStorage.getItem(RKEY); } catch (e) { return true; } }
   window.WDROOMS = { start: startRoom, done: roomsDone };
   var _save = save; save = function () { if (UI.room) return; _save(); };
-  var _sr = showResult; showResult = function () {
-    if (!(UI.room && G && G.done)) return _sr();
-    if (UI.roomT) return; var n = UI.room, won = G.done.won;
-    toast(won ? (n < 3 ? 'Room clear!' : 'You are ready!') : 'Knocked out. Try again!');
-    UI.roomT = setTimeout(function () { UI.roomT = 0; if (!won) startRoom(n); else if (n < 3) startRoom(n + 1); else finishRooms(); }, speed(1100));
-  };
+  var idleAt = Date.now(), lockTill = 0;
+  // the tap on 'Next room' (or its double) must never land on a card of the next room
+  ['pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, function (e) {
+    if (Date.now() < lockTill) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (t === 'pointerdown') { idleAt = Date.now(); if (UI.room && NX.hint) { NX.hint = null; nxUpdate(); } }
+  }, true); });
+  setInterval(function () { if (UI.busy) idleAt = Date.now(); if (UI.room && G && !G.done && G.ask && !UI.busy && UI.mode === 'play' && !NX.hint && Date.now() - idleAt > 8000) { NX.hint = JSON.stringify(G.ask) + '|' + G.round; nxUpdate(); } }, 500);
+  // a room ends with what happened and what the next one adds, in the hand panel; it waits for my tap
+  function roomEnd() {
+    var n = UI.room, won = G.done.won, foes = {}, lost = 0, tray = $('tray');
+    G.figs.forEach(function (f) { if (f.kind === 'hero') lost += f.max - Math.max(0, f.hp); });
+    var txt = won ? 'You did it in ' + G.round + (G.round === 1 ? ' round' : ' rounds') + (lost ? ' and lost ' + lost + ' HP.' : ' without a scratch.') : 'The foes were stronger this time.';
+    setPrompt('', [{ t: !won ? 'Try again' : n < 3 ? 'Next room' : 'Start the full game', cls: 'go', id: 'roomnext', fn: function () { lockTill = Date.now() + 700; if (!won) startRoom(n); else if (n < 3) startRoom(n + 1); else finishRooms(); } }]);
+    tray.innerHTML = '<div class="roomend"><h3>' + (won ? 'Room clear!' : 'Knocked out') + '</h3><p>' + esc(txt) + '</p><p><b>' + esc(won ? D.ROOMS[n].next : 'Tip: a card with Shield softens every hit that round.') + '</b></p></div>'; tray.className = '';
+  }
+  var _rd0 = renderDock; renderDock = function () { _rd0(); if (UI.room && G && G.done && !UI.busy) roomEnd(); };
+  var _sr = showResult; showResult = function () { if (!UI.room) return _sr(); if (G && G.done && !UI.busy) renderDock(); };
+  var skipB = document.createElement('button'); skipB.id = 'roomskip'; skipB.type = 'button'; skipB.className = 'btn'; skipB.textContent = 'I know this'; skipB.hidden = true;
+  skipB.addEventListener('click', function () { lockTill = Date.now() + 700; finishRooms(); }); document.querySelector('.gx-bar').insertBefore(skipB, document.querySelector('.gx-bar .gx-sp').nextSibling);
   startTutorial = function () { startRoom(1); };
-  var _qp = quickPlay; quickPlay = function () { if (!loadGame() && !C.load() && !roomsDone()) return startRoom(1); _qp(); };
-  var _eb = enterBoard; enterBoard = function () { UI.rest = null; var mc = $('modc'); if (mc) { mc.hidden = true; mc.innerHTML = ''; } _eb(); };
+  var _qp = quickPlay; quickPlay = function () { if (!loadGame() && !C.load() && !roomsDone()) { var n = 1; try { n = +localStorage.getItem(RNOW) || 1; } catch (e) { } return startRoom(D.ROOMS[n] ? n : 1); } _qp(); };
+  var _eb = enterBoard; enterBoard = function () { UI.rest = UI.foe = null; UI.foeT = null; UI.open = {}; var mc = $('modc'); if (mc) { mc.hidden = true; mc.innerHTML = ''; } _eb(); };
   var _sc = showCamp; showCamp = function () { UI.room = 0; _sc(); };
   var _ss = startScenario; startScenario = function (id, o) { UI.room = 0; _ss(id, o); };
   var _gl = goalLine; goalLine = function () {
     if (G && G.goalMet && !G.done) return 'Goal met! Finish the round to win';
-    if (UI.room === 1) return 'Goal: reach the exit';
     var g = D.SCEN[G.sc].goal; return g.t === 'kill' ? 'Goal: beat all foes' : g.t === 'reach' ? 'Goal: reach the exit' : g.t === 'escape' ? 'Goal: all to the exit' : 'Goal: ' + _gl();
   };
 
@@ -109,10 +115,10 @@
     });
     var oldH = document.querySelector('#board > #hintbtn'); if (oldH) oldH.remove();
     _sp(text, btns);
-    var hb = $('hintbtn'); if (hb && innerWidth < 700 && hb.parentNode !== $('board')) $('board').appendChild(hb);   // phone: Hint lives in the board corner (a prompt-row button squeezed the played cards under the hero bar)
+    var hb = $('hintbtn'); if (hb && UI.room && innerWidth < 700 && G.ask && G.ask.h !== 'sel') hb.remove(); else if (hb && innerWidth < 700 && hb.parentNode !== $('board')) $('board').appendChild(hb);   // phone: Hint lives in the board corner (a prompt-row button squeezed the played cards under the hero bar)
     nxUpdate();
   };
-  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (glowing icon at the top): some cards can use it for a bonus.'); } };
+  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; skipB.hidden = !UI.room || !!G.done; if (on && !NX.said.el && !UI.room) { NX.said.el = 1; toast('An element is charged (glowing icon at the top): some cards can use it for a bonus.'); } };
 
   // ---------- the next action ----------
   function heroForSel() { var hs = E.liveHeroes(G), i = UI.tab < hs.length ? UI.tab : 0; if (hs[i] && G.sel[hs[i].id]) { var nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) i = nx; } return hs[i]; }
@@ -141,7 +147,7 @@
     var gx = [].slice.call(document.querySelectorAll('.gxst-ib[aria-label="Close"]')).filter(function (b) { return b.offsetParent !== null; })[0];
     if (gx && !(window.GXST && GXST.active && GXST.active())) return { el: gx, say: 'Close the lesson to go back.' };   // during a live lesson the ring belongs on the lesson's own target, never on its Close button
     var dr = q('.gx-drawer.on .gx-x, .gx-drawer.open .gx-x, .gx-drawer.on [data-close], [role=dialog]:not([hidden]) .x');   // the shell marks an open drawer with .on if (dr && dr.getClientRects().length) return { el: dr, say: 'Close this to keep playing.' };
-    if (!G || G.done) return { el: null, say: G && G.done ? (G.done.won ? 'Room clear!' : 'Knocked out.') : '' };
+    if (!G || (G.done && !UI.busy)) return { el: null, say: G && G.done ? (G.done.won ? 'You win!' : 'Knocked out.') : '' };
     if (lesson() && GXST.state().phase !== 'play') return { el: null, say: '' };   // won or lost: only the lesson card speaks
     if (UI.busy || !G.ask) { var mt = G.order && G.order[G.ti] && G.order[G.ti].mt; return { el: null, say: UI.cap || (mt ? (D.MON[mt] || D.BOSS[mt]).n + ' turn' : 'Next turn'), wait: 1 }; }
     if (UI.insp && !UI.insp.lesson) return { el: $('inspx'), say: 'Tap Close to go back to your cards.' };
@@ -156,7 +162,7 @@
       if ((s === 'rest' || f.hand.length < 2) && $('lrbtn')) return { el: $('lrbtn'), say: who(f) + (f.hand.length < 2 ? 'Out of cards: tap Rest to get them back.' : 'Low on cards: tap Rest to get your played cards back.') };
       if (s === 'rest') s = [];   // resting is not allowed yet (fewer than 2 played cards): ring a card instead
       var c = s.filter(function (x) { return p.indexOf(x) < 0; })[0] || f.hand.filter(function (x) { return p.indexOf(x) < 0; })[0];
-      var say = p.length ? who(f) + 'Pick one more card.' : UI.room === 1 ? 'Reach the exit to win. Tap the glowing card.' : UI.room === 2 && G.round === 1 ? 'Beat the rat to win. Pick cards with Attack.' : UI.room === 3 && G.round === 1 ? who(f) + 'Each hero picks 2 cards.' : who(f) + 'Tap the glowing card.';
+      var say = p.length ? who(f) + 'Pick one more card.' : who(f) + 'Tap the glowing card.';
       return { el: cardBtn(c), say: say };
     }
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
@@ -190,6 +196,13 @@
     }
     return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
   }
+  // the few lines the opening rooms say: how to win, then what to do with the two cards
+  function roomLine() {
+    var A = G && !G.done && !UI.busy && G.ask; if (!A) return '';
+    if (A.h === 'sel') { var f = heroForSel(), p = f && UI.sel[f.id] || [], two = E.liveHeroes(G).length > 1; return p.length === 2 ? 'Tap Go to play them.' : p.length ? 'Pick one more card.' : f && f.hand.length < 2 ? 'Out of cards. Tap Rest to get them back.' : G.round === 1 && !Object.keys(G.sel).length ? D.ROOMS[UI.room].say : (two ? D.HERO[f.cls].n + ': pick' : 'Pick') + ' 2 cards.'; }
+    if (A.h === 'first' && UI.room === 1 && G.round === 1) return 'Play the top of one card, the bottom of the other.';
+    return '';
+  }
   // strip + ring
   var strip = document.createElement('div'); strip.id = 'nstrip'; strip.setAttribute('aria-live', 'polite'); $('board').appendChild(strip);
   var ring = document.createElement('div'); ring.id = 'nring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
@@ -215,7 +228,8 @@
     var quiet = UI.mode === 'play' && !guideOn();
     document.body.classList.toggle('nx-quiet', quiet);
     document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play' && !quiet);
-    if (quiet && n.say && !n.wait) { var pt = ($('prompt') && $('prompt').textContent.trim()) || ''; n = Object.assign({}, n, { say: pt || n.say.replace(/:.*$/, ': your move') }); }
+    if (quiet && UI.room && roomLine()) n = Object.assign({}, n, { say: roomLine() });
+    else if (quiet && n.say && !n.wait) { var pt = ($('prompt') && $('prompt').textContent.trim()) || ''; n = Object.assign({}, n, { say: pt || n.say.replace(/:.*$/, ': your move') }); }
     if (n.say) n = Object.assign({}, n, { say: n.say.charAt(0).toUpperCase() + n.say.slice(1) });
     strip.textContent = n.say || ''; strip.hidden = !n.say || UI.mode !== 'play' || !!(window.GXST && GXST.active && GXST.active());
     document.documentElement.style.setProperty('--nsh', (strip.offsetHeight || 40) + 'px');   // the turn order and goal sit under the strip, however many lines it has

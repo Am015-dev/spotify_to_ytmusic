@@ -657,12 +657,12 @@ html.desk #tray .cd.wc.play,html.desk #tray .cd.wc.play:hover{transform:none!imp
 html.desk #tray .fan.dk{flex:none;display:grid!important;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;padding:4px 0!important;overflow:visible!important;align-items:stretch!important}
 html.desk #tray .fan.dk .cd.wc,html.desk #tray .fan.dk .cd.wc.sel{--cw:auto;width:auto;min-width:0;margin:0!important;height:auto!important;min-height:0!important;flex:none!important}
 html.desk #tray .fan.dk .cd.wc.sel,html.desk #tray .fan.dk .cd.wc.sel:hover{transform:none!important}
-html.desk #tray .fan.dk .cd.wc .art{height:78px;flex:none}html.desk #tray .fan.dk.slimc .cd.wc .art{display:none}
+html.desk #tray .fan.dk .cd.wc .art{height:var(--art,78px);flex:none}html.desk #tray .fan.dk.slimc .cd.wc .art{display:none}
 html.desk #tray .fan.dk.slimc .cd.wc .half{min-height:26px!important;padding:2px 6px!important}
 html.desk #tray.playrow{flex-flow:row wrap!important;align-items:flex-start}
 html.desk #tray#tray .fan.dk .cd.wc .aw,html.desk #tray#tray .fan.dk .cd.wc .av{font-size:18px!important}
 html.desk #tray.playrow .cd.wc.play{--cw:auto;flex:1 1 0!important;width:auto;max-width:300px;margin:0!important;height:auto!important}
-html.desk #tray.playrow .cd.wc .art{height:110px}html.desk #tray.playrow .cd.wc .half{min-height:64px!important}
+html.desk #tray.playrow .cd.wc .art{height:clamp(90px,18vh,190px)}html.desk #tray.playrow .cd.wc .half{min-height:clamp(56px,9vh,96px)!important}
 html.desk #tray#tray.playrow .cd.wc .aw,html.desk #tray#tray.playrow .cd.wc .av{font-size:20px!important}
 html.desk #tray>.info{flex:none;font-size:18px;margin:0;color:#fbeed2;max-width:none}html.desk #tray>.inspd{flex:1 1 auto;overflow-y:auto}
 html.desk #tray>.mcardv{flex:none;width:auto;max-width:none;align-self:stretch;gap:16px;padding:16px}html.desk .mcardv canvas{width:84px;height:84px}html.desk .mcardv .t,html.desk .mcardv .a{font:700 20px/1.35 var(--tx)}
@@ -1146,3 +1146,28 @@ body.nx-dim #tray .cd:not(.cdbig .cd) .half:not(.nx-t),body.nx-dim #tray .cd .ba
 }
 html.desk .gxst-card.gxst-inslot{font-size:18px}html.desk .gxst-card.gxst-inslot .gxst-goal{font-size:20px}
 @media (max-width:390px){#tray.hand3 .fan.grid .cd.wc .in{margin-right:2px}#tray.hand3 .fan.grid .cd.wc .hd{padding:1px 0 1px 2px}#tray.hand3 .fan.grid .cd.wc .nm{letter-spacing:-.5px}}
+
+/* the foes' open card (ui6), 'Show again', the end of an opening room (ui5) */
+#foeplan[hidden],#again[hidden],#roomskip[hidden]{display:none!important}
+#foeplan{position:absolute;left:6px;bottom:6px;z-index:4;display:flex;flex-direction:column;gap:4px;pointer-events:none;color:#fbeed2;font:400 15px/1.2 var(--tx)}
+#foeplan .fp{display:flex;gap:6px;align-items:center;max-width:180px;padding:3px 8px 3px 4px;border-radius:8px;background:#2a1a10;border:2px solid #8a4a34}
+#foeplan .fp canvas{display:none}#foeplan .fp p{margin:0}#foeplan .fp b{font-size:15px}#foeplan .fpi{margin-left:6px;color:#ffd98a;font-weight:700;white-space:nowrap}
+#foeplan .fp.now{border-color:#ffd34a}
+#again{position:absolute;right:104px;bottom:6px;z-index:5;min-height:44px;padding:0 10px;font-size:15px}
+#roomskip{min-height:40px;padding:0 8px;font-size:14px;margin:0 2px}
+.roomend{flex:1;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:8px 16px;color:#fbeed2;font:400 18px/1.35 var(--tx)}
+.roomend h3{margin:0;font-size:26px;color:#ffd98a}.roomend p{margin:0}
+html.desk #foeplan{position:static;flex:none;margin-top:auto;gap:8px;font-size:20px}
+html.desk #foeplan .fp{max-width:none;padding:12px 16px;gap:16px;border-radius:12px}
+html.desk #foeplan .fp canvas{display:block;width:clamp(72px,12vh,128px);height:clamp(72px,12vh,128px);flex:none}
+html.desk #foeplan .fp b{font-size:22px}html.desk #foeplan .fp p{font-size:24px;line-height:1.25;margin:4px 0}html.desk #foeplan .fph{font-size:18px;color:#e6d6b6}
+html.desk #again{right:auto;left:120px;bottom:14px;font-size:18px}
+html.desk #roomskip{font-size:16px}
+html.desk .roomend{flex:none;padding:32px 16px;font-size:22px}html.desk .roomend h3{font-size:34px}
+/* a lesson's result stays in the lesson's own slot over the map or the hand: stars in the title bar, one text, the buttons */
+.gxst-card.gxst-inslot:is(.gxst-win,.gxst-fail) .gxst-stars{position:absolute;top:7px;right:88px;margin:0;line-height:1}
+.gxst-card.gxst-inslot.gxst-win .gxst-stars,.gxst-card.gxst-inslot.gxst-win .gxst-stars *{color:#fff}
+.gxst-card.gxst-inslot.gxst-win .gxst-rule,.gxst-card.gxst-inslot.gxst-fail .gxst-say{display:none}
+.gxst-card.gxst-inslot:is(.gxst-win,.gxst-fail) :is(.gxst-say,.gxst-msg){margin:6px 10px;line-height:1.2}
+.gxst-card.gxst-inslot:is(.gxst-win,.gxst-fail) .gxst-ft{padding:2px 8px 4px}
+html:not(.desk) #board:has(#modc:not([hidden])) #foeplan{visibility:hidden}   /* phone: the luck card may need its corner */

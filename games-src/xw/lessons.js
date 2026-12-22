@@ -88,7 +88,7 @@
         var pk = UI.draft.s1;
         if (pk == null) return 'Keep the Slate in front of you: tap a straight arrow.';
         var pose = finalPose(m, B(m), dialOf(m)[pk]);
-        return inArcOf(m, pose).some(function (x) { return x.e === f; }) ? 'The Slate is in your gold arc. Tap Lock.' : 'From there you cannot shoot. Try a straight arrow.';
+        return inArcOf(m, pose).some(function (x) { return x.e === f; }) ? 'The Slate is in your sights. Tap Lock.' : 'From there you cannot shoot. Try a straight arrow.';
       }
       if (UI.draft.s1 != null) return 'Tap Fly: every ship now flies its move.';
       return AIM_START;
@@ -116,9 +116,10 @@
   { var oR = render; render = function () { var r = oR.apply(this, arguments); try { syncGoal(); } catch (e) { } return r; }; }
   setInterval(function () { try { syncGoal(); } catch (e) { } }, 250);
   // the lesson card on a laptop: a strip under the last ship card of the left (your) column, never over the ship cards
+  // laptop: the card lies in the rival's panel, my own panel holds the dial
   var laptopSlot = function () {
     if (!(innerWidth >= 1200 && innerWidth > innerHeight * 1.4)) return null;
-    var sec = document.querySelector('#bfside section.y');
+    var sec = document.querySelector('#bfside section.e');
     if (!sec || !sec.getClientRects().length) return null;
     var r = sec.getBoundingClientRect(), cards = sec.querySelectorAll('.scard'), last = cards[cards.length - 1];
     var top = last ? last.getBoundingClientRect().bottom + 8 : r.top + 40;

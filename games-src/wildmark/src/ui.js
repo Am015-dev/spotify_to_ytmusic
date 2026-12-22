@@ -166,9 +166,11 @@ function aiStep() {
   if (!G || G.over || !G.seats[G.cur].ai || UI.tutor) return;
   var nm = G.seats[G.cur].name, seat = G.cur, me = meSeat(), slow = !UI.fast && UI.humans === 1 && UI.mode !== 'tutorial', g = G;
   if (slow && !UI.replay && !UI.rec) { UI.rec = { before: WM.clone(G), moves: [], cells: {}, cols: [], said: [] }; UI.last = null; }
-  var next = function () { if (UI.replay) return UI.replay.moves[UI.replay.i++]; var x = WM.AI.choose(G); if (slow) UI.rec.moves.push(x); return x; };
+  // Show again takes each move's result from the record: working it out a second time drifted from what really happened
+  var next = function () { return UI.replay ? UI.replay.moves[UI.replay.i].m : WM.AI.choose(G); };
+  var put = function (x) { if (UI.replay) Object.assign(G, WM.clone(UI.replay.moves[UI.replay.i++].after)); else { WM.apply(G, x); if (slow) UI.rec.moves.push({ m: x, after: WM.clone(G) }); } };
   var m = next();
-  if (G.stage !== 'pick') { WM.apply(G, m); render(); step(); return; }
+  if (G.stage !== 'pick') { put(m); render(); step(); return; }
   if (!slow) {
     UI.aiT = setTimeout(function () {
       if (!G || G.over) return;
@@ -192,7 +194,7 @@ function aiStep() {
   var move = function () {
     if (G !== g) return;
     if (m.t === 'wipe3' || m.t === 'wipe') {   // a sweep is said and shown, then the turn goes on by itself: only the two rests wait
-      WM.apply(G, m); sfx('wipe'); UI.showAI = { text: nm + (m.t === 'wipe3' ? ' sweeps three matching animals away' : ' spends an acorn on new animals'), sub: '' }; render(); m = next();
+      put(m); sfx('wipe'); UI.showAI = { text: nm + (m.t === 'wipe3' ? ' sweeps three matching animals away' : ' spends an acorn on new animals'), sub: '' }; render(); m = next();
       UI.aiT = setTimeout(move, UI.aiSkip ? 0 : restMs()); return;
     }
     var col = m.t === 'free' ? [m.ti, m.ki] : [m.i, m.i], tile = G.market.tiles[col[0]], a = G.market.toks[col[1]];
@@ -200,14 +202,14 @@ function aiStep() {
     rivalStep(nm + (m.t === 'free' ? ' spends an acorn: ' : ' takes ') + an(a) + ' and a ' + terrText(tile) + ' tile', mine, function () {
       var box = function (q, i) { var e = $('#mk ' + q + '[data-i="' + i + '"] svg'); return e && e.getBoundingClientRect(); }, tr = box('.mt', col[0]), kr = box('.mk', col[1]);
       var s0 = pvScore(G.seats[seat].env), ac0 = G.seats[seat].acorns - (m.t === 'free' ? 1 : 0);
-      UI.rivPick = null; WM.apply(G, m); UI.showAI = { text: nm + ' lays the tile', sub: '' }; UI.ring = []; look(seat); render();
+      UI.rivPick = null; put(m); UI.showAI = { text: nm + ' lays the tile', sub: '' }; UI.ring = []; look(seat); render();
       var mp = next();
       flyTo(mkTile(G.hold.tile, 30, mp.rot), tr, mp.c, SZ * 2, function () {
         if (G !== g) return;
-        WM.apply(G, mp); UI.ring = [mp.c]; sfx('place'); if (G.hold) UI.showAI = { text: nm + ' settles the ' + WM.ANI_NAME[a], sub: '' }; render();
+        put(mp); UI.ring = [mp.c]; sfx('place'); if (G.hold) UI.showAI = { text: nm + ' settles the ' + WM.ANI_NAME[a], sub: '' }; render();
         var m2 = next(), end = function () {
           if (G !== g) return;
-          WM.apply(G, m2); if (m2.t === 'tok') UI.ring.push(m2.c); sfx(G.last && G.last.acorn ? 'acorn' : m2.t === 'tok' ? 'tok' : 'tap');
+          put(m2); if (m2.t === 'tok') UI.ring.push(m2.c); sfx(G.last && G.last.acorn ? 'acorn' : m2.t === 'tok' ? 'tok' : 'tap');
           var f1 = WM.final(G), d = f1[seat].total - f0[seat].total, ps = pvParts(s0, pvScore(G.seats[seat].env)), ac = G.seats[seat].acorns - ac0, news = bonusWhy(f0, f1);
           if (ac > 0) ps.push({ d: ac });
           var why = (m2.t === 'tok' ? '' : 'The ' + WM.ANI_NAME[a] + ' went back to the bag. ') + pvPop(ps, 4) + (ps.length ? '. ' : '') + news.join(' ');

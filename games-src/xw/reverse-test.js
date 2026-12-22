@@ -10,20 +10,14 @@ for(const sp of [3,4,5]){const p=r(`finalPose({x:400,y:100,h:Math.PI/2},40,{s:${
   ok(Math.abs(p.y-(100+40+40*sp))<1e-6&&Math.abs(p.x-400)<1e-6,`K${sp}: moves forward ${40*sp} mm plus one base before turning`)}
 const s3=r(`finalPose({x:400,y:100,h:Math.PI/2},40,{s:3,t:'S',d:0})`);ok(Math.abs(s3.h-Math.PI/2)<1e-6,'straight 3 keeps its facing');
 
-// (12 Nov, owner bug) every move arrow is drawn relative to the ship's CURRENT facing: for every maneuver on every dial and 8 facings
-// (incl. reversed after a K-turn), the drawn arrow (ship rotation + glyph direction) must point where the ship's nose ends up.
-{const uiSrc=fs.readFileSync(path.join(__dirname,'ui.js'),'utf8');const grab=n=>{const i=uiSrc.indexOf('function '+n+'(');const r=uiSrc.slice(i);const m=/\n(function |const |\/\/ )/.exec(r.slice(1));return r.slice(0,m.index+1)};
-  r('var V3={on:false};'+grab('shipDeg')+grab('rotIco'));
-  const GLYPH={'↑':0,'↖':-45,'↗':45,'↰':-90,'↱':90};const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑']};
-  const scr=h=>Math.atan2(Math.cos(h),Math.sin(h))*180/Math.PI;const dn=a=>((a%360)+540)%360-180;
-  let n=0,bad=[];const ships=r('Object.keys(SHIPS)');
-  for(const t of ships)for(let k=0;k<8;k++){const h=-Math.PI+k*Math.PI/4;const s={x:450,y:450,h,base:'S'};const deg=r(`shipDeg(${JSON.stringify(s)})`);const dial=r(`SHIPS.${t}.dial`);
-    for(const m of dial){if(!m.s)continue;const p=r(`finalPose(${JSON.stringify(s)},40,${JSON.stringify(m)})`);const g=m.t==='K'?180:GLYPH[(ARROW[m.t]||ARROW.S)[m.d>0?1:0]];
-      const drawn=deg+g,actual=scr(p.h);n++;if(Math.abs(dn(drawn-actual))>1)bad.push(`${t} h=${(h*180/Math.PI).toFixed(0)} ${m.t}${m.s}${m.d||''}: arrow ${dn(drawn).toFixed(0)} vs nose ${actual.toFixed(0)}`);
-      // and the ship really goes the way the arrow's shaft starts: its displacement is in front of the current nose
-      const fx=Math.cos(h),fy=Math.sin(h);if((p.x-s.x)*fx+(p.y-s.y)*fy<=0)bad.push(`${t} ${m.t}${m.s}: moves backwards`)}}
-  ok(!bad.length,`arrows follow the ship's facing: ${n} maneuver x facing checks${bad.length?' '+bad.slice(0,3).join('; '):''}`);
-  const h0=r(`rotIco('↑',{x:0,y:0,h:-Math.PI/2})`);ok(/rotate\(180deg\)/.test(h0),'a reversed ship draws "straight" pointing down the screen')}
+// (22 Dec, owner rule: replaces "arrows turn with the ship") arrows are printed on the dial: they never turn, and for every move on every dial and
+// 8 facings a left arrow is a move to the pilot's own left, a right arrow to the right, a straight one keeps the course.
+{const uiSrc=fs.readFileSync(path.join(__dirname,'ui.js'),'utf8');const i=uiSrc.indexOf('function rotIco(');r(uiSrc.slice(i,uiSrc.indexOf('\n',i)));
+  let n=0,bad=[];for(const t of r('Object.keys(SHIPS)'))for(let k=0;k<8;k++){const h=-Math.PI+k*Math.PI/4,s={x:450,y:450,h,base:'S'};
+    for(const m of r(`SHIPS.${t}.dial`)){if(!m.s)continue;n++;const p=r(`finalPose(${JSON.stringify(s)},40,${JSON.stringify(m)})`),dx=p.x-s.x,dy=p.y-s.y,ahead=dx*Math.cos(h)+dy*Math.sin(h),left=dy*Math.cos(h)-dx*Math.sin(h);
+      const want=m.t==='T'||m.t==='B'?(m.d>0?-1:1):0;if(ahead<=0||(want?left*want<=1:Math.abs(left)>1))bad.push(`${t} ${m.t}${m.s}${m.d||''} at ${k*45-180} deg: left ${left.toFixed(0)}`)}}
+  ok(!bad.length,`left on the dial is the pilot's left: ${n} maneuver x facing checks${bad.length?' '+bad.slice(0,3).join('; '):''}`);
+  for(const g of ['↰','↖','↑','↗','↱'])ok(!/rotate/.test(r(`rotIco('${g}',{x:0,y:0,h:-Math.PI/2})`)),`${g} is not turned on a reversed ship`)}
 (async()=>{if(!process.env.GX_URL){console.log('skip visual part (set GX_URL)');process.exit(fails?1:0)}
   const {chromium}=require('playwright');const xp=fs.existsSync('/opt/pw-browsers/chromium')?{executablePath:'/opt/pw-browsers/chromium'}:{};const b=await chromium.launch(xp);const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await c.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(process.env.GX_URL+'/nebula-aces/');await p.waitForTimeout(3500);
@@ -46,14 +40,12 @@ const s3=r(`finalPose({x:400,y:100,h:Math.PI/2},40,{s:3,t:'S',d:0})`);ok(Math.ab
   const ds=await noseDir();ok(ds!=null&&ds<0,`straight-2 ghost nose points forward up the screen (dy=${ds&&ds.toFixed(1)})`);
   // (12 Nov) reverse the ship (as after a K-turn) and check EVERY dial arrow on screen against where its ghost's nose ends, projected
   await tap('[data-bf=dclose]').catch(()=>{});
-  const rv=await p.evaluate(()=>{const s=G.ships.find(x=>x.side===0);s.h=normA(s.h+Math.PI);UI.sugCache=null;/* no cache reset: the dial must notice the new facing by itself */render();return s.id});await p.waitForTimeout(900);
+  const rv=await p.evaluate(()=>{const s=G.ships.find(x=>x.side===0);s.h=normA(s.h+Math.PI);UI.sugCache=null;UI.draft={};/* no cache reset: the dial must notice the new facing by itself */render();return s.id});await p.waitForTimeout(900);
   await tap('.bfring.need, .bfring.done, .bfring');await p.waitForTimeout(600);
-  const chk=await p.evaluate(()=>{const s=ship(BF.sel);const GL={'↑':0,'↖':-45,'↗':45,'↰':-90,'↱':90};const P=(x,y)=>{const v=W(x,y,0).project(V3.camera);return [v.x,-v.y]};const out=[];
-    BF.dlist.forEach((o,k)=>{const el=document.querySelector(`#bfdial .ditem[data-k="${k}"] .mva`);if(!el){out.push('no arrow '+k);return}const g=el.querySelector('svg.kico')?180:GL[el.textContent.trim()];const drawn=+el.dataset.deg+g;
-      const q=finalPose(s,B(s),o.m),f={x:Math.cos(q.h),y:Math.sin(q.h)};const a=P(q.x,q.y),b=P(q.x+f.x*30,q.y+f.y*30);const want=Math.atan2(b[0]-a[0],-(b[1]-a[1]))*180/Math.PI;const d=((drawn-want)%360+540)%360-180;if(Math.abs(d)>20)out.push(mvWords(o.m)+': arrow '+drawn+' vs nose '+want.toFixed(0))});
-    const sDeg=shipDeg(s);return {n:BF.dlist.length,bad:out,sDeg}});
-  ok(chk.n>0&&!chk.bad.length,`reversed ship: all ${chk.n} dial arrows point where the ghost's nose ends (ship at ${chk.sDeg} deg) ${chk.bad.slice(0,3).join('; ')}`);
-  const en=await p.evaluate(()=>G.ships.filter(x=>x.side===1&&x.alive).map(e=>{const P=(x,y)=>{const v=W(x,y,0).project(V3.camera);return [v.x,-v.y]};const a=P(e.x,e.y),b=P(e.x+Math.cos(e.h)*30,e.y+Math.sin(e.h)*30);const want=Math.atan2(b[0]-a[0],-(b[1]-a[1]))*180/Math.PI;const d=((shipDeg(e)-want)%360+540)%360-180;return Math.abs(d)}));
-  ok(en.length&&en.every(d=>d<3),'enemy move chips rotate with each enemy ship ('+en.map(d=>d.toFixed(1)).join(',')+')');
-  const chip=await p.evaluate(()=>{const e=G.ships.find(x=>x.side===1&&x.alive);const h=document.createElement('div');h.innerHTML=(function(){const m=dialOf(e).find(m=>m.t==='S');return rotIco('↑',e)})();return +h.querySelector('.mva').dataset.deg===shipDeg(e)});ok(chip,'enemy chip arrow uses the enemy ship facing');
+  const chk=await p.evaluate(()=>{const s=ship(BF.sel),want={T:['↰','↱'],B:['↖','↗'],S:['↑','↑']},out=[];
+    BF.dlist.forEach((o,k)=>{const el=document.querySelector(`#bfdial .ditem[data-k="${k}"] .mva`);if(!el){out.push('no arrow '+k);return}const m=getComputedStyle(el).transform;if(m!=='none')out.push(mvWords(o.m)+' is turned: '+m);
+      if(o.m.t==='K'?!el.querySelector('svg.kico'):el.textContent.trim()!==want[o.m.t][o.m.d>0?1:0])out.push(mvWords(o.m)+' shows '+el.textContent)});
+    return {n:BF.dlist.length,bad:out,sDeg:shipDeg(s),says:document.querySelector('#bfdial .dwd').textContent}});
+  ok(chk.n>0&&!chk.bad.length,`reversed ship: all ${chk.n} dial arrows stay as printed (ship at ${chk.sDeg} deg) ${chk.bad.slice(0,3).join('; ')}`);
+  ok(/as the pilot sees them/.test(chk.says),'reversed ship: the dial says whose left it is ('+chk.says+')');
   ok(!errs.length,'no page errors '+errs.slice(0,2));await b.close();process.exit(fails?1:0)})();
