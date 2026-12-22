@@ -108,13 +108,15 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
     f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y-36)+')"><circle r="34" fill="#f0c860" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#2a1608">+'+inf+'</text></g>');
     // the Favour disc waits on its Location until somebody takes it
     if(l===2&&V.fav.h<0&&taught('favour'))f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
-    const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+38)+')"><rect x="-26" y="-32" width="52" height="64" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
+    const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+26)+')"><rect x="-22" y="-24" width="44" height="48" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
     const w=LOCN[l].split(' '),lines=w.length>1?[w[0],w.slice(1).join(' ')]:w;
-    f.push('<g class="locname">'+lines.map((t,i)=>'<text x="'+p.x+'" y="'+Math.round(p.y+58-(fs-36)*.6+fs*.76+i*fs*.92)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#3a1a0c">'+esc(t)+'</text>').join('')+'</g>')}
+    // a long name moves inwards, so it stays on its region
+    const lx=Math.round(p.x-side*Math.max(0,Math.max(...lines.map(t=>t.length))*fs*.35-84));
+    f.push('<g class="locname">'+lines.map((t,i)=>'<text x="'+lx+'" y="'+Math.round(p.y+58-(fs-36)*.6+fs*.76+i*fs*.92)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#3a1a0c">'+esc(t)+'</text>').join('')+'</g>')}
   // fight order: a flag beside the region's name
   for(let r=0;r<3;r++){let ci=V.cord?V.cord.indexOf(r):-1;const oi=(UI.ord||[]).indexOf(r);if(oi>=0&&G.q&&G.q.kind==='clashOrder')ci=oi;
     if(ci>=0){const done=V.reg[r].done,cur=V.clash&&V.clash.r===r;
-      f.push('<g transform="translate('+(500-REG[r].replace(/^The /,'').length*fs*.25-52)+' '+(LANE[r]+26)+')"><path d="M-26 -23H26V16L0 26L-26 16Z" fill="'+(cur?'#f0c860':done?'#5a5048':'#7c1b2c')+'" stroke="#3a1a0c" stroke-width="3"/><text y="'+Math.round(fs*.32)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="'+(cur?'#2b1808':'#fff')+'">'+(ci+1)+'</text></g>')}
+      f.push('<g transform="translate('+(500-REG[r].replace(/^The /,'').length*Math.max(38,fs)*.33-36)+' '+(LANE[r]+26)+')"><path d="M-26 -23H26V16L0 26L-26 16Z" fill="'+(cur?'#f0c860':done?'#5a5048':'#7c1b2c')+'" stroke="#3a1a0c" stroke-width="3"/><text y="'+Math.round(fs*.32)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="'+(cur?'#2b1808':'#fff')+'">'+(ci+1)+'</text></g>')}
     for(let s=0;s<G.np;s++){const sp=V.pl[s].supp,cnt=sp.r[r]+sp.x[r];if(!cnt)continue;
       f.push('<g class="tbx-sup" data-seat="'+s+'" transform="translate('+Math.round(seatX(s)+(G.np>2?48:80))+' '+(cardY(r)+66)+')"><path d="'+PAWN+'" fill="'+fcol(s)+'" stroke="#fff3c4" stroke-width="5"/><text y="32" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#fff" font-family="'+F+'">'+cnt+'</text></g>')}}
   regionChips(f);

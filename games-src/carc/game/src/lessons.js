@@ -142,11 +142,12 @@
     GXST.init({ game: 'rampart-and-vine', scenarios: lessons, keepClear: ['#hand', '#seats', '#top', '#status'],
       phoneSlot: function () {   // phones: the card sits in a fixed band just above the hand; the camera (bf.js botSafe) frames the tile and the follower spots above it, so it never covers them
         if (innerWidth >= 700 || !GXST.active()) return null; var h = document.querySelector('#hand'); if (!h) return null; var r = h.getBoundingClientRect(), H = LESSON_BAND - 8;
-        return { left: 8, right: innerWidth - 8, top: r.top - LESSON_BAND + 2, bottom: r.top - 6, width: innerWidth - 16, height: H };
+        var w = document.querySelector('.gxst-inslot.gxst-win,.gxst-inslot.gxst-fail'); if (w) { w.style.maxHeight = 'none'; H = Math.max(H, Math.min(w.offsetHeight, 250)); }   // the lesson is over: the whole text shows, over the board
+        return { left: 8, right: innerWidth - 8, top: r.top - H - 6, bottom: r.top - 6, width: innerWidth - 16, height: H };
       },
       settled: function () {
         if (!UI.cap) capT = 0; else if (!capT) capT = Date.now();
-        return !!G && !UI.aiFly && !UI.tw && (!UI.cap || Date.now() - capT > 2200) && (!!G.over || myTurn() || done1());   // the score caption shows for 2 s, then the card judges
+        return !!G && !UI.aiFly && !UI.tw && !(G.over && UI.show) && (!UI.cap || Date.now() - capT > 2200) && (!!G.over || myTurn() || done1());   // the score caption shows for 2 s, then the card judges
       } });   // judged when the score caption is gone, not after the rival's reply
     return window.__RVL;
   }

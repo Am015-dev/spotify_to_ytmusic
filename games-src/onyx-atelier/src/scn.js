@@ -87,12 +87,12 @@
     setup: function () { var P = window.__pw = {}; return learnTo('power').then(function () { T().act({ t: 'buy', l: OA_TEST.E.card(13).lvl - 1, i: 2 }); return wait(300); }).then(function () {
       P.ring = G().pend && G().pend.h === 'tok' && !!rr(OTUT.target()); var w = twin();
       P.cover = [].some.call(document.querySelectorAll('#board .cell.glow'), function (c) { return ovl(rr(c), w); });
-      P.tno = document.querySelector('#coach .tno').textContent; OTUT.next(); return wait(600); }).then(function () { P.after = OTUT.steps[OTUT.stepNo()].key; }); },
+      P.tno = document.getElementById('lsnbtn').textContent; OTUT.next(); return wait(600); }).then(function () { P.after = OTUT.steps[OTUT.stepNo()].key; }); },
     checks: [
       { kind: 'fn', name: 'a gem pick is pending and ringed', fn: function () { return __pw.ring || 'no pending gem ring'; } },
       { kind: 'fn', name: 'the guide covers no glowing gem', fn: function () { return !__pw.cover || 'guide over a ringed gem'; } },
       { kind: 'fn', name: 'Skip leaves the Powers lesson while a gem pick is pending', fn: function () { return __pw.after !== 'power' || 'still on Powers'; } },
-      { kind: 'fn', name: 'no two lessons share a number', fn: function () { return /Lesson 7 of 10/.test(__pw.tno) || 'lesson numbering: ' + __pw.tno; } }
+      { kind: 'fn', name: 'no two lessons share a number', fn: function () { return /7 of 10/.test(__pw.tno) || 'lesson numbering: ' + __pw.tno; } }
     ]
   });
   GXS.add({

@@ -64,7 +64,7 @@
     })(G, [], depth);
     return out.sort(function (a, b) { return b.v - a.v; });
   }
-  var LV = { hint: { d: 3, noise: 0 }, novice: { d: 0, noise: 6 }, easy: { d: 1, noise: 3.2 }, normal: { d: 3, noise: 0.6 }, hard: { d: 4, noise: 0, deep: 5 } };
+  var LV = { hint: { d: 3, noise: 0 }, novice: { d: 0, noise: 6 }, gentle: { d: 1, noise: 6 }, easy: { d: 1, noise: 3.2 }, normal: { d: 3, noise: 0.6 }, hard: { d: 4, noise: 0, deep: 5 } };
   function choose(G, lvl, style) {
     var s = VG.actor(G); if (s < 0) return null; var L = LV[lvl] || LV.normal, w = style && typeof style === 'object' ? style : wOf(style || G.p[s].style), H = blind(G, s); H.rng = (G.rng ^ 0x9e3779b9) >>> 0;
     if (G.q) return pickAnswer(H, s, w); var out = think(H, s, w, L.d, L.d > 3 ? 260 : 150); if (!out.length) return { t: 'pass' };

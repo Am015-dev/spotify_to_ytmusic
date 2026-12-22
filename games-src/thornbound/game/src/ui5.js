@@ -56,11 +56,11 @@ document.addEventListener('click',e=>{
    case 'gclose':hideGloss();break;
    case 'nowlog':GX.show('logd');break;
    case 'title':UI.sv='title';renderStart();break;
-   case 'story':storyOpen();break;
-   case 'first':hideStart();newGame('first');break;
+   case 'story':noLessons();storyOpen();break;
+   case 'first':noLessons();hideStart();newGame('first');break;
    case 'ex':{const v=t.dataset.v,on=setupExtras();setExtras(on.includes(v)?on.filter(x=>x!==v):on.concat(v));renderStart();break}
-   case 'play':UI.sv='setup';UI.cfgOpen=false;renderStart();break;
-   case 'online':UI.sv='online';UI.onl=true;renderStart();break;
+   case 'play':noLessons();UI.sv='setup';UI.cfgOpen=false;renderStart();break;
+   case 'online':noLessons();UI.sv='online';UI.onl=true;renderStart();break;
    case 'cfgopen':UI.cfgOpen=true;renderStart();break;
    case 'cfgclose':UI.cfgOpen=false;renderStart();break;
    case 'lv':sv.levels[+t.dataset.i]=t.dataset.v;renderStart();break;
@@ -136,7 +136,6 @@ const RULES_HTML=()=>`<div class="rules">
 <li><b>Clash:</b> cards flip. The highest total in a region wins it.</li>
 <li><b>Autumn, Winter:</b> optional Govern or Journey, then a new round.</li></ol>
 <p><b>Goal:</b> hold the most <b>Influence</b> when the last round ends. Ties go to the Favour holder.</p>
-<p><b>Simplified on purpose:</b> Your starting hand is 6 cards.</p>
 <p>The guided first game walks you through this once. Underlined words in the game can be tapped for their meaning.</p></div>
 <details><summary>Glossary: every word in the game</summary><dl>${['lore','active','govern','journey','pledges','tactic'].map(k=>GLOSS.find(g=>g[0]===k)).concat(GLOSS.filter(g=>!['lore','active','govern','journey','pledges','tactic'].includes(g[0]))).filter(Boolean).map(g=>'<dt>'+g[2]+'</dt><dd>'+g[3]+'</dd>').join('')}</dl></details>
 <details><summary>The full rules</summary>
@@ -162,6 +161,7 @@ const RULES_HTML=()=>`<div class="rules">
 </details>
 
 </div>`;
+function noLessons(){try{GXST.close()}catch(e){}}   // the open lesson list must not lie over the next screen
 function setupDrawers(){
   GX.drawer('rulesd','How to play',(()=>{const d=document.createElement('div');d.innerHTML=RULES_HTML();return d})(),true);
   GX.drawer('logd','Log',(()=>{const d=document.createElement('div');d.id='logbody';return d})());
