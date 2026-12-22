@@ -7,6 +7,7 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | vinegrave | "design is awful, what are these shitty images? gameplay is horrible" (old sepia photos, all alike) | redesign; 4.12b |
 | 22 Dec | redline-rally | "does not feel like the real boardgame, design and gameplay is very confusing" (3rd rejection; our review gave it 7 to 9) | redesign (1.1); 4.0, 6.3b |
 | 22 Dec | deep-signal | "is it not exactly the same as Lantern Dive?" | parked; one game per original (1.4) |
 | 22 Dec | onyx-atelier | "what is the point of continue button?" | a stop must earn itself (4.5) |
@@ -133,6 +134,7 @@ Hide the text: it must still look like people at a table.
 4.10 Menu: at most 6 entries (Continue, Rules, Lessons, Settings, New game, Leave). Settings on their own page. Nothing for developers in it.
     Title: one clear way to play, one to learn, one journey. Not a form of boxes.
 4.11 Text never lies on a picture, a texture or a smear: solid calm ground, always.
+4.12b No old photographs or engravings cropped into tiles. One family of clear drawings; no two places or cards look alike.
 4.12 The picture is the thing it is named after (22 Dec: the first animal, a "wombat", was a beaver).
 
 ## 5. One set of numbers (replaces all others)
@@ -213,7 +215,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | sands-of-qamar | 4 7 7 7 8 6 | 4 8 7 8 8 7 | lessons to fix |
 | thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
 | shipwreck-isle | 4 5 5 5 4 4 | - | in work |
-| vinegrave | 6 7 6 6 6 5 | - | fixed, to be reviewed |
+| vinegrave | 6 7 6 6 6 5 | - | owner NO (22 Dec); redesign in work |
 | final-approach | 7 7 8 6 8 6 | - | fixed, to be reviewed |
 | lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
