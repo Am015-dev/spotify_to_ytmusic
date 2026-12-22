@@ -8,14 +8,14 @@ function startGame(mode, o) {
   if (o.setup) o.setup(G); enterGame(); return G;
 }
 function enterGame() {
-  ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { started: true, busy: false, sel: null, undo: null, seen: [], rung: {}, lastR: '', tip: '', stall: false, skip: false, rivalOn: false, fresh: null });
+  ['#start', '#rs', '#pass', '#stagec', '#fx'].forEach(s => { $(s).hidden = true; }); Object.assign(UI, { started: true, busy: false, sel: null, undo: null, seen: [], rung: {}, lastR: '', tip: '', showing: null, stall: false, skip: false, rivalOn: false, fresh: null });
   try { GX.close(); } catch (e) { } if (UI.mode === 'first') firstEnter(); else if (UI.camp && UI.camp.goal) UI.tip = 'Goal: ' + UI.camp.goal.text; else if (G.turns < G.np) UI.tip = 'Most points after ' + G.rounds + ' rounds wins.';
   CH.w = 0; render(); musicSync(); goOn();
 }
 function showTitle() {
   clearTimeout(wait.t); wait.fn = null; UI.busy = false; UI.rivalOn = false; UI.camp = null; closeSlip(); fxHide(); $('#stagec').hidden = true; const o = UI.opts, done = !!UI.prefs.firstDone, sf = hasSave(FIRSTKEY), sv = hasSave(), st = $('#start');
   const crew = o.hot ? Math.max(2, o.opp + 1) + ' friends, one device' : o.opp === 0 ? 'alone against a rival crew' : o.opp + (o.opp === 1 ? ' rival, ' : ' rivals, ') + o.lvl;
-  const play = `<button type="button" class="btn${done ? ' go' : ''}" data-a="start">Play<small>${esc(crew)}</small></button>`, first = `<button type="button" class="btn${done ? '' : ' go'}" data-a="first">${sf ? 'Go on with your first game' : 'First game'}<small>learn while you play</small></button>`;
+  const play = `<button type="button" class="btn${done ? ' go' : ''}" data-a="start">Play<small>${esc(crew)}</small></button>`, first = `<button type="button" class="btn${done ? '' : ' go'}" data-a="first">${sf ? 'Go on with your first game' : 'First game'}<small>learn while you play, round by round</small></button>`;
   st.innerHTML = `<div class="tbox"><div class="tpic" aria-hidden="true">${PIC.site('c-cove')}${PIC.temple()}${PIC.site('c-wreck')}</div><h1 class="logo">Vinegrave</h1><p class="tag2">Lead two explorers across the island. Most points after five rounds wins.</p>
     <div class="tbtns">${sv ? '<button type="button" class="btn" data-a="loadsave">Continue<small>your last game</small></button>' : ''}${done ? play + first : first + play}<button type="button" class="btn" data-a="story">Story<small>${esc(campLine() || '10 stages')}</small></button></div>
     <button type="button" class="link" data-a="tset" aria-expanded="${!!UI.tset}">Change rivals</button>
@@ -75,7 +75,7 @@ const RULES_HTML = `<div class="rules">
 <h3>End of a round</h3><p>Explorers come home. One that still stands beside a guardian brings a Dread card. You keep unplayed cards and draw up to 5. At the stall one item and one artifact leave, and there is one more artifact for sale.</p>
 <h3>Points</h3><ul><li>Idol 3, guardian 5, empty shrine 1, 1, 1, 2.</li><li>Notebook on steps 1 to 7: 1, 2, 4, 6, 9, 12, 15.</li><li>Magnifier on steps 2 to 7: 1, 2, 3, 4, 6, 8. In the temple 10, 8, 6 or 4 by order of arrival.</li><li>Temple tiles 6 or 11. Cards as printed. Each Dread card costs 1.</li><li>Tie: first in the temple, then the higher climb.</li></ul>
 <h3>Alone</h3><p>A rival crew does one thing after each of yours.</p>
-<h3>What is different from the big box</h3><ul><li>Names, pictures and all numbers on cards, places, guardians and idols are our own.</li><li>No helpers, no expansions, one board side, no research bonus tiles.</li><li>The game picks the cheapest cards for a trip.</li><li>Guardian gifts are goods or actions, never travel.</li><li>There are 8 deep ruin tiles' worth of places cut to 4 open spots, and the rival crew has 8 to 11 cards.</li></ul></div>`;
+<h3>What is different from the big box</h3><ul><li>Names, pictures and the numbers on cards, places, guardians, idols and steps are our own.</li><li>5 hidden ruins and 4 deep ones, not 8 and 4. Every ruin holds one idol, deep ones too.</li><li>Empty shrines are worth 1, 1, 1, 2, not 1, 2, 3, 4. The shrine gifts are our own.</li><li>The climb is one path. It does not branch, and the extra for the first is fixed.</li><li>Temple tiles are worth 6 or 11. There are no 2 point tiles.</li><li>No helpers, one board side, no expansions.</li><li>One explorer per camp, with any number of players.</li><li>You always keep unplayed cards. The game picks the cheapest cards for a trip.</li><li>Guardian gifts are goods or actions, never travel.</li></ul></div>`;
 function rulesEl() { return mkEl(RULES_HTML + '<p><button type="button" class="btn" data-a="cards">All cards</button></p>'); }
 // card reference: every card, guardian, ruin, camp site and idol, searchable, tap for the large view (shared gx-kit drawer, no extra bar button)
 function refInit() {
