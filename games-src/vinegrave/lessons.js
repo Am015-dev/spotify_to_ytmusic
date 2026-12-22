@@ -19,7 +19,6 @@
   // start a lesson table: seat 0 is me, seat 1 the scripted rival; fix(G) rewrites my hand, res, row and sites
   function stack(sp) {
     try { GX.close(); } catch (e) { }
-    try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
     L.on = true; L.n = 0; L.bought = null; L.passed = false; L.c0 = 0;
     UI.fast = true;
     startGame('vs', { np: 2, lvl: 'easy', seed: sp.seed || 5 });
@@ -163,9 +162,8 @@
       }
       return oc.apply(this, arguments);
     };
-    // lessons never overwrite the saved game, and show no goal popup
+    // lessons never overwrite the saved game
     var osv = save; save = function () { if (!GXST.active()) return osv.apply(this, arguments); };
-    var osg = showGoal; showGoal = function () { if (GXST.active()) return; return osg.apply(this, arguments); };
     // count my own main actions (free moves and answers do not count)
     var od = doMove; doMove = function (m) {
       if (L.on && VG.actor(G) === 0 && !m.free && m.t !== 'ans') {
