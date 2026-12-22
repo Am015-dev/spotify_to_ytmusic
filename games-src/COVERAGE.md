@@ -186,7 +186,7 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | Three pencil jobs (68-70) | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Pair job for two (71) | 2 of 2 | 6 of 7 | 0 | 1 | 0 | 0 | incomplete |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
-| short-fuse | Upright wires and end wires kit | 0 of 19 | 0 of 15 | 0 | 0 | 23 | 11 | not started |
+| short-fuse | Upright wires and end wires kit | 4 of 19 | 11 of 15 | 1 | 4 | 0 | 14 | incomplete |
 | stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
