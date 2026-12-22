@@ -105,14 +105,14 @@ function jDifficulty(st){const t=st.tw;return st.ai*10+(st.np-2)*6+(t.purse||0)/
 // ---------- economy: coins, stars, perks, chests, skins, trophies ----------
 const J_TIER_COST=[0,40,90,160,260,400];
 const J_PERKS=[ // id, name, tier, effect
- ['purse1','Small Purse',1,{coins:5}],['camel1','Spare Camel',1,{camel:1}],['pack1','Trade Pack',1,{goods:1}],['hint1','Lamp of Hints',1,{hint:3}],['bribe1','Small Bribe',1,{rival:4}],
- ['purse2','Fat Purse',2,{coins:10}],['pack2','Caravan Pack',2,{goods:2}],['mystic1','Mystic Charm',2,{fakir:1}],['sage1','Sage Friend',2,{el:1}],['hint2','Bright Lamp',2,{hint:6}],['bribe2','Bribe',2,{rival:8}],
+ ['purse1','Small Purse',1,{coins:5}],['camel1','Spare Camel',1,{camel:1}],['pack1','Trade Pack',1,{goods:1}],['hint1','Lamp Oil',1,{coins:4}],['bribe1','Small Bribe',1,{rival:4}],
+ ['purse2','Fat Purse',2,{coins:10}],['pack2','Caravan Pack',2,{goods:2}],['mystic1','Mystic Charm',2,{fakir:1}],['sage1','Sage Friend',2,{el:1}],['hint2','Bright Lamp',2,{coins:8}],['bribe2','Bribe',2,{rival:8}],
  ['purse3','Merchant Chest',3,{coins:15}],['court1','Court Friend',3,{vz:1}],['camel2','Two Spare Camels',3,{camel:2}],['pack3','Silk Road Pack',3,{goods:3}],['satchel','Wide Satchel',3,{coins:8,goods:1}],['bribe3','Heavy Bribe',3,{rival:12}],
- ['purse4','Sultan Purse',4,{coins:20}],['sage2','Two Sages',4,{el:2}],['mystic2','Mystic Circle',4,{fakir:2}],['hint3','Lamp of Ages',4,{hint:12}],['court2','Two Court Friends',4,{vz:2}],
+ ['purse4','Sultan Purse',4,{coins:20}],['sage2','Two Sages',4,{el:2}],['mystic2','Mystic Circle',4,{fakir:2}],['hint3','Lamp of Ages',4,{coins:16}],['court2','Two Court Friends',4,{vz:2}],
  ['purse5','Treasury Key',5,{coins:30}],['pack4','Bazaar Pact',5,{goods:4,coins:5}],['bribe4','Rival Debts',5,{rival:20}],['crown','Desert Crown',5,{coins:10,vz:1,el:1}]].map(([id,n,tier,e])=>({id,n,tier,e,cost:J_TIER_COST[tier]}));
 function jPerkText(pk){const e=pk.e,o=[];if(e.coins)o.push(`+${e.coins} starting coins`);if(e.camel)o.push(`+${e.camel} camel${e.camel>1?'s':''}`);if(e.goods)o.push(`start with ${e.goods} goods`);
   if(e.fakir)o.push(`start with ${e.fakir} Mystic${e.fakir>1?'s':''}`);if(e.el)o.push(`start with ${e.el} Sage${e.el>1?'s':''}`);if(e.vz)o.push(`start with ${e.vz} Advisor${e.vz>1?'s':''}`);
-  if(e.rival)o.push(`rivals start ${e.rival} coins poorer`);if(e.hint)o.push(`${e.hint} hints per stage`);return o.join(', ')}
+  if(e.rival)o.push(`rivals start ${e.rival} coins poorer`);return o.join(', ')}
 const J_SKINS=[['sand','Sand (default)'],['dunes','Dune Gold'],['salt','Salt White'],['copper','Copper'],['night','Midnight'],['lakes','Lake Jade'],['lamp','Lamp Violet'],['mirage','Mirage Amber'],['throne','Royal Gold']];
 function jNewSave(){return {v:1,stars:{},coins:0,owned:[],equip:[],chests:[],skin:'sand',plays:0,wins:0}}
 function jLoad(store){try{const s=JSON.parse(store.getItem('soq_journey1'));if(s&&s.v===1)return Object.assign(jNewSave(),s)}catch(e){}return jNewSave()}
@@ -129,8 +129,7 @@ function jRecord(s,st,stars){const prev=s.stars[st.id]||0;const coins=jReward(st
 function jBuy(s,id){const pk=J_PERKS.find(p=>p.id===id);if(!pk||s.owned.includes(id)||s.coins<pk.cost||!jTierOpen(s,pk.tier))return false;s.coins-=pk.cost;s.owned.push(id);return true}
 function jTierOpen(s,tier){return tier<=1+s.chests.length}
 function jEquip(s,id){if(!s.owned.includes(id))return false;const i=s.equip.indexOf(id);if(i>=0){s.equip.splice(i,1);return true}if(s.equip.length>=jSlots(s))return false;s.equip.push(id);return true}
-function jHints(s){return 3+s.equip.reduce((a,id)=>{const pk=J_PERKS.find(p=>p.id===id);return a+(pk&&pk.e.hint||0)},0)}
 function jTrophies(s){const t=[];J_REGIONS.forEach((r,i)=>{if(jRegionDone(s,i))t.push(`Conqueror of ${r.n}`)});const st=jTotalStars(s);for(const n of [25,100,200,300])if(st>=n)t.push(`${n} stars`);
   if(s.owned.length>=J_PERKS.length)t.push('Every perk owned');if(J_STAGES.every(x=>(s.stars[x.id]||0)===3))t.push('Perfect journey');return t}
 if(typeof module!=='undefined')module.exports={J_FEAT,J_REGIONS,J_ROWS,J_STAGES,J_PER,J_LVL,J_PERKS,J_SKINS,jInstallLevels,jFeatures,jNewFeature,jUnlockAt,jGoalText,jTwistText,jSetup,jApplyPerks,jTick,jMetrics,jGoalMet,jStars,jDifficulty,
-  jNewSave,jLoad,jSave,jTotalStars,jUnlocked,jRegionDone,jSlots,jReward,jRecord,jBuy,jTierOpen,jEquip,jHints,jTrophies,jPerkText,jRival};
+  jNewSave,jLoad,jSave,jTotalStars,jUnlocked,jRegionDone,jSlots,jReward,jRecord,jBuy,jTierOpen,jEquip,jTrophies,jPerkText,jRival};
