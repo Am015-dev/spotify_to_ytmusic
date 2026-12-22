@@ -62,9 +62,9 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   const c0=UI.res,said=c0&&c0.text?esc(c0.text):'',bad=!!(c0&&c0.cls==='bad');const out=(tray,rest)=>lessonDone()?mats+'<div class="mymat">'+slot+'</div>':mats+'<div class="mymat">'+slot+(slot&&!wide()&&!UI.busy?'':tray)+(slot&&!wide()&&UI.busy?'':rest||'')+'</div>';
   if(UI.charmAsk&&!UI.busy)return out(trayHTML('',{log:false}));if(UI.fg&&UI.fg.win&&!UI.busy)return mats+'<div class="mymat"></div>';const fg=UI.fg&&FG.line();
   if(G.over&&!UI.busy)return out(trayHTML('<b>The voyage is over.</b>'),`<div class="ps-main"><div class="ps-ctl">${PH.ovHide===G.over?'<button class="pb pri" data-ph="showover">See the result</button>':''}<button class="pb" data-a="again">Play again</button></div></div>`);
-  if(UI.busy){const meOut=humans().length===1&&!NET.on&&me>=0&&G.ships[me]&&!G.ships[me].alive,mineNow=UI.curTurn===me;
+  if(UI.busy){const meOut=humans().length===1&&!NET.on&&me>=0&&G.ships[me]&&!afloat(me),mineNow=UI.curTurn===me;
     if(UI.rollWait)return out(trayHTML(fg||'<b>Your turn.</b> A 6, 7 or 8 wakes the leviathans.',{log:false}),phIdleHand()+'<div class="ps-ctl solo"><button class="pb pri" data-a="roll">Roll the dice</button></div>');
-    return out(trayHTML(said||'The sea moves.',{bad}),phIdleHand()+`<div class="ps-ctl solo"><button class="pb" data-a="skip">${G.over?'Skip to the end':meOut?'See the result':humans().length===1&&!NET.on&&!mineNow?'Skip to my turn':'Skip'}</button></div>`)}
+    return out(trayHTML(said||'The sea moves.',{bad}),phIdleHand()+`<div class="ps-ctl solo"><button class="pb" data-a="skip">${meOut?'See the result':humans().length===1&&!NET.on&&!mineNow?'Skip to my turn':'Skip'}</button></div>`)}
   if(d<0)return out(trayHTML('The sea moves.'));
   const dh=G.seats[d].human,name=`<b>${esc(nm(d))}</b>`;
   if(NET.on&&dh&&d!==NET.mySeat)return out(trayHTML(name+' is deciding.',{who:d}),phIdleHand());
@@ -92,8 +92,8 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
 const lessonDone=()=>{try{return lessonOn()&&/^(win|fail)$/.test(GXST.state().phase)}catch(e){return false}};
 const lessonOn=()=>{try{return !!(typeof GXST!=='undefined'&&GXST.active())}catch(e){return false}};
 // the other captains' mats across the table: who they are, afloat or sunk, and their tiles face down
-function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
-    return `<button type="button" class="mat${S.alive?'':' sunk'}${now?' now':''}" data-gx="crewd"><img class="face${f?'':' boat'}" alt="" src="${pic}"><span class="who">${dot(i)}<b>${esc(nm(i))}</b>${G.team&&me>=0?`<em>${G.team[i]===G.team[me]?'Your partner':'Rival'}</em>`:''}</span>${S.alive?`<span class="backs" aria-label="${n} tiles">${Array(n).fill(cardBack()).join('')}</span>`:'<span class="gone">Sunk</span>'}</button>`}).join('')}</div>`}
+function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,up=afloat(i),now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
+    return `<button type="button" class="mat${up?'':' sunk'}${now?' now':''}" data-gx="crewd"><img class="face${f?'':' boat'}" alt="" src="${pic}"><span class="who">${dot(i)}<b>${esc(nm(i))}</b>${G.team&&me>=0?`<em>${G.team[i]===G.team[me]?'Your partner':'Rival'}</em>`:''}</span>${up?`<span class="backs" aria-label="${n} tiles">${Array(n).fill(cardBack()).join('')}</span>`:'<span class="gone">Sunk</span>'}</button>`}).join('')}</div>`}
 function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}}
 // "safe now, but...": a leviathan whose own arrows can bring it onto the square in front of where you stop, or onto your tile, on its next wake roll
 function phRisk(K,A){if(!A||A.bad||!A.end)return null;const sq=[A.end];if(A.on)sq.push(A.on);const out=[];let safe=1;for(const id of A.mons||[]){const m=K.mons.find(x=>x.id===id&&x.k==='L');const f=m?monHits(m,sq):[];if(f.length){out.push({id,f});safe*=1-f.length/6}}
@@ -216,7 +216,7 @@ function phAfter(){if(!PH.on)return;try{phCards();phPopup();phStrip();phZoom()}c
  const _rc=renderCards;renderCards=function(){_rc.apply(this,arguments);if(PH.on)phCards()};
  const _rco=renderCoach;renderCoach=function(){_rco.apply(this,arguments);if(PH.on)phCards()};
  const _rb=renderBar;renderBar=function(){_rb.apply(this,arguments);if(!PH.on||!G)return;const el=$('#barstat');if(!el)return;
-   const race=PH.land||G.np<2?'':`<button type="button" class="racebar" data-gx="crewd" aria-label="Captains afloat: ${esc(G.order.filter(i=>G.ships[i].alive).map(nm).join(', '))}. Tap for the captains.">${G.order.map(i=>`<span class="${G.ships[i].alive?'':'out'}${(UI.busy&&UI.curTurn!=null&&G.phase!=='setup'?UI.curTurn:sideToAct())===i&&!G.over?' now':''}">${dot(i)}</span>`).join('')}</button>`;
+   const race=PH.land||G.np<2?'':`<button type="button" class="racebar" data-gx="crewd" aria-label="Captains afloat: ${esc(G.order.filter(i=>G.ships[i].alive).map(nm).join(', '))}. Tap for the captains.">${G.order.map(i=>`<span class="${afloat(i)?'':'out'}${(UI.busy&&UI.curTurn!=null&&G.phase!=='setup'?UI.curTurn:sideToAct())===i&&!G.over?' now':''}">${dot(i)}</span>`).join('')}</button>`;
    if(G.phase==='setup'&&!UI.fg){el.innerHTML='<span class="chip" aria-label="Choose start marks"><b>Setup</b></span>'+race;return}
    const L=G.mons.filter(m=>m.k==='L').length,toRise=G.mdeck.filter(x=>x<10).length,es=G.variant==='easysolo',so=G.variant==='solo';
    const T=UI.busy&&UI.curTurnN!=null?UI.curTurnN:G.turn;

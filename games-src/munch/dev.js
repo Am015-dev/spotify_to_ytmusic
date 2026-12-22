@@ -15,6 +15,7 @@
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   function legal() {
     if (typeof G === 'undefined' || !G || !G.pl || G.winner) return [];
+    if (document.querySelector('.bfgo') || PB.cur && PB.cur.w && p2Wait()) return [{ i: 0, move: { goOn: 1 }, label: 'tap to go on' }];   // the two stops that wait for a tap
     var me = viewSeat(); if (me < 0) return [];
     return myMoves(me).map(function (m, i) { return { i: i, move: m }; });
   }
@@ -22,7 +23,7 @@
     args = args || {};
     if (name === 'list') return { actions: { legal: 'legal moves of the human seat to act now: [{i, move}] (engine validMoves)', move: '{index} or {move}: apply through uiAct (the UI path)', newGame: '{players?, seed?}: start a game like the title Start button' } };
     if (name === 'legal') return legal();
-    if (name === 'move') { var L = legal(), m = args.move || (L[args.index] && L[args.index].move); if (!m) throw new Error('no such legal move'); uiAct(m); return { applied: m }; }
+    if (name === 'move') { var L = legal(), m = args.move || (L[args.index] && L[args.index].move); if (!m) throw new Error('no such legal move'); if (m.goOn) { if (document.querySelector('.bfgo')) BF.revClose(); else p2Next(); return { applied: m }; } uiAct(m); return { applied: m }; }
     if (name === 'newGame') {
       if (args.seed !== undefined) setSeed(args.seed);
       UI.pass = null; UI.lastSeat = -1; UI.info = false; newGame(UI.mode || 'F', args.players || UI.n || DEFN); render(); return { ok: true };

@@ -38,10 +38,12 @@
       steps: [{ sel: function () { return document.querySelector('#tray .basic button.can[data-b="top"]'); } }, { sel: '#playbtn', skip: function () { return !document.getElementById('playbtn'); } }, { sel: '#hot .glow.atk', skip: function () { return !G.ask || G.ask.h !== 'target'; } }], idle: idle,
       verify: function (b) { var m = WD.fig(G, 'mx'), d = (G.figs[0].amd.disc.length + G.figs[1].amd.disc.length); return d > 0 || (m ? m.hp < b.hp : true) || 'no attack card drawn'; } }],
     mut: [{ name: 'attack skipped', js: 'var _a=WD.apply; WD.apply=function(G,m){ if(m.t==="tgt") m={t:"skip"}; return _a(G,m); }' }] });
+  // every choice made and every fireside scene heard: the map itself opens
+  function atMap() { Object.keys(WDS.CHOICE).forEach(function (id) { if (CAMP.done[id] && WDS.choice(CAMP, +id)) WDS.choose(CAMP, +id, 0); }); Object.keys(CAMP.done).forEach(function (id) { WDS.campSeen(CAMP, id); }); }
   GXS.add({ id: 'wd-camp', name: 'Campaign map', ask: 'Can you see the scenario map?', seed: 9, when: booted,
-    setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; WDUI.showCamp(); return calm(); },
+    setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; atMap(); WDUI.showCamp(); return calm(); },
     checks: [{ kind: 'visible', sel: '.node.open', name: 'an open scenario' }, { kind: 'visible', sel: '.pm', name: 'a hero' },
-      { kind: 'tap', sel: '.node.open', name: 'open the briefing', state: function () { return !!document.getElementById('enterbtn'); }, expect: function (b, a) { return a || 'no briefing'; } }] });
+      { kind: 'tap', sel: '.node.open', name: 'a pin tells what waits there, with Go', state: function () { return !!document.getElementById('gobtn'); }, expect: function (b, a) { return a || 'no card with Go'; } }] });
   GXS.add({ id: 'wd-town', name: 'Town: event and quests', ask: 'Can you read the town event and pick a choice?', seed: 9, when: booted,
     setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; CAMP.town.pros = 3; CAMP.town.pending = 'e07'; WDUI.showCamp(); return calm(); },
     checks: [{ kind: 'visible', sel: '.tevc', name: 'town event card' },
@@ -58,9 +60,9 @@
     setup: function () { fresh(1); return new Promise(function (r) { setTimeout(r, 1600); }); },
     checks: [{ kind: 'fn', name: 'no tip opens by itself', fn: function () { return !document.querySelector('.kwtip') || 'a tip opened by itself'; } },
       { kind: 'tap', sel: '#tray .plan .slot', name: 'tap the 1st slot: what the number means', state: function () { return !!document.querySelector('.kwtip'); }, expect: function (b, a) { return (!b && a) || 'no tip'; } }] });
-  GXS.add({ id: 'wd-title', name: 'Title', ask: 'Is there one Start button?', seed: 1, when: booted,
+  GXS.add({ id: 'wd-title', name: 'Title', ask: 'Is there one lit Start button, with the first game beside it?', seed: 1, when: booted,
     setup: function () { localStorage.setItem('wickdeep-intro-v1', '1'); WDUI.showTitle(); return calm(); },
-    checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'fn', name: 'one button', fn: function () { return document.querySelectorAll('#start .menu .btn, #start .menu button').length === 1 || 'more buttons'; } }] });
+    checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'visible', sel: '#learnbtn', name: 'First game' }, { kind: 'fn', name: 'one lit button of two', fn: function () { var b = document.querySelectorAll('#start .menu button'); return (b.length === 2 && document.querySelectorAll('#start .menu .go').length === 1) || b.length + ' buttons'; } }] });
   GXS.add({ id: 'wd-gloss', name: 'Rules glossary', ask: 'Can you look up a word?', seed: 1, when: booted,
     setup: function () { fresh(1); GX.show('rulesd'); return calm(); },
     checks: [{ kind: 'visible', sel: '#wdgloss', name: 'glossary' }] });
@@ -69,8 +71,8 @@
   // the parchment map (ui13) opens on the current act: some match of sel must be fully on screen and on top (not only the first match in the page)
   var onScr = function (sel) { return [].some.call(document.querySelectorAll(sel), function (e) { var r = e.getBoundingClientRect(); if (!GXS.vis(e) || r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) return false; var t = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return !!t && (e === t || e.contains(t)); }); };
   GXS.add({ id: 'wd-story-map', name: 'Story map', ask: 'Can you read towns, side quests and locked paths?', seed: 21, when: booted,
-    setup: function () { storyCamp(); WDUI.showCamp(); return calm(); },
-    checks: [{ kind: 'fn', name: 'a town line on screen', fn: function () { return onScr('.wline') || 'no town line on screen'; } }, { kind: 'fn', name: 'a locked path on screen', fn: function () { return onScr('.node.locked') || 'no locked path on screen'; } }, { kind: 'visible', sel: '.node.open', name: 'the next scenario' }] });
+    setup: function () { storyCamp(); atMap(); WDUI.showCamp(); return calm(); },
+    checks: [{ kind: 'fn', name: 'an act sign on screen', fn: function () { return [].some.call(document.querySelectorAll('.jact'), function (e) { var r = e.getBoundingClientRect(); return GXS.vis(e) && r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth; }) || 'no act sign on screen'; } }, { kind: 'fn', name: 'a locked path on screen', fn: function () { return onScr('.node.locked') || 'no locked path on screen'; } }, { kind: 'visible', sel: '.node.open', name: 'the next scenario' }] });
   GXS.add({ id: 'wd-story-brief', name: 'Story briefing', ask: 'Does the briefing read as a story?', seed: 22, when: booted,
     setup: function () { storyCamp(); CAMP.done[12] = CAMP.done[13] = true; CAMP.unlocked.push(13, 16); showBrief(16); return calm(); },
     checks: [{ kind: 'visible', sel: '#camp .sdlg', name: 'a speaker line' }, { kind: 'visible', sel: '#enterbtn', name: 'Enter' }] });

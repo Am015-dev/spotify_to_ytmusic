@@ -378,7 +378,8 @@ html.ph-p .gxst-q.gxst-qfix{display:none!important}
 .tri{width:104px;min-height:44px;padding:5px;border:2px solid #7a5a34;border-radius:10px;background:#f6e7c4;color:#2b1a0c;font:inherit;font-size:14px;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 .tri b{font-size:14px}.tri.on{background:#ffd86b;border-color:#fff3d2;box-shadow:0 0 0 3px #b8430f}.tri.gift{justify-content:center;border-style:dashed}
 .tra{display:block;width:100%;height:58px;border-radius:6px;overflow:hidden}.tra>*{width:100%;height:100%;object-fit:cover;display:block}
-.trade .btn.primary{justify-content:center;text-align:center}.trs{margin:10px 0;font-weight:700;font-size:16px}.trade>.btn{width:100%}
+.trade .btn.primary{justify-content:center;text-align:center}.trs{margin:10px 0;font-weight:700;font-size:16px}.trf .btn{width:100%}.trf{position:sticky;bottom:-16px;background:#ecd3a0;border-top:2px solid #7a5a34;padding:0 6px 18px}
+html.ph .tri{width:calc((100% - 16px)/3)}html.ph .tra{height:44px}html.ph .trs{margin:6px 0}
 /* phone, in a fight: the two decks step aside, so the monster's whole text fits on its card */
 html.rd.rd.rd.ph-p .felt:has(>.arena>.vs){grid-template-columns:0 minmax(0,1fr) 0!important}html.rd.rd.rd.ph-p .felt:has(>.arena>.vs)>.pile{visibility:hidden}
 html.rd.rd.rd.ph-p .arena .row.mons .card.stg{--w:min(100%,340px)!important;width:min(100%,340px)!important}
@@ -390,3 +391,5 @@ html.rd.rd.ph-p #prompt:has(.fbtns~.acts.main) .btn{padding:4px 6px!important;fo
 @media (min-width:1700px){html.rd.rd:not(.ph) .mine .gear{max-width:900px}}
 html.rd.rd:not(.ph) .mine .gear:has(.gchip:nth-of-type(4)) .gchip .xr{display:none}
 html body .gx-bar h1 span{font-family:inherit!important}
+/* a rival's blue shield says what it is, where the seat has room */
+.strw{display:none}html.rd.ph-p .opps:is(.n1,.n2) .opp.seat .strw,html.rd.ph-p #phopps:not(:has(.opp:nth-child(3))) .opp.seat .strw{display:inline-block!important;font:600 14px/24px var(--hand);color:#f6e7c4;margin-left:4px;vertical-align:top}

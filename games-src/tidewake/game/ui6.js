@@ -48,7 +48,7 @@ function causeOf(why){const w=String(why||'');let m;
   if(/rift/.test(w))return {k:'rift',t:'the Rift Gate could not find it a safe landing.'};
   return {k:'other',t:w+'.'}}
 const youSeat=()=>{try{return viewSeat()}catch(e){return -1}};
-function sunkAdd(e){if(!G||UI.sunkSeen&&UI.sunkSeen[e.key])return;(UI.sunkSeen=UI.sunkSeen||{})[e.key]=1;const c=causeOf(e.why);
+function sunkAdd(e){if(UI.toSink)UI.toSink=UI.toSink.filter(i=>i!==e.seat);if(!G||UI.sunkSeen&&UI.sunkSeen[e.key])return;(UI.sunkSeen=UI.sunkSeen||{})[e.key]=1;const c=causeOf(e.why);
   let card=c.k==='collision'?UI.sunk.find(x=>x.k==='collision'&&x.key0===e.key0):null;
   if(card){if(!card.seats.includes(e.seat))card.seats.push(e.seat)}
   else{card={id:Math.random().toString(36).slice(2),seats:[e.seat],k:c.k,t:c.t,key0:e.key0,cur:e.cur,actor:e.actor};UI.sunk.push(card);if(UI.sunk.length>4)UI.sunk.shift()}
@@ -59,7 +59,7 @@ function sunkNames(seats){const me=youSeat();const l=seats.map(i=>i===me?'Your j
 function renderCards(){const el=$('#cards');if(!el)return;if(!G||!UI.sunk||!UI.sunk.length){el.innerHTML='';el.hidden=true;return}el.hidden=false;
   const me=youSeat();
   el.innerHTML=UI.sunk.map(c=>{const mine=c.seats.includes(me);const who=sunkNames(c.seats);const dots=c.seats.map(dot).join('');
-    return `<div class="prompt sunk${mine?' mine':''}" data-sunk="${c.seats.join(',')}"><h4><span class="x">&#10006;</span> Sunk! ${dots} ${esc(who)}</h4><p><b>Because</b> ${esc(c.t)}</p><p class="tiny">${c.k==='collision'?'Both junks are out.':''} It happened on ${c.cur===youSeat()&&!hotSeat()?'your':esc(nm(c.cur))+"'s"} turn. The red mark on the board shows where.${mine?' You are out: the rulebook has no way back in. Watch the rest, see the result now, or start a new game.':''}</p>${mine&&humans().length===1&&!NET.on&&!G.over?'<button class="btn small pri" data-a="again">Play again</button> <button class="btn small" data-a="skip">See the result</button> ':''}<button class="btn small" data-a="sunkok" data-id="${c.id}">${mine?'Watch':'Got it'}</button></div>`}).join('')}
+    return `<div class="prompt sunk${mine?' mine':''}" data-sunk="${c.seats.join(',')}"><h4><span class="x">&#10006;</span> Sunk! ${dots} ${esc(who)}</h4><p><b>Because</b> ${esc(c.t)}</p><p class="tiny">${c.k==='collision'?'Both junks are out.':''} It happened on ${c.cur===youSeat()&&!hotSeat()?'your':esc(nm(c.cur))+"'s"} turn. The red mark on the board shows where.${mine&&!G.over?' You are out: the rulebook has no way back in. Watch the rest, see the result now, or start a new game.':''}</p>${mine&&humans().length===1&&!NET.on&&!G.over?'<button class="btn small pri" data-a="again">Play again</button> <button class="btn small" data-a="skip">See the result</button> ':''}<button class="btn small" data-a="sunkok" data-id="${c.id}">${mine?'Watch':'Got it'}</button></div>`}).join('')}
 function sunkClear(){UI.sunk=[];UI.marks=[];UI.sunkSeen={};renderCards()}
 // ---------- the monster-phase card ----------
 // builds the card's lines from the recorded events: roll, then one line per leviathan move / rise / swim-off, in the order they happen

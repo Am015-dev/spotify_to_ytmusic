@@ -88,7 +88,7 @@ function drawPlan() {
   else if (UI.read) { say(UI.read); UI.read = ''; }
   else if (stall && full) say('Too few cards: you would not move, and drop to gear 1.', 'warn');
   else if (full && q) say('Speed ' + q.about + q.speed + (q.spin ? ': too fast for the corner. You would spin.' : q.paid ? ': you pay ' + q.paid + ' heat in the corner' + (q.short ? '. Cool ' + q.short + ' first, or you spin.' : '.') : q.rest >= total(G) ? ': over the finish line!' : c.pos + nextCorner(c.pos).d > total(G) ? ': ' + (total(G) - q.rest) + ' short of the finish line.' : q.ks.length ? ': you take the corner safely.' : ': you stop before the corner.') + (q.must ? ' Also ' + q.must + '.' : ''), q.spin || q.paid ? 'warn' : 'good');
-  else say(UI.stage && G.round <= 2 && !UI.sel.length ? UI.stage.say(G.round, UI) : UI.sel.length ? 'Lay ' + plural(need - UI.sel.length, 'more card').replace('more cards', 'more cards') + '.' : UI.touched ? 'Gear ' + UI.gear + ': lay ' + plural(need, 'card') + '.' : [UI.stage ? '' : G.round > 1 ? gapLine() : 'First over the line wins.', (G.round > 1 && newRule(c)) || 'Choose your gear, then lay cards.'].join(' ').trim());
+  else say(UI.stage && G.round <= 2 && !UI.sel.length ? UI.stage.say(G.round, UI) : UI.sel.length ? 'Lay ' + plural(need - UI.sel.length, 'more card').replace('more cards', 'more cards') + '.' : UI.touched ? 'Gear ' + UI.gear + ': lay ' + plural(need, 'card') + '.' : [UI.stage && UI.stage.n < 3 ? '' : G.round > 1 ? gapLine() : UI.cmpDef ? UI.cmpDef.goal.text : 'First over the line wins.', (G.round > 1 && newRule(c)) || 'Choose your gear, then lay cards.'].join(' ').trim());
   $('#goB').onclick = commit; wirePlan(c, opts);
 }
 function once(k) { if (lsGet('rr_t_' + k)) return false; lsSet('rr_t_' + k, '1'); return true; }

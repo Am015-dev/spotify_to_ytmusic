@@ -79,7 +79,7 @@ setInterval(() => { try { rfScan(); instrBar(); dayCard(); if (UI.rsOpen && $('#
 // ---- Story chapters: a lost chapter plays its own outro (the shared kit shows one outro; we swap it just before the result)
 (function () {
   const cf = campFinish; campFinish = function () {
-    try { const ch = window.CAMPAIGN && UI.camp && window.CAMPAIGN.chapters.find(c => c.id === UI.camp.id); if (ch) { ch.outroWin = ch.outroWin || ch.outro; ch.outro = !campIsWon(G) && STORY.outroLose[ch.id] ? STORY.outroLose[ch.id] : ch.outroWin; } } catch (e) { console.error(e); }
+    try { const ch = window.CAMPAIGN && UI.camp && window.CAMPAIGN.chapters.find(c => c.id === UI.camp.id); if (ch) { ch.outroWin = ch.outroWin || ch.outro; ch.outro = !campIsWon(G, ch) && STORY.outroLose[ch.id] ? STORY.outroLose[ch.id] : ch.outroWin; } } catch (e) { console.error(e); }
     return cf.apply(this, arguments);
   };
 })();
