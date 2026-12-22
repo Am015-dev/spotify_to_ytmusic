@@ -74,7 +74,7 @@ function advOutcome(S, s) {
 }
 function axisBase(S, a) {
   const A = Math.abs(a);
-  if (A >= 3) return W.disaster;
+  if (A >= FA.spinAt(S)) return W.disaster;
   if (FA.isFinal(S)) return a === 0 ? 0 : W.disaster;
   let c = A === 0 ? 0 : A === 1 ? W.axis1 : W.axis2;
   if (S.mods.tabs) { const sp = trk(S).sp, cur = sp[Math.min(S.pl.pos, sp.length) - 1]; if (cur && cur[2] && !cur[2].includes(a)) c += W.tab; }

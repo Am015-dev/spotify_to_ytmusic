@@ -1,0 +1,14 @@
+// Pictures of the journey: node shots.js <folder> [what...]   what: map5, map0, map13, map23, done, card3, result, extras, letters, camp, <stop>:<before|won|lost>[:line], <scene>[:line]
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const LIVE=path.join(__dirname,'../../games/sands-of-qamar'),FILE=path.join(__dirname,'sands.html'),MT={'.webp':'image/webp','.js':'text/javascript','.json':'application/json','.glb':'model/gltf-binary'};
+const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=u==='/'?FILE:path.join(LIVE,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':u==='/'?'text/html; charset=utf-8':MT[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
+const DIR=process.argv[2],W=process.argv.slice(3),SIZES=(process.env.SIZES||'2048x1146,402x724').split(',').map(s=>s.split('x').map(Number));
+srv.listen(0,async()=>{const b=await chromium.launch();await Promise.all(SIZES.map(async([w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<600,isMobile:w<600}),p=await c.newPage();p.on('pageerror',e=>console.log(w,'ERROR',e.message));p.on('console',m=>m.type()==='error'&&!/Failed to load|ERR_/.test(m.text())&&console.log(w,m.text()));
+  await p.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'load'});await p.waitForTimeout(500);
+  const have=n=>p.evaluate(n=>{const s=jNewSave();J_STOP_IDS.slice(0,n).forEach((id,i)=>s.stars[id]=1+i%3);for(let r=0;r<8;r++)if(n>=r*3+3)s.chests.push(r);s.coins=40+n*31;JR.save=s;GXStory.close();jOpen()},n);
+  for(const x of W){const [a,ph,ln]=x.split(':');let m;
+    if(m=/^map(\d+)$/.exec(a))await have(+m[1]);else if(a==='done')await have(24);else if(m=/^card(\d+)$/.exec(a)){await have(+m[1]-(ph?0:1));await p.evaluate(i=>GXJ.card(J_CH[i]),+m[1]-1)}
+    else if(a==='extras'){await have(5);await p.evaluate(()=>jMore(1))}else if(a==='letters'){await have(9);await p.evaluate(()=>jShelf())}else if(a==='camp'){await have(5);await p.evaluate(()=>jCamp())}else if(a==='trophies'){await have(9);await p.evaluate(()=>jCamp(1))}
+    else if(a==='result'){await have(5);await p.evaluate(()=>{jPlay(28);G.pl[0].coins=90;finish();render();UI.modal='over';render()});await p.waitForFunction(()=>GXStory.now&&GXStory.now.lines);await p.evaluate(()=>GXStory.close());await p.waitForSelector('.gxj-row .gxj-go')}
+    else{await p.evaluate(([a,ph])=>GXStory.play(a,ph),[a,isNaN(ph)?ph:'']);await p.waitForFunction(()=>GXStory.now&&GXStory.now.lines);const n=+(isNaN(ph)?ln:ph)||1;for(let i=1;i<n;i++){await p.click('.gxs-go');await p.waitForTimeout(500)}await p.waitForTimeout(1300)}
+    await p.waitForTimeout(250);await p.screenshot({path:path.join(DIR,`${w}-${x.replace(/:/g,'-')}.png`)})}await c.close()}));await b.close();srv.close()});

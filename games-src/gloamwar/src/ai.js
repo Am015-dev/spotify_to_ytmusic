@@ -207,7 +207,7 @@ function pendChoice(G, s, ms, L) {
       return { t: 'taint' };
     case 'reveal': var bestR = null, bv = 1e9; ms.forEach(function (m) { var v = gateDist(m.to) + (armyAt(G, m.to, 'G') ? 1.5 : 0) + (REG[m.to].set === 'strong' && controller(G, m.to) === 'G' ? 3 : 0); if (v < bv) { bv = v; bestR = m; } }); return bestR;
     case 'sep':
-      var sc = ms.map(function (m) { var c = m.cs[0], v = m.cs.length > 1 ? -5 : 0, home = { darian: 'citadel', sylwen: 'silverbough', brokk: 'hammerdeep', kestrel: 'citadel', pell: 'hallowmead', hobb: 'hallowmead', orrin: 'hallowmead' }[c];
+      var sc = ms.map(function (m) { var c = m.cs[0], v = m.cs.length > 1 ? -5 : 0, home = { darian: 'citadel', sylwen: 'silverbough', brokk: G.x && G.x.smithy ? 'ironreach' : 'hammerdeep', kestrel: 'citadel', pell: 'hallowmead', hobb: 'hallowmead', orrin: 'hallowmead' }[c];
         if (c === guideOf(G) && companions(G).length > 1) v -= 3; if (home) v -= DIST[m.to][home] * 1.2; if (dawnHold(G, m.to) && !G.pol[REG[m.to].nat].a) v += 4; v -= CHARS[c].lv * 0.5; return { m: m, v: v }; });
       return pickBest(sc, L, G);
     case 'charmove':

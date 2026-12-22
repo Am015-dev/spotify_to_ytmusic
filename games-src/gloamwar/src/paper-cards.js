@@ -35,6 +35,9 @@ X.cardArt=(t,bow)=>({w:200,h:120,flat:1,seed:t.length,l:()=>{const p=t.split('|'
   o.push({fn:g=>{const w=g.canvas.width,h=g.canvas.height,v=g.createRadialGradient(w*.3,h*.1,0,w*.45,h*.4,w*.75);v.addColorStop(0,'rgba(255,240,200,.14)');v.addColorStop(.5,'rgba(255,240,200,0)');v.addColorStop(1,'rgba(24,8,44,.36)');g.fillStyle=v;g.fillRect(0,0,w,h)}});return o}});
 const ids=Object.keys(CARDSCENES).filter(id=>CARDSCENES[id]&&CARDART[id]==='scene-'+id);ids.forEach(id=>X.def('c-'+id,()=>X.cardArt(CARDSCENES[id],/archer/i.test(CARD[id].n||CARD[id].t||'')&&'bow'),2.4));
 /* a card asks for its picture by address: the address changes to the new one as soon as that is cut */
+/* who asks for a picture that is not cut yet gets a plain sheet and moves that picture to the front of the queue: never the old drawing for a moment */
+const cut={},SHEET='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><path d="M0 0h200v120H0z" fill="#dcc08e"/><path d="M0 74q50-14 100 0t100 0v46H0z" fill="#b98a58"/></svg>');
+ids.forEach(id=>Object.defineProperty(CARDIMG,'scene-'+id,{configurable:true,enumerable:true,get:()=>cut[id]||X.need('c-'+id)||SHEET,set:u=>{cut[id]=u}}));
 X.whenCut=(k,u)=>{if(!k.startsWith('c-'))return;const id=k.slice(2);CARDIMG['scene-'+id]=u;document.querySelectorAll('[data-c="'+id+'"] > i').forEach(e=>{e.style.backgroundImage='url('+u+')'})};X.cardIds=ids;
 const before=X.pre;X.pre=()=>{before();ids.forEach(id=>X.url('c-'+id))};
 })(typeof window!=='undefined'?window:globalThis);
