@@ -110,13 +110,13 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - L5 Gentle (option `gentle: true`, our own help, always labelled "Gentle: rows are one space shorter", never the default outside the first game and early journey nights): 6 spaces per row, so laps of 3, 4, 5, 6. Everything else is unchanged. DESIGNED
 
 ## Balance (node rules-test.js)
-The rules are not tuned to these numbers. Random play must lose; the rest is reported. AI team = every seat looks ahead (bot.js teamMove). 16 games per cell, so about +/-12 points.
-| AI team wins | 2 players | 3 | 4 | random play |
+The rules are not tuned to these numbers. Random play must lose; the rest is reported. AI team = every seat looks ahead (bot.js teamMove). 100 games per cell, so about +/-10 points; `node rules-test.js` repeats it with 16.
+| AI team wins | 2 players | 3 | 4 | random play (200) |
 |---|---|---|---|---|
-| Gentle Beginner | 94% | 100% | 69% | 0% |
-| Beginner | 69% | 44% | 38% | 0% |
-| Standard | 69% | 6% | 0% | 0% |
-| Expert | 25% | 0% | 0% | 0% |
+| Gentle Beginner | 93% | 94% | 78% | 0% |
+| Beginner | 72% | 48% | 30% | 0% |
+| Standard | 48% | 15% | 7% | 0% |
+| Expert | 24% | 1% | 1% | 0% |
 Before 22 Dec (rows one space short, 7 Gems for three players, invented prism rule): 60% / 55% / 67% on the only level.
 
 ## Stage B: the Ghost Quarter (engine option `stage: 'B'`; off in the UI until it is tuned and has screens)
