@@ -167,10 +167,10 @@ async function hold(ms) {
 }
 const say = m => { if (UI.fz) UI.fz.msg = m; renderDock(); };
 const dishes = n => n + (n === 1 ? ' dish' : ' dishes');
-// the diner whose step is playing: their row is lit, the others step back
+// the diner whose step is playing: their row is lit
 function markCur(s) {
   if (s !== undefined) UI.cur = s; const c = UI.cur == null ? -1 : UI.cur;
-  for (const e of $$('#tbl .seat')) { e.classList.toggle('kkcur', +e.dataset.seat === c); e.classList.toggle('kkdim', c >= 0 && +e.dataset.seat !== c); }
+  for (const e of $$('#tbl .seat')) e.classList.toggle('kkcur', +e.dataset.seat === c);
   if (PX.on) { PX.dirty = true; pxDirty(); }
 }
 // ---- "what just happened": after every reveal, one line per diner with the score change and its cause
