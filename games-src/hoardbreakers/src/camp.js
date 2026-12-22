@@ -3,9 +3,9 @@
    Published: tokens instead of treasure, three things for sale (five with Odile's Friends), powers may be swapped for the same kind, fresh surges for every game. */
 (function (root) { 'use strict';
 var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./data.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, K = {};
-function shuffle(a, rnd) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function stir(a, rnd) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 // team = [{id, ctl, deck}]
-K.start = function (adv, lvl, team, rnd) { var A = D.ADV[adv], all = D.ROOMS.map(function (r) { return r.id; }), L = A.camp.rooms ? shuffle(A.camp.rooms.slice(), rnd) : shuffle(all.filter(function (r) { return r !== 'hoard'; }), rnd); if (A.camp.deck) L.splice(10 + Math.floor(rnd() * 4), 0, 'hoard');   // the dragon is among the last four
+K.start = function (adv, lvl, team, rnd) { var A = D.ADV[adv], all = D.ROOMS.map(function (r) { return r.id; }), L = A.camp.rooms ? stir(A.camp.rooms.slice(), rnd) : stir(all.filter(function (r) { return r !== 'hoard'; }), rnd); if (A.camp.deck) L.splice(10 + Math.floor(rnd() * 4), 0, 'hoard');   // the dragon is among the last four
   return { adv: adv, lvl: lvl, team: team, order: L, n: 0, purse: 0, items: null, boons: [], lost: 0, double: 0, stall: [], done: 0 }; };
 K.length = function (C) { return C.order.indexOf('hoard') + 1 || C.order.length; };
 // what E.newGame gets for the next game
@@ -15,7 +15,7 @@ K.after = function (C, G, rnd) {   // a game is over: what it brings. Answers {b
   var win = !!(G.over && G.over.win), room = C.order[C.n], r = { boons: [], done: 0 }; if (!win) { if (D.ADV[C.adv].camp.deck && !C.lost) { C.lost = 1; r.first = 1; K.fill(C, rnd); return r; } C.done = r.done = -1; return r; }
   C.purse += G.purse; C.items = {}; G.heroes.forEach(function (h) { C.items[h.id] = h.items.map(function (i) { return i.id; }); }); C.n++; if (room === 'elite' && D.ADV[C.adv].camp.deck) C.double = 1;
   [CLAN[room], D.ADV[C.adv].camp.deck && AFTER[C.n]].forEach(function (b) { if (b && C.boons.indexOf(b) < 0) { C.boons.push(b); r.boons.push(b); } }); if (C.n >= K.length(C)) C.done = r.done = 1; else K.fill(C, rnd); return r; };
-K.fill = function (C, rnd) { var own = [].concat.apply([], Object.keys(C.items || {}).map(function (h) { return C.items[h]; })), pool = []; D.ITEMS.forEach(function (i) { var n = i.n - own.filter(function (o) { return o === i.id; }).length; while (n-- > 0) pool.push(i.id); }); C.stall = shuffle(pool, rnd).slice(0, C.boons.indexOf('shop') >= 0 ? 5 : 3); };
+K.fill = function (C, rnd) { var own = [].concat.apply([], Object.keys(C.items || {}).map(function (h) { return C.items[h]; })), pool = []; D.ITEMS.forEach(function (i) { var n = i.n - own.filter(function (o) { return o === i.id; }).length; while (n-- > 0) pool.push(i.id); }); C.stall = stir(pool, rnd).slice(0, C.boons.indexOf('shop') >= 0 ? 5 : 3); };
 // prices of the published cards, second hand (a public card index, not the cards themselves). sword1 and pearl were not to be found, helm, flask and horn are cards of ours: chosen by us
 K.PRICE = { sword1: 1000, sword2: 1500, amulet: 1000, banner: 2000, buckler: 1000, boots: 1000, tacks: 1000, bracers: 1000, fang: 1500, hammer: 1500, cloak: 600, rug: 1000, gloves: 2000, charm: 600, pearl: 1500, salve: 600, salts: 300, tonic: 1000, swift: 300, ringstar: 2000, staff: 1500, picks: 600, discus: 2000, book: 1500, edge: 2000, frogs: 1500, helm: 1000, flask: 1000, horn: 600 };
 K.price = function (id) { return D.ITEM[id].price || K.PRICE[id] || 1000; };
