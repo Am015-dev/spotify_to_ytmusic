@@ -53,8 +53,8 @@
   function glide(fn) {
     var a = { x: CAM.x, y: CAM.y, z: CAM.z }, h0 = BH; fn(); var b = { x: CAM.x, y: CAM.y, z: CAM.z }; a.y += (BH - h0) / 2 / a.z; var id = ++gl;
     if (instant() || calm() || !G || Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.z - b.z) / 10 < 0.05) return Promise.resolve();
-    CAM.x = a.x; CAM.y = a.y; CAM.z = a.z; drawNow(); var t0 = performance.now(), ms = UI.quick ? 120 : 320;
-    return new Promise(function (res) { (function f() { if (id !== gl) return res(); var q = Math.min(1, (performance.now() - t0) / ms), e = 1 - Math.pow(1 - q, 3); CAM.x = a.x + (b.x - a.x) * e; CAM.y = a.y + (b.y - a.y) * e; CAM.z = a.z + (b.z - a.z) * e; draw(); if (q < 1) requestAnimationFrame(f); else { gl++; res(); } })(); });
+    CAM.x = a.x; CAM.y = a.y; CAM.z = a.z; drawNow(); UI.gliding = 1; var t0 = performance.now(), ms = UI.quick ? 120 : 320;
+    return new Promise(function (res) { (function f() { if (id !== gl) return res(); UI.gliding = 1; var q = Math.min(1, (performance.now() - t0) / ms), e = 1 - Math.pow(1 - q, 3); CAM.x = a.x + (b.x - a.x) * e; CAM.y = a.y + (b.y - a.y) * e; CAM.z = a.z + (b.z - a.z) * e; draw(); if (q < 1) requestAnimationFrame(f); else { gl++; UI.gliding = 0; res(); } })(); });
   }
   window.camShow = function () { return glide(function () { CAM.fit = true; fitCam(true); }); };
   // every live figure (heroes and foes, with their badges and HP bars) sits in the free board, never under the hand, the top row or a screen edge:
@@ -72,7 +72,7 @@
     addEventListener('pointerup', function () { pd = null; }, { passive: true });
     bd0.addEventListener('wheel', function () { userAt = Date.now(); }, { passive: true, capture: true });
     ['zin', 'zout'].forEach(function (id) { var z = $(id); if (z) z.addEventListener('click', function () { userAt = Date.now(); }); }); }
-  function keepFigs() { if (G && !G.done && !UI.busy && Date.now() - userAt > 5000 && (CAM.fit || figsOff())) camShow(); }   // the player's own pan or zoom is left alone for a while
+  function keepFigs() { if (G && !G.done && !UI.busy && Date.now() - userAt > 5000) camShow(); }   // the player's own pan or zoom is left alone for a while
   // phone: size the dock so the board is just tall enough for the room at full width
   var sizing = false;
   function sizeDock() {
