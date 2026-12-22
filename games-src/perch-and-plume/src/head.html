@@ -770,7 +770,7 @@ html body #hand{padding-top:4px;padding-bottom:2px}
 html body #hand .bc.big:not(.sel){flex-basis:46%}}
 /* phone lesson card: compact, so it can sit right above the sheet */
 @media (max-width:999px) and (orientation:portrait){
-.lsn-h,.lsn-h .lsn-b{min-height:40px}
+.lsn-h,.lsn-h .lsn-b{min-height:44px}
 .lsn-body{padding:4px 10px 6px}
 .lsn-body .lsn-w{display:none}
 .lsn-f{margin-top:2px}
@@ -890,10 +890,13 @@ html body .a4[aria-disabled="true"]{background:#e6dcc3;border-color:#b9a573;box-
 }
 @media (max-width:999px) and (orientation:portrait){
 #bd{gap:4px;padding:2px 6px 5px}
+body:not(.tutlite) .goalln{flex:1 1 100%;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;min-height:24px;margin:0;white-space:nowrap}
+body:not(.p2) #opps .scb{gap:2px 4px;min-height:0}body:not(.p2) #opps .sr2{flex:1 1 0;justify-content:center;min-height:44px;padding:0 3px;gap:4px;font-size:14px}body:not(.p2) #opps .sr2 b{font-size:18px}
+#mat.low .ract .ri{display:none}#mat.low .bc .bnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}#mat.low .bc .meta .mt.e{width:24px;height:27px}#mat.low .bc .meta .mt.t{top:24px;width:20px;height:22px}#mat.low .bc .meta .mt.f{top:26px;left:0}#mat.low .bc .bnm.one{display:none}#mat.low .slot .yl{font-size:14px}
+#foodrow.n4.me .fl,#foodrow.n5.me .fl,#foodrow.n5.me .bcs{display:none!important}
 body.p2:not(.tutlite) #opps .scb{min-height:24px}
 body.p2:not(.tutlite) #opps .sr2{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:34px;z-index:6;padding:0 6px;background:none;gap:4px}
 body.p2:not(.tutlite) #opps .sr2.opp{left:102px}
-body.p2:not(.tutlite) .goalln{flex:1 1 100%;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;min-height:24px;margin:0;white-space:nowrap}
 #foodrow{min-height:36px}html body #foodrow .fd{min-height:36px}
 #feeder{padding:3px 6px 6px!important}
 html body #tray .tcard{height:70px;min-height:0}
@@ -932,5 +935,12 @@ html body #feeder .die .fi{width:30px!important;height:30px!important}
 #foodrow .fd small{font-size:16px}}
 @media (min-width:1100px) and (min-height:600px){#bd{grid-template-rows:auto auto auto minmax(0,1fr)}#foodrow{grid-column:2;grid-row:2}#mat{grid-row:3/5}.tcard{aspect-ratio:auto;height:110px}}
 @media (prefers-reduced-motion:reduce){.die.rolling,.die.rolling>*,.bc.landed,html body .popfx,.turnban,.reveal{animation:none!important}}
+@media (max-width:999px) and (orientation:portrait) and (max-height:600px){html body .row{min-height:44px}html body #mat{min-height:0}html body .gx-app .ract b{font-size:14px}html body .gx-app .ract .ry{font-size:14px}
+html body #tray .tcard,html body .deck{height:50px}html body .tcard .bc .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body #feeder .die{height:42px!important;min-height:0!important}html body #feeder .die .fi{width:24px!important;height:24px!important}
+html body:not(.tutlite) .a4{min-height:48px}html body:not(.idle4):not(.tutlite) #hand .bc.big:not(.sel),html body #hand .bc.big.sel{height:104px}}
+@media (max-width:999px) and (orientation:landscape){.goalln{display:none}html body #dockbody #foodrow{flex-wrap:wrap;color:var(--ink)}html body #dockbody #foodrow .fd{color:var(--ink)}#dockbody #foodrow .bcn,#dockbody #foodrow .bcp{display:none}
+html body #feeder .die{height:auto!important;padding:2px!important}html body #feeder .die .fi{width:28px!important;height:28px!important}html body #feeder .die small{display:none}
+.row .ri{display:none!important}}
+.dr .minirow .rl.hF{background:var(--rowF)}.dr .minirow .rl.hG{background:var(--rowG)}.dr .minirow .rl.hW{background:var(--rowW)}
 </style>
 </head>

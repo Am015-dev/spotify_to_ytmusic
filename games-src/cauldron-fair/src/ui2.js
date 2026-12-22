@@ -71,14 +71,6 @@ function potOpts(p, mini) {
   return { pot: p.pot, droplet: p.droplet, rat: p.rat > 0 && p.rat > p.droplet ? p.rat : 0, space: shown && (p.pot.length || !mini) ? CF.spaceOf(p) : null, boom: p.boom, mini: !!mini, uid: p.seat, label: p.name + '\'s cauldron' };
 }
 // ---------- board ----------
-// a computer's brew, draw by draw: its chips as little coins, the newest one pops in
-UI.potN = UI.potN || {};
-function liveChips(p) {
-  const prev = UI.potN[p.seat + ':' + G.round] || 0; UI.potN[p.seat + ':' + G.round] = p.pot.length;
-  const row = h('span.lchips', { 'aria-label': p.name + ' has drawn ' + plural(p.pot.length, 'chip') + ', white ' + CF.whiteSum(p) });
-  p.pot.slice(-6).forEach((c, i, a) => { if (!c || !c.c) return; const d = h('i.lc' + (p.pot.length > prev && i === a.length - 1 ? '.pop' : ''), { html: chipHTML(c.c + c.v, 22, { big: 1 }) }); row.appendChild(d); });
-  return row;
-}
 UI.thN = UI.thN || {};
 function renderOthers() {
   const o = $('#others'); if (!o) return; const f = focusSeat(); o.innerHTML = '';
@@ -86,8 +78,8 @@ function renderOthers() {
     if (p.seat === f) continue;
     const kN = p.seat + ':' + G.round, pulled = G.phase === 'brew' && UI.thN[kN] != null && p.pot.length > UI.thN[kN]; UI.thN[kN] = p.pot.length;   // a computer's pull pops its little cauldron
     const t = h('button.th' + (seatCls(p) ? '.' + seatCls(p) : '') + (pulled ? '.pulled' : ''), { 'data-a': 'focus', 'data-seat': p.seat, type: 'button', 'aria-label': p.name + ': ' + p.vp + ' points, ' + stateLabel(p) + '. Tap to look at this cauldron.' });
-    t.append(h('span.av', { html: avHTML(p.seat, 26) }), h('span.tp', { html: KIT.potSVG(potOpts(p, true)).replace(/width="\d+" height="\d+"/, '') }),
-      h('span.ti', h('b', p.name), h('span.tv', h('span', { html: ico('vp', 15) }), p.vp, h('span', { html: ico('ruby', 15) }), p.rubies), h('span.ts', seatState(p) === 'draw' && p.pot.length ? liveChips(p) : stateLabel(p))));
+    t.append(h('span.av', { html: avHTML(p.seat, 38) }),
+      h('span.ti', h('b', isMine(p.seat) ? 'You' : p.name), h('span.tv', h('span', { html: ico('vp', 15) }), p.vp, h('span', { html: ico('ruby', 15) }), p.rubies), h('span.ts', G.phase === 'brew' && p.ai && p.st === 'draw' && !p.pot.length ? 'next' : stateLabel(p))));
     o.appendChild(t);
   }
   o.style.display = G.np > 1 && o.children.length ? '' : 'none';
@@ -162,15 +154,15 @@ function renderActs() {
   if (hotSeat() && UI.holder < 0) return;
   const p = G.players[v]; const legal = mvList(v); UI.legal[v] = legal;
   if (typeof NET !== 'undefined' && NET.on && NET.pend && Date.now() - NET.pendT < 700) { /* a move is in flight */ }
-  if (p.q && !EVAL_Q[p.q.h]) { renderQ(p, legal, qb); return; }
-  if (focusSeat() !== v) { const fp = G.players[focusSeat()]; if (G.phase === 'brew' && fp && fp.ai && fp.st === 'draw' && !fp.boom) a.appendChild(h('div.bline.watch', fp.name + ' draws… tap to hurry')); a.appendChild(h('button.btn.go.backb', { 'data-a': 'focus', 'data-seat': v, type: 'button' }, 'Back to your cauldron')); return; }
-  if (G.phase !== 'brew' || p.st !== 'draw' || p.q) return;
-  a.appendChild(brewDeck(p, v, legal));
+  if (p.q && !EVAL_Q[p.q.h]) { renderQ(p, legal, qb); if (document.documentElement.classList.contains('ph-p')) a.appendChild(brewDeck(p, v, [])); return; }   // phones: the sheet slides over the bag and the tray
+  if (focusSeat() !== v) { a.appendChild(watchDeck(G.players[focusSeat()], v)); return; }
+  if (G.phase !== 'brew' && G.phase !== 'prep') return;
+  a.appendChild(brewDeck(p, v, G.phase === 'brew' && p.st === 'draw' ? legal : []));   // the bag and the tray stay on the table while others choose
 }
 function renderQ(p, legal, qb) {
-  const q = p.q, info = QINFO[q.h]; if (qb.hidden) UI.qT = tapMark(); qb.hidden = false;
+  const q = p.q, info = QINFO[q.h]; if (qb.hidden) { UI.qT = tapMark(); qb.classList.toggle('late', bfAnim() && !!BF.launch && Date.now() - BF.launch.t < 300); } qb.hidden = false;   // late: the drawn chip lands first, then its question slides in
   const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1 }[q.h];
-  qb.append(h('div.qt', fromCard && G.fcard ? fortImg(D.FORTUNE.find(x => x.id === G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', fromCard ? 'Today\'s fortune card' : info[0]), h('div.qx', info[1](p, q.d))));
+  qb.append(h('div.qt', fromCard && G.fcard ? fortImg(D.FORTUNE.find(x => x.id === G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', info[0]), h('div.qx', info[1](p, q.d))));
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
   const opts = h('div.opts' + (legal.length > 3 ? '.g2' : ''));
   legal.forEach(m => opts.appendChild(moveBtn(m, p)));
@@ -181,15 +173,17 @@ function renderBar() {
   const bs = $('#barstat'); if (!bs) return; bs.innerHTML = '';
   if (!G) return; const dtxt = isPh() ? 'Day ' + G.round + '/' + LASTD() : 'Day ' + G.round + ' of ' + LASTD();
   bs.append(UI.camp ? h('button.dayn.gchip', { 'data-a': 'campgoal', type: 'button', 'aria-label': 'Day ' + G.round + '. Tap for the chapter goal' }, '\ud83c\udfaf ' + dtxt) : isPh() ? h('button.dayn.gchip', { type: 'button', 'aria-label': 'Day ' + G.round + '. Tap to see the goal' }, dtxt) : h('span.dayn', dtxt));   // W471: a button on phones only (desktop bar keeps 5 buttons)
-  const v0 = viewSeat(), f0 = focusSeat(), q0 = G.players[f0 >= 0 ? f0 : 0];
+  const v0 = viewSeat(), f0 = v0 >= 0 ? v0 : focusSeat(), q0 = G.players[f0 >= 0 ? f0 : 0];
   if (isPh() && q0) bs.append(h('span.bst', { title: (f0 === v0 ? 'Your' : q0.name + '\'s') + ' points, rubies and flask' }, UI.camp ? null : h('span.bav', { html: avHTML(f0, 24) }), h('span', { html: ico('vp', 17) }), h('b', q0.vp), h('span', { html: ico('ruby', 16) }), h('b', q0.rubies), h('span.bfl', { html: ico('flask', 17, q0.flask) })));
   const dt = document.querySelector('.gx-dt'); if (dt) { const v = viewSeat(); dt.textContent = G.phase === 'over' ? 'Game over' : (v >= 0 && (G.phase === 'brew' ? G.players[v].st === 'draw' : !!G.players[v].q)) ? 'Your turn' : 'Waiting'; }
 }
 let rndT = 0;
 function autoWatch() {   // once I have stopped, watch the computer that is still drawing; go back to my own pot when the day ends
-  const v = viewSeat(); if (v < 0 || hotSeat() || !bfAnim() || tutOn()) return; const me = G.players[v];
+  const v = viewSeat(); if (v < 0 || hotSeat() || !ANIM || UI.sim || /jsdom/i.test(navigator.userAgent || '') || tutOn()) return;
+  if (Date.now() < BF.fxUntil) { clearTimeout(rndT); rndT = setTimeout(render, BF.fxUntil - Date.now() + 20); return; }   // the last result is still being read: only then the board changes hands
+  const me = G.players[v];
   if (UI.autoF && (G.phase !== 'brew' || UI.autoF !== G.round)) { if (UI.focus !== v && UI.autoF) UI.focus = v; UI.autoF = 0; UI.fastAI = false; return; }
-  if (!UI.autoF && G.phase === 'brew' && G.round !== LASTD() && (me.lock || me.st === 'done') && UI.focus === v) { const c = G.players.find(q => q.ai && q.st === 'draw' && !q.boom && q.seat !== v); if (c) { UI.focus = c.seat; UI.autoF = G.round; } }
+  if (!UI.autoF && G.phase === 'brew' && me.st === 'done' && UI.focus === v) { const c = G.players.find(q => q.ai && q.st === 'draw' && !q.boom && q.seat !== v); if (c) { UI.focus = c.seat; UI.autoF = G.round; } }
   if (UI.autoF && UI.focus !== v) { const c = G.players[UI.focus]; if (c && c.st !== 'draw') { const n = G.players.find(q => q.ai && q.st === 'draw' && !q.boom && q.seat !== v); if (n) UI.focus = n.seat; } }
 }
 function render() {
@@ -201,6 +195,7 @@ function render() {
     renderHint(); renderLegend(); renderBlg(); renderDrawers(); renderNetBadge && renderNetBadge();
     bfHeat(); const db = $('#dockbody'); if (db) db.classList.toggle('deckon', !!document.querySelector('#acts .bdeck')); requestAnimationFrame(bfGhost);
     if (typeof hlpAfter === 'function') hlpAfter();
+    if (typeof instrBar === 'function') { rfScan(); instrBar(); dayCard(); }   // the line and the new day's card change together with the board
   } catch (e) { console.error(e); if (window.__cfErr) window.__cfErr.push(String(e.stack || e)); }
 }
 function renderHint() { const e = $('#hint'); if (e) { e.hidden = true; e.innerHTML = ''; } }  // tips live in #pc (the tip card)

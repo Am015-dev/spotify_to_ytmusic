@@ -30,7 +30,7 @@ PH.clamp = function (c) {
   var V = PH.view(), mw = MAPW * c.k, mh = MAPH * c.k;
   c.tx = mw <= V.w ? V.cx - mw / 2 : Math.min(V.l, Math.max(V.r - mw, c.tx)); c.ty = mh <= V.h ? V.t : Math.min(V.t, Math.max(V.b - mh, c.ty)); return c;
 };
-PH.read = function () { return 96 / PH.avg(); };   // the zoom where a region is about two fingers wide
+PH.read = function () { return Math.max(96 / PH.avg(), PH.wide() ? PH.minK() * 1.35 : 0); };   // the zoom where a region is about two fingers wide
 PH.cam = function (rids, share, kMin, kMax) {   // kMin >= the zoom where the map spans the view
   rids = (rids || []).filter(function (r) { return REG[r]; }); if (!rids.length) return null;
   var V = PH.view(), u = PH.box(rids), k = Math.max(kMin, Math.min(kMax, V.w * share / (u.r - u.l), V.h * share / (u.b - u.t)));
@@ -38,7 +38,7 @@ PH.cam = function (rids, share, kMin, kMax) {   // kMin >= the zoom where the ma
   return PH.clamp({ k: k, tx: V.cx - (u.l + u.r) / 2 * k, ty: V.cy + up - (u.t + u.b) / 2 * k });
 };
 PH.look = function (rids, share) {
-  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * .62), PH.read() * 1.25); if (!cam) return;
+  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() * 1.1 : PH.read() * 1.25); if (!cam) return;
   DIR.closeDecide(); DIR.glide(cam, 380, 'look', function () { DIR.openDecide(); }); PH.mark(PH.marked);   // the outline and name are sized for the zoom it lands on
 };
 PH.follow = function () {   // a new question or a new choice: the map goes to where it happens (once; after that the player may drag it away)
@@ -160,25 +160,26 @@ PH.paint = function () {
 };
 PH.mark = function (o) {   // the chosen place: outlined, named, with an arrow from the army that goes there
   PH.marked = o; var L = TB.layer('gwP'); if (!L) return; var h = '', k = MV.k || 1, fs = 15 / k;
-  var name = function (rid) { var r = REG[rid], n = rn(rid), w = n.length * fs * .54 + fs * .9, b = PH.box([rid]); return '<g transform="translate(' + r.x + ',' + (b.b - fs * .9) + ')"><rect x="' + -w / 2 + '" y="' + -fs * .75 + '" width="' + w + '" height="' + fs * 1.5 + '" rx="' + fs * .35 + '"/><text y="' + fs * .34 + '" font-size="' + fs + '">' + T2.esc(n) + '</text></g>'; };
+  var name = function (rid) { var r = REG[rid], n = rn(rid), w = n.length * 8.1 + 14, b = PH.box([rid]); return '<g transform="translate(' + r.x + ',' + (b.b - fs * .9) + ') scale(' + 1 / k + ')"><rect x="' + -w / 2 + '" y="-11" width="' + w + '" height="22" rx="5"/><text y="5" font-size="15">' + T2.esc(n) + '</text></g>'; };
   if (o) {
     var fr = (o.from || [])[0], to = (o.rids || [])[0]; if (fr && to && fr !== to) { var a = REG[fr], c = REG[to], d = Math.hypot(c.x - a.x, c.y - a.y) || 1, ux = (c.x - a.x) / d, uy = (c.y - a.y) / d, s = 15 / k, ex = c.x - ux * s, ey = c.y - uy * s; h += '<path class="way" style="stroke-width:' + 5 / k + '" d="M' + a.x + ',' + a.y + 'L' + ex + ',' + ey + '"/><path class="tip" d="M' + (c.x + ux * s) + ',' + (c.y + uy * s) + 'L' + (ex - uy * s * .8) + ',' + (ey + ux * s * .8) + 'L' + (ex + uy * s * .8) + ',' + (ey - ux * s * .8) + 'Z"/>'; }
     h += (o.rids || []).map(function (r) { return '<path class="spot' + (o.atk ? ' atk' : '') + '" style="stroke-width:' + 5 / k + '" d="' + polyD(REG[r].poly) + '"/>'; }).join('');
     h += (o.rids || []).concat(o.from || []).map(name).join('');
   }
   if (L._h !== h) { L._h = h; L.innerHTML = h; }
+  var on = o ? (o.rids || []).concat(o.from || []) : []; document.querySelectorAll('#gwN .nm').forEach(function (e) { e.classList.toggle('dup', on.indexOf(e.getAttribute('data-rid')) >= 0); });   // one name per place
 };
 // ---------------------------------------------------------------- the board's own print: a name under every town, a small map of the whole war
-PH.names = function () {   // text keeps its size at every zoom; a name that would touch another one waits until you zoom in (strongholds first)
-  var L = TB.layer('gwN', 'dyn'); if (!L || !G) return; var k = MV.k || 1, goal = {}, h = '', put = [], fs = 15 / k; T2.goals().forEach(function (o) { goal[o.rid] = o.ok ? 'ok' : 'no'; });
+PH.names = function (kk) {   // text keeps its size at every zoom; a name that would touch another one waits until you zoom in (strongholds first)
+  var L = TB.layer('gwN', 'dyn'); if (!L || !G || DIR.moving && !kk && L._k) return; var k = kk || MV.k || 1, goal = {}, h = '', put = [], fs = 15 / k; T2.goals().forEach(function (o) { goal[o.rid] = o.ok ? 'ok' : 'no'; });
   var key = k.toFixed(3) + JSON.stringify(goal); if (L._k === key) return; L._k = key;
   var rank = function (r) { return goal[r.id] ? 0 : r.set === 'strong' ? 1 : r.set === 'city' ? 2 : 3; };
   REGIONS.filter(function (r) { return r.set || goal[r.id]; }).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (r) {
     var n = rn(r.id), g = goal[r.id], w = n.length * fs * .53 + fs * (g ? 1.9 : .8), x = r.x, y = r.y + 8 + 32 * Math.max(1, .84 / k), q = { l: x - w / 2, r: x + w / 2, t: y - fs * .8, b: y + fs * .8 };
     if (put.some(function (p) { return q.l < p.r && q.r > p.l && q.t < p.b && q.b > p.t; })) return; put.push(q);
-    h += '<g class="nm' + (g ? ' goal ' + g : '') + '" transform="translate(' + x + ',' + y + ')"><rect x="' + -w / 2 + '" y="' + -fs * .68 + '" width="' + w + '" height="' + fs * 1.36 + '" rx="' + fs * .25 + '"/>'
-      + (g ? '<path transform="translate(' + (-w / 2 + fs * .75) + ',0) scale(' + fs / 15 + ')" d="M0,-6.5L1.9,-2.2 6.5,-1.9 3,1.2 4.1,5.8 0,3.3 -4.1,5.8 -3,1.2 -6.5,-1.9 -1.9,-2.2Z"/>' : '') + '<text x="' + (g ? fs * .5 : 0) + '" y="' + fs * .34 + '" font-size="' + fs + '">' + T2.esc(n) + '</text></g>';
-  }); L.innerHTML = h;
+    w *= k; h += '<g class="nm' + (g ? ' goal ' + g : '') + '" data-rid="' + r.id + '" transform="translate(' + x + ',' + y + ') scale(' + 1 / k + ')"><rect x="' + -w / 2 + '" y="' + -10.2 + '" width="' + w + '" height="' + 20.4 + '" rx="' + 3.75 + '"/>'
+      + (g ? '<path transform="translate(' + (-w / 2 + 11) + ',0)" d="M0,-6.5L1.9,-2.2 6.5,-1.9 3,1.2 4.1,5.8 0,3.3 -4.1,5.8 -3,1.2 -6.5,-1.9 -1.9,-2.2Z"/>' : '') + '<text x="' + (g ? 7.5 : 0) + '" y="' + 5 + '" font-size="15">' + T2.esc(n) + '</text></g>';
+  }); L.innerHTML = h; if (!DIR.moving) PH.cut();
 };
 PH.size = function () { var sh = document.getElementById('phSheet'); if (!sh) return; if (!sh._ro) { sh._ro = 1; try { new ResizeObserver(PH.size).observe(sh); } catch (e) { } } document.body.style.setProperty('--shh', Math.round(PH.wide() ? 0 : sh.offsetHeight) + 'px'); document.body.style.setProperty('--shw', Math.round(PH.wide() ? sh.offsetWidth : 0) + 'px'); };
 PH.mat = function () {   // a computer has room for the rival's side of the table: its dice, its last moves, what your dice faces do
@@ -186,6 +187,9 @@ PH.mat = function () {   // a computer has room for the rival's side of the tabl
   var ds = (G.dice[rv] || []).map(function (f, i) { return T2.dieHtml(f, 'r' + (G.used[rv][i] ? ' used' : ''), '', 24); }).join('');
   h = '<h3>' + T2.esc(T2.rival()) + '</h3>' + (ds ? '<p class="phsd">' + ds + '</p>' : '<p>Has not rolled yet.</p>') + (G.hb.g ? '<p>Dice hunting the relic: ' + G.hb.g + '</p>' : '') + (L.length ? '<ul>' + L.map(function (x) { return '<li>' + T2.esc(x) + '</li>'; }).join('') + '</ul>' : '') + (innerHeight >= 740 ? '<h3>What your dice do</h3>' + (FACES[T2.me()] || []).filter(function (f, k, a) { return a.indexOf(f) === k; }).map(function (f) { return '<p class="phfd">' + T2.dieHtml(f, '', '', 22) + '<span><b>' + T2.esc(DICE.word(f)) + '</b> ' + T2.esc(DICE.short(T2.me(), f)) + '</span></p>'; }).join('') : '');
   if (e._h !== h) { e._h = h; e.innerHTML = h; }
+};
+PH.cut = function () {   // a name or a troop count the edge of the view would cut in half is not printed
+  var V = PH.view(); document.querySelectorAll('#gwN .nm, #dyn .plq').forEach(function (e) { e.classList.remove('cut'); var q = e.getBoundingClientRect(); e.classList.toggle('cut', q.left < V.l || q.right > V.r || q.top < V.t - 4 || q.bottom > V.b + 4); });
 };
 PH.mini = function () {   // where am I on the board? the whole map in the corner, the part you see framed; tap = whole board / back
   if (!PH.on || !G) return; var e = T2.el('phMini', 'button', document.getElementById('app')), own = { D: '', G: '', N: '' }, key = '';
@@ -216,7 +220,7 @@ PH.war = function () {
   var ns = NAT_ORDER.filter(function (n) { return natSide(n) === me; }).sort(function (a, b) { return G.pol[a].s - G.pol[b].s; });
   var nat = '<p>Only nations at war can attack. Levy brings one a step closer.</p>' + ns.map(function (n) { var p = G.pol[n]; return spot(T2.capOf(n), NATIONS[n].n, p.s === 0 ? 'At war' : p.s + (p.s === 1 ? ' step' : ' steps') + ' from war' + (p.a ? '' : ', still asleep')); }).join('');
   var sec = function (t2, x) { return '<section><h3>' + t2 + '</h3>' + x + '</section>'; };
-  T2.zoom('<div class="scard phwar"><h2>The war, turn ' + G.turn + (G.scn && G.scn.lim ? ' of ' + G.scn.lim : '') + '</h2>' + sec('You win when', win) + sec('You lose when', lose) + sec('Threats now', dang) + sec(T2.rival(), foe) + sec('Your nations', nat) + '<p class="wend"><button type="button" class="zbtn" id="phRules">Read the rules</button></p></div>', null);
+  T2.zoom('<div class="scard phwar"><h2>The war, turn ' + G.turn + (G.scn && G.scn.lim ? ' of ' + G.scn.lim : '') + '</h2><div class="wscroll">' + sec('You win when', win) + sec('You lose when', lose) + sec('Threats now', dang) + sec(T2.rival(), foe) + sec('Your nations', nat) + '<p class="wend"><button type="button" class="zbtn" id="phRules">Read the rules</button></p></div></div>', null);
   var z = document.getElementById('t2zoom'); z.classList.add('phfull'); z.setAttribute('aria-label', 'The war');
   z.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var r = b.getAttribute('data-go'); T2.zoomClose(); if (REG[r]) { PH.look([r], .5); T2.rings = {}; T2.rings[r] = Date.now() + 2400; T2.paint(); } }; });
   document.getElementById('phRules').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[T2.phase().i][0]] || 'turn'); };
@@ -246,7 +250,9 @@ PH.steps = [
     [['--ik', (1 / k).toFixed(3)], ['--lf', (12.5 / k).toFixed(2)], ['--ts', ts.toFixed(3)], ['--tc', ts.toFixed(3)], ['--hr', (24 * ts).toFixed(1) + 'px'], ['--hro', (24 * ts).toFixed(1) + 'px'], ['--hrc', (20 * ts).toFixed(1) + 'px']].forEach(function (v) { m.style.setProperty(v[0], v[1]); });
   });
   wrap(MV, 'labels', function () { PH.names(); });
+  var ed = MV.edge; MV.edge = function () { var r = ed.apply(this, arguments); if (PH.on) PH.cut(); return r; };
   var ap = MV.apply; MV.apply = function () { var r = ap.apply(this, arguments); PH.frame(); return r; };
+  var gl = DIR.glide; DIR.glide = function (cam) { if (PH.on && cam) { PH.names(Math.min(MV.k, cam.k)); document.querySelectorAll('#map .cut').forEach(function (e) { e.classList.remove('cut'); }); } return gl.apply(this, arguments); };   // names never shrink under 15 px while the camera travels
   var rw = DIR.raw; DIR.raw = function () { rw.apply(this, arguments); PH.frame(); };
   var ac = DIR.act; DIR.act = function (s, rids) {   // the rival's move is drawn like yours: the place outlined and named, an arrow from where it comes
     var mv = (s.moves || [])[s.moves ? s.moves.length - 1 : 0], to = mv ? mv.to : s.to; PH.shotMk = PH.on && REG[to] && !s.battle2 ? { rids: [to], from: mv ? [mv.from] : [], atk: s.kind === 'attack' } : null; if (PH.on) PH.mark(PH.shotMk);
@@ -263,14 +269,14 @@ PH.steps = [
   wrap(DIR, 'ctr', function (_o, _t, rid) { var r = REG[rid]; if (!r) return null; var b = PH.box([rid]); return { x: MV.tx + (b.l + b.r) / 2 * MV.k, y: MV.ty + (b.t + b.b) / 2 * MV.k, s: Math.sqrt((b.r - b.l) * (b.b - b.t)) * MV.k }; });
   wrap(DIR, 'where', function (_o, _t, rid, V) { var p = DIR.ctr(rid); V = V || PH.view(); if (!p) return 'none'; if (p.x < V.l || p.x > V.r || p.y < V.t || p.y > V.b) return 'off'; return p.x > V.l + V.w * .07 && p.x < V.r - V.w * .07 && p.y > V.t + V.h * .07 && p.y < V.b - V.h * .07 ? 'c70' : 'edge'; });
   wrap(DIR, 'kRead', PH.read); wrap(DIR, 'kWhole', PH.minK);
-  wrap(DIR, 'kMax', function () { return PH.read() * 1.25; });
+  wrap(DIR, 'kMax', function () { return PH.read() * (PH.wide() ? 1 : 1.25); });
   wrap(DIR, 'fit', function (_o, _t, rids, share, kMin, kMax) { rids = (rids || []).filter(function (r) { return REG[r]; }); var c = PH.cam(rids, Math.max(share, .62), Math.max(PH.minK(), PH.read() * .55), Math.max(kMin, kMax)); if (!c) return null; var V = PH.view(); c.ok = rids.every(function (r) { var b = PH.box([r]), x = c.tx + (b.l + b.r) / 2 * c.k, y = c.ty + (b.t + b.b) / 2 * c.k; return x > V.l && x < V.r && y > V.t && y < V.b; }); return c; });
   wrap(DIR, 'homeRids', function (old) {
     if (SIMPLE.pending === 'round' && SIMPLE.roundNow && SIMPLE.roundNow()) return [SIMPLE.roundNow().to]; if (SIMPLE.pending === 'hunt' && REG[G.F.loc]) return [G.F.loc];
     if (T2.split && T2.split.length) return [T2.split[0].from, T2.split[0].to];
     var ks = T2.myTurn() && T2.tg && Object.keys(T2.tg.r || {}); return ks && ks.length && G.phase !== 'company' ? ks.concat(T2.from || []) : old();
   });
-  wrap(DIR, 'homeCam', function () { return PH.cam(DIR.homeRids(), .8, Math.max(PH.minK(), PH.read() * .62), PH.read()); });
+  wrap(DIR, 'homeCam', function () { return PH.cam(DIR.homeRids(), .8, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() : PH.read()); });
   wrap(DIR, 'nudge', function () { }); wrap(DIR, 'repin', function () { }); wrap(T2, 'headroom', function () { }); wrap(T2, 'keepIn', function () { }); wrap(T2, 'camGuard', function () { });
   var fa = T2.fitAll; T2.fitAll = function () {
     PH.sync(); if (!PH.on) return fa.apply(this, arguments);

@@ -225,6 +225,7 @@ DIR.stage = function (m, byAI, auto) {
   var side = byAI ? sideToAct(G) : T2.me(), p = DIR.preview(m, side);
   if (byAI && !DIR.sOpen) { DIR.stretch++; DIR.sOpen = DIR.L({ ev: 'stretch', n: DIR.stretch }); DIR.nShots = 0; DIR.merged = []; DIR.lastBattle = null; }
   if (!p) return false;
+  if (byAI && m.t === 'hunt') DIR.lastDie = null;
   if (byAI && m.t === 'die') { p.die = G.dice[side][m.i]; if (m.a === 'card') p.card = m.c; } else if (byAI && DIR.lastDie) p.die = DIR.lastDie;
   if (byAI) DIR.lastDie = p.die || null;
   var carry = DIR.carry; DIR.carry = null;

@@ -5,7 +5,7 @@
 // plates land on the counters with a squash, hands slide along the belt, steam / flames / sparkles and a burst when a plate scores.
 // Nothing here changes the game state; it only follows the DOM (so hidden hands stay hidden: a sprite only shows what its button shows).
 const PX = { on: false, app: null, q: 'high', res: 1, kind: '', B: null, cv: null, L: {}, objs: new Map(), tweens: [], parts: [], tex: {}, img: {}, faceP: {}, hw: 0, dirty: true, t: 0, last: 0, beltX: 0, seats: new Map(), err: '', ready: false, raf: 0, landSet: new Set() };
-const PXQ = { high: { pr: 2, fx: 1, blur: true, parts: 1, belt: 1 }, medium: { pr: 1.5, fx: .55, blur: false, parts: .5, belt: 1 }, low: { pr: 1, fx: 0, blur: false, parts: 0, belt: 0 } };
+const PXQ = { high: { pr: 3, fx: 1, blur: true, parts: 1, belt: 1 }, medium: { pr: 2, fx: .55, blur: false, parts: .5, belt: 1 }, low: { pr: 1, fx: 0, blur: false, parts: 0, belt: 0 } };
 const pxRM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 function gfxAuto() {
   const n = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4, ph = isPh();
@@ -87,20 +87,14 @@ async function pxTextures() {
   PX.tex.cardGlow = mk(96, 124, (x, w, h) => { x.filter = 'blur(8px)'; x.fillStyle = 'rgba(255,205,70,.95)'; x.beginPath(); x.roundRect ? x.roundRect(14, 14, w - 28, h - 28, 10) : x.rect(14, 14, w - 28, h - 28); x.fill(); });
 }
 function svgImgP(svg) { return pxLoadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); }
-// a card face at w CSS px: the kit's mat, the painted plate, the kit's name chit + rule badge (so text stays >= 13 px like the DOM cards)
+// a dish in the hand, w CSS px wide: only the painted plate (its name is real text on the button, so it stays sharp)
 function pxFace(type, w, on) {
-  const r = Math.min(2, Math.max(1, PX.res)), key = type + '|' + (on || '') + '|' + w + '|' + r;
+  const r = Math.min(3, Math.max(PX.res, window.devicePixelRatio || 1)), key = type + '|' + (on || '') + '|' + w + '|' + r;
   if (PX.tex['f:' + key]) return PX.tex['f:' + key];
-  if (!PX.faceP[key]) PX.faceP[key] = (async () => {
-    const o = on ? { variant: 'nigiri', on } : {};
-    const [m, t] = await Promise.all([svgImgP(KIT.cardSVG(type, Object.assign({ w, standalone: true, part: 'mat' }, o))), svgImgP(KIT.cardSVG(type, Object.assign({ w, standalone: true, part: 'top' }, o)))]);
-    const H = Math.round(w * 1.4), c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(H * r); const x = c.getContext('2d'); x.scale(r, r);
-    x.drawImage(m, 0, 0, w, H); const ak = type === 'wasabi' && on ? 'wasabi-nigiri' : type, im = PX.img[ak];
-    if (im) { const Ly = KIT.cardLayout(w), D2 = Ly.D * 1.1; x.drawImage(im, Ly.cx - D2 / 2, Ly.cy - D2 / 2, D2, D2); }
-    x.drawImage(t, 0, 0, w, H);
-    const tex = PIXI.Texture.from(c); tex.__w = w; PX.tex['f:' + key] = tex; PX.dirty = true; pxDirty(); return tex;
-  })().catch(() => null);
-  return null;
+  const im = PX.img[type === 'wasabi' && on ? 'wasabi-nigiri' : type]; if (!im) return null;
+  const H = Math.round(w * 1.4), c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(H * r); const x = c.getContext('2d'); x.scale(r, r);
+  x.drawImage(im, -w * .04, -w * .04, w * 1.08, w * 1.08);
+  const tex = PIXI.Texture.from(c); tex.__w = w; PX.tex['f:' + key] = tex; return tex;
 }
 function pxBack(w) {
   const r = Math.min(2, Math.max(1, PX.res)), key = 'bk|' + w + '|' + r; if (PX.tex[key]) return PX.tex[key];
@@ -148,8 +142,8 @@ function pxSync() {
     const landing = PX.landSet.has(s + '|' + k); if (landing) PX.landSet.delete(s + '|' + k);
     o.seat = s; o.type = type; o.on = on; o.layers = layers; o.dim = dim; o.pulse = g.classList.contains('waitf'); o.tw = R.w ? R.h : o.tw; o.tx = R.x; o.ty = R.y; o.d = R.h; o.vis = so ? pxVisIn(R, so.ctr) : 1; o.k = k;
     if (o.pts == null) o.pts = pts;
-    if (landing && ANIM && so && so.slot) {   // the plate lands from this seat's reveal slot
-      const from = so.slot, gain = pts - (o.pts || 0);
+    if (landing && ANIM && so && (PX.landFrom || so.slot)) {   // the plate lands from this seat's reveal slot
+      const from = PX.landFrom || so.slot, gain = pts - (o.pts || 0);
       pxFlyPlate(o, from, fresh, gain);
     }
     o.pts = pts;
@@ -158,7 +152,9 @@ function pxSync() {
   }
   // --- the hand on the belt
   const belt = $('#belt'), bw = $('#beltw');
-  if (bw) { const Rw = pxRect(bw, B); PX.beltR = Rw; const Rz = pxRect($('#beltz'), B); PX.beltZ = Rz; pxDrawBelt(Rz, Rw); }
+  if (bw) { const Rw = pxRect(bw, B); PX.beltR = Rw; const Rz = pxRect($('#beltz'), B); PX.beltZ = Rz;
+    const hc = belt ? [...belt.querySelectorAll('.hc')].map(e => pxRect(e, B)) : [], rows = []; for (const r of hc) if (!rows.some(y => Math.abs(y - r.y) < r.w * .5)) rows.push(r.y);
+    pxDrawBelt(Rz, Rw, rows, hc[0] && hc[0].w); }
   const cards = belt ? [...belt.querySelectorAll('.hc')] : [];
   const hw = cards.length ? Math.round(cards[0].offsetWidth) : PX.hw; if (hw) PX.hw = hw;
   cards.forEach((el, i) => {
@@ -183,7 +179,7 @@ function pxSync() {
     if (o.kind === 'plate') pxTween(o, { a: 0, s: .5 }, 260, 'in', () => pxKill(o));
     else pxTween(o, { a: 0, s: .7, y: o.y + 20 }, 220, 'in', () => pxKill(o));
   }
-  PX.landSet.clear();
+  PX.landSet.clear(); PX.landFrom = null;
   if (PX.beltR) { PX.handMask.clear(); PX.handMask.rect(PX.beltR.x, PX.beltR.y - 40, PX.beltR.w, PX.beltR.h + 44).fill(0xffffff); }
   PX.dirty = true;
 }
@@ -197,8 +193,9 @@ function pxDrawSeat(o, s, R, Cr, me, ch) {
   o.g.clear(); o.g.roundRect(R.x, R.y, R.w, R.h, 12).fill({ color: 0xfffaf0, alpha: me ? .5 : .28 });
   if (me) o.g.roundRect(R.x, R.y, R.w, R.h, 12).stroke({ color: 0x4a2a22, alpha: .35, width: 2 });
   o.ctrT.x = Cr.x + 1; o.ctrT.y = Cr.y + 1; o.ctrT.width = Math.max(1, Cr.w - 2); o.ctrT.height = Math.max(1, Cr.h - 2);
-  const k = Math.max(.2, (Cr.h - 2) / 256 * 1.7); o.ctrT.tileScale.set(k, k); o.ctrT.tilePosition.x = -s * 211;
+  const k = Math.max(.2, (Cr.h - 2) / 256); o.ctrT.tileScale.set(k, k); o.ctrT.tilePosition.x = 0;   // the whole painting: a cloth runner on a wooden counter
   o.top.clear();
+  o.top.rect(Cr.x + 1, Cr.y + 1, Cr.w - 2, Cr.h - 2).fill({ color: 0xfff4dc, alpha: .3 });   // calmer cloth, so the dishes stand out
   // the diner's colour as a painted trim along the front edge of the counter (no band across the wood)
   const th = Math.max(4, Math.min(8, Cr.h * .08));
   o.top.roundRect(Cr.x + 2, Cr.y + Cr.h - th - 2, Cr.w - 4, th, th / 2).fill({ color: col, alpha: .95 });
@@ -209,11 +206,19 @@ function pxDrawSeat(o, s, R, Cr, me, ch) {
   else if (o.mask) { o.ctrT.mask = null; o.mask.destroy(); o.mask = null; }
   o.glow.x = R.x + R.w / 2; o.glow.y = R.y + R.h / 2; o.glow.width = R.w * 1.15; o.glow.height = R.h * 1.6;
 }
-function pxDrawBelt(Rz, Rw) {
-  const g = PX.beltBg; g.clear(); g.rect(Rz.x, Rz.y, Rz.w, Rz.h).fill(0x2f1f1a); g.rect(Rz.x, Rz.y, Rz.w, 3).fill(0x1c1210);
-  const ch = PX.hw ? PX.hw * 1.4 : 100, bh = Math.max(40, Math.min(Rw.h - 14, ch * .62)), by = Rw.y + Rw.h - bh - 6;
-  PX.belt.visible = true; PX.belt.x = Rw.x; PX.belt.y = by; PX.belt.width = Rw.w; PX.belt.height = bh; const k = bh / 128; PX.belt.tileScale.set(k, k);
-  PX.beltShade.clear(); PX.beltShade.rect(Rw.x, by - 4, Rw.w, 4).fill({ color: 0x000000, alpha: .35 }); PX.beltShade.rect(Rw.x, by + bh, Rw.w, 4).fill({ color: 0x000000, alpha: .3 });
+// rows: the tops of the rows of dishes; each row rides on its own conveyor lane
+function pxDrawBelt(Rz, Rw, rows, w) {
+  const g = PX.beltBg; g.clear(); g.rect(Rz.x, Rz.y, Rz.w, Rz.h).fill(0x3b2820); g.rect(Rz.x, Rz.y, Rz.w, 3).fill(0x1c1210);
+  w = w || Math.min(76, PX.hw || 72); if (!rows.length) rows = [Rw.y + Rw.h - w * 1.4 - 8];
+  for (const y of rows) {
+    const t = y + w * .16, lh = w * .74;
+    g.rect(Rw.x, t, Rw.w, lh).fill(0x8a7a68);
+    for (let x = Rw.x + 24; x < Rw.x + Rw.w; x += 48) g.rect(x, t, 2, lh).fill(0x76675a);
+    g.rect(Rw.x, t - 4, Rw.w, 4).fill(0x57463a); g.rect(Rw.x, t + lh, Rw.w, 4).fill(0x57463a);
+  }
+  // the painted belt picture stays as a faint pattern on the last lane: at full strength its sushi reads as dishes you could take
+  const y = rows[rows.length - 1] + w * .16, bh = w * .74, k = bh / 128;
+  PX.belt.visible = true; PX.belt.alpha = .14; PX.belt.x = Rw.x; PX.belt.y = y; PX.belt.width = Rw.w; PX.belt.height = bh; PX.belt.tileScale.set(k, k);
 }
 // ---- plates (groups on a counter): up to 3 stacked painted plates
 function pxPlateObj(key, s) {
@@ -221,14 +226,20 @@ function pxPlateObj(key, s) {
   const o = { key, kind: 'plate', seat: s, c, sh, sp: [], x: 0, y: 0, w: 40, tx: 0, ty: 0, d: 40, a: 1, s: 1, sq: 0, rot: 0, layers: 1, hideTop: 0 };
   PX.L.plate.addChild(c); PX.objs.set(key, o); return o;
 }
+// the painting scaled once to the size it is shown at: smooth plate rims at every size
+function pxDisc(ak, d) {
+  const im = PX.img[ak]; if (!im) return PX.tex[ak] || PIXI.Texture.WHITE;
+  const px = Math.min(im.naturalWidth || 384, Math.max(48, Math.ceil(d * 1.12 * PX.res / 12) * 12)), key = 'd:' + ak + '|' + px; if (PX.tex[key]) return PX.tex[key];
+  const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, px, px); return PX.tex[key] = PIXI.Texture.from(c);
+}
 function pxPlateTex(o) {
-  const ak = o.type === 'wasabi' && o.on ? 'wasabi-nigiri' : o.type, t = PX.tex[ak] || PIXI.Texture.WHITE;
+  const ak = o.type === 'wasabi' && o.on ? 'wasabi-nigiri' : o.type, t = pxDisc(ak, o.d || 44);
   while (o.sp.length < 3) { const sp = new PIXI.Sprite(t); sp.anchor.set(.5); o.c.addChild(sp); o.sp.push(sp); }
   o.sp.forEach(sp => { if (sp.texture !== t) sp.texture = t; });
 }
 // ---- hand cards
 function pxCardObj(key) {
-  const c = new PIXI.Container(); const sh = new PIXI.Sprite(PX.tex.cardShadow), gl = new PIXI.Sprite(PX.tex.cardGlow), sp = new PIXI.Sprite(PIXI.Texture.EMPTY);
+  const c = new PIXI.Container(); const sh = new PIXI.Sprite(PX.tex.shadow), gl = new PIXI.Sprite(PX.tex.glow), sp = new PIXI.Sprite(PIXI.Texture.EMPTY);
   sh.anchor.set(.5); gl.anchor.set(.5); sp.anchor.set(.5); gl.alpha = 0; c.addChild(sh, gl, sp);
   const o = { key, kind: 'card', c, sh, gl, sp, x: 0, y: 0, w: 60, tx: 0, ty: 0, tw: 60, a: 1, s: 1, sq: 0, rot: 0, flip: 0, lift: 0 };
   PX.L.hand.addChild(c); PX.objs.set(key, o); return o;
@@ -274,8 +285,8 @@ function pxServe() {
     const o = PX.objs.get('h:' + el.dataset.id); if (!o) return; PX.nServe = (PX.nServe || 0) + 1;
     o.detached = true; o.c.parent && o.c.parent.removeChild(o.c); PX.L.fly.addChild(o.c); o.a = 1;
     if (n === 0 && UI.flyFrom && PX.B) { const F = UI.flyFrom; o.x = F.left - PX.B.left; o.y = F.top - PX.B.top; o.w = F.width; UI.flyFrom = null; }   // dragged: it leaves from the finger
-    const C = so.ctr || so.slot, tw = Math.min(C.h * .62, (so.slot || C).w * 1.1);   // the dish flies face up from your hand onto your own tray
-    const tx = C.x + C.w * .5 - tw / 2 + n * (tw * .55), ty = C.y + C.h / 2 - tw * .7;
+    const C = PX.beltR || so.ctr || so.slot, tw = Math.min(150, C.h * .6);   // the dish comes forward to where the reveal shows it
+    const tx = C.x + C.w * .5 - tw * 1.1 + n * (tw * .55), ty = C.y + C.h / 2 - tw * .7;
     PX.serveT = performance.now();
     pxTween(o, { x: tx, y: ty, w: tw }, 640, 'io', () => { o.sq = .18; pxTween(o, { sq: 0 }, 180, 'out', () => { setTimeout(() => { if (PX.objs.get(o.key) === o) pxTween(o, { a: 0 }, 220, 'out', () => pxKill(o)); }, 500); }); }, { arc: 60, spin: n ? -.12 : .12, delay: n * 90 });
   });
@@ -293,8 +304,6 @@ function pxFlyPlate(o, from, fresh, gain) {
     fly.flying = false; PX.nLand = (PX.nLand || 0) + 1;
     if (!fresh) { pxKill(fly); o.hideTop = 0; }
     o.sq = .3; pxTween(o, { sq: 0 }, 300, 'out');
-    if (gain > 0) pxBurst(o.tx + o.d / 2, o.ty + o.d / 2, gain);
-    if (typeof snd === 'function' && gain > 0) snd('coin', { vol: .35 });
   };
   const toX = () => o.tx, toY = () => o.ty;
   const tw = pxTween(fly, { x: toX(), y: toY(), w: o.d }, 560, 'io', land, { arc: 60, spin: .5, delay: 40 + o.seat * 40 });
@@ -385,15 +394,16 @@ function pxFrame(ts) {
   const now = performance.now(), dt = Math.min(.05, Math.max(0, (now - (PX.last || now)) / 1000)); PX.last = now; PX.t += dt;
   const q = PXQ[PX.q], snap = !ANIM || pxRM();
   pxStepTweens(now); pxStepParts(dt); pxAmbient(dt);
-  let moving = PX.tweens.length > 0 || PX.parts.length > 0;
+  let moving = PX.tweens.length > 0 || PX.parts.length > 0, riding = false;
   // belt scroll (right to left, like the hands); still on Low and with reduced motion
   if (PX.belt && PX.belt.visible && q.belt && !snap) { PX.belt.tilePosition.x -= dt * 26; moving = true; }
-  const kf = snap ? 1 : 1 - Math.exp(-dt * 13);
+  const kf = snap ? 1 : 1 - Math.exp(-dt * 13), dimOf = s => UI.cur != null && s !== UI.cur ? .45 : 1;   // the diners who wait step back
   for (const [, o] of PX.objs) {
     if (o.kind === 'card') {
       if (!o.detached && !(o.delay && now < o.delay)) { const tw = o.tw; o.x += (o.tx - o.x) * kf; o.y += (o.ty - o.y) * kf; o.w += (tw - o.w) * kf; if (o.flip && Math.abs(o.y - o.ty) < 6) o.flip = 0; if (o.rot && !o.busy) o.rot *= (1 - kf); }
       if (o.delay && now >= o.delay) o.delay = 0;
       if (Math.abs(o.x - o.tx) > .4 || Math.abs(o.y - o.ty) > .4) moving = moving || !o.detached;
+      if (!o.detached && (Math.abs(o.x - o.tx) > 3 || Math.abs(o.y - o.ty) > 3)) riding = true;
       const lift = o.sel && !o.detached ? 1 : 0; o.lift += (lift - o.lift) * (snap ? 1 : 1 - Math.exp(-dt * 16));
       const w = o.w, h = w * 1.4, c = o.c;
       c.x = o.x + w / 2; c.y = o.y + h / 2; c.rotation = o.rot || 0; c.alpha = o.a;
@@ -401,14 +411,14 @@ function pxFrame(ts) {
       const tex = o.flip ? o.backT : o.face; if (tex && o.sp.texture !== tex) o.sp.texture = tex;
       o.sp.width = w * sc * (1 + sq * .35); o.sp.height = h * sc * (1 - sq * .3); o.sp.alpha = tex ? 1 : 0;
       o.sp.tint = o.locked && !o.detached ? 0xb9b1a6 : 0xffffff;
-      o.sh.width = w * 1.25; o.sh.height = h * 1.18; o.sh.x = 3 + o.lift * 4; o.sh.y = 5 + o.lift * 10; o.sh.alpha = .55 + o.lift * .2;
-      o.gl.width = w * 1.5; o.gl.height = h * 1.35; o.gl.alpha = o.lift * (q.fx ? .9 : .6) * (.8 + .2 * Math.sin(PX.t * 4));
+      o.sh.width = w * 1.25; o.sh.height = w * 1.2; o.sh.x = 2 + o.lift * 4; o.sh.y = -w * .15 + o.lift * 10; o.sh.alpha = .55 + o.lift * .2;
+      o.gl.width = w * 1.6; o.gl.height = w * 1.6; o.gl.y = -w * .2; o.gl.alpha = o.lift * (q.fx ? .9 : .6) * (.8 + .2 * Math.sin(PX.t * 4));
       if (o.lift > .01 && o.lift < .99) moving = true;
     } else if (o.kind === 'plate') {
       if (!o.detached && !o.flying && !o.busy) { o.x += (o.tx - o.x) * kf; o.y += (o.ty - o.y) * kf; o.w += (o.d - o.w) * kf; if (Math.abs(o.x - o.tx) > .4 || Math.abs(o.y - o.ty) > .4) moving = true; }
       if (o.s != null && o.s < 1 && !o.busy && !o.detached) { o.s += (1 - o.s) * kf; o.a += (1 - o.a) * kf; moving = true; }
       const d = o.w, c = o.c, sq = o.sq || 0, pul = o.pulse && q.fx && !snap ? 1 + .05 * Math.sin(PX.t * 4.5) : 1;
-      c.x = o.x + d / 2; c.y = o.y + d / 2; c.alpha = (o.dim ? .45 : 1) * (o.a == null ? 1 : o.a) * (o.vis === 0 && !o.flying ? 0 : 1); c.rotation = o.rot || 0;
+      c.x = o.x + d / 2; c.y = o.y + d / 2; c.alpha = dimOf(o.seat) * (o.dim ? .45 : 1) * (o.a == null ? 1 : o.a) * (o.vis === 0 && !o.flying ? 0 : 1); c.rotation = o.rot || 0;
       const sc = (o.s == null ? 1 : o.s) * pul;
       const nL = Math.max(1, o.layers - (o.hideTop ? 1 : 0));
       o.sp.forEach((sp, i) => { sp.visible = i < nL; sp.x = i * 6 * d / 44 - (nL - 1) * 3 * d / 44; sp.y = -i * 2 * d / 44; sp.width = d * 1.12 * sc * (1 + sq * .3); sp.height = d * 1.12 * sc * (1 - sq * .25); });
@@ -416,8 +426,9 @@ function pxFrame(ts) {
     } else if (o.single) { o.c.x = o.x + (o.w || 0) / 2; o.c.y = o.y + (o.w || 0) * .7; o.c.alpha = o.a; o.c.rotation = o.rot || 0; o.c.scale.set(o.s || 1); }
   }
   // the choosing diners breathe a soft gold glow (High / Medium)
-  for (const [, so] of PX.seats) { const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx) moving = true; }
+  for (const [, so] of PX.seats) { so.c.alpha = dimOf(so.s); const want = so.choose && q.fx ? .28 + .12 * Math.sin(PX.t * 3) : 0; so.glow.alpha += (want - so.glow.alpha) * kf; if (so.choose && q.fx) moving = true; }
   PX.moving = moving;
+  if (PX.riding !== riding) { PX.riding = riding; document.documentElement.classList.toggle('kkmoving', riding); }   // names and tags appear once their dish has arrived
   if (moving || PX.dirty || PerfHUDtesting()) { PX.dirty = false; try { PX.app.renderer.render(PX.app.stage); PX.frames = (PX.frames || 0) + 1; } catch (e) { pxOff('render: ' + (e && e.message)); } }
 }
 const PerfHUDtesting = () => !!(window.PerfHUD && PerfHUD.testing);
