@@ -1,4 +1,4 @@
-// ui20 (window.ROADUI): what the road needs on the campaign screen: the town events with their questions, the short town panel, handing things from hero to hero. Rules: pubcamp.js.
+// roadui.js (window.ROADUI): what the road needs on the campaign screen: the town events with their questions, the short town panel, handing things from hero to hero. Rules: pubcamp.js.
 (function () {
   var T = window.WDT, R = window.ROADUI = {};
   R.town = function () {

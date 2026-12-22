@@ -203,7 +203,7 @@
       ['line', 'Their summons follow the normal rules.']] },
     { id: 'doors', title: 'Doors and rooms', size: WIDE, blocks: [
       ['row', map(row(3, [['warrior'], ['door', 'd'], []])), 'Open a door', 'A hero steps in. The next room and its monsters appear. Your turn goes on.'],
-      ['line', 'New monsters act this round if their number comes later. A kind with no card draws one now. A kind that already acted waits.'],
+      ['line', 'New monsters always act this round: at their number, or right after this turn if it has passed. A kind with no card draws one now.'],
       ['line', 'An open door is a normal hex. Only heroes open doors.'],
       ['note', 'Walls bound the map.']] },
     { id: 'ground', title: 'Traps and ground', size: WIDE, blocks: [
@@ -238,8 +238,14 @@
       ['row', dk('token-curse'), 'You lose', 'Keep XP and gold, without bonus or rewards. Try again.'],
       ['line', 'Three stars: win, win with nobody exhausted, win with all secret goals met.'],
       ['line', 'Replaying a won adventure gives no rewards, only better stars. Restart in the Menu starts it over.']] },
+    { id: 'road', title: 'The road: 25 adventures', blocks: [
+      ['line', 'One adventure opens the next. At two forks you take one way and the other closes.'],
+      ['row', dk('door'), 'The first five teach', 'Six cards at first, then more. The shop opens after the second, town events after the third, secret goals with the fourth.'],
+      ['row', mon('thrall'), 'Foes arrive', 'Break or open something and more may come. They act this round.'],
+      ['row', dk('lantern'), 'Lost at once', 'Some adventures end when one hero drops out. The briefing says so.'],
+      ['line', 'Six side adventures open through town events, four of them only with their own hero.']] },
     { id: 'goals', title: 'Secret goals and perks', blocks: [
-      ['line', 'Before each adventure every hero keeps 1 of 2 secret goals. Win and meet it: earn 1 to 3 <b>checks</b>.'],
+      ['line', 'Before each adventure every hero keeps 1 of 2 secret goals. Win and meet it: earn 1 <b>check</b>. They start with the fourth adventure.'],
       ['line', 'A lost adventure earns none. The goals go back after each one.'],
       ['line', 'A <b>perk</b> changes your modifier deck, or adds an effect, for good. You get one at each new level and one for every 3 checks.'],
       ['line', 'Checks count up to 18, so 6 perks from goals. Each perk box is taken once.']] },
@@ -289,7 +295,7 @@
       ['line', 'Tap a card pile or your first card slot during a game to see a word explained.']] },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'Rules, hero cards, hit points, perks, foes, bosses and items work like those of a well-known boxed dungeon game. Names, words and pictures are ours.'],
-      ['line', '<b>Our own:</b> adventures and maps, place rules, story, town events, most secret goals, the Old Well and two house heroes.'],
+      ['line', '<b>Our own:</b> the shape of the maps, all names and the story; the 34 extra adventures with their place rules, prosperity and quests; the Old Well; two house heroes.'],
       ['line', 'Town level, reputation, retiring, quests and card upgrades come from its bigger sister.'],
       ['line', '<b>Missing:</b> the second level 5 card of each hero. We found no public text of it.'],
       ['note', 'Card art icons by Lorc, game-icons.net (CC BY 3.0).']] }
