@@ -103,6 +103,23 @@ html.lsn-bar #againbtn{display:none}#app:not(.wide) #rulesbtn{display:none}
 .card.back .tier{font-family:var(--deco);font-size:19px;font-weight:700;line-height:1}.card.back .left{font-size:15px;line-height:1}
 .card.back.none{opacity:.35}
 
+/* The Glassworks: 3 workshop cards beside the Tiaras, their deck beside the Brooches; what I own lies under my glass */
+#app.x2 #pyr .prow{width:100%;max-width:calc(5*var(--cw) + var(--dw) + 34px);justify-content:space-between}#app.x2:not(.wide) #pyr .prow{max-width:560px}
+.wks{display:flex;gap:4px}.card.work{width:var(--ww,58px);background:#faf3ff;border-color:#4a1f7d}.card.work.empty{background:none;border-color:rgba(230,200,255,.4)}
+.card.work .hd{height:auto;min-height:56cqw;background:#e3cdf7;padding:3cqw;justify-content:center;gap:2cqw}.card.work .hd svg{width:46cqw;height:46cqw}.card.work .cut{font-size:35cqw;line-height:1}
+.card.work .cost{left:3cqw}.card.work .cst{font-size:31cqw}#pyr .card.work .cst .gm,.card.work .cst .gm{width:22cqw;height:22cqw}
+@container (min-width:92px){.card.work .hd{min-height:36cqw}.card.work .hd svg{width:30cqw;height:30cqw}.card.work .cut{font-size:26cqw}.card.work .art{top:46cqw;height:74cqw}.card.work .cst{font-size:22cqw}.card.work .cst .gm{width:20cqw;height:20cqw}}
+@container (max-width:91px){#pyr .card.work .hd{height:auto}#pyr .card.work .cst{font-size:33cqw}#pyr .card.work .cst .gm{width:24cqw;height:24cqw}}
+.card.back.wback{background-color:#5a2596}.card.back.wback svg{width:24px;height:24px}#app.wide .card.back.wback svg{width:44px;height:44px}
+#app.x2 .cols{grid-template-columns:repeat(8,minmax(0,1fr)) minmax(0,.95fr);gap:2px}
+#app.x2:is(:not(.wide),.nar) .stk:has(i+i) i{display:none}#app.x2:is(:not(.wide),.nar) .stk:has(i+i)::after{display:inline-block;margin-right:2px}#app.x2:is(:not(.wide),.nar) .col .bn{padding:0 3px}
+.col[data-c="v"]{background:#faf3ff}.wmk{display:inline-flex}.wmk .gm,.wmk svg,.col .wmk .gm{width:15px;height:15px}.wmk.off{opacity:.4}.col .bnr:has(.wmk) .bn{display:none}.col .bnr:has(.wmk){flex-wrap:nowrap;max-width:100%;overflow:hidden}
+.wrow{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;text-align:left}.wrow.btn{min-height:72px;padding:6px 10px}.wrow .card{--ww:56px;--ch:44px;flex:none}.wrow .card.work .hd{min-height:100%;height:100%}.wrow .card .cost,.wrow .card .art{display:none!important}.wn{font-size:14px;line-height:16px}.wc{display:flex;gap:8px;margin-top:3px}.wrow>svg{width:52px;height:52px;flex:none}.wt{font-size:16px;font-weight:400;line-height:1.25}.wt>b,.wt>i{display:block}.wt b{font-size:17px}.wt>i{font-style:normal;color:var(--mute);font-size:15px}.wt em{font-style:normal;font-weight:700}
+.lft{font-family:var(--deco);font-size:22px;margin:0 40px 10px 0}.modal h2.lft{text-align:left;padding:0}
+.uses p{margin:6px 0 4px}.usb{display:inline-flex;align-items:center;gap:3px;min-height:46px;padding:2px 10px}.usb .gm{width:24px;height:24px}.usb span{margin-left:6px}.usb.on{background:#e3cdf7;border-color:#4a1f7d;box-shadow:0 0 0 2px #4a1f7d}
+.zoom .card.work{--ww:112px}.sbox small{font-weight:400;font-size:.88em;color:var(--mute)}
+#title .btn.sw{display:flex;align-items:center;justify-content:center;gap:8px}#title .btn.sw svg{width:26px;height:26px}#title .btn.sw[aria-pressed="true"]{background:#e3cdf7;border-color:#4a1f7d}
+
 /* the gem tray */
 #mid{display:flex;gap:8px;align-items:center;justify-content:center;min-height:0}
 #boardwrap{flex:0 0 auto;padding:7px;border-radius:10px;background:linear-gradient(135deg,#8a5a30,var(--wood) 45%,var(--wood2)) var(--wood);box-shadow:0 4px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,235,200,.35)}
@@ -167,7 +184,7 @@ html.sheet #app,html.sheet #app *{pointer-events:none!important}
 .pats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0}
 .patc{border:1px solid var(--line);background:var(--card);border-radius:10px;width:calc(50% - 6px);max-width:180px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.25;color:var(--ink)}
 .patc.glow{box-shadow:0 0 0 3px var(--you)}.patc svg{width:56px;height:56px;margin:0 auto 4px}.patc b{display:block;font-size:16px}
-.ref{display:flex;flex-wrap:wrap;gap:6px}.ref .card{--cw:64px;--ch:80px}
+#gxr#gxr .card{color:var(--ink);--cw:60px;--ch:75px}#gxr#gxr .exbuy .card{--cw:100px;--ch:125px}#gxr#gxr .card .art{display:block}#gxr#gxr .card .ptd{color:#fff3d2}
 .tokens{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px;text-align:center;font-size:15px;margin:6px 0}.tokens .gm{width:36px;height:36px;margin:0 auto}
 .meter{height:9px;border-radius:5px;background:#d3bf97;overflow:hidden;margin-top:3px}.meter i{display:block;height:100%;background:var(--you)}
 .goals{display:grid;gap:9px;margin:6px 0}.goals b{float:right}
@@ -188,7 +205,8 @@ body:has(#title:not([hidden])) #app{visibility:hidden}
 #title .gems{position:absolute;left:0;right:0;bottom:-4px;z-index:2;display:flex;justify-content:center;gap:5px}#title .gems svg{width:38px;height:38px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.55))}
 #title .menu>.btn,#title .seg{width:min(86vw,330px)}#title .menu>.btn{min-height:50px;font-size:18px}#title .menu>.btn.pri{min-height:60px;font-size:21px}
 .two{display:flex;gap:8px;width:min(86vw,330px)}.two .btn{flex:1 1 0;min-height:50px}
-.seg{display:flex;gap:8px}.seg .btn{flex:1 1 0;min-height:46px;font-size:17px}.seg .btn[aria-pressed="true"]{background:var(--ink);color:#fff3d2;box-shadow:none}
+.seg{display:flex;gap:6px}.seg .btn{flex:1 1 0;min-height:46px;font-size:17px;padding:4px 3px;white-space:nowrap}
+#pass{position:fixed;inset:0;transform:none;width:auto;max-height:none;border:0;border-radius:0;z-index:50;background:var(--baize);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:20px}#pass h2{font-size:44px;margin:0;padding:0}#pass .btn{min-height:64px;padding:8px 34px;font-size:22px}.seg .btn[aria-pressed="true"]{background:var(--ink);color:#fff3d2;box-shadow:none}
 
 @media (max-height:640px) and (max-width:999px){#title .still{padding:6px 0 32px}#title .still .card{--cw:96px;--ch:112px}#title .still .art{display:none}#title h1{font-size:40px}#title .menu,#title .hero{gap:7px}#title .menu>.btn{min-height:46px}#title .menu>.btn.pri{min-height:54px}}
 
@@ -264,6 +282,7 @@ body:has(.modal) #coach :is(.twin,.tchip),body:has(#sheet) #coach :is(.twin,.tch
 #app.wide .patn svg{width:34px;height:34px}#app.wide.big .patn svg{width:44px;height:44px}#app.wide.big .patn{font-size:26px}#app.wide.big .race svg,#app.wide.big .favs svg,#app.wide.big .favb svg,#app.wide.big .resb svg{width:38px;height:38px}#app.wide.big :is(.race b,.resb,.favs,.favb,.tot b){font-size:26px}#app.wide.big :is(.race small,.resb small,.tot){font-size:20px}#app.wide.big .nm{font-size:26px;height:42px;line-height:42px}#app.wide.big .ptd:not(.pt){height:42px;min-width:42px;border-radius:21px}#app.wide.big .favb{width:80px;height:56px}
 #app.wide.big .sbox{font-size:22px;padding:12px}#app.wide.big .sbox .row svg{width:42px;height:42px}#app.wide.big .pat svg{max-width:80px}#app.wide.big .btn{font-size:23px;min-height:78px}#app.wide.big .btn small{font-size:18px}#app.wide.big #takebtn{min-height:96px;font-size:26px}#app.wide.big #bar{min-height:72px;align-items:center}#app.wide.big #logbtn{height:72px}#app.wide.big #status{font-size:27px}#app.wide.big #recap{font-size:20px}#app.wide.big .card.back .tier{font-size:40px}#app.wide.big .card.back .left{font-size:24px}
 #app.wide.low .pats4{grid-template-columns:repeat(4,1fr);gap:2px}#app.wide.low #side{gap:7px}#app.wide.low .sbox{padding:4px;font-size:16px}#app.wide.low .btn{min-height:50px}#app.wide.low #takebtn{min-height:56px}
+#app.wide.x2 .cols{grid-template-columns:repeat(9,68px)}#app.wide.nar.x2 .cols{grid-template-columns:repeat(9,44px)}#app.wide.big.x2 .cols{grid-template-columns:repeat(9,clamp(80px,5.1vw,120px))}#app.wide .wks{gap:8px}#app.wide .wmk svg,#app.wide .wmk .gm{width:20px;height:20px}#app.wide.big .wmk svg,#app.wide.big .wmk .gm{width:26px;height:26px}.zoom .card.work{--ww:150px}
 .modal{width:min(92vw,680px);font-size:18px}.modal h2{font-size:32px}.modal h3{font-size:21px}.patc{width:148px;font-size:16px}.patc b{font-size:17px}.tokens{grid-template-columns:repeat(7,1fr);font-size:16px}.ref .card{--cw:84px;--ch:104px}
 .pc span,.rtab,.log{font-size:17px}#sheet{max-width:660px;font-size:18px;bottom:50%;transform:translateY(50%);border-radius:14px;border:4px solid var(--wood)}.zoom .card{--cw:170px;--ch:230px}
 #obj,#obj span{font-size:16px}#coach .twin,#coach .twhy,#coach .tchk,#coach .tno{font-size:17px}

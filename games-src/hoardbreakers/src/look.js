@@ -37,5 +37,7 @@ L.step = function (J, ms) {   // think for ms milliseconds (without: to the end)
   return J.done ? L.end(J) : null; };
 L.end = function (J) { var L1 = J.live.filter(function (p) { return p.n; }).sort(function (a, b) { return b.s / b.n - a.s / a.n; }), m = L1.length ? L1[0].m : J.base.m; return E.same(m, J.base.m) ? J.base : { m: m, why: A.line(J.G, m) }; };   // also when time is up: the best so far
 L.think = function (G) { return L.step(L.start(G)); };
+L.live = async function (G, here) {   // at the table: small bites, 1.2 seconds at most, null when the game was left meanwhile
+  var j = L.start(G), t0 = Date.now(), r; while (!(r = L.step(j, 10))) { if (Date.now() - t0 > 1200) return L.end(j); await new Promise(function (f) { setTimeout(f, 0); }); if (!here(G)) return null; } return r; };
 if (N) module.exports = L; else root.HBL = L;
 })(typeof window !== 'undefined' ? window : globalThis);

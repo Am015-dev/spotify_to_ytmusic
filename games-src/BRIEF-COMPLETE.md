@@ -2,7 +2,7 @@
 
 **The owner's words (22 Dec 21:40):** "fix the incomplete games first, assign max 50 workers and work on all expansions items. Make sure you don't miss rules and items. For example the rules will
 change with the expansions sometimes. So include a table with what we have covered and what is missing."
-Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions are in" was said without counting), M20, 4.4b, 4.4c, the gates, your game's rows in the owner's table.
+**THE FOUR LAWS at the top of PLAYBOOK-MISTAKES.md come first: your report starts with these four lines, your numbers go into laws.json.** Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions are in" was said without counting), M20, 4.4b, 4.4c, the gates, your game's rows in the owner's table.
 
 ## Order, never skip a step
 1. **Count the base box** against public sources (rule book PDF, component list, card lists, fan databases, open pictures). Every component, card, rule, variant, solo mode, player count.
@@ -27,7 +27,7 @@ Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions a
 - One row for each kind of thing AND each group of cards with its number; one row for every rule paragraph of the book. Rules a player would argue about at the table must be there.
 - **No original names of games, publishers, designers or expansions** in it: our own names, `x1`, `x2` in order of year. The key goes only into your last chat message, not into the repo.
 - After each change: `python3 games-src/scripts/coverage.py` (checks every coverage.json and rewrites `games-src/COVERAGE.md`; exits 1 if something is claimed `in` with other numbers or without a test).
-  Conflicts in COVERAGE.md: take either side and run the script again.
+  Every row of a game is in `coverage/<slug>.md`. Conflicts in COVERAGE.md or coverage/: take either side and run the script again.
 
 ## How an expansion comes into the game
 - A switch per expansion, any combination the books allow, off in the first game; the choice is remembered; the title says what is on. With all switches off the game is move for move the same as before (test it).

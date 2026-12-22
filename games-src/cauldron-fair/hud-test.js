@@ -13,7 +13,7 @@ const mode = process.argv[2] || 'pc', BASE = process.argv[3] || 'http://localhos
   const tap = async (x, y) => mob ? p.touchscreen.tap(x, y) : p.mouse.click(x, y);
   await p.goto(BASE + '/cauldron-fair/?scn=cf-board' + (mob ? '' : '')); await tick(p, 3000);
   // 1. windows
-  const wins = mob ? ['scored', 'rulesd', 'setd'] : ['scored', 'logd', 'rulesd', 'setd'];   // phone: the log opens from the Menu window
+  const wins = mob ? ['scored', 'setd'] : ['scored', 'logd', 'setd'];   // phone: the log opens from the Menu window
   const open = () => p.evaluate(() => [...document.querySelectorAll('.gx-drawer.on')].map(d => d.id));
   const ctr = sel => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }, sel);
   for (const w of wins) {

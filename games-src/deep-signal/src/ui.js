@@ -63,6 +63,7 @@ function tutSpeedBack() { if (UI.fastSave != null) { UI.fast = UI.fastSave; AIDE
 // ---------------------------------------------------------------- the driver: computer seats act, the player's seat waits for a tap
 function step() {
   if (!G || UI.hold) return; UI.say = '';
+  if (window.GXR && GXR.isOpen()) return later(step, 300);
   try { if (window.GXT && GXT.running() && !GXT.active()) return; } catch (e) { }   // the lesson's end card is open: the table waits
   if (G.result) return endMission();
   if (G.phase === 'play' && canFlare(G) && !UI.flareAsked && !UI.tut && !UI.flareMode) { flareOffer(); return; }   // the crew may send a flare before anyone signals
@@ -88,6 +89,7 @@ function showPass(s) {
   $('#passB').onclick = function () { ME = s; ps.classList.remove('on'); UI.lastPh = null; render(); step(); };
 }
 function aiMove() {
+  if (window.GXR && GXR.isOpen()) return later(aiMove, 300);
   if (!G || G.result || UI.hold) return; var s = sideToAct(G); if (isHuman(s)) return render();
   var mv = (UI.tut && UI.tut.pick && UI.tut.pick(G, s)) || AIX.act(G, s, UI.level); if (!mv) return;
   apply(mv, s);
@@ -413,19 +415,6 @@ function suggest() {
   else if (!G.trick.length) why = 'A safe lead that keeps your crew on track.';
   return { target: function () { return handCardEl(c); }, why: why };
 }
-function rp(cards, extra) { return '<div class="rpic">' + cards.map(function (c) { return typeof c === 'string' && /^[ckta r]\d/.test(c) ? miniEl(c).outerHTML : c; }).join('') + (extra || '') + '</div>'; }
-function rlab(t) { return '<span class="lab">' + t + '</span>'; }
-var RULES = [
-  { phase: ['lead', 'follow', 'draft'], title: 'The goal', text: 'Every task card must be won by its owner: they win the trick that holds it. Then the mission is complete.', pic: function () { return rp(['c7', rlab('task: its owner must win it')]); } },
-  { phase: ['follow', 'lead'], title: 'Follow suit', text: 'The leader plays any card. Others must play the same colour if they can. Highest of that colour wins. No card of that colour? Play any card.', pic: function () { return rp(['c4', 'c9', 'c2', rlab('Coral 9 wins')]); } },
-  { phase: ['follow', 'lead'], title: 'Sonar cards', text: 'Sonar 1-4 beat every colour. The captain holds Sonar 4 and leads the first trick.', pic: function () { return rp(['a9', 'r1', rlab('Sonar 1 beats Amber 9')]); } },
-  { phase: 'draft', title: 'Taking tasks', text: 'Before play, starting with the captain, each diver takes one task card in turn until none are left. Take tasks your hand can win: high cards and sonars.', pic: function () { return rp([miniEl('k8').outerHTML, rlab('tap a task card to take it')]); } },
-  { phase: 'draft', title: 'Order marks', text: '1-5: those tasks must be done in that exact order. Arrows (>, >>, >>>): in arrow order. Ω: the very last task. Unmarked tasks can come any time.', pic: function () { return rp(['<span class="tag">1</span>', '<span class="tag">2</span>', '<span class="tag">Ω</span>', rlab('first, second, last')]); } },
-  { phase: 'lead', title: 'Signals', text: 'Once per mission, before a trick, show one colour card to the crew and say if it is your ▲ highest, ● only or ▼ lowest of that colour. Sonars cannot be signalled.', pic: function () { return rp(['<span class="tag">▲ highest</span>', '<span class="tag">● only</span>', '<span class="tag">▼ lowest</span>']); } },
-  { phase: 'lead', title: 'Flare', text: 'Before the first trick the crew may send one flare: everyone passes one colour card left or right. It costs the No flare star.', pic: function () { return rp([rlab('🔥 flare'), miniEl('t2').outerHTML, rlab('→ next diver')]); } },
-  { phase: 'follow', title: 'Winning the trick', text: 'The winner leads the next trick. A task card won by the wrong diver, or out of order, ends the mission.', pic: function () { return rp(['k3', 'k9', rlab('Kelp 9 wins, leads next')]); } },
-  { phase: 'ask', title: 'Special missions', text: 'Some missions add a rule: the captain picks who carries tasks or who must win no tricks, silence (no signals), dead zone (signals hide the position), or sonars that must win. Answer the captain honestly.', pic: function () { return rp([rlab('Captain asks: Yes / No')]); } },
-  { phase: ['draft', 'lead'], title: 'Two divers', text: 'With 2 crew a drone plays face-up cards from 7 stacks, shown on the board under the crew. The captain plays for it; when a top card is played the card under it turns face up.', pic: function () { return rp(['r2', 'c5', 'a8', rlab('drone stacks')]); } }];
 function helpInit() {
   try {
     GXH.init({ game: 'deep-signal', defaultOn: true, avoid: '.legal,#askp .btn,.seat.pick,#trick .cd',
@@ -434,7 +423,8 @@ function helpInit() {
         lead: { target: function () { return $('#hand'); }, title: 'Your lead', text: 'Any card may lead. Signal first if the crew should know a card.' },
         follow: { target: function () { return $('#hand'); }, title: 'Following', text: 'The colour that was led must be followed if you can. Highest wins.' },
         ask: { target: function () { return $('#askp'); }, title: 'Captain asks', text: 'Say yes only if your hand can do it.' } },
-      rules: RULES });
+      rules: [] });   // the rules book (rules.js) replaced the rules cards
+    document.addEventListener('click', function (e) { if (e.target.closest('#bulbbtn') && !suggest()) { e.stopImmediatePropagation(); GXR.open(); } }, true);
     GXH.bulb({ el: '#bulbbtn', suggest: suggest, rulesFor: function () { return phaseId() || 'lead'; } });
   } catch (e) { }
 }
@@ -444,7 +434,7 @@ function menuInit() {
     GX.init({ key: 'ds' });
     var b = function (label, f) { var x = mk('button', 'btn', label); x.type = 'button'; x.onclick = function () { GX.close(); f(); }; return x; };
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Tutorial', function () { startTutorial(false); }), b('Restart', function () { if (G) startGame({ players: UI.players, mission: G.mission.n, mode: UI.mode === 'tut' ? 'quick' : UI.mode, level: UI.level, humans: UI.humans.length }); }), b('Title', showTitle)])); S.appendChild(GX.row('After each trick', GX.seg([['tap', 'Wait for my tap'], ['run', 'Run on']], ls('ds-run') ? 'run' : 'tap', function (v) { ls('ds-run', v === 'run'); }, 'After each trick'))); },
+      game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXR.open(); }), b('Tutorial', function () { startTutorial(false); }), b('Restart', function () { if (G) startGame({ players: UI.players, mission: G.mission.n, mode: UI.mode === 'tut' ? 'quick' : UI.mode, level: UI.level, humans: UI.humans.length }); }), b('Title', showTitle)])); S.appendChild(GX.row('After each trick', GX.seg([['tap', 'Wait for my tap'], ['run', 'Run on']], ls('ds-run') ? 'run' : 'tap', function (v) { ls('ds-run', v === 'run'); }, 'After each trick'))); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('ds-snd', v); }))); S.appendChild(GX.row('Music', [GX.onoff(MUSIC_ON, function (v) { MUSIC_ON = v; ls('ds-mus', v); musicSync(); }), b('Pick music', function () { try { GXMUS.open(); } catch (e) { } })], (window.DS_MUSIC || []).length ? '' : '')); },
       help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Deep Signal', version: '1.0', text: 'Original names, missions and art for the Game Night Shelf. Temporary icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.' } });
@@ -468,10 +458,9 @@ function campaignInit() {
 function boot() {
   UI.players = ls('ds-pl') || 4; UI.qlevel = ls('ds-lv') || 'normal'; menuInit(); helpInit(); campaignInit(); musicInit(); artLoad();
   $('#storyB').onclick = function () { $('#title').classList.remove('on'); GXC.open(); };
-  $('#quickB').onclick = showSetup; $('#howB').onclick = function () { GXH.rules(); };
+  $('#quickB').onclick = showSetup;
   $('#setBack').onclick = showTitle; $('#startB').onclick = function () { startGame({ players: UI.players, mission: UI.mission, humans: UI.nh, level: UI.qlevel }); };
   $('#mMinus').onclick = function () { UI.mission = UI.mission > 1 ? UI.mission - 1 : 50; showSetup(); }; $('#mPlus').onclick = function () { UI.mission = UI.mission < 50 ? UI.mission + 1 : 1; showSetup(); };
-  $('#helpB').onclick = function () { GXH.rules(phaseId() || undefined); };
   $('#sigB').onclick = function () { if (!G || !canComm(G, ME)) return; if (!tutOk({ type: 'tap', what: 'sigB' })) return; UI.sigMode = !UI.sigMode; UI.flareMode = 0; render(); };
   $('#flareB').onclick = function () { if (!G || !canFlare(G)) return; zoomShow(null, '<b>Flare</b><br>Everyone passes one card (not a sonar) to the same side. You lose the "No flare" star.', [['Pass left', function () { flareDir(1); }, true], ['Pass right', function () { flareDir(-1); }]]); };
   $('#zoom').addEventListener('click', function (e) { if (e.target.id === 'zoom') closeZoom(); });

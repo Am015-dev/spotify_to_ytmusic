@@ -4,15 +4,30 @@ function short(x) { return UPG[x.slice(2)].txt; }
 function valOf(x) { var u = UPG[upgId(x)]; return u.vals ? u.vals[0] + (u.vals.length > 2 ? '-' : '/') + u.sp : (u.sp || !u.plus ? u.sp : '') + '+'.repeat(u.plus || 0); }   /* what stands in the circle of a garage card */
 function rowCard(id, attr) { var u = UPG[id]; return '<button class="upc" ' + (attr || '') + '>' + card(u.hot ? 'H' : 'u:' + id) + '<span><b>' + esc(u.name) + (u.adv ? ' <i class="adv">advanced</i>' : '') + '</b><br>' + esc(u.txt) + '</span></button>'; }
 
+/* the added boxes: UI.set.exp = the numbers of those in use, for every kind of race */
+var BOXES = { 1: ['Rain', 'water, deep cooling'], 2: ['Tunnels', 'dark road, draft'], 3: ['Gravel', 'stones, slipstream again'] };
+function boxOn(b) { return !b || (UI.set.exp || []).indexOf(b) >= 0; }
+function maxCars() { return 6 + (UI.set.exp || []).length; }
+function boxHtml() { return '<div class="lbl">Added boxes: 2 circuits, a car, cards, a season each</div><div class="seg">' + Object.keys(BOXES).map(function (b) { var on = boxOn(+b); return '<button data-box="' + b + '"' + (on ? ' class="on"' : '') + ' aria-pressed="' + on + '">' + BOXES[b][0] + '<small>' + BOXES[b][1] + '</small></button>'; }).join('') + '</div>'; }
+function wireBoxes(again) { document.querySelectorAll('[data-box]').forEach(function (e) { e.onclick = function () { var b = +e.dataset.box, a = UI.set.exp || []; UI.set.exp = (boxOn(b) ? a.filter(function (x) { return x !== b; }) : a.concat(b)).sort(); boxFix(); setSave(); again(); }; }); }
+function boxFix() {   /* a box is off: nothing of it may stay chosen */
+  var s = UI.set; s.exp = (Array.isArray(s.exp) ? s.exp : []).filter(function (b, i, a) { return BOXES[b] && a.indexOf(b) === i; }); [s, s.f].forEach(function (q) { var d = TRACKDEFS[q.track]; if (!d || (d.exp && !boxOn(d.exp))) { q.track = 'canyon'; q.laps = 0; } }); if (+s.sea > 3 && !boxOn(s.sea - 3)) s.sea = 1;
+}
+function boxLine() { var a = UI.set.exp || []; return a.length ? ', with ' + andList(a.map(function (b) { return BOXES[b][0]; })) : ''; }
+function roadHtml() {   /* what this circuit has that others do not */
+  var d = TRACKDEFS[G.track], h = ''; if (d.flood) h += '<li><b>Water.</b> Start your turn on it: every gear down costs 1 heat more.</li>'; if (d.tunnel) h += '<li><b>Tunnels.</b> Inside, no card leaves your hand for the discard.</li>';
+  if (d.gravel) h += '<li><b>Gravel.</b> End your turn on it: 1 heat, if you have one. Often only the outside lane has it.</li>'; if (d.chic) h += '<li><b>Blue signs.</b> Two lines close together. Pay for each. They share one road sign.</li>';
+  if (d.eng || d.x) h += '<li><b>Your car.</b> ' + (d.eng || ENGINE0) + ' heat and ' + (d.x || 3) + ' stress on this circuit.</li>'; return h;
+}
 function lot(ids, at) { return '<div class="lot">' + ids.map(function (u) { return rowCard(u, at ? at + '="' + u + '"' : 'disabled'); }).join('') + '</div>'; }
 
 /* ---------- before the race: the event, the conditions, the garage ---------- */
 function condHtml() {
   var h = '', e = G.event && EVENTS.filter(function (x) { return x.id === G.event; })[0], w = G.weather && WEATHERS[G.weather], tk = T(G);
   if (e) h += '<li><b>' + esc(e.name) + '.</b> ' + esc(e.txt) + '</li>';
-  if (G.press.length) h += '<li><b>Press at corner ' + G.press.map(function (p) { return tk.list.map(function (q) { return q.idx; }).indexOf(p) + 1; }).join(' and ') + '.</b> Cross it by slipstream, or 2 or more above its limit, without a spin: you get a sponsor card.</li>';
+  h += roadHtml(); if (G.press.length) h += '<li><b>Press at corner ' + G.press.map(function (p) { return tk.list.map(function (q) { return q.idx; }).indexOf(p) + 1; }).join(' and ') + '.</b> ' + (e && e.fx.pressslow ? 'Cross it slower than its limit: you get a sponsor card.' : 'Cross it by slipstream, or 2 or more above its limit, without a spin: you get ' + (e && e.fx.press2 ? '2 sponsor cards.' : 'a sponsor card.')) + '</li>';
   if (w) h += '<li><b>' + esc(w.name) + '.</b> ' + esc(w.txt) + (G.roads && Object.keys(G.roads).some(function (k) { return G.roads[k] === 'sky'; }) ? ' In a Weather Zone: ' + zoneTxt() : '') + '</li>';
-  if (G.roads) h += tk.list.map(function (q, k) { var r = ROADS[G.roads[q.idx]]; return '<li><b>' + (r.sector ? 'After corner ' : 'Corner ') + (k + 1) + (r.lim ? '' : ' (limit ' + climit(G, q.limit) + ')') + ': ' + esc(r.name) + '.</b> ' + (r.lim ? 'Limit ' + (climit(G, q.limit) + r.lim) + ' instead of ' + climit(G, q.limit) + '.' : esc(r.txt)) + '</li>'; }).join('');
+  if (G.roads) h += tk.list.map(function (q, k) { var r = ROADS[G.roads[q.idx]], ch = (TRACKDEFS[G.track].chic || []).filter(function (z) { return z[0] === k || z[1] === k; })[0]; if (!r || (ch && ch[1] === k && !r.sector)) return ''; if (ch && !r.sector) k = k + 1 + ' and ' + (k + 1); return '<li><b>' + (r.sector ? 'After corner ' : 'Corner ') + (k + 1) + (r.lim ? '' : ' (limit ' + climit(G, q.limit) + ')') + ': ' + esc(r.name) + '.</b> ' + (r.lim ? 'Limit ' + (climit(G, q.limit) + r.lim) + ' instead of ' + climit(G, q.limit) + '.' : esc(r.txt)) + '</li>'; }).join('');
   if (G.leg) h += '<li><b>Automated rivals.</b> One card a round moves them all. Past the yellow line they take the corner: its limit plus 0 to 3. Before the line they drive up to it. They never pay heat and never slipstream.</li>';
   return '<ul class="cond">' + h + '</ul>';
 }
@@ -20,14 +35,19 @@ function zoneTxt() { return Object.keys(WEATHERS[G.weather].zone).map(function (
 function raceInfo() {
   var me = G.cars[UI.seat]; sheet('<h2>This race</h2>' + condHtml() + (me.upg.length ? '<h3>Your garage cards</h3>' + lot(me.upg) : '') + '<div class="col"><button class="btn" id="wordB">What the cards say</button></div>'); $('#wordB').onclick = function () { words(raceInfo); };
 }
-function wordsHtml() { return '<ul>' + SYMBOLS.map(function (y) { return '<li><b>' + esc(y[4].replace('#', 'n').replace('(s)', 's').replace(/\.$/, '')) + '</b>: ' + esc(y[2].replace(/#/g, 'n').replace('(s)', 's')) + (y[3] ? ' <i>Must be done.</i>' : '') + '</li>'; }).join('') + '</ul>'; }
+function wordsHtml() { return '<ul>' + SYMBOLS.filter(function (y) { return !y[5] || (G.exp || []).indexOf(y[5]) >= 0; }).map(function (y) { return '<li><b>' + esc(y[4].replace('#', 'n').replace('(s)', 's').replace(/\.$/, '')) + '</b>: ' + esc(y[2].replace(/#/g, 'n').replace('(s)', 's')) + (y[3] ? ' <i>Must be done.</i>' : '') + '</li>'; }).join('') + '</ul>'; }
 function words(back) { sheet('<h2>What the cards say</h2>' + wordsHtml() + '<div class="col"><button class="btn go" id="bkB">Back</button></div>', true); $('#bkB').onclick = back; }
 function fullIntro(done) {   /* season: the event first; then the garage; then go */
   var ch = UI.season, go = function () { G.drafting ? garageSheet(done) : done(); };
   if (!ch) return go();
   sheet('<h2>Race ' + (ch.race + 1) + ' of ' + ch.events.length + ': ' + esc(T(G).name) + '</h2>' + condHtml() + (ch.race ? '<h3>Standings</h3>' + seasonRows(ch) : '') + '<div class="col"><button class="btn go" id="evB">To the garage</button></div>', true); $('#evB').onclick = go;
 }
+function tuneSheet(done) {   /* event: more heat and stress, or less */
+  var c = G.cars[G.tune[0]]; sheet('<h2>' + (G.hot ? esc(c.name) + ': ' : '') + 'Ask the mechanics</h2><p>How shall they tune your engine for this race?</p><div class="col"><button class="btn" data-tune="1">1 heat and 1 stress more</button><button class="btn" data-tune="0">1 heat and 1 stress less</button></div>', true);
+  document.querySelectorAll('[data-tune]').forEach(function (b) { b.onclick = function () { sfx('go'); tuneSet(G, c.i, b.dataset.tune === '1'); G.drafting ? tuneSheet(done) : done(); }; });
+}
 function garageSheet(done, note) {
+  if (G.garage.wait) return tuneSheet(done);
   var g = G.garage, c = G.cars[garageTurn(G)], who = G.hot ? esc(c.name) + ': ' : '', had = G.cars.map(function (q) { return q.upg.length; });
   var next = function (own) { var t = G.cars.filter(function (q) { return !q.human && !q.legend && q.upg.length > had[q.i]; }).map(function (q) { return nameOf(q.i) + ': ' + q.upg.slice(had[q.i]).map(function (u) { return UPG[u].name + ' ' + (UPG[u].hot ? '' : valOf('u:' + u)); }).join(', '); }).join('. '); if (G.drafting) garageSheet(done, t); else done(own); };
   if (g.swap) {
@@ -47,7 +67,7 @@ function fullMap() {
   MAP.free = []; if (!G.full) return; var tk = T(G), under = '', signs = '', legs = TRACKDEFS[G.track].legs, L = tk.list;
   L.forEach(function (k, n) {
     var r = G.roads && ROADS[G.roads[k.idx]], p = signXY(tk, k), nx = L[(n + 1) % L.length].idx + (n + 1 === L.length ? tk.N : 0);
-    if (G.leg) { var ln = k.idx - (legs ? legs[n] : LEGEND_LINE), a = atp(ln); under += '<path d="M0-46V46" stroke="#ffd35a" stroke-width="8" transform="translate(' + a.x + ' ' + a.y + ') scale(1 ' + K + ') rotate(' + a.a * 57.2958 + ')"/>'; for (var d = 0; d < 4; d++) { var q = sp(k.idx - 1 - d, .5); under += '<text x="' + q.x.toFixed(1) + '" y="' + (q.y + 9).toFixed(1) + '" text-anchor="middle" font-size="26" font-weight="700" fill="#ffd35a">' + d + '</text>'; } }
+    if (G.leg) { var ln = k.idx - (legs ? legs[n] : LEGEND_LINE), a = atp(ln); under += '<path d="M0-46V46" stroke="#ffd35a" stroke-width="8" transform="translate(' + a.x + ' ' + a.y + ') scale(1 ' + K + ') rotate(' + a.a * 57.2958 + ')"/>'; for (var d = 0; d < 4; d++) { var q = sp(k.idx - 1 - d, .5); under += '<text x="' + q.x.toFixed(1) + '" y="' + (q.y + 9).toFixed(1) + '" text-anchor="middle" font-size="26" font-weight="700" fill="#ffd35a">' + d + '&#8963;'.repeat(aggrAt(G, k.idx - 1 - d)) + '</text>'; } }
     if (r) {
       var col = { high: '#23694a', low: '#b3271a', over: '#2a2140', slip: '#1f7f8c', boost: '#23694a', sky: '#5a4a92' }[r === ROADS.sky ? 'sky' : G.roads[k.idx]], t = { high: climit(G, k.limit) + '+1', low: climit(G, k.limit) + '-1', over: 'Oil', slip: 'Slip +1', boost: 'Free boost', sky: 'Weather' }[G.roads[k.idx]], x = p.x, y = p.y, w = 15 * t.length + 22;
       if (r.sector) { var g = tk.at((k.idx + (nx - k.idx) * .4) * tk.seg); x = g.x - Math.sin(g.a) * 92; y = (g.y + Math.cos(g.a) * 92) * K; [0, 1].forEach(function (s) { under += '<path d="' + pathD(k.idx + .1, nx - .6, s ? 2.1 : -1.1) + '" stroke="' + col + '" stroke-width="9" stroke-dasharray="26 16" opacity=".95"/>'; }); }
@@ -67,6 +87,7 @@ function strip(list, end) {   /* list: [{id, t, s (small), cls}]; end: text and 
   drawMat({ acts: end ? '<button class="btn go" id="endB">' + end[0] + (end[1] ? '<small>' + end[1] + '</small>' : '') + '</button>' : '' }); drawHand(); $('#msg').style.setProperty('--up', box.hidden ? '0px' : box.offsetHeight + 8 + 'px');
   return new Promise(function (res) { var fin = function (x) { box.innerHTML = ''; box.hidden = true; $('#game').classList.remove('asks'); $('#msg').style.removeProperty('--up'); ghost(null); setTags([]); drawMat({ acts: '' }); res(x); }; box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { sfx('card'); fin(b.dataset.id); }; }); if ($('#endB')) $('#endB').onclick = function () { fin('end'); }; });
 }
+function draftCost(c, n) { var q = c.pl2, o = outcome(c, q.from, c.pos + n, q.speed, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no speed, no heat'; return o; }
 function costAt(c, add) { var q = c.pl2, L = landing(G, c, c.pos + add), o = outcome(c, q.from, L, q.speed + add, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no heat'; return o; }
 function situation(c) {   /* what this turn has done so far and what it costs now. Only the facts, never advice */
   var q = c.pl2, o = costAt(c, 0), ks = o.ks, S = 'Speed ' + q.speed + '. ', left = c.eng - q.heat, lim = function (k) { return k.limit + q.lim; };
@@ -99,6 +120,8 @@ async function fullAsk() {
     if (y.id === 'cool' && !hd.heat) list.push({ id: 'cool', t: 'Cool ' + y.n, s: 'gear ' + c.gear });
     if (y.id === 'calm') list.push({ id: 'calm', t: 'Drop ' + y.n + ' stress' });
     if (y.id === 'dig') list.push({ id: 'dig', t: 'Salvage ' + y.n, s: 'from your discard' });
+    if (y.id === 'ice') list.push({ id: 'ice', t: 'Deep cool ' + y.n, s: 'from your discard' });
+    if (y.id === 'draft') { o2 = draftCost(c, y.n); list.push({ id: 'draft', t: 'Draft ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
     if (y.id === 'boost' && !hd.boost) list.push({ id: 'boost', t: 'Boost', s: (y.n ? '1 heat' : 'free') + ', +1 to 4' });
     if (y.id === 'adr') list.push({ id: 'adr', t: '1 further', s: 'last car, +1 speed' });
     if (y.id === 'adrcool' && !hd.heat) list.push({ id: 'adrcool', t: 'Cool 1', s: 'last car' });
@@ -106,9 +129,9 @@ async function fullAsk() {
     if (y.id === 'now') { o2 = costAt(c, y.n); list.push({ id: 'now' + y.j, t: 'Play ' + UPG[upgId(y.card)].name + ' ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
   });
   if (!list.length) return fullDo(G, 'end'); now = costAt(c, 0); ghost(null); setTags(now.ks.length ? now.tags : []);
-  var seq = ['heat', 'scrap', 'cool', 'calm', 'dig', 'boost', 'adr', 'adrcool']; list.sort(function (x, y) { return (seq.indexOf(x.id) + 1 || 99) - (seq.indexOf(y.id) + 1 || 99); });
+  var seq = ['heat', 'scrap', 'cool', 'ice', 'calm', 'dig', 'boost', 'draft', 'adr', 'adrcool']; list.sort(function (x, y) { return (seq.indexOf(x.id) + 1 || 99) - (seq.indexOf(y.id) + 1 || 99); });
   say(situation(c), now.spin || now.paid ? 'warn' : '');
-  var open = list.some(function (b) { return b.id === 'cool' || b.id === 'adrcool'; });
+  var open = list.some(function (b) { return b.id === 'cool' || b.id === 'adrcool' || b.id === 'ice'; });
   id = await strip(list, ['Done', open ? 'without cooling' : '']);
   if (id === 'end') {   /* Done: the musts (heat, scrap of garage cards) first, then drive on. Cooling is never done here */
     var ev = [], r;
@@ -141,29 +164,33 @@ async function fullEvent(e, i, v, me, s) {
   else if (e.t === 'gas') { v.cards.push({ x: 'L', v: e.add }); v.sp = e.speed; refresh(i); sfx('boost'); say('Full gas: +' + e.add + '.'); await wait(500); }
   else if (e.t === 'now') { e.cards.forEach(function (x) { out(x.card); v.cards.push({ x: x.card, v: x.v }); }); v.sp = e.speed; sfx('card'); refresh(i); say(s('play', 'plays') + ' ' + UPG[upgId(e.cards[0].card)].name + ': speed ' + e.speed + '.'); await wait(500); }
   else if (e.t === 'sponsor') { sfx('cheer'); cheer(.8); if (me) { v.hand = c.hand.slice(); drawHand(); } say(s('get', 'gets') + ' ' + plural(e.n, 'sponsor card') + (e.why === 'press' ? ' from the press!' : '!'), 'good'); await wait(1300); }
+  else if (e.t === 'ice') { say(s('deep-cool', 'deep-cools') + ' ' + e.n + ' heat from the discard.', me ? 'good' : ''); await iceHeat(i, e.n); await wait(me ? 600 : 300); }
+  else if (e.t === 'gravel') { say(s('stand', 'stands') + ' on gravel: 1 heat.', me ? 'warn' : ''); await payHeat(i, 1); await wait(500); }
+  else if (e.t === 'lapheat') { say('Lap done: ' + plural(e.n, 'heat card').replace('cards', 'cards') + ' leaves the race.', me ? 'warn' : ''); v.eng = Math.min(v.eng, c.eng); refresh(i); await wait(700); }
   else if (e.t === 'legcard') { var r = LEGEND_CARDS[e.card], q = r[c.col]; say('Rival card: ' + nameOf(i) + ' has corner number ' + q[0] + ', top speed ' + (q[1] + G.legTop) + '.'); await wait(700); }
 }
 
 /* ---------- the season ---------- */
 function seasonLoad() { try { var c = JSON.parse(lsGet('rr_champ') || 'null'); return c && c.full ? c : null; } catch (e) { return null; } }
 function seasonSave(ch) { lsSet('rr_champ', ch ? JSON.stringify(ch) : ''); }
-function seasonRows(ch) { return seasonTable(ch).map(function (r, k) { return '<div class="stand' + (r.human ? ' you' : '') + '"><b>' + (k + 1) + '</b>' + carIcon(r.i) + '<span>' + esc(r.human && ch.humans === 1 ? 'You' : r.name) + '<small>' + (r.res.length ? 'places: ' + r.res.join(', ') : '') + (r.before ? ' (earlier seasons: ' + r.before + ')' : '') + '</small></span><b>' + r.pts + '</b></div>'; }).join(''); }
+function seasonRows(ch) { return seasonTable(ch).map(function (r, k) { return '<div class="stand' + (r.human ? ' you' : '') + '"><b>' + (k + 1) + '</b>' + carIcon(r.col == null ? r.i : r.col) + '<span>' + esc(r.human && ch.humans === 1 ? 'You' : r.name) + '<small>' + (r.res.length ? 'places: ' + r.res.join(', ') : '') + (r.before ? ' (earlier seasons: ' + r.before + ')' : '') + '</small></span><b>' + r.pts + '</b></div>'; }).join(''); }
 function seasonGo(ch) { seasonSave(ch); startGame({ season: ch, diff: ch.diff, legTop: ch.legTop, hum: ch.humans, opp: ch.rows.length - ch.humans }); }
 function seasonSheet() {
-  var old = seasonLoad(), f = UI.set.f, names = { 1: '3 races', 2: '3 races', 3: '4 races', own: 'four circuits, any order' }, s = UI.set.sea || 1;
-  sheet('<h2>Season</h2><p>One new garage card before every race, sponsors, weather and a special event each time. Points: ' + CHAMP_PTS.join(', ') + '.</p>' + (old ? '<div class="col"><button class="btn go" id="seaOn">Go on: race ' + (old.race + 1) + ' of ' + old.events.length + '</button></div>' : '') + '<div class="lbl">New season</div><div class="seg">' + [1, 2, 3, 'own'].map(function (k) { return '<button data-sea="' + k + '"' + (String(s) === String(k) ? ' class="on"' : '') + '>' + (k === 'own' ? 'Mixed' : 'Season ' + k) + '<small>' + names[k] + '</small></button>'; }).join('') + '</div>' +
-    '<ul class="cond">' + (s === 'own' ? '<li>Every circuit once, with one of its events.</li>' : EVENTS.filter(function (e) { return e.season === s; }).map(function (e) { return '<li><b>' + esc(TRACKDEFS[e.track].name) + ': ' + esc(e.name) + '.</b> ' + esc(e.txt) + '</li>'; }).join('')) + '</ul>' + fullSegs(f, false) + '<div class="col"><button class="btn' + (old ? '' : ' go') + '" id="seaB">Start a new season</button></div>');
-  document.querySelectorAll('[data-sea]').forEach(function (b) { b.onclick = function () { UI.set.sea = b.dataset.sea === 'own' ? 'own' : +b.dataset.sea; setSave(); seasonSheet(); }; }); wireSegs(f, seasonSheet);
+  var old = seasonLoad(), f = UI.set.f, names = { 1: '3 races', 2: '3 races', 3: '4 races', 4: 'rain, 4 races', 5: 'tunnels, 4 races', 6: 'gravel, 4 races', own: 'four circuits, any order' }, s = UI.set.sea || 1;
+  sheet('<h2>Season</h2><p>One new garage card before every race, sponsors, weather and a special event each time. Points: ' + CHAMP_PTS.join(', ') + '.</p>' + (old ? '<div class="col"><button class="btn go" id="seaOn">Go on: race ' + (old.race + 1) + ' of ' + old.events.length + '</button></div>' : '') + '<div class="lbl">New season</div><div class="seg">' + [1, 2, 3].concat(UI.set.exp.map(function (b) { return 3 + b; }), 'own').map(function (k) { return '<button data-sea="' + k + '"' + (String(s) === String(k) ? ' class="on"' : '') + '>' + (k === 'own' ? 'Mixed' : 'Season ' + k) + '<small>' + names[k] + '</small></button>'; }).join('') + '</div>' +
+    '<ul class="cond">' + (s === 'own' ? (UI.set.exp.length ? '<li>Four circuits of all you have, each with one of its events.</li>' : '<li>Every circuit once, with one of its events.</li>') : EVENTS.filter(function (e) { return e.season === s; }).map(function (e) { return '<li><b>' + esc(TRACKDEFS[e.track].name) + ': ' + esc(e.name) + '.</b> ' + esc(e.txt) + '</li>'; }).join('')) + '</ul>' + boxHtml() + fullSegs(f, false) + '<div class="col"><button class="btn' + (old ? '' : ' go') + '" id="seaB">Start a new season</button></div>');
+  document.querySelectorAll('[data-sea]').forEach(function (b) { b.onclick = function () { UI.set.sea = b.dataset.sea === 'own' ? 'own' : +b.dataset.sea; setSave(); seasonSheet(); }; }); wireSegs(f, seasonSheet); wireBoxes(seasonSheet);
   if (old) $('#seaOn').onclick = function () { seasonGo(old); };
-  $('#seaB').onclick = function () { var ch = seasonNew({ season: s, n: f.aut ? f.hum : f.hum + f.opp, humans: f.hum, legends: f.aut ? f.opp : 0, set: f.garage === 'deal' ? 'regular' : f.garage }); ch.diff = f.diff; ch.legTop = legTop(f); if (f.hum === 1) ch.rows[0].name = 'You'; seasonGo(ch); };
+  $('#seaB').onclick = function () { var ch = seasonNew({ season: s, n: f.aut ? f.hum : f.hum + f.opp, humans: f.hum, legends: f.aut ? f.opp : 0, set: f.garage === 'deal' ? 'regular' : f.garage, exp: UI.set.exp }); ch.diff = f.diff; ch.tour = !!f.tour; ch.legTop = legTop(f); if (f.hum === 1) ch.rows[0].name = 'You'; seasonGo(ch); };
 }
 function seasonResult() {
   var ch = UI.season; seasonAward(ch, G); var over = seasonOver(ch), t = seasonTable(ch), me = t[0].human; seasonSave(ch); sfx(G.cars[G.rank[0]].human ? 'win' : 'lose');
   sheet('<h2>' + (over ? (me ? (ch.humans > 1 ? esc(t[0].name) + ' is the champion' : 'You are the champion!') : esc(t[0].name) + ' is the champion') : 'After race ' + ch.race + ' of ' + ch.events.length) + '</h2>' + podium(over ? t.map(function (r) { return r.i; }) : G.rank) + '<p>' + whyLine() + '</p>' + seasonRows(ch) + '<div class="col"><button class="btn go" id="cNext">' + (over ? 'Next season' : 'Next race: ' + esc(TRACKDEFS[EVENTS.filter(function (e) { return e.id === ch.events[ch.race]; })[0].track].name)) + '</button><button class="btn" id="home">Leave</button></div>', true);
-  if (over) seasonSave(null); $('#home').onclick = showTitle; $('#cNext').onclick = function () { over ? keepSheet(ch, ch.season === 3 || ch.season === 'own' ? 'own' : ch.season + 1) : seasonGo(ch); };
+  if (over) seasonSave(null); $('#home').onclick = showTitle; $('#cNext').onclick = function () { over ? keepSheet(ch, nextSeason(ch)) : seasonGo(ch); };
 }
+function nextSeason(ch) { var a = [1, 2, 3].concat((ch.exp || []).map(function (b) { return 3 + b; })), k = a.indexOf(ch.season); return k < 0 || k === a.length - 1 ? 'own' : a[k + 1]; }
 function keepSheet(ch, next, keep) {   /* one garage card goes with every driver into the next season */
-  keep = keep || {}; var r = ch.rows.filter(function (q) { return q.human && keep[q.i] == null && q.upg.length; })[0]; if (!r) { var nx = seasonNext(ch, next, keep); nx.diff = ch.diff; nx.legTop = ch.legTop; return seasonGo(nx); }
+  keep = keep || {}; var r = ch.rows.filter(function (q) { return q.human && keep[q.i] == null && q.upg.length; })[0]; if (!r) { var nx = seasonNext(ch, next, keep); nx.diff = ch.diff; nx.legTop = ch.legTop; nx.tour = ch.tour; return seasonGo(nx); }
   sheet('<h2>' + (ch.humans > 1 ? esc(r.name) + ': keep' : 'Keep') + ' one card</h2><p>It stays with you for the next season. The others go back.</p>' + lot(r.upg, 'data-u'), true); document.querySelectorAll('.upc[data-u]').forEach(function (b) { b.onclick = function () { keep[r.i] = b.dataset.u; sfx('card'); keepSheet(ch, next, keep); }; });
 }
 
@@ -174,9 +201,13 @@ function segHtml(s, lbl, key, items) { return '<div class="lbl">' + lbl + '</div
 function nums(a) { return a.map(function (n) { return [n, String(n)]; }); }
 function wireSegs(s, again) { document.querySelectorAll('.seg button[data-k]').forEach(function (b) { b.onclick = function () { s[b.dataset.k] = JSON.parse(b.dataset.v); setSave(); var y = $('.sheet').scrollTop; again(); $('.sheet').scrollTop = y; }; }); }
 function fullSegs(f, race) {
-  f.opp = Math.max(1, Math.min(6 - f.hum, f.opp)); var n = []; for (var k = 1; k <= 6 - f.hum; k++) n.push(k);
-  return segHtml(f, 'Garage cards', 'garage', [['regular', 'Regular', '34 cards'], ['advanced', 'Advanced', '62 cards'], ['all', 'All', '96 cards']].concat(race ? [['deal', 'Quick', '3 by chance, no picking']] : [])) + (race ? segHtml(f, 'Weather and road signs', 'cond', [[true, 'With'], [false, 'Without']]) : '') +
-    segHtml(f, 'Rivals', 'opp', nums(n)) + segHtml(f, 'Who are they', 'aut', [[false, 'Drivers', 'cards and heat like you'], [true, 'Automated', 'quick, one card moves them all']]) + segHtml(f, 'Rivals drive', 'diff', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']]) + segHtml(f, 'People at this screen', 'hum', nums([1, 2, 3]));
+  var most = f.aut ? Math.min(5, maxCars() - f.hum) : maxCars() - f.hum; f.opp = Math.max(1, Math.min(most, f.opp)); var n = [], cnt = function (s) { return garageCards(s, UI.set.exp).length + ' cards'; }; for (var k = 1; k <= most; k++) n.push(k);
+  return segHtml(f, 'Garage cards', 'garage', [['regular', 'Regular', cnt('regular')], ['advanced', 'Advanced', cnt('advanced')], ['all', 'All', cnt('all')]].concat(race ? [['deal', 'Quick', '3 by chance, no picking']] : [])) + (race ? segHtml(f, 'Weather and road signs', 'cond', [[true, 'With'], [false, 'Without']]) : '') +
+    segHtml(f, 'Rivals', 'opp', nums(n)) + segHtml(f, 'Who are they', 'aut', [[false, 'Drivers', 'cards and heat like you'], [true, 'Automated', 'quick, one card moves them all']]) + segHtml(f, 'Rivals drive', 'diff', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']]) + segHtml(f, 'People at this screen', 'hum', nums([1, 2, 3])) + moreSegs(f, race);
 }
-function fullRaceOpts() { var f = UI.set.f; return { full: true, track: f.track, laps: f.laps || undefined, n: f.aut ? f.hum : f.hum + f.opp, legends: f.aut ? f.opp : 0, legTop: legTop(f), humans: f.hum, hum: f.hum, opp: f.opp, diff: f.diff, garage: f.garage, weather: f.cond, road: f.cond }; }
-function fullLine() { var f = UI.set.f; return esc(TRACKDEFS[f.track].name) + ', ' + plural(f.laps || TRACKDEFS[f.track].laps || 2, 'lap') + ', ' + plural(f.opp, 'rival'); }
+function moreSegs(s, race) {   /* two rules of the book for people who know the game */
+  if (s.tour == null) s.tour = false; if (s.less == null) s.less = 0;
+  return segHtml(s, 'Gears', 'tour', [[false, 'Open', 'all sticks move together'], [true, 'Tournament', 'secret until the car reveals']]) + (race ? segHtml(s, 'Your heat, for experts', 'less', [[0, 'As printed'], [1, '1 less'], [2, '2 less']]) : '');
+}
+function fullRaceOpts() { var f = UI.set.f; return { full: true, track: f.track, laps: f.laps || undefined, n: f.aut ? f.hum : f.hum + f.opp, legends: f.aut ? f.opp : 0, legTop: legTop(f), humans: f.hum, hum: f.hum, opp: f.opp, diff: f.diff, garage: f.garage, weather: f.cond, road: f.cond, exp: UI.set.exp, tour: f.tour, less: f.less }; }
+function fullLine() { var f = UI.set.f; return esc(TRACKDEFS[f.track].name) + ', ' + plural(f.laps || TRACKDEFS[f.track].laps || 2, 'lap') + ', ' + plural(f.opp, 'rival') + boxLine(); }

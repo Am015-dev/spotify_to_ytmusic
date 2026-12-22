@@ -1,0 +1,138 @@
+// ===== The rules book (shell/gx-rules.js). Content follows ../rules-notes.md and the engine; at most 90 words a page. =====
+(function () {
+// ---- pictures: the table.js drawings ----
+var rbDraw = function () { return window.HBPIC; };
+var rbHero = function (id) { return function () { return rbDraw().chip(id); }; };
+var rbMon = function (id) { return function () { return HBD.MON[id].villain ? rbDraw().img('v' + id + 'stand', function () { return HBART.villain(id, 'stand'); }) : rbDraw().img('m' + id + 'stand0', function () { return HBART.monster(id, 'stand', 0); }); }; };
+var rbCard = function (kind, id) { return function () { return rbDraw().pic(kind, id); }; };
+var rbItem = function (id) { return function () { return rbDraw().thing(id); }; };
+var rbTile = function (id) { return function () { return rbDraw().tile(id, 0); }; };
+var roll = function (n) { return function () { return rbDraw().img('d' + n, function () { return HBART.d20(n); }); }; };
+var row = function (p, b, t) { return ['row', p, b, t]; };
+var side = function (list) { return function () { return '<div style="display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:8px">' + list.map(function (f) { return f().replace('<img ', '<img style="width:110px;height:auto" '); }).join('') + '</div>'; }; };
+var PAGES = [
+{ id: 'win', title: 'How you win', blocks: [
+['line', 'All heroes <b>win or lose together</b>.'],
+['row', rbItem('helm'), 'Win', 'Meet the goal of the adventure. It hangs at the top left.'],
+['row', rbHero('fighter'), 'Lose', 'A hero starts a turn at 0 hit points and no healing surge is left.'],
+['line', 'Some adventures add their own way to lose.'],
+['note', 'Easy starts with 3 surges, Normal with 2, Hard with 1.']] },
+{ id: 'turn', title: 'Your turn in steps', blocks: [
+['step', '<b>My move.</b> Walk and strike, strike and walk, or walk twice.'],
+['step', '<b>[[dark|The dark]].</b> At an open edge, lay a new tile with a monster.'],
+['step', '<b>[[dungeon|The dungeon]].</b> Maybe an encounter card. Then your monsters act.'],
+['example', side([rbHero('fighter'), rbMon('newt')]), 'A hero and a monster, face to face.'],
+['note', 'You can also end your move by touching the tile stack or the encounter pile.']] },
+{ id: 'hero', title: 'Start of your move', blocks: [
+row(rbHero('cleric'), 'At 0 hit points', 'Spend a surge first and get the surge value back.'),
+row(rbMon('viper'), 'Poisoned', 'Lose 1 before that check. At the end of your move, a 10 or more shakes it off.'),
+row(rbMon('jelly'), 'Dazed', 'You only move or only strike. It goes away at the end of your move.'),
+['line', 'Then take your two actions.']] },
+{ id: 'move', title: 'Walking and counting', blocks: [
+row(rbHero('rogue'), 'Speed', 'Spaces you can go in one walk. Diagonals are allowed.'),
+row(rbMon('brute'), 'Blocked', 'Not through walls, monsters, or two walls that touch at a corner.'),
+row(rbHero('paladin'), 'Friends', 'Walk through heroes, but do not stop on them.'),
+row(rbTile('t01'), 'Tiles', 'Counted straight, never diagonally, around walls. "Within 1 tile": yours or one next to it with a way through.')] },
+{ id: 'fight', title: 'Striking', blocks: [
+['step', 'Choose a card, then a monster.'],
+['step', 'Throw the die and add the number on your card.'],
+['step', 'Equal to its <b>armour</b> or more is a hit.'],
+row(roll(20), 'A 20', 'With 5 experience you reach [[level|level 2]].'),
+row(rbItem('sword1'), 'Things', 'Only your best attack bonus and your best armour bonus count.')] },
+{ id: 'example', title: 'One blow, worked out', blocks: [
+['example', side([rbHero('fighter'), rbMon('newt')]), 'Berta strikes a Tunnel Newt. It has armour 16 and 1 hit point.'],
+['example', side([rbCard('power', 'sure'), roll(6)]), 'Sure Swing: +11, 1 damage. The die shows 6.'],
+['step', '6 + 11 = <b>17</b>. That is at least 16: a hit.'],
+['step', '1 damage beats the Newt. Its card joins your experience, and you draw a treasure.'],
+['note', 'A 4 would make 15: a miss.']] },
+{ id: 'after', title: 'Beaten monsters', blocks: [
+row(rbMon('newt'), 'Experience', 'The monster card goes to the pile all heroes share.'),
+row(rbItem('salve'), 'Treasure', 'The hero who beat it draws one. One per turn.'),
+row(rbHero('wizard'), 'Fallen hero', 'At 0 hit points you lie down. Monsters ignore you and you take no more damage. Healing stands you up.')] },
+{ id: 'cards', title: 'Your cards', blocks: [
+row(rbCard('power', 'sure'), 'Every turn', 'These stay open. You have two.'),
+row(rbCard('power', 'ball'), 'Once', 'Used once, then it lies face down until something turns it up.'),
+row(rbCard('power', 'lunch'), 'Helps', 'Once too. Some wait: you are asked when their moment comes.'),
+['line', 'One card is your own and always comes along.'],
+['note', 'Pick your cards in the camp, or draw them at random for a harder game.']] },
+{ id: 'dark', title: 'The dark', blocks: [
+['step', 'End your move at an edge with no tile behind it.'],
+['step', 'Draw a tile. Lay it with its arrow to that edge.'],
+['step', 'Draw a monster and put it on the mark. It acts after your moves from now on.'],
+row(rbTile('t02'), 'No open edge', 'Then nothing happens.'),
+['line', 'If you already hold that monster card, throw it away and draw again.']] },
+{ id: 'dungeon', title: 'The dungeon', blocks: [
+['step', 'No new tile, or a tile with a <b>black arrow</b>: turn one [[encounter|encounter card]].'],
+['step', 'The villain acts.'],
+['step', 'Then your monsters and traps, in the order you got them.'],
+row(rbMon('archer'), 'Every figure', 'All figures of that name act, also other heroes\'. A kind held by two heroes acts twice a round.'),
+['line', 'A monster does the first order on its card that fits, then stops.'],
+['line', 'Two heroes equally near: the blow goes to the one it hurts least.']] },
+{ id: 'encounter', title: 'Encounters', blocks: [
+row(rbCard('encounter', 'quake'), 'Event', 'Happens, then goes away. Some roll against heroes.'),
+row(rbCard('encounter', 'fester'), 'Curse', 'Lies on one hero until its condition is met.'),
+row(rbCard('encounter', 'reek'), 'Surroundings', 'Lies for everybody until the next one.'),
+row(rbCard('encounter', 'wire'), 'Hazard or trap', 'A marker on your tile that acts like a monster. Tile already marked: draw again.')] },
+{ id: 'trap', title: 'Traps and experience', blocks: [
+row(roll(10), 'Disarm', 'Instead of striking, try to disarm a trap: 10 or more.'),
+row(rbMon('digger'), 'Buy it off', '5 experience points cancel an encounter as it is drawn. There is no change given.'),
+['line', 'Experience is shared by all heroes.']] },
+{ id: 'level', title: 'Level 2', blocks: [
+row(roll(20), 'How', 'Throw a 20 on an attack or trap die, and spend 5 experience.'),
+['line', '<b>+1</b> armour.'],
+['line', '<b>+2</b> hit points.'],
+['line', '<b>+1</b> surge value.'],
+['line', '<b>+1</b> damage on a 20.'],
+['line', 'One more once card, of your choice.']] },
+{ id: 'things', title: 'Things on a tile', blocks: [
+row(rbItem('flask'), 'Take them', 'End a move there, or stand there and use the button. Some need the die.'),
+row(rbItem('charm'), 'Tokens', 'Take one from its space or the next one, any time in your move.'),
+row(rbMon('altar'), 'Altar and gate', 'They have armour and hit points. Strike them like a monster.'),
+['line', 'On the road, a token cannot be taken in the move that reaches it from afar.']] },
+{ id: 'tiles', title: 'Halls, gates and chambers', blocks: [
+row(rbTile('t03'), 'Long hall', 'One more tile is laid behind it, with its own monster. An encounter if either arrow is black.'),
+row(rbMon('redgate'), 'Gate', 'A room is laid on every open side. Large rooms get rooms too.'),
+row(rbMon('captain'), 'Chamber', 'Its card places its own figures, then each hero draws a monster. The card says what to beat.')] },
+{ id: 'doors', title: 'Doors and the way out', blocks: [
+['line', 'Only some adventures use doors. Stand beside one and try it for free.'],
+['table', [['Door', 'What happens'], ['Open', 'It is gone'], ['Trapped', 'All beside it lose 1'], ['Locked', 'Break it: 10 or more, instead of a blow']]],
+row(rbHero('rogue'), 'Way out', 'When it is open, end your move on the stairs. You do nothing more; only your monsters go on.')] },
+{ id: 'setup', title: 'Setting up', blocks: [
+row(rbTile('t04'), 'Start tile', 'In the middle, double size. It counts as two tiles.'),
+row(rbHero('paladin'), 'Heroes', 'Each has a hero card, power cards, a treasure and a figure by the stairs.'),
+['table', [['Deck', 'Cards'], ['Monsters', '30'], ['Encounters', '53'], ['Treasures', '33']]],
+['line', 'An empty deck is its discards, shuffled.']] },
+{ id: 'first', title: 'Your first game', blocks: [
+['line', 'The first game starts with fixed stacks and fewer kinds of cards, so one new thing comes at a time.'],
+['line', 'Heroes start it without a treasure.'],
+['line', 'Ask for advice in the Menu when you are stuck.']] },
+{ id: 'heroes', title: 'The five heroes', blocks: [
+row(rbHero('fighter'), 'Berta', 'Armour 17, 8 hit points, speed 5, surge 4. +5 to shake off poison.'),
+row(rbHero('cleric'), 'Anselm', '16, 8, 5, surge 4. Healing on his tile also removes one condition.'),
+row(rbHero('paladin'), 'Isaude', '17, 8, 6, surge 4. A surge on her tile gives 1 more.'),
+row(rbHero('rogue'), 'Fitch', '14, 8, 6, surge 4. A 20 on his tile turns Fury up again.'),
+row(rbHero('wizard'), 'Sefa', '14, 6, 6, surge 3. Opens doors from anywhere on the tile.')] },
+{ id: 'road', title: 'The mountain', blocks: [
+['line', 'The road has <b>13 adventures</b>. Beside it lie 13 more places, marked extra.'],
+['line', 'Each card tells its goal and its own rule before you go.'],
+['line', 'Your choices in the stories change later adventures.'],
+row(rbMon('dragon'), 'The Red One', 'The dragon waits near the end of the road.')] },
+{ id: 'long', title: 'Long adventures', blocks: [
+['line', '<b>Three Masters:</b> three games in a row, in any order. One loss ends it.'],
+['line', '<b>The Whole Mountain:</b> up to 14 chambers, one a game. The first loss costs a surge, the second ends it.'],
+row(rbItem('tonic'), 'Market', 'Between games, spend the gold on things. Boons join you.')] },
+{ id: 'ours', title: 'What is ours', blocks: [
+['line', 'Names, pictures, tile drawings and stories are ours.'],
+['line', 'The road, its chambers and villains, the 53 encounters, 33 treasures and 50 hero cards do what those of the real game do.'],
+['line', 'The extra places and three of their villains are our own.'],
+['line', 'The Attic Box holds 36 more cards of our own. It is shut until you open it where you choose your hero.']] },
+{ id: 'about', title: 'About this version', blocks: [
+['line', 'Not public, so chosen by us: which tiles have a black arrow, the mix of doors and tokens, and the numbers of villager Wim.'],
+['line', 'Card texts and prices come from a public fan list, not from printed cards.'],
+['line', 'A tile that would close the last way on is put under a later one, so no game gets stuck.'],
+['line', 'In the Long Night, the encounter comes every second turn.']] }
+];
+PAGES.forEach(function (p) { if (p.blocks.some(function (b) { return b[0] === 'row'; })) p.size = [84, 84]; });
+GXR.init({ key: 'hoardbreakers', title: 'Rules', pages: PAGES,
+colors: { paper: '#fbf3e0', ink: '#241a12', soft: '#584636', line: '#dcc9a2', head: '#2f3f86', headInk: '#ffe6a8', go: '#f0c04a', goInk: '#241a12' } });
+})();

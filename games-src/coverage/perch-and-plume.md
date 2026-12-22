@@ -1,0 +1,378 @@
+# perch-and-plume: what is in, what is missing (made by scripts/coverage.py)
+
+### The base game (2019, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 170 | 170 | in: tests/deck-mix.js | BOOK |
+| Extra learner birds in newer printings (on top of the 170) | 10 | 0 | missing: not in the deck | LIST |
+| Learner guide cards for the first 4 turns | 4 | 0 | ours: our coached first game (coach.js) does this job; no test tag | LIST |
+| Bonus cards | 26 | 26 | in: tests/deck-mix.js | BOOK |
+| Round goal tiles, two-sided | 8 | 8 | in: logic-test.js R165 | BOOK |
+| Round goals (tile sides) | 16 | 16 | in: tests/deck-mix.js | BOOK |
+| Goal board sides (place points / 1 point each) | 2 | 2 | in: logic-test.js R114 R124 | BOOK |
+| Player mats | 5 | 5 | in: rules-test.js (1 to 5 players) | BOOK |
+| Action cubes (8 per player, 5 colours) | 40 | 40 | in: logic-test.js R12 | BOOK |
+| Food dice | 5 | 5 | in: logic-test.js R2 R3 | BOOK |
+| Food tokens | 103 | unlimited | ours: screen counters; the book says supply is unlimited | BOOK |
+| Egg pieces | 75 | unlimited | ours: drawn eggs; the book says supply is unlimited | BOOK |
+| Food types | 5 | 5 | in: logic-test.js R3 | BOOK |
+| Nest types plus wild nest | 5 | 5 | in: tests/deck-mix.js | BOOK |
+| Habitats | 3 | 3 | in: tests/deck-mix.js | BOOK |
+| Card tray with face-up birds | 3 | 3 | in: logic-test.js R1 | BOOK |
+| Dice feeder | 1 | 1 | in: logic-test.js R2 | BOOK |
+| First player token | 1 | 0 | part: the order rotates in the engine (R111); no token found in table.js, turn.js or flow.js | BOOK |
+| Score pad | 1 | 1 | ours: live points table on the table and result screen | BOOK |
+| Rule book and card appendix | 2 | 1 | part: our rules page is short; appendix clarifications are not all on it | BOOK |
+| Solo rival action cards (plus 1 expert card) | 11 | 11 | part: counts match; card faces are our own, not the published ones; R141-R145 | BOOK |
+| Solo rival summary and goal-count cards | 4 | 0 | ours: 2 summary and 2 goal cards; goal counts are in the engine | BOOK |
+| Birds with power: no power | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: all draw 1 from the deck | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: all gain 1 food | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: all lay 1 on a nest type, you 1 more on another bird | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: store 1 seed | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: seed from the feeder, keep it or store it | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: egg from another bird for food | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: any egg for 2 cards | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: pay a food, tuck 2 from the deck | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw 1 (tray or deck) | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw, discard 1 at the end of the turn | 7 | 7 | in: tests/deck-mix.js | LIST |
+| Birds with power: all take 1 die, you say who starts | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: food from the supply | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: food from the feeder (one or a choice of two) | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: move the last bird of a row | 8 | 8 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on any bird | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on this bird | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: peek at the deck, tuck if small enough | 10 | 10 | in: tests/deck-mix.js | LIST |
+| Birds with power: roll the dice outside the feeder, store | 12 | 12 | in: tests/deck-mix.js | LIST |
+| Birds with power: fewest birds in a habitat gain | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: repeat a power in the row (or a hunt only) | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: trade 1 food | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, draw 1 | 9 | 9 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, lay 1 here | 6 | 6 | in: tests/deck-mix.js | LIST |
+| Birds with power: tuck from hand, gain food (one or a choice of two) | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival plays in a habitat, gain food | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival plays in a habitat, tuck from hand | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival gathers a rodent, store 1 | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival lays eggs, lay 1 on another nest of a type | 5 | 5 | in: tests/deck-mix.js | LIST |
+| Birds with power: pink: a rival hunt succeeds, take 1 die | 3 | 3 | in: tests/deck-mix.js | LIST |
+| Birds with power: draw 2 | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: 2 bonus cards, keep 1 | 15 | 15 | in: tests/deck-mix.js | LIST |
+| Birds with power: cards for all, you get 2 | 1 | 1 | in: tests/deck-mix.js | LIST |
+| Birds with power: gain 3 of a food | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: gain all of a food in the feeder | 2 | 2 | in: tests/deck-mix.js | LIST |
+| Birds with power: lay 1 on each nest of a type | 4 | 4 | in: tests/deck-mix.js | LIST |
+| Birds with power: play a second bird (a named row, or this row) | 10 | 10 | in: tests/deck-mix.js | LIST |
+| Bonus cards by nest type | 4 | 4 | in: logic-test.js R166 | BOOK |
+| Bonus cards by food eaten | 6 | 6 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by habitat (one-habitat birds, fewest row) | 4 | 4 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by eggs on birds | 2 | 2 | in: logic-test.js R134 R161 | BOOK |
+| Bonus cards by size, value, power and hand | 6 | 6 | in: tests/deck-mix.js | BOOK |
+| Bonus cards by words in bird names | 4 | 4 | part: qualifying birds in our deck differ: colour 57 vs 58, body word 36 vs 40, person 21 vs 19, place 35 vs 37; word groups are ours | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 3 face-up birds, feeder rolled, 4 goals from 4 different tiles on random sides |  | in | logic-test.js R1 R2 R4 R165 |
+| Set-up: 5 birds, 1 of each food, 2 bonus cards; keep birds+food = 5 and 1 bonus card |  | in | logic-test.js R5 R6 R7 R8 R9 R10 R11 |
+| First player is chosen at random |  | part: default is "You"; Random is an option | rules-test.js |
+| 4 rounds with 8, 7, 6, 5 actions per player |  | in | logic-test.js R12 R13 |
+| One of four actions per turn, clockwise; players without cubes are skipped |  | in | logic-test.js R14 R15 R16 R17 |
+| Play a bird: matching habitat, leftmost space, at most 5 per row |  | in | logic-test.js R19 R20 R21 R22 |
+| Egg cost by column 0,1,1,2,2, eggs from any of your birds |  | in | logic-test.js R23 R24 R25 R26 R27 |
+| Food cost from your supply: exact, either-or, any, none; cached food cannot pay |  | in | logic-test.js R28 R29 R30 R31 R33 R34 |
+| Any 2 food count as 1, only when playing a bird |  | in | logic-test.js R32 |
+| Playing a bird uses only its when-played power and no row powers |  | in | logic-test.js R35 R36 R37 |
+| Forest: food by birds in row 1,1,2,2,3,3; 1 die per food; a two-food die gives one of them |  | in | logic-test.js R40 R41 R42 R43 |
+| Grassland: eggs 2,2,3,3,4,4, within egg limits, extra eggs are lost |  | in | logic-test.js R55 R56 R57 R58 R59 |
+| Wetland: cards 1,1,2,2,3,3 from tray or deck; no hand limit; tray refills at turn end |  | in | logic-test.js R63 R64 R65 R68 R70 |
+| Row trades: 1 card for +1 food, 1 food for +1 egg, 1 egg for +1 card, optional, at most one |  | in | logic-test.js R44 R46 R47 R60 R61 R66 R67 |
+| Row trade is taken after the row gain |  | part: ours offers the trade before the gain (rules-notes.md) |  |
+| Empty feeder is rerolled; one face showing may be rerolled before gaining; two-food face is its own face |  | in | logic-test.js R48 R49 R50 R51 R52 R53 R76 |
+| Food and eggs are unlimited and public |  | in | logic-test.js R54 |
+| Hands may be private or public; other supplies are public |  | part: ours keeps rival hands hidden; no test |  |
+| Empty deck: shuffle the discards |  | in | logic-test.js R69 |
+| Brown powers right to left in the used row |  | in | logic-test.js R71 R72 R73 |
+| Every bird power is optional |  | part: ours runs purely helpful brown powers without asking; tucks, trades and shared gains ask | logic-test.js R74 R92 R163 |
+| When-played powers fire once and never again |  | in | logic-test.js R36 R101 |
+| Between-turns powers: once between your turns, never on your own turn |  | in | logic-test.js R102 R105 R106 R107 R108 |
+| A bird that moves into a habitat does not count as played for between-turns powers |  | part: engine only fires on a play (doPlay); no test |  |
+| Several between-turns powers on one hunt resolve in turn order left of the hunter |  | part: no test |  |
+| A power that reads a nest type also matches the wild nest |  | part: covered for goals and bonus cards; no test for powers |  |
+| Food stored on a bird is worth 1 point and cannot be spent |  | in | logic-test.js R34 R78 |
+| Round end: remove cubes, score goal, replace tray, pass first player |  | in | logic-test.js R109 R110 R111 R112 |
+| Place goals 4/1/0, 5/2/1, 6/3/2, 7/4/3; ties add places and split rounded down; need at least 1 |  | in | logic-test.js R114 R115 R116 R117 R118 R119 R120 R121 R122 R123 |
+| Friendly goal side: 1 point per item, at most 5 |  | in | logic-test.js R124 R168 |
+| Goal counting: birds in row, eggs in row, nests with an egg, eggs in nest, egg sets, all birds; wild nest counts |  | in | logic-test.js R125 R126 R127 R128 R129 R167 |
+| Bonus cards are scored at game end only; ties for fewest row still score |  | in | logic-test.js R135 |
+| Size bonus cards: 30 cm counts as small, exactly 65 cm does not count as large |  | in | tests/deck-mix.js |
+| Final score: birds, bonus, goals, 1 per egg, stored food and tucked card |  | in | logic-test.js R136 R137 R138 |
+| Tie: most unused food, else shared win |  | in | logic-test.js R139 R140 |
+| 2 to 5 players |  | in | rules-test.js |
+| Solo: you always start; rival takes one turn per action and loses one card after rounds 1-3 |  | in | logic-test.js R141 R142 |
+| Solo rival actions: play by its bonus card (highest value, else hidden), draw clears the tray, take all dice of one face by key, lay eggs, add or remove goal cube, wake your pink powers |  | part: no one test per action; card faces are ours | rules-test.js |
+| Solo rival bonus card is drawn from cards about bird cards themselves |  | part: it never scores; R143 covers the egg exclusion only | logic-test.js R143 |
+| Solo scoring: hidden birds 3/4/5 by level, eggs 1 each, goal base value plus cubes, birds-in-row capped at 5 |  | in | logic-test.js R144 R145 |
+| Solo: what the rival gets or gives when your power involves other players |  | part: ours leaves it out of everyone/fewest powers; the published base wording was not read (only a later rule book with food tokens for the rival) |  |
+| Solo tie: rival wins if it holds more tokens than your unused food |  | part: ours gives it a flat 2 leftover food |  |
+
+### Old World birds (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 81 | 0 | missing | BOOK |
+| Bonus cards | 5 | 0 | missing | BOOK |
+| Goal tiles, two-sided (10 goals) | 5 | 0 | missing | BOOK |
+| Egg pieces, new colour | 15 | 0 | missing | BOOK |
+| Food tokens | 38 | 0 | missing | BOOK |
+| Solo rival cards (2 of them solo-only bonus cards) | 4 | 0 | missing | BOOK |
+| Solo goal-count cards | 2 | 0 | missing | BOOK |
+| Reference tile | 1 | 0 | missing | BOOK |
+| Score pad (multiplayer and solo sides) | 1 | 0 | missing | BOOK |
+| Storage tray with lid | 1 | 0 | missing: box part, no play function | BOOK |
+| Goals: food in supply; bird cards in hand; birds worth over 4; birds without eggs; birds in fullest row | 5 | 0 | missing | BOOK |
+| Goals: full columns; brown birds; white or powerless birds; birds with tucked cards; food in bird costs | 5 | 0 | missing | BOOK |
+| Bonus: birds costing 3 food (2-3 birds 3 pts, 4+ 6 pts) | 1 | 0 | missing: tier numbers read from a garbled page layout: check a card picture | BOOK |
+| Bonus: birds with tucked cards (4-6 birds 3 pts, 7+ 6 pts) | 1 | 0 | missing: tier numbers read from a garbled page layout | BOOK |
+| Bonus: per power colour in one row, powerless counts as white | 1 | 0 | missing: points per colour not clear in the text | BOOK |
+| Bonus: columns holding 3 different power colours | 1 | 0 | missing: points per column not clear in the text | BOOK |
+| Fifth bonus card | not public | 0 | not public: searched the rule book text: its condition could not be told apart | BOOK |
+| How many birds carry each new power | not public | 0 | not public: rule book names example species only; no card table searched out | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Round end | adds: New round-end power colour (teal), used after the last turn of a round and before the goal is scored | missing |  |
+| Round end order | adds: Round-end powers resolve in player order from the round starter; one owner picks the order of their own | missing |  |
+| Between-turns powers react to other players | exception: Round-end powers never trigger between-turns powers | missing |  |
+| Cubes move to the left end and are removed at round end | replaces: Action cubes stay in their rows until round end because some powers count them | missing |  |
+| Either goal side may be chosen | exception: Friendly goal side is not recommended: some new goals do not work with it | missing |  |
+| Set-up | adds: New birds, bonus cards, goals, eggs and food are shuffled in; no other set-up change; 4 goals still drawn | missing |  |
+| One deck | adds: New birds alone are enough for a game of 1 to 3 | missing |  |
+| Food cost is paid from the supply | exception: Some costs carry a mark: when played you may tuck hand cards instead of paying each food; counts as a tuck and as a successful hunt | missing |  |
+| Birds go on the leftmost empty space | adds: Hunter may be placed on top of your own bird instead of paying (no food, no eggs); covered bird becomes a tucked card, its eggs are lost, its tucks stay | missing |  |
+| One bird per space | exception: Wide bird lies sideways over 2 spaces and pays the lower egg cost; next bird goes to the right; in column 5 it is played normally without this | missing |  |
+| Goal counting | adds: Sideways bird is one bird for bird-count goals but fills two spaces for full-column goals | missing |  |
+| Each bird counts once | exception: Some birds count twice toward the round goal (bird counts only, not eggs, not bonus or final points) | missing |  |
+| One bird per action | adds: Play a second bird after discarding 1 named food; or at round end after using all 4 actions; a when-played or round-end power of that bird fires | missing |  |
+| Bonus card powers draw 2 keep 1 | adds: Draw a new bonus card then gain food, lay an egg or draw a card; or draw 3 keep 1 | missing |  |
+| Supplies are your own | adds: Steal 1 food from another player (keep or store it); the victim takes 1 die from the feeder | missing |  |
+| Food powers | adds: Take any die and get a supply food; reset the feeder then gain; take all of one food; gain a food type already gained this turn | missing |  |
+| Pink powers | adds: Between turns: take a named die at the end of a rival's gain-food turn | missing |  |
+| Stored food cannot be spent | exception: Store supply food on several chosen birds; some stored food may be spent later and does not count as supply for goals | missing |  |
+| Food powers | adds: Round end: reset feeder and take all of a food; store food per unit a chosen player holds | missing |  |
+| Egg powers | adds: Eggs: per cubes of another player on a row; per other bird of yours; on each bird of an egg-free row; on each bird in this column; pay food for 2 eggs; dice roll for an egg | missing |  |
+| One nest type per bird | adds: Some birds' nests count as two named types | missing |  |
+| Draw powers | adds: Cards: discard the whole tray, refill and draw 1; draw a tray card that lives in a named habitat; you draw 2 and others 1 from deck | missing |  |
+| Draw powers | adds: Draw 1 per empty space in this row, keep 1 at end of turn; kept apart and unusable that turn | missing |  |
+| Flock powers | adds: Tucks: behind several chosen birds; behind 1-3 birds of a row then draw 1; up to 3 at round end drawing as many; draw 2 tuck 1 keep 1; discard up to 5 food to tuck as many | missing |  |
+| Flock powers | adds: Round end: tuck per cubes a chosen player has on a row and draw as many | missing |  |
+| Pink triggers | adds: Between turns: react to any rival tuck by tucking from deck, or from hand and drawing at end of turn | missing |  |
+| A dice hunt stores at most 1 | adds: Hunt: roll the dice outside the feeder and store as many fish as show | missing |  |
+| Solo rival set-up | adds: Solo: two solo-only bonus cards and two new goal-count cards | missing |  |
+| Solo rival has no food | exception: Solo: stealing works only if the rival has a cube on the current goal; round-end "another player" counts equal its goal cubes | missing |  |
+| Base word lists | adds: Name-word bonus cards gain words (place, body and colour words of the new birds) | missing |  |
+| Round end order | combination: With x2: round-end powers come first, then unused nectar is thrown away, then the goal | missing |  |
+
+### Southern Isles (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 95 | 0 | missing | BOOK |
+| Bonus cards | 5 | 0 | missing | BOOK |
+| Goal tiles, two-sided | 4 | 0 | missing | BOOK |
+| New player mats (replace the old ones) | 5 | 0 | missing | BOOK |
+| New food dice (replace all 5) | 5 | 0 | missing | BOOK |
+| Nectar tokens | 69 | 0 | missing | BOOK |
+| Egg pieces, new colour | 15 | 0 | missing | BOOK |
+| Solo rival cards | 7 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | BOOK |
+| Score pad | 1 | 0 | missing | BOOK |
+| Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8) | 1 | 0 | missing | BOOK |
+| Bonus: columns with matching nests (pair 1, trio 3) | 1 | 0 | missing | BOOK |
+| Bonus: run of rising or falling wing widths in one row, one card per row (3 birds 3, 4 birds 5, 5 birds 8) | 3 | 0 | missing: numbers read from a garbled layout | BOOK |
+| Goals: beak left, beak right, cubes on play-a-bird, no goal | 4 | 0 | missing | BOOK |
+| Goals: named food symbols in bird costs (the other sides) | not public | 0 | not public: the food pairs are pictures in the rule book; text does not name them | BOOK |
+| Die faces of the new dice | not public | 0 | not public: searched the rule book text; faces are pictures | BOOK |
+| Row yields and trades on the new mats | not public | 0 | not public: searched the rule book text; numbers are pictures (only the reset option in columns 2 and 4 is written) | BOOK |
+| How many birds carry each new power | not public | 0 | not public: rule book names example species only | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 5 food types | adds: Nectar is a sixth food; new dice include it | missing |  |
+| Set-up | adds: Set-up: new dice and mats, nectar to supply; after keeping the usual 5 items every player also gets 1 nectar | missing |  |
+| Food must match | adds: Nectar is wild for playing birds, "any food" abilities and row trades | missing |  |
+| Nectar is wild | exception: Nectar is not wild where a power names a food | missing |  |
+| Any food | exception: The any-food symbol always includes nectar; two ravens may be removed if too strong | missing |  |
+| 2 for 1 when playing | adds: Some birds cost nectar; 2 other food may pay for it | missing |  |
+| 2 for 1 trade | exception: Nectar cannot be traded 2 for 1 away | missing |  |
+| Spent food returns to the supply | adds: Spent nectar goes to the spent space of the row where it was used (not nectar that never entered your supply) | missing |  |
+| No limit and no decay | exception: Unused nectar in your supply is thrown away at every round end; cached and spent nectar stay | missing |  |
+| Final score | adds: Game end: per row most spent nectar 5 points, second 2; at least 1 needed; ties split rounded down | missing |  |
+| Base player mats | replaces: New mats: forest and wetland columns 2 and 4 let you pay 1 food to reset the feeder or the tray, before taking | missing |  |
+| Base player mats | adds: New mats may be used without the rest of this box | missing |  |
+| Game ends after round 4 goal | adds: Game-end powers (yellow) fire once after round 4 is fully done, in any order, no between-turns triggers | missing |  |
+| Wing width numbers | exception: Flightless birds: wing width is wild for hunts and wing width bonus cards | missing |  |
+| Bird positions | adds: "Adjacent" means directly left, right, above or below | missing |  |
+| 8,7,6,5 actions | exception: No-goal tile: nothing is scored and the cube is kept, so later rounds have one more turn | missing |  |
+| Food powers | adds: Shared powers: all gain food (you extra); all may give an egg for nectar; you and one rival gain the same | missing |  |
+| Food powers | adds: Spend food for nectar or supply food; copy the neighbour's food by taking it from supply; take all seed and deal half out | missing |  |
+| Feeder reset only when empty or one face | adds: Reset the feeder first, then take or store food (several hunters and one-of-three choices) | missing |  |
+| Food powers | adds: When played: reset the feeder and gain 1 of each type shown | missing |  |
+| Draw powers | adds: Cards: give a rival an egg to draw 2; both draw; draw 2 give 1; discard eggs to draw as many; draw a tray bird of a nest type after resetting or refilling | missing |  |
+| Egg powers | adds: Eggs: both lay; discard food for up to 2 or for as many eggs; lay on an adjacent bird; lay on each bird of a row, nest type or wing width class | missing |  |
+| Pink powers | adds: Between turns: lay on a small bird or on itself when a rival lays eggs; take food when a rival gains food | missing |  |
+| Flock powers | adds: Tucks: rival resets the feeder so you tuck 2; pay food to tuck; tuck then others gain or lay; tuck smallest tray bird; turn eggs into double tucks; tuck behind each bird of a row | missing |  |
+| Discards stay unused until the deck is empty | adds: Peek at 3 cards or draw 2 from the shuffled discard pile and keep or tuck | missing |  |
+| Hunt powers | adds: New hunts: by food in cost, by habitat, by wing width over or under a limit, 5 discarded cards counted for fish | missing |  |
+| Draw 2 keep 1 | adds: Bonus powers: swap a bonus card, draw many keep 1 or 2, take from discarded bonus cards | missing |  |
+| Repeat powers use your own row | adds: Copy a brown power from the neighbour's row | missing |  |
+| Supplies are your own | adds: Give a rival food to lay 2 eggs or take 2 food | missing |  |
+| Birds go on empty spaces | adds: When played: replace one of your birds (no egg cost) and gain eggs and food | missing |  |
+| One bird per action | adds: Play another bird with a food discount or ignoring eggs; at game end play one more bird | missing |  |
+| Final score | adds: Game end: store food from supply, discard eggs across a row and column to store food | missing |  |
+| Base word lists | adds: Name-word bonus cards gain new words | missing |  |
+| Solo rival | adds: Solo gets 7 extra cards and its own rules | missing: the solo rule book was over the download limit and not read |  |
+| Round end order | combination: With x1: round-end powers, discard nectar, score goal, remove cubes, new tray, then game-end powers or pass first player | missing |  |
+| One deck | combination: Old decks mix with this one or any two decks may be chosen; all are balanced for base bonus cards | missing |  |
+
+### Eastern birds, pairs and big table (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards | 90 | 0 | missing | LIST |
+| Bonus cards (3 are reprints of the base name-word cards; one source says 13) | 14 | 0 | missing | LIST |
+| Pair map with big-table goal board on the back | 1 | 0 | missing | LIST |
+| Pair-mode goal tiles | 6 | 0 | missing | LIST |
+| Pair-mode map tokens (15 each) | 30 | 0 | missing | LIST |
+| Big-table turn dial | 1 | 0 | missing | LIST |
+| Food dice | 5 | 0 | missing | LIST |
+| Dice feeder | 1 | 0 | missing | LIST |
+| Card tray | 1 | 0 | missing | LIST |
+| Player mats | 2 | 0 | missing | LIST |
+| Action cubes | 16 | 0 | missing | LIST |
+| Egg pieces | 30 | 0 | missing | LIST |
+| Food tokens | 81 | 0 | missing | LIST |
+| First player token | 1 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | LIST |
+| Score pad | 1 | 0 | missing | LIST |
+| Pair-mode learner guides | 2 | 0 | missing | LIST |
+| Solo rival cards | 10 | 0 | missing | BOOK |
+| Solo-only pair-mode card | 1 | 0 | missing | BOOK |
+| Solo-only bonus cards | 2 | 0 | missing | BOOK |
+| Solo summary cards | 3 | 0 | missing | BOOK |
+| Solo tracker cards (round and map) | 2 | 0 | missing | BOOK |
+| The pair-mode goals and map spaces | not public | 0 | not public: searched the online rule page and the publisher FAQ: not listed | LIST |
+| New bonus card conditions and how many birds carry each power | not public | 0 | not public: appendix not found; online rule page lists none | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base box needed | adds: This box plays alone for 1-2, or mixes with base and other boxes | missing |  |
+| Set-up goal tiles | replaces: Pair mode (exactly 2): 4 of 6 pair goals replace the 4 goal tiles | missing |  |
+| Play a bird | adds: Pair mode: each player covers the 15 bird spaces with map tokens; playing a bird places one on a free map space | missing |  |
+| Play a bird | adds: Map space must match the row's region and one of: nest type (wild nest fits), a food actually spent (2-for-1 counts as the food needed), wing width 50 cm or more / under 50 | missing |  |
+| Feeder and tray resets | adds: One token per space; if you cannot or will not place, use the reset space; later you may take it back to reset tray or feeder | missing |  |
+| Gains come from actions | adds: Some spaces give an egg, a card or a die when used | missing |  |
+| Place goals | replaces: Pair goals: only the leader scores; second scores 0 and takes the first-player token next round; on a tie both score and the token goes to the one without it | missing |  |
+| Final score | adds: Game end: 1 point per token in your largest connected group on the map | missing |  |
+| One token per bird | combination: With x1: double-counting birds place 2 tokens on different spaces | missing |  |
+| Sets mix freely | exception: Pair goals are only for pair mode; any birds and bonus cards may be used with it; pair mode is optional at 2 | missing |  |
+| 1-5 players | adds: Big table (6-7): two groups (3+3 or 3+4), fixed for the game, seats set by the dial | missing |  |
+| One deck, tray, feeder | replaces: Each group has its own half deck, tray and feeder with 5 dice (with x2: 2 new dice and 3 old per feeder) | missing |  |
+| Turns clockwise | replaces: Two players take turns at once; the dial moves when both finish | missing |  |
+| Two active players | exception: 7 players: in rounds 2 and 4 one player takes a last turn alone, and paired turns resolve one after the other | missing |  |
+| Pink powers | exception: Pink powers never fire for an active player but any active player can trigger them | missing |  |
+| All players | exception: All-player powers affect the whole table, the other active player after their turn; dice and tray powers only your group | missing |  |
+| Goal ties skip places | replaces: One bonus deck without the person-name card; shared goal board on the back of the map; goal ties are friendly (next place still paid) | missing |  |
+| Big-table goal board points |  | not public: picture on the board; not in the online rule page |  |
+| Base word cards | replaces: Name-word bonus cards are reprinted with fuller text; leave out the base person-name card when mixing | missing |  |
+| Power kinds | adds: New power shapes: players may pay, discard, tuck or store to join your power; give a card to draw; others keep a drawn card only if it matches; borrow another player's bonus cards or a power from a tray bird | missing |  |
+| Solo rival | adds: Solo: rival plays both board types, places pair tokens by map order, gets tokens when your power gives it something; at end 1 egg per 5/4/3 tokens by level | missing |  |
+| Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | missing |  |
+| Unused nectar is discarded | combination: With x2: nectar may be stored where a bird stores any food and is not thrown away | missing |  |
+
+### Guest painters pack (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Alternate-art bird cards (same rules as existing birds) | 255 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Card art | replaces: Only the pictures change; each card plays exactly like the bird it shows | missing: our pictures are our own, so this box may stay out |  |
+
+### Six region promo packs (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Region promo packs | 6 | 0 | missing | LIST |
+| New birds (25 per pack) | 150 | 0 | missing | LIST |
+| Clarification cards (2-3 per pack) | not public | 0 | not public: exact number per pack not listed | FORUM |
+| Powers and numbers on the 150 birds | not public | 0 | not public: searched store pages and one review; no card list | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One deck | adds: Each pack is shuffled into the bird deck; bonus cards and set-up unchanged | missing |  |
+| Hunt powers | adds: Discard the top card and store food if its cost holds that food | missing |  |
+| Bonus cards score at game end | adds: When played: draw and discard 3 bonus cards; one may be scored at once as stored seed equal to its points | missing |  |
+| Birds are played from hand | adds: When played: play another bird in the row from the tray | missing |  |
+| One action per turn | adds: A power runs the whole row action of its habitat again, brown powers included | missing |  |
+| Bonus cards are yours | adds: When played: draw 2 bonus cards, then everyone passes one to the left | missing |  |
+| Discards are dead | adds: Some birds use the bird and bonus discard piles; one tucks a brown bird and uses it at once | missing |  |
+| Whether a "fruit or nectar" cost must be paid with nectar when nectar is in play |  | not public: open question in a review; no official ruling found |  |
+
+### Southern Garden hummingbirds (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bird cards (89 of them work without the small birds) | 111 | 0 | missing | BOOK |
+| Hummingbird mini cards | 40 | 0 | missing | LIST |
+| Shared garden board | 1 | 0 | missing | LIST |
+| Player mat overlays | 5 | 0 | missing | LIST |
+| Hummingbird track boards | 5 | 0 | missing | LIST |
+| Track tokens | 25 | 0 | missing | LIST |
+| Bonus cards | 8 | 0 | missing | LIST |
+| Goal tiles, two-sided | 5 | 0 | missing | LIST |
+| Egg pieces | 15 | 0 | missing | LIST |
+| Solo hummingbird cards | 12 | 0 | missing | LIST |
+| Solo summary cards | 2 | 0 | missing | LIST |
+| Solo bonus card | 1 | 0 | missing | LIST |
+| Solo tracker card | 1 | 0 | missing | LIST |
+| Solo scoring cards | 2 | 0 | missing | LIST |
+| Reference tile | 1 | 0 | missing | LIST |
+| Score pad | 1 | 0 | missing | LIST |
+| Extra nectar tokens | not public | 0 | not public: listed without a number | LIST |
+| Card lists: benefits on the small cards, bonus and goal conditions, bird powers | not public | 0 | not public: searched store page, publisher page and five reviews; the rule book download is a 7 GB archive that did not reach it | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base box | adds: Needs the base box, or x3 alone | missing |  |
+| Set-up | adds: Set-up: 5 small birds face up in the garden; small birds gained in set-up give no benefit | missing |  |
+| Player mat | adds: Each player takes a track board (5 family tracks) and a mat overlay with 1 extra space per habitat | missing |  |
+| Turn ends when the cube reaches the left end | adds: After the row and its powers you must attract (space empty) or release (space full) a small bird | missing |  |
+| Row rewards | adds: Attract: put a garden bird on the space and take its benefit (card, nectar, egg) or a track step | missing |  |
+| Row rewards | adds: Release: return the bird to an empty garden space or on top of another; advance the track of the returned bird or of the covered one | missing |  |
+| Row rewards | adds: Passing a mark on a track grants one more attract or release, every time it is passed going up; never going down | missing: from the publisher page |  |
+| Tracks | adds: A full track passes further steps to another track | missing |  |
+| Powers act on the used row | adds: Card powers that attract or release may target any row | missing: from the publisher page |  |
+| Tray refill | adds: Garden refills at the end of each turn and is fully replaced at round end | missing |  |
+| Final score | adds: Game end: each track scores where its token stands (from -3 to 10) | missing |  |
+| Track lengths, start spot and point steps, round-end bonus on the track board |  | not public: picture on the board; reviews give only the range |  |
+| Only mat birds count | adds: Small birds are birds for goals and bonus cards such as beak direction | missing |  |
+| Empty spaces | exception: Empty small-bird spaces count for powers about empty spaces but not for "leftmost empty space" | missing: from the publisher page |  |
+| 5 columns | exception: Full-column goals count the small-bird column | missing: from the publisher page |  |
+| Food types | adds: Nectar is wild food here; no majority points for spent nectar and no nectar dice | missing |  |
+| 8,7,6,5 actions | removes: Optional: everyone gives up 1 action cube to keep the game short | missing: from the publisher page |  |
+| One deck | adds: The box can be played without the small-bird part; birds that need it are discarded and redrawn | missing: from the publisher page |  |
+| Pair map and big table | combination: With x3: attracting gives no pair-map token; the 6-7 player mode is not supported | missing: from the publisher page |  |
+| Final score | combination: With x2: both nectar rules meet; no score pad covers both | missing |  |
+| Solo rival | adds: Solo adds 12 small cards that act only on the small birds | missing |  |
+
+### Learner pack (not public, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Learner bird cards | 10 | 0 | missing | LIST |
+| Learner guides | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| First game | adds: Guides walk new players through the first 4 turns of round 1; the 10 birds join the deck afterwards | missing: our coached first game covers the lesson |  |

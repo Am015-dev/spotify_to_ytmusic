@@ -1,0 +1,4545 @@
+{
+ "x4": {
+  "cards": [
+   {
+    "id": "h01",
+    "x": "x4",
+    "name": "Blueprint Copy Shop",
+    "type": "auto",
+    "cost": 7,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "room|papers@0,1.3|stall@34,.6",
+    "text": "Draw 1 card. Worth 1 point."
+   },
+   {
+    "id": "h02",
+    "x": "x4",
+    "name": "Brick Press Yard",
+    "type": "auto",
+    "cost": 10,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "dusk|crates@-6,1.1|kiln@34,.7",
+    "text": "+1 steel production. Worth 1 point."
+   },
+   {
+    "id": "h03",
+    "x": "x4",
+    "name": "Quiet Side Radio Town",
+    "type": "auto",
+    "cost": 12,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     }
+    ],
+    "req": {
+     "tags": {
+      "earth": 2
+     }
+    },
+    "pic": "space|moon@0,2.2,-8|dish@-10,.7,26;domes@24,.6,26",
+    "text": "+4 credit production."
+   },
+   {
+    "id": "h04",
+    "x": "x4",
+    "name": "Old Bones Expedition",
+    "type": "event",
+    "cost": 9,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ],
+    "req": {
+     "oxy": {
+      "max": 4
+     }
+    },
+    "vp": 1,
+    "pic": "dusk|canyon@0,1|drill@-20,.6;lens@28,.7",
+    "text": "Draw 2 cards. Worth 1 point."
+   },
+   {
+    "id": "h05",
+    "x": "x4",
+    "name": "Any Desk Institute",
+    "type": "auto",
+    "cost": 4,
+    "tags": [
+     "wild"
+    ],
+    "play": [],
+    "pic": "day|hall@0,1.1|flags@0,1,18",
+    "text": "No effect of its own."
+   },
+   {
+    "id": "h06",
+    "x": "x4",
+    "name": "Ember Rim Burrow",
+    "type": "auto",
+    "cost": 15,
+    "tags": [
+     "building",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "volcanicAny"
+     }
+    ],
+    "pic": "night|volcano@-12,1.2|domes@28,.7",
+    "text": "-1 energy production. +2 credit production. Place a city on a volcano, even beside other cities."
+   },
+   {
+    "id": "h07",
+    "x": "x4",
+    "name": "Nitrogen Crumbs",
+    "type": "active",
+    "cost": 2,
+    "tags": [
+     "microbe"
+    ],
+    "play": [],
+    "req": {
+     "temp": {
+      "max": -20
+     }
+    },
+    "res": "microbe",
+    "effect": [
+     {
+      "e": "pays",
+      "tag": "plant",
+      "n": 2
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "pic": "ice|cells@-8,1.1|sprout@32,.8",
+    "text": "When you pay for a card with a plant tag, each microbe here is worth 2 credits. Action: add 1 microbe to this card."
+   }
+  ],
+  "corps": [
+   {
+    "id": "hf1",
+    "x": "x4",
+    "name": "Gantry and Daughters",
+    "tags": [
+     "building"
+    ],
+    "mc": 44,
+    "flavor": "We build it, then we ask what it is.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 3
+     }
+    ],
+    "effect": [
+     {
+      "e": "disc",
+      "n": 2,
+      "tag": "building"
+     }
+    ],
+    "pic": "dusk|crane@0,1.1|crates@-36,.6",
+    "text": "Start: +3 credit production. Your building cards cost 2 less."
+   },
+   {
+    "id": "hf2",
+    "x": "x4",
+    "name": "Longline Relay",
+    "tags": [
+     "space",
+     "earth"
+    ],
+    "mc": 38,
+    "flavor": "We heard that. We hear everything.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "earth",
+      "do": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|sat@10,.9,30|globe@-32,.8,20",
+    "text": "Start: +1 titanium production. Draw 1 card. Each time you play an earth tag: draw 1 card."
+   },
+   {
+    "id": "hf3",
+    "x": "x4",
+    "name": "Patchwork Union",
+    "tags": [],
+    "mc": 47,
+    "flavor": "Mend the weakest seam first.",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 4
+       }
+      ],
+      "do": [
+       {
+        "op": "lowprod",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "day|net@0,1|people@0,.7",
+    "text": "Action: pay 4 credits to get +1 to the lowest of your productions."
+   },
+   {
+    "id": "hf4",
+    "x": "x4",
+    "name": "Juniper Fund",
+    "tags": [
+     "earth"
+    ],
+    "mc": 37,
+    "flavor": "Small seeds, long patience.",
+    "first": [
+     {
+      "op": "openers",
+      "n": 3
+     }
+    ],
+    "effect": [
+     {
+      "e": "disc",
+      "n": 2,
+      "tag": "science"
+     }
+    ],
+    "pic": "green|sprout@-14,1.3|coins@26,.9",
+    "text": "Your first action: draw 3 head starts, play 1, drop the others. Your science cards cost 2 less."
+   },
+   {
+    "id": "hf5",
+    "x": "x4",
+    "name": "Goodname House",
+    "tags": [
+     "earth"
+    ],
+    "mc": 48,
+    "flavor": "A good name is worth more than ore.",
+    "first": [
+     {
+      "op": "freeprize"
+     }
+    ],
+    "effect": [
+     {
+      "e": "onVP",
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "pic": "room|statue@0,1.2|flags@0,1,20",
+    "text": "Your first action: fund a prize for free. Each time you play a card worth 0 or more printed points: gain 3 credits."
+   }
+  ],
+  "openers": [
+   {
+    "id": "o01",
+    "x": "x4",
+    "name": "Rich Uncle on the Line",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     },
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 3
+     }
+    ],
+    "pic": "room|phone@-12,1.2|coins@28,1",
+    "text": "+4 credit production. Gain 3 credits."
+   },
+   {
+    "id": "o02",
+    "x": "x4",
+    "name": "Glass Walls Everywhere",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 2
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -1
+     }
+    ],
+    "pic": "green|greenhouse@0,1.2|",
+    "text": "+2 plant production. -1 credit production."
+   },
+   {
+    "id": "o03",
+    "x": "x4",
+    "name": "First Pipe to the Shore",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "power"
+    ],
+    "play": [
+     {
+      "op": "ocean",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 2
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 3
+     }
+    ],
+    "pic": "sea|pump@0,1.2|",
+    "text": "Place an ocean. +2 energy production. Pay 3 credits."
+   },
+   {
+    "id": "o04",
+    "x": "x4",
+    "name": "Warm Cellar",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "heat",
+      "n": 2
+     }
+    ],
+    "pic": "room|kettle@-14,1|cask@24,.9",
+    "text": "+1 steel production. +2 heat production. Gain 2 heat."
+   },
+   {
+    "id": "o05",
+    "x": "x4",
+    "name": "Garden Shaft",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     }
+    ],
+    "pic": "night|domes@0,1.1|sprout@0,.8",
+    "text": "+1 plant production. Place a city."
+   },
+   {
+    "id": "o06",
+    "x": "x4",
+    "name": "Living Cupboard",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "microbe"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 2
+     }
+    ],
+    "pic": "room|shelf@0,1.2|cells@28,.6",
+    "text": "+1 energy production. +1 plant production. Gain 2 plants."
+   },
+   {
+    "id": "o07",
+    "x": "x4",
+    "name": "Wall of Batteries",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "power"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 3
+     }
+    ],
+    "pic": "night|battery@0,1.4|",
+    "text": "+3 energy production."
+   },
+   {
+    "id": "o08",
+    "x": "x4",
+    "name": "Tents at the Landing",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     }
+    ],
+    "pic": "dusk|tents@0,1.2|rocket@38,.6",
+    "text": "+2 credit production. Place a city."
+   },
+   {
+    "id": "o09",
+    "x": "x4",
+    "name": "Red Sand Foundry Loan",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 4
+     }
+    ],
+    "pic": "dusk|anvil@0,1.4|",
+    "text": "+2 steel production. Gain 4 steel."
+   },
+   {
+    "id": "o10",
+    "x": "x4",
+    "name": "Handshake at Home",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 3
+     },
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "pic": "day|hands@0,1.2|flags@0,1,20",
+    "text": "+3 rating. Draw 1 card."
+   },
+   {
+    "id": "o11",
+    "x": "x4",
+    "name": "Shared Kitchen Farm",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     }
+    ],
+    "pic": "green|rows@0,1.1|kettle@30,.6",
+    "text": "+2 credit production. +1 plant production."
+   },
+   {
+    "id": "o12",
+    "x": "x4",
+    "name": "Borrowed Fortune",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 6
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 6
+     }
+    ],
+    "pic": "night|bank@0,1.2|",
+    "text": "+6 credit production. Pay 6 credits."
+   },
+   {
+    "id": "o13",
+    "x": "x4",
+    "name": "Sea of Signatures",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 21
+     }
+    ],
+    "pic": "room|stamp@-14,1.1|papers@28,.9",
+    "text": "Gain 21 credits."
+   },
+   {
+    "id": "o14",
+    "x": "x4",
+    "name": "Moss on Every Boot",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "tr",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 5
+     }
+    ],
+    "pic": "green|moss@0,1.3|",
+    "text": "+1 plant production. +1 rating. Gain 5 credits."
+   },
+   {
+    "id": "o15",
+    "x": "x4",
+    "name": "Breathing Rock Plant",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "oxy",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 5
+     }
+    ],
+    "pic": "teal|vents@-12,1.1|fan@28,.8",
+    "text": "Raise oxygen 2 steps. Gain 5 steel."
+   },
+   {
+    "id": "o16",
+    "x": "x4",
+    "name": "Spare Reactor",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "power"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 4
+     }
+    ],
+    "pic": "night|reactor@0,1.2|",
+    "text": "+2 energy production. Gain 4 steel."
+   },
+   {
+    "id": "o17",
+    "x": "x4",
+    "name": "Three Full Holds",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 3
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 8
+     },
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 3
+     }
+    ],
+    "pic": "space|shuttle@0,1.1,24|crates@0,.7",
+    "text": "Gain 3 titanium. Gain 8 steel. Gain 3 plants."
+   },
+   {
+    "id": "o18",
+    "x": "x4",
+    "name": "Two Springs",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "ocean",
+      "n": 2
+     }
+    ],
+    "pic": "sea|geyser@-24,.9|geyser@24,1.1",
+    "text": "Place 2 oceans."
+   },
+   {
+    "id": "o19",
+    "x": "x4",
+    "name": "Night Shift Lab",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 3
+     }
+    ],
+    "pic": "night|tubes@0,1.3|",
+    "text": "+1 plant production. Draw 3 cards."
+   },
+   {
+    "id": "o20",
+    "x": "x4",
+    "name": "Dozer Pool",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 6
+     }
+    ],
+    "pic": "dusk|truck@0,1.3|",
+    "text": "+1 energy production. +1 steel production. Gain 6 credits."
+   },
+   {
+    "id": "o21",
+    "x": "x4",
+    "name": "Ring Watchers",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "jovian",
+     "science"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "pic": "space|ringed@16,1.2,30|telescope@-24,.9",
+    "text": "+1 titanium production. Draw 1 card."
+   },
+   {
+    "id": "o22",
+    "x": "x4",
+    "name": "Warm Ditch",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 2
+     },
+     {
+      "op": "ocean",
+      "n": 1
+     }
+    ],
+    "pic": "dusk|wave@0,1.1|vents@30,.6",
+    "text": "+2 heat production. Place an ocean."
+   },
+   {
+    "id": "o23",
+    "x": "x4",
+    "name": "Sun, Moss and Pipes",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -1
+     }
+    ],
+    "pic": "green|panels@0,1.1|moss@30,.5",
+    "text": "+1 plant production. +1 energy production. +1 heat production. -1 credit production."
+   },
+   {
+    "id": "o24",
+    "x": "x4",
+    "name": "Far Yard Lease",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "jovian"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 2
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 5
+     }
+    ],
+    "pic": "space|giant@20,1,30|port@-20,.8",
+    "text": "+2 titanium production. Pay 5 credits."
+   },
+   {
+    "id": "o25",
+    "x": "x4",
+    "name": "One Big Stone",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "temp",
+      "n": 3
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 5
+     }
+    ],
+    "pic": "space|comet@0,1.4,14|",
+    "text": "Raise the temperature 3 steps. Pay 5 credits."
+   },
+   {
+    "id": "o26",
+    "x": "x4",
+    "name": "A Bit of Everything",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     }
+    ],
+    "pic": "dusk|cart@-20,1|coins@24,1",
+    "text": "+1 credit production. +1 steel production. +1 titanium production."
+   },
+   {
+    "id": "o27",
+    "x": "x4",
+    "name": "Quick Money",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 30
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -2
+     }
+    ],
+    "pic": "room|coins@0,1.6|",
+    "text": "Gain 30 credits. -2 credit production."
+   },
+   {
+    "id": "o28",
+    "x": "x4",
+    "name": "Hot Spring Rights",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 3
+     },
+     {
+      "op": "gain",
+      "r": "heat",
+      "n": 3
+     }
+    ],
+    "pic": "dusk|geyser@0,1.3|",
+    "text": "+3 heat production. Gain 3 heat."
+   },
+   {
+    "id": "o29",
+    "x": "x4",
+    "name": "Split Boulder",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "temp",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 4
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 4
+     }
+    ],
+    "pic": "dusk|meteors@0,1|crater@0,.9",
+    "text": "Raise the temperature 1 step. Gain 4 titanium. Gain 4 steel."
+   },
+   {
+    "id": "o30",
+    "x": "x4",
+    "name": "Loaded Tug",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 4
+     }
+    ],
+    "pic": "space|shuttle@-8,1.2,24|",
+    "text": "+1 titanium production. Gain 4 titanium."
+   },
+   {
+    "id": "o31",
+    "x": "x4",
+    "name": "Hangar Keys",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 6
+     },
+     {
+      "op": "find",
+      "n": 2,
+      "tag": "space"
+     }
+    ],
+    "pic": "night|port@0,1.2|lock@34,.6",
+    "text": "Gain 6 titanium. Turn over cards until you find 2 with a space tag. Keep those, drop the rest."
+   },
+   {
+    "id": "o32",
+    "x": "x4",
+    "name": "Notebook of Plans",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "wild"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 3
+     }
+    ],
+    "pic": "room|book@0,1.4|",
+    "text": "+1 credit production. Draw 3 cards."
+   },
+   {
+    "id": "o33",
+    "x": "x4",
+    "name": "Odd Benefactor",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "playhand",
+      "disc": 25
+     }
+    ],
+    "pic": "room|curtain@0,1.1|",
+    "text": "Now play a card from your hand for 25 less."
+   },
+   {
+    "id": "o34",
+    "x": "x4",
+    "name": "Seed Vault Team",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant",
+     "microbe"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "playhand",
+      "slack": 99
+     }
+    ],
+    "pic": "ice|egg@0,1.1|seeds@30,.8",
+    "text": "+1 plant production. Now play a card from your hand and ignore what it needs from the planet."
+   },
+   {
+    "id": "o35",
+    "x": "x4",
+    "name": "First Lawn",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "tile",
+      "t": "greenery"
+     },
+     {
+      "op": "find",
+      "n": 2,
+      "tag": "plant"
+     }
+    ],
+    "pic": "green|grass@0,1.2|flag@30,.7",
+    "text": "Place a greenery. Turn over cards until you find 2 with a plant tag. Keep those, drop the rest."
+   }
+  ]
+ },
+ "x3": {
+  "cards": [
+   {
+    "id": "a01",
+    "x": "x3",
+    "name": "High Cloud Bazaar",
+    "type": "active",
+    "cost": 11,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "vp": 1,
+    "pic": "teal|stall@0,1.1,14|cloud@0,1",
+    "text": "Action: add 1 floater to any card of yours, or take 1 floater from here to draw 1 card. Worth 1 point."
+   },
+   {
+    "id": "a02",
+    "x": "x3",
+    "name": "Hot Air Parade",
+    "type": "event",
+    "cost": 7,
+    "tags": [],
+    "play": [
+     {
+      "op": "gainper",
+      "r": "mc",
+      "n": 1,
+      "per": "citiesAll"
+     }
+    ],
+    "req": {
+     "floaters": 5
+    },
+    "vp": 1,
+    "pic": "day|bags@0,1.2,12|flags@0,1",
+    "text": "Gain 1 credit per city in play. Worth 1 point."
+   },
+   {
+    "id": "a03",
+    "x": "x3",
+    "name": "Parachute Drop Upstairs",
+    "type": "event",
+    "cost": 13,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     },
+     {
+      "op": "addres",
+      "n": 3,
+      "to": "any",
+      "kind": "floater",
+      "tag": "Zohra",
+      "mine": 1
+     }
+    ],
+    "pic": "teal|chute@0,1.2,16|cloud@0,1",
+    "text": "Raise Zohra 1 step. Add 3 floaters to a Zohra card."
+   },
+   {
+    "id": "a04",
+    "x": "x3",
+    "name": "Lowland Listening Lab",
+    "type": "auto",
+    "cost": 10,
+    "tags": [
+     "Zohra",
+     "science"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 3
+     }
+    },
+    "vp": 2,
+    "pic": "room|radio@-10,1.1|flask@34,.8",
+    "text": "Draw 2 cards. Worth 2 points."
+   },
+   {
+    "id": "a05",
+    "x": "x3",
+    "name": "Borrowed Winds",
+    "type": "auto",
+    "cost": 22,
+    "tags": [
+     "jovian",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "choose",
+      "opts": [
+       [
+        {
+         "op": "temp",
+         "n": 2
+        }
+       ],
+       [
+        {
+         "op": "sister",
+         "n": 2
+        }
+       ]
+      ]
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "floater",
+      "mine": 1
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 3
+     }
+    },
+    "vp": 1,
+    "pic": "space|giant@24,1,30|wind@0,1,10",
+    "text": "Choose: raise the temperature 2 steps, or raise Zohra 2 steps. Add 2 floaters to any card of yours. Worth 1 point."
+   },
+   {
+    "id": "a06",
+    "x": "x3",
+    "name": "Stone for the Neighbour",
+    "type": "event",
+    "cost": 11,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     },
+     {
+      "op": "rres",
+      "r": "mc",
+      "n": 4,
+      "tag": "Zohra"
+     }
+    ],
+    "pic": "space|comet@-10,1.1,16|globe@36,.7,24",
+    "text": "Raise Zohra 1 step. You may remove up to 4 credits from a player with a Zohra tag."
+   },
+   {
+    "id": "a07",
+    "x": "x3",
+    "name": "Acid Proof Tailors",
+    "type": "auto",
+    "cost": 8,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "addres",
+      "n": 1,
+      "to": "any",
+      "tag": "Zohra",
+      "mine": 1
+     }
+    ],
+    "pic": "teal|mask@0,1.3|",
+    "text": "+2 credit production. Add 1 of its own kind to a Zohra card."
+   },
+   {
+    "id": "a08",
+    "x": "x3",
+    "name": "Morning Spire",
+    "type": "auto",
+    "cost": 15,
+    "tags": [
+     "space",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "offmap:v1"
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 4
+     }
+    },
+    "vp": 3,
+    "pic": "space|spindle@0,1,24|telescope@30,.6",
+    "text": "-1 energy production. +1 titanium production. Place a city on Morning Station, off the map. Worth 3 points."
+   },
+   {
+    "id": "a09",
+    "x": "x3",
+    "name": "Mirror Kites",
+    "type": "active",
+    "cost": 11,
+    "tags": [
+     "Zohra",
+     "power",
+     "space"
+    ],
+    "play": [],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "prod",
+        "r": "energy",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "teal|mirror@0,1,20|cloud@0,.9",
+    "text": "Action: add 1 floater to this card, or take 1 floater from here to get +1 energy production."
+   },
+   {
+    "id": "a10",
+    "x": "x3",
+    "name": "Ferry Balloons",
+    "type": "active",
+    "cost": 11,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [],
+    "res": "floater",
+    "effect": [
+     {
+      "e": "pays",
+      "tag": "Zohra",
+      "n": 3
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "other": 1,
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "pic": "teal|bags@0,1.1,16|port@0,.7",
+    "text": "When you pay for a card with a Zohra tag, each floater here is worth 3 credits. Action: add 1 floater to another card."
+   },
+   {
+    "id": "a11",
+    "x": "x3",
+    "name": "Cloud Sieve Fleet",
+    "type": "active",
+    "cost": 21,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [
+     {
+      "op": "addres",
+      "n": 3,
+      "to": "self"
+     }
+    ],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "sister",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "teal|bags@-14,1,18|fan@28,.8,10",
+    "text": "Add 3 floaters to this card. Action: add 1 floater to this card, or take 2 floaters from here to raise Zohra 1 step."
+   },
+   {
+    "id": "a12",
+    "x": "x3",
+    "name": "Acid Loving Specks",
+    "type": "active",
+    "cost": 3,
+    "tags": [
+     "Zohra",
+     "microbe"
+    ],
+    "play": [],
+    "req": {
+     "tags": {
+      "science": 2
+     }
+    },
+    "res": "microbe",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "microbe",
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 3
+    },
+    "pic": "teal|cells@0,1.3|",
+    "text": "Action: add 1 microbe to any card of yours. 1 point per 3 microbes here."
+   },
+   {
+    "id": "a13",
+    "x": "x3",
+    "name": "Paper Lantern Probes",
+    "type": "active",
+    "cost": 5,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [],
+    "req": {
+     "tags": {
+      "science": 2
+     }
+    },
+    "res": "floater",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 2
+    },
+    "pic": "night|lanterns@0,1.2,14|",
+    "text": "Action: pay 2 credits to add 1 floater to any card of yours. 1 point per 2 floaters here."
+   },
+   {
+    "id": "a14",
+    "x": "x3",
+    "name": "Glass Rain Exporters",
+    "type": "active",
+    "cost": 8,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "sister",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "teal|crates@-14,.9|rain@0,1.1",
+    "text": "Action: pay 2 credits to add 1 floater to this card, or take 2 floaters from here to raise Zohra 1 step."
+   },
+   {
+    "id": "a15",
+    "x": "x3",
+    "name": "Orchid Cellars",
+    "type": "auto",
+    "cost": 14,
+    "tags": [
+     "Zohra",
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "choose",
+      "opts": [
+       [
+        {
+         "op": "addres",
+         "n": 2,
+         "to": "any",
+         "kind": "microbe",
+         "tag": "Zohra",
+         "other": 1,
+         "mine": 1
+        }
+       ],
+       [
+        {
+         "op": "addres",
+         "n": 2,
+         "to": "any",
+         "kind": "animal",
+         "tag": "Zohra",
+         "other": 1,
+         "mine": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "req": {
+     "sister": {
+      "min": 10
+     }
+    },
+    "vp": 2,
+    "pic": "green|greenhouse@0,1.1|flowers@32,.7",
+    "text": "-1 energy production. +2 credit production. Choose: add 2 microbes to another Zohra card, or add 2 animals to another Zohra card. Worth 2 points."
+   },
+   {
+    "id": "a16",
+    "x": "x3",
+    "name": "Turn the Wind Around",
+    "type": "event",
+    "cost": 23,
+    "tags": [
+     "Zohra",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 3
+     }
+    ],
+    "pic": "storm|wind@0,1.3,8|mill@28,.8",
+    "text": "Raise Zohra 1 step. +3 heat production."
+   },
+   {
+    "id": "a17",
+    "x": "x3",
+    "name": "The Long Sunshade",
+    "type": "auto",
+    "cost": 27,
+    "tags": [
+     "Zohra",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 3
+     }
+    ],
+    "pic": "space|globe@0,1.6,20|curtain@0,.6,40",
+    "text": "Raise Zohra 3 steps."
+   },
+   {
+    "id": "a18",
+    "x": "x3",
+    "name": "Embassy Quarter",
+    "type": "auto",
+    "cost": 20,
+    "tags": [
+     "city",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -2
+     },
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "tags:Zohra,earth"
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     }
+    ],
+    "pic": "dusk|bank@-16,.9|flags@0,1,20;tower@34,.7",
+    "text": "-2 energy production. +1 credit production per Zohra and earth tag you have. Place a city."
+   },
+   {
+    "id": "a19",
+    "x": "x3",
+    "name": "Gift from the Giant",
+    "type": "event",
+    "cost": 11,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     },
+     {
+      "op": "addper",
+      "n": 1,
+      "per": "tag:jovian",
+      "kind": "floater",
+      "tag": "Zohra"
+     }
+    ],
+    "pic": "space|giant@-26,.8,34|bags@24,.8,16",
+    "text": "Raise Zohra 1 step. Add 1 floater per jovian tag you have to a Zohra card."
+   },
+   {
+    "id": "a20",
+    "x": "x3",
+    "name": "Slow Orbit Lab",
+    "type": "auto",
+    "cost": 17,
+    "tags": [
+     "jovian",
+     "science"
+    ],
+    "play": [
+     {
+      "op": "iftags",
+      "tag": "Zohra",
+      "n": 3,
+      "then": [
+       {
+        "op": "draw",
+        "n": 3
+       }
+      ],
+      "other": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "vp": 2,
+    "pic": "space|ringed@20,.9,34|atom@-22,.8,24",
+    "text": "Draw 1 card. With 3 Zohra tags: Draw 3 cards instead. Worth 2 points."
+   },
+   {
+    "id": "a21",
+    "x": "x3",
+    "name": "Heavy Lift Suits",
+    "type": "auto",
+    "cost": 5,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     }
+    ],
+    "req": {
+     "sister": {
+      "min": 8
+     }
+    },
+    "pic": "teal|people@0,1.1|crane@34,.6",
+    "text": "+1 titanium production."
+   },
+   {
+    "id": "a22",
+    "x": "x3",
+    "name": "Spray Rockets",
+    "type": "active",
+    "cost": 12,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "ti",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 2,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "sister",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "teal|rocket@0,1|cloud@0,1,8",
+    "text": "Action: pay 1 titanium to add 2 floaters to this card, or take 2 floaters from here to raise Zohra 1 step."
+   },
+   {
+    "id": "a23",
+    "x": "x3",
+    "name": "Kite Tenants",
+    "type": "active",
+    "cost": 4,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "prod",
+        "r": "mc",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "day|bags@-16,.8,20|coins@24,.9",
+    "text": "Action: add 1 floater to this card, or take 1 floater from here to get +1 credit production."
+   },
+   {
+    "id": "a24",
+    "x": "x3",
+    "name": "White Dust Metropolis",
+    "type": "auto",
+    "cost": 21,
+    "tags": [
+     "space",
+     "city",
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "tag:earth"
+     },
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "offmap:v2"
+     }
+    ],
+    "vp": 2,
+    "pic": "space|moon@0,2.3,-12|skyline@0,.8,22",
+    "text": "+1 credit production per earth tag you have. Place a city on White Dust Moon, off the map. Worth 2 points."
+   },
+   {
+    "id": "a25",
+    "x": "x3",
+    "name": "Lighter Than Trouble",
+    "type": "auto",
+    "cost": 8,
+    "tags": [],
+    "play": [],
+    "req": {
+     "tags": {
+      "Zohra": 1,
+      "earth": 1,
+      "jovian": 1
+     }
+    },
+    "vp": 2,
+    "pic": "day|chute@0,1.2,12|wind@0,1.1",
+    "text": "Worth 2 points."
+   },
+   {
+    "id": "a26",
+    "x": "x3",
+    "name": "Furnace Street",
+    "type": "active",
+    "cost": 18,
+    "tags": [
+     "Zohra",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "offmap:v3"
+     }
+    ],
+    "req": {
+     "sister": {
+      "min": 12
+     }
+    },
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "tag": "Zohra",
+        "other": 1,
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "vp": 3,
+    "pic": "dusk|kiln@-22,.9|skyline@18,.8;smoke@0,.5,30",
+    "text": "-1 energy production. Place a city on the Furnace Plain of Zohra, off the map. Action: add 1 of its own kind to another Zohra card. Worth 3 points."
+   },
+   {
+    "id": "a27",
+    "x": "x3",
+    "name": "Three World Smelter",
+    "type": "auto",
+    "cost": 5,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "Zohra": 1,
+      "earth": 1,
+      "jovian": 1
+     }
+    },
+    "pic": "dusk|ladle@0,1.2|globe@38,.4,40",
+    "text": "+2 steel production."
+   },
+   {
+    "id": "a28",
+    "x": "x3",
+    "name": "Sprinkler Towers",
+    "type": "auto",
+    "cost": 7,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     }
+    ],
+    "req": {
+     "sister": {
+      "min": 10
+     }
+    },
+    "pic": "teal|tower@-14,.9|rain@0,1.1",
+    "text": "Raise Zohra 1 step."
+   },
+   {
+    "id": "a29",
+    "x": "x3",
+    "name": "Wind Wall Agreement",
+    "type": "auto",
+    "cost": 11,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "Zohra": 1,
+      "earth": 1,
+      "jovian": 1
+     }
+    },
+    "pic": "storm|hands@0,1|net@0,.7,26",
+    "text": "+2 rating."
+   },
+   {
+    "id": "a30",
+    "x": "x3",
+    "name": "Giant Lens Array",
+    "type": "auto",
+    "cost": 26,
+    "tags": [
+     "Zohra",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 2
+     },
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 2
+     }
+    ],
+    "pic": "space|lens@-10,1.3|rays@20,1",
+    "text": "Raise Zohra 2 steps. +2 heat production."
+   },
+   {
+    "id": "a31",
+    "x": "x3",
+    "name": "Leftover Boulders Club",
+    "type": "active",
+    "cost": 6,
+    "tags": [
+     "space"
+    ],
+    "play": [],
+    "req": {
+     "sister": {
+      "max": 14
+     }
+    },
+    "res": "asteroid",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 6,
+        "pay": "ti"
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "sister",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|meteors@0,1.1,10|net@-24,.5,10",
+    "text": "Action: pay 6 credits (titanium counts too) to add 1 asteroid to this card, or take 1 asteroid from here to raise Zohra 1 step."
+   },
+   {
+    "id": "a32",
+    "x": "x3",
+    "name": "Two Harbour Line",
+    "type": "auto",
+    "cost": 7,
+    "tags": [
+     "Zohra",
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 3
+     }
+    ],
+    "req": {
+     "tags": {
+      "Zohra": 1,
+      "earth": 1
+     }
+    },
+    "pic": "sea|port@-18,.9|shuttle@22,.8,26",
+    "text": "+3 credit production."
+   },
+   {
+    "id": "a33",
+    "x": "x3",
+    "name": "Festival of Neighbours",
+    "type": "auto",
+    "cost": 7,
+    "tags": [],
+    "play": [
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "Zohra": 1,
+      "earth": 1,
+      "jovian": 1
+     }
+    },
+    "vp": 1,
+    "pic": "night|fireworks@0,1.1|people@0,.7",
+    "text": "Draw 2 cards. Worth 1 point."
+   },
+   {
+    "id": "a34",
+    "x": "x3",
+    "name": "Turning Stone",
+    "type": "event",
+    "cost": 16,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 2
+     }
+    ],
+    "req": {
+     "sister": {
+      "max": 10
+     }
+    },
+    "pic": "space|comet@0,1.3,14|wheel@-34,.4,20",
+    "text": "Raise Zohra 2 steps."
+   },
+   {
+    "id": "a35",
+    "x": "x3",
+    "name": "Everybody Reads Along",
+    "type": "auto",
+    "cost": 9,
+    "tags": [
+     "earth",
+     "science"
+    ],
+    "play": [
+     {
+      "op": "drop",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 3
+     },
+     {
+      "op": "rdraw",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "room|book@-16,1.1|people@24,.8",
+    "text": "Drop a card from your hand. Draw 3 cards. Each rival draws 1 card. Worth 1 point."
+   },
+   {
+    "id": "a36",
+    "x": "x3",
+    "name": "Cloudtop Harbour",
+    "type": "active",
+    "cost": 22,
+    "tags": [
+     "Zohra",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "offmap:v4"
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 2
+     }
+    },
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 2,
+        "to": "any",
+        "kind": "floater",
+        "tag": "Zohra",
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 3
+    },
+    "pic": "teal|domes@0,1,16|cloud@0,1.2",
+    "text": "+2 credit production. Place a city on Cloudtop above Zohra, off the map. Action: add 2 floaters to a Zohra card. 1 point per 3 floaters here."
+   },
+   {
+    "id": "a37",
+    "x": "x3",
+    "name": "Drifting Aviary",
+    "type": "active",
+    "cost": 12,
+    "tags": [
+     "Zohra",
+     "animal"
+    ],
+    "play": [
+     {
+      "op": "spend",
+      "n": 1,
+      "kind": "floater"
+     }
+    ],
+    "req": {
+     "sister": {
+      "min": 12
+     }
+    },
+    "res": "animal",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res"
+    },
+    "pic": "teal|birds@0,1.2|cloud@0,1",
+    "text": "Take 1 floater from any card of yours. Action: add 1 animal to this card. 1 point per animal here."
+   },
+   {
+    "id": "a38",
+    "x": "x3",
+    "name": "Brimstone Broth",
+    "type": "active",
+    "cost": 6,
+    "tags": [
+     "Zohra",
+     "microbe"
+    ],
+    "play": [],
+    "req": {
+     "sister": {
+      "min": 6
+     }
+    },
+    "res": "microbe",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "cashres",
+        "r": "mc",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "pic": "dusk|kettle@0,1.2|cells@34,.6",
+    "text": "Action: add 1 microbe to this card, or take any number of microbes from here: 3 credits for each."
+   },
+   {
+    "id": "a39",
+    "x": "x3",
+    "name": "Exporters of Sour Rain",
+    "type": "auto",
+    "cost": 21,
+    "tags": [
+     "Zohra",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     },
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "tag:Zohra"
+     }
+    ],
+    "pic": "teal|cask@-18,1|shuttle@20,.7,24",
+    "text": "Raise Zohra 1 step. +1 credit production per Zohra tag you have."
+   },
+   {
+    "id": "a40",
+    "x": "x3",
+    "name": "Letter of Trust",
+    "type": "auto",
+    "cost": 8,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     }
+    ],
+    "req": {
+     "tr": 25
+    },
+    "pic": "room|stamp@-14,1.1|paper@28,1",
+    "text": "+4 credit production."
+   },
+   {
+    "id": "a41",
+    "x": "x3",
+    "name": "Heat Proof Yeast",
+    "type": "active",
+    "cost": 9,
+    "tags": [
+     "Zohra",
+     "microbe"
+    ],
+    "play": [],
+    "req": {
+     "sister": {
+      "min": 6
+     }
+    },
+    "res": "microbe",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "microbe",
+        "tag": "Zohra",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "sister",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "dusk|cells@-10,1.1|flask@32,.8",
+    "text": "Action: add 1 microbe to a Zohra card, or take 2 microbes from here to raise Zohra 1 step."
+   },
+   {
+    "id": "a42",
+    "x": "x3",
+    "name": "Neighbourhood Council",
+    "type": "auto",
+    "cost": 4,
+    "tags": [
+     "Zohra",
+     "Zohra"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "Zohra": 2
+     }
+    },
+    "pic": "room|table@0,1.1|",
+    "text": "+2 credit production."
+   },
+   {
+    "id": "a43",
+    "x": "x3",
+    "name": "Clever Little Beasts",
+    "type": "active",
+    "cost": 15,
+    "tags": [
+     "Zohra",
+     "animal",
+     "science"
+    ],
+    "play": [],
+    "req": {
+     "sister": {
+      "min": 18
+     }
+    },
+    "res": "animal",
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "science",
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ],
+      "self": true
+     }
+    ],
+    "vp": {
+     "per": "res"
+    },
+    "pic": "green|hare@-10,1.1|book@32,.7",
+    "text": "Each time you play a science tag, this card too: add 1 animal to this card. 1 point per animal here."
+   },
+   {
+    "id": "a44",
+    "x": "x3",
+    "name": "Yellow Rain Beetles",
+    "type": "active",
+    "cost": 5,
+    "tags": [
+     "Zohra",
+     "microbe"
+    ],
+    "play": [],
+    "req": {
+     "sister": {
+      "min": 12
+     }
+    },
+    "res": "microbe",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 2
+    },
+    "pic": "teal|moth@0,1|rain@0,1",
+    "text": "Action: add 1 microbe to this card. 1 point per 2 microbes here."
+   },
+   {
+    "id": "a45",
+    "x": "x3",
+    "name": "Sunless Ferns",
+    "type": "auto",
+    "cost": 13,
+    "tags": [
+     "Zohra",
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     },
+     {
+      "op": "choose",
+      "opts": [
+       [
+        {
+         "op": "addres",
+         "n": 1,
+         "to": "any",
+         "kind": "microbe",
+         "tag": "Zohra",
+         "other": 1,
+         "mine": 1
+        }
+       ],
+       [
+        {
+         "op": "addres",
+         "n": 1,
+         "to": "any",
+         "kind": "animal",
+         "tag": "Zohra",
+         "other": 1,
+         "mine": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "req": {
+     "sister": {
+      "min": 16
+     }
+    },
+    "vp": 1,
+    "pic": "teal|fern@0,1.3|",
+    "text": "Raise Zohra 1 step. Choose: add 1 microbe to another Zohra card, or add 1 animal to another Zohra card. Worth 1 point."
+   },
+   {
+    "id": "a46",
+    "x": "x3",
+    "name": "Water Splitters",
+    "type": "active",
+    "cost": 7,
+    "tags": [
+     "Zohra"
+    ],
+    "play": [],
+    "req": {
+     "sister": {
+      "min": 10
+     }
+    },
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "prod",
+        "r": "energy",
+        "n": -1
+       }
+      ],
+      "do": [
+       {
+        "op": "sister",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "night|tubes@-10,1.1|bolt@32,.6,10",
+    "text": "Action: give up 1 energy production to raise Zohra 1 step."
+   },
+   {
+    "id": "a47",
+    "x": "x3",
+    "name": "Seedling Exchange",
+    "type": "auto",
+    "cost": 20,
+    "tags": [
+     "Zohra",
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "microbe",
+      "other": 1,
+      "mine": 1
+     }
+    ],
+    "pic": "green|seeds@-14,1.1|trays@26,.7",
+    "text": "Raise Zohra 1 step. +1 plant production. Add 2 microbes to another card."
+   },
+   {
+    "id": "a48",
+    "x": "x3",
+    "name": "Bridge in the Sky",
+    "type": "active",
+    "cost": 9,
+    "tags": [
+     "Zohra",
+     "space"
+    ],
+    "play": [],
+    "effect": [
+     {
+      "e": "disc",
+      "n": 2,
+      "tag": "Zohra"
+     }
+    ],
+    "vp": 1,
+    "pic": "space|spindle@0,.9,30|port@0,.6",
+    "text": "Your Zohra cards cost 2 less. Worth 1 point."
+   },
+   {
+    "id": "a49",
+    "x": "x3",
+    "name": "Pebble for the Neighbour",
+    "type": "event",
+    "cost": 9,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "sister",
+      "n": 1
+     }
+    ],
+    "pic": "space|meteors@0,1,10|globe@-34,.5,18",
+    "text": "Raise Zohra 1 step."
+   }
+  ],
+  "corps": [
+   {
+    "id": "af1",
+    "x": "x3",
+    "name": "Morning Garden Society",
+    "tags": [
+     "Zohra",
+     "plant"
+    ],
+    "mc": 47,
+    "flavor": "One more degree of kindness.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     }
+    ],
+    "effect": [
+     {
+      "e": "onStep",
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "pic": "green|flowers@0,1.2|",
+    "text": "Start: +1 plant production. Each time anyone raises Zohra a step: gain 2 credits."
+   },
+   {
+    "id": "af2",
+    "x": "x3",
+    "name": "Lofty Post",
+    "tags": [
+     "Zohra"
+    ],
+    "mc": 42,
+    "flavor": "Everything we own is in the air.",
+    "first": [
+     {
+      "op": "find",
+      "n": 2,
+      "icon": "floater"
+     }
+    ],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 3
+    },
+    "pic": "teal|bags@0,1.1,16|paper@34,.7",
+    "text": "Your first action: turn over cards until you find 2 that show a floater. Keep those, drop the rest. Action: add 1 floater to any card of yours. 1 point per 3 floaters here."
+   },
+   {
+    "id": "af3",
+    "x": "x3",
+    "name": "Doublecast Works",
+    "tags": [
+     "building"
+    ],
+    "mc": 35,
+    "flavor": "The first one is always for you.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     }
+    ],
+    "effect": [
+     {
+      "e": "prodGain"
+     }
+    ],
+    "pic": "dusk|anvil@-14,1|cart@28,.8",
+    "text": "Start: +1 steel production. Each step of production you gain also gives you 1 of that kind at once."
+   },
+   {
+    "id": "af4",
+    "x": "x3",
+    "name": "Evening Light Company",
+    "tags": [
+     "Zohra"
+    ],
+    "mc": 50,
+    "flavor": "We book early.",
+    "first": [
+     {
+      "op": "find",
+      "n": 3,
+      "tag": "Zohra"
+     }
+    ],
+    "effect": [
+     {
+      "e": "sisterSlack",
+      "n": 2
+     }
+    ],
+    "pic": "dusk|lamp@-20,1|globe@20,1,24",
+    "text": "Your first action: turn over cards until you find 3 with a Zohra tag. Keep those, drop the rest. What a card needs from Zohra may be 2 steps off for you."
+   },
+   {
+    "id": "af5",
+    "x": "x3",
+    "name": "Echo Cultures",
+    "tags": [
+     "microbe"
+    ],
+    "mc": 48,
+    "flavor": "Again, please.",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "again"
+       }
+      ]
+     }
+    ],
+    "pic": "teal|cells@-16,1|wheel@26,.6",
+    "text": "Action: use an action once more that you already used this generation."
+   }
+  ],
+  "openers": []
+ },
+ "x5": {
+  "cards": [
+   {
+    "id": "k01",
+    "x": "x5",
+    "name": "Night Balloon Line",
+    "type": "auto",
+    "cost": 11,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "floater",
+      "mine": 1
+     }
+    ],
+    "req": {
+     "floaters": 3
+    },
+    "vp": 1,
+    "pic": "night|bags@0,1.2,14|lamp@-40,.6",
+    "text": "+2 credit production. Add 2 floaters to any card of yours. Worth 1 point."
+   },
+   {
+    "id": "k02",
+    "x": "x5",
+    "name": "Balloon Pickpockets",
+    "type": "event",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "spend",
+      "n": 1,
+      "kind": "floater"
+     },
+     {
+      "op": "steal",
+      "r": "mc",
+      "n": 5
+     }
+    ],
+    "pic": "night|bags@-16,.9,18|coins@24,.8",
+    "text": "Take 1 floater from any card of yours. Steal up to 5 credits from another player."
+   },
+   {
+    "id": "k03",
+    "x": "x5",
+    "name": "Wind Pantry",
+    "type": "active",
+    "cost": 15,
+    "tags": [],
+    "play": [
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "floater",
+      "mine": 1
+     }
+    ],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "choose",
+        "opts": [
+         [
+          {
+           "op": "gain",
+           "r": "ti",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "op": "gain",
+           "r": "energy",
+           "n": 3
+          }
+         ],
+         [
+          {
+           "op": "gain",
+           "r": "heat",
+           "n": 4
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "pic": "teal|shelf@-12,1|bags@26,.7,12",
+    "text": "Add 2 floaters to any card of yours. Action: add 1 floater to this card, or take 1 floater from here to choose: gain 2 titanium, or gain 3 energy, or gain 4 heat."
+   },
+   {
+    "id": "k04",
+    "x": "x5",
+    "name": "Everyday Heroes",
+    "type": "auto",
+    "cost": 13,
+    "tags": [],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "plain"
+     }
+    ],
+    "vp": 1,
+    "pic": "day|people@0,1.2|flags@0,1,18",
+    "text": "+1 credit production per card of yours without a tag, this one too. Worth 1 point."
+   },
+   {
+    "id": "k05",
+    "x": "x5",
+    "name": "Rumour in the Market",
+    "type": "event",
+    "cost": 5,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "next",
+      "disc": 16
+     }
+    ],
+    "req": {
+     "tags": {
+      "earth": 2
+     }
+    },
+    "vp": -1,
+    "pic": "room|radio@-12,1.1|coins@30,.8",
+    "text": "Your next card this generation costs 16 less. Costs you 1 point at the end."
+   },
+   {
+    "id": "k06",
+    "x": "x5",
+    "name": "Pocket Sun Test",
+    "type": "auto",
+    "cost": 10,
+    "tags": [
+     "space",
+     "power"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 4
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 4
+     }
+    },
+    "pic": "space|atom@0,1.3,26|",
+    "text": "+4 energy production."
+   },
+   {
+    "id": "k07",
+    "x": "x5",
+    "name": "Shared Pilots",
+    "type": "active",
+    "cost": 10,
+    "tags": [
+     "science"
+    ],
+    "play": [],
+    "effect": [
+     {
+      "e": "tradeDisc",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "space|shuttle@-12,.9,26|people@20,.7,4",
+    "text": "Trading costs you 1 less, whatever you pay with. Worth 1 point."
+   },
+   {
+    "id": "k08",
+    "x": "x5",
+    "name": "Ice Belt Shipyard",
+    "type": "auto",
+    "cost": 43,
+    "tags": [
+     "space",
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 3
+     }
+    ],
+    "vp": 4,
+    "pic": "space|crane@-14,1|fleet@26,.7,26",
+    "text": "+3 titanium production. Worth 4 points."
+   },
+   {
+    "id": "k09",
+    "x": "x5",
+    "name": "Outpost Naturalists",
+    "type": "auto",
+    "cost": 21,
+    "tags": [
+     "science",
+     "plant",
+     "animal",
+     "microbe"
+    ],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "plant",
+      "n": 1,
+      "per": "outposts"
+     },
+     {
+      "op": "addres",
+      "n": 1,
+      "to": "any",
+      "kind": "animal",
+      "other": 1,
+      "mine": 1
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "microbe",
+      "other": 1,
+      "mine": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "green|lens@-14,1.1|hare@28,.7",
+    "text": "+1 plant production per outpost of yours. Add 1 animal to another card. Add 2 microbes to another card. Worth 1 point."
+   },
+   {
+    "id": "k10",
+    "x": "x5",
+    "name": "Kite Subscriptions",
+    "type": "auto",
+    "cost": 3,
+    "tags": [],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "floaters",
+      "div": 3
+     }
+    ],
+    "pic": "day|bags@0,1,16|paper@34,.6",
+    "text": "+1 credit production per 3 floaters you have."
+   },
+   {
+    "id": "k11",
+    "x": "x5",
+    "name": "Balloon Blueprint",
+    "type": "event",
+    "cost": 2,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "floater",
+      "other": 1,
+      "mine": 1
+     }
+    ],
+    "pic": "room|papers@-10,1.1|bags@28,.6,12",
+    "text": "Add 2 floaters to another card."
+   },
+   {
+    "id": "k12",
+    "x": "x5",
+    "name": "Lifting Gas Lab",
+    "type": "active",
+    "cost": 7,
+    "tags": [
+     "science"
+    ],
+    "play": [],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "other": 1,
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "pic": "room|flask@-16,1.1|bags@22,.8,12",
+    "text": "Action: add 1 floater to another card."
+   },
+   {
+    "id": "k13",
+    "x": "x5",
+    "name": "Moon Speculators",
+    "type": "auto",
+    "cost": 15,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "tagAll:jovian"
+     }
+    ],
+    "vp": 1,
+    "pic": "space|giant@22,.9,30|coins@-20,1",
+    "text": "+1 credit production per jovian tag in all play. Worth 1 point."
+   },
+   {
+    "id": "k14",
+    "x": "x5",
+    "name": "Cheap Hands",
+    "type": "auto",
+    "cost": 3,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 4
+     }
+    ],
+    "req": {
+     "tags": {
+      "earth": 2
+     }
+    },
+    "vp": -1,
+    "pic": "dusk|people@0,1|factory@0,.8,14",
+    "text": "+2 credit production. Gain 4 credits. Costs you 1 point at the end."
+   },
+   {
+    "id": "k15",
+    "x": "x5",
+    "name": "Ice Moon Camp",
+    "type": "auto",
+    "cost": 23,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "settle"
+     },
+     {
+      "op": "ocean",
+      "n": 1
+     }
+    ],
+    "pic": "space|berg@0,1.2|dome@30,.5,6",
+    "text": "Settle an outpost. Place an ocean."
+   },
+   {
+    "id": "k16",
+    "x": "x5",
+    "name": "Heat Sling",
+    "type": "event",
+    "cost": 11,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "heat",
+      "n": 12
+     },
+     {
+      "op": "rres",
+      "r": "plant",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "jovian": 2
+     }
+    },
+    "pic": "space|comet@0,1.2,16|smoke@-20,.5",
+    "text": "Gain 12 heat. You may remove up to 2 plants from a player."
+   },
+   {
+    "id": "k17",
+    "x": "x5",
+    "name": "Settlers Wanted",
+    "type": "event",
+    "cost": 12,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "settle"
+     }
+    ],
+    "pic": "space|rocket@-14,.9|people@24,.7",
+    "text": "Settle an outpost."
+   },
+   {
+    "id": "k18",
+    "x": "x5",
+    "name": "Skimmer Yard",
+    "type": "active",
+    "cost": 20,
+    "tags": [
+     "jovian"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 1
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "floater",
+      "mine": 1
+     }
+    ],
+    "req": {
+     "tags": {
+      "jovian": 1
+     }
+    },
+    "res": "floater",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "ti",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 2,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 2
+    },
+    "pic": "space|ringed@20,.9,34|shuttle@-22,.7,20",
+    "text": "+1 rating. Add 2 floaters to any card of yours. Action: pay 1 titanium to add 2 floaters to this card. 1 point per 2 floaters here."
+   },
+   {
+    "id": "k19",
+    "x": "x5",
+    "name": "Gas Giant Observatory",
+    "type": "active",
+    "cost": 9,
+    "tags": [
+     "jovian"
+    ],
+    "play": [],
+    "req": {
+     "tags": {
+      "science": 3
+     }
+    },
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "tag": "jovian",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "gainper",
+        "r": "mc",
+        "n": 1,
+        "per": "here",
+        "max": 4
+       }
+      ]
+     }
+    ],
+    "res": "floater",
+    "vp": 1,
+    "pic": "space|telescope@-16,1.1|giant@28,.7,32",
+    "text": "Action: add 1 floater to a jovian card, or gain 1 credit for each floater here, at most 4. Worth 1 point."
+   },
+   {
+    "id": "k20",
+    "x": "x5",
+    "name": "Union of Cities at Home",
+    "type": "auto",
+    "cost": 4,
+    "tags": [
+     "earth",
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "earth": 3
+     }
+    },
+    "pic": "day|flags@0,1.1,18|hall@0,.8",
+    "text": "+2 credit production."
+   },
+   {
+    "id": "k21",
+    "x": "x5",
+    "name": "Bright Lift Ship",
+    "type": "auto",
+    "cost": 19,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "choose",
+      "opts": [
+       [
+        {
+         "op": "prod",
+         "r": "mc",
+         "n": 5
+        }
+       ],
+       [
+        {
+         "op": "prod",
+         "r": "plant",
+         "n": 2
+        }
+       ]
+      ]
+     }
+    ],
+    "pic": "space|rocket@0,1.2|rays@0,.8",
+    "text": "Choose: +5 credit production, or +2 plant production."
+   },
+   {
+    "id": "k22",
+    "x": "x5",
+    "name": "Moon Tin Exports",
+    "type": "auto",
+    "cost": 11,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "ti",
+      "n": 1,
+      "per": "tag:earth",
+      "div": 2
+     }
+    ],
+    "pic": "space|moon@0,1.9,-4|cart@0,.8,24",
+    "text": "+1 titanium production per 2 earth tags you have."
+   },
+   {
+    "id": "k23",
+    "x": "x5",
+    "name": "Creative Bookkeeping",
+    "type": "event",
+    "cost": 1,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "markers"
+     }
+    ],
+    "pic": "room|ledger@0,1.2|",
+    "text": "Move the marker of one outpost tile up a step and that of another one down a step."
+   },
+   {
+    "id": "k24",
+    "x": "x5",
+    "name": "Dome Petting Zoo",
+    "type": "active",
+    "cost": 12,
+    "tags": [
+     "animal",
+     "building"
+    ],
+    "play": [],
+    "req": {
+     "citiesAll": 2
+    },
+    "res": "animal",
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "earth",
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "gainper",
+        "r": "mc",
+        "n": 1,
+        "per": "here"
+       }
+      ]
+     }
+    ],
+    "vp": 1,
+    "pic": "green|goat@-10,1|dome@30,.7",
+    "text": "Each time you play an earth tag: add 1 animal to this card. Action: gain 1 credit for each animal here. Worth 1 point."
+   },
+   {
+    "id": "k25",
+    "x": "x5",
+    "name": "Deep Vein Outpost",
+    "type": "auto",
+    "cost": 20,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "settle"
+     }
+    ],
+    "pic": "space|drill@-10,1|dome@28,.6",
+    "text": "+1 titanium production. Settle an outpost."
+   },
+   {
+    "id": "k26",
+    "x": "x5",
+    "name": "Outpost on Credit",
+    "type": "auto",
+    "cost": 5,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -2
+     },
+     {
+      "op": "settle"
+     }
+    ],
+    "pic": "space|dome@0,1.1|paper@36,.5",
+    "text": "-2 credit production. Settle an outpost."
+   },
+   {
+    "id": "k27",
+    "x": "x5",
+    "name": "Family Tree Archive",
+    "type": "auto",
+    "cost": 11,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "gainper",
+      "r": "mc",
+      "n": 1,
+      "per": "citiesAll"
+     },
+     {
+      "op": "gainper",
+      "r": "mc",
+      "n": 1,
+      "per": "outpostsAll"
+     }
+    ],
+    "vp": 1,
+    "pic": "room|book@-14,1|tree@26,.9",
+    "text": "Gain 1 credit per city in play. Gain 1 credit per outpost in play. Worth 1 point."
+   },
+   {
+    "id": "k28",
+    "x": "x5",
+    "name": "Raft over the Storm",
+    "type": "auto",
+    "cost": 25,
+    "tags": [
+     "jovian",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 2
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "floater",
+      "tag": "jovian",
+      "mine": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "space|giant@0,1.5,18|dome@0,.7,30",
+    "text": "+2 rating. Add 2 floaters to a jovian card. Worth 1 point."
+   },
+   {
+    "id": "k29",
+    "x": "x5",
+    "name": "First Foot on the Ice",
+    "type": "auto",
+    "cost": 13,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -2
+     },
+     {
+      "op": "settle"
+     }
+    ],
+    "req": {
+     "outposts": {
+      "max": 1
+     }
+    },
+    "vp": 2,
+    "pic": "space|berg@0,1|flag@0,1,16",
+    "text": "-2 credit production. Settle an outpost. Worth 2 points."
+   },
+   {
+    "id": "k30",
+    "x": "x5",
+    "name": "Letters from the Moons",
+    "type": "auto",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "bonuses"
+     }
+    ],
+    "pic": "space|papers@0,1.1,16|",
+    "text": "Take the settler bonus of every outpost of yours."
+   },
+   {
+    "id": "k31",
+    "x": "x5",
+    "name": "Freight Clearing House",
+    "type": "auto",
+    "cost": 8,
+    "tags": [],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "outpostsAll"
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 4
+     }
+    },
+    "vp": 1,
+    "pic": "room|table@0,1.1|crates@0,.5,20",
+    "text": "+1 credit production per outpost in play. Worth 1 point."
+   },
+   {
+    "id": "k32",
+    "x": "x5",
+    "name": "Red Storm Watch",
+    "type": "active",
+    "cost": 17,
+    "tags": [
+     "jovian",
+     "science"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 3
+     }
+    },
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "vp": 2,
+    "pic": "space|giant@16,1.2,26|lens@-26,.8",
+    "text": "Draw 2 cards. Action: add 1 floater to this card, or take 1 floater from here to draw 1 card. Worth 2 points."
+   },
+   {
+    "id": "k33",
+    "x": "x5",
+    "name": "Warm Beds Project",
+    "type": "active",
+    "cost": 10,
+    "tags": [
+     "earth"
+    ],
+    "play": [],
+    "res": "camp",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "prod",
+        "r": "mc",
+        "n": -1
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res"
+    },
+    "pic": "dusk|tents@0,1.2|lantern@36,.6",
+    "text": "Action: give up 1 credit production to add 1 camp to this card. 1 point per camp here."
+   },
+   {
+    "id": "k34",
+    "x": "x5",
+    "name": "Double Shift Outpost",
+    "type": "auto",
+    "cost": 20,
+    "tags": [
+     "science",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "settle",
+      "any": 1
+     },
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ],
+    "pic": "space|domes@0,1.1|book@0,.5,26",
+    "text": "Settle an outpost, even where you already have one. Draw 2 cards."
+   },
+   {
+    "id": "k35",
+    "x": "x5",
+    "name": "Gravity Shortcut",
+    "type": "active",
+    "cost": 4,
+    "tags": [
+     "space"
+    ],
+    "play": [],
+    "effect": [
+     {
+      "e": "tradeDisc",
+      "n": 1
+     }
+    ],
+    "pic": "space|ringed@0,1.1,28|shuttle@-20,.5,20",
+    "text": "Trading costs you 1 less, whatever you pay with."
+   },
+   {
+    "id": "k36",
+    "x": "x5",
+    "name": "Sky Dock",
+    "type": "active",
+    "cost": 18,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "fleet"
+     }
+    ],
+    "req": {
+     "tags": {
+      "earth": 2
+     }
+    },
+    "effect": [
+     {
+      "e": "disc",
+      "n": 1
+     }
+    ],
+    "vp": 2,
+    "pic": "space|port@0,1,14|shuttle@16,.6,40",
+    "text": "You get one more ship. Your cards cost 1 less. Worth 2 points."
+   },
+   {
+    "id": "k37",
+    "x": "x5",
+    "name": "Relay Swarm",
+    "type": "event",
+    "cost": 9,
+    "tags": [
+     "science",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "drawper",
+      "n": 1,
+      "per": "tag:science",
+      "div": 3
+     }
+    ],
+    "vp": 1,
+    "pic": "space|sat@-20,.7,40|sat@22,.7,16",
+    "text": "Draw 1 card per 3 science tags you have. Worth 1 point."
+   },
+   {
+    "id": "k38",
+    "x": "x5",
+    "name": "Sun Kettle in Orbit",
+    "type": "auto",
+    "cost": 23,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 5
+     }
+    ],
+    "pic": "space|kettle@0,1.2,20|rays@0,1.2,10",
+    "text": "+5 heat production."
+   },
+   {
+    "id": "k39",
+    "x": "x5",
+    "name": "Harbour of Ships",
+    "type": "auto",
+    "cost": 22,
+    "tags": [
+     "building",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     },
+     {
+      "op": "fleet"
+     }
+    ],
+    "req": {
+     "outposts": {
+      "min": 1
+     }
+    },
+    "pic": "dusk|skyline@-14,.9|shuttle@28,.8,24",
+    "text": "-1 energy production. +4 credit production. Place a city. You get one more ship."
+   },
+   {
+    "id": "k40",
+    "x": "x5",
+    "name": "Moon with a Dock",
+    "type": "auto",
+    "cost": 27,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "settle",
+      "any": 1
+     },
+     {
+      "op": "fleet"
+     }
+    ],
+    "req": {
+     "outposts": {
+      "min": 1
+     }
+    },
+    "vp": {
+     "per": "outpostsAll",
+     "every": 2
+    },
+    "pic": "space|moon@0,1.8,0|port@0,.7,28",
+    "text": "Settle an outpost, even where you already have one. You get one more ship. 1 point per 2 outposts in play."
+   },
+   {
+    "id": "k41",
+    "x": "x5",
+    "name": "Grand Scale Offices",
+    "type": "active",
+    "cost": 10,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     }
+    ],
+    "effect": [
+     {
+      "e": "onPay",
+      "min": 20,
+      "cards": 1,
+      "do": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "day|tower@-14,1.1|tower@16,.9;paper@38,.5",
+    "text": "+2 credit production. Each time you play a card priced 20 or more: draw 1 card."
+   },
+   {
+    "id": "k42",
+    "x": "x5",
+    "name": "Frost Burrowers",
+    "type": "active",
+    "cost": 5,
+    "tags": [
+     "animal"
+    ],
+    "play": [
+     {
+      "op": "rprod",
+      "r": "plant",
+      "n": 1
+     }
+    ],
+    "req": {
+     "temp": {
+      "min": -6
+     }
+    },
+    "res": "animal",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 2
+    },
+    "pic": "ice|hare@0,1.2|glacier@-34,.5",
+    "text": "One player you choose loses 1 plant production. Action: add 1 animal to this card. 1 point per 2 animals here."
+   },
+   {
+    "id": "k43",
+    "x": "x5",
+    "name": "Haze Lifters",
+    "type": "active",
+    "cost": 21,
+    "tags": [
+     "jovian"
+    ],
+    "play": [],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "ti",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 2,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "tr",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "vp": 2,
+    "pic": "space|giant@24,.8,34|bags@-14,1,14",
+    "text": "Action: pay 1 titanium to add 2 floaters to this card, or take 2 floaters from here to get +1 rating. Worth 2 points."
+   },
+   {
+    "id": "k44",
+    "x": "x5",
+    "name": "Slipway in the Haze",
+    "type": "active",
+    "cost": 18,
+    "tags": [
+     "jovian"
+    ],
+    "play": [
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "floater",
+      "tag": "jovian",
+      "mine": 1
+     }
+    ],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "tag": "jovian",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "freetrade"
+       }
+      ]
+     }
+    ],
+    "vp": 1,
+    "pic": "dusk|rocket@-10,1|cloud@14,1",
+    "text": "Add 2 floaters to a jovian card. Action: add 1 floater to a jovian card, or take 1 floater from here to trade for free. Worth 1 point."
+   },
+   {
+    "id": "k45",
+    "x": "x5",
+    "name": "Haze Shuttles",
+    "type": "active",
+    "cost": 23,
+    "tags": [
+     "jovian",
+     "space"
+    ],
+    "play": [],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 2,
+        "to": "any",
+        "kind": "floater",
+        "tag": "jovian",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "cashres",
+        "r": "ti",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "vp": 1,
+    "pic": "dusk|shuttle@0,1.1,22|cloud@0,1",
+    "text": "Action: add 2 floaters to a jovian card, or take any number of floaters from here: 1 titanium for each. Worth 1 point."
+   },
+   {
+    "id": "k46",
+    "x": "x5",
+    "name": "Travelling Clerks",
+    "type": "active",
+    "cost": 6,
+    "tags": [],
+    "play": [],
+    "effect": [
+     {
+      "e": "tradeStep",
+      "n": 1
+     }
+    ],
+    "pic": "room|people@-10,1|papers@30,.7",
+    "text": "Before you trade you may move that marker up 1 step."
+   },
+   {
+    "id": "k47",
+    "x": "x5",
+    "name": "Market on the Moon",
+    "type": "active",
+    "cost": 18,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "settle"
+     }
+    ],
+    "effect": [
+     {
+      "e": "tradeStep",
+      "n": 1
+     }
+    ],
+    "pic": "space|moon@0,2,-8|stall@0,.8,22",
+    "text": "Settle an outpost. Before you trade you may move that marker up 1 step."
+   },
+   {
+    "id": "k48",
+    "x": "x5",
+    "name": "Street Sweepers of the Small Kind",
+    "type": "auto",
+    "cost": 6,
+    "tags": [
+     "microbe"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "any",
+      "kind": "microbe",
+      "other": 1,
+      "mine": 1
+     }
+    ],
+    "req": {
+     "citiesMine": 1,
+     "outposts": {
+      "min": 1
+     }
+    },
+    "pic": "dusk|cells@-14,1|skyline@24,.7",
+    "text": "+1 plant production. Add 2 microbes to another card."
+   },
+   {
+    "id": "k49",
+    "x": "x5",
+    "name": "Bent Space Engine",
+    "type": "active",
+    "cost": 14,
+    "tags": [
+     "science"
+    ],
+    "play": [],
+    "req": {
+     "tags": {
+      "science": 5
+     }
+    },
+    "effect": [
+     {
+      "e": "disc",
+      "n": 4,
+      "tag": "space"
+     }
+    ],
+    "vp": 2,
+    "pic": "space|wheel@0,1.1,10|rays@0,.7,10",
+    "text": "Your space cards cost 4 less. Worth 2 points."
+   }
+  ],
+  "corps": [
+   {
+    "id": "cf1",
+    "x": "x5",
+    "name": "Many Hands Charter",
+    "tags": [],
+    "mc": 40,
+    "flavor": "There is room for one more moon.",
+    "first": [
+     {
+      "op": "newtile"
+     }
+    ],
+    "effect": [
+     {
+      "e": "newKind",
+      "do": [
+       {
+        "op": "prod",
+        "r": "mc",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|moon@-24,.8,40|moon@22,1.1,16",
+    "text": "Your first action: add one more outpost tile of your choice to the table. Each time you play a kind of tag you did not have yet (not on events): +1 credit production."
+   },
+   {
+    "id": "cf2",
+    "x": "x5",
+    "name": "Ark and Garden",
+    "tags": [
+     "animal"
+    ],
+    "mc": 45,
+    "flavor": "Two by two, please.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "addres",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "res": "animal",
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": [
+       "animal",
+       "plant"
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 2
+    },
+    "pic": "green|ship@-4,.9,4|goat@32,.6",
+    "text": "Start: +2 credit production. Add 1 animal to this card. Each time you play an animal or plant tag: add 1 animal to this card. 1 point per 2 animals here."
+   },
+   {
+    "id": "cf3",
+    "x": "x5",
+    "name": "Big One-Eye Mining",
+    "tags": [],
+    "mc": 50,
+    "flavor": "Think once. Dig twice.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 5
+     },
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 5
+     }
+    ],
+    "effect": [
+     {
+      "e": "cardPrice",
+      "n": 5
+     }
+    ],
+    "pic": "space|lens@-10,1.2|cart@28,.9",
+    "text": "Start: +5 credit production. Gain 5 titanium. Each card you buy costs you 5 instead of 3, the first ones too."
+   },
+   {
+    "id": "cf4",
+    "x": "x5",
+    "name": "Far Shore Company",
+    "tags": [],
+    "mc": 45,
+    "flavor": "Every new roof is good news.",
+    "first": [
+     {
+      "op": "settle"
+     }
+    ],
+    "effect": [
+     {
+      "e": "onSettle",
+      "do": [
+       {
+        "op": "prod",
+        "r": "mc",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|dome@-16,.8|domes@22,.7",
+    "text": "Your first action: settle an outpost. Each time anyone settles an outpost: +1 credit production."
+   },
+   {
+    "id": "cf5",
+    "x": "x5",
+    "name": "Thunder Farmers",
+    "tags": [
+     "jovian"
+    ],
+    "mc": 48,
+    "flavor": "Bad weather is good business.",
+    "res": "floater",
+    "effect": [
+     {
+      "e": "heatFrom",
+      "n": 2
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "floater",
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "pic": "storm|darkcloud@0,1.2,8|bolt@0,.8",
+    "text": "Each floater here may be spent as 2 heat. Action: add 1 floater to any card of yours."
+   }
+  ],
+  "openers": []
+ }
+}

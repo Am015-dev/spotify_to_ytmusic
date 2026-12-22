@@ -9,8 +9,8 @@ var f = 'rb' + (n++), r = 30, a = [1e9, 1e9, -1e9, -1e9], h = '';
 cells.map(function (c) { return { x: c[0] * 1.5 * r, y: r * R3q * (c[1] + (c[0] & 1 ? .5 : 0)), c: c }; }).sort(function (p, q) { return p.y - q.y; }).forEach(function (p) {
 var st = p.c[2] || [];
 a = [Math.min(a[0], p.x - r), Math.min(a[1], p.y - r - 8), Math.max(a[2], p.x + r), Math.max(a[3], p.y + r)];
-h += '<polygon points="' + ART.hexPts(p.x, p.y, r - 1.5) + '" fill="' + (ring ? '#ffe27a' : '#e9efcf') + '" stroke="#6f9143"/>' + ART.terrain(st, p.x, p.y, r, f);
-if (p.c[3]) h += ART.cube(p.c[3], p.x, ART.topY(st, p.y, r), r * .95, '#ffe3b3', f);
+h += '<polygon points="' + ART.hexPts(p.x, p.y, r - 1.5) + '" fill="' + (ring ? '#ffe27a' : p.c[4] ? '#cbb391' : '#e9efcf') + '" stroke="#6f9143"/>' + (p.c[4] ? ART.cracks(p.x, p.y, r).replace('class="crk"', 'fill="none" stroke="#7d6040" stroke-width="1.8"') : '') + ART.terrain(st, p.x, p.y, r, f);
+if (p.c[3]) h += ART.cube(p.c[3], p.x, ART.topY(st, p.y, r), r * .95, p.c[3] === 'echo' ? '#a5e3dc' : '#ffe3b3', f);
 });
 return svg([a[0] - 4, a[1] - 4, a[2] - a[0] + 8, a[3] - a[1] + 8].join(' '), f, h);
 };
@@ -21,7 +21,7 @@ var block = function (an, col) { return function () { var f = 'rb' + (n++); retu
 var card = function (id) { return function () { return cardSVG(id, null, true).replace(/(id="|url\(#)k(\d+)/g, '$1rk$2'); }; };
 // the worked example: a real position, side A (checked with E.score: 30 points)
 var EX = land([[0, 0, ['water']], [0, 1, ['water'], 'heron'], [0, 2, ['water']], [1, 0, ['field']], [1, 1, ['field']], [2, 0, ['trunk', 'build']], [2, 1, ['trunk', 'trunk', 'leaf']], [3, 0, ['mount', 'mount']], [3, 1, ['mount']]]);
-var side = function (s) { return function () { var c = []; MF.BOARDS[s].forEach(function (len, col) { for (var i = 0; i < len; i++) c.push([col, i]); }); return land(c)(); }; };
+var side = function (s) { return function () { var c = []; E.cells(s).list.forEach(function (k) { c.push(E.cells(s).pos[k]); }); return land(c)(); }; };
 
 var cardPages = function (list, per, id, title, say, line) {
 var out = [];
@@ -128,7 +128,7 @@ var PAGES = [
 ['line', 'Our own reading: the exact shape of each valley, which spirits count as groups, and the card patterns.'],
 ['line', 'Extra in this version: Undo, Hint, lessons and the Journey.'],
 ['line', 'Animal blocks never run out.']] }
-].concat(
+].concat(window.MF_BOXPAGES ? MF_BOXPAGES({ land: land, side: side, pile: pile, card: card, block: block, beast: beast, cardPages: cardPages }) : [],
 cardPages(MF.CARDS, 8, 'cards', 'Animal homes', 'Numbers are the points for block 1, 2, 3 and so on.', function (c) { return c.pts.join(', ') + ' points'; }),
 cardPages(MF.SPIRITS, 5, 'spirits', 'Spirit homes', 'Each pattern is followed by its bonus.', function (c) { return spiritText(c.sc); }));
 

@@ -1,9 +1,24 @@
 # Suite playbook and post-mortem (22 Dec 2026, all games except Nightrun)
 
 This file wins over every other rule file in games-src when they disagree. Rules here are numbered so a report can say "3.2 fails".
-START WITH "THE MISTAKES", "BEFORE I ANSWER" AND "THE GATES" BELOW: they are the short version, the chapters explain.
+START WITH "THE FOUR LAWS", "THE MISTAKES", "BEFORE I ANSWER" AND "THE GATES" BELOW: they are the short version, the chapters explain.
 Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gameplay, 4 board game feel, 5 the one set of numbers, 6 how we work,
 7 suite scores. Last tidied 22 Dec, 16:35 UTC.
+
+## THE FOUR LAWS (owner, 22 Dec 22:50: "no eye flying, no gamer being lost on what to do next, no tap tap random to win, no missing items")
+Above every look, story and expansion. Each has a number, is measured on the finished game at both of his sizes, and stands in `<game>/laws.json`. `python3 scripts/laws.py` makes the table LAWS.md;
+`build-all.py --deploy` refuses a game that breaks a law or was not measured. A worker's report starts with these four lines. "Not measured" counts as broken.
+
+| Law | What it means at the table | The number | How it is measured |
+|---|---|---|---|
+| **1. The eye stays** | Line, thing to touch, price and button of one step lie together; the result is said where it happened; my board and my hand never move away (4.4b, 4.4c) | from the line to the thing, and from one touch to the next of the same move: never over 700 px at 2048x1146 (phone: 362 px, half a screen, no scrolling); median at most half of that | 30 touches or more of a real game, points written down in order |
+| **2. Always clear what next** | Whenever the game waits for me: one line with a verb and the thing ("Take 1 food from the feeder"), and exactly the things I can touch are lit. Never "Finish this step". A wrong touch says why in the same place. After his move one line says what he did and stays until I act (4.5) | 10 of 10 pictures understood by a stranger; 0 waits without a clear line and a lit thing | somebody who does not know the code or the game sees 10 pictures from ten different moments (start, choice, rival's turn, end of round) and says what to do next |
+| **3. Random taps lose** | Points come from a plan over several turns; the game never plays the choice for me and never prints the best move (3.12, 3.13); no rows of touches with only one possibility | random legal play wins under 10 % on Normal and under 20 % on Easy, always the hint under 60 %, touches without a choice under 25 % | 40 games each, in the browser build's own engine; games played together: lost = not won |
+| **4. Nothing missing** | Every component, card and rule of the box counted against public sources (3.5, BRIEF-COMPLETE.md). An expansion is offered to the player only when all its rows are closed | 0 rows "missing" or "part" in the base box, and in every box that is offered; "not public" and "ours" say why | `coverage.json`, checked by scripts/coverage.py |
+
+`laws.json`: `{"slug":"...","commit":"...","eye":{"laptop":{"touches":0,"median":0,"far":0},"phone":{...}},"next":{"pictures":10,"right":0,"waits":0,"silent":0,"who":"..."},"random":{"games":40,"normal":0,"easy":0,"hint":0,"empty":0}}`.
+Only measured numbers, never estimates; measure again after every change of table, turn or rules. In coverage.json a box that the player can switch on has `"offered":true`.
+If he orders a game out although a law is red: tell him which law and the number first, then his words and the time go into `"owner_yes"`.
 
 ## THE MISTAKES (do not make them again)
 **The big one: wrong order.** We polished look, lessons and small faults of games whose core was wrong. Vinegrave got a new table, a lesson and three
@@ -57,11 +72,14 @@ One cause behind all false answers: an old note was repeated as if it had just b
 - **E. It works.** Both of his sizes; every button on the title pressed; first game, normal game and journey started AND one game played to its end at each
   size; 3 loads in a row show the same title; nothing cut off, covered or stuck.
 - **F. The coordinator plays three rounds**, first of all with the big lit button on the title (that is what the owner presses), then with Play, at both sizes and one game to its end, with the published rule book open: turn by turn, is this what the book says? Only then: "please try", with what was not checked.
+- **The four laws stand over all gates**: `python3 scripts/laws.py <slug>` says PASS before F.
 - **G. The owner says yes.** Until then the game is open.
 
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 22:50 | all games | "update the playbook so we don't repeat the same mistakes again meaning no eye flying, no gamer being lost on what to do next, no tap tap random to win, no missing items" | THE FOUR LAWS on top, scripts/laws.py, asked by every deploy |
+| 22 Dec 21:38 | all games | "update the playbook and rule when I say 50 workers you must use max 50" | 6.8 rewritten: his number is cap and target, real number is reported |
 | 22 Dec 21:40 | all games | "fix the incomplete games first, assign max 50 workers and work on all expansions items. Make sure you do not miss rules and items, the rules will change with the expansions some times. Include a table with what we have covered and what is missing" | BRIEF-COMPLETE.md; per game coverage.json, checked and shown by scripts/coverage.py in COVERAGE.md; base box before expansions; rule changes written before code |
 | 22 Dec 21:05 | gloamwar (laptop) | "I see old styles inside until they load" / "Hint is blocking the whole game, very badly written and shown" | nothing is shown before its own picture is ready, never an old one first; an info page is a slip at the side, never over the board |
 | 22 Dec 21:00 | nebula-aces | "The missions has the old zig zag, include journey with difficulties level" | star map with 20 stops, Easy / Medium / Hard, acted story; pushed 21:17 |
@@ -348,7 +366,10 @@ Hide the text: it must still look like people at a table.
 6.5 **Draw the turn before code** when redesigning: 5-7 screens, what lies on the table, what moves, what is tapped.
 6.6 A row under 7 blocks deploy and blocks "ready". Out of time = "not done".
 6.7 "Ready to try" needs gates A to F. It says what was looked at and what was not. A picture of the first screen or a reviewer's number is not enough. prepush-gate.sh only proves the build is not broken.
-6.8 Up to 20 workers (owner, 22 Dec), one game each, checked once when due. Finished work is filmed before anyone calls it done.
+6.8 **The owner's number of workers is the rule** (22 Dec 21:38: "when I say 50 workers you must use max 50"). His last number N counts, now 50: never more than N at once, and as close to N as open work allows.
+    Count before each start (cloud sessions that really run + local helpers). A finished worker is archived and its place filled in the same check. A start refused by the platform does not count as a worker:
+    archive it and start it again when a place is free; until then local helpers do the part that needs no big machine (counting boxes, rule lists). Below N: say the real number and the reason in one line, never "50 workers" when 25 run.
+    One game each per kind of work, checked once when due. Finished work is filmed before anyone calls it done.
 6.9 His notes come before everything: read the picture, answer in one line, add the verdict to chapter 0, give it to the game's worker.
 6.10 Restarting a worker throws its unpushed work away. Do it in the first minutes or wait until it is done.
 6.11 **Nobody asks the owner for a go-ahead** (22 Dec): not to push, not to open a session, not to type or press something. A red gate decides one thing only,

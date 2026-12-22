@@ -70,30 +70,6 @@ function logHTML() {
     by.get(r).slice().reverse().forEach(t => d.appendChild(h('div.ll', t))); e.appendChild(d); });
   return e;
 }
-function buildRules() {
-  // short lines a friend would say at the table (owner, 8 Nov 2026: max ~12 words per line)
-  const root = h('div.rules'), sec = (t, ...k) => { root.appendChild(h('h3', t)); k.forEach(x => root.appendChild(x)); }, L = (tag, a) => h(tag, ...a.map(t => h('li', t)));
-  const split = t => String(t).split(/(?<=[.!?])\s+/).filter(Boolean);
-  sec('The goal', L('ul', ['You and your crewmate land a plane together.', 'You win or lose as one crew.', 'Seven rounds. One altitude row each round.', 'Be on the airport when the last round starts.', 'Last round: runway clear, gear and flaps down, wings level.', 'And the speed must be no more than the brakes.']));
-  sec('How a turn works', L('ol', ['A banner says whose turn it is.', 'Pick one of your dice. Legal spaces glow.', 'Put it on a glowing space. A chip says what changed.', 'Your crewmate does the same. Tap the board to hurry them.', 'A die that fits nowhere is thrown away as your turn.', 'When all dice are down, the round ends.']));
-  sec('How a round goes', L('ol', ['The new altitude row may bring a reroll token.', 'Talk strategy, never dice numbers. Then roll.', 'Silence. Take turns, one die each, until all are used.', 'Both axis and both engine dice must be down.', 'The plane sinks one row. The dice come back.']));
-  sec('Every control', L('ul', ['Axis: both of you, every round.', 'The plane tips toward the higher die by the difference.', 'A tilt of 3 is a spin. You lose.', 'Engines: both of you, every round. The two dice add up.', 'Up to the blue marker you stay. Up to orange, one space.', 'Above orange, two spaces.', 'Leaving a space with a plane is a crash.', 'Passing the airport is a crash too.', 'Radio: any die. It clears a plane that many spaces ahead.', 'Count the plane\'s own space as 1: a radio 1 clears it.', 'Gear (pilot): 1-2, 3-4, 5-6, any order. Each lifts blue.', 'Flaps (co-pilot): 1-2, 2-3, 4-5, 5-6 in order. Each lifts orange.', 'Brakes (pilot): exactly 2, then 4, then 6.', 'Brakes only count in the last round.', 'Coffee: any die earns a token. Hold up to 3.', 'A token adds or takes 1 from a die you place.', 'Never below 1 or above 6: a 6 cannot become a 1.', 'Reroll token: either of you may spend it, any time.', 'Then both of you may reroll unplaced dice once.']));
-  sec('The last round', L('ul', ['The plane does not move.', 'Your engine total must be no more than the brakes.', 'It is checked when the second engine die goes down.', 'So set the brakes first. Later brakes do not help.', 'The brakes must be at least 2.', 'You win if all landing checks are green.']));
-  sec('You lose at once if', L('ul', ['the tilt reaches 3', 'an axis or engine die is missing', 'you leave a space that holds a plane', 'you fly past the airport', 'the last round starts away from the airport', 'the fuel runs out', 'the second engine die makes the speed higher than the brakes']));
-  sec('House rules in this version', L('ul', ['Trainee tokens are placed at once.', 'Talk uses set phrases, never numbers.', 'The timer pauses on pass screens.', 'The newer expansion is not included.']));
-  sec('What is ours', h('p', 'All 11 airports and 21 flights are in. On a real table you may talk freely before the dice; here you pick from set phrases. The planes, traffic and turns printed on each approach strip could not be checked against the real strips. Names, pictures and story are ours.'));
-  sec('Modules', h('div', ...Object.keys(D.mods).map(k => h('div.rcard', h('div.rt', h('b', D.mods[k].name), ...split(D.mods[k].text).map(t => h('div', t)))))));
-  sec('Ability cards', h('div', ...Object.keys(D.abilities).map(k => h('div.rcard', h('div.rt', h('b', D.abilities[k].name), ...split(D.abilities[k].text).map(t => h('div', t)))))));
-  sec('Playing on a phone', L('ul', ['Tap a die, then a glowing space.', 'Tap the die again to put it back.', 'Coffee buttons show when you hold tokens.', 'Hot-seat hides everything between turns.', 'Online, you only see your own dice.', 'The bulb turns hints on and off.']));
-  return root;
-}
-function buildRef() {
-  const root = h('div.rules'), tr = (t, ...k) => { root.appendChild(h('h3', t)); k.forEach(x => root.appendChild(x)); };
-  tr('Every airport and scenario (21)', h('div', ...['green', 'yellow', 'red', 'black'].map(col => h('div', h('div.band', h('i', { style: 'background:' + D.diffs[col].c }), D.diffs[col].name + ' (' + D.scenarios.filter(s => s.col === col).length + ')'), ...D.scenarios.filter(s => s.col === col).map(s => { const t = D.tracks[s.trk]; return h('div.rcard', h('div.rt', h('b', D.airports[s.ap].name + ': ' + s.title), h('div.sm', t.size + ' spaces, ' + t.sp.reduce((a, x) => a + x[0], 0) + ' planes at the start' + (scExtras(s).length ? ', ' + scExtras(s).join(', ') : '') + (s.ab ? ', ' + s.ab + ' ability card' + (s.ab > 1 ? 's' : '') : '')))); })))));
-  tr('Components', h('ul', ...['4 blue dice (pilot) and 4 orange dice (co-pilot), rolled behind screens', '1 traffic die with faces 2, 3, 3, 4, 4, 5', '12 plane tokens, 3 coffee tokens, 3 reroll tokens', 'Blue and orange engine markers, a red brake marker', 'Approach strips (21) and two altitude tracks: green/yellow (rerolls at 6000 and 2000 ft) and red/black (reroll at 6000 ft)', 'Module parts: fuel track (starts at 20), wind dial, six trainee tokens, icy-runway brake track, 60-second timer', 'Six ability cards'].map(t => h('li', t))));
-  tr('Spaces on the panel', h('ul', ...['Axis 1+1, Engines 1+1 (mandatory)', 'Radio 1 pilot + 2 co-pilot', 'Landing gear 3 (pilot): 1-2, 3-4, 5-6', 'Flaps 4 (co-pilot): 1-2, 2-3, 4-5, 5-6, in order', 'Brakes 3 (pilot): 2, 4, 6, in order', 'Coffee 3 (either)', 'Fuel 1 (either), Trainee 1+1, Icy-runway brakes 4 columns x 2'].map(t => h('li', t))));
-  return root;
-}
 function renderCrew() {
   const b = $('#crewbody'); if (!b || !G) return; b.innerHTML = ''; const sc = scenOf(), ap = D.airports[sc.ap];
   // phones: the long goal, the landing checklist and the briefing phrases live here, not on the board

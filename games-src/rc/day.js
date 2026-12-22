@@ -32,10 +32,10 @@ function actorN(i){for(let k=i;k>=0;k--){const x=UI.beats[k];if(x.kind==='act')r
 const cardW=(ops,i)=>plain(opsText(ops)).replace(/the acting character|whoever does it/gi,actorN(i));
 async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(i),k=b.kind;
   const quiet=['intro','plan','finds','morning','prod'].includes(k)||k==='dawn'&&b.round===1;
-  if(k!=='adventure'&&k!=='mystery'&&k!=='fight'){T.at=null;T.ring=null;clearDice()}
+  if(k!=='adventure'&&k!=='mystery'&&k!=='fight'&&k!=='hstory'){T.at=null;T.ring=null;clearDice()}
   T.night=k==='night'?2:k==='weather'?1:k==='daysum'||k==='over'?T.night:0;
   // the forecast at the top belongs to today's evening: at night and in the morning there is none
-  T.part=k==='night'||k==='daysum'||k==='over'?'night':['go','act','adventure','mystery','fight','finds','weather'].includes(k)&&T.part!=='morning'||k==='go'?'day':'morning';
+  T.part=k==='night'||k==='daysum'||k==='over'?'night':['go','act','adventure','mystery','fight','hstory','finds','weather'].includes(k)&&T.part!=='morning'||k==='go'?'day':'morning';
   if(!quiet)show(prev);
   switch(k){
   case 'dawn':if(b.round>1){sfx('round');say({h:`Day ${b.round} of ${lastDay()}`,t:'A new morning.'});await rest(1100)}break;
@@ -47,6 +47,7 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
     sfx('place');await withState(prev,()=>walk(d.pw,id));T.at={id,pw:d.pw};paint();if(!d.dice)await rest(700);else{await rest(300);await throwDice(d.dice,id,null)}break}
   case 'adventure':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Surprise card: ${c.n}`,t:c.decide?'We may choose.':cardW(c.ops,i)||'Nothing happens now.',s:c.shuffle&&c.ev?`It may come back later as “${c.ev.n}”.`:''});await rest(2800,1);break}
   case 'mystery':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Mystery card: ${c.n}`,t:cardW(c.ops,i)||(KEEPX[c.k]?'We keep it. '+KEEPX[c.k]:'Nothing happens now.')});await rest(2600,1);break}
+  case 'hstory':{const c=CARD[d.card];sfx('mystery');say({pic:'media/icon-act-hunt.webp',h:`On the hunt: ${c.n}`,t:c.ops.some(o=>o[0]==='pick')?'No animal yet. We may choose.':cardW(c.ops,i),s:G.hstoryTold?'':'Stories lie between the animals. The hunter does what the card says.'});G.hstoryTold=1;await rest(2800,1);break}
   case 'fight':{const B=BEAST[d.beast]||(d.str!=null?{str:d.str}:null),w=prev.weapon;sfx('fight');say({pic:d.beast?artUrl('beast-'+d.beast):'media/icon-act-hunt.webp',h:cap(d.name||'A beast'),t:B?`Strength ${B.str} against our weapon ${w}${B.str>w?`: ${pl(B.str-w,'life','life')} at risk.`:': we are strong enough.'}`:'We have to fight.'});await rest(2200,1);break}
   case 'weather':{page('camp');say({h:'Evening',t:beatLines(i).some(l=>/Weather: calm/.test(l.t))?'The sky is clear. No rain tonight.':'We look at the sky.'});await rest(1100);break}
   case 'night':sfx('night');page('camp');say({h:'Night',t:'We eat and sleep.'});await rest(1100);break;
@@ -99,11 +100,11 @@ async function beatRest(i){const b=UI.beats[i],k=b.kind;const ls=beatLines(i).fi
     else show(s);
     if(x.hush)continue;
     const t=lineWords(x),bad=x.c==='bad';said.push(t);if(bad&&!x.w)sfx('bad');
-    say({h:sayHead(k,b,i),t,c:bad?'bad':x.c==='good'?'good':'',pic:T.say&&['fight','adventure','event','threat','mystery'].includes(k)?T.say.pic:''});
+    say({h:sayHead(k,b,i),t,c:bad?'bad':x.c==='good'?'good':'',pic:T.say&&['fight','adventure','event','threat','mystery','hstory'].includes(k)?T.say.pic:''});
     await rest(bad||x.c==='big'||x.c==='good'?1900:1200,bad||x.c==='big')}
   if(k==='act'&&!said.length)await rest(600);
   if(!last)show(beatState(i))}
-function sayHead(k,b,i){return k==='act'?(b.data.dice?(b.data.dice.s?'It works':'It fails'):'Done'):({weather:'Evening',night:'Night',prod:'Morning',morning:'Morning',finds:'Back in camp',event:'New card',threat:'The card strikes',adventure:'Surprise',mystery:'Mystery',fight:'The fight'})[k]||`Day ${b.round}`}
+function sayHead(k,b,i){return k==='act'?(b.data.dice?(b.data.dice.s?'It works':'It fails'):'Done'):({weather:'Evening',night:'Night',prod:'Morning',morning:'Morning',finds:'Back in camp',event:'New card',threat:'The card strikes',adventure:'Surprise',mystery:'Mystery',hstory:'On the hunt',fight:'The fight'})[k]||`Day ${b.round}`}
 // ---------- the evening: one line, what the day brought and what it cost ----------
 function dayLine(i){const {A,B}=daySumData(i);if(!A||!B)return {t:'The day is over.'};const g=[],c=[];
   const nw=B.map.filter((m,j)=>m.tile!=null&&A.map[j].tile==null).map(m=>TILES.find(t=>t.no===m.tile).terr);if(nw.length)g.push('new land ('+nw.join(', ')+')');

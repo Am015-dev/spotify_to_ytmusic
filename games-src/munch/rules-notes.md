@@ -10,7 +10,7 @@ A browser version of the rules of the original game (original publisher, 2001). 
 - **Tags:** **[R]** is the rules sheet, **[F]** the FAQ, **[C]** a card's own text, **[H]** my interpretation where the physical game relies on table talk.
 
 ## The deck in this game
-- **168 cards:** 94 door and 74 treasure, 147 different cards.
+- **168 cards:** 95 door and 73 treasure, 147 different cards (the current printing: 3 Uninvited Guests, 1 Wishing Lantern; older printings had 2 and 2).
 - **Checked against the data:** `cards.js` gives each card a `ref` to its real card in `cards-base.json`.
   - A script compares every copy count, monster level, treasure count, levels gained, "won't pursue" level, run-away modifier and Undead tag with the data.
   - It does the same for every item's bonus, gold, slot, hands and Big flag, and every one-shot's bonus and gold.
@@ -43,21 +43,21 @@ A browser version of the rules of the original game (original publisher, 2001). 
   - Rewards only arrive when the fight ends. Removing the last monster ends the fight at once (the July 2018 ruling).
   - One helper, who is bribed with a promised number of treasures. The helper takes the promised cards first [H1]. The helper gains no level, except an Elf, who gains one per monster killed (never the winning level [H5]).
 - **Running away:** roll a d6 for each monster; 5+ gets away.
-  - Elf +1, Halfling −1 (base printing), item and monster modifiers apply.
+  - Elf +1, item and monster modifiers apply. A Halfling may discard a card and roll once more after a failed first roll; a Wizard casts Flight after the roll (current printing).
   - Wizard flight gives +1 per discarded card, up to 3.
   - A monster that "won't pursue" level X or below lets such heroes walk away. Mishap applies monster by monster.
   - Removing one monster and fleeing the rest gives no reward.
 - **Death:** you keep your level, races, classes, the two-race/two-class cards and curses. The other players loot one card each, highest level first (ties roll). You come back at the next player's turn and draw 4 + 4 cards at the start of your own.
 - **Items:**
   - 1 headgear, 1 armor, 1 footgear, and two hands of weapons.
-  - One Big item (any number for a Dwarf; one extra with a Porter).
+  - One Big item (any number for a Dwarf; a Porter holds one more item of any kind, see below).
   - Race, class and sex restrictions apply. Items you can't use are carried with no bonus.
   - You can't change what you wear in a fight.
 - **Selling:** on your own turn, outside a fight, sell items worth 1,000 gold or more in one go for one level per 1,000. No change is given.
   - A Halfling doubles one item's price once a turn.
   - You can't sell to reach level 10.
 - **Winning:** level 10, but only from killing a monster. Heavenly Favor (the divine-intervention card) is the one card that may also give it to Clerics. Go-up-a-level cards and selling stop at 9.
-- **The two-race and two-class cards with one card:** you get the perks and none of the drawbacks. For example, a single-race Halfling with Mixed Heritage has no −1 to run away, and monsters get no bonus against that race.
+- **The two-race and two-class cards with one card:** you get the perks and none of the drawbacks. For example, monsters get no bonus against a single race with Mixed Heritage.
 
 ## Every card effect is implemented
 Monsters' special texts are all live. Some examples:
@@ -123,6 +123,9 @@ Treasures:
 - **[H5]** An Elf's helper level can't be the winning level. The rules sheet is silent and the FAQ has no ruling, so this is a house-rule choice.
 - **[H6]** Only the fighter's own escape rolls and theft rolls use the Weighted Die and Hen Hat Hex's −1.
 - **[H7]** A cap of 600 turns ends a stuck game on the highest level. It has never triggered in tests.
+
+## Base box, 22 Dec: checked again against the current printing
+We counted every base card and read the current rule book. Changed: Halfling, Wizard (Flight), Cleric (also for treasure won with a helper), Porter, Charming Kneepads (only higher levels, never for the win), Soothing Sousaphone, Snack on a Stick, Spiteful Mirror (only armor counts), Hug Juice (you may loot), strength of a monster may fall below 1, powers may be paid from the table, a helper can be paid with an item and picks the promised treasure, you choose which monster to run from first, a cheat card is looted on its own. Full table: `coverage.json` (made by `node coverage-make.js`).
 
 ## Trading
 - **[official]** Items on the table may be swapped with another hero or given away, never cards from the hand, never during a fight. The other hero may refuse; a gift needs no answer. The new item goes to the table and is worn at once if it fits.
@@ -195,7 +198,7 @@ What the added cards do: 217 new kinds in `cards-y.js`. Effects are hardly publi
 - **[X3]** Hirelings add their own bonus and never carry items. Public rules let some carry one.
 - **[X4]** The exit for four cards always takes your four weakest cards.
 - **[X5]** The Gnome uses the current printing (no penalty to run). An illusion also rules out asking for help in that fight.
-- **[X6]** A Porter can take the fall only when C or D is on, because those sets bring the rule.
+- **[X6]** A Porter can take the fall in every game: it stands on the current card. It adds 1 and holds one item outside your hands, slots and Big limit; the item is lost with it, but stays when somebody else has it fired.
 - **[X7]** Behind a door a steed can be fought at twice its bonus, for 1 level and 1 treasure; from the hand it can't.
 - **[X8]** In the Purple Smoke Room a lasting curse still sits on one hero only.
 - **[X9]** A steed cannot be doubled with the Loophole card, which the real rules allow.

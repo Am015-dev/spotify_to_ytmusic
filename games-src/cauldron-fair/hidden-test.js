@@ -32,7 +32,7 @@ const LEVELS = ['easy', 'normal', 'hard'];
 let steps = 0;
 for (let g = 0; g < games; g++) {
   const np = 2 + g % 3;
-  const G = CF.newGame({ players: np, seed: 777 + g, setMode: [1, 2, 3, 4][g % 4], ai: Array.from({ length: np }, (_, i) => LEVELS[(g + i) % 3]) }); G.nolog = false;
+  const G = CF.newGame({ ...(process.argv.includes('--boxes') ? { aunts: true, still: true } : {}), players: np, seed: 777 + g, setMode: [1, 2, 3, 4][g % 4], ai: Array.from({ length: np }, (_, i) => LEVELS[(g + i) % 3]) }); G.nolog = false;
   while (G.phase !== 'over') {
     const pend = CF.pending(G);
     for (const s of pend) {

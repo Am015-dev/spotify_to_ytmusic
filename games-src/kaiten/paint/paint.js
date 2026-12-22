@@ -18,7 +18,7 @@ const card = (id, file, seed) => ITEMS[id] = { file, w: CARD, h: CARD, vb: [512,
 card('tempura', 'tempura', 11); card('sashimi', 'sashimi', 21); card('dumpling', 'dumpling', 31);
 card('roll1', 'roll1', 41); card('roll2', 'roll2', 43); card('roll3', 'roll3', 47);
 card('salmon', 'salmon', 51); card('squid', 'squid', 53); card('egg', 'egg', 57);
-card('wasabi', 'wasabi', 61); card('wasabi-nigiri', 'wasabi-nigiri', 63); card('chop', 'chop', 71); card('pudding', 'pudding', 81);
+card('wasabi', 'wasabi', 61); card('wasabi-nigiri', 'wasabi-nigiri', 63); card('chop', 'chop', 71); card('pudding', 'pudding', 81); card('soy', 'soy', 91);
 ITEMS.back = { file: 'back', w: 320, h: 448, vb: [512, 717], q: .78, svg: () => I.back(91) };
 ITEMS.belt = { file: 'belt', w: 1024, h: 128, ov: 128, vb: [1152, 128], q: .78, svg: () => S.belt(101, 1152), opaque: true };
 ITEMS.counter = { file: 'counter', w: 1024, h: 256, ov: 256, vb: [1280, 256], q: .74, svg: () => S.counter(111, 1280), opaque: true };

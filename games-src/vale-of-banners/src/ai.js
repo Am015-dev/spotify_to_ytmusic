@@ -12,15 +12,33 @@
       case 'castle': b = 6.2; break;
       case 'mine': b = 1.5 + 1.0 * phasesLeft; break;
       case 'know': var e = V.KNOWBY[t.k].e; b = e.indexOf('end:') === 0 ? 3 : 2 + 3 * r; break;
-      case 'bld': b = { tower: 4.5, hall: 4.5, mint: 3.5, inn: 3.5, store: 3.5, carp: 3.5, chapel: 3.5, mkt: 3.5 }[t.k]; break;
+      case 'bld': b = { tower: 4.5, hall: 4.5, mint: 3.5, inn: 3.5, store: 3.5, carp: 3.5, chapel: 3.5, mkt: 3.5, hoist: 5.5, pale: 5 }[t.k]; break;
       case 'pas': b = 1.8 + t.n * 1.15; break;
       case 'ship': b = 3.5; break;
+      case 'way': b = 5; break; case 'wild': b = 6; break; case 'dbl': b = 5 + 3 * r; break;
       default: b = 2;
     }
-    return b + ((st && st[t.t]) || 0);
+    return b + ((st && st[t.t]) || 0) + (G.rule && G.rule.gift && G.rule.gift[t.t] || 0);
+  }
+  /* add-ons: what a question still open is worth, and what lies on the road, at the stones, on the keeps and in the trees */
+  var ASK = { castle: 4.5, white: 3.8, grab: 2.6, hall: 3, store: 2, ship: 1.2, hoist: 3.5, lane: 3, dbl: 2.4, pair: 5, tbonus: 4, gift: 7, kind: 1.5, topup: 2, swap: 1 };
+  function gap(p, M, A, B) {   /* empty spaces between two stones */
+    var d = {}, q = [], i; A.forEach(function (c) { d[c] = p.estate[c] ? 0 : 1; q.push(c); });
+    while (q.length) { q.sort(function (a, b) { return d[a] - d[b]; }); var x = q.shift(); if (B.indexOf(x) >= 0) return d[x]; M.CELLS[x].nb.forEach(function (n) { var w = d[x] + (p.estate[n] ? 0 : 1); if (d[n] == null || w < d[n]) { d[n] = w; if (q.indexOf(n) < 0) q.push(n); } }); } return 9;
+  }
+  function boxEval(G, p, s, r, b) {
+    var v = 0, B = G.box, late = Math.min(1, r * 4), left = G.nPhases - G.phase; if (V.actor(G) === s) G.pend.forEach(function (q) { v += (ASK[q.t] || 0) * (r > 0 ? 1 : .3); });
+    if (B.x8) { var N = V.roadNext(p), best = 0; V.goodsTypes(p).forEach(function (g) { var n = 0; N.slice(0, p.goods[g]).forEach(function (x) { if (x.num === g) n++; }); best = Math.max(best, n); }); v += best * 2.6 * late; if (N[0] && p.goods[N[0].num]) v += .8 * late; }
+    if (B.x11) { v += (b.crest || 0) * .95; var n = Object.keys(p.cr).length; v -= n * left * .9; if (V.hasCrest(p, 14)) v += 5 * left; if (V.hasCrest(p, 15)) v += 5 * left; if (V.hasCrest(p, 8) || V.hasCrest(p, 2)) v += left; [9, 12, 16, 17, 4, 1, 5].forEach(function (c) { if (V.hasCrest(p, c)) v += 5 * r; }); }
+    if (B.x4) { var M = V.mapOf(p), st = V.STONES, D = [gap(p, M, st[0], st[1]), gap(p, M, st[1], st[2]), gap(p, M, st[0], st[2])], add = V.PHASE_BONUS[Math.min(4, G.phase)]; if ((p.link || 0) < 3) D.forEach(function (d) { if (d) v += add * .45 * Math.pow(Math.max(0, 1 - d / 7), 2) * late; }); }
+    if (B.x13) { var A = V.treeAreas(p); v += V.treePts(p) * .95; p.tb.forEach(function (f) { v += (1 + ((A[f] || [0])[0])) * 1.1 * r; }); v += Object.keys(p.tsp).length * (1.5 + 2.5 * r); V.TERRLAYER.forEach(function (l, i) { if (p.tl[i]) return; var k = l.filter(function (x) { return p.tsp[x]; }).length; v += 4 * Math.pow(k / l.length, 2) * late; });
+      p.store.forEach(function (t) { if (t.t === 'dbl') { v += 2.6 * late; if (p.tb.indexOf(t.a) >= 0) v += .9 * late; if (p.tb.indexOf(t.b) >= 0) v += .9 * late; } }); }
+    return v;
   }
   V.evalSeat = function (G, s) {
     var p = G.P[s], M = V.mapOf(p), r = rem(G), st = STYLE[G.seats[s].style] || null, v = p.vp;
+    var boxed = Object.keys(G.box || {}).length > 0;
+    if (G.x10) { v = p.vp / p.target * 9 + (p.laps || 0) * 11 + V.estateFilled(p) * 2.6; if (G.over) return v + (G.winner === s ? 50 : 0); }
     if (G.over) { return p.vp * 1 + (G.winner === s ? 5 : 0); }
     v += p.silver * (1 + (st && st.silver || 0)) + Math.min(p.workers, 4) * (0.5 + 0.15 * r) + Math.max(0, p.workers - 4) * 0.08;
     var gsum = 0; V.goodsTypes(p).forEach(function (g) { gsum += p.goods[g]; });
@@ -28,8 +46,8 @@
     /* stored tiles: worth something only if they can still go somewhere and there is time */
     var tf = Math.min(1, r * 4);
     p.store.forEach(function (t) {
-      var spots = 0; for (var i = 0; i < 37; i++) if (M.CELLS[i].col === t.t && !p.estate[i]) spots++;
-      if (!spots) return; var adj = V.placeTargets(p, t, 0).length;
+      var spots = 0; for (var i = 0; i < M.CELLS.length; i++) if ((M.CELLS[i].col === t.t || t.t === 'way' || t.t === 'wild') && !p.estate[i]) spots++;
+      if (!spots || t.t === 'dbl') return; var adj = V.placeTargets(p, t, 0).length;
       v += tileVal(G, p, t, r, st) * tf * (adj ? 0.45 : 0.25);
     });
     /* estate: region progress (finishing early is worth the season bonus), colour progress */
@@ -37,7 +55,7 @@
       if (p.regDone[reg.id]) return;
       var f = 0; reg.cells.forEach(function (x) { if (p.estate[x]) f++; });
       if (!f) return; var sz = reg.cells.length;
-      v += (0.4 * f / sz + 0.6 * (f / sz) * (f / sz)) * (V.REGION_PTS[Math.min(8, sz)] + V.PHASE_BONUS[Math.min(4, G.phase)]) * 0.55 * Math.min(1, r * 2.5);
+      v += (0.4 * f / sz + 0.6 * (f / sz) * (f / sz)) * (V.fieldPts(p, reg) + V.PHASE_BONUS[Math.min(4, G.phase)]) * 0.55 * Math.min(1, r * 2.5);
     });
     for (var col in M.COLCOUNT) {
       if (p.colDone[col]) continue; var f = 0, n = M.COLCOUNT[col];
@@ -50,7 +68,7 @@
     var b = V.endBreakdown(G, p); v += b.lore * 0.9;
     if (st) { for (var x in p.estate) { var t = p.estate[x]; if (st[t.t]) v += st[t.t] * 0.5; } }
     v += p.pos * 0.4;
-    return v;
+    return boxed ? v + boxEval(G, p, s, r, b) : v;
   };
   function apply(G, m) { var c = fclone(G); V.performMove(c, m); return c; }
   /* a tile taken into a full storage costs one: count the table after the best throw-away, not with four tiles */
@@ -73,10 +91,12 @@
   V.aiMove = function (G, lvl, ok) {   /* ok(m, all) = only these moves (first game) */
     var s = V.actor(G), M = V.validMoves(G); if (ok) M = M.filter(function (m, i, a) { return ok(m, a); });
     if (!M.length) return null; if (M.length === 1) return M[0];
-    lvl = lvl || G.seats[s].ai || 'normal';
+    var skill = lvl == null && G.seats[s].skill != null ? G.seats[s].skill : null;   /* the journey: one number, 0 = plays loosely, 5 = normal, 10 = hard */
+    lvl = skill == null ? lvl || G.seats[s].ai || 'normal' : skill > 5 && noise(G) < (skill - 5) / 5 ? 'hard' : 'normal';
     if (lvl === 'first') return M[0];
     if (lvl === 'random') return M[Math.floor(V.rnd(G) * M.length)];
     var sc = M.map(function (m) { var c = apply(G, m); return { m: m, c: c, v: settle(c, s) }; });
+    if (skill != null && skill < 5) sc.forEach(function (x) { x.v += noise(G) * (5 - skill) * 3; });
     if (lvl === 'easy') { sc.forEach(function (x) { x.v += noise(G) * 6; }); }
     /* gentle = first-game rival: steady but loose, so following the ★ (one-step best) wins about 2 in 3, and a careful reader can win too */
     if (lvl === 'gentle') {
@@ -94,10 +114,9 @@
   };
   /* a one-line reason for the hint bulb */
   V.why = function (G, m) {
-    var p = G.P[V.actor(G)];
+    var p = G.P[V.actor(G)]; if (m.k === 'place') return 'Build ' + V.tileName(p.store[m.s]) + ' on a ' + V.mapOf(p).CELLS[m.cell].num + ' space.';
     switch (m.k) {
       case 'take': return 'Take ' + V.tileName(G.depots[m.v][m.slot]) + ' for your storage.';
-      case 'place': var c = V.CELLS[m.cell]; return 'Build ' + V.tileName(p.store[m.s]) + ' on a ' + c.num + ' space.';
       case 'sell': return 'Sell your ' + V.GOODS[m.v] + ' for points and silver.';
       case 'workers': return 'Take workers to bend later dice.';
       case 'buy': return 'Buy ' + V.tileName(V.buyTile(G, m)) + (m.v ? ' from stall ' + m.v : ' from the back lane') + ' for silver.';

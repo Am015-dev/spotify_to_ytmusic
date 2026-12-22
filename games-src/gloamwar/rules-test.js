@@ -24,7 +24,7 @@ eq(W.NAT_ORDER.map(n => tot[n][0] + tot[n][1]), [15, 10, 20, 15, 15, 42, 18, 30]
 const faces = s => W.FACES[s].slice().sort().join('');
 eq([faces('D'), faces('G')], ['CCEMWX', 'ACEMXY'], 'action die faces');
 eq([W.DICE0.D, W.DICE0.G, W.DICEMAX.D, W.DICEMAX.G], [4, 7, 6, 10], 'dice start and max');
-eq(W.HUNT_STD.length, 16, 'standard watch tiles'); eq(Object.values(W.HUNT_SPECIAL).map(t => t.side).sort().join(''), 'DDDDGGGG', 'special watch tiles 4 + 4');
+eq(W.HUNT_STD.length, 16, 'standard watch tiles'); eq(Object.values(W.HUNT_SPECIAL).filter(t => !t.x).map(t => t.side).sort().join(''), 'DDDDGGGG', 'special watch tiles 4 + 4');
 ok(Object.values(W.HUNT_SPECIAL).filter(t => t.side === 'G').every(t => t.stop), 'every Night Court special tile stops a step');
 eq(W.CARDS.length, 96, 'event cards'); ['DC', 'DS', 'GC', 'GS'].forEach(d => eq(W.CARDS.filter(c => c.deck === d).length, 24, d + ' size'));
 ok(W.CARDS.filter(c => c.deck[1] === 'C').every(c => c.type === 'C'), 'character decks hold character cards');
@@ -154,5 +154,6 @@ G = fresh(); G.drawn = G.pool.filter(t => t.v === 'eye'); G.pool = G.pool.filter
 { const H = W.newGame({ seed: 5 }); H.pend = { h: 'recruit', side: 'D', d: { got: [] } }; const b = JSON.stringify([H.A, H.pend]); let thrown = false;
   try { W.performMove(H, { t: 'mv', from: 'citadel', to: 'nettlemoor', u: { au: [1, 0, 0] } }); } catch (e) { thrown = true; }
   ok(!thrown, 'stale army move does not throw in a recruit decision'); ok(JSON.stringify([H.A, H.pend]) === b, 'stale army move leaves the game unchanged'); }
+{ const H = W.newGame({ seed: 5 }); H.pend = null; H.phase = 'act'; H.table.G = ['gc17']; H.F.loc = 'briarreach'; H.F.prog = 2; W.placeRevealed(H, 'quarryglen'); let n = 0; for (let p = H.pend; p; p = p.d && p.d.back) if (p.h === 'tileq' && p.d.k === 'thing') n++; eq(n, 1, 'a found Relic passes the hall of the thing below: asked once'); }
 console.log(`rules-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

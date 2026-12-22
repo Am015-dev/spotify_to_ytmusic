@@ -28,7 +28,7 @@ function rvSay(S,p){const nm=esc(p.nm);if(!G||G.over||G.phase!=='offer'||BF.busy
 function bfRivHTML(S){const i=rvSeat();if(i<0)return '';const p=S.pl[i];const c=rvColour();const nd=rvNeeds(S,p);const live=!BF.busy;
   const pc=typeof sgPicOf==='function'&&sgPicOf(p.nm);let rows='';
   for(let r=0;r<5;r++){const L=p.lines[r];let rk='';for(let col=0;col<5;col++){const k=4-col;if(k>=cap(r)){rk+='<b class="rv-c no"></b>';continue}const key=`l${i}_${r}_${k}`;const t=L[k];rk+=`<b class="rv-c" data-s="${key}">${t!=null?bfTile(t,key):''}</b>`}
-    let wl='';for(let col=0;col<5;col++){const key=`w${i}_${r}_${col}`;const v=p.wall[r][col];wl+=`<b class="rv-c w" data-s="${key}"${v<0&&!S.ex.gray?` style="--wc:${TCSS[WALLC(r,col)]}"`:''}>${v>=0?bfTile(v<5?v:PRISM,key):S.ex.gray?'':`<i class="pr">${bfUse(WALLC(r,col))}</i>`}</b>`}
+    let wl='';for(let col=0;col<5;col++){const key=`w${i}_${r}_${col}`;const v=p.wall[r][col];wl+=`<b class="rv-c w" data-s="${key}"${v<0&&!S.ex.gray?` style="--wc:${TCSS[WALLC(r,col)]}"`:''}>${v>=0?bfTile(v<5?v:PRISM,key):S.ex.gray&&printAt(r,col)<0?'':`<i class="pr">${bfUse(S.ex.gray?printAt(r,col):WALLC(r,col))}</i>`}</b>`}
     const need=live&&c>=0&&nd.some(x=>x.r===r&&x.c===c),could=live&&c>=0&&!need&&!nd.some(x=>x.c===c)&&rvRoom(S,p,c).r===r;
     rows+=`<div class="rv-row${need?' need':could?' could':''}"><div class="rv-rk">${rk}</div><div class="rv-wl">${wl}</div></div>`}
   let fl='';for(let k=0;k<7;k++){const key=`x${i}_${k}`;const t=p.floor[k];fl+=`<b class="rv-c f" data-s="${key}">${t!=null?bfTile(t,key):''}</b>`}
