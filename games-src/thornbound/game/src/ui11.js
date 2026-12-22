@@ -20,25 +20,6 @@ const HP={
  hand:()=>'<svg viewBox="0 0 64 64"><rect x="8" y="22" width="14" height="30" rx="3" transform="rotate(-18 15 37)" fill="#fbf1d2" stroke="#7a1f31" stroke-width="2.5"/><rect x="25" y="14" width="14" height="34" rx="3" fill="#fbf1d2" stroke="#7a1f31" stroke-width="2.5"/><rect x="42" y="22" width="14" height="30" rx="3" transform="rotate(18 49 37)" fill="#fbf1d2" stroke="#7a1f31" stroke-width="2.5"/></svg>'
 };
 function hpics(items){return '<div class="gxh-pics">'+items.map(it=>it==='>'?'<span class="gxh-ar">&rarr;</span>':'<figure>'+(HP[it[0]]?HP[it[0]](it[2]):'')+(it[1]?'<figcaption>'+it[1]+'</figcaption>':'')+'</figure>').join('')+'</div>'}
-// ---------------------------------------------------------------- where each bubble points
-const hq=s=>()=>document.querySelector(s);
-const hfirst=(...sels)=>()=>{for(const s of sels){const e=document.querySelector(s);if(e&&e.getBoundingClientRect().width)return e}return null};
-const HLP_STEPS={
- bid:{target:hq('#handw'),title:'Make a secret bid',text:'Tap a card, then the glowing spot. Highest bid picks first.',pic:()=>HP.back()},
- bidRes:{target:hq('#handw'),title:'Take a Kingdom Card',text:'Tap a glowing Kingdom Card for a lasting power. Or tap Keep my card.',pic:()=>HP.kc()},
- occupier:{target:hfirst('#handw'),title:'Tuck a card under',text:'Pick the hand card that sits under your new Kingdom Card. It cannot fight.',pic:()=>HP.back()},
- herald:{target:hfirst('.tb-loc.glow.rec .tb-ring','.tb-loc.glow .tb-ring'),title:'Place your Herald',text:'Tap a glowing location. Your Herald pays off only if you win that region.',pic:()=>HP.herald()},
- place:{target:hq('#handw'),title:'Hide a card',text:'Tap a card, then tap a region. It stays hidden until the Clash.',pic:()=>HP.region()},
- tie:{target:hfirst('#act .btn','#handw'),title:'A tie!',text:'Add one more hidden card to break it, or tap Pass.',pic:()=>HP.swords()},
- spring:{target:hfirst('.tbx-pan g.rglow rect','#act .btn'),title:'Send Supporters',text:'Tap a region to send a Supporter. It adds +1 Strength in its first Clash. Then tap Done.',pic:()=>HP.supp()},
- day:{target:hfirst('#act .btn.pri','#act .btn'),title:'The Clash',text:'The cards are face up. Highest total Strength wins. Tap Done to fight.',pic:()=>HP.swords()},
- autumn:{target:hfirst('#act [data-a=powers]','#act .btn.pri','#act .btn'),title:'Autumn options',text:'Optional: Govern or Journey with a card. Tap Powers to look, or Done to skip.',pic:()=>HP.scroll()},
- clashOrder:{target:hfirst('.tbx-pan g.rglow rect'),title:'Order the Clashes',text:'Tap the regions in the order they will fight.',pic:()=>HP.swords()},
- location:{target:hfirst('.tb-loc.glow.rec .tb-ring','.tb-loc.glow .tb-ring'),title:'Claim a location',text:'You won! Tap one of the two locations to claim its Influence.',pic:()=>HP.loc('+1')},
- bonus:{target:hfirst('#main','#handw','#act .btn'),title:'Location bonus',text:'Optional extra from your location. Choose an option, or skip it.',pic:()=>HP.star()},
- siteBuy:{target:hfirst('#main','#handw','#act .btn'),title:'Spend your Lore',text:'Lore buys stronger Site of Power cards. Keep it if nothing fits.',pic:()=>HP.scroll()},
- discardDown:{target:hfirst('#main','#handw','#act .btn'),title:'Too many cards',text:'Your hand is over its limit. Discard cards down to the limit.',pic:()=>HP.hand()}
-};
 // ---------------------------------------------------------------- the rules cards (<= 20 words each, a picture each)
 const HLP_RULES=[
  {title:'The goal',text:'Hold the most Influence when the last round ends. Influence is your score.',pic:()=>hpics([['star','Influence'],'>',['crown','Winner']])},
@@ -143,7 +124,7 @@ const bulbOpenNow=()=>!!document.querySelector('.gxh-bulbb');
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
-  GXH.init({game:'thornbound',defaultOn:true,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.kcb,.gx-board svg text,.glow,.rglow,.rec,.rrec,#act .btn,#main .opt,#main [data-a=mv],#spots .bspot'});
+  GXH.init({game:'thornbound',defaultOn:true,steps:{},rules:HLP_RULES,avoid:'.kcb,.gx-board svg text,.glow,.rglow,.rec,.rrec,#act .btn,#main .opt,#main [data-a=mv],#spots .bspot'});
   GXH.bulb({el:'#bulbbtn',suggest:hlpSuggest,rulesFor:hlpPhase})}
 // F15: one tap on the bulb shows the tip. gx-help treats a bulb tap while any help is open as "close only"; when a coach bubble is open we close it first
 // (window capture runs before gx-help's document listener), so the same tap opens the bulb's tip. A tap on the bulb while its own tip is open still closes it.

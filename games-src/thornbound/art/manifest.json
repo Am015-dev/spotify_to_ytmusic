@@ -51,7 +51,83 @@
   "kc48": "kc48",
   "kc49": "kc49",
   "kc50": "kc50",
-  "kc51": "kc51"
+  "kc51": "kc51",
+  "c_gilded_11": "c_gilded_11",
+  "c_choir_15": "c_choir_15",
+  "c_heath_6": "c_heath_6",
+  "c_gilded_14": "c_gilded_14",
+  "c_lantern_7": "c_lantern_7",
+  "c_gilded_13": "c_gilded_13",
+  "c_choir_1": "c_choir_1",
+  "c_gilded_7": "c_gilded_7",
+  "c_heath_7": "c_heath_7",
+  "c_lantern_0": "c_lantern_0",
+  "c_lantern_6": "c_lantern_6",
+  "c_gilded_17": "c_gilded_17",
+  "c_gilded_6": "c_gilded_6",
+  "c_choir_4": "c_choir_4",
+  "c_gilded_3": "c_gilded_3",
+  "c_lantern_17": "c_lantern_17",
+  "c_lantern_4": "c_lantern_4",
+  "c_gilded_15": "c_gilded_15",
+  "c_lantern_18": "c_lantern_18",
+  "c_lantern_14": "c_lantern_14",
+  "c_heath_1": "c_heath_1",
+  "c_heath_12": "c_heath_12",
+  "c_choir_6": "c_choir_6",
+  "c_heath_2": "c_heath_2",
+  "c_gilded_8": "c_gilded_8",
+  "c_gilded_10": "c_gilded_10",
+  "c_choir_8": "c_choir_8",
+  "c_heath_3": "c_heath_3",
+  "c_choir_9": "c_choir_9",
+  "c_lantern_13": "c_lantern_13",
+  "c_choir_12": "c_choir_12",
+  "c_gilded_4": "c_gilded_4",
+  "c_gilded_16": "c_gilded_16",
+  "c_lantern_5": "c_lantern_5",
+  "c_heath_4": "c_heath_4",
+  "c_heath_5": "c_heath_5",
+  "c_lantern_9": "c_lantern_9",
+  "c_lantern_12": "c_lantern_12",
+  "c_lantern_10": "c_lantern_10",
+  "c_lantern_3": "c_lantern_3",
+  "c_choir_11": "c_choir_11",
+  "c_heath_13": "c_heath_13",
+  "c_gilded_2": "c_gilded_2",
+  "c_heath_9": "c_heath_9",
+  "c_gilded_18": "c_gilded_18",
+  "c_lantern_1": "c_lantern_1",
+  "c_lantern_8": "c_lantern_8",
+  "c_gilded_9": "c_gilded_9",
+  "c_choir_14": "c_choir_14",
+  "c_heath_16": "c_heath_16",
+  "c_choir_10": "c_choir_10",
+  "c_heath_18": "c_heath_18",
+  "c_gilded_1": "c_gilded_1",
+  "c_gilded_0": "c_gilded_0",
+  "c_choir_0": "c_choir_0",
+  "c_lantern_15": "c_lantern_15",
+  "c_gilded_5": "c_gilded_5",
+  "c_heath_11": "c_heath_11",
+  "c_choir_16": "c_choir_16",
+  "c_choir_13": "c_choir_13",
+  "c_lantern_16": "c_lantern_16",
+  "c_choir_7": "c_choir_7",
+  "c_heath_0": "c_heath_0",
+  "c_lantern_11": "c_lantern_11",
+  "c_choir_17": "c_choir_17",
+  "c_heath_17": "c_heath_17",
+  "c_heath_10": "c_heath_10",
+  "c_choir_5": "c_choir_5",
+  "c_heath_8": "c_heath_8",
+  "c_choir_3": "c_choir_3",
+  "c_choir_18": "c_choir_18",
+  "c_choir_2": "c_choir_2",
+  "c_heath_14": "c_heath_14",
+  "c_lantern_2": "c_lantern_2",
+  "c_heath_15": "c_heath_15",
+  "c_gilded_12": "c_gilded_12"
  },
  "size": {
   "kc01": [
@@ -257,6 +333,310 @@
   "kc51": [
    256,
    256
+  ],
+  "c_gilded_11": [
+   330,
+   228
+  ],
+  "c_choir_15": [
+   330,
+   228
+  ],
+  "c_heath_6": [
+   330,
+   228
+  ],
+  "c_gilded_14": [
+   330,
+   228
+  ],
+  "c_lantern_7": [
+   330,
+   228
+  ],
+  "c_gilded_13": [
+   330,
+   228
+  ],
+  "c_choir_1": [
+   330,
+   228
+  ],
+  "c_gilded_7": [
+   330,
+   228
+  ],
+  "c_heath_7": [
+   330,
+   228
+  ],
+  "c_lantern_0": [
+   330,
+   228
+  ],
+  "c_lantern_6": [
+   330,
+   228
+  ],
+  "c_gilded_17": [
+   330,
+   228
+  ],
+  "c_gilded_6": [
+   330,
+   228
+  ],
+  "c_choir_4": [
+   330,
+   228
+  ],
+  "c_gilded_3": [
+   330,
+   228
+  ],
+  "c_lantern_17": [
+   330,
+   228
+  ],
+  "c_lantern_4": [
+   330,
+   228
+  ],
+  "c_gilded_15": [
+   330,
+   228
+  ],
+  "c_lantern_18": [
+   330,
+   228
+  ],
+  "c_lantern_14": [
+   330,
+   228
+  ],
+  "c_heath_1": [
+   330,
+   228
+  ],
+  "c_heath_12": [
+   330,
+   228
+  ],
+  "c_choir_6": [
+   330,
+   228
+  ],
+  "c_heath_2": [
+   330,
+   228
+  ],
+  "c_gilded_8": [
+   330,
+   228
+  ],
+  "c_gilded_10": [
+   330,
+   228
+  ],
+  "c_choir_8": [
+   330,
+   228
+  ],
+  "c_heath_3": [
+   330,
+   228
+  ],
+  "c_choir_9": [
+   330,
+   228
+  ],
+  "c_lantern_13": [
+   330,
+   228
+  ],
+  "c_choir_12": [
+   330,
+   228
+  ],
+  "c_gilded_4": [
+   330,
+   228
+  ],
+  "c_gilded_16": [
+   330,
+   228
+  ],
+  "c_lantern_5": [
+   330,
+   228
+  ],
+  "c_heath_4": [
+   330,
+   228
+  ],
+  "c_heath_5": [
+   330,
+   228
+  ],
+  "c_lantern_9": [
+   330,
+   228
+  ],
+  "c_lantern_12": [
+   330,
+   228
+  ],
+  "c_lantern_10": [
+   330,
+   228
+  ],
+  "c_lantern_3": [
+   330,
+   228
+  ],
+  "c_choir_11": [
+   330,
+   228
+  ],
+  "c_heath_13": [
+   330,
+   228
+  ],
+  "c_gilded_2": [
+   330,
+   228
+  ],
+  "c_heath_9": [
+   330,
+   228
+  ],
+  "c_gilded_18": [
+   330,
+   228
+  ],
+  "c_lantern_1": [
+   330,
+   228
+  ],
+  "c_lantern_8": [
+   330,
+   228
+  ],
+  "c_gilded_9": [
+   330,
+   228
+  ],
+  "c_choir_14": [
+   330,
+   228
+  ],
+  "c_heath_16": [
+   330,
+   228
+  ],
+  "c_choir_10": [
+   330,
+   228
+  ],
+  "c_heath_18": [
+   330,
+   228
+  ],
+  "c_gilded_1": [
+   330,
+   228
+  ],
+  "c_gilded_0": [
+   330,
+   228
+  ],
+  "c_choir_0": [
+   330,
+   228
+  ],
+  "c_lantern_15": [
+   330,
+   228
+  ],
+  "c_gilded_5": [
+   330,
+   228
+  ],
+  "c_heath_11": [
+   330,
+   228
+  ],
+  "c_choir_16": [
+   330,
+   228
+  ],
+  "c_choir_13": [
+   330,
+   228
+  ],
+  "c_lantern_16": [
+   330,
+   228
+  ],
+  "c_choir_7": [
+   330,
+   228
+  ],
+  "c_heath_0": [
+   330,
+   228
+  ],
+  "c_lantern_11": [
+   330,
+   228
+  ],
+  "c_choir_17": [
+   330,
+   228
+  ],
+  "c_heath_17": [
+   330,
+   228
+  ],
+  "c_heath_10": [
+   330,
+   228
+  ],
+  "c_choir_5": [
+   330,
+   228
+  ],
+  "c_heath_8": [
+   330,
+   228
+  ],
+  "c_choir_3": [
+   330,
+   228
+  ],
+  "c_choir_18": [
+   330,
+   228
+  ],
+  "c_choir_2": [
+   330,
+   228
+  ],
+  "c_heath_14": [
+   330,
+   228
+  ],
+  "c_lantern_2": [
+   330,
+   228
+  ],
+  "c_heath_15": [
+   330,
+   228
+  ],
+  "c_gilded_12": [
+   330,
+   228
   ]
  }
 }

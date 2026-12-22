@@ -99,17 +99,17 @@ function showRules() {
   var god = function (id, txt) { var g = D.GODS.filter(function (x) { return x.id === id; })[0]; return '<li class="rl"><span class="ri">' + icon(g.icon) + '</span><span><b>' + g.n + ':</b> ' + txt + '</span></li>'; };
   drawer('How to play', '<div class="rules">' +
     '<h3>1. The goal</h3><p>Finish with the most points. You score at the end, and <b>every card you own</b> (in your hand or played) scores for the symbol printed on it. So buy cards that match how you play.</p>' +
-    '<h3>2. Your turn</h3><ol><li><b>Play ONE card</b> from your hand.</li><li><b>Do what it says</b> (see the roles below).</li><li>Your played cards pile up face up. Play the <b>Herald</b> to take them all back.</li></ol>' +
+    '<h3>2. Your turn</h3><ol><li><b>Play ONE card</b> from your hand.</li><li><b>Do what it says</b> (see the roles below).</li><li>Your played cards pile up face up. Play the <b>Herald</b> to take them all back.</li></ol><p>Everyone starts with the same 7 cards: Herald, Builder, two Governors, Trader, Envoy and Patron. All others, the Settler too, are bought.</p>' +
     '<h3>3. The roles</h3><ul class="rls">' +
     role('arch', 'moves your ' + icon('cart') + ' carts and ' + icon('ship') + ' ships, then you build ' + icon('house') + ' houses next to them.') +
     role('pref', 'a region with its good showing makes goods for every house there, and you get 1 extra. Or collect the coins on flipped regions.') +
     role('merc', 'take 3 ' + COIN + ' (5 if bought), then buy or sell goods, 2 kinds at most.') +
     role('sen', 'buy up to 2 cards from the market.') +
-    role('cons', 'buy 1 card, but only pay the goods printed on it.') +
+    role('cons', '(bought) buy 1 card, but only pay the goods printed on it.') +
     role('dipl', 'do the same as the top card of the rival’s pile.') +
-    role('colo', 'add carts or ships (1 ' + gi('food') + ' + 1 ' + gi('tool') + ' each), or take 5 ' + COIN + ' + 1 per cart or ship on the map.') +
+    role('colo', '(bought) add carts or ships (1 ' + gi('food') + ' + 1 ' + gi('tool') + ' each), or take 5 ' + COIN + ' + 1 per cart or ship on the map.') +
     role('trib', 'take all your played cards back (+1 ' + COIN + ' per card over 3). You may also buy 1 cart or ship.') +
-    role('spec', 'each of your houses in cities of its good makes 1 of that good.') + '</ul>' +
+    role('spec', '(bought) each of your houses in cities of its good makes 1 of that good.') + '</ul>' +
     '<h3>4. Goods and coins</h3><p>' + G5.map(gi).join('') + ' brick, grain, tools, wine, cloth. Buy and sell price: 3, 4, 5, 6, 7 ' + COIN + '. Your storehouse has 12 spaces. Each holds 1 good <i>or</i> 1 waiting cart or ship. If more arrives than fits, you choose what to keep.</p>' +
     '<h3>5. Moving and building</h3><ol><li>Carts use roads, ships use sea lanes. You get 1 step per cart or ship on the map.</li><li>First step goes onto a line. Each next step goes through a city onto the next line.</li><li>You may pass a busy line, but never end on one.</li><li>Then build in cities at either end of a line you stand on.</li></ol>' +
     '<p>A house costs 1 ' + gi('brick') + ' + 1 of the city’s good (brick cities: just 1 ' + gi('food') + '), plus coins: brick 1, grain 2, tools 3, wine 4, cloth 5, times the houses there after yours. One house per city each. Never in the capital (Caput).</p>' +
@@ -135,7 +135,7 @@ function actRule(k) {
     spec: 'each of your houses in cities of its good makes 1 of that good.' }[k];
 }
 function showCards() {
-  var seen = {}, h = '<p class="small">7 starting cards each, plus 15 market cards.</p>';
+  var seen = {}, h = '<p class="small">7 starting cards each (two are Governors), plus 15 market cards.</p>';
   var list = D.START_HAND.map(function (id) { return [id, 'Start × 2 players']; });
   D.DECK_STACKS(2).forEach(function (st, n) { st.forEach(function (id) { list.push([id, 'Market ' + (n ? 'II' : 'I')]); }); });
   list.forEach(function (x) { var c = D.CARDS[x[0]]; var cost = Object.keys(c.cost).map(function (g) { return c.cost[g] + ' ' + D.GOOD_NAME[g]; }).join(' + ') || 'none';
