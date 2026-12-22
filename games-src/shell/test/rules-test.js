@@ -26,9 +26,9 @@ const LOOK = () => {
     await p.goto(await gx.url(slug, { query: '?dev=1', ...(HTML ? { file: HTML } : {}) }), { waitUntil: 'load' }); await p.waitForFunction(() => window.GXDEV_ACT && window.GXR, null, { timeout: 30000 }); await p.waitForTimeout(800);
     await p.evaluate(async () => { try { await GXDEV_ACT('newGame', {}); } catch (e) { } await new Promise(r => setTimeout(r, 700)); try { await GXDEV_ACT('move', { index: 0 }); } catch (e) { } }); await p.waitForTimeout(700);
     await p.addStyleTag({ content: '[id^=gxdev],[class*=gxdev]{display:none!important}' });
-    await p.evaluate(() => { GXR.open(); window.requestAnimationFrame = () => 0; });    // the table stands still from here: software 3D takes minutes
+    await p.evaluate(() => { GXR.open(); window.requestAnimationFrame = () => 0; const c = document.createElement('style'); c.textContent = 'canvas,video{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}'; document.head.appendChild(c); });    // the table stands still and hidden from here: software 3D takes minutes
     const N = await p.evaluate(() => GXR.pages().length), rows = [];
-    const tap = s => p.click(s, { timeout: 4000 }).catch(e => F.push('cannot tap ' + s)), cur = () => p.evaluate(() => document.querySelector('#gxr article h2').textContent);
+    const tap = s => p.click(s, { timeout: 15000 }).catch(e => F.push('cannot tap ' + s)), cur = () => p.evaluate(() => document.querySelector('#gxr article h2').textContent);
     for (let i = 0; i < N; i++) {
       const id = await p.evaluate(i => GXR.pages()[i].id, i); if (size === 'phone') await tap('#gxr .gxr-toc'); if (SHOTS && size === 'phone' && !i) await p.screenshot({ path: path.join(SHOTS, `${slug}-phone-contents.png`) });
       await tap(`#gxr nav [data-gxr="${id}"]`); await p.waitForFunction(() => [...document.querySelectorAll('#gxr article img')].every(i => i.complete), null, { timeout: 5000 }).catch(() => { });

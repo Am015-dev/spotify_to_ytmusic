@@ -199,7 +199,6 @@ html.ph-w .prompt{padding:26px 32px}html.ph-w .tw-endart{margin:-26px -32px 20px
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}.pgrid .pc{text-align:center;font-size:16px;position:relative}.pgrid img{width:100%;display:block}.pgrid .x2{position:absolute;right:3px;top:3px;background:var(--lamp);border-radius:6px;padding:0 5px;font-weight:700}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.lcard{text-align:center;font-size:16px}.lcard img{width:120px;height:120px}
 .xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.xcard svg{width:52px;height:52px;float:left;margin:0 10px 4px 0}
-.guess{margin-top:14px}.guess summary{cursor:pointer;min-height:44px;font-weight:700}
 html.sk-row .gx-row{position:relative;isolation:isolate}html.sk-row .gx-row::before{content:'';position:absolute;inset:0 -4px 0 -10px;z-index:-1;pointer-events:none;border:solid transparent;border-width:12px;border-image:url(media/ui-row-c.webp) 30 fill/12px stretch}
 @media (max-width:719px){.gx-drawer:not(#setd){height:auto;max-height:calc(100dvh - 24px);border-radius:18px 18px 0 0;padding-bottom:var(--sab,0)}}
 
@@ -292,4 +291,4 @@ html.twl:not(.ph-w) .pcard [data-qkind]>p{display:none}html.twl:not(.ph-w) .pcar
 /* the painted title is a picture, not a backdrop: drawn over the same CSS background on a wide screen */
 .tart{display:none}@media (min-width:1000px) and (orientation:landscape){.tart{display:block;position:absolute;inset:0;width:100%;height:100%}}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
-#rulesbody :is(p,li){max-width:29em}#optbody small{font-size:16px!important}
+#optbody small{font-size:16px!important}

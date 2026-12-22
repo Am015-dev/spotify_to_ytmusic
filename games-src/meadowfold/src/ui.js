@@ -635,7 +635,7 @@ function hint() {
   toast({ take: 'Try the glowing pocket.', place: 'Try the glowing hex.', card: 'Invite the glowing animal.', cube: 'Settle the animal on the glowing hex.' }[m.t]);
 }
 
-// ---------- results, scores, rules ----------
+// ---------- results, scores (the rules book is rules.js) ----------
 function scoreRows(s) { var sc = E.score(s); return [['Trees', sc.trees], ['Mountains', sc.mounts], ['Fields', sc.fields], ['Buildings', sc.builds], [G.side === 'A' ? 'River (' + sc.river + ')' : 'Islands (' + sc.islands + ')', sc.water], ['Animals', sc.animals], ['Spirit', sc.spirit], ['Total', sc.total]]; }
 function scoresHTML() {
   var rows = scoreRows(G.seats[0]).map(function (r, j) { if (j === 6 && !G.spirits) return ''; return '<tr' + (j === 7 ? ' class="tot"' : '') + '><th>' + r[0].replace(/ \(.*/, '') + '</th>' + G.seats.map(function (s) { return '<td>' + scoreRows(s)[j][1] + '</td>'; }).join('') + '</tr>'; }).join('');   // no Spirit row when spirits are off
@@ -666,17 +666,6 @@ function showResults() {
   $('#titleB').onclick = function () { showTitle(); };
   try { localStorage.removeItem('mf_save'); } catch (e) { }
 }
-var RULES_HTML = '<h3>Goal</h3><p>Build the best valley. Shape landscapes, then invite animals to live in them. Most points wins.</p>' +
-  '<h3>Your turn</h3><ol><li><b>Take one pocket</b> of 3 tokens and place all 3 on your board.</li><li><b>Invite one animal</b> (optional): take a card. Hold at most 4 unfinished cards.</li><li><b>Settle animals</b> (optional, as many as you can): when a card\'s habitat is on your board, put its block on the hex with the animal\'s picture. Turn the pattern any way.</li></ol>' +
-  '<p>Do these in any order. One animal per hex. Nothing stacks on an animal. A token can serve several habitats.</p>' +
-  '<h3>Stacking</h3><ul><li><b>Mountain</b>: grey on grey, up to 3 high.</li><li><b>Tree</b>: leaves alone, or on 1 or 2 trunks. Nothing on leaves.</li><li><b>Building</b>: red on one grey, trunk or red.</li><li><b>Water</b> and <b>field</b>: never stack.</li></ul>' +
-  '<h3>Scoring</h3><ul><li>Trees: 1 / 3 / 7 by height.</li><li>Mountains: 1 / 3 / 7, only next to another mountain.</li><li>Fields: 5 per group of 2 or more.</li><li>Buildings: 5 if 3+ different colours touch it.</li><li>Side A river: longest line of water: 2/5/8/11/15 for 2-6, +4 each after.</li><li>Side B islands: 5 per land area split by water.</li><li>Animal cards: the highest number uncovered.</li><li>Spirit: its bonus, if you settled it.</li></ul>' +
-  '<h3>End</h3><p>When the pouch can\'t refill a pocket, or someone has 2 or fewer empty hexes after their turn, finish the round. Tie: most animals settled.</p>' +
-  '<h3>Solo</h3><p>3 pockets, 3 cards. After each turn the other 2 pockets go to the box. No card taken? You may swap one. Earn suns: 40/70/90/110/130/140/150/160 points = 1-8 suns, +1 for side A, +2 with no spirit, +1 for a group spirit.</p>' +
-  '<h3>Journey</h3><p>Every stop is this full game. Goals come on top of the rules. Two house rules exist, and the stop\'s card names them: 3 pockets (stop 9) and a chosen set of animals (stops 2 and 12).</p>' +
-  '<h3>Every card</h3><div class="allc" id="allc"></div>';
-function fillRules() { var b = $('#rulesb'); if (!b) return; if (!b.dataset.f) { b.innerHTML = RULES_HTML; b.dataset.f = 1; } var a = $('#allc'); if (a && G && !a.dataset.f) { a.innerHTML = MF.CARDS.concat(MF.SPIRITS).map(function (c) { return cardHTML(c.id, {}); }).join(''); a.dataset.f = 1; } }
-
 // ---------- title ----------
 function showTitle() {
   clearTimeout(UI.aiT); UI.go = UI.next = UI.say = UI.look = UI.recap = null; UI.said = ''; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
@@ -718,16 +707,15 @@ function load(mode) { try { var d = JSON.parse(localStorage.getItem(saveKey(mode
 function boot() {
   GX.init({ key: 'mf' });
   var sb = document.createElement('div'); sb.id = 'scoresb'; GX.drawer('scored', 'Scores', sb, true);
-  var rb = document.createElement('div'); rb.id = 'rulesb'; GX.drawer('rulesd', 'How to play', rb, false);
   var oc = GX.onClose; GX.onClose = function (id) { if (oc) oc(id); if (id === 'bigd' && G) render(); };
-  GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; if (id === 'rulesd') fillRules(); };
+  GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { var a = document.createElement('button'); a.type = 'button'; a.className = 'gx-sb'; a.textContent = 'Title screen'; a.onclick = function () { GX.close(); showTitle(); };
         var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'gx-sb'; rs.textContent = 'Restart'; rs.onclick = function () { GX.close(); if (UI.mode === 'tut' && window.GXST) GXST.picker(); else newGame(Object.assign({}, UI.cfg, { seed: null })); };
         S.appendChild(GX.row('This game', [rs, a])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; try { localStorage.setItem('mf_prefs', JSON.stringify(UI.prefs)); } catch (e) { } }))); },
-      help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); setTimeout(function () { fillRules(); GX.show('rulesd'); }, 50); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Tutorial'; tu.onclick = function () { GX.close(); if (window.GXST) GXST.picker(); }; S.appendChild(GX.row('Read', [r, tu])); },
+      help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); GXR.open(); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Tutorial'; tu.onclick = function () { GX.close(); if (window.GXST) GXST.picker(); }; S.appendChild(GX.row('Read', [r, tu])); },
       about: { name: 'Meadowfold', version: '1.0', text: 'Paper art drawn in code. Animal silhouettes: game-icons.net (CC BY 3.0).' } });
     AIDELAY = GX.aiDelay ? GX.aiDelay(650) : 650; if (GX.onPref) GX.onPref(function (k) { if (k === 'ai') AIDELAY = GX.aiDelay(650); });
     if (GX.applyPrefs) GX.applyPrefs();
