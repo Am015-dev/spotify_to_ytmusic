@@ -5,7 +5,7 @@
     { "what": "Maneuver dials (physical; 2 kinds)", "published": 3, "ours": 3, "state": "in", "source": "FORUM", "note": "digital: one dial per ship; logic-test.js R13, R14" },
     { "what": "Pilot cards (10 different)", "published": 13, "ours": 13, "state": "in", "source": "LIST", "note": "10 different, copies are unlimited in the game; logic-test.js R12" },
     { "what": "Upgrade cards", "published": 5, "ours": 5, "state": "in", "source": "LIST", "note": "logic-test.js R118-R124" },
-    { "what": "Damage cards (14 kinds)", "published": 33, "ours": 33, "state": "part", "source": "LIST", "note": "count, names by function and Ship/Pilot traits match (logic-test.js R15); the blinding Pilot card differs, see rules" },
+    { "what": "Damage cards (14 kinds)", "published": 33, "ours": 33, "state": "in", "source": "LIST" },
     { "what": "Maneuver templates (straight 1-5, bank 1-3, turn 1-3)", "published": 11, "ours": 11, "state": "in", "source": "FORUM", "note": "drawn by the engine; logic-test.js R22-R25" },
     { "what": "Range ruler", "published": 1, "ours": 1, "state": "in", "source": "BOOK", "note": "logic-test.js R55-R56" },
     { "what": "Attack dice (3 hit, 1 crit, 2 focus, 2 blank)", "published": 3, "ours": 3, "state": "in", "source": "FORUM", "note": "faces logic-test.js R62; digital, no dice shortage" },
@@ -36,7 +36,7 @@
     { "rule": "Touching ships cannot attack each other", "state": "in", "test": "logic-test.js R37", "source": "BOOK" },
     { "rule": "Leaving the play area destroys the ship", "state": "in", "test": "logic-test.js R38, R39", "source": "BOOK" },
     { "rule": "Asteroid: skip action, roll 1 die; no attack while on it", "state": "in", "test": "logic-test.js R41, R43, R44", "source": "BOOK" },
-    { "rule": "Several obstacles overlapped: each one has its effect", "state": "part", "test": "logic-test.js R42", "source": "BOOK", "note": "ours rolls one die per maneuver; the later reference applies every obstacle in order" },
+    { "rule": "Several obstacles overlapped: each one has its effect", "state": "in", "test": "logic-test.js R42; rules-test.js", "source": "BOOK" },
     { "rule": "Actions: focus, evade, lock at range 1-3, one lock at a time", "state": "in", "test": "logic-test.js R45-R49", "source": "BOOK" },
     { "rule": "Barrel roll with straight-1; not onto ships or off the table", "state": "in", "test": "logic-test.js R50, R51", "source": "BOOK" },
     { "rule": "Barrel roll or boost may not cross an obstacle", "state": "part", "test": "", "source": "BOOK", "note": "poseFree not asserted against rocks by a test" },
@@ -51,11 +51,11 @@
     { "rule": "Obstructed attack +1 defence die", "state": "in", "test": "logic-test.js R77", "source": "BOOK" },
     { "rule": "Shields first, then facedown / faceup cards; destroyed at hull", "state": "in", "test": "logic-test.js R74, R75, R81-R86", "source": "BOOK" },
     { "rule": "Empty damage deck reshuffles the discard pile", "state": "in", "test": "logic-test.js R87", "source": "BOOK" },
-    { "rule": "Damage card effects (13 kinds)", "state": "part", "test": "logic-test.js R88-R103", "source": "BOOK", "note": "blinding card: published core card = roll no attack dice on the next attack; ours only forbids modifying" },
+    { "rule": "Damage card effects (13 kinds)", "state": "in", "test": "logic-test.js R88-R103", "source": "BOOK" },
     { "rule": "End phase removes focus and evade; stress, locks, damage stay", "state": "in", "test": "logic-test.js R107-R109", "source": "BOOK" },
     { "rule": "Win by destroying every enemy ship", "state": "in", "test": "logic-test.js R110, R112", "source": "BOOK" },
-    { "rule": "Both last ships destroyed in one round", "state": "part", "test": "logic-test.js R111", "source": "BOOK", "note": "ours gives it to initiative; the later reference says draw" },
-    { "rule": "Core pilot abilities (5)", "state": "part", "test": "logic-test.js R113-R117", "source": "BOOK", "note": "the protector ability lacks the later once-per-game limit of the current card" },
+    { "rule": "Both last ships destroyed in one round", "state": "in", "test": "logic-test.js R111; unit.js", "source": "BOOK" },
+    { "rule": "Core pilot abilities (5)", "state": "in", "test": "logic-test.js R113-R117", "source": "BOOK" },
     { "rule": "Core upgrade functions (5)", "state": "in", "test": "logic-test.js R118-R124", "source": "BOOK" },
     { "rule": "Missions: three scenarios with own objectives", "state": "in", "test": "missions-test.js", "source": "BOOK" },
     { "rule": "Optional: teams of players, each plans own ships", "state": "part", "test": "", "source": "BOOK", "note": "two against two on one screen only; no online teams; no test named" },
@@ -78,7 +78,7 @@
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
     { "rule": "Secondary weapons fire in the front arc", "change": "turret upgrades may fire in any direction", "kind": "exception", "state": "part", "test": "", "source": "BOOK", "note": "built; no test named" },
-    { "rule": "Ionised ship: white straight 1, then may act and attack as normal", "change": "ion weapons put this token on ships; large ships need 2", "kind": "adds", "state": "part", "test": "", "source": "BOOK", "note": "ours takes away the action (logic-test.js R125 asserts that); rules reference keeps actions and attack" },
+    { "rule": "Ionised ship: white straight 1, then may act and attack as normal", "change": "ion weapons put this token on ships; large ships need 2", "kind": "adds", "state": "in", "test": "logic-test.js R125", "source": "BOOK" },
     { "rule": "Primary weapons only get range dice", "change": "missiles and torpedoes: discard on use, some need a lock or focus", "kind": "adds", "state": "part", "test": "", "source": "BOOK", "note": "built; torpedo only tested (R118, R119)" }
    ] },
   { "id": "x2", "name": "Wave 2", "year": 2013, "switch": "on by default", "items": [
