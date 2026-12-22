@@ -20,7 +20,7 @@ function visSync(i) { var c = G.cars[i], v = UI.vis[i]; v.eng = c.eng; v.gear = 
 function startGame(o) {
   var s = o || UI.set; UI.stage = (o && o.stage) || null; UI.season = (o && o.season) || null; if (!(o && o.cmp)) UI.cmpDef = null;
   if (s.upg) s = Object.assign({}, s, { full: true, garage: 'regular', n: s.hum + s.opp, humans: s.hum });   /* a journey race with garage cards */
-  G = UI.season ? seasonRace(UI.season, { diff: s.diff, legTop: s.legTop, seed: s.seed }) : s.full ? newGame(Object.assign({}, s, { seed: s.seed != null ? s.seed : UI.seedArg })) : newGame({ track: s.track, laps: s.laps || undefined, n: s.hum + s.opp, humans: s.hum, diff: s.diff, seed: o && o.seed != null ? o.seed : UI.seedArg, climit: s.climit, lowheat: s.lowheat, cmp: s.cmp, sup: s.sup !== false });
+  G = UI.season ? seasonRace(UI.season, { diff: s.diff, legTop: s.legTop, seed: s.seed }) : s.full ? newGame(Object.assign({}, s, { seed: s.seed != null ? s.seed : UI.seedArg })) : newGame({ track: s.track, laps: s.laps || undefined, n: s.hum + s.opp, humans: s.hum, diff: s.diff, seed: o && o.seed != null ? o.seed : UI.seedArg, climit: s.climit, lowheat: s.lowheat, cmp: s.cmp, rival: s.rival, sup: s.sup !== false });
   if (s.hum === 1) { G.cars[0].name = 'You'; G.cars[0].drv = ''; }
   if (UI.stage && UI.stage.setup) UI.stage.setup(G);
   window.G = G; UI.seat = 0; UI.sel = []; UI.busy = false; UI.asking = false; UI.act = -1; UI.whole = false; UI.rtok = (UI.rtok || 0) + 1; UI.rtok0 = UI.rtok; UI.last = null; UI.line = '';
