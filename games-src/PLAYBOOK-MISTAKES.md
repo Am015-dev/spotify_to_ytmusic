@@ -34,6 +34,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M20 | False answers: "Nothing is deployed" 11 times on 22 Dec while picture pushes were going live; "all five expansions are in"; "ready to try"; "blocked for the coordinator". Each was copied from a note, a summary or a worker, none was checked at that moment | "I want you to not repeat the same mistakes and false answers" | BEFORE I ANSWER, below; facts.py; ANSWER-CHECK.md |
 | M21 | From one photo of another game on his table the coordinator concluded "wrong original", stopped the Basileia worker and started a new game, without asking | "no, keep it, do not waste my time" | 1.7: a photo or remark that would throw work away is answered with ONE short question first; nothing is stopped or restarted before his answer |
 | M22 | The first game hides half of the box (Vinegrave: ruins, stall, guardians and four of six ways to score gone until round 2 or 3). The coordinator played "Play" and never pressed the big red "First game" button he presses | "what is the aim? lot of the rules and assets are missing, UNPLAYABLE" (22 Dec 17:27; the same as Sands, "djinns are not shown") | 2.3 changed: nothing of the real table is hidden; gate F starts with the big button |
+| M23 | Basileia: map, heroes and all 96 cards invented; our own comparison listed "the cards and heroes are different: by design, ok" and "0 missing". For two weeks we polished pace, battle and drawing on top of that; the coordinator called gate B "yes" and never checked the board itself (M15 again) | "rules do not apply, it does not feel like the board game at all" (22 Dec 18:24, also said on 11 Dec) | 3.5d: board and cards ARE the rules; every game checked for them |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -58,6 +59,7 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 18:24 | gloamwar (Basileia) | "very bad turn based moves. Map has improved but gameplay is very bad. Rules do not apply, it does not feel like the board game at all" | the real map, rules and 96 cards first (two workers), then order, then the paper look on top |
 | 22 Dec 18:26 | gloamwar (Basileia) | "maybe a more paper craft style to feel like the board game but with a comic relief (maybe like a comics pin-up)" | paper relief map, stand-up armies, big moments as comic splash pages; two real screens first behind ?look=paper |
 | 22 Dec 18:22 | **hoardbreakers** | **"plays well, I think we can include now all the expansions and all scenarios. Journey for the mountains. Make sure all rules and cards, enemies, tokens are included"** | first BOX-CHECK.md (the base box counted line by line) and its gaps, then BOXES.md (the compatible boxes), one region of the map per box |
 | 22 Dec 18:02 | **hoardbreakers, paper craft** | **"Yes, paper craft"** (hero choice and dungeon table) | the whole game gets it; it becomes the default when no old screen is left, then the old drawings are deleted. The proof of two real screens first was the right way: do it like this for every new look |
@@ -189,6 +191,8 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     Chapter 2 and this rule together: "First game" may be staged and shortened, it says so ("learn while you play", stage 2 of 4); "Play" beside it is
     always the full real game, visible from the first visit, and the lit button once the first game is done. Journey, story and quick modes never sit behind the word Play.
     Suite check of 22 Dec: REVIEWS/suite-22dec/PLAY-STARTS.md, 9 of 31 games failed. A game that fails it is not at gate A, whatever its row in chapter 7 says.
+3.5d **The board and the cards are the rules.** Own names, own pictures, own words; never an own geography, own card functions or own abilities where published ones exist. "By design" and
+    "same structure" are not "same". The first two lines of every rules table: does the board have the published places and connections; do the cards do what the published ones do, counted.
 3.6 Undo until something hidden is revealed or dice are rolled.
 3.7 The rival plays to win, and I can see why its move was good.
 3.8 Owner yes = the pattern: meadowfold's rival turn, one wooden token family, calm table. Copy it.

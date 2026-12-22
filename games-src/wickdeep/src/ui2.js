@@ -82,7 +82,7 @@ var EL_SVG = { fire: '<path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2
   earth: '<path d="M3 20l6-10 4 6 3-4 5 8z"/>', light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>', dark: '<path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z"/>' };
 function renderBar() {
   var sc = D.SCEN[G.sc];
-  $('sctitle').textContent = 'Round';
+  $('sctitle').textContent = 'Wickdeep';
   $('roundc').textContent = G.round;
   $('els').innerHTML = E.EL.map(function (e) { var s = G.el[e]; return '<button type="button" class="el s' + s + '" style="color:' + ELC[e] + '" data-el="' + e + '" aria-label="' + D.EL_NAME[e] + (s === 2 ? ' strong' : s === 1 ? ' fading' : ' off') + '">' + artImg('el', e) + '</button>'; }).join('');
 }
