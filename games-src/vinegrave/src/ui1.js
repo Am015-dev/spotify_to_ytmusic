@@ -127,7 +127,7 @@ function render() {
   for (let r = 0; r <= V.TOP; r++) {
     const T = V.TRACK[r], first = V.FIRST[r] && !(G.firstTaken || {})[r], mk = G.p.map((p, i) => (p.glass === r ? `<i class="mk mg" data-p="${i}">${PIC.glass(HEX[i])}</i>` : '') + (p.note === r ? `<i class="mk nb" data-p="${i}">${PIC.note(HEX[i])}</i>` : '')).join('') + (G.rival && Math.min(V.TOP, G.rival.rows) === r ? `<i class="mk mg">${PIC.glass(GREY)}</i>` : '');
     const nx = L.some(m => m.t === 'res' && (m.k === 'g' ? me.glass : me.note) + 1 === r) || (r === V.TOP && L.some(m => m.t === 'temple'));
-    tr += `<span class="st${r === V.TOP ? ' top' : ''}${nx ? ' nx' : ''}${UI.rung['r' + r] ? ' rung' : ''}" data-r="${r}" style="left:${pos[r][0]}%;top:${pos[r][1]}%">${r === V.TOP ? PIC.temple() : r === 0 ? '<b class="go0"></b>' : ic(Object.keys(T.bonus)[0])}${first ? '<b class="fst" aria-label="extra for the first"></b>' : ''}<span class="mks">${mk}</span></span>`;
+    tr += `<span class="st${r === V.TOP ? ' top' : ''}${nx ? ' nx' : ''}${UI.rung['r' + r] ? ' rung' : ''}" data-r="${r}" style="left:${pos[r][0]}%;top:${pos[r][1]}%">${r === V.TOP ? PIC.temple() : r === 0 ? '<b class="go0"></b>' : ic(Object.keys(T.bonus)[0])}${first ? '<b class="fst" aria-label="extra for the first"></b>' : ''}<span class="mks">${mk}</span>${r && r < V.TOP ? '<span class="sp" aria-label="price">' + price(T.cost) + '</span>' : ''}</span>`;
   }
   tb.innerHTML = tr + (flagOf('track') ? flagHTML('step') : ''); tb.className = (trG ? 'glow' : '') + (S.k === 'track' ? ' sel' : '');
   $('#row').innerHTML = G.row.map((id, r) => id ? cardHTML(id, { a: 'row', r, glow: gR[r], sel: S.k === 'row' && S.x === r, cls: UI.rung['m' + r] ? 'rung' : '' }).replace('</button>', (flagOf('row', r) ? flagHTML('card') : '') + '</button>') : '<span class="cd none">Sold out</span>').join('');
@@ -165,12 +165,14 @@ function tell(s) { $('#dock').classList.toggle('tell', s != null); $('#sayp').in
 function say(t, sub) { $('#prompt').innerHTML = `<b>${esc(t)}</b>${sub ? ` <span>${esc(sub)}</span>` : ''}`; }
 function renderSay(L, q, me) {
   const over = G.phase === 'over', mine = myTurn(), ps = L.find(m => m.t === 'pass'); let acts = '';
+  const dry = mine && !q && !inLesson() && !L.some(m => m.t !== 'pass');   // no move left at all but passing
   $('#dock').classList.toggle('mine', mine && !over); const ac = VG.actor(G); tell(mine || over ? null : UI.showing != null ? UI.showing : ac === -1 ? UI.view : ac);
   if (over) { say('The expedition is over.'); acts = '<button type="button" class="btn go" data-a="showres">See the result</button>'; }
   else if (q) say({ exile: 'Drop one card for good.', or: 'Choose one.', buy: 'Pick a card from the stall. It is cheaper now.', site: 'Pick a free place. This trip costs nothing.' }[q.h] || 'Choose.');
   else if (mine) {
     const none = !L.some(m => m.t !== 'pass' && !m.free);
-    say(none ? 'Nothing left to do. Pass.' : 'Your turn.', none ? '' : UI.tip || (UI.lastR ? UI.lastR : 'One move, then the rival goes.'));
+    const idle = !dry && mine && !inLesson() && !evalMoves().length;   // only free extras are left
+    say(dry ? 'Nothing useful left.' : idle ? 'Only free extras are left.' : none ? 'Nothing left to do. Pass.' : 'Your turn.', dry ? 'Pass: you keep your goods.' : idle ? 'Use one, or pass.' : none ? '' : UI.tip || (UI.lastR ? UI.lastR : 'One move, then the rival goes.'));
     if (canUndo()) acts += `<button type="button" class="btn sq" data-a="undo" aria-label="Take my last move back" title="Take back">${SYM('undo')}</button>`;
     if (UI.seen.length && !inLesson()) acts += `<button type="button" class="btn sq" data-a="replay" aria-label="Show the rival's turn again" title="Show again">${SYM('again')}</button>`;
   } else if (UI.busy && G.p[UI.view].passed && !inLesson()) acts = '<button type="button" class="btn" data-a="skip">Skip to my turn</button>';
@@ -199,6 +201,6 @@ function ideaOf(e) {
 }
 function renderIdeas(D) {
   const e = $('#ideas'); $('#dock').classList.toggle('noidea', !D.length);
-  if (phone()) D.forEach(d => { if (d.t.length > 12) d.t = d.t.split(': ').pop(); });
+  if (phone()) D.forEach(d => { if (d.t.length > 11) d.t = d.t.split(': ').pop(); });
   e.innerHTML = D.map((d, i) => `<button type="button" class="idea" data-a="idea" data-n="${i}" aria-label="Idea: ${esc(d.t)}. ${esc(d.why)}">${flagHTML(d.k)}<b class="it">${esc(d.t)}</b><span class="ig">${d.get}</span><span class="ip"><em>costs</em>${d.pay || '<b>nothing</b>'}</span><small class="iw">${esc(d.why)}</small></button>`).join(''); UI.ideas = D;
 }
