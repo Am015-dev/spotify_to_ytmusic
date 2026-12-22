@@ -236,14 +236,6 @@ rule('RB', 'Tie on points: the player with the most unused food tokens wins.', (
 rule('RB', 'Tie on points and food: the players share the victory.', () => { const G = endWith(G => { }); eq([0, 1], G.winner); });
 
 // =====================================================================================================
-if (process.argv.includes('--md')) {
-  const L = ['# Perch & Plume: rules checklist (independent of rules-test.js)', '',
-    'Every rule of the adapted bird-card engine-builder, numbered. `logic-test.js` has exactly one assertion per number and prints `R<n> expected / got` for each failure. This file is generated: `node logic-test.js --md > RULES-CHECKLIST.md`.', '',
-    'Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendix / designer clarifications of power wording as remembered, **MAT** player-mat artwork as remembered (the rulebook text does not state the row yields, so these three rules are unverified), **HOUSE** this adaptation\'s own choice.', ''];
-  let cur = ''; RULES.forEach(r => { if (r.sec !== cur) { cur = r.sec; L.push('', '## ' + cur, ''); } L.push(r.n + '. [' + r.src + '] ' + r.text); });
-  L.push('', '## Not testable here (known size differences, see rules-notes.md)', '', '- Roster: 170 birds, 26 bonus cards and 8 double goal tiles, as published; the cards themselves are our own, not the published list.', '- The solo rival is a simplified automa, not the original solo rules.');
-  console.log(L.join('\n')); process.exit(0);
-}
 
 sec('Solo: the Rival Flock (original solo rules)');
 const solo = (lvl, seed) => { const G = PP.newGame({ seats: [{ name: 'Me', kind: 'human' }, { name: 'Flock', kind: 'automa', lvl: lvl || 'easy' }], seed: seed || 11, goals: ['total', 'total', 'total', 'total'] }); PP.performMove(G, { t: 'keep', birds: [0, 1, 2, 3, 4], food: [], bonus: 0 }, 0); return G; };
@@ -283,6 +275,14 @@ rule('RB', 'Nest bonus cards count birds with that nest (star nests too), with o
 rule('RB', 'Eggs-in-nest goals count every egg in that nest type.', () => { const G = game(); const b = bird(b => b.nest === 'cavity' && b.e >= 3 && b.h.indexOf('F') >= 0, 'cavity'); put(G, 0, 0, b.id, { eggs: 3 }); put(G, 0, 0, bird(b => b.nest === 'bowl' && b.h.indexOf('F') >= 0, 'bowl').id, { eggs: 2 }); eq([3, 2], [PP.goalCount(G, 0, 'eggs-cavity'), PP.goalCount(G, 0, 'eggs-bowl')]); });
 rule('RB', 'Friendlier goal board: 1 point per item, at most 5.', () => { const G = game({ side: 'blue', goals: ['eggs-F', 'total', 'total', 'total'] }); const b = birds(x => x.h.indexOf('F') >= 0 && x.e >= 4, 2, 'eggs'); put(G, 0, 0, b[0].id, { eggs: 4 }); put(G, 0, 0, b[1].id, { eggs: 4 }); put(G, 1, 0, bird(x => x.h.indexOf('F') >= 0 && x.e >= 2 && b.indexOf(x) < 0, 'foe').id, { eggs: 2 }); eq([5, 2], PP.placeGoal(G, 0).pts); });
 rule('RB', 'The shortest row, cards in hand, any-food costs, one-food costs and name cards count what they say.', () => { const F = birds(only('F'), 3, 'F'), g = birds(only('G'), 2, 'G'), w = birds(only('W'), 2, 'W'), p = { board: [F, g, w].map(r => r.map(b => cellOf(b.id))), hand: D.birds.slice(0, 7).map(b => b.id) }, all = F.concat(g, w); eq([4, 7], [PP.bonusScore(p, 'even-rows').pts, PP.bonusScore(p, 'sketchbook').pts]); eq([all.filter(b => b.c.includes('*')).length, all.filter(b => b.c.length === 1).length, all.filter(b => PP.BON['paintbox'].test.w.includes(b.n.split(' ')[0])).length], ['anything-goes', 'one-dish', 'paintbox'].map(i => PP.bonusScore(p, i).n)); });
+if (process.argv.includes('--md')) {
+  const L = ['# Perch & Plume: rules checklist (independent of rules-test.js)', '',
+    'Every rule of the adapted bird-card engine-builder, numbered. `logic-test.js` has exactly one assertion per number and prints `R<n> expected / got` for each failure. This file is generated: `node logic-test.js --md > RULES-CHECKLIST.md`.', '',
+    'Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendix / designer clarifications of power wording as remembered, **MAT** player-mat artwork as remembered (the rulebook text does not state the row yields, so these three rules are unverified), **HOUSE** this adaptation\'s own choice.', ''];
+  let cur = ''; RULES.forEach(r => { if (r.sec !== cur) { cur = r.sec; L.push('', '## ' + cur, ''); } L.push(r.n + '. [' + r.src + '] ' + r.text); });
+  L.push('', '## Not testable here (known size differences, see rules-notes.md)', '', '- Roster: 170 birds, 26 bonus cards and 8 double goal tiles, as published; the cards themselves are our own, not the published list.', '- The solo rival is a simplified automa, not the original solo rules.');
+  console.log(L.join('\n')); process.exit(0);
+}
 let pass = 0; const fails = [];
 RULES.forEach(r => {
   try { r.fn(); pass++; } catch (e) {

@@ -520,7 +520,7 @@ body.confirming #prompt{display:none}
 #hand .bc.big:not(.sel) .bk-body{flex:1 1 0;min-width:0;padding:3px 5px;gap:2px;justify-content:space-between}
 #hand .bc.big:not(.sel) .bk-hd{display:block}
 #hand .bc.big:not(.sel) .bk-nm{font-size:14px;line-height:1.1;display:block}
-#hand .bc.big:not(.sel) .vpb{position:absolute;top:auto;bottom:2px;left:2px;right:auto;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#23412f;color:#fff;transform:none;justify-content:center}
+#hand .bc.big:not(.sel) .vpb{position:absolute;top:auto;bottom:3px;left:auto;right:3px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#23412f;color:#fff;transform:none;justify-content:center}
 #hand .bc.big:not(.sel) .vpb b{font-size:14px}#hand .bc.big:not(.sel) .vpb small{display:none}
 #hand .bc.big:not(.sel) .bk-cost .ci .fi{width:18px;height:18px}
 #hand .bc.big:not(.sel) .bk-st{display:none}
@@ -958,5 +958,17 @@ html body #mat .slot.pend::after{content:"Your bird goes here";font-size:18px;fo
 html body.q-many #dockbody>#acts:not(:empty){flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;margin-right:0}
 html body.q-many #acts .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
 html body.q-many #acts .bonc{flex:1 1 calc(50% - 8px);width:auto;max-width:320px;margin:0;border:2px solid #b99a63}
+/* a bird painting is framed on its bird: as big as the frame needs, small enough that the whole bird stays in when the shape allows */
+html body .art.bfocus{display:block;overflow:hidden;container-type:size}
+html body .art.bfocus img{position:absolute;display:block;max-width:none;--s:max(100cqw,100cqh,min(100cqw / var(--w),100cqh / var(--h)));width:var(--s)!important;height:var(--s)!important;
+  left:clamp(100cqw - var(--s),50cqw - (var(--x) + var(--w) / 2) * var(--s),0px);top:clamp(100cqh - var(--s),50cqh - (var(--y) + var(--h) / 2) * var(--s),0px)}
+/* phone and small screens: the same marks as the laptop for the spaces that take the bird (amber, the others dim) and the chosen one (green, in words) */
+@media (max-width:1099px),(max-height:599px){
+html body #mat:has(.slot[data-legal]) .slot:not([data-legal]):not(:has(.bc)){filter:brightness(.6) saturate(.5)}
+html body #mat .slot[data-legal]{outline:4px solid #e08a12;outline-offset:-4px;background:#ffe7a3}
+html body #mat .slot.pend{outline:4px solid #1f6b34;outline-offset:-4px;background:#d6f0c4;opacity:1}
+html body #mat .slot.pend>*{display:none}
+html body #mat .slot.pend::after{content:"Your bird here";font-size:14px;line-height:1.15;font-weight:800;color:#153d20;text-align:center}
+}
 </style>
 </head>

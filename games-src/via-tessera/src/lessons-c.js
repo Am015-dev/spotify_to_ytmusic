@@ -7,7 +7,7 @@
 
   var counted = 0, turn0 = 0, wired = false;
 
-  // id of the START_HAND card with this action (every starting card has a unique id)
+  // id of the START_HAND card with this action (the first Governor of the two)
   function cardId(act) {
     var ids = VT.D.START_HAND;
     for (var i = 0; i < ids.length; i++) if (VT.D.CARDS[ids[i]].act === act) return ids[i];
@@ -64,7 +64,7 @@
       wire();
       return start(13).then(function () {
         var p = G.pl[0];
-        p.hand = [cardId('merc'), cardId('sen'), cardId('arch'), cardId('pref'), cardId('trib'), cardId('dipl'), cardId('colo')];
+        p.hand = [cardId('merc'), cardId('sen'), cardId('arch'), cardId('pref'), cardId('trib'), cardId('dipl'), VT.D.START_HAND[6]];
         p.disc = [];
         p.coins = 1;
         p.goods = { brick: 1, food: 1, tool: 0, wine: 1, cloth: 0 };
@@ -101,7 +101,7 @@
   // ------------------------------------------------------------ Patron: buy the Wing card
   // Market slot 0 is free; slot 1 costs one extra good of your choice. Player holds 1 grain + 1 wine.
   // Wing card (Trader, deck I) costs wine + any 1 good at slot 1 = 2 goods. Settler at slot 0 costs only 1 grain.
-  // Tempting wrong: buy the free Settler first: only wine is left and the Wing needs 2 goods.
+  // Tempting wrong: buy the cheap Settler first: only wine is left and the Wing needs 2 goods.
   window.VTSCN.push({
     id: 'buy',
     title: 'Patron',
@@ -111,7 +111,7 @@
       wire();
       return start(14).then(function () {
         var p = G.pl[0], D = VT.D;
-        p.hand = [cardId('sen'), cardId('merc'), cardId('arch'), cardId('pref'), cardId('trib'), cardId('dipl'), cardId('colo')];
+        p.hand = [cardId('sen'), cardId('merc'), cardId('arch'), cardId('pref'), cardId('trib'), cardId('dipl'), VT.D.START_HAND[6]];
         p.disc = [];
         p.coins = 6;
         p.goods = { brick: 0, food: 1, tool: 0, wine: 1, cloth: 0 };
@@ -133,7 +133,7 @@
     fail: function () {
       if (!counted || !turnOver() || G.pl[0].hand.indexOf(marketId('merc', 1)) >= 0) return false;
       if (G.lastPlayed !== cardId('sen')) return 'Played the ' + cardName(G.lastPlayed) + ', not the Patron: no card was bought.';
-      return 'Bought the free Settler first: only wine was left, and the Wing needs 2 goods, so the Wing stayed in the market.';
+      return 'Bought the cheap Settler first: only wine was left, and the Wing needs 2 goods, so the Wing stayed in the market.';
     },
     step: function () {
       if (!G.pend) return VTUI.UI.sel === 0 ? ['#acts .btn', 'Tap Play Patron.'] : ['#hand .cd[data-i="0"]', 'Tap the Patron.'];

@@ -2,7 +2,7 @@
    HBAI.think(G) -> {m: move, why: 'line'}. Used for companions, for advice on request and for the simulation. */
 (function (root) { 'use strict';
 var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./data.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, A = {};
-var hk = function (o) { return E.key(o.x, o.y); }, nm = function (m) { return D.MON[m.k].nm; };
+var hk = function (o) { return E.key(o.x, o.y); }, nm = function (m) { return (D.MON[m.k].villain ? '' : 'the ') + D.MON[m.k].nm; };
 var ENC = 1.25, NEW = .85;   // what an encounter and a fresh monster cost on average, in hit points
 function threat(G, h) {   // what the figures that act after this turn will do, in hit points; a hero close to 0 weighs more
   var kinds = h.cards.map(function (c) { return c.k; }), s = 0; G.mons.forEach(function (m) { var v = D.MON[m.k].villain; if (!v && kinds.indexOf(m.k) < 0) return; var o = E.order(G, m); if (!o) return; if (!o.o) { s -= .05; return; } if (o.o.do === 'open') { s += .5; return; }
@@ -42,6 +42,6 @@ A.think = function (G) { var P = G.pend, h = G.heroes[G.cur];
   var mk = G.tiles[hk(h)].marker, H = helpful(G, h); if (H) return { m: H.m, why: H.why };
   var L = A.score(G), b = L[0]; if (mk && E.canAtk(G) && E.legal(G).some(function (m) { return m.t === 'trap'; }) && !L.some(function (p) { return p.k === 'hit' && p.pk > .6; })) return { m: { t: 'trap' }, why: 'First I stop this trap.' };
   if (b.k === 'stay' || !b.m || b.k === 'walk' && b.s <= L.filter(function (p) { return p.k === 'stay'; })[0].s + .02) { var s = E.legal(G).filter(function (m) { return m.t === 'end'; })[0]; return { m: s, why: s.d === undefined ? 'I hold this place.' : 'Let us see what is behind this.' }; }
-  var tg = b.uid && G.mons.filter(function (m) { return m.uid === b.uid; })[0]; return { m: b.m, why: b.k === 'hit' ? 'The ' + nm(tg) + ' is mine.' : b.k === 'near' ? 'I go for the ' + nm(tg) + '.' : at(G, h, b.x, b.y, function () { return E.sidesAt(G, h.x, h.y).length; }) ? 'I look for the next way on.' : 'I step back from trouble.' }; };
+  var tg = b.uid && G.mons.filter(function (m) { return m.uid === b.uid; })[0]; return { m: b.m, why: b.k === 'hit' ? nm(tg).replace(/^t/, 'T') + ' is mine.' : b.k === 'near' ? 'I go for ' + nm(tg) + '.' : at(G, h, b.x, b.y, function () { return E.sidesAt(G, h.x, h.y).length; }) ? 'I look for the next way on.' : 'I step back from trouble.' }; };
 if (N) module.exports = A; else root.HBAI = A;
 })(typeof window !== 'undefined' ? window : globalThis);

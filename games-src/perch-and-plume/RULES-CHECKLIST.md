@@ -184,6 +184,44 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 139. [RB] Tie on points: the player with the most unused food tokens wins.
 140. [RB] Tie on points and food: the players share the victory.
 
+## Solo: the Rival Flock (original solo rules)
+
+141. [SOLO] You always go first, every round.
+142. [SOLO] The Flock takes one turn per action, like you (8/7/6/5), and one of its cards leaves after each of rounds 1-3.
+143. [SOLO] Its bonus card is drawn before yours and never judges eggs.
+144. [SOLO] Hidden birds score 3, 4 or 5 points by level; eggs 1 point each; its bonus card scores nothing.
+145. [SOLO] Its goal count = base value + cubes; birds-in-a-row goal never above 5.
+
+## More bird powers (December): one state, one use, one exact result each
+
+146. [APP] Move: the last bird of a row may move to another habitat it lives in; a bird that is not last stays.
+147. [APP] Repeat: another brown power in the row is used once more, on that bird.
+148. [APP] Copy: a brown power of the player after you works for your own bird.
+149. [APP] Copying birds never copy each other.
+150. [APP] Everyone takes 1 die, starting with the player you choose.
+151. [APP] Fewest birds in a habitat: every player tied for fewest gains.
+152. [APP] Swap: 1 food out, 1 different food in.
+153. [APP] Egg for food: 1 egg from another bird gives any 2 food (or 1, as printed).
+154. [APP] Pay 1 food: tuck 2 cards from the deck. Without that food nothing is asked.
+155. [APP] Draw one more card than players: all pick 1 in turn order, you also get the last.
+156. [APP] Draw 2 now, discard 1 when the turn ends; the discard is asked before the next player starts.
+157. [APP] Everyone lays 1 egg on the named nest type, you lay 1 more.
+158. [APP] A player with no free nest of the named type is passed over, never stuck.
+159. [APP] Lay 1 egg on any bird of yours.
+160. [APP] Gain 1 of the two printed foods.
+161. [APP] Take any 1 die from the feeder.
+162. [APP] Between turns: when a rival's hunt succeeds, take 1 die; once.
+163. [APP] Every new power that repeats is brown and fires when its row is used; the hunt watcher is pink.
+
+## Content counts and the added scoring cards
+
+164. [RB] 170 bird cards, 26 bonus cards, 8 double-sided goal tiles.
+165. [RB] The 4 round goals come from 4 different tiles, so never both sides of one tile; both sides are used.
+166. [RB] Nest bonus cards count birds with that nest (star nests too), with or without eggs: 4 birds 4 points, 6 birds 7.
+167. [RB] Eggs-in-nest goals count every egg in that nest type.
+168. [RB] Friendlier goal board: 1 point per item, at most 5.
+169. [RB] The shortest row, cards in hand, any-food costs, one-food costs and name cards count what they say.
+
 ## Not testable here (known size differences, see rules-notes.md)
 
 - Roster: 170 birds, 26 bonus cards and 8 double goal tiles, as published; the cards themselves are our own, not the published list.

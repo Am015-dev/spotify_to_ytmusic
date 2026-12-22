@@ -21,7 +21,7 @@ A bird-collecting engine-building card game for 1-5 players (solo against an aut
 
 ## Guessed / simplified (say so to the owner)
 - Roster: 170 original birds: 120 built from 40 species types and 50 more, one species each (`gen-data.py`); costs 1-3 food, points 0-9, egg limits 1-6, wing sizes,
-  nests (bowl, cavity, ground, platform, star = any). Powers come from 42 kinds; every card is our own design, not a copy of a published card.
+  nests (bowl, cavity, ground, platform, star = any). Powers come from 41 kinds; every card is our own design, not a copy of a published card.
 - Goals: 8 double-sided tiles (16 goals); both goal boards (race, or 1 point per item up to 5) in the quick-game options.
 - Bonus cards: 26 original ones with tiered or per-bird scoring.
 - Rival Flock (solo), the original solo structure (F1, 20 Nov 2026): 10 action cards (+1 expert card on hard), 4 round sections each,
@@ -56,7 +56,7 @@ Our cards are our own designs. We matched the published totals and kinds of effe
 | bird cards | 170 | 120 | 170 | publisher page, library packing list (search summaries, 22 Dec) |
 | bonus cards | 26 | 18 | 26 | same |
 | round goals | 8 double-sided tiles, side by chance | 12 single goals, two of one family barred (our invention) | 8 double tiles, 16 goals, side by chance | rulebook summary |
-| kinds of bird power | about 50 (audit's estimate) | 27 | 42 | audit list RULES-AUDIT-B |
+| kinds of bird power | about 50 (audit's estimate) | 26 | 41 | audit list RULES-AUDIT-B |
 | nest bonus cards | count birds with that nest, 4 and 7 points | 1 point per bird that also had an egg | 4 birds 4 points, 6 birds 7 | audit list |
 | friendlier goal board | 1 point per item | offered, but the choice was never passed to the game | works, also after Play again | rulebook summary; the limit of 5 is from the audit, not confirmed again |
 
@@ -66,5 +66,5 @@ lay on any bird, one of two foods, any 1 die, watch a rival's hunt (pink).
 
 Ours, not published: every bird's name, cost, points, nest, eggs, wings and which power it has; the names of all bonus cards; the word groups of the 4 name cards
 (colour, plant, light and weather, landscape); the point steps of the 8 added bonus cards; how the 16 goals are paired on tiles.
-Not verified: how many birds of each power colour or nest the published game has; the remaining kinds of power (about 8) are not in.
+Not verified: how many birds of each power colour or nest the published game has; the remaining kinds of power (about 9) are not in.
 The solo rival has no birds, food or hand: it is left out of "everyone" and "fewest" powers, removes the best card when cards are picked, and cannot be copied.
