@@ -58,11 +58,27 @@ rules, same goals. The rules page says that this start is ours. The first game l
 
 **8. The end.** Five lines from what really happened, what decided it, then "Again, another start".
 
-## Measures (engine and computer players; filled in when tuned)
-| Measure | Goal | Result |
-|---|---|---|
-| Two different actions within 10 points of the best at a typical die | most dice | |
-| Relic first / defend and strike / mixed, Normal | 35 to 65% each | |
-| Following the hint blindly | at most 65% | |
-| Lead changes | 2 or more in most wars | |
-| Length | 30 to 40 minutes | |
+## Measures (engine, computer players, Normal; `node tools/war-sim.js --war gold|west|road`, 155 to 200 games per number, about 50 s a run)
+| Empire wins with | The Golden City besieged | The west burns | The last miles | Goal |
+|---|---|---|---|---|
+| Relic first | 64% | 54% | 38% | 35 to 65 |
+| Defend and strike | 38% | 45% | 52% | 35 to 65 |
+| Mixed | 51% | 51% | 59% | 35 to 65 |
+| Following the hint blindly | 53% | 55% | 56% | at most 65 |
+| Lead changes per war, average | 3.0 to 3.9 | 2.1 to 2.3 | 1.9 to 2.7 | 2 or more |
+| Rounds, middle (10 to 90%) | 6 to 10 (3-18) | 6 to 9 (3-18) | 5 to 10 (3-21) | |
+
+- An error of about 7 points either way belongs to each percentage. Share of wars with two or more lead changes in smaller runs (56 to 96 games): 75 to 93% (gold), 52 to 76% (west);
+  "The last miles" was not measured this way after its last change.
+- A typical die: in 6 of 8 positions two or more different kinds of action ended within 10 points of the best (`--choices`, only 24 games per action, so a rough number).
+- Time: one round took about 85 s on the table at normal speed plus about 20 taps, with an automatic player. With 5 s of thought per tap that is 3 minutes a round,
+  about 30 minutes for a middle war. No person has timed it; one war in ten goes past 18 rounds.
+- The long war is NOT balanced: relic first 54%, the other plans 23 to 33%, and most games still end at round 10. It starts slower by nature; tune it only if he plays it.
+
+## Played by hand after the build
+One whole war at the laptop size, 8 rounds: every choice mine up to the middle of round 5, then a script carried out my plan. Round 3: 4 of 4 points, one die from winning; the rival took a city back with his last die. Round 8: lost one step from the
+Furnace with corruption 10. One whole war at the phone size, plan chosen first and then carried out by a script: lost at step 10 of 11, corruption 11. Would I start another? Yes.
+
+## Left as it was, on purpose
+- The chapters and the first game's stages keep the old computer player and, in the chapters, the scripted luck in the very first battle. In both wars every die is honest.
+- "Hold" plans speak of winning the field battle. A stronghold's garrison may still fall back behind its walls.
