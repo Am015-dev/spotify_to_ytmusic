@@ -443,10 +443,8 @@ body.t2 #t2mat { text-align: center; } body.t2 .t2say { display: inline-block !i
 #t2bt.dirb .bhits, #t2bt.dirb .bres { animation: none !important; }
 #t2bt.dirb.b3 .t2p.hit { animation: t2lit .4s ease both !important; }
 #t2bt.dirb.b4 .bres { animation: t2late .3s ease both !important; }
-body.dirshot #t2say::after { content: '\00BB'; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 9px; background: rgba(42, 20, 8, .14); font-weight: 700; opacity: .7; }
 /* director camera: the phone table edge keeps its height, so the board (and the camera's frame) never jumps when dice come and go */
 @media (max-width: 899px) { body.t2 #t2tray, body.t2 #t2tray:empty { display: flex !important; min-height: calc(74px + var(--sab, env(safe-area-inset-bottom, 0px))); box-sizing: border-box; } }
-body.dirshot #t2tray > * { visibility: hidden; }   /* the rival's shots and the glide home: your dice and cards come back when it is your move */
 body.dirshot .t2fly { display: none; }   /* the shot already frames the rival's action: no die flying over the sentence */
 
 /* the turn mat (10 Dec): six step icons in the top bar between Rules and Table view (no board space); the current step on a disc, the next one outlined; tap = its rule page */
@@ -538,7 +536,7 @@ body.t2 #t2roll .t2rlab { flex: 1 1 100%; text-align: center; font: 700 18px/1.2
   html body.t2 #board { grid-column: 2 !important; grid-row: 1 / 4 !important; }
   html body.t2 #t2top, html body.t2 #t2mat, html body.t2 #t2tray { grid-column: 3 !important; }
   html body.t2 #t2rim .t2row.r1, html body.t2 #t2rim .t2row.r2 { flex: 1 1 0; }
-  html body.t2 #twActs { width: calc(100vw - var(--gwL) - var(--gwB)) !important; }
+  html body.t2:not(.gwp) #twActs { width: calc(100vw - var(--gwL) - var(--gwB)) !important; }
   #gwSide { position: absolute; left: 0; top: 0; bottom: 0; width: var(--gwL); box-sizing: border-box; z-index: 6; display: flex; flex-direction: column; gap: 18px; padding: 20px 20px 18px;
     background: #4a2c15; box-shadow: inset -3px 0 0 #8a6326; color: #f2e3bf; overflow: hidden; }
   #gwSide[hidden] { display: none; }

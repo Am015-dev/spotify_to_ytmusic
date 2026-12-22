@@ -1,22 +1,20 @@
-/* Basileia director camera (CAMERA-REVIEW.md, CAMERA-CHECK.md). Loaded last. Presentation only: every move is still a legal engine move
-   (the AI's own choice or the player's); the director only decides WHEN it is applied and WHERE the camera looks.
-   EVERY EVENT IS A SHOT: glide 350-500 ms to frame the actor and its target (25% margin; too far apart = frame the target and draw the
-   origin as a ghost trail), a 250 ms beat, the action (the move is applied now: figures walk, dice tumble, a flag rises), a 700-900 ms
-   hold on the result (the one gold pulse on what changed), then the next shot. One shot at a time, one plain sentence each (<= 10 words)
-   in the bottom line for the whole shot. Battles: attacker dice, defender dice, hits, casualties = 4 beats of ~0.8 s on the region.
-   The player's decision: the camera never moves by itself; it moves only to show the consequence of an action, then glides back to the
-   chapter overview (relic road, goals, fronts, the lit targets). Tap anywhere during a shot = skip it; a drag/pinch takes the camera.
-   ?dir=0 turns it off; ?dirclock=N runs every director wait N times faster (fake clock for the camera tests; DIR.log keeps virtual ms). */
-var DIR = { merged: [], nShots: 0, log: [], q: [], cur: null, cap: '', off: /[?&]dir=0/.test(location.search), stretch: 0, lastTurn: [], turnShots: [], carry: null };
+/* Basileia director (loaded late). Presentation only: every move is still a legal engine move (the AI's own choice or the player's); the
+   director decides WHEN it is applied and WHERE the camera looks.
+   EVERY EVENT IS A SHOT: the map glides ONCE (same zoom) if the place is not in view, the move is applied (figures walk, dice tumble, a flag
+   rises), it comes to REST, and it stays until the player taps anywhere (DIR.rest -> DIR.go). One tap = at most one rival move; a tap
+   while something still moves only finishes that motion. "Skip to my turn" applies the rest at once. Menu > Speed: Slow / Fast go on by
+   themselves after 2.6 / 1.5 s of rest. A roll is two shots: my dice, then the rival's dice and its Watch dice.
+   One plain sentence per shot (<= 10 words), and under it why a number changed. A drag or pinch takes the camera until the next tap.
+   ?dir=0 turns it off; ?dirclock=N runs every director wait N times faster (DIR.log keeps virtual ms). */
+var DIR = { log: [], q: [], cur: null, waiting: null, mine: null, cap: '', off: /[?&]dir=0/.test(location.search), stretch: 0, lastTurn: [], turnShots: [], carry: null };
 DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
 DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
-DIR.mul = function () { var m = window.PACE && PACE.mode ? PACE.mode() : 'normal'; return { slow: 1.4, normal: 1, fast: 0.6, instant: 0.35 }[m] || 1; };
-DIR.ms = function (x) { return Math.max(1, x * DIR.mul() / DIR.clock); };   // every shot keeps its full length (owner 22 Dec: too fast to follow); a tap is the only thing that shortens it
+DIR.auto = function () { return { slow: 2600, fast: 1500 }[PACE.mode()] || 0; };   // ms a rested move stays by itself; 0 = until your tap (default)
+DIR.ms = function (x) { return Math.max(1, x / DIR.clock); };
 DIR.vt = function () { return Math.round(performance.now() * DIR.clock); };
 DIR.wait = function (x, f) { clearTimeout(DIR.tm); if (DIR.freeze) { DIR.frozen = f; return; } DIR.tm = setTimeout(function () { if (DIR.freeze) { DIR.frozen = f; return; } f(); }, DIR.ms(x)); };   // DIR.freeze: a scenario holds a shot still
 DIR.L = function (o) { o.t = DIR.vt(); DIR.log.push(o); if (DIR.log.length > 4000) DIR.log.shift(); return o; };
 DIR.busy = function () { return !!(DIR.cur || DIR.q.length || DIR.homing || DIR.settling); };
-DIR.pendingAct = function () { return !!((DIR.cur && !DIR.cur.acted) || DIR.q.some(function (s) { return s.m; })); };
 // ---------------------------------------------------------------- what the player can see: the board minus the printed rim, never under the tray or the line
 DIR.view = function () {
   var b = document.getElementById('board'); if (!b) return null; var q = b.getBoundingClientRect(), rim = document.getElementById('t2rim'), l = Math.max(0, q.left), r = Math.min(innerWidth, q.right), t = Math.max(0, q.top), bt = Math.min(innerHeight, q.bottom);
@@ -62,7 +60,7 @@ DIR.clampHome = function (cam) {
 DIR.glide = function (cam, ms, why, done) {
   var m = document.getElementById('map'); if (!cam || !m) { if (done) done(); return; }
   var same = Math.abs(cam.k - MV.k) < .002 && Math.abs(cam.tx - MV.tx) < 2 && Math.abs(cam.ty - MV.ty) < 2; if (same) { if (done) done(); return; }
-  var d = Math.round(DIR.ms(ms)), e = DIR.L({ ev: 'cam', why: why, ms: Math.round(ms * DIR.mul()), from: [+MV.k.toFixed(3), Math.round(MV.tx), Math.round(MV.ty)], to: [+cam.k.toFixed(3), Math.round(cam.tx), Math.round(cam.ty)] });
+  var d = Math.round(DIR.ms(ms)), e = DIR.L({ ev: 'cam', why: why, ms: Math.round(ms), from: [+MV.k.toFixed(3), Math.round(MV.tx), Math.round(MV.ty)], to: [+cam.k.toFixed(3), Math.round(cam.tx), Math.round(cam.ty)] });
   m.style.transition = 'transform ' + d + 'ms cubic-bezier(.33,0,.2,1)'; DIR.moving = true;
   MV.k = cam.k; MV.tx = cam.tx; MV.ty = cam.ty; DIR.raw(cam.k, cam.tx, cam.ty);
   clearTimeout(DIR.gt); DIR.gt = setTimeout(function () { try { m.getAnimations().forEach(function (an) { if (an.transitionProperty === 'transform') an.finish(); }); } catch (x) { } m.style.transition = ''; void m.offsetWidth; DIR.moving = false;   /* a transition that did not run (throttled rendering) lands now */ e.t1 = DIR.vt(); DIR.inCam = true; try { MV.apply(); MV.labels(); MV.edge(); } catch (x) { } finally { DIR.inCam = false; } DIR.pin(); if (done) done(); }, d + 30);
@@ -123,6 +121,7 @@ DIR.ridsIn = function (x) {
   if (!DIR.names) DIR.names = REGIONS.map(function (r) { return [r.n, r.id]; }).sort(function (a, b) { return b[0].length - a[0].length; });
   var out = []; x = String(x || ''); DIR.names.forEach(function (p) { var i = x.indexOf(p[0]); if (i >= 0 && !/[A-Za-z]/.test(x.charAt(i + p[0].length) || ' ')) { out.push(p[1]); x = x.split(p[0]).join('#'); } }); return out;
 };
+DIR.up = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
 DIR.who = function (s) { return s === T2.me() ? 'You' : T2.rival(); };
 DIR.w10 = function (s, fb) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s && s.split(' ').length <= 10 ? s : fb || s.split(' ').slice(0, 10).join(' '); };
 DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<= 10 words), '' = nothing to say
@@ -133,12 +132,12 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
     case 'capture': return (me ? 'You take ' : who + ' takes ') + tail(/takes (.+)$/);
     case 'company': if (/moves on/.test(x)) return 'The relic walks one step on'; if (/Road step/.test(x)) return 'The relic walks down the Furnace Road'; if (/hides/.test(x)) return 'The relic hides from the Watch'; if (/declared/.test(x)) return 'The relic rests at ' + tail(/at (.+)$/); if (/sets foot/.test(x)) return 'The relic reaches the Furnace Road!'; return '';
     case 'reveal': return 'The Watch spots the relic!';
-    case 'hunt': if (/finds them/.test(x)) return 'The Watch searches the road: found!'; if (/misses|finds nothing/.test(x)) return 'The Watch searches the road: nothing'; if (/to the Watch/.test(x)) { var n = x.match(/(\d+) dic?e/); return who + ' sends ' + (n ? T2.num(n[1]) + (n[1] === '1' ? ' die' : ' dice') : 'dice') + ' to the Watch'; } if (/sees them/.test(x)) return 'A stronghold spots the relic'; return '';
+    case 'hunt': if (/finds them/.test(x)) return 'The Watch finds the relic!'; if (/misses|finds nothing/.test(x)) return 'The Watch does not find the relic'; if (/to the Watch/.test(x)) { var n = x.match(/(\d+) dic?e/); return who + ' sends ' + (n ? T2.num(n[1]) + (n[1] === '1' ? ' die' : ' dice') : 'dice') + ' to the Watch'; } if (/sees them/.test(x)) return 'A stronghold spots the relic'; return '';
     case 'taint': var t = x.match(/\+(\d+)/); return 'The relic gains ' + (t ? T2.num(t[1]) + ' ' : '') + 'corruption';
     case 'heal': return 'The relic rests: corruption goes down';
     case 'card': return DIR.w10(who + (me ? ' play ' : ' plays ') + tail(/plays (.+)$/), who + (me ? ' play a card' : ' plays a card'));
-    case 'pol': if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); if (/steps toward war/.test(x)) return DIR.w10(tail(/^(.+) steps toward war/) + ' steps toward war', 'A nation steps toward war'); return DIR.w10('Envoys stir ' + tail(/stir (.+)$/), 'Envoys stir a nation');
-    case 'war': return DIR.w10(tail(/^(.+) goes to war/) + ' goes to war!', 'A nation goes to war!');
+    case 'pol': if (/steps toward war/.test(x) && s) return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) steps toward war/) + ' nearer war', 'A nation steps toward war'); if (/wakes/.test(x)) return DIR.w10(tail(/^(.+?) wakes/) + ' wakes for war', 'A nation wakes for war'); return DIR.w10('Envoys stir ' + tail(/stir (.+)$/), 'Envoys stir a nation');
+    case 'war': return DIR.w10(who + (me ? ' bring ' : ' brings ') + tail(/^(.+) goes to war/) + ' to war', 'A nation goes to war!');
     case 'recruit': return (me ? 'You raise troops at ' : who + ' raises troops at ') + tail(/joins at (.+)$/);
     case 'hit': return DIR.w10(tail(/^(.+) takes/) + ' is hit', 'A town is hit');
     case 'death': return DIR.w10(tail(/^(.+) falls/) + ' falls', 'A hero falls');
@@ -150,6 +149,15 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
   return '';
 };
 DIR.PRI = { capture: 9, war: 8, death: 8, reveal: 7, hunt: 7, battle: 6, taint: 5, card: 5, recruit: 4, move: 4, company: 4, pol: 4, hit: 4, retreat: 4, siege: 4, hero: 4, minion: 4, charmove: 2, heal: 3 };
+DIR.on2 = function (c, f) { var g = G; G = c; try { return f(); } catch (e) { return null; } finally { G = g; } };   // read a copy of the game as if it were the table
+DIR.why = function (c, evs, side) {   // which numbers change and what the rival's move means for you
+  var me = T2.me(), rv = other(me), out = [], w = function () { var t = SIMPLE.track(); return [Math.max(0, t.w), t.n]; }, a = w(), b = DIR.on2(c, w) || a;
+  if (c.F.taint !== G.F.taint) out.push('Corruption ' + G.F.taint + ' to ' + c.F.taint + ' of ' + (window.TAINT_MAX || 12) + '.');
+  if (a[0] !== b[0]) out.push('Relic road ' + a[0] + ' to ' + b[0] + ' of ' + a[1] + '.');
+  [me, rv].forEach(function (s) { var x = vpOf(G, s), y = vpOf(c, s); if (x !== y) out.push((s === me ? 'Your' : T2.rival()) + ' city points ' + x + ' to ' + y + '.'); });
+  var m = side === me ? null : DIR.on2(c, function () { return PACE.mean({ side: side, evs: evs }); }); if (m && m.why) out.push(m.why);
+  return out.join(' ');
+};
 DIR.preview = function (m, side) {
   var c; try { c = aiClone(G); var s0 = AI.s; performMove(c, m); AI.s = s0; } catch (e) { return null; }
   var ents = c.log || [], evs = c.ev || [], rids = [], add = function (r) { if (r && REG[r] && rids.indexOf(r) < 0) rids.push(r); };
@@ -164,7 +172,7 @@ DIR.preview = function (m, side) {
   var win = ents.filter(function (e) { return e.k === 'win'; })[0];
   if (win || c.win) { (G.scn && G.scn.goal && (G.scn.goal.rids || [G.scn.goal.rid]) || []).forEach(add); best = { e: win || { k: 'win', x: '' }, s: DIR.w10(String((win && win.x) || '').replace(/\.$/, ''), (c.win && c.win.side === T2.me() ? 'You win this chapter!' : T2.rival() + ' wins this chapter')) }; bp = 9; }
   var cap = best ? DIR.w10(best.s) : '';
-  return { ents: ents, evs: evs, rids: rids.slice(0, 4), cap: cap, pri: bp, round: round, hunt: hunt, moves: mv, battle: evs.some(function (e) { return e.k === 'battle'; }), c: c };
+  return { ents: ents, evs: evs, rids: rids.slice(0, 4), cap: cap, note: DIR.why(c, evs, side), pri: bp, round: round, hunt: hunt, moves: mv, battle: evs.some(function (e) { return e.k === 'battle'; }), c: c };
 };
 // ---------------------------------------------------------------- the shot queue
 DIR.push = function (s) { s.id = (DIR.sid = (DIR.sid || 0) + 1); DIR.q.push(s); if (!DIR.cur) DIR.next(); };
@@ -172,50 +180,65 @@ DIR.next = function () {
   if (DIR.cur) return; var s = DIR.q.shift();
   if (!s) { DIR.settle(); return; }
   DIR.cur = s; DIR.closeDecide(); clearTimeout(DIR.st);
-  DIR.setCap(s.cap); document.body.classList.add('dirshot');
+  document.body.classList.add('dirshot'); DIR.setCap(s.cap); if (s.roll) T2.rolling = true; T2.paint();
   var V = DIR.view(), cam = null, rids = (s.rids || []).filter(function (r) { return REG[r]; }), cut = false;
-  if (rids.length && !DIR.userCam) {
-    var inNow = rids.every(function (r) { return DIR.where(r, V) === 'c70'; }) && MV.k >= DIR.kRead() * .8;
-    if (!inNow) {
-      cam = DIR.fit(rids, .5, Math.max(DIR.kWhole(), Math.min(DIR.kRead(), DIR.kMax())), DIR.kMax());
-      if ((!cam || !cam.ok) && s.to && rids.length > 1) { cut = true; cam = DIR.fit([s.to], .5, Math.max(DIR.kWhole(), Math.min(DIR.kRead(), DIR.kMax())), DIR.kMax()); }   // too far apart: frame the target, the origin is a ghost trail
-    }
+  if (rids.length && !DIR.userCam && !s.still && !rids.every(function (r) { return DIR.where(r, V) === 'c70'; })) {
+    cam = DIR.frame(rids); if ((!cam || !cam.ok) && s.to && rids.length > 1) { cut = true; cam = DIR.frame([s.to]); }   // too far apart: frame the target, the origin is a ghost trail
   }
   s.log = DIR.L({ ev: 'shot', id: s.id, kind: s.kind, side: s.side, cap: s.cap, words: s.cap ? s.cap.split(' ').length : 0, rids: rids, stretch: DIR.stretch, cut: cut });
-  if (s.replay) DIR.turnShots = DIR.turnShots; else if (s.side !== T2.me()) DIR.turnShots.push({ rids: rids, cap: s.cap, moves: s.moves || [], kind: s.kind });
+  if (!s.replay && !s.roll && s.side !== T2.me()) DIR.turnShots.push({ rids: rids, cap: s.cap, moves: s.moves || [], kind: s.kind });
   var go = function () { DIR.wait(s.glided ? 250 : 120, function () { DIR.act(s, rids, cut); }); };
-  if (cam && !DIR.skipping) { s.glided = true; DIR.glide(cam, 420, 'shot', go); } else go();
+  if (cam) { s.glided = true; DIR.glide(cam, 420, 'shot', go); } else go();
+};
+DIR.frame = function (rids) {   // at the zoom you have: the map slides; it zooms out only when two places need it, and in only when the map's edge would cut the place
+  var at = function (k) { return DIR.fit(rids, .62, DIR.kWhole(), k); }, c = at(Math.max(MV.k, DIR.kRead() * .62)), s = [MV.k, MV.tx, MV.ty]; if (!c) return c;
+  MV.k = c.k; MV.tx = c.tx; MV.ty = c.ty; var ok = rids.every(function (r) { return DIR.where(r) === 'c70'; }); MV.k = s[0]; MV.tx = s[1]; MV.ty = s[2];
+  return ok ? c : at(Math.max(MV.k, DIR.kRead()));
 };
 DIR.act = function (s, rids, cut) {
   var V = DIR.view();
-  if (rids.length && !DIR.userCam) {   // something moved the camera since the glide (a refit, a window closing): cut back to the frame before anything moves
+  if (rids.length && !DIR.userCam && !s.still) {   // something moved the camera since the glide (a refit, a window closing): cut back to the frame before anything moves
     var want = cut && s.to ? [s.to] : rids;
-    if (!want.every(function (r) { return DIR.where(r, V) === 'c70'; })) { var c2 = DIR.fit(want, .5, Math.max(DIR.kWhole(), Math.min(DIR.kRead(), DIR.kMax())), DIR.kMax()); if (c2) { var mp = document.getElementById('map'); if (mp) mp.style.transition = ''; clearTimeout(DIR.gt); DIR.moving = false; DIR.inCam = true; MV.k = c2.k; MV.tx = c2.tx; MV.ty = c2.ty; try { MV.apply(); MV.edge(); } finally { DIR.inCam = false; } s.log.recut = 1; V = DIR.view(); } }
+    if (!want.every(function (r) { return DIR.where(r, V) === 'c70'; })) { var c2 = DIR.frame(want); if (c2) { var mp = document.getElementById('map'); if (mp) mp.style.transition = ''; clearTimeout(DIR.gt); DIR.moving = false; DIR.inCam = true; MV.k = c2.k; MV.tx = c2.tx; MV.ty = c2.ty; try { MV.apply(); MV.edge(); } finally { DIR.inCam = false; } s.log.recut = 1; V = DIR.view(); } }
   }
   s.log.at = DIR.vt(); s.log.inView = rids.map(function (r) { return DIR.where(r, V); });
   if (s.moves && s.moves.length && !s.replay && !s.wide) T2.glide(s.moves);
   if (s.battle2) return DIR.beats(s);
   s.acted = true; if (s.m) DIR.doMove(s); if (!s.replay && !s.wide && !(s.moves && s.moves.length) && rids.length && !Object.keys(T2.rings || {}).length) { T2.rings = {}; T2.rings[s.to && REG[s.to] ? s.to : rids[rids.length - 1]] = Date.now() + 1600; try { T2.paint(); } catch (e) { } }   // the ONE gold pulse if ((s.replay || s.wide) && s.moves && s.moves.length) { T2.glide(s.moves); T2.rings = {}; T2.rings[s.to && REG[s.to] ? s.to : rids[rids.length - 1]] = Date.now() + 1800; T2.paint(); }
-  DIR.wait((s.dur || 650) + (s.hold || 850), function () { DIR.done(s); });
+  DIR.wait(s.dur || 650, function () { DIR.rest(s); });
 };
+// ---------------------------------------------------------------- the rest: the move is done and lies on the table until you tap
+DIR.needTap = function (s) { return s.side !== T2.me() || /^(watch|result|battle|roll|mine)$/.test(s.kind) || !(G && !G.win && human(sideToAct(G))); };
+DIR.rest = function (s) {
+  if (DIR.cur !== s) return; if (!DIR.needTap(s)) { DIR.wait(700, function () { DIR.done(s); }); return; }
+  DIR.waiting = s; document.body.classList.add('dirwait'); if (DIR.auto()) DIR.wait(DIR.auto(), DIR.go);
+};
+DIR.go = function () {   // the tap
+  var s = DIR.waiting; if (!s || window.GWLIVE && GWLIVE.tap()) return;   // a hero's words are read first
+  DIR.waiting = null; DIR.userCam = false; clearTimeout(DIR.tm); document.body.classList.remove('dirwait');
+  if (s.next) { var f = s.next; s.next = null; f(); } else DIR.done(s);
+};
+DIR.skipTurn = function () { SIMPLE.skip = true; for (var g = 0; DIR.cur && g < 40; g++) DIR.skip(); };
 DIR.doMove = function (s) {
   DIR.inAct = true; try { _dApply(s.m, s.byAI, s.auto); } finally { DIR.inAct = false; }
   if (s.byAI && G && !G.win) { clearTimeout(UI.timer); UI.due = 0; if (!SIMPLE.pending) later(step, DIR.ms(40)); }
 };
 DIR.done = function (s) {
   if (DIR.cur !== s) return; s.log.end = DIR.vt(); DIR.cur = null;
-  if (SIMPLE.pending === 'round' && (s.kind === 'result' || s.endRound) && !SIMPLE.mround) { try { SIMPLE.act('cont'); } catch (e) { } }
+  if (SIMPLE.pending === 'hunt' || SIMPLE.pending === 'round' && s.kind === 'result' && !SIMPLE.mround) {   // your tap was the Continue
+    try { SIMPLE.act('cont'); } catch (e) { } }
   DIR.next();
 };
-DIR.settle = function () {   // the queue is empty: if the rival is still thinking, wait; when the decision is the player's, glide back to the overview
+DIR.settle = function () {   // the queue is empty: if the rival is still thinking, wait; when the decision is the player's, the sheet is yours at once and the map shows your places
   clearTimeout(DIR.st); DIR.settling = true; DIR.st = setTimeout(function () {
     DIR.settling = false; if (DIR.cur || DIR.q.length || !G) return;
     if (G.win) { DIR.closeStretch(); return; }
     if (!human(sideToAct(G)) && !SIMPLE.pending) { DIR.settle(); return; }
-    DIR.closeStretch(); DIR.userCam = false; DIR.skipping = false;
-    if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) { later(step, 20); }   // the rival is done but the table still holds: let the turn come to you (an empty tray with 'Pick up a die' was a stall)
-    if (DIR.on() && !DIR.dec) { var cam = DIR.homeCam(); if (cam) { DIR.homing = true; DIR.glide(cam, 420, 'home', function () { DIR.homing = false; DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.homeK = cam.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); }); return; } }
-    DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.openDecide();
+    DIR.closeStretch(); DIR.userCam = false; DIR.homing = true; document.body.classList.remove('dirshot');
+    if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) step();   // the rival is done but the table still holds: let the turn come to you
+    DIR.setCap(''); var hr = DIR.homeRids(), cam = DIR.on() && !DIR.dec && !(hr.length && hr.every(function (r) { return DIR.where(r) !== 'off'; })) && DIR.homeCam();
+    var end = function () { DIR.homing = false; DIR.homeK = MV.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); };
+    if (cam) DIR.glide(cam, 420, 'home', end); else end();
   }, DIR.ms(140));
 };
 DIR.closeStretch = function () { if (DIR.turnShots.length) { DIR.lastTurn = DIR.turnShots; DIR.turnShots = []; } if (DIR.sOpen) { DIR.sOpen.t1 = DIR.vt(); DIR.sOpen = null; } };
@@ -223,18 +246,24 @@ DIR.setCap = function (c) { DIR.cap = c || ''; T2.say = DIR.cap || T2.caption();
 // ---------------------------------------------------------------- staging a move as shots
 DIR.stage = function (m, byAI, auto) {
   var side = byAI ? sideToAct(G) : T2.me(), p = DIR.preview(m, side);
-  if (byAI && !DIR.sOpen) { DIR.stretch++; DIR.sOpen = DIR.L({ ev: 'stretch', n: DIR.stretch }); DIR.nShots = 0; DIR.merged = []; DIR.lastBattle = null; }
+  if (byAI && !DIR.sOpen) { DIR.stretch++; DIR.sOpen = DIR.L({ ev: 'stretch', n: DIR.stretch }); }
   if (!p) return false;
   if (byAI && m.t === 'hunt') DIR.lastDie = null;
   if (byAI && m.t === 'die') { p.die = G.dice[side][m.i]; if (m.a === 'card') p.card = m.c; } else if (byAI && DIR.lastDie) p.die = DIR.lastDie;
   if (byAI) DIR.lastDie = p.die || null;
-  var carry = DIR.carry; DIR.carry = null;
+  var carry = DIR.carry; DIR.carry = null; var roll = p.evs.some(function (e) { return e.k === 'roll'; });
+  if (roll) {   // the roll: my dice first, they stay; then the rival's dice and how many of them hunt the relic
+    DIR.doMove({ m: m, byAI: true, auto: auto }); var n = G.hb.g, foe = T2.me() === 'D' ? T2.rival() + ' rolled. ' + (n ? DIR.up(T2.num(n)) + (n === 1 ? ' die hunts' : ' dice hunt') : 'No dice hunt') + ' your relic' : T2.rival() + ' rolled its dice';
+    DIR.push({ kind: 'roll', roll: 1, side: T2.me(), cap: 'Your dice. They stay here until you use them', rids: [], dur: 1100 });
+    DIR.push({ kind: 'roll', roll: 2, side: other(T2.me()), cap: foe, rids: [], dur: 1100 }); return true;
+  }
+  if (byAI && SIMPLE.skip) return false;   // Skip to my turn: the rest is applied at once
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = (G.pend && G.pend.d && G.pend.d.as) || p.round.as || side, from = G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
     var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
-    DIR.push({ kind: 'result', side: side, cap: c2, rids: [to], dur: 0, hold: 1500 });
+    DIR.push({ kind: 'result', side: side, cap: c2, note: p.note, rids: [to], dur: 900 });
     return true;
   }
   var silent = !p.cap || (!p.rids.length && p.pri < 5);
@@ -244,41 +273,39 @@ DIR.stage = function (m, byAI, auto) {
   }
   if (!(p.moves.length || p.battle)) carry = null;
   var rids = (carry || []).concat(p.rids).filter(function (r, i, a) { return REG[r] && a.indexOf(r) === i; }).slice(0, 4);
-  if (byAI) DIR.nShots = (DIR.nShots || 0) + 1;
   var dur = p.moves.length ? 1050 : p.hunt ? 800 : p.battle ? 550 : rids.length ? 450 : 250;
   if (!byAI && !p.hunt && !p.battle && !p.evs.some(function (e) { return e.k === 'capture' || e.k === 'war'; })) {   // my own plain move: shown where I made it, unless it lands off the view
-    var V = DIR.view(); if (rids.every(function (r) { return DIR.where(r, V) !== 'off'; })) return false;
+    var V = DIR.view(); if (rids.every(function (r) { return DIR.where(r, V) !== 'off'; })) { DIR.mine = { cap: p.cap, note: p.note, rids: rids }; return false; }
   }
   var to = p.moves.length ? p.moves[p.moves.length - 1].to : (m && (m.to || m.rid)) || rids[rids.length - 1];
-  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, hold: p.card ? 2600 : p.moves.length ? 900 : 1300, card: p.card, die: p.die, moves: p.moves, to: to });
+  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, note: p.note, card: p.card, die: p.die, moves: p.moves, to: to });
   return true;
 };
-// battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy), then the losses (applied now)
+// battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy)
 DIR.beats = function (s) {
-  var el = function () { return document.getElementById('t2bt'); }, set = function (k) { DIR.bstage = k; var e = el(); if (e) { e.classList.remove('b1', 'b2', 'b3', 'b4'); e.classList.add('dirb', 'b' + k); } s.log['b' + k] = DIR.vt(); };
-  DIR.bprev = { to: s.to, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } set(1); T2.sfx('rattle');
-  var bt = 1200;
-  DIR.wait(bt, function () { set(2); T2.sfx('rattle');
-    DIR.wait(bt, function () { set(3); T2.sfx('clack');
-      DIR.wait(bt, function () {
-        var lossA = s.B.takenA || 0, lossD = s.B.takenD || 0, ds = s.as === 'D' ? 'G' : 'D', pa = s.from && (TB.tpos('tok-' + s.from + '-' + s.as) || tokPos(s.from)), pd = TB.tpos('tok-' + s.to + '-' + ds) || tokPos(s.to);
-        DIR.bprev = null; s.acted = true; DIR.doMove(s); set(4);
-        try { if (lossD > 0 && pd) TB.fall(s.to, ds, Math.min(4, lossD), pd, 0); if (lossA > 0 && pa) TB.fall(s.from, s.as, Math.min(4, lossA), pa, 0); } catch (e) { }
-        DIR.wait(1300, function () { DIR.done(s); });
-      });
-    });
-  });
+  DIR.bprev = { to: s.to, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } DIR.beat(s, 1); T2.sfx('rattle');
+  DIR.wait(1200, function () { DIR.beat(s, 2); T2.sfx('rattle'); DIR.wait(1200, function () { DIR.hits(s); }); });
+};
+DIR.beat = function (s, k) { DIR.bstage = k; var e = document.getElementById('t2bt'); if (e) { e.classList.remove('b1', 'b2', 'b3', 'b4'); e.classList.add('dirb', 'b' + k); } s.log['b' + k] = DIR.vt(); };
+DIR.hits = function (s) {   // both rolls lie on the table until your tap; then the losses
+  DIR.beat(s, 3); T2.sfx('clack'); DIR.rest(s); s.next = function () {
+    var lossA = s.B.takenA || 0, lossD = s.B.takenD || 0, ds = s.as === 'D' ? 'G' : 'D', pa = s.from && (TB.tpos('tok-' + s.from + '-' + s.as) || tokPos(s.from)), pd = TB.tpos('tok-' + s.to + '-' + ds) || tokPos(s.to);
+    DIR.bprev = null; s.acted = true; DIR.doMove(s); DIR.beat(s, 4);
+    try { if (lossD > 0 && pd) TB.fall(s.to, ds, Math.min(4, lossD), pd, 0); if (lossA > 0 && pa) TB.fall(s.from, s.as, Math.min(4, lossA), pa, 0); } catch (e) { }
+    DIR.done(s);
+  };
 };
 // ---------------------------------------------------------------- skip, drag, replay
-DIR.skip = function () {
-  var s = DIR.cur; if (!s) return; DIR.L({ ev: 'skip', id: s.id }); clearTimeout(DIR.tm); clearTimeout(DIR.gt); var m = document.getElementById('map'); if (m) m.style.transition = ''; DIR.moving = false;
-  if (s.battle2 && !s.acted) { DIR.bprev = null; s.acted = true; DIR.doMove(s); }
-  else if (!s.acted) { s.acted = true; if (s.m) DIR.doMove(s); }
-  if (s.log) s.log.skipped = true; DIR.done(s);
+DIR.skip = function () {   // a tap: a rested move goes on; a moving one only comes to rest
+  if (DIR.waiting) return DIR.go(); var s = DIR.cur; if (!s) return; DIR.L({ ev: 'skip', id: s.id }); clearTimeout(DIR.tm);
+  if (DIR.moving) { clearTimeout(DIR.gt); DIR.moving = false; var m = document.getElementById('map'); if (m) m.style.transition = ''; DIR.inCam = true; try { MV.apply(); MV.labels(); MV.edge(); } catch (e) { } finally { DIR.inCam = false; } }
+  if (s.log) s.log.skipped = true;
+  if (s.battle2 && !s.acted) { if (!DIR.bprev) { DIR.bprev = { to: s.to, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } } return DIR.hits(s); }
+  if (!s.acted) { s.acted = true; if (s.m) DIR.doMove(s); } DIR.rest(s);
 };
 DIR.catcher = function () {
   if (DIR._c) return; DIR._c = 1; var st = null;
-  var inUI = function (e) { return e.target && e.target.closest && e.target.closest('#t2top, #t2zoom, #sheetlayer, #setd, .gx-scrim, #gx-scrim, [role=dialog], .gxc-screen'); };
+  var inUI = function (e) { return e.target && e.target.closest && e.target.closest('#phSkip, #t2top, #t2zoom, #sheetlayer, #setd, .gx-scrim, #gx-scrim, [role=dialog], .gxc-screen'); };
   document.addEventListener('pointerdown', function (e) { if (!DIR.busy() || inUI(e)) { st = null; return; } st = { x: e.clientX, y: e.clientY, n: 0 }; if (!e.target.closest('#board')) { e.stopPropagation(); } }, true);
   document.addEventListener('pointermove', function (e) { if (!st) return; if (Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 10 && !st.drag) { st.drag = true; DIR.userCam = true; DIR.userPanned = true; var m = document.getElementById('map'); if (m && DIR.moving) { clearTimeout(DIR.gt); m.style.transition = ''; DIR.moving = false; } DIR.L({ ev: 'usercam' }); } }, true);
   var up = function (e) { if (!st) return; var s = st; st = null; if (s.drag) return; e.stopPropagation(); e.preventDefault(); DIR.swallow = Date.now(); DIR.skip(); };
@@ -288,7 +315,7 @@ DIR.catcher = function () {
 };
 DIR.replay = function () {   // long-press Undo: the rival's last turn again, the same shots (camera, sentence, the moves as ghost trails)
   var L = DIR.lastTurn; if (!L || !L.length || DIR.busy()) return false;
-  L.forEach(function (x) { DIR.push({ kind: x.kind, side: 'replay', replay: true, cap: x.cap, rids: x.rids, moves: x.moves, dur: 700, hold: 800, to: x.rids[x.rids.length - 1] }); });
+  L.forEach(function (x) { DIR.push({ kind: x.kind, side: 'replay', replay: true, cap: x.cap, rids: x.rids, moves: x.moves, dur: 700, to: x.rids[x.rids.length - 1] }); });
   return true;
 };
 // ---------------------------------------------------------------- wiring
@@ -296,9 +323,10 @@ var _dApply = apply, _dAi = aiStep, _dStep = step;
 aiStep = function () {
   if (!DIR.off && !UI.fast && window.T2 && T2.on && G && !G.win && (document.body.classList.contains('scr-on') || !T2.active() || !T2.fitted)) { later(aiStep, 250); return; }   // the table is covered or not drawn yet: the rival waits until you can see it
   if (!DIR.on()) return _dAi();
-  if (SIMPLE.pending) return;   // a battle/Watch result is on the table: the rival goes on when you have read it (SIMPLE.act -> step)
-  if (DIR.pendingAct()) { later(aiStep, DIR.ms(60)); return; }
+  if (DIR.cur) { later(aiStep, DIR.ms(60)); return; }   // a move still lies on the table: nothing changes under it
+  if (SIMPLE.pending) { if (SIMPLE.skip && /round|hunt/.test(SIMPLE.pending)) SIMPLE.act('cont'); return; }   // a battle/Watch result is on the table: the rival goes on when you have read it (SIMPLE.act -> step)
   if (!G || G.win || human(sideToAct(G))) return _dAi();
+  if (DIR.mine && !SIMPLE.skip) { var o = DIR.mine; DIR.mine = null; DIR.push({ kind: 'mine', still: true, side: T2.me(), cap: o.cap, note: o.note, rids: o.rids, dur: 700 }); later(aiStep, DIR.ms(60)); return; }   // my own move rests first; my tap hands the turn over
   var m = AI.move(G, UI.level); if (!m) return _dAi();
   if (DIR.stage(m, true, false)) return;
   DIR.inAct = true; try { _dApply(m, true); } finally { DIR.inAct = false; }   // a silent step: at once
@@ -307,11 +335,10 @@ aiStep = function () {
 apply = function (m, byAI, auto) {
   if (!DIR.on() || byAI || DIR.inAct || !G || !m) return _dApply.apply(this, arguments);
   if (DIR.busy()) { var a = arguments, me = this; setTimeout(function () { if (G) apply.apply(me, a); }, DIR.ms(120)); return; }   // a forced step during a shot waits for the shot
-  DIR.closeDecide();
-  if (DIR.stage(m, false, auto)) return;
+  DIR.closeDecide(); if (!G.pend) DIR.mine = null;
+  if (DIR.stage(m, false, auto)) { DIR.mine = null; return; }
   return _dApply.apply(this, arguments);
 };
-DIR.skipAll = function () { var g = 0; while (DIR.cur && g++ < 20) DIR.skip(); };
 step = function () {
   var r = _dStep.apply(this, arguments);
   if (DIR.on() && G && !G.win && !human(sideToAct(G)) && UI.hold && !SIMPLE.pending) later(aiStep, DIR.ms(60));   // the director paces the rival, not the old fixed delays
@@ -342,9 +369,9 @@ step = function () {
     if (stuck && DIR.holdSeen) { DIR.holdSeen = false; DIR.L({ ev: 'unhold' }); step(); } else DIR.holdSeen = stuck;
     var tr = document.getElementById('t2tray'); if (G && !G.win && DIR.on() && T2.myTurn() && !DIR.busy() && tr && !tr.innerHTML) { DIR.L({ ev: 'repaint' }); try { render(); } catch (e) { } }   // the turn came back without a repaint: the tray was left empty
   }, 1500);
-  var _paint = T2.paint; T2.paint = function () { var r = _paint.apply(this, arguments); if (SIMPLE.pending === 'check' && G && DIR.chkTurn !== G.turn) { DIR.chkTurn = G.turn; var tc = G.turn; setTimeout(function () { if (SIMPLE.pending === 'check' && G && G.turn === tc) SIMPLE.act('next'); }, 2500); }   /* the turn banner always moves on (it once stayed with nothing lit) */ DIR.catcher(); if (DIR.cap && DIR.on()) { var e = document.getElementById('t2say'); if (e && e.textContent !== DIR.cap) e.textContent = DIR.cap; } if (!DIR.busy() && DIR.on()) { DIR.openDecide(); DIR.nudge(); } return r; };
+  var _paint = T2.paint; T2.paint = function () { var r = _paint.apply(this, arguments); DIR.catcher(); if (DIR.cap && DIR.on()) { var e = document.getElementById('t2say'); if (e && e.textContent !== DIR.cap) e.textContent = DIR.cap; } if (!DIR.busy() && DIR.on()) { DIR.openDecide(); DIR.nudge(); } return r; };
   if (window.DR && DR.start) { var _ds = DR.start; DR.start = function () { if (DIR.busy()) return; return _ds.apply(this, arguments); }; }
-  var _st = startGame; startGame = function () { DIR.freeze = false; DIR.ready = false; clearTimeout(DIR.readyT); DIR.readyT = 0; DIR.settling = false; DIR.saved = null; DIR.merged = []; DIR.nShots = 0; DIR.q = []; DIR.cur = null; DIR.cap = ''; DIR.bprev = null; DIR.carry = null; DIR.dec = null; DIR.homing = false; DIR.lastTurn = []; DIR.turnShots = []; DIR.sOpen = null; clearTimeout(DIR.tm); clearTimeout(DIR.st); document.body.classList.remove('dirshot'); return _st.apply(this, arguments); };
+  var _st = startGame; startGame = function () { DIR.freeze = false; DIR.ready = false; clearTimeout(DIR.readyT); DIR.readyT = 0; DIR.settling = false; DIR.saved = null; DIR.q = []; DIR.cur = null; DIR.waiting = null; DIR.mine = null; DIR.cap = ''; DIR.bprev = null; DIR.carry = null; DIR.dec = null; DIR.homing = false; DIR.lastTurn = []; DIR.turnShots = []; DIR.sOpen = null; clearTimeout(DIR.tm); clearTimeout(DIR.st); document.body.classList.remove('dirshot', 'dirwait'); return _st.apply(this, arguments); };
   // phone: a flat, top-down board by default (units are not foreshortened); Menu > Board: Tilted table brings the tilt back
   if (window.TB) { var _fl = TB.flat; TB.flat = function () { try { if (!/[?&]flat=/.test(location.search) && localStorage.getItem('gw-flat') == null && innerWidth < 900) return true; } catch (e) { } return _fl.apply(this, arguments); }; }
   try { var bh = 0; new ResizeObserver(function () { var b = document.getElementById('board'); if (!b || !DIR.on() || !T2.fitted) return; var h = b.clientHeight; if (bh && h !== bh) DIR.repin(); bh = h; }).observe(document.getElementById('board')); } catch (e) { }

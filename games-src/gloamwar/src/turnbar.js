@@ -175,7 +175,7 @@ TW.guide.tick = function () {
   if (st.done && st.done(g)) { g.go(); return; }
   var t = g.target(), app = document.getElementById('app');
   var c = T2.el('twCoach', 'div', app), p = T2.el('twPtr', 'div', app); c.setAttribute('role', 'status');
-  c.innerHTML = '<p>' + T2.esc(st.say) + '</p><span class="twcb">' + (st.next ? '<button type="button" class="twnx">' + (st.last ? 'Play on' : 'Next') + '</button>' : '') +
+  c.innerHTML = '<p>' + T2.esc(typeof st.say === 'function' ? st.say() : st.say) + '</p><span class="twcb">' + (st.next ? '<button type="button" class="twnx">' + (st.last ? 'Play on' : 'Next') + '</button>' : '') +
     '<button type="button" class="twsk">Skip guide</button></span>';
   c.querySelector('.twsk').onclick = g.end; var nx = c.querySelector('.twnx'); if (nx) nx.onclick = g.go;
   c.setAttribute('data-step', st.id); p.hidden = !t;
@@ -215,5 +215,7 @@ addEventListener('load', function () {
   var row = sb && sb.parentNode; if (row && !document.getElementById('chapB')) {   // the story chapters stay one tap away
     var b = document.createElement('button'); b.type = 'button'; b.id = 'chapB'; b.className = 'btn big'; b.textContent = 'Chapters';
     b.onclick = function () { try { localStorage.setItem('gw-played', '1'); } catch (e) { } if (window.CAMP && CAMP.open) CAMP.open(); }; row.appendChild(b);
+    var l = document.createElement('button'); l.type = 'button'; l.id = 'learnB'; l.className = 'btn big'; l.textContent = 'Learn to play';
+    l.onclick = function () { TW.start(); if (!TW.guide.on) TW.guide.begin(); }; row.insertBefore(l, b);
   }
 });
