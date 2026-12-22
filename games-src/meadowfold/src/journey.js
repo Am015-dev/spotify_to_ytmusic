@@ -145,6 +145,7 @@ var JY = (function () {
     if (f && i === 19) h += '<g class="home">' + M.teapot(x + z[0], gh, L.w ? 1 : .8) + '</g>';
     if (who && !nx && (STAY[who] || !past)) h += person(who, x + z[1] * (s.boss ? 1.08 : 1), gf + 4, H, z[1] > 0);
     h += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (r + 9) + '" ry="' + (r + 4) + '" fill="transparent"/>';
+    if (nx) { var fx = x + z[1] * (L.w ? 1.8 : 1.3); h += '<rect x="' + Math.min(fx, x) + '" y="' + (y - H * .7) + '" width="' + Math.abs(fx - x) + '" height="' + (H * .7 + 24) + '" fill="transparent"/>'; }   // you and Pip beside it are part of the button
     if (nx) h += '<ellipse class="halo" cx="' + x + '" cy="' + y + '" rx="' + (r + 7) + '" ry="' + (r * .84 + 7) + '"/>';
     var c = nx ? ['#6e2417', '#a83c28', '#fff'] : f ? ['#8f7748', '#fffaf0', '#33291c'] : ['#7b5a34', '#e2c793', '#4a2f14'];   // a flat stone on the road with the number
     h += '<ellipse cx="' + x + '" cy="' + (y + 6) + '" rx="' + r + '" ry="' + r * .84 + '" fill="' + c[0] + '"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r * .84 + '" fill="' + c[1] + '"/>';

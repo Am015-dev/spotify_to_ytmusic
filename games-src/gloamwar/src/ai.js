@@ -259,7 +259,7 @@ function effectChoice(G, s, ms, L) {
 // Armies march on places worth points and guard places in danger; every march is scored by the difference it makes to the two regions it touches.
 var WAR = { memo: {}, odd: {} };
 WAR.on = function (G) { return !G.scn; };
-WAR.W = { step: 2.2, taint: 1.4, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: { D: 0.34, G: 1.4 }, def: { D: 0.75, G: 1.15 }, pol: 0.4, raise: { D: 0.7, G: 0.35 }, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.6, front: 2.6, press: 2.2, burden: 0.55, hero: 0.06, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
+WAR.W = { step: 2.2, taint: 1.7, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: { D: 0.34, G: 1.4 }, def: { D: 0.75, G: 1.15 }, pol: 0.4, raise: { D: 0.7, G: 0.35 }, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.6, front: 2.6, press: 2.2, burden: 0.55, hero: 0.06, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
 WAR.PLAN = { D: { relic: { step: 1.35, off: 0.75, def: 0.8 }, war: { step: 0.95, off: 1.4, def: 0.9 }, mix: { step: 1, off: 1, def: 1 } } };
 WAR.FRONTS = { au: ['citadel', 'seawatch', 'brinemouth'], va: ['shieldkeep', 'hallowmead'], west: ['lanternvale', 'sailhaven', 'thistledown'], north: ['silverbough', 'oakthrone', 'hammerdeep', 'brightwater'] };
 WAR.SPOTS = REGIONS.filter(function (r) { return VP[r.set] && r.nat; }).map(function (r) { return r.id; });
@@ -353,7 +353,7 @@ WAR.raise = function (G, s, evt, d) {   // the best muster: {v, k}
 WAR.taint = function (G) { return WAR.W.taint * (0.75 + G.F.taint / 12); };
 WAR.walk = function (G, free) {
   var F = G.F, W = WAR.W, m = WAR.mul(G, 'D', 'step'); if (F.road >= 0) return 2.2 * m; if (gateDist(F.loc) - F.prog <= 0) return -2;
-  return W.step * m * (1 + Math.max(0, 5 - gateDist(F.loc) + F.prog) * 0.05) - riskOfMove(G) * (1.75 * WAR.taint(G) + 0.35) + (free ? 0.15 : 0);
+  return W.step * m * (1 + Math.max(0, 5 - gateDist(F.loc) + F.prog) * 0.05) + Math.max(0, G.turn - 16) * 0.12 - riskOfMove(G) * (1.75 * WAR.taint(G) + 0.35) + (free ? 0.15 : 0);
 };
 WAR.post = function (G, c, to) {   // what a hero does at a place
   if (to === 'F' || !REG[to]) return 0; var v = 0, n = REG[to].nat, h = dawnHold(G, to), a = armyAt(G, to, 'D'); if (h && !G.pol[n].a && (!CHARS[c].nat || CHARS[c].nat === n)) v += 0.5 + WAR.nation(G, n) * 0.35;

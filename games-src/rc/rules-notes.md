@@ -205,6 +205,22 @@ Measured on 22 Dec 2026, after the card by card comparison. In the other five sc
 
 Late storms and Gentle island exist for Marooned only.
 
+### With the added boxes
+
+Marooned, Carpenter and Cook, by the book, `X=<parts> node gauntlet.js 40 marooned`, 40 games each unless noted. The parts are off by default.
+
+| Parts | Computer partner | Note |
+|---|---|---|
+| Driftwood Box, all 14 parts | 13% (5 of 40) | as hard as without |
+| Survey Ship mornings | 23% (9 of 40) | |
+| Mornings, Missionary in place of the Carpenter | 5% (2 of 40) | the book: he is not advised alone |
+| Driftwood Box, mornings and Missionary allowed | 15% (6 of 40) | |
+| Ship's Boy 30%, Horse 33%, Parrot 33%, Ship's Surgeon 25%, Lookout 8% | 12, 13, 13, 10, 3 of 40 | helpers, meant as an easier game |
+| Boy and Horse together | 50% (20 of 40) | the book's easy level; more than two is not possible |
+| Everything with Boy and Horse | 68% (27 of 40) | easier than our limit of 60% for the hint; both are marked "easier" on the title |
+
+The five islands of the Driftwood Box: the partner won 0 of 20 to 52 games on each, by the book and with help, as on the other five islands of the base box. Random play won none. That they can be won is shown by the rule tests of each goal only, not by a whole game.
+
 ## Computer castaways
 
 - **Planning:** a greedy planner builds up to 32 plans that lean different ways (tools, hunt, roof, wood, new land, food). Each is played on to the next dawn 6 times on reshuffled hidden decks; the best average is kept.

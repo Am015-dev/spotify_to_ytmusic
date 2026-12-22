@@ -113,7 +113,7 @@ var AI = (function () {
         opts.push({ v: v + (lvl === 'easy' ? Math.random() * 6 * (1 - STR) : 0), seq: seq });
       });
       opts.sort(function (a, b) { return b.v - a.v; });
-      if (lvl === 'easy' && opts.length > 1) { var pick = Math.min(opts.length - 1, Math.round((1 - STR) * EASY.drop * (opts.length - 1))); opts = [opts[pick]]; }
+      if (lvl === 'easy' && opts.length > 1) { var dr = (1 - STR) * EASY.drop * (opts.length - 1), pick = Math.min(opts.length - 1, typeof s.skill === 'number' ? Math.floor(dr + Math.random()) : Math.round(dr)); opts = [opts[pick]]; }   // journey rivals: no jumps between two strengths
       G = base; if (opts[0]) opts[0].seq.forEach(function (m) { if (E.legal(m)) { E.apply(m); out.push(m); } });
       cubesGreedy(out);
       if (G.solo && !G.turn.tookCard && !G.turn.swapped && G.deck.length) { var worst = -1, wv = 1e9; G.row.forEach(function (id, i) { var v = cardValue(E.seat(), id, lvl); if (v < wv) { wv = v; worst = i; } }); if (wv < 6) out.push({ t: 'swap', i: worst }); }
