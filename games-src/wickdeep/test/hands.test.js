@@ -1,7 +1,8 @@
 // G.hands: every open question is answered by the player (truth TURN-13, TURN-18, AI-18, REST-5). node test/hands.test.js
 const test = require('node:test'), assert = require('node:assert'); const { D, E, AI } = require('./load');
 const has = (G, t) => E.validMoves(G).filter(m => m.t === t);
-const game = (hands = true) => E.newScenario(1, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }], { seed: 5, hands });
+D.SCEN[990] = { id: 990, n: 'arena', map: ['  .S.S.  ', ' .S...S. ', '.........', ' ....... ', '####D####', '.........', '..a...a..'], legend: { a: { m: 'rat', n: ['n', 'n', 'n'] } }, goal: { t: 'kill', text: 'x' }, intro: [], lines: {} };   // open floor, no region
+const game = (hands = true) => E.newScenario(990, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }], { seed: 5, hands });
 // a bare arena: one hero, foes where the test wants them, plain +0 modifier cards
 function arena(foes, act, hands = true) {
   const G = game(hands), h = E.fig(G, 'h0'), o = E.fig(G, 'h1'), free = Object.keys(G.hex).filter(k => E.seen(G, k) && G.hex[k].t === 'f');

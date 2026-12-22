@@ -3,12 +3,12 @@
   'use strict';
   var D = g.WDD, KEY = 'wickdeep-camp-v2';
   var C = {};
-  C.load = function () { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } };
+  C.load = function () { try { var s = localStorage.getItem(KEY), c = s ? JSON.parse(s) : null; if (c && c.unlocked) D.OPEN.forEach(function (i) { if (c.unlocked.indexOf(i) < 0) c.unlocked.push(i); }); return c; } catch (e) { return null; } };
   C.save = function (c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { } };
   C.clear = function () { try { localStorage.removeItem(KEY); } catch (e) { } };
   C.newCamp = function (classes, diff) {
     return { v: 1, party: classes.map(function (cls) { return { cls: cls, xp: 0, gold: 30, picked: [], hand: D.defaultHand(cls), perks: [], checks: 0, items: [] }; }),
-      done: {}, tries: {}, unlocked: [1], flags: {}, shop: D.SHOP_START.slice(), diff: diff || 0, history: [] };
+      done: {}, tries: {}, unlocked: D.OPEN.slice(), flags: {}, shop: D.SHOP_START.slice(), diff: diff || 0, history: [] };
   };
   C.lvl = function (h) { return D.levelFor(h.xp); };
   C.perksEarned = function (h) { return (C.lvl(h) - 1) + Math.floor(h.checks / 3); };

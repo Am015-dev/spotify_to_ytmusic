@@ -18,7 +18,7 @@
   }
   function camp(f) { return CAMP && CAMP.party ? CAMP.party.filter(function (p) { return p.cls === f.cls; })[0] : null; }
   function scHTML() {
-    var sc = D.SCEN[G.sc], g = sc.goal, mons = {};
+    var sc = D.SCEN[G.sc], g = E.goal(G), mons = {};
     G.figs.forEach(function (f) { if (f.hp > 0 && (f.kind === 'mon' || f.kind === 'boss')) mons[f.type] = (mons[f.type] || 0) + (f.pos ? 1 : 0); });
     var ST8 = window.WD_STORY && WD_STORY.get(G.sc);
     return '<div class="tsc"><h4>' + esc(sc.n || 'Scenario') + '</h4><p class="tgoal"><b>Goal:</b> ' + esc(g.text || goalLine()) + '</p><p><b>Now:</b> ' + esc(goalLine()) + ' · Round ' + G.round + (g.t === 'survive' ? ' of ' + g.n : '') + '</p>' +
