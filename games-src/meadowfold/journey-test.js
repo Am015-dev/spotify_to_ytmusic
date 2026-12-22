@@ -4,11 +4,11 @@
 const { chromium } = require('playwright'), path = require('path'), { turbo, budget, tick } = require('../scripts/turbo');
 const SIZES = (process.argv[2] || '402x724,2048x1085').split(',').map(s => s.split('x').map(Number));
 async function run(W, H) {
-  const stop = budget(90000, 'journey ' + W), touch = W < 600, b = await chromium.launch(), bad = [], ok = (c, m) => { if (!c) { bad.push(m); console.log('  FAIL ' + W + ': ' + m); } };
+  const stop = budget(170000, 'journey ' + W), touch = W < 600, b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), bad = [], ok = (c, m) => { if (!c) { bad.push(m); console.log('  FAIL ' + W + ': ' + m); } };
   const c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: touch, isMobile: touch }); await turbo(c);
   const p = await c.newPage(); p.on('pageerror', e => ok(false, 'js error ' + e.message)); p.setDefaultTimeout(8000);
   const tap = async s => { const e = await p.$(s); if (!e) return false; try { touch ? await e.tap({ timeout: 2500 }) : await e.click({ timeout: 2500 }); } catch (x) { if (/not attached/.test(x.message)) return false; throw x; } await tick(p, 60); return true; };   // a redraw between finding and tapping: the loop looks again
-  const url = 'file://' + path.join(__dirname, 'meadowfold.html'), J = f => p.evaluate(f);
+  const url = 'file://' + path.join(__dirname, 'meadowfold.html'), J = (f, a) => p.evaluate(f, a);
   await p.goto(url); await tick(p, 300);
   ok(/stop 1 of 20/i.test(await p.textContent('#joB')), 'title says stop 1 of 20'); await tap('#joB');
   ok(await p.$$eval('#jmap .stop', e => e.length) === 20, 'map has 20 stops'); ok(await p.$('#jmap .stop.next[data-stop="0"]'), 'stop 1 is next');
@@ -19,16 +19,19 @@ async function run(W, H) {
   await tap('.jbt .primary'); ok(await story() === 11, 'opening and stop 1 are told, line by line');
   ok(await J(() => UI.mode === 'journey' && G.seats[1].name === 'Pip' && document.getElementById('jy').hidden), 'stop 1 game runs, map gone');
   ok(await p.waitForSelector('#jgoal', { state: 'visible', timeout: 3000 }).catch(() => null), 'goal strip shows');
-  let cards = 0;
-  for (let n = 0; n < 700; n++) {
-    const s = await J(() => ({ over: G.over, mine: myTurn(), took: G.turn.took, hand: G.turn.hand.length, tc: G.turn.tookCard, ms: E.moves().map(m => m.t) }));
-    if (s.over) break;
-    if (!s.mine) { if (await p.$('#skipB')) await tap('#skipB'); else await tap('#goOn'); await tick(p, 400); continue; }
-    if (s.took < 0) { await tap('.pocket.glow'); continue; }
-    if (!s.tc && s.ms.includes('card') && cards < 6 && await p.$('#strip .acard.playable')) { await tap('#strip .acard.playable'); if (await tap('#takeB')) cards++; else await J(() => GX.close()); continue; }
-    if (s.hand) { await J(() => { const m = AI.plan('hard').find(x => x.t === 'place'); if (m) { UI.sel = { kind: 'tok', h: m.h }; render(); window._k = m.k; } }); const k = await J(() => window._k); await tap('#map .hx[data-k="' + k + '"]'); continue; }
-    await tap('#endB');
-  }
+  const play = async () => {   // one whole game by taps, with the moves the computer would make
+    let cards = 0;
+    for (let n = 0; n < 700; n++) {
+      const s = await J(() => ({ over: G.over, mine: myTurn(), took: G.turn.took, hand: G.turn.hand.length, tc: G.turn.tookCard, ms: E.moves().map(m => m.t) }));
+      if (s.over) break;
+      if (!s.mine) { if (await p.$('#skipB')) await tap('#skipB'); else await tap('#goOn'); await tick(p, 400); continue; }
+      if (s.took < 0) { await tap('.pocket.glow'); continue; }
+      if (!s.tc && s.ms.includes('card') && cards < 6 && await p.$('#strip .acard.playable')) { await tap('#strip .acard.playable'); if (await tap('#takeB')) cards++; else await J(() => GX.close()); continue; }
+      if (s.hand) { await J(() => { const m = AI.plan('hard').find(x => x.t === 'place'); if (m) { UI.sel = { kind: 'tok', h: m.h }; render(); window._k = m.k; } }); const k = await J(() => window._k); await tap('#map .hx[data-k="' + k + '"]'); continue; }
+      await tap('#endB');
+    }
+  };
+  await play();
   await tick(p, 900); ok(await J(() => G.over), 'stop 1 played to the end'); ok(await story() >= 1, 'somebody says something after the game'); ok(await p.isVisible('.jend .jwhy'), 'result says why');
   const won = await J(() => !!JY.state().best.s1); ok(await J(() => Object.keys(JY.state().album).length) >= 0, 'album kept');
   if (!won) { ok(await p.$('.jend [data-j^="easy"]'), 'a loss offers the easier game'); await J(() => JY.set({ best: { s1: { f: 1, p: 50 } } })); }
@@ -52,6 +55,14 @@ async function run(W, H) {
   // every stop, normal and easier
   const every = await J(() => { const out = []; UI.fast = true; ANIM = false; for (const e of [false, true]) JOURNEY.STOPS.forEach((s, i) => { JY.start(i, e); let n = 0; while (!G.over && n++ < 60) for (const m of AI.plan('easy')) if (!G.over) { E.apply(m); const q = E.check(); if (q) out.push(s.name + ': ' + q); } if (!G.over) out.push(s.name + ' did not end'); else { JY.result(); while (GXStory.now) GXStory.close(); } if (!document.querySelector('.jend .jwhy').textContent) out.push(s.name + ' no reason'); if (/undefined|NaN/.test(document.querySelector('.jend').textContent)) out.push(s.name + ' text'); JY.card(i); if (/undefined|NaN/.test(document.querySelector('.jcard').textContent)) out.push(s.name + ' card text'); }); return out; });
   ok(!every.length, 'every stop: ' + every.slice(0, 4).join('; '));
-  await b.close(); stop(); console.log((bad.length ? 'FAIL ' : 'PASS ') + W + 'x' + H + ' journey, stop 1 ' + (won ? 'won' : 'lost') + ' by taps'); return !bad.length;
+  // a stop in the middle and the last boss from the map to the result, the ending too
+  const more = async (i, lines) => {
+    await J(i => { const o = {}; JOURNEY.STOPS.slice(0, i).forEach(s => o[s.id] = { f: 2, p: 70 }); UI.fast = false; ANIM = true; JY.set({ best: o, pass: {}, lost: {}, seen: { open: 1 }, level: 0 }); JY.map(); }, i);
+    await tap('#jmap .stop.next'); await tap('.jbt .primary'); ok(await story() === lines, 'stop ' + (i + 1) + ' is told before the game'); ok(await J(i => UI.mode === 'journey' && UI.cfg.jstop === i && !G.over, i), 'stop ' + (i + 1) + ' runs');
+    await play(); await tick(p, 900); ok(await J(() => G.over), 'stop ' + (i + 1) + ' played to the end'); const said = await story(), w = await J(id => !!JY.state().best[id], 's' + (i + 1));
+    ok(said >= (w && i === 19 ? 17 : 1), 'stop ' + (i + 1) + ' has its last words, ' + said); ok(await p.isVisible('.jend .jwhy'), 'stop ' + (i + 1) + ' shows its result'); return w ? 'won' : 'lost';
+  };
+  const mid = await more(9, 4), end = await more(19, 4);
+  await b.close(); stop(); console.log((bad.length ? 'FAIL ' : 'PASS ') + W + 'x' + H + ' journey by taps: stop 1 ' + (won ? 'won' : 'lost') + ', stop 10 ' + mid + ', stop 20 ' + end); return !bad.length;
 }
 Promise.all(SIZES.map(s => run(...s).catch(e => { console.log('FAIL ' + s.join('x') + ' ' + e.message); return false; }))).then(r => process.exit(r.every(Boolean) ? 0 : 1));

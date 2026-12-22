@@ -8,7 +8,7 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
-if (!HB.EXTRA && typeof require === 'function') require('./data-water.js');
+if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
@@ -1141,7 +1141,7 @@ Object.assign(HB, {
   cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, NALL, inPlay, BOX, HAND, CITY, RES, SEASONS,
   cityCount: (g, seat) => withG(g, () => cityCount(P(seat))),
   // internals the AI and tests use
-  _: { withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
+  _: { rn, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
 });
 if (typeof module === 'object' && module.exports) module.exports = HB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

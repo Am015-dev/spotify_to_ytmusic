@@ -51,6 +51,20 @@ last day of our own. Friday also helps three castaways (the book: only one or tw
 | 14 n5 | friend on the rock | the raft by day 4 | Ada's clock |
 | 15 c10 boss | **friend on the rock, whole** | Ada and the Lifeboat in 8 days | two boats |
 
+## Where the added boxes could come in (a proposal, nothing is built)
+The journey plays the base game only. If the boxes should come in, one new thing at a time, never at a boss:
+
+| Box or part | Stop | Why there |
+|---|---|---|
+| Survey Ship: Ship's Boy | 6 | a third castaway comes there anyway |
+| Driftwood: new finds, new animals | 8 | another map: new lands bring new things |
+| Survey Ship: mornings | 10 | the player knows all marks by then |
+| Driftwood: volcano trail | 9 | it only exists on that island |
+| Driftwood: better shelters, garden and pen | 13 | the stop is about a home |
+| Driftwood: beach search | 14 | things from the wreck, two boats to build |
+| Driftwood: the five islands | after 15 | whole islands, harder than the last stops |
+| Survey Ship: Missionary; Driftwood: Gamer, Sailor, traits, secrets | free play only | the journey has its own people and their story |
+
 ## What grows
 The island comes out of the fog region by region, and every stop won leaves something in the camp or on the island (pot, shelter, crates, beacon, crosses, bell, garden, raft, boat).
 The same camp is there in the game: later stops start with a shelter, a roof, tools. After the first three bosses I choose one of two things from the sea chest; it is then always

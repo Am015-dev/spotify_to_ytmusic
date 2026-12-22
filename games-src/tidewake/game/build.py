@@ -45,6 +45,17 @@ function updLevGLB(L, t) {
 }
 '''
 KIT_PATCHES=[
+ # painted expansion pictures (media/exp-x1-*.webp, shell list gxExp): a flat painted piece instead of the drawn one, only when the file is there
+ ("TWKit.riftGate = function (c, r, on, o) {", "function expFace(g, name, y, s) { var u = global.gxExp && global.gxExp(name); if (!u) return; g.children.forEach(function (k) { k.visible = false; }); var t = new THREE.TextureLoader().load(u); if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; var m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: t, transparent: true })); m.rotation.x = -Math.PI / 2; m.position.y = y; g.add(m); }\nTWKit.riftGate = function (c, r, on, o) {"),
+ ("G_.g = g; G_.up = up; G_.disc = disc; G_.runes = runes; G_.glow = glow; K.gMisc.add(g);", "G_.g = g; G_.up = up; G_.disc = disc; G_.runes = runes; G_.glow = glow; K.gMisc.add(g); expFace(g, 'tile-rift', .03, .92);"),
+ ("M_.g = g; M_.mat = mat;", "M_.g = g; M_.mat = mat; expFace(g, 'tile-maelstrom', .03, .94);"),
+ ("W.g = g; W.m = m;", "W.g = g; W.m = m; expFace(g, 'tile-rogue', .04, .96);"),
+ ("M0.g = g; M0.glow = glow;", "M0.g = g; M0.glow = glow; expFace(g, 'marker-rogue', .06, .56);"),
+ ("  gate: function (c, r, on, G_) {", "  exp2d: function (id, cx, cy, w, name) { var u = global.gxExp && global.gxExp(name); if (!u) return false; el('g', { 'data-id': id, 'pointer-events': 'none' }, R2.gSpecial, '<image href=\"' + u + '\" x=\"' + (cx - w / 2) + '\" y=\"' + (cy - w / 2) + '\" width=\"' + w + '\" height=\"' + w + '\"/>'); return true; },\n  gate: function (c, r, on, G_) {"),
+ ("var p = G_.pal || ['#9b5cff', '#35e0ff'], cx = c - 2.5, cy = r - 2.5;", "if (R2.exp2d(id, c - 2.5, r - 2.5, .92, 'tile-rift')) return; var p = G_.pal || ['#9b5cff', '#35e0ff'], cx = c - 2.5, cy = r - 2.5;"),
+ ("if (!on) return; var cx = c - 2.5, cy = r - 2.5; el('g', { 'data-id': id, 'pointer-events': 'none' }, R2.gSpecial, '<circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\".44\"", "if (!on) return; var cx = c - 2.5, cy = r - 2.5; if (R2.exp2d(id, cx, cy, .94, 'tile-maelstrom')) return; el('g', { 'data-id': id, 'pointer-events': 'none' }, R2.gSpecial, '<circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\".44\""),
+ ("var ox = c - G, oy = r - G; el('g'", "var ox = c - G, oy = r - G; if (R2.exp2d(id, ox + .5, oy + .5, .96, 'tile-rogue')) return; el('g'"),
+ ("right: [G + .85, index - 3.5] }[edge]; el('g', { 'data-id': 'rogue'", "right: [G + .85, index - 3.5] }[edge]; if (R2.exp2d('rogue', p[0], p[1], .56, 'marker-rogue')) return; el('g', { 'data-id': 'rogue'"),
  ("family=IM+Fell+English+SC&family=Cormorant+Garamond:wght@500;700&display=swap","family=IM+Fell+English+SC&display=swap"),
  ("Promise.all([document.fonts.load(\"32px 'IM Fell English SC'\"), document.fonts.load(\"700 32px 'Cormorant Garamond'\")])","document.fonts.load(\"32px 'IM Fell English SC'\")"),
  # 1. route the render loop through PerfHUD (frame timing + idle saver)

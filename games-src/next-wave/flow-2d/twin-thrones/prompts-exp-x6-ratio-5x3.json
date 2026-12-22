@@ -3,7 +3,7 @@
  "ratio": "5:3",
  "flow_aspect": "16:9",
  "style": "Clean isometric flat vector illustration, simple solid shapes, soft shading and drop shadow, an ancient sun-baked fantasy kingdom, pale tinted background with a faint hexagon pattern, no photo realism. No text, no letters, no numbers, no logos.",
- "wired": false,
+ "wired": true,
  "cards": [
   [
    "exp-x6-board-assembly",

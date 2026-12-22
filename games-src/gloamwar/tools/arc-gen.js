@@ -3,7 +3,7 @@
 // node tools/arc-gen.js  (idempotent; rerun after editing templates or the tune file)
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
-['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), { filename: f }));
+['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), { filename: f }));
 const FILE = path.join(ROOT, 'campaign.json'), DATA = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const TUNE = fs.existsSync(path.join(__dirname, 'arc-tune.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'arc-tune.json'), 'utf8')) : {};
 const SETTLE = { town: 1, city: 1, strong: 1, fort: 1 };

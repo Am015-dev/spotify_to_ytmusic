@@ -3,7 +3,7 @@
 const fs=require('fs'),vm=require('vm');const c=vm.createContext({console});
 vm.runInContext(['cards.js','cards-x.js','cards-y.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';globalThis.Q={CARDS,DUNS,XCOPY,DEF}',c);const {CARDS,DUNS,XCOPY,DEF}=c.Q;
 const n=f=>CARDS.filter(f).reduce((a,x)=>a+x.cp,0);
-const kind=x=>x.blank?'blank':x.steed?'steed':x.t==='race'||x.t==='class'?'trait':x.sp==='hire'?'hire':x.att||x.gear?'boost':x.t==='special'?(x.d==='door'?'door':'treasure'):x.t;
+const kind=x=>x.blank?'blank':x.steed?'steed':x.t==='race'||x.t==='class'?'trait':x.sp==='hire'?'hire':(x.att&&!x.over)||x.gear?'boost':x.t==='special'?(x.d==='door'?'door':'treasure'):x.t;
 const row=(what,published,ours,source,note)=>{const r={what,published,ours,state:ours===published?'in':'ours',source};if(r.state!=='in')r.note=note||'the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one';return r};
 const miss=(what,published,source,state,note)=>Object.assign({what,published,ours:0,state,source},note?{note}:{});
 const R=(rule,test,source,z)=>Object.assign({rule,state:test?'in':'missing',test:test||'',source:source||'BOOK'},z||{});
@@ -27,7 +27,7 @@ const SETS=T.sets.map(s=>{const p=x=>x.x3===s.k&&x.pub===2,b={id:s.id,name:s.nam
   for(const [k,num,words] of s.kinds)b.items.push(row(words,num,k==='dungeon'?DUNS.filter(d=>d.pub===2&&(d.box||'e')===s.k).length:n(x=>p(x)&&kind(x)===k),'PHOTO'));
   if(s.total)b.items.push(row('All cards of the set',s.total,n(x=>x.x3===s.k)+(XCOPY[s.k]||[]).length+(s.k==='e'?DUNS.length:0),'LIST'));
   return b});
-const LATER=T.later.map(s=>({id:s.id,name:s.name,year:s.year,switch:s.sw||'off by default',items:s.items.map(i=>miss(i[0],i[1],i[2],i[3]||'missing',i[4])),rules:s.rules}));
+const LATER=T.later.map(s=>({id:s.id,name:s.name,year:s.year,switch:s.sw||'off by default',items:s.items.map(i=>Object.assign(miss(i[0],i[1],i[2],i[3]||'missing',i[4]),i[3]==='in'?{ours:i[1]}:{})),rules:s.rules}));
 const out={slug:'doorkick-dungeon',boxes:[base,...SETS,...LATER].sort((a,b)=>a.year-b.year)};
 fs.writeFileSync(__dirname+'/coverage.json',JSON.stringify(out,null,1)+'\n');
 for(const b of out.boxes){const s=k=>b.items.concat(b.rules).filter(r=>r.state===k).length;console.log(b.id,b.name,'| in',s('in'),'part',s('part'),'missing',s('missing'),'not public',s('not public'),'ours',s('ours'))}
