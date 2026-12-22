@@ -297,7 +297,6 @@
       ['line', 'Rules, hero cards, hit points, perks, foes, bosses and items work like those of a well-known boxed dungeon game. Names, words and pictures are ours.'],
       ['line', '<b>Our own:</b> the shape of the maps, all names and the story; the 34 extra adventures with their place rules, prosperity and quests; the Old Well; two house heroes.'],
       ['line', 'Town level, reputation, retiring, quests and card upgrades come from its bigger sister.'],
-      ['line', '<b>Missing:</b> the second level 5 card of each hero. We found no public text of it.'],
       ['note', 'Card art icons by Lorc, game-icons.net (CC BY 3.0).']] }
   ];
   GXR.init({ key: 'wickdeep', title: 'Rules', pages: PAGES, drawer: 'rulesd',
