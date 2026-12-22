@@ -1,0 +1,643 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/wildmark/?dev=1",
+ "scn": null,
+ "build": "0a91d5dace88ef4cc6541c2635c9bed5",
+ "t": "2026-12-22T11:14:01.871Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "pick",
+   "stage": "tile",
+   "round": 1,
+   "toMove": 0,
+   "seed": 5,
+   "over": false,
+   "winner": -1,
+   "players": [
+    {
+     "seat": 0,
+     "name": "You",
+     "ai": null
+    }
+   ],
+   "lastLog": [
+    "A new valley. Solo game."
+   ]
+  },
+  "G": {
+   "v": 1,
+   "seed": 5,
+   "rs": 1000330257,
+   "np": 1,
+   "solo": true,
+   "turns": 20,
+   "cur": 0,
+   "phase": "pick",
+   "stage": "tile",
+   "round": 1,
+   "log": [
+    "A new valley. Solo game."
+   ],
+   "logN": 1,
+   "bag": {
+    "bear": 19,
+    "elk": 19,
+    "salmon": 20,
+    "hawk": 19,
+    "fox": 19
+   },
+   "seats": [
+    {
+     "name": "You",
+     "ai": null,
+     "env": {
+      "0,0": {
+       "id": -10,
+       "t": [
+        "forest",
+        "peak"
+       ],
+       "a": [
+        "bear",
+        "elk"
+       ],
+       "key": false,
+       "rot": 0,
+       "tok": "bear"
+      },
+      "0,1": {
+       "id": -11,
+       "t": [
+        "meadow",
+        "marsh"
+       ],
+       "a": [
+        "salmon",
+        "hawk"
+       ],
+       "key": false,
+       "rot": 0,
+       "tok": null
+      },
+      "1,0": {
+       "id": -12,
+       "t": [
+        "forest",
+        "meadow"
+       ],
+       "a": [
+        "bear",
+        "fox"
+       ],
+       "key": false,
+       "rot": 0,
+       "tok": null
+      }
+     },
+     "acorns": 0,
+     "done": 0
+    }
+   ],
+   "market": {
+    "tiles": [
+     {
+      "id": -10,
+      "t": [
+       "river",
+       "marsh"
+      ],
+      "a": [
+       "salmon",
+       "hawk"
+      ],
+      "key": false
+     },
+     {
+      "id": -11,
+      "t": [
+       "meadow",
+       "peak"
+      ],
+      "a": [
+       "elk",
+       "fox"
+      ],
+      "key": false
+     },
+     null,
+     {
+      "id": -13,
+      "t": [
+       "marsh",
+       "meadow"
+      ],
+      "a": [
+       "fox",
+       "salmon"
+      ],
+      "key": false
+     }
+    ],
+    "toks": [
+     "elk",
+     "salmon",
+     null,
+     "fox"
+    ]
+   },
+   "hold": {
+    "tile": {
+     "id": -12,
+     "t": [
+      "forest",
+      "river"
+     ],
+     "a": [
+      "hawk",
+      "elk"
+     ],
+     "key": false
+    },
+    "tok": "bear",
+    "ti": 2,
+    "ki": 2,
+    "free": false
+   },
+   "used3": false,
+   "acornPool": 25,
+   "over": false,
+   "winner": -1,
+   "res": null,
+   "opts": {
+    "no3": false,
+    "noAcornHuman": false
+   },
+   "cards": null,
+   "tw": null,
+   "lastScore": null,
+   "supply": [
+    {
+     "id": 66,
+     "t": [
+      "forest",
+      "river"
+     ],
+     "a": [
+      "hawk",
+      "elk",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 26,
+     "t": [
+      "peak",
+      "forest"
+     ],
+     "a": [
+      "salmon",
+      "hawk"
+     ],
+     "key": false
+    },
+    {
+     "id": 47,
+     "t": [
+      "peak",
+      "river"
+     ],
+     "a": [
+      "bear",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 56,
+     "t": [
+      "forest",
+      "marsh"
+     ],
+     "a": [
+      "salmon",
+      "hawk"
+     ],
+     "key": false
+    },
+    {
+     "id": 9,
+     "t": [
+      "forest"
+     ],
+     "a": [
+      "elk"
+     ],
+     "key": true
+    },
+    {
+     "id": 3,
+     "t": [
+      "peak"
+     ],
+     "a": [
+      "hawk"
+     ],
+     "key": true
+    },
+    {
+     "id": 2,
+     "t": [
+      "peak"
+     ],
+     "a": [
+      "hawk"
+     ],
+     "key": true
+    },
+    {
+     "id": 19,
+     "t": [
+      "marsh"
+     ],
+     "a": [
+      "hawk"
+     ],
+     "key": true
+    },
+    {
+     "id": 15,
+     "t": [
+      "marsh"
+     ],
+     "a": [
+      "salmon"
+     ],
+     "key": true
+    },
+    {
+     "id": 54,
+     "t": [
+      "forest",
+      "meadow"
+     ],
+     "a": [
+      "bear",
+      "hawk",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 44,
+     "t": [
+      "peak",
+      "river"
+     ],
+     "a": [
+      "elk",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 51,
+     "t": [
+      "forest",
+      "meadow"
+     ],
+     "a": [
+      "hawk",
+      "elk",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 83,
+     "t": [
+      "marsh",
+      "river"
+     ],
+     "a": [
+      "fox",
+      "elk"
+     ],
+     "key": false
+    },
+    {
+     "id": 41,
+     "t": [
+      "peak",
+      "marsh"
+     ],
+     "a": [
+      "salmon",
+      "hawk"
+     ],
+     "key": false
+    },
+    {
+     "id": 63,
+     "t": [
+      "forest",
+      "river"
+     ],
+     "a": [
+      "fox",
+      "salmon",
+      "bear"
+     ],
+     "key": false
+    },
+    {
+     "id": 82,
+     "t": [
+      "marsh",
+      "river"
+     ],
+     "a": [
+      "hawk",
+      "bear"
+     ],
+     "key": false
+    },
+    {
+     "id": 80,
+     "t": [
+      "marsh",
+      "river"
+     ],
+     "a": [
+      "salmon",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 42,
+     "t": [
+      "peak",
+      "marsh"
+     ],
+     "a": [
+      "bear",
+      "elk",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 62,
+     "t": [
+      "forest",
+      "river"
+     ],
+     "a": [
+      "bear",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 77,
+     "t": [
+      "meadow",
+      "river"
+     ],
+     "a": [
+      "bear",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 33,
+     "t": [
+      "peak",
+      "meadow"
+     ],
+     "a": [
+      "fox",
+      "salmon",
+      "bear"
+     ],
+     "key": false
+    },
+    {
+     "id": 52,
+     "t": [
+      "forest",
+      "meadow"
+     ],
+     "a": [
+      "hawk",
+      "bear"
+     ],
+     "key": false
+    },
+    {
+     "id": 16,
+     "t": [
+      "marsh"
+     ],
+     "a": [
+      "hawk"
+     ],
+     "key": true
+    },
+    {
+     "id": 40,
+     "t": [
+      "peak",
+      "marsh"
+     ],
+     "a": [
+      "bear",
+      "elk"
+     ],
+     "key": false
+    },
+    {
+     "id": 67,
+     "t": [
+      "meadow",
+      "marsh"
+     ],
+     "a": [
+      "hawk",
+      "bear"
+     ],
+     "key": false
+    },
+    {
+     "id": 64,
+     "t": [
+      "forest",
+      "river"
+     ],
+     "a": [
+      "elk",
+      "hawk"
+     ],
+     "key": false
+    },
+    {
+     "id": 35,
+     "t": [
+      "peak",
+      "meadow"
+     ],
+     "a": [
+      "salmon",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 21,
+     "t": [
+      "river"
+     ],
+     "a": [
+      "bear"
+     ],
+     "key": true
+    },
+    {
+     "id": 10,
+     "t": [
+      "meadow"
+     ],
+     "a": [
+      "elk"
+     ],
+     "key": true
+    },
+    {
+     "id": 39,
+     "t": [
+      "peak",
+      "marsh"
+     ],
+     "a": [
+      "bear",
+      "hawk",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 46,
+     "t": [
+      "peak",
+      "river"
+     ],
+     "a": [
+      "hawk",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 74,
+     "t": [
+      "meadow",
+      "river"
+     ],
+     "a": [
+      "elk",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 27,
+     "t": [
+      "peak",
+      "forest"
+     ],
+     "a": [
+      "bear",
+      "elk",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 5,
+     "t": [
+      "forest"
+     ],
+     "a": [
+      "bear"
+     ],
+     "key": true
+    },
+    {
+     "id": 8,
+     "t": [
+      "forest"
+     ],
+     "a": [
+      "bear"
+     ],
+     "key": true
+    },
+    {
+     "id": 31,
+     "t": [
+      "peak",
+      "meadow"
+     ],
+     "a": [
+      "hawk",
+      "fox"
+     ],
+     "key": false
+    },
+    {
+     "id": 81,
+     "t": [
+      "marsh",
+      "river"
+     ],
+     "a": [
+      "hawk",
+      "elk",
+      "salmon"
+     ],
+     "key": false
+    },
+    {
+     "id": 12,
+     "t": [
+      "meadow"
+     ],
+     "a": [
+      "salmon"
+     ],
+     "key": true
+    },
+    {
+     "id": 58,
+     "t": [
+      "forest",
+      "marsh"
+     ],
+     "a": [
+      "fox",
+      "bear"
+     ],
+     "key": false
+    }
+   ]
+  }
+ }
+}

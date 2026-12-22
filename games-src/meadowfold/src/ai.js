@@ -3,19 +3,15 @@
 var AI = (function () {
   var STR = 0;   // Easy only: 0 = sloppy, 1 = careful. Easy keeps the game close: careful when behind the best human, sloppy when ahead.
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  // a copy for trying placements: only the seat to move, the turn and the pockets change, the rest is shared
+  function lite(g) { var c = Object.assign({}, g); c.seats = g.seats.map(function (s, i) { if (i !== g.cur) return s; var b = {}; for (var k in s.board) b[k] = s.board[k].slice(); return Object.assign({}, s, { board: b, cubes: Object.assign({}, s.cubes), cards: s.cards.map(function (x) { return { id: x.id, left: x.left }; }), done: s.done.slice(), spirit: s.spirit && Object.assign({}, s.spirit) }); }); c.turn = Object.assign({}, g.turn, { hand: g.turn.hand.slice(), placed: g.turn.placed.slice() }); c.central = g.central.map(function (p) { return p.slice(); }); c.log = []; return c; }
   function near(s, id) {   // pattern placements missing exactly one hex that is empty: a home one token away
-    var pat = E.card(id).pat, C = E.cells(G.side), n = 0;
-    C.list.forEach(function (o) {
-      for (var rot = 0; rot < 6; rot++) {
-        var k = o, miss = 0, ok = true, tgt = null;
-        for (var i = 0; i < pat.length; i++) {
-          if (i) { k = E.step(G.side, k, pat[i].d + rot); if (!k) { ok = false; break; } }
-          if (pat[i].cube) tgt = k;
-          if (!E.shows(s.board[k], pat[i].n)) { var st = s.board[k] || []; if (s.cubes[k] || !grows(st, pat[i].n)) { ok = false; break; } miss++; }
-        }
-        if (ok && tgt && !s.cubes[tgt] && miss >= 1 && miss <= 2) n += miss === 1 ? 1 : .35;
-      }
-    });
+    var pat = E.card(id).pat, W = E.ways(G.side, id), L = E.labels(s), n = 0;
+    for (var w = 0; w < W.length; w++) {
+      var ks = W[w].ks, miss = 0;
+      for (var i = 0; i < pat.length; i++) if (L[ks[i]] !== pat[i].n) { if (miss === 2 || s.cubes[ks[i]] || !grows(s.board[ks[i]] || [], pat[i].n)) break; miss++; }
+      if (i === pat.length && miss && !s.cubes[W[w].tgt]) n += miss === 1 ? 1 : .35;
+    }
     return n;
   }
   function grows(st, n) {   // can this stack still become n?
@@ -40,11 +36,13 @@ var AI = (function () {
     });
     s.cards.forEach(function (c) { var p = E.card(c.id).pts, nxt = p[p.length - c.left] - (E.cardPts(c)); v += Math.min(3, near(s, c.id)) * nxt * .35 * (.4 + .6 * rem); });
     if (s.spirit && !s.spirit.placed) v += Math.min(2, near(s, s.spirit.id)) * 3;
+    if (s.style) for (var q in s.style) v += s.style[q] * (sc[q] || 0);   // a boss with a taste
+    if (s.aim && AI.aim) v += AI.aim(s, sc);   // a journey goal pulls the hint (and the test player) toward it
     return v;
   }
   function cubesGreedy(out) {
     for (var guard = 0; guard < 20; guard++) {
-      var ms = E.moves().filter(function (m) { return m.t === 'cube'; });
+      var ms = E.cubeMoves();
       if (!ms.length) return;
       E.apply(ms[0]); out.push(ms[0]);
     }
@@ -60,7 +58,8 @@ var AI = (function () {
     var saved = G; G = clone(saved);
     var out = [], s = E.seat();
     STR = 0;
-    if (lvl === 'easy') { var hs = G.seats.filter(function (x) { return !x.ai; }); if (hs.length) { var hb = Math.max.apply(null, hs.map(function (x) { return E.score(x).total; })), a = E.score(s).total - hb; STR = Math.max(0, Math.min(1, EASY.mid - a / EASY.span)); } if (STR >= EASY.up) { G = saved; return plan('hard'); } }
+    if (lvl === 'easy' && typeof s.skill === 'number') STR = s.skill;   // journey rivals: a fixed strength
+    else if (lvl === 'easy') { var hs = G.seats.filter(function (x) { return !x.ai; }); if (hs.length) { var hb = Math.max.apply(null, hs.map(function (x) { return E.score(x).total; })), a = E.score(s).total - hb; STR = Math.max(0, Math.min(1, EASY.mid - a / EASY.span)); } if (STR >= EASY.up) { G = saved; return plan('hard'); } }
     try {
       if (s.offer) { var bi = 0, bv = -1; s.offer.forEach(function (id, i) { var v = Math.random() * (lvl === 'easy' ? 10 : 1) + (/fields|tree|mount/.test(E.card(id).sc) ? 2 : 0); if (v > bv) { bv = v; bi = i; } }); var m0 = { t: 'spirit', i: bi }; E.apply(m0); out.push(m0); s = E.seat(); }
       cubesGreedy(out);
@@ -80,13 +79,13 @@ var AI = (function () {
         }
         return evalSeat(E.seat(), lvl);
       }
-      function ranked(ps) { var cur = clone(G), sc = []; ps.forEach(function (m) { G = clone(cur); E.apply(m); cubesGreedy([]); sc.push([evalSeat(E.seat(), lvl), m]); }); G = cur; sc.sort(function (x, y) { return y[0] - x[0]; }); return sc; }
+      function ranked(ps) { var cur = lite(G), sc = []; ps.forEach(function (m) { G = lite(cur); E.apply(m); cubesGreedy([]); sc.push([evalSeat(E.seat(), lvl), m]); }); G = cur; sc.sort(function (x, y) { return y[0] - x[0]; }); return sc; }
       base.central.forEach(function (sp, i) {
         if (!sp.length) return;
-        G = clone(base); var mt = { t: 'take', i: i }; E.apply(mt);
+        G = lite(base); var mt = { t: 'take', i: i }; E.apply(mt);
         if (lvl === 'hard') {   // look at the 4 best first placements, finish each greedily
-          var afterTake = clone(G), firsts = ranked(E.moves().filter(function (m) { return m.t === 'place'; })).slice(0, 4);
-          firsts.forEach(function (f) { G = clone(afterTake); var seq = [mt]; E.apply(f[1]); seq.push(f[1]); cubesGreedy(seq); opts.push({ v: greedy(1, seq), seq: seq }); });
+          var afterTake = lite(G), firsts = ranked(E.moves().filter(function (m) { return m.t === 'place'; })).slice(0, 4);
+          firsts.forEach(function (f) { G = lite(afterTake); var seq = [mt]; E.apply(f[1]); seq.push(f[1]); cubesGreedy(seq); opts.push({ v: greedy(1, seq), seq: seq }); });
           return;
         }
         var seq = [mt]; var v = greedy(0, seq);

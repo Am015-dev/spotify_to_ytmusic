@@ -5,6 +5,15 @@ var ART = (function () {
     water: ['#2f7db5', '#7fb8de', '#1d5480'], mount: ['#767386', '#aeabbb', '#4c4959'], trunk: ['#8a5a34', '#c08f63', '#5a371c'],
     leaf: ['#3d8a45', '#83bf83', '#245a2b'], field: ['#efc02f', '#fbe48c', '#a87d10'], build: ['#c6452f', '#ea8c78', '#842717']
   };
+  // token sets won on the journey: same shapes, symbols and colour families, another finish. 'paint' is the set everyone starts with.
+  var SETS = {
+    paint: { name: 'Painted wood' },
+    glaze: { name: 'Glazed clay', gloss: 1, C: { water: ['#1f86a6', '#8fd3e2', '#0f5268'], mount: ['#6a7488', '#b4bccb', '#3f4757'], trunk: ['#9c5c36', '#dba57c', '#603318'], leaf: ['#4c9650', '#a5d99c', '#2a5f30'], field: ['#f2b632', '#ffe9a0', '#a87210'], build: ['#d0533a', '#f6a78f', '#872c1a'] } },
+    oak: { name: 'Carved oak', face: '#efd9ad', rim: .2 },
+    gilt: { name: 'Gold rim', rimC: '#ffd76a', rim: .13 }
+  };
+  var SKIN = 'paint', PAINT = C;
+  function setSkin(k) { SKIN = SETS[k] ? k : 'paint'; C = api.C = SETS[SKIN].C || PAINT; }
   var NAME = { water: 'water', mount: 'mountain', trunk: 'trunk', leaf: 'leaves', field: 'field', build: 'building' };
   function defs(id) {
     id = id || 'p';
@@ -20,9 +29,9 @@ var ART = (function () {
   // THE TOKEN: one round wooden disc with a painted symbol. Pockets, hand, valley, cards, scoring and title all draw this one.
   var THICK = .3;   // side height as a share of the disc radius
   function n1(x) { return (+x).toFixed(1); }
-  function disc(c, cx, cy, R, face) { var p = C[c], t = R * THICK;
+  function disc(c, cx, cy, R, face) { var p = C[c], t = R * THICK, S = SETS[SKIN], w = S.rim || .09;
     return '<g class="tk' + (face ? ' top' : '') + '"><path d="M' + n1(cx - R) + ',' + n1(cy) + ' v' + n1(t) + ' a' + n1(R) + ',' + n1(R) + ' 0 0 0 ' + n1(2 * R) + ',0 v-' + n1(t) + 'z" fill="' + p[2] + '"/>' +
-      '<circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(R) + '" fill="' + p[0] + '"/><circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(R * .9) + '" fill="none" stroke="' + p[1] + '" stroke-width="' + n1(R * .09) + '"/>' + (face ? mark(c, cx, cy, R) : '') + '</g>'; }
+      '<circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(R) + '" fill="' + (S.face || p[0]) + '"/><circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(S.rim ? R * (1 - w / 2) : R * .9) + '" fill="none" stroke="' + (S.face ? p[0] : S.rimC || p[1]) + '" stroke-width="' + n1(R * w) + '"/>' + (S.gloss && face ? '<path d="M' + n1(cx - R * .72) + ',' + n1(cy - R * .28) + ' A' + n1(R * .78) + ',' + n1(R * .78) + ' 0 0 1 ' + n1(cx + R * .3) + ',' + n1(cy - R * .72) + '" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="' + n1(R * .13) + '" stroke-linecap="round"/>' : '') + (face ? mark(c, cx, cy, R) : '') + '</g>'; }
   function shade(cx, cy, R) { return '<ellipse cx="' + n1(cx) + '" cy="' + n1(cy + R * (THICK + .22)) + '" rx="' + n1(R * 1.06) + '" ry="' + n1(R * .92) + '" fill="#2b2415" opacity=".28"/>'; }
   // a pile on a hex of radius r: discs lie on each other, the top one shows its symbol, 2 or more carry a height number
   function terrain(st, cx, cy, r, f, small, z) {
@@ -35,14 +44,14 @@ var ART = (function () {
   function topY(st, cy, r) { return cy - Math.max(0, (st || []).length - 1) * r * .68 * THICK; }
   function token(c, cx, cy, r) { return shade(cx, cy, r) + disc(c, cx, cy, r, true); }
   // the painted symbol: shape tells the token apart without colour
-  function mark(c, cx, cy, r) { var k = r * .56, I = c === 'field' ? '#4a3205' : '#fffaf0', w = n1(r * .15), P = function (x, y) { return n1(cx + x * k) + ',' + n1(cy + y * k); };
+  function mark(c, cx, cy, r) { var k = r * .56, F = SETS[SKIN].face, I = F ? C[c][2] : c === 'field' ? '#4a3205' : '#fffaf0', w = n1(r * .15), P = function (x, y) { return n1(cx + x * k) + ',' + n1(cy + y * k); };
     var line = '" fill="none" stroke="' + I + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
     if (c === 'water') return [-.5, .1, .7].map(function (y) { return '<path d="M' + P(-1, y) + ' q' + n1(k * .25) + ',' + n1(-k * .4) + ' ' + n1(k * .5) + ',0 t' + n1(k * .5) + ',0 t' + n1(k * .5) + ',0 t' + n1(k * .5) + ',0' + line; }).join('');
-    if (c === 'mount') return '<path d="M' + P(-1.1, .75) + ' L' + P(-.25, -.95) + ' L' + P(.3, .05) + ' L' + P(.55, -.3) + ' L' + P(1.1, .75) + 'Z" fill="' + I + '"/><path d="M' + P(-.55, -.3) + ' L' + P(-.25, -.02) + ' L' + P(.05, -.35) + '" fill="none" stroke="' + C.mount[0] + '" stroke-width="' + n1(r * .1) + '"/>';
+    if (c === 'mount') return '<path d="M' + P(-1.1, .75) + ' L' + P(-.25, -.95) + ' L' + P(.3, .05) + ' L' + P(.55, -.3) + ' L' + P(1.1, .75) + 'Z" fill="' + I + '"/><path d="M' + P(-.55, -.3) + ' L' + P(-.25, -.02) + ' L' + P(.05, -.35) + '" fill="none" stroke="' + (F || C.mount[0]) + '" stroke-width="' + n1(r * .1) + '"/>';
     if (c === 'trunk') return [1, .5].map(function (q) { return '<circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(k * q) + line; }).join('') + '<circle cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="' + n1(k * .14) + '" fill="' + I + '"/>';
-    if (c === 'leaf') return '<path d="M' + P(0, -1.1) + ' C' + P(1.25, -.4) + ' ' + P(.95, .75) + ' ' + P(0, .75) + ' C' + P(-.95, .75) + ' ' + P(-1.25, -.4) + ' ' + P(0, -1.1) + 'Z" fill="' + I + '"/><path d="M' + P(0, -.45) + ' L' + P(0, 1.15) + '" stroke="' + C.leaf[0] + '" stroke-width="' + n1(r * .1) + '"/><path d="M' + P(0, .75) + ' L' + P(0, 1.15) + line;
+    if (c === 'leaf') return '<path d="M' + P(0, -1.1) + ' C' + P(1.25, -.4) + ' ' + P(.95, .75) + ' ' + P(0, .75) + ' C' + P(-.95, .75) + ' ' + P(-1.25, -.4) + ' ' + P(0, -1.1) + 'Z" fill="' + I + '"/><path d="M' + P(0, -.45) + ' L' + P(0, 1.15) + '" stroke="' + (F || C.leaf[0]) + '" stroke-width="' + n1(r * .1) + '"/><path d="M' + P(0, .75) + ' L' + P(0, 1.15) + line;
     if (c === 'field') return [-.7, 0, .7].map(function (x) { return '<path d="M' + P(x, .95) + ' L' + P(x, -.2) + line + '<ellipse cx="' + n1(cx + x * k) + '" cy="' + n1(cy - k * .5) + '" rx="' + n1(k * .22) + '" ry="' + n1(k * .48) + '" fill="' + I + '"/>'; }).join('');
-    if (c === 'build') return '<path d="M' + P(-1.05, -.1) + ' L' + P(0, -1) + ' L' + P(1.05, -.1) + ' L' + P(.75, -.1) + ' L' + P(.75, .8) + ' L' + P(-.75, .8) + ' L' + P(-.75, -.1) + 'Z" fill="' + I + '"/><rect x="' + n1(cx - k * .22) + '" y="' + n1(cy + k * .15) + '" width="' + n1(k * .44) + '" height="' + n1(k * .65) + '" fill="' + C.build[0] + '"/>';
+    if (c === 'build') return '<path d="M' + P(-1.05, -.1) + ' L' + P(0, -1) + ' L' + P(1.05, -.1) + ' L' + P(.75, -.1) + ' L' + P(.75, .8) + ' L' + P(-.75, .8) + ' L' + P(-.75, -.1) + 'Z" fill="' + I + '"/><rect x="' + n1(cx - k * .22) + '" y="' + n1(cy + k * .15) + '" width="' + n1(k * .44) + '" height="' + n1(k * .65) + '" fill="' + (F || C.build[0]) + '"/>';
     return '';
   }
   // animal: game-icons silhouette, cut from pastel paper with a white paper rim and a lifted shadow
@@ -54,5 +63,6 @@ var ART = (function () {
   // animal cube: a wooden block with the animal printed on it
   function cube(kind, cx, cy, r, col, f) { var w = r, x = cx - w / 2, y = cy - w * .62, t = w * .16;
     return '<rect x="' + n1(x) + '" y="' + n1(y + t) + '" width="' + n1(w) + '" height="' + n1(w) + '" rx="' + n1(w * .16) + '" fill="#7a4d22"/><rect x="' + n1(x) + '" y="' + n1(y) + '" width="' + n1(w) + '" height="' + n1(w) + '" rx="' + n1(w * .16) + '" fill="' + (col || '#ffe3b3') + '" stroke="#7a4d22" stroke-width="' + n1(w * .05) + '"/>' + animal(kind, cx, y + w / 2, w * .82, '#3a2513', f); }
-  return { badge: badge, C: C, NAME: NAME, defs: defs, hexPts: hexPts, terrain: terrain, topY: topY, token: token, animal: animal, cube: cube, mark: mark };
+  var api = { SETS: SETS, setSkin: setSkin, badge: badge, C: C, NAME: NAME, defs: defs, hexPts: hexPts, terrain: terrain, topY: topY, token: token, animal: animal, cube: cube, mark: mark };
+  return api;
 })();

@@ -12,7 +12,9 @@ var E = (function () {
     MF.BOARDS[side].forEach(function (n, c) { for (var r = 0; r < n; r++) { var k = c + ',' + r, q = c, ar = r - (c - (c & 1)) / 2; o.list.push(k); o.ax[k] = [q, ar]; o.byAx[q + ',' + ar] = k; o.pos[k] = [c, r]; } });
     return (CELLS[side] = o);
   }
-  function nb(side, k) { var C = cells(side), a = C.ax[k], out = []; DIRS.forEach(function (d) { var x = C.byAx[(a[0] + d[0]) + ',' + (a[1] + d[1])]; if (x) out.push(x); }); return out; }
+  var NB = {}, WAYS = {};
+  function nb(side, k) { var m = NB[side] || (NB[side] = {}); return m[k] || (m[k] = nb0(side, k)); }
+  function nb0(side, k) { var C = cells(side), a = C.ax[k], out = []; DIRS.forEach(function (d) { var x = C.byAx[(a[0] + d[0]) + ',' + (a[1] + d[1])]; if (x) out.push(x); }); return out; }
   function step(side, k, d) { var C = cells(side), a = C.ax[k], dd = DIRS[((d % 6) + 6) % 6]; return C.byAx[(a[0] + dd[0]) + ',' + (a[1] + dd[1])] || null; }
   function card(id) { return id > 32 ? MF.SPIRITS[id - 33] : MF.CARDS[id - 1]; }
   function draw(n) {   // n random tokens from the pouch
@@ -23,7 +25,7 @@ var E = (function () {
   function bagCount() { var t = 0; MF.COLS.forEach(function (x) { t += G.bag[x]; }); return t; }
   function log(s) { G.log.push(s); if (G.log.length > 60) G.log.shift(); }
 
-  // o = {np, humans|seats:[{name, ai}], side:'A'|'B', spirits:bool, ai:'easy'|'normal'|'hard'}
+  // o = {np, humans|seats:[{name, ai, style, skill, aim}], side:'A'|'B', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
   function newGame(o) {
     o = o || {};
     var np = o.np || 2, seats = [];
@@ -31,12 +33,13 @@ var E = (function () {
       var s = (o.seats && o.seats[i]) || {};
       seats.push({ name: s.name || (i === 0 ? 'You' : (np === 2 && !(o.humans > 1) ? 'Rival' : 'Player ' + (i + 1))), ai: s.ai !== undefined ? s.ai : (i < (o.humans == null ? 1 : o.humans) ? null : (o.ai || 'normal')),
         board: {}, cubes: {}, cards: [], done: [], spirit: null, offer: null, turns: 0 });
+      ['style', 'skill', 'aim'].forEach(function (q) { if (s[q] !== undefined) seats[i][q] = s[q]; });   // journey rivals and goals only
     }
     G = { v: 1, np: np, solo: np === 1, side: o.side || 'A', spirits: !!o.spirits, bag: Object.assign({}, MF.BAG), central: [], deck: [], row: [], box: 0,
       seats: seats, cur: 0, first: 0, turn: null, last: false, over: false, log: [], round: 1, result: null };
-    var nsp = G.solo ? 3 : 5;
+    var nsp = G.solo ? 3 : (o.pockets || 5);
     for (i = 0; i < nsp; i++) G.central.push(draw(3));
-    G.deck = shuffle(MF.CARDS.map(function (c) { return c.id; }));
+    G.deck = shuffle(o.animals ? o.animals.slice() : MF.CARDS.map(function (c) { return c.id; }));
     G.row = G.deck.splice(0, G.solo ? 3 : 5);
     if (G.spirits) { var sp = shuffle(MF.SPIRITS.map(function (c) { return c.id; })); seats.forEach(function (s) { s.offer = sp.splice(0, 2); }); }
     startTurn();
@@ -73,24 +76,46 @@ var E = (function () {
     if (n.indexOf('tree') === 0) return h === +n[4] && top === 'leaf' && st.slice(0, -1).every(function (x) { return x === 'trunk'; });
     return false;
   }
-  // every hex where this card's cube may go now (any rotation, no mirror), with the pattern hexes that prove it
-  function cubeSpots(s, id) {
-    var pat = card(id).pat, C = cells(G.side), out = {};
-    C.list.forEach(function (o) {
+  function label(st) {   // the one habitat name a stack shows, or '' (same answers as shows())
+    var h = st ? st.length : 0; if (!h) return ''; var tp = st[h - 1];
+    if (tp === 'water' || tp === 'field') return h === 1 ? tp : '';
+    if (tp === 'build') return h === 2 ? 'build' : '';
+    if (tp === 'mount') { for (var i = 0; i < h; i++) if (st[i] !== 'mount') return ''; return 'mount' + h; }
+    if (tp === 'leaf') { for (i = 0; i < h - 1; i++) if (st[i] !== 'trunk') return ''; return 'tree' + h; }
+    return '';
+  }
+  function labels(s) { var o = {}; for (var k in s.board) { var l = label(s.board[k]); if (l) o[k] = l; } return o; }
+  // every way this card's pattern lies on the board: [{ks:[hexes], tgt:home hex}], same order as trying each hex and rotation in turn
+  function ways(side, id) {
+    var w = side + id; if (WAYS[w]) return WAYS[w];
+    var pat = card(id).pat, out = [];
+    cells(side).list.forEach(function (o) {
       for (var rot = 0; rot < 6; rot++) {
-        var k = o, ok = true, tgt = null, used = [];
-        for (var i = 0; i < pat.length && ok; i++) {
-          if (i) { k = step(G.side, k, pat[i].d + rot); if (!k) { ok = false; break; } }
-          if (!shows(s.board[k], pat[i].n)) ok = false;
-          used.push(k); if (pat[i].cube) tgt = k;
-        }
-        if (ok && tgt && !s.cubes[tgt] && !out[tgt]) out[tgt] = used;
+        var k = o, ks = [], tgt = null;
+        for (var i = 0; i < pat.length; i++) { if (i) { k = step(side, k, pat[i].d + rot); if (!k) break; } ks.push(k); if (pat[i].cube) tgt = k; }
+        if (ks.length === pat.length && tgt) out.push({ ks: ks, tgt: tgt });
       }
     });
+    return (WAYS[w] = out);
+  }
+  // every hex where this card's cube may go now (any rotation, no mirror), with the pattern hexes that prove it
+  function cubeSpots(s, id) {
+    var pat = card(id).pat, W = ways(G.side, id), L = labels(s), out = {};
+    for (var w = 0; w < W.length; w++) {
+      var x = W[w]; if (s.cubes[x.tgt] || out[x.tgt]) continue;
+      for (var i = 0; i < pat.length && L[x.ks[i]] === pat[i].n; i++);
+      if (i === pat.length) out[x.tgt] = x.ks.slice();
+    }
     return out;
   }
 
   // ---- legal moves ----
+  function cubeMoves() {
+    var s = seat(), out = []; if (G.over || s.offer) return out;
+    s.cards.forEach(function (c, ci) { Object.keys(cubeSpots(s, c.id)).forEach(function (k) { out.push({ t: 'cube', ci: ci, k: k }); }); });
+    if (s.spirit && !s.spirit.placed) Object.keys(cubeSpots(s, s.spirit.id)).forEach(function (k) { out.push({ t: 'cube', ci: 'S', k: k }); });
+    return out;
+  }
   function moves() {
     if (!G || G.over) return [];
     var s = seat(), T = G.turn, out = [];
@@ -99,14 +124,16 @@ var E = (function () {
     T.hand.forEach(function (c, h) { if (T.hand.indexOf(c) !== h) return; spots(s, c).forEach(function (k) { out.push({ t: 'place', h: h, k: k }); }); });
     if (!T.tookCard && !T.swapped && active(s) < 4) G.row.forEach(function (id, i) { out.push({ t: 'card', i: i }); });
     if (G.solo && !T.tookCard && !T.swapped && G.deck.length) G.row.forEach(function (id, i) { out.push({ t: 'swap', i: i }); });
-    s.cards.forEach(function (c, ci) { Object.keys(cubeSpots(s, c.id)).forEach(function (k) { out.push({ t: 'cube', ci: ci, k: k }); }); });
-    if (s.spirit && !s.spirit.placed) Object.keys(cubeSpots(s, s.spirit.id)).forEach(function (k) { out.push({ t: 'cube', ci: 'S', k: k }); });
+    out = out.concat(cubeMoves());
     if (T.took >= 0 && !T.hand.length) out.push({ t: 'end' });
     // stuck guard: tokens in hand that fit nowhere (cannot happen with 3+ empty hexes, but the rules allow a full board) are returned to the box
     if (T.took >= 0 && T.hand.length && !out.some(function (m) { return m.t === 'place'; })) out.push({ t: 'end' });
     return out;
   }
-  function legal(m) { return moves().some(function (x) { return x.t === m.t && x.i === m.i && x.h === m.h && x.k === m.k && x.ci === m.ci; }); }
+  function legal(m) {
+    if (m.t === 'place' && G && !G.over && !seat().offer) { var c = G.turn.hand[m.h]; return !!c && m.i === undefined && m.ci === undefined && G.turn.hand.indexOf(c) === m.h && cells(G.side).pos[m.k] !== undefined && canStack(seat(), m.k, c); }
+    return (m.t === 'cube' ? cubeMoves() : moves()).some(function (x) { return x.t === m.t && x.i === m.i && x.h === m.h && x.k === m.k && x.ci === m.ci; });
+  }
 
   function apply(m) {
     if (!legal(m)) return false;
@@ -218,6 +245,6 @@ var E = (function () {
     }
     return null;
   }
-  return { newGame: newGame, moves: moves, apply: apply, legal: legal, score: score, cardPts: cardPts, spiritPts: spiritPts, cubeSpots: cubeSpots, canStack: canStack, spots: spots, shows: shows,
-    cells: cells, nb: nb, step: step, card: card, seat: seat, active: active, empties: empties, bagCount: bagCount, river: river, riverPts: riverPts, suns: suns, check: check, cubesPlaced: cubesPlaced, DIRS: DIRS };
+  return { newGame: newGame, moves: moves, cubeMoves: cubeMoves, apply: apply, legal: legal, score: score, cardPts: cardPts, spiritPts: spiritPts, cubeSpots: cubeSpots, canStack: canStack, spots: spots, shows: shows,
+    cells: cells, nb: nb, step: step, ways: ways, labels: labels, card: card, seat: seat, active: active, empties: empties, bagCount: bagCount, river: river, riverPts: riverPts, suns: suns, check: check, cubesPlaced: cubesPlaced, DIRS: DIRS };
 })();

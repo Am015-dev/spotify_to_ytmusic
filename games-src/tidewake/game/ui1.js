@@ -16,9 +16,10 @@ const TOK_INK=[0,1,0,0,0,1,1,1];
 const tokSVG=k=>`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="${COL[k].sail}" stroke="#fff6d8" stroke-width="1.4"/><path d="${TOK_SH[k]}" fill="${TOK_INK[k]?'#14232b':'#fff'}"/></svg>`;
 const colIx=i=>(UI.cols[i]!=null?UI.cols[i]:i)%8;
 const dot=i=>`<i class="tok">${tokSVG(colIx(i))}</i>`;
-// one die design: a rounded cube with pips. Gold and blue = the turn's two dice (column, row); red = a leviathan's own die
+// one die design: a rounded cube with pips. Gold and blue = the turn's two dice (column, row); white = a leviathan's own die
 const PIPS=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
-const DIEC={g:['#f3c957','#3a2208'],b:['#2f66bd','#fff8e2'],r:['#b3362a','#fff8e2']};
+const DIEC={g:['#f3c957','#10262d'],b:['#2f66bd','#fff8e2'],r:['#fffaf0','#10262d']};
+window.TW_G=()=>G;
 const dieHTML=(v,k,roll)=>`<span class="die ${k}${roll?' roll':''}" role="img" aria-label="${roll?'rolling':'die shows '+v}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="8" fill="${DIEC[k][0]}" stroke="#14232b" stroke-width="2.5"/>${PIPS[v].map(p=>`<circle cx="${10+p%3*10}" cy="${10+(p/3|0)*10}" r="3.7" fill="${DIEC[k][1]}"/>`).join('')}</svg></span>`;
 const sid=i=>'s'+i;
 const humans=()=>G?G.seats.filter(s=>s.human).map(s=>s.i):[];
@@ -55,7 +56,7 @@ function installRecorders(){
 // ---------- the kit mirror: what the kit is told to show, reconciled with G ----------
 function kitReset(){try{TWKit.clearBoard();TWKit.rogueMarker('top',1,false);if(KS.wave)TWKit.rogueWaveTile(KS.wave.x,KS.wave.y,false);TWKit.highlightLine(null);for(const k in KS.gates){const a=k.split(',');TWKit.riftGate(+a[0],+a[1],false)}}catch(e){console.error(e)}
   KS={tiles:{},mons:{},ships:{},gates:{},mael:{},wave:null,hold:{}}}
-const levArrows=id=>LEV[id].arr.map((a,i)=>({dir:a==='R'?1:DIRN[a]*2,n:i+1}));
+const levArrows=id=>Object.assign(LEV[id].arr.map((a,i)=>({dir:a==='R'?1:DIRN[a]*2,n:i+1})),{id});
 function shipPos(s){if(!s.alive)return null;if(s.x==null){if(s.on)return {c:s.on[0],r:s.on[1],port:0};if(s.tp)return {c:s.tp.x,r:s.tp.y,port:0};return null}
   if(s.on)return {c:s.on[0],r:s.on[1],port:MATE[s.e]};return {c:s.x,r:s.y,port:s.e}}
 function waveEdge(w){const r=w.r;return {edge:EDGES[r],index:(r&1)?w.y+1:w.x+1}}

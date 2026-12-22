@@ -73,7 +73,7 @@ const CMD_S={ambush:'Ambush',retreat:'Retreat',flank:'Flank',rally:'Rally',deplo
 const CMD_L={ambush:'Day: Ambush, adds a face-down card from your hand to this fight',retreat:'Day: Retreat, sends your cards here back to your hand (Herald and Supporters back to your board)',flank:'Day: Flank, moves this card to another region that has not fought yet',rally:'Autumn: Rally, returns your Active cards to hand',deploy:'Autumn: Deploy, puts this card from your hand face-up next to a region',deadly:'Night: Deadly, removes every rival card in this fight before Strength is counted',ambret:'Day: Ambush or Retreat, adds a face-down card from your hand to this fight, or sends your cards here back to your hand'};
 function cardWords(id){const i=cinfo(id);const c=(i.commands||[])[0];return {role:i.kind==='hq'?'HQ':(ROLE_S[i.archetype]||'Card'),fx:c?(CMD_S[c]||c):(i.traits||[]).includes('inv')?'Safe':'Strength'}}
 // name plus role, so the pop-up and status line match the hand card ("Bog Chieftain (Captain)"); HQ cards keep the bare name
-function cardTitle(i){const role=i.kind==='hq'?null:ROLE_S[i.archetype];return role?i.name+' ('+role+')':i.name}
+function cardTitle(i){const role=i.kind==='hq'?null:ROLE_S[i.archetype];return role&&!i.name.includes(role)?i.name+' ('+role+')':i.name}
 // one line per command, built from THIS card's own parameters (cmp: self / x, fx: drawbacks)
 function cmdLine(n,P,i){P=P||{};const fx=i.fx||[];
   if(n==='rally')return P.self?'Autumn: Rally, returns this card to your hand':'Autumn: Rally, returns up to '+(P.x||1)+' of your Active cards to your hand';

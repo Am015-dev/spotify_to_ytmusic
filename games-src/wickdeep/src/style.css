@@ -542,6 +542,7 @@ body.wd-win #sbanner{display:none}
   .gx-dock.sel #promptrow{display:none}
   .gx-dock.sel #tray.hand3{flex:1 1 auto;min-height:0}
   #tray.hand3 .planrow .piles{display:none}
+  #tray.hand3 .plan .slot.on .sn{display:none}#tray.hand3 .plan .sc{white-space:normal!important;overflow:visible!important;font-size:15px!important;line-height:17px!important}
   #tray.hand3 .planrow .htabs .btn,#tray.hand3 .planrow .htabs button{min-height:52px}
   #tray.hand3 .plan .slot{min-height:52px}
   #tray.hand3 .fan{flex:1 1 auto;min-height:0;align-items:stretch;padding:8px 6px 4px;scroll-snap-type:x proximity}
@@ -623,15 +624,49 @@ body.wd-win #sbanner{display:none}
 @media (max-width:700px){.wmap .pin{width:98px}.wmap .pin .pname{max-width:98px;font-size:12px}}
 @media (max-width:700px){#zoombox{display:flex!important;flex-direction:row!important;gap:4px;top:auto!important;bottom:6px!important;right:6px!important;left:auto!important}}
 /* ui5 desk: PC tabletop layout (html.desk = wide screen + mouse). Hero sheets | dungeon slab | initiative + monsters; hand below. */
-html.desk{--lc:clamp(250px,18vw,350px);--rc:clamp(270px,20vw,390px);--dkf:clamp(14px,.95vw,18px)}
+html.desk{--lc:clamp(250px,18vw,350px);--dw:clamp(420px,31vw,640px);--dkf:clamp(14px,.95vw,18px)}
 html.desk .gx-app{background:#1a0f08 var(--table-tavern) center/cover no-repeat}
 html.desk .gx-bar{background:linear-gradient(rgba(20,12,8,.92),rgba(20,12,8,.8));border-bottom:2px solid #000;box-shadow:0 2px 0 #5a3a20}
-html.desk .gx-main{grid-template-columns:var(--lc) minmax(0,1fr) var(--rc)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:0 10px;padding:10px 10px 0}
-html.desk #lcol{grid-column:1;grid-row:1/3;padding-bottom:12px}
-html.desk .gx-board{grid-column:2;grid-row:1;background:var(--table-vault-stone) center/cover no-repeat;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
-html.desk #rcol{grid-column:3;grid-row:1}
-html.desk .gx-dock{grid-column:2/4;grid-row:2;position:static!important;max-height:none!important;background:linear-gradient(rgba(14,9,6,.15),rgba(14,9,6,.82) 30%)!important;pointer-events:auto}
-html.desk .gx-dock-body{padding:4px 8px 10px!important;gap:4px;overflow:visible}
+html.desk .gx-main{grid-template-columns:var(--lc) minmax(0,1fr) var(--dw)!important;grid-template-rows:fit-content(52%) minmax(0,1fr)!important;gap:0 12px;padding:10px}
+html.desk #lcol{grid-column:1;grid-row:1}
+html.desk .gx-board{grid-column:2;grid-row:1/3;background:var(--table-vault-stone) center/cover no-repeat;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+html.desk #rcol{grid-column:1;grid-row:2}
+html.desk .gx-dock{grid-column:3;grid-row:1/3;position:static!important;height:auto;min-height:0;max-height:none!important;overflow:hidden;border-radius:18px;background:rgba(14,9,6,.86)!important;pointer-events:auto}
+html.desk .gx-dock-body,html.desk .gx-dock.sel .gx-dock-body{box-sizing:border-box;height:100%;padding:0 12px 12px!important;display:flex;flex-direction:column;gap:12px;overflow:hidden auto}
+/* the hand panel, top to bottom: guide line, main button, cards */
+html.desk #nstrip{position:static;flex:none;margin:0 -12px;min-height:72px;padding:10px 16px;font-size:20px!important}
+body.wdl-on{--lsn:180px}html.desk body.wdl-on #dockbody{padding-top:var(--lsn)!important}
+html.desk #promptrow{flex:none;min-height:60px}html.desk .gx-dock.sel #promptrow{display:none}
+html.desk #pbtns{flex:1;display:flex;gap:10px}html.desk #pbtns .btn{flex:1;min-height:60px;font-size:20px!important}
+html.desk #goon{flex:none;min-height:60px;font-size:20px}html.desk #goon .btn{min-height:60px;font-size:18px}
+html.desk #promptrow:has(+#lesson+#goon){display:none}
+html.desk #tray,html.desk #tray.hand3{flex:1 1 auto;min-height:0;display:flex!important;flex-flow:column!important;align-items:stretch;justify-content:flex-start;gap:12px;padding:0;overflow:visible}
+html.desk #tray.hand3 .planrow{width:auto;flex:none;margin:0;display:flex;flex-flow:row wrap;align-items:stretch;gap:10px;padding:0;align-self:stretch}
+html.desk #tray.hand3 .planrow .plan{order:1;flex:1 1 60%;flex-direction:row;gap:8px}
+html.desk #tray.hand3 .planrow #readybtn{order:2;flex:0 0 132px;width:auto;min-height:64px;font-size:24px!important}
+html.desk #tray.hand3 .planrow .htabs{order:3;flex:0 0 auto}html.desk #tray .piles{display:none}   /* the hero sheet on the left counts them */
+html.desk #tray.hand3 .planrow #lrbtn,html.desk #tray.hand3 .planrow #hintbtn{order:3;min-height:44px;font-size:18px!important}
+html.desk #tray .cd.wc.play,html.desk #tray .cd.wc.play:hover{transform:none!important}
+@media (max-height:900px){   /* small laptops: every card of a full hand whole on screen: no pictures, side notes as signs */
+  html.desk #nstrip{min-height:52px;padding:6px 16px}html.desk #tray.hand3 .planrow .htabs{display:none}html.desk #tray.hand3 .planrow #readybtn{flex-basis:96px;min-height:52px}
+  html.desk #tray .fan.slimc .cd.wc .tg{font-size:0!important;gap:0}html.desk #tray .fan.slimc .cd.wc .tg.xp{display:none}html.desk #tray .fan.slimc .cd.wc .tg svg{width:15px;height:15px}
+  html.desk #tray#tray .fan.slimc .cd.wc .am{font-size:14px!important;line-height:1.05}html.desk #tray#tray .fan.slimc .cd.wc .aw,html.desk #tray#tray .fan.slimc .cd.wc .av{font-size:16px!important}
+  html.desk #tray .fan.slimc .cd.wc .hd{padding:0 3px;margin:2px 2px 0}html.desk #tray#tray .fan.slimc .cd.wc .half{padding:1px 5px!important;min-height:22px!important}html.desk #tray .fan.slimc .cd.wc .ar>svg{display:none}
+  html.desk #tray .fan.dk{gap:5px;padding:0!important}
+}
+html.desk #tray .fan.dk{flex:none;display:grid!important;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;padding:4px 0!important;overflow:visible!important;align-items:stretch!important}
+html.desk #tray .fan.dk .cd.wc,html.desk #tray .fan.dk .cd.wc.sel{--cw:auto;width:auto;min-width:0;margin:0!important;height:auto!important;min-height:0!important;flex:none!important}
+html.desk #tray .fan.dk .cd.wc.sel,html.desk #tray .fan.dk .cd.wc.sel:hover{transform:none!important}
+html.desk #tray .fan.dk .cd.wc .art{height:78px;flex:none}html.desk #tray .fan.dk.slimc .cd.wc .art{display:none}
+html.desk #tray .fan.dk.slimc .cd.wc .half{min-height:26px!important;padding:2px 6px!important}
+html.desk #tray.playrow{flex-flow:row wrap!important;align-items:flex-start}
+html.desk #tray#tray .fan.dk .cd.wc .aw,html.desk #tray#tray .fan.dk .cd.wc .av{font-size:18px!important}
+html.desk #tray.playrow .cd.wc.play{--cw:auto;flex:1 1 0!important;width:auto;max-width:300px;margin:0!important;height:auto!important}
+html.desk #tray.playrow .cd.wc .art{height:110px}html.desk #tray.playrow .cd.wc .half{min-height:64px!important}
+html.desk #tray#tray.playrow .cd.wc .aw,html.desk #tray#tray.playrow .cd.wc .av{font-size:20px!important}
+html.desk #tray>.info{flex:none;font-size:18px;margin:0;color:#fbeed2;max-width:none}html.desk #tray>.inspd{flex:1 1 auto;overflow-y:auto}
+html.desk #tray>.mcardv{flex:none;width:auto;max-width:none;align-self:stretch;gap:16px;padding:16px}html.desk .mcardv canvas{width:84px;height:84px}html.desk .mcardv .t,html.desk .mcardv .a{font:700 20px/1.35 var(--tx)}
+html.desk #tray>.side{flex:1 0 100%;flex-flow:row wrap;margin:0}
 html.desk .dcol{min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding:2px 2px 8px;scrollbar-width:thin;font:400 var(--dkf)/1.25 var(--tx);color:#efe3c8}
 html:not(.desk) .dcol{display:none}
 .dh{margin:2px 0 0;font:700 13px/1 var(--px);letter-spacing:.08em;text-transform:uppercase;color:#ffd98a;text-shadow:0 2px 0 #000}
@@ -704,7 +739,6 @@ html.desk .dcol>*{flex:none}
 html.desk #dklog{display:flex;flex-direction:column;gap:2px;align-self:stretch;margin:20px auto 6px 0;width:clamp(240px,20vw,380px);flex:none;background:rgba(18,12,10,.88);border:2px solid #4a3424;border-radius:12px;padding:6px 10px;overflow:hidden;font:400 14px/1.25 var(--tx);color:#e6d6b6}
 html.desk #dklog[hidden]{display:none}
 html.desk #dklog .lgl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.desk #dklog .lgl:first-of-type{color:#fff1d0;font-weight:700}
-html.desk #dklog{margin-left:84px}
 html.desk{--dkf:clamp(15px,1.05vw,19px)}
 html.desk .ov{background:linear-gradient(rgba(12,7,4,.72),rgba(12,7,4,.86)),var(--table-tavern) center/cover}
 html.desk #camp>*{zoom:1.1}
@@ -909,7 +943,6 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
   #tray.hand3 .fan.grid2 .cd.wc .tg{font-size:0!important;gap:0}#tray.hand3 .fan.grid2 .cd.wc .tg svg{width:15px;height:15px}#tray.hand3 .fan.grid2 .cd.wc .tg.tmk i{width:13px;height:13px}
   #tray.hand3 .fan.grid2~.harr{display:none!important}
 }
-@media (max-width:700px){.gx-dock.slim .gx-dock-body{min-height:0!important}}
 /* phone readability floor (13px) for labels the sweep found at 11-12px */
 @media (max-width:700px){
   #prompt,.pile em,.cd.wc .nm,.cd.wc .aw,.cd.wc .art.pa .gem,.cd.wc .ord1,.pname,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:13px!important}
@@ -922,11 +955,7 @@ body.zfig #zin,body.zfig #zout,body.zfig #zoombox{visibility:hidden;pointer-even
 /* contrast: a solid parchment base under the painted card art, so card text is measured (and seen) on cream, never on the table */
 .cd.wc{background-color:#efe0bf}
 #modc[hidden]{display:none!important}   /* the luck card goes away after the attack (an id display rule beat [hidden]) */
-@media (max-width:700px){.gx-dock.thin .gx-dock-body{min-height:0!important}.gx-dock.thin #tray{display:none!important}}   /* nothing in the hand row (a move or target step): prompt buttons + heroes only */
 .ord b{font-family:var(--tx)!important;font-weight:800;letter-spacing:0}   /* turn-order numbers in the readable UI font */
-/* PC: the board keeps one size in every phase (a dock row sized by its content made the board jump between picking a half and clicking a hex) */
-html.desk .gx-main{grid-template-rows:minmax(0,1fr) 280px!important}
-html.desk .gx-dock{height:280px;overflow-y:auto;overflow-x:hidden}
 body.nx-quiet #nring{visibility:hidden!important}   /* quiet guide: the next step is not shown unless Hint is tapped */
 /* review fixes: the title hero row fits and is centred; menu pills grow with their word */
 #start .heroes{width:auto!important;max-width:calc(100vw - 24px);display:flex;justify-content:center;gap:8px;margin-left:auto;margin-right:auto}
@@ -961,8 +990,6 @@ html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%
   #tray:has(>.info):has(>.cd)>.info{flex:1 0 100%;align-self:auto;max-width:none;margin-top:6px}
   #promptrow{flex-wrap:wrap;row-gap:6px}
 }
-/* round 4: phone portrait, a card being played: no picture strip, so the board keeps 56% of the screen */
-@media (max-width:700px){.gx-dock.tight #tray .cd.play .art{display:none}.gx-dock.tight #tray:not(.hand2) .cd.play{min-height:0}}
 /* small phones (portrait, <= 700 px tall) picking cards: the plan row already shows both heroes, so the hero bar hides and the 2-row hand
    is shorter (dock ~240 px instead of 318), so the board keeps the whole room. Long-press a card for every word. ui11 sizeDock matches. */
 @media (max-width:700px) and (max-height:700px) and (orientation:portrait){
@@ -978,7 +1005,7 @@ html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%
   .gx-dock.sel #tray.hand3 .planrow .slot,.gx-dock.sel #tray.hand3 .planrow #readybtn{min-height:48px;height:48px}
 }
 /* PC text floor: 16px for chrome, side columns, camp and story buttons (desktop only; phone board and hand panel untouched) */
-html.desk #roundc,html.desk #sctitle,html.desk .gx-bar h1,html.desk .gx-bar .gx-ibtn span,html.desk #dkscen .dgk,html.desk .dh,html.desk h3.dh,html.desk #start .menu .btn,html.desk #camp .btn,html.desk .sbtns .btn,html.desk #prompt,html.desk #pbtns .btn,html.desk .hs-row span,html.desk .hs-role,html.desk .hs-hp em,html.desk .hs-init,html.desk .cic,html.desk .it-n,html.desk .it-i,html.desk .eb i,html.desk #nstrip,html.desk .sn,html.desk .sc,html.desk .piles b,html.desk .piles em,html.desk .party b,html.desk .party small,html.desk .townp h3,html.desk .townp h4,html.desk .townp b,html.desk .townp em,html.desk .townp i,html.desk .townp span,html.desk .townp small,html.desk .wact,html.desk .wline{font-size:16px!important}
+html.desk #roundc,html.desk #sctitle,html.desk .gx-bar h1,html.desk .gx-bar .gx-ibtn span,html.desk #dkscen .dgk,html.desk .dh,html.desk h3.dh,html.desk #start .menu .btn,html.desk #camp .btn,html.desk .sbtns .btn,html.desk .hs-row span,html.desk .hs-role,html.desk .hs-hp em,html.desk .hs-init,html.desk .cic,html.desk .it-n,html.desk .it-i,html.desk .eb i,html.desk .sn,html.desk .sc,html.desk .piles b,html.desk .piles em,html.desk .party b,html.desk .party small,html.desk .townp h3,html.desk .townp h4,html.desk .townp b,html.desk .townp em,html.desk .townp i,html.desk .townp span,html.desk .townp small,html.desk .wact,html.desk .wline{font-size:16px!important}
 /* PC text floor part 2: map node labels, town event, result sheet, monster side rows (hand-card text stays protected) */
 html.desk .pname,html.desk .pname em,html.desk .tevk,html.desk .btn small,html.desk .amn,html.desk .amb b,html.desk .dnote,html.desk #rs,html.desk #rs b,html.desk #rs p,html.desk #rs div,html.desk #rs .btn,html.desk .rsrow div,html.desk #sbanner b,html.desk .ord b{font-size:16px!important}
 /* PC text floor part 3: hand-card text (desk only; phone hand grid untouched) */
@@ -990,12 +1017,6 @@ html.desk #tray#tray .cd.wc .nm,html.desk #tray#tray .cd.wc .aw,html.desk #tray#
 /* r6: top bar stays tappable over title/intro overlays (review defect 1) */
 .gx-bar{z-index:45}
 .ov{top:calc(var(--gx-bar-h,52px) + var(--sat,env(safe-area-inset-top,0px)));}
-/* r6: PC 2-row hand grows to its text so no card half is cut by the card or the screen edge (review defect 2) */
-@media (min-width:1024px) and (hover:hover) and (pointer:fine){
-html.desk #tray.hand3 .fan.grid{grid-template-rows:none;grid-auto-rows:auto;min-height:0;padding-bottom:2px}
-html.desk .gx-dock-body{padding-bottom:6px}
-html.desk #tray.hand3 .fan.grid .cd.wc .half{overflow:visible;padding-top:1px!important;padding-bottom:1px!important}
-}
 /* r6: UI-BAR rule 1 floors: 13px phones, 16px desktop, in the drawers and hand chips */
 #tray .cd .in,#rulesd small,.kwtip .kwx{font-size:13px!important}
 @media (min-width:1024px){
@@ -1070,28 +1091,58 @@ body.nx-dim #tray .cd:not(.cdbig .cd) .half:not(.nx-t),body.nx-dim #tray .cd .ba
   .gx-dock.askd #herobar{order:4}
   /* picking cards: every card says its two actions in words */
   #tray.hand3 .fan.grid{grid-template-rows:none!important;grid-auto-rows:max-content;align-content:start;min-height:0;overflow-x:hidden;overflow-y:auto;gap:5px;flex:1 1 auto!important}
-  #tray.hand3 .fan.grid .cd.wc .hd{padding:2px 3px}
-  #tray.hand3 .fan.grid .cd.wc .in{font:800 16px/18px var(--tx)!important;border:0;background:none;padding:0;color:#ffcf6a}
-  #tray.hand3 .fan.grid .cd.wc .nm{font:700 14px/1.05 var(--tx)!important;min-height:29px;letter-spacing:0}
+  #tray.hand3 .fan.grid .cd.wc .hd{display:block;margin:0;padding:1px 2px 1px 3px;min-height:32px;border-radius:4px 4px 0 0}
+  #tray.hand3 .fan.grid .cd.wc .in{float:left;margin-right:3px;font:800 16px/16px var(--tx)!important;border:0;background:none;padding:0;color:#ffcf6a}   /* number and name share two lines: 10 cards fit under the fixed board */
+  #tray.hand3 .fan.grid .cd.wc .nm{display:block;font:700 14px/16px var(--tx)!important;min-height:0;overflow:visible;letter-spacing:-.3px}
   #tray.hand3 .fan.grid .cd.wc .ar{display:flex;flex-wrap:nowrap;gap:3px}
   #tray.hand3 .fan.grid .cd.wc .ar .ai{display:none}#tray.hand3 .fan.grid .cd.wc .aw{display:inline;font:700 14px/1.05 var(--tx)!important}
   #tray.hand3 .fan.grid .cd.wc .ar .av{font:800 16px/1 var(--tx)}
-  #tray.hand3 .fan.grid .cd.wc .half{flex:1 1 auto;padding:3px 4px 3px 7px!important;min-height:26px!important;overflow:visible;gap:1px 4px}
-  #tray.hand3 .fan.grid .cd.wc .ord1{font:800 14px/18px var(--tx);height:18px;top:3px;bottom:auto;right:3px}
+  #tray.hand3 .fan.grid .cd.wc .half{flex:1 1 auto;padding:2px 2px 2px 4px!important;min-height:24px!important;overflow:visible;gap:0 2px}
+  #tray.hand3 .fan.grid .cd.wc .tg svg,#tray.hand3 .fan.grid .cd.wc .tg.tmk i{width:11px!important;height:11px!important}
+  #tray.hand3 .fan.grid .cd.wc .half{position:relative}#tray.hand3 .fan.grid .cd.wc .tgs{position:absolute;right:2px;bottom:3px}
+  #tray.hand3 .fan.grid .cd.wc .ord1{font:800 14px/18px var(--tx);height:16px;line-height:14px!important;padding:0 3px!important;top:15px;bottom:auto;right:0}
+  #tray.hand3 .fan.grid .cd.wc.sel{box-shadow:0 0 0 2px #ffb52e;border-color:#ffb52e}
   #tray.playrow{align-items:flex-start!important;height:auto!important}#tray.playrow .cd.wc{max-height:none!important}
-  .gx-dock.slim #promptrow,.gx-dock.slim #tray{display:none!important}
   #herobar:has(.hcard:nth-child(2)) .hinfo{flex-direction:column;align-items:flex-start;gap:2px}
   #herobar:has(.hcard:nth-child(3)) .hst{flex-direction:column;align-items:flex-start;gap:2px}#herobar .hst>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   body:has(.kwtip) #sbanner{visibility:hidden}
   .gx-dock.askd #tray .cd .art{display:none}.gx-dock.askd #tray .cd.wc{min-height:0!important;align-self:start}
   .gx-dock.askd #tray>.inspd{flex:1 0 100%;font-size:16px;line-height:1.35}.gx-dock.askd .inspd p{margin:4px 0}.gx-dock.askd #tray:has(>.inspd){overflow-y:auto;flex:0 1 auto}
   .kwtip{max-width:calc(100vw - 16px)!important;font-size:16px}
-  #tray.playrow .cd.wc .half{min-height:48px!important}
+  #tray.playrow .cd.wc .half{min-height:44px!important}
   #tray.playrow .cd.wc .aw{font-size:16px!important}#tray.playrow .cd.wc .am,#tray.playrow .cd.wc .tg{font-size:14px!important}
 }
-/* PC: 2 rows of cards, every word on its own line */
-html.desk #tray.hand3 .fan.grid2 .cd.wc .nm{white-space:normal;overflow:visible}
-html.desk #tray.hand3 .fan.grid2 .cd.wc .half{gap:0 8px;overflow:visible;line-height:1.05}
-html.desk #tray.hand3 .fan.grid2 .cd.wc .ar{display:flex;flex-wrap:wrap;white-space:normal;gap:0 4px;flex:0 1 auto;max-width:100%}
-html.desk #tray#tray .fan.grid2 .cd.wc .am{font-size:14px!important;line-height:1.05}
-html.desk #tray.playrow .cd.wc{--cw:210px}
+/* the cards of this turn while a half is carried out: they stay, the half in use is lit */
+#tray.rest .cd.play .half.no{background:none}#tray.rest .cd:not(.cur){filter:brightness(.72)}
+#tray.rest .cd.play .half.using{background:#eed4a5;box-shadow:inset 0 0 0 2px var(--wax)}
+.mod:has(small:not(:empty)){width:auto;min-width:52px;padding:0 6px}
+#tray .plan .slot,#tray .piles{cursor:help}
+/* phone, upright: ONE panel height in every step, so the board (55% of the screen) never changes size or place */
+@media (max-width:700px) and (orientation:portrait){
+  .gx-dock{height:calc(max(276px,45dvh - 52px) + var(--sab,env(safe-area-inset-bottom,0px)))!important;max-height:none!important;overflow:hidden}
+  .gx-dock .gx-dock-body,.gx-dock.sel .gx-dock-body{height:100%;min-height:0;padding:4px 6px;gap:4px;display:flex;flex-direction:column;overflow:hidden}
+  .gx-dock #tray{flex:1 1 auto!important;min-height:0}.gx-dock #herobar{margin-top:auto;flex:none}
+  #tray#tray.playrow{padding:2px 0 0}#tray .fan.grid{padding:2px 0!important;gap:4px!important}
+  .gx-dock #promptrow,.gx-dock #goon{flex:none}#promptrow:has(+#lesson+#goon){display:none}
+  #pbtns{flex:1;display:flex;gap:8px;justify-content:flex-end}
+  #tray.playrow .cd.play .art{display:none}#tray.playrow .cd.play{min-height:0!important}
+  .gx-dock:has(#tray .fan) #herobar{display:none}
+  .gx-dock #tray.hand3 .plan .slot,.gx-dock #tray.hand3 .planrow .btn,.gx-dock #tray.hand3 .planrow .htabs button{min-height:44px!important;height:44px!important}
+  #pbtns .btn.go:only-child{flex:1}
+  #dock .mcardv{display:flex;flex:1;align-items:center;justify-content:center;gap:12px}#dock .mcardv canvas{width:72px;height:72px}
+  #dock .mcardv .t{font:700 16px/1.3 var(--tx)}#dock .mcardv .a{font:700 18px/1.3 var(--tx)}
+  #nstrip{height:44px;min-height:0;padding:2px 10px;line-height:1.15}
+  html.gx-play #order,html.gx-play #goalchip{top:48px!important}
+  html.gx-play #goalchip{max-width:136px;min-height:40px}
+  html.gx-play body.wdl-on #order{top:124px!important}
+  .gx-dock.askd #tray#tray.pick1{display:flex!important;flex-direction:column;flex-wrap:nowrap;overflow:visible}
+  #tray.pick1{padding:0!important}#tray.pick1>.info{flex:none!important;width:auto!important;margin:0!important;text-align:center;font-size:16px}
+  .gxst-card.gxst-inslot .gxst-goal,.gxst-card.gxst-inslot .gxst-say{margin:5px 10px}
+  /* the lesson card above the map: title bar, then the goal with its buttons beside it */
+  .gxst-card.gxst-inslot:not(.gxst-win):not(.gxst-fail){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:0}
+  .gxst-card.gxst-inslot:not(.gxst-win):not(.gxst-fail)>*{grid-column:1}
+  .gxst-card.gxst-inslot:not(.gxst-win):not(.gxst-fail)>.gxst-hd{grid-column:1/-1}
+  .gxst-card.gxst-inslot:not(.gxst-win):not(.gxst-fail)>.gxst-ft{grid-column:2;grid-row:2/span 6;padding:4px 8px;gap:6px}
+}
+html.desk .gxst-card.gxst-inslot{font-size:18px}html.desk .gxst-card.gxst-inslot .gxst-goal{font-size:20px}
+@media (max-width:390px){#tray.hand3 .fan.grid .cd.wc .in{margin-right:2px}#tray.hand3 .fan.grid .cd.wc .hd{padding:1px 0 1px 2px}#tray.hand3 .fan.grid .cd.wc .nm{letter-spacing:-.5px}}
