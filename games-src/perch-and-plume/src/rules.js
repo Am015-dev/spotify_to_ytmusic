@@ -1,0 +1,100 @@
+// ===== The rules book (shell/gx-rules.js): the rules as this game applies them, at most 90 words a page. Pictures are the game's own drawings. =====
+(function(){
+const rbFood=f=>()=>foodSVG(f),rbEgg=()=>eggSVG(),rbCards=()=>actIcon('cards'),rbBird=id=>()=>artHTML('bird-'+id),rbBack=()=>artHTML('card-back'),rbNest=n=>()=>nestPic(n,0),rbNested=(n,k)=>()=>nestPic(n,k,EGGC[0]),rbCube=()=>cube(0).match(/<svg.*<\/svg>/)[0];
+const rbSize=(s,px)=>s.replace('<svg ',`<svg style="width:${px}px;height:${px}px;flex:none" `);
+/* one turn: a forest with one bird, a die, the trade, then the bird */
+const rbTurn=()=>`<div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 8px;background:#cfe8bd;font-weight:700;font-size:22px"><span style="display:block;width:64px">${artHTML('bird-sun-kinglet')}</span>${rbSize(foodSVG('seed'),34)}+ ${rbSize(foodSVG('fish'),34)}+ ${rbSize(foodSVG('grub'),34)}= 3</div>`;
+const PAGES=[
+ {id:'win',title:'How you win',blocks:[
+  ['line','Draw birds to your forest, grassland and wetland. <b>Most points after 4 rounds wins.</b>'],
+  ['row',rbBird('sun-kinglet'),'Birds','Each shows its points.'],
+  ['row',rbEgg,'Eggs','1 point each.'],
+  ['row',rbFood('any'),'Stored food','1 point each.'],
+  ['row',rbBack,'Tucked cards','1 point each.'],
+  ['line','Plus your bonus card and the [[goals|round goals]]. Ties go to the most leftover food.']]},
+ {id:'turn',title:'Your turn',blocks:[
+  ['line','A turn is one cube. Do <b>one</b> thing with it.'],
+  ['step','<b>[[play|Play a bird]]</b> from your hand.'],
+  ['step','Or <b>use a row</b>: [[forest|forest]], [[grassland|grassland]] or [[wetland|wetland]].'],
+  ['step','The cube walks left, and each bird there with a [[powers|brown power]] does its work.'],
+  ['row',rbCube,'Cubes','8 turns in round 1, then 7, 6 and 5.']]},
+ {id:'forest',title:'Forest: gain food',blocks:[
+  ['row',rbFood('any'),'Take food dice','From the birdfeeder. More birds in your forest, more food.'],
+  ['row',rbFood('gs'),'Grub or seed','You choose which the die gives.'],
+  ['line','An empty feeder: all 5 dice are rolled again. If all dice show the same face, you may throw them all again.'],
+  ['line','If a power then wants a food that is not there, the dice are rolled for you.']]},
+ {id:'grassland',title:'Grassland: lay eggs',blocks:[
+  ['row',rbEgg,'Lay eggs','Put eggs on your birds. More birds in your grassland, more eggs.'],
+  ['row',rbNested('bowl',2),'Room in the nest','A bird holds only as many eggs as its card shows.'],
+  ['line','Each egg is 1 point. Eggs also pay to play birds further right.']]},
+ {id:'wetland',title:'Wetland: draw cards',blocks:[
+  ['row',rbCards,'Draw birds','From the tray of 3 face-up birds, or from the deck.'],
+  ['row',rbBack,'The tray','It refills at the end of the turn. At the end of a round it is cleared and refilled.'],
+  ['line','More birds in your wetland, more cards.']]},
+ {id:'rows',title:'What a row gives',blocks:[
+  ['table',[['Birds in row','Food','Eggs','Cards'],['0','1','2','1'],['1','1 + trade','2 + trade','1 + trade'],['2','2','3','2'],['3','2 + trade','3 + trade','2 + trade'],['4','3','4','3'],['5','3 + trade','4 + trade','3 + trade']]],
+  ['row',rbFood('fish'),'A trade, if you like','A card for 1 more food, a food for 1 more egg, or an egg for 1 more card.'],
+  ['line','The trade is offered before the row’s gain.']]},
+ {id:'play',title:'Play a bird',blocks:[
+  ['step','Pay the food on its card. Any 2 food can stand in for 1.'],
+  ['step','Pay the eggs its space costs.'],
+  ['step','Put it in the leftmost empty space of a habitat it lives in.'],
+  ['table',[['Space','1','2','3','4','5'],['Eggs','free','1','1','2','2']]],
+  ['line','You choose which food pays, and which of your birds the eggs come from.']]},
+ {id:'powers',title:'Bird powers',blocks:[
+  ['row',()=>kindIcon('brown'),'Brown: when its row is used','One by one, from right to left.'],
+  ['row',()=>kindIcon('white'),'White: when played','Once.'],
+  ['row',()=>kindIcon('pink'),'Pink: on other turns','It answers what another player does.'],
+  ['line','You are asked when a power also helps others. One that only helps you works by itself.']]},
+ {id:'example',title:'One turn',blocks:[
+  ['example',rbTurn,'Your forest has one bird, the Sun Kinglet.'],
+  ['step','Use the forest. One bird means <b>1 food die</b>: you take seed.'],
+  ['step','That space has a trade: you discard a card and take <b>1 more</b> die, fish.'],
+  ['step','Then the Kinglet’s brown power: <b>1 grub</b> from the supply.'],
+  ['step','You end with 3 more food.']]},
+ {id:'goals',title:'Round goals',blocks:[
+  ['line','Each round ends with a goal. It counts only what its name says.'],
+  ['table',[['Round','1st','2nd','3rd'],['1','4','1','0'],['2','5','2','1'],['3','6','3','2'],['4','7','4','3']]],
+  ['line','Ties add the tied places and share them, rounded down. Nothing counted scores nothing.'],
+  ['line','Friendlier goal board, chosen before you start: 1 point per item, at most 5.'],
+  ['line','Then the tray is refreshed and the first player passes on.']]},
+ {id:'end',title:'End of the year',blocks:[
+  ['line','After round 4, add up:'],
+  ['row',rbBird('mist-dove'),'Bird points','And your bonus card.'],
+  ['row',rbCube,'Round goals',''],
+  ['row',rbEgg,'Eggs','1 point each.'],
+  ['row',rbFood('berry'),'Stored food','1 point each.'],
+  ['row',rbBack,'Tucked cards','1 point each.'],
+  ['line','A tie goes to the most leftover food.']]},
+ {id:'setup',title:'Setting up',blocks:[
+  ['line','You get 5 birds, 1 of each food and 2 bonus cards.'],
+  ['row',rbBird('moss-quail'),'Keep 5 things','Any mix of birds and food that makes 5.'],
+  ['row',rbBack,'Keep 1 bonus card','It scores at the end.'],
+  ['line','The <b>First game</b>, in the menu, shows you the way.']]},
+ {id:'nests',title:'The five nests',blocks:[
+  ['row',rbNest('bowl'),'Bowl nest',''],['row',rbNest('cavity'),'Hole nest',''],['row',rbNest('ground'),'Ground nest',''],['row',rbNest('platform'),'Platform nest',''],['row',rbNest('star'),'Any nest','Counts as each of the four.']],size:[56,56]},
+ {id:'food',title:'The five foods',blocks:[
+  ['row',rbFood('grub'),'Grub',''],['row',rbFood('seed'),'Seed',''],['row',rbFood('fish'),'Fish',''],['row',rbFood('berry'),'Berry',''],['row',rbFood('rodent'),'Rodent','']],size:[56,56]},
+ {id:'solo',title:'Solo: the Rival Flock',blocks:[
+  ['line','You always go first. Each Flock turn turns one card. Only this round’s part counts.'],
+  ['row',rbBird('slate-jay'),'Play','It keeps the best tray bird that fits its bonus card, or a hidden bird.'],
+  ['row',rbCards,'Draw','It clears the tray and keeps a hidden bird.'],
+  ['row',rbFood('any'),'Food','It removes every die of one food.'],
+  ['row',rbEgg,'Eggs','1 point each.']]},
+ {id:'solo2',title:'The Flock’s score',blocks:[
+  ['line','For each round goal it has a set count that grows by round.'],
+  ['line','Its pink icon fires all your pink powers.'],
+  ['line','Its hidden birds score 3, 4 or 5 points: easy, normal, hard.'],
+  ['line','Its bonus card scores nothing. A tie with you counts it as having 2 leftover food.'],
+  ['line','It has no food or hand, so powers for everyone, or for who has fewest birds, leave it out. You cannot copy its power.']]},
+ {id:'box',title:'What is in the box',blocks:[
+  ['table',[['Cards','How many'],['Birds','170'],['Bonus cards','26'],['Round goals','16, on 8 double tiles']]],
+  ['row',rbBird('tidal-warbler'),'All cards','In the menu, under Read, you can look at each one.']]},
+ {id:'about',title:'About this version',blocks:[
+  ['line','Numbers and powers follow a published bird card game, counted card by card.'],
+  ['line','The birds, names, pictures and wing widths are ours, and so are the words the four name cards look for, and the Flock’s cards.'],
+  ['line','One known difference: a row’s trade comes before the row’s gain, not after.'],
+  ['line','Food, egg and cube icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.']]}];
+GXR.init({key:'perch-and-plume',title:'How to play',pages:PAGES,drawer:'rulesd',
+  colors:{paper:'#fffdf6',ink:'#2b2135',soft:'#5b4f66',line:'#e6dcc4',head:'#2b2135',headInk:'#fffdf6',go:'#ffcf3f',goInk:'#2b2135'}});
+})();

@@ -79,9 +79,9 @@ async function run(b, W, H) {
       const covered = await p.evaluate(() => [...document.querySelectorAll('#hand .hc, #pool .jcard, #acts button')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 4) return false; const u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return u && u.closest('.gxst-card'); }).length);
       if (covered) note(covered + ' board items under the lesson card');
       await tap('[data-gx="rulesd"]'); await sleep(300);
-      const opened = await p.evaluate(() => document.querySelector('[data-gx="rulesd"]').getAttribute('aria-expanded') === 'true' || !!document.querySelector('.gx-drawer[open], .gxh-card, .drawer.open'));
+      const opened = await p.evaluate(() => !!window.GXR && GXR.isOpen());
       if (!opened) note('non-lesson tap (Rules) did nothing');
-      await p.keyboard.press('Escape'); await p.evaluate(() => { try { GX.close(); } catch (e) { } try { GXH.hide(); } catch (e) { } }); await sleep(300);
+      await p.keyboard.press('Escape'); await p.evaluate(() => { try { GXR.close(); } catch (e) { } try { GX.close(); } catch (e) { } try { GXH.hide(); } catch (e) { } }); await sleep(300);
       await tap('.gxst-bulb'); await tap('.gxst-bulb'); s = await st();
       if (s.hint !== 2 || !s.target) note('show-me hint has no target'); if (s.overlap) note('card covers the hinted target');
       if (!(await p.$('.gxst-ring'))) note('no hint ring');

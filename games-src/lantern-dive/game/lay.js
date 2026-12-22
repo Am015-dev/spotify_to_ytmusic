@@ -43,7 +43,7 @@ const LIB = require('./laylib.js');
       }
       await p.waitForTimeout(o.must ? 60 : 120);
     }
-    for (const id of ['jobd', 'logd', 'rulesd', 'setd']) { await p.click(`.gx-bar [data-gx=${id}]`); await p.waitForTimeout(450); await scroll('drawer ' + id); if (!(await p.evaluate(i => document.getElementById(i).classList.contains('on'), id))) fail('drawer did not open', id); if (id === 'jobd' || id === 'setd') await shot('5' + id); await p.keyboard.press('Escape'); await p.waitForTimeout(300); if (await p.evaluate(i => document.getElementById(i).classList.contains('on'), id)) fail('Esc did not close drawer', id); }
+    for (const id of ['jobd', 'logd', 'setd']) { await p.click(`.gx-bar [data-gx=${id}]`); await p.waitForTimeout(450); await scroll('drawer ' + id); if (!(await p.evaluate(i => document.getElementById(i).classList.contains('on'), id))) fail('drawer did not open', id); if (id === 'jobd' || id === 'setd') await shot('5' + id); await p.keyboard.press('Escape'); await p.waitForTimeout(300); if (await p.evaluate(i => document.getElementById(i).classList.contains('on'), id)) fail('Esc did not close drawer', id); }
     const m = await p.evaluate(() => { const B = document.querySelector('#board').getBoundingClientRect(); return { board: [Math.round(B.width), Math.round(B.height)], share: +(B.width * B.height / (innerWidth * innerHeight)).toFixed(2) }; });
     console.log(t, 'board', JSON.stringify(m)); if (m.share < .5) fail('board share', m.share);
     // finish fast
