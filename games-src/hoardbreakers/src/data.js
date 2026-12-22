@@ -89,6 +89,9 @@ D.POW = {
   places: { nm: 'Trade Places', use: 'help', when: 'hero', swap: 1, txt: 'You and another hero trade places, however far away.' },
   page: { nm: 'Second Page', use: 'help', when: 'hero', refresh: 1, txt: 'Turn your used once-only blow up again.' }
 };
+// what a companion packs when nobody packs for him: the hand that wins most (4,200 games with random hands, each card in and out). The cards above stay the hand of the first game
+var STRONG = { fighter: ['double', 'rush', 'hook', 'again', 'lunch'], cleric: ['glow', 'onward', 'thunder', 'hymn', 'shelter'], paladin: ['steady', 'dare', 'oath', 'palm', 'courage'], rogue: ['lucky', 'dance', 'tumble', 'nose', 'fury'], wizard: ['arc', 'strings', 'hurl', 'unseen', 'ember'] };
+for (var st in STRONG) D.HEROES[st].strong = STRONG[st];
 ['lunch', 'hymn', 'palm', 'fury', 'ember'].forEach(function (p) { D.POW[p].mine = 1; });   // the personal card: always in the hand
 for (var hero in D.HEROES) D.HEROES[hero].all = D.HEROES[hero].cards.concat(D.HEROES[hero].more);   // the published ten
 // ---- monsters. o = orders, the first that fits: at (adj|tile|1|2), do (hit|step|all|open), then the blow [bonus, damage, miss, condition]
