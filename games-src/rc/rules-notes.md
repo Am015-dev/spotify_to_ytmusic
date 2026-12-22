@@ -12,7 +12,7 @@ Shipwreck Isle is a single-file browser adaptation of the co-operative survival 
 |---|---|---|
 | Event cards | 73 physical (72 designs) + 3 wreckage | 39 with a book icon, 34 with an adventure icon. Each has an event half, a threat action and a threat effect. |
 | Adventure cards | 90 (30 build, 30 gather, 30 explore) | Includes the "decide" cards and the cards whose second half is shuffled into the event deck. |
-| Mystery cards | 52 (25 treasure, 14 trap, 13 creature) | Kept cards, stop-drawing cards and event halves are all handled. |
+| Mystery cards | 52 (26 treasure, 13 trap, 13 creature) | Kept cards, stop-drawing cards and event halves are all handled. |
 | Beasts | 16 | Strength, weapon loss, food, fur and special text. |
 | Island tiles | 11 | Terrain, sources, beast and totem icons, discovery count, natural shelter. |
 | Inventions | 30 | 9 starting, 17 normal, 4 personal. Plus 8 scenario items. |
@@ -57,11 +57,10 @@ Sources: the publisher's 2021 rule book (PDF, appendix pages 29 and 30, with a s
 | Book icon | ash on 2 spaces or tiles without ash, not the volcano, 1 more pawn there; no penalty when there is no room | missing | same | rule book |
 | Fur | counts as wood for shelter, roof and palisade; only fur = the lower price | missing | same | rule book |
 | Rope ladder | rope; a pawn only for shrines | missing | same | sheet, rule book |
-| Boat | rope and some wood | missing | rope and 4 wood | rope from the sheet; **the number 4 is ours**, the print is too small to read |
+| Boat | rope and 3 wood | 4 wood | same | picture of the sheet |
 | Finds | 1 mystery card less; ignore a trap; ignore a creature; ignore 1 rain cloud | missing | same | reference |
 
-Also ours: the starting land counts towards the lands of the goal (the sources only say "explore a number of spaces"). Exploring and gathering reach 2 places from the camp, as in the rest of our game (first edition); the FAQ mentions a longer reach for this scenario.
-Open for the whole game: the printed board has these 10 spaces in every scenario, scenarios 1, 2, 3 and 6 here still use a map of 15.
+The goal is that many NEW lands ("+6, +7, +8" on the sheet): the starting land does not count. All six scenarios now use the printed 10 spaces.
 
 ### Scenario 5, rule by rule (22 Dec 2026)
 
@@ -78,11 +77,26 @@ Sources: the same four as for scenario 4 (rule book appendix pages 30 and 31).
 | Attack | a hunt action, always 2 pawns, a path of explored land is needed; 1 wound per missing point of weapon; no beast card; Friday only supports | missing | same | rule book, FAQ |
 | Work and camp there | 1 more pawn; no camp until it is burnt (1 wound each when forced) | missing | same | rule book, reference |
 | Book icon | 3 wounds each, 1 less per burnt village; then the camp must move; if it cannot, shelter, roof and palisade are lost, or 2 wounds each without a shelter | missing | same | rule book |
-| Ballista | rope and some wood; weapon +1, palisade +2 with a shelter | missing | rope and 2 wood | **the number 2 is ours**, the print is too small |
-| Canoe | a terrain and 1 wood; draw 2 tiles, take 1, shuffle the other back | missing | beach and 1 wood | **the terrain is our reading** of a tiny sign (beach fits best) |
+| Ballista | rope and 2 wood; weapon +1, palisade +2 with a shelter | same | same | picture of the sheet |
+| Canoe | a river and 1 wood; draw 2 tiles, take 1, shuffle the other back | beach | same | picture of the sheet |
 | Finds | heal 1; weapon +1; +2 weapon for one fight; look at 3 tiles and order them | missing | same | reference |
 
 The worked example in the rule book gives a village strength 1 lower than its own rule sentence; we follow the sentence, as the online reference does.
+
+## Card by card, 22 Dec 2026
+
+Every card was compared with pictures of two printings and an English rules app. The full table: `coverage.json`, shown in `games-src/COVERAGE.md`.
+
+What was wrong and is now as published:
+
+- **Cards:** one treasure was missing (the Leather Whip) and one trap was in twice; the quarrel also costs 1 morale; high water needs 1 pawn; carcass and camp beast give 1 fur; the bats, the cold night and the flood wound us only when we cannot pay; frozen ground lets us choose the source; the candle of the Hexed Isle is a build pawn.
+- **Cards that did nothing:** Quick Hands, Fortune Tea, Warding Charm, the rusty hatchet, and the Fence and Garden of the Settlers. The box of candles never ran out.
+- **Mystery cards:** only cards of a wanted kind count, and we may stop after each.
+- **Discarding ideas:** we choose from the workshop.
+- **Night in the wild:** hunger, own finds, no weather.
+- **Friday:** no adventure cards at all, can rest and tidy, has his own wounds in a fight.
+- **Marks:** one of each kind, for the first job only, and only from the next round when they come during the work.
+- **Scenarios:** ten spaces; the pile takes no wood beyond its stage; the crosses and the settlement must last to the end of the round.
 
 ## Round flow (as implemented)
 
@@ -97,7 +111,7 @@ The worked example in the rule book gives a village strength 1 lower than its ow
    - the Pit roll.
 4. **Actions.** Plan every character pawn, then resolve in this order: threats, hunting, building, gathering, exploring, scenario actions, arranging the camp, resting.
    - **Pawns:** one fewer than a sure success rolls the dice.
-   - **Distance:** gathering and exploring two tiles from camp need +1 pawn. Slow-work markers and fog add +1 pawn each.
+   - **Distance:** every land walked over needs +1 pawn, with no limit. Slow-work markers and fog add +1 pawn each.
    - **Timing:** gains arrive after all actions. Fallen Tree and Grubs are traded in at the end of the phase.
 5. **Weather:**
    - roll the scenario's dice plus any cloud markers;
@@ -134,17 +148,20 @@ The worked example in the rule book gives a village strength 1 lower than its ow
 
 ## Interpretations where the sources disagree or are silent
 
-These were researched from the 1st-edition English rulebook, card scans and fan implementations. The official FAQ and the 2nd-edition rulebook could not be downloaded.
+Since 22 Dec 2026 the second-edition rule book (40 pages) and pictures of every card are our source. Where the printings differ:
 
-- **Build wound die:** 4 wound faces out of 6. Two sources say 4 and one says 2.
-- **Camp move with a built shelter:** roof and palisade are halved and **rounded down** (rulebook wording). Without a built shelter they drop to 0.
-- **Gather and explore range:** up to 2 tiles from camp, with +1 pawn when 2 away (1st-edition limit).
-- **Marooned weather:** the rain die starts in round 4 (scenario sheet). One fan app starts it in round 5.
-- **"Discard invention cards":** taken from the top of the invention deck.
-- **Wreckage:** "Food Crates" always starts on the right threat slot. The random-wreckage variant is not offered.
-- **Soldier:** skill costs Tracker 2, Fortify 2, Battle Rage 3, Drive the Game 4. The rulebook advises against the Soldier with 1-2 players; the engine allows it (open rule A16 in `RULES-CHECKLIST.md`).
+- **Camp move with a built shelter:** halves are rounded **up** (second edition; the first said down).
+- **Distance:** no limit, 1 more pawn for each land walked over (second edition; the first stopped at 2).
+- **Fatigue, brushfire, dizzy:** the numbers of the English printing (2, 1, 1 determination); an early Polish printing has 1, 2, 1.
+- **Carcass:** 2 food and 1 fur (card picture and a fan version); one rules app prints 2 wood and 2 fur.
+- **No energy:** the English text lets the castaway choose 1 determination or 1 wound; the Polish card does not.
+- **Fortify** costs 2 determination on the castaway's sheet, 3 in the book: the sheet wins (golden rule of the book).
+- **Sunny Shore:** in the English printing; an older printing has a second copy of Chill Rain instead.
+- **"Discard invention cards":** we choose cards on the board that are not made; they are shuffled back into the deck (rule book, Discarding cards).
+- **Wreckage:** food crates by the book; "Drawn at random" is offered under Change.
+- **Soldier:** the book only advises against the Soldier with 1 or 2 castaways, so the choice is free.
 - **Hungry-animals fight (strength 3):** every castaway takes the shortfall, as the rulebook's unfulfilled-demand note says.
-- **Settlers weather:** the "−N food" icons are read as discarding N food in the weather phase.
+- **Settlers:** the food signs on days 7 to 12 are the children's food, paid once, at night (we charged it twice before).
 - **Stranded Friend:** a "?" on the rescue roll is a wound, not an adventure, as the raft card shows.
 - **Skills:**
   - Rerolls, Battle Rage and Moonshine are offered when they apply.
@@ -178,11 +195,13 @@ Marooned, Carpenter and Cook, `MODE=<key> node gauntlet.js 50 marooned`. "Carele
 
 | Name on the title | Key | Changes | Computer partner | Careless |
 |---|---|---|---|---|
-| By the book (Play) | standard | nothing | about 12% (28 of 230) | 2% |
-| With help | easy | rule book: Friday, dog, 4 items, kinder cards | 38% (25 of 65) | 3% |
-| Late storms | late | ours: With help + weather dice only from day 7, mountains early, weak animals first, 3 food and 3 wood | 73% (29 of 40) | 11% |
-| Gentle island | kind | ours: Late storms + no weather dice | 100% (50 of 50) | 88% |
-| Hard | hard | rule book: 1 item, harsher cards | 8% (5 of 60) | not measured |
+| By the book (Play) | standard | nothing | 14% (27 of 200) | 1% (1 of 200) |
+| With help | easy | rule book: Friday, dog, 4 items, kinder cards | 40% (20 of 50) | 2% (3 of 200) |
+| Late storms | late | ours: With help + weather dice only from day 7, mountains early, weak animals first, 3 food and 3 wood | 70% (28 of 40) | 13% (25 of 200) |
+| Gentle island | kind | ours: Late storms + no weather dice | 100% (25 of 25) | 80% (159 of 200) |
+| Hard | hard | rule book: 1 item, harsher cards | 8% (4 of 50) | not measured |
+
+Measured on 22 Dec 2026, after the card by card comparison. In the other five scenarios the partner won 0 of 25 each.
 
 Late storms and Gentle island exist for Marooned only.
 
@@ -203,9 +222,9 @@ The Raiders’ Island, 22 Dec, computer only, no stuck game in 560: standard 1 o
 | Test | What it does | Result |
 |---|---|---|
 | `gauntlet.js` | Headless AI games in every scenario | 0 errors, 0 invariant breaks |
-| `force.js` | Forces every event, adventure and mystery card's effects in 12 game states | 2,520 runs, 0 failures |
-| `logic-test.js` | One headless assertion per numbered rule in `RULES-CHECKLIST.md`, against the real engine (forced dice, exact results). Run `node logic-test.js`. | 273 of 274 pass; A16 (no Soldier with 1-2 players) is open, see below |
-| `rules-test.js` | 24 rule scenarios, including the rulebook's own weather example, hunger, spoilage, pawn needs, costs, threat slides, morale, camp moves, personal inventions, Friday, the signal pile, every scenario's win and loss, solo morale, hunting, save/load | 24 pass |
+| `force.js` | Forces every event, adventure and mystery card's effects in 12 game states | 2,532 runs, 0 failures |
+| `logic-test.js` | One headless assertion per numbered rule in `RULES-CHECKLIST.md`, against the real engine (forced dice, exact results). Run `node logic-test.js`. | 390 pass, 3 cannot be tested without a screen |
+| `rules-test.js` | 28 rule scenarios, including the rulebook's own weather example, hunger, spoilage, pawn needs, costs, threat slides, morale, camp moves, personal inventions, Friday, the signal pile, every scenario's win and loss, solo morale, hunting, save/load | 28 pass |
 | `click.js` | A random clicker plays the real page in jsdom (2D map fallback), through the start screen, priorities, job categories, every story scene type and every choice | 0 errors in 6 games |
 | `watch.js` | All-computer game with the story on auto-play, to the end | 0 errors |
 | Playwright screenshots | Desktop and phone, including the 3D diorama with fog, crosses, pawns and camp | Checked visually |

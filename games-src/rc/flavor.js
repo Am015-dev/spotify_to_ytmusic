@@ -183,6 +183,7 @@ const FLAVOR={
   m_clothes:{s:'Old coats, musty but warm.'},
   m_oldmap:{s:'A faded chart of the island. It gives us all heart.'},
   m_rifle:{s:'An old musket with one good shot left.'},
+  m_whip:{s:'A long leather whip, stiff with salt. It springs a trap from three steps away.'},
   m_amulet:{s:'A warding charm. We feel safer already.'},
   m_ropes:{s:'A coil of good rope. The camp gets stronger.'},
   m_saber:{s:'A cutlass! Now we’re properly pirate-y.'},
