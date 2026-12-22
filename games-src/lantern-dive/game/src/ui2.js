@@ -64,7 +64,9 @@ function shownEl(s) {
   sh.slice(0, 2).forEach(p => w.append(h('span.spill', { style: 'background:' + D.suits[suitOf(p.c)].c + ';color:' + (suitOf(p.c) === 3 || suitOf(p.c) === 4 ? '#1b1405' : '#fff'), title: cname(p.c) + (p.k === 'high' ? ' (their highest)' : p.k === 'low' ? ' (their lowest)' : p.k === 'only' ? ' (their only one)' : '') }, String(valOf(p.c)) + (p.k === 'high' ? ' high' : p.k === 'low' ? ' low' : p.k === 'only' ? ' only' : ''))));
   return w;
 }
-const CARD_ICO = '<svg viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="2.2"/><path d="M4 5.5h4M4 8.5h4"/></svg>', TRICK_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.4 4.8.5-3.6 3.2 1 4.7L8 11.6l-4.2 2.4 1-4.7L1.2 6.1 6 5.6z"/></svg>';
+// what a diver holds, as things on the table: a fan of card backs and a pile of won tricks, each with its number
+const fanEl = n => h('span.bdg.n', { title: n + (n === 1 ? ' card left' : ' cards left') }, ...Array.from({ length: Math.min(5, n) }, (_, i, a) => h('i', { style: 'transform:rotate(' + ((i - (Math.min(5, n) - 1) / 2) * 9) + 'deg)' })), h('b', String(n)));
+const pileEl = n => h('span.bdg.t' + (n ? '' : '.none'), { title: n + (n === 1 ? ' trick won' : ' tricks won') }, h('i'), h('b', String(n)));
 // who may be voted for / is still deciding, shown on the seats instead of a roster
 function seatMarks() {
   const m = { vote: new Set(), pend: new Set(), ready: new Set() };
@@ -78,21 +80,18 @@ function seatEl(s, act, mk) {
   const p = G.players[s]; if (p.helper) return droneEl(s, act, mk);
   const won = tricksWon()[s], cm = s === G.cap, vote = mk.vote.has(s);
   const b = h('button.seat' + (act === s ? '.act' : '') + (vote ? '.glow' : '') + (mk.pend.has(s) ? '.pend' : '') + (mk.ready.has(s) && G.phase === 'pass' ? '.rdy' : ''), { type: 'button', 'data-a': 'seat', 'data-seat': s, 'aria-label': p.name + (cm ? ', Captain' : '') + ', ' + p.hand.length + ' cards' });
-  const av = h('span.av', { html: avatarS(s, 80), 'data-key': 'seat' + s }); if (cm) av.append(h('span.cm', { html: cmdHTML(17), title: 'Captain' }));
+  const av = h('span.av', { 'data-key': 'seat' + s }, h('span.face', { html: avatarS(s, 80) })); if (cm) av.append(h('span.cm', { html: cmdHTML(20), title: 'Captain' }));
   const t = !p.pingUsed && G.comm !== 'none' ? pingTok(s, 18) : null; if (t) { t.classList.add('pk'); av.append(t); }   // seats show only a ready token (green, as on your own 'Signal ready' pill); a spent one disappears
-  b.append(h('span.top', av, h('span.nm', p.name)), h('span.bdgs', h('span.bdg.n', { html: CARD_ICO + '<b>' + p.hand.length + '</b><span class="bl">' + (p.hand.length === 1 ? 'card' : 'cards') + '</span>', title: p.hand.length + ' cards left' }), h('span.bdg.t', { html: TRICK_ICO + '<b>' + won + '</b><span class="bl">' + (won === 1 ? 'trick' : 'tricks') + '</span>', title: won + ' tricks won' })));
-  const sh = shownEl(s); if (sh) b.append(h('span.pg', sh));
-  const js = jobs(s), jb = h('span.jobs.gx-pills'); js.slice(0, 2).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > 2) jb.append(h('span.jc.more', '+' + (js.length - 2)));
-  b.append(jb);
-  if (act === s && G.phase === 'play' && p.ai && !UI.busy && !UI.fz) b.append(h('span.thk', 'Thinking…'));
-  return b;
+  const sh = shownEl(s); if (sh) av.append(h('span.pg', sh));
+  b.append(av, h('span.nm', p.name), h('span.st', fanEl(p.hand.length), pileEl(won)));
+  const js = jobs(s), jb = h('span.jobs'); js.slice(0, 2).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > 2) jb.append(h('span.jc.more', '+' + (js.length - 2)));
+  b.append(jb); return b;
 }
 function droneEl(s, act, mk) {
   const p = G.players[s], v = viewSeat();
   const b = h('div.seat.drone' + (act === s ? '.act' : ''), { 'data-seat': s });
-  const av = h('span.av', { html: avatarS(s, 80), 'data-key': 'seat' + s });
-  const won = tricksWon()[s];
-  const top = h('span.top', av, h('span.who', h('span.nm', p.name), h('span.bdgs', h('span.bdg.n', { html: CARD_ICO + '<b>' + p.hand.length + '</b>' }), h('span.bdg.t', { html: TRICK_ICO + '<b>' + won + '</b>' }))));
+  const av = h('span.av', { 'data-key': 'seat' + s }, h('span.face', { html: avatarS(s, 80) }));
+  const top = h('span.top', av, h('span.who', h('span.nm', p.name), h('span.st', fanEl(p.hand.length), pileEl(tricksWon()[s]))));
   const js = jobs(s); const jb = h('span.jobs.dj');
   js.slice(0, 3).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > 3) jb.append(h('span.jc.more', '+' + (js.length - 3)));
   b.append(h('div.dhead', h('button.dseat', { type: 'button', 'data-a': 'seat', 'data-seat': s, 'aria-label': 'Drone ' + p.name }, top), jb));
@@ -104,107 +103,59 @@ function droneEl(s, act, mk) {
     const w = h('div.dstack', h('div.dbk' + (hasBot ? '' : '.none')));
     if (top2 >= 0) {
       const can = legal.includes(top2);
-      const c = h('button.dc' + (can ? '.can.glow' : (myTurn ? '.dim' : '')) + (UI.sel === top2 ? '.sel' : ''), { type: 'button', 'data-a': 'dcard', 'data-id': top2, 'data-px': 'card', 'data-pk': 'h:' + top2, 'aria-label': cname(top2) + (can ? ', playable' : '') });
+      const c = h('button.dc' + (can ? '.can.glow' : (myTurn ? '.dim' : '')) + (UI.sel === top2 ? '.sel' : ''), { type: 'button', 'data-a': 'dcard', 'data-id': top2, 'aria-label': cname(top2) + (can ? ', playable' : '') });
       c.append(cardN(top2, 46)); w.append(c);
     }
     row.append(w);
   });
   b.append(row); return b;
 }
-// ---- the table's geometry: where each seat sits and where each diver's card lies in the trick ----
+// ---- the table's geometry: the crew along the far edge, one named place per diver on the mat, yours nearest you ----
+// Two rows when the cards stay readable (the crew's places in front of their seats, yours below them), else one row with yours in the middle.
+// Beside your own place are two pockets: left = colour led and last trick, right = buttons. Nothing is ever laid over a place.
 function tableGeo() {
   const T = $('#table'), bd = $('#bd'); if (!T) return null;
-  const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh();
-  const side = !!(bd && bd.classList.contains('side')), small = !side && H < 420, boss = !!(G.boss && G.phase !== 'assign');
-  const drone = G.players.findIndex(p => p.helper);
-  const compact = side || small;
-  const av = side ? 28 : (small ? 28 : 30), jr = Math.min(2, Math.max(1, Math.ceil(G.tasks.length / Math.max(1, G.np))));
-  const row3 = !side && !small && k === 3 && drone < 0 && H >= 470;   // W479: three rivals share one row on top; the trick gets the whole width
-  // R5: a short phone table with 3-4 rivals: every rival in one top row and the trick in two rows under them (each card below its player, yours
-  // centred beneath), so no seat ever sits on the trick and the cards stay big enough to read
-  const line = !side && small && drone < 0 && (k === 3 || k === 4);
-  let wideT = side && W >= 1100, seatW = side ? (wideT ? (W >= 1300 ? 240 : 190) : 132) : (line ? Math.floor((W - 12 - 6 * (k - 1)) / k) : row3 ? Math.min(300, Math.floor((W - 16 - 12) / 3)) : Math.round(Math.min(100, W * .26))), seatH = side ? (wideT ? (W >= 1300 ? 132 : 112) : 76) : (line ? Math.max(84, UI.lineSeatH || 0) : row3 ? (ph ? 150 : 118) : (small ? 100 : 116));
-  // owner 19 Dec: a phone with two rivals plays the trick as one row of big cards (rivals' cards under their seats, yours in the middle);
-  // on a short phone the seats shrink to two lines and the action button moves up between the seats, so the cards get the height
-  const short = ph && document.documentElement.classList.contains('ph-short'), row1 = ph && !side && !line && k === 2 && drone < 0;
-  if (row1) seatH = UI.rowSeatH || (short ? 66 : 100);
-  const y0 = 4 + (boss ? (small || side ? 34 : 40) : 0), bottom = side ? 52 : (line ? 30 : (row1 && short ? 6 : 54));
-  const geo = { W, H, k, side, small, compact, seatW, seatH, av, jr, boss, row3, line, seats: [], slots: [] };
-  const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((side ? Math.min(W * .4, 340) : W - 16) / 7) - 4)), droneW = side ? Math.min(W * .42, 340) : W - 8;
-  geo.dw = dw; geo.droneW = droneW; geo.dh = 44 + Math.round(dw * 1.4) + 14;
-  // trick area
-  let top, zl = 0, zr = W;
-  if (side) { top = y0; zl = seatW + 12; zr = W - seatW - 12; if (drone >= 0) zr = W - droneW - 12; } else top = y0 + (drone >= 0 ? Math.max(seatH, geo.dh) : seatH) + 4;
-  const zoneH = Math.max(80, H - top - bottom), cy = top + zoneH / 2 + (ph && !side && k >= 3 && H < 470 ? 14 : 0), cx = side ? (zl + zr) / 2 : W / 2;
-  let cw = Math.floor(zoneH / (side || (row3 && !ph) ? 3.8 : (row3 ? 3.75 : (k === 2 && ph ? 3.5 : 4.4)))); const cwMax = ph ? (row3 ? 112 : 92) : (W >= 1100 ? 176 : 112);   // G4: phone trick cards bigger, the trick fills the felt
-  const tight = ph && !side && k >= 3 && !row3 && drone < 0;   // G4: short phone, seats on both sides: a tighter diamond so the cards can be bigger
-  if (tight) cw = Math.min(Math.floor((zoneH - 24) / 3.64), Math.floor((W / 2 - seatW - 8) / 1.42));
-  else if (!side && k >= 3 && !row3) cw = Math.min(cw, Math.floor((W / 2 - seatW - 8) / 1.5));
-  if (row3) cw = Math.min(cw, Math.floor((W / 2 - 6) / 1.6));
-  if (side) cw = Math.min(cw, Math.floor((zr - zl) / 4.6));
-  cw = Math.max(30, Math.min(cwMax, cw)); const ch = Math.round(cw * 1.4);
-  geo.pl = side ? zl : ((k >= 3 && !row3 || drone >= 0) ? seatW + 8 : 6); geo.pr = side ? zr : ((k >= 3 && !row3 || drone >= 0) ? W - seatW - 8 : W - 6);
-  geo.cw = cw; geo.ch = ch; geo.cx = cx; geo.cy = cy; geo.top = top; geo.zoneH = zoneH;
-  const rx = Math.round(cw * (side ? 1.5 : (row3 && ph ? 1.1 : (tight ? .92 : 1.05)))), ry = Math.round(ch * (side ? .86 : (row3 ? (ph ? .8 : .84) : (tight ? .8 : 1.0))));
-  geo.rx = rx; geo.ry = ry;
-  geo.tight = tight && !line; const oy = n === 3 && !side ? Math.round(ry * .25) : 0;   // G4: three slots form a triangle; centre it on the pad
-  if (line) {
-    // rows: card, its name label (about 26 px), card; your own label sits in the bottom margin
-    const lcw = Math.max(40, Math.min(cwMax, Math.floor((zoneH - 36) / 2 / 1.4), seatW - 6)), lch = Math.round(lcw * 1.4), gap = Math.max(4, Math.min(12, Math.floor((zoneH - 2 * lch - 28) / 2)));
-    geo.cw = lcw; geo.ch = lch; geo.pl = 6; geo.pr = W - 6;
-    const y1 = Math.round(top + gap + lch / 2), y2 = Math.round(y1 + lch + 28);
-    geo.slots.push([Math.round(W / 2), y2]);
-    for (let i = 0; i < k; i++) geo.slots.push([Math.round(W / 2 + (i - (k - 1) / 2) * (seatW + 6)), y1]);
-    geo.cy = Math.round((y1 + y2) / 2); geo.ry = Math.round((y2 - y1) / 2); geo.rx = Math.round((k - 1) / 2 * (seatW + 6));
-  } else
-  for (let rel = 0; rel < n; rel++) { const th = rel * 2 * Math.PI / n; geo.slots.push([Math.round(cx - Math.sin(th) * rx), Math.round(cy + Math.cos(th) * ry - oy)]); }
-  if (row1) {   // one row: left rival, you, right rival; names sit under the cards (on the card's foot on a short phone)
-    const gap = 8, lab = short ? 8 : 28, pileW = short ? 54 : 0;
-    let rcw = Math.min(104, Math.floor((W - 12 - 2 * gap) / 3), Math.floor((zoneH - lab - 4) / 1.4));
-    if (short) rcw = Math.min(rcw, Math.floor((W / 2 - pileW - gap) / 1.5));
-    rcw = Math.max(30, rcw); const rch = Math.round(rcw * 1.4), y = Math.round(top + (zoneH - lab) / 2);
-    geo.cw = rcw; geo.ch = rch; geo.cy = y; geo.rx = rcw + gap; geo.ry = Math.round(rch / 2); geo.row1 = true; geo.short = short;
-    geo.slots = [[Math.round(W / 2), y], [Math.round(W / 2 - rcw - gap), y], [Math.round(W / 2 + rcw + gap), y]];
+  const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh(), wide = W >= 1000, flat = W > H * 1.9 && H < 420, short = document.documentElement.classList.contains('ph-short');
+  const drone = G.players.findIndex(p => p.helper), from = Math.max(0, viewSeat()), list = seatsClockwise(from), dIdx = list.indexOf(drone);
+  const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0), small = flat || short;
+  const TW = wide ? Math.min(W - 40, 1640) : W;   // the wooden table's width (#tbl)
+  const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((wide ? 520 : W - 16) / 7) - 4)), droneW = Math.min(W - 8, dw * 7 + 60), dh = 58 + Math.round(dw * 1.4) + 14;
+  const stack = dIdx >= 0 && !wide && !flat;      // a phone with the drone: its rows lie across the top, the other diver sits beside the mat
+  const sp = Math.min(TW / k, wide ? (dIdx >= 0 ? 620 : 350) : 1e9), seatW = Math.floor(Math.min(stack ? 104 : sp - 6, wide ? 300 : 190));
+  const key = [G.seed, G.att, W, H, G.phase === 'assign' ? 'a' : 'p', from, short].join(':'); if (!UI.seatH || UI.seatH.key !== key) UI.seatH = { key, h: 0 };
+  const seatH = UI.seatH.h || (small ? 56 : wide ? 150 : 104);
+  const arc = small ? 0 : (wide ? 70 : 22), drop = x => { const d = Math.min(1, Math.abs(x - W / 2) / (TW / 2)); return Math.round(arc * (1 - Math.sqrt(1 - d * d)) / .4); };
+  const seatX = list.map((s, i) => W / 2 + (i - (k - 1) / 2) * sp), seatY = seatX.map(x => y0 + (stack ? 0 : Math.min(arc, drop(x))));
+  const lab = wide ? 30 : 22, gap = wide ? 14 : 6, top = Math.round((stack ? y0 + dh : Math.max(...seatY) + Math.max(seatH, dIdx >= 0 ? dh : 0)) + (wide ? 14 : 8)), zoneH = Math.max(80, H - top - (wide ? 12 : 4));
+  const x0 = stack ? seatW + 8 : (W - TW) / 2, x1 = W - (W - TW) / 2, zw = x1 - x0, cx = (x0 + x1) / 2, cwMax = wide ? 170 : 112;
+  const strip = flat ? 0 : (wide ? 60 : 50), one = Math.floor(Math.min(cwMax, (zoneH - lab - strip - 6) / 1.4, (zw - (flat ? 300 : 12)) / n - (wide ? 40 : 8)));
+  const two = Math.floor(Math.min(cwMax, (zoneH - 2 * lab - gap - (wide ? 40 : 20)) / 2 / 1.4, sp - 10));
+  const rows2 = !stack && !flat && (k >= 3 ? two >= 42 || two >= one : two >= one * .8), cw = Math.max(30, rows2 ? two : one), ch = Math.round(cw * 1.4);
+  const slots = [], pockets = {}; let mat;
+  if (rows2) {
+    const px = sp, pad = wide ? 20 : 10, free = Math.max(0, zoneH - 2 * (ch + lab) - gap - 2 * pad), y1 = Math.round(top + pad + free * .3 + ch / 2), y2 = Math.round(y1 + ch + lab + gap + free * .3);
+    slots.push([Math.round(W / 2), y2]); list.forEach((s, i) => slots.push([Math.round(W / 2 + (i - (k - 1) / 2) * px), y1]));
+    const half = Math.max((k - 1) / 2 * px + cw / 2 + 26, wide ? cw / 2 + 300 : 0), l = Math.max(x0 + 5, W / 2 - half), r = Math.min(x1 - 5, W / 2 + half);
+    mat = { x: l, y: y1 - ch / 2 - pad, w: r - l, h: y2 - y1 + ch + lab + 2 * pad };
+    const py = y2 - ch / 2, a = l + 8, b = W / 2 - cw / 2 - 8; pockets.l = { x: a, y: py, w: b - a, h: ch + lab }; pockets.r = { x: W / 2 + cw / 2 + 8, y: py, w: r - 8 - (W / 2 + cw / 2 + 8), h: ch + lab };
+  } else {
+    const order = Array.from({ length: n }, (_, i) => i), mid = Math.floor(k / 2), g = Math.min(wide ? cw + 60 : cw + 14, (zw - (flat ? 300 : 8)) / n), y = Math.round(top + 4 + ch / 2 + Math.max(0, zoneH - ch - lab - strip - 6) * .35);
+    order.splice(0, 1); order.splice(mid, 0, 0); order.forEach((rel, i) => { slots[rel] = [Math.round(cx + (i - (n - 1) / 2) * g), y]; });
+    const half = Math.min(zw / 2 - 5, n * g / 2 + (flat ? 146 : 14)); mat = { x: cx - half, y: y - ch / 2 - 8, w: 2 * half, h: ch + lab + strip + 12 };
+    const rowL = cx - n * g / 2, rowR = cx + n * g / 2;
+    if (flat) { pockets.l = { x: mat.x + 6, y: y - ch / 2, w: rowL - mat.x - 10, h: ch + lab }; pockets.r = { x: rowR + 4, y: y - ch / 2, w: mat.x + mat.w - rowR - 10, h: ch + lab }; }
+    else { const sy = y + ch / 2 + lab + 2; pockets.l = { x: mat.x + 8, y: sy, w: mat.w * .5 - 12, h: strip - 4 }; pockets.r = { x: mat.x + mat.w * .5, y: sy, w: mat.w * .5 - 8, h: strip - 4 }; }
   }
-  // seats: i = 1..k clockwise from you (left side first, then the top, then the right side)
-  const L = seatW / 2 + 5, R = W - seatW / 2 - 5, mid = cy - seatH / 2 + 8;
-  geo.L = L; geo.R = R; geo.mid = mid; geo.y0 = y0;
-  return geo;
-}
-// seat anchors for the seat list (clockwise from `from`)
-function seatSpots(geo, list) {
-  const { W, k, side, seatW, seatH, cy, y0, L, R, mid } = geo, out = [], droneIdx = list.findIndex(s => G.players[s].helper);
-  const sp = (x, y, w) => ({ x: Math.round(x), y: Math.round(y), w: w || seatW });
-  if (side) {
-    const dW = geo.droneW; const colL = [], colR = [];
-    if (droneIdx >= 0) { list.forEach((s, i) => { if (i === droneIdx) colR.push(s); else colL.push(s); }); }
-    else { const half = Math.ceil(list.length / 2); list.forEach((s, i) => { if (i < half) colL.push(s); else colR.push(s); }); }
-    const put = (col, x, w, up) => { const m = col.length, order = up ? col.slice().reverse() : col; order.forEach((s, j) => { const h0 = G.players[s].helper ? geo.dh : seatH, gap = 6; const tot = m * h0 + (m - 1) * gap, y = cy - tot / 2 + j * (h0 + gap); out[list.indexOf(s)] = sp(x, Math.max(2, Math.min(geo.H - h0 - 2, y)), w); }); };
-    put(colL, seatW / 2 + 3, seatW, true);   // bottom to top: the seat next to you (clockwise) is the lowest
-    put(colR, geo.W - (droneIdx >= 0 ? dW / 2 + 4 : seatW / 2 + 3), droneIdx >= 0 ? dW : seatW, false);
-    // owner 19 Dec: on a PC table with two rivals each rival sits right beside the card they play, not in the far corner
-    if (droneIdx < 0 && list.length === 2 && geo.W >= 1000 && geo.slots.length === 3) {
-      [[0, geo.slots[1], -1], [1, geo.slots[2], 1]].forEach(([i, sl, d]) => { const x = sl[0] + d * (geo.cw / 2 + 28 + seatW / 2); out[i] = sp(Math.max(seatW / 2 + 16, Math.min(geo.W - seatW / 2 - 16, x)), Math.max(2, sl[1] - seatH / 2 + 10), seatW); });
-    }
-    return out;
-  }
-  const kk = list.length;
-  if (droneIdx >= 0) {
-    list.forEach((s, i) => { if (i === droneIdx) out[i] = sp(W / 2, y0, W - 8); else out[i] = sp(i < droneIdx ? L : R, mid, seatW); });
-    return out;
-  }
-  if (geo.line) { list.forEach((s2, i) => { out[i] = sp(W / 2 + (i - (kk - 1) / 2) * (seatW + 6), y0, seatW); }); return out; }
-  if (geo.row3) { list.forEach((s2, i) => { out[i] = sp(W / 2 + (i - 1) * (seatW + 8), y0, seatW); }); return out; }
-  if (kk === 2) { out[0] = sp(W * .24, y0); out[1] = sp(W * .76, y0); }
-  else if (kk === 3) { out[0] = sp(L, mid); out[1] = sp(W / 2, y0); out[2] = sp(R, mid); }
-  else { out[0] = sp(L, mid + 18); out[1] = sp(W * .31, y0); out[2] = sp(W * .69, y0); out[3] = sp(R, mid + 18); }
-  return out;
+  const seats = list.map((s, i) => { const d = i === dIdx;
+    if (stack) return d ? { x: W / 2, y: y0, w: W - 8 } : { x: seatW / 2 + 4, y: top, w: seatW };
+    return { x: Math.round(seatX[i]), y: seatY[i], w: d ? Math.min(droneW, Math.floor(sp - 8)) : seatW }; });
+  return { W, H, k, TW, wide, flat, stack, seatW, seatH, list, seats, slots, pockets, mat, rows2, cw, ch, cx, cy: top + zoneH / 2, top, zoneH, dw, pl: x0 + 6, pr: x1 - 6, arc, y0 };
 }
 function renderOpp(v) {
   const box = $('#opp'); box.innerHTML = ''; if (!G) return;
   const geo = UI.geo; if (!geo) return;
-  const act = G.phase === 'play' && G.trick ? G.trick.turn : actorSeat(), mk = seatMarks();
-  const from = v >= 0 ? v : 0, list = seatsClockwise(from), spots = seatSpots(geo, list);
+  const act = UI.now ? UI.now.s : G.phase === 'play' && G.trick ? G.trick.turn : actorSeat(), mk = seatMarks();
+  const list = geo.list, spots = geo.seats;
   list.forEach((s, i) => {
     const el = seatEl(s, act, mk), sp = spots[i]; if (!sp) return;
     el.style.left = (sp.x - sp.w / 2) + 'px'; el.style.top = sp.y + 'px'; el.style.width = sp.w + 'px';
@@ -226,7 +177,8 @@ function renderFelt(v) {
   if (!pool.hidden) {
     const mv = myMoves(), mineTurn = iMustAct() && assign && !UI.busy, free = G.tasks.filter(t => t.owner < 0).length;
     const pw = Math.max(120, geo.pr - geo.pl);
-    pool.style.left = geo.pl + 'px'; pool.style.right = 'auto'; pool.style.width = pw + 'px'; pool.style.top = geo.top + 'px'; pool.style.height = geo.zoneH + 'px';
+    pool.style.left = geo.pl + 'px'; pool.style.right = 'auto'; pool.style.width = pw + 'px'; pool.style.top = geo.top + 'px'; pool.style.height = geo.zoneH - (myMoves().some(m => m.t !== 'take') ? 60 : 0) + 'px';   // room for Pass / Done under the cards
+
     const cols = free <= 1 ? 1 : (pw < 260 ? 2 : (free <= 4 ? 2 : 3)), tw = Math.max(86, Math.min(pw >= 700 ? 230 : (free <= 2 ? 300 : 150), Math.floor((pw - 4 - 8 * (cols - 1)) / cols)));
     pool.classList.toggle('few', free <= 2);   // W764: one or two jobs left: big cards fill the centre instead of one chip on empty water
     G.tasks.forEach((t, i) => {
@@ -243,46 +195,39 @@ function renderFelt(v) {
     return renderLead(lead, pile, v);
   }
   { let tp = $('#tpad'); if (!tp) { tp = h('div#tpad', { 'aria-hidden': 'true' }); felt.insertBefore(tp, felt.firstChild); }
-    tp.hidden = slots.hidden; tp.style.visibility = PX && PX.on ? 'hidden' : '';   /* the Pixi table paints the same pad at this rect (pxDrawFelt) */
-    if (!tp.hidden) { const pw = Math.min(geo.W - 8, 2 * (geo.rx || geo.cw) + geo.cw + 44), ph2 = Math.min(geo.zoneH + 20, 2 * (geo.ry || geo.ch) + geo.ch + 64);
-      Object.assign(tp.style, { left: geo.cx + 'px', top: (geo.cy + 10) + 'px', width: pw + 'px', height: ph2 + 'px' }); } }
-  const n = G.np, shown = playsShown(), act = G.phase === 'play' && G.trick && !UI.fz ? G.trick.turn : -1;
+    tp.hidden = slots.hidden; tp.style.visibility = PX && PX.on ? 'hidden' : '';   /* the Pixi table paints the same mat at this rect (pxDrawFelt) */
+    const m = geo.mat; Object.assign(tp.style, { left: m.x + 'px', top: m.y + 'px', width: m.w + 'px', height: m.h + 'px' }); }
+  const n = G.np, shown = playsShown(), act = G.phase === 'play' && G.trick && !UI.fz && !UI.now ? G.trick.turn : -1;
   const winS = UI.fz && UI.fz.winner != null && UI.fz.win ? UI.fz.winner : -1;
   felt.style.setProperty('--cw', geo.cw + 'px');
   for (let rel = 0; rel < n; rel++) {
     const s = (from + rel) % n, [x, y] = geo.slots[rel];
     const slot = h('div.tslot' + (act === s ? '.turn' : '') + (winS === s ? '.winner' : ''), { 'data-seat': s, style: 'left:' + x + 'px;top:' + y + 'px;width:' + geo.cw + 'px;height:' + geo.ch + 'px' });
     const pl = shown.find(p => p.s === s);
-    if (!pl && !isPh()) slot.append(h('span.pln.empty', pname(s)));   // PC: every place at the table is visible and named before anyone plays
+    if (!pl) slot.append(h('span.pln.empty', pname(s)));   // every place on the mat is named before anyone plays
     if (pl) { const tc = h('div.tc', { 'data-px': 'card', 'data-id': pl.c, 'data-pk': 't:' + pl.c, 'data-seat': s, role: 'img', 'aria-label': pname(s) + ' played ' + cname(pl.c) }); tc.append(cardN(pl.c, 80)); slot.append(tc); if (winS !== s) slot.append(h('span.pln', pname(s))); }
     if (winS === s) { const lan = UI.fz.plays.some(p => p.s === s && suitOf(p.c) === 4); slot.append(h('span.wtag', pname(s) === 'You' ? 'You win!' : pname(s) + ' wins', lan ? h('i', '★') : null)); }
     slots.append(slot);
   }
-  { const w = slots.querySelector('.wtag');   // seats close together (3 divers on a phone): the winner tag moves above its card rather than over a name
-    if (w) { const r = w.getBoundingClientRect(); if ([...slots.querySelectorAll('.pln')].some(e => { const q = e.getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; })) w.classList.add('up'); } }
   renderLead(lead, pile, v);
 }
 function renderLead(lead, pile, v) {
-  const geo = UI.geo;
-  lead.style.left = (geo ? geo.cx : 0) + 'px'; lead.style.top = (geo ? geo.cy : 0) + 'px';
-  if (geo && geo.row1) { lead.style.left = geo.cx + 'px'; lead.style.top = Math.max(14, geo.cy - geo.ch / 2 - 16) + 'px'; }
-  if (geo && geo.line) { lead.style.left = Math.round(Math.max(48, geo.slots[0][0] - geo.cw * 1.25)) + 'px'; lead.style.top = geo.slots[0][1] + 'px'; }   // R5 line layout: beside your slot
-  if (geo && geo.tight) { const tp = $('#tpad'), r = tp && tp.style.width ? { w: parseFloat(tp.style.width), h: parseFloat(tp.style.height) } : null;   // G4: no room in the middle: the colour led sits in the pad's top-left corner
-    if (r) { lead.style.left = Math.round((geo.cx - r.w / 2 + 22 + geo.cx - geo.cw / 2) / 2) + 'px'; lead.style.top = Math.round(geo.cy + 10 - r.h / 2 + 34) + 'px'; } }
-  lead.classList.toggle('tight', !!(geo && geo.tight));
-  if (G.phase === 'play' && G.trick && G.trick.plays.length) { const ls = G.trick.ls; lead.append(h('span', { html: KIT.emblemSVG(ls, 26) }), h('span', ls === 4 ? 'Lanterns (trump)' : D.suits[ls].name)); lead.classList.add('on'); }
+  const L = UI.geo && UI.geo.pockets.l; if (!L) return; const box = (e, y, hh) => Object.assign(e.style, { left: L.x + 'px', top: y + 'px', width: L.w + 'px', height: hh + 'px' });
+  const row = L.h < 80; if (row) { box(lead, L.y, L.h); box(pile, L.y, L.h); } else { box(lead, L.y, L.h / 2); box(pile, L.y + L.h / 2, L.h / 2); }
+  lead.classList.toggle('row', row); pile.classList.toggle('row', row);
+  const pls = playsShown(); if (pls.length && (UI.fz || G.phase === 'play')) { const ls = UI.fz ? suitOf(pls[0].c) : G.trick.ls; lead.append(h('span', { html: KIT.emblemSVG(ls, 26) }), h('span', ls === 4 ? 'Lanterns' : D.suits[ls].name)); lead.classList.add('on'); }
   else lead.classList.remove('on');
-  if (G.tricks.length) pile.append(h('button.pbtn', { type: 'button', 'data-a': 'last', 'aria-label': 'Last trick' }, h('span', { html: KIT.iconSVG('book', 20) }), h('span', 'Last')));
+  if (G.tricks.length && !UI.fz && !UI.now) pile.append(h('button.pbtn', { type: 'button', 'data-a': 'last', 'aria-label': 'Last trick' }, h('span', { html: KIT.iconSVG('book', 20) }), h('span', 'Last')));
 }
 // ---- my seat and my jobs ----
 function renderMine(v) {
   const box = $('#mine'); box.innerHTML = ''; if (!G) return;
-  const s = v >= 0 ? v : 0, p = G.players[s], act = (G.phase === 'play' && G.trick ? G.trick.turn : actorSeat()), cm = s === G.cap, mk = seatMarks();
+  const s = v >= 0 ? v : 0, p = G.players[s], act = UI.now ? UI.now.s : (G.phase === 'play' && G.trick ? G.trick.turn : actorSeat()), cm = s === G.cap, mk = seatMarks();
   const me = h('button.me' + (act === s ? '.act' : '') + (mk.vote.has(s) ? '.glow' : '') + (mk.pend.has(s) ? '.pend' : '') + (mk.ready.has(s) && G.phase === 'pass' ? '.rdy' : ''), { type: 'button', 'data-a': 'seat', 'data-seat': s, 'aria-label': 'Your seat' });
-  const av = h('span.av', { html: avatarS(s, 80), 'data-key': 'seat' + s }); if (cm) av.append(h('span.cm', { html: cmdHTML(18) }));
-  me.append(av, h('span.who', h('span.nm', v >= 0 && (UI.mode !== 'hot' && !NET.on) ? 'You' : p.name), h('span.bdgs', h('span.bdg.t', { html: TRICK_ICO + '<b>' + tricksWon()[s] + '</b><span class="bl">' + (tricksWon()[s] === 1 ? 'trick' : 'tricks') + '</span>', title: tricksWon()[s] + ' tricks won' }))));
+  const av = h('span.av', { 'data-key': 'seat' + s }, h('span.face', { html: avatarS(s, 80) })); if (cm) av.append(h('span.cm', { html: cmdHTML(20), title: 'Captain' }));
+  me.append(av, h('span.nm', v >= 0 && (UI.mode !== 'hot' && !NET.on) ? 'You' : p.name), pileEl(tricksWon()[s]));
   box.append(me);
-  if (!p.helper && G.comm !== 'narc') box.append(h('span.sigst' + (p.pingUsed || G.comm === 'none' ? '.used' : ''), { title: 'Your signal token' }, h('span.tok', { html: KIT.pingSVG({ size: 22, spent: false }) }), h('span.sgt', G.comm === 'none' ? 'No signals' : p.pingUsed ? 'Signal used' : 'Signal ready')));
+  if (!p.helper && G.comm !== 'narc') box.append(h('span.sigst' + (p.pingUsed || G.comm === 'none' ? '.used' : ''), { title: 'Your signal token' }, h('span.tok', { html: KIT.pingSVG({ size: 22, spent: false }) }), h('span.sgt', isPh() ? (G.comm === 'none' ? 'None' : p.pingUsed ? 'Used' : 'Ready') : (G.comm === 'none' ? 'No signals' : p.pingUsed ? 'Signal used' : 'Signal ready'))));
   if (G.comm === 'narc') box.append(h('span.pbtn.pool', { html: KIT.pingSVG({ size: 22 }) + '<b>' + G.pool + '</b>' }));
   const mj = h('div.mjobs'); const js = jobs(s);
   js.forEach(i => mj.append(jobChip(i, { me: true })));
@@ -352,7 +297,7 @@ function renderHand(v) {
   const rows = tight ? (n > 1 && pitchFor(n) < need && n >= 7 ? 2 : 1) : (!fit1 && tall && n >= 4 ? 2 : 1), per = rows === 2 ? Math.ceil(n / 2) : n;
   const sc = tight ? 1 : rows === 2 ? (innerHeight < 700 ? .72 : innerHeight < 800 ? .8 : innerHeight < 900 ? .9 : 1) : !fit1 ? Math.max(.6, (W + 4) / (n * (hw + 4))) : 1, cw = hw * sc;
   const pitch = per > 1 ? Math.min(maxP * sc, (W - cw) / (per - 1)) : 0;
-  const rowStep = tight ? Math.round(ch * .78) : Math.round(ch * sc) + 6, padTop = document.documentElement.classList.contains('ph-short') ? 14 : 20;
+  const rowStep = tight ? Math.round(ch * .78) : Math.round(ch * sc) + 6, padTop = isPh() ? 14 : 20;
   box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', (tight ? rowStep : Math.round(ch) + 2) + 'px');
   box.style.height = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + (isPh() ? 4 : 16)) + 'px';   // PC: cards end 16 px above the screen edge box.style.minHeight = box.style.height;
   btns.forEach((b, i) => {
@@ -375,6 +320,7 @@ function actModel(v) {
   if (lesOn && ph === 'over') return M;   // the lesson card is about to say how it went; no stale 'Dive complete!' above it
   if (ph === 'over') { M.p = G.result && G.result.ok ? 'Dive complete!' : 'The dive failed.'; if (UI.mode !== 'tutorial' && !lesOn) btn('Result', 'result'); return M; }
   if (hotSeat() && UI.holder < 0 && ph !== 'distress') { M.p = 'Pass the device on.'; return M; }
+  if (UI.now) { M.p = (UI.now.s === v && !hotSeat() ? 'You play ' : pname(UI.now.s) + ' plays ') + cname(UI.now.c) + '.'; if (UI.now.s !== v) skipBtn(btn); return M; }   // the card that is on its way or has just landed
   switch (ph) {
     case 'assign': {
       const A = G.as;
@@ -434,12 +380,14 @@ function actModel(v) {
           if (UI.ab) { M.p = 'Every card breaks a ' + (UI.ab.job >= 0 ? 'job.' : 'rule.'); M.warn = 1; } }
         if (sig && !helper) { if (!UI.ab) M.p = 'Lead, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
       } else if (preWait()) { M.cls = 'mine'; M.p = 'Signal now, or tap Ready.'; btn('Signal', 'signal', { cls: 'alt' }); btn('Ready', 'ready', { cls: 'go' }); }
-      else { M.p = who ? who + (G.players[turn].ai ? ' is thinking…' : ' to play.') : ''; if (sig) btn('Signal', 'signal', { cls: 'alt' }); }
+      else { M.p = who ? who + (G.players[turn].ai ? ' is playing.' : ' to play.') : ''; if (sig) btn('Signal', 'signal', { cls: 'alt' }); else skipBtn(btn); }
       return M;
     }
   }
   return M;
 }
+// rivals still to come in this trick: one tap plays them out at once
+function skipBtn(btn) { if (ANIM && AIDELAY > 150 && !UI.skip && UI.mode !== 'tutorial' && !watching() && !NET.on && !(window.GXST && GXST.active()) && G.phase === 'play' && !UI.fz && G.players[G.trick.turn].ai) btn('Skip to my turn', 'skip', { cls: 'alt' }); }
 function renderActs(v) {
   const pr = $('#prompt'), ac = $('#acts'); if (!pr || !ac) return;
   const M = actModel(v); pr.className = (M.cls || '') + (M.warn ? ' warn' : '');
@@ -447,7 +395,8 @@ function renderActs(v) {
   if (UI.hold) M.p = UI.hold;
   pr.textContent = M.p || '';
   const tr = $('#table'); if (tr) tr.classList.toggle('myturn', M.cls === 'mine');
-  { const pl = $('#pile'); ac.classList.toggle('wide', !(G.phase === 'play' && iMustAct() && !UI.busy ) && !(pl && pl.childNodes.length)); }
+  const geo = UI.geo, inTrick = G.phase === 'play' && geo, R = inTrick ? geo.pockets.r : null;
+  ac.classList.toggle('pocket', !!R); Object.assign(ac.style, R ? { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px', bottom: 'auto', right: 'auto' } : { left: '', top: '', width: '', height: '', bottom: '', right: '' });
   ac.classList.toggle('many', M.acts.length > 5); ac.innerHTML = '';
   M.acts.forEach(a => { const b = h('button.btn' + (a.cls ? '.' + a.cls : '') + (a.dis ? '.dis' : ''), { type: 'button', 'data-a': a.a, disabled: a.dis ? true : null }, a.label); for (const k of ['c', 'i', 'n', 'f', 'on', 'dir']) if (a[k] !== undefined) b.dataset[k] = a[k]; ac.append(b); });
 }
@@ -458,17 +407,9 @@ function render() {
   const v = viewSeat();
   if (UI.pingSel && !canSigNow(v)) { UI.pingSel = false; UI.sel = -1; }
   renderBar(); renderMine(v); renderHand(v);
-  UI.geo = tableGeo(); if (UI.geo) { const r = document.documentElement.style; r.setProperty('--cw', UI.geo.cw + 'px'); r.setProperty('--dw', UI.geo.dw + 'px'); r.setProperty('--av', UI.geo.av + 'px'); r.setProperty('--seatw', UI.geo.seatW + 'px'); r.setProperty('--ch', UI.geo.ch + 'px'); }
-  renderOpp(v);
-  if (UI.geo && UI.geo.row1) {   // row layout: reserve the seats' real height
-    const hs = Array.from(document.querySelectorAll('#opp .seat')).map(e => e.offsetHeight), mh = hs.length ? Math.max(...hs) : 0;
-    if (mh && Math.abs(mh - UI.geo.seatH) > 2) { UI.rowSeatH = mh; UI.geo = tableGeo(); const r = document.documentElement.style; r.setProperty('--cw', UI.geo.cw + 'px'); r.setProperty('--ch', UI.geo.ch + 'px'); renderOpp(v); }
-  }
-  if (UI.geo && UI.geo.line) {   // the line layout needs the real seat height (names, job chips and signal chips can wrap): measure and lay out again once
-    const hs = Array.from(document.querySelectorAll('#opp .seat')).map(e => e.offsetHeight), mh = hs.length ? Math.max(...hs) : 0;
-    if (mh > UI.geo.seatH + 1 || (mh && mh < UI.geo.seatH - 8 && mh >= 84)) { UI.lineSeatH = mh; UI.geo = tableGeo(); const r = document.documentElement.style; r.setProperty('--cw', UI.geo.cw + 'px'); r.setProperty('--ch', UI.geo.ch + 'px'); r.setProperty('--seatw', UI.geo.seatW + 'px'); renderOpp(v); }
-  }
-  { const tb = $('#table'); if (tb) { tb.classList.toggle('row1', !!(UI.geo && UI.geo.row1)); tb.classList.toggle('row1s', !!(UI.geo && UI.geo.row1 && UI.geo.short)); } }
+  const place = () => { UI.geo = tableGeo(); if (!UI.geo) return; const r = document.documentElement.style, g = UI.geo; r.setProperty('--cw', g.cw + 'px'); r.setProperty('--ch', g.ch + 'px'); r.setProperty('--dw', g.dw + 'px'); r.setProperty('--tw', g.TW + 'px'); $('#table').classList.toggle('flat', g.flat); $('#table').classList.toggle('k4', g.k === 4 && !g.wide); $('#bd').classList.toggle('drone', g.stack); renderOpp(v); };
+  place();
+  { const mh = Math.max(0, ...Array.from(document.querySelectorAll('#opp .seat:not(.drone)')).map(e => e.offsetHeight)); if (UI.geo && mh > UI.seatH.h) { UI.seatH.h = mh; place(); } }   // seats with two-line jobs: measure once; the height never shrinks in a dive, so the mat never moves
   renderFelt(v); try { bossBar(); } catch (e) { console.error(e); }
   renderActs(v);
   try { placeFinger(); } catch (e) { console.error(e); }

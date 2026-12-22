@@ -15,7 +15,7 @@ function missionFrom(opt) {
 }
 function resetUI(mode, cfg) {
   clearTimeout(UI.tm); UI.seq++; UI.rq = [];
-  { const e = document.getElementById('rstep'); if (e) e.remove(); } Object.assign(UI, { started: true, rstep: null, preReady: false, mode, cfg, holder: -1, sel: -1, job: -1, pingSel: false, giveSel: -1, pop: null, cards: [], fz: null, busy: false, over: null, overShown: false, enter: 'deal', hint: null, why: '', predN: -1, tip: null, evN: G.evN, clockLeft: G.clock || null, timerAt: 0, fingerOn: mode !== 'ai' && mode !== 'tutorial' && (+lsGet('ld_finger') || 0) < 3, holdJobs: null });
+  { const e = document.getElementById('rstep'); if (e) e.remove(); } Object.assign(UI, { started: true, rstep: null, preReady: false, mode, cfg, holder: -1, sel: -1, job: -1, pingSel: false, giveSel: -1, pop: null, cards: [], fz: null, busy: false, over: null, overShown: false, enter: 'deal', now: null, want: null, skip: false, hint: null, why: '', predN: -1, tip: null, evN: G.evN, clockLeft: G.clock || null, timerAt: 0, fingerOn: mode !== 'ai' && mode !== 'tutorial' && (+lsGet('ld_finger') || 0) < 3, holdJobs: null });
   const st = $('#start'); if (st) st.hidden = true; const rs = $('#rs'); if (rs) { rs.hidden = true; rs.innerHTML = ''; } const pa = $('#pass'); if (pa) { pa.hidden = true; pa.innerHTML = ''; }
   try { GX.close(); } catch (e) { } closePop(); const pc = $('#pc'); if (pc) { pc.hidden = true; pc.innerHTML = ''; }
 }
@@ -59,7 +59,7 @@ function nextAttempt(same) {
   LD.nextAttempt(G, { same: !fresh });
   const keep = { mode: UI.mode, cfg: UI.cfg };
   clearTimeout(UI.tm); UI.seq++; UI.rq = [];
-  Object.assign(UI, { preReady: false, holder: -1, sel: -1, job: -1, pingSel: false, giveSel: -1, pop: null, cards: [], fz: null, busy: false, over: null, overShown: false, enter: 'deal', hint: null, predN: -1, tip: null, evN: G.evN, clockLeft: G.clock || null, timerAt: 0 });
+  Object.assign(UI, { preReady: false, holder: -1, sel: -1, job: -1, pingSel: false, giveSel: -1, pop: null, cards: [], fz: null, busy: false, over: null, overShown: false, enter: 'deal', now: null, want: null, skip: false, hint: null, predN: -1, tip: null, evN: G.evN, clockLeft: G.clock || null, timerAt: 0 });
   const rs = $('#rs'); if (rs) { rs.hidden = true; rs.innerHTML = ''; } UI.rsOpen = false;
   closePop(); render(); sndMusic(); autosave(); if (NET.on && isHost()) netPush(true); schedule();
 }
@@ -89,6 +89,7 @@ function schedule() {
     const d = AIDELAY <= 0 ? 0 : Math.round(AIDELAY * (.08 + .14 * Math.random()));
     const tok = UI.seq; UI.tm = setTimeout(() => { if (tok === UI.seq) aiTurn(); }, d); return;
   }
+  if (iMustAct()) UI.skip = false;
   if (hotSeat()) hotNext();
   try { coachCheck(); } catch (e) { console.error(e); }
 }
@@ -125,7 +126,9 @@ function doMove(mv) {
 }
 function pickMove(pred) { return myMoves().find(pred); }
 function tapHand(id) {
-  if (!canAct()) { if (G && !isOver() && !UI.busy) toast('Wait for your turn.'); else { const el = document.querySelector('#hand .hc[data-id="' + id + '"]'); if (el) { el.classList.add('nudge'); setTimeout(() => el.classList.remove('nudge'), 350); } } return; }
+  if (!canAct()) {
+    if (G && UI.busy && UI.now && !UI.fz && G.phase === 'play' && iMustAct() && !G.players[G.trick.turn].helper && LD.playable(G, G.trick.turn).includes(id)) { UI.fastT = true; UI.want = id; return; }   // tapped while the last rival card still rests: it plays as soon as that is done
+    if (G && !isOver() && !UI.busy) toast('Wait for your turn.'); else { const el = document.querySelector('#hand .hc[data-id="' + id + '"]'); if (el) { el.classList.add('nudge'); setTimeout(() => el.classList.remove('nudge'), 350); } } return; }
   const v = viewSeat(), ph = G.phase;
   if (UI.pingSel) { const ok = pingSpots(v).has(id); if (!ok) { snd('error'); toast('Pick your highest, lowest or only card of a colour.'); return; } if (tutOn() && !GXT.act({ type: 'tap', what: 'pingsel', c: id })) return; UI.sel = UI.sel === id ? -1 : id; snd('click'); render(); return; }
   if (ph === 'pass') { const m = myMoves().find(x => x.t === 'give' && x.c === id); if (!m) { snd('error'); toast('You cannot pass Lanterns.'); return; } UI.giveSel = id; doMove(m); return; }
@@ -251,36 +254,39 @@ async function playEvs(evs) {
     if (pg.length) { snd('ping'); UI.pxPing = pg[0].seat; }
     if (sw) { snd('pass'); try { animatePass(); } catch (e) { } }
     if (take.length) snd('take');
+    if (pls.length) UI.now = { s: pls[pls.length - 1].seat, c: pls[pls.length - 1].c };
     if (tr) {
       UI.holdJobs = new Set(jb.map(j => j.i));      // the stamps land only after the cards have been swept
       UI.fz = { plays: tr.plays.map(p => ({ s: p.s, c: p.c })), winner: tr.w, win: false };
-      render(); flyIn(pls); await wait(ANIM ? 320 : 0); if (tok !== UI.seq) return;
+      render(); flyIn(pls); await wait(900); if (tok !== UI.seq) return;
+      UI.now = null; UI.skip = false;
       UI.fz.win = true; render(); snd('trick');
       try { const me = viewSeat(), wn = tr.w === me ? 'You win' : pname(tr.w) + ' wins', wcs = suitOf(tr.wc); cap(wn + ' the trick with ' + cname(tr.wc), 'good', wcs === 4 ? 'The Lantern beats every colour.' : (tr.plays.some(p => suitOf(p.c) === 4) ? '' : 'Highest card of the led colour wins.')); } catch (e) { }
       // the finished trick stays until the player taps; Menu speed "Fast" (and watching) runs on by itself
-      if (ANIM && AIDELAY > 150 && !watching() && UI.mode !== 'tutorial') await tapOn(tok, tr.w === viewSeat() ? 'You win the trick.' : pname(tr.w) + ' wins the trick.'); else await wait(ANIM ? (UI.mode === 'tutorial' ? 2400 : 850) : 0);
+      if (ANIM && AIDELAY > 150 && !watching() && UI.mode !== 'tutorial') await tapOn(tok, 'Trick to ' + (tr.w === viewSeat() ? 'you' : pname(tr.w)) + '.' + (jb.some(j => j.st < 0) ? ' A job broke.' : jb.some(j => j.st > 0) ? ' Job done!' : '')); else await wait(ANIM ? (UI.mode === 'tutorial' ? 2400 : 850) : 0);
       if (tok !== UI.seq) return;
       await tutHoldWait(); if (tok !== UI.seq) return;
       await sweepTo(tr.w); if (tok !== UI.seq) return;
       UI.pxExit = { seat: tr.w }; UI.fz = null; render(); floatAt(tr.w, '+1 trick', 'plus'); await wait(200); if (tok !== UI.seq) return;
       UI.holdJobs = null; if (jb.length) { render(); jobBeat(jb); for (const j of jb) { if (j.st > 0) snd('done'); else if (j.st < 0) snd('fail'); } try { const j = jb.find(x => x.st < 0) || jb[0], d = TASKS[G.tasks[j.i].id], who = G.tasks[j.i].owner; cap((j.st > 0 ? 'Job done: ' : 'Job broken: ') + d.s, j.st > 0 ? 'good' : 'bad', (who === viewSeat() ? 'Your job' : pname(who) + '\'s job') + (j.st < 0 ? ' - the crew must dive again.' : ' - one step closer.')); } catch (e) { } await wait(UI.mode === 'tutorial' ? 1300 : 900); if (tok !== UI.seq) return; }
     } else {
-      render(); flyIn(pls); flyJobs(flights); await wait(pls.length ? (pls.some(p => p.s !== viewSeat()) ? (UI.mode === 'tutorial' ? 1200 : 340) : 220) : (take.length ? 460 : 220)); if (tok !== UI.seq) return;
+      render(); flyIn(pls); flyJobs(flights); await wait(pls.length ? (pls.some(p => p.s !== viewSeat()) ? 2000 : 480) : (take.length ? 460 : 220)); if (tok !== UI.seq) return;
       if (jb.length) { jobBeat(jb); for (const j of jb) { if (j.st > 0) snd('done'); else if (j.st < 0) snd('fail'); } await wait(500); if (tok !== UI.seq) return; }
     }
-  } catch (e) { console.error(e); UI.fz = null; }
-  UI.busy = false; UI.fz = null; UI.holdJobs = null; UI.fastT = false;
+  } catch (e) { console.error(e); UI.fz = null; UI.now = null; }
+  UI.busy = false; UI.fz = null; UI.now = null; UI.holdJobs = null; UI.fastT = false;
   try { render(); } catch (e) { console.error(e); }
   if (G && G.phase === 'over') { schedule(); drainQ(); return; }
   schedule(); drainQ(); if (NET.on && isHost()) netPush(true);
+  if (UI.want != null) { const w = UI.want; UI.want = null; if (canAct() && iMustAct() && G.phase === 'play') tapHand(w); }
 }
 // "Tap to go on": a tap anywhere continues and does nothing else; the top bar and the lesson card keep working
 function tapOn(tok, line) {
   return new Promise(res => {
-    const b = h('button#tapon', { type: 'button' }, 'Tap to go on'); $('#table').appendChild(b);
+    const b = h('button#tapon', { type: 'button' }, 'Tap to go on'); $('#table').appendChild(b); { const R = UI.geo && UI.geo.pockets.r; if (R) Object.assign(b.style, { left: R.x + R.w / 2 + 'px', top: R.y + R.h / 2 + 'px' }); }
     UI.hold = line; const pr = $('#prompt'); if (pr) pr.textContent = line;
     const off = e => !e.target.closest || !e.target.closest('.gx-bar, .gxst-card, .gxdev-btn');
-    const done = () => { UI.hold = null; clearInterval(iv); document.removeEventListener('click', tap, true); b.remove(); res(); };
+    const done = () => { UI.hold = null; UI.fastT = false; clearInterval(iv); document.removeEventListener('click', tap, true); b.remove(); res(); };
     const tap = e => { if (!off(e)) return; e.preventDefault(); e.stopPropagation(); done(); };
     const iv = setInterval(() => { if (tok !== UI.seq) done(); }, 100);   // a new game or lesson started
     document.addEventListener('click', tap, true);
@@ -292,14 +298,14 @@ function seatC(s) {
   const el = s === viewSeat() ? document.querySelector('#mine .me') : document.querySelector('#opp [data-key="seat' + s + '"]') || document.querySelector('#opp .seat[data-seat="' + s + '"]');
   if (!el) return null; const r = el.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
 }
-// a played card travels from its diver's seat to its slot in the trick (~260 ms); your own cards come from your hand
+// a played card travels from its diver's seat to its slot in the trick (0.5 s); your own cards come from your hand
 function flyIn(pls) {
   if (!flyOK() || !pls || !pls.length) return;
   for (const p of pls) {
     const el = document.querySelector('#slots .tslot[data-seat="' + p.seat + '"] .tc'); if (!el) continue;
     let a = null; if (p.seat === viewSeat()) { const hr = $('#hand') && $('#hand').getBoundingClientRect(); if (hr) a = { x: hr.left + hr.width / 2, y: hr.top + 30 }; } else a = seatC(p.seat);
     if (!a) continue; const r = el.getBoundingClientRect(), dx = Math.round(a.x - r.left - r.width / 2), dy = Math.round(a.y - r.top - r.height / 2);
-    el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.45) rotate(' + (dx < 0 ? -10 : 10) + 'deg)', opacity: .5 }, { transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.45) rotate(' + (dx < 0 ? -10 : 10) + 'deg)', opacity: .5 }, { transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.2,.8,.3,1)' });
   }
 }
 // the won trick's cards sweep together into the winner's seat
