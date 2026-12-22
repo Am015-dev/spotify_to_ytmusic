@@ -5,9 +5,9 @@ function anyBox() { return !!(G && G.box && Object.keys(G.box).length); }
 var GPIC = { bld: 'tile-bld-inn-v2', kmc: 'tile-mine-v2', ps: 'tile-barge-v2', hall: 'tile-bld-hall-v2', load: 'goods-1', sell: 'goods-3', lane: 'tile-back', dbl: 'fruit-1', sil: 'token-silver' };
 function gainPic(g) {   /* a reward as a small picture; its words stand beside it or in its card */
   if (g === 'wk') return h('i.gpic', { html: MEEPLE }); if (g === 'die') return h('i.gpic.gd', { text: '?' }); if (g === 'white') return h('i.gpic.gd.w', { text: G ? G.white : '' }); if (g === 'vp') return h('i.gpic.gv', { text: '+4' });
-  return h('i.gpic' + (g === 'sell' ? '.sold' : ''), { style: 'background-image:url(media/' + GPIC[g] + '.webp)' });
+  return h('i.gpic' + (g === 'sell' ? '.sold' : ''), { style: 'background-image:' + picUrl(GPIC[g]) });
 }
-function crestEl(no, sz) { return h('i.crst', { style: 'width:' + sz + 'px;height:' + sz + 'px;background-image:url(media/crest-' + no + '.webp)' }); }
+function crestEl(no, sz) { return h('i.crst', { style: 'width:' + sz + 'px;height:' + sz + 'px;background-image:' + picUrl('crest-' + no) }); }
 function crestCard(no, acts, note) { var c = VB.CRESTS[no]; card(c[1], [h('div.tbig', {}, [crestEl(no, 104), h('div', {}, [h('h2', { text: c[1] }), h('p', { text: 'Crest, ' + c[0] + ' points at the end' })])]), h('p', { text: c[2] }), h('p.tip', { text: note || 'It costs 1 silver at the end of every season.' })], acts); }
 
 /* ---------------- the add-ons page ---------------- */
@@ -67,7 +67,7 @@ function riverSvg(M, S, W, HH) {   /* alone: the river that joins all landings, 
 
 /* ---------------- the orchard: row, store, terraces ---------------- */
 function orchOpen() { var t = UI.sel != null && me().store[UI.sel], q = myTurn() && pend(); if (t) return t.t === 'dbl'; if (q && q.t === 'dbl') return true; if (q && UI.orchAt !== G.seq && /^(grab|hall|ship|store|lane|gift|late|night)$/.test(q.t)) return false; return !!UI.orch; }
-function fruitEl(f, sz) { return h('i.fru', { style: 'background-image:url(media/fruit-' + f + '.webp);background-color:' + VB.FRUITHEX[f] + '55;width:' + sz + 'px;height:' + sz + 'px', title: VB.FRUIT[f] }); }
+function fruitEl(f, sz) { return h('i.fru', { style: 'background-image:' + picUrl('fruit-' + f) + ';background-color:' + VB.FRUITHEX[f] + '55;width:' + sz + 'px;height:' + sz + 'px', title: VB.FRUIT[f] }); }
 function pairEl(t, sz) { return h('span.pairt', {}, [fruitEl(t.a, sz), fruitEl(t.b, sz)]); }
 function renderOrchard() {
   var o = $('#orch'), show = bx('x13') && !dockSeat().stew && (L.orchBeside || orchOpen()); o.hidden = !show; $('#es').hidden = show && !L.orchBeside; o.innerHTML = ''; if (!show) return;

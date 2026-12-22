@@ -50,12 +50,13 @@ function gives(t) {
   if (t.t === 'know') { var e = VB.KNOWBY[t.k].e; return LGIVES[e] || (VB.BLD[e.slice(4)] ? '4 a ' + VB.BLD[e.slice(4)].name : GIVES.know); }
   return (t.t === 'bld' ? GIVES[t.k] : GIVES[t.t]) || '';
 }
+function picUrl(stem) { return 'url(' + (window.gxExp && gxExp(stem) || 'media/' + stem + '.webp') + ')'; }   /* a painted exp-<box>-<stem>.webp wins over our drawing */
 function hexEl(t, opt) {
   opt = opt || {}; var col = t ? VB.COLHEX[t.t] || (t.t === 'dbl' ? '#7fa04a' : '#f4ecd8') : (opt.col ? VB.COLHEX[opt.col] : '#ccc');
   var e = h('div.hx', { style: 'background-color:' + col + (opt.size ? ';--hex:' + opt.size + 'px' : '') });
   if (t) {
     var stem = VB.tileStem(t); e.setAttribute('data-art', stem);
-    if (ART.img[stem]) { e.style.backgroundImage = 'url(media/' + stem + '.webp)'; e.classList.add('hasart'); }
+    if (ART.img[stem]) { e.style.backgroundImage = picUrl(stem); e.classList.add('hasart'); }
     if (t.t === 'pas') e.appendChild(h('span.nn', { text: '×' + t.n })); if (t.t === 'dbl') { e.innerHTML = ''; e.style.backgroundImage = 'none'; e.appendChild(pairEl(t, Math.round((opt.size || 46) * .52))); } if (t.crest) e.appendChild(crestEl(t.crest, 0));
   } else if (opt.col && TERRAIN[opt.col] && ART.img[TERRAIN[opt.col]]) {   /* empty space: the tile art as a faint printed texture */
     e.appendChild(h('span.ter', { 'aria-hidden': 'true', style: 'background-image:url(media/' + TERRAIN[opt.col] + '.webp)' })); e.classList.add('terr');
@@ -407,7 +408,7 @@ function promptText() {   /* the one line: at most 12 words. What the thing in m
   if (UI.first && !UI.replay) { var fl = FG.line(); if (fl) return fl; }
   if (UI.sel != null && !(top && top.t === 'discard')) return p.store[UI.sel].t === 'dbl' ? 'Touch a lit terrace for your two trees.' : 'Touch a lit space to build your ' + tlabel(p.store[UI.sel]) + '.';
   if (top && top.near) return VB.KNOWBY.k5.name + ': load a neighbouring stall too, or skip.';
-  if (top) return { castle: 'Free die from your ' + VB.colWord('castle') + ': any number, whatever is lit.', hall: VB.BLD.hall.name + ': build one more stored tile, any number.', grab: 'Free: take one of the lit tiles.', store: VB.BLD.store.name + ': sell one kind of crates now, any number.', ship: 'Your ' + VB.colWord('ship') + ' loads all crates of one lit stall.', discard: 'Storage is full. Touch an older tile to throw it away.' }[top.t];
+  if (top) return { castle: 'Free die from your ' + VB.colWord('castle') + ': any number, whatever is lit.', hall: VB.BLD.hall.name + ': build one more stored tile, any number.', grab: 'Free: take one of the lit tiles.', store: VB.BLD.store.name + ': sell one kind of crates now, any number.', ship: 'Your ' + VB.colWord('ship') + ': touch a lit stall, it loads all crates.', discard: 'Storage is full. Touch an older tile to throw it away.' }[top.t];
   if (UI.die === 's') return 'Silver in hand: touch a lit tile' + (p.know.buyAny ? ' at any stall.' : ' in the back lane.');
   if (typeof UI.die === 'number' && !p.used[UI.die]) {
     M = lit(); var t, v = effDie(UI.die), o = [], n = M.filter(function (m, i) { return m.k === 'place' && M.map(function (x) { return x.k === 'place' ? x.cell : -1; }).indexOf(m.cell) === i; }).length;
@@ -416,7 +417,7 @@ function promptText() {   /* the one line: at most 12 words. What the thing in m
     t = 'Your ' + v + ': ' + o.join(', ') + ' or hire workers.'; return t.split(' ').length > 12 ? t.replace('take at stall ' + v, 'take a tile') : t;
   }
   if (p.used[0] && p.used[1]) return canBuy() ? 'Both dice used. Silver can still buy, or end your turn.' : 'Both dice used. End your turn.';
-  if (UI.last && !p.used[0] && !p.used[1]) return UI.last.line;
+  if (UI.last && !p.used[0] && !p.used[1]) { var ln = UI.last.line, go = ' Touch a die.'; if ((ln + go).split(' ').length > 12) ln = ln.replace(/: \+\d+ points?\./, '.'); return (ln + go).split(' ').length > 12 ? ln.replace(/, [^,]*\.$/, '.') + go : ln + go; }
   return stakeLine();
 }
 function stakeLine() {   /* one true sentence, kept while I think, another kind the next time */
@@ -425,7 +426,7 @@ function stakeLine() {   /* one true sentence, kept while I think, another kind 
   var S = VB.stakes(G, a), wish = Object.keys(wishes()), said = UI.said || [];
   if (wish.length) for (var d = 1; d <= 6; d++) G.depots[d].forEach(function (t) { if (t && UI.wish[t.id] != null) S.splice(2, 0, { k: 'wish', t: G.seats[UI.wish[t.id]].name + ' wants the ' + tlabel(t) + ' on stall ' + d + '.' }); });
   var x = S.filter(function (q) { return said.indexOf(q.k) < 0; })[0] || S[0]; UI.said = said.concat(x.k).slice(-3);
-  var pre = (left === 2 ? '2 dice left. ' : '1 die left. '), t = pre + x.t; if (t.split(' ').length > 12) t = x.t;
+  var t = 'Touch a die. ' + x.t; if (t.split(' ').length > 12) t = t.replace('Next to you: a ', 'Near you: '); if (t.split(' ').length > 12) t = 'Touch a die: everything it can do lights up.';
   UI.stake = { key: key, text: t }; return t;
 }
 
@@ -684,7 +685,7 @@ function doMove(m) {
     if (m.k === 'end' || m.k === 'stew' || waited && !G.wait) return onTurnChange();
     if (G.wait && isHuman(VB.actor(G))) { UI.across = null; UI.quick = false; }
     render(); schedule();
-    if (sold && sold.length) lineSay('Sold: ' + sold.join(', ') + '.');
+    if (sold && sold.length) lineSay('Sold: ' + sold.join(', ') + '.' + (!myTurn() || pend() ? '' : G.P[VB.actor(G)].used[0] && G.P[VB.actor(G)].used[1] ? ' End your turn.' : ' Touch a die.'));
   });
 }
 function V_early(n) { var b = VB.PHASE_BONUS[Math.min(4, G.phase)]; return (n - b) + ' for its size, ' + b + ' for ' + VB.PHASES[Math.min(4, G.phase)]; }

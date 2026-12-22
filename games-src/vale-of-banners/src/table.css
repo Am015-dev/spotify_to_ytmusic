@@ -265,7 +265,7 @@ body:has(#start:not([hidden])) :is(.gx-drawer.on,.gx-scrim.on){z-index:70}
 /* crests */
 .crst{display:inline-block;background:center/contain no-repeat;flex:none}.crb{appearance:none;border:0;background:none;padding:0 3px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .crb.glow .crst{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--lit));animation:lift .28s ease-out 1 both}.crs{display:flex;min-width:0;overflow:auto hidden;flex:0 1 auto}.crs .crb{padding:0}
-.sth .crb{min-width:38px;min-height:36px;margin:-3px 0}.row .stall:not(.open) .crb{min-width:0;min-height:0;padding:0;margin:0;pointer-events:none}.row .stall:not(.open) .crst{width:18px!important;height:18px!important}.row .stall.open .crb{pointer-events:auto;min-width:44px;min-height:44px;margin:-6px -4px}
+.sth .crb{min-width:38px;min-height:36px;margin:-3px 0}.row .stall:not(.open) .crb{min-width:0;min-height:0;padding:0;margin:0;pointer-events:none}.row .stall:not(.open) .crst{width:18px!important;height:18px!important}.row .stall.open .crb{pointer-events:auto;min-width:44px;min-height:44px;margin:-6px -4px}.row .stall.open.on .crb:not(.glow){pointer-events:none}   /* a crest I cannot take now never catches the touch for the lit tile under it */
 .hx .crst{position:absolute;width:62%!important;height:62%!important;bottom:4%;right:19%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 /* waystation, turned tiles, shared storage */
 .nway{position:absolute;right:0;top:0;background:#2a2014;color:#fff;border-radius:9px;padding:0 6px;font-size:14px;font-weight:800;line-height:19px}

@@ -145,7 +145,8 @@
 |---|---|---|---|---|
 | Stone estates (23 to 30; the 2019 collection has only 6) | 8 | 8 | ours: estate 23 as published; 24 to 30 are our own drawings with the published mix: only edges of three of them are visible in pictures | BOOK |
 | Boundary bonus tiles (large, small) | 2 | 2 | in | BOOK |
-| Plan of each estate with its 3 stone places | 8 | 1 | part: 23 read; right edges of 26, 27, 30 kept; the rest ours. The places of the three stones are read (they sit on the player board) | PHOTO |
+| Plan of estate 23 with the 3 stone places | 1 | 1 | in: read; the stone places sit on the player board | PHOTO |
+| Plans of estates 24 to 30 | 7 | 7 | ours: only the right edges of 26, 27 and 30 are visible in pictures and are kept; the rest is our own drawing | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -198,7 +199,8 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Road tiles of 3 spaces | 12 | 12 | in | BOOK |
-| Die number and reward of each of the 36 spaces | 36 | 27 | part: 9 of 12 tiles read from the pictures of three printings; 3 tiles (9 spaces) are ours and fill up 6 of each number and 4 of each reward | PHOTO |
+| Die number and reward of 27 road spaces (9 tiles) | 27 | 27 | in: read from the pictures of three printings | PHOTO |
+| Die number and reward of the last 9 road spaces (3 tiles) | 9 | 9 | ours: no picture shows them; ours fill up 6 of each number and 4 of each reward | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -230,7 +232,8 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Solo estates (beginner side, advanced side) | 2 | 2 | in | BOOK |
-| Plan of the two solo estates | 2 | 1 | part: the beginner side is read space by space; no picture shows the harder side, ours is our own | PHOTO |
+| Plan of the beginner solo estate | 1 | 1 | in: read space by space | PHOTO |
+| Plan of the harder solo estate | 1 | 1 | ours: no picture shows it | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -319,11 +322,12 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Steward board (two sides) | 1 | 1 | part: the first side is read; on the second side the spaces with a free turn are ours | BOOK |
+| Steward board, first side | 1 | 1 | in: read | BOOK |
+| Free-turn spaces on the second side | 1 | 1 | ours: not visible in any picture | BOOK |
 | Steward cards | 9 | 9 | ours: card 1 is published; 2 to 9 are ours: pictures show only parts of two more and their points 14/18/22 | BOOK |
 | Extra cards for orchard play | 8 | 8 | ours: same spaces as our cards 2 to 9 with a tree sign; no picture shows them | BOOK |
 | Aid sheet | 1 | 1 | in: it is the page in the rules book | BOOK |
-| Spaces, bonus icons and point values of the 17 cards and the board | 17 | 1 | part: see the rows above | PHOTO |
+| Spaces, bonus icons and points of steward card 1 | 1 | 1 | in: read; the other 16 cards are ours, see the rows above | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

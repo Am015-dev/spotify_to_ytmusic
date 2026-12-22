@@ -621,7 +621,10 @@
      "ours": 8,
      "state": "in",
      "source": "BOOK",
-     "test": "test/box-test.js x1 R0"
+     "test": "test/box-test.js x1 R0",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Space-by-space plan of each new estate",
@@ -629,7 +632,10 @@
      "ours": 8,
      "state": "in",
      "source": "PHOTO",
-     "note": "read by colour from the pictures of an online version, each checked against the counts 4/3/6/12/6/6; two compared with the book"
+     "note": "read by colour from the pictures of an online version, each checked against the counts 4/3/6/12/6/6; two compared with the book",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -666,7 +672,8 @@
      "change": "the two optional rules work only with estates 11 to 18",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x2",
@@ -679,21 +686,33 @@
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "tile",
+      "count": 2
+     }
     },
     {
      "what": "Hoist (black-backed building)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "tile",
+      "count": 1
+     }
     },
     {
      "what": "Roaming flock (black-backed pasture, value 2)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "tile",
+      "count": 1
+     }
     }
    ],
    "rules": [
@@ -737,7 +756,8 @@
      "change": "when placed score 2 plus one other animal kind in the meadow; scores 2 again whenever a pasture tile joins the meadow; counts as an extra kind for lore 24 (and 7 in the newest collected book)",
      "kind": "adds"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x3",
@@ -750,14 +770,20 @@
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Space-by-space plan",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -769,7 +795,8 @@
      "change": "one extra layout, four copies; no rule change",
      "kind": "adds"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x4",
@@ -783,22 +810,42 @@
      "ours": 8,
      "state": "ours",
      "source": "BOOK",
-     "note": "estate 23 as published; 24 to 30 are our own drawings with the published mix: only edges of three of them are visible in pictures"
+     "note": "estate 23 as published; 24 to 30 are our own drawings with the published mix: only edges of three of them are visible in pictures",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Boundary bonus tiles (large, small)",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
-     "what": "Plan of each estate with its 3 stone places",
-     "published": 8,
+     "what": "Plan of estate 23 with the 3 stone places",
+     "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "23 read; right edges of 26, 27, 30 kept; the rest ours. The places of the three stones are read (they sit on the player board)"
+     "note": "read; the stone places sit on the player board",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Plans of estates 24 to 30",
+     "published": 7,
+     "ours": 7,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "only the right edges of 26, 27 and 30 are visible in pictures and are kept; the rest is our own drawing",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -835,7 +882,8 @@
      "change": "the stones belong to the player board, so other estates may be used with them",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x5",
@@ -848,14 +896,21 @@
      "published": 8,
      "ours": 8,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Lore tile 29",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "tile",
+      "count": 1
+     }
     }
    ],
    "rules": [
@@ -892,7 +947,8 @@
      "kind": "adds",
      "note": "no book says it: we treat a pale hall like every building, one in a field unless the lore tile allows more"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x6",
@@ -905,7 +961,11 @@
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "tile",
+      "count": 1
+     }
     }
    ],
    "rules": [
@@ -950,7 +1010,8 @@
      "change": "not usable with the paper steward",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x7",
@@ -963,14 +1024,20 @@
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Space-by-space plan",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -982,7 +1049,8 @@
      "change": "one extra layout; no rule change",
      "kind": "adds"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x8",
@@ -995,15 +1063,32 @@
      "published": 12,
      "ours": 12,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
-     "what": "Die number and reward of each of the 36 spaces",
-     "published": 36,
+     "what": "Die number and reward of 27 road spaces (9 tiles)",
+     "published": 27,
      "ours": 27,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "9 of 12 tiles read from the pictures of three printings; 3 tiles (9 spaces) are ours and fill up 6 of each number and 4 of each reward"
+     "note": "read from the pictures of three printings",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Die number and reward of the last 9 road spaces (3 tiles)",
+     "published": 9,
+     "ours": 9,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "no picture shows them; ours fill up 6 of each number and 4 of each reward",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1040,7 +1125,8 @@
      "change": "the paper steward uses no road; it gets 1 extra point per sale",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x9",
@@ -1054,21 +1140,30 @@
      "ours": 4,
      "state": "in",
      "source": "PHOTO",
-     "note": "both sides read space by space: 73 spaces, 7/6/12/24/12/12"
+     "note": "both sides read space by space: 73 spaces, 7/6/12/24/12/12",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Shared storage spaces per team",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Private storage spaces per player",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1129,7 +1224,8 @@
      "change": "team with more empty spaces wins",
      "kind": "replaces"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x10",
@@ -1142,15 +1238,32 @@
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
-     "what": "Plan of the two solo estates",
-     "published": 2,
+     "what": "Plan of the beginner solo estate",
+     "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "the beginner side is read space by space; no picture shows the harder side, ours is our own"
+     "note": "read space by space",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Plan of the harder solo estate",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "no picture shows it",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1251,7 +1364,8 @@
      "change": "paper steward does not use these estates",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x11",
@@ -1264,7 +1378,11 @@
      "published": 18,
      "ours": 18,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "token",
+      "count": 18
+     }
     }
    ],
    "rules": [
@@ -1445,7 +1563,8 @@
      "change": "paper steward: crest 2 removed; crest 6 copies abilities only; it collects crests without using them and scores 8/15/25/40 for 1/2/3/4+",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x12",
@@ -1458,7 +1577,10 @@
      "published": 2,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Castle miniatures (look only)",
@@ -1480,7 +1602,10 @@
      "ours": 0,
      "state": "not public",
      "source": "PHOTO",
-     "note": "21 can be read in the book, 22 only at its right edge; this box was not ordered"
+     "note": "21 can be read in the book, 22 only at its right edge; this box was not ordered",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1492,7 +1617,8 @@
      "change": "two extra layouts and figures; no rule change",
      "kind": "adds"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x13",
@@ -1505,42 +1631,61 @@
      "published": 51,
      "ours": 51,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Fruit bonus tiles (6 kinds)",
      "published": 24,
      "ours": 24,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "token",
+      "count": 6
+     }
     },
     {
      "what": "Orchard boards",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Orchard stall row",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Orchard store",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Draw bag",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Board plan, bonus icons, die numbers, fruit mix of each double tile",
@@ -1548,7 +1693,11 @@
      "ours": 12,
      "state": "in",
      "source": "PHOTO",
-     "note": "the 12 double spaces with numbers and both gains are read; the fruit mix follows from the numbers of the book (each mixed pair 3 times, each same pair once: 51, and 16 or 29 leave with one or two fruits)"
+     "note": "the 12 double spaces with numbers and both gains are read; the fruit mix follows from the numbers of the book (each mixed pair 3 times, each same pair once: 51, and 16 or 29 leave with one or two fruits)",
+     "pic": {
+      "kind": "token",
+      "count": 6
+     }
     }
    ],
    "rules": [
@@ -1624,7 +1773,8 @@
      "change": "with the paper steward: see its rules (cards 1 and 10-17, doubles pile scored by count)",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x14",
@@ -1633,12 +1783,26 @@
    "switch": "off by default",
    "items": [
     {
-     "what": "Steward board (two sides)",
+     "what": "Steward board, first side",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "the first side is read; on the second side the spaces with a free turn are ours"
+     "note": "read",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Free-turn spaces on the second side",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not visible in any picture",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Steward cards",
@@ -1646,7 +1810,10 @@
      "ours": 9,
      "state": "ours",
      "source": "BOOK",
-     "note": "card 1 is published; 2 to 9 are ours: pictures show only parts of two more and their points 14/18/22"
+     "note": "card 1 is published; 2 to 9 are ours: pictures show only parts of two more and their points 14/18/22",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra cards for orchard play",
@@ -1654,7 +1821,10 @@
      "ours": 8,
      "state": "ours",
      "source": "BOOK",
-     "note": "same spaces as our cards 2 to 9 with a tree sign; no picture shows them"
+     "note": "same spaces as our cards 2 to 9 with a tree sign; no picture shows them",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Aid sheet",
@@ -1662,15 +1832,21 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "it is the page in the rules book"
+     "note": "it is the page in the rules book",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
-     "what": "Spaces, bonus icons and point values of the 17 cards and the board",
-     "published": 17,
+     "what": "Spaces, bonus icons and points of steward card 1",
+     "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
-     "note": "see the rows above"
+     "note": "read; the other 16 cards are ours, see the rows above",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1754,7 +1930,8 @@
      "change": "no waystations, no team or solo estates; crest, road, orchard, stone and odd-tile adaptations in the rules file",
      "kind": "combination"
     }
-   ]
+   ],
+   "offered": true
   }
  ]
 }
