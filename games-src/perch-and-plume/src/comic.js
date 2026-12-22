@@ -1,14 +1,9 @@
 // ===================== comic.js: everything that is not a bird, in the birds' own hand: food, eggs, nests, cards, landscapes, title; and the birds' reactions =====================
 var CK = TK, CXG = '<g stroke="' + INKC + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">';
 function cSVG(s, vb, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="' + (vb || '0 0 40 40') + '" aria-hidden="true">' + CXG + s + '</g></svg>'; }
-// ---- pictures as files made on the spot: each bird is drawn once and then shared by every card that shows it
+// ---- a drawing as a picture: each bird is drawn once and its address kept
 var TURL = {};
-function svgURL(key, make) {
-  if (TURL[key]) return TURL[key];
-  var s = make(); if (!s) return '';
-  try { TURL[key] = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })); } catch (e) { TURL[key] = 'data:image/svg+xml,' + encodeURIComponent(s); }
-  return TURL[key];
-}
+function svgURL(key, make) { return TURL[key] || (TURL[key] = 'data:image/svg+xml,' + encodeURIComponent(make()).replace(/%20/g, ' ').replace(/%2C/g, ',').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/')); }
 function toonURL(id, mood) { return svgURL(id + '|' + (mood || ''), function () { return toonSVG(id, mood); }); }
 // the bird alone, without its ground: portraits, title, map
 function toonCut(id, mood) {

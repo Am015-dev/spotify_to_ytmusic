@@ -357,7 +357,7 @@ var WHT = (function () {
       tr.appendChild(b);
     });
     var kindOf = function (c) { return (c.label || '').split(':')[0]; }, list = P.choices.slice(), U1 = WHP.ui(), openKind = function (g) { U1.grp = g; WHP.set(U1); };
-    if (list.length > 8) {   // more than 8 options: the same kind of task is one card, a tap opens it (every option stays reachable)
+    if (list.length > (document.querySelector('#wht.wht-ph') ? 6 : 8)) {   // more than fit (phone 6, laptop 8): the same kind of task is one card, a tap opens it (every option stays reachable)
       var kinds = {}; list.forEach(function (c) { (kinds[kindOf(c)] = kinds[kindOf(c)] || []).push(c); });
       if (U1.grp && kinds[U1.grp]) list = kinds[U1.grp].concat({ label: 'Back', sub: 'Other tasks', fn: function () { openKind(null); } });
       else list = Object.keys(kinds).map(function (g) { return kinds[g].length < 2 ? kinds[g][0] : { label: g, sub: kinds[g].length + ' to pick from', fn: function () { openKind(g); } }; });

@@ -854,6 +854,7 @@ T2.wire = function () {
     if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic) { T2.play(T2.tg.relic.m); return; }
     if (kind === 'co' && T2.tg && T2.tg.r[rid]) { T2.tapRegion(rid); return; }
     var r = kind === 'k' ? null : rid;
+    var lit = T2.tg && T2.tg.r || {}; if (under && under !== r && lit[under] && !lit[r] && !(T2.tg.relic && r === G.F.loc) && T2.tapRegion(under)) return;   // a figure that leans over a lit neighbour never swallows the tap
     if (r && T2.tapRegion(r)) return;
     if (under && under !== r && T2.tapRegion(under)) return;
     if (document.querySelector('#t2bt.on')) return;

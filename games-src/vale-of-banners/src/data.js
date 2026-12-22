@@ -76,9 +76,9 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
   /* Tile pool: the published mix of 164 hexagon tiles. 26 barges, 12 mines, 16 keeps, 26 lore, 28 pastures (7 per kind), 56 buildings (7 per kind).
      40 of them have a black back (b:true) and are only dealt to the back lane: 6 barges, 2 mines, 2 keeps, 6 lore, 8 pastures, 16 buildings.
      The six stalls are filled from the other 124, by colour: 40 buildings, 20 barges, 20 pastures, 20 lore, 14 keeps, 10 mines. Four players use up
-     every one of them (4 keeps are the start keeps). pub:false = WHICH lore tiles are black-backed and how many animals each tile shows is not published: ours. */
-  V.OURS = ['BLACKKNOW', 'PASNUMS'];
-  V.BLACKKNOW = ['k3', 'k9', 'k13', 'k19', 'k23', 'k26'];
+     every one of them (4 keeps are the start keeps). pub:false = how many animals each pasture tile shows: ours so far. */
+  V.OURS = ['PASNUMS'];
+  V.BLACKKNOW = ['k7', 'k12', 'k14', 'k15', 'k24', 'k25'];   /* published: the lore tiles sold only from the back lane */
   V.PASNUMS = [2, 2, 3, 3, 3, 4, 4];   /* animals on the 7 tiles of each kind; the first and last are black-backed */
   V.pool = function () {
     var t = [], id = 0, i;

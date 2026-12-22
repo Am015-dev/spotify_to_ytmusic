@@ -36,7 +36,7 @@ function showParty() {
     var H = D.HERO[last]; info.classList.toggle('none', !H);
     info.innerHTML = H ? '<h3>' + esc(H.n) + '</h3><p class="why">' + esc(WHY[last]) + '</p><p>' + esc(H.role) + '.</p><p class="own">' + hearts(H.hp[0]) + '<span class="cds"><i></i>' + H.hand + ' cards</span></p>' : '<p>Tap a hero to hear why they came.</p>';
   }
-  s.appendChild(row); s.appendChild(info); s.appendChild(hb); menu.appendChild(go); menu.appendChild(btn('Back', '', function () { showTitle(); }, 'ptyback')); s.appendChild(menu);
+  s.appendChild(row); s.appendChild(info); var two = el('div', 'ptytwo'); two.appendChild(hb); two.appendChild(btn('Back', '', function () { showTitle(); }, 'ptyback')); menu.appendChild(go); menu.appendChild(two); s.appendChild(menu);
   draw(); showOnly('start');
 }
 
