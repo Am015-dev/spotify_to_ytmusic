@@ -15,6 +15,15 @@ No picture contains text. No publisher, designer or original-game name or logo i
 | brown_planks_03 texture (table only) | Poly Haven | CC0 1.0 | https://polyhaven.com/a/brown_planks_03 |
 | Earlier kit (kept files only): Kenney Animal Pack Redux, Cartography Pack, Board Game Icons; Poly Haven | Kenney, Poly Haven | CC0 1.0 | see git history of this file |
 
+## The journey (`journey-*.webp`: map, estate, figures, places, things)
+
+| Source | Author | Licence | URL |
+|---|---|---|---|
+| Medieval Hexagon Pack 1.0 | Kay Lousberg (KayKit) | CC0 1.0 | https://kaylousberg.itch.io/kaykit-medieval-hexagon |
+| Adventurers Character Pack 1.0 | Kay Lousberg (KayKit) | CC0 1.0 | https://kaylousberg.itch.io/kaykit-adventurers |
+
+Dressed, coloured and rendered by `tools/journey/`; oaks, sheep, boat, door, carts, rooms, straw hat and herald's cap are our own shapes. three.js (MIT) is used to render only.
+
 ## Per file
 
 | File | Sources |

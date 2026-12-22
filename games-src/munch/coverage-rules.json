@@ -124,8 +124,8 @@
    },
    {
     "rule": "Undead from the hand may join a fight with undead without a guest card",
-    "state": "in",
-    "test": "x-test.js undead may join",
+    "state": "missing",
+    "test": "",
     "source": "BOOK"
    }
   ]

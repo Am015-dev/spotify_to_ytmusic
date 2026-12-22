@@ -200,5 +200,3 @@ html.ph .gx-bar .gx-ibtn.gxst-q::before{content:"?";font-size:22px;font-weight:7
 html.gx-plain body #dkMenuBody.gx-set-page .menu{display:grid;gap:10px}
 html.gx-plain body #dkMenuBody.gx-set-page .menu>.btn{width:100%;text-align:left;justify-content:flex-start}
 html.gx-plain body #dkMenuBody.gx-set-page .menu .mrow{padding:8px 23px;border:1px solid transparent;border-image:url(media/ui-row-c.webp) 30/12px stretch!important;filter:none}
-html.gx-plain body #dkRulesBody ol{background:none!important;border-radius:0}
-html.gx-plain body #dkRulesBody ol,html.gx-plain body #dkRulesBody ul{padding-left:24px;margin-left:0}
