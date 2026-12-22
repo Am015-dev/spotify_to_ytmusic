@@ -382,7 +382,7 @@ T2.statusZoom = function () {   // the ONE status window (Table view icon): ever
   var zr = document.getElementById('t2zrules'); if (zr) zr.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); if (window.BOOK) BOOK.open(T2.PAGE[st[0]] || 'turn'); else T2.guideZoom(); };
 };
 // ---------------------------------------------------------------- the turn mat (#t2mat): the turn's 5 steps, a gold disc on the current one, the seat, the one line
-T2.STEPS = [['recover', 'raven', 'Recover', 'Recover dice, draw'], ['embassy', 'lantern', 'Embassy', 'Move the relic'], ['hunt', 'eye', 'Watch', 'Dice to the Watch'], ['roll', 'die', 'Roll', 'Roll the dice'], ['act', 'hand', 'Actions', 'Use dice in turn'], ['victory', 'laurel', 'Victory', 'Check victory']];
+T2.STEPS = [['recover', 'raven', 'Cards', 'Dice back, draw cards'], ['embassy', 'lantern', 'Relic', 'Where the relic is'], ['hunt', 'eye', 'Hunt', 'Dice into the hunt box'], ['roll', 'die', 'Roll', 'Roll the dice'], ['act', 'hand', 'Actions', 'Use dice in turn'], ['victory', 'laurel', 'Victory', 'Check victory']];
 T2.STEXT = { recover: 'your dice come back to the tray and each side draws a card.', embassy: 'the Empire walks the relic on its road, or rests it in a city.', hunt: 'the Night Court puts dice in the Watch box to find the relic.',
   roll: 'both sides roll all their remaining action dice.', act: 'take turns, one die each: walk the relic, march, raise troops, play cards.', victory: 'the victory markers move: did anyone reach the goal? Then a new turn.' };
 T2.RULE = { recover: 'Recover: dice back to the tray, draw cards', embassy: 'Embassy: walk the relic on, or rest it', hunt: 'Watch: dice in the Watch box find the relic',
@@ -862,6 +862,7 @@ T2.wire = function () {
     if (r && T2.tapRegion(r)) return;
     if (under && under !== r && T2.tapRegion(under)) return;
     if (document.querySelector('#t2bt.on')) return;
+    if (T2.all() && TN.info(kind === 'c' ? G.C[rid] : r)) return;
     return mt(kind, rid, extra, ev, under);
   };
   window.addEventListener('resize', function () { if (T2.active()) { clearTimeout(T2.rfit); T2.rfit = setTimeout(T2.fitAll, 90); } if (T2.active()) setTimeout(function () { var el = document.getElementById('t2bt'), B = G && G.pend && G.pend.h === 'battle' ? G.pend.d : null, R = SIMPLE.roundNow ? SIMPLE.roundNow() : null, to = B ? B.to : R ? R.to : null; if (el && to) T2.place(el, to); }, 60); });
