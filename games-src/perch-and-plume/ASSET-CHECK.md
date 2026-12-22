@@ -4,7 +4,7 @@ Made by `check-assets.py` (re-run after changing the roster, campaign or assets)
 
 | required | in assets.json | prompted | delivered | gaps |
 |---|---|---|---|---|
-| 248 | 248 | 248 | 186 | 0 |
+| 250 | 250 | 250 | 185 | 0 |
 
 ## By group
 
@@ -14,10 +14,10 @@ Made by `check-assets.py` (re-run after changing the roster, campaign or assets)
 | bonus card | 26 | 26 |
 | round goal tile | 16 | 16 |
 | food token / die face | 7 | 7 |
-| nest icon | 5 | 5 |
+| nest icon | 6 | 6 |
 | token | 1 | 1 |
 | icon | 1 | 1 |
-| character / boss portrait | 8 | 8 |
+| character / boss portrait | 9 | 9 |
 | board | 4 | 4 |
 | board piece | 2 | 2 |
 | card back | 1 | 1 |

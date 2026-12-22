@@ -54,7 +54,7 @@ var BIRDKIT = {
   Falcon: { b: '#5d6e7d', w: '#43515e', l: '#f2e9d6', c: '#36424d', k: '#e6b83a', g: '#e6b83a', s: [24, 14], hr: 11, L: 7, a: -44, bk: 'hook', t: 'bandtail', m: 'moustache bellybars ring', on: 'stone' },
   Eagle: { b: '#5a3a22', w: '#3f2716', l: '#6d482b', c: '#d9a552', k: '#33302e', g: '#e6b83a', s: [31, 18], hr: 14, L: 10, a: -36, bk: 'hookbig', t: 'fan', cr: 'nape', m: 'brow streaks', on: 'stone' }
 };
-function birdKit(species, hab) {
+function birdKit(species, hab, bare) {   // bare: only the bird, for the scenery (a 100 x 100 group, feet near y = 88)
   var d = BIRDKIT[species]; if (!d) return '';
   var INK = '#3a2a1c', S = ' stroke="' + INK + '" stroke-width="1.1" stroke-linejoin="round"', has = function (m) { return (' ' + (d.m || '') + ' ').indexOf(' ' + m + ' ') >= 0; };
   var P = function (path, fill, st) { return '<path d="' + path + '" fill="' + fill + '"' + (st == null ? S : st) + '/>'; }, LN = function (path, col, w) { return '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
@@ -183,7 +183,8 @@ function birdKit(species, hab) {
   o += G1(bod) + hd;
   var reach = { dagger: 3, needle: 3.1, longstraight: 2.9, upcurve: 3.4, downcurve: 3.3, downthin: 2.8, spoon: 3.6, pouch: 3.4, hooked: 2.3, saw: 2.4, flat: 2.3 }[bk] || 2.1, tailw = { verylong: 34, pheasant: 28, pin: 28, long: 27, rufous: 27, cocklong: 27, fan: 25, fanbig: 25, turkey: 25, keel: 27, wedge: 24, banded: 23, bandtail: 23, fork: 30 }[T] || 17;
   var left = hx - reach * hr, right = cx + (e + tailw) * Math.cos(a * Math.PI / 180), z = Math.min(1, 92 / (right - left)), mid = z < 1 ? 50 - z * (left + right) / 2 : Math.max(4 - left, Math.min(0, 96 - right));
-  o = ground + '<g transform="translate(' + f(mid) + ' ' + f(floor * (1 - z)) + ') scale(' + Math.round(z * 1000) / 1000 + ')">' + o + '</g>';
+  o = (bare ? '' : ground) + '<g transform="translate(' + f(mid) + ' ' + f(floor * (1 - z)) + ') scale(' + Math.round(z * 1000) / 1000 + ')">' + o + '</g>';
+  if (bare) return o;
   if (on === 'swim') o += P('M0 82 Q12 77 25 81 T50 81 T75 81 T100 81 V100 H0Z', '#a9c9cc', '') + LN('M14 87 h30 M56 90 h32 M30 95 h24', '#7ba5ab', 1.2) + LN('M92 82 q-3 -22 2 -36 M97 82 q0 -16 -3 -28', '#7f8f4e', 1.8);
   // the whole bird always shows; in a narrow or wide frame the paper and the ground run on past the square
   var gc = on === 'ground' ? ['#cdb98a', 86] : on === 'water' || on === 'swim' ? ['#a9c9cc', 81.5] : on === 'stone' ? ['#a9c9cc', 95.5] : null;

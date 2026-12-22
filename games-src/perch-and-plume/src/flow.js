@@ -15,6 +15,7 @@ document.addEventListener('click', function (e) {
   var a = t.dataset.a, s = +t.dataset.s, h = +t.dataset.h, c = +t.dataset.c, i = +t.dataset.i;
   if (a === 'popx') { $('#pop').hidden = true; return; }
   if (a === 'opp') { openOpp(s); return; }
+  if (a === 'oppb') { var ob = t.dataset.id ? null : G && G.pl[s].board[h][c]; if (ob || t.dataset.id) showCard(t.dataset.id || ob.id, ob); return; }
   if (a === 'skiprv') return;
   if (a === 'fd') { toast(cap1(t.dataset.f) + ' food: ' + G.pl[matSeat()].food[t.dataset.f] + ' in supply. Food pays for birds.', 3500, 1); return; }
   if (a === 'cub') { toast('Action cubes: each turn uses one. When everyone has none left, the round ends.', 4500, 1); return; }
@@ -49,6 +50,7 @@ document.addEventListener('click', function (e) {
   if (a === 'cancel') { if (!tutGate({ type: 'tap', what: 'cancel' })) return; UI.sel = null; UI.pend = null; UI.gsDie = null; UI.pickBird = false; render(); return; }
   if (a === 'mv') { var m = JSON.parse(t.dataset.m); if (!tutGate(Object.assign({ type: 'tap', what: 'mv' }, m))) return; UI.gsDie = null; human(m); return; }
   if (a === 'playgo') { if (!tutGate({ type: 'tap', what: 'playgo' })) return; var inf = pendInf(); if (!inf) { UI.pend = null; render(); return; } var mv = { t: 'play', i: UI.pend.i, id: p.hand[UI.pend.i], h: UI.pend.h, pay: inf.pays[UI.pend.k % inf.pays.length] }; if (inf.eggs > 0) mv.eggs = UI.pend.eggs.map(function (x) { return x.slice(); }); UI.pend = null; UI.sel = null; human(mv); return; }
+  if (a === 'paymore') { if (UI.pend) { UI.pend.all = true; render(); } return; }
   if (a === 'payset') { if (UI.pend && pendInf()) { UI.pend.k = +t.dataset.k; render(); } return; }
   if (a === 'payegg') { if (UI.pend) { payEgg(t, h, c); render(); } return; }
   if (a === 'eggall') { if (!(Q && Q.h === 'egg')) return; if (!tutGate({ type: 'tap', what: 'eggall' })) return; UI.eggAll = true; var me1 = eggPick(); if (me1) human(me1); return; }
