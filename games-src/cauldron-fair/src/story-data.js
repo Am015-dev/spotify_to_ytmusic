@@ -47,18 +47,5 @@ const STORY = {
     chipfx: ['After the brew', 'Your moth won a droplet step and ruby; your moss, a ruby.'],
     d2report: ['Final count', 'No shop today: 5 coins or 2 rubies make 1 point.'],
     end: ['Well brewed', () => { const a = G.players[0].vp, b = G.players[1].vp; return (G.winner === 0 ? 'You won ' + a + ' to ' + b : G.winner < 0 ? 'A tie at ' + a : 'Wynne won ' + b + ' to ' + a) + ', and ties go to the furthest pot.'; }]
-  },
-  // ---- Story mode: a lost chapter ends with one of these (the shared kit shows one outro; turnlayer.js swaps it in when you lose)
-  outroLose: {
-    c1: [{ who: 'hask', text: 'Your pot exploded. It happens to everyone. Try again.' }],
-    c2: [{ who: 'hask', text: 'Unspent coins do nothing. Shop earlier next time.' }],
-    c3: [{ who: 'odo', text: 'Ha! Told you! Fresh sunroots for the loser!' }, { who: 'hask', text: 'Ignore him. Again.' }],
-    c4: [{ who: 'tamsin', text: 'The feathers saw that coming. Try again?' }],
-    c5: [{ who: 'hask', text: 'Another pot went further. Stay close to the leader.' }],
-    c6: [{ who: 'tamsin', text: 'The feathers were right. Can you change the score?' }],
-    c7: [{ who: 'mirabel', text: 'You stopped too early or too late. Try again.' }],
-    c8: [{ who: 'hask', text: 'Too many Fizzpods is risky. Count them and try again.' }],
-    c9: [{ who: 'odo', text: 'No final for you. Better luck at the next fair!' }, { who: 'hask', text: 'Once more. Now you know their tricks.' }],
-    c10: [{ who: 'vesper', text: 'Not yet. Try again.' }]
   }
 };

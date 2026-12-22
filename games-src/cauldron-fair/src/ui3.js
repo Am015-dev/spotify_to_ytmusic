@@ -7,8 +7,8 @@ function cfgOf(o) {
 // players: seat 0 = you (or the first person), the others follow
 function newGame(mode, o) {
   if (mode !== 'guided' && mode !== 'tutorial' && !UI.prefs.played) { UI.prefs.played = true; try { savePrefs(); } catch (e) { } }
-  o = o || {}; const c = cfgOf(o); clearTimeout(UI.tm0); Object.keys(UI.tm).forEach(k => clearTimeout(UI.tm[k])); UI.tm = {}; UI.seq++;
-  let np = Math.max(2, Math.min(4, c.np || 3)); const me = c.me != null ? c.me : 0;
+  o = o || {}; const c = cfgOf(o); if (mode === 'guided' || mode === 'tutorial' || o.camp) c.aunts = 0; if (c.sets === 'own') c.sets = ownSets(c); clearTimeout(UI.tm0); Object.keys(UI.tm).forEach(k => clearTimeout(UI.tm[k])); UI.tm = {}; UI.seq++;
+  let np = Math.max(2, Math.min(c.aunts && !o.camp ? 5 : 4, c.np || 3)); const me = c.me != null ? c.me : 0;
   let chars = [me]; for (const s of c.seats) { if (chars.length >= np) break; if (chars.indexOf(s) < 0) chars.push(s); } for (let k = 0; chars.length < np; k++) if (chars.indexOf(k) < 0) chars.push(k);
   np = chars.length; let ai = [], sets = c.sets; const lvOf = ch => (c.lvBy && c.lvBy[ch]) || TEMPER[ch];
   if (mode === 'guided') { np = 2; sets = 1; chars = [me, me === 1 ? 2 : 1]; ai = [null, 'easy']; }
@@ -16,10 +16,9 @@ function newGame(mode, o) {
   else if (mode === 'hot') ai = new Array(np).fill(null);
   else if (mode === 'ai') ai = chars.map(ch => lvOf(ch));
   else ai = chars.map((ch, i) => i === 0 ? null : lvOf(ch));
-  const names = chars.map(ch => PN[ch]); if (o.camp && o.camp.opponent && o.camp.opponent.name) names[1] = o.camp.opponent.name.split(' ').pop();   // short name for the table (the boss card shows the full one)
+  const names = chars.map(ch => PN[ch]); if (o.camp) { ai = o.ai; o.names.forEach((n, i) => { if (n) names[i] = n; }); }   // short names for the table (the stop card shows the full one)
   const seed = UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0; UI.seed = null;
-  G = CF.newGame({ players: np, seed, names, ai, chars, setMode: sets === 'random' ? 'random' : sets, tubes: !!c.tubes && mode !== 'tutorial' && mode !== 'guided' && !o.camp, guided: mode === 'guided', length: mode === 'tutorial' ? 2 : undefined, firstCard: mode === 'tutorial' ? 'pick' : mode === 'guided' ? 'lucky7' : (o.camp && o.camp.setup && o.camp.setup.firstCard) || undefined });
-  if (o.camp) campTwist(G, o.camp.twist);
+  G = CF.newGame({ players: np, seed, names, ai, chars, setMode: typeof sets === 'object' ? 1 : sets, sets: typeof sets === 'object' ? sets : undefined, rule: o.camp ? o.camp.setup.rule : undefined, tubes: !!c.tubes && mode !== 'tutorial' && mode !== 'guided', aunts: !!c.aunts, guided: mode === 'guided', length: mode === 'tutorial' ? 2 : undefined, firstCard: mode === 'tutorial' ? 'pick' : mode === 'guided' ? 'lucky7' : (o.camp && o.camp.setup && o.camp.setup.firstCard) || undefined });
   if (mode === 'tutorial') G.force = 'thick';      // day 2 (the last day) turns up Thick Skin: a blue card, the limit is 9 all day
   UI.camp = o.camp || null; UI.mode = mode; UI.cfg = c; UI.started = true; UI.holder = -1; UI.focus = 0; UI.evN = G.evN; UI.over = null; UI.overShown = false; UI.rsOpen = false; UI.repSeen = 0; UI.shopSel = []; UI.potSig = ''; UI.tip = null; UI.tipRound = {}; UI.tipMark = null; UI.tipOpen = false; UI.hotShared = 0; UI.tipq = []; UI.tipShown = {};
   UI.coach = { level: mode === 'tutorial' ? 'off' : mode === 'guided' ? 'full' : (UI.coach.level === 'full' && mode !== 'guided' ? 'light' : UI.coach.level), seen: {} };

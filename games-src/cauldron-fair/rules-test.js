@@ -16,7 +16,12 @@ function play(G, keys, o) {
 test('start: bag 4xW1 2xW2 1xW3 1xO1 1xG1, 1 ruby, full flask, droplet 0', () => {
   T.dieOff(); const G = CF.newGame({ players: 3, seed: 1, firstCard: 'lucky7' }); const p = P(G, 0); const c = {}; p.bag.forEach(x => c[x.c + x.v] = (c[x.c + x.v] || 0) + 1);
   eq(Object.keys(c).sort().map(k => k + ':' + c[k]), ['G1:1', 'O1:1', 'W1:4', 'W2:2', 'W3:1']); eq([p.rubies, p.flask, p.droplet, p.vp], [1, true, 0, 0]);
-  eq(Object.values(CF.DATA.SUPPLY).reduce((a, b) => a + b, 0), 215); T.inv(G);
+  eq(Object.values(CF.DATA.SUPPLY).reduce((a, b) => a + b, 0), 216); T.inv(G);
+});
+test('chip supply: O1 20, B1 14, G2 10, B2 10, Y2 6, P1 15, K1 18 and the rest unchanged (216 chips in the box)', () => {
+  eq([D.SUPPLY.O1, D.SUPPLY.B1, D.SUPPLY.G2, D.SUPPLY.B2, D.SUPPLY.Y2, D.SUPPLY.P1, D.SUPPLY.K1], [20, 14, 10, 10, 6, 15, 18]);
+  eq([D.SUPPLY.W1, D.SUPPLY.W2, D.SUPPLY.W3, D.SUPPLY.G1, D.SUPPLY.G4, D.SUPPLY.B4, D.SUPPLY.R1, D.SUPPLY.R2, D.SUPPLY.R4, D.SUPPLY.Y1, D.SUPPLY.Y4], [20, 8, 4, 15, 13, 10, 12, 8, 10, 13, 10]);
+  eq(Object.values(D.SUPPLY).reduce((a, b) => a + b, 0), 216);
 });
 test('a chip is placed as many spaces after the previous one as its number; gaps stay empty', () => {
   const G = T.game(2); T.order(G, 0, ['O1', 'G1', 'W3', 'W1']); T.draw(G, 0, 4); eq(T.pot(G, 0), ['O1@1', 'G1@2', 'W3@5', 'W1@6']);
@@ -62,10 +67,14 @@ test('a pot that exploded still has a scoring space', () => {
 });
 
 // ---------- rats ----------
-test('rat tail counting: 0 between 5 and 6, 1 between 3 and 6, 2 between 2 and 6 (rulebook example)', () => { eq([D.ratTails(5, 6), D.ratTails(3, 6), D.ratTails(2, 6)], [0, 1, 2]); eq(D.ratTails(0, 10), 5); eq(D.ratTails(7, 7), 0); });
+test('rat tail counting: 0 between 5 and 6, 1 between 3 and 6, 1 between 2 and 6 (no tail after 2)', () => { eq([D.ratTails(5, 6), D.ratTails(3, 6), D.ratTails(2, 6)], [0, 1, 1]); eq(D.ratTails(7, 7), 0); });
+test('rat tails sit on the printed 50-space loop: tails after 1,4,7,10,12,14,16 and every even 18-48 (none after 2, 6, 8)', () => {
+  eq([D.ratTails(16, 20), D.ratTails(17, 20), D.ratTails(19, 20), D.ratTails(0, 10), D.ratTails(50, 51), D.ratTails(48, 52)], [2, 1, 0, 3, 0, 2]);
+  eq([D.ratTails(2, 3), D.ratTails(6, 7), D.ratTails(8, 9), D.ratTails(0, 2), D.ratTails(0, 50)], [0, 0, 0, 1, 23]);
+});
 test('rats start on round 2: non-leaders get tails, the leader and tied leaders none; the stone sits past the droplet', () => {
   const G = T.game(3); G.round = 2; G.players[0].vp = 10; G.players[1].vp = 4; G.players[2].vp = 10; G.players[1].droplet = 1; CF._.startRound(G);
-  eq(G.players.map(p => p.ratTails), [0, 3, 0]); eq(G.players[1].rat, 4); eq(G.players[0].rat, 0);
+  eq(G.players.map(p => p.ratTails), [0, 2, 0]); eq(G.players[1].rat, 3); eq(G.players[0].rat, 0);
 });
 test('round 1 has no rats', () => { const G = CF.newGame({ players: 2, seed: 3 }); eq(G.players.map(p => p.rat), [0, 0]); });
 test('chips start after the rat stone; the rat can be lowered before the first draw only', () => {
@@ -98,7 +107,7 @@ test('buying rules: two of one colour refused, over budget refused, sold-out ref
   eq(P(G, 0).q.h, 'shop'); eq(P(G, 0).q.d.coins, 13);
   yes(T.bad(G, 0, { t: 'buy', items: ['G1', 'G2'] }), 'same colour twice'); yes(T.bad(G, 0, { t: 'buy', items: ['B4'] }), 'too expensive (19)'); yes(T.bad(G, 0, { t: 'buy', items: ['Y1'] }), 'yellow not out in round 1');
   yes(T.bad(G, 0, { t: 'buy', items: ['W1'] }), 'white is never sold'); yes(T.bad(G, 0, { t: 'buy', items: ['B1', 'R1', 'G1'] }), 'three chips');
-  G.supply.B2 = 0; yes(T.bad(G, 0, { t: 'buy', items: ['B2'] }), 'sold out'); G.supply.B2 = 8;
+  G.supply.B2 = 0; yes(T.bad(G, 0, { t: 'buy', items: ['B2'] }), 'sold out'); G.supply.B2 = D.SUPPLY.B2;
   const n0 = G.supply.G2; T.ok(G, 0, { t: 'buy', items: ['G2', 'O1'] }); eq(G.supply.G2, n0 - 1);
   T.finish(G); eq(P(G, 0).bag.length, 9 - 9 + P(G, 0).bag.length); T.inv(G);
 });
@@ -253,6 +262,10 @@ test('purple set 3: each purple scores by its space (0-9: 0, 10-19: 1, 20-29: 2,
   const G = T.game(2, { setObj: SET('P', 3), round: 3 }); T.order(G, 0, ['G4', 'P1']); P(G, 0).droplet = 8; T.draw(G, 0, 2); eq(T.pot(G, 0), ['G4@12', 'P1@13']); T.stopOthers(G, 0); T.finish(G); eq(P(G, 0).vp, D.VP[14] + 1, 'space 14 plus 1 VP for the purple on space 13');
   const H = T.game(2, { setObj: SET('P', 3), round: 3 }); T.order(H, 0, ['O1', 'P1']); T.draw(H, 0, 2); T.stopOthers(H, 0); T.finish(H); eq(P(H, 0).vp, D.VP[3], 'purple on space 2 scores nothing');
 });
+test('purple set 3: the thresholds use the number printed on the space (index 20 prints 17, index 30 prints 22)', () => {
+  const G = T.game(2, { setObj: SET('P', 3), round: 3 }); P(G, 0).droplet = 19; T.order(G, 0, ['P1']); T.draw(G, 0); T.stop(G, 0); T.stopOthers(G, 0); T.finish(G); eq(P(G, 0).vp, D.VP[21] + 1, 'printed 17: 1 VP, not 2');
+  const H = T.game(2, { setObj: SET('P', 3), round: 3 }); P(H, 0).droplet = 29; T.order(H, 0, ['P1']); T.draw(H, 0); T.stop(H, 0); T.stopOthers(H, 0); T.finish(H); eq(P(H, 0).vp, D.VP[31] + 2, 'printed 22: 2 VP, not 3');
+});
 test('purple set 4: swap 1->2, 2->4 or 1->4 depending on the number of purples; the new chip goes in the bag', () => {
   const G = T.game(2, { setObj: SET('P', 4), round: 3 }); play(G, ['G1', 'O1', 'P1']); T.stop(G, 0); T.stopOthers(G, 0); eq(P(G, 0).q.h, 'p4'); eq(P(G, 0).q.d.opts.map(o => o.from + '>' + o.to), ['G1>G2']); T.answer(G, 0, { from: 'G1', to: 'G2' }); yes(P(G, 0).newChips.some(c => ck(c) === 'G2')); function ck(c) { return c.c + c.v; }
   const H = T.game(2, { setObj: SET('P', 4), round: 3 }); play(H, ['G1', 'G2', 'P1', 'P1', 'P1']); T.stop(H, 0); T.stopOthers(H, 0); eq(P(H, 0).q.d.opts.map(o => o.from + '>' + o.to).sort(), ['G1>G2', 'G1>G4', 'G2>G4'].sort());
@@ -277,13 +290,22 @@ test('card Spilled Brew: if you explode the player on your left takes any 2-chip
 });
 test('card Do-Over: right after the 5th chip tip everything back and start again, once', () => {
   const G = fort('doover'); T.order(G, 0, ['O1', 'O1', 'O1', 'O1', 'O1', 'O1', 'O1']); T.draw(G, 0, 5); T.ok(G, 0, { t: 'restart', yes: true }); eq(P(G, 0).pot.length, 0); eq(P(G, 0).bag.length, 7); T.draw(G, 0, 5); yes(T.bad(G, 0, { t: 'restart', yes: true }), 'only once');
-  const H = fort('doover'); T.order(H, 0, ['O1', 'O1', 'O1', 'O1', 'W3', 'W3', 'W3', 'O1']); T.draw(H, 0, 5); eq(P(H, 0).boom, false); const X = fort('doover'); T.order(X, 0, ['O1', 'O1', 'W3', 'W3', 'W3']); T.draw(X, 0, 5); yes(P(X, 0).boom, 'exploded on the 5th'); eq(P(X, 0).q, null, 'no do-over after an exploding 5th chip'); eq([P(X, 0).boom, P(X, 0).st], [true, 'done']);
+  const H = fort('doover'); T.order(H, 0, ['O1', 'O1', 'O1', 'O1', 'W3', 'W3', 'W3', 'O1']); T.draw(H, 0, 5); eq(P(H, 0).boom, false); const X = fort('doover'); T.order(X, 0, ['O1', 'O1', 'W3', 'W3', 'W3']); T.draw(X, 0, 5); yes(P(X, 0).boom, 'exploded on the 5th'); eq(P(X, 0).q.h, 'restart', 'do-over offered after an exploding 5th chip'); eq([P(X, 0).boom, P(X, 0).st], [true, 'post']); T.answer(X, 0, { yes: true }); eq([P(X, 0).boom, P(X, 0).pot.length, P(X, 0).st], [false, 0, 'draw']);
 });
 test('card Twice Rolled: the die is rolled twice', () => { const G = fort('twice'); play(G, ['G4', 'G4', 'G4']); T.stop(G, 0); T.stopOthers(G, 0); T.finish(G); eq(ev(G, 'die').filter(e => e.seat === 0).length, 2); });
 test('card Thick Skin: explosion limit 9', () => { const G = fort('thick'); T.order(G, 0, ['W3', 'W3', 'W3', 'W1']); T.draw(G, 0, 3); eq(P(G, 0).boom, false); T.draw(G, 0); eq(P(G, 0).boom, true); });
 test('card Peek and Pick: stopping without exploding lets you draw up to 5 chips and place one', () => {
   const G = fort('peek'); T.order(G, 0, ['O1', 'G4', 'O1', 'O1', 'O1', 'O1', 'O1']); T.draw(G, 0); T.stop(G, 0); eq(P(G, 0).q.h, 'peek'); eq(P(G, 0).hold.length, 5); T.answer(G, 0, { idx: 0 }); eq(P(G, 0).pot.length, 2);
   const H = fort('peek'); T.order(H, 0, ['O1', 'W3', 'W3', 'W3']); T.draw(H, 0, 4); eq(P(H, 0).q, null, 'no peek after an explosion');
+});
+test('card Peek and Pick: a peeked chip is placed by its number only; a white over the limit does not explode', () => {
+  const G = fort('peek'); T.order(G, 0, ['W3', 'W3', 'W3', 'O1', 'O1', 'O1', 'O1']); T.draw(G, 0, 2); T.stop(G, 0); eq(P(G, 0).q.h, 'peek'); eq(P(G, 0).hold[0].v, 3, 'a white 3 is offered');
+  T.answer(G, 0, { idx: 0 }); eq([P(G, 0).boom, CF.whiteSum(P(G, 0)), P(G, 0).pot.length], [false, 9, 3]); eq(T.pot(G, 0), ['W3@3', 'W3@6', 'W3@9']);
+  eq(ev(G, 'place').filter(e => e.seat === 0).pop().how, 'peek', 'the place event says peek'); eq(P(G, 0).st, 'done'); T.inv(G);
+});
+test('card Peek and Pick: the power of a peeked chip is not carried out (blue 4 on a ruby space pays no points)', () => {
+  const G = fort('peek', 2, { setObj: SET('B', 4) }); T.order(G, 0, ['O1', 'G4', 'B4', 'O1', 'O1', 'O1', 'O1']); T.draw(G, 0); T.stop(G, 0); eq(P(G, 0).hold[1].c + P(G, 0).hold[1].v, 'B4');
+  T.answer(G, 0, { idx: 1 }); eq(T.pot(G, 0), ['O1@1', 'B4@5']); eq(ev(G, 'gain').filter(e => e.seat === 0 && e.k === 'vp').length, 0, 'no points from the blue 4');
 });
 test('card Ruby Glint: +2 VP when the scoring space shows a ruby, even exploded; Red Spark: +1 extra ruby', () => {
   const G = fort('glint'); play(G, ['O1', 'O1', 'O1', 'O1']); T.stop(G, 0); T.stopOthers(G, 0); T.finish(G); eq(P(G, 0).vp, 2); // space 5 = ruby, 0 VP
@@ -310,10 +332,10 @@ test('card Swap Stall: trade 1 ruby for a 1-chip (not purple/black)', () => { co
 test('card Kind Alms: only the player(s) with the fewest rubies take 1', () => { const G = withCard('alms', 3, { rubies: [3, 1, 1] }); eq(G.players.map(p => p.rubies), [3, 2, 2]); });
 test('card Underdog Gift: the fewest VP take a green 1', () => { const G = withCard('underdog', 3, { vp: [5, 0, 0] }); eq(G.players.map(p => p.bag.length), [9, 10, 10]); });
 test('card Clear the Pods: 4 VP or remove a white 1 (goes back to the supply)', () => { const G = withCard('clear'); T.answer(G, 0, { o: 'vp' }); eq(P(G, 0).vp, 4); const w0 = G.supply.W1; T.answer(G, 1, { o: 'white' }); eq(G.supply.W1, w0 + 1); eq(P(G, 1).bag.length, 8); T.inv(G); });
-test('card Rat Swarm: rat tails counted again', () => { const G = withCard('swarm', 3, { round: 2, vp: [10, 0, 10] }); eq(G.players[1].ratTails, 5); eq(G.players[1].rat, 10); });
+test('card Rat Swarm: rat tails counted again', () => { const G = withCard('swarm', 3, { round: 2, vp: [10, 0, 10] }); eq(G.players[1].ratTails, 3); eq(G.players[1].rat, 6); });
 test('card Lucky Dip: lowest total takes a blue 2, the others a ruby, chips return', () => { const G = withCard('dip', 2); eq(G.players.reduce((a, p) => a + p.bag.length, 0) >= 18, true); const bl = G.players.map(p => p.bag.filter(c => c.c === 'B' && c.v === 2).length); yes(bl[0] + bl[1] >= 1, 'someone got the blue 2'); T.inv(G); });
-test('card Rat Bribe: move the rat stone back 1-3 and take that many rubies', () => { const G = withCard('bribe', 2, { round: 2, vp: [12, 0] }); eq(G.players[1].rat, 6); eq(P(G, 1).q.d.max, 3); T.answer(G, 1, { n: 2 }); eq([P(G, 1).rat, P(G, 1).rubies], [4, 3]); eq(P(G, 0).q, null, 'the leader has no rat stone'); });
-test('card Rat Bounty: any 4-chip or 1 VP per rat tail behind the leader', () => { const G = withCard('bounty', 2, { round: 2, vp: [12, 0] }); T.answer(G, 1, { o: 'vp' }); eq(P(G, 1).vp, 6); T.answer(G, 0, { o: 'G4' }); yes(P(G, 0).bag.some(c => c.c === 'G' && c.v === 4)); });
+test('card Rat Bribe: move the rat stone back 1-3 and take that many rubies', () => { const G = withCard('bribe', 2, { round: 2, vp: [12, 0] }); eq(G.players[1].rat, 4); eq(P(G, 1).q.d.max, 3); T.answer(G, 1, { n: 2 }); eq([P(G, 1).rat, P(G, 1).rubies], [2, 3]); eq(P(G, 0).q, null, 'the leader has no rat stone'); });
+test('card Rat Bounty: any 4-chip or 1 VP per rat tail behind the leader', () => { const G = withCard('bounty', 2, { round: 2, vp: [12, 0] }); T.answer(G, 1, { o: 'vp' }); eq(P(G, 1).vp, 4); T.answer(G, 0, { o: 'G4' }); yes(P(G, 0).bag.some(c => c.c === 'G' && c.v === 4)); });
 test('card Fork in the Road: droplet 2 or a purple chip (purple only once its book is out)', () => { const G = withCard('fork'); eq(CF.moves(G, 0).map(m => m.o), ['drop']); T.answer(G, 0, { o: 'drop' }); eq(P(G, 0).droplet, 2); const H = withCard('fork', 2, { round: 3 }); eq(CF.moves(H, 0).map(m => m.o), ['drop', 'P1']); });
 test('card Fairground Dice: everyone rolls the bonus die once', () => { const G = withCard('dice', 3); eq(ev(G, 'die').length, 3); eq(G.phase, 'brew'); });
 test('card Haggler\'s Hour: draw 4, swap one for the next higher chip of its colour; if none can, take a green 1', () => {
@@ -353,8 +375,12 @@ test('purple card Clear the Pods: its points are in before the rat tails are cou
   T.answer(G, 0, { o: 'vp' }); T.answer(G, 1, { o: 'white' }); eq([P(G, 0).vp, P(G, 1).vp], [10, 10]); eq([P(G, 0).ratTails, P(G, 0).rat], [0, 0], 'tied with the leader now: no rat tails');
   const H = T.game(2); H.round = 2; P(H, 0).vp = 6; P(H, 1).vp = 10; H.force = 'clear'; CF._.startRound(H); T.answer(H, 0, { o: 'white' }); T.answer(H, 1, { o: 'vp' }); eq(P(H, 0).ratTails, D.ratTails(6, 14), 'the leader moved on: tails against 14');
 });
-test('Do-Over is not offered when the 5th chip explodes', () => {
-  const G = fort('doover'); T.order(G, 0, ['O1', 'O1', 'W3', 'W3', 'W3']); T.draw(G, 0, 5); yes(P(G, 0).boom); eq(P(G, 0).q, null); yes(T.bad(G, 0, { t: 'restart', yes: true }));
+test('Do-Over after an explosion: offered with 5 or fewer chips in the pot (3 here), restart clears the explosion', () => {
+  const G = fort('doover'); T.order(G, 0, ['W3', 'W3', 'W3']); T.draw(G, 0, 3); yes(P(G, 0).boom, 'boom on the 3rd chip'); eq(P(G, 0).q.h, 'restart', 'offered after 3 chips');
+  T.answer(G, 0, { yes: true }); eq([P(G, 0).boom, P(G, 0).pot.length, P(G, 0).st, P(G, 0).f.doUsed], [false, 0, 'draw', true]); T.inv(G);
+});
+test('Do-Over after an explosion with 6 chips in the pot: nothing is offered', () => {
+  const H = fort('doover'); T.order(H, 0, ['W2', 'W3', 'O1', 'O1', 'O1', 'W3']); T.draw(H, 0, 6); yes(P(H, 0).boom, 'boom on the 6th chip'); eq(P(H, 0).q, null, 'no question'); eq(P(H, 0).st, 'done'); yes(T.bad(H, 0, { t: 'restart', yes: true }), 'refused');
 });
 test('day 9 (Stir!): draw and stop are secret until everybody has chosen, then all are applied together', () => {
   const G = T.game(2); G.round = 9; T.order(G, 0, ['O1', 'O1', 'O1']); T.order(G, 1, ['O1', 'O1', 'O1']);

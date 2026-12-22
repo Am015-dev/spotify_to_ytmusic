@@ -69,8 +69,14 @@ SMALL.ROUTES=[{"id":"k0","t":"land","a":"verana","b":"patava"},{"id":"k1","t":"l
 SMALL.ROUTES.push({"id":"k62","t":"sea","a":"akeila","b":"ravella"});   // the 23rd sea lane of the small map: last in the array
 VTD.MAPS = { small: SMALL, large: LARGE };
 VTD.MAP_NAME = { small: 'Small map', large: 'Large map' };
-VTD.mapsFor = function (np) { return np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large']; };   // first = the normal one
-VTD.useMap = function (id) { var m = VTD.MAPS[id]; VTD.map = id; VTD.PROVS = m.PROVS; VTD.CITIES = m.CITIES; VTD.ROUTES = m.ROUTES; };
+VTD.mapsFor = function (np) {   // first = the normal one; then the maps of the expansions (maps-x.js) for this number of players
+  var l = np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];
+  for (var id in VTD.MAPS) { var m = VTD.MAPS[id]; if (m.np && np >= m.np[0] && np <= m.np[1]) l.push(id); }
+  return l;
+};
+VTD.mapName = function (id) { return VTD.MAP_NAME[id] || VTD.MAPS[id].n; };
+// CAPITAL = the town nobody builds in; START = where new carts (L) and ships (S) come into play
+VTD.useMap = function (id) { var m = VTD.MAPS[id], cap = m.CITIES.filter(function (c) { return !c.L; }).map(function (c) { return c.id; }); VTD.CAPITAL = cap[0]; VTD.START = m.START || { L: [cap[0]], S: [cap[0]] }; VTD.map = id; VTD.PROVS = m.PROVS; VTD.CITIES = m.CITIES; VTD.ROUTES = m.ROUTES; };
 VTD.useMap('small');
 root.VTD = VTD;
 if (typeof module !== 'undefined') module.exports = VTD;

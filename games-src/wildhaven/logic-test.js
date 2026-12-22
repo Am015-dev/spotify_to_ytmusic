@@ -90,7 +90,7 @@ rule('RB', 'Side I performs exactly one task.', () => { const G = game(); P(G).w
 rule('RB', 'A second worker of yours on the same task needs 2 workers.', () => { const G = game(); P(G).wFree = 1; G.tasks.rep = { 0: 1 }; setSlot(G, 0, 'assoc', 2); eq(0, WH.legal(G).filter(m => m.t === 'act' && m.a === 'assoc' && m.x === 0).length); });
 rule('RB', 'A 3rd and 4th partner zoo need Association side II.', () => { const G = game(); P(G).partners = ['afr', 'ame']; P(G).wFree = 2; act(G, 'assoc', 3); eq(0, WH.legal(G).filter(m => m.k === 'zoo').length); });
 rule('RB', 'Side II: after at least one task you may make one donation: pay, gain 1 conservation.', () => { const G = game({ n: 3 }); upgrade(G, 0, 'assoc'); act(G, 'assoc', 2); pick(G, m => m.k === 'rep'); pick(G, m => m.t === 'donate'); eq([23, 1], [P(G).money, P(G).cons]); });
-rule('RB', 'Donation costs rise 2, 2, 5, 5, 7, 7, 10, 10, then 12 each.', () => { const G = game({ n: 3 }); const l = []; for (let i = 0; i < 10; i++) { l.push(WH.donationCost(G)); G.don = Math.min(G.don + 1, 8); } eq([2, 2, 5, 5, 7, 7, 10, 10, 12, 12], l); });
+rule('RB', 'Donation costs rise 2, 5, 5, 7, 7, 10, 10, then 12 each.', () => { const G = game({ n: 3 }); const l = []; for (let i = 0; i < 9; i++) { l.push(WH.donationCost(G)); G.don = Math.min(G.don + 1, 7); } eq([2, 5, 5, 7, 7, 10, 10, 12, 12], l); });
 rule('RB', '2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12.', () => { const G = game({ n: 2 }); const l = []; for (let i = 0; i < 5; i++) { l.push(WH.donationCost(G)); G.don = Math.min(G.don + 1, 4); } eq([2, 5, 7, 10, 12], l); });
 rule('RB', 'Supporting a project gives its conservation and moves a left-edge token, gaining the bonus it uncovered.', () => { const G = game({ n: 3 }); const pid = G.base[0]; const pr = CARD[pid]; for (const a of D.animals) { if (WH.projectSlots(G, 0, pid).length) break; if (a.cat.indexOf(pr.icon) >= 0 || a.cont.indexOf(pr.icon) >= 0 || pr.icon === 'kinds' || pr.icon === 'lands') zooAdd(G, 0, a.id); } act(G, 'assoc', 5); pick(G, m => m.k === 'proj' && m.p === pid); const before = P(G).money; pick(G, m => m.t === 'left' && P(G).left[m.i] === 'im5'); eq([true, before + 5], [P(G).cons > 0, P(G).money]); });
 rule('RB', 'A player supports each project at most once.', () => { const G = game({ n: 3 }); const pid = G.base[0]; P(G).supported.push(pid); eq([], WH.projectSlots(G, 0, pid)); });
@@ -129,7 +129,7 @@ rule('RB', 'Side I Association: one task and no donation (the donation is on the
 rule('RB', 'Break income: appeal income plus kiosk income.', () => { const G = game(); P(G).appeal = 7; const m = P(G).money; breakNow(G); eq(m + 11, P(G).money); });
 
 sec('Tokens');
-rule('FAQ', 'Double token: the next time you use that card you may do the action twice.', () => { const G = game(); P(G).mult.sponsors = 1; act(G, 'sponsors', 3); pick(G, m => m.t === 'sbreak'); pick(G, m => m.t === 'sbreak'); eq(31, P(G).money); });
+rule('FAQ', 'Double token: the next time you use that card you may do the action twice.', () => { const G = game(); P(G).mult.sponsors = 1; act(G, 'sponsors', 3); pick(G, m => m.t === 'sbreak'); pick(G, m => m.t === 'again' && m.yes); pick(G, m => m.t === 'sbreak'); eq(31, P(G).money); });
 rule('RB', 'Sting X: every zoo with more appeal gets a token on its cards in the X lowest slots; a second one on the same card is discarded.', () => { const G = game(); P(G, 1).appeal = 9; FX.ability(G, 0, 'VENOM', 1, null); FX.ability(G, 0, 'VENOM', 2, null); const p = P(G, 1); eq([p.slots.slice(0, 2).sort(), [1, 1], {}], [Object.keys(p.venom).sort(), Object.values(p.venom), P(G).venom]); });
 rule('RB', 'Sting token: the strength stays; using the card discards the token and costs nothing.', () => { const G = game(); P(G).venom.sponsors = 1; act(G, 'sponsors', 4); pick(G, m => m.t === 'sbreak'); eq([29, undefined], [P(G).money, P(G).venom.sponsors]); });
 rule('RB', 'Sting token: a turn that discards none while one still lies there costs 2 money.', () => { const G = game(); P(G).venom.build = 1; P(G).venom.cards = 1; mv(G, { t: 'xtok', a: 'assoc' }); const a = P(G).money; mv(G, { t: 'xtok', a: 'assoc' }); mv(G, { t: 'xtok', a: 'build' }); eq([23, 23, ['cards']], [a, P(G).money, Object.keys(P(G).venom)]); });
@@ -212,7 +212,7 @@ function fillReq(G, a) {
   for (const k in a.req) {
     const need = a.req[k];
     if (k === 'a2') { upgrade(G, 0, 'animals'); continue; }
-    if (k === 'pz') { while (p.partners.length < need) p.partners.push(['eur', 'aus', 'afr', 'ame', 'asi'].find(c => p.partners.indexOf(c) < 0)); continue; }
+    if (k === 'pz') { if (a.cont.length) p.partners.push(a.cont[0]); while (p.partners.length < need) p.partners.push(['eur', 'aus', 'afr', 'ame', 'asi'].find(c => p.partners.indexOf(c) < 0)); continue; }
     if (k === 'sci') { for (const s of ['s223', 's205', 's226', 's220']) if (icon(G, 0, 'sci') < need) sponAdd(G, 0, s); continue; }
     for (const b of D.animals) { if (icon(G, 0, k) >= need) break; if (b.id === a.id || !b.std) continue; if (b.cat.indexOf(k) >= 0 || b.cont.indexOf(k) >= 0 || (k === 'water' && b.water) || (k === 'rock' && b.rock)) zooAdd(G, 0, b.id); }
   }
@@ -239,6 +239,7 @@ function animalCase(a) {
     a.ab.forEach(x => {
       const k = x.k, v = x.v;
       if (k === 'PACK') ap += ic.pred || 0;
+      else if (k === 'PETTING_ZOO_ANIMAL') ap += 3 * ic.pet;
       else if (k === 'ICONIC_ANIMAL') ap += Math.min(8, A.allIcons(G, v));
       else if (k === 'SPRINT') eq(s0.h - 1 + v, p.hand.length);
       else if (k === 'INVENTIVE') ok(p.x === Math.min(5, s0.x + (v || 1)), 'x tokens');
@@ -306,6 +307,16 @@ D.finals.forEach(f => rule(f.key === 'arch' || f.key === 'kinds' ? 'WIKI' : 'RB'
 sec('Card effects: universities and partner zoos');
 D.unis.forEach(u => rule('RB', u.name + ': ' + (u.hand ? 'hand limit ' + u.hand + ', ' : '') + (u.sci ? u.sci + ' research icon(s), ' : '') + (u.rp ? '+' + u.rp + ' reputation' : '') + '.', () => { const G = game({ n: 3 }); P(G).wFree = 2; act(G, 'assoc', 4); pick(G, m => m.k === 'uni' && m.u === u.id); eq([u.hand || 3, u.sci, 1 + u.rp], [P(G).handLimit, icon(G, 0, 'sci'), P(G).rep]); }));
 D.zoos.forEach(z => rule('RB', z.name + ': a ' + z.cont + ' icon and -3 cost per ' + z.cont + ' icon on animals.', () => { const G = game({ n: 3 }); act(G, 'assoc', 3); pick(G, m => m.k === 'zoo' && m.c === z.cont); const a = D.animals.find(x => x.cont.indexOf(z.cont) >= 0 && x.cont.length === 1); eq([1, a.cost - 3], [icon(G, 0, z.cont), WH.animalCost(G, 0, a, 0)]); }));
+
+sec('Published cards (tests/published.js)');
+require('./tests/published-cases.js').forEach(x => rule(x.src, x.text, x.fn));   // the values and effects typed in from public card pictures
+
+sec('Choices at the table');
+rule('RB', 'Double token: the second action may be declined; the token is spent.', () => { const G = game(); P(G).mult.sponsors = 1; act(G, 'sponsors', 3); pick(G, m => m.t === 'sbreak'); pick(G, m => m.t === 'again' && !m.yes); eq([28, 1, {}], [P(G).money, G.cur, P(G).mult]); });
+rule('RB', 'Swipe: several rivals tie for the highest appeal, the attacker chooses one.', () => { const G = game({ n: 4 }); G.pl.forEach((p, i) => p.appeal = [6, 9, 7, 9][i]); FX.ability(G, 0, 'PILFERING_1', null, null); eq([[0], [1, 3]], [[top(G).seat], WH.legal(G).map(m => m.who)]); pick(G, m => m.who === 3); eq(['pilf', 3], [top(G).k, top(G).seat]); });
+rule('RB', 'Swipe on both tracks never hits the same rival twice, ties included.', () => { const G = game({ n: 3 }); G.pl.forEach((p, i) => { p.appeal = [6, 9, 9][i]; p.cons = [0, 2, 2][i]; }); FX.ability(G, 0, 'PILFERING_2', null, null); pick(G, m => m.who === 2); pick(G, m => m.t === 'pilf'); eq([1], WH.legal(G).map(m => m.who)); });
+rule('RB', 'Trance: several rivals tie for the highest appeal, the attacker may use a card of any of them.', () => { const G = game({ n: 3 }); G.pl.forEach((p, i) => p.appeal = [6, 9, 9][i]); eq([1, 2], A.uniq(A.H.trance.moves(G, { seat: 0 }).filter(m => m.t === 'trance').map(m => m.who)).sort()); });
+rule('RB', 'Players + 1 maps on the table: picked in reverse turn order.', () => { eq([[1, 0], [0, 2, 1], [0, 3, 2, 1]], [WH.mapOrder(2, 0), WH.mapOrder(3, 1), WH.mapOrder(4, 1)]); });
 
 // =====================================================================================================
 if (process.argv.includes('--md')) {

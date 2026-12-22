@@ -17,13 +17,15 @@ function rnd(n){let t=(G.rng=(G.rng+0x6D2B79F5)|0);t=Math.imul(t^t>>>15,t|1);t^=
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);const x=a[i];a[i]=a[j];a[j]=x}return a}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const own=id=>(id/100)|0;
+const isSim=s=>!!G.sim&&G.sim.s===s;
+const SEEDDEF={};function seedDef(v){return SEEDDEF[v]||(SEEDDEF[v]={id:'seed',nm:'Bid seed '+v,kind:'seed',s:v,ar:'',tr:[],cm:[],v:0,l:0,lc:0,fx:[],txt:''})}
 function stat(k){G.stats[k]=(G.stats[k]||0)+1}
 function lg(t,seat,c,m){G.logN++;const e={i:G.logN,r:G.round,t,s:seat==null?-1:seat,c:c||''};if(m)e.m=m;G.log.push(e);if(G.log.length>600)G.log.splice(0,G.log.length-600)}
 const nm=s=>G.pl[s].name;
 const FN=s=>D.FNAME[G.pl[s].fac];
 // ---------------------------------------------------------------- card data
-function cdef(id){const s=own(id),k=id%100;return k<14?D.BASIC[k]:D.SITE[G.pl[s].fac][k-14]}
-function cname(id){if(id<0)return 'a hidden card';const k=id%100;return k<14?D.BASICNAMES[G.pl[own(id)].fac][k]:cdef(id).nm}
+function cdef(id){const s=own(id),k=id%100;if(isSim(s))return k>=50?seedDef(k-50):TB.SOLO.CARDS[k];return k<14?D.BASIC[k]:D.SITE[G.pl[s].fac][k-14]}
+function cname(id){if(id<0)return 'a hidden card';if(isSim(own(id)))return cdef(id).nm;const k=id%100;return k<14?D.BASICNAMES[G.pl[own(id)].fac][k]:cdef(id).nm}
 const KCD=n=>D.KC[n-1];
 const kname=n=>KCD(n).nm;
 const NOMOD={};
@@ -31,7 +33,7 @@ function cm(id){return G.cmod[id]||(G.cmod[id]={})}
 // where is a card (active region index) -> -1 when not Active
 function regOf(id){for(let r=0;r<NREG;r++)if(G.reg[r].up.includes(id))return r;return -1}
 function downReg(id){for(let r=0;r<NREG;r++)if(G.reg[r].down.includes(id))return r;return -1}
-const holds=(s,n)=>G.pl[s].ks.some(x=>x&&x.kc===n);
+const holds=(s,n)=>!isSim(s)&&G.pl[s].ks.some(x=>x&&x.kc===n);
 const hqHas=(P,def)=>P.hq.some(id=>cdef(id).id===def);
 const holdsHQ=(s,def)=>hqHas(G.pl[s],def);
 const isHeirCard=id=>eff(id).ar==='heir';
@@ -79,12 +81,13 @@ function detach(id){const sd=own(id),P=G.pl[sd];let z=null;
   for(const s in G.peek)removeFrom(G.peek[s],id);
   return z}
 function enforceHand(seat){now('enforceHand',{seat})}
-function toHand(seat,id){const P=G.pl[seat];detach(id);if(P.hand.length>=P.hs){P.deck.unshift(id);lg(nm(seat)+' has no room in hand: '+cname(id)+' goes on top of their deck.',seat)}else P.hand.push(id)}
-function toDisc(id){detach(id);G.pl[own(id)].disc.push(id)}
-function toLost(id){detach(id);G.lost.push(id)}
-function toBurn(id){detach(id);G.burned.push(id)}
-function toDeckTop(id){detach(id);G.pl[own(id)].deck.unshift(id)}
-function toDeckBottom(id){detach(id);G.pl[own(id)].deck.push(id)}
+function seedUsed(id){if(id<0||id%100<50||!isSim(own(id)))return false;detach(id);G.sim.used.push(id%100-50);return true}
+function toHand(seat,id){if(seedUsed(id))return;if(isSim(seat)){detach(id);G.pl[seat].deck.unshift(id);return}const P=G.pl[seat];detach(id);if(P.hand.length>=P.hs){P.deck.unshift(id);lg(nm(seat)+' has no room in hand: '+cname(id)+' goes on top of their deck.',seat)}else P.hand.push(id)}
+function toDisc(id){if(seedUsed(id))return;detach(id);G.pl[own(id)].disc.push(id)}
+function toLost(id){if(seedUsed(id))return;detach(id);G.lost.push(id)}
+function toBurn(id){if(seedUsed(id))return;detach(id);G.burned.push(id)}
+function toDeckTop(id){if(seedUsed(id))return;detach(id);G.pl[own(id)].deck.unshift(id)}
+function toDeckBottom(id){if(seedUsed(id))return;detach(id);G.pl[own(id)].deck.push(id)}
 // Active card leaves the map: remove tokens & fix up
 function leaveActive(id){const m=G.cmod[id];if(m)m.tok=0}
 // ---------------------------------------------------------------- resources
@@ -102,16 +105,18 @@ function gainLore(seat,n,why){if(n<=0)return;G.pl[seat].lore+=n;stat('lore');if(
 function setHS(seat,v){const P=G.pl[seat];const nv=Math.max(3,Math.min(8,v));if(nv!==v)stat('hsClamp');P.hs=nv}
 // ---------------------------------------------------------------- agenda / questions
 function now(h,d){G.ag.splice(G.agI++,0,{h,d:d||{}})}
+function first(h,d){G.ag.unshift({h,d:d||{}});G.agI++}
 function later(h,d){G.ag.push({h,d:d||{}})}
 const AG={},PICKH={},SELH={},QH={};
 function mkq(kind,title,seats,simul,ctx){return {kind,title,seats:seats.slice(),simul:!!simul,o:{},ctx:ctx||{},got:{}}}
 // one seat picks one option. opts: [{k,label,...}] (k unique). Answer calls PICKH[h](seat,opt,ctx)
-function askPick(seat,kind,title,opts,h,ctx){if(!opts.length)return false;const q=mkq(kind,title,[seat],false,ctx);q.h=h;q.t='pick';
+function askPick(seat,kind,title,opts,h,ctx){if(!opts.length)return false;if(isSim(seat)){first('solPick',{seat,kind,opts,h,ctx:ctx||{}});return true}const q=mkq(kind,title,[seat],false,ctx);q.h=h;q.t='pick';
   q.o[seat]=opts.map(o=>Object.assign({t:'pick'},o));G.q=q;return true}
 // one seat picks any number of items in order. items: [{v,label}]. Answer calls SELH[h](seat,chosenValues,ctx)
 function askSel(seat,kind,title,items,h,ctx,lim){lim=lim||{};const q=mkq(kind,title,[seat],false,ctx);q.h=h;q.t='sel';q.items=items;q.chosen=[];q.budget=lim.budget||null;q.min=lim.min||0;q.max=lim.max==null?items.length:lim.max;
   if(q.max>items.length)q.max=items.length;if(q.min>q.max)q.min=q.max;
   if(!items.length){return false}
+  if(isSim(seat)){first('solSel',{seat,kind,items,h,ctx:ctx||{},min:q.min,max:q.max});return true}
   buildSel(q,seat);G.q=q;return true}
 function buildSel(q,seat){const o=[];const spent=q.budget?q.chosen.reduce((t,c)=>t+q.budget.cost[c],0):0;const left=q.items.filter(it=>!q.chosen.some(c=>c===it.v)&&(!q.budget||q.budget.cost[it.v]<=q.budget.cap-spent));
   if(q.chosen.length<q.max)for(const it of left)o.push({t:'sel',k:'s:'+it.v,v:it.v,label:it.label});
@@ -119,6 +124,7 @@ function buildSel(q,seat){const o=[];const spent=q.budget?q.chosen.reduce((t,c)=
   q.o[seat]=o}
 // a yes/no style helper
 function askYN(seat,kind,title,yes,no,h,ctx){return askPick(seat,kind,title,[{k:'yes',label:yes,yes:1},{k:'no',label:no,yes:0}],h,ctx)}
+AG.solPick=d=>PICKH[d.h](d.seat,TB.solo.pick(d,G)||d.opts[0],d.ctx);AG.solSel=d=>SELH[d.h](d.seat,TB.solo.sel(d,G)||d.items.slice(0,d.min).map(x=>x.v),d.ctx);
 function flow(){let n=0;while(G&&G.phase!=='over'&&!G.q&&G.ag.length){if(n++>6000)throw new Error('agenda runaway');const x=G.ag.shift();G.agI=0;if(!AG[x.h])throw new Error('no agenda handler '+x.h);AG[x.h](x.d)}G.agI=0}
 // ---------------------------------------------------------------- order helpers
 const pos=s=>G.order.indexOf(s);
@@ -137,24 +143,25 @@ function cardLbl(id){const e=eff(id);return cname(id)+' ('+e.s+')'}
 // ---------------------------------------------------------------- setup
 const newRM=()=>({masonry:[],tempests:-1,lanes:[],mandate:[],lock:{}});
 TB.newGame=function(o){o=o||{};let pls=o.players||[];
-  // Solo (1 player): a duel against the Sim, a computer seat with its own faction. The Sim has no hand of its own to read; it plays as the AI seat. (The solo rulebook's Ambition/Scheme/Forge decks are not published in a readable form, so this Sim uses the standard 2-player rules.)
-  if(pls.length===1){const mine=pls[0].faction,other=D.FACTIONS.find(f=>f!==mine&&f!=='nobility')||D.FACTIONS.find(f=>f!==mine);pls=[pls[0],{faction:other,name:'Sim',ai:'hard',sim:true}];o=Object.assign({},o,{players:pls,order:o.order&&o.order.length===1?[0,1]:o.order})}
+  if(pls.length===1&&!o.sim)o=Object.assign({},o,{sim:{}});if(o.sim)pls=pls.concat([{faction:'bramble',name:TB.SOLO.SHORT,ai:'bramble'}]);
   const np=pls.length;if(np<2||np>4)throw new Error('The Thornbound Throne is for 1 (against the Sim) to 4 players.');
   const seed=o.seed!=null?(o.seed>>>0):Math.floor(Math.random()*2147483647);const len=LEN[o.length]?o.length:'standard';
   G={v:1,seed,rng:seed,np,len,rounds:LEN[len],round:0,phase:'setup',step:'',order:[],pl:[],reg:[],council:{relics:[],secrets:[],oaths:[]},cmk:{relics:[],secrets:[],oaths:[]},
     lost:[],burned:[],kburn:[],limbo:[],klimbo:[],road:[0,0,0,0],kdeck:[],kdisc:[],fav:{h:-1,u:3},cmod:{},rm:newRM(),used:{},cord:[],clash:null,peek:{},loc:[],bstr:[],bq:[],taken:false,infl:[],
-    ag:[],agI:0,q:null,log:[],logN:0,stats:{},over:null,bidRev:false};
+    ag:[],agI:0,q:null,log:[],logN:0,stats:{},over:null,bidRev:false,sim:null};
   for(let r=0;r<NREG;r++)G.reg.push({up:[],down:[],took:[],kc:[],done:false,n:0});
   for(let l=0;l<NLOC;l++)G.loc.push({kc:[]});
   for(const c of COUNCILS)for(let i=0;i<np;i++)G.cmk[c].push([0,0]);
-  for(let i=0;i<np;i++){const f=pls[i].faction;if(D.FACTIONS.indexOf(f)<0)throw new Error('unknown faction '+f);
+  for(let i=0;i<np;i++){const f=pls[i].faction;
+    if(f==='bramble'){const q=TB.solo.setup(i,shuffle,{advCount:3,thorns:6});G.sim=q.sim;G.burned.push(...q.burned);G.pl.push({seat:i,name:pls[i].name,ai:'bramble',fac:f,inf:0,lore:0,hs:8,hand:[],deck:q.deck,disc:[],site:q.site,hq:[],ks:[null,null,null],sup:[],tac:[],herald:-1,supp:{b:3,r:[0,0,0],x:[0,0,0],l:7},mk:[0,0,0,0,0,0],bid:null,gate:0});G.peek[i]=[];G.infl.push({});continue}
+    if(D.FACTIONS.indexOf(f)<0)throw new Error('unknown faction '+f);
     const P={seat:i,name:pls[i].name||D.FSHORT[f],ai:pls[i].ai||null,fac:f,inf:0,lore:0,hs:6,hand:[],deck:[],disc:[],site:[],hq:[],ks:[null,null,null],sup:[],
       tac:D.TACTICS[f].map(t=>({ex:false,mk:t.mk,burn:false})),herald:-1,supp:{b:5,r:[0,0,0],x:[0,0,0],l:0},mk:[0,0,0,0,0,0],bid:null,gate:0};
     G.pl.push(P);G.peek[i]=[];G.infl.push({});
     for(let k=14;k<19;k++)P.site.push(i*100+k);
     const deck=[];for(let k=0;k<13;k++)deck.push(i*100+k);shuffle(deck);P.deck=deck;P.hand=[i*100+13];
     while(P.hand.length<6)P.hand.push(P.deck.shift())}
-  G.order=o.order?o.order.slice():shuffle([...Array(np).keys()]);
+  G.order=o.order?o.order.slice():(G.sim?[G.sim.s].concat(shuffle([...Array(np-1).keys()])):shuffle([...Array(np).keys()]));
   G.kdeck=shuffle([...Array(51).keys()].map(x=>x+1));
   for(let i=3;i>=0;i--)G.road[i]=G.kdeck.shift();
   lg('The Thornbound Throne begins: '+np+' players, '+G.rounds+' rounds ('+len+'). Order: '+G.order.map(s=>nm(s)).join(', ')+'.');
@@ -207,8 +214,9 @@ function attrition(seat){const P=G.pl[seat];stat('attrition');
   const si=P.sup.indexOf(4);
   if(si>=0){stat('kc4');P.sup.splice(si,1);G.kdisc.push(4);lg(nm(seat)+' has an empty deck. The Hidden Granary saves their hand size, once.',seat,'warn')}
   else{if(P.hs>3){P.hs--;lg(nm(seat)+' has an empty deck: used cards are shuffled in. Hand size drops to '+P.hs+'.',seat,'warn')}else lg(nm(seat)+' has an empty deck: used cards are shuffled in. Hand size stays 3.',seat,'warn')}}
-function drawUp(seat){const P=G.pl[seat];let att=false;while(P.hand.length<P.hs){if(!P.deck.length){if(att)break;att=true;attrition(seat);if(!P.deck.length)break;continue}P.hand.push(P.deck.shift())}if(P.hand.length>P.hs)enforceHand(seat)}
-function drawN(seat,n){const P=G.pl[seat];let att=false;for(let i=0;i<n&&P.hand.length<P.hs;i++){if(!P.deck.length){if(att)break;att=true;attrition(seat);if(!P.deck.length)break}P.hand.push(P.deck.shift())}if(P.hand.length>P.hs)enforceHand(seat)}
+function drawUp(seat){drawN(seat,Infinity)}
+// each time a card must be drawn from an empty Deck, Attrition repeats (until the hand is full or nothing is left to draw)
+function drawN(seat,n){if(isSim(seat))return;const P=G.pl[seat];let drawn=0;while(drawn<n&&P.hand.length<P.hs){if(!P.deck.length){if(!P.disc.length&&P.hs<=3)break;attrition(seat);continue}P.hand.push(P.deck.shift());drawn++}if(P.hand.length>P.hs)enforceHand(seat)}
 AG.enforceHand=d=>{const P=G.pl[d.seat];if(P.hand.length<=P.hs)return;const n=P.hand.length-P.hs;
   askSel(d.seat,'discardDown','Your hand is over its limit ('+P.hs+'): choose '+n+' card'+(n>1?'s':'')+' to discard.',P.hand.map(id=>({v:id,label:cardLbl(id)})),'discardDown',{why:'hand size '+P.hs},{min:n,max:n})};
 SELH.discardDown=(seat,ch,d)=>{for(const id of ch)toDisc(id);const why=(d&&d.why)||'hand size';rmLog(nm(seat)+' discards '+ch.map(cname).join(', ')+(why==='hand size'||/^hand size/.test(why)?' to fit their hand size ('+G.pl[seat].hs+').':' ('+why+').'),seat,ch,'disc',why);enforceHand(seat)};
@@ -275,7 +283,7 @@ function placeOnSlot(seat,kc,occ,j){const P=G.pl[seat],old=P.ks[j];removeFrom(G.
   if(old){P.ks[j]=null;kcLeave(seat,old.kc);G.kdisc.push(old.kc);lg(nm(seat)+' discards '+kname(old.kc)+' to make room.',seat);if(old.occ!=null)toHand(seat,old.occ)}
   detach(occ);P.ks[j]={kc,occ};stat('acq:kc'+kc);lg(nm(seat)+' occupies '+kname(kc)+' with '+cname(occ)+'.',seat);
   if(kc===17)setHS(seat,P.hs+1)}
-function kcLeave(seat,kc){if(kc===17){setHS(seat,G.pl[seat].hs-1);enforceHand(seat)}}
+function kcLeave(seat,kc){if(isSim(seat))return;if(kc===17){setHS(seat,G.pl[seat].hs-1);enforceHand(seat)}}
 // remove the Kingdom Card in slot j from a player's board. occ: 'hand' | 'disc' ; dest: 'kdisc' | 'burn'
 function dropKC(seat,j,occ,dest){const P=G.pl[seat],T=P.ks[j];if(!T)return;P.ks[j]=null;kcLeave(seat,T.kc);
   if(dest==='burn')G.kburn.push(T.kc);else G.kdisc.push(T.kc);
@@ -330,6 +338,7 @@ function menuOpts(seat,d){const o=[];const ctx={step:d.step,seat};
     rs.forEach((r,i)=>o.push({t:'act',k:name+'|'+(r.id!=null?r.id:i),a:name,p:r.p||{},label:r.label}))}
   o.push({t:'done',k:'done',label:'End my '+({spring:'Spring',day:'Day',autumn:'Autumn'}[d.step])+' actions'});return o}
 AG.menus=d=>{const list=d.list||G.order;if(d.i>=list.length)return;const seat=list[d.i];
+  if(isSim(seat)){now('solMenu',{step:d.step,restrict:d.restrict||null});now('menus',Object.assign({},d,{i:d.i+1,acted:0}));return}
   G.phase=({spring:'spring',day:'summer',autumn:'autumn'})[d.step];G.step=d.step+'Actions';
   const opts=menuOpts(seat,d);if(opts.length<=1&&!d.acted){now('menus',Object.assign({},d,{i:d.i+1,acted:0}));return}
   const q=mkq('menu',nm(seat)+': '+({spring:'Spring',day:'Day',autumn:'Autumn'})[d.step]+' actions',[seat],false,d);q.t='menu';q.o[seat]=opts;G.q=q};
@@ -385,8 +394,9 @@ AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(
     if(res)G.pl[sd].disc.push(id);else G.lost.push(id);stat('elim');lg(W.t+(res?'. Resilient: it goes to the Discard Pile, not the Lost Pile.':'. It goes to the Lost Pile.'),sd,'warn',{k:'elim',ids:[id],by:W.by,why:W.why,to:res?'disc':'lost',r:c.r});
     if(eff0(id,'heir')&&holds(sd,41)){const j=slotOf(sd,41);if(j>=0){toHand(sd,id);dropKC(sd,j,'hand','kdisc');stat('kc41');lg('War Banner returns the Heir to hand and is discarded.',sd,'',{k:'save',ids:[id],why:'War Banner'})}}
     else if(holds(sd,33))trig.push({t:'helm',id,seat:sd})}
+  const hotIron={};for(const sc in kills){const sd=own(+sc);if(G.rm.lanes.includes(sd)&&!hotIron[sd])hotIron[sd]=+sc}
+  for(const sd in hotIron){gainInf(+sd,1,'Hot Iron','their '+cname(hotIron[sd])+' eliminated a card');gainLore(+sd,1,'Hot Iron')}
   for(const sc in kills){const id=+sc,sd=own(id);
-    if(G.rm.lanes.includes(sd)){gainInf(sd,1,'Hot Iron','their '+cname(id)+' eliminated a card');gainLore(sd,1,'Hot Iron')}
     if(holds(sd,35)&&cdef(id).ar==='heir'){gainInf(sd,1,'Night Blades','their Heir eliminated a card');stat('kc35')}
     if(cdef(id).fx.includes('cellar'))trig.push({t:'cellar',id,seat:sd})}
   for(const t of trig)now('elimTrig',t);now('clashTally')};
@@ -423,7 +433,7 @@ AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
   for(const id of R.up)if(own(id)===w&&cdef(id).fx.includes('skyrun')&&eff(id).fx.has('skyrun')){gainInf(w,1,'Heron Lancers');stat('cln_a3')}
   if(holds(w,17)&&R.up.some(id=>own(id)===w&&eff(id).ar==='heir')){gainInf(w,1,'Crown Signet');stat('kc17')}
   const l0=2*r;askPick(w,'location','Choose a Location in '+regionName(r)+' to claim.',[l0,l0+1].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[l][2]+' Influence'+(D.LOCS[l][3]?' and '+D.LOCS[l][3].replace(/\.$/,''):'')})),'location',{})};
-PICKH.location=(seat,opt)=>{lg(nm(seat)+' claims '+locName(opt.loc)+'.',seat);now('locReward',{seat,l:opt.loc,noInf:false});now('heraldRw',{seat,l:opt.loc});now('regionDone')};
+PICKH.location=(seat,opt)=>{lg(nm(seat)+' claims '+locName(opt.loc)+'.',seat);now('heraldRw',{seat,l:opt.loc});now('locReward',{seat,l:opt.loc,noInf:false});now('regionDone')};
 AG.regionDone=()=>{const c=G.clash;if(!c)return;G.reg[c.r].done=true;endClashMods();G.clash=null};
 AG.locReward=d=>{const {seat,l}=d;stat('loc'+l);if(!d.noInf)gainInf(seat,D.LOCS[l][2],locName(l));
   for(const k of G.loc[l].kc)if(k.n===11){gainInf(k.o,1,'Toll Bridge');stat('kc11')}
@@ -702,10 +712,10 @@ tactic('nob_t4','autumn',seat=>COUNCILS.some(c=>G.council[c].some(id=>own(id)!==
 AG.inquest=d=>{const items=[];for(const c of COUNCILS)for(const id of G.council[c])if(own(id)===d.seat)items.push({v:id,label:cardLbl(id)+' ('+councilName(c)+')'});if(!items.length)return;
   askSel(d.seat,'inquest','Purge the Benches: choose Council cards to move to your deck top. First chosen goes on top. You gain 1 Lore each.',items,'inquest',{},{min:0})};
 SELH.inquest=(seat,ch)=>{if(!ch.length)return;placeOrdered(seat,ch,'top',0);gainLore(seat,ch.length,'Purge the Benches')};
-tactic('cln_t3','autumn',seat=>{if(holds(seat,5)||!G.pl[seat].hand.length)return[];const o=[];for(const s2 of others(seat))G.pl[s2].ks.forEach((T,j)=>{if(T&&T.occ!=null)o.push({id:s2+'s'+j,p:{s2,j},label:'Reed Ambush: take '+kname(T.kc)+' from '+nm(s2)})});return o},(seat,p)=>{
+tactic('cln_t3','autumn',seat=>{if(!G.pl[seat].hand.length)return[];const o=[];for(const s2 of others(seat))G.pl[s2].ks.forEach((T,j)=>{if(T&&T.occ!=null)o.push({id:s2+'s'+j,p:{s2,j},label:'Reed Ambush: take '+kname(T.kc)+' from '+nm(s2)})});return o},(seat,p)=>{
   askPick(seat,'occupier','Reed Ambush: choose the card from your hand that will occupy it.',G.pl[seat].hand.map(id=>({k:'c'+id,id,label:cardLbl(id)})),'raiders',p)});
-PICKH.raiders=(seat,opt,d)=>{const V=G.pl[d.s2],T=V.ks[d.j];if(!T)return;const kc=T.kc,oc=T.occ;V.ks[d.j]=null;kcLeave(d.s2,kc);toHand(d.s2,oc);stat('steal');lg(nm(seat)+' takes '+kname(kc)+' from '+nm(d.s2)+' (Reed Ambush).',seat,'big');
-  const crew=G.pl.findIndex((p,i)=>holds(i,9));if(kc===9){stat('kc9');gainInf(seat,1,'Knife Guild stolen')}else if(crew>=0){stat('kc9');gainInf(crew,1,'Knife Guild: a Kingdom Card was stolen')}acquireKC(seat,kc,opt.id,{stolen:true})};
+PICKH.raiders=(seat,opt,d)=>{const V=G.pl[d.s2],T=V.ks[d.j];if(!T)return;const kc=T.kc,oc=T.occ;V.ks[d.j]=null;kcLeave(d.s2,kc);toHand(d.s2,oc);stat('raid');lg(nm(seat)+' takes '+kname(kc)+' from '+nm(d.s2)+' (Reed Ambush).',seat,'big');
+  acquireKC(seat,kc,opt.id,{})};
 tactic('cln_t4','autumn',seat=>{const P=G.pl[seat];return P.hand.length<P.hs&&cardsOfSeatActive(seat).concat(P.disc).length?[{label:'Cards Come Home: return Active and/or Discard Pile cards to your hand'}]:[]},seat=>{const P=G.pl[seat];
   askSel(seat,'brine','Cards Come Home: choose Active or Discard cards to return (up to '+(P.hs-P.hand.length)+').',cardsOfSeatActive(seat).map(id=>({v:id,label:cardLbl(id)+' (Active)'})).concat(P.disc.map(id=>({v:id,label:cardLbl(id)+' (Discard Pile)'}))),'brine',{},{min:0,max:P.hs-P.hand.length})});
 SELH.brine=(seat,ch)=>{for(const id of ch)toHand(seat,id);if(ch.length)lg(nm(seat)+' returns '+ch.length+' card'+(ch.length>1?'s':'')+' to their hand (Cards Come Home).',seat)};
@@ -771,6 +781,7 @@ TB.stripView=function(Gx,seat){const V=clone(Gx);V.me=seat;delete V.rng;V.seed=0
   V.peek={[seat]:(V.peek[seat]||[]).slice()};
   if(V.clash)V.clash.added=V.clash.added.map(id=>own(id)===seat?id:hide(id));
   for(const id in V.cmod){const k=+id;const hiddenCard=V.pl[own(k)].hand.includes(k)&&own(k)!==seat||V.pl[own(k)].deck.includes(k)&&own(k)!==seat;if(hiddenCard)delete V.cmod[id]}
+  if(Gx.sim){const S=Gx.sim;V.pl[S.s].site=V.pl[S.s].site.map(hide);V.burned=V.burned.map(x=>own(x)===S.s&&x%100>=12?hide(x):x);V.sim=TB.solo.view(S,Gx.pl[S.s].deck,Gx.reg.map(R=>R.down.filter(id=>own(id)===S.s)))}
   if(V.q){const q=V.q;if(!q.seats.includes(seat)){q.o={};q.ctx={};q.items=q.items?[]:undefined;q.chosen=q.chosen?[]:undefined;q.budget=undefined}else{for(const s in q.o)if(+s!==seat)delete q.o[s]}
     if(q.pl){const np={};for(const s in q.pl)np[s]=+s===seat?q.pl[s]:hide(q.pl[s]);q.pl=np}q.got={};if(q.st){const st={};if(q.st[seat])st[seat]=q.st[seat];q.st=st}
     if(q.simul){q.ctx={}}}
@@ -803,7 +814,7 @@ TB.invariants=function(Gx){const E=[];G=Gx;const np=Gx.np;
     P.ks.forEach((T,j)=>{if(T&&T.occ!=null)put(T.occ,s+'occ'+j)});if(P.bid!=null)put(P.bid,s+'bid')}
   for(let r=0;r<NREG;r++){for(const id of Gx.reg[r].up)put(id,'up'+r);for(const id of Gx.reg[r].down)put(id,'down'+r)}
   for(const c of COUNCILS)for(const id of Gx.council[c])put(id,'council'+c);for(const id of Gx.lost)put(id,'lost');for(const id of Gx.burned)put(id,'burned');for(const id of Gx.limbo)put(id,'limbo');
-  for(const P of Gx.pl)for(let k=0;k<19;k++)if(seen[P.seat*100+k]==null)E.push('card '+(P.seat*100+k)+' is nowhere');
+  for(const P of Gx.pl)for(let k=0;k<(isSim(P.seat)?20:19);k++)if(seen[P.seat*100+k]==null)E.push('card '+(P.seat*100+k)+' is nowhere');
   const kseen={};const kput=(n,w)=>{if(kseen[n])E.push('KC '+n+' twice: '+kseen[n]+' and '+w);else kseen[n]=w};
   for(const n of Gx.kdeck)kput(n,'deck');for(const n of Gx.klimbo)kput(n,'limbo');for(const n of Gx.road)if(n)kput(n,'road');for(const n of Gx.kdisc)kput(n,'disc');for(const n of Gx.kburn)kput(n,'burn');
   for(const P of Gx.pl){P.ks.forEach((T,j)=>{if(T)kput(T.kc,P.seat+'slot'+j)});for(const n of P.sup)kput(n,P.seat+'sup')}
@@ -811,7 +822,7 @@ TB.invariants=function(Gx){const E=[];G=Gx;const np=Gx.np;
   for(let n=1;n<=51;n++)if(!kseen[n])E.push('KC '+n+' is nowhere');
   const q=Gx.q;const pendingDiscard=(Gx.ag.some(x=>x.h==='enforceHand'))||(q&&q.kind==='discardDown');
   for(const P of Gx.pl){if(P.hs<3||P.hs>8)E.push('hand size '+P.hs+' out of range for '+P.seat);if(P.hand.length>P.hs&&!pendingDiscard)E.push('hand over limit '+P.seat+': '+P.hand.length+'>'+P.hs);
-    if(P.inf<0||P.lore<0)E.push('negative tokens '+P.seat);const sp=P.supp;const tot=sp.b+sp.l+sp.r.reduce((a,b)=>a+b,0)+sp.x.reduce((a,b)=>a+b,0);if(tot!==5)E.push('supporters '+P.seat+' total '+tot);
+    if(P.inf<0||P.lore<0)E.push('negative tokens '+P.seat);const sp=P.supp;const tot=sp.b+sp.l+sp.r.reduce((a,b)=>a+b,0)+sp.x.reduce((a,b)=>a+b,0);if(tot!==(isSim(P.seat)?10:5))E.push('supporters '+P.seat+' total '+tot);
     if(sp.b<0||sp.l<0||sp.r.some(x=>x<0)||sp.x.some(x=>x<0))E.push('negative supporters');
     if(P.herald<-1||P.herald>5)E.push('bad herald');if(P.ks[2]&&!hqHas(P,'upr_hq1'))E.push('hollow slot without HQ');if(P.gate<0)E.push('gate<0');
     P.tac.forEach(t=>{if(t.mk<0)E.push('tactic markers<0')});for(let l=0;l<6;l++)if(P.mk[l]<0)E.push('mk<0');
@@ -858,6 +869,6 @@ TB.test={
   answer(Gx,seat,m){const mv=TB.moves(Gx,seat);const f=typeof m==='function'?mv.find(m):mv.find(x=>x.k===m||x.label===m||(x.t===m));if(!f)throw new Error('no such move for seat '+seat+': '+m+' among '+mv.map(x=>x.k).join(','));const r=TB.apply(Gx,f);if(!r.ok)throw new Error('apply failed: '+r.err+(r.stack?'\n'+r.stack:''));return f},
   info:{eff:id=>eff(id),cdef:id=>cdef(id),cname:id=>cname(id)}
 };
-TB.ACT=ACT;TB.internal={eff:id=>eff(id),setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,get G(){return G}};
+TB.ACT=ACT;TB.internal={eff:id=>eff(id),setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,lg,nm,isSim,toDeckTop,toDeckBottom,seedUsed,stealInf,shuffle,get G(){return G}};
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

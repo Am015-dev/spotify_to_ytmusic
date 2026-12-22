@@ -1,0 +1,1118 @@
+{
+ "slug": "eternal-decks",
+ "boxes": [
+  {
+   "id": "base-a",
+   "name": "Base box: common rules and stage A",
+   "year": 2025,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Sleepers of the three first families",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Cards in their decks",
+     "published": 96,
+     "ours": 96,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Starting cards",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Row cards, common",
+     "published": 11,
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "River Prisms",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Last Light card",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Signal stones",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Gem recipes",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stars",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Favors",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Player counts",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "R1 Cards come in five colours (red, blue, green, yellow, purple), numbers 1-9; two-colour cards are red/green or blue/yellow.",
+     "state": "in",
+     "test": "rules-test.js R1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R2 Each player has a 5-card Starting Deck: 1-5 in their own colour; shuffle it, draw 3 as the hand, the other 2 are the face-down Player Deck.",
+     "state": "in",
+     "test": "rules-test.js R2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R3 Each player has 2 Signal stones.",
+     "state": "in",
+     "test": "rules-test.js R3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R4 Two players: each also shuffles a second colour's Starting Deck, removes 3 unseen and puts the other 2 under their Player Deck (7 cards).",
+     "state": "in",
+     "test": "rules-test.js R4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R5 Three players: 6 Gems. The recipes \"any two\" and \"any three\" are not in the game.",
+     "state": "in",
+     "test": "rules-test.js R5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R6 Each of the 3 rows has 7 spaces. Three sleeping Eternals stand at the right end, so lap 1 has 4 open spaces, then 5, 6 and 7 as Eternals leave.",
+     "state": "in",
+     "test": "rules-test.js R6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R7 Beginner rows: top = Summit (each number higher than the last), middle = Hollow (each lower), bottom = Hearth (no order), the same on all four laps. Other levels: see L1-L4.",
+     "state": "in",
+     "test": "rules-test.js R7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R8 The River Bonus pile holds 3 River Prisms on top of the Last Light card.",
+     "state": "in",
+     "test": "rules-test.js R8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R9 3 Favor tokens, 8 Gems (one per recipe), 6 Stars on the board.",
+     "state": "in",
+     "test": "rules-test.js R9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R10 Each Eternal's deck is 8 cards: 1 ability card + 7 number or Prism cards (Night Count: no ability card, 6 numbers + 2 Prisms; Pale Lantern and Rattlebones: 6 numbers + 1 Prism). The deck is shuffled at setup and not again when it ",
+     "state": "in",
+     "test": "rules-test.js R10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R11 Turns go clockwise from the starting player.",
+     "state": "in",
+     "test": "rules-test.js R11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R12 On your turn you take exactly ONE action: play a card (to the Field, to the River, or use an ability card), make a Gem, or give a card. No passing.",
+     "state": "in",
+     "test": "rules-test.js R12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R13 After the action, draw from your own Player Deck until you hold 3 cards. With 3 or more you draw none and discard none; an empty deck means you keep fewer.",
+     "state": "in",
+     "test": "rules-test.js R13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R14 You lose together if the player whose turn it is cannot take an action (no cards in hand).",
+     "state": "in",
+     "test": "rules-test.js R14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R15 Stars reaching 4 wins at once; if a win and a loss happen on the same turn, the win counts.",
+     "state": "in",
+     "test": "rules-test.js R15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R16 A number card goes into the leftmost empty space of one row; no gaps, no moving cards later. At most one Field card per turn.",
+     "state": "in",
+     "test": "rules-test.js R16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R17 Next to each other in a row, two cards may not share a colour or a number. Only same-row neighbours count.",
+     "state": "in",
+     "test": "rules-test.js R17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R18 Summit: higher than the previous number. Hollow: lower. Hearth: any order.",
+     "state": "in",
+     "test": "rules-test.js R18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R19 A two-colour card is not a wild card: you choose its left/right orientation as you place it and it is fixed; the touching edge colours must differ.",
+     "state": "in",
+     "test": "rules-test.js R19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R20 A Prism card may always be played on an open row (unless the no-Prism curse is active), next to anything, also after a 9 on the Up row or a 1 on the Down row, any number of times. Afterwards it stands for whatever number and colou",
+     "state": "in",
+     "test": "rules-test.js R20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R21 An active curse stops matching cards from going to the Field (they can still go to the River or into a Gem).",
+     "state": "in",
+     "test": "rules-test.js R21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R22 Filling the last open space of a row (the one next to the Eternals) wakes ONE Eternal of that row; the player who placed the card picks which.",
+     "state": "in",
+     "test": "rules-test.js R22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R23 That Eternal goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split).",
+     "state": "in",
+     "test": "rules-test.js R23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R24 The row's cards go to the discard pile (a Hearth bonus card leaves the game); the other Eternals shift right, so the next lap has one more space (4, 5, 6, then 7).",
+     "state": "in",
+     "test": "rules-test.js R24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R25 The woken Eternal's curse is active from now until a Gem covers it.",
+     "state": "in",
+     "test": "rules-test.js R25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R26 Filling a row on its 4th lap (no Eternals left) gives a bonus and closes the row. Its cards STAY on the table; no more cards may be added. Top row: the player at once puts the Hearth bonus card into the next space of another open ",
+     "state": "in",
+     "test": "rules-test.js R26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R27 Any card may go to the River; no placement rules apply there.",
+     "state": "in",
+     "test": "rules-test.js R27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R28 When the River reaches 5 cards, the active player takes the top River Prism into hand, then all River cards go to the discard pile. If no River Prism is left, the Last Light is taken and you lose together.",
+     "state": "in",
+     "test": "rules-test.js R28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R29 Make a Gem: put hand cards that fit one unused recipe into the River and give the Gem to a woken Eternal without one (your choice). Not allowed if no such Eternal exists.",
+     "state": "in",
+     "test": "rules-test.js R29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R30 Recipes, each used once: any 2 cards; any 3 cards; 3 of one colour; 3 of different colours; one 1 or 9; a pair (same number); three of a kind; one each of 1, 5 and 9 (this one also gives a Star).",
+     "state": "in",
+     "test": "rules-test.js R30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R31 In a recipe a two-colour card counts as one colour of your choice; a Prism counts as any colour and number; ability cards count only toward \"any\" recipes.",
+     "state": "in",
+     "test": "rules-test.js R31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R32 Gem cards entering the River can trigger the River Bonus (5 or more).",
+     "state": "in",
+     "test": "rules-test.js R32",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R33 Spend a Favor token to give any card from your hand to another player, face down. No Favor left = no giving.",
+     "state": "in",
+     "test": "rules-test.js R33",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R34 An ability card is played to the discard pile and its power happens; or it may go to the River with no power.",
+     "state": "in",
+     "test": "rules-test.js R34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R35 Summit Eternal ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star.",
+     "state": "in",
+     "test": "rules-test.js R35",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R36 Pale Lantern: everyone shows their hand until the end of the turn.",
+     "state": "in",
+     "test": "rules-test.js R36",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R37 Rattlebones: get back one spent Favor token.",
+     "state": "in",
+     "test": "rules-test.js R37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R38 Brewmother: make any unused Gem without spending cards (not the 1-5-9 recipe).",
+     "state": "in",
+     "test": "rules-test.js R38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R39 Mirrorveil: put a Prism card from the discard pile back on the River Bonus pile.",
+     "state": "in",
+     "test": "rules-test.js R39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R40 Mazehorn: swap it with any card on the Field, also in a closed row, but never the Hearth bonus card; it counts as a Prism there and the swapped card goes to your hand. In the hand it is a power card, so the no-Prism curse does not",
+     "state": "in",
+     "test": "rules-test.js R40",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R41 Deepcoil: take any two cards from the River into your hand, one when only one lies there.",
+     "state": "in",
+     "test": "rules-test.js R41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R42 A Gem given to the 1st, 2nd or 3rd woken Eternal: Star.",
+     "state": "in",
+     "test": "rules-test.js R42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R43 A Gem given to the 4th, 5th or 6th woken Eternal: Star.",
+     "state": "in",
+     "test": "rules-test.js R43",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R44 The 9th Eternal wakes: Star.",
+     "state": "in",
+     "test": "rules-test.js R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R45 The 1-5-9 Gem: Star.",
+     "state": "in",
+     "test": "rules-test.js R45",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R46 Hearth row filled on its 4th lap: Star.",
+     "state": "in",
+     "test": "rules-test.js R46",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R47 Third Summit ability card on the Crown stand: Star.",
+     "state": "in",
+     "test": "rules-test.js R47",
+     "source": "BOOK"
+    },
+    {
+     "rule": "R48 You may never say the number or colour of a card in your hand. Signal stones are put on a row or the River at any time, for free, to show where you want to play next.",
+     "state": "in",
+     "test": "rules-test.js R48",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F1 Foxglove (Summit family): curse no 9s. Its power card is a crown piece like the other three (R35).",
+     "state": "in",
+     "test": "rules-test.js F1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F2 Night Count (Hollow family): curse no purple cards. No power card: its 8 cards are 6 numbers and 2 Prisms.",
+     "state": "in",
+     "test": "rules-test.js F2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F3 Dustwrap (Hearth family): curse no yellow cards and no blue/yellow cards. Power: draw 3 cards from the top of any players' decks, in any mix, into your hand (fewer only when all decks together hold fewer).",
+     "state": "in",
+     "test": "rules-test.js F3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F4 Outside Beginner, one of the four in each family is left out at random at setup.",
+     "state": "in",
+     "test": "rules-test.js F4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "L1 Beginner: fixed rows Up, Down, Any and the fixed nine Sleepers.",
+     "state": "in",
+     "test": "rules-test.js L1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "L2 Standard: top Up, middle Down on all laps. The bottom row has a face-down stack of four row cards in random order: Apart, Ring, Edges, Odd. The top one is face up; when the row wakes a Sleeper the next one turns up, one per lap.",
+     "state": "in",
+     "test": "rules-test.js L2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "L3 Expert: top Up on all laps. Middle and bottom rows each have a stack of four, dealt at random from these eight: Down, Apart, Ring, Edges, Odd, Even, Stairs, Low Ring.",
+     "state": "in",
+     "test": "rules-test.js L3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "L4 The row cards. R17 (neighbours share no colour and no number) and R19 always apply too. A Prism fits any of them.",
+     "state": "in",
+     "test": "rules-test.js L4",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "base-b",
+   "name": "Base box: levels, Keys and stage B",
+   "year": 2025,
+   "switch": "stage choice",
+   "items": [
+    {
+     "what": "Ghost row cards",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Purple Star cards",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Keys",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stage card Gem",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Levels (Beginner, Standard, Expert, Pro)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "N1 Skull card `{k:'s', c:[colour]}`. Blank Skull `{k:'w'}`. Doorkeeper power card `{k:'dk', dk:'pair'|'trip'|'shuffle'|'idle'}`. Heart card `{k:'ab', ab:'heart'}`.",
+     "state": "in",
+     "test": "rules-test.js N1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "N2 Bright decks (8 cards each, S = skull of the first colour): wind `Sr Sr Sr 1r 3b 6b 6g 9g`; ruff `Sb Sb Sb 2b 2g 3g 8y 9y`; lamp `Sg Sg Sg 4g 4r 5r 6y 7y`; ember `Sy Sy Sy 3y 3b 5b 6r 9r`. No power cards.",
+     "state": "in",
+     "test": "rules-test.js N2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "N3 Drift deck: 40 cards, 1-9 in red, blue, green, yellow and 4 Prisms. Shuffled at set-up; every Drift Sleeper in the game gets 8 unseen cards; the rest leaves the game.",
+     "state": "in",
+     "test": "rules-test.js N3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "N4 Doorkeeper deck: first half = skull red, blue, green, yellow, `pair`, `shuffle`, and with exactly 3 players 2 x `idle`; second half = skull red, blue, green, yellow, purple, purple, `trip`, `shuffle`. Each half shuffled, first hal",
+     "state": "in",
+     "test": "rules-test.js N4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "N6 Doorkeeper starting cards: purple 1-5. A player may take them as starting deck once stage F was won (option `dkdeck`).",
+     "state": "in",
+     "test": "rules-test.js N6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "N5 Purple Star cards 1-9 (stages B, C). Blank Skulls 4 (stage D).",
+     "state": "in",
+     "test": "rules-test.js N5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "T1 stack4 = apart, ring, edges, odd shuffled. stack8 = down, apart, ring, edges, odd, even, stairs, lowring shuffled, 4 on the middle and 4 on the bottom row. stack9n = up, down, apart, ring, edges, odd, even, stairs, free: 4 + 4, on",
+     "state": "in",
+     "test": "rules-test.js T1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "T2 In every row of a family one of its four is left out at random, except: Stage A Beginner keeps its fixed nine; the Ghost Quarter top row uses all four.",
+     "state": "in",
+     "test": "rules-test.js T2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "T3 Pro: the River pile holds purple 1, 5 and 9 in place of the 3 River Prisms (",
+     "state": "in",
+     "test": "rules-test.js T3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "T4 Drift Sleepers have no lasting curse, so they need no Gem. They still take a place on the Waking line, and a Gem may be put on them (a Star source can be reached that way).",
+     "state": "in",
+     "test": "rules-test.js T4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "T5 Where a Bright Sleeper is awake in stages C and E, its help works too, and skulls follow D5-D12 (no damage).",
+     "state": "in",
+     "test": "rules-test.js T5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "K1 Win with 4 Keys (stage A: 4 Stars). A win beats a loss in the same turn (R15).",
+     "state": "in",
+     "test": "rules-test.js K1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "K2 Five Stars: Gem on Sleeper 1-3, Gem on 4-6, the 9th on the Waking line, the 1-5-9 Gem, bottom row filled a 4th time. The Crown stand is not used.",
+     "state": "in",
+     "test": "rules-test.js K2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "K3 Each Star gives the player whose turn it is a Star Bonus (per stage). A Summit power card goes to the used pile and gives the Star Bonus too, without a Star.",
+     "state": "in",
+     "test": "rules-test.js K3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B1 Top row: the four Hollow Sleepers (lantern, bones, brew, count), each with a Key. The fourth lies on the bonus space, so the laps are 4, 5, 6 and 7 spaces. No Any card bonus for the top row.",
+     "state": "in",
+     "test": "rules-test.js B1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B2 The four Ghost rules `keep mist thorn fair` in a shuffled stack on the top row, next one on each waking.",
+     "state": "in",
+     "test": "rules-test.js B2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B3 keep: higher each time, one colour. mist: all the same number, never the same colour side by side. thorn: one colour, neighbours at least 3 apart. Purple stands in for the row's colour and does not set it; purple next to purple is",
+     "state": "in",
+     "test": "rules-test.js B3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B4 While fair is face up every player may play one or TWO cards on their turn, to rows and/or the River (2 on rows, 2 in the River, or 1 and 1). What they trigger (waking, River) happens after both. After a 5th River card no 6th may ",
+     "state": "in",
+     "test": "rules-test.js B4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B5 A woken Hollow Sleeper goes on the Stage card with its Key; the one that lay there moves to the Waking line, curse on again, and the Stage card Gem goes back.",
+     "state": "in",
+     "test": "rules-test.js B5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B6 The Stage card has its own Gem: one 4, or any two cards. No other recipe can cover the Sleeper there.",
+     "state": "in",
+     "test": "rules-test.js B6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B7 Star Bonus: any one of the purple Star cards still there.",
+     "state": "in",
+     "test": "rules-test.js B7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "B8 The 4th Key wins.",
+     "state": "in",
+     "test": "rules-test.js B8",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "base-c",
+   "name": "Base box: stage C",
+   "year": 2025,
+   "switch": "stage choice",
+   "items": [
+    {
+     "what": "Mirror row card",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Puzzle cards",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "C1 `mirror` row on all 4 laps: the numbers read the same from both ends. With w spaces to fill in this lap, space i (from 0) and space w-1-i carry the same number; with an even w the two middle cards are equal and that is allowed; no",
+     "state": "in",
+     "test": "rules-test.js C1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "C2 Puzzles, 16 cards, 4 of each level. `.` = free. Rows top / middle / bottom:",
+     "state": "in",
+     "test": "rules-test.js C2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "C3 Two stacks, each one random card per level, level 1 on top; both top cards face up.",
+     "state": "in",
+     "test": "rules-test.js C3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "C4 A puzzle is made when cards lying on the rows show its colours in exactly that shape, not turned: columns next to each other, rows next to each other. A shape two rows high may lie on top+middle or middle+bottom.",
+     "state": "in",
+     "test": "rules-test.js C4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "C5 It counts only right after the card that finishes it was played (from hand, or a Mazehorn swap, or the Any card), so check only shapes that contain that space. It is checked before a waking.",
+     "state": "in",
+     "test": "rules-test.js C5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "C6 A two-colour card shows either colour whichever way it lies. A Prism, a Mazehorn and the Any card show any colour. An uncovered skull shows nothing.",
+     "state": "in",
+     "test": "rules-test.js C6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "C7 A made puzzle gives the Key of its level; both cards of that level leave; the next two turn up. Four Keys win.",
+     "state": "in",
+     "test": "rules-test.js C7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "C8 Star Bonus as B7.",
+     "state": "in",
+     "test": "rules-test.js C8",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "base-d",
+   "name": "Base box: stage D",
+   "year": 2025,
+   "switch": "stage choice",
+   "items": [
+    {
+     "what": "Bright Sleepers",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Cards in their decks",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Doorkeeper cards",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Blank Skulls",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Second Last Light card",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Doorkeeper stones (strength, reminder)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "D1 Top row up on all laps, three Bright Sleepers. Red begins.",
+     "state": "in",
+     "test": "rules-test.js D1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D2 Strength 20. Keys at 15, 10, 5 and 0: the first Key needs 5 damage, then 10, 15, 20. After each Key the strength is 20 again and damage left over is lost.",
+     "state": "in",
+     "test": "rules-test.js D2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D3 A number card laid on a skull does its number as damage. A Prism, Mazehorn or Any card does none.",
+     "state": "in",
+     "test": "rules-test.js D3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D4 The Doorkeeper acts after every player had one turn (2 players: two turns each). It turns up its top card. Skull: first row of top, middle, bottom where a player could play it by the rules and curses, else the used pile. `pair` / ",
+     "state": "in",
+     "test": "rules-test.js D4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D5 A skull goes on a row like a number card: leftmost free space, not beside its own colour (skull or number), curses count (its colour), Ring rules count. Numbers do not matter for it: also right of a 9 on up and right of a 1 on dow",
+     "state": "in",
+     "test": "rules-test.js D5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D6 On a skull may go: a number card with its colour (two-colour: either), any Prism, the Any card. Always the leftmost open skull of the row first.",
+     "state": "in",
+     "test": "rules-test.js D6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D7 As long as a row has an open skull no number card, Prism or Any card may go to the right of it.",
+     "state": "in",
+     "test": "rules-test.js D7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D8 The covering card obeys the row rule and the curses, as if it were played in that space (compare with the cards left of it; number not equal to its left neighbour; ring over the whole row). Its touching colours are checked only wh",
+     "state": "in",
+     "test": "rules-test.js D8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D9 A skull never wakes a Sleeper and never wins a 4th lap bonus. A full row does that when its last open skull is covered; the covering player counts as the one who filled it.",
+     "state": "in",
+     "test": "rules-test.js D9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D10 A skull cannot go into the River or a Gem. It can be given away for a Favor. A player whose hand has no legal move loses for all.",
+     "state": "in",
+     "test": "rules-test.js D10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D11 Mazehorn swaps with an open skull, or with the card on top of a skull (the skull stays below).",
+     "state": "in",
+     "test": "rules-test.js D11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D12 Star Bonus: a Blank Skull while there are any. It can only be laid on an open coloured skull anywhere on the rows; then a number card of ANY colour may cover it and do damage.",
+     "state": "in",
+     "test": "rules-test.js D12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D13 Bright help while awake without a Gem: wind = one or two cards a turn, exactly as B4; ruff = up to two cards of the same colour side by side, in every row, never three; lamp = everybody refills to 4; ember = up to two equal number",
+     "state": "in",
+     "test": "rules-test.js D13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "D14 A Gem ends the help, so nobody has to give one; but it still counts for Stars.",
+     "state": "in",
+     "test": "rules-test.js D14",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "base-e",
+   "name": "Base box: stage E",
+   "year": 2025,
+   "switch": "stage choice",
+   "items": [
+    {
+     "what": "Drift Sleepers",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Drift deck cards",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Task cards",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "E1 Top row up, three Drift Sleepers. Red begins.",
+     "state": "in",
+     "test": "rules-test.js E1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "E2 Drift Sleepers act once, when they wake: snow = every player loses the top card of their deck; eye = two cards leave the rows, last card of the top row first, then rightwards to left, then middle, then bottom, not the row it woke ",
+     "state": "in",
+     "test": "rules-test.js E2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "E3 No talk and no Signal stones at first. Star 1: stones may be used. Star 2: all Task cards lie open. Stars 3, 4, 5 and every Summit power card: all hands are shown until the end of the turn.",
+     "state": "in",
+     "test": "rules-test.js E3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "E4 Task cards: each player gets the start task of their colour, one of `6 7 8 9`, one of the eight general ones. Hidden from the others until Star 2. With 4 players the four general ones left leave the game; with 2 or 3 they are the ",
+     "state": "in",
+     "test": "rules-test.js E4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "E5 Start task: at the moment the 3rd or the 4th Star comes you hold a 1-5 of your colour (two-colour counts, Prism not). Number task: you play that number on a row before the 3rd Star.",
+     "state": "in",
+     "test": "rules-test.js E5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "E6 General tasks: `star` x2 you win a Star (not by a Summit power); `gem3` x2 you make the col3, dif3 or trip Gem (Brewmother counts); `late` you give a Gem to the 7th, 8th or 9th Sleeper (or wake clay there and it takes a Gem); `col",
+     "state": "in",
+     "test": "rules-test.js E6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "E7 A done task moves your Key one step; two steps bring it home. 4 players: your third task then leaves. 3 players: you keep it and draw one from the task pile, once per player; later tasks move the Key of the colour nobody plays; wh",
+     "state": "in",
+     "test": "rules-test.js E7",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "base-f",
+   "name": "Base box: stage F",
+   "year": 2025,
+   "switch": "stage choice",
+   "items": [
+    {
+     "what": "The Old Wyrm",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Own places",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Key Bonus things (2 own cards, Any card, Prism)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "River recipes",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Hand recipes",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "F1s Top row up on all laps. Nine row cards (down, apart, ring, edges, odd, even, stairs, lowring, mirror) shuffled: 4 for the middle row, 4 for the bottom row, 1 out. Under the bottom four lie the four shuffled Ghost rules.",
+     "state": "in",
+     "test": "rules-test.js F1s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F2s One Summit, one Hollow, one Hearth Sleeper in each row, three of each family at random.",
+     "state": "in",
+     "test": "rules-test.js F2s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F3s Each player starts with a Bright deck of 8 in place of the starting deck (red wind, blue ruff, green lamp, yellow ember); its help is only for that player. 2 players: nothing of the second colour but its stone and its second own p",
+     "state": "in",
+     "test": "rules-test.js F3s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F4s Gems from the hand: any3, trip, 1-5-9 (no Star for it). All three made: a Key.",
+     "state": "in",
+     "test": "rules-test.js F4s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F5s Gems from the River: when it holds 5 or more, before it is cleared, pick at most one of these that five of its cards make: `rv1` red blue green yellow + any; `rv2` red blue green yellow purple; `rv3` Prism, skull, red, blue + any;",
+     "state": "in",
+     "test": "rules-test.js F5s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F6s Skulls may go into the River only once the River Prism of the Key Bonus lies there.",
+     "state": "in",
+     "test": "rules-test.js F6s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F7s Own place: whoever wakes a Sleeper may take it to their own place in place of the Waking line, once (2 players: twice, own colour first). Its curse then hits only them (snow still hits all). One of their stones lies on the stone c",
+     "state": "in",
+     "test": "rules-test.js F7s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F8s The Doorkeeper stone counts for one colour of choice. All four colours covered: a Key (3 players need the Doorkeeper stone).",
+     "state": "in",
+     "test": "rules-test.js F8s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F9s Four Stars (Gem 1-3, Gem 4-6, 9th on the Waking line, the River Star, the Egg Star: five to win) give a Key.",
+     "state": "in",
+     "test": "rules-test.js F9s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F10s Star Bonus: any of the 8 second-half Doorkeeper cards. `trip` as a power card makes the trip Gem for any Sleeper without one; `shuffle` mixes all hands and deals from the next player on.",
+     "state": "in",
+     "test": "rules-test.js F10s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F11s Bottom row filled a 4th time: first the Egg Star with its bonus card, then the 7 cards of the row (top cards only; Any card and covered skulls to the used pile) and that bonus card are shuffled and go under the player's deck. The ",
+     "state": "in",
+     "test": "rules-test.js F11s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F12s Each of the first three Keys gives one Key Bonus of choice: `kprism` a Prism that lies in the River for good and turns F6s on; `kheart` a power card that brings back all Favors; `kfree` the Any card on any open row at once; `krive",
+     "state": "in",
+     "test": "rules-test.js F12s",
+     "source": "BOOK"
+    },
+    {
+     "rule": "F13s The fourth Key wins.",
+     "state": "in",
+     "test": "rules-test.js F13s",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "base-plus",
+   "name": "Base box: Dusk versions of A to E",
+   "year": 2025,
+   "switch": "stage choice",
+   "items": [
+    {
+     "what": "Dusk stages",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Doorkeeper attack card and four-sided die",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "P1 A+: no Stars for Gems (four Stars are left, all needed). River pile empty, one River Prism in the used pile. Mirrorveil is always in.",
+     "state": "in",
+     "test": "rules-test.js P1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "P2 B+: the Doorkeeper acts as in D4 with its deck, but has no strength. fair: whoever plays to a row or the River must play two; whoever cannot and has no other action loses for all.",
+     "state": "in",
+     "test": "rules-test.js P2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "P3 C+: both puzzles of a level must lie on the rows at once, the left card left of the right card (they may share cards), without Prisms, Mazehorn or Any card.",
+     "state": "in",
+     "test": "rules-test.js P3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "P4 D+: Keys at 10, 5, 0, 0 (10, 15, 20, 20 damage), one per colour in the order red, blue, green, yellow. Only the player of that colour can take it (unused colours: anyone at 3; at 2 each player has both start colours). Someone else",
+     "state": "in",
+     "test": "rules-test.js P4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "P5 E+: one stone each, only on rows or the River, after Star 1. Stars 2 and 3: all Favors come back. Star 4: hands open. Summit power: one Favor back. No Prisms in the Drift deck. `late` and `hold` are out. Your number and general ta",
+     "state": "in",
+     "test": "rules-test.js P5",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "base-modes",
+   "name": "Base box: Practice, Solo, story, titles",
+   "year": 2025,
+   "switch": "mode choice",
+   "items": [
+    {
+     "what": "Clay Sleepers",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Doorkeeper starting cards (purple 1-5, reward after the last stage)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Record sheets (story, titles)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "M1 Practice (stage A): wake all nine. No Stars, no power cards, no Gem action, giving is free, rows close after lap 3. Bottom row: Clay One, Two, Three with 8 Drift cards each; waking one puts its Gem on a woken Sleeper of choice (no",
+     "state": "in",
+     "test": "rules-test.js M1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "M2 Solo: one person plays three seats, all hands open, 3 player set-up. First seat refills to 3, the others to 2. Each seat has two stones; a stone is a free draw of one card for that seat, at any time, once each. \"Show hands\" become",
+     "state": "in",
+     "test": "rules-test.js M2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "M3 Solo story, five stages with growing seats and a 100 point sheet.",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "M4 Titles and achievements (personal gifts and limits, goals for all).",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  }
+ ]
+}

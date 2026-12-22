@@ -1,7 +1,7 @@
-# Redline Rally: build specification for expansion 1 (rain) and expansion 2 (tunnels)
+# Redline Rally: build specification for expansion 1 (rain), 2 (tunnels) and 3 (gravel, section 10)
 
-Start with slice 1 (section 8). Everything here is for the full race (`fullGame`); the basic race follows the book (POSTMORTEM-REDLINE.md, playbook 3.5c). Not started before the
-owner says yes to the base race; the turn order and file:line below are from before that rebuild, look them up again first.
+Built on 22 Dec 2026: `src/exp-data.js` (all data), `src/engine.js`, `src/ai.js`, tests `exp-test.js` and `exp-table-test.js`, count in `coverage.json`. Sections 7 and 8 are the plan as it was before the build; the line numbers in them are old.
+The corner lines come from `cor`, not from the drawn points. The rule sheets of all three boxes were read again on that day: no difference to sections 1 to 6.
 Source marks: **BOOK** = the publisher's rule sheet, text or its printed pictures. **PHOTO** = the publisher's or publisher shop's product pictures. **LIST** = fan wiki or component
 list (some read only through a search engine). **FORUM** = rules primer on an online-play site. **SHEET** = a public one-page table of circuit numbers. **SUM** = follows by arithmetic from marked numbers.
 **OURS** = our reading or choice; it says so in the text.
@@ -192,8 +192,43 @@ New question kinds: none. `draft` and `ice` are two more options of the 'react' 
 | 7 | Cars 7 and 8: colours, drivers, table layout on a phone, menu | 8 cars | 8 cars start in 4 rows; automated rivals only in colours 1-6; phone check with 7 rivals at the edge |
 After each slice: golden-test.js unchanged, full-test.js with whole races on the new circuit, `sim-levels.js` for the rounds per race. Seven slices = seven worker briefs.
 Slices 1 to 4 depend on each other only through slice 1. Slice 5 needs none of the circuits. Slice 6 needs 1 to 5.
-## 9. Further boxes, not part of this work
-- **A third expansion with circuits is out** (publisher's press text, February 2026): 2 circuits (one with gravel: end your turn there and lose 1 heat from the engine, if you have one; one with chicanes), an extra slipstream symbol,
-  12 advanced garage + 7 sponsor cards, 4 events (season 6), 15 heat, 5 stress, 1 more player. Chicane and aggressive rival code from slice 1 is used again.
-- **A separate box for automated rivals is out** (rule sheet; dealers give 27 March 2026): 36 rival cards in three colours and six levels, 36 ability cards, 21 sponsor cards, 12 cards for named rivals, up to 12 cars.
-  It has the rival cards for the added car colours (NOT FOUND 7) and gives automated rivals the last-car bonus, slipstream and draft. A natural next step after these two.
+## 9. What was looked for and is not public (22 Dec, late evening)
+- **Promo circuits or promo cards: none found** (publisher pages, shops, reviews, two searches). The rule sheets name one extra only: the aggressive marks on Foxmoor Park, which are in.
+- **The box for automated rivals** (2026): its rule sheet is public (BOOK), its 36 rival cards and 36 ability cards are not; one product picture shows parts of three cards. Without the numbers it would be a
+  game of our own, so it is counted in coverage.json and not built.
+## 10. Expansion 3 (gravel), counted 22 Dec from the rule sheet (BOOK) and a reviewer's straight photographs of both boards, both circuit cards, the four events and five of the six garage kinds (PHOTO); the sixth is printed in the rule sheet
+**Box**: 2 circuits and their cards, 1 car (12 speed cards, 3 start cards, mat, gear pawn), 15 heat, 5 stress, 12 advanced garage cards (nos. 61-66, two of each), 7 sponsor cards (one kind), 4 events (season 6), score pad, rule sheet.
+| | Ochre Valley | Ironwood Ring |
+|---|---|---|
+| Spaces, laps | 71, 2 | 62, 2 |
+| Heat / stress per car | **7** / 3 | **5** / 3 |
+| Limits in racing order | 4 3 2 6 5 2 4 | 5 [2 2] 6 4 4 |
+| Corner index | 11 18 24 34 46 55 62 | 11 23 24 37 45 52 |
+| Leg by leg (last corner to first: over the line) | 20 7 6 10 12 9 7 = 71 | 21 12 1 13 8 7 = 62 |
+| Rival lines (`legs`) | 7 6 5 9 8 5 7 | 8 5 1 9 7 7 |
+| Aggressive marks | none | 20, 21, 22: 1 each |
+| Press letters | A 4 (first), B 3, C 6, D 5, E 4 (last); the two 2s have none | A 5, B chicane exit, C 6, D and E the two 4s |
+| Special | gravel | long straight, one chicane |
+
+**Gravel spots, Ochre Valley** (PHOTO, space by space). Both spots: 13-15, 24, 52-56. Outside spot only (the one away from the race line): 7-12, 16-20, 25-27, 47-51, 57, 58. All others: none.
+**Gravel rule** (BOOK): in step 9, when the played cards are thrown away, a car standing on a gravel SPOT pays 1 heat if it has one in the engine; without heat nothing happens. Automated rivals have no heat: nothing.
+**Extra slipstream** (new symbol, optional, step 6, BOOK): after a slipstream, if the car is again beside or right behind a car, it may slipstream once more; one more time for each symbol. All slipstream bonuses count
+again; the sector bonus is that of the sector where each jump starts. Not speed. Published example: speed 4; slipstream 2 + 1; then 2 + 1 + 2 (weather zone); then 2 + 1; two corners crossed, no heat.
+| No. | Family (ours) | Data |
+|---|---|---|
+| 61 | Side Skirts | plus 1, again 1, lim +1, calm 1 |
+| 62 | Side Skirts | sp 1, again 1, slip 1 |
+| 63 | Side Skirts | sp 1, again 1, back 1 |
+| 64 | Side Skirts | sp 2, again 1, now 1 |
+| 65 | Side Skirts | speed 2 or 3, again 1 |
+| 66 | Side Skirts | speed 4 or 6, again 1, heat 1 |
+| s8 | Rumble Ridge Aero (sponsor) | speed 0 or 4, again 1, once |
+
+| Id | Season, race | Circuit | Sponsor | Press | Rule |
+|---|---|---|---|---|---|
+| e19 Narrow Streets | 6, 1 | Riviera Coast | 1 | E | the whole slipstream is 1 shorter |
+| e20 Easy Start | 6, 2 | Ironwood Ring | 1 | C | before the race every driver puts all his stress cards into his discard |
+| e21 The Crowd Roars | 6, 3 | Lagoon Straight | 0 | none | the first 2 cars over corner B get a sponsor card, every lap; automated rivals take a place but no card |
+| e22 Ask the Mechanics | 6, 4 | Ochre Valley | 1 | B | before the race, in grid order: 1 heat and 1 stress more, or 1 heat and 1 stress less |
+Our readings: e19 also shortens an extra slipstream (each jump 2 + bonuses - 1). e22: automated rivals choose nothing. e20: the cards go there before the first hand is drawn.
+**Together with the other boxes**: 7, 8 or 9 cars; advanced garage pile 62 + 12 for each box, sponsor pile 35 + 7 for each box; no printed exception between boxes. Draft (box 2) may end beside or behind a car and so open a slipstream chain (box 3).

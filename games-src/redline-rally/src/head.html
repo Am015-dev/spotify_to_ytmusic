@@ -138,6 +138,9 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 .rm:not(.act) .places{--cw:17px;left:34px;top:22px;gap:0}.rm:not(.act) .place+.place{margin-left:-9px}.rm:not(.act) .places .sum{display:none}
 .rm.act{z-index:4}.rm.act .por{animation:act .7s ease-in-out infinite alternate}
 .rm.act .places{--cw:34px;top:60px;left:0;padding:4px;border-radius:9px;background:var(--cc);box-shadow:var(--sh)}
+/* more than five rivals on a phone (added boxes): smaller faces, the gear as a small badge */
+@media not all and (min-width:900px) and (min-aspect-ratio:5/4){.many .por{left:2px;width:34px;height:34px}.many .who{top:38px;min-width:0;width:100%;padding:0;font-size:13px}.many .mini{left:auto;right:-3px;top:-8px;padding:0;z-index:1}.many .mini .tw{display:none}.many .mini .knob{width:19px;height:19px;font-size:13px;line-height:19px}.many .rm:not(.act) .places{left:22px;top:20px}}
+.gb em i{position:absolute;inset:0;display:grid;place-items:center;font:700 17px/1 var(--face);color:#fffaf0;text-shadow:0 1px 2px #2a2140,0 0 4px #2a2140}
 @keyframes act{to{box-shadow:0 0 0 5px var(--cc),0 0 0 8px #fffaf0,var(--sh)}}
 .home .por{filter:saturate(.35)}
 .mg,.mw{display:none}[data-mood=gasp] .mg,[data-mood=grin] .mw{display:block}[data-mood=gasp] .mo,[data-mood=grin] .mo{display:none}

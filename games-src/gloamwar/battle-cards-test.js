@@ -7,7 +7,7 @@ module.exports = function (X) {
   const PUB = { shine: [3, 4], blade: [6, 1], mighty: [4, 2], holy: [3, 1], sword: [4, 1], death: [6, 3], defy: [0, 3], fate: [6, 1], sudden: [2, 3], brave: [3, 3], roots: [3, 1], dusk: [3, 1], thorn: [5, 1], day: [3, 3], quarter: [5, 2], ground: [3, 4], scouts: [1, 3], wall: [6, 4], panic: [4, 2], charge: [2, 2], valour: [3, 3],
     dark: [3, 4], cruel: [3, 4], dread: [3, 3], terror: [4, 3], stench: [3, 3], breath: [6, 2], words: [1, 3], bane: [2, 1], engine: [3, 3], strife: [3, 3], onslaught: [7, 3], relent: [3, 3], host: [7, 3], beasts: [3, 2], bats: [0, 2], kill: [7, 3], despair: [3, 3] };
   for (const k in PUB) { eq(CB[k] && CB[k].i, PUB[k][0], 'initiative of ' + k); eq(W.CARDS.filter(c => c.cb.op === k).length, PUB[k][1], 'cards with ' + k); }
-  eq(Object.keys(CB).length, Object.keys(PUB).length, 'kinds of battle halves'); eq(CB.beasts.i2, 5, 'second number of the elephants');
+  eq(Object.keys(CB).filter(k => !CB[k].x).length, Object.keys(PUB).length, 'kinds of battle halves'); eq(CB.beasts.i2, 5, 'second number of the elephants');
   // fight one round. o: {as, D, G armies, at, cards: {D, G}, chars, d: dice list, pick, setup}
   const RUN = {};
   function fight(o) {
@@ -64,5 +64,5 @@ module.exports = function (X) {
   [['orrin', 1], ['kestrel', 1], ['darian', 1], ['sylwen', 1], ['brokk', 1], ['pell', 0], ['hobb', 0], ['queen', 1], ['kindled', 0]].forEach(([c, n]) => t('champion ' + c, { D: { au: [2, 0, 0] }, chars: [c] }, r => same([r.dice.D.r.length, r.dice.D.rr.length], [2 + n, W.CHARS[c].ld]), 'dice and leadership')); t('champions', { D: { au: [4, 0, 0] }, chars: ['darian', 'brokk', 'sylwen'] }, r => same(r.dice.D.r.length, 5), 'five dice at most');
   t('the Kindled', { chars: ['kindled', 'marshal'], G: { pt: [5, 0, 2] }, pick: ms => ms.find(m => m.v === 1) }, r => same([r.dice.G.rr.length, r.dice.D.rr.length], [0, 0]), 'silences wraiths and the Marshal for his own leadership'); t('the Kindled', { chars: ['kindled', 'marshal'], G: { pt: [5, 0, 2] }, pick: ms => ms.find(m => m.v === 0) }, r => same([r.dice.G.rr.length, r.dice.D.rr.length], [4, 1]), 'or leads');
   t('Hierax', { G: { cv: [2, 3, 0] }, setup: G => { G.C.vael = 'corvel'; } }, r => same(r.dice.G.rr.length, 3), 'cataphracts lead'); t('Hierax', { G: { cv: [2, 3, 0] } }, r => same(r.dice.G.rr.length, 0), 'not without him'); t('the Marshal', { cards: { G: 'strife' }, chars: ['marshal'], setup: G => { G.deck.GS = ['gs09']; G.deck.GC = ['gc01']; } }, r => same(r.G.hand.G, ['gs09']), 'draws from the deck of the card he played');
-  const few = Object.keys(CB).filter(k => !(RUN[k] >= 3) && !['engine'].includes(k)); few.forEach(k => { const c = first[k], s = CB[k]; ok(RUN[k] >= 2, 'battle half ' + k + ' fought only ' + (RUN[k] || 0) + ' times'); });
+  const few = Object.keys(CB).filter(k => !CB[k].x && !(RUN[k] >= 3) && !['engine'].includes(k)); few.forEach(k => { const c = first[k], s = CB[k]; ok(RUN[k] >= 2, 'battle half ' + k + ' fought only ' + (RUN[k] || 0) + ' times'); });
 };

@@ -9,7 +9,7 @@
 | Maneuver dials (physical; 2 kinds) | 3 | 3 | in: digital: one dial per ship; logic-test.js R13, R14 | FORUM |
 | Pilot cards (10 different) | 13 | 13 | in: 10 different, copies are unlimited in the game; logic-test.js R12 | LIST |
 | Upgrade cards | 5 | 5 | in: logic-test.js R118-R124 | LIST |
-| Damage cards (14 kinds) | 33 | 33 | part: count, names by function and Ship/Pilot traits match (logic-test.js R15); the blinding Pilot card differs, see rules | LIST |
+| Damage cards (14 kinds) | 33 | 33 | in | LIST |
 | Maneuver templates (straight 1-5, bank 1-3, turn 1-3) | 11 | 11 | in: drawn by the engine; logic-test.js R22-R25 | FORUM |
 | Range ruler | 1 | 1 | in: logic-test.js R55-R56 | BOOK |
 | Attack dice (3 hit, 1 crit, 2 focus, 2 blank) | 3 | 3 | in: faces logic-test.js R62; digital, no dice shortage | FORUM |
@@ -42,7 +42,7 @@
 | Touching ships cannot attack each other |  | in | logic-test.js R37 |
 | Leaving the play area destroys the ship |  | in | logic-test.js R38, R39 |
 | Asteroid: skip action, roll 1 die; no attack while on it |  | in | logic-test.js R41, R43, R44 |
-| Several obstacles overlapped: each one has its effect |  | part: ours rolls one die per maneuver; the later reference applies every obstacle in order | logic-test.js R42 |
+| Several obstacles overlapped: each one has its effect |  | in | logic-test.js R42; rules-test.js |
 | Actions: focus, evade, lock at range 1-3, one lock at a time |  | in | logic-test.js R45-R49 |
 | Barrel roll with straight-1; not onto ships or off the table |  | in | logic-test.js R50, R51 |
 | Barrel roll or boost may not cross an obstacle |  | part: poseFree not asserted against rocks by a test |  |
@@ -57,11 +57,11 @@
 | Obstructed attack +1 defence die |  | in | logic-test.js R77 |
 | Shields first, then facedown / faceup cards; destroyed at hull |  | in | logic-test.js R74, R75, R81-R86 |
 | Empty damage deck reshuffles the discard pile |  | in | logic-test.js R87 |
-| Damage card effects (13 kinds) |  | part: blinding card: published core card = roll no attack dice on the next attack; ours only forbids modifying | logic-test.js R88-R103 |
+| Damage card effects (13 kinds) |  | in | logic-test.js R88-R103 |
 | End phase removes focus and evade; stress, locks, damage stay |  | in | logic-test.js R107-R109 |
 | Win by destroying every enemy ship |  | in | logic-test.js R110, R112 |
-| Both last ships destroyed in one round |  | part: ours gives it to initiative; the later reference says draw | logic-test.js R111 |
-| Core pilot abilities (5) |  | part: the protector ability lacks the later once-per-game limit of the current card | logic-test.js R113-R117 |
+| Both last ships destroyed in one round |  | in | logic-test.js R111; unit.js |
+| Core pilot abilities (5) |  | in | logic-test.js R113-R117 |
 | Core upgrade functions (5) |  | in | logic-test.js R118-R124 |
 | Missions: three scenarios with own objectives |  | in | missions-test.js |
 | Optional: teams of players, each plans own ships |  | part: two against two on one screen only; no online teams; no test named |  |
@@ -89,7 +89,7 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Secondary weapons fire in the front arc | exception: turret upgrades may fire in any direction | part: built; no test named |  |
-| Ionised ship: white straight 1, then may act and attack as normal | adds: ion weapons put this token on ships; large ships need 2 | part: ours takes away the action (logic-test.js R125 asserts that); rules reference keeps actions and attack |  |
+| Ionised ship: white straight 1, then may act and attack as normal | adds: ion weapons put this token on ships; large ships need 2 | in | logic-test.js R125 |
 | Primary weapons only get range dice | adds: missiles and torpedoes: discard on use, some need a lock or focus | part: built; torpedo only tested (R118, R119) |  |
 
 ### Wave 2 (2013, on by default): incomplete

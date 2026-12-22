@@ -81,6 +81,8 @@ function aiPickFocus(fr){return aiPickFriend(fr)}
 function aiPickPS(fr){if(!fr.length)return null;const shot=o=>enemiesOf(o).some(e=>{const r=arcReach(o,B(o),e,B(e),o.arc);return r&&rangeOf(r.d)<=3});return fr.slice().sort((a,b)=>(shot(b)-shot(a))||(psOf(a)-psOf(b)))[0]}
 function aiLockPick(f,ts){const t=ts.map(ship);const inArc=o=>{const r=arcReach(f,B(f),o,B(o),f.arc);return r&&rangeOf(r.d)<=3};return t.sort((a,b)=>(inArc(b)-inArc(a))||(remaining(a)-remaining(b)))[0]}
 function aiJan(j,s,d){return j.alive&&!j.stress}// an extra attack die is worth her stress token
+// stand guard when an enemy could shoot both the guardian and a friend beside it, and the guardian can take it
+function aiBrink(s,fr){const can=(e,o)=>{const r=arcReach(e,B(e),o,B(o),e.arc);return !!r&&rangeOf(r.d)<=3};return remaining(s)>1&&enemiesOf(s).some(e=>can(e,s)&&fr.some(f=>can(e,f)))}
 function aiOrrin(y,s){return y.stress===0}// take a friend's stress only while unstressed
 function aiBrakk(d,c,faceup){const D=DAMAGE[c];if(hullDmg(d)+(faceup&&D.k==='direct'?2:1)>=d.hull)return true;return faceup&&critRank(c)>=2}// save it for a nasty crit or a killing blow
 function critRank(c){return ({direct:5,cockpit:4,blinded:3,weak:3,engine:2,frame:2,fire:2,noact:2,wounded:2,breach:2,stunned:1}[DAMAGE[c].k]||1)}
@@ -90,7 +92,8 @@ function aiRerollAtk(s,pool,max){const A=G.atk,d=ship(A.d);const canF=(s.focus>0
   const bad=i=>A.dice[i]==='blank'||(A.dice[i]==='focus'&&!canF);return pool.filter(bad).sort((a,b)=>(A.dice[a]==='blank'?0:1)-(A.dice[b]==='blank'?0:1)).slice(0,max)}
 function aiRerollDef(d,pool){const A=G.atk;const b=pool.find(i=>A.def[i]==='blank');if(b!=null)return [b];const f=pool.find(i=>A.def[i]==='focus');if(f!=null&&!d.focus)return [f];return []}
 function aiSlipDie(pool){const A=G.atk;const c=pool.find(i=>A.dice[i]==='crit');if(c!=null)return [c];const h=pool.find(i=>A.dice[i]==='hit');return [h!=null?h:pool[0]]}
-function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',c[0]]}const ws=weaponsFor(s);if(!ws.length)return ['skip'];let best=null,bv=0;
+function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',c[0]]}let ws=weaponsFor(s);if(s.dmg.some(x=>x.up&&DAMAGE[x.c].k==='blinded'))ws=ws.filter(w=>w.k==='P');// blinded: no discard-to-fire or lock-spending weapon, the primary clears the card
+  if(!ws.length)return ['skip'];let best=null,bv=0;
   for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);
     let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;// keep one-shot weapons for good shots
     if(v>bv){bv=v;best=[w.k,t.id]}}

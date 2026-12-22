@@ -178,7 +178,7 @@ var BOOK = (function () {
     66: ['watch', 'hunt'], 67: ['watch', 'hunt'], 68: ['watch', 'hunt'], 69: ['cards-lamps', 'lamps'], 70: ['battle-after', 'armies'], 71: ['armies', 'armies'] };
   var open = function (id) { if (typeof GXR !== 'undefined') GXR.open(typeof id === 'string' ? id : undefined); };
   if (typeof window !== 'undefined' && window.GXR) {
-    GXR.init({ key: 'gloamwar', title: 'Rules', pages: function () { return rbChapterPages().concat(P); }, opens: '.gxh-link', onOpen: function () { try { GXH.hide(); } catch (e) { } },
+    GXR.init({ key: 'gloamwar', title: 'Rules', pages: function () { return rbChapterPages().concat(P, window.SEATS ? SEATS.pages() : []); }, opens: '.gxh-link', onOpen: function () { try { GXH.hide(); } catch (e) { } },
       colors: { paper: '#f7ecd0', ink: '#2a1408', soft: '#5a3a1a', line: '#cdb07a', head: '#4a1a2a', headInk: '#f6e9c8', go: '#8a2433', goInk: '#fff8e6', tile: '#e6d3a4' } });
     var here = function () { open(chap() ? 'chapter' : 'turn'); };
     if (window.GXH) GXH.rules = here;                                  // Menu > Rules, Help > Full rules
