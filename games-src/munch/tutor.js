@@ -146,7 +146,8 @@ function tutSetup(){try{GX.close()}catch(e){}
   TUTG=true;clearTimeout(aiTimer);aiTimer=null;UI.pass=null;UI.lastSeat=-1;UI.menu=null;UI.zoom=null;UI.sell=null;UI.cmp=null;UI.pause=false;
   BF.pick=null;BF.ask=null;BF.kicking=false;UI.spd0=UI.speed;UI.speed=Math.max(1.5,UI.speed||1);
   const lvl0=UI.lvl,n0=UI.n,nm0=UI.names;UI.lvl='normal';UI.names=null;DEFSEED=TUT_SEED;
-  try{newGame('F',3)}finally{UI.lvl=lvl0;UI.n=n0;UI.names=nm0;DEFSEED=null}
+  const ex0=DEFEX;DEFEX={};
+  try{newGame('F',3)}finally{DEFEX=ex0;UI.lvl=lvl0;UI.n=n0;UI.names=nm0;DEFSEED=null}
   G.tut=1;G.learn=false;G.rng=TUT_SEED;
   G.active=G.first=0;G.setupOrd=[0,1,2];G.setupI=0;G.log=[];G.ln=0;lg(-1,'The tutorial dungeon opens: you, Morwen and Grub.');
   tutDeal();tutStackTreasure();tutTop('hatmuncher');

@@ -1,7 +1,7 @@
 /* The first game: one drive in four parts. What a part does not use yet is not on the table. */
 var FIRST = [
   { n: 1, hide: { heat: 1, boost: 1, slip: 1, disc: 1 }, opp: 1, track: 'practice',
-    say: function (r) { return r === 1 ? 'Reach the flag. The gear says how many cards you lay.' : 'The cards add up to your speed. Corners have a limit.'; },
+    say: function (r) { return r === 1 ? 'Drive to the flag. Choose a gear, lay that many cards.' : 'Your cards add up to your speed. Corners have a limit.'; },
     setup: function (G) { solo(G); deal(G, G.cars[0], ['1', '2', '3', '4', '2', '3', '1'], 0); this.goal = T(G).list[0].idx + 3; },
     done: function (G) { return ['You reached the flag', 'It took ' + plural(G.round - 1, 'turn') + (G.cars[0].stats.spins ? ', with ' + plural(G.cars[0].stats.spins, 'spin') + '.' : ' and you never drove too fast.'), 'Next: heat. It lets you drive faster than the limit.']; } },
   { n: 2, hide: { boost: 1, slip: 1, disc: 1 }, opp: 1, track: 'practice',

@@ -7,7 +7,7 @@ function pick(k, x) {
   if (!myTurn()) { peek(k, x); return; }
   UI.sel = s; sfx.play('tap'); render();
 }
-function selEl(S) { return S.k === 'site' ? $(`.site[data-i="${S.x}"]`) : S.k === 'hand' ? $(`#hand .cd[data-i="${S.x}"]`) : S.k === 'row' ? $(`#row .cd[data-r="${S.x}"]`) : S.k === 'track' ? $('#track') : S.k === 'res' ? $(`.rc[data-k="${S.x}"]`) : S.k === 'deck' ? $('#deck') : $(`#extra [data-a="${S.k}"][data-k="${S.x}"]`); }
+function selEl(S) { return S.k === 'site' ? $(`.site[data-i="${S.x}"]`) : S.k === 'hand' ? $(`#hand .cd[data-i="${S.x}"]`) : S.k === 'row' ? $(`#row .cd[data-r="${S.x}"]`) : S.k === 'track' ? $('#track') : S.k === 'res' ? $(`.rc[data-k="${S.x}"]`) : S.k === 'deck' ? $('#deck') : S.k === 'shr' ? $('#shr') : $(`#extra [data-a="${S.k}"][data-k="${S.x}"]`); }
 function peek(k, x) { UI.sel = null; const S = { k, x }; showSlip(slipFor(S, []), selEl(S)); }   // every piece explains itself, also on the rival's turn (3.5b)
 function openSlip() { const S = UI.sel; showSlip(slipFor(S, movesFor(S.k, S.x)), selEl(S)); }
 function closeSlip() { const s = $('#slip'); if (!s.hidden) { s.hidden = true; s.innerHTML = ''; } }
@@ -52,13 +52,14 @@ function slipFor(S, ms) {
     let h = '<h3>The climb</h3>'; const step = (k, r, mv) => { if (r > V.TOP || (k === 'n' && r >= V.TOP)) return ''; const T = V.TRACK[r], VP = k === 'g' ? V.GLASS_VP : V.NOTE_VP, d = VP[r] - VP[r - 1], f = k === 'g' && V.FIRST[r] && !(G.firstTaken || {})[r] ? V.FIRST[r] : null;
       return `<section>${k === 'g' ? PIC.glass(HEX[UI.view]) : PIC.note(HEX[UI.view])}<div><b>${k === 'g' ? 'Magnifier' : 'Notebook'} to ${r === V.TOP ? 'the temple' : 'step ' + r}</b>${pg(W1(T.cost), W1(T.bonus) + (d ? star(d) : '') + (f ? `<span class="g"><b>first there: ${esc(resWords(f))}</b></span>` : ''))}${mv ? mvBtn(mv, 'Climb', 'go', k === 'g' || !ms.some(q => q.k === 'g' && q.t === 'res') ? 'gobtn' : '') : no(!myTurn() ? '' : k === 'n' && me.note >= me.glass ? 'It must stay behind the magnifier.' : 'You cannot pay this yet.')}</div></section>`; };
     if (me.glass < V.TOP) h += step('g', me.glass + 1, ms.find(q => q.t === 'res' && q.k === 'g')); h += step('n', me.note + 1, ms.find(q => q.t === 'res' && q.k === 'n'));
-    if (me.glass >= V.TOP) h += V.TEMPLE.map((t, k) => { const mv = ms.find(q => q.t === 'temple' && q.k === k); return `<section><div><b>Temple tile, ${t.vp} points</b>${pg(W1(t.cost), star(t.vp))}${mv ? mvBtn(mv, 'Take it', 'go') : no(G.temple[k] ? 'You cannot pay this yet.' : 'All taken.')}</div></section>`; }).join('');
+    if (me.glass >= V.TOP) h += '<p><b>You are in the temple.</b> Take a tile for points:</p><div class="tiles">' + V.TEMPLE.map((t, k) => { const mv = ms.find(q => q.t === 'temple' && q.k === k), l = `<span class="g"><b>${t.vp}</b>${ic('star', 'points')}</span><small>for</small>${price(t.cost)}`; return mv ? mvBtn(mv, l, 'go tile') : `<button type="button" class="btn tile" disabled>${G.temple[k] ? l : 'All taken'}</button>`; }).join('') + '</div>';
     return h;
   }
   if (S.k === 'idol') { const d = me.idols[S.x], I = V.IDOL[d.id]; return `<div class="big">${PIC.idol(d.id)}<h3>${esc(I.name)}</h3></div><p>3 points at the end.${d.used ? ' It stands in a shrine.' : ' Set it in a shrine for one gift. It costs no turn.'}</p>` + (ms.length ? `<div class="gifts">${ms.map(q => mvBtn(q, V.SHRINE[q.sh].ops[0].g ? V.SHRINE[q.sh].ops.map(o => price(o.g)).join('') : 'Drop a card', 'gift')).join('')}</div><p class="sm">Each empty shrine is worth 1 or 2 points too.</p>` : ''); }
   if (S.k === 'guard') { const d = me.guards[S.x], I = V.GUARD[d.id]; return `<div class="big">${PIC.guard(d.id)}<h3>${esc(I.name)}</h3></div><p>You beat it: 5 points.</p>` + (d.used ? '<p>Its gift is used.</p>' : `<p>Its gift, once: ${esc(V.opText(I.boon))}.</p>` + (m ? btn(m, 'Use the gift') : '')); }
   if (S.k === 'res') { const where = V.CAMP.filter(c => c.rew[S.x]).map(c => c.name).join(' or '); return `<div class="big">${PIC.res(S.x)}<h3>${esc(cap1(PL[S.x]))}</h3></div><p>${{ coin: 'Buy items. 2 coins hire a Plane.', compass: 'Discover ruins and buy artifacts.', tablet: 'Climb, and play artifacts from your hand.', arrow: 'Beat guardians and climb.', jewel: 'Climb high and buy temple tiles.' }[S.x]}</p><p class="sm">${where ? 'Dig for them at the ' + esc(where) + '.' : 'From ruins, guardians and cards.'}</p>`; }
-  if (S.k === 'deck') { const n = {}; me.deck.concat(me.play, me.disc).forEach(id => { n[id] = (n[id] || 0) + 1; }); return `<h3>Your deck</h3><p>${me.deck.length} to draw. ${me.play.length} played this round go under it.</p><p class="sm">${Object.keys(n).map(id => esc(V.CARDS[id].name) + (n[id] > 1 ? ' x' + n[id] : '')).join(', ')}</p>`; }
+  if (S.k === 'shr') return `<h3>Your shrines</h3><p>Set an idol in one for a gift. An empty shrine is worth its points at the end: 1, 1, 1 and 2.</p><p class="sm">Idols are 3 points each, in a shrine or not.</p>`;
+  if (S.k === 'deck') { const n = {}; me.deck.concat(me.play, me.disc).forEach(id => { n[id] = (n[id] || 0) + 1; }); return `<h3>Your deck</h3><p>${me.deck.length} to draw. ${me.play.length} played this round go under it.</p><p class="sm">You own: ${Object.keys(n).map(id => esc(V.CARDS[id].name) + (n[id] > 1 ? ' x' + n[id] : '')).join(', ')}</p>`; }
   return '';
 }
 // a question from a card: drop a card, or choose one of two
@@ -71,7 +72,7 @@ function renderQ(q) {
 const idAt = (p, v) => (v.z === 'hand' ? p.hand : v.z === 'play' ? p.play : p.disc)[v.i];
 // ---------------------------------------------------------------- input: tap a place, a card, a step; or carry the pawn or card there
 const UIACT = {};
-UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck');
+UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck'); UIACT.shr = () => peek('shr');
 UIACT.pawn = () => { UI.sel = null; render(); $$('.site.glow').forEach(e => { e.classList.add('call'); setTimeout(() => e.classList.remove('call'), 900); }); };
 UIACT.idea = t => { const d = UI.ideas[+t.dataset.n]; if (!d) return; if (d.sel.k === 'row') UI.stall = true; else UI.stall = false; UI.sel = null; if (d.sel.k === 'row') render(); pick(d.sel.k, d.sel.x); };
 UIACT.stall = () => { UI.stall = !UI.stall; UI.sel = null; render(); }; UIACT.stallx = () => { UI.stall = false; UI.sel = null; render(); };
@@ -110,8 +111,8 @@ function doMove(m) {
   if (!free) { UI.undo = was; UI.seen = []; UI.rung = {}; UI.lastR = ''; UI.fresh = null; UI.skip = false; if (typeof firstRate === 'function') firstRate(m); }
   const wide = !phone(); if (m.t === 'buy' || (m.t === 'ans' && G.q.h === 'buy')) { if (!wide) UI.stallAfter = true; } else UI.stall = false;
   const F = before(m, s), r = VG.apply(G, m); if (!r.ok) { render(); return; }
-  UI.busy = true; save(); render(); say(capMine(m, was)); const d = travel(m, s, was, F);
-  wait(d, () => { if (UI.stallAfter) { UI.stall = false; UI.stallAfter = false; } found(was, s, () => { UI.busy = false; after(was); }); });
+  UI.busy = true; UI.showing = s; save(); render(); say(capMine(m, was)); const d = travel(m, s, was, F);
+  wait(d, () => { if (UI.stallAfter) { UI.stall = false; UI.stallAfter = false; } found(was, s, () => { UI.busy = false; UI.showing = null; after(was); }); });
 }
 function capMine(m, g) { return caption(m, 0, g).replace(/^\S+ /, 'You ').replace(/^You (\w+?)(es|s) /, (a, w, e) => 'You ' + ({ send: 'send', play: 'play', discover: 'discover', beat: 'beat', buy: 'buy', climb: 'climb', take: 'take', tak: 'take', pass: 'pass', use: 'use', us: 'use', set: 'set', choose: 'choose', choos: 'choose' }[w] || w) + ' '); }
 function after(was) {
@@ -141,11 +142,11 @@ function rivalMove() {
 function showStep(m, s, was, run, done) {
   const free = m.free || m.t === 'ans', key = ringKey(m), text = caption(m, s, was);
   if (UI.fast || UI.skip) { run(G); note1(m, s, was, key); done(); return; }
-  say(text); if (key) { UI.rung[key] = 1; const e = keyEl(key); if (e) e.classList.add('rung'); }
+  UI.showing = s; tell(s); say(text); if (key) { UI.rung[key] = 1; const e = keyEl(key); if (e) e.classList.add('rung'); }
   if (m.t === 'buy' && phone() && gate() >= 2) { UI.stall = true; document.body.classList.add('stall-open'); }
   wait(beatMs(m.t === 'pass' ? 200 : 800), () => {
     const F = before(m, s); run(G); render(); say(text, gainLine(was, s)); const d = travel(m, s, was, F);
-    wait(beatMs(d + (m.t === 'pass' ? 900 : free ? 800 : 1500)), () => { note1(m, s, was, key); UI.stall = false; done(); });
+    wait(beatMs(d + (m.t === 'pass' ? 900 : free ? 800 : 1500)), () => { note1(m, s, was, key); UI.stall = false; UI.showing = null; done(); });
   });
 }
 function note1(m, s, was, key) { if (key) UI.rung[key] = 1; const t = gainLine(was, s); UI.lastR = (m.t === 'pass' ? short(s) + ' passed.' : caption(m, s, was).replace(/\.$/, '') + (t ? ': ' + t : '') + '.').replace(/!\./, '!').replace(/!:/, ':'); if (was.round !== G.round) UI.lastR = ''; }
@@ -196,10 +197,10 @@ function travel(m, s, was, F) {   // returns how long it takes
     if (pw) { const r = Rc(pw); flyTo(pawnHTML(s), from, r, { w: r.width, h: r.height, dur: 750, delay: F.pay && F.pay.length ? 300 : 0, hide: pw, arc: 60, mid: 1.35 }); } t = F.pay && F.pay.length ? 1050 : 750;
     if (m.t === 'disc') { const pc = el.querySelector('.pic'), old = pc.innerHTML, n = was.sites.filter((y, j) => j < siteI && y.lvl === was.sites[siteI].lvl).length; pc.innerHTML = PIC.hidden(was.sites[siteI].lvl, was.sites[siteI].lvl === 1 ? n : 5 + n); const gd = el.querySelector('.gd'), pl = el.querySelector('.plate'); if (gd) gd.style.visibility = 'hidden'; pl.style.visibility = 'hidden';
       setTimeout(() => { el.classList.add('turn'); sfx.play('discover'); setTimeout(() => { pc.innerHTML = old; pl.style.visibility = ''; }, 260); }, t); if (gd) setTimeout(() => { gd.style.visibility = ''; gd.classList.add('rise'); sfx.play('roar'); }, t + 900);
-      const idn = G.p[s] && G.p[s].idols.length ? G.p[s].idols[G.p[s].idols.length - 1].id : null; if (idn) flyTo(`<span class="pw">${PIC.idol(idn)}</span>`, at, Rc(mine ? $('#extra .fnd:last-of-type') || $('#extra') : chip(s)), { w: 54, h: 58, end: .7, dur: 900, delay: t + 700, mid: 1.6, arc: 70 }); t += 1500; }
+      const idn = G.p[s] && G.p[s].idols.length ? G.p[s].idols[G.p[s].idols.length - 1].id : null; if (idn) flyTo(`<span class="pw">${PIC.idol(idn)}</span>`, at, Rc(mine ? $('#extra .fnd:last-of-type') || $('#extra') : chip(s)), { w: 54, h: 58, end: .8, dur: 900, delay: t + 700, mid: 1.6, arc: 70, hide: mine ? $('#extra .fnd:last-of-type') : null }); t += 1500; }
   }
-  if (m.t === 'beat' && F.gd) { flyTo(F.gd.html, F.gd.r, Rc(mine ? $('#extra .fnd:last-of-type') || $('#extra') : chip(s)), { dur: 900, mid: 1.8 }); sfx.play('win'); t = 700; }
-  if (F.card && m.t === 'play') { flyTo(F.card.html, F.card.r, mid, { w: 120, h: 160, dur: 500, stay: mine ? 700 : 1500 }); at = mid; t = 550; }
+  if (m.t === 'beat' && F.gd) { flyTo(F.gd.html, F.gd.r, Rc(mine ? $('#extra .fnd:last-of-type') || $('#extra') : chip(s)), { dur: 900, mid: 1.8, hide: mine ? $('#extra .fnd:last-of-type') : null }); sfx.play('win'); t = 700; }
+  if (F.card && m.t === 'play') { flyTo(F.card.html, F.card.r, mid, { w: 120, h: 160, dur: 500, stay: mine ? 700 : 1500 }); at = mid; t = 700; }
   if (F.card && m.t !== 'play') { flyTo(F.card.html, F.card.r, mine ? Rc($('#deck')) : Rc(chip(s)), { end: .3, dur: 800, delay: 250, mid: 1.05 }); at = F.card.r; t = 350; }
   ['g', 'n'].forEach(k => { const e = $(`#track .mk.${k === 'g' ? 'mg' : 'nb'}[data-p="${s}"]`), a = F.mk && F.mk[k + s], r = Rc(e); if (!e || !a || !r || (Math.abs(a.left - r.left) < 3 && Math.abs(a.top - r.top) < 3)) return; if ((k === 'g' ? was.p[s].glass : was.p[s].note) === (k === 'g' ? G.p[s].glass : G.p[s].note)) return; flyTo(e.outerHTML, a, r, { hide: e, dur: 650, mid: 1.6, arc: 20 }); at = r; t = Math.max(t, 550); sfx.play('step'); });
   if (m.t === 'temple') at = Rc($('#track .top'));

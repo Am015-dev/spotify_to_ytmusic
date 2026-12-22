@@ -16,12 +16,12 @@ const CHARTS={
 const WOODS={oak:['#8d5a30','#5d3617'],teak:['#b9793b','#7b4a1c'],cedar:['#a3452f','#6d2417'],ebony:['#3a3338','#1c171b'],driftwood:['#b9b09a','#7d735e'],lacquer:['#7a1f3a','#480e20']};
 const SAILS={plain:'',stripes:'M-.2-.28L.26-.19M-.2-.12L.27-.05',sun:'sun',moon:'moon',scales:'scales',stars:'stars',lantern:'lantern'};
 const LOOK=window.TWLOOK={chart:'old',wood:'oak',sail:'plain',CHARTS,WOODS,SAILS};
-const C=()=>CHARTS[LOOK.chart]||CHARTS.old;
+const style=()=>CHARTS[LOOK.chart]||CHARTS.old;
 const PORT=[[1/3,0],[2/3,0],[1,1/3],[1,2/3],[2/3,1],[1/3,1],[0,2/3],[0,1/3]],NORM=[[0,1],[0,1],[-1,0],[-1,0],[0,-1],[0,-1],[1,0],[1,0]];
 function wake(a,b,s,x,y){const p=PORT[a],q=PORT[b],n=NORM[a],m=NORM[b],k=Math.max(.17,Math.min(.5,Math.hypot(p[0]-q[0],p[1]-q[1])*.55)),z=(u,v)=>f(x+u*s)+' '+f(y+v*s);
   return 'M'+z(p[0],p[1])+'C'+z(p[0]+n[0]*k,p[1]+n[1]*k)+' '+z(q[0]+m[0]*k,q[1]+m[1]*k)+' '+z(q[0],q[1])}
 // one current tile, the same drawing on the board, in the hand and in the rules: dark sea, four cream wake lines with a dark edge
-function tileArt(paths,s,x,y,o){const c=C();o=o||{};let h=`<rect x="${f(x+s*.015)}" y="${f(y+s*.015)}" width="${f(s*.97)}" height="${f(s*.97)}" rx="${f(s*.07)}" fill="${c.tile}" stroke="${o.edge||c.ink}" stroke-width="${f(s*(o.edge?.035:.025))}"/>`;
+function tileArt(paths,s,x,y,o){const c=style();o=o||{};let h=`<rect x="${f(x+s*.015)}" y="${f(y+s*.015)}" width="${f(s*.97)}" height="${f(s*.97)}" rx="${f(s*.07)}" fill="${c.tile}" stroke="${o.edge||c.ink}" stroke-width="${f(s*(o.edge?.035:.025))}"/>`;
   h+=`<path d="M${f(x+s*.12)} ${f(y+s*.2)}q${f(s*.05)}-${f(s*.05)} ${f(s*.1)} 0t${f(s*.1)} 0M${f(x+s*.66)} ${f(y+s*.84)}q${f(s*.05)}-${f(s*.05)} ${f(s*.1)} 0t${f(s*.1)} 0" fill="none" stroke="${c.wake}" stroke-opacity=".22" stroke-width="${f(s*.018)}" stroke-linecap="round"/>`;
   const ds=paths.map(p=>wake(p[0],p[1],s,x,y));
   // each line lies over the one before it, so a crossing reads as over and under
@@ -33,7 +33,7 @@ TWKit.cardSVG=function(paths,o){o=o||{};paths=TWKit.rotate(paths,o.rot||0);const
 // hd: 0 horned dragon, 1 crested eel, 2 old turtle with one great eye; three deep body colours, light on the belly
 const LK=[[0,'#3a3470','#7d78bd'],[1,'#7a2f55','#c98aa4'],[0,'#1f4b4d','#6fa79a'],[1,'#3a3470','#7d78bd'],[1,'#1f4b4d','#6fa79a'],[0,'#7a2f55','#c98aa4'],[1,'#5b3a1f','#c39a63'],[0,'#5b3a1f','#c39a63'],[2,'#235a5e','#8fc0a8'],[0,'#1c1a24','#77708a']];
 function levArt(id){const l=LK[id]||LK[0],b=l[1],p=l[2],I=INK,st=`stroke="${I}" stroke-width=".03" stroke-linejoin="round" stroke-linecap="round"`;let h='';
-  h+=`<ellipse cy=".34" rx=".45" ry=".13" fill="${C().tile2}" opacity=".45"/>`;
+  h+=`<ellipse cy=".34" rx=".45" ry=".13" fill="${style().tile2}" opacity=".45"/>`;
   // the back rises left and right of the head
   h+=`<path d="M-.45 .34Q-.44 .02 -.3 .02Q-.17 .02 -.16 .34Z" fill="${b}" ${st}/><path d="M.45 .34Q.44 .02 .3 .02Q.17 .02 .16 .34Z" fill="${b}" ${st}/><path d="M-.37 .06L-.4-.05L-.3 .02M.37 .06L.4-.05L.3 .02" fill="${p}" ${st}/>`;
   if(l[0]===2){h+=`<path d="M-.31 .36Q-.37-.3 0-.38Q.37-.3 .31 .36Z" fill="${b}" ${st}/><path d="M-.18-.3Q0-.44 .18-.3" fill="none" stroke="${p}" stroke-width=".05" stroke-linecap="round"/><circle cy="-.07" r=".155" fill="#fff3c8" ${st}/><circle cy="-.06" r=".075" fill="${I}"/><circle cx="-.03" cy="-.09" r=".025" fill="#fff"/><path d="M-.19 .17Q0 .27 .19 .17" fill="none" ${st}/><circle cx="-.21" cy="-.2" r=".03" fill="${p}"/><circle cx=".22" cy="-.17" r=".025" fill="${p}"/>`}
@@ -47,7 +47,7 @@ function levArt(id){const l=LK[id]||LK[0],b=l[1],p=l[2],I=INK,st=`stroke="${I}" 
 const box=(h,z)=>`<svg xmlns="${NS}" width="${z}" height="${z}" viewBox="-.5 -.5 1 1">${h}</svg>`,url=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
 window.levURL=(id,z)=>url(box(levArt(id),z||96));
 // the leviathan card in the rules and in the window you get when you tap one: its face, and round it what each die face makes it do
-TWKit.leviathanSVG=function(arrows,o){o=o||{};const id=o.id!=null?o.id:0,z=o.size||120;let h=`<rect width="100" height="100" rx="9" fill="${C().sea}" stroke="${INK}" stroke-width="2"/><g transform="translate(50 50) scale(50)">${levArt(id)}</g>`;
+TWKit.leviathanSVG=function(arrows,o){o=o||{};const id=o.id!=null?o.id:0,z=o.size||120;let h=`<rect width="100" height="100" rx="9" fill="${style().sea}" stroke="${INK}" stroke-width="2"/><g transform="translate(50 50) scale(50)">${levArt(id)}</g>`;
   for(const a of arrows||[]){const d=(a.dir+(o.rot||0)*2)%8,t=(d*45-90)*Math.PI/180,x=50+Math.cos(t)*(d&1?52:40),y=50+Math.sin(t)*(d&1?52:40);
     h+=d&1?`<g transform="translate(${f(x)} ${f(y)})"><circle r="8.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><text y="4.200" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`
       :`<g transform="translate(${f(x)} ${f(y)})"><path transform="rotate(${d*45})" d="M0-11L10 2V9H-10V2Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><text y="6" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}" font-family="sans-serif">${a.n}</text></g>`}
@@ -67,8 +67,8 @@ function junkArt(color,o){o=o||{};const c=TWKit.SHIP_COLORS[color%8],w=WOODS[o.w
 window.junkURL=(color,o,z)=>url(`<svg xmlns="${NS}" width="${z||96}" height="${z||96}" viewBox="-.46 -.5 .92 .92">${junkArt(color,o)}</svg>`);
 const mine=s=>{try{return s.id==='s'+youSeat()&&!hotSeat()}catch(e){return false}};
 // ---------------------------------------------------------------- the board itself
-R.build=function(){const host=K.fallback;if(!host)return;const c=C();host.innerHTML='';host.setAttribute('data-tw2d','1');
-  const svg=document.createElementNS(NS,'svg');R.svg=svg;for(const [k,v] of [['viewBox',`${-V} ${-V} ${2*V} ${2*V}`],['role','img'],['data-gx-skip','1'],['aria-label','The sea chart, 7 by 7 squares'],['style','width:100%;height:100%;display:block;touch-action:manipulation;user-select:none']])svg.setAttribute(k,v);host.appendChild(svg);
+R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.innerHTML='';host.setAttribute('data-tw2d','1');
+  const svg=document.createElementNS(NS,'svg');R.svg=svg;svg.style.background='#ecd9b0';for(const [k,v] of [['viewBox',`${-V} ${-V} ${2*V} ${2*V}`],['role','img'],['data-gx-skip','1'],['aria-label','The sea chart, 7 by 7 squares'],['style','width:100%;height:100%;display:block;touch-action:manipulation;user-select:none']])svg.setAttribute(k,v);host.appendChild(svg);
   const sty=document.createElementNS(NS,'style');sty.textContent='.tw-spin{animation:twspin 7s linear infinite}@keyframes twspin{to{transform:rotate(-360deg)}}.tw-fade{transition:opacity .3s}@media (prefers-reduced-motion:reduce){.tw-spin{animation:none}}';svg.appendChild(sty);
   let h=`<rect x="${-V}" y="${-V}" width="${2*V}" height="${2*V}" fill="${c.paper}"/>`;
   // the chart border: a ruled map scale, black and white by half squares
@@ -79,7 +79,7 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=C();host.innerH
   // row 7 and column 7 are the shoals: the dice only say 1 to 6, so no leviathan can rise there
   h+=`<path d="M${G-1} ${-G}V${G-1}H${-G}" fill="none" stroke="${c.ink}" stroke-width=".035" stroke-dasharray=".12 .1"/><rect x="${-G}" y="${-G}" width="7" height="7" fill="none" stroke="${c.ink}" stroke-width=".05"/>`;
   const T=`font-family="'Alegreya Sans',sans-serif" font-size=".290" fill="${c.ink}"`;
-  h+=`<text x="-.5" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Row 7: no leviathan rises here</text><text transform="translate(${G+.2} -.5) rotate(90)" text-anchor="middle" ${T}>Column 7: none rises here</text>`;
+  h+=`<text x="0" y="${G+.37}" text-anchor="middle" ${T} data-shoal="1">Row 7 and column 7: no leviathan rises here</text>`;
   // gold die = column, blue die = row: the numbers wear the colours of the dice
   for(let i=1;i<=6;i++){const u=i-4;h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${u+.1}" fill="#fff">${i}</text></g>`}
   let sm='';for(let i=0;i<N;i++)for(const k of [1/3,2/3]){const u=i+k-G;sm+=`M${f(u-.07)} ${-G-.13}h.14l-.07 .13zM${f(u-.07)} ${G+.13}h.14l-.07-.13zM${-G-.13} ${f(u-.07)}v.14l.13-.07zM${G+.13} ${f(u-.07)}v.14l-.13-.07z`}h+=`<path d="${sm}" fill="#fff" stroke="${c.ink}" stroke-width=".025" stroke-linejoin="round"/>`;
@@ -91,7 +91,7 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=C();host.innerH
   svg.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'){const p=R.hover(ev.clientX,ev.clientY);if(K.onHover)K.onHover(p,ev)}});svg.addEventListener('pointerleave',()=>R.hover(null));
   const each=(o,fn)=>Object.keys(o).forEach(k=>fn(o[k]));each(S.tiles,t=>R.tile(t,true));each(S.levs,l=>R.lev(l));each(S.ships,s=>R.ship(s));each(S.gates,g=>R.gate(g.c,g.r,true,g));each(S.mael,m=>R.mael(m.c,m.r,true));R.legal();R.ghost();R.line()};
 R.toWorld=function(x,y){const b=R.svg.getBoundingClientRect(),s=Math.min(b.width,b.height)/(2*V);return [(x-b.left-b.width/2)/s,(y-b.top-b.height/2)/s]};
-R.hover=function(x,y){if(!R.svg)return null;R.gHover.innerHTML='';S.hover=null;if(x==null)return null;const p=R.pick(x,y);if(p&&p.kind==='square'){S.hover={c:p.c,r:p.r};R.gHover.innerHTML=`<rect x="${p.c-G+.03}" y="${p.r-G+.03}" width=".94" height=".94" rx=".06" fill="none" stroke="${C().ink}" stroke-width=".035"/>`}return p};
+R.hover=function(x,y){if(!R.svg)return null;R.gHover.innerHTML='';S.hover=null;if(x==null)return null;const p=R.pick(x,y);if(p&&p.kind==='square'){S.hover={c:p.c,r:p.r};R.gHover.innerHTML=`<rect x="${p.c-G+.03}" y="${p.r-G+.03}" width=".94" height=".94" rx=".06" fill="none" stroke="${style().ink}" stroke-width=".035"/>`}return p};
 R.legal=function(){if(!R.svg)return;R.gLegal.innerHTML=S.legal.map(s=>`<rect x="${s.c-G+.035}" y="${s.r-G+.035}" width=".93" height=".93" rx=".07" fill="#fff" fill-opacity=".4" stroke="#c98a00" stroke-width=".06"/>`).join('')};
 R.tileInner=(paths,c,r)=>tileArt(paths,1,c-G,r-G);
 R.tile=function(T,now){if(!R.svg)return;if(T.node)T.node.remove();T.node=add(R.gTiles,R.tileInner(T.paths,T.c,T.r),{'data-c':T.c,'data-r':T.r,'pointer-events':'none',class:'tw-fade'});if(now)return;T.node.style.opacity=.2;requestAnimationFrame(()=>{if(T.node)T.node.style.opacity=1})};

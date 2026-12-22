@@ -78,7 +78,7 @@ function levelRow(){return `<div class="lvl"><span>Difficulty of the journey</sp
 function html(){if(water==null)water=cur()/5|0;if(!sel||view==='map'&&(index(sel)/5|0)!==water)sel=VOYAGES[(cur()/5|0)===water?cur():water*5].id;
   if(view==='cabin')return cabin();const v=byId(sel),i=index(sel);
   const head=`<header class="jh"><button type="button" class="bn bk" data-pg="home"><span>Back</span></button><div class="wn"><button type="button" data-j="water" data-d="-1" aria-label="The water before"${water?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><h1>${WATERS[water].nm}</h1><button type="button" data-j="water" data-d="1" aria-label="The next water"${water<3?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button></div><button type="button" class="bn bk" data-j="cabin"><span>Cabin</span></button></header>`;
-  const go=open(i)?bt('Set sail','data-j="sail"',{go:1}):bt('Set sail','disabled',{go:1});
+  const go=open(i)?bt('Start voyage '+(i+1),'data-j="sail"',{go:1}):bt('Start voyage '+(i+1),'disabled',{go:1});
   if(isLand())return head+`<div class="sea"></div><aside class="jp">${levelRow()}<div class="jb">${brief(v)}</div>${go}</aside>`;
   if(view==='brief')return `<div class="pg"><header><button type="button" class="bn bk" data-j="map"><span>Back</span></button><h1>${WATERS[i/5|0].nm}</h1></header><div class="pgb">${brief(v)}</div><footer>${go}</footer></div>`;
   return head+`<div class="sea"></div><footer class="jf">${levelRow()}${bt(`${won(v.id)?'Sail again':'Voyage '+(i+1)}: ${esc(v.nm)}`,'data-j="brief"',{go:1})}</footer>`}
@@ -92,7 +92,7 @@ function giftArt(k,id){const c=(UI.setup||defaultSetup()).seats[0].col;return k=
 function cabin(){const pick=(k,t)=>`<section><h2>${t}</h2><div class="gf ${k}">${gifts(k).map(([id,nm,n])=>{const ok=mineIs(k,id,n),is=(k==='back'?P.look.back||'default':TWLOOK[k])===id;return `<button type="button" ${ok?`data-j="look" data-k="${k}" data-v="${id}"`:'disabled'} aria-pressed="${is}">${giftArt(k,id)}<span>${ok?nm:'Voyage '+n}</span></button>`}).join('')}</div></section>`;
   const met=LEV.filter(l=>P.met[l.id]).length;
   return `<div class="pg cab"><header><button type="button" class="bn bk" data-j="map"><span>Back</span></button><h1>My cabin</h1></header><div class="pgb">${pick('sail','Sails')}${pick('wood','Hulls')}${pick('chart','Charts')}${pick('back','Tile backs')}
-   <section><h2>Leviathans met: ${met} of 10</h2><div class="lg">${LEV.map(l=>P.met[l.id]?`<figure><img alt="" src="${l.id===8?'media/camp-saltshade.webp':l.id===9?'media/camp-crown.webp':levURL(l.id,140)}"><figcaption>${l.nm}</figcaption></figure>`:`<figure class="un"><img alt="" src="${levURL(l.id,140)}"><figcaption>Not met yet</figcaption></figure>`).join('')}</div></section></div></div>`}
+   <section><h2>Leviathans met: ${met} of 10</h2><div class="mdl"><img alt="" src="models/leviathan.webp"><p>Every leviathan that rises on your chart is written down here.</p></div><div class="lg">${LEV.map(l=>P.met[l.id]?`<figure><img alt="" src="${l.id===8?'media/camp-saltshade.webp':l.id===9?'media/camp-crown.webp':levURL(l.id,140)}"><figcaption>${l.nm}</figcaption></figure>`:`<figure class="un"><img alt="" src="${levURL(l.id,140)}"><figcaption>Not met yet</figcaption></figure>`).join('')}</div></section></div></div>`}
 function wear(k,id){P.look[k]=id;save();dress()}
 function dress(){const l=P.look;window.TWBACK='back-'+(l.back||'default');TWLOOK.apply({chart:l.chart||'old',wood:l.wood||'oak',sail:l.sail||'plain'})}
 
