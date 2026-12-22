@@ -47,7 +47,7 @@
     var learned = ls.get('ed2-learned') === '1', g = U.G, cont = g && !g.over && g.turn > 0 && !EDJ.mode;
     var tables = owned('table'), backs = owned('cardback');
     var fs = U.first.saved();
-    var first = '<button type="button" class="edj-b ' + (learned ? 'sec' : 'pri') + '" data-go="first">First game<small>' + (fs ? 'Go on at stage ' + fs + ' of 4' : 'A real game in 4 short stages') + '</small></button>';
+    var first = '<button type="button" class="edj-b ' + (learned ? 'sec' : 'pri') + '" data-go="first">First game<small>' + (fs ? 'Go on at stage ' + fs + ' of 4' : 'The whole game, explained as you play') + '</small></button>';
     var quick = '<button type="button" class="edj-b ' + (learned ? 'pri' : 'sec') + '" data-go="quick">Play<small>The full game: ' + (U.players || 2) + ' players, ' + { beginner: 'Beginner', standard: 'Standard', expert: 'Expert' }[U.level] + (U.gentle ? ', gentle rows' : '') + '</small></button>';
     var jour = '<button type="button" class="edj-b sec" data-go="journey">Journey<small>9 nights, each harder, with rewards</small></button>';
     TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [N(4, 'blue'), N(7, 'red'), N(9, 'yellow')].map(function (c) { return U.cardHTML(c, 0, 0, 84, 116, { cls: 'fan' }).replace('data-cid', 'data-z'); }).join('') + '</div>' +
