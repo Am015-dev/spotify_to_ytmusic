@@ -153,7 +153,7 @@ Things and rules: how many are in with the published number and function. A box 
 | ochre-horizon | The sister planet | 7 of 7 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Head start | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Moon outposts | 7 of 7 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
-| ochre-horizon | The council | 0 of 11 | 0 of 13 | 0 | 0 | 24 | 0 | not started |
+| ochre-horizon | The council | 10 of 11 | 13 of 13 | 0 | 1 | 0 | 0 | incomplete |
 | ochre-horizon | Head start, second helping | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
 | ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
