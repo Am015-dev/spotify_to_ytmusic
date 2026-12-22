@@ -36,7 +36,7 @@ function campInit(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return;
     scores:g=>g.pl.map(p=>p.lvl),seats:g=>g.pl.map((p,i)=>({name:p.nm,me:i===0,ai:i?p.lv:undefined}))})}
 function campOpen(){if(typeof GXC==='undefined')return;if(GX.open)GX.close();GXC.open()}
 function campLine(){try{const p=GXC.progress();const ch=window.CAMPAIGN.chapters;const n=ch.filter(c=>p.ch[c.id]&&p.ch[c.id].beaten).length;
-  if(!n)return '';const nx=ch.find(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return `<p class="small"><b>Journey: ${n} of ${ch.length} stops done${nx?`, next: “${esc(nx.title)}”`:''}.</b></p>`}catch(e){return ''}}
+  if(!n)return '';const nx=ch.find(c=>!(p.ch[c.id]&&p.ch[c.id].beaten));return `<p class="small"><b>Story: ${n} of ${ch.length} stops done${nx?`, next: “${esc(nx.title)}”`:''}.</b></p>`}catch(e){return ''}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a="story"]');if(t){e.preventDefault();campOpen()}});
 campInit();
 if(!G)render();
