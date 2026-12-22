@@ -100,9 +100,31 @@ const PAGES=[
  {id:'mix',title:'Sets and counts',blocks:[
   ['line','Choose <b>With</b> under Prism tiles in Quick game.'],
   ['table',[['Players','Taken out','Added'],['2','1 of each colour','5 prisms'],['3 or 4','2 of each colour','10 prisms']]],
-  ['line','Both Unmarked wall and Prism tiles can be on at once.'],
+  ['line','Prism tiles, a wall or glass board, and one kiln box can all be on at once.'],
   ['line','<b>Tile list</b> in the menu shows every tile, token and score, and the colours of the printed wall.']]},
- {id:'ours',title:'Journey, orders and surprise',blocks:[
+  {id:'odd',title:'Odd pair of kilns',blocks:[
+   ['line','Choose <b>Odd pair</b> under Kilns in Quick game, More options. Two kilns are swapped for special ones.'],
+   ['heading','Walled kiln'],['line','The tiles you leave stay on it. It is empty only when all are taken.'],
+   ['heading','Sharing kiln'],['line','You send the tiles you leave to the kiln on its left or right. You may split them, but one colour stays together.'],
+   ['heading','Doubling chips'],['line','There is one chip for each colour. Once a game, when a tile goes to your wall, you may take the chip of its colour. That tile scores double.'],
+       ['note','A chip never doubles end bonuses or the floor.']]},
+    {id:'gold',title:'Gold kilns',blocks:[
+     ['line','Choose <b>Gold kilns</b> under Kilns. Each round as many kilns turn gold as there are players, drawn at random.'],
+     ['table',[['Mark','What it does'],['+1','Starts with one tile more'],['Colour','Pulls one tile of that colour from both neighbours'],['Wall','The tiles you leave stay on it'],['Arrows','You send the tiles you leave left or right'],['0','You keep the kiln: your next floor tile is free']]],
+     ['note','The kiln with the 0 goes back at the end of the round. The Sun token never goes on it.']]},
+    {id:'fest',title:'Mixed kiln and Big kiln',blocks:[
+     ['line','Choose one of them under Kilns. It takes the place of a normal kiln.'],
+     ['heading','Mixed kiln'],['line','You take one tile of each colour on it. The rest go to the middle. Place your tiles one by one, on any racks they fit or on the floor.'],
+     ['heading','Big kiln'],['line','It holds 6 tiles. Nobody may take from it while another kiln has tiles. The middle does not matter.'],
+     ['note','Only one kiln box can be on at a time.']]},
+    {id:'glass',title:'Glass boards',blocks:[
+    ['line','Choose a side under <b>Glass boards</b> in Quick game, More options. Everyone plays the same side.'],
+    ['line','The wall is free: a tile may go to any empty space in its row. No colour twice in a row or column.'],
+    ['line','Five spaces are printed. Only their own colour may go there.'],
+    ['table',[['Floor space','1','2','3','4','5','6','7'],['Points','−1','0','−1','−2','−1','−2','−3']]],
+    ['heading','Doubling side'],['line','A tile on a printed space scores double. Bonuses stay +2, +7 and +10.'],
+    ['heading','Bonus side'],['line','Nothing doubles. A full row pays +3, a column +10, a whole colour +12.']]},
+  {id:'ours',title:'Journey, orders and surprise',blocks:[
   ['line','These are our own additions.'],
   ['line','A <b>Journey</b> stop or a <b>Surprise me</b> game may change what pays or when the game ends. The card says so before you play.'],
   ['line','Every change holds for everyone at the table. Nobody starts ahead.'],
@@ -111,8 +133,6 @@ const PAGES=[
   ['note','The button above your board shows them during the game. A plain Quick game has none.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow the published game. Names, card text and art are our own.'],
-  ['line','<b>Not included:</b> the expansion wall boards (C and D sides). We could not confirm where their coloured spaces sit.'],
-  ['line','<b>Not included:</b> the special kiln promo. We could not find what its kilns do.'],
   ['line','There is no solo mode.']]}];
 GXR.init({key:'sunglaze',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fdf6e6',ink:'#2a1608',soft:'#5a4330',line:'#dcc79a',head:'#23407a',headInk:'#fff6dc',go:'#e0a53a',goInk:'#2a1608'}});

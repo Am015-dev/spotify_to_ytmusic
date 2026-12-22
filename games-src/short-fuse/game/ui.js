@@ -10,7 +10,7 @@ const LV_NAME={easy:'Easy',normal:'Normal',hard:'Hard'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 const LET=k=>String.fromCharCode(65+k);
-const VNm=v=>v==='Y'?'yellow':v==='R'?'red':String(v);
+const VNm=v=>v==='Y'?'yellow':v==='R'?'red':v==='E'?'end wire':String(v);
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 // ---------- icons (inline SVG, one consistent stroke style) ----------
@@ -208,17 +208,17 @@ function keepV(sel){if(sel.v==null)return null;return dualVals(sel).includes(sel
 function selValid(V){const s=UI.sel;if(!s)return true;if(s.off)return s.offSeat===V.seat||modeOf()!=='hot';if(!V.legal&&s.mode!=='choose')return false;if(s.mode==='choose'&&!s.off&&!V.legal)return false;return true}
 // ---------- building a dual cut ----------
 function dualVals(sel){const L=UI.V&&UI.V.legal;if(!L||!sel.tg.length)return [];const t=sel.tg[0];const src=sel.fu!=null?L.flip.filter(m=>m.fu===sel.fu):L.plain;
-  let vs=[...new Set(src.filter(m=>m.st===t.st&&m.ks[0]===t.k).map(m=>m.v))];if(sel.tool)vs=vs.filter(v=>v!=='Y');return vs.sort((a,b)=>(a==='Y'?99:a)-(b==='Y'?99:b))}
+  let vs=[...new Set(src.filter(m=>m.st===t.st&&m.ks[0]===t.k).map(m=>m.v))];if(sel.tool)vs=vs.filter(v=>v!=='Y');const o=v=>v==='Y'?99:v==='E'?100:v;return vs.sort((a,b)=>o(a)-o(b))}
 function buildDual(sel){if(!sel||!sel.tg.length||sel.v==null)return null;const L=UI.V.legal;const t=sel.tg[0];
   const src=(sel.fu!=null?L.flip:L.plain).find(m=>m.st===t.st&&m.v===sel.v&&(sel.fu==null||m.fu===sel.fu));
   const m={a:'dual',st:t.st,ks:sel.tg.map(x=>x.k),v:sel.v};if(src)for(const key in src)if(!['a','st','ks','v'].includes(key))m[key]=src[key];
   if(sel.tool)m.tool=sel.tool;if(sel.two&&sel.v2!=null){m.two=sel.two;m.v2=sel.v2}if(sel.fu!=null){m.own='flip';m.fu=sel.fu}return m}
 function heldCount(V,v){let n=0;for(const st of V.stands)if(st.mine)for(const x of st.slots)if(!x.cut&&x.v===v&&!x.flip)n++;return n}
 // ---------- the generic chooser (equipment, tools, job actions with parameters) ----------
-const STEPS={eq1:[{board:['s','k']}],eq12:[{board:['s','k']}],eq2:[{board:['s','k']},{key:'to'}],eq4:[{board:['s','k']},{key:'fv'}],eq6:[],eq7:[{key:'who'}],eq8:[{key:'v'}],eq9:[],eq11:[{key:'next'}],eq22:[{board:['s','k']}],
+const STEPS={cup:[{key:'next'}],eq1:[{board:['s','k']}],eq12:[{board:['s','k']}],eq2:[{board:['s','k']},{key:'to'}],eq4:[{board:['s','k']},{key:'fv'}],eq6:[],eq7:[{key:'who'}],eq8:[{key:'v'}],eq9:[],eq11:[{key:'next'}],eq22:[{board:['s','k']}],
   eq1111:[{board:['ts','tk']},{key:'s'}],'item:sweep':[{key:'v'}],'item:handsets':[{board:['s','k2']},{key:'to'}],trip:[{board:['s','k']}],redcall:[{board:['s','k']}],accuse:[{key:'who'},{key:'con'}]};
 function moveKey(m){return m.a==='eq'?m.id:m.a==='item'?'item:'+m.k:m.a}
-function keyName(m){const k=moveKey(m);if(k.startsWith('item:'))return ITEMS[m.k].n;if(m.a==='eq')return EQUIP[m.id].n;return ({trip:'Point at a snare wire',redcall:'Call RED on a wire',accuse:'Accuse the mole',swapCon:'Swap your restriction',pass:'Pass',claim:'Claim the next turn',snip:'"Snip!" I will cut it',nosnip:'Nobody calls',snipReveal:'Reveal my reds',tada:'Shout "ta-da!"',signal:'Signal: I need oxygen',reveal:'Reveal my reds'})[k]||k}
+function keyName(m){const k=moveKey(m);if(k.startsWith('item:'))return ITEMS[m.k].n;if(m.a==='eq')return EQUIP[m.id].n;return ({cup:'Take a break cup',trip:'Point at a snare wire',redcall:'Call RED on a wire',accuse:'Accuse the mole',swapCon:'Swap your restriction',pass:'Pass',claim:'Claim the next turn',snip:'"Snip!" I will cut it',nosnip:'Nobody calls',snipReveal:'Reveal my reds',tada:'Shout "ta-da!"',signal:'Signal: I need oxygen',reveal:'Reveal my reds'})[k]||k}
 function stepsOf(key){return STEPS[key]||[]}
 function selRemaining(sel){return sel.opts.filter(m=>Object.keys(sel.fixed).every(k=>JSON.stringify(m[k])===JSON.stringify(sel.fixed[k])))}
 function nextStep(sel){for(const st of stepsOf(sel.key)){const rem=selRemaining(sel);if(!rem.length)return null;
@@ -243,9 +243,9 @@ function renderOpenDrawer(){const id=GX.open;if(!id||!G)return;if(id==='logd')re
 function renderLog(){const V=UI.V||view();const gs=[];for(const l of G?G.log.slice().reverse():[]){if(l.c==='turn'||!gs.length)gs.push([]);gs[gs.length-1].push(l)}
   $('#logbody').innerHTML=G?`<div class="loglist">${gs.reverse().map(g=>`<section>${g.map(l=>`<div class="lg-${l.c||'n'}">${esc(l.c==='turn'?plain(l.t).replace(/^— | —$/g,'').replace(/^your/,'Your'):nice(plWords([l.t]),V))}</div>`).join('')}</section>`).join('')}</div>`:'<p>No job yet.</p>'}
 function mixHTML(n,np){const M=MISSIONS[n];const two=np===2&&M.two||{};const R=two.red!==undefined?two.red:M.red,Y=two.yel!==undefined?two.yel:M.yel;let h=`<span class="mix"><span class="mw b">1</span>…<span class="mw b">${M.blue}</span> <b>×4</b>`;
-  if(Y){const n=Y.n==='players_max_4'?'1/player':Y.n;h+=` + ${Y.m==='of'?`<span class="mw y">${n}</span> of ${Y.of}`:`<span class="mw y">${n}</span>`} yellow`}if(R){h+=` + ${R.m==='of'?`<span class="mw r">${R.n}</span> of ${R.of}`:`<span class="mw r">${R.n}</span>`} red`}return h+'</span>'}
+  if(Y){const n=Y.n==='players_max_4'?'1/player':Y.n;h+=` + ${Y.m==='of'?`<span class="mw y">${n}</span> of ${Y.of}`:`<span class="mw y">${n}</span>`} yellow`}if(R){h+=` + ${R.m==='of'?`<span class="mw r">${R.n}</span> of ${R.of}`:`<span class="mw r">${R.n}</span>`} red`}if(G&&G.ew&&G.mission===n)h+=' + <span class="mw e">E</span> 2 end wires';return h+'</span>'}
 function fuseStart(n,np){const d=MISSIONS[n].dial;return d==='players'?np:d==='players+1'?Math.min(DIAL_MAX,np+1):d==null?'robot':d}
-function ruleChips(n){const M=MISSIONS[n];const out=[];for(const r of M.rules){const d=RULE_DOC[r.k];if(d)out.push(d)}if(TOKFAM_DOC[M.tok])out.push(['eye','Tokens',TOKFAM_DOC[M.tok]]);if(INFO_DOC[M.info])out.push(['info','Opening',INFO_DOC[M.info]]);return out}
+function ruleChips(n){const M=MISSIONS[n];const out=[];for(const r of M.rules){const d=RULE_DOC[r.k];if(d)out.push(d)}if(TOKFAM_DOC[M.tok])out.push(['eye','Tokens',TOKFAM_DOC[M.tok]]);if(INFO_DOC[M.info])out.push(['info','Opening',INFO_DOC[M.info]]);if(G&&G.ew&&G.mission===n)out.push(X_EWDOC[G.ew]);return out}
 function renderMission(){const n=G.mission,M=MISSIONS[n],V=UI.V||view();const chips=ruleChips(n);
   let h=`<div class="mcard"><div class="mh"><b>${n}</b><h3>${esc(M.nm)}</h3></div><div class="mb"><p class="flav">${esc(BRIEFS[n]||'')}</p>
   <div class="tags"><span class="tag b">${mixHTML(n,G.np)}</span><span class="tag">${ico('fuse')}Fuse starts at ${fuseStart(n,G.np)}</span><span class="tag e">${ico('gear')}${G.eq.length} gear card${G.eq.length===1?'':'s'}</span>${M.audio||hasRule(n,'timer')?`<span class="tag t">${ico('clock')}Timed</span>`:''}</div>
@@ -284,6 +284,7 @@ function jobState(V){const ms=V.ms,o=[];const N=s=>nm(s);
   if(ms.meteor)o.push(`Meteor values: ${ms.meteor.vals.map(v=>v+(G.fin[v]?' ✓':'')).join(', ')}.`);
   if(ms.hotPotato)o.push('Cards: '+ms.hotPotato.cards.map((c,i)=>`${N(i)} ${c.map(x=>x.v).join('/')}`).join('; ')+'.');
   if(ms.bunker){const b=ms.bunker;o.push(`Bunker ${b.f?'basement':'ground floor'}, crew on row ${b.r+1} column ${b.c+1}. Goal: ${b.goal}. Sides: up ${b.sides.U}, right ${b.sides.R}, down ${b.sides.D}, left ${b.sides.L}.`)}
+  o.push(...xNow(V));
   if(V.robot)o.push(`The robot holds ${V.robot.n} wire${V.robot.n===1?'':'s'}.`);
   for(const st of V.stands)if(st.side.length)o.push(`Beside ${nm(st.owner)}'s stand: `+st.side.map(t=>(t.mean==='none'?'no ':'')+VNm(t.v)).join(', ')+'.');
   return o}

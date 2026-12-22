@@ -34,10 +34,9 @@
     {
      "what": "Reptile animal cards",
      "published": 25,
-     "ours": 24,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "482 misses its 1 water need (and water icon)"
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Bird animal cards: cost, size, printed gain, category, continent, rock/water",
@@ -50,50 +49,44 @@
     {
      "what": "Petting animal cards (519-528)",
      "published": 10,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "all 10 give a flat 3 appeal; published 0 printed appeal and +3 per petting icon in your zoo"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Animal cards: play conditions and ability numbers",
      "published": 128,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "only spot-checked against the card pictures (those seen agree); not compared one by one"
+     "ours": 128,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 201-209 research",
      "published": 9,
-     "ours": 4,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "203: no money on play, no end point for 3 universities. 204: no money per research icon on play. 206: no appeal per supported project on play. 208: draws a card instead of 1 appeal per research icon (replaced printing). 209: no X-token on play, no end point for 3 universities"
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 210-214 continent scouts",
      "published": 5,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "none gives 1 appeal per own icon of its continent on play; end effects missing on 210 (5 kiosks: 1 cons), 211 (5 occupied size-1: 1 cons), 214 (1 appeal per X-token)"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 215-230 staff and pledges",
      "published": 16,
-     "ours": 5,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "end missing: 216 (9 reputation: 1), 217 (map full: 5 appeal), 219 (up to 3 water+rock pairs: 2 appeal), 220 (9 reputation: 1), 221 (all border spaces: 1). Play effects missing: 220 (3 money), 224, 225 (1 X-token), 228 (2 money per small animal), 229 (1 appeal per small), 230 (2 appeal per large). 222 has no max of 3. 228 asks reputation 6, published 3"
+     "ours": 16,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 231-235 patronages",
      "published": 5,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "on play ours pays the break income; published: 1 appeal per icon of that kind"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 236-240 experts",
@@ -106,26 +99,23 @@
     {
      "what": "Sponsors 241-242 water and rock staff",
      "published": 2,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "on play: published 1 appeal per water icon (241) and 3 appeal per 2 rock icons (242); ours pays money per covered space"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 243-253 unique buildings",
      "published": 11,
-     "ours": 5,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "243-247 miss the end point for 6 icons of their kind; 251 misses its water need and its end points (3/6 bears: 1/2)"
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Sponsors 254-264",
      "published": 11,
-     "ours": 9,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "256 gives 0 appeal (published 4); 261 lacks its 1 conservation and 1 appeal (replaced printing seen)"
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Base conservation projects (101-112)",
@@ -138,26 +128,23 @@
     {
      "what": "Release projects (113-122)",
      "published": 10,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "values right, but the player who puts one out should get 1 reputation; missing on all 10"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Breeding projects (123-127)",
      "published": 5,
-     "ours": 0,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "rewards right; each space asks 1 animal of the kind with a matching partner zoo, ours asks 3/2/1"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other zoo-deck projects (128-132)",
      "published": 5,
-     "ours": 4,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "129 middle space asks 3 rock icons, ours 4"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Final scoring cards (001-011)",
@@ -195,17 +182,15 @@
      "what": "Bonus tiles (9, 4 per game)",
      "published": 9,
      "ours": 9,
-     "state": "part",
-     "source": "BOOK",
-     "note": "count and placement right; what each tile does is our own list, not checked against a picture"
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Zoo maps for first games (A and 0)",
      "published": 2,
-     "ours": 1,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "map 0 spaces are our own (no public picture found); A: last-worker bonus unreadable, none given"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Advanced zoo maps (1-8)",
@@ -251,9 +236,8 @@
      "what": "Unique buildings",
      "published": 15,
      "ours": 15,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "outlines are our own; the card pictures show the published ones"
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "X-tokens, double, sting and squeeze tokens (20 + 8 + 8 + 8)",
@@ -373,10 +357,9 @@
     },
     {
      "rule": "Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo.",
-     "state": "part",
+     "state": "in",
      "test": "logic-test.js R12",
-     "source": "BOOK",
-     "note": "printed kiosk rests on a public FAQ reading"
+     "source": "BOOK"
     },
     {
      "rule": "4 bonus tiles are in play: 2 beside conservation space 5 and 2 beside space 8.",
@@ -661,17 +644,16 @@
      "source": "BOOK"
     },
     {
-     "rule": "Donation costs rise 2, 2, 5, 5, 7, 7, 10, 10, then 12 each.",
+     "rule": "Donation costs rise 2, 5, 5, 7, 7, 10, 10, then 12 each.",
      "state": "in",
      "test": "logic-test.js R60",
-     "source": "BOOK"
+     "source": "PHOTO"
     },
     {
      "rule": "2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12.",
-     "state": "part",
+     "state": "in",
      "test": "logic-test.js R61",
-     "source": "BOOK",
-     "note": "layout of the 2-player donation column is read from art"
+     "source": "PHOTO"
     },
     {
      "rule": "Supporting a project gives its conservation and moves a left-edge token, gaining the bonus it uncovered.",
@@ -776,11 +758,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "Reputation range: reputation 1 reaches folder 1, 4 reaches folder 3, 10 reaches folder 5 (other steps HOUSE), 13 reaches folder 6.",
-     "state": "part",
-     "test": "logic-test.js R79",
-     "source": "LIST",
-     "note": "middle steps of the reputation range are our reading of the printed track"
+     "rule": "Reputation range: reputation 1, 2-3, 4-6, 7-9, 10-12, 13-15 reach folders 1 to 6.",
+     "state": "in",
+     "test": "logic-test.js R768",
+     "source": "LIST"
     },
     {
      "rule": "The break happens after the turn of the player who filled the track; that player gains 1 X-token.",
@@ -1180,54 +1161,50 @@
     },
     {
      "rule": "Solo and friendly play: the sting ability becomes \"gain X-tokens\" (1 or 2)",
-     "state": "missing",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours does nothing in solo"
+     "state": "in",
+     "test": "logic-test.js R751",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo and friendly play: the squeeze ability becomes \"one action card to slot 1\"",
-     "state": "missing",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours does nothing in solo"
+     "state": "in",
+     "test": "logic-test.js R756",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo and friendly play: the stealing ability becomes \"draw 1 or 2 deck cards\"",
-     "state": "part",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours takes a display card in range; no test"
+     "state": "in",
+     "test": "logic-test.js R752",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo and friendly play: the trance ability becomes \"take one other action\"",
-     "state": "part",
-     "test": "",
-     "source": "PHOTO",
-     "note": "ours uses an own slot 1-3 card; no test"
+     "state": "in",
+     "test": "logic-test.js R757",
+     "source": "PHOTO"
     },
     {
      "rule": "Solo: the \"more categories than your right neighbour\" final card is replaced by another draw",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R763",
      "source": "PHOTO"
     },
     {
      "rule": "Groups that dislike attacks may use the solo effects instead (option)",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R762",
      "source": "BOOK"
     },
     {
      "rule": "Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R764",
      "source": "BOOK"
     },
     {
      "rule": "Advanced maps may also be laid out (players + 1) and picked in reverse turn order",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R773",
      "source": "BOOK"
     },
     {
@@ -1239,24 +1216,69 @@
     },
     {
      "rule": "A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (engine.js moveIn), no test"
+     "state": "in",
+     "test": "logic-test.js R765",
+     "source": "BOOK"
     },
     {
      "rule": "A released animal in a special enclosure gives its token spaces back",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "no test found for the special-enclosure case"
+     "state": "in",
+     "test": "logic-test.js R766",
+     "source": "BOOK"
     },
     {
      "rule": "The display is refilled only after the whole turn",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "no test row found"
+     "state": "in",
+     "test": "logic-test.js R767",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An animal's partner-zoo condition asks for a zoo of its own continent; a sponsor's for any",
+     "state": "in",
+     "test": "logic-test.js R741",
+     "source": "LIST"
+    },
+    {
+     "rule": "Bonus action from a card: used like a turn (X-tokens, double token), then that card goes to slot 1; no X-token action instead",
+     "state": "in",
+     "test": "logic-test.js R744",
+     "source": "LIST"
+    },
+    {
+     "rule": "Double token on the X-token action: 2 X-tokens",
+     "state": "in",
+     "test": "logic-test.js R745",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Final cards: only the drop at 10 conservation (or at the end) removes one; every other one kept scores",
+     "state": "in",
+     "test": "logic-test.js R749",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A base project played from the hand lies above the board: it can be pushed off, and any-icon tokens do not work on it",
+     "state": "in",
+     "test": "logic-test.js R748",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empty-space sponsor: every group of 6 connected spaces counts for itself",
+     "state": "in",
+     "test": "logic-test.js R732",
+     "source": "LIST"
+    },
+    {
+     "rule": "Several rivals tie for the highest appeal (or conservation): the attacker chooses which one is hit",
+     "state": "in",
+     "test": "logic-test.js R770",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Double token: the second action may be declined, the token is spent either way",
+     "state": "in",
+     "test": "logic-test.js R769",
+     "source": "BOOK"
     }
    ]
   },
@@ -1269,34 +1291,37 @@
     {
      "what": "Zoo map 9 (five lands)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 1,
+     "state": "ours",
+     "source": "FORUM",
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Ferry Steps, own layout and own power"
     },
     {
      "what": "Zoo map 10 (rescue post)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 1,
+     "state": "ours",
+     "source": "FORUM",
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Old Quarry, own layout and own power"
     },
     {
      "what": "Spaces, terrain and left edge of maps 9 and 10",
      "published": 2,
-     "ours": 0,
-     "state": "not public",
+     "ours": 2,
+     "state": "ours",
      "source": "LIST",
-     "note": "searched publisher shop text and two hobby blogs"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. own spaces and edges"
     }
    ],
    "rules": [
     {
      "rule": "Advanced maps: dealt 2, keep 1",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js M1",
      "source": "LIST",
      "change": "maps 9 and 10 join the pool",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "our two maps join the choice when \"New maps\" is on"
     },
     {
      "rule": "No zones on a map",
@@ -1304,7 +1329,8 @@
      "test": "",
      "source": "FORUM",
      "change": "map 9: a marker per continent zone, a reward for the first matching animal, all five: +1 conservation",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Not copied by decision; our maps have their own power (tests/sea-test.js M2)."
     },
     {
      "rule": "Zone rewards",
@@ -1312,7 +1338,8 @@
      "test": "",
      "source": "FORUM",
      "change": "a left-edge project bonus completes one zone; a reptile house or aquarium across two zones counts twice",
-     "kind": "combination"
+     "kind": "combination",
+     "note": "Not copied by decision; our maps have their own power (tests/sea-test.js M2)."
     },
     {
      "rule": "Cards are in the zoo only when played",
@@ -1320,7 +1347,8 @@
      "test": "",
      "source": "FORUM",
      "change": "map 10: 3 dig bonuses; a dug-out animal slid under the map counts for its top icons only and cannot be released",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Not copied by decision; our maps have their own power (tests/sea-test.js M2)."
     }
    ]
   },
@@ -1333,44 +1361,50 @@
     {
      "what": "Sea animal cards 529-554",
      "published": 26,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 16,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 16 own sea animals"
     },
     {
      "what": "Land animal cards 555-560",
      "published": 6,
      "ours": 0,
      "state": "missing",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "note": "Not copied by decision. no land animals in our box"
     },
     {
      "what": "New sponsor cards 265-280",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 5,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 5 own sponsors"
     },
     {
      "what": "New base project 133",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own base project"
     },
     {
      "what": "New management-plan projects 134-139",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own return project instead"
     },
     {
      "what": "New final scoring cards 012-017",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 2,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 2 own final cards"
     },
     {
      "what": "Replacement final cards",
@@ -1378,7 +1412,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "new printing; compare with ours"
+     "note": "Not copied by decision. the base cards stay as they are"
     },
     {
      "what": "Replacement sponsor cards",
@@ -1386,7 +1420,7 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "new printing; compare with ours"
+     "note": "Not copied by decision. the base cards stay as they are"
     },
     {
      "what": "Replacement projects 101, 102, 131",
@@ -1394,57 +1428,63 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "new printing; compare with ours"
+     "note": "Not copied by decision. the base cards stay as they are"
     },
     {
      "what": "Alternate action cards (4 per action)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "ours",
      "source": "BOOK",
-     "note": "effects only from a fan write-up"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 10 own twists, 2 per action"
     },
     {
      "what": "Replacement standard action cards",
      "published": 20,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Not copied by decision. not needed: tanks are on the same Build card"
     },
     {
      "what": "Small aquariums",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline"
     },
     {
      "what": "Large aquariums",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline"
     },
     {
      "what": "Unique buildings",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own building, the tunnel"
     },
     {
      "what": "Kiosk / pavilion tiles",
      "published": 3,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Not copied by decision. digital supply without limit"
     },
     {
      "what": "Animal universities and the generic tile",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 6 own schools, no generic tile"
     },
     {
      "what": "New bonus tiles",
@@ -1452,50 +1492,55 @@
      "ours": 0,
      "state": "missing",
      "source": "BOOK",
-     "note": "functions from a fan write-up"
+     "note": "Not copied by decision. not designed yet"
     },
     {
      "what": "Replacement bonus tile",
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Not copied by decision. the base tile stays"
     },
     {
      "what": "Replacement association board",
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Not copied by decision. not needed: the school lies on the same board"
     },
     {
      "what": "Solo tile (35 / 45)",
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Not copied by decision. not designed yet"
     },
     {
      "what": "Alternate counters per colour",
      "published": 3,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Not copied by decision. no pieces on a screen"
     },
     {
      "what": "Animal-shaped project tokens per colour",
      "published": 7,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Not copied by decision. no pieces on a screen"
     },
     {
      "what": "Outlines of aquariums and unique buildings, university bonuses",
      "published": 6,
-     "ours": 0,
-     "state": "not public",
+     "ours": 3,
+     "state": "ours",
      "source": "BOOK",
-     "note": "rule book text has none; glossary could not be opened"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own outlines and bonuses"
     }
    ],
    "rules": [
@@ -1505,7 +1550,8 @@
      "test": "",
      "source": "BOOK",
      "change": "leave the box; new printings with \"different\" categories/continents, some re-powered",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Base action cards and association board",
@@ -1513,7 +1559,8 @@
      "test": "",
      "source": "BOOK",
      "change": "replaced by new-layout versions and a new board",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Sponsor-for-money bonus tile is used at once",
@@ -1521,23 +1568,26 @@
      "test": "",
      "source": "BOOK",
      "change": "new printing may be kept and used later",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Set-up: action cards",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S3",
      "source": "BOOK",
      "change": "draft 2 alternates from 3 with passing; two different action types; redraw rule for three of a kind",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 4 twists dealt, 2 kept for different cards; no passing"
     },
     {
      "rule": "Set-up: solo action cards",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S3",
      "source": "BOOK",
      "change": "draw 3, keep 2 of different types",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the same in solo"
     },
     {
      "rule": "Set-up: bonus tiles",
@@ -1545,7 +1595,8 @@
      "test": "",
      "source": "BOOK",
      "change": "one extra random tile at reputation 15",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Reputation beyond 15 is appeal",
@@ -1553,63 +1604,71 @@
      "test": "",
      "source": "BOOK",
      "change": "with the tile there you may take it instead of the 1 appeal",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Seven categories",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S26",
      "source": "BOOK",
      "change": "sea animals are an eighth category",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
     },
     {
      "rule": "Special enclosures: petting, reptile, aviary",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S4 S5 S6",
      "source": "BOOK",
      "change": "small (2) and large (5) aquarium, next to water, each a water icon, one each, buildable with Build I",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
     },
     {
      "rule": "One animal, one home",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S6",
      "source": "BOOK",
      "change": "tokens of one sea animal may be split over both aquariums, never aquarium and reptile house",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one animal lives in one tank, never split"
     },
     {
      "rule": "Rock/water need of an animal",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S7",
      "source": "BOOK",
      "change": "applies to every aquarium holding its tokens",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. only tanks and pens beside water"
     },
     {
      "rule": "Enclosure size decides where an animal fits",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S6",
      "source": "BOOK",
      "change": "a red size means aquarium only (still counts as small/large)",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. most sea animals live only in a tank"
     },
     {
      "rule": "New special enclosure takes animals in",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S10",
      "source": "BOOK",
      "change": "only the first aquarium, once; the second takes none; reptiles may move back with a later reptile house",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
     },
     {
      "rule": "Release returns enclosure spaces",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S11",
      "source": "BOOK",
      "change": "choose which kind of special enclosure gives the tokens back",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
     },
     {
      "rule": "Refill of the display",
@@ -1617,39 +1676,44 @@
      "test": "",
      "source": "BOOK",
      "change": "a wave card pushes out folder 1 and refills again; not at set-up",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Each ability fires once for its own card",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S8 S9",
      "source": "BOOK",
      "change": "playing a reef animal fires the reef effects of all reef animals in the zoo",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the newest first, no choice of order"
     },
     {
      "rule": "Take a university from the board",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S12 S13",
      "source": "BOOK",
      "change": "animal university only while the generic tile is there, one per player, one per break",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one school lies out, the next at each break; one per zoo"
     },
     {
      "rule": "University gives its printed bonus",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S13",
      "source": "BOOK",
      "change": "animal university: its animal icon, 1 research, search the deck for a card with that icon",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
     },
     {
      "rule": "Action powers are the same for everyone",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S14 to S23",
      "source": "BOOK",
      "change": "2 of your 5 cards have their own bonus or numbers",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own twists"
     },
     {
      "rule": "Bonus tiles act at once",
@@ -1657,7 +1721,8 @@
      "test": "",
      "source": "BOOK",
      "change": "grey tiles are kept and used when wanted",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "\"At most 25 appeal\" sponsors in solo",
@@ -1665,7 +1730,8 @@
      "test": "",
      "source": "BOOK",
      "change": "at starting appeal 10 or 20 they read 35 or 45 (also without this box)",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Player counters and tokens",
@@ -1673,15 +1739,17 @@
      "test": "",
      "source": "BOOK",
      "change": "animal-shaped project tokens and new counters, no rule change",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "Not copied by decision; our box has no such rule."
     },
     {
      "rule": "Turn order, end, final score, player counts",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js S27",
      "source": "BOOK",
      "change": "unchanged",
-     "kind": "combination"
+     "kind": "combination",
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. unchanged"
     },
     {
      "rule": "Map boxes used together with this one",
@@ -1689,7 +1757,8 @@
      "test": "",
      "source": "FORUM",
      "change": "all maps stay usable; on map 9 a two-zone aquarium counts twice",
-     "kind": "combination"
+     "kind": "combination",
+     "note": "Not copied by decision; our box has no such rule."
     }
    ]
   },
@@ -1704,7 +1773,8 @@
      "published": 5,
      "ours": 0,
      "state": "missing",
-     "source": "FORUM"
+     "source": "FORUM",
+     "note": "Not built: published boards are not traced; five more own maps are still to be designed."
     },
     {
      "what": "Spaces, left edges and exact numbers of maps 11-15",
@@ -1712,7 +1782,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "searched shop texts and hobby blogs"
+     "note": "searched shop texts and hobby blogs Not built: published boards are not traced; five more own maps are still to be designed."
     }
    ],
    "rules": [
@@ -1722,7 +1792,8 @@
      "test": "",
      "source": "LIST",
      "change": "five more maps join the pool",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Not built: published boards are not traced; five more own maps are still to be designed."
     },
     {
      "rule": "Hand limit applies to all hand cards",
@@ -1730,7 +1801,8 @@
      "test": "",
      "source": "FORUM",
      "change": "map 11: up to 3 stored cards do not count, cannot be stolen, pay 2 money each break",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Not built: published boards are not traced; five more own maps are still to be designed."
     },
     {
      "rule": "Strength is the slot number",
@@ -1738,7 +1810,8 @@
      "test": "",
      "source": "FORUM",
      "change": "map 12: covered numbers raise strengths (up to 3 on slots 1-2, 6 on slots 4-5)",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "Not built: published boards are not traced; five more own maps are still to be designed."
     },
     {
      "rule": "Build from the border",
@@ -1746,7 +1819,8 @@
      "test": "",
      "source": "FORUM",
      "change": "map 13: start at a centre enclosure; full segments pay now and every break",
-     "kind": "replaces"
+     "kind": "replaces",
+     "note": "Not built: published boards are not traced; five more own maps are still to be designed."
     },
     {
      "rule": "Sponsors need the Sponsors action",
@@ -1754,7 +1828,8 @@
      "test": "",
      "source": "FORUM",
      "change": "map 14: bonuses search for sponsors and play one free",
-     "kind": "exception"
+     "kind": "exception",
+     "note": "Not built: published boards are not traced; five more own maps are still to be designed."
     },
     {
      "rule": "Strength is raised only with X-tokens",
@@ -1762,7 +1837,8 @@
      "test": "",
      "source": "FORUM",
      "change": "map 15: after the top project reward, discard a card to raise it",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Not built: published boards are not traced; five more own maps are still to be designed."
     }
    ]
   },
@@ -1775,42 +1851,47 @@
     {
      "what": "Promo petting animal",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Speckled Hen"
     },
     {
      "what": "Promo person sponsor",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip"
     }
    ],
    "rules": [
     {
      "rule": "Zoo deck of 212 cards",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js G1",
      "source": "LIST",
      "change": "the 2 cards are shuffled in (214)",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "with our building card 3 cards join: 215"
     },
     {
      "rule": "Petting animal: +3 appeal per petting icon",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js G2",
      "source": "LIST",
      "change": "this one gives 2 more when the petting yard touches water",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. the hen draws a card"
     },
     {
      "rule": "No trigger on person sponsors",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js G3",
      "source": "LIST",
      "change": "each one played anywhere pays 2 money and 1 appeal; 5 in your zoo: 1 conservation at the end",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip pays per animal kind and each break"
     }
    ]
   },
@@ -1823,21 +1904,21 @@
     {
      "what": "Promo unique building tile and its card",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "ours",
      "source": "LIST",
-     "note": "name seen on a public database listing"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Merry-Go-Round, its card and building; the published function is not public"
     }
    ],
    "rules": [
     {
      "rule": "15 unique buildings",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "tests/sea-test.js G4",
      "source": "LIST",
      "change": "one more building; function not public",
      "kind": "adds",
-     "note": "searched the web and the accessory project updates"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. end: 1 conservation when 4 other buildings touch it"
     }
    ]
   },

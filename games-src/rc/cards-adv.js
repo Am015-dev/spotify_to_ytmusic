@@ -21,7 +21,7 @@ const ADVENTURES=[
 {ref:'adv-017',k:'b_nohope',n:'Dashed Hopes',deck:'build',ops:[['discardInv',3]]},
 {ref:'adv-018',k:'b_monkey',n:'Curious Monkeys',deck:'build',ops:[],shuffle:1,ev:{n:'Monkey Business',ops:[['halfRoofOrPal']]}},
 {ref:'adv-019',k:'b_nasty',n:'Deep Gash',deck:'build',ops:[['spWound','arm']],shuffle:1,ev:{n:'Infected Gash',ops:[['spw','arm',[['ifItem','medicine',[],[['wound','sp',2]]]]]]}},
-{ref:'adv-020',k:'b_campbeast',n:'Beast in the Camp',deck:'build',ops:[['fight',{str:4},'actor']],shuffle:1,ev:{n:'Fair Trade',ops:[['res','food',2],['res','fur',2]]}},
+{ref:'adv-020',k:'b_campbeast',n:'Beast in the Camp',deck:'build',ops:[['fight',{str:4},'actor']],shuffle:1,ev:{n:'Fair Trade',ops:[['res','food',2],['res','fur',1]]}},
 {ref:'adv-021',k:'b_savings',n:'Spare Timber',deck:'build',decide:[[],[['res','wood',2]]],ev:{n:'Wobbly Build',ops:[['morale',-1]]}},
 {ref:'adv-022',k:'b_sting',n:'Wasp Sting',deck:'build',ops:[['spWound','belly']],shuffle:1,ev:{n:'The Shakes',ops:[['spw','belly',[['ifItem','medicine',[],[['pawnMinus','sp']]]]]]}},
 {ref:'adv-023',k:'b_tired',n:'Worn Out',deck:'build',decide:[[],[['heal','actor',2]]],ev:{n:'Squabble',ops:[['morale',-1]]}},
@@ -56,11 +56,11 @@ const ADVENTURES=[
 {ref:'adv-051',k:'g_trouble',n:'Treacherous Ground',deck:'gather',ops:[['coverTerrHere']]},
 {ref:'adv-052',k:'g_viper',n:'Adder in the Grass',deck:'gather',ops:[],shuffle:1,ev:{n:'Bitten',ops:[['ifItem','medicine',[['wound','first',1]],[['wound','first',3]]]]}},
 {ref:'adv-053',k:'g_weather',n:'Weather Turns',deck:'gather',ops:[],shuffle:1,ev:{n:'Storm',ops:[['wx','storm']]}},
-{ref:'adv-054',k:'g_freeze',n:'Frozen Ground',deck:'gather',ops:[['exhaustHere']]},
+{ref:'adv-054',k:'g_freeze',n:'Frozen Ground',deck:'gather',ops:[['exhaustHereAny']]},
 {ref:'adv-055',k:'g_winter',n:'Winter Draws Near',deck:'gather',ops:[],shuffle:1,ev:{n:'Ground Frost',ops:[['wx','snow']]}},
 // ----- explore (30) -----
 {ref:'adv-056',k:'e_bamboo',n:'Bamboo Grove',deck:'explore',decide:[[],[['res','wood',2]]],ev:{n:'Snapping Canes',ops:[['roofOrPal',-1]]}},
-{ref:'adv-057',k:'e_carcass',n:'Fresh Carcass',deck:'explore',decide:[[],[['res','food',2],['res','fur',2]]],ev:{n:'Bad Meat',ops:[['wound','all',1]]}},
+{ref:'adv-057',k:'e_carcass',n:'Fresh Carcass',deck:'explore',decide:[[],[['res','food',2],['res','fur',1]]],ev:{n:'Bad Meat',ops:[['wound','all',1]]}},
 {ref:'adv-058',k:'e_coldwind',n:'Icy Breeze',deck:'explore',ops:[],shuffle:1,ev:{n:'Snowfall',ops:[['wx','snow']]}},
 {ref:'adv-059',k:'e_danger',n:'Dangerous Ground',deck:'explore',ops:[['tileTok','beast']]},
 {ref:'adv-060',k:'e_empty',n:'Silent Forest',deck:'explore',ops:[],shuffle:1,ev:{n:'Hungry Predators',ops:[['beastStr']]}},
@@ -90,7 +90,7 @@ const ADVENTURES=[
 {ref:'adv-084',k:'e_wrong',n:'Wrong Turn',deck:'explore',ops:[['nightOut',[['res','wood',2]]]]}
 ];
 const MYSTERIES=[
-// ----- treasures (25) -----
+// ----- treasures (26) -----
 {ref:'mystery-001',k:'m_locket',n:'Locket with a Portrait',type:'treasure',ops:[['coverArrows',2]]},
 {ref:'mystery-002',k:'m_rapier',n:'Old Duelling Sword',type:'treasure',ops:[['weapon',2]]},
 {ref:'mystery-003',k:'m_backpack',n:'Canvas Backpack',type:'treasure',keep:1},
@@ -108,15 +108,16 @@ const MYSTERIES=[
 {ref:'mystery-015',k:'m_helmet',n:'Iron Helmet',type:'treasure',keep:1},
 {ref:'mystery-016',k:'m_herbal',n:'Fortune Tea',type:'treasure',keep:1,uses:1},
 {ref:'mystery-017',k:'m_clothes',n:'Old Coats',type:'treasure',keep:1},
-{ref:'mystery-018',k:'m_oldmap',n:'Faded Chart',type:'treasure',bones:1,ops:[['det','all',1]]},
+{ref:'mystery-018',k:'m_oldmap',n:'Faded Chart',type:'treasure',bones:1,ops:[['det','all',1],['friDet',1]]},
 {ref:'mystery-019',k:'m_rifle',n:'Old Musket',type:'treasure',keep:1,uses:1},
 {ref:'mystery-020',k:'m_amulet',n:'Warding Charm',type:'treasure',keep:1,uses:1},
-{ref:'mystery-021',k:'m_ropes',n:'Coil of Rope',type:'treasure',bones:1,ops:[['roofOrPal',1]]},
+{ref:'mystery-021',k:'m_ropes',n:'Coil of Rope',type:'treasure',bones:1,ops:[['roofOrPal',1,'shelter']]},
 {ref:'mystery-022',k:'m_saber',n:'Cutlass',type:'treasure',keep:1},
 {ref:'mystery-023',k:'m_tmap',n:"Pirate's Map",type:'treasure',keep:1,uses:1},
 {ref:'mystery-024',k:'m_candles',n:'Box of Candles',type:'treasure',ops:[['keepPawn','build',2]]},
 {ref:'mystery-025',k:'m_hammock',n:'Rope Hammock',type:'treasure',keep:1},
-// ----- traps (14) -----
+{ref:'mystery-052',k:'m_whip',n:'Leather Whip',type:'treasure',keep:1,ops:[['weapon',1]]},
+// ----- traps (13) -----
 {ref:'mystery-026',k:'m_blowgun',n:'Poison Dart',type:'trap',ops:[['pawnMinusNext','actor']]},
 {ref:'mystery-027',k:'m_bluntspear',n:'Spike Pit',type:'trap',bones:1,ops:[['wound','actor',2]]},
 {ref:'mystery-028',k:'m_collapse',n:'Cave-In',type:'trap',stop:1,ops:[]},
@@ -129,10 +130,10 @@ const MYSTERIES=[
 {ref:'mystery-035',k:'m_disease',n:'Strange Fever',type:'trap',ops:[['strangeDisease']]},
 {ref:'mystery-036',k:'m_scream',n:'Blood-Curdling Scream',type:'trap',ops:[['ldetAll','actor']]},
 {ref:'mystery-037',k:'m_trapdoor',n:'Trapdoor',type:'trap',ops:[['loseDrawnTreasures']]},
-{ref:'mystery-038',k:'m_unfortunate',n:'Ill-Fated Venture',type:'trap',cp:2,bones:1,ops:[['book']]},
+{ref:'mystery-038',k:'m_unfortunate',n:'Ill-Fated Venture',type:'trap',bones:1,ops:[['book']]},
 // ----- monsters (13) -----
 {ref:'mystery-039',k:'m_jewel',n:'Glittering Eyes',type:'creature',ops:[['nightWound','all',1]]},
-{ref:'mystery-040',k:'m_bats',n:'Swarm of Bats',type:'creature',ops:[['pick',[[['ldet','actor',1]],[['wound','actor',1]]],['discard 1 determination','take 1 wound']]]},
+{ref:'mystery-040',k:'m_bats',n:'Swarm of Bats',type:'creature',ops:[['ldet','actor',1]]},
 {ref:'mystery-041',k:'m_bite',n:'Something Bites',type:'creature',ops:[['wound','actor',1]]},
 {ref:'mystery-042',k:'m_tiger',n:'Enraged Big Cat',type:'creature',ops:[['fight',{str:4},'actor']]},
 {ref:'mystery-043',k:'m_bigsnake',n:'Giant Serpent',type:'creature',stop:1,ops:[['ldetAll','actor']]},

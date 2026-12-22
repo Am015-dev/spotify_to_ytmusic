@@ -1,6 +1,6 @@
 # Onyx Atelier: expansion rules (read before coding)
 
-Rows and states: `coverage.json`. Boxes: x1 alternate patron pictures (2022, art only, nothing to code), x2 "The Glassworks" (2026).
+Rows and states: `coverage.json`. Boxes: x1 alternate patron pictures (2022, art only; ours: Settings > Patron pictures), x2 "The Glassworks" (2026).
 No other expansion or promo was found (publisher pages and web search, 22 Dec). Base rules stand unless named here. Always 2 players.
 Sources: BOOK = the box's own rule book. LIST = one fan implementation of the box (card costs and card count per kind). Names are ours.
 
@@ -59,13 +59,17 @@ Each workshop card works once per turn; several different ones may be used in a 
 
 A patron taken by crowns is not replaced; one taken through the workshop card is.
 
-### Open points (not public; decide when building, mark as our choice)
-- Workshop or patron deck empty.
-- Whether a workshop card bought this turn can already fire at the end of it.
+### Open points and how we read them (22 Dec)
+- Workshop or patron deck empty (not public): the place stays empty.
+- A workshop card bought this turn (not public): works at the end of the same turn.
+- Jewel bonuses lower a workshop card ("bought like a jewel"); gold stands for glass in a cost and in an ability: same reading in a public summary and in a second fan implementation.
+- The first patron (keep a jewel) must keep one if there is room; "up to" powers may stop early.
+- One extra turn at a time: the Night lamp is not offered when another turn is already won.
+- Numbers checked again in second sources: 4 glass, 17 cards, 8 + 4 patrons, 3 cards on show, 29 tokens, 7 cards that lower gem costs, both 9-point/9-crown wins. The cost of each workshop card: one list only.
 
-### For the builder
-- Data: new file for the 17 cards and 8 patrons; `engine.js`: token kind, `newGame`, `validMoves`, `price` (discount choices), `resolve` (end-of-turn step), `winOf` (per-player targets), keep limit per player, `checkInvariants` (29 tokens, patrons up to 12); `ai.js` must use it; story chapters that change targets or patrons need a decision (targets 9 stay 1 below the chapter's).
-- With the switch off the game stays move for move the same.
+### Where it is
+`src/glass.js` (cards, patrons, words), `src/engine.js` (`G.x2`; without it nothing changes, `test/golden.test.js`), `src/ai.js` (`WORK` = what a card is worth), tests `test/glass-rules.js`, `test/glass-sim.js`, `test/table-ui.js solo|two phone|wide <seed> glass`.
+The journey stays a base game. If it ever comes in: The Market (stops 6 to 10) is where a glass seller fits.
 
 ## Not part of this game
 The four-module expansion named in the counting order (city goals, trading posts, a second card market, strongholds) belongs to the older 2 to 4 player

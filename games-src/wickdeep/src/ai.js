@@ -2,18 +2,18 @@
 (function (g) {
   'use strict';
   var D = g.WDD, E = g.WD, W = g.WDR;
-  function foes(G, f) { return G.figs.filter(function (o) { return o.team !== f.team && o.pos && (o.kind !== 'obj' || f.team === 'h'); }); }
+  function foes(G, f) { var l = G.figs.filter(function (o) { return o.team !== f.team && o.pos && (o.kind !== 'obj' || f.team === 'h'); }); return f.team === 'h' ? W.pub.wise(G, l) : l; }
   function nearestFoeDist(G, f, k) { var best = 99; foes(G, f).forEach(function (o) { var d = E.dist(k || f.pos, o.pos); if (d < best) best = d; }); return best; }
   // goal hexes the party should head for when no monster is in sight
   function goalHexes(G) {
-    var gl = E.goal(G), out = [], shut = {}; Object.keys(G.hex).forEach(function (k) { var o = G.hex[k].ob; if (o && o.t === 'gate' && !o.open && E.seen(G, k)) shut[o.id] = 1; });
+    var gl = W.pub.aim(G), out = [], shut = {}; Object.keys(G.hex).forEach(function (k) { var o = G.hex[k].ob; if (o && o.t === 'gate' && !o.open && E.seen(G, k)) shut[o.id] = 1; });
     var bars = Object.keys(G.hex).some(function (k) { return G.hex[k].lock; });
     Object.keys(G.hex).forEach(function (k) {
       var h = G.hex[k]; if (!E.seen(G, k)) return;
       if (h.plate && bars) out.push(k);
       if ((gl.t === 'escape' || gl.t === 'reach') && h.ex) out.push(k);
       if (gl.t === 'loot' && h.tr) out.push(k);
-      if (h.ob && W.usable(G, k) && ((gl.t === 'light' && h.ob.t === 'candle') || (gl.t === 'free' && h.ob.t === 'cage') || (h.ob.t === 'lever' && shut[h.ob.link]))) out.push(k);
+      if (h.ob && W.usable(G, k) && ((gl.t === 'light' && h.ob.t === 'candle') || (gl.t === 'free' && h.ob.t === 'cage') || (h.ob.t === 'lever' && shut[h.ob.link]) || (gl.t === 'look' && h.ob.t === 'crate') || (gl.t === 'pull' && h.ob.id))) out.push(k);
       if (gl.t === 'protect' && G.figs.some(function (f) { return f.ally && f.pos === k; })) out.push(k);
       if (h.t === 'door' && !h.open && !h.lock) out.push(k);
     });
@@ -78,11 +78,12 @@
   }
   // a thing next to the hero worth using now, or null
   function useNow(G, f) {
-    var gl = E.goal(G), fs = foes(G, f).filter(function (o) { return o.kind !== 'obj'; }), best = null, bv = 0;
+    var gl = W.pub.aim(G), fs = foes(G, f).filter(function (o) { return o.kind !== 'obj'; }), best = null, bv = 0;
     W.uses(G, f).forEach(function (k) {
       var o = G.hex[k].ob, v = 0, d = E.nb(f.pos).indexOf(k), nr = function (n) { return fs.filter(function (m) { return E.dist(m.pos, k) <= n; }).length; };
       if (o.t === 'candle') { v = gl.t === 'light' ? 9 : 3; if (gl.t === 'light') { var dark = Object.keys(G.hex).filter(function (x) { var c = G.hex[x].ob; return c && c.t === 'candle' && !(c.lit > 0); }).length; v = dark ? 9 : 0; } }
       else if (o.t === 'cage') v = 8;
+      else if (o.t === 'crate') v = fs.length > 2 ? 0 : 8; else if (o.id === 'sluice') v = fs.length > 1 ? 0 : 9;
       else if (o.t === 'lever') { var sh = Object.keys(G.hex).some(function (x) { var c = G.hex[x].ob; return c && c.t === 'gate' && c.id === o.link && !c.open; }); v = (o.link && sh ? 6 : 0) + (o.water && G.water > 0 ? 4 : 0); }
       else if (o.t === 'barrel') { var p = W.rollPath(G, f.pos, k), t = p.hit && E.fig(G, p.hit); v = t && t.team === 'm' ? 5 : 0; }
       else if (o.t === 'shelf') { var b = E.figAt(G, E.nb(k)[d]); v = b && b.team === 'm' ? 5 : 0; }
@@ -144,7 +145,7 @@
         A.hexes.forEach(function (k) {
           var s = 0, d = FF[k] != null ? FF[k] : 99;
           if (atk && fs.some(function (o) { return E.dist(k, o.pos) <= range && E.los(G, k, o.pos); })) s += 100 - (range > 1 && d === 1 ? 30 : 0);
-          var sc = { goal: E.goal(G) }, wk = sc.goal.t === 'light' || sc.goal.t === 'free';
+          var sc = { goal: W.pub.aim(G) }, wk = /light|free/.test(sc.goal.t) || /look|pull/.test(sc.goal.t) && fs.length < 3;
           if (wk) { var g2 = GF[k] != null ? GF[k] : 99; if (g2 < 99) s -= g2 * 6; if (g2 <= 1) s += 60; }
           if (sc.goal.t === 'escape' || sc.goal.t === 'reach') { var gd = GF[k] != null ? GF[k] : 99; if (gd < 99) s -= gd * 6; if (G.hex[k].ex) s += 60; }
           if (sc.goal.t === 'loot' && G.hex[k].tr) s += 80;
@@ -160,9 +161,10 @@
         return bestK ? { t: 'hex', k: bestK } : { t: 'skip' };
       }
       case 'target': {
-        var a = A.a, bestT = null, bt = -1e9;
+        var a = A.a, bestT = null, bt = -1e9, wise = foes(G, f);
         if (!A.ids.length) { var go = mv.filter(function (m) { if (m.t !== 'more') return false; var p = f.pos; f.pos = m.k; var n = E.attackTargets(G, f, a).length; f.pos = p; return n && !/trap|haz/.test(G.hex[m.k].t); })[0]; return go || { t: 'skip' }; }
-        A.ids.forEach(function (id) { var o = E.fig(G, id), dmg = a.v - E.shieldOf(G, o) + (o.cond.poi ? 1 : 0); var s = (dmg >= o.hp ? 50 : 0) - o.hp + (o.kind === 'boss' ? 5 : 0) + (o.prey ? 9 : 0) + (o.kind === 'obj' ? 8 : 0) + (o.elite ? 2 : 0) + ((a.when && a.when.c === 'clap' || a.fetch) && f.clap && f.clap.on === id ? 6 : 0) - (o.rnd.thorn || 0) * 3; if (s > bt) { bt = s; bestT = id; } });
+        A.ids.forEach(function (id) { var o = E.fig(G, id), dmg = a.v - E.shieldOf(G, o) + (o.cond.poi ? 1 : 0); var s = (dmg >= o.hp ? 50 : 0) - o.hp + (o.kind === 'boss' ? 5 : 0) + (o.prey ? 9 : 0) + (o.kind === 'obj' ? 8 : 0) + (o.elite ? 2 : 0) + ((a.when && a.when.c === 'clap' || a.fetch) && f.clap && f.clap.on === id ? 6 : 0) - (o.rnd.thorn || 0) * 3; if (wise.indexOf(o) < 0) s -= 200; if (s > bt) { bt = s; bestT = id; } });
+        if (bt < -100 && D.SCEN[G.sc].drink && mv.some(function (m) { return m.t === 'skip'; })) return { t: 'skip' };
         // throw the Clapper at a foe that survives the plain hit: it then rides on that foe for the follow-up cards
         if (mv.some(function (m) { return m.t === 'clap'; })) { var to = E.fig(G, bestT); if (to.kind !== 'obj' && to.hp > a.v - E.shieldOf(G, to)) return { t: 'clap' }; }
         return { t: 'tgt', id: bestT };

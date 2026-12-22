@@ -4,7 +4,7 @@
   var T = window.WDT; if (!T) return;
   function pct(v, a, b) { return Math.max(0, Math.min(100, Math.round(100 * (v - a) / Math.max(1, b - a)))); }
   function panel() {
-    T.init(CAMP); var t = CAMP.town, pl = T.prosLevel(CAMP), lo = T.PROS[pl - 1], hi = T.PROS[pl] || lo + 10, d = T.discount(CAMP);
+    T.init(CAMP); if (CAMP.road) return ROADUI.town(); var t = CAMP.town, pl = T.prosLevel(CAMP), lo = T.PROS[pl - 1], hi = T.PROS[pl] || lo + 10, d = T.discount(CAMP);
     var w = el('div', 'townp');
     var qs = CAMP.party.map(function (h) {
       var q = T.questProgress(CAMP, h); if (!q.q) return '';
@@ -17,7 +17,7 @@
     return w;
   }
   function eventCard() {
-    var e = T.EVENT_BY[CAMP.town.pending]; if (!e) return;
+    var e = T.EVENT_BY[CAMP.town.pending]; if (!e) return; if (D.PUB_EVENT_BY[e.id]) { ROADUI.event(e); return; }
     var ov = el('div', 'tev'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Town event');
     var card = el('div', 'tevc', '<span class="tevk">Town event</span><h3>' + esc(e.n) + '</h3><p>' + esc(e.text) + '</p>');
     ['a', 'b'].forEach(function (k) {

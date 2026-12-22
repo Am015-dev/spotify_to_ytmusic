@@ -4,9 +4,9 @@
 var WHART = (function () {
   var ZONE = { afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' };
   var ICON = { bird: 'ui-cat-bird', herb: 'ui-cat-herbivore', pred: 'ui-cat-predator', prim: 'ui-cat-primate', rept: 'ui-cat-reptile',
-    bear: 'ui-cat-bear', pet: 'ui-cat-pet', afr: 'ui-cont-africa', ame: 'ui-cont-americas', asi: 'ui-cont-asia', aus: 'ui-cont-australia',
+    bear: 'ui-cat-bear', pet: 'ui-cat-pet', sea: 'ui-cat-sea', afr: 'ui-cont-africa', ame: 'ui-cont-americas', asi: 'ui-cont-asia', aus: 'ui-cont-australia',
     eur: 'ui-cont-europe', water: 'ui-req-water', rock: 'ui-req-rock' };
-  var BLD = { kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' };
+  var BLD = { kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary', tank2: 'ui-tank2', tank5: 'ui-tank5' };
   var made = {};
   function url(stem) {
     if (!stem) return null; if (stem in made) return made[stem];
@@ -19,7 +19,7 @@ var WHART = (function () {
   }
   /* the big scenes behind the screens, as css variables: the meadow under the table at once, the journey's when nothing else is to do */
   function ground(v, stem) { var u = url(stem); if (u) document.documentElement.style.setProperty(v, 'url(' + u + ')'); }
-  ground('--wh-meadow', 'bg-meadow'); setTimeout(function () { ground('--wh-start', 'bg-start'); ground('--wh-scene', 'bg-scene'); ground('--wh-twist', 'bg-twist'); }, 1500);
+  ground('--wh-meadow', 'bg-meadow'); ground('--wh-back', 'ui-cardback'); setTimeout(function () { ground('--wh-start', 'bg-start'); ground('--wh-scene', 'bg-scene'); ground('--wh-twist', 'bg-twist'); ground('--wh-result', 'bg-result'); }, 1500);
   function pad3(d) { while (d.length < 3) d = '0' + d; return d; }
   function cardStem(id) {
     var m = /^([asp])(\d+)$/.exec(id) || /^(f)(\d+)$/.exec(id);
@@ -37,6 +37,6 @@ var WHART = (function () {
     alone: function (id) { var m = /^a?(\d+)$/.exec(String(id)); return m ? url('c-' + m[1]) : null; },   /* the animal without its card, for the pen */
     box: function (id) { var m = /^a?(\d+)$/.exec(String(id)); return m && window.WH_WORLD ? WH_WORLD.box(m[1]) : null; },
     icon: function (key) { return ICON[key] ? url(ICON[key]) : null; },   /* sci (research) has no picture */
-    bld: function (type) { return BLD[type] ? url(BLD[type]) : null; }
+    bld: function (type) { return url(BLD[type] || 'b-' + type); }   /* b-s243 ...: the special buildings of sponsor cards */
   };
 })();

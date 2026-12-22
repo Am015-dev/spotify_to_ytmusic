@@ -2,11 +2,11 @@
 // Counts wins per job and player count, errors (rejected moves, exceptions, invariant failures) and stalls.
 const {load}=require('./tools/load');const fs=require('fs');
 const A=process.argv.slice(2);const from=+A[0]||1,to=+A[1]||66,seeds=+A[2]||4,lv=A[3]||'normal',outF=A[4]||null;
-const X=load(['data.js','engine.js','ai.js']);
+const X=load(['data.js','engine.js','ai.js','facts.js','xjobs.js']);const EW=+process.env.EW||0;
 const R={};let errs=0,stalls=0,games=0,inv=0;const t0=Date.now();const why={};
 for(let n=from;n<=to;n++)for(const np of [2,3,4,5]){if(!X.MISSIONS[n].pl.includes(np))continue;const key=n+'/'+np;R[key]={n,np,g:0,w:0,turns:0,ms:0,why:{}};
   for(let g=0;g<seeds;g++){const seed=7919*n+104729*np+g*31337;X.setSeed(seed);X.ai.setAiSeed(seed^0x5bd1);const tg=Date.now();
-    try{X.newGame({np,mission:n,mode:'ai',level:lv});let k=0,sig='',same=0;
+    try{X.newGame({np,mission:n,mode:'ai',level:lv,ew:EW});let k=0,sig='',same=0;
       while(!X.G.over&&k++<4000){const st=X.ai.aiStep();if(!st){stalls++;console.log('STALL',key,g,X.G.step,X.G.q&&X.G.q.kind,X.sideToAct());break}
         const r=X.performMove(st.m,st.seat);if(!r.success){errs++;if(errs<20)console.log('REJ',key,g,r.error,JSON.stringify(st.m).slice(0,200));break}
         if(k%10===0){const iv=X.checkInvariants();if(iv.length){inv++;if(inv<10)console.log('INV',key,g,iv[0])}}

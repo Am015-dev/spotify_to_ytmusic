@@ -20,9 +20,9 @@ const $ = s => /^#[\w-]+$/.test(s) ? document.getElementById(s.slice(1)) : docum
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PN = D.CHARS.map(c => c.name);
-const TEMPER = ['easy', 'easy', 'normal', 'normal'];   // the default level of each fair-goer
+const TEMPER = ['easy', 'easy', 'normal', 'normal', 'normal'];   // the default level of each fair-goer
 // default table: you against one easy rival (a sensible new player wins about half of these; newbie-bench.js). Normal and hard stay one tap away.
-const DEF = { np: 2, me: 0, seats: [1], lvBy: { 1: 'easy', 2: 'normal', 3: 'normal', 0: 'easy' }, sets: 1, tubes: 0 };
+const DEF = { np: 2, me: 0, seats: [1], lvBy: { 1: 'easy', 2: 'normal', 3: 'normal', 0: 'easy' }, sets: 1, tubes: 0, aunts: 0, still: 0 };
 // tiny element builder: h('div.cls#id', {attr:..}, ...kids)
 function h(sel, at) {
   const m = /^([a-z0-9]*)((?:[.#][\w-]+)*)$/i.exec(sel) || [0, 'div', ''];
@@ -39,7 +39,7 @@ function add(e, k) { if (k == null || k === false) return; if (Array.isArray(k))
 function svgEl(s) { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstChild; }
 const chipHTML = (key, size, o) => KIT.chipSVG(key[0], +key.slice(1), Object.assign({ size: size || 30 }, o || {}));
 const chipN = (key, size) => svgEl(chipHTML(key, size));
-const avHTML = (i, size) => KIT.avatarSVG(chefOf(i), { size: size || 40 });
+const avHTML = (i, size) => campCast(i) ? campHead(campCast(i), size || 40) : KIT.avatarSVG(chefOf(i), { size: size || 40 });
 const chefOf = s => G && G.players[s] ? G.players[s].char : s;
 const ico = (n, s, a) => KIT.icon(n, s || 18, a);
 const nameList = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -52,7 +52,8 @@ const hotSeat = () => !!G && !(typeof NET !== 'undefined' && NET.on) && humans()
 const watching = () => !!G && humans().length === 0;
 function viewSeat() { if (!G) return -1; if (typeof NET !== 'undefined' && NET.on) return NET.mySeat; if (hotSeat()) return UI.holder; const hs = humans(); return hs.length ? hs[0] : -1; }
 const pname = s => G && G.players[s] ? G.players[s].name : '?';
-const pcol = s => D.CHARS[chefOf(s) % 4].css;
+const fcardOf = id => D.FORTUNE.concat(D.X3.fortune).find(x => x.id === id);
+const pcol = s => D.CHARS[chefOf(s) % D.CHARS.length].css;
 function focusSeat() { const v = viewSeat(); if (UI.focus == null || UI.focus < 0 || !G || UI.focus >= G.np) UI.focus = v >= 0 ? v : 0; return UI.focus; }
 const P = s => G.players[s];
 // chips of a seat in the bag, as counts {key:n}: only the viewing seat knows (its own bag contents; never the order)

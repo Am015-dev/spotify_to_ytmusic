@@ -29,7 +29,7 @@ const PAGES=[
   ['line','Each castaway has 2 pawns.'],
   ['row',pawn,'One pawn throws dice','It can fail, get hurt or meet a surprise.'],
   ['row',pawn,'Two pawns are sure','No dice. Building, gathering and exploring work like this.'],
-  ['line','A job two places from camp needs 1 more pawn. So do slow-work markers and fog.'],
+  ['line','Each place you cross on the way takes 1 more pawn. So do slow-work markers and fog.'],
   ['line','Friday and some [[helpers|helpers]] add pawns.']]},
  {id:'dice',title:'The three dice',blocks:[
   ['row',die('drop'),'Hurt','The one who works loses life.'],
@@ -58,7 +58,7 @@ const PAGES=[
   ['line','Each needs a kind of land you have found, or another invention, and sometimes wood or fur. Once made, it stays. Tap Goal, then All cards, to see every one.']]},
  {id:'gather',title:'Gather and explore',blocks:[
   ['row',res('wood'),'Gather','Take 1 from one source on a place outside the camp.'],
-  ['row',act('explore'),'Explore','Turn up a new place next to land you know, at most two from camp.'],
+  ['row',act('explore'),'Explore','Turn up a new place next to land you know.'],
   ['row',M('hex-beach'),'New land','It can allow new inventions, and bring beasts, finds or totems.'],
   ['line','What you gain arrives only after all the jobs.'],
   ['line','Animal tracks cost 1 life if you work there without a weapon.']]},
@@ -84,7 +84,7 @@ const PAGES=[
   ['row',res('food'),'Eat 1 food each','Whoever cannot eat loses 2 life. You choose who.'],
   ['row',res('shelter'),'No shelter','Everyone loses 1 life.'],
   ['row',A('inv-cellar'),'Food spoils','Dry food keeps. So does food with a Cellar.'],
-  ['line','You may move the camp to a place next door. Roof and palisade are halved, rounded down. Without a built shelter they are lost.'],
+  ['line','You may move the camp to a place next door. Roof and palisade are halved, rounded up. Without a built shelter they are lost.'],
   ['line','Then the first castaway changes.']]},
  {id:'example',title:'One evening',blocks:[
   ['example',exNight,'Day 8. Two castaways and Friday have 4 food, 5 wood, roof 1, palisade 1.'],
@@ -104,18 +104,34 @@ const PAGES=[
   ['line','<b>First game</b> gives tips for three days.']]},
  {id:'modes',title:'Easier and harder',blocks:[
   ['line','Tap <b>Change</b> under Play.'],
-  ['heading','From the rule book'],['line','<b>With help</b> and <b>Hard</b>.'],
+  ['heading','From the rule book'],['line','<b>With help</b>, <b>Hard</b>, and a wreck drawn at random on day 1.'],
   ['heading','Ours, on Marooned'],['line','<b>Late storms</b> and <b>Gentle island</b>.'],
   ['note','It is a hard game. Most games by the book are lost.'],
   ['line','<b>Journey</b> tells one story in 15 stops, from the first night to the way home.']]},
+ {id:'driftwood',title:'The Driftwood Box',blocks:[
+  ['line','More cards for any island. Off at first: tap <b>Change</b> under Play and switch on all of it, or single parts. The rules of the island stay.'],
+  ['row',act('hunt'),'New animals and stories','They lie among the beasts. A hunt can find a story: do what it says. A card that asks for a beast skips the stories.'],
+  ['row',M('icon-act-threat'),'New mornings','Seven more event cards. Some switch off Rest, tidying or skills for a day.'],
+  ['row',M('back-default'),'New mystery cards','The chart marks the next new land: one exploring job there digs for 3 treasures.'],
+  ['row',act('explore'),'New finds','Bandage and grog help after a throw, the pistol in a fight.']]},
+ {id:'driftwood2',title:'Driftwood: camp and tools',blocks:[
+  ['row',res('shelter'),'Better shelters','With a shelter, the workshop offers one more job for the land under our camp. It stays behind when we move to other land.'],
+  ['row',A('inv-pot'),'Glass','Make Glass first. Eight new tools need it.'],
+  ['row',act('gather'),'Beach, garden and pen','Search the beach once a day. Plains bring herbs that heal. Birds can go into the pen: two give 1 food a day.'],
+  ['line','On The Smoking Mountain we can climb the volcano on days 1 to 3.']]},
+ {id:'driftwood3',title:'Driftwood: people',blocks:[
+  ['row',()=>XFACE('gamer'),'Gamer and Sailor','Two more castaways, with their own skills and life.'],
+  ['row',()=>XFACE('artist'),'The crew','One may come along, or a hunting dog. They make the game easier and do not count as castaways.'],
+  ['row',M('camp-log'),'Traits','Each castaway gets one: something harder, something easier. Tap a castaway to read it.'],
+  ['row',M('camp-whisper'),'Secrets','A trouble or a hope until it is settled. At one table, read only your own.']]},
  scen('marooned','Marooned',[
   ['example',goal('marooned'),'1. Marooned, 12 days.'],
   ['line','Make <b>Fire</b>, and build a <b>signal pile</b> of 15 wood.'],
-  ['line','The pile takes five stages: 1, 2, 3, 4 and 5 wood. One stage a day, added before the jobs.'],
+  ['line','The pile takes five stages: 1, 2, 3, 4 and 5 wood. One stage a day, added before the jobs. The Mast and Lamp Oil fill the stage too: what does not fit is lost.'],
   ['line','Have both on day 10, 11 or 12, and a ship sees you.']]),
  scen('hexed','The Hexed Isle',[
   ['example',goal('hexed'),'2. The Hexed Isle, 10 days.'],
-  ['line','Raise a <b>Cross</b> on five different places. Each costs 2 wood.'],
+  ['line','Raise a <b>Cross</b> on five different places and live to the morning. Each costs 2 wood.'],
   ['line','Book cards bring fog: 1 more pawn there, and the land is hidden.'],
   ['line','The first totem is a temple to search. The second hurts. Later ones bring fog.']]),
  scen('stranded','Stranded Friend',[
@@ -126,7 +142,7 @@ const PAGES=[
  scen('volcano','The Smoking Mountain',[
   ['example',goal('volcano'),'4. The Smoking Mountain, 8 days.'],
   ['line','Explore lands and search shrines, then build the <b>Skiff</b>.'],
-  ['table',[['Castaways','Lands','Shrines'],['1 or 2','6','3'],['3','7','4'],['4','8','4']]],
+  ['table',[['Castaways','New lands','Shrines'],['1 or 2','6','3'],['3','7','4'],['4','8','4']]],
   ['line','You start on a river with Knife and Shovel made. Rain comes from day 4.']]),
  scen('volcano2','Lava and ash',[
   ['line','Every explore takes 1 more pawn.'],
@@ -147,25 +163,46 @@ const PAGES=[
   ['line','Book cards are raids: each loses 3 life minus burnt villages, and the camp moves. If it cannot, you lose shelter, roof and palisade, or 2 life each without a shelter.']]),
  scen('settlers','Settlers',[
   ['example',goal('settlers'),'6. Settlers, 12 days.'],
-  ['line','Have a shelter, with roof, palisade and weapon at 1 or more, and all 9 dealt inventions.'],
+  ['line','Have a shelter, with roof, palisade and weapon at 1 or more, and all 9 dealt inventions, when a day ends.'],
   ['line','Children arrive on days 7, 9 and 11. They must be fed.'],
   ['line','Book cards spoil crops. Totems are wasteland. Restore land removes a black marker.']]),
+ scen('cages','The Cage Thieves',[
+  ['example',goal('cages'),'Driftwood Box, sheet 10. 10 days.'],
+  ['line','Save 3 hurt animals and have the camp on the first beach when a day ends.'],
+  ['line','Make a <b>Cage</b> (rope, 2 wood) for each. Then send 2 pawns, once a day: a fight of strength 4 without food or fur.'],
+  ['line','Each saved animal eats 1 food a night. If one starves, you lose.'],
+  ['line','Two places are wild rivers. Gathering takes 1 more pawn. New land gives 1 of each thing seen there. Book cards: morale −1.']]),
+ scen('clocks','Yesterday and Today',[
+  ['example',goal('clocks'),'Driftwood Box, sheet 11. 10 days.'],
+  ['line','Odd days are the past: animals come. Even days are the present: it rains, and at the end everyone loses 1 life.'],
+  ['line','Totem lands hold the plants: 1 and 3 if found in the past, 2 and 4 in the present. Gather each in its own time.'],
+  ['line','With all 4, mix the cure on an even day and live to its end.'],
+  ['line','Book cards: a trap in the past, 1 life each in the present. Finds differ too.']]),
+ scen('cove','The Clock and the Crocodile',[
+  ['example',goal('cove'),'Driftwood Box, extra sheet. 6 days.'],
+  ['line','When day 6 ends: a way from camp to the bay, the crocodile in the bay, a spear for each (Friday too), 2 determination each.'],
+  ['line','Lure it: 1 food and a gather job on a land next to it. Nobody gathers where it is.'],
+  ['line','Everyone starts with 5 life lost. No skills, no own inventions. A gather job gives 2. Tidying only lifts morale. Threats do nothing.'],
+  ['line','A secret spell throws any die again, twice.']]),
+ {id:'mystery',title:'Mystery cards',blocks:[
+  ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
+  ['step','Turn cards until one counts. A trap or creature strikes at once.'],
+  ['step','While something bad can still come, you may stop.'],
+  ['line','Treasures reach the camp after the jobs.']]},
+ {id:'wild',title:'A night in the wild',blocks:[
+  ['line','Some cards keep a castaway out for the night.'],
+  ['line','What that job gave stays with them. They eat from it, or lose 2 life.'],
+  ['line','Without a cave there they lose 1 more. Rain and animals do not touch them. In the morning they come back.']]},
+ {id:'points',title:'Points',blocks:[
+  ['line','When you win, points say how well: 1 for each life left, more for weapon, roof, palisade and the aims of the scenario.']]},
  {id:'sets',title:'What is in the box',blocks:[
   ['table',[['Cards and pieces','Number'],['Event cards','73, and 3 wrecks'],['Adventure cards','90'],['Mystery cards','52'],['Beasts','16'],['Inventions','30, and 8 for scenarios'],['Island places','11'],['Discovery tokens','22']]],
   ['line','Four castaways: Carpenter, Cook, Explorer and Soldier. Tap Goal, then <b>All cards</b>, to see everything, with search.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card text and art are ours. Rules and numbers follow a published co-operative survival board game.'],
-  ['line','Six scenarios. The bonus sheet 7 is not offered.'],
-  ['line','Castaways come in a fixed order: Carpenter, Cook, Explorer, Soldier.'],
-  ['line','Fortune Tea and Warding Charm have no use yet.'],
-  ['line','The first wreck is always the food crates.'],
-  ['line','Healing and moving camp at night are offered to you then.']]},
- {id:'ours',size:[88,88],title:'Numbers that are ours',blocks:[
-  ['line','Where the public pictures were unclear, we chose:'],
-  ['row',A('inv-rope'),'Skiff','Rope and 4 wood.'],
-  ['row',M('goal-volcano'),'Smoking Mountain','The land you start on counts as explored.'],
-  ['row',A('inv-bow'),'Ballista','Rope and 2 wood.'],
-  ['row',A('inv-raft'),'Canoe','A beach and 1 wood.']]}];
+  ['line','Six scenarios, and more in the Driftwood Box. Sheet 7 is a licensed bonus and is not offered.'],
+  ['line','You pick who plays under <b>Change</b>. The Soldier is of less use with one or two castaways.'],
+  ['line','Healing and moving camp at night are offered to you then.']]}];
 GXR.init({key:'shipwreck-isle',title:'Rules',pages:PAGES,opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
   colors:{paper:'#fffaf0',ink:'#43342a',soft:'#6a5748',line:'#d9c6a5',head:'#43342a',headInk:'#fffaf0',go:'#a83c28',goInk:'#ffffff'}});
 })();

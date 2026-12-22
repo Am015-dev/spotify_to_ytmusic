@@ -3,7 +3,7 @@
 // crewmates' stands and the seat's own flipped wires, the robot's wires, the red pile, the unused "x of y" wires, the box,
 // face-down equipment, every deck order, crewmates' secret number cards, hidden roles and restrictions), then ask again.
 // The knowledge view and the decision (and the "what we know" helper) must be identical.   node hidden-test.js [seeds]
-const {load}=require('./tools/load');const X=load(['data.js','engine.js','ai.js']);const E=X.E;
+const {load}=require('./tools/load');const X=load(['data.js','engine.js','ai.js','facts.js','xjobs.js']);const E=X.E;
 const seeds=+process.argv[2]||1;let checks=0,diffK=0,diffM=0,diffW=0,games=0;const bad=[];
 let pr=987654321;const prnd=()=>{pr=(Math.imul(pr,1103515245)+12345)>>>0;return pr/4294967296};const pshuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(prnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function visible(G,seat,si,sl){const own=G.pos[seat]===G.st[si].pos;return sl.cut||(own&&!sl.flip)||(!own&&sl.flip)}
@@ -30,8 +30,8 @@ function check(seat,tag){if(X.G.step==='act'&&seat===X.G.actor&&!X.G.q&&checks%5
   if(m1!==m2){diffM++;if(bad.length<6)bad.push(tag+' move differs '+m1+' vs '+m2)}
   if(checks%7===0&&real.step==='act'&&seat===real.actor&&!real.q){X.ai.setAiSeed(salt);const w1=JSON.stringify(X.ai.whatWeKnow(seat,30));X.G=P;X.ai.setAiSeed(salt);let w2;try{w2=JSON.stringify(X.ai.whatWeKnow(seat,30))}finally{X.G=real}if(w1!==w2){diffW++;if(bad.length<6)bad.push(tag+' whatWeKnow differs')}}}
 const t0=Date.now();
-for(let n=1;n<=66;n++)for(const np of [2,3,4,5]){if(!X.MISSIONS[n].pl.includes(np))continue;for(let g=0;g<seeds;g++){
-  X.setSeed(4242+n*31+np*7+g);X.ai.setAiSeed(99);X.newGame({np,mission:n,mode:'ai',lv:['normal','easy','hard','normal','easy'],chars:n>=31?{1:'ch_new3',2:'ch_new4',3:'ch_new1',4:'ch_new2'}:{}});games++;let k=0;
+for(let n=+process.argv[3]||1;n<=(+process.argv[4]||66);n++)for(const np of [2,3,4,5]){if(!X.MISSIONS[n].pl.includes(np))continue;for(let g=0;g<seeds;g++){
+  X.setSeed(4242+n*31+np*7+g);X.ai.setAiSeed(99);X.newGame({np,ew:+process.env.EW||0,mission:n,mode:'ai',lv:['normal','easy','hard','normal','easy'],chars:n>=31?{1:'ch_new3',2:'ch_new4',3:'ch_new1',4:'ch_new2'}:{}});games++;let k=0;
   while(!X.G.over&&k++<1500){const s=X.sideToAct();if(s>=0&&k%3===0)check(s,`job ${n} ${np}p step ${k}`);if(k%11===0)for(const q of X.G.seats)if(q.i!==s)check(q.i,`job ${n} ${np}p off-turn ${q.i}`);
     const st=X.ai.aiStep();if(!st)break;const r=X.performMove(st.m,st.seat);if(!r.success)break}}}
 console.log(`hidden-test: ${games} games, ${checks} poisoned decisions; knowledge differs ${diffK}, decision differs ${diffM}, what-we-know differs ${diffW}; ${((Date.now()-t0)/1000).toFixed(0)}s`);

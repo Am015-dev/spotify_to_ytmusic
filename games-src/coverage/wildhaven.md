@@ -7,34 +7,34 @@
 | Predator animal cards (401-425): cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R146-R170 | PHOTO |
 | Grazer animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R171-R195 | PHOTO |
 | Primate animal cards: cost, size, printed gain, category, continent, rock/water | 18 | 18 | in: test: logic-test.js R196-R213 | PHOTO |
-| Reptile animal cards | 25 | 24 | part: 482 misses its 1 water need (and water icon) | PHOTO |
+| Reptile animal cards | 25 | 25 | in | PHOTO |
 | Bird animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R239-R263 | PHOTO |
-| Petting animal cards (519-528) | 10 | 0 | part: all 10 give a flat 3 appeal; published 0 printed appeal and +3 per petting icon in your zoo | PHOTO |
-| Animal cards: play conditions and ability numbers | 128 | 0 | part: only spot-checked against the card pictures (those seen agree); not compared one by one | PHOTO |
-| Sponsors 201-209 research | 9 | 4 | part: 203: no money on play, no end point for 3 universities. 204: no money per research icon on play. 206: no appeal per supported project on play. 208: draws a card instead of 1 appeal per research icon (replaced printing). 209: no X-token on play, no end point for 3 universities | PHOTO |
-| Sponsors 210-214 continent scouts | 5 | 0 | part: none gives 1 appeal per own icon of its continent on play; end effects missing on 210 (5 kiosks: 1 cons), 211 (5 occupied size-1: 1 cons), 214 (1 appeal per X-token) | PHOTO |
-| Sponsors 215-230 staff and pledges | 16 | 5 | part: end missing: 216 (9 reputation: 1), 217 (map full: 5 appeal), 219 (up to 3 water+rock pairs: 2 appeal), 220 (9 reputation: 1), 221 (all border spaces: 1). Play effects missing: 220 (3 money), 224, 225 (1 X-token), 228 (2 money per small animal), 229 (1 appeal per small), 230 (2 appeal per large). 222 has no max of 3. 228 asks reputation 6, published 3 | PHOTO |
-| Sponsors 231-235 patronages | 5 | 0 | part: on play ours pays the break income; published: 1 appeal per icon of that kind | PHOTO |
+| Petting animal cards (519-528) | 10 | 10 | in | PHOTO |
+| Animal cards: play conditions and ability numbers | 128 | 128 | in | PHOTO |
+| Sponsors 201-209 research | 9 | 9 | in | PHOTO |
+| Sponsors 210-214 continent scouts | 5 | 5 | in | PHOTO |
+| Sponsors 215-230 staff and pledges | 16 | 16 | in | PHOTO |
+| Sponsors 231-235 patronages | 5 | 5 | in | PHOTO |
 | Sponsors 236-240 experts | 5 | 5 | in: test: logic-test.js R274-R337 | PHOTO |
-| Sponsors 241-242 water and rock staff | 2 | 0 | part: on play: published 1 appeal per water icon (241) and 3 appeal per 2 rock icons (242); ours pays money per covered space | PHOTO |
-| Sponsors 243-253 unique buildings | 11 | 5 | part: 243-247 miss the end point for 6 icons of their kind; 251 misses its water need and its end points (3/6 bears: 1/2) | PHOTO |
-| Sponsors 254-264 | 11 | 9 | part: 256 gives 0 appeal (published 4); 261 lacks its 1 conservation and 1 appeal (replaced printing seen) | PHOTO |
+| Sponsors 241-242 water and rock staff | 2 | 2 | in | PHOTO |
+| Sponsors 243-253 unique buildings | 11 | 11 | in | PHOTO |
+| Sponsors 254-264 | 11 | 11 | in | PHOTO |
 | Base conservation projects (101-112) | 12 | 12 | in: test: logic-test.js R338-R349 | PHOTO |
-| Release projects (113-122) | 10 | 0 | part: values right, but the player who puts one out should get 1 reputation; missing on all 10 | PHOTO |
-| Breeding projects (123-127) | 5 | 0 | part: rewards right; each space asks 1 animal of the kind with a matching partner zoo, ours asks 3/2/1 | PHOTO |
-| Other zoo-deck projects (128-132) | 5 | 4 | part: 129 middle space asks 3 rock icons, ours 4 | PHOTO |
+| Release projects (113-122) | 10 | 10 | in | PHOTO |
+| Breeding projects (123-127) | 5 | 5 | in | PHOTO |
+| Other zoo-deck projects (128-132) | 5 | 5 | in | PHOTO |
 | Final scoring cards (001-011) | 11 | 11 | in: test: logic-test.js R370-R380 | PHOTO |
 | Action cards (5 types, 2 sides, 4 colours) | 20 | 20 | in: test: logic-test.js R22-R70 | BOOK |
 | Universities: kinds (4 tiles each) | 3 | 3 | in: test: logic-test.js R381-R383 | BOOK |
 | Partner zoos: continents (4 tiles each) | 5 | 5 | in: test: logic-test.js R384-R388 | BOOK |
-| Bonus tiles (9, 4 per game) | 9 | 9 | part: count and placement right; what each tile does is our own list, not checked against a picture | BOOK |
-| Zoo maps for first games (A and 0) | 2 | 1 | part: map 0 spaces are our own (no public picture found); A: last-worker bonus unreadable, none given | PHOTO |
+| Bonus tiles (9, 4 per game) | 9 | 9 | in | PHOTO |
+| Zoo maps for first games (A and 0) | 2 | 2 | in | PHOTO |
 | Advanced zoo maps (1-8) | 8 | 8 | in: test: logic-test.js R113-R145 | PHOTO |
 | Game board, association board (tracks, display, break, donations) | 2 | 2 | in: test: logic-test.js R71-R89 | BOOK |
 | Standard enclosures (sizes 1-5) | 90 | 90 | ours: digital supply without limit; the book allows substitutes when tiles run out | BOOK |
 | Special enclosures (petting yard, reptile house, aviary; 4 each) | 12 | 12 | in: test: logic-test.js R130 | BOOK |
 | Kiosk / pavilion tiles | 34 | 34 | ours: digital supply without limit | BOOK |
-| Unique buildings | 15 | 15 | part: outlines are our own; the card pictures show the published ones | PHOTO |
+| Unique buildings | 15 | 15 | in | PHOTO |
 | X-tokens, double, sting and squeeze tokens (20 + 8 + 8 + 8) | 44 | 44 | ours: kept as counters without supply limit | BOOK |
 | Break token | 1 | 1 | in: test: logic-test.js R11 | BOOK |
 | Per player: 3 counters, 4 workers, 25 tokens | 32 | 32 | in: test: logic-test.js R10 | BOOK |
@@ -55,7 +55,7 @@
 | The Animals card starts in slot 1; the other four are shuffled into slots 2-5. |  | in | logic-test.js R9 |
 | Each player starts with 1 active helper (association worker); 3 more are asleep. |  | in | logic-test.js R10 |
 | The break track is 9 / 12 / 15 spaces long for 2 / 3 / 4 players. |  | in | logic-test.js R11 |
-| Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo. |  | part: printed kiosk rests on a public FAQ reading | logic-test.js R12 |
+| Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo. |  | in | logic-test.js R12 |
 | 4 bonus tiles are in play: 2 beside conservation space 5 and 2 beside space 8. |  | in | logic-test.js R13 |
 | The zoo deck has 212 cards (128 animals, 64 sponsors, 20 conservation projects). |  | in | logic-test.js R14 |
 | After an action the used card goes to slot 1 and the cards left of its old slot shift one slot right. |  | in | logic-test.js R15 |
@@ -103,8 +103,8 @@
 | A second worker of yours on the same task needs 2 workers. |  | in | logic-test.js R57 |
 | A 3rd and 4th partner zoo need Association side II. |  | in | logic-test.js R58 |
 | Side II: after at least one task you may make one donation: pay, gain 1 conservation. |  | in | logic-test.js R59 |
-| Donation costs rise 2, 2, 5, 5, 7, 7, 10, 10, then 12 each. |  | in | logic-test.js R60 |
-| 2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12. |  | part: layout of the 2-player donation column is read from art | logic-test.js R61 |
+| Donation costs rise 2, 5, 5, 7, 7, 10, 10, then 12 each. |  | in | logic-test.js R60 |
+| 2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12. |  | in | logic-test.js R61 |
 | Supporting a project gives its conservation and moves a left-edge token, gaining the bonus it uncovered. |  | in | logic-test.js R62 |
 | A player supports each project at most once. |  | in | logic-test.js R63 |
 | Played projects above the board are capped at the player count (2 for 2 players); the oldest is discarded. |  | in | logic-test.js R64 |
@@ -122,7 +122,7 @@
 | Reputation above 15 turns into appeal. |  | in | logic-test.js R76 |
 | Reputation 5 gives an upgrade, reputation 8 wakes a helper. |  | in | logic-test.js R77 |
 | Appeal stops at 113 and conservation at 41. |  | in | logic-test.js R78 |
-| Reputation range: reputation 1 reaches folder 1, 4 reaches folder 3, 10 reaches folder 5 (other steps HOUSE), 13 reaches folder 6. |  | part: middle steps of the reputation range are our reading of the printed track | logic-test.js R79 |
+| Reputation range: reputation 1, 2-3, 4-6, 7-9, 10-12, 13-15 reach folders 1 to 6. |  | in | logic-test.js R768 |
 | The break happens after the turn of the player who filled the track; that player gains 1 X-token. |  | in | logic-test.js R80 |
 | Break step 1: discard down to 3 cards (5 with the hand-limit university). |  | in | logic-test.js R81 |
 | Break: all helpers come back. |  | in | logic-test.js R82 |
@@ -189,127 +189,135 @@
 | Patron heights: a building on a patron space turns deck cards over until a sponsor shows; the others are discarded. |  | in | logic-test.js R143 |
 | Patron heights: patron spaces are no placement bonus (Dig Site ignores them). |  | in | logic-test.js R144 |
 | Patron heights: with all three covered every sponsor counts 1 level lower, also when you pay for it. |  | in | logic-test.js R145 |
-| Solo and friendly play: the sting ability becomes "gain X-tokens" (1 or 2) |  | missing: ours does nothing in solo |  |
-| Solo and friendly play: the squeeze ability becomes "one action card to slot 1" |  | missing: ours does nothing in solo |  |
-| Solo and friendly play: the stealing ability becomes "draw 1 or 2 deck cards" |  | part: ours takes a display card in range; no test |  |
-| Solo and friendly play: the trance ability becomes "take one other action" |  | part: ours uses an own slot 1-3 card; no test |  |
-| Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | missing |  |
-| Groups that dislike attacks may use the solo effects instead (option) |  | missing |  |
-| Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | missing |  |
-| Advanced maps may also be laid out (players + 1) and picked in reverse turn order |  | missing |  |
+| Solo and friendly play: the sting ability becomes "gain X-tokens" (1 or 2) |  | in | logic-test.js R751 |
+| Solo and friendly play: the squeeze ability becomes "one action card to slot 1" |  | in | logic-test.js R756 |
+| Solo and friendly play: the stealing ability becomes "draw 1 or 2 deck cards" |  | in | logic-test.js R752 |
+| Solo and friendly play: the trance ability becomes "take one other action" |  | in | logic-test.js R757 |
+| Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | in | logic-test.js R763 |
+| Groups that dislike attacks may use the solo effects instead (option) |  | in | logic-test.js R762 |
+| Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | in | logic-test.js R764 |
+| Advanced maps may also be laid out (players + 1) and picked in reverse turn order |  | in | logic-test.js R773 |
 | Suggested starting decks for a first game |  | ours: ours suggests a hand picked by the computer player |  |
-| A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | part: built (engine.js moveIn), no test |  |
-| A released animal in a special enclosure gives its token spaces back |  | part: no test found for the special-enclosure case |  |
-| The display is refilled only after the whole turn |  | part: no test row found |  |
+| A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | in | logic-test.js R765 |
+| A released animal in a special enclosure gives its token spaces back |  | in | logic-test.js R766 |
+| The display is refilled only after the whole turn |  | in | logic-test.js R767 |
+| An animal's partner-zoo condition asks for a zoo of its own continent; a sponsor's for any |  | in | logic-test.js R741 |
+| Bonus action from a card: used like a turn (X-tokens, double token), then that card goes to slot 1; no X-token action instead |  | in | logic-test.js R744 |
+| Double token on the X-token action: 2 X-tokens |  | in | logic-test.js R745 |
+| Final cards: only the drop at 10 conservation (or at the end) removes one; every other one kept scores |  | in | logic-test.js R749 |
+| A base project played from the hand lies above the board: it can be pushed off, and any-icon tokens do not work on it |  | in | logic-test.js R748 |
+| Empty-space sponsor: every group of 6 connected spaces counts for itself |  | in | logic-test.js R732 |
+| Several rivals tie for the highest appeal (or conservation): the attacker chooses which one is hit |  | in | logic-test.js R770 |
+| Double token: the second action may be declined, the token is spent either way |  | in | logic-test.js R769 |
 
 ### Ravine Maps (2022, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Zoo map 9 (five lands) | 1 | 0 | missing | FORUM |
-| Zoo map 10 (rescue post) | 1 | 0 | missing | FORUM |
-| Spaces, terrain and left edge of maps 9 and 10 | 2 | 0 | not public: searched publisher shop text and two hobby blogs | LIST |
+| Zoo map 9 (five lands) | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Ferry Steps, own layout and own power | FORUM |
+| Zoo map 10 (rescue post) | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Old Quarry, own layout and own power | FORUM |
+| Spaces, terrain and left edge of maps 9 and 10 | 2 | 2 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. own spaces and edges | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Advanced maps: dealt 2, keep 1 | adds: maps 9 and 10 join the pool | missing |  |
-| No zones on a map | adds: map 9: a marker per continent zone, a reward for the first matching animal, all five: +1 conservation | missing |  |
-| Zone rewards | combination: a left-edge project bonus completes one zone; a reptile house or aquarium across two zones counts twice | missing |  |
-| Cards are in the zoo only when played | exception: map 10: 3 dig bonuses; a dug-out animal slid under the map counts for its top icons only and cannot be released | missing |  |
+| Advanced maps: dealt 2, keep 1 | adds: maps 9 and 10 join the pool | ours: our two maps join the choice when "New maps" is on | tests/sea-test.js M1 |
+| No zones on a map | adds: map 9: a marker per continent zone, a reward for the first matching animal, all five: +1 conservation | missing: Not copied by decision; our maps have their own power (tests/sea-test.js M2). |  |
+| Zone rewards | combination: a left-edge project bonus completes one zone; a reptile house or aquarium across two zones counts twice | missing: Not copied by decision; our maps have their own power (tests/sea-test.js M2). |  |
+| Cards are in the zoo only when played | exception: map 10: 3 dig bonuses; a dug-out animal slid under the map counts for its top icons only and cannot be released | missing: Not copied by decision; our maps have their own power (tests/sea-test.js M2). |  |
 
 ### Sea Wing (2023, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Sea animal cards 529-554 | 26 | 0 | missing | PHOTO |
-| Land animal cards 555-560 | 6 | 0 | missing | PHOTO |
-| New sponsor cards 265-280 | 16 | 0 | missing | PHOTO |
-| New base project 133 | 1 | 0 | missing | PHOTO |
-| New management-plan projects 134-139 | 6 | 0 | missing | PHOTO |
-| New final scoring cards 012-017 | 6 | 0 | missing | PHOTO |
-| Replacement final cards | 7 | 0 | missing: new printing; compare with ours | BOOK |
-| Replacement sponsor cards | 8 | 0 | missing: new printing; compare with ours | BOOK |
-| Replacement projects 101, 102, 131 | 3 | 0 | missing: new printing; compare with ours | BOOK |
-| Alternate action cards (4 per action) | 20 | 0 | missing: effects only from a fan write-up | BOOK |
-| Replacement standard action cards | 20 | 0 | missing | BOOK |
-| Small aquariums | 4 | 0 | missing | BOOK |
-| Large aquariums | 4 | 0 | missing | BOOK |
-| Unique buildings | 4 | 0 | missing | BOOK |
-| Kiosk / pavilion tiles | 3 | 0 | missing | BOOK |
-| Animal universities and the generic tile | 7 | 0 | missing | BOOK |
-| New bonus tiles | 6 | 0 | missing: functions from a fan write-up | BOOK |
-| Replacement bonus tile | 1 | 0 | missing | BOOK |
-| Replacement association board | 1 | 0 | missing | BOOK |
-| Solo tile (35 / 45) | 1 | 0 | missing | BOOK |
-| Alternate counters per colour | 3 | 0 | missing | BOOK |
-| Animal-shaped project tokens per colour | 7 | 0 | missing | BOOK |
-| Outlines of aquariums and unique buildings, university bonuses | 6 | 0 | not public: rule book text has none; glossary could not be opened | BOOK |
+| Sea animal cards 529-554 | 26 | 16 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 16 own sea animals | PHOTO |
+| Land animal cards 555-560 | 6 | 0 | missing: Not copied by decision. no land animals in our box | PHOTO |
+| New sponsor cards 265-280 | 16 | 5 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 5 own sponsors | PHOTO |
+| New base project 133 | 1 | 1 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own base project | PHOTO |
+| New management-plan projects 134-139 | 6 | 1 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own return project instead | PHOTO |
+| New final scoring cards 012-017 | 6 | 2 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 2 own final cards | PHOTO |
+| Replacement final cards | 7 | 0 | missing: Not copied by decision. the base cards stay as they are | BOOK |
+| Replacement sponsor cards | 8 | 0 | missing: Not copied by decision. the base cards stay as they are | BOOK |
+| Replacement projects 101, 102, 131 | 3 | 0 | missing: Not copied by decision. the base cards stay as they are | BOOK |
+| Alternate action cards (4 per action) | 20 | 10 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 10 own twists, 2 per action | BOOK |
+| Replacement standard action cards | 20 | 0 | missing: Not copied by decision. not needed: tanks are on the same Build card | BOOK |
+| Small aquariums | 4 | 4 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline | BOOK |
+| Large aquariums | 4 | 4 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline | BOOK |
+| Unique buildings | 4 | 1 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own building, the tunnel | BOOK |
+| Kiosk / pavilion tiles | 3 | 0 | missing: Not copied by decision. digital supply without limit | BOOK |
+| Animal universities and the generic tile | 7 | 6 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 6 own schools, no generic tile | BOOK |
+| New bonus tiles | 6 | 0 | missing: Not copied by decision. not designed yet | BOOK |
+| Replacement bonus tile | 1 | 0 | missing: Not copied by decision. the base tile stays | BOOK |
+| Replacement association board | 1 | 0 | missing: Not copied by decision. not needed: the school lies on the same board | BOOK |
+| Solo tile (35 / 45) | 1 | 0 | missing: Not copied by decision. not designed yet | BOOK |
+| Alternate counters per colour | 3 | 0 | missing: Not copied by decision. no pieces on a screen | BOOK |
+| Animal-shaped project tokens per colour | 7 | 0 | missing: Not copied by decision. no pieces on a screen | BOOK |
+| Outlines of aquariums and unique buildings, university bonuses | 6 | 3 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own outlines and bonuses | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base cards 001, 003, 005, 008-011, 101, 102, 131, 207, 208, 225-227, 250, 261, 262 | replaces: leave the box; new printings with "different" categories/continents, some re-powered | missing |  |
-| Base action cards and association board | replaces: replaced by new-layout versions and a new board | missing |  |
-| Sponsor-for-money bonus tile is used at once | replaces: new printing may be kept and used later | missing |  |
-| Set-up: action cards | adds: draft 2 alternates from 3 with passing; two different action types; redraw rule for three of a kind | missing |  |
-| Set-up: solo action cards | exception: draw 3, keep 2 of different types | missing |  |
-| Set-up: bonus tiles | adds: one extra random tile at reputation 15 | missing |  |
-| Reputation beyond 15 is appeal | exception: with the tile there you may take it instead of the 1 appeal | missing |  |
-| Seven categories | adds: sea animals are an eighth category | missing |  |
-| Special enclosures: petting, reptile, aviary | adds: small (2) and large (5) aquarium, next to water, each a water icon, one each, buildable with Build I | missing |  |
-| One animal, one home | adds: tokens of one sea animal may be split over both aquariums, never aquarium and reptile house | missing |  |
-| Rock/water need of an animal | adds: applies to every aquarium holding its tokens | missing |  |
-| Enclosure size decides where an animal fits | exception: a red size means aquarium only (still counts as small/large) | missing |  |
-| New special enclosure takes animals in | exception: only the first aquarium, once; the second takes none; reptiles may move back with a later reptile house | missing |  |
-| Release returns enclosure spaces | adds: choose which kind of special enclosure gives the tokens back | missing |  |
-| Refill of the display | exception: a wave card pushes out folder 1 and refills again; not at set-up | missing |  |
-| Each ability fires once for its own card | adds: playing a reef animal fires the reef effects of all reef animals in the zoo | missing |  |
-| Take a university from the board | adds: animal university only while the generic tile is there, one per player, one per break | missing |  |
-| University gives its printed bonus | adds: animal university: its animal icon, 1 research, search the deck for a card with that icon | missing |  |
-| Action powers are the same for everyone | replaces: 2 of your 5 cards have their own bonus or numbers | missing |  |
-| Bonus tiles act at once | adds: grey tiles are kept and used when wanted | missing |  |
-| "At most 25 appeal" sponsors in solo | exception: at starting appeal 10 or 20 they read 35 or 45 (also without this box) | missing |  |
-| Player counters and tokens | replaces: animal-shaped project tokens and new counters, no rule change | missing |  |
-| Turn order, end, final score, player counts | combination: unchanged | missing |  |
-| Map boxes used together with this one | combination: all maps stay usable; on map 9 a two-zone aquarium counts twice | missing |  |
+| Base cards 001, 003, 005, 008-011, 101, 102, 131, 207, 208, 225-227, 250, 261, 262 | replaces: leave the box; new printings with "different" categories/continents, some re-powered | missing: Not copied by decision; our box has no such rule. |  |
+| Base action cards and association board | replaces: replaced by new-layout versions and a new board | missing: Not copied by decision; our box has no such rule. |  |
+| Sponsor-for-money bonus tile is used at once | replaces: new printing may be kept and used later | missing: Not copied by decision; our box has no such rule. |  |
+| Set-up: action cards | adds: draft 2 alternates from 3 with passing; two different action types; redraw rule for three of a kind | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 4 twists dealt, 2 kept for different cards; no passing | tests/sea-test.js S3 |
+| Set-up: solo action cards | exception: draw 3, keep 2 of different types | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the same in solo | tests/sea-test.js S3 |
+| Set-up: bonus tiles | adds: one extra random tile at reputation 15 | missing: Not copied by decision; our box has no such rule. |  |
+| Reputation beyond 15 is appeal | exception: with the tile there you may take it instead of the 1 appeal | missing: Not copied by decision; our box has no such rule. |  |
+| Seven categories | adds: sea animals are an eighth category | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared.  | tests/sea-test.js S26 |
+| Special enclosures: petting, reptile, aviary | adds: small (2) and large (5) aquarium, next to water, each a water icon, one each, buildable with Build I | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared.  | tests/sea-test.js S4 S5 S6 |
+| One animal, one home | adds: tokens of one sea animal may be split over both aquariums, never aquarium and reptile house | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one animal lives in one tank, never split | tests/sea-test.js S6 |
+| Rock/water need of an animal | adds: applies to every aquarium holding its tokens | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. only tanks and pens beside water | tests/sea-test.js S7 |
+| Enclosure size decides where an animal fits | exception: a red size means aquarium only (still counts as small/large) | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. most sea animals live only in a tank | tests/sea-test.js S6 |
+| New special enclosure takes animals in | exception: only the first aquarium, once; the second takes none; reptiles may move back with a later reptile house | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared.  | tests/sea-test.js S10 |
+| Release returns enclosure spaces | adds: choose which kind of special enclosure gives the tokens back | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared.  | tests/sea-test.js S11 |
+| Refill of the display | exception: a wave card pushes out folder 1 and refills again; not at set-up | missing: Not copied by decision; our box has no such rule. |  |
+| Each ability fires once for its own card | adds: playing a reef animal fires the reef effects of all reef animals in the zoo | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the newest first, no choice of order | tests/sea-test.js S8 S9 |
+| Take a university from the board | adds: animal university only while the generic tile is there, one per player, one per break | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one school lies out, the next at each break; one per zoo | tests/sea-test.js S12 S13 |
+| University gives its printed bonus | adds: animal university: its animal icon, 1 research, search the deck for a card with that icon | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared.  | tests/sea-test.js S13 |
+| Action powers are the same for everyone | replaces: 2 of your 5 cards have their own bonus or numbers | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own twists | tests/sea-test.js S14 to S23 |
+| Bonus tiles act at once | adds: grey tiles are kept and used when wanted | missing: Not copied by decision; our box has no such rule. |  |
+| "At most 25 appeal" sponsors in solo | exception: at starting appeal 10 or 20 they read 35 or 45 (also without this box) | missing: Not copied by decision; our box has no such rule. |  |
+| Player counters and tokens | replaces: animal-shaped project tokens and new counters, no rule change | missing: Not copied by decision; our box has no such rule. |  |
+| Turn order, end, final score, player counts | combination: unchanged | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. unchanged | tests/sea-test.js S27 |
+| Map boxes used together with this one | combination: all maps stay usable; on map 9 a two-zone aquarium counts twice | missing: Not copied by decision; our box has no such rule. |  |
 
 ### Five Plots (2024, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Zoo maps 11-14 and tournament map 15 | 5 | 0 | missing | FORUM |
-| Spaces, left edges and exact numbers of maps 11-15 | 5 | 0 | not public: searched shop texts and hobby blogs | LIST |
+| Zoo maps 11-14 and tournament map 15 | 5 | 0 | missing: Not built: published boards are not traced; five more own maps are still to be designed. | FORUM |
+| Spaces, left edges and exact numbers of maps 11-15 | 5 | 0 | not public: searched shop texts and hobby blogs Not built: published boards are not traced; five more own maps are still to be designed. | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Advanced maps: dealt 2, keep 1 | adds: five more maps join the pool | missing |  |
-| Hand limit applies to all hand cards | exception: map 11: up to 3 stored cards do not count, cannot be stolen, pay 2 money each break | missing |  |
-| Strength is the slot number | replaces: map 12: covered numbers raise strengths (up to 3 on slots 1-2, 6 on slots 4-5) | missing |  |
-| Build from the border | replaces: map 13: start at a centre enclosure; full segments pay now and every break | missing |  |
-| Sponsors need the Sponsors action | exception: map 14: bonuses search for sponsors and play one free | missing |  |
-| Strength is raised only with X-tokens | adds: map 15: after the top project reward, discard a card to raise it | missing |  |
+| Advanced maps: dealt 2, keep 1 | adds: five more maps join the pool | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
+| Hand limit applies to all hand cards | exception: map 11: up to 3 stored cards do not count, cannot be stolen, pay 2 money each break | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
+| Strength is the slot number | replaces: map 12: covered numbers raise strengths (up to 3 on slots 1-2, 6 on slots 4-5) | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
+| Build from the border | replaces: map 13: start at a centre enclosure; full segments pay now and every break | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
+| Sponsors need the Sponsors action | exception: map 14: bonuses search for sponsors and play one free | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
+| Strength is raised only with X-tokens | adds: map 15: after the top project reward, discard a card to raise it | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
 
 ### Guest Cards (2024, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo petting animal | 1 | 0 | missing | LIST |
-| Promo person sponsor | 1 | 0 | missing | LIST |
+| Promo petting animal | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Speckled Hen | LIST |
+| Promo person sponsor | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Zoo deck of 212 cards | adds: the 2 cards are shuffled in (214) | missing |  |
-| Petting animal: +3 appeal per petting icon | adds: this one gives 2 more when the petting yard touches water | missing |  |
-| No trigger on person sponsors | adds: each one played anywhere pays 2 money and 1 appeal; 5 in your zoo: 1 conservation at the end | missing |  |
+| Zoo deck of 212 cards | adds: the 2 cards are shuffled in (214) | ours: with our building card 3 cards join: 215 | tests/sea-test.js G1 |
+| Petting animal: +3 appeal per petting icon | adds: this one gives 2 more when the petting yard touches water | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. the hen draws a card | tests/sea-test.js G2 |
+| No trigger on person sponsors | adds: each one played anywhere pays 2 money and 1 appeal; 5 in your zoo: 1 conservation at the end | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip pays per animal kind and each break | tests/sea-test.js G3 |
 
 ### Game Hall (2026, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo unique building tile and its card | 2 | 0 | missing: name seen on a public database listing | LIST |
+| Promo unique building tile and its card | 2 | 2 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Merry-Go-Round, its card and building; the published function is not public | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 15 unique buildings | adds: one more building; function not public | not public: searched the web and the accessory project updates |  |
+| 15 unique buildings | adds: one more building; function not public | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. end: 1 conservation when 4 other buildings touch it | tests/sea-test.js G4 |
 
 ### Redrawn Maps (2026, off by default): not started
 

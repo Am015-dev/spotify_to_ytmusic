@@ -333,3 +333,12 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 /* the rules book (rules.js) shows real card faces, at one fixed size whatever the screen */
 #gxr#gxr .cd { width: 84px; height: 112px; text-align: center; } #gxr#gxr .cd .nm { height: 24px; font-size: 15px; line-height: 23px; color: #fff; } #gxr#gxr .cd .nm.food { color: #2a1c12; }
 #gxr#gxr .cd .art { width: 40px; height: 40px; margin: auto; } #gxr#gxr .cd .does { font-size: 13px; line-height: 15px; color: #3b2416; } #gxr#gxr .cd .god { width: 26px; height: 26px; margin-bottom: 3px; color: #f0c04e; } #gxr#gxr .cd .god .ic { width: 18px; height: 18px; }
+/* forum tiles: square stone tiles, blue stays, green is used once */
+.g.salt { background: #f4f1ea; color: #2b2018; box-shadow: inset 0 0 0 1.5px #8d7a5c; }
+.ft { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: 2px; width: 92px; min-height: 92px; padding: 5px 4px; font: inherit; font-size: 13px; line-height: 1.1; text-align: center; color: #2a1c12; background: #f3ead6; border: 4px double #3a6ea5; border-radius: 6px; box-shadow: 0 2px 0 rgba(40, 25, 10, .35); }
+.ft.green { border-color: #4f7d3a; } .ft b { font-size: 13px; } .ft .ic { width: 28px; height: 28px; fill: #7a4a2a; } .ft.glow { outline: 3px solid #f0c04e; }
+.fts { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; justify-items: center; margin-bottom: 10px; } .fo { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; max-width: 150px; } .fo.no .ft { opacity: .55; }
+@media (max-width: 599px) { .fts { grid-template-columns: 1fr 1fr; } }
+.frow { display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; } .frow .t b { display: block; }
+.choice.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; max-height: 46vh; overflow-y: auto; }
+@media (max-width: 599px) { body.hasforum .hud-r #lesb { display: none; } body.hassalt #store { --tok: 23px; } body.hassalt .storebtn { padding: 0 3px; font-size: 15px; } body.hassalt .coins { font-size: 17px; gap: 1px; } body.hassalt .sl { gap: 1px; } }

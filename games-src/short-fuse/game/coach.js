@@ -8,11 +8,11 @@ const coOn=()=>!!(typeof UI!=='undefined'&&UI.coach&&G);
 function coStart(o){const pro=!!(o&&o.prologue);try{const d=document.getElementById('offer');if(d)d.remove()}catch(e){}
   try{GX.close()}catch(e){}hideStart();try{GXH.hide()}catch(e){}
   UI.coach={seen:{},q:[],cur:null,pro:pro,t:0,turns:0};CO.done=false;coClear();
-  if(!MISSIONS[67]){MISSIONS[67]=Object.assign({},MISSIONS[1],{n:67,nm:'Training run',text:'A tiny practice bomb: 15 wires, three crew, one gear card.',pl:[3],blue:3,red:null,yel:null,eq:{n:0},rules:[],info:'std',tok:'num',audio:false,timer:null});BRIEFS[67]='A tiny practice bomb.';TUT.mission=true}
+  if(!MISSIONS[97]){MISSIONS[97]=Object.assign({},MISSIONS[1],{n:97,nm:'Training run',text:'A tiny practice bomb: 15 wires, three crew, one gear card.',pl:[3],blue:3,red:null,yel:null,eq:{n:0},rules:[],info:'std',tok:'num',audio:false,timer:null});BRIEFS[97]='A tiny practice bomb.';TUT.mission=true}
   if(TUT.eqv==null){TUT.eqv=EQUIP.eq6.v;EQUIP.eq6.v=2}
   UI.tut=false;UI.tutTok=(UI.tutTok||0)+1;kitReset();clearTimeout(UI.aiT);UI.aiT=null;UI.rt=false;UI.started=false;UI.sel=null;UI.prev=null;UI.holder=-1;UI.offSeat=null;UI.campDone=0;UI.campShown=0;UI.wwk=null;UI.pause=false;UI.camp=null;UI.brief=null;UI.aiNotBefore=0;UI.lastPrompt=null;UI.ghost={info:0,turn:0};
   UI.started=true;
-  newGame({np:3,mission:67,seats:['human','ai','ai'],level:'easy',names:DEFNAMES.slice(0,3),realtime:false,captain:0,seed:7});
+  newGame({np:3,mission:97,seats:['human','ai','ai'],level:'easy',names:DEFNAMES.slice(0,3),realtime:false,captain:0,seed:7});
   tutRebuild();UI.holder=0;UI.prev=snap();coAddSkip();{const c=UI.coach;clearTimeout(CO.t);c.seen={};c.q=[];c.curId=null;const o=document.getElementById('coach');if(o)o.remove()}coPush('goal');coPush('mine');UI.coach.seen.crew=1;UI.coach.seen.fuse=1;   /* review R1: 2 opening bubbles, crew and fuse folded in */refresh()}
 function coAddSkip(){let b=document.getElementById('coachskip');if(!b){b=document.createElement('button');b.id='coachskip';b.type='button';b.setAttribute('data-help','');b.textContent=UI.coach&&UI.coach.pro?'Skip to map':'Skip tutorial';b.addEventListener('click',()=>coExit(false));document.body.appendChild(b)}}
 function coClear(){clearTimeout(CO.t);CO.cur=null;document.documentElement.classList.remove('coon');for(const id of ['coach','coachskip','coachend']){const e=document.getElementById(id);if(e)e.remove()}}

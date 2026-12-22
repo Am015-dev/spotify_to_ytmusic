@@ -53,3 +53,14 @@ no fonts beyond the shelf's own (Alegreya Sans, OFL, inlined by build-all), no s
 | tortoise | Delapouite | https://game-icons.net/1x1/delapouite/tortoise.html |
 | toucan | Delapouite | https://game-icons.net/1x1/delapouite/toucan.html |
 | turtle | Lorc | https://game-icons.net/1x1/lorc/turtle.html |
+| armadillo (extra boxes, src/icons-boxes.js) | Delapouite | https://game-icons.net/1x1/delapouite/armadillo.html |
+| gecko (extra boxes, src/icons-boxes.js) | Lorc | https://game-icons.net/1x1/lorc/gecko.html |
+| praying-mantis (extra boxes, src/icons-boxes.js) | Delapouite | https://game-icons.net/1x1/delapouite/praying-mantis.html |
+| raven (extra boxes, src/icons-boxes.js) | Lorc | https://game-icons.net/1x1/lorc/raven.html |
+| crane (extra boxes, src/icons-boxes.js) | Delapouite | https://game-icons.net/1x1/delapouite/crane.html |
+| chicken (extra boxes, src/icons-boxes.js) | Delapouite | https://game-icons.net/1x1/delapouite/chicken.html |
+| snail (extra boxes, src/icons-boxes.js) | Lorc | https://game-icons.net/1x1/lorc/snail.html |
+| badger (extra boxes, src/icons-boxes.js) | Caro Asercion | https://game-icons.net/1x1/caro-asercion/badger.html |
+| parrot-head (extra boxes, src/icons-boxes.js) | Lorc | https://game-icons.net/1x1/lorc/parrot-head.html |
+| ostrich (extra boxes, src/icons-boxes.js) | Delapouite | https://game-icons.net/1x1/delapouite/ostrich.html |
+| gorilla (extra boxes, src/icons-boxes.js) | Delapouite | https://game-icons.net/1x1/delapouite/gorilla.html |

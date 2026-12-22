@@ -2,8 +2,8 @@
 function openSheet(kind, html) { UI.sheet = kind; UI.sheetAt = Date.now(); var s = $('#sheet'); s.className = s.className.replace(/\s*k-\w+/g, '') + ' k-' + kind; s.innerHTML = '<h2>' + html.title + '<button class="ib x" type="button" aria-label="Close" onclick="closeSheet()">✕</button></h2>' + html.body; s.classList.add('on'); $('#scrim').classList.add('on'); var app = $('#app'); app.setAttribute('aria-hidden', 'true'); app.inert = true; if (html.wire) html.wire(s); }
 function closeSheet(ev) { if (ev && ev.type === 'click' && Date.now() - (UI.sheetAt || 0) < 450) return; UI.sheet = null; $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); var app = $('#app'); app.removeAttribute('aria-hidden'); app.inert = false; }
 function refreshSheet() { var k = UI.sheet; if (k === 'cards') openCards(UI.discardMode); else if (k === 'nations') openNations(); else if (k === 'company') openCompany(); else if (k === 'log') openLog(); }
-var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster' };
-var TYPE_ICON = { C: 'char', A: 'army', M: 'muster' };
+var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster', E: 'Decree' };
+var TYPE_ICON = { C: 'char', A: 'army', M: 'muster', E: 'raven' };
 function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel (the type stamp), event text, combat half with its initiative
   var c = CARD[cid], g = c.deck[0] === 'G', ink = g ? '#f6e3d3' : '#1f1812';
   var pic = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]], art = pic ? ' style="background-image:url(' + pic + ')"' : '';
@@ -16,15 +16,15 @@ function openCards(discard) { try { if (window.TUT && TUT.on) TUT.act({ what: 'c
   UI.discardMode = !!discard; var me = UI.side, ms = human(sideToAct(G)) && !UI.hold ? validMoves(G) : [], body = '';
   if (discard) body += '<p>Your hand holds more than 6 cards. Tap one to discard it.</p>';
   else body += '<p>' + (UI.die != null ? 'Cards your ' + FACE_NAME[G.dice[me][UI.die]] + ' die can play glow red.' : 'Pick a die first to play a card. A Decree die plays any card; Envoy, March and Levy dice play their own type.') + '</p>';
-  var order = G.hand[me].slice().sort(function (a, b) { var pa = ms.some(function (m) { return m.a === 'card' && m.c === a && (UI.die == null || m.i === UI.die); }) ? 0 : 1, pb = ms.some(function (m) { return m.a === 'card' && m.c === b && (UI.die == null || m.i === UI.die); }) ? 0 : 1; return pa - pb; });
-  body += '<div class="cgrid" style="--cols:' + Math.max(1, Math.min(3, G.hand[me].length)) + '">';
+  var order = handOf(G, me).slice().sort(function (a, b) { var pa = ms.some(function (m) { return m.a === 'card' && m.c === a && (UI.die == null || m.i === UI.die); }) ? 0 : 1, pb = ms.some(function (m) { return m.a === 'card' && m.c === b && (UI.die == null || m.i === UI.die); }) ? 0 : 1; return pa - pb; });
+  body += '<div class="cgrid" style="--cols:' + Math.max(1, Math.min(3, handOf(G, me).length)) + '">';
   order.forEach(function (cid) {
     var play = ms.filter(function (m) { return m.a === 'card' && m.c === cid && (UI.die == null || m.i === UI.die); })[0], dm = ms.filter(function (m) { return m.t === 'discard' && m.c === cid; })[0];
     var btn = discard && dm ? '<button class="btn red play" type="button" data-d="' + cid + '">Discard</button>' : play && UI.die != null ? '<button class="btn pri play" type="button" data-p="' + cid + '">Play</button>' : '';
     body += cardHtml(cid, btn, play && UI.die != null ? 'can' : (!discard && !cardPre(G, me, CARD[cid]) ? 'no' : ''));
   });
   body += '</div>';
-  if (!G.hand[me].length) body += '<p>No cards in hand.</p>';
+  if (!handOf(G, me).length) body += '<p>No cards in hand.</p>';
   var tb = G.table.D.concat(G.table.G); if (tb.length) { body += '<h3 class="sub">In play</h3><div class="cgrid" style="--cols:' + Math.min(3, tb.length) + '">'; tb.forEach(function (c) { body += cardHtml(c); }); body += '</div>'; }
   body += '<p style="color:var(--ink2)">Decks left: your character ' + G.deck[me + 'C'].length + ', strategy ' + G.deck[me + 'S'].length + '. Rival holds ' + G.hand[other(me)].length + ' cards.</p>';
   openSheet('cards', { title: discard ? 'Discard a card' : 'Your cards', body: body, wire: function (s) {
@@ -48,7 +48,7 @@ function openCompany() { try { if (window.TUT && TUT.on) TUT.act({ what: 'taint'
   body += '<div class="ctype" style="font-size:.9rem;text-transform:uppercase;letter-spacing:.06em">Corruption</div><div class="track">'; for (var i = 0; i <= 12; i++) body += '<span class="' + (i === F.taint ? 'on' : i === 12 ? 'end' : '') + '">' + i + '</span>'; body += '</div>';
   body += '<p>' + (F.road >= 0 ? 'On the Furnace Road: step <b>' + F.road + ' of 5</b>.' : 'Last seen at <b>' + rn(F.loc) + '</b>, ' + gateDist(F.loc) + ' regions from a gate. Moved <b>' + F.prog + '</b> unseen.') + ' The Relic is <b>' + (F.hid ? 'hidden' : 'revealed: hide it before it moves') + '</b>.</p>';
   body += '<div class="comp">'; COMPANIONS.concat(['wretch']).forEach(function (c) { var l = G.C[c]; if (c === 'wretch' && l !== 'F') return; body += '<div class="cmp' + (c === g ? ' guide' : '') + (l === 'dead' ? ' dead' : '') + '">' + ico(CHARS[c].icon, '#1f1812', 22) + '<div><b style="font-family:var(--fell);font-weight:400">' + CHARS[c].short + '</b><br><small>' + (l === 'F' ? (c === g ? 'guide · ' : '') + 'level ' + CHARS[c].lv : l === 'dead' ? 'fallen' : rn(l)) + '</small></div></div>'; }); body += '</div>';
-  if (g && CHARS[g].guide) body += '<p><b>Guide ' + CHARS[g].short + ':</b> ' + CHARS[g].guide + '</p>';
+  if (g && CHARS[g].guide) body += '<p><b>Guide ' + CHARS[g].short + ':</b> ' + charText(G, g, 1) + '</p>';
   var counts = {}; G.pool.forEach(function (t) { var k = tileName(t); counts[k] = (counts[k] || 0) + 1; });
   body += '<h2 style="font-size:1.1rem">The Watch</h2><p>Dice in the watch box: <b>' + G.hb.g + '</b> Night Court' + (G.hb.d ? ' and ' + G.hb.d + ' Empire (each makes the next roll easier)' : '') + '. Each 6 finds the Relic; then a tile is drawn.</p><div class="tiles">' + G.pool.map(tileHtml).join('') + '</div>';
   if (G.specIn.length) body += '<p>Waiting for the Furnace Road: ' + G.specIn.map(function (k) { return HUNT_SPECIAL[k].n; }).join(', ') + '.</p>';
@@ -73,7 +73,7 @@ function regionInfo(rid, kind, extra, hint) {
   var r = REG[rid]; if (!r) return; kind = kind === 't' && extra === 'in' ? 'in' : kind || 'r'; if (kind === 's') WHAT.s[0] = { strong: 'Stronghold', city: 'City', town: 'Town', fort: 'Fortification' }[r.set] || 'Settlement';
   var w = WHAT[kind] || WHAT.r, body = '<p class="what">' + w[0] + ': ' + w[1] + '</p>' + (hint ? '<p><b>' + hint + '</b></p>' : '') + '<p>' + (r.nat ? NATIONS[r.nat].n : 'No nation') + (r.set ? ' · ' + { strong: 'stronghold (2 VP)', city: 'city (1 VP)', town: 'town', fort: 'fortification' }[r.set] : '') + (r.set && controller(G, rid) !== ownerSide(rid) ? ' · held by the ' + (controller(G, rid) === 'G' ? 'Night Court' : 'Empire') : '') + '</p>';
   if (G.A[rid]) body += '<p>' + armyText(G.A[rid]) + '</p>'; if (G.IN[rid]) body += '<p><b>Behind the walls:</b><br>' + armyText(G.IN[rid]) + '</p>';
-  var cs = Object.keys(G.C).filter(function (c) { return G.C[c] === rid; }); if (cs.length) body += '<p>' + cs.map(function (c) { return '<b>' + CHARS[c].n + '</b>: ' + CHARS[c].out; }).join('<br>') + '</p>';
+  var cs = Object.keys(G.C).filter(function (c) { return G.C[c] === rid; }); if (cs.length) body += '<p>' + cs.map(function (c) { return '<b>' + CHARS[c].n + '</b>: ' + charText(G, c); }).join('<br>') + '</p>';
   if (G.F.loc === rid && G.F.road < 0) body += '<p>The Relic was last seen here.</p>';
   if (!G.A[rid] && !G.IN[rid] && !cs.length) body += '<p>Empty land. Dotted outlines are its neighbours.</p>';
   regionCard(rid, r.n, body);

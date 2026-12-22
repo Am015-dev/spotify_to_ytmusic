@@ -82,82 +82,82 @@
 | +10 per colour with all 5 tiles | exception: a wild tile never counts as a colour, so a covered colour space loses that bonus | in | sim/boxes.test.js P6 |
 | Blank wall side with wild tiles (book only speaks of the painted side for the colour space) | combination: we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour | ours: the sheet only speaks of the painted side: a prism from a colour rack counts as that colour, one from an all-prism rack as none | sim/boxes.test.js P7 |
 
-### The two odd kilns and doubling chips (2018, off by default): not started
+### The two odd kilns and doubling chips (2018, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Special kiln with a wall round it | 1 | 0 | missing | BOOK |
-| Special kiln that shares with its neighbours | 1 | 0 | missing | BOOK |
-| Doubling chips, one per colour | 5 | 0 | missing | BOOK |
+| Special kiln with a wall round it | 1 | 1 | in | BOOK |
+| Special kiln that shares with its neighbours | 1 | 1 | in | BOOK |
+| Doubling chips, one per colour | 5 | 5 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: 5 / 7 / 9 normal kilns | replaces: two of them are swapped for the two special kilns; the total stays | missing |  |
-| Set-up | adds: the 5 doubling chips lie beside the kilns as a shared supply | missing |  |
-| Left-over tiles of a kiln go to the middle | exception: walled kiln: they stay on it, and it stays a kiln to take from | missing |  |
-| Left-over tiles of a kiln go to the middle | exception: sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together | missing |  |
-| Walled kiln next to the sharing kiln | combination: it may receive shared tiles | missing |  |
-| Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | missing |  |
-| A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | missing |  |
+| Set-up: 5 / 7 / 9 normal kilns | replaces: two of them are swapped for the two special kilns; the total stays | in | sim/boxes.test.js O1 |
+| Set-up | adds: the 5 doubling chips lie beside the kilns as a shared supply | in | sim/boxes.test.js O1 |
+| Left-over tiles of a kiln go to the middle | exception: walled kiln: they stay on it, and it stays a kiln to take from | in | sim/boxes.test.js O2 |
+| Left-over tiles of a kiln go to the middle | exception: sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together | in | sim/boxes.test.js O3 |
+| Walled kiln next to the sharing kiln | combination: it may receive shared tiles | in | sim/boxes.test.js O4 |
+| Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | in | sim/boxes.test.js O7 |
+| A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | in | sim/boxes.test.js O5 O6 |
 
-### Glass-frame boards (2020, off by default): not started
+### Glass-frame boards (2020, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Two-sided replacement boards | 4 | 0 | missing | BOOK |
-| Doubling side: printed coloured x2 spaces per board | 5 | 0 | missing | BOOK |
-| Bonus side: printed coloured spaces per board | 5 | 0 | missing | BOOK |
-| Floor spaces with new values, both sides | 7 | 0 | missing | FORUM |
-| Clear frames that hold tiles and marker in place | 4 | 0 | missing | BOOK |
+| Two-sided replacement boards | 4 | 4 | in | BOOK |
+| Doubling side: printed coloured x2 spaces per board | 5 | 5 | in | BOOK |
+| Bonus side: printed coloured spaces per board | 5 | 5 | in | BOOK |
+| Floor spaces with new values, both sides | 7 | 7 | in | FORUM |
+| Clear frames that hold tiles and marker in place | 4 | 0 | ours: tiles and numbers cannot slip on a screen; the board gets a glass rim instead | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Use the base boards | replaces: all players swap to the new boards and agree on one side; other set-up unchanged | missing |  |
-| Painted wall: every space has its colour | replaces: only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule) | missing |  |
-| Printed space | adds: only its own colour may go there (positions in EXPANSION-RULES.md) | missing |  |
-| Floor penalties -1 -1 -2 -2 -2 -3 -3 | replaces: -1 0 -1 -2 -1 -2 -3 on both sides (full floor -10) | missing |  |
-| Doubling side: a placed tile scores its lines | adds: on an x2 space the score of that placement is doubled | missing |  |
-| Doubling side: end bonuses 2 / 7 / 10 | adds: unchanged | missing |  |
-| Bonus side: end bonuses 2 / 7 / 10 | replaces: 3 per row, 10 per column, 12 per colour; no x2 spaces | missing |  |
-| End, winner and tie-break | adds: unchanged | missing |  |
+| Use the base boards | replaces: all players swap to the new boards and agree on one side; other set-up unchanged | in | sim/boxes.test.js G1 G7; box-play.js |
+| Painted wall: every space has its colour | replaces: only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule) | in | sim/boxes.test.js G1 |
+| Printed space | adds: only its own colour may go there (positions in EXPANSION-RULES.md) | in | sim/boxes.test.js G1 |
+| Floor penalties -1 -1 -2 -2 -2 -3 -3 | replaces: -1 0 -1 -2 -1 -2 -3 on both sides (full floor -10) | in | sim/boxes.test.js G2 |
+| Doubling side: a placed tile scores its lines | adds: on an x2 space the score of that placement is doubled | in | sim/boxes.test.js G3 |
+| Doubling side: end bonuses 2 / 7 / 10 | adds: unchanged | in | sim/boxes.test.js G3 |
+| Bonus side: end bonuses 2 / 7 / 10 | replaces: 3 per row, 10 per column, 12 per colour; no x2 spaces | in | sim/boxes.test.js G4 |
+| End, winner and tie-break | adds: unchanged | in | logic-test.js R58 R59 R60; sim/boxes.test.js G7 |
 
-### Five gold kilns (from a later special edition of the base game) (2022, off by default): not started
+### Five gold kilns (from a later special edition of the base game) (2022, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Kilns that are two-sided (normal / gold) | 9 | 0 | missing | BOOK |
-| Gold kiln: one extra tile | 1 | 0 | missing: count per type from the book icons, not stated in words: 1 + 5 + 1 + 1 + 1 = 9 | PHOTO |
-| Gold kiln: pulls one colour from both neighbours (one per colour) | 5 | 0 | missing: count read from the icon stack | PHOTO |
-| Gold kiln: keeps left-overs | 1 | 0 | missing | PHOTO |
-| Gold kiln: shares left-overs left and right | 1 | 0 | missing | PHOTO |
-| Gold kiln: becomes a spare floor space | 1 | 0 | missing | PHOTO |
+| Kilns that are two-sided (normal / gold) | 9 | 9 | in | BOOK |
+| Gold kiln: one extra tile | 1 | 1 | in | PHOTO |
+| Gold kiln: pulls one colour from both neighbours (one per colour) | 5 | 5 | in | PHOTO |
+| Gold kiln: keeps left-overs | 1 | 1 | in | PHOTO |
+| Gold kiln: shares left-overs left and right | 1 | 1 | in | PHOTO |
+| Gold kiln: becomes a spare floor space | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Kilns are all the same | replaces: before the first round and again in every refill: shuffle all 9 normal side up, lay the usual number, turn as many gold side up as there are players | missing |  |
-| Fill every kiln with 4 | exception: extra-tile kiln gets one more tile from the bag after set-up | missing |  |
-| Fill every kiln with 4 | adds: pulling kiln: after set-up, take one tile of its colour from each direct neighbour, if there is one | missing |  |
-| Left-overs go to the middle | exception: keeping kiln: they stay on it | missing |  |
-| Left-overs go to the middle | exception: sharing kiln: the taker splits them between both neighbours, one colour never split | missing |  |
-| Floor line has 7 spaces | adds: spare kiln: left-overs go to the middle, then the taker puts this kiln by their floor line until the round ends; their next floor tile lies on it with no penalty | missing |  |
-| Two gold kilns act on each other at set-up | combination: order is not stated | not public: searched the edition rule book |  |
-| Keeping and sharing kilns | combination: same function as the two kilns of x2; using both boxes together is not stated | not public: searched both rule sheets |  |
+| Kilns are all the same | replaces: before the first round and again in every refill: shuffle all 9 normal side up, lay the usual number, turn as many gold side up as there are players | in | sim/boxes.test.js K1 |
+| Fill every kiln with 4 | exception: extra-tile kiln gets one more tile from the bag after set-up | in | sim/boxes.test.js K2 |
+| Fill every kiln with 4 | adds: pulling kiln: after set-up, take one tile of its colour from each direct neighbour, if there is one | in | sim/boxes.test.js K2 |
+| Left-overs go to the middle | exception: keeping kiln: they stay on it | in | sim/boxes.test.js K3 |
+| Left-overs go to the middle | exception: sharing kiln: the taker splits them between both neighbours, one colour never split | in | sim/boxes.test.js K3 K6 |
+| Floor line has 7 spaces | adds: spare kiln: left-overs go to the middle, then the taker puts this kiln by their floor line until the round ends; their next floor tile lies on it with no penalty | in | sim/boxes.test.js K4 |
+| Two gold kilns act on each other at set-up | combination: order is not stated | not public: searched the edition rule book and a reference site; ours: first the extra tile, then the pulls in ring order | sim/boxes.test.js K2 |
+| Keeping and sharing kilns | combination: same function as the two kilns of x2; using both boxes together is not stated | not public: searched both rule sheets; ours: one kiln box at a time, so they never meet |  |
 
-### Two festival kilns (promo set) (2026, off by default): not started
+### Two festival kilns (promo set) (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Kiln: one of each colour | 1 | 0 | missing | BOOK |
-| Kiln: six tiles, opens last | 1 | 0 | missing | BOOK |
+| Kiln: one of each colour | 1 | 1 | in | BOOK |
+| Kiln: six tiles, opens last | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: normal kilns | replaces: one normal kiln is replaced by the special kiln you choose | missing |  |
-| Take all tiles of one colour | replaces: mixed kiln: take one tile of each different colour instead; the rest go to the middle | missing |  |
-| All taken tiles go to one line | replaces: mixed kiln: each taken tile goes to a pattern line or the floor by the normal rules, so different colours go to different places | missing |  |
-| Fill every kiln with 4 | exception: big kiln is filled with 6 at the start of each round | missing |  |
-| Any kiln may be taken from | exception: big kiln may not be taken from while any other kiln still has tiles (the middle does not block it) | missing |  |
-| Both special kilns in one game | combination: the sheet speaks of replacing one kiln with one of your choice; two at once is not stated | not public: searched the promo rule sheet |  |
+| Set-up: normal kilns | replaces: one normal kiln is replaced by the special kiln you choose | in | sim/boxes.test.js M3 |
+| Take all tiles of one colour | replaces: mixed kiln: take one tile of each different colour instead; the rest go to the middle | in | sim/boxes.test.js M1 M2 |
+| All taken tiles go to one line | replaces: mixed kiln: each taken tile goes to a pattern line or the floor by the normal rules, so different colours go to different places | in | sim/boxes.test.js M1 |
+| Fill every kiln with 4 | exception: big kiln is filled with 6 at the start of each round | in | sim/boxes.test.js M3 |
+| Any kiln may be taken from | exception: big kiln may not be taken from while any other kiln still has tiles (the middle does not block it) | in | sim/boxes.test.js M3 |
+| Both special kilns in one game | combination: the sheet speaks of replacing one kiln with one of your choice; two at once is not stated | not public: searched the promo rule sheet; ours: one of the two at a time, as the sheet words it |  |
 
 ### Cosmetic extras (not public, off by default): not started
 

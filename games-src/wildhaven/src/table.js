@@ -35,7 +35,7 @@ var WHT = (function () {
   }
   function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }
   function motion() { return !(window.WHART && WHART.motion && !WHART.motion()) && !window.WH_TURBO; }
-  var SEATC = ['#3f7fb8', '#c94a36', '#a5710f', '#37814a'];   // one colour per seat: ribbon, border, outline (white text reads on all four)
+  var SEATC = ['#2f6ca3', '#b93d2a', '#8a5c08', '#2f7642'];   // one colour per seat: ribbon, border, outline (white text reads on all four)
   function pcBig() { return !narrow() && innerHeight >= 520; }   // laptop: both parks lie on the table, the middle is always yours
   function narrow() { return innerWidth < 720 || (innerWidth < 1000 && innerHeight > innerWidth); }
   function nm(id) { return window.WHR ? WHR.nm(id) : id; }
@@ -227,6 +227,7 @@ var WHT = (function () {
     if (k === 'animals') return WHP.noUse(k);
     return WHY[k] || 'That card cannot be played now';
   }
+  function lowFirst(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
   function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
   // review 8: a printed space answers a tap with what it is (the sentence line, <= 10 words)
   function spaceText(b) { var x = WHR.BONUS[b]; return x ? x[1] + ' space. Build over it: ' + x[2].charAt(0).toLowerCase() + x[2].slice(1) : ''; }
@@ -292,7 +293,7 @@ var WHT = (function () {
       var k = x.getAttribute('data-act'), U = WHP.ui();
       if (window.WHL && WHL.tapAct && WHL.tapAct(k)) { stop(); return; }
       if (U.act === k && P.primary) { stop(); sfx('slide'); P.primary.fn(); return; }
-      if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(why(G, k)); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'Finish this step before another card'); return; }
+      if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(why(G, k)); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'First: ' + lowFirst(caption(G, P, true, null, ''))); return; }
       sfx('slide'); return;   // play.js plays it (one tap) and re-renders
     }
     if ((x = t.closest('.wh-hex') || (t.closest('.wht-board svg') && nearHex(ev, P)))) {
@@ -694,6 +695,9 @@ var WHT = (function () {
     }
     if (k === 'income' || k === 'breakEnd') return 'Break: every zoo collects its income';
     if (k === 'animRep') return 'Bonus: take 1 reputation?';
+    if (k === 'twist') return 'Sea Wing: pick ' + (t.n > 1 ? '2 twists' : '1 more twist') + ' for your action cards';
+    if (k === 'again') return 'Double token: do ' + ACT[t.a] + ' again?';
+    if (k === 'target') return 'Two zoos tie: pick the one to take from';
     return /^(Bonus|Keep)/.test(P.prompt || '') ? P.prompt : fit(P.prompt || 'Tap a lit piece to continue');
   }
   function mineNow() { var G = WHP.game(), t = top(G); return !!(G && t && !G.over && !WHP.state().ai && !(G.seats[t.seat] && G.seats[t.seat].ai)); }
