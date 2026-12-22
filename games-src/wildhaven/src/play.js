@@ -617,6 +617,7 @@ var WHP = (function () {
   var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0, aiAct = '';   // director: every rival step stays in view >= 1.2 s; a long turn shortens its later steps, it never hides one
   function runAI() {
     clearTimeout(timer);
+    if (window.GXR && GXR.isOpen()) { timer = setTimeout(runAI, 400); return; }   // the rival waits while the rules book is open
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
     if (aiPause && Date.now() < aiPause && !turbo()) { timer = setTimeout(runAI, aiPause - Date.now()); return; }
@@ -817,7 +818,10 @@ var WHP = (function () {
      (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Lessons), settings in a window */
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
-    T.style.setProperty('--wh-tbg', 'url(' + WHART.url(innerHeight > innerWidth ? 'bg-title-tall' : 'bg-title') + ')');
+    var tall = innerHeight > innerWidth, W0 = tall ? 900 : 1600, H0 = tall ? 1620 : 900, sc = el('div', 'art' + (tall ? ' wh-tall' : '')); sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'The animals walk to the zoo gate');
+    sc.appendChild(WHART.img(tall ? 'bg-title-tall' : 'bg-title', 'wh-tland', ''));
+    WH_WORLD.walk[tall ? 1 : 0].forEach(function (q, i) { var b = WHART.box(q[0]), w = q[3] * b[2] / b[3], m = WHART.img('c-' + q[0], 'wh-twalk' + (q[4] ? ' wh-tflip' : ''), ''); m.style.cssText = 'left:' + (q[1] - w / 2) / W0 * 100 + '%;top:' + (q[2] - q[3]) / H0 * 100 + '%;width:' + w / W0 * 100 + '%;--i:' + i; sc.appendChild(m); });
+    T.appendChild(sc);
     document.body.classList.add('wh-titleon'); try { WHSFX.ambient(false); } catch (e) { }
     T.appendChild(el('div', 'shade'));
     var gear = el('button', 'wh-gear'); gear.type = 'button'; gear.id = 'wh-gear'; gear.setAttribute('aria-label', 'Settings');

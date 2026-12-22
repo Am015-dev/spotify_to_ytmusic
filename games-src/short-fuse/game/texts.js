@@ -66,7 +66,8 @@ const BRIEFS={
 63:'The unsinkable liner. The oxygen bundle passes around the table after every turn.',
 64:'Double haywire: two flipped wires each, one at each end.',
 65:'Hot potato. You may only cut numbers on your cards. You hand one on after each turn.',
-66:'The bunker showdown. Race the clock through the villain\'s bunker and finish the bomb.'};
+66:'The bunker showdown. Race the clock through the villain\'s bunker and finish the bomb.',
+67:'A sloppy bomb builder left the labels on. Two reds on every rack, and everybody knows which.'};
 const BOXES=[[1,3,'Boot camp'],[4,8,'Field days'],[9,19,'Box 1: trouble in town'],[20,30,'Box 2: strange days'],[31,42,'Box 3: crew games'],[43,54,'Box 4: deep trouble'],[55,66,'Box 5: the final season']];
 // short name + icon + one line for each job rule (the job card shows these as visual chips)
 const RULE_DOC={
@@ -107,6 +108,7 @@ const RULE_DOC={
  robotFuse:['robot','Robot fuse','The robot is the fuse: it steps forward after cuts. At 12, boom.'],
  redTide:['drop','Red tide','Reds leak from the pile into hands during the job.'],
  challenges:['trophy','Dares','Meet a dare card to turn the fuse back one step.'],
+ markedReds:['bomb','Marked reds','Two reds on every stand. The red coins beside it say where: a 2 is red 2.5. Never point there.'],
  unlimitedDD:['probe','Probe party','Every Twin Probe works every turn.'],
  robotLine:['robot','Robot guide','Move the robot forward along the number line. Then cut the value under it.'],
  meteor:['star','Meteors','Each finished meteor value turns the fuse back a step.'],

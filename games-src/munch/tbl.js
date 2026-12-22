@@ -49,7 +49,7 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
     const first=String(t.t).replace(/\([^)]*\)/g,'').split(/(?<=[.!?:;])\s|:\s|\.\s/)[0].replace(/[.:;]+$/,'');
     return `<div class="toast${fresh?' fresh':''}" role="alert" title="${esc(t.t)}"><b>💥 Ouch!</b> ${esc(bfCap(first,6))}</div>`};
   const _p=promptHTML;promptHTML=function(me){let h=_p(me);if(!tbPh()||!G||!G.q||me<0||sideToAct()!==me||!P(me).human)return h;const q=G.q;let s='';
-    if(q.kind==='help')s=`${P(q.from).nm.split(/[ ,]/)[0]} offers ${q.n} treasure${q.n===1?'':'s'}. Help?`;
+    if(q.kind==='help')s=`${P(q.from).nm.split(/[ ,]/)[0]} offers ${q.item!=null?cname(q.item):`${q.n} treasure${q.n===1?'':'s'}`}. Help?`;
     else if(q.kind==='trade')s=`${cname(q.give)} for your ${cname(q.get)}?`;
     else if(q.kind==='rescue')s='Caught! Escape, or take Mishap?';
     else if(q.kind==='pick')s=bfCap(String(q.text||'Choose one.').replace(/<[^>]+>/g,''),8);

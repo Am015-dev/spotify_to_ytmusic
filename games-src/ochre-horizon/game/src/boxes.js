@@ -12,4 +12,9 @@ function boxesOn(o) { return BOX.filter(function (b) { return o && o[b.k]; }); }
 function boxNames(o) { return boxesOn(o).map(function (b) { return b.name; }).join(', '); }
 function boxPick(o) { return BOX.reduce(function (r, b) { if (o[b.k]) r[b.k] = o[b.k]; return r; }, {}); }
 function boxRows() { return '<h3 style="margin-top:16px">Extra boxes</h3><p>Each adds new cards and rules. Best one at a time.</p>' + BOX.map(function (b) { return '<div class="bx"><span><b>' + b.name + '</b><br>' + b.line + '</span><span class="seg" role="group" aria-label="' + b.name + '">' + b.opts.map(function (x) { return '<button class="btn' + ((NG[b.k] || false) === x[0] ? ' on' : '') + '" data-ng="' + b.k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>'; }).join(''); }
-function boxRules(li) { return BOX.map(function (b) { return '<h3>Extra box: ' + b.name + '</h3>' + li(b.rules); }).join(''); }
+// their pages in the rules book: at most 80 words a page
+function boxPages() {
+  var out = [], words = function (t) { return t.split(' ').length; };
+  BOX.forEach(function (b) { var pg = null, n = 0, k = 0; b.rules.forEach(function (r) { if (!pg || n + words(r) > 80) { pg = { id: 'box-' + b.k + (k ? '-' + k : ''), title: 'Extra box: ' + b.name + (k ? ' (' + (k + 1) + ')' : ''), blocks: [] }; k++; n = 0; out.push(pg); } n += words(r); pg.blocks.push(['line', r]); }); });
+  return out;
+}

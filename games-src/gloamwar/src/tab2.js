@@ -363,7 +363,7 @@ T2.statusZoom = function () {   // the ONE status window (Table view icon): ever
   var nats = '';
   try { nats = NAT_ORDER.map(function (n) { var p = G.pol[n]; return '<span class="nat' + (p.s === 0 ? ' war' : '') + '">' + T2.esc(NATIONS[n].n) + ': ' + (p.s === 0 ? 'at war' : p.s + ' step' + (p.s > 1 ? 's' : '') + ' from war' + (p.a ? '' : ', asleep')) + '</span>'; }).join(''); } catch (e) { }
   var rd = (G.dice[rs] || []).map(function (f, k) { return T2.dieHtml(f, 'r' + ((G.used[rs] || [])[k] ? ' used' : ''), '', 20); }).join('');
-  var hand = (G.hand[me] || []).map(function (cid) { return '<button type="button" class="zcard" data-zc="' + cid + '">' + T2.esc(CARD[cid].n) + '</button>'; }).join('');
+  var hand = handOf(G, me).map(function (cid) { return '<button type="button" class="zcard" data-zc="' + cid + '">' + T2.esc(CARD[cid].n) + '</button>'; }).join('');
   var chd = (window.CAMPAIGN && CAMPAIGN.chapters || []).filter(function (c) { return G.scn && c.id === G.scn.id; })[0];
   var h = '<div class="scard tstat"><p class="sk">Table view</p><h3>' + T2.esc(chd ? 'Chapter ' + T2.chap() + ': ' + chd.title : 'The war') + '</h3>'
     + '<p>' + T2.esc(G.scn && G.scn.goal ? (window.ARC && ARC.goalLine && ARC.goalLine(G)) || G.scn.goal.text : SIMPLE.goal()) + '</p>'
@@ -486,7 +486,7 @@ T2.line = function () {
 // ---------------------------------------------------------------- what just happened: a gold ring on every changed piece, a result line for 3 s
 T2.rings = {};
 T2.sig = function () {
-  var me = T2.me(), o = { r: {}, t: G.F.taint, road: SIMPLE.track().w, goal: T2.goalNum().have, hand: (G.hand[me] || []).length, n: G.log.length };
+  var me = T2.me(), o = { r: {}, t: G.F.taint, road: SIMPLE.track().w, goal: T2.goalNum().have, hand: handOf(G, me).length, n: G.log.length };
   REGIONS.forEach(function (R) { var a = G.A[R.id]; o.r[R.id] = (a ? JSON.stringify(a) : '') + '|' + controller(G, R.id); });
   for (var c in G.C) { var l = G.C[c]; if (REG[l]) o.r[l] += '|' + c; }
   if (REG[G.F.loc] && (me === 'D' || !G.F.hid)) o.r[G.F.loc] += '|F';
