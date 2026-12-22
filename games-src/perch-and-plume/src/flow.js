@@ -68,7 +68,7 @@ function movesOf(A, Z, e) {
 function placeOf(n) { for (var i = 0, k = -1; i < 5; i++) if (UI.dice[i] && ++k === n) return i; return 0; }
 // ---------------- the cube
 function cubeFrom(seat) { var c = UI.cube; return c && c.seat === seat && c.c >= 0 ? { k: 'cell', seat: seat, h: c.h, c: Math.min(c.c, seat === UI.view ? 5 : 4) } : { k: 'heap', seat: seat }; }
-function cubeFly(seat, to, ms) { $$('.stand').forEach(function (x) { if (UI.cube && UI.cube.seat === seat) x.classList.add('gone'); }); return flyAll([{ from: cubeFrom(seat), to: to, html: cube(seat), w: isPhone() ? 26 : 44 }], ms || 480); }
+function cubeFly(seat, to, ms) { $$('.qstand').forEach(function (x) { if (UI.cube && UI.cube.seat === seat) x.classList.add('gone'); }); return flyAll([{ from: cubeFrom(seat), to: to, html: cube(seat), w: isPhone() ? 26 : 44 }], ms || 480); }
 function cubeTo(seat, h, c) {   // it steps left over the birds
   if (UI.cube && UI.cube.seat === seat && UI.cube.h === h && UI.cube.c === c) return Promise.resolve();
   return cubeFly(seat, { k: 'cell', seat: seat, h: h, c: c }, 420).then(function () { UI.cube = { seat: seat, h: h, c: c }; render(); });
@@ -99,7 +99,7 @@ function step(e, A) {
   switch (e.k) {
     case 'action': {
       sfx('act'); var c = Z.pl[e.seat].board[e.h].length, w = e.h === 0 ? 'take ' + e.n + ' food' : e.h === 1 ? 'lay ' + pl(e.n, 'egg') : 'take ' + pl(e.n, 'card');
-      say(e.seat, me ? 'Your cube is on "' + e.n + ' ' + gainWord(e.h, e.n) + '".' : n + ' uses the ' + HABN[e.h] + ' row: ' + w + '.'); UI.cube = null;
+      say(e.seat, me ? 'This space gives ' + e.n + ' ' + gainWord(e.h, e.n) + '.' : n + ' uses the ' + HABN[e.h] + ' row: ' + w + '.'); UI.cube = null;
       return cubeFly(e.seat, { k: 'cell', seat: e.seat, h: e.h, c: me ? c : Math.min(c, 4) }, 560).then(function () { UI.cube = { seat: e.seat, h: e.h, c: me ? c : Math.min(c, 4) }; show(Z); return rest(me ? 260 : 900); });
     }
     case 'chainStart': say(e.seat, me ? 'Now the cube walks left over your birds.' : n + "'s birds use their powers, right to left."); return rest(me ? 350 : 700);
@@ -113,7 +113,7 @@ function step(e, A) {
     }
     case 'play': {
       sfx('play'); var pts = pl(B[e.id].p, 'point'); UI.cube = null;
-      say(e.seat, n + (me ? ' play ' : ' plays ') + B[e.id].n + ' in the ' + HABN[e.h] + ': ' + pts + '.');
+      say(e.seat, n + (me ? ' play ' : ' plays ') + B[e.id].n + ': ' + pts + '.');
       var held = !me && !isPhone() ? holdUp(e.id) : null;
       return Promise.resolve(held).then(function () { return flyAll(movesOf(A, Z, e).concat(A.pl[e.seat].spent[3] !== Z.pl[e.seat].spent[3] ? [{ from: { k: 'heap', seat: e.seat }, to: { k: 'phead', seat: e.seat }, html: cube(e.seat), w: isPhone() ? 26 : 44 }] : []), 700); })
         .then(function () { show(Z); var f = slotEl(e.seat, e.h, e.c); if (f) { f.classList.add('landed'); stepFace(e, f); } bubble(f, '+' + pts, 'pts'); bump(me ? '#mine .me0 em' : '#rvl .rp.on em'); return rest(me ? 800 : 1100); });
@@ -138,12 +138,12 @@ function step(e, A) {
 }
 function holdUp(id) {   // the rival holds the bird up over the rival's own mat, for all to see
   var r = $('#rvl').getBoundingClientRect(), d = document.createElement('div'), h = r.height, w = Math.min(h * .95, r.width * .5); if (!r.width) return null;
-  d.className = 'fly card1 held'; d.setAttribute('data-volatile', ''); d.innerHTML = birdHTML(id, ''); d.style.cssText = 'left:' + (r.left + r.width / 2 - w / 2) + 'px;top:' + r.top + 'px;width:' + w + 'px;height:' + h + 'px'; document.body.appendChild(d);
+  d.className = 'fly card1 held'; d.setAttribute('data-volatile', ''); d.innerHTML = birdHTML(id, ''); d.style.cssText = 'left:' + (r.left + r.width * .52) + 'px;top:' + r.top + 'px;width:' + w + 'px;height:' + h + 'px'; document.body.appendChild(d);
   return wait(aMs(1700)).then(function () { dropEl(d); });
 }
 // the round's goal is counted on the goal board: who has how many, a cube on the place, then the points
 function goalStep(e, A) {
-  var res = e.res, cnt = res.cnt.map(function (v, i) { return whoIs(i) + ' ' + v; }).join(', '); UI.need = 'goals'; sfx('goal'); render();
+  var res = e.res, cnt = res.cnt.map(function (v, i) { return whoIs(i) + ' ' + v; }).join(', '); UI.need = 'goals'; UI.counting = true; sfx('goal'); render();
   var row = $('#goals .gr[data-r="' + e.r + '"]'); if (row) row.classList.add('count');
   UI.capB = ''; UI.cap = 'Round ' + (e.r + 1) + ' is over. ' + PP.GOL[res.gid].n + ': ' + cnt + '.'; drawLine();
   return wait(aMs(2200)).then(function () {
@@ -155,7 +155,7 @@ function goalStep(e, A) {
   });
 }
 function roundStep(e, A) {   // the other cubes come home, one fewer than before; new birds are laid out
-  var f = [], n = G.cubes[e.r];
+  var f = [], n = G.cubes[e.r]; UI.counting = false;
   A.pl.forEach(function (p, s) { if (!p.auto) p.spent.forEach(function (k, h) { for (var i = 0; i < Math.min(k, 4); i++) f.push({ from: h === 3 ? { k: 'phead', seat: s } : { k: 'head', seat: s, h: h }, to: { k: 'heap', seat: s }, html: cube(s), w: isPhone() ? 24 : 38 }); }); });
   UI.capB = ''; UI.cap = 'Round ' + (e.r + 1) + ': the cubes come back, one stays on the goal. You have ' + n + ' turns.'; drawLine(); sfx('goal');
   return flyAll(f, 900).then(function () { show(e.s); bump('#heap'); return wait(aMs(2000)); }).then(function () { UI.need = null; });
@@ -178,11 +178,11 @@ function apply(m, s) {
   if (!r.ok) { toast('Not allowed: ' + r.err); render(); return false; }
   var fx = G.fx.slice(), ended = G.turn !== turn || G.phase === 'over'; G.fx = [];
   if (hum) { if (was && G.rng === rng && G.deck.length === dk && G.bdeck.length === bk) UI.undo.push(was); else UI.undo = []; }   // what was hidden is seen, or dice are thrown: no way back
-  UI.mover = s; UI.sel = null; UI.tabOver = 0;
+  UI.mover = s; UI.sel = null; $$('.tip').forEach(dropEl);
   if (A.phase === 'setup') { UI.cube = null; save(); render(); pump(); return true; }
   if (!hum && UI.last && UI.last.seat === s) UI.last.parts.push({ A: A, fx: fx, ended: ended });
   UI.busy = true; UI.V = UI.fast ? null : A; save(); render();
-  playSteps(fx, A, s, ended).then(function () { UI.V = null; UI.busy = false; UI.cap = null; UI.need = null; if (ended) UI.cube = null; render(); pump(); });
+  playSteps(fx, A, s, ended).then(function () { UI.V = null; UI.busy = false; UI.cap = null; UI.need = null; UI.counting = false; if (ended) UI.cube = null; render(); pump(); });
   return true;
 }
 function undoMove() {
@@ -226,19 +226,19 @@ function pump() {
 function newTurn(s) {
   var mine = UI.mover != null && isHuman(UI.mover) && UI.mover !== s, go1 = function () {
     UI.handing = false; UI.turnKey = G.turn; UI.cap = null; UI.undo = []; UI.busy = false;
-    if (isHuman(s)) { UI.speed = 1; UI.rvOn = false; UI.tab = null; markRival(); if (humans().length === 1 || s === UI.view) { render(); try { coachTurn(); } catch (e) { } } pump(); return; }
+    if (isHuman(s)) { UI.speed = 1; UI.rvOn = false; UI.tab = null; UI.score0 = PP.scoreOf(G, s).total; markRival(); if (humans().length === 1 || s === UI.view) { render(); try { coachTurn(); } catch (e) { } } pump(); return; }
     if (UI.fast) { pump(); return; }
     UI.last = { seat: s, parts: [], A: snap(G) }; UI.rvOn = true; UI.rv = s; UI.mark = {}; UI.rvcap[s] = G.pl[s].name + "'s turn."; UI.busy = true; render(); wait(aMs(700)).then(function () { UI.busy = false; pump(); });
   };
   if (!mine || UI.fast) { go1(); return; }
-  UI.busy = true; UI.handing = true; UI.cap = isHuman(s) ? 'Your turn is done.' : 'Done. Now ' + G.pl[s].name + ' plays.'; UI.capB = UI.undo.length ? aBtn('undo', 'Undo') : ''; render();
+  UI.busy = true; UI.handing = true; var got = PP.scoreOf(G, UI.view).total - (UI.score0 || 0); UI.cap = (got > 0 ? 'You made ' + pl(got, 'point') + '. ' : 'Done. ') + (isHuman(s) ? '' : 'Now ' + G.pl[s].name + ' plays.'); UI.capB = UI.undo.length ? aBtn('undo', 'Undo') : ''; render();
   wait(aMs(UI.undo.length ? 1500 : 500)).then(go1);
 }
 function markRival() {
   UI.mark = {}; var L = UI.last; if (!L || !L.A) return; var s = L.seat, m = UI.mark[s] = {}, old = {};
   L.A.pl[s].board.forEach(function (r) { r.forEach(function (x) { old[x.id] = JSON.stringify(x); }); });
   G.pl[s].board.forEach(function (r, h) { r.forEach(function (x, c) { if (old[x.id] !== JSON.stringify({ id: x.id, eggs: x.eggs, cache: x.cache, tuck: x.tuck }) && !(old[x.id] && JSON.parse(old[x.id]).eggs === x.eggs && JSON.parse(old[x.id]).cache === x.cache && JSON.parse(old[x.id]).tuck === x.tuck)) m[h + ':' + c] = 1; }); });
-  var gain = PP.scoreOf(G, s).total - L.A.pl[s].score.total; if (gain) UI.rvcap[s] = (UI.rvcap[s] || '').replace(/ \([+-]?\d+ points?\)$/, '') + ' (' + (gain > 0 ? '+' : '') + pl(gain, 'point') + ')';
+  var gain = PP.scoreOf(G, s).total - L.A.pl[s].score.total; if (gain && !/point/.test(UI.rvcap[s] || '')) UI.rvcap[s] = (UI.rvcap[s] || '').replace(/ \([+-]?\d+ points?\)$/, '') + ' (' + (gain > 0 ? '+' : '') + pl(gain, 'point') + ')';
 }
 function askPass(s, then) {
   UI.passing = true; var el = $('#pass'); UI.sel = null;
@@ -256,7 +256,7 @@ function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } 
 function loadSave() { try { var s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return s && s.G && s.G.phase !== 'over' && !s.camp ? s : null; } catch (e) { return null; } }
 function stopTimers() {
   UI.tok++; UI.timers.forEach(clearTimeout); clearTimeout(UI.pumpT); $$('.fly,.pwb,.tip,.nopefx,.aimtag').forEach(dropEl);
-  Object.assign(UI, { timers: [], wake: null, busy: false, handing: false, V: null, cube: null, sel: null, gsDie: null, eggAll: false, undo: [], last: null, mark: {}, rvcap: {}, rvOn: false, need: null, cap: null, turnKey: null, mover: null, speed: 1, passing: false, tab: null });
+  Object.assign(UI, { timers: [], wake: null, busy: false, handing: false, V: null, cube: null, sel: null, gsDie: null, eggAll: false, undo: [], last: null, mark: {}, rvcap: {}, rvOn: false, need: null, counting: false, cap: null, turnKey: null, mover: null, speed: 1, passing: false, tab: null });
 }
 function hideScreens() { ['title', 'setup', 'result', 'pass', 'pop'].forEach(function (id) { $('#' + id).hidden = true; }); try { GX.close(); } catch (e) { } }
 // o: {seats:[{name, kind, lvl, face}], mode, seed, twist, camp, hands, goals, first, prep, hold: the first turn waits}
@@ -271,7 +271,7 @@ function startGame(o) {
 function resume(s) {
   stopTimers(); G = s.G; UI.mode = s.mode === 'first' ? 'first' : s.mode || 'vs'; UI.camp = null; UI.view = Math.max(0, humans()[0] || 0); UI.ord = s.ord || {}; UI.cube = s.cube || null; UI.dice = []; UI.rv = null; UI.told = s.told || null;
   G.pl.forEach(function (p) { if (!p.spent) p.spent = [0, 0, 0, Math.max(0, (G.cubes[G.round] || 0) - p.cubes)]; }); G.fx = [];
-  hideScreens(); if (G.phase === 'play') UI.turnKey = G.turn; render(); musicSync(); pump();
+  hideScreens(); if (G.phase === 'play') { UI.turnKey = G.turn; UI.score0 = PP.scoreOf(G, UI.view).total; } render(); musicSync(); pump();
 }
 // the shared Menu's section chips only scroll: mark the chosen one so the tap shows
 document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.gx-set-nav .gx-chip'); if (!c) return; $$('.gx-set-nav .gx-chip').forEach(function (x) { if (x !== c) x.removeAttribute('data-on'); }); c.setAttribute('data-on', ''); }, true);
