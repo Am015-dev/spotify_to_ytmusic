@@ -140,33 +140,29 @@ function mphHTML(){const mp=UI.mph;if(!mp||G&&G.over&&!UI.busy)return '';
   <div class="scale" aria-label="Leviathans wake on a total of 6, 7 or 8">${sc.join('')}</div>
   ${shown.length?`<ol class="mlines">${shown.map((l,i)=>`<li class="${i===shown.length-1&&UI.mphLive?'now':''}${l.bad?' bad':''}">${l.plain?'':`<b data-mon="${l.id}">${esc(l.nm)}</b> `}${esc(l.txt)}</li>`).join('')}</ol>`:''}</div>`}
 // ---------- the overlay descriptors ----------
-function ovUpdate(){if(!G||!UI.started||!kitOk()){ovApply([]);return}const D=[];const busy=UI.busy;const me=youSeat();const d=sideToAct();const myTurn=!busy&&!G.over&&d>=0&&G.seats[d].human&&!mustPass(d);
+function ovUpdate(){if(!G||!UI.started||!kitOk()){TWLOOK.arrow(null);ovApply([]);return}const D=[];const busy=UI.busy;const me=youSeat();const d=sideToAct();const myTurn=!busy&&!G.over&&d>=0&&G.seats[d].human&&!mustPass(d);
   const near=new Set();let dq=null;if(G.q&&G.q.kind==='doom'&&G.q.ctx&&G.q.ctx.cause&&G.q.ctx.cause.id!=null&&G.q.who===me)dq=G.q.ctx.cause.id;if(myTurn&&G.phase==='play'){const S=G.ships[d];if(S&&S.x!=null)for(const id of adjMons(G,S))near.add(id)}
   for(const k in KS.mons){const a=k.split(',').map(Number),id=+KS.mons[k].split(':')[0];D.push({k:'tag',id:'m'+id,wx:a[0]-BC,wy:.95,wz:a[1]-BC,t:levName(id),cls:'mon'+(UI.hiMon===id||UI.hov===id||dq===id?' hi':'')+(near.has(id)?' near':''),mon:id})}
   for(const k in KS.mael){const a=k.split(',').map(Number);D.push({k:'tag',id:'ma'+k,wx:a[0]-BC,wy:.5,wz:a[1]-BC,t:'Maelstrom',cls:'piece mael'})}
   for(const k in KS.gates){const a=k.split(',').map(Number);D.push({k:'tag',id:'g'+k,wx:a[0]-BC,wy:.55,wz:a[1]-BC,t:'Rift Gate',cls:'piece gate'})}
   if(KS.wave&&G.wave){const w=G.wave;D.push({k:'tag',id:'wv',wx:w.x-BC,wy:.55,wz:w.y-BC,t:`Rogue Wave: ${(w.r&1)?'column '+(w.x+1):'row '+(w.y+1)}, strength ${waveStr()}`,cls:'piece wave'})}
-  // each junk carries its captain's token, also while it sails (ovPos follows the piece itself)
-  for(const id in KS.ships){const i=+id.slice(1);D.push({k:'tok',id:'t'+i,ship:id,ci:colIx(i),me:i===me&&!hotSeat(),wx:0,wz:0})}
   if(UI.focus)D.push({k:'ring',id:'fx',wx:UI.focus[0]-BC,wz:UI.focus[1]-BC});
   if(!busy)for(const s of G.ships){const p=shipPos(s);if(!p)continue;const w=p.port!=null?pw(p.c,p.r,p.port):sqW(p.c,p.r);const mine=s.i===me&&me>=0;
-    if(mine&&myTurn&&G.phase==='play'&&!UI.route)D.push({k:'ring',id:'r'+s.i,wx:w[0],wz:w[1]})}
+}
   if(myTurn&&G.phase==='setup'&&!G.q){const info=startInfo(d);let bm=null;if(UI.tut){if(!UI.tutBest||UI.tutBest.g!==G.sp){let m=null;try{m=aiMove(d,'hard')}catch(e){}UI.tutBest={g:G.sp,m}}bm=typeof TS!=='undefined'&&TS.on&&TS.myStart?TS.myStart:UI.tutBest.m}
     for(const o of info){const best=!!(bm&&bm.x===o.m.x&&bm.y===o.m.y&&bm.e===o.m.e);D.push({k:'pip',id:'p'+o.m.x+o.m.y+o.m.e+(bm?(best?'b':'d'):''),wx:o.w[0],wz:o.w[1],t:o.lab,best,dim:!!bm&&!best,pk:!UI.tut||!!(PH.on&&PH.pop!=='start'&&typeof TUTG!=='undefined'&&TUTG.cur&&TUTG.cur.id==='mark'),mx:o.m.x,my:o.m.y,me:o.m.e})}
     // phone: the two marks of an edge square sat 16 px apart (overlapping 18 px targets). They stay as gold dots; ONE 44 px target per square opens "Start here?" (lists both marks)
     if(PH.on){const Q={};for(const t of D){if(t.k!=='pip')continue;const k=t.mx+','+t.my;const q=Q[k]=Q[k]||{pk:false,best:false,me:t.me,t:[]};q.t.push(t.t);if(t.pk&&!q.pk){q.pk=true;q.me=t.me}q.best=q.best||t.best;t.pk=false;t.id+='v'}
       for(const k in Q){const q=Q[k];if(!q.pk)continue;const a=k.split(',').map(Number),w=sqW(a[0],a[1]);D.push({k:'pip',sq:1,id:'q'+k+(q.best?'b':''),wx:w[0],wz:w[1],t:q.t.join(' / '),best:q.best,pk:true,mx:a[0],my:a[1],me:q.me})}}}
-  if(UI.route&&!busy)D.push({k:'route',id:'rt',pts:UI.route.pts,bad:UI.route.bad,stop:UI.route.stop,label:UI.route.label});
-  if(UI.arrow)D.push({k:'arrow',id:'ar',a:UI.arrow.a,b:UI.arrow.b});
+  TWLOOK.arrow(UI.arrow);
   for(const m of UI.marks||[])D.push({k:'mark',id:'mk'+m.id+m.seat,wx:m.at[0],wz:m.at[1],t:nm(m.seat)+' sunk'});
-  if(PH.on&&PH.pop==='info'){const I=phInfoData(PH.pd);if(I&&I.at)D.push({k:'ring',id:'ri',wx:I.at[0]-BC,wz:I.at[1]-BC})}
-  if(PH.on&&PH.pop==='start'&&PH.pd)D.push({k:'ring',id:'rs',wx:PH.pd.x-BC,wz:PH.pd.y-BC})
+  if(PH.pop==='info'){const I=phInfoData(PH.pd);if(I&&I.at)D.push({k:'ring',id:'ri',wx:I.at[0]-BC,wz:I.at[1]-BC})}
   {const seen={};for(const t of D){if(t.k!=='tag')continue;const k=t.wx.toFixed(1)+','+t.wz.toFixed(1);const n=seen[k]=(seen[k]||0)+1;if(n>1)t.wy+=.28*(n-1)}}
   ovApply(D)}
 function ovApply(D){const sig=JSON.stringify(D);if(sig===OV.sig&&OV.items.length===D.length)return;OV.sig=sig;OV.descs=D;const root=$('#ov');if(!root)return;
   root.innerHTML='<svg id="ovsvg" width="100%" height="100%"></svg>';const svg=root.firstChild;OV.items=[];
   for(const ds of D){const it={ds};
-    if(ds.k==='route'||ds.k==='arrow'){const ns='http://www.w3.org/2000/svg';const g=document.createElementNS(ns,'g');g.setAttribute('class',ds.k==='route'?'rtg'+(ds.bad?' bad':''):'arg');
+    if(ds.k==='route'){const ns='http://www.w3.org/2000/svg';const g=document.createElementNS(ns,'g');g.setAttribute('class',ds.k==='route'?'rtg'+(ds.bad?' bad':''):'arg');
       const a=document.createElementNS(ns,'polyline'),b=document.createElementNS(ns,'polyline');a.setAttribute('class','out');b.setAttribute('class','ln');g.append(a,b);svg.appendChild(g);it.poly=[a,b];
       if(ds.k==='route'){const f=document.createElement('div');f.className='ostop'+(ds.bad?' bad':'');f.innerHTML=`<i></i><span>${esc(ds.label)}</span>`;root.appendChild(f);it.el=f;
         const s=document.createElement('div');s.className='ostart';s.innerHTML='<span>start</span>';root.appendChild(s);it.el2=s}
@@ -186,7 +182,7 @@ function ovPos(force){const root=$('#ov');if(!root||!OV.items.length)return;cons
   for(const it of OV.items){const ds=it.ds;
     if(it.poly){const pts=ds.k==='route'?ds.pts:[ds.a,ds.b];const pp=pts.map(q=>P(q[0],.06,q[1]));if(pp.some(x=>!x))continue;const s=pp.map(x=>x[0].toFixed(1)+','+x[1].toFixed(1)).join(' ');it.poly[0].setAttribute('points',s);it.poly[1].setAttribute('points',s);
       if(ds.k==='route'){const e=pp[pp.length-1];tfm(it.el,e);tfm(it.el2,pp[0]);ovRouteLabels(it,root)}
-      else{const a=pp[pp.length-2]||pp[0],b=pp[pp.length-1];const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const L=14,W=8;const h=[[b[0],b[1]],[b[0]-L*Math.cos(ang)+W*Math.sin(ang),b[1]-L*Math.sin(ang)-W*Math.cos(ang)],[b[0]-L*Math.cos(ang)-W*Math.sin(ang),b[1]-L*Math.sin(ang)+W*Math.cos(ang)]];it.head.setAttribute('points',h.map(x=>x.join(',')).join(' '))}}
+      else{const a=pp[pp.length-2]||pp[0],b=pp[pp.length-1];const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const L=30,W=17;const h=[[b[0],b[1]],[b[0]-L*Math.cos(ang)+W*Math.sin(ang),b[1]-L*Math.sin(ang)-W*Math.cos(ang)],[b[0]-L*Math.cos(ang)-W*Math.sin(ang),b[1]-L*Math.sin(ang)+W*Math.cos(ang)]];it.head.setAttribute('points',h.map(x=>x.join(',')).join(' '))}}
     else if(ds.ship){const s=TWKit._S&&TWKit._S.ships[ds.ship];const q=s&&s.alive!==false&&!(s.sink>.4)?P(s.x,.05,s.z):null;tfm(it.el,q);if(q)it.el.classList.toggle('lf',q[0]>root.clientWidth-76)}
     else{tfm(it.el,P(ds.wx,ds.wy||.05,ds.wz));
       // phone start-square target: 44 px across the edge, along the edge the square's real pitch minus a 4 px gap (never wider than 44, never overlapping)

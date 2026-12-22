@@ -17,7 +17,7 @@
     try { GX.close(); } catch (e) { }
     var s = defaultSetup(); s.mode = 'me'; s.np = 2; s.variant = null; s.noMon = false; s.exp = { rift: 0, wave: 0, maelstrom: 0, cannon: 0 };
     s.seats.forEach(function (x, i) { x.h = i === 0; x.lv = 'normal'; });
-    AIDELAY = 60; startGame(JSON.parse(JSON.stringify(s))); try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
+    AIDELAY = 60; UI.autoRoll = true; startGame(JSON.parse(JSON.stringify(s))); try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
     return GXS.wait(function () { return G && G.phase === 'setup' && !UI.busy && sideToAct() === 0; }, 15000).then(function () { return idle(600); }).then(function () {
       var si = startInfo(0); act(si[Math.floor(si.length / 2)].m, 0);
       return GXS.wait(function () {
