@@ -30,7 +30,7 @@ Every card and company has its own drawn picture (221 scenes from 149 motifs, sr
 Squint test: planet, sun, landscape and hand read as a place. The boards of the laptop now stand on posts in the ground and the phone's stores lie in heaps; blurred, the boards are still the darkest, squarest part. Compared with a saved picture of the crown-city-smash journey map (its build needs a package that is missing here).
 
 ## D. A stranger learns it: built, not tried by a stranger
-One real game in four stages (src/first.js), free choice, each rule said once when it matters, an idea after 10 seconds. The ten puzzles and the story puzzles are deleted, so there is
+One real game in four stages (src/first.js), free choice, each rule said once when it matters, an idea after 10 seconds. The whole table is open from the first second; a stage only decides what is explained, and the aim is the first line. The ten puzzles and the story puzzles are deleted, so there is
 no "Practise one rule" list (playbook 2.10).
 
 ## E. It works
@@ -41,6 +41,9 @@ Rival's move rests 1.5 s, planet never changes size, same title three times, Con
 Title: "First game: Learn while you play, in 4 stages" and "Play: The full game, 1 to 5 players", both from the first visit; Play is lit once the first game was started.
 By taps, own choices, against Normal: laptop 2048x1085 one game to its end (12 generations, 96 to 81 before the last planting), phone 402x724 two generations and most of the third.
 Found and fixed: points badge over the name on 22 cards (laptop), "has 0, then 0" where credit production goes to -1, the phone's line squeezed by "Show again", "to 8" cut off at the end.
+
+## 22 Dec, publish round
+See REVIEWS/publish/ochre-horizon.md.
 
 ## Not done, not looked at
 - The 208 cards and 12 companies were not rebuilt one for one from the published list (decision and reason in rules-notes.md).

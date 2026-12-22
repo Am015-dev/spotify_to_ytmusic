@@ -10,14 +10,14 @@ var FG = {
   end: [null,
     ['Your company earns', function (e) { return 'Each harvest now brings you <b>' + e + ' credits</b>. The brown boxes on your cards made it grow.'; }, 'Now explained: the planet. Raise its warmth, air and seas, and put tiles on it.'],
     ['The planet changes', function () { var a = OH.score(0).total, b = OH.score(1).total; return 'You have <b>' + a + ' points</b>, your rival ' + b + '. ' + (a >= b ? 'Every step you raised counts as a point and as income.' : 'Each step you raise is a point and income: that is how to catch up.'); }, 'Now explained: five goals, five prizes, and actions on your cards.'],
-    ['Now the whole game', function () { var a = OH.score(0).total, b = OH.score(1).total; return 'You ' + a + ', rival ' + b + '.'; }, 'Everything is on the table now. The game ends when the planet has 8°, 14 % oxygen and 9 oceans. Most points wins.']]
+    ['Now the whole game', function () { var a = OH.score(0).total, b = OH.score(1).total; return 'You ' + a + ', rival ' + b + '.'; }, 'You know every rule now. The game ends when the planet has 8°, 14 % oxygen and 9 oceans. Most points wins.']]
 };
 function fgStage() { return FG.stage[OH.G.gen] || 4; }
 function fgStart() {
   begin({ seed: 2212, players: 2, lv: 'easy' }); RUN++; UI.busy = false; var G = OH.G, all = [], P = G.pl;
   P.forEach(function (p) { G.deck = G.deck.concat(p.offer.cards); }); [FG.cards, FG.rival.cards].concat(FG.next).forEach(function (l) { all = all.concat(l); }); G.deck = G.deck.filter(function (id) { return all.indexOf(id) < 0; });
   FG.next.slice().reverse().forEach(function (l) { G.deck = G.deck.concat(l.slice().reverse()); });
-  P[0].offer = { corps: FG.corps.slice(), cards: FG.cards.slice() }; P[1].offer = { corps: [FG.rival.corp], cards: FG.rival.cards.slice() }; P[1].plan = 'green'; UI.fg = 1; UI.seen = {}; UI.last = { players: 2, lv: 'easy' }; LS.set('oh3_first', 1); next();
+  P[0].offer = { corps: FG.corps.slice(), cards: FG.cards.slice() }; P[1].offer = { corps: [FG.rival.corp], cards: FG.rival.cards.slice() }; P[1].plan = 'green'; UI.fg = 1; UI.seen = {}; UI.last = { first: 1 }; LS.set('oh3_first', 1); next();
 }
 // a rule is told once, the first time it matters
 function once(k, t) { if (UI.seen[k]) return null; UI.seen[k] = OH.G.gen * 10 + OH.G.acts + 1; UI.tell = k; return t; }
