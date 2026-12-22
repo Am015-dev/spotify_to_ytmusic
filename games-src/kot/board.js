@@ -40,8 +40,8 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   if(!humanTurn()){if(NET.on&&G.pl[G.active].human)return `${mname(p)}’s turn`;return `${mname(p)}’s turn`}
   if(G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;
     if(G.rolls<=0||!nk)return 'No rolls left: tap SMASH';
-    if(!G.dice.some(d=>d.k))return phOn()?'Keep dice, then Roll':'Keep dice, then Reroll';
-    return `${phOn()?'Roll':'Reroll'} ${nk} more, or SMASH`}
+    if(!G.dice.some(d=>d.k))return 'Keep dice, then Roll';
+    return `Roll ${nk} more, or SMASH`}
   if(G.phase==='buy'&&!G.bug&&p.vp>=GOAL())return GOAL()+'★ reached: End turn to win';
   if(G.phase==='buy'){if(BF.sel>=0&&G.market[BF.sel]!==undefined&&!canBuy(p,BF.sel))return whyNot(p,G.market[BF.sel])||'Can’t buy this one';
     const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read it':noBuyLine(p)}
@@ -56,7 +56,7 @@ function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!
 function bfFlash(t,ms){if(!document.documentElement.classList.contains('pp-hints')||(G&&G.tut))return;ms=Math.max(ms||0,4000+String(t).split(/\s+/).length*100);BF.flash={t,until:bfNow()+ms};bfLine();clearTimeout(BF.flashT);BF.flashT=setTimeout(bfLine,ms+20)}
 // ---- what the dice would do, shown on the board ----
 function bfMarks(){const el=$bf('bmarks');if(!el)return;
-  const br0=el.getBoundingClientRect(),me=meSeat(),tags=[];const tag=(i,cls,t)=>{const xy=bfMonXY(i,cls==='you'?.3:5);if(xy)tags.push(`<b class="bm ${cls}" style="left:${Math.round(xy.x-br0.left)}px;top:${Math.round(xy.y-br0.top)}px">${t}</b>`)};
+  const br0=el.getBoundingClientRect(),me=meSeat(),tags=[];const tag=(i,cls,t)=>{const xy=bfMonXY(i,.3);if(xy)tags.push(`<b class="bm ${cls}" style="left:${Math.round(xy.x-br0.left)}px;top:${Math.round(xy.y-br0.top)}px">${t}</b>`)};
   if(G&&!G.winner&&!UI.intro){if(me>=0&&G.pl[me].alive)tag(me,'you','You');if(UI.wait)tag(G.active,'who','▼ '+esc(mname(cur())))}
   const mine=tags.join('');
   if(!G||G.winner||G.phase!=='roll'||!G.dice.length||UI.intro||(BF.spin&&bfNow()<BF.spin.end)){if(BF.marks!==mine){el.innerHTML=mine;BF.marks=mine}return}

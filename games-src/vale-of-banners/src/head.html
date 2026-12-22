@@ -223,7 +223,7 @@ html body .gx-bar .gxst-q{width:auto;flex:0 0 auto;padding:0 16px;border-radius:
 body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a}
 .gx-board,.gx-dock{background-color:var(--wood);color:var(--ink)}
 .gx-board[data-art]{background-size:cover}
-@media (min-width:1000px){.stgoods .crate+.crate{margin-left:4px}.gx-board[data-art]{background-image:none!important}.gxst-card.vbnoarrow::before{display:none}}
+@media (min-width:1000px){.stgoods .crate+.crate{margin-left:4px}.gxst-card.vbnoarrow::before{display:none}}
 .vbpoint{outline:4px solid #e8a800;outline-offset:3px;border-radius:8px}
 .hx[data-art="tile-bld-tower"]::after{content:'🔥';position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:calc(var(--hex,48px) * .34);line-height:1;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:130;max-width:min(92vw,460px);background:#2a2014;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;font-size:16px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
@@ -231,6 +231,18 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a}
 #opp{position:absolute}
 #tt{display:flex;align-items:center;gap:8px;height:100%;box-sizing:border-box;padding:0 8px;border-radius:8px;background:#f3e6c6;color:var(--ink);font-size:16px;white-space:nowrap}
 #tt::before{content:'';flex:0 0 14px;height:22px;background:var(--sc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+#tt.mine{background:#ffd23a;color:#1d140a}
+/* no dark painting round the boards, on any size */
+.gx-board[data-art]{background-image:none!important}
+/* laptop: the lesson list opens centred and large, the page behind dimmed */
+@media (min-width:900px) and (min-height:600px){
+html body .gxst-card.gxst-picker{left:50%!important;top:50%!important;bottom:auto!important;height:auto!important;max-height:94vh!important;transform:translate(-50%,-50%);width:min(860px,90vw)!important;font-size:20px;box-shadow:0 0 0 100vmax rgba(40,26,10,.6),0 12px 40px rgba(0,0,0,.4)}
+html body .gxst-card.gxst-picker .gxst-list{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:8px 16px;max-height:none;margin:8px 16px 18px}
+html body .gxst-card.gxst-picker .gxst-pick{min-height:60px;font-size:20px}
+html body .gxst-card.gxst-picker .gxst-hd b{font-size:22px}
+html body .gxst-card.gxst-picker .gxst-say{font-size:18px}
+html body .gxst-card.gxst-picker .gxst-n{width:34px;height:34px;font-size:17px}
+}
 #tt b{overflow:hidden;text-overflow:ellipsis}#tt span{margin-left:auto}
 /* pieces: hex tiles with their name under them, never over the picture */
 .hx{width:var(--hex);height:calc(var(--hex) * 1.1547);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;position:relative;cursor:inherit;color:#2a2014;line-height:1;background-size:cover;background-position:center;flex:none}

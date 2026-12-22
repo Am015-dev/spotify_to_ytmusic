@@ -297,16 +297,16 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
 | redline-rally | 8 8 7 8 4 6 | 8 8 7 8 4 5 | owner NO (22 Dec, 4th): "a spreadsheet"; look redesign in work (feel and layout scores corrected) |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
-| hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
-| stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
+| hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
+| stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
 | kaiten-kitchen | 5 8 6 8 7 8 | 5 8 6 8 6 5 | lesson is 27 forced taps: staged first game in work |
 | tidewake | 6 7 8 8 8 8 | 6 7 8 8 8 8 | new look and journey; owner's retest; "Safest" button plays the game, lessons: in work |
 | wildmark | 6 8 8 8 8 7 | 6 8 8 8 8 8 | matches Meadowfold; tray tiles shrink late on the phone: in work |
-| wickdeep | 5 7 6 7 8 7 | 5 7 6 7 8 7 | first room is six taps without a decision: in work |
-| wildhaven | 7 6 7 5 6 7 | 7 6 6 5 6 6 | round 2 |
-| doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | five expansions in; portal texts, cut powers: in work |
-| emberclimb | 4 7 7 7 7 7 | 4 7 7 7 6 6 | round 2 |
-| nebula-aces | 6 6 5 5 6 6 | 6 6 5 5 6 5 | ships cannot be seen, camera moves by itself: in work |
+| wickdeep | **8 8 8 7 8 7** | **8 8 8 8 8 7** | real small fights; campaign start on the laptop fixed; rules audit first |
+| wildhaven | 6 6 7 7 6 7 | 5 6 7 7 6 7 | half the table shown, the break is not announced, lesson hangs; rules audit first |
+| doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | gate A: all five sets at the published number, counted in a real game (632 cards + 20 dungeons); on by default; needs a new review |
+| emberclimb | 7 7 8 6 6 7 | 7 7 8 7 6 6 | a computer game, not a table; damage without a reason; rules audit first |
+| nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12 |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
@@ -318,6 +318,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | vinegrave | 5 3 7 7 5 7 | 5 3 7 8 5 8 | owner NO (22 Dec, 2nd): no aim, no strategy, not the real rules (our scores were wrong and are corrected); real rules + strategy in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
+| ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work |
 | hoardbreakers | - | - | NEW (owner, 22 Dec): co-op dungeon adventure, brief in hoardbreakers/BRIEF.md; slice in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
