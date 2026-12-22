@@ -11,5 +11,5 @@ const want=SEL==='all'?CH.map((_,i)=>i):SEL.split(',').flatMap(x=>{const k=CH.fi
 const jobs=[];for(let g=0;g<+N;g++)for(const i of want)jobs.push({i,g});
 const R=CH.map(()=>({w:0,n:0,r:[],e:[]}));let left=jobs.length;
 const end=()=>{let bad=0;for(const i of want){const c=CH[i],q=R[i];q.r.sort((a,b)=>a-b);bad+=q.e.length;console.log(`${String(i+1).padStart(2)} ${c.id.padEnd(4)}${c.boss?'BOSS ':'     '}${c.title.padEnd(24)} ${c.opponent.aiLevel.padEnd(7)} win ${String(Math.round(100*q.w/(q.n||1))).padStart(3)} %  rounds ${q.r[q.r.length>>1]}  games ${q.n}${q.e.length?'  ERRORS '+q.e.length+' '+q.e[0]:''}`)}process.exit(bad?1:0)};
-for(let k=0;k<Math.min(os.cpus().length,jobs.length);k++){const p=cp.fork(__filename,process.argv.slice(2));const next=()=>{const j=jobs.shift();if(j)p.send(j);else p.disconnect()};
+for(let k=0;k<Math.min(os.cpus().length,jobs.length);k++){const p=cp.fork(__filename,process.argv.slice(2),{execArgv:['--stack-size=6500']})/* without animation a long battle is one deep call */;const next=()=>{const j=jobs.shift();if(j)p.send(j);else p.disconnect()};
   p.on('message',r=>{const q=R[r.i];if(r.err)q.e.push(r.err);else{q.n++;q.w+=r.won?1:0;q.r.push(r.rounds)}next();if(!--left)end()});next()}

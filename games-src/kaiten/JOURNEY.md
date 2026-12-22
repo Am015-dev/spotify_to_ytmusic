@@ -26,11 +26,11 @@ Twist 1, stop 10: everybody in town has the same note. Twist 2, stop 16: every n
 1 Lantern Street, late sun · 2 The Harbour, sunset · 3 The Night Market · 4 The Hill, first light. The road is the belt. My restaurant stands at its start and gets one thing per stop won.
 
 ## The stops
-Win rates in %, 200 games per stop and level, `node game/campsim.js 200`. The player is a sensible beginner: a good pick in 7 of 10 turns, a quick greedy one in the other 3.
+Win rates in %, 200 games per stop and level (300 give the same within 3), `node game/campsim.js 200`. The player is a sensible beginner: a good pick in 7 of 10 turns, a quick greedy one in the other 3.
 | Stop | Title | Rival | The one new thing | My restaurant gets | Easy | Medium | Hard |
 |---|---|---|---|---|---|---|---|
 | 1 | The First Suspect | Pip | Take one plate, pass the rest on. Three rounds. | A crate: your second seat | 96 | 85 | 72 |
-| 2 | A List of Three | Auntie Suzu | Three Fish Slices make 10 points. One or two make nothing. | A curtain for your door | 95 | 85 | 61 |
+| 2 | A List of Three | Auntie Suzu | Three Fish Slices make 10 points. One or two make nothing. | A curtain for your door | 95 | 83 | 61 |
 | 3 | Mayor Falls | Kofi, 3 at the table | The roll race: most roll icons score 6, second most 3. | The old bus bell | 97 | 80 | 66 |
 | 4 | Angry Ice Cream | Pip | Fire Paste triples the next nigiri you put on it. | A red lantern | 89 | 81 | 68 |
 | 5 boss | Race Day | Kofi | Today the roll race pays 10 and 5, for everybody. | A bus bench | 86 | 70 | 58 |
@@ -40,13 +40,13 @@ Win rates in %, 200 games per stop and level, `node game/campsim.js 200`. The pl
 | 9 | Kindly Tell That Man | Odile, 4 at the table | Four at the table, eight plates each. | Lamps from the quay | 80 | 71 | 51 |
 | 10 boss | Double Dessert | Odile | Today the most Custard Cups score 12, for everybody. | A cake counter | 78 | 67 | 49 |
 | 11 | Better Notes | Kofi, 3 at the table | Kofi goes for every roll. Decide whether to race him. | A string of flags | 81 | 64 | 45 |
-| 12 | The Empty Table | Odile | You both also serve a third table. It counts for rolls and custard. | A table with a cloth | 77 | 60 | 55 |
-| 13 | Five at One Table | Taro, 5 at the table | Five at the table, seven plates each. A hand comes back once. | A longer belt | 76 | 63 | 46 |
+| 12 | The Empty Table | Odile | You both also serve a third table. It counts for rolls and custard. | A table with a cloth | 77 | 60 | 50 |
+| 13 | Five at One Table | Taro, 5 at the table | Five at the table, seven plates each. A hand comes back once. | A longer belt | 76 | 59 | 46 |
 | 14 | It Saves on Scissors | Auntie Suzu | Twin Sticks: on a later turn, take two plates at once. | A good teapot | 71 | 59 | 43 |
 | 15 boss | The Golden Plate | Taro | Taro plays better than anybody so far. | The Golden Plate | 69 | 55 | 37 |
-| 16 | Half a Hat | Auntie Suzu, 4 at the table | The knife takes one plate off every hand: seven each. | A pot of parsley | 68 | 60 | 45 |
-| 17 | The Rest of Never | Odile, 3 at the table | Two rivals who both go for the custard. | A flower box | 68 | 46 | 43 |
-| 18 | Uphill in Reverse | Kofi, 4 at the table | All day the hands go the other way. | A bus lamp | 66 | 50 | 42 |
+| 16 | Half a Hat | Auntie Suzu, 4 at the table | The knife takes one plate off every hand: seven each. | A pot of parsley | 68 | 53 | 45 |
+| 17 | The Rest of Never | Odile, 3 at the table | Two rivals who both go for the custard. | A flower box | 66 | 52 | 41 |
+| 18 | Uphill in Reverse | Kofi, 4 at the table | All day the hands go the other way. | A bus lamp | 67 | 50 | 42 |
 | 19 | One Seat | Taro, 4 at the table | All three play their best game yet. | A proper roof | 62 | 47 | 37 |
 | 20 boss | The Counter | Mr Ume | Here the Sun Nigiri counts 4, for everybody. | A name over your door | 61 | 41 | 28 |
 
