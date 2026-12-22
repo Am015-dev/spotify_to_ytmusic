@@ -37,3 +37,10 @@ No card in stages 1 to 3 can be built free by a link: the parent card is never i
 3. stake fence, remedy shop / *herbarium, *city wall, *star gazers / horse yard, barrack yard, chart room, scribe room / parade ground, herb garden, lookout, glass kiln, weights hall
    Both cities get 7 coins when stage 3 begins (the purse of a new game), so a sensible player can pay for two or more cards on about 9 of 10 turns
    (choice-test.js; before: 6 of 10). The two last cards are cheap on purpose.
+
+## The line, the comment, the rival (22 Dec)
+- After the rule texts the line gives one true reason per turn (first.js reasons(): war danger, pair, missing good, points for you or the rival, coins ...), never the same twice in a row (reason-test.js).
+- The comment after a weak move is about my own card only, is said before the rival moves, and never stands on my turn.
+- The rival's turn needs no tap; what he changed stays ringed until my move; "Show again" replays it. Menu > Rival's speed: Calm, Fast, Wait for my tap (tap-test.js).
+- One card, one face (face-test.js, needs the page of build-all.py). On a phone the city cards show picture and value; name and price are one tap away.
+- Laptop: both cities beside the pyramid, bonus tokens out, nothing changes size (laptop-test.js).

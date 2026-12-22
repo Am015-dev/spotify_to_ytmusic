@@ -96,7 +96,7 @@ var TT_FG = (function () {
   // true = the stage is over and its window is up; the old, empty table stays until "Go on"
   function stageEnd(skipped) {
     var G = U.G, s = st(); if (s > 3 || !(G.over || G.age > s)) return false;
-    U.disp = null; U.flips = null; U.sel = null; U.busy = true; U.hold = 'stage'; U.first.undo = []; U.first.sel = null;
+    U.disp = null; U.flips = null; U.sel = null; U.busy = true; U.hold = 'stage'; U.first.undo = []; U.first.sel = null; U.lastRival = []; U.marks = [];
     UI.cities(); UI.dock(); $('pyr').innerHTML = windowHtml(G, skipped); save(G); return true;
   }
   function next() {
