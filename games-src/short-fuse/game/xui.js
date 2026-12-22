@@ -9,3 +9,28 @@ function xBoxes(){return XBOX.filter(b=>b.jobs&&xOn(b.id)).map(b=>[b.jobs[0],b.j
 function xTitle(){const on=XBOX.filter(b=>xOn(b.id)).map(b=>b.nm);return on.length?`<p class="xon">Extras on: ${esc(on.join(', '))}</p>`:''}
 function xSwitches(){return `<h2>${ico('plus')} Extra boxes</h2><div class="xsw">${XBOX.map(b=>`<div class="xrow"><span><b>${esc(b.nm)}</b><small>${b.jobs.length>1?'Jobs '+b.jobs[0]+' to '+b.jobs[b.jobs.length-1]:'Job '+b.jobs[0]}</small></span><button class="btn small${xOn(b.id)?' on':''}" data-a="xbox" data-x="${b.id}" data-v="${xOn(b.id)?0:1}" role="switch" aria-checked="${xOn(b.id)}" aria-label="${esc(b.nm)}">${xOn(b.id)?'On':'Off'}</button></div>`).join('')}</div>`}
 function xToggle(id,v){const x=xGet(),b=XBOX.find(q=>q.id===id);if(+v)x[id]=+v;else delete x[id];lsSet(X_KEY,x);if(+v&&b.jobs){UI.setup.job=b.jobs[0]}fixSetup();sfx('select');renderStart()}
+// ---------- the pencil sheets (68-70): they lie on the table; when a choice is asked, the boxes themselves glow and are tapped ----------
+const X_ONSHEET={tickBox:1,drawLink:1};
+const X_MAP=[[0,0],[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[3,2],[2,2],[1,2],[0,2],[0,1],[1,1]];   // 70: column, row of each pair around the start (2,1)
+function xSheet(V){const S=shOf(V);if(!S)return '';const D=SHEETS[S.k],q=V.q&&V.q.who===V.seat&&V.q.opts&&X_ONSHEET[V.q.kind]&&!UI.brief?V.q:null;
+  const opt=r=>q?q.opts.findIndex(o=>o.d.r===r):-1;
+  const node=(r,cls,inner,label)=>{const i=opt(r);return i>=0?`<button class="${cls} glow" data-xq="${i}" aria-label="${esc(label)}">${inner}</button>`:`<span class="${cls}">${inner}</span>`};
+  const bx=(r,c,v,on)=>`<i class="xb${S.t[r][c]?' tk':on?' on':''}${v==='Y'?' y':''}">${v==='Y'?'Y':v}</i>`;let h='';
+  const pass=!q&&V.legal&&!UI.sel&&decider()===V.seat&&V.legal.other.some(m=>m.a==='cup');
+  const cups=n=>pass?`<button class="xcup glow" data-xcup aria-label="Take a break cup: pass and name who goes next">${X_CUP}<b>${n}</b></button>`:`<span class="xcup" title="Break cups">${X_CUP}<b>${n}</b></span>`;
+  if(S.k==='dialGrid')h=D.cells.map((p,r)=>{const f=D.fx[r],full=!S.t[r].includes(0);return node(r,'xp'+(full?' full':''),`<span>${p.map((v,c)=>bx(r,c,v,1)).join('')}</span><em class="${f>0?'dn':f<0?'up':''}">${f>0?'−1':f<0?'+1':'0'}</em>`,shLabel(S.k,r))}).join('');
+  else if(S.k==='leftRight')h=D.cells.map((p,r)=>{const nx=S.t[r].indexOf(0);return node(r,'xr'+(nx<0?' full':''),p.map((v,c)=>bx(r,c,v,c===nx)).join(''),shLabel(S.k,r))}).join('')+cups(S.cups);
+  else{const P=r=>[X_MAP[r][0]*20+10,X_MAP[r][1]*36+14];
+    h=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${S.link.map((l,r)=>{if(!l)return '';const [x,y]=P(r);return `<path d="M50 50L${x} ${y}" class="${S.t[r].includes(0)?'':'full'}"/>`}).join('')}</svg><span class="xst">Start</span>`+
+      D.cells.map((p,r)=>`<div class="xn" style="left:${P(r)[0]}%;top:${P(r)[1]}%">${node(r,'xp'+(S.t[r].includes(0)?'':' full')+(S.link[r]?' lk':''),p.map((v,c)=>bx(r,c,v,S.link[r])).join('')+(D.cup.includes(r)?X_CUP:D.bonus.includes(r)?'<u>+</u>':''),shLabel(S.k,r))}</div>`).join('')+`<div class="xcups">${cups(S.cups)}</div>`}
+  return `<div class="jc xs x-${S.k}${q?' ask':''}" ${q?'':'data-gx="missiond" role="button" tabindex="0"'} aria-label="The crew's sheet">${h}</div>`}
+const X_CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#fff" stroke="#1d1712" stroke-width="2"/><path d="M16 11h2.5a2.5 2.5 0 0 1 0 5H16M7 6c0-2 2-2 2-4M12 6c0-2 2-2 2-4" fill="none" stroke="#1d1712" stroke-width="2" stroke-linecap="round"/></svg>';
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#tb [data-xcup]');if(c&&UI.V.legal){e.stopPropagation();const ms=UI.V.legal.other.filter(m=>m.a==='cup');if(ms.length===1)act(ms[0],UI.V.seat);else if(ms.length)startChoose(ms,false);return}
+  const b=e.target.closest&&e.target.closest('#tb [data-xq]');if(!b||!UI.V||!UI.V.q)return;e.stopPropagation();sfx('select');answer(+b.dataset.xq)},true);
+// the job card in words
+function xNow(V){const S=shOf(V);if(!S)return [];const D=SHEETS[S.k],o=[],n=r=>D.cells[r].map(boxName).join(' and ');
+  if(S.k==='dialGrid')o.push(`The fuse started at ${S.start}. Full pairs: ${S.t.filter(t=>!t.includes(0)).length} of 13.`,`Burn a step: ${D.fx.map((f,r)=>f>0&&S.t[r].includes(0)?n(r):0).filter(Boolean).join('; ')||'none left'}.`,`Turn it back: ${D.fx.map((f,r)=>f<0&&S.t[r].includes(0)?n(r):0).filter(Boolean).join('; ')||'none left'}.`);
+  else{const v=NUMS.concat(['Y']).filter(x=>shOpen(S.k,S,x).length).map(boxName);o.push(`May be cut now: ${v.join(', ')||'nothing'}.`,`Break cups ready: ${S.cups}.`)}return o}
+// ---------- 71: the hearts, and a couple's years together ----------
+function xHeart(V,st){const h=V.ms.hearts;return h&&h.at[st.owner]===st.i?`<i class="hrt" title="${st.mine?'Your heart: your partner may point here':'The heart: you may point here'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.200 5.200 0 0 1 10-2 5.200 5.200 0 0 1 10 2c0 4-3 7.500-10 13z" fill="#e0315a" stroke="#1d1712" stroke-width="2"/></svg></i>`:''}
+function xYears(s){if(!hasRule(s.job,'hearts'))return '';const y=s.years||0;return `<div class="seg" role="group" aria-label="Years together"><span class="seglbl">Couple</span><button class="btn small" data-a="years" data-v="-1" aria-label="One year less"${y?'':' disabled'}>−</button><span class="xyr">${y?y+(y===1?' year':' years'):'No'}</span><button class="btn small" data-a="years" data-v="1" aria-label="One year more">+</button></div>`}

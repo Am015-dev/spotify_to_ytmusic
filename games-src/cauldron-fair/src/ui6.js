@@ -157,7 +157,7 @@ function bfGhostTarget() {
 }
 // ---------- rubies, on the same panel as the shop ----------
 const nextLabel = () => G.round >= LASTD() ? 'See final scores' : 'Start day ' + (G.round + 1);
-function rubyOpts(p) { const mx = Math.floor(p.rubies / D.rubySpend), out = []; for (let n = 0; n <= mx; n++) { out.push({ drop: n, flask: false }); if (!p.flask && n < mx) out.push({ drop: n, flask: true }); } return out; }
+function rubyOpts(p) { const mx = Math.floor(p.rubies / CF.rubyCost(p)), out = []; for (let n = 0; n <= mx; n++) { out.push({ drop: n, flask: false }); if (!p.flask && n < mx) out.push({ drop: n, flask: true }); } return out; }
 function rubyBest(p) { try { const g = JSON.parse(JSON.stringify(G)); g.players[p.seat].q = { h: 'ruby', d: {} }; const m = CF.AI.choose(g, p.seat, 'normal'); if (m && m.t === 'ruby') return { drop: m.drop, flask: !!m.flask }; } catch (e) { } return { drop: 0, flask: false }; }
 const rubyKey = o => o.drop + (o.flask ? 'f' : '');
 function rubyPick(p) { if (UI.rubyFor !== p.seat + ':' + G.round) { UI.rubyFor = p.seat + ':' + G.round; UI.rubySel = { drop: 0, flask: false }; UI.rubyBest = tutOn() ? '' : rubyKey(rubyBest(p)); } return UI.rubySel; }
@@ -180,6 +180,7 @@ function bfFly(fromR, toEl, key, size) {
   catch (x) { e.remove(); toEl.style.visibility = ''; }
 }
 function shopToggle(key) {
+  { const me = mineP(); if (me && me.q && me.q.h === 'shop' && me.q.d.one && UI.shopSel && UI.shopSel.indexOf(key) < 0) UI.shopSel = []; }   // one chip only: a new pick replaces the old one
   const c = key[0]; let sel = UI.shopSel.slice(); const i = sel.indexOf(key), adding = i < 0;
   const src = document.querySelector('#rs .tok[data-k="' + key + '"] svg'), fromR = src ? src.getBoundingClientRect() : null;
   if (i >= 0) sel.splice(i, 1); else { sel = sel.filter(k => k[0] !== c); sel.push(key); if (sel.length > 2) sel.shift(); }

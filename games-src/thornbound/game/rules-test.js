@@ -1,7 +1,7 @@
 // Rules tests for The Thornbound Throne engine. Run: node rules-test.js   (exit code 1 on any failure)
 // Every test builds a small scene (hands, regions, councils, Kingdom Cards...) with TB.test helpers, drives the engine by answering its
 // questions, and checks the result against the rules in rules-notes.md.
-require('./src/data.js');require('./src/engine.js');
+require('./src/data.js');require('./src/solo-data.js');require('./src/engine.js');require('./src/solo.js');
 const T=TB.test,I=TB.internal;
 const F=['nobility','clans','uprising','gathering'];
 const RUSE=0,TRADER=1,F1=2,F2=3,F3=4,F4=5,AGENT=6,CAV=7,WM=8,C6=9,C7=10,C8=11,C9=12,HEIR=13,A1=14,A2=15,A3=16,A4=17,HQ=18;

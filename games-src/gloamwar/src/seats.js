@@ -66,3 +66,12 @@ XBOX.oak.pages = [{ id: 'box-oak', title: 'Box: The old oak', blocks: [
   ['heading', 'Asleep, then awake'], ['line', 'At first he stands still. After the first card or battle half of the wood he walks 2 regions.'],
   ['heading', 'What he does'], ['line', 'He adds a combat die when the defender stands in ' + REG.whisperwood.n + ', ' + REG.corvel.n + ' or among the Thrakans.'], ['line', 'When you play a card of the wood, one miss is rolled again.'],
   ['line', 'In the wood and among the Thrakans he counts as a hero for your cards. He leads nobody and wakes no nation.']] }];
+// ---------------------------------------------------------------- the coach in a war with boxes: a new thing is explained once, when it first matters (kept in gw-boxnote)
+SEATS.note = function () {
+  var t = ls('gw-boxnote') || {}, k = G.log.length + '/' + T2.sel, me = T2.me(), F = SEATS.nt = SEATS.nt || {}, n = null;
+  Object.keys(XBOX).forEach(function (b) { if (!n && G.x[b]) n = (XBOX[b].notes || []).filter(function (x) { return x[1].indexOf(me) >= 0 && (!t[x[0]] || F.id === x[0] && F.at === k) && x[2](); })[0]; }); if (!n) return '';
+  if (F.id !== n[0] || F.at !== k) { t[n[0]] = 1; ls('gw-boxnote', t); F.id = n[0]; F.at = k; }
+  if (n[4]) document.querySelectorAll(n[4]).forEach(function (e) { e.classList.add('ckring'); }); return typeof n[3] === 'function' ? n[3]() : n[3];
+};
+XBOX.smithy.notes = [['shammer', 'D', function () { return G.turn === 1 && G.phase === 'company'; }, function () { return rn('hammerdeep') + ' belongs to the Throne here: 2 points for you if you take it.'; }, '#t2goal']];
+XBOX.oak.notes = [['ooak', 'D', function () { return FG.lift() === 'M' && !!heroOK(G, 'oak'); }, function () { return 'This Levy can wake the old oak in ' + rn('whisperwood') + '.'; }, '']];

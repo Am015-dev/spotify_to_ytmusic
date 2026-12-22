@@ -19,3 +19,6 @@ Sources: `games-src/rules-check/wildmark.md` (rules check), `rules-notes.md`. Te
 | Tie-break: most acorns, then shared win; 1 point per unused acorn | engine.js finish/final | rules-test |
 
 Tile animals and starting tiles are the published ones (see rules-notes.md).
+
+**22 Dec, later:** the full count of the base box and of the four extras is in `coverage.json` (table: `../COVERAGE.md`), the rule changes in `EXPANSIONS.md`. Tests: `base-box-test.js` (25 goals, 10 limits,
+trail), `x-test.js` (extras), `x-play.js` (whole games by taps, both sizes), `x-sim.js` (win rates).

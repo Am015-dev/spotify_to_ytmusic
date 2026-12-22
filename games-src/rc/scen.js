@@ -85,7 +85,7 @@ const SCEN={
 // the printed island of 10 spaces: the camp on its own space and tile, some tiles left out of the pile
 function setIsle(pos,no,out){const S=SCENARIOS[G.scen];G.map[START_POS].tile=null;for(const m of G.map)if(!S.spaces.includes(m.id))m.down='sea';G.camp.pos=pos;G.map[pos].tile=no;G.tileDeck=shuffle(TILES.map(t=>t.no).filter(n=>n!==no&&!out.includes(n)))}
 const lavaDay=p=>{const L=SCENARIOS.volcano.lava;for(const d in L)if(L[d].includes(p))return +d;return 99};
-const isShrine=p=>{const t=tileAt(p);return !!(t&&t.totem&&t.no!==SCENARIOS.volcano.startTile)};
+const isShrine=p=>{const t=tileAt(p);return !!(t&&(t.totem&&t.no!==SCENARIOS.volcano.startTile||G.map[p].tiny))};
 // the number this search will have: shrines found, plus searches planned before it today
 function shrineNo(a){let n=G.sc.shrines.length;for(const b of G.plan.acts){if(b===a||b.id===a.id)break;if(b.type==='special'&&!b.done)n++}return n}
 const shrineSpec=p=>({n:'Search a shrine',dice:'explore',as:'explore',tile:1,pos(){return p},more(a){return shrineNo(a)>=2?1:0},
@@ -131,7 +131,7 @@ FN.ashPut=fr=>{G.map[fr.p].ash=1;lg(`Ash falls on place ${fr.p+1}.`,'bad');push(
 const vilAt=p=>(G.sc.vil||[]).find(v=>v.p===p);
 const liveAt=p=>{const v=vilAt(p);return !!(v&&!v.burnt)||p===G.sc.city&&!G.sc.cityDown};
 // 4 + every totem that can be seen: villages that stand, the fort, and a fifth totem without a village
-function vilStr(){return 4+G.map.filter(m=>{const t=tileAt(m.id),v=vilAt(m.id);return t&&t.totem&&!(v&&v.burnt)}).length}
+function vilStr(){return 4+G.map.filter(m=>{const t=tileAt(m.id),v=vilAt(m.id);return t&&(t.totem||m.tiny)&&!(v&&v.burnt)}).length}
 const fortStr=()=>21-3*G.sc.burnt;
 const attackSpec=n=>{const city=n==='city',pos=()=>city?G.sc.city:(G.sc.vil[n-1]||{p:null}).p,str=()=>city?fortStr():vilStr();
   return {n:city?'Attack the fort':'Attack village '+n,short:city?'Fort':'Village',as:'hunt',dice:null,need:2,tile:1,icon:city?'fort':'hut',pos,shown(){return pos()!=null&&liveAt(pos())},
