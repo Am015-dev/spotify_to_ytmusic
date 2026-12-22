@@ -70,7 +70,7 @@ var WHR = (function () {
   function reqChips(id, G, seat) {   // small card: picture and number, red until I have it
     var l = reqs(id, G, seat), a = CARD[id] || {}, w = el('span', 'wh-needs'); if (!l.length && !a.rock && !a.water) return null;
     ['rock', 'water'].forEach(function (k) { if (a[k]) l.push({ need: a[k], have: null, name: k + ' beside the pen', ic: function () { return ic(k); } }); });
-    l.forEach(function (q) { var x = el('i', q.bad ? 'wh-nono' : ''); x.appendChild(q.ic()); if (!q.flag) x.appendChild(document.createTextNode((q.max ? 'max ' : '') + q.need)); w.appendChild(x); });
+    l.forEach(function (q) { var x = el('i', q.bad ? 'wh-nono' : ''); x.appendChild(q.ic()); if (!q.flag) x.appendChild(document.createTextNode((q.max ? '\u2264' : '') + q.need)); w.appendChild(x); });
     w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'needs ' + l.map(function (q) { return q.flag ? q.name : (q.max ? 'at most ' : '') + q.need + ' ' + q.name; }).join(', ')); return w;
   }
   function card(id, o) {

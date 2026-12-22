@@ -17,8 +17,8 @@ Structure, costs and numbers follow them; names, words and pictures are ours. `l
 | Hidden places | 8 level 1, 4 level 2; the travel signs differ on the two sides | 8 and 4, but with the signs of the second side on the first (found 22 Dec, evening) | each side its own signs, read from sharp pictures of both sides |
 | Idols | lie face up on the hidden places, deep ones hold a second face down | random gift after the discovery | as real; the gift is seen before you go |
 | Order of a discovery | pay, idol and gift, place, guardian | same | same |
-| Guardians | 15; price about 3 goods, some with a trip sign; 5 points | 15; goods only | 15 with trip signs; the one shown in the rule book has its price and gift |
-| Guardian gifts | once: a trip sign or a small free action (about 1 good) | big gifts (a jewel, a free climb) | as real |
+| Guardians | 15; goods, trip signs, two of them also a used-up hand card; 5 points | 15; goods only | all 15 with the published price |
+| Guardian gifts | once: a trip sign (8), drop a card (5), draw a card, one step up | big gifts (a jewel, a free climb) | all 15 as real |
 | Trip signs from other sources | gifts, helpers, cards with two signs, 2 coins = Plane | cards and coins | as real; signs last until the end of the turn |
 | Who picks the cards for a trip | the player | the game | the game proposes, a touch on a hand card changes it |
 | Empty shrines | 1, 2, 3, 4 | 1, 1, 1, 2 | as real |
@@ -27,10 +27,10 @@ Structure, costs and numbers follow them; names, words and pictures are ours. `l
 | Hire and train | notebook steps 1 and 2 hire, 3 and 4 train and wake | - | as real |
 | The climb | 7 steps and the temple, branching, each bridge its price | one path, own prices | bridges, prices, points and effects of both published sides |
 | Step effects | different for magnifier and notebook | same for both | as read from the board |
-| Extras for the first | 18 random tiles, one per stone, one per player in the temple | fixed on 4 steps | as real |
+| Extras for the first | 18 random tiles: coin, compass, tablet, draw, drop, one step up, three of each; one per stone, one per player in the temple | fixed on 4 steps | as real |
 | Temple by arrival | 23, 21, 20, 19 | 10, 8, 6, 4 | as real |
 | Temple tiles | 2, 6, 11 from three prices (coin + 2 tablets / jewel / compass + arrowhead) | 6 and 11, own prices | as real |
-| Items and artifacts | 40 and 35; price 1 to 4, points 1 to 3; artifacts show a Plane | price 1 to 5, points 0 to 4, any sign | scale as real; the list of effects is ours |
+| Items and artifacts | 40 and 35; price 1 to 4, points 1 to 3; artifacts show a Plane | price 1 to 5, points 0 to 4, any sign | every card has the published price, points, signs and effect |
 | Moon marker, sliding row | gap closes towards the marker, new card at the far end; two cards beside it leave | cards replaced in place | as real |
 | Exile | hand or play area, also a fear tile | same, without the tile | as real |
 | Hand when you pass | keep or lay down each card | always kept | your choice |
@@ -39,10 +39,18 @@ Structure, costs and numbers follow them; names, words and pictures are ours. `l
 | Tie | first in the temple, then the higher climb | same | same |
 | Alone | crew of 10 tiles, 5 block by goods, 5 act, level 0 to 5 bold ones | own deck of 8 | as real; which rounds wake a guardian is partly ours |
 
+## Cards, places, guardians, idols, extras: read one by one, 22 Dec, night
+- Source: the public table-top data files (price, points, trip signs of all 75 cards) and the open card pictures they link to, all sharp enough to read. Nothing was copied but
+  the function. `card-test.js` holds the published values under neutral numbers (i01 to i40, a01 to a35, g01 to g15, r01 to r10, d01 to d06), typed from the pictures and not from our data;
+  `node card-test.js <folder of the data files>` compares price, points and signs with the files too. 187 comparisons, 0 differences, and one test for each kind of effect.
+- **Values we could not find (pub:0): none.** The owner need not photograph any card.
+- Three things were printed again with other values in later boxes. We use the ones of the first box: artifact a29 costs 3 (later 4), ruin r04 gives 2 compasses or an item
+  (later also a coin), the digger gives 2 coins (later a coin and a Boot).
+- Our reading, where the picture leaves room: an idol taken out of its shrine always frees the last filled shrine (worth most, so never worse for the player). When you buy an artifact whose
+  use costs something (a coin, a compass, a Dread card), you are asked; all others work at once. "Pass to get more" asks which cards you keep, like a normal pass.
+
 ## Still ours, honestly
-- Which effects the 75 cards, 16 place tiles, 14 of 15 guardians, 16 idols and 18 extras carry. Their value per price follows the public examples: a jewel = 3, an arrowhead = 2,
-  a tablet a little over 1, a compass 1, a coin a little under 1; a place 1 about 3, a place 2 about 5 to 6, an idol gift about 1.
-- Left out: the expansions.
+- Names, words, pictures. Left out: the expansions.
 
 ## Read from sharp pictures of both board sides and the rule book text, 22 Dec, evening
 - Corrected on the first side: travel signs of 6 ruins; the right bridge to step 6 costs 2 tablets and an arrowhead (was 1); step 6 gives the magnifier a card (was a coin); step 7 lets the
@@ -52,19 +60,22 @@ Structure, costs and numbers follow them; names, words and pictures are ours. `l
 - Seven cards look at a stack and choose (P1 to P7): Field Radio, Dig Permit, World Seed, Rain Drum, Stone Heart, Glyph Stone, Old Codex. Card count and names unchanged.
 - UNSURE: what a rescue does when you already hold two helpers. It cannot happen: that side hires only one other.
 
-## Balance (`node balance.js 90`, 22 Dec 2026, evening, on the corrected board; two players, seats alternate, the opponent is always Normal)
-Goals: random legal play under 10 %, always following the lamp under 60 %, the three plans within 15 points of each other, scores of the real game (60 to 70; strong players 80 and more).
+## Balance (`node balance.js 80`, 22 Dec 2026, night, with the published cards; two players, seats alternate, the opponent is always Normal)
+Goals: random legal play under 10 %, always following the lamp under 60 %, the three plans within 15 points of each other, scores of the real game (60 to 70).
 | Plays against Normal | near shore: wins, points | far shore: wins, points |
 |---|---|---|
-| random legal moves | 0 %, 19 | not run |
-| always the lamp's plan | 47 %, 65 | not run |
-| research first | 53 %, 67 | 56 %, 58 |
-| explore and fight | 46 %, 67 | 59 %, 59 |
-| strong cards | 41 %, 63 | 51 %, 57 |
-| Easy | 17 %, 56 | not run |
-| Hard | 82 %, 79 | not run |
+| random legal moves | 0 %, 18 | 0 %, 18 |
+| always the lamp's plan | 36 %, 56 | 49 %, 52 |
+| research first | 55 %, 58 | 59 %, 51 |
+| explore and fight | 50 %, 57 | 46 %, 52 |
+| strong cards | 44 %, 55 | 44 %, 51 |
+| Easy | 23 %, 48 | not run |
+| Hard (40 games) | 63 %, 65 | not run |
 
-First game (`node first-test.js`, 200 games): a careful beginner who never plans a chain wins 57 %, 51 to 49 points; he loses by 20 or more in about 4 games of 100. Before today the first rival (Easy) beat the same beginner two games out of three.
+Scores fell from about 65 to 57: our invented cards gave more goods than the published ones. The far shore's 52 is under the 55 the script asks for. 13 other sets of weights for the computer were tried
+(80 games each): none was clearly better, so they stayed.
+
+First game (`node first-test.js`, 200 games): a careful beginner who never plans a chain wins 56 %, 44 to 43 points.
 
 What it does not prove: the plans are the same thinker with other tastes, not three people. The computer buys more cards (about 14) than we would expect of people. With 90 games a row, 5 points either way are chance.
 A rival's shown wish ("wants to go here") comes true in the same round in 57 % of the cases; the rest is me taking the place, or the plan changing.
