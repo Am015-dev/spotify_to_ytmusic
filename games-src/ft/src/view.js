@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#33302e','#0f827c','#c93f7e','#83502a','#5b6b80'];
 Object.assign(UI,{modal:null,setup:{np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','normal','normal','normal','normal'],ex:{artisans:false,sultan:false,thieves:false,promos:false}},fxSeen:0,
-  from:null,pick2:null,plan:null,handC:null,pend:null,mk:[],sell:null,shot:null,sheet:null,say:'',rings:[],rep:[],rest:0,undo:null,last:null,overFor:null,ideas:true,mode:''});
+  from:null,pick2:null,plan:null,handC:null,pend:null,mk:[],sell:null,shot:null,sheet:null,say:'',rings:[],rep:[],rest:0,undo:null,last:null,overFor:null,mine:[],holdLine:null,hint:null,mode:''});
 // ---------- signs: one shape, one colour and one sign per tribe, the same everywhere ----------
 const SIGN={vizier:'M4 19h16l1.500-11-5.500 4L12 4l-4 8-5.500-4z',elder:'M3 5c3.500-1.200 7-.8 9 1.200C14 4.200 17.500 3.800 21 5v14c-3.500-1.200-7-.8-9 1.200C10 18.200 6.500 17.800 3 19z',merchant:'M9 3h6l-1.600 3.600C18 9 20.500 13 20.500 16.500 20.500 20 18 21 12 21s-8.500-1-8.500-4.500C3.500 13 6 9 10.600 6.600z',
   builder:'M4 3h13l4 4-4 3h-3v12h-4V10H4z',assassin:'M12 1l3.200 11H20v3h-6v7h-4v-7H4v-3h4.800z',artisan:'M12 2l8 7-8 13L4 9z'};
@@ -41,7 +41,7 @@ function slots(){const C=cols(),turn=C!==G.W,o=[];if(!turn){for(let i=0;i<G.W*G.
 function renderGrid(L){const g=$('#grid'),order=slots();g.style.setProperty('--C',cols());g.style.setProperty('--R',order.length/cols());
   if(g.children.length!==order.length||g.dataset.o!==order.join()){g.innerHTML=order.map(i=>`<div class="tile" data-tile="${i}" role="button" tabindex="0"></div>`).join('');g.dataset.o=order.join()}
   for(const e of g.children){const t=G.board[+e.dataset.tile],own=owner(t);
-    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',UI.from===t.i?'from':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
+    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',UI.from===t.i?'from':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':UI.mine.includes(t.i)?'ring me':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
     if(e.className!==cls)e.className=cls;const oc=own!=null?PCOL[own]:'';if(e.style.getPropertyValue('--oc')!==oc)e.style.setProperty('--oc',oc);
     const h=tileIn(t,L);if(e._h!==h){e.innerHTML=h;e._h=h;e.setAttribute('aria-label',tileSay(t));e.title=tileSay(t)}}
   // mountains (Crafters) stand between two tiles
@@ -70,8 +70,10 @@ function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c
 // ---------- the djinns ----------
 const COST={EF:'1 Sage or 1 Mystic',EEF:'2 Sages, or 1 Sage and 1 Mystic',F:'1 Mystic','F+':'Mystics'};
 const payHtml=c=>{const s=pawn('elder'),f=pic('good-fakir');return {EF:s+'<em>or</em>'+f,EEF:s+s+'<em>or</em>'+s+f,F:f,'F+':f}[c]||''};
-function djCard(k,x){const d=DJ[k];x=x||{};return `<article class="dj ${x.cls||''}" data-dj="${k}"><button type="button" class="djp" ${x.a||`data-info="dj:${k}"`} title="${esc(d.x)}" aria-label="${esc(d.n)}, ${d.vp} points. ${esc(d.x)}"><img src="media/djinn-${k}.webp" alt=""></button>
-  <div class="djt"><h3>${esc(d.n)}<b class="vp">${d.vp}<i>&nbsp;points</i></b></h3><p>${esc(d.s||d.x)}</p>${x.btn||(d.cost?`<div class="use">Use: ${payHtml(d.cost)}</div>`:'<div class="use">Always works</div>')}</div></article>`}
+// no Crafters in the game, no Crafters in a djinn's words
+const djX=s=>G&&G.ex&&G.ex.artisans?s:s.replace(', Sages or Crafters',' or Sages');
+function djCard(k,x){const d=DJ[k];x=x||{};return `<article class="dj ${x.cls||''}" data-dj="${k}"><button type="button" class="djp" ${x.a||`data-info="dj:${k}"`} title="${esc(djX(d.x))}" aria-label="${esc(d.n)}, ${d.vp} points. ${esc(d.x)}"><img src="media/djinn-${k}.webp" alt=""></button>
+  <div class="djt"><h3>${esc(d.n)}<b class="vp">${d.vp}<i>&nbsp;points</i></b></h3><p>${esc(djX(d.s||d.x))}</p>${x.btn||(d.cost?`<div class="use">Use: ${payHtml(d.cost)}</div>`:'<div class="use">Always works</div>')}</div></article>`}
 const thCard=(k,x)=>`<article class="dj th ${x.cls||''}"><button type="button" class="djp" data-info="th:${k}" aria-label="${esc(THIEVES[k].n)}"><img src="media/thief-${k}.webp" alt=""></button><div class="djt"><h3>${esc(THIEVES[k].n)}</h3><p>${esc(THIEVES[k].x)}</p>${x.btn||''}</div></article>`;
 const payTxt=p=>[p.el?`${p.el} Sage${p.el>1?'s':''}`:'',p.fk?`${p.fk} Mystic${p.fk>1?'s':''}`:''].filter(Boolean).join(' + ');
 const doBtn=(m,l,c)=>`<button type="button" class="btn ${c||''}" data-do='${esc(JSON.stringify(m))}'>${l}</button>`;

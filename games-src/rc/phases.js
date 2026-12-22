@@ -18,11 +18,11 @@ function drawEvent(){if(!G.ev.deck.length){lg('The event deck is empty.');return
   lg(`Event: ${c.n}.`,'big');fx('event',k);G.lastEvent=k;
   const place={f:'fn',k:'placeThreat',card:k};push(place);
   ops(c.ev,{actor:G.first,card:k,half:'ev',pay:[G.first]});
-  if(c.icon==='book'){lg('A book event: the scenario’s own trouble strikes.');SC().book&&SC().book({actor:G.first})}
-  else if(['build','gather','explore'].includes(c.icon)){G.tok[c.icon].adv=1;lg(`A "?" marker goes on the ${TNAME[c.icon].toLowerCase()} action.`)}}
+  if(c.icon==='book'){SC().book&&SC().book({actor:G.first})}
+  else if(['build','gather','explore'].includes(c.icon)){G.tok[c.icon].adv=1;lg(cap(tokText(c.icon,'adv'))+'.')}}
 FN.drawEvent=fr=>drawEvent();
 FN.placeThreat=fr=>{const old=G.ev.threat[0];G.ev.threat[0]=G.ev.threat[1];G.ev.threat[1]=fr.card;
-  if(old){beat('threat',{card:old});lg(`${cname(old)} was never dealt with: ${CARD[old].th.n.toLowerCase()} is too late.`,'bad');G.ev.disc.push(old);ops(CARD[old].te,{actor:G.first,card:old,half:'te',pay:living().map(c=>c.i)})}};
+  if(old){beat('threat',{card:old});lg(`${cname(old)} was never dealt with, so it strikes.`,'bad');G.ev.disc.push(old);ops(CARD[old].te,{actor:G.first,card:old,half:'te',pay:living().map(c=>c.i)})}};
 FN.morale=fr=>{G.phase='morale';beat('morning');const c=firstC();const m=G.morale;
   if(G.chars.length===1&&m<3)morale(1);const mm=G.morale;
   if(mm<0)loseDet(c,-mm,'low morale');else if(mm===1||mm===2)gainDet(c,mm);else if(mm===3){if(c.w&&(!c.human||true)){const o=[{l:'Gain 2 determination',ops:[['det','first',2]]},{l:'Heal 1 wound',ops:[['heal','first',1]]}];ask(c.i,'Morale is high!',o,{kind:'morale'})}else gainDet(c,2)}
@@ -107,7 +107,7 @@ function planProblems(){const pr=[];const placed=placedIds();
     if(why&&why!=='already planned')pr.push(`${actLabel(a)}: ${why}.`);
     if(!afford(a))pr.push(`${actLabel(a)}: not enough resources.`)}
   return pr}
-function actLabel(a){switch(a.type){case 'threat':return `Threat: ${CARD[G.ev.threat[a.tgt]]?CARD[G.ev.threat[a.tgt]].th.n:'?'}`;case 'build':return `Build ${buildName(a.tgt)}`;case 'gather':{const t=tileAt(a.tgt.pos);const s=srcs(a.tgt.pos).find(x=>x.i===a.tgt.i);return `Gather ${s?(s.s==='wood'?'wood':'food'):'?'} at place ${a.tgt.pos+1}${t?' ('+t.terr+')':''}`}
+function actLabel(a){switch(a.type){case 'threat':return CARD[G.ev.threat[a.tgt]]?CARD[G.ev.threat[a.tgt]].n:'A card';case 'build':return `Build ${buildName(a.tgt)}`;case 'gather':{const t=tileAt(a.tgt.pos);const s=srcs(a.tgt.pos).find(x=>x.i===a.tgt.i);return `Gather ${s?(s.s==='wood'?'wood':'food'):'?'} at place ${a.tgt.pos+1}${t?' ('+t.terr+')':''}`}
   case 'explore':return `Explore place ${a.tgt+1}`;case 'tmap':return "Follow the pirate's map";case 'special':return SPEC(a.tgt)?SPEC(a.tgt).n:'Special';default:return TNAME[a.type]}}
 function buildName(t){const k=t.k;return {shelter:'a shelter',roof:'the roof',pal:'the palisade',weapon:'a better weapon'}[k]||(k==='cross'?`a Cross at place ${t.cross+1}`:invReq(k).n)}
 // can this pawn join this action?

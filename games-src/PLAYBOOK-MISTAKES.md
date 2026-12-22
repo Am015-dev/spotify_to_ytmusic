@@ -1,12 +1,47 @@
 # Suite playbook and post-mortem (22 Dec 2026, all games except Nightrun)
 
 This file wins over every other rule file in games-src when they disagree. Rules here are numbered so a report can say "3.2 fails".
+START WITH "THE MISTAKES" AND "THE GATES" BELOW: they are the short version, the chapters explain.
 Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gameplay, 4 board game feel, 5 the one set of numbers, 6 how we work,
-7 suite scores. Last tidied 22 Dec, noon UTC.
+7 suite scores. Last tidied 22 Dec, 14:30 UTC.
+
+## THE MISTAKES (do not make them again)
+**The big one: wrong order.** We polished look, lessons and small faults of games whose core was wrong. Vinegrave got a new table, a lesson and three
+reviews while assistants, free actions and an aim were missing. Work in the order of THE GATES; a later gate never makes up for an earlier one.
+
+| # | What we did | What he said | Never again |
+|---|---|---|---|
+| M1 | Left out or invented rules, noted it as "simplified on purpose", tested our own invention (Nine Sleepers, Vinegrave) | "not the rules of the real game" | gate A; 3.5, 3.13 |
+| M2 | Said "all five expansions are in" without counting: 52 to 59 cards a set instead of about 112 | "you miss several cards" | count against the published set, then speak; 3.5 |
+| M3 | New content behind switches that start off, with old pictures | "I do not see many new cards" | on by default, seen in the first turns, looks new; 3.14 |
+| M4 | Told the player the best move ("Best aim", three idea cards, "+N" flags, "Safest") and called it clarity | "just tap anywhere, no strategy" | show the situation, not the answer; 3.12, 3.13 |
+| M5 | Never showed what wins the game or what the rival is up to | "no aim, nothing to understand", "stiff and boring" | 3.12, 3.13 |
+| M6 | Right parts in white boxes, small flat pieces, half the screen empty | "a spreadsheet, not a fun game" | 4.14; calm is not empty (4.9) |
+| M7 | Old photos cropped into tiles, dots on a dark page as a story, text over paintings | "shitty images", "completely ugly", "AI sloppy" | 3.9, 4.11, 4.12b |
+| M8 | Lessons of 10 to 27 forced taps | "one step actions make the user annoyed" | chapter 2 |
+| M9 | Rival's turn too fast, then too many Continue buttons, then 15 rival moves in a row after my pass | "what is the point of Continue?" | 4.5 |
+| M10 | Judged on the phone only, or on the title and first screen only (a laptop campaign that could not be started, a title that lost its buttons) | "does not fit on my laptop" | gate E; 6.2 |
+| M11 | Our reviewers gave 7 to 9 to games he rejected within the hour (Redline, Sands, Vinegrave): they checked "old faults gone", readable, recognisable, not fun or rules | "I do not trust you" | 6.3b, 6.3c; our score is never his yes |
+| M12 | The coordinator called games "ready to try" from pictures and other people's scores | he lost his time | 6.7: nothing is "ready" that the coordinator has not played for three rounds |
+| M13 | Worked on a twin of another game that is not on the shelf | "is it not exactly the same?" | 1.4 |
+| M14 | Fixed what he named in one game and waited for him to find it in the next | the same complaint in 3 games | 1.6: one complaint = check the whole suite the same day |
+
+## THE GATES (in this order; stop at the first "no" and fix that, nothing later)
+- **A. It is the real game.** Table "real rule or count / ours" for every rule, component and card number, checked against public sources by somebody who
+  did not write the engine. No core rule missing, nothing "simplified on purpose" that a regular player would miss. An expansion counts as published.
+- **B. It is a game worth playing.** The aim and the sources of points are on the table; the rival has a plan I can see; no best move printed. Numbers:
+  random play wins under 10 %, always the hint under 60 %, different plans within 15 points of each other. Three rounds played with a plan: was it fun?
+- **C. It is a place, not a form.** Squint test at both sizes, beside the crown-city-smash journey map (4.14). Pieces, cards and rivals have pictures and life.
+- **D. A stranger learns it by playing.** Staged first game, free choice, a true reason each turn (chapter 2).
+- **E. It works.** Both of his sizes; every button on the title pressed; first game, normal game and journey started AND one game played to its end at each
+  size; 3 loads in a row show the same title; nothing cut off, covered or stuck.
+- **F. The coordinator plays three rounds** at both sizes. Only then: "please try", with what was not checked.
+- **G. The owner says yes.** Until then the game is open.
 
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | vinegrave | "gameplay is very bad, it is just tap anywhere, no strategy, there is no aim of the game, nothing to understand, not the rules of the real game" (new table; our review gave gameplay 8) | 3.5, 3.12, 3.13; the full real rules before anything else |
 | 22 Dec | redline-rally | "it looks like a spreadsheet, not a fun game; even pixel art games of 128 kB look much better" (the new table: right parts, white panels, flat shapes, half the screen empty; our review gave it 8) | 4.14 |
 | 22 Dec | gloamwar/Basileia | "has improved but it misses the fun and the joy of the board game, very stiff and boring, not like a strategy game; the gameplay needs to improve a lot" | the table is accepted as better; 3.12 |
 | 22 Dec | doorkick-dungeon | "you miss several cards" (our expansion sets had 52 to 59 cards, the published ones about 112) | an expansion is done when its number and mix of cards match the published set; count and write the table before saying "included" |
@@ -40,7 +75,7 @@ What the owner reported, what our files said, and that it came back.
 | Not a board game | 8 Nov, 6, 7, 19, 21, 22 Dec ("a spreadsheet") | PASS (TABLETOP2-, FOLLOW-CHECK) | yes |
 | Unreadable, ugly | 14 Oct, 7 Nov, 19, 21, 22 Dec ("purple with dark font", twice) | "fixed" | yes |
 
-SCORES.csv: 2 of 31 rows reach overall 7. No clear owner "yes" to any shelf game was found in the repo.
+As of 22 Dec he has said yes to two games: meadowfold and sunglaze.
 
 Why the same mistakes return:
 - **We measured, we did not watch.** Milliseconds, pixels and taps passed while a person could not follow the turn. Workers were
@@ -52,6 +87,8 @@ Why the same mistakes return:
 - **We changed our own rules mid-way.** The rival's turn had three different rules on 22 Dec alone (always Continue, two taps, no stop), and
   workers built all three. Try a new rule on ONE game, then write it here.
 - **Green tests that tested nothing.** A size test passed 28 of 28 games on blank pages; rules tests tested our own invented rules.
+- **Our own rules pushed the wrong way.** "What do I do and why in 10 seconds" became a printed best move; "calm, plain ground" became white boxes;
+  "one lit target" became 27 forced taps. The rules 3.0, 3.3, 4.9 and 4.11 now say what they do NOT mean.
 - **Generic orders.** On 22 Dec 19 workers got the same pasted complaint instead of the faults of their own game.
 
 Rules
@@ -61,6 +98,8 @@ Rules
 1.4 Before a game gets a worker: is it on the shelf, and is it no twin of another? One game per original. (22 Dec: two workers and two
     reviews went into deep-signal, a twin of lantern-dive that is not on the shelf.)
 1.5 A test must fail when the game did not load. See it fail once before trusting it.
+1.6 One complaint is a complaint about the whole suite: on the same day look for the same mistake in every game and write the list. He should never
+    find it twice.
 
 ## 2. Tutorials: a staged first game (changed 22 Dec after the owner: "one step actions make the user annoyed")
 Goal: a stranger plays a real game from the first minute, then a full game alone, and can say how to win.
@@ -96,12 +135,13 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
 ## 3. Gameplay
 3.0 The 10-second test: a stranger looks at the first screen of a turn and says what to do and why. For a heavy game (many piece types, tracks,
     dice faces) that needs fewer things on the table at first (chapter 2), not more explanations beside it.
+    It does NOT mean printing the move: "what I could go for and what threatens me", never "tap this" (3.12).
 3.1 At any moment the screen answers four questions: whose turn, what can I do, what will it cause, who is winning.
 3.1b What I cannot do now stays visible and says why at a tap ("Fire: needs mountains"). A percentage in a circle explains nothing: say it in
     words with what it gives and what happens if I leave it undone.
 3.2 A turn offers at least two options a sensible player could argue about. "Tap the only lit thing" for a whole turn is not a game;
     opening chapters may shorten the choice, never remove it.
-3.3 Before I commit I see the result (cost, points, odds). After it I see the piece move and the score change, in that order.
+3.3 Before I commit I see the result (cost, points, odds) of the move I am holding, not a ranking of all moves (no "Best +5" on the tray). After it I see the piece move and the score change, in that order.
 3.4 What I rolled or drew stays in front of me until I use it.
 3.5 All rules and components of the real game are in, or the rules page says what is left out. A green rules test is not proof the
     player can reach the rule: use it once by hand.
@@ -133,6 +173,17 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     - Every tap changes something on the table. A tap that only opens the next tap is cut.
     - Offer a game that fits an evening on a sofa (30 to 40 minutes, both ways to win in reach from the first turn), the long one beside it.
 
+3.13 The aim is on the table, not in the rules page (Vinegrave, 22 Dec).
+    - From the first turn I see HOW points are made, each source with my number and the rival's, and what the next step of each costs me.
+    - I follow a plan over several turns: the parts I collect now visibly lead to something big (a guardian beaten, a row of the temple, a strong card).
+    - "+1 of something" three times is no choice. Suggestion cards that name the next tap are the "Best aim" of 3.12 in another dress: gone, a Hint on request.
+    - Test of strategy, by simulation: random legal play against Normal wins under 10 %, always taking the hint under 60 %, two different plans within
+      15 points of each other. Fails = the game is not ready, however it looks.
+    - "Simplified on purpose" is not ours to decide: whatever a player of the real game would miss in his first game is built in.
+
+3.14 New content must be noticed: on by default (a switch turns it off), some of it in the first hand and the first turns, marked and framed as new, and the
+    result page says how much of it came into play (Doorkick, 22 Dec).
+
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
 4.0 Start from the real table: list what lies in front of a player in the real game (his mat, what sits on it, what he moves with his hand)
@@ -150,6 +201,7 @@ Hide the text: it must still look like people at a table.
 4.5 The rival's turn is played on the table, one move after the other: point at it, move it, say it in one line, let it rest 1.5 s. A tap
     hurries it. What he changed stays ringed until I make my move, and a small "Show again" replays his turn.
     At most ONE stop per rival turn, never for housekeeping (refilling, shuffling) and never a "Continue" among MY action buttons.
+    After I pass, all his remaining moves together take at most 10 s, with one summary and "Show again".
     Menu > Speed: calm / fast / wait for my tap after each move. One "Skip to my turn".
     Trial: onyx-atelier without any stop. Meadowfold keeps its Continue, he likes how it plays. Do not change other finished games
     until he has judged Onyx.
@@ -160,10 +212,11 @@ Hide the text: it must still look like people at a table.
 4.8 No decoration that competes with pieces: no glow on everything, no purple gradients, no dark text on strong colour.
 
 4.9 House style = meadowfold, for phone and laptop alike: a calm light table, one family of solid pieces, few words on plain ground, one line
-    that says what to do, space around things. ONE design for both sizes; an old laptop layout that looks like another game is deleted.
+    that says whose turn it is and what is at stake, space around things. Calm means few things move and few words; it does NOT mean white panels, flat
+    shapes and empty halves (4.14). The ground is a material: wood, cloth, stone, water. ONE design for both sizes; an old laptop layout that looks like another game is deleted.
 4.10 Menu: at most 6 entries (Continue, Rules, Lessons, Settings, New game, Leave). Settings on their own page. Nothing for developers in it.
     Title: one clear way to play, one to learn, one journey. Not a form of boxes.
-4.11 Text never lies on a picture, a texture or a smear: solid calm ground, always.
+4.11 Text never lies on a picture, a texture or a smear: it stands on the thing it belongs to (card, sign, board edge), plain behind the letters. Not a white box.
 4.13 New content without new pictures: name the new card after what an existing picture shows, give it its own empty art slot, and write
     the owner a list of slots with ready prompts, so he can drop pictures in later without code changes.
 4.12b No old photographs or engravings cropped into tiles. One family of clear drawings; no two places or cards look alike.
@@ -202,17 +255,21 @@ Hide the text: it must still look like people at a table.
     without my tap? Can I name every piece? Hide the text: is it a table? Plus chapter 2 for the first game or lesson. One "no" = not done.
 6.3b A review score is not his yes. The reviewer first writes down how the real table looks and what a player does with his hands, then
     compares. Readable and followable is not enough: "Would he recognise the game?" No = feel and gameplay at most 5.
+6.3c **How a review is done** (22 Dec, after three wrong 8s): first the ten rules a player of the real game would miss, each tried by hand; then three rounds
+    with a plan, written down; then one round following only the game's suggestions; then the squint test; the list of old faults LAST. Missing core
+    rule = gameplay 5 at most. No plan possible = 4 at most. Spreadsheet = feel 4 at most. Scores given before 22 Dec 14:20 did not do this.
 6.4 **One game to the owner's yes, then copy its solution.** Others may be worked on meanwhile, each with its OWN faults in the brief.
 6.5 **Draw the turn before code** when redesigning: 5-7 screens, what lies on the table, what moves, what is tapped.
 6.6 A row under 7 blocks deploy and blocks "ready". Out of time = "not done".
-6.7 "Ready" says what was looked at and what was not. prepush-gate.sh only proves the build is not broken.
+6.7 "Ready to try" needs gates A to F. It says what was looked at and what was not. A picture of the first screen or a reviewer's number is not enough. prepush-gate.sh only proves the build is not broken.
 6.8 Up to 20 workers (owner, 22 Dec), one game each, checked once when due. Finished work is filmed before anyone calls it done.
 6.9 His notes come before everything: read the picture, answer in one line, add the verdict to chapter 0, give it to the game's worker.
 6.10 Restarting a worker throws its unpushed work away. Do it in the first minutes or wait until it is done.
 
 Worker brief (fill the capitals)
 ```
-Fix ONE game: GAME (folder, slug). Branch alex/brave-carson-rbpmlk. Read games-src/PLAYBOOK-MISTAKES.md first.
+Fix ONE game: GAME (folder, slug). Its first gate that says "no": GATE. Nothing of a later gate before that one is "yes".
+ Branch alex/brave-carson-rbpmlk. Read games-src/PLAYBOOK-MISTAKES.md first.
 Faults of THIS game: FRAME or PICTURE + WHAT IS WRONG + RULE NUMBER.
 Film, fix, film again, open both films. Keep before and after strip.png.
 One command per Bash call; scripts and commit messages with the Write tool; git commit -F <file>.
@@ -225,12 +282,14 @@ Running workers: at +3 min look once for a permission prompt; before archiving c
 stops after 2 h or a restart, check it before asking the owner to test; deploy is blocked for the coordinator: say it once.
 
 ## 7. Suite scores
+**All gameplay and feel scores below are provisional** unless marked: they were given before the rules of 6.3c. Rules audit of all games: RULES-AUDIT-A/B in
+REVIEWS/suite-22dec/ when done.
 Tutorial, gameplay, pacing, pieces, feel, layout; 0-10 (5 = a stranger struggles, 7 = fine). A few turns were played, no game to its end.
 Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that size. "-" = not reviewed at that size.
 | Game | Phone 402x724 | Laptop 2048x1085 | Now |
 |---|---|---|---|
-| meadowfold | **7 9 8 9 9 8** | 5 8 8 9 8 6 | owner YES; journey 8 phone, 7 laptop; lesson card on the laptop to fix |
-| vale-of-banners | 8 8 6 8 8 8 | 8 8 6 8 8 8 | 6 to 7 stops per rival turn to fix; not on the shelf yet |
+| meadowfold | **8 9 8 9 9 9** | 6 9 8 9 9 7 | owner YES; journey (these scores) ready for him; small lesson list on the laptop in work |
+| vale-of-banners | **7 8 9 7 8 8** | 6 8 9 7 7 6 | show on the phone; laptop lesson screen in work; not on the shelf yet |
 | onyx-atelier | 7 8 9 7 8 7 | 7 8 9 9 8 8 | rival without Continue can be followed (4.5 works); owner's retest |
 | via-tessera | 7 8 8 8 7 8 | 7 8 8 7 7 7 | show the owner; build markers look like the rival's houses: in work |
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
@@ -238,27 +297,28 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
 | redline-rally | 8 8 7 8 4 6 | 8 8 7 8 4 5 | owner NO (22 Dec, 4th): "a spreadsheet"; look redesign in work (feel and layout scores corrected) |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
-| hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
-| stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
+| hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
+| stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
 | kaiten-kitchen | 5 8 6 8 7 8 | 5 8 6 8 6 5 | lesson is 27 forced taps: staged first game in work |
 | tidewake | 6 7 8 8 8 8 | 6 7 8 8 8 8 | new look and journey; owner's retest; "Safest" button plays the game, lessons: in work |
 | wildmark | 6 8 8 8 8 7 | 6 8 8 8 8 8 | matches Meadowfold; tray tiles shrink late on the phone: in work |
-| wickdeep | 5 7 6 7 8 7 | 5 7 6 7 8 7 | first room is six taps without a decision: in work |
-| wildhaven | 7 6 7 5 6 7 | 7 6 6 5 6 6 | round 2 |
+| wickdeep | **8 8 8 7 8 7** | **8 8 8 8 8 7** | real small fights; campaign start on the laptop fixed; rules audit first |
+| wildhaven | 6 6 7 7 6 7 | 5 6 7 7 6 7 | half the table shown, the break is not announced, lesson hangs; rules audit first |
 | doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | five expansions in; portal texts, cut powers: in work |
-| emberclimb | 4 7 7 7 7 7 | 4 7 7 7 6 6 | round 2 |
-| nebula-aces | 6 6 5 5 6 6 | 6 6 5 5 6 5 | ships cannot be seen, camera moves by itself: in work |
+| emberclimb | 7 7 8 6 6 7 | 7 7 8 7 6 6 | a computer game, not a table; damage without a reason; rules audit first |
+| nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12 |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
-| perch-and-plume | **7 7 8 7 7 7** | 7 7 8 8 7 5 | laptop hand to fix |
+| perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
-| thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
+| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
-| vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
+| vinegrave | 5 3 7 7 5 7 | 5 3 7 8 5 8 | owner NO (22 Dec, 2nd): no aim, no strategy, not the real rules (our scores were wrong and are corrected); real rules + strategy in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
+| ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work |
 | hoardbreakers | - | - | NEW (owner, 22 Dec): co-op dungeon adventure, brief in hoardbreakers/BRIEF.md; slice in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
@@ -271,10 +331,10 @@ Faults that repeat across the suite:
 - One thing has two names (4.2). A refused tap gives no or a wrong reason (2.7).
 
 Copy from
-- Whole game: meadowfold.
-- Tutorial: kaiten-kitchen (one lit target, a wrong tap answered), redline-rally (one sentence, arrow on the target, rest dimmed), deep-signal
-  (starts with a card played, a wrong choice shows its result and is taken back).
-- Gameplay: cauldron-fair ("draw: 17% risk" or stop and keep), wildmark (points and the reason on every spot before you commit).
+- Whole game: meadowfold (owner yes), sunglaze (owner yes).
+- Journey map and richness of drawing: crown-city-smash (waiting for his word).
+- Tutorial: twin-thrones (staged first game with free choice, no forced tap). On trial until he says yes.
+- Gameplay: cauldron-fair ("draw: 17% risk" or stop and keep), wildmark (points and the reason on the spot I hold my tile over).
 - Pacing: onyx-atelier (each rival step ringed, named, moved), short-fuse (points, asks, waits, result).
 - Pieces: meadowfold, crown-city-smash (same dice for everyone, a word under each symbol).
 - Feel: rampart-and-vine (a real tile in a tray, ghosted on the legal spaces), hollowbough, sunglaze, deep-signal's crew table.
