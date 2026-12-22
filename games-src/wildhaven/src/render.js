@@ -424,7 +424,7 @@ var WHR = (function () {
       case 'take': return mv.from === 'deck' ? 'Take a card from the deck' : 'Take ' + nm(G.disp[mv.from]);
       case 'drop': return 'Discard ' + nm(mv.c);
       case 'sponsor': return 'Play ' + nm(mv.c);
-      case 'sbreak': return 'Take money instead (break track moves)';
+      case 'sbreak': { var sb = G.pend[G.pend.length - 1]; return 'Take ' + (sb.side === 2 ? 2 * sb.st : sb.st) + ' money instead (break track moves)'; }
       case 'done': return 'Finish this action';
       case 'skip': return 'Skip';
       case 'stop': return 'Stop';
