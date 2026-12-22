@@ -21,7 +21,7 @@
     mut: [{ name: 'no zoom', js: 'zoomSeat = function(){}' }] });
   GXS.add({ id: 'ds-help', name: 'Rules drawer', ask: 'Do the rules read clearly?', seed: 4, when: booted,
     setup: function () { begin({ players: 4, mission: 2, seed: 4 }); toPlay(); return wait(300); },
-    checks: [{ kind: 'tap', sel: '#helpB', name: 'rules open', state: function () { return !!document.querySelector('.gxh-rules,.gxh-sheet,[class*=gxh-r]'); }, expect: function (b, a) { return a || 'no rules'; } }] });
+    checks: [{ kind: 'tap', sel: '#helpB', name: 'rules open', state: function () { return !!document.querySelector('#gxr:not([hidden]) h2'); }, expect: function (b, a) { return a || 'no rules'; } }] });
   GXS.add({ id: 'ds-signal', name: 'Send a signal', ask: 'Signal, then tap a white card', seed: 9, when: booted,
     setup: function () { begin({ players: 4, mission: 2, seed: 9 }); toPlay(); clearTimeout(UI.timer); G.turn = G.lead = 0; render(); return wait(400); },
     checks: [{ kind: 'play', name: 'signal sent', snap: function () { return { u: G.commUsed[0] }; }, steps: [{ sel: '#sigB' }, { sel: '#hand .cd.sigok' }], idle: function () { return true; },

@@ -59,7 +59,7 @@ async function run(b, W, H) {
   const covered = await p.evaluate(() => [...document.querySelectorAll('#belt .hc[data-id], #tbl .seat')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 4) return false; const u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return u && u.closest('.gxst-card'); }).length);
   if (covered) note(covered + ' board items under the lesson card');
   await tap('[data-gx="rulesd"]');
-  const opened = await p.evaluate(() => document.querySelector('[data-gx="rulesd"]').getAttribute('aria-expanded') === 'true' || !!document.querySelector('.gx-drawer[open], dialog[open], .gxh-card'));
+  const opened = await p.evaluate(() => window.GXR && GXR.isOpen() || document.querySelector('[data-gx="rulesd"]').getAttribute('aria-expanded') === 'true' || !!document.querySelector('.gx-drawer[open], dialog[open], .gxh-card'));
   if (!opened) note('non-lesson tap (Rules) did nothing');
   await p.keyboard.press('Escape'); await p.evaluate(() => { try { GX.close(); } catch (e) { } try { GXH.hide(); } catch (e) { } }); await sleep(300);
   // 4) hint: nudge, then show (ring on the dish, never under the card)
