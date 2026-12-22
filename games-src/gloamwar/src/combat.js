@@ -17,6 +17,7 @@ function startBattle(G, s, from, to, u, o) {
   if (!ar.def) { // garrison-only target from an adjacent region: the walls are already manned and nobody outside: treat as a siege from outside -> move in
     return;
   }
+  if (G.mp) mpTouch(G, natsIn(go), at);
   attackedNations(G, ar.def, 'attacked', to);
   log(G, s, (s === 'D' ? 'Empire' : 'Night Court') + (B.siege ? ' storms the walls of ' : B.sortie ? ' sallies out at ' : ' attacks ') + REG[to].n, 'battle');
   ev(G, { k: 'battle', from: from, to: to, s: s });

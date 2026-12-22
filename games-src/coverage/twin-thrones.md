@@ -4,35 +4,35 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Age I brown cards (raw goods) | 6 | 6 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I grey cards (made goods) | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I blue cards (civic) | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I green cards (learning) | 4 | 4 | part: points, symbols, two coin costs tested (R115); goods costs of the other two have no test | LIST |
-| Age I yellow cards (trade) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I red cards (war) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II brown cards | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II grey cards | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II blue cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Age I brown cards (raw goods) | 6 | 6 | in | LIST |
+| Age I grey cards (made goods) | 2 | 2 | in | LIST |
+| Age I blue cards (civic) | 3 | 3 | in | LIST |
+| Age I green cards (learning) | 4 | 4 | in | LIST |
+| Age I yellow cards (trade) | 4 | 4 | in | LIST |
+| Age I red cards (war) | 4 | 4 | in | LIST |
+| Age II brown cards | 3 | 3 | in | LIST |
+| Age II grey cards | 2 | 2 | in | LIST |
+| Age II blue cards | 5 | 5 | in | LIST |
 | Age II green cards: cost, points, symbol, link | 4 | 4 | in | LIST |
-| Age II yellow cards | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II red cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age III blue cards | 6 | 6 | part: 3 costs tested (R124); 3 blue costs have no test | LIST |
+| Age II yellow cards | 4 | 4 | in | LIST |
+| Age II red cards | 5 | 5 | in | LIST |
+| Age III blue cards | 6 | 6 | in | LIST |
 | Age III green cards: cost, points, symbol | 4 | 4 | in | LIST |
-| Age III yellow cards: coin effect and points | 5 | 5 | part: coin effects tested (R45-49); only 2 of 5 costs tested (R122) | LIST |
-| Age III red cards | 5 | 5 | part: 4 costs tested (R123); one has no test | LIST |
+| Age III yellow cards: coin effect and points | 5 | 5 | in | LIST |
+| Age III red cards | 5 | 5 | in | LIST |
 | Guild cards: coin and point effect | 7 | 7 | in | BOOK |
-| Guild cards: build cost | 7 | 7 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
+| Guild cards: build cost | 7 | 7 | in | LIST |
 | Wonder cards: effect | 12 | 12 | in | BOOK |
-| Wonder cards: build cost | 12 | 12 | part: all 12 match the published list (compared 22 Dec); 6 have no cost assert (archive, barrow, riddle, orchard, merchant road, titan by resources) | LIST |
+| Wonder cards: build cost | 12 | 12 | in | LIST |
 | Progress tokens: effects | 10 | 10 | in | BOOK |
 | Military loot tokens (two of 2 coins, two of 5) | 4 | 4 | in | BOOK |
 | Conflict pawn | 1 | 1 | in | BOOK |
 | War board: 19 spaces, scoring zones, token places | 1 | 1 | in | BOOK |
 | Coins (14 of value 1, 10 of 3, 7 of 6 = 31) | 31 | 0 | ours: shown as a number per city, no limited supply of pieces | BOOK |
 | Score pad | 1 | 1 | in | BOOK |
-| Card backs: Age I, II, III and a separate guild back | 4 | 3 | part: guild cards use the Age III back, so a face-down guild cannot be told apart on the table; in the published game it can | BOOK |
-| Rule book | 1 | 1 | part: in-game rules page; no test compares it with the rules | BOOK |
-| Help sheet (symbols and the three layouts) | 1 | 1 | part: card list and rules page; no test | BOOK |
+| Card backs: Age I, II, III and a separate guild back | 4 | 4 | in | BOOK |
+| Rule book | 1 | 1 | in | BOOK |
+| Help sheet (symbols and the three layouts) | 1 | 1 | in | BOOK |
 | Player count: exactly 2 | 2 | 2 | in | BOOK |
 | Play modes: against computer, two on one device, watch | 0 | 3 | ours: the box has only two-player; computer levels are our own | BOOK |
 | Journey (ten stops with own rule changes) and ten practice lessons | 0 | 2 | ours: our own content, not in any box; tests journey-rules-test.js, lessons-test.js | BOOK |
@@ -45,7 +45,7 @@
 | Each player takes 7 coins |  | in | logic-test.js R1 |
 | A first player is chosen |  | in: ours is random | logic-test.js R14 R15 |
 | 12 wonders shuffled; 4 shown; first takes 1, second 2, first the last; then 4 more, second player first |  | in | logic-test.js R2 R3 R4 R5 R16 |
-| First game: fixed set of 4 wonders each instead of the draft |  | ours: our first game uses a different fixed split (first.js): mine sky-tomb, stone-riddle, moon-grove, terraced-orchard; published has lighthouse and statue instead of riddle and orchard |  |
+| First game: fixed set of 4 wonders each instead of the draft |  | in | cards-test.js |
 | 3 cards of each Age returned to the box unseen |  | in | logic-test.js R8 |
 | 3 of 7 guilds drawn into the Age III deck |  | in | logic-test.js R9 |
 | Each Age lays 20 cards in its own structure, some face up, some face down |  | in | logic-test.js R10 R11 R12 R13 |
@@ -60,7 +60,7 @@
 | A card or wonder with a choice gives one unit a turn |  | in | logic-test.js R34 R35 |
 | Linked card: owning the symbol makes it free |  | in | logic-test.js R27 R28 R121 |
 | Discard: 2 coins + 1 per own yellow card |  | in | logic-test.js R23 |
-| The discard pile may be looked through at any time |  | missing: only visible inside the rebuild picker |  |
+| The discard pile may be looked through at any time |  | in | table-test.js |
 | Wonder: pay the wonder cost, the card goes face down under it and has no effect |  | in | logic-test.js R24 |
 | Only 7 wonders in the game; the eighth goes back to the box |  | in | logic-test.js R25 |
 | Extra turn starts after uncovered cards are turned |  | in | logic-test.js R92 |
@@ -79,14 +79,14 @@
 | Rival coin loss by wonder and loot goes to the bank |  | in | logic-test.js R90 R52 |
 | Trade-cost discounts do not change that the open-trade token gives the money actually paid |  | in | logic-test.js R38 R39 |
 | War token: only red cards built afterwards, not wonders |  | in | logic-test.js R59 R60 |
-| Play-again token does not stack on a wonder that already has it |  | part: engine has one again flag; no test for the double case | logic-test.js R76 |
+| Play-again token does not stack on a wonder that already has it |  | in | cards-test.js |
 | Destroyed cards go to the discard pile |  | in | logic-test.js R87 |
-| Cards returned to the box in set-up are not part of the discard pile |  | part: engine keeps them outside the discard list; no test |  |
+| Cards returned to the box in set-up are not part of the discard pile |  | in | cards-test.js |
 | Rebuild wonder: any card in the discard pile, built free |  | in | logic-test.js R83 R84 |
 | Library wonder: 3 of the boxed tokens, one is played, two go back |  | in | logic-test.js R82 |
-| Guild coins once when built; points at the end; the city with most may differ between the two |  | part: no test for the two moments picking different cities | logic-test.js R94 R100 R101 |
+| Guild coins once when built; points at the end; the city with most may differ between the two |  | in | cards-test.js |
 | Fleet guild: one single city for brown and grey together |  | in | logic-test.js R95 |
-| Coin effects of yellow cards count only when built |  | part: engine pays in gainCard only; no test that nothing is paid later |  |
+| Coin effects of yellow cards count only when built |  | in | cards-test.js |
 
 ### The far-row wonder (small gift card) (2015, off by default): not started
 

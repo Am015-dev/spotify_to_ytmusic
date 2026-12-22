@@ -15,6 +15,7 @@ var WHAI = (function () {
     sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4, wbs: 3, mp: 3 };
   try { if (typeof process !== 'undefined' && process.env && process.env.WHW) { var o = JSON.parse(process.env.WHW); for (var k in o) W[k] = o[k]; } } catch (e) { }
   try { if (typeof process !== 'undefined' && process.env && process.env.WHC) { var oc = JSON.parse(process.env.WHC); for (var lv in oc) for (var k2 in oc[lv]) CFG[lv][k2] = oc[lv][k2]; } } catch (e) { }
+  function apOf(p, a) { return a.cat[0] === 'pet' ? 3 * (1 + p.zoo.filter(function (id) { return WH_.CARD[id].cat[0] === 'pet'; }).length) : a.ap; }   // farm friends: 3, then 6, then 9
   function freeCells(G, s) {
     var p = G.pl[s], I = WH_.MAP.info(p.map), used = {}, free = 0;
     p.bld.forEach(function (b) { b.cells.forEach(function (k) { used[k] = 1; }); });
@@ -104,7 +105,7 @@ var WHAI = (function () {
       var a = WH_.CARD[c];
       if (a && a.type === 'animal') {
         var ok = WH_.reqOk(G, s, a), hm = ok && WH_.homes(G, s, a).length > 0, pay = p.money >= WH_.animalCost(G, s, a, 0);
-        ha += hm ? Math.min(W.fitCap, W.fit * (a.ap + 2.5 * a.cp + 1.2 * a.rp + 2) * (pay ? 1 : 0.6)) : ok ? W.hb + a.ap * W.unfit : W.hb * 0.6;
+        ha += hm ? Math.min(W.fitCap, W.fit * (apOf(p, a) + 2.5 * a.cp + 1.2 * a.rp + 2) * (pay ? 1 : 0.6)) : ok ? W.hb + apOf(p, a) * W.unfit : W.hb * 0.6;
       } else ha += W.hb;
     });
     st += Math.min(ha, W.fitCap * 1.5);
@@ -238,7 +239,7 @@ var WHAI = (function () {
   // trade dock: sell the least useful card when the hand is over its limit, or when 3 money pay for an animal that has a home
   function dockSale(G, s, L) {
     var D = L.filter(function (m) { return m.t === 'dock'; }), p = G.pl[s]; if (!D.length) return null;
-    var val = function (c) { var a = WH_.CARD[c]; if (a.type !== 'animal') return 4; return (WH_.reqOk(G, s, a) ? 5 : 0) + (WH_.homes(G, s, a).length ? 6 : 0) + a.ap - a.cost / 4; };
+    var val = function (c) { var a = WH_.CARD[c]; if (a.type !== 'animal') return 4; return (WH_.reqOk(G, s, a) ? 5 : 0) + (WH_.homes(G, s, a).length ? 6 : 0) + apOf(p, a) - a.cost / 4; };
     var home = p.hand.some(function (c) { var a = WH_.CARD[c]; if (a.type !== 'animal' || !WH_.reqOk(G, s, a) || !WH_.homes(G, s, a).length) return false; var k = WH_.animalCost(G, s, a, 0); return k > p.money && k <= p.money + 3; });
     if (p.hand.length <= p.handLimit && !(home && p.hand.length > 1)) return null;
     return D.sort(function (a, b) { return val(a.c) - val(b.c) || (a.c < b.c ? -1 : 1); })[0];

@@ -35,7 +35,7 @@ var WHT = (function () {
   }
   function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }
   function motion() { return !(window.WHART && WHART.motion && !WHART.motion()) && !window.WH_TURBO; }
-  var SEATC = ['#3f7fb8', '#c94a36', '#a5710f', '#37814a'];   // one colour per seat: ribbon, border, outline (white text reads on all four)
+  var SEATC = ['#2f6ca3', '#b93d2a', '#8a5c08', '#2f7642'];   // one colour per seat: ribbon, border, outline (white text reads on all four)
   function pcBig() { return !narrow() && innerHeight >= 520; }   // laptop: both parks lie on the table, the middle is always yours
   function narrow() { return innerWidth < 720 || (innerWidth < 1000 && innerHeight > innerWidth); }
   function nm(id) { return window.WHR ? WHR.nm(id) : id; }
