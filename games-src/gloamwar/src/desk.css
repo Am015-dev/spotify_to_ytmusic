@@ -329,3 +329,4 @@ html body.gwp #t2tray .t2d.spd { box-shadow: 0 0 0 3px #e8b63c, 0 3px 0 #8a6414 
 @media (orientation: landscape) { .fan:has(.hc:nth-child(8)) .hc:not(:last-child) { margin-right: -88px; } }
 @media (orientation: landscape) and (max-width: 1700px) { .fan:has(.hc:nth-child(7)) .hc:not(:last-child) { margin-right: -40px; } }
 @media (orientation: landscape) and (min-width: 1701px) { html body.gwp #t2tray .t2dice:has(.t2d[data-i]:nth-child(8)), html body.gwp #t2tray .t2dd:has(.t2d:nth-child(8)) { gap: 8px; } html body.gwp #t2tray :is(.t2dice, .t2dd):has(.t2d[data-i]:nth-child(8)) :is(.t2d[data-i], .t2lamp) { width: 54px !important; height: 54px !important; flex-basis: 54px; } }
+body:has(#t2zoom) #t2view { visibility: hidden; }   /* an open window lays its close button there */

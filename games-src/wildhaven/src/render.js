@@ -544,6 +544,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, BONUS: BONUS, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, iconName: iconName, BONUS: BONUS, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

@@ -107,6 +107,7 @@
     return a;
   }
 
+  var BRIGHT = { 1: [0], 2: [2, 3], 3: [0, 1, 2], 4: [0, 1, 2, 3] };   // two players: green and yellow get furthest (measured), every other choice is open
   function newGame(o) {
     o = o || {}; var solo = o.mode === 'solo', np = solo ? 3 : o.players || 4, stage = o.stage && o.stage !== 'A' ? o.stage : null, prac = o.mode === 'practice';
     var G = { v: 2, level: o.plus || prac || stage === 'F' ? 'beginner' : o.level || 'beginner', gentle: !!o.gentle, gone: [], seed: (o.seed >>> 0) || 1, np: np, turn: 0, cur: 0, seats: [], rows: [], woke: [], river: [], bonus: [], lastLight: true,
@@ -139,9 +140,10 @@
     else for (var i = 0; i < (o.prisms != null ? o.prisms : 3); i++) G.bonus.push({ id: 'rp' + i, k: 'p', river: 1 });     // R8 (journey chapters may set fewer)
     if (o.favors != null) G.favors = o.favors;                                          // R9 (journey chapters may start with fewer)
     G.recipes = stage === 'F' ? ['any3', 'trip', 'r159'] : np === 3 ? ['col3', 'dif3', 'n19', 'pair', 'trip', 'r159'] : ['any2', 'any3', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'];  // R5, R30, F4s
+    var BR = o.bright && o.bright.length === np ? o.bright : BRIGHT[np], REST = [0, 1, 2, 3].filter(function (c) { return BR.indexOf(c) < 0; });   // F3s: which colours sit at the table
     for (var s = 0; s < np; s++) {
       var S = { color: SEATC[s], ai: s > 0, discs: G.plus && stage === 'E' ? [null] : [null, null] }, deck, own3 = (o.dkdeck || []).indexOf(s) >= 0;
-      if (stage === 'F') { S.help = ETERNALS[FAMILIES[3][s]].help; S.bright = FAMILIES[3][s]; S.own = []; deck = shuffle(G, eternalDeck(FAMILIES[3][s])); }   // F3s
+      if (stage === 'F') { var bc = BR[s]; S.color = SEATC[bc]; S.color2 = np === 2 ? SEATC[REST[s]] : null; S.bright = FAMILIES[3][bc]; S.help = ETERNALS[S.bright].help; S.own = []; deck = shuffle(G, eternalDeck(S.bright)); }   // F3s
       else {
         deck = shuffle(G, own3 ? purple('dk' + s, [1, 2, 3, 4, 5]) : starter(SEATC[s], 's'));   // R2, N6
         if (np === 2) deck = deck.concat(shuffle(G, starter(SEATC[s + 2], 'x')).slice(3));  // R4
@@ -583,7 +585,7 @@
       if (row.ghost) row.ghost = G.ghost[row.lap] || row.ghost;                              // B2: next Ghost Quarter card turns up
       if (!row.et.length && row.w > 7 - (G.gentle ? 1 : 0)) row.closed = true;               // B1, F11s: no lap after the fourth Sleeper
       if (!row.et.length && G.mode === 'practice') row.closed = true;                        // M1
-      if (own) setStone(G, SEATC[G.cur + (S.own.length > 1 ? 2 : 0)], 'seat');
+      if (own) setStone(G, S.own.length > 1 ? S.color2 : S.color, 'seat');
       if (G.woke.length === 9) star(G, 'e9');                                              // R44
       if (ETERNALS[id].once) driftWake(G, id, r, own);                                     // E2
       if (/^c\d/.test(id) && askMoves({ __proto__: G, asks: [{ k: 'clay' }] }).length) G.asks.push({ k: 'clay' });   // M1

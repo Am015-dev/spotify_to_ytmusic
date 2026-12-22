@@ -31,7 +31,7 @@ function check(seat,tag){if(X.G.step==='act'&&seat===X.G.actor&&!X.G.q&&checks%5
   if(checks%7===0&&real.step==='act'&&seat===real.actor&&!real.q){X.ai.setAiSeed(salt);const w1=JSON.stringify(X.ai.whatWeKnow(seat,30));X.G=P;X.ai.setAiSeed(salt);let w2;try{w2=JSON.stringify(X.ai.whatWeKnow(seat,30))}finally{X.G=real}if(w1!==w2){diffW++;if(bad.length<6)bad.push(tag+' whatWeKnow differs')}}}
 const t0=Date.now();
 for(let n=+process.argv[3]||1;n<=(+process.argv[4]||66);n++)for(const np of [2,3,4,5]){if(!X.MISSIONS[n].pl.includes(np))continue;for(let g=0;g<seeds;g++){
-  X.setSeed(4242+n*31+np*7+g);X.ai.setAiSeed(99);X.newGame({np,mission:n,mode:'ai',lv:['normal','easy','hard','normal','easy'],chars:n>=31?{1:'ch_new3',2:'ch_new4',3:'ch_new1',4:'ch_new2'}:{}});games++;let k=0;
+  X.setSeed(4242+n*31+np*7+g);X.ai.setAiSeed(99);X.newGame({np,ew:+process.env.EW||0,mission:n,mode:'ai',lv:['normal','easy','hard','normal','easy'],chars:n>=31?{1:'ch_new3',2:'ch_new4',3:'ch_new1',4:'ch_new2'}:{}});games++;let k=0;
   while(!X.G.over&&k++<1500){const s=X.sideToAct();if(s>=0&&k%3===0)check(s,`job ${n} ${np}p step ${k}`);if(k%11===0)for(const q of X.G.seats)if(q.i!==s)check(q.i,`job ${n} ${np}p off-turn ${q.i}`);
     const st=X.ai.aiStep();if(!st)break;const r=X.performMove(st.m,st.seat);if(!r.success)break}}}
 console.log(`hidden-test: ${games} games, ${checks} poisoned decisions; knowledge differs ${diffK}, decision differs ${diffM}, what-we-know differs ${diffW}; ${((Date.now()-t0)/1000).toFixed(0)}s`);

@@ -415,8 +415,13 @@ PH.mini = function () {   // the phone: where am I on the board? The whole map i
   if (e._k !== key) { e._k = key; var p = TB.coPos(G); e.innerHTML = '<svg viewBox="0 0 ' + MAPW + ' ' + MAPH + '" aria-hidden="true"><path d="' + own.N + '" fill="#c9bb8e"/><path d="' + own.D + '" fill="#3f69b0"/><path d="' + own.G + '" fill="#a83a30"/><path d="' + lit + '" fill="#ffd76a" stroke="#ffd76a" stroke-width="14"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="46" fill="#ffd24a" stroke="#1b130c" stroke-width="16"/><rect id="phVw" fill="none" stroke="#fff" stroke-width="26"/></svg>'; }
   PH.frame();
 };
-PH.all = function (on, rid) {   // the whole map: my edge steps down, the pieces get small; a tap on a place goes there
-  PH.whole = on; document.body.classList.toggle('dkwhole', on); T2.sfx('knock'); if (!on && rid) { var c = PH.cam([rid], .4, PH.read(), PH.read()); MV.minK = PH.minK(); DIR.glide(c, 380, 'go'); T2.paint(); return; }
+document.addEventListener('pointerdown', function (e) { PH.fin = [e.clientX, e.clientY]; PH.eat = 0; }, true);
+document.addEventListener('click', function (e) { if (PH.eat) { PH.eat = 0; e.stopPropagation(); e.preventDefault(); } }, true);   // the touch that closed the whole map must not also press what comes back under it
+PH.under = function () {   // the place whose middle is nearest to the finger: on the small whole map its neighbour's piece or name often lies on top of it
+  if (!PH.fin) return null; var x = (PH.fin[0] - MV.tx) / MV.k, y = (PH.fin[1] - MV.ty) / MV.k, b = null, d = 1e9; REGIONS.forEach(function (r) { var q = Math.hypot(r.x - x, r.y - y); if (q < d) { d = q; b = r.id; } }); return b;
+};
+PH.all = function (on, rid, near) {   // the whole map: my edge steps down, the pieces get small; a tap on a place goes there
+  PH.whole = on; document.body.classList.toggle('dkwhole', on); T2.sfx('knock'); if (!on && rid) { PH.eat = 1; var c = PH.cam(near ? [rid, near] : [rid], .4, PH.read(), PH.read()); MV.minK = PH.minK(); DIR.glide(c, 380, 'go'); T2.paint(); return; }
   if (on) { var V = PH.view(); PH.k0 = [MV.k, MV.tx, MV.ty]; MV.minK = PH.minK(); DIR.glide(PH.clamp({ k: MV.minK, tx: 0, ty: 0 }), 380, 'whole'); } else { MV.minK = PH.minK(); DIR.glide(PH.clamp({ k: PH.k0[0], tx: PH.k0[1], ty: PH.k0[2] }), 380, 'back'); } T2.paint();
 };
 PH.frame = function () { var q = document.getElementById('phVw'); if (!q || !PH.on) return; var V = PH.view(), a = Math.max(13, (V.l - MV.tx) / MV.k), b = Math.max(13, (V.t - MV.ty) / MV.k); q.setAttribute('x', a); q.setAttribute('y', b); q.setAttribute('width', Math.max(0, Math.min(MAPW - 13, (V.r - MV.tx) / MV.k) - a)); q.setAttribute('height', Math.max(0, Math.min(MAPH - 13, (V.b - MV.ty) / MV.k) - b)); };
@@ -509,7 +514,7 @@ PH.explain = function (k) {
   var pt = T2.paint; T2.paint = function () { T2.build(); PH.sync(); var r = pt.apply(this, arguments); if (PH.on && G && T2.active()) { if (PH.lay()) { MV.fit(); T2.board(); } PH.places(); PH.paint(); document.body.classList.toggle('meG', T2.me() === 'G'); PH.names(); PH.mini(); PH.badges(); PH.follow(); } return r; };
   var rd = render; render = function () { var r = rd.apply(this, arguments); if (PH.on && !T2.active()) PH.sync(); return r; };
   wrap(T2, 'tapRegion', function (old, _t, rid) {   // an attack is the one thing asked twice: it cannot be taken back
-    if (PH.whole) { PH.all(false, rid); return true; } if (T2.split && T2.split.length && T2.split[0].to === rid) { var tc = TR.on() && TR.chips()[0]; if (tc) tc.go(); else T2.play(T2.split[0]); return true; }   // the place again = they go
+    if (PH.whole) { PH.all(false, rid, PH.under()); return true; } if (T2.split && T2.split.length && T2.split[0].to === rid) { var tc = TR.on() && TR.chips()[0]; if (tc) tc.go(); else T2.play(T2.split[0]); return true; }   // the place again = they go
     var o = PH.pick && PH.pick.o; if (o) { if ((o.rids || [])[0] === rid) { PH.pick = null; o.go(); return true; } PH.pick = null; }
     var hit = function (r) { return T2.myTurn() && T2.tg && (T2.tg.r[r] || []).filter(function (x) { return x.kind === 'atk' && /^(die|atk|eatk)$/.test(x.m.t); })[0]; }, a = hit(rid), f0 = T2.from, one, r0;
     if (!a) { r0 = old.call(T2, rid); one = T2.from && T2.from !== f0 ? Object.keys(T2.tg.r) : []; if (one.length !== 1 || !(a = hit(one[0]))) return r0; rid = one[0]; }   // this army has one target: the field of battle opens at once
