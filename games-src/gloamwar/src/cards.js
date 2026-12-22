@@ -21,8 +21,8 @@ var CB = {
   sword: { t: 'The Heir\'s Sword', i: 4, text: 'With {kestrel}: she does not lead, 1 miss becomes a hit, 2 if crowned.' },
   death: { t: 'He Stays Behind', i: 6, text: 'A strategos falls: 1 hit less. Or a companion: his level less.' },
   defy: { t: 'Not One Step Back', i: 0, text: 'With a companion: none of them leads. The Court\'s card is cancelled.' },
-  fate: { t: 'The Struck Shadow', i: 6, text: 'With a leader: a re-roll hit also removes a Wraith; 2 hits, a minion.' },
-  sudden: { t: 'First Blood', i: 2, text: 'With a leader: first strike, 1 die per leadership.' },
+  fate: { t: 'The Struck Shadow', i: 6, text: 'With a strategos or companion: 1 re-roll hit also removes a Wraith; 2, a minion.' },
+  sudden: { t: 'First Blood', i: 2, text: 'With a strategos or companion: first strike, 1 die per leadership.' },
   brave: { t: 'Shoulder to Shoulder', i: 3, text: '1 Court die less for each companion here, at least 1 stays.' },
   roots: { t: 'Wrath of the Wood', i: 3, text: 'Among the {va}, in {whisperwood} or {corvel}: +2 to your roll.' },
   dusk: { t: 'Under the Trees', i: 3, text: 'Among the {va}, in {whisperwood} or {corvel}: 2 Court dice at most.' },
@@ -101,7 +101,7 @@ K(10, 'DS', 'A', 'Relief Column', 'quarter', 'ds20', 'relief', [{ o: 'attack', r
 K(11, 'DS', 'A', 'Path of the Charcoal Burners', 'sudden', 'x-ds11', 'woses', [{ o: 'woses' }], 'With the {va} at war and an Empire army in {citadel}: an army among the {va} goes straight to {citadel}, or to a free region next to it when it is besieged.');
 K(12, 'DS', 'A', 'Without Sleep', 'panic', 'ds23', 'compArmyMove', [{ o: 'far', steps: 2, comp: 1 }], 'An army with a companion moves up to 2 regions. The way must be free. It picks up nobody on the way.');
 K(13, 'DS', 'M', 'The Pharion Dromons', 'charge', 'ds04', 'coast', [{ o: 'rec', coast: 1, nat: 'gr', u: ['u', 'u'] }], 'When the {gr} are at war: raise 2 of their units in one coast region with an Empire army.');
-K(14, 'DS', 'M', 'Wardens of the Golden Gate', 'charge', 'ds03', '', [{ o: 'rec', at: ['citadel'], nat: 'au', u: ['u', 'l'] }], 'Raise 1 {au} unit and 1 strategos in {citadel}.');
+K(14, 'DS', 'M', 'Keepers of the Golden Gate', 'charge', 'ds03', '', [{ o: 'rec', at: ['citadel'], nat: 'au', u: ['u', 'l'] }], 'Raise 1 {au} unit and 1 strategos in {citadel}.');
 K(15, 'DS', 'M', 'Archers of {silverbough}', 'day', 'ds07', '', [{ o: 'rec', at: ['silverbough'], nat: 'gr', u: ['u'] }, { o: 'draw', d: 'DS', n: 1 }], 'Raise 1 {gr} unit in {silverbough}. Then draw a strategy card.');
 K(16, 'DS', 'M', 'Thrakan Horsemen', 'day', 'ds05', '', [{ o: 'rec', comp: 'va', at: ['hallowmead'], nat: 'va', u: ['u', 'l'] }], 'Raise 1 {va} unit and 1 strategos in {hallowmead}, or in a region of the {va} with a companion.');
 K(17, 'DS', 'M', 'The Bear of {ferrystone}', 'scouts', 'x-ds17', '', [{ o: 'rec', at: ['ferrystone'], nat: 'hl', u: ['u', 'l'] }], 'Raise 1 {hl} unit and 1 strategos in {ferrystone}.');
@@ -155,7 +155,7 @@ K(14, 'GS', 'A', 'Giants of the Pits', 'kill', 'gs05', 'warArmy:pt', [{ o: 'rec'
 K(15, 'GS', 'A', 'The Black Forges', 'kill', 'gs12', 'forge', [{ o: 'forge', n: 2 }], 'When the {pt} is at war: 2 of its skutatoi anywhere become cataphracts.');
 K(16, 'GS', 'M', 'The Cult Gathers', 'host', 'gs08', 'minion:vael', [{ o: 'rec', at: ['nbrass'], nat: 'cv', u: ['r', 'r'] }, { o: 'rec', at: ['sbrass'], nat: 'cv', u: ['r', 'r'] }, { o: 'rec', at: ['corvel'], nat: 'cv', u: ['u', 'u'] }], 'With {vael} in play: raise 2 {cv} skutatoi in {nbrass}, 2 in {sbrass} and 2 units in {corvel}.');
 K(17, 'GS', 'M', 'The Dune Lords', 'host', 'gs04', '', [{ o: 'rec', home: 'sh', nat: 'sh', u: ['r', 'r'], pairs: 3 }], 'Raise 2 {sh} skutatoi in each of 3 of their settlements.');
-K(18, 'GS', 'M', 'News of a Crown', 'relent', 'x-gs18', 'queen', [{ o: 'rec', at: ['wraithpass'], nat: 'pt', u: ['r', 'r', 'r', 'r', 'r', 'l'] }], 'With {kestrel} crowned: raise 5 Throne skutatoi and 1 Lamp Wraith in {wraithpass}.');
+K(18, 'GS', 'M', 'She Wears the Purple', 'relent', 'x-gs18', 'queen', [{ o: 'rec', at: ['wraithpass'], nat: 'pt', u: ['r', 'r', 'r', 'r', 'r', 'l'] }], 'With {kestrel} crowned: raise 5 Throne skutatoi and 1 Lamp Wraith in {wraithpass}.');
 K(19, 'GS', 'M', 'Drums in the Mountains', 'onslaught', 'gs06', '', [{ o: 'rec', at: ['gram', 'mine'], nat: 'pt', u: ['u', 'u', 'l'] }], 'Raise 2 Throne units and 1 Lamp Wraith in {gram} or {mine}.');
 K(20, 'GS', 'M', 'The Pits Fill Again', 'onslaught', 'gc23', '', [{ o: 'rec', at: ['guldur'], nat: 'pt', u: ['r', 'r', 'r'] }, { o: 'rec', at: ['peak'], nat: 'pt', u: ['r', 'r', 'r'] }], 'Raise 3 Throne skutatoi in {guldur} and 3 in {peak}.');
 K(21, 'GS', 'M', 'The Salt-Flat Riders', 'strife', 'gs03', 'east', [{ o: 'rec', at: 'east', nat: 'sh', u: ['r', 'r', 'r', 'r', 'r'] }], 'When the {sh} are at war: raise 5 of their skutatoi in one free region of theirs on the eastern edge.');

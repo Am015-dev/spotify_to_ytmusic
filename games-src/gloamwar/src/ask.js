@@ -52,8 +52,8 @@
     var V = PH.view(); if (q[0] < V.l + 12 || q[0] > V.r - 12 || q[1] < V.t + 12 || q[1] > V.b - 8) return false; return ![].some.call(document.querySelectorAll('#app button'), function (e) { var r = e.getBoundingClientRect(); return r.width && r.top < V.b - 4 && r.bottom > V.t && q[0] > r.left - 26 && q[0] < r.right + 26 && q[1] > r.top - 26 && q[1] < r.bottom + 26; });
   };
   var seen = function (tg) {   // a question whose lit places are all out of sight brings the nearest of them to the middle, once
-    var d = eff(), rs = Object.keys(tg.r || {}); if (!d || !rs.length) return; var k = [G.turn, G.log.length, d.i, rs.length, T2.cm, T2.from].join(); if (seen.k === k || PH.wide()) return;
-    setTimeout(function () { if (seen.k === k || !eff() || DIR.busy() || !MV.k) return; seen.k = k; var V = PH.view(), at = function (r) { return [MV.tx + REG[r].x * MV.k, MV.ty + REG[r].y * MV.k]; }, c = [(V.l + V.r) / 2, (V.t + V.b) / 2]; if (rs.some(function (r) { var q = at(r); return PH.clear(q); })) return;
+    var rs = Object.keys(tg.r || {}), on = function () { return T2.myTurn() && !SIMPLE.pending && (G.pend || T2.sel >= 0) && !PH.pick; }; if (!rs.length || !on()) return; var k = [G.turn, G.log.length, eff() ? eff().i : T2.sel, tg.kind, rs.length, T2.cm, T2.from].join(); if (seen.k === k || PH.wide()) return;
+    setTimeout(function () { if (seen.k === k || !on() || DIR.busy() || !MV.k) return; seen.k = k; var V = PH.view(), at = function (r) { return [MV.tx + REG[r].x * MV.k, MV.ty + REG[r].y * MV.k]; }, c = [(V.l + V.r) / 2, (V.t + V.b) / 2]; if (rs.some(function (r) { var q = at(r); return PH.clear(q); })) return;
       rs.sort(function (a, b) { var p = at(a), q = at(b); return Math.hypot(p[0] - c[0], p[1] - c[1]) - Math.hypot(q[0] - c[0], q[1] - c[1]); }); var cam = PH.cam(rs.slice(0, 1), .5, Math.max(PH.minK(), PH.read() * .82), PH.read() * 1.25); if (cam) { DIR.closeDecide(); DIR.glide(cam, 380, 'look', function () { DIR.openDecide(); }); } }, 600);
   };
   PH.chips = function () {
