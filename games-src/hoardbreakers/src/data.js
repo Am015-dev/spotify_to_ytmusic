@@ -257,7 +257,7 @@ D.ITEM = {}; D.ITEMS.concat(D.EXTRA.items).forEach(function (c) { D.ITEM[c.id] =
 D.LEVELS = { easy: { nm: 'Easy', surges: 3 }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
 // ---- the four encounters that only their adventure brings. sure = cannot be bought off (as published)
 D.ENCA = [
-  C('comes', 'event', 'It Turns Over', 'The dragon lands on the tile with an open edge nearest to you. Then draw another card.', { fx: 'comes', sure: 1, more: 1 }),
+  C('comes', 'event', 'Wings Over Us', 'The dragon lands on the tile with an open edge nearest to you. Then draw another card.', { fx: 'comes', sure: 1, more: 1 }),
   C('song', 'event', 'They Sing Louder', 'One hour less at the gate. The last one gone: all is lost. Draw another card. This one comes every time.', { fx: 'song', sure: 1, more: 1, back: 'top' }),
   C('flare', 'event', 'The Gate Flares', 'One of the odd ones steps out beside the gate. This card is soon back.', { fx: 'flare', sure: 1, back: 3 }),
   C('breath', 'event', 'Hot Wind', 'All within 1 tile of the dragon: +9, 3 damage, miss 1. This card is soon back.', { fx: 'breath', b: [9, 3, 1], sure: 1, back: 3 })
@@ -306,8 +306,8 @@ D.ADV = {
     tune: { easy: { strew: [2, 4, 5], hp: [3, 5, 6, 8, 9], dark: 5 }, normal: { strew: [3, 5, 7], hp: [3, 6, 7, 8, 9], dark: 4 }, hard: { strew: [3, 6, 8], hp: [3, 6, 7, 8, 9], dark: 4 } },
     before: ['Down here a man without a lamp calls the miners by name.', 'Light the old lamps, or you will not hit him.'], after: 'He leaves one lamp behind, and it never goes out.', lost: 'Now he knows your names too.',
     ask: { q: 'Where does his lamp go?', a: [{ id: 'lamp-us', t: 'With you' }, { id: 'lamp-gate', t: 'Down to the gate' }] } },
-  gate: { no: 11, nm: 'The Red Gate', where: 'The Bone Gate', goal: 'Beat the guards, then push the Red Gate shut. Pushes needed: {n}.', rule: ['It stands open', 'Every {every} rounds a monster comes through the gate, until it is closed.'], size: 11, tile: 't29', room: ['cells', 'camp', 'bears', 'choir', 'nest', 'spoils'], thing: 'rift', rift: 1, enca: ['flare'], win: 'work',
-    tune: { easy: { at: [2, 3], n: [1, 1, 2, 3, 4], every: 6, room: ['cells', 'camp', 'choir'] }, normal: { at: [2, 4], n: [1, 1, 2, 3, 4], every: 4 }, hard: { at: [2, 4], n: [1, 2, 2, 3, 4], every: 4 } },
+  gate: { no: 11, nm: 'The Red Gate', where: 'The Bone Gate', goal: 'Beat the guards, then push the Red Gate shut. Pushes needed: {n}.', rule: ['It stands open', 'Every {every} rounds a monster comes through. The gate has {time} hours, and a card takes one each time.'], size: 11, tile: 't29', room: ['cells', 'camp', 'bears', 'choir', 'nest', 'spoils'], thing: 'rift', rift: 1, enca: ['flare'], win: 'work',
+    tune: { easy: { at: [2, 3], n: [1, 1, 2, 3, 4], every: 6, time: 9, room: ['cells', 'camp', 'choir'] }, normal: { at: [2, 4], n: [1, 1, 2, 3, 4], every: 4, time: 8 }, hard: { at: [2, 4], n: [1, 2, 2, 3, 4], every: 4, time: 7 } },
     before: ['Red Hoods hold a gate open for the dragon\'s guards.', 'Clear the hall and close it.'], after: 'The gate is shut, and far above you the bell is ringing.', lost: 'The gate stands open, and more are coming.' },
   night: { no: 12, nm: 'The Long Night', where: 'Emberhold', goal: 'Hold the yard for {n} rounds.', rule: ['No way on', 'No tiles tonight. Every turn a monster climbs in, from round {wave} on two. Every second turn an encounter comes too.'], size: 0, laid: [['0,-1', 't16', 0], ['1,-1', 't04', 0], ['0,1', 't11', 2], ['1,1', 't03', 2]], siege: 1, win: 'last',
     tune: { easy: { n: [10, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, normal: { n: [11, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, hard: { n: [11, 7, 6, 5, 5], wave: [5, 5, 5, 5, 5] } },
