@@ -244,7 +244,7 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
     if (!human(sideToAct(G)) && !SIMPLE.pending) { DIR.settle(); return; }
     DIR.closeStretch(); DIR.userCam = false; DIR.homing = true; document.body.classList.remove('dirshot');
     if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) step();   // the rival is done but the table still holds: let the turn come to you
-    DIR.setCap(''); var hr = DIR.homeRids(), cam = DIR.on() && !DIR.dec && !(hr.length && hr.every(function (r) { return DIR.where(r) !== 'off'; })) && DIR.homeCam();
+    DIR.setCap(''); var hr = DIR.homeRids(), cam = DIR.on() && !DIR.dec && !(hr.length && hr.every(function (r) { return DIR.where(r) !== 'off'; }) && !(window.PH && PH.on && !PH.wide() && !PH.whole && !FG.on() && MV.k < PH.read() * .78)) && DIR.homeCam();   // a phone that zoomed out for a far move comes back to a zoom you can read
     var end = function () { DIR.homing = false; DIR.homeK = MV.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); };
     if (cam) DIR.glide(cam, 420, 'home', end); else end();
   }, DIR.ms(140));

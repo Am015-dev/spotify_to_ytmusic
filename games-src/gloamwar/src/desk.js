@@ -45,7 +45,7 @@ PH.cam = function (rids, share, kMin, kMax) {   // kMin >= the zoom where the ma
 };
 PH.look = function (rids, share) {
   if (rids.every(function (r) { return DIR.where(r) !== 'off'; })) return;   // the map holds still unless the place is out of view
-  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() : PH.read() * 1.25); if (!cam) return;
+  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * (FG.on() ? .62 : .82)), PH.wide() ? PH.minK() : PH.read() * 1.25); if (!cam) return;
   DIR.closeDecide(); DIR.glide(cam, 380, 'look', function () { DIR.openDecide(); }); PH.mark(PH.marked);   // the outline and name are sized for the zoom it lands on
 };
 PH.follow = function () {   // a new question or a new choice: a phone goes to where it happens (once; after that the player may drag it away)
@@ -218,6 +218,7 @@ PH.why = function () {   // the line of reason: what my best aim is, or what the
   if (p && p.h === 'sep') return CHARS[T2.who].out + ' No hero returns to the relic.';
   if (p) return '';
   if (G.phase === 'company' && G.turn === 1 && !G.scn) return T2.me() === 'D' ? 'You are the Empire. Carry the relic to the Furnace, or take cities worth 4 points.' : 'You are the Night Court. Corrupt the relic to 12, or take cities worth 10 points.';
+  if (G.phase === 'company' && G.turn === 1 && G.scn && G.scn.goal) return (window.ARC && ARC.goalLine && ARC.goalLine(G)) || G.scn.goal.text;
   if (G.phase === 'company') return G.F.prog ? 'Resting puts the relic there for real. It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen.' : 'Your dice come back every turn. The rival first sends some to hunt the relic.';
   if (TW.mine()) { var o = PH.best(); return o ? 'Best aim: ' + o.t + '. ' + o.y : ''; } return '';
 };
@@ -442,7 +443,7 @@ PH.explain = function (k) {
     if (T2.split && T2.split.length) return [T2.split[0].from, T2.split[0].to];
     var ks = T2.myTurn() && T2.tg && Object.keys(T2.tg.r || {}); return ks && ks.length && G.phase !== 'company' ? ks.concat(T2.from || []) : old();
   });
-  wrap(DIR, 'homeCam', function () { return PH.cam(DIR.homeRids(), .8, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() : PH.read()); });
+  wrap(DIR, 'homeCam', function () { return PH.cam(DIR.homeRids(), .8, Math.max(PH.minK(), PH.read() * (FG.on() ? .62 : .82)), PH.wide() ? PH.minK() : PH.read()); });
   wrap(DIR, 'nudge', function () { }); wrap(DIR, 'repin', function () { }); wrap(T2, 'headroom', function () { }); wrap(T2, 'keepIn', function () { }); wrap(T2, 'camGuard', function () { });
   var fa = T2.fitAll; T2.fitAll = function () {
     PH.sync(); if (!PH.on) return fa.apply(this, arguments); PH.lay();
