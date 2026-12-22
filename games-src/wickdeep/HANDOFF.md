@@ -19,6 +19,16 @@ Not built: a move split around an attack (the real rules forbid it, RULES-TRUTH 
 In: 11 regions with own floor, walls, things and one rule each (REGIONS.md, regions.js, look.js), 34 adventures (scen.js), the Old Well with three depths (delve.js),
 story in the rooms, 8 choices, 3 endings (STORY.md, story.js, place.js), the campaign as one drawn map (journey.js). No function is redefined: ui2/ui3/ui10/ui16/ui17 call PLACE and JOURNEY.
 Tests: maptest.js, test/regions.test.js, test/delve.test.js, story-flow.js (real clicks, both sizes), map-shots.js, play-through.js, scen-shots.js. hand.js = play by hand in the shell.
-Balance: `node balance.js 32 <ids> tune` writes tune.js; averages Easier 86, Normal 67, Harder 38 %.
-Open: nobody has played three adventures to the end by hand yet; about 45 of 102 Normal values are outside 50 to 80 % (20 to 32 games each, so 8 to 10 points of noise); hold-outs and cage races (5, 7, 28, 32) last only 5 to 6 rounds;
-doors still use the borrowed picture.
+Balance: `node balance.js 32 <ids> tune` writes tune.js; an id may name one party size (`12:3`). See "Play, my things, difficulty" below.
+Hold-outs and cage races (5, 7, 28, 32) last only 5 to 6 rounds; doors still use the borrowed picture.
+
+## Play, my things, difficulty (22 Dec, evening)
+- Start: `Play` = src/party.js: 2 to 4 heroes as standees, nobody picked for me, then each hero's mat (cards, 30 gold), then adventure 1 or the map. `First game: learn while you play` = the three rooms
+  (`WDROOMS.first`), at their end the same hero choice. showHero (between adventures) is the same mat. Test: test/start.test.js (real taps, both sizes).
+- src/ui19.js: the fan (`WDHAND.arc`, called by ui11.fitHand), a card under a held finger grows and follows the finger, heart (`WDHAND.heart`), piles, items as things (first tap tells, second uses).
+  Look: src/table.css (hands, mats, briefing sheets). style.css is still at its size limit: new rules go into table.css.
+- src/around.js: the world round the rooms, one per region, painted once; `WDAROUND.tone` colours the floor of the 2nd, 3rd... adventure of a region. Test: test/look.test.js.
+- 25 of 34 adventures opened in an empty room: now the nearest door stands open from the set-up (`knock` option, engine.firstDoor; page and balance.js set it, rule tests do not).
+- The scenario level was shifted by tune.js in 14 adventures. That is against the published rule (half the average level, rounded up), so it is gone; tune.js holds only foe HP (h, hd = Harder) and extra foes (x, from the
+  sixth on elites). truth-test.js checks the level of every adventure, party size and difficulty.
+- Title picture: slots `bg-title`, `bg-title-phone` tried with a test picture at both sizes, they work; the owner's borrowed picture stays until his own comes (prompts in ASSET-SLOTS.md).

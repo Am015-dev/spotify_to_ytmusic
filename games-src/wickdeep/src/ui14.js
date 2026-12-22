@@ -132,7 +132,7 @@
     return t;
   }
   var raf = 0;
-  function renderNow() { raf = 0; if (!root.classList.contains('desk') || !G) return; try { L.classList.toggle('many', E.liveHeroes(G).length > (innerHeight < 860 ? 1 : 2) && innerHeight < 940); R.classList.toggle('tight', innerHeight < 940); renderHead(); renderL(); renderR(); } catch (e) { console.error(e); } }
+  function renderNow() { raf = 0; if (!root.classList.contains('desk') || !G) return; try { L.classList.toggle('many', E.liveHeroes(G).length > (innerHeight < 860 ? 1 : 2)); R.classList.toggle('tight', innerHeight < 940); renderHead(); renderL(); renderR(); } catch (e) { console.error(e); } }
   function renderDesk() { if (!raf) raf = requestAnimationFrame(renderNow); }
   window.renderDesk = renderDesk;
   var _rf = refresh; refresh = function () { _rf(); renderDesk(); };
