@@ -60,18 +60,30 @@ var campHooks = {
   figure: function (who) { return WMF.src(who); }, me: function () { WMF.wear(bag()); return WMF.src('you'); },
   mark: function (on) { var f = on ? '#8a4f24' : '#d8ccb2'; return '<ellipse cx="12" cy="13.500" rx="6" ry="5" fill="' + f + '"/>' + [[4, 8.5], [9, 4], [15, 4], [20, 8.5]].map(function (q) { return '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="2.400" ry="3" fill="' + f + '"/>'; }).join(''); },
   levelSetup: campLevel, showReward: function () { return false; },
-  beforeStop: function (d) { return (GXC.progress().ch[d.id] || {}).tries > 1 ? null : campTell(d.id, 'before'); },
+  beforeStop: function (d) { return campTell.hooks.beforeStop(d); },
+  afterStop: function (d, r) { return r.won && !r.first ? null : campTell.hooks.afterStop(d, r); },   // a stop won again tells nothing new
   buttons: function () {
     var mk = function (t, f) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = t; b.addEventListener('click', f); return b; };
     return (innerWidth >= 900 ? [mk('Learn to play', function () { GXC.close(); tutStart(); })] : []).concat(mk('Pocket\u2019s bag ' + CONE + bag().cones, campBag));
   }
 };
-function campTell(id, phase, how) { return null; }   // the acted scenes: journey-story.json on the shared stage
-// after the result page: what is said about it, then the map
-function campDone(g) {
-  var def = GXC.active(), m = campMetrics(g), won = campIsWon(g, def), rec = GXC.progress().ch[def.id] || {}, again = rec.beaten && !rec.passed, b = bag(), d = g.solo ? m.score - def.goal.value : m.margin;
-  b.cones += won && !again ? 4 : 2; bagSave(b);
-  return Promise.resolve(won && again ? null : campTell(def.id, won ? 'won' : 'lost', d >= 20 ? 'big' : d <= 5 && !g.solo ? 'close' : '')).catch(function (e) { console.error(e); }).then(function () { return GXC.finish(g); });
+// ---------- the acted scenes: words journey-story.json, stage shell/gx-story.js, figures figures.js, backdrops place.js
+function campTell() {
+  var fig = {}, col = { you: '#3f7a4a', rowan: '#6b4a2c', pip: '#4d7a3d', barley: '#7d4f2f', pocket: '#b8521a', tine: '#8a5a2a', dash: '#b5384f', vesper: '#46546f', bram: '#a83a2a', linnet: '#356b5c', sorrel: '#80611a', quill: '#2f4468', oake: '#2f4f30', hazel: '#7a322c' };
+  Object.keys(WMF.F).forEach(function (w) {   // 8 of air above the head for hats and antlers
+    fig[w] = { box: [120, 185], hand: [98, 100], moods: ['oh', 'sad', 'sly', 'flat', 'cross'], svg: function (m) { return '<g transform="translate(0 8)">' + WMF.body(w, m) + '</g>'; } };
+    if (WMF.arm(w)) fig[w].arms = { box: [40, 60], pivot: [20, 12], hand: [20, 50], at: [[36, 106], [84, 106]], svg: WMF.arm(w) };
+  });
+  var th = {}; WMF.props.forEach(function (n) { th[n] = { svg: WMF.prop(n), size: n === 'spoon' ? .9 : 1.25 }; });
+  GXStory.init({
+    story: window.JSTORY, figures: fig, things: th, colours: col, frame: 'none', theme: 'wmj-stage', cast: function (s) { return 'you@22 ' + s.foe + '@78'; },
+    backdrops: function (n) { var r = GXStory.now.st.getBoundingClientRect(), w = 100 * r.width / r.height; return { box: [w, 100], svg: WM_PLACE.back(n, w) }; }
+  });
+  campTell.hooks = GXStory.hooks({ how: function (d) { var m = campMetrics(G), by = G.solo ? m.score - d.goal.value : m.margin; return by >= 20 ? 'big' : by <= 5 ? 'close' : ''; } });
+}
+function campDone(g) {   // after the result page: pine cones, then the scene, the map and what it brought
+  var def = GXC.active(), rec = GXC.progress().ch[def.id] || {}, b = bag();
+  b.cones += campIsWon(g, def) && !(rec.beaten && !rec.passed) ? 4 : 2; bagSave(b); return GXC.finish(g);
 }
 function campInit() {
   if (!window.GXC || !window.CAMPAIGN) return;
@@ -81,7 +93,7 @@ function campInit() {
     scores: function (g) { return (g.res || WM.final(g)).map(function (x) { return x.total; }); },
     seats: function (g) { return g.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai || undefined }; }); }
   });
-  WMF.wear(bag());
+  WMF.wear(bag()); campTell();
   var open = GXC.open; GXC.open = function () { campFill(); open(); };
 }
 // menu section chips: show which section was picked (the shared chips only scroll)
