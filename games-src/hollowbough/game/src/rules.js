@@ -1,0 +1,115 @@
+// The rules book (shell/gx-rules.js). Follows rules-notes.md and engine.js. Pictures are the game's own cards, goods and workers.
+(function () {
+const cid = k => { for (let i = 0; i < HB.NCARDS; i++) if (HB.cardKey(i) === k) return i; return 0; };
+const cardPic = (k, w) => () => cardEl(cid(k), w || 72), I = (k, px) => () => ic(k, px || 52), Wk = () => pawn(0, 56), Se = i => () => seasonIcon(i, 60);
+// the worked example: a city the game scores at 27
+const EX = () => '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px">' + ['bramble_allotment', 'kindling_raft', 'reedpunt_toad', 'goodman_vole', 'goodwife_vole', 'tallyshop_mouse', 'chronicle_owl', 'glowworm_playhouse'].map(k => cardPic(k, 68)().outerHTML).join('') + '</div>';
+const CARD = [76, 108];
+const PAGES = [
+  { id: 'win', title: 'How you win', blocks: [
+    ['line', 'Build the best city. When everyone has passed, add up your points. <b>The highest total wins.</b>'],
+    ['row', cardPic('glowworm_playhouse', 56), 'City cards', 'Printed points, plus purple bonuses. A city holds up to 15 cards.'],
+    ['row', I('point'), 'Point tokens', 'Collected during the game.'],
+    ['row', I('flag'), 'Events', 'Claimed by your worker.'],
+    ['row', I('road'), 'Long Road', 'Workers sent there in Autumn.'],
+    ['note', 'Ties go to more events, then more leftover resources.']], size: [62, 86] },
+  { id: 'turn', title: 'Your turn in steps', blocks: [
+    ['line', 'The banner shows whose turn it is. The top line says what to do. Do <b>one</b> of these:'],
+    ['step', '[[worker|Place a worker]]: tap a glowing place.'],
+    ['step', '[[cards|Play a card]]: tap a glowing card.'],
+    ['step', '[[seasons|Prepare]], only when all your workers are out.'],
+    ['line', 'The move plays out, then your points or goods show. Rivals play the same way.'],
+    ['note', 'Nothing left to do? [[pass|Pass]].']] },
+  { id: 'worker', title: 'Place a worker', blocks: [
+    ['row', Wk, 'Your worker', 'Put it on an open place and use it at once. It stays until you Prepare.'],
+    ['row', I('twig'), 'Brown places', 'Give resources, cards or a point token. Some are Shared. Others take one worker.'],
+    ['row', I('tree'), 'Forest places', 'Green. One worker each; with four players, two can share.'],
+    ['row', I('haven'), 'Barter Burrow', 'Discard 2 cards, get 1 resource. Any number of workers.'],
+    ['note', '[[places2|Destinations, the Long Road]] and [[events|events]] also take workers.']] },
+  { id: 'places2', title: 'More places', blocks: [
+    ['row', cardPic('lantern_rest'), 'Destinations', 'Red cards in your city. A worker there uses the card. Rivals may visit open ones, and the owner gets a point token.'],
+    ['row', I('road'), 'The Long Road', 'Opens in Autumn. Discard 5, 4, 3 or 2 cards. The worker stays and scores that many points. The 2 spot is shared.'],
+    ['note', 'Mossgrave Glade and Quietstone Cloister take a second worker once you own their critter: the Hollow Sexton or Brother Moss.']], size: CARD },
+  { id: 'events', title: 'Events', blocks: [
+    ['row', I('flag'), 'Basic events', 'Four flags, 3 points each. One needs 4 green cards. The others need 3 red, 3 blue or 3 tan.'],
+    ['row', I('star'), 'Special events', 'Four per game. Each names the cards your city needs.'],
+    ['line', 'Put a worker on an event you can meet right now. <b>Each can be claimed once</b>, by one player.'],
+    ['line', 'You keep it even if you later lose the cards.'],
+    ['note', 'The worker comes home when you Prepare. <b>Cards &amp; places</b> in the Menu lists them all.']] },
+  { id: 'cards', title: 'Play a card', blocks: [
+    ['row', cardPic('bramble_allotment'), 'From your hand or the meadow', 'Pay the price. Eight cards lie in the meadow; a taken card is replaced.'],
+    ['row', I('berry'), 'Prices', 'Paid in twigs, resin, pebbles and berries.'],
+    ['line', 'Your hand holds 8 cards. A <b>unique</b> card can be in your city once. A common card as often as you like.'],
+    ['note', 'No room in your city, no card. Some [[cheaper|cheaper ways]] exist.']], size: CARD },
+  { id: 'goods', title: 'The four resources', blocks: [
+    ['row', I('twig'), 'Twigs', 'Mostly for buildings.'],
+    ['row', I('resin'), 'Resin', 'Mostly for buildings.'],
+    ['row', I('pebble'), 'Pebbles', 'Mostly for buildings.'],
+    ['row', I('berry'), 'Berries', 'Pay for critters.'],
+    ['row', I('point'), 'Point tokens', 'Score 1 point each.'],
+    ['note', 'The row under your city shows what you hold.']] },
+  { id: 'free', title: 'Playing free', blocks: [
+    ['line', 'Each critter has one matching building. If you own it and it has no token, play the critter free.'],
+    ['row', cardPic('pulley_lift'), 'Pulley Lift', 'Its critter is the Master Lathwright.'],
+    ['row', cardPic('master_lathwright'), 'Master Lathwright', 'Comes in free, and a token goes on the lift.'],
+    ['row', I('occ'), 'Occupied token', 'Each building does this only once.'],
+    ['note', 'The Elderheart Oak can house any one critter.']], size: CARD },
+  { id: 'cheaper', title: 'Cheaper plays', blocks: [
+    ['line', 'These show as extra buttons when you play a card. Only one per card.'],
+    ['row', cardPic('lantern_rest'), 'Lantern Rest', 'A meadow card for 3 fewer.'],
+    ['row', cardPic('pulley_lift'), 'Pulley Lift', 'Remove it: 3 off a building.'],
+    ['row', cardPic('hostler_hedgehog'), 'Hostler Hedgehog', 'Send away: 3 berries off a critter.'],
+    ['row', cardPic('thornhold_cells'), 'Thornhold Cells', 'Lock a critter under it: 3 off.'],
+    ['row', cardPic('gavel_marten'), 'Gavel Marten', 'Swap one resource you must pay.']], size: CARD },
+  { id: 'colours', title: 'Card colours', blocks: [
+    ['row', cardPic('footsore_drifter'), 'Tan, Traveler', 'Works once when played.'],
+    ['row', cardPic('bramble_allotment'), 'Green, Production', 'Works when played, then every Spring and Autumn.'],
+    ['row', cardPic('lantern_rest'), 'Red, Destination', 'A place for workers.'],
+    ['row', cardPic('chronicle_owl'), 'Blue, Governance', 'A lasting bonus or discount.'],
+    ['row', cardPic('glowworm_playhouse'), 'Purple, Prosperity', 'Bonus points at the end.']], size: CARD },
+  { id: 'seasons', title: 'Seasons', blocks: [
+    ['line', 'Everyone starts in Winter with 2 workers. When all are out, <b>Prepare</b>: they come home.'],
+    ['row', Se(1), 'Spring', '+1 worker. Green cards produce.'],
+    ['row', Se(2), 'Summer', '+1 worker. Take up to 2 meadow cards. No production.'],
+    ['row', Se(3), 'Autumn', '+2 workers. Green cards produce again.'],
+    ['note', 'Each player moves through seasons alone. Workers on the Long Road, the Glade and the Cloister stay.']] },
+  { id: 'pass', title: 'Passing and the end', blocks: [
+    ['row', Wk, 'Pass', 'You may pass in any season when you cannot or do not wish to act. Usually do it in Autumn.'],
+    ['line', 'You take no more turns, but your city still scores.'],
+    ['line', 'Before Autumn the button is quiet and asks: stop for the whole game?'],
+    ['line', 'The game ends when everyone has passed.'],
+    ['note', 'A player who passed cannot be given cards. Open places in their city can still be visited.']] },
+  { id: 'score', title: 'Scoring', blocks: [
+    ['row', cardPic('glowworm_playhouse', 56), 'Cards', 'Printed points, then purple bonuses.'],
+    ['row', I('point'), 'Tokens', 'Yours and those on your cards.'],
+    ['row', I('flag'), 'Events', 'Each as its card says.'],
+    ['row', I('road'), 'Long Road', 'The value of each worker there.'],
+    ['line', 'Ties go to more events, then more leftover resources.']], size: [62, 86] },
+  { id: 'example', title: 'One city, counted', blocks: [
+    ['example', EX, 'Allotment, Raft, Toad, two Voles, Mouse, Owl and Playhouse.'],
+    ['table', [['What', 'Points'], ['Printed on the cards', '12'], ['Playhouse: 2 unique critters', '2'], ['Goodwife paired with Goodman', '3'], ['Point tokens', '4'], ['Harvest Gathering: 4 green cards', '3'], ['One worker on Long Road 3', '3'], ['<b>Total</b>', '<b>27</b>']]]] },
+  { id: 'setup', title: 'Setting up', blocks: [
+    ['row', I('deck'), 'Meadow', '8 cards from the deck of 128 lie face up.'],
+    ['row', I('tree'), 'Forest', '3 places for 2 players, 4 for 3 or 4.'],
+    ['row', I('flag'), 'Events', 'The 4 basic ones and 4 special ones.'],
+    ['row', Wk, 'Workers', '2 each to start.'],
+    ['line', 'First player draws 5 cards, the next 6, then 7 and 8. Nobody starts with resources.']] },
+  { id: 'solo', title: 'Solo play', blocks: [
+    ['line', 'You play Old Grimbeard, the bear. You win with more points than he has. A tie is a loss.'],
+    ['line', 'He picks places and cards by dice: after each card you play, he takes one from the meadow. His workers block places and cards.'],
+    ['table', [['His points', ''], ['Each card (purple)', '2 (3)'], ['Each basic event', '3'], ['Each special event you miss', '3 or 6'], ['His Long Road worker', '3 to 5']]],
+    ['line', 'Pick <b>Grumpy</b>, <b>Gruff</b> or <b>Ghastly</b>. On Ghastly you lose one worker in Autumn.']] },
+  { id: 'tips', title: 'Tips', blocks: [
+    ['row', cardPic('bramble_allotment'), 'Build production early', 'It pays every Spring and Autumn.'],
+    ['row', I('card'), 'Keep cheap cards in hand', 'Watch the meadow too.'],
+    ['row', I('star'), 'Ask for help', 'Tap the lightbulb for a good move and why.'],
+    ['note', 'Press and hold a card or place to read it big.']], size: CARD },
+  { id: 'about', title: 'About this version', blocks: [
+    ['line', 'This is the base game with solo play. The published expansions are not in.'],
+    ['line', 'Names, pictures, texts and the story are ours.'],
+    ['heading', 'Changes in this version'],
+    ['line', 'Resources never run out. Mossgrave Glade and Quietstone Cloister take a second worker with their critter.'],
+    ['line', 'Solo: a tie with the bear is a loss. A worker on a claimed event comes home like the others. An empty deck is refilled from the discards.']] }];
+GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rulesd', opens: '[data-a="rules"]', onClose: () => schedule(),
+  colors: { paper: '#f8efda', ink: '#3b2f2a', soft: '#5c4a3c', line: '#d9c49a', head: '#3b2a1a', headInk: '#fffaf0', go: '#3c6a2a', goInk: '#fffaf0', tile: '#ecdcba' } });
+})();

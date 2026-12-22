@@ -212,6 +212,7 @@
     // (the full-card gem/frame overlays are not drawn: they covered the card picture and its rule text)
     return el;
   }
+  UI.cardEl = cardEl;   // the rules book draws cards with the table's own card
   // ---------- screens
   function render() {
     var g = G(); document.body.setAttribute('data-scr', UI.mode === 'title' || !g ? 'title' : g.scr);
@@ -250,7 +251,7 @@
     else if (first) big('firstT', 'First game', 'A real climb on Easy. Learn while you play', firstGame);
     if (sv || first) small('playT', 'Play', play); else big('playT', 'Play', 'Choose heroes, start a climb', play);
     if (sv || !first) small('firstT', 'First game', firstGame);
-    small('story', 'Story', function () { try { GXC.open(); } catch (e) { play(); } }); small('howT', 'How to play', function () { GXH.rules(null); }); small('settingsT', 'Settings', function () { GX.show('setd'); }); row.appendChild(muteBtn());
+    small('story', 'Story', function () { try { GXC.open(); } catch (e) { play(); } }); small('howT', 'How to play', function () { GXR.open(); }); small('settingsT', 'Settings', function () { GX.show('setd'); }); row.appendChild(muteBtn());
     main.appendChild(row); s.appendChild(main); tscr.appendChild(s);
   }
   // the first game: a real climb with the warrior on Easy, everything on the table; the coach (tutor.js) speaks beside the things
@@ -260,7 +261,7 @@
   UI.restart = function () { var g = G(); if (!g) return; var hs = g.hs.map(function (x) { return x.k; }), ga = g.acts || 1; E.clear(); E.newGame({ heroes: hs, acts: Math.min(3, ga), final: ga > 3 ? 1 : 0, bless: 1, asc: g.asc, lastStand: g.lastStand, chooseRelic: g.cyr, lock: g.lock ? E.lockOf(store('ec-log')) : null, gentle: g.gentle ? 1 : 0 }); UI.ov = null; UI.sel = -1; UI.mode = 'game'; render(); };
   UI.leave = function () { if (UI.camp) { UI.camp = null; window.EC_NOSAVE = 0; UI.mode = 'title'; UI.sub = ''; render(); try { GXC.open(); } catch (e) { } } else { UI.mode = 'title'; UI.sub = ''; render(); } };
   function diffDefault() { try { var v = localStorage.getItem('ec-diff2'); return v === 'g' ? 'g' : 't'; } catch (e) { return 't'; } }
-  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; render(); }
+  function start() { var a = UI.acts || 3, O = opts(); if (O.lk && !O.L.f && a > 3) a = 3; E.newGame({ heroes: UI.pick.slice(), acts: a > 3 ? 3 : a, final: a > 3 ? 1 : 0, asc: O.asc, lastStand: O.ls, seq: O.sq, chooseRelic: O.cr, lock: O.lk ? O.L : null, bless: 1, gentle: (UI.diff || diffDefault()) === 'g' ? 1 : 0 }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; render(); }
   function resume() { var g = G(); if (g && g.scr === 'battle' && g.b.ph === 'e') enemyPhase(); }
   // hero HP + gold go in the shell bar (chips, not buttons); potions and the End turn button live in the dock
   function hud() {

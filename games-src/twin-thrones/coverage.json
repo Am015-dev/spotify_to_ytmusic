@@ -1,0 +1,1763 @@
+{
+ "slug": "twin-thrones",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2015,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Age I brown cards (raw goods)",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age I grey cards (made goods)",
+     "published": 2,
+     "ours": 2,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age I blue cards (civic)",
+     "published": 3,
+     "ours": 3,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age I green cards (learning)",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "points, symbols, two coin costs tested (R115); goods costs of the other two have no test"
+    },
+    {
+     "what": "Age I yellow cards (trade)",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age I red cards (war)",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age II brown cards",
+     "published": 3,
+     "ours": 3,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age II grey cards",
+     "published": 2,
+     "ours": 2,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age II blue cards",
+     "published": 5,
+     "ours": 5,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age II green cards: cost, points, symbol, link",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "test": "logic-test.js R119"
+    },
+    {
+     "what": "Age II yellow cards",
+     "published": 4,
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age II red cards",
+     "published": 5,
+     "ours": 5,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Age III blue cards",
+     "published": 6,
+     "ours": 6,
+     "state": "part",
+     "source": "LIST",
+     "note": "3 costs tested (R124); 3 blue costs have no test"
+    },
+    {
+     "what": "Age III green cards: cost, points, symbol",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "test": "logic-test.js R120"
+    },
+    {
+     "what": "Age III yellow cards: coin effect and points",
+     "published": 5,
+     "ours": 5,
+     "state": "part",
+     "source": "LIST",
+     "note": "coin effects tested (R45-49); only 2 of 5 costs tested (R122)"
+    },
+    {
+     "what": "Age III red cards",
+     "published": 5,
+     "ours": 5,
+     "state": "part",
+     "source": "LIST",
+     "note": "4 costs tested (R123); one has no test"
+    },
+    {
+     "what": "Guild cards: coin and point effect",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R94 R95 R96 R97 R98 R99 R100 R101 R102"
+    },
+    {
+     "what": "Guild cards: build cost",
+     "published": 7,
+     "ours": 7,
+     "state": "part",
+     "source": "LIST",
+     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+    },
+    {
+     "what": "Wonder cards: effect",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R78 R79 R80 R81 R82 R83 R84 R85 R86 R87 R88 R89 R90 R91"
+    },
+    {
+     "what": "Wonder cards: build cost",
+     "published": 12,
+     "ours": 12,
+     "state": "part",
+     "source": "LIST",
+     "note": "all 12 match the published list (compared 22 Dec); 6 have no cost assert (archive, barrow, riddle, orchard, merchant road, titan by resources)"
+    },
+    {
+     "what": "Progress tokens: effects",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R38 R39 R40 R41 R59 R60 R68 R71 R72 R73 R74 R75 R76"
+    },
+    {
+     "what": "Military loot tokens (two of 2 coins, two of 5)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R52 R53 R55 R56"
+    },
+    {
+     "what": "Conflict pawn",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R50 R51"
+    },
+    {
+     "what": "War board: 19 spaces, scoring zones, token places",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R44 R58 R61"
+    },
+    {
+     "what": "Coins (14 of value 1, 10 of 3, 7 of 6 = 31)",
+     "published": 31,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "shown as a number per city, no limited supply of pieces"
+    },
+    {
+     "what": "Score pad",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R108"
+    },
+    {
+     "what": "Card backs: Age I, II, III and a separate guild back",
+     "published": 4,
+     "ours": 3,
+     "state": "part",
+     "source": "BOOK",
+     "note": "guild cards use the Age III back, so a face-down guild cannot be told apart on the table; in the published game it can"
+    },
+    {
+     "what": "Rule book",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "in-game rules page; no test compares it with the rules"
+    },
+    {
+     "what": "Help sheet (symbols and the three layouts)",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "BOOK",
+     "note": "card list and rules page; no test"
+    },
+    {
+     "what": "Player count: exactly 2",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "logic-test.js R1"
+    },
+    {
+     "what": "Play modes: against computer, two on one device, watch",
+     "published": 0,
+     "ours": 3,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the box has only two-player; computer levels are our own"
+    },
+    {
+     "what": "Journey (ten stops with own rule changes) and ten practice lessons",
+     "published": 0,
+     "ours": 2,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "our own content, not in any box; tests journey-rules-test.js, lessons-test.js"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Board between the players, pawn on the middle space",
+     "state": "in",
+     "test": "logic-test.js R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "4 loot tokens laid on their places",
+     "state": "in",
+     "test": "logic-test.js R44 R55",
+     "source": "BOOK"
+    },
+    {
+     "rule": "10 progress tokens shuffled: 5 face up, rest back in the box",
+     "state": "in",
+     "test": "logic-test.js R43",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each player takes 7 coins",
+     "state": "in",
+     "test": "logic-test.js R1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A first player is chosen",
+     "state": "in",
+     "test": "logic-test.js R14 R15",
+     "source": "BOOK",
+     "note": "ours is random"
+    },
+    {
+     "rule": "12 wonders shuffled; 4 shown; first takes 1, second 2, first the last; then 4 more, second player first",
+     "state": "in",
+     "test": "logic-test.js R2 R3 R4 R5 R16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First game: fixed set of 4 wonders each instead of the draft",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "our first game uses a different fixed split (first.js): mine sky-tomb, stone-riddle, moon-grove, terraced-orchard; published has lighthouse and statue instead of riddle and orchard"
+    },
+    {
+     "rule": "3 cards of each Age returned to the box unseen",
+     "state": "in",
+     "test": "logic-test.js R8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "3 of 7 guilds drawn into the Age III deck",
+     "state": "in",
+     "test": "logic-test.js R9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each Age lays 20 cards in its own structure, some face up, some face down",
+     "state": "in",
+     "test": "logic-test.js R10 R11 R12 R13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only a card that nothing covers may be taken",
+     "state": "in",
+     "test": "logic-test.js R17 R18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Newly uncovered face-down cards are turned after the turn",
+     "state": "in",
+     "test": "logic-test.js R19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On a turn: build the card, discard it for coins, or use it for a wonder",
+     "state": "in",
+     "test": "logic-test.js R20 R24 R26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Free cards cost nothing; coin costs go to the bank",
+     "state": "in",
+     "test": "logic-test.js R20 R21 R36 R37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Resources are not used up; own production counts every turn",
+     "state": "in",
+     "test": "logic-test.js R29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Missing resource costs 2 + the number the rival makes on brown and grey cards; no limit on how many are bought",
+     "state": "in",
+     "test": "logic-test.js R30 R36",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Yellow and wonder production do not raise the price",
+     "state": "in",
+     "test": "logic-test.js R31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Depot and customs cards fix a price at 1",
+     "state": "in",
+     "test": "logic-test.js R32 R33",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card or wonder with a choice gives one unit a turn",
+     "state": "in",
+     "test": "logic-test.js R34 R35",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Linked card: owning the symbol makes it free",
+     "state": "in",
+     "test": "logic-test.js R27 R28 R121",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Discard: 2 coins + 1 per own yellow card",
+     "state": "in",
+     "test": "logic-test.js R23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The discard pile may be looked through at any time",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK",
+     "note": "only visible inside the rebuild picker"
+    },
+    {
+     "rule": "Wonder: pay the wonder cost, the card goes face down under it and has no effect",
+     "state": "in",
+     "test": "logic-test.js R24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only 7 wonders in the game; the eighth goes back to the box",
+     "state": "in",
+     "test": "logic-test.js R25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Extra turn starts after uncovered cards are turned",
+     "state": "in",
+     "test": "logic-test.js R92",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Extra turn earned on the last card of an Age is lost",
+     "state": "in",
+     "test": "logic-test.js R93",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An Age ends when all 20 cards are gone",
+     "state": "in",
+     "test": "logic-test.js R93 R106",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Weaker military chooses who starts; pawn in the middle: who played last",
+     "state": "in",
+     "test": "logic-test.js R103 R104 R105 R106",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each shield moves the pawn 1 space towards the rival",
+     "state": "in",
+     "test": "logic-test.js R50 R51",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Entering a zone: apply its token once, then it leaves the game",
+     "state": "in",
+     "test": "logic-test.js R52 R53 R55 R56 R57",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Loot takes all coins if the loser has too few",
+     "state": "in",
+     "test": "logic-test.js R54",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pawn on the rival capital wins at once",
+     "state": "in",
+     "test": "logic-test.js R58",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A pair of equal symbols: take one face-up progress token",
+     "state": "in",
+     "test": "logic-test.js R62 R63 R64 R65",
+     "source": "BOOK"
+    },
+    {
+     "rule": "6 different symbols of 7 wins at once (the law token counts)",
+     "state": "in",
+     "test": "logic-test.js R66 R67 R68 R69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game ends at once on a supremacy, else after Age III",
+     "state": "in",
+     "test": "logic-test.js R107 R112",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score: war zone 0/2/5/10, cards, wonders, progress, 1 per 3 coins",
+     "state": "in",
+     "test": "logic-test.js R61 R108 R109",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tie: most blue-card points; still tied: shared",
+     "state": "in",
+     "test": "logic-test.js R110 R111",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rival coin loss by wonder and loot goes to the bank",
+     "state": "in",
+     "test": "logic-test.js R90 R52",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Trade-cost discounts do not change that the open-trade token gives the money actually paid",
+     "state": "in",
+     "test": "logic-test.js R38 R39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "War token: only red cards built afterwards, not wonders",
+     "state": "in",
+     "test": "logic-test.js R59 R60",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Play-again token does not stack on a wonder that already has it",
+     "state": "part",
+     "test": "logic-test.js R76",
+     "source": "BOOK",
+     "note": "engine has one again flag; no test for the double case"
+    },
+    {
+     "rule": "Destroyed cards go to the discard pile",
+     "state": "in",
+     "test": "logic-test.js R87",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards returned to the box in set-up are not part of the discard pile",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine keeps them outside the discard list; no test"
+    },
+    {
+     "rule": "Rebuild wonder: any card in the discard pile, built free",
+     "state": "in",
+     "test": "logic-test.js R83 R84",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Library wonder: 3 of the boxed tokens, one is played, two go back",
+     "state": "in",
+     "test": "logic-test.js R82",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Guild coins once when built; points at the end; the city with most may differ between the two",
+     "state": "part",
+     "test": "logic-test.js R94 R100 R101",
+     "source": "BOOK",
+     "note": "no test for the two moments picking different cities"
+    },
+    {
+     "rule": "Fleet guild: one single city for brown and grey together",
+     "state": "in",
+     "test": "logic-test.js R95",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Coin effects of yellow cards count only when built",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "engine pays in gainCard only; no test that nothing is paid later"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "The far-row wonder (small gift card)",
+   "year": 2015,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Wonder card, 2 points",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    },
+    {
+     "what": "Its build cost",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "searched retailer pages, fan database listings, publisher site results: not found"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "12 wonders in the draft pool",
+     "change": "13th wonder joins the pool",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Only uncovered cards can be taken",
+     "change": "When built: take one card from the row farthest from being free, even if covered, and build it free",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "note": "sources disagree whether that is the top or the bottom row"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The set-aside wonder (small gift card)",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Wonder card, 5 points",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Its build cost",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "the one-page leaflet shows none; searched publisher downloads and fan listings"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "12 wonders in the pool",
+     "change": "One more wonder joins the pool",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards left out in set-up never return",
+     "change": "Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "5 points",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "The High Gods",
+   "year": 2016,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Upper board with 6 god places, two prices each",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God cards in 5 families of 3",
+     "published": 15,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Open Door card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Great shrine cards (purple)",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Wonder cards (Refuge, Playhouse)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Family marks (2 per family)",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Gift tokens worth 2, 3 and 4 coins off",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Copy mark",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Barrier pawn",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Progress tokens (Inner Rite, Siege Craft, Shortcut Craft)",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score pad",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rule book",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Help card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God learning: the Archivist: on reveal, 2 unused progress tokens are put on it; on activation take one, the other returns to the box",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God learning: the Star Lady: gives the law symbol",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God learning: the Copyist: put the copy mark on a rival green card; counts as that symbol for you",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God trade: the Hoard Keeper: 7 bank coins on the card, safe from loss, spendable; each left is 1 point",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God trade: the Taker: take a rival brown or grey card into your city",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God trade: the Gold Giver: 12 coins",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God civic: the Fair One: 9 points",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God civic: the Finder: look through the discard pile, build one card free",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God works: the Mender: build one of your wonders free using a card from the discard pile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God works: the Claimant: take a rival unbuilt wonder",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God war: the Spear: 2 shields",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God war: the Sentinel: place the barrier pawn on any space; the conflict pawn stops on entering it, then the barrier is gone",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "God war: the Sapper: discard one loot token unused, then apply and discard another (either side)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Great shrine costs (5 cards)",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Card backs: 5 god families",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Great shrine back (same style as guild back)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Upper board placed; 5 family decks shuffled; open door, gift tokens, copy mark, barrier set aside",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Age I structure",
+     "change": "5 of 10 family marks, random, on 5 face-down places (2 in row 2: 1st and 3rd; 3 in row 4: 1st, 3rd, 5th), then shown; other 5 boxed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Turning a face-down card",
+     "change": "If it holds a mark or gift, you take the token first",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Taking a family mark",
+     "change": "Draw 2 gods of that family, place one face down on any empty god place, put the other back on top of its deck",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Age II set-up",
+     "change": "Open door goes face up on the empty place; all gods are shown; 3 gift tokens on row 2 of the structure (1st, 3rd, 5th) then shown",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Three actions on a turn",
+     "change": "Fourth from Age II: activate a god; no card is taken from the structure",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "God price",
+     "change": "Places cost you 3,4,5,6,7,8 from your end; the rival pays the mirror (8..3). Pay in coins and/or gift tokens; gift tokens are used once, no change given",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Open door price and effect",
+     "change": "Twice its place; show the top god of all 5 decks, activate one free, put the others back face down",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Activating with no possible effect",
+     "change": "Allowed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Age III deck: 17 cards + 3 guilds",
+     "change": "All guilds boxed; 17 cards + 3 of 5 great shrines, unseen",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Guild coins and points",
+     "change": "No guilds; great shrines score 5 / 12 / 21 points for 1 / 2 / 3 built",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Free by link",
+     "change": "A family mark you hold builds the great shrine of that family free; the mark is kept",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "12 wonders, 10 progress tokens",
+     "change": "14 wonders and 13 tokens in the pools",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Refuge wonder",
+     "change": "god prices 2 coins lower for you; extra turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Playhouse wonder",
+     "change": "see all gods of one family deck, activate one free, stack the rest in any order; 2 points",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Inner Rite token",
+     "change": "2 points per family mark and gift token you still hold",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Siege Craft token",
+     "change": "rival loses 1 coin per space you push the pawn forward",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shortcut Craft token",
+     "change": "build any card that shows a link symbol in its cost for 1 coin; does not count as a link (no city-planning coins)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only 7 wonders",
+     "change": "Still 7 in all, also after a claim or unmaking; a player may own more than 4; the boxed 8th never returns",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Open Door or Playhouse shows the Archivist but it is not chosen",
+     "change": "its 2 tokens go back to the box",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Science pairs",
+     "change": "Copied and star symbols count like any symbol, also for pairs",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score",
+     "change": "God points added; score pad line",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Loot token effect",
+     "change": "Sapper may pick a token on your own side so the rival loses coins",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Barrier",
+     "change": "may also be put on your own capital space",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Two picture variants of wonders (small gift cards)",
+   "year": 2019,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "First alternate picture, same as the 9-point tomb wonder",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM",
+     "note": "year not confirmed"
+    },
+    {
+     "what": "Second alternate picture, same as the library wonder",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM",
+     "note": "year not confirmed"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "A wonder card",
+     "change": "Only the picture differs; use in place of or beside the copied wonder",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM",
+     "note": "whether both may be in one game: not public"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Playing alone (free print-at-home set)",
+   "year": 2020,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Leader cards",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    },
+    {
+     "what": "Decision cards",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    },
+    {
+     "what": "Leaflet",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "2 players",
+     "change": "1 player against a paper leader",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Coins at start",
+     "change": "you 7, leader 0",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Wonder draft",
+     "change": "3 drawn: you 2, leader 1; twice. Leader wonders count as already built; only shields, coins, coin loss and token effects apply",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "First player",
+     "change": "Leader opens Age I and chooses to start later Ages when it may",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Rival turn",
+     "change": "Draw a decision card: it names a direction and up to 3 card colours; leader takes the first match, else the first free card from that side, and builds it free",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Guild colour",
+     "change": "skipped outside Age III",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Extra turns",
+     "change": "a symbol on the decision card matching the leader gives another turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Progress",
+     "change": "each leader starts with 1 or 2 fixed tokens; a symbol pair gives another",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Scoring",
+     "change": "as normal; one leader adds 5 points if the game reaches the end of Age III",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "The Assembly",
+   "year": 2020,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Assembly board with 6 halls",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Influence pieces, 12 per player",
+     "published": 24,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Speaker cards (2 left, 3 middle, 2 right)",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plotter cards",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Wonder cards (Plot House, Council Isle)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Plot cards",
+     "published": 16,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edict tokens",
+     "published": 16,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Progress tokens (Open Purse, Wide Net)",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Loot tokens with hall actions",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score pad",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Help card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Rule book",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Speaker/plotter card back",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Plot card back with preparation space",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Plot 1 claim a plan: take a rival unbuilt wonder; move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 2 squeeze: take half the rival coins, rounded up; move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 3 seize a civic work: rival blue card to the discard; move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 4 seize a market: rival yellow card to the discard; move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 5 silence: lock away any progress token (board, rival or box) for the game",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 6 sudden rising: 2 shields",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 7 back door: take a building from the far end of the structure and build it free; no speaker or plotter cards",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 8 raid the box: choose from the cards left out so far (3 / 6 / 9 by Age) and build one free",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 9 manoeuvre: place 1 piece, remove 1 rival piece, move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 10 spies: look at all boxed progress tokens, take one",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 11 upheaval: discard 1 free card of the structure, then may do it again; move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 12 skim: gain coins equal to your pieces in the halls; rival loses coins equal to theirs",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 13 foreclose: take a rival brown or grey card into your city",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 14 forced swap: take a rival blue or green card, give one of yours of the same colour; move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 15 inside hand: move an edict under the edict of another hall; move 1 piece",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Plot 16 wreck: a rival built wonder goes back to the box; its points and production are lost, coins and shields already received stay",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Edicts: each time anyone builds a blue / green / yellow / red card, holder gets 1/2/3 coins by Age",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Edicts: one cost symbol ignored for yellow / red / green cards",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Edict: wonders 1 resource less",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edict: coins by Age whenever anyone builds a wonder",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edicts: bought brown / grey goods 1 coin cheaper, never below 1",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Edict: +2 blue cards when counting hall actions",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edict: 1 shield while held",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edict: discarding pays 2 more",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edict: you may use the rival links",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Edict: recruiting a plotter gives another turn",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "Assembly board under the war board; 16 plot cards shuffled; 12 pieces each",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Age decks of 20",
+     "change": "13 speakers and plotters shuffled; 5 added to Age I, 5 to II, 3 to III (25, 25, 23)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Structures of 20",
+     "change": "Age I rows 3,4,5,6,7; Age II 7,6,5,4,3; Age III 2,3,4,5,4,3,2; rows alternate, first face up",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Edicts",
+     "change": "6 of 16, one per hall, halls 1,3,5 face up, 2,4,6 face down until a piece enters; rest boxed unseen",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Loot tokens make the rival lose 2 or 5 coins",
+     "change": "No coin loss. First zone token: you place 1 piece. Second zone token: remove 1 rival piece, then may move 1 of yours",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Recruit",
+     "change": "Cost in coins = number of speaker and plotter cards you already have; it can also be discarded or used for a wonder",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Speaker",
+     "change": "1 / 2 / 3 actions with 0-1 / 2-3 / 4+ blue cards; each action: place a piece in a hall of the printed section, or move one to a neighbouring hall (the one just placed, or twice the same, allowed)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Plotter",
+     "change": "Either place 1 piece in any hall, or draw 2 plots, keep 1 face down, put the other on top or bottom",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No pieces left",
+     "change": "placing is no longer possible",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Card actions",
+     "change": "Fourth use of a card: slide it face down under a plot to prepare it; free; any card",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Start of turn",
+     "change": "May reveal one prepared plot (one per turn) and then takes the normal turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hall control",
+     "change": "More pieces than the rival: one goes to the control spot and you hold the edict; tie: nobody",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "War edict lost",
+     "change": "lose the shield, pawn 1 back; taken over by the rival: 2 back",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Victory",
+     "change": "Holding all 6 halls wins at once",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score",
+     "change": "Held halls score 1,2,3,3,2,1 points",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Ties",
+     "change": "most blue-card points, then shared",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "12 wonders, 10 tokens",
+     "change": "14 wonders, 12 tokens in the pools",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Plot House wonder",
+     "change": "on choosing: draw 2 plots as a plotter does; on building: may trigger an unprepared plot, 6 coins, extra turn",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Council Isle wonder",
+     "change": "on choosing: place 1 piece; on building: place 1 and move 1; 3 points",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Open Purse token",
+     "change": "all speakers and plotters recruited free",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wide Net token",
+     "change": "when a plotter draws plots, keep both",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Edict moved by a plot",
+     "change": "one hall has none (still scores), another has two",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "May the rebuild-from-discard effect take a speaker or plotter",
+     "change": "not stated in the leaflet",
+     "kind": "exception",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "publisher FAQ page not read"
+    },
+    {
+     "rule": "With The High Gods: turn order",
+     "change": "trigger a plot (optional), then take a card OR activate a god",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With The High Gods: Age III deck",
+     "change": "17 cards + 3 great shrines + 3 speakers/plotters = 23",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "With The High Gods: family marks in Age I of the large structure",
+     "change": "row 2: places 2 and 4; row 4: places 1, 3 and 6",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With The High Gods: gift tokens in Age II of the large structure",
+     "change": "row 2: places 1, 3 and 6",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With The High Gods: war tokens and the Sapper god",
+     "change": "the token applied by the Sapper gives its hall action to the activator",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "With The High Gods: pools",
+     "change": "16 wonders, 15 progress tokens",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "One extra plot (small gift card, needs The Assembly)",
+   "year": 2021,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Plot card: repeat a plot already revealed, yours or the rival’s",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM",
+     "note": "exact wording not public; searched publisher shop, fan database and retailer listings"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "16 plot cards",
+     "change": "17th card joins the plot deck",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    }
+   ]
+  }
+ ]
+}

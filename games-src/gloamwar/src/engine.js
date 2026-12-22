@@ -282,7 +282,6 @@ function placeRevealed(G, rid) {   // the revealed Embassy moves; one Watch tile
   G.F.loc = rid; G.F.prog = 0; ev(G, { k: 'company', rid: rid });
   for (var i = 0; i < n && !G.win; i++) { log(G, 'G', 'A stronghold of the Court sees them', 'hunt'); askTile(G, 'strong', 0); }
   if (!G.win) thingWakes(G, from, rid, walked);
-  if (!G.win) thingWakes(G, from, rid, walked);
 }
 function separate(G, cs, to) {
   cs.forEach(function (c) { G.C[c] = to; activateByChar(G, c, to); }); fixGuide(G);
