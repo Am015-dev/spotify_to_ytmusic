@@ -1,7 +1,7 @@
 // ===================== Short Fuse: the page (stage 2) =====================
 // Every human input goes through act(move, seat) (the hook for the stage-3 network layer).
 // Every seat's view is drawn from knowledge(seat) only (the hidden-information rule for hot-seat and online play).
-AIDELAY=800;ANIM=1;UI.sim=0;
+AIDELAY=1200;ANIM=1;UI.sim=0;
 Object.assign(UI,{started:false,holder:-1,sel:null,pause:false,speed:1,tickRate:1,help:false,xray:true,prev:null,aiT:null,seen:{},
   holdUntil:0,clockAcc:0,setup:null,wwk:null,offSeat:null,mode:'solo',rt:false,camp:null,ghost:null});
 const SEATC=['#ff8a1f','#16b3a6','#8f5bff','#52c23a','#ff5c9a'];
@@ -115,6 +115,7 @@ function diffFx(a,b){if(!a||a.g!==b.g){UI.lastActor=null;return}const newLog=G.l
   UI.lastActor=null;
   UI.lastKind=kind;
   if(!ANIM)return;
+  TBL.hot=new Set(newCut.concat(newTok));TBL.hotNew=1;try{plResult(newLog,newTok,kind)}catch(e){console.error(e)}
   if(kind==='hit'||kind==='solo'||kind==='reveal'){newCut.forEach((u,i)=>fx('cut',u));sfx(kind==='solo'?'solo_cut':kind==='reveal'?'reveal':newCut.length>1?'double_cut':'cut')}
   if(kind==='miss'){fx('miss',newTok[0]!=null?newTok[0]:null);sfx('wrong');sfx('dial',{at:.25});if(newTok.length)sfx('info',{at:.45});
     if(G.dial===1)setTimeout(()=>sfx('tick_last'),700);else sfx('tick',{at:.6})}
@@ -141,17 +142,20 @@ function humanNeeded(){if(!G||G.over)return null;const p=passTo();if(p>=0)return
 function saveNow(){if(NET.on)return;try{if(G&&!G.over&&humans().length)localStorage.setItem(SAVE,JSON.stringify({G,ui:{holder:UI.holder,rt:UI.rt,camp:UI.camp?UI.camp.id:null}}));else if(G&&G.over)localStorage.removeItem(SAVE)}catch(e){}}
 // ---------- the computer crew ----------
 function aiHeld(){return !!(G&&!G.over&&UI.brief)}
+// one step of the computer crew is waiting to happen; aiNow() (a tap on the table) ends that wait, never more than one step
+function aiLater(f,ms){UI.aiFn=f;UI.aiT=setTimeout(()=>{UI.aiT=null;UI.aiFn=null;f()},ms)}
+function aiNow(){const f=UI.aiFn;if(!UI.aiT||!f)return false;clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.aiNotBefore=0;TBL.sayT=0;f();return true}
 function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld())return;
   if(UI.sel&&UI.sel.off)return;                 // a human is choosing an any-time card: wait
   const s=decider();const open=G.step==='claim'||G.step==='snip';
   if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
   if(passTo()>=0&&!open)return;
-  let d=ANIM?AIDELAY/UI.speed:0;if(open&&humans().length&&ANIM)d=Math.max(d,2200/UI.speed);if(ANIM&&UI.aiNotBefore)d=Math.max(d,UI.aiNotBefore-Date.now());
+  let d=ANIM?AIDELAY/UI.speed:0;if(open&&humans().length&&ANIM)d=Math.max(d,2200/UI.speed);if(ANIM&&UI.aiNotBefore)d+=Math.max(0,UI.aiNotBefore-Date.now());
   if(!ANIM&&open&&humans().length)d=AIDELAY;
-  UI.aiT=setTimeout(()=>{UI.aiT=null;if(!G||G.over||UI.pause)return;if(UI.sel&&UI.sel.off){schedule();return}
+  aiLater(()=>{if(!G||G.over||UI.pause)return;if(UI.sel&&UI.sel.off){schedule();return}
     let st=null;try{st=aiStep()}catch(e){console.error(e);return}if(!st)return;if(isHuman(st.seat))return;
     const go=()=>{UI.aiT=null;if(!G||G.over||UI.pause)return;if(legal(st.m,st.seat)){refresh();return}applyMove(st.m,st.seat)};
-    if(ANIM&&st.m.a==='dual'){try{announce(st.m,st.seat)}catch(e){}UI.aiT=setTimeout(go,750/UI.speed)}else go()},d)}
+    const say=ANIM&&st.m.a!=='q'?announce(st.m,st.seat):0;if(say)aiLater(go,say);else go()},d)}
 // ---------- the real-time clock (timed jobs) ----------
 function timedJob(){return !!(G&&UI.rt)}
 function clockLeft(K){const ms=K.ms;if(ms.timer)return {left:ms.timer.show,real:ms.timer.left,label:'Clock'};if(ms.redTide)return {left:ms.redTide.left,real:ms.redTide.left,label:'Air'};
@@ -241,7 +245,9 @@ function wwk(V){if(V.seat<0)return null;const key=G.logN+':'+V.seat+':'+G.turn;i
 function multiName(k){return ({red3:'Grab the three reds',four:'Point at all four',sevens:'Cut the four 7s',y3:'Point at the three yellows',lever:'Pull the lever (two yellows)',rush:'Yellow rush'})[k]||'All at once'}
 // ---------- drawers ----------
 function renderOpenDrawer(){const id=GX.open;if(!id||!G)return;if(id==='logd')renderLog();else if(id==='missiond')renderMission();else if(id==='geard')renderGear();else if(id==='setd')renderSettings()}
-function renderLog(){const V=UI.V||view();$('#logbody').innerHTML=G?`<div class="loglist">${G.log.map(l=>`<div class="lg-${l.c||'n'}">${esc(nice(l.t,V))}</div>`).join('')}</div>`:'<p>No job yet.</p>'}
+// newest turn first; inside a turn the lines read top to bottom, in the words of the captions
+function renderLog(){const V=UI.V||view();const gs=[];for(const l of G?G.log.slice().reverse():[]){if(l.c==='turn'||!gs.length)gs.push([]);gs[gs.length-1].push(l)}
+  $('#logbody').innerHTML=G?`<div class="loglist">${gs.reverse().map(g=>`<section>${g.map(l=>`<div class="lg-${l.c||'n'}">${esc(l.c==='turn'?plain(l.t).replace(/^— | —$/g,'').replace(/^your/,'Your'):nice(plWords([l.t]),V))}</div>`).join('')}</section>`).join('')}</div>`:'<p>No job yet.</p>'}
 function mixHTML(n,np){const M=MISSIONS[n];const two=np===2&&M.two||{};const R=two.red!==undefined?two.red:M.red,Y=two.yel!==undefined?two.yel:M.yel;let h=`<span class="mix"><span class="mw b">1</span>…<span class="mw b">${M.blue}</span> <b>×4</b>`;
   if(Y){const n=Y.n==='players_max_4'?'1/player':Y.n;h+=` + ${Y.m==='of'?`<span class="mw y">${n}</span> of ${Y.of}`:`<span class="mw y">${n}</span>`} yellow`}if(R){h+=` + ${R.m==='of'?`<span class="mw r">${R.n}</span> of ${R.of}`:`<span class="mw r">${R.n}</span>`} red`}return h+'</span>'}
 function fuseStart(n,np){const d=MISSIONS[n].dial;return d==='players'?np:d==='players+1'?Math.min(DIAL_MAX,np+1):d==null?'robot':d}
