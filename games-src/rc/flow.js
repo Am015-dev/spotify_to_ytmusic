@@ -17,7 +17,7 @@ const PH7=[
     what:'Everyone eats 1 food. Anyone left hungry loses 2 life. Without a shelter everyone loses 1 life. Fresh food spoils.',dec:'Nothing, unless you can treat the wounded.'}];
 const PHI=k=>PH7.findIndex(p=>p.k===k);
 const AUTO_PH=['morale','prod','weather','night'];
-UI.quick=true;try{const v=localStorage.getItem('swi_quick');if(v!==null)UI.quick=v==='1'}catch(e){}
+UI.quick=false;try{const v=localStorage.getItem('swi_quick');if(v!==null)UI.quick=v==='1'}catch(e){}
 function quickOn(r){return !!UI.quick&&r>=2&&!(G&&G.tut)}
 function setQuick(v){UI.quick=!!v;try{localStorage.setItem('swi_quick',v?'1':'0')}catch(e){}}
 function phaseKey(ph){return {start:'event',event:'event',morale:'morale',prod:'prod',plan:'plan',act:'act',actdone:'act',weather:'weather',night:'night'}[ph]||'event'}

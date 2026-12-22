@@ -132,6 +132,7 @@ html.sheet #app,html.sheet #app *{pointer-events:none!important}
 .modal h2{font-family:var(--deco);font-weight:700;margin:0 0 10px;font-size:24px;line-height:1.15;text-align:center;padding:0 36px}
 .modal h3{font-family:var(--body);font-weight:700;margin:16px 0 4px;font-size:18px}
 .modal p,.modal li{margin:0 0 7px}.modal ul{padding-left:18px;margin:0 0 6px}
+.mapb{display:block;margin:0 auto;padding:4px 18px}
 .menul{display:flex;flex-direction:column;gap:9px}
 .zoom{display:flex;gap:14px;align-items:flex-start}.zoom .card{--cw:124px;--ch:168px}.zoom .card.back{--dw:90px}
 .zoom .info{flex:1 1 auto;min-width:0}.zoom h3{margin:0 0 6px;font-family:var(--deco);font-size:20px;line-height:1.1;padding-right:36px}.zoom p{margin:0 0 7px}
@@ -217,7 +218,7 @@ body:has(.modal) #coach :is(.twin,.tchip),body:has(#sheet) #coach :is(.twin,.tch
 #app.wide .cols{grid-template-columns:repeat(8,72px);gap:6px}#app.wide .col{min-height:58px}#app.wide .col .gm{width:32px;height:32px}#app.wide .col .tn{font-size:22px}#app.wide .col .bn{font-size:16px;line-height:18px;height:18px}
 #app.wide .tot{font-size:16px}#app.wide .tot b{font-size:19px}
 #app.wide .prow{gap:9px}#app.wide .card.back .tier{font-size:30px}#app.wide .card.back .left{font-size:18px}
-#app.wide #mid{gap:16px}#app.wide #side{flex:0 0 var(--sw,180px);max-width:none;gap:12px}#app.wide .sbox{font-size:18px;padding:8px}#app.wide .sbox .row svg{width:32px;height:32px}#app.wide .pats4{grid-template-columns:1fr 1fr;gap:6px}#app.wide .pat .pp{font-size:16px}
+#app.wide #mid{gap:16px;flex-direction:row-reverse}#app.wide #side{flex:0 0 var(--sw,180px);max-width:none;gap:12px}#app.wide .sbox{font-size:18px;padding:8px}#app.wide .sbox .row svg{width:32px;height:32px}#app.wide .pats4{grid-template-columns:1fr 1fr;gap:6px}#app.wide .pat .pp{font-size:16px}
 #app.wide .btn{font-size:19px;min-height:60px}#app.wide .btn small{font-size:16px}#app.wide #takebtn{min-height:76px;font-size:22px}#app.wide #takebtn .pv svg{width:28px;height:28px}
 #app.wide.nar .ps{gap:8px 14px;padding:5px 8px}#app.wide.nar .ps .top{gap:11px}#app.wide.nar .race{gap:11px}#app.wide.nar .race svg,#app.wide.nar .favs svg,#app.wide.nar .favb svg,#app.wide.nar .resb svg{width:24px;height:24px}#app.wide.nar :is(.race b,.resb,.favs,.favb){font-size:18px}#app.wide.nar .nm{font-size:18px;padding:0 9px}#app.wide.nar .favb{width:46px}
 #app.wide.nar .cols{grid-template-columns:repeat(8,50px);gap:4px}#app.wide.nar .col .gm{width:25px;height:25px}#app.wide.nar .col .tn{font-size:19px}

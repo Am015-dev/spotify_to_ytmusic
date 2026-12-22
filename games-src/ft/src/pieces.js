@@ -4,11 +4,11 @@ const PT={tr:false,lp:null,eat:0,legSeen:{}};try{if(localStorage.getItem('soq_pl
 function ptPlace(){const g=$('#grid');if(!g||!G)return;g.classList.toggle('ptr',PT.tr);g.style.setProperty('--W',PT.tr?G.H:G.W);g.style.setProperty('--H',PT.tr?G.W:G.H);
   for(const e of g.querySelectorAll('.tile[data-tile]')){const i=+e.dataset.tile;if(PT.tr){e.style.gridColumn=(Math.floor(i/G.W)+1);e.style.gridRow=(i%G.W+1)}else{e.style.gridColumn='';e.style.gridRow=''}}}
 (function(){const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);ptPlace();return r}})();
-function ptCell(bw,bh,W,H,gap){let cw=Math.floor((bw-(W-1)*gap)/W),ch=Math.floor((bh-(H-1)*gap)/H);ch=Math.min(ch,Math.round(cw*1.45));cw=Math.min(cw,Math.round(ch*1.35));return [cw,ch]}
+function ptCell(bw,bh,W,H,gap){let cw=Math.floor((bw-(W-1)*gap)/W),ch=Math.floor((bh-(H-1)*gap)/H);ch=Math.min(ch,Math.round(cw*1.6));cw=Math.min(cw,Math.round(ch*(ch<54?1.9:1.5)));return [cw,ch]}
 function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=getComputedStyle(gw),bw=gw.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),bh=gw.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);if(bw<20||bh<20)return;
   const gap=bw>=900?6:4,a=ptCell(bw,bh,G.W,G.H,gap),b=ptCell(bw,bh,G.H,G.W,gap);
-  const sc=c=>Math.min(c[0],c[1]*1.1)*1000+c[0]*c[1]/100;   // the narrow side decides how big the pieces can be
-  const tr=G.W!==G.H&&sc(b)>sc(a)*1.04;if(tr!==PT.tr){PT.tr=tr;ptPlace()}
+  // the board keeps the same shape for the whole window: a phone always shows the orientation with the FEWER columns, a wide screen the one with MORE; it only changes when the window turns
+  const land=document.documentElement.classList.contains('land');const tr=G.W!==G.H&&(land?G.H>G.W:G.H<G.W);if(tr!==PT.tr){PT.tr=tr;ptPlace()}
   const [cw,ch]=tr?b:a,W=tr?G.H:G.W,H=tr?G.W:G.H;
   g.style.gap=gap+'px';g.style.width=(cw*W+(W-1)*gap)+'px';g.style.height=(ch*H+(H-1)*gap)+'px';
   const cl=(v,lo,hi)=>Math.round(Math.max(lo,Math.min(hi,v)));const T=innerWidth>=1024?16:13;   // board text floor (UI-BAR 1)
@@ -16,14 +16,13 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
   const ph=cl(Math.min(ch<84?mid-2:mid*.56,cw*.36),18,52);   // short tiles: one row of bigger pawns   // pawn height in px
   const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--mst':(tth-up)+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
-  for(const k in S)g.style.setProperty(k,S[k]);const mini=ch<58;g.classList.toggle('ptmini',mini);if(mini){g.style.setProperty('--pms',(Math.max(9,Math.min(cw*.22,ch*.45))/1.18).toFixed(1)+'px');g.style.setProperty('--tvs','20px');g.style.setProperty('--tvf','14px')}
-  const micro=ch<34;g.classList.toggle('ptmicro',micro);if(micro){const v=Math.max(14,Math.round(Math.min(ch,cw)*.8));g.style.setProperty('--tvs',v+'px');g.style.setProperty('--tvf','12px');g.style.setProperty('--cam',v+'px')}   // a sheet squeezed the board: a small map of values and owners, nothing piled on top
-  // a crowded tile draws its pawns smaller rather than spilling out of the box
-  // step down one size at a time, re-measuring each time (a ×N badge past the tile edge counts too), until the people fit their band
-  ptCrowd(g)}
-// a crowded tile draws its pawns smaller, one size at a time, until they fit (also after a bare renderGrid, e.g. the claim flash)
-function ptCrowd(g){g=g||$('#grid');if(!g)return;const LV=['pt-t1','pt-t2','pt-t3','pt-t4','pt-t5','pt-t6','pt-t7'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();if([...e.children].some(c=>{const q=c.getBoundingClientRect();return q.width&&q.top<r.top-1}))return true;return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
-  for(const e of g.querySelectorAll('.tile .ms')){const t=e.parentNode;t.classList.remove(...LV);for(let k=0;k<LV.length&&over(e);k++)t.classList.add(LV[k])}}
+  // calm.css: pawn, token and name-strip sizes
+  const pc=T===16,tiny=ch<54,st=tiny?1:pc?26:20,pw=Math.max(18,Math.min(ch-st-6,pc?cl(ch*.46,40,56):34));Object.assign(S,{'--ph':pw+'px','--pw':Math.round(pw*.72)+'px','--tk':Math.round(pw*.94)+'px','--st':st+'px','--stf':(pc?17:14)+'px'});
+  for(const k in S)g.style.setProperty(k,S[k]);
+  // one look for every tile size: the mini and micro sheets are gone (calm.css draws the tile face at any size)
+  g.classList.remove('ptmini','ptmicro');g.classList.toggle('nar',cw<90);g.classList.toggle('tiny',ch<54)}
+// the old crowd steps (pt-t1..pt-t7) are retired: groups overlap in one row instead (calm.js)
+function ptCrowd(g){g=g||$('#grid');if(!g)return;for(const t of g.querySelectorAll('.tile'))t.classList.remove('pt-t1','pt-t2','pt-t3','pt-t4','pt-t5','pt-t6','pt-t7')}
 (function(){if(typeof renderGrid!=='function')return;const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);try{ptCrowd()}catch(e){}return r}})();
 (function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();
 // ---------- info card: hold a tile (touch) or right-click it (mouse) ----------
@@ -34,7 +33,7 @@ function ptInfoHtml(i){const t=G.board[i];if(!t)return '';const d=TILEDEF[t.k],o
   return `<div class="ti-card" role="dialog" aria-label="${esc(tileName(t))}"><button class="gx-x ti-x" type="button" aria-label="Close">×</button>
    <div class="ti-art" style="background-image:url(media/tile-${t.k}.webp)">${t.v?`<b class="ti-v">${t.v}</b>`:''}</div>
    <h3>${esc(tileName(t))}</h3>
-   ${t.block?'':`<p class="ti-own">${own!=null?`<i class="ti-cam" style="--pc:${PCOL[own]}"><img src="media/icon-camel.webp" alt=""></i>Claimed by <b>${esc(seatName(G.pl[own]))}</b>: worth ${t.v} at the end.`:`Unclaimed. Empty it with your walk to claim it (${t.v} points).`}</p>`}
+   ${t.block?'':`<p class="ti-own">${own!=null?`<i class="ti-cam"><img src="media/${t.tent!=null?'token-tent-':'token-camel-'}${own}.webp" alt=""></i>Claimed by <b>${esc(seatName(G.pl[own]))}</b>: worth ${t.v} at the end.`:`Unclaimed. Empty it with your walk to claim it (${t.v} points).`}</p>`}
    ${(t.palm||t.pal)?`<p class="ti-own">${t.pal?`<img class="ti-tk" src="media/token-palace.webp" alt="">${t.pal} palace${t.pal>1?'s':''} (+5 each)`:''} ${t.palm?`<img class="ti-tk" src="media/token-palm.webp" alt="">${t.palm} palm${t.palm>1?'s':''} (+3 each)`:''}</p>`:''}
    ${ppl?`<h4>On it</h4><ul class="ti-ppl">${ppl}</ul>`:(t.block?'':'<p>No one is standing here.</p>')}
    <h4>Here you can</h4><p>${esc(d.x)}</p>${legal?'<p class="ti-now">You can choose this tile now.</p>':''}</div>`}
@@ -53,7 +52,7 @@ document.addEventListener('click',e=>{if(PT.eat>Date.now()&&!(e.target.closest&&
 function ptLegHtml(){const tr=PT_TRIBES.filter(c=>c!=='artisan'||(G&&G.ex&&G.ex.artisans));
   return `<div class="pl-card" role="dialog" aria-label="Who is who"><button class="gx-x pl-x" type="button" aria-label="Close">×</button><h3>Who is who</h3><ul>`+
    tr.map(c=>`<li>${ptPawn(c,1)}<b>${esc(MPLUR[c])}</b><span>${esc(MHELP[c])}</span></li>`).join('')+
-   `<li><i class="pl-tok cam"><img src="media/icon-camel.webp" alt=""></i><b>Camel</b><span>A claimed tile; the ring is the owner's colour.</span></li>`+
+   `<li><i class="pl-tok"><img src="media/token-camel-0.webp" alt=""></i><b>Camel</b><span>A claimed tile, in its owner's colour.</span></li>`+
    `<li><i class="pl-tok"><img src="media/token-palm.webp" alt=""></i><b>Palm</b><span>+3 at the end for the tile's owner.</span></li>`+
    `<li><i class="pl-tok"><img src="media/token-palace.webp" alt=""></i><b>Palace</b><span>+5 at the end for the tile's owner.</span></li></ul><p class="pl-tip">Hold a tile (or right-click it) to read it.</p></div>`}
 function ptLeg(auto){ptLegClose();const w=document.createElement('div');w.id='pleg';if(auto)w.className='auto';w.innerHTML=ptLegHtml();document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target.closest('.pl-x'))ptLegClose()})}
@@ -99,6 +98,6 @@ document.addEventListener('pointerdown',()=>{const fx=$('#fx');if(!fx)return;for
 const COINFLY={c:null,seed:null};
 (function(){const o=animate;animate=function(){const r=o.apply(this,arguments);try{if(G&&!G.over){const now=G.pl.map(p=>p.coins);
   if(COINFLY.c&&COINFLY.seed===G.seed&&COINFLY.c.length===now.length)now.forEach((c,i)=>{const d=c-COINFLY.c[i];const s=seatEl(i);if(!d||!s)return;
-    const sp=ctr(s.getBoundingClientRect()),bank=$('#mkt .msup'),bk=bank&&bank.getClientRects().length?ctr(bank.getBoundingClientRect()):ctr($('#grid').getBoundingClientRect());
-    for(let k=0;k<Math.min(3,Math.ceil(Math.abs(d)/4));k++)flyEl('<img class="pic" src="media/icon-coin.webp" alt="">','coin',d<0?sp:bk,d<0?bk:sp,{delay:k*90,dur:400,fade:true,end2:.6})});
+    const sp=ctr(s.getBoundingClientRect()),bank=$('#mkt .msup'),bk=bank&&bank.getClientRects().length?ctr(bank.getBoundingClientRect()):ctr($('#acts').getBoundingClientRect());
+    for(let k=0;k<Math.min(3,Math.ceil(Math.abs(d)/4));k++)flyEl('<img class="pic" src="media/icon-coin.webp" alt="">','coin',d<0?sp:bk,d<0?bk:sp,{delay:k*120,dur:800,fade:true,end2:.6})});
   COINFLY.c=now;COINFLY.seed=G.seed}}catch(e){}return r}})();
