@@ -307,7 +307,7 @@ function renderMarket() {
     var tl = h('div.sttiles');
     G.depots[d].forEach(function (t, k) {
       if (!t) { var sc = VB.stallCol(G, d, k), eh = h('div.hx.empty', { 'data-m': 'mt-' + d + '-' + k, style: UI.first ? null : '--slot:' + VB.COLHEX[sc], 'aria-hidden': 'true' }); if (UI.first) { tl.appendChild(eh); return; }   /* the printed colour shows what comes here every season */
-        tl.appendChild(h('button.tilebtn.lab.gone', { type: 'button', 'aria-label': 'Empty ' + VB.COLNAME[sc] + ' space', onclick: function (e) { if (row) return; e.stopPropagation(); if (myTurn()) lineSay('Taken. A new ' + VB.colWord(sc) + ' tile comes here next season.'); } }, [eh, h('span.tlab', { text: VB.COLNAME[sc], 'aria-hidden': 'true' }), give ? h('span.tgiv', { text: 'next season' }) : null])); return; }
+        tl.appendChild(h('button.tilebtn.lab.gone', { type: 'button', 'aria-label': 'Stall ' + d + ': empty, next season ' + VB.colWord(sc), onclick: function (e) { if (row) return; e.stopPropagation(); if (myTurn()) lineSay('Taken. A new ' + VB.colWord(sc) + ' tile comes here next season.'); } }, [eh, h('span.tlab', { text: VB.COLNAME[sc], 'aria-hidden': 'true' }), give ? h('span.tgiv', { text: 'next season' }) : null])); return; }
       var lg = litBy('take', function (m) { return m.v === d && m.slot === k; });
       tl.appendChild(tileBtn('mt-' + d + '-' + k, t, { glow: lg.length, give: give, idx: d * 10 + k, drag: mt && !top ? 'mtile' : null, aria: 'Stall ' + d + ', ' + VB.tileName(t), tap: function (e) { e.stopPropagation(); tapMarket(d, k); } }));
     });
@@ -368,7 +368,7 @@ function renderDock() {
     var t = p.store[i], slot = h('div.slot' + (!theirs && UI.sel === i ? '.sel' : '')); st.appendChild(slot);
     if (!t) { if (!p.store.length && i === 0) slot.appendChild(h('span.tip', { text: 'Storage' })); return; }
     var on = !theirs && mt && (top && top.t === 'discard' && i < p.store.length - 1 || litBy('place', function (m) { return m.s === i; }).length > 0);
-    slot.appendChild(tileBtn('st-' + i, t, { glow: on, idx: i, drag: !theirs && mt && !(top && top.t === 'discard') && canStore(i) ? 'store' : null, aria: VB.tileName(t) + ' in storage', tap: function () { tapStore(i); } }));
+    slot.appendChild(tileBtn('st-' + i, t, { glow: on, idx: i, drag: !theirs && mt && !(top && top.t === 'discard') && canStore(i) ? 'store' : null, aria: 'Storage ' + (i + 1) + ': ' + VB.tileName(t), tap: function () { tapStore(i); } }));
   })(i);
   /* crates */
   var gd = $('#goods'), gt = VB.goodsTypes(p); gd.innerHTML = ''; gd.hidden = stage < 3; if (!gt.length) gd.appendChild(h('span.tip', { text: 'No crates' }));

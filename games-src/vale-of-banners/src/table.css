@@ -169,7 +169,7 @@ body:not(.sideon) #dicerow{position:relative}body:not(.sideon) .linked .chainn{p
 .sideon .step{width:46px;height:74px;font-size:36px!important}
 .sideon .chainn{font-size:18px;padding:8px 14px}.sideon .chainn b{font-size:34px}
 .sideon #againB{min-height:32px;position:relative;font-size:16px!important}.sideon #againB::after{content:'';position:absolute;inset:-8px 0}.sideon #prompt{font-size:22px;min-height:0;box-sizing:border-box;height:100%;background:#f3e6c6;border-radius:12px;padding:8px 14px}
-.sideon #store{--hex:60px}.sideon #store .slot{min-height:92px;min-width:120px}.sideon #goods{min-width:230px;gap:14px}.sideon .gbtn .crate{width:48px;height:48px}
+.sideon #store{--hex:60px}.sideon #store .slot{min-height:92px;min-width:84px}.sideon #goods{flex:0 0 auto;min-width:220px;gap:10px}.sideon .gbtn{flex:none}.sideon .gbtn .crate{width:48px;height:48px}
 .sideon .res{min-height:92px;padding:0 16px;flex-direction:column}.sideon .rw{font-size:16px}.sideon .rw b{font-size:24px}.sideon .coin{width:32px;height:32px}.sideon .res i svg{width:34px;height:34px}
 .sideon #acts{display:grid;grid-template-rows:1fr 1fr;width:190px;align-self:stretch}.sideon #acts>*{grid-row:2}.sideon #acts>#undoB{grid-row:1}.sideon #acts .btn{min-height:56px;font-size:20px!important}
 .sideon :is(.gw,.tip,.sth,.crate b,.lab .tlab,.stripb,.gchip){font-size:16px}
