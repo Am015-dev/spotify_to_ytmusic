@@ -198,13 +198,13 @@ Things and rules: how many are in with the published number and function. A box 
 | tidewake | The base game | 6 of 8 | 27 of 31 | 0 | 4 | 0 | 2 | incomplete |
 | tidewake | Deepwater Perils | 5 of 6 | 36 of 37 | 0 | 1 | 0 | 1 | incomplete |
 | twin-thrones | The base game | 29 of 32 | 48 of 48 | 0 | 3 | 0 | 0 | incomplete |
-| twin-thrones | The far-row wonder (small gift card) | 0 of 2 | 0 of 2 | 0 | 0 | 3 | 1 | not started |
-| twin-thrones | The set-aside wonder (small gift card) | 0 of 2 | 0 of 3 | 0 | 0 | 4 | 1 | not started |
+| twin-thrones | The far-row wonder (small gift card) | 1 of 2 | 2 of 2 | 0 | 0 | 0 | 1 | incomplete |
+| twin-thrones | The set-aside wonder (small gift card) | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | twin-thrones | The High Gods | 31 of 31 | 24 of 24 | 0 | 0 | 0 | 0 | complete |
-| twin-thrones | Two picture variants of wonders (small gift cards) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
-| twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
+| twin-thrones | Two picture variants of wonders (small gift cards) | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
+| twin-thrones | Playing alone (free print-at-home set) | 3 of 3 | 9 of 11 | 0 | 0 | 0 | 2 | incomplete |
 | twin-thrones | The Assembly | 40 of 40 | 28 of 29 | 0 | 0 | 0 | 1 | incomplete |
-| twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| twin-thrones | One extra plot (small gift card, needs The Assembly) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
 | vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
 | vale-of-banners | Four odd tiles | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
