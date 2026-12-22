@@ -456,6 +456,11 @@ html.sk #menubtn,html.sk #bulbbtn,#top .tbtn{width:44px;height:44px;border:2px s
 html.sk #hand{min-height:132px;gap:14px;padding-top:10px;padding-bottom:calc(12px + var(--sab,env(safe-area-inset-bottom,0px)))}
 @media(max-width:699px){html.sk #hand{width:calc(100% + 76px);margin:0 -38px;border-image-width:0 38px}}
 .slot{width:108px;height:108px;border-radius:8px;border:2px dashed rgba(255,226,166,.45);background:rgba(0,0,0,.22)}
+/* peek rule: the coming tile, beside the count; it shrinks, so the header never widens the page (402 px) */
+#left .nextt{display:inline-flex;align-items:center;gap:3px;flex:0 1 auto;min-width:0;max-width:44px;overflow:hidden}
+#left .nextt em{font:700 11px/1 var(--ff);font-style:normal;color:#fff3dc;text-shadow:0 1px 2px #1a0e05;white-space:nowrap}
+#left .nextt svg{flex:0 0 auto;width:30px;height:30px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+@media(min-width:1024px){#left .nextt{max-width:none}#left .nextt svg{width:44px;height:44px}}
 #htile.sent{opacity:.15}
 #hturn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:72px;min-height:88px;padding:4px;border:2px solid #b5883a;border-radius:12px;background:#f6e6c2;color:#2a1608;font:800 16px/1.1 var(--ff)}
 #hturn[hidden]{display:none}.tarr{display:grid;place-items:center;width:52px;height:52px;background:url(media/ui-rotate-btn.webp) center/contain no-repeat}.tarr svg{width:40px;height:40px;stroke:#fff6dc;stroke-width:3;filter:drop-shadow(0 0 1px #2a1608) drop-shadow(0 1px 2px #2a1608)}

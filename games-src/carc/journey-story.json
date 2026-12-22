@@ -87,7 +87,7 @@
 "won":["ferro: You read the water well. I will row you, no charge.","ferro: Funny. Your Tamsin asked me the same thing. She went quite white."],
 "close":"ferro: By one ripple.","big":"ferro(oh): You drained me dry!",
 "lost":"ferro: The river was with me. It comes round again. | ferro!nod"},
-"n1":{"bg":"river","foe":"ferro","cast":"you@22 hob@50 ferro@80","before":[
+"n1":{"bg":"river","foe":"hob","cast":"you@22 hob@50 ferro@80","before":[
 "hob: I am coming too. Me, my cart and my seat. | hob>box",
 "ferro(cross): The boat is for three. The seat can swim. | ferro!hips",
 "you: Three can play, then. Whoever wins gets the dry end. | hob>"],
