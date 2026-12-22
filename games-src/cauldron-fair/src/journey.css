@@ -11,7 +11,7 @@
 .wg[aria-pressed="true"]{border-color:#1c6f67;box-shadow:0 0 0 2px #1c6f67}
 .wg:disabled{cursor:default;color:#614631}.wg:disabled img{filter:grayscale(1);opacity:.55}
 .wg:focus-visible,.gxj-hb:focus-visible{outline:3px solid #1f63b5;outline-offset:2px}
-@media (max-width:600px){.wg-pic{width:220px;margin:0 auto 4px}.wg-row{margin-top:6px}.wg{padding:6px 2px;gap:2px}}
+@media (max-width:600px){.gxj-card:has(.wg-pic) .gxj-line{padding-right:44px}.wg-pic{width:220px;margin:0 auto 4px}.wg-row{margin-top:6px}.wg{padding:6px 2px;gap:2px}}
 /* the stage: dark wood round it, red and cream cloth like the tents, paper for the words */
 .cf-story{--gxs-room:#2b1a12;--gxs-cloth:#b8372b;--gxs-cloth2:#8f261e;--gxs-paper:#fbf1d8;--gxs-ink:#2f1c12;--gxs-go:#1c6f67;--gxs-mark:#a86f0c;--gxs-mark-off:#dcc79a;--gxs-font:inherit}
 body:has(.gxs-root) :is(#start,.gxc),body:has(.gxc:not([hidden])) #start{visibility:hidden}

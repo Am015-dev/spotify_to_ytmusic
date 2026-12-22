@@ -111,7 +111,7 @@ const PAGES=()=>[
  {id:'ways',title:'Ways to play',blocks:[
   ['row',()=>avHTML(0,56),'Against the computer','2 to 4 makers. Rivals are easy, normal or hard.'],
   ['row',()=>avHTML(1,56),'Friends','Hot-seat passes one device. Online, each uses their own.'],
-  ['row',()=>avHTML(2,56),'Story','Chapters with their own twists.'],
+  ['row',()=>avHTML(2,56),'Journey','20 stops, one new thing at each.'],
   ['line','Tap a rival’s small cauldron to watch it. The lightbulb gives a hint. Lessons are in the menu.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow a published push-your-luck bag game. Names, card text and art are ours.'],

@@ -69,4 +69,26 @@ goes to the brim and buys red, Hask and the rat buy orange, the Duke is careful 
 ## Win rates
 A sensible beginner (draws while the risk is 30 % or less, buys like the easy computer). `node journey-sim.js 400`.
 
-TABLE
+| Stop | easy | medium | hard | points me : best rival (medium) |
+|---|---|---|---|---|
+| 1 First Bubbles | 94 | 81 | 72 | 42 : 35 |
+| 2 Genuine Rubies | 91 | 80 | 55 | 47 : 40 |
+| 3 Gerald's Cousins | 85 | 77 | 64 | 42 : 36 |
+| 4 Weather All Day | 92 | 81 | 59 | 37 : 31 |
+| 5 What Is in My Pocket? | 85 | 76 | 56 | 43 : 37 |
+| 6 Under a Feather | 82 | 73 | 51 | 42 : 37 |
+| 7 What? | 80 | 68 | 58 | 43 : 37 |
+| 8 Three at One Pump | 81 | 66 | 48 | 43 : 40 |
+| 9 Twice the Root | 68 | 63 | 43 | 43 : 36 |
+| 10 The Seer's Wager | 71 | 62 | 41 | 45 : 42 |
+| 11 Room for Eight | 80 | 68 | 42 | 44 : 40 |
+| 12 Uncle Drip | 79 | 62 | 47 | 42 : 39 |
+| 13 The Floor | 74 | 57 | 40 | 40 : 38 |
+| 14 The Doctor Is In | 76 | 51 | 40 | 42 : 42 |
+| 15 The Biggest Bang | 78 | 56 | 38 | 43 : 42 |
+| 16 Too Many Cooks | 66 | 54 | 34 | 44 : 43 |
+| 17 Twelve Glasses | 67 | 51 | 31 | 43 : 43 |
+| 18 Behind the Curtains | 65 | 49 | 21 | 42 : 43 |
+| 19 The Honest Price | 63 | 45 | 29 | 47 : 48 |
+| 20 The Golden Ladle | 55 | 42 | 34 | 43 : 45 |
+400 games a cell, 108 s

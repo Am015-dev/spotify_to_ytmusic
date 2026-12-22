@@ -22,7 +22,7 @@ const PICK = `(() => {
   if (!e && rsOpen) {
     const act = first('#rs [data-a=take]', '#rs [data-a=hotgo]'); if (act) { e = act; why = 'take'; }
     if (!e) { const c = first('#rs [data-a=rscont]:not(.off)'); if (c) { e = c; why = 'continue report'; } }
-    if (!e) { const b = first('#rs [data-a=shopbuy]'); if (b) { const s = all('#rs [data-a=shopsel]')[0]; if (s && !(UI.shopSel && UI.shopSel.length)) { e = s; why = 'pick chip'; } else { e = b; why = 'confirm shop'; } } }
+    if (!e) { const b = first('#rs [data-a=shopbuy]'); if (b) { const list = all('#rs [data-a=shopsel]'), sel = UI.shopSel || [], want = mode === 'journey' ? (CF.AI.choose(G, 0, 'easy') || {}).items || [] : null, s = want ? list.find(x => want.includes(x.dataset.k) && !sel.includes(x.dataset.k)) : sel.length ? null : list[0]; if (s) { e = s; why = 'pick chip'; } else { e = b; why = 'confirm shop'; } } }
     if (!e) { const go = first('#rs [data-a=rubygo]'); if (go) { const d = all('#rs .rtg'), i = d.findIndex(x => x.getAttribute('aria-pressed') === 'true'); e = i === 0 && d.length > 1 ? d[d.length - 1] : go; why = e === go ? 'start the day' : 'move the droplet'; } }
     if (!e) { e = first('#rs .dec [data-a=mv]', '#rs [data-a=mv]'); why = 'report choice'; }
   }

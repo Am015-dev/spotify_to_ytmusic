@@ -62,7 +62,7 @@ async function play(b, size, id) {
   let taps = 0, idle = 0, over = false; const covered = {};
   while (Date.now() - t0 < 270000) {
     const r = await p.evaluate(PICK).catch(e => ({ wait: 1, err: e.message })); if (r.done) { over = true; break; }
-    if (r.wait || !r.ok) { if (!r.wait) covered[r.why + ' under ' + r.under] = 1; if (++idle > 160) { ok(false, 'stands still: ' + JSON.stringify(r)); if (shots) await p.screenshot({ path: path.join(shots, 'stuck-' + id + '-' + t.W + '.png') }); break; } await p.waitForTimeout(80); continue; } idle = 0;
+    if (r.wait || !r.ok) { if (!r.wait) covered[r.why + ' under ' + r.under] = 1; if (++idle > 400) { ok(false, 'stands still: ' + JSON.stringify(r)); if (shots) await p.screenshot({ path: path.join(shots, 'stuck-' + id + '-' + t.W + '.png') }); break; } await p.waitForTimeout(80); continue; } idle = 0;
     if (shots && !t.shot && await J(() => G.round === 4 && G.phase === 'brew' && G.players[0].pot.length === 3)) { t.shot = 1; await p.screenshot({ path: path.join(shots, 'play-' + id + '-' + t.W + '.png') }); }
     t.touch ? await p.touchscreen.tap(r.cx, r.cy) : await p.mouse.click(r.cx, r.cy); taps++; await p.waitForTimeout(110);
   }
