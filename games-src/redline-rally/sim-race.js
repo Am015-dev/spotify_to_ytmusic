@@ -11,39 +11,54 @@ if (process.argv[2] === 'check') {
     bad.forEach(x => console.log('FAIL', x[1])); console.log(bad.length ? 'FAIL sim-race' : 'PASS sim-race'); process.exit(bad.length ? 1 : 0);
   })(); return;
 }
+if (process.argv[2] === 'journey' && !process.env.CH) {   // node sim-race.js journey [races] [c6,c9]: how often a careful person reaches the goal of each journey race. Limits: act 3 and the boss of act 2 40 to 60 %. EASY=1: the easier offer after two losses, no limits
+  const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8')).chapters, ids = process.argv[4] ? process.argv[4].split(',') : C.map(c => c.id), n = process.argv[3] || 200;
+  const one = id => new Promise((ok, no) => require('child_process').execFile(process.execPath, [__filename, 'journey', n], { env: Object.assign({}, process.env, { CH: id }) }, (e, out) => { if (e) return no(e); process.stdout.write(out); ok([id, +out.match(/goal (\d+)%/)[1]]); }));
+  (async () => { const q = ids.slice(), res = []; await Promise.all([1, 2, 3, 4].map(async () => { while (q.length) res.push(await one(q.shift())); }));
+    const bad = process.env.EASY ? [] : res.filter(r => +r[0].slice(1) > 5 && (r[1] < 40 || r[1] > 60)); bad.forEach(r => console.log('FAIL', r[0], r[1] + '%, not 40 to 60')); console.log(bad.length ? 'FAIL journey' : 'PASS journey'); process.exit(bad.length ? 1 : 0); })(); return;
+}
 const DIR = process.env.DIR || __dirname, X = vm.createContext({ console, Math, Date, JSON });
 ['data', 'track', 'engine', 'ai'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, 'src', f + '.js'), 'utf8'), X, { filename: f }));
 const [N = 150, TRACK = 'canyon', CARS = 4, LV = 'normal', LAPS = 0] = process.argv.slice(2);
 if (process.env.AIP) Object.assign(X.AIP[LV], JSON.parse(process.env.AIP));   // try other driver settings: AIP='{"noise":3}'
 let s = 1; const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
-const val = x => { const u = X.upgId(x); return u ? X.UPG[u].sp : x === 'X' ? 2.5 : +x; };
+const val = x => { const u = X.upgId(x); return u ? X.UPG[u].sp + (X.UPG[u].plus || 0) * 2.5 : x === 'X' ? 2.5 : +x; };
 const count = (c, x) => c.hand.filter(y => y === x).length;
 function sensePlan(G, c) {
   const play = c.hand.map((x, j) => j).filter(j => c.hand[j] !== 'H'); let best = null;
   X.gearOpts(c).forEach(o => X.combos(play, X.needCards(c, o.g)).forEach(idx => {
-    const sp = Math.round(idx.reduce((a, j) => a + val(c.hand[j]), 0)), ks = X.cornersIn(G, c.pos, c.pos + sp), pay = ks.reduce((a, k) => a + Math.max(0, sp - k.limit), 0) + o.cost;
+    const sp = Math.round(idx.reduce((a, j) => a + val(c.hand[j]), 0)), ks = X.cornersIn(G, c.pos, c.pos + sp), us = idx.map(j => X.UPG[X.upgId(c.hand[j])]).filter(Boolean), lim = us.reduce((a, u) => a + u.lim, 0), pay = ks.reduce((a, k) => a + Math.max(0, sp - k.limit - lim), 0) + o.cost + us.reduce((a, u) => a + (u.heat || 0) - (u.cool && count(c, 'H') ? u.cool * .8 : 0), 0);
     const next = X.cornersIn(G, c.pos + sp, c.pos + sp + 8)[0], near = next ? next.p - c.pos - sp : 99;
     let v = sp - 1.4 * pay + 1.2 * Math.min(count(c, 'H'), X.COOL[o.g]); if (pay > c.eng) v -= 30; if (next && near <= 6) v -= 2 * Math.max(0, (o.g - 1) * 1.8 - next.limit);   // too fast a gear in front of a slow corner
     if (!best || v > best.v) best = { v, plan: { gear: o.g, idx, boost: false } };
   })); return best.plan;
 }
-const owed = (G, c, add) => X.cornerCost(G, c.pl2.from, c.pos + add, c.pl2.speed + add);
+const owed = (G, c, add) => X.cornerCost(G, c.pl2.from, c.pos + add, c.pl2.speed + add, c.pl2.lim);
 const ME = {
   sense: { plan: sensePlan, react(G, c, o) {
-    const has = i => o.some(y => y.id === i); if (has('cool')) return 'cool'; if (has('adrcool')) return 'adrcool';
+    const has = i => o.some(y => y.id === i); if (has('cool')) return 'cool'; const must = o.find(y => y.ok && ['heat', 'scrap', 'calm'].includes(y.id)); if (must) return must.id; const gas = o.find(y => y.ok && y.id === 'gas'); if (gas && owed(G, c, gas.n) <= owed(G, c, 0)) return 'gas'; if (has('adrcool')) return 'adrcool';
     if (has('adr') && owed(G, c, 1) <= owed(G, c, 0)) return 'adr'; if (has('boost') && c.eng >= 3 && owed(G, c, 4) === 0) return 'boost'; return 'end'; }, slip: (G, c, p) => X.cornerCost(G, p.from, p.opts[0].L, p.speed) - X.cornerCost(G, p.from, p.L0, p.speed) <= 1 && X.cornerCost(G, p.from, p.opts[0].L, p.speed) <= c.eng },
   random: { plan(G, c) { const o = pick(X.gearOpts(c)), play = c.hand.map((x, j) => j).filter(j => c.hand[j] !== 'H'); return { gear: o.g, idx: pick(X.combos(play, X.needCards(c, o.g))), boost: false }; }, react: (G, c, o) => pick(o.map(y => y.id).concat('end')), slip: () => rnd() < .5 },
   hint: { plan(G, c) { const p = X.suggestPlan(G, c); return { gear: p.gear, idx: p.idx, boost: false }; }, react(G, c) { const a = X.suggestReact(G, c); return a ? a[0] : 'end'; }, slip: (G, c) => { const g = JSON.parse(JSON.stringify(G)); g.cars[c.i].lvl = 'pro'; return !!X.aiSlipN(g, g.cars[c.i], G.pend.opts); } }
 };
-function race(me, seed) {
-  s = seed + 1; const G = X.newGame({ track: TRACK, laps: +LAPS || undefined, n: +CARS, humans: 1, seed, diff: LV }), h = G.cars[0], P = ME[me], st = { gears: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], first: 0, mine: 0, stall: 0 };
+function race(me, seed, o) {
+  s = seed + 1; const G = X.newGame(Object.assign({ track: TRACK, laps: +LAPS || undefined, n: +CARS, humans: 1, seed, diff: LV }, o)), h = G.cars[0], P = ME[me], st = { gears: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], first: 0, mine: 0, stall: 0 };
+  while (G.drafting) X.garagePick(G, 0, G.garage.market.map(id => [X.garageWorth(G, h, id), id]).sort((a, b) => b[0] - a[0])[0][1]);   // the garage: the card that looks best
   for (let g = 0; g < 4000 && !G.over; g++) {
     if (G.phase === 'plan') { X.commitRivals(G); if (!h.fin) { const e = X.submitPlan(G, 0, P.plan(G, h)); if (e) throw Error(me + ' ' + e); } G.cars.forEach(c => { if (c.plan) st.gears[c.human ? 0 : 1][c.plan.gear]++; }); X.startResolve(G); continue; }
-    const p = G.pend; let r; if (!p) r = X.resolveNext(G); else if (p.t === 'react') r = X.fullDo(G, P.react(G, h, p.opts)); else if (p.t === 'slip') r = X.fullSlip(G, P.slip(G, h, p) ? p.opts[0].n : 0); else r = X.discardChoice(G, 0, []);
+    const p = G.pend; let r; if (!p) r = X.resolveNext(G); else if (p.t === 'react') r = X.fullDo(G, P.react(G, h, p.opts)); else if (p.t === 'slip') r = X.fullSlip(G, P.slip(G, h, p) ? p.opts[0].n : 0); else if (p.t === 'value') r = X.fullValue(G, p.vals.slice().sort((a, b) => b - a).find(v => owed(G, h, v) <= 1) ?? Math.min(...p.vals)); else if (p.t === 'back') r = X.fullBack(G, p.cards); else r = X.discardChoice(G, 0, []);
     if (typeof r === 'string') throw Error(me + ' ' + p.t + ' ' + r); const bad = X.checkInvariants(G); if (bad.length) throw Error(bad[0]);
     if (!st.first && G.cars.some(c => c.fin)) st.first = G.round; if (!st.mine && h.fin) st.mine = h.fin;
   }
   if (!G.over) throw Error('stuck'); return Object.assign(st, { place: G.rank.indexOf(0) + 1, G });
+}
+if (process.env.CH) {   // one journey race, set up as camp.js does. OV='{"opp":3,"diff":"normal"}' tries other settings
+  const d = JSON.parse(fs.readFileSync(path.join(DIR, 'campaign.json'), 'utf8')).chapters.find(c => c.id === process.env.CH); if (process.env.EASY) { d.twist = null; d.opponent.aiLevel = d.easier.aiLevel; Object.assign(d.setup, d.easier.setup); }
+  const tw = d.twist && d.twist.id, q = Object.assign({}, d.setup, { diff: d.setup.field || d.opponent.aiLevel, lvl: d.opponent.aiLevel }, JSON.parse(process.env.OV || '{}'));
+  const o = { track: q.track, laps: q.laps, n: q.opp + 1, diff: q.diff, rival: { drv: d.opponent.cast, lvl: q.lvl }, climit: tw === 'tight' ? d.twist.param : 0, lowheat: tw === 'lowheat', garage: q.upg ? 'regular' : undefined }, n = +process.argv[3], cars = q.opp + 1;
+  for (const me of (process.env.ME || 'sense').split(',')) { const R = []; for (let i = 0; i < n; i++) R.push(race(me, 7000 + i, o)); const top = k => Math.round(100 * R.filter(r => r.place <= k).length / n), av = f => (R.reduce((a, r) => a + f(r), 0) / n).toFixed(1);
+    console.log(`${d.id} ${o.track} x${o.laps}, ${cars} cars ${q.lvl}/${q.diff} ${tw || ''} ${me}: goal ${top(d.goal.value)}% (top ${d.goal.value}); top 1..${cars}: ${[...Array(cars)].map((_, k) => top(k + 1)).join(' ')}; heat ${av(r => r.G.cars[0].stats.heat)}, spins ${av(r => r.G.cars[0].stats.spins)}, rounds ${av(r => r.mine)}`); }
+  return;
 }
 for (const me of (process.env.ME || 'sense,random,hint').split(',')) {
   const R = []; for (let i = 0; i < +N; i++) R.push(race(me, 7000 + i)); const av = f => (R.reduce((a, r) => a + f(r), 0) / R.length).toFixed(1), pct = k => { const t = [1, 2, 3, 4].map(g => R.reduce((a, r) => a + r.gears[k][g], 0)), n = t.reduce((a, b) => a + b); return t.map(x => Math.round(100 * x / n) + '%').join(' '); };

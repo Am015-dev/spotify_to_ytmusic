@@ -109,7 +109,7 @@ function row(G, r, cards) { G.rows[r].cards = cards.map(c => ({ card: c, flip: f
   T('R40b', !fld(G, P(), 0) && has(G, m => m.t === 'ab' && m.row === 0 && m.idx === 1), 'Mazehorn swap under the no-Prism curse');
   G.rows[1].closed = true; G.rows[1].et = []; row(G, 1, [N(9), { id: 'camp', k: 'camp' }]);
   T('R40c', has(G, m => m.t === 'ab' && m.row === 1 && m.idx === 0) && !has(G, m => m.t === 'ab' && m.row === 1 && m.idx === 1), 'closed row yes, bonus card no'); }
-{ const G = G0(); G.river = [N(1), N(2), N(3)]; const ids = G.river.slice(1).map(c => c.id); hand(G, [AB('coil')]); ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id, take: ids });
+{ const G = G0(); G.river = [N(1), N(2), N(3)]; const ids = [G.river[0].id, G.river[2].id]; hand(G, [AB('coil')]); ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id, take: ids });
   T('R41', G.river.length === 1 && ids.every(id => G.seats[0].hand.some(c => c.id === id))); }
 // --- stars
 function gemTo(slot, rec) { const G = G0(); for (let i = 0; i <= slot; i++) G.woke.push({ id: ED.ROWS[i % 3][Math.floor(i / 3)], gem: i < slot ? 'x' : null }); const S = hand(G, [N(1), N(5, 'blue'), N(9)]);

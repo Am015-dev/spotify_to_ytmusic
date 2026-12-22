@@ -146,6 +146,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { try { var st = GXST.state(); if (st && st.open && st.phase === 'picker') GXST.close(); } catch (x) { } } });   // Esc closes the lesson picker (menu scenario closes surfaces with Esc)
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;
+      if (t === 'win' && Object.keys(GXST.state().best || {}).length >= lessons.length) try { GXT.markDone('wildmark'); } catch (e) { }   // the tick on the title: every lesson passed, not just the list opened
       if ((t === 'start' || t === 'retry') && L.on) setTimeout(function () { try { fitView(true); } catch (e) { } }, 60);
       if (t === 'close' && L.on) { L.on = false; document.documentElement.classList.remove('wm-les'); UI.lesson = null; UI.fast = false; window.ANIM = true; try { GXH.setEnabled(true); } catch (e) { } UI.mode = 'quick'; try { G = null; UI.mode = 'title'; showTitle(); } catch (e) { } }
     });
