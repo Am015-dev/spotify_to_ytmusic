@@ -8,6 +8,9 @@ function skippable(i){const b=UI.beats[i];const last=i===UI.beats.length-1;if(la
   if(b.kind==='plan')return true;
   // day 1 of a plain game: the intro scene and the dawn banner come before the first plan and teach nothing (the plan screen names the first job)
   if(!(G&&(G.tut||G.cmp))&&b.round===1&&(b.kind==='intro'||b.kind==='dawn'))return true;
+  // the island screen shows every step that happens; only empty ones are left out
+  if(typeof BF!=='undefined'&&BF.on){if(quickOn(b.round)&&['morning','prod','weather'].includes(b.kind))return true;
+    return !(G&&G.tut)&&(b.kind==='go'||b.kind==='dawn'&&b.round>=2)||!last&&['finds','morning'].includes(b.kind)&&!beatLines(i).filter(MEANINGFUL).length}
   // "quick days": from day 2 the automatic steps and the actions opener are left out (their results show in the day summary)
   if(quickOn(b.round)&&['morning','prod','weather','go'].includes(b.kind))return true;
   // routine results (no dice, nothing lost) are shown in the day summary instead of one tap each
@@ -65,8 +68,7 @@ function beatHtml(i){const b=UI.beats[i];const d=b.data;const F=FL();const lines
   case 'over':{const w=G.over&&G.over.win;const ck=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom';kicker=ck?'End of the chapter':'The end';title=ck?(w?'Chapter goal reached!':'Chapter lost'):w?'Rescued!':'Lost on the island';story=esc(ck?(w?'We did what we set out to do. The island still has more to teach us.':'Not this time. The island keeps its secrets a little longer.'):endLine());extra=`<p class="why">${esc(G.over?G.over.why:'')}</p>`;break}}
   const chips=lines.slice(0,14).map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('');
   return {icon,kicker,title,story,card,extra,chips}}
-function diceHtml(d,seed){const f=[['wound',d.w,d.w?'':'·','wound','no wound'],['success',d.s,d.s?'✔':'✖','success','failure'],['adventure',d.q,d.q?'❓':'·','adventure','no adventure']];
-  return `<div class="dice3">${f.map(([k,v,g,a,n],j)=>`<div class="d3 ${k} ${k==='success'?(v?'good':'bad'):(v?'bad':'good')}" style="animation-delay:${j*.12}s"><span>${g}</span><small>${v?a:n}</small></div>`).join('')}</div>`}
+const diceHtml=d=>DICE3(d);
 function qEvName(){const b=UI.beats[UI.beats.length-1];if(!b||!G.q||(b.kind!=='event'&&b.kind!=='threat'))return '';const c=CARD[b.data&&b.data.card];return c?(b.data.late&&c.ev&&c.ev.n)||c.n||'':''}
 function qStarve(){try{const f=food(),n=eatersNeed();return f<n?`Food ${f}, the camp eats ${n}: someone starves tonight.`:''}catch(e){return ''}}
 function qSafe(q){try{return q.kind==='roofpal'?aiChoose(q.title,q.opts,P(q.who),q):-1}catch(e){return -1}}
@@ -88,7 +90,7 @@ function renderStory(){const el=$('#story');if(!el)return;if(!G||UI.modal==='sta
      (typeof netStoryCtl==='function'&&netStoryCtl(i,nextL,jn))||`<div class="sctl"><button class="btn go" data-a="next" autofocus>${nextL}</button>${allAI()?'':`<button class="btn ghost ${UI.auto?'on':''}" data-a="auto" title="Play the scenes by themselves, one after another">▶▶ Play by itself: ${UI.auto?'on':'off'}</button>`}${i<UI.beats.length-2?`<button class="btn ghost" data-a="skip" title="Jump ahead. It stops at anything that hurts you, at your next choice and at the end of the day">Skip ahead ⏭</button>`:''}${jn?`<span class="prog">Job ${jn.k} of ${jn.n}</span>`:''}</div>`}`;
   const sig=b.id+':'+(q?q.title:'')+':'+G.logN+':'+gt.length+':'+UI.auto+(typeof netSig==='function'?netSig():'');el.hidden=false;if(el.dataset.id!==sig){el.dataset.id=sig;el.innerHTML=`<div class="scene ${b.kind}">${body}</div>`;const f=el.querySelector('[autofocus],.opt');if(f&&!UI.noFocus)f.focus({preventScroll:true})}
   if(UI.toTop){UI.toTop=0;const bd=document.querySelector('.gx-dock-body');if(bd)bd.scrollTop=0}
-  clearTimeout(UI.autoT);if(!q&&(UI.auto||allAI())&&!UI.pause&&!(UI.auto&&!allAI()&&(gt||b.kind==='daysum'))&&!(typeof isClient==='function'&&isClient())&&!(typeof netOn==='function'&&netOn()&&G.q&&i>=UI.beats.length-1)){const n=beatLines(i).length;UI.autoT=setTimeout(storyNext,(1600+Math.min(8,n)*380)/(UI.speed||1))}}
+  clearTimeout(UI.autoT);if(!q&&(UI.auto||allAI())&&!UI.pause&&!(UI.auto&&!allAI()&&(gt||b.kind==='daysum'))&&!(typeof isClient==='function'&&isClient())&&!(typeof netOn==='function'&&netOn()&&G.q&&i>=UI.beats.length-1)){const n=beatLines(i).length;UI.autoT=setTimeout(storyNext,Math.max(1200,(2400+Math.min(8,n)*380)/(UI.speed||1)))}}
 function lastPlanBeat(i){for(let k=i;k>=0;k--)if(UI.beats[k].kind==='go'||UI.beats[k].kind==='plan')return k;return -1}
 function beatFx(b){const d=b.data;const s={intro:null,dawn:'round',event:'event',threat:'bad',morning:null,adventure:'mystery',mystery:'mystery',fight:'fight',night:'night'}[b.kind];
   if(s)sfx(s);if(b.kind==='act')sfx(d.dice?'dice':d.type==='build'?'build':d.type==='explore'?'explore':'place');
