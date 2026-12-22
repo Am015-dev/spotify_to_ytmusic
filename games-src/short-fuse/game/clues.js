@@ -12,7 +12,7 @@ function notes(){const k=clKey();if(!CL.n||CL.n.k!==k){const s=lsGet('sf_notes',
 function noteSet(u,codes){const m=notes();if(codes.length)m[u]=codes.sort((a,b)=>a-b);else delete m[u];lsSet('sf_notes',CL.n)}
 const clNm=c=>c===13?'Y':c===14?'R':String(c);
 function clShort(a){const b=a.filter(c=>c<13),c=a.filter(c=>c>12).map(clNm).join(''),n=b.length,run=n>2&&b[n-1]-b[0]===n-1;
-  const t=run?b[0]+'-'+b[n-1]:n>3?b.slice(0,2).join('·')+'…':b.join('·');return t&&c?t+' '+c:t+c}
+  const t=run?b[0]+'-'+b[n-1]:n>3?b.slice(0,2).join('·')+'…':b.join('·');return t+c}
 function noteBtn(){return clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
 function padClose(){if(CL.pad){CL.pad.remove();CL.pad=null}}
 function padOpen(u){padClose();const f=clSlot(u),t=tileEl(u),tb=document.getElementById('tb');if(!f||!t)return;const V=UI.V;
@@ -56,7 +56,7 @@ const exOn=()=>!!(CL.ex&&G&&CL.ex.at===clMoment()&&clMine());
 // ---------- drawing: strips and rings on the wires ----------
 function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.querySelectorAll('.nte').forEach(e=>e.remove());tb.querySelectorAll('.hring,.npick').forEach(e=>e.classList.remove('hring','npick'));
   if(!G||!UI.V||UI.V.seat<0||G.over)return;
-  const strip=(u,t,c)=>{const e=tileEl(u);if(!e||e.classList.contains('cut'))return;const i=document.createElement('i');i.className='nte'+c;i.textContent=t;e.appendChild(i)};
+  const strip=(u,t,c)=>{const e=tileEl(u);if(!e||e.classList.contains('cut'))return;const i=document.createElement('i');i.className='nte'+c+(t.length>5?' lg':'');i.textContent=t;e.appendChild(i)};
   const m=notes();for(const u in m){const f=clSlot(+u);if(f&&!factKnown(f.x))strip(u,clShort(m[u]),'')}
   if(CL.pad){const e=tileEl(CL.pad.dataset.u);if(e&&!e.classList.contains('cut'))e.classList.add('npick');else padClose()}
   if(hintOn()){CL.hint.us.forEach(u=>{const e=tileEl(u);if(e)e.classList.add('hring')});if(CL.hint.vals)strip(CL.hint.us[0],clShort(CL.hint.vals),' hnt')}
