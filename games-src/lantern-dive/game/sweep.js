@@ -155,6 +155,7 @@ async function playGame(browser, size, gi, rep) {
     while (Date.now() - t0 < 150000) {
       const st = await page.evaluate('__sw.st()');
       if (st.ph === 'over') { if (!overAt) overAt = Date.now(); if (Date.now() - overAt > 1800) break; }
+      if (await page.$('#tapon')) { await page.tap('#tapon').catch(() => { }); lastAt = Date.now(); continue; }   // the finished trick waits for a tap
       const sig = await page.evaluate('__sw.sig()');
       if (sig !== last) { last = sig; lastAt = Date.now(); noCand = 0; } else if (Date.now() - lastAt > 8000) { issues.add('stuck 8s in ' + st.ph + ' (must ' + st.must + ', busy ' + st.busy + ') ' + JSON.stringify(await page.evaluate('({sel:UI.sel,ps:UI.pingSel,gs:UI.giveSel,gx:GXH.state(),hp:hlpPhase(),cands:__sw.cands().map(c=>c.kind+c.t),dlg:!!UI.dlg,pop:!!UI.pop,toast:document.getElementById("toast").textContent,top:(document.elementFromPoint(innerWidth/2,innerHeight*.8)||{}).className})').catch(e => String(e)))); break; }
       if (Date.now() - t0 > 900 && audits < 400) { audits++; const bad = await page.evaluate('__sw.audit()'); for (const b of bad) issues.add(b); }

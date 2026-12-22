@@ -9,15 +9,15 @@ const p2Wait=()=>!!G&&G.mode!=='ai'&&(UI.speed||1)===1&&AIDELAY>=600;
 // ---- one die: the same ivory face with dark pips in the tray (3D), the caption and the diary (flat) ----
 const P2PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const p2Die=v=>`<span class="p2die" role="img" aria-label="die showing ${v}">${[0,1,2,3,4,5,6,7,8].map(k=>P2PIP[v]&&P2PIP[v].includes(k)?'<i></i>':'<s></s>').join('')}</span>`;
-// ---- captions: who did what, in at most 8 words ----
+// ---- captions: who did what, in at most 12 words ----
 const P2SHORT=[[/^— (.+?)'s turn.*$/,"$1's turn"],[/ is hit by a curse: ([^.]+)\..*$/,' is cursed: $1'],[/^(.+? curses .+?: [^.]+)\..*$/,'$1'],
   [/ sells (.+?) for (\d+) gold.*?\. \+(\d+) level.*$/,' sells $1: level +$3'],[/ kicks the door and finds (.+?)\. It goes to hand\.$/,' finds $1 behind the door'],
   [/ kicks open the door and finds (.+?) \(level (\d+)\)\.$/,' finds $1, strength $2'],[/ goes looking for trouble with (.+?) \(level (\d+)\)\.$/,' picks a fight: $1, strength $2'],
   [/ is ready to fight\. .*$/,' is ready to fight'],[/ makes (.+?) (tougher|weaker) with (.+?) \((.+?)\)\.$/,' makes $1 $2: $4'],[/ rolls (\d)( \+?-?\d+)? to escape .+?: (.*)$/,' rolls $1$2: $3'],
-  [/ loots the room and draws .*$/,' loots the room: 1 door card'],[/ can't pay .*? Loses (.*)$/,' can’t pay: loses $1'],[/^💀 (.+? dies).*$/,'$1!'],[/^Mishap from [^.]+\. /,'Mishap: '],[/ won't sue a fellow Thief.*$/,' won’t sue a Thief and leave'],[/loses all items and a level/,'loses items and a level'],[/ \((charity|tax|to make room)\)/,''],[/ \(Halfling double price\)/,''],[/ finds a loophole: (.+?) is worn .*$/,' cheats: wears $1'],[/ plays (.+?): go up a level\.$/,' plays $1: level +1'],[/ plays (.+?): (.+?) goes up a level\.$/,' gives $2 a level'],[/ rolls (\d) and gets caught stealing .*$/,' rolls $1: caught stealing, level −1'],[/ rolls (\d) and steals (.+?) from .*$/,' rolls $1: steals $2'],[/ carries (.+?)\. Not worn.*$/,' carries $1, not worn'],[/, offering (\d)/,': offers $1'],[/ and gives? .* treasures?\.$/,'']];
+  [/ loots the room and draws .*$/,' loots the room: 1 door card'],[/ can't pay .*? Loses (.*)$/,' can’t pay: loses $1'],[/^💀 (.+? dies).*$/,'$1!'],[/^Mishap from [^.]+\. /,'Mishap: '],[/ won't sue a fellow Thief.*$/,' won’t sue a Thief and leave'],[/loses all items and a level/,'loses items and a level'],[/ \((charity|tax|to make room)\)/,''],[/ \(Halfling double price\)/,''],[/ finds a loophole: (.+?) is worn .*$/,' cheats: wears $1'],[/ plays (.+?): go(?:es)? up a level\.$/,' plays $1: level +1'],[/ plays (.+?): (.+?) brings a date!$/,' plays $1: a second $2 joins'],[/ plays (.+?): (.+?) goes up a level\.$/,' gives $2 a level'],[/ rolls (\d) and gets caught stealing .*$/,' rolls $1: caught stealing, level −1'],[/ rolls (\d) and steals (.+?) from .*$/,' rolls $1: steals $2'],[/ carries (.+?)\. Not worn.*$/,' carries $1, not worn'],[/, offering (\d)/,': offers $1'],[/ and gives? .* treasures?\.$/,'']];
 function p2You(t,nm){const e=nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const base=v=>({is:'are',has:'have',goes:'go',does:'do',"can't":'can’t'}[v]||(/ies$/.test(v)?v.slice(0,-3)+'y':/(ss|sh|ch|x)es$/.test(v)?v.slice(0,-2):/[^s]s$/.test(v)?v.slice(0,-1):v));
   return t.replace(new RegExp(`${e}['’]s`,'g'),'your').replace(new RegExp(`^${e} (\\S+)`),(m,v)=>'You '+base(v)).replace(/^(You .*? and )(\w+s)\b/,(m,a,v)=>a+base(v)).replace(new RegExp(`\\b${e}\\b`,'g'),'you').replace(/^(You .*): gets away!/,'$1: you get away!').replace(/^./,x=>x.toUpperCase())}
-function p2Cap(l){let t=l.t;for(const [r,x] of P2SHORT)t=t.replace(r,x);if(bfCap(t,8)!==t)t=t.split(/(?<=[.!])\s/)[0];const me=PB.me;if(me>=0&&G.pl[me]&&P(me).human&&G.mode!=='ai')t=p2You(t,P(me).nm);return bfCap(t.replace(/\.$/,''),8)}
+function p2Cap(l){let t=l.t;for(const [r,x] of P2SHORT)t=t.replace(r,x);if(bfCap(t,12)!==t)t=t.split(/(?<=[.!])\s/)[0];const me=PB.me;if(me>=0&&G.pl[me]&&P(me).human&&G.mode!=='ai')t=p2You(t,P(me).nm);return bfCap(t.replace(/\.$/,''),12)}
 // the card an event is about: the longest card name in the line
 let p2Names=null;function p2Card(t){if(!p2Names||p2Names.gid!==G.gid){const m={};Object.keys(G.C).forEach(i=>{const n=cd(+i).n;if(!(n in m))m[n]=+i});p2Names={gid:G.gid,l:Object.entries(m).sort((a,b)=>b[0].length-a[0].length)}}
   if(/^—|discards \d|charity|loots the room/.test(t))return null;for(const [n,i] of p2Names.l){const k=t.indexOf(n);if(k>=0&&!/\w/.test(t[k-1]||' ')&&!/\w/.test(t[k+n.length]||' '))return i}return null}
@@ -33,9 +33,12 @@ function storyRec(act,seat){if(PB.rec||PB.sim||PB.skip||!p2Anim()||!G||G.mode===
       if(!own||fr.length>1||PB.q.length||PB.cur){PB.gid=G.gid;PB.q.push(...fr);UI.busy=1}}}
   return r}
 // before the first door each rival's set-up is one event, not one per card: nobody should tap ten times before their own first choice
-function storyGear(s){if(G.phase!=='setup'||G.mode==='net'||!p2Anim()||PB.skip)return false;PB.me=mySeat();PB.sim=1;let n=0;
+function storyGear(s){if(G.phase!=='setup'||G.mode==='net'||!p2Anim()||PB.skip)return false;PB.me=mySeat();PB.sim=1;let n=0;const l0=P(s).lvl,n0=G.ln||0;
   try{for(;n<40&&G.phase==='setup'&&sideToAct()===s;n++){const m=aiMove(s);if(!m||!performMove(m,s).success)break}}finally{PB.sim=0}
-  if(!n)return false;PB.gid=G.gid;PB.q.push({s,t:`${P(s).nm} gears up: strength ${pStr(P(s))}.`,g:JSON.stringify(G),fx:1e18});UI.busy=1;return true}
+  if(!n)return false;// a level gained during set-up names the card that gave it
+  const up=P(s).lvl-l0,by=G.log.filter(l=>l.n>n0).map(l=>(l.t.match(/ plays (.+?): go(?:es)? up a level/)||[])[1]).filter(Boolean);
+  const what=up>0&&by.length?`plays ${by.length>1?by.length+' cards':by[0]}: level +${up}`:`gears up: strength ${pStr(P(s))}`;
+  PB.gid=G.gid;PB.q.push({s,t:`${P(s).nm} ${what}.`,g:JSON.stringify(G),fx:1e18});UI.busy=1;return true}
 function p2Reset(){clearTimeout(PB.t);PB.q=[];PB.cur=null;PB.last=null;UI.busy=0}
 // back to the live game: draw the table afresh (the fight buttons were moved off it, so an unchanged table would leave them lost)
 function p2Live(){PB.cur=null;UI.busy=0;const a=$('#app');if(a)a._h=null;if(G)render()}

@@ -3,6 +3,18 @@
 Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, folder `games-src/vale-of-banners/`. Build: `python3 build.py`
 (one self-contained html, ~350 KB). Added to `GAMES` + `SWEEPS` in `scripts/build-all.py` and to `scripts/modmap.py`.
 
+## 22 Dec 2026: the phone turn is redesigned (read this first; it replaces every older layout note below)
+- DESIGN-TURN.md = the drawing. Strip, one big place (my estate, or the market I walk to), my mat, one line, one dice tray, two buttons.
+- Gone: view tabs, second dice row, turn banner, round and "turn over" cards, peek card, chain bar, star line, toast lane.
+- One gate for everything that is not my move: `tapOn()` / `gateOff()` in ui.js. `UI.across` = whose side of the table is shown;
+  `UI.cap` = the line while something happens; `UI.ring` = pieces pointed at; `UI.vpHold` = scores until their points land.
+- One name per tile (`VB.tileName`), goods are one round token everywhere (`crateEl`).
+- Pictures: free-art/ has new tile bases, a burning Beacon, a boat for the Barge and a light table (recolor-bases.py). They are NOT in games/ yet:
+  the live page still has the old dark layout. With the next deploy, from games-src/vale-of-banners/free-art:
+  `cp bg-table.webp tile-keep.webp tile-mine.webp tile-barge.webp tile-bld-*.webp ../../../games/vale-of-banners/media/`
+- Tests: `node tools/gate-test.js` (whole games through the gate), `tools/lessons-test.js`, `smoke.js`, `story-test.js`.
+  Older scripts that look for tabs or banners (shoot*, dock-*, touch-bench, phone-play, drag-play, hud-test) were not updated.
+
 ## What plays
 - Full rules: 5 seasons x 5 rounds, 2 dice each, take / build / sell / workers, workers bend dice (6<->1 wraps), back lane for silver,
   Keeps (free action), Mines, 26 Lore tiles, 8 Buildings (no duplicate per quarter), Pastures, Barges + banner track, region and colour
