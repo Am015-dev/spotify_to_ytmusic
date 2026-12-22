@@ -91,7 +91,7 @@ async function beatRest(i){const b=UI.beats[i],k=b.kind;const ls=beatLines(i).fi
   if(k==='prod'||k==='morning'){page('camp');T.show=s}
   const said=[];
   for(const x of xs){applyLine(s,x);
-    if(/New land/.test(x.t||'')){sfx('explore');s.map=beatState(i).map}
+    if(/New land/.test(x.t||'')){sfx('explore');s.map=beatState(i).map}if(/^(Lava|Ash) /.test(x.t||'')){page('isle');s.map=beatState(i).map}
     const from=T.at?T.at.id:'h'+G.camp.pos;
     if(x.w){sfx('wound');show(s);for(const nm of x.who){const c=G.chars.find(c=>c.nm===nm);if(c)fly('life',T.at?plEl(T.at.id):$('#say'),$(`[data-who="${c.i}"]`),1)}}
     else if(x.g){sfx('good');await Promise.all(x.g.map(([k,n])=>fly(k,plEl(from)||$('#say'),storeEl(k),Math.min(4,n))));show(s)}

@@ -32,12 +32,36 @@ These four are implemented, with the numbers from their sheets:
 | 1 Marooned | Fire plus a 15-wood signal pile, one stage per round, in rounds 10–12. |
 | 2 The Hexed Isle | Five crosses on different tiles. Fog from the book icon. The totems are a temple, an altar and hideouts. |
 | 3 Stranded Friend | Build a Rescue Raft and row out to rescue Ada, then build the Lifeboat. Ada takes 2 wounds a night until she is rescued, then joins the camp and can only rest. |
+| 4 The Smoking Mountain | 10-space island, camp beside a volcano. Explore 6 to 8 lands and search 3 or 4 shrines, then build the Skiff. Lava takes the island from round 4. Table below. |
 | 6 Settlers | Shelter, then roof, palisade and weapon at 1 or more, plus all 9 dealt inventions. Children arrive in rounds 7, 9 and 11. The book icon is bad crops. Totems are wasteland. The Reclaim action removes a black marker. |
 
 These scenarios are not included yet:
-- **4:** it needs its own map, with lava destroying spaces.
 - **5:** it needs village fights on tiles.
 - **7:** it is a licensed-IP bonus sheet.
+
+### Scenario 4, rule by rule (22 Dec 2026)
+
+Sources: the publisher's 2021 rule book (PDF, appendix pages 29 and 30, with a small print of the scenario sheet), an online rules reference for the box, the community FAQ 1.3, a French rules summary.
+
+| Rule | Published | Ours before | Ours now | Source |
+|---|---|---|---|---|
+| Island | 10 spaces in rows of 3, 4 and 3; camp on tile 10 at the end of the middle row, volcano side of tile 8 beside it | missing | same | rule book, sheet |
+| Start | Shovel and Knife built (weapon 1); totem and find of tile 10 ignored | missing | same | rule book |
+| Length, weather | 8 rounds; rain die in rounds 4 to 8 | missing | same | sheet, reference |
+| Goal | 6 / 7 / 8 lands and 3 / 4 / 4 shrines for 2 / 3 / 4 players (solo as 2), then the boat, which wins at once | missing | same | sheet, reference, FAQ |
+| Exploring | every explore action takes 1 more pawn | missing | same | rule book |
+| Shrines (totems) | a special explore action, once per tile; 3, 4, 4, 5 mystery cards; numbers 3 and 4 take 1 more pawn; "stop drawing" still counts | missing | same | reference, FAQ |
+| Lava | round 4 the starting space, round 5 the two outer spaces beside it, 6 the next two, 7 the one behind the volcano, 8 the two last outer ones; the far end of the middle row stays | missing | same | sheet |
+| Lava on the camp | the game is lost; the camp cannot move there (1 wound each instead) | missing | same | rule book |
+| Lava on unexplored spaces | closed for good | missing | same | rule book, summary (the FAQ calls it open) |
+| Book icon | ash on 2 spaces or tiles without ash, not the volcano, 1 more pawn there; no penalty when there is no room | missing | same | rule book |
+| Fur | counts as wood for shelter, roof and palisade; only fur = the lower price | missing | same | rule book |
+| Rope ladder | rope; a pawn only for shrines | missing | same | sheet, rule book |
+| Boat | rope and some wood | missing | rope and 4 wood | rope from the sheet; **the number 4 is ours**, the print is too small to read |
+| Finds | 1 mystery card less; ignore a trap; ignore a creature; ignore 1 rain cloud | missing | same | reference |
+
+Also ours: the starting land counts towards the lands of the goal (the sources only say "explore a number of spaces"). Exploring and gathering reach 2 places from the camp, as in the rest of our game (first edition); the FAQ mentions a longer reach for this scenario.
+Open for the whole game: the printed board has these 10 spaces in every scenario, scenarios 1, 2, 3 and 6 here still use a map of 15.
 
 ## Round flow (as implemented)
 
@@ -133,6 +157,8 @@ Headless win rates for 2 castaways + Friday, 40 games each:
 | Hexed Isle | 0% | 10% |
 | Stranded Friend | 0% | 3% |
 | Settlers | 0% | 0% |
+
+The Smoking Mountain, 22 Dec, computer only, no stuck game in 540: standard 0 of 360 (1, 2, 3 and 4 castaways, 90 each; 1 of 60 in an earlier run), with the easy start (4 items, dog, Friday) 1 of 180. About the same as Stranded Friend with the same planner (0 of 140).
 
 Games usually run to round 6–9 before hunger and weather win. These numbers are well below the 30–50% target used for the other shelf games. Treat the computer as a helper, not a benchmark.
 
