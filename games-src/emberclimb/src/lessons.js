@@ -32,16 +32,17 @@
   // count real card plays / potions (par)
   var op = E.performMove; E.performMove = function (m) { var r = op.apply(this, arguments); if (r && L.on && m && (m.t === 'play' || m.t === 'pot')) L.n++; return r; };
   // stage a fight: foes = [{id, hp, blk, atk}], hand = card ids, extra = {pots, draw}
+  function noDie() { var g = G(); g.hs[0].rel = ['ember-brand']; g.relics = ['ember-brand']; }   // lessons run without the solo die: one rule at a time
   function stage(sp) {
     try { var sk = document.querySelector('[data-gxt-skip]'); if (sk) sk.click(); GX.close(); if (window.GXC) GXC.close(); } catch (e) { }
     window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; window.ANIM = false; try { UI.coach.on = false; UI.coach.q = []; UI.say(''); } catch (e) { }
-    E.newGame({ heroes: ['w'], seed: sp.seed || 7, floors: 6, hpPct: 100 });
+    E.newGame({ heroes: ['w'], seed: sp.seed || 7, floors: 6, hpPct: 100 }); noDie();
     E.performMove({ t: 'go', n: 0 });
-    var g = G(), e0 = g.b.en[0], mk = E.mk, h = g.hs[0];
+    var g = G(), e0 = (E.debug.foes(['ooze-drop']), g.b.en[0]), mk = E.mk, h = g.hs[0];
     g.b.en = (sp.foes || []).map(function (f, i) {
       var e = JSON.parse(JSON.stringify(e0)); e.id = f.id || 'ooze-drop'; e.hp = e.mhp = f.hp; e.blk = f.blk || 0; e.st = {}; e.i = 0; e.dead = 0; e.row = 0;
       e.intent = { atk: f.atk == null ? 1 : f.atk, tg: 0 }; return e; });
-    h.hand = sp.hand.map(function (id) { return mk(id); }); h.en = 3; h.blk = 0; h.hp = h.mhp;
+    h.hand = sp.hand.map(function (id) { return mk(id.replace('+', ''), /\+$/.test(id)); }); h.en = 3; h.blk = 0; h.hp = h.mhp;
     h.draw = ['w-strike', 'w-defend', 'w-strike', 'w-defend', 'w-strike', 'w-defend'].map(function (id) { return mk(id); }); h.disc = [];
     g.pots = (sp.pots || []).slice(); L.n = 0; L.on = true; L.hp0 = h.hp; UI.mode = 'game'; UI.render();
   }
@@ -79,25 +80,25 @@
       hints: ['Three Strikes only make 3. What card makes hits count double?', { say: 'Anvil Blow (2) first, then Strike hits for 2.', target: seq(['w-hammer', 'w-strike']) }],
       debrief: 'Anvil Blow 2, then a doubled Strike 2: 4.' },
     { id: 'weak', title: 'Weak', rule: 'A Weak foe hits 1 less per hit. Exhaust cards leave the fight once played.', par: 1,
-      goal: 'Play Intimidating Roar, then End turn. Lose no HP.',
+      goal: 'Play Intimidating Roar on the foe, then End turn. Lose no HP.',
       setup: function () { stage({ foes: one(10, 1), hand: ['w-strike', 'w-roar', 'w-strike', 'w-strike', 'w-strike'] }); },
       success: function () { return round2() && lost() === 0; },
-      fail: function () { return round2() && lost() > 0 ? 'It hit for ' + lost() + '. Weak makes a foe hit 1 less: Intimidating Roar costs 0 and weakens it.' : false; },
-      hints: ['Nothing here blocks. What else can blunt an attack?', { say: 'Play Intimidating Roar (cost 0), then End turn.', target: thenEnd(1, cardEl('w-roar')) }],
+      fail: function () { return round2() && lost() > 0 ? 'It hit for ' + lost() + '. Weak makes a foe hit 1 less: Intimidating Roar gives it Weak 2.' : false; },
+      hints: ['Nothing here blocks. What else can blunt an attack?', { say: 'Play Intimidating Roar (cost 1), then End turn.', target: thenEnd(1, cardEl('w-roar')) }],
       debrief: 'Weak took 1 off a bite of 1. Roar is exhausted: gone for this fight.' },
     { id: 'poison', title: 'Poison', rule: 'Poison hurts at the end of your turn, ignores Block and never wears off.', par: 1,
       goal: 'Drink the Venom Vial, then End turn.',
-      setup: function () { stage({ foes: one(2, 1, 10), hand: ['w-strike', 'w-strike', 'w-defend', 'w-strike', 'w-defend'], pots: ['venom-vial'] }); },
+      setup: function () { stage({ foes: one(3, 1, 10), hand: ['w-strike', 'w-strike', 'w-defend', 'w-strike', 'w-defend'], pots: ['venom-vial'] }); },
       success: function () { return !alive().length; },
       fail: function () { return alive().length && ended() ? 'It lives: 10 Block shrugs off Strikes. Poison ignores Block: drink the Venom Vial, then End turn.' : false; },
       hints: ['Its Block is huge. Is there something Block cannot stop?', { say: 'Drink the Venom Vial (potion bar), then End turn.', target: thenEnd(1, function () { return $('.pots .pot.full'); }) }],
-      debrief: 'Poison 2 ignores Block: 2 damage at turn end.' },
+      debrief: 'Poison 3 ignores Block: 3 HP gone at turn end.' },
     { id: 'strength', title: 'Strength', rule: 'Strength adds damage to every hit, and a Power card lasts the whole fight.', par: 3,
-      goal: 'Play Kindle, then 2 Cinder Strikes: beat the Ooze Drop.',
-      setup: function () { stage({ foes: one(4, 1), hand: ['w-strike', 'w-kindle', 'w-strike', 'w-strike', 'w-defend'] }); },
+      goal: 'Play Kindle+, then 2 Cinder Strikes: beat the Ooze Drop.',
+      setup: function () { stage({ foes: one(4, 1), hand: ['w-strike', 'w-kindle+', 'w-strike', 'w-strike', 'w-defend'] }); },
       success: function () { return !alive().length; },
       fail: function () { return alive().length && (hero().en === 0 || ended()) ? 'Three plain Strikes make only 3. Kindle gives +1 to every hit, so play it first.' : false; },
-      hints: ['Three Strikes make 3. What makes each one bigger?', { say: 'Kindle (cost 1), then two Strikes of 2.', target: seq(['w-kindle', 'w-strike', 'w-strike']) }],
+      hints: ['Three Strikes make 3. What makes each one bigger?', { say: 'Kindle+ (cost 1), then two Strikes of 2.', target: seq(['w-kindle', 'w-strike', 'w-strike']) }],
       debrief: 'Kindle: +1 on each hit. Two Strikes of 2 = 4.' },
     { id: 'sweep', title: 'Hit them all', rule: 'Most cards hit one foe you tap. A hit-all card strikes every foe.', par: 1,
       goal: 'Play Sweeping Arc: beat all three foes at once.',
@@ -110,7 +111,7 @@
       goal: 'You are hurt. Tap Rest to heal 3 HP.',
       setup: function () {
         try { var sk = document.querySelector('[data-gxt-skip]'); if (sk) sk.click(); GX.close(); } catch (e) { }
-        window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; E.newGame({ heroes: ['w'], seed: 9 }); E.debug.rest(); L.n = 0; L.on = true; L.hp0 = hero().hp; UI.mode = 'game'; UI.render(); },
+        window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; E.newGame({ heroes: ['w'], seed: 9 }); noDie(); E.debug.rest(); L.n = 0; L.on = true; L.hp0 = hero().hp; UI.mode = 'game'; UI.render(); },
       success: function () { return hero().hp > L.hp0; },
       fail: function () { return G().scr !== 'rest' && hero().hp <= L.hp0 ? 'Smithing upgrades a card but heals nothing. Choose Rest to get 3 HP back.' : false; },
       hints: ['Two choices on the fire. Which one fixes low HP?', { say: 'Tap Rest: heal.', target: '#rest-heal' }],
@@ -120,7 +121,7 @@
       setup: function () {
         try { var sk = document.querySelector('[data-gxt-skip]'); if (sk) sk.click(); GX.close(); } catch (e) { }
         window.EC_NOSAVE = 1; UI.camp = null; UI.ov = null; UI.sel = -1; try { UI.coach.on = false; } catch (e) { }
-        E.newGame({ heroes: ['w'], seed: 21, floors: 6, hpPct: 100 }); E.performMove({ t: 'go', n: 0 }); L.n = 0; L.on = true; L.hp0 = hero().hp; UI.mode = 'game'; UI.render(); },
+        E.newGame({ heroes: ['w'], seed: 21, floors: 6, hpPct: 100 }); noDie(); E.performMove({ t: 'go', n: 0 }); L.n = 0; L.on = true; L.hp0 = hero().hp; UI.mode = 'game'; UI.render(); },
       success: function () { return G().scr !== 'battle' && G().scr !== 'over' && !hero().dead; },
       fail: function () { return G().scr === 'over' || hero().hp <= 0 ? 'You fell. Block when the sign shows a hit, strike when it is safe.' : false; },
       hints: ['Tap a card to pick it, tap it again to play it.', { say: 'Block when the foe shows a hit; otherwise Strike.', target: cardEl('w-defend') }],
@@ -139,7 +140,7 @@
       if (t === 'close' && L.on && UI.mode === 'game') {
         var fin = GXST.state() && GXST.state().i === lessons.length - 1;   // closed from the last lesson: go on into a real climb, not back to the title
         L.on = false; window.EC_NOSAVE = 0; UI.sub = ''; UI.ov = null;
-        if (fin) { try { UI.pick = ['w']; UI.acts = 1; UI.start(); return; } catch (e) { } }
+        if (fin) { try { UI.pick = ['w']; UI.acts = 3; UI.start(); return; } catch (e) { } }
         UI.mode = 'title'; try { UI.render(); } catch (e) { } }
     });
     if (/[?&]lessons=1/.test(location.search)) GXST.picker();
