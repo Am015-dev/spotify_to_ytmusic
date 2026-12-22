@@ -80,7 +80,6 @@ TB.probe = function () {   // a listed slot whose file fails to load falls back 
   Object.keys(TB.slots).forEach(function (s) { var im = new Image(); im.onerror = function () { delete TB.slots[s]; TB.defs(); if (window.G && window.render) try { render(); } catch (e) { } }; im.src = TB.slotUrl(s); });
 };
 // ---------------------------------------------------------------- armies as formations
-var FORM = { 1: [[0, 4]], 2: [[-14, 1], [13, 8]], 3: [[-19, -1], [17, -2], [-1, 11]], 4: [[-20, -4], [8, -6], [-8, 11], [20, 10]], 5: [[-24, -5], [0, -8], [23, -4], [-12, 11], [13, 12]], 6: [[-24, -6], [0, -9], [24, -6], [-24, 11], [0, 12], [24, 11]] };
 function tbHash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973; return h; }
 TB.pieces = function (side, a) {   // the figures one army shows, most important first: leaders, shade riders, elites, regulars
   var L = [], R = [], E = [], U = [];
@@ -94,57 +93,43 @@ TB.pieces = function (side, a) {   // the figures one army shows, most important
   if (U.length && show.indexOf(U[0]) < 0 && show.length) show[show.length - 1] = U[0];   // a regular always shows when the army has any
   return { all: all, show: show, n: all.length, u: units(a), l: leaders(a) };
 };
-TB.formation = function (side, P, seed, garrison) {
-  var n = P.show.length, pos = FORM[Math.max(1, n)] || FORM[6], s = '', items = [];
-  P.show.forEach(function (f, i) {
-    var p = pos[i] || [0, 0], j = ((seed * (i + 3)) % 7) - 3, j2 = ((seed * (i + 5)) % 5) - 2, sc = f.k === 'lead' ? 0.98 : f.k === 'elite' ? 0.88 : 0.76;
-    if (garrison) sc *= 0.86;
-    items.push({ f: f, x: p[0] + j * 0.7, y: p[1] + j2 * 0.6, sc: sc, flip: (seed + i) % 3 === 0 });
-  });
-  items.sort(function (a, b) { return a.y - b.y; });   // depth: back row first
-  items.forEach(function (it) {
-    var f = it.f, base = f.k === 'reg' ? SIDECOL[side] : '#e3b341', rim = f.k === 'reg' ? '#f4ead2' : '#7a5a10';
-    s += '<g class="fig f-' + f.k + '" data-t="' + f.t + '" transform="translate(' + it.x.toFixed(1) + ',' + it.y.toFixed(1) + ') scale(' + it.sc + ')">' + TBP.shadow +
-      '<ellipse rx="11.5" ry="4.6" cy="1" fill="' + TBK + '"/><ellipse rx="11" ry="4.2" fill="' + base + '" stroke="' + rim + '" stroke-width="1.4"/>' +
-      '<g class="up"><g class="br"' + (it.flip ? ' transform="scale(-1,1)"' : '') + '><use href="#fg-' + f.t + '" style="color:' + f.c + '"/></g></g></g>';
-  });
-  return s;
+// ONE army = ONE standee (owner 22 Dec: "tokens inconsistent, unreadable"): its commonest troop on a base of its side's colour, the troop count on a
+// plaque: Empire = blue SHIELD, Night Court = red DIAMOND, relic = gold TICKET, heroes = small shield/diamond with their emblem. A pennant = a leader is there.
+TB.plq = function (kind, inner) {
+  var P = { D: ['M-14,-11H14V2Q13,10 0,15Q-13,10 -14,2Z', '#1f4f9a'], G: ['M0,-16L18,0L0,16L-18,0Z', '#9c1c1c'], R: ['M-31,-11H31V11H-31Z', '#f2c230'] }[kind];
+  return '<g class="plq p' + kind + '" transform="translate(0,16)"><path d="' + P[0] + '" fill="' + P[1] + '" stroke="' + (kind === 'R' ? TBK : '#fff7df') + '" stroke-width="2.2" stroke-linejoin="round"/>' + inner + '</g>';
+};
+TB.num = function (n) { return '<text y="6" text-anchor="middle" font-size="18" fill="#fff"' + NUMF + '>' + n + '</text>'; };
+TB.base = function (col) { return '<ellipse cx="2" cy="10" rx="24" ry="9" fill="#000" opacity=".35"/><ellipse cy="7" rx="21" ry="8" fill="' + TBK + '"/><ellipse cy="3" rx="21" ry="8" fill="' + col + '" stroke="#fff7df" stroke-width="1.6"/>'; };
+TB.standee = function (side, P, garrison) {
+  var c = {}, top = null; P.all.forEach(function (f) { if (f.k === 'lead' && P.u) return; c[f.t] = (c[f.t] || 0) + 1; if (!top || c[f.t] > c[top.t]) top = f; });
+  top = top || P.all[0]; if (!top) return '';
+  var col = SIDECOL[side], lead = P.u && P.l ? '<g class="pen"><path d="M-15,4V-60" stroke="' + TBK + '" stroke-width="3"/><path d="M-15,-60H-37L-31,-51L-37,-42H-15Z" fill="' + col + '" stroke="#fff7df" stroke-width="1.6"/></g>' : '';
+  return TB.base(col) + lead + '<g class="fig f-reg" data-t="' + top.t + '"><g class="up"><g class="br"><use href="#fg-' + top.t + '" style="color:' + top.c + '"/></g></g></g>' +
+    (garrison ? '<path class="gwall" d="M-22,8 v-14 h7 v5 h7 v-5 h16 v5 h7 v-5 h7 v14z" fill="#cfc2a4"' + tbS(1.6) + '/>' : '') + TB.plq(side, TB.num(P.u || P.n));
 };
 tokenSvg = function (G, rid, side, a, garrison) {
-  var p = tokPos(rid); if (garrison) p = [REG[rid].x + 2, REG[rid].y - 2];
-  var P = TB.pieces(side, a), seed = tbHash(rid + side), more = P.n - P.show.length;
-  var s = '<g class="tok tbf' + (garrison ? ' gar' : '') + '" data-tap="t:' + rid + (garrison ? ':in' : '') + '" data-rid="' + rid + '" data-n="' + P.n + '" data-u="' + P.u + '" data-l="' + P.l + '" data-side="' + side + '" id="tok-' + rid + (garrison ? '-in' : '') + '-' + side + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
-    '<circle class="hit" cy="-18" r="64"/><g class="ts"><ellipse class="tokring" cy="5" rx="42" ry="17" opacity="0"/><g class="figs">' + TB.formation(side, P, seed, garrison) + '</g>';
-  if (garrison) s += '<path class="gwall" d="M-24,6 v-8 h5 v3 h5 v-3 h5 v3 h5 v-3 h5 v3 h5 v-3 h5 v3 h5 v-3 h3 v8z" fill="#cfc2a4"' + tbS(1.4) + '/>';
-  if (more > 0) {   // CAMERA-CHECK: a bigger army reads as more figures (a back rank of smaller ones), never a "+N" number badge
-    var f0 = P.show[P.show.length - 1] || P.show[0], k = Math.min(6, more), bk = '';
-    for (var mi = 0; mi < k; mi++) bk += '<g class="fig f-reg" transform="translate(' + (-25 + mi * 10 + (mi % 2) * 2) + ',' + (-16 - (mi % 2) * 4) + ') scale(.58)"><ellipse rx="11" ry="4.2" fill="' + SIDECOL[side] + '" stroke="' + TBK + '" stroke-width="1.2"/><g class="up"><use href="#fg-' + (f0 ? f0.t : 'foot') + '" style="color:' + (f0 ? f0.c : SIDECOL[side]) + '"/></g></g>';
-    s = s.replace('<g class="figs">', '<g class="figs"><g class="back" aria-hidden="true">' + bk + '</g>');
-  }
-  s += '<g class="cnt" transform="translate(-34,-48)"><g class="tg"><rect x="-14" y="-13" width="28" height="24" rx="6" fill="#f2c230" stroke="' + TBK + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="18" fill="' + TBK + '"' + NUMF + '>' + P.n + '</text></g></g>';
-  return s + '</g></g>';
+  var p = garrison ? setPos(REG[rid]) : tokPos(rid), P = TB.pieces(side, a);
+  return '<g class="tok tbf' + (garrison ? ' gar' : '') + '" data-tap="t:' + rid + (garrison ? ':in' : '') + '" data-rid="' + rid + '" data-n="' + P.n + '" data-u="' + P.u + '" data-l="' + P.l + '" data-side="' + side + '" id="tok-' + rid + (garrison ? '-in' : '') + '-' + side + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
+    '<circle class="hit" cy="-14" r="64"/><g class="ts"><ellipse class="tokring" cy="5" rx="30" ry="13" opacity="0"/><g class="figs">' + TB.standee(side, P, garrison) + '</g></g></g>';
 };
-charBadges = function (G, rid, list) {   // heroes and minions: single taller figures with their emblem on a small disc
+charBadges = function (G, rid, list) {   // heroes and minions: the same standee, their emblem on the plaque instead of a number
   var r0 = REG[rid], s = '';
   list.forEach(function (c, i) {
-    var d = CHARS[c], g = d.side === 'G', x = r0.x + 52 + (i % 3) * 26, y = (r0.set ? r0.y - 30 : r0.y - 12) - Math.floor(i / 3) * 30;
-    s += '<g class="tok ch tbf" data-rid="' + rid + '" data-tap="c:' + c + '" transform="translate(' + x + ',' + y + ')"><circle class="hit" cy="-14" r="30"/><g class="tc ' + (g ? 'ico-minion' : 'ico-hero') + '"><g class="figs"><g class="fig f-lead" transform="scale(.9)">' + TBP.shadow +
-      '<ellipse rx="11" ry="4.2" fill="#e3b341" stroke="#7a5a10" stroke-width="1.4"/><g class="up"><g class="br"><use href="#fg-' + (g ? 'minion' : 'hero') + '" style="color:' + (g ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g></g>' +
-      '<g transform="translate(0,-60)"><circle r="10" fill="' + (g ? '#2a0d0d' : '#f4f1ea') + '" stroke="' + SIDECOL[g ? 'G' : 'D'] + '" stroke-width="2"/>' + icoPath(d.icon, 0, 0, 13, g ? '#ff6b6b' : '#1d4fae') + '</g></g></g>';
+    var d = CHARS[c], sd = d.side === 'G' ? 'G' : 'D', x = r0.x - 30 + (i % 3) * 30, y = r0.y - 14 - Math.floor(i / 3) * 30;
+    s += '<g class="tok ch tbf" data-rid="' + rid + '" data-tap="c:' + c + '" transform="translate(' + x + ',' + y + ')"><circle class="hit" cy="-14" r="30"/><g class="tc ' + (sd === 'G' ? 'ico-minion' : 'ico-hero') + '"><g class="figs" transform="scale(.8)">' + TB.base(SIDECOL[sd]) +
+      '<g class="fig f-lead"><g class="up"><g class="br"><use href="#fg-' + (sd === 'G' ? 'minion' : 'hero') + '" style="color:' + (sd === 'G' ? '#8a1c1c' : '#e9e4d6') + '"/></g></g></g>' + TB.plq(sd, icoPath(d.icon, 0, 0, 18, '#fff')) + '</g></g></g>';
   });
   return s;
 };
 TB.coPos = function (G, loc) {   // where the lantern-bearer stands: on the road step, or inside its region (beside the building), never on a border
   var F = G.F; if (F.road >= 0 && loc == null) return ROAD_PTS[Math.min(F.road, ROAD_PTS.length - 1)];
-  var r = REG[loc == null ? F.loc : loc]; return r.set ? [r.x + 46, r.y + 8] : [r.x - 26, r.y + 14];
+  var r = REG[loc == null ? F.loc : loc]; return r.set ? [r.x + 26, r.y - 20] : [r.x - 24, r.y - 4];
 };
-companySvg = function (G, viewer) {   // the Lantern: a lantern-bearer figure; while hidden a hooded '?' figure on the last known region (its trail: TB.trail)
-  var F = G.F, p = TB.coPos(G), hid = F.hid && F.road < 0;
-  var s = '<g class="tok co tbf' + (hid ? ' hid' : '') + '" id="company" data-tap="co:' + F.loc + '" transform="translate(' + p[0] + ',' + p[1] + ')"><circle class="hit" cy="-14" r="54"/><g class="ts ico-company"><ellipse class="tokring" cy="3" rx="22" ry="9" opacity="0"/>' +
-    '<g class="figs"><g class="fig f-lead" transform="scale(1.05)">' + TBP.shadow + '<ellipse rx="11" ry="4.2" fill="' + (F.hid ? '#2a2018' : '#b3161c') + '" stroke="#ffcf5a" stroke-width="2"/><g class="up"><use href="#fg-lantern"/>' +
-    (hid ? '<g class="coq" transform="translate(0,-62)"><circle r="11" fill="' + TBK + '" stroke="#ffcf5a" stroke-width="2"/><path d="M-4,-3.5 Q-4,-8 0,-8 Q4.5,-8 4.5,-4 Q4.5,-1 0.5,0.5 V3" fill="none" stroke="#ffcf5a" stroke-width="2.6" stroke-linecap="round"/><circle cy="6.6" r="1.7" fill="#ffcf5a"/></g>' : '') + '</g></g></g>';
-  if (F.prog > 0 && F.road < 0) s += '<g class="ico-progress" transform="translate(22,-40)"><circle r="12" fill="#ffcf5a" stroke="' + TBK + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" fill="' + TBK + '"' + NUMF + '>+' + F.prog + '</text></g>';
-  return s + '</g></g>';
+companySvg = function (G, viewer) {   // the relic: the lantern-bearer on a gold base with a gold ticket that says so (steps walked in secret: +N on the ticket)
+  var F = G.F, p = TB.coPos(G), n = F.prog > 0 && F.road < 0 ? ' +' + F.prog : '', hid = F.hid && F.road < 0;
+  return '<g class="tok co tbf' + (hid ? ' hid' : '') + '" id="company" data-tap="co:' + F.loc + '" transform="translate(' + p[0] + ',' + p[1] + ')"><circle class="hit" cy="-14" r="54"/><g class="ts ico-company"><ellipse class="tokring" cy="3" rx="30" ry="13" opacity="0"/><g class="figs">' + TB.base('#f2c230') +
+    '<g class="fig f-lead"><g class="up"><use href="#fg-lantern"/></g></g>' + TB.plq('R', '<text y="5.5" text-anchor="middle" font-size="16" fill="' + TBK + '"' + NUMF + '>Relic' + n + '</text>') + '</g></g></g>';
 };
 // ---------------------------------------------------------------- buildings
 plateSvg = function (set, x, y, col) {
@@ -198,22 +183,12 @@ TB.after = function (G) {
 };
 TB.walk = function (e, oldPos, pos, now, was, delay) {   // the moved figures walk in a line from region to region (600-900 ms, staggered)
   var s = e.s, from = oldPos['tok-' + e.from + '-' + s] || tokPos(e.from), toId = 'tok-' + e.to + '-' + s, to = pos[toId] || tokPos(e.to);
-  var moved = Math.max(1, Math.min(4, (now[e.to] ? now[e.to].n : 1) - (was[e.to] && was[e.to].s === s ? was[e.to].n : 0)));
-  var a = {}; a[e.from] = 1; var P = TB.pieces(s, G.A[e.to] || a), fx = document.getElementById('tbfx'), dest = document.getElementById(toId);
-  if (dest) dest.style.opacity = '0';
-  var dur = 600 + Math.min(300, Math.hypot(to[0] - from[0], to[1] - from[1]));
-  for (var i = 0; i < moved; i++) {
-    var f = P.show[i] || P.show[0]; if (!f) break;
-    var g = document.createElementNS(SVGNS, 'g'); g.setAttribute('class', 'walker');
-    g.innerHTML = '<g class="fig f-' + f.k + '" transform="scale(.76)">' + TBP.shadow + '<ellipse rx="11" ry="4.2" fill="' + (f.k === 'reg' ? SIDECOL[s] : '#e3b341') + '"/><g class="up"><g class="br"><use href="#fg-' + f.t + '" style="color:' + f.c + '"/></g></g></g>';
-    fx.appendChild(g);
-    var dx = (i - (moved - 1) / 2) * 9, an = g.animate([{ transform: 'translate(' + (from[0] + dx) + 'px,' + from[1] + 'px)' }, { transform: 'translate(' + (to[0] + dx) + 'px,' + to[1] + 'px)' }],
-      { duration: dur, delay: delay + i * 90, easing: 'cubic-bezier(.4,.1,.4,1)', fill: 'both' });
-    g.firstChild.animate([{ translate: '0 0' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: 220, iterations: Math.ceil(dur / 220), delay: delay + i * 90 });
-    (function (g, last) { an.onfinish = function () { g.remove(); if (last) { var d2 = document.getElementById(toId); if (d2) d2.style.opacity = ''; } }; })(g, i === moved - 1);
-  }
-  if (!moved && dest) dest.style.opacity = '';
-  setTimeout(function () { var d3 = document.getElementById(toId); if (d3) d3.style.opacity = ''; }, delay + dur + moved * 90 + 400);   // never leave an army hidden
+  var fx = document.getElementById('tbfx'), dest = document.getElementById(toId), src = G.A[e.to] && armySide(G.A[e.to]) === s ? G.A[e.to] : null; if (!src || !fx) return;
+  var P = TB.pieces(s, src), n = Math.max(1, (now[e.to] ? now[e.to].n : 1) - (was[e.to] && was[e.to].s === s ? was[e.to].n : 0)); P.u = n; if (dest && !(was[e.to] && was[e.to].s === s)) dest.style.opacity = '0';
+  var g = document.createElementNS(SVGNS, 'g'), k = getComputedStyle(document.getElementById('map')).getPropertyValue('--ts') || 1; g.setAttribute('class', 'walker'); g.innerHTML = '<g transform="scale(' + k + ')">' + TB.standee(s, P) + '</g>'; fx.appendChild(g);
+  var dur = 900 + Math.min(300, Math.hypot(to[0] - from[0], to[1] - from[1])), end = function () { g.remove(); var d = document.getElementById(toId); if (d) d.style.opacity = ''; };
+  g.animate([{ transform: 'translate(' + from[0] + 'px,' + from[1] + 'px)' }, { transform: 'translate(' + to[0] + 'px,' + to[1] + 'px)' }], { duration: dur, delay: delay, easing: 'cubic-bezier(.4,.1,.4,1)', fill: 'both' }).onfinish = end;
+  setTimeout(end, delay + dur + 400);   // never leave an army hidden
 };
 TB.clash = function (e, was, now, oldPos, delay) {   // both formations lurch toward each other; lost pieces topple one by one
   [e.to, e.from].forEach(function (r) {
