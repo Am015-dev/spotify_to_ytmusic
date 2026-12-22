@@ -68,7 +68,7 @@
   function settled(A, m) { save(); touch(); return check(); }
   function finish(stuck) {
     var G = U.G, w = G.woke, L = w[w.length - 1], n = F.stage;
-    F.card = n === 1 ? { t: 'You filled the row, so ' + name(L) + ' woke.', p: 'Its 8 cards are in your deck now. That is why we wake Sleepers: without cards we lose.', n: 'its curse, and two more rows.' } :
+    F.card = n === 1 ? { t: 'You filled the row, so ' + name(L) + ' woke.', p: 'Its 8 cards are in your deck now. That is why we wake Sleepers: without cards we lose.', n: 'its curse, and two more rows. Later, a Gem on a Sleeper wins a Star.' } :
       n === 2 ? { t: stuck ? 'No card fits any row now.' : name(L) + ' woke too: ' + w.length + ' curses.', p: stuck ? 'That is what curses do.' : 'You have more cards, but more of them get stuck.', n: 'Gems stop a curse and win Stars. The River takes stuck cards.' } :
       { t: ED.nStars(G) ? ED.nStars(G) + (ED.nStars(G) > 1 ? ' Stars' : ' Star') + ' won, because a Gem covers one of the first three.' : 'The Gem stopped a curse.', p: (G.bonus.length < F.begin.bonus.length ? 'The full River gave you a Prism: it fits anywhere. ' : 'A full River gives a Prism. ') + 'With no Prism left, a full River loses the game.', n: 'Wren joins, with Favors, signal stones and power cards. ' + (4 - ED.nStars(G)) + ' more Stars win.' };
     F.undo = []; U.busy = false; H.sfx('star'); U.render();
@@ -119,8 +119,8 @@
       if (n < 3) h.push('<div class="starboard" style="' + pos(L.goal.x, L.goal.y, L.goal.w, L.goal.h) + '"><b>First game: stage ' + n + ' of 4</b></div>');
       if (n < 4) {
         var top = P ? 46 : 56, hh = P ? Math.max(62, by - top - 8) : n === 1 ? by - top - 10 : 0;
-        if (P || n === 1) h.push('<div data-help class="fgoal' + (hh > 120 ? ' tall' : '') + '" style="' + pos(P ? 6 : L.board.x, top, P ? 388 : L.board.w, hh) + '"><p>' + GOAL + '</p><button class="fbtn" data-know="1">I know this</button></div>');
-        else h.push('<div data-help class="fgoal side" style="' + pos(L.seat.x, L.seat.y, L.seat.w, 240) + '"><p>' + GOAL + '</p><button class="fbtn" data-know="1">I know this</button></div>');
+        if (P || n === 1 && !F.card) h.push('<div data-help class="fgoal' + (hh > 120 ? ' tall' : '') + '" style="' + pos(P ? 6 : L.board.x, top, P ? 388 : L.board.w, hh) + '"><p>' + GOAL + '</p><button class="fbtn" data-know="1">I know this</button></div>');
+        else if (n !== 1) h.push('<div data-help class="fgoal side" style="' + pos(L.seat.x, L.seat.y, L.seat.w, 240) + '"><p>' + GOAL + '</p><button class="fbtn" data-know="1">I know this</button></div>');
         if (F.undo.length && !F.card && !U.busy) h.push('<button class="fbtn fundo" style="' + pos(L.stones.x - (P ? 4 : 0), L.stones.y + (P ? 26 : 0), P ? 52 : 72, 44) + '" data-undo="1">Undo</button>');
       }
     } else h.push('<div class="starboard" style="' + pos(L.goal.x, L.goal.y, L.goal.w, L.goal.h) + '"><b>Practise: ' + F.practise.name + '</b></div>');
