@@ -33,7 +33,13 @@ function xpSvg(n){
     gate:'<path d="M12 58 V30 Q12 10 32 10 Q52 10 52 30 V58 Z" fill="#9aa0a8" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
       '<path d="M22 58 V32 Q22 20 32 20 Q42 20 42 32 V58 Z" fill="#3a2050" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<ellipse cx="32" cy="50" rx="24" ry="7" fill="#b48cff" opacity=".5"/>'+
-      '<path d="M12 30 H16 M48 30 H52 M12 44 H16 M48 44 H52" stroke="#5f6670" stroke-width="2"/>'
+      '<path d="M12 30 H16 M48 30 H52 M12 44 H16 M48 44 H52" stroke="#5f6670" stroke-width="2"/>',
+    tower:'<rect x="8" y="30" width="48" height="24" rx="2" fill="#9a958e" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M8 40 H56 M8 48 H56 M24 30 V40 M40 40 V48" stroke="#3a1a10" stroke-width="1.4" fill="none"/>'+
+      '<rect x="6" y="25" width="52" height="7" rx="1.5" fill="#b8b2aa" stroke="#3a1a10" stroke-width="1.8"/>',
+    chain:'<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/>'+
+      '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
+      '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>'
   };
   const body=S[n]||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
@@ -52,7 +58,11 @@ function xpPlace(el,wx,wy,o){
 
 // the wyrm and the sprite on the map
 function renderNeutrals(){
-  if(!G||!G.wyr)return;
+  if(!G)return;
+  if(G.wyr)renderWyrm();
+  renderTowers();
+}
+function renderWyrm(){
   const ov=$('#ov');if(!ov)return;
   const wyrEl=ov.querySelector('.npc.wyrm'),sprEl=ov.querySelector('.npc.sprite');
   if(!Object.keys(UI.tl||{}).length){if(wyrEl)wyrEl.remove();if(sprEl)sprEl.remove();return}
@@ -74,11 +84,58 @@ function renderNeutrals(){
   placeOverlay();
 }
 
-// the moves of the chosen expansion piece (UI.figK): lady, spr, or gate with that piece
+// the tower box: the base of a tower on its tile (the mark turned with the tile)
+function towBase(q){const T=G.tiles[q];if(!T)return null;const m=buildGeo(T.t).marks.find(z=>z.k==='base');if(!m)return null;
+  const [x,y]=unkey(q),[px,py]=rotP([m.x,m.y],T.r);return [x*100+px,y*100+py]}
+// the stack of floors (at most 5 drawn), the round badge with the number, and the top figure standing on it
+function towHtml(W){const n=Math.min(W.h,5);let blk='';
+  for(let i=0;i<n;i++)blk+=`<rect x="7" y="${106-9*(i+1)}" width="34" height="9" fill="#a8a195" stroke="#3a1a10" stroke-width="1.4"/>`;
+  const svg=`<svg viewBox="0 0 48 110" aria-hidden="true"><ellipse cx="24" cy="108" rx="22" ry="3" fill="#3a1a10" opacity=".25"/>${blk}<circle cx="39" cy="12" r="8.5" fill="#fff6e0" stroke="#3a1a10" stroke-width="1.6"/><text x="39" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#3a1a10" font-family="sans-serif">${W.h}</text></svg>`;
+  const top=W.f?`<div class="tw-top" style="bottom:${4+9*n}px">${pcHtml(FIGICON[W.f.k],W.f.p)}</div>`:'';
+  return svg+top}
+// one tower element per tower with floors; the picture is rebuilt only when the floors or the top figure change
+function renderTowers(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.tower'))have[e._q]=e;
+  for(const q in (G.tow||{})){const W=G.tow[q];if(!W||!(W.h>0))continue;const base=towBase(q);if(!base)continue;
+    let el=have[q];if(!el){el=document.createElement('div');el.className='npc tower';el.setAttribute('role','img');el._q=q}
+    const sig=W.h+'|'+(W.f?W.f.p+':'+W.f.k:'-');
+    if(el._sig!==sig){el._sig=sig;el.innerHTML=towHtml(W);el.setAttribute('aria-label',`Tower, ${W.h} floor${W.h===1?'':'s'}`)}
+    xpPlace(el,base[0],base[1],{dy:-55});delete have[q]}
+  for(const q in have)have[q].remove();
+  placeOverlay()}
+// the key of the tile a expansion move stands on (a tower move names its tile by q)
+const xpKey=m=>m.s!=null?G.sk[m.s]:m.q;
+// a prisoner or a tower top to take: a glowing ring with the figure, 'Take' (own ones 'Take back') or the label on the tower
+function capGlow(m,wx,wy,owner,k,dy){const me=sideToAct(),own=owner===me;
+  const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[owner]);
+  b.setAttribute('aria-label',own?'Take back':'Take');b.innerHTML=pcHtml(FIGICON[k],owner);
+  const a=document.createElement('span');a.className='flab';a.textContent=own?'Take back':'Take';b.appendChild(a);
+  b.addEventListener('click',()=>onCap(m));addOv(b,wx,wy,{dy:dy||0});return b}
+// the taking step: a ring on each figure or tower top that the new floors reach
+function capSpots(){
+  for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
+  if(!G||!myTurn('cap'))return;
+  for(const m of validMoves(sideToAct())){
+    if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);capGlow(m,wx,wy,f.p,f.k,0)}
+    else if(m.act==='captop'){const W=G.tow[m.q],[wx,wy]=towBase(m.q)||[0,0];if(!W||!W.f)continue;capGlow(m,wx,wy,W.f.p,W.f.k,-(9*Math.min(W.h,5)+36))}
+  }
+  placeOverlay()}
+// the camera frames the figures and tower tops that the new floor reaches
+function capCam(){
+  if(!G||!myTurn('cap'))return;
+  const keys=new Set([G.cur.cap]);
+  for(const m of validMoves(sideToAct()))if(m.act==='cap'||m.act==='captop')keys.add(xpKey(m));
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+
+// the moves of the chosen expansion piece (UI.figK): lady, spr, tower, top, or gate with that piece
 function xpMoves(p){
   const all=figMoves(p);
   if(UI.figK==='lady')return all.filter(m=>m.act==='lady');
   if(UI.figK==='spr')return all.filter(m=>m.act==='spr');
+  if(UI.figK==='tower')return all.filter(m=>m.act==='tower');
+  if(UI.figK==='top')return all.filter(m=>m.act==='top');
   return all.filter(m=>m.act==='gate'&&m.k===UI.figK);
 }
 
