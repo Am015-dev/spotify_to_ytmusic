@@ -35,7 +35,7 @@ function storyScan(){if(!G)return;if(UI.sgid!==G.gid){UI.sgid=G.gid;UI.lseen=0;U
     if(me>=0&&l.s!==me&&l.s>=0){const m=l.t.match(/ smashes (.+)\.$/);if(m){const r=new RegExp(myName+' \\(−(\\d+)');const d=m[1].match(r);if(d){UI.riv[l.s]=(UI.riv[l.s]||0)+ +d[1];
       if(UI.riv[l.s]>=4&&!UI.rivSaid[l.s]){UI.rivSaid[l.s]=1;UI.news.push(` RIVALRY: ${UP(mname(G.pl[l.s]))} HAS SMASHED YOU FOR ${UI.riv[l.s]} ♥. PAYBACK TIME?`)}}}}
     if(me>=0&&l.s===me&&h){const x=l.t;let sc=0;const st=[...x.matchAll(/(\d+)★ from/g)].reduce((a,y)=>a+ +y[1],0);sc+=st*2;const dm=[...x.matchAll(/\(−(\d+)/g)].reduce((a,y)=>a+ +y[1],0);if(/ smashes /.test(x))sc+=dm*1.3;if(/BRAINJACKS/.test(x))sc+=4;if(/STORMS DOWNTOWN/.test(h))sc+=2;
-      if(sc>0&&(!UI.best||sc>UI.best.sc))UI.best={sc,h,r:G.turn}}
+      if(sc>0&&(!UI.best||sc>UI.best.sc))UI.best={sc,h:logRows(l,l.s).map(x=>(x.num?x.num+' ':'')+x.t.charAt(0).toLowerCase()+x.t.slice(1)).join(', '),r:G.turn}}
     if(/ is knocked out!$/.test(l.t)&&G.pl[l.s]){const left=G.pl.filter(q=>q.alive).length;UI.moment={h:` ${UP(mname(G.pl[l.s]))} IS DOWN!`,s:left>1?`${left} monsters left in Crown City.`:'The dust settles…',c:MONS[G.pl[l.s].m].c};clearTimeout(UI.momT);UI.momT=setTimeout(()=>{UI.moment=null;if(G)renderPanel()},ANIM?4200:1)}}
   if(!G.winner)G.pl.forEach(q=>{if(!q.alive)return;for(const th of [15,18]){const k=q.i+':'+th;if(q.vp>=th&&!UI.near[k]){UI.near[k]=1;UI.near[q.i+':15']=1;
       UI.news.push(q.i===me?`⭐ YOU HAVE ${q.vp} ★: ${Math.max(1,20-q.vp)} MORE AND THE CROWN IS YOURS`:` ${UP(mname(q))} HAS ${q.vp} ★. ONE MORE GOOD TURN AND CROWN CITY BOWS TO IT`);break}}});
@@ -116,18 +116,14 @@ function renderAdvice(){const el=document.getElementById('advice');if(!el)return
 function placeOf(){const me=meSeat();const w=G.winner&&G.winner!=='draw'?+G.winner.slice(1)-1:-1;
   const order=G.pl.slice().sort((a,b)=>(b.i===w)-(a.i===w)||b.alive-a.alive||b.vp-a.vp||b.hp-a.hp);return {order,me,w}}
 function statsHTML(){const {order,me,w}=placeOf();const W=w>=0?G.pl[w]:null;const ord=n=>n+(['th','st','nd','rd'][n%10>3||Math.floor(n%100/10)===1?0:n%10]);
-  const head=W?(W.i===me?`${UP(mname(W))} (THAT'S YOU!) CROWNED KING OF CROWN CITY`:`${UP(mname(W))} CROWNED KING OF CROWN CITY`):'CITY IN RUINS: NO MONSTER LEFT STANDING';
+  const head=W?(W.i===me?`You win! ${mname(W)} is king of Crown City`:`${mname(W)} is king of Crown City`):'The city is in ruins: no monster is left standing';
   const myPlace=me>=0?order.findIndex(q=>q.i===me)+1:0;const nem=me>=0?Object.entries(UI.riv||{}).sort((a,b)=>b[1]-a[1])[0]:null;
-  const rows=order.map((p,k)=>{const s=p.stats||{};return `<tr class="${p.i===w?'win':''}"><td>${ord(k+1)}</td><td><b style="border-bottom:4px solid ${MONS[p.m].c}">${esc(mname(p))}</b>${p.i===me?' (you)':''}</td><td>${p.alive?'♥'+p.hp:'K.O.'}</td><td>★${p.vp}</td><td>${s.dmg||0}</td><td>${s.kos||0}</td><td>${s.cards||0}</td><td>${s.city||0}</td></tr>`}).join('');
-  return `<div class="dlg paper" role="dialog" aria-modal="true"><div class="mast"><span>Round ${G.turn}</span><b>THE CROWN CITY CLARION</b><span>Late edition</span></div>
-  <h2 class="hl1">${esc(head)}</h2><p class="deck">${esc(G.winText)}</p>
-  <div class="cols">${me>=0?`<div><h4>Your result</h4><p><b>${myPlace?ord(myPlace):''} of ${G.pl.length}</b> as ${esc(mname(G.pl[me]))}.${myPlace===1?' The city is yours!':G.pl[me].alive?' You survived the rampage.':' You went down fighting.'}</p></div>`:''}
-   <div><h4>${me>=0?'Your best moment'+(UI.best?' · round '+UI.best.r:''):'Headline of the day'}</h4><p>${esc(me>=0?(UI.best?UI.best.h:'You kept your head down this time.'):((UI.news||[]).filter(x=>/|/.test(x)).pop()||'A quiet day, by monster standards.'))}</p></div>
-   ${nem&&nem[1]>0?`<div><h4>Your nemesis</h4><p>${esc(mname(G.pl[nem[0]]))} smashed you for ${plu(nem[1],'heart')}.</p></div>`:''}</div>
-  <table class="stats"><tr><th></th><th>Monster</th><th>Hearts</th><th>Stars</th><th>Claw damage</th><th>K.O.s</th><th>Cards</th><th>Turns in city</th></tr>${rows}</table>
-  <div class="acts"><button class="btn primary" data-a="new">Play again</button><button class="btn" data-a="closestats">Look at the city</button></div></div>`}
-// sound buttons in the ⚙ menu keep their explanation
-function soundBtns(){const a=document.getElementById('sndbtn'),b=document.getElementById('musbtn');if(a)a.innerHTML=(SND.on?' Sound on':' Sound off')+'<small>Dice, smashes and cheers</small>';if(b)b.innerHTML=(SND.music?' Music on':' Music off')+'<small>Background music</small>'}
+  const c=x=>`<td>${x}</td>`,rows=order.map((p,k)=>{const s=p.stats||{};return `<tr class="${p.i===w?'win':''}"><td>${k+1}</td><td class="who"><span>${pnFace(p.i)}</span></td>${c(p.vp)}${c(p.alive?p.hp:'out')}${c(s.dmg||0)}${c(s.kos||0)}${c(s.cards||0)}${c(s.city||0)}</tr>`}).join('');
+  const best=me>=0?(UI.best?`Round ${UI.best.r}: ${UI.best.h}.`:'A quiet game: no big turn this time.'):'';
+  return `<div class="dlg paper" role="dialog" aria-modal="true"><h2 class="hl1">${esc(head)}</h2><p class="deck">${esc(G.winText)} The game took ${G.turn} rounds.</p>
+  ${me>=0?`<dl class="pn-facts"><dt>Your place</dt><dd>${ord(myPlace)} of ${G.pl.length}${myPlace===1?'':G.pl[me].alive?', still standing':', knocked out'}</dd><dt>Best turn</dt><dd>${esc(best)}</dd>${nem&&nem[1]>0?`<dt>Hit you most</dt><dd>${esc(mname(G.pl[nem[0]]))}, for ${plu(nem[1],'heart')}</dd>`:''}</dl>`:''}
+  <table class="stats"><tr><th>Place</th><th class="who">Monster</th><th>Stars</th><th>Hearts</th><th>Damage</th><th>K.O.</th><th>Cards</th><th>City turns</th></tr>${rows}</table>
+  <div class="acts"><button class="pb go" data-a="new"><b>Play again</b></button><button class="pb" data-a="closestats"><b>Look at the city</b></button></div></div>`}
 
 // ---------- "While you waited": what the computer turns did, shown when your turn starts ----------
 // Snapshot ♥ ★ ⚡ and the log position when the first computer turn after yours begins; at your next turn the result

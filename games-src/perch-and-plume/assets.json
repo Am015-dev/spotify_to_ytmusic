@@ -222,6 +222,17 @@
    "prompt": "Head-and-shoulders portrait of a grand old gentleman with a white moustache, tweed suit and a magnifying glass, soft field background."
   },
   {
+   "stem": "portrait-flock",
+   "kind": "portrait",
+   "w": 512,
+   "h": 512,
+   "ratio": "1:1",
+   "alpha": false,
+   "wave": 1,
+   "slot": "Portrait: The Rival Flock, wild birds (cover)",
+   "prompt": "Head-and-shoulders portrait of a crowd of glossy starlings on a fence, one looking straight at you, soft field background."
+  },
+  {
    "stem": "portrait-you",
    "kind": "portrait",
    "w": 512,
@@ -670,7 +681,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Moss Quail (cover, square art box on the card)",
-   "prompt": "A single quail perched on tall golden meadow grass and wildflowers, plumage plump speckled brown with a curled head plume with a hint of moss tones, side view, the whole bird visible."
+   "prompt": "A single quail perched on a mossy forest branch with leaves, plumage plump speckled brown with a curled head plume with a hint of moss tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-marsh-quail",
@@ -692,7 +703,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Hazel Quail (cover, square art box on the card)",
-   "prompt": "A single quail perched on tall golden meadow grass and wildflowers, plumage plump speckled brown with a curled head plume with a hint of hazel tones, side view, the whole bird visible."
+   "prompt": "A single quail perched on a mossy forest branch with leaves, plumage plump speckled brown with a curled head plume with a hint of hazel tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-cobalt-kestrel",
@@ -703,7 +714,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Cobalt Kestrel (cover, square art box on the card)",
-   "prompt": "A single kestrel perched on tall golden meadow grass and wildflowers, plumage rusty orange back with slate-blue wings with a hint of cobalt tones, side view, the whole bird visible."
+   "prompt": "A single kestrel perched on a mossy forest branch with leaves, plumage rusty orange back with slate-blue wings with a hint of cobalt tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-saffron-kestrel",
@@ -714,7 +725,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Saffron Kestrel (cover, square art box on the card)",
-   "prompt": "A single kestrel perched on tall golden meadow grass and wildflowers, plumage rusty orange back with slate-blue wings with a hint of saffron tones, side view, the whole bird visible."
+   "prompt": "A single kestrel perched on a mossy forest branch with leaves, plumage rusty orange back with slate-blue wings with a hint of saffron tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-opal-kestrel",
@@ -802,7 +813,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Sedge Finch (cover, square art box on the card)",
-   "prompt": "A single finch perched on tall golden meadow grass and wildflowers, plumage rose-red head and streaked body with a hint of sedge tones, side view, the whole bird visible."
+   "prompt": "A single finch perched on a mossy forest branch with leaves, plumage rose-red head and streaked body with a hint of sedge tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-sorrel-finch",
@@ -813,7 +824,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Sorrel Finch (cover, square art box on the card)",
-   "prompt": "A single finch perched on tall golden meadow grass and wildflowers, plumage rose-red head and streaked body with a hint of sorrel tones, side view, the whole bird visible."
+   "prompt": "A single finch perched on a mossy forest branch with leaves, plumage rose-red head and streaked body with a hint of sorrel tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-pine-finch",
@@ -824,7 +835,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Pine Finch (cover, square art box on the card)",
-   "prompt": "A single finch perched on tall golden meadow grass and wildflowers, plumage rose-red head and streaked body with a hint of pine tones, side view, the whole bird visible."
+   "prompt": "A single finch perched on a mossy forest branch with leaves, plumage rose-red head and streaked body with a hint of pine tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-slate-shrike",
@@ -868,7 +879,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Mist Dove (cover, square art box on the card)",
-   "prompt": "A single dove perched on tall golden meadow grass and wildflowers, plumage soft fawn-grey with a pink sheen with a hint of mist tones, side view, the whole bird visible."
+   "prompt": "A single dove perched on a mossy forest branch with leaves, plumage soft fawn-grey with a pink sheen with a hint of mist tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-bramble-dove",
@@ -879,7 +890,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Bramble Dove (cover, square art box on the card)",
-   "prompt": "A single dove perched on tall golden meadow grass and wildflowers, plumage soft fawn-grey with a pink sheen with a hint of bramble tones, side view, the whole bird visible."
+   "prompt": "A single dove perched on a mossy forest branch with leaves, plumage soft fawn-grey with a pink sheen with a hint of bramble tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-dusk-dove",
@@ -890,7 +901,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Dusk Dove (cover, square art box on the card)",
-   "prompt": "A single dove perched on tall golden meadow grass and wildflowers, plumage soft fawn-grey with a pink sheen with a hint of dusk tones, side view, the whole bird visible."
+   "prompt": "A single dove perched on a mossy forest branch with leaves, plumage soft fawn-grey with a pink sheen with a hint of dusk tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-saffron-heron",
@@ -945,7 +956,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Saffron Rail (cover, square art box on the card)",
-   "prompt": "A single rail perched on reeds at the edge of calm blue water, plumage secretive brown with a long red bill with a hint of saffron tones, side view, the whole bird visible."
+   "prompt": "A single rail perched on tall golden meadow grass and wildflowers, plumage secretive brown with a long red bill with a hint of saffron tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-velvet-rail",
@@ -956,7 +967,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Velvet Rail (cover, square art box on the card)",
-   "prompt": "A single rail perched on reeds at the edge of calm blue water, plumage secretive brown with a long red bill with a hint of velvet tones, side view, the whole bird visible."
+   "prompt": "A single rail perched on a mossy forest branch with leaves, plumage secretive brown with a long red bill with a hint of velvet tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-cobalt-grebe",
@@ -1033,7 +1044,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Lantern Plover (cover, square art box on the card)",
-   "prompt": "A single plover perched on reeds at the edge of calm blue water, plumage sandy back with a black neck ring with a hint of lantern tones, side view, the whole bird visible."
+   "prompt": "A single plover perched on tall golden meadow grass and wildflowers, plumage sandy back with a black neck ring with a hint of lantern tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-sun-plover",
@@ -1044,7 +1055,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Sun Plover (cover, square art box on the card)",
-   "prompt": "A single plover perched on reeds at the edge of calm blue water, plumage sandy back with a black neck ring with a hint of sun tones, side view, the whole bird visible."
+   "prompt": "A single plover perched on tall golden meadow grass and wildflowers, plumage sandy back with a black neck ring with a hint of sun tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-rush-plover",
@@ -1055,7 +1066,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Rush Plover (cover, square art box on the card)",
-   "prompt": "A single plover perched on reeds at the edge of calm blue water, plumage sandy back with a black neck ring with a hint of rush tones, side view, the whole bird visible."
+   "prompt": "A single plover perched on a mossy forest branch with leaves, plumage sandy back with a black neck ring with a hint of rush tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-gilded-kingfisher",
@@ -1242,7 +1253,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Rust Swallow (cover, square art box on the card)",
-   "prompt": "A single swallow perched on reeds at the edge of calm blue water, plumage glossy navy back and long forked tail with a hint of rust tones, side view, the whole bird visible."
+   "prompt": "A single swallow perched on a mossy forest branch with leaves, plumage glossy navy back and long forked tail with a hint of rust tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-thistle-swallow",
@@ -1253,7 +1264,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Thistle Swallow (cover, square art box on the card)",
-   "prompt": "A single swallow perched on reeds at the edge of calm blue water, plumage glossy navy back and long forked tail with a hint of thistle tones, side view, the whole bird visible."
+   "prompt": "A single swallow perched on tall golden meadow grass and wildflowers, plumage glossy navy back and long forked tail with a hint of thistle tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-smoke-crane",
@@ -1264,7 +1275,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Smoke Crane (cover, square art box on the card)",
-   "prompt": "A single crane perched on reeds at the edge of calm blue water, plumage tall grey with a red crown patch with a hint of smoke tones, side view, the whole bird visible."
+   "prompt": "A single crane perched on a mossy forest branch with leaves, plumage tall grey with a red crown patch with a hint of smoke tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-slate-crane",
@@ -1275,7 +1286,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Slate Crane (cover, square art box on the card)",
-   "prompt": "A single crane perched on reeds at the edge of calm blue water, plumage tall grey with a red crown patch with a hint of slate tones, side view, the whole bird visible."
+   "prompt": "A single crane perched on tall golden meadow grass and wildflowers, plumage tall grey with a red crown patch with a hint of slate tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-saffron-crane",
@@ -1517,7 +1528,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Umber Swift (cover, square art box on the card)",
-   "prompt": "A single swift perched on tall golden meadow grass and wildflowers, plumage sooty brown with long sickle wings with a hint of umber tones, side view, the whole bird visible."
+   "prompt": "A single swift perched on a mossy forest branch with leaves, plumage sooty brown with long sickle wings with a hint of umber tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-willow-egret",
@@ -1528,7 +1539,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Willow Egret (cover, square art box on the card)",
-   "prompt": "A single egret perched on reeds at the edge of calm blue water, plumage pure white with lacy plumes with a hint of willow tones, side view, the whole bird visible."
+   "prompt": "A single egret perched on tall golden meadow grass and wildflowers, plumage pure white with lacy plumes with a hint of willow tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-sedge-egret",
@@ -1561,7 +1572,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Mist Cuckoo (cover, square art box on the card)",
-   "prompt": "A single cuckoo perched on a mossy forest branch with leaves, plumage slate-grey with a long tail and yellow eye-ring with a hint of mist tones, side view, the whole bird visible."
+   "prompt": "A single cuckoo perched on tall golden meadow grass and wildflowers, plumage slate-grey with a long tail and yellow eye-ring with a hint of mist tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-dune-stork",
@@ -1572,7 +1583,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Dune Stork (cover, square art box on the card)",
-   "prompt": "A single stork perched on tall golden meadow grass and wildflowers, plumage white with black wings, long red bill and legs with a hint of dune tones, side view, the whole bird visible."
+   "prompt": "A single stork perched on a mossy forest branch with leaves, plumage white with black wings, long red bill and legs with a hint of dune tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-marsh-blackbird",
@@ -1627,7 +1638,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Frost Magpie (cover, square art box on the card)",
-   "prompt": "A single magpie perched on a mossy forest branch with leaves, plumage black and white with a long blue-green tail with a hint of frost tones, side view, the whole bird visible."
+   "prompt": "A single magpie perched on tall golden meadow grass and wildflowers, plumage black and white with a long blue-green tail with a hint of frost tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-harbour-grackle",
@@ -1638,7 +1649,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Harbour Grackle (cover, square art box on the card)",
-   "prompt": "A single grackle perched on tall golden meadow grass and wildflowers, plumage glossy bronze and purple with a pale eye with a hint of harbour tones, side view, the whole bird visible."
+   "prompt": "A single grackle perched on a mossy forest branch with leaves, plumage glossy bronze and purple with a pale eye with a hint of harbour tones, side view, the whole bird visible."
   },
   {
    "stem": "bird-storm-raven",
@@ -2100,7 +2111,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bird card picture: Ridge Eagle (cover, square art box on the card)",
-   "prompt": "A single eagle perched on a mossy forest branch with leaves, plumage large and dark brown with a golden nape with a hint of ridge tones, side view, the whole bird visible."
+   "prompt": "A single eagle perched on tall golden meadow grass and wildflowers, plumage large and dark brown with a golden nape with a hint of ridge tones, side view, the whole bird visible."
   },
   {
    "stem": "bonus-small-wings",
@@ -2111,7 +2122,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bonus card picture: Little Wings (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds with wings under 30 cm across, shown as a tidy arrangement of field-guide sketches."
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds with wings of 30 cm or less, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "bonus-big-wings",
@@ -2221,7 +2232,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bonus card picture: Grub Digger (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds that eat grubs, shown as a tidy arrangement of field-guide sketches."
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds that eat nothing but grubs, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "bonus-woodland",
@@ -2279,15 +2290,26 @@
    "prompt": "A small painted vignette for a naturalist's bonus goal: birds holding 4 or more eggs, shown as a tidy arrangement of field-guide sketches."
   },
   {
-   "stem": "bonus-hoarder",
+   "stem": "bonus-nursery",
    "kind": "card",
    "w": 500,
    "h": 700,
    "ratio": "5:7",
    "alpha": false,
    "wave": 2,
-   "slot": "Bonus card picture: Pantry Keeper (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds whose power caches food, shown as a tidy arrangement of field-guide sketches."
+   "slot": "Bonus card picture: Busy Nursery (cover)",
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds holding at least 1 egg, shown as a tidy arrangement of field-guide sketches."
+  },
+  {
+   "stem": "bonus-hunt-watch",
+   "kind": "card",
+   "w": 500,
+   "h": 700,
+   "ratio": "5:7",
+   "alpha": false,
+   "wave": 2,
+   "slot": "Bonus card picture: Hunt Watcher (cover)",
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds with a hunting power, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "bonus-flock-friend",
@@ -2298,7 +2320,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bonus card picture: Flock Friend (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds whose power tucks cards, shown as a tidy arrangement of field-guide sketches."
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds with a power that tucks cards in a flock, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "bonus-even-rows",
@@ -2334,17 +2356,6 @@
    "prompt": "A small painted vignette for a naturalist's bonus goal: birds with an any-food space in their cost, shown as a tidy arrangement of field-guide sketches."
   },
   {
-   "stem": "bonus-one-dish",
-   "kind": "card",
-   "w": 500,
-   "h": 700,
-   "ratio": "5:7",
-   "alpha": false,
-   "wave": 2,
-   "slot": "Bonus card picture: One Dish (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds that need exactly 1 food, shown as a tidy arrangement of field-guide sketches."
-  },
-  {
    "stem": "bonus-paintbox",
    "kind": "card",
    "w": 500,
@@ -2353,7 +2364,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bonus card picture: Paintbox (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after a colour: amber, copper, cobalt, gilded, rust, russet, saffron, silver, slate, umber, shown as a tidy arrangement of field-guide sketches."
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after a colour: amber, ashen, cinder, cobalt, copper, ember, gilded, hazel, opal, russet, rust, saffron, silver, slate, umber, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "bonus-herbarium",
@@ -2364,7 +2375,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bonus card picture: Herbarium (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after a plant: bramble, briar, clover, fern, hazel, juniper, larch, moss, nettle, pine, sedge, sorrel, thistle, willow, rush, shown as a tidy arrangement of field-guide sketches."
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after a plant: bramble, briar, clover, fern, juniper, larch, moss, nettle, pine, rush, sedge, sorrel, thistle, willow, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "bonus-sky-diary",
@@ -2375,7 +2386,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bonus card picture: Sky Diary (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after light or weather: dawn, dusk, frost, mist, storm, sun, shown as a tidy arrangement of field-guide sketches."
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after the sky: dawn, dusk, mist, storm, sun, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "bonus-map-maker",
@@ -2386,7 +2397,7 @@
    "alpha": false,
    "wave": 2,
    "slot": "Bonus card picture: Map Maker (cover)",
-   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after a landscape: marsh, meadow, tidal, harbour, ridge, brook, quarry, dune, shown as a tidy arrangement of field-guide sketches."
+   "prompt": "A small painted vignette for a naturalist's bonus goal: birds named after a place: brook, dune, harbour, hollow, marsh, meadow, pebble, quarry, ridge, tidal, shown as a tidy arrangement of field-guide sketches."
   },
   {
    "stem": "goal-birds-F",
@@ -2618,6 +2629,17 @@
    "wave": 2,
    "slot": "star nest icon on bird cards (contain)",
    "prompt": "A single small icon of a golden star made of twigs. One single object centred on a flat plain white background, nothing else, no ground shadow."
+  },
+  {
+   "stem": "nest-none",
+   "kind": "icon",
+   "w": 128,
+   "h": 128,
+   "ratio": "1:1",
+   "alpha": true,
+   "wave": 2,
+   "slot": "none nest icon on bird cards (contain)",
+   "prompt": "A single small icon of an empty dashed circle, no nest. One single object centred on a flat plain white background, nothing else, no ground shadow."
   },
   {
    "stem": "food-gs",

@@ -18,8 +18,7 @@ html:not(.ph) .dlg.start>.acts .btn.primary{background:#b33816!important;color:#
 html:not(.ph) .dlg.start>.acts .btn.primary:hover{background:#c8401a!important}
 html:not(.ph) .dlg.start>.acts .btn small,html:not(.ph) .dlg.start>.acts .btn span{font-size:18px!important;color:inherit;opacity:1}
 html:not(.ph) .dlg.start>.acts .btn.primary small{background:none;color:#fff3d6}
-html:not(.ph) .dlg.start>details.custom{margin:16px 0 8px;padding:6px 14px}
-html:not(.ph) #modal .dlg.start details.custom summary,html:not(.ph) #modal .dlg.start details.custom summary span.small{font-size:19px!important;color:#f6efff;opacity:1}
+
 html:not(.ph) #modal .dlg.start>p.small{font-size:18px!important;color:#d9cdea;padding:0;margin:10px 0 0}
 
 /* ---- every other painted dialog / story scene: frame art kept, the purple fill no longer stretched; bigger text ---- */
@@ -100,8 +99,8 @@ html:not(.ph) body #ob #dicewrap #preview{font-size:20px!important;line-height:1
 /* G3: button sub-text on a dark pill (contrast >= 4.5), disabled buttons stay readable, Need-N labels >= 13px (16px on PC) */
 html #ob #pacts .btn small{background:rgba(20,10,40,.88);color:#fff;border-radius:6px;padding:1px 8px;display:inline-block;opacity:1;font-size:max(13px,.8em)}
 html #ob #pacts .btn[disabled]{opacity:.88}
-html .bm .btn[disabled],html .pc .btn.buy[disabled]{font-size:13px;line-height:1.15;max-width:none}
-@media (min-width:1024px){html:not(.ph) .bm .btn[disabled],html:not(.ph) .pc .btn.buy[disabled]{font-size:16px}}
+html .bm .btn[disabled]{font-size:13px;line-height:1.15;max-width:none}
+@media (min-width:1024px){html:not(.ph) .bm .btn[disabled]{font-size:16px}}
 /* G3 round 2: hint line >= 20px on PC, one colour, readable pair note */
 @media (min-width:1024px){html:not(.ph) #bpcln{font-size:20px!important;padding:6px 18px}html:not(.ph) #ob #preview .pairnote{color:inherit;font-weight:800}}
 /* the dice line sits over the whole dice + buttons group, not only over the dice */
@@ -109,5 +108,5 @@ html .bm .btn[disabled],html .pc .btn.buy[disabled]{font-size:13px;line-height:1
 /* my bought cards lie beside the score list, not under it */
 html:not(.ph) #ob #obown{left:252px;right:auto;top:16px;max-width:300px}html:not(.ph) #ob .obo{width:92px}
 /* the result: dark ink on the newspaper, no empty tray on the table */
-html .dlg.paper.paper h2.hl1{color:#1a1320!important;text-shadow:none!important}
+
 html.cc-over:not(.ph) #ob #obact{display:none}

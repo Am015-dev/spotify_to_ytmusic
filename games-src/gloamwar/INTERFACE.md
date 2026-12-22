@@ -43,6 +43,17 @@ and for battles, moved there from combat.js:
 - `charMods(G,B,side)` -> `{dice, lead, shield, hit}`: what heroes and minions there add (their leadership `CHARS[c].ld` is already counted by combat.js).
 `B = {as, ds: sides; from, to; siege, sortie; round; cards:{att,def}; rear: units the attacker left out}`; `bArmies(G,B)` -> `{att, def}`; `bChars(G,B,side)` -> heroes in the battle.
 
+## 4b. Added by the cards worker (22 Dec, 18:50 UTC): the battle round and the hooks the published cards need
+The published battle halves ask questions in the middle of a round (who falls, how many hits you take yourself, retreat before the throw), so numbers in `M` are not enough.
+**effects.js therefore runs the whole round**; `cardOps` and `charMods` are not needed. combat.js keeps start, field or walls, card choice, casualties, retreat, storming on, advance, end.
+- combat.js `resolveRound(G,B)` becomes one line: `cbRound(G,B)`. It goes from "both cards are down" to `afterCas(G,B)`, writes `B.last` in the same form as today and sends the `round` event.
+- `casualties(G,B)`: when all losses are taken call `cbNext(G,B)` if `B.r` is set, else `afterCas(G,B)`. (Cards make losses before and after the throw.)
+- `battleMoves` / `battleMove`: stage `'cbq'` = a question of a card; moves `{t:'cbq', v, w}` (w = words for the button) from `cbMoves(G,B)`, answered by `cbAnswer(G,B,mv)`.
+- `startBattle(..., o)` copies into `B`: `o.rounds` (a siege lasts that many rounds without a cataphract stepping down), `o.nod` (no Empire battle card in round 1 unless a companion is there),
+  `o.less` (the Court rolls that many dice less, at least 1), `o.toEnd` (the attacker cannot stop). `B.rear` stays yours; `cbRound` counts the attackers with `attackers in battle = army - B.rear`, same form `{nat:[r,e,l]}`.
+- engine.js, small hooks I put in myself (each marked `card hook`): watch tiles go through `askTile` / `damageMoves` / `damageMove` in effects.js (cards and guides may answer a tile), `barred(G,side,to)` in
+  `canEnter` and `attackTargets`, `wake(G,n,why,src)`, `dieActions` for hero gifts and for ending a card on the table, `tableCheck(G)` after every move.
+
 ## 5. Entry of heroes and minions
 Conditions live in engine.js `minionOK(G,c)` and `heroOK(G,c)` (by the published cards); what they can do afterwards is yours. Ids stay:
 companions `orrin kestrel darian sylwen brokk pell hobb`, upgrades `queen kindled`, last guide `wretch`, minions `vael marshal voice`.

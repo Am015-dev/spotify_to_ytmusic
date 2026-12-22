@@ -16,7 +16,7 @@ Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, fold
 - Files: `plan.js` (fields, colour race, lore goals, what a rival wants, the sentence of the turn; pure), `first.js` (staged first game, pure part `VB.FIRST`, page
   part `FG`), `feel.js` (drag, the moment of each tile, chain party), `table.css` (all of the table), `ui.js` (the rest). `phone.js` is gone.
 - Laptop: the rival's own table is at the side; its pieces have an x before the id (`pid(seat, id)`). Phone: his estate comes to the middle (`UI.across`).
-- First game: three short seasons of one game, then the full game. Lessons only under Rules > Practise one rule.
+- First game: one whole real game, explained in its first three seasons (22 Dec). Lessons only under Rules > Practise one rule.
 - One gate for everything that is not my move: `tapOn()` / `gateOff()`. `UI.cap` = the line while something happens; `UI.vpHold` = scores until their points land.
 - Pictures: the new tile bases and the wooden table are in games/vale-of-banners/media under new names (`tile-*-v2`, `bg-table-v2`; slots renamed in assets.json).
   The old names stay there for the live page: never replace or delete them (playbook 6.12).

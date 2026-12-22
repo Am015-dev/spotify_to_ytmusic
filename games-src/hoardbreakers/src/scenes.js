@@ -1,6 +1,6 @@
 /* The large scenes: title, the camp before we go in, the cave round the board, my edge of rock. */
 (function(root){'use strict';
-const {G,H,INK,K,L,Q,TORN,V,W,b,batP,brad,c,draw,e,f,fern,gem,glow,glowLamp,p,rng,shroom,snow,star5,tab,tree,up}=HBART.pen;
+const {G,H,K,L,Q,TORN,V,W,b,batP,brad,c,draw,e,f,fern,gem,glow,glowLamp,p,rng,shroom,sleeper,snow,star5,tab,tree,up}=HBART.pen;
 const mineArch=(r,h,j)=>[[-r,12],[-r*1.02,-h*.55],[-r*.86,-h*.82],[-r*.5,-h*1.0],[-r*.08,-h*1.07],[r*.4,-h*1.02],[r*.82,-h*.84],[r*1.03,-h*.5],[r,12]].map((q,i)=>i&&i<8?[q[0]+(j||0)*((i*37%7)-3),q[1]+(j||0)*((i*53%7)-3)]:q);
 /* a mine mouth like a tunnel book: arch behind arch, and the light is right at the back */
 const mine=k=>[[178,232,c.plum,7],[150,204,c.violet,6],[126,178,c.wine,6],[103,152,c.red,5.5],[81,126,c.orange,5],[59,98,c.gold,4.5]].map((a,i)=>p(mineArch(a[0],a[1],1.5),a[2],up(a[3]))).join('')+p(mineArch(37,68,1),'#fbf4e4',up(3))+`<circle cx="0" cy="-60" r="210" fill="${glow('#ffb347',55)}"/>`
@@ -37,21 +37,13 @@ const camp=(w,h)=>{const tall=h>w;return draw('pcamp-'+(tall?'t':'w'),tall?402:2
 const holeIn=(W0,H0,q,col,h)=>`<path d="M-60 -60H${W0+60}V${H0+60}H-60zM${q.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')}z" fill="${col}"${up(h)}/>`;
 const edgeOf=(x0,x1,y0,y1,r,a,n)=>{const q=[];const m=Math.max(4,n);for(let i=0;i<=m;i++){const v=i/m;q.push([x0+(r()-.3)*a*(i%2?1.5:.5),y0+(y1-y0)*v+(r()-.5)*a*.5])}   /* down the left, along the floor, up the right, teeth from the roof: against the clock */
   for(let i=1;i<m;i++)q.push([x0+(x1-x0)*i/m,y1+(r()-.5)*a*.5]);for(let i=m;i>=0;i--)q.push([x1-(r()-.3)*a*(i%2?1.5:.5),y0+(y1-y0)*i/m+(r()-.5)*a*.5]);const t=Math.round((x1-x0)/(a*2.1));for(let i=t-1;i>0;i--){const x=x0+(x1-x0)*i/t;q.push([x,y0+(i%2?1.5*a*(.5+r()):-a*.35)])}return q};
-/* asleep on what it stole: a hump, a fan for a wing, a head on the gold */
-const sleeperP=awake=>{const coins=[...Array(46)].map((_,i)=>{const x=-250+(i*83)%520,y=-6-((i*37)%46)*(1-Math.abs(x-10)/330);return e(x,y,14,9.5,[c.gold,c.butter,c.orange][i%3],(i*29)%50-25)}).join('');
-  const bed=`<ellipse cx="10" cy="26" rx="330" ry="34" fill="rgba(12,6,30,.6)"/>`+b([[-300,24,1],[-230,-22],[-90,-54],[60,-60],[210,-34],[300,24,1]],c.gold,up(4))+coins;if(awake)return bed;
-  const plate=[[-60,-196,34],[-10,-222,40],[46,-222,42],[100,-200,38],[146,-164,32],[178,-122,26]].map((q,i)=>p([[q[0]-19,q[1]+34],[q[0]+8,q[1]-q[2]*.75],[q[0]+22,q[1]+36]],i%2?c.gold:c.orange,up(3))).join('');
-  return bed+plate+p([[170,-120],[248,-86],[288,-24],[256,14],[196,20],[236,-10],[234,-48],[176,-66]],c.wine,f(180,-100,290,-10)+up(3))+b([[-120,-14,1],[-132,-96],[-86,-168],[10,-202],[112,-182],[176,-112],[190,-24],[170,6,1],[-90,6,1]],c.red,f(-120,-60,190,-60)+up(4))
-    +p([[-8,-150],[70,-268],[88,-196],[150,-222],[140,-154],[196,-150],[150,-92],[116,-44],[40,-40]],c.orange,up(4))+[[70,-268],[150,-222],[196,-150]].map(q=>L(`M-4 -146L${q[0]} ${q[1]}`,c.wine,8,up(2))).join('')+p([[-20,-158],[12,-150],[52,-36],[24,-34]],c.wine,up(2.5))
-    +b([[-70,-110],[-150,-124],[-214,-96],[-230,-50],[-190,-34],[-150,-62],[-80,-44]],c.red,up(3))+p([[-176,-94],[-120,-158],[-104,-146],[-140,-84]],c.cream,f(-168,-94,-110,-152)+up(3))+p([[-204,-90],[-172,-150],[-156,-140],[-172,-82]],c.white,f(-196,-92,-164,-146)+up(3))
-    +p([[-164,-86],[-222,-96],[-262,-74],[-318,-52],[-330,-28],[-300,-12],[-226,-10],[-168,-26]],c.red,f(-164,-62,-330,-40)+up(4))+p([[-322,-22],[-300,-10],[-226,-8],[-176,-20],[-220,-26]],c.wine)+[-300,-278,-256].map(x=>p([[x,-24],[x+13,-25],[x+7,-8]],c.white)).join('')+L('M-242 -66q14 11 30 2',INK,4.4)+e(-308,-46,4.4,3.4,c.wine)+[...Array(24)].map((_,i)=>e(-262+(i*47)%530,8+(i*7)%16,15,10,[c.gold,c.butter,c.orange][i%3],(i*31)%40-20)).join('')+p([[60,14],[78,-6],[96,12],[80,30]],c.teal,f(78,-6,80,30)+up(2))+L([[-316,-66],[-336,-88],[-318,-108],[-338,-132],[-322,-150]],c.pale,3,up(2))};
 const stream=(x,k)=>[[0,c.sea,150],[14,c.teal,116],[30,c.mint,40]].map((q,i)=>{const w=q[2],a=[],d=[];for(let j=0;j<=9;j++){const y=-20+j*130,m=x+Math.sin(j*.9+.4)*70;a.push([m-w/2+(i===2?20:0),y]);d.unshift([m+w/2+(i===2?20:0),y])}return b([...a,...d],q[1],up(3.4))}).join('');
 const tunnel=(tall,awake)=>{const W0=tall?402:2048,H0=tall?724:1085,r=rng(31),k=tall?.42:1;let s=p([[-20,-20],[W0+20,-20],[W0+20,H0+20],[-20,H0+20]],c.slate,up(0))+`<ellipse cx="${W0/2}" cy="${H0*.36}" rx="${W0*.46}" ry="${H0*.5}" fill="${glow('#ffb347',85)}"/>`;
   const S=tall?[[118,284,130,520,HBP.mix(c.slate,c.mid,.55)],[88,312,96,560,c.mid],[58,344,72,590,c.blue],[30,372,50,620,c.plum],[8,392,28,650,c.deep]]:[[760,1300,300,790,HBP.mix(c.slate,c.mid,.3)],[676,1392,236,826,HBP.mix(c.slate,c.mid,.65)],[600,1470,176,860,c.mid],[452,1610,126,900,c.blue],[300,1758,82,940,c.plum],[132,1912,46,985,c.deep]];
   s+=G(W0/2,(tall?500:770),0,mine(1),tall?.42:.9);S.forEach((q,i)=>{i-=tall?1:2;s+=holeIn(W0,H0,edgeOf(q[0],q[1],q[2],q[3],r,(46-i*3)*k*(tall?1.15:1),9),q[4],(5+i)*(tall?.7:1.2));if(!tall&&i===-1)s+=gem(740,800,1,c.lilac,c.violet)+shroom(1330,800,.9,c.rose)+shroom(1290,806,.6,c.teal);
     if(!tall&&i===0)s+=batP(760,250,.8)+batP(1330,214,1);
     if(!tall&&i===1)s+=gem(520,520,1.15,c.mint,c.teal)+shroom(556,770,.9,c.teal)+shroom(1560,360,.8,c.rose)+shroom(1534,640,1,c.red)+batP(590,300,.62);
-    if(!tall&&i===2)s+=glowLamp(424,300,1.05)+glowLamp(1650,250,1.05)+gem(382,730,1.5,c.lilac,c.violet)+shroom(330,470,1.1,c.red)+G(1806,628,0,sleeperP(awake),.78)+shroom(1600,800,1.1,c.rose);
+    if(!tall&&i===2)s+=glowLamp(424,300,1.05)+glowLamp(1650,250,1.05)+gem(382,730,1.5,c.lilac,c.violet)+shroom(330,470,1.1,c.red)+G(1806,628,0,sleeper(awake),.78)+shroom(1600,800,1.1,c.rose);
     if(!tall&&i===3)s+=`<g data-h="4">${stream(96,1)}</g>`+shroom(226,640,1.5,c.teal)+shroom(170,696,1,c.rose)+gem(236,300,1.1,c.mint,c.teal)+gem(2004,330,1,c.mint,c.teal)+[[40,250,30],[130,520,-12]].map(q=>'').join('');
     if(tall&&i===2)s+=glowLamp(48,120,.45)+glowLamp(352,150,.45)+gem(40,430,.5,c.mint,c.teal)+shroom(364,470,.5,c.red)});
   return s};

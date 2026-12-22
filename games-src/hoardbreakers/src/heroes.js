@@ -8,8 +8,8 @@ W.pick=()=>L('M0 40V-82',WOOD,6)+B([[-4,-90],[-32,-84],[-56,-62,1],[-34,-72],[-4
 function figure(w,h,pose,o,draw){const x=w/2,y=h-30*(o.k||1),k=o.k||1,rx=(o.rx||54)*k;const t={strike:`translate(${8*k} 0) rotate(${o.lean===undefined?7:o.lean} ${x} ${y})`,hurt:`translate(${-6*k} 0) rotate(${-(o.back||13)} ${x} ${y})`,down:o.flat?`translate(0 ${h*.02}) translate(${x} ${y}) scale(1.14 ${o.flat}) translate(${-x} ${-y})`:`translate(${x+(o.long||72)*k} ${y-(o.lift||24)*k}) rotate(-84) scale(.86) translate(${-x} ${-y})`}[pose];
   return base(x,y+2*k,rx,o.rim,o.studs)+E(x+8*k,y+3*k,rx*(pose==='down'?1.05:.72),rx*.2,'rgba(20,10,40,.5)')+(t?`<g transform="${t}">${draw(x,y)}</g>`:draw(x,y))+(pose==='hurt'?star(x+34*k,y-76*k,20*k,'#ffe08a')+star(x+34*k,y-76*k,9*k,'#fffaf0'):pose==='down'?[[-44,-104,10],[-8,-118,13],[30,-100,9]].map(q=>spark(x+q[0]*k,y+q[1]*k,q[2]*k,'#ffe08a')).join(''):'')}
 const XO={newt:{rx:50},archer:{},brute:{rx:62,lean:9},cultist:{},digger:{rx:58},jelly:{flat:.72,rx:48},murmur:{flat:.55,rx:66,lean:0},fiend:{},bear:{rx:78,lean:0,flat:.62},viper:{rx:62,lean:0,flat:.68}};
-const VK={chief:1.12,captain:1.15,ogre:1.45,witch:1.12,statue:1.35,shade:1.22};
-const VO={dragon:{rx:188,flat:1},chief:{rim:'#8a3a7a',rx:56},captain:{rim:'#7a2438',rx:62},ogre:{rim:'#7a5a3a',rx:70},witch:{rim:'#5a3f7a'},statue:{rim:'#4a7a7a',rx:64},shade:{rim:'#3a4a9a',rx:52,flat:.6}};
+const VK={chief:1.12,captain:1.15,ogre:1.45,witch:1.12,statue:1.35,shade:1.22,caller:1.15,eye:1.3,maw:1.42,altar:1.05,redgate:1.5};
+const VO={dragon:{rx:188,flat:1},chief:{rim:'#8a3a7a',rx:56},captain:{rim:'#7a2438',rx:62},ogre:{rim:'#7a5a3a',rx:70},witch:{rim:'#5a3f7a'},statue:{rim:'#4a7a7a',rx:64},shade:{rim:'#3a4a9a',rx:52,flat:.6},caller:{rim:'#1f5a60',rx:56},eye:{rim:'#6b4f92',rx:52,flat:.7},maw:{rim:'#35604a',rx:84,lean:0,flat:.7},altar:{rim:'#46305c',rx:84,lean:0,back:0,flat:.5},redgate:{rim:'#8e2d38',rx:84,lean:0,back:0,flat:.45}};
 const box=id=>{const k=VK[id]||1;return id==='dragon'?{w:480,h:420,ax:240,ay:420}:{w:Math.round(200*k),h:Math.round(240*k),ax:Math.round(100*k),ay:Math.round(240*k)}};
 const vil=(id,p,f)=>{const b=box(id);return id==='dragon'?make(480,420,()=>base(240,362,196,'#8a2430')+V.dragon(p)+(p==='hurt'?star(300,250,34)+star(300,250,16,'#fffaf0'):p==='down'?[[330,240],[372,222],[412,246]].map(q=>spark(q[0],q[1],15,'#ffe08a')).join(''):''),{flip:f}):make(b.w,b.h,()=>figure(200,240,p,VO[id],(x,y)=>V[id](p,x,y)),{flip:f,vb:[0,0,200,240],cx:100})};
 const pz=p=>/^(strike|hurt|down)$/.test(p)?p:'stand';
@@ -17,7 +17,7 @@ const hero=(id,p,o)=>{p=pz(p);id=H[id]?id:'fighter';const f=!!(o&&o.flip);return
 const monster=(id,p,v,o)=>{if(v&&typeof v==='object'){o=v;v=0}p=pz(p);v=((v|0)%3+3)%3;id=X[id]?id:'newt';const f=!(o&&o.flip);return out(id+'-'+p+(v?'-'+v:'')+(f?'':'-f'),()=>make(200,240,()=>figure(200,240,p,Object.assign({rim:'#3a3050',studs:v+1},XO[id]),(x,y)=>X[id](p,x,y,v)),{flip:f}),200,240)};
 const villain=(id,p,o)=>{p=pz(p);id=V[id]?id:'dragon';const f=!(o&&o.flip),b=box(id);return out(id+'-'+p+(f?'':'-f'),()=>vil(id,p,f),b.w,b.h)};
 /* portraits: the same head as on the figure, close up, on the colour of its own light */
-const FC={fighter:[102,74,96],cleric:[100,90,104],paladin:[104,62,100],rogue:[101,102,100],wizard:[104,76,112],newt:[112,100,104],archer:[104,78,92],brute:[104,78,100],cultist:[102,84,104],digger:[102,96,108],jelly:[102,82,124],murmur:[106,112,120],fiend:[101,64,104],bear:[142,108,108],viper:[112,74,112],chief:[110,72,140],captain:[102,62,110],ogre:[104,66,116],witch:[110,74,124],statue:[102,62,110],shade:[102,74,124]};
+const FC={fighter:[102,74,96],cleric:[100,90,104],paladin:[104,62,100],rogue:[101,102,100],wizard:[104,76,112],newt:[112,100,104],archer:[104,78,92],brute:[104,78,100],cultist:[102,84,104],digger:[102,96,108],jelly:[102,82,124],murmur:[106,112,120],fiend:[101,64,104],bear:[142,108,108],viper:[112,74,112],chief:[110,72,140],captain:[102,62,110],ogre:[104,66,116],witch:[110,74,124],statue:[102,62,110],shade:[102,74,124],caller:[108,66,122],eye:[100,72,120],maw:[102,76,150],altar:[100,86,150],redgate:[100,110,200]};
 const face=id=>out('face-'+id,()=>{const c=HC[id]||(V[id]?'#7a2438':'#4a4478'),q=FC[id]||[102,74,96],f=!H[id],dg=id==='dragon',s=dg?170:q[2],cx=dg?378:q[0],cy=dg?112:q[1],vx=(f?(dg?480:200)-cx:cx)-s/2;
   return make(100,100,()=>`<rect x="-300" y="-300" width="1200" height="1200" fill="${dark(c,.42)}"/>`+`<circle cx="${cx-s*.1}" cy="${cy-s*.1}" r="${s*.8}" fill="${glow(lite(c,.35),75)}"/>`+(dg?V.dragon('stand'):H[id]?H[id]('stand',100,210):X[id]?X[id]('stand',100,210,0):V[id]?V[id]('stand',100,210):''),{flip:f,cx:dg?240:100,vb:[n1(vx),n1(cy-s/2),s,s],clip:1})},100,100);
 const SKN='#e8ae86';
@@ -38,7 +38,8 @@ const FOLK={
     +B([[66,76],[74,56],[100,50],[126,56],[134,76],[126,104],[100,112],[74,104]],SKN)+L('M72 84l8 5M118 96l9 -3M80 100l5 -4','#5f5a70',4)+eyes(88,113,76,6.6,'stand','#5a4a38')+brows(88,113,65,8,'#5a3a28','stand',6)+B([[70,84],[64,104],[76,130],[100,142],[124,130],[136,104],[130,84],[118,96],[100,92],[82,96]],'#6a4028')+B([[88,98],[100,94],[112,98],[100,106]],'#f0b98a')+B([[98,80],[94,92],[108,93],[108,84]],'#f0b98a')+L([[78,110],[84,124]],'#a8704a',3)
     +B([[58,68,1],[66,38],[100,24],[134,38],[144,68,1],[100,58]],'#8f9ab5')+B([[54,68],[100,54],[148,68],[100,68]],'#5f6a88')+E(101,44,9,9,'#ffe9a0')+L('M136 98q10 -6 8 -16l10 4',INK,3)
 };
-const folk=(id,pose)=>draw('folk-'+id+(pose||''),200,240,{},()=>figure(200,240,'stand',{rim:{odile:'#a84f9a',tam:'#4f7fb0',miner:'#8f9a5a'}[id]},(x,y)=>FOLK[id](pose||'stand',x,y)));
+const RIM={odile:'#a84f9a',tam:'#4f7fb0',miner:'#8f9a5a'};   /* the colour of a villager's tab */
+const folk=(id,pose)=>draw('folk-'+id+(pose||''),200,240,{},()=>figure(200,240,pose==='down'||pose==='hurt'?pose:'stand',{rim:RIM[id]},(x,y)=>FOLK[id](pose||'stand',x,y)));
 /* whoever has something to say */
 const told=id=>FOLK[id]?folk(id):H[id]?hero(id,'stand'):villain(id,'stand',{flip:1});
 /* ---- weapons, grip at 0,0 ---- */
@@ -95,7 +96,7 @@ H.wizard=(q,x,y)=>{const s=q==='strike',SK=c.brown,hd=at([[152,150],[160,128],[1
   const hat=p([[70,80],[86,26],[104,0],[134,-22],[158,-8],[138,0],[128,20],[132,80]],c.violet,f(104,-4,98,80)+up(3))+p([[134,-22],[158,-8],[138,0],[126,-4]],c.lilac)+p([[72,66],[130,66],[132,80],[69,80]],c.gold)+p([[92,63],[110,63],[110,83],[92,83]],c.orange,up(2))+p([[97,68],[105,68],[105,78],[97,78]],c.violet,flat)+st(112,40,9)+st(98,22,5)+b([[24,86,1],[52,72],[100,80],[150,70],[178,84,1],[150,95],[100,90],[52,97]],c.violet,f(24,85,178,83)+up(3.4));
   const book=G(bk[0],bk[1],-12,p([[-29,-19],[0,-12],[29,-19],[29,18],[0,24],[-29,18]],c.wine,up(2.6))+p([[-25,-20],[0,-13],[0,17],[-25,11]],c.white,f(-25,0,0,0))+p([[25,-20],[0,-13],[0,17],[25,11]],c.cream)+L('M-19 -11l13 4M-19 -4l13 4M-19 3l10 3M19 -11l-13 4M19 -4l-13 4',c.iron,1.8)+p([[6,14],[12,12],[13,32],[9,28],[6,33]],c.red));
   return limb(82,128,bk[0]+6,bk[1]+4,.2,17,c.violet,'')+robe+(s?`<circle cx="214" cy="72" r="52" fill="${glow('#7ff0e0',90)}"/>`+st(222,66,24,c.mint)+st(222,66,11,c.white):'')+G(hd[0],hd[1],wa,held(W.staff()))+limb(120,128,hd[0],hd[1],-.2,17,c.violet,SK,8.6)+brad(120,127)+head+hat+book+e(bk[0]+20,bk[1]+13,7.6,7.6,SK)+worn('wizard',hd,bk,q)};
-Object.assign(HBART.pen,{figure,hero,monster,villain,face,FOLK,folk});
+Object.assign(HBART.pen,{RIM,figure,hero,monster,villain,face,FOLK,folk});
 Object.assign(HBART,{box,hero,monster,villain,face});
 Object.assign(HB2,{folk,told});
 })(window);

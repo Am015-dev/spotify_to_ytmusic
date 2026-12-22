@@ -25,7 +25,7 @@ i{font-style:normal}
 .cu,.tg,.hx,.gb{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;vertical-align:middle;flex:none;line-height:1}
 .cu{border-radius:.28em;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,0) 42%),var(--c);box-shadow:inset 0 -.14em 0 var(--d),0 0 0 1px rgba(30,12,12,.55)}
 .cu.mc{border-radius:50%}.cu b{font:400 .86em/1 var(--hd);letter-spacing:-.03em}
-.tg{border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.75),0 0 0 2px rgba(30,12,12,.5)}.tg.any{box-shadow:0 0 0 2px #d8452a}
+.tg{border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.75),0 0 0 2px rgba(30,12,12,.5)}.tg.any{box-shadow:0 0 0 1px #fff,0 0 0 3px #1f8fe0}.anyt{display:inline-flex;align-items:center;border-radius:.5em;box-shadow:0 0 0 2px #1f8fe0;padding:.05em}
 .hx{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);width:1.45em;height:1.62em;color:#fff;background:#8a5432}.hx.ocean{background:#2676a8}.hx.greenery{background:#4f8a38}.hx.city{background:#5b6572}.hx.special{background:#a87418}
 .gb{border-radius:.3em;color:#fff;background:#b83a20}.gb.oxy{background:#2f7f78}.gb.tr{background:#c0601a}.gb.cd{background:#3d4a68}
 .pb{display:inline-flex;align-items:center;gap:.08em;background:#8a5636;border-radius:.3em;padding:.14em .2em;vertical-align:middle}.pb .q{color:#fff}.pb.red{box-shadow:0 0 0 2px #d8261a}.red2{display:inline-flex;align-items:center;border-radius:.3em;box-shadow:0 0 0 2px #d8261a;padding:.05em .12em}
@@ -88,6 +88,7 @@ body.wide .sign{display:none}
 /* my hand */
 #hand{z-index:5;display:flex;align-items:flex-end}
 #hand .card{touch-action:pan-x;transition:transform .16s}
+#hand .card.gap{visibility:hidden}
 #hand .card.can{box-shadow:0 0 0 2px var(--k),0 0 0 4px #ffd98a,0 5px 10px rgba(20,5,5,.5)}
 #hand.down{transform:translateY(70%)}
 /* signs beside the planet (laptop) and in windows */
@@ -143,15 +144,13 @@ body.tall .deal{gap:8px}body.tall .dc{padding:6px}
 body.tall .mini{--mw:108px}
 
 /* laptop */
-body.wide #bar{flex-direction:row;padding:8px}body.wide .rm{padding:8px 14px;gap:16px}body.wide .por{width:64px;height:64px}body.wide #left,body.wide #right{display:flex;gap:12px;align-items:stretch;z-index:3}body.wide #left,body.wide #right{align-items:flex-start;pointer-events:none}body.wide .sg{overflow:hidden;pointer-events:auto;max-height:100%}body.wide .rm .rs{gap:14px}body.wide .rm .r1{font-size:1.1em}body.wide .rm .r1 .cu{font-size:19px}body.wide .rm .mp{width:66px;height:66px}body.wide .rm .rk .mp{margin-left:-30px}body.wide .rm .rk .mp:first-child{margin-left:0}body.wide .rcards{gap:20px;padding:4px}body.wide #hand .sy{justify-content:flex-start;flex-wrap:nowrap}
-body.wide #mat{gap:8px;padding:10px}body.wide .well{padding:7px 2px 4px;justify-content:space-between}body.wide .well .n{font-size:1.75em}body.wide .well .pile{font-size:calc(var(--f)*.86);flex:1;padding-top:4px;align-content:flex-start}body.wide #me{width:calc(var(--f)*7.200);font-size:14px}
+body.wide #bar{flex-direction:row;padding:8px}body.wide .rm{padding:8px 14px;gap:16px}body.wide .por{width:64px;height:64px}body.wide #left,body.wide #right{display:flex;gap:12px;align-items:stretch;z-index:3}body.wide #left,body.wide #right{align-items:flex-start;pointer-events:none}body.wide .sg{overflow:hidden;pointer-events:auto;max-height:100%}body.wide .rm .rs{gap:14px}body.wide .rm .r1{font-size:1.1em}body.wide .rm .r1 .cu{font-size:19px}body.wide .rm .mp{width:66px;height:66px}body.wide .rm .rk .mp{margin-left:-30px}body.wide .rm .rk .mp:first-child{margin-left:0}body.wide .rcards{gap:20px;padding:4px}body.wide #hand .sy{justify-content:flex-start}
+body.wide #mat{gap:8px;padding:10px}body.wide .well{padding:7px 2px 4px;justify-content:space-between}body.wide .well .n{font-size:1.75em}body.wide .well .pile{font-size:calc(var(--f)*.86);flex:1 1 0;min-height:0;overflow:hidden;align-content:flex-start}body.wide #me{width:calc(var(--f)*7.200);font-size:14px}
 body.wide #hand{justify-content:center}body.wide #hand .card:hover,body.wide #hand .card:focus-visible{transform:translateY(-26px)}
 body.wide #win{left:50%;top:50%;transform:translate(-50%,-50%);max-width:94vw;max-height:92vh;min-width:min(620px,90vw)}body.wide #win.on{animation:none}
 body.wide #line{padding:7px 12px}body.wide #lt{font-size:1.1em}
 body.wide .krows{overflow-y:auto;max-height:100%}
 #turn{display:none;position:fixed;inset:0;z-index:99;background:#4a281d;place-items:center;font:400 24px/1.3 var(--hd);text-align:center;padding:20px}body.side #turn{display:grid}
-/* first game: what is not taught yet is not on the table */
-body.fg1 #left,body.fg1 .sign,body.fg1 #proj,body.fg2 #goals,body.fg2 #sg{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 body.tall .comp .dc{display:grid;grid-template-columns:126px 1fr;column-gap:12px;--cw:122px;align-content:center}body.tall .comp .card{grid-row:1/3}body.tall .comp .say{align-self:center}
 body.tall #rt{top:9px}body.tall #ro{top:9px}
@@ -163,15 +162,21 @@ body.tall #win .row{min-height:44px}
 .slim .pt td,.slim .pt th{padding:2px}.slim .ch{padding:0 4px;font-size:14px}
 body.wide .many .rs{display:grid;grid-template-columns:repeat(3,auto);gap:4px 10px}body.wide .many .r1 br{display:none}body.wide .many .r1 em{margin-left:4px}
 body.t.w #title{visibility:hidden}
+/* ten first cards on the big laptop: words beside the card, both rows and all buttons in view */
+body.wide .ten .dc{display:grid;grid-template-columns:var(--cw) 1fr;column-gap:12px;align-items:center;--cw:calc(var(--dw)*.52)}body.wide .ten .card{grid-row:1/3}
 /* a window is modal: the table behind it takes no taps */
 body.w :is(#pl,#bar,#riv,#left,#right,#line,#mat,#hand) *{pointer-events:none}
-.dc .nm,.big .nm{white-space:normal;font-size:1.02em}.dc .say{font-size:max(15px,1em)}
+.dc .nm,.big .nm,body.wide #hand .nm{white-space:normal;font-size:1.02em}.dc .say{font-size:max(15px,1em)}
 body.wide .comp.few{max-width:calc(var(--dw)*5 + 90px);margin:0 auto}body.wide #win .bd p{margin:2px 0 10px}
 body.wide #lt.sm{font-size:15px;line-height:1.15}
-.big .on{bottom:auto;top:2.9em}
+.big .on,.dc .on{bottom:auto;top:2.9em}
 .slim .nx>span:first-child:not(.ch):not(.of){display:none}
 @media (max-width:1699px){body.wide .many .backs{display:none}body.wide .many .rm{padding:6px 8px;gap:7px}body.wide .many .por{width:40px;height:40px}body.wide .many .rs{gap:3px 6px}body.wide .many .who{min-width:84px}body.wide .many .r1 em{margin-left:1px}}
 .heap{position:relative;margin-right:2px;width:18px;height:18px;flex:none}body.tall .well .heap .cu{position:absolute;left:3px;top:3px;font-size:9.5px;filter:drop-shadow(0 1px 1px #1a0606)}body.tall .well .heap.h1 .cu{left:1px;top:1px;font-size:13px}body.tall .well .heap.h2 .cu:nth-child(1){left:-1px}body.tall .well .heap.h2 .cu:nth-child(2){left:8px}body.tall .well .heap:is(.h3,.h4) .cu:nth-child(1){left:-1px;top:8px}body.tall .well .heap:is(.h3,.h4) .cu:nth-child(2){left:8px;top:8px}body.tall .well .heap.h3 .cu:nth-child(3){left:3px;top:-1px}body.tall .well .heap.h4 .cu:nth-child(3){left:-1px;top:-1px}body.tall .well .heap.h4 .cu:nth-child(4){left:8px;top:-1px}.heap.none{opacity:.28}
 /* laptop: the boards stand on posts in the ground, they do not hang in the sky */
 .post{position:absolute;top:24px;bottom:4px;width:16px;border-radius:3px;background:linear-gradient(90deg,#7a4a33,#5a3324 55%,#33190f);z-index:-1}.post::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-7px;height:14px;border-radius:50%;background:rgba(40,12,14,.45);z-index:-1}
 #left,#right{isolation:isolate}
+/* four rivals: everything they own still fits on their mats */
+body.wide .many.n4 .rm{gap:7px;padding:6px 8px}body.wide .n4 .por{width:42px;height:42px}body.wide .n4 .r1{font-size:1em}body.wide .n4 .r1 .cu{font-size:14px}body.wide .n4 .rs{gap:4px 6px}body.wide .n4 .who{min-width:78px}body.wide .n4 .r1 em{margin-left:1px}
+body.tall .n4 .rm{padding:3px;gap:4px;border-left-width:4px!important}body.tall .n4 .por{width:28px;height:28px}body.tall .n4 .who b{font-size:14px}
+@media (max-width:1699px){body.wide .many .r1 .cu{font-size:14px}body.wide .n4 .por,body.wide .n4 .who span{display:none}body.wide .many.n4 .rm{gap:5px;padding:6px 5px}body.wide .n4 .who{min-width:0}body.wide .n4 .rs{gap:4px}}

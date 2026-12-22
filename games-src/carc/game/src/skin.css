@@ -442,6 +442,8 @@ html .seat.cur,html.sk .seat.cur{border-color:var(--c);opacity:1}
 @media(min-width:1024px){#seats .seat .nm,html.sk #seats .seat .nm,#seats .seat .fl em{font-size:16px!important}html .seat,html.sk .seat,html .seat.cur,html.sk .seat.cur{flex-basis:190px}}
 html.sk #top #left{color:#fff3dc}html.sk #top #left b{background:#2b1a0d;padding:0 4px;font:800 20px/1 var(--ff)!important;color:#fff3dc}
 html.cb #left .pile{width:24px;height:34px;border-radius:4px;box-shadow:2px 2px 0 #7a5230,4px 4px 0 #2a1a0c}html.sk #left{gap:9px}
+/* the same sizes with and without the painted look, so the seats never change width */
+#top{gap:8px;min-height:58px;padding-left:8px;padding-right:8px}#left{gap:9px;font-size:14px}#top #left b{padding:0 4px;font:800 20px/1 var(--ff)!important}#seats .seat .fi{pointer-events:none}
 html.sk #menubtn,html.sk #bulbbtn,#top .tbtn{width:44px;height:44px;border:2px solid #b5883a;border-image:none;border-radius:10px;background:#281b12;color:#fff3dc;filter:none}
 /* turn line: one plate, a heading and one sentence */
 #status,html.sk #status,#status.mine,html.sk #status.mine{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:7px 14px 8px 10px;border:3px solid var(--c);border-radius:12px;background:#281b12;box-shadow:0 4px 12px rgba(0,0,0,.45);min-height:58px}
@@ -470,7 +472,7 @@ html.sk #hand{min-height:132px;gap:14px;padding-top:10px;padding-bottom:calc(12p
 /* title: a chosen option is solid green with a tick, no patches behind words */
 #modal .card .opt[aria-pressed=true]::before{content:none}
 #modal .card .btn.big::before,#musicm .card .btn::before{inset:-5px -13px;border-radius:9px;background:rgba(74,20,2,.5)}
-#modal .card h1{background:none;font-size:30px;white-space:nowrap}
+#modal .card h1{background:none;font-size:min(30px,6.9vw);white-space:nowrap}
 html.sk .card .sub{color:#4a3018;font-size:16px}
 html.sk body .card .opts .opt,html.sk body .card .opts .opt:not([aria-pressed=true]){border:2px solid #a07a3c;border-image:none;border-radius:10px;background:#fff6dc!important;color:#2a1608!important;font:700 16px/1.1 var(--ff);padding:0 14px;filter:none}
 html.sk body .card .opts .opt[aria-pressed=true]{background:#2c5a20!important;border-color:#1d3f14;color:#fff!important;text-shadow:none}

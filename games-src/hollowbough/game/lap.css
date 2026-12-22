@@ -1,0 +1,108 @@
+/* ===== the laptop table (#bd.lap, lapWood in src/ui2.js): map and meadow side by side with the hand as a fan under them; my city and every goal in the right column.
+   Every word is dark ink on plain light paper. ===== */
+html:has(#bd.lap) .gx-board{box-shadow:none}
+#bd.pv.lap{--lp:#fbf3dc;background:rgba(244,230,192,.42)}
+#bd.pv.lap .pv-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.86fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px 14px;padding:8px 14px 0}
+#bd.pv.lap .pv-hud{grid-column:1/-1}
+#bd.pv.lap .pv-stage{display:contents}
+#bd.pv.lap .pv-panel[data-p=places]{grid-area:2/1}
+#bd.pv.lap .pv-panel[data-p=meadow]{grid-area:2/2}
+#bd.pv.lap .strip.hand{grid-area:3/1/4/3;background:none!important;padding:0;overflow:visible!important}
+#bd.pv.lap .lap-side{grid-area:2/3/4/4;display:flex;flex-direction:column;gap:8px;min-height:0}
+#bd.pv.lap .pv-panel[data-p=city]{flex:1 1 0}
+#bd.pv.lap .pv-panel[data-p=goals]{flex:none}
+#bd.pv.lap .pv-h,#bd.pv.lap .strip.hand .scount,#bd.pv.lap .pv-ch{background:var(--lp);color:var(--pv-ink);text-shadow:none;border-radius:9px;line-height:1.3}
+#bd.pv.lap .pv-h{align-self:flex-start;font-size:18px;padding:1px 12px;margin:0 0 5px}
+#bd.pv.lap .pvsea{color:var(--pv-ink);background:var(--lp);border-radius:12px;padding:2px 10px}
+/* the map */
+#bd.pv.lap .pv-spots.pv-board{background:#c3d796!important;box-shadow:inset 0 0 0 3px #5b4026,0 3px 8px rgba(40,24,8,.35);border-radius:16px;overflow:hidden!important;padding:0!important}
+#bd.pv.lap .lap-wood{position:absolute;inset:0}
+#bd.pv.lap .lap-wood svg{display:block}
+#bd.pv.lap:not(.short) .pv-board .pv-cell{width:var(--cwp,24%)}
+#bd.pv.lap:not(.short) .pv-board .tile.pv-place::before{width:min(calc(100% - 22px),calc(var(--pvph,100px)*1.25));height:var(--pvph,100px);border-radius:46% 54% 50% 50%/54% 48% 52% 46%;border:4px solid #7a5a34;box-shadow:0 3px 5px rgba(60,40,12,.45)}
+#bd.pv.lap .pv-board .tile.pv-place.t-forest::before{border-color:#3f6a2a}
+#bd.pv.lap .pv-board .tile.pv-place.glow::before{box-shadow:0 0 0 4px #ffd24a,0 0 14px 5px rgba(255,190,40,.9)!important}
+#bd.pv.lap .pv-board .tile.pv-place.no{opacity:1;filter:none}
+#bd.pv.lap .pv-board .tile.pv-place.no::before{filter:none}
+#bd.pv.lap .pv-board .tile.pv-place.taken::before{filter:grayscale(.6) brightness(.9)}
+#bd.pv.lap:not(.short) .pv-board .tile .pv-nm{position:relative;left:auto;top:auto;transform:none;order:2;width:auto;max-width:100%;margin-top:-13px;background:var(--lp);color:#2a1f19;border:2px solid #7a5a34;border-bottom:0;border-radius:9px 9px 0 0;font-size:17px;font-weight:800;line-height:1.1;padding:1px 9px 0;white-space:nowrap}
+#bd.pv.lap:not(.short) .pv-board .tile.t-forest .pv-nm{border-color:#3f6a2a}
+#bd.pv.lap .pv-board .tile.pv-place .pv-tin{order:3!important;margin-top:0!important;border:2px solid #7a5a34;background:var(--lp);padding:1px 8px 2px;max-width:100%;box-shadow:0 2px 3px rgba(60,40,12,.35)}
+#bd.pv.lap .pv-board .t-forest .pv-tin{border-color:#3f6a2a!important}
+#bd.pv.lap .pv-board .tile .pv-sw b{font-weight:700;color:#2a1f19}
+#bd.pv.wide.lap .pv-board .tile .pv-sw b .pv-it{display:inline-flex!important;align-items:center;gap:2px}
+#bd.pv.lap:not(.short) .pv-board .tile.pv-place .pv-shtag{top:6px;left:50%;transform:translateX(-50%);font-size:15px;line-height:19px;background:#2f5a22}
+#bd.pv.lap:not(.short) .pv-board .tile.pv-place .pw{top:calc(var(--pvph,100px)*.34);left:50%;transform:translateX(-50%)}
+#bd.pv.wide.lap .pv-board .tile .pv-sw b .pv-it:only-child{display:inline!important;white-space:normal}#bd.pv.lap .pv-it .ic{display:inline-block;vertical-align:-3px;margin-right:2px}
+/* the meadow: art on top, words on plain paper */
+html #bd.pv.lap .pv-mead{background:#dfe9b8!important;border-radius:16px;box-shadow:inset 0 0 0 3px #7f9a52;padding:9px;gap:9px}
+#bd.pv.lap .mc.cant .pvc{filter:none}
+#bd.pv.lap .pvc-name{font-size:17px!important;min-height:30px;padding:3px 8px!important}
+#bd.pv.lap .mc .pvc-pw{font-size:16px;line-height:1.14}
+/* my city: fifteen plots, always in sight */
+html[data-mat] #bd.pv.lap .strip.city{background:linear-gradient(rgba(246,232,196,.5),rgba(246,232,196,.5)),url(media/mat.webp) center/cover no-repeat}
+#bd.pv.lap .strip.city{box-shadow:inset 0 0 0 1px rgba(90,60,30,.5);border-color:#7a5a34;padding:8px;gap:7px}
+#bd.pv.lap .pv-ch{padding:3px 12px}
+#bd.pv.lap .pv-ch b{font-size:19px}#bd.pv.lap .pv-ch span{font-size:17px!important}
+#bd.pv.wide.lap:not(.short) .pv-grid{flex:1 1 0;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)!important;gap:7px;padding:0!important}
+#bd.pv.lap .pv-slot{background:rgba(251,243,220,.62);border-color:#9a7a4a;color:#5a3c22}
+#bd.pv.lap .pvm-name{font-size:15px!important;letter-spacing:-.6px!important;line-height:1.04;padding:2px 3px!important;text-align:center;background:var(--lp)}
+/* nine goals, none hidden */
+#bd.pv.lap .pv-goals{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible!important;padding:0!important}
+#bd.pv.lap .pv-goals .tile{height:100%;padding:3px 6px;min-height:0}
+#bd.pv.lap .pv-goals .pv-tin{display:block;min-height:0}#bd.pv.lap .pv-goals .pv-sw{display:block}#bd.pv.lap .pv-goals .pv-sw b,#bd.pv.lap .pv-goals .pv-sw span{display:block;margin:0}
+#bd.pv.lap .pv-goals .pv-sico{width:24px;height:24px;float:left;margin:0 5px 0 0}
+#bd.pv.lap .pv-goals .pv-sw b,#bd.pv.lap .pv-goals .pv-sw span{line-height:1.12}
+/* the hand: a fan */
+#bd.pv.lap .hc{bottom:8px;transform-origin:50% 130%;transform:translateY(var(--dy)) rotate(var(--ro,0deg));transition:transform .16s ease}
+#bd.pv.lap .hc.glow{transform:translateY(calc(var(--dy) - 8px)) rotate(var(--ro,0deg))}
+#bd.pv.lap .hc:is(:hover,:focus-visible,.sel):not(.pv-lifted){transform:translateY(-14px);z-index:40!important}
+#bd.pv.lap .strip.hand .scount{color:var(--pv-ink)!important;left:0;top:0;padding:1px 12px;font-size:17px!important}
+#bd.pv.lap .hc .pvc.small .pvc-name{min-height:0;font-size:16px!important;padding:2px 6px!important}
+#bd.pv.lap .hc .pvc.small .pvc-pts{right:auto;left:4px}
+#bd.pv.lap .hc .pvc.small>:not(.pvc-art){padding-right:calc(var(--ov,0px) + 3px)!important}
+#bd.pv.lap .pvm-pts{padding:0 6px;border-radius:12px;height:25px;align-items:center}
+@media (prefers-reduced-motion:reduce){#bd.pv.lap .hc{transition:none}}
+/* smaller laptops: the same table, tighter; the type grows with the window */
+#bd.pv.lap.lap-s{--fs:clamp(14px,.94vw,16px)}
+#bd.pv.lap.lap-s .pv-col{gap:6px 10px;padding:6px 10px 0}
+#bd.pv.lap.lap-s .pv-h{font-size:calc(var(--fs) + 2px);margin-bottom:3px}
+#bd.pv.lap.lap-s:not(.short) .pv-board .tile .pv-nm{font-size:var(--fs);padding:0 3px;letter-spacing:-.6px}
+#bd.pv.lap.lap-s .pv-board .tile .pv-sw b,#bd.pv.lap.lap-s .pv-board .tile .pv-sw b .pv-it{font-size:var(--fs)!important}
+#bd.pv.lap.lap-s .pv-board .tile.pv-place .pv-tin{padding:0 5px 1px}
+#bd.pv.lap.lap-s .pvc-name{font-size:calc(var(--fs) + 1px)!important;min-height:0;padding:2px 4px!important}
+#bd.pv.lap.lap-s .mc .pvc-pw{font-size:var(--fs);padding:1px 5px 3px;line-height:1.08}
+#bd.pv.lap.lap-s .pvm-name{font-size:var(--fs)!important;letter-spacing:-.8px!important;max-height:none}
+#bd.pv.lap.lap-s .pvm-pts{height:19px;padding:0 4px;right:1px;top:1px}#bd.pv.lap.lap-s .pvm-pts :is(b,.pvc-w){font-size:var(--fs)!important}
+#bd.pv.lap.lap-s .pv-col{grid-template-columns:minmax(0,1.06fr) minmax(0,.98fr) minmax(0,.94fr)}
+#bd.pv.lap.lap-s .mc .pvc-aff{display:none}
+#bd.pv.lap.lap-s .strip.city{padding:5px;gap:4px}#bd.pv.lap.lap-s .pv-grid{gap:4px}#bd.pv.lap.lap-s .pv-ch b,#bd.pv.lap.lap-s .pv-ch span{font-size:calc(var(--fs) + 2px)!important}#bd.pv.lap.lap-s .pv-ch{padding:1px 8px}
+#bd.pv.lap.lap-s .pv-goals .pv-sw b,#bd.pv.lap.lap-s .pv-goals .pv-sw span{letter-spacing:-.4px}
+#bd.pv.lap.lap-s .hc .pvc.small .pvc-pts{top:1px;left:1px;height:19px}
+#bd.pv.lap.lap-s .hc .pvc-art{min-height:20px}#bd.pv.lap.lap-s .hc .pvc.small .pvc-w{display:none}#bd.pv.lap.lap-s .hc .pvc.small .pvc-pts .pvc-w{display:inline}#bd.pv.lap.lap-s .hc .pvc.small .pvc-pw{letter-spacing:-.5px;font-size:var(--fs);line-height:1.04}
+#bd.pv.lap.lap-s:not(.short) .pv-board .pv-cell{width:var(--cwp,25%)}
+#bd.pv.lap.lap-s .pv-board .tile.pv-place .pv-shtag{top:1px;font-size:var(--fs);line-height:15px;padding:0 4px}
+#bd.pv.lap.lap-s .pv-board .tile.pv-place .pv-tin{line-height:1}
+#bd.pv.lap.lap-s .mc .pvc-pts{height:24px;right:3px;top:3px;padding:0 6px}#bd.pv.lap.lap-s .mc .pvc-pts :is(b,.pvc-w){font-size:var(--fs)!important}
+#bd.pv.lap.lap-s .mc .pvc-row{min-height:0;padding:1px 5px 0}
+#bd.pv.lap.lap-s .mc .pvc-cost{flex-wrap:nowrap;gap:0 7px}#bd.pv.lap.lap-s .mc .pvc-ci svg,#bd.pv.lap.lap-s .mc .pvc-ci img{width:18px;height:18px}#bd.pv.lap.lap-s .mc .pvc-ci b{font-size:calc(var(--fs) + 2px)}
+#bd.pv.lap.lap-s .mc .pvc-cost .pvc-w{display:none}
+#bd.pv.lap.lap-s .pv-goals .pv-sico{display:none}
+#bd.pv.lap.lap-s .pv-goals .pv-sw b,#bd.pv.lap.lap-s .pv-goals .pv-sw span{font-size:var(--fs)!important;line-height:1.05}
+#bd.pv.lap.lap-s .pv-goals{gap:4px}#bd.pv.lap.lap-s .pv-goals .tile{padding:1px 4px}
+#bd.pv.lap.lap-s .hc .pvc.small .pvc-name{font-size:var(--fs)!important}
+#bd.pv.lap.lap-s .pvm-name,#bd.pv.lap.lap-s:not(.short) .pv-board .tile .pv-nm{font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--fs) + 1px)!important}
+/* passing before autumn ends your whole game: a quiet button, never the brightest thing on the table */
+#acts .btn.pass.early:not(.armed){background:#f3e6c6!important;color:#3b2a1c!important;border-color:#7a5a34!important;box-shadow:none}
+#bd.pv.lap:not(.lap-s) .pv-goals .pv-sw b,#bd.pv.lap:not(.lap-s) .pv-goals .pv-sw span{letter-spacing:-.35px}
+#bd.pv.lap.lap-s .mc .pvc-ci .ic{width:18px!important;height:18px!important}
+#bd.pv.lap.lap-s .mc .pvc-cost{gap:0 5px}#bd.pv.lap.lap-s .mc .pvc-row{padding:1px 4px 0}
+#bd.pv.lap.lap-s .mc .pvc-name{letter-spacing:-.9px!important;padding:2px 3px!important}
+#bd.pv.lap.lap-s .mc .pvc-ci .ic,#bd.pv.lap.lap-s .mc .pvc-ci svg,#bd.pv.lap.lap-s .mc .pvc-ci img{width:16px!important;height:16px!important}
+#bd.pv.lap.lap-s .mc .pvc-ci b{font-size:calc(var(--fs) + 1px)}#bd.pv.lap.lap-s .mc .pvc-cost{gap:0 4px}
+#bd.pv.lap:not(.short) .pv-board .tile .pv-nm{font-family:Georgia,'Times New Roman',serif}
+#bd.pv.lap:not(.short) .pv-board.five .tile .pv-nm{white-space:normal;text-wrap:balance;line-height:1}
+#bd.pv.lap.lap-s .pvm-name{letter-spacing:-1px!important;padding:2px 1px!important}
+@media (max-height:790px){#bd.pv.lap .pv-panel:is([data-p=places],[data-p=meadow]) .pv-h{display:none}#bd.pv.lap .strip.hand .hc .pvc-pw{padding-bottom:1px}}
+#bd.pv.lap .hc.glow:not(:hover):not(:focus-visible):not(.sel){z-index:var(--z)!important}   /* a card that can be built never covers its neighbour */
+#bd.pv.lap.lap-s .mc .pvc-cost{gap:0 clamp(2px,calc((100vw - 1366px)*.03 + 2px),8px)}

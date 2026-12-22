@@ -11,10 +11,11 @@ OH.TAGS_ = OH.TAGS;
 // the sentence of a card with its condition in words
 function reqSay(q) {
   var o = []; if (!q) return ''; [['temp', '°'], ['oxy', ' % oxygen'], ['ocean', ' oceans']].forEach(function (x) { var v = q[x[0]]; if (v) o.push(v.max !== undefined ? 'at most ' + v.max + x[1] : v.min + x[1].replace('oceans', v.min === 1 ? 'ocean' : 'oceans')); });
-  for (var t in q.tags || {}) o.push(q.tags[t] + ' ' + t + ' tag' + (q.tags[t] > 1 ? 's' : '')); for (var r in q.prod || {}) o.push(A.RES[r].one + ' production'); if (q.cities) o.push('a city of yours'); if (q.greeneries) o.push('a greenery of yours');
+  for (var t in q.tags || {}) o.push(q.tags[t] + ' ' + t + ' tag' + (q.tags[t] > 1 ? 's' : '')); for (var r in q.prod || {}) o.push(A.RES[r].one + ' production'); if (q.citiesAll) o.push(q.citiesAll + ' cities in play'); if (q.greeneries) o.push('a greenery of yours');
   return 'Needs ' + o.join(' and ') + '. ';
 }
 function say(c) { return esc(reqSay(c.req) + c.text); }
+function opsSay(l, c) { return l.map(function (o) { var k = c.res || o.kind, n = o.n || 1, r = o.r && (o.r === 'mc' || o.r === 'plant' ? A.RES[o.r].one + (n > 1 ? 's' : '') : A.RES[o.r].name), t = function (k) { return n + ' ' + k + (n > 1 && k !== 'science' ? 's' : ''); }; return { gain: 'Gain ' + n + ' ' + r, prod: '+' + n + ' ' + (o.r && A.RES[o.r].one || r) + ' production', rres: 'Remove up to ' + n + ' ' + r, steal: 'Steal up to ' + n + ' ' + r, rcard: 'Remove up to ' + t(o.kind), draw: 'draw ' + n + ' card' + (n > 1 ? 's' : ''), useres: 'Take ' + t(k) + ' from here', addres: o.to === 'self' ? 'Add ' + t(k) + ' here' : o.to === 'played' ? 'Add 1 to the card just played' : 'Add ' + t(o.kind) + ' to a card' }[o.op]; }).join(' and '); }   // one choice in words
 // ---------- layout ----------
 var L = {};
 function box(id, x, y, w, h) { var s = $(id).style; s.left = x + 'px'; s.top = y + 'px'; s.width = w + 'px'; if (h) s.height = h + 'px'; else s.height = ''; }
@@ -70,6 +71,7 @@ function mapSVG() {
   });
   for (var tk in G.tiles) { var To = G.tiles[tk].o; if (To === -1 || !OH.MAP.spaces[tk]) continue; var txy = hexXY(tk); s += '<rect x="' + (txy[0] + 2.200) + '" y="' + (txy[1] + 3.200) + '" width="5.4" height="5.4" rx="1" fill="' + (To < 0 ? '#9a9a94' : A.PCOL[To]) + '" stroke="#fff" stroke-width=".9" pointer-events="none"/>'; }
   s += '<text x="0" y="88.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f2c3d">Sea ' + G.oceans + ' of 9</text>';
+  for (var ck in G.claims || {}) { var cxy = hexXY(ck); s += '<g transform="translate(' + cxy[0] + ' ' + cxy[1] + ')" pointer-events="none"><path d="M-3 6V-6h7l-2 2.500 2 2.500h-7" fill="' + A.PCOL[G.claims[ck]] + '" stroke="#fff" stroke-width=".9"/></g>'; }   // a marked space
   // cities off the planet
   Object.keys(OH.MAP.OFFMAP).forEach(function (id, k) { var T = G.tiles[id]; if (T) s += '<g transform="translate(' + (k ? 96 : -96) + ' -66) scale(.75)" data-s="' + id + '"><circle r="14" fill="#d2b58c" stroke="#2a1a22"/>' + A.tile('city') + '<rect x="2.6" y="4" width="5.6" height="5.6" rx="1" fill="' + A.PCOL[T.o] + '" stroke="#fff"/></g>'; });
   return s;
@@ -94,7 +96,7 @@ function rivalMat(p, one) {
     '<span class="rs">' + RL.map(function (r) { return '<span class="r1">' + A.cube(r) + '<span>' + P[r] + '<br><em>' + sgn(P.prod[r]) + '</em></span></span>'; }).join('') + '</span>' +
     '<span class="rcards">' + (one ? near.map(function (x) { return k[x].length ? '<span class="rk">' + k[x].slice(-7).map(function (id) { return '<span class="mp ' + C[id].type + '">' + OHPIC.pic(id) + '</span>'; }).join('') + '</span>' : ''; }).join('') : '<b>' + P.played.length + ' cards</b>') + '</span></button>';
 }
-function pile(r, n) { var s = '', big = r === 'mc' ? Math.floor(n / 10) : 0, i; for (i = 0; i < Math.min(big, 8); i++) s += A.cube('mc', 10); n = r === 'mc' ? n % 10 : n; var ones = r === 'mc' ? Math.floor(n / 5) : 0; for (i = 0; i < ones; i++) s += A.cube('mc', 5); n = r === 'mc' ? n % 5 : n; for (i = 0; i < Math.min(n, 20); i++) s += A.cube(r, r === 'mc' ? 1 : undefined); return s; }
+function pile(r, n) { var s = '', big = r === 'mc' ? Math.floor(n / 10) : 0, i; for (i = 0; i < Math.min(big, 8); i++) s += A.cube('mc', 10); n = r === 'mc' ? n % 10 : n; var ones = r === 'mc' ? Math.floor(n / 5) : 0; for (i = 0; i < ones; i++) s += A.cube('mc', 5); n = r === 'mc' ? n % 5 : n; for (i = 0; i < Math.min(n, 18); i++) s += A.cube(r, r === 'mc' ? 1 : undefined); return s; }
 // the phone's small mat: a heap that grows with the store (1, 2-3, 4-7, 8 and more), an empty place when there is nothing
 function heap(r, n) { var k = n > 7 ? 4 : n > 3 ? 3 : n > 1 ? 2 : 1, s = '', i; for (i = 0; i < k; i++) s += A.cube(r); return '<span class="heap h' + k + (n ? '' : ' none') + '">' + s + '</span>'; }
 function canGreen() { return myTurn() && P0().plant >= OH.greenCost(0) && OH.legalSpaces(0, 'greenery').length > 0; }
@@ -106,9 +108,10 @@ function myMat(v) {
     return '<button class="well ' + r + (ready ? ' ready' : '') + (UI.ring['r:' + r] ? ' chg' : '') + '" data-res="' + r + '" aria-label="' + A.RES[r].name + ' ' + W[r] + ', production ' + pr + '">' + (L.wide ? '<span class="pr">' + (r === 'mc' ? '+' + P.tr + ' ' + sgn(pr) : sgn(pr)) + '</span>' + tr + '<span class="pile">' + pile(r, W[r]) + '</span>' : '') + '<span class="n">' + (L.wide ? A.cube(r) : heap(r, W[r])) + '<span data-n="' + r + '">' + W[r] + '</span></span>' + (L.wide ? '<span class="pr" style="color:inherit">' + A.RES[r].name + '</span>' : '<span class="pr">' + (r === 'mc' ? '+' + (P.tr + pr) : sgn(pr)) + '</span>') + '</button>';
   }).join('');
 }
-function myHand() {
-  var P = P0(), h = P.hand, el = $('hand'), n = h.length, sc = el.scrollLeft;
-  el.innerHTML = h.map(function (id, i) { return A.face(C[id], { cost: OH.cardCost(0, id), cls: (myTurn() && OH.playable(0, id) ? 'can' : '') + (UI.idea === 'card:' + id ? ' ring' : '') }); }).join('') || '<div style="margin:auto;font-weight:700">No cards in hand. New ones come next generation.</div>';
+function myHand() {   // a played card leaves its place empty: the others lie still until my turn is over or cards are drawn
+  var P = P0(), G = OH.G, S = UI.places; if (!S || S.gen !== G.gen || G.turn !== 0 || P.hand.some(function (id) { return S.ids.indexOf(id) < 0; })) S = UI.places = { gen: G.gen, ids: P.hand.slice() };
+  var h = P.hand.length ? S.ids : [], el = $('hand'), n = h.length, sc = el.scrollLeft;
+  el.innerHTML = h.map(function (id) { return P.hand.indexOf(id) < 0 ? '<span class="card gap"></span>' : A.face(C[id], { cost: OH.cardCost(0, id), cls: (myTurn() && OH.playable(0, id) ? 'can' : '') + (UI.idea === 'card:' + id ? ' ring' : '') }); }).join('') || '<div style="margin:auto;font-weight:700">' + (OH.G.phase === 'setup' ? 'Your first cards come after the company.' : 'No cards in hand.' + (OHAI.left(OH.G) ? ' New ones come next generation.' : '')) + '</div>';
   if (L.wide && n) { var w = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw')), room = el.clientWidth - 20, step = Math.min(w + 10, (room - w) / Math.max(1, n - 1)); [].forEach.call(el.children, function (c, i) { if (i) c.style.marginLeft = step - w + 'px'; var m = i - (n - 1) / 2; c.style.rotate = step < w ? (m * Math.min(1.2, 9 / n)).toFixed(2) + 'deg' : '0deg'; c.style.marginBottom = (step < w ? 30 - Math.abs(m) * Math.min(3, 22 / n) : 16).toFixed(0) + 'px'; }); }
   el.scrollLeft = sc; el.classList.toggle('down', !!(OH.G.pending && OH.G.pending.p === 0 && OH.G.pending.h === 'place'));
 }
@@ -149,7 +152,7 @@ function myTurn() { var G = OH.G; return !!(UI.on && G && !UI.busy && G.phase ==
 function render(v) {
   var G = OH.G; if (!UI.on || !G) return; ['sg', 'sp'].forEach(function (i) { $(i).classList.remove('ring'); }); var s = G.pl.map(function (P, i) { return OH.score(i).total; });
   $('bar').innerHTML = '<button class="ib" id="bmenu" aria-label="Menu">' + A.gl('menu') + '</button><span id="gen">' + (L.wide ? 'Generation ' : 'Gen ') + G.gen + (G.solo ? '/14' : '') + '</span><button class="sc" id="syou" data-w="points" style="' + pc(0) + '"><small>You</small><span data-pts>' + s[0] + '</span></button>' + (G.solo || L.wide ? '' : '<button class="sc" data-w="points" style="' + pc(s.indexOf(Math.max.apply(null, s.slice(1)), 1)) + '"><small>' + (s.length > 2 ? 'Best' : 'Rival') + '</small><span>' + Math.max.apply(null, s.slice(1)) + '</span></button>');
-  var one = G.pl.length === 2; $('riv').className = one ? 'one' : 'many'; $('riv').innerHTML = G.solo ? '<div class="rm wood" style="--pc:#9a9a94"><span class="who"><b>Solo game</b><span>' + OHAI.left(G) + ' steps to go, ' + (15 - G.gen) + ' generations left</span></span></div>' : OH.others(0).map(function (p) { return rivalMat(p, one); }).join('');
+  var one = G.pl.length === 2; $('riv').className = one ? 'one' : G.pl.length === 5 ? 'many n4' : 'many'; $('riv').innerHTML = G.solo ? '<div class="rm wood" style="--pc:#9a9a94"><span class="who"><b>Solo game</b><span>' + OHAI.left(G) + ' steps to go, ' + (15 - G.gen) + ' generations left</span></span></div>' : OH.others(0).map(function (p) { return rivalMat(p, one); }).join('');
   $('map').innerHTML = mapSVG(); UI.fresh = null;
   $('rt').innerHTML = '<i class="gb temp' + (UI.ring.temp ? ' chg' : '') + '">' + A.gl('temp') + '</i>' + G.temp + '°' + (L.wide && G.temp < 8 ? '<small>to 8°</small>' : ''); $('ro').innerHTML = G.oxy + '%<i class="gb oxy' + (UI.ring.oxy ? ' chg' : '') + '">' + A.gl('oxy') + '</i>';
   $('sg').innerHTML = A.gl('cup') + '<span>' + (G.solo ? 'Points' : 'Goals') + '</span>'; $('sp').innerHTML = A.gl('special') + '<span>Projects</span>';
