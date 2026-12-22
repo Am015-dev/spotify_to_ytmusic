@@ -71,13 +71,13 @@ Things and rules: how many are in with the published number and function. A box 
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
-| eternal-decks | Base box: levels, Keys and stage B | 4 of 5 | 9 of 22 | 1 | 0 | 13 | 0 | incomplete |
-| eternal-decks | Base box: stage C | 0 of 2 | 0 of 8 | 0 | 0 | 10 | 0 | not started |
-| eternal-decks | Base box: stage D | 0 of 6 | 0 of 14 | 0 | 0 | 20 | 0 | not started |
-| eternal-decks | Base box: stage E | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
-| eternal-decks | Base box: stage F | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
-| eternal-decks | Base box: Dusk versions of A to E | 0 of 2 | 0 of 5 | 0 | 0 | 7 | 0 | not started |
-| eternal-decks | Base box: Practice, Solo, story, titles | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| eternal-decks | Base box: levels, Keys and stage B | 5 of 5 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: stage C | 2 of 2 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: stage D | 6 of 6 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: stage E | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: stage F | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: Dusk versions of A to E | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: Practice, Solo, story, titles | 2 of 3 | 2 of 4 | 0 | 0 | 3 | 0 | incomplete |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
 | final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
 | final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
@@ -230,7 +230,7 @@ Things and rules: how many are in with the published number and function. A box 
 | via-tessera | Lone rival | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
 | via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
 | via-tessera | Ships only | 0 of 4 | 0 of 5 | 0 | 0 | 9 | 0 | not started |
-| vinegrave | The base game | 15 of 22 | 115 of 126 | 15 | 3 | 0 | 0 | incomplete |
+| vinegrave | The base game | 20 of 22 | 126 of 126 | 0 | 2 | 0 | 0 | incomplete |
 | vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
 | vinegrave | Two solo add-ons: crew goals and fierce crew | 0 of 2 | 0 of 11 | 0 | 0 | 13 | 0 | not started |
