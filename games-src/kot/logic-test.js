@@ -5,7 +5,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path');
 const pre = `var ANIM=0,AIDELAY=0,DEFN=4,DEFX='base',DEFEVO=false,YA=3,YB=0,MBT=8,DEFLV='normal',LVMIX=null,DEFEX=null,Y_=false;const SAVE='x';
 const FACES=['1','2','3','E','C','H'];const MONS=[0,1,2,3,4,5,6,7,8].map(i=>({n:'M'+i}));
 function render(){};function schedule(){};function sfx(){};function snd(){};`;
-const src = pre + ['data.js', 'data2.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
+const src = pre + ['data.js', 'box-data.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
 const ctx = vm.createContext({ console, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, localStorage: { setItem() {}, getItem() { return null } }, document: { addEventListener() {} }, window: {} });
 vm.runInContext(src, ctx);
 const S = e => vm.runInContext(e, ctx);

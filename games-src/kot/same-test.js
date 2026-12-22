@@ -10,7 +10,7 @@ function eng(files, read) {
   vm.runInContext(pre + files.map(read).join('\n') + '\nfunction schedule(){};aiWait=()=>false;', ctx); return { Q, S: x => vm.runInContext(x, ctx) };
 }
 const old = eng(['data.js', 'engine.js', 'exp.js', 'ai.js'], f => cp.execSync(`git show ${BASE}:./${f}`, { cwd: __dirname, maxBuffer: 1e8 }).toString());
-const now = eng(['data.js', 'data2.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'], f => fs.readFileSync(path.join(__dirname, f), 'utf8'));
+const now = eng(['data.js', 'box-data.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'], f => fs.readFileSync(path.join(__dirname, f), 'utf8'));
 function play(e, g) {
   e.Q.length = 0; const n = 2 + g % 5;
   e.S(`UI.n=${n};UI.ex={};UI.evo=false;UI.xp='base';UI.lvl='${g % 6 === 5 && n < 4 ? 'hard' : g % 3 ? 'normal' : 'easy'}';setSeed(${3000 + g});newGame('ai')`);

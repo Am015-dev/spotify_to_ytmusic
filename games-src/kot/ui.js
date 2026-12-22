@@ -110,10 +110,12 @@ function renderScore(){const el=document.getElementById('score');if(!G){el.inner
 let TITLE_READY=false;
 function renderModal(){const m=document.getElementById('modal');
   if(NET.on&&NET.inLobby){m.classList.remove('hidden');m.innerHTML=lobbyHTML();return}
-  if(UI.info){if(!TITLE_READY){m.classList.add('hidden');m.innerHTML='';return}m.classList.remove('hidden');m.innerHTML=startScreen();return}
+  if(UI.info){if(!TITLE_READY){m.classList.add('hidden');m.innerHTML='';return}const D=m.querySelector('.dlg.start'),at=[m.scrollTop,D?D.scrollTop:0];m.classList.remove('hidden');m.innerHTML=startScreen();if(D){m.scrollTop=at[0];m.querySelector('.dlg.start').scrollTop=at[1]}return}   // a tap on a switch draws the card again: stay where the person was
   renderChoice(!(UI.stats&&G&&G.winner));
   if(UI.stats&&G&&G.winner){m.classList.remove('hidden');m.innerHTML=statsHTML();return}
   m.classList.add('hidden');m.innerHTML=''}
+/* Options stay open while their switches are tapped */
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.custom'))UI.custOpen=e.target.open},true);
 // in-game questions live in the dock (never over the arena)
 function renderChoice(on){const el=document.getElementById('choice'),dk=document.querySelector('.gx-dock');
   if(on&&UI.intro&&G&&!UI.info&&!NET.on){el.classList.remove('hidden');if(dk)dk.classList.add('choosing');el.setAttribute('aria-label','The story so far');el.innerHTML=introHTML();UI.choiceShown='intro';if(window.GX&&GX.app)GX.showDock();return}

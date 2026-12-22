@@ -4,7 +4,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path');
 const pre = `var ANIM=0,AIDELAY=0,DEFN=4,DEFX='base',DEFEVO=false,YA=3,YB=0,MBT=8,DEFLV='normal',LVMIX=null,DEFEX=null;const SAVE='x';
 const FACES=['1','2','3','E','C','H'];const MONS=[0,1,2,3,4,5,6,7,8].map(i=>({n:'M'+i}));function render(){};function schedule(){};function sfx(){};function snd(){};`;
 const ctx = vm.createContext({ console, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, localStorage: { setItem() {}, getItem() { return null; } }, document: { addEventListener() {}, getElementById: () => null }, window: {} });
-vm.runInContext(pre + ['data.js', 'data2.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') +
+vm.runInContext(pre + ['data.js', 'box-data.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') +
   `;var ANS={},ASKED=[];ask=function(i,title,text,options,aiPick,cb){if(!options.length){cb(null);return}ASKED.push({i,title,text,ks:options.map(o=>o.k)});let k;for(const t in ANS)if(title.includes(t)){k=ANS[t];if(Array.isArray(k))k=k.length>1?k.shift():k[0]}
     if(typeof k==='function')k=k(i,options);if(k===undefined)k=/Stay or yield/.test(title)?'stay':options.some(o=>o.k==='n')?'n':aiPick();if(!options.some(o=>o.k===k))k=options[0].k;cb(k)};`, ctx);
 const S = e => vm.runInContext(e, ctx), J = JSON.stringify;
