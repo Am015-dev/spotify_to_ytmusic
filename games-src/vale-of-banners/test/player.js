@@ -1,5 +1,5 @@
 // A player for the page: touches only what a person can touch. step(page, tap) makes ONE touch and says which; policy 'hint' follows the bulb's move,
-// 'lit' touches the first lit thing. Used by table-test.js, smoke.js and story-test.js.
+// 'lit' touches the first lit thing. Used by table-test.js, smoke.js and journey-test.js.
 exports.where = page => page.evaluate(() => ({ rs: !document.getElementById('rs').hidden, tv: !document.getElementById('tv').hidden, over: !!(G && G.over), busy: UI.busy, gated: document.body.classList.contains('gated'), mine: !!G && myTurn() }));
 exports.step = async (page, tap, policy) => {
   const st = await exports.where(page); if (st.rs) return 'result';

@@ -242,9 +242,9 @@ function goOn() {
 // ---------------------------------------------------------------- the rival plays on the table: point, move, say it, let it rest. A tap hurries it.
 const PACE = { calm: 1, fast: .45, wait: 1 };
 const beatMs = ms => UI.fast || UI.skip ? 0 : Math.round(ms * (PACE[UI.prefs.pace || 'calm'] || 1) * (UI.scale || 1));
-function wait(ms, fn) { clearTimeout(wait.t); wait.fn = fn; wait.t = setTimeout(() => { wait.fn = null; fn(); }, UI.fast ? 0 : ms); }
+function wait(ms, fn) { clearTimeout(wait.t); wait.fn = fn; wait.t = setTimeout(function go() { if (window.GXR && GXR.isOpen()) { wait.t = setTimeout(go, 300); return; } wait.fn = null; fn(); }, UI.fast ? 0 : ms); }
 function hurry() { const f = wait.fn; if (!f) return; wait.fn = null; clearTimeout(wait.t); f(); }
-document.addEventListener('pointerdown', e => { if (!G || !wait.fn || !UI.busy || !$('#fx').hidden || !UI.rivalOn || (e.target.closest && e.target.closest('.gx-drawer,.gx-scrim,.gx-bar,.ov,#slip,#pacts'))) return; UI.held = false; hurry(); }, true);
+document.addEventListener('pointerdown', e => { if (!G || !wait.fn || !UI.busy || !$('#fx').hidden || !UI.rivalOn || (e.target.closest && e.target.closest('.gx-drawer,.gx-scrim,.gx-bar,.ov,.gxr,#slip,#pacts'))) return; UI.held = false; hurry(); }, true);
 const rivalPick = g => VAI.choose(g, g.p[VG.actor(g)].ai || 'normal') || VG.moves(g).find(x => x.t === 'pass');
 // I have passed: how many moves are still to come this round? They are shown together in at most 10 seconds
 const isMain = m => !m.free && m.t !== 'ans';
