@@ -28,20 +28,20 @@ function campStart(def) {
   try { toast(def.goal.text.length > 70 ? def.goal.text.slice(0, 67) + '...' : def.goal.text); } catch (e) { }
 }
 function campFinish() { try { GXC.finish(G); } catch (e) { console.error(e); } }
-function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); if (typeof storyGate === 'function' && storyGate()) return; GXC.open(); }
+function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); GXC.open(); }
 function campOn() { return !!(UI.camp && typeof GXC !== 'undefined' && GXC.active()); }
 { const _ng = newGame; newGame = function (mode, o) { if (!(o && o.camp)) UI.camp = null; return _ng.apply(this, arguments); }; }
 function campLine() {
   try {
-    if (typeof GXC === 'undefined' || !window.CAMPAIGN) return 'Learn to fly, then four bosses';
+    if (typeof GXC === 'undefined' || !window.CAMPAIGN) return 'Fifteen airports, four bosses';
     const p = GXC.progress(), ch = window.CAMPAIGN.chapters, n = ch.filter(c => p.ch[c.id] && p.ch[c.id].beaten).length;
-    return n ? n + ' of ' + ch.length + ' airports done' : 'Learn to fly, then four bosses';
-  } catch (e) { return 'Learn to fly, then four bosses'; }
+    return n ? n + ' of ' + ch.length + ' airports done' : 'Fifteen airports, four bosses';
+  } catch (e) { return 'Fifteen airports, four bosses'; }
 }
 function campInit() {
   if (typeof GXC === 'undefined' || !window.CAMPAIGN) return;
   GXC.init({
-    game: 'approach', artBase: 'media/', headButtons: () => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'Tutorial'; b.setAttribute('aria-label', 'Replay the tutorial'); b.addEventListener('click', () => { GXC.close(); tutStart(); }); return [b]; }, data: window.CAMPAIGN, startChapter: campStart, isWon: g => campWon(g), metrics: campMetrics,
+    game: 'approach', artBase: 'media/', headButtons: () => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'First flight'; b.setAttribute('aria-label', 'Play the first flight'); b.addEventListener('click', () => { GXC.close(); tutStart(); }); return [b]; }, data: window.CAMPAIGN, startChapter: campStart, isWon: g => campWon(g), metrics: campMetrics,
     onExit: () => { UI.camp = null; showStart(); },
     scores: g => [campWon(g) ? 1 : 0, 0], seats: () => CAMP_SEATS()
   });

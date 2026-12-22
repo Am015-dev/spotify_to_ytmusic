@@ -14,16 +14,17 @@ function renderStart() {
 }
 // a first-time Play goes straight to chapter 1 of the flight school; everybody else picks a flight
 function playNow() { newGame('vs'); }   // R3: a quick game is a real flight (Goal card first); the ladder lives in Story
-// the kit's menu button as an element (title, setup and in-game menu)
-function tutEl(cls) { const w = document.createElement('div'); w.innerHTML = typeof tutBtn === 'function' ? tutBtn(cls) : ''; const b = w.firstChild; if (b && b.setAttribute) b.setAttribute('data-a', 'offeryes'); return b; }   // data-a: the Learn hook test drivers look for (no game action of its own)
+// the button that starts the first flight (title, setup and in-game menu)
+function tutEl(cls) { return h('button.' + cls, { type: 'button', 'data-a': 'offeryes' }, h('b', 'Play a first flight'), h('span', 'Four rounds, learn as you play')); }
 // tall phone: the painted portrait title (media/title-phone.webp); the landscape art stays the fallback
 function ttlSrc(land) { try { return matchMedia('(max-aspect-ratio:4/5)').matches ? 'media/title-phone.webp' : land; } catch (e) { return land; } }
 function ttlImg(land) { const im = h('img.ttl-bg', { src: ttlSrc(land), alt: '' }); im.addEventListener('error', () => { if (im.src.indexOf('title-phone') > -1) im.src = land; }); return im; }
 function titleEl() {
-  const bg = ART.title ? ttlImg(ART.title) : h('div.ttl-bg.ttl-plain'), sv = hasSave(), tutNew = typeof GXT !== 'undefined' && !GXT.isDone('final-approach');   // a new player sees "New here? Learn in 5 minutes" first, above Play
+  const bg = ART.title ? ttlImg(ART.title) : h('div.ttl-bg.ttl-plain'), sv = hasSave(), done = flown(), camp = !!window.CAMPAIGN && typeof campLine === 'function';   // the amber button: the first flight until it was landed once, then the full flight
   return h('div.ttl', bg, h('div.ttl-in', h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Final Approach')), h('p.tag', 'Two seats. Eight dice. One runway.'),
-    h('div.tbtns', tutNew ? tutEl('ttut') : null, h('button.tbtn.go.story', { 'data-a': window.CAMPAIGN && typeof campLine === 'function' ? 'camp' : 'play', type: 'button' }, h('b', 'Play'), typeof campLine === 'function' && window.CAMPAIGN ? h('span', campLine()) : null),
-      h('div.qrow', { role: 'group', 'aria-label': 'Quick game' }, h('span.qlbl', 'Quick game'), h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Computer'), h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'), sv ? h('button.qseg', { 'data-a': 'loadsave', type: 'button' }, 'Resume') : null), tutNew ? null : tutEl('ttut'))));
+    h('div.tbtns', tutEl('tbtn' + (done ? '' : '.go')), h('button.tbtn' + (done ? '.go' : ''), { 'data-a': 'play', type: 'button' }, h('b', 'Play the full flight'), h('span', 'Seven rounds with Ravi')),
+      camp ? h('button.tbtn', { 'data-a': 'camp', type: 'button' }, h('b', 'Story'), h('span', campLine())) : null,
+      h('div.qrow', h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'), sv ? h('button.qseg', { 'data-a': 'loadsave', type: 'button' }, 'Resume') : null))));
 }
 function roleCard(s) {
   const o = optObj(), c = D.crew[s], on = o.role === s;
@@ -45,7 +46,7 @@ function setupEl() {
     h('div.rolegrid', roleCard(0), roleCard(1)),
     h('div.seg', h('span.lbl', 'Computer crewmate'), ['easy', 'normal', 'hard'].map(v => h('button.chipb' + (o.level === v ? '.on' : ''), { 'data-a': 'level', 'data-v': v, type: 'button', 'aria-pressed': o.level === v ? 'true' : 'false' }, v))),
     scn, ab, ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
-  const go = h('div.sgo', tutEl('sbtn' + (firstTime() ? ' big' : '')), h('button.sbtn.big', { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the flight'), h('span', D.airports[sc.ap].name + ': you as ' + D.crew[o.role].role + ' with a computer ' + D.crew[1 - o.role].role.toLowerCase())),
+  const go = h('div.sgo', tutEl('sbtn'), h('button.sbtn.big', { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the flight'), h('span', D.airports[sc.ap].name + ': you as ' + D.crew[o.role].role + ' with a computer ' + D.crew[1 - o.role].role.toLowerCase())),
     h('div.sgrid3', h('button.sbtn', { 'data-start': 'guided', 'data-a': 'guided', type: 'button' }, h('b', 'Flight school'), h('span', 'learn one control at a time')), h('button.sbtn', { 'data-start': 'hot', 'data-a': 'start', 'data-m': 'hot', type: 'button' }, h('b', 'Hot-seat'), h('span', 'two people, one device')), h('button.sbtn', { 'data-start': 'ai', 'data-a': 'start', 'data-m': 'watch', type: 'button' }, h('b', 'Watch'), h('span', 'a computer crew flies it'))));
   return h('div.setup.scard', head, ph ? sum : h('p.ssub', 'Pick an airport, your seat and how sharp the computer crewmate is. New to the game? Start with flight school.'), cfg, go);
 }
@@ -79,7 +80,7 @@ document.addEventListener('click', ev => {
     case 'rsclose': closeRS(); break;
     case 'again': { const c = UI.cfg || {}; const m = UI.mode, off = UI.coach && UI.coach.level === 'off'; closeRS(); if (m === 'net') { netStart(); break; } newGame(m === 'guided' ? 'vs' : m, { scenario: c.scenario, role: c.role, level: c.level, abil: c.abil, tipsOff: off }); break; }
     case 'nextsc': { const c = UI.cfg || {}, i = D.scenarios.findIndex(s => s.id === c.scenario), n = D.scenarios[(i + 1) % D.scenarios.length]; closeRS(); const m = UI.mode === 'guided' ? 'vs' : UI.mode; UI.opt = Object.assign({}, UI.opt, { scenario: n.id, abil: [] }); newGame(m, { scenario: n.id, role: c.role, level: c.level, abil: [] }); break; }
-    case 'play': if (firstTime() && typeof GXT !== 'undefined') { tutOffer(); break; } playNow(); break;
+    case 'play': playNow(); break;
     case 'camp': campOpen(); break;
     case 'goalopen': GX.show('crewd'); break;
     case 'online': UI.sv = 'online'; UI.onl = true; renderStart(); break;
@@ -116,7 +117,7 @@ function applyPhone() {
   let ph = short <= 500 || (window.matchMedia && matchMedia('(pointer:coarse)').matches && short <= 600);
   if (q) ph = q[1] === '1';
   const r = document.documentElement.classList, was = r.contains('ph');
-  r.toggle('ph', ph); document.documentElement.style.setProperty('--dockh', (ph && w < hh ? (hh < 650 ? 132 : 136) : Math.max(172, Math.min(212, Math.round(hh * .25)))) + 'px'); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
+  r.toggle('ph', ph); document.documentElement.style.setProperty('--dockh', (ph && w < hh ? 158 : Math.max(172, Math.min(212, Math.round(hh * .25)))) + 'px'); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
   if (was !== ph) { if (G && UI.started) render(); const st = $('#start'); if (st && !st.hidden && !(typeof NET !== 'undefined' && NET.on) && UI.sv === 'setup') renderStart(); }
 }
 let rzT = 0;

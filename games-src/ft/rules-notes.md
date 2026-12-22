@@ -87,4 +87,6 @@ Implemented exactly as the rulebook describes. Details:
 - **gauntlet.js** (computer vs computer): 0 errors and 0 stalls with 2, 3, 4 and 5 players and with every expansion.
 - **cover.js:** 40 games mixing AI and random play. Every djinn power and passive, item, cutpurse, tile action and question kind fires, with invariants checked after every move: 0 failures.
 - **sweep.js:** plays whole games through the page by touching only what is lit, on 402x724, 375x667, 1366x768 and 2048x1085, with Learn, journey stops, every expansion and 2 to 5 players. It fails on dead touches, hidden parts, cut text, small text, wrong totals, a walk that gives other points than it promised, and windows that do not lead back to the same game.
+- **walks-test.js:** every tile that is lit offers a walk, and every planned walk is legal to its end.
+- **online-test.js:** two pages in one game over a local relay end with the same table.
 - **rotate-test.js:** the same checks after turning and resizing in the middle of a game.

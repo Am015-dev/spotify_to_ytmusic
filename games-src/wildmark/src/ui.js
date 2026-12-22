@@ -670,27 +670,22 @@ function showTitle() {
   }
   var p = window.GXC ? GXC.progress() : null, n = p && window.CAMPAIGN ? CAMPAIGN.chapters.filter(function (x) { return p.ch[x.id] && p.ch[x.id].beaten; }).length : 0;
   var tb = c.opp + c.humans < 2 ? 1 : c.opp + c.humans;   // "Table for": 1 = solo, 2-4 = you + rivals
-  st.innerHTML = '<div class="tcard"><div class="tban" data-art="title-bg">' + TITLE_SCENE + '</div><div class="ttop"><div class="tlogo" data-art="icon-logo" aria-hidden="true"><span class="crest">' + mkTok('elk') + '</span></div><div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p></div></div>' +
+  var rv = tb === 1 ? 'solo' : (tb - 1) + ' ' + c.ai + ' rival' + (tb > 2 ? 's' : '');
+  st.innerHTML = '<div class="tcard"><div class="tban">' + titleTiles() + '</div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p>' +
     '<div class="tbot">' +
-    (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
     (sv ? '<button type="button" class="ab wide tres" id="resumeB">Resume game</button>' : '') +
     '<button type="button" class="big" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + '</small></button>' +
-    '<div class="tsize" role="group" aria-label="Table size"><span>Table for</span>' + [1, 2, 3, 4].map(function (k) { return '<button type="button" class="tsz' + (k === tb ? ' on' : '') + '" data-n="' + k + '" aria-pressed="' + (k === tb) + '">' + (k === 1 ? 'Solo' : k) + '</button>'; }).join('') + '</div>' +
-    '<div class="trow"><button type="button" class="ab" id="quickB">More options</button><button type="button" class="ab tstory" id="storyB">Story<small>' + (n ? n + '/' + CAMPAIGN.chapters.length + ' regions' : 'Ten chapters') + '</small></button><button type="button" class="ab" id="howB">How to play</button></div></div></div>'; artApply(st);
+    (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
+    '<div class="trow"><button type="button" class="ab tstory" id="storyB">Story<small>' + (n ? n + '/' + CAMPAIGN.chapters.length + ' regions' : 'Ten chapters') + '</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
+    '<button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button></div></div>';
 }
-// code-drawn title scene (shown under the painted title picture; it is the whole scene when no picture exists): dusk valley, river, pines, a hawk
-var TITLE_SCENE = '<svg class="tscene" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
-  '<linearGradient id="tsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b5a"/><stop offset=".45" stop-color="#c9875a"/><stop offset=".62" stop-color="#f1c27a"/></linearGradient>' +
-  '<linearGradient id="trv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#5f9bb8"/></linearGradient></defs>' +
-  '<rect width="390" height="760" fill="url(#tsk)"/><circle cx="270" cy="300" r="46" fill="#fbe2a6" opacity=".9"/>' +
-  '<path d="M0 360 L60 290 L110 330 L170 250 L230 320 L290 270 L350 330 L390 300 V760 H0Z" fill="#6c6f8a"/>' +
-  '<path d="M0 400 L70 350 L140 390 L210 340 L280 395 L340 360 L390 380 V760 H0Z" fill="#4f6a5e"/>' +
-  '<path d="M0 470 Q100 420 200 455 T390 440 V760 H0Z" fill="#3c5a40"/>' +
-  '<path d="M180 455 Q215 520 160 580 Q100 650 190 760 H250 Q170 650 230 585 Q285 520 215 455Z" fill="url(#trv)" opacity=".85"/>' +
-  '<path d="M0 560 Q120 520 170 560 L150 760 H0Z M390 540 Q300 520 250 570 L270 760 H390Z" fill="#2c4a31"/>' +
-  [[30, 520, 1.3], [62, 540, 1], [330, 505, 1.4], [362, 530, 1.1], [300, 545, .9], [95, 575, .8]].map(function (t) { return '<g transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')"><path d="M0 -60 L18 -18 H8 L24 12 H-24 L-8 -18 H-18Z" fill="#1d3523"/><rect x="-3" y="12" width="6" height="10" fill="#3a2a1a"/></g>'; }).join('') +
-  '<path d="M120 200 q10 -8 20 0 q10 -8 20 0" fill="none" stroke="#2a2a30" stroke-width="3" stroke-linecap="round"/>' +
-  '<rect width="390" height="760" fill="url(#tsk)" opacity="0" /></svg>';
+// the title shows the game's own pieces: a few land tiles with their animals, on the wooden table
+function titleTiles() {
+  var w = SZ * SQ3, at = function (t, a, tok, col, row, i) { return tileSvg({ t: t, a: a, key: t.length === 1 }, col * w + row * w / 2, row * SZ * 1.5, SZ - 1, i, { tok: tok }); };
+  return '<svg viewBox="' + (-w) + ' ' + (-SZ - 4) + ' ' + 4 * w + ' ' + (SZ * 3.5 + 12) + '" role="img" aria-label="Land tiles with a bear, a salmon, a hawk, an elk and a fox">' + terrainDefs() +
+    at(['forest'], ['bear'], 'bear', 0, 0, 0) + at(['river', 'meadow'], ['salmon'], 'salmon', 1, 0, 1) + at(['peak'], ['hawk'], 'hawk', 2, 0, 0) +
+    at(['meadow', 'marsh'], ['fox'], 'fox', 0, 1, 2) + at(['forest', 'river'], ['elk'], 'elk', 1, 1, 4) + '</svg>';
+}
 function setupSum(c) { return (c.cards === 'mix' ? 'Variant cards B-D. ' : '') + (c.opp === 0 && c.humans === 1 ? 'Solo: 20 turns, beat your best score.' : (c.humans > 1 ? c.humans + ' players on this device' : 'You') + (c.opp ? ' vs ' + c.opp + ' ' + c.ai + ' rival' + (c.opp > 1 ? 's' : '') : '') + ', 20 turns each.'); }
 // ---------------------------------------------------------------- events
 document.addEventListener('click', function (e) {
@@ -700,7 +695,6 @@ document.addEventListener('click', function (e) {
   if (t.classList.contains('mk')) return onMarket('k', +t.dataset.i);
   if (t.classList.contains('rot') && t.parentNode.classList.contains('rots')) return setRot(+t.dataset.rot);
   if (t.classList.contains('sg')) { var k = t.parentNode.dataset.k, v = t.dataset.v; UI.setup[k] = k === 'ai' || k === 'cards' ? v : +v; if (UI.setup.humans + UI.setup.opp > 4) UI.setup.opp = 4 - UI.setup.humans; if (UI.setup.humans + UI.setup.opp < 1) UI.setup.opp = 0; showTitle(); return; }
-  if (t.classList.contains('tsz')) { UI.setup.opp = +t.dataset.n - 1; UI.setup.humans = 1; showTitle(); return; }
   if (t.classList.contains('ea')) { panTo(t.dataset.c); return; }
   if (t.classList.contains('cc')) { cardWhy(t.getAttribute('data-card')); return; }
   if (t.classList.contains('seat') || t.classList.contains('rv1')) { UI.view = +t.dataset.seat; render(); fitView(false, true); return; }

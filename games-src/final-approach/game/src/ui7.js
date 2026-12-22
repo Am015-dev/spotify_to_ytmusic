@@ -32,10 +32,10 @@ async function pxInit() {
     PX.L = { bg: C(), win: C(), plane: C(), well: C(), mark: C(), dice: C(), fx: C(), end: C() };
     PX.pm = new PIXI.Graphics(); st.addChild(PX.pm); PX.L.plane.mask = PX.pm;
     for (const k of ['bg', 'win', 'plane', 'well', 'mark', 'dice', 'fx', 'end']) st.addChild(PX.L[k]);
-    PX.bgS = new PIXI.Sprite(PX.tex.plate); PX.L.bg.addChild(PX.bgS);
+    PX.bgS = new PIXI.Sprite(PX.tex.plate); PX.cards = new PIXI.Graphics(); PX.L.bg.addChild(PX.bgS, PX.cards);
     PX.on = true; PX.ready = true; document.documentElement.classList.add('fapx');
     if (window.ResizeObserver) new ResizeObserver(() => { pxResize(); }).observe(bd);
-    pxResize(); pxLoop();
+    pxResize(true); pxLoop();   // forced: the size was already known before the plate existed
     return true;
   } catch (e) { console.warn('painted panel off:', e); pxOff(String(e && e.message || e)); return false; }
 }
@@ -129,6 +129,7 @@ function pxSync() {
   // traffic-die icons on the approach strip (the DOM keeps the "×n" count)
   pz.querySelectorAll('.sp .tfd').forEach((e, i) => { const r = pxRect(e), sz = Math.max(14, Math.min(22, r.h + 2)); const o = pxObj('tf:' + i, 'tok', () => { const sp = new PIXI.Sprite(tx('dice:k5')); sp.anchor.set(.5); PX.L.plane.addChild(sp); return { c: sp, s0: sp, x: 0, y: 0, a: 1, s: 1, rot: 0 }; }); o.tx = r.x + r.w / 2; o.ty = r.y + r.h / 2; o.size = sz; if (o.fresh) { o.x = o.tx; o.y = o.ty; } });
   if (youEl) { const r = pxRect(youEl), sz = Math.min(r.w * .9, 58), cx = r.x + r.w / 2, cy = r.y + r.h * .5; const o = pxObj('you', 'tok', () => { const s = new PIXI.Sprite(tx('tokens:you')); s.anchor.set(.5); PX.L.plane.addChild(s); return { c: s, s0: s, x: cx, y: cy, size: sz, a: 1, s: 1, rot: 0 }; }); o.tx = cx; o.ty = cy; o.size = sz; if (o.fresh) { o.x = cx; o.y = cy; } o.bob = 1; o.rot = G.pl.axis * 10 * Math.PI / 180 * (youEl.closest('.scene') ? 0 : 1); }
+  pxCards(pz);
   // wells under every slot, gold ring on the legal ones, switches
   const slotDice = [];
   pz.querySelectorAll('.slot').forEach(b => {
@@ -173,6 +174,9 @@ function pxSync() {
     pxKill(k, o); }
   PX.dirty = true;
 }
+// the grounds of the titled groups (same colours as .grp in skin.css)
+const PXCARD = { m: [0x34424e, .94, 0xf2b92c, 3], p: [0x10243e, .88, 0x2f6fd0, 2], c: [0x301f10, .88, 0xc8650f, 2], n: [0x0d1b26, .86, 0x56697a, 2] };
+function pxCards(pz) { const g = PX.cards; g.clear(); pz.querySelectorAll('.grp').forEach(e => { const r = pxRect(e), c = PXCARD['mpcn'.split('').find(x => e.classList.contains(x))]; g.roundRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, 12).fill({ color: c[0], alpha: c[1] }).stroke({ color: c[2], width: c[3] }); }); }
 function pxKill(k, o) { try { o.c.destroy({ children: true }); } catch (e) { } if (o.fr && o.fr !== o.c) try { o.fr.destroy(); } catch (e) { } PX.tw = PX.tw.filter(t => t.o !== o); PX.objs.delete(k); }
 // ---- the loop ----
 function pxLoop() {
