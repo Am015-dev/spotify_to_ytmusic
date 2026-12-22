@@ -63,7 +63,8 @@ T2.KINDS = ['army', 'raise', 'nation', 'hero', 'call'];
 T2.kindOf = function (m) { return { cmove: 'relic', chide: 'relic', csep: 'hero', charmove: 'hero', nzmove: 'hero', amove: 'army', lmove: 'army', attack: 'army', lattack: 'army', sortie: 'army', dip: 'nation', recruit: 'raise', minion: 'call', hero: 'call', draw: 'draw', card: 'card' }[m.a] || 'skip'; };
 T2.auto = function () { return !!(window.PH && PH.on && !SIMPLE.cur && !SIMPLE.pending && (G.pend || G.phase === 'act')); };   // my order runs through a step that has only one answer: nothing to tap
 T2.capOf = function (n) { return TB.cap ? TB.cap(n) : null; };
-T2.addR = function (tg, rid, m, kind) { if (!rid || !REG[rid]) return; (tg.r[rid] = tg.r[rid] || []).push({ m: m, kind: kind || 'go' }); };
+T2.addR = function (tg, rid, m, kind) { if (!rid || !REG[rid]) return; (tg.r[rid] = tg.r[rid] || []).push({ m: m, kind: kind || 'go', k: m.t === 'die' ? T2.kindOf(m) : '' }); };
+T2.all = function () { return !!(window.TN && TN.on()); };   // the full game: everything a die can do is lit at once (turn.js)
 T2.targets = function () {
   var tg = { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [], n: 0 }, me = T2.me();
   if (!G || G.win) return tg;
@@ -90,27 +91,28 @@ T2.targets = function () {
   var f = G.dice[me][T2.sel], idx = [];
   G.dice[me].forEach(function (x, i) { if (x === f && !G.used[me][i]) idx.push(i); });
   var dm = ms.filter(function (m) { return m.t === 'die' && idx.indexOf(m.i) >= 0 && T2.inPlayMove(m); });
-  if (f === 'W') {   // the Any die: first which face it is, then what that face does
+  if (f === 'W' && T2.all()) { var same = {}; dm = dm.filter(function (m) { var k = sJ(Object.assign({}, m, { i: 0, as: 0 })); return same[k] ? false : same[k] = 1; }); }
+  else if (f === 'W') {   // the Any die: first which face it is, then what that face does
     tg.faces = ['C', 'A', 'M', 'E'].filter(function (x) { return dm.some(function (m) { return m.as === x && m.a !== 'skip'; }); });
     if (dm.some(function (m) { return m.a === 'hero'; })) tg.faces.push('W');
     if (!T2.as) { dm.forEach(function (m) { if (m.a === 'skip') tg.dish = { m: m }; }); return tg; }
     dm = dm.filter(function (m) { return m.a === 'skip' || (T2.as === 'W' ? m.a === 'hero' : m.as === T2.as); });
   }
   tg.kinds = T2.KINDS.filter(function (k) { return dm.some(function (m) { return T2.kindOf(m) === k; }); });   // one kind of thing is lit at a time, so a tap can only mean one thing
-  tg.kind = tg.kinds.indexOf(T2.kind) >= 0 ? T2.kind : tg.kinds[0]; dm = dm.filter(function (m) { var k = T2.kindOf(m); return T2.KINDS.indexOf(k) < 0 || k === tg.kind; });
+  if (T2.all()) tg.kinds = []; else { tg.kind = tg.kinds.indexOf(T2.kind) >= 0 ? T2.kind : tg.kinds[0]; dm = dm.filter(function (m) { var k = T2.kindOf(m); return T2.KINDS.indexOf(k) < 0 || k === tg.kind; }); }
   var seenI = {}; dm = dm.filter(function (m) { var k = sJ(Object.assign({}, m, { i: 0 })); if (seenI[k]) return false; seenI[k] = 1; return true; });   // same face, same use: one target
   if (T2.from) return T2.armyTg(tg, dm, T2.from);
   dm.forEach(function (m) {
     var a = m.a;
     if (a === 'cmove' || a === 'chide') tg.relic = { m: m };
-    else if (a === 'csep') { tg.sep = { m: m }; T2.addR(tg, G.F.loc, m, 'hero'); }
+    else if (a === 'csep') { tg.sep = { m: m }; if (!T2.all()) T2.addR(tg, G.F.loc, m, 'hero'); }
     else if (a === 'charmove') { var hc = COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })[0]; if (hc) T2.addR(tg, G.C[hc], m, 'hero'); }
     else if (a === 'nzmove') { var rl = riderList(G)[0]; if (rl) T2.addR(tg, rl.indexOf('c:') === 0 ? G.C[rl.slice(2)] : rl, m, 'hero'); }
     else if (a === 'amove') armiesOf(G, me).forEach(function (r) { if (moveArmyTargets(G, me, r).length) T2.addR(tg, r, m, 'from'); });
     else if (a === 'lmove' || a === 'lattack' || a === 'attack') T2.addR(tg, m.from, m, 'from');
     else if (a === 'sortie') T2.addR(tg, m.from, m, 'atk');
     else if (a === 'dip') { tg.nat[m.n] = { m: m }; if (!T2.has('nations')) T2.addR(tg, T2.capOf(m.n), m, 'nat'); }
-    else if (a === 'recruit') recruitSpots(G, me, 'r').concat(recruitSpots(G, me, 'e'), recruitSpots(G, me, 'l')).forEach(function (r) { if (!tg.r[r]) T2.addR(tg, r, m, 'rec'); });
+    else if (a === 'recruit') recruitSpots(G, me, 'r').concat(recruitSpots(G, me, 'e'), recruitSpots(G, me, 'l')).forEach(function (r) { if (!(tg.r[r] || []).some(function (x) { return x.kind === 'rec'; })) T2.addR(tg, r, m, 'rec'); });
     else if (a === 'hero' || a === 'minion') T2.addR(tg, m.to, m, 'hero');
     else if (a === 'draw') tg.deck[m.d.slice(1)] = { m: m };
     else if (a === 'card') tg.card[m.c] = { m: m };
@@ -194,6 +196,7 @@ T2.play = function (m, intent) {
   SIMPLE.choose({ m: m });
 };
 T2.tapRegion = function (rid) {
+  var tn = window.TN && TN.tap(rid); if (tn) return true;
   var tg = T2.tg || { r: {} }, acts = tg.r[rid];
   if (!acts || !acts.length) {
     if (tg.relic && G.F && G.F.road < 0 && rid === G.F.loc) { T2.play(tg.relic.m); return true; }   // a tap beside the lit relic, on its own region, is a tap on the relic
@@ -851,10 +854,11 @@ T2.wire = function () {
   MV.onTap = function (kind, rid, extra, ev, under) {
     if (!T2.active()) return mt(kind, rid, extra, ev, under);
     if (kind === 'goal') { if (T2.tapRegion(rid)) return; T2.sfx('card'); T2.scenZoom(); return; }
-    if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic) { T2.play(T2.tg.relic.m); return; }
+    if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic && !T2.all()) { T2.play(T2.tg.relic.m); return; }
+    if (kind === 'co' && T2.all() && TN.free() && !(T2.from && T2.tg.r[rid]) && TN.relic()) return;
     if (kind === 'co' && T2.tg && T2.tg.r[rid]) { T2.tapRegion(rid); return; }
-    var r = kind === 'k' ? null : rid;
-    var lit = T2.tg && T2.tg.r || {}; if (under && under !== r && lit[under] && !lit[r] && !(T2.tg.relic && r === G.F.loc) && T2.tapRegion(under)) return;   // a figure that leans over a lit neighbour never swallows the tap
+    var r = kind === 'k' ? null : rid, lit = T2.tg && T2.tg.r || {};
+    if (T2.all() && T2.myTurn() && !(r && lit[r])) { var bl = [under].concat((MV.alts || []).map(function (v) { return v[0] === 'k' ? null : v[1]; })).filter(function (x) { return x && lit[x]; })[0]; if (bl && T2.tapRegion(bl)) return; }   // a lit place under my finger goes before the unlit piece that covers it
     if (r && T2.tapRegion(r)) return;
     if (under && under !== r && T2.tapRegion(under)) return;
     if (document.querySelector('#t2bt.on')) return;
