@@ -2,7 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
-| 22 Dec 18:05 | sunglaze, all checks on (owner: "Screens good, publish") | published, 19/19 |
+| 22 Dec 17:59 | sunglaze, all checks on (owner: "Screens good, publish") | published, 19/19 |
 | 22 Dec 17:50 | meadowfold sunglaze, all checks on | meadowfold published 11/11; sunglaze stopped: its approved pictures had been recorded without paintings by our own tool, repaired and recorded again |
 | 22 Dec 16:50 | meadowfold sunglaze, all checks on (owner: "Publish both games") | allowed to run; stopped by our own picture check, nothing published: Meadowfold 8 of 11 (no approved picture on file), Sunglaze 17 of 19 (screens differ from the old approved pictures) |
 | 19 Dec 15:35 | 23 games at once, all checks on | refused: destructive or unwanted actions |

@@ -1,0 +1,15 @@
+{
+"phone": {
+"look": [],
+"axe": [],
+"axe_pages": [
+"menu-phone.json",
+"mf-animal-phone.json",
+"mf-board-phone.json",
+"mf-place-phone.json",
+"mf-rival-phone.json",
+"mf-stack-phone.json",
+"mf-zoom-phone.json"
+]
+}
+}

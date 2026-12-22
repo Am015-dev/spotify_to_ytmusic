@@ -51,7 +51,7 @@
     G.figs.filter(function (f) { return f.kind === 'hero'; }).forEach(function (f, i) { L.appendChild(heroSheet(f, i, act && act.id === f.id)); });
   }
   function monStatLine(type, elite) {
-    var s = D.monStats(type, G.L, elite), t = [];
+    var s = E.foeSheet(G, type, elite), t = [];
     if (s.shd) t.push('Shield ' + s.shd); if (s.ret) t.push('Hits back ' + s.ret); if (s.fly) t.push('Flies'); if (s.poi) t.push('Poison'); if (s.mud) t.push('Muddle');
     return '<tr class="' + (elite ? 'elt' : 'nrm') + '"><th>' + (elite ? 'Elite' : 'Normal') + '</th><td>' + s.hp + '</td><td>' + s.mv + '</td><td>' + s.atk + '</td><td>' + (s.rng || '-') + '</td><td class="tr">' + t.join(', ') + '</td></tr>';
   }
