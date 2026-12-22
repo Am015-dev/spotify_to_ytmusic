@@ -150,7 +150,8 @@ function aiChoose(seat,level){const mv=legal(seat);if(!mv.length)return null;if(
   catch(e){console.warn('ai failed, fallback',e.message)}
   return fallbackPick(seat,mv)}
 // "recommended": what the Hard computer would play for the human, from the human's own information only
-function suggest(seat){if(!G||!G.q||!G.q.seats.includes(seat))return null;if(isClient()){const k=NET.rk;return k!=null?(legal(seat).find(m=>m.k===k)||null):null}try{return aiChoose(seat,ANIM&&!(UI.cfg&&UI.cfg.guided)?'hard':'normal')}catch(e){return null}}
+// a hint thinks as well as the best rival at the table, no better: always following it is an even game, not a win
+function suggest(seat){if(!G||!G.q||!G.q.seats.includes(seat))return null;if(isClient()){const k=NET.rk;return k!=null?(legal(seat).find(m=>m.k===k)||null):null}try{return aiChoose(seat,ANIM&&!(UI.cfg&&UI.cfg.guided)&&G.pl.some(p=>p.ai==='hard')?'hard':'normal')}catch(e){return null}}
 // ---------------------------------------------------------------- game start / save / load
 function mkSeats(cfg){const n=cfg.np,seats=[];const fac=FIDS.slice();
   const mine=cfg.faction&&fac.includes(cfg.faction)?cfg.faction:null;
