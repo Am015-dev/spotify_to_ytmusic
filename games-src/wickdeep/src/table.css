@@ -146,6 +146,7 @@ html:not(.desk) #board:has(#foeplan:not([hidden])):has(#myrow:not([hidden])) #ag
 html:not(.gx-play) .gx-bar :is(#roundc,#els,#dkscen){display:none!important}   /* title, map, packing, results: no round of the last fight in the bar */
 @media (max-width:390px){#roomskip{padding:0 5px!important;font-size:14px!important}.gx-bar{gap:3px!important}}
 html.gx-play:not(.desk) #board:has(.ord:nth-child(7)) #order{right:4px!important;max-width:none!important}html.gx-play:not(.desk) #board:has(.ord:nth-child(7)) #goalchip{top:104px!important}   /* phone: seven or more in the turn order need the whole row */
+#regchip.under{visibility:hidden}
 html:not(.desk) #regchip:not(.wide){max-width:116px;font-size:14px;line-height:1.15;padding:4px 8px}
 /* phone, three or four heroes: room for the two card places */
 html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(3)){gap:5px}html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(3)) .btn{padding:0 8px!important;min-width:0!important}html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(3)) #readybtn{flex:0 0 58px!important;width:58px!important}html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(3)) .plan{flex:1 1 60px;gap:3px}html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(3)) .plan .slot{min-width:0;padding:0 2px!important;display:grid;place-items:center;overflow:hidden}

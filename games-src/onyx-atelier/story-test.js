@@ -55,12 +55,12 @@ async function flow(b, W, H) {
 async function scenes(b, W, H) {
   const T = await open(b, W, H), { p, J, ok } = T, list = await J(() => Object.keys(JSTORY.scenes).map(k => [k]).concat(...Object.keys(JSTORY.stops).map(k => [[k, 'before'], [k, 'won'], [k, 'won', 'close'], [k, 'won', 'big'], [k, 'lost']])));
   for (const q of list) {
-    await J(q => { window.TOLD = 0; OSTAGE.play(q[0], q[1], () => { window.TOLD = 1; }, q[2]); }, q); await p.waitForSelector('.gxs-root'); await p.waitForTimeout(45);
+    await J(q => { window.TOLD = 0; GXStory.play(q[0], q[1], () => { window.TOLD = 1; }, q[2]); }, q); await p.waitForSelector('.gxs-root'); await p.waitForTimeout(45);
     for (let k = 0; k < 30 && await p.$('.gxs-root'); k++) {
       const s = await J(() => { const R = e => e.getBoundingClientRect(), r = document.querySelector('.gxs-root'), t = r.querySelector('.gxs-text'), L = R(r.querySelector('.gxs-label')), g = R(r.querySelector('.gxs-go')), x = R(t), st = R(r.querySelector('.gxs-stage')), min = innerWidth < 600 ? 14 : 16, out = [];
         if (x.bottom > g.top + 2 && x.right > g.left && x.width) { const a = document.createRange(); a.selectNodeContents(t); if ([...a.getClientRects()].some(c => c.bottom > g.top + 2 && c.right > g.left)) out.push('words under the button'); } if (L.bottom > innerHeight + 1 || L.right > innerWidth + 1 || L.left < 0) out.push('label off screen'); if (t.scrollHeight > t.clientHeight + 2) out.push('words cut');
         r.querySelectorAll('.gxs-text,.gxs-name,.gxs-go,.gxs-skip').forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < min) out.push(e.className + ' ' + getComputedStyle(e).fontSize); });
-        r.querySelectorAll('.gxs-doll').forEach(e => { const c = R(e), m = c.width * .2; if (c.left + m < st.left - 2 || c.right - m > st.right + 2 || c.top < st.top - 4) out.push('somebody is cut'); }); return out; });
+        r.querySelectorAll('.gxs-actor').forEach(e => { const c = R(e), m = c.width * .2; if (c.left + m < st.left - 2 || c.right - m > st.right + 2 || c.top < st.top - 4) out.push('somebody is cut'); }); return out; });
       ok(!s.length, q.join(' ') + ' line ' + (k + 1) + ': ' + s.join(', ')); await J(() => document.querySelector('.gxs-go').click()); await p.waitForTimeout(12);
     }
     ok(await J(() => window.TOLD === 1), q.join(' ') + ' does not end');

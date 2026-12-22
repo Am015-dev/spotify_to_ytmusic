@@ -351,6 +351,7 @@ html body #foodrow{align-items:center}html body #foodrow .fl{display:inline-flex
 @media (max-width:999px){html body #acts .btn{align-self:center;margin-top:0;margin-bottom:0}}
 @media (max-width:999px){html body #foodrow.n4 .fl,html body #foodrow.n5 .fl{display:none}}
 html body .bc .mt.t b{align-self:center;margin:0 0 0 2px;padding:0;transform:none;height:auto}
+#setd .gx-row-l small{font-size:16px!important}
 html body #mat .slot.pend:not(:has(.bc)){outline:4px solid var(--tom);outline-offset:-3px;background:#fff0b8}
 .bk-nm,html body .bc .bk-nm{overflow:visible}html body #hand .bc.big .bk-body{overflow:visible}
 @media (max-width:999px) and (orientation:portrait){html body.idle4 #dockbody #hand .bc.big .bk-pic{overflow:visible}}

@@ -10,7 +10,8 @@ var OST = (function () {
   // the journey grew from 12 to 20 stops: whoever stood further along keeps the place, the new stops before it count as done
   (function () { try { var p = JSON.parse(localStorage.getItem(KEY)), far = -1; if (!p || !p.ch) return; D.chapters.forEach(function (c, i) { if (p.ch[c.id] && p.ch[c.id].beaten) far = i; }); D.chapters.slice(0, far + 1).forEach(function (c) { var r = p.ch[c.id]; if (!r || !r.beaten) p.ch[c.id] = { beaten: true, stars: 1, best: null, tries: 0, losses: 0, easy: false }; }); localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { } })();
   function beaten(id) { var p = GXC.progress().ch[id]; return !!(p && p.beaten); }
-  OCHAIN = function () { return D.chapters.map(function (c) { return { gem: W.stops[c.id].gem, done: beaten(c.id) }; }); };
+  function won(id) { var p = GXC.progress().ch[id]; return !!(p && p.beaten && !p.passed); }   // passed: gone on after two losses, no stone for that
+  OCHAIN = function () { return D.chapters.map(function (c) { return { gem: W.stops[c.id].gem, done: won(c.id) }; }); };
   // count my turns, keeps and Favours on the live game only (the AI's look-ahead uses clones)
   var pm = E.performMove;
   E.performMove = function (G, m, trusted) {
@@ -63,15 +64,22 @@ var OST = (function () {
     var p = document.createElement('span'); p.textContent = tip ? def.tip : prog; el.appendChild(p); el.classList.toggle('tip', tip);
     UI.layout();   // places the card under the title
   }
-  // ---------- the story: what is told before and after a stop (gx-story.js acts it out). Before: only the first time
-  function tell(id, phase, how) { return new Promise(function (ok) { if (window.OSTAGE && !quiet()) OSTAGE.play(id, phase, ok, how); else ok(); }); }
+  // ---------- the story: acted on the shared stage (gx-story.js)
+  function figure(w) { var d = OFIG.WHO[w]; return d && { box: [120, 184], moods: ['oh', 'sad', 'cross', 'flat', 'sly', 'laugh'], svg: function (m) { return OFIG.body(w, m); }, arms: { box: [40, 60], pivot: [20, 8], hand: [20, 50], at: [[60 - d.s + 5, 95], [60 + d.s - 5, 95]], svg: OFIG.arm(w) } }; }
+  GXStory.init({
+    story: W, figures: figure, cast: function (s) { return s.foe === 'pip' ? 'you@26 pip@74' : 'you@18 pip@42 ' + s.foe + '@78'; }, colours: function (w) { return w === 'odile' ? '#4a4a5c' : OFIG.WHO[w].c; },
+    things: function (n) { var p = n.split(':'); return OFIG.THING[p[0]] && { svg: OFIG.THING[p[0]](p[1]) }; },
+    backdrops: function (n) { var w = Math.max(280, Math.round(400 * innerWidth / (innerHeight * .72))); return { box: [w, 400], svg: OBACK.back(n, w) }; }
+  });
+  var told = GXStory.hooks({ how: function () { return HOW; } }), HOW = '';
   function quiet() { return !!(window.GXS && GXS.on); }
+  function after(d, r) { return quiet() ? null : told.afterStop(d, r).then(function () { var n = r.won && W.stops[d.id].post, m = n && W.scenes[n].post; return m && new Promise(function (ok) { GXStory.play(m, '', ok); }); }); }
   function over(G) {
-    var c = camp(), def = c && c.def; U().lastCamp = c; U().camp = null; render();   // lastCamp: the turn/keep counters still count for the marks
+    var c = camp(), t = E.lim(G).win, P = G.pl[1], his = Math.max(E.points(P) / t.pts, E.crowns(P) / t.crowns, E.bestColour(P).v / t.colour);
+    U().lastCamp = c; U().camp = null; render();   // lastCamp: the turn/keep counters still count for the seals
     if (!GXC.active()) return UI.showTitle();
-    var won = isWon(G), t = E.lim(G).win, near = function (P) { return Math.max(E.points(P) / t.pts, E.crowns(P) / t.crowns, E.bestColour(P).v / t.colour); }, his = near(G.pl[1]);
-    var first = won && !beaten(def.id);
-    return tell(def.id, !won ? 'lost' : 'won', won ? (his >= .8 ? 'close' : his < .45 ? 'big' : '') : '').then(function () { return first && W.stops[def.id].post ? tell(W.stops[def.id].post) : 0; }).then(function () { return GXC.finish(G, { turns: c ? c.mine : 0 }); }).then(cardback);
+    HOW = his >= .8 ? 'close' : his < .45 ? 'big' : '';
+    return GXC.finish(G, { turns: c ? c.mine : 0 }).then(cardback);
   }
   // ---------- card backs: won at the bosses, chosen beside the chain
   function backs() { return GXC.unlocked().filter(function (u) { return u.type === 'cardback'; }); }
@@ -101,7 +109,7 @@ var OST = (function () {
       figure: function (c) { return OFIG.WHO[c] ? OFIG.pic(c) : null; }, me: function () { return OFIG.pic('you'); },
       mark: function (on) { return '<path d="M12 1l3 2 3.600-.3.900 3.500 2.900 2.200-1.300 3.400.8 3.500-3.400 1.200L16.500 19 12 17.800 7.500 19l-2-2.500-3.400-1.200.8-3.500L1.600 8.400l2.900-2.200.9-3.500L9 3z" fill="' + (on ? '#b3263b' : '#dccbab') + '" stroke="' + (on ? '#5c0d1a' : '#a38c62') + '" stroke-width="1.200"/><path d="M8.500 7h7L12 13.500z" fill="' + (on ? '#f3a5af' : '#bfa97e') + '"/>'; },
       levelSetup: levelSetup, showReward: function (u) { return u.type === 'cardback'; }, buttons: function () { return [headBtn('My chain', chainSheet)]; },
-      beforeStop: function (d) { var p = GXC.progress().ch[d.id] || {}; if (p.beaten || p.tries > 1) return null; var S = W.stops[d.id]; return (S.pre ? tell(S.pre) : Promise.resolve()).then(function () { return tell(d.id, 'before'); }); }
+      beforeStop: function (d) { return quiet() ? null : told.beforeStop(d); }, afterStop: after
     }
   });
   cardback();

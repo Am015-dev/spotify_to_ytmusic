@@ -96,7 +96,6 @@ var OFIG = (function () {
     pie: function () { return E(50, 72, 42, 10, '#8a8f98') + P([[12, 60], [88, 60], [78, 76], [22, 76]], '#b9bec6') + S('M10 60Q50 14 90 60z', '#d9943e') + S('M10 60Q50 14 50 37L30 60z', '#f0b964') + L('M38 44l5 -8M50 42v-9M62 44l-5 -8', '#8a5a30', 4) + L('M38 22q-5 -7 0 -13M60 20q-5 -7 0 -13', '#fff', 3); },
     pick: function () { return L('M50 94L50 20', '#a8703e', 9) + S('M8 40Q50 -4 92 40Q50 20 8 40z', '#8a96a4') + S('M8 40Q50 -4 50 8L50 26Q28 26 8 40z', '#c4ced8'); }
   };
-  function thing(t) { var a = t.split(':'); return svg(THING[a[0]](a[1]), 100, 100); }
-  return { body: function (w, m) { return svg(body(w, m), 120, 184); }, arm: function (w) { return svg(arm(w), 40, 60); }, pic: pic, whole: whole, thing: thing, uri: uri, WHO: WHO, THING: THING, gem: gemS };
+  return { body: body, arm: arm, pic: pic, WHO: WHO, THING: THING, gem: gemS };
 })();
 if (typeof module !== 'undefined') module.exports = OFIG;

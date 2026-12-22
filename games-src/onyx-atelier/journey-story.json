@@ -47,7 +47,7 @@
 "you(cross): Pip! | you!jump",
 "odile: Any pebble would have done. It always would have. | odile!laugh",
 "corwin(oh): I must have walked past a thousand pebbles. | -pip +corwin@80 corwin!fall"]},
-"end2":{"bg":"throne","cast":"odile@20 you@44 bastien@78","lines":[
+"end2":{"bg":"straight","cast":"odile@20 you@44 bastien@78","lines":[
 "odile(sad): I never missed the stone. I missed you, all of you.",
 "bastien: May I still keep the string? | bastien>string",
 "odile: Your chain is full, child. That makes you a master. Sit down. | odile>chain",

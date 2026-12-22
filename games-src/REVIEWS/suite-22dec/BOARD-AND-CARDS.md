@@ -17,10 +17,10 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | ochre-horizon | project cards | 208 | 1 (about 0 %) | 207 | DATA, all 208: only 50 even share kind, price and tags with a real card, 1 of them also the effect | yes, complete | large |
 | ochre-horizon | companies | 12 + beginner | beginner one | 12 | LIST, all; no power found that equals a real one | yes, complete | medium |
 | ochre-horizon | map | 61 spaces | 61 (100 %) | place names only | DATA, all 61 | yes | none |
-| wickdeep | hero cards | 4 heroes, 28 to 31 cards each | 0 | 116, plus 2 extra heroes | DATA: 10 first-level cards of one hero beside ours, 0 the same | yes, complete | large |
+| wickdeep | hero cards | 4 heroes, 28 to 31 cards each | 0 | 0; the 2 extra heroes sit behind one option | DATA: all cards the same by function (wickdeep/test/published.js), done 22 Dec night | yes, complete | done |
 | wickdeep | scenarios with maps | 25 | 0 | 25 | NOTES (the data file says "all designs are original") | yes (text and layout data) | large |
-| wickdeep | monsters and bosses | 13 + 3 | 0 | 16 + 4 | LIST of kinds; ours have own values and decks | yes, complete | medium |
-| wickdeep | items / events / battle goals | 52 / 22 / 32 | 0 / 0 / 5 | 52 / 22 / 27 | NOTES + `pub` flags; the counts 22 and 32 confirmed by DATA | mostly (36 items in the list found) | medium |
+| wickdeep | monsters and bosses | 13 + 3 | 0 | 0 | DATA: values and decks the same, done 22 Dec night | yes, complete | done |
+| wickdeep | items / events / battle goals | 52 / 22 / 32 | 0 / 0 / 5 | 0 / 22 / 27 | items: DATA, all 36 kinds the same, done 22 Dec night; NOTES + `pub` flags; the counts 22 and 32 confirmed by DATA | mostly (36 items in the list found) | medium |
 | perch-and-plume | bird cards | 170 | 0 whole cards; 41 kinds of power, most of them real kinds | 170 (cost, points, nest, eggs, which power) | DATA, all: 9 share cost, points, nest and eggs with a real card, none also the power | yes, complete | large |
 | perch-and-plume | bonus cards | 26 | 8 | 13 with the real condition but own numbers, 5 ours | DATA, all 26 | yes | small |
 | perch-and-plume | round goals | 16 | 16 (100 %) | 0 | DATA, all | yes | none |

@@ -7,9 +7,9 @@ SH = os.path.join('..', '..', 'shell', 'fonts')   # shared OFL fonts: games-src/
 fonts = '/* Cinzel and Alegreya Sans: SIL Open Font License 1.1 (shell/fonts/OFL-*.txt) */\n' + face('Cinzel', 700, os.path.join(SH, 'cinzel-700.woff2')) + face('Alegreya Sans', 400, os.path.join(SH, 'alegreya-sans-400.woff2')) + face('Alegreya Sans', 700, os.path.join(SH, 'alegreya-sans-700.woff2'))
 SRC = {'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js')}
 for f in ('scn.js', 'data.js', 'engine.js', 'ai.js', 'art.js', 'ui.js', 'tutor.js', 'people.js', 'place.js', 'backdrops.js', 'story.js'): SRC[f] = os.path.join(S, f)
-for f in ('gx-journey.js', 'gx-campaign.js'): SRC[f] = os.path.join(SP, 'shell', f)   # the journey: shared kits, campaign.json (stops), journey-story.json (words)
+for f in ('gx-story.js', 'gx-journey.js', 'gx-campaign.js'): SRC[f] = os.path.join(SP, 'shell', f)   # the journey: shared kits, campaign.json (stops), journey-story.json (words)
 SRC['campaign-data.js'] = None
-h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + rd(os.path.join(SP, 'shell', 'gx-journey.css')))
+h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + rd(os.path.join(SP, 'shell', 'gx-journey.css')) + rd(os.path.join(SP, 'shell', 'gx-story.css')))
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f
@@ -19,6 +19,7 @@ for f, p in SRC.items():
 for _f in (os.path.join(S, 'dev.js'), os.path.join(os.path.join(SP, 'shell'), 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
     body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
 out = h + body
+out = out.replace('<script>', '<script>\nconst GXM={' + re.search(r'^  menuList\(.*?return m\}(?=,$)', rd(os.path.join(SP, 'shell', 'shell.js')), re.S | re.M).group(0) + '};\n</script>\n<script>', 1)   # the shared short menu alone, without the rest of shell.js
 open(os.path.join(D, 'onyx-atelier.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
 print('onyx-atelier.html', len(out.encode('utf-8')), 'bytes')
