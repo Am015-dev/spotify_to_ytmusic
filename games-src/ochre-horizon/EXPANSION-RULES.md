@@ -173,7 +173,7 @@ a02 7 e: req 5 fl -> +1 mc per city in play; 1
 a03 13 e zoh: Z1, fl 3 on one zoh card
 a04 10 a zoh sci: req 3 sci -> draw 2; 2
 a05 22 a jov spc: req 3 sci -> T2 or Z2; fl>any 2; 1
-a06 11 e spc: Z1; take up to 4 mc from a player with a zoh tag
+a06 11 e spc: Z1; remove up to 4 mc from a player with a zoh tag (both lists)
 a07 8 a zoh: P mc+2; 1 resource>any zoh card
 a08 15 a cit spc: req 4 sci -> P en-1 ti+1, city on the dawn space; 3
 a09 11 l spc zoh pow: act: +fl here / spend 1: P en+1
@@ -204,7 +204,7 @@ a33 7 a: req zoh ear jov -> draw 2; 1
 a34 16 e spc: req Z10 or less -> Z2
 a35 9 a ear sci: discard 1, draw 3; each rival draws 1; 1
 a36 22 l cit zoh: req 2 sci -> P mc+2, city on cloud space; act: fl 2 on any zoh card; 1 per 3 fl
-a37 12 l zoh ani: req Z12 -> act: +ani; 1 per ani
+a37 12 l zoh ani: req Z12 and spend 1 floater from any card of mine -> act: +ani; 1 per ani
 a38 6 l zoh mic: req Z6 -> act: +mic here / spend any mic: 3 mc each
 a39 21 a zoh spc: Z1, P mc+1 per zoh tag (this too)
 a40 8 a ear: req TR 25 -> P mc+4
