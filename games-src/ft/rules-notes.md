@@ -62,18 +62,29 @@ Implemented exactly as the rulebook describes. Details:
 - **Broke bidder:** a player who cannot afford any free spot takes the cheapest free spot and pays all their coins.
 - **Crafter majority:** tied players all count as "most".
 
-## Compared with two public rules summaries and the published rule text (22 Dec 2026)
-- **Same:** setup counts, bidding and the order of the free spots, movement, claiming, every tribe and tile action, djinn price and timing, sales, refill once per round, both end triggers, all scoring values, shared ties.
-- **Was wrong, fixed:** the card list gave goods sets as 1, 3, 6, 12, 20 ... and Nakhla's palm as 4 points. The engine always used 1, 3, 7, 13, 21, 30, 40, 50, 60 and 5.
-- **Different on purpose:** everyone's coins are open (the printed game hides them). A bidder who cannot pay any free spot takes the cheapest and pays what is left (the text does not cover it).
-- **Not in any text found:** value and number of each tile type, the 18, 12 and 8 bid spots, the count of each good, points printed on djinns.
-- **One summary disagrees:** it refills the rows inside each turn. The published text says after all players; we follow the published text.
+## Compared again with the published rule text, its summary sheet and one other public summary (22 Dec 2026, second time)
+| Point | Published | Ours |
+|---|---|---|
+| Bid order, first round | markers in random order | same |
+| Ties on 0 | the last to bid 0 stands first of the zeros; at most 3 markers on 0 | same; the path on the table now also shows it in that order |
+| Later rounds | bid in the order you played | same; the path shows who bids next round |
+| Traders | cards from the front, no refill until everyone has played | same |
+| Stall / Grand Bazaar | 3 coins for 1 of the first 3; 6 coins for 2 of the first 6; one card left still costs 6 | same |
+| Djinns, buying | 2 Sages, or 1 Sage and 1 Mystic, at a Shrine; row refilled after everyone has played | same |
+| Djinns, using | from the turn you get them; powers with a price once per turn, only on your own turn | same; the button on the card appears when it can be used |
+| People taken | all of the last colour on the end tile; the tile is yours if it is then empty; a claimed tile never changes owner | same |
+| Shadows | one person within as many steps as Shadows (Mystics add steps), or a rival's Advisor or Sage at any distance; an emptied tile is claimed, its tile action is not done | same |
+| Palms, palaces | must be placed; nothing if the pile is empty | same |
+| Sale | at the end of the turn, one or more sets, 1 3 7 13 21 30 40 50 60, never Mystics | same |
+| End | the round of the last camel, or no legal walk (powers may still be used); equal totals share the win | same |
+| Scoring | coins 1, Advisors 1 and 10 per rival with fewer, Sages 2, djinns, tiles, palms 3, palaces 5, best sets | same |
+
+**Differences that stay (also on the rules page):** coins are open (printed: secret); a bidder who can pay for no free place takes the cheapest and pays what is left (the text is silent).
+**Was wrong until today, in the interface and not in the engine:** lessons and the first ten journey stops hid the bids, the market, selling and the djinns and let the computer decide for the player. All of it is now on the table from the first turn.
+**Not in any text found:** number and value of each tile type, the count of each good, points printed on djinns; the expansions were not compared again.
 
 ## Tests
 - **gauntlet.js** (computer vs computer): 0 errors and 0 stalls with 2, 3, 4 and 5 players and with every expansion.
 - **cover.js:** 40 games mixing AI and random play. Every djinn power and passive, item, cutpurse, tile action and question kind fires, with invariants checked after every move: 0 failures.
-- **click.js:** the page is played only through its buttons in 7 configurations, including all hot-seat, 5 players, and every expansion: 0 errors.
-- **lay.js** (Playwright, real WebGL, 4 sizes):
-  - no page scroll, and nothing covers the board;
-  - every popup opens and closes;
-  - the panel is visible on every decision.
+- **sweep.js:** plays whole games through the page by touching only what is lit, on 402x724, 375x667, 1366x768 and 2048x1085, with Learn, journey stops, every expansion and 2 to 5 players. It fails on dead touches, hidden parts, cut text, small text, wrong totals, a walk that gives other points than it promised, and windows that do not lead back to the same game.
+- **rotate-test.js:** the same checks after turning and resizing in the middle of a game.
