@@ -22,7 +22,7 @@ var COLORS = {
   P: { id: 'P', name: 'Dusk Sigh', plural: 'Dusk Sighs', css: '#8a55c4', ink: '#fff', vals: [1] },
   K: { id: 'K', name: 'Cinder Moth', plural: 'Cinder Moths', css: '#3a3238', ink: '#f4efe2', vals: [1] }
 };
-var SUPPLY = { W1: 20, W2: 8, W3: 4, O1: 22, G1: 15, G2: 8, G4: 13, B1: 12, B2: 8, B4: 10, R1: 12, R2: 8, R4: 10, Y1: 13, Y2: 8, Y4: 10, P1: 17, K1: 17 };
+var SUPPLY = { W1: 20, W2: 8, W3: 4, O1: 20, G1: 15, G2: 10, G4: 13, B1: 14, B2: 10, B4: 10, R1: 12, R2: 8, R4: 10, Y1: 13, Y2: 6, Y4: 10, P1: 15, K1: 18 };
 var START_BAG = { W1: 4, W2: 2, W3: 1, O1: 1, G1: 1 };
 var SHOP_COLORS = ['O', 'G', 'B', 'R', 'Y', 'P', 'K'];       // buyable colours (white never is)
 var BOOK_ROUND = { O: 1, K: 1, G: 1, B: 1, R: 1, Y: 2, P: 3 };   // the first round whose buying phase may use the book
@@ -61,7 +61,7 @@ var BOOKS = {
   P: {
     1: { price: [9], eff: 'p1', title: 'Gentle sigh', text: 'After the brew, count purple chips. One: 1 VP. Two: 1 VP and a ruby. Three or more: 2 VP and a droplet step. You may take less.' },
     2: { price: [12], eff: 'p2', title: 'Trade wind', text: 'After the brew, you may hand in purple chips. One: a black 1, 1 VP and a ruby. Two: a green 1, a blue 2, 3 VP, a droplet step. Three: a yellow 4, 6 VP, a ruby, two droplet steps. You may hand in fewer. The two-chip reward works once.' },
-    3: { price: [10], eff: 'p3', title: 'Deep sigh', text: 'After the brew, each purple scores by its space. Spaces 0-9: 0 VP. 10-19: 1. 20-29: 2. 30 and up: 3.' },
+    3: { price: [10], eff: 'p3', title: 'Deep sigh', text: 'After the brew, each purple scores by the number printed on its space. 0-9: 0 VP. 10-19: 1. 20-29: 2. 30 and up: 3.' },
     4: { price: [11], eff: 'p4', title: 'Upgrade sigh', text: 'After the brew, upgrade one chip of the same colour. One purple: a 1-chip becomes a 2-chip. Two: a 2-chip becomes a 4-chip. Three or more: a 1-chip becomes a 4-chip. The new chip goes into your bag.' }
   }
 };
@@ -71,7 +71,7 @@ var SET_NAMES = { 1: 'Beginner set', 2: 'Set 2', 3: 'Set 3', 4: 'Set 4' };
 var FORTUNE = [
   { id: 'lucky7', kind: 'blue', name: 'Lucky Seven', text: 'Stop with white chips at exactly 7? Move your droplet one space.' },
   { id: 'spilled', kind: 'blue', name: 'Spilled Brew', text: 'If your pot explodes, the player on your left takes any 2-chip.' },
-  { id: 'doover', kind: 'blue', name: 'Do-Over', text: 'Right after your 5th chip, you may tip them all back. Then start the round again. Once.' },
+  { id: 'doover', kind: 'blue', name: 'Do-Over', text: 'Right after your 5th chip, you may tip them all back and start the day again. Once. An explosion before that counts too.' },
   { id: 'twice', kind: 'blue', name: 'Twice Rolled', text: 'Roll the bonus die today? Roll it twice and take both.' },
   { id: 'thick', kind: 'blue', name: 'Thick Skin', text: 'The limit is 9 today instead of 7.' },
   { id: 'marrowfair', kind: 'blue', name: 'Marrow Fair', text: 'Today every orange chip moves 1 extra space.' },
@@ -116,8 +116,8 @@ CF.DATA = {
   BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, CHARS: CHARS,
   startRubies: 1, dropletCost: 2, flaskCost: 2, endCoinsPerVp: 5, endRubiesPerVp: 2, extraWhiteRound: 6,
   rubySpend: 2,
-  // rat tails hang on the scoring track after every even number (after 0, 2, 4, ...): between marker positions e and e+1.
-  ratTails: function (mine, leader) { var n = 0; for (var e = Math.ceil(mine / 2) * 2; e + 1 <= leader; e += 2) n++; return n; }
+  // rat tails on the printed 50-space loop: between n and n+1 for n = 1, 4, 7 and every even n from 10 to 48
+  ratTails: function (mine, leader) { var n = 0; for (var k = mine; k < leader; k++) { var m = k % 50; if (m === 1 || m === 4 || m === 7 || (m >= 10 && m % 2 === 0)) n++; } return n; }
 };
 if (typeof module === 'object' && module.exports) module.exports = CF.DATA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

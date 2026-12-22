@@ -1,7 +1,9 @@
 // ===================== part 12: painted extras (bag skins, table cloths, end art, fortune paintings) and music (per screen + the Music picker) =====================
 const MEDIA = 'media/';
 const MODELS = 'models/';
-const unl = t => { try { const u = GXC.unlocked().filter(x => x.type === t); return u.length ? u[u.length - 1].id : null; } catch (e) { return null; } };
+const BAG0 = { cardback: KIT.ART.bag, table: KIT.ART.table };
+// a look won on the journey: the one chosen at my wagon, else the last one won
+const unl = t => { try { const w = campRead('cf_wagon'); if (w && w[t]) return w[t] === 'plain' ? null : w[t]; const u = GXC.unlocked().filter(x => x.type === t); return u.length ? u[u.length - 1].id : null; } catch (e) { return null; } };
 const IMG_OK = {};
 const preImg = f => { if (IMG_OK[f] !== undefined) return; IMG_OK[f] = 0; const i = new Image(); i.onload = () => { IMG_OK[f] = 1; }; i.src = MEDIA + f + '.webp'; };
 // ---- fortune cards: the painting on every place a fortune card is shown (the picture hides itself if the file is missing)
@@ -10,9 +12,9 @@ function fortImg(c, cls) { const i = h('img.' + cls, { src: MEDIA + 'fortune-' +
 const BAGFILE = { 'moss-bag': 'bag-moss', 'ember-bag': 'bag-ember' };
 let bagCur = '';
 function bagApply() {
-  const id = unl('cardback'), f = BAGFILE[id]; if (!f || f === bagCur) return;
-  preImg(f); if (!IMG_OK[f]) return;
-  bagCur = f; const u = MEDIA + f + '.webp'; KIT.ART.bag = u;
+  const id = unl('cardback'), f = BAGFILE[id] || ''; if (f === bagCur) return;
+  if (f) { preImg(f); if (!IMG_OK[f]) return; }
+  bagCur = f; const u = f ? MEDIA + f + '.webp' : BAG0.cardback; KIT.ART.bag = u;
   document.querySelectorAll('img.bagimg,img.sbimg').forEach(i => { i.src = u; });
 }
 // ---- table: the painted market table behind the cauldron; campaign unlocks (market-cloth, judges-tent) replace it. The brown CSS gradient stays underneath while it loads, in the simple view and if a file is missing
