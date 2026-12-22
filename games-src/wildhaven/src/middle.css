@@ -85,6 +85,33 @@
 .wht-goalb { flex: 0 0 auto; min-height: 44px; max-width: 78px; padding: 2px 8px; border: 0; border-radius: 7px; background: #f6ecd2; color: #2b2418; font: 700 14px/1.15 system-ui, sans-serif; box-shadow: 3px 3px 0 -1px #cdb67c, 0 3px 6px rgba(0, 0, 0, .4); }
 @media (max-width: 719px) {
   .wht-ptop:has(.whm-race) { position: relative; display: block; } .wht-ptop:has(.whm-race) > .wht-owner { position: absolute; left: 0; top: 0; }
-  .whm-race { gap: 4px; } .whm-racehd { padding: 0 0 0 92px; min-height: 24px; } #wht.wht-ph .whm-racehd .wht-stlab { font-size: 14px; } .whm-aim { font-size: 14px; white-space: nowrap; }
+  .whm-race { gap: 4px; } .whm-racehd { padding: 0 0 0 114px; min-height: 24px; } #wht.wht-ph .whm-racehd .wht-stlab { font-size: 14px; letter-spacing: -.3px; } .whm-aim { font-size: 14px; white-space: nowrap; }
   .whm-lname { flex-basis: 60px; font-size: 14px; padding: 0 4px; } .whm-gap { flex-basis: 60px; font-size: 14px; } .whm-lane { gap: 4px !important; }
 }
+/* the conditions of a card: red until I have them */
+.wht-cpic { position: relative; }
+.wh-needs { position: absolute; right: 2px; bottom: 2px; display: flex; gap: 2px; z-index: 1; }
+.wh-needs i { display: inline-flex; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
+.wh-needs i.wh-nono { color: #a3261a; box-shadow: 0 0 0 1px #a3261a; }
+#wht .wh-needs img, .wh-needs .wh-ic, .wh-needs .wh-ic svg { width: 16px !important; height: 16px !important; object-fit: cover; border-radius: 50%; display: block; filter: none; }
+.wh-need { display: flex; align-items: center; gap: 6px; margin: 3px 6px 0; font-size: 16px; font-weight: 700; color: #1f5a2d; } .wh-need.wh-nono { color: #a3261a; } .wh-need .wh-pic, .wh-need .wh-ic, .wh-need .wh-ic svg { width: 24px; height: 24px; }
+.whm .whm-card .wh-needs { right: 1px; bottom: 1px; } .whm .whm-card .wh-needs i { height: 18px; line-height: 18px; padding: 0 2px; }
+#wht.wht-ph.wht-glancehand .wht-hand .wh-needs { bottom: 0; right: 0; } #wht.wht-ph .wht-hand .wh-needs i { height: 18px; line-height: 18px; padding: 0 2px; }
+#wht.wht-ph.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(8)) { --ch: 112px !important; } #wht.wht-ph.wht-short.wht-handon.wht-trayhand:has(.wht-hand.wht-many > .wht-card:nth-child(8)) { --dockR: 342px; }
+#wht.wht-ph.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(8)) .wht-cpic { height: 46px !important; } #wht.wht-ph.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(8)) .wht-cname { top: 46px !important; }
+@media (min-width: 1000px) and (min-height: 1000px) {   /* a tall laptop: the five cards stay cards while a pen or a task is picked */
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-slot { flex: 0 1 92px; height: 92px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts { flex: 0 1 auto; gap: 8px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-act { grid-template-columns: 40% minmax(0, 1fr); }
+}
+/* the piece I am holding over the map: clearly not one of the lit spaces */
+#wht .wh-hex.wh-ghost polygon:first-child { fill: #fff6c9 !important; stroke: #6b3a12 !important; stroke-width: 4 !important; stroke-dasharray: 6 3; opacity: 1 !important; }
+#wht.wht-ph .wht-acts .wht-an { letter-spacing: -.5px; }
+/* laptop: my X-tokens come out onto the board's edge without shrinking the map (4.6b) */
+#wht.wht-pc:not(.wht-sl) .wht-pbot:has(> .wht-xtray:only-child) { height: 0; min-height: 0; margin: 0; padding: 0; align-items: flex-end; position: relative; z-index: 3; }
+/* laptop hand: continent and kind on the picture, as projects, partner zoos and conditions ask for them */
+#wht.wht-pc:not(.wht-sl) .wht-hand .wht-card .wht-cicons { display: flex; flex-direction: row; top: 54px; right: auto; left: 0; }
+/* phone, a choice in the display: its buttons (stop, swap a hand card) stay under the cards */
+#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) { --dockR: 322px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp):has(.wht-tray .wht-tok) .wht-dock { display: flex !important; } #wht.wht-ph.wht-mkton:has(.wht-tray .wht-tok) .wht-dock > :not(.wht-tray) { display: none !important; }
+#wht.wht-ph:has(.wht-tile) { --dockR: 262px; } #wht.wht-ph.wht-short:has(.wht-tile) { --dockR: 222px; }
