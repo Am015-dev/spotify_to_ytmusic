@@ -306,3 +306,7 @@ html:not(.desk) .roadrow:has(.kcb:nth-child(5)) .kt{min-height:18px}
 /* the end of the game on a laptop: two buttons in the middle, not two bars across the screen */
 html.desk .cd-ft{justify-content:center!important}
 html.desk .cd-ft>.btn{flex:0 1 320px!important;justify-content:center;text-align:center}
+/* set-up with 3 or 4 players: the level buttons go under the rival's name instead of over it */
+.seat{flex-wrap:wrap}.seat .sn{flex:1 0 120px}.seat .seg{flex:0 1 auto;flex-wrap:nowrap}
+.seat .seg button{padding-left:9px;padding-right:9px;white-space:nowrap}
+.cfgfoot .btn,.cd-ft>.btn{justify-content:center;text-align:center}
