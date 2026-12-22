@@ -49,6 +49,10 @@ function renderNews(){const n=document.getElementById('news'),m=document.getElem
 // the resolve banner, with the reason things happened
 function storyBanner(R){const p=R.p;const out=[...R.out];
   if(R.forced==='city'||(R.yielders.length&&R.forced))out.push(`moves into Downtown  +1★`);else if(R.forced==='bay')out.push('moves into the Harbor  +1★');
+  const me=G.mode==='solo'?G.pl.filter(q=>q.human).map(mname)[0]:null;
+  const bits=out.filter(o=>o!=='claws hit nobody'&&!/hearts wasted/.test(o)).map(o=>o.replace(/^(\d+)★ from (\d+)×(\d)$/,(m,v,n,f)=>`+${v}★ (${n}× ${f})`).replace(/^(\d+)⚡$/,'+$1⚡').replace(/^healed (\d+)♥$/,'+$1♥').replace(/^smashes (.*?) −(\d+)$/,(m,l,d)=>{const t=l.split(', ').map(x=>x===me?'you':x);return 'claws '+(t.length>2?'all others':t.join(' + '))+' −'+d}).replace(/^moves into Downtown\s+\+1★$/,'+1★ takes Downtown'));
+  if(inCity(p.i)&&G.tf.startIn&&G.tf.startIn.includes(p.i))bits.push('held Downtown');
+  UI.rline=mname(p)+': '+(bits.join(' · ')||'nothing happens');
   let h=`${R.bug?' ':''}<b>${esc(mname(p))}</b>${R.bug?' (borrowed roll)':''}${out.length?out.map(o=>`<div class="bo">${esc(o)}</div>`).join(''):'<div class="bo">nothing useful</div>'}`;const why=[];
   if(R.out.some(o=>/^smashes /.test(o)))why.push(R.inT?'from the city, claws hit every monster outside':`claws from outside hit whoever holds the city${G.city>=0&&G.city!==p.i&&!R.yielders.length?` (${mname(P(G.city))} )`:''}`);
   if(R.out.includes('claws hit nobody'))why.push('nobody was in the city to hit');
