@@ -154,7 +154,7 @@ TB.newGame=function(o){o=o||{};let pls=o.players||[];
   for(let l=0;l<NLOC;l++)G.loc.push({kc:[]});
   for(const c of COUNCILS)for(let i=0;i<np;i++)G.cmk[c].push([0,0]);
   for(let i=0;i<np;i++){const f=pls[i].faction;
-    if(f==='bramble'){const q=TB.solo.setup(i,shuffle,{advCount:3,thorns:6});G.sim=q.sim;G.burned.push(...q.burned);G.pl.push({seat:i,name:pls[i].name,ai:'bramble',fac:f,inf:0,lore:0,hs:8,hand:[],deck:q.deck,disc:[],site:q.site,hq:[],ks:[null,null,null],sup:[],tac:[],herald:-1,supp:{b:3,r:[0,0,0],x:[0,0,0],l:7},mk:[0,0,0,0,0,0],bid:null,gate:0});G.peek[i]=[];G.infl.push({});continue}
+    if(f==='bramble'){const q=TB.solo.setup(i,shuffle,o.sim||{});G.sim=q.sim;G.burned.push(...q.burned);G.pl.push({seat:i,name:pls[i].name,ai:'bramble',fac:f,inf:0,lore:0,hs:8,hand:[],deck:q.deck,disc:[],site:q.site,hq:[],ks:[null,null,null],sup:[],tac:[],herald:-1,supp:{b:q.board,r:[0,0,0],x:[0,0,0],l:10-q.board},mk:[0,0,0,0,0,0],bid:null,gate:0});G.peek[i]=[];G.infl.push({});continue}
     if(D.FACTIONS.indexOf(f)<0)throw new Error('unknown faction '+f);
     const P={seat:i,name:pls[i].name||D.FSHORT[f],ai:pls[i].ai||null,fac:f,inf:0,lore:0,hs:6,hand:[],deck:[],disc:[],site:[],hq:[],ks:[null,null,null],sup:[],
       tac:D.TACTICS[f].map(t=>({ex:false,mk:t.mk,burn:false})),herald:-1,supp:{b:5,r:[0,0,0],x:[0,0,0],l:0},mk:[0,0,0,0,0,0],bid:null,gate:0};
@@ -169,7 +169,7 @@ TB.newGame=function(o){o=o||{};let pls=o.players||[];
   if(o.advanced){G.adv={deal:G.pl.map(()=>[]),keep:{},occ:{}};   // Advanced Setup (optional variant): 5 face-down Kingdom Cards each
     for(const P of G.pl)for(let i=0;i<5;i++){const k=G.kdeck.shift();G.adv.deal[P.seat].push(k);G.klimbo.push(k)}
     later('advMull',{i:0});later('advPick',{i:0});later('advFinish')}
-  later('roundStart');flow();return G};
+  if(G.sim)TB.solo.start();later('roundStart');flow();return G};
 // ---- Advanced Setup: one optional mulligan, keep 1 of the 5 Kingdom Cards under a Hand card, shuffle the other 4 back, acquire in turn order, redraw
 AG.advMull=d=>{if(d.i>=G.order.length)return;const s=G.order[d.i];now('advMull',{i:d.i+1});
   askYN(s,'advMull','Advanced Setup: mulligan once? (Hand cards except the Heir go into your Deck. It is reshuffled, then you redraw.)','Mulligan','Keep my Hand','advMull',{seat:s})};
@@ -226,8 +226,8 @@ AG.startYear=()=>{G.phase='start';G.step='draw';
     const prev=G.order.slice();const arr=prev.slice().sort((a,b)=>G.pl[b].inf-G.pl[a].inf||prev.indexOf(b)-prev.indexOf(a));
     const ap=G.pl.findIndex(p=>holds(p.seat,27));
     if(ap>=0){stat('kc27');now('applause',{seat:ap,left:arr.slice(),chosen:[]})}
-    else{G.order=arr;lg('Order Track: '+G.order.map(s=>nm(s)+' ('+G.pl[s].inf+')').join(', ')+'.')}}};
-AG.applause=d=>{if(d.left.length<=1){G.order=d.chosen.concat(d.left);lg('Order Track chosen by '+nm(d.seat)+' (Crier\'s Bell): '+G.order.map(nm).join(', ')+'.',d.seat);return}
+    else{G.order=arr;if(G.sim)TB.solo.sortOrder();lg('Order Track: '+G.order.map(s=>nm(s)+' ('+G.pl[s].inf+')').join(', ')+'.')}}};
+AG.applause=d=>{if(d.left.length<=1){G.order=d.chosen.concat(d.left);if(G.sim)TB.solo.sortOrder();lg('Order Track chosen by '+nm(d.seat)+' (Crier\'s Bell): '+G.order.map(nm).join(', ')+'.',d.seat);return}
   askPick(d.seat,'applause','Crier\'s Bell: who takes place '+(d.chosen.length+1)+' on the Order Track?',d.left.map(s=>({k:'s'+s,who:s,label:nm(s)+' ('+G.pl[s].inf+' Influence)'})),'applause',d)};
 PICKH.applause=(seat,opt,d)=>{const left=d.left.filter(x=>x!==opt.who);now('applause',{seat:d.seat,left,chosen:d.chosen.concat([opt.who])})};
 // ---------------------------------------------------------------- spring: bids
