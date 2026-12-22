@@ -23,7 +23,7 @@ const isRiver=t=>TT[t].V.length>0;
 // the garden is a feature only when the abbots play: without them its segment does not exist (old saves count on that)
 const TSEG0=TSEG.map(a=>a.filter(s=>s.ty!=='G'));const segsOf=t=>G&&G.ex.abb?TSEG[t]:TSEG0[t];
 const ring=t=>TT[t].mon||(TT[t].gar&&G.ex.abb);   // a tile that waits for eight neighbours
-const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart'};
+const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary'};
 const ROLE={C:'follower',R:'follower',M:'follower',F:'farmer',G:'abbot'};
 const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
 const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys'};
@@ -39,7 +39,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.ab)G.abq=null;
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,
-      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0},abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
+      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0},abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
   if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
@@ -136,9 +136,27 @@ function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!
      const mine=fs.some(f=>f.p===pi&&isFol(f.k));
     if(mine&&(s.ty==='C'||s.ty==='R')&&p.sup.bld>0)o.push({act:'fig',k:'bld',l:i});
     if(mine&&s.ty==='F'&&p.sup.pig>0)o.push({act:'fig',k:'pig',l:i})});
+  // the granary: at a corner of four placed tiles whose eight halves next to it are fields
+  if(G.ex.ab&&!nf&&p.sup.brn>0)barnCorners(c.k).forEach(q=>o.push({act:'barn',x:q.x,y:q.y}));
   if(G.wyr)wyrFigMoves(pi,T,o);
   if(G.tow)towFigMoves(pi,o);
   return o}
+// the corners of four placed tiles that the tile k closes: each with its four parts [{k,seg:[global field segments]}]; a granary is allowed only where every part is field and no field there holds a granary
+function barnCorners(k){const [x,y]=unkey(k),o=[];
+  for(const cx of [x,x+1])for(const cy of [y,y+1]){
+    const got=[[cx-1,cy-1,3,4],[cx,cy-1,5,6],[cx-1,cy,1,2],[cx,cy,7,0]].map(([px,py,A,B])=>{const pk=key(px,py),T=G.tiles[pk];if(!T)return null;
+      const la=(A-2*T.r+8)%8,lb=(B-2*T.r+8)%8,ia=HALFSEG[T.t][la],ib=HALFSEG[T.t][lb];
+      if(ia<0||ib<0)return null;   // both halves next to the corner must be field
+      return {k:pk,seg:[T.s0+ia,T.s0+ib]}});
+    if(got.some(q=>!q))continue;
+    const roots=new Set();for(const q of got)for(const s of q.seg)roots.add(find(s));
+    if(G.figs.some(f=>f.k==='brn'&&roots.has(find(f.s))))continue;
+    o.push({x:cx,y:cy,parts:got})}
+  return o}
+// the granary stands on the field of the new tile at the corner; a granary never moves
+function doBarn(m){const c=G.cur,p=P(c.p);const q=barnCorners(c.k).find(z=>z.x===m.x&&z.y===m.y);const mine=q.parts.find(z=>z.k===c.k);const s=mine.seg[0];
+  p.sup.brn--;G.figs.push({p:c.p,k:'brn',s,x:m.x,y:m.y});c.barn=s;c.figPlaced={k:'brn',s};
+  lg(`${p.nm} builds a granary at a corner of four fields.`,'good');fx('fig',c.k);finishTurn()}
 // the wyrm's extra choices: a lady calls a follower home, a follower steps through the magic gate, a follower becomes the sprite
 function wyrFigMoves(pi,T,o){const p=P(pi);
   const li=TT[T.t].lady;if(li!=null){const root=find(T.s0+li);for(const f of figsIn(root))if(isFol(f.k))o.push({act:'lady',s:f.s,k:f.k,p:f.p})}
@@ -228,7 +246,7 @@ function doCart(m){const c=G.cur,q=c.carts.shift(),p=P(q.p);
 function wyrmDirs(){const w=G.wyr;if(!w||!w.mv)return[];const [x,y]=unkey(w.at);return [0,1,2,3].filter(d=>{const k=key(x+DX[d],y+DY[d]);return G.tiles[k]&&!w.mv.seen.includes(k)&&!(G.spr&&G.spr.k===k)})}
 function doWyrm(m){const w=G.wyr,mv=w.mv;const [x,y]=unkey(w.at);const k=key(x+DX[m.d],y+DY[m.d]);  w.at=k;mv.seen.push(k);mv.left--;fx('wyrm',k);
   if(G.tow&&G.tow[k]&&G.tow[k].f){const t=G.tow[k].f;G.tow[k].f=null;P(t.p).sup[t.k]++;lg(`The wyrm knocks the ${FIGN[t.k]} off the tower top: it goes home to ${P(t.p).nm}.`,'bad');fx('eaten',{k,fs:[[t.p,t.k]]})}
-  const eaten=G.figs.filter(f=>G.sk[f.s]===k);
+  const eaten=G.figs.filter(f=>G.sk[f.s]===k&&f.k!=='brn');   // a granary is not a figure the wyrm can eat
   if(eaten.length){lg(`The wyrm eats the figures of ${eaten.map(f=>P(f.p).nm).join(', ')}.`,'bad');fx('eaten',{k,fs:eaten.map(f=>[f.p,f.k])});
     const hit=G.spr&&G.spr.id&&eaten.some(f=>f.s+f.k+f.p===G.spr.id);sendHome(eaten);if(hit)G.spr.id=null}
   mv.p=(mv.p+1)%G.np;
@@ -288,6 +306,7 @@ function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const 
   // the abbey closes the roads and towns of its neighbours: check them too
   if(T.t===ABX)for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;const i=SIDESEG[N.t][(OPP(s)-N.r+4)%4];if(i>=0)roots.add(find(N.s0+i))}
   for(const r of roots){const F=G.fd[r];if(!F.done&&F.oe.length===0)complete(r)}
+  barnScore(c);
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const r=find(N.s0+mi);if(!G.fd[r].done&&nbrCount(x+dx,y+dy)===9)complete(r)}}
 function complete(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs),pts=featPoints(F,true);const c=G.cur;
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
@@ -306,6 +325,21 @@ function complete(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs
   if(fs.length)fx('home',r);c.scored.push({r,pts,win,ty:F.ty});
   // the sprite's follower came home with the figures: its owner scores 3 even without a majority
   if(spr){const o=P(spr.p);o.score+=3;o.sc.extra+=3;lg(`${o.nm}’s sprite was on the finished feature. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}}
+// a field with a granary and followers: the majority scores for each finished town of the field, then the farmers and hogs go home
+// (3 per town, 4 with a hog, when the granary was placed this turn here; 1, or 2 with a hog, when the field was joined to it)
+function barnScore(c){const seen=new Set();
+  for(const g of G.figs.slice()){if(g.k!=='brn')continue;const r=find(g.s);if(seen.has(r))continue;seen.add(r);
+    const F=G.fd[r],fs=figsIn(r).filter(f=>f.k!=='brn');if(!fs.some(f=>isFol(f.k)))continue;
+    const n=fieldCities(F).size,win=majority(fs),fresh=c.barn!=null&&find(c.barn)===r;
+    if(n&&win.length){const per={};for(const w of win){const hog=fs.some(f=>f.p===w&&f.k==='pig');per[w]=n*((fresh?3:1)+(hog?1:0))}
+      const vals=win.map(w=>per[w]),top=Math.max(...vals);
+      for(const w of win){P(w).score+=per[w];P(w).sc.field+=per[w]}
+      lg(`A granary on the field: ${win.map(w=>P(w).nm+' '+per[w]).join(', ')} points.`,'good');
+      fx('score',{r,pts:top,win,by1:vals.some(v=>v!==top)?per:undefined,by:c.p,fs:fs.map(f=>[f.p,f.k])});
+      G.stats.scored['granary']=(G.stats.scored['granary']||0)+1}
+    const spr=G.spr&&G.spr.id&&fs.find(f=>f.s+f.k+f.p===G.spr.id);
+    if(spr){const o=P(spr.p);o.score+=3;o.sc.extra+=3;lg(`${o.nm}’s sprite was on the field. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}
+    if(fs.length){sendHome(fs);fx('home',r)}}}
 function storyBeat(kind,d){let t='';
   if(kind==='half')t='Half the tiles are down. Smoke rises from new hearths, and the valley is starting to look like a country.';
   if(kind==='bigtown')t=`A big town is finished. ${d.win.map(w=>P(w).nm).join(' and ')} score ${d.pts} points.`;
@@ -318,6 +352,8 @@ function finalScores(){// returns {per player breakdown} without changing G
     if(F.ty==='F'){const n=fieldCities(F).size;if(!n)continue;for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');add[w].field+=n*(pig?4:3)}det.push({ty:'F',r:root,n,win});continue}
     const pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
   if(G.ex.tb)for(const g of GOODS){const top=Math.max(...G.pl.map(p=>p.goods[g]));if(top>0)for(const p of G.pl)if(p.goods[g]===top)add[p.i].goods+=10}
+  // every granary scores 4 per finished town of its field for its owner (all granaries of one field each score)
+  for(const g of G.figs){if(g.k!=='brn')continue;const r=find(g.s),F=G.fd[r];const n=fieldCities(F).size;if(!n)continue;add[g.p].field+=4*n;det.push({ty:'B',r,n,pts:4*n,win:[g.p]})}
   // the sprite's owner scores 3 if the feature under his follower is still open at the end (fields too, even without a finished town)
   if(G.spr&&G.spr.id){const sf=G.figs.find(f=>f.s+f.k+f.p===G.spr.id);if(sf){const r=find(sf.s);if(!G.fd[r].done){add[sf.p].extra+=3;det.push({ty:'S',r,pts:3,win:[sf.p]})}}}
   // the crown holder scores 1 per closed town, the outlaw holder 1 per closed road
@@ -340,7 +376,7 @@ function finish(p){if(G.over)return;
   if(G.ex.ab&&G.abq==null&&!G.abDone&&p!=null){const seats=[];for(let i=0;i<G.np;i++){const q=(p+i)%G.np;if(P(q).abbey)seats.push(q)}if(seats.length&&holes().length){G.abq=seats;abAdvance();return}}
   endGame()}
 function endGame(){G.step=null;const {add,det}=finalScores();
-  for(const d of det){if(d.ty==='S'||d.ty==='K')continue;if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
+  for(const d of det){if(d.ty==='S'||d.ty==='K')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
     else{const F=G.fd[d.r];const k='end-'+(d.ty==='C'?'town':d.ty==='R'?'road':'priory');G.stats.scored[k]=(G.stats.scored[k]||0)+1;if(F.cat||F.inn)G.stats.scored[k+'-zero']=(G.stats.scored[k+'-zero']||0)+1}}
   if(G.ex.tb&&G.pl.some(p=>GOODS.some(g=>p.goods[g])))G.stats.scored['goods-majority']=1;
   for(const p of G.pl){const a=add[p.i];p.end=a;for(const k in a)p.score+=a[k]}
@@ -387,7 +423,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
   const before=G.cur;
   switch(m.act){case 'place':doPlace(m);break;case 'fig':doFig(m);break;case 'abb':doAbbot();break;case 'skip':finishTurn();break;case 'wyrm':doWyrm(m);break;
      case 'lady':doLady(m);break;case 'gate':doGate(m);break;case 'spr':doSpr(m);break;
-     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break;case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}case 'abbey':doAbbey(m);break;case 'pass':abAdvance();break;case 'cart':doCart(m);break}
+     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break;case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}case 'abbey':doAbbey(m);break;case 'pass':abAdvance();break;case 'cart':doCart(m);break;case 'barn':doBarn(m);break}
   UI.mv={p:s,m,k:before.k};
   if(typeof onMoveDone==='function')onMoveDone(m,s,before);
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
@@ -409,7 +445,10 @@ function checkInvariants(){const v=[];if(!G)return v;
   for(const p of G.pl){const s=Object.values(p.sc).reduce((a,b)=>a+b,0)+Object.values(p.end).reduce((a,b)=>a+b,0);if(s!==p.score)v.push(`${p.nm} score ${p.score} != parts ${s}`)}
   if(G.ex.tb){const held=G.pl.reduce((a,p)=>a+GOODS.reduce((b,g)=>b+p.goods[g],0),0);let inDone=0;for(const r in G.fd){const F=G.fd[r];if(F.ty==='C'&&F.done)inDone+=GOODS.reduce((b,g)=>b+F.gd[g],0)}if(held!==inDone)v.push(`goods ${held} != ${inDone} in closed towns`)}
   // the wyrm lies on its tile: nothing stands there except a figure put there after it woke (skipped while it walks)
-  if(G.wyr&&G.wyr.at!=null&&G.step!=='wyrm'){for(const f of G.figs)if(G.sk[f.s]===G.wyr.at&&!(G.cur&&G.cur.k===G.wyr.at&&G.step==='fig'))v.push('figure on the wyrm tile '+G.wyr.at)}
+  // granaries: a field with a granary holds no follower once the turn is scored
+  // (checked once the turn is scored: while a figure is chosen or the wyrm walks, a joined field may still hold farmers)
+  if(G.ex.ab&&!['fig','wyrm','cap'].includes(G.step)){for(const f of G.figs)if(f.k==='brn'&&figsIn(find(f.s)).some(q=>isFol(q.k)))v.push('follower on a field with a granary')}
+  if(G.wyr&&G.wyr.at!=null&&G.step!=='wyrm'){for(const f of G.figs)if(f.k!=='brn'&&G.sk[f.s]===G.wyr.at&&!(G.cur&&G.cur.k===G.wyr.at&&G.step==='fig'))v.push('figure on the wyrm tile '+G.wyr.at)}
   if(G.spr&&G.spr.id&&!G.figs.some(f=>f.s+f.k+f.p===G.spr.id&&G.sk[f.s]===G.spr.k))v.push('sprite names no figure on its tile');
   if(!G.over&&sideToAct()<0)v.push('stuck');if(!G.over&&!validMoves().length)v.push('no legal move in '+G.step);return v}
 // rebuild the whole feature graph from the placed tiles and compare (slow; used by the tests)

@@ -88,6 +88,22 @@ tst('cart: through the gate into the town, or home by choice',()=>{const X=fresh
 tst('cart: two carts decide in turn order from the mover; the second may not take the same place',()=>{const X=fresh({ab:true},3,1);clear(X);lay(X,'BA_RRR',0,0,0);const l=roadAt(X,0,0,1);fig(X,0,'car',0,0,l);fig(X,2,'car',0,0,l);
   ok(lastTile(X,1,'BA_LR',1,0,1),'the road is finished');eqT('seat 2 first',2,X.sideToAct());const n=cartGoals(X).length;const m=X.validMoves().find(q=>q.s!==-1);X.performMove(m,2);eqT('then seat 0',['cart',0],[X.G.step,X.sideToAct()]);eqT('one place fewer',n-1,cartGoals(X).length)});
 
+// ---- the granary scores: one closed town of two tiles lies on the field ----
+function farmland(X){clear(X);lay(X,'BA_L',0,-1,-1);lay(X,'BA_L',0,0,-1);lay(X,'BA_L',0,-1,0);lay(X,'BA_C',1,1,0);lay(X,'BA_C',3,2,0);
+  const T=X.G.tiles['1,0'],r=X.find(T.s0+X.TSEG[T.t].findIndex(q=>q.ty==='C'));if(X.G.fd[r].oe.length)throw new Error('town open');X.G.fd[r].done=1}
+const fieldAt=(X,x,y)=>X.TSEG[X.G.tiles[X.key(x,y)].t].findIndex(q=>q.ty==='F');
+for(const [hog,want] of [[0,3],[1,4]])tst('granary placed: the farmers there score '+want+' for the town and go home',()=>{const X=fresh({ab:true,tb:true},2,1);farmland(X);
+  fig(X,1,'f',-1,-1,fieldAt(X,-1,-1));if(hog)fig(X,1,'pig',-1,0,fieldAt(X,-1,0));X.G.cur={p:0,t:id(X,'BA_L'),bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';X.G.total++;
+  ok(X.performMove({act:'place',x:0,y:0,r:0},0).success,'the fourth tile');ok(X.performMove({act:'barn',x:0,y:0},0).success,'the granary');
+  eqT('points',[0,want],scores(X));eqT('farmer and hog home',[7,1],[X.P(1).sup.f,X.P(1).sup.pig]);eqT('the granary stays',['brn'],X.G.figs.map(f=>f.k));
+  eqT('at the end 4 for its owner',[4,0],[0,1].map(q=>X.finalScores().add[q].field));eqT('invariants',[],X.checkInvariants());
+  const T=X.G.tiles['0,0'];X.G.cur={p:1,t:T.t,bonus:false,k:'0,0',bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig';ok(!X.figMoves(1).some(m=>m.act==='fig'&&X.TSEG[T.t][m.l].ty==='F'),'no farmer may enter')});
+for(const [hog,want] of [[0,1],[1,2]])tst('a field joined to a granary pays '+want+' for the town',()=>{const X=fresh({ab:true,tb:true},2,1);farmland(X);lay(X,'BA_L',0,0,0);lay(X,'BA_L',0,0,2);
+  const T=X.G.tiles['0,0'];X.G.figs.push({p:0,k:'brn',s:T.s0+fieldAt(X,0,0),x:0,y:0});X.P(0).sup.brn--;fig(X,1,'f',0,2,fieldAt(X,0,2));if(hog)fig(X,1,'pig',0,2,fieldAt(X,0,2));
+  ok(lastTile(X,0,'BA_L',0,1,0),'the joining tile');eqT('points',[0,want],scores(X));eqT('farmer home',7,X.P(1).sup.f);eqT('hog home',1,X.P(1).sup.pig)});
+tst('two granaries joined: each owner gets 4 per town',()=>{const X=fresh({ab:true},2,1);farmland(X);lay(X,'BA_L',0,0,0);const T=X.G.tiles['0,0'],U=X.G.tiles['-1,-1'];
+  X.G.figs.push({p:0,k:'brn',s:T.s0+fieldAt(X,0,0),x:0,y:0},{p:1,k:'brn',s:U.s0+fieldAt(X,-1,-1),x:-1,y:-1});eqT('4 and 4',[4,4],[0,1].map(q=>X.finalScores().add[q].field))});
+
 // ---- the reeve: banners in a town, two banners beat one follower, never into an occupied town ----
 tst('reeve: no banner, no points: a reeve alone in a town scores nothing at the end',()=>{const X=fresh({ab:true,ic:true},2,1);
   const G=X.G;const t0=id(X,'BA_C');lay(X,'BA_C',0,0,-1);const ci=segIdx(X,'BA_C','C');
@@ -118,6 +134,20 @@ tst('cart: home when no feature is free',()=>{const X=fresh({ab:true},2,1);clear
   G.cur={p:0,t:null,bonus:false,k:'0,0',bonusEarned:false,figPlaced:null,scored:[]};G.cur.carts=[{p:0,k:'car',to:[],r}];G.step='cart';
   const before=G.pl[0].sup.car;X.performMove({act:'cart',s:-1},0);eqT('cart went home',before+1,G.pl[0].sup.car);});
 
+// ---- the granary: a corner of four fields, placed by the new tile ----
+// the corner (0,0) is shared by (-1,-1),(0,-1),(-1,0),(0,0); BA_L has a field on all sides, BA_C has a town on the north edge
+{const X=fresh({ab:true},2,5);clear(X);X.G.pl[0].sup.brn=1;lay(X,'BA_L',0,-1,-1);lay(X,'BA_L',0,0,-1);lay(X,'BA_L',0,-1,0);
+  X.G.cur={p:0,t:id(X,'BA_L'),bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig';X.G.cur.k=X.key(0,0);
+  X.place(id(X,'BA_L'),0,0,0);X.G.total++;
+  const bm=X.figMoves(0).filter(m=>m.act==='barn');eqT('granary offered at the corner',[{act:'barn',x:0,y:0}],bm);
+  X.G.pl[0].sup.brn=0;ok(!X.figMoves(0).some(m=>m.act==='barn'),'no granary left, none offered');}
+{const X=fresh({ab:true},2,6);clear(X);X.G.pl[0].sup.brn=1;lay(X,'BA_C',2,-1,-1);lay(X,'BA_L',0,0,-1);lay(X,'BA_L',0,-1,0);
+  X.place(id(X,'BA_L'),0,0,0);X.G.total++;X.G.cur={p:0,t:id(X,'BA_L'),bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig';X.G.cur.k=X.key(0,0);
+  ok(!X.figMoves(0).some(m=>m.act==='barn'),'a town touches the corner: no granary');}
+{const X=fresh({ab:true},2,7);clear(X);X.G.pl[0].sup.brn=1;lay(X,'BA_L',0,-1,-1);lay(X,'BA_L',0,0,-1);
+  X.place(id(X,'BA_L'),0,0,0);X.G.total++;X.G.cur={p:0,t:id(X,'BA_L'),bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig';X.G.cur.k=X.key(0,0);
+  ok(!X.figMoves(0).some(m=>m.act==='barn'),'the fourth square is empty: no granary');}
+{const X=fresh({ab:false},2,8);clear(X);ok(!X.G.pl[0].sup.brn,'without ex.ab no granary in supply');}
 // ---- whole games: random seat choices, invariants after every move, rebuild at the end ----
 const configs=[{ab:true},{ab:true,wy:true,tw:true},{ab:true,ic:true,tb:true,river:true,abb:true,kr:true}];
 for(const ex of configs)for(const np of [2,3,4]){
