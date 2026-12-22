@@ -531,24 +531,24 @@
     {
      "what": "Extra spirit card: +2 per animal cube next to the spirit cube",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "FORUM",
-     "note": "effect from one shop event page; confirm on a photo of the card"
+     "note": "effect from one event page; not seen on a photo of the card"
     },
     {
      "what": "Habitat of that card",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
      "source": "FORUM",
-     "note": "searched publisher site, web shops, event pages; the fan database refused the page"
+     "note": "no picture of the card found (publisher site, shops, event pages, two searches); ours: a field between two single leaves"
     },
     {
      "what": "Clear spirit pawns that replace the spirit cubes (looks only)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -557,26 +557,26 @@
      "rule": "10 spirit cards in the deal",
      "change": "an 11th spirit card joins the spirit deal (2 dealt, 1 kept)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: gift: the 11th spirit is dealt with the other ten",
      "source": "LIST"
     },
     {
      "rule": "Spirit bonuses count landscapes",
      "change": "this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: gift spirit: 2 for each animal block on a hex next to it",
      "source": "FORUM"
     },
     {
      "rule": "Solo suns: spirit adds +1 or +0",
      "change": "not stated",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js: gift spirit, alone: no sun of its own",
      "source": "BOOK",
-     "note": "which value this card adds is on the card; searched the rule book of this box, the publisher page and web reviews"
+     "note": "the sun value stands on the card, which we have not seen; it counts pieces, not groups, so +0 like the other counting spirits"
     }
    ]
   },
@@ -695,8 +695,8 @@
      "rule": "Mirroring with other modules",
      "change": "the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: the 42 base cards mirrored fit as before; all boxes on sides A, B, C and D, 40 games each",
      "source": "BOOK"
     }
    ]
@@ -838,10 +838,9 @@
      "rule": "Spirit and echo cubes",
      "change": "may never go on a tile stack; only animal cubes",
      "kind": "exception",
-     "state": "part",
-     "test": "boxes-test.js: a spirit cube never goes on a refuge",
-     "source": "BOOK",
-     "note": "echo cubes come with the echo box"
+     "state": "in",
+     "test": "boxes-test.js: a spirit cube never goes on a refuge; an echo never goes on a refuge",
+     "source": "BOOK"
     },
     {
      "rule": "Unfinished tile at the end",
@@ -873,10 +872,9 @@
      "rule": "With the mini expansion, spirits and other modules",
      "change": "any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles",
      "kind": "combination",
-     "state": "part",
-     "test": "boxes-test.js: refuges mix with spirits, any side and the other boxes",
-     "source": "BOOK",
-     "note": "echo cubes come with the echo box"
+     "state": "in",
+     "test": "boxes-test.js: all boxes on sides A, B, C and D, 40 games each; an echo never goes on a refuge",
+     "source": "BOOK"
     }
    ]
   },
@@ -1010,8 +1008,8 @@
      "rule": "With the other modules",
      "change": "any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: all boxes on sides A, B, C and D, 40 games each",
      "source": "BOOK"
     }
    ]
@@ -1025,23 +1023,23 @@
     {
      "what": "Echo cards (2 cube spaces each, one habitat)",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Echo card faces (habitat and track)",
      "published": 10,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "searched the rule book (example picture too small), publisher page, reviews, guides"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "all ten homes read on publisher pictures; every card has the same 2 and 5 points"
     },
     {
      "what": "Echo cubes (own colour)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1050,73 +1048,73 @@
      "rule": "Set-up: animal deck",
      "change": "shuffle the 10 echo cards into the deck before dealing 5 face up (42, or 52 with the mini expansion)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: set-up: 42 cards, 52 with the three-colour box",
      "source": "BOOK"
     },
     {
      "rule": "Take 1 animal card per turn",
      "change": "take an echo card instead of an animal card; needs fewer than 4 cards and tiles; put 2 echo cubes on it",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: an echo card is taken instead of an animal card and gets 2 blocks; echo cards share the 4 places",
      "source": "BOOK"
     },
     {
      "rule": "Place a cube on the home space",
      "change": "echo cubes are placed like animal cubes, optional, any number, any time, when the habitat is there",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: each of the 10 echoes settles on its home hex",
      "source": "BOOK"
     },
     {
      "rule": "One cube per space",
      "change": "one echo cube and one animal or spirit cube may share a space, in either order; never two echo cubes",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: an animal joins an echo; the other order too; never two echoes",
      "source": "BOOK"
     },
     {
      "rule": "Completing a card",
      "change": "both cubes placed: card complete, leaves the 4 limit",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: both blocks placed: the card is finished",
      "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "each echo cube: 2 points alone, 5 points if its space also holds an animal or spirit cube; no card track points are stated",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: an echo alone = 2; with an animal 5; no points of its own",
      "source": "BOOK"
     },
     {
      "rule": "Unplaced echo cubes",
      "change": "no penalty",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: blocks left on the card cost nothing",
      "source": "BOOK"
     },
     {
      "rule": "Token on an echo cube, tie-break, solo",
      "change": "not stated",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js: our reading: nothing stacks on a hex with an echo; echoes do not count when tied",
      "source": "BOOK",
-     "note": "whether a token may cover a lone echo cube, whether echo cubes count in the tie-break, and solo use are not stated; searched the rule book of this box, the publisher page and web reviews"
+     "note": "not in the book; read like the animal blocks for stacking, and \"animal cubes\" literally for the tie-break; solo suns unchanged"
     },
     {
      "rule": "With spirits and refuges",
      "change": "a spirit cube also makes the 5-point pair; echo cubes never go on tiles",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: a spirit block makes the 5 too; an echo never goes on a refuge",
      "source": "BOOK"
     }
    ]
@@ -1133,15 +1131,7 @@
      "ours": 0,
      "state": "missing",
      "source": "LIST",
-     "note": "art only"
-    },
-    {
-     "what": "Which base card it replaces",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "searched shop listings and the web"
+     "note": "art only; it is base spirit 39 (4 for each mountain of height 2 or 3), found on a database page"
     }
    ],
    "rules": [

@@ -49,7 +49,7 @@ function jobCheck(p,keep){const snap=JSON.stringify(G.plan),la=UI.lastAct;const 
 function applyMove(p){if(!p.move)return 'nothing to move';unplace(p.move.id);const r=doJob(p.act.type,p.act.tgt,p.act.alt,p.lead);if(r)return r;return null}
 // ---------- food: every way to get some today, including threat rewards and the hunt ----------
 function foodIn(list){let n=0;for(const op of list||[]){if(op[0]==='res'&&(op[1]==='food'||op[1]==='pfood'))n+=op[2];if(op[0]==='resPer'&&(op[1]==='food'||op[1]==='pfood'))n+=living().length;if(op[0]==='gatherExtra')n+=0}return n}
-function gatherYield(pos,i){const m=G.map[pos];const s=srcs(pos).find(x=>x.i===i);if(!s)return 0;let n=1;if(s.s!=='wood'&&m.tok.food)n++;return n}
+function gatherYield(pos,i){const m=G.map[pos];const s=srcs(pos).find(x=>x.i===i);if(!s||m.exh[i]==='lost')return 0;let n=SCENARIOS[G.scen].gather2?2:1;if(s.s!=='wood'&&m.tok.food)n++;return n}
 function foodOpts(){const o=[];
   for(const m of G.map){const t=tileAt(m.id);if(!t||m.id===G.camp.pos||dist(G.camp.pos,m.id)>2)continue;for(const s of srcs(m.id)){if(s.ex||s.s==='wood')continue;const tgt={pos:m.id,i:s.i};if(targetWhy('gather',tgt))continue;const n=actNeed({type:'gather',tgt});
     o.push({type:'gather',tgt,food:gatherYield(m.id,s.i),pawns:n.max,title:`${s.s==='fish'?' Fish':' Birds'} at place ${m.id+1}`,sure:true,v:gatherYield(m.id,s.i)/n.max-(m.tok.beast&&G.weapon<1?.3:0)})}}
@@ -145,7 +145,11 @@ function goalSteps(){const o=[];const inv=(k,w,why)=>{const m=missingTerrain(k);
     if(SCEN.volcano.lands()<t&&e!=null)o.push({w:lavaDay(G.camp.pos)<=G.round+2&&mustNext(e)?97:72,icon:'',title:`Explore new land (${SCEN.volcano.lands()}/${t})`,why:'Lands are half of the goal, and lava takes them from day 4.',act:{type:'explore',tgt:e},done:jobPlanned('explore',e)});
     if(sp&&G.sc.shrines.length<s)o.push({w:76,icon:'',title:`Search a shrine (${G.sc.shrines.length}/${s})`,why:'Shrines are the other half of the goal.',act:{type:'special',tgt:sp},done:jobPlanned('special',sp)});
     if(SCEN.volcano.met())inv('skiff',95,'takes everyone home');else if(!has('rope'))inv('rope',G.round>=4?74:50,'is needed for the skiff');break}
-  case 'settlers':{const next=G.sc.goals.filter(k=>!has(k)).sort((a,b)=>(missingTerrain(a)?1:0)-(missingTerrain(b)?1:0))[0];if(next)inv(next,60,'is one of the nine things our settlement needs');if(G.camp.pal<1&&hasShelter())o.push({w:45,icon:'',title:'Build a palisade',why:'The settlement needs a palisade of 1 or more.',act:{type:'build',tgt:{k:'pal'}},done:jobPlanned('build',{k:'pal'})});if(G.weapon<1)o.push({w:45,icon:'',title:'Make a weapon',why:'The settlement needs a weapon of 1 or more.',act:{type:'build',tgt:{k:'weapon'}},done:jobPlanned('build',{k:'weapon'})})}break}
+  case 'settlers':{const next=G.sc.goals.filter(k=>!has(k)).sort((a,b)=>(missingTerrain(a)?1:0)-(missingTerrain(b)?1:0))[0];if(next)inv(next,60,'is one of the nine things our settlement needs');if(G.camp.pal<1&&hasShelter())o.push({w:45,icon:'',title:'Build a palisade',why:'The settlement needs a palisade of 1 or more.',act:{type:'build',tgt:{k:'pal'}},done:jobPlanned('build',{k:'pal'})});if(G.weapon<1)o.push({w:45,icon:'',title:'Make a weapon',why:'The settlement needs a weapon of 1 or more.',act:{type:'build',tgt:{k:'weapon'}},done:jobPlanned('build',{k:'weapon'})})}break
+  default:{const S=SC(),sp=S.specials||{};   // an island of the box: its own jobs, its own inventions, new land
+    for(const k in sp){const s=sp[k],on=jobPlanned('special',k);if(!on&&(s.shown&&!s.shown()||s.why()))continue;const w=s.worth();if(w>1)o.push({w:66+Math.min(30,w),icon:'',title:s.n,why:s.gives(),act:{type:'special',tgt:k},done:on})}
+    for(const k in SCENARIOS[G.scen].invs)if(S.invWorth(k)>5&&!has(k)&&invWhy(k)!=='not on this island')inv(k,70,'is part of our goal');
+    const e=bestExplore();if(e!=null&&S.exploreWorth&&S.exploreWorth(e)>0)o.push({w:62,icon:'',title:'Explore new land',why:'Our goal needs more land.',act:{type:'explore',tgt:e},done:G.plan.acts.some(a=>a.type==='explore')})}}
   return o}
 // the red priorities that are still open and could be fixed: Start the day asks first
 function uncoveredRed(){return priorities().filter(p=>p.red&&!p.done&&(p.can||p.move))}

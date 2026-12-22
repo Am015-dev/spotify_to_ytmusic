@@ -54,7 +54,7 @@ var ICONS = {};
 function carPic(col, a, w) {   /* the same car as a picture for lists and sheets */
   var key = col % TEAM.length + '|' + a; if (ICONS[key]) return ICONS[key]; var cv = document.createElement('canvas'); cv.width = 330; cv.height = 210; var c = cv.getContext('2d'); c.scale(3, 3); drawCar(c, col % TEAM.length, 60, 38, a, { k: .92 }); return (ICONS[key] = cv.toDataURL());
 }
-function carIcon(col, a) { return '<img class="ci" alt="" src="' + carPic(col, a == null ? .32 : a) + '">'; }
+function carIcon(col, a) { var u = window.gxExp && gxExp('car-' + COLS[col].id); if (u) return '<img class="ci" alt="" style="object-fit:contain" src="' + u + '">'; return '<img class="ci" alt="" src="' + carPic(col, a == null ? .32 : a) + '">'; }
 
 /* ---------- things that float, wave, cheer ---------- */
 function drawBoat(c, b, t) {

@@ -118,6 +118,17 @@ def inject_menu(html_path):
     t = t[:i] + blk + t[i:] if i >= 0 else blk + t
     pathlib.Path(html_path).write_text(t, encoding="utf-8")
 
+def inject_exp(html_path, slug):
+    """Painted expansion pictures (games/<slug>/media/exp-*.webp): list the files that exist so a game never asks for a missing one.
+    window.gxExp(name, with or without its "exp-x1-") -> url or null; window.gxExpImg(name, onload) -> a loaded Image or null (canvas games). Nothing is added while there is no file."""
+    have = sorted(p.stem for p in (REPO / "games" / slug / "media").glob("exp-*.webp"))
+    t = pathlib.Path(html_path).read_text(encoding="utf-8")
+    if not have or 'id="gx-exp"' in t: return
+    blk = '<script id="gx-exp">(function(){var H=' + json.dumps(have) + ',C={};window.gxExp=function(n){var f=H.filter(function(h){return h===n||h.replace(/^exp-x\\d+-/,"")===n})[0];return f?"media/"+f+".webp":null};window.gxExpImg=function(n,cb){var u=gxExp(n),i=C[n];if(!u)return null;if(!i){i=C[n]=new Image();if(cb)i.onload=function(){cb(i)};i.src=u}return i.complete&&i.naturalWidth?i:null};H.forEach(function(n){gxExpImg(n)})})()</script>\n'
+    m = re.search(r"<head[^>]*>|<meta charset[^>]*>", t, re.I)
+    i = m.end() if m else max(t.find("<script"), 0)
+    pathlib.Path(html_path).write_text(t[:i] + blk + t[i:], encoding="utf-8")
+
 # gx-wide.js (shell): big-PC scale-up of narrow-card layouts. On for every game; list a slug here to opt it out (and say why).
 WIDE_OFF = {
     "wildhaven",      # fills 71% by itself; its sliding Quick game drawer made the whole page shrink 2 s later
@@ -197,10 +208,14 @@ def main():
     bad = [s for s in slugs if s not in GAMES]
     if bad: sys.exit("unknown slug(s): %s\nknown: %s" % (" ".join(bad), " ".join(GAMES)))
     # cost guard (fails the build) and fresh code maps (games-src/<dir>/MODULES.md: read these, not the built files)
+    if a.deploy and slugs:   # the four laws (PLAYBOOK-MISTAKES.md, top)
+        if subprocess.run([sys.executable, str(SCRIPTS / "laws.py"), *slugs]).returncode: sys.exit("deploy stopped by laws.py: a law is broken or not measured (PLAYBOOK-MISTAKES.md, THE FOUR LAWS)")
     g = subprocess.run([sys.executable, str(SCRIPTS / "guard.py")], capture_output=True, text=True)
     print(g.stdout.rstrip())
     if g.returncode:   # a finding about another game must not stop this build (22 Dec: one new file blocked all 34 games, twice)
         hits = re.findall(r"^\s+\((\w)\) ([a-z-]+): ", g.stdout, re.M)
+        for k, d in re.findall(r"^\s+\((\w)\) games-src/([\w-]+)/", g.stdout, re.M):   # a finding named by its file: whose folder is it
+            hits.append((k, next((s for s, v in GAMES.items() if v[0].split("/")[0] == d), d)))
         n = int((re.search(r"GUARD FAILED \((\d+)\)", g.stdout) or [0, 0])[1])
         if a.deploy or n != len(hits) or any(h[1] in slugs or h[1] not in GAMES for h in hits): sys.exit("build stopped by guard.py (see the Fix: hints above)")
         print("guard: only other games are concerned, going on")
@@ -228,6 +243,7 @@ def main():
             inject_lab(out / s / "index.html")
             inject_menu(out / s / "index.html")
             inject_wide(out / s / "index.html", s)
+            inject_exp(out / s / "index.html", s)
             status[s], why[s] = "BUILT", ""
         print(f"[build] {s:18} {status[s]} {why[s]}", flush=True)
 

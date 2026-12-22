@@ -34,7 +34,7 @@ const PAGES=[
  {id:'rows',title:'What a row gives',blocks:[
   ['table',[['Birds in row','Food','Eggs','Cards'],['0','1','2','1'],['1','1 + trade','2 + trade','1 + trade'],['2','2','3','2'],['3','2 + trade','3 + trade','2 + trade'],['4','3','4','3'],['5','3 + trade','4 + trade','3 + trade']]],
   ['row',rbFood('fish'),'A trade, if you like','A card for 1 more food, a food for 1 more egg, or an egg for 1 more card.'],
-  ['line','The trade is offered before the row’s gain.']]},
+  ['line','The trade is offered after the row’s gain, once.']]},
  {id:'play',title:'Play a bird',blocks:[
   ['step','Pay the food on its card. Any 2 food can stand in for 1.'],
   ['step','Pay the eggs its space costs.'],
@@ -45,11 +45,11 @@ const PAGES=[
   ['row',()=>kindIcon('brown'),'Brown: when its row is used','One by one, from right to left.'],
   ['row',()=>kindIcon('white'),'White: when played','Once.'],
   ['row',()=>kindIcon('pink'),'Pink: on other turns','It answers what another player does.'],
-  ['line','You are asked when a power also helps others. One that only helps you works by itself.']]},
+  ['line','Every power is your choice: you are asked, bird by bird. <b>Use all</b> says yes for the rest of the row.']]},
  {id:'example',title:'One turn',blocks:[
   ['example',rbTurn,'Your forest has one bird, the Sun Kinglet.'],
   ['step','Use the forest. One bird means <b>1 food die</b>: you take seed.'],
-  ['step','That space has a trade: you discard a card and take <b>1 more</b> die, fish.'],
+  ['step','That space has a trade: you may now discard a card for <b>1 more</b> die, fish.'],
   ['step','Then the Kinglet’s brown power: <b>1 grub</b> from the supply.'],
   ['step','You end with 3 more food.']]},
  {id:'goals',title:'Round goals',blocks:[
@@ -88,12 +88,28 @@ const PAGES=[
   ['line','Its bonus card scores nothing. A tie with you counts it as having 2 leftover food.'],
   ['line','It has no food or hand, so powers for everyone, or for who has fewest birds, leave it out. You cannot copy its power.']]},
  {id:'box',title:'What is in the box',blocks:[
-  ['table',[['Cards','How many'],['Birds','170'],['Bonus cards','26'],['Round goals','16, on 8 double tiles']]],
+  ['table',[['Cards','How many'],['Birds','180, of them 10 for quick first games'],['Bonus cards','26'],['Round goals','16, on 8 double tiles']]],
   ['row',rbBird('tidal-warbler'),'All cards','In the menu, under Read, you can look at each one.']]},
+ {id:'x1',title:'Extra box: Old World birds',blocks:[
+  ['line','81 birds, 5 bonus cards and 10 round goals join the piles. Switch it on where you choose the players.'],
+  ['row',()=>kindIcon('teal'),'Hourglass: when a round ends','These birds work after the last cube, before the round goal is scored.'],
+  ['row',rbBird('amber-heron'),'Wide birds','Lie over 2 spaces of a row for the price of 1.'],
+  ['row',rbBird('storm-harrier'),'On top','Four hunters may be laid free on a bird of yours. It becomes a tucked card, its eggs and food go away.'],
+  ['line','Some goals give points for nothing: read what they count.']]},
+ {id:'x2',title:'Extra box: Southern Isles',blocks:[
+  ['line','95 birds, 5 bonus cards, 8 round goals, new dice and new mats.'],
+  ['row',rbFood('nectar'),'Nectar','Pays for any 1 food. You start with 1. All you still have is lost when a round ends, and it cannot be stored.'],
+  ['row',rbCube,'Spent nectar','Lies by the row it paid in. At the end, for each row: most spent 5 points, second 2.'],
+  ['row',()=>kindIcon('yellow'),'Yellow: at the end of the game','Works once, after round 4.'],
+  ['line','Birds that cannot fly have no wings to measure: they fit where a power asks for any wing size.']]},
+ {id:'x2mats',title:'The new mats',blocks:[
+  ['table',[['Birds in row','You gain','Trades'],['0','1','1'],['1','2','0'],['2','2','1'],['3','2','1, grassland 2'],['4','3','1'],['5','4','0']]],
+  ['row',rbFood('any'),'New dice, new birds','With 1 or 3 birds in the forest or wetland, you may first pay 1 food to throw all dice again, or to renew the birds for sale.'],
+  ['line','Trades: a card for food. A card or a food for an egg. An egg or a nectar for a card.'],
+  ['line','You can also play with these mats alone.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Numbers and powers follow a published bird card game, counted card by card.'],
   ['line','The birds, names, pictures and wing widths are ours, and so are the words the four name cards look for, and the Flock’s cards.'],
-  ['line','One known difference: a row’s trade comes before the row’s gain, not after.'],
   ['line','Food, egg and cube icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.']]}];
 GXR.init({key:'perch-and-plume',title:'How to play',pages:PAGES,drawer:'rulesd',
   colors:{paper:'#fffdf6',ink:'#2b2135',soft:'#5b4f66',line:'#e6dcc4',head:'#2b2135',headInk:'#fffdf6',go:'#ffcf3f',goInk:'#2b2135'}});

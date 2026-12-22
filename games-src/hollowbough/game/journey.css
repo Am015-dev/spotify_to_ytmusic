@@ -1,0 +1,24 @@
+/* ===== The journey: bark, cream paper and leaves, like the table. Map src/place.js, animals src/folk.js, stages src/scenes.js, screens shell/gx-journey.css and gx-story.css ===== */
+.gxc.gxj-on{--gxj-card:#fbf4e2;--gxj-ink:#2f2418;--gxj-dim:#66523a;--gxj-line:#dcc99c;--gxj-go:#376427;--gxj-road:#f0d9a6;--gxj-road-edge:#6b4526;--gxj-walk:#d9783a;--gxj-walk-edge:#8f431c;--gxj-ahead:#9a7a48;--gxj-next:#d0522f;--gxj-done:#5f8f4a;--gxj-head:#3a2a1c}
+.gxj-on .gxj-card,.gxj-on .gxj-call{border:2px solid #6b4526}
+.gxj-on .gxj-sign{border:2px solid #3a2417}
+.gxj-on .gxj-face{border-radius:14px;border:2px solid #6b4526}
+.gxj-on .gxj-lv{background:#241910}.gxc.gxj-on .gxj-lv button[aria-pressed=true]{background:#f1cf62;color:#2f2418}
+.gxc.gxj-on .gxj-row .hb-pick{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}
+.hb-pick svg{width:min(150px,30vw);height:auto}.hb-pick b{font-size:18px}
+/* the story's stage: a curtain of leaves' green, cream label */
+.hb-tale{--gxs-room:#3a2a1c;--gxs-cloth:#4b7a3a;--gxs-cloth2:#38602b;--gxs-sky:#cfe9ee;--gxs-paper:#fbf4e2;--gxs-ink:#2f2418;--gxs-go:#376427;--gxs-go-ink:#fff;--gxs-mark:#c8553a;--gxs-mark-off:#dcc99c}
+.hb-tale .gxs-stage,.hb-tale .gxs-label{border:2px solid #3a2417}
+/* the title: one way in, one way to play, one journey, the rest under More */
+#start .sbtn.jrn{flex-direction:row;align-items:center;gap:12px;background:linear-gradient(180deg,#fdebc2,#f3cf83)}
+#start .jrn i{flex:none;height:56px;width:44px;display:grid;place-items:center}#start .jrn i img{height:62px}
+#start .jrn .jt{display:flex;flex-direction:column;opacity:1}
+#start .sbtn span{opacity:1;font-size:14px}
+#start .more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;border-radius:12px;list-style:none}
+#start .more>summary::after{content:'';width:9px;height:9px;margin:-4px 0 0 10px;border:solid #2f2418;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#start .more[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+#start .more[open]{display:flex;flex-direction:column;gap:10px}#start .more[open]>*+*{margin-top:10px}
+#start .opts .seg .lbl,#start .more .seg .lbl{flex:0 0 100%}
+#start .opts{flex-direction:row;flex-wrap:wrap;gap:8px 22px}
+@media (min-width:1500px) and (min-height:900px){#start.art .scard{zoom:1.3}}
+#start .more .sbtn{width:100%}

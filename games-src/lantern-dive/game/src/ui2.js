@@ -65,6 +65,8 @@ function shownEl(s) {
   return w;
 }
 // what a diver holds, as things on the table: a fan of card backs and a pile of won tricks, each with its number
+// the reminder card: it stands in the hand of a diver whose shown card lies on the table
+const remEl = (w) => h('span.remc', { title: 'Reminder card: the shown card is on the table', html: KIT.reminderSVG({ w }) });
 const fanEl = n => h('span.bdg.n', { title: n + (n === 1 ? ' card left' : ' cards left') }, ...Array.from({ length: Math.min(5, n) }, (_, i, a) => h('i', { style: 'transform:rotate(' + ((i - (Math.min(5, n) - 1) / 2) * 9) + 'deg)' })), h('b', String(n)));
 const pileEl = n => h('span.bdg.t' + (n ? '' : '.none'), { title: n + (n === 1 ? ' trick won' : ' tricks won') }, h('i'), h('b', String(n)));
 // who may be voted for / is still deciding, shown on the seats instead of a roster
@@ -83,7 +85,7 @@ function seatEl(s, act, mk) {
   const av = h('span.av', { 'data-key': 'seat' + s }, h('span.face', { html: avatarS(s, 80) })); if (cm) av.append(h('span.cm', { html: cmdHTML(20), title: 'Captain' }));
   const t = !p.pingUsed && G.comm !== 'none' ? pingTok(s, 18) : null; if (t) { t.classList.add('pk'); av.append(t); }   // seats show only a ready token (green, as on your own 'Signal ready' pill); a spent one disappears
   const sh = shownEl(s); if (sh) av.append(h('span.pg', sh));
-  b.append(av, h('span.nm', p.name), h('span.st', fanEl(p.hand.length), pileEl(won)));
+  b.append(av, h('span.nm', p.name), h('span.st', fanEl(p.hand.length), LD.reminder(G, s) ? remEl(14) : null, pileEl(won)));
   const js = jobs(s), jb = h('span.jobs'); tight = UI.seatH && UI.seatH.tight && js.length > 1, most = tight ? 0 : 2; js.slice(0, most).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > most) jb.append(h('span.jc.more', tight ? js.length + ' jobs' : '+' + (js.length - 2)));   // tight: a small phone full of jobs; a tap on the seat shows them
   b.append(jb); return b;
 }
@@ -227,6 +229,7 @@ function renderMine(v) {
   const me = h('button.me' + (act === s ? '.act' : '') + (mk.vote.has(s) ? '.glow' : '') + (mk.pend.has(s) ? '.pend' : '') + (mk.ready.has(s) && G.phase === 'pass' ? '.rdy' : ''), { type: 'button', 'data-a': 'seat', 'data-seat': s, 'aria-label': 'Your seat' });
   const av = h('span.av', { 'data-key': 'seat' + s }, h('span.face', { html: avatarS(s, 80) })); if (cm) av.append(h('span.cm', { html: cmdHTML(20), title: 'Captain' }));
   me.append(av, h('span.nm', v >= 0 && (UI.mode !== 'hot' && !NET.on) ? 'You' : p.name), pileEl(tricksWon()[s]));
+  if (LD.reminder(G, s)) me.append(remEl(14));
   box.append(me);
   if (!p.helper && G.comm !== 'narc') box.append(h('span.sigst' + (p.pingUsed || G.comm === 'none' ? '.used' : ''), { title: 'Your signal token' }, h('span.tok', { html: KIT.pingSVG({ size: 22, spent: false }) }), h('span.sgt', isPh() ? (G.comm === 'none' ? 'None' : p.pingUsed ? 'Used' : 'Ready') : (G.comm === 'none' ? 'No signals' : p.pingUsed ? 'Signal used' : 'Signal ready'))));
   if (G.comm === 'narc') box.append(h('span.pbtn.pool', { html: KIT.pingSVG({ size: 22 }) + '<b>' + G.pool + '</b>' }));
@@ -284,7 +287,7 @@ function renderHand(v) {
     const cls = 'hc' + (UI.sel === c ? '.sel' : '') + (dim ? '.dim' : '') + (glow ? '.glow' : '') + (pinged.has(c) ? '.pinged' : '') + (UI.pingSel && glow ? '.pk' : '') + (UI.giveSel === c ? '.sel' : '') + (got.has(c) ? '.got' : '');
     const b = h('button.' + cls.split('.').filter(Boolean).join('.'), { type: 'button', 'data-a': 'hcard', 'data-id': c, 'data-px': 'card', 'data-pk': 'h:' + c, 'aria-label': cname(c) + (dim ? ', not allowed now' : '') + (pinged.has(c) ? ', shown to the team' : '') + (got.has(c) ? ', you got this card in the flare pass' : ''), 'aria-pressed': UI.sel === c ? 'true' : 'false' });
     b.append(cardN(c, 84));
-    if (pinged.has(c)) b.append(h('span.rm', { html: KIT.pingSVG({ size: 26, k: pk.get(c) }), title: 'You showed this card' }));
+    if (pinged.has(c)) b.append(h('span.rm', { html: KIT.pingSVG({ size: 26, k: pk.get(c) }), title: 'You showed this card' }), h('span.remb', { title: 'Reminder card', html: KIT.reminderSVG({ w: 18 }) }));
     if (UI.pingSel && UI.sel === c && spots.has(c)) b.append(h('span.pkw', { 'aria-hidden': 'true' }, PING_WORD[spots.get(c)] || 'Show'));
     if (got.has(c)) b.append(h('span.gotb', 'New'));
     { const jt = jobTag(c, v); if (jt) { b.append(h('span.jtg' + (jt.me ? '.me' : ''), { 'aria-hidden': 'true' }, jt.t)); b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ' + jt.long); } }

@@ -1,5 +1,5 @@
 // Win rates of the Journey: seat 0 is the 'normal' computer (stands in for an average player), at Easy, Medium and Hard, expansions on and off.
-// node tools/journey-sim.js [games=200] [part/parts, e.g. 0/4] [voyages v1,v2] [on|off|both]    prints one JSON line per voyage; tools/STORY.md holds the table
+// node tools/journey-sim.js [games=200] [part/parts, e.g. 0/4] [voyages v1,v2] [on|off|both]    prints one JSON line per voyage; ../JOURNEY.md holds the table
 const {load}=require('./load');const X=load(['data.js','engine.js','ai.js','voyages.js'],';globalThis.__V={VOYAGES,voyageGame,CHARMS,push(v){CAMP_PUSH=v}}');const V=X.ctx.__V;
 const A=process.argv.slice(2),N=+A[0]||200,[pt,pn]=(A[1]||'0/1').split('/').map(Number),only=A[2]&&A[2]!=='all'?A[2].split(','):null,which=A[3]||'both';
 let bad=0;

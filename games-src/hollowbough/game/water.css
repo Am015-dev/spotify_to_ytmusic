@@ -1,0 +1,27 @@
+/* ===== the add-on box High Water: the Stream panel (src/ui2.js) ===== */
+#bd.pv .wbox{display:flex;flex-direction:column;gap:6px;flex:1 1 0;min-height:0;overflow-y:auto;padding:0 2px 6px;color:#2a1f19}
+#bd.pv .whead{display:flex;justify-content:space-between;background:#fbf1d8;border-radius:10px;padding:4px 12px;font-size:16px}
+#bd.pv .whead>span{display:flex;align-items:center;gap:5px}#bd.pv .whead b{font-size:20px}
+.wlan{display:inline-flex;vertical-align:middle}
+#bd.pv .wrow{display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:14px;background:linear-gradient(180deg,#b9cfae,#5f8f8c);box-shadow:inset 0 0 0 3px #5b4026}
+#bd.pv .wspring{display:flex;align-items:center;gap:4px;font-size:14px}
+#bd.pv .wsk{display:inline-flex;gap:2px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+#bd.pv :is(.wland,.wfloat){display:flex;align-items:stretch;gap:8px;min-height:47px;padding:0;border:2px solid #5b4026;border-radius:11px;background:#fbf1d8;color:#2a1f19;font:inherit;text-align:left;overflow:hidden;cursor:pointer}
+#bd.pv .wpic{flex:0 0 72px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;background:var(--pa) center/cover}
+#bd.pv .wtx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:2px 8px 2px 0;font-size:14px;line-height:1.12}
+#bd.pv .wtx>b{font-size:15px}
+#bd.pv :is(.wland,.wfloat).glow{border-color:#e0a92e;box-shadow:0 0 0 2px #ffe08a,0 0 9px 2px rgba(255,214,100,.75)}
+#bd.pv .wfloats{display:flex;flex-direction:column;gap:5px}
+#bd.pv .wpart{display:flex;align-items:center;gap:6px;opacity:.72}#bd.pv .wpart>b{margin-left:auto;white-space:nowrap}
+#bd.pv .wpart.next{opacity:1;font-weight:700}#bd.pv .wpart.built{opacity:1;color:#3c5a24}
+#bd.pv .wcost{display:inline-flex;align-items:center;gap:2px}
+#bd.pv .wprom{background:#fbf1d8;border-left:6px solid #a43d31;border-radius:10px;padding:5px 12px;font-size:15px}#bd.pv .wprom b{display:block;font-size:14px}
+#bd.pv.water.tall .pv-tab .pv-tn{display:none}
+/* wide tables: Map and Stream share the first column; the switch sits on its upper edge */
+#bd.pv.water.wide .pv-panel:is([data-p=places],[data-p=stream]){grid-area:places;padding-top:44px}#bd.pv.water.lap .pv-panel:is([data-p=places],[data-p=stream]){grid-area:2/1}
+#bd.pv.water.wide .pv-panel:is([data-p=places],[data-p=stream]) .pv-h{display:none}
+#bd.pv.water.wide .wsws{grid-area:places;display:flex;gap:6px;align-self:start;z-index:4}#bd.pv.water.lap .wsws{grid-area:2/1}
+.wsw{position:relative;min-height:38px;padding:0 20px;border:2px solid #5b4026;border-radius:10px;background:#d9c49a;color:#2a1f19;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.wsw.on{background:#fbf1d8;box-shadow:inset 0 -4px 0 #c98a22}
+.wsw.hot::after{content:'';position:absolute;right:6px;top:5px;width:9px;height:9px;border-radius:50%;background:#e0a92e;box-shadow:0 0 0 2px #5a3c22}
+#bd.pv.water.wide:not(.wshow) .pv-panel[data-p=stream],#bd.pv.water.wide.wshow .pv-panel[data-p=places]{visibility:hidden;pointer-events:none}
+#bd.pv.water.lap:not(.lap-s) :is(.wland,.wfloat){min-height:74px}#bd.pv.water.lap:not(.lap-s) .wpic{flex-basis:128px}#bd.pv.water.lap:not(.lap-s) .wtx{font-size:17px}#bd.pv.water.lap:not(.lap-s) .wtx>b{font-size:19px}

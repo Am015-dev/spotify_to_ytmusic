@@ -24,7 +24,7 @@ function aiCov(b, cells) { var n = 0, c = 0; for (var i = 0; i < cells.length; i
 function aiLonelyFill(b) { var out = []; for (var i = 0; i < 81; i++) { if (b[i] !== -1) continue; var x = i % 9, y = (i / 9) | 0, nb = [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]], alone = true;
   for (var q = 0; q < 4; q++) { var nx = nb[q][0], ny = nb[q][1]; if (nx >= 0 && ny >= 0 && nx <= 8 && ny <= 8 && swHole(b[ny * 9 + nx])) { alone = false; break; } } if (alone) out.push(i); } return out; }
 function aiRuleVal(G, s) { // value of the stop rules for seat s (points as buttons); purse is -7 at the end
-  var v = G.purse && G.purse[s] ? -7 : 0, R = G.rule; if (!R) return v;
+  var v = G.purse && G.purse[s] ? -15 : 0, R = G.rule; if (!R) return v;
   var rx = G.rx, b = G.board[s], i, sh;
   if (R.pat && rx.pat[s] == null) { var taken = rx.patFirst != null && rx.patFirst !== s, pts = R.pat.pts, mul = 1; if (taken) { if (R.pat.second != null) pts = R.pat.second; else mul = .5; } sh = aiCov(b, swMap(R.pat.cells)); v += pts * sh * sh * mul; }
   if (R.blocks) for (i = 0; i < 9; i++) { sh = aiCov(b, swBlockCells(i)); v += R.blocks * sh * sh * sh; }
@@ -63,9 +63,15 @@ function aiEvalMove(G, m, s, st) { // returns [valueDelta, placement] by trying 
 function aiLeather(G, s) { var b = G.board[s], tool = G.pend && G.pend.tool, best = null, bs = -1e9; for (var i = 0; i < 81; i++) if (swPendOk(G, s, i, tool)) { var old = b[i]; b[i] = 100; var sc = aiHoles(b) + (AI_RV && old === 99 ? 2.5 : 0) + (AI_RV && G.rule ? aiRuleVal(G, s) / AI_W.holes : 0); b[i] = old; if (sc > bs) { bs = sc; best = i; } } return best == null ? { t: 'leather', skip: true } : { t: 'leather', x: best % 9, y: (best / 9) | 0 }; }
 function aiSkill(k, style) { // one smooth scale: k 0 = weakest (noisy, grabs, random leather), k 100 = hard exactly
   var t = Math.max(0, Math.min(100, k)) / 100, u = 1 - t;
-  return { n: 34 * u * u, g: .35 * u, r: .55 * t, l: u, st: style || null };
+  return { n: 34 * u * u, g: .35 * u, r: .55 * t, l: u, p: u * u, st: style || null };
 }
-function aiMoveSkill(G, L, rnd, s) { // skill object: noise, grab, rival reply weight, random leather, style
+function aiSloppy(G, s, m, rnd) { // a careless hand: the better of two places picked blindly
+  var p = swPriced(G, s, PATCHES[m.pid != null ? m.pid : swOffer(G)[m.k]]), all = swPlacements(G.board[s], p), b = G.board[s], best = null;
+  for (var i = 0; i < 2; i++) { var q = all[Math.floor(rnd() * all.length)], c = p.or[q[0]]; c.forEach(function (z) { b[(q[2] + z[1]) * 9 + q[1] + z[0]] = 50; }); var v = aiHoles(b); c.forEach(function (z) { b[(q[2] + z[1]) * 9 + q[1] + z[0]] = -1; }); if (!best || v > best[1]) best = [q, v]; }
+  return { t: 'buy', k: m.k, o: best[0][0], x: best[0][1], y: best[0][2] };
+}
+function aiMoveSkill(G, L, rnd, s) { var m = aiPick(G, L, rnd, s); return m.t === 'buy' && L.p > 0 && rnd() < L.p ? aiSloppy(G, s, m, rnd) : m; }
+function aiPick(G, L, rnd, s) { // skill object: noise, grab, rival reply weight, random leather, style
   var n = L.n || 0, g = L.g || 0, r = L.r || 0, l = L.l || 0, st = L.st || null;
   if (G.pend) { if (l > 0 && rnd() < l) { var mv = swMoves(G); return mv[Math.floor(rnd() * mv.length)]; } return aiLeather(G, s); }
   var cands = []; swMoves(G).forEach(function (m) { var e = aiEvalMove(G, m, s, st); if (e) cands.push(e); });
@@ -89,19 +95,20 @@ function aiAbs(G, s, st, m) { // absolute value for s after move m on a clone (b
 function aiLook(G, s, st) { // best absolute value over the legal moves now
   var best = null; swMoves(G).forEach(function (m) { var v = aiAbs(G, s, st, m); if (v != null && (best == null || v > best)) best = v; }); return best;
 }
-function aiUseTool(G, s, st) { // use the held tool when it leaves the best position more than 1 point better
+function aiUseTool(G, s, st, gain) { // use the held tool when it leaves the best position more than 1 point better
   if (!G.tool || !G.tool[s] || !swToolOk(G, s)) return false; var id = G.tool[s];
   if (id === 'square' && !aiLonelyFill(G.board[s]).length) return false; // a 1x1 only for a lonely hole
   var base = aiLook(G, s, st); if (base == null) return false;
   var C = swClone(G); if (!swApply(C, { t: 'tool' }).ok) return false;
+  if (C.pend) swApply(C, aiLeather(C, s)); // the spare square is sewn on, then comes the real turn
   var after = swWho(C) === s ? aiLook(C, s, st) : aiAbsVal(C, s, st); if (after == null) return false;
-  return after - base > 1;
+  return after - base > (gain == null ? 1 : gain);
 }
 function aiMove(G, level, rnd) {
   rnd = rnd || Math.random; var s = swWho(G); if (s < 0) return null;
   var strong = (level && typeof level === 'object') || level === 'normal' || level === 'hard', st = level && typeof level === 'object' ? level.st || null : null;
   AI_RV = !!strong && !(level && level.norule); // stop-rule and purse values only for the stronger levels (norule: test switch, off)
-  if (strong && !G.pend && G.tool && aiUseTool(G, s, st)) return { t: 'tool' };
+  if (strong && !G.pend && G.tool && aiUseTool(G, s, st, level.gain)) return { t: 'tool' };
   if (level && typeof level === 'object') return aiMoveSkill(G, level, rnd, s);
   if (G.pend) { if (level === 'simple' || level === 'easy' && rnd() < .5) { var mv = swMoves(G); return mv[Math.floor(rnd() * mv.length)]; } return aiLeather(G, s); }
   var moves = swMoves(G);

@@ -35,7 +35,7 @@
     undo: '<path d="M9 5L4 10l5 5M5 10h9a5.500 5.500 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1.500 2 1.500 3h5c0-1 .5-2 1.500-3A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
     cup: '<path d="M6 3h12v5a6 6 0 0 1-12 0zM9 18h6v3H9zM11 13h2v5h-2z" fill="currentColor"/>'
   };
-  g.Zohra = '<circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.500 9q5-3 8 0t7 0M4.500 14.500q4-3 8 0t7 0" fill="none" stroke="currentColor" stroke-width="2"/>'; g.floater = '<path d="M12 2a7 7 0 0 1 7 7c0 4-4 5-4.500 8h-5C9 14 5 13 5 9a7 7 0 0 1 7-7z" fill="currentColor"/><path d="M9.500 18.500h5V22h-5z" fill="currentColor"/>'; g.asteroid = '<path d="M8 4l7-1 5 5 1 7-5 5-8 1-5-5V9z" fill="currentColor"/>';
+  g.Zohra = '<circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.500 9q5-3 8 0t7 0M4.500 14.500q4-3 8 0t7 0" fill="none" stroke="currentColor" stroke-width="2"/>'; g.floater = '<path d="M12 2a7 7 0 0 1 7 7c0 4-4 5-4.500 8h-5C9 14 5 13 5 9a7 7 0 0 1 7-7z" fill="currentColor"/><path d="M9.500 18.500h5V22h-5z" fill="currentColor"/>'; g.camp = '<path d="M12 4L2 20h20zM12 11l-4 9h8z" fill="currentColor" fill-rule="evenodd"/>'; g.ship = '<path d="M12 2c4 4 5 8 5 13H7C7 10 8 6 12 2zM7 12l-4 6h4zM17 12l4 6h-4zM9 17h6l-3 5z" fill="currentColor"/>'; g.outpost = '<path d="M3 19a9 9 0 0 1 18 0z" fill="currentColor"/><path d="M12 10V3h6l-2 2 2 2h-6" fill="currentColor" stroke="currentColor"/>'; g.lock = '<path d="M5 11h14v10H5z" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/>'; g.council = '<path d="M3 9l9-6 9 6zM5 10h3v8H5zM10.500 10h3v8h-3zM16 10h3v8h-3zM3 19h18v3H3z" fill="currentColor"/>'; g.cube = '<path d="M12 2l9 5v10l-9 5-9-5V7z" fill="currentColor"/>'; g.asteroid = '<path d="M8 4l7-1 5 5 1 7-5 5-8 1-5-5V9z" fill="currentColor"/>';
   g.power = g.energy; g.wild = '<path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/>'; g.gift = '<path d="M4 10h16v11H4z" fill="currentColor"/><path d="M3 6.500h18V10H3zM12 6C9 1 5 3 7 6M12 6c3-5 7-3 5 0" fill="none" stroke="currentColor" stroke-width="2"/>';
   var ARW = function (d) { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; };
   g.look = '<path d="M2 12q10-11 20 0q-10 11-20 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>';
@@ -48,14 +48,14 @@
   function hx(t) { return '<i class="hx ' + t + '">' + gl(t) + '</i>'; }
   function gb(k) { return '<i class="gb cd">' + gl(k) + '</i>'; }
   function q(t) { return '<b class="q">' + t + '</b>'; }
-  function kindIcon(k) { return '<i class="cu" style="--c:#efe2c0;--d:#a08a5c;color:' + ({ microbe: '#5f7a20', animal: '#2f6343', science: '#27507a', fighter: '#8a2f2f', floater: '#b06a1a', asteroid: '#5a4a44', cube: '#7a4a9a' }[k] || '#333') + '">' + gl(k) + '</i>'; }
+  function kindIcon(k) { return '<i class="cu" style="--c:#efe2c0;--d:#a08a5c;color:' + ({ microbe: '#5f7a20', animal: '#2f6343', science: '#27507a', fighter: '#8a2f2f', floater: '#b06a1a', asteroid: '#5a4a44', camp: '#8a5432', cube: '#7a4a9a' }[k] || '#333') + '">' + gl(k) + '</i>'; }
   // ---------- effect symbols (the sentence comes on touch) ----------
   function many(n, f) { var a = Math.abs(n), s = ''; if (a > 3) return '<b class="q">' + a + '</b>' + f; for (var i = 0; i < a; i++) s += f; return s; }
   function amount(r, n) { return r === 'mc' ? cube('mc', Math.abs(n)) : many(n, cube(r)); }
-  function per(o) { var k = o.per.split(':'), d = o.div || 1, t = k[0] === 'tags' ? k[1].split(',').map(function (x) { return tag(x); }).join('') : k[0] === 'tag' || k[0] === 'tagOthers' ? tag(k[1], k[0] === 'tagOthers') : k[0] === 'events' ? tag('event', 1) : '<span class="anyt">' + hx('city') + '</span>'; return '<b class="q">/</b>' + (d > 1 ? '<b class="q">' + d + '</b>' : '') + t; }
+  function per(o) { var k = o.per.split(':'), d = o.div || 1, t = o.per === 'here' ? kindIcon(o._res || 'floater') : o.per === 'plain' ? gb('card') + q('0') : k[0] === 'floaters' ? kindIcon('floater') : o.per === 'parties' ? gb('council') : o.per === 'bare' ? gb('claim') : k[0] === 'outposts' ? gb('outpost') : k[0] === 'outpostsAll' ? '<span class="anyt">' + gb('outpost') + '</span>' : k[0] === 'tagAll' ? tag(k[1], 1) : k[0] === 'tags' || k[0] === 'pair' ? k[1].split(',').map(function (x) { return tag(x); }).join('') : k[0] === 'tag' || k[0] === 'tagOthers' ? tag(k[1], k[0] === 'tagOthers') : k[0] === 'events' ? tag('event', 1) : '<span class="anyt">' + hx('city') + '</span>'; return '<b class="q">/</b>' + (d > 1 ? '<b class="q">' + d + '</b>' : '') + t; }
   function box(s, red) { return '<span class="pb' + (red ? ' red' : '') + '">' + s + '</span>'; }
   function opSym(o, card) {
-    var n = o.n || 1;
+    var n = o.n || 1; if (o.per === 'here') o = Object.assign({ _res: card.res }, o);
     switch (o.op) {
       case 'prod': return box((n < 0 ? '<b class="q">-</b>' : '') + amount(o.r, n));
       case 'prodper': return box(amount(o.r, n) + per(o));
@@ -80,6 +80,11 @@
       case 'reveal': return gb('look') + tag(o.tag) + q(':') + opsSym(o.do, card);
       case 'find': return gb('look') + q(':') + many(n, gb('card')) + (o.tag ? tag(o.tag) : o.icon ? kindIcon(o.icon) : q('0'));
       case 'sister': return many(n, sis());
+      case 'delegate': return many(n, gb('council')) + (o.same ? q('=') : ''); case 'oust': return q('-') + gb('council'); case 'swapdel': return gb('council') + q('⇄'); case 'chair': return gb('council') + q('1'); case 'sellprod': return box(q('-1')) + q('➜') + q(n); case 'fine': return q('-') + cube('mc', n);
+      case 'anyres': return tag('wild') + (n > 1 ? q(n) : ''); case 'payany': return q('-') + tag('wild'); case 'board': return gb('gift') + q('?'); case 'allup': return gb('outpost') + q('+' + n); case 'cashany': return q('X') + kindIcon(card.res) + q('➜') + q('X') + tag('wild');
+      case 'floorprod': return box(q('0➜1')); case 'recess': return '<span class="red2">' + q('-') + cube('mc', 5) + box(q('-') + cube('mc', 1), 1) + '</span>'; case 'govstep': return gb('council') + q(':') + q('+1'); case 'sellhand': return q('X') + gb('card') + q('➜') + q('X') + cube('mc', n); case 'passnow': return q('pass'); case 'spread': return many(n, gb('card') + q('+1')); case 'survey': return gb('look') + q(n) + tag('Zohra');
+      case 'settle': return gb('outpost') + (o.any ? q('*') : ''); case 'fleet': return gb('ship'); case 'freetrade': return gb('ship') + q('➜'); case 'newtile': return q('+1') + gb('outpost'); case 'markers': return gb('outpost') + q('±1'); case 'bonuses': return gb('outpost') + q(':') + q('+');
+      case 'drawper': return many(n, gb('card')) + per(o);
       case 'addper': return many(n, kindIcon(o.kind)) + per(o) + q('*');
       case 'drop': return q('-') + many(n, gb('card'));
       case 'rdraw': return '<span class="anyt">' + many(n, gb('card')) + '</span>';
@@ -92,16 +97,16 @@
       case 'playhand': return gb('card') + q(':') + (o.disc ? q('-') + cube('mc', o.disc) : gb('protect'));
       case 'cycle': return gb('cycle') + gb('card');
       case 'tr': return many(n, '<i class="gb tr">' + gl('tr') + '</i>');
-      case 'tile': return hx(o.t) + (o.where && !/^(noctis|offmap)/.test(o.where) ? q('*') : '') + (o.mine ? box(cube('steel') + q('/') + cube('ti')) : '');
+      case 'tile': return hx(o.t) + (o.where && !/^(noctis|offmap)/.test(o.where) ? q('*') : '') + (o.again ? q('x3') : '') + (o.mine ? box(cube('steel') + q('/') + cube('ti')) : '');
       case 'draw': return many(n, gb('card'));
-      case 'addres': return o.to === 'used' || o.to === 'played' ? q('+1') + gb('card') : (o.mine && !o.kind ? q('+' + n) + gb('card') : many(n, kindIcon(o.kind || card.res))) + (o.to === 'self' ? '' : (o.tag ? tag(o.tag) : '') + q('*'));
+      case 'addres': return o.to === 'used' || o.to === 'played' ? q('+1') + gb('card') : (o.per ? kindIcon(card.res) + per(o) : o.mine && !o.kind ? q('+' + n) + gb('card') : many(n, kindIcon(o.kind || card.res))) + (o.to === 'self' ? '' : (o.tag ? tag(o.tag) : '') + q('*'));
       case 'useres': return many(n, kindIcon(card.res));
     }
     return '';
   }
   function sis() { return '<i class="gb sis">' + gl('Zohra') + '</i>'; }
   function slackSym(n) { return q('±' + n) + '<i class="gb temp">' + gl('temp') + '</i><i class="gb oxy">' + gl('oxy') + '</i>' + hx('ocean'); }
-  function opsSym(l, card) { return (l || []).map(function (o) { return opSym(o, card); }).join(' '); }
+  function opsSym(l, card) { return (l || []).map(function (o) { return (o.op === 'lose' ? q('-') : '') + opSym(o, card); }).join(' '); }
   function effSym(e, card) {
     var to = '<b class="q">:</b>';
     if (e.e === 'disc') return (e.tag ? tag(e.tag) : '<i class="gb cd">' + gl('card') + '</i>') + to + '<b class="q">-</b>' + cube('mc', e.n);
@@ -113,6 +118,11 @@
     if (e.e === 'onStd') return hx('special') + to + opsSym(e.do, card);
     if (e.e === 'onBonus') return cube('steel') + q('/') + cube('ti') + to + opsSym(e.do, card);
     if (e.e === 'stdDisc') return hx('special') + tag(e.which) + to + '<b class="q">-</b>' + cube('mc', e.n);
+    if (e.e === 'onLead') return gb('council') + q('1') + to + opsSym(e.do, card); if (e.e === 'onGive') return kindIcon(card.res) + to + opsSym(e.do, card); if (e.e === 'skipTR') return '<i class="gb tr">' + gl('tr') + '</i>' + q('1st') + to + q('0'); if (e.e === 'onAct') return box(q('+')) + to + opsSym(e.do, card); if (e.e === 'onTR') return '<i class="gb tr">' + gl('tr') + '</i>' + to + opsSym(e.do, card); if (e.e === 'onTrade') return gb('ship') + to + opsSym(e.do, card);
+    if (e.e === 'freeGoals') return gb('cup') + to + cube('mc', 0); if (e.e === 'onPlain') return gb('card') + q('0') + to + cube('mc', 4) + ' ' + gb('card') + q('1') + to + cube('mc', 1); if (e.e === 'onTwo') return gb('card') + q('2+') + to + opsSym(e.do, card); if (e.e === 'paysStd') return hx('special') + to + kindIcon(card.res) + q('=') + cube('mc', e.n);
+    if (e.e === 'influence') return gb('council') + q('+' + e.n); if (e.e === 'seaBonus') return hx('ocean') + to + cube('mc', e.n); if (e.e === 'calm') return q('no') + '<i class="gb tr">' + gl('tr') + '</i>' + to + kindIcon(card.res) + cube('mc', e.n);
+    if (e.e === 'tradeDisc') return gb('ship') + to + q('-' + e.n); if (e.e === 'tradeStep') return gb('ship') + to + gb('outpost') + q('+' + e.n);
+    if (e.e === 'newKind') return q('new') + tag('wild') + to + opsSym(e.do, card); if (e.e === 'cardPrice') return gb('card') + to + cube('mc', e.n); if (e.e === 'onSettle') return '<span class="anyt">' + gb('outpost') + '</span>' + to + opsSym(e.do, card); if (e.e === 'heatFrom') return kindIcon(card.res) + q('=') + many(e.n, cube('heat'));
     if (e.e === 'onStep') return '<span class="anyt">' + sis() + '</span>' + to + opsSym(e.do, card);
     if (e.e === 'prodGain') return box(q('+1')) + to + q('+1');
     if (e.e === 'sisterSlack') return q('±' + e.n) + sis();
@@ -128,7 +138,7 @@
     if (!q) return '';
     var o = [];
     ['temp', 'oxy', 'ocean', 'sister'].forEach(function (k) { var v = q[k]; if (!v) return; o.push((v.max !== undefined ? 'max ' + v.max : v.min) + (k === 'temp' ? '°' : k === 'oxy' ? '% O₂' : k === 'sister' ? '%' + sis() : hx('ocean'))); });
-    if (q.floaters) o.push(q.floaters + kindIcon('floater')); if (q.tr) o.push(q.tr + '<i class="gb tr">' + gl('tr') + '</i>');
+    if (q.floaters) o.push(q.floaters + kindIcon('floater')); if (q.party) o.push(gb('council') + ' ' + root.OH_MAP.PARTY[q.party].name); if (q.nopass) o.push('nobody passed'); if (q.chair || q.coup) o.push(gb('council') + (q.chair ? ' chairman' : ' leader')); if (q.outposts) o.push((q.outposts.max !== undefined ? 'max ' + q.outposts.max : q.outposts.min) + gb('outpost')); if (q.citiesMine) o.push(hx('city')); if (q.tr) o.push(q.tr + '<i class="gb tr">' + gl('tr') + '</i>');
     for (var t in q.tags || {}) o.push((q.tags[t] > 1 ? q.tags[t] : '') + tag(t));
     for (var r in q.prod || {}) o.push(box(cube(r)));
     if (q.citiesAll) o.push(q.citiesAll + '<span class="anyt">' + hx('city') + '</span>'); if (q.greeneries) o.push(hx('greenery'));
@@ -138,7 +148,7 @@
     var v = c.vp; if (!v) return '';
     if (typeof v === 'number') return '<b class="vp">' + v + '</b>';
     if (v.per === 'found') return '<b class="vp w">' + v.n + ':' + kindIcon(c.res) + '</b>';
-    return '<b class="vp w">' + (v.n || 1) + '/' + ((v.every || 1) > 1 ? v.every : '') + (v.per === 'res' ? kindIcon(c.res) : v.per === 'tag' ? tag(v.tag) : hx(v.per === 'adjOcean' ? 'ocean' : 'city')) + '</b>';
+    return '<b class="vp w">' + (v.n || 1) + '/' + ((v.every || 1) > 1 ? v.every : '') + (v.per === 'res' ? kindIcon(c.res) : v.per === 'tag' ? tag(v.tag) : (v.per === 'outpostsAll' ? '<span class="anyt">' + gb('outpost') + '</span>' : hx(v.per === 'adjOcean' ? 'ocean' : 'city'))) + '</b>';
   }
   function symbols(c) { return [opsSym(c.play || c.start, c) + (c.first ? ' <b class="q">1.</b>' + opsSym(c.first, c) : '')].concat((c.effect || []).map(function (e) { return '<span class="ef">' + effSym(e, c) + '</span>'; }), (c.action || []).length ? ['<span class="ac">' + c.action.map(function (a) { return actSym(a, c); }).join('<b class="or">or</b>') + '</span>'] : []).filter(Boolean).join(' '); }
   // o: {cls, attr, cost, n (resources lying on it)}

@@ -324,3 +324,9 @@ body.dkwhole #t2undo { display: none !important; }
 @media (orientation: portrait) { body #phSheet #dkPhase:has(.seats) { min-height: 52px; flex: 0 0 auto; align-content: space-between; } html body.dkfull #phSheet:has(#dkPhase .seats) #dkSide { top: 52px; } }
 /* a special die (box keepers): a gold rim, so it is not taken for one of the usual dice */
 html body.gwp #t2tray .t2d.spd { box-shadow: 0 0 0 3px #e8b63c, 0 3px 0 #8a6414 !important; border-radius: 50% !important; } .kpq .hrow .phdo { min-height: 48px; } #kpGo { margin-top: 12px; width: 100%; }
+.dk2.dk3 { gap: 5px !important; } .dk2.dk3 .dkb { width: 86px; height: 36px; grid-auto-flow: column; gap: 6px; align-items: center; } .dk2.dk3 .dkb b { font-size: 15px; }
+/* the boxes bring more dice (up to 9) and a second hand (up to 10 cards): they lie closer, so the line and the choices keep their place */
+@media (orientation: landscape) { .fan:has(.hc:nth-child(8)) .hc:not(:last-child) { margin-right: -88px; } }
+@media (orientation: landscape) and (max-width: 1700px) { .fan:has(.hc:nth-child(7)) .hc:not(:last-child) { margin-right: -40px; } }
+@media (orientation: landscape) and (min-width: 1701px) { html body.gwp #t2tray .t2dice:has(.t2d[data-i]:nth-child(8)), html body.gwp #t2tray .t2dd:has(.t2d:nth-child(8)) { gap: 8px; } html body.gwp #t2tray :is(.t2dice, .t2dd):has(.t2d[data-i]:nth-child(8)) :is(.t2d[data-i], .t2lamp) { width: 54px !important; height: 54px !important; flex-basis: 54px; } }
+body:has(#t2zoom) #t2view { visibility: hidden; }   /* an open window lays its close button there */

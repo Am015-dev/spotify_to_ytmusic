@@ -28,6 +28,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
     tok:{build:{},gather:{},explore:{},camp:{},hunt:{},special:{}},wx:{rain:0,snow:0,storm:0,animals:0},wxEarly:null,night:{food:0,wound:0,marks:{}},prod:{},beastStr:0,cost:{shelter:0,roof:0,pal:0,weapon:0},
     plan:{acts:[],nextId:1,disc:{}},round0:{},noMix:false,sc:{},stats:{explored:1,built:0,fights:0,wounds:0},mode:o.mode||'solo'};
   if(o.x&&Object.keys(o.x).some(k=>o.x[k]))G.x=Object.fromEntries(Object.keys(o.x).filter(k=>o.x[k]&&(XPARTS[k]||k==='hdog'||k==='crew'&&XCREW[o.x[k]])).map(k=>[k,o.x[k]]));   // parts of the added boxes; a game without them has no G.x at all
+  if(G.x)for(const k of Object.keys(G.x).filter(k=>(XPARTS[k]||{}).b==='crew').slice(2))delete G.x[k];   // the book never gives more than two of the ship's crew
   const np=keys.length;G.np=np;
   keys.forEach((k,i)=>G.chars.push({i,k,nm:CHARS[k].n,w:0,det:0,dead:false,used:{},sp:{},cov:[],human:o.humans?!!o.humans[i]:(o.mode==='ai'?false:true),lv:(LVMIX&&LVMIX[i])||'normal',pawnMinus:0,only:null,noSkills:false,out:null,rr:0,rrNext:0,pmNext:0}));
   if(o.friday!=null?o.friday:np<=2)G.fri={w:0,det:0,dead:false};
@@ -37,16 +38,18 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(S.spaces)setIsle(S.start,S.startTile,S.out||[]);
   // inventions: 9 starting + 5 random (+ scenario ones); personal ones go to their owners
   const normals=Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='normal'||INVENTIONS[k].kind==='glass'&&k!=='glass'&&X('glass'));shuffle(normals);
-  G.inv.board=Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='start'||k==='glass'&&X('glass')).concat(normals.slice(0,S.normals||5));G.inv.deck=normals.slice(S.normals||5);
+  const nn=S.normals!=null?S.normals:5,off=(S.noInv||[]).concat(keys.includes('missionary')?'diary':[]);if(off.length)for(let i=normals.length-1;i>=0;i--)if(off.includes(normals[i]))normals.splice(i,1);
+  G.inv.board=Object.keys(INVENTIONS).filter(k=>(INVENTIONS[k].kind==='start'||k==='glass'&&X('glass'))&&!off.includes(k)).concat(normals.slice(0,nn));G.inv.deck=normals.slice(nn);
   // decks
-  const EVS=xDeal(EVENTS,XEVENTS);const book=shuffle(EVS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
+  const EVS=xDeal(EVENTS,XEVENTS).filter(e=>!(S.noEv||[]).includes(e.k));const book=shuffle(EVS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
   const half=Math.ceil(S.rounds/2),bk=S.book==='none'?-2:2;   // fewer book cards is easier, but not where the book icon does nothing (scenario 1): there the other cards bite more
   const nb=o.diff==='easy'?Math.max(1,half-bk):o.diff==='hard'?half+bk:half;G.diff=o.diff||'standard';G.ev.deck=shuffle(book.slice(0,nb).concat(advE.slice(0,2*half-nb)));
-  G.ev.threat=[null,o.wreck?WRECKS[rnd(WRECKS.length)].k:'crates'];
+  if(S.letters)G.letters=(o.letters||[]).slice();
+  G.ev.threat=[null,S.wreck?S.wreck:o.wreck?WRECKS[rnd(WRECKS.length)].k:'crates'];
   for(const d of ['build','gather','explore'])G.adv[d]=shuffle(ADVENTURES.filter(a=>a.deck===d).flatMap(a=>Array(a.cp||1).fill(a.k)));
   G.mys.deck=shuffle(xDeal(MYSTERIES,XMYST).flatMap(m=>Array(m.cp||1).fill(m.k)));
   G.beast=shuffle(xDeal(xDeal(BEASTS,XBEASTS),HADV).map(b=>b.k));
-  G.discs=shuffle(Object.keys(DISCS).filter(k=>!DISCS[k].x3||X(DISCS[k].x3)).flatMap(k=>Array(DISCS[k].cp).fill(k)));
+  G.discs=shuffle(Object.keys(DISCS).filter(k=>(!DISCS[k].x3||X(DISCS[k].x3))&&!(S.noFinds&&DISCS[k].sc!=null)).flatMap(k=>Array(DISCS[k].cp).fill(k)));
   const its=shuffle(Object.keys(ITEMS));G.items=its.slice(0,o.items!=null?o.items:2).map(k=>({k,uses:2}));
   if(o.tutorial&&typeof tutDeal==='function')tutDeal();   // the staged tutorial game (tutor.js): fixed decks
   if(G.x)xSetup();
@@ -89,6 +92,8 @@ const FR={};
 FR.ops=fr=>{if(!fr.ops.length)return;const [op,...rest]=fr.ops;if(!fr.ok){const d=demands(op,fr.ctx||{});if(d.length){push(...d.map(x=>Object.assign({f:'fn',k:'aid'},x)),Object.assign({},fr,{ok:1}));return}}if(rest.length)G.stk.push({f:'ops',ops:rest,ctx:fr.ctx});doOp(op,fr.ctx)};
 FR.fn=fr=>{FN[fr.k](fr)};
 const FN={};
+// a marker on a job: one of each kind, but where the island says so slow markers pile up
+function putTok(a,b){G.tok[a][b]=b==='time'&&SCENARIOS[G.scen].stack?(+G.tok[a][b]||0)+1:1}
 // ---------- help in need: before a card takes what we do not have, we may use a thing that gives it ----------
 const have=(kind,c)=>kind==='det'?P(c).det:kind==='food'?food():kind==='pal'?G.camp.pal:G.weapon;
 function aids(kind,c){const o=[],it=k=>G.items.find(i=>i.k===k&&i.uses>0&&!i.fut),dk=k=>G.own.findIndex(x=>x.k===k&&!x.fut),item=k=>({l:`Use the ${ITEMS[k].n}`,d:ITEMS[k].x,frames:[{f:'fn',k:'aidItem',it:k,c}]}),disc=k=>({l:`Use: ${discName(k)}`,d:discText(k),frames:[{f:'fn',k:'aidDisc',d:k}]});
@@ -108,7 +113,7 @@ function demands(op,ctx){const [k,a,b,c]=op,o=[],add=(kind,n,who)=>{if(have(kind
 // ---------- wounds, determination, morale ----------
 function whoList(who,ctx){if(who==='all')return living();if(who==='first')return [firstC()];if(who==='actor')return ctx&&ctx.actor!=null&&ctx.actor>=0?[P(ctx.actor)]:(ctx&&ctx.actor===-1?[]:[firstC()]);if(who==='sp')return ctx.sp!=null?[P(ctx.sp)]:[];if(typeof who==='number')return [P(who)];return [firstC()]}
 function wound(c,n,why){if(c==='fri'){if(n>0)friWound(n);return}if(!c||c.dead||n<=0)return;
-  for(let k=0;k<n;k++){c.w++;G.lastWound={who:c.i,why:why||''};G.stats.wounds++;if(CHARS[c.k].arrows.includes(c.w)&&!c.cov.includes(c.w)&&!tr(c,'rough')){if(c.sec==='strong'){morale(-2,true);secEnd(c,'not that strong after all')}else morale(-1,true)}if(c.w>=CHARS[c.k].die){c.dead=true;lg(` ${c.nm} dies${why?' ('+why+')':''}. The castaways have lost.`,'bad');G.over={win:false,why:`${c.nm} died.`};fx('lose');return}}
+  for(let k=0;k<n;k++){c.w++;G.lastWound={who:c.i,why:why||''};G.stats.wounds++;if(CHARS[c.k].arrows.includes(c.w)&&!c.cov.includes(c.w)&&!tr(c,'rough')){if(c.sec==='strong'){morale(-2,true);secEnd(c,'not that strong after all')}else morale(-1,true)}if((CHARS[c.k].up||[]).includes(c.w)&&!tr(c,'rough'))morale(1,true);if(c.w>=CHARS[c.k].die){c.dead=true;lg(` ${c.nm} dies${why?' ('+why+')':''}. The castaways have lost.`,'bad');G.over={win:false,why:`${c.nm} died.`};fx('lose');return}}
   lg(`${c.nm} takes ${n} wound${n>1?'s':''}${why?' ('+why+')':''}.`,'bad');fx('wound',c.i)}
 function friWound(n){if(G.hand==='crew'){crewWound(n);return}if(!G.fri||G.fri.dead)return;G.fri.w+=n;if(G.fri.w>=FRIDAY.die){G.fri.dead=true;lg('Friday is killed. The others carry on.','bad')}else lg(`Friday takes ${n} wound${n>1?'s':''}.`,'bad')}
 function heal(c,n){if(!c||c.dead)return 0;const h=Math.min(n,c.w);if(h&&crewIs('sawbones'))for(const a of CHARS[c.k].arrows)if(a<=c.w&&a>c.w-h&&!c.cov.includes(a)){lg('The Sawbones did good work.','good');morale(1)}c.w-=h;if(h){lg(`${c.nm} heals ${h} wound${h>1?'s':''}.`,'good');fx('heal',c.i)}return h}
@@ -116,7 +121,7 @@ function gainDet(c,n){if(!c||c.dead||n<=0)return;c.det+=n;lg(`${c.nm} gains ${n}
 const gainDet0=gainDet;
 // lose determination: what can't be paid is 1 wound each (unfulfilled demand)
 function loseDet(c,n,why){if(!c||c.dead)return;const pay=Math.min(n,c.det);c.det-=pay;if(pay)lg(`${c.nm} loses ${pay} determination.`);if(n>pay)wound(c,n-pay,why||'not enough determination')}
-function morale(n,arrow){const b=G.morale;G.morale=Math.max(-3,Math.min(3,G.morale+n));if(G.morale!==b){lg(`Morale ${n>0?'+':''}${G.morale-b} (now ${G.morale>0?'+':''}${G.morale})${arrow?' from a wound':''}.`,n>0?'good':'bad');fx('morale')}}
+function morale(n,arrow){const b=G.morale;G.morale=Math.max(-3,Math.min(3-(G.sc.mcap||0),G.morale+n));if(G.morale!==b){lg(`Morale ${n>0?'+':''}${G.morale-b} (now ${G.morale>0?'+':''}${G.morale})${arrow?' from a wound':''}.`,n>0?'good':'bad');fx('morale')}}
 // resources: gains go to future resources during actions (ctx.fut), otherwise available
 function gain(r,n,ctx){if(n<=0)return;const box=ctx&&ctx.fut?G.fut:G.res;box[r]+=n;if(ctx&&ctx.fut&&G.actGain)G.actGain[r]=(G.actGain[r]||0)+n;lg(`+${n} ${RNAME[r]}${ctx&&ctx.fut?' (arrives after the actions)':''}.`,'good');fx('res',r)}
 // pay: take from available; food may use non-perishable food; missing units cost wounds to 'who'
@@ -153,7 +158,7 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
     if(o.length)ask('team','The water takes something. What?',o,{kind:'pick'});else for(const c of living())wound(c,1,opWhy(ctx));break}
   case 'coldNight':if(G.res.wood>=2)pay('wood',2,[],true,'the bitter night');else for(const c of living())wound(c,1,opWhy(ctx));break;
   case 'wx':if(G.wx[a]){lg('That sign is already on today’s weather, so nothing is added.');break}G.wx[a]=1;lg(`${{rain:'A rain cloud',snow:'A snow cloud',storm:'A storm',animals:'The hungry-animals die'}[a]} is added to this round's weather.`,'bad');break;
-  case 'actTok':if(G.phase==='act'){(G.tokNext=G.tokNext||[]).push([a,b])}else G.tok[a][b]=1;lg(cap(tokText(a,b))+'.');break;
+  case 'actTok':if(G.phase==='act'){(G.tokNext=G.tokNext||[]).push([a,b])}else putTok(a,b);lg(cap(tokText(a,b))+'.');break;
   case 'actTokOff':delete G.tok[a][b];break;
   case 'beastStr':G.beastStr=1;lg('The next beast you hunt is stronger (+1).','bad');break;
   case 'nightFood':G.night.food++;lg('Tonight everyone needs 1 more food.','bad');break;
@@ -184,7 +189,7 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'huntStrongest3':{const d=[0,1,2].map(()=>takeBeast('beast')).filter(Boolean);if(!d.length)break;d.sort((x,y)=>BEAST[y].str-BEAST[x].str);G.hunt.unshift(d[0]);G.beast.push(...d.slice(1));shuffle(G.beast);lg(`The strongest of three beasts, ${cname(d[0])}, comes to the hunting grounds.`,'bad');break}
   case 'huntFightTop':{const x=takeBeast('hunt');if(x)push({f:'fn',k:'fight',beast:Object.assign({},BEAST[x]),who:G.first,ctx:{}});break}
   case 'huntLootTop':{const x=takeBeast('hunt');if(!x)break;const bb=BEAST[x];lg(`You catch ${bb.n} off guard.`,'good');const pc=payers(ctx);if(bb.wl)weapon(-bb.wl,false,pc);gain('food',bb.food,ctx);gain('fur',bb.fur,ctx);if(bb.pal)roofPal('pal',-bb.pal,false,false,pc);beastExtra(x,ctx.actor,ctx);break}
-  case 'beastWaits':{const x=takeBeast('beast');if(!x)break;G.ev.wait=x;lg(`A beast (${cname(G.ev.wait)}) waits by the camp: you fight it at the start of next round.`,'bad');break}
+  case 'beastWaits':{const x=takeBeast('beast');if(!x)break;if(SCENARIOS[G.scen].lairs){G.hunt.unshift(x);lg('One more animal is on its way to our camp.','bad');break}G.ev.wait=x;lg(`A beast (${cname(G.ev.wait)}) waits by the camp: you fight it at the start of next round.`,'bad');break}
   case 'beastWaitToHunt':if(G.ev.wait){G.hunt.push(G.ev.wait);shuffle(G.hunt);G.ev.wait=null;lg('You lure the waiting beast off into the hunting grounds.','good')}break;
   case 'exhaustClosest':push({f:'fn',k:'exhaustClosest',kind:a});break;
   case 'unexhaust':{for(const m of G.map){const t=tileAt(m.id);if(!t)continue;if(a==='any'&&m.waste){delete m.waste;lg('Barren land becomes usable again.','good');return}for(const i in m.exh){const s=t.src[i]||'parrot';if((a==='any'||m.exh[i]===2)&&(a==='any'||(a==='foodsrc'?s!=='wood':s===a))){delete m.exh[i];lg('A used-up source recovers.','good');return}}}break}
@@ -279,9 +284,9 @@ function makeDown(p,why){const m=G.map[p];m.down=why;m.tok={};m.exh={};m.fog=0;d
 // can the camp stand on this place?
 const campCan=p=>!!tileAt(p)&&!(G.firstLand===p&&trOf('pirate'))&&!(SC().campBan&&SC().campBan(p));
 FN.moveCamp=fr=>{const o=MAP[G.camp.pos].adj.filter(campCan).map(p=>({l:`Move to place ${p+1} (${tileAt(p).terr}${tileAt(p).shelter?', natural shelter':''})`,frames:[{f:'fn',k:'doMove',p}]}));
-  const must=!fr.forced&&SC().mustMove&&SC().mustMove();if(!fr.forced)o.push({l:'Stay where you are',d:must?'The lava takes the camp at dawn and we lose.':undefined,frames:[]});
+  const must=!fr.forced&&SC().mustMove&&SC().mustMove();if(!fr.forced)o.push({l:'Stay where you are',d:must&&!SC().moveWhy?'The lava takes the camp at dawn and we lose.':undefined,frames:[]});
   if(!o.length){if(fr.forced){lg('There is nowhere to move the camp.','bad');for(const c of living())wound(c,1,'no place to move the camp')}return}
-  ask('team',fr.forced?'The camp must move. Where to?':must?'Lava comes to our camp at dawn. Where do we move?':'Move the camp?',o,{kind:'move'})};
+  ask('team',fr.forced?'The camp must move. Where to?':must?SC().moveWhy||'Lava comes to our camp at dawn. Where do we move?':'Move the camp?',o,{kind:'move'})};
 FN.doMove=fr=>{const built=G.camp.shelter;G.camp.moved={roof:G.camp.roof,pal:G.camp.pal};
   if(built){G.camp.roof=Math.ceil(G.camp.roof/2);G.camp.pal=Math.ceil(G.camp.pal/2)}else{G.camp.roof=0;G.camp.pal=0}
   // camp tokens (+1 wood/food from items) move with the camp
@@ -290,7 +295,7 @@ FN.doMove=fr=>{const built=G.camp.shelter;G.camp.moved={roof:G.camp.roof,pal:G.c
   if(G.home&&tileAt(fr.p).terr!==INVENTIONS[G.home].t){lg(`The ${INVENTIONS[G.home].n} stays behind.`,'bad');G.home=null}
   G.camp.pos=fr.p;lg(`The camp moves to place ${fr.p+1}. Roof ${G.camp.roof}, palisade ${G.camp.pal}.`,'big');fx('move')};
 // ---------- discovery tokens ----------
-function drawDisc(ctx){if(!G.discs.length)return;const k=G.discs.shift();const o={k,fut:!!(ctx&&ctx.fut)};if(ctx&&ctx.fut&&ctx.act!=null)o.act=ctx.act;G.own.push(o);lg(`Found: ${discName(k)}${ctx&&ctx.fut?' (usable after the actions)':''}.`,'good')}
+function drawDisc(ctx){if(!G.discs.length)return;const k0=G.discs.shift(),k=SC().find?SC().find(k0):k0;const o={k,fut:!!(ctx&&ctx.fut)};if(ctx&&ctx.fut&&ctx.act!=null)o.act=ctx.act;G.own.push(o);lg(`Found: ${discName(k)}${ctx&&ctx.fut?' (usable after the actions)':''}.`,'good')}
 function drawDiscs(n,ctx){for(let i=0;i<n;i++)drawDisc(ctx);if(n&&has('mirror'))drawDisc(ctx)}
 function discName(k){const d=DISCS[k];if(d.sc!=null)return SCENARIOS[G.scen].finds[d.sc].n;return d.n}
 function discValue(k){return {larvae:3,fallentree:2,goat:2,machete:3,poison:3,thorns:3,tobacco:3,treasure:2,veggies:2,herbs:2,healherbs:3,candles:2,leaves:2}[k]||XDISC[k]&&XDISC[k].v||3}
@@ -318,10 +323,14 @@ function useDisc(i,auto){const o=G.own[i];if(!o||o.fut)return false;const k=o.k,
   lg(`Used: ${discName(k)}.`);return true}
 // ---------- inventions ----------
 function invReq(k){const I=INVENTIONS[k]||SCENARIOS[G.scen].invs[k];return I}
-function invWhy(k,forC){const I=invReq(k);if(!I)return 'unknown';if(I.kind==='home')return !X('homes')||!G.camp.shelter?'needs a shelter first':G.home?'already built':campTile().terr!==I.t?`needs ${I.t} under our camp`:null;if(G.inv.built[k]&&!I.multi)return 'already made';const ex=explored();
+// a castaway's own invention: some islands give another one, or none
+// anyOwn: all of them lie beside the other ideas, and everybody can make them
+const isOwn=k=>!!INVENTIONS[k]&&INVENTIONS[k].kind==='personal'&&!SCENARIOS[G.scen].anyOwn;
+const ownInv=k=>SCENARIOS[G.scen].noOwn||SCENARIOS[G.scen].anyOwn?null:(SCENARIOS[G.scen].own||{})[k]||CHARS[k].inv;
+function invWhy(k,forC){const I=invReq(k);if(!I)return 'unknown';if(I.kind==='personal'&&(isOwn(k)?ownInv(I.owner)!==k:!G.inv.board.includes(k)))return 'not on this island';if(I.kind==='home')return !X('homes')||!G.camp.shelter?'needs a shelter first':G.home?'already built':campTile().terr!==I.t?`needs ${I.t} under our camp`:null;if(G.inv.built[k]&&!I.multi)return 'already made';const ex=explored();
   if(I.t&&!ex.has(I.t))return `needs ${I.t} explored`;for(const it of I.it||[])if(!has(it))return `needs ${(INVENTIONS[it]||{}).n||it}`;
-  if(I.kind==='personal'&&forC&&forC.k!==I.owner)return `only the ${CHARS[I.owner].n} can make it`;
-  if(I.kind==='personal'&&!G.chars.some(c=>c.k===I.owner&&!c.dead))return 'nobody here can make it';
+  if(isOwn(k)&&forC&&forC.k!==I.owner)return `only the ${CHARS[I.owner].n} can make it`;
+  if(isOwn(k)&&!G.chars.some(c=>c.k===I.owner&&!c.dead))return 'nobody here can make it';
   return SC().invWhy&&SC().invWhy(k)||null}
 function invCost(k){const I=invReq(k);return I.alt?I.alt[0]:(I.r||{})}
 // defer: an item made during the Action phase goes to the future space; it works from the end of the phase (rulebook: Building)
@@ -330,7 +339,7 @@ function completeInv(k,builder,free,defer){const I=invReq(k);if(I.multi){SC().bu
   if(I.kind==='home'){G.home=k;lg(` ${I.n}: our shelter gets better.`,'big');fx('build');return}
   G.stats.built++;lg(` ${I.n} is made${free?' (for free)':''}!`,'big');fx('build');if(defer){(G.inv.pending=G.inv.pending||[]).push({k})}else{G.inv.built[k]=1;doInv(k)}
   if(I.kind==='personal'){const w=G.chars.find(c=>c.k===I.owner);if(w&&w.sec&&XSECRETS[w.sec].own)secEnd(w,`the ${I.n} is made`)}
-  if(I.kind==='personal'&&builder!=null&&builder>=0)gainDet(P(builder),2)}
+  if(I.kind==='personal'&&builder!=null&&builder>=0&&(isOwn(k)||P(builder).k===I.owner))gainDet(P(builder),2)}
 function doInv(k){switch(k){case 'bricks':case 'fire':roofPal('pal',1);break;case 'wall':case 'moat':roofPal('pal',2);break;case 'knife':weapon(1);break;case 'bow':case 'spear':weapon(3);break;case 'sling':weapon(2);break;
   case 'glass':drawDiscs(1,{});break;case 'hourglass':morale(2);break;case 'glassspear':weapon(3);break;case 'jam':gain('pfood',3,{});break;
   case 'dam':gain('pfood',2,{});break;case 'snare':G.map[G.camp.pos].tok.c_food=1;break;case 'hatchet':G.map[G.camp.pos].tok.c_wood=1;break;

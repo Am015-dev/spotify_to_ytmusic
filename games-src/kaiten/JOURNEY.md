@@ -53,3 +53,6 @@ Win rates in %, 200 games per stop and level (300 give the same within 3), `node
 Printed rules: 2 to 5 diners, hands the other way in round 2 (7), the third table (12). Own rules, for everybody at the table: rolls 10 and 5 (5), custard 12 (10), one plate fewer (16),
 the other way all day (18), Sun Nigiri 4 (20). Nobody starts ahead. The level only changes how often a rival picks well (`setup.skill`: -1 any plate, 0 greedy, 1 good, 2 looks ahead).
 No market: the gifts are the reward. After two losses the stop offers an easier game. Old saves: the ids c1 to c15 are the same, so place, chopsticks and prizes stay; five stops are new behind them.
+
+## Extra sets
+x1 (Dipping Bowls) is not in the journey. It could come in after stop 16 (the second twist), as a new bowl on the belt.
