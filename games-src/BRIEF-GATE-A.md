@@ -17,3 +17,4 @@ Your list is your game's section in REVIEWS/suite-22dec/RULES-AUDIT-A.md or -B.m
 Push after each step (git fetch and merge first, explicit paths, never force), plain one-line commits without attribution trailers or model names, no pull
 request, no deploy. Run scripts/prepush-gate.sh <slug>. Red gate: never ask, never wait (playbook 6.11): no worse than before you
 started = push and list the failures; worse = scripts/save-work.sh <slug> "<what fails>". Report 5 lines: the table's totals, what is still ours, what you could not verify, sha.
+Everything under games/ is live as soon as it is pushed: only ADD pictures in games/<game>/media, under new names; never replace or delete one there (playbook 6.12).

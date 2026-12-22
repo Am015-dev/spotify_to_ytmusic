@@ -1,19 +1,19 @@
 /* The first game: one drive in four parts. What a part does not use yet is not on the table. */
 var FIRST = [
-  { n: 1, hide: { heat: 1, boost: 1, slip: 1, disc: 1 }, opp: 1, track: 'practice',
-    say: function (r) { return r === 1 ? 'Drive to the flag. Choose a gear, lay that many cards.' : 'Your cards add up to your speed. Corners have a limit.'; },
-    setup: function (G) { solo(G); deal(G, G.cars[0], ['1', '2', '3', '4', '2', '3', '1'], 0); this.goal = T(G).list[0].idx + 3; },
+  { n: 1, hide: { heat: 1, boost: 1, slip: 1, disc: 1 }, opp: 1, track: 'canyon',
+    say: function (r) { return r === 1 ? 'Drive to the flag behind the corner. Choose a gear, lay that many cards.' : 'Your cards add up to your speed. Corners have a limit.'; },
+    setup: function (G) { solo(G); deal(G, G.cars[0], ['1', '2', '3', '4', '2', '3', '1'], 0); this.goal = 15; },
     done: function (G) { return ['You reached the flag', 'It took ' + plural(G.round - 1, 'turn') + (G.cars[0].stats.spins ? ', with ' + plural(G.cars[0].stats.spins, 'spin') + '.' : ' and you never drove too fast.'), 'Next: heat. It lets you drive faster than the limit.']; } },
-  { n: 2, hide: { boost: 1, slip: 1, disc: 1 }, opp: 1, track: 'practice',
+  { n: 2, hide: { boost: 1, slip: 1, disc: 1 }, opp: 1, track: 'canyon',
     say: function (r) { return r === 1 ? 'Too fast in a corner? Pay 1 heat per point over.' : G.cars[0].hand.indexOf('H') >= 0 ? 'Heat in your hand is dead. Gear 1 or 2 puts it back.' : 'Heat is there to be spent. Can you go faster?'; },
-    setup: function (G) { solo(G); var c = G.cars[0]; c.pos = 0; c.gear = 2; deal(G, c, ['4', '3', 'H', '2', '4', '1', '3'], 5); this.goal = 0; },
-    done: function (G) { var s = G.cars[0].stats; return ['Over the line', s.spins ? 'You spun: there was not enough heat to pay.' : s.heat ? 'You paid ' + s.heat + ' heat to go faster.' : 'You saved all your heat. Spending some is faster.', 'Next: two rivals, their slipstream, and the boost.']; } },
-  { n: 3, hide: { disc: 1 }, opp: 2, track: 'practice',
-    say: function (r) { return r === 1 ? 'Kit and Juno race you: one lap, first over the line.' : gapLine() + ' Stop right behind a car to slipstream.'; },
-    setup: function (G) { G.noAdr = true; ['Kit Marlow', 'Juno Vega'].forEach(function (n, k) { G.cars[k + 1].name = n; }); G.cars.forEach(function (c) { deal(G, c, null, 6); }); this.goal = 0; },
-    done: function (G) { var k = rankList(G).indexOf(0) + 1; return ['You finished ' + ord(k), k === 1 ? 'You were first over the line.' : 'Spend more heat before the line: it is worth nothing after.', 'Next: a full race. Four rivals, all cards, the big track.']; } },
-  { n: 4, hide: {}, opp: 4, track: 'sunline', sup: true,
-    say: function (r) { return r === 1 ? 'One lap. New: 0 and 5 cards, and Stress cards.' : gapLine() + ' ' + (newRule(G.cars[0]) || 'Choose your gear.'); }, setup: function () { this.goal = 0; } }
+    setup: function (G) { solo(G); var c = G.cars[0]; c.pos = 27; c.gear = 2; deal(G, c, ['4', '3', 'H', '2', '4', '1', '3'], 5); this.goal = 52; },
+    done: function (G) { var s = G.cars[0].stats; return ['You reached the flag', s.spins ? 'You spun: there was not enough heat to pay.' : s.heat ? 'You paid ' + s.heat + ' heat to go faster.' : 'You saved all your heat. Spending some is faster.', 'Next: two rivals, their slipstream, and the boost.']; } },
+  { n: 3, hide: { disc: 1 }, opp: 2, track: 'canyon',
+    say: function (r) { return r === 1 ? 'Kit and Juno race you to the finish line.' : gapLine() + ' Stop right behind a car to slipstream.'; },
+    setup: function (G) { G.noAdr = true; ['Kit Marlow', 'Juno Vega'].forEach(function (n, k) { G.cars[k + 1].name = n; }); G.cars.forEach(function (c, i) { c.pos = i < 2 ? 38 : 37; c.spot = i % 2; c.gear = 2; deal(G, c, null, 6); }); this.goal = 0; },
+    done: function (G) { var k = rankList(G).indexOf(0) + 1; return ['You finished ' + ord(k), k === 1 ? 'You were first over the line.' : 'Spend more heat before the line: it is worth nothing after.', 'Next: your first race. Three rivals, all cards, one whole lap.']; } },
+  { n: 4, hide: {}, opp: 3, track: 'canyon', sup: true,
+    say: function (r) { return r === 1 ? 'One lap, first over the line. New: 0, 5 and Stress cards.' : gapLine() + ' ' + (newRule(G.cars[0]) || 'Choose your gear.'); }, setup: function () { this.goal = 0; } }
 ];
 function noStress(c) { c.hand = c.hand.filter(function (x) { return x !== 'X'; }); c.deck = c.deck.filter(function (x) { return x !== 'X'; }); c.disc = c.disc.filter(function (x) { return x !== 'X'; }); draw(G, c, HAND); }
 function solo(G) { G.cars.length = 1; }

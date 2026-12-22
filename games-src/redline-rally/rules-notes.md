@@ -1,95 +1,65 @@
-# Redline Rally: rules as built (own words)
+# Redline Rally: the rules, book beside ours (own words)
 
-Each round everybody chooses gear and cards at the same time, face down; then the cars resolve from the leader back to last. The page calls commitRivals(G) before I may choose, so rivals are fixed before they could see my cards.
+BOOK = the publisher's basic rule booklet, version 1.1, read in full on 22 Dec 2026, line by line beside the engine. Page numbers are the booklet's.
+"same" = ours already did this before 22 Dec, evening. "fixed" = it did not; it does now. There is no UNSURE row; what the book does not say is listed at the end.
 
-- Deck: 12 speed cards (1-4, three each) + 3 stress cards. Engine: 6 heat. Hand 7. Heat paid goes engine -> discard (it returns through the reshuffle and clogs the hand; heat cards cannot be played).
-- Gear 1-4 = cards played. Shift one free, two for 1 heat. Start in gear 1.
-- Speed = sum of cards (+ boost). Stress card: flip the deck until a speed card shows, use it (flipped others to discard).
-- Boost (once a round): 1 heat, flip until a speed card, add it.
-- Cooldown: gear 1 returns up to 3 heat cards from hand to engine, gear 2 returns 1.
-- At the back: the last car (the last two when 5 or more started) may add +1 speed and cools 1 more. No distance condition. A human is asked for the speed; it counts at corners.
-- Corners: a speed limit; each point of speed over the limit costs 1 heat from the engine (per corner crossed). Not enough heat = spin out: stop behind the corner line, gear 1, +1 stress card in hand.
-- Slipstream: ending next to, or directly behind, another car lets you move 2 more spaces. Not counted as speed. (Human is asked, shown the extra heat it would cost.)
-- No slipstream over the finish line. 0, 5 and Heat cards turned up by a Stress card or a boost are discarded; only 1 to 4 count.
-- A space holds 2 cars; a full target space moves you back to the first free space.
-- Race: 1-3 laps; the round in which anyone crosses the line is finished, then ranking by distance (ties: who arrived first).
-
-## Rules cross-check (round 2, W336)
-Checked against the official rulebook as I know it (from memory, no rulebook text was available in this session). VERIFIED = matches; CHANGED = fixed (old -> new); UNSURE = could not be confirmed from memory, left as built, listed for the owner to check against the printed rulebook. Nothing was invented.
-
-| # | Number / rule as built | Result |
-|---|---|---|
-| 1 | Starting deck: 12 speed cards (1-4, three each) + 3 stress cards | VERIFIED |
-| 2 | Engine starts with 6 heat | VERIFIED |
-| 3 | Hand size 7, refill after each move, reshuffle the discard when the deck is empty | VERIFIED |
-| 4 | Gear 1-4 = number of cards played; start in gear 1 | VERIFIED |
-| 5 | Shift one gear free, two gears for 1 heat (heat goes to the discard pile) | VERIFIED |
-| 6 | Speed = sum of the cards played (+ boost card) | VERIFIED |
-| 7 | Stress card: flip the deck until a speed card shows, use its value, flipped others to discard | VERIFIED |
-| 8 | Boost once a round: pay 1 heat, flip until a speed card, add it | VERIFIED |
-| 9 | Heat cards cannot be played; paid heat goes engine -> discard and returns through the reshuffle | VERIFIED |
-| 10 | Cooldown: gear 1 returns up to 3 heat cards from hand, gear 2 returns 1, gears 3-4 none | VERIFIED |
-| 11 | Corner: each point of speed over the limit costs 1 heat, per corner crossed | VERIFIED |
-| 12 | Not enough heat in the engine = spin out, stop behind the corner line, gear 1 | VERIFIED (gear 1, stop behind the line) |
-| 13 | Spin-out penalty: +1 stress card in hand | UNSURE (kept 1; the rulebook may give a different number of stress cards or put them in the discard) |
-| 14 | Slipstream: ending next to or directly behind a car lets you move 2 more spaces, optional, not counted as speed | VERIFIED (2 spaces, optional, not speed) |
-| 15 | Adrenaline: with 3+ cars, the last car (2+ spaces behind the leader) gets +1 move and +1 cooldown, not counted as speed | UNSURE (the "2+ spaces behind" condition and the 3-car minimum are the builder's; kept) |
-| 16 | A space holds 2 cars; a full target moves you back to the first free space | VERIFIED |
-| 17 | Round order: all plan together, cars resolve leader first; the round where anyone crosses the line is finished, ranked by distance, ties by who arrived first | VERIFIED |
-| 18 | Race length 1-3 laps (the player's choice) | UNSURE (lap count per track in the printed game may differ; this is a setting here, not a rule, so kept) |
-
-Result: 0 numbers changed, 15 verified, 3 unsure (rows 13, 15 and 18). The data and engine are unchanged for these rows; rules-test.js still passes (240 games, 0 invariant failures).
-
-## Upgrades mode (round 2, own design, default off; removed on 22 Dec, see the garage below)
-Setup screen "Upgrades: Off / On". On: before the race each human drafts 3 upgrade cards one at a time from a shared pool (4 copies of each of 6), then the computer drivers pick 3 each. The picks are shuffled into that driver's deck; an upgrade is played like a speed card (it counts toward the gear's card count) and adds its own bonus. The six cards (names and numbers are this game's own): Coolant Line (speed 1, cools 2 more heat), Pit Crew (speed 0, cools 3), Grip Tyres (speed 2, corner limits +1 this move), Big Brakes (speed 1, limits +2), Rocket Pack (speed 5, adds a stress card to your discard), Tuned Engine (speed 3, cools 1). The count of upgrade cards per driver is checked as an invariant. Upgrades are not part of the official numbers above.
-
-## Left out
-Online play; the tournament variant (gear chosen after the cards) and the expansions.
-
-## W424 additions (house values, see RULES-COVERAGE.md)
-- Starting upgrades: every car's deck adds a Brake card (speed 0), a Burst card (speed 5) and 1 heat card (18 cards). Not speed cards for a stress flip.
-- Cooldown happens in the React step (after the cards are played), then boost.
-- Weather (optional): Dry; Rain = corner limits -1, never below 2; Heatwave = 1 engine heat starts in the discard; Tailwind = slipstream 3.
-- Championship: Sunline, Hairpin Hill, Harbour Ring (new track); points 9-6-4-3-2-1; ties: more wins, then the better last race.
-
-## W496 rules check (against the printed rulebook text)
-- CHANGED: adrenaline +1 is speed and counts at corners; optional (skipped when it would cost more heat). Was: +1 space, ignored at corners.
-- CHANGED: the race runs until every car has finished; finishers leave the track at the end of their round. Was: stop after the first finisher's round.
-- CHANGED to CORE: too few playable cards = fill with heat from the hand (to the discard), no move, gear 1, skip cooldown and boost (already built that way).
-- VERIFIED: spin out pays all engine heat, 1 stress (gear 1-2) or 2 (gear 3-4), gear 1, back behind the corner; slipstream 2, not speed, never across the line; boost once, 1 heat, counts at corners; cooldown 3/1/0/0.
-- CHANGED (round 2): boost is asked in the react step after the reveal; the discard step comes right after moving, before drawing back to 7. No known rule differences left in the base game.
-
-## R9 re-review fix (W496 round 4): discard and boost restored to the published wording
-Quoted from the published rulebook (read online, 12 Nov 2026):
-- Boost (React step): "Regardless of which gear you are in you may pay 1 Heat (see p. 7) to boost once per turn."
-  The React step comes after Reveal and Move, so the choice is made after your cards are shown.
-- Discard (step 8): "You may discard cards from your hand if you do not want to save them for future rounds."
-  "You can never choose to discard Stress or Heat cards (even the Upgrade ones)."
-As built now:
-- Boost: no planning toggle. After the reveal you are asked every turn you hold 1+ engine heat (the only legal limit):
-  "No boost" / "Boost -1 heat" (marked "risky" when a big flip could spin you, "spins you" when any flip would). R19: no countdown;
-  the question waits for a tap, and it is asked even when a flip would spin you (a legal choice). The line says "flip to the next
-  speed card" (the rule flips until a speed card shows). With Hints on, Boost is marked "Suggested" when it is the better play.
-- Discard: offered every round after moving, whenever the hand holds a card that may go. Nothing is pre-selected; Heat and
-  Stress cannot be picked. R19: no countdown; "Keep all" or "Discard n" is always a tap.
-- Tutorial teaches both exactly as raced (discard any non-Heat, non-Stress card; boost question after the reveal).
-- Logic tests R73 (discard offered every round, a 3 may go), R74 (boost asked after the reveal only with heat), R75 (UI has no gate/toggle).
-
-Round 2 (orchestrator): countdowns are now 1.5 s and a tap anywhere outside the panel takes the default (touching the panel stops it).
-Boost is not asked when even the smallest flip (1) would spin you (no real choice). Discard is asked only when a card may go.
-
-## Check of 22 Dec 2026 (table redesign)
-| Rule | Was | Now | Test |
+## What the Play button starts
+| Book | Ours before | Ours now | |
 |---|---|---|---|
-| Rivals choose before they see mine | committed when I pressed Go | committed before I choose (commitRivals) | R78 to R80, table-test |
-| Bonus for being last: +1 speed is optional | taken by itself | I am asked; cooling 1 more stays automatic (never a disadvantage) | R81 to R83 |
-| Bonus goes to the last car, the last two from 5 cars, no distance condition | right in the engine, wrong in this file | file corrected; nobody gets it when alone on the track | logic-test |
-| Stress and boost flips count 1 to 4 only | right | unchanged | logic-test |
-| No slipstream over the finish line | right | unchanged | logic-test |
-| Too few playable cards: no move, gear 1 | right, matches a public summary | unchanged | logic-test |
-Read in public summaries: too few cards, gear steps, boost once a turn. NOT found in one that day, taken from the brief: the bonus for being last, the flips, the finish line.
-Differences left in the basic race: Stress and Heat supply is unlimited. The rest: gate A below.
-In the first game a part leaves out the rules it has not told yet (first.js); part 4 is the full race.
+| First circuit of the box: 69 spaces, corners 7, 3, 3, 2 (p. 3) | a circuit of our own, 48 spaces, 8 corners | Red Canyon: 69 spaces, corners 7, 3, 3, 2 | fixed |
+| 2 laps, as printed on the board (p. 3) | 1 lap | 2 laps | fixed |
+| Very first game: the same circuit, 1 lap (p. 3) | a practice loop, then a short circuit | the same circuit in four parts, the last one is the 1 lap race | fixed |
+| 1 to 6 drivers (p. 1) | 3 cars, easy | 4 cars, normal; 1 to 5 rivals in the options | fixed |
+| Grid behind the line, places by lot, filled from the front (p. 3) | grid on and after the line | behind the line, by lot | fixed |
+| Four circuits in the box (p. 2) | behind "Full race" | they are the circuit choice; our three short ones are a named "short practice" | fixed |
+
+## Set-up
+| Book | Ours | |
+|---|---|---|
+| 12 basic cards each: 1, 2, 3, 4, three of each (p. 2, 3) | the same | same |
+| 3 start cards each: a 0, a 5 and one Heat, shuffled into the deck (p. 7) | the same, on by default | same |
+| 3 Stress cards in the deck, 6 Heat in the engine (p. 3) | the same | same |
+| 37 Stress cards in the box (p. 2) | 37 in every race; before, the basic race never ran out | fixed |
+| Gear 1, 7 cards in hand (p. 3) | the same | same |
+| Tip: experienced drivers may remove 1 or 2 of their own heat (p. 3) | no switch for it: it is advice for a mixed table, the rivals have easy, normal and hard | left out |
+
+## A round
+| Step | Book | Ours | |
+|---|---|---|---|
+| all | Gear and cards at the same time, then car by car from the front, each finishes its whole turn (p. 4) | rivals choose before I can show them anything; cars go one after the other | same |
+| all | Two cars on one space: the one on the inside is ahead for all purposes (p. 5) | before, the one who came first was ahead, also from the outside; now the inside spot decides | fixed |
+| 1 Shift | One gear free, two gears for 1 Heat, never three (p. 4, 7) | the same | same |
+| 2 Play | As many cards as the gear, face down, any card but Heat (p. 4) | the same | same |
+| 3 Reveal and move | Add the values and move the car at once (p. 5) | before, the car moved in the engine only after the boost; now it moves on the reveal | fixed |
+| 3 | A Stress card flips the deck until a basic card 1 to 4 shows; the others go to the discard (p. 5) | the same; 0, 5, Heat and Stress do not count | same |
+| 3 | The spot nearest the race line, if it is free (p. 5) | the inside spot is taken when free | fixed |
+| 3 | Cars never stop you from passing. A full space: the first free one behind it (p. 5) | the same, two cars on a space | same |
+| 4 Last car | The last car, or the last two with 5 or more cars, gets 1 further (counts as speed) and 1 extra cooling, each if wanted, never saved (p. 5) | before, the cooling came by itself; now two buttons of their own | fixed |
+| 5 React | All symbols in ANY order, each done completely (p. 5) | before, cooling by itself, then the boost question, then the last-car question; now one step with all of them and one Done | fixed |
+| 5 | Cooling: 3 in gear 1, 1 in gear 2, from the hand to the engine (p. 6) | the same numbers, now my choice | fixed |
+| 5 | Boost: once a turn in any gear, 1 Heat, flip to the next basic card, drive on, counts as speed (p. 6) | before, some boosts that would spin me were not offered; now every legal one is | fixed |
+| 6 Slipstream | Beside a car or right behind one: 2 spaces further if wanted, once, no speed; if full, the first free space behind (p. 6) | the same; before, one that would spin me was not offered | fixed |
+| 7 Corners | Every corner line crossed this turn: pay 1 Heat for each point above its limit, one corner after the other (p. 6) | the same | same |
+| 7 | Not enough Heat: pay all, stop before that corner, gear 1, take 1 Stress in gear 1 or 2, 2 Stress in gear 3 or 4 (p. 6) | the same | same |
+| 8 Discard | Any cards but Stress and Heat (p. 6) | the same | same |
+| 9 Draw | Played cards to the discard, draw to 7 (p. 6) | the same | same |
+| any | Deck empty: shuffle the discard at once; cards lying in front of me stay out (p. 6) | the same | same |
+| any | Too few cards for the gear: fill with Heat, no move, gear 1, cards to the discard, draw (p. 7) | the same | same |
+
+## The end
+| Book | Ours | |
+|---|---|---|
+| First over the line after the last lap; in the same round the one furthest ahead, then the inside spot (p. 7) | the same; the inside spot decides now | fixed |
+| No speed limits after the finish line (p. 7) | the same | same |
+| No slipstream over the finish line or after it (p. 7) | the same | same |
+| Cars that finished leave at the end of the round (p. 7) | the same | same |
+| The race goes on until all are in. Help for the last cars goes by the number of cars that started (p. 7) | the same. Once I am home the rivals drive on by the same rules, but I see only the result | same |
+
+## What the book does not say, or what is ours
+- Names, drawings, drivers. The three short circuits.
+- The spaces between the corners are counted on the printed board for the first circuit only; on the other three they are ours.
+- "Typically 6 Heat and 3 Stress" (p. 3): the book says the board may differ. We use 6 and 3 on all four.
+- Cooling is all or nothing per button (the book: up to the number). Nobody gains by cooling less, and not cooling at all is Done.
 
 ## Gate A, 22 Dec 2026: the advanced half of the box
 Source kinds. BOOK = the publisher's own advanced rule booklet and basic rule booklet, both read in full, pictures included. LIST = component lists and player pages, read only through a search engine's
@@ -102,19 +72,19 @@ summaries (the pages themselves refused an automated reader). PAGE = a public ar
 | 12 families: four-wheel drive, body, brakes, cooling, revs, spare heat, fuel, pedal, suspension, tyres, turbo, wings | none | all 12 | BOOK |
 | Numbers on the 48 kinds | - | 41 read, 7 ours: 6, 15, 16, 29, 32, 41, 48 | 12 seen in BOOK pictures; the rest LIST, PAGE |
 | 12 symbols: flip, pay heat, scrap, corner limit, cool, slipstream, drop stress, come back, salvage, quick play, full gas, one use; which are musts; a card that cannot be paid is replaced by a flip | cool, limit, stress | all 12 | BOOK |
-| Reactions in any order after the car has moved | cooling, boost, bonus in a fixed order | any order in every race with a new part; the basic race keeps its order (no difference in result there) | BOOK |
+| Reactions in any order after the car has moved | cooling, boost, bonus in a fixed order | any order in every race | BOOK |
 | 6 weather tokens: car setup + effect in weather zones | 4 own weathers | 6, as published | BOOK effects, LIST pairs, SUM (one page said "1 stress less" for the cold token; the booklet has six different setups for six tokens and an article says "1 heat less": taken) |
 | 12 road signs, one drawn per corner, six kinds; corner or sector | none | as published; two of each kind is ours | BOOK |
 | Automated rivals: one shared card, line before each corner, limit + number or top speed, never over two corners, no slipstream, count for the last-place bonus | own pace decks | as published | BOOK |
 | 10 rival cards | - | 2 as printed, 8 ours from the same two number rows | BOOK |
-| 4 circuits: 69, 63, 60, 54 spaces; 2, 2, 2, 3 laps; limits 7 3 3 2 / 10 6 5 4 3 / 5 2 4 3 4 / 5 2 3 | 48, 56, 64 | the same four, own names and drawings; the three short ones stay | BOOK (first), LIST |
+| 4 circuits: 69, 63, 60, 54 spaces; 2, 2, 2, 3 laps; limits 7 3 3 2 / 10 6 5 4 3 / 5 2 4 3 4 / 5 2 3 | 48, 56, 64 | the same four, own names and drawings; the three short ones are a named short practice | BOOK (first), LIST |
 | Spaces between the corners | - | first circuit counted on the printed board (12, 21, 16, 8, 12; rival lines 10, 6, 6, 5 before the corners); the other three ours | BOOK |
 | Season: 10 events in seasons of 3, 3 and 4 races, circuit order | 3 races, points only | as published | BOOK, LIST |
 | Event rules | none | 6 published (e1 e3 e4 e7 e9, and that e2 is a speed record); e2's exact rule, e5 e6 e8 e10 ours. Setup numbers published for e1 only. Which race e3 and e9 belong to is our reading | BOOK, LIST |
 | One new garage card per race, last on the grid may swap, grid by points, unused sponsor cards stay, one card kept for the next season | none | as published | BOOK |
 | 35 sponsor cards, 5 kinds, 7 of each, one use; press corner | none | as published, firms ours | BOOK, LIST |
 | Points 9 6 4 3 2 1; level: better place in the last race | same points, wins first | as published | BOOK |
-| 37 stress cards in the box | unlimited | 37 in every race with a new part; unlimited in the basic race | LIST, PAGE |
+| 37 stress cards in the box | unlimited | 37 in every race | LIST, PAGE |
 | Up to 6 cars | 5 in the menu | 6 | BOOK |
 | Start cards 0, 5 and one heat | same, called house values | confirmed | BOOK, PAGE |
 Not verified: the 7 kinds above, copies per road sign, 8 rival cards, corner spacing of three circuits, five event rules, and the corner limit order of the 63-space circuit (taken as listed).

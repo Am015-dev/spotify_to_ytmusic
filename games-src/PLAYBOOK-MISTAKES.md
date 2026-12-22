@@ -1,9 +1,9 @@
 # Suite playbook and post-mortem (22 Dec 2026, all games except Nightrun)
 
 This file wins over every other rule file in games-src when they disagree. Rules here are numbered so a report can say "3.2 fails".
-START WITH "THE MISTAKES" AND "THE GATES" BELOW: they are the short version, the chapters explain.
+START WITH "THE MISTAKES", "BEFORE I ANSWER" AND "THE GATES" BELOW: they are the short version, the chapters explain.
 Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gameplay, 4 board game feel, 5 the one set of numbers, 6 how we work,
-7 suite scores. Last tidied 22 Dec, 16:00 UTC.
+7 suite scores. Last tidied 22 Dec, 16:35 UTC.
 
 ## THE MISTAKES (do not make them again)
 **The big one: wrong order.** We polished look, lessons and small faults of games whose core was wrong. Vinegrave got a new table, a lesson and three
@@ -30,6 +30,16 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M16 | The audit found it, called it "some" and "small", and headed the page FAITHFUL | same | judge what the gaps together do to the game; 6.3c |
 | M17 | The coordinator played three rounds looking for faults, without the rule book, and noted "gate F: yes" | same | gate F with the rule book open and one game to its end |
 | M18 | Finished work waited in two containers for a "yes, push", and the coordinator asked the owner three times to open the sessions and type it. Cause: our own rules contradicted each other ("push after each step" and "gate red: push nothing") | "why do you keep bothering me?" | 6.11; REVIEWS/suite-22dec/POSTMORTEM-ASKING.md |
+| M19 | "Deploy is blocked for the coordinator" was repeated for three days as a fixed fact. It was a judgement on single commands of 19 Dec: two deploys that day went through, the next ones, first with the picture check switched off (VIS_SLUGS=","), were refused, and it was not looked at again | "why were the others not blocked, what have you changed?" | 6.12: say what was refused, when and why; never switch a check off in a deploy |
+| M20 | False answers: "Nothing is deployed" 11 times on 22 Dec while picture pushes were going live; "all five expansions are in"; "ready to try"; "blocked for the coordinator". Each was copied from a note, a summary or a worker, none was checked at that moment | "I want you to not repeat the same mistakes and false answers" | BEFORE I ANSWER, below; facts.py; ANSWER-CHECK.md |
+
+## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
+One cause behind all false answers: an old note was repeated as if it had just been checked. So:
+- **A fact has a source of this turn**: a command, a page opened, a game played. Else it says "not checked since <time>" or "the worker says".
+- **Live, published, blocked, pushed: only from `scripts/facts.py`** (3 seconds). **A number or "all": only counted.** **"Fixed": only seen working.** **"Because": only proven, else "my guess".**
+- **Wrong before? Say it first**, in one plain sentence, correct the note it came from in the same turn, and look for the same wrong line in the other files.
+- **It does not hang on memory:** ANSWER-CHECK.md is put in front of the coordinator by a hook right before every closing message (.claude/hooks/answer-check.py).
+- **One place per rule.** A rule that changes is changed where it stands and deleted everywhere else (the wrong "deploy is blocked" lived on in COORDINATOR-PROTOCOL.md for three days).
 
 ## THE GATES (in this order; stop at the first "no" and fix that, nothing later)
 - **A. It is the real game.** Table "real rule or count / ours" for every rule, component and card number, checked against public sources by somebody who
@@ -295,6 +305,10 @@ Hide the text: it must still look like people at a table.
     fails>"`, a side branch, always allowed; the coordinator merges or repairs it. A worker ends with a report, never with a question. A worker that is stuck
     anyway is replaced at the next check from the last pushed state; the owner reads one line about it. A question to him is only about HIS game: taste, what first.
     A safety refusal is not worked around: one line, once. A new brief is checked against BRIEF-TEMPLATE.md before it is sent.
+6.12 **Publishing.** Every push that changes a file under games/ goes live by itself (.github/workflows/pages.yml). So: pages are changed only by build-all.py --deploy, with all
+    checks on, a few games that passed gates A to G, never VIS_SLUGS="," and never together with a git checkout that throws files away. Workers may ADD pictures under
+    games/<game>/media; they never replace or delete one there, a new picture gets a new name (22 Dec: 248 replaced Wildhaven pictures went live under the old page).
+    If auto mode refuses a deploy: the exact command, the date and the reason go to the owner once; he decides. After his word it is run once, unchanged and in the open.
 
 Worker brief (fill the capitals)
 ```
@@ -310,7 +324,7 @@ Never wait, never ask (6.11): red gate and no worse than before = push and list 
 Report: fixed (frame numbers, rule numbers), not fixed, not looked at, pushed sha.
 ```
 Running workers: at +3 min look once for a permission prompt; before archiving check the commits are on origin; the local test server
-stops after 2 h or a restart, check it before asking the owner to test; deploy is blocked for the coordinator: say it once.
+stops after 2 h or a restart, check it before asking the owner to test; deploys: see 6.12.
 
 ## 7. Suite scores
 **All gameplay and feel scores below are provisional** unless marked: they were given before the rules of 6.3c. Rules audit of all games: RULES-AUDIT-A/B in
@@ -344,7 +358,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
-| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work. 4 rounds instead of 5 (3.5c): in work; real cards wait unpushed in a blocked session |
+| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work. 4 rounds instead of 5 (3.5c): in work; real cards: second start 16:23 |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work. default had no weather, a dog and 4 items too many (3.5c): in work |
 | vinegrave | - | - | gates A and B look good: coordinator played 1.5 rounds of the normal game on the laptop against the real rules, phone opened only; NOT yet gate F. To do: empty title, six white boxes, bare tray, wrong ring after a rival buys: in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |

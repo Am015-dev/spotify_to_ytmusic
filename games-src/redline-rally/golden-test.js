@@ -1,5 +1,5 @@
-// The basic race must stay exactly as it was before the full rules came in (22 Dec 2026). Plays seeded basic races and compares every
-// event, plan and final state with golden.json. Run: node golden-test.js     (node golden-test.js --write only when a basic rule changes on purpose)
+// Pins the present turn order (reveal, move, reactions in any order, slipstream, corners, discard, draw): plays 60 seeded races and compares every event,
+// plan and final state with golden.json, so that a change of the rules is always seen. Run: node golden-test.js     (--write only when a rule changes on purpose)
 const fs = require('fs'), vm = require('vm'), path = require('path'), crypto = require('crypto');
 const X = vm.createContext({ console, Math, Date, JSON });
 ['data', 'track', 'engine', 'ai'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, 'src', f + '.js'), 'utf8'), X, { filename: f }));
@@ -16,4 +16,4 @@ for (let i = 0; i < 60; i++) {
 }
 if (process.argv.includes('--write')) { fs.writeFileSync(FILE, JSON.stringify(out)); console.log('written'); process.exit(0); }
 const was = JSON.parse(fs.readFileSync(FILE, 'utf8')), diff = Object.keys(out).filter(k => out[k] !== was[k]);
-console.log(diff.length ? 'FAIL golden-test: races changed: ' + diff.join(' ') : 'PASS golden-test: 60 basic races unchanged'); process.exit(diff.length ? 1 : 0);
+console.log(diff.length ? 'FAIL golden-test: races changed: ' + diff.join(' ') : 'PASS golden-test: 60 races unchanged'); process.exit(diff.length ? 1 : 0);

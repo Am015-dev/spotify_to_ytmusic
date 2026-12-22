@@ -61,3 +61,7 @@ Start: `E.newGame({adv, lvl, heroes, gifts, askDaily: 1})`; `HB.start()` does no
 ### Rules page: what is ours
 Published: 40 tiles, 50 power, 30 monster, 53 + 4 encounter, 33 treasure, 14 chamber, 6 boon cards, 7 villains, 13 adventures; `node count.js` counts ours, all equal. One honest line:
 "The names, pictures, tile drawings, stories, adventures and the numbers of six villains are our own; the rules and the number of each kind are those of the real game." The old line "Not in this version yet" goes.
+
+## 5. Push gate, 22 Dec 16:25 UTC: 44 failures, all in the screen
+`bash games-src/scripts/prepush-gate.sh hoardbreakers`: distort 5 (the ledge canvas is 15 to 25 % off its shape, one fog picture 70 %), contrast 1 (the number on a heart, 3.7:1), covered 13, overlap 24 (cards in the fan, hero over
+hearts and surges), button order 1. The fan overlaps on purpose; the ledge, the fog and the heart number are real faults.

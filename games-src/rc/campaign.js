@@ -5,7 +5,7 @@ function campMetrics(g){return {won:!!(g.over&&g.over.win),rounds:g.round,wounds
   explored:g.stats.explored,crosses:(g.sc.crosses||[]).length,adaWounds:g.sc.ada||0}}
 function campInit(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return;
   GXC.init({game:'shipwreck',artBase:'media/',data:window.CAMPAIGN,startChapter(def){const s=def.setup||{};const chars=(s.chars||['carpenter','cook']).slice();
-      UI.setup=Object.assign({},UI.setup,{scen:s.scen||'marooned',chars,ai:{},friday:s.friday!=null?s.friday:chars.length<=2,dog:!!s.dog,items:s.items!=null?s.items:2,diff:s.diff||'standard'});
+      UI.setup0=UI.setup0||UI.setup;UI.setup=Object.assign({},UI.setup,{scen:s.scen||'marooned',chars,ai:{},friday:s.friday!=null?s.friday:chars.length<=2,dog:!!s.dog,items:s.items!=null?s.items:2,diff:s.diff||'standard'});
       UI.cmpDef=def;beginGame()},
     isWon:g=>!!(g.over&&g.over.win),
     metrics:campMetrics,
