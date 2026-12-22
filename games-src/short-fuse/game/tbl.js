@@ -61,8 +61,8 @@ function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.
   const tag=gl?'button':'div';
   return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:''}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em${q.nUncut===1?' class="one"':''}>${q.nUncut}</em>${mine?'':plateHolds(V,q.i)}${tool}${con}${ox}</${tag}>`}
 // a miss proves its speaker holds that number: a public fact, shown until one of that number is cut on their stands
-function plateHolds(V,s){const cut=v=>V.stands.some(st=>st.owner===s&&st.slots.some(x=>x.cut&&x.v===v));
-  const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&!cut(h.v)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':esc(v)).join(', ')}</u>`:''}
+function plateHolds(V,s){const cut=v=>V.stands.reduce((n,st)=>n+(st.owner===s?st.slots.filter(x=>x.cut&&x.v===v).length:0),0);
+  const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&cut(h.v)<=(h.done||0)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':esc(v)).join(', ')}</u>`:''}
 function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j<G.np;j++)o.push(G.pos.indexOf((posOf(me)+j)%G.np));return V.seat>=0?o:(function(){const a=[];for(let p=0;p<G.np;p++)a.push(G.pos.indexOf(p));return a})()}
 // ---------- the fuse ----------
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?12:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
@@ -279,7 +279,8 @@ function redBy(w,by){return /pointed at|probe pointed|called red/.test(w)&&by!=n
 function overWhy(w,by,V){w=String(w||'');if(/fuse|step|burn/i.test(w))return 'The fuse ran out';const s=redBy(w,by);
   if(s!=null){const me=V&&V.seat===s;const nmS=me?'You':G.seats[s].nm;return nmS+(/called red/.test(w)?' called red on a wire that was not red':' cut a red wire')}
   if(/red/i.test(w))return 'A red wire was cut';return w.split(/\s+/).slice(0,6).join(' ')}
-function blameCrew(w,by,V){const s=redBy(String(w||''),by);if(s==null||(V&&V.seat===s))return '';const q=G.seats[s];return q.human?`${q.nm} took that risk. Go again together.`:`${q.nm} took a risky guess. Not your fault. Go again.`}
+function blameCrew(w,by,V){if(/fuse|step|burn/i.test(String(w||''))&&G.stats.miss&&G.seats.some(q=>q.human)&&!G.hist.some(h=>h.ok===0&&G.seats[h.seat].human))return 'None of the misses were yours. The crew guessed wrong. Go again.';
+  const s=redBy(String(w||''),by);if(s==null||(V&&V.seat===s))return '';const q=G.seats[s];return q.human?`${q.nm} took that risk. Go again together.`:`${q.nm} took a risky guess. Not your fault. Go again.`}
 // ---------- effects ----------
 // diffFx() queues effects; they are played right after the DOM was rebuilt
 function fx(name,arg){TBL.fxq.push([name,arg])}
