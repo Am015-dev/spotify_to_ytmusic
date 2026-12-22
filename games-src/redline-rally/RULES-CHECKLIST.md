@@ -83,7 +83,7 @@ Tags: [CORE] must match the original. [EXT] house extension, not in the original
 56. [CORE] Empty deck: the discard pile is shuffled to make a new deck.
 
 ## Stall
-57. [CORE] Too few playable cards for the gear (hand full of heat): play what you have, heat cards from the hand fill the rest and go to the discard, do not move, go to gear 1, no cooldown or boost.
+57. [CORE] Too few playable cards for the gear (hand full of heat): pay the gear shift, play what you have, heat cards from the hand fill the rest and go to the discard, do not move, go to gear 1, no cooldown or boost.
 
 ## Finish
 58. [CORE] The finish line is crossed after laps x track length spaces.
