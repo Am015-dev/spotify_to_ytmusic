@@ -48,7 +48,8 @@ const RULES_HTML=`<div class="rules">
 <li>Palms and palaces score only for the player who holds their tile. When the supply runs out, they are not built.</li>
 <li>Advisor ties give no +10. You may sell several sets in one turn. At the end, goods score as your best sets.</li>
 <li>Goods and djinns refill only after everyone has played. A djinn power works once per turn, from the turn you get it.</li>
-<li>Equal final scores share the win.</li></ul>
+<li>Equal final scores share the win.</li>
+<li>Different from the printed game: everyone’s coins are open, and the Wonder Cities whim cards are left out.</li></ul>
 <h3>Learn more: the expansions</h3>
 <ul><li><b>The Crafters</b>: 6×6 board. 3 Workshops (pay 1 Crafter or 2 Mystics for an item), 2 Spice Exchanges (4 coins for any face-up good), 1 Ravine nobody may cross, 2 mountains beside each Workshop. Your tent claims a tile: it scores the tile plus 1 per red tile around it. Precious items score 5, 7 or 9; magic items are one-shot powers.</li>
 <li><b>Wonder Cities</b>: 6×6 board (6×7 with the Crafters). 5 Wonder Cities: holding 1 to 5 scores 5, 20, 45, 80 or 125 on top of the tiles. Palms and palaces beside the Great Lake score double.</li>
