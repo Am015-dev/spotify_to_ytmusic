@@ -45,7 +45,7 @@ test('hand cards keep their place while you hide cards (no reflow under the next
 test('steal shows "your N vs their M" and waits for a confirm instead of acting at once',async w=>{let found=false;
   for(let g=0;g<12&&!found;g++){w.eval(`newGame('me',{np:3,seed:${600+g}})`);found=w.eval(`T_drive(()=>G.q&&G.q.kind==='bidRes'&&G.q.seats[0]===0&&TB.moves(G,0).some(m=>m.t==='steal'),20000)`)}
   if(!found)throw new Error('no steal offer reached');w.eval('UI.card=null;UI.evq=[];renderAll()');
-  const k=w.eval(`TB.moves(G,0).find(m=>m.t==='steal').k`);const btn=[...w.document.querySelectorAll('#main [data-k],#act [data-k],#handw [data-k]')].find(b=>b.dataset.k===k);if(!btn)throw new Error('no steal button');
+  const k=w.eval(`TB.moves(G,0).find(m=>m.t==='steal').k`);const btn=[...w.document.querySelectorAll('#main [data-k],#act [data-k],#handw [data-k],#road [data-k]')].find(b=>b.dataset.k===k);if(!btn)throw new Error('no steal button');
   const n0=w.eval('G.logN');btn.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));if(w.eval('G.logN')!==n0)throw new Error('the steal happened at once, with no preview');
   const t=w.document.body.textContent;if(!/\d+\s*(vs|against)\s*(their\s*)?\d+/i.test(t)&&!/beats/.test(t))throw new Error('no strength comparison shown')});
 test('guided game: the first suggested bid is not cancelled by the Court',async w=>{

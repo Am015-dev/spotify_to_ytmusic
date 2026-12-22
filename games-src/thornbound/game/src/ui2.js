@@ -9,7 +9,7 @@ const slotW=()=>UI.phone?44:38,slotH=()=>UI.phone?62:54,CARDH=118;
 function seatX(s){const n=G.np,w=Math.min(190,440/n);return 500+(s-(n-1)/2)*w}
 const cardY=r=>LANE[r]+52,sumY=r=>LANE[r]+176;
 function mapOpts(){const L=[0,1,2,3,4,5].map(i=>({id:LOCID[i],name:LOCN[i],type:LOC_TYPE[i],x:LOCPOS[i][0],y:LOCPOS[i][1],links:[LOCID[i^1],'throne']}));
-  return {players:G.pl.map(p=>({faction:FK[p.fac],name:p.name})),locations:L,w:1000,h:BH,trackLen:40,compact:!!UI.phone,quality:(UI.lowGfx||UI.phone)?'low':undefined,seed:7,onTap:mapTap,backs:UI.lowGfx?null:Object.fromEntries(Object.entries(TB_BACK).map(([k,f])=>[k,'media/'+f+'.webp'])),throne:{x:172,y:COURT+74,h:170},roundAt:[336,COURT+66]}}
+  return {players:G.pl.map(p=>({faction:FK[p.fac],name:p.name})),locations:L,w:1000,h:BH,trackLen:40,compact:!!UI.phone,quality:(UI.lowGfx||UI.phone)?'low':undefined,seed:7,onTap:mapTap,backs:UI.lowGfx?null:Object.fromEntries(Object.entries(TB_BACK).map(([k,f])=>[k,'media/'+f+'.webp'])),throne:{x:172,y:COURT+80,h:148},roundAt:[336,COURT+66]}}
 function buildMap(){const wrap=$('#mapwrap');if(!wrap)return;
   let box=$('#mapbox');if(!box){box=document.createElement('div');box.id='mapbox';wrap.appendChild(box)}
   if(!$('#spots')){const sp=document.createElement('div');sp.id='spots';box.appendChild(sp)}
@@ -23,7 +23,9 @@ function buildMap(){const wrap=$('#mapwrap');if(!wrap)return;
   MAP.pan=document.createElementNS(NSS,'g');MAP.pan.setAttribute('class','tbx-pan');svg.insertBefore(MAP.pan,svg.querySelector('.tb-m-throne'));
   MAP.ov=document.createElementNS(NSS,'g');MAP.ov.setAttribute('class','tbx-ov');MAP.ov.setAttribute('pointer-events','none');svg.appendChild(MAP.ov);
   MAP.sg=document.createElementNS(NSS,'g');MAP.sg.setAttribute('class','tbx-selname');MAP.sg.setAttribute('pointer-events','none');svg.appendChild(MAP.sg);
-  svg.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('.tb-loc'))return;const g=t.closest('[data-reg]');if(g&&G&&UI.started)regionTap(+g.getAttribute('data-reg'))});
+  svg.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('.tb-loc'))return;if(!G||!UI.started)return;const g=t.closest('[data-reg]');if(g){regionTap(+g.getAttribute('data-reg'));return}
+    // a card redrawn under the finger loses its element: the spot on the board still counts
+    const p=mapPt(e.clientX,e.clientY),r=p?REGBOX.findIndex(b=>p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h):-1;if(r>=0&&!t.closest('.tb-throne'))regionTap(r)});
   drawPanels();relayoutSlots();
   locHits();if(!MAP.hitObs){MAP.hitObs=1;addEventListener('resize',()=>requestAnimationFrame(locHits))}
   {let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;locHits()})}}).observe(svg,{childList:true,subtree:true})}
@@ -48,9 +50,11 @@ function drawPanels(){const f=[],pl=[];
   f.push('<g class="regplates" pointer-events="none">'+pl.join('')+'</g>');
   MAP.pan.innerHTML=f.join('')}
 function relayoutSlots(){const m=MAP.m;if(!m)return;const n=G.np;
+  // the cards belong to the region, not to its first Location: they get a layer of their own
+  const lay=document.createElementNS('http://www.w3.org/2000/svg','g');lay.setAttribute('class','tbx-slots');m.el.insertBefore(lay,m.el.querySelector('.tb-m-locs').nextSibling);
   for(let r=0;r<3;r++){const a=LOCID[2*r],b=LOCID[2*r+1],pa=m.locPos(a);
     for(let s=0;s<n;s++){const el=m.slotEl(a,s),el2=m.slotEl(b,s);if(el2)el2.style.display='none';if(!el)continue;const k=CARDH/slotH();
-      el.setAttribute('transform','translate('+Math.round(seatX(s)-slotW()*k/2-pa.x)+' '+Math.round(cardY(r)-pa.y)+') scale('+k.toFixed(3)+')');
+      lay.appendChild(el);el.setAttribute('transform','translate('+Math.round(seatX(s)-slotW()*k/2)+' '+cardY(r)+') scale('+k.toFixed(3)+')');
       el.setAttribute('data-reg',r);el.style.cursor='pointer'}
     const lf=m.locEl(a)&&m.locEl(a).querySelector('.tb-lfx');if(lf)lf.setAttribute('transform','translate('+Math.round(500-pa.x)+' '+Math.round(cardY(r)+60-pa.y)+')')}}
 function mapTap(id,info){if(!G||!UI.started)return;
@@ -73,7 +77,7 @@ function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].len
 function renderMap(){if(!G||!UI.started)return;const wrap=$('#mapwrap');if(!wrap)return;
   const sig=G.pl.map(p=>p.fac).join()+'|'+(UI.phone?1:0);
   if(!MAP.m||MAP.sig!==sig||UI.mapReset){buildMap();UI.mapReset=false}
-  const m=MAP.m,V=UI.V;
+  const m=MAP.m,V=UI.V;if(MAP.pbs!==UI.bs){MAP.pbs=UI.bs;drawPanels()}
   MAP._rn='';syncRound();
   // influence
   for(let s=0;s<G.np;s++){const v=G.pl[s].inf;if(m.influence(s)!==v){const p=ANIM&&!UI.noAnim?m.setInfluence(s,v):m.setInfluence(s,v,{immediate:true});if(ANIM&&p&&p.then){UI.busy=true;p.then(()=>{UI.busy=false})}}}

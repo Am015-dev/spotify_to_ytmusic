@@ -126,7 +126,7 @@ function bfClash(c){const ev=c.ev;UI.noAnim=true;UI.clashBrk=UI.clashBrk||{};UI.
     const el=elimLine(ev);const hold=el?3600:2000;
     if(el)setTimeout(()=>{if(UI.card===c){UI._clashLine=el+'.';renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
     bfAuto(c,hold)};
-  UI._clashLine='';renderBar();
+  UI._clashLine='';renderBar();try{evMark()}catch(e){}
   if(!ANIM){fin();return}
   const p=mapReveal(ev);Promise.resolve(p).then(()=>{if(UI.card===c)setTimeout(fin,700/spd())})}
 // the Clash lands: a shock ring and sparks burst from the region in the winner's colour, (a tie: a softer grey ring)
@@ -141,9 +141,9 @@ function bfClashHit(r,col,tie){if(!ANIM||UI.reduce)return;const fx=$('#fx');if(!
 function bfBanner(t,sub,col){try{if(!ANIM||UI.reduce)return;const bd=$('#board');if(!bd)return;const R=bd.getBoundingClientRect();const fx=$('#fx')||document.body;
   const e=document.createElement('div');e.className='tbban';e.style.cssText='left:'+(R.left+R.width/2)+'px;top:'+Math.max(R.top+R.height*0.42,96)+'px;--bc:'+(col||'#f0c860');
   e.innerHTML='<b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'');fx.appendChild(e);setTimeout(()=>e.remove(),2600/spd())}catch(x){}}
-(function(){const st=document.createElement('style');st.textContent='.tbban{position:fixed;transform:translate(-50%,-50%);z-index:60;pointer-events:none;min-width:200px;max-width:88vw;text-align:center;padding:10px 18px;border-radius:12px;background:#2a1712;border:3px solid var(--bc);box-shadow:0 8px 30px rgba(0,0,0,.6);color:#fff;animation:tbban 2.5s cubic-bezier(.2,1.4,.4,1) forwards}.tbban b{display:block;font:700 22px/1.2 Cinzel,Georgia,serif;color:var(--bc)}.tbban small{display:block;font:600 18px/1.3 "Alegreya Sans",system-ui,sans-serif;margin-top:2px}@keyframes tbban{0%{transform:translate(-50%,-50%) scale(1.8);opacity:0}14%{transform:translate(-50%,-50%) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-62%) scale(.96);opacity:0}}';document.head.appendChild(st)})();
+(function(){const st=document.createElement('style');st.textContent='.tbban{position:fixed;transform:translate(-50%,-50%);z-index:60;pointer-events:none;min-width:200px;max-width:88vw;text-align:center;padding:10px 18px;border-radius:12px;background:#2a1712;border:3px solid var(--bc);box-shadow:0 8px 30px rgba(0,0,0,.6);color:#fff;animation:tbban 2.5s cubic-bezier(.2,1.4,.4,1) forwards}.tbban b{display:block;font:700 22px/1.2 Cinzel,Georgia,serif;color:var(--bc)}.tbban small{display:block;font:600 18px/1.3 "Alegreya Sans",system-ui,sans-serif;margin-top:2px;white-space:pre-line}@keyframes tbban{0%{transform:translate(-50%,-50%) scale(1.8);opacity:0}14%{transform:translate(-50%,-50%) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-62%) scale(.96);opacity:0}}';document.head.appendChild(st)})();
 function bfSummary(c){const ev=c.ev;renderBar();
-  try{const me=vs(),d=ev.inf1[me]-ev.inf0[me];bfBanner(ev.round>=ev.rounds?'Final round over':'Round '+ev.round+' over',[me,...ev.inf1.map((v,s)=>s).filter(s=>s!==me)].map(s=>{const g=ev.inf1[s]-ev.inf0[s];return (s===me?'You':shortName(s))+' '+ev.inf1[s]+' ('+(g<0?'\u2212':'+')+Math.abs(g)+')'}).join(' \u00b7 '),'#f0c860')}catch(x){}
+  try{const me=vs(),d=ev.inf1[me]-ev.inf0[me];bfBanner(ev.round>=ev.rounds?'Final round over':'Round '+ev.round+' over',[me,...ev.inf1.map((v,s)=>s).filter(s=>s!==me)].map(s=>{const g=ev.inf1[s]-ev.inf0[s];return (s===me?'You':shortName(s))+' '+ev.inf1[s]+' ('+(g<0?'\u2212':'+')+Math.abs(g)+')'}).join('\n'),'#f0c860')}catch(x){}
   if(ANIM)ev.inf1.forEach((v,s)=>{const d=v-ev.inf0[s];if(d){const r=seatPopRect(s);if(r)bfPopAt(r,(d>0?'+':'−')+Math.abs(d),fcol(s),s)}});
   bfAuto(c,2600)}
 // a tap on the board or the status line skips the narration

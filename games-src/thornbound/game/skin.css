@@ -195,7 +195,7 @@ html.bf-w:not(.desk) #handw{height:calc(var(--ch,72px) + 24px)}
 html.desk.bf-w body .gx-main{background:linear-gradient(rgba(8,18,12,.45),rgba(8,18,12,.45)),#16331f var(--tbl-img,none) center/cover!important}
 html.desk #road,html.desk #act,html.desk #handw,html.desk #tbturn{background:transparent!important;border-color:transparent!important}
 html.desk body #tbturn{background:#2a1712!important;border-radius:10px;margin:10px 12px 0}
-html.desk .kcb{height:150px}
+html.desk .kcb{height:auto;max-height:none;aspect-ratio:1/1.25}
 html.desk .dk-h{color:#fff3c4;text-shadow:0 1px 3px #000}
 /* title and setup: names big enough to read at a glance, one gold button on each screen */
 #start .tbtn b{font-size:19px!important}#start .tbtn span{font-size:15px!important}
@@ -205,3 +205,18 @@ html.desk .dk-h{color:#fff3c4;text-shadow:0 1px 3px #000}
 html.desk .gx-board{background:transparent!important}
 @media (max-height:620px){#rivals .rv{min-height:44px;padding-block:0}}
 html:not(.desk) #rivals .many .rv{padding:2px 4px;gap:3px}html:not(.desk) #rivals .many .rv-e svg{width:26px;height:26px}html:not(.desk) #rivals .many .rv-t b{letter-spacing:-.4px!important;text-overflow:clip}html:not(.desk) #rivals .many .rv-f{padding:3px 2px}
+html.desk #handw .roadrow,html.desk #road .roadrow{height:auto!important}
+html:not(.desk) #rivals .many .rv:has(.bidc) .rv-t{display:none}
+#tbgoal.side{position:static;grid-area:lg;align-self:end;z-index:3;display:block;background:none;padding:0;margin:0 12px 12px}
+#tbgoal.side .gc{max-width:none;padding:18px}
+/* title words stand on a dark plate, readable over any painting */
+.ttl .logo,.ttl .tag{background:#160c10;box-shadow:0 0 0 12px #160c10;border-radius:4px}
+.ttl .tag{margin-top:0!important;margin-bottom:0!important}
+html.desk #rivals .rv{min-height:60px!important}
+#tbgoal.side .gc{padding:14px 16px}#tbgoal.side .win{font-size:20px;margin-bottom:10px}#tbgoal.side li{padding-bottom:6px}#tbgoal.side ul{margin-bottom:10px}
+.ttl .logo,.ttl .tag{align-self:stretch;width:auto;max-width:none;text-align:center}
+/* PC: every help bubble opens in the free place under the player mats, beside the board */
+html.desk .gxh-bub{left:12px!important;top:auto!important;bottom:calc(var(--ch,100px) + 64px)!important;width:calc(var(--sidew) - 24px);max-width:none!important;font-size:16px}
+html.desk .gxh-bub [class*=arr],html.desk .gxh-bub::before,html.desk .gxh-bub::after{display:none!important}
+html.desk .gxh-bub .gxh-tt{font-size:18px}html.desk .gxh-bub .gxh-tx{font-size:16px}
+html.desk #road{align-self:start!important;justify-content:flex-start!important}
