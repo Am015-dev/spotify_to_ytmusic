@@ -13,6 +13,7 @@ sh = lambda f: os.path.join(SP, 'shell', f)
 camp = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
 SRC = {'gx-scenario.js': sh('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': sh('shell.js'), 'gx-kit.js': sh('gx-kit.js'), 'gx-viewport.js': sh('gx-viewport.js'), 'gx-help.js': sh('gx-help.js'), 'gx-tutor.js': sh('gx-tutor.js'),
        'gx-campaign.js': sh('gx-campaign.js'), 'campaign-data.js': None, 'gx-music.js': sh('gx-music.js'), 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'art.js': os.path.join(S, 'art.js')}
+SRC['gx-rules.js'] = sh('gx-rules.js'); SRC['rules.js'] = os.path.join(S, 'rules.js')   # the rules book
 SRC['journey-story.js'] = os.path.join(S, 'journey-story.js')   # the story of the journey (STORY-JOURNEY.md)
 SRC['cloth.js'] = os.path.join(S, 'cloth.js'); SRC['fabric.js'] = os.path.join(S, 'fabric.js')   # the fabric look
 SRC['journey.json'] = os.path.join(D, 'journey.json'); SRC['journey-core.js'] = os.path.join(S, 'journey-core.js')   # the journey: data, pure progress core, map, table
@@ -31,7 +32,7 @@ def tight(t):   # the story also travels without the blanks round signs; strings
     return ''.join(text(p) if i % 2 else code(p) for i, p in enumerate(re.split(TOK, slim(t))))
 h = slim(rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', 'SHELL_CSS_HERE')).replace('SHELL_CSS_HERE', slim(css))
 face = lambda w: "@font-face{font-family:'Stitch Sans';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (w, __import__('base64').b64encode(open(os.path.join(D, 'font', 'as-%d.woff2' % w), 'rb').read()).decode())   # subset of shell/fonts, OFL
-h = h.replace('</head>', '<style>\n' + face(400) + face(700) + '\n' + slim(rd(os.path.join(S, 'fabric.css'))) + slim(rd(os.path.join(S, 'journey-story.css'))) + slim(rd(os.path.join(S, 'journey.css'))) + '\n</style>\n</head>')
+h = h.replace('</head>', '<style>\n' + face(400) + face(700) + '\n' + slim(rd(os.path.join(S, 'fabric.css'))) + slim(rd(os.path.join(S, 'journey-story.css'))) + slim(rd(os.path.join(S, 'journey.css'))) + slim(rd(sh('gx-rules.css'))) + '\n</style>\n</head>')
 body = rd(os.path.join(S, 'body.html')).replace('<script src="art.js"></script>', '<script src="gameaudio.js"></script>\n<script src="art.js"></script>')
 for f in re.findall(r'<script src="([^"]+)"></script>', body):
     tag = '<script src="%s"></script>' % f

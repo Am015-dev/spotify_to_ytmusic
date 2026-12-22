@@ -138,11 +138,15 @@
   // ---------- the planet's tiles, drawn around 0,0 inside a pointy hex of radius 11 ----------
   var HEX = 'M0-11L9.53-5.500V5.500L0 11-9.53 5.500V-5.500z';
   function inner(id) { return root.OHPIC.pic(id || 'p050').replace(/^<svg[^>]*>|<\/svg>$/g, ''); }
+  // each special tile has its own ground and its own thing on it: ground, motif, place, size
+  var SPECIAL = { p002: ['#d98c4a', 'stall', '0 5', .27], p008: ['#7d6a9c', 'drill', '0 6', .27], p058: ['#c9b48a', 'obelisk', '0 6', .27], p062: ['#4a4d3c', 'smoke', '0 5', .24], p090: ['#b7cf7a', 'moth', '0 6', .27], p125: ['#8d97a3', 'factory', '0 5', .28], p171: ['#5a2f3a', 'volcano', '0 5', .25], p184: ['#a88a66', 'cart', '0 5', .29], p191: ['#1f5f86', 'vents', '0 5', .27], p198: ['#a3b7a0', 'cairn', '0 7', .38] };
   function tile(t, card) {
+    if (card === 'p049' && t === 'city') return tile('city') + '<path d="M-7 7.200q1.750-2 3.500 0t3.500 0 3.500 0 3.500 0" fill="none" stroke="#7cc6e2" stroke-width="1.500"/>';   // the eleventh: a city on the shore
     var h = function (f) { return '<path d="' + HEX + '" fill="' + f + '" stroke="#2a1a22" stroke-width=".6"/>'; }, M = root.OHPIC.M;
     if (t === 'ocean') return h('#2f86b8') + '<path d="M0-11L9.53-5.500V-2Q5-5 0-2T-9.53-2V-5.500z" fill="#7cc6e2"/><path d="M-7 2q2-2.400 4 0t4 0 4 0M-5 6q2-2.400 4 0t4 0" fill="none" stroke="#e8f8fc" stroke-width="1" stroke-linecap="round"/>';
     if (t === 'greenery') return h('#7fae52') + '<path d="M-9.53 2Q0-3 9.53 2V5.500L0 11-9.53 5.500z" fill="#5d8f3c"/><g transform="translate(-3.6 4) scale(.24)">' + M.pine() + '</g><g transform="translate(3.6 5) scale(.27)">' + M.tree() + '</g>';
     if (t === 'city') return h('#3f4a63') + '<path d="M-9.53 3Q0 0 9.53 3V5.500L0 11-9.53 5.500z" fill="#252c40"/><g transform="translate(0 5) scale(.29)">' + M.skyline().replace(/#6f7f8c/g, '#c9d3dc').replace(/#9aa7b0/g, '#eef3f5').replace(/#b9764a/g, '#e8a86a') + '</g><path d="M-8 5A8 10 0 0 1 8 5z" fill="rgba(170,225,240,.25)" stroke="#d8f4fb" stroke-width=".9"/>';
+    var sp = SPECIAL[card]; if (sp) return h(sp[0]) + '<path d="M-9.53 3Q0 0 9.53 3V5.500L0 11-9.53 5.500z" fill="rgba(42,26,34,.35)"/><g transform="translate(' + sp[2] + ') scale(' + sp[3] + ')">' + M[sp[1]]() + '</g><path d="' + HEX + '" fill="none" stroke="#f3d489" stroke-width="1.2"/>';
     return h('#e0b15c') + '<svg x="-9.5" y="-6" width="19" height="13.3" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">' + inner(card) + '</svg><path d="' + HEX + '" fill="none" stroke="#f3d489" stroke-width="1.2"/>';
   }
   // ---------- the plain: one picture behind everything, edge to edge ----------
@@ -162,6 +166,6 @@
     for (i = 0; i < 6; i++) s += '<path d="M' + (-50 + rnd() * w * .5).toFixed(0) + ' ' + (hz + 40 + i * (h - hz) / 6).toFixed(0) + 'q' + w * .25 + ' ' + (i % 2 ? 22 : -22) + ' ' + w * .6 + ' 0" fill="none" stroke="#d98a5a" stroke-width="' + (1 + i * .5) + '" opacity=".3"/>';
     return s;
   }
-  root.OHART = { RES: RES, TAG: TAG, KIND: KIND, PCOL: PCOL, gl: gl, cube: cube, tag: tag, hx: hx, kindIcon: kindIcon, opsSym: opsSym, actSym: actSym, effSym: effSym, reqSym: reqSym, symbols: symbols, face: face, portrait: portrait, tile: tile, scene: scene, HEX: HEX, vpSym: vpSym };
+  root.OHART = { RES: RES, TAG: TAG, KIND: KIND, PCOL: PCOL, gl: gl, cube: cube, tag: tag, hx: hx, kindIcon: kindIcon, opsSym: opsSym, actSym: actSym, effSym: effSym, reqSym: reqSym, symbols: symbols, face: face, portrait: portrait, tile: tile, scene: scene, HEX: HEX, SPECIAL: SPECIAL, vpSym: vpSym };
   if (typeof module !== 'undefined') module.exports = root.OHART;
 })(typeof window !== 'undefined' ? window : globalThis);

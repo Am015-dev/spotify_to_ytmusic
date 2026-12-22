@@ -30,7 +30,7 @@ function follow(B,x,y,e){const path=[];let cx=x,cy=y,ce=e,last=null,n=0;
   for(;;){const cell=cellAt(B,cx,cy);if(!cell)return {st:'ok',x:cx,y:cy,e:ce,on:last,path};
     const q=exitPort(cell,ce);path.push([cx,cy]);last=[cx,cy];const dd=DIR[q>>1],nx=cx+dd[0],ny=cy+dd[1];
     if(!inB(nx,ny))return {st:'edge',last,path};
-    const m=monAt(B,nx,ny);if(m)return {st:'mon',id:m.id,x:nx,y:ny,last,path};
+    const m=monAt(B,nx,ny);if(m&&!gateAt(B,nx,ny))return {st:'mon',id:m.id,x:nx,y:ny,last,path};
     if(gateAt(B,nx,ny))return {st:'gate',x:nx,y:ny,last,path};
     const c2=cellAt(B,nx,ny);if(!c2)return {st:'ok',x:nx,y:ny,e:MATE[q],on:last,path};
     cx=nx;cy=ny;ce=MATE[q];if(++n>90)return {st:'edge',last,path,loop:1}}}
@@ -116,11 +116,12 @@ const monById=id=>G.mons.find(m=>m.id===id)||null;
 const monExists=id=>!!monById(id)||(G.arr&&G.arr.id===id);
 function tileToDeck(c){if(G.variant==='easysolo')G.gone.push(c);else G.deck.push(c)}
 function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=null;if(gone)G.gone.push(c[0]);else tileToDeck(c[0]);stat('tileDestroyed');lg(`A current at column ${x+1}, row ${y+1} is torn from the sea.`)}
-function rollSq(avoidMon){let x,y,k=0;do{x=d6()-1;y=d6()-1;k++}while(k<200&&(monAt(G,x,y)&&avoidMon||gateAt(G,x,y)));return [x,y]}
+// the Rogue Wave and the Maelstrom may share the Rift Gate's square (share); leviathans are never put there
+function rollSq(avoidMon,share){let x,y,k=0;do{x=d6()-1;y=d6()-1;k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
 AG.spawn=d=>{if(!G.mdeck.length){lg('The deep stirs, but no leviathan is left to rise.');return}
   const id=G.mdeck.shift();
-  if(id===WAVE_ID){const [x,y]=rollSq(false);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');return}
-  const [x,y]=rollSq(true);G.arr={id,k:id===MAEL_ID?'M':'L',x,y,r:rnd(4),dead:[],spawn:1};stat(id===MAEL_ID?'maelSpawn':'levSpawn');
+  if(id===WAVE_ID){const [x,y]=rollSq(false,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
+  const [x,y]=rollSq(true,id===MAEL_ID);G.arr={id,k:id===MAEL_ID?'M':'L',x,y,r:rnd(4),dead:[],spawn:1};stat(id===MAEL_ID?'maelSpawn':'levSpawn');
   lg(`${levName(id)} rises at column ${x+1}, row ${y+1}.`,'big');now('arrive',{})};
 AG.arrive=d=>{const a=G.arr;if(!a)return;
   const sh=G.ships.filter(s=>s.alive&&s.on&&s.on[0]===a.x&&s.on[1]===a.y);
@@ -153,7 +154,6 @@ function moveTo(m,dir){let tx=m.x+DIR[dir][0],ty=m.y+DIR[dir][1];
 AG.mael=d=>{const m=G.mons.find(x=>x.k==='M');if(!m)return;const die=d6(),a=MAEL_ARR[die-1];
   if(!a){lg('The Maelstrom churns in place.');return}
   const dir=DIRN[a];let tx=m.x+DIR[dir][0],ty=m.y+DIR[dir][1];
-  if(inB(tx,ty)&&gateAt(G,tx,ty)){[tx,ty]=rollSq(true);stat('gateMon')}
   if(!inB(tx,ty)){removeMon(m.id,'off');stat('maelOff');lg('The Maelstrom drains off the chart.');return}
   stat('maelMove');lg(`The Maelstrom moves ${DNAME[dir]}.`);G.arr={id:m.id,k:'M',x:tx,y:ty,r:0,dead:[],move:1};now('arrive',{});now('refillCheck',{})};
 AG.refillCheck=d=>{if(!G.opts.noMon&&levCount(G)<3&&G.mdeck.some(x=>x<10))G.refill=true;now('check',{clear:1})};
@@ -166,7 +166,7 @@ function waveSlot(s){const w=G.wave;if(!w||w.owner!==s||G.turn+1<=w.pt)return fa
   w.x+=DIR[w.r][0];w.y+=DIR[w.r][1];w.n++;stat('waveMove');
   if(!inB(w.x,w.y)){G.wave=null;G.mgone.push(WAVE_ID);stat('waveOff');lg('The Rogue Wave breaks on the far shore and is gone.');return true}
   lg(`The Rogue Wave rolls ${DNAME[w.r]} (strength ${waveStr()}).`);return true}
-AG.waveRoll=d=>{const s=G.ships[d.seat];if(!s.alive||!G.wave)return;const sq=posSq(s);if(!inRow(sq))return;const r=(TUT&&TUT('wave',d.seat))||d6(),need=waveStr();stat('waveCheck');
+AG.waveRoll=d=>{const s=G.ships[d.seat];if(!s.alive||!G.wave)return;const sq=posSq(s);if(!d.through&&!inRow(sq))return;const r=(TUT&&TUT('wave',d.seat))||d6(),need=waveStr();stat('waveCheck');
   if(r>=need){lg(`${G.seats[d.seat].nm} rides the Rogue Wave (rolled ${r}, needed ${need}).`);return}
   stat('waveCapsize');lg(`${G.seats[d.seat].nm} rolls ${r} against the Rogue Wave (needs ${need}) and capsizes!`,'bad');now('doom',{seat:d.seat,cause:{k:'wave'},near:sq})};
 // ---------- turns ----------
@@ -199,8 +199,10 @@ function checkEnd(batch){if(G.phase!=='play')return;const A=G.ships.filter(s=>s.
   else if(!A.length)finish(batch.length?batch.slice():[G.cur],'The last junks sank together: they share the win.')}
 function finish(win,why){G.over={win,why};G.phase='over';G.step=null;G.q=null;G.ag=[];lg(why,'big');stat('over')}
 // ---------- dooms and interrupts ----------
-function gateCands(seat,near){const out=[];const n=near||posSq(G.ships[seat]);if(!n)return out;
-  for(const dd of DIR){const x=n[0]+dd[0],y=n[1]+dd[1];if(freeSq(G,x,y)&&!G.ships.some(s=>s.alive&&s.x===x&&s.y===y&&s.i!==seat&&false))out.push([x,y])}return out}
+// an out-of-turn gate is laid like a current: on the free square at the junk's bow. A junk with no such square (it sailed off, or its bow is taken) gets a free neighbour
+function gateCands(seat,near){const s=G.ships[seat];if(s.x!=null&&freeSq(G,s.x,s.y)&&!(G.arr&&G.arr.x===s.x&&G.arr.y===s.y))return [[s.x,s.y]];
+  const out=[];const n=near||posSq(s);if(!n)return out;
+  for(const dd of DIR){const x=n[0]+dd[0],y=n[1]+dd[1];if(freeSq(G,x,y))out.push([x,y])}return out}
 AG.doom=d=>{const s=G.ships[d.seat];if(!s.alive)return;const c=d.cause;
   if(c.k==='mon'&&!monExists(c.id))return;
   if(c.arr&&!G.arr)return;
@@ -249,7 +251,7 @@ function applyRes(seat,r,o){const s=G.ships[seat];s.moved=true;
   if(r.st==='ok'){s.x=r.x;s.y=r.y;s.e=r.e;s.on=r.on;s.tp=null;if(r.path.length>=2)stat('chain')}
   else if(r.st==='gate'){s.gc=(s.gc||0)+1;s.on=[r.x,r.y];s.x=s.y=s.e=null;stat('gateEnter');now('gateShip',{seat})}
   else{const cause=r.st==='edge'?{k:'edge'}:{k:'mon',id:r.id,path:1};cause.bonus=!!(o&&o.bonus)&&!sameTeam(G,seat,G.cur);now('doom',{seat,cause,near:r.last});return}
-  if(G.wave&&r.path.some(q=>inRow(q)))now('waveRoll',{seat})}
+  if(G.wave&&r.path.some(q=>inRow(q)))now('waveRoll',{seat,through:seat!==G.cur})}   // moved by another's tile: passing through the row counts too
 AG.moveShip=d=>{const s=G.ships[d.seat];if(!s.alive||s.x==null||!cellAt(G,s.x,s.y))return;applyRes(d.seat,follow(G,s.x,s.y,s.e),{bonus:d.bonus})};
 // ---------- the placement step ----------
 function turnOrderFrom(f){const o=[];for(let k=0;k<G.np;k++)o.push((f+k)%G.np);return o}
@@ -317,7 +319,7 @@ function checkInvariants(){const v=[];if(!G)return ['no game'];
   const mset={};const madd=id=>mset[id]=(mset[id]||0)+1;for(const m of G.mons)madd(m.id);for(const id of G.mdeck)madd(id);for(const id of G.mgone)madd(id);if(G.arr&&!G.mons.some(m=>m.id===G.arr.id))madd(G.arr.id);if(G.wave)madd(WAVE_ID);
   const wantM=10+(G.exp.wave?1:0)+(G.exp.maelstrom?1:0);let mt=0;for(const id in mset){mt+=mset[id];if(mset[id]!==1)v.push(`monster ${id} appears ${mset[id]} times`)}
   if(mt!==wantM)v.push(`monster total ${mt} != ${wantM}`);
-  const occ={};for(const m of G.mons){const k=m.x+','+m.y;if(occ[k])v.push('two monsters on '+k);occ[k]=1;if(!inB(m.x,m.y))v.push('monster off board');if(cellAt(G,m.x,m.y)&&!G.arr)v.push('monster on a current at '+k);if(gateAt(G,m.x,m.y))v.push('monster on a gate')}
+  const occ={};for(const m of G.mons){const k=m.x+','+m.y;if(occ[k])v.push('two monsters on '+k);occ[k]=1;if(!inB(m.x,m.y))v.push('monster off board');if(cellAt(G,m.x,m.y)&&!G.arr)v.push('monster on a current at '+k);if(m.k==='L'&&gateAt(G,m.x,m.y))v.push('leviathan on a gate')}
   for(const g of G.gates)if(cellAt(G,g.x,g.y))v.push('gate on a current');
   // hands
   G.hands.forEach((h,i)=>{if(h.length>3)v.push(`hand ${i} has ${h.length}`);if(h.filter(isCannon).length>2)v.push(`hand ${i} holds three cannons`);if(!G.ships[i].alive&&h.length)v.push(`dead seat ${i} holds tiles`)});

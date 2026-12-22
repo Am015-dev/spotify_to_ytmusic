@@ -1,7 +1,8 @@
 // Computer against computer and against simple players: rules checked after every move, playbook gate B numbers (3.13).
-// node gauntlet.js [games=40] [what: ai|random|hint|plans|table|solo|all]
+// node gauntlet.js [games=40] [what: ai|random|hint|plans|table|solo|all]   SW=x4,x2:a,basic turns switches on
 globalThis.OH_MAP = require('./src/map.js'); const OH = require('./src/engine.js'), AI = globalThis.OHAI = require('./src/ai.js');
-const N = +process.argv[2] || 40, WHAT = process.argv[3] || 'all';
+const N = +process.argv[2] || 40, WHAT = process.argv[3] || 'all', SW = {};
+(process.env.SW || '').split(',').filter(Boolean).forEach(k => { const [a, b] = k.split(':'); SW[a] = b || true; });
 let seed = 7; Math.random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 function randomMove() {
@@ -12,7 +13,7 @@ function randomMove() {
   return m;
 }
 function play(seedNo, seats, o) {   // seats[i] = function returning a move
-  OH.newGame(Object.assign({ seed: 1000 + seedNo * 7919, players: seats.length }, o)); const G = OH.G; if (o && o.plans) o.plans.forEach((k, i) => { if (k) G.pl[i].plan = k; });
+  OH.newGame(Object.assign({ seed: 1000 + seedNo * 7919, players: seats.length }, SW, o)); const G = OH.G; if (o && o.plans) o.plans.forEach((k, i) => { if (k) G.pl[i].plan = k; });
   let n = 0; while (!OH.G.over && n++ < 9000) { const p = OH.sideToAct(), m = seats[p](); if (!m || !OH.performMove(m)) throw new Error('illegal ' + JSON.stringify(m) + ' ' + OH.G.phase); const e = OH.checkInvariants(); if (e.length) throw new Error(e.join()); }
   if (!OH.G.over) throw new Error('no end'); return OH.G;
 }
