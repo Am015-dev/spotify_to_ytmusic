@@ -50,10 +50,10 @@ const HANDW = 0.5;
 const RESW = 3;
 let GENTLE = 0;
 // the default rival eases off while it leads (GK + GSLOPE x lead, capped at GMAX), never while its score is under GFLOOR for the season
-const GK = 0.6;
+const GK = 0.09;   // 22 Dec: 0.6 / 0.05 / 0.9 let the hint win 90 % against Normal; now 52 % (240 games), random play 1 %
 const GCARD = 1.5;
-const GMAX = 0.9;
-const GSLOPE = 0.05;
+const GMAX = 0.135;
+const GSLOPE = 0.0075;
 const GFLOOR = [4, 10, 16, 25];
 // rough worth of achieving each special event (points + effect) and the extra growth expected after it is owned
 const EVV = { sev_grand_market_scheme: 6, sev_hurry_scurry_dash: 5.5, sev_night_of_sparklers: 5, sev_lost_parchments_unearthed: 4, sev_acorn_bandits_seized: 3.5, sev_marsh_fever_remedy: 2.5, sev_wingborne_healers: 3, sev_commencement_of_pupils: 4.5, sev_counsel_for_scoundrels: 3, sev_pilgrims_trail: 4, sev_resident_minstrel: 5, sev_gilded_shrine_vault: 5, sev_vigil_of_remembrance: 4, sev_toll_holiday: 6, sev_grand_hollow_games: 9, sev_change_of_proprietors: 5 };
@@ -250,6 +250,7 @@ function fixPass(ranks, W0, seat) {
 function chooseEasy(G, seat, rng) {
   const ms = HB.moves(G, seat);
   if (ms.length === 1) return ms[0];
+  if (rng() < 0.5) return chooseNormal0(G, seat, rng);   // every second move is a sensible one: random play wins about 12 % instead of 52 %
   if (G.q) return ms[Math.floor(rng() * ms.length)];
   const w = ms.map(m => m.type === 'prepare' ? 4 : m.type === 'play' ? (m.how === 'occupy' ? 3 : 2) : m.type === 'worker' ? 1 : G.players[seat].season < 3 ? 0 : 0.01);
   let tot = 0; for (const x of w) tot += x; let r = rng() * tot;

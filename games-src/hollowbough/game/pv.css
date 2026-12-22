@@ -562,3 +562,35 @@ html:has(#bd.pv.wide:not(.short)) #rivalhold small{display:inline;margin-left:10
 html[data-bench] #bd.pv.wide .pv-mead{background-size:100% auto}   /* never stretched */
 body:has(#pc[data-card="goal"]:not([hidden])) #bd *{pointer-events:none!important}   /* the goal card is modal: the board behind it is inert */
 details.online:not([open]) #netblock{display:none}
+/* what the card does, on its face: hand, meadow, choices */
+#bd.pv .pvc-pw,.pv-ghost .pvc-pw{flex:0 0 auto;font-size:14px;line-height:1.1;font-weight:500;padding:3px 8px 5px;text-align:left;color:var(--pv-ink);background:var(--pv-paper)}
+#bd.pv .pvc-pw b,.pv-ghost .pvc-pw b{font-weight:800;color:var(--td)}
+#bd.pv .pvc.small .pvc-pw,.pv-ghost .pvc.small .pvc-pw{order:4;padding:1px 4px 3px;letter-spacing:-.4px}
+#bd.pv.wide .pvc-pw{font-size:16px}
+#bd.pv.minihand .strip.hand.mini .pvc-pw{display:none}
+#bd.pv.wide:not(.short) .pvc.small .pvc-cost{flex-direction:row;flex-wrap:wrap;gap:0 8px}
+/* a phone hand card with three kinds of cost: symbols and numbers in one line, so the power below is never cut */
+#bd.pv.tall .pvc.small .pvc-cost.n3{flex-direction:row;gap:0 7px}
+#bd.pv.tall .pvc.small .pvc-cost.n3 .pvc-w{display:none}
+#acts.tray .tchip.tcard.tbig .pvc{width:126px;height:163px}
+#bd.pv.wide #acts.tray .tchip.tcard.tbig .pvc{width:206px;height:228px}
+/* laptop goals: words on plain paper, as on the phone */
+#bd.pv.wide .pv-goals .tile.pv-small{background:linear-gradient(180deg,#fbf1d8,#efdfb9)!important;opacity:1!important;filter:none!important}
+#bd.pv.wide .pv-goals .tile.done{background:linear-gradient(180deg,#d9d2c2,#c4baa4)!important}
+/* laptop city: whole names; three rows of cards leave room for the goals below */
+#bd.pv.wide .pvm-name{font-size:15px!important;letter-spacing:-.9px!important}
+#bd.pv.wide:not(.short) .pv-grid:has(>:nth-child(11)){grid-auto-rows:84px}
+.ph-t span{font-size:15px!important}
+.pv-flycard .pvc-pw{display:none}
+/* laptop result: a sheet of paper on the painted wood, not a form across the whole screen */
+@media (min-width:1000px) and (min-height:700px){
+.pcard:has(table.vs){left:50%;right:auto;width:min(980px,92vw);transform:translateX(-50%);top:4vh;bottom:auto;max-height:92vh;overflow:auto;border-radius:18px;border:3px solid var(--wood2);box-shadow:0 0 0 100vmax rgba(24,14,6,.62),0 16px 40px rgba(0,0,0,.5)}
+.pcard:has(table.vs) .ph-t b{font-size:26px}
+.pcard:has(table.vs) .ph-t span{font-size:18px!important}
+.pcard table.vs,.pcard table.vs.ovt,.pcard table.vs th{font-size:20px}
+.pcard table.vs td{padding:9px 10px}
+.pcard table.vs tr.tot td{font-size:26px}
+.pcard:has(table.vs) .btn{min-height:56px;font-size:20px}
+}
+.pv-ghost{--pv-gold:#ffd25a;--pv-ink:#3b2a1c;--pv-no:#a2382a;--pv-ok:#1f6a2b;--pv-paper:#f8edd2;--pv-wood:#5a3c22;}   /* a card in flight hangs outside the board: it needs the same paper and ink */
+#bd.pv.wide .strip.city .pv-visit .sc{width:78px}
