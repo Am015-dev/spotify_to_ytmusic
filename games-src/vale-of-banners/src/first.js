@@ -33,11 +33,17 @@
     if (there) { var x = G.depots[there[0]][there[1]]; G.depots[there[0]][there[1]] = G.depots[from][0]; G.depots[from][0] = x; }
     return G;
   }
+  function lead(G, t) {   /* my first roll of a stage reaches what is new: a stall with that tile, and a space for it (stage 3: my crates) */
+    var a = G.P[0], from = 0, to = V.placeTargets(a, { t: t }, 0)[0];
+    for (var d = 1; d <= 6 && !from; d++) if (G.depots[d].some(function (x) { return x && x.t === t; })) from = d;
+    if (from) a.dice = [from, t === 'ship' ? 3 : to == null ? a.dice[1] : V.CELLS[to].num];
+  }
   function open(G, stage) {   /* a stage begins: its tiles, and the goods from stage 3 on. Safe to call twice */
     if (G.stage === stage) return G; G.stage = stage; deal(G, stage);
     if (stage < 3) { G.P.forEach(function (p) { p.goods = {}; }); for (var d = 1; d <= 6; d++) G.goodsAt[d] = []; G.rg = [0, 0, 0, 0, 0]; }
-    else { G.P.forEach(function (p) { [3, 5].forEach(function (g) { p.goods[g] = (p.goods[g] || 0) + 1; }); }); if (!G.goodsAt[G.white].length) G.goodsAt[G.white].push(G.gbag.pop()); }
-    if (stage === 2) G.P.forEach(function (p) { p.workers += 2; });
+    else { G.P.forEach(function (p) { [3, 3, 5].forEach(function (g) { p.goods[g] = (p.goods[g] || 0) + 1; }); }); if (!G.goodsAt[G.white].length) G.goodsAt[G.white].push(G.gbag.pop()); }
+    if (stage === 2) { G.P.forEach(function (p) { p.workers += 2; }); lead(G, 'castle'); }
+    if (stage === 3) lead(G, 'ship');
     return G;
   }
   function allowed(G, stage, m, M) {   /* stage 1 knows no workers: hiring is only there for a die that fits nothing */
@@ -82,6 +88,7 @@ var FG = (function () {
       return hand ? null : say('goal', 'Full fields pay. Early seasons pay more. Take a die.', null);
     }
     if (top && top.t === 'castle') return say('castle', 'A free die! Any number: take, build or trade it.', null);
+    if (hand && (st() !== 2 || t.worker)) return null;
     if (st() === 2) return hand ? say('worker', 'A worker changes this die: touch + or \u2212.', '#up-' + h) : say('castleT', 'Look for a ' + VB.colWord('castle') + ': building it gives a free die.', '#mk .tilebtn[data-t="castle"]');
     if (top && top.t === 'ship') return say('ship', 'Your ' + VB.colWord('ship') + ' loads one stall. You also play earlier now.', null);
     return say('sell', 'Crates: your ' + VB.goodsTypes(p).join(' and ') + ' sell them, 2 points each.', '#goods .gbtn') || say('pas', 'Two tiles of the same animal in one meadow score together.', '#mk .tilebtn[data-t="pas"]') || say('shipT', 'A ' + VB.colWord('ship') + ' loads all crates of a stall.', '#mk .tilebtn[data-t="ship"]');
