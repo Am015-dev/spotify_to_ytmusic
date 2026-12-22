@@ -1,6 +1,5 @@
 // ---------- plain words: what a place gives, what it costs, how risky it is, why it is closed; and the story of the day ----------
 // Everything here only READS the game (G and today's plan). The table (table.js) shows it, table-test.js checks it against the rules.
-const cap=s=>String(s).replace(/^./,x=>x.toUpperCase());
 const pl=(n,s,p)=>`${n} ${n===1?s:p||s+'s'}`;
 const frac=n=>({1:'1 in 6',2:'1 in 3',3:'1 in 2',4:'2 in 3',5:'5 in 6',6:'always'})[n]||'never';
 const SRCN={wood:'wood',fish:'fish',parrot:'birds'};
@@ -43,7 +42,7 @@ function givesWords(type,tgt,alt){switch(type){
   case 'build':switch(tgt.k){case 'shelter':return 'Nobody loses life by sleeping outside any more.';case 'roof':return 'Keeps 1 more cloud off our food and wood.';case 'pal':return 'Takes 1 hit of a storm or an animal for us.';case 'weapon':return 'Weapon +1: 1 life less lost in each fight.';case 'cross':return 'One of the five crosses that break the curse.';case 'fire':return G.scen==='marooned'?'Ships look for smoke: this is half of our rescue. Palisade +1 too.':plain(invReq('fire').x);default:return plain(invReq(tgt.k).x)}}return ''}
 function jobName(type,tgt){switch(type){case 'explore':return 'Explore';case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i);return s?({wood:'Gather wood',fish:'Catch fish',parrot:'Hunt birds'})[s.s]:'Gather'}
   case 'hunt':return 'Hunt an animal';case 'camp':return 'Tidy the camp';case 'rest':return 'Rest';case 'tmap':return 'Follow the map';case 'special':return ({ada:'Row out to Ada',temple:'Search the temple',reclaim:'Restore the land'})[tgt]||'Special';
-  case 'threat':{const c=CARD[G.ev.threat[tgt]];return c?c.th.n:'No card'}
+  case 'threat':{const c=CARD[G.ev.threat[tgt]];return c?c.n:'No card'}
   case 'build':return ({shelter:'Build a shelter',roof:'Raise the roof',pal:'Build a palisade',weapon:'Make a better weapon',cross:'Raise a cross'})[tgt.k]||'Make '+(tgt.k==='fire'?'fire':invReq(tgt.k).n)}return ''}
 // the risk with k pawns: {sure, odds, text}
 function riskOf(type,tgt,k,a){const n=actNeed(a||{type,tgt,alt:0,pw:[]});const dt=type==='special'?SPEC(tgt).dice:type;
@@ -61,6 +60,21 @@ function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:a
     if(type==='build'&&/wood/.test(cost)&&(G.tok.build.wood||G.cost[tgt.k]))l.push('A card made this 1 wood dearer.');
     if(n.roll&&n.need>1)l.push(type==='explore'||type==='gather'?(dist(G.camp.pos,type==='gather'?tgt.pos:tgt)>=2?'Far away: 1 pawn more than near the camp.':'Slow today: 1 pawn more.'):'Slow today: 1 pawn more.')}
   return {name:jobName(type,tgt),gives:givesWords(type,tgt,a.alt),cost,why:why?whyWords(why,type,tgt):'',lines:l,need:n.need,max:n.max,roll:n.roll,act:a.id>=0?a:null}}
+// ---------- a morning card in plain words: what happens now, what we can do about it, what if we leave it ----------
+const sent=t=>cap(t.replace(/\.?$/,'.'));
+function cardTold(k,late){const c=CARD[k];
+  // what depends on our tools, our weapon or an injury is settled now: say only what really happens
+  const real=o=>(o||[]).flatMap(x=>x[0]==='ifItem'?real(has(x[1])?x[2]:x[3]):x[0]==='ifWeapon'?real(G.weapon>=x[1]?x[2]:x[3]):x[0]==='spw'?(G.chars.some(p=>!p.dead&&p.sp&&p.sp[x[1]])?[x]:[]):[x]);
+  const say=o=>real(o).filter(x=>!(x[0]==='book'&&!bookText())).map(x=>plain(opText(x)).replace(/for that person/,'for whoever does it'));
+  const now=say(late?c.ev.ops:c.ev);
+  if(!late){if(c.icon==='book'&&bookText())now.push(bookText());else if(['build','gather','explore'].includes(c.icon))now.push(tokText(c.icon,'adv'))}
+  const n={};for(const x of now)if(x)n[x]=(n[x]||0)+1;
+  const t={name:late?c.ev.n:c.n,now:sent(Object.entries(n).map(([x,m])=>m>1?x+' (twice)':x).join('; ')||(late?'nothing happens':'nothing happens yet'))};
+  if(late||!c.th){t.can='Nothing to do: it happens once.';t.leave='';return t}
+  const th=c.th,r=th.req||{},one=th.pw==='1-2';const alts=r.alt||[r];const got=o=>(o.items||[]).every(x=>has(x)&&!G.itemsAway)&&(!o.weapon||G.weapon>=o.weapon)&&Object.entries(o.res||{}).every(([x,m])=>(x==='food'?food():G.res[x])>=m);
+  const need=reqText(r),gain=o=>say(o).join(' and ')||'the trouble is gone';
+  t.job=th.n;t.can=`${th.n} (${one?'1 or 2 pawns':pl(th.pw,'pawn')}${need?', needs '+need+(alts.some(got)?': we have it':': we do not have it yet'):''}). ${one?`With 1 pawn ${gain(th.rw1)}; with 2, ${gain(th.rw2)}.`:sent(gain(th.rw))}`;
+  const lv=say(c.te);t.leave=lv.length?sent(lv.join('; ')):'Nothing more happens.';return t}
 // ---------- tonight: what will happen with the plan as it lies on the table now ----------
 // st: bad (it will hurt), maybe (dice decide), ok (covered). id: the place that would change it.
 function jobSure(a){const n=actNeed(a);return a.pw.length>=n.need&&(!n.roll||a.pw.length>=n.max)?1:a.pw.length>=n.need?diceOdds(dtype(a)).s/6:0}
@@ -141,7 +155,7 @@ function ideas(){if(!planOpen()||G.over)return [];const key=G.round+'|'+G.logN+'
   try{for(const k of ['safe','bold','goal']){clearPlan(hs);P3[k]();fill();if(!planLegal()||!G.plan.acts.length)continue;
       const sig=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length]).sort());if(seen.has(sig))continue;seen.add(sig);
       const T=tonight(),acts=JSON.parse(JSON.stringify(G.plan.acts)),risky=acts.filter(a=>jobSure(a)<1);
-      const what=acts.filter(a=>!['camp','rest'].includes(a.type)).map(a=>a.type==='explore'?'explore':a.type==='hunt'?'hunt':a.type==='build'?({shelter:'build the shelter',roof:'raise the roof',pal:'build the palisade',weapon:'make a weapon',cross:'raise a cross',fire:'make fire'})[a.tgt.k]||'make '+invReq(a.tgt.k).n.toLowerCase():jobName(a.type,a.tgt).toLowerCase());
+      const what=acts.filter(a=>!['camp','rest'].includes(a.type)).map(a=>a.type==='explore'?'explore':a.type==='hunt'?'hunt':a.type==='build'?({shelter:'build the shelter',roof:'raise the roof',pal:'build the palisade',weapon:'make a weapon',cross:'raise a cross',fire:'make fire'})[a.tgt.k]||'make '+invReq(a.tgt.k).n.toLowerCase():a.type==='threat'?'deal with '+jobName(a.type,a.tgt):jobName(a.type,a.tgt).toLowerCase());
       const cnt={};what.forEach(w=>cnt[w]=(cnt[w]||0)+1);const say=Object.entries(cnt).map(([w,n])=>w+(n>1?' in '+n+' places':''));if(!say.length)say.push('tidy the camp and rest');
       const BW={shelter:'we sleep outside, '+eaters().length+' life lost',food:'someone goes hungry',sky:/^Snow/.test((T.items.find(x=>x.k==='sky')||{}).t)?'snow eats our wood':'rain spoils our stores',card:'the old card strikes',storm:'the storm hurts us',ada:'Ada waits one more night',beast:'an animal attacks at dawn',kids:'the children go hungry'};
       const pr=T.items.filter(x=>x.st==='bad'&&!(L<3&&x.k==='shelter')).map(x=>BW[x.k]||'tonight hurts').slice(0,2);if(risky.length)pr.push(risky.length===1?'one job hangs on the dice':risky.length+' jobs hang on the dice');
