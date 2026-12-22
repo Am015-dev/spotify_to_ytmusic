@@ -24,6 +24,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       if (!g0 && !(await p.evaluate(() => !!(window.GXCOACH && GXCOACH.running) || (G && G.phase === 'over')))) { await sleep(400); if (!(await p.evaluate(() => (typeof GXT !== 'undefined' && GXT.running()) || !!(window.GXCOACH && GXCOACH.running)))) break; }
       const g = g0 || { shown: false };
       if (g.shown && g.wait === null) { if (await tapEl('.gxt-next')) steps++; }
+      else if (g.shown && ['dig', 'research', 'buy'].includes(g.id)) {   // the player's own choice: pick a legal camp / the track / a coin card, then the button
+        if (!(await tapEl('#gobtn'))) await tapEl({ dig: '#map .ter.t0 .site.glow', research: '#track', buy: '#row .cd.item.glow' }[g.id]); steps++; }
       else if (g.shown && g.wait === 'tap' && g.hole) { await tap(g.hole.cx, g.hole.cy); steps++; }
       else if (!g.shown) {   // coached free play: tap a glowing thing twice, or Pass
         const did = await p.evaluate(() => { if (!myTurn()) return 'wait'; const g = document.querySelector('#hand .cd.glow, .site.glow, #row .cd.glow, #track.glow'); return g ? 'go' : 'pass'; });
