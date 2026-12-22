@@ -11,7 +11,8 @@ function clSlot(u){for(const st of UI.V.stands)for(let k=0;k<st.slots.length;k++
 function notes(){const k=clKey();if(!CL.n||CL.n.k!==k){const s=lsGet('sf_notes',null);CL.n=s&&s.k===k?s:{k,m:{}}}return CL.n.m}
 function noteSet(u,codes){const m=notes();if(codes.length)m[u]=codes.sort((a,b)=>a-b);else delete m[u];lsSet('sf_notes',CL.n)}
 const clNm=c=>c===13?'Y':c===14?'R':String(c);
-function clShort(a){const run=a.length>2&&a[a.length-1]<13&&a[a.length-1]-a[0]===a.length-1;return run?a[0]+'-'+a[a.length-1]:a.length>4?a.slice(0,3).map(clNm).join('·')+'…':a.map(clNm).join('·')}
+function clShort(a){const b=a.filter(c=>c<13),c=a.filter(c=>c>12).map(clNm).join(''),n=b.length,run=n>2&&b[n-1]-b[0]===n-1;
+  const t=run?b[0]+'-'+b[n-1]:n>3?b.slice(0,2).join('·')+'…':b.join('·');return t&&c?t+' '+c:t+c}
 function noteBtn(){return clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
 function padClose(){if(CL.pad){CL.pad.remove();CL.pad=null}}
 function padOpen(u){padClose();const f=clSlot(u),t=tileEl(u),tb=document.getElementById('tb');if(!f||!t)return;const V=UI.V;
