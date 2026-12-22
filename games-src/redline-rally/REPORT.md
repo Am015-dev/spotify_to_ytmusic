@@ -10,8 +10,8 @@ would pay; a corner named that lies behind the finish line; the panel did not na
 the title looked past the edge of the land; a wrong tip after part 3.
 
 Not done, not checked
-- Journey, `node sim-race.js journey 250`: a careful person reaches the goal in c1 100 %, c2 96, c3 78, c4 80, c5 84, c6 43, c7 59, c8 52, c9 45. With the easier offer (after two losses):
-  c5 100, c6 93, c7 95, c8 78, c9 92. The rival named in the story now really drives in that race; in act 3 he drives hard and the others normally.
+- Journey, `node sim-race.js journey 250`: a careful person reaches the goal in c1 100 %, c2 96, c3 78, c4 80, c5 77, c6 43, c7 45, c8 54, c9 46. With the easier offer (after two losses):
+  c5 100, c6 93, c7 94, c8 78, c9 92. The rival named in the story now really drives in that race; in act 3 he drives hard and the others normally.
 - Easy, hard, 2, 5 and 6 cars, several people at one screen, Full race and Season: tests only, not played by hand today.
 - Not looked at on a real phone. The spaces between the corners of the three other circuits are still ours.
 - playbot.js finds no rule fault, but its greedy-against-random part finishes too few of these long races in its time; sim-race.js measures that instead.
