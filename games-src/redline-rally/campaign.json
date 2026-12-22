@@ -105,7 +105,7 @@
    },
    "setup": {
     "players": 1,
-    "track": "sunline",
+    "track": "canyon",
     "laps": 1,
     "opp": 1,
     "diff": "easy",
@@ -183,7 +183,7 @@
    },
    "setup": {
     "players": 1,
-    "track": "hairpin",
+    "track": "moor",
     "laps": 1,
     "opp": 2,
     "diff": "easy",
@@ -206,11 +206,11 @@
      }
     },
     {
-     "text": "Burn 8 heat or less",
+     "text": "Burn 6 heat or less",
      "test": {
       "k": "heat",
       "op": "<=",
-      "v": 8
+      "v": 6
      }
     },
     {
@@ -233,7 +233,7 @@
   {
    "id": "c3",
    "act": 1,
-   "title": "Sunline Opener",
+   "title": "Canyon Opener",
    "boss": true,
    "intro": [
     {
@@ -263,7 +263,7 @@
    },
    "setup": {
     "players": 1,
-    "track": "sunline",
+    "track": "canyon",
     "laps": 2,
     "opp": 3,
     "diff": "easy",
@@ -286,11 +286,11 @@
      }
     },
     {
-     "text": "Burn 14 heat or less",
+     "text": "Burn 12 heat or less",
      "test": {
       "k": "heat",
       "op": "<=",
-      "v": 14
+      "v": 12
      }
     },
     {
@@ -348,7 +348,7 @@
    },
    "setup": {
     "players": 1,
-    "track": "sunline",
+    "track": "moor",
     "laps": 2,
     "opp": 3,
     "diff": "normal",
@@ -426,7 +426,7 @@
    },
    "setup": {
     "players": 1,
-    "track": "hairpin",
+    "track": "canyon",
     "laps": 2,
     "opp": 3,
     "diff": "normal",
@@ -453,11 +453,11 @@
      }
     },
     {
-     "text": "Burn 16 heat or less",
+     "text": "Burn 14 heat or less",
      "test": {
       "k": "heat",
       "op": "<=",
-      "v": 16
+      "v": 14
      }
     },
     {
@@ -512,7 +512,7 @@
    },
    "setup": {
     "players": 1,
-    "track": "hairpin",
+    "track": "canyon",
     "laps": 2,
     "opp": 4,
     "diff": "normal",
@@ -601,8 +601,8 @@
    },
    "setup": {
     "players": 1,
-    "track": "sunline",
-    "laps": 2,
+    "track": "lagoon",
+    "laps": 3,
     "opp": 4,
     "diff": "hard",
     "upg": false,
@@ -679,7 +679,7 @@
    },
    "setup": {
     "players": 1,
-    "track": "hairpin",
+    "track": "riviera",
     "laps": 2,
     "opp": 4,
     "diff": "hard",
@@ -765,8 +765,8 @@
    },
    "setup": {
     "players": 1,
-    "track": "sunline",
-    "laps": 3,
+    "track": "canyon",
+    "laps": 2,
     "opp": 5,
     "diff": "hard",
     "upg": false,
@@ -800,11 +800,11 @@
      }
     },
     {
-     "text": "Burn 24 heat or less",
+     "text": "Burn 16 heat or less",
      "test": {
       "k": "heat",
       "op": "<=",
-      "v": 24
+      "v": 16
      }
     }
    ],

@@ -6,7 +6,7 @@ var WHM = (function () {
   'use strict';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var COL = ['#2f66ab', '#b83e2c', '#8a6410', '#3f7a33'], line = '';
-  var UNI = { u1: 'Hand limit 5', u2: '2 science', u3: '1 science, 2 rep.' };
+  var UNI = { u1: 'Hand limit 5, 1 rep.', u2: '2 science', u3: '1 science, 2 rep.' };
   function icon(k) { var u = window.WHART && WHART.icon(k); if (!u) return null; var i = el('img', 'whm-ic'); i.src = u; i.alt = ''; return i; }
   function iname(k) { return (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; }
   function meeple(s, k) { var m = el('i', 'whm-mp' + (k ? ' ' + k : '')); if (s != null) m.style.setProperty('--sc', COL[s]); return m; }
@@ -69,7 +69,7 @@ var WHM = (function () {
         x.appendChild(el('span', 'whm-want', pr.kind === 'release' ? 'set one free: ' + w[0] : w[0] + ': you ' + w[1]));
         var lv = el('span', 'whm-lvs');
         pr.slots.forEach(function (q, j) {
-          var l = el('span', 'whm-lv' + (sl[j] === -1 ? ' whm-shut' : sl[j] != null ? ' whm-took' : w[1] != null && w[1] >= q.need ? ' whm-open' : '')); if (sl[j] != null && sl[j] >= 0) l.style.setProperty('--sc', COL[sl[j]]);
+          var l = el('span', 'whm-lv' + (sl[j] === -1 ? ' whm-shut' : sl[j] != null ? ' whm-took' : w[1] != null && w[1] >= q.need && sl.indexOf(seat) < 0 ? ' whm-open' : '')); if (sl[j] != null && sl[j] >= 0) l.style.setProperty('--sc', COL[sl[j]]);
           l.appendChild(el('small', '', (pr.kind === 'release' ? 'size ' : '') + q.need)); var g = el('b', '', '+' + q.cp); g.appendChild(WHR.ic('cons')); l.appendChild(g); lv.appendChild(l);
         });
         x.appendChild(lv); pj.appendChild(x);
@@ -109,7 +109,7 @@ var WHM = (function () {
     var b = el('div', 'whm-race'), me = WHP.seat(), ph = innerWidth < 720;
     var hd = el('div', 'whm-racehd wht-st-appeal'), a = el('span', 'wht-stlab'), c = el('span', 'wht-stlab');
     a.appendChild(WHR.ic('appeal')); a.appendChild(document.createTextNode('Appeal')); c.appendChild(document.createTextNode('Conservation')); c.appendChild(WHR.ic('cons'));
-    hd.appendChild(a); hd.appendChild(el('b', 'whm-aim', ph ? 'must meet' : G.solo ? 'Goal: your two markers meet before the last turn' : 'The game ends when a zoo\'s two markers meet. Furthest past wins.')); hd.appendChild(c); b.appendChild(hd);
+    hd.appendChild(a); hd.appendChild(el('b', 'whm-aim', ph ? 'meets' : G.solo ? 'Goal: your two markers meet before the last turn' : 'The game ends when a zoo\'s two markers meet. Furthest past wins.')); hd.appendChild(c); b.appendChild(hd);
     G.pl.forEach(function (p, s) {
       var end = p.meet || 114, vp = WH.vp(G, s), ap = Math.max(0, p.appeal), at = Math.max(0, Math.min(end, end - (vp + end - p.appeal)));
       var r = el('div', 'wht-strack wht-st-appeal whm-lane'); r.style.setProperty('--sc', COL[s]);

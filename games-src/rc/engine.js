@@ -39,7 +39,8 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   G.inv.board=Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='start').concat(normals.slice(0,S.normals||5));G.inv.deck=normals.slice(S.normals||5);
   // decks
   const book=shuffle(EVENTS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVENTS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
-  const half=Math.ceil(S.rounds/2);const nb=o.diff==='easy'?Math.max(1,half-2):o.diff==='hard'?half+2:half;G.diff=o.diff||'standard';G.ev.deck=shuffle(book.slice(0,nb).concat(advE.slice(0,2*half-nb)));
+  const half=Math.ceil(S.rounds/2),bk=S.book==='none'?-2:2;   // fewer book cards is easier, but not where the book icon does nothing (scenario 1): there the other cards bite more
+  const nb=o.diff==='easy'?Math.max(1,half-bk):o.diff==='hard'?half+bk:half;G.diff=o.diff||'standard';G.ev.deck=shuffle(book.slice(0,nb).concat(advE.slice(0,2*half-nb)));
   G.ev.threat=[null,'crates'];
   for(const d of ['build','gather','explore'])G.adv[d]=shuffle(ADVENTURES.filter(a=>a.deck===d).flatMap(a=>Array(a.cp||1).fill(a.k)));
   G.mys.deck=shuffle(MYSTERIES.flatMap(m=>Array(m.cp||1).fill(m.k)));

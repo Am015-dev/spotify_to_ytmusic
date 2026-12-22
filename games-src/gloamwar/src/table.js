@@ -85,9 +85,9 @@ TB.pieces = function (side, a) {   // the figures one army shows, most important
   var L = [], R = [], E = [], U = [];
   for (var n in a) {
     var v = a[n], col = NATIONS[n] ? NATIONS[n].col : '#777', t = FIGT[n] || 'foot';
-    for (var i = 0; i < v[2]; i++) (side === 'G' && n === 'pt' ? R : L).push({ t: side === 'G' && n === 'pt' ? 'shade' : side === 'G' ? 'warlord' : 'captain', c: side === 'G' && n === 'pt' ? '#7a1e1e' : col, k: 'lead' });
-    for (i = 0; i < v[1]; i++) E.push({ t: n === 'cv' ? 'siege' : t, c: col, k: 'elite' });
-    for (i = 0; i < v[0]; i++) U.push({ t: t, c: col, k: 'reg' });
+    for (var i = 0; i < v[2]; i++) (side === 'G' && n === 'pt' ? R : L).push({ t: side === 'G' && n === 'pt' ? 'shade' : side === 'G' ? 'warlord' : 'captain', c: side === 'G' && n === 'pt' ? '#7a1e1e' : col, k: 'lead', n: n });
+    for (i = 0; i < v[1]; i++) E.push({ t: n === 'cv' ? 'siege' : t, c: col, k: 'elite', n: n });
+    for (i = 0; i < v[0]; i++) U.push({ t: t, c: col, k: 'reg', n: n });
   }
   var all = L.concat(R, E, U), show = all.slice(0, TB.MAXF);
   if (U.length && show.indexOf(U[0]) < 0 && show.length) show[show.length - 1] = U[0];   // a regular always shows when the army has any

@@ -13,15 +13,15 @@ var DRIVERS = [
 ];
 var TRACKDEFS = {
   sunline: {
-    name: 'Sunline Speedway', blurb: 'Fast and flowing. Big straights, wide corners.', N: 48,
+    name: 'Sunline Speedway', blurb: 'Fast and flowing. Big straights, wide corners.', N: 48, short: true, laps: 1,
     pts: [[600, 1050], [1100, 1060], [1600, 1040], [1820, 930, 5], [1900, 700, 6], [1780, 480, 4], [1480, 400], [1250, 300, 5], [950, 180], [600, 170, 6], [320, 300, 4], [210, 560], [260, 820, 5], [250, 1000, 4]]
   },
   hairpin: {
-    name: 'Hairpin Hill', blurb: 'Technical. Tight bends punish every point over.', N: 64,
+    name: 'Hairpin Hill', blurb: 'Technical. Tight bends punish every point over.', N: 64, short: true, laps: 1,
     pts: [[500, 1040], [1000, 1060], [1450, 1030], [1750, 900, 4], [1800, 720, 3], [1500, 620, 2], [1100, 700], [900, 820], [650, 760, 3], [450, 640], [600, 480, 2], [1000, 420], [1400, 380], [1700, 260, 3], [1500, 140, 2], [900, 130], [400, 200], [220, 400, 3], [200, 700], [250, 900, 3]]
   }
 };
-TRACKDEFS.harbour = { name: 'Harbour Ring', blurb: 'Medium. One long straight, a tight chicane.', N: 56, pts: [[450, 1050], [1000, 1070], [1550, 1050], [1800, 900, 4], [1750, 650, 5], [1450, 560], [1250, 640, 3], [1050, 520, 3], [1300, 350], [1650, 230, 5], [1300, 120], [700, 140], [350, 260, 4], [200, 550], [260, 860, 5]] };
+TRACKDEFS.harbour = { name: 'Harbour Ring', blurb: 'Medium. One long straight, a tight chicane.', N: 56, short: true, laps: 1, pts: [[450, 1050], [1000, 1070], [1550, 1050], [1800, 900, 4], [1750, 650, 5], [1450, 560], [1250, 640, 3], [1050, 520, 3], [1300, 350], [1650, 230, 5], [1300, 120], [700, 140], [350, 260, 4], [200, 550], [260, 860, 5]] };
 TRACKDEFS.practice = { name: 'Practice Loop', blurb: 'Short loop for learning.', N: 30, hidden: true, pts: [[500, 1000], [1000, 1010], [1500, 990], [1780, 850, 5], [1800, 500], [1500, 300, 4], [1000, 250], [500, 300], [250, 500], [250, 800]] };
 /* The four full-length circuits (22 Dec). Lengths, laps and corner limits in racing order follow the published circuits; names and drawings are ours.
    legs = spaces between a rival line and its corner line, per corner. pub: 'all' = corner spacing published too (counted, 12+21+16+8+12 = 69);
