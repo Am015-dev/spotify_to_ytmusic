@@ -148,7 +148,7 @@ function bfDiff(S,N){if(!S||!N||S.gid!==N.gid)return;const me=viewSeat();const a
   if(N.kick!=null&&(N.kick!==S.kick||N.turn!==S.turn)&&BF.motion()){bfReveal(N.kick,G.active);BF.mine=0}
   N.lvl.forEach((l,i)=>{const d=l-S.lvl[i];if(!d)return;const el=document.querySelector(`.trk [data-pawn="${i}"]`)||chip(i);const w=bfLvWhy(i,S);bfFloat(el,(d>0?'+':'')+d+' level'+(w?': '+w:''),d>0?'up':'down')});
   if(me>=0&&N.me===S.me){const hero=document.querySelector('.mine .bfhero');const was=new Map(S.eq.map(x=>x.split(':')).map(([i,o])=>[+i,o==='1']));const now=new Map(N.eq.map(x=>x.split(':')).map(([i,o])=>[+i,o==='1']));
-    const lost=[...was.keys()].filter(i=>!now.has(i));if(lost.length)bfNote(hero,bfCap('Lost: '+lost.map(cname).join(', '),7),'bad');
+    const lost=[...was.keys()].filter(i=>!now.has(i));if(lost.length){const t=G.log.filter(l=>l.n>S.ln).map(l=>l.t).join(' '),w=/ sells /.test(t)?'Sold':/ agrees: | gives .+ to /.test(t)?'Handed over':'Lost';bfNote(hero,bfCap(w+': '+lost.map(cname).join(', '),7),w==='Lost'?'bad':'good')}
     const off=[...now.keys()].filter(i=>!cd(i).gear&&!now.get(i)&&(!was.has(i)||was.get(i)));if(off.length){const p=P(me);const w=equipWhy(p,off[0])||bigWhy(p,off[0])||'';bfNote(hero,`Not worn: ${w||'no free slot'}`,'bad')}}
   if(me>=0&&!N.cb&&N.str[me]!==S.str[me]&&N.lvl[me]===S.lvl[me]){const d=N.str[me]-S.str[me];bfFloat(document.querySelector('.mine .bfhero'),(d>0?'+':'')+d+' ⚔',d>0?'up':'down')}
   if(N.dun!==S.dun&&N.dun)bfFloat(document.querySelector('.dung'),'New dungeon!','up');
@@ -190,7 +190,7 @@ function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return 
   if(!mine){if(p.human)return 'Waiting for '+p.nm+'…';const cb=G.cb;if(cb&&cb.who!==s&&cb.help!==s)return p.nm+' may meddle in the fight…';return p.nm+'’s turn…'}
   if(G.q)return '';const vm=validMoves(me);const cardy=vm.some(m=>m.card!=null&&m.act!=='sell'&&!bfHarm(m)&&bfZone(m,me));const cb=G.cb;
   switch(G.phase){
-    case 'setup':return cardy?'Tap or drag glowing cards onto your hero':'All set? Tap Ready';
+    case 'setup':return vm.some(m=>m.card!=null&&!bfHarm(m)&&bfZone(m,me)==='hero')?'Tap or drag glowing cards onto your hero':cardy?'Tap or drag a curse onto a rival':'All set? Tap Ready';
     case 'window':return cardy?'Curse '+curPl().nm+'? Drag a card on them':curPl().nm+' is about to kick the door';
     case 'main':return cardy?'Gear up, then kick the door!':'Kick the door!';
     case 'after':return vm.some(m=>m.act==='trouble'&&!bfHarm(m))?'Empty room: loot, or drag a monster in':'Empty room: tap Loot';
