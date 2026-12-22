@@ -68,3 +68,4 @@ html[data-jyboard="marble"] #bf .bf-me{border-color:#c9ced2!important;border-ima
 @media (max-width:440px){.jy-quick .qrow{flex-wrap:nowrap!important;gap:8px!important}.jy-quick .qrow>span{min-width:84px!important}.jy-quick .seg button{min-width:48px!important;padding:0 10px}.jy-ord h2,.jy-quick h2{font-size:1.75rem}}
 @media (max-width:440px) and (max-height:700px){.jy-quick .jy-go2{position:sticky;bottom:0;z-index:1}}
 @media (max-width:390px){.jy-quick .qrow>span{min-width:74px!important;font-size:.95rem}.jy-quick .seg{gap:4px}.jy-quick .seg button{padding:0 7px;font-size:.95rem}}
+.jy-quick details.more .qrow{margin-bottom:8px}.jy-quick details.more .seg{flex-wrap:wrap;gap:6px;overflow:visible}.jy-quick details.more .seg button{flex:0 0 auto;white-space:nowrap}   /* the extra boxes: five kiln choices wrap on a phone */

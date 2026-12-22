@@ -3,13 +3,10 @@
 Rows and states: `coverage.json`. Sources: publisher booklets and summary sheets (BOOK, PHOTO), listings (LIST). Words are ours.
 Everything is off by default; with all boxes off the game must play as now.
 
-## Fix first (already built, and wrong)
+## The faults of the count: all fixed 22 Dec
 
-1. **Wonder Cities counted twice: fixed 22 Dec.** 1 to 5 cities are worth 5, 20, 45, 80, 125 IN ALL (booklet: "if you control two cities, you score 20"; test X12).
-2. **Printed points.** Jawhar 6 (ours 5), San'a 6 (5), Hafiz 9 (5), Amir 6 (5). Majlis: +5 per djinn, itself included (ours +4).
-3. **Cutpurses score.** Each unused cutpurse adds 6 to the djinn points.
-4. **Cutpurse timing.** Used right AFTER the tribe action of its colour (ours: before).
-5. **Cutpurse choices.** Each rival chooses what to give up; effects go clockwise from the user's left.
+Cities scored once; printed points (Jawhar 6, San'a 6, Hafiz 9, Amir 6, Majlis +5 each); 6 points for an unused cutpurse; cutpurses sent right after the tribe action, rivals choose, clockwise from the sender's left; rug and pipe as printed; mountains above and left of each Workshop.
+Tests: `rules-ext-test.js` (one per row), `boxes-sim.js` (40 computer games per box), `boxes-shot.js` (a whole game per box by real taps).
 
 ## x1: promo djinns (2014 on)
 
@@ -24,7 +21,7 @@ The third card's year is not confirmed. A promo goods-card set only replaces the
 ## x2: the Crafters (2015)
 
 - **Adds:** 3 Workshops (blue, 5), 2 four-gold markets (red, 10), 1 Chasm, 15 Crafters, a tent per player, 6 mountains, 18 items, 2 new djinns, 2 replaced djinns.
-- **Set-up:** 10 random base tiles + the 6 new tiles = a shuffled 4 x 4 centre; the other 20 around it: 6 x 6. Mountains go on the two edges printed on each Workshop. A closed-in tile means set up again. Nobody on the Chasm.
+- **Set-up:** 10 random base tiles + the 6 new tiles = a shuffled 4 x 4 centre; the other 20 around it: 6 x 6. Mountains go on the two edges printed on each Workshop: above and left (picture in the booklet). A closed-in tile means set up again. Nobody on the Chasm.
 - **Mountains** block walking only, not Shadow range, Mason area or tent area.
 - **Tent:** place it instead of a camel. It is a camel in every way. It scores its tile + 1 per red tile around it, itself included. The end needs all camels AND the tent.
 - **Crafter action:** keep the Crafters, draw that many items, keep 1 face down, discard the rest face up.
@@ -44,7 +41,7 @@ The third card's year is not confirmed. A promo goods-card set only replaces the
 | horn | refill the row to 9, then order it as you like |
 
 - **Djinns (all 6 points):** new: +3 per precious item; +2 per Crafter. Replaced: protection now covers Advisors, Sages, Crafters; the Shadow-keeper takes a removed Trader's card from the front of the row, a Mason's gold, a Crafter plus the top item, an Advisor or Sage.
-- **Missing in ours:** pipe at any time of the turn; rug considered when earlier drops are checked; tests for Workshop, market, Crafter action, pipe, rug, mountains.
+- **Pipe:** people are moved, so mountains stop it (the note on mountains exempts only Shadows, Masons and the tent; the rug has its own exception).
 
 ## x3: the Cutpurses (2015, mini)
 
@@ -87,15 +84,15 @@ The third card's year is not confirmed. A promo goods-card set only replaces the
 | 2 other wish cards already fulfilled | 10 |
 | at least 3 djinns | 15 |
 | reveal on a Mason action worth 15 gold or more | 15 |
-| own 5 Advisors (one figure partly hidden in the picture: check) | 10 |
+| own 4 Advisors (counted again: 4 figures, set out evenly) | 10 |
 | own 3 Sages | 10 |
 | hold 2 Shrines | 15 |
 | Crafters: hold a Workshop | 10 |
 | Crafters: own 3 precious items, any mix (shown, kept) | 15 |
 | reveal when your Shadows remove: yellow, white, green (3 cards) | 5 |
 | the same, red | 10 |
-| the same, blue | not public |
-| the same, Crafter (Crafters card) | not public |
+| the same, blue | not public (ours 5) |
+| the same, Crafter (Crafters card) | not public (ours 5) |
 
 - **Djinns:** push djinn, 5 points: 1 gold when you push a rival's marker, 2 when a rival pushes yours; works with every player count. Wish djinn, 6 points: 1 gold per wish card you take, 2 per card a rival takes.
 
@@ -103,8 +100,8 @@ The third card's year is not confirmed. A promo goods-card set only replaces the
 
 - Crafters + Wonder Cities: 6 x 7 set-up above; tent counts for "hold" wishes (it is a camel).
 - Crafters + Cutpurses: purple cutpurse in.
-- Not in any text found: whether a removal turned into "keep it" (Sirra) fulfils a Shadow wish card. Decide once and write it in the rules page.
+- Not in any text found: whether a removal turned into "keep it" (Sirra) fulfils a Shadow wish card. Ours: it does (the card text calls it a removal); it is on the rules page.
 
 ## Searched and not found
 
-Gold of the blue and Crafter Shadow wish cards; points printed on Majlis; the fixed Workshop edges for mountains. Looked in: booklets (English, French), summary sheets, fan and shop pages, web search. One fan wiki refused the request and one file host dropped the connection; neither was tried another way.
+Gold of the blue and Crafter Shadow wish cards; points printed on Majlis. Looked in: booklets (English, French), summary sheets, fan and shop pages, web search. One fan wiki refused the request and one file host dropped the connection; neither was tried another way.

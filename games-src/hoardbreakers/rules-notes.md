@@ -165,7 +165,14 @@ Five choices, ten answers, six of them the boon cards; each changes a later adve
 10. Decided where the card text leaves room: the carpet lies on a whole tile and takes its marker place; all monsters that flee go to one tile the player chooses; the game chooses the next lava tile; the discus can be thrown once a turn.
 11. Still chosen by the game, where the card lets the player choose: which card (ghost), which monster (hurry, mend, scream), which treasure (thief).
 
+## The companion brain (22 Dec, night)
+Why the published places were lost almost every time. Numbers of heroes, monsters, villains and encounters were compared with the printed cards in the rule book and two public lists: all the same, nothing was changed.
+Three faults were ours: a tie went to the weakest hero; companions packed the beginners' hands; the brain looked only at its own turn. Now: ties and lost treasures as above; `D.HEROES[id].strong` = the hand
+that wins most (4,200 games with random hands); weights in `ai.js` found by search; `look.js` tries its best plans on shuffled copies one round ahead, `judge.js` (a small net) says how good the end looks.
+It never sees the order of a deck (`look-test.js`). Win rates: `node sim-look.js <no> <level> <heroes> <seconds>`. `sim-adv.js` measures the quick brain with beginners' hands, far lower.
+
 ## Open points
 - Which printed tiles have which arrow and walls. What the thirteen adventures ask, beyond a few names.
-- "Closest hero" with a tie: the rules let the active player choose; ours takes fewer spaces, then fewer hit points.
+- "Closest hero" is counted in tiles; with a tie the players choose (later books of the family say it in one sentence: more than one option, the active hero chooses). Ours chooses for them, without asking:
+  the hero whom this blow hurts least (armour, hit points left). Until 22 Dec it took the weakest one, which was wrong and killed many heroes. The same for a lost treasure: a used one first, then the cheapest.
 - Second-hand source: the card texts and prices come from a public fan index, not from the printed cards.

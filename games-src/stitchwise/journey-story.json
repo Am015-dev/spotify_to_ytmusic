@@ -71,7 +71,7 @@
 "s03":{"cell":9,"foe":"marden","cast":"you@20 goose@40 marden@78","before":[
 "marden: Halt! This bridge is closed. By order of nobody you know. | marden>sign",
 "goose: Honk. | goose@58 goose!flap",
-"marden(cross): Marden fears no goose. Twelve buttons each, and he will sew you for the bridge! | marden@86 marden!hips"],
+"marden(cross): Marden fears no goose. Twelve buttons each! He will sew you for the bridge! | marden@86 marden!hips"],
 "won":["marden: Marden did not lose. Marden sat on a pin.","marden: He is off to the next piece! Which way is the next piece? | marden!shrug -marden<"],
 "close":"marden: Practically a draw. Marden calls it a draw. | marden!point","big":"marden(sad): Tell nobody. Marden will pay the goose to keep quiet.",
 "lost":"marden: Marden wins! He did not expect that. | marden!cheer"},
@@ -144,14 +144,14 @@
 "s13":{"cell":10,"foe":"ivo","pre":"r3","before":[
 "ivo: All hands! My boat has a hole, and your quilt is in it. | ivo!point",
 "you: You plugged a boat with it?",
-"ivo: Twenty years dry! Keep your quilt narrow, mate. Wide ones tip the boat. | ivo!cheer"],
+"ivo: Twenty years dry! Keep your quilt narrow, mate. Wide ones sink. | ivo!cheer"],
 "won":["ivo: Well sewn, sailor! I sewed that lantern so they would all find home.","ivo(oh): Why are my feet wet? | ivo!jump"],
 "close":"ivo: A photo finish! What is a photo?","big":"ivo(sad): Man overboard. It is me.",
 "lost":"ivo: Swab the deck and try again! | ivo!point"},
 "s14":{"cell":25,"foe":"knott","cast":"you@20 tilly@42 knott@78","before":[
 "knott: Form nine, form ten, and a form to ask for forms. | knott>letter",
 "tilly: I filled them all in. Under 'name' I wrote 'yes'. | tilly!cheer",
-"knott(cross): Then it goes by the rules. Every patch touches its neighbour. In writing. | knott!hips"],
+"knott(cross): Then it goes by the rules. Every patch touches its neighbour. | knott!hips"],
 "won":["knott(sad): Everything seems to be in order. How dreadful.","knott: That ball of wool is mine. I sewed it myself, without a form. | knott!hide"],
 "close":"knott: Correct by one line. Stamp.","big":"knott(oh): There is no form for this!",
 "lost":"knott: Rejected. Kindly queue again. | knott!shake"},

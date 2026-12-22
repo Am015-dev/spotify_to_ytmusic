@@ -17,12 +17,15 @@ const AILV={easy:{S:16,noise:.6,tools:.3,think:0,forget:1,sloppy:.9,ch:1},normal
 let AISALT=12345,AICHAINS=0;function setAiSeed(s){AISALT=s>>>0}function setAiChains(n){AICHAINS=n}
 function mkRng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function kHash(K){let h=AISALT^(K.seat*2654435761);const mix=x=>{h=Math.imul(h^x,2246822519)>>>0;h^=h>>>13};mix(K.turn);mix(K.hist.length);mix(K.ann.length);mix(K.q?K.q.opts?K.q.opts.length:1:0);mix(K.legal?K.legal.plain.length:0);mix(Math.round(K.clock));return h>>>0}
-const CODE=v=>v==='Y'?13:v==='R'?14:v;const UNCODE=c=>c===13?'Y':c===14?'R':c;
+const CODE=v=>v==='Y'?13:v==='R'?14:v==='E'?15:v;const UNCODE=c=>c===13?'Y':c===14?'R':c===15?'E':c;
+const BOOMC=(K,c,code)=>c===14||c===15&&K.ew===2&&code!==15;   // naming code at a wire of value c explodes
+const pBoom=(K,Z,st,k,code)=>pAt(Z,st,k,14)+(K.ew===2&&code!==15?pAt(Z,st,k,15):0);
 // ---------- the model ----------
 function buildModel(K,forget){const M={bad:0,W:[],T:[],hid:[],ref:{},bins:[],glob:[],known:{}};const seat=K.seat;
   const fake=K.ms.fakeRed?K.ms.fakeRed.v:null;const U=[];
   for(let v=1;v<=K.blueMax;v++){const n=v===fake?4:(K.tot[v]||0);for(let i=0;i<n;i++)U.push({c:'b',code:v===fake?14:v,s:v})}
   for(const s of K.markers.red||[])U.push({c:'r',code:14,s});for(const s of K.markers.yel||[])U.push({c:'y',code:13,s});
+  if(K.ew)for(const s of [0,13])U.push({c:'e',code:15,s});
   const redAt={};if(K.ms.markedReds)for(const st of K.stands)for(const t of st.side)if(t.mean==='red'){U.push({c:'r',code:14,s:t.v+.5});if(!K.ms.markedReds.moved)redAt[t.v+.5]=st.i}   // 67: each red is known by number and stand
   const rm=(c,s)=>{const i=U.findIndex(w=>w.c===c&&Math.abs(w.s-s)<1e-6);if(i>=0)U.splice(i,1);else M.bad++};
   // types: distinct (colour, sort)
@@ -39,7 +42,7 @@ function buildModel(K,forget){const M={bad:0,W:[],T:[],hid:[],ref:{},bins:[],glo
   // newest slots on the table, so the (reds in play - reds left in the pile) highest slot ids are the public reds
   let leaked=null;if(K.ms.redTide){const n=(K.markers.red||[]).length-K.pile;if(n>0){const us=[];for(const st of K.stands)for(const x of st.slots)us.push(x.u);us.sort((a,b)=>b-a);leaked=new Set(us.slice(0,n))}}
   const nT=M.T.length;M.ok=M.hid.map(h=>{const a=new Uint8Array(nT);for(let t=0;t<nT;t++){const T=M.T[t];let ok=true;
-      for(const tk of h.tok){if(tk.t==='y'&&T.c!=='y')ok=false;if(tk.t==='p'&&(T.c!=='b'||T.code===14||(T.code%2===0)!==(tk.v==='e')))ok=false;if(tk.t==='f'&&T.code===CODE(tk.v))ok=false;if(tk.t==='c'&&T.code===14)ok=false}
+      for(const tk of h.tok){if(tk.t==='w'&&T.c!=='e'||tk.t==='c'&&T.c==='e')ok=false;if(tk.t==='y'&&T.c!=='y')ok=false;if(tk.t==='p'&&(T.c!=='b'||T.code===14||(T.code%2===0)!==(tk.v==='e')))ok=false;if(tk.t==='f'&&T.code===CODE(tk.v))ok=false;if(tk.t==='c'&&T.code===14)ok=false}
       if(h.not.includes(T.code))ok=false;if(h.x&&xBlue&&T.c!=='b')ok=false;if(leaked&&leaked.has(h.u)&&T.c!=='r')ok=false;if(h.pc&&T.c!==h.pc)ok=false;if(T.c==='r'&&redAt[T.s]!=null&&redAt[T.s]!==h.st)ok=false;a[t]=ok?1:0}return a});
   // bins: gaps between anchors in each stand's sorted region, single slots for X / flipped wires
   for(const st of K.stands){let lo=-1,run=[];const close=hi=>{if(run.length){M.bins.push({kind:'gap',slots:run,lo,hi});for(const h of run)for(let t=0;t<nT;t++)if(M.T[t].s<lo-1e-9||M.T[t].s>hi+1e-9)M.ok[h][t]=0}run=[]};
@@ -125,13 +128,13 @@ function sampleDeals(M,S,rnd0){let xs=((rnd0()*4294967296)>>>0)||0x9e3779b9;cons
 // several independent chains, pooled: one Metropolis chain can sit in one mode of a two-mode posterior (a red here and a 6 there,
 // or the other way round) and then reports a false certainty; restarts from fresh random deals find both modes
 function solve(K,S,rnd,forget,chains){const M=buildModel(K,forget);const C=Math.max(1,AICHAINS||chains||1);let r;
-  if(C===1)r=sampleDeals(M,S,rnd);else{const per=Math.max(4,Math.ceil(S/C));const ok=[],bad=[];for(let c=0;c<C;c++){const x=sampleDeals(M,per,rnd);(x.exact?ok:bad).push(...x.samples)}r=ok.length?{samples:ok,exact:true}:{samples:bad,exact:false}}const P=M.hid.map(()=>new Float32Array(15));const n=r.samples.length||1;
+  if(C===1)r=sampleDeals(M,S,rnd);else{const per=Math.max(4,Math.ceil(S/C));const ok=[],bad=[];for(let c=0;c<C;c++){const x=sampleDeals(M,per,rnd);(x.exact?ok:bad).push(...x.samples)}r=ok.length?{samples:ok,exact:true}:{samples:bad,exact:false}}const P=M.hid.map(()=>new Float32Array(16));const n=r.samples.length||1;
   for(const s of r.samples)for(let h=0;h<s.length;h++)P[h][s[h]]+=1/n;
   // an inexact model (no fully consistent deal found) must never look certain
-  if(!r.exact||M.bad)for(const p of P)for(let c=0;c<15;c++)p[c]=Math.min(p[c],.85);
+  if(!r.exact||M.bad)for(const p of P)for(let c=0;c<16;c++)p[c]=Math.min(p[c],.85);
   return {M,P,samples:r.samples,exact:r.exact&&!M.bad}}
 function targetInfo(K,Z){const out={};const S=Z.samples,n=S.length;if(n<20)return out;const H=Z.M.hid.length;
-  const ent=(idx,skip)=>{let tot=0;const cnt=new Int32Array(15);for(let h=0;h<H;h++){if(h===skip)continue;cnt.fill(0);for(const i of idx)cnt[S[i][h]]++;let e=0,k=0;for(let c=0;c<15;c++)if(cnt[c]){k++;const p=cnt[c]/idx.length;e-=p*Math.log2(p)}tot+=e+(k-1)/(2*idx.length*Math.LN2)}return tot};
+  const ent=(idx,skip)=>{let tot=0;const cnt=new Int32Array(16);for(let h=0;h<H;h++){if(h===skip)continue;cnt.fill(0);for(const i of idx)cnt[S[i][h]]++;let e=0,k=0;for(let c=0;c<16;c++)if(cnt[c]){k++;const p=cnt[c]/idx.length;e-=p*Math.log2(p)}tot+=e+(k-1)/(2*idx.length*Math.LN2)}return tot};
   const all=[...Array(n).keys()];
   for(const st of K.stands){if(st.mine)continue;st.slots.forEach((x,k)=>{const h=Z.M.ref[st.i+':'+k];if(h==null||x.cut)return;const groups={};for(let i=0;i<n;i++){const c=S[i][h];(groups[c]=groups[c]||[]).push(i)}
     const gs=Object.values(groups);if(gs.length<2)return;let post=0;for(const g of gs)post+=g.length/n*ent(g,h);out[st.i+':'+k]=Math.max(0,ent(all,h)-post)})}return out}
@@ -189,7 +192,7 @@ function myTools(K){const me=K.seats[K.seat];const it=me.ch&&typeof CHARS!=='und
 // my best single dual cut (or Twin Probe) of value v, from my own knowledge
 function bestFor(K,Z,v,tools){const code=CODE(v);const R=(K.tot[v]||0)-(K.cut[v]||0);const held=heldCounts(K)[v]||0;if(held&&held===R&&(R===2||R===4))return {p:1,pr:0,solo:1};
   const flipJob=K.rules.includes('flip');let best={p:0,pr:0};
-  for(const st of K.stands){if(st.mine)continue;const cells=[];st.slots.forEach((x,k)=>{if(x.cut||(x.flip&&flipJob))return;cells.push([k,pAt(Z,st.i,k,code),pAt(Z,st.i,k,14)])});
+  for(const st of K.stands){if(st.mine)continue;const cells=[];st.slots.forEach((x,k)=>{if(x.cut||(x.flip&&flipJob))return;cells.push([k,pAt(Z,st.i,k,code),pBoom(K,Z,st.i,k,code)])});
     for(const c of cells)if(c[1]>best.p||(c[1]===best.p&&c[2]<best.pr))best={p:c[1],pr:c[2]};
     if(tools&&tools.dd&&code!==13&&cells.length>=2){const top=cells.slice().sort((a,b)=>b[1]-a[1]).slice(0,4);
       for(let a=0;a<top.length;a++)for(let b=a+1;b<top.length;b++){const ph=pJoint(Z,[[st.i,top[a][0]],[st.i,top[b][0]]],vs=>vs.some(c=>c===code));if(ph-.06>best.p)best={p:ph-.06,pr:0,dd:1}}}}
@@ -225,7 +228,7 @@ function offTurn(K,rnd,L){for(const m of K.off)if(m.a==='tada')return m;
   if(K.off.some(m=>m.a==='signal')&&K.ms.oxygen&&K.ms.oxygen.v!=='shared'){const me=K.seats[K.seat];const held=heldCounts(K);const vals=Object.keys(held).filter(v=>v!=='R').map(v=>v==='Y'?1:+v);if(vals.length&&me.ox<Math.min(...vals))return {a:'signal'}}
   // 61: if my restriction leaves me nothing to cut, trade it (one step) just before my turn, while I still can: a blocked player is skipped
   if(L.think>=1&&K.off.some(m=>m.a==='swapCon')&&K.step==='act'&&K.actor!==K.seat&&seatsAfter(K,K.actor)[0]===K.seat&&stepCost(K)<BOOM){const me=K.seats[K.seat];const c=me.con;
-    if(c&&CONSTRAINTS[c]&&CONSTRAINTS[c].val&&!me.conDown){const vals=Object.keys(heldCounts(K)).filter(v=>v!=='R').map(v=>v==='Y'?'Y':+v);if(vals.length&&!vals.some(v=>CONSTRAINTS[c].val(v)))return {a:'swapCon'}}}
+    if(c&&CONSTRAINTS[c]&&CONSTRAINTS[c].val&&!me.conDown){const vals=Object.keys(heldCounts(K)).filter(v=>v!=='R').map(VK);if(vals.length&&!vals.some(v=>CONSTRAINTS[c].val(v)))return {a:'swapCon'}}}
   return null}
 function mainDecision(K,rnd,L){const lg2=K.legal;const held=heldCounts(K);const me=K.seats[K.seat];const ms=K.ms;
   let Z=null;const getZ=()=>Z||(Z=solve(K,L.S,rnd,L.forget,L.ch));
@@ -248,7 +251,7 @@ function mainDecision(K,rnd,L){const lg2=K.legal;const held=heldCounts(K);const 
   const cand=[];
   const F=fuseLeft(K);const mc=missCost(K);const rcst=redCost(K);const sc1=stepCost(K);const flipOthers=K.rules.includes('flip');
   if(plan){for(const m of solos)cand.push({m,ev:1.05+bonusFor(K,m.v,held[m.v])+(m.n===4||(held[m.v]||0)>=4?.15:0),p:1,why:'a solo cut cannot fail'});for(const m of ex)cand.push({m,ev:1.1+bonusFor(K,m.v),p:1,why:'a solo cut cannot fail'})}
-  for(const m of lg2.plain){const p=pAt(Z,m.st,m.ks[0],CODE(m.v)),pr=pAt(Z,m.st,m.ks[0],14);const extra=K.stands[m.st].slots[m.ks[0]].flip&&flipOthers?1:0;
+  for(const m of lg2.plain){const p=pAt(Z,m.st,m.ks[0],CODE(m.v)),pr=pBoom(K,Z,m.st,m.ks[0],CODE(m.v));const extra=K.stands[m.st].slots[m.ks[0]].flip&&flipOthers?1:0;
     // a crewmate's flipped wire (56, 64) burns a step even when the cut is right
     let fx=extra?(L.think>=1?stepCost(K):.8):0;
     // ...but a crewmate left with nothing but flipped wires must gamble on them (a wrong guess explodes): take one off them first
@@ -294,7 +297,7 @@ function mainDecision(K,rnd,L){const lg2=K.legal;const held=heldCounts(K);const 
   // that cannot hit a red exists; when every option is risky, take the one least likely to go off
   if(top&&!K.tfx.damper){const rc={};const red1=k=>{const key=m0+':'+k;return rc[key]!=null?rc[key]:(rc[key]=pAt(Z,+m0,k,14)>0||redDeal(K,Z,+m0,k,rnd))};let m0=0;
     // a single wire goes off if red; a probe only if every wire it points at is red (job 13: if any is)
-    const risky=c=>{const m=c.m;if(m.st==null||!Array.isArray(m.ks)||!m.ks.length)return false;m0=m.st;return m.ks.length===1||K.rules.includes('redTriple')?m.ks.some(red1):m.ks.every(red1)};
+    const risky=c=>{const m=c.m;if(m.st==null||!Array.isArray(m.ks)||!m.ks.length)return false;m0=m.st;if(K.ew===2&&m.v!=='E'&&m.v2!=='E'&&m.ks.every(k=>pAt(Z,m.st,k,15)>0||pAt(Z,m.st,k,14)>0))return true;return m.ks.length===1||K.rules.includes('redTriple')?m.ks.some(red1):m.ks.every(red1)};
     if(risky(top)){const safe=cand.find(c=>c.ev>-BOOM/2&&!risky(c));
       if(safe)top=safe}}
   // Damper before a risky dual cut; Sweep when nothing is safe; Coffee Break when every option is bad
@@ -315,7 +318,7 @@ function probeCands(K,Z,cand,T,held,mc,rcst,rnd,L){
   let spend=0;if(L.think>=2&&L.spend!==0){let n=0,u=0;for(const st of K.stands)for(const x of st.slots){n++;if(!x.cut)u++}spend=.15*u/Math.max(1,n)}const byStand={};for(const m of K.legal.plain){if(m.v==='Y')continue;const x=K.stands[m.st].slots[m.ks[0]];if(x.x||x.flip)continue;(byStand[m.st+':'+m.v]=byStand[m.st+':'+m.v]||[]).push(m)}
   const base=m=>{const o=Object.assign({},m);delete o.ks;return o};const redProbe=K.rules.includes('redTriple');
   for(const key in byStand){const ms=byStand[key];const st=ms[0].st,v=ms[0].v;const code=CODE(v);const ranked=ms.map(m=>({m,p:pAt(Z,st,m.ks[0],code)})).sort((a,b)=>b.p-a.p);const top=ranked.slice(0,5);
-    const evOf=(ks,tool,cost)=>{const cells=ks.map(k=>[st,k]);const ph=pJoint(Z,cells,vs=>vs.some(c=>c===code));const pr=pJoint(Z,cells,vs=>vs.every(c=>c===14));
+    const evOf=(ks,tool,cost)=>{const cells=ks.map(k=>[st,k]);const ph=pJoint(Z,cells,vs=>vs.some(c=>c===code));const pr=pJoint(Z,cells,vs=>vs.every(c=>BOOMC(K,c,code)));
       // job 13 (redTriple): a probe whose selection holds ANY red explodes, hit or not
       if(redProbe){const pa=pJoint(Z,cells,vs=>vs.some(c=>c===14));const phn=pJoint(Z,cells,vs=>vs.some(c=>c===code)&&!vs.some(c=>c===14));
         return {m:Object.assign(base(ms[0]),{ks,tool}),ev:phn*(1+bonusFor(K,v))-Math.max(0,1-phn-pa)*(mc-.25)-pa*rcst-cost+noisy(L,rnd),p:phn,why:`${Math.round(phn*100)}% that one is ${v} and none is red`}}
@@ -325,13 +328,13 @@ function probeCands(K,Z,cand,T,held,mc,rcst,rnd,L){
     for(const t of ['eq3','pt3'])if(T[t]&&top.length>=3){for(let a=0;a<top.length;a++)for(let b=a+1;b<top.length;b++)for(let c=b+1;c<top.length;c++)cand.push(evOf([top[a].m.ks[0],top[b].m.ks[0],top[c].m.ks[0]].sort((x,y)=>x-y),t,.4+spend))}
     if(T.eq5){const all=K.stands[st].slots.map((x,k)=>k).filter(k=>{const x=K.stands[st].slots[k];return !x.cut&&!x.x&&!x.flip});if(all.length&&all.every(k=>ms.some(m=>m.ks[0]===k)))cand.push(evOf(all,'eq5',.5))}}
   for(const t of ['eq10','pt10'])if(T[t]){const bySlot={};for(const m of K.legal.plain){const x=K.stands[m.st].slots[m.ks[0]];if(x.x||x.flip)continue;(bySlot[m.st+':'+m.ks[0]]=bySlot[m.st+':'+m.ks[0]]||[]).push(m)}
-    for(const key in bySlot){const ms=bySlot[key];if(ms.length<2)continue;const ranked=ms.map(m=>({m,p:pAt(Z,m.st,m.ks[0],CODE(m.v))})).sort((a,b)=>b.p-a.p);const a=ranked[0],b=ranked[1];const p=a.p+b.p;const pr=pAt(Z,a.m.st,a.m.ks[0],14);
+    for(const key in bySlot){const ms=bySlot[key];if(ms.length<2)continue;const ranked=ms.map(m=>({m,p:pAt(Z,m.st,m.ks[0],CODE(m.v))})).sort((a,b)=>b.p-a.p);const a=ranked[0],b=ranked[1];const p=a.p+b.p;const pr=pBoom(K,Z,a.m.st,a.m.ks[0],a.m.v==='E'||b.m.v==='E'?15:0);
       cand.push({m:Object.assign({},a.m,{v2:b.m.v,two:t}),ev:p*(1+bonusFor(K,a.m.v))-(1-p-pr)*(mc-.25)-pr*rcst-.3+noisy(L,rnd),p,why:`${Math.round(p*100)}% that it is ${VN(a.m.v)} or ${VN(b.m.v)}`})}}}
 function specialCand(K,Z,m,rnd){const n=m.tg.length;const want={red3:14,four:K.ms.special4?K.ms.special4.v:0,sevens:7,y3:13,lever:13,rush:13}[m.kind];if(!want)return null;
   const cells=[];for(const st of K.stands)st.slots.forEach((x,k)=>{if(!x.cut)cells.push([st.i,k,pAt(Z,st.i,k,want)])});cells.sort((a,b)=>b[2]-a[2]);const top=cells.slice(0,Math.min(cells.length,n+2));
   let best=null,bp=-1;const combo=(start,acc)=>{if(acc.length===n){const p=pJoint(Z,acc.map(c=>[c[0],c[1]]),vs=>vs.every(c=>c===want));if(p>bp){bp=p;best=acc.slice()}return}for(let i=start;i<top.length;i++){acc.push(top[i]);combo(i+1,acc);acc.pop()}};combo(0,[]);
   if(!best)return null;const failBoom=['red3','four','sevens','rush'].includes(m.kind);const forced=K.tfx.force||m.kind==='rush';
-  let pany=0;if(!failBoom)pany=pJoint(Z,best.map(c=>[c[0],c[1]]),vs=>vs.some(c=>c===14));// y3 / lever: a red among the three still explodes
+  let pany=0;if(!failBoom)pany=pJoint(Z,best.map(c=>[c[0],c[1]]),vs=>vs.some(c=>BOOMC(K,c,13)));// y3 / lever: a red among the three still explodes
   const ev=bp*(n*.9+1)-(1-bp-pany)*(failBoom?BOOM:missCost(K))-pany*redCost(K)+(forced?BOOM/2:0);
   return {m:{a:'multi',kind:m.kind,tg:best.map(c=>({s:c[0],k:c[1]}))},ev,p:bp,why:`${Math.round(bp*100)}% that all ${n} are right`}}
 function otherCand(K,Z,m,mc,rnd,L){if(m.a==='cup')return xCand(K,m);switch(m.a){
@@ -367,8 +370,8 @@ function aiAnswer(K,rnd,L){rnd=rnd||mkRng(kHash(K));L=L||AILV[K.seats[K.seat].lv
   case 'mindCard':{const cards=K.seats[K.seat].cards;if(L.think<1)return pick(d=>{const v=cards[d.i];return (K.cut[v]||0)+rnd()*.5});
     // lay the value the active crewmate is least likely to hold (and so least likely to cut)
     const Z=solve(K,Math.min(L.S,40),rnd);const masks=sampleMasks(K,Z);const a=K.cur;return pick(d=>{const v=cards[d.i];return -pHolds(masks,a,1<<CODE(v))+rnd()*.02})}
-  case 'draftCon':return pick(d=>{let n=0;for(const v in held)if(v!=='R'&&CONSTRAINTS[d.c].val(v==='Y'?'Y':+v))n+=held[v];return n+rnd()*.2});
-  case 'replaceCon':{const c=K.ms.globCon&&K.ms.globCon.con;const recent=K.hist.slice(-K.np);if(c&&recent.some(h=>h.kind==='skip'))return 1;if(!c||!CONSTRAINTS[c].val)return 0;let ok=0,all=0;for(const v in held){if(v==='R')continue;all+=held[v];if(CONSTRAINTS[c].val(v==='Y'?'Y':+v))ok+=held[v]}return ok*2<all?1:0}
+  case 'draftCon':return pick(d=>{let n=0;for(const v in held)if(v!=='R'&&CONSTRAINTS[d.c].val(VK(v)))n+=held[v];return n+rnd()*.2});
+  case 'replaceCon':{const c=K.ms.globCon&&K.ms.globCon.con;const recent=K.hist.slice(-K.np);if(c&&recent.some(h=>h.kind==='skip'))return 1;if(!c||!CONSTRAINTS[c].val)return 0;let ok=0,all=0;for(const v in held){if(v==='R')continue;all+=held[v];if(CONSTRAINTS[c].val(VK(v)))ok+=held[v]}return ok*2<all?1:0}
   case 'lineEnd':case 'lineFlip':return pick((d,i)=>{const l=K.ms.line5;const v=q.kind==='lineEnd'?(d.e==='L'?l.vals[0]:l.vals[l.vals.length-1]):(i===0?l.head:(l.end==='L'?l.vals[l.vals.length-1]:l.vals[0]));return (held[v]||0)+rnd()*.2});
   case 'ydraft':case 'numInfo':return pick(d=>(held[d.v]?1:0)+rnd()*.3);
   case 'giftTok':return pick(d=>(d.v==='Y'?.3:1)+rnd());
@@ -437,7 +440,7 @@ function quickCertain(K){const held=heldCounts(K);let sc=0;for(const v in held){
   for(const st of K.stands)if(!st.mine)for(const x of st.slots){if(x.cut)continue;const nt=x.tok.find(t=>t.t==='n');const v=x.v!=null?x.v:nt?nt.v:null;if(v!=null&&held[v])sc=Math.max(sc,2)}return sc+Math.min(1,Object.keys(held).length/20)}
 // ---------- "what we know": for the human's helper panel ----------
 function whatWeKnow(seat,samples){const K=knowledge(seat);const rnd=mkRng(kHash(K));const Z=solve(K,samples||80,rnd);
-  const slots=[];Z.M.hid.forEach((h,i)=>{const poss={};for(let c=1;c<=14;c++)if(Z.P[i][c]>0.004)poss[VN(UNCODE(c))]=Math.round(Z.P[i][c]*100)/100;
+  const slots=[];Z.M.hid.forEach((h,i)=>{const poss={};for(let c=1;c<=15;c++)if(Z.P[i][c]>0.004)poss[VN(UNCODE(c))]=Math.round(Z.P[i][c]*100)/100;
     const can=[...new Set(Z.M.T.filter((T,t)=>Z.M.ok[i][t]).map(T=>VN(UNCODE(T.code))))];slots.push({st:h.st,k:h.k,owner:h.owner,possible:can,prob:poss,certain:Object.keys(poss).length===1?Object.keys(poss)[0]:null})});
   let suggestion=null;if(K.legal){const L=AILV.hard;const m=mainDecision(K,mkRng(kHash(K)),L);suggestion={m,text:describeMove(m),why:explain(K,Z,m)}}
   return {slots,consistent:Z.exact&&Z.M.bad===0,samples:Z.samples.length,suggestion}}

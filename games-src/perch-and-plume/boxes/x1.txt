@@ -1,0 +1,81 @@
+Storm Gull ; W ; fish * ; 1 ; ground ; 2 ; 132 ; R ; drawTuck
+Silver Redstart ; G ; grub seed berry ; 0 ; star ; 4 ; 24 ; R ; tBare
+Cobalt Woodpecker ; F ; grub grub berry ; 4 ; cavity ; 2 ; 70 ; R ; allOf:grub
+Amber Bramble Gull ; W ; grub * ; 3 ; ground ; 2 ; 102 ; L ; steal:*
+Gilded Larch Godwit ; W ; grub grub seed ; 6 ; ground ; 2 ; 76 ; L ; wBonusThen:best
+Hazel Moss Loon ; W ; fish fish ; 5 ; ground ; 1 ; 120 ; L ; newTray
+Gilded Sorrel Bluethroat ; GW ; grub seed berry ; 7 ; ground ; 5 ; 22 ; R ; allPick
+Storm Eagle ; FGW ; rodent rodent rodent ; 8 ; platform ; 1 ; 160 ; L ; wPayCard:rodent
+Tiny Bullfinch ; F ; seed berry ; 3 ; bowl ; 4 ; 24 ; R ; resetGain:seed:berry
+Drowsy Crow ; GW ; grub * ; 3 ; platform ; 2 ; 92 ; R ; tHunters
+Dawn Warbler ; W ; grub seed ; 4 ; bowl ; 3 ; 17 ; L ; tDouble
+Slate Tit ; F ; grub seed ; 2 ; cavity ; 6 ; 16 ; L ; purse:seed
+Saffron Blackbird ; F ; grub berry berry ; 4 ; bowl ; 5 ; 36 ; R ; wWide:F
+Whistling Buzzard ; FGW ; rodent ; 4 ; platform ; 2 ; 123 ; L ; wOver
+Proud Chaffinch ; FG ; grub|seed ; 4 ; bowl ; 2 ; 23 ; R ; flockRow:5
+Jolly Chiffchaff ; FW ; grub|seed|berry ; 3 ; ground ; 3 ; 20 ; R ; flockRow:5
+Dandy Cuckoo ; FG ; grub grub ; 4 ; none ; 0 ; 57 ; R ; pNests:bowl:ground
+Amber Bramble Goldeneye ; FW ; grub fish ; 2 ; cavity ; 4 ; 73 ; L ; tNestEggs:cavity
+Tiny Kingfisher ; W ; grub fish fish ; 4 ; star ; 5 ; 26 ; L ; steal:fish:s
+Restless Bittern ; W ; grub fish ; 2 ; platform ; 3 ; 49 ; R ; trayHab:G
+Harbour Moorhen ; W ; grub seed fish ; 3 ; star ; 6 ; 53 ; L ; payPlay:food:W
+Restless Nightingale ; FGW ; grub|seed|berry ; 3 ; bowl ; 4 ; 23 ; R ; allPick
+Sleepy Starling ; GW ; grub|seed|berry ; 3 ; cavity ; 4 ; 38 ; R ; tPayTuck:*
+Grumpy Swift ; G ; grub ; 5 ; cavity ; 2 ; 46 ; R ; tPayTuck:grub
+Tidal Nuthatch ; F ; seed seed ; 4 ; cavity ; 2 ; 21 ; R ; wBonusThen:die
+Tiny Dunnock ; F ; grub seed ; 1 ; bowl ; 4 ; 20 ; R ; tCubeEggs:G
+Meadow Eagle ; G ; rodent rodent rodent ; 7 ; platform ; 2 ; 200 ; L ; wPayCard:rodent
+Storm Falcon ; W ; grub rodent ; 6 ; ground ; 2 ; 95 ; L ; dieEgg:rodent
+Sorrel Dune Dove ; G ; seed berry ; 5 ; platform ; 2 ; 52 ; R ; tPayTuck:*
+Ashen Quarry Oriole ; FG ; grub berry * ; 4 ; star ; 2 ; 46 ; L ; pFeed:grub:berry
+Saffron Dune Woodpecker ; FG ; grub berry ; 4 ; cavity ; 3 ; 48 ; R ; tDouble
+Brook Falcon ; FGW ; grub|rodent ; 4 ; platform ; 2 ; 75 ; L ; wOver
+Quarry Jay ; F ; grub seed * ; 4 ; bowl ; 3 ; 56 ; L ; steal:seed:s
+Tidal Magpie ; G ; grub * ; 1 ; platform ; 3 ; 56 ; R ; tCubeStore:G
+Meadow Nutcracker ; F ; seed ; 5 ; bowl ; 2 ; 55 ; L ; spread:seed:F
+Brook Nuthatch ; F ; grub seed ; 3 ; cavity ; 3 ; 25 ; L ; purse:seed
+Pebble Hawk ; F ; rodent ; 4 ; platform ; 2 ; 65 ; R ; wPayCard:rodent
+Tidal Sparrow ; FG ; grub seed ; 3 ; cavity ; 4 ; 21 ; R ; pFeed:seed
+Harbour Bee-eater ; G ; grub grub ; 3 ; cavity ; 3 ; 38 ; R ; resetGain:grub
+Rust Brook Goldfinch ; FG ; seed seed berry ; 6 ; bowl ; 4 ; 23 ; R ; pTuckTop
+Ridge Buzzard ; F ; grub * ; 4 ; platform ; 1 ; 134 ; R ; tResetAll:grub
+Dune Robin ; F ; grub seed berry ; 4 ; bowl ; 4 ; 22 ; L ; sameFood
+Marsh Roller ; G ; grub rodent ; 3 ; cavity ; 2 ; 70 ; R ; wWide:G
+Harbour Dove ; FGW ; seed seed ; 4 ; platform ; 1 ; 51 ; R ; wBonusThen:die:egg:card
+Amber Nettle Goldcrest ; F ; grub ; 1 ; bowl ; 6 ; 15 ; R ; payPlay:card:F
+Clover Grebe ; W ; fish fish ; 3 ; star ; 2 ; 65 ; L ; gapDraw
+Bold Tit ; F ; grub seed berry ; 4 ; cavity ; 6 ; 24 ; L ; resetGain:*
+Merry Flamingo ; W ; grub seed seed ; 3 ; ground ; 1 ; 152 ; R ; cubeTuck:W
+Amber Heron ; W ; fish fish ; 3 ; platform ; 2 ; 185 ; R ; wWide:W
+Slate Goose ; W ; seed seed seed ; 7 ; ground ; 2 ; 164 ; L ; tDouble
+Sleepy Vulture ; G ;  ; 1 ; platform ; 1 ; 252 ; L ; tHunters
+Solemn Hawfinch ; F ; seed seed ; 4 ; bowl ; 2 ; 30 ; L ; resetGain:seed
+Wisp Crow ; GW ; grub * * ; 3 ; platform ; 2 ; 99 ; L ; tCubeTuck:G
+Dapper Sparrow ; G ; seed berry ; 6 ; cavity ; 5 ; 22 ; R ; tPayTuck:seed
+Slate Rush Warbler ; FG ; grub berry ; 0 ; bowl ; 2 ; 18 ; L ; tBare
+Tiny Bustard ; G ; grub seed ; 4 ; ground ; 2 ; 110 ; L ; wBonusThen:card:egg
+Drowsy Owl ; FG ; grub rodent ; 4 ; cavity ; 2 ; 56 ; N ; steal:rodent:s
+Willow Tit ; F ; grub seed ; 0 ; star ; 4 ; 18 ; R ; wWide:F
+Mist Warbler ; G ; grub berry ; 3 ; bowl ; 2 ; 17 ; R ; tFour
+Storm Harrier ; G ; rodent rodent ; 4 ; ground ; 2 ; 113 ; R ; wOver
+Merry Swan ; W ; grub seed * ; 4 ; ground ; 3 ; 220 ; L ; flockRow:3:draw
+Marsh Gannet ; W ; fish fish ; 5 ; ground ; 1 ; 173 ; L ; dieAll:fish
+Harbour Hawk ; F ; rodent rodent ; 5 ; platform ; 2 ; 106 ; L ; wPayCard:rodent
+Larch Crossbill ; F ; seed seed seed ; 6 ; bowl ; 2 ; 30 ; L ; swapDie:seed
+Hazel Kite ; FGW ; rodent * ; 4 ; platform ; 2 ; 157 ; L ; wOver
+Cinder Knot ; W ; grub grub grub ; 7 ; ground ; 2 ; 50 ; R ; wBonusThen:best
+Silver Bramble Shrike ; G ; grub rodent * ; 5 ; bowl ; 2 ; 33 ; R ; steal:grub:s
+Opal Briar Partridge ; G ; seed seed seed ; 1 ; ground ; 6 ; 48 ; R ; layCol
+Quill Ruff ; GW ; grub * ; 2 ; ground ; 2 ; 56 ; L ; tTuckDraw:3
+Dusk Warbler ; W ; grub ; 1 ; bowl ; 4 ; 20 ; R ; drawTwo
+Sorrel Treecreeper ; F ; grub seed ; 2 ; cavity ; 5 ; 20 ; N ; payPlay:egg:F
+Umber Bunting ; GW ; grub seed ; 5 ; cavity ; 2 ; 35 ; L ; pTuckHand
+Opal Owl ; GW ; rodent rodent ; 4 ; ground ; 3 ; 138 ; N ; wBonusThen:card:egg
+Solemn Heron ; W ; grub fish ; 3 ; platform ; 2 ; 86 ; L ; trayHab:W
+Sun Lark ; G ; grub grub seed ; 4 ; ground ; 3 ; 34 ; R ; payEggs:seed:2
+Gilded Stork ; GW ; grub fish * ; 8 ; platform ; 2 ; 160 ; R ; newTray
+Opal Fern Wagtail ; GW ; grub grub ; 2 ; bowl ; 5 ; 28 ; L ; tFour
+Saffron Nettle Woodpecker ; F ; grub|berry ; 2 ; cavity ; 2 ; 39 ; L ; anyDie
+Cobalt Bramble Dipper ; W ; grub fish ; 3 ; cavity ; 4 ; 28 ; L ; newTray
+Dawn Petrel ; W ; grub fish fish ; 6 ; star ; 1 ; 38 ; R ; gapDraw
+Ashen Bunting ; FG ; seed seed ; 2 ; ground ; 3 ; 26 ; L ; tFour

@@ -57,7 +57,7 @@
  },
  "stops": {
   "c1": {"foe": "cook", "bg": "beach", "cast": "carpenter@24 cook@74", "pre": "open",
-   "before": ["cook: One food for each of us, every night. I will count. | cook>pot", "carpenter: These crates are all wet. Even the ones from the top shelf. | carpenter!point", "cook: Three nights! And three wood left over at the end, for a roof. | cook!cheer"],
+   "before": ["cook: One food for each of us, every night. I will count. | cook>pot", "carpenter: These crates are all wet. Even the ones from the top shelf. | carpenter!point", "cook: Three nights! Nobody goes hungry in my kitchen. | cook!cheer"],
    "won": ["cook: Three nights, three suppers, nobody thinner! | cook!cheer", "cook(flat): Odd. That flour was damp the day BEFORE the reef. Never mind."],
    "close": "cook: Three suppers. The last one was mostly hot water. | cook!shrug",
    "lost": "cook(sad): An empty pot. I take that personally. Again! | cook>pot"},
