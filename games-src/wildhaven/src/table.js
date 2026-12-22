@@ -648,7 +648,7 @@ var WHT = (function () {
     if (!mine || !t) return 'The rival plays next';
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
-    var L = window.WHL && WHL.cur && WHL.cur(); if (L && WHL.say && WHL.say()) return 'Lesson: ' + L.short;   // the coach bubble on the target says the step (review r6: the generic line pointed at blank slots)
+    var L = window.WHL && WHL.cur && WHL.cur(); if (L && WHL.say && WHL.say()) return 'Lesson: ' + (L.short || L.title);   // the coach bubble on the target says the step (review r6: the generic line pointed at blank slots)
     if (k === 'keep') return (P.kept && P.kept.length) || P.primary ? 'Keep the marked cards, or choose your own' : 'Pick your starting cards, then tap Keep';
     if (k === 'turn' && !U.act) {
       if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : 'Your turn: pick a card, slot 5 is strongest'; }

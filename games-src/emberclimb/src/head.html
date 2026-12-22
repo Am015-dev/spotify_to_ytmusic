@@ -186,6 +186,14 @@ h1,h2,.btn,.ct,.cname{font-family:'Cinzel',Georgia,serif}h1{margin:0;font-size:c
 .item .price{color:var(--nrg);font-weight:700}.item.poor .price{color:#c66}
 .opts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px}
 .evart{width:min(70vw,260px);aspect-ratio:4/3;border-radius:14px}
+/* phone lesson: room for the card above the board; without potions the floor/relic row goes too, so the foe picture keeps its room */
+@media (max-width:699px){html body:has(>.gxst-card.gxst-play:not(.gxst-min)) .gx-main{margin-top:116px}
+html body:has(>.gxst-card.gxst-play:not(.gxst-min)) #stage>.w485top:not(:has(.pot.full)){display:none!important}}
+/* opening gift: four tiles on the table, not a list */
+.reward.giftroom>.evart{display:none}
+html body .reward .opts.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body .opts.gifts .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;padding:12px}
+.giftic{width:72px;height:72px;flex:0 0 72px;background-size:contain;background-repeat:no-repeat;background-position:center}
 .toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:65;background:rgba(0,0,0,.75);padding:10px 20px;border-radius:999px;font-size:20px;animation:popup 1.4s forwards;pointer-events:none}
 .ec-ghost{position:fixed;z-index:30;font-size:34px;pointer-events:none;animation:nudge 1.2s infinite}@keyframes nudge{50%{transform:translateY(-14px)}}
 .over{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;padding:20px;text-align:center}

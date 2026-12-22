@@ -64,6 +64,10 @@
       if (!counted || !turnOver() || G.pl[0].coins - coins0 >= 3) return false;
       return 'Played the ' + cardName(G.lastPlayed) + ', not the Trader: no coins came in, so the turn ended with ' + (G.pl[0].coins - coins0) + ' gained.';
     },
+    step: function () {
+      if (!G.pend) return VTUI.UI.sel === 1 ? ['#acts .btn', 'Tap Play Trader for 3 coins.'] : ['#hand .cd[data-i="1"]', 'Most points wins. Tap the Trader.'];
+    },
+    no: 'No coins there.',
     par: 1,
     moves: function () { return counted; },
     hints: [
@@ -101,13 +105,21 @@
       return p.cols.some(function (c) {
         if (!c.at || c.at.r == null) return false;
         var rt = D.ROUTES.filter(function (r) { return r.id === c.at.r; })[0];
-        return !!rt && G.city[rt.a] && !G.city[rt.a].houses && G.city[rt.b] && !G.city[rt.b].houses;
+        return !!rt && [rt.a, rt.b].some(function (id) { return G.city[id] && G.city[id].h.length === 0; });   // Caput is no city: one free end counts
       }) || false;
     },
     fail: function () {
       if (!counted || !turnOver()) return false;
       return 'Built without a Builder step: the cart stayed at Caput, so no city was reached and the turn ended.';
     },
+    step: function () {
+      if (!G.pend) return VTUI.UI.sel === 0 ? ['#acts .btn', 'Tap Play Builder.'] : ['#hand .cd[data-i="0"]', 'Tap the Builder.'];
+      if (G.pend.h !== 'arch-move') return null;
+      if (VTUI.UI.selCol == null) return ['#map .col.glow[data-t="L"] .colhit', 'Tap your cart.'];
+      var open = VT.D.ROUTES.filter(function (r) { return [r.a, r.b].some(function (id) { return G.city[id] && G.city[id].h.length === 0; }) && document.querySelector('.slothit[data-r="' + r.id + '"]'); })[0];
+      return open ? ['.slothit[data-r="' + open.id + '"]', 'Tap this stop: a free city.'] : ['#map .slothit', 'Tap a glowing stop.'];
+    },
+    no: 'Nothing moves there.',
     par: 2,
     moves: function () { return counted; },
     hints: [
