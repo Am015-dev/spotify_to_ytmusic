@@ -203,6 +203,8 @@ def main():
     print(g.stdout.rstrip())
     if g.returncode:   # a finding about another game must not stop this build (22 Dec: one new file blocked all 34 games, twice)
         hits = re.findall(r"^\s+\((\w)\) ([a-z-]+): ", g.stdout, re.M)
+        for k, d in re.findall(r"^\s+\((\w)\) games-src/([\w-]+)/", g.stdout, re.M):   # a finding named by its file: whose folder is it
+            hits.append((k, next((s for s, v in GAMES.items() if v[0].split("/")[0] == d), d)))
         n = int((re.search(r"GUARD FAILED \((\d+)\)", g.stdout) or [0, 0])[1])
         if a.deploy or n != len(hits) or any(h[1] in slugs or h[1] not in GAMES for h in hits): sys.exit("build stopped by guard.py (see the Fix: hints above)")
         print("guard: only other games are concerned, going on")
