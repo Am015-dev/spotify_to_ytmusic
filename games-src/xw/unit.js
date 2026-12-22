@@ -5,11 +5,11 @@ function fresh(sq,players,init){const w=new JSDOM(html,{runScripts:'dangerously'
 let ok=0,bad=0;const T=(n,c)=>{if(c)ok++;else{bad++;console.log('FAIL',n)}};
 {const w=fresh([[{p:'jax',u:['u_snap']}],[{p:'slate',u:[]}]]);// large ship barrel roll via Snap Roll
   const r=w.eval("(()=>{const s=G.ships[0];Object.assign(s,{x:457,y:457,h:Math.PI/2});G.ships[1].x=100;G.ships[1].y=850;return rollOptions(s).map(o=>[o.dir,o.sh,Math.round(o.p.x-457)])})()");
-  T('large roll 10 options',r.length===10);T('large roll moves 100 mm',r.every(o=>Math.abs(o[2])===100));T('large slide +-20',r.some(o=>o[1]===20)&&r.some(o=>o[1]===-20))}
+  T('large roll: every millimetre of the slide, both sides',r.length===82);T('large roll moves 100 mm',r.every(o=>Math.abs(o[2])===100));T('large slide +-20',r.some(o=>o[1]===20)&&r.some(o=>o[1]===-20))}
 {const w=fresh([[{p:'kael',u:[]}],[{p:'bram',u:[]}]]);T('Iron Warden title adds torpedo slot',w.eval("upgradesFor('bram',{w1:1,w2:1,w3:1}).includes('u_plasma')"));T('no torpedo on other pilots of ... check lancer ok',w.eval("upgradesFor('kael',{}).includes('u_plasma')"));
   T('unique character pilot+crew',w.eval("(()=>{for(let i=0;i<300;i++){const sq=randomSquad(0,100,{w1:1,w2:1,w3:1});const n=[];sq.forEach(e=>{if(PILOTS[e.p].uniq)n.push(uname(PILOTS[e.p]));e.u.forEach(u=>{if(UPGRADES[u].uniq)n.push(uname(UPGRADES[u]))})});if(new Set(n).size!==n.length)return false}return true})()"))}
-{const w=fresh([[{p:'kael',u:[]}],[{p:'slate',u:[]}]]);// simultaneous destruction: initiative wins
-  const r=w.eval("(()=>{G.winner=null;G.phase='combat';G.ships.forEach(s=>{s.alive=false});return checkWin()&&G.winner==='P'+(G.init+1)})()");T('simultaneous: initiative wins',r)}
+{const w=fresh([[{p:'kael',u:[]}],[{p:'slate',u:[]}]]);// simultaneous destruction: a draw
+  const r=w.eval("(()=>{G.winner=null;G.phase='combat';G.ships.forEach(s=>{s.alive=false});return checkWin()&&G.winner==='draw'})()");T('simultaneous: a draw',r)}
 {const w=fresh([[{p:'wren',u:[]}],[{p:'slate',u:[]}]]);// Wren Talvo: agility -1 before bonus dice
   T('wedge def dice at range 3 = agi-1+1',w.eval("defDice(G.ships[0],G.ships[1],true,3,false)")===3);
   T('wedge floors agility at 0 then adds range die',w.eval("(()=>{G.ships[1].agi=0;return defDice(G.ships[0],G.ships[1],true,3,true)})()")===2)}
