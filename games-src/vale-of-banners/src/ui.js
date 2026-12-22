@@ -244,7 +244,9 @@ function turnSeat() { return UI.mine != null ? UI.mine : VB.actor(G); }
 function trackerEl() {   /* the strip: where I am and when */
   var s = shownSeat(), n = G.seats[s].name, my = isHuman(s) && G.seats.filter(function (x) { return x.human; }).length < 2, est = my ? 'Your estate' : n + '\'s estate';
   var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (isHuman(turnSeat()) && G.seats.filter(function (x) { return x.human; }).length < 2 ? 'Your turn' : G.seats[turnSeat()].name + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
-  return h('div', { id: 'tt', style: '--sc:' + VB.SEATCOL[s] }, [h('b', { text: where }), h('span', { text: G.over ? 'Game over' : VB.PHASES[Math.min(G.phase, 4)] + ', round ' + Math.min(G.round + 1, nRounds()) + ' of ' + nRounds() })]);
+  var mine = !G.over && phoneTabs() && my && UI.across == null && isHuman(turnSeat());
+  if (mine) where = 'Your turn: ' + (UI.tab === 'market' ? 'the market' : 'your estate');
+  return h('div', { id: 'tt', class: mine ? 'mine' : '', style: '--sc:' + VB.SEATCOL[s] }, [h('b', { text: where }), h('span', { text: G.over ? 'Game over' : VB.PHASES[Math.min(G.phase, 4)] + ', round ' + Math.min(G.round + 1, nRounds()) + ' of ' + nRounds() })]);
 }
 function sim(m) { var c = VB.fclone(G), s = VB.actor(G), r = VB.performMove(c, m); return r.ok ? { G: c, ev: r.ev, s: s } : null; }
 function valOf(m, base) { var r = sim(m); return r ? VB.evalSeat(r.G, r.s) - base : -99; }
@@ -573,7 +575,10 @@ function promptText() {   /* the one line: at most 12 words */
   if (top && top.t === 'castle') return keepLine();
   if (top) return { hall: 'Moot Hall: build one more stored tile now, any number.', grab: 'Take any lit tile. It is free.', store: 'Granary: sell one kind of goods for free.', ship: 'Barge: tap a lit stall to load its goods.', discard: 'Storage is full. Tap the tile to throw away.' }[top.t];
   if (UI.sel != null) return 'Tap a lit space to build your ' + tlabel(p.store[UI.sel]) + '.';
-  if (p.used[0] && p.used[1]) return 'Both dice are used. End your turn.';
+  if (p.used[0] && p.used[1]) {   /* a back lane buy needs no die: never say "end" over it */
+    if (!VB.validMoves(G).some(function (x) { return x.k === 'buy'; })) return 'Both dice are used. End your turn.';
+    if (!(hints() && (hardMove() || {}).k === 'buy')) return 'Dice used. Buy in the back lane, or end your turn.';
+  }
   if (UI.die != null && !p.used[UI.die]) {   /* a picked die says everything it can do: the choice stays with the player */
     var v = effDie(UI.die), can = VB.validMoves(G).filter(function (m) { return m.die === UI.die && bumpOk(m) && (bumpOf(UI.die) || !m.w); }), o = [];
     if (can.some(function (m) { return m.k === 'take'; })) o.push('take from stall ' + v); if (can.some(function (m) { return m.k === 'place'; })) o.push('build on a ' + v); if (can.some(function (m) { return m.k === 'sell'; })) o.push('sell ' + VB.GOODS[v]);
@@ -586,7 +591,7 @@ function promptText() {   /* the one line: at most 12 words */
   if (m && m.k === 'place') return 'Tap the ' + tlabel(p.store[m.s]) + ' in storage to build' + tail;
   if (m && m.k === 'sell') return (w ? w + 'tap' : 'Tap') + ' your ' + VB.GOODS[m.v] + ' to sell' + tail;
   if (m && m.k === 'workers') return 'Tap your ' + p.dice[m.die] + ', then swap it for workers to change dice later.';
-  return UI.mode === 'lesson' && G.nPhases > 1 ? 'Your turn. The goal is at the top.' : 'Your turn. Tap a die to see what it can do.';
+  return UI.mode === 'lesson' && G.nPhases > 1 ? 'Your turn. The goal is on the lesson card.' : 'Your turn. Tap a die to see what it can do.';
 }
 function renderScores() {
   var b = $('#scorebody'); if (!b) return; b.innerHTML = '';
@@ -736,7 +741,7 @@ var WHY = { region: 'region full', colour: 'colour finished', animals: 'animals'
 function doMove(m) {
   if (!m || UI.busy) return Promise.resolve(); var mine = UI.moveSeq = (UI.moveSeq || 0) + 1; gateOff(); popsOff(); noteOff(); UI.ring = null;
   if (isHuman(VB.actor(G))) UI.last = null;
-  var s = VB.actor(G), src = srcFor(m, s), vp0 = G.P.map(function (p) { return p.vp; }), riv = !isHuman(s), parts = [], prevCell = UI.lastCell; UI.wasBuild = isHuman(s) && VB.validMoves(G).some(function (x) { return x.k === 'place'; });
+  var s = VB.actor(G), src = srcFor(m, s), vp0 = G.P.map(function (p) { return p.vp; }), riv = !isHuman(s), parts = [], prevCell = UI.lastCell, sold = !riv && m.k === 'sell' ? [] : null; UI.wasBuild = isHuman(s) && VB.validMoves(G).some(function (x) { return x.k === 'place'; });
   if (m.k === 'end') UI.undo = []; else if (isHuman(s) && (UI.mode === 'quick' || UI.mode === 'story')) (UI.undo = UI.undo || []).push({ g: JSON.stringify(G), u: JSON.stringify({ evs: UI.evs, bump: UI.bump, chain: UI.chain, lastCell: UI.lastCell, die: UI.die }) });
   try { if (hints()) rateBefore(m); } catch (e) { }
   var said = m.k === 'end' || m.k === 'skip' ? '' : describe(m, s).replace(/^You (\w+?)s\b/, 'You $1'), r = VB.performMove(G, m); if (!r.ok) { if (UI.undo) UI.undo.pop(); sfx('bad'); toast('That does not fit there.'); render(); return Promise.resolve(); }
@@ -753,7 +758,7 @@ function doMove(m) {
   var g0 = G;
   var seq = Promise.resolve();
   var why0 = m.k === 'sell' ? 'goods sold' : m.k === 'buy' ? 'back lane' : m.k === 'workers' ? 'hired' : '';
-  function gain(id, txt, why) { if (riv) { if (/^-/.test(txt)) return; parts.push(txt); setCap(said.replace(/, (using|free) .*$| (on|with) a \d.*$/, '') + ': ' + parts.join(', ') + '.'); } else popAt(rectOf(id), txt + (why ? ', ' + why : '')); }
+  function gain(id, txt, why) { if (riv) { if (/^-/.test(txt)) return; parts.push(txt); setCap(said.replace(/, (using|free) .*$| (on|with) a \d.*$/, '') + ': ' + parts.join(', ') + '.'); } else if (sold) sold.push(txt); else popAt(rectOf(id), txt + (why ? ', ' + why : '')); }
   r.ev.forEach(function (ev) {
     seq = seq.then(function () {
       if (G !== g0) return;   /* a new game started meanwhile */
@@ -770,7 +775,7 @@ function doMove(m) {
       if (ev.e === 'score') {
         sfx('score'); var why = '+' + ev.n + (ev.n === 1 ? ' point' : ' points') + (WHY[ev.why] ? ', ' + WHY[ev.why] : ''), at = ev.cell != null && rectOf('ec-' + ev.cell) || rectOf('prompt');
         if (ev.why === 'region' && ev.cell != null) { var bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; flashRegion(ev.cell); if (!riv) why += ' (' + (ev.n - bz) + ' size, ' + bz + ' early)'; }
-        if (riv) gain('', why); else popAt(at, why);
+        if (riv) gain('', why); else if (sold) sold.unshift(why.replace(', goods sold', '')); else popAt(at, why);
         return flyPts(at, scoreEl(ev.p), '+' + ev.n).then(function () { UI.vpHold && (UI.vpHold[ev.p] += ev.n); renderOpp(); return wait(animMs(250)); });
       }
       if (ev.e === 'end') sfx('end');
@@ -783,6 +788,7 @@ function doMove(m) {
     if (m.k === 'end') return onTurnChange();
     var tp = pend(); if (!riv && tp && (tp.t === 'grab' || tp.t === 'ship')) UI.tab = 'market';   /* this choice can only be made there */
     render(); schedule(); try { coachCheck(m, s, r.ev); } catch (e) { }
+    if (sold && sold.length) lineSay('Sold: ' + sold.join(', ') + '.');
   });
 }
 function undoMove() {

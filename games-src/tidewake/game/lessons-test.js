@@ -1,5 +1,5 @@
 // Tidewake scenario lessons test (lessons.js on shell/gx-scenario-tutor.js). Pattern of shell/gxst-test.js.
-//   node games-src/tidewake/game/lessons-test.js [sizes=402x874,1366x768]    prints PASS/FAIL + seconds, exit 1 on a problem.
+//   node games-src/tidewake/game/lessons-test.js [sizes=402x874,402x724,1366x768]    prints PASS/FAIL + seconds, exit 1 on a problem.
 // Asserts: the picker lists every lesson; EVERY lesson is solved by its scripted solution with real taps (3 stars, no hint); a wrong move ends in
 // `fail` with a message and Retry restarts; every tap lands on the element tapped (the card never covers the board); Rules still opens
 // mid-lesson; hint -> show draws a ring; minimise/chip, close and Lessons reopen; progress saved; 0 JS errors.
@@ -7,7 +7,7 @@
 const PW = (() => { try { return require(process.env.PW_DIR || 'playwright'); } catch (e) { return require('../../node_modules/playwright'); } })();
 const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, 'tidewake.html'));
-const SIZES = (process.argv[2] || '402x874,1366x768').split(',').map(s => s.split('x').map(Number));
+const SIZES = (process.argv[2] || '402x874,402x724,1366x768').split(',').map(s => s.split('x').map(Number));
 const PROOF = path.join(__dirname, '..', 'proof'); fs.mkdirSync(PROOF, { recursive: true });
 const { turbo } = require('../../scripts/turbo'); const SLEEPDIV = +(process.env.SLEEPDIV || 2);   // game time runs TURBO x faster, so test waits shrink too
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(1, ms / SLEEPDIV))); const probs = []; const T0 = Date.now(), lap = m => process.env.LAP && console.log('  ' + ((Date.now() - T0) / 1000).toFixed(1) + 's ' + m);
@@ -49,11 +49,11 @@ async function run(b, W, H) {
   };
   const markTap = async (x, y, e) => {
     await myTurn();
-    { const pt = await p.evaluate(([x, y]) => { const q = hproj(x - BC, y - BC + .5); return q ? { x: q.x, y: q.y } : null; }, [x, y]); if (pt) { await p.touchscreen.tap(pt.x, pt.y); await sleep(300); } }
+    { const pt = await p.evaluate(([x, y]) => { const q = hproj(x - BC, y - BC + .3); return q ? { x: q.x, y: q.y } : null; }, [x, y]); if (pt) { await p.touchscreen.tap(pt.x, pt.y); await sleep(300); } }
     // the start popup offers one mark at a time: a second tap on the same square shows its other mark
     const want = '[data-a=startmark][data-x="' + x + '"][data-y="' + y + '"][data-e="' + e + '"]';
     const shown = () => p.evaluate(s => [...document.querySelectorAll(s)].some(el => { const r = el.getBoundingClientRect(); return r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && !el.closest('[hidden]'); }), want);
-    if (!(await shown())) { const pt2 = await p.evaluate(([x, y]) => { const q = hproj(x - BC, y - BC + .5); return q ? { x: q.x, y: q.y } : null; }, [x, y]); if (pt2) { await p.touchscreen.tap(pt2.x, pt2.y); await sleep(300); } }
+    if (!(await shown())) { const pt2 = await p.evaluate(([x, y]) => { const q = hproj(x - BC, y - BC + .3); return q ? { x: q.x, y: q.y } : null; }, [x, y]); if (pt2) { await p.touchscreen.tap(pt2.x, pt2.y); await sleep(300); } }
     await tap(want); await sleep(250);
   };
   const qUp = () => p.waitForFunction(() => GXST.state().phase !== 'play' || (G.q && G.q.who === 0), null, { timeout: 8000 }).catch(() => { });

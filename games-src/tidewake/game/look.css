@@ -287,3 +287,7 @@ body:has(#setd.on) #start{visibility:hidden}
 /* the first game: the one thing a new rule points at */
 .ruled{outline:4px solid var(--lamp);outline-offset:3px;border-radius:14px}
 @media (max-width:420px){.ps-ctl:has([data-fg]) .pb{padding:0;border-width:10px 13px;font-size:18px}.ps-ctl:has([data-fg]) .pb.pri{min-width:104px}}
+/* a lesson on the phone: the lesson card already says what is wrong, so the question under it shows its answers at once */
+html.twl:not(.ph-w) .pcard [data-qkind]>p{display:none}html.twl:not(.ph-w) .pcard [data-qkind]>h4{font-size:19px;margin:0 0 6px}
+/* the painted title is a picture, not a backdrop: drawn over the same CSS background on a wide screen */
+.tart{display:none}@media (min-width:1000px) and (orientation:landscape){.tart{display:block;position:absolute;inset:0;width:100%;height:100%}}

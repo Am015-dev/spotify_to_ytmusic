@@ -35,6 +35,8 @@
     if (!sp.last) for (var i = 0; i < 4; i++) G.stack.push(tid(T.bend));   // the valley goes on after your turn
     G.halfway = true; G.total = G.stack.length + G.order.length; nextPlayer(true); G.log = []; G.logN = 0;
   }
+  // the tile has been laid somewhere else than the goal asks: say so before a follower is asked for
+  var missed = function (s) { return !!G && !G.over && G.turn < 2 && G.step === 'fig' && G.cur.k !== key(s.x, s.y); };
   var tiles = function (a) { return a.map(tid); };
   // the player's follower spot on the tile just placed: {ty,w} (a side of a road/town) or {ty,h} (a half-edge of a field), 'M' priory
   function figL(f) {
@@ -76,18 +78,18 @@
   }
   var S = SPECS;
   var lessons = [
-    { id: 'fit', title: 'Close a road', rule: 'A road scores 1 point per tile once both ends are closed. Turn your tile to make it fit.',
-      goal: 'Finish the road. Your follower is on it.',
+    { id: 'fit', title: 'Close a road', rule: 'A follower is your figure: it claims a road, town or field. Yours is on this road. A closed road scores 1 point a tile.',
+      goal: 'Finish the road. Your follower (red figure) claims it.',
       setup: function () { return stage('fit'); },
       success: function () { return done1() && me().score >= 3; },
-      fail: function () { return done1() ? 'The road is still open. A road scores only when both ends are closed.' : false; },
+      fail: function () { return done1() || missed(S.fit.sol) ? 'The road is still open. A road scores only when both ends are closed.' : false; },
       hints: ['Tap your tile to turn it. Which square closes the road?', { say: 'Close the open end here.', target: spot(S.fit.sol) }],
       debrief: 'Three tiles, three points. Your follower walks home.' },
     { id: 'claim', title: 'Claim first', rule: 'Only a follower on a road scores it. Claim as you close it, before the points are counted.',
       goal: 'Finish the road and score it. Nobody holds it yet.',
       setup: function () { return stage('claim'); },
       success: function () { return done1() && me().score >= 4; },
-      fail: function () { return !done1() ? false : wasScored('road') ? 'You closed the road with no follower on it, so nobody scored.' : 'The road is still open. Close it, then claim it.'; },
+      fail: function () { return missed(S.claim.sol) ? 'The road is still open. Close it, then claim it.' : !done1() ? false : wasScored('road') ? 'You closed the road with no follower on it, so nobody scored.' : 'The road is still open. Close it, then claim it.'; },
       hints: ['Close the road, then look for a circle on your new tile.', { say: 'Close it here, then tap the road circle.', target: spot(S.claim.sol) }],
       debrief: 'Claimed as it closed: 4 tiles, 4 points. The follower comes home.' },
     { id: 'town', title: 'Banner town', rule: 'A finished town scores 2 per tile. Each banner adds 2 more.',

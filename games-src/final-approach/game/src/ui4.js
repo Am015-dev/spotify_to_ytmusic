@@ -31,8 +31,21 @@ function checkRows(c) {
 const LANDED_WHY = ['landed', 'checks', 'speed'];
 const LOSS_T = { mandatory: 'an Axis or Engines space was empty', spin: 'the plane tilted into a spin', collision: 'collision with a plane on the approach', overshoot: 'the plane overshot the airport', corridor: 'the axis was outside the corridor', fuel: 'out of fuel', short: 'not at the airport when the last altitude began', timeout: 'out of time' };
 const LOSS_TIP = { mandatory: 'Every round both crew must put a die on the Axis and on the Engines. The panel warns you (red pulse) when your last dice are needed there.', spin: 'A tilt of 3 either way is a spin. Watch the dial and answer your crewmate’s axis die with a close value.', collision: 'Clear a plane with the Radio before you leave its space: a die showing n clears the space n - 1 ahead of you.', overshoot: 'Near the airport keep the engine sum at or under the blue marker: the plane then stays where it is.', corridor: 'On a space with a corridor tab the axis must be in one of its positions when you leave (C = level, L/R = tilted toward the Pilot/Co-pilot).', fuel: 'Use the fuel space every round (any die burns its value; skipping burns 6), or keep the engine dice close when fuel leaks.', short: 'You must be on the airport space when the last altitude starts: plan the moves round by round.' };
+// a lost flight: who left the space empty, and what would have saved it (engine.js missSave tried every value)
+const lossWho = s => G && G.ai && !G.ai[s] && G.ai[1 - s] ? 'You' : name(s);
+function missStory(R) {
+  if (!R || R.why !== 'mandatory' || !Array.isArray(R.miss) || !R.miss.length) return '';
+  return R.miss.map(k => {
+    const s = +k[2], who = lossWho(s), mate = lossWho(1 - s), mid = who === 'You' ? 'you' : who, part = k[0] === 'a' ? 'Axis' : 'Engines', i = R.save && R.save[k];
+    if (!i) return who + ' left ' + part + ' empty.';
+    if (i.safe.length) return who + ' left ' + part + ' empty. A ' + i.safe.join(' or ') + ' there would have saved it.';
+    const how = i.how === 'collision' ? 'hit the planes on ' + i.at : i.how === 'spin' ? 'spun the plane' : 'ended the flight';
+    const fix = i.clear ? ' Radioing the planes on ' + i.at + ' away first would have saved it.' : i.lower ? ' ' + mate + ' needed ' + i.lower + ' or less on ' + part + ', not ' + i.other + '.' : '';
+    return 'Any ' + part + ' die would have ' + how + ', so ' + mid + ' left it empty.' + fix;
+  }).join(' ');
+}
 function lossText(R) {
-  if (R.why === 'mandatory' && Array.isArray(R.miss) && R.miss.length) return R.miss.map(k => name(+k[2]) + ' (' + pname(+k[2]) + ') had no die on the ' + (k[0] === 'a' ? 'Axis' : 'Engines')).join('; ') + ' at the end of the round.';
+  if (R.why === 'mandatory' && R.miss) return missStory(R);
   return R.msg;
 }
 function showFinal() {
