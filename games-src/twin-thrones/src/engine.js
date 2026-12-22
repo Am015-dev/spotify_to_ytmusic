@@ -15,6 +15,16 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     var G = { rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) | 0, age: 0, turn: 0, phase: 'draft', over: false, winner: null, reason: '', pend: [], ev: [], log: [], again: false, lastTaker: 0,
       players: [0, 1].map(function () { return { coins: 7, cards: [], wonders: [], tokens: [], pairs: [] }; }),
       mil: 0, loot: [[0, 0], [0, 0]], discard: [], pyr: [], decks: {}, tokensUp: [], tokensBox: [], draft: { n: 0, avail: [], pool: [] }, built: 0 };
+    if (o.deal) {
+      var dl = o.deal;
+      G.layout = JSON.parse(JSON.stringify(dl.layout));
+      [1, 2, 3].forEach(function (a) { G.decks[a] = dl.decks[a].slice(); });
+      G.tokensUp = dl.tokens.slice(); G.tokensBox = D.TOKENS.map(function (t) { return t.id; }).filter(function (id) { return dl.tokens.indexOf(id) < 0; });
+      G.phase = 'play'; G.draft = { n: 8, avail: [], pool: [] };
+      G.firstSeat = o.first != null ? o.first : rnd(G) < 0.5 ? 0 : 1;
+      startAge(G, 1); G.turn = G.firstSeat | 0; G.ev = [];
+      return G;
+    }
     var wl = shuffle(G, D.WONDERS.map(function (w) { return w.id; })).slice(0, 8);
     G.draft.pool = wl; G.draft.avail = wl.slice(0, 4);
     var tk = shuffle(G, D.TOKENS.map(function (t) { return t.id; }));
@@ -96,7 +106,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
   function available(G) { return G.pyr.filter(function (c) { return !c.taken && !covered(G, c); }); }
   function startAge(G, a) {
     G.age = a; G.pyr = []; var ids = G.decks[a].slice(), n = 0;
-    D.LAYOUT[a].forEach(function (row, r) { row.xs.forEach(function (x) { G.pyr.push({ i: n, r: r, x: x, id: ids[n], up: row.up ? 1 : 0, taken: 0 }); n++; }); });
+    (G.layout || D.LAYOUT)[a].forEach(function (row, r) { row.xs.forEach(function (x) { G.pyr.push({ i: n, r: r, x: x, id: ids[n], up: row.up ? 1 : 0, taken: 0 }); n++; }); });
     G.ev.push({ t: 'age', age: a });
   }
   // ---- effects

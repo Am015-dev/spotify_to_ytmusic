@@ -57,7 +57,7 @@ const HLP_RULES = [
 // the moment the player is deciding in (null when there is nothing to decide on the board)
 function hlpPhase() {
   try {
-    if (!G || !UI.started || G.phase === 'over' || (UI.cfg && UI.cfg.tutorial) || UI.cards.length || UI.pop || UI.cityOpen || UI.animBusy) return null;
+    if (!G || UI.hold || !UI.started || G.phase === 'over' || (UI.cfg && UI.cfg.tutorial) || UI.cards.length || UI.pop || UI.cityOpen || UI.animBusy) return null;
     const a = HB.actor(G); if (a < 0 || G.players[a].ai || a !== viewSeat()) return null;
     const mm = myMoves(); if (!mm.length) return null;
     if (UI.sel) return 'how';
@@ -135,7 +135,7 @@ function hlpMarks() {
 let _hlpInit = false;
 function hlpInit() {
   if (_hlpInit || typeof GXH === 'undefined') return; _hlpInit = true;
-  GXH.init({ game: 'hollowbough', defaultOn: true, steps: HLP_STEPS, rules: HLP_RULES, avoid: '.glow,#acts .btn', avoidPad: 6 });
+  GXH.init({ game: 'hollowbough', defaultOn: true, steps: HLP_STEPS, rules: HLP_RULES, avoid: '.glow,#acts .btn,#bd .strip.hand .hc', avoidPad: 6 });
   GXH.bulb({ el: '#bulbbtn', suggest: hlpSuggest, rulesFor: hlpPhase });
 }
 function hlpAfter() {
@@ -144,8 +144,10 @@ function hlpAfter() {
   // first time in each phase: one short coach bubble (the kit keeps it off glowing targets and buttons); tapping the lightbulb asks again
   void st; void nb;
   // FIXED13: coach bubbles only in the guided first game; a normal game is clean (the bulb answers on demand and closes when the moment changes)
-  try { const ph = hlpPhase(); if (hlpCoached()) GXH.phase(ph); else { const s = GXH.state(); if (s.cur && (s.cur.kind === 'coach' || (s.cur.phase != null && s.cur.phase !== ph))) GXH.hide(); } } catch (e) { }
+  try { const ph = hlpPhase(); HLP_STEPS.prepare.text = ph === 'prepare' && myMoves().some(m => m.type === 'play') ? 'Build a glowing card, or tap Prepare.' : 'Tap Prepare. Workers come home.'; if (hlpCoached()) GXH.phase(ph); else { const s = GXH.state(); if (s.cur && (s.cur.kind === 'coach' || (s.cur.phase != null && s.cur.phase !== ph))) GXH.hide(); } } catch (e) { }
 }
+// a tap on a help bubble stays on it: the kit would remove it on pointerdown and the click would then land on the card or button under it
+window.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.gxh-bub')) e.stopPropagation(); }, true);
 function hlpCoached() { return UI.mode === 'guided' || !!(UI.cfg && UI.cfg.coached); }
 // ---------------------------------------------------------------- the idle nudge (FIXED13): a normal game shows no helper; after 8 s without a tap
 // on your turn, the helper's pick gets one soft gold outline (no finger, no bubble). Tips off in the Menu turns it off too.
@@ -161,7 +163,6 @@ function hlpNudge() {
     if (!hlpPhase()) { UI.idleT = setTimeout(hlpNudge, 1500); return; }   // cards flying or a card open: wait, then try again
     if (typeof GXH !== 'undefined') { const s = GXH.state(); if (!s.on || s.cur || s.rules) return; }
     computeRec(true); const m = UI.rec && UI.rec.m; let el = hlpEl(m); if (!el || (m.type === 'pass')) return;
-    try { pvReveal(el); } catch (e) { }   // open the right tab and scroll the target into view first, then outline it there (the tab dot hides meanwhile)
     el.classList.add('nudge');
   } catch (e) { }
 }
