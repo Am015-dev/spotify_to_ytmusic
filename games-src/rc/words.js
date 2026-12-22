@@ -1,0 +1,151 @@
+// ---------- plain words: what a place gives, what it costs, how risky it is, why it is closed; and the story of the day ----------
+// Everything here only READS the game (G and today's plan). The table (table.js) shows it, table-test.js checks it against the rules.
+const cap=s=>String(s).replace(/^./,x=>x.toUpperCase());
+const pl=(n,s,p)=>`${n} ${n===1?s:p||s+'s'}`;
+const frac=n=>({1:'1 in 6',2:'1 in 3',3:'1 in 2',4:'2 in 3',5:'5 in 6',6:'always'})[n]||'never';
+const SRCN={wood:'wood',fish:'fish',parrot:'birds'};
+const TERRW={beach:'Beach',river:'River',plains:'Plain',hills:'Hills',mountains:'Mountains'};
+const STEPN={fire:'a fire'};
+// how often each die face comes up for a kind of work: successes, wounds and surprise cards out of 6
+function diceOdds(dt){const n=(f,x)=>DICE[dt+'-'+f].filter(y=>y===x).length;return {s:n('success','success'),w:n('wound','wound'),q:n('adventure','?')}}
+// log and card text in table words: a wound is a lost life
+function plain(t){return String(t).replace(/\badd a (rain cloud|snow cloud|storm) to this round’s weather/gi,'a $1 comes in the evening').replace(/\badd the hungry-animals die to this round’s weather/gi,'hungry animals may come in the evening').replace(/\bthis round\b/g,'today').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
+  .replace(/\btakes? (\d+) (?:more )?wounds?(?: \(([^)]*)\))?/g,(m,n,w)=>`${/^take /.test(m)?'lose':'loses'} ${n} life${w?': '+w:''}`)
+  .replace(/\beveryone lose\b/gi,x=>x+'s').replace(/\bheals? (\d+) wounds?/g,'gets $1 life back').replace(/\b(\d+) wounds?\b/g,'$1 life').replace(/\bthe acting character gains? (\d+) +determination/gi,'$1 determination for that person').replace(/\bthe acting character\b/gi,'whoever does it')
+  .replace(/^Done for tonight$/,'No, keep what we have').replace(/^Night: treat the wounded\?/,'Night. Care for the wounded?').replace(/^Leave it \(discard the card\)/,'Leave it').replace(/\(the card goes into the event deck: (“[^”]+”) may strike later\)/,'But later it may come back as $1.')
+  .replace(/ \(arrives after the actions\)/,'').replace(/ \(usable after the actions\)/,'').replace(/ at place \d+/g,'').replace(/^New land:? ?/,'New land: ').replace(/;/g,',')}
+const resW=(k,n)=>`${n} ${({food:'food',pfood:'dry food',wood:'wood',fur:'fur'})[k]}`;
+const costW=c=>Object.entries(c).filter(([,v])=>v).map(([k,v])=>resW(k,v)).join(' and ');
+const eaters=()=>living().filter(c=>!c.out);
+// ---------- why a place is closed, and what opens it ----------
+const itemN=n=>/^[AEIOU]/.test(n)?'an '+n:'a '+n;
+function whyWords(w,type,tgt){if(!w)return '';let m;
+  if((m=/^needs (beach|river|plains|hills|mountains) explored/.exec(w)))return `Needs ${m[1]==='plains'?'a plain':m[1]==='beach'?'a beach':m[1]==='river'?'a river':m[1]}. Explore to find ${/s$/.test(m[1])&&m[1]!=='plains'?'them':'one'}.`;
+  if(w==='needs a shelter first')return 'Needs a shelter first.';
+  if((m=/^needs weapon (\d)/.exec(w)))return `Needs weapon ${m[1]}. Ours is ${G.weapon}.`;
+  if((m=/^needs (.+)$/.exec(w)))return `Needs ${itemN(m[1])}. Make it in the workshop.`;
+  if(/^not enough resources/.test(w)){const c=type?actCost({id:-1,type,tgt,alt:0,pw:[],pay:'wood'}):{},k=Object.keys(c).filter(x=>c[x]);return `Costs ${costW(c)}. We have ${k.map(x=>resW(x,Math.max(0,(x==='food'?food():G.res[x])-committed()[x]))).join(' and ')} free.`}
+  return ({'not next to an explored tile':'No path yet. Explore the land before it.','too far from camp':'Too far: we walk two places at most.','this source is used up':'Used up for now.','this terrain is spoiled':'Spoiled for now.',
+    'no beasts in the hunting grounds yet':'No tracks yet. Some new land has animals.','no more beasts to hunt':'No more tracks today.','the camp tile produces by itself':'Our camp gives this every morning.','cut off':'Cut off for now.','no island tiles left':'All land is found.',
+    'already built':'It stands.','this tile already gives shelter':'The cave shelters us.','this action is full':'Enough pawns here.','not enough free pawns left to finish this job':'Needs more pawns than we have free.','not enough free pawns left that can finish this job':'Needs more pawns than we have free.',
+    'not enough free pawns left':'Not enough free pawns.','this job needs a character (or Friday) to lead it: keep a place free':'A castaway or Friday must be here too.','no mixing characters this round':'Today nobody works together.','no temple found yet':'No temple found yet.','build the Rescue Raft first':'Build the Rescue Raft first.',
+    'no black markers on the island':'No ruined land to restore.','already made':'We have it.'})[w]||cap(w).replace(/\.?$/,'.')}
+// ---------- one job in words ----------
+function givesWords(type,tgt,alt){switch(type){
+  case 'explore':return 'Finds new land and what lives there.';
+  case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i),n=gatherYield(tgt.pos,tgt.i),x=['basket','sack'].filter(k=>has(k)&&!G.plan.used[k]).length;return `Gives ${n+x} ${s&&s.s==='wood'?'wood':'food'} this evening.`}
+  case 'hunt':return `An animal: 2 to 5 food, some fur. We lose 1 life for each point it is stronger than our weapon (${G.weapon}).`;
+  case 'camp':return G.np===4?'Better morale, or 2 determination for one person.':'Morale up by 1, and 2 determination for that person.';
+  case 'rest':return has('bed')?'Gets 2 life back and 1 determination.':living().some(c=>c.w)?'Gets 1 life back.':'Gets 1 life back. Nobody is hurt now.';
+  case 'tmap':return 'Follow the pirate’s map: up to 2 treasures.';
+  case 'special':return ({ada:'Brings Ada to camp.',temple:'Up to 3 treasures, and maybe a creature.',reclaim:'Makes one ruined place useful again.'})[tgt]||'';
+  case 'threat':{const c=CARD[G.ev.threat[tgt]];if(!c)return '';const r=c.th.rw1?`${plain(opsText(c.th.rw1))} With two pawns: ${plain(opsText(c.th.rw2)).replace(/^./,x=>x.toLowerCase())}`:plain(opsText(c.th.rw));return (r||'The trouble is gone.')}
+  case 'build':switch(tgt.k){case 'shelter':return 'Nobody loses life by sleeping outside any more.';case 'roof':return 'Keeps 1 more cloud off our food and wood.';case 'pal':return 'Takes 1 hit of a storm or an animal for us.';case 'weapon':return 'Weapon +1: 1 life less lost in each fight.';case 'cross':return 'One of the five crosses that break the curse.';case 'fire':return G.scen==='marooned'?'Ships look for smoke: this is half of our rescue. Palisade +1 too.':plain(invReq('fire').x);default:return plain(invReq(tgt.k).x)}}return ''}
+function jobName(type,tgt){switch(type){case 'explore':return 'Explore';case 'gather':{const s=srcs(tgt.pos).find(x=>x.i===tgt.i);return s?({wood:'Gather wood',fish:'Catch fish',parrot:'Hunt birds'})[s.s]:'Gather'}
+  case 'hunt':return 'Hunt an animal';case 'camp':return 'Tidy the camp';case 'rest':return 'Rest';case 'tmap':return 'Follow the map';case 'special':return ({ada:'Row out to Ada',temple:'Search the temple',reclaim:'Restore the land'})[tgt]||'Special';
+  case 'threat':{const c=CARD[G.ev.threat[tgt]];return c?c.th.n:'No card'}
+  case 'build':return ({shelter:'Build a shelter',roof:'Raise the roof',pal:'Build a palisade',weapon:'Make a better weapon',cross:'Raise a cross'})[tgt.k]||'Make '+(tgt.k==='fire'?'fire':invReq(tgt.k).n)}return ''}
+// the risk with k pawns: {sure, odds, text}
+function riskOf(type,tgt,k,a){const n=actNeed(a||{type,tgt,alt:0,pw:[]});const dt=type==='special'?SPEC(tgt).dice:type;
+  if(k<n.need)return {short:`${n.need-k} more`,text:`Needs ${pl(n.need-k,'more pawn')}.`,need:n.need-k};
+  if(!n.roll||k>=n.max)return {sure:1,short:'sure',text:'Sure: no dice.'};
+  const o=diceOdds(dt),w=o.s>=5?'Probably works':o.s===4?'More likely works than not':'May work';
+  return {odds:o,short:frac(o.s),text:`${w}, ${frac(o.s)}. May get hurt, ${frac(o.w)}. A surprise card, ${frac(o.q)}.`}}
+// everything the table says about one job
+function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:alt||0,pw:[],pay:'wood'};const n=actNeed(a);const c=a.id>=0||type==='build'||type==='threat'?actCost(a):{};
+  const base=targetWhy(type,tgt,a.alt,null);let why=base&&!(base==='already planned'&&a.id>=0)?base:null;
+  if(!why&&a.id<0&&!afford(a)&&!(type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&afford(Object.assign({},a,{pay:'fur'}))))why='not enough resources';
+  if(!why&&a.id<0&&type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&!afford(a)){a.pay='fur';}
+  const cost=costW(type==='build'||type==='threat'?actCost(a):c);const l=[];
+  if(!why){if(!n.roll)l.push(`${pl(n.need,'pawn')}${n.max>n.need?' or '+n.max:''}: sure, no dice.`);else{l.push(`${pl(n.need,'pawn')}: ${riskOf(type,tgt,n.need,a).text.replace(/^./,x=>x.toLowerCase())}`);if(n.max>n.need)l.push(`${n.max} pawns: sure.`)}
+    if(type==='build'&&/wood/.test(cost)&&(G.tok.build.wood||G.cost[tgt.k]))l.push('A card made this 1 wood dearer.');
+    if(n.roll&&n.need>1)l.push(type==='explore'||type==='gather'?(dist(G.camp.pos,type==='gather'?tgt.pos:tgt)>=2?'Far away: 1 pawn more than near the camp.':'Slow today: 1 pawn more.'):'Slow today: 1 pawn more.')}
+  return {name:jobName(type,tgt),gives:givesWords(type,tgt,a.alt),cost,why:why?whyWords(why,type,tgt):'',lines:l,need:n.need,max:n.max,roll:n.roll,act:a.id>=0?a:null}}
+// ---------- tonight: what will happen with the plan as it lies on the table now ----------
+// st: bad (it will hurt), maybe (dice decide), ok (covered). id: the place that would change it.
+function jobSure(a){const n=actNeed(a);return a.pw.length>=n.need&&(!n.roll||a.pw.length>=n.max)?1:a.pw.length>=n.need?diceOdds(dtype(a)).s/6:0}
+function planned(f){return G.plan.acts.filter(a=>a.pw.length&&f(a))}
+// while the day plays, only the jobs still to come count
+function toCome(fn){const all=G.plan.acts;G.plan.acts=all.filter(a=>!a.done&&(a.type!=='threat'||G.ev.threat[a.tgt]));try{return fn()}finally{G.plan.acts=all}}
+function tonight(){return !G||!G.plan?{items:[],life:0}:toCome(tonight0)}
+function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:life||0,id});const E=eaters(),n=E.length,all=living().length;
+  const wx=wxTab()[G.round]||[],early=G.wxEarly||{};let lo=G.wx.rain+G.wx.snow,hi=lo,snow=G.wx.snow;const fix=f=>+((/^(\d)/.exec(f||'')||[0,0])[1]);
+  for(const d of ['rain','snow'])if(wx.includes(d)){const e=early[d];lo+=e?fix(e):1;hi+=e?fix(e):2;if(d==='snow')snow+=1}
+  const bRoof=planned(a=>a.type==='build'&&a.tgt.k==='roof'),roof=G.camp.roof+bRoof.filter(a=>jobSure(a)===1).length;
+  const sh=planned(a=>a.type==='build'&&a.tgt.k==='shelter')[0],ps=sh?jobSure(sh):0;
+  if(!hasShelter()){if(ps===1)add('shelter','ok','We sleep under a shelter tonight.');else if(ps)add('shelter','maybe',`Shelter: ${frac(ps*6)}. If it fails, each loses 1 life.`,n*(1-ps),'b_shelter');else add('shelter','bad',`No shelter: each of us loses 1 life.`,n,'b_shelter')}
+  const over=Math.max(0,hi-roof),sky=[G.wx.rain||wx.includes('rain')?'Rain':'',snow?'Snow':''].filter(Boolean).join(' and ');
+  if(hi){const wd=G.res.wood-committed().wood,miss=Math.max(0,over-food())+Math.max(0,over+snow-wd);
+    if(!over&&!snow)add('sky','ok',`${sky} tonight: our roof holds.`);
+    else add('sky',lo-roof<=0&&!snow?'maybe':'bad',`${sky} tonight${roof?`, roof ${roof}`:', no roof'}: ${over?`up to ${over} food and ${over} wood spoil`:''}${snow?`${over?', ':''}${snow} wood burns for warmth`:''}.${miss?' What is missing costs life.':''}`,Math.min(miss,over||snow)*all*.5,'b_roof')}
+  const need=n+(G.night.food||0)*all,own=food();let sure=0,may=0;for(const a of G.plan.acts){let f=0;if(a.type==='gather'){const s=srcs(a.tgt.pos).find(x=>x.i===a.tgt.i);if(s&&s.s!=='wood')f=gatherYield(a.tgt.pos,a.tgt.i)}if(a.type==='threat'&&G.ev.threat[a.tgt]){const th=CARD[G.ev.threat[a.tgt]].th;f=foodIn(th.pw==='1-2'?(a.pw.length>=2?th.rw2:th.rw1):th.rw)}if(a.type==='hunt'&&a.pw.length>=2)f=2;if(!f||!a.pw.length)continue;const p=jobSure(a);if(p===1)sure+=f;else if(p)may+=f}
+  const rot=Math.min(own+sure,Math.max(0,lo-roof)),have=own+sure-committed().food-rot;
+  if(have>=need)add('food','ok',`Food: we eat ${need} of our ${have}.`);
+  else if(have+may>=need)add('food','maybe',`Food for all only if the dice help. We have ${have} of ${need}.`,2*(need-have)*.4,'food');
+  else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
+  if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe','Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
+  if(G.wx.storm){const pal=G.camp.pal+planned(a=>a.type==='build'&&a.tgt.k==='pal'&&jobSure(a)===1).length,h=Math.max(0,G.wx.storm-pal);add('storm',h?'bad':'ok',h?`Storm tonight, palisade ${pal}: each loses ${h} life.`:'Storm tonight: our palisade holds.',h*all,'b_pal')}
+  if(G.night.wound)add('bad','bad',`A bad night: each loses ${G.night.wound} life.`,G.night.wound*all);
+  const mk=Object.values(G.night.marks||{}).reduce((a,b)=>a+b,0);if(mk)add('fever','bad',`Fever tonight: ${mk} life lost.`,mk);
+  if(G.scen==='stranded'&&!G.sc.rescued&&!planned(a=>a.type==='special'&&a.tgt==='ada'&&jobSure(a)===1).length)add('ada','bad',`Ada loses 2 life on her rock. She has ${CHARS.ada.die-G.sc.ada}.`,0,'sp_ada');
+  if(G.sc.kids){const s=have-need;if(s<G.sc.kids)add('kids','bad',`The children need ${G.sc.kids} food too, or we lose the game.`,9,'food')}
+  const t0=G.ev.threat[0];if(t0&&G.ev.threat[1]&&!planned(a=>a.type==='threat'&&a.tgt===0&&jobSure(a)===1).length&&CARD[t0].te.length&&opsValue(CARD[t0].te)<0)add('card','bad',`“${CARD[t0].n}” strikes at dawn: ${plain(opsText(CARD[t0].te)).replace(/^./,x=>x.toLowerCase())}`,0,'t0');
+  if(G.ev.wait){const B=BEAST[G.ev.wait],w=G.weapon+planned(a=>a.type==='build'&&a.tgt.k==='weapon'&&jobSure(a)===1).length,h=Math.max(0,B.str-w);add('beast',h?'bad':'ok',h?`At dawn a ${B.n.toLowerCase()} attacks: strength ${B.str}, our weapon ${w}. ${h} life lost.`:`At dawn a ${B.n.toLowerCase()} attacks. Our weapon is enough.`,h,'b_weapon')}
+  const rank={bad:0,maybe:1,ok:2};o.sort((a,b)=>rank[a.st]-rank[b.st]||b.life-a.life);
+  return {items:o,life:o.filter(x=>x.st==='bad').reduce((s,x)=>s+Math.ceil(x.life),0)}}
+// ---------- soon: the one thing with a deadline ----------
+function soon(){const r=G.round,R=G.rounds,tb=wxTab(),bad=x=>(tb[x]||[]).filter(d=>d!=='animals').length;const days=n=>n<=0?'Today is the last day':n===1?'1 day left':n+' days left';
+  if(G.lesson)return {1:'Tomorrow we use the land you find today.',2:'Tomorrow we can build a shelter. Keep some wood.',3:'The ship comes on day 10 at the earliest.'}[r]||soonGoal();
+  let w=0;for(let d=r+1;d<=Math.min(R,r+3);d++)if(bad(d)){w=d;break}
+  if(w&&!bad(r)&&G.camp.roof<1)return `${cap((tb[w]||[]).includes('snow')?'snow':'rain')} starts ${w===r+1?'tomorrow':'in '+(w-r)+' days'}. Our roof is ${G.camp.roof}.`;
+  return soonGoal();
+  function soonGoal(){const cg=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cmp.goal.value;if(cg&&(cg.byDay||cg.surviveDays))return `${days((cg.byDay||cg.surviveDays)-r+1)} for this chapter.`;switch(G.scen){
+    case 'marooned':{const st=5-PILE_CUM.filter(c=>c<=G.sc.pile).length;
+      if(!has('fire')){const l=R-r-(explored().has('mountains')?0:1);return explored().has('mountains')?`${days(l)} to make fire. No fire, no rescue.`:`${days(l)} to find mountains: no fire without them.`}
+      if(st){const l=R-r-st+1;return l<=0?`The pile needs ${pl(st,'day')} and we have ${R-r+1}.`:`The pile takes ${pl(st,'more day')}: start within ${pl(l,'day')}.`}
+      return r<10?`All is ready. Stay alive until day 10.`:'All is ready. The ship can come today.'}
+    case 'hexed':{const l=5-G.sc.crosses.length;return `${pl(l,'cross','crosses')} to go, ${pl(R-r+1,'day')} left. Each costs 2 wood.`}
+    case 'stranded':return G.sc.rescued?`${pl(R-r+1,'day')} to build the Lifeboat: 6 wood, 4 fur, rope, knife.`:`${pl(Math.ceil((CHARS.ada.die-G.sc.ada)/2),'night')} until Ada dies on the rock.`;
+    case 'settlers':{const k=[7,9,11].find(d=>d>r);return k?`A child comes ${k===r+1?'tomorrow':'on day '+k}: 1 more food a night.`:`${pl(R-r+1,'day')} left to finish our home.`}}return ''}}
+// ---------- the goal, with what is done ----------
+const GOALP={marooned:'media/title.webp',hexed:'media/camp-altar.webp',stranded:'media/camp-ada.webp',settlers:'media/table-homestead.webp'};
+const GOAL1={marooned:'Make a fire and a pile of 15 wood, and a ship will see us on day 10, 11 or 12.',hexed:'The island is cursed. Raise five crosses on five different places within 10 days.',stranded:'Ada sits on a rock in the sea. Fetch her with a raft, then sail home in a lifeboat, within 8 days.',settlers:'No ship will come. Build a home with roof, palisade, weapon and nine tools before day 12 ends.'};
+function goalWords(){if(G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom')return plain(G.cmp.goal.text);switch(G.scen){
+  case 'marooned':return `Fire: ${has('fire')?'burning':'not yet'}. Signal pile: ${G.sc.pile} of 15 wood.`;case 'hexed':return `Crosses: ${G.sc.crosses.length} of 5.`;
+  case 'stranded':return `Ada: ${G.sc.rescued?'with us':'on the rock'}. Lifeboat: ${has('lifeboat')?'ready':'not yet'}.`;
+  case 'settlers':return `Tools ${G.sc.goals.filter(has).length} of ${G.sc.goals.length}, roof ${G.camp.roof}, palisade ${G.camp.pal}, weapon ${G.weapon}.`}return ''}
+// ---------- three ideas that really differ: each is a whole plan worked out on a copy, told in one sentence with its price ----------
+function staff(type,tgt,alt,k){const n=actNeed({type,tgt,alt:alt||0,pw:[]});const want=Math.max(n.need,Math.min(k||n.max,n.max));const snap=JSON.stringify(G.plan);let c=0;
+  const free=()=>humanFree().filter(p=>p.c==null||!P(p.c).npc);
+  const lead=free().filter(p=>p.c!=null&&!(nearDeath(P(p.c))&&!restPlanned(p.c)&&type!=='rest')).sort((a,b)=>lifeLeft(P(b.c))-lifeLeft(P(a.c)));
+  const L=lead.concat(free().filter(p=>p.f)).find(p=>!placeWhy(p.id,type,tgt,alt));if(!L)return false;
+  if(place(L.id,type,tgt,alt)){G.plan=JSON.parse(snap);return false}c=1;
+  for(const p of free().filter(p=>p.x).concat(free().filter(p=>p.f),lead.filter(p=>p.id!==L.id)))if(c<want&&!placeWhy(p.id,type,tgt,alt)&&!place(p.id,type,tgt,alt))c++;
+  if(c<n.need||!planLegal()){G.plan=JSON.parse(snap);return false}return true}
+function ideas(){if(!planOpen()||G.over)return [];const key=G.round+'|'+G.logN+'|'+JSON.stringify(G.res)+JSON.stringify(G.sc)+(G.lesson||0);if(UI.ideaMemo&&UI.ideaMemo.key===key&&UI.ideaMemo.g===G.seed)return UI.ideaMemo.v;
+  const keep=JSON.stringify(G.plan),la=UI.lastAct;UI.recBusy=1;const out=[];const hs=G.chars.filter(c=>c.human&&!c.dead).map(c=>c.i);const L=G.lesson||9;
+  const ex=()=>MAP.map(m=>m.id).filter(p=>!targetWhy('explore',p)).sort((a,b)=>dist(G.camp.pos,a)-dist(G.camp.pos,b)||MAP[b].adj.filter(q=>G.map[q].tile==null).length-MAP[a].adj.filter(q=>G.map[q].tile==null).length);
+  const eat=k=>{for(let i=0;i<3&&tonight().items.some(x=>x.k==='food'&&x.st!=='ok');i++){const f=foodOpts().filter(f=>(L>2||f.type==='threat'||L>1&&f.type==='gather')&&!jobPlanned(f.type,f.tgt))[0];if(!f||!staff(f.type,f.tgt,f.alt,k))break}};
+  const build=(k,n)=>L>2&&(k==='shelter'?!hasShelter():true)&&staff('build',{k},0,n);const wood=n=>{const w=L>1&&bestWood();return w&&staff('gather',w,0,n)};
+  const rest=()=>{for(const c of living())if(c.human&&!c.npc&&nearDeath(c)){const p=humanFree().find(q=>q.c===c.i);if(p)place(p.id,'rest',null)}};
+  const card=n=>[0,1].forEach(i=>{const a=threatAlt(i);if(a>=0&&!jobPlanned('threat',i)&&(L>1||n))staff('threat',i,a,2)});
+  const fill=()=>{for(const p of humanFree().filter(p=>p.c!=null&&!P(p.c).npc)){const c=P(p.c);if(c.w>=3&&L>2&&!place(p.id,'rest',null))continue;if(place(p.id,'camp',null))place(p.id,'rest',null)}for(const p of humanFree().filter(p=>p.c==null))for(const a of G.plan.acts){const n=actNeed(a);if(n.roll&&a.pw.length<n.max&&!pawnWhy(p.id,a)){a.pw.push(p.id);break}}};
+  const goal=()=>{for(const g of goalSteps().filter(g=>g.act&&!g.cant&&!g.done).sort((a,b)=>b.w-a.w))if(L>2||g.act.type==='explore')staff(g.act.type,g.act.tgt,g.act.alt)};
+  const roofs=()=>{const t=tonight().items.find(x=>x.k==='sky');if(t&&t.st!=='ok')build('roof')};
+  const free=()=>humanFree().filter(p=>p.c==null||!P(p.c).npc).length,sure1=()=>{const e=ex();if(e.length&&free()>=2)staff('explore',e[0])};
+  // safe: nothing hurts tonight, all with enough pawns. bold: many jobs with one pawn each. goal: the scenario first, the night comes second.
+  const ex0=ex().length>0;const P3={safe:()=>{rest();eat();build('shelter');roofs();card(1);if(hasShelter()&&!G.plan.acts.length)sure1();else if(L<3)sure1()},
+    bold:()=>{rest();ex().slice(0,2).forEach(p=>staff('explore',p,0,1));wood(1);build('shelter',1);eat(1);card(0);ex().forEach(p=>staff('explore',p,0,1))},
+    goal:()=>{rest();goal();if(G.scen==='marooned'||G.scen==='hexed')wood();sure1();if(!G.lesson||L>2)eat();sure1();if(free()>1)build('shelter')}};
+  const N={safe:'Safe',bold:'Bold',goal:'For the goal'},seen=new Set();
+  try{for(const k of ['safe','bold','goal']){clearPlan(hs);P3[k]();fill();if(!planLegal()||!G.plan.acts.length)continue;
+      const sig=JSON.stringify(G.plan.acts.map(a=>[a.type,a.tgt,a.pw.length]).sort());if(seen.has(sig))continue;seen.add(sig);
+      const T=tonight(),acts=JSON.parse(JSON.stringify(G.plan.acts)),risky=acts.filter(a=>jobSure(a)<1);
+      const what=acts.filter(a=>!['camp','rest'].includes(a.type)).map(a=>a.type==='explore'?'explore':a.type==='hunt'?'hunt':a.type==='build'?({shelter:'build the shelter',roof:'raise the roof',pal:'build the palisade',weapon:'make a weapon',cross:'raise a cross',fire:'make fire'})[a.tgt.k]||'make '+invReq(a.tgt.k).n.toLowerCase():jobName(a.type,a.tgt).toLowerCase());
+      const cnt={};what.forEach(w=>cnt[w]=(cnt[w]||0)+1);const say=Object.entries(cnt).map(([w,n])=>w+(n>1?' in '+n+' places':''));if(!say.length)say.push('tidy the camp and rest');
+      const BW={shelter:'we sleep outside, '+eaters().length+' life lost',food:'someone goes hungry',sky:/^Snow/.test((T.items.find(x=>x.k==='sky')||{}).t)?'snow eats our wood':'rain spoils our stores',card:'the old card strikes',storm:'the storm hurts us',ada:'Ada waits one more night',beast:'an animal attacks at dawn',kids:'the children go hungry'};
+      const pr=T.items.filter(x=>x.st==='bad'&&!(L<3&&x.k==='shelter')).map(x=>BW[x.k]||'tonight hurts').slice(0,2);if(risky.length)pr.push(risky.length===1?'one job hangs on the dice':risky.length+' jobs hang on the dice');
+      if(!acts.some(a=>a.type==='explore')&&ex0)pr.push('no new land today');else if(!pr.length&&k!=='goal')pr.push('the goal waits');
+      out.push({k,n:N[k],t:`${cap(say.length>3?say.slice(0,3).join(', ')+' and more':say.length>1?say.slice(0,-1).join(', ')+' and '+say[say.length-1]:say[0])}.`,p:pr.length?`Price: ${pr.slice(0,2).join(', ')}.`:'Price: nobody rests or tidies.',acts,life:T.life})}}
+  catch(e){console.error(e)}finally{G.plan=JSON.parse(keep);UI.lastAct=la;UI.recBusy=0}
+  UI.ideaMemo={key,g:G.seed,v:out};return out}

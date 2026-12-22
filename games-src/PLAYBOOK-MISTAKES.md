@@ -209,12 +209,12 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 |---|---|---|---|
 | meadowfold | **7 9 8 9 9 8** | 5 8 8 9 8 6 | owner YES; journey 8 phone, 7 laptop; lesson card on the laptop to fix |
 | vale-of-banners | 8 8 6 8 8 8 | 8 8 6 8 8 8 | 6 to 7 stops per rival turn to fix; not on the shelf yet |
-| onyx-atelier | **8 8 9 8 8 7** | 6 8 9 9 8 8 | round 2, then the no-stop trial |
+| onyx-atelier | 7 8 9 7 8 7 | 7 8 9 9 8 8 | rival without Continue can be followed (4.5 works); owner's retest |
 | via-tessera | **7 7 7 8 7 7** | 6 7 7 8 7 6 | round 2 |
 | cauldron-fair | **7 9 7 8 8 8** | - | please retest |
 | rampart-and-vine | **7 8 7 9 9 7** | - | please retest |
 | short-fuse | **7 8 9 8 8 7** | - | please retest |
-| redline-rally | 9 8 8 8 7 8 | - | owner NO (22 Dec), scores were wrong; table redesign in work |
+| redline-rally | 8 8 7 8 8 7 | 8 8 7 8 8 8 | new table, recognised; owner's retest; long rounds and Boost button: in work |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
@@ -234,7 +234,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | sands-of-qamar | 4 7 7 7 8 6 | 4 8 7 8 8 7 | owner NO (22 Dec), scores were too kind; redesign in work |
 | thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
 | shipwreck-isle | 6 7 6 7 6 5 | 6 7 6 7 7 7 | owner NO (22 Dec); scores are of the build before the redesign in work |
-| vinegrave | 6 7 6 6 6 5 | - | owner NO (22 Dec); redesign in work |
+| vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
 | final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
 | lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |

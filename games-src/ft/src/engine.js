@@ -6,7 +6,9 @@ let G=null;const UI={pause:false,speed:1,sel:null,pick:[],fx:[]};
 function rnd(n){let t=(G.rng+=0x6D2B79F5);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return Math.floor(((t^t>>>14)>>>0)/4294967296*n)}
 function setSeed(s){DEFSEED=s>>>0;if(G)G.rng=s>>>0}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function lg(t,c){G.logN=(G.logN||0)+1;G.log.unshift({t,r:G.round,c:c||'',i:G.logN});if(G.log.length>500)G.log.length=500}
+// the log speaks to the player called You: You lift, You have, Your Traders
+function gram(t){return t.replace(/\bYou's\b/g,'Your').replace(/^You (pitches|raises|has|is|\w+s)\b/,(m,v)=>'You '+({pitches:'pitch',has:'have',is:'are'}[v]||v.slice(0,-1)))}
+function lg(t,c){t=gram(t);G.logN=(G.logN||0)+1;G.log.unshift({t,r:G.round,c:c||'',i:G.logN});if(G.log.length>500)G.log.length=500}
 function fx(t,x,p,w){if(UI.sim)return;UI.fxN=(UI.fxN||0)+1;UI.fx.push({t,x,n:UI.fxN,p,w});if(UI.fx.length>40)UI.fx.shift()}
 const P=i=>G.pl[i];
 // ---------- geometry (W×H grid, impassable tiles, mountains between tiles) ----------
@@ -104,7 +106,7 @@ function finishMove(e,c){const t=G.board[e];const p=P(G.cur);const n=t.m.filter(
   if(['small','large','exchange'].includes(t.k))trig('market',p.i)}
 // taking control: a camel (or, with Crafters, the tent)
 function claimTile(p,e,how){const t=G.board[e];if(t.camel!=null||t.tent!=null)return;
-  if(how==='auto'&&p.tent&&p.human&&!UI.sim){ask(p.i,`Claim ${tileName(t)} with a camel or your tent?`,[{l:'A camel',h:'claim',d:{p:p.i,e,how:'camel'}},{l:'The tent (its tile plus 1 per nearby red tile)',h:'claim',d:{p:p.i,e,how:'tent'}}],{kind:'claim'});return}
+  if(how==='auto'&&p.tent&&p.human&&!UI.sim){ask(p.i,`Claim ${tileName(t)} with a camel or your tent?`,[{l:'A camel',h:'claim',d:{p:p.i,e,how:'camel'}},{l:'The tent: 1 more per red tile around',h:'claim',d:{p:p.i,e,how:'tent'}}],{kind:'claim'});return}
   if(how==='auto'&&p.tent&&(!p.human||UI.sim)&&aiWantsTent(p,e))how='tent';
   if(how==='tent'&&p.tent){p.tent=0;t.tent=p.i;lg(`${p.nm} pitches the tent on ${tileName(t)}.`,'good');fx('camel',e,p.i,'tent');return}
   if(p.camels<=0){lg(`${p.nm} has no camels left to claim ${tileName(t)}.`);return}t.camel=p.i;p.camels--;lg(`${p.nm} claims ${tileName(t)}.`,'good');fx('camel',e,p.i,'camel');
@@ -264,12 +266,3 @@ function checkInvariants(){const v=[];if(!G)return v;let n=G.bag.length;for(cons
 function render_game_to_text(){if(!G)return '{}';return JSON.stringify({round:G.round,phase:G.phase,step:G.step,cur:G.cur,q:G.q&&G.q.title,move:G.move&&{at:G.move.at,hand:G.move.hand},act:G.act,pl:G.pl.map(p=>({nm:p.nm,coins:p.coins,camels:p.camels,vz:p.vz,el:p.el,dj:p.dj,res:p.res.length,fk:p.fk})),log:G.log.slice(0,5).map(l=>l.t)})}
 QH.ruya=d=>{gainDjinn(P(d.p),d.k);G.djDisc.push(...d.top.filter(x=>x!==d.k))};
 
-// ---------- campaign twists: applied right after newGame(); the normal rules never change ----------
-function applyTwist(def){const tw=def&&def.twist&&def.twist.id,par=def&&def.twist&&def.twist.param;if(!tw)return;const boss=G.pl[1];
-  if(tw==='head-start')G.pl[0].coins+=par;
-  else if(tw==='boss-purse')boss.coins+=par;
-  else if(tw==='boss-goods'){for(let k=0;k<par&&G.rdeck.length;k++){const r=G.rdeck.shift();if(r==='fakir')boss.fk++;else boss.res.push(r)}refillMarket()}
-  else if(tw==='boss-djinn'){let i=G.djDeck.indexOf(par);if(i>=0)G.djDeck.splice(i,1);else{i=G.djRow.indexOf(par);if(i>=0){G.djRow.splice(i,1);refillDjinns()}}boss.dj.push(par)}
-  else if(tw==='short-road'){for(const p of G.pl)p.camels=Math.max(4,p.camels-par)}
-  else if(tw==='boss-favour')G.boss={seat:1,favour:par};
-  if(def.twist.coins)boss.coins+=def.twist.coins}

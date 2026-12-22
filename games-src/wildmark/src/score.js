@@ -110,17 +110,6 @@ function pvPairs() {
   return PV.memo.p;
 }
 function pvMarket() { return pvPairs().map(function (x) { return x && x.d; }); }
-// the two pairs worth arguing about: the most points now, and the one that is best counted together with next turn
-function pvOptions() {
-  var p = pvPairs(), b = pvBestCol(pvMarket()), l = -1, both = function (i) { return p[i].d + p[i].next.d; };
-  p.forEach(function (x, i) { if (x && i !== b && (l < 0 || both(i) > both(l))) l = i; });
-  return { p: p, best: b, other: l, grows: l >= 0 && p[l].next.d > p[b].next.d };
-}
-function pickHint() {
-  var o = pvOptions(); if (o.other < 0) return '';
-  var nm = function (i) { return WM.ANI_NAME[G.market.toks[i]] + (G.market.toks[o.best] === G.market.toks[o.other] ? ' with ' + WM.TER_NAME[G.market.tiles[i].t[0]].toLowerCase() : ''); }, a = o.p[o.best], z = o.p[o.other];
-  return 'Most now: ' + nm(o.best) + ', +' + a.d + '. ' + (o.grows ? 'More next turn: ' : 'Close: ') + nm(o.other) + '.';
-}
 function pvBestCol(v) { var b = -1; v.forEach(function (x, i) { if (x != null && (b < 0 || x > v[b])) b = i; }); return b; }
 // ---- the turn verdict: remembered at the pick, told after the animal step
 function pvTurnStart(m) {

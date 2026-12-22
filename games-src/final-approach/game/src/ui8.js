@@ -3,6 +3,7 @@
 function phPrompt() {
   if (!G) return '';
   if (UI.flash && UI.flash.until > Date.now()) return UI.flash.t;
+  { const c = ffLine(); if (c) return c; }
   if (G.result) return document.querySelector('#fx .endb') ? '' : endWords();   // the end banner already says it: say it once
   const v = actSeat(), pend = FA.pending(G), mine = typeof v === 'number' && v >= 0 && mayAct(v);
   if (G.phase === 'brief') return mine ? (G.ready[v] ? 'Waiting for your crewmate.' : (crewPlan(v) || 'Tap Roll to start.')) : 'Crew getting ready.';
@@ -14,7 +15,7 @@ function phPrompt() {
     if (p.h === 'wt') return me && v === 1 - p.d.a ? 'Pick one die to swap.' : 'Waiting for the hand-over.';
   }
   if (mine && G.turn === v && G.lad === 1) return UI.sel === -1 || UI.sel == null ? (G.slots['ax' + (1 - v)] ? 'Pick the die that levels it.' : 'Pick a die for the axis.') : 'Drop it on the glowing axis.';
-  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left!'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) return 'Save a die for Axis and Engines.'; return dieHint(v) || (UI.sel === -1 || UI.sel == null ? 'Drag a die onto a space.' : 'Drop it on a glowing space.'); }
+  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left!'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) return 'Save a die for ' + needNames(mi.need) + '.'; return dieHint(v) || (UI.sel === -1 || UI.sel == null ? 'Drag a die onto a space.' : 'Drop it on a glowing space.'); }
   if (v === 'all') return name(G.turn) + ' is placing.';
   return name(G.turn) + ' is placing...';
 }
@@ -89,10 +90,8 @@ function roundFx(r, info) {
 }
 // ---------- ghost finger: one hand shows the first move (die, then the space) while hints are on ----------
 // the ghost finger shows the move on the first round of a first flight (and on the guided flight), later only after the Hint button
-function hintsOn() { return !!G && !G.result && (!!(UI.prefs && UI.prefs.hints) || UI.mode === 'guided'); }   // the ghost finger is a Hint (Addendum 7)
+function hintsOn() { return !!G && !G.result && (!!(tutGame() && UI.ff && UI.ff.help) || !!(UI.prefs && UI.prefs.hints) || UI.mode === 'guided'); }   // the ghost finger is a Hint (Addendum 7)
 function ghostPlan() {
-  if (typeof tutOn === 'function' && tutOn()) return null;   // the tutorial kit shows its own finger
-  if (UI.fc && !UI.fc.ended) return null;   // the coached flight points with its own glow (part 14)
   const v = actSeat(); if (!hintsOn() || typeof v !== 'number' || v < 0 || !mayAct(v) || G.phase !== 'place' || G.pend || G.turn !== v || UI.dragging) return null;
   const key = G.sid + ':' + G.seed + ':' + G.round + ':' + Object.keys(G.slots).length + ':' + (UI.mode || '');
   if (UI.gk !== key) { UI.gk = key; UI.gm = null; try { const m = FA.AI.move(G, v, 'normal', { noMC: true }); if (m && m.t === 'place' && typeof m.d === 'number') UI.gm = m; } catch (e) { } }
@@ -138,7 +137,7 @@ function drawGhost() {
 // ---------- post-render hook (called at the end of render) ----------
 function phPost() {
   const R = document.documentElement.classList; if (!G) return;
-  fxLayer(); drawGhost();
+  fxLayer(); drawGhost(); ffRing();
   const ac = $('#acts'), si = $('#selinfo');
   if (isPh() && ac && si) { const cof = si.querySelector('.cof'); if (cof) ac.insertBefore(cof, ac.firstChild); }
   if (GX && (GX.open === 'crewd' || GX.open === 'logd')) { try { renderDrawers(); } catch (e) { } }
@@ -191,7 +190,7 @@ function tbShow(title, sub, cls, ms) {
 function tbHide() { clearTimeout(TB.t); clearTimeout(TB.t2); const e = $('#fx .tbn'); if (e) e.classList.add('out'); }
 const tbHuman = s => !G.ai[s] && mayAct(s);
 function tbTurn(delay) {
-  clearTimeout(TB.t2); if (UI.fc && !UI.fc.ended) return;   // the coach speaks in Learn to play
+  clearTimeout(TB.t2);
   if (!G || G.result || !UI.started || G.phase !== 'place' || G.pend) return;
   const s = G.turn, key = G.round + '|' + s + '|' + Object.keys(G.slots).length;
   if (key === TB.key) return; TB.key = key;
@@ -199,7 +198,7 @@ function tbTurn(delay) {
   TB.t2 = setTimeout(() => {
     if (!G || G.result || G.phase !== 'place' || G.pend || G.turn !== s) return;
     if (document.querySelector('.gxh-bub,.fa-coach')) { TB.key = ''; return; }
-    if (mine) tbShow(hot ? name(s) + "'s turn" : 'Your turn', phPrompt(), 'me', 1700);
+    if (mine) tbShow(hot ? name(s) + "'s turn" : 'Your turn', tutGame() ? '' : phPrompt(), 'me', 1700);
     else tbShow(name(s) + "'s turn", 'Tap to speed up', 'rv', 0);
   }, delay || 0);
 }
@@ -207,7 +206,6 @@ function tbTurn(delay) {
 // called by commit (ui3.js) after every applied move
 function tbAfter(seat, m) {
   if (G.result) { tbHide(); return; }
-  if (UI.fc && !UI.fc.ended) return;   // Learn to play: the coach is the one voice
   if (G.ai[seat] && m && m.t === 'place') { UI.chip = null; clearTimeout(UI.chipT); document.querySelectorAll('#pz .rchip').forEach(e => e.remove());   // one message at a time
     tbShow(name(seat) + ' used ' + slotName(m.to), UI.lastWhy || '', 'cap', 4500); tbTurn(4600); }   // readable: 4 s + 1 s per 10 words
   else tbTurn(0);
@@ -215,7 +213,7 @@ function tbAfter(seat, m) {
 // tap anywhere on the board while the computer is thinking: it moves now
 document.addEventListener('pointerdown', e => {
   try {
-    if (!G || !UI.started || G.result || UI.mode === 'net' || !e.target.closest || !e.target.closest('#bd') || tutOn()) return;
+    if (!G || !UI.started || G.result || UI.mode === 'net' || !e.target.closest || !e.target.closest('#bd')) return;
     if (!FA.pending(G).some(s => G.ai[s]) || !UI.tm) return;
     const a = AIDELAY; AIDELAY = 60; try { schedule(); } finally { AIDELAY = a; }
   } catch (er) { }
