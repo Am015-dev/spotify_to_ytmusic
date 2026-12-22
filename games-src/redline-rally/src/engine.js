@@ -156,10 +156,13 @@ function fullGame(o) {
   var G = { v: 1, full: isFull(o), track: id, laps: Math.max(1, (o.laps || def.laps || 2) + (fx.laps || 0)), rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, cars: [], round: 1, phase: 'plan', pend: null, order: [], ri: 0, adr: [], tick: tot, over: false, rank: [], finN: 0,
     diff: o.diff || 'normal', hot: humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: o.legTop | 0, got: {} };
   var di = []; for (i = 0; i < DRIVERS.length; i++) di.push(i); shuffle(G, di);
+  var rv = o.rival;   /* a journey race: this driver is in it, as car 1, and drives at his own level */
+  if (rv) { var rd = DRIVERS.findIndex(function (d) { return d.id === rv.drv; }); di.splice(di.indexOf(rd), 1); di.splice(1, 0, rd); }
   for (i = 0; i < tot; i++) {
     var row = ch ? ch.rows[i] : null, L = i >= n, dr = row ? DRIVERS.filter(function (d) { return d.id === row.drv; })[0] : DRIVERS[i < humans ? i : di[i % 6]];
     G.cars.push({ i: i, col: i, upg: row ? row.upg.slice() : [], sup: [], xh: 0, name: L ? LEGEND_NAMES[i - n] : dr.name, drv: L ? 'legend' + (i - n) : dr.id, human: i < humans, legend: L, deck: [], hand: [], disc: [], played: [], play: [], eng: ENGINE0, gear: 1, pos: 0, plan: null, tie: 0, stats: { heat: 0, spins: 0, slips: 0, boosts: 0, spon: 0 } });
   }
+  if (rv) G.cars[1].lvl = rv.lvl;
   /* grid: pole first. A season lines up by points, everything else by lot */
   var grid = ch && ch.race > 0 ? seasonTable(ch).map(function (r) { return r.i; }) : shuffle(G, G.cars.map(function (c) { return c.i; })), front = def.behind ? -1 : Math.ceil(tot / 2) - 1;
   grid.forEach(function (ci, q) { G.cars[ci].pos = front - Math.floor(q / 2); G.cars[ci].tie = q; G.cars[ci].spot = q % 2; }); G.grid = grid;

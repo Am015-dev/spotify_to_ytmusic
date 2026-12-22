@@ -1,7 +1,7 @@
 /* Gloamwar map view: a woodcut-and-ink map on aged parchment (SVG). Static layer drawn once; tokens and highlights redrawn on render.
    Pan with one finger, pinch or wheel to zoom, tap a region or a token. MV.render(G, hl) ; MV.focus(rid) ; MV.onTap = fn(kind, rid). */
 var MV = { k: 0.4, tx: 0, ty: 0, minK: 0.3, maxK: 2.6, onTap: null, hl: null, keep: {}, target: null };
-var OWN = { D: '#4f6f9e', G: '#9a4034', N: '#b3a47c' }, OWNS = { D: '#22304e', G: '#3a120c' };   // side colours: Empire lapis edged purple, Night Court deep red edged black, neutral muted
+var OWN = { D: '#2456b8', G: '#b0201c', N: '#fff' };   // side colours: Empire lapis edged purple, Night Court deep red edged black, neutral muted
 var SVGNS = 'http://www.w3.org/2000/svg';
 var KILN = [872, 958];
 var ROAD_PTS = null;
@@ -30,45 +30,19 @@ function polyD(p) { return 'M' + p.map(function (q) { return q[0] + ',' + q[1]; 
 var TINT = { gr: '#86b86c', df: '#6fb8ab', au: '#a993cc', hl: '#c4d77c', va: '#ecc865', pt: '#c45a52', cv: '#a07cc4', sh: '#e8935a' };
 var SIDECOL = { D: '#1f4f9a', G: '#8e1b1b' };
 var LAND = '#cfc49a', SEA = '#2a5468';
-function mapStatic() {
+function mapStatic() {   // the printed borders, places and names; the drawn land lies under it (land.js)
   var h = [];
-  h.push('<defs>');
-  h.push('<pattern id="tex" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#000" opacity=".10"/><circle cx="10" cy="9" r="0.9" fill="#fff" opacity=".10"/><circle cx="6" cy="12" r="0.7" fill="#000" opacity=".08"/></pattern>');
-  h.push('<pattern id="waves" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0,9 q5,-5 10,0 t10,0" fill="none" stroke="#9cc2dc" stroke-width="1.2" opacity=".22"/></pattern>');
-  if (window.GWIMG) h.push('<pattern id="terr" width="400" height="400" patternUnits="userSpaceOnUse"><image href="' + GWIMG.terrain + '" width="400" height="400"/></pattern>');
-  h.push('<radialGradient id="gD" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#5b84d6"/><stop offset=".6" stop-color="#1f4f9a"/><stop offset="1" stop-color="#2a0d38"/></radialGradient><radialGradient id="gG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#d4473f"/><stop offset=".6" stop-color="#8e1b1b"/><stop offset="1" stop-color="#1a0406"/></radialGradient><radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0f05" stop-opacity=".55"/></radialGradient>');
-  h.push('<clipPath id="land"><path d="' + polyD(COAST) + '"/></clipPath>');
-  h.push('</defs>');
-  h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="' + SEA + '"/><rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#waves)"/>');
-  h.push('<path d="' + polyD(COAST) + '" fill="none" stroke="#9cc2dc" stroke-width="22" opacity=".18" stroke-linejoin="round"/>');
-  h.push('<g clip-path="url(#land)" id="cells">');
-  REGIONS.forEach(function (r) { h.push('<path class="rg" data-tap="r:' + r.id + '" id="rg-' + r.id + '" d="' + polyD(r.poly) + '" fill="' + (r.nat ? TINT[r.nat] : LAND) + '" stroke="#14100c" stroke-width="1.6" stroke-opacity=".55"/>'); });
-  h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#tex)" pointer-events="none"/>');
-  if (window.GWIMG) h.push('<rect class="terr" width="' + MAPW + '" height="' + MAPH + '" fill="url(#terr)" pointer-events="none" style="mix-blend-mode:multiply" opacity=".78"/>');
+  h.push('<defs><radialGradient id="gD" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#5b84d6"/><stop offset=".6" stop-color="#1f4f9a"/><stop offset="1" stop-color="#2a0d38"/></radialGradient><radialGradient id="gG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#d4473f"/><stop offset=".6" stop-color="#8e1b1b"/><stop offset="1" stop-color="#1a0406"/></radialGradient>');
+  h.push('<clipPath id="land-c"><path d="' + polyD(COAST) + '"/></clipPath>' + REGIONS.map(function (r) { return r.nat ? '<clipPath id="cp-' + r.id + '"><path d="' + polyD(r.poly) + '"/></clipPath>' : ''; }).join('') + '</defs>');
+  h.push('<g clip-path="url(#land-c)" id="cells">');
+  REGIONS.forEach(function (r) { h.push('<path class="rg" data-tap="r:' + r.id + '" id="rg-' + r.id + '" d="' + polyD(r.poly) + '" fill="#fff"/>' + (r.nat ? '<path class="rgb" id="ow-' + r.id + '" clip-path="url(#cp-' + r.id + ')"/>' : '')); });
   h.push('</g>');
-  var LKP = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .011' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .17 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23p)'/%3E%3C/svg%3E";   // painted-paper grain (look.css), one cached tile
-  h.push('<pattern id="lkpaper" width="600" height="600" patternUnits="userSpaceOnUse"><image href="' + LKP + '" width="600" height="600"/></pattern>');
-  h.push('<rect class="lkpaper" width="' + MAPW + '" height="' + MAPH + '" fill="url(#lkpaper)" pointer-events="none" style="mix-blend-mode:multiply" opacity=".6"/>');
-  LAKES.forEach(function (l) { h.push('<path d="' + polyD(l) + '" fill="' + SEA + '" stroke="#0d0a07" stroke-width="3"/><path d="' + polyD(l) + '" fill="url(#waves)"/>'); });
-  // nation borders: thick dark line where the nation changes
-  var seen = {};
-  REGIONS.forEach(function (r) {
-    for (var i = 0; i < r.poly.length; i++) {
-      var a = r.poly[i], b = r.poly[(i + 1) % r.poly.length], key = [a, b].map(String).sort().join('|'); if (seen[key]) { var o = seen[key]; if (o.nat !== r.nat) h.push('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#2a1a0c" stroke-width="3.4" stroke-opacity=".85" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/>'); continue; }
-      seen[key] = r;
-    }
-  });
-  h.push('<path d="' + polyD(COAST) + '" fill="none" stroke="#2a1a0c" stroke-width="4" stroke-linejoin="round" pointer-events="none"/>');
-  h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#vig)" pointer-events="none"/>');
-  RIVERS.forEach(function (rv) { var d = smoothPath(rv.pts); h.push('<path class="ico-river" d="' + d + '" fill="none" stroke="#0d0a07" stroke-width="8" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/><path d="' + d + '" fill="none" stroke="#6fb0dc" stroke-width="4.4" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/>'); });
-  // mountain walls: impassable
-  MOUNTAINS.forEach(function (m) { for (var i = 1; i < m.pts.length; i++) { var a = m.pts[i - 1], b = m.pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 22)); for (var j = 0; j <= n; j++) { var t = j / n; h.push(peak(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 30)); } } });
   // the Ashen Road: 5 numbered steps to the Kiln
   ROAD_PTS = roadPts();
   h.push('<path d="' + smoothPath([[REG.blackgate.x, REG.blackgate.y]].concat(ROAD_PTS)) + '" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round" pointer-events="none"/>');
   h.push('<path d="' + smoothPath([[REG.wraithpass.x, REG.wraithpass.y], ROAD_PTS[1], ROAD_PTS[2]]) + '" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round" pointer-events="none"/>');
   ROAD_PTS.forEach(function (p, i) { if (i < ROAD_PTS.length - 1) h.push('<g class="ico-road" data-tap="k:road" pointer-events="all"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#1a1410" stroke="#ffcf5a" stroke-width="3"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#ffcf5a" font-family="Arial, sans-serif" pointer-events="none">' + (i + 1) + '</text></g>'); });
-  h.push('<g class="ico-kiln" data-tap="k:kiln" pointer-events="all"><circle cx="' + KILN[0] + '" cy="' + KILN[1] + '" r="40" fill="#1a1410" stroke="#ff7a1a" stroke-width="5"/>' + icoPath('volcano', KILN[0], KILN[1], 56, '#ff7a1a', ' pointer-events="none"') + '</g>');
+  h.push('<g class="ico-kiln" data-tap="k:kiln" pointer-events="all"><circle cx="' + KILN[0] + '" cy="' + KILN[1] + '" r="40" fill="#000" fill-opacity="0"/></g>');   // the burning mountain itself is drawn in land.js
   // settlement plates (drawn in MV.render: their colour follows who holds them)
   REGIONS.forEach(function (r) { if (r.set) h.push('<g id="ban-' + r.id + '"></g>'); });
   // labels: small, high-contrast; minor ones only when zoomed in
@@ -127,12 +101,20 @@ function companySvg(G, viewer) {
   s += '<circle class="tokring" r="40" opacity="0"/></g></g>';
   return s;
 }
-MV.paint = function (G) {   // ownership: controlled regions take their side colour, neutral regions stay muted
+MV.way = function (G) {   // the relic's way: gold studs from where it stands to the nearer gate of the Furnace Road
+  if (!G.F || G.F.road >= 0 || !REG[G.F.loc]) return ''; var r = G.F.loc, pts = [], n = 0; while (r && n++ < 30) { pts.push([REG[r].x, REG[r].y + 6]); if (!gateDist(r)) break; r = (REG[r].adj || []).filter(function (x) { return gateDist(x) < gateDist(r); })[0]; }
+  if (pts.length < 2) return ''; var d = smoothPath(pts); return '<g class="rway" pointer-events="none"><path d="' + d + '" fill="none" stroke="#3a2008" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 17" opacity=".7"/><path d="' + d + '" fill="none" stroke="#ffd24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 17"/></g>';
+};
+MV.edges = function () {   // which region lies behind each side of an outline
+  var by = {}, out = {}; REGIONS.forEach(function (r) { r.poly.forEach(function (a, i) { var b = r.poly[(i + 1) % r.poly.length], k = [a, b].map(String).sort().join('|'); if (String(a) !== String(b)) (by[k] = by[k] || []).push(r.id); }); });
+  REGIONS.forEach(function (r) { out[r.id] = r.poly.map(function (a, i) { var b = r.poly[(i + 1) % r.poly.length], n = (by[[a, b].map(String).sort().join('|')] || []).filter(function (x) { return x !== r.id; })[0]; return { d: 'M' + a + 'L' + b, n: n || null }; }); }); return out;
+};
+MV.paint = function (G) {   // who holds a land: a thin wash of his colour and a broad painted edge where his land ends
+  if (!MV._ed) MV._ed = MV.edges(); var own = {}; REGIONS.forEach(function (r) { var c = r.nat ? controller(G, r.id) : null; own[r.id] = c === 'D' || c === 'G' ? c : 'N'; });
   REGIONS.forEach(function (r) {
-    var el = document.getElementById('rg-' + r.id); if (!el) return;
-    var c = r.nat ? controller(G, r.id) : null, k = c === 'D' || c === 'G' ? c : 'N';
-    if (el.getAttribute('data-own') === k) return; el.setAttribute('data-own', k);
-    el.style.fill = OWN[k]; el.style.stroke = k === 'N' ? '' : OWNS[k]; el.style.strokeWidth = k === 'N' ? '' : '3px';
+    var el = document.getElementById('rg-' + r.id), w = document.getElementById('ow-' + r.id), k = own[r.id]; if (!el) return;
+    if (el.getAttribute('data-own') !== k) { el.setAttribute('data-own', k); el.style.fill = OWN[k]; el.style.fillOpacity = k === 'N' ? 0 : .15; }
+    if (!w) return; var d = k === 'N' ? '' : MV._ed[r.id].filter(function (e) { return !e.n || own[e.n] !== k; }).map(function (e) { return e.d; }).join(''); if (w._d !== d) { w._d = d; w.setAttribute('d', d); w.style.stroke = OWN[k]; }
   });
 };
 /* target: pulses on the map and every region not in rel (the step's target, the selected army, its legal destinations) is dimmed */
@@ -156,8 +138,9 @@ MV.render = function (G, hl, viewer) {
   REGIONS.forEach(function (r) {
     if (!r.set) return; var b = document.getElementById('ban-' + r.id); if (!b) return; var c = setPos(r), own = r.nat ? controller(G, r.id) : 'N', key = own;
     if (b.getAttribute('data-k') === key) return; b.setAttribute('data-k', key);
-    b.setAttribute('class', 'ico-' + r.set); b.setAttribute('data-tap', 's:' + r.id); b.innerHTML = plateSvg(r.set, c[0], c[1], own === 'N' ? '#4b4b4b' : SIDECOL[own]);
+    b.setAttribute('class', 'ico-' + r.set); b.setAttribute('data-tap', 's:' + r.id); b.innerHTML = plateSvg(r.set, c[0], c[1], own === 'N' ? '#4b4b4b' : SIDECOL[own], r);
   });
+  s.push(MV.way(G));
   Object.keys(G.A).forEach(function (rid) { var a = G.A[rid], sd = armySide(a); if (sd && units(a) + leaders(a) > 0) s.push(tokenSvg(G, rid, sd, a, false)); });
   Object.keys(G.IN).forEach(function (rid) { var a = G.IN[rid]; if (a && units(a)) s.push(tokenSvg(G, rid, armySide(a), a, true)); });
   var byR = {}; Object.keys(G.C).forEach(function (c) { var l = G.C[c]; if (REG[l] && c !== 'wretch') (byR[l] = byR[l] || []).push(c); });
@@ -312,8 +295,8 @@ MV.focus = function (rid, k, smooth) {
 MV.zoomBy = function (f) { var b = document.getElementById('board'), cx = b.clientWidth / 2, cy = b.clientHeight / 2, k = Math.max(MV.minK, Math.min(MV.maxK, MV.k * f)); MV.tx = cx - (cx - MV.tx) * k / MV.k; MV.ty = cy - (cy - MV.ty) * k / MV.k; MV.k = k; MV.clamp(); MV.apply(); };
 MV.seen = function (rid) { var b = document.getElementById('board'); if (!b || !REG[rid]) return true; var p = REG[rid], x = p.x * MV.k + MV.tx, y = p.y * MV.k + MV.ty; return x > 30 && y > 30 && x < b.clientWidth - 30 && y < b.clientHeight - 30; };
 MV.draw = function () {   // the printed board; called again when it is laid the other way round
-  var m = document.getElementById('map'); m.innerHTML = '<svg xmlns="' + SVGNS + '" width="' + MAPW + '" height="' + MAPH + '" viewBox="0 0 ' + MAPW + ' ' + MAPH + '">' + mapStatic() + '<path id="flash" class="rgflash" d=""/><g id="nbp"></g><path id="selp" class="rgsel" d=""/><path id="pulse" class="rgpulse" d=""/><g id="dyn"></g></svg>';
-  m.style.width = MAPW + 'px'; m.style.height = MAPH + 'px'; MV._lk = 0;
+  var m = document.getElementById('map'); m.innerHTML = '<svg xmlns="' + SVGNS + '" width="' + MAPW + '" height="' + MAPH + '" viewBox="0 0 ' + MAPW + ' ' + MAPH + '">' + mapStatic() + '<path id="flash" class="rgflash" d=""/><g id="nbp"></g><path id="selp" class="rgsel" d=""/><path id="pulse" class="rgpulse" d=""/><g id="dyn"></g></svg>' + LANDART.svg();
+  MV._ed = null; m.style.width = MAPW + 'px'; m.style.height = MAPH + 'px'; LANDART.flat(m); MV._lk = 0;
 };
 MV.init = function () {
   MV.draw();
