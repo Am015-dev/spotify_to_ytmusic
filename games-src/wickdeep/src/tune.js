@@ -5,6 +5,12 @@
   'use strict';
   var D = g.WDD;
   D.lvOf = function (id) { var s = D.SCEN[id]; return !s ? 1 : s.act === 1 ? (id === 4 || id === 5 || id === 25 ? 2 : 1) : s.act === 2 ? 3 : s.act === 3 ? 4 : s.act === 4 ? 6 : 1; };   // the party level it is meant for
+  // Parties with the Bellringer won 10 to 25 points more often than the others: on Normal one more foe comes for them (all 11 parties measured, 55 to 58 %
+  // for the computer heroes). Not where one foe tips the fight (7, 10, 14), not in the first adventure, not in the Old Well, which has its own numbers.
+  D.extra = function (id, party, diff) {
+    var x = (D.TUNE[id] || {}).x, more = !diff && id < 200 && [1, 7, 10, 14].indexOf(id) < 0 && party.some(function (h) { return h.cls === 'ringer'; });
+    return more && x ? x.map(function (n) { return n + 1; }) : x;
+  };
   D.TUNE = {
     1: { h: [0.9, 1, 0.82], hd: [1.14, 1.1, 0.9], x: [1, 5, 7] },
     2: { h: [1, 1.15, 1.15], hd: [1.45, 0.9, 0.98], x: [2, 4, 5] },

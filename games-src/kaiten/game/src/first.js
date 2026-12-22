@@ -14,7 +14,7 @@ const RULES = {
   1: [{ k: 'take', of: ['squid', 'salmon'], text: 'Take any dish. Most points wins, and nigiri score at once.' }, { k: 'pair', of: ['tempura'], text: 'Two Crispy Prawns score 5. A single one scores nothing.' }],
   2: [{ k: 'fish', of: ['sashimi'], text: 'Three Fish Slices score 10. One or two score nothing.' }, { k: 'bun', of: ['dumpling'], text: 'Steam Buns grow: 1, 3, 6, 10, then 15 points.' }],
   3: [{ k: 'roll', of: ['roll3', 'roll2', 'roll1'], text: 'Most rolls on a tray scores 6. Second most scores 3.' }, { k: 'paste', of: ['wasabi'], text: 'Fire Paste triples the next nigiri you take after it.' }],
-  4: [{ k: 'custard', of: ['pudding'], text: 'Custard counts after round three: most cups +6, fewest \u22126.' }, { k: 'sticks', of: ['chop'], text: 'Twin Sticks: on a later turn you take two dishes.' }]
+  4: [{ k: 'custard', of: ['pudding'], text: 'Custard counts after round three: most +6, fewest \u22126.' }, { k: 'sticks', of: ['chop'], text: 'Twin Sticks: on a later turn you take two dishes.' }]
 };
 const NEXT = { 1: 'Fish Slices and Steam Buns. The more you collect, the more they pay.', 2: 'the roll race and Fire Paste. Now you also watch your rival\u2019s tray.', 3: 'the full game: three rounds, two rivals, Custard Cups and Twin Sticks.' };
 const WORD = { maki: 'the roll race', tempura: 'prawn pairs', sashimi: 'Fish Slices', dumpling: 'Steam Buns', nigiri: 'nigiri', wasabi: 'Fire Paste' };
@@ -66,7 +66,7 @@ function reasons(G) {
   if (n.sashimi && !sticks && 3 - c.sashimi % 3 > left) add('late', 'Too late for fish: you need ' + (3 - c.sashimi % 3) + ', with ' + some(left, 'turn') + ' left.');
   if (n.pudding) { const cup = G.players.map(p => p.pud.length + KK.tableCounts(p.table).pudding), o = Math.max(...cup.slice(1)); if (cup[0] <= o) add('cup', 'Custard: you have ' + cup[0] + ', the most is ' + o + '. The most scores 6.'); }
   let best = null; me.hand.forEach(id => { const v = gain(G, [id]); if (v > 0 && (!best || v > best.v)) best = { v, k: KK.cardKey(id) }; });
-  if (best) add('now', shown(best.k) + ': ' + some(best.v, 'point') + ' at once. Nothing here scores more.', best.k);
+  if (best) add('now', shown(best.k) + ': ' + some(best.v, 'point') + ' at once.', best.k);
   add('leave', 'What you leave in this hand, ' + R + ' can take next.');
   const a = total(G, 0), b = Math.max(...G.players.slice(1).map((p, i) => total(G, i + 1)));
   add('sum', (a === b ? 'Level at ' + a : (a > b ? 'You lead ' : 'You trail ') + a + ' to ' + b) + ', with ' + some(left, 'turn') + ' left.');

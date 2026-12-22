@@ -337,7 +337,7 @@ function actModel(v) {
       if (A.mode === 'free') M.p = 'Talk about the jobs, take yours, then tap Done.';
       else if (A.mode === 'hardfirst') M.p = 'Take the hardest job first.';
       else if (A.mode === 'split') M.p = 'Share the jobs fairly.';
-      else M.p = G.players[act] && G.players[act].helper ? 'Tap a job for the drone.' : 'Tap a job to read it.';
+      else M.p = G.players[act] && G.players[act].helper ? 'Tap a job for the drone.' : mv.some(m => m.t === 'pass') ? 'Tap a job to read it, or pass.' : 'Tap a job to read it.';
       if (mv.some(m => m.t === 'pass')) btn('Pass', 'pass', { cls: 'alt' });
       if (mv.some(m => m.t === 'done')) btn('Done', 'done', { cls: 'go' });
       return M;
