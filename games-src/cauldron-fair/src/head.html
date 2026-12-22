@@ -460,10 +460,7 @@ html.pulling #acts .btn.stopb{opacity:.6}
 .tok{appearance:none;flex:1 1 0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:2px solid transparent;border-radius:10px;cursor:pointer;padding:2px}
 .tok:not([disabled]):hover{background:rgba(242,184,30,.15)}
 .tok.on{border-color:var(--gold);background:#fff0b8}
-.sug{position:relative;box-shadow:0 0 0 3px #ffd24a,0 0 14px 4px rgba(255,210,74,.75)!important;animation:sugP 1.3s ease-in-out infinite}
-.sug::after{content:'best';position:absolute;top:-9px;right:-6px;background:#e0a020;color:#fff;font:900 11px/16px sans-serif;padding:0 5px;border-radius:8px;pointer-events:none;z-index:2}
-.tok.sug::after{content:'buy';right:-2px}.tok.on.sug::after{content:none}
-@keyframes sugP{50%{box-shadow:0 0 0 3px #ffe680,0 0 20px 6px rgba(255,210,74,.9)}}
+.sug{position:relative}   /* the move the bulb would name; not shown before the player asks */
 .tok[disabled]{opacity:.32;filter:grayscale(.7);cursor:default}
 .tok .pc{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:900}
 .shopfoot{display:flex;align-items:center;gap:8px;width:100%}
@@ -540,7 +537,6 @@ html.ph .gx-bar{gap:6px;padding-left:8px;padding-right:8px}
 .rtiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .rt{min-height:44px;min-width:56px;padding:4px 10px;border-radius:12px;border:2px solid rgba(58,36,56,.3);background:#fff;font-weight:800;display:inline-flex;align-items:center;gap:3px;position:relative}
 .rt.on{border-color:var(--gold);background:#ffe9a8;box-shadow:0 0 0 2px var(--gold)}
-.rt.sug::after{content:"best";position:absolute;top:-8px;right:-4px;font-size:10px;background:#f0a020;color:#fff;border-radius:6px;padding:0 4px}
 .shopfoot .btn.go.confirm{flex:1 1 0;min-width:0;min-height:56px;font-size:18px;padding-left:8px;padding-right:8px}
 
 /* ===== part 9: the day end on the table (tally, market stall, ruby board), fortune chip, long-press bubble ===== */

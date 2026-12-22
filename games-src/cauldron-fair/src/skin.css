@@ -429,3 +429,12 @@ html:not(.px) #bd.rivalpot #cpot{filter:hue-rotate(170deg)}
 .tb.past{opacity:.4}.tb.here{background:#dff3ff;border-color:#fff;outline:2px solid #ffd75a}.tb.lit{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a}
 .dec .tubes,#qbox .tubes{margin:4px auto 8px}
 html:not(.ph) .tb{height:44px}html:not(.ph) .tb b{font-size:20px}html:not(.ph) .tb svg,html:not(.ph) .tb img{width:28px;height:28px}
+/* publish round, 22 Dec: the name on the laptop title is a title; the whole lesson list shows; round ring on the story map; no orange corners behind painted buttons */
+@media (min-width:1024px){html:not(.ph) #start .logo,html:not(.ph) #start .logo>span:last-child{font-size:4.2rem}html:not(.ph) #start .logo .ic{width:76px;height:76px}html:not(.ph) #start .tag{font-size:1.5rem}}
+.gxst-docked.gxst-picker .gxst-list{max-height:calc(100dvh - 170px)}
+.gxc-node.next .gxc-disc{border-radius:50%}
+.rsfoot .btn.go:not(.off),#acts .btn.hurryb,#acts .btn.backb{background-clip:content-box!important}
+/* laptop: a question is a card beside the pot, not a form across the whole dock; the pot keeps its size */
+@media (min-width:1200px){html:not(.ph) #qbox:not([hidden]){position:fixed;right:24px;top:176px;width:clamp(300px,23vw,480px);max-height:calc(100vh - 380px);overflow:auto;z-index:40;padding:16px;gap:12px;background:#f3e2bd;border:4px solid #6b3a1e;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+html:not(.ph) #qbox .opts.g2{grid-template-columns:1fr}html body:not(.x) #qbox .opts .btn{white-space:normal;text-align:left}}
+@media (min-width:1024px){.stg .dsheet{width:min(100%,860px);box-sizing:border-box;margin-inline:auto}}

@@ -11,10 +11,11 @@ Play starts the full game against one rival with the published set-up. First gam
   end trigger, last turns, both score examples, one support per project: the same. Missing was the drawn start player (I always began): built. The glossary of
   card effects is not in that file and was not compared.
 
+Evening of 22 Dec: played to the end three times, faults fixed and what is left: REVIEWS/publish/wildhaven.md.
+
 ## Not done
-- The starting hand is still marked for me ("Marked: ... can move in first"). It is a hint nobody asked for (3.12); "Choose my own" is beside it.
 - Discarding at a break still takes two taps a card (read it, then discard it).
-- The title is an old sepia landscape without an animal (4.12b); owner art slots bg-title and bg-title-tall are empty.
+- Owner art slots bg-title and bg-title-tall are empty; until then the title shows three animal cards.
 - 1366x768: the shared board scrolls in its own frame, it does not fit at once.
 - The phone map changes its size between picking a card and carrying it out (4.6b).
 - Map layouts and the order of the left-edge bonuses are ours (rules-notes.md); snake tokens stay UNVERIFIED.

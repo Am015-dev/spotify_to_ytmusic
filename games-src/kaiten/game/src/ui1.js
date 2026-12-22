@@ -116,6 +116,7 @@ function groupsOf(s, tab, sc) {
   if (c.wasabiUnused) mk('wasabi', { type: 'wasabi', n: c.wasabiUnused, pts: 0, hint: 'next ×3', cls: 'wait', pulse: true, tip: c.wasabiUnused + ' Fire Paste waiting. Your next nigiri scores triple.' });
   if (c.chop) mk('chop', { type: 'chop', n: c.chop, pts: 0, hint: 'take 2', cls: 'ok', tip: 'Twin Sticks: later, take two dishes in one turn.' });
   const pud = t.filter(e => tkey(e.id) === 'pudding').length;
+  if (UI.fz && UI.fz.roundEnd) for (const g of out) if (!g.pts) { g.hint = '+0'; g.cls = 'wait'; g.pulse = false; }   // the count: what is not finished scores nothing (short tags, so the whole tray fits)
   return { list: out, pudNow: pud };
 }
 function seatScoreInfo(tab) {
