@@ -7,8 +7,8 @@ function storyIdx(){if(!G)return -1;for(let i=0;i<UI.beats.length;i++)if(UI.beat
 function storyActive(){return storyIdx()>=0}
 function withView(fn){return withState(T.show,fn)}
 function dayReset(done){T.tok++;Object.assign(T,{done:done||0,cur:null,n:0,busy:false,show:null,say:null,at:null,ring:null,skip:false,ask:null,night:0});const f=$('#fly');if(f)f.innerHTML='';const w=T.wake;T.wake=null;if(w)w();const p=T.poke;T.poke=null;if(p)p()}
-// a rest: ends by itself, or at a tap (a tap hurries). In "wait for my tap" long rests end only at a tap.
-function rest(ms,long){if(!ANIM||T.skip||UI.sim)return Promise.resolve();return new Promise(r=>{let t=0;const end=()=>{clearTimeout(t);T.wake=null;T.wait=false;paintSay();r()};T.wake=end;if(long&&UI.pace==='tap'&&!allAI()){T.wait=true;paintSay()}else t=setTimeout(end,ms*PACE[UI.pace]/(UI.speed||1))})}
+// a rest: ends by itself, or at a tap (a tap hurries). In "wait for my tap" long rests end only at a tap; a card (long 2) always waits.
+function rest(ms,long){if(!ANIM||T.skip||UI.sim)return Promise.resolve();return new Promise(r=>{let t=0;const end=()=>{clearTimeout(t);T.wake=null;T.wait=false;paintSay();r()};T.wake=end;if((long===2||long&&UI.pace==='tap')&&!allAI()){T.wait=true;paintSay()}else t=setTimeout(end,ms*PACE[UI.pace]/(UI.speed||1))})}
 const show=(s)=>{T.show=s;paint()};
 const say=o=>{T.say=o;paintSay();const l=$('#live');if(l&&o)l.textContent=[o.h,o.t].filter(Boolean).join('. ').replace(/<[^>]+>/g,'')};
 async function playDay(){if(T.busy||!G||UI.modal)return;T.busy=true;const tok=T.tok,old=()=>tok!==T.tok||!G;
@@ -21,12 +21,12 @@ async function playDay(){if(T.busy||!G||UI.modal)return;T.busy=true;const tok=T.
       if(!G.q){if(beatLines(k).some(l=>l.i>T.n))continue;T.done=b.id;continue}
       const sig=G.q.title+G.logN;T.show=null;T.skip=false;T.ask=humanQ();if(!T.ask)say({h:'Please wait',t:netOn()?`${netWho(G.q.who)} decides: ${plain(G.q.title)}`:'The castaways decide.'});else T.say=null;
       
-      paint();while(!old()&&G.q&&G.q.title+G.logN===sig)await new Promise(r=>T.poke=r);T.ask=null;if(old())return;paint()}
+      paint();if(T.ask&&G.q.opts.some(o=>qpos(o)!=null)){page('isle');paint()}while(!old()&&G.q&&G.q.title+G.logN===sig)await new Promise(r=>T.poke=r);T.ask=null;if(old())return;paint()}
   }catch(e){console.error(e)}finally{if(tok===T.tok){T.busy=false;T.show=null;T.say=null;T.at=null;T.ring=null;T.skip=false;T.night=0;clearDice();paint();schedule();if(G&&G.over)renderModal()}}}
 // ---------- opening of a scene ----------
 const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);if(p&&p.x&&id!=='dog')continue;const k=p?p.c!=null?'the '+P(p.c).nm:p.f?'Friday':'the '+pawnLabel(p).toLowerCase():'someone';n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
 const DOES={threat:'',hunt:'goes hunting',explore:'explores the jungle',camp:'tidies the camp',rest:'rests'};
-function doingWords(d,s){const many=workers(d.pw).includes(' and ');const v=(one,all)=>many?all:one;const w=workers(d.pw);switch(d.type){case 'hunt':return `${w} ${v('goes','go')} hunting.`;case 'explore':return `${w} ${v('explores','explore')} the jungle.`;case 'camp':return `${w} ${v('tidies','tidy')} the camp.`;case 'rest':return `${w} ${v('rests','rest')}.`;case 'threat':return `${w}: ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase()}.`;default:return `${w} ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase().replace(/^\w+/,x=>many?x:/ch$/.test(x)?x+'es':x+'s')}.`}}
+function doingWords(d,s){const many=workers(d.pw).includes(' and ');const v=(one,all)=>many?all:one;const w=workers(d.pw);switch(d.type){case 'hunt':return `${w} ${v('goes','go')} hunting.`;case 'explore':return `${w} ${v('explores','explore')} the jungle.`;case 'camp':return `${w} ${v('tidies','tidy')} the camp.`;case 'rest':return `${w} ${v('rests','rest')}.`;case 'threat':return `${w} ${v('deals','deal')} with ${withState(s,()=>jobName(d.type,d.tgt))}.`;default:return `${w} ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase().replace(/^\w+/,x=>many?x:/ch$/.test(x)?x+'es':x+'s')}.`}}
 // who did the job this card came from
 function actorN(i){for(let k=i;k>=0;k--){const x=UI.beats[k];if(x.kind==='act')return x.data.actor>=0?P(x.data.actor).nm:'Friday'}return 'Somebody'}
 const cardW=(ops,i)=>plain(opsText(ops)).replace(/the acting character|whoever does it/gi,actorN(i));
@@ -39,9 +39,9 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
   if(!quiet)show(prev);
   switch(k){
   case 'dawn':if(b.round>1){sfx('round');say({h:`Day ${b.round} of ${G.rounds}`,t:'A new morning.'});await rest(1100)}break;
-  case 'event':{const c=CARD[d.card];sfx('event');page('camp');T.ring='t1';paint();const th=c.th;
-    say({pic:'media/back-default.webp',h:`New card: ${d.late?c.ev.n:c.n}`,t:`Now: ${(plain(opsText(d.late?c.ev.ops:c.ev))||'nothing yet.').replace(/^./,x=>x.toLowerCase())}`,s:th?`It stays in camp. Left alone for two days: ${(plain(opsText(c.te))||'nothing.').replace(/^./,x=>x.toLowerCase())}`:''});await rest(3400,1);break}
-  case 'threat':{const c=CARD[d.card];sfx('bad');page('camp');T.ring='t0';paint();say({pic:'media/icon-act-threat.webp',h:`“${c.n}” strikes`,t:`Nobody dealt with it. ${plain(opsText(c.te))||'Nothing happens.'}`,c:'bad'});await rest(2400,1);break}
+  case 'event':{sfx('event');page('camp');T.ring='t1';paint();const w=withState(prev,()=>cardTold(d.card,d.late));
+    say({ev:1,pic:'media/icon-act-threat.webp',h:`New card: ${w.name}`,t:`Now: ${w.now}`,s:d.late?w.can:`We can: ${w.can}`,s3:w.leave?`If we leave it for 2 mornings: ${w.leave}`:''});await rest(3400,2);break}
+  case 'threat':{const c=CARD[d.card];sfx('bad');page('camp');T.ring='t0';paint();say({pic:'media/icon-act-threat.webp',h:`${c.n} strikes`,t:`Nobody dealt with it. ${sent(plain(opsText(c.te))||'nothing happens')}`,c:'bad',ev:1});await rest(2400,2);break}
   case 'go':sfx('click');say({h:'The day begins',t:'One job after the other.'});await rest(1000);break;
   case 'act':{const id=placeOfAct({type:d.type,tgt:d.tgt});page(placeArea(id));T.ring=id;paint();say({h:doingWords(d,prev),t:d.dice?'Not enough pawns to be sure: the dice decide.':'Enough pawns: no dice.'});
     sfx('place');await walk(d.pw,id);T.at={id,pw:d.pw};paint();if(!d.dice)await rest(700);else{await rest(300);await throwDice(d.dice,id,null)}break}

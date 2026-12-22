@@ -626,7 +626,7 @@ function playOneShot(p,id,c,tgt){const cb=G.cb;const s=p.i;
   const b=c.b||0;if(tgt==='p')cb.pb+=b;else{cb.mb+=b;if(b>0&&s!==cb.who&&s!==cb.help)note(cb.who,s,'boost')}cb.os.push({id,side:tgt});if(tgt==='p'&&tagged(id,'fire'))cb.fire=true;
   lg(s,`${p.nm} throws ${c.n}: +${b} for ${tgt==='p'?'the heroes':'the monsters'}.`);fx('shot',s);
   if(s!==cb.who||tgt==='m')reopen()}
-function revalidate(p){if(dn('free'))return;for(const e of p.eq)if(e.on&&e.cheat==null&&!reqOK(p,cd(e.id))){e.on=false;lg(p.i,`${p.nm} can no longer use ${cd(e.id).n}. It is carried instead.`)}fixBig(p)}
+function revalidate(p){if(dn('free')){fixBig(p);return}for(const e of p.eq)if(e.on&&e.cheat==null&&!reqOK(p,cd(e.id))){e.on=false;lg(p.i,`${p.nm} can no longer use ${cd(e.id).n}. It is carried instead.`)}fixBig(p)}
 function doSell(p,ids){let g=sellValue(p,ids);const half=isRace(p,'halfling')&&!p.halfT;if(half)p.halfT=true;
   ids.forEach(id=>{const e=p.eq.findIndex(x=>x.id===id);if(e>=0){const x=p.eq.splice(e,1)[0];if(x.cheat!=null)discard(x.cheat)}else p.hand.splice(p.hand.indexOf(id),1);discard(id)});
   const lv=Math.floor(g/sellMin());const got=gainLv(p,lv,'selling',false);p.soldT=true;fixBig(p);

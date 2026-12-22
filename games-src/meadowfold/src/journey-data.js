@@ -22,7 +22,7 @@ var JOURNEY = (function () {
       tip: 'Invite an animal on your first turn. Then build its home.' },
     { r: 0, name: 'Small Homes', tell: 'Pip\'s friends are small and want small homes. None of them needs more than 4 tokens.', after: 'The little ones settle in behind you.', neu: 'House rule: only animals with small homes, 4 tokens at most.', animals: SMALL, rivals: [PIP(-.2)], gold: 90, reward: 'back:clover',
       tip: 'Finish one card before you invite the next. Its last number is the big one.' },
-    { r: 0, name: 'Island Side', tell: 'The flood cut this meadow into islands. Pip knows every one of them.', after: 'Pip finds a dry way across.', neu: 'The other side of the board: water splits land into islands.', side: 'B', rivals: [PIP(.24)], gold: 95,
+    { r: 0, name: 'Island Side', tell: 'The flood cut this meadow into islands. Pip knows every one of them.', after: 'Pip finds a dry way across.', neu: 'Island side: each island is worth 5. Your empty valley is one island, so you both start with 5.', side: 'B', rivals: [PIP(.24)], gold: 95,
       tip: 'Use water to cut off corners. Each separate piece of land scores 5.' },
     { r: 0, name: 'The Long Brook', tell: 'The brook is gone and the meadow is thirsty. Lay one long river while Pip watches.', after: 'Water runs past the new doors again.', neu: 'A goal instead of winning. Only your river counts here.', need: { k: 'river', n: 5 }, win: false, rivals: [PIP(.1)], gold: 85,
       tip: 'Leave a line of empty hexes for water. Take a pocket with water every turn or two.' },

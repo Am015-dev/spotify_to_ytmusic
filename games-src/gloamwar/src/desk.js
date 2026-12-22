@@ -188,7 +188,7 @@ PH.say = function (old) {
     if (p.h === 'reveal') return 'The Watch saw the relic. Tap where it stands';
     if (p.h === 'damage') return 'Found! Who takes the ' + (p.d.dmg || 0) + ' corruption?';
     if (p.h === 'recruit') return 'Tap a lit city: ' + { r: 'a skutatos', e: 'a cataphract', l: 'a strategos' }[T2.recK] + ' joins there';
-    if (p.h === 'sep') return CHARS[T2.who].short + ' leaves the relic. Tap where to';
+    if (p.h === 'sep' && T2.who) return CHARS[T2.who].short + ' leaves the relic. Tap where to';
     if (p.h === 'charmove') return T2.cm ? 'Tap where ' + CHARS[T2.cm].short + ' goes' : 'Tap the hero who moves';
     if (p.h === 'nzmove') return T2.from ? 'Tap where the Wraith flies' : 'Tap a Wraith, then where it flies';
     if (p.h === 'amove' || p.h === 'lmove') return T2.from ? 'Tap where the army from ' + rn(T2.from) + ' marches' : p.d.n ? 'One more army may march with this die' : 'Tap the army that marches';
@@ -210,12 +210,12 @@ PH.say = function (old) {
 PH.why = function () {   // the line of reason: what my best aim is, or what the choice on the table costs
   if (!G || G.win || DIR.cur) return ''; var p = G.pend, tg = T2.tg || {};
   if (PH.pick) return PH.pick.o.y || '';
-  if (SIMPLE.pending || !T2.myTurn()) return '';
+  if (SIMPLE.pending || !T2.myTurn() || T2.auto()) return '';
   if (p && p.h === 'reveal') { var b = PH.good && PH.good[0], t = SIMPLE.track(), n = b ? PH.road(b) : 0; return 'It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen. The road counts how near it really is: gold keeps ' + n + ' of ' + t.n + ' steps, the others lose what they say.'; }
   if (p && p.h === 'damage') return 'At ' + (window.TAINT_MAX || 12) + ' corruption the war is lost. A fallen hero never comes back.';
   if (p && p.h === 'battle' && p.d.stage === 'cas') return 'A cataphract (gold crest) takes two hits: the first leaves him a skutatos, a foot soldier.';
   if (p && p.h === 'recruit') return 'One die raises 2 foot soldiers (skutatoi), or 1 armoured cataphract, or 2 strategoi.';
-  if (p && p.h === 'sep') return CHARS[T2.who].out + ' No hero returns to the relic.';
+  if (p && p.h === 'sep' && T2.who) return CHARS[T2.who].out + ' No hero returns to the relic.';
   if (p) return '';
   if (G.phase === 'company' && G.turn === 1 && !G.scn) return T2.me() === 'D' ? 'You are the Empire. Carry the relic to the Furnace, or take cities worth 4 points.' : 'You are the Night Court. Corrupt the relic to 12, or take cities worth 10 points.';
   if (G.phase === 'company' && G.turn === 1 && G.scn && G.scn.goal) return (window.ARC && ARC.goalLine && ARC.goalLine(G)) || G.scn.goal.text;
