@@ -48,7 +48,7 @@
 
   GXS.add({
     id: 'ld-predict', name: 'Predict step', ask: 'Can you pick your number straight away?', seed: 5, when: booted,
-    setup: function () { try { localStorage.removeItem('ld-rulesteps'); } catch (e) { } return table(5).then(function () { return GXS.wait(function () { return $('#pool .jcard.glow') && LD.moves(G, 0).some(function (m) { return m.t === 'take'; }); }, 8000); }).then(function () { $('#pool .jcard.glow').click(); return GXS.wait(function () { return G.phase === 'predict' && $('#acts button') && !UI.busy; }, 8000); }).then(function () { return idle(900); }); },
+    setup: function () { try { localStorage.removeItem('ld-rulesteps'); } catch (e) { } return table(5).then(function () { return GXS.wait(function () { return $('#pool .jcard.glow') && LD.moves(G, 0).some(function (m) { return m.t === 'take'; }); }, 8000); }).then(function () { $('#pool .jcard.glow').click(); $('[data-a="takejob"]').click(); return GXS.wait(function () { return G.phase === 'predict' && $('#acts button') && !UI.busy; }, 8000); }).then(function () { return idle(900); }); },
     checks: [
       { kind: 'visible', sel: '#acts button', name: 'number buttons' },
       { kind: 'fn', name: 'review2 #4: no OK-only New rule card', fn: function () { return !document.getElementById('rstep') || 'New rule card shown'; } },
