@@ -88,6 +88,7 @@ body.wide .sign{display:none}
 /* my hand */
 #hand{z-index:5;display:flex;align-items:flex-end}
 #hand .card{touch-action:pan-x;transition:transform .16s}
+#hand .card.gap{visibility:hidden}
 #hand .card.can{box-shadow:0 0 0 2px var(--k),0 0 0 4px #ffd98a,0 5px 10px rgba(20,5,5,.5)}
 #hand.down{transform:translateY(70%)}
 /* signs beside the planet (laptop) and in windows */

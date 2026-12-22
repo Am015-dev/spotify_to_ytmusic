@@ -2,7 +2,7 @@
 
 Replaces the older report. RULES-AUDIT, RULES-DIFF, BALANCE, STORY-DESIGN, COLDPLAY and the pictures of November in proof/ describe the old build.
 
-## A. The real game: yes, with the gaps named
+## A. The real game: NO since playbook 3.5d (22 Dec): cards and companies have functions of our own. The rest: yes, with the gaps named
 Table "real / ours / now" in rules-notes.md. Built: the real five goals and prizes by function, 1 to 5 players, solo, drafting as a visible choice, my own payment mix,
 I choose who loses production (myself too), second places, shared win. Deck: 112 / 59 / 37, 35 cards with an action, tags and price bands of the published set.
 Every sentence is rendered from the effect; a test reads each sentence, plays the card and compares. rules-test.js: 77 of 77.

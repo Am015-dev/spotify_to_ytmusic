@@ -2,7 +2,8 @@
 // G is plain JSON. Every change goes through performMove(). Engine steps waiting to run sit on the agenda G.ag as {h,d}
 // (handler key + data, never closures); a pending question (a choice, an interrupt, a bonus swap) is G.q={who,kind,title,opts:[{l,h,d}]}
 // and is answered with the move {a:'q',i}. Cards are ints: 0-55 currents, 56 Rift Gate, 57-61 Deck Cannons. Leviathan ids: 0-9, 10 Rogue Wave, 11 Maelstrom.
-var ANIM=1,AIDELAY=500,DEFSEED=null,TUT=null;   // TUT: the staged tutorial's dice script (kind,arg)=>value|null; null = real diceconst SAVE='tidewake_save1';
+var ANIM=1,AIDELAY=500,DEFSEED=null,TUT=null;   // TUT: the staged tutorial's dice script (kind,arg)=>value|null; null = real dice
+const SAVE='tidewake_save1';
 let G=null;const UI={sim:0};
 function rnd(n){let t=(G.rng=(G.rng+0x6D2B79F5)|0);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return Math.floor(((t^t>>>14)>>>0)/4294967296*n)}
 function setSeed(s){DEFSEED=s>>>0;if(G)G.rng=s>>>0}

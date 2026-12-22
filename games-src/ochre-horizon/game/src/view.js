@@ -106,9 +106,10 @@ function myMat(v) {
     return '<button class="well ' + r + (ready ? ' ready' : '') + (UI.ring['r:' + r] ? ' chg' : '') + '" data-res="' + r + '" aria-label="' + A.RES[r].name + ' ' + W[r] + ', production ' + pr + '">' + (L.wide ? '<span class="pr">' + (r === 'mc' ? '+' + P.tr + ' ' + sgn(pr) : sgn(pr)) + '</span>' + tr + '<span class="pile">' + pile(r, W[r]) + '</span>' : '') + '<span class="n">' + (L.wide ? A.cube(r) : heap(r, W[r])) + '<span data-n="' + r + '">' + W[r] + '</span></span>' + (L.wide ? '<span class="pr" style="color:inherit">' + A.RES[r].name + '</span>' : '<span class="pr">' + (r === 'mc' ? '+' + (P.tr + pr) : sgn(pr)) + '</span>') + '</button>';
   }).join('');
 }
-function myHand() {
-  var P = P0(), h = P.hand, el = $('hand'), n = h.length, sc = el.scrollLeft;
-  el.innerHTML = h.map(function (id, i) { return A.face(C[id], { cost: OH.cardCost(0, id), cls: (myTurn() && OH.playable(0, id) ? 'can' : '') + (UI.idea === 'card:' + id ? ' ring' : '') }); }).join('') || '<div style="margin:auto;font-weight:700">' + (OH.G.phase === 'setup' ? 'Your first cards come after the company.' : 'No cards in hand.' + (OHAI.left(OH.G) ? ' New ones come next generation.' : '')) + '</div>';
+function myHand() {   // a played card leaves its place empty: the others lie still until my turn is over or cards are drawn
+  var P = P0(), G = OH.G, S = UI.places; if (!S || S.gen !== G.gen || G.turn !== 0 || P.hand.some(function (id) { return S.ids.indexOf(id) < 0; })) S = UI.places = { gen: G.gen, ids: P.hand.slice() };
+  var h = P.hand.length ? S.ids : [], el = $('hand'), n = h.length, sc = el.scrollLeft;
+  el.innerHTML = h.map(function (id) { return P.hand.indexOf(id) < 0 ? '<span class="card gap"></span>' : A.face(C[id], { cost: OH.cardCost(0, id), cls: (myTurn() && OH.playable(0, id) ? 'can' : '') + (UI.idea === 'card:' + id ? ' ring' : '') }); }).join('') || '<div style="margin:auto;font-weight:700">' + (OH.G.phase === 'setup' ? 'Your first cards come after the company.' : 'No cards in hand.' + (OHAI.left(OH.G) ? ' New ones come next generation.' : '')) + '</div>';
   if (L.wide && n) { var w = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw')), room = el.clientWidth - 20, step = Math.min(w + 10, (room - w) / Math.max(1, n - 1)); [].forEach.call(el.children, function (c, i) { if (i) c.style.marginLeft = step - w + 'px'; var m = i - (n - 1) / 2; c.style.rotate = step < w ? (m * Math.min(1.2, 9 / n)).toFixed(2) + 'deg' : '0deg'; c.style.marginBottom = (step < w ? 30 - Math.abs(m) * Math.min(3, 22 / n) : 16).toFixed(0) + 'px'; }); }
   el.scrollLeft = sc; el.classList.toggle('down', !!(OH.G.pending && OH.G.pending.p === 0 && OH.G.pending.h === 'place'));
 }

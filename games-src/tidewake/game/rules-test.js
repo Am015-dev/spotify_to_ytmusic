@@ -177,4 +177,5 @@ T('knowledge hides others\' hands, deck order, monster-deck order and seed',()=>
    ok(n>500&&bad===0,'set-up placements '+n+', off the numbered 6x6: '+bad)});
  T('7x7 board: a full computer game ends cleanly with no invariant failure',()=>{for(let sd=1;sd<=20;sd++){Y.setSeed(sd);Y.ai.setAiSeed(sd);Y.newGame({players:4,first:0,seats:['ai','ai','ai','ai']});let k=0;
    while(Y.G.phase!=='over'&&k++<4000){const s=Y.ai.aiStep();if(!s)break;Y.performMove(s.m,s.seat)}ok(Y.G.phase==='over','game '+sd+' over');ok(!Y.checkInvariants().length,Y.checkInvariants()[0])}});}
+T('a started game is saved: its key is code, not the tail of a comment (then Continue never came)',()=>ok(/^const SAVE='/m.test(require('fs').readFileSync(__dirname+'/src/engine.js','utf8'))));
 console.log(`\n${pass} passed, ${fail} failed`+(fails.length?': '+fails.join('; '):''));process.exit(fail?1:0);

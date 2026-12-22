@@ -65,7 +65,7 @@ function renderMenu() {
   const tog = (name, on, label) => h('button.btn' + (on ? '' : '.alt'), { 'data-a': name, type: 'button', 'aria-pressed': on ? 'true' : 'false' }, label + ': ' + (on ? 'On' : 'Off'));
   if (NET.on) row('Online', h('button.btn', { 'data-a': 'netopen', type: 'button' }, 'Lobby'), h('button.btn.alt', { 'data-a': 'netleave', type: 'button' }, isHost() ? 'Close the room' : 'Leave the room'));
   else row('Game', h('button.btn', { 'data-a': 'menu', type: 'button' }, 'New dive'), h('button.btn.alt', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.btn.alt' + (hasSave() ? '' : '.dis'), { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load'));
-  if (!NET.on) row('Computer speed', ...[['Fast', 150], ['Normal', 650], ['Slow', 1300]].map(([n, v]) => h('button.btn' + (AIDELAY === v ? '' : '.alt'), { 'data-a': 'speed', 'data-v': v, type: 'button' }, n)));
+  if (!NET.on) row('Computer speed', ...[['Fast', 150], ['Normal', 650], ['Slow', 1300]].map(([n, v]) => h('button.btn' + (AIDELAY === v ? '' : '.alt'), { 'data-a': 'speed', 'data-v': v, type: 'button', 'aria-pressed': AIDELAY === v ? 'true' : 'false' }, n)));
   if (!NET.on) { const tr = h('div.mrow', { html: tutBtn('btn') }); b.appendChild(tr); }
   
   if (UI.mode !== 'tutorial') row('Help', tog('hints', !!UI.prefs.hints, 'Hints'));   // short phones: the Hints toggle lives only here, so the top-bar prompt has room (skin.css)
@@ -120,15 +120,13 @@ function titleEl() {
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Lantern Dive')),
     h('p.tag', 'You are one of a crew of divers. Finish every job card and you all win.'),
     h('div.tbtns',
-      firstTime() ? h('div.tutw', { html: firstBtn('tbtn go', true) }) : (window.CAMPAIGN
-        ? h('button.tbtn.go.story', { 'data-a': 'story', type: 'button' }, h('b', 'Play Story'), ' ', h('span', campLine()))
-        : h('button.tbtn.go.story', { 'data-a': 'descent', type: 'button' }, h('b', 'The Descent'), ' ', h('span', '4 zones, 4 bosses'))),
+      firstTime() ? h('div.tutw', { html: firstBtn('tbtn go', true) }) : h('button.tbtn.go', { 'data-a': 'play', type: 'button' }, h('b', 'Play'), ' ', h('span', 'Dive ' + startDive() + ' of 32')),
       sv ? h('button.tbtn.res', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), ' ', h('span', 'your saved dive')) : null,
       h('div.qg',
         h('div.qrow',
-          firstTime() && window.CAMPAIGN ? h('button.qseg', { 'data-a': 'story', type: 'button' }, 'Story') : null,
+          window.CAMPAIGN ? h('button.qseg', { 'data-a': 'story', type: 'button' }, 'Story') : null,
           window.CAMPAIGN ? h('button.qseg', { 'data-a': 'descent', type: 'button' }, 'Descent') : null,
-          h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Quick game'),
+          firstTime() ? h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Play') : null,
           h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'),
           firstTime() ? null : h('div.tutw', { html: firstBtn('qseg') }))))));
 }

@@ -27,10 +27,10 @@ function showTitle() {
     '<p>Most points wins. Build houses and buy cards to score.</p><div class="tgrid">' +
     (has ? '<button type="button" class="btn" id="tcont">Continue game</button>' : '') +
     '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
+    '<button type="button" class="btn alt" id="tvs">Play vs computer</button>' +
     '<div class="seg pick" role="group" aria-label="Players">' + [2, 3, 4, 5].map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>players</span></div>' +
     '<p class="small tinfo">' + D.MAP_NAME[map] + ', ' + D.MAPS[map].PROVS.length + ' regions. ' + left + ' market cards.' + (maps.length > 1 ? ' <button type="button" class="lnk" id="tmap">Use the ' + D.MAP_NAME[maps[1 - maps.indexOf(map)]].toLowerCase() + '</button>' : '') + '</p>' +
     '<button type="button" class="btn alt" id="tlvl" aria-label="Rival level">Level: ' + UI.lvl[0].toUpperCase() + UI.lvl.slice(1) + ' \u25B8</button>' +
-    '<button type="button" class="btn alt" id="tvs">Play vs computer</button>' +
     '<button type="button" class="btn alt" id="thot">' + ['Two', 'Three', 'Four', 'Five'][UI.np - 2] + ' players, one device</button>' +
     '<button type="button" class="btn alt" id="trules">How to play</button></div></div>';
   s.hidden = false;

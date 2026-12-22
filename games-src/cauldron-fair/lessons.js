@@ -64,7 +64,7 @@
       goal: 'Stop on a space that scores points.',
       setup: function () { return stack({ bag: ['G2', 'O1', 'G4', 'G2', 'O1'] }); },
       success: function () { return stopped() && D.VP[space(me())] > 0; },
-      fail: function () { return stopped() && D.VP[space(me())] === 0 ? 'Space ' + space(me()) + ' scores no points. The brown numbers start at space 7. Draw more chips first.' : false; },
+      fail: function () { return stopped() && D.VP[space(me())] === 0 ? 'Space ' + space(me()) + ' scores no points. The brown numbers start at space 6. Draw more chips first.' : false; },
       hints: ['Stopping early is safe, but is this space brown?', { say: 'Draw until the ring shows a brown number, then Stop.', target: draw }],
       debrief: 'Your last chip picks your space. A brown number scores points.' },
     { id: 'limit', title: 'The limit of 7', par: 1, moves: plays,

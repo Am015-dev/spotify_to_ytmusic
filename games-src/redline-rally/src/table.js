@@ -176,8 +176,6 @@ function applyCam(c) {
   MAP.cam = c; var w = MAP.W / c.s, h = MAP.H / c.s, l = $('#land'); $('#map').setAttribute('viewBox', (c.x - w / 2).toFixed(1) + ' ' + (c.y - h / 2).toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1));
   l.style.transform = 'translate(' + ((WORLD.x0 - c.x) * c.s + MAP.W / 2).toFixed(2) + 'px,' + ((WORLD.y0 - c.y) * c.s + MAP.H / 2).toFixed(2) + 'px) scale(' + c.s / l._q + ')';
   var ks = signK(c.s); document.querySelectorAll('#mSigns .sign').forEach(function (e) { e.setAttribute('transform', 'translate(' + e.dataset.x + ' ' + e.dataset.y + ') scale(' + ks.toFixed(3) + ')'); });
-  var nc = overview() && nextCorner(Math.round(UI.vis[UI.seat].p)), idx = nc && (Math.round(UI.vis[UI.seat].p) + nc.d) % T(G).N;
-  document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { e.style.display = overview() && +e.dataset.idx !== idx ? 'none' : ''; });
   UI.vis.forEach(function (v, i) { placeCar(i); });
   drawTags();
 }

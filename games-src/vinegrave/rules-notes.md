@@ -64,12 +64,17 @@ Goals: random legal play under 10 %, always following the lamp under 60 %, the t
 | Easy | 17 %, 56 | not run |
 | Hard | 82 %, 79 | not run |
 
-First game (`node first-test.js`, 200 games): a careful beginner who never plans a chain wins 52 %, 51 to 52 points. Before today the first rival (Easy) beat the same beginner two games out of three.
+First game (`node first-test.js`, 200 games): a careful beginner who never plans a chain wins 57 %, 51 to 49 points; he loses by 20 or more in about 4 games of 100. Before today the first rival (Easy) beat the same beginner two games out of three.
 
 What it does not prove: the plans are the same thinker with other tastes, not three people. The computer buys more cards (about 14) than we would expect of people. With 90 games a row, 5 points either way are chance.
 A rival's shown wish ("wants to go here") comes true in the same round in 57 % of the cases; the rest is me taking the place, or the plan changing.
 
-## Two whole games played by hand, 22 Dec
+## First game by hand on the final table, 22 Dec, evening, phone, by taps, rule book beside it
+- Plan: ruins, then guardians. 6 idols, 4 guardians, 2 helpers, step 4. 50 points against 75: lost, although I led until round 3. Tamsin made 27 points in the last round (temple, 6 cards).
+  The same deal played 60 times by the simulated beginner was fair on average, but this rival's scores were spread too wide (up to 92). She now has steadier scores: heavy defeats 4 % instead of 14 %.
+- Found on the way and fixed: the gifts in the "found" card had lost their form, three lines of rival news on the phone, stretched tokens in the guardian slip, "You choose" without saying what.
+
+## Two whole games played by hand earlier on 22 Dec (old board values)
 - Phone 402x724, first game against Easy, plan "climb first": temple in round 4 (idol to jewel to guardian, a helper trained to gold gave the last jewel), an 11 point tile in the last round. 68 when I passed against 42; I did not wait for her last moves (45 and counting).
 - Laptop 2048x1085 against Normal, plan "explore and fight": took the ruin Tamsin wanted in round 1, 5 guardians and 6 idols, but only 9 points of cards and step 4. Lost 57 to 74: she stood at 41 when I had 55, and made 33 points during my last turns and after I passed, mostly with the climb and cards.
   Found on the way and fixed: "Do it all" spent an idol without saying that its shrine loses points; 20 rival moves in 9 seconds.
