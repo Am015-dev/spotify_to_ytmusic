@@ -31,7 +31,7 @@ function tutStart() {
   if (!UI.fast) aimShow();
 }
 function aimShow() {
-  clearTimeout(UI.pumpT); UI.busy = true; UI.need = 'pad'; UI.turnKey = G.turn; UI.score0 = 0; UI.cap = 'Most points after 4 rounds wins. Six ways to score:'; UI.capB = '<button type="button" class="btn pri" data-a="aimgo">Start</button>'; render(); aimTags();
+  clearTimeout(UI.pumpT); UI.busy = true; UI.need = 'pad'; UI.turnKey = G.turn; UI.score0 = 0; UI.cap = 'Most points after 4 rounds wins. Six ways:'; UI.capB = '<button type="button" class="btn pri" data-a="aimgo">Start</button>'; render(); aimTags();
 }
 function aimTags() {
   $$('.aimtag').forEach(dropEl); if (UI.cap == null || !$('[data-a="aimgo"]')) return;
