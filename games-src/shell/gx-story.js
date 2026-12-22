@@ -35,7 +35,7 @@
     if (cur.on[who]) return cur.on[who];
     var f = pick(O.figures, who) || SHADE, b = f.box || [100, 100], a = cur.on[who] = { who: who, f: f, b: b, x: 50, at: 50, face: 1, mood: null };
     a.h = U * 1.84 * (f.size || 1); a.w = a.h * b[0] / b[1]; if (a.w > W * .46) { a.w = W * .46; a.h = a.w * b[1] / b[0]; } a.k = a.h / b[1];
-    var e = a.e = el('gxs-actor', cur.act); e.dataset.who = who; e.style.cssText = 'width:' + a.w + 'px;height:' + a.h + 'px;margin-left:' + -a.w / 2 + 'px';
+    var e = a.e = el('gxs-actor', cur.act); e.dataset.who = who; e.style.cssText = 'left:50%;width:' + a.w + 'px;height:' + a.h + 'px;margin-left:' + -a.w / 2 + 'px';
     a.turn = el('gxs-turn', e); a.in = el('gxs-in', a.turn); a.pic = el('gxs-pic', a.in); if (f.faces === -1) a.pic.style.transform = 'scaleX(-1)';
     dress(a, '');
     if (f.arms) a.arm = [0, 1].map(function (i) {
@@ -96,6 +96,7 @@
   function side(x) { return x > 50 ? 125 : -25; }
   function one(t, now) {
     var m, a;
+    if ((m = /^~?(\w+)(?:[!<@>]|$)/.exec(t)) && t[0] !== '+' && !cur.on[m[1]] && !/^\w+@/.test(t)) one('+' + m[1] + '@50', now);   // whoever acts without having been called comes in
     if (m = /^\*([a-z]+)(\d*)$/i.exec(t)) return swarm(m[1], +m[2] || 6);
     if (m = /^\+(\w+)@(\d+)$/.exec(t)) { a = actor(m[1]); a.x = side(+m[2]); a.e.style.left = a.x + '%'; a.e.offsetWidth; move(a, +m[2], now); if (now) face(a, +m[2] < 50 ? 1 : -1); return; }
     if (m = /^-(\w+)([<>]?)$/.exec(t)) { a = cur.on[m[1]]; if (a) { delete cur.on[m[1]]; setTimeout(function () { a.e.remove(); }, move(a, m[2] ? (m[2] === '<' ? -25 : 125) : side(a.x), now)); } return; }
@@ -138,7 +139,7 @@
   })();
   function size() {
     var r = cur.st.getBoundingClientRect(), f = O.frame, a; W = Math.round(r.width); H = Math.round(r.height); U = Math.min(H * .33, W * .325); cur.act.style.bottom = Math.max(0, H - W * 1.05) * .22 + 'px';
-    cur.fr.innerHTML = ''; cur.edge = 0; if (f === 'none') return; if (!f || f === 'curtain') { cur.edge = Math.min(6, 900 * H / W / 100); a = CURTAIN(W * 100 / H); } else a = f;
+    cur.fr.innerHTML = ''; cur.edge = 0; if (f === 'none') return; if (!f || f === 'curtain') { cur.edge = Math.min(6, 900 * H / W / 100); a = CURTAIN(W * 100 / H); } else { a = f; cur.edge = f.edge || 0; }
     var c = safe(function () { return art(a, W, H, '', 'none'); }, 'frame'); if (c) cur.fr.appendChild(c);
   }
   function scene(s) {
