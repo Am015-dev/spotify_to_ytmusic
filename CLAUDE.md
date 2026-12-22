@@ -15,7 +15,7 @@ never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next st
 - Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
 ## How we work
-- Workers: owner wants at least 5 workers + 1 reviewer at once on Nightrun, models chosen by task (see Cheapest model line).
+- Workers: the owner's number N (now 50) is cap AND target: fill up to N while work is open, never more. Fewer = say why (PLAYBOOK 6.8).
 - One task = ~30 min and ONE deliverable, fully briefed up front (games-src/BRIEF-TEMPLATE.md). Then 5 report lines and stop.
   No idle workers, no self-wake-ups, no follow-up messages except the owner's new bug reports.
 - Model by task complexity, always set it: HAIKU = mechanical, checklist, no judgement (run tests, bisect by flag,

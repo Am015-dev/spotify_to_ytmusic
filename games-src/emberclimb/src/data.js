@@ -1,7 +1,7 @@
 // Emberclimb data: heroes and shared tables. Cards: cards.js, relics / potions / blessings: items.js, events: events.js, foes and decks: foes.js.
 // Every number is the number of the table game (SCALE 1). pub flags in the data say what is published and what is ours; the count is in rules-notes.md.
 (function () {
-  var SCALE = 1, CAPS = { str: 8, blk: 20, en: 6, shiv: 5, poison: 30, deb: 3, mir: 5, orb: { L: 6, F: 6, D: 3 } };
+  var SCALE = 1, CAPS = { str: 8, blk: 20, en: 6, shiv: 5, poison: 30, deb: 3, mir: 5, status: 36, daze: 10, orb: { L: 6, F: 6, D: 3 } };
   var rep = function (id, n) { var a = []; while (n--) a.push(id); return a; };
   var H = {
     w: { k: 'w', name: 'Garrick Cinderplate', role: 'Ember Warrior', hp: 10, mech: 'Strength: +1 damage on every hit. Heals 1 after each fight.', art: 'broad-shouldered armoured warrior with a glowing ember-forged greatsword', relic: 'ember-brand', start: rep('w-strike', 5).concat(rep('w-defend', 4), 'w-hammer'), col: '#c8472b' },

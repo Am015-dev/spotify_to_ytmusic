@@ -73,11 +73,11 @@ function p2Next(){clearTimeout(PB.t);if(!G||PB.gid!==G.gid){p2Reset();return}
   if(PB.q.length){PB.cur=PB.q.shift();PB.last={...PB.cur,g:0};render();sounds();document.querySelectorAll('.bffloat').forEach((e,i)=>{if(e.dataset.ev&&e.dataset.ev!==PB.cur.t)e.remove()});if(!(PB.cur.w&&p2Wait()))PB.t=setTimeout(p2Tick,p2Dwell(PB.cur))}
   else{p2Live();sounds();schedule()}}
 // a door reveal, a boss clip or an open panel holds the story until it is gone
-function p2Tick(){if(document.getElementById('bfrev')||BF.clip||BF.kicking||GX.open){PB.t=setTimeout(p2Tick,200*Math.min(1,AIDELAY/600));return}p2Next()}
+function p2Tick(){if(document.getElementById('bfrev')||BF.clip||BF.kicking||GX.open||window.GXR&&GXR.isOpen()){PB.t=setTimeout(p2Tick,200*Math.min(1,AIDELAY/600));return}p2Next()}
 // taps while an event is on show: a card tells what it is, the bars and panels work, anything else shows the next event
 function p2Tap(e){if(!PB.cur||!G||!e.isTrusted)return;const t=e.target;
   if(document.getElementById('bfrev')){e.stopPropagation();e.preventDefault();if(e.type==='click'&&BF.revClose){BF.revClose();BF.revClose=null;p2Next()}return}   // the tap closes the door reveal first; what it told is not told again
-  if(!t.closest||t.closest('.dung,.gx-bar,.gx-drawer,.gx-scrim,#modal,.dlg,#dkgoal,#bfrev,#bfclip,.opps,.trk,.mine .top,[class*=gxst],[class*=gxh],[class*=gxdev],[id^=gxdev]'))return;
+  if(!t.closest||t.closest('#gxr,.dung,.gx-bar,.gx-drawer,.gx-scrim,#modal,.dlg,#dkgoal,#bfrev,#bfclip,.opps,.trk,.mine .top,[class*=gxst],[class*=gxh],[class*=gxdev],[id^=gxdev]'))return;
   e.stopPropagation();if(e.type!=='click')return;e.preventDefault();const c=t.closest('[data-card]');if(c){UI.zoom=+c.dataset.card;render();return}p2Next()}
 addEventListener('pointerdown',p2Tap,true);addEventListener('click',p2Tap,true);
 
@@ -118,8 +118,6 @@ function p2After(l){const H=document.documentElement;H.classList.toggle('p2-play
 document.addEventListener('click',e=>{if(!G||!e.target.closest)return;if(e.target.closest('[data-a="p2next"]')){p2Next();return}if(PB.cur&&e.target.closest('#phchip')){p2Skip();return}if(BF.pick!=null||BF.ask||typeof rdTip!=='function')return;const me=viewSeat();const sp=e.target.closest('.trk .sp');
   if(sp){const n=+sp.dataset.sp;const who=G.pl.filter(p=>!p.gone&&p.lvl===n).map(p=>p.i===me?'You':p.nm);rdTip(sp,n===R.WIN?`Level ${R.WIN}: the first hero here wins.`:`Level ${n}: ${who.length?who.join(', ')+'.':'nobody here.'}`);return}
   if(me<0||!P(me))return;const m=e.target.closest('.mine .lv,.mine .bfstr');if(m)rdTip(m,m.classList.contains('lv')?`Gold coin: you are level ${P(me).lvl} of ${R.WIN}.`:`Blue shield: strength ${pStr(P(me))} = level ${P(me).lvl} + items ${itemBonus(P(me))}.`)});
-// ---- the same pieces, explained at the top of the rules ----
-const p2Legend=()=>`<h3>The pieces</h3><ul class="p2leg"><li><b class="tkc">3</b><span>Gold coin: a hero’s level.</span></li><li><b class="tks">5</b><span>Blue shield: a hero’s strength, or what an item adds to it.</span></li><li><b class="tks mon">8</b><span>Red shield: a monster’s strength, or what a boost adds.</span></li><li>${p2Die(5)}<span>Die: roll 5 or more to run away.</span></li></ul>`;
 // ---- the rivals' worn cards lie on the table in front of them (laptop only: on a phone the rivals' panels show them) ----
 function matHTML(p){const sid=steedId(p),rs=races(p),tr=rs.filter(r=>r!=='human'||rs.length>1).concat(classes(p)),T=[];const add=(id,on)=>{if(id!=null)T.push({id,on})};
   p.race.forEach(id=>add(id,true));p.cls.forEach(id=>add(id,true));add(p.half,true);add(p.sup,true);add(sid,(p.eq.find(e=>e.id===sid)||{on:true}).on);add(p.hire,true);p.eq.filter(e=>e.id!==sid).forEach(e=>add(e.id,e.on));p.curse.forEach(id=>add(id,true));

@@ -148,4 +148,3 @@ html[data-mode=ph] #goal b{display:none}
 @media (min-width:1200px) and (orientation:landscape){.start{width:min(1080px,86vw);display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:36px;padding:0 32px 0 0;min-height:min(600px,86vh);overflow:hidden;align-content:center}.start::before{content:"";grid-column:1;grid-row:1/6;margin:-60px 0;background:url(media/djinn-burhan.webp) 88%/cover}.start>*{grid-column:2}.start h1{font-size:46px;margin:0 0 6px}.start>p{font-size:18px;margin-bottom:12px}}
 .set.many .sg{margin-right:-20px!important}.set.many .sg:last-of-type{margin-right:0!important}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
-#rulesbody .rules :is(p,li){max-width:29em}#rulesbody .rules .small{font-size:16px}@media (min-width:1024px){#rulesbody .rules .small{font-size:18px}}

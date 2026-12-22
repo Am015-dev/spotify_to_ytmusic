@@ -22,6 +22,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL', m); };
     await p.evaluate(() => OTUT.next()); await p.waitForTimeout(300);   // lesson 2 (board lesson, guide up)
     for (const btn of ['#menubtn', '#logbtn', '[data-a="rules"]']) {   // in a lesson Rules is inside Menu
       if (btn[0] === '[') await p.click('#menubtn'); await p.click(btn); await p.waitForTimeout(250);
+      if (btn[0] === '[') { if (!(await geo('#gxr .gxr-x'))) bad(sz + ' rules book did not open'); else await p.click('#gxr .gxr-x'); await p.waitForTimeout(250); continue; }
       const m = await geo('.modal'), tw = await twin();
       if (!m) { bad(sz + ' ' + btn + ' opened no panel'); continue; }
       if (over(m, tw)) bad(sz + ' guide overlaps panel of ' + btn);

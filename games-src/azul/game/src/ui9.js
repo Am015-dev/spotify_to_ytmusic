@@ -539,6 +539,6 @@ document.addEventListener('pointermove',bfDragMove,{passive:false});document.add
 function sgShortDom(root){if(!root||typeof sgShortS!=='function')return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
   for(const n of ns){const t=n.nodeValue;if(!t||t.trim().split(/\s+/).length<=12)continue;const u=t.split(/(?<=[.!?…])(\s+)/).map(x=>/^\s+$/.test(x)?x:sgShortS(x)).join('');if(u!==t)n.nodeValue=u}}
 {const _rd=renderDock;renderDock=function(){const r=_rd.apply(this,arguments);try{sgShortDom(document.querySelector('.gx-dock'))}catch(e){}return r};
- const _rp=renderPopups;renderPopups=function(){const r=_rp.apply(this,arguments);try{for(const id of ['logbody','plrd','refd','rulesd'])sgShortDom(document.getElementById(id))}catch(e){}return r}}
+ const _rp=renderPopups;renderPopups=function(){const r=_rp.apply(this,arguments);try{for(const id of ['logbody','plrd','refd'])sgShortDom(document.getElementById(id))}catch(e){}return r}}
 // W466: never stuck: if events wait in the queue with nothing on screen to start them (e.g. a cover closed without a redraw), play them
 setInterval(()=>{try{if(BF.on&&G&&!BF.busy&&BF.q.length&&!UI.modal)bfRun()}catch(e){}},400);
