@@ -33,7 +33,7 @@
     { phase: 'shop', title: 'Shop', text: 'Tap an item to see it, then Buy. Cards, relics and potions cost gold.', pic: svg('shop') },
     { phase: 'event', title: 'Event', text: 'A choice with a price or a prize. Read each option, then pick one.', pic: svg('event') },
     { title: 'Real rules or Easy', text: 'A climb uses the real rules unless you choose Easy.\nEasy is our own mode, not the table game: double HP, 3 Healing Draughts, Rest heals 6 (not 3).\nFoes are exactly the same on both.', pic: svg('climb') },
-    { title: 'What is still ours', text: 'The rules, health, energy, prices and number of cards are those of the table game.\nNot public, so made by us in the same strength: 74 of the 285 different cards in whole or part, 35 relics, 18 blessings, 37 events and some foe moves in acts 2 to 4.\nThe rooms of acts 2 and 3 are our own layout.\nOrbs aim by themselves at the weakest foe.\nPotions and gold are one shared purse.\nAll names, pictures and sentences are our own.', pic: svg('climb') }
+    { title: 'What is still ours', text: 'Rules, boards, cards, foes, events, relics, potions and blessings do what they do at the table, with the same numbers.\nIn five places the public sources disagree, and we chose one: three foes, one relic, one potion.\nWhich cards sit in the unlock packs is our guess. Easy and Story are ours.\nPotions and gold are one shared purse.\nAll names, pictures and sentences are our own.', pic: svg('climb') }
   ];
   function phase() { var gg = g(); if (!gg || (window.UI && UI.mode === 'title')) return null; return gg.scr === 'over' ? null : gg.scr; }
   UI.phase = phase;

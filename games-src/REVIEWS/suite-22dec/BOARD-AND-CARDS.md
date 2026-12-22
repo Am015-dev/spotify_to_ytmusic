@@ -40,12 +40,12 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | eternal-decks | number cards of the 12 sleepers | 12 decks of 8 in this stage | 11 power cards | 85 number cards, made by a formula (engine.js:54-68) | NOTES; code read | likely: online table files of the stages exist (not opened) | small once read |
 | eternal-decks | stages | 6 | 2 | 4 missing, not invented | LIST (public translated rule book) | partly | large |
 | eternal-decks | sleepers' curses and powers; row cards; gem recipes | 12; 12; 8 | all, by our notes | 0 | NOTES (two public summaries) | yes | none |
-| emberclimb | blessings | 20 | 2 | 18 | `pub` flags; a public list has all 20 lines | yes | small |
-| emberclimb | events | 50 | 13, and 9 with a number of ours | 28 | `pub` flags | yes (code repository) | medium |
-| emberclimb | foes | 69 in ours | 19, and 35 with a move of ours | 15 | `pub` flags; 1 foe compared, same | yes (code repository) | medium |
-| emberclimb | relics | 58 + 20 + starters = 83 | 48, and 29 with a number of ours | 6 | `pub` flags; all 83 read beside a public list: the marks look honest | yes | small |
-| emberclimb | player cards, different ones | 285 (381 with copies) | 211 (74 %), and 63 with a number of ours | 11 | DATA for kind, cost, rarity (53 to 57 of about 60 per hero); effects of 9 warrior cards, all the same | yes | medium |
-| emberclimb | boards | 3 acts | act 1 | acts 2 and 3, token mix | NOTES | not looked for | small |
+| emberclimb | blessings | 20 | 20 | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | events | 41 different on 51 cards | 41 | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | foes | 64 | 60, and 3 where two sources differ | 1 (story only) | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | relics | 83 | 82, and 1 where two sources differ | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | player cards, different ones | 285 (381 with copies) | 285 | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | boards | 3 acts, 4 boards | all, with the token mix | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
 | tidewake | leviathan tiles | 10 | the form (4 steps + 1 turn each) | the arrows of all 10 | searched again, only the form is described | no | small, needs a real box |
 | tidewake | current tiles | 56 | 35 different ones (every possible one) | which 21 are doubled | proven by arithmetic; doubles not found | no | small, needs a real box |
 | wildmark | land tiles | 85 | land kinds: 25 single, 6 per pair | animals on the tiles, all 85 | DATA: at most 52 of 85 agree, by chance | yes, complete | small |
@@ -112,14 +112,14 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | About | Games |
 |---|---|
 | 0 to 10 % | ochre-horizon cards, wickdeep content, perch-and-plume birds, vinegrave cards and places |
-| 40 to 75 % | emberclimb as a whole (cards 74 %, relics 58 %, foes 28 %, events 26 %, blessings 10 %), redline-rally (advanced half) |
+| 40 to 75 % | redline-rally (advanced half) |
 | all but one group | eternal-decks (deck contents), wildmark (animals on tiles), wildhaven (map layouts), tidewake (monster arrows) |
-| 95 % and more | all others, as far as checked |
+| 95 % and more | emberclimb (since 22 Dec), all others, as far as checked |
 
 ## 6. Order of work
 1. Decide the conflict between 3.5d and the note in ochre-horizon. It fixes what happens to four games.
-2. Small and public, so cheap: wildmark tiles and starters; vale black-backed tiles; redline events and corner spacing; perch bonus cards; emberclimb blessings; wildhaven s211.
-3. Medium: emberclimb events, foes and open card numbers; wildhaven map layouts from pictures; eternal-decks deck contents.
+2. Small and public, so cheap: wildmark tiles and starters; vale black-backed tiles; redline events and corner spacing; perch bonus cards; wildhaven s211.
+3. Medium: wildhaven map layouts from pictures; eternal-decks deck contents.
 4. Large: ochre cards and companies, perch birds, wickdeep heroes and scenarios, vinegrave cards.
 5. Needs a real box: tidewake arrows and doubles, lantern-dive log book, cauldron die.
 
