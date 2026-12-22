@@ -18,20 +18,20 @@ var JOURNEY = (function () {
     { name: 'Crown Forest', say: 'The strongest rivals live here.' }
   ];
   var STOPS = [
-    { r: 0, name: 'The First Gate', neu: 'A full game against a gentle rival.', rivals: [PIP(-.7)], gold: 85,
+    { r: 0, name: 'The First Gate', neu: 'A full game against a gentle rival.', rivals: [PIP(-.7)], gold: 80,
       tip: 'Invite an animal on your first turn. Then build its home.' },
     { r: 0, name: 'Small Homes', neu: 'House rule: only animals with small homes, 4 tokens at most.', animals: SMALL, rivals: [PIP(-.2)], gold: 90, reward: 'back:clover',
       tip: 'Finish one card before you invite the next. Its last number is the big one.' },
-    { r: 0, name: 'Island Side', neu: 'The other side of the board: water splits land into islands.', side: 'B', rivals: [PIP(.24)], gold: 90,
+    { r: 0, name: 'Island Side', neu: 'The other side of the board: water splits land into islands.', side: 'B', rivals: [PIP(.24)], gold: 95,
       tip: 'Use water to cut off corners. Each separate piece of land scores 5.' },
     { r: 0, name: 'The Long Brook', neu: 'A goal instead of winning. Only your river counts here.', need: { k: 'river', n: 5 }, win: false, rivals: [PIP(.1)], gold: 85,
       tip: 'Leave a line of empty hexes for water. Take a pocket with water every turn or two.' },
     { r: 0, name: 'Barley\'s Farm', boss: true, neu: 'A boss with a taste: Barley loves yellow fields.', rivals: [{ name: 'Barley', an: 'rooster', ai: 'easy', skill: .47, pips: 2, style: { fields: 1 }, taste: 'Loves fields' }], gold: 85, reward: 'board:birch',
       tip: 'Barley wants yellow. Take the pockets with two fields first.' },
 
-    { r: 1, name: 'Hazel\'s Ford', neu: 'A better rival: Hazel wastes few tokens.', rivals: [HAZEL(.72)], gold: 88,
+    { r: 1, name: 'Hazel\'s Ford', neu: 'A better rival: Hazel wastes few tokens.', rivals: [HAZEL(.72)], gold: 90,
       tip: 'Look at what Hazel needs. Sometimes the best pocket is the one she wants.' },
-    { r: 1, name: 'Three at the Table', neu: 'Two rivals at once.', rivals: [HAZEL(.57), PIP(.15)], gold: 88, reward: 'tok:glaze',
+    { r: 1, name: 'Three at the Table', neu: 'Two rivals at once.', rivals: [HAZEL(.57), PIP(.15)], gold: 80, reward: 'tok:glaze',
       tip: 'Pockets change more between your turns. Plan for two that would both help.' },
     { r: 1, name: 'Full House', neu: 'A new goal: winning does not matter, full homes do.', need: { k: 'cubes', n: 6 }, win: false, rivals: [HAZEL(.72)], gold: 90, reward: 'back:feather',
       tip: 'Choose animals that share a token. One tree can serve two homes.' },
@@ -42,24 +42,24 @@ var JOURNEY = (function () {
 
     { r: 2, name: 'Spirit Night', neu: 'Spirit cards: each player keeps one for a bonus.', spirits: true, rivals: [FLINT(.83)], gold: 95, reward: 'back:moon',
       tip: 'Build the spirit\'s home first. Then every matching landscape scores twice.' },
-    { r: 2, name: 'Grand Homes', neu: 'House rule: only animals with big homes, 4 tokens or more.', animals: BIG, rivals: [FLINT(.81)], gold: 90,
+    { r: 2, name: 'Grand Homes', neu: 'House rule: only animals with big homes, 4 tokens or more.', animals: BIG, rivals: [FLINT(.81)], gold: 85,
       tip: 'Two cards with the same landscape are easier than two different ones.' },
-    { r: 2, name: 'Tall Stones', neu: 'Hazel again, but winning is not enough: two tall mountains too.', need: { k: 'tall', n: 2 }, rivals: [HAZEL(.7)], gold: 92, reward: 'tok:oak',
+    { r: 2, name: 'Tall Stones', neu: 'Hazel again, but winning is not enough: two tall mountains too.', need: { k: 'tall', n: 2 }, rivals: [HAZEL(.7)], gold: 85, reward: 'tok:oak',
       tip: 'Start both mountains side by side. They score only when they touch.' },
-    { r: 2, name: 'Alone in the Hills', neu: 'No rival. Solo rules: 3 pockets, 3 cards, unused pockets go away.', need: { k: 'points', n: 85 }, win: false, rivals: [], gold: 100,
+    { r: 2, name: 'Alone in the Hills', neu: 'No rival. Solo rules: 3 pockets, 3 cards, unused pockets go away.', need: { k: 'points', n: 85 }, win: false, rivals: [], gold: 95,
       tip: 'The other two pockets are thrown away each turn. Take what will not come back.' },
-    { r: 2, name: 'Granny Tor', boss: true, neu: 'A boss with a taste: Tor loves mountains.', rivals: [{ name: 'Tor', an: 'ram', ai: 'easy', skill: .99, pips: 4, style: { mounts: .4 }, taste: 'Loves mountains' }], gold: 92, reward: 'board:slate',
+    { r: 2, name: 'Granny Tor', boss: true, neu: 'A boss with a taste: Tor loves mountains.', rivals: [{ name: 'Tor', an: 'ram', ai: 'easy', skill: .99, pips: 4, style: { mounts: .4 }, taste: 'Loves mountains' }], gold: 85, reward: 'board:slate',
       tip: 'Tor needs grey. Take the pocket with two mountains, even for one good spot.' },
 
-    { r: 3, name: 'Juno\'s Glade', neu: 'A strong rival: Juno looks at every spot.', rivals: [JUNO(1)], gold: 95, reward: 'back:dawn',
+    { r: 3, name: 'Juno\'s Glade', neu: 'A strong rival: Juno looks at every spot.', rivals: [JUNO(1)], gold: 90, reward: 'back:dawn',
       tip: 'Use the Hint when two pockets look the same. It looks at every spot too.' },
-    { r: 3, name: 'A Bit of Everything', neu: 'No weak spots: every kind of point must be there.', need: { k: 'all', n: 6 }, rivals: [JUNO(.97)], gold: 95,
+    { r: 3, name: 'A Bit of Everything', neu: 'No weak spots: every kind of point must be there.', need: { k: 'all', n: 6 }, rivals: [JUNO(.97)], gold: 90,
       tip: 'Fields and buildings are the ones people forget. Plan them by the middle.' },
-    { r: 3, name: 'The Narrow Pass', neu: 'A small lead is not enough: win by 6 points or more.', need: { k: 'margin', n: 6 }, rivals: [JUNO(1)], gold: 100,
+    { r: 3, name: 'The Narrow Pass', neu: 'A small lead is not enough: win by 6 points or more.', need: { k: 'margin', n: 6 }, rivals: [JUNO(1)], gold: 90,
       tip: 'Finish cards. The last number on a card is worth the most.' },
-    { r: 3, name: 'Three Islands', neu: 'Island side again: win, and make 3 islands.', side: 'B', need: { k: 'islands', n: 3 }, rivals: [JUNO(.86)], gold: 95,
+    { r: 3, name: 'Three Islands', neu: 'Island side again: win, and make 3 islands.', side: 'B', need: { k: 'islands', n: 3 }, rivals: [JUNO(.86)], gold: 100,
       tip: 'Cut the corners first: two or three water tokens free one island.' },
-    { r: 3, name: 'The Warden', boss: true, neu: 'The last boss: Elda is the best player here, and loves animals.', rivals: [{ name: 'Elda', an: 'deer', ai: 'hard', look: 7, pips: 5, style: { animals: .25 }, taste: 'Loves animals' }], gold: 95, reward: 'board:gold', reward2: 'tok:gilt',
+    { r: 3, name: 'The Warden', boss: true, neu: 'The last boss: Elda is the best player here, and loves animals.', rivals: [{ name: 'Elda', an: 'deer', ai: 'hard', look: 7, pips: 5, style: { animals: .25 }, taste: 'Loves animals' }], gold: 90, reward: 'board:gold', reward2: 'tok:gilt',
       tip: 'Take animals she could finish. She wants cards that fit her valley now.' }
   ];
   STOPS.forEach(function (s, i) { s.i = i; s.id = 's' + (i + 1); });
