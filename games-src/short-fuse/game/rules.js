@@ -85,6 +85,18 @@ const PAGES=[
   ['line','There are no red markers on the track.'],
   ['row',H('token',7),'Fewer tokens','Those numbers come out of the token supply. Your opening token comes from what is left.'],
   ['line','No token left after a miss? The number is said out loud: a dotted coin.']]},
+ {id:'x2',on:()=>xOn('x2'),title:'Extra: pencil sheets',blocks:[
+  ['line','Jobs 68, 69 and 70. The crew shares one sheet. A cut pair ticks one box of its number, all four at once tick two.'],
+  ['row',I('fuse'),'68, Tug of War','A full pair burns a step or turns the fuse back. Past its start is a boom too.'],
+  ['row',I('order'),'69, Left to Right','Cut only the first open number of a row. A full row opens a break cup.'],
+  ['row',I('map'),'70, Loose Ends','Cut only numbers linked to the start. A full pair gives one more link.'],
+  ['line','<b>Break cup:</b> pass your turn and name who goes next. Nothing fits and no cup? A step burns.']]},
+ {id:'x3',on:()=>xOn('x3'),title:'Extra: two hearts',blocks:[
+  ['line','Job 71, for exactly two players. 48 blue, one red, and one yellow dealt to every stand.'],
+  ['row',H('tap'),'Your heart','It lies beside one of your two stands. Your partner may only point there.'],
+  ['row',H('cut'),'Your own wire','It may come from either of your stands.'],
+  ['row',H('turn'),'After your turn','You may move your own heart. No talking about it.'],
+  ['row',H('gear'),'Gear','One random card. A couple uses its years together: 5 years is card 5, 12 years is cards 1 and 2. A zero or a double digit: the second card is your choice.']]},
  {id:'words',title:'Words used here',blocks:[
   ['table',[['Word','Means'],['Stand','Your rack of wires'],['Foreman ★','Takes the first turn'],['Tag','Put an info token before a wire'],['Gear','Equipment cards'],['Personal tool','The tool on your crew card'],['Validation token','That value is finished']]]]},
  {id:'page',title:'On this page',blocks:[

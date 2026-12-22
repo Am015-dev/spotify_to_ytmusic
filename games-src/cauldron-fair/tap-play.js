@@ -18,6 +18,7 @@ const PICK = `(() => {
   const start = document.querySelector('#start'), startOpen = start && !start.hidden;
   const gok = all('#goalcard .gcok')[0]; if (!e && gok) { e = gok; why = 'goal ok'; }
   const endb = all('[data-gxt-end]')[0]; if (!e && endb) { e = endb; why = 'tutorial end'; }
+  { const pt = first('#patsheet [data-a=mv]', '#patsheet .asx', '#auntsheet [data-a=mv]', '#auntsheet .asx'); if (!e && pt) { e = pt; why = pt.closest('#patsheet') ? 'patient' : pt.matches('.asx') ? 'close the aunts' : 'aunt visit'; } }
   if (!e && G && G.phase === 'over' && rsOpen && document.querySelector('#rs .win')) return { done: 'over' };
   if (!e && rsOpen) {
     const act = first('#rs [data-a=take]', '#rs [data-a=hotgo]'); if (act) { e = act; why = 'take'; }
@@ -28,6 +29,7 @@ const PICK = `(() => {
   }
   if (!e && !rsOpen && !startOpen) {
     const tip = first('#pc [data-a=tipok]', '#pc [data-a=take]', '.gxh-ok'); if (tip) { e = tip; why = 'tip'; }
+    if (!e && G.phase === 'brew' && G.players[0].st === 'draw') { const x = first('#x2act .chiprow .chipmv', '#x2act [data-a=mv]') || (CF.whiteSum(G.players[0]) >= 5 && G.round > 2 ? first('#x2act .auntb') : null); if (x) { e = x; why = x.matches('.auntb') ? 'call the aunt' : 'chip from the edge'; } }
     if (!e) {
       const acts = all('#acts [data-a=mv],#qbox [data-a=mv]');
       if (acts.length) {
@@ -51,6 +53,7 @@ async function play(browser, name, mode) {
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
   p.on('pageerror', e => errs.push(name + ' pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load/.test(m.text())) errs.push(name + ' console ' + m.text().slice(0, 160)); });
   await p.goto('https://gns.test/?phone=1'); await sleep(900); await p.evaluate(m => { try { localStorage.clear(); } catch (e) { } window.__tapmode = m; }, mode);
+  if (process.env.BOX) await p.evaluate(b => { setAunts(optObj(), b !== 'still'); setStill(optObj(), b !== 'aunts'); optObj().sets = b === 'aunts' ? 6 : 'random'; if (b !== 'still') setNp(3); renderStart(); }, process.env.BOX);   // BOX=aunts|still|both: the added boxes on
   const first = '[data-a=play]';
   const box = await p.locator(first).first().boundingBox(); await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); await sleep(700);
   let over = false, idle = 0, log = [];

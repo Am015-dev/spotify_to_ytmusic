@@ -47,12 +47,12 @@ function tallyPop(txt, from, to, cls) {
 }
 // one tray element per (seat, kind of pile); a seat whose pile is not drawn (small tray) falls back to its counter
 function trayEl(s, k) { const b = seatBox(s); return b ? (b.querySelector('.grp[data-k="' + k + '"]') || b.querySelector('.ctr') || b) : null; }
-const TSTEPS = ['maki', 'tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi'];
+const TSTEPS = ['maki', 'tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi', 'soy'];
 function tallyParts(s, step, val) {
   // -> [{k, v, z}] piles of seat s that score `val` in this step
   const b = seatBox(s); const have = k => !!(b && b.querySelector('.grp[data-k="' + k + '"]'));
   if (step === 'maki') return have('roll') ? [{ k: 'roll', v: val }] : [];
-  if (step === 'tempura' || step === 'sashimi' || step === 'dumpling') return have(step) ? [{ k: step, v: val }] : [];
+  if (step === 'tempura' || step === 'sashimi' || step === 'dumpling' || step === 'soy') return have(step) ? [{ k: step, v: val }] : [];
   const parts = []; let sum = 0;
   if (b) for (const g of b.querySelectorAll('.grp[data-k^="n-"],.grp[data-k^="pn-"]')) {
     const k = g.dataset.k, kk = k.replace(/^p?n-/, ''), on = k[0] === 'p', n = +g.dataset.n, base = NIG[kk] * n;
@@ -62,7 +62,7 @@ function tallyParts(s, step, val) {
   if (sum !== val) return val ? [{ k: parts.length ? parts[0].k : 'ctr', v: val }] : parts.filter(x => x.z);   // never lose a point: one pop for the seat
   return parts.filter(x => x.v || x.z);
 }
-const TWORD = { maki: 'rolls', tempura: 'prawns', sashimi: 'fish', dumpling: 'buns', nigiri: 'nigiri', wasabi: 'Fire Paste' };
+const TWORD = { maki: 'rolls', tempura: 'prawns', sashimi: 'fish', dumpling: 'buns', nigiri: 'nigiri', wasabi: 'Fire Paste', soy: 'bowls' };
 // ---- the paper score sheet in the hand's place: one row per diner, filled in while their tray is counted
 function padClear() { const p = $('#kkpad'); if (p) p.remove(); }
 function padOpen(title) {
@@ -153,7 +153,7 @@ function markWinners() {
 function breakdownEl(order, ws, v, tot) {
   const F = G.final, sum = (s, k) => G.rs.reduce((a, r) => a + (r[s][k] || 0), 0);
   const rows = [['Round 1', s => G.rs[0] ? G.rs[0][s].total : 0], ['Round 2', s => G.rs[1] ? G.rs[1][s].total : 0], ['Round 3', s => G.rs[2] ? G.rs[2][s].total : 0], null,
-    ['Rolls', s => sum(s, 'maki')], ['Prawns', s => sum(s, 'tempura')], ['Fish', s => sum(s, 'sashimi')], ['Buns', s => sum(s, 'dumpling')], ['Nigiri', s => sum(s, 'nigiri') + sum(s, 'wasabi')], null,
+    ['Rolls', s => sum(s, 'maki')], ['Prawns', s => sum(s, 'tempura')], ['Fish', s => sum(s, 'sashimi')], ['Buns', s => sum(s, 'dumpling')], ['Nigiri', s => sum(s, 'nigiri') + sum(s, 'wasabi')], ...(G.soy ? [['Bowls', s => sum(s, 'soy')]] : []), null,
     ['Custard', s => F.puddingPts[s], s => F.pudding[s] + ' cup' + (F.pudding[s] === 1 ? '' : 's')]];
   const nm = s => s === v ? 'You' : pname(s), sg = n => n > 0 ? '+' + n : n < 0 ? '\u2212' + -n : '0';
   const head = h('tr', h('th'), ...order.map(s => h('th' + (ws.indexOf(s) >= 0 ? '.w' : ''), h('span.who', nm(s)), ws.indexOf(s) >= 0 ? h('span.cr', 'winner') : null)));

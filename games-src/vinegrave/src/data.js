@@ -189,7 +189,7 @@
   ];
   // 18 extras for the first on a stone; one waits in the temple for each player
   var TILES = [[g(1)], [g(1)], [g(1)], [g(0, 1)], [g(0, 1)], [g(0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [UPG], [UPG], [UPG], [{ x: 1 }], [{ x: 1 }], [{ x: 1 }], [{ d: 1 }], [{ d: 1 }], [{ d: 1 }]];   // six kinds, three of each
-  var DREAD_SUPPLY = 19;   // Dread cards in the box (2 start in each deck); when they run out, a fear tile worth -2 instead
+  var FEAR_TILES = 10, DREAD_SUPPLY = 19;   // Dread cards in the box (2 start in each deck); when they run out, a fear tile worth -2 instead
   var GLASS_VP = [0, 1, 2, 4, 6, 9, 12, 16, 23], NOTE_VP = [0, 0, 1, 2, 4, 6, 8, 10, 10], TOP = 8;
   // temple tiles: three prices (a coin and 2 tablets | a jewel | a compass and an arrowhead); 2 points for one, 6 for two next to each other, 11 for all three
   var TP = [{ coin: 1, tablet: 2 }, { jewel: 1 }, { compass: 1, arrow: 1 }], sum = function () { return Object.assign.apply(null, [{}].concat([].slice.call(arguments))); };
@@ -209,12 +209,17 @@
   var BOARDS = { 1: { TRACK: TRACK, GLASS_VP: GLASS_VP, NOTE_VP: NOTE_VP, TEMPLE: TEMPLE, SLOT1: SLOT1, SLOT2: SLOT2 },
     2: { TRACK: TRACK2, GLASS_VP: [0, 1, 2, 3, 4, 5, 10, 15, 23], NOTE_VP: [0, 0, 3, 4, 5, 8, 12, 15, 15], TEMPLE: tiles([{ compass: 1, tablet: 2 }, { jewel: 1 }, { coin: 1, arrow: 1 }]),
       SLOT1: [['car'], ['car'], ['ship'], ['ship'], ['car'], ['boot', 'boot'], ['plane'], ['ship']], SLOT2: [['car', 'car'], ['boot', 'plane'], ['car', 'ship'], ['ship', 'ship']] } };
-  var bd = function (G) { return BOARDS[G.side || 1]; };
+  // the climb of a box is laid over the climb of either shore; the places stay those of the shore
+  var LAID = {}, bd = function (G) { var s = G.side || 1; if (!G.track) return BOARDS[s]; var k = s + G.track; return LAID[k] || (LAID[k] = Object.assign({}, BOARDS[s], VD.CLIMBS[G.track])); };
   var TEMPLE_ARRIVE = [23, 21, 20, 19];   // magnifier points in the temple, by order of arrival
+  [1, 2].forEach(function (s) { BOARDS[s].TOP = TOP; BOARDS[s].ARRIVE = TEMPLE_ARRIVE; });
   var GUARD_VP = 5, IDOL_VP = 3, IDOL_SLOT_VP = [1, 2, 3, 4], ROUNDS = 5, HAND = 5, ROW = 6, EXPL = 2;
   var START = [{ coin: 2, compass: 0 }, { coin: 1, compass: 1 }, { coin: 2, compass: 1 }, { coin: 1, compass: 2 }];   // by turn order
   // ---- the rival crew (alone): 10 tiles a round. Five block a place; five act, each in a calm and a bold version (level = how many are bold). ----
-  var RIVAL = RES.map(function (k) { return { id: 'rv-' + k, name: 'Dig', a: 'dig', k: k }; }).concat([{ id: 'rv-scout', name: 'Discover', a: 'scout' }, { id: 'rv-study', name: 'Climb', a: 'study' }, { id: 'rv-hunt', name: 'Hunt', a: 'hunt' }, { id: 'rv-buyi', name: 'Buy an item', a: 'buyi' }, { id: 'rv-buya', name: 'Buy an artifact', a: 'buya' }]);
+  //      l / b = the arrow on the back of the calm / bold version: it decides the ties of the tile played before it. ----
+  var RIVAL = RES.map(function (k) { return { id: 'rv-' + k, name: 'Dig', a: 'dig', k: k, l: k === 'compass' || k === 'arrow' ? 'right' : 'left' }; }).concat([{ id: 'rv-scout', name: 'Discover', a: 'scout', l: 'left', b: 'left' }, { id: 'rv-study', name: 'Climb', a: 'study', l: 'left', b: 'right' }, { id: 'rv-hunt', name: 'Hunt', a: 'hunt', l: 'right', b: 'right' }, { id: 'rv-buyi', name: 'Buy an item', a: 'buyi', l: 'left', b: 'left' }, { id: 'rv-buya', name: 'Buy an artifact', a: 'buya', l: 'left', b: 'left' }]);
+  // the Discover tile, round 1 to 5: [level, does a guardian wake]; the calm one rests in the last round
+  var RIVAL_FIND = { calm: [[1, 1], [1, 0], [1, 1], [2, 0], null], bold: [[1, 0], [1, 1], [1, 0], [2, 1], [2, 0]] };
   var RIVAL_BOLD = { easy: 0, normal: 2, hard: 5 };
   // ---- rivals with a style: what they like, in words, and the weights the computer plays with (ai.js) ----
   var STYLES = { research: { name: 'scholar', say: 'climbs to the temple' }, explore: { name: 'explorer', say: 'finds ruins and beats guardians' }, cards: { name: 'collector', say: 'collects strong cards' }, mixed: { name: 'all-rounder', say: 'takes what is best' } };
@@ -232,10 +237,37 @@
   var n1 = function (t) { return t.map(function (x) { return TNAME[x]; }).join(' and '); };
   function opText(ops) {
     return (ops || []).map(function (o) {
+      if (o.xr) return (o.must ? 'drop ' : 'you may drop ') + (o.left ? 'the first item' : o.xr === 'i' ? 'an item' : 'a card') + ' of the stall';
+      if (o.gr) return 'one guardian gift is ready again';
+      if (o.gx) return 'turn down an unused guardian gift';
+      if (o.unset) return 'remove an idol in a shrine from the game';
+      if (o.net) return 'items you buy this round may go on top of your deck';
+      if (o.rider) return 'this round a guardian gift may also change a good one step up';
+      if (o.pick) return (o.pick === 'lens' ? 'one, two or all three (by 2, 4 or 7 steps climbed): ' : 'pick ' + o.pick + ': ') + o.of.map(opText).join(' / ');
+      if (o.aid) return 'look at the top ' + o.aid + ' cards of your deck: drop up to 2 for good, or keep 1; the rest goes back in any order';
+      if (o.bor) return 'use an item of the stall as if you had played it';
+      if (o.alone) return 'nothing else in your play area: ' + opText(o.alone[0]) + '; otherwise ' + opText(o.alone[1]);
+      if (o.slot) return 'use one gift of your shrines';
+      if (o.tier) return { guard: 'by guardians you beat', arts: 'by artifacts in your play area', items: 'by items in your play area', out: 'by explorers you have out' }[o.tier] + ': ' + o.of.map(function (x, i) { return o.t[i] + '+ ' + opText(x); }).join(' / ');
+      if (o.bird) return 'the hawk flies one place on';
+      if (o.cs) return 'put ' + resText(o.cs) + ' into your case';
+      if (o.swa) return 'you may swap an artifact of your shelf with one of the stall';
+      if (o.sn) return 'pay a snack';
+      if (o.idf) return 'use the gift of an idol on a hidden place';
+      if (o.dbl) return 'if you discover something this turn, draw two ' + (o.dbl === 'site' ? 'places' : 'guardians') + ' and keep one';
+      if (o.blind) return 'if you discover something this turn, you may drop a card for good instead of using the idol gift';
+      if (o.rit) return 'perform a ritual';
+      if (o.so) return 'hire a helper, or train one to gold';
+      if (o.vol) return 'use a free ruin, then the volcano swallows it';
+      if (o.mart) return 'use the artifact on this step';
+      if (o.lift) return 'put it on top of your deck';
+      if (o.post) return 'use the Parcel Post: it comes to your hand';
+      if (o.hand) return 'if played from your hand';
       if (o.per) return 'gain ' + resText(o.g) + ' for each ' + (o.per === 'idol' ? 'idol you have' : o.per === 'out' ? 'explorer you have out' : 'guardian you beat or stand beside') + ', up to ' + o.max;
       if (o.g) return 'gain ' + resText(o.g);
       if (o.p) return 'pay ' + resText(o.p);
       if (o.pt) return 'pay a ' + n1(o.pt);
+      if (o.u && o.last) return 'you may use up one of the drawn cards to ' + opText(o.u);
       if (o.d) return 'draw ' + o.d + ' card' + (o.d > 1 ? 's' : '');
       if (o.x) return 'drop a card for good';
       if (o.u) return 'use up a card' + (o.u.length ? ' to ' + opText(o.u) : ' from your hand');
@@ -258,15 +290,16 @@
       if (o.look) return o.low ? (o.look > 1 ? 'look at the bottom ' + o.look + ' cards of your deck and keep one' : 'draw the bottom card of your deck') : 'look at the top ' + o.look + ' cards of your deck, keep one and put one back';
       if (o.peek) return 'take the goods of the next hidden ' + (o.peek === 2 ? 'deep ruin' : 'ruin') + ' in the stack';
       if (o.dug) return 'the last item of the stall is dropped, then take any dropped item for nothing';
-      if (o.b) return o.o >= 9 ? 'take ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for nothing' + (o.to === 'hand' ? ', into your hand' : o.to ? ', on top of your deck' : '') : 'buy ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for ' + o.o + ' less' + (o.top ? ', the next one of the stack too' : '');
+      if (o.b) return o.o >= 9 ? 'take ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for nothing' + (o.to === 'hand' ? ', into your hand' : o.to ? ', on top of your deck' : '') : 'buy ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' for ' + o.o + ' less' + (o.top ? ', the next one of the stack too' : '') + (o.burn ? '; it leaves the game after its use' : '');
       if (o.fd) return o.tw ? 'send an explorer to a camp for nothing and take its goods twice' : 'send an explorer to a known place, the trip is free';
-      if (o.mv != null) return 'move an explorer to a free ' + (o.mv ? 'camp or ruin' : 'camp') + ' and dig there';
-      if (o.act) return 'take the goods of ' + (o.act > 1 ? o.act + ' different camps' : (o.un ? 'a free ' : 'any known ') + (o.l ? 'ruin' : 'camp')).replace('known camp', 'camp');
+      if (o.mv != null) return 'move an explorer ' + (o.fr === 1 ? 'from a ruin ' : o.fr === 0 ? 'from a camp ' : '') + 'to ' + (o.fr === 0 ? 'another' : 'a') + ' free ' + (o.mv ? 'camp or ruin' : 'camp') + ' and dig there';
+      if (o.act) return 'take the goods of ' + (o.act > 1 ? o.act + ' different camps' : (o.un ? 'a free ' : o.oc ? 'an occupied ' : 'any known ') + (o.l > 1 ? 'deep ruin' : o.l ? 'ruin' : 'camp') + (o.row ? ' in a row where you have an explorer' : '')).replace('known camp', 'camp');
       if (o.beat) return 'beat a guardian ' + (o.any ? '' : 'where you stand ') + 'for nothing';
       if (o.as) return 'hire a helper';
       if (o.up) return 'train a helper to gold';
+      if (o.ex) return 'this card leaves the game';
       if (o.rf) return o.rf > 1 ? 'wake two of your helpers' : 'wake one of your helpers';
-      if (o.use) return 'use the ' + (o.use === 's' ? 'silver' : 'gold') + ' skill of a waiting helper';
+      if (o.use) return 'use the ' + (o.use === 's' ? 'silver' : 'gold') + ' skill of ' + (o.nt ? 'another' : 'a') + ' waiting helper' + (o.und ? ', who then goes under his stack' : '');
       if (o.ex) return 'this card leaves the game';
       if (o.two) return 'pick two: ' + o.two.map(opText).join(' / ');
       if (o.or) return o.or.map(function (x) { var e = x.length && x[x.length - 1].end; return e ? 'pass for this round and ' + opText(x.slice(0, -1)) : x.length ? opText(x) : 'nothing'; }).join(' OR ');
@@ -333,9 +366,17 @@
     quick: { intro: ['Fresh footprints on the beach: someone landed before you.', 'Storm clouds over the vines. Five rounds before the rain.', 'A rival crew hums at their campfire. Outdig them.'],
       win: 'The island remembers your name.', lose: 'The vines close behind you. Come back stronger.' }
   };
-  var VD = { STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }),
+  // a box adds its cards, places, guardians, idols and helpers to the dictionaries; the lists of the base box stay as they are
+  var said = function (c) { if (!c.text) c.text = opText(c.ops).replace(/^./, function (m) { return m.toUpperCase(); }) + '.' + (c.free ? ' Free: it costs no turn.' : '') + (c.main ? ' Or, as your main action: ' + opText(c.main) + '.' : ''); };
+  function add(X) {
+    var N = Object.assign({}, X.cards, mk(X.item || [], 'item'), mk(X.art || [], 'art')); Object.keys(N).forEach(function (k) { CARDS[k] = N[k]; said(N[k]); });
+    (X.guard || []).forEach(function (r) { GUARD[r[0]] = { id: r[0], name: r[1], cost: r[2], tr: signs(r[3]), boon: r[4], ref: r[5], use: r[6] || 0, text: 'Gift: ' + opText(r[4]) + '.' }; });
+    [X.s1 || [], X.s2 || []].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
+    (X.idol || []).forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; }); (X.help || []).forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
+  }
+  var VD = { kit: { g: g, pay: pay, signs: signs, c: c, tiles: tiles, add: add }, STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }),
     GUARD: GUARD, GUARDS: GU.map(function (r) { return r[0]; }), SITE: SITE, CAMP: CAMP, CAMP2: CAMP2, SLOT1: SLOT1, SLOT2: SLOT2, DISC: DISC, S1: S1.map(function (r) { return r[0]; }), S2: S2.map(function (r) { return r[0]; }),
     IDOL: IDOL, IDOLS: ID.map(function (r) { return r[0]; }), SHRINE: SHRINE, SLOTS: SLOTS, HELP: HELP, HELPERS: AS.map(function (r) { return r[0]; }), BOARDS: BOARDS, bd: bd, TRACK: TRACK, TILES: TILES, DREAD_SUPPLY: DREAD_SUPPLY, NOTE_VP: NOTE_VP, GLASS_VP: GLASS_VP, TOP: TOP, TEMPLE: TEMPLE, TEMPLE_ARRIVE: TEMPLE_ARRIVE,
-    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
+    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, RIVAL_FIND: RIVAL_FIND, FEAR_TILES: FEAR_TILES, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
   if (typeof module !== 'undefined' && module.exports) module.exports = VD; else root.VD = VD;
 })(typeof window !== 'undefined' ? window : this);

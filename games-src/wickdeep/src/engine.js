@@ -103,10 +103,11 @@
     var m1 = modValue([plain[0]], base, cap), m2 = modValue([plain[1]], base, cap);
     return m2.v < m1.v ? { pick: [plain[1]], other: [plain[0]].concat(ign), m: m2 } : { pick: [plain[0]], other: [plain[1]].concat(ign), m: m1 };
   }
-  // bless / curse supply: 10 of each across all decks (truth COND-18)
+  // supply (truth COND-18): 10 blessings for everybody, 10 curses for the foes' deck and 10 others for the heroes' decks
   function tmpCount(G, kind) { var n = 0; [G.mamd].concat(G.figs.map(function (f) { return f.amd; })).forEach(function (d) { if (d) d.draw.forEach(function (c) { if (c[kind]) n++; }); }); return n; }
   function addTmp(G, deck, kind) {
-    if (!deck || tmpCount(G, kind) >= 10) return false;
+    var own = function (d) { return d ? d.draw.filter(function (c) { return c[kind]; }).length : 0; }, foes = own(G.mamd);
+    if (!deck || (kind === 'curse' ? (deck === G.mamd ? foes : tmpCount(G, kind) - foes) : tmpCount(G, kind)) >= 10) return false;
     deck.draw.splice(Math.floor(rnd(G) * (deck.draw.length + 1)), 0, kind === 'bless' ? { v: 'x2', tmp: 1, bless: 1 } : { v: 'null', tmp: 1, curse: 1 });
     return true;
   }

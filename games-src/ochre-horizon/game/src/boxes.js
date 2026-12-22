@@ -11,13 +11,59 @@ var BOX = [
     rules: ['Before the game you see four head starts and keep two, free. When everybody has a company, each player in turn plays both. They stay with you and their tags count.',
       'One you cannot carry out is dropped for 15 credits.', '7 new projects and 5 new companies join the piles. With "Cards only" there are no head starts.',
       'The wild tag counts as any one tag when a card or an action asks for tags, and for goals. It never counts for prizes or for points.',
-      'Alone you have 12 generations instead of 14.'] }
+      'Alone you have 12 generations instead of 14.'] },
+  { k: 'x3', name: 'The sister planet', line: 'Zohra wants air too.', opts: [[false, 'Off'], [true, 'On'], ['nogov', 'No government']],
+    rules: ['A small second planet, Zohra, has its own track from 0 to 30 %, 2 % a step. Each step gives 1 rating. At 8 % you draw a card, at 16 % you get 1 more rating. Zohra does not end the game.',
+      'A new project raises Zohra a step for 15 credits. 49 new cards and 5 companies join the piles. Four cards place a city on or near Zohra: such a city touches nothing.',
+      'Floaters are things that lie on cards, like microbes. Cards that shift what a card needs also shift Zohra.',
+      'After each harvest the first player raises one track by a step, or places an ocean, for the government. Nobody gets rating or a bonus for it, but cards that watch still pay. If the planet was finished at the harvest, the game ends before that. With "No government" this step is left out.',
+      'There is a sixth goal, 7 floaters, and a sixth prize, most Zohra tags. Still only three of each.', 'Alone, Zohra must be full too.'] },
+  { k: 'x5', name: 'Moon outposts', line: 'Small moons, ships and trade.', opts: [[false, 'Off'], [true, 'On']],
+    rules: ['Outpost tiles lie beside the planet: five for two players, players and two for more. Each has a track with a marker, room for three settlers, and one place for a ship.',
+      '<b>Settle</b> (a project, 17 credits): your cube goes on the lowest free step, and you get what the tile gives its settler. One cube of yours on each tile, unless a card says otherwise.',
+      '<b>Trade</b> (an action): pay 9 credits, 3 energy or 3 titanium and send your ship to a tile without one. You get what the marker shows. Then every settler there gets the settler bonus, once for each cube. Then the marker falls back to just behind the last cube.',
+      'After the harvest the ships come home and every marker goes up a step. Everybody has one ship; some cards give another.',
+      'Three tiles are closed until somebody has a card that can hold their microbes, animals or floaters.', '49 new cards and 5 companies join the piles.',
+      'Alone you start with 2 credit production less, get four tiles and give one back.'] }
 ];
+// ---------- the outposts ----------
+function outShort(k) { var T = OH.MAP.OUT[k]; return { c: T, build: opsWord(T.build), bonus: opsWord(T.bonus) }; }
+function opsWord(l) { return l.map(function (o) { var n = o.n || 1; return o.op === 'prod' ? '+' + n + ' ' + resName(o.r, 1) + ' production' : o.op === 'gain' ? n + ' ' + resName(o.r, n) : o.op === 'ocean' ? 'an ocean' : o.op === 'draw' ? n + (n > 1 ? ' cards' : ' card') : o.op === 'drop' ? 'then drop 1' : n + ' ' + o.kind + (n > 1 ? 's' : '') + ' on a card'; }).join(', '); }
+function outCell(k, i) { var T = OH.MAP.OUT[k], v = T.steps[i]; return k === 'sea' ? A.cube(v) : '<b>' + v + '</b>'; }
+// one tile as it lies there: moon, track, cubes, marker, ship. foot: its buttons
+function outTileHTML(t, foot) {
+  var T = OH.MAP.OUT[t.k], w = outShort(t.k), x = '', i;
+  for (i = 0; i < 7; i++) x += '<span class="os' + (i === t.at && !t.shut ? ' at' : '') + '">' + (t.own[i] !== undefined ? '<i class="ocb" style="' + pc(t.own[i]) + '"></i>' : '') + outCell(t.k, i) + '</span>';
+  return '<div class="ot wood' + (t.shut ? ' shut' : '') + '" data-out="' + t.k + '"><div class="oh"><i class="moon" style="--m:' + T.col + '">' + A.gl(T.i) + '</i><b>' + T.name + '</b>' + (t.ship >= 0 ? '<span class="oship" style="' + pc(t.ship) + '">' + A.gl('ship') + (t.ship ? who(t.ship) : 'Yours') + '</span>' : t.shut ? '<span class="oship none">closed</span>' : '') + '</div>' +
+    '<div class="otr">' + x + '</div><p><small>Settler: ' + w.build + '. At every trade: ' + w.bonus + '.</small></p>' + (t.shut ? '<p><small>Opens when a card in play can hold a ' + T.holds + '.</small></p>' : '') + (foot ? '<div class="of2">' + foot + '</div>' : '') + '</div>';
+}
+function outWin() {
+  var G = OH.G, my = myTurn(), can = OH.tradeable(0), sc = OH.stdCost(0, 'settle'), rich = my && ['mc', 'energy', 'ti'].some(function (r) { return can.length && OH.tradeOk(0, can[0], r); });
+  openWin('Outposts', '<p>' + (OH.freeShips(0) ? 'Your ship is free: trade for ' + ['mc', 'energy', 'ti'].map(function (r) { return OH.tradeCost(0, r) + ' ' + A.cube(r); }).join(' or ') + '.' : 'Your ships are out until the harvest.') + '</p><div class="outs">' + G.out.map(function (t) {
+    var ok = OH.settleable(0).indexOf(t.k) >= 0; return outTileHTML(t, t.shut ? '' : '<button class="btn" data-oset="' + t.k + '"' + (my && ok && OH.stdOk(0, 'settle') ? '' : ' disabled') + '>' + (t.own.indexOf(0) >= 0 ? 'Settled' : 'Settle ' + sc) + '</button><button class="btn go" data-otr="' + t.k + '"' + (rich && can.indexOf(t.k) >= 0 ? '' : ' disabled') + '>Trade</button>'); }).join('') + '</div>', '', { w: 1240, k: 'out' });
+}
+// settle, add a tile, move a marker, a free trade: touch the tile
+function outAsk(h, d) {
+  var say = { settle: ['settle where?', 'Settle here'], newtile: ['add which tile?', 'Add it'], freetrade: ['trade where?', 'Trade here'], marker: [d.dir > 0 ? 'which marker goes up?' : 'which marker goes down?', d.dir > 0 ? 'Up a step' : 'Down a step'] }[h];
+  openWin(from(d) + say[0], '<div class="outs">' + d.list.map(function (k) { var t = OH.outTile(k) || { k: k, at: 1, own: [], ship: -1 }; return outTileHTML(t, '<button class="btn go" data-opick="' + k + '">' + say[1] + '</button>' + (h === 'freetrade' && OH.tradeStep(0) && t.at < 6 ? '<button class="btn" data-opick="' + k + ',' + Math.min(OH.tradeStep(0), 6 - t.at) + '">Marker up first</button>' : '')); }).join('') + '</div>', '', { peek: true, stay: true, k: 'qout', w: 1240 });
+}
+function tradeWin(k, up) {
+  var t = OH.outTile(k), T = OH.MAP.OUT[k], mx = Math.min(OH.tradeStep(0), 6 - t.at); up = up === undefined ? mx : up; var got = T.trade[t.at + up], mine = t.own.filter(function (p) { return p === 0; }).length; UI.trade = { k: k, up: up };
+  openWin('Trade with ' + T.name, '<p style="font-size:1.12em">You get <b>' + (got.length ? opsWord(got) : 'nothing at this step') + '</b>' + (mine ? ' and as settler ' + opsWord(T.bonus) + (mine > 1 ? ', ' + mine + ' times' : '') : '') + '.</p>' + OH.others(0).filter(function (p) { return t.own.indexOf(p) >= 0; }).map(function (p) { return '<p>' + chip(p, who(p)) + ' gets ' + opsWord(T.bonus) + '.</p>'; }).join('') +
+    (mx ? '<p><b>Marker up first?</b></p><div class="seg">' + Array.from({ length: mx + 1 }, function (_, i) { return '<button class="btn' + (i === up ? ' on' : '') + '" data-otr="' + k + ',' + i + '">' + (i ? '+' + i : 'No') + '</button>'; }).join('') + '</div>' : '') + '<p><b>Pay with</b></p><div class="seg">' + ['mc', 'energy', 'ti'].map(function (r) { return '<button class="btn go" data-opay="' + r + '"' + (OH.tradeOk(0, k, r) && myTurn() ? '' : ' disabled') + '>' + OH.tradeCost(0, r) + ' ' + A.cube(r) + '</button>'; }).join('') + '</div>', '<button class="btn" data-w="out">Back</button>', { w: 560, k: 'trade' });
+}
+function outTap(d) {   // true when the touch was for the outposts
+  if (d.oset) { UI.osettle = d.oset; closeWin(); act({ t: 'std', k: 'settle' }); if (OH.G.pending && OH.G.pending.h === 'settle' && OH.G.pending.d.list.indexOf(d.oset) >= 0) { closeWin(); act({ t: 'settle', k: d.oset }); } }
+  else if (d.otr) { var a = d.otr.split(','); tradeWin(a[0], a[1] === undefined ? undefined : +a[1]); } else if (d.opay) { var x = UI.trade; closeWin(); act({ t: 'trade', k: x.k, r: d.opay, up: x.up }); }
+  else if (d.opick) { var b = d.opick.split(','), h = OH.G.pending.h; closeWin(); act({ t: h, k: b[0], up: +b[1] || 0 }); } else if (d.w === 'out') outWin(); else return false;
+  return true;
+}
+function sisterWin() { var G = OH.G; openWin('Zohra, the sister planet', '<div class="hc" style="align-items:center"><svg viewBox="-48 -48 96 96" style="width:min(230px,60vw);flex:none">' + sisterNow(true) + '</svg><div class="tx"><p style="font-size:1.12em"><b>' + G.sister + ' of 30 %.</b> Each step is +1 rating.</p><p>At 8 %: a card. At 16 %: 1 more rating.</p>' + ['v1', 'v2', 'v3', 'v4'].filter(function (k) { return G.tiles[k]; }).map(function (k) { return '<p>' + chip(G.tiles[k].o, who(G.tiles[k].o)) + ' ' + OH.MAP.OFFMAP[k].name + '</p>'; }).join('') + '</div></div>', '', { w: 640 }); }
 function ngVal(v) { return v === 'true' ? true : v === 'false' ? false : v; }
 function boxesOn(o) { return BOX.filter(function (b) { return o && o[b.k]; }); }
 function boxNames(o) { return boxesOn(o).map(function (b) { return b.name; }).join(', '); }
-function boxPick(o) { return BOX.reduce(function (r, b) { if (o[b.k]) r[b.k] = o[b.k]; return r; }, {}); }
-function boxRows() { return '<h3 style="margin-top:16px">Extra boxes</h3><p>Each adds new cards and rules. Best one at a time.</p>' + BOX.map(function (b) { return '<div class="bx"><span><b>' + b.name + '</b><br>' + b.line + '</span><span class="seg" role="group" aria-label="' + b.name + '">' + b.opts.map(function (x) { return '<button class="btn' + ((NG[b.k] || false) === x[0] ? ' on' : '') + '" data-ng="' + b.k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>'; }).join(''); }
+function boxPick(o) { return BOX.reduce(function (r, b) { if (o[b.k]) r[b.k] = o[b.k]; return r; }, o.fresh ? { fresh: true } : {}); }
+function boxRows() { return '<h3 style="margin-top:16px">Extra boxes</h3><p>Each adds new cards and rules. Best one at a time.</p>' + BOX.map(function (b) { return '<div class="bx"><span><b>' + b.name + '</b><br>' + b.line + '</span><span class="seg" role="group" aria-label="' + b.name + '">' + b.opts.map(function (x) { return '<button class="btn' + ((NG[b.k] || false) === x[0] ? ' on' : '') + '" data-ng="' + b.k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>'; }).join('') + (NG.players && ['x3', 'x4', 'x5', 'x6', 'x7'].some(function (k) { return NG[k]; }) ? '<div class="bx"><span><b>New companies</b><br>Choose from the piles, or one new one for sure.</span><span class="seg" role="group" aria-label="New companies">' + [[false, 'Mixed in'], [true, 'One each']].map(function (x) { return '<button class="btn' + ((NG.fresh || false) === x[0] ? ' on' : '') + '" data-ng="fresh,' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>' : ''); }
 // their pages in the rules book: at most 80 words a page
 function boxPages() {
   var out = [], words = function (t) { return t.split(' ').length; };

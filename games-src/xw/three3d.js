@@ -263,7 +263,30 @@ const DESIGN={
   wedge(K){K.add('hull',plate([[.9,0],[.2,1.1],[-.3,2.3],[-.9,2.4],[-.6,1.2],[-1.,0],[-.6,-1.2],[-.9,-2.4],[-.3,-2.3],[.2,-1.1]],.22,.06));
     K.add('hull2',latheX([[0,1.9],[.2,1.6],[.4,.9],[.45,-.4],[.38,-1.1]],14,.85,1),[0,.12,0]);K.add('glass',canopyG(.8,.42,.26),[.9,.42,0]);
     for(const sd of [1,-1]){K.add('hull2',cyl(.24,.22,1.4,12),[-.6,0,2.3*sd]);engine(K,[-1.3,0,2.3*sd],.22);K.add('metal',cyl(.04,.04,1.,6),[.5,0,2.3*sd]);K.add('trim',plate([[-.2,1.2*sd],[-.6,2.1*sd],[-.8,2.1*sd],[-.45,1.2*sd]],.02,0),[0,.13,0]);
-      K.fx.push({k:'lamp',p:[-.9,.25,2.4*sd],c:sd>0?0x6fff9a:0xff5050,blink:1})}engine(K,[-1.1,.12,0],.26)}};
+      K.fx.push({k:'lamp',p:[-.9,.25,2.4*sd],c:sd>0?0x6fff9a:0xff5050,blink:1})}engine(K,[-1.1,.12,0],.26)},
+  // Compact "Midge" patrol fighter: a stubby teardrop held in a ring-shaped tail
+  midge(K){K.add('hull',latheX([[0,1.5],[.3,1.3],[.58,.7],[.62,.1],[.42,-.8],[.24,-1.5]],14,.85,1));K.add('glass',canopyG(.85,.62,.32),[.62,.36,0]);
+    K.add('hull2',new THREE.TorusGeometry(1.05,.13,8,28).rotateY(PI/2),[-1.05,0,0]);K.add('trim',new THREE.TorusGeometry(1.05,.145,8,28).rotateY(PI/2).scale(.35,1,1),[-.9,0,0]);
+    for(let i=0;i<4;i++){const a=PI/4+i*PI/2;K.add('hull2',box(.5,.07,.75),[-1.05,Math.sin(a)*.66,Math.cos(a)*.66],[-a,0,0])}
+    K.pair('metal',()=>cyl(.05,.04,.9,8),[.95,-.18,.46]);engine(K,[-1.5,0,0],.26);K.fx.push({k:'lamp',p:[-1.05,0,1.2],c:0x6fff9a,s:.5,blink:1},{k:'lamp',p:[-1.05,0,-1.2],c:0xff5050,s:.5,blink:1,ph:1})},
+  // Armada "Trident" assault fighter: a tuning-fork prow, two long tines around a short spike, on a broad shield-shaped stern
+  trident(K){K.add('hull',plate([[.2,.5],[-.5,1.25],[-1.7,1.05],[-2.,0],[-1.7,-1.05],[-.5,-1.25],[.2,-.5]],.42,.08));K.add('hull2',plate([[-.2,.4],[-1.4,.7],[-1.6,0],[-1.4,-.7],[-.2,-.4]],.22,.05),[0,.3,0]);
+    K.add('hull',latheX([[0,1.1],[.16,.8],[.3,.2],[.32,-.6]],6,.8,1),[0,.05,0]);K.add('glass',new THREE.SphereGeometry(.3,6,4,0,PI*2,0,PI/2),[-.35,.42,0],[0,PI/6,0],[1.6,.9,1]);
+    K.pair('hull',sd=>plate([[-.4,.72*sd],[2.35,.62*sd],[2.5,.78*sd],[1.6,1.05*sd],[-.4,1.2*sd]],.26,.05),[0,0,0]);K.pair('trim',sd=>plate([[1.7,.68*sd],[2.35,.65*sd],[2.45,.78*sd],[1.65,.98*sd]],.04,0),[0,.17,0]);
+    K.pair('metal',()=>cyl(.05,.04,.8,8),[2.6,0,.72]);for(let i=0;i<4;i++)K.add('metal',box(.08,.06,.7),[-.9-i*.16,.44,0]);
+    for(const sd of [1,-1]){engine(K,[-1.75,0,.62*sd],.27);K.fx.push({k:'lamp',p:[-1.2,.2,1.2*sd],c:0xff3040,s:.55,blink:1,ph:sd})}},
+  // Compact "Heron" long-range fighter: a long neck with a sensor disc, a crescent tail swept forward
+  heron(K){K.add('hull',latheX([[0,2.6],[.1,2.4],[.2,1.6],[.24,.5],[.42,-.4],[.46,-1.2],[.34,-1.9]],12,.85,1));K.add('glass',canopyG(.9,.4,.28),[-.05,.3,0]);
+    K.add('hull2',new THREE.CylinderGeometry(.56,.56,.12,24),[1.25,.3,0]);K.add('trim',new THREE.CylinderGeometry(.4,.4,.14,24),[1.25,.31,0]);K.add('metal',box(.2,.2,.1),[1.25,.18,0]);
+    K.add('hull',plate([[-1.2,0],[-1.,.8],[-.3,1.7],[.35,2.],[-.2,2.05],[-1.2,1.7],[-1.8,.9],[-1.9,0],[-1.8,-.9],[-1.2,-1.7],[-.2,-2.05],[.35,-2.],[-.3,-1.7],[-1.,-.8]],.12));
+    K.pair('trim',sd=>plate([[-.3,1.72*sd],[.3,1.98*sd],[-.2,2.03*sd],[-.75,1.85*sd]],.02,0),[0,.08,0]);K.pair('metal',()=>cyl(.05,.04,1.1,8),[.5,0,1.98]);
+    for(const sd of [1,-1]){K.add('hull2',cyl(.2,.2,.9,12),[-1.6,.05,.7*sd]);engine(K,[-2.05,.05,.7*sd],.2);K.fx.push({k:'lamp',p:[-.2,.1,2.05*sd],c:sd>0?0x6fff9a:0xff5050,s:.5,blink:1,ph:sd})}engine(K,[-1.9,0,0],.24)},
+  // Armada "Shade" infiltrator: a flat manta with rolled wing edges and a long tail boom
+  shade(K){K.add('hull',plate([[1.5,0],[1.35,.45],[.6,.9],[-.1,2.],[-.55,2.1],[-.7,1.],[-1.1,.35],[-1.1,-.35],[-.7,-1.],[-.55,-2.1],[-.1,-2.],[.6,-.9],[1.35,-.45]],.18,.07));
+    K.add('hull2',latheX([[0,1.2],[.3,.9],[.52,.2],[.4,-.7],[.12,-1.2]],14,.55,1),[0,.1,0]);K.add('glass',canopyG(.7,.5,.2),[.6,.3,0]);
+    K.add('hull2',cyl(.09,.13,1.6,8),[-1.7,.05,0]);K.add('trim',plate([[.15,0],[-.25,0],[-.4,.45],[-.15,.45]],.05),[-2.3,.1,0],[PI/2,0,0]);
+    K.pair('trim',sd=>plate([[.5,.92*sd],[-.1,1.88*sd],[-.25,1.88*sd],[.3,.9*sd]],.02,0),[0,.12,0]);K.pair('metal',()=>cyl(.05,.05,.9,8),[1.3,-.05,.62]);
+    for(const sd of [1,-1]){engine(K,[-1.,0,.62*sd],.2);K.fx.push({k:'lamp',p:[-.4,.12,2.05*sd],c:0xff3040,s:.5,blink:1,ph:sd})}}};
 const MODELS={};for(const k in DESIGN)MODELS[k]=c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
 // ---- bases: glossy black plastic with a printed pilot token (name, skill, firing arc), a lit faction rim and a clear acrylic peg ----
 function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{};return canvasTex(512,512,(x,w,h)=>{
@@ -299,6 +322,9 @@ function bombMesh(t){const g=new THREE.Group();const mine=t.k==='mine';const H=h
   for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.08,.14,.7,6),core.material);const d=new THREE.Vector3().setFromSphericalCoords(1,Math.acos(1-2*(i+.5)/6),i*2.4);sp.position.copy(d.clone().multiplyScalar(1.1)).add(new THREE.Vector3(0,.9,0));sp.lookAt(core.position.clone().add(d.multiplyScalar(3)));sp.rotateX(PI/2);g.add(sp)}
   const lamp=new THREE.Mesh(sphere(.25),new THREE.MeshBasicMaterial({color:new THREE.Color(mine?0x66ccff:0xff7733).multiplyScalar(3)}));lamp.position.y=1.9;g.add(lamp);
   const l=glow(mine?0x66ccff:0xff7733,3.2,.8);l.position.y=1.9;g.add(l);g.userData.lamp=l;g.position.copy(W(t.x,t.y));g.userData.bomb=t.id;return g}
+// a cloaked ship: the same hull as clear, glowing glass (its own materials come back when it decloaks)
+function cloakLook(g,on){if(!!g.userData.cloak===!!on)return;g.userData.cloak=!!on;const M=V3.ghost=V3.ghost||new THREE.MeshBasicMaterial({color:0x7fd8ff,transparent:true,opacity:.2,depthWrite:false,blending:THREE.AdditiveBlending});
+  g.userData.mdl.traverse(o=>{if(!o.isMesh||o.isSprite)return;if(on){if(!o.userData.mat0)o.userData.mat0=o.material;o.material=M;o.castShadow=false}else if(o.userData.mat0){o.material=o.userData.mat0;o.castShadow=true}})}
 function shipMesh(s){const g=new THREE.Group();const b=S3(B(s));const fc=sideCol3(s.side);
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(b*1.7,b*1.7),new THREE.MeshBasicMaterial({map:blobTex(),transparent:true,depthWrite:false,opacity:.8}));blob.rotation.x=-PI/2;blob.position.y=.02;g.add(blob);
   const plastic=new THREE.MeshPhysicalMaterial({color:0x30323c,roughness:.28,metalness:0,clearcoat:.8,clearcoatRoughness:.15});
@@ -444,7 +470,8 @@ function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSi
 // ---- labels ----
 function tags3D(){const box=document.getElementById('tags');if(!box)return;for(const s of G.ships){let el=V3.labels[s.id];if(!el){el=V3.labels[s.id]=document.createElement('div');el.className='tag';box.appendChild(el)}
     if(!s.alive){el.style.display='none';continue}const hp=s.hull-hullDmg(s);
-    el.classList.toggle('s0',!sideIx(s.side));el.classList.toggle('s1',!!sideIx(s.side));el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
+    if(V3.ships[s.id])cloakLook(V3.ships[s.id],s.cloak);
+    el.classList.toggle('s0',!sideIx(s.side));el.classList.toggle('s1',!!sideIx(s.side));el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${s.cloak?' <em class="io">cloaked</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
     el.classList.toggle('on',G.cur===s.id&&G.phase!=='plan');el.classList.toggle('sel',UI.sel===s.id);
     const tg=G.phase==='target'&&G.cur&&typeof humanTurn==='function'&&humanTurn()&&weaponsFor(ship(G.cur)).some(w=>w.targets.some(t=>t.id===s.id));el.classList.toggle('tgt',!!tg);}}
 // ---- camera: drag to orbit, right-drag or two fingers to pan, wheel/pinch to zoom ----

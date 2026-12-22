@@ -149,7 +149,7 @@ function netTgt(type,t){const I=v=>Number.isInteger(v),nm=MAP.length;
   case 'gather':return t&&typeof t==='object'&&I(t.pos)&&t.pos>=0&&t.pos<nm&&I(t.i)&&t.i>=0&&t.i<10?{v:{pos:t.pos,i:t.i}}:null;
   case 'build':{if(!t||typeof t!=='object'||typeof t.k!=='string'||t.k.length>24)return null;const k=t.k;if(k==='cross')return I(t.cross)&&t.cross>=0&&t.cross<nm&&G.scen==='hexed'?{v:{k,cross:t.cross}}:null;
     if(['shelter','roof','pal','weapon'].includes(k)||Object.prototype.hasOwnProperty.call(INVENTIONS,k)||Object.prototype.hasOwnProperty.call(SCENARIOS[G.scen].invs||{},k))return {v:{k}};return null}
-  case 'special':return typeof t==='string'&&Object.prototype.hasOwnProperty.call(SC().specials||{},t)?{v:t}:null}return null}
+  case 'special':return typeof t==='string'&&Object.prototype.hasOwnProperty.call(SPECS(),t)?{v:t}:null}return null}
 function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;const c=P(seat);if(!c||!hum(c))return null;
   const lead=netLead();const I=Number.isInteger;
   const own=pid=>{if(typeof pid!=='string'||pid.length>12)return false;const p=pawnInfo(pid);if(!p)return false;return p.c!=null?p.c===seat:seat===lead};
