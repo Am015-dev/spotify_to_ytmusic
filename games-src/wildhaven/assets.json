@@ -1,14 +1,20 @@
 {
- "note": "Wildhaven art map. src = repo source picture. See ART-MAP.md and check-art.py.",
+ "note": "Wildhaven art map. src = repo source picture, or archive.org item/page of the 1890s natural history plates (public domain). See ART-MAP.md and check-art.py.",
  "items": [
   {
    "stem": "a-401",
    "kind": "animal",
    "id": "401",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-cheetah.webp",
-   "subject": "cheetah"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n482",
+   "subject": "cheetah",
+   "crop": [
+    0,
+    0.4,
+    0.33,
+    0.72
+   ]
   },
   {
    "stem": "a-402",
@@ -16,440 +22,734 @@
    "id": "402",
    "w": 400,
    "h": 400,
-   "src": "games-src/free-library/vinegrave/guard-temple-cat.webp",
-   "subject": "temple cat"
+   "src": "archive.org/royalnaturalhist01unse/n395",
+   "subject": "lion",
+   "crop": [
+    0,
+    0.45,
+    0.45,
+    0.84
+   ]
   },
   {
    "stem": "a-403",
    "kind": "animal",
    "id": "403",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-jaguar.webp",
-   "subject": "jaguar"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n424",
+   "subject": "leopard",
+   "crop": [
+    0,
+    0.4,
+    0.62,
+    0.7
+   ]
   },
   {
    "stem": "a-404",
    "kind": "animal",
    "id": "404",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vinegrave/idol-cat.webp",
-   "subject": "cat"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n473",
+   "subject": "caracal",
+   "crop": [
+    0,
+    0.55,
+    0.68,
+    0.9
+   ]
   },
   {
    "stem": "a-405",
    "kind": "animal",
    "id": "405",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-fox.webp",
-   "subject": "fox"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n73",
+   "subject": "fennec fox",
+   "crop": [
+    -90,
+    0.45,
+    0.5,
+    0.5
+   ]
   },
   {
    "stem": "a-406",
    "kind": "animal",
    "id": "406",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-tiger.webp",
-   "subject": "tiger"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n413",
+   "subject": "tiger",
+   "crop": [
+    0,
+    0.66,
+    0.45,
+    0.68
+   ]
   },
   {
    "stem": "a-407",
    "kind": "animal",
    "id": "407",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-tiger.webp",
-   "subject": "tiger"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n410",
+   "subject": "tiger",
+   "crop": [
+    0,
+    0.42,
+    0.42,
+    0.52
+   ]
   },
   {
    "stem": "a-408",
    "kind": "animal",
    "id": "408",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-a.webp",
-   "subject": "bear a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n43",
+   "subject": "sloth bear",
+   "crop": [
+    0,
+    0.45,
+    0.35,
+    0.9
+   ]
   },
   {
    "stem": "a-409",
    "kind": "animal",
    "id": "409",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-a.webp",
-   "subject": "bear a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n36",
+   "subject": "himalayan black bear",
+   "crop": [
+    0,
+    0.42,
+    0.42,
+    0.8
+   ]
   },
   {
    "stem": "a-410",
    "kind": "animal",
    "id": "410",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-fox.webp",
-   "subject": "fox"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n68",
+   "subject": "pine marten",
+   "crop": [
+    0,
+    0.38,
+    0.42,
+    0.66
+   ]
   },
   {
    "stem": "a-411",
    "kind": "animal",
    "id": "411",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-b.webp",
-   "subject": "bear b"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n30",
+   "subject": "grizzly",
+   "crop": [
+    0,
+    0.55,
+    0.45,
+    0.85
+   ]
   },
   {
    "stem": "a-412",
    "kind": "animal",
    "id": "412",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-jaguar.webp",
-   "subject": "jaguar"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n173",
+   "subject": "jaguar on a tapir",
+   "crop": [
+    -90,
+    0.45,
+    0.45,
+    0.6
+   ]
   },
   {
    "stem": "a-413",
    "kind": "animal",
    "id": "413",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-puma.webp",
-   "subject": "puma"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n435",
+   "subject": "puma",
+   "crop": [
+    0,
+    0.32,
+    0.3,
+    0.5
+   ]
   },
   {
    "stem": "a-414",
    "kind": "animal",
    "id": "414",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-fox-d.webp",
-   "subject": "card fox d"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n60",
+   "subject": "coati",
+   "crop": [
+    0,
+    0.62,
+    0.35,
+    0.7
+   ]
   },
   {
    "stem": "a-415",
    "kind": "animal",
    "id": "415",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-fox-d.webp",
-   "subject": "card fox d"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n55",
+   "subject": "racoon",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.9
+   ]
   },
   {
    "stem": "a-416",
    "kind": "animal",
    "id": "416",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-b.webp",
-   "subject": "bear b"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n25",
+   "subject": "brown bear",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.9
+   ]
   },
   {
    "stem": "a-417",
    "kind": "animal",
    "id": "417",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-wild-dog.webp",
-   "subject": "wild dog"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n539",
+   "subject": "wolf",
+   "crop": [
+    0,
+    0.62,
+    0.42,
+    0.72
+   ]
   },
   {
    "stem": "a-418",
    "kind": "animal",
    "id": "418",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-fox-a.webp",
-   "subject": "fox a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n478",
+   "subject": "lynx",
+   "crop": [
+    0,
+    0.62,
+    0.4,
+    0.75
+   ]
   },
   {
    "stem": "a-419",
    "kind": "animal",
    "id": "419",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-fox-b.webp",
-   "subject": "card fox b"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n102",
+   "subject": "badger",
+   "crop": [
+    0,
+    0.5,
+    0.6,
+    0.85
+   ]
   },
   {
    "stem": "a-420",
    "kind": "animal",
    "id": "420",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-fox-c.webp",
-   "subject": "card fox c"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n82",
+   "subject": "stoat",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    0.62
+   ]
   },
   {
    "stem": "a-421",
    "kind": "animal",
    "id": "421",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-salmon-a.webp",
-   "subject": "salmon a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n137",
+   "subject": "fur seal",
+   "crop": [
+    0,
+    0.5,
+    0.38,
+    0.8
+   ]
   },
   {
    "stem": "a-422",
    "kind": "animal",
    "id": "422",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-salmon-a.webp",
-   "subject": "salmon a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n128",
+   "subject": "hooker's sea lion",
+   "crop": [
+    90,
+    0.5,
+    0.45,
+    0.62
+   ]
   },
   {
    "stem": "a-423",
    "kind": "animal",
    "id": "423",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-salmon-b.webp",
-   "subject": "salmon b"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n132",
+   "subject": "sea lion",
+   "crop": [
+    0,
+    0.35,
+    0.42,
+    0.72
+   ]
   },
   {
    "stem": "a-424",
    "kind": "animal",
    "id": "424",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-wild-dog.webp",
-   "subject": "wild dog"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n552",
+   "subject": "dingo",
+   "crop": [
+    0,
+    0.4,
+    0.42,
+    0.75
+   ]
   },
   {
    "stem": "a-425",
    "kind": "animal",
    "id": "425",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/hellmouse.webp",
-   "subject": "hellmouse"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n334",
+   "subject": "leaf-nosed bat",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.85
+   ]
   },
   {
    "stem": "a-426",
    "kind": "animal",
    "id": "426",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-tapir.webp",
-   "subject": "tapir"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n583",
+   "subject": "african elephant",
+   "crop": [
+    -90,
+    0.4,
+    0.45,
+    0.62
+   ]
   },
   {
    "stem": "a-427",
    "kind": "animal",
    "id": "427",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-wild-pig.webp",
-   "subject": "wild pig"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n508",
+   "subject": "african rhino",
+   "crop": [
+    0,
+    0.42,
+    0.5,
+    0.85
+   ]
   },
   {
    "stem": "a-428",
    "kind": "animal",
    "id": "428",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-elk-a.webp",
-   "subject": "elk a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n417",
+   "subject": "giraffe",
+   "crop": [
+    0,
+    0.4,
+    0.42,
+    0.85
+   ]
   },
   {
    "stem": "a-429",
    "kind": "animal",
    "id": "429",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/twin-thrones/a1-pony-pen.webp",
-   "subject": "pony pen"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n541",
+   "subject": "zebra",
+   "crop": [
+    -90,
+    0.5,
+    0.55,
+    0.6
+   ]
   },
   {
    "stem": "a-430",
    "kind": "animal",
    "id": "430",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-pig-2.webp",
-   "subject": "pig 2"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n480",
+   "subject": "hippopotam",
+   "crop": [
+    0,
+    0.65,
+    0.7,
+    0.72
+   ]
   },
   {
    "stem": "a-431",
    "kind": "animal",
    "id": "431",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-tapir.webp",
-   "subject": "tapir"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n568",
+   "subject": "indian elephant",
+   "crop": [
+    0,
+    0.55,
+    0.42,
+    0.95
+   ]
   },
   {
    "stem": "a-432",
    "kind": "animal",
    "id": "432",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-wild-pig.webp",
-   "subject": "wild pig"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n503",
+   "subject": "indian rhino",
+   "crop": [
+    0,
+    0.32,
+    0.42,
+    0.54
+   ]
   },
   {
    "stem": "a-433",
    "kind": "animal",
    "id": "433",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/tok-bear.webp",
-   "subject": "bear"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n48",
+   "subject": "giant panda",
+   "crop": [
+    0,
+    0.4,
+    0.45,
+    0.72
+   ]
   },
   {
    "stem": "a-434",
    "kind": "animal",
    "id": "434",
-   "w": 256,
-   "h": 256,
-   "src": "games/hollowbough/media/camp-hazel.webp",
-   "subject": "camp hazel"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n52",
+   "subject": "red panda",
+   "crop": [
+    0,
+    0.66,
+    0.45,
+    0.66
+   ]
   },
   {
    "stem": "a-435",
    "kind": "animal",
    "id": "435",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-pig-2.webp",
-   "subject": "pig 2"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n491",
+   "subject": "tapir",
+   "crop": [
+    0,
+    0.42,
+    0.48,
+    0.75
+   ]
   },
   {
    "stem": "a-436",
    "kind": "animal",
    "id": "436",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-elk-a.webp",
-   "subject": "elk a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n217",
+   "subject": "american bison",
+   "crop": [
+    0,
+    0.55,
+    0.5,
+    0.95
+   ]
   },
   {
    "stem": "a-437",
    "kind": "animal",
    "id": "437",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-elk-b.webp",
-   "subject": "elk b"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n232",
+   "subject": "musk ox",
+   "crop": [
+    0,
+    0.42,
+    0.5,
+    0.72
+   ]
   },
   {
    "stem": "a-438",
    "kind": "animal",
    "id": "438",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-elk-b.webp",
-   "subject": "elk b"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n402",
+   "subject": "reindeer",
+   "crop": [
+    0,
+    0.4,
+    0.5,
+    0.75
+   ]
   },
   {
    "stem": "a-439",
    "kind": "animal",
    "id": "439",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-goats.webp",
-   "subject": "goats"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n449",
+   "subject": "llama",
+   "crop": [
+    0,
+    0.55,
+    0.4,
+    0.8
+   ]
   },
   {
    "stem": "a-440",
    "kind": "animal",
    "id": "440",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-pig-3.webp",
-   "subject": "pig 3"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n493",
+   "subject": "tapir",
+   "crop": [
+    0,
+    0.6,
+    0.5,
+    0.72
+   ]
   },
   {
    "stem": "a-441",
    "kind": "animal",
    "id": "441",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-elk-c.webp",
-   "subject": "elk c"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n267",
+   "subject": "european bison",
+   "crop": [
+    -90,
+    0.5,
+    0.5,
+    0.62
+   ]
   },
   {
    "stem": "a-442",
    "kind": "animal",
    "id": "442",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-elk-c.webp",
-   "subject": "elk c"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n410",
+   "subject": "moose",
+   "crop": [
+    0,
+    0.6,
+    0.48,
+    0.48
+   ]
   },
   {
    "stem": "a-443",
    "kind": "animal",
    "id": "443",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-elk-d.webp",
-   "subject": "elk d"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n371",
+   "subject": "red deer stag",
+   "crop": [
+    0,
+    0.45,
+    0.36,
+    0.9
+   ]
   },
   {
    "stem": "a-444",
    "kind": "animal",
    "id": "444",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-chamois.webp",
-   "subject": "chamois"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n273",
+   "subject": "ibex",
+   "crop": [
+    0,
+    0.76,
+    0.42,
+    0.48
+   ]
   },
   {
    "stem": "a-445",
    "kind": "animal",
    "id": "445",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/wanderer.webp",
-   "subject": "wanderer"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n194",
+   "subject": "crested porc",
+   "crop": [
+    90,
+    0.5,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "a-446",
    "kind": "animal",
    "id": "446",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bonus-angler.webp",
-   "subject": "bonus angler"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n612",
+   "subject": "dugong",
+   "crop": [
+    0,
+    0.66,
+    0.55,
+    0.68
+   ]
   },
   {
    "stem": "a-447",
    "kind": "animal",
    "id": "447",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/twin-thrones/a1-pony-pen.webp",
-   "subject": "pony pen"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n271",
+   "subject": "kangaroo",
+   "crop": [
+    -90,
+    0.5,
+    0.5,
+    0.6
+   ]
   },
   {
    "stem": "a-448",
    "kind": "animal",
    "id": "448",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/tok-bear.webp",
-   "subject": "bear"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n294",
+   "subject": "koala",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.62
+   ]
   },
   {
    "stem": "a-449",
    "kind": "animal",
    "id": "449",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/duckbill.webp",
-   "subject": "duckbill"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n316",
+   "subject": "duckbill platypus",
+   "crop": [
+    0,
+    0.62,
+    0.5,
+    0.62
+   ]
   },
   {
    "stem": "a-450",
    "kind": "animal",
    "id": "450",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-pig-3.webp",
-   "subject": "pig 3"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n297",
+   "subject": "wombat",
+   "crop": [
+    0,
+    0.55,
+    0.5,
+    0.72
+   ]
   },
   {
    "stem": "a-451",
@@ -457,8 +757,14 @@
    "id": "451",
    "w": 400,
    "h": 400,
-   "src": "games-src/free-library/vinegrave/guard-stone-ape.webp",
-   "subject": "stone ape"
+   "src": "archive.org/royalnaturalhist01unse/n110",
+   "subject": "proboscis",
+   "crop": [
+    0,
+    0.62,
+    0.4,
+    0.72
+   ]
   },
   {
    "stem": "a-452",
@@ -466,1655 +772,2759 @@
    "id": "452",
    "w": 400,
    "h": 400,
-   "src": "games-src/free-library/vinegrave/guard-stone-ape.webp",
-   "subject": "stone ape"
+   "src": "archive.org/royalnaturalhist01unse/n257",
+   "subject": "galago",
+   "crop": [
+    0,
+    0.42,
+    0.36,
+    0.6
+   ]
   },
   {
    "stem": "a-453",
    "kind": "animal",
    "id": "453",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vinegrave/idol-ape.webp",
-   "subject": "ape"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n133",
+   "subject": "mangabey",
+   "crop": [
+    0,
+    0.35,
+    0.5,
+    0.7
+   ]
   },
   {
    "stem": "a-454",
    "kind": "animal",
    "id": "454",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vinegrave/idol-ape.webp",
-   "subject": "ape"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n242",
+   "subject": "ring tailed lemur",
+   "crop": [
+    0,
+    0.7,
+    0.55,
+    0.56
+   ]
   },
   {
    "stem": "a-455",
    "kind": "animal",
    "id": "455",
-   "w": 256,
-   "h": 256,
-   "src": "games/hollowbough/media/camp-hazel.webp",
-   "subject": "camp hazel"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n113",
+   "subject": "colob",
+   "crop": [
+    0,
+    0.36,
+    0.4,
+    0.62
+   ]
   },
   {
    "stem": "a-456",
    "kind": "animal",
    "id": "456",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/wife.webp",
-   "subject": "wife"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n145",
+   "subject": "barbary",
+   "crop": [
+    0,
+    0.55,
+    0.42,
+    0.72
+   ]
   },
   {
    "stem": "a-457",
    "kind": "animal",
    "id": "457",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-gorilla.webp",
-   "subject": "gorilla"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n166",
+   "subject": "mandrill",
+   "crop": [
+    0,
+    0.5,
+    0.38,
+    0.8
+   ]
   },
   {
    "stem": "a-458",
    "kind": "animal",
    "id": "458",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/wanderer.webp",
-   "subject": "wanderer"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n573",
+   "subject": "macaques",
+   "crop": [
+    0,
+    0.4,
+    0.72,
+    0.8
+   ]
   },
   {
    "stem": "a-459",
    "kind": "animal",
    "id": "459",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/peddler.webp",
-   "subject": "peddler"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n83",
+   "subject": "white-handed gibbon",
+   "crop": [
+    0,
+    0.5,
+    0.42,
+    0.9
+   ]
   },
   {
    "stem": "a-460",
    "kind": "animal",
    "id": "460",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/shepherd.webp",
-   "subject": "shepherd"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/illustratednatur01wooduoft/n49",
+   "subject": "crested leaf monkey",
+   "crop": [
+    0,
+    0.35,
+    0.5,
+    0.95
+   ]
   },
   {
    "stem": "a-461",
    "kind": "animal",
    "id": "461",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/shepherd.webp",
-   "subject": "shepherd"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n263",
+   "subject": "slender loris",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.9
+   ]
   },
   {
    "stem": "a-462",
    "kind": "animal",
    "id": "462",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/husband.webp",
-   "subject": "husband"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n95",
+   "subject": "langur",
+   "crop": [
+    0,
+    0.6,
+    0.42,
+    0.8
+   ]
   },
   {
    "stem": "a-463",
    "kind": "animal",
    "id": "463",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/husband.webp",
-   "subject": "husband"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n181",
+   "subject": "white-faced capuchin",
+   "crop": [
+    0,
+    0.5,
+    0.35,
+    0.6
+   ]
   },
   {
    "stem": "a-464",
    "kind": "animal",
    "id": "464",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-gorilla.webp",
-   "subject": "gorilla"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n193",
+   "subject": "spider monkey",
+   "crop": [
+    0,
+    0.6,
+    0.38,
+    0.9
+   ]
   },
   {
    "stem": "a-465",
    "kind": "animal",
    "id": "465",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/teacher.webp",
-   "subject": "teacher"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n228",
+   "subject": "golden lion tamarin",
+   "crop": [
+    0,
+    0.35,
+    0.35,
+    0.65
+   ]
   },
   {
    "stem": "a-466",
    "kind": "animal",
    "id": "466",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/monk.webp",
-   "subject": "monk"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n213",
+   "subject": "howler monkeys",
+   "crop": [
+    0,
+    0.5,
+    0.3,
+    0.7
+   ]
   },
   {
    "stem": "a-467",
    "kind": "animal",
    "id": "467",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/historian.webp",
-   "subject": "historian"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n199",
+   "subject": "squirrel monkey",
+   "crop": [
+    0,
+    0.55,
+    0.32,
+    0.7
+   ]
   },
   {
    "stem": "a-468",
    "kind": "animal",
    "id": "468",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/innkeeper.webp",
-   "subject": "innkeeper"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n225",
+   "subject": "cotton-top tamarin",
+   "crop": [
+    0,
+    0.62,
+    0.5,
+    0.52
+   ]
   },
   {
    "stem": "a-469",
    "kind": "animal",
    "id": "469",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-alligator.webp",
-   "subject": "alligator"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/illustratednatu03wooduoft/n38",
+   "subject": "crocodile",
+   "crop": [
+    0,
+    0.55,
+    0.5,
+    0.62
+   ]
   },
   {
    "stem": "a-470",
    "kind": "animal",
    "id": "470",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/wyrm.webp",
-   "subject": "wyrm"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n235",
+   "subject": "dark green tree snake",
+   "crop": [
+    0,
+    0.6,
+    0.42,
+    0.7
+   ]
   },
   {
    "stem": "a-471",
    "kind": "animal",
    "id": "471",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/card-tide-shell.webp",
-   "subject": "tide shell"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n72",
+   "subject": "tortoise",
+   "crop": [
+    0,
+    0.4,
+    0.5,
+    0.75
+   ]
   },
   {
    "stem": "a-472",
    "kind": "animal",
    "id": "472",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/lizards.webp",
-   "subject": "lizards"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n176",
+   "subject": "monitor",
+   "crop": [
+    0,
+    0.55,
+    0.4,
+    0.8
+   ]
   },
   {
    "stem": "a-473",
    "kind": "animal",
    "id": "473",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/lizards.webp",
-   "subject": "lizards"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n144",
+   "subject": "agama",
+   "crop": [
+    0,
+    0.4,
+    0.5,
+    0.7
+   ]
   },
   {
    "stem": "a-474",
    "kind": "animal",
    "id": "474",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/site-snake-ford.webp",
-   "subject": "site snake ford"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n208",
+   "subject": "python",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.75
+   ]
   },
   {
    "stem": "a-475",
    "kind": "animal",
    "id": "475",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/site-snake-ford.webp",
-   "subject": "site snake ford"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n252",
+   "subject": "cobra",
+   "crop": [
+    0,
+    0.62,
+    0.42,
+    0.75
+   ]
   },
   {
    "stem": "a-476",
    "kind": "animal",
    "id": "476",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/toads.webp",
-   "subject": "toads"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n71",
+   "subject": "water monitor",
+   "crop": [
+    -90,
+    0.5,
+    0.5,
+    0.62
+   ]
   },
   {
    "stem": "a-477",
    "kind": "animal",
    "id": "477",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/slobber.webp",
-   "subject": "slobber"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n198",
+   "subject": "cham eleon",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    0.9
+   ]
   },
   {
    "stem": "a-478",
    "kind": "animal",
    "id": "478",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/toads.webp",
-   "subject": "toads"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n147",
+   "subject": "sail-tailed water lizard",
+   "crop": [
+    0,
+    0.45,
+    0.45,
+    0.85
+   ]
   },
   {
    "stem": "a-479",
    "kind": "animal",
    "id": "479",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-alligator.webp",
-   "subject": "alligator"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n40",
+   "subject": "alligator",
+   "crop": [
+    0,
+    0.6,
+    0.55,
+    0.8
+   ]
   },
   {
    "stem": "a-480",
    "kind": "animal",
    "id": "480",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/enemy-mire-behemoth.webp",
-   "subject": "mire behemoth"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n37",
+   "subject": "caiman",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.72
+   ]
   },
   {
    "stem": "a-481",
    "kind": "animal",
    "id": "481",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/card-tide-shell.webp",
-   "subject": "tide shell"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n77",
+   "subject": "giant tort",
+   "crop": [
+    0,
+    0.5,
+    0.55,
+    0.95
+   ]
   },
   {
    "stem": "a-482",
    "kind": "animal",
    "id": "482",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-boa.webp",
-   "subject": "boa"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n217",
+   "subject": "anaconda",
+   "crop": [
+    0,
+    0.5,
+    0.7,
+    0.9
+   ]
   },
   {
    "stem": "a-483",
    "kind": "animal",
    "id": "483",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-boa.webp",
-   "subject": "boa"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n219",
+   "subject": "boa",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    0.8
+   ]
   },
   {
    "stem": "a-484",
    "kind": "animal",
    "id": "484",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/card-jade-frog.webp",
-   "subject": "jade frog"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n92",
+   "subject": "pond turtle",
+   "crop": [
+    0,
+    0.6,
+    0.55,
+    0.75
+   ]
   },
   {
    "stem": "a-485",
    "kind": "animal",
    "id": "485",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/card-jade-frog.webp",
-   "subject": "jade frog"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n260",
+   "subject": "vipers",
+   "crop": [
+    0,
+    0.5,
+    0.55,
+    0.9
+   ]
   },
   {
    "stem": "a-486",
    "kind": "animal",
    "id": "486",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/tentacles.webp",
-   "subject": "tentacles"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n188",
+   "subject": "viviparous lizard",
+   "crop": [
+    0,
+    0.58,
+    0.45,
+    0.7
+   ]
   },
   {
    "stem": "a-487",
    "kind": "animal",
    "id": "487",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vinegrave/idol-snake.webp",
-   "subject": "idol snake"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n230",
+   "subject": "ringed snake",
+   "crop": [
+    0,
+    0.4,
+    0.5,
+    0.62
+   ]
   },
   {
    "stem": "a-488",
    "kind": "animal",
    "id": "488",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-iguana.webp",
-   "subject": "iguana"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n171",
+   "subject": "glass lizard (scheltopusik)",
+   "crop": [
+    0,
+    0.5,
+    0.38,
+    0.9
+   ]
   },
   {
    "stem": "a-489",
    "kind": "animal",
    "id": "489",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/enemy-mire-behemoth.webp",
-   "subject": "mire behemoth"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n44",
+   "subject": "crocodile",
+   "crop": [
+    0,
+    0.4,
+    0.5,
+    0.75
+   ]
   },
   {
    "stem": "a-490",
    "kind": "animal",
    "id": "490",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/rc/art/beast-iguana.webp",
-   "subject": "iguana"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/illustratednatu03wooduoft/n46",
+   "subject": "monitor lizard",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    0.8
+   ]
   },
   {
    "stem": "a-491",
    "kind": "animal",
    "id": "491",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/wyrm.webp",
-   "subject": "wyrm"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/illustratednatu03wooduoft/n96",
+   "subject": "frilled lizard",
+   "crop": [
+    0,
+    0.42,
+    0.45,
+    0.66
+   ]
   },
   {
    "stem": "a-492",
    "kind": "animal",
    "id": "492",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vinegrave/idol-snake.webp",
-   "subject": "idol snake"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n254",
+   "subject": "death adder",
+   "crop": [
+    0,
+    0.6,
+    0.75,
+    0.7
+   ]
   },
   {
    "stem": "a-493",
    "kind": "animal",
    "id": "493",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/enemy-rust-tick.webp",
-   "subject": "rust tick"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n151",
+   "subject": "thorny devil",
+   "crop": [
+    0,
+    0.6,
+    0.5,
+    0.75
+   ]
   },
   {
    "stem": "a-494",
    "kind": "animal",
    "id": "494",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-slate-crane.webp",
-   "subject": "slate crane"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n598",
+   "subject": "ostrich",
+   "crop": [
+    0,
+    0.45,
+    0.45,
+    0.8
+   ]
   },
   {
    "stem": "a-495",
    "kind": "animal",
    "id": "495",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-larch-harrier.webp",
-   "subject": "larch harrier"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n291",
+   "subject": "secretary bird",
+   "crop": [
+    0,
+    0.42,
+    0.36,
+    0.85
+   ]
   },
   {
    "stem": "a-496",
    "kind": "animal",
    "id": "496",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-lantern-heron.webp",
-   "subject": "lantern heron"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n343",
+   "subject": "adjutant",
+   "crop": [
+    0,
+    0.55,
+    0.3,
+    0.85
+   ]
   },
   {
    "stem": "a-497",
    "kind": "animal",
    "id": "497",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-cinder-egret.webp",
-   "subject": "cinder egret"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n353",
+   "subject": "flamingo",
+   "crop": [
+    0,
+    0.5,
+    0.28,
+    0.95
+   ]
   },
   {
    "stem": "a-498",
    "kind": "animal",
    "id": "498",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-saffron-heron.webp",
-   "subject": "saffron heron"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/illustratednatur00wooduoft/n697",
+   "subject": "shoebill stork",
+   "crop": [
+    0,
+    0.55,
+    0.4,
+    0.7
+   ]
   },
   {
    "stem": "a-499",
    "kind": "animal",
    "id": "499",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-pebble-harrier.webp",
-   "subject": "pebble harrier"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n282",
+   "subject": "vulture",
+   "crop": [
+    90,
+    0.5,
+    0.45,
+    0.6
+   ]
   },
   {
    "stem": "a-500",
    "kind": "animal",
    "id": "500",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-dusk-harrier.webp",
-   "subject": "dusk harrier"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n285",
+   "subject": "griffon vulture",
+   "crop": [
+    0,
+    0.48,
+    0.38,
+    0.75
+   ]
   },
   {
    "stem": "a-501",
    "kind": "animal",
    "id": "501",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-gilded-jay.webp",
-   "subject": "gilded jay"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/illustratednatur00wooduoft/n613",
+   "subject": "pea fowl",
+   "crop": [
+    0,
+    0.6,
+    0.3,
+    0.85
+   ]
   },
   {
    "stem": "a-502",
    "kind": "animal",
    "id": "502",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-gilded-kingfisher.webp",
-   "subject": "gilded kingfisher"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n86",
+   "subject": "hornbill",
+   "crop": [
+    0,
+    0.4,
+    0.3,
+    0.75
+   ]
   },
   {
    "stem": "a-503",
    "kind": "animal",
    "id": "503",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-gilded-owl.webp",
-   "subject": "gilded owl"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n188",
+   "subject": "snowy",
+   "crop": [
+    0,
+    0.45,
+    0.6,
+    0.75
+   ]
   },
   {
    "stem": "a-504",
    "kind": "animal",
    "id": "504",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-copper-hawk.webp",
-   "subject": "copper hawk"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n295",
+   "subject": "condor",
+   "crop": [
+    0,
+    0.45,
+    0.32,
+    0.8
+   ]
   },
   {
    "stem": "a-505",
    "kind": "animal",
    "id": "505",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-hawk-a.webp",
-   "subject": "hawk a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n234",
+   "subject": "white-headed eagle",
+   "crop": [
+    0,
+    0.5,
+    0.35,
+    0.75
+   ]
   },
   {
    "stem": "a-506",
    "kind": "animal",
    "id": "506",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-wisp-hawk.webp",
-   "subject": "wisp hawk"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n298",
+   "subject": "king vulture",
+   "crop": [
+    0,
+    0.55,
+    0.36,
+    0.8
+   ]
   },
   {
    "stem": "a-507",
    "kind": "animal",
    "id": "507",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-smoke-crane.webp",
-   "subject": "smoke crane"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n601",
+   "subject": "rhea",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    1.0
+   ]
   },
   {
    "stem": "a-508",
    "kind": "animal",
    "id": "508",
-   "w": 192,
-   "h": 192,
-   "src": "games/doorkick-dungeon/cards/parrot.webp",
-   "subject": "parrot"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n135",
+   "subject": "macaw",
+   "crop": [
+    0,
+    0.5,
+    0.36,
+    0.85
+   ]
   },
   {
    "stem": "a-509",
    "kind": "animal",
    "id": "509",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-hawk-b.webp",
-   "subject": "hawk b"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n169",
+   "subject": "golden eagle",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.9
+   ]
   },
   {
    "stem": "a-510",
    "kind": "animal",
    "id": "510",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-sedge-egret.webp",
-   "subject": "sedge egret"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n339",
+   "subject": "stork",
+   "crop": [
+    0,
+    0.5,
+    0.35,
+    0.9
+   ]
   },
   {
    "stem": "a-511",
    "kind": "animal",
    "id": "511",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-willow-egret.webp",
-   "subject": "willow egret"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n353",
+   "subject": "flamingo",
+   "crop": [
+    0,
+    0.4,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "a-512",
    "kind": "animal",
    "id": "512",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-hazel-owl.webp",
-   "subject": "hazel owl"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n191",
+   "subject": "eagle owl",
+   "crop": [
+    0,
+    0.55,
+    0.42,
+    0.95
+   ]
   },
   {
    "stem": "a-513",
    "kind": "animal",
    "id": "513",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-lantern-owl.webp",
-   "subject": "lantern owl"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n166",
+   "subject": "barn owl",
+   "crop": [
+    0,
+    0.5,
+    0.4,
+    0.8
+   ]
   },
   {
    "stem": "a-514",
    "kind": "animal",
    "id": "514",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-saffron-crane.webp",
-   "subject": "saffron crane"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n609",
+   "subject": "emu",
+   "crop": [
+    0,
+    0.36,
+    0.4,
+    0.72
+   ]
   },
   {
    "stem": "a-515",
    "kind": "animal",
    "id": "515",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-cobalt-grebe.webp",
-   "subject": "cobalt grebe"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n312",
+   "subject": "pelican",
+   "crop": [
+    0,
+    0.6,
+    0.38,
+    0.8
+   ]
   },
   {
    "stem": "a-516",
    "kind": "animal",
    "id": "516",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/rooster.webp",
-   "subject": "rooster"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n605",
+   "subject": "cassowar",
+   "crop": [
+    0,
+    0.45,
+    0.3,
+    0.95
+   ]
   },
   {
    "stem": "a-517",
    "kind": "animal",
    "id": "517",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-lantern-kingfisher.webp",
-   "subject": "lantern kingfisher"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n97",
+   "subject": "laughing kingfisher",
+   "crop": [
+    0,
+    0.55,
+    0.28,
+    0.85
+   ]
   },
   {
    "stem": "a-518",
    "kind": "animal",
    "id": "518",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-dawn-tanager.webp",
-   "subject": "dawn tanager"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n368",
+   "subject": "red bird of paradise",
+   "crop": [
+    0,
+    0.45,
+    0.42,
+    0.75
+   ]
   },
   {
    "stem": "a-519",
    "kind": "animal",
    "id": "519",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-goat-3.webp",
-   "subject": "goat 3"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n269",
+   "subject": "goat",
+   "crop": [
+    0,
+    0.55,
+    0.42,
+    0.75
+   ]
   },
   {
    "stem": "a-520",
    "kind": "animal",
    "id": "520",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-sheep-2.webp",
-   "subject": "sheep 2"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n251",
+   "subject": "black-headed sheep",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.8
+   ]
   },
   {
    "stem": "a-521",
    "kind": "animal",
    "id": "521",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/twin-thrones/a2-horse-yard.webp",
-   "subject": "horse yard"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n529",
+   "subject": "wild ponies (tarpan)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.75
+   ]
   },
   {
    "stem": "a-522",
    "kind": "animal",
    "id": "522",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/twin-thrones/a2-horse-yard.webp",
-   "subject": "horse yard"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n550",
+   "subject": "donkey",
+   "crop": [
+    0,
+    0.35,
+    0.35,
+    0.75
+   ]
   },
   {
    "stem": "a-523",
    "kind": "animal",
    "id": "523",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/barfabunny.webp",
-   "subject": "barfabunny"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n225",
+   "subject": "rabbits",
+   "crop": [
+    0,
+    0.55,
+    0.5,
+    0.72
+   ]
   },
   {
    "stem": "a-524",
    "kind": "animal",
    "id": "524",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-pig-4.webp",
-   "subject": "pig 4"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n461",
+   "subject": "domestic pig",
+   "crop": [
+    0,
+    0.62,
+    0.45,
+    0.72
+   ]
   },
   {
    "stem": "a-525",
    "kind": "animal",
    "id": "525",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/shopkeeper.webp",
-   "subject": "shopkeeper"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n208",
+   "subject": "guinea pigs",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    0.7
+   ]
   },
   {
    "stem": "a-526",
    "kind": "animal",
    "id": "526",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-goat-3.webp",
-   "subject": "goat 3"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n451",
+   "subject": "alpaca",
+   "crop": [
+    0,
+    0.4,
+    0.42,
+    0.8
+   ]
   },
   {
    "stem": "a-527",
    "kind": "animal",
    "id": "527",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bird-copper-oriole.webp",
-   "subject": "copper oriole"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n119",
+   "subject": "rainbow lorikeet",
+   "crop": [
+    0,
+    0.65,
+    0.4,
+    0.68
+   ]
   },
   {
    "stem": "a-528",
    "kind": "animal",
    "id": "528",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/pony.webp",
-   "subject": "pony"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n264",
+   "subject": "wallaby",
+   "crop": [
+    0,
+    0.68,
+    0.45,
+    0.62
+   ]
   },
   {
    "stem": "s-201",
    "kind": "sponsor",
    "id": "201",
-   "w": 384,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/hero-a.webp",
-   "subject": "hero a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n160",
+   "subject": "norwegian lemmings migrating nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-202",
    "kind": "sponsor",
    "id": "202",
-   "w": 384,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/hero-m.webp",
-   "subject": "hero m"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n552",
+   "subject": "mocking-bird",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-203",
    "kind": "sponsor",
    "id": "203",
-   "w": 384,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/hero-s.webp",
-   "subject": "hero s"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n78",
+   "subject": "weasel family",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-204",
    "kind": "sponsor",
    "id": "204",
-   "w": 384,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/hero-w.webp",
-   "subject": "hero w"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n560",
+   "subject": "skeleton of the indian elephant",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-205",
    "kind": "sponsor",
    "id": "205",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-barnaby.webp",
-   "subject": "portrait barnaby"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n58",
+   "subject": "the young gorilla at play",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-206",
    "kind": "sponsor",
    "id": "206",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-delphine.webp",
-   "subject": "portrait delphine"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n264",
+   "subject": "viperine group",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-207",
    "kind": "sponsor",
    "id": "207",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-mags.webp",
-   "subject": "portrait mags"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n314",
+   "subject": "echidna walking",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-208",
    "kind": "sponsor",
    "id": "208",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-ottilie.webp",
-   "subject": "portrait ottilie"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n331",
+   "subject": "diagram of a bird, to illustrate the arrangement of the plumage, etc.1",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-209",
    "kind": "sponsor",
    "id": "209",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-pip.webp",
-   "subject": "portrait pip"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n593",
+   "subject": "great black woodpeckers exploring",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-210",
    "kind": "sponsor",
    "id": "210",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-tobias.webp",
-   "subject": "portrait tobias"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n229",
+   "subject": "the great ant-eater",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-211",
    "kind": "sponsor",
    "id": "211",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-you.webp",
-   "subject": "portrait you"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n352",
+   "subject": "hedgehogs",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-212",
    "kind": "sponsor",
    "id": "212",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-aurelia.webp",
-   "subject": "portrait aurelia"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n369",
+   "subject": "black swan",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-213",
    "kind": "sponsor",
    "id": "213",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-bram.webp",
-   "subject": "portrait bram"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n444",
+   "subject": "the clouded leopard nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-214",
    "kind": "sponsor",
    "id": "214",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-fernsby.webp",
-   "subject": "portrait fernsby"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n261",
+   "subject": "cape aaud-varks at home",
+   "crop": [
+    -90,
+    0.5,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "s-215",
    "kind": "sponsor",
    "id": "215",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-hester.webp",
-   "subject": "portrait hester"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n125",
+   "subject": "banksian and slender-billed cockatoos",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-216",
    "kind": "sponsor",
    "id": "216",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-ivo.webp",
-   "subject": "portrait ivo"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n113",
+   "subject": "cockatoos at home",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-217",
    "kind": "sponsor",
    "id": "217",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-marguerite.webp",
-   "subject": "portrait marguerite"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n395",
+   "subject": "nest op sociable weavers",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-218",
    "kind": "sponsor",
    "id": "218",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-odette.webp",
-   "subject": "portrait odette"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n121",
+   "subject": "harvest mouse",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-219",
    "kind": "sponsor",
    "id": "219",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-poppy.webp",
-   "subject": "portrait poppy"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n291",
+   "subject": "chamois at bay",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-220",
    "kind": "sponsor",
    "id": "220",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-tilly.webp",
-   "subject": "portrait tilly"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n374",
+   "subject": "satin bower-birds and nest",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-221",
    "kind": "sponsor",
    "id": "221",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-tobias.webp",
-   "subject": "portrait tobias"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n254",
+   "subject": "caeapace and skeleton of gltptodon, with the tail-sheath imperfect",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-222",
    "kind": "sponsor",
    "id": "222",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/stitchwise/portrait-wren.webp",
-   "subject": "portrait wren"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n86",
+   "subject": "two-horned hornbill",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-223",
    "kind": "sponsor",
    "id": "223",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/boss-cass.webp",
-   "subject": "boss cass"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n46",
+   "subject": "head of chimpanzee",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-224",
    "kind": "sponsor",
    "id": "224",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/boss-hask.webp",
-   "subject": "boss hask"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n318",
+   "subject": "storks assembling for migration",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-225",
    "kind": "sponsor",
    "id": "225",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/boss-ivo.webp",
-   "subject": "boss ivo"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n609",
+   "subject": "5 64 carnivores",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-226",
    "kind": "sponsor",
    "id": "226",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/portrait-cass.webp",
-   "subject": "portrait cass"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n36",
+   "subject": "humpback whales disporting",
+   "crop": [
+    90,
+    0.5,
+    0.55,
+    0.65
+   ]
   },
   {
    "stem": "s-227",
    "kind": "sponsor",
    "id": "227",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/portrait-hask.webp",
-   "subject": "portrait hask"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n396",
+   "subject": "a flight of pigeons",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-228",
    "kind": "sponsor",
    "id": "228",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/portrait-ivo.webp",
-   "subject": "portrait ivo"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n41",
+   "subject": "chimborazan hill-star",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-229",
    "kind": "sponsor",
    "id": "229",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/portrait-marla.webp",
-   "subject": "portrait marla"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n132",
+   "subject": "the squirrel-tailed dormouse and garden dormouse",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-230",
    "kind": "sponsor",
    "id": "230",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/portrait-odo.webp",
-   "subject": "portrait odo"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n484",
+   "subject": "hippopotami at home",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-231",
    "kind": "sponsor",
    "id": "231",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vale-of-banners/portrait-wren.webp",
-   "subject": "portrait wren"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n70",
+   "subject": "orangs in their native woods",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-232",
    "kind": "sponsor",
    "id": "232",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-mira.webp",
-   "subject": "portrait mira"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n174",
+   "subject": "monitors",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.9
+   ]
   },
   {
    "stem": "s-233",
    "kind": "sponsor",
    "id": "233",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-okoro.webp",
-   "subject": "portrait okoro"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n36",
+   "subject": "male and female quezal",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-234",
    "kind": "sponsor",
    "id": "234",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-pell.webp",
-   "subject": "portrait pell"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n421",
+   "subject": "the struggle in the stream",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-235",
    "kind": "sponsor",
    "id": "235",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-quell.webp",
-   "subject": "portrait quell"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n342",
+   "subject": "the white-tailed wildebeest",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-236",
    "kind": "sponsor",
    "id": "236",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-sallow.webp",
-   "subject": "portrait sallow"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n55",
+   "subject": "head of chimpanzee “mafuka.”",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-237",
    "kind": "sponsor",
    "id": "237",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-tamsin.webp",
-   "subject": "portrait tamsin"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n152",
+   "subject": "the black iguana",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-238",
    "kind": "sponsor",
    "id": "238",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-vane.webp",
-   "subject": "portrait vane"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n77",
+   "subject": "hoopoes",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-239",
    "kind": "sponsor",
    "id": "239",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/vinegrave/portrait-warden.webp",
-   "subject": "portrait warden"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n460",
+   "subject": "wild cat",
+   "crop": [
+    90,
+    0.45,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "s-240",
    "kind": "sponsor",
    "id": "240",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-bram.webp",
-   "subject": "portrait bram"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n299",
+   "subject": "male and female kudu",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-241",
    "kind": "sponsor",
    "id": "241",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-frost.webp",
-   "subject": "portrait frost"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n111",
+   "subject": "european otter",
+   "crop": [
+    -90,
+    0.5,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "s-242",
    "kind": "sponsor",
    "id": "242",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-linnet.webp",
-   "subject": "portrait linnet"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n335",
+   "subject": "male and female klipspringer nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-243",
    "kind": "sponsor",
    "id": "243",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-oake.webp",
-   "subject": "portrait oake"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n106",
+   "subject": "a colony op bobac marmots",
+   "crop": [
+    0,
+    0.62,
+    0.72,
+    0.72
+   ]
   },
   {
    "stem": "s-244",
    "kind": "sponsor",
    "id": "244",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-pip.webp",
-   "subject": "portrait pip"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n587",
+   "subject": "group op black-footed penguins",
+   "crop": [
+    0,
+    0.45,
+    0.4,
+    0.8
+   ]
   },
   {
    "stem": "s-245",
    "kind": "sponsor",
    "id": "245",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-quill.webp",
-   "subject": "portrait quill"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n462",
+   "subject": "great tipe-fish and short-snouted sea-horse nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-246",
    "kind": "sponsor",
    "id": "246",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-ranger.webp",
-   "subject": "portrait ranger"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n114",
+   "subject": "american flying squirrel rat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-247",
    "kind": "sponsor",
    "id": "247",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-rowan.webp",
-   "subject": "portrait rowan"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n123",
+   "subject": "baboons",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-248",
    "kind": "sponsor",
    "id": "248",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-sorrel.webp",
-   "subject": "portrait sorrel"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n121",
+   "subject": "west african green monkeys",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-249",
    "kind": "sponsor",
    "id": "249",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/portrait-warden.webp",
-   "subject": "portrait warden"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n177",
+   "subject": "scops owl and long-eared owl",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-250",
    "kind": "sponsor",
    "id": "250",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/bard.webp",
-   "subject": "bard"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n106",
+   "subject": "hawksbill turtles swimming",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-251",
    "kind": "sponsor",
    "id": "251",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/historian.webp",
-   "subject": "historian"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n22",
+   "subject": "polar bears and their prey",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-252",
    "kind": "sponsor",
    "id": "252",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/monk.webp",
-   "subject": "monk"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n532",
+   "subject": "hyaenas",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-253",
    "kind": "sponsor",
    "id": "253",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/peddler.webp",
-   "subject": "peddler"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n433",
+   "subject": "the smaller malayan chevrotain",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-254",
    "kind": "sponsor",
    "id": "254",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/queen.webp",
-   "subject": "queen"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n376",
+   "subject": "wild duck",
+   "crop": [
+    90,
+    0.5,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "s-255",
    "kind": "sponsor",
    "id": "255",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/undertaker.webp",
-   "subject": "undertaker"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n83",
+   "subject": "the white-handed gibbon",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-256",
    "kind": "sponsor",
    "id": "256",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/wickdeep/art/cards/thief.webp",
-   "subject": "thief"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n161",
+   "subject": "seals swimming",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-257",
    "kind": "sponsor",
    "id": "257",
-   "w": 128,
-   "h": 128,
-   "src": "games-src/wickdeep/art/dk/cleric.webp",
-   "subject": "cleric"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n353",
+   "subject": "hedgehog and young",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-258",
    "kind": "sponsor",
    "id": "258",
-   "w": 128,
-   "h": 128,
-   "src": "games-src/wickdeep/art/dk/elf.webp",
-   "subject": "elf"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n513",
+   "subject": "plover group",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-259",
    "kind": "sponsor",
    "id": "259",
-   "w": 128,
-   "h": 128,
-   "src": "games-src/wickdeep/art/dk/warrior.webp",
-   "subject": "warrior"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n186",
+   "subject": "true lizards",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-260",
    "kind": "sponsor",
    "id": "260",
-   "w": 128,
-   "h": 128,
-   "src": "games-src/wickdeep/art/dk/wizard.webp",
-   "subject": "wizard"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n197",
+   "subject": "indian humped bull",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-261",
    "kind": "sponsor",
    "id": "261",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/dwarf.webp",
-   "subject": "dwarf"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n214",
+   "subject": "herd of carpinchos",
+   "crop": [
+    90,
+    0.5,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "s-262",
    "kind": "sponsor",
    "id": "262",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/halfling.webp",
-   "subject": "halfling"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n577",
+   "subject": "staghounds after a chase nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-263",
    "kind": "sponsor",
    "id": "263",
-   "w": 384,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/hero-a.webp",
-   "subject": "hero a"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n570",
+   "subject": "indian elephant drinking",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "s-264",
    "kind": "sponsor",
    "id": "264",
-   "w": 384,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/hero-m.webp",
-   "subject": "hero m"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n139",
+   "subject": "the lion-tailed monkey liat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-101",
    "kind": "project",
    "id": "101",
-   "w": 200,
-   "h": 128,
-   "src": "games-src/hollowbough/art/basic_berry_patch.webp",
-   "subject": "basic berry patch"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n346",
+   "subject": "of african antelopes, viz., tora antelope ; blessbok and bontebok ; and korigum",
+   "crop": [
+    90,
+    0.4,
+    0.5,
+    0.7
+   ]
   },
   {
    "stem": "p-102",
    "kind": "project",
    "id": "102",
-   "w": 200,
-   "h": 128,
-   "src": "games-src/hollowbough/art/basic_twig_heap.webp",
-   "subject": "basic twig heap"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n566",
+   "subject": "sand-martin and purple martin",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-103",
    "kind": "project",
    "id": "103",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/ever_tree.webp",
-   "subject": "ever tree"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n617",
+   "subject": "hunting-dogs chasing gemsbok",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-104",
    "kind": "project",
    "id": "104",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_barter_stump.webp",
-   "subject": "forest barter stump"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n240",
+   "subject": "the great ant-eater, with the tail elevated",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-105",
    "kind": "project",
    "id": "105",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_berry_thicket.webp",
-   "subject": "forest berry thicket"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n301",
+   "subject": "the thylacine, or tasmanian wolf nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-106",
    "kind": "project",
    "id": "106",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_bumper_bramble.webp",
-   "subject": "forest bumper bramble"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n227",
+   "subject": "ungulates",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-107",
    "kind": "project",
    "id": "107",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_echoing_meadow.webp",
-   "subject": "forest echoing meadow"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n413",
+   "subject": "male and female roe deer",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-108",
    "kind": "project",
    "id": "108",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_foragers_crossing.webp",
-   "subject": "forest foragers crossing"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n42",
+   "subject": "a young chimpanzee",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-109",
    "kind": "project",
    "id": "109",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_mixed_glade.webp",
-   "subject": "forest mixed glade"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n179",
+   "subject": "lizards",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    0.9
+   ]
   },
   {
    "stem": "p-110",
    "kind": "project",
    "id": "110",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_postbag_clearing.webp",
-   "subject": "forest postbag clearing"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n404",
+   "subject": "the maneless lion from senegal",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-111",
    "kind": "project",
    "id": "111",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_quarry_burrow.webp",
-   "subject": "forest quarry burrow"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n384",
+   "subject": "the indian spotted deer nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-112",
    "kind": "project",
    "id": "112",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_rummage_hollow.webp",
-   "subject": "forest rummage hollow"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n322",
+   "subject": "grey herons and their nest",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-113",
    "kind": "project",
    "id": "113",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_sapwell_copse.webp",
-   "subject": "forest sapwell copse"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n278",
+   "subject": "the markhor, cabul variety nat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-114",
    "kind": "project",
    "id": "114",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/ruins.webp",
-   "subject": "ruins"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n238",
+   "subject": "the american wild sheep or bighorn",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-115",
    "kind": "project",
    "id": "115",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/sev_grand_hollow_games.webp",
-   "subject": "grand hollow games"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n158",
+   "subject": "the common seal",
+   "crop": [
+    0,
+    0.3,
+    0.5,
+    0.7
+   ]
   },
   {
    "stem": "p-116",
    "kind": "project",
    "id": "116",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/twig_barge.webp",
-   "subject": "twig barge"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n215",
+   "subject": "ungulates",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-117",
    "kind": "project",
    "id": "117",
-   "w": 288,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/bg-result.webp",
-   "subject": "bg result"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n425",
+   "subject": "virginian deer swimming",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-118",
    "kind": "project",
    "id": "118",
-   "w": 512,
-   "h": 320,
-   "src": "games-src/free-library/vinegrave/map-act1.webp",
-   "subject": "map act1"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n329",
+   "subject": "male and female of the black-buck",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-119",
    "kind": "project",
    "id": "119",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/site-sky-altar.webp",
-   "subject": "site sky altar"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n282",
+   "subject": "the himalayan tahr",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-120",
    "kind": "project",
    "id": "120",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/site-star-pool.webp",
-   "subject": "site star pool"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n429",
+   "subject": "male and female musk deer",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-121",
    "kind": "project",
    "id": "121",
-   "w": 512,
-   "h": 288,
-   "src": "games-src/free-library/wildmark/result-lose.webp",
-   "subject": "result lose"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n147",
+   "subject": "carnivores",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-122",
    "kind": "project",
    "id": "122",
-   "w": 512,
-   "h": 288,
-   "src": "games-src/free-library/wildmark/result-win.webp",
-   "subject": "result win"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n33",
+   "subject": "giant plantain-eater",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-123",
    "kind": "project",
    "id": "123",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/ter-marsh.webp",
-   "subject": "ter marsh"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n232",
+   "subject": "white-tailed sea-eagles",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-124",
    "kind": "project",
    "id": "124",
-   "w": 512,
-   "h": 288,
-   "src": "games-src/free-library/wildmark/title-bg.webp",
-   "subject": "title bg"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n223",
+   "subject": "leopards",
+   "crop": [
+    -90,
+    0.4,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "p-125",
    "kind": "project",
    "id": "125",
-   "w": 200,
-   "h": 128,
-   "src": "games-src/hollowbough/art/basic_resin_pool.webp",
-   "subject": "basic resin pool"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist05unse/n71",
+   "subject": "water-monitors robbing a nest",
+   "crop": [
+    -90,
+    0.62,
+    0.5,
+    0.6
+   ]
   },
   {
    "stem": "p-126",
    "kind": "project",
    "id": "126",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/ter-forest.webp",
-   "subject": "ter forest"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n317",
+   "subject": "dorcas gazelle",
+   "crop": [
+    -90,
+    0.5,
+    0.5,
+    0.62
+   ]
   },
   {
    "stem": "p-127",
    "kind": "project",
    "id": "127",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/site-fern-steps.webp",
-   "subject": "site fern steps"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n80",
+   "subject": "young orangs",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-128",
    "kind": "project",
    "id": "128",
    "w": 400,
-   "h": 300,
-   "src": "games-src/free-library/vinegrave/site-hollow-tree.webp",
-   "subject": "site hollow tree"
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n324",
+   "subject": "great white heron",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-129",
    "kind": "project",
    "id": "129",
-   "w": 200,
-   "h": 128,
-   "src": "games-src/hollowbough/art/basic_pebble_bank.webp",
-   "subject": "basic pebble bank"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n276",
+   "subject": "yellow-footed eock-wallaby liat. size)",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-130",
    "kind": "project",
    "id": "130",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/castle.webp",
-   "subject": "castle"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n94",
+   "subject": "squirrels",
+   "crop": [
+    0,
+    0.4,
+    0.3,
+    0.8
+   ]
   },
   {
    "stem": "p-131",
    "kind": "project",
    "id": "131",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/cemetery.webp",
-   "subject": "cemetery"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n28",
+   "subject": "the greenland whale",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "p-132",
    "kind": "project",
    "id": "132",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vinegrave/temple-2.webp",
-   "subject": "temple 2"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n181",
+   "subject": "skeleton of the european bison",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-001",
    "kind": "final",
    "id": "001",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/chapel.webp",
-   "subject": "chapel"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n586",
+   "subject": "the haunt of the african elephant",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-002",
    "kind": "final",
    "id": "002",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/clock_tower.webp",
-   "subject": "clock tower"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n140",
+   "subject": "jumping mice and jerboas",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-003",
    "kind": "final",
    "id": "003",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/courthouse.webp",
-   "subject": "courthouse"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n170",
+   "subject": "the mouse tribe",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    0.9
+   ]
   },
   {
    "stem": "f-004",
    "kind": "final",
    "id": "004",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/crane.webp",
-   "subject": "crane"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n336",
+   "subject": "hammer-heads and their nest",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-005",
    "kind": "final",
    "id": "005",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/farm.webp",
-   "subject": "farm"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n279",
+   "subject": "lammergeier and nest",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-006",
    "kind": "final",
    "id": "006",
-   "w": 160,
-   "h": 160,
-   "src": "games-src/hollowbough/art/forest_meadow_bazaar.webp",
-   "subject": "forest meadow bazaar"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n219",
+   "subject": "hare in its form",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-007",
    "kind": "final",
    "id": "007",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/general_store.webp",
-   "subject": "general store"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n257",
+   "subject": "the senegal galago",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-008",
    "kind": "final",
    "id": "008",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/inn.webp",
-   "subject": "inn"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n419",
+   "subject": "golden pheasants",
+   "crop": [
+    -90,
+    0.5,
+    0.5,
+    0.65
+   ]
   },
   {
    "stem": "f-009",
    "kind": "final",
    "id": "009",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/mine.webp",
-   "subject": "mine"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n36",
+   "subject": "male and female quezal",
+   "crop": [
+    0,
+    0.5,
+    0.35,
+    0.9
+   ]
   },
   {
    "stem": "f-010",
    "kind": "final",
    "id": "010",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/monastery.webp",
-   "subject": "monastery"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist02unse/n293",
+   "subject": "the leap of the chamois",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "f-011",
    "kind": "final",
    "id": "011",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/palace.webp",
-   "subject": "palace"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n304",
+   "subject": "common cormorant",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "u-U1",
@@ -2354,46 +3764,76 @@
    "stem": "ui-act-animals",
    "kind": "action",
    "id": "ui-act-animals",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/bard.webp",
-   "subject": "bard"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist01unse/n385",
+   "subject": "lion and lioness",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "ui-act-build",
    "kind": "action",
    "id": "ui-act-build",
-   "w": 384,
-   "h": 384,
-   "src": "games-src/hollowbough/art/architect.webp",
-   "subject": "architect"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n122",
+   "subject": "beavers at work",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "ui-act-cards",
    "kind": "action",
    "id": "ui-act-cards",
-   "w": 384,
-   "h": 384,
-   "src": "games-src/hollowbough/art/historian.webp",
-   "subject": "historian"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist03unse/n375",
+   "subject": "perching birds",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "ui-act-association",
    "kind": "action",
    "id": "ui-act-association",
-   "w": 384,
-   "h": 384,
-   "src": "games-src/hollowbough/art/postal_pigeon.webp",
-   "subject": "postal pigeon"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n407",
+   "subject": "passenger-pigeon",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "ui-act-sponsors",
    "kind": "action",
    "id": "ui-act-sponsors",
-   "w": 384,
-   "h": 384,
-   "src": "games-src/hollowbough/art/king.webp",
-   "subject": "king"
+   "w": 400,
+   "h": 400,
+   "src": "archive.org/royalnaturalhist04unse/n465",
+   "subject": "argus pheasant displaying",
+   "crop": [
+    0,
+    0.5,
+    0.45,
+    1.0
+   ]
   },
   {
    "stem": "ui-cat-predator",

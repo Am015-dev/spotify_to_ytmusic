@@ -44,7 +44,7 @@ var ART = (function () {
   function topY(st, cy, r) { return cy - Math.max(0, (st || []).length - 1) * r * .68 * THICK; }
   function token(c, cx, cy, r) { return shade(cx, cy, r) + disc(c, cx, cy, r, true); }
   // the painted symbol: shape tells the token apart without colour
-  function mark(c, cx, cy, r) { var k = r * .56, F = SETS[SKIN].face, I = F ? C[c][2] : c === 'field' ? '#4a3205' : '#fffaf0', w = n1(r * .15), P = function (x, y) { return n1(cx + x * k) + ',' + n1(cy + y * k); };
+  function mark(c, cx, cy, r) { var k = r * .56, F = SETS[SKIN].face, I = F ? (c === 'field' ? '#6e4a00' : C[c][2]) : c === 'field' ? '#4a3205' : '#fffaf0', w = n1(r * .15), P = function (x, y) { return n1(cx + x * k) + ',' + n1(cy + y * k); };
     var line = '" fill="none" stroke="' + I + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
     if (c === 'water') return [-.5, .1, .7].map(function (y) { return '<path d="M' + P(-1, y) + ' q' + n1(k * .25) + ',' + n1(-k * .4) + ' ' + n1(k * .5) + ',0 t' + n1(k * .5) + ',0 t' + n1(k * .5) + ',0 t' + n1(k * .5) + ',0' + line; }).join('');
     if (c === 'mount') return '<path d="M' + P(-1.1, .75) + ' L' + P(-.25, -.95) + ' L' + P(.3, .05) + ' L' + P(.55, -.3) + ' L' + P(1.1, .75) + 'Z" fill="' + I + '"/><path d="M' + P(-.55, -.3) + ' L' + P(-.25, -.02) + ' L' + P(.05, -.35) + '" fill="none" stroke="' + (F || C.mount[0]) + '" stroke-width="' + n1(r * .1) + '"/>';

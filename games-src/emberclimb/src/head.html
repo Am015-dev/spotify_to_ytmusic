@@ -193,6 +193,8 @@ html body:has(>.gxst-card.gxst-play:not(.gxst-min)) #stage>.w485top:not(:has(.po
 .reward.giftroom>.evart{display:none}
 html body .reward .opts.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 html body .opts.gifts .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;padding:12px}
+@media (min-width:1024px){html body .reward .opts.gifts{grid-template-columns:repeat(4,1fr);max-width:900px;width:100%}html body .opts.gifts .btn{min-height:150px}html body .opts.gifts .giftic{width:96px;height:96px;flex-basis:96px}}
+.reward .picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .giftic{width:72px;height:72px;flex:0 0 72px;background-size:contain;background-repeat:no-repeat;background-position:center}
 .toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:65;background:rgba(0,0,0,.75);padding:10px 20px;border-radius:999px;font-size:20px;animation:popup 1.4s forwards;pointer-events:none}
 .ec-ghost{position:fixed;z-index:30;font-size:34px;pointer-events:none;animation:nudge 1.2s infinite}@keyframes nudge{50%{transform:translateY(-14px)}}
@@ -492,6 +494,8 @@ html body.ec-stagemap #map .w4ntag{display:none!important}
 
 .w485mapsp{height:56px}
 html body.ec-stagemap #map svg line{stroke:#f3e2bf;stroke-opacity:.75;stroke-width:3px}
+/* laptop map (not the phone stage): paths read clearly on the wooden table */
+@media (min-width:1024px){html body:not(.ec-stagemap) #map svg{filter:drop-shadow(0 2px 2px #000a)}html body:not(.ec-stagemap) #map svg line{stroke:#f6ead0;stroke-opacity:.95;stroke-width:3px}html body:not(.ec-stagemap) #map svg line[stroke="#f2872b"]{stroke:#ff9a3c;stroke-opacity:1;stroke-width:4px}}
 html body.ec-stagemap #map svg line[stroke="#f2872b"]{stroke:#ff9a3c;stroke-opacity:1;stroke-width:4px}
 
 body.ec-dragging .hand .card.sel{visibility:hidden}
