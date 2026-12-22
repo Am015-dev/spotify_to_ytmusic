@@ -3,7 +3,7 @@
 var rIcon = function (n) { return function () { return icon(n); }; }, act = function (k) { return rIcon(D.ACTS[k].icon); }, god = function (n) { return rIcon(n); };
 var good = function (g) { return rIcon(g); };
 // a card exactly as it lies in your hand (a span, so a tap on it does nothing)
-var card = function (id) { return cardHTML(id, '', 'tabindex="-1" style="box-shadow:none"').replace('<button type="button"', '<span').replace('</button>', '</span>'); };
+var card = function (id) { return cardHTML(id, '', 'tabindex="-1" style="box-shadow:none"').replace('<button type="button"', '<span').replace('</button>', '</span>').replace(/ data-card="\d+"/, ''); };
 var kind = function (a, deck) { return D.CARDS.filter(function (c) { return c.act === a && (deck == null || c.deck === deck); })[0].id; };
 var face = function (a) { return function () { return card(kind(a)); }; };
 // three Governors (all Sickle) and four regions with a house

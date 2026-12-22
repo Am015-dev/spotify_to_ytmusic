@@ -212,17 +212,6 @@ var WHR = (function () {
     var m = D.maps.filter(function (x) { return x.id === id; })[0], b = m.kiosk ? [{ type: 'kiosk', cells: [m.kiosk], an: [], printed: true }, { type: 'enc3', cells: m.enc3.slice(), an: [] }] : [];
     var s = map({ pl: [{ map: id, bld: b, got: {} }] }, 0, {}); s.setAttribute('aria-label', m.name); return s;
   }
-  // legend rows for the Rules book (s2): one icon + one plain line per bonus kind
-  function bonusLegend() {
-    var box = el('div', 'wh-legend');
-    BONORDER.forEach(function (k) {
-      var row = el('div', 'wh-lrow'), s = sv('svg', { viewBox: '0 0 34 35', width: 34, height: 34, 'aria-hidden': 'true', class: 'wh-lic' });
-      s.appendChild(bonusG(k, 17, 17)); row.appendChild(s);
-      var tx = el('div', 'wh-ltx'); tx.appendChild(el('b', '', BONUS[k][1] + ': ')); tx.appendChild(document.createTextNode(BONUS[k][2])); row.appendChild(tx);
-      box.appendChild(row);
-    });
-    return box;
-  }
   /* ground: a tile picture (tile-grass / tile-water / tile-rock / tile-path) when present, else a drawn texture; any image size fits
      (the pattern stretches it to one tile, preserveAspectRatio slice) */
   var MEADOW = [null, ['#d9a35c', '#a86f2c'], ['#b7a0cb', '#7f6499'], ['#86bfb3', '#4b877b']];   // a rival's meadow has its own colour (autumn, heather, sea-green): only yours is green
@@ -562,6 +551,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, BONUS: BONUS, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, BONUS: BONUS, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

@@ -366,7 +366,7 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 #wht.wht-diet [data-trk]{cursor:pointer}
 .wh-tvturn{font-weight:800;font-size:16px;margin:0 0 8px}.wh-tvnums{font-size:15px}
 .wh-tvhand{display:flex;flex-wrap:wrap;gap:6px}.wh-tvc{min-height:40px;padding:4px 10px;border-radius:10px;border:2px solid #c9a23a;background:#fff;color:#2b2414;font:inherit;font-size:15px}
-.wh-tvlog{margin:0;padding-left:18px;font-size:15px}.wh-rh.wh-rhon{background:#fff3c4;border-radius:6px;padding:2px 6px}
+.wh-tvlog{margin:0;padding-left:18px;font-size:15px}
 #wht.wht-diet .wht-line{color:#fbf1d8!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 #wht.wht-diet.wht-pc .wht-left{display:flex;flex-direction:column;justify-content:flex-end}
 #wht.wht-diet.wht-pc .wht-line{font-size:20px!important;padding:16px 10px!important}
