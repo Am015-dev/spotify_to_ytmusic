@@ -149,268 +149,287 @@ Source tags: RB = publisher rulebook, FAQ = publisher errata/FAQ, WIKI = online 
 ## Universities, partner zoos, maps
 
 106. [RB] Second partner zoo and second university each give an upgrade; the third partner zoo wakes a helper.
-107. [HOUSE] Lookout map: +2 appeal when an enclosure next to the tower is filled.
-108. [HOUSE] Open-range map: standard enclosures next to an outdoor area count 2 spaces larger.
+107. [FAQ] Lookout map: +2 appeal when an enclosure next to the tower is filled.
+108. [FAQ] Open-range map: standard enclosures next to an outdoor area count 2 spaces larger.
+109. [RB] 10 zoo maps: 2 beginner maps without a power and 8 advanced maps, each with its own.
+110. [RB] Every zoo map: one connected building area, all bonus spaces on it, 7 left-edge bonuses.
+111. [FAQ] Tower and garden kitchen count as rock spaces, open areas as water.
+112. [RB] An uncovered left-edge income space pays at once and again in every break (3 money).
+113. [WIKI] Both beginner maps have a conservation space on the left edge: 1 at once and 1 in every break.
+114. [WIKI] Lake map: the spaces around the lake pay back 2 money each, once.
+115. [FAQ] Trade dock: no sale before a building stands next to the dock.
+116. [FAQ] Trade dock: once per own turn 1 hand card for 3 money, before or during the action.
+117. [FAQ] Trade dock: last chance after the action when a break follows, never during the break.
+118. [RB] Garden kitchen: 1 money in the break per space next to it that has a building, empty pens too.
+119. [FAQ] Garden kitchen map: the left edge gives a free reptile house or aviary without the Build upgrade.
+120. [FAQ] Study house: once connected, an animal may miss 1 condition (also the upgraded Animals card), not 2.
+121. [FAQ] Study house: sponsors get no help.
+122. [FAQ] Kiosk lane: covering a kiosk space lets you place a free kiosk; the choice is yours.
+123. [RB] Kiosk lane: with all three kiosk spaces covered every kiosk pays 1 more in the break.
+124. [FAQ] Kiosk lane map: the left edge tucks up to 2 hand cards for 2 appeal each, at once and in every break.
+125. [RB] Patron heights: a building on a patron space turns deck cards over until a sponsor shows; the others are discarded.
+126. [FAQ] Patron heights: patron spaces are no placement bonus (Dig Site ignores them).
+127. [FAQ] Patron heights: with all three covered every sponsor counts 1 level lower, also when you pay for it.
 
 ## Card effects: animals
 
-109. [WIKI] Dune Sprinter (a401): plays for 17 and gives 6 appeal; Dash: Draw 3 deck cards.
-110. [WIKI] Pride Mane (a402): plays for 16 and gives 9 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
-111. [WIKI] Rosette Stalker (a403): plays for 20 and gives 7 appeal, 1 conservation; Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.
-112. [WIKI] Tuft-eared Desert Cat (a404): plays for 9 and gives 4 appeal; Prowl: Reveal the top 2 deck cards; keep 1 animal among them, discard the rest.
-113. [WIKI] Sand Ear Fox (a405): plays for 8 and gives 3 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
-114. [WIKI] Snowstripe Tiger (a406): plays for 30 and gives 10 appeal, 2 conservation, 1 reputation.
-115. [WIKI] Rainforest Tiger (a407): plays for 26 and gives 8 appeal, 2 conservation, 1 reputation.
-116. [WIKI] Shaggy Termite Bear (a408): plays for 14 and gives 6 appeal; Rally: After this action, you may move your Association card to slot 1 or slot 5.
-117. [WIKI] Honey Moon Bear (a409): plays for 16 and gives 5 appeal; Extra Errand: After this action, take a bonus Association action at its current strength (the card does not move).
-118. [WIKI] Goldthroat Marten (a410): plays for 7 and gives 3 appeal; Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.
-119. [WIKI] Silvertip Bear (a411): plays for 22 and gives 9 appeal; Den Tinker: Gain 1 X-token per bear icon in all zoos (max 3). Rally Call: Wake 1 more helper (association worker).
-120. [WIKI] River Jaguar (a412): plays for 16 and gives 8 appeal; Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.
-121. [WIKI] Canyon Cat (a413): plays for 10 and gives 5 appeal; Leap: Move the break marker 3 spaces and gain 3 money.
-122. [WIKI] Ringtail Coati (a414): plays for 11 and gives 4 appeal; Tinker: Gain 1 X-token.
-123. [WIKI] Masked Forager (a415): plays for 11 and gives 4 appeal; Rally: After this action, you may move your Association card to slot 1 or slot 5.
-124. [WIKI] Forest Brown Bear (a416): plays for 20 and gives 8 appeal; Echo: Put a Double token on your Association card. Rally Call: Wake 1 more helper (association worker).
-125. [WIKI] Timber Wolf (a417): plays for 12 and gives 4 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
-126. [WIKI] Pine Lynx (a418): plays for 11 and gives 2 appeal; Icon: Gain 1 appeal per Europe icon in all zoos (max 8).
-127. [WIKI] Stripeface Badger (a419): plays for 5 and gives 3 appeal; Rally: After this action, you may move your Animals card to slot 1 or slot 5.
-128. [WIKI] Ermine Dart (a420): plays for 4 and gives 3 appeal; Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.
-129. [WIKI] Southern Fur Seal (a421): plays for 17 and gives 8 appeal; Rally Call: Wake 1 more helper (association worker).
-130. [WIKI] Reef Sea Lion (a422): plays for 18 and gives 7 appeal, 1 conservation; Bask: Sell up to 3 hand cards for 4 money each.
-131. [WIKI] Kelp Sea Lion (a423): plays for 17 and gives 6 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
-132. [WIKI] Outback Dog (a424): plays for 13 and gives 3 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
-133. [WIKI] Night Leafnose (a425): plays for 11 and gives 4 appeal, 1 reputation; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
-134. [WIKI] Savanna Elephant (a426): plays for 36 and gives 10 appeal, 1 reputation; Grit: Draw 2 final scoring cards, keep 1.
-135. [WIKI] Broadlip Rhino (a427): plays for 24 and gives 9 appeal; Claim: Take any 1 base conservation project that is not in play into your hand.
-136. [WIKI] Treetop Giraffe (a428): plays for 16 and gives 7 appeal; Rally: After this action, you may move your Sponsors card to slot 1 or slot 5.
-137. [WIKI] Pinstripe Zebra (a429): plays for 12 and gives 6 appeal, 1 reputation; Rally: After this action, you may move your Sponsors card to slot 1 or slot 5. Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.
-138. [WIKI] Little River Hippo (a430): plays for 15 and gives 6 appeal; Extra Errand: After this action, take a bonus Sponsors action at its current strength (the card does not move).
-139. [WIKI] Temple Elephant (a431): plays for 33 and gives 8 appeal, 1 conservation; Grit: Draw 2 final scoring cards, keep 1.
-140. [WIKI] Armored Rhino (a432): plays for 25 and gives 9 appeal; Claim: Take any 1 base conservation project that is not in play into your hand.
-141. [WIKI] Bamboo Bear (a433): plays for 27 and gives 10 appeal, 2 conservation, 1 reputation.
-142. [WIKI] Ember Panda (a434): plays for 16 and gives 6 appeal; Echo: Put a Double token on your Sponsors card.
-143. [WIKI] Saddleback Tapir (a435): plays for 17 and gives 5 appeal, 1 reputation; Rummage: Up to 3 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
-144. [WIKI] Prairie Bison (a436): plays for 18 and gives 4 appeal; Icon: Gain 1 appeal per Americas icon in all zoos (max 8).
-145. [WIKI] Tundra Ox (a437): plays for 13 and gives 5 appeal; Draw Crowds: Take every sponsor card in the display into your hand.
-146. [WIKI] Snow Deer (a438): plays for 12 and gives 5 appeal; Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.
-147. [WIKI] Highland Llama (a439): plays for 10 and gives 4 appeal; Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.
-148. [WIKI] Cloud Tapir (a440): plays for 15 and gives 4 appeal, 1 conservation; Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
-149. [WIKI] Woodland Bison (a441): plays for 19 and gives 6 appeal; Draw Crowds: Take every sponsor card in the display into your hand.
-150. [WIKI] Marsh Moose (a442): plays for 19 and gives 7 appeal; Echo: Put a Double token on your Sponsors card. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.
-151. [WIKI] Royal Stag (a443): plays for 12 and gives 5 appeal; Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.
-152. [WIKI] Cliff Ibex (a444): plays for 10 and gives 5 appeal; Leap: Move the break marker 2 spaces and gain 2 money.
-153. [WIKI] Quill Porcupine (a445): plays for 8 and gives 3 appeal; Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
-154. [WIKI] Sea Grazer (a446): plays for 25 and gives 9 appeal, 1 conservation; Rummage: Up to 4 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
-155. [WIKI] Bounding Kangaroo (a447): plays for 23 and gives 7 appeal; Pouch: Tuck up to 2 hand cards under this card; 2 appeal each. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.
-156. [WIKI] Gum Leaf Koala (a448): plays for 21 and gives 8 appeal, 1 reputation; Pouch: Tuck up to 2 hand cards under this card; 2 appeal each.
-157. [UNVERIFIED] Duckbill (a449): plays for 10 and gives 4 appeal; Sting: Every rival ahead of you on appeal takes 1 Sting token(s).
-158. [WIKI] Burrow Wombat (a450): plays for 9 and gives 4 appeal; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
-159. [WIKI] Longnose Monkey (a451): plays for 32 and gives 10 appeal, 2 conservation; Troop Call: Take the base primate project into your hand if it is not in play.
-160. [WIKI] Night Bushbaby (a452): plays for 10 and gives 1 appeal; Icon: Gain 1 appeal per Africa icon in all zoos (max 8).
-161. [WIKI] Whitecap Mangabey (a453): plays for 20 and gives 8 appeal; Extra Errand: After this action, take a bonus Cards action at its current strength (the card does not move).
-162. [WIKI] Banded Tail Lemur (a454): plays for 12 and gives 6 appeal; Bask: Sell up to 3 hand cards for 4 money each.
-163. [WIKI] Cape Colobus (a455): plays for 13 and gives 6 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
-164. [WIKI] Rock Macaque (a456): plays for 13 and gives 6 appeal; Swipe: The rival with the most appeal gives you 1 hand card or 5 money (they choose).
-165. [WIKI] Painted Mandrill (a457): plays for 28 and gives 9 appeal, 2 conservation; Echo: Put a Double token on your Cards card.
-166. [WIKI] Hot Spring Macaque (a458): plays for 18 and gives 7 appeal; Double Swipe: Swipe from the rival with most appeal and from the rival with most conservation.
-167. [WIKI] Whitehand Gibbon (a459): plays for 17 and gives 7 appeal, 1 reputation; Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.
-168. [WIKI] Crested Leaf Langur (a460): plays for 12 and gives 5 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
-169. [WIKI] Slim Night Loris (a461): plays for 14 and gives 3 appeal, 2 reputation; Leap: Move the break marker 4 spaces and gain 4 money.
-170. [WIKI] Plains Langur (a462): plays for 13 and gives 6 appeal; Leap: Move the break marker 3 spaces and gain 3 money.
-171. [WIKI] Whiteface Capuchin (a463): plays for 11 and gives 5 appeal; Swipe: The rival with the most appeal gives you 1 hand card or 5 money (they choose).
-172. [WIKI] Long-limb Spider Monkey (a464): plays for 17 and gives 6 appeal, 1 conservation; Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.
-173. [WIKI] Golden Mane Tamarin (a465): plays for 10 and gives 4 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
-174. [WIKI] Red Howler (a466): plays for 12 and gives 6 appeal; Rally: After this action, you may move your Cards card to slot 1 or slot 5.
-175. [WIKI] Canopy Squirrel Monkey (a467): plays for 12 and gives 5 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
-176. [WIKI] Crested Tamarin (a468): plays for 15 and gives 4 appeal, 1 conservation, 1 reputation.
-177. [WIKI] Great River Crocodile (a469): plays for 13 and gives 9 appeal; Double Snap: Twice: take any 1 card from the display (refill in between).
-178. [UNVERIFIED] Emerald Tree Snake (a470): plays for 13 and gives 6 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
-179. [WIKI] Desert Tortoise (a471): plays for 22 and gives 6 appeal, 1 conservation; Bask: Sell up to 3 hand cards for 4 money each.
-180. [WIKI] Boulder Monitor (a472): plays for 12 and gives 5 appeal; Bask: Sell up to 3 hand cards for 4 money each.
-181. [WIKI] Sunrise Agama (a473): plays for 9 and gives 3 appeal; Bask: Sell up to 2 hand cards for 4 money each.
-182. [UNVERIFIED] Jungle Python (a474): plays for 14 and gives 7 appeal; Squeeze: Every rival ahead of you on appeal, and every rival ahead of you on conservation, takes 1 Squeeze token per track.
-183. [WIKI] Hooded Cobra (a475): plays for 13 and gives 6 appeal; Trance: After this action, use an action card in slot 1-3 of the rival with the most appeal, at that slot strength.
-184. [WIKI] Island Dragon (a476): plays for 14 and gives 2 appeal; Icon: Gain 1 appeal per Asia icon in all zoos (max 8).
-185. [WIKI] Crowned Chameleon (a477): plays for 14 and gives 4 appeal; Snap: Take any 1 card from the display.
-186. [WIKI] Jade Water Dragon (a478): plays for 8 and gives 3 appeal; Bask: Sell up to 2 hand cards for 4 money each.
-187. [WIKI] Swamp Alligator (a479): plays for 18 and gives 7 appeal; Snap: Take any 1 card from the display.
-188. [WIKI] Broadnose Caiman (a480): plays for 16 and gives 6 appeal; Snap: Take any 1 card from the display.
-189. [WIKI] Ancient Giant Tortoise (a481): plays for 30 and gives 8 appeal, 2 conservation, 1 reputation; Bask: Sell up to 4 hand cards for 4 money each.
-190. [UNVERIFIED] Green Anaconda (a482): plays for 13 and gives 6 appeal; Squeeze: Every rival ahead of you on appeal, and every rival ahead of you on conservation, takes 1 Squeeze token per track.
-191. [UNVERIFIED] Forest Boa (a483): plays for 16 and gives 7 appeal; Squeeze: Every rival ahead of you on appeal, and every rival ahead of you on conservation, takes 1 Squeeze token per track.
-192. [WIKI] Pond Turtle (a484): plays for 9 and gives 4 appeal.
-193. [WIKI] Heath Adder (a485): plays for 10 and gives 2 appeal; Trance: After this action, use an action card in slot 1-3 of the rival with the most appeal, at that slot strength.
-194. [WIKI] Wall Lizard (a486): plays for 4 and gives 2 appeal.
-195. [WIKI] Ribbon Snake (a487): plays for 8 and gives 3 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
-196. [WIKI] Glass Lizard (a488): plays for 4 and gives 2 appeal.
-197. [WIKI] Estuary Crocodile (a489): plays for 23 and gives 9 appeal; Double Snap: Twice: take any 1 card from the display (refill in between).
-198. [WIKI] Sand Goanna (a490): plays for 15 and gives 6 appeal; Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.
-199. [WIKI] Frillneck (a491): plays for 12 and gives 5 appeal; Dash: Draw 1 deck cards.
-200. [UNVERIFIED] Desert Death Adder (a492): plays for 10 and gives 5 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
-201. [WIKI] Spike Devil (a493): plays for 6 and gives 3 appeal.
-202. [WIKI] Plains Ostrich (a494): plays for 20 and gives 8 appeal; Dash: Draw 2 deck cards.
-203. [WIKI] Quill Hunter (a495): plays for 14 and gives 4 appeal, 1 conservation.
-204. [WIKI] Undertaker Stork (a496): plays for 10 and gives 4 appeal; Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.
-205. [WIKI] Rose Flamingo (a497): plays for 15 and gives 6 appeal; Strut: Up to 1 times: place a free kiosk or pavilion.
-206. [WIKI] Clog Bill (a498): plays for 9 and gives 3 appeal, 1 conservation.
-207. [WIKI] Monk Vulture (a499): plays for 16 and gives 6 appeal; Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.
-208. [WIKI] Cliff Vulture (a500): plays for 20 and gives 5 appeal, 1 conservation, 1 reputation; Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.
-209. [WIKI] Jewel Peacock (a501): plays for 18 and gives 7 appeal; Strut: Up to 2 times: place a free kiosk or pavilion.
-210. [WIKI] Casque Hornbill (a502): plays for 13 and gives 6 appeal; Rally: After this action, you may move your Build card to slot 1 or slot 5.
-211. [WIKI] Arctic Owl (a503): plays for 11 and gives 4 appeal, 1 reputation; Keen Eye: Draw 4 deck cards; keep 2, discard 2.
-212. [WIKI] Mountain Condor (a504): plays for 17 and gives 7 appeal, 1 reputation; Scavenge: Shuffle the discards, draw 4, keep 1, discard the rest.
-213. [WIKI] Whitehead Eagle (a505): plays for 23 and gives 8 appeal; Drive: After this action, take 1 other action of your choice.
-214. [WIKI] Crowned Vulture (a506): plays for 12 and gives 9 appeal; Scavenge: Shuffle the discards, draw 5, keep 1, discard the rest.
-215. [WIKI] Pampas Runner (a507): plays for 12 and gives 5 appeal; Dash: Draw 1 deck cards.
-216. [WIKI] Flame Macaw (a508): plays for 16 and gives 4 appeal; Strut: Up to 3 times: place a free kiosk or pavilion.
-217. [WIKI] Crag Eagle (a509): plays for 20 and gives 7 appeal; Drive: After this action, take 1 other action of your choice.
-218. [WIKI] Chimney Stork (a510): plays for 9 and gives 4 appeal; Echo: Put a Double token on your Build card.
-219. [WIKI] Sunset Flamingo (a511): plays for 16 and gives 7 appeal; Strut: Up to 1 times: place a free kiosk or pavilion.
-220. [WIKI] Horned Owl (a512): plays for 10 and gives 4 appeal; Keen Eye: Draw 4 deck cards; keep 2, discard 2.
-221. [WIKI] Ghost Owl (a513): plays for 12 and gives 3 appeal; Keen Eye: Draw 4 deck cards; keep 2, discard 2.
-222. [WIKI] Scrub Emu (a514): plays for 22 and gives 7 appeal; Display: Place a big bird aviary for free if there is room.
-223. [WIKI] Pouch Pelican (a515): plays for 13 and gives 5 appeal; Extra Errand: After this action, take a bonus Build action at its current strength (the card does not move).
-224. [WIKI] Helmet Cassowary (a516): plays for 12 and gives 6 appeal; Echo: Put a Double token on your Build card.
-225. [WIKI] Chuckle Kingfisher (a517): plays for 9 and gives 0 appeal; Icon: Gain 1 appeal per Oceania icon in all zoos (max 8).
-226. [WIKI] Plume Dancer (a518): plays for 15 and gives 5 appeal; Strut: Up to 1 times: place a free kiosk or pavilion.
-227. [WIKI] Billy Goat (a519): plays for 7 and gives 3 appeal.
-228. [WIKI] Blackface Ewe (a520): plays for 7 and gives 3 appeal.
-229. [WIKI] Pony (a521): plays for 7 and gives 3 appeal, 1 reputation.
-230. [WIKI] Little Donkey (a522): plays for 7 and gives 3 appeal; Tinker: Gain 1 X-token.
-231. [WIKI] Burrow Rabbit (a523): plays for 7 and gives 3 appeal.
-232. [WIKI] Curly Pig (a524): plays for 7 and gives 3 appeal; Rummage: Up to 1 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
-233. [WIKI] Cavy (a525): plays for 7 and gives 3 appeal.
-234. [WIKI] Fleece Alpaca (a526): plays for 7 and gives 3 appeal.
-235. [WIKI] Rainbow Lorikeet (a527): plays for 7 and gives 3 appeal.
-236. [WIKI] Scrub Wallaby (a528): plays for 7 and gives 3 appeal; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
+128. [WIKI] Dune Sprinter (a401): plays for 17 and gives 6 appeal; Dash: Draw 3 deck cards.
+129. [WIKI] Pride Mane (a402): plays for 16 and gives 9 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
+130. [WIKI] Rosette Stalker (a403): plays for 20 and gives 7 appeal, 1 conservation; Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.
+131. [WIKI] Tuft-eared Desert Cat (a404): plays for 9 and gives 4 appeal; Prowl: Reveal the top 2 deck cards; keep 1 animal among them, discard the rest.
+132. [WIKI] Sand Ear Fox (a405): plays for 8 and gives 3 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
+133. [WIKI] Snowstripe Tiger (a406): plays for 30 and gives 10 appeal, 2 conservation, 1 reputation.
+134. [WIKI] Rainforest Tiger (a407): plays for 26 and gives 8 appeal, 2 conservation, 1 reputation.
+135. [WIKI] Shaggy Termite Bear (a408): plays for 14 and gives 6 appeal; Rally: After this action, you may move your Association card to slot 1 or slot 5.
+136. [WIKI] Honey Moon Bear (a409): plays for 16 and gives 5 appeal; Extra Errand: After this action, take a bonus Association action at its current strength (the card does not move).
+137. [WIKI] Goldthroat Marten (a410): plays for 7 and gives 3 appeal; Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.
+138. [WIKI] Silvertip Bear (a411): plays for 22 and gives 9 appeal; Den Tinker: Gain 1 X-token per bear icon in all zoos (max 3). Rally Call: Wake 1 more helper (association worker).
+139. [WIKI] River Jaguar (a412): plays for 16 and gives 8 appeal; Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.
+140. [WIKI] Canyon Cat (a413): plays for 10 and gives 5 appeal; Leap: Move the break marker 3 spaces and gain 3 money.
+141. [WIKI] Ringtail Coati (a414): plays for 11 and gives 4 appeal; Tinker: Gain 1 X-token.
+142. [WIKI] Masked Forager (a415): plays for 11 and gives 4 appeal; Rally: After this action, you may move your Association card to slot 1 or slot 5.
+143. [WIKI] Forest Brown Bear (a416): plays for 20 and gives 8 appeal; Echo: Put a Double token on your Association card. Rally Call: Wake 1 more helper (association worker).
+144. [WIKI] Timber Wolf (a417): plays for 12 and gives 4 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
+145. [WIKI] Pine Lynx (a418): plays for 11 and gives 2 appeal; Icon: Gain 1 appeal per Europe icon in all zoos (max 8).
+146. [WIKI] Stripeface Badger (a419): plays for 5 and gives 3 appeal; Rally: After this action, you may move your Animals card to slot 1 or slot 5.
+147. [WIKI] Ermine Dart (a420): plays for 4 and gives 3 appeal; Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.
+148. [WIKI] Southern Fur Seal (a421): plays for 17 and gives 8 appeal; Rally Call: Wake 1 more helper (association worker).
+149. [WIKI] Reef Sea Lion (a422): plays for 18 and gives 7 appeal, 1 conservation; Bask: Sell up to 3 hand cards for 4 money each.
+150. [WIKI] Kelp Sea Lion (a423): plays for 17 and gives 6 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
+151. [WIKI] Outback Dog (a424): plays for 13 and gives 3 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
+152. [WIKI] Night Leafnose (a425): plays for 11 and gives 4 appeal, 1 reputation; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
+153. [WIKI] Savanna Elephant (a426): plays for 36 and gives 10 appeal, 1 reputation; Grit: Draw 2 final scoring cards, keep 1.
+154. [WIKI] Broadlip Rhino (a427): plays for 24 and gives 9 appeal; Claim: Take any 1 base conservation project that is not in play into your hand.
+155. [WIKI] Treetop Giraffe (a428): plays for 16 and gives 7 appeal; Rally: After this action, you may move your Sponsors card to slot 1 or slot 5.
+156. [WIKI] Pinstripe Zebra (a429): plays for 12 and gives 6 appeal, 1 reputation; Rally: After this action, you may move your Sponsors card to slot 1 or slot 5. Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.
+157. [WIKI] Little River Hippo (a430): plays for 15 and gives 6 appeal; Extra Errand: After this action, take a bonus Sponsors action at its current strength (the card does not move).
+158. [WIKI] Temple Elephant (a431): plays for 33 and gives 8 appeal, 1 conservation; Grit: Draw 2 final scoring cards, keep 1.
+159. [WIKI] Armored Rhino (a432): plays for 25 and gives 9 appeal; Claim: Take any 1 base conservation project that is not in play into your hand.
+160. [WIKI] Bamboo Bear (a433): plays for 27 and gives 10 appeal, 2 conservation, 1 reputation.
+161. [WIKI] Ember Panda (a434): plays for 16 and gives 6 appeal; Echo: Put a Double token on your Sponsors card.
+162. [WIKI] Saddleback Tapir (a435): plays for 17 and gives 5 appeal, 1 reputation; Rummage: Up to 3 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
+163. [WIKI] Prairie Bison (a436): plays for 18 and gives 4 appeal; Icon: Gain 1 appeal per Americas icon in all zoos (max 8).
+164. [WIKI] Tundra Ox (a437): plays for 13 and gives 5 appeal; Draw Crowds: Take every sponsor card in the display into your hand.
+165. [WIKI] Snow Deer (a438): plays for 12 and gives 5 appeal; Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.
+166. [WIKI] Highland Llama (a439): plays for 10 and gives 4 appeal; Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.
+167. [WIKI] Cloud Tapir (a440): plays for 15 and gives 4 appeal, 1 conservation; Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
+168. [WIKI] Woodland Bison (a441): plays for 19 and gives 6 appeal; Draw Crowds: Take every sponsor card in the display into your hand.
+169. [WIKI] Marsh Moose (a442): plays for 19 and gives 7 appeal; Echo: Put a Double token on your Sponsors card. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.
+170. [WIKI] Royal Stag (a443): plays for 12 and gives 5 appeal; Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.
+171. [WIKI] Cliff Ibex (a444): plays for 10 and gives 5 appeal; Leap: Move the break marker 2 spaces and gain 2 money.
+172. [WIKI] Quill Porcupine (a445): plays for 8 and gives 3 appeal; Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
+173. [WIKI] Sea Grazer (a446): plays for 25 and gives 9 appeal, 1 conservation; Rummage: Up to 4 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
+174. [WIKI] Bounding Kangaroo (a447): plays for 23 and gives 7 appeal; Pouch: Tuck up to 2 hand cards under this card; 2 appeal each. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.
+175. [WIKI] Gum Leaf Koala (a448): plays for 21 and gives 8 appeal, 1 reputation; Pouch: Tuck up to 2 hand cards under this card; 2 appeal each.
+176. [UNVERIFIED] Duckbill (a449): plays for 10 and gives 4 appeal; Sting: Every rival ahead of you on appeal takes 1 Sting token(s).
+177. [WIKI] Burrow Wombat (a450): plays for 9 and gives 4 appeal; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
+178. [WIKI] Longnose Monkey (a451): plays for 32 and gives 10 appeal, 2 conservation; Troop Call: Take the base primate project into your hand if it is not in play.
+179. [WIKI] Night Bushbaby (a452): plays for 10 and gives 1 appeal; Icon: Gain 1 appeal per Africa icon in all zoos (max 8).
+180. [WIKI] Whitecap Mangabey (a453): plays for 20 and gives 8 appeal; Extra Errand: After this action, take a bonus Cards action at its current strength (the card does not move).
+181. [WIKI] Banded Tail Lemur (a454): plays for 12 and gives 6 appeal; Bask: Sell up to 3 hand cards for 4 money each.
+182. [WIKI] Cape Colobus (a455): plays for 13 and gives 6 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
+183. [WIKI] Rock Macaque (a456): plays for 13 and gives 6 appeal; Swipe: The rival with the most appeal gives you 1 hand card or 5 money (they choose).
+184. [WIKI] Painted Mandrill (a457): plays for 28 and gives 9 appeal, 2 conservation; Echo: Put a Double token on your Cards card.
+185. [WIKI] Hot Spring Macaque (a458): plays for 18 and gives 7 appeal; Double Swipe: Swipe from the rival with most appeal and from the rival with most conservation.
+186. [WIKI] Whitehand Gibbon (a459): plays for 17 and gives 7 appeal, 1 reputation; Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.
+187. [WIKI] Crested Leaf Langur (a460): plays for 12 and gives 5 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
+188. [WIKI] Slim Night Loris (a461): plays for 14 and gives 3 appeal, 2 reputation; Leap: Move the break marker 4 spaces and gain 4 money.
+189. [WIKI] Plains Langur (a462): plays for 13 and gives 6 appeal; Leap: Move the break marker 3 spaces and gain 3 money.
+190. [WIKI] Whiteface Capuchin (a463): plays for 11 and gives 5 appeal; Swipe: The rival with the most appeal gives you 1 hand card or 5 money (they choose).
+191. [WIKI] Long-limb Spider Monkey (a464): plays for 17 and gives 6 appeal, 1 conservation; Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.
+192. [WIKI] Golden Mane Tamarin (a465): plays for 10 and gives 4 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
+193. [WIKI] Red Howler (a466): plays for 12 and gives 6 appeal; Rally: After this action, you may move your Cards card to slot 1 or slot 5.
+194. [WIKI] Canopy Squirrel Monkey (a467): plays for 12 and gives 5 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
+195. [WIKI] Crested Tamarin (a468): plays for 15 and gives 4 appeal, 1 conservation, 1 reputation.
+196. [WIKI] Great River Crocodile (a469): plays for 13 and gives 9 appeal; Double Snap: Twice: take any 1 card from the display (refill in between).
+197. [UNVERIFIED] Emerald Tree Snake (a470): plays for 13 and gives 6 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
+198. [WIKI] Desert Tortoise (a471): plays for 22 and gives 6 appeal, 1 conservation; Bask: Sell up to 3 hand cards for 4 money each.
+199. [WIKI] Boulder Monitor (a472): plays for 12 and gives 5 appeal; Bask: Sell up to 3 hand cards for 4 money each.
+200. [WIKI] Sunrise Agama (a473): plays for 9 and gives 3 appeal; Bask: Sell up to 2 hand cards for 4 money each.
+201. [UNVERIFIED] Jungle Python (a474): plays for 14 and gives 7 appeal; Squeeze: Every rival ahead of you on appeal, and every rival ahead of you on conservation, takes 1 Squeeze token per track.
+202. [WIKI] Hooded Cobra (a475): plays for 13 and gives 6 appeal; Trance: After this action, use an action card in slot 1-3 of the rival with the most appeal, at that slot strength.
+203. [WIKI] Island Dragon (a476): plays for 14 and gives 2 appeal; Icon: Gain 1 appeal per Asia icon in all zoos (max 8).
+204. [WIKI] Crowned Chameleon (a477): plays for 14 and gives 4 appeal; Snap: Take any 1 card from the display.
+205. [WIKI] Jade Water Dragon (a478): plays for 8 and gives 3 appeal; Bask: Sell up to 2 hand cards for 4 money each.
+206. [WIKI] Swamp Alligator (a479): plays for 18 and gives 7 appeal; Snap: Take any 1 card from the display.
+207. [WIKI] Broadnose Caiman (a480): plays for 16 and gives 6 appeal; Snap: Take any 1 card from the display.
+208. [WIKI] Ancient Giant Tortoise (a481): plays for 30 and gives 8 appeal, 2 conservation, 1 reputation; Bask: Sell up to 4 hand cards for 4 money each.
+209. [UNVERIFIED] Green Anaconda (a482): plays for 13 and gives 6 appeal; Squeeze: Every rival ahead of you on appeal, and every rival ahead of you on conservation, takes 1 Squeeze token per track.
+210. [UNVERIFIED] Forest Boa (a483): plays for 16 and gives 7 appeal; Squeeze: Every rival ahead of you on appeal, and every rival ahead of you on conservation, takes 1 Squeeze token per track.
+211. [WIKI] Pond Turtle (a484): plays for 9 and gives 4 appeal.
+212. [WIKI] Heath Adder (a485): plays for 10 and gives 2 appeal; Trance: After this action, use an action card in slot 1-3 of the rival with the most appeal, at that slot strength.
+213. [WIKI] Wall Lizard (a486): plays for 4 and gives 2 appeal.
+214. [WIKI] Ribbon Snake (a487): plays for 8 and gives 3 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
+215. [WIKI] Glass Lizard (a488): plays for 4 and gives 2 appeal.
+216. [WIKI] Estuary Crocodile (a489): plays for 23 and gives 9 appeal; Double Snap: Twice: take any 1 card from the display (refill in between).
+217. [WIKI] Sand Goanna (a490): plays for 15 and gives 6 appeal; Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.
+218. [WIKI] Frillneck (a491): plays for 12 and gives 5 appeal; Dash: Draw 1 deck cards.
+219. [UNVERIFIED] Desert Death Adder (a492): plays for 10 and gives 5 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
+220. [WIKI] Spike Devil (a493): plays for 6 and gives 3 appeal.
+221. [WIKI] Plains Ostrich (a494): plays for 20 and gives 8 appeal; Dash: Draw 2 deck cards.
+222. [WIKI] Quill Hunter (a495): plays for 14 and gives 4 appeal, 1 conservation.
+223. [WIKI] Undertaker Stork (a496): plays for 10 and gives 4 appeal; Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.
+224. [WIKI] Rose Flamingo (a497): plays for 15 and gives 6 appeal; Strut: Up to 1 times: place a free kiosk or pavilion.
+225. [WIKI] Clog Bill (a498): plays for 9 and gives 3 appeal, 1 conservation.
+226. [WIKI] Monk Vulture (a499): plays for 16 and gives 6 appeal; Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.
+227. [WIKI] Cliff Vulture (a500): plays for 20 and gives 5 appeal, 1 conservation, 1 reputation; Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.
+228. [WIKI] Jewel Peacock (a501): plays for 18 and gives 7 appeal; Strut: Up to 2 times: place a free kiosk or pavilion.
+229. [WIKI] Casque Hornbill (a502): plays for 13 and gives 6 appeal; Rally: After this action, you may move your Build card to slot 1 or slot 5.
+230. [WIKI] Arctic Owl (a503): plays for 11 and gives 4 appeal, 1 reputation; Keen Eye: Draw 4 deck cards; keep 2, discard 2.
+231. [WIKI] Mountain Condor (a504): plays for 17 and gives 7 appeal, 1 reputation; Scavenge: Shuffle the discards, draw 4, keep 1, discard the rest.
+232. [WIKI] Whitehead Eagle (a505): plays for 23 and gives 8 appeal; Drive: After this action, take 1 other action of your choice.
+233. [WIKI] Crowned Vulture (a506): plays for 12 and gives 9 appeal; Scavenge: Shuffle the discards, draw 5, keep 1, discard the rest.
+234. [WIKI] Pampas Runner (a507): plays for 12 and gives 5 appeal; Dash: Draw 1 deck cards.
+235. [WIKI] Flame Macaw (a508): plays for 16 and gives 4 appeal; Strut: Up to 3 times: place a free kiosk or pavilion.
+236. [WIKI] Crag Eagle (a509): plays for 20 and gives 7 appeal; Drive: After this action, take 1 other action of your choice.
+237. [WIKI] Chimney Stork (a510): plays for 9 and gives 4 appeal; Echo: Put a Double token on your Build card.
+238. [WIKI] Sunset Flamingo (a511): plays for 16 and gives 7 appeal; Strut: Up to 1 times: place a free kiosk or pavilion.
+239. [WIKI] Horned Owl (a512): plays for 10 and gives 4 appeal; Keen Eye: Draw 4 deck cards; keep 2, discard 2.
+240. [WIKI] Ghost Owl (a513): plays for 12 and gives 3 appeal; Keen Eye: Draw 4 deck cards; keep 2, discard 2.
+241. [WIKI] Scrub Emu (a514): plays for 22 and gives 7 appeal; Display: Place a big bird aviary for free if there is room.
+242. [WIKI] Pouch Pelican (a515): plays for 13 and gives 5 appeal; Extra Errand: After this action, take a bonus Build action at its current strength (the card does not move).
+243. [WIKI] Helmet Cassowary (a516): plays for 12 and gives 6 appeal; Echo: Put a Double token on your Build card.
+244. [WIKI] Chuckle Kingfisher (a517): plays for 9 and gives 0 appeal; Icon: Gain 1 appeal per Oceania icon in all zoos (max 8).
+245. [WIKI] Plume Dancer (a518): plays for 15 and gives 5 appeal; Strut: Up to 1 times: place a free kiosk or pavilion.
+246. [WIKI] Billy Goat (a519): plays for 7 and gives 3 appeal.
+247. [WIKI] Blackface Ewe (a520): plays for 7 and gives 3 appeal.
+248. [WIKI] Pony (a521): plays for 7 and gives 3 appeal, 1 reputation.
+249. [WIKI] Little Donkey (a522): plays for 7 and gives 3 appeal; Tinker: Gain 1 X-token.
+250. [WIKI] Burrow Rabbit (a523): plays for 7 and gives 3 appeal.
+251. [WIKI] Curly Pig (a524): plays for 7 and gives 3 appeal; Rummage: Up to 1 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
+252. [WIKI] Cavy (a525): plays for 7 and gives 3 appeal.
+253. [WIKI] Fleece Alpaca (a526): plays for 7 and gives 3 appeal.
+254. [WIKI] Rainbow Lorikeet (a527): plays for 7 and gives 3 appeal.
+255. [WIKI] Scrub Wallaby (a528): plays for 7 and gives 3 appeal; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
 
 ## Card effects: sponsors
 
-237. [WIKI] Field Laboratory (s201, level 5): Now takes 1 card; each break takes 1 card; end: 1/2 conservation for 3/6 research icons.
-238. [WIKI] Public Speaker (s202, level 5): Each research icon added to your zoo gives 1 reputation (its own icon included).
-239. [WIKI] Wildlife Vet (s203, level 4): Supporting a conservation project needs Association strength 4.
-240. [WIKI] Natural History Hall (s204, level 4): Each research icon added to your zoo gives 1 conservation.
-241. [WIKI] Great Ape Station (s205, level 3): Brings 1 conservation and 2 reputation.
-242. [WIKI] Cure Discovery (s206, level 5): Each break: +1 conservation.
-243. [WIKI] Pure Science Grant (s207, level 4): Now: 1 conservation per 2 different continent/category icon types; rivals gain 2 money per point.
-244. [HOUSE] Research Archive (s208, level 4): Each research icon added to any zoo: +2 money to the owner.
-245. [WIKI] Tech Academy (s209, level 5): Each break: +1 X-token.
-246. [WIKI] Americas Scout (s210, level 4): Each Americas icon added: you may place a free kiosk.
-247. [WIKI] Europe Scout (s211, level 5): Each Europe icon added: you may place a free size-1 enclosure.
-248. [WIKI] Oceania Scout (s212, level 5): Each Oceania icon added: tuck 1 hand card for 2 appeal.
-249. [WIKI] Asia Scout (s213, level 5): Each Asia icon added: you may place a free pavilion.
-250. [WIKI] Africa Scout (s214, level 4): Each Africa icon added: move any action card to slot 1.
-251. [WIKI] Twin Zoo Pact (s215, level 4): Holds 2 tokens usable as a wild icon on base projects; end: 1 conservation for 5 supports.
-252. [WIKI] Gifted Speaker (s216, level 5): Now: wake 1 more helper.
-253. [WIKI] Site Engineer (s217, level 4): After building with the Build action, build 1 more of the same kind at normal cost.
-254. [WIKI] Lab Breeding Plan (s218, level 4): Holds 2 tokens usable as a wild icon on base projects.
-255. [WIKI] Terrain Survey (s219, level 5): Build over rock/water; now 2 money per rock/water need in your zoo.
-256. [WIKI] State Funding (s220, level 4): Each break: +3 money.
-257. [WIKI] Dig Site (s221, level 4): A border-space placement bonus gives 1 more bonus of your choice.
-258. [WIKI] Open Patents (s222, level 5): Now: 1 conservation per research icon; rivals gain 2 money per point.
-259. [WIKI] Study Center (s223, level 3): Brings 2 research icons.
-260. [WIKI] Flight Path Study (s224, level 4): Return project supports give +1 conservation and may repeat.
-261. [WIKI] Clean Room (s225, level 3): Sting and other interactive effects cannot hit you; end: 1 conservation for 5 continent types.
-262. [WIKI] Overseas Institute (s226, level 6): End: 1 conservation for 5 different continent icons.
-263. [WIKI] Global Pledge (s227, level 6): Choose small or large, find one from the deck; the other kind is barred.
-264. [WIKI] Small Wonders Pledge (s228, level 5): An Animals action of only small animals may play 1 more small animal.
-265. [WIKI] Small Creature Keeper (s229, level 5): Small animals cost 3 less.
-266. [WIKI] Big Beast Keeper (s230, level 4): Large animals cost 4 less.
-267. [HOUSE] Ape Patronage (s231, level 3): Income 3/6/9 money for 1/3/5 prim icons; pays it once when played (house).
-268. [HOUSE] Scale Patronage (s232, level 3): Income 3/6/9 money for 1/3/5 rept icons; pays it once when played (house).
-269. [HOUSE] Wing Patronage (s233, level 3): Income 3/6/9 money for 1/3/5 bird icons; pays it once when played (house).
-270. [HOUSE] Claw Patronage (s234, level 3): Income 3/6/9 money for 1/3/5 pred icons; pays it once when played (house).
-271. [HOUSE] Hoof Patronage (s235, level 3): Income 3/6/9 money for 1/3/5 herb icons; pays it once when played (house).
-272. [WIKI] Ape Scholar (s236, level 4): Each prim icon added to any zoo: +3 money.
-273. [WIKI] Reptile Scholar (s237, level 4): Each rept icon added to any zoo: +3 money.
-274. [WIKI] Bird Scholar (s238, level 4): Each bird icon added to any zoo: +3 money.
-275. [WIKI] Predator Scholar (s239, level 4): Each pred icon added to any zoo: +3 money.
-276. [WIKI] Grazer Scholar (s240, level 4): Each herb icon added to any zoo: +3 money.
-277. [HOUSE] Water Engineer (s241, level 5): +1 money per covered space next to water; end: 1 conservation if all water touches your buildings.
-278. [HOUSE] Stone Surveyor (s242, level 5): +1 money per covered space next to rock.
-279. [HOUSE] Burrow Mound (s243, level 5): Unique building; each herb icon you add: +2 appeal.
-280. [HOUSE] Ice Pool (s244, level 5): Unique building; each bird icon you add: +2 appeal.
-281. [HOUSE] Glass Tank Hall (s245, level 5): Unique building; each water icon you add: +2 appeal.
-282. [HOUSE] Sky Gondola (s246, level 6): Unique building; each rock icon you add: +2 appeal.
-283. [HOUSE] Ape Crag (s247, level 6): Unique building; each prim icon you add: +2 appeal.
-284. [HOUSE] Monkey Grove (s248, level 5): Unique building; each primate icon you add: +1 X-token.
-285. [HOUSE] Owl Lodge (s249, level 6): Unique building; each bird icon you add: draw 2 keep 1.
-286. [HOUSE] Turtle Lagoon (s250, level 5): Unique building; each reptile icon you add: sell up to 2 cards for 4 money.
-287. [HOUSE] Frost Den (s251, level 5): Unique building; each bear icon added to any zoo: +2 appeal.
-288. [HOUSE] Hyena Yard (s252, level 5): Unique building; each predator icon you add: reveal cards = your predator icons, keep 1 animal.
-289. [HOUSE] Forest Stable (s253, level 6): Unique building with 3 tokens; each grazer icon you add: play a hand sponsor paying its level in money.
-290. [WIKI] Nature School (s254, level 5): Unique building on 2 border spaces; now take 1 card.
-291. [WIKI] Rope Playground (s255, level 3): Unique building next to rock; brings 4 appeal.
-292. [WIKI] Splash Playground (s256, level 3): Unique building next to water.
-293. [WIKI] Back Gate (s257, level 3): Back gate on 2 border spaces; break: 2 money per neighbouring building (not empty enclosures); end: +5 appeal if full.
-294. [WIKI] Shore Birds (s258, level 5): Now +1 appeal per water space touching your buildings.
-295. [WIKI] Sun Lizards (s259, level 5): Now +1 appeal per rock space touching your buildings.
-296. [WIKI] Heritage Farm (s260, level 5): End: 1 conservation per 6 empty building spaces.
-297. [WIKI] School Trips (s261, level 3): End: 1 conservation for 5 different category icons.
-298. [WIKI] Pathfinder (s262, level 5): Now 2 money per different continent/category type; each new type later: +1 appeal and 2 money.
-299. [WIKI] Grand Beasts Pledge (s263, level 5): A large animal may ignore 1 condition; now a free size-5 enclosure.
-300. [WIKI] Wild Roaming Area (s264, level 5): Now +1 appeal per uncovered bonus space touching your buildings.
+256. [WIKI] Field Laboratory (s201, level 5): Now takes 1 card; each break takes 1 card; end: 1/2 conservation for 3/6 research icons.
+257. [WIKI] Public Speaker (s202, level 5): Each research icon added to your zoo gives 1 reputation (its own icon included).
+258. [WIKI] Wildlife Vet (s203, level 4): Supporting a conservation project needs Association strength 4.
+259. [WIKI] Natural History Hall (s204, level 4): Each research icon added to your zoo gives 1 conservation.
+260. [WIKI] Great Ape Station (s205, level 3): Brings 1 conservation and 2 reputation.
+261. [WIKI] Cure Discovery (s206, level 5): Each break: +1 conservation.
+262. [WIKI] Pure Science Grant (s207, level 4): Now: 1 conservation per 2 different continent/category icon types; rivals gain 2 money per point.
+263. [HOUSE] Research Archive (s208, level 4): Each research icon added to any zoo: +2 money to the owner.
+264. [WIKI] Tech Academy (s209, level 5): Each break: +1 X-token.
+265. [WIKI] Americas Scout (s210, level 4): Each Americas icon added: you may place a free kiosk.
+266. [WIKI] Europe Scout (s211, level 5): Each Europe icon added: you may place a free size-1 enclosure.
+267. [WIKI] Oceania Scout (s212, level 5): Each Oceania icon added: tuck 1 hand card for 2 appeal.
+268. [WIKI] Asia Scout (s213, level 5): Each Asia icon added: you may place a free pavilion.
+269. [WIKI] Africa Scout (s214, level 4): Each Africa icon added: move any action card to slot 1.
+270. [WIKI] Twin Zoo Pact (s215, level 4): Holds 2 tokens usable as a wild icon on base projects; end: 1 conservation for 5 supports.
+271. [WIKI] Gifted Speaker (s216, level 5): Now: wake 1 more helper.
+272. [WIKI] Site Engineer (s217, level 4): After building with the Build action, build 1 more of the same kind at normal cost.
+273. [WIKI] Lab Breeding Plan (s218, level 4): Holds 2 tokens usable as a wild icon on base projects.
+274. [WIKI] Terrain Survey (s219, level 5): Build over rock/water; now 2 money per rock/water need in your zoo.
+275. [WIKI] State Funding (s220, level 4): Each break: +3 money.
+276. [WIKI] Dig Site (s221, level 4): A border-space placement bonus gives 1 more bonus of your choice.
+277. [WIKI] Open Patents (s222, level 5): Now: 1 conservation per research icon; rivals gain 2 money per point.
+278. [WIKI] Study Center (s223, level 3): Brings 2 research icons.
+279. [WIKI] Flight Path Study (s224, level 4): Return project supports give +1 conservation and may repeat.
+280. [WIKI] Clean Room (s225, level 3): Sting and other interactive effects cannot hit you; end: 1 conservation for 5 continent types.
+281. [WIKI] Overseas Institute (s226, level 6): End: 1 conservation for 5 different continent icons.
+282. [WIKI] Global Pledge (s227, level 6): Choose small or large, find one from the deck; the other kind is barred.
+283. [WIKI] Small Wonders Pledge (s228, level 5): An Animals action of only small animals may play 1 more small animal.
+284. [WIKI] Small Creature Keeper (s229, level 5): Small animals cost 3 less.
+285. [WIKI] Big Beast Keeper (s230, level 4): Large animals cost 4 less.
+286. [HOUSE] Ape Patronage (s231, level 3): Income 3/6/9 money for 1/3/5 prim icons; pays it once when played (house).
+287. [HOUSE] Scale Patronage (s232, level 3): Income 3/6/9 money for 1/3/5 rept icons; pays it once when played (house).
+288. [HOUSE] Wing Patronage (s233, level 3): Income 3/6/9 money for 1/3/5 bird icons; pays it once when played (house).
+289. [HOUSE] Claw Patronage (s234, level 3): Income 3/6/9 money for 1/3/5 pred icons; pays it once when played (house).
+290. [HOUSE] Hoof Patronage (s235, level 3): Income 3/6/9 money for 1/3/5 herb icons; pays it once when played (house).
+291. [WIKI] Ape Scholar (s236, level 4): Each prim icon added to any zoo: +3 money.
+292. [WIKI] Reptile Scholar (s237, level 4): Each rept icon added to any zoo: +3 money.
+293. [WIKI] Bird Scholar (s238, level 4): Each bird icon added to any zoo: +3 money.
+294. [WIKI] Predator Scholar (s239, level 4): Each pred icon added to any zoo: +3 money.
+295. [WIKI] Grazer Scholar (s240, level 4): Each herb icon added to any zoo: +3 money.
+296. [HOUSE] Water Engineer (s241, level 5): +1 money per covered space next to water; end: 1 conservation if all water touches your buildings.
+297. [HOUSE] Stone Surveyor (s242, level 5): +1 money per covered space next to rock.
+298. [HOUSE] Burrow Mound (s243, level 5): Unique building; each herb icon you add: +2 appeal.
+299. [HOUSE] Ice Pool (s244, level 5): Unique building; each bird icon you add: +2 appeal.
+300. [HOUSE] Glass Tank Hall (s245, level 5): Unique building; each water icon you add: +2 appeal.
+301. [HOUSE] Sky Gondola (s246, level 6): Unique building; each rock icon you add: +2 appeal.
+302. [HOUSE] Ape Crag (s247, level 6): Unique building; each prim icon you add: +2 appeal.
+303. [HOUSE] Monkey Grove (s248, level 5): Unique building; each primate icon you add: +1 X-token.
+304. [HOUSE] Owl Lodge (s249, level 6): Unique building; each bird icon you add: draw 2 keep 1.
+305. [HOUSE] Turtle Lagoon (s250, level 5): Unique building; each reptile icon you add: sell up to 2 cards for 4 money.
+306. [HOUSE] Frost Den (s251, level 5): Unique building; each bear icon added to any zoo: +2 appeal.
+307. [HOUSE] Hyena Yard (s252, level 5): Unique building; each predator icon you add: reveal cards = your predator icons, keep 1 animal.
+308. [HOUSE] Forest Stable (s253, level 6): Unique building with 3 tokens; each grazer icon you add: play a hand sponsor paying its level in money.
+309. [WIKI] Nature School (s254, level 5): Unique building on 2 border spaces; now take 1 card.
+310. [WIKI] Rope Playground (s255, level 3): Unique building next to rock; brings 4 appeal.
+311. [WIKI] Splash Playground (s256, level 3): Unique building next to water.
+312. [WIKI] Back Gate (s257, level 3): Back gate on 2 border spaces; break: 2 money per neighbouring building (not empty enclosures); end: +5 appeal if full.
+313. [WIKI] Shore Birds (s258, level 5): Now +1 appeal per water space touching your buildings.
+314. [WIKI] Sun Lizards (s259, level 5): Now +1 appeal per rock space touching your buildings.
+315. [WIKI] Heritage Farm (s260, level 5): End: 1 conservation per 6 empty building spaces.
+316. [WIKI] School Trips (s261, level 3): End: 1 conservation for 5 different category icons.
+317. [WIKI] Pathfinder (s262, level 5): Now 2 money per different continent/category type; each new type later: +1 appeal and 2 money.
+318. [WIKI] Grand Beasts Pledge (s263, level 5): A large animal may ignore 1 condition; now a free size-5 enclosure.
+319. [WIKI] Wild Roaming Area (s264, level 5): Now +1 appeal per uncovered bonus space touching your buildings.
 
 ## Card effects: conservation projects
 
-301. [WIKI] Many Kinds Fund (p101, base): level 3 needs 3 kinds and gives 2 conservation.
-302. [WIKI] Many Lands Fund (p102, base): level 3 needs 3 lands and gives 2 conservation.
-303. [WIKI] Savanna Trust (p103, base): level 3 needs 2 afr and gives 2 conservation.
-304. [WIKI] Two Americas Trust (p104, base): level 3 needs 2 ame and gives 2 conservation.
-305. [WIKI] Outback Trust (p105, base): level 3 needs 2 aus and gives 2 conservation.
-306. [WIKI] Monsoon Trust (p106, base): level 3 needs 2 asi and gives 2 conservation.
-307. [WIKI] Old Woods Trust (p107, base): level 3 needs 2 eur and gives 2 conservation.
-308. [WIKI] Ape Refuge (p108, base): level 3 needs 2 prim and gives 2 conservation.
-309. [WIKI] Scale Refuge (p109, base): level 3 needs 2 rept and gives 2 conservation.
-310. [WIKI] Hunter Refuge (p110, base): level 3 needs 2 pred and gives 2 conservation.
-311. [WIKI] Grazer Refuge (p111, base): level 3 needs 2 herb and gives 2 conservation.
-312. [WIKI] Wing Refuge (p112, base): level 3 needs 2 bird and gives 2 conservation.
-313. [RB] Alpine Woods Return (p113, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-314. [RB] Big Valley Return (p114, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-315. [RB] Island Bay Return (p115, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-316. [RB] Great Plains Return (p116, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-317. [RB] Blue Ridge Return (p117, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-318. [RB] Grassland Return (p118, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-319. [RB] Highland Return (p119, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-320. [RB] Green Thicket Return (p120, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-321. [RB] Coastal Cave Return (p121, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-322. [RB] Rainforest Return (p122, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
-323. [HOUSE] Wing Breeding Circle (p123, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
-324. [HOUSE] Hunter Breeding Circle (p124, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
-325. [HOUSE] Scale Breeding Circle (p125, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
-326. [HOUSE] Grazer Breeding Circle (p126, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
-327. [HOUSE] Ape Breeding Circle (p127, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
-328. [WIKI] Wetland Study (p128, normal): level 3 needs 2 water and gives 2 conservation.
-329. [WIKI] Stone Study (p129, normal): level 3 needs 2 rock and gives 2 conservation.
-330. [WIKI] Little Lives Study (p130, normal): level 3 needs 2 small and gives 2 conservation.
-331. [WIKI] Giants Study (p131, normal): level 3 needs 2 large and gives 2 conservation.
-332. [WIKI] Science Push (p132, normal): level 3 needs 2 sci and gives 2 conservation.
+320. [WIKI] Many Kinds Fund (p101, base): level 3 needs 3 kinds and gives 2 conservation.
+321. [WIKI] Many Lands Fund (p102, base): level 3 needs 3 lands and gives 2 conservation.
+322. [WIKI] Savanna Trust (p103, base): level 3 needs 2 afr and gives 2 conservation.
+323. [WIKI] Two Americas Trust (p104, base): level 3 needs 2 ame and gives 2 conservation.
+324. [WIKI] Outback Trust (p105, base): level 3 needs 2 aus and gives 2 conservation.
+325. [WIKI] Monsoon Trust (p106, base): level 3 needs 2 asi and gives 2 conservation.
+326. [WIKI] Old Woods Trust (p107, base): level 3 needs 2 eur and gives 2 conservation.
+327. [WIKI] Ape Refuge (p108, base): level 3 needs 2 prim and gives 2 conservation.
+328. [WIKI] Scale Refuge (p109, base): level 3 needs 2 rept and gives 2 conservation.
+329. [WIKI] Hunter Refuge (p110, base): level 3 needs 2 pred and gives 2 conservation.
+330. [WIKI] Grazer Refuge (p111, base): level 3 needs 2 herb and gives 2 conservation.
+331. [WIKI] Wing Refuge (p112, base): level 3 needs 2 bird and gives 2 conservation.
+332. [RB] Alpine Woods Return (p113, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+333. [RB] Big Valley Return (p114, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+334. [RB] Island Bay Return (p115, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+335. [RB] Great Plains Return (p116, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+336. [RB] Blue Ridge Return (p117, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+337. [RB] Grassland Return (p118, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+338. [RB] Highland Return (p119, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+339. [RB] Green Thicket Return (p120, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+340. [RB] Coastal Cave Return (p121, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+341. [RB] Rainforest Return (p122, release): level 3 needs 2 (enclosure size 2 or less) and gives 3 conservation.
+342. [HOUSE] Wing Breeding Circle (p123, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
+343. [HOUSE] Hunter Breeding Circle (p124, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
+344. [HOUSE] Scale Breeding Circle (p125, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
+345. [HOUSE] Grazer Breeding Circle (p126, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
+346. [HOUSE] Ape Breeding Circle (p127, breed): level 3 needs 1 matching animal(s) with a partner zoo of their continent and gives 2 conservation.
+347. [WIKI] Wetland Study (p128, normal): level 3 needs 2 water and gives 2 conservation.
+348. [WIKI] Stone Study (p129, normal): level 3 needs 2 rock and gives 2 conservation.
+349. [WIKI] Little Lives Study (p130, normal): level 3 needs 2 small and gives 2 conservation.
+350. [WIKI] Giants Study (p131, normal): level 3 needs 2 large and gives 2 conservation.
+351. [WIKI] Science Push (p132, normal): level 3 needs 2 sci and gives 2 conservation.
 
 ## Card effects: final scoring
 
-333. [RB] Giant Keepers (f001): Large animals (size 4-5) in your zoo (thresholds 1/2/4/5 for 1-4 conservation).
-334. [RB] Little Lives Haven (f002): Small animals (size 1-2) in your zoo (thresholds 3/6/8/10 for 1-4 conservation).
-335. [RB] Lab Zoo (f003): Research icons in your zoo (thresholds 3/4/5/6 for 1-4 conservation).
-336. [WIKI] Builder's Pride (f004): 1 each: all water touched, all rock touched, all border spaces covered, map fully covered.
-337. [RB] Rescue Champion (f005): Conservation projects you supported (thresholds 3/4/5/6 for 1-4 conservation).
-338. [RB] Open Meadows (f006): Empty building spaces on your map (thresholds 6/12/18/24 for 1-4 conservation).
-339. [RB] Crowd Favorite (f007): Your reputation (thresholds 6/9/12/15 for 1-4 conservation).
-340. [RB] Patron Circle (f008): Sponsor cards in your zoo (thresholds 3/6/8/10 for 1-4 conservation).
-341. [WIKI] All Kinds Zoo (f009): 1 per animal category where you have more icons than the player on your right (max 4).
-342. [RB] Rock Garden (f010): Rock icons in your zoo (thresholds 1/3/5/7 for 1-4 conservation).
-343. [RB] Water Garden (f011): Water icons in your zoo (thresholds 2/4/6/8 for 1-4 conservation).
+352. [RB] Giant Keepers (f001): Large animals (size 4-5) in your zoo (thresholds 1/2/4/5 for 1-4 conservation).
+353. [RB] Little Lives Haven (f002): Small animals (size 1-2) in your zoo (thresholds 3/6/8/10 for 1-4 conservation).
+354. [RB] Lab Zoo (f003): Research icons in your zoo (thresholds 3/4/5/6 for 1-4 conservation).
+355. [WIKI] Builder's Pride (f004): 1 each: all water touched, all rock touched, all border spaces covered, map fully covered.
+356. [RB] Rescue Champion (f005): Conservation projects you supported (thresholds 3/4/5/6 for 1-4 conservation).
+357. [RB] Open Meadows (f006): Empty building spaces on your map (thresholds 6/12/18/24 for 1-4 conservation).
+358. [RB] Crowd Favorite (f007): Your reputation (thresholds 6/9/12/15 for 1-4 conservation).
+359. [RB] Patron Circle (f008): Sponsor cards in your zoo (thresholds 3/6/8/10 for 1-4 conservation).
+360. [WIKI] All Kinds Zoo (f009): 1 per animal category where you have more icons than the player on your right (max 4).
+361. [RB] Rock Garden (f010): Rock icons in your zoo (thresholds 1/3/5/7 for 1-4 conservation).
+362. [RB] Water Garden (f011): Water icons in your zoo (thresholds 2/4/6/8 for 1-4 conservation).
 
 ## Card effects: universities and partner zoos
 
-344. [RB] Keeper College: hand limit 5, +1 reputation.
-345. [RB] Twin Lab University: 2 research icon(s), .
-346. [RB] Field Studies Institute: 1 research icon(s), +2 reputation.
-347. [RB] Savanna Partner Zoo: a afr icon and -3 cost per afr icon on animals.
-348. [RB] Americas Partner Zoo: a ame icon and -3 cost per ame icon on animals.
-349. [RB] Asia Partner Zoo: a asi icon and -3 cost per asi icon on animals.
-350. [RB] Oceania Partner Zoo: a aus icon and -3 cost per aus icon on animals.
-351. [RB] Europe Partner Zoo: a eur icon and -3 cost per eur icon on animals.
+363. [RB] Keeper College: hand limit 5, +1 reputation.
+364. [RB] Twin Lab University: 2 research icon(s), .
+365. [RB] Field Studies Institute: 1 research icon(s), +2 reputation.
+366. [RB] Savanna Partner Zoo: a afr icon and -3 cost per afr icon on animals.
+367. [RB] Americas Partner Zoo: a ame icon and -3 cost per ame icon on animals.
+368. [RB] Asia Partner Zoo: a asi icon and -3 cost per asi icon on animals.
+369. [RB] Oceania Partner Zoo: a aus icon and -3 cost per aus icon on animals.
+370. [RB] Europe Partner Zoo: a eur icon and -3 cost per eur icon on animals.
 
 ## Counts
 
-RB 117, FAQ 10, WIKI 190, UNVERIFIED 8, HOUSE 26 (total 351).
+RB 123, FAQ 23, WIKI 192, UNVERIFIED 8, HOUSE 24 (total 370).
 

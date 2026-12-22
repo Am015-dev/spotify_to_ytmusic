@@ -37,7 +37,7 @@ var WHL = (function () {
   var L = [
     { id: 'l1', title: 'Your First Zoo', short: 'Enclosure + first animal', goal: 'Pick a fence that fits the wombat, then move it in!', voice: 'Fresh grass, a fence and one happy wombat: that is a zoo!', finale: 'You built a zoo!',
       reward: { stem: 'a-450', name: 'Burrow Wombat', line: 'Your first resident' },
-      setup: function () { var G = base(22); var p = G.pl[0]; p.bld[1].occ = false; G.pl[0].bld.splice(1, 1); setSlot(G, 0, 'build', 3); setSlot(G, 0, 'animals', 2); p.money = 14; give(G, 'a450'); return G; },
+      setup: function () { var G = base(22); var p = G.pl[0]; p.bld[1].occ = false; G.pl[0].bld.splice(1, 1); setSlot(G, 0, 'build', 3); setSlot(G, 0, 'animals', 2); p.money = 16; give(G, 'a450'); return G; },
       stars: [{ text: 'Enclosure built', want: 'Build an enclosure', how: 'Build any enclosure' }, { text: 'Animal moved in', want: 'Welcome an animal', how: 'Place the wombat' }, { text: 'Under 90 seconds', want: 'Finish in 90 seconds', how: 'Follow the glow without stopping' }],
       got: function (G) { var p = G.pl[0]; return [p.bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }), p.zoo.length > startZoo, Date.now() - t0 <= 90000]; },
       done: function (G) { return G.pl[0].zoo.length > startZoo && si >= cur.steps.length; },
@@ -148,8 +148,16 @@ var WHL = (function () {
   function best() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
   function saveBest(id, n) { var b = best(); if (!(b[id] >= n)) b[id] = n; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { } try { if (window.WHJ && WHJ.sync && !WHL.onDone) WHJ.sync(); } catch (e) { } }
   function idx(id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i; return -1; }
-  var lesDisp = null, doneT = 0, restart = false, curO = null;
+  var lesDisp = null, doneT = 0, curO = null;
   // feature reveal: lessons 1-3 use only Animals and Build; Cards opens in lesson 4, Association in 5, Sponsors in 6
+  // taps the lesson answers itself: the glowing card of a 'read this' step means Next; in lesson 1 Build rests once the pen stands
+  function tapAct(k) {
+    var s = cur && !ended && cur.steps[si]; if (!s) return false;
+    if (s.read) { next(); return true; }
+    if (cur.id === 'l1' && k === 'build' && WHP.game().pl[0].bld.length > startBld) { WHT.say('Your pen stands: tap Animals to fill it'); return true; }
+    return false;
+  }
+  function tapPen(b) { if (!cur || ended || cur.id !== 'l1' || b !== 'enc1') return false; WHT.say('The wombat needs 2 spaces: take the size 2 pen'); return true; }
   function locked() { if (!cur) return []; var i = idx(cur.id); return i < 3 ? ['cards', 'assoc', 'sponsors'] : i === 3 ? ['assoc', 'sponsors'] : i === 4 ? ['sponsors'] : []; }
   function list() { return L.map(function (l) { return { id: l.id, title: l.title }; }); }
   function open(i) { var b = best(); return i === 0 || !!b[L[i - 1].id]; }
@@ -171,7 +179,7 @@ var WHL = (function () {
   }
   function start() { var b = best(); for (var i = 0; i < 3; i++) if (!b[L[i].id]) return play(L[i].id); WHP.newGame({}); }
   function play(id, o) {
-    var l = L[idx(id)] || L[0]; clearTimeout(doneT); doneT = 0; restart = false; curO = o; cur = l; si = 0; learned = ''; turns = 0; ended = false; progN = 0;
+    var l = L[idx(id)] || L[0]; clearTimeout(doneT); doneT = 0; curO = o; cur = l; si = 0; learned = ''; turns = 0; ended = false; progN = 0;
     if (!(o && o.journey)) WHL.onDone = null;
     var G = l.setup(); startBld = G.pl[0].bld.length; startZoo = G.pl[0].zoo.length; startGot = gotN(G);
     startHand = G.pl[0].hand.length; startSp = G.pl[0].spons.length; startBrk = G.breaks; startCons = G.pl[0].cons; startRep = G.pl[0].rep; lesDisp = G.disp.slice();
@@ -350,12 +358,6 @@ var WHL = (function () {
     if (!cur || ended) return;
     var G = WHP.game(), s = cur.steps[si];
     var adv = false;
-    if (cur.id === 'l1' && !restart && G.pl[0].bld.length > startBld && parseInt((G.pl[0].bld[G.pl[0].bld.length - 1].type || '').slice(3), 10) < 2) {
-      restart = true; WHP.toast('Size 1 is too small: the wombat needs size 2. Try again!'); setTimeout(function () { play('l1', curO); }, window.WH_TURBO ? 50 : 1500); return;
-    }
-    if (cur.id === 'l1' && !restart && G.pl[0].zoo.length === startZoo && G.pl[0].bld.slice(startBld).some(function (x) { return x.type === 'enc3'; }) && G.pl[0].money < 9) {
-      restart = true; WHP.toast('Size 3 left ' + G.pl[0].money + ' money, and the wombat costs 9. Try size 2!'); setTimeout(function () { play('l1', curO); }, window.WH_TURBO ? 50 : 1800); return;
-    }
     while (!WHP.state().ai && s && s.ok && s.ok(G)) { learned = s.learn; si++; s = cur.steps[si]; adv = true; }   // the rival's own Build/Animals must not tick your step
     if (s && s.auto) { var s0 = s; setTimeout(function () { var g = $('#wh-go'); if (cur && cur.steps[si] === s0 && g && !g.disabled && vis(g)) g.click(); }, window.WH_TURBO || (window.GXS && GXS.on) ? 60 : 900); }
     if (cur.prog) { var pn = cur.prog(G); if (pn > progN) { progN = pn; learned = pn >= (cur.count || 1) ? 'Goal reached!' : pn + ' of ' + cur.count + ' animals in!'; adv = true; } }
@@ -378,5 +380,5 @@ var WHL = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   function quit() { clearTimeout(doneT); doneT = 0; cur = null; ended = true; WHP.onEnd = null; WHP.hold = null; hide(); banner(); }
-  return { say: function () { var t = cur && target(); return t && t.say || ''; }, el: function () { var t = cur && !ended && target(); return t && t.el || null; }, next: next, quit: quit, start: start, play: play, onDone: null, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; }, cheers: function () { return cheers; }, finales: function () { return finales; } };
+  return { say: function () { var t = cur && target(); return t && t.say || ''; }, el: function () { var t = cur && !ended && target(); return t && t.el || null; }, next: next, tapAct: tapAct, tapPen: tapPen, quit: quit, start: start, play: play, onDone: null, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; }, cheers: function () { return cheers; }, finales: function () { return finales; } };
 })();

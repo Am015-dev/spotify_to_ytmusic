@@ -10,7 +10,7 @@ function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 function nameOf(i) { var c = G.cars[i]; return c.human && !G.hot ? 'You' : c.name.split(' ')[0]; }
 
 /* ---------- cards: one look everywhere (hand, dashboard, piles, in the air) ---------- */
-function cardKind(x) { var u = upgId(x); return u ? (UPG[u].start ? 's' + UPG[u].sp : 'U') : x === 'H' ? 'H' : x === 'X' ? 'X' : 's' + x; }
+function cardKind(x) { var u = upgId(x); return x === 'L' ? 's4' : u ? UPG[u].spon ? 'U spon' : (UPG[u].start ? 's' + UPG[u].sp : 'U') : x === 'H' ? 'H' : x === 'X' ? 'X' : 's' + x; }
 function cardName(x) { var u = upgId(x); return u ? UPG[u].sn : x === 'H' ? 'Heat' : x === 'X' ? 'Stress' : ''; }
 function cardText(x) {
   var u = upgId(x); if (u) return UPG[u].name + '. ' + UPG[u].txt;
@@ -18,10 +18,10 @@ function cardText(x) {
   if (x === 'X') return 'Stress card. When you play it, the next speed card of your deck counts.';
   return 'Speed card ' + x + '. Your car drives ' + x + '.';
 }
-function cardPic(x) { var u = upgId(x); return u ? (UPG[u].start ? 's' + UPG[u].sp : 'U' + u) : x === 'H' || x === 'X' ? x : 's' + x; }
+function cardPic(x) { var u = upgId(x); return x === 'L' ? 's4' : u ? (UPG[u].start ? 's' + UPG[u].sp : 'U' + UPG[u].fam) : x === 'H' || x === 'X' ? x : 's' + x; }
 function cardFace(x, v) {   /* v = the value a stress card turned into */
-  var u = upgId(x), n = v != null ? v : u ? UPG[u].sp : x === 'H' ? '' : x === 'X' ? '?' : x, w = cardName(x);
-  return pic(cardPic(x)) + (n === '' ? '' : '<b class="v">' + n + '</b>') + (w ? '<small>' + w + '</small>' : '');
+  var u = upgId(x), n = v != null ? v : u ? (UPG[u].full ? valOf(x) : UPG[u].sp) : x === 'H' ? '' : x === 'X' ? '?' : x, w = cardName(x);
+  return pic(cardPic(x)) + (n === '' ? '' : '<b class="v' + (String(n).length > 2 ? ' v3' : '') + '">' + n + '</b>') + (w ? '<small>' + w + '</small>' : '');
 }
 function card(x, cls, v) { return x === 'back' ? '<span class="cd back ' + (cls || '') + '">' + pic('back') + '</span>' : '<span class="cd ' + cardKind(x) + ' ' + (cls || '') + '">' + cardFace(x, v) + '</span>'; }
 
@@ -71,11 +71,11 @@ function say(t, cls) { var m = $('#msg'); if (m.textContent !== t) m.textContent
 function drawRivals() {
   if (!G) return; var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), noH = UI.stage && UI.stage.hide.heat, rank = rankList(G);
   if ($('#rivals')._k !== key) {
-    $('#rivals')._k = key; var h = [[], []]; R.forEach(function (c, k) { h[k % 2].push('<button class="rm" id="m' + c.i + '" data-car="' + c.i + '" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span><b class="who">' + esc(nameOf(c.i)) + '</b><span class="mini"><span class="knob"></span>' + (c.legend ? '' : '<span class="tw"></span>') + '</span><i class="rk"></i><span class="places"></span></button>'); });
+    $('#rivals')._k = key; var h = [[], []]; R.forEach(function (c, k) { h[k % 2].push('<button class="rm' + (c.legend ? ' auto' : '') + '" id="m' + c.i + '" data-car="' + c.i + '" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span><b class="who">' + esc(nameOf(c.i)) + '</b><span class="mini"><span class="knob"></span>' + (c.legend ? '' : '<span class="tw"></span>') + '</span><i class="rk"></i><span class="places"></span></button>'); });
     $('#riv0').innerHTML = h[0].join(''); $('#riv1').innerHTML = h[1].join(''); $('#game').classList.toggle('solo', !R.length);
   }
   R.forEach(function (c) {
-    var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = noH ? ENGINE0 : v.eng, t = tw && tw.firstChild; e.className = 'rm' + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
+    var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = noH ? ENGINE0 : v.eng, t = tw && tw.firstChild; e.className = 'rm' + (c.legend ? ' auto' : '') + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
     e.setAttribute('aria-label', nameOf(c.i) + ', ' + ord(rank.indexOf(c.i) + 1) + ': gear ' + v.gear + ', ' + plural(v.eng, 'heat card')); e.querySelector('.knob').textContent = v.gear; e.querySelector('.rk').textContent = rank.indexOf(c.i) + 1;
     if (tw && !t) { tw.innerHTML = thermo(n); } else if (tw) { t.className = 'thermo' + (n <= 1 ? ' hot' : ''); t.firstChild.style.height = Math.round((1 - Math.min(ENGINE0, n) / ENGINE0) * 100) + '%'; }
     e.querySelector('.places').innerHTML = v.cards.length ? placesHtml(v, v.cards.length) + (s != null ? '<b class="sum">' + s + '</b>' : '') : v.ready ? card('back') : '';
@@ -109,10 +109,10 @@ function buildMap() {
   var tk = T(G), h = ''; MAP.flagAt = UI.stage && UI.stage.goal && UI.stage.goal < tk.N ? UI.stage.goal : 0;
   if (MAP.flagAt) { var fa = atp(MAP.flagAt); h += '<path d="M0-64V64" stroke="#fffaf0" stroke-width="16" stroke-dasharray="16 12" transform="translate(' + fa.x + ' ' + fa.y + ') scale(1 ' + K + ') rotate(' + fa.a * 57.2958 + ')"/>'; }
   h += '<g id="mTrail" fill="none" stroke-linecap="round"></g><g id="mPath" fill="none" stroke-linecap="round"></g><g id="mGhost"></g><g id="mSigns"></g><g id="mCars"></g>'; $('#map').innerHTML = h;
-  var sg = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '" data-idx="' + k.idx + '"><path d="M0 2V-40" stroke="#fff2d6" stroke-width="7"/><g class="sh"><circle cy="-62" r="33" fill="#fffaf0" stroke="#dd3f28" stroke-width="10"/><text y="-46" text-anchor="middle" font-size="46" font-weight="700" fill="#2a2140">' + climit(G, k.limit) + '</text></g></g>'; }).join('');
+  var sg = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '" data-idx="' + k.idx + '"><path d="M0 2V-40" stroke="#fff2d6" stroke-width="7"/><g class="sh"><circle cy="-62" r="33" fill="#fffaf0" stroke="#dd3f28" stroke-width="10"/><text y="-46" text-anchor="middle" font-size="46" font-weight="700" fill="#2a2140">' + (climit(G, k.limit) + (roadAt(G, k.idx).lim || 0)) + '</text></g></g>'; }).join('');
   var fq = tk.at(MAP.flagAt * tk.seg), side = MAP.flagAt ? -1 : 1; sg += '<g class="sign" data-x="' + (fq.x - Math.sin(fq.a) * 88 * side) + '" data-y="' + (fq.y + Math.cos(fq.a) * 88 * side) * K + '"><path d="M0 4V-100" stroke="#4a2a3c" stroke-width="6"/><g class="fl"><path d="M3-100H69V-58H3Z" fill="#fffaf0"/>' + [0, 1, 2, 3, 4, 5].map(function (i) { return [0, 1, 2, 3].map(function (j) { return (i + j) % 2 ? '' : '<path d="M' + (3 + i * 11) + ' ' + (-100 + j * 10.5) + 'h11v10.5h-11z" fill="#2a2140"/>'; }).join(''); }).join('') + '</g></g>';
   $('#mSigns').innerHTML = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '"><path d="M0 0L-52 31" stroke="#342260" stroke-opacity=".34" stroke-width="7"/></g>'; }).join('') + sg;
-  $('#mCars').innerHTML = G.cars.map(function (c) { return '<ellipse class="car" id="car' + c.i + '" data-car="' + c.i + '" rx="50" ry="34" fill="#fff" fill-opacity="0"/>'; }).join('');   /* where a car can be tapped; its body is drawn in live.js */
+  fullMap(); $('#mCars').innerHTML = G.cars.map(function (c) { return '<ellipse class="car" id="car' + c.i + '" data-car="' + c.i + '" rx="50" ry="34" fill="#fff" fill-opacity="0"/>'; }).join('');   /* where a car can be tapped; its body is drawn in live.js */
   var P = tk.dense.map(function (p) { return [p[0], p[1] * K]; }), X = P.map(function (p) { return p[0]; }), Y = P.map(function (p) { return p[1]; }), mm = Math.min, mx = Math.max; MAP.box = [mm.apply(0, X) - 82, mm.apply(0, Y) - 66, mx.apply(0, X) + 82, mx.apply(0, Y) + 62];
   sizeMap();
 }
@@ -183,7 +183,7 @@ function peek(a, b) {   /* before a move: show as far towards b as the view allo
   if (isWide() || UI.whole) return Promise.resolve(); var pts = stretch(a, Math.max(a, b)); return pts.every(function (q) { return seen(q, 26); }) ? Promise.resolve() : setCam(frameOf(pts, pts[0]), 500);
 }
 function fits(pts) { var x = pts.map(function (p) { return p.x; }), y = pts.map(function (p) { return p.y; }), s = zoom(); return (Math.max.apply(null, x) - Math.min.apply(null, x)) * s < MAP.W - 60 && (Math.max.apply(null, y) - Math.min.apply(null, y)) * s < MAP.H - MAP.pt - MAP.pb - 30; }
-function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++) { var l = tk.corners[(pos + d) % N]; if (l) return { d: d, limit: climit(G, l), p: pos + d }; } return null; }
+function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++) { var l = tk.corners[(pos + d) % N]; if (l) return { d: d, limit: climit(G, l) + (roadAt(G, (pos + d) % N).lim || 0), p: pos + d }; } return null; }
 
 /* ---------- notes on the board: what a corner costs, names. They follow the camera and keep clear of the edges ---------- */
 function drawTags() {

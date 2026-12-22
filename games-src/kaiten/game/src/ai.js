@@ -182,18 +182,18 @@ function knownHands(G, seat) {
     let hand = snap.hand.slice();
     for (let v = u; v <= t - 1; v++) {
       const rec = G.hist.find(r => r.turn === v); if (!rec) { hand = null; break; }
-      const holder = (seat + (v - u)) % np, pk = rec.picks.find(x => x.seat === holder); if (!pk) { hand = null; break; }
+      const d = KK.dirOf(G), holder = (seat + d * (v - u) + np * np) % np, pk = rec.picks.find(x => x.seat === holder); if (!pk) { hand = null; break; }
       for (const id of pk.ids) { const ix = hand.indexOf(id); if (ix < 0) { hand = null; break; } hand.splice(ix, 1); }
       if (!hand) break;
       if (pk.chop >= 0) hand.push(pk.chop);
     }
-    const j = (seat + k) % np;
+    const j = (seat + KK.dirOf(G) * k + np * np) % np;
     if (hand && hand.length === G.players[j].hand.length) out[j] = hand;
   }
   return out;
 }
 function simBase(G) {
-  return { np: G.np, round: G.round, turn: G.turn, hand: G.hand, phase: 'pick', rng: 1, nolog: true, sim: true, log: [], logN: 0, evN: 0, events: [], used: {}, hist: [], rs: [], deck: [], discard: G.discard.slice() };
+  return { np: G.np, alt: G.alt, round: G.round, turn: G.turn, hand: G.hand, phase: 'pick', rng: 1, nolog: true, sim: true, log: [], logN: 0, evN: 0, events: [], used: {}, hist: [], rs: [], deck: [], discard: G.discard.slice() };
 }
 function buildWorld(G, seat, rng, known) {
   const W = simBase(G), np = G.np, taken = new Uint8Array(NC);
@@ -248,15 +248,28 @@ function hardPick(G, seat, opts) {
   return top[bi].pick;
 }
 
+// two diners and a third table: my own dish as always; the controller also serves the third table the dish that would help the rival most
+// next turn (he gets this hand), unless it beats me to the rolls or the Custard Cups
+function pairPick(G, seat, level) {
+  const own = level === 'easy' ? easyPick(G, seat) : normalPick(G, seat), ms = KK.moves(G, seat).filter(m => m.pick.join() === own.join()); if (!KK.isCtl(G, seat)) return ms[0];
+  const h = G.players[seat].hand, rng = mkRng(seedOf(G, seat, 5)); if (level === 'easy') return ms[Math.floor(rng() * ms.length)];
+  const V = Object.assign({}, G, { players: G.players.map((p, i) => i === 1 - seat ? Object.assign({}, p, { hand: h }) : p) }), c = makeCtx(V, 1 - seat), mine = makeCtx(G, seat); let best = ms[0], bv = -1e9;
+  for (const m of ms) {
+    const k = key(h[m.give]), race = ICON[k] ? ICON[k] * .6 : k === 'pudding' ? .8 : 0, v = value(c, c.me, k) - race - (level === 'hard' ? .35 * value(mine, mine.me, k) : 0);   // hard: do not waste what I hope to see again in two turns
+    if (v > bv) { bv = v; best = m; }
+  }
+  return best;
+}
 function choose(G, seat, level, opts) {
   level = level || G.players[seat].ai || 'normal';
   const ms = KK.moves(G, seat); if (!ms.length) return null;
   if (ms.length === 1) return ms[0];
+  if (G.dummy) return pairPick(G, seat, level) || ms[0];
   let pk = level === 'easy' ? easyPick(G, seat) : level === 'hard' ? hardPick(G, seat, opts) : normalPick(G, seat);
   return asMove(G, seat, pk) || ms[0];
 }
 function step(G, seat) { const m = choose(G, seat); return m ? KK.apply(G, seat, m) : { ok: false, error: 'no move' }; }
-function stepAll(G) { let n = 0; for (const p of G.players) if (p.ai && !p.picked && G.phase === 'pick') { if (step(G, p.seat).ok) n++; } return n; }
+function stepAll(G) { let n = 0; for (const p of G.players) if (p.ai && !p.dummy && !p.picked && G.phase === 'pick') { if (step(G, p.seat).ok) n++; } return n; }
 Object.assign(AI, { choose, step, stepAll, _: { makeCtx, candidates, knownHands, buildWorld, normalPick, hardPick, easyPick, value, mkRng } });
 if (typeof module === 'object' && module.exports) module.exports = AI;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

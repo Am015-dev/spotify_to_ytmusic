@@ -7,7 +7,7 @@ const [mode, N, shard, shards] = [process.argv[2], +process.argv[3], +process.ar
 function rng(seed) { let v = seed >>> 0 || 1; return () => (v = (v * 1103515245 + 12345) % 2147483648) / 2147483648; }
 let w = [0, 0], tie = 0, games = 0, adv = 0, rnd = 0, turns = 0;
 for (let i = shard; i < N; i += shards) {
-  const seed = 4000 + i, G = WH.newGame({ players: 2, seed, map: 'ABCD'[i % 4], seats: [{ ai: 'normal' }, { ai: 'normal' }] });
+  const seed = 4000 + i, G = WH.newGame({ players: 2, seed, map: 'ABCDEFGHIJ'[i % 10], seats: [{ ai: 'normal' }, { ai: 'normal' }] });
   const randSeat = mode === 'advice' ? i % 2 : -1, r = rng(seed * 7 + 1); let k = 0;
   while (!G.over && k++ < 40000) {
     const s = WH.toMove(G), t = G.pend[G.pend.length - 1], L = WH.legal(G);

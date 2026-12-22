@@ -24,7 +24,9 @@ function newGame(mode, o) {
   UI.chefs = chefs; UI.cur = null; stageClear(); padClear();
   clearTimeout(UI.tm); UI.seq++; UI.rq = [];
   const seed = UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0;
-  G = o.G || KK.newGame({ players: np, seed, names, ai, twist: o.twist || null, deals: mode === 'first' && FG.stage < 4 ? KK.FIRST.deals(seed) : null });
+  const quick = !UI.camp && !o.camp && (mode === 'vs' || mode === 'hot' || mode === 'ai'), third = quick && !!opt.dummy && np === 2;   // the two printed variants (setup options)
+  if (third && UI.chefs) UI.chefs = UI.chefs.concat([1, 2, 3, 4].find(c => !UI.chefs.includes(c)));
+  G = o.G || KK.newGame({ players: np, seed, names, ai, alt: quick && !!opt.alt, dummy: third, twist: o.twist || null, deals: mode === 'first' && FG.stage < 4 ? KK.FIRST.deals(seed) : null });
   lsSet('kk_seen', '1'); UI.news = null; UI.tip = null; UI.chg = UI.again = null; Object.assign(UI, { started: true, mode, cfg: { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null }, holder: -1, sel: [], twin: false, pop: null, cards: [], fz: null, busy: false, rec: null, over: null, enter: 'deal', land: null, focus: 0, overShown: false, evN: G.evN });
   UI.coach = { level: mode === 'guided' ? 'full' : (UI.coach.level === 'full' && UI.coach.keep ? 'full' : UI.coach.userOff ? 'off' : 'light'), seen: {}, turn: '', keep: UI.coach.keep, userOff: UI.coach.userOff };
   if (mode === 'guided') UI.coach.level = 'full';
@@ -59,7 +61,7 @@ function commit(seat, mv) {
   if (!G || G.phase !== 'pick') return false;
   const v = viewSeat(), preHand = v >= 0 ? G.players[v].hand.slice() : null, wasHolder = UI.holder;
   if (seat === v) { UI.chg = null; if (fgOn()) fgBefore(mv.ids || mv.pick.map(i => G.players[seat].hand[i])); }
-  const r = KK.apply(G, seat, { pick: mv.pick });
+  const r = KK.apply(G, seat, mv.give == null ? { pick: mv.pick } : { pick: mv.pick, give: mv.give });
   if (!r.ok) { snd('error'); toast('That did not work: ' + r.error); return false; }
   const evs = G.events.slice();
   if (seat === v) { snd('pick'); UI.sel = []; UI.twin = false; UI.rec = null; }
@@ -73,16 +75,19 @@ function afterApply(evs, preHand) {
   render(); schedule();
 }
 // ---------- human actions ----------
+// the third table (printed variant for two): when I control it I tap my own dish (or two) first and then the dish I serve it
+const serving = () => { const v = viewSeat(); return !!G && v >= 0 && KK.isCtl(G, v) && canPick(); };
+const ownNeed = () => UI.twin ? 2 : 1, giving = () => serving() && UI.sel.length >= ownNeed();
 function myMoves() { const v = viewSeat(); return v >= 0 && G ? KK.moves(G, v) : []; }
 function tapHand(i) {
   if (!canPick()) { const v = viewSeat(); if (v >= 0 && G && G.players[v].picked) toast('You have served. Waiting for the others.'); return; }
   const hand = G.players[viewSeat()].hand; if (!(i >= 0 && i < hand.length)) return;
   const cur = UI.sel.slice(), one = UI.prefs.grab1 !== false;
-  if (UI.twin) {
-    const k = cur.indexOf(i);
-    if (k >= 0) cur.splice(k, 1); else { if (cur.length >= 2) cur.shift(); cur.push(i); }
+  if (UI.twin || serving()) {
+    const k = cur.indexOf(i), need = ownNeed() + (serving() ? 1 : 0);
+    if (k >= 0) cur.splice(k, 1); else { if (cur.length >= need) cur.shift(); cur.push(i); }
     UI.sel = cur; UI.rec = null;
-    if (one && cur.length === 2) { grabNow(); return; }   // Twin Sticks: the second dish grabs both
+    if (one && cur.length === need) { grabNow(); return; }   // Twin Sticks: the second dish grabs both
     snd('click', { vol: .4 }); render(); return;
   }
   if (one) { UI.sel = [i]; UI.rec = null; grabNow(); return; }   // one tap grabs the dish: it flies to your seat under a cover
@@ -93,8 +98,8 @@ function tapHand(i) {
 function grabNow() { buzz(14); for (const b of $$('#belt .hc[data-i]')) b.classList.toggle('sel', UI.sel.indexOf(+b.dataset.i) >= 0); lsSet('kk_grab', '1'); UI.coach.seen.grabbed = 1; serveSel(); }
 function serveSel() {
   const v = viewSeat(); if (!canPick() || !UI.sel.length) return;
-  const pick = UI.sel.slice().sort((a, b) => a - b);
-  const mv = myMoves().find(m => mkey(m) === pick.join(','));
+  const gv = serving() ? UI.sel[ownNeed()] : undefined, pick = UI.sel.slice(0, ownNeed()).sort((a, b) => a - b);
+  const mv = myMoves().find(m => mkey(m) === pick.join(',') && m.give === gv);
   if (!mv) { snd('error'); toast('That choice is not allowed.'); return; }
   doPick(v, mv);
 }
@@ -181,7 +186,7 @@ function animatePass(sizes) {
   if (!document.body.animate) return;
   const np = G.np, rect = s => { const e = document.querySelector('.seat[data-seat="' + s + '"] .sh'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2 - 15, y: r.top + r.height / 2 - 21 }; };
   for (let s = 0; s < np; s++) {
-    const a = rect(s), b = rect((s + 1) % np); if (!a || !b) continue;
+    if (G.players[s].dummy) continue; const a = rect(s), b = rect(KK.nextSeat(G, s)); if (!a || !b) continue;
     const el = h('div.pkt'); el.innerHTML = KIT.backSVG({ w: 30 }); el.appendChild(h('b', String(sizes ? sizes[s] : ''))); el.style.left = '0'; el.style.top = '0'; document.body.appendChild(el);
     const an = el.animate([{ transform: 'translate(' + a.x + 'px,' + a.y + 'px)', opacity: 0 }, { transform: 'translate(' + a.x + 'px,' + a.y + 'px)', opacity: 1, offset: .12 }, { transform: 'translate(' + b.x + 'px,' + b.y + 'px)', opacity: 1, offset: .88 }, { transform: 'translate(' + b.x + 'px,' + b.y + 'px)', opacity: 0 }], { duration: 900 * Math.max(.5, AIDELAY / 650), easing: 'ease-in-out' });
     an.onfinish = () => el.remove(); setTimeout(() => el.remove(), 1500);
