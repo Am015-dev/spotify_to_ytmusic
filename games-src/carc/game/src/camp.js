@@ -11,10 +11,10 @@ function campMetrics(g){const h=g.pl.findIndex(p=>p.human),me=g.pl[h],oth=g.pl.f
   return {won,score:me.score,margin:me.score-Math.max(...oth.map(p=>p.score)),road:sum(me,'road'),town:sum(me,'town'),priory:sum(me,'priory'),field:sum(me,'field'),goods:sum(me,'goods')}}
 function campIsWon(g,def){const m=campMetrics(g);if(!m.won)return false;const t=def.stars&&def.stars[0]&&def.stars[0].test;return t?GXC.testStar(t,m):true}
 
-// the kit's level of the whole journey: skill is per chapter and per level; an easier offer takes 40 off (not below 0)
+// the kit's level of the whole journey: skill is per chapter and per level; an easier offer takes 25 off (not below 0)
 function campLevel(d,l){const sk=d.opponent.skill||[40,60,80],i=['easy','medium','hard'].indexOf(l);
-  let v=sk[i<0?1:i];if(d.easy)v=Math.max(0,v-40);
-  d.sk=v;d.opponent.aiLevel=v<70?'easy':v<150?'normal':'hard';return d}
+  let v=sk[i<0?1:i];if(d.easy)v=Math.max(0,v-25);
+  d.sk=v;d.opponent.aiLevel=v<25?'easy':v<45?'normal':'hard';return d}
 
 // the options for newGame for one chapter. Pure: no DOM, no globals beyond the cast list
 function campOpts(def){const s=def.setup||{},op=def.opponent||{},np=s.np||2,with_=s.with||[],cast=(typeof window!=='undefined'&&window.CAMPAIGN&&window.CAMPAIGN.cast)||{};
