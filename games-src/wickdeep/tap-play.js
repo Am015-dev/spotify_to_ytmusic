@@ -6,7 +6,8 @@ const W = +process.argv[2] || 375, H = +process.argv[3] || 667, STEPS = +process
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch();
   const ctx = await b.newContext(Object.assign({ viewport: { width: W, height: H }, deviceScaleFactor: VIDEO ? 1 : 1, hasTouch: true, isMobile: true }, VIDEO ? { recordVideo: { dir: OUT, size: { width: W, height: H } } } : {}));
-  const p = await ctx.newPage(); const errs = []; let shot = 0, dead = 0, taps = 0;
+  const p = await ctx.newPage(); await p.addInitScript(() => localStorage.setItem('wickdeep-rival', 'run'));   // bots do not tap through the monsters' turn
+   const errs = []; let shot = 0, dead = 0, taps = 0;
   p.on('pageerror', e => errs.push('PAGEERROR ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
   await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html'));
   await p.waitForTimeout(800);
