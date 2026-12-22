@@ -331,6 +331,10 @@ var WHL = (function () {
       var cs = [['up', r.left + r.width / 2 - bw / 2, r.top - bh - 12], ['down', r.left + r.width / 2 - bw / 2, r.bottom + 12], ['left', r.left - bw - 12, r.top + r.height / 2 - bh / 2], ['right', r.right + 12, r.top + r.height / 2 - bh / 2]];
       for (var ci = 0; ci < cs.length; ci++) { var cx = Math.max(8, Math.min(W - bw - 8, cs[ci][1])), cy = Math.max(50, Math.min(H - bh - 8, cs[ci][2])); if (!hits(cx, cy) && !(cx < r.right && cx + bw > r.left && cy < r.bottom && cy + bh > r.top)) { side = cs[ci][0]; x = cx; y = cy; break; } }
     }
+    if (tg.el.closest('.wh-hex')) {   // a map space: the bubble stands clear of ALL lit spaces, they are the choice
+      var lt = 1e9, lb = -1; [].forEach.call(document.querySelectorAll('#wht .wht-boardwrap .wh-hex.wh-legal .wh-hit'), function (e) { var q = e.getBoundingClientRect(); if (q.width) { lt = Math.min(lt, q.top); lb = Math.max(lb, q.bottom); } });
+      if (lb > 0) { if (lb + bh + 20 < H) { side = 'down'; y = lb + 12; } else if (lt - bh - 12 > 50) { side = 'up'; y = lt - bh - 12; } x = r.left + r.width / 2 - bw / 2; }
+    }
     x = Math.max(8, Math.min(W - bw - 8, x)); y = Math.max(50, Math.min(H - bh - 8, y));
     c.className = 'wh-coach-' + side;
     c.style.left = x + 'px'; c.style.top = y + 'px';

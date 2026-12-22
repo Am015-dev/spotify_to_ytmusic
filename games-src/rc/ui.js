@@ -2,7 +2,16 @@
 const $=s=>document.querySelector(s);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#e0625c','#4f8fe6','#57b36a','#e8ad45','#a57ce0','#9a9a9a'];
 const RICON={food:'',pfood:'',wood:'',fur:'',shelter:'',roof:'☂',palisade:'',weapon:''};
-const RX=k=>`<i class="rx" data-r="${k}">${RICON[k]}</i>`;   // painted icon once html.sk-res is set, the emoji until then
+const RXS={life:'<path d="M24 41C8 29 6 18 13 12c5-4 10-1 11 4 1-5 6-8 11-4 7 6 5 17-11 29z" fill="#fff"/>',day:'<circle cx="24" cy="24" r="8" fill="#fff"/><path d="M24 7v5M24 36v5M7 24h5M36 24h5M12 12l4 4M32 32l4 4M12 36l4-4M32 16l4-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',morale:'<circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 28q7 7 14 0M18 19v2M30 19v2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'};
+// one token family: a coloured shape with its picture, the same on the board, supply, cards, results and help
+const RX=k=>`<i class="rx" data-r="${k}">${RXS[k]?`<svg viewBox="0 0 48 48" aria-hidden="true">${RXS[k]}</svg>`:''}</i>`;
+const TK=(k,n)=>`<span class="tk">${RX(k)}<b>${n}</b></span>`;
+// one die: an ivory cube, a drawn symbol and the word for it
+const DSYM={tick:'<path d="M13 25l8 8 15-18" stroke="#2c7a36" stroke-width="6"/>',cross:'<path d="M15 15l18 18M33 15L15 33" stroke="#b3271c" stroke-width="6"/>',drop:'<path d="M24 9c-6 9-10 14-10 19a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="#b3271c"/>',ask:'<path d="M17 18c0-9 15-9 15 0 0 6-8 5-8 12M24 37v.5" stroke="#8a5200" stroke-width="5"/>',dot:'<circle cx="24" cy="24" r="4" fill="#6b5a3c"/>',
+ cloud:'<path d="M14 28a6 6 0 0 1 2-11 9 9 0 0 1 17 2 5 5 0 0 1 0 9z" fill="#4c7ba3"/><path d="M17 33l-2 5M25 33l-2 5M33 33l-2 5" stroke="#4c7ba3" stroke-width="3"/>',snow:'<path d="M24 10v28M12 17l24 14M36 17L12 31" stroke="#3d7fb5" stroke-width="4"/>',paw:'<ellipse cx="24" cy="30" rx="8" ry="6.500" fill="#5a3a1c"/><circle cx="14" cy="22" r="3.500" fill="#5a3a1c"/><circle cx="21" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="28" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="35" cy="22" r="3.500" fill="#5a3a1c"/>'};
+const DFACE=s=>`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#fffaf0" stroke="#5a4320" stroke-width="2.500"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">${DSYM[s]}</g></svg>`;
+const DIE=(s,w)=>`<span class="dieb">${DFACE(s)}<small>${w}</small></span>`;
+const DICE3=d=>`<div class="dice3">${DIE(d.s?'tick':'cross',d.s?'It works':'It fails')}${DIE(d.w?'drop':'dot',d.w?'Wound':'No wound')}${DIE(d.q?'ask':'dot',d.q?'Adventure':'No adventure')}</div>`;
 const PHASES=[['event','Event'],['morale','Morale'],['prod','Production'],['plan','Plan'],['act','Actions'],['weather','Weather'],['night','Night']];
 UI.tab='plan';UI.sel=null;UI.tileSel=null;UI.report=null;UI.seenLog=0;UI.fxSeen=0;UI.lastRollId=0;UI.toasts=[];
 function refresh(){if(UI.recBusy)return;if(G&&!G.tut&&!(typeof NET!=='undefined'&&NET.on)){try{if(!G.over)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
@@ -134,12 +143,11 @@ function renderModal(){const m=$('#modal');if(!m)return;let h='';
   else if(!G)h='';else if(G.over&&!UI.overSeen&&!storyActive()){if(typeof campOver==='function'&&campOver())h='';else h=overHtml()}
   m.hidden=!h;if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h;const f=m.querySelector('[autofocus]')||m.querySelector('button.opt');if(f)f.focus()}}
 function questionHtml(){const q=G.q;let ctx='';
-  if(q.kind==='dice'){const d=q.dice;ctx=`<div class="dice">${die('wound',d.w)}${die('success',d.s)}${die('adventure',d.q)}</div>`}
+  if(q.kind==='dice'){const d=q.dice;ctx=`${DICE3(d)}`}
   if(q.kind==='adv'&&q.card)ctx=`<div class="card adv"><h4>${esc(cname(q.card))}</h4><p>${cardText(CARD[q.card])}</p></div>`;
   if(q.kind==='boost'||q.kind==='track'){const qa=q.art||(q.beast?'beast-'+q.beast:null);ctx=qa?`<div class="qart">${artImg(...qa.split('-'),'big')}</div>`:''}
   const recent=G.log.slice(0,4).reverse().map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('');
   return `<div class="mbox"><h2>${esc(q.title)}</h2>${ctx}<ol class="rep small">${recent}</ol><div class="opts">${q.opts.map((o,i)=>`<button class="btn opt" data-ans="${i}">${o.art?artImg(...o.art.split('-'),'opt'):''}${esc(o.l)}</button>`).join('')}</div></div>`}
-function die(kind,v){const face={wound:v?' wound':'no wound',success:v?'✔ success':'✖ failure',adventure:v?'❓ adventure':'no adventure'}[kind];return `<div class="die ${v===(kind==='success')?'good':'bad'} ${kind}"><span>${face}</span></div>`}
 // what went wrong: every wound of the game by cause, the cause of the end, and one tip per big cause
 function lossCauses(){const by={};let dies=null;for(const l of G.log){let m=/takes (\d+) wounds? \(([^)]*)\)/.exec(l.t);if(m){const k=m[2];by[k]=(by[k]||0)+(+m[1])}m=/ (.+) dies(?: \(([^)]*)\))?/.exec(l.t);if(m){dies={who:m[1],why:m[2]||''};by[m[2]||'?']=(by[m[2]||'?']||0)+1}}
   return {by:Object.entries(by).sort((a,b)=>b[1]-a[1]),dies}}

@@ -77,8 +77,8 @@ function plateSvg(set, x, y, col) {
   else shape = '<circle cx="' + x + '" cy="' + y + '" r="' + h2 + '"';
   return shape + ' fill="' + col + '" stroke="#fff" stroke-width="3.5"/>' + icoPath(SETICO[set], x, y, s * 0.68, '#fff', ' pointer-events="none"');
 }
-function setPos(r) { return [r.x, r.y - 6]; }
-function tokPos(rid) { var r = REG[rid]; if (r.set && r.y < 118) return [r.x + (r.x > 500 ? -62 : 62), r.y + 4]; return r.set ? [r.x, r.y - 62] : [r.x, Math.max(52, r.y - 22)]; }
+function setPos(r) { return [r.x - 20, r.y - 8]; }   // building on the left of its region, the army on the right: neither hides the other
+function tokPos(rid) { var r = REG[rid]; return r.set ? [r.x + 28, r.y - 6] : [r.x, r.y]; }
 function shieldD(w) { var h = w * 1.15; return 'M' + (-w / 2) + ',' + (-h / 2) + ' H' + (w / 2) + ' V' + (h * 0.05) + ' Q' + (w / 2) + ',' + (h * 0.38) + ' 0,' + (h / 2) + ' Q' + (-w / 2) + ',' + (h * 0.38) + ' ' + (-w / 2) + ',' + (h * 0.05) + 'Z'; }
 var NUMF = ' font-family="Arial, Helvetica, sans-serif" font-weight="700"';
 // ---------------------------------------------------------------- dynamic layer
@@ -190,7 +190,7 @@ MV.spread = function () {
     var cm = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)\)/.exec(g.getAttribute('transform') || ''), q = g.getBoundingClientRect(); if (!cm || !q.width) return;
     it.push({ g: g, x: ox, y: oy, x0: ox, y0: oy, hx: q.width / k / 2, hy: q.height / k / 2, cx: (q.left + q.width / 2 - mr.left) / k - +cm[1], cy: (q.top + q.height / 2 - mr.top) / k - +cm[2] });
   });
-  REGIONS.forEach(function (r) { if (r.set) fixed.push({ x: r.x, y: r.y - 6, h: 17 * ts1 }); });
+  REGIONS.forEach(function (r) { if (r.set) fixed.push({ x: setPos(r)[0], y: setPos(r)[1] - 10, h: 15 }); });
   if (ZB && ZB.getClientRects().length && MV.minK && k <= MV.minK * 1.03) { var z = ZB.getBoundingClientRect(); zb = { l: (z.left - 4 - mr.left) / k, r: (z.right + 4 - mr.left) / k, t: (z.top - 4 - mr.top) / k, b: (z.bottom + 4 - mr.top) / k }; }
   function frac(a, b, s) { var px = (a.hx + b.hx) * s - Math.abs(b.x + b.cx * s - a.x - a.cx * s), py = (a.hy + b.hy) * s - Math.abs(b.y + b.cy * s - a.y - a.cy * s); return px > 0 && py > 0 ? px * py / (4 * Math.min(a.hx * a.hy, b.hx * b.hy) * s * s) : 0; }
   function sep(a, b, ax, pen, dir, s) {   // split the push between the two tokens by how much room each has before the map edge
@@ -213,7 +213,7 @@ MV.spread = function () {
         }
         if (!noPl) fixed.forEach(function (f) { var cx = a.x + a.cx * s, cy = a.y + a.cy * s, px = a.hx * s + f.h - Math.abs(cx - f.x), py = a.hy * s + f.h - Math.abs(cy - f.y); if (px > 0 && py > 0) { if (px < py) a.x += (cx >= f.x ? 1 : -1) * px; else a.y += (cy >= f.y ? 1 : -1) * py; moved = true; } });
         if (zb) { var cx2 = a.x + a.cx * s, cy2 = a.y + a.cy * s, w = a.hx * s, h = a.hy * s; if (cx2 + w > zb.l && cx2 - w < zb.r && cy2 + h > zb.t && cy2 - h < zb.b) { var up = cy2 + h - zb.t, rt = zb.r - (cx2 - w); if (up < rt) a.y -= up; else a.x += rt; moved = true; } }
-        var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = a.g.id === 'company' ? 30 : 200 * ts1; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
+        var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = a.g.id === 'company' ? 30 : 34 * ts1; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
         var ex = a.hx * s + 3, ey = a.hy * s + 3; a.x = Math.min(MAPW - ex - a.cx * s, Math.max(ex - a.cx * s, a.x)); a.y = Math.min(MAPH - ey - a.cy * s, Math.max(ey - a.cy * s, a.y));
       }
       if (!moved) break;

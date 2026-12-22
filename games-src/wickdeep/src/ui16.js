@@ -33,26 +33,27 @@
       var zb = document.querySelector(sel), zr = zb && zb.getBoundingClientRect();
       if (zr && zr.width && !(x + w < zr.left || x > zr.right || y + h < zr.top || y > zr.bottom)) { if (zr.left - w - 6 >= 8) x = zr.left - w - 6; else if (zr.top - h - 6 >= 56) y = zr.top - h - 6; else y = zr.bottom + 6; }
     });
+    var ns = $('nstrip'), nr = ns && ns.getBoundingClientRect(); if (nr && nr.height) { x = innerWidth <= 700 ? 8 : nr.right - w - 8; y = nr.bottom + 4; }   // phones: under the instruction line, where no piece ever stands
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
     tip.addEventListener('click', close);
     clearTimeout(tq); tq = setTimeout(close, 6000);
   }
   function scan() {
     if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST) || (window.GXST && GXST.active && GXST.active())) return;
-    if (G.ask && /^(block|srest|srest2|push|consume|aoe)$/.test(G.ask.h)) return;   // never over a decision prompt
+    if (UI.busy || UI.insp || !G.ask || G.ask.h !== 'sel') return;   // only while you choose cards: never over the fight or a decision
     var tray = $('tray'); if (!tray || !tray.offsetParent) return;
     for (var i = 0; i < KW.length; i++) {
       var k = KW[i]; if (seen[k[0]]) continue;
       var hit = null;
-      if (k[3]) { hit = (k[4] === 'doc' ? document : tray).querySelector(k[3]); if (hit && !hit.getClientRects().length) hit = null; }
+      if (k[0] === 'Modifier card') hit = UI.modSeen ? $('nstrip') : null;   // explained at the next calm moment, not over the attack
+      else if (k[3]) { hit = (k[4] === 'doc' ? document : tray).querySelector(k[3]); if (hit && !hit.getClientRects().length) hit = null; }
       else [].some.call(tray.querySelectorAll('.cd.wc .aw, .cd.wc .tg, .cd.wc .am'), function (e) { var r = e.getBoundingClientRect(); if (k[1].test(e.textContent) && r.right > 0 && r.left < innerWidth) { hit = e; return true; } });
       if (!hit) continue;
       seen[k[0]] = 1; try { localStorage.setItem('wd-kw-seen', JSON.stringify(seen)); } catch (e) { }
       show(k, hit); return;
     }
   }
-  setInterval(function () { if (window.G && document.querySelector('#modc:not([hidden])')) scan(); }, 700);   // the modifier card shows mid-animation
-  var _rd = renderDock; renderDock = function () { _rd(); if (G && G.ask && /^(block|srest|srest2|push|consume|aoe)$/.test(G.ask.h)) { close(); return; } setTimeout(scan, 900); };   // no tips over a decision prompt
+  var _rd = renderDock; renderDock = function () { _rd(); if (UI.busy || !G || !G.ask || G.ask.h !== 'sel') { close(); return; } setTimeout(scan, 900); };   // no tips over a decision prompt
   document.addEventListener('pointerdown', function (e) {
     if (!tip || tip.contains(e.target)) return;
     var r = tip.getBoundingClientRect(), inTip = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
