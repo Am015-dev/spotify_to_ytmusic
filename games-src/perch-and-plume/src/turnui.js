@@ -112,12 +112,6 @@ var ACTDEF = [
   { k: 'eggs', ic: 'eggs', t: 'Lay eggs' },
   { k: 'cards', ic: 'cards', t: 'Draw birds' }
 ];
-function actIcon(k) {
-  if (k === 'food') return foodIcon('any');
-  if (k === 'eggs') return eggIcon();
-  if (k === 'cards') return '<svg class="ai4" viewBox="0 0 24 24"><rect x="4" y="5" width="11" height="15" rx="2" fill="#3f8193" stroke="#fff" stroke-width="1.4"/><rect x="9" y="3" width="11" height="15" rx="2" fill="#f6eedb" stroke="#2a2116" stroke-width="1.4"/></svg>';
-  return '<svg class="ai4" viewBox="0 0 24 24"><path d="M4 18c4-1 7-4 9-9 1-2 3-4 6-4-1 3-1 6-3 8-2 3-6 5-12 5z" fill="#e3b75a" stroke="#2a2116" stroke-width="1.2"/></svg>';
-}
 function act4HTML() {
   var inf = actInfo(G, UI.view), tp = tutPoint();
   return '<div id="act4" role="group" aria-label="Choose one action">' + ACTDEF.map(function (d) {
@@ -176,12 +170,6 @@ function trGoalHTML() {
   var me = UI.view, cnt = G.pl.map(function (p, i) { return (i === me ? 'you ' : p.name + ' ') + PP.goalCount(G, i, gid); });
   cnt.unshift(cnt.splice(me, 1)[0]);
   return '<span class="tr-g" data-a="trgoal"><b>Goal at round end:</b> ' + esc(g.n) + ' · ' + esc(cnt.join(', ')) + '</span>';
-}
-function goalLineHTML() {   // phones: the round and its goal, beside the scores
-  if (UI.mode === 'tutfree' || G.phase === 'over' || !G.goals || !G.goals[G.round]) return '';
-  var gid = G.goals[G.round], me = UI.view, cnt = G.pl.map(function (p, i) { return (i === me ? 'you ' : p.name + ' ') + PP.goalCount(G, i, gid); }); cnt.unshift(cnt.splice(me, 1)[0]);
-  if (cnt.length > 2) cnt = [cnt[0], 'best rival ' + Math.max.apply(null, G.pl.map(function (p, i) { return i === me ? 0 : PP.goalCount(G, i, gid); }))];
-  return '<button type="button" class="goalln" data-gx="goalsd"><b>Round ' + (G.round + 1) + ' of ' + G.rounds + ' goal: ' + esc(cnt.join(', ')) + '</b><span>' + esc(PP.GOL[gid].n) + '</span></button>';
 }
 function scoreHTML() {   // F2: real points now, in plain words ("You 32 · Fern 28"); tap a name: you = how it adds up, a rival = their board
   var sc = G.pl.map(function (p, i) { return PP.scoreOf(G, i).total; }), me = UI.view, ord = G.pl.map(function (p, i) { return i; });

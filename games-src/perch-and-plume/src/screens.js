@@ -10,7 +10,7 @@ function showTitle() { hideHelp();
   var el = $('#title'), sv = loadSave(), tut = tutBtn();
   var first = firstTime();
   el.innerHTML = artHTML('bg-title', 'bgart', '') + '<div class="ttl">Perch &amp; Plume</div><div class="sub">A naturalist\'s year of birds</div>' +
-    '<div class="tbirds">' + ['F', 'G', 'W'].map(function (h) { var b = PP.DATA.birds.find(function (x) { return x.h === h && x.p >= 4; }); return b ? cardHTML(b.id, 'slot', null, 'aria-hidden="true"') : ''; }).join('') + '</div>' +
+    '<div class="tcast" aria-hidden="true">' + castHTML() + '</div>' +
     '<div class="tmenu">' + (first ? tut : '') +
     (sv ? '<button type="button" class="btn" data-t="resume">Continue your game <small>(round ' + (sv.G.round + 1) + ')</small></button>' : '') +
     '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="quick">Play: the full game</button>' +
@@ -153,7 +153,7 @@ function goalsBody() {
     '<h3>Score so far</h3>' + G.pl.map(function (q, i) { var s = PP.scoreOf(G, i); return '<div class="gl"><span>' + esc(q.name) + '</span><b>' + s.total + '</b></div>'; }).join('');
   return d;
 }
-function logBody() { var d = document.createElement('div'); d.className = 'dr'; d.innerHTML = G ? G.log.slice(-60).reverse().map(function (l) { return '<div class="logl">' + esc(l) + '</div>'; }).join('') : '<p>No game yet.</p>'; return d; }
+function logBody() { var d = document.createElement('div'); d.className = 'dr'; d.innerHTML = G ? G.log.slice(-60).reverse().map(function (l) { return '<div class="logl">' + esc(l.replace(/^You (\w+?)(es|s)\b/, function (_, v, e) { return 'You ' + (v === 'ha' ? 'have' : /(ss|sh|ch)$/.test(v) || e === 's' ? v : v + 'e'); })) + '</div>'; }).join('') : '<p>No game yet.</p>'; return d; }
 function oppBody(s) {
   var d = document.createElement('div'), p = G.pl[s], sc = PP.scoreOf(G, s); d.className = 'dr';
   if (p.auto) { d.innerHTML = '<p>The Rival Flock has ' + p.auto.birds.length + ' face-up birds, ' + p.auto.down.length + ' hidden birds and ' + p.auto.eggs + ' eggs. Goal cubes this round: ' + p.auto.marks + '.' + (p.auto.bonus ? ' Its bonus card: ' + esc(PP.BON[p.auto.bonus].n) + ' (it picks tray birds by it).' : '') + '</p><p>Score so far: <b>' + sc.total + '</b></p>'; return d; }

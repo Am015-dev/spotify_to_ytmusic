@@ -1,5 +1,5 @@
 // ===================== comic.js: everything that is not a bird, in the birds' own hand: food, eggs, nests, cards, landscapes, title; and the birds' reactions =====================
-var CK = TK, CW = ' stroke-width="2.6"', CXG = '<g stroke="' + INKC + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">';
+var CK = TK, CXG = '<g stroke="' + INKC + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">';
 function cSVG(s, vb, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="' + (vb || '0 0 40 40') + '" aria-hidden="true">' + CXG + s + '</g></svg>'; }
 // ---- pictures as files made on the spot: each bird is drawn once and then shared by every card that shows it
 var TURL = {};
@@ -16,6 +16,10 @@ function toonCut(id, mood) {
   return '<g stroke="' + INKC + '" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">' + toonBird(d) + '</g>';
 }
 function cutURL(id) { return svgURL('cut|' + id, function () { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -20 220 208">' + toonCut(id) + '</svg>'; }); }
+// ---- small helpers
+function hashHue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 360; }
+function famOf(id) { var b = PP.B[id]; return b ? b.n.split(' ').pop() : ''; }
+function foodIcon(f, cls) { return '<span class="fi ' + (cls || '') + '" data-food="' + f + '">' + foodSVG(f) + '</span>'; }
 // ---- food: the thing itself, the same on dice, in the supply and on cards
 var CFOOD = {
   grub: CK.p('M5 27 Q3 17 11 17 Q14 11 20 15 Q26 11 29 17 Q37 18 35 27 Q34 32 28 31 H12 Q6 32 5 27Z', '#9bd35c') + CK.l('M12 18 Q10 24 13 30 M20 16 Q18 23 20 31 M28 18 Q30 24 27 30', 1.9) + CK.l('M8 17 L6 10 M13 15 L14 9', 2.2) + CK.c(9, 23, 1.7, INKC, CK.NS),
@@ -25,17 +29,17 @@ var CFOOD = {
   rodent: CK.l('M31 27 Q39 27 36 17', 2.4) + CK.p('M4 28 Q8 13 20 14 Q34 15 33 28 Q32 32 28 32 H9 Q4 32 4 28Z', '#b7b0c4') + CK.c(19, 13, 5.6, '#ffc2cf') + CK.c(11, 23, 1.7, INKC, CK.NS) + CK.c(4.6, 28, 2, '#ff8fae', ' stroke-width="1.6"') + CK.l('M10 28 L16 29 M10 29 L15 32', 1.4)
 };
 var CFC = { grub: '#9bd35c', seed: '#ffc53d', fish: '#6cc4ef', berry: '#b05ad0', rodent: '#b7b0c4' };
-foodSVG = function (f) {
+function foodSVG(f) {
   if (f === 'any') return cSVG(['seed', 'fish', 'berry', 'rodent', 'grub'].map(function (k, i) { var a = (i * 72 - 90) * Math.PI / 180, b = a + 72 * Math.PI / 180, p = function (t) { return (20 + 17 * Math.cos(t)).toFixed(1) + ' ' + (20 + 17 * Math.sin(t)).toFixed(1); }; return '<path d="M20 20L' + p(a) + 'A17 17 0 0 1 ' + p(b) + 'Z" fill="' + CFC[k] + '"/>'; }).join('') + CK.c(20, 20, 6, '#fffdf5'));
   if (f === 'gs') return cSVG(CK.g(CFOOD.grub, -1, -2, .6) + CK.g(CFOOD.seed, 17, 15, .6) + CK.l('M31 5 L9 36', 2.2));
   return cSVG(CFOOD[f] || '');
-};
+}
 // ---- eggs: every bird lays its own colour
 var EGGC = ['#bfe8f7', '#ffe39c', '#ffc9d6', '#cdeebb', '#e2d2f8', '#ffd9b3'];
 function eggCol(id) { return EGGC[hashHue(id || 'x') % EGGC.length]; }
-eggSVG = function (col) { return '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1.800c4 0 7.3 6 7.3 12.200S14 22.2 10 22.2 2.700 20 2.700 14 6 1.800 10 1.800z" fill="' + (col || EGGC[0]) + '" stroke="' + INKC + '" stroke-width="2.200"/><g fill="' + INKC + '"><circle cx="7.200" cy="11" r="1.200"/><circle cx="12.600" cy="15.500" r="1.400"/><circle cx="11.600" cy="7.600" r="1"/></g></svg>'; };
-eggIcon = function (cls, col) { return '<span class="egi ' + (cls || '') + '">' + eggSVG(col) + '</span>'; };
-cubeSVG = function () { return cSVG(CK.p('M16 3 L28 9.500 V22.500 L16 29 L4 22.500 V9.500Z', '#e9604c') + CK.p('M16 3 L28 9.500 L16 16 L4 9.500Z', '#ff9a80') + CK.l('M16 16 V29', 2.6), '0 0 32 32', 'cubei'); };
+function eggSVG(col) { return '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1.800c4 0 7.3 6 7.3 12.200S14 22.2 10 22.2 2.700 20 2.700 14 6 1.800 10 1.800z" fill="' + (col || EGGC[0]) + '" stroke="' + INKC + '" stroke-width="2.200"/><g fill="' + INKC + '"><circle cx="7.200" cy="11" r="1.200"/><circle cx="12.600" cy="15.500" r="1.400"/><circle cx="11.600" cy="7.600" r="1"/></g></svg>'; }
+function eggIcon(cls, col) { return '<span class="egi ' + (cls || '') + '">' + eggSVG(col) + '</span>'; }
+function cubeSVG() { return cSVG(CK.p('M16 3 L28 9.500 V22.500 L16 29 L4 22.500 V9.500Z', '#e9604c') + CK.p('M16 3 L28 9.500 L16 16 L4 9.500Z', '#ff9a80') + CK.l('M16 16 V29', 2.6), '0 0 32 32', 'cubei'); }
 // ---- nests: five homes, told apart by shape; the eggs laid lie in them
 function nestPic(n, eggs, col) {
   var e = '', k = Math.min(3, eggs || 0), i, y = { bowl: 17, cavity: 21, ground: 22, platform: 15, star: 22 }[n] || 18, sc = n === 'cavity' ? .32 : .44;
@@ -50,26 +54,26 @@ function nestPic(n, eggs, col) {
   };
   return cSVG(s[n] || s.star);
 }
-nestSVG = function (n) { return nestPic(n, 0); };
-nestIcon = function (n) { return '<span class="nsi" title="' + NESTN[n] + '">' + nestPic(n, 0) + '</span>'; };
+function nestSVG(n) { return nestPic(n, 0); }
+function nestIcon(n) { return '<span class="nsi" title="' + NESTN[n] + '">' + nestPic(n, 0) + '</span>'; }
 var NESTN = { bowl: 'bowl nest', cavity: 'hole nest', ground: 'ground nest', platform: 'platform nest', star: 'any nest', none: 'no nest' };
 // ---- the four actions
 var CWING = CK.p('M4 30 Q2 16 14 8 Q22 3 33 5 Q35 9 31 12 Q35 14 30 18 Q32 21 26 23 Q25 28 17 28 Q11 30 4 30Z', '#6cc4ef') + CK.l('M13 19 L29 12 M13 23 L28 18', 2);
-actIcon = function (k) {
+function actIcon(k) {
   if (k === 'food') return foodIcon('any'); if (k === 'eggs') return eggIcon();
   if (k === 'cards') return cSVG(CK.g(CK.p('M-9 -13 H9 V13 H-9Z', '#ff8a6b'), 14, 21, 1, -14) + CK.g(CK.p('M-9 -13 H9 V13 H-9Z', '#fffdf5') + CK.c(-1, -3, 4.6, '#6cc4ef', ' stroke-width="2"') + CK.p('M-5 -3 L-9 -1 L-5 0Z', '#ffb52e', ' stroke-width="1.6"'), 25, 19, 1, 10), 0, 'ai4');
   return cSVG(CWING, 0, 'ai4');
-};
+}
 // ---- pictures by slot name: the only pictures are ours
 function cardBackSVG() { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice"><rect x="-100" y="-100" width="300" height="340" fill="#ff9a80"/><g stroke="' + INKC + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 14C74 14 90 48 90 80C90 108 72 124 50 124C28 124 10 108 10 80C10 48 26 14 50 14Z" fill="#fff3d6"/><path d="M11 74 L24 64 L36 75 L50 64 L63 75 L76 64 L89 74" fill="none"/>' + CK.c(40, 50, 9, '#fff') + CK.c(59, 49, 10, '#fff') + CK.c(38, 51, 3.4, INKC, CK.NS) + CK.c(57, 50, 3.800, INKC, CK.NS) + '</g></svg>'; }
-artHTML = function (stem, cls) {
+function artHTML(stem, cls) {
   var u = '';
   if (stem.slice(0, 5) === 'bird-') u = toonURL(stem.slice(5)); else if (stem === 'card-back') u = svgURL(stem, cardBackSVG);
   else if (stem.slice(0, 5) === 'nest-') return '<span class="art ' + (cls || '') + '">' + nestPic(stem.slice(5), 0) + '</span>';
   else if (stem === 'bg-title' || stem === 'bg-result') u = svgURL(stem, function () { return landSVG(stem === 'bg-title'); });
   else if (stem.slice(0, 5) === 'food-') return foodIcon(stem.slice(5), cls);
   return u ? '<img class="art toon ' + (cls || '') + '" alt="" draggable="false" data-toon="' + stem + '" src="' + u + '">' : '';
-};
+}
 // ---- landscapes: pale, flat, with a soft line, so the birds in front keep the attention
 function bush(x, y, k, f, st) { return '<path d="' + CK.tf('M-34 0 Q-46 -22 -24 -30 Q-20 -54 4 -48 Q28 -54 32 -30 Q48 -20 34 0Z', x, y, k) + '" fill="' + f + '" stroke="' + st + '"/>'; }
 function tree(x, y, k, f, st) { return '<path d="' + CK.tf('M-6 0 L-4 -40 L4 -40 L6 0Z', x, y, k) + '" fill="#dcb98c" stroke="' + st + '"/>' + bush(x, y - 30 * k, k * .92, f, st); }
@@ -77,7 +81,7 @@ function fir(x, y, k, f, st) { return '<path d="' + CK.tf('M-5 0 L-5 -14 L5 -14 
 function cloudP(x, y, k) { return '<path d="' + CK.tf('M-40 8 Q-54 4 -46 -8 Q-42 -20 -26 -16 Q-14 -34 6 -26 Q22 -34 32 -18 Q50 -18 46 -2 Q50 10 34 8Z', x, y, k) + '" fill="#ffffff" stroke="#c9d8dc"/>'; }
 function reedP(x, y, k, st) { return '<path d="' + CK.tf('M0 0 Q-3 -40 2 -70 M12 0 Q14 -30 10 -52', x, y, k) + '" fill="none" stroke="' + st + '"/><path d="' + CK.tf('M-3 -70 Q-3 -92 2 -92 Q8 -92 7 -70Z', x, y, k) + '" fill="#c99a6c" stroke="' + st + '"/>'; }
 function landWrap(s, w, h) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid slice"><g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + s + '</g></svg>'; }
-SCN.rowScene = function (h) {
+function rowScene(h) {
   var s = '', i, R = function (d, f, st) { return '<path d="' + d + '" fill="' + f + '" stroke="' + (st || 'none') + '"/>'; };
   if (h === 0) {
     var a = '#93b97f';
@@ -98,7 +102,15 @@ SCN.rowScene = function (h) {
     [40, 90, 460, 1010, 1060, 1400, 1450].forEach(function (x, n) { s += reedP(x, 262 - n % 2 * 20, 1.3, c); }); [240, 590, 900, 1240].forEach(function (x, n) { s += R(CK.tf('M0 0 L26 -8 A28 11 0 1 1 14 -11Z'.replace(/A28 11 0 1 1 14 -11/, 'Q44 6 0 12 Q-34 8 -28 -4 Q-14 -16 14 -11'), x, 232 - n % 2 * 18, 1.1), '#bfe0b0', c); });
   }
   return landWrap(s, 1500, 280);
-};
+}
+// the journey map in the same colours: its muted inks turn fresh, its thin line becomes ours. '%' marks what is already comic (the birds)
+function fresh(h) {
+  var v = parseInt(h.slice(1), 16), R = (v >> 16) / 255, Gr = (v >> 8 & 255) / 255, Bl = (v & 255) / 255, mx = Math.max(R, Gr, Bl), mn = Math.min(R, Gr, Bl), l = (mx + mn) / 2, d = mx - mn, sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0, hu = !d ? 0 : mx === R ? ((Gr - Bl) / d + 6) % 6 : mx === Gr ? (Bl - R) / d + 2 : (R - Gr) / d + 4;
+  if (l < .2) return INKC; sat = Math.min(.82, sat * 1.25); l = l + (.86 - l) * .42;
+  var c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(hu % 2 - 1)), m = l - c / 2, q = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(hu) % 6];
+  return '#' + q.map(function (n) { return ('0' + Math.round((n + m) * 255).toString(16)).slice(-2); }).join('');
+}
+function inkWrap(s) { return '<g stroke="' + INKC + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">' + s.replace(/#[0-9a-f]{6}/g, fresh).replace(/%/g, '#') + '</g>'; }
 // the title's and the result's place: the three habitats side by side under one sky
 function landSVG(title) {
   var a = '#93b97f', b = '#d3ad5c', c = '#7db7cc', R = function (d, f, st) { return '<path d="' + d + '" fill="' + f + '" stroke="' + (st || 'none') + '"/>'; }, s = R('M-400 -400H2400V1500H-400Z', '#eaf6fa') + CK.c(1000, 300, 250, '#fff6d8', CK.NS) + CK.c(1000, 300, 150, '#ffeaa6', CK.NS), i;
@@ -113,44 +125,44 @@ function landSVG(title) {
 }
 // ---- the players and the journey map's birds
 var CPLAYER = {};
-function playerBird(who) { if (CPLAYER[who]) return CPLAYER[who]; var sp = PP_PLACE.species ? PP_PLACE.species(who) : 'Bluebird'; return CPLAYER[who] = birdOf(sp); }
+function playerBird(who) { if (CPLAYER[who]) return CPLAYER[who]; var sp = PP_PLACE.species(who); return CPLAYER[who] = birdOf(sp); }
 function birdOf(sp) { var b = PP.DATA.birds.filter(function (x) { return x.n.split(' ').pop() === sp; })[0]; return b ? b.id : 'dawn-bluebird'; }
 // ---- a card: name, habitats, cost, points, nest, egg limit, power and its kind, in the same order and place wherever it lies
 var KINDW = { brown: 'Row used', white: 'When played', pink: "Rival's turn", none: 'No power' };
 function kindIcon(k) { return cSVG(k === 'brown' ? CK.p('M20 4 A16 16 0 1 0 36 20 H28 A8 8 0 1 1 20 12 V19 L33 8 L20 -1Z', '#e0a268') : k === 'pink' ? CK.p('M4 18 Q4 6 20 6 Q36 6 36 18 Q36 30 20 30 L9 37 L11 28 Q4 25 4 18Z', '#ff9ebd') : k === 'white' ? CK.p('M20 2 L25 13 L37 12 L29 21 L35 32 L23 29 L15 38 L14 26 L3 21 L14 15Z', '#fffdf5') : CK.p('M8 20 H32', 'none'), '-1 -3 42 44'); }
-function habDots(b) { return '<span class="hbs">' + b.h.split('').map(function (x) { return '<span class="hb h' + x + '">' + HABW[x] + '</span>'; }).join('') + '</span>'; }
+function habDots(b) { if (b.h.length > 2) return '<span class="hbs"><span class="hb hA">Any habitat</span></span>'; return '<span class="hbs">' + b.h.split('').map(function (x) { return '<span class="hb h' + x + '">' + HABW[x] + '</span>'; }).join('') + '</span>'; }
 function badges(b, st) { return '<span class="vp vpb" title="' + b.p + (b.p === 1 ? ' point' : ' points') + '"><b>' + b.p + '</b></span>' + nestBadge(b, st); }
 function nestBadge(b, st) {
   var n = st ? st.eggs || 0 : 0;
   return '<span class="nst' + (n ? ' has' : '') + '" title="' + NESTN[b.nest] + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '">' + nestPic(b.nest, n, eggCol(b.id)) + (b.e ? '<b>' + (st ? n + '/' : '') + b.e + '</b>' : '') + '</span>';
 }
-function powerHTML(id) { var sp = shortPower(id), k = sp.col || 'none'; return '<div class="bk-pw ' + k + '">' + (k === 'none' ? '' : kindIcon(k)) + '<span>' + (sp.when ? '<b class="kl">' + sp.when + ':</b><b class="ks">' + (k === 'brown' ? 'Row used' : sp.when) + ':</b> ' : '') + esc(sp.txt) + '</span></div>'; }
-costItems = function (b) {   // the food you pay; "/" = one or the other
+function powerHTML(id) { var sp = shortPower(id), k = sp.col || 'none'; return '<div class="bk-pw ' + k + '">' + (k === 'none' ? '' : kindIcon(k)) + '<span>' + (sp.when ? '<b class="kl">' + sp.when + ':</b><b class="ks">' + (k === 'brown' ? 'Row used:' : k === 'pink' ? '' : sp.when + ':') + '</b> ' : '') + esc(k === 'pink' ? cap1(sp.txt) : sp.txt) + '</span></div>'; }
+function costItems(b) {   // the food you pay; "/" = one or the other
   return b.c.map(function (s) { if (s === '*') return '<span class="ci">' + foodIcon('any') + '</span>'; return '<span class="ci">' + s.split('|').map(function (f) { return foodIcon(f); }).join('<em>or</em>') + '</span>'; }).join('');
-};
-costHTML = costItems;
+}
 function costWords(b) { return b.c.length ? b.c.map(function (s) { return s === '*' ? 'any food' : s.split('|').join(' or '); }).join(', ') : 'free'; }
 function factsHTML(b) { return habDots(b) + '<div class="bk-cost" title="Costs ' + esc(costWords(b)) + '">' + (b.c.length ? costItems(b) : '<span class="ci free">Free</span>') + '</div>'; }
 function cardAria(id, st) { var b = B[id], sp = shortPower(id); return esc(b.n + ', ' + b.p + (b.p === 1 ? ' point' : ' points') + ', ' + b.h.split('').map(function (x) { return HABW[x]; }).join(' or ') + ', costs ' + costWords(b) + ', ' + NESTN[b.nest] + (b.e ? ', holds ' + b.e + ' eggs' : '') + (st ? ', ' + (st.eggs || 0) + ' laid' : '') + ', ' + (sp.when ? sp.when + ': ' : '') + sp.txt); }
-bigCardHTML = function (id, attrs, extra, cls) {
+function bigCardHTML(id, attrs, extra, cls) {
   var b = B[id];
   return '<div class="bc big ' + (cls || '') + '" ' + (attrs || '') + ' aria-label="' + cardAria(id) + '"><div class="bk-pic">' + artHTML('bird-' + id) + badges(b) + '</div><div class="bk-body"><span class="bk-nm">' + esc(b.n) + '</span><div class="bk-f">' + factsHTML(b) + '</div>' + powerHTML(id) + (extra || '') + '</div></div>';
-};
+}
 function shy(w) { return esc(w).replace(/^(Wood|Tree|Meadow|King|Night|Nut|Sand|Black|Blue|Humming|Mocking|Spoon|Road|Chicka|Turn|Fly|Cormo|Mergan|Part|Bobo|Gros|Tit|Phea|Hawk|Para|Pin|War|Wax|Star|Mag|Wag|Cat|Star)(?=[a-z]{3,})/, '$1&shy;'); }   // on the phone's small cards a long name breaks at its joint
+function longPart(w) { return Math.max.apply(null, shy(w).split('&shy;').map(function (x, i, a) { return x.length + (i < a.length - 1 ? 1 : 0); })); }   // its longest line, hyphen included
 function tintOf(b) { return '--hab:linear-gradient(90deg,' + b.h.split('').map(function (x, i, a) { return 'var(--' + x + ') ' + Math.round(i * 100 / a.length) + '% ' + Math.round((i + 1) * 100 / a.length) + '%'; }).join(',') + ')'; }
-cardHTML = function (id, size, st, attrs) {
+function cardHTML(id, size, st, attrs) {
   if (size === 'hand' || size === 'big') return bigCardHTML(id, attrs);
   var b = B[id], pw = PP.power(id), k = pw.col || 'none';
   if (size === 'tray') return '<div class="bc mini" ' + (attrs || '') + ' aria-label="' + cardAria(id) + '"><div class="pic bk-pic">' + artHTML('bird-' + id) + badges(b) + '</div><div class="bk-body" style="' + tintOf(b) + '"><span class="nm bk-nm"><i>' + esc(b.n.split(' ')[0]) + ' </i>' + esc(b.n.split(' ').slice(1).join(' ')) + '</span><div class="bk-f">' + factsHTML(b) + '</div>' + powerHTML(id) + '</div></div>';
   var nm = b.n.split(' '), more = st ? (st.cache ? '<span class="mt f" title="' + st.cache + ' stored food">' + foodIcon('any') + '<b>' + st.cache + '</b></span>' : '') + (st.tuck ? '<span class="mt t" title="' + st.tuck + ' tucked cards"><i class="cardback"></i><b>' + st.tuck + '</b></span>' : '') : '';
-  return '<div class="bc on-board" ' + (attrs || '') + ' aria-label="' + cardAria(id, st) + '"><div class="pic bk-pic">' + artHTML('bird-' + id) + badges(b, st || {}) + (more ? '<div class="meta">' + more + '</div>' : '') + '</div><div class="bk-body k-' + k + '" style="' + tintOf(b) + '"><span class="bnm bk-nm"><i>' + esc(nm.slice(0, -1).join(' ')) + ' </i>' + shy(nm.pop()) + '</span><div class="bk-f">' + factsHTML(b) + '<span class="bk-k" title="' + KINDW[k] + '">' + (k === 'none' ? '' : kindIcon(k)) + '</span></div><div class="stl">' + nestBadge(b, st || {}) + (k === 'none' ? '' : '<span class="bk-k">' + kindIcon(k) + '</span>') + '</div></div></div>';
-};
-showCard = function (id, st, extra) { hideHelp();
+  return '<div class="bc on-board" ' + (attrs || '') + ' aria-label="' + cardAria(id, st) + '"><div class="pic bk-pic">' + artHTML('bird-' + id) + badges(b, st || {}) + (more ? '<div class="meta">' + more + '</div>' : '') + '</div><div class="bk-body k-' + k + '" style="' + tintOf(b) + '"><span class="bnm bk-nm' + (longPart(nm[nm.length - 1]) > 7 ? ' xl' : longPart(nm[nm.length - 1]) > 6 ? ' lg' : '') + '"><i>' + esc(nm.slice(0, -1).join(' ')) + ' </i>' + shy(nm.pop()) + '</span><div class="bk-f">' + factsHTML(b) + '<span class="bk-k" title="' + KINDW[k] + '">' + (k === 'none' ? '' : kindIcon(k)) + '</span></div><div class="stl">' + nestBadge(b, st || {}) + (k === 'none' ? '' : '<span class="bk-k">' + kindIcon(k) + '</span>') + '</div></div></div>';
+}
+function showCard(id, st, extra) { hideHelp();
   var b = B[id], el = $('#pop');
   var facts = '<div class="facts"><span>' + nestIcon(b.nest) + esc(cap1(NESTN[b.nest])) + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '</span>' + (st ? '<span>' + eggIcon('', eggCol(id)) + (st.eggs || 0) + ' laid</span>' + (st.cache ? '<span>' + foodIcon('any') + st.cache + ' stored food</span>' : '') + (st.tuck ? '<span><i class="cardback"></i>' + st.tuck + ' tucked</span>' : '') : '') + '</div>';
   el.innerHTML = '<div class="card" role="dialog" aria-label="' + esc(b.n) + '">' + bigCardHTML(id, '', facts, 'insp') + '<div class="acts">' + (extra || '') + '<button type="button" class="btn pri" data-a="popx">Close</button></div></div>';
   el.hidden = false;
-};
+}
 // ---- comic relief: a bird that plays, lays, finds or misses pulls a face for half a second. Nothing waits for it.
 function react(el, mood, move) {
   if (!el || UI.fast) return; try { if (GX.reduced()) return; } catch (e) { }
@@ -160,26 +172,32 @@ function react(el, mood, move) {
   setTimeout(function () { im.src = was; im.classList.remove('rx-' + move); }, 560);
 }
 function missed(e) { return /miss|no luck|too big|nothing|fail/i.test(e.txt || ''); }
-var showStep0 = showStep;
-showStep = function (e) {
-  showStep0(e);
+function stepFace(e) {   // called by showStep (flow.js) once the change is on the table
   var el = slotEl(e.seat, e.h, e.c); if (!el || !el.classList.contains('bc')) return;
   if (e.k === 'play') react(el, 'joy', 'squash'); else if (e.k === 'egg' || e.egg) react(el, 'shock', 'hop');
   else if (missed(e)) react(el, 'dizzy', 'shake'); else if (/tuck/.test(e.txt || '')) react(el, 'cross', 'squash'); else if (e.txt && e.txt !== 'skipped') react(el, 'glee', 'hop');
-};
+}
+// a miss gets one word over the bird, never over the instruction line
+var MISSW = ['Missed!', 'So close!', 'Too quick!', 'It was a leaf!'], missN = 0;
+function popMiss(el, txt) {   // called by popAt (flow.js)
+  if (!/^(missed|no .* in the feeder)/.test(txt)) return;
+  var r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'popfx miss'; d.setAttribute('data-volatile', ''); d.textContent = /^no /.test(txt) ? 'Gone!' : MISSW[missN++ % MISSW.length];
+  d.style.left = r.left + r.width / 2 + 'px'; d.style.top = Math.max(60, r.top + 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, Math.max(300, aMs(900)));
+}
 // a bird on the mat blinks now and then
 setInterval(function () { if (!G || document.hidden || UI.busy) return; var a = $$('#mat .bc.on-board'); if (!a.length) return; var el = a[Math.floor(Math.random() * a.length)], im = el.querySelector('img.toon'); if (!im || /rx-/.test(im.className)) return; var id = im.dataset.toon.slice(5), was = im.src; im.src = toonURL(id, 'shut'); setTimeout(function () { im.src = was; }, 150); }, 2600);
 // the title: the cast on one branch, over the three habitats
 function branchSVG() { return '<svg class="cast cb" viewBox="0 0 600 120" aria-hidden="true"><g stroke="' + INKC + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M620 40 Q420 20 300 44 Q160 66 14 48 Q4 58 16 66 Q180 92 320 70 Q440 52 620 84Z" fill="#b9794a"/><path d="M400 52 Q330 60 280 56 M200 62 Q150 66 110 62" fill="none" stroke="#8a5532" stroke-width="5"/><path d="M90 48 Q60 10 96 4 Q118 24 90 48Z M130 74 Q120 112 152 112 Q166 88 130 74Z M430 34 Q430 2 462 4 Q466 28 430 34Z" fill="#8fcf72"/></g></svg>'; }
 function castHTML() { return branchSVG() + ['lantern-owl', 'sun-robin', 'mist-cuckoo', 'tidal-puffin', 'harbour-pelican'].map(function (id, i) { return '<img class="cast c' + i + '" alt="" draggable="false" src="' + cutURL(B[id] ? id : PP.DATA.birds[i].id) + '">'; }).join(''); }
-var showTitle0 = showTitle;
-showTitle = function () { showTitle0(); var t = $('#title .tbirds'); if (t) { t.className = 'tcast'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = castHTML(); } };
-
+document.documentElement.style.setProperty('--land', 'url("' + svgURL('bg-title', function () { return landSVG(true); }) + '")');
+document.documentElement.style.setProperty('--me', 'url("' + svgURL('wait', function () { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 30 206 160">' + toonCut('dawn-bluebird', 'side') + '</svg>'; }) + '")');   // my own bird keeps me company while the panel has little to say
+function rowMin() { return window.innerHeight <= 600 ? 52 : window.innerHeight <= 700 ? 70 : G && G.pl.length > 2 ? 74 : 86; }
+document.querySelector('.gx-bar h1 .ic').innerHTML = cSVG(CK.g(CK.c(0, 0, 13, '#3f8fe8') + CK.p('M-12 2 L-20 5 L-11 8Z', '#ffb52e') + CK.c(-8, -3, 5, '#fff', ' stroke-width="2"') + CK.c(1, -3, 5.6, '#fff', ' stroke-width="2"') + CK.c(-9, -3, 2, INKC, CK.NS) + CK.c(-1, -3, 2.200, INKC, CK.NS) + CK.p('M2 -12 Q4 -20 10 -18 Q6 -14 9 -10Z', '#3f8fe8'), 22, 22));
 // phones: round, goal and both counts on one line
-goalLineHTML = function () {
+function goalLineHTML() {
   if (UI.mode === 'tutfree' || G.phase === 'over' || !G.goals || !G.goals[G.round]) return '';
   var gid = G.goals[G.round], me = UI.view, best = Math.max.apply(null, G.pl.map(function (p, i) { return i === me ? 0 : PP.goalCount(G, i, gid); }));
   return '<button type="button" class="goalln" data-gx="goalsd"><b>Round ' + (G.round + 1) + '/' + G.rounds + '</b><span>' + esc(PP.GOL[gid].n) + '</span><b>you ' + PP.goalCount(G, me, gid) + ', ' + (G.pl.length > 2 ? 'best' : esc(G.pl[1 - me].name)) + ' ' + best + '</b></button>';
-};
-rowMin = function () { return window.innerHeight <= 600 ? 52 : window.innerHeight <= 700 ? 70 : 86; };
-document.querySelector('.gx-bar h1 .ic').innerHTML = cSVG(CK.g(CK.c(0, 0, 13, '#3f8fe8') + CK.p('M-12 2 L-20 5 L-11 8Z', '#ffb52e') + CK.c(-8, -3, 5, '#fff', ' stroke-width="2"') + CK.c(1, -3, 5.6, '#fff', ' stroke-width="2"') + CK.c(-9, -3, 2, INKC, CK.NS) + CK.c(-1, -3, 2.200, INKC, CK.NS) + CK.p('M2 -12 Q4 -20 10 -18 Q6 -14 9 -10Z', '#3f8fe8'), 22, 22));
+}
+function rowMin() { return window.innerHeight <= 600 ? 52 : window.innerHeight <= 700 ? 70 : G && G.pl.length > 2 ? 74 : 86; }   // a habitat row on the phone never gets lower than this
+document.querySelector('.gx-bar h1 .ic').innerHTML = cSVG(CK.g(CK.c(0, 0, 13, '#3f8fe8') + CK.p('M-12 2 L-20 5 L-11 8Z', '#ffb52e') + CK.c(-8, -3, 5, '#fff', ' stroke-width="2"') + CK.c(1, -3, 5.6, '#fff', ' stroke-width="2"') + CK.c(-9, -3, 2, INKC, CK.NS) + CK.c(-1, -3, 2.2, INKC, CK.NS) + CK.p('M2 -12 Q4 -20 10 -18 Q6 -14 9 -10Z', '#3f8fe8'), 22, 22));
