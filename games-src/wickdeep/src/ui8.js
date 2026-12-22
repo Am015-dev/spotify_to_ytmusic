@@ -37,13 +37,14 @@
       case 'atk': if (a.cond && a.cond[0] && POOL[a.cond[0]]) return a.cond[0]; return a.all || a.aoe || a.tg > 1 ? 'area' : a.r ? 'ranged' : 'melee';
       case 'move': return a.jump ? 'jump' : 'move';
       case 'selfc': return a.c === 'inv' ? 'inv' : 'str';
-      case 'blessall': return 'bless'; case 'call': return 'stn'; case 'hexes': return 'dark'; case 'dig': case 'heap': return 'earth'; case 'give': return 'str'; case 'force': case 'fmove': return 'light';
+      case 'blessall': return 'bless'; case 'call': return 'stn'; case 'dig': case 'mktrap': case 'mtrap': return 'earth'; case 'give': return 'str'; case 'force': case 'fmove': return 'light'; case 'gmove': return 'move'; case 'rnd': case 'turn': case 'token': return 'pers';
+      case 'aff': { var c = (a.cond || [])[0]; return a.shd ? 'shield' : a.full ? 'heal' : c === 'bls' ? 'bless' : c === 'crs' ? 'dark' : c && POOL[c] ? c : a.friend ? 'str' : 'area'; }
       case 'heal': case 'shield': case 'retal': case 'loot': case 'summon': case 'pers': return a.t;
     }
     return 'other';
   }
   function mainAct(text) { var l = E.parse(text); return l.filter(function (a) { return ['infuse', 'xp', 'lost'].indexOf(a.t) < 0; })[0] || l[0]; }
-  function elOf(id) { var c = D.CARD[id], e = null; E.parse(c.top + ',' + c.bot).forEach(function (a) { if (!e && a.t === 'infuse') e = a.e; if (!e && a.use) e = a.use.e; }); return e; }
+  function elOf(id) { var c = D.CARD[id], e = null; E.parse(c.top + ',' + c.bot).forEach(function (a) { if (!e && a.t === 'infuse' && a.e !== 'any') e = a.e; if (!e && a.use && a.use.e !== 'any') e = a.use.e; }); return e; }
   var ART = {};
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
   (function pickArt() {
@@ -81,49 +82,25 @@
     return '<svg class="aoe" role="img" aria-label="' + S.n + '" viewBox="' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' ' + w.toFixed(2) + ' ' + h.toFixed(2) + '">' + pts.map(hex).join('') + '</svg>';
   }
   window.WD_AOESVG = aoeSvg;
-  function mods(a) {
-    var m = [];
-    if (a.r) m.push('range ' + (a.rrel && a.r > 0 ? '+' : '') + a.r);
-    if (a.tg > 1) m.push(a.tg + ' targets'); if (a.all) m.push('all next to you'); if (a.aoe && D.AOE[a.aoe]) m.push('area: ' + D.AOE[a.aoe].n.toLowerCase());
-    if (a.pierce) m.push('pierce ' + a.pierce); if (a.push) m.push('push ' + a.push); if (a.pull) m.push('pull ' + a.pull);
-    (a.cond || []).forEach(function (c) { m.push(D.COND_NAME[c] || c); });
-    if (a.t === 'atk') m = m.concat(sigMods(a));
-    if (a.use) m.push('uses ' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b));
-    return m;
-  }
   var VERB = { move: 'Move', atk: 'Attack', heal: 'Heal', shield: 'Shield', retal: 'Hit back', loot: 'Loot' };
-  // the signature actions on a printed card: two or three bold words, the detail in small type (the full sentence is in actText)
-  function sigRow(a) {
-    var r = 'range ' + a.r;
-    switch (a.t) {
-      case 'call': return ['Clapper back', ''];
-      case 'drag': return ['Pull all ' + a.v, r];
-      case 'hexes': return [a.v + ' curses', 'into the foes\' deck'];
-      case 'give': return ['Friend hits ' + a.v, r + (a.w > 1 ? ' · its reach ' + a.w : '')];
-      case 'force': return ['Foe hits foe ' + a.v, r + ' · with your deck'];
-      case 'fmove': return ['Walk a foe ' + a.v, r];
-      case 'dig': return ['Break rock', (a.v > 1 ? 'range ' + a.v : 'next to you') + (a.bless ? ' · bless card' : '') + (a.blast ? ' · ' + a.blast + ' damage around it' : '')];
-      case 'heap': return ['Raise rock', 'next to you'];
-      case 'pers': if (a.k === 'spk') return ['Barbs, ' + a.n + ' hits', 'a foe that hits you from next to you suffers your Shield'];
-    }
-    return null;
+  // a printed row: a bold word or two with the number, then the sentence of actText in small type
+  function row(a) {
+    var t = actText(a), x = t.txt, p = /^((?:With|If|After)[^:]*): ([\s\S]*)$/.exec(x), pre = p ? p[1] : '', V = VERB[a.t]; if (p) x = p[2];
+    if (a.t === 'aff' && t.s && x.indexOf(': ') > 0) return { w: t.s, m: [pre, x.slice(x.indexOf(': ') + 2)] };   // the bold words already say what it does
+    if (!V || a.t === 'atk' && a.charge) return { w: t.s || (a.t === 'atk' ? 'Charge' : x), m: t.s || a.t === 'atk' ? [t.txt] : [pre] };
+    var i = x.search(/ · | \(|, unless/), rest = i < 0 ? '' : x.slice(i).replace(/^ · /, '').replace(/^ /, '');
+    return { w: a.t === 'move' && a.jump ? 'Jump' : V, v: a.v, m: [pre, a.t === 'heal' && !rest && !a.r ? 'yourself' : a.t === 'loot' ? 'next to you' + (a.v > 1 ? ' and ' + a.v + ' hexes away' : '') : rest] };
   }
   // phone hand: one short line under an attack says what makes it different
-  function sg(a) { if (a.t !== 'atk') return ''; var t = a.cl ? '+' + a.cl + ' Clapper' : a.fetch ? 'Clapper back' : a.addShd ? '+ Shield' : a.br ? '+' + a.br + ' rubble' : a.all || a.aoe ? 'area' : a.cond ? D.COND_NAME[a.cond[0]] : a.push ? 'push ' + a.push : a.pull ? 'pull ' + a.pull : a.r ? 'range ' + a.r : ''; return t ? '<i class="sg">' + esc(t) + '</i>' : ''; }
+  function sg(a) { if (a.t !== 'atk') return ''; var t = a.when && a.when.c === 'clap' ? '+2 Clapper' : a.fetch ? 'Clapper back' : a.tg > 1 ? a.tg + ' foes' : a.all || a.aoe || a.within ? 'area' : a.cond ? D.COND_NAME[a.cond[0]] : a.push ? 'push ' + a.push : a.pull ? 'pull ' + a.pull : a.reach ? 'reach ' + a.reach : a.r ? 'range ' + a.r : ''; return t ? '<i class="sg">' + esc(t) + '</i>' : ''; }
   function rowsHTML(text) {
     var rows = '', tags = '';
     E.parse(text).forEach(function (a) {
-      if (a.t === 'infuse') { tags += '<span class="tg tmk" style="--ec:' + ELC[a.e] + '"><i></i>makes ' + esc(D.EL_NAME[a.e]) + '</span>'; return; }
-      if (a.t === 'xp') { tags += '<span class="tg xp">' + ico('star') + '+' + a.v + ' XP</span>'; return; }
+      if (a.t === 'infuse') { tags += '<span class="tg tmk" style="--ec:' + (ELC[a.e] || '#fff') + '"><i></i>makes ' + esc(a.e === 'any' ? 'any' : D.EL_NAME[a.e]) + (a.need ? ' from ' + esc(D.EL_NAME[a.need.e]) : '') + '</span>'; return; }
+      if (a.t === 'xp') { tags += '<span class="tg xp">' + ico('star') + '+' + a.v + ' XP' + (a.ifd || a.ifdoor ? ' if so' : '') + '</span>'; return; }
       if (a.t === 'lost') { tags += '<span class="tg lost">' + ico('lost') + 'lost after use</span>'; return; }
-      var k = a.t === 'move' && a.jump ? 'jump' : ICO[a.t] ? a.t : 'other', v = VERB[a.t] && a.v != null, word;
-      if (a.t === 'move') word = a.jump ? 'Jump' : 'Move';
-      else if (a.t === 'heal') word = 'Heal' + (a.all ? ' all' : '');
-      else if (a.t === 'loot') { word = 'Loot'; v = false; a = Object.assign({}, a, { r: 0 }); }
-      else word = v ? VERB[a.t] : (actText(a).txt || '');
-      var m = a.t === 'loot' ? [actText(a).txt.replace(/^Loot /, '')] : a.t === 'heal' ? (a.r ? ['range ' + a.r] : a.all ? [] : ['yourself']).concat(a.use ? ['uses ' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b)] : []) : a.t === 'shield' && a.r ? ['friends in range ' + a.r] : /^(drag|give|force|fmove|dig|pers)$/.test(a.t) ? [] : mods(a);
-      var sr = sigRow(a); if (sr) { word = sr[0]; m = sr[1] ? [sr[1]] : []; }
-      rows += '<div class="ar ' + a.t + '"><span class="ai">' + ico(k) + '</span>' + (v ? '<b class="av">' + a.v + '</b>' : '') + '<span class="aw">' + esc(word) + '</span>' + sg(a) +
+      var k = a.t === 'move' && a.jump ? 'jump' : ICO[a.t] ? a.t : 'other', w = row(a), m = w.m.filter(Boolean);
+      rows += '<div class="ar ' + a.t + (w.v == null ? ' say' : '') + '"><span class="ai">' + ico(k) + '</span>' + (w.v != null && a.t !== 'loot' ? '<b class="av">' + w.v + '</b>' : '') + '<span class="aw">' + esc(w.w) + '</span>' + sg(a) +
         (m.length ? '<span class="am">' + esc(m.join(' · ')) + '</span>' : '') + (a.aoe ? aoeSvg(a.aoe) : '') + '</div>';
     });
     return rows + (tags ? '<div class="tgs">' + tags + '</div>' : '');
@@ -143,12 +120,12 @@
     };
     el.innerHTML = '<div class="hd"><span class="in" title="Initiative: lower goes first">' + c.i + '</span><div class="nm">' + esc(c.n) + '</div>' +
 '</div>' +
-      artHTML(id) + half('top') + '<div class="mid">' + (c.lvl === '1' ? '' : '<span class="lv">' + (c.lvl === 'X' ? 'X' : 'L' + c.lvl) + '</span>') + '</div>' + half('bot') +
+      artHTML(id) + half('top') + '<div class="mid">' + (/^[1AB]$/.test(c.lvl) ? '' : '<span class="lv">' + (c.lvl === 'X' ? 'X' : 'L' + c.lvl) + '</span>') + '</div>' + half('bot') +
       (o.ord ? '<span class="ord1" aria-label="played ' + (o.ord === 1 ? 'first' : 'second') + '">' + (o.ord === 1 ? '1st' : '2nd') + '</span>' : '');
     if (o.basic) {
       var b = document.createElement('div'); b.className = 'basic';
       b.innerHTML = '<button type="button" data-b="top" class="' + (o.basic.top ? 'can' : '') + '"' + (o.basic.top ? '' : ' disabled') + ' aria-label="Any card: Attack 2">' + ico('atk') + '<span>Attack 2</span></button>' +
-        '<button type="button" data-b="bot" class="' + (o.basic.bot ? 'can' : '') + '"' + (o.basic.bot ? '' : ' disabled') + ' aria-label="Any card: Move 2">' + ico('move') + '<span>Move 2</span></button>';
+        '<button type="button" data-b="bot" class="' + (o.basic.bot ? 'can' : '') + '"' + (o.basic.bot ? '' : ' disabled') + ' aria-label="Any card: Move ' + (o.plain || 2) + '">' + ico('move') + '<span>Move ' + (o.plain || 2) + '</span></button>';
       el.appendChild(b);
     }
     return el;

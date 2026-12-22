@@ -7,7 +7,7 @@ Run: `node logic-test.js` prints one line per failing rule (number, expected, go
 Checked against: the published rulebook text (setup, storage, goods, barge/ship, selling, season end, colour and region bonus, final scoring, tie-break),
 cross-checked on 8 Nov 2026 against a rulebook summary page, plus our own `rules-notes.md`. The existing `rules-test.js` was written by the builders and is not used as evidence.
 
-Not published, so ours: which 6 Lore tiles are black-backed, and how many animals each pasture tile shows.
+Black-backed Lore tiles: published numbers 7, 12, 14, 15, 24, 25. Ours so far: how many animals each pasture tile shows.
 Not original rules and not tested here: the solo and 2 v 2 team modes.
 
 Not decidable from the published text: whether one meadow may hold two animal kinds. Our engine allows it (kinds are scored separately); no rule is asserted.

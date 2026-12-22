@@ -2,7 +2,7 @@
    right die comes up by itself. Before anything happens a slip says what it will do and what it costs, and a thing that cannot move says why.
    Presentation only: every order is a legal move, played through T2.play. Loaded after ask.js and first.js; tab2.js (tapRegion, targets) and desk.js (chips, objects) ask TN. */
 var TN = { t: 0, no: null };
-TN.on = function () { return !!(PH.on && G && !G.win && !FG.on()); };
+TN.on = function () { return !!(PH.on && G && !G.win); };
 TN.free = function () { return TN.on() && TW.mine() && !T2.lamp && !T2.split && !DIR.busy(); };
 TN.ORD = 'AMEXCW';   // which die goes first when several can do it: the narrow ones, then the Envoy (the relic needs it), last the Any die
 TN.moves = function (f) {   // legal uses of the lifted die, or of all my dice
@@ -48,9 +48,16 @@ TN.items = function (rid) {
   var nz = first(function (m) { return m.a === 'nzmove'; }); if (nz && riderList(G).some(function (x) { return x === rid || x.slice(0, 2) === 'c:' && G.C[x.slice(2)] === rid; })) out.push({ ic: 'eye', t: 'Fly the Wraiths', go: function () { T2.play(nz); if (G.pend && riderList(G).indexOf(rid) >= 0) { T2.from = rid; render(); } } });
   return out;
 };
+TN.gain = function (from, to, n, all) {   // why an army should go there, and what it leaves behind
+  var me = T2.me(), here = armyAt(G, to, me) ? units(G.A[to]) : 0, foe = adj(to).reduce(function (t, x) { var a = armyAt(G, x, other(me)); return t + (a ? units(a) : 0); }, 0), set = REG[to].set, left = all - n, s;
+  if (set && controller(G, to) === me) s = 'Guards ' + rn(to) + ': ' + (here + n) + (here + n === 1 ? ' defender' : ' defenders') + (here ? ' instead of ' + here : '') + (foe ? ', against ' + foe + ' next to it.' : '.');
+  else if (set && controller(G, to) === other(me)) s = 'Takes ' + rn(to) + ' from the enemy' + (VP[set] ? ': ' + VP[set] + (VP[set] === 1 ? ' point.' : ' points.') : '.');
+  else s = !foe ? 'No enemy stands next to it.' : foe + (foe === 1 ? ' enemy stands' : ' enemies stand') + ' next to it' + (natsIn(G.A[from]).some(function (x) { return atWar(G, x); }) ? ': you could attack next.' : '. This nation is not at war: it cannot attack yet.');
+  return s + (REG[from].set ? left ? ' ' + rn(from) + ' keeps ' + left + '.' : ' ' + rn(from) + ' is left empty.' : '');
+};
 TN.marchTo = function (from, to, m) {   // more than one figure: the row of figures asks who goes. One alone: the slip
   var a = partFor(G, G.A[from], to), cs = charsAt(G, from, T2.me()); if (window.TR && TR.many(a, cs)) { T2.play(m, { from: from, to: to }); return true; }
-  return TN.ask({ id: 'go' + to, rids: [to], from: [from], t: 'March from ' + rn(from) + ' to ' + rn(to), cta: 'March', y: FG.march(from, to, units(a), units(G.A[from])), go: function () { T2.play(m, { from: from, to: to }); } });
+  return TN.ask({ id: 'go' + to, rids: [to], from: [from], t: 'March from ' + rn(from) + ' to ' + rn(to), cta: 'March', y: TN.gain(from, to, units(a), units(G.A[from])), go: function () { T2.play(m, { from: from, to: to }); } });
 };
 TN.tap = function (rid) {   // a touch on a place while a die is mine to use: true = answered here, null = the old way (what is this place?)
   if (!TN.free() || !REG[rid]) return null; var had = T2.pop; T2.pop = null; TN.no = null;

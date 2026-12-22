@@ -19,6 +19,12 @@ const V = { laptop: { viewport: { width: 2048, height: 1146 }, deviceScaleFactor
     await hit('.en[data-w="e0"] .tvt'); await p.waitForTimeout(200); if (!await p.locator('.itip').count()) no(n, 'a token does not say its name'); else await hit('.itip-x'); await p.waitForTimeout(150);
     await hit('.lh[data-w="h1"] .tvslab'); await p.waitForTimeout(900); if (await p.evaluate(() => EC.E.G().b.cur) !== 1) no(n, 'other hero does not take the turn');
     for (let i = 0; i < 2; i++) { await hit('#end'); await p.waitForTimeout(900); } await p.waitForFunction(() => { const g = EC.E.G(); return g.scr !== 'battle' || (g.b.ph === 'p' && g.b.turn > 3 && !UI.busy); }, null, { timeout: 40000 }).catch(() => no(n, 'the round does not end'));
+    // every other screen: nothing cut off, no older picture of a foe, hero, relic or potion left, the way on can be reached
+    for (const s of ['ec-reward', 'ec-shop', 'ec-rest', 'ec-event', 'ec-result', 'ec-split-two', '']) {
+      await p.goto(base + '?look=tavern' + (s ? '&scn=' + s : '')); await p.waitForTimeout(1300);
+      (await p.evaluate(() => { const o = [], w = innerWidth; document.querySelectorAll('.card,.item,.btn,.tvslab,.intent,.chip,.sub,.host').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -14 || r.right > w + 14)) o.push('off ' + e.className + ' ' + [r.left, r.right].map(Math.round)); if (r.width && e.scrollWidth > e.clientWidth + 9) o.push('cut ' + e.className + ' ' + e.textContent.slice(0, 40)); });
+        document.querySelectorAll('.art[data-stem]').forEach(e => { if (/^(hero|enemy|relic|pot)-/.test(e.getAttribute('data-stem')) && !e.classList.contains('tva')) o.push('older picture ' + e.getAttribute('data-stem')); }); return o; })).forEach(t => no(n, (s || 'title') + ' ' + t));
+    }
     await p.goto(base + '?look=tavern&scn=ec-tav-map'); await p.waitForTimeout(1500); await hit('.node.glow'); await p.waitForTimeout(1800); if (await p.evaluate(() => EC.E.G().scr) === 'map') no(n, 'room not entered'); await c.close();
   }));
   await b.close(); console.log(bad ? 'LOOK TEST FAIL ' + bad : 'LOOK TEST PASS'); process.exit(bad ? 1 : 0);

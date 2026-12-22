@@ -1,43 +1,21 @@
-# Basileia: the first game (22 Dec 2026)
+# Basileia: the first game (22 Dec 2026, second version)
 
-One story in four stages, real rules, easy to say aloud. Owner status: please retest.
+**It is the real war.** The button "First game" starts the published set-up on the whole board, with all dice, cards, nations, heroes and rules,
+as the Empire against the Easy rival. Nothing is hidden, locked, shortened or thrown again. (The first version had three small stages with
+taken-away pieces. The owner wants the real board game; Playbook 2.3.) "Play the full war" stands beside it, "Short war" and "Chapters" are extras.
 
-**In 10 seconds:** "I am the Empire. My relic must get to Hydrea, 4 steps away. Now: walk on, or hide until tomorrow."
+What the first game adds (`src/first.js`):
+- One line under the question at my edge when a rule first matters, at most two a round (three in round 1, the first is the aim). Each is said once and stays
+  until something happens. At most 12 words. The board, the dice and the buttons never wait for it.
+- At the start of each round: what the last round changed ("Last round: relic 2 steps, corruption up 1. He took 1 point.").
+- After 8 seconds without a move the Hint button turns gold. No text, nothing blocked.
+- Undo is free as in every war, as long as nothing was rolled or drawn.
+- When it has been played to its end, "Play the full war" becomes the big button.
 
-| Stage | You must | Each turn you choose | New on the table | Lost when |
-|---|---|---|---|---|
-| 1 The relic | carry it 4 steps, Lychnia to Hydrea, in 3 days | walk now (odds shown) or hide until tomorrow | one road, the relic, 2 Watch dice, corruption | corruption 4, or 3 days gone |
-| 2 The armies | hold Hydrea for 3 turns against one raider army | which army marches, or strike first | armies, battles, raiders | Hydrea falls |
-| 3 The dilemma | carry it 4 more steps, Hydrea to Argyra, in 4 turns while Hydrea holds | an Envoy die walks the relic OR leads an army; a Legion die only marches | rolled dice, the rival's Eye | corruption 6, Hydrea falls, or 4 turns gone |
-| 4 The war | the short war with all rules: relic to the Furnace, or 4 city points | everything | cards, nations, heroes, lamps, sieges, whole map | corruption 12, or 10 rival points |
+Order of the lines: how I win, what a turn is, then when they first matter: relic found, walking, armies, raising, cards, the Any die,
+corruption, siege, champions, his points, the last road.
 
-Rules of the screen
-- Not taught = not on the table: no track, die face, nation, card or tab before its stage.
-- At most 3 suggested orders, all others one tap away. Each order is a sentence with its purpose and its price
-  ("March from Sideros to Hydrea. 5 defenders instead of 3, against 6 raiders"). No order is marked as the right one.
-- One sentence with its reason per new rule, when it first matters. No "tap to go on" bubbles.
-- Rival: one move per tap. A stage ends with what happened and why.
-
-How the stages hide without faking (`src/stages.js`)
-- Pieces are taken off the board, card decks stay in the box, each side has fewer dice. Every move is a legal engine move; every hunt, tile
-  and battle is the real roll.
-- A die that lands on a face not taught yet is rolled again (stage 1: Envoy only, stage 2: Legion only, stage 3: Envoy, Legion, Any).
-- Stage limits differ from the full game and are said on screen: corruption 4 / 6 instead of 12, and a turn limit.
-- Left out until stage 4: walls and sieges, a companion taking a wound, resting in a city, marching two armies with one die.
-- Stage 2 also ends when the raiders are destroyed: nothing would be left to decide.
-
-Won and lost (`node tools/stage-sim.js`, real engine, rival on Normal)
-| Stage | Sensible play | Relic first, always | Armies only | Do nothing | Random orders | Decisions with a second good option |
-|---|---|---|---|---|---|---|
-| 1 (300 games) | 78% | 54% | 0% | 0% | 58% | 35 of 40 |
-| 2 (80 games) | 90% | (no relic here) | 90% | 8% | 3% | 16 of 18 (the orders shown on screen) |
-| 3 (40 games) | 88% | 68% | 0% | 0% | 0% | 11 of 11 (one game) |
-
-"Second good option" = another order within 15 points of the best one's win chance, 24 to 30 games played out per order. It also counts turns
-where everything still wins, so it is an upper limit. Stage 4 is the short war (STRATEGY-DESIGN.md has its numbers).
-
-Checks: `node tools/first-play.js` plays the stages by tapping the screen, `node tools/fit-check.js` checks both his sizes and 1366x768.
-Open one stage directly: `?stage=1` to `?stage=4`.
+Checks: `WAR=first node tools/table-play.js 2048x1146 <folder> 30 5 D` plays it by tapping what is lit; `node tools/fit-check.js` checks the sizes.
 
 # The full game's table (22 Dec 2026, `src/desk.js`, `src/desk.css`). Owner status: please retest.
 
@@ -56,6 +34,6 @@ line, at most four choices, my cards, both decks, my heroes, the nations' road t
 - Only an attack asks once ("Attack X? Wins 53 times in 100"). Everything that rolled nothing and drew nothing can be undone.
 - "Best aim" is the highest-scored order of the engine's own weighing, with its number or reason. A tap on it lifts that die.
 - The rival moves by himself and rests about 2 to 5 s by length of the text; what he changed stays ringed until my move; "Show again".
-  Menu > Speed: Calm, Fast, Wait for my tap. The first game's stages always wait for a tap.
+  Menu > Speed: Calm, Fast, Wait for my tap.
 - Pieces: 1 to 3 figures by size of the army, the shield or diamond counts all troops, the gold disc the cataphracts among them, a pennant = a leader.
 - Cards without a picture of the owner show a scene built from the game's own pieces (`src/cardart.js`); `own-<card id>.webp` replaces it.
