@@ -18,13 +18,13 @@ function buildRules() {
   sec('How a turn works', h('ul', ...li([
     'Draw chips from your bag one by one. Each moves that many spaces.',
     'White chips must add up to 7 or less. Over 7 and the pot explodes.',
-    'Stop whenever you like. Your last chip picks your space. Big number: coins. Brown badge: points.',
+    'Stop whenever you like. Your last chip picks your space. Big number: coins. Star: points.',
     'Then the day is counted. Buy new chips with coins. Spend rubies. Next day.',
     'After day 9 the most victory points wins.'])));
   sec('How a day goes', h('ul', ...li([
     'A fortune card is drawn. Purple is instant. Blue lasts all day.',
     'From day 2, players behind get a rat stone. Count rat tails between you and the leader. Your first chip starts that many spaces further.',
-    'Everybody brews at the same time. Each chip moves as many spaces as its number. Then draw again, or stop.',
+    'You brew first, then each rival brews in turn. Each chip moves as many spaces as its number. Then draw again, or stop.',
     'When everyone has stopped, the day is counted. Bonus die, powers, rubies, points, shop.',
     'Spend rubies if you like. Then all your chips go back in the bag. A new day begins.'])));
   sec('Brewing and explosions', h('p', 'White chips (Fizzpods) are dangerous. Only they count towards the limit. Past 7, your cauldron explodes. The last chip stays and you must stop. Later you take your points or your coins, not both.'),
@@ -61,7 +61,7 @@ function buildRef() {
   const supply = [['W', 'W1', 'W2', 'W3'], ['O', 'O1'], ['G', 'G1', 'G2', 'G4'], ['B', 'B1', 'B2', 'B4'], ['R', 'R1', 'R2', 'R4'], ['Y', 'Y1', 'Y2', 'Y4'], ['P', 'P1'], ['K', 'K1']];
   const t1 = h('table.reft'); t1.appendChild(h('tr', h('th', 'Chip'), h('th', 'In the box'), h('th', 'Where it comes from')));
   for (const row of supply) { const c = row[0]; t1.appendChild(h('tr', h('td', h('span.cb', chipN(c + (D.COLORS[c].vals[0]), 26), D.COLORS[c].name)), h('td', row.slice(1).map(k => k.slice(1) + ': ' + D.SUPPLY[k]).join(' · ')), h('td', c === 'W' ? 'Start bag: four 1s, two 2s, one 3. Plus a white 1 on day 6' : c === 'O' ? 'Shop, bonus die' : (c === 'Y' ? 'Shop from day 2' : c === 'P' ? 'Shop from day 3' : 'Shop')))); }
-  sec('Reading the cauldron', true, h('ul', ...[ 'The big number on a space is its coins for the shop.', 'The brown badge is points. No badge means none.', 'Score a pink space with a ruby and you take a ruby.', 'The dotted path runs from the droplet out to the spoon.', 'The gold ring is the space you score if you stop now.'].map(x => h('li', x))));
+  sec('Reading the cauldron', true, h('ul', ...[ 'The big number on a space is its coins for the shop.', 'The star is points. Tap any space to see all it pays.', 'Score a space with a ruby and you take a ruby.', 'The dotted path runs from the droplet out to the spoon.', 'The gold ring is the space you score if you stop now.'].map(x => h('li', x))));
   sec('Chips and how many exist (215)', true, h('p.sm', 'You start with 4 white 1, 2 white 2, 1 white 3, 1 Marrow, 1 Mossback. Sold-out kinds cannot be bought.'), t1);
   const bk = h('div'); const sets = G ? G.sets : { G: 1, B: 1, R: 1, Y: 1, P: 1 };
   const bookRow = (c, set, active) => { const b = c === 'O' ? D.BOOKS.O[0] : c === 'K' ? D.BOOKS.K[0] : D.BOOKS[c][set]; const pr = b.price.map((x, i) => [1, 2, 4][i] + ': ' + x).join(' · '); return h('div.rcard', chipN(c + '1', 40), h('div.rt', h('b', D.COLORS[c].name + (c === 'O' || c === 'K' ? '' : ' · ' + D.SET_NAMES[set]) + ' — ' + b.title + (active ? ' (in this game)' : '')), h('div.sm', 'Costs ' + pr + ' coins'), h('div', b.text))); };
@@ -174,11 +174,10 @@ function setupEl() {
     h('p.sm', (SETCHOICES.find(x => x[0] === o.sets) || SETCHOICES[0])[2]),
     h('div.dgrid', [0, 1, 2, 3].map(c => charCard(c, o))),
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
-  const first = !UI.prefs.played;
-  const bStart = h('button.sbtn' + (first ? '' : '.big'), { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the fair'), h('span', 'You against ' + nameList(o.seats.map(c => PN[c]))));
-  const bGuide = tutNode('sbtn' + (first ? ' big' : ''));
-  const go = h('div.sgo', first ? [bGuide, bStart] : [bStart],
-    h('div.sgrid3', first ? null : bGuide,
+  const bStart = h('button.sbtn.big', { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the fair'), h('span', 'You against ' + nameList(o.seats.map(c => PN[c]))));
+  const bGuide = tutNode('sbtn');
+  const go = h('div.sgo', [bStart],
+    h('div.sgrid3', bGuide,
       h('button.sbtn', { 'data-start': 'hot', 'data-a': 'start', 'data-m': 'hot', type: 'button' }, h('b', 'Hot-seat'), h('span', o.np + ' people, one device')),
       h('button.sbtn', { 'data-start': 'ai', 'data-a': 'start', 'data-m': 'ai', type: 'button' }, h('b', 'Watch'), h('span', 'the makers play'))));
   return h('div.setup.scard', head, ph ? sum : h('p.ssub', 'Pick who is at the fair and choose a book set. Every maker has a temper; change their level if you like.'), cfg, go);
@@ -203,8 +202,8 @@ function tapMark() { return { id: TAP.id, live: TAP.id > 0 && (TAP.down > 0 || D
 function openedUnder(mk) { return !!(mk && typeof mk === 'object' && mk.live && mk.id === TAP.id); }
 document.addEventListener('click', ev => {
   const t = ev.target.closest('[data-a],[data-start]');
-  if (!t) { if (ev.target.closest('#cwrap,#caul') && G && G.phase === 'brew' && focusSeat() !== viewSeat()) { UI.fastAI = true; return; }
-    if (ev.target.closest('#cwrap,#caul')) { const b = document.querySelector('.bagb:not([disabled])'); if (b) b.click(); } return; }   // tapping your own pot pulls a chip too
+  if (!t) { if (ev.target.closest('#cwrap,#caul') && G && G.phase === 'brew' && UI.autoF) { UI.fastAI = true; render(); return; }
+    if (ev.target.closest('#cwrap,#caul') && G && UI.started && !UI.rsOpen && !potTap(ev)) { const b = document.querySelector('button.bagb:not([disabled])'); if (b) b.click(); } return; }   // a tap on a chip or a space says what it is; a tap on the open potion pulls a chip
   const a = t.dataset.a, d = t.dataset;
   if (typeof netClick === 'function' && netClick(a, t)) return;
   if (d.start && !a) { newGame(d.start); return; }
@@ -233,6 +232,7 @@ document.addEventListener('click', ev => {
     case 'tipmore': UI.tipOpen = !UI.tipOpen; renderTip(); break;
     case 'fort': t.classList.toggle('open'); break;
     case 'fortchip': lpShow(t); break;
+    case 'hurry': UI.fastAI = true; render(); break;
     case 'ratopen': if (!tutAct({ what: 'ratopen' })) break; UI.ratOpen = !UI.ratOpen; render(); break;
     case 'focus': UI.focus = +d.seat; UI.potSig = ''; render(); break;
     case 'rscont': if (!tutAct({ what: 'rscont' })) break; repContinue(); break;
@@ -295,7 +295,7 @@ function applyPhone() {
   let ph = short <= 500 || (window.matchMedia && matchMedia('(pointer:coarse)').matches && short <= 600);
   if (q) ph = q[1] === '1';
   const r = document.documentElement.classList, was = r.contains('ph');
-  const shortP = ph && w < hh && hh < 600; r.toggle('ph', ph); r.toggle('ph-short', shortP); document.documentElement.style.setProperty('--dockh', (shortP ? 156 : Math.max(176, Math.min(214, Math.round(hh * .27)))) + 'px'); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
+  const shortP = ph && w < hh && hh < 600; r.toggle('ph', ph); r.toggle('ph-short', shortP); document.documentElement.style.setProperty('--dockh', (shortP ? 168 : 206) + 'px'); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
   document.documentElement.style.setProperty('--rail', Math.max(220, Math.min(292, Math.round(w * .33))) + 'px');
   document.documentElement.style.setProperty('--gx-sheet-h', (ph ? 'var(--dockh)' : '46dvh'));
   placePrompt(); if (was !== ph) { if (G && UI.started) render(); const st = $('#start'); if (st && !st.hidden && !(typeof NET !== 'undefined' && NET.on) && UI.sv === 'setup') renderStart(); }

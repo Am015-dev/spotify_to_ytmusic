@@ -1,4 +1,4 @@
-// Eternal Decks: title screen, five guided lessons (shell GXST) and the Journey (shell GXC, campaign.json).
+// Nine Sleepers: title screen, five guided lessons (shell GXST) and the Journey (shell GXC, campaign.json).
 // The lesson pointer (bubble + ring) sits next to the exact card or space to tap; taps elsewhere on the table are held back,
 // and the lesson card's close button needs a second tap, so a lesson cannot be skipped by accident.
 (function () {
@@ -21,44 +21,44 @@
   var hand = function (id) { return '[data-hand="' + id + '"]'; };
   var L1, L2, L3, L4, L5;
   var LESSONS = [
-    { id: 'play', title: 'Play a card', rule: 'The Summit row climbs: each card higher than the last. After your one card you draw back to 3.',
-      goal: 'Put a card on the Summit row (the arrow pointing up).',
+    { id: 'play', title: 'Play a card', rule: 'The Up row climbs: each card higher than the last. After your one card you draw back to 3.',
+      goal: 'Put a card on the Up row (the arrow pointing up).',
       setup: function () { var a = N(2, 'blue'), b = N(7, 'green'), c = N(5, 'yellow'); L1 = { b: b }; table({ hand: [a, b, c], rows: [[N(4, 'yellow')], [], []], deck: [N(8, 'red'), N(3, 'purple')] }); },
       step: function () {
-        if (!sel().length) return { t: hand(L1.b.id), say: 'Your hand. The Summit needs a card higher than 4. Tap the 7.' };
+        if (!sel().length) return { t: hand(L1.b.id), say: 'Your hand. The Up row needs a card higher than 4. Tap the 7.' };
         if (sel()[0] !== L1.b.id) return { t: hand(L1.b.id), say: 'That one cannot climb past 4 here. Tap the 7.' };
         return { t: '[data-row="0"].tgt', say: 'It glows where it fits. 7 is higher than 4: tap the space.' };
       },
       allow: '[data-hand],[data-row="0"]',
       success: function () { return G().rows[0].cards.length === 2; },
-      hints: ['Higher than 4, and not yellow like the 4.', { say: 'Tap the 7, then the glowing Summit space.', target: function () { return $(hand(L1.b.id)); } }],
+      hints: ['Higher than 4, and not yellow like the 4.', { say: 'Tap the 7, then the glowing space.', target: function () { return $(hand(L1.b.id)); } }],
       debrief: 'One card per turn, then you draw from your own deck back to 3. Look: a new card came into your hand.' },
-    { id: 'neigh', title: 'Neighbours differ', rule: 'Side by side, two cards never share a colour or a number. The Hollow row goes down.',
-      goal: 'Put a card next to the blue 7 on the Hollow row (the arrow pointing down).',
+    { id: 'neigh', title: 'Neighbours differ', rule: 'Side by side, two cards never share a colour or a number. The Down row goes down.',
+      goal: 'Put a card next to the blue 7 on the Down row (the arrow pointing down).',
       setup: function () { var a = N(5, 'blue'), b = N(7, 'red'), c = N(4, 'green'); L2 = { ok: c }; table({ hand: [a, b, c], rows: [[], [N(7, 'blue')], []] }); },
       step: function () {
-        if (!sel().length) return { t: '[data-fc="1:0"]', say: 'The Hollow row goes down. Which card can sit next to this blue 7? Pick one from your hand.' };
-        if (sel()[0] !== L2.ok.id) return { t: '[data-row="1"]', say: 'Try it on the Hollow row: the table will say why it does or does not fit.' };
+        if (!sel().length) return { t: '[data-fc="1:0"]', say: 'The Down row goes down. Which card can sit next to this blue 7? Pick one from your hand.' };
+        if (sel()[0] !== L2.ok.id) return { t: '[data-row="1"]', say: 'Try it on the Down row: the table will say why it does or does not fit.' };
         return { t: '[data-row="1"].tgt', say: 'Green 4: lower than 7, different colour, different number. Tap the space.' };
       },
       allow: '[data-hand],[data-row="1"]',
       success: function () { return G().rows[1].cards.length === 2; },
       hints: ['Lower than 7. Not blue. Not a 7.', { say: 'The green 4 is the only one that fits.', target: function () { return $(hand(L2.ok.id)); } }],
       debrief: 'Blue 5 shares the colour, red 7 shares the number. Only the green 4 was lower and different.' },
-    { id: 'wake', title: 'Wake an Eternal', rule: 'Filling the last open space of a row wakes one Eternal of that row. Its 8 cards go under your deck; its curse starts.',
-      goal: 'Fill the last space of the Hearth row (the triangle) and wake an Eternal.',
+    { id: 'wake', title: 'Wake a Sleeper', rule: 'Filling the last open space of a row wakes one Sleeper of that row. Its 8 cards go under your deck; its curse starts.',
+      goal: 'Fill the last space of the Any row (the triangle) and wake a Sleeper.',
       setup: function () { var a = N(8, 'green'), b = N(5, 'yellow'), c = N(6, 'red'); L3 = { a: a }; table({ hand: [a, b, c], rows: [[], [], [N(2, 'red'), N(5, 'blue')]] }); },
       step: function () {
         if (pend() && pend().k === 'wake') return { t: '.eternal.tgt', say: 'Choose who wakes. Its curse will block some cards. Your hand is red and yellow: Deepcoil only blocks green.' };
-        if (!sel().length) return { t: '[data-row="2"]', say: 'One space left before the sleeping Eternals. Pick a card that fits next to the blue 5.' };
+        if (!sel().length) return { t: '[data-row="2"]', say: 'One space left before the Sleepers. Pick a card that fits next to the blue 5.' };
         if (!$('[data-row="2"].tgt')) return { t: '[data-row="2"]', say: 'Not that one: it shares the number 5 with its neighbour. Pick another card.' };
-        return { t: '[data-row="2"].tgt', say: 'The Hearth row takes any order. Tap the last space.' };
+        return { t: '[data-row="2"].tgt', say: 'The Any row takes any order. Tap the last space.' };
       },
       allow: '[data-hand],[data-row="2"],.eternal',
       success: function () { return G().woke.length === 1; },
-      hints: ['The 5 yellow shares the number 5. The 8 or the 6 fit.', { say: 'Tap a card, then the last Hearth space.', target: function () { return $('[data-row="2"]'); } }],
-      debrief: 'You woke an Eternal: its 8 cards went under your deck, so you will draw them later. Its curse is now on, until a Gem covers it.' },
-    { id: 'gem', title: 'Cover a curse', rule: 'Cards that fit a recipe become a Gem. The Gem covers a curse, and a Gem on Eternal 1-3 lights a Star.',
+      hints: ['The 5 yellow shares the number 5. The 8 or the 6 fit.', { say: 'Tap a card, then the last space of the Any row.', target: function () { return $('[data-row="2"]'); } }],
+      debrief: 'You woke a Sleeper: its 8 cards went under your deck, so you will draw them later. Its curse is now on, until a Gem covers it.' },
+    { id: 'gem', title: 'Cover a curse', rule: 'Cards that fit a recipe become a Gem. The Gem covers a curse, and a Gem on Sleeper 1-3 lights a Star.',
       goal: 'Make the "1 or 9" Gem and give it to Ashwing.',
       setup: function () { var a = N(9, 'red'), b = N(1, 'blue'), c = N(3, 'green'); L4 = { a: a }; table({ hand: [a, N(6, 'blue'), c], f: function (g) { g.woke = [{ id: 'ash', gem: null, by: 0 }]; g.rows[0].et = ['salt', 'crown']; g.rows[0].lap = 1; g.decks.ash = []; } }); },
       step: function () {
@@ -68,9 +68,9 @@
       },
       allow: '[data-hand],[data-rec],[data-woke]',
       success: function () { return !!(G().woke[0] && G().woke[0].gem) && ED.nStars(G()) >= 1; },
-      hints: ['Recipes are on the right. Your 9 fits one of them.', { say: 'Tap the 9, then "1 or 9", then Ashwing.', target: function () { return $(hand(L4.a.id)); } }],
+      hints: ['Recipes are the paper slips with a blue gem. Your 9 fits one of them.', { say: 'Tap the 9, then "1 or 9", then Ashwing.', target: function () { return $(hand(L4.a.id)); } }],
       debrief: 'The 9 went to the River, the Gem covers Ashwing and the first Star is lit. Each recipe works once.' },
-    { id: 'win', title: 'Light the fourth Star', rule: 'Four Stars win together. A Gem on Eternal 4-6 is one of the six ways to light a Star.',
+    { id: 'win', title: 'Light the fourth Star', rule: 'Four Stars win together. A Gem on Sleeper 4-6 is one of the six ways to light a Star.',
       goal: 'Three Stars shine. Make the Pair Gem for Pale Lantern to light the fourth.',
       setup: function () { var a = N(6, 'red'), b = N(6, 'blue'); L5 = { a: a, b: b };
         table({ hand: [a, b, N(2, 'green')], f: function (g) {
@@ -78,7 +78,7 @@
           g.used = { any2: 1, n19: 1, col3: 1 }; g.stars = { g13: 1, lap4: 2, crown3: 3 }; g.rows[0].et = ['crown']; g.rows[0].lap = 2; g.rows[1].et = ['bones', 'brew']; g.rows[1].lap = 1; g.rows[2].et = ['maze', 'coil']; g.rows[2].lap = 1;
           ['ash', 'salt', 'mirror', 'lantern'].forEach(function (k) { g.decks[k] = []; }); } }); },
       step: function () {
-        if (pend() && pend().k === 'gemTo') return { t: '[data-woke="3"]', say: 'Pale Lantern is the 4th Eternal awake. Its Gem lights the 4th Star.' };
+        if (pend() && pend().k === 'gemTo') return { t: '[data-woke="3"]', say: 'Pale Lantern is the 4th Sleeper awake. Its Gem lights the 4th Star.' };
         if (!sel().length) return { t: hand(L5.a.id), say: 'A Gem can take several cards. Tap the red 6.' };
         if (sel().length === 1) return { t: hand(sel()[0] === L5.a.id ? L5.b.id : L5.a.id), say: 'Now the other 6: two of the same number make a Pair.' };
         return { t: '[data-rec="pair"]', say: 'Tap "Pair".' };
@@ -110,6 +110,7 @@
   function tick() {
     var on = playing(); D.body.classList.toggle('edt', !!lesson());
     if (ringEl && (!on || !ringEl.isConnected)) { ringEl.classList.remove('edt-ring'); ringEl = null; }
+    if (on && U.busy) { if (ringEl) ringEl.classList.remove('edt-ring'); ringEl = null; on = false; }   // the last tap is still playing out
     if (!on) { if (tip) tip.style.display = 'none'; return; }
     if (Date.now() - (EDJ.armed || 0) < 3000) { var xb = [].filter.call(D.querySelectorAll('.gxst-ib'), function (b) { return b.textContent === '×'; })[0]; if (xb) { place(xb, 'Leave this lesson? Tap × again.'); return; } }
     var st = lesson().step(), el = st && st.t && $(st.t);
@@ -195,14 +196,14 @@
     var np = U.players || 4, tables = owned('table'), backs = owned('cardback');
     var learn = '<button type="button" class="edj-b ' + (learned ? 'sec' : 'pri') + '" data-go="learn">' + (learned ? 'Lessons' : 'Learn to play') + '<small>5 short guided lessons</small></button>';
     var jour = '<button type="button" class="edj-b ' + (learned ? 'pri' : 'sec') + '" data-go="journey">Journey<small>9 nights, each harder, with rewards</small></button>';
-    TT.innerHTML = '<div class="edj-in"><div class="edj-fan" aria-hidden="true"><i class="c1">4</i><i class="c2">7</i><i class="c3">9</i></div>' +
-      '<h1>Eternal Decks</h1><p class="edj-tag">Wake the sleepers together. A cooperative card game.</p>' +
+    TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [N(4, 'blue'), N(7, 'red'), N(9, 'yellow')].map(function (c) { return U.cardHTML(c, 0, 0, 84, 116, { cls: 'fan' }).replace('data-cid', 'data-z'); }).join('') + '</div>' +
+      '<h1>Nine Sleepers</h1><p class="edj-tag">Wake them together. A cooperative card game.</p></div><div class="edj-go">' +
       (learned ? jour + learn : learn + jour) +
       '<div class="edj-row"><span>Quick game</span>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], np) + '<button type="button" class="edj-b sec small" data-go="quick">Play</button></div>' +
       (cont ? '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="continue">Continue the game in progress</button></div>' : '') +
       (tables.length > 1 ? '<div class="edj-row"><span>Table</span>' + seg('felt', tables.map(function (k) { return [k, REWARD.table[k] || k]; }), D.body.dataset.felt) + '</div>' : '') +
       (backs.length > 1 ? '<div class="edj-row"><span>Card back</span>' + seg('back', backs.map(function (k) { return [k, REWARD.cardback[k] || k]; }), D.body.dataset.back) + '</div>' : '') +
-      '</div>';
+      '</div></div>';
     TT.style.display = 'grid'; EDJ.title = true; D.body.classList.add('edj-on');
   }
   function hideTitle() { if (TT) TT.style.display = 'none'; EDJ.title = false; U.noAI = false; D.body.classList.remove('edj-on'); }

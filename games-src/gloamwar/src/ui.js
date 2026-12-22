@@ -9,7 +9,7 @@ function ico(name, fill, size) { return '<svg viewBox="0 0 512 512" width="' + (
 var FACE_ICON = { C: 'char', A: 'army', M: 'muster', X: 'helm', E: 'raven', W: 'will', Y: 'eye' };
 // each die reads at a glance: a coloured icon + one word in our own words, and a one-line tip the first time that face is tapped
 var FACE_WORD = NAMES.dice;   // Envoy, March, Levy, Legion, Decree, Any, Watch
-var FACE_INK = { C: '#8a5a00', A: '#a3261c', M: '#2f6b2a', X: '#1f5a7a', E: '#5b3a8a', W: '#1d4fb8', Y: '#9a2117' };
+var FACE_INK = { C: '#1d2f5a', A: '#1d2f5a', M: '#1d2f5a', X: '#1d2f5a', E: '#1d2f5a', W: '#1d2f5a', Y: '#1d2f5a' };   // one ink: the symbol tells the faces apart, the die's body tells the side
 var FACE_TIP = { C: 'Envoy die: walk the Relic or move your heroes.', A: 'March die: move armies or attack.', M: 'Levy die: wake a nation for war or raise troops.',
   X: 'Legion die: rally OR march, your choice.', E: 'Decree die: draw or play an event card.', W: 'Any die: turn it into any face you need.', Y: 'Watch die: it goes to the Watch for the Relic.' };
 function faceTip(f) { var k = 'gw-tip-' + f, seen = false; try { seen = !!localStorage.getItem(k); localStorage.setItem(k, '1'); } catch (e) { } if (!seen && FACE_TIP[f]) toast(FACE_TIP[f]); }

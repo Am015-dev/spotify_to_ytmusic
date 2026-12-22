@@ -3,35 +3,35 @@
 const ST=()=>window.TBSTORY||{};
 const cast=id=>{const c=(window.CAMPAIGN&&window.CAMPAIGN.cast&&window.CAMPAIGN.cast[id])||{};return {name:(c.name||id||'').split(/[ ,]/).slice(0,2).join(' ').replace(/^Old /,'Old '),emoji:c.emoji||'',color:c.color||'#8e5bb5'}};
 const css=document.createElement('style');css.textContent=`
-#tbturn{grid-area:tb;display:flex;align-items:center;gap:10px;height:72px;box-sizing:border-box;overflow:hidden;padding:6px 12px;background:#1a1024;border-bottom:1px solid rgba(232,200,120,.35);z-index:3;cursor:default}
+#tbturn{grid-area:tb;display:flex;align-items:center;gap:10px;height:72px;box-sizing:border-box;overflow:hidden;padding:6px 12px;background:#2a1712;border-bottom:1px solid rgba(232,200,120,.35);z-index:3;cursor:default}
 #tbturn[hidden]{display:none!important}
 body.in-start #pc,body.in-start #ppop,body.in-start #tbturn{visibility:hidden!important}
-#tbturn .tbt-chip{flex:0 0 auto;font:700 14px/1.1 Cinzel,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:8px;background:#f0c860;color:#2a1a05;border:2px solid #f0c860;max-width:132px;text-align:center}
-#tbturn .tbt-chip.rv{background:#1a1024;color:#fff;border-color:var(--c,#c0392b)}
-#tbturn .tbt-chip.wt{background:#2a2036;color:#f6ecd2;border-color:#8a7aa0}
-#tbturn .tbt-line{flex:1 1 auto;min-width:0;max-height:60px;overflow:hidden;color:#f8efd6;font:600 16px/1.25 'EB Garamond',Georgia,serif}
+#tbturn .tbt-chip{flex:0 0 auto;font-weight:700;font-size:15px;line-height:1.1;padding:7px 10px;border-radius:8px;background:#f0c860;color:#2a1a05;border:2px solid #f0c860;max-width:132px;text-align:center}
+#tbturn .tbt-chip.rv{background:var(--c,#7c1b2c);color:#fff;border-color:#fff3c4}
+#tbturn .tbt-chip.wt{background:#4a3020;color:#f6ecd2;border-color:#b98a3a}
+#tbturn .tbt-line{flex:1 1 auto;min-width:0;max-height:60px;overflow:hidden;color:#f8efd6;font-weight:600;font-size:17px;line-height:1.25}
 #tbturn .tbt-line.sm{font-size:14px;line-height:1.2}
 #tbturn .tbt-line.xs{font-size:14px;line-height:1.12;max-height:64px}
 /* F14: a long line on a short phone gets the room: the chip wraps to two short lines and the Goal button narrows (all text stays 14 px) */
 @media (max-height:620px){html:not(.bf-w) body #tbturn.tbxs{gap:6px;padding-left:8px;padding-right:8px}html:not(.bf-w) body #tbturn.tbxs .tbt-chip{max-width:60px;white-space:normal;line-height:1;padding:1px 5px;letter-spacing:0}html:not(.bf-w) body #tbturn.tbxs .tbt-line.xs{line-height:1.1;max-height:52px;letter-spacing:-.01em}html:not(.bf-w) body #tbturn.tbxs .tbt-goal{min-width:46px;padding:0 4px}}
 html.bf-w #tbturn{height:auto;min-height:72px}
 @media (max-height:620px){html:not(.bf-w) #tbturn{height:58px;padding:3px 8px}#tbturn .tbt-line{max-height:42px;font-size:15px;line-height:1.2}#tbturn .tbt-line.sm{font-size:14px;line-height:1.2}#tbturn .tbt-line.xs{max-height:52px;font-size:14px;line-height:1.1;letter-spacing:-.01em}#tbturn .tbt-chip{padding:5px 8px}}
-#tbturn .tbt-skip2{flex:0 0 auto;min-height:44px;min-width:52px;padding:0 7px;border-radius:8px;border:2px solid #8a7aa0;background:rgba(255,255,255,.08);color:#f6ecd2;font:700 14px Cinzel,Georgia,serif;cursor:pointer}
+#tbturn .tbt-skip2{flex:0 0 auto;min-height:44px;min-width:52px;padding:0 7px;border-radius:8px;border:2px solid #b98a3a;background:rgba(255,255,255,.08);color:#f6ecd2;font-weight:700;font-size:15px;cursor:pointer}
 #tbturn .tbt-line{max-height:none}
 #tbturn .tbt-term{display:inline-block;box-sizing:border-box;min-height:44px;min-width:44px;padding:13px 7px;margin:-13px -7px;text-align:center;vertical-align:baseline;line-height:inherit;border:0;background:none;color:inherit;font:inherit;text-decoration:underline dotted #f0c860 2px;text-underline-offset:3px;cursor:help}
 #tbturn .tbt-term:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:3px}
 #tbturn .tbt-info{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid #f0c860;background:transparent;color:#f0c860;font:700 italic 18px Georgia,serif}
 #tbturn .tbt-goal{flex:0 0 auto;min-height:44px;min-width:56px;padding:0 10px;border-radius:8px;border:2px solid #f0c860;background:transparent;color:#f0c860;font:700 14px Cinzel,Georgia,serif}
-#tbgoal{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:rgba(10,6,14,.82);padding:16px}
-#tbgoal .gc{max-width:420px;width:100%;background:#24152f;border:2px solid #f0c860;border-radius:14px;padding:22px 20px 18px;color:#f8efd6;font:500 17px/1.4 'EB Garamond',Georgia,serif;box-shadow:0 12px 40px rgba(0,0,0,.6)}
-#tbgoal .win{margin:0 0 16px;font:700 24px/1.25 'EB Garamond',Georgia,serif;color:#fff;text-wrap:balance}
+#tbgoal{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:rgba(16,8,4,.8);padding:16px}
+#tbgoal .gc{box-sizing:border-box;max-width:420px;width:100%;background:#2a1712;border:2px solid #f0c860;border-radius:14px;padding:22px 20px 18px;color:#f8efd6;font-weight:500;font-size:17px;line-height:1.4;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#tbgoal .win{margin:0 0 16px;font-weight:700;font-size:24px;line-height:1.25;color:#fff;text-wrap:balance}
 #tbgoal ul{margin:0 0 18px;padding:0;list-style:none}#tbgoal li{position:relative;padding:0 0 10px 32px}
 #tbgoal li b{position:absolute;left:6px;top:8px;width:10px;height:10px;background:#f0c860;transform:rotate(45deg)}
-#tbgoal button{width:100%;min-height:52px;border-radius:10px;border:0;background:#f0c860;color:#2a1a05;font:700 18px Cinzel,Georgia,serif;cursor:pointer}
+#tbgoal button{width:100%;min-height:52px;border-radius:10px;border:0;background:#f0c860;color:#2a1a05;font-weight:700;font-size:18px;cursor:pointer}
 #tbgoal button:focus-visible,#tbturn button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#tbgoal .gc{animation:tbgin .3s ease-out}@keyframes tbgin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}
 #tbturn .tbt-face{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--c,#8e5bb5);border:2px solid #f0c860}
-#tbturn .tbt-skip{flex:0 0 auto;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #8a7aa0;background:transparent;color:#f6ecd2;font:700 14px 'EB Garamond',Georgia,serif}
+#tbturn .tbt-skip{flex:0 0 auto;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #b98a3a;background:transparent;color:#f6ecd2;font:700 14px 'EB Garamond',Georgia,serif}
 #tbturn.voice{background:#2a1838}
 #tbturn.pulse .tbt-chip{animation:tbtp .45s ease-out}
 @keyframes tbtp{0%{transform:scale(.8);opacity:.3}100%{transform:scale(1);opacity:1}}
@@ -47,7 +47,7 @@ let el=null;const strip=()=>{if(el&&el.isConnected)return el;const rv=document.g
 function skipTut(){try{GXT.markDone('thornbound')}catch(e){}const pro=UI.coachPro;UI.coachOn=0;clearVoice();tutLeave();if(pro&&typeof GXC!=='undefined'){showStart();GXC.open()}else{UI.sv='setup';UI.cfgOpen=false;showStart();renderStart()}}
 function speedUp(){if(!G||G.over)return;if(window.tbTapAhead)window.tbTapAhead()}
 // read time (owner, 20 Nov 2026): one rival step shows ~1.2-1.5 s, then the next one starts by itself; a tap on Skip plays the rest of the rivals' turn at once
-const readMs=t=>{const w=String(t||'').trim().split(/\s+/).filter(Boolean).length;return Math.min(1500,900+40*w)/Math.max(1,Math.min(UI.speed||1,4))/(UI.cfg&&UI.cfg.tutorial?3:1)/(UI.rush?3:1)};   // F16: one rival step reads in about 1.2-1.5 s (was up to 3 s); 'Skip all' plays the rest 3x faster
+const readMs=t=>{const w=String(t||'').trim().split(/\s+/).filter(Boolean).length;return Math.min(2600,1300+80*w)/Math.max(1,Math.min(UI.speed||1,4))/(UI.rush?3:1)};   // one step stays up 1.4 to 2.6 s by its length; 'Skip' plays the rest 3x faster
 window.tbReadMs=readMs;
 const poss=n=>String(n)+(/s$/i.test(n)?'\u2019':'\u2019s');
 const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -62,14 +62,15 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
   let html='',cls='',key='';
   if(vNow){const c=cast(vNow.who);key='v'+vNow.text;cls='voice';e.style.setProperty('--c',c.color);html='<span class="tbt-face" aria-hidden="true">'+esc2(c.emoji)+'</span><span class="tbt-line"><span class="sr">'+esc2(c.name)+': </span>'+esc2(vNow.text)+'</span>'}
   else if(false){const s=UI._tbCap.s;key='c'+UI._tbCap.t;e.style.setProperty('--c',fcol(s));html='<span class="tbt-chip rv">'+esc2(poss(shortName(s)))+' turn</span><span class="tbt-line">'+esc2(UI._tbCap.t)+'</span>'}
-  else if(UI.card&&UI.card.kind!=='pass'){const cm=cardMsg(UI.card);key='card'+cm.t;const hold=typeof tutHold==='function'&&tutHold(UI.card);const cs=(cm.s!=null&&cm.s>=0&&G.pl[cm.s])?cm.s:null;if(cs!=null)e.style.setProperty('--c',fcol(cs));const lab=hold?'Look':cs!=null?shortName(cs):(UI.card.kind==='event'?({bids:'Bids',clash:'Clash',summary:'Round'}[UI.card.ev.t]||'Update'):'News');
+  else if(UI.card&&UI.card.kind!=='pass'){const cm=cardMsg(UI.card);key='card'+cm.t;const hold=typeof tutHold==='function'&&tutHold(UI.card);const cs=(cm.s!=null&&cm.s>=0&&G.pl[cm.s])?cm.s:null;if(cs!=null)e.style.setProperty('--c',fcol(cs));const lab=hold?'Look':cs!=null?(cs===vs()?'You':shortName(cs)):UI.card.kind==='event'?({bids:'Bids',clash:'Clash',summary:'Round'}[UI.card.ev.t]||'Update'):UI.card.lab||'Clash';
     html='<span class="tbt-chip '+(cs!=null?'rv':'wt')+'">'+esc2(lab)+'</span><span class="tbt-line">'+jargon(esc2(cm.t))+'</span>'+(hold?'':'<button class="tbt-skip2" data-tbskip type="button" aria-label="Skip the rest of the rivals\u2019 turn">Skip</button>')}
   else if(G.over){key='over';html='<span class="tbt-chip">Game over</span><span class="tbt-line">The last round is done.</span>'}
   else if(G.q){const s=viewSeatForQ();
     if(s!=null){const k=G.q.kind;const ask=(ST().ask||{});const mph=(k==='menu'||G.q.t==='menu')?menuPhase(G.q):'';key='me'+k+(G.q.t||'')+mph+(UI.autCard!=null?'c':'');const line=mph?(UI.autCard!=null&&ask.menuAutumnCard?ask.menuAutumnCard:(ask['menu'+mph]||ask.menu)):ask[k];
-      const t=line||(typeof promptText==='function'?(t0=>'Now: '+t0.charAt(0).toLowerCase()+t0.slice(1).replace(/[.!?…]+$/,'')+', then play on.')(String(promptText(G.q,s)).trim()):'Now: make your move, then play on.');html='<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(t)))+'</span>';
+      const t=line||(typeof promptText==='function'?(t0=>t0.replace(/[.!?…]+$/,'')+'.')(String(promptText(G.q,s)).trim()):'Make your move.');html='<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(t)))+'</span>';
       if(UI.hand!=null&&typeof cardLine==='function'){try{const ci=cinfo(UI.hand);key+='h'+UI.hand;html='<span class="tbt-chip">'+esc2(ci.strength)+'</span><span class="tbt-line"><b>'+esc2(ci.name)+'</b>: '+esc2(((l0,l1)=>eight(l1,Math.max(3,8-ci.name.split(/\s+/).length)))(0,one(cardLine(UI.hand))))+'</span><button class="tbt-info" data-tbinfo="'+UI.hand+'" type="button" aria-label="Full text of '+esc2(ci.name)+'">i</button>'}catch(x){}}}
-    else{const w=whoActs();const a=w.ai[0];if(a!=null){key='ai'+a;e.style.setProperty('--c',fcol(a));const cp=UI._tbCap&&UI._tbCapT&&Date.now()-UI._tbCapT<5000?UI._tbCap:null;const cs=cp?cp.s:a;key='ai'+a+(cp?cp.t:'');e.style.setProperty('--c',fcol(cs));html='<span class="tbt-chip rv">'+esc2(poss(shortName(cs)))+' turn</span><span class="tbt-line">'+(cp?esc2(eight(one(shortT(cp.t)))):esc2(shortName(a))+' is thinking\u2026')+'</span><button class="tbt-skip2" data-tbskip type="button" aria-label="Skip the rivals\u2019 turn">Skip</button>'}
+    else{const w=whoActs();const a=w.ai[0];if(a!=null){if(UI._aiAt!==G.logN){UI._aiAt=G.logN;UI._aiT=Date.now();setTimeout(paint,600)}if(e.dataset.key&&Date.now()-UI._aiT<550)return;
+      key='ai'+a;e.style.setProperty('--c',fcol(a));html='<span class="tbt-chip rv">'+esc2(shortName(a))+'</span><span class="tbt-line">'+esc2(shortName(a))+' is thinking\u2026</span><button class="tbt-skip2" data-tbskip type="button" aria-label="Skip the rest of the rivals\u2019 turn">Skip</button>'}
       else{key='w';html='<span class="tbt-chip wt">Wait</span><span class="tbt-line">Waiting for the other players.</span>'}}}
   if(!G.over&&!coachOn()&&UI.hand==null&&!/tbt-skip2/.test(html))html+='<button class="tbt-goal" data-tbgoal type="button" aria-label="Show the goal">Goal</button>';
   if(coachOn()&&!G.over)html+='<button class="tbt-skip" data-gxt-skip type="button" aria-label="Skip tutorial">Skip tutorial</button>';
@@ -88,10 +89,14 @@ const eight=(t,N)=>{N=N||8;t=String(t||'').trim();const wc=x=>x.replace(/[^a-zA-
   if(wc(t)<=N)return t;t=t.replace(/ from the Great Road/,'').replace(/ the Tactic /,' Tactic ').replace(/\s*\([^()]*\)/g,'');if(wc(t)<=N)return t;
   const w=t.split(/\s+/);let k=w.length-1;while(k>3&&wc(w.slice(0,k).join(' '))>N)k--;
   for(let j=k;j>=3;j--){if(/^(to|into|from|in|on|at|with|for|and|or|then|while|but|so|because|after|before|of|by)$/i.test(w[j])||/[.!?,;:]$/.test(w[j-1]))return w.slice(0,j).join(' ').replace(/[,;:]$/,'')+(/[.!?]$/.test(w[j-1])?'':'.')}
-  return w.slice(0,k).join(' ').replace(/[,;:]$/,'')+'.'};window.tbEight=eight;   // a step is told in its first sentence (the log has the rest)
-function cardMsg(c){try{if(c.kind==='news'&&c.items&&c.items.length){if(c.items.every(infK)){const il=infLine(c.items);if(il)return {t:eight(il),s:c.big?null:c.items[0].s}}
-    const s0=c.items[0].s;const it=c.items.filter((x,i)=>i===0||x.s!==s0).slice(0,1).map(x=>eight(infK(x)?(infLine([x])||one(plain(x.text))):one(plain(x.text)))).join(' ');return {t:it,s:c.items[0].s}}
-  if(c.kind==='event'){const e=c.ev;if(e.t==='bids')return {t:'Bids flip. The highest bid picks first.',s:null};if(e.t==='clash')return {t:UI._clashLine||('The Clash in '+REG[e.r]),s:null};if(e.t==='summary')return {t:e.last?'The last round is over.':'Round '+e.round+' is over.',s:null}}}catch(x){}
+  return w.slice(0,k).join(' ').replace(/[,;:]$/,'')+'.'};window.tbEight=eight;
+// the chip already names the seat: the line starts with what happened
+const noName=(t,s)=>{if(s==null)return t;const f=DD.FNAME&&DD.FNAME[G.pl[s].fac];const n=[s===vs()?'You':sideName(s),f,shortName(s),G.pl[s].name].find(x=>x&&t.indexOf(x+' ')===0);if(!n)return t;t=t.slice(n.length+1);return /^[+\u2212]/.test(t)?t.replace(/^([+\u2212]\d+):/,'$1 Influence:'):t.charAt(0).toUpperCase()+t.slice(1)};   // a step is told in its first sentence (the log has the rest)
+const bidsLine=e=>{const me=vs(),b=e.bids.slice().sort((x,y)=>y.str-x.str||e.order.indexOf(x.seat)-e.order.indexOf(y.seat)),n=x=>x.seat===me?'you':sideName(x.seat),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);if(!b.length)return 'Nobody bid.';
+  return cap(n(b[0]))+(b[0].seat===me?' pick':' picks')+' first with '+b[0].str+'.'};
+function cardMsg(c){try{if(c.kind==='news'&&c.items&&c.items.length){if(c.items.every(infK)){const il=infLine(c.items);if(il)return {t:eight(noName(il,c.items[0].s)),s:c.items[0].s}}
+    const s0=c.items[0].s;const it=c.items.slice(0,1).map(x=>eight(noName(infK(x)?(infLine([x])||one(plain(x.text))):one(plain(x.text)),x.s))).join(' ');return {t:it,s:c.items[0].s}}
+  if(c.kind==='event'){const e=c.ev;if(e.t==='bids')return {t:c.done?bidsLine(e):'Bids flip. The highest bid picks first.',s:null};if(e.t==='clash')return {t:UI._clashLine||('Fight for '+REG[e.r].replace(/^The /,'')+'. Highest total wins.'),s:null};if(e.t==='summary')return {t:e.last?'The last round is over.':'Round '+e.round+' is over.',s:null}}}catch(x){}
   return {t:'Tap anywhere to go on.',s:null}}
 // one line per game word, shown when the word is tapped (the first time it appears in a game)
 const JARGON={clash:['Clash','The fight in one region. Highest total Strength wins.'],herald:['Herald','Your envoy. Win its region to score its location, plus 1.'],
@@ -102,16 +107,6 @@ const JARGON={clash:['Clash','The fight in one region. Highest total Strength wi
   active:['Active','A card of yours that is face up on the map this round.']};
 const JRE=/\b(Clash(?:es)?|Heralds?|Govern|Councils?|Lore|Journey|Bond|Tactics?|Active|(?:Kingdom\u2019s |Kingdom's )?Favour)\b/g;
 function jkey(w){w=w.toLowerCase();if(w==='bond')return 'pledges';for(const k of ['clash','herald','govern','council','lore','journey','pledges','tactic','active'])if(w.indexOf(k)===0)return k;return 'favour'}
-// the first time a game word shows up anywhere in the strip or the action row, its one plain line pops up for a few seconds (never blocks a tap; remembered)
-(function(){let seen={};try{seen=JSON.parse(localStorage.getItem('tb_terms')||'{}')||{}}catch(e){}
-  const st=document.createElement('style');st.textContent='#tbterm{position:fixed;left:50%;width:max-content;transform:translateX(-50%);z-index:58;max-width:min(92vw,520px);box-sizing:border-box;padding:9px 14px;border-radius:10px;background:rgba(20,12,26,.96);border:2px solid #f0c860;color:#fff3c4;font:600 15px/1.3 system-ui,sans-serif;pointer-events:none;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.6)}#tbterm[hidden]{display:none}#tbterm b{color:#f0c860}';document.head.appendChild(st);
-  const RE=[['lore',/\bLore\b/],['journey',/\bJourney\b/],['pledges',/\bBond\b/],['tactic',/\bTactics?\b/],['active',/\bActive\b/],['govern',/\bGovern\b/],['council',/\bCouncils?\b/],['herald',/\bHeralds?\b/],['clash',/\bClash(es)?\b/],['favour',/\bFavour\b/]];
-  let el=null,until=0,t=0;const busy=()=>{try{return !G||!UI.started||G.over||UI.pop||(typeof GXT!=='undefined'&&GXT.active&&GXT.active())||(typeof GXCOACH!=='undefined'&&GXCOACH.running)||document.querySelector('#tbgoal,.gxh-bub.on,#start:not([hidden])')}catch(e){return true}};
-  const scan=()=>{if(busy()||Date.now()<until)return;const root=document.querySelector('#tbturn'),act=document.querySelector('#act');const txt=((root&&!root.hidden?root.textContent:'')+' '+(act?act.textContent:''));
-    for(const [k,re] of RE){if(seen[k]||!re.test(txt))continue;seen[k]=1;try{localStorage.setItem('tb_terms',JSON.stringify(seen))}catch(e){}
-      const j=JARGON[k];if(!j)continue;if(!el){el=document.createElement('div');el.id='tbterm';el.setAttribute('data-help','');el.setAttribute('role','status');document.body.appendChild(el)}
-      el.innerHTML='<b>'+esc2(j[0])+':</b> '+esc2(j[1]);el.hidden=false;const rb=root&&root.getBoundingClientRect();el.style.top=Math.round((rb&&rb.bottom||60)+6)+'px';until=Date.now()+6200;clearTimeout(t);t=setTimeout(()=>{if(el)el.hidden=true},6000);break}};
-  setInterval(scan,600);window.tbTermsSeen=()=>seen;window.tbTermsReset=()=>{seen={};try{localStorage.removeItem('tb_terms')}catch(e){}}})();
 function jargon(h){UI._jg=UI._jg||{};if(UI._jgG!==G){UI._jgG=G;UI._jg={}}const used={};
   return h.replace(JRE,w=>{const k=jkey(w);if(used[k]||(UI._jg[k]&&UI._jg[k]!==UI._jgKey))return w;used[k]=1;if(!UI._jg[k])UI._jg[k]=UI._jgKey;return '<button type="button" class="tbt-term" data-tbterm="'+k+'">'+w+'</button>'})}
 function showTerm(k){const j=JARGON[k],el=document.getElementById('gdef');if(!j||!el)return;el.innerHTML='<p><b>'+esc2(j[0])+'</b>: '+esc2(j[1])+'</p><button class="pp-x" data-a="gclose" aria-label="Close">'+(typeof ico==='function'?ico('x'):'x')+'</button>';el.hidden=false;el.setAttribute('role','dialog');try{sfx('tap')}catch(x){}}

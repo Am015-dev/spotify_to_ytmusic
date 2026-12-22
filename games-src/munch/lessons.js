@@ -128,7 +128,7 @@
       setup: function () { return stage({ live: 1, seed: 77, go: function () { lvl(0, 8); lvl(1, 2); lvl(2, 2); wear(0, 'stompy'); wear(0, 'bucket'); wear(0, 'swash'); wear(0, 'blazing'); give(0, 'fizz'); give(0, 'cizzy'); G.setupI = 99; } }); },
       success: function () { return !!G.winner && G.winner === 'P1'; },
       fail: function () { return G.winner && G.winner !== 'P1' ? 'A rival reached level 10 first. Kick doors, beat monsters, keep your potions.' : false; },
-      hints: ['Kick the door. Fight what you can beat, run from what you cannot.', 'You need a monster kill to reach level 10: level cards stop at 9.'],
+      hints: ['You need a monster kill to reach level 10: level cards stop at 9.', { say: 'Kick the door. Fight what you can beat, run from what you cannot.', target: q1('.bfdoor', '.trk .goal') }],
       debrief: 'Level 10 from a monster kill: you won the dungeon.' }
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
