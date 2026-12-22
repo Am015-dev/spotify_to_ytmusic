@@ -347,7 +347,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Night Screecher: a Predator animal from Oceania, size 1",
+"shows": "Night Leafnose: a Predator animal from Oceania, size 1",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -823,7 +823,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Crimson Leg Douc: a Primate animal from Asia, size 4",
+"shows": "Whitehand Gibbon: a Primate animal from Asia, size 4",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -837,7 +837,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Spectacled Langur: a Primate animal from Asia, size 2",
+"shows": "Crested Leaf Langur: a Primate animal from Asia, size 2",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -851,7 +851,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Big-eye Tarsier: a Primate animal from Asia, size 1",
+"shows": "Slim Night Loris: a Primate animal from Asia, size 1",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -977,7 +977,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Emerald Mamba: a Reptile animal from Africa, size 2",
+"shows": "Emerald Tree Snake: a Reptile animal from Africa, size 2",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -1285,7 +1285,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Desert Taipan: a Reptile animal from Oceania, size 2",
+"shows": "Desert Death Adder: a Reptile animal from Oceania, size 2",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -1677,7 +1677,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Woolly Ewe: a Farm friend animal from anywhere, size 1",
+"shows": "Blackface Ewe: a Farm friend animal from anywhere, size 1",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -1719,7 +1719,7 @@
 "transparent": false,
 "fit": "cover",
 "pos": "50% 40%",
-"shows": "Lop Rabbit: a Farm friend animal from anywhere, size 1",
+"shows": "Burrow Rabbit: a Farm friend animal from anywhere, size 1",
 "where": "animal card art; the round animal token that lives in its enclosure on the zoo map",
 "present": true
 },
@@ -3945,7 +3945,7 @@
 "transparent": true,
 "fit": "contain",
 "pos": "50% 50%",
-"shows": "appeal star icon (HUD)",
+"shows": "appeal star icon (spare: the HUD uses hud-appeal)",
 "where": "small icon on cards and in the HUD",
 "present": true
 },
@@ -3959,7 +3959,7 @@
 "transparent": true,
 "fit": "contain",
 "pos": "50% 50%",
-"shows": "conservation leaf icon (HUD)",
+"shows": "conservation leaf icon (spare: the HUD uses hud-cons)",
 "where": "small icon on cards and in the HUD",
 "present": true
 },
@@ -3987,7 +3987,7 @@
 "transparent": true,
 "fit": "contain",
 "pos": "50% 50%",
-"shows": "money coin icon (HUD)",
+"shows": "money coin icon (spare: the HUD uses hud-money)",
 "where": "small icon on cards and in the HUD",
 "present": true
 },

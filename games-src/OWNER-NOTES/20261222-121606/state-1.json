@@ -1,0 +1,1005 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/shipwreck-isle/?dev=1",
+ "scn": null,
+ "build": "05450aeafbabad9cc726e95a5617ec1e",
+ "t": "2026-12-22T12:15:14.495Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "plan",
+   "round": 3,
+   "rounds": 12,
+   "first": 0,
+   "seed": 1387487725,
+   "over": false,
+   "scen": "settlers",
+   "placed": [
+    "c0_0",
+    "c0_1",
+    "fri"
+   ],
+   "pending": null,
+   "lastLog": [
+    {
+     "t": "Production: +1 food, +1 wood.",
+     "r": 1,
+     "c": "",
+     "i": 5
+    },
+    {
+     "t": "Carpenter gains 1 determination.",
+     "r": 1,
+     "c": "good",
+     "i": 4
+    },
+    {
+     "t": "Morale +1 (now +1).",
+     "r": 1,
+     "c": "good",
+     "i": 3
+    },
+    {
+     "t": "— Round 1 of 12 —",
+     "r": 1,
+     "c": "round",
+     "i": 2
+    },
+    {
+     "t": "Shipwrecked! Carpenter and Friday (with the dog) wash up on the beach. Scenario: Settlers.",
+     "r": 1,
+     "c": "big",
+     "i": 1
+    }
+   ]
+  },
+  "G": {
+   "v": 1,
+   "rng": 534373139308,
+   "seed": 1387487725,
+   "scen": "settlers",
+   "round": 3,
+   "rounds": 12,
+   "phase": "plan",
+   "first": 0,
+   "log": [
+    {
+     "t": "Plan the day: place every pawn on an action.",
+     "r": 3,
+     "c": "step",
+     "i": 56
+    },
+    {
+     "t": "Production: +1 food, +1 wood.",
+     "r": 3,
+     "c": "",
+     "i": 55
+    },
+    {
+     "t": "Carpenter gains 1 determination.",
+     "r": 3,
+     "c": "good",
+     "i": 54
+    },
+    {
+     "t": "Morale +1 (now +1).",
+     "r": 3,
+     "c": "good",
+     "i": 53
+    },
+    {
+     "t": "Carpenter takes 1 wound (no palisade left).",
+     "r": 3,
+     "c": "bad",
+     "i": 52
+    },
+    {
+     "t": "Morale -1 (now 0) from a wound.",
+     "r": 3,
+     "c": "bad",
+     "i": 51
+    },
+    {
+     "t": "A \"?\" marker goes on the gather action.",
+     "r": 3,
+     "c": "",
+     "i": 50
+    },
+    {
+     "t": "Event: Collapse at Camp.",
+     "r": 3,
+     "c": "big",
+     "i": 49
+    },
+    {
+     "t": "— Round 3 of 12 —",
+     "r": 3,
+     "c": "round",
+     "i": 48
+    },
+    {
+     "t": "Carpenter takes 1 wound (sleeping in the open).",
+     "r": 2,
+     "c": "bad",
+     "i": 47
+    },
+    {
+     "t": "No shelter: everyone sleeps in the open.",
+     "r": 2,
+     "c": "bad",
+     "i": 46
+    },
+    {
+     "t": "Everyone eats (1 food).",
+     "r": 2,
+     "c": "",
+     "i": 45
+    },
+    {
+     "t": "-1 food.",
+     "r": 2,
+     "c": "",
+     "i": 44
+    },
+    {
+     "t": "Night falls.",
+     "r": 2,
+     "c": "step",
+     "i": 43
+    },
+    {
+     "t": "Weather: calm.",
+     "r": 2,
+     "c": "",
+     "i": 42
+    },
+    {
+     "t": "The day’s haul reaches camp: +1 food, +1 dry food, +1 wood.",
+     "r": 2,
+     "c": "good",
+     "i": 41
+    },
+    {
+     "t": "+1 wood (arrives after the actions).",
+     "r": 2,
+     "c": "good",
+     "i": 40
+    },
+    {
+     "t": "Carpenter gathers 1 wood.",
+     "r": 2,
+     "c": "good",
+     "i": 39
+    },
+    {
+     "t": "Carpenter takes 1 wound (a mishap).",
+     "r": 2,
+     "c": "bad",
+     "i": 38
+    },
+    {
+     "t": "Carpenter rolls for gather wood at place 7 (mountains): a wound, success, no adventure.",
+     "r": 2,
+     "c": "",
+     "i": 37
+    },
+    {
+     "t": "+1 dry food (arrives after the actions).",
+     "r": 2,
+     "c": "good",
+     "i": 36
+    },
+    {
+     "t": "+1 food (arrives after the actions).",
+     "r": 2,
+     "c": "good",
+     "i": 35
+    },
+    {
+     "t": "Carpenter deals with Crates on the Tide: Wade Out for the Crates.",
+     "r": 2,
+     "c": "good",
+     "i": 34
+    },
+    {
+     "t": "The castaways set off.",
+     "r": 2,
+     "c": "step",
+     "i": 33
+    },
+    {
+     "t": "Plan the day: place every pawn on an action.",
+     "r": 2,
+     "c": "step",
+     "i": 32
+    },
+    {
+     "t": "Production: +0 food, +0 wood.",
+     "r": 2,
+     "c": "",
+     "i": 31
+    },
+    {
+     "t": "Carpenter gains 1 determination.",
+     "r": 2,
+     "c": "good",
+     "i": 30
+    },
+    {
+     "t": "Morale +1 (now +1).",
+     "r": 2,
+     "c": "good",
+     "i": 29
+    },
+    {
+     "t": "Morale -1 (now 0).",
+     "r": 2,
+     "c": "bad",
+     "i": 28
+    },
+    {
+     "t": "Bad crops: production is halved this round.",
+     "r": 2,
+     "c": "bad",
+     "i": 27
+    },
+    {
+     "t": "A book event: the scenario’s own trouble strikes.",
+     "r": 2,
+     "c": "",
+     "i": 26
+    },
+    {
+     "t": "Event: Fallen Balloon.",
+     "r": 2,
+     "c": "big",
+     "i": 25
+    },
+    {
+     "t": "— Round 2 of 12 —",
+     "r": 2,
+     "c": "round",
+     "i": 24
+    },
+    {
+     "t": "Carpenter takes 1 wound (sleeping in the open).",
+     "r": 1,
+     "c": "bad",
+     "i": 23
+    },
+    {
+     "t": "No shelter: everyone sleeps in the open.",
+     "r": 1,
+     "c": "bad",
+     "i": 22
+    },
+    {
+     "t": "Everyone eats (1 food).",
+     "r": 1,
+     "c": "",
+     "i": 21
+    },
+    {
+     "t": "-1 food.",
+     "r": 1,
+     "c": "",
+     "i": 20
+    },
+    {
+     "t": "Night falls.",
+     "r": 1,
+     "c": "step",
+     "i": 19
+    },
+    {
+     "t": "Weather: calm.",
+     "r": 1,
+     "c": "",
+     "i": 18
+    },
+    {
+     "t": "Found: Thorn Bushes (usable after the actions).",
+     "r": 1,
+     "c": "good",
+     "i": 17
+    },
+    {
+     "t": "Found: Wild Vegetables (usable after the actions).",
+     "r": 1,
+     "c": "good",
+     "i": 16
+    },
+    {
+     "t": "Found: Old Tools (usable after the actions).",
+     "r": 1,
+     "c": "good",
+     "i": 15
+    },
+    {
+     "t": "Animal tracks: a new beast joins the hunting grounds.",
+     "r": 1,
+     "c": "",
+     "i": 14
+    },
+    {
+     "t": "First river found: new inventions may now be possible.",
+     "r": 1,
+     "c": "good",
+     "i": 13
+    },
+    {
+     "t": " New land at place 12: river with fish.",
+     "r": 1,
+     "c": "big",
+     "i": 12
+    },
+    {
+     "t": "Wasteland: this mountains is barren and counts as unexplored.",
+     "r": 1,
+     "c": "bad",
+     "i": 11
+    },
+    {
+     "t": "Found: Wild Goat (usable after the actions).",
+     "r": 1,
+     "c": "good",
+     "i": 10
+    },
+    {
+     "t": "First mountains found: new inventions may now be possible.",
+     "r": 1,
+     "c": "good",
+     "i": 9
+    },
+    {
+     "t": " New land at place 7: mountains with parrot and wood.",
+     "r": 1,
+     "c": "big",
+     "i": 8
+    },
+    {
+     "t": "The castaways set off.",
+     "r": 1,
+     "c": "step",
+     "i": 7
+    },
+    {
+     "t": "Plan the day: place every pawn on an action.",
+     "r": 1,
+     "c": "step",
+     "i": 6
+    },
+    {
+     "t": "Production: +1 food, +1 wood.",
+     "r": 1,
+     "c": "",
+     "i": 5
+    },
+    {
+     "t": "Carpenter gains 1 determination.",
+     "r": 1,
+     "c": "good",
+     "i": 4
+    },
+    {
+     "t": "Morale +1 (now +1).",
+     "r": 1,
+     "c": "good",
+     "i": 3
+    },
+    {
+     "t": "— Round 1 of 12 —",
+     "r": 1,
+     "c": "round",
+     "i": 2
+    },
+    {
+     "t": "Shipwrecked! Carpenter and Friday (with the dog) wash up on the beach. Scenario: Settlers.",
+     "r": 1,
+     "c": "big",
+     "i": 1
+    }
+   ],
+   "stk": [],
+   "q": null,
+   "over": null,
+   "chars": [
+    {
+     "i": 0,
+     "k": "carpenter",
+     "nm": "Carpenter",
+     "w": 4,
+     "det": 3,
+     "dead": false,
+     "used": {},
+     "sp": {},
+     "cov": [],
+     "human": true,
+     "lv": "normal",
+     "pawnMinus": 0,
+     "only": null,
+     "noSkills": false,
+     "out": null,
+     "rr": 0,
+     "rrNext": 0,
+     "pmNext": 0,
+     "rrNow": 0
+    }
+   ],
+   "fri": {
+    "w": 0,
+    "det": 0,
+    "dead": false
+   },
+   "dog": true,
+   "morale": 1,
+   "res": {
+    "food": 1,
+    "pfood": 1,
+    "wood": 3,
+    "fur": 0
+   },
+   "fut": {
+    "food": 0,
+    "pfood": 0,
+    "wood": 0,
+    "fur": 0
+   },
+   "camp": {
+    "pos": 7,
+    "shelter": false,
+    "roof": 0,
+    "pal": 0,
+    "moved": null
+   },
+   "weapon": 0,
+   "map": [
+    {
+     "id": 0,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 1,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 2,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 3,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 4,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 5,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 6,
+     "tile": 5,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false,
+     "waste": 1
+    },
+    {
+     "id": 7,
+     "tile": 8,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 8,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 9,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 10,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 11,
+     "tile": 3,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 12,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 13,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    },
+    {
+     "id": 14,
+     "tile": null,
+     "down": false,
+     "tok": {},
+     "exh": {},
+     "cov": false
+    }
+   ],
+   "tileDeck": [
+    7,
+    2,
+    6,
+    11,
+    4,
+    9,
+    1,
+    10
+   ],
+   "inv": {
+    "board": [
+     "bricks",
+     "dam",
+     "fire",
+     "knife",
+     "map",
+     "medicine",
+     "pot",
+     "rope",
+     "shovel",
+     "drums",
+     "bed",
+     "bow",
+     "corral",
+     "cellar",
+     "pit",
+     "moat",
+     "sack",
+     "diary"
+    ],
+    "deck": [
+     "furnace",
+     "shield",
+     "belts",
+     "basket",
+     "wall",
+     "sling",
+     "lantern",
+     "raft"
+    ],
+    "built": {},
+    "pending": [],
+    "marked": {}
+   },
+   "items": [
+    {
+     "k": "bible",
+     "uses": 2
+    },
+    {
+     "k": "bottle",
+     "uses": 2
+    }
+   ],
+   "kept": {},
+   "xp": [],
+   "pawnsOff": {},
+   "ev": {
+    "deck": [
+     "burstdam",
+     "twist",
+     "swollen",
+     "rockfall",
+     "hopeless",
+     "feeble",
+     "nearby",
+     "strikes",
+     "voyage",
+     "mudslide"
+    ],
+    "threat": [
+     "balloon",
+     "campcollapse"
+    ],
+    "wait": null,
+    "disc": [
+     "crates"
+    ]
+   },
+   "adv": {
+    "build": [
+     "b_hard",
+     "b_howl",
+     "b_laborious",
+     "b_tool",
+     "b_lever",
+     "b_dangerous",
+     "b_hurry",
+     "b_nasty",
+     "b_hungry",
+     "b_wind",
+     "b_cuthead",
+     "b_savings",
+     "b_nohope",
+     "b_fear",
+     "b_inspect",
+     "b_bigger",
+     "b_weak",
+     "b_sting",
+     "b_monkey",
+     "b_tired",
+     "b_visit",
+     "b_darkclouds",
+     "b_slip",
+     "b_campbeast",
+     "b_breakdown",
+     "b_terms",
+     "b_fast",
+     "b_construct",
+     "b_unmotivated",
+     "b_laborious"
+    ],
+    "gather": [
+     "g_tracks",
+     "g_winter",
+     "g_shortage",
+     "g_fruit",
+     "g_bushes",
+     "g_nest",
+     "g_find",
+     "g_skeleton",
+     "g_ankle",
+     "g_end",
+     "g_coin",
+     "g_mushroom",
+     "g_path",
+     "g_freeze",
+     "g_surprise",
+     "g_end",
+     "g_end",
+     "g_signs",
+     "g_viper",
+     "g_furs",
+     "g_end",
+     "g_weather",
+     "g_flock",
+     "g_effort",
+     "g_spider",
+     "g_chest",
+     "g_eyes",
+     "g_hurricane",
+     "g_end",
+     "g_trouble"
+    ],
+    "explore": [
+     "e_berries",
+     "e_woods",
+     "e_swamp",
+     "e_misstep",
+     "e_ruinhut",
+     "e_thorn",
+     "e_bamboo",
+     "e_oldhut",
+     "e_thicket",
+     "e_fire",
+     "e_storm",
+     "e_wrong",
+     "e_flu",
+     "e_shrine",
+     "e_air",
+     "e_rain",
+     "e_coldwind",
+     "e_grave",
+     "e_tiger",
+     "e_puma",
+     "e_cave",
+     "e_carcass",
+     "e_surprise",
+     "e_danger",
+     "e_settle",
+     "e_fire",
+     "e_dog",
+     "e_empty",
+     "e_vipers",
+     "e_lost"
+    ]
+   },
+   "advDisc": [],
+   "mys": {
+    "deck": [
+     "m_saber",
+     "m_furcave",
+     "m_collapse",
+     "m_unfortunate",
+     "m_net",
+     "m_bats",
+     "m_savage",
+     "m_blade",
+     "m_ape",
+     "m_locket",
+     "m_barrel",
+     "m_amulet",
+     "m_loose",
+     "m_scorpion",
+     "m_spyglass",
+     "m_hatchet",
+     "m_bigape",
+     "m_bowl",
+     "m_herbal",
+     "m_scream",
+     "m_bite",
+     "m_boxes",
+     "m_backpack",
+     "m_snaretrap",
+     "m_trapdoor",
+     "m_spiders",
+     "m_confused",
+     "m_candles",
+     "m_spores",
+     "m_unfortunate",
+     "m_gold",
+     "m_web",
+     "m_blowgun",
+     "m_crocks",
+     "m_tiger",
+     "m_disease",
+     "m_rifle",
+     "m_hammock",
+     "m_rapier",
+     "m_jewel",
+     "m_bigsnake",
+     "m_wine",
+     "m_oldmap",
+     "m_ropes",
+     "m_snake",
+     "m_compass",
+     "m_helmet",
+     "m_tmap",
+     "m_imps",
+     "m_clothes",
+     "m_bluntspear",
+     "m_blankets"
+    ],
+    "disc": []
+   },
+   "beast": [
+    "fox",
+    "goats",
+    "birds",
+    "cheetah",
+    "tapir",
+    "tiger",
+    "alligator",
+    "jaguar",
+    "iguana",
+    "bear",
+    "wild-dog",
+    "chamois",
+    "gorilla",
+    "boa",
+    "puma"
+   ],
+   "hunt": [
+    "wild-pig"
+   ],
+   "discs": [
+    "larvae",
+    "treasure",
+    "tobacco",
+    "fallentree",
+    "herbs",
+    "sc2",
+    "fallentree",
+    "healherbs",
+    "leaves",
+    "goat",
+    "treasure",
+    "larvae",
+    "candles",
+    "poison",
+    "sc4",
+    "sc1",
+    "machete",
+    "candles"
+   ],
+   "own": [
+    {
+     "k": "goat",
+     "fut": false
+    },
+    {
+     "k": "sc3",
+     "fut": false
+    },
+    {
+     "k": "veggies",
+     "fut": false
+    },
+    {
+     "k": "thorns",
+     "fut": false
+    }
+   ],
+   "tok": {
+    "build": {},
+    "gather": {
+     "adv": 1
+    },
+    "explore": {},
+    "camp": {},
+    "hunt": {},
+    "special": {}
+   },
+   "wx": {
+    "rain": 0,
+    "snow": 0,
+    "storm": 0,
+    "animals": 0
+   },
+   "wxEarly": null,
+   "night": {
+    "food": 0,
+    "wound": 0,
+    "marks": {},
+    "pot": 0,
+    "fire": 0,
+    "barrel": 0
+   },
+   "prod": {},
+   "beastStr": 0,
+   "cost": {
+    "shelter": 0,
+    "roof": 0,
+    "pal": 0,
+    "weapon": 0
+   },
+   "plan": {
+    "acts": [
+     {
+      "id": 1,
+      "type": "build",
+      "tgt": {
+       "k": "shelter"
+      },
+      "alt": 0,
+      "pw": [
+       "c0_0",
+       "fri"
+      ],
+      "pay": "wood"
+     },
+     {
+      "id": 2,
+      "type": "build",
+      "tgt": {
+       "k": "weapon"
+      },
+      "alt": 0,
+      "pw": [
+       "c0_1"
+      ],
+      "pay": "wood"
+     }
+    ],
+    "nextId": 3,
+    "extraBuild": 0,
+    "thrifty": null,
+    "hands": 0,
+    "used": {}
+   },
+   "round0": {},
+   "noMix": false,
+   "sc": {
+    "kids": 0,
+    "goals": [
+     "drums",
+     "bed",
+     "bow",
+     "corral",
+     "cellar",
+     "pit",
+     "moat",
+     "sack",
+     "diary"
+    ]
+   },
+   "stats": {
+    "explored": 3,
+    "built": 0,
+    "fights": 0,
+    "wounds": 4
+   },
+   "mode": "solo",
+   "np": 1,
+   "diff": "standard",
+   "logN": 56,
+   "itemsAway": 0,
+   "wxAnimal": null,
+   "wxNow": {
+    "rain": 0,
+    "snow": 0,
+    "storm": 0,
+    "animal": null,
+    "out": []
+   },
+   "lastWx": {
+    "rain": 0,
+    "snow": 0,
+    "storm": 0,
+    "animal": null,
+    "out": [],
+    "round": 2
+   },
+   "lastWound": {
+    "who": 0,
+    "why": "no palisade left"
+   },
+   "lastEvent": "campcollapse",
+   "lastRoll": {
+    "type": "gather",
+    "d": {
+     "w": true,
+     "s": true,
+     "q": false
+    },
+    "who": 0,
+    "id": 1
+   }
+  }
+ }
+}

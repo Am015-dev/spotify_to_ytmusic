@@ -23,6 +23,9 @@
     var nx = document.querySelector('#rs:not([hidden]) [data-a=rsnext]');
     if (name === 'legal' && nx) return [{ i: 0, move: { nextRound: true } }];
     if (name === 'move' && nx) { nx.click(); return { applied: { nextRound: true } }; }
+    var go = document.querySelector('#stage .goon');   // the rival's move waits for a tap (ui8.js)
+    if (name === 'legal' && go) return [{ i: 0, move: { goOn: true } }];
+    if (name === 'move' && go) { go.click(); return { applied: { goOn: true } }; }
     if (UI.busy || UI.rsOpen) { hurry(); if (name === 'legal') return []; if (name === 'move') throw new Error('busy: the last turn is still playing'); }
     if (name === 'legal') return KK.moves(G, seatOf(args)).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') { var s = seatOf(args), L = KK.moves(G, s), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (!commit(s, m)) throw new Error('move refused'); return { applied: m, seat: s }; }

@@ -61,4 +61,4 @@
   html.mf-j #jrow{display:flex;gap:6px;flex:1 1 100%;min-width:0}html.mf-j #jgoal{flex:1 1 0;min-width:180px}html.mf-j #endw{flex:0 1 auto;min-height:34px;display:flex;align-items:center}html.mf-j #endw[hidden]{display:none}html.mf-j #endw .ed{display:none}
   html.mf-j .pill .stab{display:none}html.mf-j .pill,html.mf-j .pill.cur{border-left:6px solid var(--sc);font-size:15px;padding:0 2px 0 4px}html.mf-j .pill .badge{min-width:0}
 }
-@media (max-width:759px){#strip .acard .track:has(.slot:nth-child(5)){gap:1px}#strip .acard .track:has(.slot:nth-child(5)) .slot,#strip .acard .track:has(.slot:nth-child(5)) .slot i{min-width:14px;padding:0 1px;font-size:14px!important}}
+@media (max-width:759px){#strip .acard .track:has(.slot:nth-child(5)){gap:1px}#strip .acard .track:has(.slot:nth-child(5)) .slot,#strip .acard .track:has(.slot:nth-child(5)) .slot i{min-width:13px;padding:0;font-size:14px!important}}
