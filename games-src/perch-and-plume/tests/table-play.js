@@ -46,6 +46,8 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
       if (m.t === 'play' && m.over != null) { const id = G.pl[UI.view].hand[m.i]; if (!x || x.id !== id) return S(`#hand .bird[data-id="${id}"]`, 'idle'); if (x.h !== m.h || x.over !== m.over) return S(`#mat .pc[data-h="${m.h}"][data-c="${m.over}"]`, 'card'); return S('#line [data-a="go"]', 'cardover'); }
       if (m.t === 'spare') return S('#line ' + J(m), 'spare');
       if (m.t === 'mark') { const w = document.querySelector('#mapbig').hidden ? '#goals' : '#mapbig'; return S(m.i < 0 ? (w === '#goals' ? '#line ' : '#mapbig ') + J(m) : `${w} .ms[data-i="${m.i}"]`, 'mark'); }
+      if (m.t === 'step') return S(document.querySelector('#humbig').hidden ? '#line ' + J(m) : `#humbig .tl[data-k="${m.g}"]`, 'step');
+      if (m.t === 'hum') { const w = document.querySelector('#humbig').hidden ? '' : '#humbig '; return humRow() !== m.h ? S(`${w || '#mat '}.mini[data-h="${m.h}"]>*`, 'humrow') : S(`${w || '#garden '}.gdn>[data-g="${m.g}"]`, 'hum-' + m.a); }
       if (m.t === 'x') { const q = G.q.d.opts[m.n], n = 'x-' + (G.q.d.id || 'x') + '-' + (q.no ? 'no' : Object.keys(q).join(''));
         if (q.d != null) return S(`#fdr .die[data-p="${[0, 1, 2, 3, 4].find(i => UI.dice[i] && dieAt(i) === q.d)}"]`, n);
         if (q.h != null && q.c != null) return S(`#mat .pc[data-h="${q.h}"][data-c="${q.c}"]`, n); if (q.id && q.y != null) return S(`#shop .bird[data-i="${q.y}"]`, n); if (q.i != null) return S(`#hand .bird[data-id="${q.id}"]`, n);

@@ -67,6 +67,7 @@ function qLine(Q, p) {
   if (Q.h === 'x') return xLine(Q);
   var n = Q.d && Q.d.n, me = UI.view, more = mvBtn({ t: 'done' }, 'No more', 'sm'), bn = Q.d && Q.d.h != null && p.board[Q.d.h] && p.board[Q.d.h][Q.d.c] ? B[p.board[Q.d.h][Q.d.c].id] : Q.d && B[Q.d.id], nm = bn ? bn.n + ': ' : '', pk = bn && PP.power(Q.d.as || bn.id), skip = mvBtn({ t: 'skip' }, 'No, thanks');
   switch (Q.h) {
+    case 'hum': return humLine(); case 'step': return stepLine();
     case 'mark': return { t: markLine(), b: mvBtn({ t: 'mark', i: -1 }, 'Keep it for later') };
     case 'die': return { t: (Q.d.src === 'share' ? 'Everyone takes 1 food: touch your die' : 'Take ' + n + ' food: touch a die') + '.', b: (PP.allSame(G) ? mvBtn({ t: 'reroll' }, 'Throw all 5 again') : '') + more };
     case 'egg': return { t: (Q.d.nest ? nm + 'lay 1 egg on a ' + NESTW[Q.d.nest] + ' nest.' : Q.d.only ? nm + 'lay 1 egg on a lit bird.' : 'Lay ' + pl(n, 'egg') + ': touch a lit bird.'), b: (n >= 2 ? aBtn('eggall', 'Lay all ' + n + ' for me') : '') + more };
@@ -87,7 +88,7 @@ function qLine(Q, p) {
     case 'pwCopy': return { t: nm + 'touch a lit bird to use its power again.', b: skip };
     case 'pwPick': return { t: nm + 'keep one card.', b: '' };
     case 'bonusPick': return { t: 'Keep one bonus card.', b: '' };
-    case 'play2': return { t: 'You may play another bird' + (Q.d.hab == null ? '' : ' in your ' + HABN[Q.d.hab]) + (Q.d.off ? ', for ' + (Q.d.off > 2 ? 'no eggs' : '1 egg less') : Q.d.less ? ', for 1 ' + Q.d.less + ' less' : '') + '.', b: skip };
+    case 'play2': return { t: 'You may play another bird' + (Q.d.hab == null ? '' : ' in your ' + HABN[Q.d.hab]) + (Q.d.off ? ', for ' + (Q.d.off > 2 ? 'no eggs' : '1 egg less') : Q.d.less ? ', for 1 ' + Q.d.less + ' less' : '') + (Q.d.col != null ? ' in column ' + (Q.d.col + 1) : '') + '.', b: skip };
   }
   return { t: '', b: '' };
 }
@@ -124,6 +125,7 @@ function lightUp(s) {
   if (x && x.k === 'row' && !Q) { $('#mat .mr[data-h="' + x.h + '"]').classList.add('using'); add('#mat .mr[data-h="' + x.h + '"] .sp.first'); return; }
   if (x && x.k === 'card') { overFor(x.id).forEach(function (o) { add('#mat .pc[data-h="' + o.h + '"][data-c="' + o.c + '"]'); }); rowsFor(x.id).forEach(function (h) { var c = G.pl[UI.view].board[h].length; add('#mat .cell[data-h="' + h + '"][data-c="' + c + '"]>*'); $('#mat .pr[data-c="' + c + '"]').setAttribute('data-legal', ''); }); return; }
   if (!Q) return;
+  if (Q.h === 'hum' || Q.h === 'step') { lightHum(add); return; }
   if (Q.h === 'mark') { Q.d.opts.forEach(function (i) { add((isPhone() ? '#mapbig' : '#goals') + ' .ms[data-i="' + i + '"]'); }); return; }
   if (Q.h === 'x') { Q.d.opts.forEach(function (o) {
     if (o.id && o.y != null) add('#shop .bird[data-i="' + o.y + '"]'); else if (o.id && o.i != null) add('#hand .bird[data-id="' + o.id + '"]'); else if (o.h != null) add('#mat .pc[data-h="' + o.h + '"][data-c="' + o.c + '"]'); else if (o.d != null) add('.die[data-p="' + placeOf(o.d) + '"]'); else if (o.r != null) add('#mat .mhd[data-h="' + o.r + '"]');
@@ -168,6 +170,7 @@ document.addEventListener('click', function (e) {
   var a = t.dataset.a, h = +t.dataset.h, c = +t.dataset.c, i = +t.dataset.i, id = t.dataset.id;
   if (a === 'popx') { $('#pop').hidden = true; return; }
   if (!G) return;
+  if (touchHum(a, t)) return;
   if (a === 'mapup') { UI.mapUp = false; mapSheet(); return; }
   if (a === 'mark') { var mo = markOpts(), mi = +t.dataset.i; if (mo && mo.indexOf(mi) >= 0) { human({ t: 'mark', i: mi }); return; } if (isPhone() && !t.closest('#mapbig')) { UI.mapUp = true; mapSheet(); return; } nope(t, mo ? 'It does not fit this bird' : cap1(HABN['FGW'.indexOf(PP.PMAP[mi][0])]) + ': ' + (MARKW[PP.PMAP[mi][1]] || PP.PMAP[mi][1])); return; }
   if (a === 'tab') { UI.tab = t.dataset.t; UI.need = null; document.body.dataset.tab = UI.tab; $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); return; }
