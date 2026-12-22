@@ -5,12 +5,12 @@
 (function () {
   var q = function (s) { return document.querySelector(s); };
   var NX = { sel: {}, ask: null, mv: null, said: {} };
-  // guide mode: 'auto' = the glowing guide in the tutorial rooms and the first 2 campaign scenarios, then quiet (no ring, no dimming,
-  // the banner states the step without giving the answer; Hint shows the answer once). 'on' / 'off' force it. Menu > Help > Guide.
+  // guide mode: 'auto' = quiet: the line says what is asked, never the answer; the Hint button rings the helper's idea for one step.
+  // 'on' rings every step. Menu > Help > Guide.
   var GKEY = 'wickdeep-coach';
   function guideMode() { try { return localStorage.getItem(GKEY) || 'auto'; } catch (e) { return 'auto'; } }
-  function guideOn() { var m = guideMode(); if (m === 'on') return true; if (m === 'off') return !!NX.hint; if (UI.room) return !!NX.hint; return !CAMP || Object.keys(CAMP.done || {}).length < 2 || !!NX.hint; }
-  window.WDGuide = { mode: guideMode, set: function (m) { try { localStorage.setItem(GKEY, m); } catch (e) { } nxUpdate(); }, on: guideOn };
+  function guideOn() { var m = guideMode(); if (m === 'on') return true; return !!NX.hint || !!lesson(); }
+  window.WDGuide = { mode: guideMode, set: function (m) { try { localStorage.setItem(GKEY, m); } catch (e) { } nxUpdate(); }, on: guideOn, hint: function () { NX.hint = JSON.stringify(G.ask) + '|' + G.round; nxUpdate(); } };
   var RKEY = 'wickdeep-rooms-v1';
   // ---------- the first game: three small fights (D.ROOMS in scen.js), free choice, no ring unless 8 s pass without a tap ----------
   var RNOW = 'wickdeep-room-v1';   // the room to go on with after closing the page
@@ -19,7 +19,7 @@
     try { localStorage.setItem(RNOW, n); } catch (e) { }
     G = D.newRoom(E, n, 4240 + n + (Date.now() % 1000) * 10);
     UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null; NX.sel = {}; NX.hint = null; idleAt = Date.now();
-    enterBoard();
+    G.hands = 1; enterBoard();
   }
   function finishRooms() {
     try { localStorage.setItem(RKEY, '1'); localStorage.removeItem(RNOW); } catch (e) { }
@@ -123,7 +123,7 @@
   // ---------- the next action ----------
   function heroForSel() { var hs = E.liveHeroes(G), i = UI.tab < hs.length ? UI.tab : 0; if (hs[i] && G.sel[hs[i].id]) { var nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) i = nx; } return hs[i]; }
   function cardBtn(c) { return q('#tray .cd[data-c="' + c + '"]'); }
-  function btnByText(t) { return [].slice.call(document.querySelectorAll('#pbtns .btn')).filter(function (b) { return b.textContent.trim() === t && !b.disabled; })[0]; }
+  function btnByText(t) { return [].slice.call(document.querySelectorAll('#pbtns .btn')).filter(function (b) { return b.textContent.trim().split(':')[0] === t && !b.disabled; })[0]; }
   function offBoard(k) { var s = toScreen(k), dk = $('dock').getBoundingClientRect(), br = $('board').getBoundingClientRect(); return !UI.gliding && (s.x < 10 || s.x > BW - 10 || s.y < 40 || s.y > Math.min(BH, dk.left < br.right && dk.top > br.top ? dk.top - br.top : BH) - 10); }
   function hot(k) { return q('#hot .hot[data-k="' + k + '"]'); }
   function lesson() { return window.GXST && GXST.active && GXST.active(); }
@@ -176,9 +176,12 @@
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
         if (offBoard(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'place' ? 'choose where the foe stops.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
-      case 'tgt': { var t = E.fig(G, m.id); if (t && t.pos && offBoard(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
+      case 'endturn': return { el: $('endbtn'), say: pre + 'nothing more to do: tap End turn.' };
+      case 'more': return { el: hot(m.k), say: pre + 'step closer first.' };
+      case 'mt': return { el: q('#pbtns .btn'), say: 'Either may go first.' };
+      case 'tgt': { var t = E.fig(G, m.id); if (UI.aim === m.id && $('mycard')) return { el: $('mycard'), say: pre + 'turn your card.' }; if (t && t.pos && offBoard(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
         return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };

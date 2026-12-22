@@ -294,7 +294,7 @@ function dockPlay(f) {
 }
 // while a half is carried out (walking, aiming, the result) the two cards of this turn stay on the table, the half in use marked
 function restCards() {
-  var tr = $('tray'), R = UI.rest; if (!R || !G || (G.done && !UI.busy) || tr.querySelector('.cd,.info,.inspd,.mcardv')) return;
+  var tr = $('tray'), R = UI.rest; if (!R || !G || (G.done && !UI.busy) || tr.querySelector('.cd,.info,.inspd,.mcardv,#mycard,.rtile')) return;
   tr.classList.add('playrow', 'rest');
   R.cs.slice().reverse().forEach(function (c) {
     var el = cardEl(c, { play: { top: 'no', bot: 'no' } }); el.classList.toggle('cur', c === R.cur);
@@ -397,7 +397,7 @@ function doMove(mv, auto) {
   var rev = mv.t === 'sel' && mv.cards ? { t: 'sel', id: mv.id, cards: mv.cards.slice().reverse() } : null; // the card tapped first leads: either tap order is legal
   var legal = E.validMoves(G).some(function (x) { var j = JSON.stringify(x); return j === JSON.stringify(mv) || (rev && j === JSON.stringify(rev)); });
   if (!legal) { toast('Not now'); return; }
-  if (!/^(take|block|block2|srest|nosrest|srest-redo)$/.test(mv.t)) UI.foe = null; else if (UI.foe && mv.t === 'take' && !auto) UI.foe.took = G.ask.n;   // my own move clears the marks of the foes' turn
+  if (!/^(take|block|block2|srest|nosrest|srest-redo)$/.test(mv.t)) UI.foe = null; else if (UI.foe && mv.t === 'take' && !auto) UI.foe.took[G.ask.id] = G.ask.n;   // my own move clears the marks of the foes' turn
   UI.view = snapView(); UI.pick = null;
   if (mv.t === 'half') UI.rest = { cs: E.fig(G, G.ask.id).sel.slice(), cur: mv.c, h: mv.h };
   try { E.apply(G, mv); } catch (e) { console.error(e); toast('Oops: ' + e.message); UI.view = null; refresh(); return; }
@@ -416,7 +416,7 @@ async function play(evs, again) {
     if (gone()) return;
     var ev = evs[i], t0 = performance.now(), F = UI.foe; UI.prevEv = evs[i - 1] || {}; UI.capMs = 0;
     if (!again) {   // the foes' turn is kept, to show it again
-      if (ev.e === 'mturn') { if (!F) F = UI.foe = { v: copyView(UI.view), evs: [], marks: [] }; F.on = true; F.took = 0; }
+      if (ev.e === 'mturn') { if (!F) F = UI.foe = { v: copyView(UI.view), evs: [], marks: [] }; F.on = true; F.took = {}; }
       else if (F && /^(turn|round|endround)$/.test(ev.e)) F.on = F.skip = false;
       if (F && F.on) { F.evs.push(ev); foeMark(F, ev); }
     }
@@ -427,10 +427,10 @@ async function play(evs, again) {
       await hold(foes && ev.e === 'move' ? 1500 : Math.max(0, UI.capMs - (performance.now() - t0)));   // a foe's piece rests where it stopped
       if (UI.hl) { UI.hl = null; draw(); }
     }
-    if (foes && mode === 'tap' && !UI.skip && !F.took && !instant() && /^(mturn|turn|round|endround)$/.test((evs[i + 1] || { e: G.ask && G.ask.h === 'block' ? '' : 'round' }).e)) await goOn();
+    if (foes && mode === 'tap' && !UI.skip && !Object.keys(F.took).length && !instant() && /^(mturn|turn|round|endround)$/.test((evs[i + 1] || { e: G.ask && /^(block|place)$/.test(G.ask.h) ? '' : 'round' }).e)) await goOn();
   }
   if (gone()) return;
-  UI.busy = UI.skip = UI.replay = false; UI.view = null; UI.actId = null; UI.cap = ''; UI.hl = null; UI.focus = null; UI.quick = false; $('modc').hidden = true; skipRow(false); if (!(G.ask && G.ask.h === 'block')) UI.foeT = null;
+  UI.busy = UI.skip = UI.replay = false; UI.view = null; UI.actId = null; UI.cap = ''; UI.hl = null; UI.focus = null; UI.quick = false; $('modc').hidden = true; skipRow(false); if (!(G.ask && /^(block|place)$/.test(G.ask.h))) UI.foeT = null;
   if (again) { UI.rest = UI.foe && UI.foe.rest; refresh(); return; }
   if (autoTake()) { doMove({ t: 'take' }, true); return; }
   if (UI.foe) UI.foe.rest = UI.rest;
@@ -451,7 +451,7 @@ function foeMark(F, ev) {
 function autoTake() {
   var A = G && !G.done && G.ask; if (!A || A.h !== 'block' || (window.GXST && GXST.active && GXST.active())) return false;
   var f = E.fig(G, A.id), F = UI.foe; if (!f || A.n >= f.hp) return false;
-  return !!(UI.room || (F && F.on && F.took >= A.n));
+  return !!(UI.room || (F && F.on && F.took[A.id] >= A.n));
 }
 function showAgain() {
   var F = UI.foe; if (!F || F.on && G.ask && G.ask.h === 'block' || UI.busy || !G || G.done) return;
@@ -542,7 +542,7 @@ async function playEv(e) {
     case 'spawn': case 'summon': if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); f = vf(e.id) || E.fig(G, e.id); if (!f || !f.pos) return; if (e.e === 'spawn' && !e.summoned && !e.reinf) await say(figName(f) + ' waits in the dark: ' + f.hp + ' HP', e.id); else await say(figName(f) + ' joins the fight', e.id); return;
     case 'atk': {
       var at = vf(e.a) || E.fig(G, e.a), tg = vf(e.t) || E.fig(G, e.t); if (!at || !tg) return;
-      await say(figName(at) + ' attacks ' + figName(tg), e.a, e.t, { ms: 2300 }); await hold(650);
+      var own = !!$('flipc'); await say(figName(at) + ' attacks ' + figName(tg), e.a, e.t, { ms: own ? 1500 : 2300 }); if (!own) await hold(650);   // I turned this card myself: no waiting for it
       var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false; UI.modSeen = 1;
       var cards = [e.mod].concat(e.other ? [e.other] : []);
       cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'kept: better' : e.dis ? 'kept: worse' : '') : 'not used') + '</small>'; mc.appendChild(d); }); });
