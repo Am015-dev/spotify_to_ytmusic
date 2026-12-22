@@ -32,10 +32,12 @@ function cardHTML(id, o) {
   const lab = c.name + (c.t === 'item' ? ', item, ' + c.cost + (c.cost === 1 ? ' coin' : ' coins') : c.t === 'art' ? ', artifact, ' + c.cost + (c.cost === 1 ? ' compass' : ' compasses') : '') + '. ' + c.text + ' Pays travel: ' + V.TNAME[c.tr] + '.';
   return `<button type="button" class="cd ${c.t}${o.glow ? ' glow' : ''}${o.sel ? ' sel' : ''}" ${o.a ? `data-a="${o.a}"` : ''} ${o.i != null ? `data-i="${o.i}"` : ''} ${o.r != null ? `data-r="${o.r}"` : ''} data-id="${id}" aria-label="${esc(lab)}">
     <span class="pic" data-art="card-${id}"><svg class="pg" aria-hidden="true"><use href="#s-${CARD_GLYPH[c.t] || 'card'}"/></svg></span>${cost}<span class="tr">${ic(c.tr)}</span>${c.vp ? `<span class="vp${c.vp < 0 ? ' neg' : ''}">${c.vp > 0 ? '+' + c.vp : c.vp}</span>` : ''}
-    <span class="cn">${esc(c.name)}</span><span class="ef">${esc(effShort(c))}</span></button>`;
+    <span class="cn">${esc(c.name)}</span><span class="sn">${esc(shortName(c.name))}</span><span class="ef">${esc(effShort(c))}</span></button>`;
 }
 function pawnSVG(s, cls) { return `<svg class="meep ${cls || ''}" viewBox="0 0 20 28" style="color:${s === -2 ? '#9a9486' : HEX[s]}" aria-hidden="true"><use href="#s-meep"/></svg>`; }
 function siteName(x) { return x.tile ? V.SITE[x.tile].name : (x.lvl === 1 ? 'Hidden ruin' : 'Deep ruin'); }
+const SHORT = { 'Statue Row': 'Statues', Theodolite: 'Level', 'Camp Gramophone': 'Records', 'Twin Statuettes': 'Statues', 'Tide Almanac': 'Tides', 'Cipher Codebook': 'Codes', 'Seaplane Ticket': 'Ticket', 'Jungle Hammock': 'Cot' };
+const shortName = n => SHORT[n] || n.split(' ').pop();   /* phone tiles and market: one word; a tap says the full name */
 function siteHTML(x, i, glow, sel) {
   const hid = !x.tile, nm = siteName(x), occ = x.occ === -1 ? '' : x.occ === -2 ? (G.rival ? G.rival.name : 'Rival') : G.p[x.occ].name;
   const lab = nm + '. Travel ' + x.cost.map(t => V.TNAME[t]).join(' + ') + (hid ? '. Explore for ' + V.DISC[x.lvl] + ' compasses' : '. Dig for ' + resWords(V.SITE[x.tile].rew)) + (x.guard ? '. Guardian: ' + V.GUARD[x.guard].name : '') + (occ ? '. ' + occ + ' is here' : '');
@@ -43,7 +45,7 @@ function siteHTML(x, i, glow, sel) {
   return `<button type="button" class="site l${x.lvl}${hid ? ' hid' : ''}${glow ? ' glow' : ''}${sel ? ' sel' : ''}${x.occ !== -1 ? ' taken' : ''}" data-a="site" data-i="${i}" aria-label="${esc(lab)}">
     <span class="pic" data-art="${hid ? 'site-hidden-' + x.lvl : 'site-' + x.tile}"></span>
     <span class="cost">${x.cost.map(t => ic(t)).join('')}</span>
-    <span class="nm">${esc(nm)}</span>
+    <span class="nm">${esc(nm)}</span><span class="sn">${esc(hid ? (x.lvl === 1 ? 'Ruin' : 'Deep') : shortName(nm))}</span>
     ${x.guard ? `<span class="gd" data-art="guard-${x.guard}"><svg aria-hidden="true"><use href="#s-guard"/></svg></span>` : ''}
     ${occ ? `<span class="occ">${pawnSVG(x.occ)}</span>` : ''}
     <span class="rew">${rew}</span></button>`;
@@ -100,7 +102,6 @@ function render() {
   renderTray(L, q, me, actor);
   document.body.classList.toggle('vg-mine', myTurn() && G.phase === 'play');
   if (typeof artApply === 'function') artApply();
-  if (typeof bestBadges === 'function') try { bestBadges(); } catch (x) { }
   if (window.GXH) try { GXH.phase(helpPhase()); } catch (e) { }
   if (UI.insp) refreshInsp();
   if (UI.mode === 'tutorial' && typeof coachCheck === 'function') coachCheck(L);
@@ -112,10 +113,10 @@ function renderTray(L, q, me, actor) {
   // prompt line + the one button that fits now
   let txt, acts = '';
   if (over) { txt = 'The expedition is over.'; acts = '<button type="button" class="btn go" data-a="showres">See the result</button>'; }
-  else if (!mine) txt = actor < 0 ? 'The round is ending.' : who(actor) + ' is choosing. Tap to skip ahead.';
+  else if (!mine) txt = actor < 0 ? 'The round is ending.' : actor === UI.view && isHuman(actor) ? '' : who(actor) + ' is choosing. Tap to skip ahead.';
   else if (q) txt = qPrompt(q);
   else if (S) { const d = selInfo(S); txt = d.t; if (d.go) acts += mvBtn(d.go, d.label, 'go', 'gobtn'); if (S.k !== 'pawn') acts += '<button type="button" class="btn alt info" data-a="details" aria-label="Details">Details</button>'; }
-  else txt = promptLine(L);
+  else txt = coachOn() && CO.cur ? CO.cur.text : promptLine(L);
   const ps = L.find(m => m.t === 'pass');
   if (mine && !q && ps && !S) acts += mvBtn(ps, 'Pass', 'alt pass', 'passbtn');
   if (UI.coachFree && UI.mode === 'tutorial' && !over && !S) acts += '<button type="button" class="btn alt" data-a="tutleave">Leave</button>';
@@ -150,7 +151,7 @@ function selInfo(S) {
     const pay = payWords(VG.payPlan(G, UI.view, x.cost));
     if (m.t === 'disc') return { t: 'Explore this ruin for ' + V.DISC[x.lvl] + ' compasses. ' + pay + ' A guardian wakes!', go: m, label: 'Explore' };
     return { t: siteName(x) + '. Dig for ' + resWords(V.SITE[x.tile].rew) + '. ' + pay, go: m, label: 'Dig' }; }
-  if (S.k === 'track') { if (!ms.length) return { t: 'Research: you cannot pay the next row yet.' }; return ms.length === 1 ? { t: trackLine(ms[0]) + ' Tap again to climb.', go: ms[0], label: ms[0].t === 'temple' ? 'Buy tile' : 'Climb' } : { t: 'Research: pick what climbs.' }; }
+  if (S.k === 'track') { if (!ms.length) return { t: trackShort() }; return ms.length === 1 ? { t: trackLine(ms[0]) + ' Tap again to climb.', go: ms[0], label: ms[0].t === 'temple' ? 'Buy tile' : 'Climb' } : { t: 'Research: pick what climbs.' }; }
   return { t: '' };
 }
 function payWords(pl) {
@@ -162,6 +163,12 @@ function trackLine(m) {
   if (m.t === 'temple') { const t = V.TEMPLE[m.k]; return 'Temple tile, ' + t.vp + ' points. Pay ' + resWords(t.cost) + '.'; }
   const row = (m.k === 'g' ? me.glass : me.note) + 1, T = V.TRACK[row];
   return (m.k === 'g' ? 'Magnifier' : 'Notebook') + ' to row ' + (row === V.TOP ? 'the temple' : row) + '. Pay ' + resWords(T.cost) + '.' + (Object.keys(T.bonus).length ? ' Get ' + resWords(T.bonus) + '.' : '');
+}
+function trackShort() {
+  const me = G.p[UI.view], row = me.glass + 1;
+  if (row > V.TOP) return 'You cannot pay a temple tile yet.';
+  const cost = V.TRACK[row].cost, have = Object.keys(cost).map(k => me.res[k] + ' ' + rw(k, me.res[k])).join(', ');
+  return (row === V.TOP ? 'The temple' : 'Row ' + row) + ' costs ' + resWords(cost) + '. You have ' + have + '.';
 }
 function trackChoices() { const ms = movesFor('track'); if (ms.length < 2) return ''; return `<div class="qchoices">${ms.map(m => mvBtn(m, esc(trackLine(m)), 'go')).join('')}</div>`; }
 function promptLine(L) {
@@ -179,6 +186,6 @@ function qHTML(q) {
 }
 function readMs(t, ms) { return Math.max(ms || 0, 4000 + 100 * String(t || '').split(/\s+/).filter(Boolean).length); }   /* 4 s + 1 s per 10 words, never less */
 function toast(t, ms) {
-  ms = readMs(t, ms); const e = $('#toast'); if ($('#coach.on') || ($('#fx') && !$('#fx').hidden)) return;   /* one message at a time */
+  ms = readMs(t, ms); const e = $('#toast'); if (($('#fx') && !$('#fx').hidden)) return;   /* one message at a time */
   e.textContent = t; toast.n = (toast.n || 0) + 1; e.className = 'on t' + toast.n; clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms);
 }

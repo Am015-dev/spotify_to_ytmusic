@@ -37,7 +37,7 @@
   function rival(G, stage, rng) {
     if (G.pend.length && G.pend[0].type === 'first') return { t: 'first', who: 0 };
     var M = E.validMoves(G);
-    if (stage === 3 && E.sideToAct(G) === 1 && G.pyr.filter(function (c) { return c.taken; }).length <= 1) {
+    if (stage === 3 && E.sideToAct(G) === 1 && !E.count(G, 1, 'red')) {   // the rival shows the war track as soon as it can
       var red = M.filter(function (m) { return m.t === 'build' && D.BYID[G.pyr[m.i].id].col === 'red'; });
       if (red.length) return red[Math.floor(rng() * red.length)];
     }

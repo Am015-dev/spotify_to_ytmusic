@@ -109,16 +109,17 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
 document.addEventListener('click', e => { if (!UI.sel || !G) return; if (e.target.closest('[data-a],#dock,.gx-bar,#insp,.gx-drawer,.gxt-cell,.gxt-bub')) return; if (e.target.closest('#board')) { UI.sel = null; render(); } });
 const UIACT = {};
 UIACT.hints = () => { UI.prefs.hints = !UI.prefs.hints; savePrefs(); if (window.GXH) try { GXH.setEnabled(hintsOn()); if (!hintsOn()) GXH.hide(); } catch (e) { } render(); };
-function tutAct(x) { if (typeof GXT === 'undefined' || !GXT.active() || UI.mode !== 'tutorial') return true; if (UI.coachFree) return true;   /* coached game: every legal move is allowed */ return GXT.act(Object.assign({ type: 'tap' }, x)); }
+function tutAct(x) { if (typeof GXT === 'undefined' || !GXT.active() || UI.mode !== 'tutorial') return true; if (UI.coachFree) return true;   /* coached game: every legal move is allowed */
+  const st = GXT.current(); if (st && st.pick && st.pick(x)) return true; return GXT.act(Object.assign({ type: 'tap' }, x)); }
 // ---------------------------------------------------------------- moves and the computer
 function doMove(m) {
-  if (!G) return; const best = UI.mode === 'tutorial' && typeof coachOn === 'function' && coachOn() && !m.free && m.t !== 'ans' ? VAI.choose(G, 'hard') : null;
-  const s = VG.actor(G), b = snapS(s), F = fxBefore(m, s), r = VG.apply(G, m);
+  if (!G) return; 
+  const s = VG.actor(G), b = snapS(s), F = fxBefore(m, s), cap = moveCaption(m, s), r = VG.apply(G, m);
   if (!r.ok) { render(); return; }
   if (window.GXH) try { GXH.hide(); } catch (e) { }
   const delay = showEvents(s);
-  save(); render(); actFx(m, s, F, b); if (best) coachMove(m, best);
-  if (!UI.fast && m.t !== 'ans' && !m.free) $('#prompt').textContent = moveCaption(m, s);
+  save(); render(); actFx(m, s, F, b);
+  if (!UI.fast && m.t !== 'ans' && !m.free) $('#prompt').textContent = cap;
   UI.busy = true; setTimeout(() => { UI.busy = false; after(); }, UI.fast ? 0 : Math.max(650, Math.min(delay, 1200)));
 }
 function after() {
@@ -145,7 +146,7 @@ function aiStep() {
     const b = snapS(s), F = m ? fxBefore(m, s) : {};
     const r = m ? VG.apply(G, m) : { ok: false };
     if (!r.ok) { const ms = VG.moves(G); VG.apply(G, ms.find(x => x.t === 'pass') || ms[ms.length - 1]); }
-    const d = showEvents(s); save(); render(); if (typeof coachRival === 'function') coachRival(m);
+    UI.lastRival = { m, cap }; const d = showEvents(s); save(); render(); if (typeof coachRival === 'function') coachRival(m);
     if (!UI.fast) { $('#prompt').textContent = cap; actFx(m, s, F, b); }
     turnWait(UI.fast ? 0 : Math.max(d, 1100), () => { UI.busy = false; after(); });   /* step 2: the result stays readable before the next step */
   });
@@ -288,13 +289,6 @@ function shortLabel(m) {
   const me = G.p[UI.view];
   switch (m.t) { case 'play': return 'play ' + V.CARDS[me.hand[m.i]].name; case 'dig': return 'dig at ' + siteName(G.sites[m.s]); case 'disc': return 'explore a hidden ruin';
     case 'beat': return 'overcome the guardian'; case 'buy': return 'buy ' + V.CARDS[G.row[m.r]].name; case 'res': return 'climb the research track'; case 'temple': return 'buy a temple tile'; default: return 'pass'; }
-}
-function bestBadges() {   /* gold badges: the strongest site and the strongest market card for you right now */
-  document.querySelectorAll('[data-badge]').forEach(e => e.removeAttribute('data-badge'));
-  if (!hintsOn()) return; const ev = evalMoves(); if (!ev.length) return;
-  const top = ev[0], site = ev.find(x => x.m.s != null && /dig|disc|beat/.test(x.m.t)), buy = ev.find(x => x.m.t === 'buy');
-  const mark = (x, t) => { if (!x) return; const el = moveEl(x.m, UI.view); if (el && !el.dataset.badge) el.dataset.badge = t; };
-  mark(top, 'Best'); mark(site, 'Best site'); mark(buy, 'Best buy');
 }
 function rateMove(m, ev) {   /* good / okay / poor, compared with the strongest move */
   if (!ev || !ev.length) return null; const i = ev.findIndex(x => sameMv(x.m, m)), best = ev[0];

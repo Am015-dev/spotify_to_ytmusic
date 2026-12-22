@@ -34,11 +34,10 @@ var ICON = {
   fox: '<path d="M-6-6 L-2.4-2.6 L2.4-2.6 L6-6 L5.2 0 L0 5.6 L-5.2 0Z"/><path d="M-2.4 1.6 L0 5.6 L2.4 1.6Z" fill="rgba(255,255,255,.55)"/>',
   acorn: '<path d="M-4.6-1.4 C-4.6 3 -2 5.8 0 6.4 C2 5.8 4.6 3 4.6-1.4Z"/><path d="M-5.6-1.2 C-5.6-4.6 5.6-4.6 5.6-1.2Z" fill="#6b4a2a"/><path d="M0-4.2 L0.8-6.4" stroke="#6b4a2a" stroke-width="1.4"/>'
 };
-// phone look (PHONE-LOOK.md): animals in play are bold faces at every size (no letter badges); under 1000 px land is flat pastel; the painted plates stay for scoring cards and the big view
-function phoneUI() { return innerWidth < 1000; }
+// phone look: animals in play are bold faces at every size (no letter badges); land is flat pastel; the painted plates stay for scoring cards and the big view
 var TER_FLAT = { peak: '#c3c6d3', forest: '#86bd8f', meadow: '#f0dc97', marsh: '#9fd3c9', river: '#9ccbea' };
 var TER_BAND = { peak: '#7b7f95', forest: '#3f7a4a', meadow: '#c39a2e', marsh: '#3b8a82', river: '#3f82bd' };
-function terCol(t) { return (phoneUI() ? TER_BAND : WM.TER_COL)[t]; }
+function terCol(t) { return TER_BAND[t]; }
 // a token disc (r = radius) at (x,y); art file when present, else the icon on a coloured disc
 function tokenSvg(a, x, y, r, extra) {
   var col = a === 'acorn' ? '#b5803f' : WM.ANI_COL[a], st = 'tok-' + a, lbl = extra && extra.indexOf(' lbl') >= 0, slot = extra && extra.indexOf(' slot') >= 0;
@@ -62,15 +61,5 @@ var TER_PAT = {
 };
 // terrain fills: an SVG <defs> block with one pattern per terrain (art file or a code-drawn texture)
 function terrainDefs() {
-  var d = '<defs>', flat = phoneUI();
-  WM.TER.forEach(function (t) {
-    var c = flat ? TER_FLAT[t] : WM.TER_COL[t], st = 'ter-' + t, img = !flat && ART.img[st];
-    d += '<pattern id="pt-' + t + '" patternUnits="userSpaceOnUse" width="' + (img ? 120 : 24) + '" height="' + (img ? 120 : 24) + '">';
-    if (img) d += artSvg(st, 0, 0, 120, 120);
-    else {
-      d += '<rect width="24" height="24" fill="' + c + '"/><g' + (flat ? ' opacity=".28"' : '') + '>' + (TER_PAT[t] || '') + '</g>';
-    }
-    d += '</pattern>';
-  });
-  return d + '</defs>';
+  return '<defs>' + WM.TER.map(function (t) { return '<pattern id="pt-' + t + '" patternUnits="userSpaceOnUse" width="24" height="24"><rect width="24" height="24" fill="' + TER_FLAT[t] + '"/><g opacity=".28">' + (TER_PAT[t] || '') + '</g></pattern>'; }).join('') + '</defs>';
 }
