@@ -1,0 +1,17 @@
+/* the journey in the fair's paper, wood and teal */
+.gxc.gxj-on{--gxj-card:#fbf1d8;--gxj-ink:#2f1c12;--gxj-dim:#614631;--gxj-line:#dcc79a;--gxj-go:#1c6f67;--gxj-road:#ecd9ac;--gxj-road-edge:#6b4a2e;--gxj-walk:#f2b52c;--gxj-walk-edge:#a86f0c;--gxj-ahead:#8f6d42;--gxj-next:#2a8a80;--gxj-done:#4f9a5a;--gxj-head:#3a2416}
+.gxj-on .gxj-hb{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fbf1d8;color:#2f1c12;font:inherit;font-weight:700;cursor:pointer}
+.gxj-on .gxj-lv{background:#5b3b28}
+.camphead{display:block;border-radius:50%;background:#f3e3bd}
+.wg-pic{display:block;width:min(100%,380px);margin:4px auto 10px}
+.wg-row{display:flex;gap:8px;margin-top:8px}
+.wg{flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:2px solid #dcc79a;border-radius:12px;background:#fff8e6;color:#2f1c12;font:inherit;font-size:15px;line-height:1.2;text-align:center;cursor:pointer}
+.wg img{width:100%;height:44px;object-fit:contain}
+.wg[data-t="table"] img{object-fit:cover;border-radius:6px}
+.wg[aria-pressed="true"]{border-color:#1c6f67;box-shadow:0 0 0 2px #1c6f67}
+.wg:disabled{cursor:default;color:#614631}.wg:disabled img{filter:grayscale(1);opacity:.55}
+.wg:focus-visible,.gxj-hb:focus-visible{outline:3px solid #1f63b5;outline-offset:2px}
+@media (max-width:600px){.wg-pic{width:220px;margin:0 auto 4px}.wg-row{margin-top:6px}.wg{padding:6px 2px;gap:2px}}
+/* the stage: dark wood round it, red and cream cloth like the tents, paper for the words */
+.cf-story{--gxs-room:#2b1a12;--gxs-cloth:#b8372b;--gxs-cloth2:#8f261e;--gxs-paper:#fbf1d8;--gxs-ink:#2f1c12;--gxs-go:#1c6f67;--gxs-mark:#a86f0c;--gxs-mark-off:#dcc79a;--gxs-font:inherit}
+body:has(.gxs-root) :is(#start,.gxc),body:has(.gxc:not([hidden])) #start{visibility:hidden}
