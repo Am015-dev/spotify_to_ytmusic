@@ -324,3 +324,4 @@ body.dkwhole #t2undo { display: none !important; }
 @media (orientation: portrait) { body #phSheet #dkPhase:has(.seats) { min-height: 52px; flex: 0 0 auto; align-content: space-between; } html body.dkfull #phSheet:has(#dkPhase .seats) #dkSide { top: 52px; } }
 /* a special die (box keepers): a gold rim, so it is not taken for one of the usual dice */
 html body.gwp #t2tray .t2d.spd { box-shadow: 0 0 0 3px #e8b63c, 0 3px 0 #8a6414 !important; border-radius: 50% !important; } .kpq .hrow .phdo { min-height: 48px; } #kpGo { margin-top: 12px; width: 100%; }
+.dk2.dk3 { gap: 5px !important; } .dk2.dk3 .dkb { width: 86px; height: 36px; grid-auto-flow: column; gap: 6px; align-items: center; } .dk2.dk3 .dkb b { font-size: 15px; }
