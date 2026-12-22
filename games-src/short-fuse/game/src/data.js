@@ -202,7 +202,7 @@ const MISSION_INFO={
 22:{nm:'Ruled Out',text:'Each player lays two tokens for values they do NOT hold. This replaces the opening token. The first two yellows get cut. Then each player passes a supply token left. The receiver places it truthfully.',info:'neg',rules:[{k:'yellowGift'}]},
 23:{nm:'Small Town',text:'No equipment on the board: seven face-down cards wait in a pile. A number card is shown. Its four wires go only all at once. Point at all four, boom if wrong. Until then, one card of the pile burns each round. After it, the rest of the pile is ready.',rules:[{k:'special4',reward:'eqDeck'}]},
 24:{nm:'Head Count',text:'Count tokens (x1, x2, x3) replace info tokens. "this value is on this stand that many times, cut wires included". Never on a red.',tok:'cnt'},
-25:{nm:'Big Ears',text:'Nobody may say a wire number out loud.',rules:[{k:'speech',what:'numbers'}]},
+25:{nm:'Big Ears',text:'Nobody may say a wire number out loud. The crew shows its numbers with hand signs.',rules:[{k:'speech',what:'numbers'}]},
 26:{nm:'Dwindling Options',text:'All twelve number cards lie face up. Each turn, turn one over and cut that value. When none are left, turn them all up again. If you hold none of the shown values, skip.',rules:[{k:'declare'}]},
 27:{nm:'Putty',text:'No personal tools. After the first two yellows are cut, draw one token per player. Starting with the foreman, each player takes one. They place it truthfully (or beside the stand).',rules:[{k:'yellowDraft'}]},
 28:{nm:'Butterfingers',text:'The foreman has no crew card. They may not use any equipment. A missed dual cut blows up the job. The foreman may still join a Handsets trade and answer a Sweep.',rules:[{k:'butterfingers'}]},

@@ -1,0 +1,887 @@
+{
+ "slug": "sunglaze",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2017,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Tiles: Blue (cobalt) (test logic-test.js R1)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tiles: Yellow (saffron) (test logic-test.js R1)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tiles: Red (garnet) (test logic-test.js R1)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tiles: Black (obsidian) (test logic-test.js R1)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tiles: White-teal (snowflake) (test logic-test.js R1)",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Kilns: most used, at 4 players (test logic-test.js R2-R4: 5 / 7 / 9)",
+     "published": 9,
+     "ours": 9,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Player boards, two-sided (test logic-test.js R4 R8: one board per player, up to 4)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Painted wall side: 25 printed spaces (test logic-test.js R9)",
+     "published": 25,
+     "ours": 25,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Blank wall side: 25 free spaces (test sim/rules.test.js \"200 random mixes end\" (invariants))",
+     "published": 25,
+     "ours": 25,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Pattern lines per board, capacity 1 to 5 (test logic-test.js R8)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Floor spaces per board (test logic-test.js R27 R40)",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "First-player marker (test logic-test.js R7 R15)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Bag (test logic-test.js R6 R48)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Box lid used as discard (test logic-test.js R33 R48)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Score markers",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "scores are shown as numbers; no marker is moved"
+    },
+    {
+     "what": "Score track on each board",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "no track drawn; the number replaces it"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: all players use the same side of the board",
+     "state": "in",
+     "test": "sim/rules.test.js \"200 random mixes end\" (invariants)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: kilns in a ring, 5 / 7 / 9 for 2 / 3 / 4 players",
+     "state": "in",
+     "test": "logic-test.js R2 R3 R4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: 100 tiles in the bag, every kiln gets 4 drawn at random",
+     "state": "in",
+     "test": "logic-test.js R1 R5 R6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: scores start at 0, boards empty",
+     "state": "in",
+     "test": "logic-test.js R8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Player counts 2, 3, 4; no solo mode in the book",
+     "state": "in",
+     "test": "logic-test.js R2 R3 R4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First player of the game: who last visited a given country",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "picked at random"
+    },
+    {
+     "rule": "The marker starts the offer in the middle",
+     "state": "in",
+     "test": "logic-test.js R7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turns go clockwise, one take each",
+     "state": "in",
+     "test": "logic-test.js R19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take all tiles of one colour from one kiln; the rest go to the middle",
+     "state": "in",
+     "test": "logic-test.js R10 R11 R12 R13 R18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Or take all tiles of one colour from the middle",
+     "state": "in",
+     "test": "logic-test.js R14 R31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First take from the middle each round also takes the marker, onto the leftmost free floor space",
+     "state": "in",
+     "test": "logic-test.js R15 R16 R28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Taken tiles go to one pattern line, filled right to left",
+     "state": "in",
+     "test": "logic-test.js R20 R25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A part-filled line accepts only its colour; a full line accepts nothing",
+     "state": "in",
+     "test": "logic-test.js R22 R24 R25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tiles that do not fit go to the floor line",
+     "state": "in",
+     "test": "logic-test.js R21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A line cannot take a colour its wall row already has",
+     "state": "in",
+     "test": "logic-test.js R23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A player may put tiles on the floor on purpose; no passing",
+     "state": "in",
+     "test": "logic-test.js R26 R29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Floor fills left to right; beyond 7 the tiles go to the lid",
+     "state": "in",
+     "test": "logic-test.js R27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Offer ends when middle and all kilns are empty",
+     "state": "in",
+     "test": "logic-test.js R30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wall-tiling: full lines, top to bottom, move the rightmost tile to its colour space",
+     "state": "in",
+     "test": "logic-test.js R9 R32 R45",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The rest of a full line goes to the lid; unfinished lines stay",
+     "state": "in",
+     "test": "logic-test.js R33 R34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A tile with no neighbour scores 1",
+     "state": "in",
+     "test": "logic-test.js R35",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring: length of the joined row, plus length of the joined column",
+     "state": "in",
+     "test": "logic-test.js R36 R37 R38 R39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Floor penalties -1 -1 -2 -2 -2 -3 -3, after wall scoring",
+     "state": "in",
+     "test": "logic-test.js R40 R41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Score never drops below 0",
+     "state": "in",
+     "test": "logic-test.js R41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Floor tiles go to the lid; the marker does not",
+     "state": "in",
+     "test": "logic-test.js R42 R43",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Marker holder starts the next round",
+     "state": "in",
+     "test": "logic-test.js R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New round only if nobody has a full row; kilns refilled with 4",
+     "state": "in",
+     "test": "logic-test.js R46 R47 R52",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Empty bag is refilled from the lid, then filling continues",
+     "state": "in",
+     "test": "logic-test.js R48 R49",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bag and lid both empty: start the round with kilns short",
+     "state": "in",
+     "test": "logic-test.js R50",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game ends after the tiling of a round with a full row",
+     "state": "in",
+     "test": "logic-test.js R51 R53 R61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End bonuses: +2 row, +7 column, +10 colour",
+     "state": "in",
+     "test": "logic-test.js R54 R55 R56 R57",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Most points wins; tie: more full rows; then shared",
+     "state": "in",
+     "test": "logic-test.js R58 R59 R60",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Blank side: a moved tile may go on any free space of its row",
+     "state": "in",
+     "test": "sim/boxes.test.js B1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Blank side: a colour appears once per column (and per row)",
+     "state": "in",
+     "test": "sim/rules.test.js \"200 random mixes end\" (invariants)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Blank side: a full line with no legal space sends all its tiles to the floor",
+     "state": "in",
+     "test": "sim/boxes.test.js B2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Blank side: all other rules as normal",
+     "state": "in",
+     "test": "sim/base.test.js (24 seeded games, gray included)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Marker taken when the floor is already full (not covered by the book)",
+     "state": "ours",
+     "test": "sim/boxes.test.js B3",
+     "source": "BOOK",
+     "note": "last floor tile goes to the lid, the marker takes its space"
+    },
+    {
+     "rule": "Blank side: two rounds with no tile set end the game (not in the book)",
+     "state": "ours",
+     "test": "sim/rules.test.js \"two rounds without a tile set end the game\"",
+     "source": "BOOK",
+     "note": "our guard against an endless game"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Prism tiles (wild tiles promo)",
+   "year": 2017,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Wild tiles, 3 or 4 players",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Wild tiles, 2 players",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Coloured tiles removed per colour (2 players / 3-4 players: 1 / 2)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: 20 tiles of each colour",
+     "change": "remove 2 per colour and add 10 wild (3-4 players), or remove 1 and add 5 (2 players)",
+     "kind": "replaces",
+     "state": "in",
+     "test": "sim/boxes.test.js P1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take one colour from one place",
+     "change": "you may take all wild tiles of one place, and with them all of one other colour of that place",
+     "kind": "adds",
+     "state": "in",
+     "test": "sim/boxes.test.js P2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A pattern line holds one colour",
+     "change": "a line holds one colour plus any wild tiles; all go to one line, overflow to floor",
+     "kind": "exception",
+     "state": "in",
+     "test": "sim/boxes.test.js P3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Move the rightmost tile to the wall",
+     "change": "a full line with a wild tile is re-ordered so that a wild tile is the one that moves",
+     "kind": "replaces",
+     "state": "in",
+     "test": "sim/boxes.test.js P4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tile goes on its colour space",
+     "change": "wild from a line with a colour goes on that colour space; from an all-wild line on any free space of the row",
+     "kind": "adds",
+     "state": "in",
+     "test": "sim/boxes.test.js P4 P5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No colour already in the row",
+     "change": "a wild tile standing on a colour space closes that colour for that line",
+     "kind": "adds",
+     "state": "in",
+     "test": "sim/boxes.test.js P4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring of a placed tile",
+     "change": "unchanged; a row or column may hold several wild tiles and they count for rows and columns",
+     "kind": "adds",
+     "state": "in",
+     "test": "sim/boxes.test.js P6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "+10 per colour with all 5 tiles",
+     "change": "a wild tile never counts as a colour, so a covered colour space loses that bonus",
+     "kind": "exception",
+     "state": "in",
+     "test": "sim/boxes.test.js P6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Blank wall side with wild tiles (book only speaks of the painted side for the colour space)",
+     "change": "we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour",
+     "kind": "combination",
+     "state": "ours",
+     "test": "sim/boxes.test.js P7",
+     "source": "BOOK",
+     "note": "the sheet only speaks of the painted side: a prism from a colour rack counts as that colour, one from an all-prism rack as none"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "The two odd kilns and doubling chips",
+   "year": 2018,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Special kiln with a wall round it",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Special kiln that shares with its neighbours",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Doubling chips, one per colour",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: 5 / 7 / 9 normal kilns",
+     "change": "two of them are swapped for the two special kilns; the total stays",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up",
+     "change": "the 5 doubling chips lie beside the kilns as a shared supply",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Left-over tiles of a kiln go to the middle",
+     "change": "walled kiln: they stay on it, and it stays a kiln to take from",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Left-over tiles of a kiln go to the middle",
+     "change": "sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Walled kiln next to the sharing kiln",
+     "change": "it may receive shared tiles",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wall-tiling may be simultaneous",
+     "change": "it is done in turn order, clockwise from the first player",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A placed tile scores its lines",
+     "change": "once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Glass-frame boards",
+   "year": 2020,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Two-sided replacement boards",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Doubling side: printed coloured x2 spaces per board",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Bonus side: printed coloured spaces per board",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Floor spaces with new values, both sides",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM"
+    },
+    {
+     "what": "Clear frames that hold tiles and marker in place",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Use the base boards",
+     "change": "all players swap to the new boards and agree on one side; other set-up unchanged",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Painted wall: every space has its colour",
+     "change": "only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Printed space",
+     "change": "only its own colour may go there (positions in EXPANSION-RULES.md)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Floor penalties -1 -1 -2 -2 -2 -3 -3",
+     "change": "-1 0 -1 -2 -1 -2 -3 on both sides (full floor -10)",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Doubling side: a placed tile scores its lines",
+     "change": "on an x2 space the score of that placement is doubled",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Doubling side: end bonuses 2 / 7 / 10",
+     "change": "unchanged",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bonus side: end bonuses 2 / 7 / 10",
+     "change": "3 per row, 10 per column, 12 per colour; no x2 spaces",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End, winner and tie-break",
+     "change": "unchanged",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Five gold kilns (from a later special edition of the base game)",
+   "year": 2022,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Kilns that are two-sided (normal / gold)",
+     "published": 9,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Gold kiln: one extra tile",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "count per type from the book icons, not stated in words: 1 + 5 + 1 + 1 + 1 = 9"
+    },
+    {
+     "what": "Gold kiln: pulls one colour from both neighbours (one per colour)",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "count read from the icon stack"
+    },
+    {
+     "what": "Gold kiln: keeps left-overs",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Gold kiln: shares left-overs left and right",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Gold kiln: becomes a spare floor space",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Kilns are all the same",
+     "change": "before the first round and again in every refill: shuffle all 9 normal side up, lay the usual number, turn as many gold side up as there are players",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fill every kiln with 4",
+     "change": "extra-tile kiln gets one more tile from the bag after set-up",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fill every kiln with 4",
+     "change": "pulling kiln: after set-up, take one tile of its colour from each direct neighbour, if there is one",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Left-overs go to the middle",
+     "change": "keeping kiln: they stay on it",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Left-overs go to the middle",
+     "change": "sharing kiln: the taker splits them between both neighbours, one colour never split",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Floor line has 7 spaces",
+     "change": "spare kiln: left-overs go to the middle, then the taker puts this kiln by their floor line until the round ends; their next floor tile lies on it with no penalty",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two gold kilns act on each other at set-up",
+     "change": "order is not stated",
+     "kind": "combination",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "searched the edition rule book"
+    },
+    {
+     "rule": "Keeping and sharing kilns",
+     "change": "same function as the two kilns of x2; using both boxes together is not stated",
+     "kind": "combination",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "searched both rule sheets"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Two festival kilns (promo set)",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Kiln: one of each colour",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Kiln: six tiles, opens last",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: normal kilns",
+     "change": "one normal kiln is replaced by the special kiln you choose",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take all tiles of one colour",
+     "change": "mixed kiln: take one tile of each different colour instead; the rest go to the middle",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All taken tiles go to one line",
+     "change": "mixed kiln: each taken tile goes to a pattern line or the floor by the normal rules, so different colours go to different places",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fill every kiln with 4",
+     "change": "big kiln is filled with 6 at the start of each round",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any kiln may be taken from",
+     "change": "big kiln may not be taken from while any other kiln still has tiles (the middle does not block it)",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both special kilns in one game",
+     "change": "the sheet speaks of replacing one kiln with one of your choice; two at once is not stated",
+     "kind": "combination",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "searched the promo rule sheet"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "Cosmetic extras",
+   "year": "not public",
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Alternate tile sets, 20 tiles each, that replace one colour",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "number of sets from shop listings only"
+    },
+    {
+     "what": "Resin first-player marker (replaces the card one of the first print)",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "our sun token is already a solid piece"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Tile look",
+     "change": "a set only replaces the look of one colour; no rule changes",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  }
+ ]
+}

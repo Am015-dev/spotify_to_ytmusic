@@ -1,0 +1,635 @@
+{
+ "slug": "tidewake",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2012,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Game board, 7x7 squares",
+     "published": 1,
+     "ours": 1,
+     "state": "part",
+     "source": "LIST",
+     "note": "size from public descriptions, not the rule book; which row and column lack a number is our choice; test: tidewake/game/rules-test.js 7x7 checks"
+    },
+    {
+     "what": "Wake tiles",
+     "published": 56,
+     "ours": 56,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R1, R2"
+    },
+    {
+     "what": "Which pairings are doubled among the 56",
+     "published": 21,
+     "ours": 21,
+     "state": "not public",
+     "source": "LIST",
+     "note": "searched rule summaries, fan tile lists and math posts; our own spread"
+    },
+    {
+     "what": "Leviathan tiles",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R4"
+    },
+    {
+     "what": "Arrows, order numbers and gold marks on the leviathan tiles",
+     "published": 10,
+     "ours": 10,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "searched the rule text, retailer and fan pages; our own layouts"
+    },
+    {
+     "what": "Ships",
+     "published": 8,
+     "ours": 8,
+     "state": "part",
+     "source": "BOOK",
+     "note": "8 built; no test names the ship count, only seats 2 to 8 (R5, R6)"
+    },
+    {
+     "what": "Dice (column die, row die)",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R7"
+    },
+    {
+     "what": "Player count, most seats",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R5, R6"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: shuffle wake tiles, each player holds 3 face down",
+     "state": "in",
+     "test": "tidewake/logic-test.js R5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: 6 leviathans for 2 to 4 players, 5 for 5 or 6, 4 for 7 or 8",
+     "state": "in",
+     "test": "tidewake/logic-test.js R6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: each leviathan goes on the rolled square, reroll if taken, random facing",
+     "state": "in",
+     "test": "tidewake/logic-test.js R7, R8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: all ships go on edge start marks in turn order before any tile",
+     "state": "in",
+     "test": "tidewake/logic-test.js R10, R11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Oldest player first, then clockwise",
+     "state": "ours",
+     "test": "tidewake/logic-test.js R9",
+     "source": "BOOK",
+     "note": "the app picks the first seat"
+    },
+    {
+     "rule": "Turn order: roll, leviathans maybe move, place a tile, sail, draw to 3",
+     "state": "in",
+     "test": "tidewake/logic-test.js R12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leviathans move only on a total of 6, 7 or 8",
+     "state": "in",
+     "test": "tidewake/logic-test.js R13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a tile in any of 4 turns on the square ahead; it stays",
+     "state": "in",
+     "test": "tidewake/logic-test.js R3, R14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ships sail to the open end, also other ships whose wake was extended; no collisions",
+     "state": "in",
+     "test": "tidewake/logic-test.js R15, R16, R17, R18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw to 3; an empty pile gives nothing",
+     "state": "in",
+     "test": "tidewake/logic-test.js R19, R20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No self-loss to the edge, a loop, a leviathan or a shared direction unless forced",
+     "state": "in",
+     "test": "tidewake/logic-test.js R22, R23, R24, R25, R26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two ships forced onto one wake the same way",
+     "state": "ours",
+     "test": "tidewake/logic-test.js R27",
+     "source": "BOOK",
+     "note": "the book only forbids it; we sink both"
+    },
+    {
+     "rule": "Head-on wakes send both ships back off the board",
+     "state": "in",
+     "test": "tidewake/logic-test.js R28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Out ships take no more turns",
+     "state": "in",
+     "test": "tidewake/logic-test.js R21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Sinking others: swap hand tiles for theirs, rest to the pile bottom",
+     "state": "in",
+     "test": "tidewake/logic-test.js R29, R31, R32",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Order of leviathan moves by corner number, gold mark breaks ties",
+     "state": "in",
+     "test": "tidewake/logic-test.js R33",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One die per leviathan picks a step or a quarter turn",
+     "state": "in",
+     "test": "tidewake/logic-test.js R34, R35",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A 6 keeps it still and adds a new leviathan",
+     "state": "in",
+     "test": "tidewake/logic-test.js R36, R46",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Off the board means out of the game",
+     "state": "in",
+     "test": "tidewake/logic-test.js R37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Entering a wake tile removes the tile to the pile bottom and sinks its ships",
+     "state": "in",
+     "test": "tidewake/logic-test.js R38, R45",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Entering another leviathan removes the one standing there",
+     "state": "in",
+     "test": "tidewake/logic-test.js R39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Landing ahead of the active ship sinks it; others sink only when their turn starts",
+     "state": "in",
+     "test": "tidewake/logic-test.js R40, R41, R89",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Second ship on the same side of one tile, same facing, is spared",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "only the square ahead counts in ours; no test"
+    },
+    {
+     "rule": "A blocked start may move to another free mark on that edge",
+     "state": "in",
+     "test": "tidewake/logic-test.js R42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fewer than 3 leviathans: next player places up to 3 and rolls no movement",
+     "state": "in",
+     "test": "tidewake/logic-test.js R43",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Last ship wins; all out at once share the win; no points",
+     "state": "in",
+     "test": "tidewake/logic-test.js R30, R48, R49, R50",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Variant without leviathans",
+     "state": "in",
+     "test": "tidewake/logic-test.js R47",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two players use the normal rules",
+     "state": "in",
+     "test": "tidewake/logic-test.js R84",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo: two-player set-up, survive all 10 leviathans",
+     "state": "in",
+     "test": "tidewake/logic-test.js R80",
+     "source": "LIST"
+    },
+    {
+     "rule": "Easy solo: destroyed tiles discarded, survive all wake tiles",
+     "state": "part",
+     "test": "tidewake/logic-test.js R81, tidewake/game/rules-test.js",
+     "source": "LIST",
+     "note": "our 4 starting leviathans and 24-turn goal; the source gives neither"
+    },
+    {
+     "rule": "Teams: place ahead of your own or a mate ship; last team wins; mates do not show tiles",
+     "state": "part",
+     "test": "tidewake/logic-test.js R82, R83",
+     "source": "LIST",
+     "note": "we allow only 4, 6 or 8 players; published team sizes not found"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Deepwater Perils",
+   "year": 2013,
+   "switch": "off by default (one switch per piece)",
+   "items": [
+    {
+     "what": "Rift gate tile",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R51"
+    },
+    {
+     "what": "Rogue wave tile (in the leviathan pile)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R59"
+    },
+    {
+     "what": "Rogue wave marker tile for the board edge",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "wave drawn as one piece; no edge marker"
+    },
+    {
+     "what": "Maelstrom tile",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R68"
+    },
+    {
+     "what": "Deck cannon tiles",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test R74; one shop page says 4, the rule book says 5"
+    },
+    {
+     "what": "Arrows on the wave and maelstrom tiles",
+     "published": 2,
+     "ours": 2,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "picture only in the rule book; our own layouts"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Base set-up",
+     "change": "each of the pieces is optional and may be used alone",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R1, R51, R59, R68, R74",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wake deck",
+     "change": "the gate is shuffled in",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R51",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: place a wake tile",
+     "change": "the gate may be played instead, on the square ahead, replacing nothing",
+     "kind": "exception",
+     "state": "in",
+     "test": "tidewake/logic-test.js R52",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Elimination",
+     "change": "the holder may play the gate to escape, also out of turn; holds 2 tiles until own turn ends",
+     "kind": "exception",
+     "state": "part",
+     "test": "tidewake/logic-test.js R57",
+     "source": "BOOK",
+     "note": "square for an out-of-turn gate is our choice (free neighbour); the book says wake-tile placement"
+    },
+    {
+     "rule": "Ships on the gate square",
+     "change": "move one at a time in play order, active player last, then leviathans",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R55",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Where a ship lands",
+     "change": "two dice give the square, as when placing a leviathan",
+     "kind": "adds",
+     "state": "part",
+     "test": "tidewake/logic-test.js R53",
+     "source": "BOOK",
+     "note": "ours rerolls a square with a leviathan or the gate, or an empty one if you hold no tile"
+    },
+    {
+     "rule": "Landing on an empty square",
+     "change": "the player places a tile from hand, picks wake and direction, sails to its end",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R53",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Landing on a tile",
+     "change": "pick wake and direction, sail to its end",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R54",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shared wake, same direction",
+     "change": "not allowed on arrival either; opposite direction is fine",
+     "kind": "exception",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "rule": "Sailing into the gate later",
+     "change": "carried through instead of being lost",
+     "kind": "adds",
+     "state": "part",
+     "test": "tidewake/logic-test.js R56",
+     "source": "BOOK",
+     "note": "ours stops after two passes in one move, our guard against a loop"
+    },
+    {
+     "rule": "Leviathans entering the gate",
+     "change": "the active player rolls a new square; the gate stays all game",
+     "kind": "exception",
+     "state": "in",
+     "test": "tidewake/logic-test.js R58",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leviathan pile",
+     "change": "the wave tile is shuffled in; may appear at set-up",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R59",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Placing the wave",
+     "change": "placed like a leviathan, spun at random; arrow 2 shows travel direction; does not count toward the minimum of 3",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R60",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wave row",
+     "change": "its square and all squares left and right of its facing",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R61",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Strength",
+     "change": "2 when placed, 3 in the second and third rounds on the board, 4 from the fourth on",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R62",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Active ship in the row",
+     "change": "roll one die, at least the strength, or the ship capsizes; also at strength 2 when the wave appears on it",
+     "kind": "adds",
+     "state": "part",
+     "test": "tidewake/logic-test.js R63",
+     "source": "BOOK",
+     "note": "no roll when the wave appears on the active ship"
+    },
+    {
+     "rule": "Ship pushed into or through the row by another tile",
+     "change": "rolls at once",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R64",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wave movement",
+     "change": "one square once per round, before the placing player takes their next turn",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R65",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wave against tiles",
+     "change": "passes over tiles, leviathans and pieces; only ships are hurt; ships may end on its square",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R66",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wave leaving the board",
+     "change": "both wave tiles leave the game, not back to the pile",
+     "kind": "exception",
+     "state": "in",
+     "test": "tidewake/logic-test.js R67",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leviathan pile",
+     "change": "the maelstrom is shuffled in, placed like a leviathan, not counted toward 3",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R68, R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Calm roll (no 6, 7 or 8)",
+     "change": "the maelstrom moves one square by one die",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R69",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Maelstrom die",
+     "change": "faces 1 to 4 are directions, 5 and 6 keep it still",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R70",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Maelstrom entering a square",
+     "change": "tile and ships leave the game (not recycled), leviathan removed",
+     "kind": "replaces",
+     "state": "in",
+     "test": "tidewake/logic-test.js R71",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leviathan entering the maelstrom",
+     "change": "removed from the board",
+     "kind": "exception",
+     "state": "in",
+     "test": "tidewake/logic-test.js R73",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Maelstrom off the board",
+     "change": "out of the game",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R72",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wake deck",
+     "change": "5 cannons are shuffled in",
+     "kind": "adds",
+     "state": "in",
+     "test": "tidewake/logic-test.js R74",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Drawing",
+     "change": "a drawn cannon may be kept, or shown, discarded from the game and replaced",
+     "kind": "exception",
+     "state": "in",
+     "test": "tidewake/logic-test.js R75",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hand of 3",
+     "change": "at most 2 cannons",
+     "kind": "exception",
+     "state": "in",
+     "test": "tidewake/logic-test.js R76",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn: place a wake tile",
+     "change": "a cannon may instead destroy a leviathan next to your wake",
+     "kind": "exception",
+     "state": "part",
+     "test": "tidewake/logic-test.js R77",
+     "source": "BOOK",
+     "note": "ours reads this as next to the ship current tile or the square ahead"
+    },
+    {
+     "rule": "Leviathan would sink a ship",
+     "change": "its owner may fire a cannon at any time, also out of turn; holds 2 tiles until own turn ends",
+     "kind": "exception",
+     "state": "in",
+     "test": "tidewake/logic-test.js R78",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Used cannon and leviathan",
+     "change": "cannon leaves the game; leviathan goes to the bottom of its pile and counts against the minimum of 3",
+     "kind": "replaces",
+     "state": "in",
+     "test": "tidewake/logic-test.js R77, R79",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gate with maelstrom or wave on one square",
+     "change": "all may share it; the gate still works, ships leave before meeting them; only ships and leviathans use the gate",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "wrong for the maelstrom: ours throws it through the gate like a leviathan; no test"
+    },
+    {
+     "rule": "Wave and maelstrom",
+     "change": "neither counts toward the minimum of 3 leviathans",
+     "kind": "combination",
+     "state": "in",
+     "test": "tidewake/logic-test.js R44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cannon against wave or maelstrom",
+     "change": "cannons hit leviathans only",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "built; no test"
+    },
+    {
+     "rule": "Cannon and gate both in hand",
+     "change": "either may save a ship",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "no test"
+    },
+    {
+     "rule": "Solo with cannons and gate",
+     "change": "a published solo variant adds both",
+     "kind": "combination",
+     "state": "part",
+     "test": "",
+     "source": "LIST",
+     "note": "switches can be on in solo; no preset, no test; details not public"
+    }
+   ]
+  }
+ ],
+ "searched": "The expansion rule book, the publisher shop page, a rule summary of the base game and web searches. No further expansion or promo found: the 2012 crowdfunding extras are the pieces of x1. The crowdfunding page answered 403."
+}

@@ -617,6 +617,7 @@ var WHP = (function () {
   var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0, aiAct = '';   // director: every rival step stays in view >= 1.2 s; a long turn shortens its later steps, it never hides one
   function runAI() {
     clearTimeout(timer);
+    if (window.GXR && GXR.isOpen()) { timer = setTimeout(runAI, 400); return; }   // the rival waits while the rules book is open
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
     if (aiPause && Date.now() < aiPause && !turbo()) { timer = setTimeout(runAI, aiPause - Date.now()); return; }

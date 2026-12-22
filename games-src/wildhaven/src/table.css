@@ -362,7 +362,7 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 #wht.wht-diet [data-trk]{cursor:pointer}
 .wh-tvturn{font-weight:800;font-size:var(--t2);margin:0 0 8px}.wh-tvnums{font-size:var(--t2)}
 .wh-tvhand{display:flex;flex-wrap:wrap;gap:6px}.wh-tvc{min-height:40px;padding:4px 10px;border-radius:10px;border:2px solid #e6c9a0;background:#ffffff;color:#4a3540;font:inherit;font-size:var(--t2)}
-.wh-tvlog{margin:0;padding-left:18px;font-size:var(--t2)}.wh-rh.wh-rhon{background:#fff6e5;border-radius:6px;padding:2px 6px}
+.wh-tvlog{margin:0;padding-left:18px;font-size:var(--t2)}
 #wht.wht-diet .wht-line{color:var(--ink)!important;}
 #wht.wht-diet.wht-pc .wht-left{display:flex;flex-direction:column;justify-content:flex-end}
 #wht.wht-diet.wht-pc .wht-line{font-size:var(--t3)!important;padding:16px 10px!important}
@@ -1090,9 +1090,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 .wh-mapcard b { font-size: var(--t3); } .wh-mcpic { display: block; pointer-events: none; } .wh-mcpic svg { display: block; width: 100%; height: auto; }
 /* nine or ten cards to choose from on a phone: picture and whole name; the numbers are on the big card */
 #wht.wht-ph .wht-hand.wht-many:has(> .wht-card:nth-child(9)) :is(.wht-cap, .wht-csize) { display: none !important; }
-/* rules and lessons: every chapter has its picture */
-.wh-rsec { margin-bottom: 26px; } .wh-rsec h3 { font-family: var(--head); font-weight: 400; font-size: var(--t4); margin: 8px 0 6px; }
-.wh-rpic { display: block; width: 100%; max-height: 190px; object-fit: cover; object-position: 50% 60%; border-radius: 18px; }
+/* lessons: every one has its picture */
 .wh-lpic { flex: 0 0 auto; width: 96px; height: 80px; object-fit: cover; border-radius: 14px; } @media (max-width: 899px) { .wh-lpic { width: 84px; height: 84px; } .wh-lessons .wh-lrow2 { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px 14px; } .wh-lessons .wh-lrow2 > button { grid-column: 2; } .wh-lessons .wh-lrow2 > .wh-lpic { grid-row: 1 / 3; align-self: start; } }
 /* the word list: word, its kind as a small tag, the meaning */
 .wh-gq { width: 100%; min-height: 48px; padding: 6px 16px; border: 3px solid #f0dcb8; border-radius: 16px; background: #fff; color: var(--ink); font: 600 var(--t2) var(--body); }
@@ -1102,10 +1100,6 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 @media (min-width: 900px) {
   .gx-drawer.on { left: 50% !important; right: auto !important; top: 50% !important; bottom: auto !important; transform: translate(-50%, -50%) !important; max-height: 94vh; border: 6px solid #f0c98c !important; border-radius: 28px !important; }
   #setd.on { width: 560px !important; }
-  #rulesd.on { width: min(1560px, 94vw) !important; height: 92vh; }
-  #rulesd .gx-drawer-body :is(p, li) { font-size: var(--t3); line-height: 1.5; max-width: none !important; }
-  .wh-rsec::after { content: ''; display: block; clear: both; } .wh-rpic { float: left; width: 216px; height: 180px; max-height: none; margin: 4px 22px 10px 0; } .wh-rtable { clear: both; }
-  .wh-rules { columns: 2; column-gap: 40px; } .wh-rsec { break-inside: avoid; }
   .gx-drawer.on:has(.wh-lrow2) { width: min(1240px, 94vw) !important; }
   .gx-drawer.on .wh-lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .gx-drawer.on:has(.wh-zoom) { width: min(1120px, 94vw) !important; }

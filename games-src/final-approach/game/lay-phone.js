@@ -88,7 +88,7 @@ const TURNS = +((process.argv.find(a => a.startsWith('--turns=')) || '').slice(8
     }
     log('placements by touch', placed); if (placed < Math.min(TURNS, 3)) fail('too few placements by touch', placed);
     { const over = await p.evaluate(() => !!G.result); if (over) { await shot('5over'); await p.waitForTimeout(400); } }
-    for (const id of ['logd', 'rulesd', 'setd', 'crewd']) { await p.tap(`.gx-bar [data-gx=${id}]`); await p.waitForTimeout(450); await scroll('drawer ' + id); if (!(await p.evaluate(i => document.getElementById(i).classList.contains('on'), id))) fail('drawer did not open', id); if (id === 'setd') { await shot('5menu'); await targets('menu'); await fit('menu'); } await p.tap('.gx-drawer.on .gx-x'); await p.waitForTimeout(250); }
+    for (const id of ['logd', 'setd', 'crewd']) { await p.tap(`.gx-bar [data-gx=${id}]`); await p.waitForTimeout(450); await scroll('drawer ' + id); if (!(await p.evaluate(i => document.getElementById(i).classList.contains('on'), id))) fail('drawer did not open', id); if (id === 'setd') { await shot('5menu'); await targets('menu'); await fit('menu'); } await p.tap('.gx-drawer.on .gx-x'); await p.waitForTimeout(250); }
     // ---- finish with computers on both seats, then look at the end screen
     if (await p.evaluate(() => !!G.result)) { await p.evaluate(() => { showStart(); }); await p.waitForTimeout(250); await p.evaluate(() => { UI.sv = 'setup'; renderStart(); }); await p.waitForTimeout(250); await p.tap('[data-start=vs]'); await p.waitForTimeout(800); }
     await p.evaluate(() => { const k = document.querySelector('#pc [data-a=tipoff]'); if (k) k.click(); G.ai = [true, true]; AIDELAY = 0; schedule(); });

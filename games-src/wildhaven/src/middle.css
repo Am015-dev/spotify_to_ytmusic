@@ -159,7 +159,6 @@ button.wht-owner { border: 0; font-family: inherit; min-height: 0 !important; mi
 /* laptop: a long name in the display gets three lines, nothing is cut */
 #wht.wht-pc .whm .whm-card .wht-cpic { height: 42px !important; } #wht.wht-pc .whm .whm-card .wht-cname { top: 43px !important; bottom: 1px !important; height: auto !important; max-height: none; display: block !important; font-size: var(--t2) !important; line-height: 1.02 !important; overflow: hidden; }
 #wht .whm .whm-card .wht-cname, #whtview ~ .whm .wht-cname, .whm .whm-card .wht-cname { letter-spacing: -.6px !important; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
-.gx-drawer .wh-rsec h3.wh-rh { font-size: var(--t3); }
 #wht .whm .whm-card .wht-cname.wht-lw, .whm .whm-card .wht-cname.wht-lw { letter-spacing: -1.2px !important; left: 0 !important; right: 0 !important; }
 /* the shared journey kit on the game's five sizes */
 .gxc.gxj-on :is(.gxj-t p, .gxj-lv button, .gxj-ib, .gxj-call small, .gxj-k, .gxj-sec, dt, dd, .gxj-more, .gxj-more span, p, li) { font-size: var(--t2); } .gxc.gxj-on :is(.gxj-call b, .gxj-sign, .gxj-go, .gxj-line, .gxj-who b, .gxj-card b) { font-size: var(--t3) !important; } .gxc.gxj-on :is(h2, h3) { font-size: var(--t4) !important; }
@@ -167,3 +166,7 @@ button.wht-owner { border: 0; font-family: inherit; min-height: 0 !important; mi
 /* the shared result card in the game's type and ink */
 body #gxse, body #gxse button { font-family: var(--body); } body #gxse * { text-shadow: none !important; } body #gxse :is(h1, h2, h3) { font-family: var(--head); font-weight: 400; font-size: var(--t4); } body #gxse :is(p, small, span) { color: var(--ink); }
 input[type=range] { accent-color: var(--leaf) !important; }
+/* the rules book (shell/gx-rules.css) in the picture-book look */
+#gxr#gxr.gxr { background: rgba(255, 244, 222, .74); font-family: var(--body); } #gxr#gxr .gxr-book { box-shadow: 0 14px 40px rgba(110, 70, 80, .3); } #gxr#gxr :is(header b, h2) { font-weight: 400; font-family: var(--head) !important; }
+#gxr .wh-rulepic { display: block; width: min(100%, 440px); margin: 18px 0 4px; border-radius: 20px; }
+@media (min-width: 900px) { #gxr#gxr .gxr-book { border: 6px solid #f0c98c; border-radius: 28px; } }
