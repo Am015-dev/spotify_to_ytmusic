@@ -86,3 +86,5 @@ function discUse(i){const why=discWhy(i);if(why)return why;useDisc(i);run();R();
 // ---------- the signal pile (Marooned) ----------
 function pileWhy(n){if(G.scen!=='marooned')return 'not this scenario';if(!planOpen())return 'only while planning';const room=SCEN.marooned.pileRoom();if(!room)return G.sc.pile>=15?'the pile is complete':'one stage per round: done for this round';if(G.res.wood-committed().wood<1)return 'no spare wood';return null}
 function pileAdd(n){const w=pileWhy(n);if(w)return w;SCEN.marooned.pileAdd(n);R();return null}
+// wood laid on the pile today can be taken back until the day starts (nothing hidden was shown)
+function pileTake(){const d=G.sc&&G.sc.today;if(!planOpen())return 'only while planning';if(!d||d.r!==G.round||d.n<1)return 'nothing was laid today';d.n--;G.sc.pile--;G.res.wood++;if(!PILE_CUM.includes(G.sc.pile)||G.sc.stageRound===G.round)G.sc.stageRound=0;lg(`1 wood comes back from the signal pile (${G.sc.pile}/15).`);return null}
