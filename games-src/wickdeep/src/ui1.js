@@ -152,6 +152,7 @@ function renderHot() {
     b.addEventListener('click', function (e) { e.stopPropagation(); onBoardTap(k); });
     box.appendChild(b);
   });
+  var rc = $('regchip'); if (rc) rc.classList.toggle('under', [].some.call(box.children, function (b) { return b.offsetLeft + sz > rc.offsetLeft && b.offsetLeft < rc.offsetLeft + rc.offsetWidth && b.offsetTop + sz > rc.offsetTop && b.offsetTop < rc.offsetTop + rc.offsetHeight; }));   // the place name steps aside for a spot I may tap
   TURN.marks();
 }
 function drawNow() {
@@ -215,6 +216,9 @@ function drawNow() {
     if (goalHex) { CX.save(); CX.shadowColor = '#ffd98a'; CX.shadowBlur = R * 0.6; CX.strokeStyle = 'rgba(255,217,138,.95)'; CX.lineWidth = Math.max(2, R * 0.09); hexPath(s.x, s.y, R * 0.86); CX.stroke(); CX.restore(); }
     if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.38)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); var xf = Math.max(14, Math.round(R * 0.44)), xw = xf * 2.5, xh = xf * 1.35; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.roundRect ? CX.roundRect(s.x - xw / 2, s.y - xh / 2, xw, xh, 5) : CX.rect(s.x - xw / 2, s.y - xh / 2, xw, xh); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + xf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + 1); }
     if (h.tr) CX.drawImage(sprite(TILE.chest), s.x - sz / 2, s.y - sz / 2, sz, sz);
+    if (h.rub && h.t === 'f') { CX.fillStyle = 'rgba(30,20,14,.75)'; [[-0.42, 0.2, 0.15], [-0.1, 0.42, 0.1], [0.3, 0.3, 0.17], [0.12, -0.36, 0.09], [-0.34, -0.2, 0.08]].forEach(function (c) { CX.beginPath(); CX.moveTo(s.x + R * (c[0] - c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.lineTo(s.x + R * c[0], s.y + R * (c[1] - c[2])); CX.lineTo(s.x + R * (c[0] + c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.closePath(); CX.fill(); }); }   // rubble of a broken obstacle: some cards need it
+    if (h.ward) { hexPath(s.x, s.y, R * 0.7); CX.fillStyle = '#17121d'; CX.fill(); CX.strokeStyle = '#a98cff'; CX.lineWidth = Math.max(2, R * 0.09); CX.stroke(); CX.beginPath(); CX.arc(s.x, s.y, R * 0.22, 0, 7); CX.stroke(); }
+    if ((UI.busy ? UI.devilK || (G.devil && G.devil.k) : G.devil && G.devil.k) === k) { CX.strokeStyle = '#d8c7a8'; CX.lineWidth = Math.max(2, R * 0.1); [0.72, 0.5, 0.28].forEach(function (r, i) { CX.beginPath(); CX.arc(s.x, s.y, R * r, i * 2, i * 2 + 4.6); CX.stroke(); }); }
     if (h.coin) drawCoin(s.x, s.y, Math.max(12, R * 0.4), h.coin);
   });
   // legal targets
@@ -229,7 +233,7 @@ function drawNow() {
   // figures (display state while animating)
   var figs = view ? view.list() : G.figs.filter(function (f) { return f.pos; });
   figs.forEach(function (f) { drawFig(f); });
-  if (!UI.busy) { UI.clapD = {}; G.figs.forEach(function (f) { if (f.clap) UI.clapD[f.id] = f.clap; }); }   // the Clapper lies where the board last showed it
+  if (!UI.busy) { UI.devilK = null; UI.clapD = {}; G.figs.forEach(function (f) { if (f.clap) UI.clapD[f.id] = f.clap; }); }   // the Clapper lies where the board last showed it
   Object.keys(UI.clapD || {}).forEach(function (id) { var c = UI.clapD[id], w = figs.filter(function (f) { return f.id === (c.in ? id : c.on); })[0], p = w ? w.dxy || toScreen(w.dpos || w.pos) : c.at ? toScreen(c.at) : null; if (p) drawClapper(p.x + (w ? R * 0.42 : 0), p.y + (w ? R * 0.6 : 0), Math.max(9, R * (w ? 0.26 : 0.4))); });
   drawLight(keys, figs);
   if (UI.hl) drawLink(UI.hl); else if (UI.foe && !UI.busy && UI.foe.marks) UI.foe.marks.forEach(drawLink);   // what the foes changed stays marked until my next move

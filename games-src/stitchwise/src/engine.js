@@ -50,6 +50,7 @@ function swExtra(G, s) { // points beyond buttons and the empty penalty: [[label
   if (!G.rule) return ex; var R = G.rule, rx = G.rx, b = G.board[s];
   if (R.pat && rx.pat[s]) ex.push([R.pat.name, rx.pat[s]]);
   if (R.incpts && G.inc[s]) ex.push(['Income', G.inc[s]]);
+  if (R.strict) { var em = swEmpty(b); if (em) ex.push(['Counted twice', -em * R.strict]); }
   if (R.lonely) { var l = swLonely(b); if (l) ex.push(['Lonely holes', -l * R.lonely]); }
   if (R.finish && rx.fin === s) ex.push(['First home', R.finish]);
   if (R.blocks) { var k = swBlocks(b); if (k) ex.push(['Full blocks', k * R.blocks]); }

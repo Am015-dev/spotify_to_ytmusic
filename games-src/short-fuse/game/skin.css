@@ -317,3 +317,8 @@ body:has(#start:not([hidden])) #bulbbtn,html.lesson #over{display:none!important
  .gxst-card.gxst-picker .gxst-list{overflow-y:auto;min-height:0;max-height:none}.gxst-card.gxst-picker :is(b,p,span){font-size:17px}}
 /* phone lessons: the crew sits at the top of the table, so the lesson card has the free space above my stand */
 @media (max-width:699px){html.lesson #tb #crew{justify-content:flex-start}html.lesson #midc{display:none}}
+/* plain windows (html.gx-plain): dark words on the chosen button, key names on a flat chip, the tutorial strip keeps its picture with the words on a plate */
+html.gx-plain body #setbody.gx-set-page .btn.on,html.gx-plain body #setbody.gx-set-page .btn.on *{color:var(--rd-onink)!important}
+html.gx-plain body #setbody.gx-set-page a.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid var(--rd-line);border-image:none;border-radius:10px;background:none;box-shadow:none;filter:none;font-size:16px;font-weight:400}
+html.gx-plain body #setbody.gx-set-page .btn.gxt-menu>*{background:#fff6dc!important;color:#1c1408!important;padding:0 6px;border-radius:4px;opacity:1}
+html.gx-plain body .gx-drawer kbd{border:0;padding:0;background:none;font-size:16px!important}

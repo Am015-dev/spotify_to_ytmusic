@@ -49,7 +49,7 @@
   function keyBox(ks) { var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; ks.forEach(function (k) { var w = hexWorld(k); b.x0 = Math.min(b.x0, w.x); b.x1 = Math.max(b.x1, w.x); b.y0 = Math.min(b.y0, w.y); b.y1 = Math.max(b.y1, w.y); }); b.w = b.x1 - b.x0 + SQ3 + 0.3; b.h = b.y1 - b.y0 + 2.5; return b; }
   function needKeys() {
     if (UI.busy && UI.focus && UI.focus.length) return UI.focus.slice();
-    var hs = E.liveHeroes(G).filter(function (f) { return f.pos; }), a = (G.ask && G.ask.id && E.fig(G, G.ask.id)) || (G.ask && G.ask.h === 'sel' && hs[UI.tab]) || hs[0], ks = a && a.pos ? [a.pos] : [];
+    var hs = E.liveHeroes(G).filter(function (f) { return f.pos; }), a = (G.ask && E.fig(G, G.ask.h === 'place' ? G.ask.m : G.ask.id)) || (G.ask && G.ask.h === 'sel' && hs[UI.tab]) || hs[0], ks = a && a.pos ? [a.pos] : [];
     if (ks.length && G.ask && (G.ask.h === 'first' || G.ask.h === 'second')) nearKeys(ks[0]).forEach(function (k) { var f = E.figAt(G, k); if (f && f.team === 'm' && ks.indexOf(k) < 0 && E.dist(ks[0], k) <= 4) ks.push(k); });   // who I could hit is in view before I choose, so aiming never moves the map
     Object.keys(UI.glow || {}).forEach(function (k) { if (ks.indexOf(k) < 0 && G.hex[k] && E.seen(G, k)) ks.push(k); }); return ks;
   }
@@ -102,7 +102,10 @@
     }
     if (isDesk()) {   // whole cards in rows beside the board; the picture goes when the rows would not fit the panel's height
       var cols = Math.min(fan.clientWidth < 480 ? 3 : n > 6 ? 4 : 3, Math.max(3, n)), db = $('dockbody'), fp = $('foeplan'), room = db.getBoundingClientRect().bottom - fan.getBoundingClientRect().top - 8 - (fp && fp.parentNode === db ? fp.offsetHeight + 12 : 0);
-      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); fan.style.setProperty('--art', Math.round(Math.max(50, Math.min(170, room / Math.ceil(n / cols) - 200))) + 'px'); WDHAND.arc(fan); return;
+      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); fan.style.setProperty('--art', Math.round(Math.max(50, Math.min(170, room / Math.ceil(n / cols) - 200))) + 'px');
+      // the cards tell how tall they really are: smaller pictures until the last row stands in the panel, no pictures when that is not enough
+      for (var t = 0, over; t < 3 && (over = fan.getBoundingClientRect().top + fan.scrollHeight - db.getBoundingClientRect().bottom + 8) > 0 && !fan.classList.contains('slimc'); t++) { var art = parseInt(fan.style.getPropertyValue('--art'), 10) - Math.ceil(over / Math.ceil(n / cols)); if (art < 34) fan.classList.add('slimc'); else fan.style.setProperty('--art', art + 'px'); }
+      WDHAND.arc(fan); return;
     }
     fan.classList.remove('dk', 'slimc');
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);

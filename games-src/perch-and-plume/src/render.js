@@ -44,42 +44,8 @@ function handPlace() {
   else if (!wide && h.parentNode !== $('#dockbody')) $('#dockbody').insertBefore(h, $('#hpg'));
 }
 function drawMat() { var s = matSeat(); renderMat(matPl(s), s); renderSupply(s); document.body.classList.toggle('rivalmat', s !== UI.view); }
-function costHTML(b) { return b.c.map(function (s) { if (s === '*') return foodIcon('any'); var p = s.split('|'); return p.length > 1 ? p.map(function (f) { return foodIcon(f); }).join('<i>/</i>') : foodIcon(s); }).join(b.c.some(function (s) { return s.indexOf('|') >= 0; }) ? '' : '<i>+</i>'); }
 // a bird card: size 'slot' (on the board: picture, points, eggs) | 'tray' (picture + points) | 'hand' / 'big' (the readable card:
 // big picture, name, points in large type, habitat band with words, food cost as at most 3 icons with words, power in one sentence)
-function costItems(b) {
-  return b.c.slice(0, 3).map(function (s) {
-    if (s === '*') return '<span class="ci">' + foodIcon('any') + '<small>any</small></span>';
-    var p = s.split('|');
-    return p.length > 1 ? '<span class="ci or">' + p.map(function (f) { return foodIcon(f); }).join('<em>or</em>') + '<small>' + p.map(function (f) { return FOODW[f] || f; }).join(' or ') + '</small></span>' : '<span class="ci">' + foodIcon(s) + '<small>' + (FOODW[s] || s) + '</small></span>';
-  }).join('') + (b.c.length > 3 ? '<span class="ci more">+' + (b.c.length - 3) + '</span>' : '');
-}
-function bigCardHTML(id, attrs, extra, cls) {
-  var b = B[id], sp = shortPower(id), habs = b.h.split('');
-  var h = '<div class="bc big ' + (cls || '') + '" ' + (attrs || '') + ' aria-label="' + esc(b.n + ', ' + b.p + ' points, ' + sp.when + ': ' + sp.txt) + '">';
-  h += '<div class="bk-pic">' + artHTML('bird-' + id) + '</div>';
-  h += '<div class="bk-body"><div class="bk-hab">' + (habs.length === 3 ? '<span class="hb hA">Any habitat</span>' : habs.map(function (x) { return '<span class="hb h' + x + '">' + HABW[x] + '</span>'; }).join('')) + '</div>';
-  h += '<div class="bk-hd"><span class="bk-nm">' + esc(b.n) + '</span><span class="vpb"><b>' + b.p + '</b><small>' + (b.p === 1 ? 'point' : 'points') + '</small></span></div>';
-  h += '<div class="bk-cost">' + (b.c.length ? costItems(b) : '<span class="ci free">Free</span>') + '</div>';
-  h += '<div class="bk-pw ' + (sp.col || 'none') + '">' + (sp.when ? '<b>' + sp.when + ':</b> ' : '') + esc(sp.txt) + '</div>';
-  return h + (extra || '') + '</div></div>';
-}
-function cardHTML(id, size, st, attrs) {
-  if (size === 'hand' || size === 'big') return bigCardHTML(id, attrs);
-  var b = B[id], pw = PP.power(id), col = pw.col || 'none';
-  var h = '<div class="bc ' + (size === 'slot' ? 'on-board' : 'mini') + '" ' + (attrs || '') + ' aria-label="' + esc(b.n + ', ' + b.p + ' points') + '">';
-  h += '<div class="pic">' + artHTML('bird-' + id) + '<span class="hband">' + b.h.split('').map(function (x) { return '<i class="h' + x + '"></i>'; }).join('') + '</span><span class="vp">' + b.p + '</span></div>';
-  if (size === 'tray') { var sp = shortPower(id); h += '<div class="nm">' + esc(b.n) + '</div><div class="tcx"><div class="bk-cost">' + (b.c.length ? costHTML(b) : 'Free') + '</div><p class="' + (sp.col || 'none') + '">' + esc(cap1(sp.txt)) + '</p></div>'; }   // cost and power are read on the laptop's desk; phones show them at a tap
-  if (size === 'slot') h += '<div class="bnm' + (st && (st.cache || st.tuck) ? ' one' : '') + '">' + esc(b.n.split(' ').pop()).replace(/(wood|tree|meadow|king|nut|sand|moon|black|humming|spoon|road|chicka|turn|fly|night|cormo|mergan|partr|bobo|gros|tit|pheas)(?=[a-z]{3,})/gi, '$1&shy;') + '</div>';   // R5: a played bird says its name on the board   // R19: a tray bird shows its name before you take it
-  if (size === 'slot' && st && (st.eggs || st.cache || st.tuck)) {
-    h += '<div class="meta">';
-    if (st.eggs) h += '<span class="mt e" title="' + st.eggs + (st.eggs === 1 ? ' egg' : ' eggs') + '">' + eggIcon() + '<b>' + st.eggs + '</b></span>';   // a stack is one token with its number on it
-    if (st.cache) h += '<span class="mt f" title="stored food">' + foodIcon('any') + '<b>' + st.cache + '</b></span>';
-    if (st.tuck) h += '<span class="mt t" title="tucked cards"><i class="cardback"></i><b>' + st.tuck + '</b></span>';
-    h += '</div>';
-  }
-  return h + '</div>';
-}
 // ---------------- render
 function render() {
   if (!G) return;
@@ -151,7 +117,7 @@ function renderMid() {
   for (var i = 0; i < 5; i++) { var d = T.feeder[i]; f += d ? '<button type="button" class="die" data-a="die" data-i="' + i + '" aria-label="' + (d === 'gs' ? 'grub or seed' : d) + ' die">' + foodIcon(d) + '<small>' + (d === 'gs' ? 'either' : d) + '</small></button>' : '<span class="die gone"></span>'; }
   setH($('#feeder'), f);
   setH($('#tray'), T.tray.map(function (id, i) { return id ? '<div class="tcard' + (bonusAdv(G.pl[UI.view], id) ? ' bonadv' : '') + '">' + cardHTML(id, 'tray', null, 'data-a="tray" data-i="' + i + '" role="button" tabindex="0"') + '</div>' : '<div class="tcard"></div>'; }).join(''));
-  setH($('#deckb'), (ART.have['card-back'] ? artHTML('card-back') : '') + '<span>Deck</span><span>' + G.deck.length + '</span>');
+  setH($('#deckb'), artHTML('card-back') + '<span>Deck</span><span>' + G.deck.length + '</span>');
 }
 function rowLabel(p, h) {   // the printed action at the start of each row
   var y = PP.rowYield(p, h), word = h === 0 ? 'food' : h === 1 ? (y.n === 1 ? 'egg' : 'eggs') : (y.n === 1 ? 'card' : 'cards');
@@ -214,10 +180,10 @@ function renderDock(p, vs, cur) {
     if (tuckQ) st = '<div class="bk-st go">Tap to use this card</div>';
     else if (!mine) st = '';
     else if (ok[i]) st = '<div class="bk-st go">' + (UI.sel === i ? (UI.pend ? 'Chosen: tap Play to confirm' : 'Now tap a marked space on your board') : hintsOn() ? 'Tap to play: +' + b.p + (b.p === 1 ? ' point' : ' points') : 'Tap to play this bird') + '</div>';
-    else if (!Q) st = '<div class="bk-st no">' + esc(whyCant(id)).replace(/ for [^.]*/, '') + '</div>';   // the card itself says which bird
+    else if (!Q) { var why = whyCant(id); st = '<div class="bk-st no" title="' + esc(why) + '">' + (/food/.test(why) ? 'Needs food' : /egg/.test(why) ? 'Needs eggs' : 'No room') + '</div>'; }   // two words on the picture; a tap says the whole reason
     else st = '';
     var cls = (UI.sel === i ? 'sel' : '') + (mine && !Q && !ok[i] ? ' cant' : '') + (bp && bp.i === i ? ' bestc' : '');
-    var adv = mine ? bonusAdv(p, id) : null; if (adv) { cls += ' bonadv'; st = st ? st.replace(/<\/div>$/, '<span class="adv"> \u00b7 &#9733; ' + esc(adv) + '</span></div>') : '<div class="bk-st go">&#9733; Counts for ' + esc(adv) + '</div>'; }
+    if (mine && bonusAdv(p, id)) cls += ' bonadv';   // the star behind its name: it counts for my bonus card
     return bigCardHTML(id, 'data-a="hand" data-i="' + i + '" style="--k:' + ((k - (p.hand.length - 1) / 2) / p.hand.length).toFixed(3) + ';--n:' + p.hand.length + '" role="button" tabindex="0"', (bp && bp.i === i ? '<em class="bestb">Best</em>' : '') + st, cls);
   }).join('') : '<span class="empty">' + (G.phase === 'setup' ? 'Your starting birds are being chosen in the window above.' : !mine ? 'Your hand is empty right now.' : 'No birds in hand. Use Draw birds to get some.') + '</span>');
   if (UI.hix == null || UI.hix >= p.hand.length) UI.hix = 0;
@@ -251,9 +217,9 @@ function promptText(mine) {
   if (!Q) return UI.sel != null ? 'Tap the marked space on your board.' : UI.pickBird ? 'Pick a bird below.' : 'Your turn: choose one action.';
   var n = Q.d && Q.d.n, bn = Q.d && B[Q.d.id] ? B[Q.d.id].n + ': ' : '', pk = bn && PP.power(Q.d.as || Q.d.id);
   switch (Q.h) {
-    case 'die': return Q.d.src === 'share' ? 'Everyone takes 1 die: tap yours.' : 'Tap a food die in the feeder to take it (' + n + ' left).';
+    case 'die': return Q.d.src === 'share' ? 'Everyone takes 1 die: tap yours.' : 'Take a die from the feeder (' + n + ' left).';
     case 'egg': return Q.d.nest ? bn + 'lay 1 egg on a ' + Q.d.nest + ' nest.' : 'Tap a bird to lay an egg (' + n + ' left).';
-    case 'draw': return 'Tap a bird in the tray, or the deck, to take a card (' + n + ' left).';
+    case 'draw': return 'Take a bird: tray or deck (' + n + ' left).';
     case 'bonus': return Q.d.kind === 'card' ? 'Trade: tap a hand card to discard it for 1 more food.' : Q.d.kind === 'food' ? 'Trade: pay 1 food for 1 more egg?' : 'Trade: tap a bird with an egg to pay it for 1 more card.';
     case 'pwTuck': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + ': tuck a card?';
     case 'pwTrade': return B[G.pl[UI.view].board[Q.d.h][Q.d.c].id].n + (Q.d.k === 'eggFood' ? ': pay an egg for ' + Q.d.n + ' food?' : ': spend an egg?');
@@ -373,7 +339,6 @@ function glowNeed() {
   els = els.filter(Boolean); els.forEach(function (e) { e.classList.add('need'); });
   if (els[0] && (UI.pickBird || UI.pend)) { try { els[0].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } }
 }
-function rowMin() { return window.innerHeight <= 600 ? 44 : 52; }   // a habitat row never gets shorter than this on a phone (birds, egg chips and 44 px taps stay readable)
 function fitDock() {   // phones: the panel gets only the height the board leaves after 3 full rows; the panel scrolls instead of the rows shrinking
   var m = $('#mat'), de = document.documentElement; if (!m) return;
   if (window.innerWidth >= 1000 || window.innerWidth > window.innerHeight) { de.style.removeProperty('--gx-sheet-h'); return; }
@@ -391,10 +356,3 @@ function fitMat() {   // slots keep a card-like shape: width from the row height
   m.style.setProperty('--sw', Math.max(44, Math.floor(Math.min(w, Math.max(64, rowH * .95)))) + 'px');
 }
 // big card view (tap to inspect): the same readable card, larger, plus nest and egg facts
-function showCard(id, st, extra) { hideHelp();
-  var b = B[id], el = $('#pop');
-  var facts = '<div class="facts"><span>' + nestIcon(b.nest) + (b.nest === 'none' ? ' No nest of its own: holds no eggs' : ' Nest holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs')) + '</span>' + (st ? '<span>' + (st.eggs || 0) + ' egg' + (st.eggs === 1 ? '' : 's') + ' on it' + (st.cache ? ' · ' + st.cache + ' stored food' : '') + (st.tuck ? ' · ' + st.tuck + ' tucked' : '') + '</span>' : '') + '</div>';
-  el.innerHTML = '<div class="card" role="dialog" aria-label="' + esc(b.n) + '">' + bigCardHTML(id, '', facts, 'insp') +
-    '<div class="acts">' + (extra || '') + '<button type="button" class="btn pri" data-a="popx">Close</button></div></div>';
-  el.hidden = false;
-}

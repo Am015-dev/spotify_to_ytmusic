@@ -22,7 +22,7 @@
 
   // ------------------------------------------------------------------ validation (node-safe)
   var GOALS = ['win', 'score', 'margin', 'before-round', 'survive', 'mission', 'custom'];
-  var UNLOCKS = ['portrait', 'cardback', 'title', 'act', 'table', 'chapter', 'relic'];
+  var UNLOCKS = ['portrait', 'cardback', 'court', 'title', 'act', 'table', 'chapter', 'relic', 'court'];
   function lineText(l) { return typeof l === 'string' ? l : l && l.text; }
   GXC.validate = function (data) {
     var bad = [], add = function (m) { bad.push(m); };
@@ -58,7 +58,7 @@
       if (!c.stars || c.stars.length !== 3) add(at + 'needs exactly 3 stars');
       else c.stars.forEach(function (s) { if (!s.text || !s.test) add(at + 'star needs text and test'); });
       if (c.twist) { if (!twists[c.twist.id]) add(at + 'twist ' + c.twist.id + ' not in the twists menu'); if (!c.twist.text) add(at + 'twist needs text'); }
-      if (c.act >= 3 && c.boss && !c.twist) add(at + 'act 3 boss needs a twist');
+      if (c.act >= 3 && c.boss && !c.twist && !data.journey) add(at + 'act 3 boss needs a twist');
       if (c.act === 1 && c.hints !== true) add(at + 'act 1 needs hints:true');
       if (!c.easier) add(at + 'no easier block');
       (c.unlock || []).forEach(function (u) { if (UNLOCKS.indexOf(u.type) < 0) add(at + 'unknown unlock type ' + u.type); if (!u.text) add(at + 'unlock needs text'); });
@@ -389,9 +389,9 @@
     over = over || {};
     var won = over.won != null ? !!over.won : (function () { try { return !!O.isWon(G, def); } catch (e) { return false; } })();
     var stars = over.stars != null ? Math.min(over.stars, def.maxStars || 3) : countStars(G, def, won);
-    var st = rec(def.id), first = won && !st.beaten;
+    var st = rec(def.id), first = won && (!st.beaten || !!st.passed);
     if (won && stars >= (st.stars || 0)) st.got = starFlags(G, def, won, stars);   // which lines the best run earned, not just how many
-    if (won) { st.beaten = true; st.stars = Math.max(st.stars || 0, stars); if (def.easy) st.easy = true; st.losses = 0; }
+    if (won) { st.beaten = true; delete st.passed; st.stars = Math.max(st.stars || 0, stars); if (def.easy) st.easy = true; st.losses = 0; }
     else st.losses = (st.losses || 0) + 1;
     var unl = first ? (byId(def.id).unlock || []) : [];
     unl.forEach(function (u) { var k = u.type + ':' + (u.id || u.text); if (P.unlocked.indexOf(k) < 0) P.unlocked.push(k); });

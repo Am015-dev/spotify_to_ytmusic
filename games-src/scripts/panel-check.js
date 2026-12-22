@@ -7,7 +7,7 @@
 // Measured on the PICTURE behind the text (text hidden, screenshot), first three screens of each panel, at 2048x1146 dpr 1.25 and 402x724:
 //   contrast  worst quarter of the pixels behind a text < 4.5:1 (3:1 from 24 px, or bold from 18.66 px)
 //   small     text under 14 px, or a sentence (40+ letters) under 16 px
-//   long      a paragraph of 3+ lines with more than 80 letters a line
+//   long      a paragraph of 2+ lines with more than 80 letters a line
 //   texture   the ground behind the text is not plain (spread of its lightness > 9 of 255 between the 10th and 90th percentile, x2.5)
 //   entries   more than 6 entries in the menu (close button not counted)
 //   edges     more than 4 different left edges among the lines that start a block
@@ -20,9 +20,10 @@ const want = A[0] && !A[0].startsWith('-') ? A[0] : 'all', SLUGS = want === 'all
 const SHOTS = arg('--shots'), HTML = arg('--html'), REPORT = arg('--report'), V = A.includes('-v');
 const SIZES = { laptop: { viewport: { width: 2048, height: 1146 }, deviceScaleFactor: 1.25 }, phone: { viewport: { width: 402, height: 724 }, deviceScaleFactor: SHOTS ? 3 : 1, hasTouch: true, isMobile: true } };
 const USE = arg('--sizes', 'laptop,phone').split(','), PANELS = ['menu', 'rules', 'log', 'settings'];
+const GO = '^\\W*(skip|play\\b|start|let.?s|begin|dive|keep these|to the briefing|continue|go\\b|got it|ok\\b|next|ready|fly|tap to)', SHUT = '^\\W*(close|x|×|✕)\\W*$';
 const CHROME = '/opt/pw-browsers/chromium';   // the container's own browser; a pinned playwright looks for another build
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const NAME = { menu: '^\\W*(menu|game menu|options and menu|pause)\\b', rules: '^\\W*(rules|how to play|rule ?book|the rules|help)\\b', log: '^\\W*(log|game log|history|chronicle|what happened|journal|diary|story so far|events)\\b', settings: '^\\W*(settings|options|sound|preferences)\\b' };
+const NAME = { menu: '^\\W*(menu|game menu|options and menu|more controls|pause)\\b', rules: '^\\W*(rules|how to play|rule ?book|the rules|help)\\b', log: '^\\W*(log|battle log|game log|history|chronicle|what happened|journal|diary|story so far|events)\\b', settings: '^\\W*(settings|options|preferences)\\b' };
 
 // timers run 15x faster, but the 3D picture is drawn at most 5 times a second and stands still while a panel is measured (software 3D ate 90 s a game)
 const FAST = () => { const S = 15, st = setTimeout.bind(window), si = setInterval.bind(window), pn = performance.now.bind(performance), dn = Date.now.bind(Date), p0 = pn(), d0 = dn(); window.__still = false; window.__wait = st; let sd = 7; Math.random = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -36,10 +37,10 @@ const LIB = `(()=>{ if(window.__pc) return; const SKIP='[id^=gxdev],[class*=gxde
  window.__pc={shown,texts,onScreen,old:new WeakSet(),mark(all){this.old=new WeakSet();for(const t of texts())if(all||t.r.some(q=>{const x=q.left+q.width/2,y=q.top+q.height/2;return x>0&&y>0&&x<innerWidth&&y<innerHeight&&onScreen(x,y,t.e)}))this.old.add(t.n)}}})()`;
 
 // a button (or tab) with this name that can be tapped now; inside the open panel first, then on the table
-const FIND = ({ re, fresh }) => {
+const FIND = ({ re, fresh, not }) => {
   const P = window.__pc, R = new RegExp(re, 'i');
   for (const b of document.querySelectorAll('button,[role=button],[role=tab],a,summary,[data-gx]')) {
-    if (!P.shown(b) || b.disabled) continue; const names = [b.getAttribute('aria-label'), b.innerText, b.title].map(s => (s || '').replace(/\s+/g, ' ').trim()); if (!names.some(s => s && s.length < 90 && R.test(s))) continue;
+    if (!P.shown(b) || b.disabled) continue; const names = [b.getAttribute('aria-label'), b.innerText, b.title].map(s => (s || '').replace(/\s+/g, ' ').trim()); if (!names.some(s => s && s.length < 90 && R.test(s)) || not && names.find(Boolean) === not) continue;
     if (fresh) b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (r.width < 12 || r.height < 12 || x < 0 || y < 0 || x > innerWidth || y > innerHeight || !P.onScreen(x, y, b)) continue;
     return { x, y, s: names.find(Boolean) };
   }
@@ -47,13 +48,24 @@ const FIND = ({ re, fresh }) => {
 };
 // the panel: every text that was not there before; its lines, entries and scroller
 const READ = () => {
+  for (const a of document.getAnimations()) if (a.effect && a.effect.getComputedTiming().endTime !== Infinity) try { a.finish(); } catch (e) { }   // a window that is still sliding in is measured where it lands
   const P = window.__pc; let T = P.texts().filter(t => !P.old.has(t.n)); if (T.length < 2) return null;
-  let box = T[Math.floor(T.length / 2)].e; while (box.parentElement && T.filter(t => box.contains(t.n)).length < T.length * .8) box = box.parentElement; T = T.filter(t => box.contains(t.n));   // the panel, not what the table changed meanwhile
+  // the panel = the biggest group of new texts that lie ON TOP, in one element that holds no text of the table (a text that was there before or is covered now)
+  const top = t => t.r.some(q => { const x = q.left + q.width / 2, y = q.top + q.height / 2; return x > 0 && y > 0 && x < innerWidth && y < innerHeight && P.onScreen(x, y, t.e); }), inView = t => t.r.some(q => q.top > 0 && q.bottom < innerHeight && q.left > 0 && q.right < innerWidth);
+  const cut = t => { for (let a = t.e.parentElement; a && a !== document.body; a = a.parentElement) { if (/(auto|scroll|hidden)/.test(getComputedStyle(a).overflowY)) { const c = a.getBoundingClientRect(), q = t.r[0]; if (q.top + q.height / 2 > c.bottom || q.top + q.height / 2 < c.top) return true; } } return false; };   // scrolled out of the panel, not covered
+  const hit = t => { const q = t.r[0]; return document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); };   // covered by something of the panel itself (a sticky head) does not make it the table
+  const table = P.texts().filter(t => P.old.has(t.n) || inView(t) && !top(t) && !cut(t)), clean = new Map(), free = e => { if (!clean.has(e)) clean.set(e, !table.some(o => e.contains(o.n) && (P.old.has(o.n) || !e.contains(hit(o))))); return clean.get(e); }, G = new Map();
+  const up = t => { let a = t.e; while (a.parentElement && a.parentElement !== document.body && free(a.parentElement)) a = a.parentElement; return a; };
+  for (const t of T) if (top(t)) { const a = up(t); if (free(a)) G.set(a, (G.get(a) || 0) + 1); }
+  for (const [a] of G) G.set(a, [G.get(a), T.filter(t => a.contains(t.n)), a]);
+  const best = [...G.values()].sort((a, b) => b[0] - a[0])[0]; if (!best || best[0] < 3) return null; T = best[1];
+  const mine = new Set(T.map(t => t.n)), rest = P.texts().filter(t => inView(t) && !mine.has(t.n)), still = rest.filter(top).length; if (rest.length > 8 && still > rest.length * .5 && !best[2].closest('[role=dialog]')) return null;   // the table still lies open: nothing was opened, it only moved (a small dialog may lie beside it)
   const vis = [], W = innerWidth, H = innerHeight;
+  const box = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/(auto|scroll)/.test(getComputedStyle(a).overflowY) && a.scrollHeight > a.clientHeight + 2) return a.getBoundingClientRect(); return { top: 0, bottom: H }; };
   for (const t of T) {
-    const r = t.r.filter(q => q.left + q.width / 2 > 0 && q.top > 0 && q.left + q.width / 2 < W && q.bottom < H && P.onScreen(q.left + q.width / 2, q.top + q.height / 2, t.e)); if (!r.length) continue;
+    const B = box(t.e), r = t.r.filter(q => q.top >= B.top && q.bottom <= B.bottom && q.left + q.width / 2 > 0 && q.top > 0 && q.left + q.width / 2 < W && q.bottom < H && P.onScreen(q.left + q.width / 2, q.top + q.height / 2, t.e)); if (!r.length) continue;
     const c = getComputedStyle(t.e), col = t.e.closest('svg') ? c.fill : c.webkitTextFillColor || c.color, m = (col.match(/[\d.]+/g) || [0, 0, 0]).map(Number); let a = m[3] === undefined ? 1 : m[3]; for (let x = t.e; x; x = x.parentElement) a *= +getComputedStyle(x).opacity;
-    if (t.e.closest('svg')) continue;   // letters inside a drawing are part of the picture
+    if (t.e.closest('svg,[role=img]')) continue;   // letters inside a drawing or a card picture are part of the picture
     let b = t.e; while (b.parentElement && /^inline/.test(getComputedStyle(b).display) && !/^(BUTTON|A)$/.test(b.tagName)) b = b.parentElement;
     vis.push({ t: t.t, fs: parseFloat(c.fontSize), bold: +c.fontWeight >= 700, c: [m[0], m[1], m[2], a], r: r.slice(0, 3).map(q => [q.left, q.top, q.width, q.height]), b });
   }
@@ -77,17 +89,18 @@ const PIX = async ({ b64, vis }) => {
 
 async function measure(page, name, shot) {
   const m = { min: 99, minT: '', contrast: [], small: [], long: [], texture: [], entries: 0, edges: 0, n: 0, sevenLow: 0 }, seen = new Set(), lefts = {};
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0, moved = 0; k < 3; k++) {
     const R = await page.evaluate(READ); if (!R) break; if (shot && k === 0) await page.screenshot({ path: shot });
     if (!k) m.btn = R.btn;
     const st = await page.addStyleTag({ content: HIDE }); const b64 = (await page.screenshot({ scale: 'css' })).toString('base64'); await st.evaluate(e => e.remove());
+    const R2 = moved < 4 && await page.evaluate(READ), at = q => JSON.stringify(q.vis.map(t => [t.t, t.r])); if (R2 && at(R2) !== at(R)) { moved++; k--; await sleep(150); continue; }   // the window moved between the two pictures: measure again
     const px = await page.evaluate(PIX, { b64, vis: R.vis });
     R.vis.forEach((t, i) => { const key = t.t + t.fs; if (seen.has(key)) return; seen.add(key); m.n++; const [c, s] = px[i], q = `"${t.t.slice(0, 34)}"`;
       if (c < m.min) { m.min = c; m.minT = q; } if (c < 7) m.sevenLow++;
       if (c < (t.fs >= 24 || t.bold && t.fs >= 18.66 ? 3 : 4.5)) m.contrast.push(`${q} ${c.toFixed(1)}:1`);
       if (t.fs < 13.95 || t.t.length >= 40 && t.fs < 15.95) m.small.push(`${q} ${t.fs.toFixed(1)}px`);
       if (s > 22) m.texture.push(`${q} ${Math.round(s)}`); });
-    R.blocks.forEach(b => { if (b.lines >= 3 && b.len / b.lines > 80) m.long.push(`"${b.txt.slice(0, 34)}" ${Math.round(b.len / b.lines)}`); if (b.edge) { const x = Math.round(b.left / 6) * 6; lefts[x] = (lefts[x] || 0) + 1; } });
+    R.blocks.forEach(b => { if (b.lines >= 2 && b.len / b.lines > 80) m.long.push(`"${b.txt.slice(0, 34)}" ${Math.round(b.len / b.lines)}`); if (b.edge) { const x = Math.round(b.left / 6) * 6; lefts[x] = (lefts[x] || 0) + 1; } });
     if (R.more < 20) break; await page.evaluate(() => { __pcS.scrollTop += __pcS.clientHeight * .9; }); await sleep(120);
   }
   if (!m.n) return null; m.edges = Object.keys(lefts).length; m.long = [...new Set(m.long)];
@@ -104,14 +117,22 @@ async function game(br, base, slug, size) {
   try {
     await page.goto(`${base}/${slug}/?dev=1`, { waitUntil: 'load' }); await page.waitForFunction(() => window.GXDEV_ACT && document.querySelector('button'), null, { timeout: 15000 }).catch(() => { }); await sleep(900);
     await page.evaluate(async () => { const act = (n, a) => window.GXDEV_ACT(n, a || {}); try { await act('newGame'); } catch (e) { } await new Promise(r => __wait(r, 600)); for (let i = 0; i < 6; i++) { try { await act('move', { index: 0 }); } catch (e) { } await new Promise(r => __wait(r, 200)); } }).catch(() => { });
-    await sleep(500); await page.evaluate(LIB); await page.evaluate(() => { __still = true; __pc.mark(); });
+    await sleep(400); await page.evaluate(LIB);
+    // title, goal card, story, "tap to go on": go through them like a player until the menu button can be tapped
+    const ready = async () => { for (let i = 0, last = ''; i < 9; i++) { if (await page.evaluate(FIND, { re: NAME.menu })) return; const g = await page.evaluate(FIND, { re: GO, not: last }) || await page.evaluate(FIND, { re: SHUT }); if (process.env.PC_DEBUG) console.error(slug, size, i, g && g.s); if (g && g.s !== last) await tap(page, g); else { const v = SIZES[size].viewport; await page.mouse.click(v.width / 2, v.height * .55); await sleep(300); } last = g && g.s; await sleep(250); } };
+    await ready();
+    await page.evaluate(() => { __still = true; __pc.mark(); });
     const openMenu = async () => { const b = await page.evaluate(FIND, { re: NAME.menu }); if (b) await tap(page, b); return !!b; };
-    for (const p of PANELS) {
-      let ok = false; await page.evaluate(() => __pc.mark());   // the table may have moved on since the last panel
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${slug}-${size}-table.png`) });
+    for (let i = 0, again = 0; i < PANELS.length; i++) { const p = PANELS[i];
+      let ok = false; await page.evaluate(() => { __still = false; }); await ready(); await page.evaluate(() => { __still = true; __pc.mark(); });   // the table may have moved on since the last panel
       if (p === 'menu') ok = await openMenu();
       else { let b = await page.evaluate(FIND, { re: NAME[p] }); if (!b && await openMenu()) b = await page.evaluate(FIND, { re: NAME[p], fresh: 1 });
         if (b) { await page.evaluate(() => { if (__pc.texts().some(t => !__pc.old.has(t.n))) { __pc.keep = __pc.old; __pc.mark(1); } }); await tap(page, b); ok = true; } }
       if (ok) out.p[p] = await measure(page, p, SHOTS && path.join(SHOTS, `${slug}-${size}-${p}.png`));
+      if (process.env.PC_DEBUG && !out.p[p]) { await page.screenshot({ path: `${SHOTS || '/tmp'}/${slug}-${size}-${p}-miss${again}.png` }); console.error(slug, size, p, ok, await page.evaluate(() => { const T = __pc.texts(), n = T.filter(t => !__pc.old.has(t.n)); return T.length + ' texts, new: ' + n.slice(0, 6).map(t => t.t).join(' / ') + ' | open ' + (typeof GX !== 'undefined' && GX.open); })); }
+      if (!out.p[p] && ok && again < 3) { again++; await page.evaluate(() => { __still = false; if (__pc.keep) { __pc.old = __pc.keep; __pc.keep = null; } }); const g = await page.evaluate(FIND, { re: GO }); if (g) await tap(page, g); await closeAll(page); await sleep(500); i--; continue; }   // the first tap was swallowed (story, "tap to go on"): once more
+      again = 0;
       await page.evaluate(() => { if (__pc.keep) { __pc.old = __pc.keep; __pc.keep = null; } }); await closeAll(page);
     }
   } catch (e) { out.err = String(e.message).split('\n')[0].slice(0, 90); }

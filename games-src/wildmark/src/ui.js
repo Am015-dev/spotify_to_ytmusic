@@ -1,5 +1,5 @@
 /* Wildmark UI: title (Story / Quick game / How to play), the hex map (SVG, pan + pinch + wheel zoom), the market dock, computer turns,
-   hot-seat, scoring pops, result screen, save/resume. Story = campaign.js, tutorial = tutor.js, help + bulb = help.js. */
+   hot-seat, scoring pops, result screen, save/resume. Journey = campaign.js + place.js + figures.js, tutorial = tutor.js, help + bulb = help.js. */
 var G = null, AIDELAY = 650, ANIM = true;
 var UI = { view: 0, mode: 'quick', ghost: null, free: null, wipe: null, undo: null, pan: { z: 1, tx: 0, ty: 0 }, panT: null, userPan: 0, lit: null, busy: false, camp: null, humans: 1, cfg: null, prefs: {} };
 var SZ = 40, SQ3 = Math.sqrt(3), ZMIN = 47 / (SQ3 * (SZ - 1));   // smallest auto-fit zoom: a hex is 47 px wide (44 px tap rule + margin)
@@ -76,7 +76,7 @@ function newGame(cfg) {
   var ai = [], names = [];
   for (var i = 0; i < cfg.np; i++) { ai.push(i < cfg.humans ? null : (cfg.lvBy && cfg.lvBy[i]) || cfg.ai); names.push(i < cfg.humans ? (cfg.humans > 1 ? 'Ranger ' + (i + 1) : 'You') : (cfg.names && cfg.names[i]) || WM.RIVALS[(i - cfg.humans) % WM.RIVALS.length]); }
   if (cfg.humans === 1) names[0] = 'You';
-  G = WM.newGame({ np: cfg.np, seed: cfg.seed, ai: ai, names: names, turns: cfg.turns, acorns: cfg.acorns, no3: cfg.no3, cards: cfg.cards === 'a' ? null : cfg.cards, scen: cfg.scen });
+  G = WM.newGame({ np: cfg.np, seed: cfg.seed, ai: ai, names: names, turns: cfg.turns, acorns: cfg.acorns, skills: cfg.skills, no3: cfg.no3, cards: cfg.cards === 'a' ? null : cfg.cards, scen: cfg.scen });
   UI.aiHold = null; UI.aiRun = false; UI.cfg = cfg; UI.humans = cfg.humans; UI.view = 0; UI.lastHuman = 0; UI.ghost = null; UI.free = null; UI.wipe = null; UI.undo = null; UI.lit = null; UI.userPan = 0; UI.passed = -1;
   $('#start').hidden = true; document.documentElement.classList.remove('wm-title'); $('#rs').hidden = true; try { GX.close(); } catch (e) { }
   fitView(true); render(); step(); save(); musicSync(); goalShow();
@@ -574,7 +574,7 @@ var RULES_HTML = '<div class="howturn"><h3>How a turn works</h3><ol><li>Pick one
   '<h3>Ties</h3><p>Most acorns left wins a tie. Still tied after that: the win is shared.</p>' +
   '<h3>Which cards score</h3><p>Every animal has four scoring cards, A to D. The normal game draws one of the four for each animal. Set "Scoring cards" in the game options to change that: the A cards for a first game, the Family card (groups of 1, 2, 3 or more score 2, 5, 9) or the Middle card (groups of 2, 3, 4 or more score 5, 8, 12). With those two, one card scores all five animals.</p>' +
   '<h3>The 15 scenarios</h3><p>Each scenario fixes the five cards and sets one to four goals. You pass when you meet all of them, alone or against rivals. You do not have to win.</p>' +
-  '<h3>What is our own</h3><ul><li>Which animals live on which tile, and the starting tiles. The numbers of tiles, lands and tokens are the published ones.</li><li>The names of the cards and all pictures.</li></ul>';
+  '<h3>What is our own</h3><ul><li>The names of the cards and all pictures.</li></ul>';
 // ---------------------------------------------------------------- large view: tap a placed tile (when it is not a target) or hold a market tile/token
 function tileText(t, tok) {
   var h = '<p><b>' + t.t.map(function (x) { return WM.TER_NAME[x]; }).join(' and ') + '</b> tile' + (t.key ? ', a <b>keystone</b>: an animal placed here earns an acorn.' : (t.t.length > 1 ? '. Each half counts for its own terrain; edges must match to join a habitat.' : '.')) + '</p>';
@@ -669,8 +669,8 @@ function showResult() {
   if (G.solo) { var best = UI.prefs.best || 0; title = 'You scored ' + sc[0].total + (UI.mode === 'quick' && sc[0].total > best ? ': new best!' : best ? ' (best ' + best + ')' : ''); if (UI.mode === 'quick' && sc[0].total > best) { UI.prefs.best = sc[0].total; savePrefs(); } } else if (G.winner === -2) title = 'A shared win'; else title = (G.winner === me && UI.humans === 1 ? 'You win!' : G.seats[G.winner].name + ' wins!');
   var rs = $('#rs'), sg = G.scen ? WM.scenCheck(G, 0) : null, pass = sg && sg.every(function (x) { return x.ok; }); rs.hidden = false;
   if (sg) { title = 'Scenario ' + G.scen + (pass ? ' passed!' : ': not yet'); if (pass) { UI.prefs.scen = UI.prefs.scen || {}; UI.prefs.scen[G.scen] = 1; savePrefs(); } }
-  var camp = UI.mode === 'camp' && window.GXC && GXC.active();
-  rs.innerHTML = '<div class="rbox" data-art="' + ((sg ? pass : G.winner === 0 || G.solo) ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + (sg ? scenHTML(sg) : '') + marginLine(sc) + standHTML(sc, me) + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : (pass && G.scen < 15 ? '<button type="button" class="big" id="nextB">Next scenario</button>' : '') + '<button type="button" class="' + (pass && G.scen < 15 ? 'ab' : 'big') + '" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
+  var camp = UI.mode === 'camp' && window.GXC && GXC.active(), good = camp ? campIsWon(G, camp) : (sg ? pass : G.winner === 0 || G.solo); if (camp && G.solo) title = sc[0].total + ' points: ' + (good ? 'goal reached!' : camp.goal.value + ' were needed');
+  rs.innerHTML = '<div class="rbox" data-art="' + (good ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + (sg ? scenHTML(sg) : '') + marginLine(sc) + standHTML(sc, me) + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : (pass && G.scen < 15 ? '<button type="button" class="big" id="nextB">Next scenario</button>' : '') + '<button type="button" class="' + (pass && G.scen < 15 ? 'ab' : 'big') + '" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
   try { if (!camp && window.GNS && GNS.result) GNS.result({ game: 'wildmark', mode: UI.mode === 'tutorial' || UI.mode === 'coach' ? 'tutorial' : G.solo ? 'solo' : 'vs', seats: G.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai || undefined }; }), winner: G.winner, scores: sc.map(function (x) { return x.total; }), turns: G.turns }); } catch (e) { }
   if (typeof coachEnd === 'function') coachEnd();
 }
@@ -697,7 +697,7 @@ function showTitle() {
     (sv ? '<button type="button" class="big" id="resumeB">Resume game</button>' : '') +
     '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + '</small></button>' +
     (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
-    '<div class="trow"><button type="button" class="ab tstory" id="storyB">Story<small>' + (n ? n + '/' + CAMPAIGN.chapters.length + ' regions' : 'Ten chapters') + '</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
+    '<div class="trow"><button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
     '<button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button></div></div>';
 }
 // the title shows the game's own pieces: a few land tiles with their animals, on the wooden table
@@ -740,7 +740,7 @@ document.addEventListener('click', function (e) {
     case 'nextB': UI.setup.scen = UI.cfg.scen + 1; newGame(Object.assign({}, UI.cfg, { seed: null, scen: UI.cfg.scen + 1 })); break;
     case 'againB': if (UI.mode === 'quick' && UI.cfg) newGame(Object.assign({}, UI.cfg, { seed: null })); else showTitle(); break;
     case 'titleB': UI.sv = 'title'; showTitle(); break;
-    case 'campCont': $('#rs').hidden = true; try { GXC.finish(G); } catch (er) { console.error(er); } break;
+    case 'campCont': $('#rs').hidden = true; try { campDone(G); } catch (er) { console.error(er); } break;
     case 'passB': $('#pass').hidden = true; UI.passed = G.cur; UI.view = G.cur; fitView(true); step(); break;
     case 'w3B': if (!tutOK({ what: 'w3' })) break; WM.apply(G, { t: 'wipe3' }); sfx('wipe'); toast('Three tokens swept away.'); render(); break;
     case 'acornB': if (!tutOK({ what: 'acorn' })) break; UI.acornMenu = true; render(); break;
@@ -783,9 +783,10 @@ function boot() {
   GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; if (id === 'rulesd') fillRules(); };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { var a = document.createElement('button'); a.type = 'button'; a.className = 'gx-sb'; a.textContent = 'Title screen'; a.onclick = function () { GX.close(); UI.sv = 'title'; showTitle(); }; var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'gx-sb'; b2.textContent = 'New game'; b2.onclick = function () { GX.close(); UI.sv = 'setup'; showTitle(); }; var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'gx-sb'; rs.textContent = 'Restart'; rs.onclick = function () { GX.close(); if (UI.mode === 'camp' && UI.camp) campStart(UI.camp); else if (UI.cfg && UI.mode === 'quick') newGame(Object.assign({}, UI.cfg, { seed: null })); else { UI.sv = 'setup'; showTitle(); } }; S.appendChild(GX.row('This game', [rs, b2, a])); S.appendChild(GX.row('Hints', GX.onoff(hintsOn(), function () { hintsFlip(); }, 'Hints'), 'Point previews and the best pick')); },
+      menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['Lessons', function () { GX.close(); tutStart(); }],
+        ['New game', function () { GX.close(); if (UI.mode === 'camp' && UI.camp) campStart(UI.camp); else if (UI.cfg && UI.mode === 'quick') newGame(Object.assign({}, UI.cfg, { seed: null })); else { UI.sv = 'setup'; showTitle(); } }, !!(G && !G.over)], ['Leave', function () { GX.close(); UI.sv = 'title'; showTitle(); }]]; },
+      game: function (S) { S.appendChild(GX.row('Hints', GX.onoff(hintsOn(), function () { hintsFlip(); }, 'Hints'), 'Point previews and the best pick')); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; savePrefs(); }))); if (window.GXMUS && (window.WM_MUSIC || []).length) { var m = document.createElement('button'); m.type = 'button'; m.className = 'gx-sb'; m.textContent = 'Choose tracks'; m.onclick = function () { GXMUS.open(); }; S.appendChild(GX.row('Music', [m])); } },
-      help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); setTimeout(openRules, 50); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Tutorial'; tu.onclick = function () { GX.close(); tutStart(); }; S.appendChild(GX.row('Read', [r, tu])); },
       about: { name: 'Wildmark', version: '1.0', text: 'Original names and rules text. Temporary art icons: game-icons.net (Delapouite, Lorc), CC BY 3.0.' } });
     AIDELAY = GX.aiDelay ? GX.aiDelay(650) : 650; if (GX.onPref) GX.onPref(function (k) { if (k === 'ai') AIDELAY = GX.aiDelay(650); });
   } catch (e) { console.error(e); }

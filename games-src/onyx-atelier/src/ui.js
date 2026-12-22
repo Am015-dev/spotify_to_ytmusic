@@ -606,10 +606,14 @@ var UI = (function () {
     h += '<h3>Credits</h3><p>Game design adapted; names, art and code original. Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art drawn in code.</p>';
     var d = sheet(h, true), mb = d.querySelector('[data-mapbtn]'); if (mb) mb.onclick = function () { closeSheet(); OTUT.mapOnly(); };
   }
-  function menu() {
-    var d = sheet('<h2>Menu</h2><div class="menul"><button class="btn pri" data-a="resume">Resume</button>' + (U.tut ? '<button class="btn" data-a="stop">Stop the lesson</button>' : '') + '<button class="btn" data-a="new">New game</button>' + (window.OST ? '<button class="btn" data-a="story">Story map</button>' : '') + '<button class="btn" data-a="log">Game log</button><button class="btn" data-a="learn">Learn to play</button><button class="btn" data-a="rules">How to play</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="speed">Speed: ' + SPEED[speed()].n + '</button><button class="btn" data-a="title">Title screen</button></div>', true);
+  function menu(set) { set = set === true;   // two pages: the short menu, and behind it the switches and the seldom used doors
+    var d;
+    if (!set) {
+      d = sheet('<h2>Menu</h2>', true);
+      d.appendChild(GXM.menuList([['How to play', 'rules'], ['Game log', 'log']].concat(U.tut ? [['Stop the lesson', 'stop']] : [], [['New game', 'new']]), function () { menu(true); }, closeSheet));
+    } else d = sheet('<h2>Settings</h2><div class="menul"><button class="btn" data-a="back">Back to the menu</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="speed">Speed: ' + SPEED[speed()].n + '</button><button class="btn" data-a="learn">Learn to play</button>' + (window.OST ? '<button class="btn" data-a="story">Story map</button>' : '') + '<button class="btn" data-a="title">Title screen</button></div>', true);
     [].forEach.call(d.querySelectorAll('[data-a]'), function (b) { b.onclick = function () { var a = b.dataset.a; closeSheet();
-      if (a === 'stop') return window.OTUT && OTUT.end(); if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'speed') { LS('oa_speed', { calm: 'fast', fast: 'wait', wait: 'calm' }[speed()]); menu(); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
+      if (a === 'stop') return window.OTUT && OTUT.end(); if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'back') menu(); else if (a === 'speed') { LS('oa_speed', { calm: 'fast', fast: 'wait', wait: 'calm' }[speed()]); menu(true); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); menu(true); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
   }
 
   // ---------- hint (same evaluation as the normal rival) ----------

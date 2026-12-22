@@ -11,7 +11,7 @@
       return '<div class="tq" title="Personal quest. ' + esc(T.QUEST_REWARD) + '"><b>' + esc(D.HERO[h.cls].n) + '</b> <i>' + esc(q.q.n) + '</i><span>' + esc(q.q.text) + '</span><span class="tqb"><span style="width:' + pct(q.v, 0, q.q.goal) + '%"></span></span><em>' + q.v + '/' + q.q.goal + (h.qdone ? ' · ' + h.qdone + ' done' : '') + '</em></div>';
     }).join('');
     w.innerHTML = '<h3>Town of Wickdeep</h3><div class="tstats">' +
-      '<span class="ts" title="Prosperity grows with every won scenario (+2 for a boss), finished quests and some town events. Each town level stocks the shop with dearer items (up to ' + T.stockCap(CAMP) + ' gold now)."><b>Prosperity ' + pl + '</b><span class="tqb"><span style="width:' + pct(t.pros, lo, hi) + '%"></span></span><em>' + t.pros + (T.PROS[pl] ? '/' + hi : '') + '</em></span>' +
+      '<span class="ts" title="Prosperity grows with every won scenario (+2 for a boss), finished quests and some town events. New heroes may start at the town\'s level. The shop gets new things after adventures 9 and 15."><b>Prosperity ' + pl + '</b><span class="tqb"><span style="width:' + pct(t.pros, lo, hi) + '%"></span></span><em>' + t.pros + (T.PROS[pl] ? '/' + hi : '') + '</em></span>' +
       '<span class="ts" title="Reputation comes from town event choices. Every 3 points take 1 gold off each item in the shop; a bad name costs extra. Some event choices need a good name."><b>Reputation ' + (t.rep > 0 ? '+' : '') + t.rep + '</b><em>' + T.repName(t.rep) + ' · shop ' + (d > 0 ? d + ' gold off' : d < 0 ? (-d) + ' gold extra' : 'full price') + '</em></span></div>' +
       '<h4>Personal quests</h4>' + qs + (t.log.length ? '<p class="tlog">Latest: ' + esc(t.log[t.log.length - 1]) + '</p>' : '');
     return w;

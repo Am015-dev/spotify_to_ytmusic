@@ -123,3 +123,10 @@ html.cb .gx-cbm{display:inline}
 @media (max-height:620px){.gx-goal{gap:8px;padding:14px 14px 12px}.gx-goal-p{display:none}}
 @media (prefers-reduced-motion:reduce){.gx-toast,.gx-goal{animation:none}.gx-toast.out{transition:none}}
 html.gx-reduce .gx-toast,html.gx-noanim .gx-toast,html.gx-reduce .gx-goal,html.gx-noanim .gx-goal{animation:none}
+
+html body .gx-set.paged .gx-row-l small{font-size:16px!important;margin-left:0;padding-left:0}
+html body .gx-set.paged :is(.gx-row,.gx-row-l){margin-left:0;padding-left:0}
+html body .gx-set.paged button:disabled{opacity:1;color:inherit;border-style:dashed;background:none}
+html.gx-read body :is(#rulesd,#logd) .gx-drawer-body :is(p,li,dd,td,th){font-size:max(16px,1em)!important;line-height:1.5}
+html.gx-read body #rulesd .gx-drawer-body :is(p,li,dd){max-width:31em}
+html.gx-read body #rulesd .gx-drawer-body :is(h3,h4,small){font-size:max(16px,1em)!important}

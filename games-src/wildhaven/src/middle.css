@@ -16,7 +16,7 @@
 .whm .whm-card { position: relative; height: 96px; border-radius: 8px; }
 .whm .whm-card .wht-card { position: absolute; inset: 0; width: auto; height: auto; margin: 0; transform: none; --cw: 100%; --ch: 96px; }
 .whm .whm-card .wht-cfv .wht-cap, .whm .whm-card .wht-csize, .whm .whm-card .wht-cicons { display: none; }
-.whm .whm-card .wht-cpic { height: 52px; } .whm .whm-card .wht-cname { position: absolute; left: 2px; right: 2px; top: 53px; bottom: 2px; font-size: 14px; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; padding: 0; }
+.whm .whm-card .wht-cpic { height: 52px; } .whm .whm-card .wht-cname { position: absolute; left: 2px; right: 2px; top: 53px; bottom: auto; max-height: 2.12em; font-size: 14px; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; padding: 0; }
 .whm-num { position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #2b2418; color: #fff; font: 800 14px/20px system-ui, sans-serif; text-align: center; z-index: 2; }
 .whm-out .wht-card { filter: brightness(.74) saturate(.6); }
 .whm-rope::before { content: ''; position: absolute; left: -5px; top: -3px; bottom: -3px; width: 4px; border-radius: 2px; background: repeating-linear-gradient(180deg, #fff3d0 0 6px, #7a3b1e 6px 12px); z-index: 3; }
@@ -91,7 +91,7 @@
 /* the conditions of a card: red until I have them */
 .wht-cpic { position: relative; }
 .wh-needs { position: absolute; right: 2px; bottom: 2px; display: flex; gap: 2px; z-index: 1; }
-.wh-needs i { display: inline-flex; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
+.wh-needs i { display: inline-flex; white-space: nowrap; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
 .wh-needs i.wh-nono { color: #a3261a; box-shadow: 0 0 0 1px #a3261a; }
 #wht .wh-needs img, .wh-needs .wh-ic, .wh-needs .wh-ic svg { width: 16px !important; height: 16px !important; object-fit: cover; border-radius: 50%; display: block; filter: none; }
 .wh-need { display: flex; align-items: center; gap: 6px; margin: 3px 6px 0; font-size: 16px; font-weight: 700; color: #1f5a2d; } .wh-need.wh-nono { color: #a3261a; } .wh-need .wh-pic, .wh-need .wh-ic, .wh-need .wh-ic svg { width: 24px; height: 24px; }
@@ -156,3 +156,5 @@ button.wht-owner { border: 0; font-family: inherit; min-height: 0 !important; mi
 /* the journey: a drawn valley (valley.js) in the shared journey kit */
 .gxc.gxj-on { --gxj-head: #3a2614; --gxj-go: #2f7d3b; --gxj-road: #e9d3a0; --gxj-road-edge: #8a6a3a; --gxj-walk: #f2b01e; --gxj-walk-edge: #a8700f; --gxj-ahead: #b08a4e; --gxj-next: #d8562f; --gxj-done: #7cc68f; --gxj-ink: #2b2418; --gxj-dim: #5e5038; }
 .gxj-lv { background: #20140a !important; }
+/* laptop: a long name in the display gets three lines, nothing is cut */
+#wht.wht-pc .whm .whm-card .wht-cpic { height: 42px !important; } #wht.wht-pc .whm .whm-card .wht-cname { top: 43px !important; bottom: 1px !important; height: auto !important; max-height: none; display: block !important; font-size: 15px !important; line-height: 1.02 !important; overflow: hidden; }

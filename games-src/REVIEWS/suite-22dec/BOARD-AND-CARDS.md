@@ -17,10 +17,10 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | ochre-horizon | project cards | 208 | 1 (about 0 %) | 207 | DATA, all 208: only 50 even share kind, price and tags with a real card, 1 of them also the effect | yes, complete | large |
 | ochre-horizon | companies | 12 + beginner | beginner one | 12 | LIST, all; no power found that equals a real one | yes, complete | medium |
 | ochre-horizon | map | 61 spaces | 61 (100 %) | place names only | DATA, all 61 | yes | none |
-| wickdeep | hero cards | 4 heroes, 28 to 31 cards each | 0 | 116, plus 2 extra heroes | DATA: 10 first-level cards of one hero beside ours, 0 the same | yes, complete | large |
+| wickdeep | hero cards | 4 heroes, 28 to 31 cards each | 0 | 0; the 2 extra heroes sit behind one option | DATA: all cards the same by function (wickdeep/test/published.js), done 22 Dec night | yes, complete | done |
 | wickdeep | scenarios with maps | 25 | 0 | 25 | NOTES (the data file says "all designs are original") | yes (text and layout data) | large |
-| wickdeep | monsters and bosses | 13 + 3 | 0 | 16 + 4 | LIST of kinds; ours have own values and decks | yes, complete | medium |
-| wickdeep | items / events / battle goals | 52 / 22 / 32 | 0 / 0 / 5 | 52 / 22 / 27 | NOTES + `pub` flags; the counts 22 and 32 confirmed by DATA | mostly (36 items in the list found) | medium |
+| wickdeep | monsters and bosses | 13 + 3 | 0 | 0 | DATA: values and decks the same, done 22 Dec night | yes, complete | done |
+| wickdeep | items / events / battle goals | 52 / 22 / 32 | 0 / 0 / 5 | 0 / 22 / 27 | items: DATA, all 36 kinds the same, done 22 Dec night; NOTES + `pub` flags; the counts 22 and 32 confirmed by DATA | mostly (36 items in the list found) | medium |
 | perch-and-plume | bird cards | 170 | 0 whole cards; 41 kinds of power, most of them real kinds | 170 (cost, points, nest, eggs, which power) | DATA, all: 9 share cost, points, nest and eggs with a real card, none also the power | yes, complete | large |
 | perch-and-plume | bonus cards | 26 | 8 | 13 with the real condition but own numbers, 5 ours | DATA, all 26 | yes | small |
 | perch-and-plume | round goals | 16 | 16 (100 %) | 0 | DATA, all | yes | none |
@@ -40,17 +40,17 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | eternal-decks | number cards of the 12 sleepers | 12 decks of 8 in this stage | 11 power cards | 85 number cards, made by a formula (engine.js:54-68) | NOTES; code read | likely: online table files of the stages exist (not opened) | small once read |
 | eternal-decks | stages | 6 | 2 | 4 missing, not invented | LIST (public translated rule book) | partly | large |
 | eternal-decks | sleepers' curses and powers; row cards; gem recipes | 12; 12; 8 | all, by our notes | 0 | NOTES (two public summaries) | yes | none |
-| emberclimb | blessings | 20 | 2 | 18 | `pub` flags; a public list has all 20 lines | yes | small |
-| emberclimb | events | 50 | 13, and 9 with a number of ours | 28 | `pub` flags | yes (code repository) | medium |
-| emberclimb | foes | 69 in ours | 19, and 35 with a move of ours | 15 | `pub` flags; 1 foe compared, same | yes (code repository) | medium |
-| emberclimb | relics | 58 + 20 + starters = 83 | 48, and 29 with a number of ours | 6 | `pub` flags; all 83 read beside a public list: the marks look honest | yes | small |
-| emberclimb | player cards, different ones | 285 (381 with copies) | 211 (74 %), and 63 with a number of ours | 11 | DATA for kind, cost, rarity (53 to 57 of about 60 per hero); effects of 9 warrior cards, all the same | yes | medium |
-| emberclimb | boards | 3 acts | act 1 | acts 2 and 3, token mix | NOTES | not looked for | small |
+| emberclimb | blessings | 20 | 20 | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | events | 41 different on 51 cards | 41 | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | foes | 64 | 60, and 3 where two sources differ | 1 (story only) | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | relics | 83 | 82, and 1 where two sources differ | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | player cards, different ones | 285 (381 with copies) | 285 | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
+| emberclimb | boards | 3 acts, 4 boards | all, with the token mix | 0 | `pub` flags, done 22 Dec (rules-notes.md) | - | done |
 | tidewake | leviathan tiles | 10 | the form (4 steps + 1 turn each) | the arrows of all 10 | searched again, only the form is described | no | small, needs a real box |
 | tidewake | current tiles | 56 | 35 different ones (every possible one) | which 21 are doubled | proven by arithmetic; doubles not found | no | small, needs a real box |
-| wildmark | land tiles | 85 | land kinds: 25 single, 6 per pair | animals on the tiles, all 85 | DATA: at most 52 of 85 agree, by chance | yes, complete | small |
-| wildmark | starters | 5 | 0 | 5 | DATA | yes, complete | small |
-| wildmark | scoring cards | 20 (A to D) | 5 (A) | 0 known; 15 "?" | A from MEM; B to D not checked | yes | small check |
+| wildmark | land tiles | 85 | 85 | 0 (2 peak + marsh tiles from one source only) | DATA, two transcriptions; fixed 22 Dec | yes, complete | none |
+| wildmark | starters | 5 | 5 | 0 | rule book pictures; fixed 22 Dec | yes, complete | none |
+| wildmark | scoring cards | 20 (A to D) | 20 | 0 | photos of the printed cards and rule book; salmon D fixed 22 Dec | yes | none |
 | redline-rally | garage cards | 48 kinds | 48 | 0 | DATA, all 48, first printing (done 22 Dec, evening) | yes | none |
 | redline-rally | season events | 10 | 10, with set-up numbers | 0 | DATA, all 10 | yes | none |
 | redline-rally | circuits | 4 | length, laps, limits, corner lines, rival lines of all 4 | drawings | DATA, all 4 | yes | none |
@@ -112,14 +112,13 @@ State of the source files at about 19:00 UTC; several games were changed the sam
 | About | Games |
 |---|---|
 | 0 to 10 % | ochre-horizon cards, wickdeep content, perch-and-plume birds, vinegrave cards and places |
-| 40 to 75 % | emberclimb as a whole (cards 74 %, relics 58 %, foes 28 %, events 26 %, blessings 10 %) |
-| all but one group | eternal-decks (deck contents), wildmark (animals on tiles), wildhaven (map layouts), tidewake (monster arrows) |
-| 95 % and more | all others, as far as checked |
+| all but one group | eternal-decks (deck contents), wildhaven (map layouts), tidewake (monster arrows) |
+| 95 % and more | emberclimb (since 22 Dec), all others, as far as checked |
 
 ## 6. Order of work
 1. Decide the conflict between 3.5d and the note in ochre-horizon. It fixes what happens to four games.
-2. Small and public, so cheap: wildmark tiles and starters; vale black-backed tiles; perch bonus cards; emberclimb blessings; wildhaven s211.
-3. Medium: emberclimb events, foes and open card numbers; wildhaven map layouts from pictures; eternal-decks deck contents.
+2. Small and public, so cheap: wildmark tiles and starters; vale black-backed tiles; perch bonus cards; wildhaven s211.
+3. Medium: wildhaven map layouts from pictures; eternal-decks deck contents.
 4. Large: ochre cards and companies, perch birds, wickdeep heroes and scenarios, vinegrave cards.
 5. Needs a real box: tidewake arrows and doubles, lantern-dive log book, cauldron die.
 

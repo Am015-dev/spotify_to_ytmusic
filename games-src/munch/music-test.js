@@ -14,7 +14,7 @@ for(const [name,W,H] of [['390x763',390,763],['1280x800',1280,800]]){
   const playing=()=>p.evaluate(()=>GA.playing());
   await p.click('#modal [data-start="F"]');await p.waitForTimeout(2500);
   ok(await playing()==='main-b','['+name+'] game starts on default Dungeon track main-b (got '+await playing()+')');
-  await p.click('.dk-menub');await p.waitForTimeout(400);await p.click('#dkMenu [data-a="music"]');await p.waitForTimeout(500);
+  await p.click('.dk-menub');await p.waitForTimeout(400);await p.click('#dkMenu [data-gx-page=settings]');await p.click('#dkMenu [data-a="music"]');await p.waitForTimeout(500);
   ok(await p.isVisible('#dkMusic.on')||await p.isVisible('#dkMusic'),'['+name+'] music panel open');
   const hs=await p.evaluate(()=>[...document.querySelectorAll('#dkMusic .mchip')].map(e=>e.getBoundingClientRect().height));
   ok(hs.length>=20&&Math.min(...hs)>=44,'['+name+'] '+hs.length+' chips, min height '+Math.min(...hs).toFixed(1));

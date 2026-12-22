@@ -70,6 +70,9 @@
   // ------------------------------------------------------------------ settings panel
   // GX.settings({id, title, label, game, sound, speed, help, graphics, accessibility, about:{name, version, text}, shelf:'../'})
   // game / sound / speed / help / graphics / accessibility: optional fn(sectionEl) that appends the game's own rows.
+  // menu (opt-in, 22 Dec): fn() -> [[label, fn, sure], ...] in the order Rules, Lessons, New game, Leave. The drawer then opens on a short menu
+  //   (Continue, those entries, Settings before New game; at most 6) and the sections stand on a Settings page behind it. sure = the second tap does it.
+  //   GX.menuPage('settings') opens that page directly.
   // Sections are always in this order: Game · Sound · Speed · Help · Graphics · Accessibility · About (+ Developer with ?dev=1).
   GX.SECTIONS = ['Game', 'Sound', 'Speed', 'Help', 'Graphics', 'Accessibility', 'About'];
   GX.row = function (label, kids, hint) {
@@ -117,11 +120,18 @@
   GX.settings = function (o) {
     o = o || {}; GX._set = o;
     var id = o.id || 'gx-setd';
-    var body = el('div', 'gx-set');
+    var body = el('div', 'gx-set' + (o.menu ? ' paged' : ''));
     GX.drawer(id, o.title || 'Menu', body, false);
+    if (o.menu) doc.documentElement.classList.add('gx-read');   // the same reading size and line length for the rules page
+    var page = 'menu', head = function (t) { var d = doc.getElementById(id), h = d && d.querySelector('.gx-drawer-head h2'); if (h) h.textContent = t; };
+    GX.menuPage = function (p) { page = p; if (GX.open !== id) GX.show(id); page = p; render(); var d = doc.getElementById(id), f = d && d.querySelector(p === 'menu' ? '.gx-mi' : '.gx-set-back'); if (d) d.querySelector('.gx-drawer-body').scrollTop = 0; if (f) f.focus({ preventScroll: true }); };
     var render = function () {
       body.innerHTML = '';
-      var nav = el('nav', 'gx-set-nav'); nav.setAttribute('aria-label', 'Menu sections'); body.appendChild(nav);
+      if (o.menu) {
+        if (page === 'menu') { head(o.title || 'Menu'); body.appendChild(GX.menuList(o.menu(), function () { GX.menuPage('settings'); })); return; }
+        head('Settings'); var back = btn('gx-sb gx-set-back', 'Back to the menu', function () { GX.menuPage('menu'); }); body.appendChild(back);
+      }
+      var nav = el('nav', 'gx-set-nav'); nav.setAttribute('aria-label', 'Menu sections'); if (!o.menu) body.appendChild(nav);
       var secs = GX.SECTIONS.slice(); if (GX.dev) secs.push('Developer');
       secs.forEach(function (sec) {
         var key = sec.toLowerCase(), S = el('section', 'gx-sec'); S.id = id + '-' + key; S.setAttribute('aria-label', sec);
@@ -134,7 +144,7 @@
       });
     };
     GX._setRender = render;
-    GX.beforeShow(function (x) { if (x === id) render(); });
+    GX.beforeShow(function (x) { if (x === id) { page = 'menu'; render(); } });
     render();
     return id;
   };

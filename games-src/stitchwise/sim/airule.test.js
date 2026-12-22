@@ -27,12 +27,12 @@ function play(rule, a, b, seed, tool) {
 
 // the rule-aware computer (aware) and the same computer without the rule value (plain) play each other, seats alternating.
 // Strong play fills nearly everything in the end, so the test looks at who wins and at what the rule pays.
-for (const n of [8, 11, 26, 30]) {
+for (const n of [9, 15, 24, 30]) {
   test(`stop ${n}: the rule-aware computer earns more from the rule`, () => {
     const rule = stop(n).rule; let aware = 0, plain = 0;
     for (let i = 0; i < 60; i++) {
       const seat = i % 2, A = ai(false), P = ai(true), G = seat === 0 ? play(rule, A, P, 100 * n + i) : play(rule, P, A, 100 * n + i);
-      const pay = s => n === 11 ? L.swStats(G, s).dry : L.swScore(G, s).ex.reduce((a, x) => a + x[1], 0);
+      const pay = s => n === 15 ? L.swStats(G, s).dry : L.swScore(G, s).ex.reduce((a, x) => a + x[1], 0);
       aware += pay(seat); plain += pay(1 - seat);
     }
     console.log(`stop ${n}: aware ${aware / 60} plain ${plain / 60}`);
@@ -40,8 +40,8 @@ for (const n of [8, 11, 26, 30]) {
   });
 }
 
-test('stop 21: the computer uses its tool in most games', () => {
-  const rule = stop(21).rule;
+test('stop 20: the computer uses its tool in most games', () => {
+  const rule = stop(20).rule;
   let used = 0;
   for (let i = 0; i < 20; i++) {
     const G = play(rule, ai(false), ai(false), 2100 + i, ['thimble', 'thimble']);

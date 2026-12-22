@@ -21,15 +21,15 @@ One assertion per RULES-TRUTH rule. NA rules are excluded from the totals; DEFER
 | EXH | 7 | 0 | 0 | 0 | 6/6 |
 | XP | 9 | 0 | 0 | 0 | 2/2 |
 | LOOT | 8 | 0 | 0 | 0 | 4/4 |
-| ITEM | 12 | 0 | 0 | 1 | 7/7 |
+| ITEM | 11 | 0 | 0 | 2 | 7/7 |
 | PERK | 5 | 0 | 0 | 0 | 0/0 |
 | BGOAL | 4 | 0 | 0 | 0 | 0/0 |
 | SCEN | 13 | 0 | 0 | 0 | 8/8 |
 | CAMP | 15 | 0 | 0 | 1 | 0/0 |
 | SCALE | 5 | 0 | 0 | 0 | 2/2 |
-| **total** | **320** | **0** | **0** | **9** | **195/195** |
+| **total** | **319** | **0** | **0** | **10** | **195/195** |
 
-Basic rules covered: 195/195 (100.0%). Overall: 320/320 (100.0%).
+Basic rules covered: 195/195 (100.0%). Overall: 319/319 (100.0%).
 
 ## Deferred / NA (with reason)
 - SET-16 (advanced): NA standee counts are a physical limit; scenario data never asks for more than 10 of a type
@@ -40,4 +40,5 @@ Basic rules covered: 195/195 (100.0%). Overall: 320/320 (100.0%).
 - MON-9 (advanced): NA each of our monster types has its own deck (allowed: sharing is optional per type)
 - AI-18 (basic): NA the engine resolves every case by fixed tie-breaks (no players to ask in a digital game)
 - ITEM-9 (advanced): NA none of our items adds -1 modifier cards
+- ITEM-13 (advanced): NA no item of this box has charges (public item list)
 - CAMP-9 (advanced): NA party name and notes are bookkeeping; the campaign save keeps reputation, flags (achievements) and history

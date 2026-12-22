@@ -24,6 +24,7 @@ Cell maps are 9 rows of 9 signs split by `/`, `#` = marked.
 | rows n | each row that becomes full pays n buttons at once |
 | incpts | income counts as points at the end |
 | lonely n | each empty square without an empty neighbour costs n more |
+| strict n | every empty square costs n more |
 | finish n | first token on the last space: n points |
 | blocks n | each full block of the nine 3x3 blocks: n points |
 | tool id | both players hold this tool |

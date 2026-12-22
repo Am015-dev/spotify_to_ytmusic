@@ -31,6 +31,7 @@ function aiRuleVal(G, s) { // value of the stop rules for seat s (points as butt
   if (R.rows) for (var y = 0; y < 9; y++) if (rx.rows[s].indexOf(y) < 0) { var row = []; for (var x = 0; x < 9; x++) row.push(y * 9 + x); sh = aiCov(b, row); v += R.rows * sh * sh * sh; }
   if (R.rain && !rx.rain[s]) swMap(R.rain.cells).forEach(function (k) { if (b[k] === -1) v -= 1.5; });
   if (R.lonely) v -= R.lonely * swLonely(b);
+  if (R.strict) v -= R.strict * swEmpty(b);
   if (R.ribbon) { var extra = Math.max(0, SW.BONUS_PTS - 7), n = SW.BONUS_SIZE, best = 0;
     for (var by = 0; by + n <= 9; by++) for (var bx = 0; bx + n <= 9; bx++) { var c = 0, bad = false; for (var j = 0; j < n; j++) for (var k = 0; k < n; k++) { var v2 = b[(by + j) * 9 + bx + k]; if (v2 === -2) bad = true; else if (swCovered(v2)) c++; } if (!bad) { var f = c / (n * n); if (f * f > best) best = f * f; } }
     if (G.bonus === s) v += extra; else if (G.bonus === null) v += extra * best; }

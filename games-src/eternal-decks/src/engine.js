@@ -19,7 +19,7 @@
     warden: { name: 'Bone Warden',   row: 0, curse: { n: [2, 8] },     ab: 'bones', pow: 'Get back one Favor', b: 1 },
     hex:    { name: 'Hex Mother',    row: 0, curse: { prism: 1 },      ab: 'brew', pow: 'Make a Gem for free', b: 1 },
     count:  { name: 'Night Count',   row: 0, curse: { c: ['purple'] }, ab: null, pow: 'No power card', b: 1 },
-    // the fourth members of the Summit and Hearth families (F1, F3; the Hollow family's is Night Count, F2). Appended last: a deck's cards depend on the place in this list
+    // the fourth members of the Summit and Hearth families (F1, F3; the Hollow family's is Night Count, F2)
     fox:    { name: 'Foxglove',      row: 0, curse: { n: [9] },        ab: 'crown', pow: 'Crown stand piece' },
     dust:   { name: 'Dustwrap',      row: 2, curse: { c: ['yellow'] }, ab: 'dust', pow: 'Draw 3 cards from any decks' }
   };
@@ -51,18 +51,21 @@
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
-  // R10 (DESIGNED): the nine Sleeper decks, built by a fixed formula so every game has the same decks.
-  var NUMS = [6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 3, 5];
+  // R10: the published decks (publisher's own product page, rulebook pictures). Number + colour (r b g y p; by, rg = two colours), P = Prism.
+  // The Ghost Quarter Sleepers of Stage B hold the same cards as their Stage A twins.
+  var DECKS = {
+    ash: '3g 6r 6y 7r 8r 8r 9r', salt: '1b 2g 5b 5r 6b 7b 7b', crown: '1y 3r 4g 5y 8y 9y 9y', fox: '1g 1g 2b 3y 6g 7g 8g',
+    lantern: '2g 2p 3p 6g 8g 9p P', bones: '1p 3y 4y 4p 7p 9y P', brew: '2b 3p 4b 5p 6p 7b 8p', count: '1r 3b 3g 3y 5r 8r P P',
+    mirror: '1by 2g 3by 4by 6by 8by 8g', maze: '1r 2rg 4r 4rg 5rg 9r 9rg', coil: '2by 4b 5y 5by 7y 7by 9by', dust: '1rg 1b 3rg 5b 6rg 7rg 8rg'
+  };
+  DECKS.shade = DECKS.lantern; DECKS.warden = DECKS.bones; DECKS.hex = DECKS.brew;
+  var COLC = { r: 'red', b: 'blue', g: 'green', y: 'yellow', p: 'purple' };
   // the public list of a Sleeper's 8 cards; newGame shuffles them, so the order stays unknown
-  function eternalDeck(id, k) {
-    if (k == null) k = Object.keys(ETERNALS).indexOf(id);
+  function eternalDeck(id) {
     var out = ETERNALS[id].ab ? [{ id: id + '-ab', k: 'ab', ab: ETERNALS[id].ab, of: id }] : [];
-    for (var j = 0, nn = 8 - out.length; j < nn; j++) {
-      var x = k * 7 + j, n = NUMS[(x * 29) % 63], c;
-      if (j === 2 || j === 5) c = (x % 2) ? ['red', 'green'] : ['blue', 'yellow'];
-      else c = [COLS[(x * 3 + k) % 5]];
-      out.push({ id: id + '-' + j, k: 'n', n: n, c: c });
-    }
+    DECKS[id].split(' ').forEach(function (t, j) {
+      out.push(t === 'P' ? { id: id + '-' + j, k: 'p' } : { id: id + '-' + j, k: 'n', n: +t[0], c: t.slice(1).split('').map(function (x) { return COLC[x]; }) });
+    });
     return out;
   }
   function starter(color, tag) { var a = []; for (var n = 1; n <= 5; n++) a.push({ id: tag + color[0] + n, k: 'n', n: n, c: [color] }); return a; }

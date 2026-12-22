@@ -127,7 +127,7 @@ T('R45', !!gemTo(6, 'r159').stars.r159 && !gemTo(6).stars.r159);
 { const E = ED.ETERNALS; const G = G0(); G.woke = [{ id: 'fox', gem: null }]; T('F1', ED.FAMILIES[0][3] === 'fox' && E.fox.ab === 'crown' && !fld(G, N(9, 'blue'), 2) && fld(G, N(8, 'blue'), 2)); }
 { const G = G0(); G.rows[1].et = ['count']; G.rows[1].w = 5; row(G, 1, [N(9, 'red'), N(8, 'blue'), N(7, 'red')]); hand(G, [N(3, 'green')]); G.decks.count = ED.eternalDeck('count');
   ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 1, wake: 'count' });
-  T('F2', ED.FAMILIES[1][3] === 'count' && G.woke.length === 1 && G.woke[0].id === 'count' && !G.keys && ED.eternalDeck('count').every(c => c.k === 'n') && !fld(G, N(3, 'purple'), 2) && fld(G, N(3, 'red'), 2)); }
+  T('F2', ED.FAMILIES[1][3] === 'count' && G.woke.length === 1 && G.woke[0].id === 'count' && !G.keys && !ED.eternalDeck('count').some(c => c.k === 'ab') && !fld(G, N(3, 'purple'), 2) && fld(G, N(3, 'red'), 2)); }
 { const G = G0(); const S = hand(G, [AB('dust'), N(2), N(3)], []); G.woke = [{ id: 'dust', gem: null }]; const ms = ED.legalMoves(G).filter(m => m.t === 'ab');
   const want = [G.seats[1].deck[0].id, G.seats[1].deck[1].id, G.seats[3].deck[0].id]; ED.play(G, ms.find(m => m.draw.join() === '1,1,3'));
   T('F3', !fld(G, N(3, 'yellow'), 2) && !fld(G, N(3, 'blue', 'yellow'), 2) && ms.every(m => m.draw.length === 3) && want.every(id => S.hand.some(c => c.id === id)) && G.seats[1].deck.length === 0 && ED.checkInvariants(G).length === 0);
@@ -182,7 +182,12 @@ const GB = o => ED.newGame(Object.assign({ seed: 5, stage: 'B' }, o));
   T('B12', G.rows[2].closed && !G.stars.lap4); }
 { const G = GB(); G.keys = 3; G.bStage = 'shade'; G.rows[0].et = ['count']; G.rows[0].lap = 3; G.rows[0].ghost = 'fair'; row(G, 0, [N(5, 'blue'), N(1, 'red'), N(2, 'blue'), N(3, 'red'), N(4, 'blue')]);
   hand(G, [N(9, 'green')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 0 }); T('B13', G.over === 'win' && G.keys === 4); }
-{ const d = ED.eternalDeck('count'); T('B14', d.length === 8 && d.every(c => c.k === 'n')); }
+{ const d = ED.eternalDeck('count'); T('B14', d.length === 8 && d.filter(c => c.k === 'n').length === 6 && d.filter(c => c.k === 'p').length === 2); }
+{ // card count: the 12 published Stage A decks
+  const ids = ED.FAMILIES.flat(), all = ids.flatMap(id => ED.eternalDeck(id)), c = k => all.filter(x => x.k === k).length;
+  const face = id => ED.eternalDeck(id).filter(x => x.k !== 'ab').map(x => x.k === 'p' ? 'P' : x.n + x.c.map(v => v[0]).join('')).join(' ');
+  T('count', ids.every(id => ED.eternalDeck(id).length === 8) && all.length === 96 && c('n') === 81 && c('p') === 4 && c('ab') === 11, [all.length, c('n'), c('p'), c('ab')].join('/'));
+  T('count-faces', face('ash') === '3g 6r 6y 7r 8r 8r 9r' && face('count') === '1r 3b 3g 3y 5r 8r P P' && face('maze') === '1r 2rg 4r 4rg 5rg 9r 9rg' && face('shade') === face('lantern') && face('warden') === face('bones') && face('hex') === face('brew')); }
 { let badB = 0; for (let g = 0; g < 30; g++) { const G = GB({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); badB += ED.checkInvariants(G).length; } }
   T('B-invariants', badB === 0, badB + ' broken'); }
 

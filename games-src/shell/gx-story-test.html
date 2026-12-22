@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story stage: test page</title>
+<link rel="stylesheet" href="gx-story.css"><style>body{margin:0;padding:24px;font:18px/1.5 system-ui,sans-serif;background:#eef1f4;color:#2a2622}button.t{font:inherit;padding:10px 16px;margin:4px;min-height:44px}</style>
+<h1>Story stage</h1><p>Two plain figures, one drawn with arms, one a single picture. Open a scene, or add <code>?story=all</code> to the address.</p>
+<p><button class="t" data-s="a1:before">Before stop 1</button><button class="t" data-s="a1:won">Won</button><button class="t" data-s="a1:won:close">Won just</button><button class="t" data-s="a1:won:big">Won big</button><button class="t" data-s="a1:lost">Lost</button><button class="t" data-s="r2">Between two regions</button></p>
+<script src="gx-story.js"></script>
+<script>
+/* example:start */
+GXStory.init({
+  story: {
+    cast: { you: 'You', baker: 'Old Baker' }, bg: ['green', 'hall'],
+    scenes: { open: { bg: 'green', cast: 'you@24', lines: ['you: Who left the oven on? | you!point', 'baker(oh): Not me! | +baker@76 baker!jump'] },
+      r2: { bg: 'hall', cast: 'you@24 baker@76', lines: ['baker: This is the hall. | baker!bow', 'you: It smells of bread. | ~you'] } },
+    stops: { a1: { foe: 'baker', pre: 'open', before: ['baker: Win, and the loaf is yours. | baker>loaf'], won: ['baker(sad): Take it. | baker> you>loaf', 'you: Thank you. | you!cheer'],
+      close: 'baker(sly): That was near! | baker> you>loaf', big: 'baker(oh): So fast? | baker<', lost: 'baker: I keep my loaf. | baker!laugh' },
+      a2: { foe: 'baker', pre: 'r2', before: ['baker: Once more? | baker!wave'], won: ['you: Two loaves!'], lost: 'baker: Not today.' } }
+  },
+  figures: {
+    you: { box: [100, 180], moods: ['oh'], svg: m => '<path d="M34 120h32l4 58H54l-4-34-4 34H30zM30 62h40l6 66H24z" fill="#3f6fa8"/><circle cx="50" cy="36" r="24" fill="#e9b98f"/><path d="M' + (m === 'oh' ? '52 48a5 5 0 1 0 .1 0' : '46 46q8 6 16 0') + 'M48 32v4M64 32v4" stroke="#2a2622" stroke-width="3" fill="none"/>',
+      arms: { box: [20, 60], pivot: [10, 8], hand: [10, 56], at: [[30, 70], [70, 70]], svg: '<path d="M10 8v42" stroke="#5b8bc4" stroke-width="14" stroke-linecap="round"/>' } },
+    baker: { src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180" width="120" height="180"><path d="M20 90h80l10 90H10z" fill="#a8503f"/><circle cx="60" cy="58" r="30" fill="#c98f63"/><path d="M30 40h60l6-30H24z" fill="#fff"/></svg>'), box: [120, 180], hand: [96, 120] }
+  },
+  things: { loaf: { canvas: g => { g.fillStyle = '#c98a45'; g.beginPath(); g.ellipse(50, 55, 44, 26, 0, 0, 7); g.fill(); } } },
+  backdrops: { green: { box: [200, 100], svg: '<path d="M0 0h200v100H0z" fill="#bcd9ea"/><path d="M0 70q60-24 200 0v30H0z" fill="#8fb56f"/>' }, hall: { canvas: (g, w, h) => { g.fillStyle = '#d9c7a3'; g.fillRect(0, 0, w, h); g.fillStyle = '#9a7748'; g.fillRect(0, 84, w, 16); } } },
+  colours: { you: '#3f6fa8', baker: '#a8503f' }
+});
+/* example:end */
+document.querySelectorAll('.t').forEach(b => b.onclick = () => { const a = b.dataset.s.split(':'); GXStory.play(a[0], a[1], null, a[2]); });
+</script>

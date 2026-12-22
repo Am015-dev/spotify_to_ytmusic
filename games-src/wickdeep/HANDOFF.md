@@ -36,3 +36,10 @@ Hold-outs and cage races (5, 7, 28, 32) last only 5 to 6 rounds; doors still use
   foe HP does not matter there, a longer hold would). Too hard on Harder: 34 with 2 (15 %).
 - The gate's robot cannot choose heroes (it presses Play / Next only), so src/dev.js offers the hero choice and the packing as legal moves; they press the real buttons.
 - Taller buttons, sheets and standees for 1366x768 are in table.css under max-height 880.
+
+## Published heroes, foes, items (22 Dec, night)
+- Files: src/cards.js (hero cards, perks), src/foes.js (foes, decks, bosses, stand-ins for old kinds), src/gear.js (items, shop), src/craft.js (all special card words: one hook per moment). content.js and stats.js are gone.
+- Tests: `node test/published.js` (numbers), `node test/effects.test.js` (one test per effect kind), `node tap-play.js 402 724 <out> <id> <heroes>` (an adventure to its end by real taps). `node balance.js 24 all tune` tunes extra foes only.
+- Saves: campaigns are upgraded (C.upgrade: old items are paid back in gold), a half-played old adventure is dropped.
+- Open: on a big TOUCH screen (tablet layout at laptop width) the two cards stretch into tall strips and the plain Move button is cut; with a mouse the desk layout is right.
+- Next: SCENARIOS-PLAN.md.

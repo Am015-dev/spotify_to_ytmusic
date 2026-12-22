@@ -4,7 +4,7 @@
 var SIMPLE = { on: true, pending: null, cur: null, checkT: 0, rollT: 0, skip: false, intent: null, sb: null, round: null, key: '' };
 try { SIMPLE.on = localStorage.getItem('gw-full') !== '1' && !/[?&]full=1/.test(location.search); } catch (e) { }
 try { if (localStorage.getItem('gw-lv') == null) localStorage.setItem('gw-lv', '"easy"'); } catch (e) { }   // Easy is the default difficulty
-SIMPLE.active = function () { return !!(SIMPLE.on && typeof UI !== 'undefined' && UI.mode !== 'tut' && UI.mode !== 'lesson'); };
+SIMPLE.active = function () { return !!(SIMPLE.on && typeof UI !== 'undefined' && UI.mode !== 'tut'); };
 var RAIL = [['lantern', 'Relic', 'lantern'], ['roll', 'Roll', 'hourglass'], ['act', 'You', 'swords'], ['rival', 'Rival', 'eye'], ['check', 'Check', 'crown']];
 var S_WHY = { cmove: 'The relic reaching the Furnace wins the war.', chide: 'A hidden relic can walk again.', nzmove: 'Riders near the relic make the Watch stronger.',
   attack: 'Beaten armies cannot defend your cities.', lattack: 'Beaten armies cannot defend your cities.', sortie: 'Break the siege before the walls fall.',
@@ -274,7 +274,7 @@ playEvents = function (evs, byAI) {
   if (SIMPLE.active()) evs.forEach(function (e) {
     if (e.k === 'round') SIMPLE.onRound(e);
     if (e.k === 'hunt' && e.rolls && e.rolls.length && !SIMPLE.pending) { SIMPLE.hunt = { e: e, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }
-    if (e.k === 'tile' && e.why === 'road' && !SIMPLE.pending && !(window.FG && FG.on())) { SIMPLE.hunt = { e: { k: 'hunt', rolls: [], need: 0, hits: 1, road: 1 }, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }   // the Furnace Road: a tile at every step, no dice
+    if (e.k === 'tile' && e.why === 'road' && !SIMPLE.pending) { SIMPLE.hunt = { e: { k: 'hunt', rolls: [], need: 0, hits: 1, road: 1 }, dmg: 0, tile: null }; SIMPLE.pending = 'hunt'; }   // the Furnace Road: a tile at every step, no dice
     if (e.k === 'tile' && SIMPLE.hunt && SIMPLE.pending === 'hunt') { SIMPLE.hunt.dmg = e.dmg; SIMPLE.hunt.tile = tileName(e.t); SIMPLE.hunt.t = e.t; SIMPLE.hunt.bag = [G.pool.length + 1, G.pool.concat([e.t]).filter(function (x) { return x.v === 3; }).length]; }
   });
   return _gwPlay(evs, byAI);

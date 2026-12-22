@@ -116,3 +116,7 @@ journey.stops.filter(st => st.rule).forEach(st => {
     }
   });
 });
+
+test('strict: every empty square costs more, for both', () => {
+  for (const s of [0, 1]) { const G = game({ strict: 2 }, 5, s); assert.deepStrictEqual(L.swScore(G, s).ex, [['Counted twice', -162]]); }
+});
