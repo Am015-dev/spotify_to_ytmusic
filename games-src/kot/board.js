@@ -68,7 +68,7 @@ function bfMarks(){const el=$bf('bmarks');if(!el)return;
   if(s.c&&s.c.H&&!s.hl)gain.push(`<span class="no">${canHealDice(p)?'♥ full':'♥ ✕ '}</span>`);
   if(!s.vp&&G.rolls>0)['1','2','3'].forEach(f=>{if((s.c&&s.c[f])===2)gain.push(`<span class="pair">one more ${f} → ★</span>`)});
   if(gain.length)at(bfMonXY(p.i,3.6),'gain',gain.join(''));
-  if(G.city<0&&!inCity(p.i)&&(!G.bayOn||G.bay<0))at(bfCityXY(),'city','<i class="crn"></i> <span>+1★</span>');
+  if(G.city<0&&!inCity(p.i)&&(!G.bayOn||G.bay<0))at(bfCityXY(),'city','<i class="crn"></i> <span>'+payIn()+'</span>');
   const h=mine+items.join('');if(h!==BF.marks){el.innerHTML=h;BF.marks=h}}
 // ---- the reroll: dice tumble and land one by one ----
 function bfRollWatch(){if(!G||G.rollId===BF.rid)return;const first=BF.rid<0;BF.rid=G.rollId;if(first||!bfAnim()||G.phase!=='roll')return;
@@ -168,7 +168,7 @@ function bfFinger(){const f=$bf('bfinger');if(!f)return;let el=null;
 {const _ih=introHTML;introHTML=function(){if(!(phOn()&&!PHONE.land))return _ih.apply(this,arguments);const me=meSeat(),q=me>=0?G.pl[me]:null;if(!q)return _ih.apply(this,arguments);
   return `<div class="intro bfintro"><p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</p>
    <div class="goal nocut"><p class="aim">Be first to <b>${GOAL()} ★</b>, or the last monster standing.</p>
-   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: +1 ★ going in, +2 ★ each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li></ul></div>
+   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li></ul></div>
    <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn?'<small>First you pick a secret power</small>':''}</button></div></div>`}}
 // ---- render hook ----
 // the score strip: in the top bar in portrait; landscape keeps its bar buttons and the chips stay in the rail

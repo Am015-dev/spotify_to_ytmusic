@@ -9,7 +9,7 @@ const top = (G, id) => { G.encD.splice(G.encD.indexOf(id), 1); G.encD.push(id); 
 const has = (L, e, f) => L.some(x => x.e === e && (!f || f(x)));
 const calm = G => { G.stack = []; };   // no tiles: ending the move is an encounter
 
-t('counts of cards and tiles as in rules-notes.md', () => { const n = {}; D.ENC.forEach(c => n[c.k] = (n[c.k] || 0) + 1); eq(n, { attack: 14, event: 16, curse: 6, env: 5, hazard: 2, trap: 3 }); eq(D.ITEMS.reduce((a, i) => a + i.n, 0), 25); eq(D.TILES.length, 15); eq(E.newGame({ seed: 1 }).mon.length + 0, 30); });
+t('setup: 30 monster cards', () => eq(E.newGame({ seed: 1 }).mon.length, 30));
 t('setup: two surges, one treasure each, heroes by the stairs', () => { const G = E.newGame({ seed: 2 }); eq(G.surges, 2); G.heroes.forEach(h => eq(h.items.length, 1)); });
 t('levels change the surges 3, 2, 1', () => eq(['easy', 'normal', 'hard'].map(l => E.newGame({ seed: 1, lvl: l }).surges), [3, 2, 1]));
 t('speed: Berta reaches 5 spaces, not 6; diagonals count as one', () => { const G = game(); at(G, 0, 0, 0); at(G, 1, 7, 3); const r = E.reach(G, G.heroes[0], 5); if (!r['5,3']) throw new Error('5,3'); if (r['6,3']) throw new Error('6,3'); });

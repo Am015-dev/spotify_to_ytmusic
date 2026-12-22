@@ -73,6 +73,8 @@ rules, same goals. The rules page says that this start is ours. The first game l
 - A typical die: in 6 of 8 positions two or more different kinds of action ended within 10 points of the best (`--choices`, only 24 games per action, so a rough number).
 - Time: one round took about 85 s on the table at normal speed plus about 20 taps, with an automatic player. With 5 s of thought per tap that is 3 minutes a round,
   about 30 minutes for a middle war. No person has timed it; one war in ten goes past 18 rounds.
+- Levels, the same ordinary Empire player against the three rivals, all starts mixed: he wins 83% on Easy (284 games), 56% on Normal (284), 42% on Hard (93, about 10 points
+  either way). Only the rival's play differs: Easy is careless, Hard tries his two best moves on a copy on a third of his turns, without seeing your cards.
 - The long war is NOT balanced: relic first 54%, the other plans 23 to 33%, and most games still end at round 10. It starts slower by nature; tune it only if he plays it.
 
 ## Played by hand after the build
