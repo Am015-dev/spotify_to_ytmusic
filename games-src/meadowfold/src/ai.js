@@ -76,15 +76,17 @@ var AI = (function () {
     if (lvl === 'easy' && typeof s.skill === 'number') STR = s.skill;   // journey rivals: a fixed strength
     else if (lvl === 'easy') { var hs = G.seats.filter(function (x) { return !x.ai; }); if (hs.length) { var hb = Math.max.apply(null, hs.map(function (x) { return E.score(x).total; })), a = E.score(s).total - hb; STR = Math.max(0, Math.min(1, EASY.mid - a / EASY.span)); } if (STR >= EASY.up) { G = saved; return plan('hard'); } }
     try {
-      if (s.offer) { var bi = 0, bv = -1; s.offer.forEach(function (id, i) { var v = Math.random() * (lvl === 'easy' ? 10 : 1) + (/fields|tree|mount/.test(E.card(id).sc) ? 2 : 0); if (v > bv) { bv = v; bi = i; } }); var m0 = { t: 'spirit', i: bi }; E.apply(m0); out.push(m0); s = E.seat(); }
+      if (s.offer) { var bi = 0, bv = -1; s.offer.forEach(function (id, i) { var v = Math.random() * (lvl === 'easy' ? 10 : 1) + (/fields|tree|mount|friends/.test(E.card(id).sc) ? 2 : 0); if (v > bv) { bv = v; bi = i; } }); var m0 = { t: 'spirit', i: bi }; E.apply(m0); out.push(m0); s = E.seat(); }
       cubesGreedy(out);
       // take a card first so the tokens can build toward it
       if (E.active(s) < 4 && G.row.length && (lvl !== 'easy' || Math.random() < .7 + .3 * STR)) {
         var best = -1, bvv = -1; G.row.forEach(function (id, i) { var v = cardValue(s, id, lvl); if (v > bvv) { bvv = v; best = i; } });
         if (best >= 0 && (lvl !== 'easy' || E.active(s) < 3 || bvv > 9)) { var mc = { t: 'card', i: best }; E.apply(mc); out.push(mc); cubesGreedy(out); }
       }
-      if (G.refuge && !(AI.off || {}).refuge && E.active(s) < (s.cards.length > 2 ? 4 : 3) && E.empties(s) > 6 && (lvl !== 'easy' || Math.random() < .5)) {   // a refuge while there is still room to build it
-        var ms = E.moves().filter(function (m) { return m.t === 'refuge'; }), bv2 = RH.t, bm2 = null; if (!s.ref.some(function (r) { return !r.done; })) ms.forEach(function (m) { var v = refHope(s, E.refTiles()[m.i], null); if (v > bv2) { bv2 = v; bm2 = m; } });
+      if (G.refuge && !(AI.off || {}).refuge && E.active(s) < 4 && E.empties(s) > 6 && (lvl !== 'easy' || Math.random() < .5)) {   // a refuge while there is still room to build it
+        var ms = E.moves().filter(function (m) { return m.t === 'refuge'; }), bv2 = E.active(s) < (s.cards.length > 2 ? 4 : 3) ? RH.t : 6.5,   // the last free place only for a stack that is half there
+           bm2 = null;
+        if (!s.ref.some(function (r) { return !r.done; })) ms.forEach(function (m) { var v = refHope(s, E.refTiles()[m.i], null); if (v > bv2) { bv2 = v; bm2 = m; } });
         if (bm2) { E.apply(bm2); out.push(bm2); }
       }
       // try every pocket; place its three tokens greedily (hard: also keeps the second-best line for each first token)
