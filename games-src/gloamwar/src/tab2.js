@@ -633,17 +633,6 @@ T2.seeTarget = function () {   // the ONE lit thing is always on the visible boa
   var cx = q.left + q.width / 2, cy = q.top + q.height / 2, m = 30; if (cx > bb.left + m && cx < bb.right - m && cy > bb.top + m + 20 && cy < bb.bottom - m) return;
   MV.tx += (bb.left + bb.width / 2) - cx; MV.ty += (bb.top + bb.height / 2) - cy; MV.apply(); T2.keepIn(); MV.apply();   // review 11: never park the map half off the board
 };   // INDICATOR-DIET: no edge arrows (the board always shows the whole map)
-T2.edgesOld = function () {   // a ring or the pulsing place outside the board view: a gold arrow token at the board's edge points to it (tap: look there)
-  var b = document.getElementById('board'); if (!b) return; var E = document.getElementById('t2edge'); if (!E) { E = document.createElement('div'); E.id = 't2edge'; E.setAttribute('data-tbl', 'edge'); b.appendChild(E); }
-  var bq = b.getBoundingClientRect(), now = Date.now(), want = {}, h = '';
-  Object.keys(T2.rings).forEach(function (r) { if (T2.rings[r] > now && (T2.lbl || {})[r]) want[r] = 'ring'; });
-  var bt = T2.bestTarget || ''; if (bt.indexOf('r:') === 0 && T2.myTurn()) want[bt.slice(2)] = 'go';
-  Object.keys(want).forEach(function (r) { var g = document.getElementById('rg-' + r); if (!g) return; var q = g.getBoundingClientRect(); if (!q.width) return;
-    var cx = q.left + q.width / 2 - bq.left, cy = q.top + q.height / 2 - bq.top; if (q.right > bq.left + 10 && q.left < bq.right - 10 && q.bottom > bq.top + 10 && q.top < bq.bottom - 10) return;
-    var x = Math.max(26, Math.min(bq.width - 26, cx)), y = Math.max(26, Math.min(bq.height - 26, cy)), a = Math.atan2(cy - y, cx - x) * 180 / Math.PI;
-    h += '<span class="t2ed ' + want[r] + '" data-er="' + r + '" role="button" tabindex="0" aria-label="Look at ' + T2.esc(REG[r].n) + '" style="left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px"><i style="transform:rotate(' + Math.round(a) + 'deg)">&#10148;</i><b>' + T2.esc(REG[r].n) + '</b></span>'; });
-  if (E._h !== h) { E._h = h; E.innerHTML = h; E.querySelectorAll('[data-er]').forEach(function (d) { d.onclick = function (e) { e.stopPropagation(); var g = document.getElementById('rg-' + d.getAttribute('data-er')); if (!g) return; var q = g.getBoundingClientRect(), b2 = b.getBoundingClientRect(); MV.tx += (b2.left + b2.width / 2) - (q.left + q.width / 2); MV.ty += (b2.top + b2.height / 2) - (q.top + q.height / 2); MV.clamp(); MV.apply(); T2.sfx('knock'); render(); }; ['pointerdown', 'touchstart', 'mousedown'].forEach(function (k) { d.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); }); }); }
-};
 T2.seeBattle = function () {   // a battle wholly off the board view glides into view once (the only time the table moves the camera)
   var to = G.pend && G.pend.h === 'battle' ? G.pend.d.to : null; if (!to || T2._sb === to + G.turn) return; T2._sb = to + G.turn;
   var g = document.getElementById('rg-' + to), b = document.getElementById('board'); if (!g || !b) return; var q = g.getBoundingClientRect(), bq = b.getBoundingClientRect();
