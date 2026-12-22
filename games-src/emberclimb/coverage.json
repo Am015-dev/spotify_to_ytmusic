@@ -604,7 +604,7 @@
      "state": "ours",
      "test": "",
      "source": "BOOK",
-     "note": "the engine resolves them in a fixed order"
+     "note": "the engine resolves them in the order a player would pick (block before damage); no chooser"
     },
     {
      "rule": "Play cards, potions and abilities in any order; discuss",
@@ -649,7 +649,7 @@
      "state": "part",
      "test": "",
      "source": "BOOK",
-     "note": "order is fixed in the engine; discard tested in \"hand is discarded, Dazed exhausts, Retain stays\""
+     "note": "fixed to the order a player would pick: Dull Rock first, then orbs, Block, relics, then Wrath and Burn damage"
     },
     {
      "rule": "Enemy turn: foes lose leftover block",
@@ -706,10 +706,9 @@
     },
     {
      "rule": "Players may switch rows between a combat and the next combat room",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "rows change only through card effects"
+     "state": "in",
+     "test": "rules-test.js \"Rows may be switched between fights, not inside one\"",
+     "source": "BOOK"
     },
     {
      "rule": "Each player has a row; one encounter card per row; summons to the right of their summoner",
@@ -1281,15 +1280,14 @@
     },
     {
      "rule": "Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act",
-     "state": "part",
-     "test": "rules-test.js \"any hero at 0 HP: the party loses; optional rule for bosses\"",
-     "source": "BOOK",
-     "note": "fight goes on and the climb ends after that boss; retargeting order not tested"
+     "state": "in",
+     "test": "rules-test.js \"Last Stand: foes of an empty row turn to the nearest row below\"",
+     "source": "BOOK"
     },
     {
      "rule": "Sequential turns (optional): one player turn at a time from the bottom row, die rolled once",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js \"Sequential turns: one hero at a time from the bottom row\"",
      "source": "BOOK"
     },
     {
