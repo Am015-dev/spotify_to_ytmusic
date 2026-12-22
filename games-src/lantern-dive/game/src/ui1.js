@@ -58,7 +58,7 @@ const isOver = () => G && G.phase === 'over';
 function jobs(s) { const o = []; G.tasks.forEach((t, i) => { if (t.owner === s) o.push(i); }); return o; }
 const jobDef = i => TASKS[G.tasks[i].id];
 const jobShort = i => TASKS[G.tasks[i].id].s;
-const jobText = i => TASKS[G.tasks[i].id].t;
+const jobText = i => TASKS[G.tasks[i].id].t.replace(/(\d+) \(3 divers\), (\d+) \(4\) or (\d+) \(5\)/, (m, a, b, c) => [a, b, c][G.np - 3]);
 const jobDiff = i => TASKS[G.tasks[i].id].d[G.np - 3];
 function jobSt(i) { if (!G) return 0; if (UI.holdJobs && UI.holdJobs.has(i)) return 0; if (G.phase === 'over' && G.result) return G.result.tasks[i]; return LD.jobStatus(G, i); }
 // tricks won per seat (public)

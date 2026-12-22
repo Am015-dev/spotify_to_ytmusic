@@ -62,14 +62,14 @@
 
   var lessons = [
     { id: 'dual', title: 'Dual cut', rule: 'Point at a crewmate wire, name a number you hold. If it matches, both wires are cut.', par: 1,
-      goal: 'Cut a pair of 5s.',
+      goal: 'You win when every wire is cut. First: cut a pair of 5s.',
       setup: function () { return stack({ me: ['5', '9', '12'], s1: ['5t', '7', '11'], s2: ['7t', '11t'] }); },
       success: function () { return cutOf(5) >= 2; },
       fail: missMsg('That wire was not a 5: the fuse burns a step. A token shows a wire\'s true number.'),
       hints: ['One crew wire carries a token. What does it say?', { say: 'Point at the wire with the 5 token, then tap your 5.', target: two(tile(1, 5), 5) }],
       debrief: 'Token said 5, you hold a 5: both cut.' },
     { id: 'order', title: 'Read the rack', rule: 'Each rack runs low to high, left to right. A wire left of a 3 is never a 9.', par: 1,
-      goal: 'Cut a pair of 1s with the leftmost wire.',
+      goal: 'Example: right of Teal\'s 3 must be 3 or more. Now you: what is left of it? Cut that pair.',
       setup: function () { return stack({ me: ['1', '9', '12'], s1: ['1', '3t', '10'], s2: ['7', '11t'] }); },
       success: function () { return cutOf(1) >= 2; },
       fail: missMsg('Racks run low to high: the wire left of the 3 is the small one, so the 1.'),
@@ -150,14 +150,16 @@
     if (!ready() || typeof aiStep !== 'function') { setTimeout(go, 200); return; }
     // the practice crew waits for you (no misses, no cuts on your wires); the last lesson uses the real crew
     var oas = aiStep; aiStep = function () {
+      if (L.on && window.GXST && GXST.active() && GXST.state().phase !== 'play') return null;   // the verdict is on the card: the crew rests
       if (L.on && !L.real && window.GXST && GXST.active() && G && !G.over && !G.q && G.step === 'act' && G.actor > 0) { skipTurn('waits for you', 0); flow(); refresh(); return null; }
       return oas.apply(this, arguments);
     };
     // lesson games are never saved over the player's real game
     var sn = saveNow; saveNow = function () { if (!(window.GXST && GXST.active() && L.on)) return sn.apply(this, arguments); };
-    var settle = function () { if (!G) return false; if (G.logN !== L.ln) { L.ln = G.logN; L.t = Date.now(); } return Date.now() - L.t > 900 && !UI.aiT && (G.over || decider() === 0 || (G.q && G.q.who === 0)); };
-    window.addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'start' || t === 'retry') L.on = 1; if (t === 'close' && L.on) leave(); });
-    GXST.init({ game: 'short-fuse', scenarios: lessons, noBtn: true, keepClear: ['.gx-bar', '#strip', '#say', '#tb .eqk', '#tb .tile', '#tb .plate', '#tray'], settled: settle });
+    var settle = function () { if (!G) return false; if (G.logN !== L.ln) { L.ln = G.logN; L.t = Date.now(); } return Date.now() - L.t > 900; };   // the verdict comes at once: the practice crew's turn is not waited for
+    window.addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'start' || t === 'retry') L.on = 1; if (t === 'close' && L.on) leave();
+      document.documentElement.classList.toggle('lesson', t !== 'close' && t !== 'picker'); });
+    GXST.init({ game: 'short-fuse', scenarios: lessons, noBtn: true, keepClear: ['.gx-bar', '#strip', '#say', '#tb .eqk', '#tb .tile', '#tb .plate', '#crew .sg', '#tray'], settled: settle });
   };
   setTimeout(go, 300);
 })();

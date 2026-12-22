@@ -38,15 +38,53 @@ function openPop(title, sub, body) {
   p.setAttribute('aria-modal', 'true'); clearTimeout(UI.popT); UI.popT = setTimeout(closePop, 7000);
 }
 function openJob(i) {
-  if (!G || !G.tasks[i]) return; const t = G.tasks[i], d = TASKS[t.id], st = jobSt(i);
-  const kids = [h('p', d.t)];
-  kids.push(h('div.kv', h('span', 'Taken by'), h('b', t.owner >= 0 ? pname(t.owner) : 'nobody yet')));
-  kids.push(h('div.kv', h('span', 'Difficulty (' + G.np + ' divers)'), h('b', jobDiff(i))));
-  kids.push(h('div.kv', h('span', 'State'), h('b', st > 0 ? 'Done' : st < 0 ? 'Failed' : 'Open')));
-  if (d.k === 'pred' && t.pn >= 0) kids.push(h('div.kv', h('span', 'Prediction'), h('b', d.open || G.phase === 'over' || ctlSeat(t.owner) === viewSeat() ? (t.pn === -2 ? 'secret' : t.pn) : 'secret')));
-  if (!d.cap) kids.push(h('p.sm', 'The Captain cannot take this job.'));
-  kids.push(h('p.sm', hintFor(d)));
-  openPop(d.s, 'Job card', kids);
+  if (G && G.tasks[i]) showDlg({ job: i });
+}
+// the large job view (drawn by drawDlg): the whole sentence, one example, then Take this job
+function jobView(i) {
+  const t = G.tasks[i], d = TASKS[t.id], st = jobSt(i), open = G.phase === 'assign' && t.owner < 0;
+  const can = open && canAct() && myMoves().some(m => m.t === 'take' && m.i === i);
+  const who = t.owner >= 0 ? (pname(t.owner) === 'You' ? 'Your job' : pname(t.owner) + '\u2019s job') : 'Open job';
+  const why = !open || can ? null : !iMustAct() ? 'Wait for your turn to take it.' : !d.cap && actorSeat() === G.cap ? 'The Captain cannot take this job.' : 'You cannot take this one now.';
+  const more = d.k === 'pred' && t.pn >= 0 ? h('p', 'Prediction: ' + (d.open || G.phase === 'over' || ctlSeat(t.owner) === viewSeat() ? (t.pn === -2 ? 'secret' : t.pn) : 'secret')) : null;
+  return h('div.dbox.jview', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Job card' },
+    h('small', who + (st > 0 ? ' \u00b7 done' : st < 0 ? ' \u00b7 failed' : '') + ' \u00b7 difficulty ' + jobDiff(i)),
+    h('h3', jobText(i)), h('p.ex', h('b', 'Example: '), exampleFor(d)), h('p.sm', hintFor(d)), more, why ? h('p.why', why) : null,
+    h('div.cbtns', can ? h('button.btn.go', { 'data-a': 'takejob', 'data-i': i, type: 'button' }, 'Take this job') : null, h('button.btn' + (can ? '.alt' : '.go'), { 'data-a': 'jobback', type: 'button' }, 'Back')));
+}
+// one sentence that shows the job being met, built from the job's own data
+function exampleFor(d) {
+  const n = c => cname(c), list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0], col = c => D.suits[c].name, np = G.np - 3;
+  switch (d.k) {
+    case 'cmp': {
+      if (d.vs === 'cap') return 'the Captain wins 3 tricks, you win ' + (d.op === 'more' ? 4 : d.op === 'fewer' ? 2 : 3) + '.';
+      if (d.vs === 'all') return 'you win 6 tricks, the others win 4 between them.';
+      return d.op === 'more' ? 'you win 4 tricks, nobody else wins more than 3.' : 'you win 1 trick, everybody else wins 2 or more.';
+    }
+    case 'trick': return 'you win a trick with ' + (d.p === 'lt' ? '2, 4 and 6.' : d.p === 'gt' ? '7, 8 and 9.' : d.p === 'even' ? '2, 4 and 8.' : d.p === 'odd' ? '3, 5 and 9.' : d.p === 'sumgt' ? (d.th[np] < 26 ? '9, 8 and 7 (24).' : d.th[np] < 30 ? '9, 8, 7 and 6 (30).' : '9, 8, 7, 6 and 5 (35).') : d.p === 'sumlt' ? (d.th[np] < 10 ? '1, 2 and 3 (6).' : d.th[np] < 14 ? '1, 2, 3 and 4 (10).' : '1, 2, 3, 4 and 5 (15).') : '9, 8 and 5 (22).');
+    case 'with': return d.cp == null ? 'you play a ' + d.v + ' and it is the highest card of the trick.' : 'your ' + d.v + ' wins a trick that holds a ' + d.cp + '.';
+    case 'cards': return 'you win the trick that has the ' + n(d.cs[0]) + ' in it' + (d.last ? ', and it is the last trick.' : d.cs.length > 1 ? ', then the others.' : '.');
+    case 'valn': return 'you win tricks that hold ' + d.n + ' cards numbered ' + d.v + ' between them.';
+    case 'coln': return 'your won tricks hold ' + d.n + ' ' + col(d.c) + ' cards' + (d.op === 'ex' ? ' and no more.' : ' or more.');
+    case 'colx': return 'your won tricks hold ' + list(d.parts.map(p => p.n + ' ' + col(p.c))) + ', no more.';
+    case 'avoidc': return 'you only win tricks with no ' + d.cs.map(col).join(' and no ') + ' in them.';
+    case 'avoidv': return 'a trick holds a ' + d.vs[0] + ': let another diver win it.';
+    case 'avoidsub': return 'a trick holds a Lantern: let another diver win it.';
+    case 'allcol': return 'you win a Coral, a Tide, a Kelp and a Sunstar card.';
+    case 'onecol': return 'you win all nine Coral cards, or all nine of another colour.';
+    case 'subx': return d.only ? 'the only Lantern you ever win is the Lantern ' + d.only + '.' : 'over the dive your tricks hold ' + d.n + (d.n === 1 ? ' Lantern.' : ' Lanterns.');
+    case 'wsub': return 'somebody plays the ' + n(d.c) + ' and your Lantern wins that trick.';
+    case 'nolead': return 'when you start a trick, you play another colour or a Lantern.';
+    case 'skip': return 'your first win is trick ' + (d.n + 1) + ' or later, or never.';
+    case 'none': return 'every trick goes to another diver.';
+    case 'run': return d.m === 'no' ? 'you win tricks 2 and 4, never two back to back.' : 'you win tricks 3' + (d.n === 3 ? ', 4 and 5.' : ' and 4.');
+    case 'ntr': return 'you win ' + d.n + (d.n === 1 ? ' trick' : ' tricks') + ' in the whole dive.';
+    case 'pos': return d.only ? 'you win the ' + (d.last ? 'last' : 'first') + ' trick and lose all others.' : d.first && d.last ? 'you win trick 1 and also the final trick.' : d.last ? 'you win the final trick of the dive.' : d.first > 1 ? 'you win tricks 1 to ' + d.first + '.' : 'you win the very first trick.';
+    case 'pred': return 'you say 2, then win exactly 2 tricks.';
+    case 'eqcol': return d.tr ? 'one trick you win holds 1 ' + col(d.a) + ' and 1 ' + col(d.b) + '.' : 'you end with 2 ' + col(d.a) + ' and 2 ' + col(d.b) + ' cards.';
+    case 'morecol': return 'you end with 2 ' + col(d.a) + ' cards and 1 ' + col(d.b) + ' card.';
+  }
+  return hintFor(d);
 }
 function hintFor(d) {
   const k = d.k;

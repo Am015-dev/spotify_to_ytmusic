@@ -110,7 +110,7 @@
       setup: function () { return stack({ upto: 'assign', jobs: [53, 56], aiTake: { 1: [1] }, me: ['L4', 'L3', 'C9', 'K9', 'T9'], a: ['L2', 'S9'], b: ['L1'] }); },
       success: function () { return G.tasks.some(function (t) { return t.owner === 0 && t.id === 53; }); },
       fail: function () { return G.tasks.some(function (t) { return t.owner === 0 && t.id !== 53; }) ? 'You hold Lanterns 3 and 4, so Win no Lanterns is hard. Win the Lantern 3 is easy.' : false; },
-      hints: ['Which job matches the Lanterns in your hand?', { say: 'Take Win the Lantern 3: you hold it.', target: function () { var a = document.querySelectorAll('#pool .jcard'); for (var i = 0; i < a.length; i++) if (G.tasks[+a[i].getAttribute('data-i')].id === 53) return a[i]; return null; } }],
+      hints: ['Which job matches the Lanterns in your hand?', { say: 'Take Win the Lantern 3: you hold it.', target: function () { var t = document.querySelector('#dlg [data-a="takejob"]'); if (t) return t; var a = document.querySelectorAll('#pool .jcard'); for (var i = 0; i < a.length; i++) if (G.tasks[+a[i].getAttribute('data-i')].id === 53) return a[i]; return null; } }],
       debrief: 'You hold Lanterns 3 and 4: that job is nearly done.' },
     { id: 'ping', title: 'Signal a card',
       rule: 'Once per dive, show one colour card: your highest, lowest or only one of its colour. Between tricks only.',
