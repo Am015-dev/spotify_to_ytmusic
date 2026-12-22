@@ -13,9 +13,10 @@ function tutAIMove(s) {
 function tutPick() {
   var bs = PP.DATA.birds, used = {};
   var f = function (fn) { var b = bs.find(function (x) { return !used[x.id] && fn(x); }); if (b) used[b.id] = 1; return b && b.id; };
+  var brief = function (b) { return b.n.split(' ').pop().length <= 6; };   // their names fit a phone's board space
   var T = {
-    f1: f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'cacheS'; }),
-    f2: f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'tuckDraw'; }) || f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'draw1'; }),
+    f1: f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'cacheS' && brief(b); }) || f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'cacheS'; }),
+    f2: f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'tuckDraw' && brief(b); }) || f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'tuckDraw'; }) || f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'draw1'; }),
     g1: f(function (b) { return b.h.indexOf('G') >= 0 && b.pw === 'laySelf' && b.e >= 3; }),
     play: f(function (b) { return b.h === 'G' && b.c.length === 1 && PP.FOODS.indexOf(b.c[0]) >= 0 && b.pw && PP.power(b.id).col === 'white' && PP.power(b.id).k !== 'wPlay' && PP.power(b.id).k !== 'wBonus'; }) ||
       f(function (b) { return b.h.indexOf('G') >= 0 && b.c.length === 1 && PP.FOODS.indexOf(b.c[0]) >= 0 && b.pw && PP.power(b.id).col === 'white' && PP.power(b.id).k !== 'wPlay' && PP.power(b.id).k !== 'wBonus'; }),
@@ -43,7 +44,7 @@ function tutPrep(Gx) {
   Gx.feeder = ['seed', 'fish', 'berry', 'grub', 'rodent'];
   Gx.fx = [];
 }
-function tutStart() {   // the coached first game: 1 round of 4 turns vs Pip, every choice free; Ottilie teaches one action per turn (coach.js)
+function tutStart() {   // the coached first game: 1 round of 4 turns vs Pip, every choice free; one lesson per action (lessons.js)
   TUT.ids = tutPick();
   ['title', 'setup', 'result', 'pass'].forEach(function (id) { $('#' + id).hidden = true; });
   try { if (window.GXC) GXC.close(); } catch (e) { }
@@ -54,5 +55,5 @@ function tutStart() {   // the coached first game: 1 round of 4 turns vs Pip, ev
     hands: { 0: [T.play, T.h2, T.h3, T.w1, null].filter(Boolean) }, first: 0, goals: ['birds-G'], prep: tutPrep });
   try { localStorage.setItem('pp-played', '1'); } catch (e) { }
   try { if (typeof GXT !== 'undefined' && GXT.markDone) GXT.markDone('perch-and-plume'); } catch (e) { }
-  render(); lessonsStart();   // floating lessons (lessons.js) replace the old blocking coach: nothing is dimmed or locked
+  UI.pickBird = true; lessonsStart(); render();   // the hand is open: the very first tap is on a real bird
 }
