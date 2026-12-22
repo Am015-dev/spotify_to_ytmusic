@@ -31,7 +31,7 @@ Tests: `game/tutorial-end.js` (tutorial to the end, both sizes), `game/play-ui.j
 - Every fix above is verified by a script, not by eye only: `tutorial-end.js` (26 steps, both sizes, coverage asserted), `play-ui.js` (Quick game and
   Story stage 1 reach their result by taps on visible, uncovered UI), `rules-test.js` 90/90.
 
-## Round 2 (W394b): the coached first game replaces the tap-step tutorial
+## Round 2 (W394b, replaced on 22 Dec by the staged first game: see TUTORIAL-COVERAGE.md)
 Owner: forced tap steps are rejected. The 26-step prologue is gone; "New here? Learn in 5 minutes" now starts a real 3-round meal for three
 diners (you, Odile, Kofi) with free choices from turn 1. Auntie Suzu (and Odile for rival moments) speak just in time, one dismissible bubble at a
 time, never over the hand, never blocking a tap: the first-turn welcome, the first swap, the first pair / set / ladder, rolls, nigiri, paste, sticks,

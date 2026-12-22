@@ -11,7 +11,7 @@ function newGame(mode, o) {
   o = o || {};
   const opt = Object.assign({}, DEF, UI.opt || {}, o);
   let np = Math.max(2, Math.min(5, opt.np | 0 || 3)), names = [], ai = [];
-  if (mode === 'guided' || mode === 'tutorial') np = 2;
+  if (mode === 'guided') np = 2;
   if (mode === 'net') { np = opt.np; names = opt.players.map(p => p.name); ai = opt.players.map(p => p.ai || null); }
   const chefs = mode === 'net' ? null : chefsFor(np, opt);
   if (mode !== 'net') for (let i = 0; i < np; i++) {
@@ -19,20 +19,18 @@ function newGame(mode, o) {
     if (mode === 'hot') { names.push(PN[c]); ai.push(null); }
     else if (mode === 'ai') { names.push(PN[c]); ai.push(lv); }
     else if (i === 0) { names.push('You'); ai.push(null); }
-    else { names.push(PN[c]); ai.push(mode === 'tutorial' ? 'easy' : mode === 'guided' ? 'normal' : lv); }
+    else { names.push(PN[c]); ai.push(mode === 'guided' ? 'normal' : lv); }
   }
   UI.chefs = chefs; UI.cur = null; stageClear(); padClear();
   clearTimeout(UI.tm); UI.seq++; UI.rq = [];
-  const seed = mode === 'tutorial' ? 23 : UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0;
-  G = KK.newGame({ players: np, seed, names, ai, twist: o.twist || null, rounds: mode === 'tutorial' ? 1 : 0 });
-  if (mode === 'tutorial' && typeof tutDeal === 'function') tutDeal(G);
-  UI.news = null; UI.tip = null; Object.assign(UI, { started: true, mode, cfg: { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null, tutorial: mode === 'tutorial' }, holder: -1, sel: [], twin: false, pop: null, cards: [], fz: null, busy: false, rec: null, over: null, enter: 'deal', land: null, focus: 0, overShown: false, evN: G.evN });
+  const seed = UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0;
+  G = o.G || KK.newGame({ players: np, seed, names, ai, twist: o.twist || null, deals: mode === 'first' && FG.stage < 4 ? KK.FIRST.deals(seed) : null });
+  lsSet('kk_seen', '1'); UI.news = null; UI.tip = null; UI.chg = UI.again = null; Object.assign(UI, { started: true, mode, cfg: { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null }, holder: -1, sel: [], twin: false, pop: null, cards: [], fz: null, busy: false, rec: null, over: null, enter: 'deal', land: null, focus: 0, overShown: false, evN: G.evN });
   UI.coach = { level: mode === 'guided' ? 'full' : (UI.coach.level === 'full' && UI.coach.keep ? 'full' : UI.coach.userOff ? 'off' : 'light'), seen: {}, turn: '', keep: UI.coach.keep, userOff: UI.coach.userOff };
   if (mode === 'guided') UI.coach.level = 'full';
   const st = $('#start'); if (st) st.hidden = true; const rs = $('#rs'); if (rs) { rs.hidden = true; rs.innerHTML = ''; }
   try { GX.close(); } catch (e) { } closePop(); const pc = $('#pc'); if (pc) { pc.hidden = true; pc.innerHTML = ''; }
   placePrompt(); render(); sndMusic(); schedule();
-  if (mode === 'vs' && ANIM && !goalCard.seen && !/[?&]scn=/.test(location.search)) { goalCard.seen = 1; setTimeout(() => { if (G && UI.mode === mode) goalCard(); }, 500); }   // ui10: how you win
 }
 // ---------- the turn driver ----------
 function schedule() {
@@ -54,13 +52,13 @@ function schedule() {
 function aiPick(seat) {
   if (!G || UI.busy || G.phase !== 'pick') return;
   const p = G.players[seat]; if (!p || p.picked || !p.ai) { schedule(); return; }
-  let mv; try { mv = KK.AI.choose(G, seat, undefined, UI.camp && UI.camp.twist && UI.camp.twist.id === 'long-think' ? { units: UI.camp.twist.param || 250 } : undefined); } catch (e) { console.error(e); mv = KK.moves(G, seat)[0]; }
+  let mv; try { mv = fgOn() && FG.stage < 4 ? KK.FIRST.rival(G, seat) : KK.AI.choose(G, seat, undefined, UI.camp && UI.camp.twist && UI.camp.twist.id === 'long-think' ? { units: UI.camp.twist.param || 250 } : undefined); } catch (e) { console.error(e); mv = KK.moves(G, seat)[0]; }
   commit(seat, mv);
 }
 function commit(seat, mv) {
-  try { coachPicked(seat, mv); } catch (e) { }
   if (!G || G.phase !== 'pick') return false;
   const v = viewSeat(), preHand = v >= 0 ? G.players[v].hand.slice() : null, wasHolder = UI.holder;
+  if (seat === v) { UI.chg = null; if (fgOn()) fgBefore(mv.ids || mv.pick.map(i => G.players[seat].hand[i])); }
   const r = KK.apply(G, seat, { pick: mv.pick });
   if (!r.ok) { snd('error'); toast('That did not work: ' + r.error); return false; }
   const evs = G.events.slice();
@@ -101,21 +99,9 @@ function serveSel() {
   doPick(v, mv);
 }
 function doPick(seat, mv) {
-  // the lifted plate flies to the seat under a cover
-  try { if (ANIM && !pxServe() && document.body.animate) flyPick(); } catch (e) { } UI.flyFrom = null;
+  { const b = $('#belt .hc.sel'); UI.pickAt = UI.flyFrom || (b && b.getBoundingClientRect()) || null; UI.flyFrom = null; }   // the reveal picks the dish up from where it lies (ui8)
   if (isClient()) { netAct({ pk: mv.pick.join(',') }); UI.sel = []; UI.twin = false; UI.rec = null; snd('pick'); render(); return; }
   commit(seat, mv);
-}
-function flyPick() {
-  const sels = $$('#belt .hc.sel'); if (!sels.length) return; const v = viewSeat(); const slot = document.querySelector('.seat[data-seat="' + v + '"] .ctr') || document.querySelector('.seat[data-seat="' + v + '"] .slot');
-  const to = slot ? slot.getBoundingClientRect() : null; if (!to || !to.width) return; UI.serveT = performance.now();
-  sels.forEach((b, k) => {
-    const r = k === 0 && UI.flyFrom ? UI.flyFrom : b.getBoundingClientRect(); const c = h('div.flyc'); c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px'; c.appendChild(cardNode(tkey(+b.dataset.id), Math.round(r.width))); document.body.appendChild(c);   // face up: you see your own dish fly
-    const dx = to.left + to.width / 2 - (r.left + r.width / 2), dy = to.top + to.height / 2 - (r.top + r.height / 2);
-    const a = c.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + dx * .6 + 'px,' + (dy * .6 - 30) + 'px) scale(.8)', opacity: 1, offset: .55 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + Math.max(.3, Math.min(1, to.height * .9 / (r.height || 1))) + ')', opacity: .95 }], { duration: 480, easing: 'ease-in-out' });
-    a.onfinish = () => c.remove(); setTimeout(() => c.remove(), 900);
-  });
-  snd('slide', { vol: .5 }); UI.flyFrom = null;
 }
 function toggleTwin() {
   UI.coach.seen.twinUsed = 1;
@@ -142,7 +128,7 @@ const keyOfCard = c => { const k = c.key; return ICONS[k] ? 'roll' : NIG[k] ? (c
 function drainQ() { if (UI.rq.length && !UI.busy) { const q = UI.rq.shift(); playResolve(q[0], q[1]); } }
 async function playResolve(evs, preHand) {
   if (UI.busy) { UI.rq.push([evs, preHand]); return; }
-  const tok = UI.seq; UI.busy = true; closePop(); if (UI.mode !== 'coached') guideHide();   // Suzu's coach bubble ends on its own clock or its x, never mid-sentence
+  const tok = UI.seq; UI.busy = true; closePop();
   const rv = evs.find(e => e.t === 'reveal'), ps = evs.find(e => e.t === 'pass'), sc = evs.find(e => e.t === 'score'), ge = evs.find(e => e.t === 'gameEnd');
   const v = viewSeat(), np = G.np, block = !NET.on;
   try {
@@ -154,13 +140,12 @@ async function playResolve(evs, preHand) {
     const pudSub = sc ? T.map(t => t.filter(e => tkey(e.id) === 'pudding').length) : new Array(np).fill(0);
     UI.fz = { tables: before, slots: rv.picks.map(() => ({ mode: 'cover' })), hand: hand || (hotSeat() || v < 0 ? null : []), backN, pudSub, roundEnd: false, scoring: !!sc, say: 'Everyone has chosen. The plates are under covers…' };
     if (!hand && v < 0) UI.fz.hand = null;
-    UI.fz.msg = v >= 0 && ANIM ? 'You|You serve ' + rv.picks[v].cards.map(c => TY[c.key].name).join(' + ') + '.' : sayT('cover');
+    UI.fz.msg = sayT('cover'); UI.again = v >= 0 && !hotSeat() && !NET.on && !sc ? { picks: rv.picks, before, after: T } : null;
     UI.sel = []; UI.twin = false; UI.rec = null;
-    UI.fast = false; render(); { const t0 = (PX.on && PX.serveT) || UI.serveT || 0, left = t0 ? 500 - (performance.now() - t0) : 0; await wait(Math.max(120, left)); } if (tok !== UI.seq) return;   // let your dish land on your tray first
-    // 2: the covers lift together, big, in the middle of the table (ui8: the reveal stage); without it, in the seats
-    try { coachMove(); } catch (e) { }
-    UI.fz.say = 'Reveal! ' + rv.picks.map(p => pname(p.seat) + ': ' + p.cards.map(c => TY[c.key].name).join(' + ')).join(' · ');
     const staged = ANIM && stageOK();
+    UI.fast = false; render(); if (!staged) await wait(120); if (tok !== UI.seq) return;
+    // 2: the covers lift together, big, in the middle of the table (ui8: the reveal stage); without it, in the seats
+    UI.fz.say = 'Reveal! ' + rv.picks.map(p => pname(p.seat) + ': ' + p.cards.map(c => TY[c.key].name).join(' + ')).join(' · ');
     if (staged) { try { await stageReveal(rv.picks, tok, before, T); } catch (e) { console.error(e); stageClear(); } }
     else {
       UI.fz.slots = rv.picks.map(p => ({ mode: 'faces', cards: p.cards }));
@@ -217,11 +202,12 @@ const SAVE_V = 2;
 function hasSave() { return !!lsGet('kk_save'); }
 function saveInfo() { try { const o = JSON.parse(lsGet('kk_save')); if (o && o.sv === SAVE_V && o.G && o.G.phase !== 'over') return { round: o.G.round, np: o.G.np, mode: o.mode }; } catch (e) { } return null; }
 function save() {
-  if (NET.on || !G || !UI.started || G.phase === 'over' || UI.mode === 'tutorial') return false;
+  if (NET.on || !G || !UI.started || G.phase === 'over') return false;
+  if (fgOn()) { fgSave(); return true; }
   try { localStorage.setItem('kk_save', JSON.stringify({ sv: SAVE_V, G, mode: UI.mode, cfg: UI.cfg, chefs: UI.chefs || null, holder: -1, coach: UI.coach })); return true; } catch (e) { return false; }
 }
 // autosave: after every resolved turn (schedule runs after each one) and when the page is hidden or closed (iPhone app switch)
-function autoSave() { if (!G || !UI.started || NET.on || G.phase === 'over' || UI.mode === 'tutorial' || UI.mode === 'coached') return; const k = G.round + '.' + G.turn + '.' + G.evN + '.' + G.players.map(p => p.picked ? 1 : 0).join(''); if (UI.svk === k) return; if (save()) UI.svk = k; }
+function autoSave() { if (!G || !UI.started || NET.on || G.phase === 'over') return; const k = G.round + '.' + G.turn + '.' + G.evN + '.' + G.players.map(p => p.picked ? 1 : 0).join(''); if (UI.svk === k) return; if (save()) UI.svk = k; }
 function flushSave() { UI.svk = ''; autoSave(); }
 function loadSave() {
   if (NET.on) return false;

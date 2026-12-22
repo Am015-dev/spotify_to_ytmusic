@@ -3,11 +3,11 @@
 // pub:2 = level, bonus and effect published; pub:1 = the effect is published, the numbers are ours; no pub = our own design.
 // pic = the existing picture a card borrows until its own file art/<k>.webp exists ('m:x' = media/x.webp). See ART-FLOW-EXPANSIONS.md.
 EXPS.push(
- {k:'a',n:'Orcs at the Door',m:'O',d:'Orcs shrug off curses. More monsters and items.'},
- {k:'b',n:'Songs and Small Folk',m:'S',d:'Gnomes make illusions. Bards charm helpers.'},
- {k:'c',n:'Saddle Up',m:'U',d:'Steeds to ride, hirelings to hire.'},
- {k:'d',n:'Wild Things',m:'W',d:'Rangers tame monsters and ride them.'},
- {k:'e',n:'Shifting Cellars',m:'C',d:'One dungeon card changes a rule for all.'});
+  {k:'a',n:'Orcs at the Door',m:'O',r:'Orcs',d:'Orcs shrug off curses. More monsters and items.'},
+  {k:'b',n:'Songs and Small Folk',m:'S',r:'Small Folk',d:'Gnomes make illusions. Bards charm helpers.'},
+  {k:'c',n:'Saddle Up',m:'U',r:'Saddle Up',d:'Steeds to ride, hirelings to hire.'},
+  {k:'d',n:'Wild Things',m:'W',r:'Wild Things',d:'Rangers tame monsters and ride them.'},
+  {k:'e',n:'Shifting Cellars',m:'C',r:'Cellars',d:'One dungeon card changes a rule for all.'});
 Object.assign(TRAITNAME,{orc:'Orc',gnome:'Gnome',bard:'Bard',ranger:'Ranger'});
 // copies of base cards each expansion adds (published card lists). [key, expansion that must also be on]
 const XCOPY={
@@ -41,7 +41,7 @@ m('l2','boot','The Big Boot',14,4,'Won’t chase anyone of level 2 or lower.','S
 m('balloons','balloon','Suspicious Balloons',1,1,'+1 to run away.','Pop! Lose a level.',[['lvl',1]],{runm:1});
 enh('moonsilver','silver','Silver-Plated',5,1);enh('sandwich','fed','Full of Sandwich',5,1);enh('snooze','sleepy','In a Nightcap',-5,-1);
 cu('pile','gifts','Open Treasure Chest','Each rival takes one of your treasure cards, in play or in hand.',[['hippo']],{pub:1});
-cu('l5','rules','New House Rules','Everyone loses a level.',[['alllvl']],{pub:2});
+cu('loophole','rules','New House Rules','Everyone loses a level.',[['alllvl']],{pub:2});
 cu('garlic','stink','Garlic Cloud','Nobody will help you in your next fight.',[['pers']],{pub:2,pers:{nohelp:1,once:1}});
 cu('tiny','boots','Tiny Boot Trouble','Lose the footgear you wear. With none, lose a level.',[['itemOr','footW',1]]);
 i('halberd','cutlery','Cutlery on a Pole','2h',4,600,'Orcs only. A pole.',{req:'orc',tags:['pole']});

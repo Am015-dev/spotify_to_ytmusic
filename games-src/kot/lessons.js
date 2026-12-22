@@ -30,7 +30,7 @@
   // ---- the position: a fresh solo table (fixed seed), then every number set by hand
   function stack(sp) {
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
-    L.on = 1; L.n = 0; L.res = 0;
+    L.on = 1; L.n = 0; L.res = 0; L.t0 = 0;
     L.mine = (sp.mine || []).map(function (f) { return f.slice(); }); L.riv = (sp.riv || []).map(function (f) { return f.slice(); }); L.re = (sp.re || []).map(function (f) { return f.slice(); });
     var sv = { lvl: UI.lvl, xp: UI.xp, evo: UI.evo, ex: UI.ex, mon: UI.mon, n: UI.n };
     UI.lvl = 'easy'; UI.xp = 'base'; UI.evo = false; UI.ex = {}; UI.mon = 0;
@@ -139,7 +139,7 @@
 
   var STEP = {
     keep: function(){var me=M(),kept=G.dice.filter(function(d){return d.k}),three=kept.filter(function(d){return d.f==='3'}).length;
-        if(kept.length>three)return 'Not that die: three alike score. Tap it again.';
+        if(kept.length>three)return 'Only the 3s match. Tap the other die again to let it go.';
         if(!L.n&&three<2)return "You're "+nm(me)+": 20★ or last standing wins. Tap both 3s.";
         if(!L.n)return 'Kept. Now tap Roll to reroll the rest.';
         return three<3?'Tap every 3: three alike score stars.':'Tap SMASH! to score your three 3s.';},
@@ -153,7 +153,7 @@
     win20: function(){return G.phase==='buy'?'Tap End turn to win.':'Tap all three 3s, then tap SMASH!';},
     game: function(){return G.phase==='buy'?'Buy a card, or tap End turn.':'Tap matching numbers, tap Roll, then SMASH!';}
   };
-  var say = function(){ var s=window.GXST&&GXST.active(),e=document.querySelector('.gxst-play .gxst-goal'); if(!s||!e||!STEP[s.id]||!G)return; var t=STEP[s.id](); if(e.textContent!==t)e.textContent=t; };
+  var say = function(){ var s=window.GXST&&GXST.active(),e=document.querySelector('.gxst-play .gxst-goal'); if(!s||!e||!STEP[s.id]||!G||!L.t0)return; var t=humanTurn()||UI.choice?STEP[s.id]():'Your rival plays.'; if(e.textContent!==t)e.textContent=t; };
 
   // ---- hooks while a lesson runs: scripted throws, nothing saved over the player's real game
   function hook() {

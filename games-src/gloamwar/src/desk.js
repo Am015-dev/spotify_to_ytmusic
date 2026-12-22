@@ -45,7 +45,7 @@ PH.cam = function (rids, share, kMin, kMax) {   // kMin >= the zoom where the ma
 };
 PH.look = function (rids, share) {
   if (rids.every(function (r) { return DIR.where(r) !== 'off'; })) return;   // the map holds still unless the place is out of view
-  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() : PH.read() * 1.25); if (!cam) return;
+  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * (FG.on() ? .62 : .82)), PH.wide() ? PH.minK() : PH.read() * 1.25); if (!cam) return;
   DIR.closeDecide(); DIR.glide(cam, 380, 'look', function () { DIR.openDecide(); }); PH.mark(PH.marked);   // the outline and name are sized for the zoom it lands on
 };
 PH.follow = function () {   // a new question or a new choice: a phone goes to where it happens (once; after that the player may drag it away)
@@ -188,7 +188,7 @@ PH.say = function (old) {
     if (p.h === 'reveal') return 'The Watch saw the relic. Tap where it stands';
     if (p.h === 'damage') return 'Found! Who takes the ' + (p.d.dmg || 0) + ' corruption?';
     if (p.h === 'recruit') return 'Tap a lit city: ' + { r: 'a skutatos', e: 'a cataphract', l: 'a strategos' }[T2.recK] + ' joins there';
-    if (p.h === 'sep') return CHARS[T2.who].short + ' leaves the relic. Tap where to';
+    if (p.h === 'sep' && T2.who) return CHARS[T2.who].short + ' leaves the relic. Tap where to';
     if (p.h === 'charmove') return T2.cm ? 'Tap where ' + CHARS[T2.cm].short + ' goes' : 'Tap the hero who moves';
     if (p.h === 'nzmove') return T2.from ? 'Tap where the Wraith flies' : 'Tap a Wraith, then where it flies';
     if (p.h === 'amove' || p.h === 'lmove') return T2.from ? 'Tap where the army from ' + rn(T2.from) + ' marches' : p.d.n ? 'One more army may march with this die' : 'Tap the army that marches';
@@ -210,14 +210,15 @@ PH.say = function (old) {
 PH.why = function () {   // the line of reason: what my best aim is, or what the choice on the table costs
   if (!G || G.win || DIR.cur) return ''; var p = G.pend, tg = T2.tg || {};
   if (PH.pick) return PH.pick.o.y || '';
-  if (SIMPLE.pending || !T2.myTurn()) return '';
+  if (SIMPLE.pending || !T2.myTurn() || T2.auto()) return '';
   if (p && p.h === 'reveal') { var b = PH.good && PH.good[0], t = SIMPLE.track(), n = b ? PH.road(b) : 0; return 'It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen. The road counts how near it really is: gold keeps ' + n + ' of ' + t.n + ' steps, the others lose what they say.'; }
   if (p && p.h === 'damage') return 'At ' + (window.TAINT_MAX || 12) + ' corruption the war is lost. A fallen hero never comes back.';
   if (p && p.h === 'battle' && p.d.stage === 'cas') return 'A cataphract (gold crest) takes two hits: the first leaves him a skutatos, a foot soldier.';
   if (p && p.h === 'recruit') return 'One die raises 2 foot soldiers (skutatoi), or 1 armoured cataphract, or 2 strategoi.';
-  if (p && p.h === 'sep') return CHARS[T2.who].out + ' No hero returns to the relic.';
+  if (p && p.h === 'sep' && T2.who) return CHARS[T2.who].out + ' No hero returns to the relic.';
   if (p) return '';
   if (G.phase === 'company' && G.turn === 1 && !G.scn) return T2.me() === 'D' ? 'You are the Empire. Carry the relic to the Furnace, or take cities worth 4 points.' : 'You are the Night Court. Corrupt the relic to 12, or take cities worth 10 points.';
+  if (G.phase === 'company' && G.turn === 1 && G.scn && G.scn.goal) return (window.ARC && ARC.goalLine && ARC.goalLine(G)) || G.scn.goal.text;
   if (G.phase === 'company') return G.F.prog ? 'Resting puts the relic there for real. It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen.' : 'Your dice come back every turn. The rival first sends some to hunt the relic.';
   if (TW.mine()) { var o = PH.best(); return o ? 'Best aim: ' + o.t + '. ' + o.y : ''; } return '';
 };
@@ -442,7 +443,7 @@ PH.explain = function (k) {
     if (T2.split && T2.split.length) return [T2.split[0].from, T2.split[0].to];
     var ks = T2.myTurn() && T2.tg && Object.keys(T2.tg.r || {}); return ks && ks.length && G.phase !== 'company' ? ks.concat(T2.from || []) : old();
   });
-  wrap(DIR, 'homeCam', function () { return PH.cam(DIR.homeRids(), .8, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() : PH.read()); });
+  wrap(DIR, 'homeCam', function () { return PH.cam(DIR.homeRids(), .8, Math.max(PH.minK(), PH.read() * (FG.on() ? .62 : .82)), PH.wide() ? PH.minK() : PH.read()); });
   wrap(DIR, 'nudge', function () { }); wrap(DIR, 'repin', function () { }); wrap(T2, 'headroom', function () { }); wrap(T2, 'keepIn', function () { }); wrap(T2, 'camGuard', function () { });
   var fa = T2.fitAll; T2.fitAll = function () {
     PH.sync(); if (!PH.on) return fa.apply(this, arguments); PH.lay();
