@@ -37,3 +37,6 @@ body.bsc :is(#t2undo, #dkLast, #t2rules, #phMini, #dkPlan, #phSheet) { visibilit
   .bcd { width: 104px; height: 112px; border-width: 3px; font-size: 14px; } .bcd i { height: 38px; } .bcd b { padding: 3px 3px 1px; font-size: 14.5px; } .bcd em { padding: 0 3px; line-height: 1.08; } .blaid { bottom: calc(var(--th) - 150px); } .blaid.me { left: 10px; rotate: -3deg; } .blaid.he { right: 10px; rotate: 3deg; } .bscene:has(.blaid.me .bcd) .bcds { left: 126px; }
   .bcds { left: 6px; right: 190px; bottom: auto; top: 34px; overflow-x: auto; gap: 6px; padding: 4px 0; } .bcds .bcd, .bcds .bcd:nth-child(2n) { rotate: 0deg; translate: none; margin: 0; }
 }
+@media (max-width: 899px) { .bscene:not(:has(.bbt.hand)) .bcds { right: 6px; } .open .blaid.he { bottom: calc(var(--th) + 40px); } }   /* his card lies on the field, never on my hand; without my hand on the table the cards have the whole edge */
+@media (min-width: 900px) { .btable:has(.bcds .bcd) .bact { left: calc(var(--n, 0) * 116px + 90px); } }   /* my answers stand beside my cards, never on them */
+#t2bt.where .bact { flex-wrap: wrap; } #t2bt.where .bbt { flex: 1 1 42%; min-height: 52px; }   /* where to fall back to: every place in reach of the thumb */

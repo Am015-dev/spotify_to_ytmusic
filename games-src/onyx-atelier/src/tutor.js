@@ -193,7 +193,7 @@ var OTUT = (function () {
   function phoneBar() {
     var s = STEPS[step], b = $('#lsnbtn');
     UI.status();
-    b.textContent = s && s.practice ? 'End' : (s && s.next) || 'Skip';
+    var lb = (s && s.practice ? 'End' : (s && s.next) || 'Skip') + '<small>' + (step + 1) + ' of ' + STEPS.length + '</small>'; if (b.innerHTML !== lb) b.innerHTML = lb;
     b.hidden = !(U.G.turn === 0 && !U.busy);
     document.documentElement.classList.add('lsn-bar');
   }

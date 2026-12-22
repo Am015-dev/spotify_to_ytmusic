@@ -204,6 +204,6 @@ function firstWhy(s){const L=G.infl&&G.infl[s]||{},k=Object.keys(L).filter(x=>L[
 function firstCard(){const c=UI.cfg;if(!c||!c.first||c.known||!G||G.over||NET.on||c.stage>=G.round||document.getElementById('tbgoal'))return;c.stage=G.round;const n=G.round,x=EXTRAS[n-2];saveGame();
   const me=vs(),a=G.pl[me].inf,o=G.pl[1-me].inf,rv=sideName(1-me),w=a>=o?me:1-me,y=firstWhy(w).replace(/^its Herald$/,w===me?'your Herald':'its Herald'),hi=Math.max(a,o),lo=Math.min(a,o);
   const head=n===1?'Have the most Influence after 4 rounds.':a===o?'It is level at '+a+'.':(w===me?'You lead ':rv+' leads ')+hi+' to '+lo+(y?', most of it from '+y:'')+'.';
-  const li=n===1?['You lead the Reedfolk. '+rv+' plays against you.','Win a Clash in a region: its place pays you Influence.','One thing more comes with every round. Quick game has switches for all of it.']:['New: '+x[1]+'. '+x[3],n===4?'This is the full game now, and the last round.':'Round '+n+' of 4. You choose freely.'];
+  const li=n===1?['You lead the Reedfolk. '+rv+' plays against you.','Win a Clash in a region: its place pays you Influence.','One thing more comes with every round. Play, on the title, has all of it at once.']:['New: '+x[1]+'. '+x[3],n===4?'This is the full game now, and the last round.':'Round '+n+' of 4. You choose freely.'];
   tbCard(head,li,n===1?'Play':'Go on',n<4?'I know this: play with everything':'',()=>{c.known=1;saveGame();renderAll()})}
 function firstDone(){try{localStorage.setItem('tb_first','done')}catch(e){}}

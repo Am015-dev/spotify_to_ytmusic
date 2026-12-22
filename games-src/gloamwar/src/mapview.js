@@ -102,7 +102,7 @@ function companySvg(G, viewer) {
   return s;
 }
 MV.way = function (G) {   // the relic's way: gold studs from where it stands to the nearer gate of the Furnace Road
-  if (!G.F || G.F.road >= 0 || !REG[G.F.loc]) return ''; var r = G.F.loc, pts = [], n = 0; while (r && n++ < 30) { pts.push([REG[r].x, REG[r].y + 6]); if (!gateDist(r)) break; r = (REG[r].adj || []).filter(function (x) { return gateDist(x) < gateDist(r); })[0]; }
+  if (!G.F || G.F.road >= 0 || !REG[G.F.loc] || G.st || G.scn && G.scn.goal) return ''; var r = G.F.loc, pts = [], n = 0; while (r && n++ < 30) { pts.push([REG[r].x, REG[r].y + 6]); if (!gateDist(r)) break; r = (REG[r].adj || []).filter(function (x) { return gateDist(x) < gateDist(r); })[0]; }
   if (pts.length < 2) return ''; var d = smoothPath(pts); return '<g class="rway" pointer-events="none"><path d="' + d + '" fill="none" stroke="#3a2008" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 17" opacity=".7"/><path d="' + d + '" fill="none" stroke="#ffd24a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 17"/></g>';
 };
 MV.edges = function () {   // which region lies behind each side of an outline

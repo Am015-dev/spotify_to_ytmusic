@@ -16,7 +16,7 @@ run(`(function(){const baseP=aiPlan,baseA=aiAction;
   aiPlan=function(k){if(k!==0||${!!process.env.AIPLAN0})return baseP(k);UI.draft={};UI.sugCache=null;for(const s of alive().filter(s=>s.side===0).sort((a,b)=>psOf(a)-psOf(b))){const i=suggestDial(s);s.dial=i;UI.draft[s.id]=i}};
   aiAction=function(s,acts){if(s.side!==0)return baseA(s,acts);acts=acts||actionsFor(s);const r=recAct(s);if(!r)return ['skip'];const a=acts.find(x=>x.a===r);if(!a)return ['skip'];return [r,a.targets?a.targets[0]:a.opts?0:undefined]}})()`);
 let wins=0,draws=0,unf=0;const rounds=[],hpLeft=[];
-for(let g=0;g<N;g++){run(`newGame({fac:[0,1],players:[{human:false,lvl:'${process.env.AIPLAN0||'normal'}'},{human:false,lvl:'${LVL}'}],sizeK:'core',close:true,squads:FIRST_GAME.sq,ex:FIRST_GAME.ex,seed:${1000+g}})`);
+for(let g=0;g<N;g++){run(`newGame({fac:[0,1],players:[{human:false,lvl:'${process.env.AIPLAN0||'normal'}'},{human:false,lvl:'${LVL}'}],sizeK:'core',squads:FIRST_GAME.sq,ex:FIRST_GAME.ex,seed:${1000+g}})`);
   let n=0;while(!run('G.winner')&&n++<40000){if(run("G.phase==='roundend'"))run('startRound()');run('aiStep()');if(run('G.round')>60)break}
   const w=run('G.winner');if(w==='P1')wins++;else if(w==='draw')draws++;else if(!w)unf++;rounds.push(run('G.round'))}
 rounds.sort((a,b)=>a-b);

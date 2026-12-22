@@ -41,7 +41,7 @@ function musSync() { try { GXMUS.sync(); } catch (e) { } }
 var GCOL = ['', '#f7f4ec', '#f6dc92', '#f3c27e', '#f0b0a0', '#c7dbf2', '#e6e6e6'];
 function tlabel(t) { return !t ? '' : t.t === 'know' ? 'Lore' : VB.tileName(t); }   /* one name per tile everywhere: label, card, line, log */
 function aName(t) { var n = t.t === 'know' ? 'Lore tile' : VB.tileName(t); return /^\d/.test(n) ? n : (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
-var TERRAIN = { castle: 'tile-keep', mine: 'tile-mine', ship: 'tile-barge', know: 'tile-know-k3', pas: 'tile-pas-sheep-2', bld: 'tile-bld-hall' };
+var TERRAIN = { castle: 'tile-keep-v2', mine: 'tile-mine-v2', ship: 'tile-barge-v2', know: 'tile-know-k3', pas: 'tile-pas-sheep-2', bld: 'tile-bld-hall-v2' };
 /* what a tile gives the moment it is built: on its label in the market, in the line and in its card */
 var GIVES = { castle: 'free die', mine: 'silver each season', ship: 'loads a stall', pas: 'animals score', know: 'a rule for you', hall: 'build one more', carp: 'take a building', chapel: 'take ' + ['castle', 'mine', 'know'].map(VB.colWord).join('/'), mkt: 'take ' + ['ship', 'pas'].map(VB.colWord).join('/'), inn: '4 workers', mint: '2 silver', tower: '4 points', store: 'sell one kind' };
 /* the 26 lore tiles in three or four words, so two of them can be told apart in the market */
@@ -223,7 +223,7 @@ function phoneTabs() { var b = $('#bd'); return b.clientWidth <= b.clientHeight 
 function sideOn() { return innerWidth >= 1000 && innerWidth > innerHeight; }   /* room for the rival's table and my plan beside the board */
 function layout() {
   var b = $('#bd'), W = b.clientWidth, H = b.clientHeight; if (!W || !H) return;
-  var row = L.row = phoneTabs(), pad = 6, n = VB.depotSize(G), mk = $('#mk'), es = $('#es'), les = lesson() && row, oppH = les ? 52 : row ? 36 : 50, lane = G.black.some(Boolean);
+  var row = L.row = phoneTabs(), pad = 6, n = VB.depotSize(G), mk = $('#mk'), es = $('#es'), les = lesson() && row, oppH = les ? 52 : row ? 36 : 50, lane = !G.noBlack || G.black.some(Boolean);   /* an empty back lane keeps its place: the board never changes size */
   $('#opp').style.cssText = 'left:' + pad + 'px;top:' + (row ? 3 : pad) + 'px;right:' + pad + 'px;height:' + (oppH - 6) + 'px';
   if (row) {
     var small = H < 480, mh = W > 640 ? 150 : small ? 78 : 88, cw = (W - pad * 2 - 6 * 4) / 7, one = n <= 2;
@@ -282,13 +282,13 @@ function renderStrip() {   /* whose turn, and the seasons as a road: each season
     seg.appendChild(h('em', { text: '+' + VB.PHASE_BONUS[i] })); road.appendChild(seg);
   }
   tt.appendChild(road);
-  if (UI.first && !G.over) tt.appendChild(h('button.stripb', { type: 'button', id: 'knowB', text: 'Skip', 'aria-label': 'I know this: skip this part', onclick: function () { if (!tvOpen() && !UI.busy) FG.know(); } }));
-  else if (!sideOn() && !lesson()) tt.appendChild(h('button.stripb', { type: 'button', id: 'planB', text: 'Plan', onclick: function () { GX.show('scored'); } }));
+  if (UI.first && !G.over && mine) tt.appendChild(h('button.stripb', { type: 'button', id: 'knowB', text: 'Skip part', 'aria-label': 'I know this: skip this part', onclick: function () { if (!tvOpen() && !UI.busy) FG.know(); } }));
+  else if (!UI.first && !sideOn() && !lesson()) tt.appendChild(h('button.stripb', { type: 'button', id: 'planB', text: 'Plan', onclick: function () { GX.show('scored'); } }));
   o.appendChild(tt);
 }
 function tileBtn(id, t, o) {   /* a tile that can be touched: picture, name, on the laptop also what it gives */
   var b = h('button.tilebtn.lab' + (o.glow ? '.glow' : ''), { type: 'button', id: id, 'data-t': t.t, 'data-drag': o.drag || null, 'data-idx': o.idx, 'aria-label': o.aria + (UI.wish[t.id] != null ? ', ' + G.seats[UI.wish[t.id]].name + ' wants it' : ''), onclick: o.tap }, [hexEl(t), h('span.tlab', { text: tlabel(t), 'aria-hidden': 'true' })]);
-  if (o.give) b.appendChild(h('span.tgiv', { text: gives(t), 'aria-hidden': 'true' }));
+  if (o.give) b.appendChild(h('span.tgiv', { text: gives(t).replace(/\//g, '/\u200b'), 'aria-hidden': 'true' }));
   if (UI.wish[t.id] != null) b.appendChild(h('span.wish', { style: '--sc:' + VB.SEATCOL[UI.wish[t.id]], title: G.seats[UI.wish[t.id]].name + ' wants this tile' }));
   return b;
 }
@@ -320,6 +320,7 @@ function renderMarket() {
     if (!t) { if (row) lt.appendChild(h('div.hx.empty', { 'aria-hidden': 'true' })); return; }
     lt.appendChild(tileBtn('bl-' + k, t, { glow: litBy('buy', function (m) { return m.slot === k; }).length, give: give, aria: VB.tileName(t) + ' in the back lane', tap: function (e) { e.stopPropagation(); tapBlack(k); } }));
   });
+  if (!row && !G.black.some(Boolean)) lt.appendChild(h('span.tip', { text: 'Sold out until next season.' }));
   if (row) lane.addEventListener('click', function () { tapStall('s'); }); lane.appendChild(lt); mk.appendChild(lane);
 }
 function coin() { return h('span.coin', { 'aria-hidden': 'true', style: ART.img['token-silver'] ? 'background-image:url(media/token-silver.webp)' : null }); }
@@ -400,9 +401,9 @@ function promptText() {   /* the one line: at most 12 words. What the thing in m
   if (UI.die === 's') return 'Silver in hand: touch a lit tile' + (p.know.buyAny ? ' at any stall.' : ' in the back lane.');
   if (typeof UI.die === 'number' && !p.used[UI.die]) {
     M = lit(); var v = effDie(UI.die), o = [], n = M.filter(function (m, i) { return m.k === 'place' && M.map(function (x) { return x.k === 'place' ? x.cell : -1; }).indexOf(m.cell) === i; }).length;
-    if (M.some(function (m) { return m.k === 'take'; })) o.push('stall ' + v); if (n) o.push(n === 1 ? '1 space' : n + ' spaces'); if (M.some(function (m) { return m.k === 'sell'; })) o.push('sell ' + VB.GOODS[v]);
+    if (M.some(function (m) { return m.k === 'take'; })) o.push('take at stall ' + v); if (n) o.push('build'); if (M.some(function (m) { return m.k === 'sell'; })) o.push('sell ' + VB.GOODS[v]);
     if (!o.length) return 'Your ' + v + ' fits nothing now. Trade it for ' + VB.hire(p) + ' workers.';
-    return 'Your ' + v + ': ' + o.join(', ') + ' or hire.';
+    return 'Your ' + v + ': ' + o.join(', ') + ' or hire workers.';
   }
   if (p.used[0] && p.used[1]) return canBuy() ? 'Both dice used. Silver can still buy, or end your turn.' : 'Both dice used. End your turn.';
   if (UI.last && !p.used[0] && !p.used[1]) return UI.last.line;
@@ -425,7 +426,8 @@ function planEl(s) {
   var w = h('div.plan'), stage = UI.first ? VB.FIRST.kinds(UI.first.stage).t : null, F = VB.openFields(G, s).filter(function (f) { return !stage || stage.indexOf(f.col) >= 0; }), rs = G.n > 1 ? rivalSeat() : null;
   if (rs === s) rs = null;
   w.appendChild(h('h3', {}, [document.createTextNode('Fields I can close'), h('em', { text: G.phase + 1 < G.nPhases ? 'now / next season' : 'now' })]));
-  F.slice(0, 5).forEach(function (f) {
+  var K = stage ? [] : VB.goals(G, s);
+  F.slice(0, K.length ? 3 : 5).forEach(function (f) {
     var pips = h('span.pips'); for (var k = 0; k < f.size; k++) pips.appendChild(h('u' + (k < f.have ? '.f' : '')));
     w.appendChild(h('button.pr.fld', { type: 'button', 'aria-label': VB.COLNAME[f.col] + ' field: ' + f.left.length + ' missing', onclick: function () { if (GX.open) GX.close(); flashRegion(f.left[0]); }, onmouseenter: function () { markField(f.id, 1); }, onmouseleave: function () { markField(f.id, 0); } },
       [swatch(f.col), h('b', { text: VB.COLNAME[f.col] }), pips, h('span', { text: f.left.length + ' to go' }), h('strong', { text: f.now }), f.next ? h('em', { text: f.next }) : null]));
@@ -436,13 +438,14 @@ function planEl(s) {
     var g = h('div.race'); VB.race(G, s).forEach(function (r) {
       g.appendChild(h('div.rc', { title: VB.COLNAME[r.col] }, [swatch(r.col), h('b', { text: r.me }), rs != null ? h('span.rv', { style: '--sc:' + VB.SEATCOL[r.rival.s], text: r.rival.n }) : null, h('span', { text: 'of ' + r.total }), h('strong', { text: r.done ? '\u2713' : r.prize ? '+' + r.prize : '\u2013' })]));
     }); w.appendChild(g);
-    var K = VB.goals(G, s); if (K.length) { w.appendChild(h('h3', { text: 'My lore' })); K.slice(-4).forEach(function (k) { w.appendChild(row2('.lore', [h('span', { text: k.text.replace(/^Game end: /, 'At the end: ') }), k.val != null ? h('strong', { text: '+' + k.val }) : null])); }); }
   }
   var A = srcOf(s), B = rs != null ? srcOf(rs) : {}, sum = function (q) { var e = VB.endBreakdown(G, G.P[q]); return e.silver + e.workers + e.goods + e.lore; }, tb = h('table.ptab');
   tb.appendChild(h('tr', {}, [h('th', { text: 'Points so far' }), h('th', { text: 'You' }), rs != null ? h('th', { text: G.seats[rs].name.split(' ')[0] }) : null]));
   ['region', 'colour', 'goods', 'animals'].concat(['tower', 'lore', 'other'].filter(function (k) { return A[k] || B[k]; })).forEach(function (k) { if (stage && !A[k] && !B[k]) return; tb.appendChild(h('tr', {}, [h('td', { text: SRC_LBL[k].charAt(0).toUpperCase() + SRC_LBL[k].slice(1) }), h('td', { text: A[k] || 0 }), rs != null ? h('td', { text: B[k] || 0 }) : null])); });
   if (!G.over) tb.appendChild(h('tr.later', {}, [h('td', { text: 'Counted at the end' }), h('td', { text: sum(s) }), rs != null ? h('td', { text: sum(rs) }) : null]));
-  w.appendChild(tb); return w;
+  w.appendChild(tb);
+  if (K.length) { w.appendChild(h('h3', { text: 'My lore' })); K.slice(-4).forEach(function (k) { w.appendChild(row2('.lore', [h('span', { text: k.text.replace(/^Game end: /, 'At the end: ') }), k.val != null ? h('strong', { text: '+' + k.val }) : null])); }); }
+  return w;
 }
 function markField(id, on) { VB.mapOf(me()).REGIONS[id].cells.forEach(function (c) { var e = document.getElementById('ec-' + c); if (e) e.classList.toggle('fmark', !!on); }); }
 function renderSide() {   /* laptop: the rival's own table, then my plan */
@@ -744,7 +747,7 @@ function showResult() {
   var ra = won && you ? 'ui-result-win' : 'ui-result-lose'; if (ART.img[ra]) c.appendChild(h('div.rart', { 'data-art': ra }));
   c.appendChild(h('h2', { text: G.solo ? (won ? 'Every space built. You win.' : 'So close: ' + G.soloFilled + ' of 37 spaces') : G.teams ? (won ? 'Your team wins, ' + G.teamVP[0] + ' to ' + G.teamVP[1] : G.seats[1].name + ' and ' + G.seats[3].name + ' win, ' + G.teamVP[1] + ' to ' + G.teamVP[0]) : you ? (w === 0 ? 'You win!' : G.seats[w].name + ' wins this time') : G.seats[w].name + ' wins' }));
   var tb = h('table.rsrc'), SR = G.rank.map(function (s) { return srcOf(s); }), vp = G.teams ? G.teamVP : G.P.map(function (x) { return x.vp; });
-  var hero = h('div.hero', {}, [h('div.emb', { text: (G.solo || w < 0 ? 'Y' : G.teams ? (won ? 'Y' : G.seats[1].name) : G.seats[w].name).charAt(0).toUpperCase() }),
+  var flag = 'token-banner-' + (w < 0 ? 0 : w), hero = h('div.hero', {}, [ART.img[flag] ? h('div.emb.flag', { 'data-art': flag }) : h('div.emb', { text: (G.solo || w < 0 ? 'Y' : G.teams ? (won ? 'Y' : G.seats[1].name) : G.seats[w].name).charAt(0).toUpperCase() }),
     h('div.hbig', { text: G.solo ? G.P[0].vp + ' points' : vp.join(' \u2013 ') + (G.seats.length === 2 ? ', by ' + Math.abs(vp[0] - vp[1]) : '') })]);
   var mine = SR[G.rank.indexOf(0)] || {}, hl = SRC_ORDER.map(function (k) { return [SRC_LBL[k], mine[k] || 0]; }).filter(function (x) { return x[1] > 0; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 3);
   hero.appendChild(h('ul.hl', {}, hl.map(function (x) { return h('li', { text: x[0] + ' ' + x[1] }); }))); c.appendChild(hero);
@@ -758,7 +761,7 @@ function showResult() {
   var cd = null; try { cd = UI.camp && GXC.active(); } catch (e) { }
   if (cd) {   /* Story: say which goal decided the chapter and which star goals were met */
     var M = metrics(G), ok0 = false; try { ok0 = M.won && testOk(cd.stars[0].test, M); } catch (e) { }
-    c.appendChild(h('p', { style: 'font-weight:800;margin:8px 0 2px', text: ok0 ? 'Chapter won: ' + cd.goal.text.replace(/\.$/, '') + ' ✓' : 'Not yet: ' + cd.goal.text.replace(/\.$/, '') + ' ✗ (win the game too)' }));
+    c.appendChild(h('p', { style: 'font-weight:800;margin:8px 0 2px', text: ok0 ? 'Chapter won: ' + cd.goal.text.replace(/\.$/, '') + ' ✓' : 'Not yet: ' + cd.goal.text.replace(/\.$/, '') + (M.won || /^win/i.test(cd.goal.text) ? '.' : ', and win the game.') }));
     var ul = h('ul', { style: 'margin:2px 0;padding-left:20px' }); cd.stars.forEach(function (st, i) { var g = testOk(st.test, M); ul.appendChild(h('li', { text: (g ? '★ ' : '☆ ') + st.text + (g ? ', done' : ', not yet') + (i === 0 ? ' (main goal)' : '') })); });
     c.appendChild(ul);
     var lo = !ok0 && VSTORY.storyLose[cd.id]; if (lo) { var who = (CAMPAIGN.cast && CAMPAIGN.cast[lo.who]) || {}; c.appendChild(h('p.voice', {}, [h('b', { text: (who.name || 'Odo') + ': ' }), document.createTextNode(lo.text)])); }
@@ -874,7 +877,7 @@ function drawers() {
       },
       sound: function (S) {
         S.appendChild(GX.row('Sound', GX.onoff(!UI.mute, function (v) { UI.mute = !v; try { localStorage.setItem('vob_mute', UI.mute ? '1' : '0'); } catch (e) { } musSync(); })));
-        S.appendChild(GX.row('Music', [GX.onoff(UI.music, function (v) { UI.music = v; try { localStorage.setItem('vob_music', v ? '1' : '0'); } catch (e) { } musSync(); }), h('button.btn.alt', { type: 'button', text: 'Songs', onclick: function () { try { GXMUS.open(); } catch (e) { } } })], (window.VB_MUSIC || []).length ? null : 'Songs come in a later update.'));
+        if ((window.VB_MUSIC || []).length) S.appendChild(GX.row('Music', [GX.onoff(UI.music, function (v) { UI.music = v; try { localStorage.setItem('vob_music', v ? '1' : '0'); } catch (e) { } musSync(); }), h('button.btn.alt', { type: 'button', text: 'Songs', onclick: function () { try { GXMUS.open(); } catch (e) { } } })]));
       },
       speed: function (S) { S.appendChild(GX.row('Rival steps', GX.seg([['calm', 'Calm'], ['fast', 'Fast'], ['wait', 'Wait for my tap']], UI.speed, function (v) { UI.speed = v; try { localStorage.setItem('vob_speed', v); } catch (e) { } }, 'Rival steps'), 'The rival moves by itself, or waits for your tap after each move. A tap hurries.')); },
       about: { name: 'Vale of Banners', version: '2.0', text: 'A dice and tiles estate game. Pictures: Kenney, Quaternius, Poly Haven (CC0).' }

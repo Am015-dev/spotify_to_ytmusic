@@ -44,7 +44,7 @@ In the data every entry carries `pub`: 1 = published rule or number, `'n'` or `'
 
 ## Still ours, on purpose
 - Which 9 cards per hero sit in the three unlock packs (not public). Easy mode. The story chapters.
-- Orbs at the end of the turn take the weakest foe by themselves (the book lets the player aim); the belt and the gold are one shared purse; an X card spends all energy; relics that change the die are not offered in events.
+- The belt and the gold are one shared purse; an X card spends all energy; relics that change the die are not offered in events.
 - Not verified: card texts of part of the monk's commons and rares, most die faces and prices of relics, 18 blessings, 37 events in whole or part, some moves in acts 2 to 4.
 
 ## Difficulty, measured on the real rules
@@ -63,8 +63,11 @@ Nothing in the rules was changed for balance; the only lever is the named Easy m
 | three heroes | 13 % | 0 % | 0 % | 96 % | 4 % | 0 % |
 | four heroes | 4 % | 0 % | 0 % | 75 % | 8 % | 0 % |
 
-24 games per line: plus or minus about 20 points. The computer player does not plan its deck or its way and does not play the heroes together, so it says little about how often people win.
-It does prove one thing only: no computer player has won a full climb on the real rules yet, so the end of the game is tested by forced fights, not by a natural win.
+24 games per line: plus or minus about 20 points. This computer player takes cards by rarity and does not plan its deck, its way or its team, so the table is the floor, not what a person gets.
+
+With a plan (`PLAN=6 ONLY=w,s,a node bot.js 12 100`: every card on offer is tried in quick fights against the act's boss, the best one is taken), same real rules, 12 games each: act 1 beaten 75 % warrior, 50 % rogue, 83 % automaton.
+Easy with a plan (`EASY=1 PLAN=4 node bot.js 8 50`, 8 games each): act 1 75 to 100 %, act 2 25 to 63 %, one full climb won (monk). Random play (`node sim.js 40 0 1`, 320 games): act 1 beaten 0 %.
+So act 1 pays for planning and needs no change. Acts 2 and 3 stay hard: no computer player has won a full climb on the real rules yet; that ending is tested by forced fights.
 
 ## Tests
 - `node rules-test.js`: 148 checks against the published rules, then 120 whole games.

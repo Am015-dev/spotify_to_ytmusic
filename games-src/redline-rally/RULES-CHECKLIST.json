@@ -17,52 +17,52 @@
   {
    "id": "gear-range",
    "text": "Gear is 1 to 4",
-   "predicate": "m.answer ? null : (m.gear >= 1 && m.gear <= 4)"
+   "predicate": "m.answer != null ? null : (m.gear >= 1 && m.gear <= 4)"
   },
   {
    "id": "shift-max-2",
    "text": "A car shifts at most 2 gears per round",
-   "predicate": "m.answer ? null : (Math.abs(m.gear - B.cars[seat].gear) <= 2)"
+   "predicate": "m.answer != null ? null : (Math.abs(m.gear - B.cars[seat].gear) <= 2)"
   },
   {
    "id": "double-shift-heat",
    "text": "Shifting 2 gears costs 1 heat, so it needs a heat card in the engine",
-   "predicate": "m.answer ? null : (Math.abs(m.gear - B.cars[seat].gear) < 2 || B.cars[seat].eng >= 1)"
+   "predicate": "m.answer != null ? null : (Math.abs(m.gear - B.cars[seat].gear) < 2 || B.cars[seat].eng >= 1)"
   },
   {
    "id": "cards-equal-gear",
    "text": "Play as many cards as the gear (fewer only if the hand has no other playable cards)",
-   "predicate": "m.answer ? null : (m.n === Math.min(m.gear, B.cars[seat].hand.filter(x => x !== 'H').length))"
+   "predicate": "m.answer != null ? null : (m.n === Math.min(m.gear, B.cars[seat].hand.filter(x => x !== 'H').length))"
   },
   {
    "id": "heat-not-playable",
    "text": "Heat cards cannot be played as speed cards",
-   "predicate": "m.answer ? null : (A.cars[seat].plan ? A.cars[seat].plan.cards.every(x => x !== 'H') : null)"
+   "predicate": "m.answer != null ? null : (A.cars[seat].plan ? A.cars[seat].plan.cards.every(x => x !== 'H') : null)"
   },
   {
    "id": "boost-costs-heat",
    "text": "Boost and a double shift are paid from the engine; the plan never costs more heat than the engine holds",
-   "predicate": "m.answer ? null : ((Math.abs(m.gear - B.cars[seat].gear) === 2 ? 1 : 0) + (m.boost ? 1 : 0) <= B.cars[seat].eng)"
+   "predicate": "m.answer != null ? null : ((Math.abs(m.gear - B.cars[seat].gear) === 2 ? 1 : 0) + (m.boost ? 1 : 0) <= B.cars[seat].eng)"
   },
   {
    "id": "hand-size",
    "text": "The hand holds at most 7 cards when planning",
-   "predicate": "m.answer ? null : (B.cars[seat].hand.length <= 7)"
+   "predicate": "m.answer != null ? null : (B.cars[seat].hand.length <= 7)"
   },
   {
    "id": "plan-phase-only",
    "text": "Plans are made only in the planning phase",
-   "predicate": "m.answer ? null : (B.phase === 'plan')"
+   "predicate": "m.answer != null ? null : (B.phase === 'plan')"
   },
   {
    "id": "plan-once",
    "text": "A car plans once per round",
-   "predicate": "m.answer ? null : (!B.cars[seat].plan)"
+   "predicate": "m.answer != null ? null : (!B.cars[seat].plan)"
   },
   {
    "id": "finished-no-plan",
    "text": "A finished car does not plan",
-   "predicate": "m.answer ? null : (!B.cars[seat].fin)"
+   "predicate": "m.answer != null ? null : (!B.cars[seat].fin)"
   },
   {
    "id": "engine-nonnegative",
@@ -82,7 +82,7 @@
   {
    "id": "played-from-hand",
    "text": "Played cards come from the hand",
-   "predicate": "m.answer ? null : (A.cars[seat].plan ? (() => { const h = B.cars[seat].hand.slice(); return A.cars[seat].plan.cards.every(x => { const j = h.indexOf(x); if (j < 0) return false; h.splice(j, 1); return true; }); })() : null)"
+   "predicate": "m.answer != null ? null : (A.cars[seat].plan ? (() => { const h = B.cars[seat].hand.slice(); return A.cars[seat].plan.cards.every(x => { const j = h.indexOf(x); if (j < 0) return false; h.splice(j, 1); return true; }); })() : null)"
   },
   {
    "id": "boost-needs-heat",
@@ -97,7 +97,7 @@
   {
    "id": "card-conservation",
    "text": "Planning neither creates nor destroys the car's cards",
-   "predicate": "m.answer ? null : ((X => { const k=X.cars[seat]; return k.hand.length + k.deck.length + (k.disc||[]).length + (k.plan ? k.plan.cards.length : 0); })(A) === (X => { const k=X.cars[seat]; return k.hand.length + k.deck.length + (k.disc||[]).length + (k.plan ? k.plan.cards.length : 0); })(B))"
+   "predicate": "m.answer != null ? null : ((X => { const k=X.cars[seat]; return k.hand.length + k.deck.length + (k.disc||[]).length + (k.plan ? k.plan.cards.length : 0); })(A) === (X => { const k=X.cars[seat]; return k.hand.length + k.deck.length + (k.disc||[]).length + (k.plan ? k.plan.cards.length : 0); })(B))"
   },
   {
    "id": "round-monotonic",

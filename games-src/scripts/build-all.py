@@ -181,14 +181,12 @@ def main():
         env = dict(os.environ, VIS_SLUGS=slug, JOBS=os.environ.get("JOBS", "2")); env.pop("GX_URL", None)
         web = None
         if a.approve_visual and (SRC / ".staging" / slug / "index.html").exists():   # the owner approves the NEW screens: record the staged build, not the old live one
-            import socket
-            with socket.socket() as k: k.bind(("127.0.0.1", 0)); port = k.getsockname()[1]
-            web = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(SRC / ".staging")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            time.sleep(1); env["GX_URL"] = "http://127.0.0.1:%d" % port
+            web, base = start_server(SRC / ".staging")   # the same server as the checks: staged page, pictures from games/ (a plain one recorded pages without their paintings)
+            env["GX_URL"] = base
         cmd = [str(SRC / "node_modules" / ".bin" / "playwright"), "test", "scripts/visual.spec.js", "--project=phone", "--project=tablet", "--project=wide", "--reporter=line"] + (["--update-snapshots"] if a.approve_visual else [])
         (SRC / ".staging").mkdir(exist_ok=True)
         r = subprocess.run(cmd, cwd=SRC, env=env)
-        if web: web.terminate()
+        if web: web.kill()
         if r.returncode: sys.exit(f"[visual] {slug}: FAIL (diff or missing baseline; images are compared by the test, never opened)")
         if a.approve_visual: sys.exit(subprocess.run(["bash", str(SCRIPTS / "baselines.sh"), "push", f"approve {slug}"]).returncode)
         print(f"[visual] {slug}: PASS"); return 0
