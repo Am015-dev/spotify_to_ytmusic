@@ -59,27 +59,13 @@ body.three #banner{top:auto}
 #youbox b.t{font:1.1rem/1 Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em}
 #youbox .btn{padding:.1rem .5rem;font-size:.8rem;min-height:36px;margin-left:.3rem}
 /* popups (drawers) */
-.gx-drawer{border:4px solid #1a1320;box-shadow:8px 8px 0 #1a1320}
-.gx-drawer-head{border-bottom:3px solid #1a1320}
-.gx-drawer-head h2{font-size:1.5rem;line-height:1;color:var(--red)}
-.gx-drawer #log{max-height:none;font-size:.9rem}
-.gx-drawer .market{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-.gx-drawer .rules h3{margin:.8rem 0 .2rem}
-.gx-drawer h3{font-size:1.35rem;color:var(--purple);margin:.9rem 0 .3rem}
-.gx-drawer .score{display:flex;flex-direction:column;gap:.6rem;margin:0}
-.mon{border:3px solid #1a1320;border-radius:12px;background:#fffdf5;color:#1a1320;overflow:hidden;box-shadow:3px 3px 0 var(--shadow)}
-.mon>b{display:flex;gap:.4rem;align-items:center;padding:.2rem .5rem;font:1.15rem/1.1 Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em;border-bottom:2.5px solid #1a1320}
-.mon>b i{font:italic 800 .75rem Nunito,sans-serif;background:#1a1320;color:#ffd23f;padding:0 .3rem;border-radius:4px}
-.mon .st2{padding:.25rem .5rem;font-weight:900}
-.mon .mine{padding:0 .5rem .5rem}
-.mon.on{outline:4px solid var(--yellow);outline-offset:2px}.mon.ko{opacity:.55}
-.mon.flash{animation:monflash 1.2s ease-out}
+
 @keyframes monflash{0%{outline:6px solid var(--blue)}100%{outline:6px solid transparent}}
 /* modal dialogs that stay (start screen, lobby, game over) fit the viewport */
 #modal{z-index:60}
 /* a drawer opened from the title (Rules) sits above the title modal; its scrim sits between them */
 .gx-scrim.on{z-index:60}
-.gx-drawer.on{z-index:61}
+
 .dlg{max-height:calc(100dvh - 32px)}
 /* the old phone bottom bar is replaced by the dock */
 #dock{display:none!important}
@@ -133,49 +119,34 @@ header.gx-bar [data-gx="dr-menu"]{font-size:1.15rem;min-width:44px}
 .intro .you svg{width:54px;height:54px;flex:0 0 54px}
 .chip{display:inline-block;font:900 .62rem/1.3 Nunito,sans-serif;letter-spacing:.04em;border:1.5px solid #1a1320;border-radius:5px;padding:0 .3rem;vertical-align:middle;background:#fff;color:#1a1320}
 .chip.cD{background:#ffd8cc}.chip.cK{background:#d6f5df}.chip.cC{background:#e8dcff}.chip.cU{background:#ffe9a8}
-.bm .btn[disabled],.pc .btn.buy[disabled]{font-size:.72rem;line-height:1.1;white-space:normal;max-width:150px}
-#log{padding-left:2.6rem}
-#log li.news b{display:block;font:1.02rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.04em}
-#log li.news small{display:block;color:#6b5c70}
-.menu{display:flex;flex-direction:column;gap:.45rem}
-.menu .mrow{text-align:left;justify-content:flex-start;display:block;width:100%}
-.menu .mrow small{display:block}
+.bm .btn[disabled]{font-size:.72rem;line-height:1.1;white-space:normal;max-width:150px}
+
 .dlg.start .lede{font-size:1.02rem;line-height:1.45}.dlg.start .lede b{display:inline;white-space:nowrap}
 .dlg.start .btn.big{font-size:1.25rem;width:100%}
-.dlg.start details.custom{border:2.5px dashed #1a1320;border-radius:10px;padding:.35rem .6rem;margin:.5rem 0}
-.dlg.start details.custom summary{cursor:pointer;font-weight:900;min-height:36px;display:flex;align-items:center;gap:.4rem}
-.dlg.paper{background:#f7f1e1;color:#1a1320;font-family:Georgia,'Times New Roman',serif}
-.dlg.paper .mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px double #1a1320;padding-bottom:.25rem;font-size:.75rem;gap:.5rem}
-.dlg.paper .mast b{font:1.5rem/1 'Times New Roman',Georgia,serif;letter-spacing:.06em;text-align:center}
-.dlg.paper .hl1{font:2rem/1.02 Bangers,Impact,sans-serif;letter-spacing:.03em;color:#1a1320;margin:.5rem 0 .2rem}
-.dlg.paper .deck{font-style:italic;margin:.1rem 0 .5rem}
-.dlg.paper .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;border-top:1.5px solid #1a1320;border-bottom:1.5px solid #1a1320;padding:.4rem 0;margin-bottom:.5rem}
-.dlg.paper h4{margin:0 0 .15rem;font:900 .8rem Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em}
-.dlg.paper .cols p{margin:0;font-size:.9rem}
-@media (max-width:700px){.dlg.paper .hl1{font-size:1.45rem}.dlg.paper .mast b{font-size:1.05rem}#moment b{font-size:1.3rem}.gx-dock-head .advb{font-size:.72rem;padding:.1rem .35rem}}
-#log li:not(.news){font-weight:600;color:#6b5c70;font-size:.82rem}#log li.me:not(.news){color:#1a1320}
+
+@media (max-width:700px){#moment b{font-size:1.3rem}.gx-dock-head .advb{font-size:.72rem;padding:.1rem .35rem}}
+
 @media (max-width:560px){header.gx-bar h1{display:none}header.gx-bar{gap:4px}}
 @media (max-width:560px){header.gx-bar{gap:3px;padding-left:6px}header.gx-bar .gx-ibtn.btn{font-size:.72rem;padding:.1rem .3rem;min-width:36px;border-width:2.5px}}
-.dlg.paper table.stats{width:100%;font-size:.85rem}@media (max-width:560px){.dlg.paper table.stats{font-size:.72rem}.dlg.paper table.stats th:nth-child(n+7),.dlg.paper table.stats td:nth-child(n+7){display:none}}
+
 /* menu test v2: bare text sits 8px+ inside the column of the framed rows (monster picker, buttons) */
-.dlg.start>h2,.dlg.start>p,.dlg.start>details.custom{padding-inline:10px}
-details.custom:not([open])>*:not(summary){display:none}
+.dlg.start>h2,.dlg.start>p{padding-inline:10px}
+
 .dlg.start .acts .btn{margin-inline:-14px;width:calc(100% + 28px)}
-.dlg.start>h2,.dlg.start>p,.dlg.start>details.custom{padding-inline:24px}
+.dlg.start>h2,.dlg.start>p{padding-inline:24px}
 /* UI-BAR 1/6: text floor in panels and dock; panels fit their content */
 :root{--minfs:13px}@media (min-width:1024px){:root{--minfs:16px}}
-html body :is(.gx-drawer,.gx-dock){font-size:max(var(--minfs),1rem)}
-html body :is(.gx-drawer,.gx-dock) :is(small,.small,.muted,.chip,li,b,span,p,td,th,div,button,label){font-size:max(var(--minfs),1em)}
-html body .gx-drawer{height:auto;bottom:auto;max-height:calc(100dvh - var(--gx-bar-h,56px) - 16px)}
-@media (max-width:999px){html body .gx-drawer{height:auto;bottom:0;max-height:88dvh}}
-html body :is(#log li,#log small,.gx-dock .btn,.gx-dock .banner,#banner,#banner *,#youbox,.gx-drawer i,.gx-drawer em){font-size:max(var(--minfs),1em)!important}
-html body .gx-drawer-head{height:56px;box-sizing:border-box}html body .gx-drawer-head .gx-x{font-size:1.5rem;line-height:1}
+html body .gx-dock{font-size:max(var(--minfs),1rem)}
+html body .gx-dock :is(small,.small,.muted,.chip,li,b,span,p,td,th,div,button,label){font-size:max(var(--minfs),1em)}
+
+html body :is(.gx-dock .btn,.gx-dock .banner,#banner,#banner *,#youbox){font-size:max(var(--minfs),1em)!important}
+
 .die{min-width:44px;min-height:44px}
 /* W666 HUD (PC): a slim bar of round icon buttons, the board fills the screen, the side panel opens only when pinned */
 html:not(.ph) header.gx-bar .gx-ibtn{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;justify-content:center;flex:0 0 auto}
 html:not(.ph) header.gx-bar .gx-ibtn .ico{width:22px;height:22px;margin:0}
 html:not(.ph) .gx-reopen{display:none!important}
-html:not(.ph) .gx-drawer-head .gx-x{min-width:44px;min-height:44px}
+
 #bpc{display:none}
 html:not(.ph) #bpc{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:calc(100% - 24px)}
 html:not(.ph) #bpc[hidden],#bpcln[hidden]{display:none}
@@ -185,5 +156,4 @@ html:not(.ph) #bpc[hidden],#bpcln[hidden]{display:none}
 html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing{visibility:visible;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));max-height:62vh;z-index:30;border:4px solid #1a1320;border-radius:16px;box-shadow:8px 8px 0 #1a1320;overflow:auto}
 html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing .gx-dock-head,html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing #dockbody>:not(#choice){display:none}
 /* 19 Dec: Customise label on its own line, the description under it at full width (no lone arrow, no squeezed column) */
-.dlg.start details.custom summary{flex-wrap:wrap;row-gap:2px}
-.dlg.start details.custom summary span.small{flex:1 0 100%;white-space:normal}
+

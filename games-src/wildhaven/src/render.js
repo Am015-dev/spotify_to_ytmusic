@@ -32,6 +32,16 @@ var WHR = (function () {
     hexz: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#8fc46a" stroke="#2f5a1f" stroke-width="1.8"/></svg>',
     inc: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.6"/><path d="M17.5 11V3.5M14.3 6.7l3.2-3.2 3.2 3.2" stroke="#2b2418" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
+  IC.clever = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="18" rx="2" fill="#f6efdc" stroke="#2b2418" stroke-width="1.6"/><path d="M8 7.500l2-1.500v8" stroke="#2b2418" stroke-width="2" fill="none"/><path d="M22 12h-5.500M19 9l-3 3 3 3" stroke="#2f66ab" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  IC.again = '<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="#f6efdc" stroke="#2b2418" stroke-width="1.6"/><path d="M15.5 9.500a4.3 4.3 0 10.8 3.5" stroke="#2f7d3b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M16.5 6v4h-4z" fill="#2f7d3b"/></svg>';
+  IC.spon = '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="18" rx="2" fill="#e8c8dc" stroke="#5a1a28" stroke-width="1.6"/><path d="M10 9h7M10 13h7M10 17h4" stroke="#5a1a28" stroke-width="1.5"/><circle cx="7" cy="8" r="5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.5"/><path d="M7 5.500v5" stroke="#5b3c08" stroke-width="1.6"/></svg>';
+  IC.twice = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#3553a4" stroke="#1b2c5c" stroke-width="1.5"/><path d="M5.5 9.500l4 5M9.5 9.500l-4 5M12.5 9.500c1-2 5.5-2 5 .8-.3 1.8-3 2.7-5 4.700h5.5" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  IC.uni = '<svg viewBox="0 0 24 24"><path d="M12 3l9 5.500H3z" fill="#bcd9ee" stroke="#24506e" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.5 9h15v9h-15z" fill="#dcecf7" stroke="#24506e" stroke-width="1.5"/><path d="M8 10.500v6.500M12 10.500v6.500M16 10.500v6.5" stroke="#24506e" stroke-width="1.7"/><path d="M3 20h18" stroke="#24506e" stroke-width="2.4"/></svg>';
+  IC.partner = '<svg viewBox="0 0 24 24"><path d="M2 9l5-3 5 2.500L17 6l5 3-2.5 6-3 .5-4 3.5-5-4.500L4 14z" fill="#d9c08a" stroke="#4a3413" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8.500L8.5 12c1.5 1.5 3 1 4.5-.500l4 3.5" stroke="#4a3413" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  IC.folder = '<svg viewBox="0 0 24 24"><path d="M3 6h7l2 2.500h9V20H3z" fill="#e0b45c" stroke="#5b3c08" stroke-width="1.6" stroke-linejoin="round"/><rect x="7.5" y="10.5" width="6.5" height="8" rx="1" fill="#f6efdc" stroke="#2b2418" stroke-width="1.3"/></svg>';
+  IC.pen = '<svg viewBox="0 0 24 24"><path d="M4 6.500l3-5h6l3 5-3 5H7z" fill="#a77b4a" stroke="#4a3413" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.5 16.500l3-5h6l3 5-3 5h-6z" transform="translate(-2 0)" fill="#c39a63" stroke="#4a3413" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  IC.house = '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v10H3z" fill="#7fb08a" stroke="#24482d" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 21V13h10v8M7 17h10M12 13v8" stroke="#24482d" stroke-width="1.4" fill="none"/></svg>';
+  IC.tuck = '<svg viewBox="0 0 24 24"><rect x="4" y="9" width="11" height="12" rx="1.5" transform="rotate(-8 9 15)" fill="#c9b487" stroke="#2b2418" stroke-width="1.3"/><rect x="8" y="3" width="12" height="15" rx="1.5" fill="#f6efdc" stroke="#2b2418" stroke-width="1.5"/><path d="M14 6.500v8M11 11.500l3 3 3-3" stroke="#2f7d3b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   IC.kiosk = '<svg viewBox="0 0 24 24"><path d="M4 10h16v11H4z" fill="#f3e3bd" stroke="#4a3413" stroke-width="1.5"/><path d="M2.500 10L5 3.500h14L21.500 10z" fill="#c8503a" stroke="#4a3413" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.500 3.500L7.500 10M15.500 3.500L16.500 10M12 3.500V10" stroke="#fff5e0" stroke-width="1.6"/><path d="M7 14h10" stroke="#4a3413" stroke-width="1.8"/></svg>';
   IC.patron = '<svg viewBox="0 0 24 24"><path d="M12 13.500l3 7.500-3-2-3 2z" fill="#b8475a" stroke="#5a1a28" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="9" r="6.500" fill="#e7b33c" stroke="#6b4b0e" stroke-width="1.5"/><path d="M12 5.300l1.200 2.500 2.700.3-2 1.900.6 2.700-2.500-1.400-2.500 1.400.6-2.700-2-1.900 2.700-.3z" fill="#fff5d8" stroke="#6b4b0e" stroke-width=".7"/></svg>';
   function ic(k, cls) { var s = el('span', 'wh-ic ' + (cls || '')); s.innerHTML = IC[k] || ''; s.setAttribute('aria-hidden', 'true'); return s; }
@@ -49,19 +59,19 @@ var WHR = (function () {
 
   // ------------------------------------------------------------------ card faces
   // the conditions printed on a card, each with what I have now (null outside a game): the same list on the small and the large card
-  var REQN = { pz: 'Partner zoo', rep: 'Reputation', appeal: 'Appeal', a2: 'Animals card upgraded', s2: 'Sponsors card upgraded' }, REQI = { pz: 'zoo', rep: 'rep', appeal: 'appeal', a2: 'up', s2: 'up' };
+  var REQN = { pz: 'Partner zoo', rep: 'Reputation', maxAppeal: 'Appeal', a2: 'Animals card upgraded', s2: 'Sponsors card upgraded' }, REQI = { pz: 'zoo', rep: 'rep', maxAppeal: 'appeal', a2: 'up', s2: 'up' };
   function reqs(id, G, seat) {
     var r = (CARD[id] || {}).req || {}, p = G && G.pl[seat], c = p && WH.icons(G, seat);
     return Object.keys(r).map(function (k) {
-      var have = !p ? null : k === 'a2' ? +!!p.up.animals : k === 's2' ? +!!p.up.sponsors : k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : k === 'appeal' ? p.appeal : c[k] || 0;
-      return { k: k, need: r[k], have: have, name: REQN[k] || iconName(k), ic: function () { return REQI[k] ? ic(REQI[k]) : picIcon(k); }, flag: k === 'a2' || k === 's2' };
+      var have = !p ? null : k === 'a2' ? +!!p.up.animals : k === 's2' ? +!!p.up.sponsors : k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : k === 'maxAppeal' ? p.appeal : c[k] || 0;
+      return { k: k, need: r[k], have: have, name: REQN[k] || iconName(k), ic: function () { return REQI[k] ? ic(REQI[k]) : picIcon(k); }, flag: k === 'a2' || k === 's2', max: k === 'maxAppeal', bad: have != null && (k === 'maxAppeal' ? have > r[k] : have < r[k]) };
     });
   }
   function reqChips(id, G, seat) {   // small card: picture and number, red until I have it
     var l = reqs(id, G, seat), a = CARD[id] || {}, w = el('span', 'wh-needs'); if (!l.length && !a.rock && !a.water) return null;
     ['rock', 'water'].forEach(function (k) { if (a[k]) l.push({ need: a[k], have: null, name: k + ' beside the pen', ic: function () { return ic(k); } }); });
-    l.forEach(function (q) { var x = el('i', q.have != null && q.have < q.need ? 'wh-nono' : ''); x.appendChild(q.ic()); if (!q.flag) x.appendChild(document.createTextNode(q.need)); w.appendChild(x); });
-    w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'needs ' + l.map(function (q) { return q.flag ? q.name : q.need + ' ' + q.name; }).join(', ')); return w;
+    l.forEach(function (q) { var x = el('i', q.bad ? 'wh-nono' : ''); x.appendChild(q.ic()); if (!q.flag) x.appendChild(document.createTextNode((q.max ? 'max ' : '') + q.need)); w.appendChild(x); });
+    w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'needs ' + l.map(function (q) { return q.flag ? q.name : (q.max ? 'at most ' : '') + q.need + ' ' + q.name; }).join(', ')); return w;
   }
   function card(id, o) {
     o = o || {};
@@ -95,7 +105,7 @@ var WHR = (function () {
       (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
     }
     if (!o.mini) e.appendChild(row);
-    if (o.big) reqs(id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q.have != null && q.have < q.need ? ' wh-nono' : '')); x.appendChild(q.ic()); x.appendChild(document.createTextNode('Needs ' + (q.flag ? 'your ' + q.name : q.need + ' ' + q.name) + (q.have == null || q.flag ? '' : ' (you have ' + q.have + ')'))); e.appendChild(x); });
+    if (o.big) reqs(id, o.G, o.seat).forEach(function (q) { var x = el('div', 'wh-need' + (q.bad ? ' wh-nono' : '')); x.appendChild(q.ic()); x.appendChild(document.createTextNode((q.max ? 'At most ' : 'Needs ') + (q.flag ? 'your ' + q.name : q.need + ' ' + q.name) + (q.have == null || q.flag ? '' : ' (you have ' + q.have + ')'))); e.appendChild(x); });
     if (!o.mini && !o.dock && c.text) {   /* phone dock cards: no rules text (the i button reads it big) */
  var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
     var gain = el('div', 'wh-gain');
@@ -129,26 +139,54 @@ var WHR = (function () {
   }
 
   // ------------------------------------------------------------------ hex map
-  var HW = 40, HH = 46;   // pointy hex: width, height
-  function hexPts(cx, cy) { var p = [], r = HH / 2; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + r * Math.cos(a) * 0.98).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(' '); }
-  function center(r, c) { return [HW / 2 + c * HW + (r & 1 ? HW / 2 : 0), HH / 2 + r * HH * 0.75]; }
+  var HR = 23, CX = HR * 1.5, HH = HR * Math.sqrt(3);   // flat-top hex: circumradius, column step, height
+  function center(r, c) { return [HR + c * CX, (c & 1 ? HH / 2 : HH) + r * HH]; }   // odd columns sit half a space higher
   var BCOL = { kiosk: '#d9783b', pavilion: '#c55a8c', enc1: '#a77b4a', enc2: '#a77b4a', enc3: '#a77b4a', enc4: '#a77b4a', enc5: '#a77b4a', petting: '#d1a33a', reptile: '#4f8a5b', aviary: '#4d7fb3' };
   // bonus kind -> icon key in IC, plain name, one-line effect, optional number shown next to the icon
-  var BON = { x: 'x', m5: 'money', card: 'card', rep: 'rep', worker: 'worker', cp: 'cons', cp1: 'cons', upgrade: 'up', inc3: 'inc', m2: 'money', kiosk: 'kiosk', patron: 'patron' };
-  var BONN = { x: 'X-token', m5: 'Money', card: 'Card', rep: 'Reputation', worker: 'Helper', cp: 'Conservation', cp1: 'Conservation', upgrade: 'Upgrade', inc3: 'Income', m2: 'Small coin', kiosk: 'Free kiosk', patron: 'Patron' };
-  var BONX = { x: 'Take 1 X-token.', m5: 'Gain 5 money.', card: 'Take 1 card from the deck or from the display in reach.', rep: 'Gain 1 reputation.', worker: 'Wake 1 more helper for Association tasks.', cp: 'Gain 1 conservation.', upgrade: 'Upgrade one of your action cards.', inc3: '3 money now and in every break.', m2: 'Gain 2 money.', kiosk: 'Place 1 kiosk for free.', patron: 'Turn deck cards over until a sponsor shows and take it.' };
-  var BONNUM = { m5: '5', m10: '10', x3: '3', inc3: '3', rep2: '2', cp1: '1', card3: '3' };
-  var BONORDER = ['x', 'm5', 'm2', 'card', 'rep', 'worker', 'kiosk', 'patron'];
+  // printed bonuses: code -> [icon, name, what it does, number shown]
+  var BONUS = {
+    x: ['x', 'X-token', 'Take 1 X-token.', ''],
+    m2: ['money', '2 money', 'Gain 2 money.', '2'],
+    m5: ['money', '5 money', 'Gain 5 money.', '5'],
+    m10: ['money', '10 money', 'Gain 10 money.', '10'],
+    m12: ['money', '12 money', 'Gain 12 money.', '12'],
+    card: ['card', 'Card', 'Take 1 card from the deck or from the display in reach.', ''],
+    rep: ['rep', 'Reputation', 'Gain 1 reputation.', '1'],
+    rep2: ['rep', '2 reputation', 'Gain 2 reputation.', '2'],
+    worker: ['worker', 'Helper', 'Wake 1 more helper for Association tasks.', ''],
+    clever: ['clever', 'Quick Wit', 'After this action you may move any action card to slot 1.', ''],
+    spon: ['spon', 'Sponsor for money', 'Play a sponsor from your hand: pay money equal to its level.', ''],
+    mult: ['twice', 'Double token', 'Put it on an action card: next time you may do that action twice.', ''],
+    zoo: ['partner', 'Partner zoo', 'Take a partner zoo for free.', ''],
+    uni: ['uni', 'University', 'Take a university for free.', ''],
+    kiosk: ['kiosk', 'Free kiosk', 'Place 1 kiosk for free.', ''],
+    patron: ['patron', 'Patron', 'Turn deck cards over until a sponsor shows and take it.', ''],
+    x3: ['x', '3 X-tokens', 'Take 3 X-tokens.', '3'],
+    cp1: ['cons', 'Conservation', 'Gain 1 conservation.', '1'],
+    cp2: ['cons', '2 conservation', 'Gain 2 conservation.', '2'],
+    upgrade: ['up', 'Upgrade', 'Upgrade one of your action cards.', ''],
+    det: ['again', 'Drive', 'After this action take one more action.', ''],
+    house: ['house', 'Animal house', 'Build a reptile house or an aviary for free, also without the Build upgrade.', ''],
+    isnap: ['folder', 'Display card', 'Take any 1 card from the display.', ''],
+    ienc2: ['pen', 'Size 2 pen', 'Build a size 2 pen for free.', ''],
+    im5: ['money', '5 money', 'Gain 5 money.', '5'],
+    inccp: ['cons', 'Conservation', 'Gain 1 conservation.', '1'],
+    ispon: ['spon', 'Sponsor for money', 'Play a sponsor from your hand: pay money equal to its level.', ''],
+    iclever2: ['clever', 'Quick Wit twice', 'Move any action card to slot 1, twice.', '2'],
+    tuck2: ['tuck', 'Tuck 2 cards', 'Tuck up to 2 hand cards for 2 appeal each.', '2'] };
+  var INCOME = /^(isnap|ienc2|im5|inccp|ispon|iclever2|tuck2)$/;   // left-edge spaces that pay now and at every break
+  var BONORDER = ['x', 'm2', 'm5', 'm10', 'card', 'rep', 'worker', 'clever', 'spon', 'mult', 'zoo', 'uni', 'kiosk', 'patron'];
   // one bonus badge: round cream disc, icon (nested svg from IC) and optional small number; <title> gives the plain name
-  function bonusG(kind, cx, cy) {   // ONE style for every printed space: a 32-unit cream disc (32 px on a phone), one drop shadow, a 24-unit icon, no number
-    var key = kind === 'lock' ? 'lock' : (BON[kind] || 'x'), g = upright(sv('g', { class: 'wh-bon wh-bon-' + kind }), cx, cy);
-    var t = sv('title', {}); t.textContent = kind === 'lock' ? 'Locked: needs an upgraded Build card' : (BONN[kind] || kind); g.appendChild(t);
+  function bonusG(kind, cx, cy) {   // ONE style for every printed space: a 32-unit cream disc (32 px on a phone), one drop shadow, a 24-unit icon, the amount in a small white disc
+    var key = kind === 'lock' ? 'lock' : (BONUS[kind] || ['x'])[0], g = upright(sv('g', { class: 'wh-bon wh-bon-' + kind }), cx, cy);
+    var t = sv('title', {}); t.textContent = kind === 'lock' ? 'Locked: needs an upgraded Build card' : (BONUS[kind] || [0, kind])[1]; g.appendChild(t);
     g.appendChild(sv('circle', { cx: cx, cy: cy + 1.6, r: 16, fill: 'rgba(30,20,8,.32)' }));
     g.appendChild(sv('circle', { cx: cx, cy: cy, r: 16, fill: kind === 'lock' ? '#d8cfb8' : '#fbf4e2', stroke: '#5e4a22', 'stroke-width': 1.4 }));
     var holder = sv('g', {});
     holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + (cx - 12) + '" y="' + (cy - 12) + '" width="24" height="24" viewBox="0 0 24 24">');
     while (holder.firstChild) g.appendChild(holder.firstChild);
-    if (kind === 'm2') { g.appendChild(sv('circle', { cx: cx + 10, cy: cy + 9, r: 7, fill: '#fbf4e2', stroke: '#5e4a22', 'stroke-width': 1.2 })); var n2 = sv('text', { x: cx + 10, y: cy + 13, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:800', fill: '#2b2418' }); n2.textContent = '2'; g.appendChild(n2); }   // the small coin differs from the big one
+    var num = (BONUS[kind] || [])[3];
+    if (num) { g.appendChild(sv('circle', { cx: cx + 10, cy: cy + 9, r: 7.5, fill: '#fff', stroke: '#5e4a22', 'stroke-width': 1.2 })); var n2 = sv('text', { x: cx + 10, y: cy + 13, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:800', fill: '#2b2418' }); n2.textContent = num; g.appendChild(n2); }
     return g;
   }
   // the printed special places of the advanced zoo maps, drawn in one style: T tower, O open area, K kitchen, H trade dock, I study house
@@ -180,7 +218,7 @@ var WHR = (function () {
     BONORDER.forEach(function (k) {
       var row = el('div', 'wh-lrow'), s = sv('svg', { viewBox: '0 0 34 35', width: 34, height: 34, 'aria-hidden': 'true', class: 'wh-lic' });
       s.appendChild(bonusG(k, 17, 17)); row.appendChild(s);
-      var tx = el('div', 'wh-ltx'); tx.appendChild(el('b', '', BONN[k] + ': ')); tx.appendChild(document.createTextNode(BONX[k])); row.appendChild(tx);
+      var tx = el('div', 'wh-ltx'); tx.appendChild(el('b', '', BONUS[k][1] + ': ')); tx.appendChild(document.createTextNode(BONUS[k][2])); row.appendChild(tx);
       box.appendChild(row);
     });
     return box;
@@ -206,8 +244,7 @@ var WHR = (function () {
      terrain (boulders, ponds) that fill their cells and merge; every pen is ONE fenced enclosure (a fence along the outline of the
      union of its cells) on a ground that matches the pen; each animal stands centred in its own cell, sized to fit inside it, clipped
      to that cell (no pixel leaves it). Upright pieces carry data-up="cx,cy" so the phone's quarter turn keeps them upright in place. */
-  var HR = 23;   // hex circumradius (HW = HR * sqrt3 ~ 40, row step 1.5 HR = 34.5)
-  function hexK(cx, cy, k) { var p = [], r = HR * k; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); } return p.join(' '); }
+  function hexK(cx, cy, k) { var p = [], r = HR * k; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * 60 * i; p.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); } return p.join(' '); }
   var PENG = { earth: ['#a9c46e', '<path d="M5 9l1-3M7 9l1-3M20 22l1-3M22 22l1-3" stroke="#7f9c48" stroke-width="1.2"/><ellipse cx="18" cy="9" rx="4" ry="2" fill="#c2a46a" opacity=".7"/><ellipse cx="8" cy="22" rx="3" ry="1.6" fill="#c2a46a" opacity=".6"/>'],
     wet: ['#8fbf79', '<ellipse cx="20" cy="10" rx="5" ry="2.2" fill="#7fc0dc" opacity=".8"/><path d="M6 22l1-4M8 22l1-3M10 22l0-4" stroke="#5f8f4a" stroke-width="1.2"/>'],
     gravel: ['#c3b597', '<circle cx="6" cy="7" r="2" fill="#a39477"/><circle cx="19" cy="15" r="2.6" fill="#9c8d70"/><circle cx="11" cy="24" r="1.6" fill="#b1a385"/><circle cx="25" cy="25" r="1.4" fill="#8f816a"/>'],
@@ -248,9 +285,9 @@ var WHR = (function () {
     var cs = cells.map(function (k) { var c = I.cells[k]; return center(c.r, c.c); }), d = '';
     cs.forEach(function (c) {
       for (var i = 0; i < 6; i++) {
-        var am = Math.PI / 180 * (60 * i - 60), nx = c[0] + 2 * HR * 0.866 * Math.cos(am), ny = c[1] + 2 * HR * 0.866 * Math.sin(am);
+        var am = Math.PI / 180 * (60 * i + 30), nx = c[0] + 2 * HR * 0.866 * Math.cos(am), ny = c[1] + 2 * HR * 0.866 * Math.sin(am);
         if (cs.some(function (o) { return Math.abs(o[0] - nx) < 5 && Math.abs(o[1] - ny) < 5; })) continue;
-        var a0 = Math.PI / 180 * (60 * i - 90), a1 = Math.PI / 180 * (60 * i - 30);
+        var a0 = Math.PI / 180 * 60 * i, a1 = Math.PI / 180 * (60 * i + 60);
         d += 'M' + (c[0] + HR * Math.cos(a0)).toFixed(2) + ' ' + (c[1] + HR * Math.sin(a0)).toFixed(2) + 'L' + (c[0] + HR * Math.cos(a1)).toFixed(2) + ' ' + (c[1] + HR * Math.sin(a1)).toFixed(2);
       }
     });
@@ -260,10 +297,9 @@ var WHR = (function () {
   function map(G, seat, P) {
     var sid = seat + '_' + (++mapN);
     P = P || {};
-    var p = G.pl[seat], I = WH.MAP.info(p.map), rows = I.m.rows, cols = 0;
-    rows.forEach(function (r) { cols = Math.max(cols, r.length); });
-    var W = cols * HW + HW / 2 + 4, H = rows.length * HH * 0.75 + HH / 4 + 4;
-    var s = sv('svg', { viewBox: '-2 -2 ' + W + ' ' + H, class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
+    var p = G.pl[seat], I = WH.MAP.info(p.map), out = I.m.extra ? CX : 0;   // a dock or study house stands left of the first column
+    var W = 8 * CX + 2 * HR + 4 + out, H = 7 * HH + 4;
+    var s = sv('svg', { viewBox: (-2 - out) + ' -2 ' + W.toFixed(1) + ' ' + H.toFixed(1), class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
     s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + sid, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp);
     groundDefs(defs, sid, seat);
@@ -513,7 +549,9 @@ var WHR = (function () {
   }
   function unis(u) { var x = (D.unis || []).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
   function chooseName(o) {
-    var M = { upgrade: 'Upgrade an action card', worker: 'Wake a helper', m10: '+10 money', x3: '+3 X-tokens', rep2: '+2 reputation', enc3: 'Free size 3 enclosure', inc3: '3 money now and at every break', inccp: '1 conservation now and at every break', tuck2: 'Tuck 2 cards for appeal, now and at every break', house: 'Free reptile house or aviary', kiosk: 'Free kiosk', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', m5: '+5 money', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', card: 'Draw a card', tileOrMoney: 'Bonus tile or money', cp1: '+1 conservation' };
+    var M = { m5: '+5 money', m10: '+10 money', enc3: 'Free size 3 enclosure', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', rep2: '+2 reputation', x3: '+3 X-tokens', card: 'Draw a card', worker: 'Wake a helper', tileOrMoney: 'Bonus tile or money', upgrade: 'Upgrade an action card', cp1: '+1 conservation', cp2: '+2 conservation', kiosk: 'Free kiosk', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', house: 'Free reptile house or aviary' };
+    if (BONUS[o] && INCOME.test(o)) return BONUS[o][1] + ', now and at every break';
+    if (!M[o] && BONUS[o]) return BONUS[o][1];
     return M[o] || String(o);
   }
   function logLine(G, e) {
@@ -524,6 +562,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, BONUS: BONUS, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;
