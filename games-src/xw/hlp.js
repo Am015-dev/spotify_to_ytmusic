@@ -4,19 +4,19 @@
 // ---------------------------------------------------------------- pictures for the rules cards (small inline SVG in the game's colours)
 const HP=(()=>{
   const S=(inner)=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+inner+'</svg>';
-  const shipP=(x,y,rot,col)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0-12L8 10 0 5-8 10z" fill="${col||'#f08a3a'}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+  const shipP=(x,y,rot,col)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0-12L8 10 0 5-8 10z" fill="${col||'#3f8cff'}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>`;
   const tokP=(k,plate)=>S(plate+`<image href="media/icon-${k}.webp" x="${plate?12:4}" y="${plate?12:4}" width="${plate?40:56}" height="${plate?40:56}"/>`);
   return {
-    me:()=>S(shipP(32,38,0,'#f08a3a')),
+    me:()=>S(shipP(32,38,0,'#3f8cff')),
     foe:()=>S(shipP(32,28,180,'#e0304a')),
-    two:()=>S(shipP(32,50,0,'#f08a3a')+shipP(32,14,180,'#e0304a')+'<path d="M32 38V26" stroke="#ffc86b" stroke-width="2.5" stroke-dasharray="3 3"/>'),
-    arc:()=>S('<path d="M32 40L10 4h44z" fill="rgba(255,200,107,.35)" stroke="#ffc86b" stroke-width="2.5" stroke-linejoin="round"/>'+shipP(32,46,0,'#f08a3a')+shipP(32,14,180,'#e0304a')),
-    range:()=>S('<g fill="none" stroke="#ffc86b" stroke-width="2"><path d="M10 52Q32 8 54 52"/><path d="M18 52Q32 24 46 52" stroke-dasharray="3 3"/></g><text x="32" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1 2 3</text>'+shipP(32,54,0,'#f08a3a')),
+    two:()=>S(shipP(32,50,0,'#3f8cff')+shipP(32,14,180,'#e0304a')+'<path d="M32 38V26" stroke="#ffc86b" stroke-width="2.5" stroke-dasharray="3 3"/>'),
+    arc:()=>S('<path d="M32 40L10 4h44z" fill="rgba(255,200,107,.35)" stroke="#ffc86b" stroke-width="2.5" stroke-linejoin="round"/>'+shipP(32,46,0,'#3f8cff')+shipP(32,14,180,'#e0304a')),
+    range:()=>S('<g fill="none" stroke="#ffc86b" stroke-width="2"><path d="M10 52Q32 8 54 52"/><path d="M18 52Q32 24 46 52" stroke-dasharray="3 3"/></g><text x="32" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1 2 3</text>'+shipP(32,54,0,'#3f8cff')),
     dial:()=>S('<g stroke="#fff" stroke-width="1.5"><rect x="8" y="8" width="14" height="14" rx="3" fill="#56e39a"/><rect x="25" y="8" width="14" height="14" rx="3" fill="#56e39a"/><rect x="42" y="8" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="8" y="25" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="25" y="25" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="42" y="25" width="14" height="14" rx="3" fill="#ff5a6a"/><rect x="8" y="42" width="14" height="14" rx="3" fill="#f3f3ff"/><rect x="25" y="42" width="14" height="14" rx="3" fill="#56e39a"/><rect x="42" y="42" width="14" height="14" rx="3" fill="#ff5a6a"/></g>'),
-    path:()=>S('<path d="M20 56C20 36 44 36 44 14" fill="none" stroke="#7fd4ff" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>'+shipP(20,52,0,'#f08a3a')+'<g opacity=".6">'+shipP(44,16,20,'#7fd4ff')+'</g>'),
+    path:()=>S('<path d="M20 56C20 36 44 36 44 14" fill="none" stroke="#7fd4ff" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>'+shipP(20,52,0,'#3f8cff')+'<g opacity=".6">'+shipP(44,16,20,'#7fd4ff')+'</g>'),
     stress:()=>S('<path d="M32 4L62 58H2z" fill="#d92b3c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><text x="32" y="51" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">!</text>'),
     rock:()=>S('<path d="M12 40l6-18 16-8 16 10 4 18-14 12-18-2z" fill="#8a8794" stroke="#4a4852" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="32" r="3" fill="#6a6772"/><circle cx="40" cy="42" r="4" fill="#6a6772"/>'),
-    rockOff:()=>S('<path d="M8 8h48v48H8z" fill="none" stroke="#ffc86b" stroke-width="3" stroke-dasharray="5 4"/><path d="M40 30l12 0" stroke="#ff5a6a" stroke-width="4" stroke-linecap="round"/>'+shipP(56,30,90,'#f08a3a')),
+    rockOff:()=>S('<path d="M8 8h48v48H8z" fill="none" stroke="#ffc86b" stroke-width="3" stroke-dasharray="5 4"/><path d="M40 30l12 0" stroke="#ff5a6a" stroke-width="4" stroke-linecap="round"/>'+shipP(56,30,90,'#3f8cff')),
     shield:()=>tokP('shield',''),hull:()=>tokP('hull',''),
     hit:()=>die('hit','atk'),crit:()=>die('crit','atk'),focus:()=>die('focus','atk'),evade:()=>die('evade','def'),blank:()=>die('blank','atk'),
     tFocus:()=>tokP('focus','<circle cx="32" cy="32" r="27" fill="#0b1430" stroke="#6db8ff" stroke-width="5"/>'),
@@ -38,7 +38,7 @@ const HLP_STEPS={
  planShip:{target:hfirst('.bfring.need','.ps-chip.need','#prompt .btn.primary'),title:'Plan your move',text:'Tap your ship, then choose where it will fly.',pic:()=>HP.me()},
  planMove:{target:hfirst('.bfm.sug','.mv.sugg','.bfm:not(.small)','.mv'),title:'Pick a maneuver',text:'Tap a ghost ship to fly there. The starred one is suggested.',pic:()=>HP.path()},
  planFly:{target:hfirst('[data-bf=fly]','[data-a=lock]'),title:'Ready? Fly!',text:'Every ship has a move. Tap Fly to reveal the dials.',pic:()=>HP.fly()},
- action:{target:hfirst('.bfact.rec','.bfact:not(.skip)','#prompt .btn.rec','#prompt [data-act=action]'),title:'Take an action',text:'Tap an icon next to your ship. Focus is a safe choice.',pic:()=>HP.tFocus()},
+ action:{target:hfirst('.bfact.rec','.bfact:not(.skip)','#prompt .btn.rec','#prompt [data-act=action]'),title:'Take an action',text:'Pick one below the mat. Focus is a safe choice.',pic:()=>HP.tFocus()},
  sub:{target:hfirst('.bftgt.lock','.bfm.w'),title:'Choose where',text:'Tap the glowing spot, or the enemy you want to lock on.',pic:()=>HP.tLock()},
  target:{target:hfirst('.bftgt.rec','.bftgt','#prompt .btn.rec','#prompt [data-act=fire]'),title:'Take your shot',text:'Tap a glowing enemy in your arc. Numbers are attack against defence dice.',pic:()=>HP.arc()},
  amod:{target:hfirst('#bfbtns .btn.rec','#bfbtns .btn.primary','#prompt .btn.rec','#prompt .btn.primary'),title:'Improve your dice',text:'Use a token to improve the roll, then tap Roll.',pic:()=>HP.hit()},
