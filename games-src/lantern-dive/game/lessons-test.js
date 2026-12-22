@@ -14,7 +14,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)); const probs = [];
 const T = { hand: c => ({ hand: c }), job: id => ({ job: id }), btn: s => ({ btn: s }) };
 const SOLVE = {
   lead: { wrong: [T.hand('K1')], right: [T.hand('K9')] },
-  follow: { wrong: [T.hand('K9')], right: [T.hand('C9')] },
+  follow: { wrong: [T.hand('K9'), T.hand('C3')], right: [T.hand('C9')] },
   void: { wrong: [T.hand('L1')], right: [T.hand('K9')] },
   trump: { wrong: [T.hand('L1')], right: [T.hand('L3')] },
   duck: { wrong: [T.hand('K9')], right: [T.hand('K3')] },
@@ -89,7 +89,8 @@ async function run(b, W, H) {
       await p.evaluate(() => { const b = JSON.parse(localStorage.getItem('gxst-lantern-dive') || '{}'); b.best = {}; localStorage.setItem('gxst-lantern-dive', JSON.stringify(b)); });
     }
     // wrong move -> fail with a message, Retry restarts it
-    await play(id, SOLVE[id].wrong === 'x' ? [] : SOLVE[id].wrong);
+    await play(id, SOLVE[id].wrong === 'x' ? [] : SOLVE[id].wrong.slice(0, id === 'follow' ? 1 : 9));
+    if (id === 'follow') { await sleep(600); s = await st(); if (s.phase !== 'play') note('follow: a greyed card ended the lesson'); if (!/Not that one/.test(await p.textContent('#prompt'))) note('follow: a greyed card was not explained'); await play(id, SOLVE[id].wrong.slice(1)); }
     if (!(await phase('fail', 14000))) { note(id + ': a wrong move did not fail'); await p.evaluate(() => GXST.retry()); }
     else {
       s = await st(); if (!/\w{4}/.test(s.msg || '') || !/\S/.test(await p.textContent('.gxst-msg'))) note(id + ': fail has no message');

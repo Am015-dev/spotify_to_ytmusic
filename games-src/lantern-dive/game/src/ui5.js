@@ -124,11 +124,11 @@ function titleEl() {
         ? h('button.tbtn.go.story', { 'data-a': 'story', type: 'button' }, h('b', 'Play Story'), ' ', h('span', campLine()))
         : h('button.tbtn.go.story', { 'data-a': 'descent', type: 'button' }, h('b', 'The Descent'), ' ', h('span', '4 zones, 4 bosses'))),
       sv ? h('button.tbtn.res', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), ' ', h('span', 'your saved dive')) : null,
-      h('div.qg', h('div.qgl', 'Quick game'),
+      h('div.qg',
         h('div.qrow',
           firstTime() && window.CAMPAIGN ? h('button.qseg', { 'data-a': 'story', type: 'button' }, 'Story') : null,
           window.CAMPAIGN ? h('button.qseg', { 'data-a': 'descent', type: 'button' }, 'Descent') : null,
-          h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Free play'),
+          h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Quick game'),
           h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'),
           firstTime() ? null : h('div.tutw', { html: tutBtn('qseg') }))))));
 }

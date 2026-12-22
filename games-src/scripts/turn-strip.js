@@ -6,10 +6,11 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const [url, out, ...taps] = process.argv.slice(2);
 if (!url || !out || !taps.length) { console.error('usage: turn-strip.js <url> <outdir> "tap text" ...'); process.exit(2); }
+const W = +process.env.W || 402, H = +process.env.H || 724;   // W=2048 H=1085 = the owner's laptop
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
-  const p = await b.newPage({ viewport: { width: 402, height: 724 }, isMobile: true, hasTouch: true });
+  const p = await b.newPage(W > 700 ? { viewport: { width: W, height: H }, hasTouch: true } : { viewport: { width: W, height: H }, isMobile: true, hasTouch: true });
   await p.goto(url); await p.waitForTimeout(2000);
   const text = () => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
   const frames = [], auto = []; let size = 0; const t0 = Date.now(); let last = await text(), stuck = 0;
@@ -37,9 +38,9 @@ if (!url || !out || !taps.length) { console.error('usage: turn-strip.js <url> <o
       if (own) auto.push(`${s}s ${now.slice(0, 140)}`);
     }
   }
-  const v = await b.newPage({ viewport: { width: 1240, height: 600 } });
+  const v = await b.newPage({ viewport: { width: W > 700 ? 2000 : 1240, height: 600 } });
   await v.setContent('<body style="margin:8px;display:flex;flex-wrap:wrap;gap:8px;font:16px sans-serif">' + frames.map(f =>
-    `<div style="width:236px"><img width=236 src="data:image/jpeg;base64,${f.img}"><br><b style="color:${/BY ITSELF/.test(f.label) ? '#c00' : '#000'}">${f.label.replace(/</g, '&lt;')}</b></div>`).join(''));
+    `<div style="width:${W > 700 ? 640 : 236}px"><img width=${W > 700 ? 640 : 236} src="data:image/jpeg;base64,${f.img}"><br><b style="color:${/BY ITSELF/.test(f.label) ? '#c00' : '#000'}">${f.label.replace(/</g, '&lt;')}</b></div>`).join(''));
   await v.screenshot({ path: path.join(out, 'strip.png'), fullPage: true });
   console.log(`${frames.length} frames -> ${path.join(out, 'strip.png')}\ntext changes nobody tapped for: ${auto.length}\n` + auto.join('\n'));
   if (stuck >= 2) console.log('STOPPED: no tap text on screen and no legal move; add the next text');

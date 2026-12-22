@@ -2,7 +2,7 @@
 // Everything here only reads the game (G, G.log) and draws small see-through-to-taps overlays (pointer-events:none, data-help so the kit ignores them).
 const PL={seed:null,logN:0,tot:null,lastId:null,pops:0,banT:0,reactT:0};
 const plEl=(id,cls)=>{let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;e.className=cls||'';e.setAttribute('data-help','');e.setAttribute('aria-hidden','true');document.body.appendChild(e)}return e};
-function plName(t){if(!G)return t;const hs=G.pl.filter(x=>x.human);if(hs.length===1){const nm=hs[0].nm;t=t.split(nm+"'s").join('Your').split(nm).join('You')}
+function plName(t){if(!G)return t;const hs=G.pl.filter(x=>x.human);if(hs.length===1){const nm=hs[0].nm;t=t.split(nm+"'s").join('Your').replace(/([a-z,] )Your\b/g,'$1your').split(nm).join('You')}
   const V={lifts:'lift',bids:'bid',ends:'end',takes:'take',keeps:'keep',claims:'claim',pitches:'pitch',buys:'buy',sells:'sell',summons:'summon',plants:'plant',raises:'raise',hires:'hire',sends:'send',uses:'use',has:'have',finds:'find',brings:'bring',wins:'win'};
   return t.replace(/\bYou (lifts|bids|ends|takes|keeps|claims|pitches|buys|sells|summons|plants|raises|hires|sends|uses|has|finds|brings|wins)\b/g,(m,v)=>'You '+V[v]).replace(/^(You end on .+ and )takes\b/,'$1take')}
 function plBanner(title,sub,cls){return;   // Addendum 7: no toasts in Play; the coach and the tracker say it
@@ -49,7 +49,7 @@ function plCap(t){const w=String(t).replace(/\s*\([^)]*\)/g,'').trim().split(/\s
 (function(){const r=render;render=function(){r.apply(this,arguments);try{let b=document.getElementById('skipai');
   const on=!!(G&&!G.over&&!UI.modal&&G.pl.some(p=>p.human)&&sideToAct()>=0&&!P(sideToAct()).human&&!online()&&!tutHeld()&&UI.hurry!==2&&(G.tut||G.coach||G.phase==='turn'));
   if(!b&&on){b=document.createElement('button');b.id='skipai';b.type='button';b.textContent='Skip \u25B6\u25B6';b.setAttribute('aria-label','Skip the rival turn');
-    b.addEventListener('click',e=>{e.stopPropagation();UI.hurry=2;b.hidden=true;if(aiTimer){clearTimeout(aiTimer);aiTimer=null;schedule()}});document.body.appendChild(b)}
+    b.addEventListener('click',e=>{e.stopPropagation();UI.hurry=2;b.hidden=true;clearTimeout(aiTimer);aiTimer=null;schedule()});document.body.appendChild(b)}
   document.documentElement.classList.toggle('skipcard',on);document.documentElement.classList.toggle('skipon',on&&!document.querySelector('#acts .ccard'));   // F3: Skip sits INSIDE the status line (the line keeps room for it), never over the seat chips
   if(b){b.hidden=!on;const pos=()=>{const cc=document.querySelector('#acts .ccard'),l=cc||document.getElementById('line');if(!b.hidden&&l){const q=l.getBoundingClientRect();if(q.height){const bh=cc?44:Math.max(28,Math.round(q.height-2));b.style.height=bh+'px';b.style.top=Math.round(q.top+(q.height-bh)/2)+'px';b.style.right=Math.max(4,Math.round(innerWidth-q.right+(cc?8:2)))+'px'}}};pos();if(on)requestAnimationFrame(pos)}}catch(e){}}})();   // placed again after the later render steps (seat chips grow)
 

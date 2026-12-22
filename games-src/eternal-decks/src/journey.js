@@ -111,6 +111,7 @@
     var on = playing(); D.body.classList.toggle('edt', !!lesson());
     if (ringEl && (!on || !ringEl.isConnected)) { ringEl.classList.remove('edt-ring'); ringEl = null; }
     if (on && U.busy) { if (ringEl) ringEl.classList.remove('edt-ring'); ringEl = null; on = false; }   // the last tap is still playing out
+    if (D.querySelector('.win-bg')) on = false;   // an open sheet is read in peace
     if (!on) { if (tip) tip.style.display = 'none'; return; }
     if (Date.now() - (EDJ.armed || 0) < 3000) { var xb = [].filter.call(D.querySelectorAll('.gxst-ib'), function (b) { return b.textContent === '×'; })[0]; if (xb) { place(xb, 'Leave this lesson? Tap × again.'); return; } }
     var st = lesson().step(), el = st && st.t && $(st.t);
@@ -129,7 +130,7 @@
       return;
     }
     if (!playing() || !t.closest('#tb')) return;
-    var L = lesson(); if (t.closest(L.allow) || t.closest('#b-rules')) return;
+    var L = lesson(); if (t.closest(L.allow) || t.closest('#b-rules,.eternal,.seat,.rec,.plaque,.favor,[data-what],[data-use],[data-crown],[data-pile]')) return;   // info is open at any time
     e.stopPropagation(); e.preventDefault(); nudge = Date.now();
   }, true);
   var stash = null;

@@ -132,7 +132,7 @@ function tapHand(id) {
   if (ph === 'play') {
     const T = G.trick, turn = T.turn;
     if (ctlSeat(turn) !== v || G.players[turn].helper) { toast(G.players[turn].helper ? 'Tap the drone\'s cards.' : 'Wait for ' + pname(turn) + '.'); return; }
-    const legal = LD.playable(G, turn); if (!legal.includes(id)) { snd('error'); const ls = T.ls; toast(T.plays.length ? 'Follow ' + (ls === 4 ? 'the Lantern' : D.suits[ls].name) + ' if you can.' : 'You cannot lead that card.'); return; }
+    const legal = LD.playable(G, turn); if (!legal.includes(id)) { snd('error'); const ls = T.ls, msg = T.plays.length ? 'Not that one: follow ' + (ls === 4 ? 'the Lantern' : D.suits[ls].name) + '.' : 'You cannot lead that card.'; toast(msg); return; }
     UI.sel = id; UI.hint = null; playSel(); return;
   }
   toast('Not your turn yet.');
@@ -215,7 +215,13 @@ function floatAt(seat, text, cls) {
   try {
     const bd = $('#bd'), el = document.querySelector('[data-key="seat' + seat + '"]'); if (!bd || !el) return;
     const B = bd.getBoundingClientRect(), r = el.getBoundingClientRect(), f = h('div.fl' + (cls ? '.' + cls : ''), text);
-    f.style.left = Math.round(r.left - B.left + r.width / 2) + 'px'; f.style.top = Math.round(r.top - B.top + r.height / 2) + 'px'; bd.appendChild(f); setTimeout(() => f.remove(), 1500);
+    // the job word sits higher than the "+1 trick" float so the two never overlap; both stay fully inside #bd (6px margin)
+    const high = cls === 'jobok' || cls === 'jobbad';
+    let x = r.left - B.left + r.width / 2, y = r.top - B.top + r.height / 2 - (high ? 56 : 0);
+    f.style.left = Math.round(x) + 'px'; f.style.top = Math.round(y) + 'px'; bd.appendChild(f);
+    // the .fl is centred on x and swells to 1.25 while it rises (head.html @keyframes rise): keep that whole width inside #bd
+    const half = f.offsetWidth * .625 + 6; if (B.width > 2 * half) f.style.left = Math.round(Math.min(B.width - half, Math.max(half, x))) + 'px';
+    setTimeout(() => f.remove(), 1500);
   } catch (e) { }
 }
 // a job card taken from the table flies to the seat that took it
@@ -251,7 +257,9 @@ async function playEvs(evs) {
       render(); flyIn(pls); await wait(ANIM ? 320 : 0); if (tok !== UI.seq) return;
       UI.fz.win = true; render(); snd('trick');
       try { const me = viewSeat(), wn = tr.w === me ? 'You win' : pname(tr.w) + ' wins', wcs = suitOf(tr.wc); cap(wn + ' the trick with ' + cname(tr.wc), 'good', wcs === 4 ? 'The Lantern beats every colour.' : (tr.plays.some(p => suitOf(p.c) === 4) ? '' : 'Highest card of the led colour wins.')); } catch (e) { }
-      await wait(ANIM ? (UI.mode === 'tutorial' ? 2400 : 850) : 0); if (tok !== UI.seq) return;
+      // the finished trick stays until the player taps; Menu speed "Fast" (and watching) runs on by itself
+      if (ANIM && AIDELAY > 150 && !watching() && UI.mode !== 'tutorial') await tapOn(tok, tr.w === viewSeat() ? 'You win the trick.' : pname(tr.w) + ' wins the trick.'); else await wait(ANIM ? (UI.mode === 'tutorial' ? 2400 : 850) : 0);
+      if (tok !== UI.seq) return;
       await tutHoldWait(); if (tok !== UI.seq) return;
       await sweepTo(tr.w); if (tok !== UI.seq) return;
       UI.pxExit = { seat: tr.w }; UI.fz = null; render(); floatAt(tr.w, '+1 trick', 'plus'); await wait(200); if (tok !== UI.seq) return;
@@ -265,6 +273,18 @@ async function playEvs(evs) {
   try { render(); } catch (e) { console.error(e); }
   if (G && G.phase === 'over') { schedule(); drainQ(); return; }
   schedule(); drainQ(); if (NET.on && isHost()) netPush(true);
+}
+// "Tap to go on": a tap anywhere continues and does nothing else; the top bar and the lesson card keep working
+function tapOn(tok, line) {
+  return new Promise(res => {
+    const b = h('button#tapon', { type: 'button' }, 'Tap to go on'); $('#table').appendChild(b);
+    UI.hold = line; const pr = $('#prompt'); if (pr) pr.textContent = line;
+    const off = e => !e.target.closest || !e.target.closest('.gx-bar, .gxst-card, .gxdev-btn');
+    const done = () => { UI.hold = null; clearInterval(iv); document.removeEventListener('click', tap, true); b.remove(); res(); };
+    const tap = e => { if (!off(e)) return; e.preventDefault(); e.stopPropagation(); done(); };
+    const iv = setInterval(() => { if (tok !== UI.seq) done(); }, 100);   // a new game or lesson started
+    document.addEventListener('click', tap, true);
+  });
 }
 // ---- R5 feel: DOM card motion (the Pixi table animates its own copy, so these run only on the DOM table) ----
 const flyOK = () => !!(ANIM && document.body.animate && !(typeof PX !== 'undefined' && PX.on));
