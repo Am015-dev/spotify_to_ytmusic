@@ -234,7 +234,7 @@ function heroTabs() {
   heroes.forEach(function (f, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'itm' + (i === UI.tab ? ' tut' : '') + (G.sel[f.id] ? ' used' : '');
     b.style.borderColor = D.HERO[f.cls].col; b.setAttribute('aria-label', D.HERO[f.cls].n + (G.sel[f.id] ? ' ready' : ''));
-    var cv = tileCanvas(D.HERO[f.cls].tile); cv.style.width = cv.style.height = '28px'; b.appendChild(cv);
+    var cv = tileCanvas(D.HERO[f.cls].tile); cv.style.width = cv.style.height = '28px'; b.appendChild(cv); b.insertAdjacentHTML('beforeend', WDHAND.heart(f.hp, f.max));
     if (i === UI.tab) b.setAttribute('aria-current', 'true');
     b.addEventListener('click', function () { if ((UI.tab === i || G.sel[f.id]) && f.pos) { showFig(f); return; } UI.tab = i; renderDock(); });   // tapping the hero already shown opens its sheet
     d.appendChild(b);
@@ -323,7 +323,7 @@ function restCards() {
 function itemsCol(f) {
   var im = E.validMoves(G).filter(function (m) { return m.t === 'item'; }); if (!im.length) return;
   var col = document.createElement('div'); col.className = 'side';
-  im.forEach(function (m) { var own = f.items[m.i], it = D.ITEM_BY[own.id], b = document.createElement('button'); b.type = 'button'; b.className = 'itm'; b.innerHTML = artImg('item', it.id) + esc(it.n.split(' ').slice(-1)[0]) + (it.ch ? ' x' + (own.n == null ? it.ch : own.n) : ''); b.title = it.n + ': ' + it.text; b.setAttribute('aria-label', 'Use ' + it.n + ': ' + it.text); b.addEventListener('click', function () { doMove(m); toast(it.n + ': ' + it.text); }); col.appendChild(b); });
+  im.forEach(function (m) { var own = f.items[m.i], it = D.ITEM_BY[own.id], b = document.createElement('button'); b.type = 'button'; b.className = 'itm'; b.innerHTML = artImg('item', it.id) + (it.ch ? '<b>' + (own.n == null ? it.ch : own.n) + '</b>' : ''); b.title = it.n + ': ' + it.text; b.setAttribute('aria-label', 'Use ' + it.n + ': ' + it.text); b.classList.toggle('up', UI.itemUp === own.id); b.addEventListener('click', function () { if (UI.itemUp !== own.id) { UI.itemUp = own.id; sfx('tick'); [].forEach.call(col.children, function (x) { x.classList.toggle('up', x === b); }); toast(it.n + ': ' + it.text + '. Tap again to use it.'); return; } UI.itemUp = null; doMove(m); toast(it.n + ': ' + it.text); }); col.appendChild(b); });
   $('tray').appendChild(col);
 }
 
@@ -561,7 +561,7 @@ async function playEv(e) {
       }
       draw(); return;
     }
-    case 'door': sfx('door'); logLine('A door opens.'); await say('A door opens', null, null, { path: [e.k] }); return;
+    case 'door': if (e.self) return; sfx('door'); logLine('A door opens.'); await say('A door opens', null, null, { path: [e.k] }); return;
     case 'reveal': draw(); return;   // the door's own step holds; each foe inside is named as it is placed
     case 'spawn': case 'summon': if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); f = vf(e.id) || E.fig(G, e.id); if (!f || !f.pos) return; if (e.e === 'spawn' && !e.summoned && !e.reinf) await say(figName(f) + ' waits in the dark: ' + f.hp + ' HP', e.id); else await say(figName(f) + ' joins the fight', e.id); return;
     case 'atk': {

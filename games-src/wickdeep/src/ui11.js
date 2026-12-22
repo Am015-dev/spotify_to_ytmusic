@@ -98,11 +98,11 @@
     if (PH() || LSP()) {   // phone (either way up): every card whole on screen in 2 rows (compact faces; long-press for every word), no sideways scroll
       fan.style.removeProperty('--fw'); fan.classList.add('grid'); fan.style.setProperty('--cols', Math.min(5, Math.max(4, Math.ceil(n / 2)))); fan.scrollLeft = 0;
       [].forEach.call(fan.querySelectorAll('.nm'), function (nm) { var i = nm.parentNode.querySelector('.in'); if (i && i.parentNode !== nm) nm.insertBefore(i, nm.firstChild); var o = nm.closest('.cd').querySelector('.ord1'); if (o) o.textContent = o.textContent.charAt(0); });   // number and name are one heading of two lines
-      swipeHint(fan); return;
+      swipeHint(fan); WDHAND.arc(fan); return;
     }
     if (isDesk()) {   // whole cards in rows beside the board; the picture goes when the rows would not fit the panel's height
       var cols = Math.min(fan.clientWidth < 480 ? 3 : n > 6 ? 4 : 3, Math.max(3, n)), db = $('dockbody'), fp = $('foeplan'), room = db.getBoundingClientRect().bottom - fan.getBoundingClientRect().top - 8 - (fp && fp.parentNode === db ? fp.offsetHeight + 12 : 0);
-      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); fan.style.setProperty('--art', Math.round(Math.max(78, Math.min(170, room / Math.ceil(n / cols) - 200))) + 'px'); return;
+      fan.className = 'fan dk' + (room / Math.ceil(n / cols) < (cols === 4 ? 246 : 262) ? ' slimc' : ''); fan.style.setProperty('--cols', cols); fan.style.setProperty('--art', Math.round(Math.max(50, Math.min(170, room / Math.ceil(n / cols) - 200))) + 'px'); WDHAND.arc(fan); return;
     }
     fan.classList.remove('dk', 'slimc');
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
