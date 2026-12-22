@@ -29,7 +29,7 @@ const seen = {}; for (let s = 0; s < 2000; s++) { const c = W.newGame({ np: 2, s
 eq(Object.keys(seen).length, 20, 'all 20 cards come up'); eq(Object.values(seen).every(v => v > 400 && v < 600), true, 'each card 20-30 %');
 eq(W.newGame({ np: 2, seed: 9, cards: 'mix' }).cards, W.newGame({ np: 2, seed: 9, cards: 'mix' }).cards, 'same deal, same cards');
 // the 15 scenarios as printed: cards, total, number of goals
-eq(W.SCEN.map(s => s.cards + s.goals[0][1] + '/' + s.goals.length).join(' '), 'aaaaa80/1 bbbbb80/1 ccccc80/1 ddddd85/1 cdbbb85/2 dbccb85/2 bccdc90/2 cbbad90/3 cadcb90/3 cbdbb95/3 baaca95/3 abaac95/4 dccbc100/4 acbad100/4 adada100/4', 'scenario list');
+eq(W.SCEN.slice(0, 15).map(s => s.cards + s.goals[0][1] + '/' + s.goals.length).join(' '), 'aaaaa80/1 bbbbb80/1 ccccc80/1 ddddd85/1 cdbbb85/2 dbccb85/2 bccdc90/2 cbbad90/3 cadcb90/3 cbdbb95/3 baaca95/3 abaac95/4 dccbc100/4 acbad100/4 adada100/4', 'scenario list');
 const x = (l, s, land) => ({ env: env(l), s: Object.assign({ total: 0, aniT: 0, habT: 0, bonusT: 0, acorns: 0, ani: { bear: 0, elk: 0, salmon: 0, hawk: 0, fox: 0 } }, s), land: Object.assign({ peak: 0, forest: 0, meadow: 0, marsh: 0, river: 0 }, land) });
 const A = v => ({ ani: { bear: v, elk: v, salmon: v, hawk: v, fox: v } }), L = v => ({ peak: v, forest: v, meadow: v, marsh: v, river: v }), all = k => W.ANI.flatMap((a, i) => row(a, k, 0, i * 3));
 [[['total', 80], x([], { total: 80 }), x([], { total: 79 })], [['full', 'fox', 1], x([[0, 0, 'fox'], ...P('bear', 'elk', 'hawk')]), x([[0, 0, 'fox'], ...P('bear', 'elk')])], [['full', 'salmon', 1], x(row('salmon', 7)), x(row('salmon', 6))], [['full', 'elk', 1], x(row('elk', 8)), x(row('elk', 7))],

@@ -13,6 +13,8 @@
     lab: { name: 'Science first', aim: 'science tags and many cards', goal: 'hand', prize: 'sci', tags: { science: 2.5 }, prod: { mc: .15 }, city: 0, green: 0 },
     heat: { name: 'Warm the planet', aim: 'energy and heat for the temperature', goal: 'terra', prize: 'heat', tags: { power: 2, building: 1 }, prod: { heat: .35, energy: .3 }, city: 0, green: 0 }
   };
+  // the goal and the prize a plan goes for, on the map that lies there
+  function fits(l, k, plan) { return l.filter(function (x) { return x.k === k && !x.p || x.p && x.p.indexOf(plan) >= 0; })[0]; }
   function left(G) { return (OH.TEMP_MAX - G.temp) / 2 + (OH.OXY_MAX - G.oxy) + (OH.OCEAN_MAX - G.oceans); }
   function gensLeft(G) {
     if (G.solo) return Math.max(.4, OH.gens() - G.gen + .6);
@@ -54,7 +56,7 @@
     var P = G.pl[p], U = units(G, p), W = U.plan, v = 0, sc = OH.score(p), r;
     v += sc.total * U.vp + sc.tr * (U.gl * .95 + K.trw);
     for (r in U.pr) { v += P.prod[r] * U.pr[r] * U.gl; var cap = { mc: 45, steel: 12, ti: 9, plant: 16, energy: 8, heat: 16 }[r]; v += (Math.min(P[r], cap) + .5 * Math.max(0, P[r] - cap)) * U.st[r]; }
-    v += Math.min(P.hand.length, 9) * 2.4 * Math.min(1, U.gl / 2) + Math.max(0, P.hand.length - 9) * (W.goal === 'hand' && !G.solo && G.milestones.hand === undefined ? 2 : .8);
+    v += Math.min(P.hand.length, 9) * 2.4 * Math.min(1, U.gl / 2) + Math.max(0, P.hand.length - 9) * (W.goal === 'hand' && !G.solo && !G.x.x2 && G.milestones.hand === undefined ? 2 : .8);
     OH.actionSources(p).forEach(function (id) {
       var c = OH.card(id), b = 0; c.action.forEach(function (a) { var x = opsVal(a.cost, c, U, p) + opsVal(a.do, c, U, p); if (x > b) b = x; });
       v += Math.min(b, 9) * U.gl * K.act;
@@ -67,8 +69,8 @@
     for (var s in G.tiles) { var T = G.tiles[s]; if (T.o !== p || T.t !== 'city') continue; n++; ((OH.MAP.spaces[s] || {}).adj || []).forEach(function (a) { if (!G.tiles[a] && !OH.MAP.spaces[a].ocean) v += .38 * U.vp * room; }); }
     v += Math.min(n, 4) * (W.city || 0) + Math.min(OH.greeneries(p), 5) * (W.green || 0);
     if (!G.solo) {
-      if (Object.keys(G.milestones).length < 3) OH.MAP.MILESTONES.forEach(function (m) { if (G.milestones[m.k] === undefined) { var q = Math.min(1, OH.mileMetric(p, m.m) / m.need); v += Math.pow(m.k === 'terra' ? Math.max(0, q * 2.33 - 1.33) : q, 2) * U.vp * (W.goal === m.k ? 3 : 1.8); } });
-      if (W.prize) { var A = OH.MAP.AWARDS.filter(function (a) { return a.k === W.prize; })[0], mine = OH.awardMetric(p, A.m), top = Math.max.apply(null, OH.others(p).map(function (q) { return OH.awardMetric(q, A.m); })); v += Math.max(-3, Math.min(3, mine - top)) * 1.2; }
+      var goal = fits(OH.MAP.MILESTONES, W.goal, P.plan); if (Object.keys(G.milestones).length < 3) OH.MAP.MILESTONES.forEach(function (m) { if (G.milestones[m.k] === undefined) { var q = Math.min(1, OH.mileMetric(p, m.m) / m.need); v += Math.pow(m.k === 'terra' ? Math.max(0, q * 2.33 - 1.33) : q, 2) * U.vp * (goal === m ? 3 : 1.8); } });
+      var A = W.prize && fits(OH.MAP.AWARDS, W.prize, P.plan); if (A) { var mine = OH.awardMetric(p, A.m), top = Math.max.apply(null, OH.others(p).map(function (q) { return OH.awardMetric(q, A.m); })); v += Math.max(-3, Math.min(3, mine - top)) * 1.2; }
     }
     return v;
   }
@@ -92,7 +94,7 @@
   }
   function placeScore(G, p, t, s) {
     var S = OH.MAP.spaces[s] || OH.MAP.OFFMAP[s], v = 0, U = units(G, p);
-    S.bonus.forEach(function (b) { v += b === 'card' ? 3 : U.st[b]; });
+    S.bonus.forEach(function (b) { v += b === 'card' ? 3 : b === 'pole' ? U.tr - 6 : U.st[b]; });
     S.adj.forEach(function (a) {
       var T = G.tiles[a], A = OH.MAP.spaces[a];
       if (!T) { if (t === 'city') v += A.ocean ? .8 : .38 * U.vp; if (t === 'greenery' && !A.ocean) v += .3; return; }
