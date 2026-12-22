@@ -118,7 +118,9 @@ function scoreFloors(){for(const p of G.pl){if(!p.floor.length){if(rl('clean',0)
     lg(`${p.nm} loses ${-pen} for floor${loss<-pen?` (only ${loss}: a score never drops below 0)`:''}.`,'bad');p.floor=[]}
   if(G.markerIn!=='ctr')G.markerIn='ctr'}
 function fullRows(p){return p.wall.filter(row=>row.every(v=>v>=0)).length}
-function endRound(){if(gameEnds(G)){lg(rl('rounds',0)||(lateEnd()&&G.round>=LASTR)?'The last bell rings: the game is over.':rl('endcol',0)?'A wall column is complete: the game is over.':'A wall row is complete: the atelier closes after this round.','big');return finish()}newRound()}
+function endRound(){G.idle=G.rsum&&G.rsum.every(r=>!r.n)?(G.idle||0)+1:0;   // an unmarked wall can shut every row for everyone: then nobody sets a tile any more and the game would never end
+  if(G.idle>=2&&!gameEnds(G)){lg('Nobody set a tile for two rounds: the game is over.','big');return finish()}
+  if(gameEnds(G)){lg(rl('rounds',0)||(lateEnd()&&G.round>=LASTR)?'The last bell rings: the game is over.':rl('endcol',0)?'A wall column is complete: the game is over.':'A wall row is complete: the atelier closes after this round.','big');return finish()}newRound()}
 // ---------- end of game ----------
 function endBonus(p){let rows=0,cols=0,colours=0;for(let r=0;r<5;r++)if(p.wall[r].every(v=>v>=0))rows++;for(let c=0;c<5;c++)if(p.wall.every(row=>row[c]>=0))cols++;
   for(let k=0;k<NC;k++)if(p.wall.reduce((a,row)=>a+row.filter(v=>v===k).length,0)===5)colours++;return {rows,cols,colours}}
