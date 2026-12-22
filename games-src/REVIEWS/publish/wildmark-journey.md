@@ -1,5 +1,5 @@
-1. NOT READY yet: everything is built, the final win rates are being simulated.
-2. Played to the end by a script with real taps, laptop 2048x1146 and phone 402x724: stops 1, 10 (boss) and 20 (last boss), every line of their scenes. No person has played it.
-3. Win rates: first fit in `campaign.json` (`setup.noise`), not confirmed yet.
-4. Checks: journey-test 568 of 568 at four sizes, story-test 3300 of 3300, rules logic-test 119 of 119.
-5. Missing: the win rate table in `JOURNEY.md`.
+1. READY for the coordinator's own try, not deployed. The old dotted map is gone; 20 stops on a drawn road that turns green behind you, 213 lines of acted story, Pocket's bag (hats and scarves, no strength).
+2. Really played, by a script with real taps, laptop 2048x1146 and phone 402x724: stops 1, 10 (boss) and 20 (last boss) to the end with every line of their scenes. Each other stop was only started. No person has played it, so nobody can say yet whether the story is funny.
+3. Win rates of a simulated beginner, first region to last: Easy 91 to 66 %, Medium 80 to 49 % (last boss 43 %), Hard 67 to 33 %; Medium has no step over 10 points. Table in `wildmark/JOURNEY.md`. 100 to 200 games per number, so 4 to 5 points either way.
+4. Checks green: journey-test (four sizes), story-test (every line at both sizes), rules-test 200 games, logic-test 119 of 119, scenarios wm-story and wm-boss. Quick game: board and menu pixel for pixel as before, and the computer thinks about twice as fast with the same moves.
+5. Missing or red: extra-test wants menu entries that were already gone before this work; the visual baselines of title, menu and board are out of date (title button now says Journey) and need the orchestrator's approval; short season and the no-sweep rule of the old story are not used any more.
