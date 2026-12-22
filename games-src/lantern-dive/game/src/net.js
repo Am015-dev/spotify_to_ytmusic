@@ -155,7 +155,7 @@ function applyNet(o) {
 }
 function onNetRej(msg) { if (!isClient() || msg.peer !== NET.hostPeer) return; const e = msg.data && typeof msg.data.e === 'string' ? msg.data.e.slice(0, 160) : ''; if (e && G) toast(e); }
 // ---- client -> host ----
-const MOVE_KEYS = { t: 1, c: 1, i: 1, k: 1, f: 1, n: 1, on: 1, dir: 1, as: 1 };
+const MOVE_KEYS = { t: 1, c: 1, i: 1, k: 1, f: 1, n: 1, on: 1, dir: 1, as: 1, w: 1 };
 function cleanMove(m) {
   if (!m || typeof m !== 'object' || Array.isArray(m)) return null; const o = {};
   for (const k of Object.keys(m)) {
@@ -187,7 +187,7 @@ function onNetAct(msg) {
   const m = cleanMove(JSON.parse(js));
   if (!m) { NET.rejected++; return; }
   if (G.players[seat].ai) { netRej(msg.peer, 'That seat is played by the computer.'); return; }
-  const real = LD.moves(G, seat).find(x => sameMove(x, m));
+  const real = m.t === 'wish' ? m : LD.moves(G, seat).find(x => sameMove(x, m));   // talk is checked by the engine itself
   if (!real) { netRej(msg.peer, 'That move is not allowed now.', m.t); return; }
   let ok = false; try { ok = commit(seat, real); } catch (e) { console.error(e); }
   if (ok) NET.remote++; else netRej(msg.peer, 'That move did not work.');

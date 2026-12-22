@@ -198,14 +198,29 @@ var PIC = (function () {
     function () { return P('M0 76L18 12L36 76Z', dgreen) + P('M18 76L34 30L50 76Z', mgreen) + P('M84 76L102 8L120 76Z', dgreen) + P('M70 76L86 32L102 76Z', mgreen); }
   ];
   function hidden(lvl, n) {
-    var deep = lvl === 2; n = n % THICK.length;
-    return svg('-9 -10 138 106', ground(deep ? dgreen : mgreen) + THICK[n]() + P(deep ? 'M34 76L38 30L60 14L82 30L86 76Z' : 'M38 76V34Q60 18 82 34V76Z', deep ? '#6f7f8c' : stone) + '<text x="60" y="69" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-weight="800" font-size="' + (deep ? 44 : 42) + '" fill="' + (deep ? '#ffe07a' : cream) + '" stroke="' + K + '" stroke-width="6" paint-order="stroke">?</text>' + fern(42, 82, .6) + fern(80, 83, .6, deep ? mgreen : green), 'place');
+    var deep = lvl === 2, flip = n >= THICK.length; n = n % THICK.length;
+    return svg('-9 -10 138 106', ground(deep ? dgreen : mgreen) + (flip ? T('translate(120 0) scale(-1 1)', THICK[n]()) : THICK[n]()) + P(deep ? 'M34 76L38 30L60 14L82 30L86 76Z' : 'M38 76V34Q60 18 82 34V76Z', deep ? '#6f7f8c' : stone) + '<text x="60" y="69" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-weight="800" font-size="' + (deep ? 44 : 42) + '" fill="' + (deep ? '#ffe07a' : cream) + '" stroke="' + K + '" stroke-width="6" paint-order="stroke">?</text>' + fern(42, 82, .6) + fern(80, 83, .6, deep ? mgreen : green), 'place');
   }
+  // helpers: twelve faces of one family. [skin, hair, hair shape, coat, thing at the shoulder]
+  var tool = function (d, f) { return P(d, f, 2.6); };
+  var FACE = {
+    digger: ['#c98a5c', '#4b3626', 'beard', '#7d8794', tool('M78 20Q96 30 92 52Q86 38 72 32Z', slate) + O('M84 34L70 84', wood, 5)], reader: ['#f0c79a', '#6b4a2f', 'bun', '#559c48', R(68, 56, 26, 32, '#d98a57', 3) + L('M74 66H88M74 74H88', K, 3)],
+    mender: ['#9a6238', '#2e2320', 'short', '#4a9ad6', gem(82, 66, 1.1, blue, '#a9d8f2')], trader: ['#d9a06f', '#2e2320', 'long', '#9068bd', C(82, 64, 13, gold) + C(82, 64, 7, '#f9d56f', 2)],
+    medic: ['#f5d3ae', '#e0b04a', 'long', '#fff6e0', R(68, 52, 28, 26, cream, 4) + p('M79 56H85V62H91V68H85V74H79V68H73V62H79Z', red)], porter: ['#f0c79a', '#c4612c', 'curl', '#a3653a', R(66, 46, 30, 34, wood, 2) + L('M66 58H96M66 68H96', K, 2.4)],
+    pilot: ['#b97a4b', '#4b3626', 'cap', '#8c5a34', T('translate(62 48) scale(.36)', p(TRS.plane, '#8552ab'))], driver: ['#a86c40', '#2e2320', 'goggles', '#4d8b3f', T('translate(60 46) scale(.38)', p(TRS.car, '#4d8b3f'))],
+    skipper: ['#e9b98c', '#f4f0e6', 'captain', '#2b6ca3', T('translate(60 46) scale(.38)', p(TRS.ship, '#2d74ad'))], buyer: ['#e9b98c', '#b9b3a4', 'short', '#56606c', P('M68 56H94L90 82H72Z', leath) + L('M74 56Q81 42 88 56', K, 3)],
+    polisher: ['#7c4a2b', '#2e2320', 'curl', '#e8558a', star(82, 64, 15, 6, 5, gold, 2.4)], scout: ['#e2b184', '#2e2320', 'hat', '#7cbb56', C(82, 64, 14, cream) + P('M82 53L86 66H78Z', red, 0) + P('M82 77L86 64H78Z', dslate, 0)]
+  };
+  var HAIR = { beard: function (f) { return P('M26 44Q28 78 46 78Q64 78 66 44Q60 56 46 56Q32 56 26 44Z', f); }, bun: function (f) { return C(46, 9, 9, f) + P('M24 38Q24 14 46 14Q68 14 68 38Q58 26 46 26Q34 26 24 38Z', f); }, short: function (f) { return P('M24 38Q22 14 46 13Q70 14 68 38Q62 26 50 26Q34 28 24 38Z', f); },
+    long: function (f) { return P('M20 66Q18 14 46 13Q74 14 72 66L64 62Q68 38 58 28Q40 30 28 40L28 62Z', f); }, curl: function (f) { return [[26, 30], [34, 19], [46, 14], [58, 19], [66, 30]].map(function (q) { return C(q[0], q[1], 10, f, 2.4); }).join(''); }, cap: function (f) { return P('M22 42Q20 12 46 12Q72 12 70 42Q58 30 46 30Q34 30 22 42Z', dwood) + R(28, 22, 36, 11, sky, 5, 2.6); },
+    goggles: function (f) { return P('M20 60Q18 14 46 13Q74 14 72 60L66 40Q46 24 26 40Z', f) + R(28, 20, 36, 11, gold, 5, 2.6); }, captain: function (f) { return P('M26 48Q28 76 46 76Q64 76 66 48Q56 58 46 58Q36 58 26 48Z', f) + P('M22 30Q24 12 46 12Q68 12 70 30Z', cream) + R(22, 26, 48, 8, dblue, 3, 2.6); }, hat: function (f) { return P('M22 44Q24 22 46 22Q68 22 70 44Q58 32 46 32Q34 32 22 44Z', f) + E(46, 24, 34, 7, leath) + P('M30 22Q32 4 46 4Q60 4 62 22Q46 28 30 22Z', leath); } };
+  function help(job, gold2) { var h = FACE[job]; if (!h) return ''; return svg('0 0 100 100', R(3, 3, 94, 94, gold2 ? '#ffd76a' : '#dfe5ea', 14) + '<g transform="translate(2 4)">' + P('M8 93Q10 66 46 66Q82 66 84 93Z', h[3]) + E(46, 42, 21, 24, h[0]) + c(38, 42, 2.8, K) + c(54, 42, 2.8, K) + (h[2] === 'beard' || h[2] === 'captain' ? '' : L('M39 53Q46 58 53 53', K, 2.6)) + HAIR[h[2]](h[1]) + h[4] + '</g>'); }
   var temple = P('M0 128L18 104H142L160 128Z', stone) + P('M18 104L34 80H126L142 104Z', '#d9d3c2') + P('M34 80L48 58H112L126 80Z', stone) + P('M64 128L70 58H90L96 128Z', bone, 2.6) + L('M66 116H94M67 104H93M68 92H92M69 80H91M70 68H90', K, 2.2) + R(52, 30, 56, 28, '#d9d3c2', 1) + P('M70 58V42Q80 34 90 42V58Z', K, 0) + p('M74 58V46Q80 40 86 46V58Z', '#ffd98a') + P('M44 30L80 4L116 30Z', red) + C(80, 20, 6, gold, 2.4) + p('M0 128L8 117Q20 120 24 128ZM160 128L152 117Q140 120 136 128Z', green);
   function pawnIn(f, d) { return P('M50 40Q62 42 66 60L74 100Q50 110 26 100L34 60Q38 42 50 40Z', d) + P('M50 36Q62 38 66 56L74 94Q50 104 26 94L34 56Q38 38 50 36Z', f) + C(50, 28, 16, sand) + E(50, 20, 28, 7, d, 3) + P('M34 20Q36 2 50 2T66 20Q50 26 34 20Z', f) + c(44, 31, 2.4, K) + c(56, 31, 2.4, K) + p('M40 58Q44 46 50 44L46 90Q38 90 34 88Z', '#fff', .22); }
   var dark = { '#2bb3a6': '#1c7f76', '#e9a22a': '#b1741a', '#d6493b': '#9c2f24', '#9a6ad6': '#6b459c', '#9a9486': '#6c675c' };
   return {
-    obj: function (id) { return svg('-4 -6 108 108', OB[id] || OB.crate); }, has: function (id) { return !!OB[id]; },
+    obj: function (id) { return svg('-4 -6 108 108', OB[id] || OB[id.replace(/2$/, '')] || OB.crate); }, has: function (id) { return !!(OB[id] || OB[id.replace(/2$/, '')]); },
+    help: help,
     site: function (t) { return svg('-9 -10 138 106', ST[t] || '', 'place'); }, hidden: hidden, temple: function () { return svg('-2 0 164 132', temple); },
     guard: function (id) { return svg('-4 -6 108 108', GD[id]); }, idol: idol,
     res: function (k) { return svg('2 0 96 98', RES[k]); },

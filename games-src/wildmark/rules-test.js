@@ -54,11 +54,16 @@ ok(S([[0, 0, 'elk'], [1, 0, 'elk'], [2, 0, 'elk'], [3, 0, 'elk'], [4, 0, 'elk']]
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [2, 0, 'salmon']], 'salmon', 'b') === 9, 'salmon B run 3 = 9');
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon']], 'salmon', 'c') === 0, 'salmon C run 2 = 0');
 // salmon D (published card): only runs of 3+ score, 1 per salmon + 1 per adjacent non-salmon animal; an animal touching two runs counts for both
-ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [0, 1, 'bear']], 'salmon', 'd') === 0, 'salmon D run of 2 scores 0');
+ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [0, 1, 'bear']], 'salmon', 'd') === 3, 'salmon D run of 2 beside a bear = 3');
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [2, 0, 'salmon'], [0, 1, 'bear']], 'salmon', 'd') === 4, 'salmon D 3 + 1 neighbour = 4');
 ok(S([[0, 0, 'salmon'], [1, 0, 'salmon'], [2, 0, 'salmon'], [0, 1, 'bear'], [1, 1, 'bear']], 'salmon', 'd') === 5, 'salmon D 3 + 2 neighbours = 5');
 ok(S([[0, 0, 'hawk'], [1, 0], [2, 0, 'hawk']], 'hawk', 'c') === 3, 'hawk C one sight line 3');
 ok(S([[0, 0, 'hawk'], [1, 0, 'bear'], [2, 0, 'hawk']], 'hawk', 'd') === 4, 'hawk D pair with 1 kind 4');
+// hawk C: empty map spaces do not block sight; a gap of missing cells still counts as a sight line
+ok(S([[0, 0, 'hawk'], [4, 0, 'hawk']], 'hawk', 'c') === 3, 'hawk C gap of missing cells 3');
+// hawk C: a third hawk splits the line; the split counts only when the sight lines are not touching
+ok(S([[0, 0, 'hawk'], [2, 0, 'hawk'], [4, 0, 'hawk']], 'hawk', 'c') === 6, 'hawk C third hawk splits into two lines 6');
+ok(S([[0, 0, 'hawk'], [1, 0, 'hawk'], [3, 0, 'hawk']], 'hawk', 'c') === 3, 'hawk C touching hawk scores 0, split gap still 3');
 ok(S([[0, 0, 'fox'], [1, 0, 'bear'], [-1, 0, 'bear'], [0, 1, 'elk']], 'fox', 'c') === 2, 'fox C most common 2');
 ok(S([[0, 0, 'fox'], [1, 0, 'bear'], [-1, 0, 'bear']], 'fox', 'b') === 3, 'fox B one pair 3');
 // games
