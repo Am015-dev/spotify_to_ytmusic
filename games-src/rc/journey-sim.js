@@ -2,7 +2,7 @@
 // each stop is a chapter of campaign.json (stop 1 = c1). A game uses the chapter's setup, its help for the level, its twist and goal, and its start.
 // 4 child processes; seeds are fixed (1000 + stop*10000 + level*1000 + game), so a run can be repeated exactly.
 const fs=require('fs'),vm=require('vm'),path=require('path'),cp=require('child_process');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','ai.js'];
 const SRC=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')+'\n;globalThis.__={get G(){return G},newGame,setSeed,aiPlanBest,startActions,planOpen,answer,aiChoose,UI};';
 const CHAPTERS=()=>JSON.parse(fs.readFileSync(process.env.CAMP||path.join(__dirname,'campaign.json'),'utf8')).chapters;
 const LEVELS=['easy','medium','hard'],WORKERS=4;
