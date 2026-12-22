@@ -158,6 +158,7 @@
     window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Lessons</button>'; };
     document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-lessons]'); if (b) { e.stopPropagation(); try { GX.close(); } catch (x) { } GXST.picker(); } }, true);
     window.DKL = { L: L, stage: stage, give: give, inst: inst };
+    if (!G) render();   // the title was drawn before tutBtn existed
   }
   var go = function () {
     if (!ready() || typeof refresh !== 'function' || typeof uiAct !== 'function' || typeof aiMove !== 'function') { setTimeout(go, 200); return; }
