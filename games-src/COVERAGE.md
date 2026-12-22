@@ -3086,10 +3086,10 @@ Things and rules: how many are in with the published number and function. A box 
 | Claws from outside hit only monsters in the city |  | in | logic-test.js R29,R30 |
 | Claws from the city hit all monsters outside, never each other |  | in | logic-test.js R31,R32,R47 |
 | At 0 hearts a monster is out; its keep cards are discarded |  | in | logic-test.js R53,R54,R55,R56 |
-| A monster that is out also loses its energy |  | part | no test |
+| A monster that is out also loses its energy |  | part: no test |  |
 | Empty city after dice: you must move in, +1 star (so the first player always does) |  | in | logic-test.js R34,R40,R41 |
 | Only a monster hit by claws may leave; it still loses the hearts |  | in | logic-test.js R37,R38,R39,R42 |
-| Heart loss from cards never lets the city monster leave |  | part | no test |
+| Heart loss from cards never lets the city monster leave |  | part: no test |  |
 | Starting your turn in the city: +2 stars |  | in | logic-test.js R36,R74 |
 | Harbor: must be entered when Downtown is taken and it is free; same effects |  | in | logic-test.js R44,R45,R46,R48,R49,R50 |
 | At 4 or fewer monsters the Harbor is left at once (move to Downtown if empty) |  | in | logic-test.js R51,R52 |
@@ -3102,7 +3102,7 @@ Things and rules: how many are in with the published number and function. A box 
 | You must survive your own turn to win |  | in | logic-test.js R147 |
 | All monsters out together: nobody wins |  | in | logic-test.js R61 |
 | Neighbour-burn card with 2 players: the opponent loses only 1 |  | part: code uses a set of neighbours; no test | no test |
-| Two buy-first cards (by copy): first monster clockwise from the active one goes first |  | part | no test |
+| Two buy-first cards (by copy): first monster clockwise from the active one goes first |  | part: no test |  |
 | Copy card acts as if the card were just played, with its tokens or counters; stops when the source is discarded; moved at turn start for 1 energy |  | part: ours does not copy when-bought effects or counters (house choice in rules-notes.md): differs from the book | logic-test.js R142 |
 | Poison and shrink tokens stay after the card is gone; removed by hearts, only outside the city |  | part: removal and staying have no test | logic-test.js R128,R129 |
 | Sell-keep-cards card: end step, full printed cost |  | in | logic-test.js R122 |
