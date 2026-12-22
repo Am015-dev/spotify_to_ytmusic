@@ -378,7 +378,7 @@ function whyOnResult(why, n) {   // the Story result card says why the mission f
 function showResult() {
   var ok = G.result.ok; var rs = $('#res'); rs.classList.remove('hasart'); rs.style.backgroundImage = ''; rs.setAttribute('data-art', ok ? 'result-complete' : 'result-lost'); artApply();
   $('#resH').textContent = ok ? 'Mission ' + G.mission.n + ' complete' : 'Mission ' + G.mission.n + ' lost';
-  $('#resP').textContent = ok ? 'Every task went to the right crew mate in ' + G.tricks.length + ' tricks.' + (G.flare ? ' (A flare was used.)' : '') : G.result.why + '.';
+  $('#resP').textContent = ok ? 'Every task went to the right crew mate in ' + G.tricks.length + (G.tricks.length === 1 ? ' trick.' : ' tricks.') + (G.flare ? ' (A flare was used.)' : '') : G.result.why + '.';
   var X = $('#resX'); X.innerHTML = '';
   if (ok) { var sigs = G.commUsed.filter(function (u) { return u; }).length, st = [true, !G.flare, sigs <= 2], n = st.filter(Boolean).length;
     X.appendChild(mk('div', 'rstars', st.map(function (v) { return v ? '★' : '<i>★</i>'; }).join(''))); X.appendChild(mk('p', null, n + ' of 3 stars: complete' + (st[1] ? ', no flare' : '') + (st[2] ? ', 2 or fewer signals' : ''))); }

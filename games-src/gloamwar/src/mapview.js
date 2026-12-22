@@ -319,6 +319,6 @@ MV.init = function () {
   };
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', function (e) { delete P[e.pointerId]; pinch = null; start = null; });
   b.addEventListener('wheel', function (e) { e.preventDefault(); var r = b.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, k = Math.max(MV.minK, Math.min(MV.maxK, MV.k * (e.deltaY < 0 ? 1.15 : 0.87))); MV.tx = px - (px - MV.tx) * k / MV.k; MV.ty = py - (py - MV.ty) * k / MV.k; MV.k = k; MV.clamp(); MV.apply(); }, { passive: false });
-  b.addEventListener('dblclick', function (e) { var r = b.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, k = MV.k < 0.9 ? Math.min(MV.maxK, MV.k * 2) : MV.k0; MV.tx = px - (px - MV.tx) * k / MV.k; MV.ty = py - (py - MV.ty) * k / MV.k; MV.k = k; MV.clamp(); MV.apply(); });
+  b.addEventListener('dblclick', function (e) { if (window.T2 && T2.active()) return;   /* two quick 'go on' taps must not zoom the map */ var r = b.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, k = MV.k < 0.9 ? Math.min(MV.maxK, MV.k * 2) : MV.k0; MV.tx = px - (px - MV.tx) * k / MV.k; MV.ty = py - (py - MV.ty) * k / MV.k; MV.k = k; MV.clamp(); MV.apply(); });
   MV.fit();
 };

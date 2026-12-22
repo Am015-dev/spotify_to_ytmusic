@@ -135,6 +135,11 @@ function scWhy(){try{if(!hintsOn()||(G&&G.move)||!G||G.over||   /* F3: only with
   if(!G||G.over||G.move||G.tut||G.q||online()||G.phase!=='turn'||G.step!=='move'||!hp||G.cur!==hp.i||UI.pick.length<4)return;scCompute();let bt=null,bv=-1e9;
   for(const t of UI.pick){const x=SC.starts[t];if(x&&x.best&&x.best.total>bv){bv=x.best.total;bt=t}}
   const e=bt!=null&&document.querySelector('#grid .tile[data-tile="'+bt+'"]');if(e)e.classList.add('best')}catch(e){}}})();
+// 22 Dec: with every tile legal nothing stood out. The 3 starts whose best walk pays most are ringed with their points; every other legal tile stays plain and tappable.
+function scTop(){if(!scMine()||hintsOn()||G.move||G.tut||online()||G.q||UI.pendDj||UI.pendItem||G.step!=='move'||document.body.classList.contains('lesson')||!me()||UI.pick.length<4)return [];scCompute();
+  return UI.pick.filter(i=>SC.starts[i]&&SC.starts[i].best&&SC.starts[i].best.total>0).sort((a,b)=>SC.starts[b].best.total-SC.starts[a].best.total).slice(0,3)}
+function scMark(i,v){const e=tileEl(i);if(!e)return;e.classList.add('top');e.insertAdjacentHTML('beforeend','<b class="why" aria-hidden="true">+'+v+'</b>')}
+(function(){const o=renderGrid;renderGrid=function(){o.apply(this,arguments);try{const t=scTop();$('#grid').classList.toggle('rec',t.length>0);t.forEach(i=>scMark(i,SC.starts[i].best.total))}catch(e){console.error(e)}}})();
 // Owner 01:00 (phone): a game, not a spreadsheet. Board + one dock; Bid / Market / Djinns are windows. A window the rules need opens by itself.
 const WIN={open:null,man:null,shut:''};try{WIN.man=localStorage.getItem('soq_win')||null}catch(e){}
 function winNeed(){if(!G||G.over)return null;const hp=me();

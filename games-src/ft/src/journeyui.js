@@ -85,7 +85,7 @@ function jEndCard(){const r=jFinish();if(!r||JR.card===r)return '';JR.card=r;con
     onNext:()=>{UI.modal=null;jPlay(nx.id)},onReplay:()=>{UI.modal=null;jPlay(st.id)},onRetry:()=>{UI.modal=null;jPlay(st.id)},onMap:()=>{jExit();UI.modal='journey';JR.reg=st.region;JR.sel=null;render()}})),0);
   return ''}
 function jHomeHtml(){const s=jS();const nx=J_STAGES.find(x=>!s.stars[x.id])||J_STAGES[J_STAGES.length-1];
-  return `<div class="acts big jhome"><button type="button" class="btn go big" data-j="play" data-id="${nx.id}">▶ ${jTotalStars(s)?'Continue the journey':'Start the journey'}</button><button type="button" class="btn" data-j="map">Journey map</button><button type="button" class="btn" data-j="classic">Classic game</button></div>`}
+  return `<div class="acts big jhome">${lsFirst()?`<button type="button" class="btn go big" data-ui="learn1">▶ Learn to play: ${LESSONS.length} short lessons</button>`:''}<button type="button" class="btn${lsFirst()?'':' go big'}" data-j="play" data-id="${nx.id}">▶ ${jTotalStars(s)?'Continue the journey':'Start the journey'}</button><button type="button" class="btn" data-j="map">Journey map</button><button type="button" class="btn" data-j="classic">Full game: all rules</button>${lsFirst()?'':'<button type="button" class="btn" data-ui="learn1">Learn to play</button>'}</div>`}
 function jSkin(){document.documentElement.dataset.jsk=jS().skin}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-j]');if(!b||b.disabled)return;const a=b.dataset.j,id=+b.dataset.id||0,s=jS();e.preventDefault();
   if(a==='map'){if(JR.on&&G&&!G.over){/* leave a stage mid-game: it counts as nothing */}jExit();UI.modal='journey';JR.reg=JR.reg||0;render();return}

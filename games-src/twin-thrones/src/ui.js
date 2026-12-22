@@ -2,7 +2,7 @@
 var TT_TEST = {};
 (function () {
   var E = TT.E, AI = TT.AI, BY = TT.BYID;
-  var U = { hintsOn: (function () { try { return localStorage.getItem('tt_hints') !== '0'; } catch (e) { return true; } })(), G: null, mode: 'cpu', lvl: (function () { try { return localStorage.getItem('tt_lvl') || 'easy'; } catch (e) { return 'easy'; } })(), /* W492: a first game is Easy; your pick is remembered */ ai: [false, true], busy: false, sel: null, seq: 0, logs: [], aiTimer: 0 };
+  var U = { hintsOn: (function () { try { return localStorage.getItem('tt_hints') !== '0'; } catch (e) { return true; } })(), G: null, mode: 'cpu', lvl: (function () { try { return localStorage.getItem('tt_lvl') || 'easy'; } catch (e) { return 'easy'; } })(), /* W492: a first game is Easy; your pick is remembered */ ai: [false, true], busy: false, sel: null, seq: 0, logs: [], aiTimer: 0, rest: null, restT: 0, rivalRun: 0, skipTo: false, myMoves: 0 };
   var COLN = { brown: 'Raw', grey: 'Goods', blue: 'Civic', green: 'Science', yellow: 'Trade', red: 'War', purple: 'Guild' };
   var RS = { wood: 'W', clay: 'C', stone: 'S', glass: 'G', papyrus: 'P' };
   var AGE = ['', 'I', 'II', 'III'];
@@ -448,6 +448,30 @@ var TT_TEST = {};
     }
     return '';
   }
+  // ---------- the table rests after a rival move until a tap (cpu games only)
+  var PILLS = '.gx-bar, .gx-drawer, #peek, #start, #res, #tapskip, [data-restkeep]';
+  function clearRest() { clearTimeout(U.restT); U.restT = 0; U.rest = null; ['tapgo', 'tapskip'].forEach(function (id) { var e = $(id); if (e) e.remove(); }); }
+  function askNow() { if (U.mode !== 'cpu' || (U.myMoves || 0) < 3) return false; try { return localStorage.getItem('tt_autoask') !== '1'; } catch (e) { return false; } }
+  function showPills(withSkip, ask) {
+    var bd = ask ? $('instr') : document.querySelector('#s0 .tab'); if (!bd) return;   // the free end of my city row: covers no card
+    var g = document.createElement('div'); g.id = 'tapgo'; g.setAttribute('aria-live', 'polite');
+    if (ask) { // asked once ever: after your 3rd board move, offer to let the rival play on by itself
+      g.setAttribute('data-restkeep', '1'); setInstr('Speed', 'info', 'Let the rival play on?'); g.innerHTML = '<button type="button" class="ask" data-askyes="1">Yes</button><button type="button" class="ask" data-askno="1">No</button>';
+      try { localStorage.setItem('tt_autoask', '1'); } catch (e) { }
+    } else g.textContent = 'Tap to go on';
+    bd.appendChild(g);
+    if (withSkip) { var k = document.createElement('button'); k.id = 'tapskip'; k.type = 'button'; k.textContent = 'Skip to my turn'; bd.appendChild(k); }
+  }
+  function rest(fn, p) {
+    clearRest();
+    var n = U.rivalRun, fast = !!U.skipTo || n >= 3, auto = false;
+    try { auto = localStorage.getItem('tt_auto') === '1'; } catch (e) { }
+    var go = function () { if (U.rest !== go) return; clearRest(); fn(); };
+    U.rest = go;
+    if (fast) { setInstr(whoTag(p), 'rival', 'Rival made ' + n + ' move' + (n === 1 ? '' : 's') + '.'); U.restT = setTimeout(go, U.skipTo ? 0 : 1500); return; }
+    if (auto) { U.restT = setTimeout(go, 1500); return; }
+    var ask = askNow(); showPills(isAI(E.sideToAct(U.G)) && !ask, ask);
+  }
   function doMove(m) {
     var G = U.G, p = E.sideToAct(G), prevUp = {}, snap = snapState(), srcEl = null, src = { pick: {}, fly: function (to, done) { if (done) done(); } };
     document.querySelectorAll('#draft [data-pick]').forEach(function (e) { var r = e.getBoundingClientRect(), a = slot(BY[e.dataset.pick].stem); src.pick[e.dataset.pick] = function (to) { flyCard(r, a, to); }; });
@@ -459,12 +483,17 @@ var TT_TEST = {};
     G.pyr.forEach(function (c) { prevUp[c.i] = c.up; });
     var rated = (U.hintsOn && !U.tut && U.mode === 'cpu' && p === 0 && G.phase === 'play' && !G.pend.length && m.i != null) ? rateMove(G, p, m) : null;
     if (U.tut && p === 0 && window.TT_TUTOR && TT_TUTOR.beforePlayerMove) TT_TUTOR.beforePlayerMove(G, m);
-    E.apply(G, m); U.sel = null; U.wpick = false; U.fingerDone = true; U.seq++; U.hintShow = false; clearTimeout(U.idleT);
+    var mine = U.mode === 'cpu' && p === 0 && !U.tut && (m.t === 'build' || m.t === 'discard' || m.t === 'wonder');
+    E.apply(G, m); if (mine) U.myMoves = (U.myMoves || 0) + 1; U.sel = null; U.wpick = false; U.fingerDone = true; U.seq++; clearRest(); U.hintShow = false; clearTimeout(U.idleT);
     U.busy = true; U.narr = true; U.mover = p; U.disp = snap; U.flips = G.pyr.filter(function (c) { return c.up && !prevUp[c.i] && !c.taken; }).map(function (c) { return c.i; });
     G.ev.forEach(function (ev) { var l = lineOf(ev, G); if (l) { U.logs.push(l); G.log.push(l); } }); if (rated) U.logs.push('Coach: ' + rated.t);
     var evs = G.ev.slice(), items = moveItems(G, evs, p, snap, src);
     if (evs.some(function (e) { return e.t === 'age'; })) { U.flips = null; U.hold = snap.draft ? 'draft' : 'age'; if (srcEl) srcEl.style.visibility = 'hidden'; if (snap.draft) document.querySelectorAll('#draft .wcard').forEach(function (e) { e.style.visibility = 'hidden'; }); }
-    var end = function () { U.disp = null; U.flips = null; if (U.hold) { U.hold = null; $('bd').classList.remove('drafting'); if (!G.over) renderPyr(); } U.busy = false; if (G.over) { render(); return; } strip(0); strip(1); renderMil(); after(); };
+    var end = function () { U.disp = null; U.flips = null; if (U.hold) { U.hold = null; $('bd').classList.remove('drafting'); if (!G.over) renderPyr(); }
+      var rv = isAI(p) && !G.over; if (rv) U.rivalRun = evs.some(function (e) { return e.t === 'age'; }) ? 1 : U.rivalRun + 1; var hold = rv && U.mode === 'cpu' && !U.tut && delay() >= 300;
+      if (!hold) U.busy = false; if (G.over) { render(); return; } strip(0); strip(1); renderMil();
+      if (hold) { setInstr(items[0].tag, items[0].kind, items[0].text); rest(function () { U.busy = false; after(); }, p); return; }
+      after(); };
     if (rated && rated.g === 'poor') items.push({ tag: 'Coach', kind: 'info', text: rated.t }); // the line after a weak move only; every rating is in the log
     render(); dock0Lock(); if (U.tut && window.TT_TUTOR && TT_TUTOR.afterMove) { try { TT_TUTOR.afterMove(G, evs, p, snap, m); } catch (e) { console.error(e); } }
     if (G.over && delay() < 300) { U.narr = false; end(); return; }
@@ -492,7 +521,7 @@ var TT_TEST = {};
         narrate([{ tag: whoTag(p), kind: 'rival', text: intentLine(G, p, m), ms: 1500, fn: function () { var w = m.i != null ? $('c' + m.i) : m.t === 'pick' ? document.querySelector('[data-pick="' + m.w + '"]') : null; if (w) w.classList.add('aipick'); if (m.t === 'wonder') mark(landAt(p, { t: 'wonder', w: m.w })); } }],
           function () { if (seq !== U.seq || U.G !== G) return; U.busy = false; doMove(m); });
       }, delay() >= 300 ? 300 : stepMs());
-    } else { U.busy = false; render0(); armIdle(); if (U.tut && window.TT_TUTOR && TT_TUTOR.onTurn) TT_TUTOR.onTurn(G); }
+    } else { U.rivalRun = 0; U.skipTo = false; U.busy = false; render0(); armIdle(); if (U.tut && window.TT_TUTOR && TT_TUTOR.onTurn) TT_TUTOR.onTurn(G); }
   }
   // the star on the computer's best pick among the glowing cards (only on your turn)
   function markBest() {
@@ -504,7 +533,7 @@ var TT_TEST = {};
 
   // ---------- screens
   function showStart() {
-    var s = $('start'); if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); clearTimeout(U.aiTimer); U.busy = true; U.camp = null; $('res').hidden = true; s.hidden = false; bgSlot(s, 'table-wood'); $('zoom').hidden = true;
+    var s = $('start'); if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); clearRest(); clearTimeout(U.aiTimer); U.busy = true; U.camp = null; $('res').hidden = true; s.hidden = false; bgSlot(s, 'table-wood'); $('zoom').hidden = true;
     var lv = U.lvl, prog = '';
     try { if (window.GXC && window.CAMPAIGN) { var p = GXC.progress(), n = window.CAMPAIGN.chapters.filter(function (c) { return p.ch[c.id] && p.ch[c.id].beaten; }).length; prog = n ? n + ' of ' + window.CAMPAIGN.chapters.length + ' chapters done' : 'The Twin Crowns: 10 chapters'; } } catch (e) { }
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Two rival cities, one pyramid of cards. Build the better city.</p>' +
@@ -519,7 +548,7 @@ var TT_TEST = {};
   function tutBtn() { return window.GXT ? GXT.menuHTML({ game: 'twin-thrones', first: firstTime(), cls: 'btn alt sm', launch: function () { GX.close && GX.close(); if (window.GXST) GXST.picker(); } }) : ''; }
   var FLAVOUR = (window.CAMPAIGN && CAMPAIGN.quick && CAMPAIGN.quick.intro) || ['Two thrones stand empty. Draft your wonders, then out-build the rival.'];
   function newGame(mode, seed, camp) {
-    try { localStorage.setItem('tt_seen', '1'); } catch (e) { } U.mode = mode; U.ai = [mode === 'watch', mode !== 'two']; U.G = E.newGame({ seed: seed, first: U.tut ? 0 : undefined }); U.camp = camp || null; U.finished = false; U.logs = []; var tw = camp && camp.twist; if (tw) { if (tw.id === 'extra-coins') U.G.players[1].coins += tw.param; if (tw.id === 'head-start') U.G.mil = -tw.param; } U.sel = null; U.fingerDone = false; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.mover = null; U.wpick = false; U.seq++; U.narr = false; U.lastSide = null; clearTimeout(U.nt); if (!U.tut) U.rivalName = null;
+    try { localStorage.setItem('tt_seen', '1'); } catch (e) { } U.mode = mode; U.ai = [mode === 'watch', mode !== 'two']; U.G = E.newGame({ seed: seed, first: U.tut ? 0 : undefined }); U.camp = camp || null; U.finished = false; U.logs = []; var tw = camp && camp.twist; if (tw) { if (tw.id === 'extra-coins') U.G.players[1].coins += tw.param; if (tw.id === 'head-start') U.G.mil = -tw.param; } U.sel = null; U.fingerDone = false; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.mover = null; U.wpick = false; U.seq++; clearRest(); U.rivalRun = 0; U.skipTo = false; U.myMoves = 0; U.narr = false; U.lastSide = null; clearTimeout(U.nt); if (!U.tut) U.rivalName = null;
     $('start').hidden = true; $('res').hidden = true; buildBoard(); render();
     var fl = camp ? 'Goal: ' + camp.goal.text + (tw ? ' ' + tw.text : '') : FLAVOUR[Math.floor(Math.random() * FLAVOUR.length)];
     if (U.tut) { after(); return; }
@@ -608,7 +637,8 @@ var TT_TEST = {};
   }
   function menuRender() {
     var b = $('menubody'); if (!b) return;
-    b.innerHTML = '<div class="mrow"><button class="btn" data-menu="rules">Rules</button>' + tutBtn() + '<button class="btn alt" data-menu="cards">All cards</button><button class="btn alt" data-menu="log">Log</button><button class="btn alt" data-menu="restart">Restart game</button><button class="btn alt" data-snd="1">' + sndLabel() + '</button>' + (SND.hasMusic() ? '<button class="btn alt" data-menu="music">Music</button>' : '') + '<button class="btn alt" data-menu="title">Back to title</button></div>';
+    var au = (function () { try { return localStorage.getItem('tt_auto') === '1'; } catch (e) { return false; } })();
+    b.innerHTML = '<div class="mrow"><p class="sp">Speed</p><div class="seg" role="group" aria-label="Speed"><button class="btn alt' + (au ? '' : ' on') + '" data-auto="0" aria-pressed="' + !au + '">Rival waits for my tap</button><button class="btn alt' + (au ? ' on' : '') + '" data-auto="1" aria-pressed="' + au + '">Rival plays on by itself</button></div></div><div class="mrow"><button class="btn" data-menu="rules">Rules</button>' + tutBtn() + '<button class="btn alt" data-menu="cards">All cards</button><button class="btn alt" data-menu="log">Log</button><button class="btn alt" data-menu="restart">Restart game</button><button class="btn alt" data-snd="1">' + sndLabel() + '</button>' + (SND.hasMusic() ? '<button class="btn alt" data-menu="music">Music</button>' : '') + '<button class="btn alt" data-menu="title">Back to title</button></div>';
   }
   // W607: the rules, checked line by line against RULES-CHECKLIST.md. First screen = 6 short lines; the full list sits behind it.
   var QUICK = ['Take one open card each turn. Then your rival takes one.', 'Use it to <b>Build</b> it, <b>Sell</b> it for 2 coins (+1 per yellow card you own), or raise a <b>wonder</b>.', 'Short of a resource? Pay 2 coins per unit, plus 1 per unit your rival makes. The bank gets the coins.', 'A chain mark you already own builds a later card free.', 'Win at once with 9 war steps or 6 different science symbols.', 'Otherwise most points after Age III wins. Only 7 wonders get built.'];
@@ -651,8 +681,22 @@ var TT_TEST = {};
   }
   // ---------- input
   function step(m) { if (!canAct()) return; doMove(m); }
+  document.addEventListener('click', function (ev) { // a tap while the table rests goes on; a glowing card still gets picked
+    if (!U.rest) return; var t = ev.target; if (!t || !t.closest || t.closest(PILLS)) return;
+    var card = t.closest('#pyr .card.av'), go = U.rest; go();
+    if (!card) ev.stopPropagation();
+  }, true);
+  document.addEventListener('keydown', function (e) { // Enter / Space = a tap on empty table
+    if (!U.rest || (e.key !== 'Enter' && e.key !== ' ')) return;
+    var t = e.target; if (t && t.closest && (t.closest(PILLS) || t.closest('#pyr .card.av'))) return;
+    e.preventDefault(); e.stopPropagation(); U.rest();
+  }, true);
   document.addEventListener('click', function (ev) {
     var t = ev.target, q = function (s) { return t.closest ? t.closest(s) : null; }, b;
+    if (q('#tapskip')) { U.skipTo = true; if (U.rest) U.rest(); return; }
+    if (q('[data-askyes]')) { try { localStorage.setItem('tt_auto', '1'); } catch (e) { } if (U.rest) U.rest(); return; }
+    if (q('[data-askno]')) { if (U.rest) U.rest(); return; }
+    if ((b = q('[data-auto]'))) { try { localStorage.setItem('tt_auto', b.dataset.auto); } catch (e) { } menuRender(); return; }
     if ((b = q('[data-lvl]'))) { U.lvl = b.dataset.lvl; try { localStorage.setItem('tt_lvl', U.lvl); } catch (e) { } $('lvls').innerHTML = ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === U.lvl ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === U.lvl) + '">' + l + '</button>'; }).join(''); return; }
     if (q('[data-story]')) { if (window.GXC && window.CAMPAIGN) GXC.open(); return; }
     if ((b = q('[data-start]'))) { var k = b.dataset.start; var sd = +(new URLSearchParams(location.search).get('seed')) || undefined; newGame(k === '1' ? 'cpu' : k === '2' ? 'two' : 'watch', U.first ? undefined : sd); U.first = true; return; }
@@ -761,14 +805,15 @@ var TT_TEST = {};
   window.TT_UI = { after: function () { after(); }, campStart: campStart, U: U, E: E, BY: BY, $: $, canAct: canAct, newGame: newGame, renderPyr: renderPyr, dock: dock, render: render, showStart: showStart, closeZoom: closeZoom };
   TT_TEST.U = U; TT_TEST.E = E;
   TT_TEST.forceResult = function (fin, winner, reason) { var G = U.G; U.mode = 'cpu'; U.camp = null; U.tut = false; G.final = fin; G.winner = winner; G.reason = reason; G.over = true; G.pend = []; var r = $('res'); r.hidden = true; showResult(); var q = function (s) { var e = r.querySelector(s); return e ? e.textContent : ''; }; return { line: q('.line'), why: q('.rwhy') }; };
-  TT_TEST.forceEnd = function (seat) { var G = U.G; clearTimeout(U.nt); U.narr = false; U.hold = null; U.disp = null; U.seq++; G.over = true; G.winner = seat; G.reason = 'military'; G.pend = []; render(); };
+  TT_TEST.forceEnd = function (seat) { var G = U.G; clearTimeout(U.nt); U.narr = false; U.hold = null; U.disp = null; U.seq++; clearRest(); G.over = true; G.winner = seat; G.reason = 'military'; G.pend = []; render(); };
   TT_TEST.newGame = newGame;
+  TT_TEST.rest = function () { return !!U.rest; };
   TT_TEST.pop = function (t, k) { popNum(t, $('pts0') || $('s0'), k); };
   TT_TEST.select = function (i) { U.sel = i; renderPyr(); dock(); };
   TT_TEST.toPlay = function (steps) { // test hook: let the AI draft and play on both seats until it is seat 0's turn
     var G = U.G, rng = function () { return E.rnd(G); }, k = 0; clearTimeout(U.aiTimer);
     while (!G.over && (G.phase === 'draft' || E.sideToAct(G) !== 0 || k < (steps || 0)) && k < 400) { E.apply(G, AI.pick(G, 'easy', rng)); k++; if (G.phase === 'play' && !G.pend.length && E.sideToAct(G) === 0 && k >= (steps || 0)) break; }
-    clearTimeout(U.nt); U.narr = false; U.seq++; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.sel = null; U.fingerDone = true; render(); };
+    clearTimeout(U.nt); U.narr = false; U.seq++; clearRest(); U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.sel = null; U.fingerDone = true; render(); };
   TT.U = U;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
