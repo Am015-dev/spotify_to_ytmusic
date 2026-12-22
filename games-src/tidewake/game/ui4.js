@@ -56,18 +56,20 @@ function act(m,seat){if(NET.on){const nr=netAct(m,seat);if(nr!==undefined)return
   UI.sel=null;UI.hint=false;if(hotSeat()&&G.seats[seat]&&G.seats[seat].human&&sideToAct()!==seat)UI.holder=-1;
   for(const e of evs){if(e.t==='dice')UI.lastRoll=e.d}
   afterMove(evs);return true}
+// the mats and the row of captains tell it after the board has shown it, never before
+function afloat(i){return G.ships[i].alive||!!UI.toSink&&UI.toSink.includes(i)}
 function afterMove(evs){saveAll();UI.stepNow=0;
   const mp=mphBuild(evs);const anim=ANIM&&evs.some(e=>e.t!=='log')&&UI.started;UI.mphNext=null;if(mp){if(anim){UI.mphNext=mp;UI.mph=null}else UI.mph=mp}
   if(NET.on&&isHost())netEvents(evs);
-  const finish=()=>{if(UI.mphNext){UI.mph=UI.mphNext;UI.mphNext=null}UI.busy=false;UI.dice=null;UI.res=null;if(UI.mph){UI.mph.roll=false;UI.mph.shown=UI.mph.lines.length}if(!G.q)KS.hold={};for(const e of evs)if(e.t==='sink')sunkAdd(e);if(UI.jr)JR.check();kitSync();render();overCheck();schedule();if(NET.on)netDrain()};
-  if(ANIM&&evs.some(e=>e.t!=='log')&&UI.started){const gen=UI.gen;UI.busy=true;render();playEvents(evs,gen).catch(x=>{console.error(x)}).then(()=>{if(UI.gen!==gen)return;finish()})}   // a throw inside a beat must never leave UI.busy set (the 'dice roll first' lock)
+  const finish=()=>{UI.toSink=null;if(UI.mphNext){UI.mph=UI.mphNext;UI.mphNext=null}UI.busy=false;UI.dice=null;UI.res=null;if(UI.mph){UI.mph.roll=false;UI.mph.shown=UI.mph.lines.length}if(!G.q)KS.hold={};for(const e of evs)if(e.t==='sink')sunkAdd(e);if(UI.jr)JR.check();kitSync();render();overCheck();schedule();if(NET.on)netDrain()};
+  if(ANIM&&evs.some(e=>e.t!=='log')&&UI.started){const gen=UI.gen;UI.toSink=evs.filter(e=>e.t==='sink').map(e=>e.seat);UI.busy=true;render();playEvents(evs,gen).catch(x=>{console.error(x)}).then(()=>{if(UI.gen!==gen)return;finish()})}   // a throw inside a beat must never leave UI.busy set (the 'dice roll first' lock)
   else finish()}
 function overCheck(){if(G&&G.over&&!UI.overSeen&&!UI.charmAsk){UI.overSeen=1;const w=G.over.win||[];musicStop(.4);sndLoop('sea_loop',false);const mine=w.some(i=>G.seats[i].human)||!humans().length&&w.length;sfx(mine?'win':'lose');UI.trig.end=1;if(!UI.tut)clearSave();if(UI.jr)JR.finish()}}
 function schedule(){clearTimeout(UI.tm);if(UI.charmAsk||isClient()||!G||!UI.started||G.over||UI.busy||UI.pause)return;const d=sideToAct();if(d<0||G.seats[d].human)return;UI.tm=setTimeout(aiAct,UI.skipAll?0:Math.max(0,(AIDELAY||0)/(UI.speed||1)))}
 function aiAct(){if(isClient()||!G||!UI.started||UI.busy||UI.pause||G.over)return;const d=sideToAct();if(d<0||G.seats[d].human)return;const st=aiStep();if(!st)return;act(st.m,st.seat)}
 function doPlace(){const d=sideToAct();const s=UI.sel;if(!s)return;const m={a:'place',t:s.t,r:s.r,s:s.s};act(m,d)&&sfx('confirm')}
 function pickSquare(c,r){const d=sideToAct();if(d<0||!G.seats[d].human||UI.busy||mustPass(d))return;
-  if(G.q){const o=G.q.opts.findIndex(x=>x.d&&x.d.x===c&&x.d.y===r&&(x.h==='dGateAt'||x.h==='dReloc'));if(o>=0)act({a:'q',i:o},d);return}
+  if(G.q){const o=G.q.opts.findIndex(x=>x.d&&x.d.x===c&&x.d.y===r&&(x.h==='dGateAt'||x.h==='dReloc'));if(o<0)return;if(G.q.opts[o].h==='dReloc'&&G.q.opts.filter(x=>x.h==='dReloc'&&x.d.x===c&&x.d.y===r).length>1){UI.rlSq={key:G.logN+':'+G.q.opts.length,c,r};sfx('click');render();return}act({a:'q',i:o},d);return}
   if(G.phase==='play'&&G.step==='act'&&UI.fronts){const s=UI.fronts.find(i=>G.ships[i].x===c&&G.ships[i].y===r);if(s==null)return;if(UI.sel&&UI.sel.s===s&&UI.canPlace&&UI.A&&!UI.A.bad)doPlace();else if(UI.sel&&UI.sel.s!==s){UI.sel.s=s;render()}else if(UI.sel&&UI.A&&UI.A.bad){sfx('error')}else doPlace()}}
 function onPick(p){if(!p||!G||!UI.started)return;const d=sideToAct();if(d<0||!G.seats[d].human||UI.busy||mustPass(d))return;
   if(p.kind==='start'){if(G.phase==='setup'&&!G.q)act({a:'start',x:p.c,y:p.r,e:p.port},d);return}
