@@ -141,7 +141,7 @@ played to the end. Bold = 7 or more in every row, waiting for the owner's retest
 | lantern-dive | 5 | 6 | 5 | 6 | 6 | 6 |
 | deep-signal | 5 | 6 | 7 | 7 | 4 | 5 |
 
-Faults that repeat across the suite (22 of 22 reviewed games miss at least one):
+Faults that repeat across the suite:
 - The lesson card covers or squeezes the board, often at the moment of success (2.4).
 - The lesson gives a goal ("score 3 stars") but not the action, and never says how the whole game is won (2.1, 2.3).
 - The rival runs on a timer; only onyx-atelier and meadowfold wait for a tap (4.5).
