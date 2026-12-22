@@ -66,7 +66,7 @@ const REVEAL=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very fast']];
 function renderSettings(){const b=$('#optbody');if(!b)return;const tips=typeof GXH!=='undefined'&&GXH.enabled(),dev=/[?&]dev=1/.test(location.search);
   b.innerHTML=`<div class="opts-l"><section><h3>Sound</h3>${sw(SND.on,'data-a="snd"','Sounds','Dice, waves and creaking wood')}${sw(SND.music,'data-a="mus"','Music','A quiet tune at sea')}${bt('Choose the songs','data-a="musicpick"')}</section>
   <section><h3>Play</h3><div class="fld"><b>Speed of the other captains</b>${ch('data-a="speed"',UI.speed,REVEAL,'Speed')}</div>${sw(!!UI.autoRoll,'data-a="autoroll"','Roll my dice for me','Your turn starts without a tap')}${sw(UI.anim,'data-a="animtog"','Moving pieces','Off: every move is shown at once')}${sw(tips,'data-m="tips"','Tips','A short hint the first time something is new')}</section>
-  ${dev?`<section><h3>For testing</h3><div class="row">${window.TWFX?TWFX.menuHTML('bn'):''}${window.PerfHUD&&PerfHUD.buttonsHTML?PerfHUD.buttonsHTML('bn'):''}${sw(K3D(),'data-m="3d"','3D table','Carved models, softer picture')}</div></section>`:sw(K3D(),'data-m="3d"','3D table','Carved models on a tilted table, softer picture')}</div>`}
+  ${dev?`<section><h3>For testing</h3><div class="row">${window.TWFX?TWFX.menuHTML('bn'):''}${window.PerfHUD&&PerfHUD.buttonsHTML?PerfHUD.buttonsHTML('bn'):''}${sw(K3D(),'data-m="3d"','3D table','Carved models, softer picture')}</div></section>`:''}</div>`}
 const K3D=()=>lsGet('tw_3d',0)===1;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-m]');if(!b||!b.closest('.gx-drawer'))return;const m=b.dataset.m;
   if(m==='lessons'){GX.close();tutStart()}
