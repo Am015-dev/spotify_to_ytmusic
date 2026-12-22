@@ -161,7 +161,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -280,7 +281,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -394,7 +396,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -452,7 +455,7 @@
    "title": "The Envoy",
    "boss": false,
    "stop": {
-    "line": "Quill flies the crate across in a small shuttle. Stay beside her.",
+    "line": "Quill flies the crate across in a small shuttle. Stay close.",
     "new": "A mission: only its goal wins. Protect the shuttle within range 1.",
     "after": "Forty shots, and none at the crate.",
     "also": "You fly two escorts here; the printed mission has one."
@@ -460,7 +463,7 @@
    "intro": [
     {
      "who": "brecken",
-     "text": "Quill flies the crate across in a small shuttle. Stay beside her."
+     "text": "Quill flies the crate across in a small shuttle. Stay close."
     }
    ],
    "outro": [
@@ -507,7 +510,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -606,8 +610,7 @@
       {
        "p": "kael",
        "u": [
-        "u_plasma",
-        "u_tinker"
+        "u_plasma"
        ]
       }
      ],
@@ -621,7 +624,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -658,7 +662,6 @@
     "aiLevel": "easy",
     "twist": null,
     "setup": {
-     "sizeK": null,
      "squads": [
       [
        {
@@ -756,7 +759,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -846,9 +850,7 @@
      [
       {
        "p": "kael",
-       "u": [
-        "u_tinker"
-       ]
+       "u": []
       },
       {
        "p": "cadet",
@@ -861,15 +863,16 @@
        "u": []
       },
       {
-       "p": "slate",
+       "p": "onyx",
        "u": []
       },
       {
-       "p": "drill",
+       "p": "slate",
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -949,7 +952,8 @@
     ],
     "seed": null,
     "ex": {},
-    "mission": "drive"
+    "mission": "drive",
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -1076,7 +1080,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -1200,7 +1205,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -1254,7 +1260,7 @@
    "title": "Courier Run",
    "boss": false,
    "stop": {
-    "line": "Quill carries the lamp herself. Wailer is loud about it.",
+    "line": "Quill carries the lamp in person. Wailer is loud about it.",
     "new": "One ship must live: if Quill falls, the stop is lost.",
     "after": "The lamp is safe, and Quill has a form for it."
    },
@@ -1309,7 +1315,10 @@
       },
       {
        "p": "kael",
-       "u": []
+       "u": [
+        "u_plasma",
+        "u_tinker"
+       ]
       },
       {
        "p": "garrick",
@@ -1322,15 +1331,16 @@
        "u": []
       },
       {
-       "p": "gutter",
+       "p": "slate",
        "u": []
       },
       {
-       "p": "slate",
+       "p": "drill",
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": {
     "id": "protect-lead",
@@ -1462,7 +1472,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -1513,7 +1524,7 @@
     "line": "Slate and a friend steal the old star maps from the relay.",
     "new": "A mission: they scan satellites and run. Shoot the one with the data.",
     "after": "The maps are safe, and Slate still does not know the way.",
-    "also": "You fly your own ship; the printed mission has a weaker pilot."
+    "also": "Two ships against three; the printed mission is one against two."
    },
    "intro": [
     {
@@ -1532,7 +1543,7 @@
     "cast": "slate",
     "portrait": "camp-drill.webp",
     "emoji": "",
-    "aiLevel": "easy",
+    "aiLevel": "normal",
     "aiStyle": "bold",
     "personality": "A mission: they scan satellites and run. Shoot the one with the data."
    },
@@ -1549,9 +1560,12 @@
       {
        "p": "kael",
        "u": [
-        "u_plasma",
-        "u_tinker"
+        "u_plasma"
        ]
+      },
+      {
+       "p": "cadet",
+       "u": []
       }
      ],
      [
@@ -1564,9 +1578,14 @@
       {
        "p": "slate",
        "u": []
+      },
+      {
+       "p": "drill",
+       "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -1666,7 +1685,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -1776,21 +1796,18 @@
        "u": []
       },
       {
-       "p": "drill",
-       "u": []
-      },
-      {
-       "p": "drill",
+       "p": "onyx",
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Destroy the Warden gunship and its two escorts."
+    "text": "Destroy the Warden gunship and its escort."
    },
    "hints": false,
    "stars": [
@@ -1903,20 +1920,25 @@
       {
        "p": "slate",
        "u": []
+      },
+      {
+       "p": "drill",
+       "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Destroy all four ships."
+    "text": "Destroy all five ships."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Destroy all four ships",
+     "text": "Destroy all five ships",
      "test": {
       "k": "won"
      }
@@ -2025,13 +2047,10 @@
       {
        "p": "slate",
        "u": []
-      },
-      {
-       "p": "drill",
-       "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -2111,7 +2130,8 @@
     ],
     "seed": null,
     "ex": {},
-    "sizeK": "ready"
+    "sizeK": "ready",
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -2206,7 +2226,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {
@@ -2343,7 +2364,8 @@
        "u": []
       }
      ]
-    ]
+    ],
+    "n": 2
    },
    "twist": null,
    "goal": {

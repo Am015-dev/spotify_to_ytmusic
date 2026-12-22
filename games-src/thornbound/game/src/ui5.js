@@ -131,42 +131,8 @@ function renderBoardDrawer(){const el=$('#boardbody');if(!el||!G)return;const s=
   h+='<h5>Discard pile ('+P.disc.length+')</h5><div class="piles">'+P.disc.map(id=>'<span class="th" data-owner="'+s+'" data-up="1">'+cardEl(id,48).outerHTML+'</span>').join('')+'</div>';
   const lost=UI.V.lost;h+='<h5>Lost Pile ('+lost.length+', shared)</h5><div class="piles">'+lost.map(id=>'<span class="th">'+cardEl(id,48).outerHTML+'</span>').join('')+'</div>';
   el.innerHTML=h}
-const RULES_HTML=()=>`<div class="rules">
-<div class="quick"><h3>How a turn works</h3><ol>
-<li><b>Bid</b> one card in secret. The highest bid picks a Kingdom Card first.</li>
-<li><b>Herald:</b> stand on a location. It pays only if you win its region.</li>
-<li><b>Hide</b> one card at each region, and add Supporters (+1 each).</li>
-<li><b>Clash:</b> cards flip. The highest total in a region wins it.</li>
-<li><b>Autumn, Winter:</b> optional Govern or Journey, then a new round.</li></ol>
-<p><b>Goal:</b> hold the most <b>Influence</b> when the last round ends. Ties go to the Favour holder.</p>
-<p>The guided first game walks you through this once. Underlined words in the game can be tapped for their meaning.</p></div>
-<details><summary>Glossary: every word in the game</summary><dl>${['lore','active','govern','journey','pledges','tactic'].map(k=>GLOSS.find(g=>g[0]===k)).concat(GLOSS.filter(g=>!['lore','active','govern','journey','pledges','tactic'].includes(g[0]))).filter(Boolean).map(g=>'<dt>'+g[2]+'</dt><dd>'+g[3]+'</dd>').join('')}</dl></details>
-<details><summary>The full rules</summary>
-<h3>The goal</h3><p>You lead one of four factions competing for the throne. The game lasts a fixed number of rounds (4, 5 or 6). When the last round ends, the player with the most <b>Influence</b> wins. Ties go to whoever holds the Kingdom's Favour, then to the better place on the Order Track.</p>
-<h3>How a round goes</h3><ol class="rl">
-<li><b>Start of the year.</b> Everyone refills their hand to their hand size. Players are ranked by Influence: the leader acts first.</li>
-<li><b>Bids.</b> Everyone secretly picks one card as a bid. Its printed Strength is the bid. Highest first, each player may take a Kingdom Card from the Great Road, steal one from a rival whose occupying card is strictly weaker than their bid, or take their bid card back. A Kingdom Card you take sits on your board (at most two) with your bid card tucked under it.</li>
-<li><b>Heralds.</b> In turn order each player puts their one Herald on any location. It is public, so it can be a bluff.</li>
-<li><b>Face-down cards.</b> Everyone secretly plays one card next to each of the three regions. With fewer than three cards you place them all before the others.</li>
-<li><b>Spring actions.</b> In turn order you may use Spring abilities. The universal one is sending Supporters from your board to a region: each adds 1 Strength in the first clash you fight there.</li>
-<li><b>Summer: the clashes.</b> The player in last place sets the order of the three regions. For each region: flip the cards, use Day abilities in turn order (Ambush adds a face-down card from your hand, Retreat pulls cards back, Flank moves a card to another unresolved region), then Night effects (Deadly eliminates every opposing active card; an eliminated card goes to the shared Lost Pile unless it is Resilient or Invulnerable). Add up Strength: cards plus Supporters plus bonuses. Highest total wins. A tie lets the tied players each play one more card face-down or pass; if nobody plays, nobody wins.</li>
-<li><b>Winning a clash.</b> The winner picks one of the region's two locations and gains its Influence and its bonus effect. If their Herald is on that location they also gain 1 Influence and steal 1 from every rival Herald standing there.</li>
-<li><b>Autumn.</b> Once each you may <b>Govern</b> (move a hand card that has votes into one of three Councils) and <b>Journey</b> (send a hand card that shows Lore away, gain that much Lore, and spend Lore on your faction's Site of Power cards). Other Autumn abilities such as Rally and Deploy also work now.</li>
-<li><b>Winter.</b> Heralds go home. Supporters on the map go to the Lost Pile. Every active card goes to its owner's discard pile, except cards that carry Influence tokens, which lose one token and stay.</li>
-</ol>
-<h3>Locations</h3><ul><li><b>Bell Tower</b> +1 and Govern with a card from hand or the table (every other card in that Council is discarded).</li><li><b>Standing Stones</b> +1 and Journey with a card from hand or the table.</li><li><b>Market Cross</b> +1 and claim the Kingdom's Favour.</li><li><b>Broken Shield</b> +2, nothing else.</li><li><b>Wishing Well</b> +1 and put up to three cards at the bottom of your deck.</li><li><b>Ash Heap</b> +1, reshuffle your discard pile and draw up to three from it.</li></ul>
-<h3>Councils</h3><p>Cards with votes go into Councils. <b>Purse</b>: when you claim a Herald reward you may cash in your cards there for 1 Influence per vote. <b>Veil</b>: in Autumn spread markers on locations; four on one location claim its bonus effect. <b>Bond</b>: in Autumn bring Supporters back from the map or the Lost Pile, one per vote, and one more if you have the most votes there.</p>
-<h3>Empty deck</h3><p>If you must draw and your deck is empty, your discard pile becomes your new deck and your hand size drops by one (never below 3, never above 8). A short game of 4 or 5 rounds usually hits this around round 3.</p>
-<h3>The Kingdom's Favour</h3><p>A disc with three uses. Claim it at the Market Cross. While you hold it you may use your faction's Favour action; each use spends one of three charges.</p>
-<h3>Reading your cards</h3><p>Top left: Strength. Top right: the Lore cost (Site of Power cards only). Bottom line: votes and lore. Invulnerable cards cannot be eliminated, Resilient cards go to the discard instead of the Lost Pile, Pathfinder cards go to the discard when used for a Journey.</p>
-<h3>What is ours</h3><p>Every location, Council, faction card and road card has the published function and numbers. The names, sentences and pictures are our own. Our reading where nothing is public: a starting hand of 6, what the trait icons mean, and that Reed Ambush counts as a steal. There is no solo mode and no advanced setup.</p>
-<h3>On this screen</h3><p>Tap a location or a region's card slots for details; tap a Council or the Favour chip for the Great Road and Councils. Tap a card in your hand for a large view and its actions. The dots in the top bar show the seven steps of a round. The gold button at the bottom of the panel is the suggestion of a strong computer player, and the line above it says why.</p>
-</details>
-
-</div>`;
 function noLessons(){try{GXST.close()}catch(e){}}   // the open lesson list must not lie over the next screen
 function setupDrawers(){
-  GX.drawer('rulesd','How to play',(()=>{const d=document.createElement('div');d.innerHTML=RULES_HTML();return d})(),true);
   GX.drawer('logd','Log',(()=>{const d=document.createElement('div');d.id='logbody';return d})());
   GX.drawer('boardd','My board and piles',(()=>{const d=document.createElement('div');d.id='boardbody';return d})());
   GX.drawer('musd','Music',(()=>{const d=document.createElement('div');d.id='musbody';return d})());

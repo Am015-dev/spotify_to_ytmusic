@@ -67,7 +67,7 @@ function strip(seat) {
   var sc = swScore(G, seat), w = (UI.peek >= 0 ? UI.peek : swWho(G)) === seat && !G.over;
   return h('span.pstrip' + (w ? '.turn' : ''), { tabindex: '0', role: 'group', 'data-a': 'strip', 'data-seat': seat, title: 'If it ended now: ' + sc.total + ' points', 'aria-label': nameOf(seat) + ': ' + G.btn[seat] + ' buttons, income ' + G.inc[seat] + ', score ' + sc.total + '. Tap for their quilt.' },
     h('span.dot', { style: 'background:' + (seat === 0 ? 'var(--me)' : 'var(--opp)') }), thumb(seat), h('b', nameOf(seat)), /* W484: no running score on the plate (it read -157 at the start); the score is in the result and the score drawer */
-    h('span.st', h('span.bt', { html: btnIc() + '<span class="nb" data-seat="' + seat + '">' + G.btn[seat] + '</span>', title: 'Buttons: ' + G.btn[seat] }), h('span.bt.incm', { html: '+' + G.inc[seat], title: 'Buttons earned each time a gold spot is passed' }), h('span.bt.emp', { title: 'Empty squares: ' + sc.empty + ' (-2 each)', html: ('<svg class="ic torn" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg>') + sc.empty }), G.bonus === seat ? h('span.bt.bon', { html: bonusIc() + '+7', title: '7x7 bonus' }) : null));
+    h('span.st', h('span.bt', { html: btnIc() + '<span class="nb" data-seat="' + seat + '">' + G.btn[seat] + '</span>', title: 'Buttons: ' + G.btn[seat] }), h('span.bt.incm', { html: '+' + G.inc[seat], title: 'Buttons earned each time a gold spot is passed' }), h('span.bt.emp', { title: 'Empty squares: ' + sc.empty + ' (-2 each)', html: ('<svg class="ic torn" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg>') + sc.empty }), G.bonus === seat ? h('span.bt.bon', { html: bonusIc() + '+' + SW.BONUS_PTS, title: SW.BONUS_SIZE + 'x' + SW.BONUS_SIZE + ' bonus' }) : null));
 }
 // ---------- track
 function trackCols() { return UI.wide ? 9 : 18; }
@@ -85,7 +85,7 @@ function trackSheet() { // R16: tap the track for a big, readable sheet: every s
     [0, 1].forEach(function (s) { if (G.pos[s] === i) cl.appendChild(h('i.tsk.' + (s ? 'opp' : 'me') + (s === nx ? '.nx' : ''), { title: nameOf(s) })); }); g.appendChild(cl); }
   var who = function (s) { return h('span.tsw', h('i.tsk.' + (s ? 'opp' : 'me') + (s === nx ? '.nx' : '')), h('b', nameOf(s)), ' ' + G.pos[s] + ' of ' + SW.TRACK); };
   var card = h('div.card.tscard', h('h2', 'Time track'), h('p.tsnext', G.over ? 'Both quilters reached the end.' : nx < 0 ? '' : (nameOf(nx) === 'You' ? 'You move next' : nameOf(nx) + ' moves next') + ': furthest back plays.'), h('div.tsrow', who(0), who(1)), g,
-    h('p.tsleg', { html: 'Pass ' + btnIc() + ' = income. Pass ' + leaIc() + ' leather = free 1\u00D71. Both at 53 = game over.' }), h('button.btn.go', { type: 'button', 'data-a': 'trclose' }, 'Back to the quilt'));
+    h('p.tsleg', { html: 'Pass ' + btnIc() + ' = income. Pass ' + leaIc() + ' leather = free 1\u00D71. Both at ' + SW.TRACK + ' = game over.' }), h('button.btn.go', { type: 'button', 'data-a': 'trclose' }, 'Back to the quilt'));
   var ov = h('div#trsheet.ov', { role: 'dialog', 'aria-label': 'Time track, zoomed' }, card); ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); }); document.body.appendChild(ov);
 }
 function renderTrack() {
@@ -94,13 +94,13 @@ function renderTrack() {
   var cols = ph ? 10 : trackCols(), rows = ph ? 1 : Math.ceil(54 / cols), t = $('#track'); if (!t) { t = h('div#track', { role: 'button', tabindex: '0', 'aria-label': 'Time track: tap to enlarge', 'data-a': 'trhelp' }); }
   t.innerHTML = ''; t.style.gridTemplateColumns = ph ? 'repeat(10,minmax(0,1fr))' : 'repeat(' + cols + ',1fr)'; t.style.gridTemplateRows = ph ? 'auto' : 'repeat(' + rows + ',auto)';
   for (var i = first; i <= last; i++) { var rc = ph ? [0, i - first] : trackPos(i), cell = h('div.tc'); cell.dataset.i = i; cell.style.gridRow = rc[0] + 1; cell.style.gridColumn = rc[1] + 1;
-    if (SW.BTN_SPOTS.indexOf(i) >= 0) { cell.classList.add('bspot'); cell.innerHTML = btnIc(); } else if (SW.LEATHER_SPOTS.indexOf(i) >= 0) { cell.classList.add('lspot'); var taken = G.leather[SW.LEATHER_SPOTS.indexOf(i)] !== null; cell.innerHTML = taken ? '<span style="opacity:.45">&#10003;</span>' : leaIc(); if (!taken && artBg(cell, 'patch-leather')) cell.style.backgroundSize = 'cover'; } else if (i === 0) cell.classList.add('tstart'); else if (i === 53) { cell.classList.add('tend'); var bi = artImg('icon-bonus', 'ic'); if (bi) { bi.alt = '7x7 bonus'; cell.appendChild(bi); cell.classList.add('hasimg'); } }
+    if (SW.BTN_SPOTS.indexOf(i) >= 0) { cell.classList.add('bspot'); cell.innerHTML = btnIc(); } else if (SW.LEATHER_SPOTS.indexOf(i) >= 0) { cell.classList.add('lspot'); var taken = G.leather[SW.LEATHER_SPOTS.indexOf(i)] !== null; cell.innerHTML = taken ? '<span style="opacity:.45">&#10003;</span>' : leaIc(); if (!taken && artBg(cell, 'patch-leather')) cell.style.backgroundSize = 'cover'; } else if (i === 0) cell.classList.add('tstart'); else if (i === SW.TRACK) { cell.classList.add('tend'); var bi = artImg('icon-bonus', 'ic'); if (bi) { bi.alt = '7x7 bonus'; cell.appendChild(bi); cell.classList.add('hasimg'); } }
     if (i === SW.TRACK && !cell.querySelector('.bfin')) { var bi2 = artImg('icon-bonus', 'ic bfin'); if (bi2) { bi2.alt = 'Finish: 7x7 bonus is judged here'; cell.appendChild(bi2); } }
     if (ph && i !== G.pos[0] && i !== G.pos[1]) cell.insertBefore(h('span.sn', String(i)), cell.firstChild); /* phone: every free space shows its number; a token would cover it */
     if (rc[0] % 2) cell.classList.add('trv'); if (i < Math.min(G.pos[0], G.pos[1])) cell.classList.add('past'); t.appendChild(cell); }
   artBg(t, 'track-frame'); t.style.backgroundSize = 'cover';
   [1, 0].forEach(function (s) { var k = h('div.tk.' + (s === 0 ? 'me' : 'opp'), { 'data-seat': s, title: nameOf(s) + ' at ' + G.pos[s] }, h('span.tkn', trPhone() ? (swWho(G) === s && !G.over ? '\u25B6 ' : '') + nameOf(s) : nameOf(s) + ' ' + G.pos[s] + '/' + SW.TRACK)); if (artHas(s === 0 ? 'token-me' : 'token-opp')) { artBg(k, s === 0 ? 'token-me' : 'token-opp'); k.style.backgroundSize = 'contain'; k.style.border = '0'; k.style.boxShadow = 'none'; } t.appendChild(k); });
-  t.setAttribute('aria-label', 'Time track. ' + nameOf(0) + ' at ' + G.pos[0] + ' of 53, ' + nameOf(1) + ' at ' + G.pos[1] + '.'); if (FAB) FAB.track(t);
+  t.setAttribute('aria-label', 'Time track. ' + nameOf(0) + ' at ' + G.pos[0] + ' of ' + SW.TRACK + ', ' + nameOf(1) + ' at ' + G.pos[1] + '.'); if (FAB) FAB.track(t);
   return t;
 }
 function placeTokens() { var t = $('#track'); if (!t) return; var top = G.stamp[0] > G.stamp[1] ? 0 : 1, last = UI.tokPos || G.pos.slice(); UI.tokPos = G.pos.slice();
@@ -140,7 +140,7 @@ function render(fit) {
     var nc = UI.cs + Math.floor((Math.min(bdE.clientHeight, $('#board').clientHeight - 4) - low - 6) / 9); if (low && nc !== UI.cs) { UI.csFit = Math.max(innerHeight < 520 ? 13 : 18, nc); UI.newCells = svNew; return render(true); } } catch (e) { } }
   drawGhost();
   var bp = $('#barprompt'); if (bp) bp.textContent = G.over ? 'Game over' : UI.peek >= 0 ? nameOf(UI.peek) + ' is stitching' : (isHuman(swWho(G)) ? (UI.mode === 'hot' ? nameOf(swWho(G)) + ' to play' : 'Your turn') : nameOf(swWho(G)) + ' is stitching');
-  var gl = $('#goalline'); if (gl) { gl.hidden = !UI.camp || (UI.camp.goal.type === 'win' && !UI.camp.twist); /* a plain win needs no line: the quilt gets the room */ if (UI.camp) gl.textContent = 'Goal: ' + UI.camp.goal.text + (UI.camp.twist ? ' \u00B7 ' + UI.camp.twist.text : ''); }
+  var gl = $('#goalline'); if (gl) { gl.hidden = !UI.camp || !UI.camp.goal.text; /* a stop without a rule has no line: the quilt gets the room */ if (UI.camp && UI.camp.goal.text) gl.textContent = UI.camp.goal.text; }
   try { if (typeof coachRender === 'function') coachRender(); } catch (e) { }
   try { if (typeof hlpRefresh === 'function') hlpRefresh(); } catch (e) { }
   try { if (typeof T2 !== 'undefined' && T2) t2Show(); } catch (e) { }   // W491 fix: the tutorial highlight survives every redraw (no unlit gap)
@@ -155,7 +155,7 @@ function offerFacts(p) { return '<span class="of oc" title="Price: ' + p.cost + 
 UI.hints = (function () { try { return localStorage.getItem('sw_hints') === '1'; } catch (e) { return false; } })();
 function hintsOn() { return !!(UI.hints || UI.coach); }
 function spotsAhead(pos) { return SW.BTN_SPOTS.filter(function (b) { return b > pos; }).length; }
-function patchValue(seat, pid) { var p = PATCHES[pid], np = Math.min(SW.TRACK, G.pos[seat] + p.time), sp = spotsAhead(np); return { sq: p.n, pts: p.n * 2, cost: p.cost, inc: p.inc, spots: sp, incv: p.inc * sp, net: p.n * 2 - p.cost + p.inc * sp }; }
+function patchValue(seat, pid) { var p = swPriced(G, seat, PATCHES[pid]), np = Math.min(SW.TRACK, G.pos[seat] + p.time), sp = spotsAhead(np); return { sq: p.n, pts: p.n * 2, cost: p.cost, inc: p.inc, spots: sp, incv: p.inc * sp, net: p.n * 2 - p.cost + p.inc * sp }; }
 function advValue(seat) { return swAdvSteps(G, seat); }
 function best7(board, extra) { // most squares filled in any 7x7 block (extra = cells of the ghost)
   var f = board.map(function (v) { return v !== -1; }); (extra || []).forEach(function (i) { f[i] = true; }); var best = 0;
@@ -174,7 +174,7 @@ function turnTracker(s) { // whose turn and why (the token further back moves), 
   return 'Level: ' + (me ? 'you' : nameOf(s)) + ' landed on top, so ' + (me ? 'you go' : 'goes') + ' next'; }
 function rateMove(m) { // compare the human's move with the best value on offer (the solver's yardstick)
   var s = swWho(G), off = swOffer(G), opts = [];
-  off.forEach(function (pid, k) { var p = PATCHES[pid]; if (G.btn[s] >= p.cost && swPlacements(G.board[s], p).length) opts.push({ k: k, name: p.name, v: patchValue(s, pid).net }); });
+  off.forEach(function (pid, k) { var p = swPriced(G, s, PATCHES[pid]); if (G.btn[s] >= p.cost && swPlacements(G.board[s], p).length) opts.push({ k: k, name: p.name, v: patchValue(s, pid).net }); });
   opts.push({ k: -1, name: 'Advance', v: advValue(s) }); var best = opts.reduce(function (a, b) { return b.v > a.v ? b : a; });
   var mine = m.t === 'adv' ? opts[opts.length - 1] : opts.filter(function (o) { return o.k === m.k; })[0]; if (!mine) return '';
   var d = best.v - mine.v, verdict = d <= 1 ? 'good' : d <= 4 ? 'okay' : 'poor';
@@ -183,7 +183,7 @@ function renderDock() {
   var s = UI.peek >= 0 ? UI.peek : swWho(G), hum = !G.over && isHuman(s) && !(UI.peek >= 0), off = swOffer(G), box = $('#offers'), oh = box.offsetHeight, pr = $('#prompt'), ac = $('#acts'), dt = $('#detail'), dh = $('.gx-dt');
   box.innerHTML = ''; box.style.height = box.style.boxSizing = ''; ac.innerHTML = ''; dt.innerHTML = ''; swComp(false); box.classList.toggle('placing', !UI.wide && UI.sel >= 0 && hum); pr.classList.toggle('rv-cap', !G.over && !hum && UI.mode !== 'hot');
   off.forEach(function (pid, k) {
-    var p = PATCHES[pid], aff = hum && !G.pend && G.btn[s] >= p.cost, fits = hum && !G.pend && swPlacements(G.board[s], p).length > 0, why = !hum ? '' : G.pend ? '' : !fits ? 'no room' : !aff ? 'need ' + (p.cost - G.btn[s]) + ' more' : '';
+    var p = swPriced(G, s, PATCHES[pid]), aff = hum && !G.pend && G.btn[s] >= p.cost, fits = hum && !G.pend && swPlacements(G.board[s], p).length > 0, why = !hum ? '' : G.pend ? '' : !fits ? 'no room' : !aff ? 'need ' + (p.cost - G.btn[s]) + ' more' : '';
     var can = hum && !G.pend && aff && fits, val = hintsOn() && hum && !G.pend && aff && fits ? patchValue(s, pid).net : null;
     var b = h('button.offer' + (UI.sel === k ? '.sel' : '') + (hum && !G.pend && (!aff || !fits) ? '.no.cant' : '') + (!hum ? '.no' : '') + (can && UI.sel < 0 && (!T2 || t2OfferOk(k)) ? '.can' : '') + (UI.sel >= 0 && UI.sel !== k ? '.dim' : ''), { type: 'button', 'data-a': 'offer', 'data-k': k, 'data-why': why, 'aria-disabled': hum && !G.pend && (!aff || !fits) ? 'true' : null, 'aria-label': p.name + ': cost ' + p.cost + ' buttons, time ' + p.time + ', earns ' + p.inc + ' per button spot, ' + p.n + ' squares' });
     if (artHas('ui-offer-card')) { artBg(b, 'ui-offer-card'); b.style.backgroundImage = 'linear-gradient(#fffaf0e6,#fffaf0e6),' + b.style.backgroundImage; b.style.backgroundSize = 'cover'; }
@@ -202,7 +202,7 @@ function renderDock() {
     pr.textContent = hintsOn() ? (ok ? 'Sew it on: ' : 'Drag it onto your quilt: ') + 'worth ' + sgn(pv.net) : placeLine(ok);
     dt.innerHTML = '<b>' + sgn(pv.pts) + '</b> for ' + pv.sq + ' squares \u00B7 <b>\u2212' + pv.cost + '</b> cost \u00B7 <b>+' + pv.incv + '</b> income \u00B7 time ' + p.time; if ((!UI.wide && UI.camp) || !hintsOn()) dt.innerHTML = '';
     ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'rot', 'aria-label': 'Rotate' }, h('span', { html: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg>' }), 'Rotate'));
-    ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'flip', 'aria-label': 'Flip' }, h('span', { html: '<svg viewBox="0 0 24 24"><path d="M12 3v18M8 7L3 12l5 5zM16 7l5 5-5 5z"/></svg>' }), 'Flip'));
+    if (!(G.rule && G.rule.noflip)) ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'flip', 'aria-label': 'Flip' }, h('span', { html: '<svg viewBox="0 0 24 24"><path d="M12 3v18M8 7L3 12l5 5zM16 7l5 5-5 5z"/></svg>' }), 'Flip'));
     ac.appendChild(h('button.btn.go.grow', { type: 'button', 'data-a': 'sew', disabled: ok ? null : 'disabled' }, 'Sew it on'));
     ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'cancel', 'aria-label': 'Cancel' }, 'Cancel'));
     if (UI.hints && !UI.coach && !T2) ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'spot' }, 'Show a good spot'));
