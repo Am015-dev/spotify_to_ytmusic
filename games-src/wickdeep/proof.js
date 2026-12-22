@@ -7,7 +7,8 @@ const SECS = +process.argv[2] || 185, OUT = process.argv[3] || path.join(__dirna
   const tmp = path.join(OUT, '.vid'); fs.mkdirSync(tmp, { recursive: true });
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, recordVideo: { dir: tmp, size: { width: 375, height: 667 } } });
-  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const p = await ctx.newPage(); await p.addInitScript(() => localStorage.setItem('wickdeep-rival', 'run'));   // bots do not tap through the monsters' turn
+   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const t0 = Date.now(), left = () => SECS * 1000 - (Date.now() - t0);
   const shots = { select: 0, attack: 0, monster: 0, camp: 0 };
   const shot = async (k) => { if (!shots[k]) { shots[k] = 1; await p.screenshot({ path: path.join(OUT, 'shot-' + k + '.png') }); } };

@@ -5,7 +5,8 @@ const OUT = path.join(__dirname, 'proof/art2'); fs.mkdirSync(OUT, { recursive: t
   const b = await chromium.launch(); const errs = [];
   for (const [tag, vp, mob] of [['phone', { width: 402, height: 874 }, true], ['pc', { width: 1366, height: 768 }, false]]) {
     const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, hasTouch: mob, isMobile: mob });
-    const p = await ctx.newPage();
+    const p = await ctx.newPage(); await p.addInitScript(() => localStorage.setItem('wickdeep-rival', 'run'));   // bots do not tap through the monsters' turn
+    
     p.on('pageerror', e => errs.push(tag + ' PAGEERROR ' + e.message)); p.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(tag + ' ' + m.text()); });
     await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html')); await p.waitForTimeout(700); await p.evaluate(() => [].slice.call(document.querySelectorAll('button')).filter(b => /^skip$/i.test(b.textContent.trim())).forEach(b => b.click())); await p.waitForTimeout(300);
     const shot = async n => { await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/${tag}-${n}.png` }); };
