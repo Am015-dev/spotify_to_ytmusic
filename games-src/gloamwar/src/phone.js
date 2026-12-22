@@ -25,12 +25,12 @@ PH.view = function () {   // the part of the map nothing covers
   var t = Math.max(0, top.getBoundingClientRect().bottom), r = side ? s.left : W, b = side ? H : Math.max(t + 120, s.top);
   return { l: 0, t: t, r: r, b: b, w: r, h: b - t, cx: r / 2, cy: (t + b) / 2 };
 };
-PH.minK = function () { var V = PH.view(); return Math.max(V.w / MAPW, PH.wide() ? 0 : V.h * .6 / MAPH); };   // zoomed right out the land still spans the screen
+PH.minK = function () { var V = PH.view(); return PH.wide() ? Math.min(V.w / MAPW, V.h / MAPH) : Math.max(V.w / MAPW, V.h * .6 / MAPH); };   // computer: the whole map fits; phone: the land spans the screen
 PH.clamp = function (c) {
   var V = PH.view(), mw = MAPW * c.k, mh = MAPH * c.k;
   c.tx = mw <= V.w ? V.cx - mw / 2 : Math.min(V.l, Math.max(V.r - mw, c.tx)); c.ty = mh <= V.h ? V.t : Math.min(V.t, Math.max(V.b - mh, c.ty)); return c;
 };
-PH.read = function () { return Math.max(96 / PH.avg(), PH.wide() ? PH.minK() * 1.35 : 0); };   // the zoom where a region is about two fingers wide
+PH.read = function () { return PH.wide() ? PH.minK() : 96 / PH.avg(); };   // the zoom where a region is about two fingers wide (computer: the whole map, it never moves by itself)
 PH.cam = function (rids, share, kMin, kMax) {   // kMin >= the zoom where the map spans the view
   rids = (rids || []).filter(function (r) { return REG[r]; }); if (!rids.length) return null;
   var V = PH.view(), u = PH.box(rids), k = Math.max(kMin, Math.min(kMax, V.w * share / (u.r - u.l), V.h * share / (u.b - u.t)));
@@ -38,7 +38,7 @@ PH.cam = function (rids, share, kMin, kMax) {   // kMin >= the zoom where the ma
   return PH.clamp({ k: k, tx: V.cx - (u.l + u.r) / 2 * k, ty: V.cy + up - (u.t + u.b) / 2 * k });
 };
 PH.look = function (rids, share) {
-  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() * 1.1 : PH.read() * 1.25); if (!cam) return;
+  var cam = PH.cam(rids, share || .7, Math.max(PH.minK(), PH.read() * .62), PH.wide() ? PH.minK() : PH.read() * 1.25); if (!cam) return;
   DIR.closeDecide(); DIR.glide(cam, 380, 'look', function () { DIR.openDecide(); }); PH.mark(PH.marked);   // the outline and name are sized for the zoom it lands on
 };
 PH.follow = function () {   // a new question or a new choice: the map goes to where it happens (once; after that the player may drag it away)
@@ -198,7 +198,7 @@ PH.mini = function () {   // where am I on the board? the whole map in the corne
   if (e._k !== key) { e._k = key; var p = TB.coPos(G); e.innerHTML = '<svg viewBox="0 0 1000 1400" aria-hidden="true"><path d="' + own.N + '" fill="#c9bb8e"/><path d="' + own.D + '" fill="#3f69b0"/><path d="' + own.G + '" fill="#a83a30"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="46" fill="#ffd24a" stroke="#1b130c" stroke-width="16"/><rect id="phVw" fill="none" stroke="#fff" stroke-width="26"/></svg>'; }
   PH.frame();
 };
-PH.frame = function () { var q = document.getElementById('phVw'); if (!q || !PH.on) return; var V = PH.view(), a = Math.max(13, (V.l - MV.tx) / MV.k), b = Math.max(13, (V.t - MV.ty) / MV.k); q.setAttribute('x', a); q.setAttribute('y', b); q.setAttribute('width', Math.max(0, Math.min(987, (V.r - MV.tx) / MV.k) - a)); q.setAttribute('height', Math.max(0, Math.min(1387, (V.b - MV.ty) / MV.k) - b)); };
+PH.frame = function () { var q = document.getElementById('phVw'); if (!q || !PH.on) return; document.getElementById('phMini').classList.toggle('whole', PH.wide() && MV.k < PH.minK() * 1.05); var V = PH.view(), a = Math.max(13, (V.l - MV.tx) / MV.k), b = Math.max(13, (V.t - MV.ty) / MV.k); q.setAttribute('x', a); q.setAttribute('y', b); q.setAttribute('width', Math.max(0, Math.min(987, (V.r - MV.tx) / MV.k) - a)); q.setAttribute('height', Math.max(0, Math.min(1387, (V.b - MV.ty) / MV.k) - b)); };
 PH.shot = function () {   // the rival's move in the sheet: the die it spends, and the card it plays with its words
   var s = DIR.cur, sh = document.getElementById('phSheet'); if (!sh) return; var e = T2.el('phShot', 'div', sh), h = ''; if (s && s.card && CARD[s.card]) { var c = CARD[s.card], img = window.CARDART && CARDART[s.card] && CARDIMG[CARDART[s.card]]; h = (img ? '<i class="phart" style="background-image:url(' + img + ')"></i>' : '') + '<p>' + T2.esc(c.text) + '</p>'; }
   if (s && s.die) h = '<span class="phdie">' + T2.dieHtml(s.die, s.side === T2.me() ? '' : 'r', '', 26) + '<em>' + T2.esc(DICE.word(s.die)) + '</em></span>' + h;

@@ -589,24 +589,11 @@ T2.guideZoom = function () {
   if (sm) sm.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); T2.showMe = Date.now() + 7000; render(); T2.later(7100); };
   if (fr) fr.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); try { GXH.rules(phaseId() || undefined); } catch (x) { try { helpMenu(); } catch (y) { } } };
 };
-T2.wide3 = function () { return !(window.PH && PH.on) && window.matchMedia('(min-width: 1400px) and (min-aspect-ratio: 3/2)').matches; };   // wide PC: info column left of the board (tab2.css round 3)
-T2.evsHtml = function (n) {   // wide dock (UI-BAR 6): the last 3 events under the dice tray; phones have no dock, so nothing there
-  if (window.PH && PH.on || !window.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches || !G || G.win || (!n && T2.wide3())) return '';
-  var l = G.log.filter(function (e) { return e && e.x; }).slice(-(n || 3)).reverse();
-  return '<div id="t2evs" aria-label="Last events"><b>Last events</b>' + (l.length ? l.map(function (e) { return '<p>' + T2.esc(String(e.x).replace(/<[^>]*>/g, '')) + '</p>'; }).join('') : '<p class="none">Nothing yet: your turn starts the story.</p>') + '</div>';
-};
-T2.side = function () {   // wide PC: the left column holds the story so far and what your dice faces do
-  var app = document.getElementById('app'); if (!app) return; var el = T2.el('gwSide', 'div', app); el.setAttribute('data-tbl-chrome', '1');
-  if (!T2.wide3() || !T2.active() || !G || G.win) { el.hidden = true; return; }
-  var more = !!T2.logMore;   // UI-BAR 6: the last 3 events; 'more' opens the long log
-  el.innerHTML = T2.evsHtml(more ? 14 : 3).replace('id="t2evs"', 'class="gwev"').replace(/<\/div>$/, '<button type="button" class="gwmore">' + (more ? 'less' : 'more') + '</button></div>') + (window.TW && TW.facesHtml ? TW.facesHtml() : ''); el.hidden = false;
-  var mb = el.querySelector('.gwmore'); if (mb) mb.onclick = function () { T2.logMore = !T2.logMore; T2.side(); };
-};
 T2.paint = function () {
   if (!T2.build()) return;
   T2.tg = T2.targets(); T2.bestM = T2.best(); T2.bestTarget = T2.mapBest(T2.bestM); if (T2.fateOk() && T2.sel < 0 && !T2.from) T2.bestTarget = 'fate'; else if (!T2.okBest(T2.bestTarget)) T2.bestTarget = T2.anyTarget(); if (T2.sel >= 0 && T2.bestTarget === 'dish') { var at = T2.anyTarget(); if (at && at !== 'dish') T2.bestTarget = at; }   /* a lifted die points at a real use before the dish */ if (T2.split && T2.split.length) T2.bestTarget = 'split'; T2.track(); T2.say = T2.caption();
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
-  document.getElementById('t2tray').innerHTML = T2.trayHtml() + T2.evsHtml(); T2.side(); var tw = document.getElementById('t2turnw'); if (tw) tw.innerHTML = T2.turnHtml();
+  document.getElementById('t2tray').innerHTML = T2.trayHtml(); var tw = document.getElementById('t2turnw'); if (tw) tw.innerHTML = T2.turnHtml();
   var phI = T2.phase().i; if (phI === 0 && T2.recovTurn !== G.turn) { T2.recovTurn = G.turn; var dd = document.querySelector('#t2tray .t2dice'); if (dd) dd.classList.add('recov'); document.querySelectorAll('#t2tray .t2hand .t2card').forEach(function (c, k, all) { if (k >= all.length - 2) c.classList.add('drawn'); }); T2.sfx('rattle'); }   // recover: the dice fly back to the tray
   T2.board(); T2.battle(); T2.wireDom(); T2.camGuard(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));

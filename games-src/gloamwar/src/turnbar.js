@@ -95,7 +95,6 @@ TW.paint = function () {
   var lg = TW.wide() ? TW.log() : [];
   if (lg.length) h += '<p class="twh">' + T2.rival() + ' last did</p><ol class="twl">' + lg.map(function (t) { return '<li>' + T2.esc(t) + '</li>'; }).join('') + '</ol>';
   if (TW.wide()) h += TW.howHtml(false);   // critic 7: collapsed in every state
-  if (h && TW.wide() && !T2.wide3()) h += TW.facesHtml();   // G3: what each of your die faces does fills the column's free bottom (wide PC: the left column, T2.side)
   el.innerHTML = h; el.hidden = !h;
   if (!TW.wide()) { var bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(); el.style.bottom = r ? Math.max(0, innerHeight - r.bottom) + 'px' : ''; el.style.top = '';
     var eh = el.hidden ? 0 : el.offsetHeight; if (Math.abs(eh - (TW.lastH || 0)) > 8) { TW.lastH = eh; try { if (!T2.userCam || Date.now() - T2.userCam > 20000) T2.fitAll(); } catch (e) { } } }   // critic 7: the taller two-row strip never covers the map's foot
