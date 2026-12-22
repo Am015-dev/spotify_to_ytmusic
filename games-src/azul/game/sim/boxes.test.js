@@ -76,3 +76,62 @@ test('G5 glass: a prism from an all-prism rack on a printed space counts as its 
 test('G6 glass with the odd kiln box: a chip on a printed space gives four times the points',()=>{const g=start({kilns:'odd',glass:'x2'}),p=g.pl[0];p.lines[0]=give(g,3,1);close(g);
   assert.ok(e.validMoves(0).some(m=>m.c===3&&m.x2===1));assert.ok(e.performMove({act:'wall',r:0,c:3,x2:1}).success);assert.equal(p.st.place,4);assert.equal(p.wall[0][3],3);assert.equal(p.chip,3);ok()});
 test('G7 40 computer games on glass boards: both sides, 2 to 4 players, prism on in half',()=>{for(let i=0;i<40;i++)play({glass:i%2?'x2':'bonus',prism:i%4<2},2+i%3,200+i)});
+// expansion x4: gold kilns (kinds in G.fk: extra, pull0-4, keep, share, spare)
+const KINDS=['extra','pull0','pull1','pull2','pull3','pull4','keep','share','spare'];
+test('K1 gold kilns: 5, 7, 9 kilns with exactly np kinds, each at most once, in rounds 1 and 2',()=>{for(const np of [2,3,4]){const g=start({kilns:'gold'},np);
+  for(let round=1;round<=2;round++){if(round===2)while(g.round<2&&!g.over)assert.ok(e.performMove(e.aiMove()).success);
+    const on=g.fk.filter(k=>k!=null);assert.equal(g.fk.length,2*np+1);assert.equal(on.length,np,'np='+np+' round '+round);assert.equal(new Set(on).size,np);for(const k of on)assert.ok(KINDS.includes(k),k);ok()}}});
+test('K2 gold kilns: extra kiln +1 tile, pull kilns take colour k from both neighbours, the rest 4; all tiles still count right',()=>{
+  for(let s=1;s<=60;s++){const np=2+s%3,g=start({kilns:'gold'},np,s);const pool=all(g).flatMap(z=>z.splice(0));g.ctr=[];g.lid=[];g.fac=[];g.bag=pool.slice();
+    e.newRound();const n=g.fac.length,fk=g.fk,draws=pool.slice().reverse();let di=0;const want=[],got=Array(n).fill(0),taken=Array(n).fill(0);
+    for(let f=0;f<n;f++){const a=[];for(let k=0;k<4;k++)a.push(draws[di++]);want.push(a)}
+    fk.forEach((k,i)=>{if(k==='extra')want[i].push(draws[di++])});
+    fk.forEach((k,i)=>{if(!k||k.slice(0,4)!=='pull')return;const c=+k.slice(4);for(const j of [(i+n-1)%n,(i+1)%n]){const x=want[j].indexOf(c);if(x>=0){want[j].splice(x,1);want[i].push(c);taken[j]++;got[i]++}}});
+    assert.deepEqual(g.fac,want,'seed '+s);
+    fk.forEach((k,i)=>{if(k==='extra')assert.equal(g.fac[i].length,5-taken[i],'extra kiln seed '+s);else if(k&&k.slice(0,4)==='pull')assert.equal(g.fac[i].length,4+got[i]-taken[i]);else assert.equal(g.fac[i].length,4-taken[i])});
+    assert.equal(g.fac.flat().length+g.bag.length,pool.length);ok()}});
+test('K3 gold kilns: keep leaves its left-overs and passes the turn; share waits and sends each colour to a neighbour (as O2, O3)',()=>{
+  const g=start({kilns:'gold'});g.fk=g.fk.map((_,i)=>i===0?'keep':null);kiln(g,0,[0,0,1,2]);g.ctr=[];assert.ok(take(0,0,4));assert.deepEqual(g.fac[0],[1,2]);assert.deepEqual(g.ctr,[]);assert.equal(g.cur,1);ok();
+  const h=start({kilns:'gold'});h.fk=h.fk.map((_,i)=>i===0?'share':null);kiln(h,0,[0,1,1,2]);h.ctr=[];assert.ok(take(0,0,4));assert.equal(h.cur,0);assert.deepEqual(e.validMoves(0).map(m=>[m.c,m.to]),[[1,4],[1,1]]);
+  assert.ok(e.performMove({act:'share',c:1,to:4}).success);assert.ok(e.performMove({act:'share',c:2,to:1}).success);assert.deepEqual(sorted(h.fac[4]),[1,1]);assert.deepEqual(h.fac[1],[2]);assert.equal(h.go,undefined);assert.equal(h.cur,1);ok()});
+test('K4 spare kiln: blue onto rack 1: one on the rack, one on the spare space, one on the floor; the kiln is gone; the round end costs one',()=>{
+  const g=start({kilns:'gold'});g.fk=g.fk.map((_,i)=>i===0?'spare':null);kiln(g,0,[0,0,0,1]);
+  assert.ok(take(0,0,0));assert.deepEqual(g.ctr,[1]);assert.deepEqual(g.pl[0].lines[0],[0]);assert.equal(g.pl[0].sp,0);assert.deepEqual(g.pl[0].floor,[0]);assert.equal(g.fk[0],'gone');assert.equal(g.cur,1);ok();
+  const h=start({kilns:'gold'}),p=h.pl[0];clear(h);h.fk=h.fk.map((_,i)=>i===0?'spare':null);h.fac[0]=give(h,0,3);h.fac[1]=give(h,4,1);
+  assert.ok(take(0,0,0));assert.equal(p.sp,0);assert.equal(p.floor.length,1);assert.equal(h.fk[0],'gone');
+  assert.ok(take(1,4,1));assert.equal(h.round,2,'the round ended');
+  assert.equal(p.sp,undefined,'the spare tile is gone at the round end');assert.equal(p.st.floor,-1,'the one floor tile costs one');ok();
+  const k=start({kilns:'gold'});k.pl[0].sp=-1;clear(k);k.ctr=give(k,2,2);k.fac[1]=give(k,4,1);assert.ok(take(-1,2,5));assert.deepEqual(k.pl[0].floor,[6,2]);assert.equal(k.pl[0].sp,2);assert.equal(k.markerIn,0);ok()});
+test('K5 40 computer games with gold kilns, 2 to 4 players, glass bonus or prism',()=>{for(let i=0;i<40;i++)play({kilns:'gold',...(i%2?{glass:'bonus'}:{prism:true})},2+i%3,400+i)});
+test('O4 keep next to share: the keep kiln may receive tiles from the share kiln beside it (right neighbour)',()=>{
+  const g=start({kilns:'gold'});g.fk=g.fk.map((_,i)=>i===0?'share':i===1?'keep':null);kiln(g,0,[0,1,1,2]);g.ctr=[];assert.ok(take(0,0,4));
+  assert.ok(e.validMoves(0).some(m=>m.act==='share'&&m.to===1));  assert.ok(e.performMove({act:'share',c:1,to:1}).success);assert.deepEqual(sorted(g.fac[1]),[1,1]);assert.equal(g.cur,0);
+  assert.ok(e.performMove({act:'share',c:2,to:1}).success);assert.deepEqual(sorted(g.fac[1]),[1,1,2]);assert.deepEqual(g.fac[0],[]);assert.equal(g.go,undefined);assert.equal(g.cur,1);ok()});
+test('K6 a sharing kiln next to a gone kiln offers the kiln beyond it',()=>{
+  const g=start({kilns:'gold'});g.fk=g.fk.map((_,i)=>i===0?'share':i===1?'gone':null);kiln(g,0,[0,1,1,2]);g.ctr=[];assert.ok(take(0,0,4));
+  assert.deepEqual(e.validMoves(0).map(m=>m.to).sort(),[2,4]);assert.ok(e.performMove({act:'share',c:1,to:2}).success);assert.deepEqual(sorted(g.fac[2]),[1,1]);ok()});
+test('O4 keep next to share: the keep kiln may receive tiles from the share kiln beside it (wrap-around neighbour)',()=>{
+  const g=start({kilns:'gold'});g.fk=g.fk.map((_,i)=>i===0?'share':i===4?'keep':null);kiln(g,0,[0,1]);g.ctr=[];assert.ok(take(0,0,4));
+  assert.ok(e.validMoves(0).some(m=>m.act==='share'&&m.to===4));assert.ok(e.performMove({act:'share',c:1,to:4}).success);assert.deepEqual(g.fac[4],[1]);assert.deepEqual(g.fac[0],[]);assert.equal(g.go,undefined);assert.equal(g.cur,1);ok()});
+test('O8 40 computer games with odd kilns, prism and unmarked walls mixed in',()=>{for(let i=0;i<40;i++)play({kilns:'odd',prism:i%2===0,gray:i%3===0},2+i%3,500+i)});
+// expansion x5: mix kiln (one place, opens to one tile of each kind) and big kiln (6 tiles, last to be taken)
+const mixAt0=(g,k)=>{g.fk=g.fk.map((_,i)=>i===0?k:null);return g};
+test('M1 mix kiln: blue to rack 2 opens it: the second blue to the middle, the kiln keeps one of each; the seat moves on only when the kiln is empty',()=>{
+  const g=mixAt0(start({kilns:'mix'}),'mix');kiln(g,0,[0,0,1,2]);g.ctr=[];
+  assert.ok(take(0,0,1));assert.deepEqual(g.ctr,[0]);assert.deepEqual(g.fac[0],[1,2]);assert.equal(g.cur,0);assert.equal(g.go.t,'mix');
+  assert.ok(e.validMoves(0).every(m=>m.src===0));assert.ok(take(0,1,0));assert.deepEqual(g.pl[0].lines[0],[1]);assert.deepEqual(g.fac[0],[2]);
+  assert.ok(take(0,2,5));assert.deepEqual(g.pl[0].floor,[2]);assert.equal(g.go,undefined);assert.equal(g.cur,1);assert.deepEqual(g.ctr,[0]);ok()});
+test('M2 mix kiln with prism: blue, one prism and yellow wait; the second prism goes to the middle',()=>{
+  const g=mixAt0(start({prism:true,kilns:'mix'}),'mix');kiln(g,0,[0,5,5,1]);g.ctr=[];
+  assert.ok(take(0,0,0));assert.deepEqual(g.ctr,[5]);assert.deepEqual(sorted(g.fac[0]),[1,5]);assert.equal(g.cur,0);
+  assert.ok(take(0,5,4,1));assert.deepEqual(g.pl[0].lines[4],[5]);assert.deepEqual(g.fac[0],[1]);assert.ok(take(0,1,1));assert.equal(g.go,undefined);assert.equal(g.cur,1);assert.deepEqual(sorted(g.ctr),[5]);ok()});
+test('M3 big kiln: starts each round with 6 tiles, 5, 7 or 9 kilns with one special; offered only when no other kiln has tiles',()=>{
+  for(const np of [2,3,4]){const g=start({kilns:'big'},np,300+np);assert.equal(g.fac.length,2*np+1);const b=g.fk.indexOf('big');assert.equal(g.fk.filter(k=>k==='big').length,1);
+    assert.equal(g.fac[b].length,6);g.fac.forEach((a,i)=>{if(i!==b)assert.equal(a.length,4)});ok()}
+  const g=mixAt0(start({kilns:'big'}),'big');kiln(g,0,[0,0,0,1,1,2]);g.fac[1]=give(g,4,1);g.ctr=[];
+  assert.deepEqual([...new Set(e.validMoves(0).map(m=>m.src))].sort(),[1]);
+  clear(g);kiln(g,0,[0,0,0,1,1,2]);g.ctr=give(g,3,1);assert.deepEqual([...new Set(e.validMoves(0).map(m=>m.src))].sort(),[-1,0]);
+  clear(g);kiln(g,0,[0,0,0,1,1,2]);assert.deepEqual([...new Set(e.validMoves(0).map(m=>m.src))],[0]);ok()});
+test('M4 40 computer games with mix kilns, 2 to 4 players, glass bonus or prism',()=>{for(let i=0;i<40;i++)play({kilns:'mix',...(i%2?{glass:'bonus'}:{prism:true})},2+i%3,600+i)});
+test('M4b 40 computer games with big kilns, 2 to 4 players, glass bonus or prism',()=>{for(let i=0;i<40;i++)play({kilns:'big',...(i%2?{glass:'bonus'}:{prism:true})},2+i%3,700+i)});
+test('M5 10 computer games each with prism, glass x2 and kilns odd, gold, mix, big',()=>{for(const kilns of ['odd','gold','mix','big'])for(let i=0;i<10;i++)play({kilns,prism:true,glass:'x2'},2+i%3,800+i)});

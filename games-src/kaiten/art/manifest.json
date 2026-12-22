@@ -22,7 +22,8 @@
   "chef-odile": "chef-odile",
   "chef-kofi": "chef-kofi",
   "chef-pip": "chef-pip",
-  "title": "title"
+  "title": "title",
+  "soy": "soy"
  },
  "size": {
   "tempura": [
@@ -74,6 +75,10 @@
    384
   ],
   "pudding": [
+   384,
+   384
+  ],
+  "soy": [
    384,
    384
   ],
