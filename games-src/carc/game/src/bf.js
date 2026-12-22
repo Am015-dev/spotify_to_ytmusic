@@ -27,7 +27,7 @@ function capNow(){return UI.cap&&Date.now()<UI.cap.until?UI.cap.t:''}
 const FEATW={C:'town',R:'road',M:'priory',F:'field',G:'garden'},isRing=F=>!!F&&(F.ty==='M'||F.ty==='G');
 function scoreCap(d,final){const F=G.fd[d.r];const ty=F?FEATW[F.ty]:'feature',n=F&&!isRing(F)?(F.tiles||[]).length:0;
   const ws=d.win&&d.win.length?d.win:[d.by||0],nm=ws.length>2?ws.length+' players':ws.length===2?(ws.some(i=>P(i).human)?'You both':'Both'):who(ws[0]);   // a shared score stays short
-  const why=F&&F.ty==='F'?`field, ${d.n||d.pts/3|0} town${(d.n||d.pts/3|0)===1?'':'s'}`:isRing(F)?d.early?'abbot called home':(d.pts>=9?'full ':'unfinished ')+ty:`${final?'unfinished ':'finished '}${ty}, ${n} tile${n===1?'':'s'}`;
+  const why=F&&F.ty==='F'?`field, ${d.n||d.pts/3|0} town${(d.n||d.pts/3|0)===1?'':'s'}`:isRing(F)?d.early?'abbot called home':(d.pts>=9?'full ':'unfinished ')+ty:`${final?'unfinished ':'finished '}${ty}, ${n} tile${n===1?'':'s'}${F&&F.ty==='C'&&F.pen?`, ${F.pen} banner${F.pen>1?'s':''}`:''}`;
   return `${nm} +${d.pts}: ${why}`}
 // ---------- view: world units are 100 per tile; the world div is translated and scaled ----------
 const boardEl=()=>$('#board');
@@ -192,7 +192,7 @@ function renderTop(){const el=$('#seats'),cur=UI.step&&!myTurn()?UI.step.p:sideT
   $('#left').innerHTML=`<i class="pile"></i><svg class="plain" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span class="lt"><b>${tilesLeft()}</b><small>tiles</small></span>`;renderMats()}
 // wide screens: a player mat on each side of the board (you left, rivals right) with the pieces still in hand and the points by kind
 function renderMats(){if(innerWidth<1200||UI.show&&$('#matL').firstChild)return;const me=Math.max(0,G.pl.findIndex(p=>p.human)),n=G.pl.length-1;
-  const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig'],['abbot','abb']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q]||0)+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,(all[q]||0)-(s[q]||0)))).join('');   // a faded slot = that piece is on the board
+  const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over&&!Object.values(UI.owe||{}).some(o=>o>0)?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig'],['abbot','abb']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q]||0)+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,(all[q]||0)-(s[q]||0)))).join('');   // a faded slot = that piece is on the board
     return `<section class="mat" style="--c:${PCOL[p.i]}"><div class="mhead"><img src="${rivalPic(p)||MEDIA+'camp-tamsin.webp'}" alt=""><h2>${esc(who(p.i))}</h2></div><h3>Followers</h3><div class="mset">${set}</div><dl>${[['road','Roads'],['town','Towns'],['priory','Priories']].concat(G.over?[['field','Farms']]:[],G.ex.tb&&G.over?[['goods','Goods']]:[]).map(([k,l])=>`<div><dt>${l}</dt><dd>${v(k)}</dd></div>`).join('')}</dl></section>`};
   $('#matL').innerHTML=mat(G.pl[me]);const r=$('#matR');r.dataset.n=n;r.innerHTML=G.pl.filter(p=>p.i!==me).map(mat).join('')}
 // feedback: a tile lands with a thud + dust ring; a follower pops, then hops home to its owner's chip
