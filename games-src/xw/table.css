@@ -172,7 +172,8 @@ html #modal .dlg.start .launchbar .na-play{font-size:26px!important}
 /* wide screens: the two player mats beside the board */
 #bfside[hidden]{display:none}
 #bfside section{position:absolute;top:0;bottom:0;width:16.5%;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto;pointer-events:auto;background:#0e1a30;border-top:5px solid #3f8cff}
-#bfside section.y{left:0;border-right:3px solid #59627e}#bfside section.e{right:0;border-left:3px solid #59627e;background:#1d1016;border-top-color:#e0304a}
+#bfside section.y{left:0;bottom:28px;border-right:3px solid #59627e}/* the corner button sits bottom left: no card under it */
+#bfside section.e{right:0;border-left:3px solid #59627e;background:#1d1016;border-top-color:#e0304a}
 #bfside h3{margin:0;font:800 22px/1.2 "Exo 2",sans-serif;color:#9cc6ff}#bfside .e h3{color:#ff9aa6}
 #bfside .scard{flex:0 0 auto;display:grid;gap:6px;width:100%;text-align:left;padding:10px 12px;border:2px solid #59627e;border-radius:12px;background:#0c0f20;color:#fff;font:700 18px/1.3 "Exo 2",sans-serif;cursor:pointer}
 #bfside .scard:hover,#bfside .scard:focus-visible{border-color:#fff}#bfside .scard.on{border-color:#ffc86b}
