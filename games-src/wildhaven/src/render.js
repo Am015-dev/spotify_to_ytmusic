@@ -63,8 +63,8 @@ var WHR = (function () {
   function reqs(id, G, seat) {
     var r = (CARD[id] || {}).req || {}, p = G && G.pl[seat], c = p && WH.icons(G, seat);
     return Object.keys(r).map(function (k) {
-      var have = !p ? null : k === 'a2' ? +!!p.up.animals : k === 's2' ? +!!p.up.sponsors : k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : k === 'maxAppeal' ? p.appeal : c[k] || 0;
-      return { k: k, need: r[k], have: have, name: REQN[k] || iconName(k), ic: function () { return REQI[k] ? ic(REQI[k]) : picIcon(k); }, flag: k === 'a2' || k === 's2', max: k === 'maxAppeal', bad: have != null && (k === 'maxAppeal' ? have > r[k] : have < r[k]) };
+      var have = !p ? null : k === 'a2' ? +!!p.up.animals : k === 's2' ? +!!p.up.sponsors : k === 'pz' ? WH.zoosFor(G, seat, id) : k === 'rep' ? p.rep : k === 'maxAppeal' ? p.appeal : c[k] || 0;
+      return { k: k, need: r[k], have: have, name: k === 'pz' && (CARD[id].cont || []).length ? 'Partner zoo ' + iconName(CARD[id].cont[0]) : REQN[k] || iconName(k), ic: function () { return REQI[k] ? ic(REQI[k]) : picIcon(k); }, flag: k === 'a2' || k === 's2', max: k === 'maxAppeal', bad: have != null && (k === 'maxAppeal' ? have > r[k] : have < r[k]) };
     });
   }
   function reqChips(id, G, seat) {   // small card: picture and number, red until I have it
@@ -499,7 +499,7 @@ var WHR = (function () {
       case 'tile': return 'Bonus tile: ' + chooseName(mv.o);
       case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + '' : ''); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
-      case 'extra': return 'Extra ' + actName(mv.a) + ' action';
+      case 'extra': return 'Extra ' + actName(mv.a) + ' action' + plusX(mv);
       case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to + (mv.to === 5 ? ': strength 5 next time' : ': the cards above it gain 1 strength');
       case 'tok': return 'Token on ' + actName(mv.a);
       case 'mult': return 'Multiplier on ' + actName(mv.a);
@@ -515,14 +515,15 @@ var WHR = (function () {
       case 'digHand': return 'Swap ' + nm(mv.c) + ' for a new card';
       case 'moveIn': return 'Move in ' + nm(mv.c);
       case 'assert': return 'Claim ' + nm(mv.p);
-      case 'trance': return 'Copy ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival') + "'s " + actName(mv.a);
+      case 'trance': return 'Copy ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival') + "'s " + actName(mv.a) + plusX(mv);
       case 'pilf': return 'Give ' + mv.give;
-      case 'drive': return 'Push ' + actName(mv.a);
+      case 'drive': return 'Push ' + actName(mv.a) + plusX(mv);
       case 'driveX': return 'Push ' + actName(mv.a) + ' (X-token)';
       case 'waza': return mv.o === 'small' ? 'Small animals' : 'Large animals';
       default: return t;
     }
   }
+  function plusX(mv) { return mv.x ? ' with ' + mv.x + ' X-token' + (mv.x > 1 ? 's' : '') : ''; }
   function unis(u) { var x = (D.unis || []).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
   function chooseName(o) {
     var M = { m5: '+5 money', m10: '+10 money', enc3: 'Free size 3 enclosure', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', rep2: '+2 reputation', x3: '+3 X-tokens', card: 'Draw a card', worker: 'Wake a helper', tileOrMoney: 'Bonus tile or money', upgrade: 'Upgrade an action card', cp1: '+1 conservation', cp2: '+2 conservation', kiosk: 'Free kiosk', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', house: 'Free reptile house or aviary' };
