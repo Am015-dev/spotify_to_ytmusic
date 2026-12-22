@@ -107,3 +107,22 @@ praise, unlocks) → outro (wins only, skippable) → map. After **2 losses** on
 ## 4. Save
 `localStorage['gns-campaign-<game>']` (try/catch): `{v:1, ch:{<id>:{beaten, stars, best, tries, losses, easy}},
 unlocked:[ids], last}`. Stars keep the best ever. `GNS.result({..., mode:'campaign', level, extra:{chapter, stars}})`.
+
+## 5. The journey map (opt-in; owner, 22 Dec: "it should look more like a journey")
+`gx-journey.js` + `gx-journey.css` replace the chapter map, story scenes, boss card and result by one drawn place with a road. First game: crown-city-smash
+(`kot/place.js`, `kot/campaign.js`). A game that passes no `journey` keeps the old map, unchanged. To opt in:
+1. Build: inline `gx-journey.js` BEFORE `gx-campaign.js`, and `gx-journey.css` after `gx-campaign.css`.
+2. `campaign.json`: `"journey": true`, 9 to 24 chapters, act titles = region names. Each chapter has `"stop": {"line", "new", "after", "also"?}` in place of
+   `intro`/`outro`: at most two short sentences before, the ONE new thing, one sentence after a win. `also` = a rival's head start in words.
+   Chapters taken out go to `"retired": [{"id", "unlock"}]`, so what players won there stays won. Ids never change: they are the save.
+3. `GXC.init({..., journey: {wide: PLACE, tall: PLACE, ...hooks}})`. wide = laptop, left to right, one screen, no scrolling (2048 x 1000);
+   tall = phone, bottom to top, 402 wide, about 125 per stop.
+   PLACE = `{w, h, stops: [[x,y]...], start: [x,y] (where the road begins), signs: [[x,y]...] one per region, boss: {stopIndex: [x, feetY, height]},
+   under(): SVG below the road, over(): SVG above it (the front half of a gate), bleed: colour outside}`. Draw past the box on all sides, other screen shapes show it.
+4. Hooks: `figure(castId)` -> `{src, ar}` cut-out picture and width/height · `me()` -> my piece, same shape · `mark(on)` -> SVG in a 24x20 box, `markName`
+   ("crown"; never the word for the game's own points) · `startLine(def)` every head start in words (3.10) · `levelSetup(def, 'easy'|'medium'|'hard')` ·
+   `beforeStop(def)` -> Promise, e.g. a clip · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line.
+5. Easy / Medium / Hard is the whole journey's level: the rivals' `aiLevel` goes one step down / as written / one step up; the best level won is kept (`lv`).
+   Measure it (`kot/campsim.js 20 all normal hard`).
+6. No words in the scenery: signs, plates and cards are plain panels drawn by the kit. Keep things off the road with a rule, not by eye (`clear()` in place.js).
+7. Theme with `--gxj-*`. Test: copy `kot/journey-test.js` (real taps, all stops, four screens), then look at both of the owner's sizes.

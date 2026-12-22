@@ -15,21 +15,22 @@ async function run(b, [W, H], seed) {
   ok(!(await p.locator('#start [data-gxt-open]').count()), 'lessons button on the title'); ok(await p.evaluate(() => { const e = document.querySelector('#start'); return e.scrollHeight <= innerHeight + 1; }), 'title scrolls');
   await T('[data-first-go]');
   if (seed > 1) { await pause(100); await p.evaluate(s => TT_TEST.first(1, s), seed); }
-  let undone = false, resumed = false, texts = new Set(), turnKey = '', turnTexts = new Set(), rivalWar = false, full = 0, guard = 0;
+  let undone = false, resumed = false, stopped = false, texts = new Set(), turnKey = '', turnTexts = new Set(), rivalWar = false, full = 0, guard = 0;
   while (guard++ < 90) {
     const s = await idle(), Z = sum[s.stage] = sum[s.stage] || { games: 0, moves: 0, taps: 0, texts: new Set() };
     if (s.win) {
-      ok(/\d/.test(s.win) && /Next: /.test(s.win) || /won (by war|with six)/.test(s.win), 'stage window without numbers or Next: ' + s.win); ok(!/★|☆/.test(s.win), 'stars'); Z.games++; Z.taps++;
+      ok(/\d/.test(s.win) && (/Next: /.test(s.win) || /This game is over/.test(s.win)) || /won (by war|with six)/.test(s.win), 'stage window without numbers or Next: ' + s.win); ok(!/★|☆/.test(s.win), 'stars'); Z.games++; Z.taps++;
       if (seed === 2 && s.stage === 1) { await T('[data-first-skip]'); await pause(150); const w = await idle(); ok(w.stage === 2 && /played on for you/.test(w.win), 'I know this did not finish stage 2'); const c = JSON.parse(w.G).players.map(q => q.cards.length); ok(c[0] > 6 && c[1] > 6, 'cities not filled ' + c); }
+      if (s.stage === 3 && !stopped) { stopped = true; await T('[data-first-stop]'); await pause(200); ok(await p.evaluate(() => { const e = document.querySelector('#start'); return !!e && !e.hidden; }), 'Stop here did not go to the title'); await T('[data-first-go]'); await pause(150); const w2 = await idle(); ok(w2.stage === 3 && /This game is over/.test(w2.win || ''), 'First game on the title did not show the stage 3 window again'); }
       await T('[data-first-next]'); await pause(120); if (s.stage === 2 || s.stage === 3 && !s.draft) turnKey = ''; continue;
     }
     if (s.stage === 4 && !s.draft && ++full > 3) break;
     const key = s.stage + ':' + s.n; if (key !== turnKey) { turnKey = key; turnTexts = new Set(); } turnTexts.add(s.line); ok(turnTexts.size <= 2, 'more than 2 texts in a turn'); Z.texts.add(s.line);
-    ok(words(s.line) <= 12, 'over 12 words: ' + s.line); ok(!s.cut, 'help line cut: ' + s.line);
+    ok(words(s.line) <= 12, 'over 12 words: ' + s.line); ok(!/^That works/.test(s.line), 'comment on my turn: ' + s.line); ok(!/^Take any glowing card.$/.test(s.line), 'no reason on the line'); ok(!s.cut, 'help line cut: ' + s.line);
     if (s.pend) { Z.taps += 2; if (s.pt === 'first') await T('[data-first]'); else { await T('#acts button'); await pause(60); if (await p.locator('#acts .arm').count()) await p.locator('#acts .arm').tap(); } await pause(100); continue; }
     if (s.draft) { ok(s.stage === 4, 'draft before stage 4'); await p.locator('[data-pick]').nth(rnd(await p.locator('[data-pick]').count())).tap(); Z.taps++; await pause(120); continue; }
     ok(s.av === s.legal, 'glowing ' + s.av + ' but legal ' + s.legal);
-    if (s.stage < 3) ok(!s.mil && !s.sci, 'track or science shown in stage ' + s.stage); if (s.stage < 4) ok(!s.wt, 'wonder slot in stage ' + s.stage); if (s.stage === 3) { ok(s.mil, 'no track in stage 3'); if (s.mark < 0 || JSON.parse(s.G).players[1].cards.some(c => /lookout|city-wall|parade|arsenal|pavilion/.test(c))) rivalWar = true; }
+    if (s.stage < 3) ok(!s.mil && !s.sci, 'track or science shown in stage ' + s.stage); if (s.stage < 4) ok(!s.wt, 'wonder slot in stage ' + s.stage); if (s.stage === 3) { ok(s.mil, 'no track in stage 3'); if (s.mark < 0 || JSON.parse(s.G).players[1].cards.some(c => /stake-fence|city-wall|horse-yard|barrack-yard|parade|lookout/.test(c))) rivalWar = true; }
     const cards = p.locator('#pyr .card.av'), k = rnd(await cards.count()); await cards.nth(k).tap({ position: { x: 20, y: 12 } }); await pause(50); Z.taps++;
     const z = await p.evaluate(() => { const q = s => !!document.querySelector('#zoom ' + s), e = document.querySelector('.zone'); return { b: q('[data-a=build]:not([aria-disabled])'), s: q('[data-a=discard]'), w: q('.won'), tx: e && e.textContent, cut: e && e.scrollHeight > e.parentNode.clientHeight + 2 }; });
     ok(!z.cut, 'card slip text cut: ' + z.tx); ok(s.stage === 4 || !z.w, 'Wonder button in stage ' + s.stage); ok(s.stage !== 1 || z.s === s.sell, 'Sell in stage 1: ' + z.s); ok(s.stage < 2 || z.s, 'no Sell in stage ' + s.stage);

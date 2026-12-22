@@ -341,8 +341,8 @@ function initDrawers() {
       game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { GX.close(); save(); showParty(); })])); },
       help: function (S) { if (window.WDGuide) { var gm = WDGuide.mode(), gb = function (m, t) { var b = btn(t, '', function () { WDGuide.set(m); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); b.setAttribute('aria-pressed', gm === m ? 'true' : 'false'); return b; }; S.appendChild(GX.row('Guide', [gb('auto', 'Auto'), gb('on', 'Always'), gb('off', 'Off')], 'Auto: the glowing next step for the lessons and your first two scenarios, then only when you tap Hint.')); }
         S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
-      speed: function (S) { var k = 'wickdeep-rival', cur = function () { return localStorage.getItem(k) === 'run' ? 'run' : 'tap'; };
-        S.appendChild(GX.row('Monster turn', GX.seg([['tap', 'Tap to go on'], ['run', 'Run on']], cur(), function (v) { localStorage.setItem(k, v); }, 'Monster turn'))); },
+      speed: function (S) { var k = 'wickdeep-rival', cur = rivalMode;
+        S.appendChild(GX.row('Monster turn', GX.seg([['calm', 'Calm'], ['run', 'Fast'], ['tap', 'Wait for my tap']], cur(), function (v) { localStorage.setItem(k, v); }, 'Monster turn'))); },
       sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
   } catch (e) { }

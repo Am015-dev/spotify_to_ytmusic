@@ -222,7 +222,7 @@ var TT_TEST = {};
     var age = G.phase === 'draft' ? 'Wonder draft<br>pick ' + Math.min(8, G.draft.n + 1) + ' of 8' : 'Age ' + AGE[G.age] + ' of III<br>' + G.pyr.filter(function (c) { return !c.taken; }).length + ' cards left';
     var d = '', k = '', sc0 = Object.keys(E.sciCounts(G, 0)).length, sc1 = Object.keys(E.sciCounts(G, 1)).length, toLoss = 9 + G.mil, toWin = 9 - G.mil;
     if (G.phase === 'play' && !G.over) {
-      if (toLoss <= 4) { d = '&#9888; Pawn ' + toLoss + ' step' + (toLoss === 1 ? '' : 's') + '<br>from your city'; k = 'bad'; }
+      if (toLoss <= 4) { d = '&#9888; Pawn ' + toLoss + ' step' + (toLoss === 1 ? '' : 's') + ' from you.<br>Red pushes it back'; k = 'bad'; }
       else if (sc1 >= 4) { d = '&#9888; Rival has<br>' + sc1 + ' of 6 symbols'; k = 'bad'; }
       else if (toWin <= 4) { d = '&#9733; Pawn ' + toWin + ' step' + (toWin === 1 ? '' : 's') + '<br>from victory'; k = 'ok'; }
       else if (sc0 >= 4) { d = '&#9733; You have<br>' + sc0 + ' of 6 symbols'; k = 'ok'; }
@@ -256,7 +256,7 @@ var TT_TEST = {};
       if (mv == null || bv == null) return null; var d = bv - mv;
       if (d <= 1) return { g: 'good', t: 'Good move: about as good as the star.' };
       if (d <= 3.5) return { g: 'okay', t: 'Okay. Best was ' + moveName(G, best) + '.' };
-      if (U.first) TT_FG.poor(BY[G.pyr[best.i].id].nm, best, best.t === 'wonder' ? BY[best.w] : BY[G.pyr[best.i].id]); return { g: 'poor', t: 'Poor move. Best was ' + moveName(G, best) + '.' };
+      return { g: 'poor', t: 'Poor move. Best was ' + moveName(G, best) + '.' };
     } catch (e) { return null; }
   }
   function renderMil() {
@@ -413,7 +413,7 @@ var TT_TEST = {};
     $('bd').classList.toggle('drafting', G.phase === 'draft' || U.hold === 'draft'); $('bd').classList.toggle('fgcalm', stg() === 1 || stg() === 2);
     if (G.phase === 'draft') renderDraft(); else renderPyr(flips);
     dock(); logRender();
-    SND.sync(); if (G.over && !U.narr) showResult();
+    SND.sync(); if (G.over && !U.narr && !(stg() && stg() < 4)) showResult();   // stages 1 to 3 end in their own window
   }
 
   // ---------- moves + animation
@@ -492,7 +492,7 @@ var TT_TEST = {};
     }
     G.pyr.forEach(function (c) { prevUp[c.i] = c.up; });
     if (U.first && p === 0) TT_FG.before(G);
-    var rated = (U.hintsOn && !U.tut && U.mode === 'cpu' && p === 0 && G.phase === 'play' && !G.pend.length && m.i != null) ? rateMove(G, p, m) : null; if (U.first) rated = null;   // the first game says it in its own words on my next turn
+    var rated = (U.hintsOn && !U.tut && U.mode === 'cpu' && p === 0 && G.phase === 'play' && !G.pend.length && m.i != null) ? rateMove(G, p, m) : null; var say = U.first && rated && rated.g === 'poor' ? TT_FG.comment(G, m) : ''; if (U.first) rated = null;   // the first game says it in its own words, about this card only, before the rival moves
     if (U.tut && p === 0 && window.TT_TUTOR && TT_TUTOR.beforePlayerMove) TT_TUTOR.beforePlayerMove(G, m);
     var mine = U.mode === 'cpu' && p === 0 && !U.tut && (m.t === 'build' || m.t === 'discard' || m.t === 'wonder');
     E.apply(G, m); if (mine) U.myMoves = (U.myMoves || 0) + 1; U.sel = null; U.wpick = false; U.fingerDone = true; U.seq++; clearRest(); U.hintShow = false; clearTimeout(U.idleT);
@@ -506,6 +506,7 @@ var TT_TEST = {};
       if (hold) { setInstr(items[0].tag, items[0].kind, items[0].text); rest(function () { U.busy = false; after(); }, p); return; }
       after(); };
     if (rated && rated.g === 'poor') items.push({ tag: 'Coach', kind: 'info', text: rated.t }); // the line after a weak move only; every rating is in the log
+    if (say) items.push({ tag: 'You', kind: 'you', text: say, ms: 1900 });
     render(); dock0Lock(); if (U.tut && window.TT_TUTOR && TT_TUTOR.afterMove) { try { TT_TUTOR.afterMove(G, evs, p, snap, m); } catch (e) { console.error(e); } }
     if (G.over && delay() < 300) { U.narr = false; end(); return; }
     narrate(items, end);
@@ -549,7 +550,7 @@ var TT_TEST = {};
     var s = $('start'); if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); clearRest(); clearTimeout(U.aiTimer); U.busy = true; U.camp = null; U.first = null; TT_FG.ring(); $('res').hidden = true; s.hidden = false; bgSlot(s, 'table-wood'); $('zoom').hidden = true;
     var lv = U.lvl, prog = '';
     try { if (window.GXC && window.CAMPAIGN) { var p = GXC.progress(), n = window.CAMPAIGN.chapters.filter(function (c) { return p.ch[c.id] && p.ch[c.id].beaten; }).length; prog = n ? n + ' of ' + window.CAMPAIGN.chapters.length + ' chapters done' : 'The Twin Crowns: 10 chapters'; } } catch (e) { }
-    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? 'Continue: stage ' + sv.stage + ' of 4' : 'Learn while you play, 4 short stages';
+    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? (sv.stage === 3 && sv.G.over ? 'Next: stage 4, the full game' : 'Continue: stage ' + sv.stage + ' of 4') : 'Learn while you play, 4 short stages';
     var seg = '<div class="seg" id="lvls">' + ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === lv ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === lv) + '">' + l + '</button>'; }).join('') + '</div>';
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
       (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +
