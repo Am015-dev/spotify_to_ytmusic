@@ -15,5 +15,7 @@ const WALLC=(r,c)=>((c-r)%5+5)%5;
 const WALLCOL=(k,r)=>(k+r)%5;             // column of glaze k in row r
 // prism promo: tiles removed per glaze and prisms added, by player count
 const PRISMSET={2:{remove:1,add:5},3:{remove:2,add:10},4:{remove:2,add:10}};
+// extra kiln boxes, one at a time; the key goes into G.ex.kilns ('' = none)
+const KILNBOX={odd:'Odd pair'};
 const PNAMES=['Coral','Olive','Indigo','Plum'];
 const PCOL=['#e0674a','#6f8f2e','#3d5bb8','#9a4a8c'];

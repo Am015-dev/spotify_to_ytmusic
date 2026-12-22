@@ -872,15 +872,15 @@
     {
      "what": "Hero card: the old oak",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Figure",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO"
     }
    ],
@@ -889,40 +889,40 @@
      "rule": "Seven heroes and two raised forms",
      "change": "A Levy die brings him into the whispering wood when the raised lamplighter is in play and a hero stands there; level 0, no leadership",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "oak-test.js: a Levy brings him; level 0, no leadership",
      "source": "PHOTO"
     },
     {
      "rule": "Only heroes count for card texts",
      "change": "In the wood or a Thrakan region he counts as a hero for event and battle cards",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "oak-test.js: a companion for cards in the wood and among the Thrakans only",
      "source": "PHOTO"
     },
     {
      "rule": "Each die of a wood card is rolled once",
      "change": "One miss of any of the three wood cards is rolled again",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "oak-test.js: one miss is rolled again",
      "source": "PHOTO"
     },
     {
      "rule": "Heroes give +1 die in battle",
      "change": "He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "oak-test.js: +1 die against an army among the Thrakans",
      "source": "PHOTO"
     },
     {
      "rule": "Level 0 never moves",
      "change": "Level 2 after the first wood card or wood battle half",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "oak-test.js: asleep he does not walk; awake he walks 2; a battle half of the wood wakes him too",
      "source": "PHOTO"
     },
     {
