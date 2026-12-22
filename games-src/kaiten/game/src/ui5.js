@@ -1,54 +1,5 @@
 // ===================== part 5: drawers (diners, log, rules, menu), start screen, events, phone mode, boot =====================
 function logHTML() { const e = h('div.logl'); for (let i = G.log.length - 1; i >= Math.max(0, G.log.length - 150); i--) e.appendChild(h('div.ll', h('span.lt', 'R' + G.log[i].round + '.' + G.log[i].turn), ' ' + G.log[i].t)); return e; }
-function buildRules() {
-  const root = h('div.rules');
-  const sec = (t, ...k) => { root.appendChild(h('h3', t)); k.forEach(x => root.appendChild(x)); };
-  sec('The goal', h('p', 'You are a diner at a conveyor-belt sushi bar. Collect plates over three rounds and score points for sets, pairs, ladders and races. The highest total after the third round wins. Ties go to the diner with more Custard Cups.'));
-  sec('Hands and taps', h('p', 'Hand size: 10 plates with 2 diners, 9 with 3, 8 with 4, 7 with 5. Tap a dish on the belt to grab it, or press and hold to read it first. With "One tap grabs" off in the menu, a tap lifts the dish and Serve confirms it. When the hands are empty the round is scored, everything except Custard is cleared and a new hand is dealt.'));
-  sec('Every plate', h('div', ...D.types.map(t => {
-    const id = t.id; const rule = { tempura: 'pair', sashimi: 'set', dumpling: 'ladder', roll1: 'most', roll2: 'most', roll3: 'most', salmon: 'v2', squid: 'v3', egg: 'v1', wasabi: 'x3', chop: 'swap', pudding: 'dessert' }[id];
-    return h('div.rcard', cardDiv(id, innerWidth >= 1024 ? 90 : 64), h('div.rt', h('b', t.name + (t.copies ? ' (' + t.copies + ')' : '')), h('div', t.text)));
-  })));
-  sec('Scoring a round', h('ul', ...[
-    'Crispy Prawn: 5 points for every pair.', 'Fish Slice: 10 points for every set of three.', 'Steam Bun: 1, 3, 6, 10, 15 points for 1, 2, 3, 4, 5 or more buns.',
-    'Seaweed Rolls: add up the roll icons on your counter. The most icons scores 6. The second most scores 3. If several diners tie for the most, they split 6 (rounded down) and nobody scores second place. Ties for second split 3. Diners with no icons never score.',
-    'Nigiri: Sunset 2, Moon 3, Sun 1 point. Fire Paste: your next nigiri lands on it and scores triple. A Fire Paste with no nigiri scores nothing, and each paste only takes one nigiri.'].map(t => h('li', t))));
-  sec('Twin Sticks', h('p', 'Keep them on your counter. On a later turn you may serve two plates from the hand you are holding: tap the glowing sticks on your counter (or press "Use Twin Sticks"), then tap two dishes. The sticks then go back into that hand (they are passed on) and you have used them. A Fire Paste and a nigiri served together land on each other.'));
-  sec('Custard', h('p', 'Custard Cups are never cleared away. At the end of the third round the diner with the most Custard scores 6 and the diner with the fewest loses 6. Ties split the points (rounded down). With two diners nobody loses points. If everybody has the same number, nobody scores.'));
-  sec('Playing it', h('ul', ...[
-    'The small green +N on a plate is what serving it scores you right now (switch it off in the menu).',
-    'The glowing seat shows who is still choosing. Covered plates on the right of each counter mean that diner has chosen.',
-    'The second word on a dish says what it could become: a pair, a set, or how far it puts you ahead on rolls.',
-    '"Again" above your hand plays your rivals\u2019 last picks once more.',
-    'Tap a group of plates on any counter to see what it is worth right now. Tap a chef to see their whole table.',
-    'Hot-seat: the hands are hidden between diners, with a "pass the device" screen. Online: friends see only their own hand.',
-    'Your meal is saved after every turn. If you close the page or switch apps, choose Resume on the title screen.'].map(t => h('li', t))));
-  sec('Words used in the game', h('dl.gloss', ...[
-    ['Belt', 'the hand of plates you are holding this turn. It moves on to the next diner after every pick.'],
-    ['Counter', 'the plates you have served this round, in front of your seat.'],
-    ['Grab', 'tap a dish on the belt: it goes to your seat under a cover. When everybody has chosen, the covers lift together.'],
-    ['Roll race', 'the Seaweed Roll contest: add up the roll icons on each counter. Most icons scores 6, second most 3.'],
-    ['Nigiri', 'the Sunset, Moon and Sun plates. They score their number straight away.'],
-    ['Fire Paste bonus', 'a nigiri served onto a waiting Fire Paste scores triple; the extra points show as this row on the score pad.'],
-    ['Custard', 'Custard Cups. They stay on your counter until the end of the meal, then most scores 6 and fewest loses 6.'],
-    ['Last turn', 'the lines in the panel after every reveal: what each diner served and why their score went up or down.'],
-    ['Live score', 'the number on each diner during a round: what their counter would score if the round ended now. The roll race can still change it.'],
-    ['Order slip / score pad', 'the paper that adds up every diner\'s rounds and the custard at the end.'],
-    ['+N', 'the small green number on a plate: what serving it would score you right now.']].map(([t, d]) => [h('dt', t), h('dd', d)]).flat()));
-  root.appendChild(h('p.sm', 'Kaiten Kitchen is an original conveyor-belt card game. Names, card text and art are original.'));
-  root.insertBefore(h('div.kkturn', h('h3', 'How a turn works'), h('ol', ...KK.STORY.turn.map(t => h('li', t.replace(/^\d\.\s*/, ''))))), root.firstChild);
-  sec('What we simplified', h('ul', ...[
-    'Twin Sticks: your two dishes are put down in the best order automatically (Fire Paste first, then the best nigiri). You cannot choose the order.',
-    'A nigiri goes on your oldest unused Fire Paste. All pastes triple the same, so the score never changes.',
-    'A tie for fewest Custard Cups splits the 6-point loss, rounded down.',
-    'On the journey some stops have a house rule. It holds for everybody at the table, and nobody starts ahead.'].map(t => h('li', t))));
-  sec('Two more ways to play', h('ul', ...[
-    'Hands go the other way in round 2: hands pass to the left in rounds 1 and 3 and to the right in round 2.',
-    'A third table for two diners: deal three hands of 9. The third hand is a face-down pile. In turn, one diner draws its top card, serves himself one dish and the third table one dish. Then the two of you swap hands.',
-    'The rules do not say how the third table scores. Our reading: it counts in the roll and Custard races like a third diner, never uses Twin Sticks and cannot win.'].map(t => h('li', t))));
-  sec('What is ours', h('p', 'Every card, number and rule of the box is in. Names, pictures, texts and the story are ours.'));
-  return root;
-}
 const kkIc = n => { const i = new Image(); i.className = 'kki'; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.onerror = () => i.remove(); i.src = 'media/icon-' + n + '.webp'; return i; };   // painted counter icon; removes itself when the file is missing
 function renderRival(seat) {
   const b = $('#rivalbody'); if (!b || !G) return; b.innerHTML = '';
@@ -239,7 +190,6 @@ let rzT = 0;
 function boot() {
   try { GXSK.init({ sets: { 'sk-kki': ['icon-cup', 'icon-paste', 'icon-plate', 'icon-star'], 'sk-tags': ['ui-nametag-red', 'ui-nametag-teal', 'ui-nametag-gold', 'ui-nametag-purple', 'ui-nametag-green'] } }); } catch (e) { }
   GX.init({ key: 'kk' });
-  GX.drawer('rulesd', 'How to play', buildRules(), true);
   GX.drawer('logd', 'Log', h('div#logbody'));
   GX.drawer('rivald', 'Diners and scores', h('div#rivalbody'));
   GX.drawer('setd', 'Menu', h('div#setbody'));

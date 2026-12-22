@@ -87,7 +87,7 @@ async function run(b, W, H) {
       if (s.hint !== 2 || !s.target) note('show-me hint has no target ' + JSON.stringify({ h: s.hint, ph: s.phase, t: s.target, i: s.id }) + await p.evaluate(() => (document.querySelector('.gxst-card') || {}).className)); if (s.overlap) note('card covers the hinted target');
       if (!(await p.$('.gxst-ring'))) note('no hint ring');
       await tapStep({ c: '[data-gx="rulesd"]' }); await tick(p, 500);
-      const opened = await p.evaluate(() => { const e = document.querySelector('[data-gx="rulesd"]'); return (e && e.getAttribute('aria-expanded') === 'true') || !!document.querySelector('.gx-drawer.on, .gx-drawer[open], .drawer.open, .gxh-card'); });
+      const opened = await p.evaluate(() => !!document.querySelector('#gxr:not([hidden]) h2'));
       if (!opened) note('non-lesson tap (Rules) did nothing');
       await p.keyboard.press('Escape'); await p.evaluate(() => { try { GX.close(); } catch (e) { } try { GXH.hide(); } catch (e) { } }); await tick(p, 500);
       await p.evaluate(id => GXST.start(id), id); await live(id); await tick(p, 1500);   // hints cost stars: start clean for the 3-star check

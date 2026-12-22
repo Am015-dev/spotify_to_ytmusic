@@ -4,8 +4,8 @@
   var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./data.js') : TT;
   var AI = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./ai.js') : TT.AI;
 
-  // four fixed wonders each instead of the draft (Play has the draft): mine bring points, coins and extra turns, the rival's push the pawn
-  var WONDERS = [['w-sky-tomb', 'w-stone-riddle', 'w-moon-grove', 'w-terraced-orchard'], ['w-merchant-road', 'w-grand-arena', 'w-beacon-isle', 'w-bronze-titan']];
+  // four fixed wonders each instead of the draft (Play has the draft): the split the published rules give for a first game
+  var WONDERS = [['w-sky-tomb', 'w-beacon-isle', 'w-moon-grove', 'w-thunder-idol'], ['w-grand-arena', 'w-sunken-harbor', 'w-merchant-road', 'w-bronze-titan']];
   function newGame(seed) { return E.newGame({ seed: seed, first: 0, wonders: WONDERS }); }
 
   // ---- why: one true sentence that gives a reason to want something now; the list is in order of weight, all numbers come from the table

@@ -118,7 +118,8 @@ function diffFx(a,b){if(!a||a.g!==b.g){UI.lastActor=null;return}const newLog=G.l
 function refresh(){if(!G||!UI.started)return;try{if(window.PerfHUD)PerfHUD.wake()}catch(e){}
   const s=snap();diffFx(UI.prev,s);UI.prev=s;
   saveNow();
-  if(G.prompt&&(!UI.lastPrompt||UI.lastPrompt.t!==G.prompt.t||UI.lastPrompt.say!==G.prompt.say)){UI.lastPrompt=Object.assign({},G.prompt);UI.holdUntil=Date.now()+(ANIM?1500:0);sfx('radar');if(UI.rt)toast(G.prompt.say)}
+  if(G.prompt&&!UI.brief&&(!UI.lastPrompt||UI.lastPrompt.t!==G.prompt.t||UI.lastPrompt.say!==G.prompt.say)){UI.lastPrompt=Object.assign({},G.prompt);tell(G.prompt.say)}
+  if(G.over)toldStop()
   if(G.over&&!UI.campDone){UI.campDone=1;recordResult();try{campOver()}catch(e){console.error(e)}}
   const V=view();UI.V=V;
   if(UI.sel&&!selValid(V))UI.sel=null;
@@ -144,6 +145,8 @@ function schedule(){if(isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||ai
     let st=null;try{st=aiStep()}catch(e){console.error(e);return}if(!st)return;if(isHuman(st.seat))return;
     const go=()=>{UI.aiT=null;if(!G||G.over||UI.pause)return;if(legal(st.m,st.seat)){refresh();return}applyMove(st.m,st.seat)};
     const say=ANIM&&st.m.a!=='q'?announce(st.m,st.seat):0;if(say)aiLater(go,say);else go()},d)}
+// a narrator line of a timed job: nobody plays while it is told
+function tell(t){const ms=ANIM?tellJob(G.mission,t):0;UI.holdUntil=Date.now()+ms;if(ms){UI.aiNotBefore=Math.max(UI.aiNotBefore||0,Date.now()+Math.min(ms,4500));if(UI.aiT){clearTimeout(UI.aiT);UI.aiT=null}}}
 // ---------- the real-time clock (timed jobs) ----------
 function timedJob(){return !!(G&&UI.rt)}
 function clockLeft(K){const ms=K.ms;if(ms.timer)return {left:ms.timer.show,real:ms.timer.left,label:'Clock'};if(ms.redTide)return {left:ms.redTide.left,real:ms.redTide.left,label:'Air'};
@@ -154,7 +157,7 @@ function clockRunning(){return !isClient()&&timedJob()&&UI.started&&!UI.pause&&!
 function clockTick(){if(!clockRunning()){UI.clockAcc=0;sndLoop('clock_loop',false);return}
   UI.clockAcc+=.25*UI.tickRate;sndLoop('clock_loop',SND.on&&!!ANIM);if(UI.clockAcc>=1){const n=Math.floor(UI.clockAcc);UI.clockAcc-=n;tick(n)}}
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function togglePause(){if(isClient()){toast('Only the host can pause the job.');return}UI.pause=!UI.pause;if(!UI.pause){clearTimeout(UI.aiT);UI.aiT=null}toast(UI.pause?'Paused: the clock and the computer crew wait.':'Play resumes.');refresh()}
+function togglePause(){if(isClient()){toast('Only the host can pause the job.');return}UI.pause=!UI.pause;try{if(TOLD.on)speechSynthesis[UI.pause?'pause':'resume']()}catch(e){}if(!UI.pause){clearTimeout(UI.aiT);UI.aiT=null}toast(UI.pause?'Paused: the clock and the computer crew wait.':'Play resumes.');refresh()}
 // ---------- music mood ----------
 function audioMood(V){if(!G||G.over)return;const c=timedJob()?clockLeft(V):null;const low=(G.dial!=null&&G.dial<=1)||(G.ms.rf&&G.ms.rf.at>=10)||(c&&c.real<30);musicMood(low?'tension':'main')}
 function tid(u){return 'g'+(UI.gameN||0)+'u'+u}
@@ -162,7 +165,7 @@ function uOf(id){const m=/u(\d+)$/.exec(String(id));return m?+m[1]:null}
 // what the crew changed stays ringed in the actor's colour until my own next move
 function crewMarks(log,us){const l=log.find(x=>x.c!=='turn'&&x.c!=='big');const a=l&&G.seats.find(q=>q.nm===l.t.split(/[ ':]/)[0]);if(!a)return;
   if(!TBL.chg||a.i===viewer())TBL.chg=new Map();if(a.i!==viewer())us.forEach(u=>TBL.chg.set(u,SEATC[posOf(a.i)%5]))}
-function kitReset(){TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
+function kitReset(){toldStop();TBL.chg=TBL.hot=null;TBL.sayT=0;UI.gameN=(UI.gameN||0)+1;UI.fuseG=null;UI.fuseMax=0;UI.sel=null}
 function shortEq(id){return ({eq1:'Tag two different neighbours',eq2:'Trade a wire face down',eq3:'Probe three wires',eq4:'Show one of your values',eq5:'Probe a whole stand',eq6:'Fuse back one step',eq7:'Wake spent tools',eq8:'Everyone says yes or no',eq9:'Your miss burns nothing',eq10:'Say two values',eq11:'Skip, pick who is next',eq12:'Tag two equal neighbours',eqY:'Two more gear cards',eq22:'Mark a lone value',eq33:'Used gear works again',eq99:'Solo-cut two',eq1010:'Cut a random number',eq1111:'Pull a crewmate wire'})[id]||''}
 function missionCards(V){const n=G.mission,M=MISSIONS[n],ms=V.ms;const o={mission:{number:n,name:M.nm,text:M.text,difficulty:Math.min(5,1+Math.floor((n-1)/13))},numbers:[],constraints:[],challenges:[]};
   if(ms.gate){o.numbers=ms.gate.vals.map((v,i)=>({value:v,done:i<ms.gate.at}));o.sequence={side:ms.gate.req===4?'B':'A',at:ms.gate.at}}

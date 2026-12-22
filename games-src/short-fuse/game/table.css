@@ -204,6 +204,9 @@ button.plate{cursor:pointer;font-family:inherit}
 .jobcur .t{font-style:normal}
 .st-main .seg{justify-content:center}
 .st-main .seg .btn{min-width:56px;min-height:46px}
+#told{position:fixed;z-index:46;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 58px));transform:translateX(-50%);width:min(560px,calc(100vw - 24px));box-sizing:border-box;padding:10px 14px;border-radius:14px;border:3px solid #2a1a0a;background:#14163a;color:#fff6dc;font:800 16px/1.35 var(--fb);box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;display:flex;flex-direction:column;gap:2px}
+#told[hidden]{display:none}#told b{color:#ffc928;font-size:14px}
+@media (min-width:1500px){#told{font-size:22px;width:760px}#told b{font-size:18px}}
 .more{background:rgba(255,246,226,.9);border:3px solid var(--ink);border-radius:14px;padding:6px 10px}
 .more>summary{cursor:pointer;font:900 1rem var(--fb);min-height:34px;display:flex;align-items:center}
 .more .seg{margin:6px 0}

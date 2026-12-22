@@ -51,6 +51,7 @@ FG.title = function () {
   var add = function (id, t, f) { var b = document.getElementById(id); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn big'; row.appendChild(b); } b.innerHTML = t; b.onclick = f; return b; };
   sb.innerHTML = done ? 'Play the full war' : 'First game<small>The real war, with help</small>'; sb.onclick = startMain = done ? full : FG.start;
   add('fullB', done ? 'First game' : 'Play the full war', done ? FG.start : full); add('shortB', 'Short war', short).title = 'Our own start in the middle of the war';
+  var on = SEATS.words(); add('boxB', 'Players and boxes' + (on ? '<small>' + on + '</small>' : ''), SEATS.open);
   add('chapB', 'Chapters', function () { if (window.CAMP && CAMP.open) CAMP.open(); });
 };
 // ---------------------------------------------------------------- wiring

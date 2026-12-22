@@ -169,8 +169,8 @@ function replayOff() {
 }
 
 /* ---------------- points by source ---------------- */
-var SRC_LBL = { region: 'full fields', colour: 'colour bonus', animals: 'animals', goods: 'goods sold', tower: 'beacons', lore: 'lore', other: 'mines and lore', e_silver: 'silver left', e_goods: 'crates left', e_workers: 'workers left', e_lore: 'end lore', end: 'end count' };
-var SRC_ORDER = ['region', 'colour', 'animals', 'goods', 'tower', 'lore', 'other', 'e_silver', 'e_goods', 'e_workers', 'e_lore', 'end'];
+var SRC_LBL = { region: 'full fields', colour: 'colour bonus', animals: 'animals', goods: 'goods sold', tower: 'beacons', gift: 'rule of this stop', lore: 'lore', other: 'mines and lore', e_silver: 'silver left', e_goods: 'crates left', e_workers: 'workers left', e_lore: 'end lore', end: 'end count' };
+var SRC_ORDER = ['region', 'colour', 'animals', 'goods', 'tower', 'gift', 'lore', 'other', 'e_silver', 'e_goods', 'e_workers', 'e_lore', 'end'];
 var WHY = { region: 'field closed', colour: 'colour finished', animals: 'animals', goods: 'goods sold', tower: 'beacon', lore: 'lore' };
 function pl(n, a) { return n + ' ' + a + (n === 1 ? '' : 's'); }
 function srcAdd(s, why, n) { G.src = G.src || {}; var o = G.src[s] = G.src[s] || {}; o[why] = (o[why] || 0) + n; }
@@ -439,7 +439,7 @@ function planEl(s) {
   }); w.appendChild(g);
   var A = srcOf(s), B = rs != null ? srcOf(rs) : {}, sum = function (q) { var e = VB.endBreakdown(G, G.P[q]); return e.silver + e.workers + e.goods + e.lore; }, tb = h('table.ptab');
   tb.appendChild(h('tr', {}, [h('th', { text: 'Points so far' }), h('th', { text: 'You' }), rs != null ? h('th', { text: G.seats[rs].name.split(' ')[0] }) : null]));
-  ['region', 'colour', 'goods', 'animals'].concat(['tower', 'lore', 'other'].filter(function (k) { return A[k] || B[k]; })).forEach(function (k) { tb.appendChild(h('tr', {}, [h('td', { text: SRC_LBL[k].charAt(0).toUpperCase() + SRC_LBL[k].slice(1) }), h('td', { text: A[k] || 0 }), rs != null ? h('td', { text: B[k] || 0 }) : null])); });
+  ['region', 'colour', 'goods', 'animals'].concat(['tower', 'gift', 'lore', 'other'].filter(function (k) { return A[k] || B[k]; })).forEach(function (k) { tb.appendChild(h('tr', {}, [h('td', { text: SRC_LBL[k].charAt(0).toUpperCase() + SRC_LBL[k].slice(1) }), h('td', { text: A[k] || 0 }), rs != null ? h('td', { text: B[k] || 0 }) : null])); });
   if (!G.over) tb.appendChild(h('tr.later', {}, [h('td', { text: 'Counted at the end' }), h('td', { text: sum(s) }), rs != null ? h('td', { text: sum(rs) }) : null]));
   w.appendChild(tb);
   if (K.length) { w.appendChild(h('h3', { text: 'My lore' })); K.slice(-4).forEach(function (k) { w.appendChild(row2('.lore', [h('span', { text: k.text.replace(/^Game end: /, 'At the end: ') }), k.val != null ? h('strong', { text: '+' + k.val }) : null])); }); }
@@ -720,7 +720,8 @@ function startGame(o) {
   o = o || {}; clearTimeout(UI.aiT);
   var n = o.n || 2, seats = [];
   for (var i = 0; i < n; i++) seats.push(i === 0 ? { name: o.myName || 'You', human: true } : { name: (o.names && o.names[i]) || VB.SEATNAME[i], human: !!(o.hot && o.hot[i]), ai: o.ai || 'normal', style: o.style || null });
-  G = o.G || VB.newGame({ n: n, teams: !!o.teams, seed: o.seed, phases: o.phases || 5, rounds: o.rounds, seats: seats, bonus: o.bonus, noBlack: o.noBlack, map: o.map, keep: o.keep, sameMap: o.sameMap });
+  (o.rivals || []).forEach(function (r, i) { Object.assign(seats[i + 1], r); });   /* journey: every rival has a name, a way of playing and a skill */
+  G = o.G || VB.newGame({ n: n, teams: !!o.teams, seed: o.seed, phases: o.phases || 5, rounds: o.rounds, seats: seats, bonus: o.bonus, noBlack: o.noBlack, map: o.map, keep: o.keep, sameMap: o.sameMap, rule: o.rule });
   if (UI.gate) { clearTimeout(UI.gate.t); UI.gate = null; document.body.classList.remove('gated'); }
   Object.assign(UI, { view: 0, undo: [], sel: null, die: null, look: null, chain: 0, busy: false, across: null, vpHold: null, ring: null, last: null, rv: null, replay: null, quick: false, cap: '', note: null, bump: {}, stake: null, said: [], first: o.first || null, mode: o.mode || 'quick', lastHuman: -1, seen2: null, touched: !!o.told || UI.touched, lastCell: null, moveSeq: (UI.moveSeq || 0) + 1 });
   UI.camp = UI.mode === 'story'; if (!G.srcAt) snapSeason(); popsOff();
@@ -756,15 +757,14 @@ function showResult() {
   var det = h('details.det', {}, [h('summary', { text: 'All points' })]); det.appendChild(tb); countUp(tb); c.appendChild(det);
   { var vline = G.solo ? (won ? VSTORY.soloWin : VSTORY.soloLose) : UI.camp ? null : marginLine(won); if (vline) c.appendChild(h('p.voice', { text: vline })); }
   var cd = null; try { cd = UI.camp && GXC.active(); } catch (e) { }
-  if (cd) {   /* Story: say which goal decided the chapter and which star goals were met */
-    var M = metrics(G), ok0 = false; try { ok0 = M.won && testOk(cd.stars[0].test, M); } catch (e) { }
-    c.appendChild(h('p', { style: 'font-weight:800;margin:8px 0 2px', text: ok0 ? 'Chapter won: ' + cd.goal.text.replace(/\.$/, '') + ' ✓' : 'Not yet: ' + cd.goal.text.replace(/\.$/, '') + (M.won || /^win/i.test(cd.goal.text) ? '.' : ', and win the game.') }));
-    var ul = h('ul', { style: 'margin:2px 0;padding-left:20px' }); cd.stars.forEach(function (st, i) { var g = testOk(st.test, M); ul.appendChild(h('li', { text: (g ? '★ ' : '☆ ') + st.text + (g ? ', done' : ', not yet') + (i === 0 ? ' (main goal)' : '') })); });
+  if (cd) {   /* journey: which goal decided the stop and which of the others were met */
+    var M = VBJ.metrics(G), ok0 = false; try { ok0 = M.won && VBJ.testOk(cd.stars[0].test, M); } catch (e) { }
+    c.appendChild(h('p', { style: 'font-weight:800;margin:8px 0 2px', text: ok0 ? 'Stop won: ' + cd.goal.text.replace(/\.$/, '') + ' ✓' : 'Not yet: ' + cd.goal.text.replace(/\.$/, '') + (M.won || /^win/i.test(cd.goal.text) ? '.' : ', and win the game.') }));
+    var ul = h('ul', { style: 'margin:2px 0;padding-left:20px' }); cd.stars.forEach(function (st, i) { var g = VBJ.testOk(st.test, M); ul.appendChild(h('li', { text: (g ? '★ ' : '☆ ') + st.text + (g ? ', done' : ', not yet') + (i === 0 ? ' (main goal)' : '') })); });
     c.appendChild(ul);
-    var lo = !ok0 && VSTORY.storyLose[cd.id]; if (lo) { var who = (CAMPAIGN.cast && CAMPAIGN.cast[lo.who]) || {}; c.appendChild(h('p.voice', {}, [h('b', { text: (who.name || 'Odo') + ': ' }), document.createTextNode(lo.text)])); }
   }
   var ac = h('div.acts', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:10px' });
-  if (cd) ac.appendChild(h('button.btn', { type: 'button', id: 'campfin', text: 'Continue the story', onclick: function () { rs.hidden = true; try { GXC.finish(G); } catch (e) { console.error(e); } } }));
+  if (cd) ac.appendChild(h('button.btn', { type: 'button', id: 'campfin', text: 'Go on', onclick: function () { rs.hidden = true; try { GXC.finish(G); } catch (e) { console.error(e); } } }));
   else if (UI.first) ac.appendChild(h('button.btn', { type: 'button', id: 'fullB', text: 'Play: a new game', onclick: FG.full }));
   else ac.appendChild(h('button.btn', { type: 'button', id: 'again', text: 'Play again', onclick: function () { startGame(Object.assign({}, UI.lastOpts)); } }));
   ac.appendChild(h('button.btn.alt', { type: 'button', id: 'lookB', text: 'Look at the board', onclick: function () { rs.hidden = true; } }));
@@ -784,7 +784,7 @@ function showTitle() {
   c.appendChild(h('button.btn' + (known ? '.sec' : '.big'), { type: 'button', id: 'tutB', 'data-a': 'tut', text: mid ? 'Go on with the first game' : 'First game', onclick: FG.resume }));
   c.appendChild(h('button.btn' + (known ? '.big' : '.sec'), { type: 'button', id: 'quickB', 'data-a': 'start', text: 'Play the full game', onclick: showSetup }));
   if (hasSave()) c.appendChild(h('button.btn.alt', { type: 'button', id: 'resumeB', text: 'Continue saved game', onclick: resume }));
-  c.appendChild(h('button.btn.alt', { type: 'button', id: 'storyB', text: 'Story', onclick: storyOpen }));
+  c.appendChild(h('button.btn.alt', { type: 'button', id: 'storyB', html: 'Journey<small>' + VBJ.line() + '</small>', onclick: VBJ.open }));
   c.appendChild(h('button.btn.alt', { type: 'button', id: 'howB', text: 'Rules', onclick: function () { GX.show('rulesd'); } }));
   st.appendChild(c); try { artApply(st); } catch (e) { } musSync();
 }
@@ -844,7 +844,7 @@ function drawers() {
     GX.settings({
       id: 'setd', title: 'Menu',
       menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Lessons', function () { GX.close(); lessonsOpen(); }],
-        ['New game', function () { GX.close(); if (UI.camp && GXC.active()) startChapter(GXC.active()); else if (UI.first) FG.start(); else startGame(Object.assign({}, UI.lastOpts)); }, !!(G && !G.over)],
+        ['New game', function () { GX.close(); if (UI.camp && GXC.active()) startGame(Object.assign({}, UI.lastOpts)); else if (UI.first) FG.start(); else startGame(Object.assign({}, UI.lastOpts)); }, !!(G && !G.over)],
         ['Leave', function () { GX.close(); showTitle(); }]]; },
       sound: function (S) {
         S.appendChild(GX.row('Sound', GX.onoff(!UI.mute, function (v) { UI.mute = !v; try { localStorage.setItem('vob_mute', UI.mute ? '1' : '0'); } catch (e) { } musSync(); })));
@@ -885,69 +885,25 @@ function idleHelp() {   /* first game only (2.6): after 8 quiet seconds the dice
 }
 function lessonsOpen() { if (window.VBLESSONS) VBLESSONS.open(); }
 
-/* ---------------- Story (gx-campaign) ---------------- */
-function storyOpen() { $('#start').hidden = true; try { GXC.open(); } catch (e) { console.error(e); showTitle(); } }
-function startChapter(def) {
-  var tw = def.twist, bonus = {}, setup = def.setup || {}, o = def.opponent || {};
-  if (tw) {
-    if (tw.id === 'boss-silver') bonus[1] = { silver: tw.param || 0 };
-    if (tw.id === 'boss-workers') bonus[1] = { workers: tw.param || 0 };
-    if (tw.id === 'boss-vp') bonus[1] = { vp: tw.param || 0 };
-    if (tw.id === 'boss-first') bonus[1] = { first: true };
-    if (tw.id === 'you-workers') bonus[0] = { workers: -(tw.param || 1) };
-  }
-  var n = setup.players || 2, names = {}; for (var i = 1; i < n; i++) names[i] = i === 1 ? o.name : VB.SEATNAME[i];
-  UI.lastOpts = { n: n, phases: setup.phases || 5, ai: o.aiLevel || 'normal', style: o.aiStyle || null, names: names, bonus: bonus, noBlack: tw && tw.id === 'no-black', mode: 'story', map: setup.map || 1, sameMap: true };
-  startGame(UI.lastOpts);
-}
-function metrics(G) {
-  var p = G.P[0], best = 0; G.P.forEach(function (q, i) { if (i) best = Math.max(best, q.vp); });
-  return { won: G.winner === 0, score: p.vp, margin: p.vp - best, regions: p.stat.regions, land: VB.estateFilled(p), sales: p.stat.sales, chain: p.stat.chain, silver: p.silver, winSales: G.winner === 0 ? p.stat.sales : 0, winChain: G.winner === 0 ? p.stat.chain : 0 };
-}
-function testOk(t, M) { if (!t) return true; var v = M[t.k], op = t.op || '>=', x = t.v; if (x == null) return !!v; return op === '>=' ? v >= x : op === '<=' ? v <= x : op === '>' ? v > x : op === '<' ? v < x : v === x; }
-/* live chapter goals: chips over the dock (Story only), with counters */
+/* ---------------- Journey (journey.js) ---------------- */
+/* live goals of the stop: chips over the dock (journey only), with counters; the stop's own rule stands beside them */
 var GSHORT = { won: 'Win', sales: 'Sold', land: 'Built', score: 'Score', chain: 'Chain', regions: 'Fields', margin: 'Lead', winSales: 'Sold', winChain: 'Chain' };
 function goalChips() {
   var d = null, box = $('#docktitle'); try { d = UI.camp && GXC.active(); } catch (e) { } box.innerHTML = ''; $('#dock').classList.toggle('hasgoals', !!d); if (!d) return;
-  var M = metrics(G);
+  var M = VBJ.metrics(G); VBJ.ruleShort(G).forEach(function (r) { box.appendChild(h('span.gchip.rule', { title: 'Holds for everybody: ' + d.stop.new, text: r })); });
   d.stars.forEach(function (s, i) {
-    var t = s.test, k = { winSales: 'sales', winChain: 'chain' }[t.k] || t.k, ok = k !== t.k ? M[k] >= t.v && M.margin > 0 : t.k === 'won' ? M.margin > 0 : testOk(t, M);
+    var t = s.test, k = { winSales: 'sales', winChain: 'chain' }[t.k] || t.k, ok = k !== t.k ? M[k] >= t.v && M.margin > 0 : t.k === 'won' ? M.margin > 0 : VBJ.testOk(t, M);
     var txt = t.k === 'won' ? (ok ? 'Winning' : 'Behind') : (GSHORT[t.k] || 'Goal') + ' ' + Math.max(M[k], t.k === 'margin' ? -99 : 0) + '/' + t.v + (k !== t.k ? ' + win' : '');
-    box.appendChild(h('span.gchip' + (ok ? '.ok' : '') + (i === 0 ? '.main' : ''), { title: (i === 0 ? 'Chapter goal: ' : 'Star goal: ') + s.text, text: (ok ? '✓ ' : (i === 0 ? '◆ ' : '☆ ')) + txt }));
+    box.appendChild(h('span.gchip' + (ok ? '.ok' : '') + (i === 0 ? '.main' : ''), { title: (i === 0 ? 'Goal: ' : 'Star goal: ') + s.text, text: (ok ? '✓ ' : (i === 0 ? '◆ ' : '☆ ')) + txt }));
   });
 }
-function storyInit() {
-  try {
-    GXC.init({
-      game: 'vale-of-banners', data: window.CAMPAIGN, startChapter: startChapter,
-      isWon: function (G, def) { var M = metrics(G), g = def.goal || {};
-        /* ONE rule for every chapter: you must win the game AND meet the chapter goal (= first star) */
-        if (g.type === 'score') return M.won && M.score >= g.value; if (g.type === 'margin') return M.won && M.margin >= g.value;
-        return M.won && testOk(def.stars[0].test, M); },
-      metrics: metrics,
-      portrait: function (who) { var st = String(who || ''); if (st.indexOf('portrait-') !== 0 && st.indexOf('boss-') !== 0) st = 'portrait-' + st; return ART.img[st] ? 'media/' + st + '.webp' : null; },
-      onExit: function () { showTitle(); },
-      scores: function (G) { return G.P.map(function (p) { return p.vp; }); },
-      seats: function (G) { return G.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.human ? null : s.ai }; }); },
-      headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'First game'; b.addEventListener('click', function () { GXC.close(); FG.resume(); }); return [b]; }
-    });
-  } catch (e) { console.error(e); }
-}
-
 /* ---------------- boot ---------------- */
 function boot() {
   GX.init({ key: 'vob' });
-  drawers(); hintInit(); storyInit(); musicInit(); feelInit();
+  drawers(); hintInit(); VBJ.init(); musicInit(); feelInit();
   GX.onResize(function () { if (G) render(); });
   addEventListener('resize', function () { if (G) render(); });
   try { artLoad(); } catch (e) { }
-  /* Story map: a tap on any chapter or head button always answers (locked chapters say why) */
-  document.addEventListener('click', function (e) {
-    var n = e.target.closest && e.target.closest('.gxc-node,.gxc-ib'); if (!n) return;
-    var lab = n.getAttribute('aria-label') || n.textContent || ''; n.setAttribute('data-tapped', '1');
-    setTimeout(function () { var m = [].slice.call(document.querySelectorAll('.gxc-node,.gxc-ib')).filter(function (x) { return x.getAttribute('aria-label') === lab || x.textContent === n.textContent; })[0]; if (m) m.setAttribute('data-tapped', String(Date.now() % 100000)); }, 80);
-    setTimeout(function () { toast(/lock/i.test(lab) || n.disabled || n.classList.contains('locked') ? 'Win the previous chapter to open this one' : lab.split(',')[0].trim()); }, 30);
-  }, true);
   document.addEventListener('pointerdown', function () { try { GA.unlock(); } catch (e) { } musSync(); idleHelp(); }, { once: false });
   document.addEventListener('click', function (e) {   /* not my move: a tap anywhere on the table goes on, and never opens a piece */
     var t = e.target; if (!G || !$('#start').hidden || tvOpen() || !(UI.gate || rivalNow())) return;

@@ -16,10 +16,9 @@ function newGame(mode, o) {
   else if (mode === 'hot') ai = new Array(np).fill(null);
   else if (mode === 'ai') ai = chars.map(ch => lvOf(ch));
   else ai = chars.map((ch, i) => i === 0 ? null : lvOf(ch));
-  const names = chars.map(ch => PN[ch]); if (o.camp && o.camp.opponent && o.camp.opponent.name) names[1] = o.camp.opponent.name.split(' ').pop();   // short name for the table (the boss card shows the full one)
+  const names = chars.map(ch => PN[ch]); if (o.camp) { ai = o.ai; o.names.forEach((n, i) => { if (n) names[i] = n; }); }   // short names for the table (the stop card shows the full one)
   const seed = UI.seed != null ? UI.seed : (Date.now() ^ (Math.random() * 1e9)) | 0; UI.seed = null;
-  G = CF.newGame({ players: np, seed, names, ai, chars, setMode: sets === 'random' ? 'random' : sets, tubes: !!c.tubes && mode !== 'tutorial' && mode !== 'guided' && !o.camp, guided: mode === 'guided', length: mode === 'tutorial' ? 2 : undefined, firstCard: mode === 'tutorial' ? 'pick' : mode === 'guided' ? 'lucky7' : (o.camp && o.camp.setup && o.camp.setup.firstCard) || undefined });
-  if (o.camp) campTwist(G, o.camp.twist);
+  G = CF.newGame({ players: np, seed, names, ai, chars, setMode: typeof sets === 'object' ? 1 : sets, sets: typeof sets === 'object' ? sets : undefined, rule: o.camp ? o.camp.setup.rule : undefined, tubes: !!c.tubes && mode !== 'tutorial' && mode !== 'guided', guided: mode === 'guided', length: mode === 'tutorial' ? 2 : undefined, firstCard: mode === 'tutorial' ? 'pick' : mode === 'guided' ? 'lucky7' : (o.camp && o.camp.setup && o.camp.setup.firstCard) || undefined });
   if (mode === 'tutorial') G.force = 'thick';      // day 2 (the last day) turns up Thick Skin: a blue card, the limit is 9 all day
   UI.camp = o.camp || null; UI.mode = mode; UI.cfg = c; UI.started = true; UI.holder = -1; UI.focus = 0; UI.evN = G.evN; UI.over = null; UI.overShown = false; UI.rsOpen = false; UI.repSeen = 0; UI.shopSel = []; UI.potSig = ''; UI.tip = null; UI.tipRound = {}; UI.tipMark = null; UI.tipOpen = false; UI.hotShared = 0; UI.tipq = []; UI.tipShown = {};
   UI.coach = { level: mode === 'tutorial' ? 'off' : mode === 'guided' ? 'full' : (UI.coach.level === 'full' && mode !== 'guided' ? 'light' : UI.coach.level), seen: {} };
@@ -98,7 +97,7 @@ function playEvents(first) {
 // ---------- the computer players ----------
 function aiOK() { return !(typeof NET !== 'undefined' && NET.on && !isHost()); }
 function schedule() {
-  if (!G || !UI.started || G.phase === 'over' || !aiOK()) return;
+  if (!G || !UI.started || G.phase === 'over' || !aiOK() || window.GXR && GXR.isOpen()) return;
   let pend = CF.pending(G); const brew = G.phase === 'brew';
   if (!UI.sim && G.phase !== 'eval') {                                      // one thing at a time: the makers brew after you, one maker after the other
     if ($('#goalcard.dayc')) return;                                          // a card is being read (closing it calls schedule() again)
@@ -120,7 +119,7 @@ function schedule() {
 function aiStep(s) {
   if (!G || G.phase === 'over' || !G.players[s] || !G.players[s].ai) return;
   if (CF.pending(G).indexOf(s) < 0) return;
-  if (UI.rsOpen && G.phase !== 'eval' && !UI.sim) return;
+  if (window.GXR && GXR.isOpen() || UI.rsOpen && G.phase !== 'eval' && !UI.sim) return;
   let m; try { m = CF.AI.choose(G, s); } catch (e) { console.error(e); m = null; }
   if (!m) { const l = CF.moves(G, s); m = l[0]; }
   if (!m) return;

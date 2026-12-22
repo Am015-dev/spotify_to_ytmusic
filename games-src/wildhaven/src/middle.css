@@ -1,43 +1,43 @@
-/* the shared middle of the table (src/middle.js): one wooden board with printed areas */
-.whm { container-type: inline-size; display: flex; flex-direction: column; gap: 8px; padding: 10px; box-sizing: border-box; border-radius: 12px; border: 3px solid #5a3818; color: #2b2418; font-size: 16px; line-height: 1.2;
-  background: repeating-linear-gradient(90deg, rgba(90, 56, 24, .05) 0 2px, transparent 2px 46px), #d2ad72; box-shadow: 0 4px 0 #4a2d12, 0 8px 16px rgba(20, 10, 2, .4); }
+/* the shared middle of the table (src/middle.js): one cream board with printed areas */
+.whm { container-type: inline-size; display: flex; flex-direction: column; gap: 8px; padding: 10px; box-sizing: border-box; border-radius: 12px; border: 4px solid #f0c98c; color: #4a3540; font-size: var(--t2); line-height: 1.2;
+  background: #fffaf0; box-shadow: 0 5px 0 #e9cfa4, 0 10px 18px rgba(110, 70, 80, .14); }
 .whm button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; text-align: left; cursor: pointer; min-width: 0; }
-.whm button:focus-visible { outline: 3px solid #1d4f8a; outline-offset: 2px; }
+.whm button:focus-visible { outline: 3px solid #4a7bb5; outline-offset: 2px; }
 .whm b { font-weight: 800; }
 .whm .wh-ic, .whm .wh-ic svg { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; }
 .whm-rep { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
-.whm .whm-reptr { display: flex; } .whm-rc { position: relative; flex: 1 1 0; min-width: 0; height: 32px; display: grid; place-items: center; background: #ece0f3; border: 1px solid #7a5aa8; margin-left: -1px; }
-.whm-rc small { font-size: 14px; color: #4b3570; } .whm-far { background: #d9c9e6; }
+.whm .whm-reptr { display: flex; } .whm-rc { position: relative; flex: 1 1 0; min-width: 0; height: 32px; display: grid; place-items: center; background: #f3ecfb; border: 1px solid #c3aee6; margin-left: -1px; }
+.whm-rc small { font-size: var(--t1); color: #4b3471; } .whm-far { background: #e0d2ec; }
 .whm-disc { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); } .whm-disc + .whm-disc { transform: translate(-30%, -20%); }
-.whm-mp { display: inline-block; width: 18px; height: 20px; background: var(--sc, #b89a68); flex: none; clip-path: path('M9 0a5 5 0 0 1 4 8c3 1 5 5 5 12H0C0 13 2 9 5 8A5 5 0 0 1 9 0z'); }
-.whm-mp.whm-disc { width: 20px; height: 20px; clip-path: none; border-radius: 50%; border: 2px solid #fffaf0; box-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
-.whm-mp.whm-hole { background: rgba(70, 40, 12, .28); } .whm-mp.whm-away { background: #7d6238; opacity: .75; }
+.whm-mp { display: inline-block; width: 18px; height: 20px; background: var(--sc, #f6dcb4); flex: none; clip-path: path('M9 0a5 5 0 0 1 4 8c3 1 5 5 5 12H0C0 13 2 9 5 8A5 5 0 0 1 9 0z'); }
+.whm-mp.whm-disc { width: 20px; height: 20px; clip-path: none; border-radius: 50%; border: 2px solid #fefaf1; box-shadow: 0 1px 3px rgba(110, 70, 80, .21); }
+.whm-mp.whm-hole { background: #e9dcd0; } .whm-mp.whm-away { background: #d9c3ae; }
 .whm-disp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .whm .whm-card { position: relative; height: 96px; border-radius: 8px; }
 .whm .whm-card .wht-card { position: absolute; inset: 0; width: auto; height: auto; margin: 0; transform: none; --cw: 100%; --ch: 96px; }
 .whm .whm-card .wht-cfv .wht-cap, .whm .whm-card .wht-csize, .whm .whm-card .wht-cicons { display: none; }
-.whm .whm-card .wht-cpic { height: 52px; } .whm .whm-card .wht-cname { position: absolute; left: 2px; right: 2px; top: 53px; bottom: auto; max-height: 2.12em; font-size: 14px; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; padding: 0; }
-.whm-num { position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #2b2418; color: #fff; font: 800 14px/20px system-ui, sans-serif; text-align: center; z-index: 2; }
-.whm-out .wht-card { filter: brightness(.74) saturate(.6); }
-.whm-rope::before { content: ''; position: absolute; left: -5px; top: -3px; bottom: -3px; width: 4px; border-radius: 2px; background: repeating-linear-gradient(180deg, #fff3d0 0 6px, #7a3b1e 6px 12px); z-index: 3; }
-.whm-lit { outline: 3px solid #f2c230; outline-offset: 1px; }
-.whm p { margin: 0; } .whm-reach { font-size: 16px; }
+.whm .whm-card .wht-cpic { height: 52px; } .whm .whm-card .wht-cname { position: absolute; left: 2px; right: 2px; top: 53px; bottom: auto; max-height: 2.12em; font-size: var(--t1); line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; padding: 0; }
+.whm-num { position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fdeccd; color: var(--ink); font: 800 var(--t1)/20px var(--body); text-align: center; z-index: 2; }
+.whm-out .wht-card { filter: saturate(.35); opacity: .62; }
+.whm-rope::before { content: ''; position: absolute; left: -5px; top: -3px; bottom: -3px; width: 4px; border-radius: 2px; background: repeating-linear-gradient(180deg, #fff6e5 0 6px, #edc48e 6px 12px); z-index: 3; }
+.whm-lit { outline: 3px solid #f5c73d; outline-offset: 1px; }
+.whm p { margin: 0; } .whm-reach { font-size: var(--t2); }
 .whm-tasks { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr .78fr; gap: 6px; }
-.whm .whm-task { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: #efe1bd; box-shadow: inset 0 0 0 2px #8a5aa8; }
-.whm-th { display: flex; justify-content: space-between; align-items: center; gap: 4px; } .whm-str { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2b2418; color: #fff; font: 800 15px/24px system-ui, sans-serif; text-align: center; }
-.whm-stand { display: flex; gap: 2px; min-height: 20px; } .whm-items { display: flex; flex-wrap: wrap; gap: 3px; font-size: 15px; } .whm-zoo { margin-right: 5px; } .whm-gone { text-decoration: line-through; color: #6d5f45; }
+.whm .whm-task { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: #f3ecfb; box-shadow: inset 0 0 0 2px #c3aee6; }
+.whm-th { display: flex; justify-content: space-between; align-items: center; gap: 4px; } .whm-str { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fdeccd; color: var(--ink); font: 800 var(--t2)/24px var(--body); text-align: center; }
+.whm-stand { display: flex; gap: 2px; min-height: 20px; } .whm-items { display: flex; flex-wrap: wrap; gap: 3px; font-size: var(--t2); } .whm-zoo { margin-right: 5px; } .whm-gone { text-decoration: line-through; color: #7a5f6c; }
 .whm-uni { width: 100%; }
 .whm-projs { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 6px; }
-.whm .whm-proj { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: #e4ecd2; box-shadow: inset 0 0 0 2px #2f6b3c; }
-.whm-ph2 { display: flex; align-items: center; gap: 5px; } .whm-ph2 .whm-ic { width: 24px; height: 24px; flex: none; object-fit: cover; border-radius: 4px; } .whm-want { font-size: 15px; }
-.whm-lvs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: auto; } .whm-lv { display: flex; flex-direction: column; align-items: center; border-radius: 6px; background: #fbf6e4; padding: 2px 0; white-space: nowrap; } .whm-lv small { font-size: 15px; }
-.whm-lv.whm-open { box-shadow: inset 0 0 0 3px #2f7a3a; } .whm-lv.whm-took { background: var(--sc); color: #fff; } .whm-lv.whm-shut { background: repeating-linear-gradient(135deg, #b9ab86 0 6px, #a3946e 6px 12px); } .whm-lv.whm-shut > * { visibility: hidden; }
+.whm .whm-proj { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: #ecf7de; box-shadow: inset 0 0 0 2px #a9d38c; }
+.whm-ph2 { display: flex; align-items: center; gap: 5px; } .whm-ph2 .whm-ic { width: 24px; height: 24px; flex: none; object-fit: cover; border-radius: 4px; } .whm-want { font-size: var(--t2); }
+.whm-lvs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: auto; } .whm-lv { display: flex; flex-direction: column; align-items: center; border-radius: 6px; background: #fff6e5; padding: 2px 0; white-space: nowrap; } .whm-lv small { font-size: var(--t2); }
+.whm-lv.whm-open { box-shadow: inset 0 0 0 3px #358241; } .whm-lv.whm-took { background: var(--sc); color:#fff; } .whm-lv.whm-shut { background: #f0dcb8; } .whm-lv.whm-shut > * { visibility: hidden; }
 .whm-low { display: flex; gap: 12px; align-items: center; } .whm .whm-brk { flex: 1 1 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; }
-.whm-brt { display: flex; align-items: center; } .whm-brt i { position: relative; flex: 1 1 0; height: 20px; background: #efe1bd; border: 1px solid #6b4423; margin-left: -1px; } .whm-brt .whm-past { background: #c98a3c; } .whm-brt .whm-gate { background: #b83e2c; height: 28px; }
-.whm-now::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #2b2418; border: 2px solid #fffaf0; transform: translate(-50%, -50%); z-index: 1; }
+.whm-brt { display: flex; align-items: center; } .whm-brt i { position: relative; flex: 1 1 0; height: 20px; background: #fbe8cb; border: 1px solid #e6c48f; margin-left: -1px; } .whm-brt .whm-past { background: #f7cf7c; } .whm-brt .whm-gate { background: #ee7a6c; border-radius: 6px; height: 28px; }
+.whm-now::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #ee7a6c; border: 3px solid #fff; box-shadow: 0 1px 3px rgba(110, 70, 80, .4); transform: translate(-50%, -50%); z-index: 1; }
 .whm .whm-don { flex: none; display: flex; gap: 6px; align-items: center; }
-.whm-pls { display: flex; flex-wrap: wrap; gap: 6px 14px; } .whm .whm-pl { display: flex; align-items: center; gap: 6px; } .whm-pl b { color: var(--sc); background: #fbf4e2; border-radius: 5px; padding: 1px 6px; } .whm-hs { display: flex; gap: 1px; }
-.whm-line { min-height: 2.4em; padding: 4px 8px; border-radius: 7px; background: #fbf4e2; font-size: 16px; }
+.whm-pls { display: flex; flex-wrap: wrap; gap: 6px 14px; } .whm .whm-pl { display: flex; align-items: center; gap: 6px; } .whm-pl b { color: var(--sc); background: #fff6e5; border-radius: 5px; padding: 1px 6px; } .whm-hs { display: flex; gap: 1px; }
+.whm-line { min-height: 2.4em; padding: 4px 8px; border-radius: 7px; background: #fdf0dc; font-size: var(--t2); }
 @container (max-width: 480px) {
   .whm-tasks { grid-template-columns: 1fr 1fr; } .whm-disp { grid-template-columns: repeat(3, minmax(0, 1fr)); } .whm .whm-rep { grid-template-columns: 1fr; gap: 2px; } .whm-low { flex-direction: column; align-items: stretch; gap: 4px; }
   .whm button { min-height: 44px; } .whm-rope::before { left: -5px; }
@@ -46,55 +46,55 @@
 #wht.wht-pc:not(.wht-sl) .wht-seats:has(.whm) .wht-seatme { display: none; }
 #wht.wht-pc:not(.wht-sl) .wht-seats:has(.whm) .wht-seat:not(.wht-seatme) { flex: 0 1 auto; min-height: 0; grid-template-rows: auto minmax(0, auto); }
 .wht-tvlab { display: none; }
-@media (max-width: 719px) { #whtview { flex-direction: column; } #whtview .wht-tvlab { display: block; font-size: 14px; line-height: 1; font-weight: 700; } #whtview svg { width: 20px; height: 20px; } }
+@media (max-width: 719px) { #whtview { flex-direction: column; } #whtview .wht-tvlab { display: block; font-size: var(--t1); line-height: 1; font-weight: 700; } #whtview svg { width: 20px; height: 20px; } }
 #wht.wht-pc:not(.wht-sl) .wht-seats[data-n="3"]:has(.whm), #wht.wht-pc:not(.wht-sl) .wht-seats[data-n="4"]:has(.whm) { display: grid; gap: 10px 8px; grid-template-columns: 1fr 1fr; }
 #wht.wht-pc:not(.wht-sl) .wht-seats[data-n="4"]:has(.whm) { grid-template-columns: 1fr 1fr 1fr; }
 #wht.wht-pc:not(.wht-sl) .wht-seats[data-n="3"] > .whm, #wht.wht-pc:not(.wht-sl) .wht-seats[data-n="4"] > .whm { grid-column: 1 / -1; }
 #wht.wht-pc:not(.wht-sl) .wht-seats[data-n="3"]:has(.whm) .wht-seat:not(.wht-seatme), #wht.wht-pc:not(.wht-sl) .wht-seats[data-n="4"]:has(.whm) .wht-seat:not(.wht-seatme) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nm" "map" "tk"; grid-template-rows: auto auto auto; justify-items: stretch; min-width: 0; padding: 8px 6px; }
-#wht.wht-pc:not(.wht-sl) .wht-seats[data-n="4"]:has(.whm) .wht-seatnm b { font-size: 16px; padding-left: 6px; padding-right: 6px; }
+#wht.wht-pc:not(.wht-sl) .wht-seats[data-n="4"]:has(.whm) .wht-seatnm b { font-size: var(--t2); padding-left: 6px; padding-right: 6px; }
 @media (min-width: 1000px) and (max-height: 899px) {   /* a low laptop screen: small rival maps, the shared board scrolls in its own frame */
   #wht.wht-pc:not(.wht-sl) .wht-left:has(.whm) { min-height: 0; }
   #wht.wht-pc:not(.wht-sl) .wht-seats:has(.whm) { flex: 1 1 auto; height: 100%; margin-bottom: 0; align-content: start; grid-template-rows: auto minmax(0, 1fr); }
   #wht.wht-pc:not(.wht-sl) .wht-seats:has(.whm) .wht-seat:not(.wht-seatme) { flex: 0 0 auto; }
   #wht.wht-pc:not(.wht-sl) .wht-seats:has(.whm) .wht-seatmap { height: 130px; }
-  #wht.wht-pc:not(.wht-sl) .wht-seats > .whm { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-color: #5a3818 #d2ad72; }
+  #wht.wht-pc:not(.wht-sl) .wht-seats > .whm { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-color: #fdeccd #f6dcb4; }
   .whm > * { flex-shrink: 0; }
 }
 /* the race track and my secret goals (full game) */
 .wht-pbot:empty { display: none; }
 .wht-ptop:has(.whm-race) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
-.whm-race { min-width: 0; display: flex; flex-direction: column; gap: 6px; color: #3a2a10; }
+.whm-race { min-width: 0; display: flex; flex-direction: column; gap: 6px; color: #4a3540; }
 .whm-racehd { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 78px 0 86px; }
 #wht .whm-racehd .wht-stlab { flex: none; width: auto; }
-.whm-aim { font-size: 16px; line-height: 1.2; text-align: center; }
+.whm-aim { font-size: var(--t2); line-height: 1.2; text-align: center; }
 .whm-lane { gap: 8px !important; }
-.whm-lname { flex: 0 0 78px; padding: 1px 6px; box-sizing: border-box; border-radius: 5px; background: var(--sc); color: #fff; font-size: 16px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.whm-gap { flex: 0 0 70px; font-size: 16px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.whm-lname { flex: 0 0 78px; padding: 1px 6px; box-sizing: border-box; border-radius: 5px; background: var(--sc); color:#fff; font-size: var(--t2); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.whm-gap { flex: 0 0 70px; font-size: var(--t2); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #wht .whm-lane .wht-stcells { gap: 0; margin: 0 8px; }
-.whm-lane .wht-stc { border-radius: 0; background: #f6ecd0; } .whm-lane .whm-ten { box-shadow: inset 1px 0 0 #b49a63; }
-.whm-lane .whm-ga { background: #f2c94c; } .whm-lane .whm-gc { background: #5fb06f; }
-#wht .whm-mk-cons { border-radius: 7px; border-color: #bfe6b4; }
+.whm-lane .wht-stc { border-radius: 0; background: #fff6e5; } .whm-lane .whm-ten { box-shadow: inset 1px 0 0 #e6c9a0; }
+.whm-lane .whm-ga { background: #facd44; } .whm-lane .whm-gc { background: #72bc80; }
+#wht .whm-mk-cons { border-radius: 7px; border-color: #c8ecbd; }
 .wht-goals { flex: 1 1 auto; min-width: 0; } .wht-goals[hidden], .wht-goalb[hidden] { display: none !important; }
 .whm-goals { display: flex; gap: 10px; }
-.whm-goal { flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 3px 10px; border-radius: 7px; background: #f6ecd2; color: #2b2418; font-size: 16px; line-height: 1.2; }
+.whm-goal { flex: 0 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 3px 10px; border-radius: 7px; background: #fff6e5; color: #4a3540; font-size: var(--t2); line-height: 1.2; }
 .whm-goal > b { grid-column: 1; } .whm-gtx { grid-column: 1; } .whm-steps { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 4px; }
-.whm-steps i { font-style: normal; font-weight: 700; display: flex; align-items: center; gap: 2px; padding: 3px 5px; border-radius: 5px; background: #e4d3a6; white-space: nowrap; } .whm-steps small { font-size: 16px; font-weight: 800; margin-right: 3px; } .whm-steps small::after { content: ':'; }
-.whm-steps .whm-hit { background: #2f6b3c; color: #fff; } .whm-steps .wh-ic, .whm-steps .wh-ic svg { width: 16px; height: 16px; display: inline-block; }
+.whm-steps i { font-style: normal; font-weight: 700; display: flex; align-items: center; gap: 2px; padding: 3px 5px; border-radius: 5px; background: #fbe8cb; white-space: nowrap; } .whm-steps small { font-size: var(--t2); font-weight: 800; margin-right: 3px; } .whm-steps small::after { content: ':'; }
+.whm-steps .whm-hit { background: #358246; color: #fffaf0; } .whm-steps .wh-ic, .whm-steps .wh-ic svg { width: 16px; height: 16px; display: inline-block; }
 .whm-goalwin, .wh-sheet .whm-goals, .whm-goalwin .whm-goals { display: flex; flex-direction: column; gap: 10px; } .whm-goalwin .whm-goal, .wh-sheet .whm-goal { grid-template-columns: 1fr; padding: 10px 12px; row-gap: 4px; } .whm-goalwin .whm-steps, .wh-sheet .whm-steps { grid-column: 1; grid-row: auto; }
-.whm-goalwin p { margin: 0; font-size: 16px; line-height: 1.35; }
-.wht-goalb { flex: 0 0 auto; min-height: 44px; max-width: 78px; padding: 2px 8px; border: 0; border-radius: 7px; background: #f6ecd2; color: #2b2418; font: 700 14px/1.15 system-ui, sans-serif; box-shadow: 3px 3px 0 -1px #cdb67c, 0 3px 6px rgba(0, 0, 0, .4); }
+.whm-goalwin p { margin: 0; font-size: var(--t2); line-height: 1.35; }
+.wht-goalb { flex: 0 0 auto; min-height: 44px; max-width: 78px; padding: 2px 8px; border: 0; border-radius: 7px; background: #fff6e5; color: #4a3540; font: 700 var(--t1)/1.15 var(--body); box-shadow: 3px 3px 0 -1px #e6c9a0, 0 3px 6px rgba(110, 70, 80, .17); }
 @media (max-width: 719px) {
   .wht-ptop:has(.whm-race) { position: relative; display: block; } .wht-ptop:has(.whm-race) > .wht-owner { position: absolute; left: 0; top: 0; }
-  .whm-race { gap: 4px; } .whm-racehd { padding: 0 0 0 114px; min-height: 24px; } #wht.wht-ph .whm-racehd .wht-stlab { font-size: 14px; letter-spacing: -.3px; } .whm-aim { font-size: 14px; white-space: nowrap; }
-  .whm-lname { flex-basis: 60px; font-size: 14px; padding: 0 4px; } .whm-gap { flex-basis: 60px; font-size: 14px; } .whm-lane { gap: 4px !important; }
+  .whm-race { gap: 4px; } .whm-racehd { padding: 0 0 0 114px; min-height: 24px; } #wht.wht-ph .whm-racehd .wht-stlab { font-size: var(--t1); letter-spacing: -.3px; } .whm-aim { font-size: var(--t1); white-space: nowrap; }
+  .whm-lname { flex-basis: 60px; font-size: var(--t1); padding: 0 4px; } .whm-gap { flex-basis: 60px; font-size: var(--t1); } .whm-lane { gap: 4px !important; }
 }
 /* the conditions of a card: red until I have them */
 .wht-cpic { position: relative; }
 .wh-needs { position: absolute; right: 2px; bottom: 2px; display: flex; gap: 2px; z-index: 1; }
-.wh-needs i { display: inline-flex; white-space: nowrap; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fbf6e4; color: #1f5a2d; font: 800 14px/20px system-ui, sans-serif; box-shadow: 0 0 0 1px #6d8f5e; }
-.wh-needs i.wh-nono { color: #a3261a; box-shadow: 0 0 0 1px #a3261a; }
+.wh-needs i { display: inline-flex; white-space: nowrap; align-items: center; gap: 1px; height: 20px; padding: 0 3px; border-radius: 5px; background: #fff6e5; color: #4a3540; font: 800 var(--t1)/20px var(--body); box-shadow: 0 0 0 1px #7ca06b; }
+.wh-needs i.wh-nono { color: #a62317; box-shadow: 0 0 0 1px #c1291a; }
 #wht .wh-needs img, .wh-needs .wh-ic, .wh-needs .wh-ic svg { width: 16px !important; height: 16px !important; object-fit: cover; border-radius: 50%; display: block; filter: none; }
-.wh-need { display: flex; align-items: center; gap: 6px; margin: 3px 6px 0; font-size: 16px; font-weight: 700; color: #1f5a2d; } .wh-need.wh-nono { color: #a3261a; } .wh-need .wh-pic, .wh-need .wh-ic, .wh-need .wh-ic svg { width: 24px; height: 24px; }
+.wh-need { display: flex; align-items: center; gap: 6px; margin: 3px 6px 0; font-size: var(--t2); font-weight: 700; color: #4a3540; } .wh-need.wh-nono { color: #a62317; } .wh-need .wh-pic, .wh-need .wh-ic, .wh-need .wh-ic svg { width: 24px; height: 24px; }
 .whm .whm-card .wh-needs { right: 1px; bottom: 1px; } .whm .whm-card .wh-needs i { height: 18px; line-height: 18px; padding: 0 2px; }
 #wht.wht-ph.wht-glancehand .wht-hand .wh-needs { bottom: 0; right: 0; } #wht.wht-ph .wht-hand .wh-needs i { height: 18px; line-height: 18px; padding: 0 2px; }
 #wht.wht-ph.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(8):last-child) { --ch: 112px !important; } #wht.wht-ph.wht-short.wht-handon.wht-trayhand:has(.wht-hand.wht-many > .wht-card:nth-child(8):last-child) { --dockR: 342px; }
@@ -105,7 +105,7 @@
   #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-act { grid-template-columns: 40% minmax(0, 1fr); }
 }
 /* the piece I am holding over the map: clearly not one of the lit spaces */
-#wht .wh-hex.wh-ghost polygon:first-child { fill: #fff6c9 !important; stroke: #6b3a12 !important; stroke-width: 4 !important; stroke-dasharray: 6 3; opacity: 1 !important; }
+#wht .wh-hex.wh-ghost polygon:first-child { fill: #fff6e5 !important; stroke: #d3a878 !important; stroke-width: 4 !important; stroke-dasharray: 6 3; opacity: 1 !important; }
 #wht.wht-ph .wht-acts .wht-an { letter-spacing: -.6px; padding-left: 0 !important; padding-right: 0 !important; }
 /* laptop: my X-tokens come out onto the board's edge without shrinking the map (4.6b) */
 #wht.wht-pc:not(.wht-sl) .wht-pbot:has(> .wht-xtray:only-child) { height: 0; min-height: 0; margin: 0; padding: 0; align-items: flex-end; position: relative; z-index: 3; }
@@ -131,30 +131,42 @@
 }
 
 /* the printed edges of a zoo map (middle.js edge) */
-.whm-edge { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0; border: 0; background: none; color: #2b2418; font: inherit; cursor: pointer; }
+.whm-edge { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0; border: 0; background: none; color: #4a3540; font: inherit; cursor: pointer; }
 .whm-edge0 { left: 0; } .whm-edge1 { right: 0; }
-.whm-eg { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border-radius: 10px; border: 2px solid #8a6a34; background: #f1e2bd; }
-.whm-eg > b { font-size: 16px; line-height: 1.1; text-align: center; } .whm-er { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.whm-eg-inc { background: #e3d3ea; border-color: #7a5aa8; } .whm-eg-once { background: #fbeeb9; border-color: #b18a22; } .whm-eg-zoo, .whm-eg-uni { background: #d5e6f0; border-color: #4a7d9c; } .whm-eg-help { background: #f3d2b8; border-color: #b0672f; }
+.whm-eg { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border-radius: 10px; border: 2px solid #e6c9a0; background: #fbe8cb; }
+.whm-eg > b { font-size: var(--t2); line-height: 1.1; text-align: center; } .whm-er { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.whm-eg-inc { background: #eadcf0; border-color: #8a6cb4; } .whm-eg-once { background: #fbe8cb; border-color: #e6c9a0; } .whm-eg-zoo, .whm-eg-uni { background: #dfedf5; border-color: #548eb1; } .whm-eg-help { background: #fbe8cb; border-color: #e6c9a0; }
 .whm-et { font-style: normal; position: relative; width: 44px; height: 45px; display: grid; place-items: center; } .whm-et svg { width: 44px; height: 45px; display: block; }
-.whm-et small { width: 36px; height: 36px; border-radius: 50%; border: 2px dashed rgba(60, 40, 15, .5); display: grid; place-items: center; font-size: 16px; font-style: normal; font-weight: 700; }
-.whm-et u { position: absolute; left: -3px; top: -3px; width: 15px; height: 15px; border-radius: 3px; background: var(--sc, #2f66ab); border: 1.5px solid #fffaf0; box-shadow: 0 2px 2px rgba(0, 0, 0, .4); }   /* my wooden marker still lies on it */
-.whm-et em { position: absolute; inset: 4px; border-radius: 50%; display: grid; place-items: center; background: #2f7d3b; color: #fff; font: 800 22px/1 system-ui, sans-serif; }
+.whm-et small { width: 36px; height: 36px; border-radius: 50%; border: 2px dashed rgba(110, 70, 80, .21); display: grid; place-items: center; font-size: var(--t2); font-style: normal; font-weight: 700; }
+.whm-et u { position: absolute; left: -3px; top: -3px; width: 15px; height: 15px; border-radius: 3px; background: var(--sc, #3274c7); border: 1.5px solid #fefaf1; box-shadow: 0 2px 2px rgba(110, 70, 80, .17); }   /* my wooden marker still lies on it */
+.whm-et em { position: absolute; inset: 4px; border-radius: 50%; display: grid; place-items: center; background: #358241; color: #fffaf0; font: 800 var(--t3)/1 var(--body); }
 .whm-edge0 .whm-eu svg { opacity: .45; }
-.whm-ew { color: #2b2418; font-size: 16px; line-height: 1.35; } .whm-ew h3 { margin: 14px 0 2px; font-size: 18px; } .whm-ew p { margin: 0 0 6px; }
-.whm-ewr { display: flex; align-items: center; gap: 10px; padding: 4px 0; } .whm-ewr svg { width: 40px; height: 41px; flex: none; } .whm-ewr.whm-eu { color: #6a5f4c; }
+.whm-ew { color: #4a3540; font-size: var(--t2); line-height: 1.35; } .whm-ew h3 { margin: 14px 0 2px; font-size: var(--t3); } .whm-ew p { margin: 0 0 6px; }
+.whm-ewr { display: flex; align-items: center; gap: 10px; padding: 4px 0; } .whm-ewr svg { width: 40px; height: 41px; flex: none; } .whm-ewr.whm-eu { color: #7a5f6c; }
 button.wht-owner { border: 0; font-family: inherit; min-height: 0 !important; min-width: 0; cursor: pointer; }
 #wht.wht-ph button.wht-owner::after { content: " \203A"; } #wht.wht-ph button.wht-owner::before { content: ''; position: absolute; inset: -11px -8px; }
 /* phone (4.6b): the map keeps its size and its place through a whole turn. One tray height for every step; only the starting hand, before the game, has more */
 #wht.wht-ph.wht-v-zoo:not(.wht-evon):not(.wht-actson.wht-trayhand) { --dockR: 326px !important; }
-#wht.wht-ph.wht-short.wht-v-zoo:not(.wht-evon):not(.wht-actson.wht-trayhand) { --dockR: 262px !important; }
+#wht.wht-ph.wht-short.wht-v-zoo:not(.wht-evon):not(.wht-actson.wht-trayhand) { --dockR: 292px !important; }
 #wht.wht-ph .wht-boardwrap.wht-big:not(.wht-measure) { align-content: start; }
 /* many cards beside a tray: one row that slides, the next card peeks in at the edge */
 #wht.wht-ph.wht-v-zoo.wht-trayhand:not(.wht-actson) .wht-hand.wht-many { --ch: 112px !important; flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x proximity; --cw: 82px; -webkit-overflow-scrolling: touch; }
 #wht.wht-ph.wht-v-zoo.wht-trayhand:not(.wht-actson) .wht-hand.wht-many > .wht-card { flex: 0 0 auto; scroll-snap-align: start; }
 
 /* the journey: a drawn valley (valley.js) in the shared journey kit */
-.gxc.gxj-on { --gxj-head: #3a2614; --gxj-go: #2f7d3b; --gxj-road: #e9d3a0; --gxj-road-edge: #8a6a3a; --gxj-walk: #f2b01e; --gxj-walk-edge: #a8700f; --gxj-ahead: #b08a4e; --gxj-next: #d8562f; --gxj-done: #7cc68f; --gxj-ink: #2b2418; --gxj-dim: #5e5038; }
-.gxj-lv { background: #20140a !important; }
+.gxc.gxj-on { --gxj-head: #2f7642; --gxj-go: #2f7642; --gxj-road: #fbe3b8; --gxj-road-edge: #e3bb82; --gxj-walk: #f7c23c; --gxj-walk-edge: #dc9c2c; --gxj-ahead: #f3dcb4; --gxj-next: #ee6a4c; --gxj-done: #7cc98c; --gxj-ink: #4a3540; --gxj-dim: #7a5f6c; --gxj-card: #fffaf0; --gxj-line: #ecd3ae; --gxj-title: var(--head); }
+.gxc.gxj-on .gxj-lv { background: #28643a; } .gxc.gxj-on .gxj-t h2 { font-weight: 400; } .gxc.gxj-on .gxj-scrim { background: rgba(255, 244, 222, .72); } .gxc.gxj-on .gxj-row .gxj-sec, .gxc.gxj-on .gxj-x { background: #fdeccd; }
 /* laptop: a long name in the display gets three lines, nothing is cut */
-#wht.wht-pc .whm .whm-card .wht-cpic { height: 42px !important; } #wht.wht-pc .whm .whm-card .wht-cname { top: 43px !important; bottom: 1px !important; height: auto !important; max-height: none; display: block !important; font-size: 15px !important; line-height: 1.02 !important; overflow: hidden; }
+#wht.wht-pc .whm .whm-card .wht-cpic { height: 42px !important; } #wht.wht-pc .whm .whm-card .wht-cname { top: 43px !important; bottom: 1px !important; height: auto !important; max-height: none; display: block !important; font-size: var(--t2) !important; line-height: 1.02 !important; overflow: hidden; }
+#wht .whm .whm-card .wht-cname, #whtview ~ .whm .wht-cname, .whm .whm-card .wht-cname { letter-spacing: -.6px !important; font-weight: 700; hyphens: auto; overflow-wrap: break-word; }
+#wht .whm .whm-card .wht-cname.wht-lw, .whm .whm-card .wht-cname.wht-lw { letter-spacing: -1.2px !important; left: 0 !important; right: 0 !important; }
+/* the shared journey kit on the game's five sizes */
+.gxc.gxj-on :is(.gxj-t p, .gxj-lv button, .gxj-ib, .gxj-call small, .gxj-k, .gxj-sec, dt, dd, .gxj-more, .gxj-more span, p, li) { font-size: var(--t2); } .gxc.gxj-on :is(.gxj-call b, .gxj-sign, .gxj-go, .gxj-line, .gxj-who b, .gxj-card b) { font-size: var(--t3) !important; } .gxc.gxj-on :is(h2, h3) { font-size: var(--t4) !important; }
+.gx-drawer-body { font-size: var(--t2); }
+/* the shared result card in the game's type and ink */
+body #gxse, body #gxse button { font-family: var(--body); } body #gxse * { text-shadow: none !important; } body #gxse :is(h1, h2, h3) { font-family: var(--head); font-weight: 400; font-size: var(--t4); } body #gxse :is(p, small, span) { color: var(--ink); }
+input[type=range] { accent-color: var(--leaf) !important; }
+/* the rules book (shell/gx-rules.css) in the picture-book look */
+#gxr#gxr.gxr { background: rgba(255, 244, 222, .74); font-family: var(--body); } #gxr#gxr .gxr-book { box-shadow: 0 14px 40px rgba(110, 70, 80, .3); } #gxr#gxr :is(header b, h2) { font-weight: 400; font-family: var(--head) !important; }
+#gxr .wh-rulepic { display: block; width: min(100%, 440px); margin: 18px 0 4px; border-radius: 20px; }
+@media (min-width: 900px) { #gxr#gxr .gxr-book { border: 6px solid #f0c98c; border-radius: 28px; } }

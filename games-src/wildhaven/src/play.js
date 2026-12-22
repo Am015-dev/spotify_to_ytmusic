@@ -583,7 +583,7 @@ var WHP = (function () {
     var ids = []; res.forEach(function (x) { x.an.forEach(function (id) { ids.push(id); }); });
     ids.slice(0, 6).forEach(function (id, i) {
       var a = WH.CARD[id] || {}, f = el('figure', 'wh-brka'); f.style.animationDelay = (0.45 + i * 0.35) + 's';
-      var u = WHART.url('a-' + id.slice(1)); if (u) { var im = el('img'); im.src = u; im.alt = ''; f.appendChild(im); } else if (WHART.emoji(id)) f.appendChild(el('span', 'wh-brkemo', WHART.emoji(id)));
+      var u = WHART.url('a-' + id.slice(1)); if (u) { var im = el('img'); im.src = u; im.alt = ''; f.appendChild(im); }
       f.appendChild(el('figcaption', '', WHR.nm(id)));
       if (a.ap) f.appendChild(el('em', '', '+' + a.ap));
       row.appendChild(f);
@@ -617,6 +617,7 @@ var WHP = (function () {
   var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0, aiAct = '';   // director: every rival step stays in view >= 1.2 s; a long turn shortens its later steps, it never hides one
   function runAI() {
     clearTimeout(timer);
+    if (window.GXR && GXR.isOpen()) { timer = setTimeout(runAI, 400); return; }   // the rival waits while the rules book is open
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
     if (aiPause && Date.now() < aiPause && !turbo()) { timer = setTimeout(runAI, aiPause - Date.now()); return; }
@@ -813,13 +814,14 @@ var WHP = (function () {
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
   var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); 18 rounds is a labelled variant
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
-  /* start screen: full-bleed scene (bg-title / bg-title-tall slots, the zoo map until they exist), big title, Play = the full real game
+  /* start screen: the drawn scene (animals walking to the gate), big title, Play = the full real game
      (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Lessons), settings in a window */
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
-    // scene: bg-title (wide) / bg-title-tall (portrait) when dropped in, else the nearest present picture; only present files are requested
-    var tall = innerHeight > innerWidth, pick = (tall ? ['bg-title-tall', 'bg-title'] : ['bg-title']).map(WHART.url).filter(Boolean)[0];   // owner's title slots only; else the clean table-style backdrop (no stray painting)
-    T.style.setProperty('--wh-tbg', pick ? 'url(' + pick + ')' : 'none'); T.classList.toggle('wh-tclean', !pick);
+    var tall = innerHeight > innerWidth, W0 = tall ? 900 : 1600, H0 = tall ? 1620 : 900, sc = el('div', 'art' + (tall ? ' wh-tall' : '')); sc.setAttribute('role', 'img'); sc.setAttribute('aria-label', 'The animals walk to the zoo gate');
+    sc.appendChild(WHART.img(tall ? 'bg-title-tall' : 'bg-title', 'wh-tland', ''));
+    WH_WORLD.walk[tall ? 1 : 0].forEach(function (q, i) { var b = WHART.box(q[0]), w = q[3] * b[2] / b[3], m = WHART.img('c-' + q[0], 'wh-twalk' + (q[4] ? ' wh-tflip' : ''), ''); m.style.cssText = 'left:' + (q[1] - w / 2) / W0 * 100 + '%;top:' + (q[2] - q[3]) / H0 * 100 + '%;width:' + w / W0 * 100 + '%;--i:' + i; sc.appendChild(m); });
+    T.appendChild(sc);
     document.body.classList.add('wh-titleon'); try { WHSFX.ambient(false); } catch (e) { }
     T.appendChild(el('div', 'shade'));
     var gear = el('button', 'wh-gear'); gear.type = 'button'; gear.id = 'wh-gear'; gear.setAttribute('aria-label', 'Settings');
@@ -827,12 +829,7 @@ var WHP = (function () {
     gear.onclick = function () { T.style.zIndex = '40'; var m = $('#menubtn'); if (m) m.click(); };
     T.appendChild(gear);
     var box = el('div', 'wh-tbox');
-    var fan = pick ? [] : ['a426', 'a406', 'a428'].filter(function (id) { return WHART.card(id); });   // no owner title art: three animals of the game as cards (4.12b: the landscape showed no animal)
-    T.classList.toggle('wh-hashero', !!fan.length);
-    if (fan.length) { var hf = el('div', 'wh-thero wh-tfan'); hf.setAttribute('aria-hidden', 'true');
-      fan.forEach(function (id) { var fc = el('div', 'wh-tcard'), im = document.createElement('img'); im.alt = ''; im.src = WHART.card(id); fc.appendChild(im); fc.appendChild(el('b', '', WHR.nm(id))); hf.appendChild(fc); }); box.appendChild(hf); }
-    box.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven'));
-    box.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.'));
+    var sg = el('div', 'wh-tsign'); sg.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven')); sg.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.')); box.appendChild(sg);
     var cont = hasSave(), big = el('div', 'wh-bigs'), go = function () { T.hidden = true; document.body.classList.remove('wh-titleon'); };
     if (cont) {
       var ct = el('button', 'wh-primary wh-big wh-pulse', 'Continue'); ct.id = 'wh-cont'; ct.type = 'button'; ct.setAttribute('data-gx-primary', '');
@@ -855,11 +852,11 @@ var WHP = (function () {
   }
   function playWin() {   // the real game: rivals, level, zoo map
     var T = $('#wh-title'); if (T && !T.hidden) T.style.zIndex = '40';
-    var w = el('div', 'wh-quick');
+    var w = el('div', 'wh-quick'), op = el('div', 'wh-qopts'); w.appendChild(op);
     var sl = el('p', 'wh-solo', SOLO); sl.hidden = quick.n !== 0;
-    w.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; sl.hidden = v !== 0; }));
-    w.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
-    w.appendChild(sl);
+    op.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; sl.hidden = v !== 0; }));
+    op.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
+    op.appendChild(sl);
     // the zoo map: dealt two and keep one (the real setup), any of the ten, or the first-game map for everybody
     var ADV = WH.DATA.maps.filter(function (m) { return m.ability; }).map(function (m) { return m.id; }), ALL = WH.DATA.maps.map(function (m) { return m.id; });
     if (!quick.how) { quick.how = 'first'; try { if (localStorage.getItem('wh-played')) quick.how = 'deal'; } catch (e) { } }   // the book: the basic map for a first game, then two are dealt
@@ -877,10 +874,10 @@ var WHP = (function () {
         box.appendChild(b);
       });
     };
-    mw.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['pick', 'All ten']], quick.how, function (v) { quick.how = v; cards(); }));
+    op.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['pick', 'All ten']], quick.how, function (v) { quick.how = v; cards(); }));
     mw.appendChild(box); cards(); w.appendChild(mw);
-    w.appendChild(seg('Length', [[0, 'Full game'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; }));
-    w.appendChild(el('p', 'wh-solo', 'Full game: it ends when somebody\'s appeal and conservation markers meet. 18 rounds is a short house rule.'));
+    op.appendChild(seg('Length', [[0, 'Full game'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; }));
+    op.appendChild(el('p', 'wh-solo', 'Full game: it ends when somebody\'s appeal and conservation markers meet. 18 rounds is a short house rule.'));
     var qb = el('button', 'wh-primary', 'Start game'); qb.id = 'wh-qstart'; qb.type = 'button';
     qb.onclick = function () { try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } newGame({ first: quick.len ? 0 : 'random', rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: dealMaps(quick.map, quick.n) }); };
     w.appendChild(qb);
