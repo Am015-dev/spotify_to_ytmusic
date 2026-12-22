@@ -32,7 +32,7 @@ SRC = [(n, p, n in OPTIONAL) for n, p in SHELL_JS] + [(f, os.path.join(S, f), Fa
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css', 'gx-stage-end.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
-if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<style>\n' + rd(os.path.join(S, 'table.css')) + '\n</style>\n</head>')
+if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<style>\n' + rd(os.path.join(S, 'table.css')) + '\n' + rd(os.path.join(S, 'middle.css')) + '\n</style>\n</head>')
 
 js, skipped = [], []
 for f, p, optional in SRC:

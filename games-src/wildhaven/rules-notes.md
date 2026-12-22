@@ -93,3 +93,6 @@ Solo: no break marker; 27 turns in rounds 7,6,5,4,3,2 with a break after the fir
 | Beginner maps | 1 conservation at once and at every break on the left edge | 3 money at the break | same | shop review |
 Still ours: where the hexes, rocks, water, locked and bonus spaces lie, and the order and mix of the other left-edge bonuses. Not built: extra bonuses some
 maps print for the last helper, partner zoos or universities (found only as "certain maps", without a list).
+
+Simulation 22 Dec, computer (easy) on both sides, 64 games per map against the other special maps, seats swapped, 512 games, none stuck, 53 to 59 turns and 8 breaks each:
+C 58 %, D 66 %, E 38 %, F 47 %, G 56 %, H 41 %, I 55 %, J 22 %. Patron Heights is weak for the computer (it covers all three patron spaces in half of its games).
