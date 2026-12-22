@@ -73,48 +73,43 @@ async function pxTextures() {
 function pxChipTex(key) {
   const k = 'chip:' + key; if (PX.tex[k]) return PX.tex[k];
   const c = key[0], v = +key.slice(1), D2 = 128, cv = document.createElement('canvas'); cv.width = cv.height = D2; const x = cv.getContext('2d');
-  const im = PX.img['chip-' + c]; if (im) x.drawImage(im, 0, 0, D2, D2); else { x.fillStyle = D.COLORS[c].css; x.beginPath(); x.arc(64, 64, 60, 0, 7); x.fill(); }
+  const im = PX.img['chip-' + c]; if (im) c === 'W' ? x.drawImage(im, -.14 * D2, -.28 * D2, 1.28 * D2, 1.28 * D2) : x.drawImage(im, 0, 0, D2, D2); else { x.fillStyle = D.COLORS[c].css; x.beginPath(); x.arc(64, 64, 60, 0, 7); x.fill(); }
   x.font = '900 ' + (c === 'W' ? 56 : 58) + 'px Nunito,Trebuchet MS,Segoe UI,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
   const light = c === 'W' || c === 'Y'; x.lineWidth = light ? 5 : 8; x.strokeStyle = light ? '#fff' : '#2a1608'; x.fillStyle = light ? '#3a2616' : '#fff';
   const ty = Math.round(D2 * (c === 'W' ? .79 : .75)); x.strokeText(String(v), 64, ty); x.fillText(String(v), 64, ty);
   return PX.tex[k] = PIXI.Texture.from(cv);
 }
-const BANDS = { n0: '#efe6cf', n1: '#f3efd0', n5: '#e3efc8', n10: '#cde6c4', ruby: '#f4c6cc', spoon: '#f0d8a0' };
-function padKind(i) { return i === D.SPOON ? 'spoon' : D.RUBY[i] ? 'ruby' : D.VP[i] >= 10 ? 'n10' : D.VP[i] >= 5 ? 'n5' : D.VP[i] >= 1 ? 'n1' : 'n0'; }
-// the static board: painted cauldron + the 54 spaces with their numbers, drawn once per size into one texture
+const PXFF = 'Nunito,Trebuchet MS,Segoe UI,sans-serif', RIM = 1.3;   // RIM: the board texture is this much bigger than the track, so the copper rim shows around it
+// the static board: the painted cauldron with 53 quiet sockets in the potion, each with its coin number, drawn once per size into one texture
 function pxBuildBoard(S) {
-  const r = Math.min(2.2, Math.max(1, PX.res)), W = Math.max(64, Math.round(S * r)), cv = document.createElement('canvas'); cv.width = cv.height = W; const x = cv.getContext('2d'); const R = KIT.GEO.R, u = W / (2 * R);
-  const cauldron = PX.img.cauldron; if (cauldron) x.drawImage(cauldron, 0, 0, W, W); else { x.fillStyle = '#2a8a80'; x.beginPath(); x.arc(W / 2, W / 2, W / 2 - 4, 0, 7); x.fill(); }
-  const pads = {}, pd = Math.round(.98 * u); for (const kd in BANDS) { const c = document.createElement('canvas'); c.width = c.height = pd; const y = c.getContext('2d'); if (PX.img.pad) y.drawImage(PX.img.pad, 0, 0, pd, pd); else { y.fillStyle = '#f4ecd2'; y.beginPath(); y.arc(pd / 2, pd / 2, pd / 2, 0, 7); y.fill(); } y.globalCompositeOperation = 'source-atop'; y.globalAlpha = .6; y.fillStyle = BANDS[kd]; y.fillRect(0, 0, pd, pd); pads[kd] = c; }
-  const ff = 'Nunito,Trebuchet MS,Segoe UI,sans-serif';
-  { const P0 = KIT.GEO.pts; x.save(); x.strokeStyle = 'rgba(255,246,220,.5)'; x.lineWidth = Math.max(1.5, .09 * u); x.setLineDash([.1 * u, .12 * u]); x.beginPath(); P0.forEach((q, i) => { const X = W / 2 + q.x * u, Y = W / 2 + q.y * u; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.stroke(); x.restore(); }
-  for (let i = 0; i < KIT.GEO.pts.length; i++) {
-    const p = KIT.GEO.pts[i], X = W / 2 + p.x * u, Y = W / 2 + p.y * u;
-    x.globalAlpha = i === 0 ? .85 : .96; x.drawImage(pads[padKind(i)], X - pd / 2, Y - pd / 2); x.globalAlpha = 1;
-    if (i === 0) continue;
-    x.textAlign = 'center'; x.fillStyle = '#4a2a22';
-    if (i === D.SPOON) { x.font = '900 ' + Math.round(Math.min(.3 * u, Math.max(.22 * u, 12 * r))) + 'px ' + ff; x.fillStyle = '#6a3a12'; x.fillText('15 VP', X, Y - .02 * u); x.fillText('35', X, Y + .3 * u); continue; }
-    { const vb = D.VP[i] > 0; x.font = '900 ' + Math.round((vb ? .4 : .46) * u) + 'px ' + ff; x.fillText(String(D.COINS[i]), X, Y + (vb ? .36 : .16) * u); }
-    if (D.VP[i] > 0) { x.fillStyle = '#7a4a1a'; const fz = Math.min(.38 * u, Math.max(.26 * u, 12.5 * r)), bw = fz * 1.7, bh = fz * 1.2, bx = X - bw / 2, by = Y - .5 * u; x.beginPath(); (x.roundRect ? x.roundRect(bx, by, bw, bh, .07 * u) : x.rect(bx, by, bw, bh)); x.fill(); x.strokeStyle = '#fff6dc'; x.lineWidth = Math.max(1, .03 * u); x.stroke(); x.fillStyle = '#fff6dc'; x.font = '900 ' + Math.round(fz) + 'px ' + ff; x.fillText(String(D.VP[i]), bx + bw / 2, by + bh * .82); }
-    if (D.RUBY[i]) { const rb = PX.img.ruby, sz = .36 * u; if (rb) x.drawImage(rb, X - .52 * u, Y - .6 * u, sz, sz); }
+  const r = Math.min(2.2, Math.max(1, PX.res)), W = Math.max(64, Math.round(S * RIM * r)), cv = document.createElement('canvas'); cv.width = cv.height = W; const x = cv.getContext('2d'), u = S * r / (2 * KIT.GEO.R), P0 = KIT.GEO.pts;
+  x.beginPath(); x.arc(W / 2, W / 2, S * r * .646, 0, 7); x.clip();   // the rim's outer edge (the painted handles are cut off)
+  const im = PX.img.cauldron, cw = S * r * KIT.POOL; if (im) x.drawImage(im, W / 2 - cw / 2, W / 2 - cw / 2, cw, cw); else { x.fillStyle = '#4a3a30'; x.beginPath(); x.arc(W / 2, W / 2, W / 2 - 2, 0, 7); x.fill(); x.fillStyle = '#12484a'; x.beginPath(); x.arc(W / 2, W / 2, S * r / 2, 0, 7); x.fill(); }
+  // one calm potion under the numbers: the foam in the painting stays at the edge
+  x.fillStyle = 'rgba(8,44,46,.5)'; x.beginPath(); x.arc(W / 2, W / 2, S * r * .485, 0, 7); x.fill();
+  x.strokeStyle = 'rgba(255,240,205,.3)'; x.lineWidth = Math.max(2, .1 * u); x.beginPath(); P0.forEach((q, i) => { const X = W / 2 + q.x * u, Y = W / 2 + q.y * u; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.stroke();
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (let i = 1; i < P0.length; i++) {
+    const X = W / 2 + P0[i].x * u, Y = W / 2 + P0[i].y * u, last = i === D.SPOON;
+    x.beginPath(); x.arc(X, Y, .45 * u, 0, 7); x.fillStyle = last ? '#7a4a1a' : '#0d3b3e'; x.fill(); x.lineWidth = Math.max(1, .05 * u); x.strokeStyle = last ? '#ffd774' : 'rgba(255,240,205,.42)'; x.stroke();
+    x.font = '800 ' + Math.round(Math.max(14 * r, .42 * u)) + 'px ' + PXFF; x.fillStyle = '#f3e7c8'; x.fillText(String(D.COINS[i]), X, Y + .03 * u);
+    if (D.RUBY[i] && PX.img.ruby) { const z = .4 * u; x.drawImage(PX.img.ruby, X + .16 * u, Y - .6 * u, z, z); }
   }
-  { const P0 = KIT.GEO.pts; x.fillStyle = 'rgba(255,246,220,.85)'; for (let i = 1; i < P0.length - 1; i += 2) { const a = P0[i], b = P0[i + 1], mx = W / 2 + (a.x + b.x) / 2 * u, my = W / 2 + (a.y + b.y) / 2 * u, ang = Math.atan2(b.y - a.y, b.x - a.x); x.save(); x.translate(mx, my); x.rotate(ang); x.beginPath(); x.moveTo(-.1 * u, -.1 * u); x.lineTo(.12 * u, 0); x.lineTo(-.1 * u, .1 * u); x.closePath(); x.fill(); x.restore(); } }
   return PIXI.Texture.from(cv);
 }
-// W760: the next 8 spaces ahead of the scoring space are drawn big (coin number >= 15 px); every other space is dimmed, so the eye finds "where can my next chip land"
+// the space you would score now and the next 7 are lit parchment discs with coins and points; the rest stay quiet sockets
 function pxAhead(cur) {
-  if (!PX.dimG) { PX.dimG = new PIXI.Graphics(); PX.aheadC = new PIXI.Container(); PX.L.board.addChild(PX.dimG); PX.L.board.addChild(PX.aheadC); }
+  if (!PX.aheadC) { PX.aheadC = new PIXI.Container(); PX.L.board.addChild(PX.aheadC); }
   const key = cur + '|' + PX.S + '|' + Math.round(PX.cx) + '|' + Math.round(PX.cy); if (PX.aheadKey === key) return; PX.aheadKey = key;
-  const g = PX.dimG, k = PX.k, N = KIT.GEO.pts.length, end = Math.min(N - 1, cur + 8), ff = 'Nunito,Trebuchet MS,Segoe UI,sans-serif'; g.clear();
-  for (let i = 1; i < N; i++) { if (i >= cur && i <= end) continue; const q = pxPos(i); g.circle(q.x, q.y, k * .5).fill({ color: 0x1c1020, alpha: .5 }); }
+  const k = PX.k, end = Math.min(KIT.GEO.pts.length - 1, cur + 7);
   PX.aheadC.removeChildren().forEach(c => c.destroy());
-  for (let i = Math.max(1, cur + 1); i <= end; i++) {
+  const text = (t, x, y, size, col) => { const e = new PIXI.Text({ text: t, style: { fontFamily: PXFF, fontWeight: '900', fontSize: size, fill: col } }); e.resolution = Math.max(1, PX.res * 1.5); e.anchor.set(.5); e.x = x; e.y = y; PX.aheadC.addChild(e); };
+  for (let i = Math.max(1, cur); i <= end; i++) {
     const q = pxPos(i), vp = D.VP[i] > 0, b = new PIXI.Graphics();
-    b.circle(q.x, q.y, k * .6).fill(0xfff4d6).stroke({ width: Math.max(2, k * .07), color: 0x7a4a1a }); PX.aheadC.addChild(b);
-    const t = new PIXI.Text({ text: String(D.COINS[i]), style: { fontFamily: ff, fontWeight: '900', fontSize: Math.max(15, Math.round(k * (vp ? .5 : .62))), fill: 0x3a2014 } });
-    t.resolution = Math.max(1, PX.res * 1.5); t.anchor.set(.5); t.x = q.x; t.y = q.y + (vp ? k * .2 : 0); PX.aheadC.addChild(t);
-    if (vp) { const v = new PIXI.Text({ text: '\u2605' + D.VP[i], style: { fontFamily: ff, fontWeight: '900', fontSize: Math.max(13, Math.round(k * .34)), fill: 0x7a4a1a } }); v.resolution = t.resolution; v.anchor.set(.5); v.x = q.x; v.y = q.y - k * .26; PX.aheadC.addChild(v); }
-    if (D.RUBY[i] && PX.tex.ruby) { const r = new PIXI.Sprite(PX.tex.ruby); r.anchor.set(.5); r.width = r.height = k * .36; r.x = q.x + k * .48; r.y = q.y - k * .42; PX.aheadC.addChild(r); }
+    b.circle(q.x, q.y, k * .49).fill(0xfff4d6).stroke({ width: Math.max(1.5, k * .05), color: 0x7a4a1a }); PX.aheadC.addChild(b);
+    text(String(D.COINS[i]), q.x, q.y + (vp ? k * .17 : 0), Math.max(16, Math.round(k * (vp ? .46 : .56))), 0x3a2014);
+    if (vp) text('\u2605' + D.VP[i], q.x, q.y - k * .24, Math.max(13, Math.round(k * .36)), 0x8a3c0a);
+    if (D.RUBY[i] && PX.tex.ruby) { const r = new PIXI.Sprite(PX.tex.ruby); r.anchor.set(.5); r.width = r.height = k * .44; r.x = q.x + k * .38; r.y = q.y - k * .4; PX.aheadC.addChild(r); }
   }
 }
 // ---- layout read ----
@@ -128,7 +123,7 @@ function pxResize(force) {
   pxDirty();
 }
 const pxPos = i => { const p = KIT.GEO.pts[Math.max(0, Math.min(D.TRACK_LEN - 1, i))]; return { x: PX.cx + p.x * PX.k, y: PX.cy + p.y * PX.k }; };
-function pxClear() { for (const [, o] of PX.chips) { try { o.sp.destroy(); o.sh.destroy(); } catch (e) { } } PX.chips.clear(); PX.L.chips && PX.L.chips.removeChildren(); if (PX.boardSp) PX.boardSp.visible = false; if (PX.dimG) { PX.dimG.clear(); PX.aheadC.removeChildren().forEach(c => c.destroy()); PX.aheadKey = ''; } if (PX.ring) PX.ring.visible = false; if (PX.drop) PX.drop.visible = false; if (PX.rat) PX.rat.visible = false; PX.seat = -1; }
+function pxClear() { for (const [, o] of PX.chips) { try { o.sp.destroy(); o.sh.destroy(); } catch (e) { } } PX.chips.clear(); PX.L.chips && PX.L.chips.removeChildren(); if (PX.boardSp) PX.boardSp.visible = false; if (PX.aheadC) { PX.aheadC.removeChildren().forEach(c => c.destroy()); PX.aheadKey = ''; } if (PX.ring) PX.ring.visible = false; if (PX.drop) PX.drop.visible = false; if (PX.rat) PX.rat.visible = false; PX.seat = -1; }
 function pxSync() {
   if (!PX.on) return;
   if (!G || !UI.started) { pxClear(); PX.dirty = true; return; }
@@ -138,8 +133,8 @@ function pxSync() {
   const q = PXQ[PX.q], keyT = S + '|' + PX.res;
   if (PX.texKey !== keyT) { PX.texKey = keyT; try { if (PX.boardSp.texture && PX.boardSp.texture !== PIXI.Texture.EMPTY) PX.boardSp.texture.destroy(true); } catch (e) { } PX.boardSp.texture = pxBuildBoard(S); }
   PX.S = S; PX.cx = cx; PX.cy = cy; PX.k = S / (2 * KIT.GEO.R);
-  PX.boardSp.visible = true; PX.boardSp.width = PX.boardSp.height = S; PX.boardSp.x = cx - S / 2; PX.boardSp.y = cy - S / 2;
-  const bi = $('#bagi'), bb = document.querySelector('#acts .bagb'); if (bb && bb.getBoundingClientRect().width > 4) { const b = bb.getBoundingClientRect(); PX.bag = { x: Math.max(10, Math.min(B.width - 10, b.left - B.left + b.width / 2)), y: Math.min(B.height - 8, b.top - B.top + b.height * .3) }; } else if (bi && bi.getBoundingClientRect().width > 4) { const b = bi.getBoundingClientRect(); PX.bag = { x: b.left - B.left + 18, y: b.top - B.top + 20 }; } else PX.bag = { x: B.width / 2, y: B.height - 8 };
+  PX.boardSp.visible = true; PX.boardSp.width = PX.boardSp.height = S * RIM; PX.boardSp.x = cx - S * RIM / 2; PX.boardSp.y = cy - S * RIM / 2;
+  const bi = $('#bagi'), bb = document.querySelector('#acts .bagb .bagwrap'); if (bb && bb.getBoundingClientRect().width > 4) { const b = bb.getBoundingClientRect(); PX.bag = { x: Math.max(10, Math.min(B.width - 10, b.left - B.left + b.width / 2)), y: Math.min(B.height - 8, b.top - B.top + b.height * .3) }; } else if (bi && bi.getBoundingClientRect().width > 4) { const b = bi.getBoundingClientRect(); PX.bag = { x: b.left - B.left + 18, y: b.top - B.top + 20 }; } else PX.bag = { x: B.width / 2, y: B.height - 8 };
   const csz = .98 * PX.k;
   if (PX.seat !== f) { pxClearChips(); PX.seat = f; PX.snap = true; }
   // chips: reconcile sprites with the pot
@@ -193,7 +188,7 @@ const pxEase = t => 1 - Math.pow(1 - t, 3);
 function pxEvent(e) {
   if (!PX.on || !G) return; const f = focusSeat(); if (e.seat !== f) { return; }
   const q = PXQ[PX.q];
-  if (e.t === 'place' || e.t === 'side') { if (e.t === 'place') PX.flyIds[e.chip.i] = 1; }
+  if (e.t === 'place' || e.t === 'side') { if (e.t === 'place' && !PX.flyIds[e.chip.i]) PX.flyIds[e.chip.i] = 1;   /* keep the delay bfEvent set: first the chip comes out of the bag, then it flies */ }
   else if (e.t === 'flask') { PX.backIds[e.chip.i] = 1; }
   else if (e.t === 'restart') { const p = G.players[f]; p.pot.forEach(c => { PX.backIds[c.i] = 1; }); }
   else if (e.t === 'boom') { if (ANIM && !UI.sim) { PX.nBoom = (PX.nBoom || 0) + 1; PX.boomSeat = f; PX.flash = 1.4; PX.shake = 1.1; if (q.parts) for (let i = 0; i < Math.round(22 * q.parts); i++) pxPuff(PX.cx + (Math.random() - .5) * PX.S * .3, PX.cy + (Math.random() - .5) * PX.S * .3, i); } }
@@ -258,7 +253,7 @@ function pxFrame(ts) {
   pxStepTweens(now); pxStepParts(dt); pxAmbient(dt);
   let moving = PX.tweens.length > 0 || PX.parts.length > 0 || PX.amb.length > 0;
   // the scoring ring pulses; the pot "pops" when a chip lands; shake and flash after an explosion
-  if (PX.ring && PX.ring.visible && PX.ringAt) { const a = .65 + .3 * Math.sin(PX.t * 4); PX.ring.clear(); PX.ring.circle(PX.ringAt.x, PX.ringAt.y, PX.k * .62).stroke({ width: Math.max(2.5, PX.k * .11), color: 0xf2b81e, alpha: q.fx ? a : .9 }); if (q.fx) moving = true; }
+  if (PX.ring && PX.ring.visible && PX.ringAt) { const a = .65 + .3 * Math.sin(PX.t * 4); PX.ring.clear(); PX.ring.circle(PX.ringAt.x, PX.ringAt.y, PX.k * .56).stroke({ width: Math.max(2.5, PX.k * .11), color: 0xf2b81e, alpha: q.fx ? a : .9 }); if (q.fx) moving = true; }
   if (PX.pulse > 0) { PX.pulse = Math.max(0, PX.pulse - dt * 3); const s = 1 + .018 * PX.pulse; PX.L.board.scale.set(s); PX.L.board.pivot.set(PX.cx, PX.cy); PX.L.board.position.set(PX.cx, PX.cy); moving = true; if (PX.pulse === 0) { PX.L.board.scale.set(1); PX.L.board.pivot.set(0, 0); PX.L.board.position.set(0, 0); } }
   const ht = typeof BF !== 'undefined' ? BF.heat || 0 : 0;
   if (PX.shake > 0) { PX.shake = Math.max(0, PX.shake - dt); PX.root.x = (Math.random() - .5) * 18 * PX.shake; PX.root.y = (Math.random() - .5) * 14 * PX.shake; moving = true; if (PX.shake === 0) { PX.root.x = 0; PX.root.y = 0; } }

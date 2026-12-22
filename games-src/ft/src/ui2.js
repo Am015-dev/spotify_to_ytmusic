@@ -17,7 +17,7 @@ if(typeof GXV!=='undefined')GXV.watch(relayout);else addEventListener('resize',(
 const ctr=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
 const spd=()=>UI.speed>1?UI.speed:1;
 function flyEl(inner,cls,from,to,o){o=o||{};const fx=$('#fx');if(!fx||!ANIM)return null;const el=document.createElement('div');el.className='fl '+(cls||'');el.innerHTML=inner;const ms=getComputedStyle($('#grid')).getPropertyValue('--ms')||'18px';el.style.setProperty('--ms',ms);
-  el.style.left=from.x+'px';el.style.top=from.y+'px';fx.appendChild(el);const dur=(o.dur||420)/spd();
+  el.style.left=from.x+'px';el.style.top=from.y+'px';fx.appendChild(el);const dur=(o.dur||700)/spd();
   const dx=to.x-from.x,dy=to.y-from.y;const lift=Math.min(26,Math.hypot(dx,dy)*.25);let done=false;const fin=()=>{if(done)return;done=true;el.remove();if(o.end)o.end()};
   try{const a=el.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${dx/2}px),calc(-50% + ${dy/2-lift}px)) scale(${o.big||1.25})`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${o.end2==null?1:o.end2})`,opacity:o.fade?0:1}],{duration:dur,delay:(o.delay||0)/spd(),easing:'cubic-bezier(.4,.1,.3,1)',fill:'both'});
     a.onfinish=fin;setTimeout(fin,dur+(o.delay||0)/spd()+400)}catch(e){fin()}return el}
@@ -25,6 +25,7 @@ function tileEl(i){return document.querySelector(`#grid [data-tile="${i}"]`)}
 function seatEl(i){return document.querySelector(`#seats [data-seat="${i}"]`)}
 function floatText(txt,at,cls){const fx=$('#fx');if(!fx||!ANIM||(G&&G.over))return;const el=document.createElement('div');el.className='ft '+(cls||'');el.textContent=txt;el.style.top=at.y+'px';fx.appendChild(el);const hw=el.offsetWidth*.6+6;el.style.left=Math.max(hw,Math.min(innerWidth-hw,at.x))+'px';   // keep the whole chip on screen (it pops to 1.2x around its centre)
   setTimeout(()=>el.remove(),1500/spd())}
+const shownRect=(e,w)=>{const r=e.getBoundingClientRect();if(r.width)return r;const b=document.querySelector(`#dock [data-w=${w}]`);return b?b.getBoundingClientRect():r};   // a closed market or djinn window: cards leave from its button
 function animate(prev){const cur=snapState();if(!ANIM||!prev||document.hidden)return;const flights=[];const gains={},loss={};
   for(let i=0;i<cur.tiles.length;i++){const a=prev.tiles[i],b=cur.tiles[i];if(!a||!b)continue;const ca={},cb={};for(const c of a.m.concat(a.hand))ca[c]=(ca[c]||0)+1;for(const c of b.m.concat(b.hand))cb[c]=(cb[c]||0)+1;
     for(const c of new Set([...Object.keys(ca),...Object.keys(cb)])){const d=(cb[c]||0)-(ca[c]||0);for(let k=0;k<Math.abs(d);k++)(d>0?(gains[c]=gains[c]||[]):(loss[c]=loss[c]||[])).push(i)}}
@@ -35,15 +36,15 @@ function animate(prev){const cur=snapState();if(!ANIM||!prev||document.hidden)re
     for(const t of l)flights.push({c,from:{tile:t},to:killing?null:{seat:actor}})}
   let n=0;const nHide={};
   for(const f of flights){const fe=f.from.tile!=null?tileEl(f.from.tile):null;if(!fe)continue;const fr=fe.querySelector('.ms')||fe;const from=ctr(fr.getBoundingClientRect());let to,hid=null,fadeOnly=false;
-    if(f.to&&f.to.tile!=null){const te=tileEl(f.to.tile);if(!te)continue;const nodes=[...te.querySelectorAll(`.mp[data-c="${f.c}"]`)].filter(x=>!x.classList.contains('fhid'));hid=nodes[nodes.length-1]||null;to=ctr((hid||te).getBoundingClientRect());if(hid)hid.classList.add('fhid')}
+    if(f.to&&f.to.tile!=null){const te=tileEl(f.to.tile);if(!te)continue;const nodes=[...te.querySelectorAll(`.mp[data-c="${f.c}"]`)].filter(x=>!x.classList.contains('fhid'));hid=nodes[nodes.length-1]||null;to=ctr((hid||te).getBoundingClientRect());if(hid&&hid.parentNode.dataset.n>1)hid=null;if(hid)hid.classList.add('fhid')}
     else if(f.to&&f.to.seat!=null){const se=seatEl(f.to.seat);if(!se)continue;to=ctr(se.getBoundingClientRect())}else{to={x:from.x,y:from.y-20};fadeOnly=true}
-    flyEl(`<i class="mp" data-c="${f.c}"></i>`,'',from,to,{delay:n*70,end:()=>{if(hid)hid.classList.remove('fhid')},fade:!!(f.to&&f.to.seat!=null)||fadeOnly,end2:f.to&&f.to.seat!=null?.4:fadeOnly?1.6:1});n++}
+    flyEl(`<i class="mp" data-c="${f.c}"></i>`,'',from,to,{delay:n*120,end:()=>{if(hid)hid.classList.remove('fhid')},fade:!!(f.to&&f.to.seat!=null)||fadeOnly,dur:f.to&&f.to.seat!=null?800:700,end2:f.to&&f.to.seat!=null?.7:fadeOnly?1.6:1});n++}
   // the goods row and the djinn row: a card that left flies to whoever took it; new ones slide in
   const take=(oldA,newA)=>{const left=[];let j=0;const used=[];for(let i=0;i<oldA.length;i++){if(j<newA.length&&newA[j]===oldA[i]){j++}else left.push(i)}return {left,added:Math.max(0,newA.length-(oldA.length-left.length))}};
   const mk=take(prev.market,cur.market);const rows=$('#mkt');
-  if(mk.left.length&&rows){const slots=rows.querySelectorAll('.mrow .mcard');for(const i of mk.left){const s=slots[i];if(!s)continue;flyEl(`<span class="mi">${RICON[prev.market[i]]}</span>`,'card',ctr(s.getBoundingClientRect()),seatPoint(actor),{delay:n*70,fade:true,end2:.4});n++}}
+  if(mk.left.length&&rows){const slots=rows.querySelectorAll('.mrow .mcard');for(const i of mk.left){const s=slots[i];if(!s)continue;flyEl(`<span class="mi">${RICON[prev.market[i]]}</span>`,'card',ctr(shownRect(s,'mkt')),seatPoint(actor),{delay:n*120,fade:true,end2:.4});n++}}
   if(mk.added&&rows){const slots=rows.querySelectorAll('.mrow .mcard:not(.empty)');for(let k=Math.max(0,slots.length-mk.added);k<slots.length;k++){slots[k].classList.add('newc')}}
-  const dj=take(prev.djRow,cur.djRow);if(dj.left.length&&rows){const dr=rows.querySelector('.drow');const r=dr.getBoundingClientRect();for(const i of dj.left){flyEl(`<i class="fdj" style="background-image:url(media/djinn-${prev.djRow[i]}.webp)"></i>`,'card',{x:r.left+r.width*(i+.5)/Math.max(3,prev.djRow.length),y:r.top+r.height/2},seatPoint(actor),{delay:n*70,fade:true,end2:.4});n++}}
+  const dj=take(prev.djRow,cur.djRow);if(dj.left.length&&rows){const dr=rows.querySelector('.drow');const r=shownRect(dr,'dj');for(const i of dj.left){flyEl(`<i class="fdj" style="background-image:url(media/djinn-${prev.djRow[i]}.webp)"></i>`,'card',{x:r.left+r.width*(i+.5)/Math.max(3,prev.djRow.length),y:r.top+r.height/2},seatPoint(actor),{delay:n*120,fade:true,end2:.4});n++}}
   if(dj.added&&rows){const cs=rows.querySelectorAll('.drow .dcard:not(.th)');for(let k=Math.max(0,cs.length-dj.added);k<cs.length;k++)cs[k].classList.add('newc')}
   // tokens that appeared: camels, tents, palms, palaces
   for(let i=0;i<cur.tiles.length;i++){const a=prev.tiles[i],b=cur.tiles[i];if(!a)continue;const te=tileEl(i);if(!te)continue;
