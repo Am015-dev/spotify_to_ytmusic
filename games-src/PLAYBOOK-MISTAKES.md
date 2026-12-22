@@ -7,6 +7,7 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | vinegrave | "gameplay is very bad, it is just tap anywhere, no strategy, there is no aim of the game, nothing to understand, not the rules of the real game" (new table; our review gave gameplay 8) | 3.5, 3.12, 3.13; the full real rules before anything else |
 | 22 Dec | redline-rally | "it looks like a spreadsheet, not a fun game; even pixel art games of 128 kB look much better" (the new table: right parts, white panels, flat shapes, half the screen empty; our review gave it 8) | 4.14 |
 | 22 Dec | gloamwar/Basileia | "has improved but it misses the fun and the joy of the board game, very stiff and boring, not like a strategy game; the gameplay needs to improve a lot" | the table is accepted as better; 3.12 |
 | 22 Dec | doorkick-dungeon | "you miss several cards" (our expansion sets had 52 to 59 cards, the published ones about 112) | an expansion is done when its number and mix of cards match the published set; count and write the table before saying "included" |
@@ -133,6 +134,14 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     - Every tap changes something on the table. A tap that only opens the next tap is cut.
     - Offer a game that fits an evening on a sofa (30 to 40 minutes, both ways to win in reach from the first turn), the long one beside it.
 
+3.13 The aim is on the table, not in the rules page (Vinegrave, 22 Dec).
+    - From the first turn I see HOW points are made, each source with my number and the rival's, and what the next step of each costs me.
+    - I follow a plan over several turns: the parts I collect now visibly lead to something big (a guardian beaten, a row of the temple, a strong card).
+    - "+1 of something" three times is no choice. Suggestion cards that name the next tap are the "Best aim" of 3.12 in another dress: gone, a Hint on request.
+    - Test of strategy, by simulation: random legal play against Normal wins under 10 %, always taking the hint under 60 %, two different plans within
+      15 points of each other. Fails = the game is not ready, however it looks.
+    - "Simplified on purpose" is not ours to decide: whatever a player of the real game would miss in his first game is built in.
+
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
 4.0 Start from the real table: list what lies in front of a player in the real game (his mat, what sits on it, what he moves with his hand)
@@ -256,7 +265,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
 | thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
-| vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
+| vinegrave | 5 3 7 7 5 7 | 5 3 7 8 5 8 | owner NO (22 Dec, 2nd): no aim, no strategy, not the real rules (our scores were wrong and are corrected); real rules + strategy in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | hoardbreakers | - | - | NEW (owner, 22 Dec): co-op dungeon adventure, brief in hoardbreakers/BRIEF.md; slice in work |
