@@ -256,8 +256,8 @@ function scoreOf(p){const s={coins:p.coins,advisors:0,sages:0,crafters:0,djinns:
   if(G.ex.artisans){const most=G.pl.every(q=>q.art<=p.art);s.crafters=p.art*(most?3:2)+(hasDj(p,'sana')?DJN.sana*p.art:0);
     for(const k of p.items)if(ITEMS[k].kind==='precious')s.items+=ITEMS[k].vp+(hasDj(p,'jawhar')?DJN.jawhar:0)}
   for(const k of p.dj)s.djinns+=DJ[k].vp;if(hasDj(p,'majlis'))s.djinns+=DJN.majlis*p.dj.length;
-  let cities=0;for(const t of G.board){const own=owner(t);if(own!==p.i)continue;s.tiles+=t.v;const dbl=G.ex.sultan&&lakeNear(t.i)?2:1;s.palms+=t.palm*(hasDj(p,'nakhla')?DJN.nakhla:3)*dbl;s.palaces+=t.pal*5*dbl;
-    if(t.tent===p.i)s.tiles+=AROUND(t.i).filter(j=>!G.board[j].blue&&!G.board[j].block).length;if(t.k==='city')cities++}
+  let cities=0;for(const t of G.board){const own=owner(t);if(own!==p.i)continue;if(t.k==='city')cities++;else s.tiles+=t.v;const dbl=G.ex.sultan&&lakeNear(t.i)?2:1;s.palms+=t.palm*(hasDj(p,'nakhla')?DJN.nakhla:3)*dbl;s.palaces+=t.pal*5*dbl;
+    if(t.tent===p.i)s.tiles+=AROUND(t.i).filter(j=>!G.board[j].blue&&!G.board[j].block).length}
   if(cities)s.cities=CITYVP(cities);
   s.goods=goodsBest(p);s.total=Object.values(s).reduce((a,b)=>a+b,0);return s}
 function goodsScore(res){const c={};for(const r of res)c[r]=(c[r]||0)+1;let tot=0;while(true){const kinds=Object.keys(c).filter(k=>c[k]>0);if(!kinds.length)break;tot+=SETVP[Math.min(kinds.length,9)];for(const k of kinds)c[k]--}return tot}

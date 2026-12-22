@@ -16,7 +16,7 @@ const TILEDEF={
   exchange:{n:'Spice Exchange',blue:false,x:'You may pay 4 coins for any 1 face-up goods card.'},
   ravine:{n:'Ravine',blue:false,x:'Impassable. Nothing may ever stand here.',block:1},
   lake:{n:'Great Lake',blue:true,x:'Impassable. Palms and palaces on tiles touching it score double.',block:1},
-  city:{n:'Wonder City',blue:true,x:'Worth more the more you hold: 5 / 20 / 45 / 80 / 125.'}};
+  city:{n:'Wonder City',blue:true,x:'All your cities together score 5, 20, 45, 80 or 125 for 1 to 5 held.'}};
 const TILESET=[['village',5,5],['sacred',6,4],['sacred',10,1],['sacred',12,1],['sacred',15,1],['oasis',8,6],['small',6,8],['large',4,4]];
 const TILESET_ART=[['workshop',5,3],['exchange',10,2],['ravine',0,1]];
 const TILESET_WHIM=[['city',5,3,'blue'],['city',5,2,'red'],['lake',0,1]];
@@ -50,4 +50,4 @@ const THIEVES={
   elder:{n:'White Cutpurse',x:'Each rival gives up a djinn; you take one of them.'},
   artisan:{n:'Purple Cutpurse',x:'Each rival gives up an item; you take one of them.'}};
 
-const CITYVP=c=>5*c*c;
+const CITYVP=c=>5*c*c;   // for ALL cities held; the 5 on the tile is already in it

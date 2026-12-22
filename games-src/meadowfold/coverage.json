@@ -1,0 +1,1148 @@
+{
+ "slug": "meadowfold",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2024,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Draw pouch",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Central board (2-4 players: 5 pockets; solo side: 3)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Valley boards, two sides (one per player)",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Side A spaces",
+     "published": 23,
+     "ours": 23,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Side B spaces (column shape 4,3,4,3,4,3,4 not checked on a flat picture)",
+     "published": 25,
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Scoring reminder cards",
+     "published": 4,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "an on-screen scoring panel instead of 4 cards"
+    },
+    {
+     "what": "Blue water tokens",
+     "published": 23,
+     "ours": 23,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Grey mountain tokens",
+     "published": 23,
+     "ours": 23,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Brown trunk tokens",
+     "published": 21,
+     "ours": 21,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Green leaf tokens",
+     "published": 19,
+     "ours": 19,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Yellow field tokens",
+     "published": 19,
+     "ours": 19,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Red building tokens",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Animal cubes",
+     "published": 75,
+     "ours": "no limit",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "supply not counted; a test shows games stay within 75. The publisher web list says 70, the rule book 75"
+    },
+    {
+     "what": "Spirit cubes",
+     "published": 4,
+     "ours": "no limit",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "one per kept spirit, drawn on screen"
+    },
+    {
+     "what": "Animal cards (number)",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Animal card faces (habitat and point track each)",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "LIST",
+     "note": "all 32 agree in shape, heights and track with a second fan list; 9 of them (1, 2, 6, 11, 13, 18, 22, 24, 30) also read on public pictures, the other 23 on no readable picture; one test per card"
+    },
+    {
+     "what": "Spirit cards (number)",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Spirit card 33: fields: 2 per group of 1-2, 10 per group of 3+",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Spirit card 34: 5 per field group, singles too",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "habitat agrees in two fan lists; bonus tested"
+    },
+    {
+     "what": "Spirit card 35: 4 per tree of height 2 or 3",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "habitat agrees in two fan lists; bonus tested"
+    },
+    {
+     "what": "Spirit card 36: trees by height 3/3/1",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "habitat agrees in two fan lists; bonus tested"
+    },
+    {
+     "what": "Spirit card 37: 4 per building group",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "habitat agrees in two fan lists; bonus tested"
+    },
+    {
+     "what": "Spirit card 38: 6 per group of 2+ buildings",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "habitat agrees in two fan lists; bonus tested"
+    },
+    {
+     "what": "Spirit card 39: 4 per mountain of height 2 or 3, isolated too",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Spirit card 40: mountains by height 3/3/1",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Spirit card 41: 7 per water group of 2+",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "habitat agrees in two fan lists; bonus tested"
+    },
+    {
+     "what": "Spirit card 42: 2 per water token",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "habitat agrees in two fan lists; bonus tested"
+    },
+    {
+     "what": "Scoresheet pad",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "result screen instead"
+    },
+    {
+     "what": "Rule book",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "own-words rules pages (rules.js)"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: all 120 tokens in the pouch; each of the 5 pockets gets 3 at random",
+     "state": "in",
+     "test": "rules-test.js: 5 pockets of 3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: animal cards shuffled, 5 face up, rest is the draw pile",
+     "state": "in",
+     "test": "rules-test.js: 5 face-up cards, 27 in the pile",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set-up: all players use the same board side (A advised for first games)",
+     "state": "in",
+     "test": "rules-test.js: all players use the same board side",
+     "source": "BOOK"
+    },
+    {
+     "rule": "First player: whoever last saw a fine landscape; then clockwise",
+     "state": "ours",
+     "test": "",
+     "source": "BOOK",
+     "note": "seat 1 (you) starts; table flavour only"
+    },
+    {
+     "rule": "A turn: one mandatory token action, optional actions in any order and between two token placements",
+     "state": "in",
+     "test": "rules-test.js: a card may be taken between two tokens",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take all 3 tokens of one pocket, exactly once, and place all of them",
+     "state": "in",
+     "test": "rules-test.js: take a pocket = 3 tokens; only one pocket per turn; cannot end with tokens in hand",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A token goes on any empty space",
+     "state": "in",
+     "test": "rules-test.js: anything on an empty hex",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Never under a placed token",
+     "state": "in",
+     "test": "rules-test.js: a token always goes on top, never under",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Never on a space with an animal cube",
+     "state": "in",
+     "test": "rules-test.js: an animal blocks stacking",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mountains: grey on grey, up to 3",
+     "state": "in",
+     "test": "rules-test.js: mountains up to 3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Trees: leaves on 0, 1 or 2 trunks",
+     "state": "in",
+     "test": "rules-test.js: two trunks max; leaves on 0-2 trunks only",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Building: red on one grey, brown or red",
+     "state": "in",
+     "test": "rules-test.js: building on one grey/trunk/red",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No other stacking; water and field never stack",
+     "state": "in",
+     "test": "rules-test.js: water/field never stack; nothing on leaves or buildings",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Animal card: at most one per turn, any time in the turn",
+     "state": "in",
+     "test": "rules-test.js: one card per turn",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A taken card is filled at once with one cube per track space",
+     "state": "in",
+     "test": "rules-test.js: is filled with one cube per number",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At most 4 unfinished cards",
+     "state": "in",
+     "test": "rules-test.js: at most 4 cards with cubes left",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cube placing: optional, any number per turn, habitat must be on your board",
+     "state": "in",
+     "test": "rules-test.js: card pattern matches",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Habitat in any orientation",
+     "state": "in",
+     "test": "rules-test.js: card pattern matches when rotated",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tree and mountain heights must match exactly",
+     "state": "in",
+     "test": "rules-test.js: tree height must match exactly",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A building in a habitat may have any lower token",
+     "state": "in",
+     "test": "rules-test.js: a building in a habitat: any of the three lower colours",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Home space must be free of cubes; one cube per space",
+     "state": "in",
+     "test": "rules-test.js: one animal per hex",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One token may serve several habitats",
+     "state": "in",
+     "test": "rules-test.js: one token in several habitats",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The lowest cube of the card goes on the home space",
+     "state": "in",
+     "test": "rules-test.js: a cube goes from the card to the home hex",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A placed cube stays even if the habitat is later built over",
+     "state": "in",
+     "test": "rules-test.js: an animal stays when its habitat is built over",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card with no cubes left is complete and leaves the 4-card limit",
+     "state": "in",
+     "test": "rules-test.js: the last cube finishes the card",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of turn: refill the emptied pocket with 3",
+     "state": "in",
+     "test": "rules-test.js: end of turn: pocket refilled",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of turn: refill the card row to 5",
+     "state": "in",
+     "test": "rules-test.js: row refilled to 5 from the pile",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End trigger: pouch empty when a pocket must be refilled",
+     "state": "in",
+     "test": "rules-test.js: pouch empty at a refill",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End trigger: a player ends a turn with 2 or fewer empty spaces",
+     "state": "in",
+     "test": "rules-test.js: two empty hexes: the round finishes first",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finish the round so all had equal turns",
+     "state": "in",
+     "test": "rules-test.js: game ends after the last player of the round",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Most points wins; tie: most animal cubes placed; then shared",
+     "state": "in",
+     "test": "rules-test.js: most points wins; a tie; still tied",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Trees score 1/3/7 by height; bare trunks 0",
+     "state": "in",
+     "test": "rules-test.js: trees 1/3/7, bare trunk 0",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mountains 1/3/7, only next to another mountain",
+     "state": "in",
+     "test": "rules-test.js: mountains score only next to a mountain",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fields: 5 per connected group of 2+ (bigger groups still 5)",
+     "state": "in",
+     "test": "rules-test.js: fields: 5 per group of 2+",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Building: 5 if the top tokens around it show 3+ colours (red counts), else 0",
+     "state": "in",
+     "test": "rules-test.js: building with 3 colours around = 5; 1 colour = 0",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Side A river length table 0/2/5/8/11/15, +4 per token past 6",
+     "state": "in",
+     "test": "rules-test.js: river of 5 = 11; river table",
+     "source": "BOOK"
+    },
+    {
+     "rule": "River length is the shortest path between its two far ends; only the best river scores",
+     "state": "in",
+     "test": "rules-test.js: river with a branch; ring of 6; two rivers",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Side B: 5 per island of spaces split off by water, at least 1",
+     "state": "in",
+     "test": "rules-test.js: side B: a river splitting the board = 2 islands",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each animal card scores the highest uncovered value, complete or not; none uncovered = 0",
+     "state": "in",
+     "test": "rules-test.js: card score = highest revealed slot",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Spirit variant (advised after a few games): deal 2 each, keep 1 on the first turn, other to the box",
+     "state": "in",
+     "test": "rules-test.js: 2 different ones each; keep 1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The spirit card counts in the 4-card limit until its cube is placed",
+     "state": "in",
+     "test": "rules-test.js: gauntlet card-limit invariant",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Spirit cube follows the animal cube placing rules",
+     "state": "in",
+     "test": "rules-test.js: its home hex must be free (each spirit)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A spirit scores at the end from the landscape, only if placed, no penalty otherwise",
+     "state": "in",
+     "test": "rules-test.js: counts in the total only then (each spirit)",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo: 3 pockets and 3 face-up cards",
+     "state": "in",
+     "test": "rules-test.js: solo: 3 pockets, 3 cards",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo: after each turn the other 6 tokens leave the game and all 3 pockets refill",
+     "state": "in",
+     "test": "rules-test.js: solo: 6 tokens leave the game",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo: if you took no card you may discard one for the top of the pile",
+     "state": "in",
+     "test": "rules-test.js: solo swap",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo suns: 40/70/90/110/130/140/150/160 = 1 to 8",
+     "state": "in",
+     "test": "rules-test.js: solo: 130 points = 5 suns; 160 = 8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo suns: +1 on side A; +2 without spirit, +1 group-type spirit, +0 count-type",
+     "state": "in",
+     "test": "rules-test.js: rulebook example = 7 suns; count-type spirit adds no sun",
+     "source": "BOOK"
+    },
+    {
+     "rule": "1 to 4 players",
+     "state": "in",
+     "test": "rules-test.js: gauntlet 1-4 players",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Launch gift set (promo)",
+   "year": 2024,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Extra spirit card: +2 per animal cube next to the spirit cube",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM",
+     "note": "effect from one shop event page; confirm on a photo of the card"
+    },
+    {
+     "what": "Habitat of that card",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "FORUM",
+     "note": "searched publisher site, web shops, event pages; the fan database refused the page"
+    },
+    {
+     "what": "Clear spirit pawns that replace the spirit cubes (looks only)",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "10 spirit cards in the deal",
+     "change": "an 11th spirit card joins the spirit deal (2 dealt, 1 kept)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    },
+    {
+     "rule": "Spirit bonuses count landscapes",
+     "change": "this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Solo suns: spirit adds +1 or +0",
+     "change": "not stated",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "which value this card adds is on the card; searched the rule book of this box, the publisher page and web reviews"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Second picture for one base card (promo)",
+   "year": 2025,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Same card with another picture (matches base card 13)",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "art only"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Animal card 13",
+     "change": "same habitat and track, other picture; no rule change",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "Three-colour habitats (mini expansion)",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "New animal cards",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Card A: tree3, mount1, field home in a tight triangle; track 5/13",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Card B: tree1, mount1, building home in a tight triangle; track 4/10/17",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Other 8 card faces",
+     "published": 8,
+     "ours": 0,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "searched the leaflet, publisher and shop pages, reviews: pictures show no readable habitats"
+    },
+    {
+     "what": "Mirror reminder card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: 32 animal cards",
+     "change": "shuffle the 10 new cards into the animal deck (42)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A habitat may be turned in any direction, not mirrored",
+     "change": "a habitat may now also be mirrored; the book says it changes nothing for the 32 base cards and matters for some new ones",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Habitats use one or two token colours",
+     "change": "new habitats can use three colours",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn, end, scoring, players",
+     "change": "no other change: same turn, end, scoring, 1-4 players",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mirroring with other modules",
+     "change": "the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4a",
+   "name": "Refuge tiles (module)",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Double-sided tiles (in progress / complete), each with 2 token colours and one special stack",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tile: grey, grey, blue, blue from the bottom; colours blue and grey",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tile with red and yellow, four high; order looks like 2 yellow under 2 red",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "low-resolution picture; confirm the order"
+    },
+    {
+     "what": "Other 8 tiles: colour pairs and stack order",
+     "published": 8,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "searched the rule book, publisher page, reviews and guides"
+    },
+    {
+     "what": "Scoresheet line for this module",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up",
+     "change": "shuffle the tiles into a pile, in-progress side up, lay 2 beside it: 3 are visible (pile top plus 2)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Optional turn actions: take a card, place cubes",
+     "change": "also once per turn take 1 of the 3 visible tiles (on top of the card action)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At most 4 unfinished cards",
+     "change": "at most 4 cards and tiles together",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of turn refill",
+     "change": "if a side tile was taken, refill it from the pile; once 2 or fewer remain no refill keeps 3 visible",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No other stacking is allowed",
+     "change": "while you hold an unfinished tile you may build its one special stack, once; a second start of the same stack elsewhere is not allowed",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A finished stack",
+     "change": "flip the tile and keep it beside your board; several tiles may be taken and completed",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A cube goes on the home space of a habitat; one cube per space",
+     "change": "if a card has exactly 1 cube left and its colour is one of a completed tile pair, the cube may go on that tile stack without the habitat; no cube limit there; the card is then complete",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Crowded stack",
+     "change": "cubes may be kept on the tile but count as on the stack",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "each completed tile: 3 per neighbouring space whose top token has one of its 2 colours",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Landscape scoring",
+     "change": "tile stacks are no river, mountain or field (and no other landscape); they do not extend or connect them",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Building and tile neighbour counting",
+     "change": "a neighbouring tile stack counts with its top token, complete or not",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Spirit and echo cubes",
+     "change": "may never go on a tile stack; only animal cubes",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Unfinished tile at the end",
+     "change": "no points, no penalty",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Habitats on a tile stack",
+     "change": "not stated",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "does a tile stack top count for a habitat? searched the rule book of this box, the publisher page and web reviews"
+    },
+    {
+     "rule": "Pouch, end trigger, solo",
+     "change": "not stated",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "not mentioned: solo use and solo suns; searched the rule book of this box, the publisher page and web reviews"
+    },
+    {
+     "rule": "With the mini expansion, spirits and other modules",
+     "change": "any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4b",
+   "name": "New valleys, sides C and D (module)",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Double-sided valley boards",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Side C spaces: columns 3,4,4,4,4,4,3 around a hole in the middle column",
+     "published": 26,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Side D spaces: columns 2,3,3,4,3,4,4,2",
+     "published": 25,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Side D dry spaces at start (7 ordinary: both outer columns and 1 space in column 7)",
+     "published": 18,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "confirm positions on a flat photo"
+    },
+    {
+     "what": "Reminder cards for C and D",
+     "published": 4,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Board side A or B",
+     "change": "players may pick side C or D; all use the same",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Side C: a space in the middle",
+     "change": "no space in the centre; nothing can be placed there",
+     "kind": "removes",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Building: 5 points with 3+ colours around",
+     "change": "side C: 8 points, and only with 4+ different colours around",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Side C other landscapes",
+     "change": "all others score as on side A (river)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All spaces are alike",
+     "change": "side D: some spaces start dry; a dry space turns ordinary as soon as water is next to it (checked at game end for scoring)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Trees 1/3/7",
+     "change": "side D: 2/4/9 on an ordinary space, 0 on a dry one",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fields 5 per group of 2+",
+     "change": "side D: 6 per group of 2+ with at least one token on an ordinary space, else 0",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Side D other landscapes",
+     "change": "all others score as on side A (river)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo suns on C and D",
+     "change": "not stated",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "the book gives no side bonus for C or D; searched the rule book of this box, the publisher page and web reviews"
+    },
+    {
+     "rule": "Placing on dry spaces",
+     "change": "assume placing and habitats work as usual",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "the book limits no placing on dry spaces; only scoring is stated"
+    },
+    {
+     "rule": "With the other modules",
+     "change": "any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4c",
+   "name": "Echo cards (module)",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "Echo cards (2 cube spaces each, one habitat)",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Echo card faces (habitat and track)",
+     "published": 10,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "searched the rule book (example picture too small), publisher page, reviews, guides"
+    },
+    {
+     "what": "Echo cubes (own colour)",
+     "published": 20,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: animal deck",
+     "change": "shuffle the 10 echo cards into the deck before dealing 5 face up (42, or 52 with the mini expansion)",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Take 1 animal card per turn",
+     "change": "take an echo card instead of an animal card; needs fewer than 4 cards and tiles; put 2 echo cubes on it",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place a cube on the home space",
+     "change": "echo cubes are placed like animal cubes, optional, any number, any time, when the habitat is there",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One cube per space",
+     "change": "one echo cube and one animal or spirit cube may share a space, in either order; never two echo cubes",
+     "kind": "exception",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Completing a card",
+     "change": "both cubes placed: card complete, leaves the 4 limit",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scoring",
+     "change": "each echo cube: 2 points alone, 5 points if its space also holds an animal or spirit cube; no card track points are stated",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Unplaced echo cubes",
+     "change": "no penalty",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Token on an echo cube, tie-break, solo",
+     "change": "not stated",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "BOOK",
+     "note": "whether a token may cover a lone echo cube, whether echo cubes count in the tie-break, and solo use are not stated; searched the rule book of this box, the publisher page and web reviews"
+    },
+    {
+     "rule": "With spirits and refuges",
+     "change": "a spirit cube also makes the 5-point pair; echo cubes never go on tiles",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Second picture for one card (event promo)",
+   "year": 2026,
+   "switch": "off by default",
+   "items": [
+    {
+     "what": "One card with another picture, usable instead of the original",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "art only"
+    },
+    {
+     "what": "Which base card it replaces",
+     "published": "not public",
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "searched shop listings and the web"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One base card",
+     "change": "other picture only; no rule change",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "LIST"
+    }
+   ]
+  }
+ ]
+}

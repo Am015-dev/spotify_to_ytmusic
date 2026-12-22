@@ -1,7 +1,7 @@
-// The journey with real taps: node journey-test.js [part ...] [sizes]    parts: road (title, map, cards, lost twice, go on, glass, old save), scenes (every scene, every line), play:c1,c4 (whole dives by taps)
+// The journey with real taps: node journey-test.js [part ...] [sizes]    parts: road (title, map, cards, lost twice, go on, glass, old save), scenes (every scene, every line), crowd (many jobs on the table), play:c1,c4 (whole dives by taps)
 // Default: road and scenes at 402x724, 2048x1146, 375x667, 1366x768.   SHOTS=dir keeps pictures of the played dives
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), LIVE = path.join(__dirname, '../../games/lantern-dive');
-const A = process.argv.slice(2), SIZES = (A.find(a => /^\d+x/.test(a)) || '402x724,2048x1146,375x667,1366x768').split(','), PARTS = A.filter(a => !/^\d+x/.test(a)); if (!PARTS.length) PARTS.push('road', 'scenes');
+const A = process.argv.slice(2), SIZES = (A.find(a => /^\d+x/.test(a)) || '402x724,2048x1146,375x667,1366x768').split(','), PARTS = A.filter(a => !/^\d+x/.test(a)); if (!PARTS.length) PARTS.push('road', 'scenes', 'crowd');
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/' ? path.join(__dirname, 'game/lantern-dive.html') : path.join(LIVE, u); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': u === '/' ? 'text/html' : /webp$/.test(f) ? 'image/webp' : /js$/.test(f) ? 'text/javascript' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 let bad = 0, n = 0; const KEY = 'gns-campaign-lantern-dive', N = 32;
 async function open(b, size, who) {
@@ -54,6 +54,17 @@ async function scenes(b, size) {
     return { out, n }; }, min);
   n += r.n; r.out.forEach(m => ok(false, m)); ok(r.n > 300, 'only ' + r.n + ' lines seen'); await t.c.close();
 }
+// many jobs, in every way they can be shared out: Signal, Ready and my cards stay on the screen, nothing lies over them
+async function crowd(b, size) {
+  const t = await open(b, size, 'crowd'), { J, ok, p } = t; const r = await J(async () => {
+    const out = []; let n = 0; ANIM = 0; AIDELAY = 1e6; try { RULE_STEPS.forEach(r => ruleMark(r.id)); } catch (e) { } GXC.load(); GXC.progress().level = 'medium';
+    for (const id of [21, 24, 28, 29, 30, 31]) for (let seed = 1; seed <= 9; seed++) {
+      UI.seed = seed * 97; const d = GXJ.prepare(CAMPAIGN.chapters[id - 1]); d.setup.seed = seed * 97; campStart(d); clearTimeout(UI.tm); const K = G.tasks.length, mine = seed % (K + 1);
+      G.tasks.forEach((t, i) => t.owner = i < mine ? 0 : 1 + (seed % 2 ? i % (G.np - 1) : 0)); G.phase = 'play'; G.comm = 'normal'; G.trick = { n: 0, turn: 1, ls: -1, plays: [], cu: '' }; UI.dlg = null; UI.preReady = false; UI.seatH = null; render(); clearTimeout(UI.tm); await new Promise(r => setTimeout(r, 20)); clearTimeout(UI.tm);
+      for (const a of ['signal', 'ready']) { n++; const e = document.querySelector('#acts [data-a=' + a + ']'), q = e && e.getBoundingClientRect(), hit = e && [[.5, .15], [.5, .5], [.5, .85]].every(([x, y]) => { const o = document.elementFromPoint(q.left + q.width * x, q.top + q.height * y); return o && (o === e || e.contains(o)); }); if (!hit) out.push('dive ' + id + ', ' + K + ' jobs, ' + mine + ' mine, ' + (seed % 2 ? 'spread' : 'all with one') + ': ' + a + (e ? ' is covered or cut off' : ' is missing')); }
+    } return { out, n }; });
+  n += r.n; r.out.forEach(m => ok(false, m)); ok(r.n > 90, 'crowd did not run'); if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'crowd-' + t.W + '.png') }); await t.c.close();
+}
 // a whole dive by taps, try after try: my moves are those of a good player, everything is touched on the table where nothing covers it
 async function play(b, size, id) {
   const t = await open(b, size, id), { p, J, ok, tap } = t, i = await J(id => CAMPAIGN.chapters.findIndex(c => c.id === id), id), t0 = Date.now(), shots = process.env.SHOTS;
@@ -62,13 +73,13 @@ async function play(b, size, id) {
   let taps = 0, last = '', since = Date.now(), tries = 1;
   const hit = async s => { const q = await J(s => { for (const e of document.querySelectorAll(s)) { const r = e.getBoundingClientRect(); if (r.width < 4) continue; for (const [a, b] of [[.5, .5], [.2, .3], [.2, .7], [.5, .15], [.8, .5], [.1, .5]]) { const x = r.left + r.width * a, y = r.top + r.height * b, o = document.elementFromPoint(x, y); if (o && (o === e || e.contains(o))) return [x, y]; } } return null; }, s); if (!q) return false; t.touch ? await p.touchscreen.tap(q[0], q[1]) : await p.mouse.click(q[0], q[1]); taps++; return true; };
   while (Date.now() - t0 < 200000) {
-    const s = await J(() => { const k = [G.phase, G.att, G.logN, G.evN, G.tricks.length, G.trick ? G.trick.plays.length : 0, G.tasks.map(t => t.owner)].join(':'); if (G.phase === 'over') return { k, over: UI.overShown ? 1 : 0, won: G.result.ok, left: UI.camp.setup.tanks - G.att }; if (!canAct() || UI.busy) return { k }; const mv = LD.moves(G, 0); if (!mv.length) return { k, idle: 1 }; const m = LD.AI.choose(G, 0, 'normal'); return { k, m: m && m.t === 'ping' ? mv.find(x => x.t === 'nosig') || { t: 'ready' } : m, ph: G.phase }; });
+    const s = await J(() => { const k = [G.phase, G.att, G.logN, G.evN, G.tricks.length, G.trick ? G.trick.plays.length : 0, G.tasks.map(t => t.owner)].join(':'); if (G.phase === 'over') return { k, over: UI.overShown ? 1 : 0, won: G.result.ok, left: UI.camp.setup.tanks - G.att }; if (!canAct() || UI.busy) return { k }; const mv = LD.moves(G, 0); if (!mv.length) return { k, idle: 1 }; const m = LD.AI.choose(G, 0, 'normal'); return { k, m: m && m.t === 'ping' ? mv.find(x => x.t === 'nosig') || mv.find(x => x.t === 'play') || { t: 'ready' } : m, ph: G.phase }; });
     if (s.k !== last) { last = s.k; since = Date.now(); } else if (Date.now() - since > 15000) { ok(false, 'stands still at ' + s.k + ' ' + JSON.stringify(s.m)); if (shots) await p.screenshot({ path: path.join(shots, 'stuck-' + id + '-' + t.W + '.png') }); break; }
     if (s.over) { if (s.won || s.left <= 0) break; if (shots && tries === 1) await p.screenshot({ path: path.join(shots, 'lost-' + id + '-' + t.W + '.png') }); tries++; await hit(tries % 3 === 1 && await p.$('[data-a=retrynew]') ? '[data-a=retrynew]' : '[data-a=retrysame]'); await p.waitForTimeout(60); continue; }
     if (shots && s.ph === 'play' && !t.shot) { t.shot = 1; await p.screenshot({ path: path.join(shots, 'play-' + id + '-' + t.W + '.png') }); }
     const m = s.m; if (!m) { if (Date.now() - since > 700) (await hit('[data-a=ready]')) || (await hit('.dlgok,[data-a=dlgok],[data-a=ruleok],#rstep button')) || (await hit('#rstep,.gxh-bub button')); await p.waitForTimeout(40); continue; }
     if (await J(() => !!document.querySelector('#rstep'))) { (await hit('#rstep button')) || (await hit('#rstep')); }
-    if (m.t === 'take') { if (!(await hit('[data-a=takejob][data-i="' + m.i + '"]'))) { (await hit('#pool [data-i="' + m.i + '"]')) || (await hit('.jcard[data-i="' + m.i + '"]')); await p.waitForTimeout(50); await hit('[data-a=takejob][data-i="' + m.i + '"]'); } }
+    if (m.t === 'take') { await J(i => { const e = document.querySelector('#pool [data-i="' + i + '"]'); if (e) e.scrollIntoView({ block: 'nearest' }); }, m.i); if (!(await hit('[data-a=takejob][data-i="' + m.i + '"]'))) { (await hit('#pool [data-i="' + m.i + '"]')) || (await hit('.jcard[data-i="' + m.i + '"]')); await p.waitForTimeout(50); await hit('[data-a=takejob][data-i="' + m.i + '"]'); } }
     else if (m.t === 'play' || m.t === 'give') await hit('#hand .hc[data-id="' + m.c + '"]'); else if (m.t === 'dist') await hit('[data-a=dist][data-on="' + !!m.on + '"]' + (m.on ? '[data-dir="' + m.dir + '"]' : '')); else if (m.t === 'predict') await hit('[data-a=predict][data-n="' + m.n + '"]'); else if (m.t === 'vote') await hit('[data-a=seat][data-seat="' + m.f + '"]'); else await hit('[data-a=' + m.t + ']');
     await p.waitForTimeout(40);
   }
@@ -77,7 +88,7 @@ async function play(b, size, id) {
   console.log(size + ' ' + id + ': ' + (g.won ? 'won' : 'lost') + ' at try ' + g.att + ', ' + taps + ' touches, ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s'); await t.c.close();
 }
 srv.listen(0, async () => {
-  const b = await chromium.launch(), jobs = []; SIZES.forEach(s => PARTS.forEach(q => { if (q === 'road') jobs.push(() => road(b, s)); else if (q === 'scenes') jobs.push(() => scenes(b, s)); else q.replace('play:', '').split(',').forEach(id => jobs.push(() => play(b, s, id))); }));
+  const b = await chromium.launch(), jobs = []; SIZES.forEach(s => PARTS.forEach(q => { if (q === 'road') jobs.push(() => road(b, s)); else if (q === 'scenes') jobs.push(() => scenes(b, s)); else if (q === 'crowd') jobs.push(() => crowd(b, s)); else q.replace('play:', '').split(',').forEach(id => jobs.push(() => play(b, s, id))); }));
   await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await j().catch(e => { bad++; console.log('FAIL stopped: ' + e.message.split('\n').slice(0, 5).join(' ')); }); }));
   await b.close(); srv.close(); console.log((bad ? 'FAIL ' : 'PASS ') + (n - bad) + ' of ' + n); process.exit(bad ? 1 : 0);
 });
