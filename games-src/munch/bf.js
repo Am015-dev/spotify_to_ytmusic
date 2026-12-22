@@ -280,6 +280,7 @@ function dkGoal(){if(document.getElementById('dkgoal'))return;const o=document.c
   document.body.appendChild(o);UI.goalAt=Date.now();const gb=o.querySelector('button');if(gb){gb.addEventListener('click',()=>dkGoalClose());try{gb.focus({preventScroll:true})}catch(e){}}}   // keyboard and Enter close it too, not only a finger
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('dkgoal'))dkGoalClose()});
 function dkGoalClose(){const o=document.getElementById('dkgoal');if(o)o.remove()}
+if(typeof uiAct==='function'){const _ug=uiAct;uiAct=function(){dkGoalClose();return _ug.apply(this,arguments)}}   // a move made by keyboard closes it too
 document.addEventListener('pointerdown',e=>{const o=document.getElementById('dkgoal');if(o&&Date.now()-(UI.goalAt||0)>250){e.preventDefault();e.stopPropagation();setTimeout(dkGoalClose,0);return}
   if(e.target.closest&&e.target.closest(document.documentElement.classList.contains('ph')?'#phchip':'#phchip,#docktitle')&&!PB.cur&&!document.querySelector('.gxh-bub,.gxh-card,#bfrev')&&typeof G!=='undefined'&&G)dkGoal()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dkGoalClose()});
