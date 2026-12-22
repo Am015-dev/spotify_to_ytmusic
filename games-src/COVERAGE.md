@@ -5599,7 +5599,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | One solo game, no chapters | adds: four chapters played in order, each with its own set-up, goal and special rules | missing |  |
-| Chapter set-ups and goals | replaces: not public: see the note | not public: searched arnak address, publisher page, file-share copy, web search; its content was rebuilt as the six-chapter story of x5 |  |
+| Chapter set-ups and goals | replaces: not public: see the note | not public: searched the official campaign address, publisher page, file-share copy, web search; its content was rebuilt as the six-chapter story of x5 |  |
 
 ### Three extra cards of 2021 (2021, off by default): not started
 
