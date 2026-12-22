@@ -64,7 +64,7 @@ D.TILES = [
 D.TILE = {}; D.TILES.forEach(function (t) { D.TILE[t.id] = t; });
 D.TILE['start-a'] = { id: 'start-a', exits: 'NESW', arrow: '', mark: [1, 1], walls: [], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 3, 1]] };
 D.TILE['start-b'] = { id: 'start-b', exits: 'NESW', arrow: '', mark: [2, 1], walls: [], pillars: [], name: 'Way in', room: 'start', dir: 'S', feat: [['stairs', 0, 1]] };
-D.TILE.bell = { id: 'bell', exits: 'ESW', arrow: 'white', mark: [2, 1], walls: [], pillars: [[0, 0], [3, 0]], name: 'Bell cave', room: 'bell', dir: 'S', feat: [['bell', 1, 0]] };
+D.TILE.bell = { id: 'bell', exits: 'ESW', arrow: 'white', mark: [2, 1], walls: [], pillars: [[0, 0], [3, 0]], name: 'Bell cave', room: 'hoard', dir: 'S', feat: [['gold', 2, 0]] };
 // ---- encounters. k: attack | event | curse | env | hazard | trap. who: me | tile | near (within 1) | all. b as above, 5th = condition on a miss
 var C = function (id, k, nm, txt, o) { o = o || {}; o.id = id; o.k = k; o.nm = nm; o.txt = txt; return o; };
 D.ENC = [
