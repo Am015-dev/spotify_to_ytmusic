@@ -69,7 +69,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
 function drawCol(M,np,c){const spec=colSpec(M,np,c);const ids=c==='red'?RED_IDS:YEL_IDS;if(!spec)return {inPlay:[],aside:[],marks:[],q:0,spec:null};
   let pool=ids.filter(id=>!spec.cand||(sv(id)>=spec.cand[0]-1e-9&&sv(id)<=spec.cand[1]+1e-9));
   if(spec.m==='fixed'){const ip=ids.filter(id=>spec.vals.some(v=>Math.abs(v-sv(id))<1e-6));return {inPlay:ip,aside:[],marks:ip.map(sv),q:0,spec}}
-  let n=spec.n==='players_max_4'?Math.min(np,4):spec.n;shuffle(pool);
+  let n=spec.n==='players_max_4'?Math.min(np,4):spec.n==='two_per_stand'?2*G.st.length:spec.n;shuffle(pool);
   if(spec.m==='exact'){const ip=pool.slice(0,n);return {inPlay:ip,aside:[],marks:ip.map(sv).sort((a,b)=>a-b),q:0,spec}}
   const drawn=pool.slice(0,spec.of);const marks=drawn.map(sv).sort((a,b)=>a-b);shuffle(drawn);return {inPlay:drawn.slice(0,n),aside:drawn.slice(n),marks,q:1,spec}}
 function standOrder(){const o=[];for(const seat of clockFrom(G.captain))o.push(...standsOf(seat));return o}
@@ -91,7 +91,7 @@ function setupWires(M){const np=G.np;
   // special deals: one per player from the foreman
   const oneEach=(ids,mode)=>{let seats=clockFrom(G.captain);if(mode.includes('skip_captain_at_5')&&np===5)seats=seats.slice(1);const got={};ids.forEach((id,i)=>{const seat=seats[i%seats.length];const sts=standsOf(seat);const j=(got[seat]||0)%sts.length;got[seat]=(got[seat]||0)+1;pre[sts[j]].push(id)});return got};
   for(const [C,col] of [[R,'red'],[Y,'yel']]){if(!C.spec)continue;const d=C.spec.deal||'';
-    if(d.startsWith('one_per_player'))dealt[col]=oneEach(C.inPlay,d);else if(d==='facedown_pile_not_dealt')G.pile=C.inPlay.slice();else specials=specials.concat(C.inPlay)}
+    if(d.startsWith('one_per_player'))dealt[col]=oneEach(C.inPlay,d);else if(d==='facedown_pile_not_dealt')G.pile=C.inPlay.slice();else if(d==='per_stand')C.inPlay.forEach((id,i)=>pre[i%G.st.length].push(id));else specials=specials.concat(C.inPlay)}
   if(dealt.red||dealt.yel)G.ms.dealt=dealt;
   // the hard-wired job: one blue per stand, unsorted at the far right, before reds/yellows go in
   shuffle(rest);const xIds={};if(xr&&xr.mode==='extra')for(const s of G.st){xIds[s.i]=rest.shift()}
@@ -152,7 +152,7 @@ function tokFromSupply(v){const k=v==='Y'?'Y':v;if(G.tokSup[k]>0){G.tokSup[k]--;
   for(const s of G.st)for(const x of s.w)if(x.cut){const j=x.tok.findIndex(t=>!t.sp&&(t.t==='n'||t.t==='f')&&t.v===v||(v==='Y'&&t.t==='y'&&!t.sp));if(j>=0){x.tok.splice(j,1);return 1}}
   return 0}
 function returnTok(t){if(t.sp)return;if(t.t==='n'||t.t==='f')G.tokSup[t.v==='Y'?'Y':t.v]++;else if(t.t==='y')G.tokSup.Y++}
-function mkTok(kind,v){const o={t:kind,v};if(kind==='n'||kind==='y'||kind==='f'){if(!tokFromSupply(kind==='y'?'Y':v))o.sp=1}return o}
+function mkTok(kind,v){const o={t:kind,v};if(kind==='n'||kind==='y'||kind==='f'){if(!tokFromSupply(kind==='y'?'Y':v)){o.sp=1;if(G.ms.redm)lg(`No ${VN(v)} token is left: the number is only said out loud.`)}}return o}
 function countOnStand(si,v){return G.st[si].w.filter(x=>cv(x.id)===v).length}
 // the token a wire gets for showing its value, in this job's token family
 function trueTok(si,sl,called){const v=cv(sl.id);const fam=G.tokFam;
@@ -165,7 +165,7 @@ function putTok(si,sl,tok,memory){if(!tok)return;if(memory||G.ms.memory){G.st[si
 function sideTok(si,v,mean){const t=mkTok(v==='Y'?'y':'n',v);t.mean=mean;G.st[si].side.push(t)}
 // own blue wires a seat may tag (flipped wires excluded: the owner cannot see them)
 function ownBlue(seat,cutOk){return slotsOf(seat).filter(x=>!x.sl.flip&&WIRES[x.sl.id].c==='b'&&!isRed(x.sl.id)&&(cutOk||!x.sl.cut))}
-AG.infoStd=d=>{const opts=ownBlue(d.seat,false).map(x=>({l:`Tag your ${cv(x.sl.id)} (stand ${x.s+1}, slot ${x.k+1})`,h:'infoStd',d:{seat:d.seat,u:x.sl.u,memory:d.memory}}));
+AG.infoStd=d=>{const opts=ownBlue(d.seat,false).filter(x=>!G.ms.redm||G.tokSup[cv(x.sl.id)]>0).map(x=>({l:`Tag your ${cv(x.sl.id)} (stand ${x.s+1}, slot ${x.k+1})`,h:'infoStd',d:{seat:d.seat,u:x.sl.u,memory:d.memory}}));
   if(!opts.length)return;ask(d.seat,'infoStd','Place your opening info token on one of your blue wires',opts)};
 QH.infoStd=d=>{const f=findU(d.u);putTok(f.s,f.sl,trueTok(f.s,f.sl),d.memory);lg(`${SP(d.seat).nm} places an opening token${d.memory?' beside the stand':''}.`)};
 AG.infoRand=d=>{const bag=[];for(const k in G.tokSup){if(d.redrawY&&k==='Y')continue;for(let i=0;i<G.tokSup[k];i++)bag.push(k==='Y'?'Y':+k)}if(!bag.length)return;const v=bag[rnd(bag.length)];
@@ -448,7 +448,7 @@ function sweep(v,by){const res=G.st.map(s=>({st:s.i,yes:s.w.some(x=>!x.cut&&!x.x
   G.ann.push({k:'sweep',by,v,res,turn:G.turn});lg(`Sweep for ${v}: ${res.map(r=>`${SP(ownerOf(r.st)).nm}${standsOf(ownerOf(r.st)).length>1?' (stand '+(r.st+1)+')':''} ${r.yes?'yes':'no'}`).join(', ')}.`)}
 function dropStaleAnn(si){for(const a of G.ann)if(a.k==='side'&&a.st===si)a.stale=1}
 // sorted insert: before the first sorted wire with a higher sort value (X / flipped wires stay at the ends)
-function insertSlot(si,sl){const w=G.st[si].w;let lo=0,hi=w.length;while(lo<hi&&w[lo].flip)lo++;while(hi>lo&&(w[hi-1].x||w[hi-1].flip))hi--;
+function insertSlot(si,sl){if(G.ms.redm)G.ms.redm.moved=1;const w=G.st[si].w;let lo=0,hi=w.length;while(lo<hi&&w[lo].flip)lo++;while(hi>lo&&(w[hi-1].x||w[hi-1].flip))hi--;
   let k=lo;while(k<hi&&sv(w[k].id)<=sv(sl.id))k++;w.splice(k,0,sl);return k}
 function startSwap(seat,s,k,to){const give=G.st[s].w[k];const opts=uncutOf(to).filter(x=>!x.sl.x&&!x.sl.flip).map(x=>({l:`Give stand ${x.s+1} slot ${x.k+1}`,h:'swapBack',d:{seat,to,gu:give.u,ru:x.sl.u}}));
   ask(to,'swapPick',`${SP(seat).nm} offers a wire trade: pick one of yours to hand over`,opts)}
@@ -854,7 +854,7 @@ QH.bkArrange=d=>{const b=G.ms.bk;if(d.sw){const t=b.sides[d.sw];b.sides[d.sw]=b.
 // crewmates' flipped wires, tokens, tags, public announcements, public mission state and its own private cards.
 // It is built field by field (never a copy of G), so hidden wire identities cannot leak through it.
 function slotView(seat,si,sl){const own=ownerOf(si)===seat;const vis=sl.cut||(own&&!sl.flip)||(!own&&sl.flip);
-  const o={u:sl.u,cut:sl.cut,x:sl.x,flip:sl.flip,na:sl.na,tok:sl.tok.map(t=>({t:t.t,v:t.v})),not:sl.not.slice()};
+  const o={u:sl.u,cut:sl.cut,x:sl.x,flip:sl.flip,na:sl.na,tok:sl.tok.map(t=>G.ms.redm&&t.sp?{t:t.t,v:t.v,sp:1}:{t:t.t,v:t.v}),not:sl.not.slice()};
   if(vis){o.v=cv(sl.id);o.s=sv(sl.id);o.c=WIRES[sl.id].c}else{o.v=null;o.s=null;o.c=null}return o}
 function seatView(seat,q){const self=q.i===seat;const roleVis=self||!G.ms.roleHidden;const conVis=self||!G.ms.mole;const cardsVis=self||G.mission===65;
   return {i:q.i,nm:q.nm,pos:G.pos[q.i],human:q.human,lv:q.lv,ch:(self||!q.chDown)?q.ch:null,chDown:q.chDown,chUsed:q.chUsed,noItem:q.noItem,role:roleVis?q.role:null,

@@ -194,6 +194,7 @@ function recOpts(G, s, op, d) {
 }
 function putIn(G, s, r, n, k) {   // one unit by card; inside the walls when they are besieged
   var ki = k === 'r' ? 0 : k === 'e' ? 1 : 2, inside = inAt(G, r) && armySide(G.IN[r]) === s; if (G.R[n][ki] <= 0) return false; if (ki < 2 && units(inside ? G.IN[r] : G.A[r]) >= (inside ? 5 : 10)) return false;
+  if (G.mp) mpTouch(G, [n]);
   G.R[n][ki]--; if (n === 'pt' && ki === 2 && !inside) putRider(G, r, 1); else { if (!inside) evictLone(G, r, s); addUnits(G, inside ? 'IN' : 'A', r, n, ki === 0 ? 1 : 0, ki === 1 ? 1 : 0, ki === 2 ? 1 : 0); }
   if (!inside) clean(G, r); log(G, s, NATIONS[n].short + ' ' + ['skutatos', 'cataphract', n === 'pt' ? 'Lamp Wraith' : 'strategos'][ki] + ' joins at ' + REG[r].n, 'recruit'); ev(G, { k: 'recruit', rid: r, nat: n, u: k }); return true;
 }
@@ -282,7 +283,7 @@ var OPS = {
   tribes: { opts: function (G) { return tribeSpots(G).map(function (r) { return { t: 'erec', rid: r, nat: 'cv', k: 'r', n: 2 }; }); }, take: function (G, s, op, d, m) { nextOp(d); putIn(G, s, m.rid, 'cv', 'r'); putIn(G, s, m.rid, 'cv', 'r'); d.q.splice(d.i, 0, { o: 'follow', to: m.rid }); } },
   follow: { may: true, opts: function (G, s, op, d) { var o = []; if (d.got.length >= 4 || units(G.A[op.to]) >= 10) return o; ['nbrass', 'sbrass'].forEach(function (r) { var a = r !== op.to && armyAt(G, r, 'G'), x = a && a.cv; if (x) ['r', 'e'].forEach(function (k, i) { if (x[i] > 0) o.push({ t: 'eopt', rid: r, v: k, w: (i ? 'Cataphract' : 'Skutatos') + ' from ' + REG[r].n }); }); }); return o; },
     take: function (G, s, op, d, m) { d.got.push(1); moveArmy(G, s, m.rid, op.to, { cv: [m.v === 'r' ? 1 : 0, m.v === 'e' ? 1 : 0, 0] }); } },
-  pay: { opts: function (G, s, op) { return G.hand[s].filter(function (c) { return CARD[c].type === op.type; }).map(function (c) { return { t: 'discard', c: c }; }); }, ask: 1, take: function (G, s, op, d, m) { nextOp(d); G.hand[s].splice(G.hand[s].indexOf(m.c), 1); G.disc.push(m.c); log(G, s, 'A card is discarded', 'discard'); } },
+  pay: { opts: function (G, s, op) { return G.hand[s].filter(function (c) { return CARD[c].type === op.type && (!G.mp || mpOwns(G, seatToAct(G), c)); }).map(function (c) { return { t: 'discard', c: c }; }); }, ask: 1, take: function (G, s, op, d, m) { nextOp(d); G.hand[s].splice(G.hand[s].indexOf(m.c), 1); G.disc.push(m.c); log(G, s, 'A card is discarded', 'discard'); } },
   droptab: { run: function (G, s, op) { tableDrop(G, op.k); } }
 };
 function legionEnd(G, r) { charsAt(G, r, 'G').forEach(function (c) { killChar(G, c, 'the legion'); }); var a = G.A[r]; if (a && a.pt && a.pt[2]) { G.R.pt[2] += a.pt[2]; a.pt[2] = 0; clean(G, r); } }   // a Court army that cannot flee is lost with its wraiths and minions
@@ -388,7 +389,7 @@ function wraithLead(G, B) { if (B.white) return 0; var x = inBattle(G, B, 'G'), 
 function leadOf(G, B, side) {   // leadership now: leaders, wraiths, champions, and the Cult's cataphracts while Hierax is in play
   var x = inBattle(G, B, side), r = B.r || { restC: {}, restW: 0 };
   if (side === 'D') return x.l + bComps(G, B).reduce(function (t, c) { return t + (r.restC[c] || c === 'kindled' && B.white ? 0 : CHARS[c].ld); }, 0);
-  return x.l + wraithLead(G, B) + bChars(G, B, 'G').reduce(function (t, c) { return t + (c === 'marshal' ? 0 : CHARS[c].ld); }, 0) + (isOnMap(G, 'vael') ? x.cvE || 0 : 0);
+  return x.l + wraithLead(G, B) + bChars(G, B, 'G').reduce(function (t, c) { return t + (c === 'marshal' ? 0 : CHARS[c].ld); }, 0) + (isOnMap(G, 'vael') ? (x.cvE || 0) + (G.mp ? x.shE || 0 : 0) : 0);
 }
 var CAPTAINS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'queen'];   // +1 combat strength each
 function diceOf(G, B, side) { return Math.min(5, inBattle(G, B, side).u + (side === 'D' ? bComps(G, B).filter(function (c) { return CAPTAINS.indexOf(c) >= 0; }).length : 0)); }

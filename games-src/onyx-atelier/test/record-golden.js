@@ -2,7 +2,7 @@
 // node test/record-golden.js   (only re-run on purpose, when a rule change is meant to change results)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage();
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }), p = await b.newPage();
   await p.goto('file://' + path.join(__dirname, '..', 'onyx-atelier.html'));
   await p.addScriptTag({ path: path.join(__dirname, 'golden-stream.js') });
   const out = await p.evaluate(() => GOLDEN_CASES.map(c => goldenStream(OE, OAI, c[0], c[1], c[2])));

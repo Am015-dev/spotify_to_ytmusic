@@ -44,17 +44,17 @@
     {
      "id": "nob_a1",
      "kind": "advanced",
-     "name_new": "Salt Chancellor",
-     "lore_cost": 2,
-     "copies": 1,
-     "strength": 11,
-     "archetype": "champion",
-     "traits": [
-      "resilient"
-     ],
-     "commands": [],
-     "votes": 0,
-     "lore": 2,
+      "name_new": "Salt Chancellor",
+      "lore_cost": 2,
+      "copies": 1,
+      "strength": 11,
+      "archetype": "champion",
+      "traits": [
+       "resilient"
+      ],
+      "commands": [],
+      "votes": 2,
+      "lore": 0,
      "effects": [
       {
        "timing": "card_text",
@@ -600,7 +600,7 @@
      "name_new": "Hot Iron",
      "effect": {
       "timing": "spring_action",
-      "text": "Your Heirs gain Deadly this Round. Each time one of your cards Eliminates this Round, gain 1 Influence and 1 Lore."
+      "text": "Your Heirs gain Deadly this Round. In each Clash where your cards Eliminate, gain 1 Influence and 1 Lore."
      },
      "setup_markers": 0,
      "exhaust": "on_use",
