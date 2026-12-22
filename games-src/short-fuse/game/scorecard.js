@@ -15,5 +15,5 @@ function scHint(V,m){if(!m)return '';if(m.a==='solo')return `You hold every ${VN
   if(nb)return `${ow===V.seat?'You':nm(ow)} showed a ${VN(nb.v)} ${nb.d===1?'right next to':'near'} it: ${who.toLowerCase()==='your'?'your':who} ${scOrd(k+1)} wire is likely a ${v}.`;
   return `Wires run low to high: ${who.toLowerCase()==='your'?'your':who} ${scOrd(k+1)} wire is likely a ${v}.`}
 // ---------- the job chip ----------
-function scPaint(){const jc=document.getElementById('jobchip');if(!jc||!G||!UI.V)return;jc.hidden=!UI.started;const t=(G.mission>66?'Lesson':'Job '+G.mission)+(G.over?' \u00b7 Done':G.phase==='turn'?' \u00b7 Turn '+Math.max(1,G.turn||1):' \u00b7 Setup');if(jc.textContent!==t)jc.textContent=t}
+function scPaint(){const jc=document.getElementById('jobchip');if(!jc||!G||!UI.V)return;jc.hidden=!UI.started;const t=(G.mission>90?'Lesson':'Job '+G.mission)+(G.over?' \u00b7 Done':G.phase==='turn'?' \u00b7 Turn '+Math.max(1,G.turn||1):' \u00b7 Setup');if(jc.textContent!==t)jc.textContent=t}
 (function(){const o=refresh;refresh=function(){o();try{if(G&&UI.started)scPaint()}catch(e){console.error(e)}}})();

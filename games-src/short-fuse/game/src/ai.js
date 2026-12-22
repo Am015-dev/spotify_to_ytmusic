@@ -23,6 +23,7 @@ function buildModel(K,forget){const M={bad:0,W:[],T:[],hid:[],ref:{},bins:[],glo
   const fake=K.ms.fakeRed?K.ms.fakeRed.v:null;const U=[];
   for(let v=1;v<=K.blueMax;v++){const n=v===fake?4:(K.tot[v]||0);for(let i=0;i<n;i++)U.push({c:'b',code:v===fake?14:v,s:v})}
   for(const s of K.markers.red||[])U.push({c:'r',code:14,s});for(const s of K.markers.yel||[])U.push({c:'y',code:13,s});
+  const redAt={};if(K.ms.markedReds)for(const st of K.stands)for(const t of st.side)if(t.mean==='red'){U.push({c:'r',code:14,s:t.v+.5});if(!K.ms.markedReds.moved)redAt[t.v+.5]=st.i}   // 67: each red is known by number and stand
   const rm=(c,s)=>{const i=U.findIndex(w=>w.c===c&&Math.abs(w.s-s)<1e-6);if(i>=0)U.splice(i,1);else M.bad++};
   // types: distinct (colour, sort)
   const tkey=w=>w.c+w.s;const tix={};for(const w of U){if(tix[tkey(w)]==null){tix[tkey(w)]=M.T.length;M.T.push({c:w.c,code:w.code,s:w.s})}}
@@ -39,7 +40,7 @@ function buildModel(K,forget){const M={bad:0,W:[],T:[],hid:[],ref:{},bins:[],glo
   let leaked=null;if(K.ms.redTide){const n=(K.markers.red||[]).length-K.pile;if(n>0){const us=[];for(const st of K.stands)for(const x of st.slots)us.push(x.u);us.sort((a,b)=>b-a);leaked=new Set(us.slice(0,n))}}
   const nT=M.T.length;M.ok=M.hid.map(h=>{const a=new Uint8Array(nT);for(let t=0;t<nT;t++){const T=M.T[t];let ok=true;
       for(const tk of h.tok){if(tk.t==='y'&&T.c!=='y')ok=false;if(tk.t==='p'&&(T.c!=='b'||T.code===14||(T.code%2===0)!==(tk.v==='e')))ok=false;if(tk.t==='f'&&T.code===CODE(tk.v))ok=false;if(tk.t==='c'&&T.code===14)ok=false}
-      if(h.not.includes(T.code))ok=false;if(h.x&&xBlue&&T.c!=='b')ok=false;if(leaked&&leaked.has(h.u)&&T.c!=='r')ok=false;if(h.pc&&T.c!==h.pc)ok=false;a[t]=ok?1:0}return a});
+      if(h.not.includes(T.code))ok=false;if(h.x&&xBlue&&T.c!=='b')ok=false;if(leaked&&leaked.has(h.u)&&T.c!=='r')ok=false;if(h.pc&&T.c!==h.pc)ok=false;if(T.c==='r'&&redAt[T.s]!=null&&redAt[T.s]!==h.st)ok=false;a[t]=ok?1:0}return a});
   // bins: gaps between anchors in each stand's sorted region, single slots for X / flipped wires
   for(const st of K.stands){let lo=-1,run=[];const close=hi=>{if(run.length){M.bins.push({kind:'gap',slots:run,lo,hi});for(const h of run)for(let t=0;t<nT;t++)if(M.T[t].s<lo-1e-9||M.T[t].s>hi+1e-9)M.ok[h][t]=0}run=[]};
     st.slots.forEach((x,k)=>{const key=st.i+':'+k;if(x.x||x.flip){if(M.ref[key]!=null)M.bins.push({kind:'one',slots:[M.ref[key]]});return}if(x.na)return;
