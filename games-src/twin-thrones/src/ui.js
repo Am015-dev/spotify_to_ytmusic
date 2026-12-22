@@ -518,7 +518,7 @@ var TT_TEST = {};
   function showHint() { clearTimeout(U.idleT); U.hintShow = true; if (!U.G || U.G.over) return; if (U.G.phase !== 'draft') renderPyr(); render0(); }
   function dock0Lock() { $('acts').innerHTML = ''; var z = $('zoom'); if (z && !z.hidden) { z.hidden = true; z.innerHTML = ''; } }
   function after() {
-    var G = U.G; if (U.first && TT_FG.stageEnd()) return; if (G.over) return;
+    var G = U.G; if (U.first && TT_FG.stageEnd()) return; if (G.over) return; var pk = $('peek'); if (pk && pk.querySelector('[data-goalgo]')) pk.hidden = true;   // the game goes on: the goal window is done
     var p = E.sideToAct(G); clearTimeout(U.aiTimer);
     if (G.phase === 'play' && !G.pend.length && U.lastSide !== p) { U.lastSide = p; /* FIXED4: no turn pill; the instruction line names whose turn it is */ }
     if (G.phase === 'play' && G.pend.length && U.lastSide !== p) U.lastSide = p;
