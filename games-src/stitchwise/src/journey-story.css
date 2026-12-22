@@ -1,6 +1,6 @@
 /* journey-story.css: the sewn stage. The same in both looks, so nothing here depends on html.fab */
 .js-root{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;gap:14px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;background:#b3c3b1 var(--cl-felt);background-size:96px;color:#33261f;font-family:'Stitch Sans','Alegreya Sans',sans-serif;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.js-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:10px;box-shadow:2px 4px 7px rgba(58,36,24,.34),6px 14px 26px rgba(58,36,24,.3)}
+.js-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:10px;background:#a83a4a var(--cl-felt);box-shadow:2px 4px 7px rgba(58,36,24,.34),6px 14px 26px rgba(58,36,24,.3)}
 .js-bg,.js-act,.js-cu{position:absolute;inset:0;pointer-events:none}.js-root canvas{display:block;width:100%;height:100%;max-width:none}
 .js-doll{position:absolute;bottom:3%;transform-origin:50% 100%}.js-doll.talk{z-index:2}.js-doll.holds{z-index:3}
 .js-turn,.js-in{position:absolute;inset:0;transform-origin:50% 96%}.js-turn{transition:transform .26s ease-in-out}
@@ -9,7 +9,7 @@
 .js-lid{position:absolute;display:flex;justify-content:space-between;opacity:0;animation:jslid 4.3s infinite}.js-lid::before,.js-lid::after{content:"";width:34%;border-radius:50%;background:var(--sk);box-shadow:inset 0 -1.5px 0 #33261f}
 @keyframes jslid{0%,95%{opacity:0}96%,99%{opacity:1}100%{opacity:0}}
 .js-moth{position:absolute;width:.26em;height:.2em;z-index:3;animation:jsmoth var(--d) ease-in-out infinite}@keyframes jsmoth{0%,100%{transform:none}25%{transform:translate(60%,-50%) rotate(14deg)}50%{transform:translate(20%,60%) scaleX(.6)}75%{transform:translate(-60%,10%) rotate(-12deg)}}
-.js-skip,.js-go{font:700 16px/1 'Stitch Sans','Alegreya Sans',sans-serif;color:#33261f;border:0;border-radius:8px;min-height:44px;min-width:44px;padding:0 18px;cursor:pointer;background:#f7eedb var(--cl-cotton);background-size:64px;box-shadow:1px 2px 5px rgba(58,36,24,.4)}
+.js-skip,.js-go{font:inherit;font-weight:700;font-size:16px;color:#33261f;border:0;border-radius:8px;min-height:44px;min-width:44px;padding:0 18px;cursor:pointer;background:#f7eedb var(--cl-cotton);background-size:64px;box-shadow:1px 2px 5px rgba(58,36,24,.4)}
 .js-skip{position:absolute;z-index:4;top:calc(max(10px,env(safe-area-inset-top)) + 8px);right:calc(max(12px,env(safe-area-inset-right)) + 8px)}
 .js-go{color:#fbf3e0;background-color:#23706b;margin-left:auto}.js-skip:focus-visible,.js-go:focus-visible{outline:3px solid #33261f;outline-offset:2px}
 .js-label{position:relative;flex:0 0 auto;box-sizing:border-box;width:100%;max-width:1040px;margin:6px auto 0;min-height:190px;display:flex;flex-direction:column;padding:26px 20px 12px;border-radius:8px;background:#fbf3e0 var(--cl-cotton);background-size:64px;box-shadow:2px 4px 7px rgba(58,36,24,.34),4px 9px 18px rgba(58,36,24,.24)}

@@ -12,6 +12,30 @@ Look at it: `?story=demo` (opening, stops 1 to 3), `?story=all`, `?story=s24:won
 - `STORY.quilt(canvas, stopsDone)`: the growing quilt on your canvas (set its width and height in device px, best 6.4 : 5.4). `stopsDone` = list of stop ids, or a number.
 - `STORY.block(stopId, px)`: one block as a canvas, for the stop on the map.
 
+- On a slow phone the first `STORY.quilt` with more than five blocks takes about a second: draw it once, keep the canvas.
+
+## Which rule the words speak of
+Made before `journey.json` was there. If a stop gets another rule, change only the line that names it (marked here); all other lines stay.
+Regions: 1 the green s01-s06, 2 the wool hills s07-s12, 3 the harbour s13-s18, 4 the moth wood s19-s24, 5 the Grand Fair s25-s30.
+
+| Stop, rival | Rule told (line of 'before') | Stop, rival | Rule told (line of 'before') |
+|---|---|---|---|
+| s01 Poppy | plain game | s16 Coral | plain, faster rival |
+| s02 Tilly | patches with buttons pay (3) | s17 Tobias | you see only a few patches ahead (3) |
+| s03 Marden | plain, first duel | s18 Marden, boss | plain, his best game |
+| s04 Bram | free leather squares (4) | s19 Luna | torn squares (1, 3) |
+| s05 Hester | the wind moves the patches on offer (1) | s20 Nip and Tuck | two sew against you (4) |
+| s06 Fernsby, boss | she starts with a sewn corner (4) | s21 Bess | plain, winner eats first |
+| s07 Wat | he takes big, slow patches (3) | s22 Hem | no hints |
+| s08 Odette | she leaves no hole (3) | s23 Tilly | she starts with more buttons (4) |
+| s09 Mardella | she moves first (3) | s24 Wren, boss | plain, strongest so far |
+| s10 Gavel | every patch costs 1 more (3) | s25 Pleat | empty squares count double (3) |
+| s11 Posy | quick, short patches (1) | s26 Baker | shorter time track (3) |
+| s12 Marguerite, boss | torn squares (4) | s27 Mimi | plays as well as you (4) |
+| s13 Ivo | he starts ahead (3) | s28 Plumb | the full 7x7 square counts more (3) |
+| s14 Knott | several rules at once (3) | s29 Marden | plain, honest duel |
+| s15 his mother | plain, friendly | s30 Aurelia, boss | plain, the best player |
+
 ## The question
 **Why did Nan cut the famous quilt into thirty pieces?** Nan could say it, but sends you to ask: everybody tells you something else.
 **The truth:** thirty people sewed it, everybody one piece. It won the golden ribbon, so it was to hang behind glass at the Grand Fair, and Wren's
@@ -36,4 +60,5 @@ With them: Duchess the goose. She says one word.
 - Twist 1, s12: no gifts, everybody got their own work back. Twist 2, s24: it was Wren.
 
 ## Checks
-`node story-test.js` (every scene at 402x724 and 2048x1146, both looks, reduced motion, weight). Pictures: `node story-shoot.js <dir> 402x724 demo`.
+`node story-test.js` (every scene at 402x724 and 2048x1146, both looks, reduced motion, weight). `proof/story/`: sheet.jpg (opening, stops 1 to 3), all.jpg (all stops, phone), quilt.jpg.
+Pictures: `node story-shoot.js <dir> 402x724 demo`.
