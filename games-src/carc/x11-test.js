@@ -73,6 +73,21 @@ tst('abbey: rebuildCheck and checkInvariants are clean after the abbey',()=>{con
   const G=X.G;const ci=segIdx(X,'BA_C','C');fig(X,0,'f',0,-1,ci);X.startTurn(0,false);X.performMove({act:'abbey',x:0,y:0},0);
   eqT('invariants',[],X.checkInvariants());eqT('rebuild',[],X.rebuildCheck());});
 
+// ---- the cart: it drives on along the crossing, through the gate, or home ----
+// seat p holds tile tid and lays it: the move that finishes the road
+const lastTile=(X,p,tid,x,y,r)=>{X.G.cur={p,t:id(X,tid),bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';X.G.total++;const a=X.performMove({act:'place',x,y,r},p);if(X.G.step==='fig')X.performMove({act:'skip'},p);return a.success};
+const roadAt=(X,x,y,side)=>{const T=X.G.tiles[X.key(x,y)];return X.SIDESEG[T.t][(side-T.r+4)%4]};
+const cartGoals=X=>X.validMoves().filter(m=>m.s!==-1).map(m=>X.G.fd[X.find(m.s)].ty).sort().join('');
+tst('cart: from a finished road to the other roads of the crossing and to the priory at its end; an occupied one is closed to it',()=>{const X=fresh({ab:true},2,1);clear(X);lay(X,'BA_RRR',0,0,0);
+  const e=X.TT[id(X,'BA_RRR')].e;ok(e.join('')==='FRRR','junction east, south, west');fig(X,0,'car',0,0,roadAt(X,0,0,1));fig(X,1,'f',0,0,roadAt(X,0,0,2));
+  ok(lastTile(X,1,'BA_LR',1,0,1),'the road is finished');eqT('cart step, its owner decides',['cart',0],[X.G.step,X.sideToAct()]);eqT('two points for the road',[2,0],scores(X));
+  eqT('goals: west road and priory, not the held south road','MR',cartGoals(X));const m=X.validMoves().find(q=>q.s!==-1&&X.G.fd[X.find(q.s)].ty==='M');
+  X.performMove(m,0);ok(X.G.figs.some(f=>f.k==='car'&&f.p===0&&X.G.fd[X.find(f.s)].ty==='M'),'the cart stands on the priory');eqT('not in the supply',0,X.P(0).sup.car)});
+tst('cart: through the gate into the town, or home by choice',()=>{const X=fresh({ab:true},2,1);clear(X);lay(X,'BA_CccR',0,0,0);fig(X,0,'car',0,0,roadAt(X,0,0,2));
+  ok(lastTile(X,0,'BA_LR',0,1,2),'the road is finished');eqT('goals: town and priory','CM',cartGoals(X));X.performMove({act:'cart',s:-1},0);eqT('home',1,X.P(0).sup.car)});
+tst('cart: two carts decide in turn order from the mover; the second may not take the same place',()=>{const X=fresh({ab:true},3,1);clear(X);lay(X,'BA_RRR',0,0,0);const l=roadAt(X,0,0,1);fig(X,0,'car',0,0,l);fig(X,2,'car',0,0,l);
+  ok(lastTile(X,1,'BA_LR',1,0,1),'the road is finished');eqT('seat 2 first',2,X.sideToAct());const n=cartGoals(X).length;const m=X.validMoves().find(q=>q.s!==-1);X.performMove(m,2);eqT('then seat 0',['cart',0],[X.G.step,X.sideToAct()]);eqT('one place fewer',n-1,cartGoals(X).length)});
+
 // ---- the reeve: banners in a town, two banners beat one follower, never into an occupied town ----
 tst('reeve: no banner, no points: a reeve alone in a town scores nothing at the end',()=>{const X=fresh({ab:true,ic:true},2,1);
   const G=X.G;const t0=id(X,'BA_C');lay(X,'BA_C',0,0,-1);const ci=segIdx(X,'BA_C','C');
@@ -91,6 +106,17 @@ tst('reeve: a reeve never goes into a town that a follower already holds',()=>{c
   G.figs.push({p:1,k:'f',s:T.s0+ci});G.pl[1].sup.f--;
   const moves=(()=>{G.step='fig';G.cur={p:0,t:null,bonus:false,k:'0,-1',bonusEarned:false,figPlaced:null,scored:[]};return X.figMoves(0)})();
   eqT('no reeve on the held town',[],moves.filter(m=>m.act==='fig'&&m.k==='may'&&m.l===ci));});
+
+// ---- the cart: a figure on a road, town or priory; when its feature closes it drives to a free feature it can reach, or goes home ----
+tst('cart: offered on a road, never on a field',()=>{const X=fresh({ab:true},2,1);clear(X);lay(X,'BA_RCr',0,0,0);
+  const G=X.G;G.step='fig';G.cur={p:0,t:null,bonus:false,k:'0,0',bonusEarned:false,figPlaced:null,scored:[]};
+  const m=X.figMoves(0),rs=m.filter(q=>q.k==='car').map(q=>q.l);ok(rs.length>0,'cart offered on a road');
+  const fl=X.TSEG[id(X,'BA_RCr')].findIndex(s=>s.ty==='F');ok(!rs.includes(fl),'never on a field');});
+tst('cart: no cart without the abbey box',()=>{const X=fresh({},2,1);eqT('no cart supply',0,X.G.pl[0].sup.car||0);});
+tst('cart: home when no feature is free',()=>{const X=fresh({ab:true},2,1);clear(X);lay(X,'BA_RCr',0,0,0);
+  const G=X.G;const r=X.find(G.tiles['0,0'].s0+X.TSEG[id(X,'BA_RCr')].findIndex(s=>s.ty==='R'));G.fd[r].done=1;
+  G.cur={p:0,t:null,bonus:false,k:'0,0',bonusEarned:false,figPlaced:null,scored:[]};G.cur.carts=[{p:0,k:'car',to:[],r}];G.step='cart';
+  const before=G.pl[0].sup.car;X.performMove({act:'cart',s:-1},0);eqT('cart went home',before+1,G.pl[0].sup.car);});
 
 // ---- whole games: random seat choices, invariants after every move, rebuild at the end ----
 const configs=[{ab:true},{ab:true,wy:true,tw:true},{ab:true,ic:true,tb:true,river:true,abb:true,kr:true}];
