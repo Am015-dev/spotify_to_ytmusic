@@ -117,6 +117,18 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
 | meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| doorkick-dungeon | The base box | 5 of 15 | 196 of 214 | 25 | 0 | 3 | 0 | incomplete |
+| doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 10 | 0 | 4 | 0 | incomplete |
+| doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 9 | 0 | 2 | 0 | incomplete |
+| doorkick-dungeon | Saddle Up | 2 of 12 | 9 of 16 | 10 | 0 | 7 | 0 | incomplete |
+| doorkick-dungeon | Wild Things | 4 of 13 | 10 of 18 | 9 | 0 | 8 | 0 | incomplete |
+| doorkick-dungeon | Beyond Level Ten | 0 of 3 | 0 of 17 | 0 | 0 | 20 | 0 | not started |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 4 of 11 | 3 | 0 | 6 | 0 | incomplete |
+| doorkick-dungeon | Stacked Decks | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| doorkick-dungeon | Hooves and Scales | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 16 of 23 | 37 of 41 | 4 | 6 | 1 | 0 | incomplete |
 | ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
@@ -179,14 +191,6 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
 | vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
 | vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
-| vinegrave | The base game | 15 of 22 | 115 of 126 | 15 | 3 | 0 | 0 | incomplete |
-| vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
-| vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
-| vinegrave | Two solo add-ons: crew goals and fierce crew | 0 of 2 | 0 of 11 | 0 | 0 | 13 | 0 | not started |
-| vinegrave | Leaders and two temples | 0 of 19 | 0 of 40 | 0 | 0 | 57 | 2 | not started |
-| vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
-| vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
 | wildhaven | The base game | 16 of 37 | 142 of 157 | 24 | 6 | 6 | 0 | incomplete |
 | wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
 | wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
@@ -3739,6 +3743,492 @@ Things and rules: how many are in with the published number and function. A box 
 | One base card | replaces: other picture only; no rule change | missing |  |
 
 
+## doorkick-dungeon
+
+### The base box (2001, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 95 | 94 | part: the rest still has effects of our own; being replaced by the published ones | LIST |
+| Treasure cards | 73 | 74 | part: the rest still has effects of our own; being replaced by the published ones | LIST |
+| Races (3 kinds, 3 each) | 9 | 6 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Classes (4 kinds, 3 each) | 12 | 6 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Two-race and two-class cards | 4 | 4 | in | PHOTO |
+| Monsters | 37 | 37 | in | PHOTO |
+| Monster boosts | 6 | 5 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Curses | 19 | 18 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Other door cards | 8 | 5 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Level cards | 9 | 9 | in | PHOTO |
+| Items worn or carried | 38 | 35 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| One-shots | 23 | 21 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Hireling, treasure pile, level thief | 3 | 2 | part: waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny | PHOTO |
+| Die | 1 | 1 | in | BOOK |
+| Players (from, to) | 3 to 6 | 3 to 6 | in | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Every hero starts at level 1. |  | in | logic-test.js 1 |
+| Every hero is dealt 4 door and 4 treasure cards. |  | in | logic-test.js 2 |
+| The deck has 94 door and 74 treasure cards (168 in all). |  | in | logic-test.js 3 |
+| A new hero has no race (so is Human) and no class. |  | in | logic-test.js 4 |
+| Before the first turn heroes may play race, class and item cards. |  | in | logic-test.js 5 |
+| Turns pass to the player on the left (next seat). |  | in | logic-test.js 6 |
+| The first player is the one who rolled highest. |  | in | logic-test.js 7 |
+| Kicking open a door that shows a monster starts a fight with it. |  | in | logic-test.js 8 |
+| A curse found by kicking open the door hits the kicker at once. |  | in | logic-test.js 9 |
+| Any other door card found by kicking goes to the hand. |  | in | logic-test.js 10 |
+| With no monster met you may loot the room: draw a face-down door card into your hand. |  | in | logic-test.js 11 |
+| With no monster met you may instead look for trouble: play a monster from your hand and fight it. |  | in | logic-test.js 12 |
+| You cannot look for trouble after you have fought a monster this turn. |  | in | logic-test.js 13 |
+| You cannot loot the room after you have fought a monster this turn. |  | in | logic-test.js 14 |
+| You cannot loot the room AND look for trouble: only one of the two. |  | in | logic-test.js 15 |
+| Charity: with more than 5 cards at end of turn, give the extras to the lowest-level player. |  | in | logic-test.js 16 |
+| Charity: if you are the lowest level (or tied for lowest) you discard the extras instead. |  | in | logic-test.js 17 |
+| Charity: ties for lowest level may be given to any of the tied players. |  | in | logic-test.js 18 |
+| Charity stops as soon as you are back down to 5 cards. |  | in | logic-test.js 19 |
+| Exactly 5 cards in hand is fine at end of turn: no charity. |  | in | logic-test.js 20 |
+| A dead hero cannot receive charity. |  | in | logic-test.js 21 |
+| A hero's strength is level plus the bonuses of worn items. |  | in | logic-test.js 22 |
+| A monster's strength is its level (Limping Imp = 1, Hairy Hat-Muncher = 12). |  | in | logic-test.js 23 |
+| Items only count when worn: an item in the hand adds nothing. |  | in | logic-test.js 24 |
+| The hero wins only with strictly MORE strength than the monster. |  | in | logic-test.js 25 |
+| A hero with more strength can fight and win. |  | in | logic-test.js 26 |
+| A hero who is not stronger cannot fight: the only way out is to run away. |  | in | logic-test.js 27 |
+| A Warrior wins ties. |  | in | logic-test.js 28 |
+| Winning a fight earns 1 level per monster (Limping Imp = 1 level). |  | in | logic-test.js 29 |
+| Big monsters give 2 levels (Horned Inferno). |  | in | logic-test.js 30 |
+| Winning draws the monster's treasure count (Limping Imp = 1, Stampeding Skygrif = 4). |  | in | logic-test.js 31 |
+| Level and treasure come only when the fight ends, then the monster is discarded. |  | in | logic-test.js 32 |
+| A monster enhancer adds to the monster's strength (Furious +5). |  | in | logic-test.js 33 |
+| A monster enhancer gives extra treasure if the monster is killed (Furious +1). |  | in | logic-test.js 34 |
+| Tiny (-5) cannot take a monster below level 1. |  | part: current book: combat strength may fall below 1; ours stops at 1 | logic-test.js 35 |
+| Tiny takes away a treasure but never below 1. |  | in | logic-test.js 36 |
+| A monster enhancer is played on a monster in a fight, never outside one. |  | in | logic-test.js 37 |
+| A one-shot item gives its bonus to the hero side for this fight only (Zappy Dart +5). |  | in | logic-test.js 38 |
+| A one-shot item can be played to help the monsters instead (+5 to the monster). |  | in | logic-test.js 39 |
+| A used one-shot goes to the treasure discard pile after the fight. |  | in | logic-test.js 40 |
+| Several monsters in one fight add their strengths (Uninvited Guest). |  | in | logic-test.js 41 |
+| Killing several monsters gives the levels of each. |  | in | logic-test.js 42 |
+| When the hero says Fight, every other player in turn order gets a chance to interfere. |  | in | logic-test.js 43 |
+| Interfering (a curse, a boost) hands the choice back to the hero, who may then run. |  | in | logic-test.js 44 |
+| Worn items cannot be changed during a fight. |  | in | logic-test.js 45 |
+| Race and class cards cannot be played during a fight. |  | in | logic-test.js 46 |
+| A fight ends with the monster discarded when the hero escapes too (no level, no treasure). |  | in | logic-test.js 47 |
+| The monsters' special "vs" bonus applies against the named race (Kissy Leech +6 vs Elf). |  | in | logic-test.js 48 |
+| The "vs" bonus applies against a named class (Off-Key Sirens +5 vs Wizard). |  | in | logic-test.js 49 |
+| No "vs" bonus applies to a hero of another race. |  | in | logic-test.js 50 |
+| Winning at level 9 with a kill reaches level 10 and wins the game. |  | in | logic-test.js 51 |
+| Level 10 only comes from killing a monster: monsters run from or sent away give no level. |  | in | logic-test.js 52 |
+| A hero who cannot win may ask any other player for help. |  | in | logic-test.js 53 |
+| The helper adds their level and items to the hero's strength. |  | in | logic-test.js 54 |
+| The helper may refuse. |  | in | logic-test.js 55 |
+| Only one player may help. |  | in | logic-test.js 56 |
+| A helper that wins with you gets no level (the hero alone levels up). |  | in | logic-test.js 57 |
+| An Elf helper goes up a level for each monster killed while helping. |  | in | logic-test.js 58 |
+| The helper takes the number of treasures bargained for, the hero the rest. |  | in | logic-test.js 59 |
+| The helper cannot be promised more treasure than the monsters give. |  | in | logic-test.js 60 |
+| Nobody can help against Menacing Pergola. |  | in | logic-test.js 61 |
+| If hero and helper still lose, both must run away, each rolling separately. |  | in | logic-test.js 62 |
+| A helper's Mishap applies to the helper only; a helper caught gets it too. |  | in | logic-test.js 63 |
+| A roll of 5 or 6 escapes. |  | in | logic-test.js 64 |
+| A roll of 4 or less is caught. |  | in | logic-test.js 65 |
+| A caught hero suffers the monster's Mishap (Limping Imp: lose a level). |  | in | logic-test.js 66 |
+| An escaped hero suffers nothing. |  | in | logic-test.js 67 |
+| Mishap that kills (Horned Inferno): the hero dies. |  | in | logic-test.js 68 |
+| A level can never drop below 1. |  | in | logic-test.js 69 |
+| With two monsters, roll once for EACH monster. |  | in | logic-test.js 70 |
+| Escaping one monster but not the other: Mishap only from the one that caught you. |  | in | logic-test.js 71 |
+| Elves get +1 to run away. |  | in | logic-test.js 72 |
+| Items that help running away add to the roll (Sprint Sneakers +2). |  | in | logic-test.js 73 |
+| A monster's own run-away modifier applies (Kamikaze Toads -1; Limping Imp +1). |  | in | logic-test.js 74 |
+| A hero who fails the roll but holds a way out may use it (Vanishing Tonic). |  | in | logic-test.js 75 |
+| Pop-Up Wall: you and your helper escape automatically. |  | in | logic-test.js 76 |
+| No hero can be chased by a monster that "won't pursue" their level (Horned Inferno, level 4 or lower). |  | in | logic-test.js 77 |
+| "Won't pursue" does not protect a hero above that level (level 5 vs Inferno rolls). |  | in | logic-test.js 78 |
+| A dead hero keeps level, race and class. |  | in | logic-test.js 79 |
+| A dead hero loses all items and the whole hand. |  | in | logic-test.js 80 |
+| Others loot the body, highest level first, one card each. |  | in | logic-test.js 81 |
+| The best level loots first, so it gets the first pick of the body. |  | in | logic-test.js 82 |
+| Cards nobody can loot are discarded. |  | in | logic-test.js 83 |
+| A dead hero keeps the curses on them and the Mixed Heritage / Double Major cards. |  | in | logic-test.js 84 |
+| The new hero appears at the next player's turn, and draws 4 door + 4 treasure at the start of their own. |  | in | logic-test.js 85 |
+| Only one headgear may be worn. |  | in | logic-test.js 86 |
+| Only one armor may be worn. |  | in | logic-test.js 87 |
+| Only one footgear may be worn. |  | in | logic-test.js 88 |
+| Two hands: two 1-hand weapons, or one 2-hand weapon; not more. |  | in | logic-test.js 89 |
+| A 2-hand weapon uses both hands (cannot be worn with a 1-hand weapon). |  | in | logic-test.js 90 |
+| Only one Big item may be carried. |  | in | logic-test.js 91 |
+| A Dwarf may carry any number of Big items. |  | in | logic-test.js 92 |
+| Items a hero is not allowed to use are carried but give no bonus (Elves-only bow on a Human). |  | in | logic-test.js 93 |
+| Class-restricted items need the class (Holy Cheese Grater: Clerics only). |  | in | logic-test.js 94 |
+| Sex-restricted items need the sex (Dame's Blade: women only). |  | in | logic-test.js 95 |
+| Items worn by an allowed hero give their bonus (women get Dame's Blade +3). |  | in | logic-test.js 96 |
+| "Not for" items may not be used by the named class (Leggings: not Warriors). |  | in | logic-test.js 97 |
+| Loophole lets a hero use one item they would not be allowed to. |  | in | logic-test.js 98 |
+| Selling: 1,000 gold of items buys one level. |  | in | logic-test.js 99 |
+| Selling: no change given (1,200 gold still buys only one level). |  | in | logic-test.js 100 |
+| Selling: 2,000 gold buys two levels. |  | in | logic-test.js 101 |
+| Selling: less than 1,000 gold at once is not allowed. |  | in | logic-test.js 102 |
+| Selling: 900 gold is not enough, exactly 1,000 is. |  | in | logic-test.js 103 |
+| Selling: you cannot sell to reach level 10. |  | in | logic-test.js 104 |
+| Selling cannot push the level past 9. |  | in | logic-test.js 105 |
+| Sold cards go to the discard pile. |  | in | logic-test.js 106 |
+| Selling is not allowed during a fight. |  | in | logic-test.js 107 |
+| Selling is only for the hero whose turn it is. |  | in | logic-test.js 108 |
+| A Halfling sells ONE item for double price once per turn. |  | in | logic-test.js 109 |
+| The Halfling double price works only once per turn. |  | in | logic-test.js 110 |
+| Dwarf hand limit is 6 cards, not 5. |  | in | logic-test.js 111 |
+| A Porter allows one extra Big item. |  | part: current card: carries and uses any one extra item, +1, and may be sent away to escape a monster | logic-test.js 112 |
+| A Go-Up-A-Level card gives one level. |  | in | logic-test.js 113 |
+| A Go-Up-A-Level card cannot take anyone to level 10. |  | in | logic-test.js 114 |
+| A Go-Up-A-Level card may be played on another player. |  | in | logic-test.js 115 |
+| Levels can never go below 1. |  | in | logic-test.js 116 |
+| Level Heist: victim goes down 1, thief goes up 1. |  | in | logic-test.js 117 |
+| Reaching level 10 by killing a monster wins the game. |  | in | logic-test.js 118 |
+| Heavenly Favor: all Clerics go up a level when it is drawn, even to win. |  | in | logic-test.js 119 |
+| Treasure Pile! gives 3 more treasures as soon as you get it. |  | in | logic-test.js 120 |
+| Mixed Heritage with a single Halfling: no -1 to run away. |  | in | logic-test.js 121 |
+| Mixed Heritage with a single Elf: monsters get no "vs Elf" bonus against you. |  | in | logic-test.js 122 |
+| Double Major with a single class: no class drawback (monster "vs Warrior" bonus ignored). |  | in | logic-test.js 123 |
+| Level Heist cannot be used by a hero at level 9 (it would not be allowed to reach 10). |  | in | logic-test.js 124 |
+| Level Heist cannot target a hero at level 1. |  | in | logic-test.js 125 |
+| An Elf helper at level 9 cannot win the game by helping (stays at 9). |  | in | logic-test.js 126 |
+| Heavenly Favor kicked from the door: all Clerics go up a level at once. |  | in | logic-test.js 127 |
+| Anyone may play a curse on any player, during a fight, as an interference. |  | in | logic-test.js 128 |
+| Rotten Luck: lose a level. |  | in | logic-test.js 129 |
+| Goose of Gloom: lose 2 levels. |  | in | logic-test.js 130 |
+| Sudden Gust with no headgear worn does nothing. |  | in | logic-test.js 131 |
+| Rust Storm: lose the armor you wear. |  | in | logic-test.js 132 |
+| Sock Goblin: lose the footgear you wear. |  | in | logic-test.js 133 |
+| A curse takes only worn items: a carried item is not lost (Sudden Gust). |  | in | logic-test.js 134 |
+| Butterfingers: lose the Big item. |  | in | logic-test.js 135 |
+| Light-Fingered Gremlin: lose a small item of your choice. |  | in | logic-test.js 136 |
+| Utterly Rotten Hex: lose the item that gives the biggest bonus. |  | in | logic-test.js 137 |
+| Career Crisis: lose a class card; with none, lose a level. |  | in | logic-test.js 138 |
+| Identity Crisis: lose your race and become a Human. |  | in | logic-test.js 139 |
+| Career Change: your class becomes the first class card found in the door discards. |  | in | logic-test.js 140 |
+| Family Tree Hex: your race becomes the first race card found in the door discards. |  | in | logic-test.js 141 |
+| A Change-class/race curse does nothing to a hero with none. |  | in | logic-test.js 142 |
+| Gender Swap: your sex changes. |  | in | logic-test.js 143 |
+| Hen Hat Hex: -1 to your die rolls while you wear no headgear-losing event. |  | in | logic-test.js 144 |
+| Hen Hat Hex ends when the headgear is lost. |  | in | logic-test.js 145 |
+| Hen Hat Hex applies to a run-away roll. |  | in | logic-test.js 146 |
+| Tax Collector: every player pays an item of equal value or loses all items and a level. |  | in | logic-test.js 147 |
+| Grabby Neighbours: the players on each side take a random card from your hand. |  | in | logic-test.js 148 |
+| Spiteful Mirror: no weapon bonus in the next fight only. |  | part: current card: only armor still counts | logic-test.js 149 |
+| A curse played on someone is discarded after it takes effect (not kept). |  | in | logic-test.js 150 |
+| Ring of Undoing cancels a curse (the victim is asked). |  | in | logic-test.js 151 |
+| Lucky Flip-Flops block curses you kick open, but not curses other players play. |  | in | logic-test.js 152 |
+| Mishap: Pinch Mites take armor and everything worn below the waist. |  | in | logic-test.js 153 |
+| You cannot run away from Pinch Mites. |  | in | logic-test.js 154 |
+| Hairy Hat-Muncher takes your headgear if you are caught. |  | in | logic-test.js 155 |
+| Kamikaze Toads: lose 2 levels. |  | in | logic-test.js 156 |
+| The Endless Goblin Horde: roll 1-2 and you die, otherwise lose that many levels. |  | in | logic-test.js 157 |
+| Gnawers: no items or bonuses count against them, level only. |  | in | logic-test.js 158 |
+| Gnawers Mishap: your level drops to the lowest at the table. |  | in | logic-test.js 159 |
+| Timeshare Pitchman: your level does not count. |  | in | logic-test.js 160 |
+| Hovering Sniffer: an item worth 200+ gold bribes it away. |  | in | logic-test.js 161 |
+| Garlic Gargle kills a Hovering Sniffer outright. |  | in | logic-test.js 162 |
+| Shieldmaiden: a woman fighter just gets 1 treasure and no fight. |  | in | logic-test.js 163 |
+| Litigation Lizards never attack a Thief. |  | in | logic-test.js 164 |
+| Sleepy Boulderman: you may skip past him (a Halfling may not). |  | in | logic-test.js 165 |
+| Bat-Cape Poser: a Cleric can shoo him away and take the treasure, with no level. |  | in | logic-test.js 166 |
+| Furious Rooster: an extra level if beaten with fire. |  | in | logic-test.js 167 |
+| Barfabunny: extra level if beaten with no help or bonuses. |  | in | logic-test.js 168 |
+| Undead monsters (Rattlebones): fleeing costs a level even when you get away. |  | in | logic-test.js 169 |
+| Pharaoh: fleeing costs 2 levels (above level 3) even when you get away. |  | in | logic-test.js 170 |
+| Forum Troll / Pixie / Skygrif: others take items from you; the Nameless Dread kills all but a Wizard. |  | in | logic-test.js 171 |
+| Warrior Berserking: discard up to 3 cards, +1 each in the fight. |  | in | logic-test.js 172 |
+| Wizard Flight: discard up to 3 cards, +1 each to run away. |  | part: current card: discarded after the roll, not before | logic-test.js 173 |
+| Wizard Charm needs the whole hand and at least 3 cards. |  | in | logic-test.js 174 |
+| Wizard Charm with 3+ cards: discards the whole hand, takes the monster's treasure but no level. |  | in | logic-test.js 175 |
+| Thief Backstab: discard a card to give a player in a fight -2, once per victim per fight. |  | in | logic-test.js 176 |
+| Thief Steal: discard a card, roll 4+ to steal a small item, fail and lose a level. |  | in | logic-test.js 177 |
+| A failed Thief steal costs a level. |  | in | logic-test.js 178 |
+| Thieves cannot steal a Big item. |  | in | logic-test.js 179 |
+| Cleric Turning: discard up to 3 cards, +3 each against Undead. |  | in | logic-test.js 180 |
+| Turning works only against Undead. |  | in | logic-test.js 181 |
+| Cleric Resurrection: instead of kicking, take the top door discard and discard a card from hand. |  | part: current card: for any face-up draw, doors and treasures, some or all of them | logic-test.js 182 |
+| A hero may hold only one class (a new class card replaces the old). |  | in | logic-test.js 183 |
+| A hero may hold only one race (a new race card replaces the old). |  | in | logic-test.js 184 |
+| Mixed Heritage allows two races. |  | in | logic-test.js 185 |
+| Double Major allows two classes. |  | in | logic-test.js 186 |
+| Mixed Heritage can only be played once you have a race. |  | in | logic-test.js 187 |
+| Elf: +1 to run away. |  | in | logic-test.js 188 |
+| Class and race cards may be dropped (discarded) at any time on your turn. |  | part: the book allows it at any time, in a fight too | logic-test.js 189 |
+| Gone Fishing: all monsters leave and the fighter draws 2 treasures. |  | in | logic-test.js 190 |
+| Plus-One: the monster brings an identical date and both must be beaten. |  | in | logic-test.js 191 |
+| Smoke and Mirrors: swap a monster for another from your hand. |  | in | logic-test.js 192 |
+| Hug Juice: all monsters leave, no treasure. |  | part: current card: you may still loot the room | logic-test.js 193 |
+| Parrotify Potion: monster leaves, you take its treasure, no level. |  | in | logic-test.js 194 |
+| Not-My-Problem Potion: another player takes over the fight and its rewards. |  | in | logic-test.js 195 |
+| Mirror Twin: doubles your strength when fighting alone. |  | in | logic-test.js 196 |
+| Wishing Lantern: on your own turn a monster vanishes. |  | in | logic-test.js 197 |
+| Rummaging Rod: take any card from the discard piles. |  | in | logic-test.js 198 |
+| Uninvited Guest can only be played during a fight, with a monster from your hand. |  | in | logic-test.js 199 |
+| Sticky Paste: a hero who gets away must roll again. |  | in | logic-test.js 200 |
+| Porter can be played at any time, even in a fight. |  | in | logic-test.js 201 |
+| Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer. |  | in | logic-test.js 202 |
+| Halfling: no minus to run; after a failed first roll discard a card and roll once more |  | missing |  |
+| The hero who runs chooses the order of the monsters |  | part: always in the order they arrived |  |
+| A helper may be paid with items you carry, not only with treasures |  | part: only a number of treasures can be promised |  |
+| You and the helper agree who picks treasure first |  | part: the helper always takes the promised number first |  |
+| Treasure is drawn face up when somebody helped, face down when you won alone |  | part: treasure always goes to the hand unseen; the log names the number |  |
+| Items may be traded at any time outside a fight, not only on your own turn |  | part: only on your own turn |  |
+| Cards that pay for a power may come from the table too, not only from the hand |  | part: only from the hand |  |
+| A forced helper may leave when the fight is for the win; nobody can be forced to help you win |  | missing |  |
+| A treasure may be put on the table as soon as you get it, also by the helper |  | part: at once on your own turn; a helper waits for the next own turn |  |
+| The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one |  | part: cheat cards are thrown away, not looted |  |
+| A monster boost also counts for its double, whatever the order they are played in |  | in | rules-test.js plus-one doubles the monster |
+| Undead from the hand may join a fight with undead without a guest card |  | missing |  |
+
+### Orcs at the Door (2002, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 15 | 15 | in | LIST |
+| Orc cards | 4 | 4 | in | PHOTO |
+| Monsters | 27 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts and moods | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 11 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other door cards | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 23 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Item boosters | 1 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 8 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Blank cards (2 doors, 2 treasures) | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Races are Human, Elf, Dwarf, Halfling | adds: Orc: when a curse hits, lose a level instead (not at level 1) | in | x-test.js |
+| One level for each monster | adds: Orc: beat a monster alone by more than 10 and go up one more | in | x-test.js |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+| Curses are over at once or last one fight | adds: Lasting curses: no footgear, no two-handed items, a cursed item, fear of the undead, no treasure | missing |  |
+| A removed card goes to the discards | exception: One card takes any card in play out of the game for good | missing |  |
+| A mood goes on any monster | combination: Sleepy, furious and friendly shut each other out in one fight | missing |  |
+
+### Songs and Small Folk (2003, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 16 | 16 | in | LIST |
+| Gnome and Bard cards | 10 | 10 | in | PHOTO |
+| Monsters | 27 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 8 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other door cards | 1 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 17 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Item boosters | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 12 | 3 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Monsters are fought | adds: Gnome: alone in a fight, play one monster from the hand as an illusion and add its level | in | x-test.js |
+| Items give what is printed | adds: Gnome: +1 for each lasting item whose name starts with G or N | in | x-test.js |
+| Monsters look at your race | exception: They take a Gnome for a Halfling; noses never catch one | in | x-test.js |
+| A helper may refuse | exception: Bard: discard a card, both roll, the higher roll makes a rival help for nothing; again with another rival; never for the win | in | x-test.js |
+| You draw the treasure of the monster | adds: Bard: win on your own turn, draw one more, throw one back | in | x-test.js |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+| Two heads, two boots | combination: Some gear goes over other gear and is lost together with it | missing |  |
+
+### Saddle Up (2006, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 18 | 18 | in | LIST |
+| Steeds | 9 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Hirelings | 14 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monsters | 27 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts | 8 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 12 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Boosters for items, steeds and hirelings | 8 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
+| Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+| A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
+| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
+| Items can be traded | exception: A hireling cannot be traded or stolen unless it has a price | in | x-test.js |
+| No steeds | adds: A steed is an item from the door deck; one at a time | in | x-test.js |
+| One Big item | exception: A steed is Big but does not count for that limit; a thief cannot take it | in | x-test.js |
+| One steed | exception: A cheat card allows a second one | missing |  |
+| Run bonuses of race and items add up | replaces: A run number on the steed replaces them all; curses and mishaps still count | in | x-test.js |
+| You roll with what you wear | adds: A steed with a minus may be left behind before the roll | in | x-test.js |
+| A door card that is no monster goes to the hand | adds: A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it | in | x-test.js |
+| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+
+### Wild Things (2007, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Copies of cards from the base box and earlier sets | 13 | 13 | in | LIST |
+| Ranger cards | 6 | 6 | in | PHOTO |
+| Steeds | 2 | 2 | in | PHOTO |
+| Hirelings | 2 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monsters | 27 | 1 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Monster boosts | 4 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Curses | 9 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Items | 25 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Boosters for items and steeds | 5 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| One-shots | 9 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Level cards | 7 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Other treasures | 3 | 0 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| A monster is fought or fled from | adds: Ranger: tame it instead; discard as many cards as it has treasures, and your old steed; no level, no treasure; it is your steed with that number as bonus | in | x-test.js |
+| No hirelings in the turn order of the base box beyond one porter | replaces: A hireling is played at any time, also in a fight; one at a time | in | x-test.js |
+| Losing a fight means rolling the die | adds: Send the hireling away instead: you escape every monster, even an inescapable one; you decide about your helper | in | x-test.js |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+| A mishap hits what you have | exception: It touches a hireling only when it says so | in | x-test.js |
+| A cheat card makes one item legal | adds: It may also give you a second hireling, or let one carry a forbidden item (never the budget one) | missing |  |
+| Items can be traded | exception: A hireling cannot be traded or stolen unless it has a price | in | x-test.js |
+| No steeds | adds: A steed is an item from the door deck; one at a time | in | x-test.js |
+| One Big item | exception: A steed is Big but does not count for that limit; a thief cannot take it | in | x-test.js |
+| One steed | exception: A cheat card allows a second one | missing |  |
+| Run bonuses of race and items add up | replaces: A run number on the steed replaces them all; curses and mishaps still count | in | x-test.js |
+| You roll with what you wear | adds: A steed with a minus may be left behind before the roll | in | x-test.js |
+| A door card that is no monster goes to the hand | adds: A steed behind the door may be fought at twice its bonus: 1 level, 1 treasure, mishap 1 level; boosts work on it | in | x-test.js |
+| Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | missing |  |
+| Two hands | exception: A three-handed weapon, extra hands and a lost hand | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+
+### Beyond Level Ten (2007, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Epic powers: Human, 4 classes, 3 races of the base box | 8 | 0 | missing | LIST |
+| Epic powers: Orc, Gnome, Bard, Ranger | 4 | 0 | missing | LIST |
+| Epic steed | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Level 10 wins | replaces: Play to level 20; level 10 needs no kill, levels 19 and 20 do | missing |  |
+| Open one door | replaces: At level 10 and more turn over two cards: curses first, then other cards, then the monsters and boosts together | missing |  |
+| Two monsters mean a guest card | replaces: Both doors a monster: fight both at once. A monster and a boost: the boost counts | missing |  |
+| No powers for Humans | adds: Human: keep a monster of level 5 or less as a pet; use it once, for its level or as a guest monster | missing |  |
+| Cleric | adds: Any time: two cards from hand or table for the top treasure, unseen | missing |  |
+| Thief | adds: Once a turn: one card for a random card from a rival, no roll | missing |  |
+| Warrior | replaces: Two-handed items need one hand; two Big items | missing |  |
+| Wizard | adds: Discard a card and run from a curse, again and again | missing |  |
+| Elf | adds: Two arrows of -2 each into a fight of others | missing |  |
+| Dwarf | replaces: No hand limit | missing |  |
+| Halfling | replaces: Two items at double price each turn | missing |  |
+| Orc | adds: Eat a level 1 monster: it counts as a kill | missing |  |
+| Gnome | adds: Two unseen treasures for every escape | missing |  |
+| Bard | replaces: Draw two more treasures, throw two back | missing |  |
+| Ranger | adds: Tame any monster that is discarded for the whole hand (3 or more) | missing |  |
+| Below level 10 again | exception: All epic powers are gone | missing |  |
+| Steed | adds: An epic steed carries one more Big item | missing |  |
+
+### Shifting Cellars (2008, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Dungeons | 20 | 4 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| Portals (8 kinds, 2 each) | 16 | 2 | part: the rest still has effects of our own; being replaced by the published ones | PHOTO |
+| All cards of the set | 36 | 36 | in | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| No room rules | adds: A deck of dungeon cards; one lies open from the start and counts for everybody | in | x-test.js |
+| A door card goes to the hand | replaces: A portal behind the door acts at once, then another door is opened | in | x-test.js |
+| A door card goes to the hand | adds: A portal drawn unseen may be kept and played on your own turn, outside a fight, once a turn; then draw a new door card unseen | in | x-test.js |
+| One rule for all | adds: Several dungeons can lie open at once and all count; when two contradict, the newer one wins | missing |  |
+| Discards buy powers | adds: On your turn discard four cards for a new dungeon; you may throw an old one away, but need not | part: the four weakest cards are taken for you and the old dungeon always goes | x-test.js |
+| The winning level is 10 | exception: One dungeon moves it to 11; when it goes, a hero on 10 wins | missing |  |
+| Levels come from everywhere | exception: Levels for entering or leaving a dungeon never give the last one | in | x-test.js |
+| What was legal stays legal | exception: Between two dungeons there is no moment without one | missing |  |
+| Everybody is in the same place | exception: One portal lets the others follow only at their own turn: until then no help and no trade between the two places | missing |  |
+| Base box only | combination: Eight portals, one of each kind; with any other set all sixteen | missing |  |
+| Epic rules | combination: One dungeon switches the epic powers on for every level | missing |  |
+
+### Stacked Decks (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 70 | 0 | missing | LIST |
+| Treasure cards | 42 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Two races or two classes at most | replaces: Three with one card, any number with another; one such card at a time; it may be swapped for a better one | missing |  |
+| A boost goes on a monster | adds: A new kind goes only on a boosted monster and makes the boost stronger | missing |  |
+| One guest monster | adds: Some guest cards bring several monsters | missing |  |
+| A cheat card goes on one item | adds: Stronger cheat cards; everything said about cheating counts for them too | missing |  |
+| Epic powers start at level 10 | exception: One card gives them to a hero of any level | missing |  |
+| How many doors to mix in | combination: A third with the base box alone, half with one set, all with more | missing |  |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+
+### Hooves and Scales (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 77 | 0 | missing | LIST |
+| Treasure cards | 35 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Races | adds: Two new races, seven and eight cards: one may ride any number of steeds, one with scales | missing |  |
+| A race or class card stands alone | adds: Boosters for races and classes; never two with the same name | missing |  |
+| A small mix | combination: Take out some of the new race cards when few sets are in | missing |  |
+| Items belong to the hero | adds: Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you | missing |  |
+| Items belong to the hero | adds: The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed | missing |  |
+| A monster looks at your race and class | adds: It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away | missing |  |
+
+### Deeper Cellars (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Dungeons | 20 | 0 | not public: names are listed, effects not; fan wiki closed to us, no pictures found | LIST |
+| Portals (8 kinds, 2 each) | 16 | 0 | not public: names are listed, effects not | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Sixteen portals | combination: With both cellar boxes: 32 portals and 40 dungeons; base box alone: one of each kind | missing |  |
+| One dungeon needs the epic rules | replaces: A later printing swaps it for a tavern: everybody draws a treasure | missing |  |
+
+### Tooth and Fossil (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Door cards | 67 | 0 | not public: names are listed, levels and effects not | LIST |
+| Treasure cards | 45 | 0 | not public: names are listed, bonuses and effects not | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Hirelings are never items | exception: One of them is and may be traded | missing |  |
+| Steed boosters go on steeds only | exception: One booster goes on a steed or on an item | missing |  |
+
+### Out of Time (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| All cards | 112 | 0 | not public: not even the card names are listed | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rules of the other sets | adds: The rule sheet holds no new rule; what the cards do is not public | not public: rule sheet read: no rules in it |  |
+
+
 ## ochre-horizon
 
 ### The base game (2016, always): incomplete
@@ -5844,393 +6334,6 @@ Things and rules: how many are in with the published number and function. A box 
 | End of its turn | adds: with 2 silver it buys one back-lane tile into the reserve | missing |  |
 | Game end | replaces: it scores 4 per lore tile, 1 per crate, silver and reserve tile, 2 per tile on unfinished cards; you win only with more points | missing |  |
 | Combination | combination: no waystations, no team or solo estates; crest, road, orchard, stone and odd-tile adaptations in the rules file | missing |  |
-
-
-## vinegrave
-
-### The base game (2020, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Island board, two printed sides (near shore, far shore) | 2 | 2 | in: test logic-test.js A15, N1 | BOOK |
-| Player colours / boards | 4 | 4 | in: test logic-test.js A3, A4 | BOOK |
-| Explorer figures (2 per colour) | 8 | 8 | in: test logic-test.js A4 | BOOK |
-| Research markers (magnifier and notebook per colour) | 8 | 8 | in: test logic-test.js A5 | BOOK |
-| Starting cards per player: 2 coin, 2 compass, 2 Dread | 6 | 6 | in: test logic-test.js A1 | BOOK |
-| Item cards | 40 | 40 | in: test card-test.js i01-i40 | LIST |
-| Artifact cards | 35 | 35 | in: test card-test.js a01-a35 | LIST |
-| Dread cards | 19 | 19 | in: test logic-test.js A13 | BOOK |
-| Guardian tiles | 15 | 15 | in: test card-test.js g01-g15 | LIST |
-| Ruin tiles (level 1) | 10 | 10 | in: test card-test.js r01-r10 | LIST |
-| Deep ruin tiles (level 2) | 6 | 6 | in: test card-test.js d01-d06 | LIST |
-| Printed camp sites | 5 | 5 | in: test logic-test.js C1 | BOOK |
-| Idol tiles | 16 | 16 | in: test logic-test.js A7 | BOOK |
-| Helper tiles (silver and gold side) | 12 | 12 | in: test logic-test.js A10 | LIST |
-| Research bonus tiles | 18 | 18 | in: test logic-test.js A12 | BOOK |
-| Temple tiles (2, 6 and 11 points) | 24 | 24 | part: stacks tested (A11); total of 24 = six stacks of up to 4, no test of the total | BOOK |
-| Camp blocking tiles | 5 | 5 | ours: the program closes the spaces itself (test A8), no tiles to see | BOOK |
-| Fear tiles (-2) for an empty Dread deck | 10 | None | part: unlimited in code; the box has 10, the book calls them a rare reserve (test E9) | BOOK |
-| Rival action tiles (5 camp tiles, 5 pairs calm/bold) | 15 | 15 | part: 10 card ids with a bold flag; which tiles rest in round 5, and the discover/guardian details, are partly our reading | BOOK |
-| Coin, compass, tablet, arrowhead, jewel tokens | 91 | None | ours: counted numbers on screen, unlimited; the book says tokens are not meant to be limited | BOOK |
-| Moon marker | 1 | 1 | part: round and row behaviour tested (B12-B14); no separate test of the object | BOOK |
-| Start player marker | 1 | 1 | part: marker passing tested (B6); no test of the object | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Each deck: 2 Dread, 2 letters (coin), 2 notes (compass); one letter and one note show a Jeep, the others a Boat; Dread shows a Boot. |  | in | logic-test.js A1 |
-| Opening hand of 5 cards, 1 card stays in the deck. |  | in | logic-test.js A2 |
-| Starting goods by turn order: 2 coins | 1 coin 1 compass | 2 coins 1 compass | 1 coin 2 compasses. |  | in | logic-test.js A3 |
-| Each player has 2 explorers. |  | in | logic-test.js A4 |
-| Magnifier and notebook start below the climb; no helper yet. |  | in | logic-test.js A5 |
-| 5 open camps, 8 hidden ruins, 4 hidden deep ruins. |  | in | logic-test.js A6 |
-| An idol lies face up on every hidden place, a second one face down on the deep ones: 16 idols. |  | in | logic-test.js A7 |
-| Second space of a camp: none with 2 players, two with 3, all five with 4. |  | in | logic-test.js A8 |
-| Card row in round 1: 5 items and 1 artifact. |  | in | logic-test.js A9 |
-| 12 helpers in three stacks of 4, silver side up. |  | in | logic-test.js A10 |
-| Temple tiles: six stacks (11, 6, 6, 2, 2, 2), each as high as there are players. |  | in | logic-test.js A11 |
-| 18 extras for the first: one per player waits in the temple, one on most stones; step 7 only with 3 or more, two stones only with 4 players. |  | in | logic-test.js A12 |
-| Component counts: 40 items, 35 artifacts, 19 Dread, 15 guardians, 10 ruin tiles, 6 deep ruin tiles. |  | in | logic-test.js A13 |
-| The Dread supply holds what the starting decks do not use. |  | in | logic-test.js A14 |
-| One main action, then the next player. |  | in | logic-test.js B1 |
-| Any number of free actions before the main action: they do not end the turn. |  | in | logic-test.js B2 |
-| A turn cannot consist of free actions alone: you then do a main action or pass. |  | in | logic-test.js B3 |
-| Passing ends your round; the others go on, also several turns in a row. |  | in | logic-test.js B4 |
-| The round ends when all have passed: explorers come home, helpers wake. |  | in | logic-test.js B5 |
-| The start marker moves one seat each round. |  | in | logic-test.js B6 |
-| 5 rounds, then scoring. |  | in | logic-test.js B7 |
-| You draw up to 5 cards at the start of a round. |  | in | logic-test.js B8 |
-| Cards left when you pass: each one is kept or goes to the play area, as you choose. |  | in | logic-test.js B9 |
-| The play area is shuffled and goes under the deck; a card bought this round lies above it. |  | in | logic-test.js B10 |
-| The deck is never shuffled inside a round: when it is empty you draw nothing. |  | in | logic-test.js B11 |
-| Card row by round: items 5 4 3 2 1, artifacts 1 2 3 4 5. |  | in | logic-test.js B12 |
-| At the end of a round the item and the artifact beside the moon marker leave the game. |  | in | logic-test.js B13 |
-| After a purchase the row slides towards the marker and a card of the same kind comes in at the far end. |  | in | logic-test.js B14 |
-| Camps: 2 coins, 2 compasses, 2 tablets, 1 arrowhead, and a jewel for a used-up card; each costs a Boot. |  | in | logic-test.js C1 |
-| The jewel camp: use up one more hand card for the jewel, or leave it. |  | in | logic-test.js C2 |
-| A Boot is paid by any sign, a Jeep or a Boat by itself or a Plane, a Plane only by a Plane. |  | in | logic-test.js C3 |
-| 2 coins hire a Plane at any time; 1 coin does not. |  | in | logic-test.js C4 |
-| Two signs: two cards, or one card that shows two signs. |  | in | logic-test.js C5 |
-| You may pay with a better sign and choose the cards yourself; a wrong choice is refused. |  | in | logic-test.js C6 |
-| An occupied space is closed for the round. |  | in | logic-test.js C7 |
-| A second space costs two Boots and may be taken by the same player. |  | in | logic-test.js C8 |
-| With both explorers out you cannot dig or discover. |  | in | logic-test.js C9 |
-| Signs that were made ready are lost at the end of the turn. |  | in | logic-test.js C10 |
-| A ruin costs 3 compasses, a deep one 6, plus the trip. |  | in | logic-test.js D1 |
-| Order: pay, idol and its gift, the place and its goods, then the guardian wakes. |  | in | logic-test.js D2 |
-| A deep ruin gives two idols; only the face-up one gives its gift. |  | in | logic-test.js D3 |
-| A found place is open to all from the next visit, for the trip alone, also beside its guardian. |  | in | logic-test.js D4 |
-| You beat a guardian where your explorer stands, as your main action: 5 points and it lies in front of you. |  | in | logic-test.js E1 |
-| Not where only a rival stands, and not without its price. |  | in | logic-test.js E2 |
-| Some guardians also cost a trip sign. |  | in | logic-test.js E3 |
-| Its gift works once, as a free action; some gifts are a trip sign for this turn. |  | in | logic-test.js E4 |
-| It stays worth 5 points when the gift is used. |  | in | logic-test.js E5 |
-| Coming home from a place with a guardian: one Dread card per explorer, also when a rival woke it. |  | in | logic-test.js E6 |
-| No Dread when the guardian was beaten. |  | in | logic-test.js E7 |
-| A Dread card is -1 point, has no effect, and pays one Boot. |  | in | logic-test.js E8 |
-| When the supply is empty you take a fear tile worth -2 instead. |  | in | logic-test.js E9 |
-| An idol is 3 points, in a shrine or not. |  | in | logic-test.js F1 |
-| Empty shrines score 1, 2, 3 and 4; they fill from the left. |  | in | logic-test.js F2 |
-| Setting an idol is free and gives one of five: a jewel for a coin, an arrowhead, 2 tablets, a coin and a compass, or a card. |  | in | logic-test.js F3 |
-| Four shrines, each used once; several idols in one turn are fine. |  | in | logic-test.js F4 |
-| An item costs coins and goes under your deck. |  | in | logic-test.js G1 |
-| An artifact costs compasses and works at once, without its tablet. |  | in | logic-test.js G2 |
-| Not without the price. |  | in | logic-test.js G3 |
-| Prices 1 to 4, points 1 to 3; every artifact shows a Plane. |  | in | logic-test.js G4 |
-| When a stack is empty its cards are no longer replaced. |  | in | logic-test.js G5 |
-| Letters and notes are free actions; a card without the free sign is your main action. |  | in | logic-test.js H1 |
-| An artifact from your hand costs 1 tablet and is always a main action. |  | in | logic-test.js H2 |
-| Exile takes a card from the hand or the play area for good; Dread returns to the supply. |  | in | logic-test.js H3 |
-| A fear tile can be exiled in place of a card. |  | in | logic-test.js H4 |
-| Use up a card: it goes to the play area without effect, then you get the reward. |  | in | logic-test.js H5 |
-| A card that exiles itself leaves the game. |  | in | logic-test.js H6 |
-| Pick two of four: two different ones. |  | in | logic-test.js H7 |
-| Relocate: an explorer on the board moves to a free place without a trip and uses it. |  | in | logic-test.js H8 |
-| Use the goods of places without going there, also when a rival stands there. |  | in | logic-test.js H9 |
-| Beat a guardian for nothing: only where you stand (the trap: also where nobody stands). |  | in | logic-test.js H10 |
-| Buy cheaper: the price never drops below nothing. |  | in | logic-test.js H11 |
-| You pay the bridge you cross. Prices, step by step. |  | in | logic-test.js I1 |
-| You only reach stones joined to yours: from the right stone of step 1 only the right one of step 2. |  | in | logic-test.js I2 |
-| The notebook never passes the magnifier; the same step is fine. |  | in | logic-test.js I3 |
-| The magnifier gets a coin on step 1, a compass on steps 2, 3, 4, 5 and 7, a card on step 6. |  | in | logic-test.js I4 |
-| The notebook on steps 5 to 7: 3 compasses, an artifact for nothing, a guardian beaten for nothing. Its points: 0, 1, 2, 4, 6, 8, 10. |  | in | logic-test.js I13 |
-| Travel signs of the ruins on the first side: Jeep, Jeep, Boat, Boat twice; deep ruins two Jeeps or two Boats. |  | in | logic-test.js A15 |
-| The notebook hires a helper on steps 1 and 2 and trains one to gold on steps 3 and 4. |  | in | logic-test.js I5 |
-| Only the first marker on a stone takes its extra; the step effect is for everyone, after the price is paid. |  | in | logic-test.js I6 |
-| Temple by order of arrival: 23, 21, 20, 19 points. |  | in | logic-test.js I7 |
-| On arrival you choose one of the extras waiting there. |  | in | logic-test.js I8 |
-| The notebook cannot enter the temple. |  | in | logic-test.js I9 |
-| In the temple a research action buys a tile: 2 points for a coin and 2 tablets, for a jewel, or for a compass and an arrowhead; 6 for two of these side by side; 11 for all three. |  | in | logic-test.js I10 |
-| A tile leaves its stack; an empty stack sells nothing. |  | in | logic-test.js I11 |
-| Research at a discount counts for steps and for temple tiles. |  | in | logic-test.js I12 |
-| A helper works once a round as a free action, then rests. |  | in | logic-test.js L1 |
-| The buyer is the exception: using him is your main action (1 cheaper, trained 2). |  | in | logic-test.js L2 |
-| A trip sign can pay a helper: a Boot for an arrowhead. |  | in | logic-test.js L3 |
-| Coin or Plane: a helper can bring trip signs for this turn. |  | in | logic-test.js L4 |
-| At most two helpers. |  | in | logic-test.js L5 |
-| A card can use a waiting helper without taking it. |  | in | logic-test.js L6 |
-| Both markers score their last step. |  | in | logic-test.js J1 |
-| Total = climb + temple tiles + idols + empty shrines + guardians + cards - Dread. |  | in | logic-test.js J2 |
-| Goods left over score nothing. |  | in | logic-test.js J3 |
-| Most points win. |  | in | logic-test.js J4 |
-| Tie: first in the temple, then the higher climb, then it stays a tie. |  | in | logic-test.js J5 |
-| After round 5 explorers still come home and take their Dread before the count. |  | in | logic-test.js J6 |
-| You are second: 1 coin and 1 compass, and the crew starts every round. |  | in | logic-test.js K1 |
-| 10 tiles a round: 5 that block a place by its goods, 5 that act. |  | part: tile behaviour partly our reading | logic-test.js K2 |
-| It plays one tile after each of your main actions, and all the rest after you pass. |  | in | logic-test.js K3 |
-| Level = how many of its five acting tiles are the bold ones: 0, 2 or 5. |  | part: the book has bold levels 0 to 5, we offer 0, 2 and 5 | logic-test.js K4 |
-| It scores its marker, temple tiles, guardians, cards and idols (a double idol 2), never Dread. |  | in | logic-test.js K5 |
-| Travel signs of its ruins: Jeep, Jeep, Boat, Boat, Jeep, two Boots, Plane, Boat; deep: two Jeeps, Boot and Plane, Jeep and Boat, two Boats. |  | in | logic-test.js N1 |
-| Prices of its climb, step by step. |  | in | logic-test.js N2 |
-| Its points: magnifier 1, 2, 3, 4, 5, 10, 15, then the temple; notebook 0, 3, 4, 5, 8, 12, 15. |  | in | logic-test.js N3 |
-| Step 4 costs an idol that is not in a shrine; it leaves the game with its 3 points. |  | in | logic-test.js N4 |
-| There the magnifier rescues a helper from a stack of one per player: silver, tired, the others stay in order. |  | in | logic-test.js N5 |
-| Steps 6 and 7 give the magnifier a Dread card in the play area; the notebook draws a card and gets a jewel. |  | in | logic-test.js N6 |
-| On step 7 each marker picks one of 2 extras (3 with 3 or 4 players); only that one goes. |  | in | logic-test.js N7 |
-| Its temple tiles: a compass and 2 tablets | a jewel | a coin and an arrowhead. |  | in | logic-test.js N8 |
-| An item for 3 less: the top card of the item stack can be bought too, also when nothing in the row can. |  | in | logic-test.js P1 |
-| The same for artifacts; if you refuse, the card stays on the stack. |  | in | logic-test.js P2 |
-| Look at the top 3 of your deck, keep one, put one back on top, the rest is played without effect. |  | in | logic-test.js P3 |
-| Draw one or two cards from the bottom of your deck: of two you keep one, the other is played without effect. |  | in | logic-test.js P4 |
-| The item beside the moon marker is dropped, then you take any dropped item for nothing, under your deck. |  | in | logic-test.js P5 |
-| The next hidden ruin of the stack gives its goods and goes to the bottom; no guardian, no idol. |  | in | logic-test.js P6 |
-| The same with a deep ruin, for a compass. |  | in | logic-test.js P7 |
-| Set-up: the start player is chosen by the table (who last travelled somewhere new) |  | ours: the human in seat 1 always starts round 1 |  |
-| Alone: the decision arrow on the next rival tile picks left or right in every tie |  | part: we draw the side at random |  |
-| Alone: rival Dig prefers the higher row |  | part: built in rivalTurn; no own test |  |
-| Alone: rival Discover narrows to one row first (bottom row for deep ruins), then the arrow; level and guardian are shown on the tile; round-5 symbol means no action |  | part: levels and guardian rounds are our schedule |  |
-| Alone: rival Research takes the bonus tile and the top helper of the highest stack; past the temple it takes a 6-point tile |  | part: built in rivalTurn; no own test; on the far shore it also takes a waiting lost explorer |  |
-| Alone: rival Overcome with no guarded ruin of its own researches instead, taking no helper |  | part: built; no own test |  |
-| Alone: rival buys the lowest value card (calm) or highest (bold) |  | part: built; no own test |  |
-| Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones |  | part: built; no own test |  |
-| Player counts 1 to 4 (alone against the rival crew, or 2 to 4) |  | part: all offered on the title; seats and camp blocking tested (A8), no whole-game test listed per count |  |
-
-### The lost scholar (free solo story) (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Solo story chapters | 4 | 0 | missing | BOOK |
-| Story cards and tiles to print | None | 0 | not public: count not found: the official address now redirects to the publisher shop page; a file-share copy did not load; web search gave only the chapter count | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| One solo game, no chapters | adds: four chapters played in order, each with its own set-up, goal and special rules | missing |  |
-| Chapter set-ups and goals | replaces: not public: see the note | not public: searched the official campaign address, publisher page, file-share copy, web search; its content was rebuilt as the six-chapter story of x5 |  |
-
-### Three extra cards of 2021 (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Extra card A (first crowdfunding extra) | 1 | 0 | not public: type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | LIST |
-| Extra card B (second crowdfunding extra): a relic that can copy a rival card effect | 1 | 0 | not public: only that one sentence is public; type, price, points, signs not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | FORUM |
-| Extra card C (autumn 2021 fair extra) | 1 | 0 | not public: type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Market decks as in the box | adds: each extra card is shuffled into its deck (item or artifact) | not public: how to add them is not written on the pages read |  |
-
-### Two solo add-ons: crew goals and fierce crew (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Crew goal cards | 5 | 0 | missing | BOOK |
-| Fierce rival tiles (one per action kind) | 5 | 0 | missing: also in the x7 box | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Rival has no goals | adds: each round, before your first turn, 3 of 5 goals are laid face up; a goal the rival already met is swapped | missing |  |
-| Rival score | adds: first to meet a goal: you flip it and nothing happens; the rival flips it and takes a 2-point temple tile. Six spare 2-point tiles; three of them change into one 6-point tile when they run out | missing |  |
-| Goals | adds: buy an item; buy an artifact; discover a ruin; move the magnifier; have many figures on the board (rival 3, you 2). Free actions count; one turn can meet several | missing |  |
-| 3 goals per round | adds: options: 2 or 4 goals; or the first goal is worth 4 | missing |  |
-| Calm or bold rival tiles only | replaces: each pair may now be calm, bold or fierce: +1 per bold, +2 per fierce, difficulty 0 to 10 | missing |  |
-| Rival has one marker | adds: rival also gets a notebook | missing |  |
-| Fierce research | replaces: in round 5 the magnifier moves twice (can take two temple tiles) | missing |  |
-| Fierce guardian tile | replaces: after beating a guardian (or researching when none) the rival also moves its notebook, never above the magnifier; the notebook takes bonus tiles and scores | missing |  |
-| Fierce buy | replaces: one tile buys two cards of the shown type: highest and lowest value | missing |  |
-| Fierce discover | replaces: if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack) | missing |  |
-| The two add-ons | combination: may be used alone or together; with both, the notebook does not count for the magnifier goal | missing |  |
-
-### Leaders and two temples (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Item cards | 18 | 0 | missing: functions not public | BOOK |
-| Artifact cards | 12 | 0 | missing: functions not public | BOOK |
-| Ruin tiles level 1 | 5 | 0 | missing: rewards not public | BOOK |
-| Deep ruin tiles level 2 | 3 | 0 | missing: rewards not public | BOOK |
-| Guardian tiles | 5 | 0 | missing: prices and gifts not public | BOOK |
-| Idol tiles (4 spare; needed for the ember track) | 4 | 0 | missing: gifts not public | BOOK |
-| Helper tiles | 3 | 0 | missing: skills not public | BOOK |
-| New card details of this box | 46 | 0 | not public: function of each new card, ruin, guardian, idol and helper is not in the rule book text; searched rule book and web; the hobby database refused access (403) | BOOK |
-| Replacement artifact and replacement digging helper (used with leaders) | 2 | 0 | missing | BOOK |
-| Research overlay board with two new tracks (mimic, ember) | 1 | 0 | missing | BOOK |
-| Leader boards | 6 | 0 | missing | BOOK |
-| Leader starting cards | 24 | 0 | missing | BOOK |
-| Extra figure (marshal) | 1 | 0 | missing | BOOK |
-| Bird marker (hawker) | 1 | 0 | missing | BOOK |
-| Case tile (scholar) | 1 | 0 | missing | BOOK |
-| Snack tokens (rambler) | 3 | 0 | missing | BOOK |
-| Random leader tokens | 6 | 0 | missing | BOOK |
-| Camp tent tiles | 4 | 0 | missing | BOOK |
-| Second moon marker (variant) | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up of helpers: 3 stacks of 4 | replaces: stacks of 5; far shore: 4, 4 and one of 3 to 5 | missing |  |
-| All idols used up in set-up | adds: 4 spare idols (used by the ember track, else boxed) | missing |  |
-| New cards and tiles | adds: are mixed into the base decks at once; no other rule change | missing |  |
-| One digging helper and one key artifact as printed | replaces: with leaders both are swapped for their new printings | missing |  |
-| Same deck and board for all | replaces: each player takes a leader (pick freely or draw); own board and 4 starting cards plus the usual 2 Dread; any colour; turn order and starting goods as usual | missing |  |
-| 4 idol slots, filled from the left, five gifts | replaces: leader slots have a blue kind with one extra gift per leader (only in blue slots); slots may be used in any order; the five old gifts work in every slot | missing |  |
-| Marshal: set-up | exception: 3 figures. Empty-slot values 1,2,3,4; blue gift: coin-or-compass side shows compass plus Plane sign | missing |  |
-| Marshal: camp action | adds: main action once a round: put a free figure on the camp space and use the silver side of a helper still in supply; that figure counts for nothing else and cannot be moved; home at round end | missing |  |
-| Marshal: cards | replaces: coin card (car sign); trip card: a compass, or pay 1 coin for two Plane signs (car or plane sign as printed); radio card (free): 1 figure placed coin, 2 coin or compass, 3 coin or compass or tablet, none = cannot be played; hidden-dread card: -2 points, no effect, when exiled gain a Dread card to play area and a compass | missing |  |
-| Hawker: bird track | adds: bird marker starts on the first space and moves 1 at the start of every round, also round 1; also by 2 starting cards, the blue gift (compass + bird), or instead of a guardian gift; stays at the last space | missing |  |
-| Hawker: calling the bird back | adds: any turn take the reward of its space or any earlier one, bird goes to start; early rewards are free actions; the two ruin rewards (use any found level 1 / level 2 ruin, even occupied) are main actions; not reset at round end; from the last reward choose any of the first three | missing |  |
-| Hawker: cards | replaces: coin card; compass or bird +1; bond card (free) by guardians beaten: 0 coin, 1+ coin or exile, 3+ coin or exile or third option (bird and coin); tracking: compass, and if you discover this turn draw 2 guardians keep 1, other to the bottom | missing |  |
-| Patron: set-up | exception: coins on rounds II to V of the row; a delivery card starts in hand, then draw 4 | missing |  |
-| Patron: income | adds: at the start of rounds II-V after drawing, take that round's coin | missing |  |
-| Patron: delivery card | exception: when you buy or gain an item it goes to your hand; never in the deck; back in hand at each round start even from exile | missing |  |
-| Patron: cards | replaces: coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ any of three (the third shown on the card: a discounted buy) | missing |  |
-| Scholar: own artifact shelf | adds: 3 artifacts from the deck face up beside the board; any artifact buy may take from the row or the shelf | missing |  |
-| Scholar: shelf refill | adds: first time the shelf is empty: 1 compass to the case and 3 new artifacts; only once | missing |  |
-| Scholar: case | adds: case compasses only buy artifacts; case tablets only pay the use-from-hand price of an artifact; round II, IV give a compass, III, V a tablet to the case | missing |  |
-| Scholar: cards | replaces: coin; compass or case-resource/exile option; compass and may swap a shelf artifact with a row one; language card by artifacts in play area (not shelf): 0 coin, 1 coin or case compass, 2+ all three | missing |  |
-| Rambler: one figure | replaces: only 1 figure and 3 snack tokens: 2 on the board, the third arrives in round III | missing |  |
-| Rambler: reuse | exception: spend a snack to send the placed figure to another ruin: pay the snack price (none, 1 coin or 1 compass) and the usual trip; the left site keeps the snack; you may never return there; others ignore it; leaving a guarded site this way gives no Dread; snacks come back at round end; not used for relocate effects | missing |  |
-| Rambler: cards | replaces: coin; compass or (snack on card) use a ruin; coin or (snack on card) tablet plus the gift of an idol on an undiscovered site; scouting: compass, and on discovery draw 2 ruin tiles keep 1, other to the bottom | missing |  |
-| Seer: extra Dread | adds: after every draw-up add a Dread card to hand (6 cards); skipped if the deck is empty | missing |  |
-| Exiled Dread returns to the supply | replaces: the Seer keeps exiled Dread (also fear tiles) in a ritual pile: no minus points | missing |  |
-| Seer: rituals | adds: return 2 Dread: coin and compass; 3: buy an artifact 3 compasses cheaper; 4: beat your guardian for free. Ritual via card effect or blue gift is a main action, not free | missing |  |
-| Seer: 4 idol slots | exception: 5 slots with values 1,2,2,3,4; the first and the blue 2 give a Dread card when used (an exile gift may remove it at once) | missing |  |
-| Seer: cards | replaces: four cards, each with a travel/compass or coin side, an exile side, or exile-this-card to perform a ritual (only if the pile can pay); the fourth also lets a discovery this turn swap the idol gift for an exile | missing |  |
-| Temple of the near or far board | replaces: mimic track overlay, either board side (far side advised): all bonus tiles are secret stacks (one per player), chooser picks one; a second from the same stack is possible by the notebook | missing |  |
-| Research track | replaces: mimic: one space holds a face-up artifact of price exactly 3 compasses (redraw until found); only the magnifier goes there, may use it free when arriving; notebook takes the other path even above; nobody can buy it; its row rewards include: use a supply helper then put it under its stack; new silver helper or upgrade; use any found level 1 ruin; refresh two helpers | missing |  |
-| Temple reachable only at the top | adds: new tracks: one row below the temple you may research-buy a 6 or 2 tile, two rows below a 2 tile; 11 only from the temple | missing |  |
-| Research costs are goods | adds: some steps also cost travel signs | missing |  |
-| Track | adds: ember: a face-down guardian bars a row; revealed when any magnifier reaches it; nobody passes until beaten; a research marker there counts as a figure (pay as main action, or card effects; not guardian-moving effects); round end: 1 Dread per own marker beside it unbeaten | missing |  |
-| Track | replaces: ember rewards: use any empty level 1 ruin then destroy it and its guardian and put a spare idol there (rediscoverable); one row gives 2 Dread; one gives coin or compass; some idol costs; temple arrival points 28, 26, 25, 24 | missing |  |
-| Mimic and ember track numbers | replaces: row prices, row points and tile places are printed only as pictures (book p.19-20): transcribe before building; ember picture is readable, mimic board is not shown large | not public: rule book pictures; web search |  |
-| At round end exile 1 item and 1 artifact beside the moon marker | replaces: variant second marker: exile 2 and 2 | missing |  |
-| Alone: rival idols | adds: a new idol kind counts 3 for the rival too | missing |  |
-| Alone: ember track | exception: rival does not reveal the guardian; its Overcome tile beats the temple guardian first of all; its research passes it | missing |  |
-| With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | missing |  |
-| Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | missing |  |
-
-### The second story and two more temples (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Item cards | 21 | 0 | missing: functions mostly not public | BOOK |
-| Artifact cards | 13 | 0 | missing: functions mostly not public | BOOK |
-| Guardian tiles | 3 | 0 | missing: two are birds used in story chapter 1 | BOOK |
-| Helper tiles | 4 | 0 | missing | BOOK |
-| Idol tiles | 8 | 0 | missing | BOOK |
-| Ruin tiles level 1 that draw encounter cards | 4 | 0 | missing | BOOK |
-| Deep ruin tile that draws an encounter card | 1 | 0 | missing | BOOK |
-| Research overlay board with two tracks (cascade, root) | 1 | 0 | missing | BOOK |
-| Waterfall tiles (cascade prices) | 2 | 0 | missing | BOOK |
-| Encounter cards (6 story decks: 10, 10, 8, 10, 10, 8) | 56 | 0 | missing | BOOK |
-| Function of the new cards, helpers, idols, guardians and encounters | None | 0 | not public: rule book and story book give names and a few notes only; web search found no list; the hobby database refused access (403) | BOOK |
-| Leader boards (reporter, tinkerer) | 2 | 0 | missing | BOOK |
-| Leader starting cards | 8 | 0 | missing | BOOK |
-| Monkey helper of the tinkerer | 1 | 0 | missing | BOOK |
-| Gold cogs | 8 | 0 | missing | BOOK |
-| Newspaper tiles | 4 | 0 | missing | BOOK |
-| Article tokens | 15 | 0 | missing | BOOK |
-| Random leader tokens | 2 | 0 | missing | BOOK |
-| Story: message birds | 2 | 0 | missing | BOOK |
-| Story: chapter overview cards (solo and two-player) | 12 | 0 | missing | BOOK |
-| Story: rival figures in red | 4 | 0 | missing | BOOK |
-| Story: score sheet pad | 1 | 0 | missing | BOOK |
-| Story: fog / tide tile | 1 | 0 | missing | BOOK |
-| Story: track reward overlay tiles | None | 0 | not public: shown in the component picture without a number; chapters 2 and 4 use one each | BOOK |
-| Story: achievement cards (3 per chapter, among the new cards) | 18 | 0 | missing | BOOK |
-| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| New cards and tiles | adds: for a standard game mix all into the base decks (1 to 4 players); they stay usable for the story | missing |  |
-| Ruin stacks | adds: 5 new ruin tiles make you draw from an encounter deck: choose the left effect now or keep the card for the right effect (free action if marked, else your main action), then discard; story marks have no effect in a standard game; chapter 6 cards are story only | missing |  |
-| New idols | adds: mixed with the old ones; needed for the root track; one gift: take a 2-point temple tile free (nothing if none) | missing |  |
-| Leaders | adds: two more leaders, combinable with x4 leaders; without x4 two simple leaders (panner: base deck with a pan and a hat card; walker: with boots and a watch card, base board) fill 3 to 4 players | missing |  |
-| Notebook never above the magnifier | exception: Reporter: may be one row higher; notebook starts on top | missing |  |
-| Reporter: articles | adds: one article token under each level 1 and deep ruin space; 2 (two players: 3) feature articles on the board; write = free action: pay one of the site trip signs while standing there; feature articles only by the investigate card | missing |  |
-| Reporter: newspapers | adds: draw 2 of 4 tiles, random side; spend a written article on an action (free or main as marked), each once; rows fill top down; a full row of 4 articles opens a blue idol slot (values 2,3,4) | missing |  |
-| Reporter: cards | replaces: coin and may move a top supply helper under its stack; reporting by written articles: 0-1 coin, 2+ coin or tablet, 5+ coin and tablet; a compass card; investigate: compass and may pay a sign to write a feature. Blue gift: tablet and Plane sign | missing |  |
-| Tinkerer: wheel | adds: wheel with 4 fixed silver cogs and 4 empty gold places; silver turn = rotate 90 degrees, pick 1 of the 2 silver effects on the right; gold turn = rotate, then if the right gold place is filled use that gold cog or both neighbouring silver ones, else one silver | missing |  |
-| Tinkerer: gold cogs | adds: 8 cogs in 4 pairs; 3 pairs on rounds I, III, V (pick 1, place in any empty place, box the other), 1 pair for the teamwork card | missing |  |
-| Tinkerer: monkey helper | exception: joins at round III; may make 3 helpers; refreshable but never exchanged or dropped | missing |  |
-| Tinkerer: cards | replaces: tinkering by gold cogs: 1 coin; 2 adds silver turn; 3+ adds gold turn; other 3 cards include a teamwork card that adds a spare cog; blue gift: coin, compass, silver turn (values 1,2,3,4) | missing |  |
-| Draw from the top | adds: new effect: draw from the bottom of your deck | missing |  |
-| Cascade track | adds: shortcut bridge straight to the temple, paid with an unused idol | missing |  |
-| Cascade track | adds: one level 1 ruin tile per player lies face down on a hidden space: only the magnifier goes there, looks, uses one, puts it under the stack; notebook goes around (may pass it); solo: rival discards the top one | missing |  |
-| Cascade track | replaces: two waterfall tiles cover two prices; each time the space above is researched the tile slides, changing the price; temple arrival 20, 18, 17, 16 | missing |  |
-| Root track | adds: two stacks of 1 idol per player face down; a notebook arriving picks one, gains gift and idol | missing |  |
-| Root track | adds: two idol chambers: a magnifier arriving may put an unused idol on a free slot for its reward, else loses the chance; extra temple-tile rows before the top; one price exiles an artifact; rewards include refresh a used guardian, use an undiscovered idol gift, discounted item then bottom draw; arrival 27, 25, 24, 23 | missing |  |
-| Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | not public: text of the book has no numbers |  |
-| Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | missing |  |
-| Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | missing |  |
-| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | missing |  |
-| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | missing |  |
-| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing |  |
-| Story: achievements and paths | adds: 3 achievement cards per chapter go on top of your deck when earned; story marks from encounters and achievements are filled on 3 paths; reaching a point gives a card at the bottom of the next chapter deck | missing |  |
-| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | missing |  |
-| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | missing |  |
-| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | missing |  |
-| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | missing |  |
-| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | missing |  |
-| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | missing |  |
-| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | missing |  |
-
-### Extra card of 2024 (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Extra card D (2024 fair extra): retrieves a placed explorer | 1 | 0 | not public: price, points, signs, type and exact function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403) | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Market decks as in the box | adds: shuffled into its deck | not public: not written on the pages read |  |
-
-### Night and day temples (2025, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Double-sided island board (night temple / day temple), larger | 1 | 0 | missing | BOOK |
-| Ruin tiles level 1 | 2 | 0 | missing: rewards not public | BOOK |
-| Deep ruin tiles level 2 | 2 | 0 | missing: rewards not public | BOOK |
-| Guardian tiles | 4 | 0 | missing: prices and gifts not public | BOOK |
-| Helper tiles | 8 | 0 | missing: skills not public | BOOK |
-| Idol tiles | 10 | 0 | missing: gifts not public | BOOK |
-| Day temple tiles (1, 5, 10 points) | 24 | 0 | missing | BOOK |
-| Research bonus tiles | 6 | 0 | missing | BOOK |
-| Lantern markers | 4 | 0 | missing | BOOK |
-| Dark tablets | 28 | 0 | missing | BOOK |
-| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 0 | missing | BOOK |
-| Crew goal cards (from x3) | 5 | 0 | missing | BOOK |
-| Card dividers | 4 | 0 | missing: storage only | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Base island board | replaces: replaced by the new board; old board stays in the box; new tracks are not to be used with x4 or x5 track overlays; made for leaders, hard without | missing |  |
-| Night: tablets | adds: 1 dark tablet per player on each dark supply space | missing |  |
-| Gaining a tablet | adds: dark tablet from the leftmost filled space, else a normal one; works as a tablet; spent ones refill right to left | missing |  |
-| Night: four ruins with a dark effect | adds: after digging, relocating or discovering there with a figure you may take it (not on remote activation) | missing |  |
-| Night: altars | adds: 5 altar places for artifacts; main action: with a dark tablet and a marker above the altar, pay the tablet under it: empty altar takes a row (or scholar shelf) artifact, may use it at once; filled altar uses its artifact; max 3 per player per altar | missing |  |
-| Night scoring | adds: unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points | missing |  |
-| Night supply values | adds: the points per supply space and per altar are printed on the board only | not public: rule book example shows -3/-4 and 2/3 only |  |
-| Temple tiles as in the box | replaces: day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players) | missing |  |
-| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more | missing |  |
-| All new idols usable | removes: day: two x5 idol kinds are removed | missing |  |
-| Day: secret passages | adds: 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player | missing |  |
-| Day: buying tiles | replaces: a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing | missing |  |
-| Day: tile power | adds: two day tiles make an extra idol slot (five normal gifts only, no minus points) | missing |  |
-| Temple arrival and rows | replaces: day scores the magnifier, notebook and lantern positions; tie: research plus tile points; row numbers on the board only | missing |  |
-| Day and night numbers | replaces: all track prices and points are on the board; not in the rule book text | not public: rule book mirror, publisher page |  |
-| Solo night | adds: one extra rival tile (11 in all): invoke the highest filled altar and/or put a row artifact (arrow) on the lowest empty altar below its magnifier; no minus points but majority points; 2-player set-up | missing |  |
-| Solo day | adds: one extra rival tile: takes the lowest temple tile on the track (1: then magnifier +1; 5: take; 10: first marks it and moves 2, later takes); enters a passage when arrow and position allow and then moves a lantern | missing |  |
-| Solo add-ons of x3 | combination: in this box; with the day temple, spare base tiles are needed for goal rewards; rambler snacks count as figures | missing |  |
-| With x4 / x5 | combination: leaders and new cards combine; track overlays do not (at own risk); Scholar may use the shelf on altars | missing |  |
 
 
 ## wildhaven
