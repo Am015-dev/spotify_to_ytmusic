@@ -1,4 +1,11 @@
 # Redline Rally HANDOFF (race day, 22 Dec 2026)
+## 22 Dec, evening: the real race is the default (read rules-notes.md first)
+- Play = Red Canyon, 69 spaces, 2 laps, 3 normal rivals, grid behind the line. First game = the same circuit in four parts, the last is the 1 lap race. Settings are kept in rr_set4; of the old rr_set3 only the pace and the full race's choices are read. A short practice circuit is never kept as the default.
+- Turn: reveal and move, ONE reaction step (fullAsk: cool, boost, 1 further, last car's cooling, any order, Done), slipstream if possible, corners, discard, draw. The line above the dashboard (situation()) gives facts only: speed, limit crossed and its price, or the next limit and how far, heat left. No odds, no suggestion.
+- Rivals: one after the other from the front, each step shown (rivalSteps in play.js); those that change nothing for me are shorter and do not move the phone's view.
+- Side by side: car.spot 0 = inside = ahead (park() in engine.js).
+- Strength is only in AIP (ai.js). Measure with `node sim-race.js check`. Never change a rule for it.
+
 Fourth owner rejection ("a spreadsheet"): rules, parts and order of play kept, the whole look replaced. Status: please retest (only the owner closes it).
 Direction and pictures: proof/look/ (DIRECTIONS.md, stills, side by side with the journey map, films).
 
@@ -7,7 +14,7 @@ Files in src/
 - live.js: what moves, one canvas (#live): cars (thin slices stacked, so they turn and lean), dust, crowd, flags, boats, rain. carPic() = a car for lists.
 - art.js: card pictures (SVG symbols), drivers' faces with moods, speedometer, the wooden dashboard.
 - table.js: cards, my cockpit, rivals at the edge, camera, signs, notes, ghost. Draws from UI.vis.
-- play.js: the round. planFor -> drawPlan -> commit -> startRound ("Reveal!") -> driveResolve -> playEvents -> planFor. One question at a time: ask().
+- play.js: the round. planFor -> drawPlan -> commit -> startRound ("Reveal!") -> driveResolve -> playEvents -> planFor. My choices after the move: fullAsk() in full.js.
 - first.js: the first game in four parts. title.js: title (the grid of the circuit), race choice, menu, rules, podium, championship.
 - engine.js, ai.js, track.js, data.js: rules, no drawing. head.html: one look for both sizes, --cw (card width) drives the cockpit.
 
@@ -22,13 +29,13 @@ Know this
 - AUDIT-R2, COPY-FIX, DESIGN-FIX, HANDOFF-R2, LESSONS-SPEC, PLAYABLE, REVIEW-R2, TUTORIAL-COVERAGE, STORY and ASSETS (picture slots) describe older screens.
 - Title font: Limelight, SIL OFL 1.1, fonts/OFL-limelight.txt.
 
-Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first game and a race by real taps, four sizes), `node lessons-test.js`, `node sim-levels.js 60`.
+Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first game and a race by real taps, four sizes), `node lessons-test.js`, `node sim-race.js check` (win rates and gears on the real circuit).
 
 Open: the Journey still opens the shared chapter map, not a place of its own (3.9). Frame rate was measured without a graphics chip only; look at it on his phone.
 
 ## The full race and the season (22 Dec, gate A)
-Rules: engine.js from "THE FULL RULES" down (fullReveal to fullEnd), only when a new option is set; the basic race never goes there. Table published / before / now / source: rules-notes.md. Interface: NEW-PARTS.md.
+Rules: engine.js from "THE FULL RULES" down (fullReveal to fullEnd), one turn engine for every race. G.full only means that garage, weather, signs, automated rivals or an event are in the race. Table published / before / now / source: rules-notes.md. Interface: NEW-PARTS.md.
 Screens: src/full.js (event sheet, garage, swap, reactions, zones and signs on the road, season). Hooks: startGame, driveResolve, playEvents, showCards, buildMap. Title: Full race, Season. The old six cards, weathers and championship are gone; two journey races (c5, c8) use the regular garage instead.
 The four long circuits borrow a land (`land` in TRACKDEFS); stands and pits look for free ground there (room() in world.js). Each deserves its own land.
-Tests: `node golden-test.js` (basic race unchanged) after every engine change; `node full-test.js 640 1/4` to `4/4` side by side; `node full-table-test.js` (a season race by real taps, both sizes).
+Tests: `node golden-test.js` (pins 60 races event for event) after every engine change; `--write` only when a rule changes on purpose; `node full-test.js 640 1/4` to `4/4` side by side; `node full-table-test.js` (a season race by real taps, both sizes).
 Open: journey races c5 and c8 not measured again with the new garage; on the Riviera a few palms stand on the road edge and a boat can pass before a sign; no pictures for events, sponsors and the rivals' card; reading a card on the phone happens when you lay it; pass-and-play with the full race not filmed.

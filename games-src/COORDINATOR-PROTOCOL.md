@@ -8,7 +8,7 @@ PLAYBOOK-MISTAKES.md holds the rules. This page is only the routine. Where they 
 3. Owner notes first, then finished workers, then new work.
 
 ## Each check (about every 24 minutes)
-Owner notes > `git fetch origin alex/brave-carson-rbpmlk` (this branch by name, never plain `git fetch origin`: it hangs) > list_sessions once > work/* branches > rebuild changed games
+Owner notes > `git fetch origin alex/brave-carson-rbpmlk` (this branch by name, never plain `git fetch origin`: it hangs) > list_sessions once > saved/* branches > rebuild changed games
 for localhost > play one game by hand (gate F, rule book open) > start what is next > record it in the playbook, chapter 7 > plan the next check.
 A worker that asks or hangs is replaced (6.11). Builds and tests: several at once, each about a minute.
 

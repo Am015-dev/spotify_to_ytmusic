@@ -71,8 +71,8 @@
   },
   {
    "id": "no-reversing",
-   "text": "Cars never move backwards",
-   "predicate": "A.cars.every((k, i) => k.pos >= B.cars[i].pos)"
+   "text": "Cars never move backwards, except a spin: back before the corner, never behind the start of the turn, gear 1",
+   "predicate": "A.cars.every((k, i) => k.pos >= B.cars[i].pos || (k.stats.spins === B.cars[i].stats.spins + 1 && k.gear === 1 && B.cars[i].pl2 && k.pos >= B.cars[i].pl2.from))"
   },
   {
    "id": "two-per-space",

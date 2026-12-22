@@ -7,7 +7,7 @@ except Exception: d = {}
 if d.get('stop_hook_active') or os.environ.get('CLAUDE_CODE_REMOTE') != 'true': sys.exit(0)
 if any((t or {}).get('type') in ('subagent', 'workflow') for t in d.get('background_tasks') or []): sys.exit(0)
 try:
-    r = subprocess.run(['git', 'log', '--oneline', '-20', 'HEAD', '--branches', '--not', '--remotes'], capture_output=True, text=True, timeout=20,
+    r = subprocess.run(['git', 'log', '--oneline', '-20', '--since=24 hours ago', 'HEAD', '--branches', '--not', '--remotes'], capture_output=True, text=True, timeout=20,
                        cwd=os.environ.get('CLAUDE_PROJECT_DIR') or None)
 except Exception: sys.exit(0)
 n = len(r.stdout.split('\n')) - 1 if r.returncode == 0 else 0

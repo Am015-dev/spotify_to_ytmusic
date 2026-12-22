@@ -61,14 +61,14 @@ function peerName(p){const n=p&&p.presence&&typeof p.presence.name==='string'?p.
 // ---------- the lobby: who is here, the options the host chose, the seats ----------
 const NCH=()=>Object.keys(CHARS).filter(k=>!CHARS[k].npc);
 function netSeatPlan(){const s=UI.setup;const hum=NET.peers.slice(0,4);const chars=s.chars.slice(0,4);for(const k of NCH())if(chars.length<Math.max(1,hum.length)&&!chars.includes(k))chars.push(k);
-  const grew=chars.length!==s.chars.length;return {chars,hum,fri:grew?chars.length<=2:!!s.friday,dog:grew?(chars.length===1||s.diff==='easy'):!!s.dog}}
+  const grew=chars.length!==s.chars.length;return {chars,hum,fri:grew?chars.length<=2:!!s.friday,dog:grew?(chars.length===1||!!(MODES[s.diff]||{}).dog):!!s.dog}}
 function netOpts(){const s=UI.setup;const sp=netSeatPlan();return {scen:SCENARIOS[s.scen].n,diff:s.diff,fri:sp.fri,dog:sp.dog,seats:sp.chars.map((k,i)=>({c:CHARS[k].n,p:sp.hum[i]?peerName(sp.hum[i]):null})),extra:Math.max(0,NET.peers.length-4)}}
 function netStatus(){if(NET.gone)return 'The host left';if(!NET.on)return '';if(NET.conn===false)return 'Connecting to the room…';if(isClient()&&G&&NET.lastRx&&Date.now()-NET.lastRx>8000)return 'Reconnecting…';
   const n=NET.peers.length;return n<=1?(isHost()?'Looking for players…':'Looking for the host…'):`${n} players here`}
 function lobbyHTML(){const host=isHost();const ps=NET.peers;const o=host?netOpts():NET.opts;
   const rows=ps.map(p=>`<li><b>${esc(peerName(p))}</b>${p.isMe?' (you)':''}${p.presence&&p.presence.role==='host'?' · host':''}</li>`).join('')||'<li class="muted">Connecting…</li>';
   const seats=o&&Array.isArray(o.seats)?o.seats.slice(0,4).map((x,i)=>`<li><b>${esc(String(x&&x.c||'?'))}</b> · ${x&&x.p?esc(String(x.p)):'<span class="muted">computer</span>'}</li>`).join(''):'';
-  const opt=o?`<p class="small">Scenario: <b>${esc(String(o.scen||''))}</b> · ${esc({easy:'Easier',standard:'Standard',hard:'Harder'}[o.diff]||'Standard')} · Friday ${o.fri?'helps':'stays away'} · the dog ${o.dog?'helps':'stays home'}</p><ol class="netseats">${seats}</ol>${o.extra?`<p class="small muted">${o.extra|0} more ${o.extra>1?'people watch':'person watches'}: a game has 4 castaways at most.</p>`:''}`:'<p class="small muted">Waiting for the host’s options…</p>';
+  const opt=o?`<p class="small">Scenario: <b>${esc(String(o.scen||''))}</b> · ${esc((MODES[o.diff]||MODES.standard).n)} · Friday ${o.fri?'helps':'stays away'} · the dog ${o.dog?'helps':'stays home'}</p><ol class="netseats">${seats}</ol>${o.extra?`<p class="small muted">${o.extra|0} more ${o.extra>1?'people watch':'person watches'}: a game has 4 castaways at most.</p>`:''}`:'<p class="small muted">Waiting for the host’s options…</p>';
   const link=NetRoom.inviteLink(NET.code);
   return `<div class="box lobby" role="dialog" aria-modal="true" aria-labelledby="lobbyh"><button class="cx" data-a="netclose" aria-label="Close">×</button><h2 id="lobbyh"> Online game</h2>
    <p class="netst2">${esc(netStatus())}</p>
@@ -161,7 +161,7 @@ function netAct(m,seat){if(!G||!G.net||!m||typeof m.t!=='string')return null;con
   case 'place':{if(!plan)return notPlan;if(!own(m.pid))return 'That pawn is not yours.';if(!NT[m.type])return null;const tg=netTgt(m.type,m.tgt);if(!tg)return null;
     const e=place(m.pid,m.type,tg.v,alt);if(!e)netUnready(seat);refresh();return e}
   case 'rm':{if(!plan)return notPlan;if(!own(m.pid))return 'That pawn is not yours.';unplace(m.pid);netUnready(seat);refresh();return null}
-  case 'pay':{if(!plan)return notPlan;const a=G.plan.acts.find(x=>x.id===m.id);if(!a)return null;if(!a.pw.some(own))return 'Only the castaways on that job choose how to pay.';setPay(a.id,m.pay==='fur'?'fur':'wood');refresh();return null}
+  case 'pay':{if(!plan)return notPlan;const a=G.plan.acts.find(x=>x.id===m.id);if(!a)return null;if(!a.pw.some(own))return 'Only the castaways on that job choose how to pay.';setPay(a.id,payOpts().includes(m.pay)?m.pay:'wood');refresh();return null}
   case 'job':{if(!plan)return notPlan;if(!NT[m.type])return null;const tg=netTgt(m.type,m.tgt);if(!tg)return null;if(m.lead!=null&&m.lead!==seat)return 'That castaway is not yours.';if(m.mv!=null&&!own(m.mv))return 'That pawn is not yours.';
     const r=withLens(seat,()=>{if(m.mv!=null)unplace(m.mv);return doJob(m.type,tg.v,alt,m.lead==null?null:seat)});netUnready(seat);refresh();return r}
   case 'suggest':{if(!plan)return notPlan;withLens(seat,()=>suggestCore(false));netUnready(seat);refresh();return null}
