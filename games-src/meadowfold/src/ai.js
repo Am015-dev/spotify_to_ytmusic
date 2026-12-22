@@ -23,16 +23,17 @@ var AI = (function () {
     return false;
   }
   function evalSeat(s, lvl) {
-    var sc = E.score(s), v = sc.total, C = E.cells(G.side), rem = Math.min(1, E.empties(s) / 12);   // potential fades as the board fills
+    var sc = E.score(s), v = sc.total, C = E.cells(G.side), rem = Math.min(1, E.empties(s) / 12), D = G.side === 'D', city = G.side === 'C';   // potential fades as the board fills
     var W = function (k) { var x = s.board[k]; return x && x.length ? x[x.length - 1] : null; };
     C.list.forEach(function (k) {
       var st = s.board[k] || [], h = st.length, t = st[h - 1];
       if (!h || s.cubes[k]) return;
+      if (D && (t === 'trunk' || t === 'leaf' || t === 'field') && E.dry(s, k)) { v += (t === 'trunk' ? 1.3 * h : t === 'leaf' ? .8 * h : .8) * rem; return; }   // worth something once water comes
       if (t === 'trunk') v += (h === 1 ? 2.6 : 5.2) * rem;
       if (t === 'mount' && h < 3) { var adj = E.nb(G.side, k).some(function (y) { return W(y) === 'mount'; }); v += (adj ? 1.6 * h : .9) * rem; }
       if (t === 'build' && h === 1) v -= 1.5;
       if (t === 'field' && !E.nb(G.side, k).some(function (y) { return W(y) === 'field'; })) v += 2.2 * rem;
-      if (h === 2 && t === 'build') { var cols = {}, free = 0; E.nb(G.side, k).forEach(function (y) { var w = W(y); if (w) cols[w] = 1; else free++; }); if (Object.keys(cols).length < 3 && Object.keys(cols).length + free >= 3) v += 2.5 * rem; }
+      if (h === 2 && t === 'build') { var cols = {}, free = 0; E.nb(G.side, k).forEach(function (y) { var w = W(y); if (w) cols[w] = 1; else free++; }); var nc = city ? 4 : 3; if (Object.keys(cols).length < nc && Object.keys(cols).length + free >= nc) v += (city ? 3.5 : 2.5) * rem; }
     });
     s.cards.forEach(function (c) { var p = E.card(c.id).pts, nxt = p[p.length - c.left] - (E.cardPts(c)); v += Math.min(3, near(s, c.id)) * nxt * .35 * (.4 + .6 * rem); });
     if (s.spirit && !s.spirit.placed) v += Math.min(2, near(s, s.spirit.id)) * 3;

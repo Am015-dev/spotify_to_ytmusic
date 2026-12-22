@@ -18,7 +18,7 @@ const PH={on:false,
         :`<button class="phc ${act?'act':''}" data-opp="${p.i}" style="--c:${PCOL[p.i]}" aria-label="${esc(lab)}. Tap for their cards.">${inner}</button>`};
     const mp=me>=0&&G.pl[me]?G.pl[me]:null;
     return (mp?chip(mp,true):'')+G.pl.filter(p=>p.i!==me).map(p=>chip(p,false)).join('')},
-  chip1(){const c=document.getElementById('phchip');if(c&&typeof G!=='undefined'){const me=viewSeat();const sk=!!PB.cur&&G&&G.mode!=='ai';c.classList.toggle('p2skip',sk);if(sk)c.setAttribute('role','button');else c.removeAttribute('role');const t=sk?'Skip to my turn':!G?'Doorkick Dungeon':(me>=0&&G.pl[me]&&G.mode!=='ai'?`Lv ${G.pl[me].lvl}/10 · `:'')+dockTitle(me).replace(/ · turn \d+$/,'').replace(/ is thinking…$/,'’s turn').replace(/’s move$/,'’s turn');if(c.textContent!==t)c.textContent=t}},
+  chip1(){const c=document.getElementById('phchip');if(c&&typeof G!=='undefined'){const me=viewSeat();const sk=!!PB.cur&&G&&G.mode!=='ai';c.classList.toggle('p2skip',sk);if(sk)c.setAttribute('role','button');else c.removeAttribute('role');const t=sk?'Skip to my turn':!G?'Doorkick Dungeon':(me>=0&&G.pl[me]&&G.mode!=='ai'?`Lv ${G.pl[me].lvl}/${R.WIN} · `:'')+dockTitle(me).replace(/ · turn \d+$/,'').replace(/ is thinking…$/,'’s turn').replace(/’s move$/,'’s turn');if(c.textContent!==t)c.textContent=t}},
   after(){this.chip1();if(!this.on)return;const o=document.getElementById('phopps');if(o){const sl=o.scrollLeft;const h=emo(this.chips());if(o._h!==h){o._h=h;o.innerHTML=h;o.scrollLeft=sl}}
     
     this.metrics()}};

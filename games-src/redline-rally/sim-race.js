@@ -1,6 +1,7 @@
 // How a race on the real circuits goes: who wins, how long it takes, which gears are used. Usage: node sim-race.js [races] [track] [cars] [level] [laps]
 // node sim-race.js check = the limits: a careful person wins about a fair share against normal rivals, random play under 10 %, always the hint under 60 %,
 // easy < normal < hard, gears 3 and 4 used often. Exit 1 on any fail. About a minute.
+// EXP=1,3 = added boxes in use, GARAGE=advanced = a full race with weather and signs, PREFER=draft = always picks cards with that symbol; e.g. EXP=2 GARAGE=advanced ME=hint node sim-race.js 100 pass
 // me = 'sense' (a careful person: looks one corner ahead, written without the computer driver's code), 'random' (any legal move), 'hint' (always takes the hint).
 const fs = require('fs'), vm = require('vm'), path = require('path');
 if (process.argv[2] === 'check') {
@@ -21,7 +22,7 @@ if (process.argv[2] === 'journey' && !process.env.CH) {   // node sim-race.js jo
     bad.forEach(x => console.log('FAIL', x)); console.log(bad.length ? 'FAIL journey' : 'PASS journey'); process.exit(bad.length ? 1 : 0); })(); return;
 }
 const DIR = process.env.DIR || __dirname, X = vm.createContext({ console, Math, Date, JSON });
-['data', 'track', 'engine', 'ai'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, 'src', f + '.js'), 'utf8'), X, { filename: f }));
+['data', 'exp-data', 'track', 'engine', 'ai'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, 'src', f + '.js'), 'utf8'), X, { filename: f }));
 const [N = 150, TRACK = 'canyon', CARS = 4, LV = 'normal', LAPS = 0] = process.argv.slice(2);
 if (process.env.AIP) Object.assign(X.AIP[LV], JSON.parse(process.env.AIP));   // try other driver settings: AIP='{"noise":3}'
 let s = 1; const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
@@ -29,7 +30,7 @@ const val = x => { const u = X.upgId(x); return u ? X.UPG[u].sp + (X.UPG[u].plus
 const count = (c, x) => c.hand.filter(y => y === x).length;
 function sensePlan(G, c) {
   const play = c.hand.map((x, j) => j).filter(j => c.hand[j] !== 'H'); let best = null;
-  X.gearOpts(c).forEach(o => X.combos(play, X.needCards(c, o.g)).forEach(idx => {
+  X.gearOpts(c, G).forEach(o => X.combos(play, X.needCards(c, o.g)).forEach(idx => {
     const sp = Math.round(idx.reduce((a, j) => a + val(c.hand[j]), 0)), ks = X.cornersIn(G, c.pos, c.pos + sp), us = idx.map(j => X.UPG[X.upgId(c.hand[j])]).filter(Boolean), lim = us.reduce((a, u) => a + u.lim, 0), pay = ks.reduce((a, k) => a + Math.max(0, sp - k.limit - lim), 0) + o.cost + us.reduce((a, u) => a + (u.heat || 0) - (u.cool && count(c, 'H') ? u.cool * .8 : 0), 0);
     const next = X.cornersIn(G, c.pos + sp, c.pos + sp + 8)[0], near = next ? next.p - c.pos - sp : 99;
     let v = sp - 1.4 * pay + 1.2 * Math.min(count(c, 'H'), X.COOL[o.g]); if (pay > c.eng) v -= 30; if (next && near <= 6) v -= 2 * Math.max(0, (o.g - 1) * 1.8 - next.limit);   // too fast a gear in front of a slow corner
@@ -41,15 +42,15 @@ const ME = {
   sense: { plan: sensePlan, react(G, c, o) {
     const has = i => o.some(y => y.id === i); if (has('cool')) return 'cool'; const must = o.find(y => y.ok && ['heat', 'scrap', 'calm'].includes(y.id)); if (must) return must.id; const gas = o.find(y => y.ok && y.id === 'gas'); if (gas && owed(G, c, gas.n) <= owed(G, c, 0)) return 'gas'; if (has('adrcool')) return 'adrcool';
     if (has('adr') && owed(G, c, 1) <= owed(G, c, 0)) return 'adr'; if (has('boost') && c.eng >= 3 && owed(G, c, 4) === 0) return 'boost'; return 'end'; }, slip: (G, c, p) => X.cornerCost(G, p.from, p.opts[0].L, p.speed) - X.cornerCost(G, p.from, p.L0, p.speed) <= 1 && X.cornerCost(G, p.from, p.opts[0].L, p.speed) <= c.eng },
-  random: { plan(G, c) { const o = pick(X.gearOpts(c)), play = c.hand.map((x, j) => j).filter(j => c.hand[j] !== 'H'); return { gear: o.g, idx: pick(X.combos(play, X.needCards(c, o.g))), boost: false }; }, react: (G, c, o) => pick(o.map(y => y.id).concat('end')), slip: () => rnd() < .5 },
-  hint: { plan(G, c) { const p = X.suggestPlan(G, c); return { gear: p.gear, idx: p.idx, boost: false }; }, react(G, c) { const a = X.suggestReact(G, c); return a ? a[0] : 'end'; }, slip: (G, c) => { const g = JSON.parse(JSON.stringify(G)); g.cars[c.i].lvl = 'pro'; return !!X.aiSlipN(g, g.cars[c.i], G.pend.opts); } }
+  random: { plan(G, c) { const o = pick(X.gearOpts(c, G)), play = c.hand.map((x, j) => j).filter(j => c.hand[j] !== 'H'); return { gear: o.g, idx: pick(X.combos(play, X.needCards(c, o.g))), boost: false }; }, react: (G, c, o) => { const y = pick(o.filter(q => q.ok).concat(G.pend.end ? { id: 'end' } : [])); return [y.id, y.id === 'dig' ? [0] : y.j]; }, slip: () => rnd() < .5 },
+  hint: { plan(G, c) { const p = X.suggestPlan(G, c); return { gear: p.gear, idx: p.idx, boost: false }; }, react(G, c) { const a = X.suggestReact(G, c); return a || (G.pend.end ? 'end' : 'heat'); }, slip: (G, c) => { const g = JSON.parse(JSON.stringify(G)); g.cars[c.i].lvl = 'pro'; return !!X.aiSlipN(g, g.cars[c.i], G.pend.opts); } }
 };
 function race(me, seed, o) {
-  s = seed + 1; const G = X.newGame(Object.assign({ track: TRACK, laps: +LAPS || undefined, n: +CARS, humans: 1, seed, diff: LV }, o)), h = G.cars[0], P = ME[me], st = { gears: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], first: 0, mine: 0, stall: 0 };
-  while (G.drafting) X.garagePick(G, 0, G.garage.market.map(id => [X.garageWorth(G, h, id), id]).sort((a, b) => b[0] - a[0])[0][1]);   // the garage: the card that looks best
+  s = seed + 1; const G = X.newGame(Object.assign({ track: TRACK, laps: +LAPS || undefined, n: +CARS, humans: 1, seed, diff: LV, exp: process.env.EXP ? process.env.EXP.split(',').map(Number) : undefined, garage: process.env.GARAGE, weather: !!process.env.GARAGE, road: !!process.env.GARAGE }, o)), h = G.cars[0], P = ME[me], st = { gears: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], first: 0, mine: 0, stall: 0 };
+  while (G.drafting) X.garagePick(G, 0, G.garage.market.map(id => [X.garageWorth(G, h, id) + (X.UPG[id][process.env.PREFER] ? 50 : 0), id]).sort((a, b) => b[0] - a[0])[0][1]);   // the garage: the card that looks best
   for (let g = 0; g < 4000 && !G.over; g++) {
     if (G.phase === 'plan') { X.commitRivals(G); if (!h.fin) { const e = X.submitPlan(G, 0, P.plan(G, h)); if (e) throw Error(me + ' ' + e); } G.cars.forEach(c => { if (c.plan) st.gears[c.human ? 0 : 1][c.plan.gear]++; }); X.startResolve(G); continue; }
-    const p = G.pend; let r; if (!p) r = X.resolveNext(G); else if (p.t === 'react') r = X.fullDo(G, P.react(G, h, p.opts)); else if (p.t === 'slip') r = X.fullSlip(G, P.slip(G, h, p) ? p.opts[0].n : 0); else if (p.t === 'value') r = X.fullValue(G, p.vals.slice().sort((a, b) => b - a).find(v => owed(G, h, v) <= 1) ?? Math.min(...p.vals)); else if (p.t === 'back') r = X.fullBack(G, p.cards); else r = X.discardChoice(G, 0, []);
+    const p = G.pend; let r; if (!p) r = X.resolveNext(G); else if (p.t === 'react') r = X.fullDo(G, ...[].concat(P.react(G, h, p.opts))); else if (p.t === 'slip') r = X.fullSlip(G, P.slip(G, h, p) ? p.opts[0].n : 0); else if (p.t === 'value') r = X.fullValue(G, p.vals.slice().sort((a, b) => b - a).find(v => owed(G, h, v) <= 1) ?? Math.min(...p.vals)); else if (p.t === 'back') r = X.fullBack(G, p.cards); else r = X.discardChoice(G, 0, []);
     if (typeof r === 'string') throw Error(me + ' ' + p.t + ' ' + r); const bad = X.checkInvariants(G); if (bad.length) throw Error(bad[0]);
     if (!st.first && G.cars.some(c => c.fin)) st.first = G.round; if (!st.mine && h.fin) st.mine = h.fin;
   }

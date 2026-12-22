@@ -221,14 +221,9 @@ GX.drawer('dr-market','Power cards for sale',document.getElementById('marketwrap
 GX.drawer('dr-mine','Your cards',document.getElementById('minewrap'));
 GX.drawer('dr-mons','Monsters',document.getElementById('monswrap'));
 GX.drawer('dr-log','What happened',document.getElementById('logwrap'));
-GX.drawer('dr-rules','How to play',document.getElementById('ruleswrap'),true);
 GX.drawer('dr-menu','Menu',document.getElementById('menuwrap'));
 GX.drawer('dr-settings','Settings',document.getElementById('settings'));
-// reading the rules pauses the computer, as the old rules dialog did
-GX.onShow=id=>{const was=UI.rules;UI.rules=id==='dr-rules';
-  if(id==='dr-rules')document.getElementById('rulesbody').innerHTML=rulesHTML();else if(id==='dr-log')document.getElementById('log').innerHTML=logHTML();else if(id==='dr-settings')renderSettings();else if(id==='dr-menu')resetMenu();
-  if(was&&!UI.rules&&typeof schedule==='function')schedule()};
-GX.onClose=id=>{if(id==='dr-rules'){UI.rules=false;if(typeof schedule==='function')schedule()}};
+GX.onShow=id=>{if(id==='dr-log')document.getElementById('log').innerHTML=logHTML();else if(id==='dr-settings')renderSettings();else if(id==='dr-menu')resetMenu()};
 // ---- 3D start-up that can never block the menu (iPhone: a slow or failing GPU must not stop the game) ----
 // The menu is drawn first; 3D starts after the first paint (or at once when a game starts). If it throws, is missing or the
 // GPU is lost later, the game drops to the flat 2D board and goes on.
