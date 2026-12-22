@@ -1,13 +1,14 @@
 // ===================== part 1: state, words and pictures, the chart, render =====================
 const V = VD, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 let G = null;
-const UI = { mode: 'vs', humans: [0], view: 0, mv: [], sel: null, busy: false, camp: null, started: false, fast: false, opts: { opp: 1, lvl: 'normal', hot: false }, prefs: {}, undo: null, seen: [], rung: {}, stall: false, tip: '', want: {}, chain: [] };
+const UI = { mode: 'vs', humans: [0], view: 0, mv: [], sel: null, busy: false, camp: null, started: false, fast: false, opts: { opp: 1, lvl: 'normal', hot: false, solo: 2 }, prefs: {}, undo: null, seen: [], rung: {}, stall: false, tip: '', want: {}, chain: [] };
 const HEX = ['#2bb3a6', '#e9a22a', '#d6493b', '#9a6ad6'], GREY = '#9a9486';
 const SAVEKEY = 'vinegrave-save', FIRSTKEY = 'vinegrave-first', PREFKEY = 'vinegrave-prefs';
 try { UI.prefs = JSON.parse(localStorage.getItem(PREFKEY) || '{}') || {}; } catch (e) { UI.prefs = {}; }
 function savePrefs() { try { localStorage.setItem(PREFKEY, JSON.stringify(UI.prefs)); } catch (e) { } }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const phone = () => innerWidth < 760 || innerHeight > innerWidth;
+const sideways = () => innerHeight <= 500 && innerWidth > innerHeight;   // a phone held sideways: my side of the table stands at the right
+const phone = () => innerWidth < 760 || innerHeight <= 500 || innerHeight > innerWidth;
 const inLesson = () => !!(window.GXST && GXST.active && GXST.active());
 // ---------------------------------------------------------------- words
 const PL = { idol: 'idols', coin: 'coins', compass: 'compasses', tablet: 'tablets', arrow: 'arrowheads', jewel: 'jewels' };
@@ -155,6 +156,7 @@ function render() {
   $('#map').innerHTML = (!phone() ? '' : [2, 1].map(l => G.sites.some(x => x.lvl === l && !x.tile) ? `<span class="reg" style="top:${l > 1 ? 22 : 64}%">${l > 1 ? 'deep ruin' : 'ruin'} ${price({ compass: V.DISC[l] })}${l > 1 ? ', 2 idols' : ''}</span>` : '').join('')) + G.sites.map((x, i) => siteHTML(x, i, { glow: gS[i], soft: sS[i], sel: S.k === 'site' && S.x === i, ghost: S.k === 'site' && S.x === i && S.go && x.occ === -1 })).join('');
   renderClimb(L, me, S, RC);
   $('#row').innerHTML = G.row.map((id, r) => id ? cardHTML(id, { a: 'row', r, glow: gR[r], sel: S.k === 'row' && S.x === r, cls: (UI.rung['m' + r] ? 'rung ' : '') + (sR[r] ? 'soft' : '') }) : '<span class="cd none">Sold out</span>').join('');
+  { const sh = $('#shore'), to = sideways() ? $('#dock') : $('#chart'); if (sh.parentNode !== to) to.insertBefore(sh, sideways() ? $('#hand') : null); }
   $('#stallB').classList.toggle('rung', Object.keys(UI.rung).some(k => k[0] === 'm'));
   renderMat(L, q, me, S, RC); renderSay(L, q, me); renderAim(S); renderGoals(S); renderQ(q);
   if (UI.sel) openSlip(); else closeSlip();
@@ -237,7 +239,7 @@ function renderScores() {
   const T = table(), a = VG.actor(G), n = T.P.length;
   $('#opp').className = 'n' + n;
   $('#opp').innerHTML = T.P.map(x => { const ld = T.lead === x, p = x.i >= 0 && G.p[x.i], out = p && p.passed, sub = out ? 'passed' : ld ? (T.why ? (phone() ? 'by ' : 'leads by ') + T.why : 'leads') : p ? p.ex + (p.ex === 1 ? ' explorer' : ' explorers') : 'crew';
-    return `<button type="button" class="op${a === x.i && G.phase === 'play' ? ' now' : ''}${ld ? ' lead' : ''}" data-s="${x.i}" data-a="who" aria-label="${esc(short(x.i))}: ${x.n} points, ${esc(sub)}"><span class="pwn">${PIC.pawn(x.i >= 0 ? HEX[x.i] : GREY)}</span><span class="who">${esc(short(x.i))}</span><b class="pt">${x.n}</b><small>${esc(sub)}</small></button>`; }).join('');
+    return `<button type="button" class="op${a === x.i && G.phase === 'play' ? ' now' : ''}${ld ? ' lead' : ''}" data-s="${x.i}" data-a="who" aria-label="${esc(short(x.i))}: ${x.n} points, ${esc(sub)}${x.i === G.first && n > 1 && !G.rival ? ', started this round' : ''}"><span class="pwn">${PIC.pawn(x.i >= 0 ? HEX[x.i] : GREY)}</span><span class="who">${esc(short(x.i))}</span><b class="pt">${x.n}</b><small>${esc(sub)}</small>${x.i === G.first && n > 1 && !G.rival ? '<i class="fst" title="Started this round">1</i>' : ''}</button>`; }).join('');
 }
 function renderMat(L, q, me, S, RC) {
   const canGo = !q && L.some(m => m.t === 'dig' || m.t === 'disc'), has = (t, k) => L.some(m => m.t === t && m.k === k);

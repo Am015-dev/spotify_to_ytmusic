@@ -19,13 +19,13 @@
 | Idol tiles | 16 | 16 | in: test logic-test.js A7 | BOOK |
 | Helper tiles (silver and gold side) | 12 | 12 | in: test logic-test.js A10 | LIST |
 | Research bonus tiles | 18 | 18 | in: test logic-test.js A12 | BOOK |
-| Temple tiles (2, 6 and 11 points) | 24 | 24 | part: stacks tested (A11); total of 24 = six stacks of up to 4, no test of the total | BOOK |
+| Temple tiles (2, 6 and 11 points) | 24 | 24 | in: test logic-test.js A11, A11b | BOOK |
 | Camp blocking tiles | 5 | 5 | ours: the program closes the spaces itself (test A8), no tiles to see | BOOK |
-| Fear tiles (-2) for an empty Dread deck | 10 | None | part: unlimited in code; the box has 10, the book calls them a rare reserve (test E9) | BOOK |
-| Rival action tiles (5 camp tiles, 5 pairs calm/bold) | 15 | 15 | part: 10 card ids with a bold flag; which tiles rest in round 5, and the discover/guardian details, are partly our reading | BOOK |
+| Fear tiles (-2) for an empty Dread deck | 10 | 10 | in: test logic-test.js E9, E9b: 10 in the box, counted by VG.check in every computer game | BOOK |
+| Rival action tiles (5 camp tiles, 5 pairs calm/bold) | 15 | 15 | in: test logic-test.js K2, K4, K6 to K18: 15 tiles with their arrows, read from the printed tiles | BOOK |
 | Coin, compass, tablet, arrowhead, jewel tokens | 91 | None | ours: counted numbers on screen, unlimited; the book says tokens are not meant to be limited | BOOK |
-| Moon marker | 1 | 1 | part: round and row behaviour tested (B12-B14); no separate test of the object | BOOK |
-| Start player marker | 1 | 1 | part: marker passing tested (B6); no test of the object | BOOK |
+| Moon marker | 1 | 1 | in: test logic-test.js B12 to B14: it stands between the last item and the first artifact | BOOK |
+| Start player marker | 1 | 1 | in: test logic-test.js B6, A3b; the 1 beside the player who started the round | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -127,9 +127,9 @@
 | Tie: first in the temple, then the higher climb, then it stays a tie. |  | in | logic-test.js J5 |
 | After round 5 explorers still come home and take their Dread before the count. |  | in | logic-test.js J6 |
 | You are second: 1 coin and 1 compass, and the crew starts every round. |  | in | logic-test.js K1 |
-| 10 tiles a round: 5 that block a place by its goods, 5 that act. |  | part: tile behaviour partly our reading | logic-test.js K2 |
+| 10 tiles a round: 5 that block a place by its goods, 5 that act. |  | in | logic-test.js K2, K6 to K18 |
 | It plays one tile after each of your main actions, and all the rest after you pass. |  | in | logic-test.js K3 |
-| Level = how many of its five acting tiles are the bold ones: 0, 2 or 5. |  | part: the book has bold levels 0 to 5, we offer 0, 2 and 5 | logic-test.js K4 |
+| Level 0 to 5 = how many of its five acting tiles are the bold ones; the title offers all six. |  | in | logic-test.js K4 |
 | It scores its marker, temple tiles, guardians, cards and idols (a double idol 2), never Dread. |  | in | logic-test.js K5 |
 | Travel signs of its ruins: Jeep, Jeep, Boat, Boat, Jeep, two Boots, Plane, Boat; deep: two Jeeps, Boot and Plane, Jeep and Boat, two Boats. |  | in | logic-test.js N1 |
 | Prices of its climb, step by step. |  | in | logic-test.js N2 |
@@ -146,15 +146,15 @@
 | The item beside the moon marker is dropped, then you take any dropped item for nothing, under your deck. |  | in | logic-test.js P5 |
 | The next hidden ruin of the stack gives its goods and goes to the bottom; no guardian, no idol. |  | in | logic-test.js P6 |
 | The same with a deep ruin, for a compass. |  | in | logic-test.js P7 |
-| Set-up: the start player is chosen by the table (who last travelled somewhere new) |  | ours: the human in seat 1 always starts round 1 |  |
-| Alone: the decision arrow on the next rival tile picks left or right in every tie |  | part: we draw the side at random |  |
-| Alone: rival Dig prefers the higher row |  | part: built in rivalTurn; no own test |  |
-| Alone: rival Discover narrows to one row first (bottom row for deep ruins), then the arrow; level and guardian are shown on the tile; round-5 symbol means no action |  | part: levels and guardian rounds are our schedule |  |
-| Alone: rival Research takes the bonus tile and the top helper of the highest stack; past the temple it takes a 6-point tile |  | part: built in rivalTurn; no own test; on the far shore it also takes a waiting lost explorer |  |
-| Alone: rival Overcome with no guarded ruin of its own researches instead, taking no helper |  | part: built; no own test |  |
-| Alone: rival buys the lowest value card (calm) or highest (bold) |  | part: built; no own test |  |
-| Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones |  | part: built; no own test |  |
-| Player counts 1 to 4 (alone against the rival crew, or 2 to 4) |  | part: all offered on the title; seats and camp blocking tested (A8), no whole-game test listed per count |  |
+| Set-up: the start player is chosen by the table (who last travelled somewhere new) |  | in | logic-test.js A3b |
+| Alone: the decision arrow on the next rival tile picks left or right in every tie |  | in | logic-test.js K6, K7 |
+| Alone: rival Dig prefers the higher row |  | in | logic-test.js K8 |
+| Alone: rival Discover narrows to one row first (bottom row for deep ruins), then the arrow; level and guardian are shown on the tile; round-5 symbol means no action |  | in | logic-test.js K9 to K11 |
+| Alone: rival Research takes the bonus tile and the top helper of the highest stack; past the temple it takes a 6-point tile |  | in | logic-test.js K14, K15, K16 |
+| Alone: rival Overcome with no guarded ruin of its own researches instead, taking no helper |  | in | logic-test.js K13 |
+| Alone: rival buys the lowest value card (calm) or highest (bold) |  | in | logic-test.js K17 |
+| Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones |  | in | logic-test.js K12 |
+| Player counts 1 to 4 (alone against the rival crew, or 2 to 4) |  | in | rules-test.js: whole games alone and with 2, 3 and 4 players |
 
 ### The lost scholar (free solo story) (2021, off by default): not started
 
