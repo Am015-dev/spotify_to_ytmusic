@@ -3,7 +3,7 @@
 function threat(o){return o.lvl*10+pStr(o)}
 function leader(ex){return alive().filter(o=>o.i!==ex).sort((a,b)=>threat(b)-threat(a))[0]}
 function cardValue(p,id){const c=cd(id);switch(c.t){
-  case 'item':return (c.b||0)*3+(c.run||0)*2+(c.g||0)/300+(reqOK(p,c)?2:-3)+(c.sp?2:0);
+  case 'item':return (c.tb?ownB(p,c):c.b||0)*3+(c.xh||c.hl||c.trw||c.bigx||c.vu||c.vh?2:0)+(c.run||0)*2+(c.g||0)/300+(reqOK(p,c)?2:-3)+(c.sp?2:0);
   case 'oneshot':return (c.b||0)*2+(c.sp?5:0)+(c.g||0)/400;
   case 'level':return 9;case 'curse':return 4;case 'monster':return 2+(c.lvl<pStr(p)?3:0);case 'enh':return 3+(c.b>0?1:0);
   case 'race':case 'class':return 5;default:return 4}}
@@ -14,14 +14,18 @@ function aiLawyerSwap(f){return true}
 function aiOrc(p,id){return curseHarm(p,id)>5}
 function aiWild(p,c){return p.lvl>=3&&c.asMon.lvl<pStr(p)-1&&steedB(p)>=(c.b||0)-1}
 function aiFall(p,cb){return cb.mons.some(m=>{const c=mdef(m);return isDeadly(c)||(c.bad||[]).some(o=>(o[0]==='lvl'&&(o[1]==='all'||o[1]>=2))||(o[0]==='item'&&['best','any'].includes(o[1]))||o[0]==='gold')})||!(hireC(p).b>0)}
-const hireV=c=>c?(c.b||0)*2+(c.run||0)+(c.bigx||0)+(c.tr||0)*3+(c.b==null?1:0)+(c.vu?.5:0):-1;
+const hireV=c=>c?(c.b||0)*2+(c.run||0)+(c.bigx||0)+(c.tr||0)*3+(c.b==null?1:0)+(c.vu||c.vh?.5:0)+(c.hl?1:0)+(c.tin?1:0):-1;
+// cards that simply do something: when is it worth it?
+function aiDo(p,c){const o=c.do.map(x=>x[0]);if(o.includes('payitem'))return p.eq.some(e=>itemWorth(p,e.id)<4);if(o.includes('hand'))return p.hand.length<=3;if(o.includes('zap'))return p.curse.length>0||alive().some(x=>x!==p&&x.eq.some(e=>e.on&&(cd(e.id).b||0)>=4));
+  if(o.includes('rival')&&c.do.some(x=>x[1]==='swap'))return alive().some(x=>x!==p&&!x.dead&&x.hand.length>p.hand.length+1);if(o.includes('upLow'))return p.lvl<=Math.min(...alive().map(x=>x.lvl));if(o.includes('gamble'))return p.lvl<=6;return true}
 function aiPortal(p){return !dn('tr')||p.lvl<=3}
 function aiGlue(o,r){const w=P(r.w);const c=mdef(runMon(r));const nasty=(c.bad||[]).some(x=>x[0]==='death'||(x[0]==='lvl'&&(x[1]==='all'||x[1]>=2)));return (threat(w)>=threat(o)||w.lvl>=8)&&nasty}
 // a choice the rules hand to this seat
 function aiPick(p,why,opts,cont){const worth=id=>id==='hand'?3:itemWorth(p,id)+cardValue(p,id)/3;
   switch(why){
   case 'pay':case 'luck':return opts.slice().sort((a,b)=>cardValue(p,a)-cardValue(p,b))[0];
-  case 'cave':return opts.slice().sort((a,b)=>P(b).lvl-P(a).lvl||threat(P(b))-threat(P(a)))[0];
+  case 'zap':{const cb=G.cb;if(cb&&cb.who===p.i&&!winning(cb)){const ms=cb.mons.slice().sort((a,b)=>mStr(b,cb)-mStr(a,cb));if(ms.length&&opts.includes(ms[0].id))return ms[0].id}const own=id=>p.curse.includes(id)?6:cb&&cb.mons.some(m=>m.id===id)?-9:(cd(id).b||0)*3+(cd(id).sp==='hire'?1:0);return opts.slice().sort((a,b)=>own(b)-own(a))[0]}
+  case 'cave':if(cont&&cont.k==='rival'&&cont.w!=='down')return opts.slice().sort((a,b)=>P(b).hand.length-P(a).hand.length)[0];return opts.slice().sort((a,b)=>P(b).lvl-P(a).lvl||threat(P(b))-threat(P(a)))[0];
   case 'dunpick':return opts.slice().sort((a,b)=>DUNV(b)-DUNV(a))[0];
   case 'lose':case 'taxpay':case 'slug':return opts.slice().sort((a,b)=>worth(a)-worth(b))[0];
   case 'trait':return opts.slice().sort((a,b)=>cardValue(p,a)-cardValue(p,b))[0];
@@ -37,7 +41,7 @@ function aiWindowPick(p,vm){const cur=curPl();
   const st=vm.filter(m=>cd(m.card).sp==='steal').sort((a,b)=>P(b.tgt).lvl-P(a.tgt).lvl);if(st.length&&p.lvl<R.WIN-1)return st[0];
   const cs=vm.filter(m=>cd(m.card).t==='curse'&&m.tgt===cur.i);const soft=p.lv==='easy'&&cur.human&&cur.lvl<=Math.min(...alive().map(o=>o.lvl));if(cs.length&&!soft&&(threat(cur)>=threat(p)||cur.lvl>=7))return cs.sort((a,b)=>curseHarm(cur,b.card)-curseHarm(cur,a.card))[0];
   return null}
-function curseHarm(t,id){const c=cd(id);let h=0;for(const o of c.ops||[]){if(o[0]==='lvl')h+=o[1]*5;if(o[0]==='item'||o[0]==='pick')h+=itemPool(t,o[1]).length?4:0;if(o[0]==='race'||o[0]==='cls'||o[0]==='clsOr1')h+=3;if(o[0]==='pers')h+=3;if(o[0]==='sex')h+=4;if(o[0]==='tax')h+=2;if(o[0]==='grab')h+=Math.min(2,t.hand.length)*2;if(o[0]==='alllvl')h+=2;if(o[0]==='hippo'&&t.eq.length)h+=9;if(o[0]==='handroll'||o[0]==='handpick')h+=Math.min(4,t.hand.length)*1.5;if(o[0]==='topbad')h+=6;if(o[0]==='steedOr')h+=steedId(t)!=null?3+steedB(t)*2:5;if(o[0]==='hireOr')h+=t.hire!=null?4:5;if(o[0]==='belowOr')h+=5}return h}
+function curseHarm(t,id){const c=cd(id);let h=0;for(const o of c.ops||[]){if(o[0]==='lvl')h+=o[1]*5;if(o[0]==='item'||o[0]==='pick')h+=itemPool(t,o[1]).length?4:0;if(o[0]==='race'||o[0]==='cls'||o[0]==='clsOr1')h+=3;if(o[0]==='pers')h+=3;if(o[0]==='sex')h+=4;if(o[0]==='tax')h+=2;if(o[0]==='grab')h+=Math.min(2,t.hand.length)*2;if(o[0]==='alllvl')h+=2;if(o[0]==='hippo'&&t.eq.length)h+=9;if(o[0]==='handroll'||o[0]==='handpick')h+=Math.min(4,t.hand.length)*1.5;if(o[0]==='topbad')h+=6;if(o[0]==='steedOr')h+=steedId(t)!=null?3+steedB(t)*2:5;if(o[0]==='hireOr')h+=t.hire!=null?4:5;if(o[0]==='belowOr')h+=5;if(o[0]==='rich')h+=5;if(o[0]==='twohand')h+=t.eq.some(e=>cd(e.id).hands===2)?7:0;if(o[0]==='gift')h+=itemPool(t,'small').length?4:0;if(o[0]==='weapOr')h+=5;if(o[0]==='swapleft')h+=t.hand.length>=4?4:1;if(o[0]==='itemOr')h+=4}return h}
 function handBoost(p){let b=0;for(const id of p.hand){const c=cd(id);if(c.t==='oneshot'&&c.b&&!c.sp)b+=c.b}if(isCls(p,'warrior'))b+=Math.min(R.BERSERK,Math.max(0,p.hand.length-2));return b}
 function isDeadly(c){return (c.bad||[]).some(o=>o[0]==='death'||o[0]==='orcs'||o[0]==='dread')}
 // choose a move for seat s from its legal moves
@@ -63,6 +67,7 @@ function aiCalm(p,vm){const by=a=>vm.filter(m=>m.act===a);
     if(c.t==='race'&&(p.race.length===0||(p.half!=null&&p.race.length<2&&!p.race.some(x=>cd(x).race===c.race))))return m;
     if(c.t==='class'&&(p.cls.length===0||(p.sup!=null&&p.cls.length<2&&!p.cls.some(x=>cd(x).cls===c.cls))))return m;
     if(c.t==='special'&&(c.sp==='half'||c.sp==='super'||(c.sp==='hire'&&hireV(c)>hireV(hireC(p)))||c.sp==='divine'))return m;
+    if(c.sp==='do'&&G.phase!=='setup'&&aiDo(p,c))return m;
     if(c.sp==='portal'&&aiPortal(p))return m;if(c.sp==='poach'&&hireV(hireC(P(m.tgt)))>hireV(hireC(p))+1)return m;
     if(c.steed){if((c.b||0)>steedB(p)||steedId(p)==null)return m;continue}if(c.gear&&steedId(p)==null)continue;
     if(c.t==='special'&&c.sp==='cheat'){const e=p.eq.find(e=>e.id===m.tgt);if(e&&(cd(e.id).b||0)>=3)return m}
@@ -89,13 +94,16 @@ function aiFight(p,vm){const cb=G.cb;const by=a=>vm.filter(m=>m.act===a);const w
   // a lonely win: take it, unless others can easily swing it and we have spare boosts
   const plays=vm.filter(m=>m.act==='play');const boosts=plays.filter(m=>m.tgt==='p'&&cd(m.card).t==='oneshot').sort((a,b)=>(cd(b.card).b||0)-(cd(a.card).b||0));
   const bers=by('berserk').sort((a,b)=>cardValue(p,a.card)-cardValue(p,b.card));const turn=by('turn').sort((a,b)=>cardValue(p,a.card)-cardValue(p,b.card));
-  if(win){if(lead<margin&&p.lv==='hard'&&bers.length&&p.hand.length>3)return bers[0];if(lead<margin&&p.lv==='hard'&&turn.length)return turn[0];return by('fight')[0]}
+  if(win){if(lead<margin&&p.lv==='hard'&&bers.length&&p.hand.length>3)return bers[0];if(lead<margin&&p.lv==='hard'&&turn.length)return turn[0];const more=plays.find(m=>cd(m.card).sp==='loot2');if(more&&lead>=2)return more;return by('fight')[0]}
   // losing: cheap fixes first
   const skip=by('skip');if(skip.length)return skip[0];const shoo=by('shoo');if(shoo.length)return shoo[0];
   const ghost=by('phantom').filter(m=>cd(m.card).lvl>=gap).sort((a,b)=>cd(a.card).lvl-cd(b.card).lvl);if(ghost.length)return ghost[0];
   const avail=boosts.reduce((a,m)=>a+(cd(m.card).b||0),0)+bers.length+turn.length*R.TURN_B;
   if(avail>=gap||deadly){if(turn.length)return turn[0];if(boosts.length&&(avail>=gap))return boosts[0];if(bers.length&&avail>=gap)return bers[0]}
   const weaken=plays.filter(m=>cd(m.card).t==='enh'&&cd(m.card).b<0);if(weaken.length&&gap<=5)return weaken[0];
+  const trip=plays.find(m=>cd(m.card).sp==='triple');if(trip&&2*bestB(p)>=gap)return trip;
+  const half=plays.filter(m=>cd(m.card).sp==='shrink'&&Math.floor(mdef(cb.mons[m.tgt]).lvl/2)>=gap);if(half.length)return half[0];
+  const bare=plays.find(m=>cd(m.card).sp==='strip');if(bare&&cb.mons.reduce((a,m)=>a+m.enh.reduce((x,id)=>x+(cd(id).b||0),0),0)>=gap)return bare;
   const dbl=plays.find(m=>cd(m.card).sp==='dbl');if(dbl&&sideStr(cb)*2>monStr(cb))return dbl;
   const water=plays.find(m=>cd(m.card).sp==='elfwater');if(water&&gap<=2*fighters(cb).filter(f=>isRace(f,'elf')).length)return water;
   const borrow=plays.find(m=>cd(m.card).sp==='borrow');if(borrow)return borrow;
@@ -109,12 +117,14 @@ function aiFight(p,vm){const cb=G.cb;const by=a=>vm.filter(m=>m.act===a);const w
     if(cand.length){const tr=cbTreasure(cb);const n=Math.min(tr,Math.max(1,Math.ceil(tr/2)));const m=asks.find(m=>m.tgt===cand[0].i&&m.opt===n)||asks.filter(m=>m.tgt===cand[0].i).pop();if(m)return m}}
   // escape tools
   const lunch=plays.find(m=>cd(m.card).sp==='lunch');if(lunch)return lunch;
+  const zap=plays.find(m=>cd(m.card).need==='zap');if(zap&&(deadly||gap>4))return zap;
   const poly=plays.filter(m=>['poly','lamp'].includes(cd(m.card).sp));if(poly.length&&(deadly||cb.mons.length===1))return poly.sort((a,b)=>mStr(cb.mons[b.tgt],cb)-mStr(cb.mons[a.tgt],cb))[0];
   const flee=plays.find(m=>cd(m.card).sp==='flee');if(flee&&deadly)return flee;
   const ch=by('charm');if(ch.length&&(p.hand.length<=3||deadly))return ch.sort((a,b)=>mStr(cb.mons[b.tgt],cb)-mStr(cb.mons[a.tgt],cb))[0];
   const tran=plays.filter(m=>cd(m.card).sp==='transfer');if(tran.length&&deadly){const t=tran.sort((a,b)=>threat(P(b.tgt))-threat(P(a.tgt)))[0];return t}
   const brb=by('bribe').sort((a,b)=>itemWorth(p,a.card)-itemWorth(p,b.card));if(brb.length)return brb[0];
   const wall=plays.find(m=>cd(m.card).sp==='wall');if(wall&&(deadly||cb.mons.some(m=>(mdef(m).bad||[]).some(o=>o[0]==='lvl'&&(o[1]==='all'||o[1]>=2)))))return wall;
+  const legs=plays.find(m=>cd(m.card).sp==='legs');if(legs&&p.lvl>1)return legs;
   const fl=by('flight').sort((a,b)=>cardValue(p,a.card)-cardValue(p,b.card));if(fl.length&&p.hand.length>1)return fl[0];
   return by('run')[0]||by('fight')[0]}
 // as a helper in the others-window: add a boost only when the fight is lost otherwise
@@ -125,7 +135,7 @@ function aiInterfere(p,vm){const cb=G.cb;const f=P(cb.who);if(!winning(cb))retur
   const hostile=wouldWin||(lead&&lead.i===cb.who&&f.lvl>=p.lvl+1)||(p.lv==='hard'&&f.lvl>=p.lvl+2);if(!hostile)return null;
   const gap=sideStr(cb)-monStr(cb)+(fighters(cb).some(x=>isCls(x,'warrior'))?1:0);
   const opts=vm.filter(m=>m.act==='play'||m.act==='join').map(m=>{const c=cd(m.card);let b=0;
-    if(m.act==='join')b=cd(m.card).lvl;else if(c.t==='enh'&&c.b>0)b=c.b;else if(c.t==='enh'&&c.sp==='mate')b=mStr(cb.mons[m.tgt],cb);else if(c.t==='oneshot'&&m.tgt==='m'&&!c.sp)b=c.b||0;else if(c.sp==='wander')b=cd(m.tgt).lvl;else if(c.sp==='illusion')b=cd(m.opt).lvl-mStr(cb.mons[m.tgt],cb);
+    if(m.act==='join')b=cd(m.card).lvl;else if(c.t==='enh'&&c.b>0)b=c.b;else if(c.t==='enh'&&c.sp==='mate')b=mStr(cb.mons[m.tgt],cb);else if(c.t==='oneshot'&&m.tgt==='m'&&!c.sp)b=c.b||0;else if(c.sp==='sexpot')b=5;else if(c.sp==='wander')b=cd(m.tgt).lvl;else if(c.sp==='illusion')b=cd(m.opt).lvl-mStr(cb.mons[m.tgt],cb);
     return {m,b}}).filter(x=>x.b>0).sort((a,b)=>b.b-a.b);
   const bs=vm.filter(m=>m.act==='backstab');const spoil=vm.find(m=>m.act==='play'&&cd(m.card).sp==='coward')||vm.find(m=>m.act==='play'&&cd(m.card).sp==='apathy'&&cb.help>=0&&sideStr(cb)-pStr(P(cb.help))<=monStr(cb));if(spoil&&(wouldWin||f.lvl>=6))return spoil;
   if(opts.length&&(opts[0].b>=gap||wouldWin))return opts[0].m;
