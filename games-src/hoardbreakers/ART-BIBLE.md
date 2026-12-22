@@ -1,13 +1,15 @@
 # Hoardbreakers: art bible
 
 **Paper craft** (owner, 22 Dec: "very ugly designs. maybe more paper craft style?"). A pop-up book somebody built with love: everything is cut from
-coloured card, folded, glued and stood up on a tab. Shown with `?look=paper` until the owner has said yes; without it the old painted figures appear.
-Proof: `proof/paper/` (sheet.jpg = old beside new).
+coloured card, folded, glued and stood up on a tab. The owner said yes on 22 Dec, 18:02; it is the only look. Pictures of it: `proof/paper/`.
 
 ## How it is made
-- `src/paper.js` is the pair of scissors. It reads a drawing (the pens of art.js) and builds it once as a bitmap: each filled shape is one piece of card with a
-  hand-cut edge, grain, a light rim to the lamp, a shadow on what lies behind it. Drawn outlines are left out by themselves.
-- `src/paper-art.js` holds what was drawn anew: figures, scenes, parts. What is not in it comes from the older drawing, cut in card by paper.js.
+- `src/paper.js` is the pair of scissors. It reads a drawing (svg text made with `src/pen.js`) and builds it once as a bitmap: each filled shape is one piece of card
+  with a hand-cut edge, grain, a light rim to the lamp, a shadow on what lies behind it.
+- One file a subject, each under 120 KB: `pen` (how a shape is written, small parts), `things` (what lies about, treasures, die), `heroes`, `monsters` (with the
+  villains), `pack` (my edge: large hero, pack, shield, bowl), `mountain` (map, places, fates), `tiles` (with torch, rim, things on a tile), `cards` (with backs and tokens),
+  `scenes` (title, camp, cave, ledge). A file names what it borrows in its first line. `node art-test.js` draws every picture of the game once.
+- A new card gets a line in `ENC` or `POWER` of cards.js: its picture shows what its name says, and no two of a deck are alike.
 - A shape can carry marks: `data-h` height over the piece behind, `data-f` a fold (its right side lies in the shade), `data-t` torn edge, `data-k` corrugated
   card, `data-g` printed flat, `data-s="0"` keep the colour. Helpers: `p` straight cuts, `b` soft cuts, `e` disc, `f` fold, `up` height, `brad` paper fastener,
   `tab` the foot, `limb`, `rod`, `dots` eyes.
@@ -31,7 +33,7 @@ Proof: `proof/paper/` (sheet.jpg = old beside new).
   no emoji, no photo.
 
 ## Measures
-Coordinates as in art.js: a figure is 200 x 240, feet at 100,210, hands and heads where `HB2.wears` expects them; monsters are drawn looking right and turned by art.js.
+A figure is 200 x 240, feet at 100,210, hands and heads where `HB2.wears` expects them; monsters are drawn looking right and turned by `monster()`.
 Dragon 480 x 420. Bitmaps are cut at the size they are shown (`Z` in paper.js). What is on the screen is cut first, the rest in the pauses.
 
 ## Tile data
@@ -41,6 +43,6 @@ feat: water lava pit bridge door chest runes rubble mushroom bones gold fire cry
 room (or a word of it in name): hoard throne altar forge books kitchen crypt garden cell lake mine statue   theme: stone moss mine crypt cult crystal ember
 
 ## The table
-What lies at my edge (large hero, pack, shield, bowl, shelf, fog) is in `src/art2.js`, drawn with the pen of `art.js` (`HBART.pen`).
+What lies at my edge (large hero, pack, shield, bowl, shelf, fog) is in `src/pack.js` and `src/scenes.js`.
 On a tile a figure is good at .8 to .9 space for 100 units of its width; weapons reach over the box (overflow is visible, do not clip).
-A power needs its hero in the id ('cleric-heal') or as kind. Give each card of a deck its own pic and no two are alike.
+

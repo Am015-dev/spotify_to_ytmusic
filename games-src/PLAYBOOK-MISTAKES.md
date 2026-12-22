@@ -59,6 +59,8 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 18:34 | crown-city-smash (log, how to play, menu; laptop) | "The log is unreadable" / "the how to play is quite unreadable, needs better alignment" / "the menu is unreadable, needs better alignment, font colors and readability" | 4.11, 4.10: text on plain ground, never on purple texture; all games checked with panel-check.js |
+| 22 Dec 18:28 | crown, emberclimb, onyx, rampart, sands, short-fuse, stitchwise | "Publish all seven" | published in one run, DEPLOYS.md |
 | 22 Dec 18:24 | gloamwar (Basileia) | "very bad turn based moves. Map has improved but gameplay is very bad. Rules do not apply, it does not feel like the board game at all" | the real map, rules and 96 cards first (two workers), then order, then the paper look on top |
 | 22 Dec 18:26 | gloamwar (Basileia) | "maybe a more paper craft style to feel like the board game but with a comic relief (maybe like a comics pin-up)" | paper relief map, stand-up armies, big moments as comic splash pages; two real screens first behind ?look=paper |
 | 22 Dec 18:22 | **hoardbreakers** | **"plays well, I think we can include now all the expansions and all scenarios. Journey for the mountains. Make sure all rules and cards, enemies, tokens are included"** | first BOX-CHECK.md (the base box counted line by line) and its gaps, then BOXES.md (the compatible boxes), one region of the map per box |
