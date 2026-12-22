@@ -70,6 +70,7 @@
     h += '<p>How</p>' + seg('md', [['', 'Together'], ['solo', 'Solo'], ['practice', 'Practice']], md) + (prac ? '<p class="edj-how">' + X.MODES.practice.win + ' ' + X.MODES.practice.lines.join(' ') + '</p>' : solo ? '<p class="edj-how">' + X.MODES.solo.lines[0] + ' ' + X.MODES.solo.lines[2] + '</p>' : '');
     if (!prac) h += '<p>Chapter, easier first</p><div class="edj-ch">' + Object.keys(X.STAGES).map(function (k) { return '<button type="button" class="btn" data-st="' + k + '" aria-pressed="' + (k === st) + '"><b>' + k + '</b><span>' + X.STAGES[k].name + (ls.get('ed2-won' + k) ? ' ✓' : '') + '</span></button>'; }).join('') + '</div><p class="edj-how">' + X.STAGES[st].win + '</p>';
     if (!solo) h += '<p>Players</p>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], U.players || 2);
+    if (!prac && st === 'F') h += '<p>My Bright Sleeper</p><div class="edj-ch">' + ED.FAMILIES[3].map(function (id, i) { return '<button type="button" class="btn" data-br="' + i + '" aria-pressed="' + (i === U.bright) + '"><span>' + ED.ETERNALS[id].name + '</span></button>'; }).join('') + '</div><p class="edj-how">' + ED.ETERNALS[ED.FAMILIES[3][U.bright]].pow.replace('Everyone draws', 'You draw') + '. The teammates take one that goes well with it.</p>';
     if (!prac && st !== 'F') h += '<p>Version</p>' + seg('plus', [['0', 'Normal'], ['1', 'Dusk']], U.plus ? 1 : 0) + (U.plus ? '<p class="edj-how">' + X.DUSK[st] + '</p>' : '');
     if (!lvOff) h += '<p>Level</p>' + seg('lv', [['beginner', 'Beginner'], ['standard', 'Standard'], ['expert', 'Expert'], ['pro', 'Pro']], U.level) +
       '<p class="edj-how">' + { beginner: 'The rows below keep their rule.', standard: 'The bottom row changes its rule each time a Sleeper wakes there.', expert: 'The middle and the bottom row change their rules.', pro: 'As Expert, and purple 1, 5 and 9 replace the River Prisms.' }[U.level].replace(st === 'C' && U.level === 'standard' ? 'The bottom row changes its rule' : '~', 'The middle and bottom rows change their rules').replace(st === 'C' && U.level === 'beginner' ? 'The rows below keep their rule.' : '~', 'Only the bottom row changes its rule.') + '</p>';
@@ -79,7 +80,7 @@
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var d = b.dataset, y = w.querySelector('.win').scrollTop;
       if (d.np) { U.players = +d.np; ls.set('ed2-np', U.players); } else if (d.lv) { U.level = d.lv; ls.set('ed2-level', d.lv); } else if (d.gentle) { U.gentle = d.gentle === '1'; ls.set('ed2-gentle', d.gentle); }
-      else if (d.st) { U.stageId = d.st; ls.set('ed2-stage', d.st); } else if (d.md != null) { U.mode = d.md; ls.set('ed2-mode', d.md); } else if (d.plus) { U.plus = d.plus === '1'; ls.set('ed2-plus', d.plus); } else if (d.dk) { U.dkdeck = d.dk === '1'; ls.set('ed2-dkdeck', d.dk); }
+      else if (d.st) { U.stageId = d.st; ls.set('ed2-stage', d.st); } else if (d.md != null) { U.mode = d.md; ls.set('ed2-mode', d.md); } else if (d.plus) { U.plus = d.plus === '1'; ls.set('ed2-plus', d.plus); } else if (d.br) { U.bright = +d.br; ls.set('ed2-bright', d.br); } else if (d.dk) { U.dkdeck = d.dk === '1'; ls.set('ed2-dkdeck', d.dk); }
       else if (d.go) { U.closeWin(); return quick(); } else return;
       showTitle(); setup(); D.querySelector('.win.setup').scrollTop = y;
     });

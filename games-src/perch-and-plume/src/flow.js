@@ -5,10 +5,11 @@ UI.tok = 0; UI.speed = 1;
 function wait(ms) {   // a step's time; a tap ends it. After stopTimers() an old chain never goes on.
   var tok = UI.tok;
   return new Promise(function (r) {
-    var t = 0, fin = function () { clearTimeout(t); if (UI.wake === fin) UI.wake = null; if (tok === UI.tok) r(); };
+    var t = 0, fin = function () { clearTimeout(t); if (bookOpen()) { t = setTimeout(fin, 200); UI.timers.push(t); return; } if (UI.wake === fin) UI.wake = null; if (tok === UI.tok) r(); };
     t = setTimeout(fin, ms); UI.timers.push(t); UI.wake = ms > 60 ? fin : null;
   });
 }
+function bookOpen() { return !!(window.GXR && GXR.isOpen()); }   // the rival waits while the rules are read
 function reduced() { try { return GX.reduced(); } catch (e) { return false; } }
 // ---------------- where a thing lies (its box on the screen). On the phone a thing on another page is where its page's button is.
 function boxOf(q) {
@@ -229,7 +230,7 @@ function pump() {
     var au = autoStep(s); if (au) { apply(au, s); return; }
     UI.qT = Date.now(); render(); return;
   }
-  UI.pumpT = setTimeout(function () { if (!G || UI.busy || PP.sideToAct(G) !== s || G.phase !== 'play') return; apply(PPAI.choose(G, s, G.pl[s].lvl), s); }, UI.fast ? 20 : 40);
+  UI.pumpT = setTimeout(function () { if (bookOpen()) { pump(); return; } if (!G || UI.busy || PP.sideToAct(G) !== s || G.phase !== 'play') return; apply(PPAI.choose(G, s, G.pl[s].lvl), s); }, UI.fast ? 20 : 40);
 }
 // a new turn: my own move lies there for a moment (Undo still works), then the rival begins; before my turn, what changed at the rival's is ringed
 function newTurn(s) {

@@ -26,3 +26,5 @@
 | Rival turn plays and passes back | scn mf-rival |
 | Solo suns: table, side A +1, no spirit +2, groups spirit +1, count spirit +0 (rulebook example = 7) | rules-test "solo" x6 |
 | 75 animal cubes, never exceeded in play | rules-test "animal cubes used" |
+| Extra boxes (valleys C and D, three-colour homes, refuges, echo cards, launch gift) | boxes-test.js, one block per box; boxes-play.js plays each by taps |
+| All switches off = the same game as before | boxes-test "every switch off: 24 games are move for move the games of before the boxes" |

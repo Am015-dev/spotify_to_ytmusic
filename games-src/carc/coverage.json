@@ -73,19 +73,19 @@
     },
     {
      "what": "Tile kind BA_CFcp: Town bridge (banner)",
-     "published": "not public",
+     "published": 2,
      "ours": 2,
-     "state": "part",
-     "source": "LIST",
-     "note": "we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box"
+     "state": "in",
+     "source": "PHOTO",
+     "note": "a public picture of the older printing shows 2 with and 1 without; not checked on a current box"
     },
     {
      "what": "Tile kind BA_CFc_1: Town bridge",
-     "published": "not public",
+     "published": 1,
      "ours": 1,
-     "state": "part",
-     "source": "LIST",
-     "note": "we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box"
+     "state": "in",
+     "source": "PHOTO",
+     "note": "as above"
     },
     {
      "what": "Tile kind BA_Cc_1: Corner town",
@@ -290,18 +290,18 @@
     {
      "what": "Followers: 5 colours x 8 (7 in play, 1 marks the score)",
      "published": 40,
-     "ours": 42,
-     "state": "part",
+     "ours": 35,
+     "state": "ours",
      "source": "LIST",
-     "note": "engine has 6 colours of 7 and shows the score as a number; test R10"
+     "note": "7 in play per colour, as in the book; the eighth only marks the score, which is a number here; test R10"
     },
     {
      "what": "Abbot figures, one per colour",
      "published": 5,
-     "ours": 6,
-     "state": "part",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "engine gives 6 colours one; check is game/abbot-test.js"
+     "note": "one per player at the table (game/abbot-test.js)"
     },
     {
      "what": "Score board",
@@ -330,18 +330,18 @@
     {
      "what": "Player count: fewest and most",
      "published": 5,
-     "ours": 4,
-     "state": "part",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "engine seats 5 (test R11) but the start screen offers 1 to 3 computer rivals only"
+     "note": "start screen: More players and boxes; 5 players tested (logic-test.js R11, playthrough of the setup)"
     },
     {
      "what": "Several people at one screen (the published game is people only)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "start screen has no second human seat; engine can (mode hot)"
+     "note": "start screen: 1 to 6 people at one screen"
     }
    ],
    "rules": [
@@ -535,10 +535,10 @@
     },
     {
      "rule": "A first game may leave farmers out",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "exp-test.js",
      "source": "BOOK",
-     "note": "no switch in a normal game (lessons only)"
+     "note": "switch No farmers"
     },
     {
      "rule": "Gardens count like monasteries, but only the abbot stands there",
@@ -626,19 +626,18 @@
      "rule": "The start tile",
      "change": "Current book: it goes back to the box. First printing: it may be shuffled in",
      "kind": "replaces",
-     "state": "part",
+     "state": "ours",
      "test": "game/graph_test.js",
      "source": "BOOK",
-     "note": "we shuffle it into the main stack (73 tiles drawn after the river)"
+     "note": "first printing rule: it is shuffled into the main stack, so 73 tiles follow the river; the current book puts it back in the box. Kept, because the live game plays so"
     },
     {
      "rule": "Draw from the main stack",
      "change": "River tiles are drawn and placed first, the pond last",
      "kind": "replaces",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test that the pond comes last"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Tiles must match edges",
@@ -660,19 +659,17 @@
      "rule": "Followers on the new tile",
      "change": "Allowed on river tiles (road, town, field, monastery), never on the water",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "no segment for water; no test"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Fields",
      "change": "The river separates fields; fields run round the source and the pond (some printings)",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "LIST",
-     "note": "no test"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "LIST"
     }
    ]
   },
@@ -686,57 +683,57 @@
      "what": "Land tiles",
      "published": 18,
      "ours": 18,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "all there; no test counts them"
+     "note": "exp-test.js"
     },
     {
      "what": "of these: tiles with a tavern by a road",
      "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "of these: basilica towns",
      "published": 2,
      "ours": 2,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "of these: the other 10 (special splits of towns, roads, fields)",
      "published": 10,
      "ours": 10,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Champion, one per colour",
      "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "rule tested (R61); no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Sixth player colour: 8 followers",
      "published": 8,
      "ours": 7,
-     "state": "part",
+     "state": "ours",
      "source": "BOOK",
-     "note": "engine seats 6 (R71); start screen offers at most 4 players"
+     "note": "7 in play; the eighth marks the score, which is a number here"
     },
     {
      "what": "Sixth player abbot",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "as above; no test"
+     "note": "exp-test.js"
     },
     {
      "what": "50/100 score tiles",
@@ -792,28 +789,25 @@
      "rule": "Farmers count 1",
      "change": "A champion farmer counts 2",
      "kind": "combination",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built in strength(); no field test"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "2 to 5 players",
      "change": "Up to 6",
      "kind": "replaces",
-     "state": "part",
-     "test": "logic-test.js R71",
-     "source": "BOOK",
-     "note": "engine only; the start screen stops at 4"
+     "state": "in",
+     "test": "logic-test.js R71, exp-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Special tiles",
      "change": "Short road stubs only cut fields and take no follower; a monastery may cut a road in two",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "geometry tested (R4); no behaviour test"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -827,57 +821,57 @@
      "what": "Land tiles",
      "published": 24,
      "ours": 24,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "all there; no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Wine symbols",
      "published": 9,
      "ours": 9,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Grain symbols",
      "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Cloth symbols",
      "published": 5,
      "ours": 5,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Goods tokens",
      "published": 20,
      "ours": 20,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "counted per player, supply never runs out; no count test"
+     "note": "exp-test.js: 20 symbols, one token each"
     },
     {
      "what": "Mason, one per colour",
      "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "rule tested R65; no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Hog, one per colour",
      "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "rule tested R66; no count test"
+     "note": "exp-test.js"
     },
     {
      "what": "Cloth draw bag (in the single expansion box, not in compilations)",
@@ -909,10 +903,9 @@
      "rule": "Place a follower",
      "change": "Or place the mason: on a road or town of the new tile that already holds your follower",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test of the placement condition"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "One tile per turn",
@@ -934,10 +927,9 @@
      "rule": "Returned figures",
      "change": "Mason comes home when the feature scores (or your last follower leaves it); may be replaced on the second tile",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "return built; no test"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Majority",
@@ -951,10 +943,9 @@
      "rule": "Place a follower",
      "change": "Or place the hog: on a field of the new tile that already holds your farmer",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no placement test"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Field pays 3 per town",
@@ -968,28 +959,27 @@
      "rule": "Hog stays",
      "change": "Goes home only if your last farmer leaves the field",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK",
-     "note": "nothing removes farmers yet"
+     "note": "happens with the wyrm and the towers"
     },
     {
      "rule": "Field adjacency of 7 new tiles",
      "change": "Whether the field across a road stub touches the town",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "known open in RULES-CHECKLIST.md; needs the real tiles"
+     "state": "in",
+     "test": "logic-test.js R5",
+     "source": "PHOTO",
+     "note": "settled with public pictures of the tiles: the field beside a road that ends at the gate touches the town"
     },
     {
      "rule": "With x2",
      "change": "The champion also lets you place a mason or hog",
      "kind": "combination",
-     "state": "part",
-     "test": "",
-     "source": "LIST",
-     "note": "built (mine = follower or champion); no test"
+     "state": "in",
+     "test": "exp-test.js",
+     "source": "LIST"
     }
    ]
   },
@@ -997,27 +987,27 @@
    "id": "x4",
    "name": "Crown and outlaw",
    "year": 2003,
-   "switch": "off by default",
+   "switch": "off by default (More players and boxes)",
    "items": [
     {
      "what": "Land tiles",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Crown tile and marker",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Outlaw tile and marker",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -1026,33 +1016,34 @@
      "rule": "Finished town",
      "change": "First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "LIST"
     },
     {
      "rule": "Finished road",
      "change": "Same for the outlaw and the longest road",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "LIST"
     },
     {
      "rule": "Final scoring",
      "change": "Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "LIST"
     },
     {
      "rule": "With x2",
      "change": "No extra for a basilica or tavern; the capital's city counts for the crown",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "x7-test.js",
+     "source": "BOOK",
+     "note": "no extra for basilica or tavern: in; the capital is not built yet"
     },
     {
      "rule": "With x17",
@@ -1252,56 +1243,63 @@
    "id": "x7",
    "name": "The wyrm and the lady",
    "year": 2005,
-   "switch": "off by default",
+   "switch": "off by default (More players and boxes)",
    "items": [
     {
      "what": "Land tiles",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 30,
+     "state": "in",
+     "source": "BOOK",
+     "note": "x7-test.js"
     },
     {
      "what": "of these: volcano",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "x7-test.js"
     },
     {
      "what": "of these: wyrm-moves",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "x7-test.js"
     },
     {
      "what": "of these: magic gate",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "x7-test.js"
     },
     {
      "what": "of these: lady",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "x7-test.js"
     },
     {
      "what": "Wyrm",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "x7-test.js"
     },
     {
      "what": "Sprite (guardian)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "x7-test.js"
     }
    ],
    "rules": [
@@ -1309,80 +1307,80 @@
      "rule": "Placing a follower",
      "change": "Not on a volcano tile; the wyrm moves onto that tile instead",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "A wyrm tile: after your figure, players in turn from you move the wyrm 1 orthogonal step, 6 steps in all, never back onto a tile visited in this move and never onto the sprite; it stops early if stuck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Followers stay until scoring",
      "change": "Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the capital's city",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Draw order",
      "change": "Wyrm tiles drawn before the first volcano are set aside and shuffled back once the wyrm is in",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Joined town",
      "change": "A lady tile joined to an occupied town may send home 1 knight of your choice; then you place or move no figure this turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Only the new tile takes a figure",
      "change": "A magic gate lets the follower go onto any earlier tile, unoccupied and unfinished",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Turn without placing",
      "change": "You may stand the sprite beside one of your followers instead",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Sprite",
      "change": "+1 at the start of your turn if still beside yours; +3 to you when that follower's feature is scored; its tile is closed to the wyrm",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Tile kinds",
      "change": "Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/geo-exp-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x3",
      "change": "Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x7-test.js",
      "source": "BOOK"
     },
     {

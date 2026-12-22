@@ -143,7 +143,7 @@ function soft(S, ti) {
     case 'colx': { let a = 0; for (const p of d.parts) { const c = won().filter(x => suit(x) === p.c).length; a += c <= p.n ? c / p.n : 0; } return a / d.parts.length * .9; }
     case 'pos': { const need = []; for (let i = 0; i < (d.first || 0); i++) need.push(i); if (d.last) need.push(S.ntr - 1); let n = 0; for (const i of need) if (i < S.tricks.length && S.tricks[i].w === o) n++; return Math.max(.3, n / need.length) * .9; }
     case 'run': { const w = []; S.tricks.forEach((k, i) => { if (k.w === o) w.push(i); }); return Math.min(1, W.longestRun(w) / d.n) * .8 + (d.m === 'no' || d.m === 'ex' ? .1 : 0); }
-    case 'ntr': case 'pred': { const n = d.k === 'pred' ? t.pn : d.n, w = W.tw(S)[o]; return Math.max(0, 1 - Math.abs(w - n) / Math.max(1, n)) * .8; }
+    case 'ntr': case 'pred': case 'clean': case 'blind': { const n = d.k === 'pred' ? t.pn : d.k === 'blind' ? S.tasks.reduce((a, x) => a + (x.owner === o ? TASKS[x.id].d[0] : 0), 0) : d.n, w = W.tw(S)[o]; return Math.max(0, 1 - Math.abs(w - n) / Math.max(1, n)) * .8; }
     case 'allcol': { const w = won(); let n = 0; for (let s = 0; s < 4; s++) if (w.some(x => suit(x) === s)) n++; return n / 4 * .9; }
     case 'onecol': { let b = 0; for (let s = 0; s < 4; s++) { let n = 0; for (let v = 0; v < 9; v++) if (W.wonBy(S, s * 9 + v) === o) n++; b = Math.max(b, n); } return b / 9 * .9; }
     case 'subx': { const n = won().filter(x => suit(x) === LAN).length; return Math.min(1, n / Math.max(1, d.n)) * .8; }
@@ -302,6 +302,13 @@ function chooseAssign(V, me, level, moves) {
   if (A.mode === 'vol') { const sc = rateAll(V, me, level); const forced = !find('no'); return forced || sc.mine >= .3 ? find('yes') : find('no'); }
   if (A.mode === 'hardfirst') { return takes.sort((a, b) => a.i - b.i)[0]; }
   if (!takes.length) return find('pass') || find('done') || moves[0];
+  // x1 16b: only numbers count. Aim for the tricks my hand can expect (Lanterns and high cards), less what I already hold.
+  if (V.mission.blind) {
+    const num = i => TASKS[V.tasks[i].id].d[0], mine = V.tasks.reduce((s, t, i) => s + (t.owner === act ? num(i) : 0), 0), P = V.players[act], cards = P.helper ? P.stacks.map(st => st[0]).filter(x => x >= 0) : P.hand;
+    const str = c => suit(c) === LAN ? 1 : val(c) === 9 ? .8 : val(c) === 8 ? .55 : val(c) === 7 ? .3 : .08, est = V.ntr * cards.reduce((s, c) => s + str(c), 0) / 12 * (P.helper ? 2 : 1);
+    const want = Math.max(0, Math.min(V.ntr, est)) - mine, best = takes.reduce((b, m) => Math.abs(num(m.i) - want) < Math.abs(num(b.i) - want) ? m : b, takes[0]);
+    return find('pass') && num(best.i) > want + 1 ? find('pass') : best;
+  }
   if (lv.noise && rng() < lv.noise * 2) return takes[Math.floor(rng() * takes.length)];
   // rate every job I may take
   let best = null, bs = -1e9; const rated = [];

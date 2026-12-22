@@ -99,10 +99,34 @@ var PAGES = [
   ['line', '<b>Eight more tiles</b> are a small box of their own: play them alone or mixed in.'],
   ['line', '<b>Tile auction:</b> one blue tile more than players lies open. Bid points for them, one at a time. Winners pay their bid at once. The last player picks one of two for nothing.'],
   ['line', 'Tap <b>Forum</b> in the game to read every tile and to use yours.']] },
+ { id: 'partners', title: 'Box: Partners, solo cards', size: [84, 112], blocks: [
+  ['row', function () { return card(D.SCHOLAR); }, 'Scholar', 'An eighth starting card. Do your last played card again, but not a Patron.'],
+  ['row', function () { return card(kind('dual')); }, 'Two in one', 'Magistrate, Contractor and Purveyor: choose one of the two roles.'],
+  ['row', god('rose'), 'Rose', 'The seventh patron: 2 points per region with 2 or more of your houses, up to 14.'],
+  ['line', 'The Potter lies in deck II. Four cards of decks I to IV give way to the new ones.']] },
+ { id: 'teams', title: 'Box: Partners, teams', blocks: [
+  ['step', '4 or 6 players in teams of two. Partners sit opposite and add up their points.'],
+  ['step', 'One plays a card. Then the partner does the <b>same action</b>, without a card.'],
+  ['step', 'Missing coins come from the partner. Goods and cards stay apart.'],
+  ['line', 'The second partner starts in a town of his choice, not next to the capital. An Envoy never copies the partner, nor the same card twice.'],
+  ['line', 'When a team ends the game, every other team has one more turn.']] },
+ { id: 'teams2', title: 'Teams: the cards', size: [84, 112], blocks: [
+  ['row', function () { return card(D.DUO); }, 'Quaestor', 'You and your partner buy 1 card each. It takes the place of the Patron.'],
+  ['row', function () { return card(kind('procon')); }, 'Warden', 'Buy 1 card at its printed price, never a Warden. Then your partner plays a card for himself.'],
+  ['row', function () { return card(D.COURIER); }, 'Courier', 'Look at your partner\'s hand and name a card. He plays any card, for you both. It scores for Eagle, Sickle and Rose.'],
+  ['line', 'Two-in-one cards: your partner uses the other role. Rose pays 1 point per region where you both have a house.']] },
  { id: 'mapsx', title: 'Maps of the boxes', blocks: [
-  ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23']]],
+  ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30']]],
   ['line', 'Pick a map under <b>Boxes and maps</b>. The start town of the map takes the place of Caput.'],
-  ['line', 'Without the Salt box, the salt cities of these two maps make tools (A), wine (B), cloth (C) or brick (D).']] },
+  ['line', '<b>Two Seas:</b> carts may cross the strait from Brundara to Apolona for 1 step, but never stop on it.'],
+  ['line', 'Without the Salt box, the salt cities of the Strait and Western Coast maps make tools (A), wine (B), cloth (C) or brick (D).']] },
+ { id: 'north', title: 'Maps: Misty Isle, River Forts', blocks: [
+  ['line', '<b>Misty Isle:</b> your cart starts in Londana, your ship in Itiona. New carts and ships start there too.'],
+  ['line', '<b>River Forts:</b> ships use the rivers. Any number of ships may share a river line.'],
+  ['line', 'Each ship gives your Builder <b>2 steps</b>. Any piece may use them.'],
+  ['line', 'Carts start in Basilara, ships in Kolonara. New pieces start in either town.'],
+  ['line', '10 forts each hold 1 good. Play a Herald with a cart beside a fort: take its good. One fort per Herald, and you need room for it.'],
+  ['line', 'The good may help pay for a new cart or ship. Nobody builds on a fort.']] },
  { id: 'extra', title: 'Extra rules you may switch on', blocks: [
   ['row', act('trib'), 'Early scoring', 'Your first Herald counts your points once. When everyone has done it, the best gets 2 coins, the second 1. The points then go back to zero.'],
   ['row', rIcon('coins'), 'Coins instead of goods', 'Nobody starts with goods. The start player has 25 coins, the next 26, and so on.'],

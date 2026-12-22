@@ -1,0 +1,17 @@
+{
+ "box": "x5",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Hand-painted gouache illustration for a glazed-tile mosaic workshop, jewel-bright glaze colours, warm kiln glow, matte texture, slightly wobbly dark ink outline, simple readable silhouette. No text, no letters, no numbers, no logos.",
+ "wired": true,
+ "cards": [
+  [
+   "exp-x5-kiln-rainbow",
+   "Hand-painted gouache illustration for a glazed-tile mosaic workshop, jewel-bright glaze colours, warm kiln glow, matte texture, slightly wobbly dark ink outline, simple readable silhouette. No text, no letters, no numbers, no logos. A round terracotta kiln dish seen straight from above, with a rim of five glaze colour segments. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x5-kiln-big",
+   "Hand-painted gouache illustration for a glazed-tile mosaic workshop, jewel-bright glaze colours, warm kiln glow, matte texture, slightly wobbly dark ink outline, simple readable silhouette. No text, no letters, no numbers, no logos. A large wide terracotta kiln dish with six shallow hollows and a heavy lid lying beside it, seen from above. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ]
+}

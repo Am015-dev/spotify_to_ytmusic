@@ -194,6 +194,10 @@ html.bf-wide .bf-ch{width:36px;height:36px}
 const BF={on:false,root:null,disp:null,gk:'',q:[],busy:false,fast:false,hide:new Set(),menu:false,peek:null,resHide:false,say:'',actor:-1,
   tw:360,th:300,cs:32,seen:{},fingerOn:false,adv:null,advK:'',idleT:null,lastWarn:0,anims:[],errs:[],tipT:null};
 function bfWanted(){try{const q=new URLSearchParams(location.search);if(q.has('bf'))return q.get('bf')!=='0'}catch(e){}return true}
+// painted expansion pictures (media/exp-*.webp) when the file is there, else the drawing
+const bfExp=n=>window.gxExp&&gxExp(n);
+function bfKilnPic(S,kk){const u=bfExp(S.ex.kilns==='gold'?'kiln-gold':'kiln-'+({keep:'walled',share:'shared',mix:'rainbow',big:'big'}[kk]));return u?`;background:url(${u}) center/cover`:''}
+function bfChip(c){const u=bfExp('chip-'+['blue','yellow','red','black','white'][c]);return u?`<svg viewBox="0 0 100 100" aria-hidden="true"><image href="${u}" width="100" height="100"/></svg>`:bfUse(c)}
 const bfUse=c=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#${c===SUN?'gzsun':'gz'+c}"/></svg>`;
 const chipCol=(hp,r,c)=>{const lc=lineColour(hp.lines[r]);return lc>=0?lc:WALLC(r,c)};
 const KMARK={keep:{t:'Walled kiln: the rest stays here',s:'<rect x="6" y="6" width="28" height="28" rx="1" fill="none" stroke="#fff1c8" stroke-width="3"/><path d="M6 14H34M6 22H34M14 6V14M26 14V22M20 22V34" fill="none" stroke="#fff1c8" stroke-width="3"/><circle cx="20" cy="18" r="2.2" fill="#fff1c8"/>'},
@@ -262,7 +266,10 @@ function bfTurn(t){BF.say=t;try{bfDraw()}catch(e){}}   // the instruction line a
 // one idea at a time, in two short lines at most, above the action (guided game only, each once)
 const BF_TIPS={nofit:'Red ✗ colours fit no rack.',slide:'Leftovers slid to the middle.',tiling:'Each full rack sends one tile to the wall!',chain:'Touching tiles score more!',
   floor:'Extra tiles break: minus points.',sun:'☀ is the start tile: −1 on your floor, but you go first next round.',bonus:'Full column +7 at the end!',
-  end:'A full wall row ends the game.',keep:'Unfinished racks wait for next round.'};
+     end:'A full wall row ends the game.',keep:'Unfinished racks wait for next round.',
+   b_keep:'Walled kiln: what you leave stays there.', b_share:'Sharing kiln: you send the rest left or right.', b_chip:'A ×2 chip doubles one tile. Once a game!', b_glassx2:'Tiles on ×2 spaces score double.', b_glassbonus:'Printed spaces take only their own colour.', b_extra:'The +1 kiln holds one tile more.', b_pull:'This gold kiln pulled tiles from its neighbours.', b_spare:'Take from the 0 kiln: next floor tile is free.', b_mix:'Mixed kiln: you get one of each colour.', b_big:'The big kiln opens last.'};
+// the one new extra-box tip to show now (glass side first, then the first kiln kind present with tiles and an unseen tip)
+function bfNewTip(){if(G.ex.glass){const k='b_glass'+G.ex.glass;return bfTipSeen(k)?null:k}if(!G.fk)return null;for(const w of ['keep','share','extra','pull','spare','mix','big']){const has=G.fk.some((k,i)=>k&&(w==='pull'?k.slice(0,4)==='pull':k===w)&&G.fac[i]&&G.fac[i].length);if(has&&!bfTipSeen('b_'+w))return 'b_'+w}return null}
 function bfTipSeen(k){try{return (localStorage.getItem('sgz_tips')||'').split(',').includes(k)}catch(e){return false}}
 function bfTipMark(k){try{const a=(localStorage.getItem('sgz_tips')||'').split(',').filter(Boolean);if(!a.includes(k)){a.push(k);localStorage.setItem('sgz_tips',a.join(','))}}catch(e){}}
 function bfTip(k,force){if(UI.tut)return;if(!force&&(!UI.coach||(typeof GXH!=='undefined'&&!GXH.enabled())||bfTipSeen(k)))return;if(BF.seen['tip_'+k])return;BF.seen['tip_'+k]=1;if(!force)bfTipMark(k);BF.tip=BF_TIPS[k];bfHintSet();
@@ -418,7 +425,7 @@ function bfTableHTML(S,hp,o){const R=bfRing(BF.tw,BF.th-24,S.fac.length);const t
   const nofit=new Set();if(can)for(let c=0;c<NC;c++){let ok=false;for(let r=0;r<5;r++)if(lineOk(G,hp,r,c))ok=true;if(!ok)nofit.add(c)}const nf=t=>nofit.has(t)?' nofit':'';
   let h=`<div class="bf-pool${cn(-1)&&S.ctr.length?' can':''}" data-bfsrc="-1" style="left:${R.cx-R.pw/2}px;top:${R.cy-R.ph/2}px;width:${R.pw}px;height:${R.ph}px"><span class="bf-pl" data-fa-skip>Middle</span></div>`;
   S.fac.forEach((a,i)=>{const K=R.K[i];const dx=R.cx-K.x,dy=R.cy-K.y,dl=Math.hypot(dx,dy)||1,kk=S.fk?S.fk[i]:null;if(kk==='gone')return;const shut=kk==='big'&&!tsG.some(s=>s.src===i);
-    h+=`<div class="bf-k${shT(i)?' can shto':cn(i)&&a.length&&!shut?' can':''}${a.length?'':' empty'}${can&&a.length&&a.every(t=>nofit.has(t))?' allno':''}${kk?' kx k-'+kk+(S.ex.kilns==='gold'?' k-gold':''):''}${shut?' shut':''}" data-bfsrc="${i}" style="left:${K.x-R.ks/2}px;top:${K.y-R.ks/2}px;width:${R.ks}px;height:${R.ks}px">`;
+    h+=`<div class="bf-k${shT(i)?' can shto':cn(i)&&a.length&&!shut?' can':''}${a.length?'':' empty'}${can&&a.length&&a.every(t=>nofit.has(t))?' allno':''}${kk?' kx k-'+kk+(S.ex.kilns==='gold'?' k-gold':''):''}${shut?' shut':''}" data-bfsrc="${i}" style="left:${K.x-R.ks/2}px;top:${K.y-R.ks/2}px;width:${R.ks}px;height:${R.ks}px${kk?bfKilnPic(S,kk):''}">`;
     a.forEach((t,k)=>{const key=`f${i}_${k}`;const tight=Math.max(ts,44)>ts*1.12,off=tight?R.ks/4:.56*ts;const x=(k%2?off:-off),y=(k<2?-off:off);let hs=Math.max(44,tight?R.ks/2:ts);let lx=R.ks/2+x-hs/2,ly=R.ks/2+y-hs/2,vz=ts;if(a.length>4){const gc=Math.ceil(Math.sqrt(a.length)),gp=R.ks*.76/gc,rr=Math.ceil(a.length/gc),ccx=R.ks/2-gc*gp/2+(k%gc)*gp+gp/2,ccy=R.ks/2-rr*gp/2+Math.floor(k/gc)*gp+gp/2;vz=gp*.92;hs=Math.max(30,vz);lx=ccx-hs/2;ly=ccy-hs/2}   // F1: always a 44px hit box (boxes may overlap on small kilns; bfClick takes the tile nearest the tap)   // small kilns: the four hit boxes are the kiln's quadrants, never overlapping (a 44px box on a 20px pitch covered its neighbours)
       const up=(sel&&sel.src===i&&(t===sel.c||(t===PRISM&&sel.j)))||(shm&&i===G.go.src&&t===shm[0].c);const nud=sel&&sel.src===i&&!up;
       h+=`<i class="bf-t${up?' up':''}${nud?' nud':''}${nf(t)}${isAdv(i,t)?' adv':''}${o.deal?' deal':''}${BF.hide.has(key)?' hid':''}" data-k="${key}" role="img" aria-label="${TNAME[t]}" style="left:${lx}px;top:${ly}px;width:${hs}px;height:${hs}px;--v:${vz}px;--nx:${dx/dl*ts*.3}px;--ny:${dy/dl*ts*.3}px;${o.deal?`animation-delay:${(i*4+k)*45}ms;`:''}">${bfUse(t)}</i>`});
@@ -429,7 +436,7 @@ function bfTableHTML(S,hp,o){const R=bfRing(BF.tw,BF.th-24,S.fac.length);const t
     items.forEach((it,j)=>{const x=gx+(j%b.c)*p,y=gy+Math.floor(j/b.c)*p;const key=it.k==='sun'?'sun':'c_'+it.k;const up=sel&&sel.src<0&&(it.t===SUN||it.t===sel.c||(it.t===PRISM&&sel.j));
       h+=`<i class="bf-t${up?' up':''}${it.t===SUN?' sun':nf(it.t)+(isAdv(-1,it.t)?' adv':'')}${BF.hide.has(key)?' hid':''}" data-k="${key}"${it.t===SUN?' title="Sun token"':` role="img" aria-label="${TNAME[it.t]}"`} style="left:${x+p/2-hz/2}px;top:${y+p/2-hz/2}px;width:${hz}px;height:${hz}px;--v:${p*.9}px">${bfUse(it.t)}</i>`});
     if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="left:${R.cx}px;bottom:4px;max-width:${Math.max(120,BF.tw-16)}px">☀ First taker: −1, leads next round</div>`}
-  if(S.chips)h+=`<div class="bf-chs" aria-label="Doubling chips left">${[0,1,2,3,4].map(c=>`<b class="bf-ch${S.chips.includes(c)?'':' off'}">${bfUse(c)}<i>×2</i></b>`).join('')}</div>`;
+  if(S.chips)h+=`<div class="bf-chs" aria-label="Doubling chips left">${[0,1,2,3,4].map(c=>`<b class="bf-ch${S.chips.includes(c)?'':' off'}">${bfChip(c)}<i>×2</i></b>`).join('')}</div>`;
   return h}
 function bfBoardHTML(S,p,hp){const pi=p.i,live=!BF.busy;const sel=live&&hp&&hp.i===pi&&G.phase==='offer'?UI.sel:null;const ok={};
   if(sel)for(const m of movesFor(sel)){try{ok[m.line]={m,X:phNow(m,pi)}}catch(e){ok[m.line]={m,X:null}}}
@@ -513,7 +520,8 @@ function bfGuide(hp){clearTimeout(BF.idleT);if(G&&G.go&&G.go.t==='share')hp=null
   if(hp&&!G.over&&(guided||BF.fingerOn))bfFinger(bfFingerTarget(hp));else bfFinger(null);
   if(hp&&!G.over&&!BF.fingerOn&&!guided)BF.idleT=setTimeout(()=>{if(!BF.busy&&me()){BF.fingerOn=true;bfDraw()}},UI.coach?9000:16000);
   if(hp&&G.phase==='offer'&&!G.over){try{if(!UI.tut&&phLast()&&BF.lastWarn!==G.round){BF.lastWarn=G.round;bfBanner('Last round!',rl('rounds',0)||lateEnd()&&G.round>=LASTR?'Then we count':rl('endcol',0)?'A wall column will be full':'A wall row will be full');bfTip('end',true)}}catch(e){}
-    if(G.markerIn==='ctr')bfTip('sun');else if(BF.seen.took&&BF.tbl&&BF.tbl.querySelector('.nofit'))bfTip('nofit')}}
+     const nt=bfNewTip();if(nt)bfTip(nt);else if(G.markerIn==='ctr')bfTip('sun');else if(BF.seen.took&&BF.tbl&&BF.tbl.querySelector('.nofit'))bfTip('nofit')}
+  if(hp&&G.phase==='wall'&&!G.over&&validMoves(hp.i).some(m=>m.x2))bfTip('b_chip')}
 // ---------- input: everything is a tap on the thing itself ----------
 // stray taps: the menu and the board pop-ups ignore a tap that is probably meant for the board. While a tile is picked the tap only puts it back;
 // right after a take, a rack tap or a tutorial bubble tap (0.9 s) it does nothing; in the guided game they stay shut (Skip tutorial is the way out)

@@ -29,11 +29,11 @@
 | Job cards: equal numbers of two colours | 3 | 3 | in: test: logic-test.js R111-206; group size from community tables | LIST |
 | Job cards: more of one colour than another | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
 | Dives in the logbook | 32 | 32 | in: test: logic-test.js R108; dive numbers from a mission sheet and a retailer text, which differ on dive 3 (3 or 4; we use 3) | BOOK |
-| Large reminder cards | 5 | 0 | part: drawn only in the reference drawer (ui5.js); no card goes to a diver when they signal; no test | BOOK |
+| Large reminder cards | 5 | 5 | in: test: rules-test.js reminder card; book-test.js | BOOK |
 | Sonar signal tokens | 5 | 5 | in: test: game/rules-test.js: ping: one per diver per dive | BOOK |
 | Distress flare token | 1 | 1 | in: test: logic-test.js R45-52 | BOOK |
 | Commander token | 1 | 1 | in: test: logic-test.js R11 (function; the drawn token itself is not tested) | BOOK |
-| Logbook (team, attempts, flare mark per dive) | 1 | 1 | part: attempts and flare are saved per dive (ui4.js, ui1.js); no test | BOOK |
+| Logbook (team, attempts, flare mark per dive) | 1 | 1 | in: test: book-test.js logbook | BOOK |
 | Rule book | 1 | 1 | ours: our own rules page and first-dive lessons, own words | BOOK |
 | Two-diver drone: double row, 7 face-up over 7 face-down | 14 | 14 | in: test: logic-test.js R15-16 | BOOK |
 
@@ -90,31 +90,31 @@
 | Prediction jobs: state the number before the first trick, openly or secretly |  | in | logic-test.js R43-44 |
 | Endless challenge after dive 32: difficulty 18, one higher after each win |  | in | logic-test.js R107 |
 | Player counts 2 to 5; no published solo mode |  | in | logic-test.js R5-7, 15 |
-| Only the last won trick may be looked at |  | part: built (ui4.js Last trick); no test |  |
-| Missions may be played out of order |  | part: every dive is pickable (ui5.js); no test |  |
-| Used job cards are reshuffled only when the job deck runs out |  | part: in engine.js drawTasks; no test |  |
+| Only the last won trick may be looked at |  | in | book-test.js last trick |
+| Missions may be played out of order |  | in | book-test.js dive picking |
+| Used job cards are reshuffled only when the job deck runs out |  | in | rules-test.js job deck |
 | A failure nobody could have avoided is not counted: swap jobs or deal again |  | part: only the named impossible Lantern deals and job pairs are free; every other failure counts |  |
 | No talk or hints about your cards outside the signals |  | ours: a table rule: computer divers use only public knowledge; people are on their honour |  |
 | Two divers: the players choose where the third member sits |  | ours: the drone has a fixed seat |  |
 | Two divers: flare passing and number of shared narcosis tokens |  | not public: rule book does not say; we swap between the two divers and use one token |  |
 
-### Stand-in Commander dives (2021, off by default): not started
+### Stand-in Commander dives (2021, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo sheet (one card) | 1 | 0 | missing | BOOK |
-| Extra dives, played between dives 16 and 17 or alone | 2 | 0 | missing | BOOK |
+| Promo sheet (one card) | 1 | 1 | in: as a switch and a rules page; test: book-test.js | BOOK |
+| Extra dives, played between dives 16 and 17 or alone | 2 | 2 | in: test: rules-test.js x1 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| The logbook has 32 dives | adds: two more dives sit between 16 and 17 (dive 16a and 16b); each may also be played on its own | missing |  |
-| The holder of Lantern 4 is the Commander | replaces: 16a only: the holder of Lantern 1 is the Commander; if that diver holds all four Lanterns, deal again | missing |  |
-| Dives are solved by job cards | replaces: 16a: no job cards; the Commander must win exactly 2 tricks, and those may hold no 7, 8 or 9 | missing |  |
-| A dive is over when it is won | adds: 16a: after a success play it again, now with exactly 3 tricks (same limit); the dive has these two stages | missing |  |
-| The overall difficulty is fixed by the dive | replaces: 16b: the difficulty total equals the number of tricks: 13 with 3 divers, 10 with 4, 8 with 5 | missing |  |
-| Job cards are read and done | replaces: 16b: jobs stay face down; only their difficulty number counts, the fronts are ignored | missing |  |
-| A diver wins when the jobs are met | replaces: 16b: each diver must win exactly as many tricks as the sum of the numbers on the cards they took (cards 2 and 4 = 6 tricks) | missing |  |
-| Jobs are taken Commander first, clockwise, with passing when allowed | exception: 16b: unchanged | missing |  |
-| Signalling, flare, set-up, player counts | exception: no change is printed on the sheet: normal rules | missing |  |
-| A diver with no job has no condition | exception: 16b: whether that diver must win no trick | not public: follows from the totals but is not printed |  |
-| Two divers use the 3-diver numbers | exception: two-diver difficulty total and the drone in these two dives | not public: sheet shows only 3, 4 and 5 divers; searched publisher sheet and web |  |
+| The logbook has 32 dives | adds: two more dives sit between 16 and 17 (dive 16a and 16b); each may also be played on its own | in | book-test.js logbook order |
+| The holder of Lantern 4 is the Commander | replaces: 16a only: the holder of Lantern 1 is the Commander; if that diver holds all four Lanterns, deal again | in | rules-test.js x1 16a Lantern 1 |
+| Dives are solved by job cards | replaces: 16a: no job cards; the Commander must win exactly 2 tricks, and those may hold no 7, 8 or 9 | in | rules-test.js x1 16a exactly 2 tricks |
+| A dive is over when it is won | adds: 16a: after a success play it again, now with exactly 3 tricks (same limit); the dive has these two stages | in | rules-test.js x1 16a then 3 |
+| The overall difficulty is fixed by the dive | replaces: 16b: the difficulty total equals the number of tricks: 13 with 3 divers, 10 with 4, 8 with 5 | in | rules-test.js x1 16b total |
+| Job cards are read and done | replaces: 16b: jobs stay face down; only their difficulty number counts, the fronts are ignored | in | rules-test.js x1 16b face down |
+| A diver wins when the jobs are met | replaces: 16b: each diver must win exactly as many tricks as the sum of the numbers on the cards they took (cards 2 and 4 = 6 tricks) | in | rules-test.js x1 16b sum |
+| Jobs are taken Commander first, clockwise, with passing when allowed | exception: 16b: unchanged | in | rules-test.js x1 16b passing |
+| Signalling, flare, set-up, player counts | exception: no change is printed on the sheet: normal rules | in | rules-test.js x1 signals and flare |
+| A diver with no job has no condition | exception: 16b: a diver with no job must win no trick | ours: follows from the totals but is not printed | rules-test.js x1 16b a diver with no job |
+| Two divers use the 3-diver numbers | exception: two divers: 13, the 3-diver numbers, the drone as third member; in 16a the drone never gets Lantern 1 | ours: sheet shows only 3, 4 and 5 divers | rules-test.js x1 16b total |

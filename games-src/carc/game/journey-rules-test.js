@@ -1,7 +1,7 @@
 // house rules and finer computer strength: full headless computer games; each rule must hold after every move
 // run: node games-src/carc/game/journey-rules-test.js   (prints PASS n of n; exit 1 on failure)
 const fs=require('fs'),vm=require('vm');const D=__dirname+'/src/';
-const src=['data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},TT,newGame,setSeed,sideToAct,performMove,aiMove,checkInvariants,UI,nextTile,lvOf,find};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},TT,newGame,setSeed,sideToAct,performMove,aiMove,checkInvariants,UI,nextTile,lvOf,find};';
 const EX={river:true,ic:true,tb:true,abb:true},GAMES=6,TILES=50;
 const R=[];const check=(name,cond,why)=>R.push({name,pass:!!cond,why:cond?'':(why||'')});
 // one full game between two computer seats; every move is checked

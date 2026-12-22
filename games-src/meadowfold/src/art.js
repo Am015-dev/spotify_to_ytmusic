@@ -69,6 +69,8 @@ var ART = (function () {
   // refuges: a blue ring under the stack (gold once finished) and the stack drawn alone
   function refRing(cx, cy, r, done) { return '<polygon class="refr' + (done ? ' done' : '') + '" points="' + hexPts(cx, cy, done ? r - 1 : r - 4) + '"/>'; }
   function pileIcon(st, f, big) { return defs(f) + (big ? terrain(st, 30, 34, 24, f, true) : terrain(st, 12, 16, 12, f, true)); }
-  var api = { refRing: refRing, pileIcon: pileIcon, cracks: cracks, pit: pit, SETS: SETS, setSkin: setSkin, badge: badge, C: C, NAME: NAME, defs: defs, hexPts: hexPts, terrain: terrain, topY: topY, token: token, animal: animal, cube: cube, mark: mark };
+  // the launch gift: a clear pawn instead of the wooden spirit block
+  function pawn(kind, cx, cy, r, f) { var w = r, P = function (x, y) { return n1(cx + x * w) + ',' + n1(cy + y * w); }; return '<g><path d="M' + P(-.46, .5) + ' Q' + P(-.46, .3) + ' ' + P(-.2, .2) + ' L' + P(-.12, -.05) + ' A' + n1(w * .44) + ',' + n1(w * .44) + ' 0 1 1 ' + P(.12, -.05) + ' L' + P(.2, .2) + ' Q' + P(.46, .3) + ' ' + P(.46, .5) + ' Z" fill="#cdb4f2" fill-opacity=".82" stroke="#6a4496" stroke-width="' + n1(w * .06) + '" stroke-linejoin="round"/><path d="M' + P(-.28, -.62) + ' Q' + P(-.1, -.82) + ' ' + P(.1, -.76) + '" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="' + n1(w * .08) + '" stroke-linecap="round"/>' + animal(kind, cx, cy - w * .43, w * .62, '#3a2560', f) + '</g>'; }
+  var api = { pawn: pawn, refRing: refRing, pileIcon: pileIcon, cracks: cracks, pit: pit, SETS: SETS, setSkin: setSkin, badge: badge, C: C, NAME: NAME, defs: defs, hexPts: hexPts, terrain: terrain, topY: topY, token: token, animal: animal, cube: cube, mark: mark };
   return api;
 })();

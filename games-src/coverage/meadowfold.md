@@ -86,19 +86,19 @@
 | Solo suns: +1 on side A; +2 without spirit, +1 group-type spirit, +0 count-type |  | in | rules-test.js: rulebook example = 7 suns; count-type spirit adds no sun |
 | 1 to 4 players |  | in | rules-test.js: gauntlet 1-4 players |
 
-### Launch gift set (promo) (2024, off by default): not started
+### Launch gift set (promo) (2024, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra spirit card: +2 per animal cube next to the spirit cube | 1 | 0 | missing: effect from one shop event page; confirm on a photo of the card | FORUM |
-| Habitat of that card | not public | 0 | not public: searched publisher site, web shops, event pages; the fan database refused the page | FORUM |
-| Clear spirit pawns that replace the spirit cubes (looks only) | 4 | 0 | missing | LIST |
+| Extra spirit card: +2 per animal cube next to the spirit cube | 1 | 1 | in: effect from one event page; not seen on a photo of the card | FORUM |
+| Habitat of that card | 1 | 1 | ours: no picture of the card found (publisher site, shops, event pages, two searches); ours: a field between two single leaves | FORUM |
+| Clear spirit pawns that replace the spirit cubes (looks only) | 4 | 4 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 10 spirit cards in the deal | adds: an 11th spirit card joins the spirit deal (2 dealt, 1 kept) | missing |  |
-| Spirit bonuses count landscapes | adds: this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each | missing |  |
-| Solo suns: spirit adds +1 or +0 | adds: not stated | not public: which value this card adds is on the card; searched the rule book of this box, the publisher page and web reviews |  |
+| 10 spirit cards in the deal | adds: an 11th spirit card joins the spirit deal (2 dealt, 1 kept) | in | boxes-test.js: gift: the 11th spirit is dealt with the other ten |
+| Spirit bonuses count landscapes | adds: this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each | in | boxes-test.js: gift spirit: 2 for each animal block on a hex next to it |
+| Solo suns: spirit adds +1 or +0 | adds: not stated | ours: the sun value stands on the card, which we have not seen; it counts pieces, not groups, so +0 like the other counting spirits | boxes-test.js: gift spirit, alone: no sun of its own |
 
 ### Second picture for one base card (promo) (2025, off by default): not started
 
@@ -127,7 +127,7 @@
 | A habitat may be turned in any direction, not mirrored | replaces: a habitat may now also be mirrored; the book says it changes nothing for the 32 base cards and matters for some new ones | in | boxes-test.js: each new card fits turned 6 ways and mirrored; the 42 base cards fit as before |
 | Habitats use one or two token colours | adds: new habitats can use three colours | in | boxes-test.js: 10 new animals, each with 3 colours and one home |
 | Turn, end, scoring, players | exception: no other change: same turn, end, scoring, 1-4 players | in | boxes-test.js: the box plays alone and with spirits, set-up otherwise unchanged; 40 games |
-| Mirroring with other modules | combination: the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included | missing |  |
+| Mirroring with other modules | combination: the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included | in | boxes-test.js: the 42 base cards mirrored fit as before; all boxes on sides A, B, C and D, 40 games each |
 
 ### Refuge tiles (module) (2026, off by default): incomplete
 
@@ -156,7 +156,7 @@
 | Unfinished tile at the end | adds: no points, no penalty | in | boxes-test.js: unfinished: no points, no penalty |
 | Habitats on a tile stack | adds: not stated | ours: not in the book; we read "no specific element of a landscape" as no habitat either, and as land on side B | boxes-test.js: our reading: the top of a refuge is no part of a habitat |
 | Pouch, end trigger, solo | adds: not stated | ours: not in the book; pouch, end and solo suns stay as in the base game | boxes-test.js: 40 games |
-| With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | part: echo cubes come with the echo box | boxes-test.js: refuges mix with spirits, any side and the other boxes |
+| With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | in | boxes-test.js: all boxes on sides A, B, C and D, 40 games each; an echo never goes on a refuge |
 
 ### New valleys, sides C and D (module) (2026, off by default): incomplete
 
@@ -180,7 +180,7 @@
 | Side D other landscapes | adds: all others score as on side A (river) | in | boxes-test.js: side D: river and mountains as on side A |
 | Solo suns on C and D | adds: not stated | ours: our reading: the book names a bonus for side A only, so C and D add none | boxes-test.js: solo on C and D: no side bonus |
 | Placing on dry spaces | adds: assume placing and habitats work as usual | in | boxes-test.js: side D: dry hexes take any token |
-| With the other modules | combination: any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B | missing |  |
+| With the other modules | combination: any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B | in | boxes-test.js: all boxes on sides A, B, C and D, 40 games each |
 
 ### Echo cards (module) (2026, off by default): incomplete
 
@@ -206,8 +206,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| One card with another picture, usable instead of the original | 1 | 0 | missing: art only | LIST |
-| Which base card it replaces | not public | 0 | not public: searched shop listings and the web | LIST |
+| One card with another picture, usable instead of the original | 1 | 0 | missing: art only; it is base spirit 39 (4 for each mountain of height 2 or 3), found on a database page | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

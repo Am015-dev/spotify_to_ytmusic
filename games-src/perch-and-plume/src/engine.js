@@ -62,6 +62,8 @@
     if (opts.goals) G.goals = opts.goals;
     opts.seats.forEach(function (s, i) {
       var p = { name: s.name, kind: s.kind || 'ai', lvl: s.lvl || 'normal', hand: [], food: food0(G), bonus: [], board: [[], [], []], pink: false, cubes: 0, ready: false, offer: null, cardsUsed: 0 };
+      if (s.skill != null) p.skill = s.skill;   // computer seats only: 0..3 (see ai.js skillLevel)
+      if (s.taste != null) p.taste = s.taste;   // computer seats only: a preference (see ai.js TASTE)
       if (p.kind === 'automa') { p.ready = true; p.auto = {}; }
       G.pl.push(p);
     });

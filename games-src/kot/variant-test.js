@@ -1,9 +1,9 @@
 // The two-monster variant, reactions a person picks, dice order when it matters; then full computer games with every mix of extras.
-// node variant-test.js [games]
+// node variant-test.js [games] [first]; all the boxes: box-games.js
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const pre = `var ANIM=0,AIDELAY=0,DEFN=4,DEFX='base',DEFEVO=false,YA=3,YB=0,MBT=8,DEFLV='normal',LVMIX=null,DEFEX=null,Y_=false;const SAVE='x';
 const FACES=['1','2','3','E','C','H'];const MONS=[0,1,2,3,4,5,6,7,8].map(i=>({n:'M'+i}));function render(){};function sfx(){};function snd(){};`;
-const Q = [], src = pre + ['data.js', 'engine.js', 'exp.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nfunction schedule(){};aiWait=()=>false;';
+const Q = [], src = pre + ['data.js', 'box-data.js', 'engine.js', 'exp.js', 'boxes.js', 'ai.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + '\nfunction schedule(){};aiWait=()=>false;';
 const ctx = vm.createContext({ console, setTimeout: f => { Q.push(f); return 0; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, localStorage: { setItem() {}, getItem() { return null; } }, document: { addEventListener() {}, getElementById: () => null }, window: {}, Math });
 vm.runInContext(src, ctx); const S = x => vm.runInContext(x, ctx);
 let pass = 0, fail = 0; const T = (n, ok, i) => { ok ? pass++ : fail++; if (!ok || process.env.V) console.log((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' ' + JSON.stringify(i))); };
