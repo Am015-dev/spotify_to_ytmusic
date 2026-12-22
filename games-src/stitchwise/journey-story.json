@@ -1,6 +1,7 @@
 {
-"cast":{"you":{"name":"You","c":"#23706b"},"nan":{"name":"Nan","c":"#7b4869"},"wren":{"name":"Aunt Wren","c":"#2f6f80"},"marden":{"name":"Marden","c":"#7a4a4a"},"tilly":{"name":"Tilly","c":"#a83a55"},"goose":{"name":"Duchess","c":"#6a5a48"},"poppy":{"name":"Dame Poppy","c":"#8a5a14"},"bram":{"name":"Bram Seam","c":"#74492f"},"hester":{"name":"Hester Pinwheel","c":"#a44a24"},"fernsby":{"name":"Granny Fernsby","c":"#58662c"},"wat":{"name":"Sleepy Wat","c":"#5c6b4a"},"odette":{"name":"Odette Loom","c":"#6e4d8a"},"lady":{"name":"Lady Mardella","c":"#9a3f6b"},"gavel":{"name":"Mr Gavel","c":"#3a4f78"},"posy":{"name":"Posy the post","c":"#a8452f"},"marguerite":{"name":"Marguerite Bodkin","c":"#a83a4a"},"ivo":{"name":"Captain Ivo","c":"#3f6188"},"knott":{"name":"Mrs Knott","c":"#4a5560"},"mum":{"name":"Marden's mother","c":"#7a4a4a"},"coral":{"name":"Coral Finn","c":"#1f6f78"},"tobias":{"name":"Tobias Quillon","c":"#35604c"},"luna":{"name":"Lady Luna","c":"#54507e"},"nip":{"name":"Nip","c":"#8a5a14"},"tuck":{"name":"Tuck","c":"#44725a"},"bess":{"name":"Mushroom Bess","c":"#8f4a2f"},"hem":{"name":"Brother Hem","c":"#6b5a4a"},"pleat":{"name":"Sir Pleat","c":"#3a4f78"},"baker":{"name":"The Royal Baker","c":"#8a5a14"},"mimi":{"name":"Mimi Mirror","c":"#6a4a86"},"plumb":{"name":"Judge Plumb","c":"#33464f"},"aurelia":{"name":"Queen Aurelia","c":"#7b3f78"}},
-"dolls":{"nan":["#e6d6e2","#f0c8a6","#f6f1e8","curls","#7b4869","sprig","#e8cfe0","glasses"],"wat":["#dfe6c6","#eec09a","#d8d2c4","beard","#8a9668","pane","#c9d2a8","cap"],"lady":["#ead9c0","#eec09a","#b9b2aa","mustache","#c0608c","sprig","#fbe3ee","flower"],"gavel":["#cfdfea","#c98f63","#2f2a2c","mustache","#3a4f78","pin","#aebfdc","feather"],"posy":["#f4d6da","#8a5a3e","#2e2024","bun","#b9473c","pin","#f6d9a8","scarf"],"knott":["#d5dde0","#f3cfae","#5a4a44","updo","#6f8290","pane","#dfe6ea","pearls"],"mum":["#ead9c0","#eec09a","#d8d2c8","bun","#7a4a4a","pin","#e5c9a0","flower"],"coral":["#cfe6e4","#b57c54","#c9653f","braids","#2f8a90","clam","#c9ece8","scarf"],"luna":["#dcdcec","#f3dcc8","#cfc8dc","long","#6f6a9c","stars","#f1e6c0","pearls"],"nip":["#f6e6b6","#f0c8a6","#c9653f","short","#cf9a30","ticking","#fdf0cc","scarf"],"tuck":["#d3e0d4","#f0c8a6","#c9653f","short","#44725a","ticking","#cfe6d4","scarf"],"bess":["#f1d6c4","#d9a273","#6b412a","curls","#b9563c","bigdots","#fbeede","glasses"],"hem":["#e6dccb","#b57c54","#5a4a3e","beard","#8a745a","","#d6c19a",""],"pleat":["#cfdfea","#f0c8a6","#8a5a34","mustache","#4a5f96","chevron","#e9d28c","feather"],"baker":["#f6e6b6","#8a5a3e","#2e2024","short","#f1e4c6","gingham","#d6707f","flower"],"mimi":["#e2d6e8","#f0c8a6","#7a4a2e","bob","#8a6aa8","dots","#f3ead0","pearls"],"plumb":["#d5dde0","#c98f63","#e8e2d8","updo","#45606c","argyle","#b9ccd2","glasses"]},
+"cast":{"you":"You","nan":"Nan","wren":"Aunt Wren","marden":"Marden","tilly":"Tilly","goose":"Duchess","poppy":"Dame Poppy","bram":"Bram Seam","hester":"Hester Pinwheel","fernsby":"Granny Fernsby","wat":"Sleepy Wat","odette":"Odette Loom","lady":"Lady Mardella","gavel":"Mr Gavel","posy":"Posy the post","marguerite":"Marguerite Bodkin","ivo":"Captain Ivo","knott":"Mrs Knott","mum":"Marden's mother","coral":"Coral Finn","tobias":"Tobias Quillon","luna":"Lady Luna","nip":"Nip","tuck":"Tuck","bess":"Mushroom Bess","hem":"Brother Hem","pleat":"Sir Pleat","baker":"The Royal Baker","mimi":"Mimi Mirror","plumb":"Judge Plumb","aurelia":"Queen Aurelia"},
+"dolls":{"nan":["","#f0c8a6","#f6f1e8","curls","#7b4869","sprig","#e8cfe0","glasses"],"wat":["","#eec09a","#d8d2c4","beard","#8a9668","pane","#c9d2a8","cap"],"lady":["","#eec09a","#b9b2aa","mustache","#c0608c","sprig","#fbe3ee","flower"],"gavel":["","#c98f63","#2f2a2c","mustache","#3a4f78","pin","#aebfdc","feather"],"posy":["","#8a5a3e","#2e2024","bun","#b9473c","pin","#f6d9a8","scarf"],"knott":["","#f3cfae","#5a4a44","updo","#6f8290","pane","#dfe6ea","pearls"],"mum":["","#eec09a","#d8d2c8","bun","#7a4a4a","pin","#e5c9a0","flower"],"coral":["","#b57c54","#c9653f","braids","#2f8a90","clam","#c9ece8","scarf"],"luna":["","#f3dcc8","#cfc8dc","long","#6f6a9c","stars","#f1e6c0","pearls"],"nip":["","#f0c8a6","#c9653f","short","#cf9a30","ticking","#fdf0cc","scarf"],"tuck":["","#f0c8a6","#c9653f","short","#44725a","ticking","#cfe6d4","scarf"],"bess":["","#d9a273","#6b412a","curls","#b9563c","bigdots","#fbeede","glasses"],"hem":["","#b57c54","#5a4a3e","beard","#8a745a","","#d6c19a",""],"pleat":["","#f0c8a6","#8a5a34","mustache","#4a5f96","chevron","#e9d28c","feather"],"baker":["","#8a5a3e","#2e2024","short","#f1e4c6","gingham","#d6707f","flower"],"mimi":["","#f0c8a6","#7a4a2e","bob","#8a6aa8","dots","#f3ead0","pearls"],"plumb":["","#c98f63","#e8e2d8","updo","#45606c","argyle","#b9ccd2","glasses"]},
+"bg":["green","hills","harbour","wood","hall"],
 "scenes":{
 "open":{"bg":"room","cast":"nan@21 you@66","lines":[
 "you: Nan, your famous quilt is only a frame! Where is the middle? | you!point",
@@ -18,7 +19,7 @@
 "tilly: The Grand Fair pays a thousand buttons for that quilt! I read it on a poster. | +tilly@78 tilly!cheer",
 "wren(oh): The Fair? Who at the Fair? | wren!jump",
 "tilly(sly): Answers are two buttons. | tilly>button"]},
-"r3":{"bg":"harbour","cast":"you@20 wren@42 tilly@64 goose@4","lines":[
+"r3":{"bg":"harbour","cast":"you@20 wren@42 tilly@64","lines":[
 "you(sad): They were friends. They made one quilt, and Nan cut it to bits.",
 "tilly: My Nan only cuts toast. | tilly!shrug",
 "you: Aunt Wren, you were there. Were you not? | you!point",
@@ -32,14 +33,14 @@
 "you: Somebody wept, somebody cut. That was not Nan. | you@34",
 "marden(oh): Then who? Who had a reason, and sharp scissors?",
 "wren: Shall we walk? It is getting dark. | wren!hide",
-"goose: Honk. | +goose@92 goose!flap"]},
+"goose: Honk. | -wren< +goose@92 goose!flap"]},
 "r5":{"bg":"hall","cast":"you@24 wren@6 marden@46","lines":[
-"wren(sad): Aurelia is my girl. She was nine, and quicker than any of us.",
-"wren: They gave our quilt the golden ribbon. It was to hang here, behind glass.",
-"marden: And the girl was to live here with it, and be a champion. | marden@52",
-"you: So you cut it. No quilt, no leaving. | you!nod",
-"wren(sad): She left anyway. She took one piece and slammed the door.",
-"you: Then we fetch the last six. You bring the basket. | you!cheer",
+"wren(sad): The small hand is Aurelia's. My girl. She was nine.",
+"marden(oh): Queen Aurelia? The one who never loses? | marden@52 marden!jump",
+"wren(sad): The morning after I cut it, she was gone. She took one piece and never wrote.",
+"you: But why did you cut it? | you!point",
+"wren: She has to hear that first. Not you, dear. | wren!shake",
+"you: Then we fetch the last six. Bring the basket! | you!cheer",
 "tilly: Hurry! I bet eleven buttons on us. | +tilly@84 tilly!wave"]},
 "end":{"bg":"garden","cast":"nan@16 you@38 wren@62 aurelia@84","lines":[
 "you: The quilt is whole again. It is all of us, at one table! | you!cheer",
@@ -53,43 +54,43 @@
 "goose: Honk. | -tilly +goose@84 goose!flap"]}
 },
 "stops":{
-"s01":{"cell":19,"bg":"green","foe":"poppy","cast":"you@20 wren@42 poppy@76","pre":"open","before":[
+"s01":{"cell":19,"foe":"poppy","pre":"open","before":[
 "poppy: Your Nan's quilt? I have a piece! It keeps my cake warm. | poppy>cake",
 "you: May I have it? | you@33 wren@9",
 "poppy: Only if you sit down and sew with me. That was on the note, you see. | poppy>letter"],
 "won":["poppy: Oh, lovely corners! It is yours.","poppy: Nan gave it to me for my honey cake. The other bakers cried. | poppy!laugh"],
 "close":"poppy: You won by a crumb! It is yours.","big":"poppy(oh): Goodness. I shall need more cake after that.",
 "lost":"poppy: I won? That never happens! Have some cake and try again. | poppy>cake"},
-"s02":{"cell":24,"bg":"green","foe":"tilly","cast":"you@18 wren@40 tilly@78","before":[
+"s02":{"cell":24,"foe":"tilly","before":[
 "tilly: Looking is one button. Asking is two. | tilly>button",
 "wren(flat): That is Tilly. She was born with a price on. | wren!shrug",
 "tilly(sly): I sew with buttons on every patch. They pay me while I walk. | tilly!hips"],
 "won":["tilly(sad): There goes my best piece. That is nine buttons of sadness.","tilly: Nan paid me with it for a goose. You had better take the goose. | +goose@56 goose!flap"],
 "close":"tilly(cross): One more button and it was mine! | tilly!jump","big":"tilly(oh): I must sit down. I cannot count that far.",
 "lost":"tilly(sly): Thank you for your buttons. Come back with more! | tilly>button"},
-"s03":{"cell":9,"bg":"green","foe":"marden","cast":"you@20 goose@40 marden@78","before":[
+"s03":{"cell":9,"foe":"marden","cast":"you@20 goose@40 marden@78","before":[
 "marden: Halt! This bridge is closed. By order of nobody you know. | marden>sign",
 "goose: Honk. | goose@58 goose!flap",
 "marden(cross): Marden fears no goose. Marden has a piece, and he will sew you for the bridge! | marden@86 marden!hips"],
 "won":["marden: Marden did not lose. Marden sat on a pin.","marden: He is off to the next piece! Which way is the next piece? | marden!shrug -marden<"],
 "close":"marden: Practically a draw. Marden calls it a draw. | marden!point","big":"marden(sad): Tell nobody. Marden will pay the goose to keep quiet.",
 "lost":"marden: Marden wins! He did not expect that. | marden!cheer"},
-"s04":{"cell":28,"bg":"green","foe":"bram","cast":"you@20 wren@42 bram@78","before":[
+"s04":{"cell":28,"foe":"bram","before":[
 "bram: Hm. | bram!nod",
 "wren: Bram mends shoes. He once said a whole sentence, at a wedding.",
-"you: Is there a leather patch on your doorstep, Mr Seam? | you@32 wren@9",
-"bram: Free. For the quick. | bram>leather"],
-"won":["bram: Hm! | bram!nod","wren(oh): Two words and a hm. He likes you! | wren!jump"],
+"you: Did you get a piece of the quilt, Mr Seam? | you@32 wren@9",
+"bram: Yes. Leather is free. For the quick. | bram>leather"],
+"won":["bram: Hm! | bram!nod","wren(oh): He never says hm to strangers. He likes you! | wren!jump"],
 "close":"bram: Close. | bram!nod","big":"bram(oh): Well! | bram!jump",
 "lost":"bram: No. | bram!shake"},
-"s05":{"cell":4,"bg":"green","foe":"hester","cast":"you@20 wren@42 hester@78","before":[
+"s05":{"cell":4,"foe":"hester","before":[
 "hester: Hold on to your hat! The wind is choosing the patches today. | hester!wave",
 "marden(oh): Marden is not stuck to this kite! He is testing it! | +marden@92 marden!cheer -marden<",
 "hester: He was quite light. Shall we sew before he comes back round? | hester!laugh"],
 "won":["hester: Whoosh, and gone! It is yours.","hester: It was for mending kites, I think. Nan never said. She only left a note. | hester>letter"],
 "close":"hester: What a gust at the end! It is yours.","big":"hester(oh): You blew me clean off the hill!",
 "lost":"hester: The wind was mine today. It turns, you know! | hester!wave"},
-"s06":{"cell":20,"bg":"green","foe":"fernsby","cast":"you@22 wren@6 fernsby@74","before":[
+"s06":{"cell":20,"foe":"fernsby","cast":"you@22 wren@6 fernsby@74","before":[
 "fernsby(cross): Forty years champion of this green. Nobody takes my piece. | fernsby!hips",
 "you: Why not give it back to Nan? | you@34",
 "fernsby(sad): Because then nobody would come and ask for it.",
@@ -97,42 +98,42 @@
 "won":["fernsby: Forty years, and I enjoyed that one most. Take it.","you: Come to tea at Nan's. Bring your own chair. | you!wave","fernsby(oh): Me? At her table? After what she did? | fernsby!shake"],
 "close":"fernsby: My eyes are bad. My sewing is not. Take it, you earned it.","big":"fernsby(oh): Forty years, and flattened by a child. Take it!",
 "lost":"fernsby: Still champion. You will have to visit me again, dear. | fernsby!laugh"},
-"s07":{"cell":6,"bg":"hills","foe":"wat","cast":"you@20 wren@42 wat@78","pre":"r2","before":[
+"s07":{"cell":6,"foe":"wat","pre":"r2","before":[
 "wat: Four hundred and one, four hundred and... | wat!sulk",
 "you(oh): He fell asleep in the middle of a sheep!",
 "wat(oh): Two! You want my piece? Sew, then. I take long naps and big patches. | wat!jump"],
 "won":["wat: Well done. Now where was I? One...","wat: Nan sent it so I could sleep. I did, too. Mostly here. | wat!sulk"],
 "close":"wat: I nearly had you. I nearly stayed awake.","big":"wat(oh): Did we start? | wat!jump",
 "lost":"wat: Did I win? I dreamed I won. | wat!shrug"},
-"s08":{"cell":7,"bg":"hills","foe":"odette","cast":"you@20 wren@42 odette@78","before":[
+"s08":{"cell":7,"foe":"odette","before":[
 "odette: Hush! A cloth has a voice. Yours says: soup stain. | odette!point",
 "wren: Odette. As jolly as ever. | wren!shrug",
 "odette: I sew no hole. Every empty square is a tear I must weep. | odette!bow"],
 "won":["odette(sad): It sang for me for twenty years.","odette: It came as a love letter. From whom, I never dared to ask. | odette!hug"],
 "close":"odette: By one thread! How beautiful. How annoying.","big":"odette(oh): I am undone. Seam by seam. | odette!fall",
 "lost":"odette: Your quilt has holes. I heard them whistle. | odette!shake"},
-"s09":{"cell":5,"bg":"hills","foe":"lady","cast":"you@20 goose@42 lady@78","before":[
+"s09":{"cell":5,"foe":"lady","cast":"you@20 goose@42 lady@78","before":[
 "lady: Good day! I am Lady Mardella. Marden is not here. | lady!bow",
 "you(flat): You have a moustache. | you!point",
 "lady(cross): All the best ladies do! One plays by manners here: ladies first. | lady!hips"],
 "won":["lady: Ladies do not lose. Ladies faint. | lady!fall","goose: Honk. | goose@62 goose!flap"],
 "close":"lady: So close! Marden would be... Marden who? | lady!jump","big":"lady(sad): Mardella will say she was robbed. By a goose.",
 "lost":"lady: Victory! Marden will hear of this. From himself! | lady!cheer"},
-"s10":{"cell":18,"bg":"hills","foe":"gavel","cast":"you@20 wren@40 gavel@80","before":[
+"s10":{"cell":18,"foe":"gavel","before":[
 "you(oh): Where is Duchess? | you!jump",
 "tilly(sad): I sold her. She was a very good price. | +tilly@60",
 "gavel: Going, going! One goose, one quilt piece. Everything costs a button more today. | gavel>button"],
-"won":["gavel(cross): Sold! To the child who can count.","tilly(sad): I bought her back with my own buttons. All of them. I feel sick. | +tilly@56 +goose@38"],
+"won":["gavel(cross): Sold! To the child who can count.","tilly(sad): I bought her back with my own buttons. All of them. I feel sick. | -wren +tilly@56 +goose@38"],
 "close":"gavel: Going, going... oh, bother. Gone.","big":"gavel(oh): Close the auction! Hide the furniture!",
 "lost":"gavel: Outbid, my friend! The goose stays in the shop. | gavel!laugh"},
-"s11":{"cell":11,"bg":"hills","foe":"posy","cast":"you@20 wren@42 posy@78","before":[
+"s11":{"cell":11,"foe":"posy","before":[
 "posy: Post! Quick, quick. I sew the way I run: short steps, no stops. | posy>letter",
 "you: Did you bring round the thirty pieces? | you@32 wren@9",
 "posy: Beat me and I might remember. | posy!wave"],
 "won":["posy: All thirty, in one night. Not from your Nan, though.","posy: Somebody knocked at midnight. Somebody with a basket. | posy!point","wren: Oh look, a butterfly. | ~wren wren!point"],
 "close":"posy: Beaten on the doorstep! Yes, I carried them. Not for your Nan, though.","big":"posy(oh): I never saw feet that fast! Yes, I carried them. Not for your Nan, though.",
 "lost":"posy: Too slow! Sorry, you were out when I called. | posy!wave"},
-"s12":{"cell":12,"bg":"hills","foe":"marguerite","cast":"you@24 wren@6 marguerite@74","before":[
+"s12":{"cell":12,"foe":"marguerite","cast":"you@24 wren@6 marguerite@74","before":[
 "marguerite(cross): You come from her? Then hear what your Nan did. | marguerite!hips",
 "marguerite: Thirty of us sewed that quilt. One piece each, one whole winter. | marguerite!stitch",
 "marguerite(sad): It won the golden ribbon. Next morning my piece lay on the step, cut out.",
@@ -140,21 +141,21 @@
 "won":["marguerite: Look at it, then. Poppy and Fernsby, laughing. That was our table.","you(oh): It is not a gift. She sent everybody their own piece back! | you!jump","marguerite(sad): Nobody has said good morning since. Everybody thought the others knew why."],
 "close":"marguerite: One stitch between us! Look at it, then. That was our table.","big":"marguerite(oh): You sew like her. Look at it, then. That was our table.",
 "lost":"marguerite: Not today. I have been cross for twenty years. I can wait. | marguerite!hips"},
-"s13":{"cell":10,"bg":"harbour","foe":"ivo","cast":"you@20 wren@42 ivo@78","pre":"r3","before":[
+"s13":{"cell":10,"foe":"ivo","pre":"r3","before":[
 "ivo: All hands! My boat has a hole, and your quilt is in it. | ivo!point",
 "you: You plugged a boat with it?",
 "ivo: Twenty years dry! The tide gives me a head start. Fair is for ferries. | ivo!cheer"],
 "won":["ivo: Well sewn, sailor! I sewed that lantern so they would all find home.","ivo(oh): Why are my feet wet? | ivo!jump"],
 "close":"ivo: A photo finish! What is a photo?","big":"ivo(sad): Man overboard. It is me.",
 "lost":"ivo: Swab the deck and try again! | ivo!point"},
-"s14":{"cell":25,"bg":"harbour","foe":"knott","cast":"you@20 tilly@42 knott@78","before":[
+"s14":{"cell":25,"foe":"knott","cast":"you@20 tilly@42 knott@78","before":[
 "knott: Form nine, form ten, and a form to ask for forms. | knott>letter",
 "tilly: I filled them all in. Under 'name' I wrote 'yes'. | tilly!cheer",
 "knott(cross): Then it goes by the rules. Every rule. There are more of them today. | knott!hips"],
 "won":["knott(sad): Everything seems to be in order. How dreadful.","knott: That ball of wool is mine. I sewed it myself, without a form. | knott!hide"],
 "close":"knott: Correct by one line. Stamp.","big":"knott(oh): There is no form for this!",
 "lost":"knott: Rejected. Kindly queue again. | knott!shake"},
-"s15":{"cell":23,"bg":"harbour","foe":"mum","cast":"you@18 marden@44 mum@76","before":[
+"s15":{"cell":23,"foe":"mum","cast":"you@18 marden@44 mum@76","before":[
 "mum: Mardy! You forgot your vest! | mum!wave",
 "marden(oh): Mother! Not in front of the enemy! | marden!hide",
 "mum: He speaks of that quilt every winter. Such a nice party it was.",
@@ -162,7 +163,7 @@
 "won":["mum: Oh, you are good. You must come to supper.","mum: He sewed right beside me, you know. He was so happy. | mum!hug marden!sulk"],
 "close":"mum: That was fun! Mardy never lets me get so close.","big":"mum: Mardy, look! That is how one does it. | mum!point",
 "lost":"mum: I let him win too, when he was small. Again, dear? | mum!laugh"},
-"s16":{"cell":22,"bg":"harbour","foe":"coral","cast":"you@20 wren@42 coral@78","before":[
+"s16":{"cell":22,"foe":"coral","before":[
 "coral: Fresh fish! Fresh gossip! The fish is cheaper. | coral!wave",
 "you: Then one gossip, please. | you@33 wren@9",
 "coral(sly): The Queen of the Grand Fair has a piece. Sleeps with it under her pillow! | coral!hide",
@@ -170,14 +171,14 @@
 "won":["coral: Fair catch! Mine is the plate with the herring.","coral: Your aunt looks pale. Is it the herring? | coral!point"],
 "close":"coral: It wriggled right off my hook!","big":"coral(oh): You emptied the whole sea!",
 "lost":"coral: That one got away, love. Cast again! | coral!laugh"},
-"s17":{"cell":1,"bg":"harbour","foe":"tobias","cast":"you@20 wren@42 tobias@78","before":[
+"s17":{"cell":1,"foe":"tobias","before":[
 "tobias: From my lighthouse I see everything. Except my slippers. | tobias!point",
 "you: Did you see Nan's house, that night? | you@33 wren@9",
 "tobias: I did. But the lamp goes round. You only see a little at a time. | tobias!stitch"],
 "won":["tobias: There. Take the star, it is mine.","tobias: Two shadows stood in that window. The one with the scissors was crying. | tobias!point","you(oh): Nan never cries. Not even at onions."],
 "close":"tobias: The light went out just as I was winning. Take the star.","big":"tobias(oh): You are brighter than my lamp. Take the star.",
 "lost":"tobias: You sailed past the harbour. The light comes round again. | tobias!wave"},
-"s18":{"cell":16,"bg":"harbour","foe":"marden","cast":"you@24 wren@6 marden@74","before":[
+"s18":{"cell":16,"foe":"marden","cast":"you@24 wren@6 marden@74","before":[
 "marden: No bridge. No kite. No Mardella. Today Marden is only Marden. | marden!bow",
 "you: You have your own piece. You had it all along. | you!point",
 "marden(sad): It is the only time Marden ever won. Because it was not only Marden.",
@@ -185,30 +186,30 @@
 "won":["marden: Take it. He is laughing in it. He never knew how to do that again.","you: Then come with us. We need somebody who knows the way.","marden(oh): Marden does not know the way! But he can walk in front. | marden!cheer"],
 "close":"marden: That was the best game of his life. Take it. He is laughing in it.","big":"marden(sad): No pin, no wind, no goose. You are simply better. Take it.",
 "lost":"marden: He won. Funny, it is no fun alone. Again? | marden!shrug"},
-"s19":{"cell":0,"bg":"wood","foe":"luna","cast":"you@20 marden@42 luna@78","pre":"r4","before":[
+"s19":{"cell":0,"foe":"luna","cast":"you@20 marden@42 luna@78","pre":"r4","before":[
 "luna: Mind my darlings. They only eat what you have not sewn yet. | *moths7 luna!hug",
 "marden(oh): They are eating Marden's trousers! | marden!jump",
 "luna: The torn squares stay torn, I fear. One learns to sew around things. | luna!shrug"],
 "won":["luna: Take the moon. They loved it very much. You can tell by the holes.","marden: Do not look at Marden from behind. | marden@8"],
 "close":"luna: They ate your lead, nearly to the last thread. Take the moon.","big":"luna(oh): Not one hole more than you had to. Take the moon.",
 "lost":"luna: Do not be sad. They say it was delicious. | luna!laugh"},
-"s20":{"cell":17,"bg":"wood","foe":"nip","cast":"you@20 marden@6 nip@62 tuck@84","before":[
+"s20":{"cell":17,"foe":"nip","cast":"you@20 marden@6 nip@62 tuck@84","before":[
 "nip: We are Nip... | nip!wave",
-"tuck: ...and Tuck, and we always finish... | tuck!wave",
+"tuck: ...and Tuck. We always finish... | tuck!wave",
 "nip: ...each other's patches. | nip!nod",
 "tuck: Two heads, one needle. Bad luck for you! | tuck!cheer"],
-"won":["nip: That was not... | nip!sulk","tuck: ...supposed to happen. We were five when we sewed this. | tuck!shrug"],
+"won":["nip: That was not... | nip!sulk","tuck: ...supposed to happen. We were very small when we sewed this. | tuck!shrug"],
 "close":"nip: We nearly had... | nip!jump","big":"nip(oh): Tuck, did you see... | nip!shake",
 "lost":"tuck: Two against one is only fair... to us! | tuck!laugh"},
-"s21":{"cell":26,"bg":"wood","foe":"bess","cast":"you@24 wren@6 bess@78","before":[
+"s21":{"cell":26,"foe":"bess","cast":"you@24 wren@6 bess@78","before":[
 "bess: Mushroom stew! Nobody has died of it lately. | bess>basket",
-"you: Aunt Wren, may we have your sandwiches instead? | you@32",
+"you: Aunt Wren, may we have what is in your basket? | you@32",
 "wren(cross): No! Those are for somebody. | wren!jump",
 "bess(sly): The basket bites, does it? Sew, then. Winner eats first. | bess!laugh"],
-"won":["bess: You win the bread basket. I sewed it hungry, so it is a big one.","you: Aunt Wren, who are they for? | you!point","wren(sad): Eat your mushrooms."],
+"won":["bess: You win the bread basket. I sewed it hungry, so it is a big one.","you: Who are they for? What are they? | you!point","wren(sad): Eat your mushrooms."],
 "close":"bess: One bite short! You win the bread basket.","big":"bess(oh): You even licked the plate! You win the bread basket.",
 "lost":"bess: More stew for me! Sit down, there is a second helping. | bess!cheer"},
-"s22":{"cell":21,"bg":"wood","foe":"hem","cast":"you@20 marden@42 hem@78","before":[
+"s22":{"cell":21,"foe":"hem","cast":"you@20 marden@42 hem@78","before":[
 "marden: Brother Hem has not spoken for eleven years. Marden could do that. | marden!hips",
 "hem: ... | hem!nod",
 "marden: Easy. No word. Not one. Did you hear that? Nothing! | marden!cheer",
@@ -216,7 +217,7 @@
 "won":["hem: ... | hem!bow","marden: He says you were lucky. Marden speaks fluent quiet. | marden!point"],
 "close":"hem(oh): ...! | hem!jump","big":"hem: Ouch. | hem!shake",
 "lost":"hem(sly): ... | hem!shrug"},
-"s23":{"cell":29,"bg":"wood","foe":"tilly","cast":"you@24 marden@6 tilly@76","before":[
+"s23":{"cell":29,"foe":"tilly","cast":"you@24 marden@6 tilly@76","before":[
 "tilly: The Queen pays well for news. So I sold her some. About you. | tilly>button",
 "you(sad): You told her we were coming? | you!shrug",
 "tilly(sad): She gave me a purse and a piece. Stop them, she said, and you live at the palace.",
@@ -224,7 +225,7 @@
 "won":["tilly(sad): Good. Take the piece. Take the purse too, it is heavy.","tilly: And Nan never bought a goose. I made that up. I made up most of it. | tilly!hide","you: You can live with us. Nan has a room and no prices. | you!hug"],
 "close":"tilly: I could have won. I think I did not want to. Take it.","big":"tilly: All those buttons, and they did not help! Take it.",
 "lost":"tilly(sad): I won. It is horrible. Please win next time. | tilly!sulk"},
-"s24":{"cell":14,"bg":"wood","foe":"wren","cast":"you@28 marden@6 wren@74","before":[
+"s24":{"cell":14,"foe":"wren","cast":"you@28 marden@6 wren@74","before":[
 "you: Twenty-three pieces, and the next is not on any doorstep. | you!shrug",
 "wren(sad): No. It is in my basket. | wren>basket",
 "you(oh): You had one? All this way? | you!jump",
@@ -232,21 +233,21 @@
 "won":["wren(sad): Your Nan never touched it. I cut the quilt. I did, that night.","you: Aunt Wren! Why? | you@40","wren(sad): Look at my piece. Somebody small holds my hand. She is on the last one."],
 "close":"wren: You sew like her. Like my girl. | wren!hug","big":"wren(oh): So that is what I taught you. Too much! | wren!laugh",
 "lost":"wren: Not yet. Perhaps I am glad. Ask me again. | wren!hide"},
-"s25":{"cell":2,"bg":"hall","foe":"pleat","cast":"you@20 wren@6 marden@38 pleat@78","pre":"r5","before":[
+"s25":{"cell":2,"foe":"pleat","cast":"you@20 wren@6 marden@38 pleat@78","pre":"r5","before":[
 "pleat: Stop! The Queen receives tidy people only. | pleat!point",
 "marden: Marden is tidy! | marden!fall",
 "pleat(flat): We count loose squares here. Yours will count double. | pleat!hips"],
 "won":["pleat: Not a crease in it. You may pass.","pleat: That roof is mine, by the way. Do tell them I still have the ladder. | pleat!hide"],
 "close":"pleat: I saw one wrinkle. I shall look away. You may pass.","big":"pleat(oh): I must iron myself. You may pass.",
 "lost":"pleat: Creased. Back of the line, please. | pleat!shake"},
-"s26":{"cell":8,"bg":"hall","foe":"baker","cast":"you@20 poppy@42 baker@78","before":[
+"s26":{"cell":8,"foe":"baker","cast":"you@20 poppy@42 baker@78","before":[
 "poppy: We heard there is a table to fill! Fernsby has brought her own chair. | poppy>cake",
 "baker(cross): That woman's honey cake! In my kitchen! | baker!jump",
 "baker: You sew against my oven. When the cake is done, so are you. | baker!hips"],
 "won":["baker(sad): Fine! And yes, her cake is better. I cried about it for years.","poppy: Then come and bake with me, you silly thing. | poppy!hug"],
 "close":"baker: Done to the minute! You win. And yes, her cake is better.","big":"baker(oh): Burnt to a crisp! And yes, her cake is better.",
 "lost":"baker: Ding! Time is up, and so are you. | baker!cheer"},
-"s27":{"cell":3,"bg":"hall","foe":"mimi","cast":"you@24 marden@6 mimi@76","before":[
+"s27":{"cell":3,"foe":"mimi","cast":"you@24 marden@6 mimi@76","before":[
 "you: Who are you? | you!point",
 "mimi: Who are you? | mimi!point",
 "marden(oh): There are two of you! Marden needs to sit down. | marden!sulk",
@@ -254,14 +255,14 @@
 "won":["mimi: Then you got better while we played. That is cheating. | mimi!sulk","mimi: Nobody ever asked who I am. I am the weathercock on the roof. I sewed it. | mimi!bow"],
 "close":"mimi: Equal, equal, equal... oh.","big":"mimi(oh): I cannot copy that! | mimi!jump",
 "lost":"mimi: You lost to yourself. It happens to everybody. | mimi!shrug"},
-"s28":{"cell":27,"bg":"hall","foe":"plumb","cast":"you@20 marguerite@42 plumb@78","before":[
+"s28":{"cell":27,"foe":"plumb","cast":"you@20 marguerite@42 plumb@78","before":[
 "plumb: I gave that quilt its ribbon. Then it came to me in one thirtieth. | plumb!stitch",
 "marguerite: And I told you all about it, Plumb. For twenty years. | marguerite!hips",
 "plumb: By post. Weekly. A big neat square is what I judge by, young person. | plumb!point"],
 "won":["plumb: Ten out of ten. I have waited so long to say that.","marguerite: I was wrong about your Nan. Do not tell anybody I said so. | marguerite!hide"],
 "close":"plumb: Nine and a half. The half is for nerves.","big":"plumb(oh): Eleven! I shall need a longer ruler.",
 "lost":"plumb: Four. And that is for the thread. | plumb!shake"},
-"s29":{"cell":13,"bg":"hall","foe":"marden","cast":"you@24 tilly@6 marden@74","before":[
+"s29":{"cell":13,"foe":"marden","cast":"you@24 tilly@6 marden@74","before":[
 "marden: The Queen offers Marden a golden ribbon. He only has to stop you. | marden>badge",
 "you(sad): And will you?",
 "marden: He will sew his very best. That is not the same thing. | marden!bow",
@@ -269,12 +270,14 @@
 "won":["marden: I lost. I! Did you hear that? I said I! | marden!cheer","tilly: He gave the ribbon back. It was worth forty buttons! I am so proud. | tilly!hug"],
 "close":"marden: One thread! And I lost it. I! Did you hear that? I said I! | marden!cheer","big":"marden: Flat as a pancake. And I am not even cross. I! Did you hear that? | marden!cheer",
 "lost":"marden: Marden won? Then he will play again, until you are through. | marden!nod"},
-"s30":{"cell":15,"bg":"hall","foe":"aurelia","post":"end","cast":"you@28 wren@6 aurelia@74","before":[
+"s30":{"cell":15,"foe":"aurelia","post":"end","cast":"you@28 wren@6 aurelia@74","before":[
 "aurelia: Twenty-nine pieces. You may leave them here, behind glass. | aurelia!point",
 "you: You have the last one. Is it under your pillow? | you!hips",
 "aurelia(oh): Who told you that?",
 "aurelia(cross): She cut us apart. Right through the hands! Sew, and we shall see who keeps it. | aurelia!hips"],
-"won":["aurelia(sad): There. I was nine, and I drew us holding hands.","wren(sad): I thought: no quilt, no leaving. It was a stupid thing to cut. | you> you@14 wren@48 wren>hands","aurelia: What is in the basket? | wren>basket wren!hide","wren: Egg sandwiches. I made them for you every year. | aurelia@66 wren!hug"],
+"won":["aurelia(sad): There. I was nine, and I drew us holding hands.","wren(sad): They wanted the quilt for this hall, and you with it. No quilt, I thought, no leaving. | you> you@14 wren@48 wren>hands",
+"aurelia(sad): I left because you cut it. | aurelia!shake",
+"aurelia: What is in the basket? | wren>basket wren!hide","wren: Egg sandwiches. I made them for you every year. | aurelia@66 wren!hug"],
 "close":"aurelia(sad): By one stitch. There. I was nine, and I drew us holding hands.","big":"aurelia(oh): Nobody beats me like that. There. I was nine, and I drew us holding hands.",
 "lost":"aurelia: I win. I always win. Then I go up and have supper alone. | aurelia!sulk"}
 }
