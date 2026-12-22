@@ -7,6 +7,7 @@ const EC = require('./core.js'), E = EC.E, D = EC.D; const N = +process.argv[2] 
 const BB = {}; let fullDeaths = 0, f1 = 0, boss = 0, beat = 0, stuck = 0; const died = {};
 function hasOp(c, k) { return E.eff(c).ops.some(o => o[0] === k || (o[0] === 'roll' && JSON.stringify(o).indexOf('"' + k + '"') >= 0)); }
 function pick(G, r) {
+  if (G.td.length || (G.b && (G.b.pk || G.b.dw))) { const w = E.validMoves(); return w[Math.floor(r() * w.length)]; }   // a choice is open: any legal answer
   const vm = E.validMoves(); const R = a => a[Math.floor(r() * a.length)];
   if (G.scr === 'battle' && process.env.CARELESS) {   // CARELESS=1: play a random playable card, end the turn only when none is left
     const plays = vm.filter(m => m.t === 'play'); if (plays.length) return R(plays);

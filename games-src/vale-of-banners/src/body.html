@@ -2,12 +2,10 @@
 <div class="gx-app">
 <header class="gx-bar">
   <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V3h12l-3 4 3 4H8" fill="#c0392b" stroke="#f4ecd8" stroke-width="1.4"/></svg><span class="tt">Vale of Banners</span></h1>
-  <span id="barstat"></span>
   <span class="gx-sp"></span>
-  <button class="gx-ibtn" id="barchips" type="button" data-gx="scored" aria-expanded="false" aria-label="Scores and players"></button>
-  <button class="gx-ibtn" id="hintT" type="button" aria-pressed="false" aria-label="Hints: show move previews, best picks and turn ratings"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>
-  <button class="gx-ibtn gxh-bulb" id="bulbbtn" data-help type="button" aria-label="What should I do?"></button>
-  <button class="gx-ibtn" data-gx="rulesd" aria-expanded="false" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/></svg></button>
+  <button class="gx-ibtn" id="barchips" type="button" data-gx="scored" aria-expanded="false" aria-label="Scores and plan"></button>
+  <button class="gx-ibtn gxh-bulb" id="bulbbtn" data-help type="button" aria-label="Hint: suggest a move"></button>
+  <button class="gx-ibtn" data-gx="rulesd" aria-expanded="false" aria-label="Rules"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/></svg></button>
   <button class="gx-ibtn" data-gx="setd" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <div class="gx-main">
@@ -16,17 +14,17 @@
     <div id="mk" role="group" aria-label="Market stalls"></div>
     <div id="es" role="group" aria-label="Your estate"></div>
   </div></main>
-  <aside class="gx-dock" id="dock" aria-label="What to do now">
-    <div class="gx-dock-head"><span class="gx-grab" data-gx="sheet"></span><span class="gx-dt" id="docktitle">Your turn</span><button class="gx-ibtn" data-gx="dock" aria-label="Hide panel">&#8677;</button></div>
+  <aside class="gx-dock" id="dock" aria-label="Your dice and storage">
+    <div id="docktitle" class="gchips"></div>
     <div class="gx-dock-body" id="dockbody">
-      <div id="mat"><div id="store" aria-label="Storage"></div><div id="goods" aria-label="Goods"></div></div>
+      <div id="dicerow" role="group" aria-label="Dice"></div>
       <div id="prompt" aria-live="polite"></div>
-      <div id="tray"><div id="dicerow" aria-label="Dice"></div><div id="resrow"></div></div>
+      <div id="mat"><div id="store" role="group" aria-label="Storage"></div><div id="goods" role="group" aria-label="Crates"></div></div>
+      <div id="resrow" role="group" aria-label="Silver and workers"></div>
       <div id="acts"></div>
-      <div id="lastev" hidden></div>
     </div>
   </aside>
-  <button class="gx-ibtn gx-reopen" data-gx="dock">&#9776; Panel</button>
+  <aside id="side" aria-label="The rival and your plan"></aside>
 </div>
 </div>
 <div id="start" class="ov" data-art="bg-title"></div>
@@ -46,10 +44,11 @@
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="ai.js"></script>
+<script src="plan.js"></script>
 <script src="art.js"></script>
 <script src="story.js"></script>
 <script src="feel.js"></script>
-<script src="phone.js"></script>
+<script src="first.js"></script>
 <script src="ui.js"></script>
 <script src="gx-scenario-tutor.js"></script>
 <script src="lessons.js"></script>

@@ -29,17 +29,18 @@ const SETVP=[0,1,3,7,13,21,30,40,50,60];
 // turn-order track: cost per spot; several spots may share a cost ("stack" spots: a later bidder goes first)
 const BIDTRACK_STD=[18,12,8,5,3,1,0,0,0];const BIDTRACK_5=[18,12,8,5,5,3,3,1,1,0,0,0];
 const CAMELS={2:11,3:8,4:8,5:8};
-// items (Artisans): 9 precious + 9 magic. The split per kind is an assumption (see rules-notes).
+// items (Artisans): 11 precious (6 of 5, 3 of 7, 2 of 9 points) + one of each of the 7 magic items, as published.
 const ITEMS={
-  gem5:{n:'Silver Bangle',kind:'precious',vp:5,cp:3,x:'Worth 5 points at the end.'},
+  gem5:{n:'Silver Bangle',kind:'precious',vp:5,cp:6,x:'Worth 5 points at the end.'},
   gem7:{n:'Jade Casket',kind:'precious',vp:7,cp:3,x:'Worth 7 points at the end.'},
-  gem9:{n:'Sun Diadem',kind:'precious',vp:9,cp:3,x:'Worth 9 points at the end.'},
-  carpet:{n:'Wind Rug',kind:'magic',cp:2,x:'Your last person may land on any tile of its colour.'},
-  lamp:{n:'Brass Lamp',kind:'magic',cp:2,x:'Take one face-up djinn for free.'},
-  flute:{n:'Reed Pipe',kind:'magic',cp:2,x:'Before your move, bring up to 5 people from neighbouring tiles onto one tile.'},
-  scimitar:{n:'Ember Blade',kind:'magic',cp:1,x:'Remove any 2 people from the board; you claim tiles this empties.'},
-  talisman:{n:'Storm Charm',kind:'magic',cp:1,x:'Move one of your camels to an empty tile.'},
-  horn:{n:'Plenty Horn',kind:'magic',cp:1,x:'Replace the market row with 9 new goods.'}};
+  gem9:{n:'Sun Diadem',kind:'precious',vp:9,cp:2,x:'Worth 9 points at the end.'},
+  carpet:{n:'Wind Rug',kind:'magic',cp:1,x:'Your last person may land on any tile where its colour stands.'},
+  lamp:{n:'Brass Lamp',kind:'magic',cp:1,x:'Take a face-up djinn for free, or the top one of the deck.'},
+  flute:{n:'Reed Pipe',kind:'magic',cp:1,x:'Before your move, bring up to 5 people from neighbouring tiles onto one tile.'},
+  scimitar:{n:'Ember Blade',kind:'magic',cp:1,x:'Remove 2 people from one tile. You claim it if that empties it.'},
+  talisman:{n:'Storm Charm',kind:'magic',cp:1,x:'Move one of your camels to any tile without a camel.'},
+  horn:{n:'Plenty Horn',kind:'magic',cp:1,x:'Fill the market row to 9 goods, then put them in the order you like.'},
+  ring:{n:'Dawn Ring',kind:'magic',cp:1,x:'Take any one item back from the used and thrown-away items.'}};
 // thieves (one per colour)
 const THIEVES={
   assassin:{n:'Red Cutpurse',x:'Each rival lifts one of their camels off a tile; you claim one of those tiles.'},

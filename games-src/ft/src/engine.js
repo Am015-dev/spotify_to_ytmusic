@@ -106,11 +106,13 @@ function finishMove(e,c){const t=G.board[e];const p=P(G.cur);const n=t.m.filter(
   if(['small','large','exchange'].includes(t.k))trig('market',p.i)}
 // taking control: a camel (or, with Crafters, the tent)
 function claimTile(p,e,how){const t=G.board[e];if(t.camel!=null||t.tent!=null)return;
-  if(how==='auto'&&p.tent&&p.human&&!UI.sim){ask(p.i,`Claim ${tileName(t)} with a camel or your tent?`,[{l:'A camel',h:'claim',d:{p:p.i,e,how:'camel'}},{l:'The tent: 1 more per red tile around',h:'claim',d:{p:p.i,e,how:'tent'}}],{kind:'claim'});return}
+  if(how==='auto'&&p.tent&&p.camels>0&&p.human&&!UI.sim){ask(p.i,`Claim ${tileName(t)} with a camel or your tent?`,[{l:'A camel',h:'claim',d:{p:p.i,e,how:'camel'}},{l:'The tent: 1 more per red tile around',h:'claim',d:{p:p.i,e,how:'tent'}}],{kind:'claim'});return}
   if(how==='auto'&&p.tent&&(!p.human||UI.sim)&&aiWantsTent(p,e))how='tent';
-  if(how==='tent'&&p.tent){p.tent=0;t.tent=p.i;lg(`${p.nm} pitches the tent on ${tileName(t)}.`,'good');fx('camel',e,p.i,'tent');return}
-  if(p.camels<=0){lg(`${p.nm} has no camels left to claim ${tileName(t)}.`);return}t.camel=p.i;p.camels--;lg(`${p.nm} claims ${tileName(t)}.`,'good');fx('camel',e,p.i,'camel');
-  if(p.camels===0&&!G.endTrig){G.endTrig=true;lg(`${p.nm} placed the last camel. The round finishes, then the game ends.`,'big')}}
+  if(how==='tent'&&p.tent){p.tent=0;t.tent=p.i;lg(`${p.nm} pitches the tent on ${tileName(t)}.`,'good');fx('camel',e,p.i,'tent');return lastCamel(p)}
+  if(p.camels<=0&&p.tent)return claimTile(p,e,'tent');
+  if(p.camels<=0){lg(`${p.nm} has no camels left to claim ${tileName(t)}.`);return}t.camel=p.i;p.camels--;lg(`${p.nm} claims ${tileName(t)}.`,'good');fx('camel',e,p.i,'camel');lastCamel(p)}
+// with the Crafters the tent counts as a camel: all camels AND the tent must stand to end the game
+function lastCamel(p){if(p.camels===0&&!p.tent&&!G.endTrig){G.endTrig=true;lg(`${p.nm} placed the last camel. The round finishes, then the game ends.`,'big')}}
 QH.claim=d=>claimTile(P(d.p),d.e,d.how);
 function owner(t){return t.camel!=null?t.camel:t.tent!=null?t.tent:null}
 // ---------- tribe actions ----------
@@ -136,7 +138,7 @@ function gainCard(p,r,quiet){if(r==null)return;if(r==='fakir')p.fk++;else p.res.
 function killOne(p,k,c){G.stats.kills++;const sirra=hasDj(p,'sirra');
   if(k.pl!=null){const q=P(k.pl);if(c==='vizier')q.vz--;else if(c==='elder')q.el--;else q.art--;lg(`${p.nm}'s Shadow takes one of ${q.nm}'s ${MPLUR[c]}.`,'bad');fx('kill');}
   else{const t=G.board[k.tile];t.m.splice(t.m.indexOf(c),1);lg(`${p.nm}'s Shadow takes a ${MNAME[c]} from ${tileName(t)}.`,'bad');fx('kill',k.tile);if(!t.m.length&&t.camel==null&&t.tent==null)claimTile(p,k.tile,'camel')}
-  if(sirra){if(c==='merchant'&&G.rdeck.length){gainCard(p,G.rdeck.shift());G.bag.push(c)}else if(c==='builder'&&k.tile!=null){const blues=AROUND(k.tile).filter(i=>G.board[i].blue&&!G.board[i].block).length;p.coins+=blues;lg(`${p.nm} pockets ${blues} coins from the fallen Mason (Sirra).`,'good');G.bag.push(c)}
+  if(sirra){const from=G.ex.artisans?G.market:G.rdeck;if(c==='merchant'&&from.length){gainCard(p,from.shift());G.bag.push(c)}else if(c==='builder'&&k.tile!=null){const blues=AROUND(k.tile).filter(i=>G.board[i].blue&&!G.board[i].block).length;p.coins+=blues;lg(`${p.nm} pockets ${blues} coins from the fallen Mason (Sirra).`,'good');G.bag.push(c)}
     else if(c==='vizier'){p.vz++;lg(`${p.nm} keeps the Advisor (Sirra).`,'good')}else if(c==='elder'){p.el++;lg(`${p.nm} keeps the Sage (Sirra).`,'good')}else if(c==='artisan'){p.art++;if(G.items.length)p.items.push(G.items.shift());lg(`${p.nm} keeps the Crafter and draws an item (Sirra).`,'good')}else G.bag.push(c)}
   else G.bag.push(c);trig('kill',p.i)}
 // ---------- tile actions ----------
@@ -170,23 +172,30 @@ function doSell(m){const p=P(G.cur);for(const k of m.kinds)p.res.splice(p.res.in
 function itemMoves(p){const o=[];if(p.itemUsed||!p.items.length)return o;const kinds=new Set(p.items);
   for(const k of kinds){switch(k){
     case 'carpet':if(G.step==='move'&&!G.turnFx.carpet)o.push({act:'item',k});break;
-    case 'lamp':if(G.djRow.length)for(const d of G.djRow)o.push({act:'item',k,dj:d});break;
+    case 'lamp':for(const d of G.djRow)o.push({act:'item',k,dj:d});if(G.djDeck.length)o.push({act:'item',k,dj:'deck'});break;
+    case 'ring':if(G.itemDisc.length)o.push({act:'item',k});break;
     case 'flute':if(G.step==='move'&&!G.move)for(const t of G.board)if(!t.block&&nbr(t.i).some(j=>G.board[j].m.length))o.push({act:'item',k,t:t.i});break;
     case 'scimitar':if(G.board.some(t=>t.m.length))o.push({act:'item',k});break;
-    case 'talisman':{const mine=G.board.filter(t=>t.camel===p.i);const em=G.board.filter(emptyTile);if(mine.length&&em.length)for(const a of mine)for(const b of em)o.push({act:'item',k,from:a.i,to:b.i});break}
+    case 'talisman':{const mine=G.board.filter(t=>owner(t)===p.i);const em=G.board.filter(t=>!t.block&&owner(t)==null);if(mine.length&&em.length)for(const a of mine)for(const b of em)o.push({act:'item',k,from:a.i,to:b.i});break}
     case 'horn':o.push({act:'item',k});break}}return o}
-function useItem(p,m){p.items.splice(p.items.indexOf(m.k),1);G.itemDisc.push(m.k);p.itemUsed=1;const I=ITEMS[m.k];lg(`${p.nm} uses the ${I.n}.`,'step');fx('item',m.k);
+function useItem(p,m){p.items.splice(p.items.indexOf(m.k),1);const was=G.itemDisc.slice();G.itemDisc.push(m.k);p.itemUsed=1;const I=ITEMS[m.k];lg(`${p.nm} uses the ${I.n}.`,'step');fx('item',m.k);
   switch(m.k){
   case 'carpet':G.turnFx.carpet=1;break;
-  case 'lamp':G.djRow.splice(G.djRow.indexOf(m.dj),1);gainDjinn(p,m.dj);break;
+  case 'lamp':gainDjinn(p,m.dj==='deck'?G.djDeck.shift():G.djRow.splice(G.djRow.indexOf(m.dj),1)[0]);break;
+  case 'ring':ask(p.i,'Dawn Ring: take one item back',[...new Set(was)].map(k=>({l:`${ITEMS[k].n}: ${ITEMS[k].x}`,h:'ring',d:{p:p.i,k}})),{kind:'item'});break;
   case 'flute':fluteStep(p,m.t,5);break;
   case 'scimitar':scimStep(p,2);break;
-  case 'talisman':{const a=G.board[m.from],b=G.board[m.to];a.camel=null;b.camel=p.i;lg(`${p.nm}'s camel wanders to ${tileName(b)}.`);break}
-  case 'horn':G.rdisc.push(...G.market);G.market=[];refillMarket();lg('A fresh market row is laid out.');break}}
+  case 'talisman':{const a=G.board[m.from],b=G.board[m.to];if(a.camel===p.i){a.camel=null;b.camel=p.i}else{a.tent=null;b.tent=p.i}lg(`${p.nm}'s camel wanders to ${tileName(b)}.`);break}
+  case 'horn':refillMarket();lg('The market row is full again.');hornStep(p,0);break}}
+QH.ring=d=>{G.itemDisc.splice(G.itemDisc.indexOf(d.k),1);P(d.p).items.push(d.k);lg(`${P(d.p).nm} takes the ${ITEMS[d.k].n} back.`,'good')};
+// the row in the order you like: name the good for place 1, 2, 3 ... until you leave the rest
+function hornStep(p,at){const rest=[...new Set(G.market.slice(at))];if(rest.length<2)return;ask(p.i,`Plenty Horn: which good for place ${at+1}?`,[{l:'Leave the rest as it lies',h:'noop'}].concat(rest.map(r=>({l:RNAME[r],h:'horn',d:{p:p.i,at,r}}))),{kind:'horn'})}
+QH.horn=d=>{const j=G.market.indexOf(d.r,d.at);G.market.splice(d.at,0,G.market.splice(j,1)[0]);hornStep(P(d.p),d.at+1)};
 function fluteStep(p,t,left){const opts=[];for(const j of nbr(t))for(const c of new Set(G.board[j].m))opts.push({l:`${MNAME[c]} from ${tileName(G.board[j])}`,h:'flute',d:{p:p.i,t,j,c,left}});if(!opts.length||!left)return;opts.unshift({l:'Done',h:'noop'});ask(p.i,`Reed Pipe: bring a meeple onto ${tileName(G.board[t])} (${left} left)`,opts,{kind:'flute'})}
 QH.flute=d=>{const s=G.board[d.j];s.m.splice(s.m.indexOf(d.c),1);G.board[d.t].m.push(d.c);if(!s.m.length&&s.camel==null&&s.tent==null){}fluteStep(P(d.p),d.t,d.left-1)};QH.noop=()=>{};
-function scimStep(p,left){if(!left)return;const opts=[];for(const t of G.board)for(const c of new Set(t.m))opts.push({l:`${MNAME[c]} on ${tileName(t)}`,h:'scim',d:{p:p.i,tile:t.i,c,left}});if(!opts.length)return;ask(p.i,`Ember Blade: remove a meeple (${left} left)`,opts,{kind:'kill'})}
-QH.scim=d=>{const p=P(d.p);killOne(p,{tile:d.tile},d.c);scimStep(p,d.left-1)};
+// both people leave the SAME tile; this is not a Shadow, so no djinn that watches Shadows pays
+function scimStep(p,left,at){if(!left)return;const opts=[];for(const t of G.board)if(at==null||t.i===at)for(const c of new Set(t.m))opts.push({l:`${MNAME[c]} on ${tileName(t)}`,h:'scim',d:{p:p.i,tile:t.i,c,left}});if(!opts.length)return;ask(p.i,at==null?'Ember Blade: remove 2 people from one tile':'Ember Blade: and the second one from this tile',opts,{kind:'kill'})}
+QH.scim=d=>{const p=P(d.p),t=G.board[d.tile];t.m.splice(t.m.indexOf(d.c),1);G.bag.push(d.c);lg(`${p.nm}'s blade sends a ${MNAME[d.c]} away from ${tileName(t)}.`,'bad');fx('kill',d.tile);if(t.m.length)return scimStep(p,d.left-1,d.tile);if(t.camel==null&&t.tent==null)claimTile(p,d.tile,'auto')};
 function thiefMoves(p){if(!G.act||G.act.tribeDone)return[];return p.thieves.filter(t=>t.k===G.act.color&&t.turn!==G.turn&&!G.turnFx.thief).map(t=>({act:'thief',k:t.k}))}
 function useThief(p,m){p.thieves.splice(p.thieves.findIndex(t=>t.k===m.k),1);G.turnFx.thief=1;lg(`${p.nm} sends the ${THIEVES[m.k].n} out!`,'big');fx('thief');const pool=[];
   for(const q of G.pl){if(q.i===p.i||hasDj(q,'hafiz'))continue;const give=thiefGive(q,m.k);if(give.length)pool.push(...give)}

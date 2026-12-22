@@ -31,12 +31,10 @@
   var TL = { tower: { t: 'bld', k: 'tower' }, hall: { t: 'bld', k: 'hall' }, inn: { t: 'bld', k: 'inn' }, mint: { t: 'bld', k: 'mint' }, mine: { t: 'mine' }, ship: { t: 'ship' }, keep: { t: 'castle' },
     sheep2: { t: 'pas', k: 'sheep', n: 2 }, sheep3: { t: 'pas', k: 'sheep', n: 3 }, goat3: { t: 'pas', k: 'goat', n: 3 } };
   var tile = function (n) { var x = JSON.parse(JSON.stringify(TL[n])); x.id = 'ls' + (++L.uid); return x; };
-  var tab = function (id) { return function () { var e = $('#tab-' + id); return e && e.offsetParent ? e : null; }; };
   // build the real game, then overwrite the table: dice, workers, silver, goods, stalls ({d: [tile, tile]}), back lane, built spaces, storage
   function stage(sp) {
     try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
-    UI.cq = []; UI.cBusy = false; UI.seen = {}; UI.hintsOn = false; try { hintSync(); } catch (e) { }   /* the lightbulb on the lesson card is the only help */
-    startGame({ n: 2, seed: sp.seed || 5, ai: 'easy', mode: 'lesson', phases: sp.phases, rounds: sp.rounds, noBlack: sp.free ? false : !sp.lane, names: { 1: (window.VSTORY && VSTORY.rival && VSTORY.rival.name) || 'Tobin' } });
+        startGame({ n: 2, seed: sp.seed || 5, ai: 'easy', mode: 'lesson', phases: sp.phases, rounds: sp.rounds, noBlack: sp.free ? false : !sp.lane, names: { 1: (window.VSTORY && VSTORY.rival && VSTORY.rival.name) || 'Tobin' } });
     $('#start').hidden = true; $('#tv').hidden = true; $('#rs').hidden = true;
     if (sp.free) { L.n = 0; L.on = true; L.base = 0; return; }
     var p = me(); G.order = [0, 1]; G.ti = 0; p.arr = 2; G.P[1].arr = 1;
@@ -48,18 +46,18 @@
     G.black = G.black.map(function () { return null; }); (sp.lane || []).forEach(function (n, k) { G.black[k] = tile(n); });
     G.rg = [0, 0, 0, 0, 0]; G.pend = [];
     G.P[1].dice = [1, 1]; G.P[1].used = [false, false];
-    UI.bump = {}; UI.sel = null; UI.die = null; UI.chain = 0; UI.tab = sp.tab || 'estate'; UI.pinTab = UI.tab;
+    UI.bump = {}; UI.sel = null; UI.die = null; UI.chain = 0; UI.look = null;
     L.n = 0; L.on = true; L.base = filled();
     render();
   }
   var stallTile = function (d, k) { return function () { return $('#mt-' + d + '-' + (k || 0)); }; };
   var lessons = [
     { id: 'take', title: 'Take a tile', rule: 'A die takes a tile from the market stall with the same number. The tile goes into your storage.', par: 1,
-      goal: 'Tap the Beacon on stall 4 and take it.',
+      goal: 'Take the Beacon from stall 4.',
       setup: function () { stage({ tab: 'market', dice: [4, 2], stalls: { 4: ['tower'], 2: ['ship'] } }); },
       success: function () { return has(isTower); },
       fail: function () { if (has(isTower)) return false; if (me().store.length) return 'You took the Barge. A die takes only from the stall with its own number: the Beacon is on stall 4.'; return spent() ? 'Both dice are spent and the Beacon is still on the stall. Match a die to the stall number.' : false; },
-      hints: ['Which stall holds the Beacon? Which of your dice has that number?', { say: 'Tap the Beacon on stall 4, then take it with your 4.', target: stallTile(4) }],
+      hints: ['Which stall holds the Beacon? Which of your dice has that number?', { say: 'Take your 4 in the hand, then touch the Beacon on stall 4.', target: stallTile(4) }],
       debrief: 'Your 4 took from stall 4: the die number picks the stall.' },
     { id: 'build', title: 'Build on your land', rule: 'Build a stored tile on a space of its colour that touches your land and shows the die number.', par: 2,
       goal: 'Tap the Beacon, then the space it fits.',
@@ -94,14 +92,14 @@
       setup: function () { stage({ tab: 'market', dice: [6, 3], workers: 1, stalls: { 1: ['ship'], 3: ['mine'] } }); },
       success: function () { return has(function (t) { return t.t === 'ship'; }); },
       fail: function () { if (has(function (t) { return t.t === 'ship'; })) return false; if (me().store.length) return 'You took the Mine: the 3 fits stall 3 exactly, but the goal was the Barge on stall 1. A worker bends a die by 1 and 6 wraps to 1.'; return spent() ? 'Both dice are spent. Your 6 is one step from stall 1, so one worker bends it.' : false; },
-      hints: ['No die shows 1. How far is your 6 from stall 1 going round?', { say: 'Tap the Barge on stall 1 and take it with the 6 and 1 worker.', target: stallTile(1) }],
+      hints: ['No die shows 1. How far is your 6 from stall 1 going round?', { say: 'Take the 6 in your hand, touch +, then the Barge.', target: stallTile(1) }],
       debrief: 'The 6 wraps to 1: one worker bent it, so no die was wasted.' },
     { id: 'lane', title: 'Back lane', rule: 'The back lane sells one tile a turn for silver. It needs no die.', par: 1,
       goal: 'Buy the Moot Hall in the back lane.',
       setup: function () { stage({ tab: 'market', dice: [2, 5], silver: 2, lane: ['hall'] }); },
       success: function () { return has(function (t) { return t.k === 'hall'; }) && !me().used[0] && !me().used[1]; },
       fail: function () { return (me().used[0] || me().used[1]) && !has(function (t) { return t.k === 'hall'; }) ? 'You spent a die. The back lane costs 2 silver and needs no die, so both dice stay free.' : false; },
-      hints: ['The long stall at the end sells tiles. What does it cost?', { say: 'Tap the Moot Hall in the back lane, then Buy for 2 silver.', target: function () { return $('#bl-0'); } }],
+      hints: ['The long stall at the end sells tiles. What does it cost?', { say: 'Touch your silver, then the Moot Hall in the back lane.', target: function () { return $('#bl-0'); } }],
       debrief: 'Silver bought it, and both dice stay free for building.' },
     { id: 'hall', title: 'Moot Hall chain', rule: 'The Moot Hall lets you build one more stored tile at once, on any number. Buildings act when built.', par: 2,
       goal: 'Build the Moot Hall, then one tile for free.',
@@ -122,7 +120,7 @@
       setup: function () { stage({ free: 1, seed: 5, phases: 1, rounds: 3 }); },
       success: function () { return G.over && G.P[0].vp >= 13; },
       fail: function () { return G.over && G.P[0].vp < 13 ? 'You finished on ' + G.P[0].vp + '. Full regions score at once and sold goods add up: fill small regions first and try again.' : false; },
-      hints: ['Fill small regions first: they score the moment they are full.', { say: 'Tap a glowing tile, or switch on Hints (Menu on phones) for a starred best move.', target: function () { return $('#hintT'); } }],
+      hints: ['Fill small regions first: they score the moment they are full.', { say: 'Not sure? The bulb at the top suggests a move.', target: function () { return $('#bulbbtn'); } }],
       debrief: 'Regions and sales made the points: season done.' }
   ];
   // phone portrait: the goal lies on the strip the board keeps free for it (ui.js layout); the open card, the win and the "not quite" lie on the
@@ -132,18 +130,8 @@
     var r = o.getBoundingClientRect(); if (c.classList.contains('gxst-min')) return { left: 6, top: r.top, width: innerWidth - 12, height: r.height };
     var y = pr.getBoundingClientRect().top - 2; return { left: 6, top: y, width: innerWidth - 12, height: innerHeight - y - (innerHeight >= 700 ? 28 : 6) };
   };
-  // wide board: the open card sits in the gutter between the stalls and the estate, level with the glowing stall tile
-  var besideGlow = function () {
-    var c = $('.gxst-card:not(.gxst-picker):not(.gxst-min)'), mk = $('#mk'); if (!c || !mk) return null;
-    try { if (JSON.parse(localStorage.getItem('gxst-vale-of-banners')).pos) return null; } catch (e) { }   // the player dragged the card: it stays there
-    var m = mk.getBoundingClientRect(), t = $('#mk .glow'), under = !window.L.gut; c.classList.toggle('vbnoarrow', !t);
-    if (!t) { var d = $('#acts').getBoundingClientRect(); c.classList.remove('vbunder'); return { left: d.left, top: d.bottom + 16, width: d.width, height: innerHeight - d.bottom - 24 }; }   // nothing on the market to point at: the card lies in the free half of the side panel
-    if (under && innerHeight - m.bottom < 170) return null; c.classList.toggle('vbunder', under);
-    if (under) { if (t) { var tr = t.getBoundingClientRect(); c.style.setProperty('--vb-ax', Math.round(tr.left + tr.width / 2 - m.left) + 'px'); } return { left: m.left, top: m.bottom + 14, width: Math.min(m.width, 360), height: innerHeight - m.bottom - 20 }; }   // no room for a gutter: right under the stalls
-    var r = (t || mk).getBoundingClientRect(), y = t ? r.top + r.height / 2 : m.top + 60, hh = 380, top = Math.max(m.top, Math.min(innerHeight - hh - 8, y - 60));
-    c.style.setProperty('--vb-ay', Math.round(y - top) + 'px');
-    return { left: m.right + 16, top: top, width: 230, height: hh };
-  };
+  // laptop: the open card lies on the side column (the rival's table and the plan are not needed in a lesson)
+  var besideGlow = function () { var c = $('.gxst-card:not(.gxst-picker):not(.gxst-min)'), s = $('#side'); if (!c || !s || !sideOn()) return null; var r = s.getBoundingClientRect(); return { left: r.left + 4, top: r.top + 8, width: r.width - 14, height: r.height - 16 }; };
   var POINT = { build: '#st-0', hall: '#st-0', barge: '#st-0' };
   window.VBPOINT = function () {
     if (!window.GXST || !GXST.active || !GXST.active()) return; var s = GXST.state(), e = s.phase === 'play' && POINT[s.id] && UI.sel == null && $(POINT[s.id]); if (e) e.classList.add('vbpoint');
@@ -155,7 +143,7 @@
     var osr = showResult; showResult = function () { if (!GXST.active()) return osr.apply(this, arguments); };
     var od = doMove; doMove = function (m) { try { if (L.on && GXST.active() && G && isHuman(VB.actor(G)) && m && m.k !== 'end') L.n++; } catch (e) { } return od.apply(this, arguments); };
     lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
-    GXST.init({ game: 'vale-of-banners', scenarios: lessons, keepClear: ['.gx-bar', '#opp', '#mk', '#es', '#dicerow', '#store', '#goods', '#acts'].concat(innerWidth < 600 ? ['#dock'] : []), settled: function () { return !!G && !UI.busy; }, qParent: '.gx-bar', keepPlace: true, noBtn: innerWidth <= 600, get phoneSlot() { if (innerWidth >= 1000) return besideGlow; return portraitPhone() ? phoneSlot : { after: '#opp', before: '#dock', avoid: ['#opp', '#mk > *', '[id^="ec-"]'] }; } });
+    GXST.init({ game: 'vale-of-banners', scenarios: lessons, keepClear: ['.gx-bar', '#opp', '#mk', '#es', '#dicerow', '#store', '#goods', '#acts'].concat(innerWidth < 600 ? ['#dock'] : []), settled: function () { return !!G && !UI.busy; }, qParent: '.gx-bar', keepPlace: true, noBtn: true, get phoneSlot() { if (innerWidth >= 1000) return besideGlow; return portraitPhone() ? phoneSlot : { after: '#opp', before: '#dock', avoid: ['#opp', '#mk > *', '[id^="ec-"]'] }; } });
     /* phone portrait: the dock and the estate fill the screen, so a lesson starts as the one-line goal chip (tap it for Hint and Restart) */
     addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if ((t === 'start' || t === 'retry') && innerWidth <= 600 && innerHeight > innerWidth) setTimeout(function () { var b = $('.gxst-card .gxst-ib[aria-label="Minimise"]'); if (b && GXST.state().phase === 'play') b.click(); }, 0); });
     addEventListener('gxst', function () { setTimeout(function () { try { if (G && (innerWidth >= 1000 || portraitPhone())) { render(); GXST.place && GXST.place(); } } catch (e) { } }, 0); });   /* open or close the gutter, or the strip on phones */

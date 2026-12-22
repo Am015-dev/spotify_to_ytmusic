@@ -1,7 +1,7 @@
 // ===================== part 2: the slip at the place, input, my move, the rival's move, how pieces travel =====================
 // ---------------------------------------------------------------- the slip: what it costs and gives, at the place itself, before I commit
 function pick(k, x) {
-  if (!G) return; const same = UI.sel && UI.sel.k === k && UI.sel.x === x; if (same) { UI.sel = null; render(); return; }
+  if (!G || !$('#qbox').hidden) return; const same = UI.sel && UI.sel.k === k && UI.sel.x === x; if (same) { UI.sel = null; render(); return; }
   if (!myTurn()) { peek(k, x); return; }
   if (k === 'hand' && UI.sel && UI.sel.pay && !G.q && payWith(x)) return;
   const m = movesFor(k, x)[0], s = { k, x, at: turnKey(), go: m && k === 'site' && !G.q ? m : null };
@@ -19,7 +19,7 @@ const SOLO = { aim: 1, who: 1, pass: 1, plan: 1 };
 function openSlip() { const S = UI.sel; showSlip(slipFor(S, movesFor(S.k, S.x)), selEl(S)); }
 function closeSlip() { const s = $('#slip'); if (!s.hidden) { s.hidden = true; s.innerHTML = ''; } }
 function showSlip(h, el) {
-  const s = $('#slip'); if (!h || !el) return closeSlip(); s.innerHTML = h; s.hidden = false; s.style.left = s.style.top = '0px';
+  const s = $('#slip'); if (!h || !el) return closeSlip(); const keepY = !s.hidden && s.dataset.of === el.dataset.a + (el.dataset.i || el.dataset.k || '') ? s.scrollTop : 0; s.innerHTML = '<button type="button" class="sx" data-a="slipx" aria-label="Close">&times;</button>' + h; s.dataset.of = el.dataset.a + (el.dataset.i || el.dataset.k || ''); s.hidden = false; s.style.maxHeight = phone() ? Math.round($('#hand').getBoundingClientRect().top / (parseFloat(document.documentElement.style.zoom) || 1) - 62) + 'px' : ''; s.scrollTop = keepY; s.style.left = s.style.top = '0px';
   const z = parseFloat(document.documentElement.style.zoom) || 1, r = el.getBoundingClientRect(), a = { l: r.left / z, t: r.top / z, r: r.right / z, b: r.bottom / z }, W = innerWidth / z, H = innerHeight / z, w = s.offsetWidth, h2 = s.offsetHeight, top = 56, dock = phone() ? $('#dock').getBoundingClientRect().top / z : H;
   let x, y; const cx = (a.l + a.r) / 2, low = el.closest('#dock') ? a.t - 8 : Math.max(dock - 8, 0);
   if (a.t - top - 8 >= h2) y = a.t - h2 - 8; else if (low - a.b >= h2 + 8 && !el.closest('#dock')) y = a.b + 8; else y = null;
@@ -63,7 +63,7 @@ function slipFor(S, ms) {
     return h + either(m ? btn(m, buy ? 'Buy it' : 'Play it') : buy && myTurn() ? chainBtn('r' + S.x, 'Do it all') : '', !myTurn() || G.q ? '' : lackHTML(lack(cost)));
   }
   if (S.k === 'track') return climbSlip(ms, no);
-  if (S.k === 'idol') { const d = me.idols[S.x], I = V.IDOL[d.id], nx = V.IDOL_SLOT_VP[me.idols.filter(z => z.used).length]; return `<div class="big">${PIC.idol(d.id)}<h3>${esc(I.name)}</h3></div><p>3 points, always. ${nx ? `Set it in a shrine for one gift: free. That shrine then no longer gives its ${pts(nx)}.` : ''}</p>` + (ms.length ? `<div class="gifts">${ms.map(q => mvBtn(q, effHTML(V.SHRINE[q.sh].ops), 'gift')).join('')}</div>` : ''); }
+  if (S.k === 'idol') { const d = me.idols[S.x], I = V.IDOL[d.id], nx = V.IDOL_SLOT_VP[me.idols.filter(z => z.used).length]; return `<div class="big">${PIC.idol(d.id)}<h3>${esc(I.name)}</h3></div><p>3 points, always. ${nx ? `Set it in a shrine for one gift: free. That shrine then no longer gives its ${pts(nx)}.` : ''}</p>` + (ms.length ? `<div class="gifts">${ms.map(q => mvBtn(q, effHTML(V.SHRINE[q.sh].ops), 'gift', '', V.SHRINE[q.sh].text)).join('')}</div>` : ''); }
   if (S.k === 'guard') { const d = me.guards[S.x], I = V.GUARD[d.id]; return `<div class="big">${PIC.guard(d.id)}<h3>${esc(I.name)}</h3></div><p>You beat it: 5 points.</p>` + (d.used ? '<p>Its gift is used.</p>' : `<p>Its gift, once: ${esc(V.opText(I.boon))}.</p>` + (m ? btn(m, 'Use the gift') : '')); }
   if (S.k === 'res') { const where = V.CAMP.filter(c => c.rew[S.x]).map(c => c.name).join(' or '); return `<div class="big">${PIC.res(S.x)}<h3>${esc(cap1(PL[S.x]))}</h3></div><p>${{ coin: 'Buy items. 2 coins hire a Plane.', compass: 'Discover ruins and buy artifacts.', tablet: 'Climb, and play artifacts from your hand.', arrow: 'Beat guardians and climb.', jewel: 'Climb and buy temple tiles.' }[S.x]}</p>${myTurn() && reach().max[S.x] > me.res[S.x] ? `<p><b>Up to ${reach().max[S.x]} this turn</b> with free actions.</p>` : ''}<p class="sm">Dig for them at the ${esc(where)}.${sources(S.x).length ? ' Now: ' + esc(sources(S.x).join(' or ')) + '.' : ''}</p>`; }
   if (S.k === 'shr') return `<h3>Your shrines</h3><p>Set an idol in one for a gift. They fill from the left. An empty one gives its points at the end: 1, 2, 3 and 4.</p><p class="sm">Idols are 3 points each, in a shrine or not.</p>`;
@@ -113,32 +113,35 @@ function planSlip() {
   return `<h3>A plan for this round</h3><p>${big.length ? `Work towards this: <b>${esc(list([...new Set(big.map(s => deedOf(s.m)))].slice(0, 2)))}</b>.` : 'Gather now, for something big next round.'}${tot > 0 ? ` About ${tot} points.` : ''}</p><ol>${rows.join('')}</ol><p class="sm">Then pass. A rival may force you to change it.</p>`;
 }
 // ---------------------------------------------------------------- passing is a decision: what stays, what is lost, which cards I keep
+const giver = ops => ops.every(o => o.g);
+function freeLeft() { const H = VG.sim(G), s = UI.view, q = []; for (let n = 0; n < 12; n++) { const p = H.p[s], m = VG.moves(H).find(m => (m.t === 'play' && m.free && giver(V.CARDS[p.hand[m.i]].ops)) || (m.t === 'asst' && m.free && giver(V.HELP[p.helpers[m.k].id][p.helpers[m.k].gold ? 'g' : 's']))); if (!m) break; q.push({ m, n: m.t === 'play' ? V.CARDS[p.hand[m.i]].name : V.HELP[p.helpers[m.k].id].name }); VG.apply(H, m); } return q; }
 function passSlip() {
-  const me = G.p[UI.view], g = G.sites.filter(x => x.guard && VG.mine(x, UI.view)), K = UI.sel.keep || (UI.sel.keep = []), last = G.round >= G.rounds, L = []; if (g.length) L.push(`<b>${esc(list(g.map(x => V.GUARD[x.guard].name)))} still stands:</b> you take ${g.length === 1 ? 'a Dread card' : g.length + ' Dread cards'}.`); if (me.ex) L.push(me.ex === 2 ? 'Both explorers stay at home unused.' : 'One explorer stays at home unused.'); if (me.helpers.some(h => !h.used)) L.push('A helper is still ready.');
+  const F = G.round >= G.rounds ? [] : freeLeft(), me = G.p[UI.view], g = G.sites.filter(x => x.guard && VG.mine(x, UI.view)), K = UI.sel.keep || (UI.sel.keep = []), last = G.round >= G.rounds, L = []; if (g.length) L.push(`<b>${esc(list(g.map(x => V.GUARD[x.guard].name)))} still stands:</b> you take ${g.length === 1 ? 'a Dread card' : g.length + ' Dread cards'}.`); if (me.ex) L.push(me.ex === 2 ? 'Both explorers stay at home unused.' : 'One explorer stays at home unused.'); if (F.length) L.push(`<b>Still free:</b> ${esc(list([...new Set(F.map(x => x.n))]))}. Goods stay with you.`); else if (me.helpers.some(h => !h.used)) L.push('A helper is still ready.');
   if (last) L.push('This is the last round: goods left over are worth nothing.'); else L.push('You keep your goods and draw up to 5 cards.');
-  return `<h3>Pass this round?</h3>${L.map(x => `<p>${x}</p>`).join('')}${me.hand.length && !last ? `<p><b>Cards left:</b> touch those you keep. The others go under your deck.</p><div class="keeps">${me.hand.map((id, i) => `<button type="button" class="btn keep${K.indexOf(i) >= 0 ? ' on' : ''}" data-a="keep" data-i="${i}" aria-pressed="${K.indexOf(i) >= 0}">${esc(V.CARDS[id].name)}${K.indexOf(i) >= 0 ? ': keep' : ''}</button>`).join('')}</div>` : ''}<button type="button" class="btn go" id="gobtn" data-a="passgo">Pass</button>`;
+  return `<h3>Pass this round?</h3>${L.map(x => `<p>${x}</p>`).join('')}${me.hand.length && !last ? `<p><b>Cards left:</b> touch those you keep. The others go under your deck.</p><div class="keeps">${me.hand.map((id, i) => `<button type="button" class="btn keep${K.indexOf(i) >= 0 ? ' on' : ''}" data-a="keep" data-i="${i}" aria-pressed="${K.indexOf(i) >= 0}">${esc(V.CARDS[id].name)}${K.indexOf(i) >= 0 ? ': keep' : ''}</button>`).join('')}</div>` : ''}${F.length ? '<button type="button" class="btn go" data-a="freepass">Take them, then pass</button><button type="button" class="btn alt wide" id="gobtn" data-a="passgo">Just pass</button>' : '<button type="button" class="btn go" id="gobtn" data-a="passgo">Pass</button>'}`;
 }
 // a question from a card: drop a card, or choose one of two
 function renderQ(q) {
-  const b = $('#qbox'); if (!q || SITEQ[q.h] || q.h === 'buy' || q.h === 'use') { b.hidden = true; b.innerHTML = ''; return; } const ms = VG.moves(G), p = G.p[UI.view], some = ms.some(m => m.v === null), skip = l => some ? mvBtn({ t: 'ans', v: null }, l, 'alt') : '', big = (m, pic, t, s) => mvBtn(m, `<span class="qp">${pic}</span><span><b>${t}</b><small>${s}</small></span>`, 'hire');
-  const H = { or: () => `<h3>${q.d.two ? 'Pick two different things' : 'Choose one'}</h3><div class="ch">${q.d.opts.map((o, i) => { const m = ms.find(x => x.v === i); return m ? mvBtn(m, effHTML(o) || 'Nothing', 'gift') : `<button type="button" class="btn gift" disabled>${effHTML(o)}</button>`; }).join('')}</div>${skip('Neither')}`,
+  const b = $('#qbox'); if (!q || SITEQ[q.h] || q.h === 'buy' || q.h === 'use') { b.hidden = $('#qshade').hidden = true; b.innerHTML = ''; return; } const ms = VG.moves(G), p = G.p[UI.view], some = ms.some(m => m.v === null), skip = l => some ? mvBtn({ t: 'ans', v: null }, l, 'alt') : '', big = (m, pic, t, s) => mvBtn(m, `<span class="qp">${pic}</span><span><b>${t}</b><small>${s}</small></span>`, 'hire');
+  const H = { or: () => `<h3>${q.d.two ? 'Pick two different things' : 'Choose one'}</h3><div class="ch">${q.d.opts.map((o, i) => { const m = ms.find(x => x.v === i); return m ? mvBtn(m, effHTML(o) || 'Nothing', 'gift', '', V.opText(o)) : `<button type="button" class="btn gift" disabled>${effHTML(o)}</button>`; }).join('')}</div>${skip('Neither')}`,
     exile: () => `<h3>Drop a card for good</h3><p>A Dread card costs a point. Cards you already played this round lie here too.</p><div class="ch cds">${ms.filter(m => m.v && m.v.z !== 'tile').sort((a, c) => (idAt(p, c.v) === 'dread') - (idAt(p, a.v) === 'dread')).map(m => cardHTML(idAt(p, m.v), { glow: idAt(p, m.v) === 'dread' }).replace('<button type="button"', `<button type="button" data-a="mv" data-m="${mvIndex(m)}"`)).join('')}</div>${ms.filter(m => m.v && m.v.z === 'tile').map(m => mvBtn(m, 'Drop a fear tile (−2)', 'go')).join('')}${skip('Keep them all')}`,
     hire: () => `<h3>Hire a helper</h3><p>Works for you once every round. Later your notebook can train one to gold.</p><div class="hl">${ms.map(m => { const A = V.HELP[G.helpers[m.v][0]]; return big(m, PIC.help(A.job), esc(helpName(A.id)), esc(cap1(V.opText(A.s))) + (A.main ? ' (main action)' : '') + '.'); }).join('')}</div>`,
     skill: () => `<h3>Use a helper's skill once</h3><div class="hl">${ms.filter(m => m.v !== null).map(m => { const A = V.HELP[G.helpers[m.v][0]]; return big(m, PIC.help(A.job, q.d.l === 'g'), esc(helpName(A.id)), esc(cap1(V.opText(A[q.d.l]))) + '.'); }).join('')}</div>${skip('Nobody')}`,
     up: () => `<h3>Train a helper to gold</h3><div class="hl">${ms.map(m => { const A = V.HELP[p.helpers[m.v].id]; return big(m, PIC.help(A.job, true), esc(helpName(A.id)), esc(cap1(V.opText(A.g))) + '. Ready again at once.'); }).join('')}</div>`,
     wake: () => `<h3>Who is ready again?</h3><div class="hl">${ms.map(m => { const h = p.helpers[m.v], A = V.HELP[h.id]; return big(m, PIC.help(A.job, h.gold), esc(helpName(A.id)), esc(cap1(V.opText(A[h.gold ? 'g' : 's']))) + '.'); }).join('')}</div>`,
-    tile: () => `<h3>You are in the temple!</h3><p>Pick one extra.</p><div class="ch">${ms.map(m => mvBtn(m, effHTML(V.TILES[G.tstack[m.v]]), 'gift')).join('')}</div>`,
-    step: () => `<h3>Pick a step</h3><div class="hl">${ms.filter(m => m.v !== null).map(m => { if (m.v.t != null) return big(m, PIC.temple(), 'Temple tile, ' + V.TEMPLE[m.v.t].vp + ' points', 'You pay ' + (price(VG.less(V.TEMPLE[m.v.t].cost, q.d.off)) || 'nothing')); const r = (m.v.k === 'g' ? p.glass : p.note) + 1, c = q.d.r ? {} : VG.less(V.TRACK[r].sp[m.v.n].c, q.d.off); return big(m, m.v.k === 'g' ? PIC.glass(HEX[UI.view]) : PIC.note(HEX[UI.view]), (m.v.k === 'g' ? 'Magnifier' : 'Notebook') + ' to ' + (r === V.TOP ? 'the temple' : 'step ' + r) + (V.TRACK[r].sp.length > 1 ? ', ' + ['left', V.TRACK[r].sp.length > 2 ? 'middle' : 'right', 'right'][m.v.n] : ''), 'You pay ' + (price(c) || 'nothing')); }).join('')}</div>${skip('No thanks')}` };
-  b.innerHTML = H[q.h](); b.hidden = false;
+    tile: () => `<h3>You are in the temple!</h3><p>Pick one extra.</p><div class="ch">${ms.map(m => mvBtn(m, effHTML(V.TILES[G.tstack[m.v]]), 'gift', '', V.opText(V.TILES[G.tstack[m.v]]))).join('')}</div>`,
+    step: () => `<h3>Pick a step</h3><div class="hl">${ms.filter(m => m.v !== null).map(m => { if (m.v.t != null) return big(m, PIC.temple(), 'Temple tile, ' + V.TEMPLE[m.v.t].vp + ' points', 'You pay ' + (price(VG.less(V.TEMPLE[m.v.t].cost, q.d.off)) || 'nothing')); const r = (m.v.k === 'g' ? p.glass : p.note) + 1, c = q.d.r ? {} : VG.less(V.TRACK[r].sp[m.v.n].c, q.d.off); return big(m, m.v.k === 'g' ? PIC.glass(HEX[UI.view]) : PIC.note(HEX[UI.view]), (m.v.k === 'g' ? 'Magnifier' : 'Notebook') + ' to ' + (r === V.TOP ? 'the temple' : 'step ' + r) + (V.TRACK[r].sp.length > 1 ? ', ' + ['left', V.TRACK[r].sp.length > 2 ? 'middle' : 'right', 'right'][m.v.n] : ''), 'You pay ' + (price(c) || 'nothing') + (G.tiles[r + '.' + m.v.n] != null ? '. First here: ' + effHTML(V.TILES[G.tiles[r + '.' + m.v.n]]) : '')); }).join('')}</div>${skip('No thanks')}` };
+  b.innerHTML = H[q.h](); b.hidden = $('#qshade').hidden = false;
 }
 const idAt = (p, v) => p[v.z][v.i];
 // ---------------------------------------------------------------- input: tap a place, a card, a step; or carry the pawn or card there
 const UIACT = {};
 UIACT.site = t => pick('site', +t.dataset.i); UIACT.hand = t => pick('hand', +t.dataset.i); UIACT.row = t => pick('row', +t.dataset.r); UIACT.track = () => pick('track'); UIACT.idol = t => pick('idol', +t.dataset.k); UIACT.guard = t => pick('guard', +t.dataset.k); UIACT.res = t => peek('res', t.dataset.k); UIACT.deck = () => peek('deck'); UIACT.shr = () => peek('shr');
-UIACT.pawn = () => { UI.sel = null; render(); $$('.site.glow').forEach(e => { e.classList.add('call'); setTimeout(() => e.classList.remove('call'), 900); }); };
+UIACT.slipx = () => { UI.sel = null; closeSlip(); if (G) render(); }; UIACT.pawn = () => { UI.sel = null; render(); $$('.site.glow').forEach(e => { e.classList.add('call'); setTimeout(() => e.classList.remove('call'), 900); }); };
 UIACT.help = t => pick('help', +t.dataset.k); UIACT.aim = t => solo('aim', t.dataset.k); UIACT.who = t => solo('who', +t.dataset.s); UIACT.hint = () => solo('plan', 0);
-function solo(k, x) { if (!G) return; if (UI.sel && UI.sel.k === k && UI.sel.x === x) { UI.sel = null; render(); return; } if (!myTurn()) return peek(k, x); UI.sel = { k, x, at: turnKey() }; sfx.play('tap'); render(); }
+function solo(k, x) { if (!G || !$('#qbox').hidden) return; if (UI.sel && UI.sel.k === k && UI.sel.x === x) { UI.sel = null; render(); return; } if (!myTurn()) return peek(k, x); UI.sel = { k, x, at: turnKey() }; sfx.play('tap'); render(); }
 UIACT.pass = () => { const me = G.p[UI.view]; if (!me.hand.length && !me.ex && !G.sites.some(x => x.guard && VG.mine(x, UI.view))) act({ t: 'pass' }); else solo('pass', 0); }; UIACT.passgo = () => act({ t: 'pass', keep: UI.sel && UI.sel.keep || [] }); UIACT.keep = t => { const K = UI.sel.keep, i = +t.dataset.i, j = K.indexOf(i); if (j < 0) K.push(i); else K.splice(j, 1); render(); };
+UIACT.freepass = () => { const q = freeLeft().map(x => x.m); if (!q.length) return; UI.auto = q.slice(1).concat({ t: 'pass', keep: [] }); act(q[0]); };
 UIACT.chain = t => { const c = reach().by[t.dataset.k]; if (c) { UI.auto = c.slice(1); act(c[0]); } };
 UIACT.stall = () => { UI.stall = !UI.stall; UI.sel = null; render(); }; UIACT.stallx = () => { UI.stall = false; UI.sel = null; render(); };
 UIACT.mv = t => act(UI.mv[+t.dataset.m]);
@@ -178,16 +181,17 @@ function doMove(m) {
   if (!free) { UI.seen = []; UI.rung = {}; UI.lastR = ''; UI.fresh = null; UI.skip = false; }
   const wide = !phone(); if (m.t === 'buy' || (m.t === 'ans' && G.q.h === 'buy')) { if (!wide) UI.stallAfter = true; } else UI.stall = false;
   const F = before(m, s), r = VG.apply(G, m); if (!r.ok) { UI.auto = null; render(); return; } if (m.t === 'ans' || !free) G.told = 1;
-  UI.busy = true; UI.showing = s; save(); render(); say(capMine(m, was), gainLine(was, s)); const d = travel(m, s, was, F), done = G.turn !== s || G.round !== was.round || G.p[s].passed || G.turns !== was.turns;
-  if (done && !G.q) { if (UI.chain.length >= 3) bigTurn(UI.chain.length, was.round === G.round ? VG.score(G, s).total - UI.v0 : 0); UI.chain = []; }
+  if (G.q && G.q.h === 'buy') { UI.stall = true; UI.stallAfter = false; }
+  UI.busy = true; UI.showing = s; save(); render(); say(capMine(m, was), gainLine(was, s)); const d = travel(m, s, was, F); if (!free) UI.open = m.t;
+  if (G.p[s].glass === V.TOP && was.p[s].glass < V.TOP) bigTurn(0, 0, 'You are in the temple!', VG.score(G, s).research - V.NOTE_VP[G.p[s].note] + ' points for the climb'); else if (UI.open && !G.q) { if (UI.chain.length >= 3 && UI.open !== 'pass') bigTurn(UI.chain.length, was.round === G.round ? VG.score(G, s).total - UI.v0 : 0); UI.chain = []; UI.open = null; }
   wait(d, () => { if (UI.stallAfter) { UI.stall = false; UI.stallAfter = false; } found(was, s, () => { UI.busy = false; UI.showing = null; after(was); }); });
 }
 // several free actions and a main action in one turn: its own moment, over the chart, without a stop
-function bigTurn(n, vp) { if (UI.fast) return; const e = document.createElement('div'); e.className = 'bigt'; e.innerHTML = `<b>Big turn!</b><span>${n} things in one go${vp > 0 ? ', +' + pts(vp) : ''}</span>`; $('#chart').appendChild(e); sfx.play('win'); setTimeout(() => e.remove(), 2600); }
+function bigTurn(n, vp, head, sub) { if (UI.fast) return; const e = document.createElement('div'); e.className = 'bigt'; e.innerHTML = `<b>${head || 'Big turn!'}</b><span>${sub || n + ' things in one go' + (vp > 0 ? ', +' + pts(vp) : '')}</span>`; $('#chart').appendChild(e); sfx.play('win'); setTimeout(() => e.remove(), 2600); }
 function capMine(m, g) { return caption(m, UI.view, g).replace(/^\S+ (\w+)/, (a, w) => 'You ' + (/(sses|ches|shes)$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, ''))); }
 function after(was) {
   if (!G) return; render();
-  if (G.phase === 'over') { if (UI.mode === 'first') firstDone(); else clearSave(); UI.batch = null; wait(UI.fast ? 0 : 900, () => showResult()); return; }
+  if (G.phase === 'over') { if (UI.mode === 'first') firstDone(); else clearSave(); UI.tip = ''; endBatch(); UI.endTip = UI.tip; wait(UI.fast ? 0 : 900, () => showResult()); return; }
   if (was && was.round !== G.round && roundCard(was)) return;
   goOn();
 }
@@ -205,20 +209,22 @@ function hurry() { const f = wait.fn; if (!f) return; wait.fn = null; clearTimeo
 document.addEventListener('pointerdown', e => { if (!G || !wait.fn || !UI.busy || !$('#fx').hidden || !UI.rivalOn || (e.target.closest && e.target.closest('.gx-drawer,.gx-scrim,.gx-bar,.ov,#slip,#pacts'))) return; UI.held = false; hurry(); }, true);
 const rivalPick = g => VAI.choose(g, g.p[VG.actor(g)].ai || 'normal') || VG.moves(g).find(x => x.t === 'pass');
 // I have passed: how many moves are still to come this round? They are shown together in at most 10 seconds
-function countRest() { const H = VG.sim(G), r = G.round; let n = 0; H.mute = true; while (H.phase === 'play' && H.round === r && n < 60) { const s = VG.actor(H); if (isHuman(s)) break; VG.apply(H, rivalPick(H)); n++; } return n; }
-const squeeze = n => Math.min(1, 9200 / (n * 3300));
+const isMain = m => !m.free && m.t !== 'ans';
+function countRest() { const H = VG.sim(G), r = G.round; let n = 0; H.mute = true; while (H.phase === 'play' && H.round === r && n < 60) { const s = VG.actor(H); if (isHuman(s)) break; const m = rivalPick(H); VG.apply(H, m); if (isMain(m)) n++; } return n; }
+const squeeze = n => Math.min(1, 7600 / (n * 3300));
 function rivalMove() {
   if (!G || G.phase !== 'play') return; const s = VG.actor(G); if (isHuman(s)) return goOn();
   UI.busy = true; UI.rivalOn = true; if (UI.prefs.pace !== 'wait') UI.held = false;
   if (UI.humans.length === 1 && G.p[UI.view].passed && !UI.batch && !UI.fast) { const n = countRest(); UI.batch = { n: 0, from: deep(G), all: n }; UI.scale = squeeze(n); UI.seen = []; }
   render();
   const m = rivalPick(G), was = deep(G);
-  showStep(m, s, was, g => { const r = VG.apply(g, m); if (!r.ok) { const ms = VG.moves(g); VG.apply(g, ms.find(x => x.t === 'pass') || ms[ms.length - 1]); } save(); }, () => { UI.seen.push({ was, m, s }); if (UI.seen.length > (UI.batch ? 40 : 8)) UI.seen.shift(); if (UI.batch && m.t !== 'pass' && m.t !== 'ans') UI.batch.n++; UI.rivalOn = false; UI.busy = false; after(was); });
+  if (UI.batch && !isMain(m)) { VG.apply(G, m); save(); UI.rivalOn = false; UI.busy = false; after(was); return; }   // after my pass only his main moves are shown, the small free ones just happen
+  showStep(m, s, was, g => { const r = VG.apply(g, m); if (!r.ok) { const ms = VG.moves(g); VG.apply(g, ms.find(x => x.t === 'pass') || ms[ms.length - 1]); } save(); }, () => { UI.seen.push({ was, m, s }); if (UI.seen.length > (UI.batch ? 40 : 8)) UI.seen.shift(); if (UI.batch && m.t !== 'pass') UI.batch.n++; UI.rivalOn = false; UI.busy = false; after(was); });
 }
 function endBatch() {   // the summary of everything that happened after I passed
-  const b = UI.batch; UI.batch = null; UI.scale = 1; if (!b || !b.n) return; const d = G.p.map((p, i) => i === UI.view ? null : { i, up: p.glass - b.from.p[i].glass, g: p.guards.length - b.from.p[i].guards.length, f: p.found - b.from.p[i].found }).filter(Boolean), t = [];
+  const b = UI.batch; UI.batch = null; UI.scale = 1; if (!b || !b.n) return; const up0 = i => VG.score(G, i).total - VG.score(b.from, i).total; const d = G.p.map((p, i) => i === UI.view ? null : { i, up: p.glass - b.from.p[i].glass, g: p.guards.length - b.from.p[i].guards.length, f: p.found - b.from.p[i].found }).filter(Boolean), t = [];
   d.forEach(x => { if (x.g > 0) t.push('beat ' + (x.g > 1 ? x.g + ' guardians' : 'a guardian')); if (x.up > 0) t.push('climbed to ' + (G.p[x.i].glass === V.TOP ? 'the temple' : 'step ' + G.p[x.i].glass)); if (x.f > 0) t.push('found ' + (x.f > 1 ? x.f + ' ruins' : 'a ruin')); });
-  UI.tip = `${d.length === 1 ? short(d[0].i) : 'The rivals'} did ${b.n} more ${b.n === 1 ? 'thing' : 'things'}${t.length ? ': ' + list(t.slice(0, 2)) : ''}.`;
+  UI.tip = `${d.length === 1 ? short(d[0].i) : 'The rivals'} did ${b.n} more ${b.n === 1 ? 'thing' : 'things'}${t.length ? ': ' + list(t.slice(0, 2)) : ''}${d.length === 1 && up0(d[0].i) > 0 ? ', +' + pts(up0(d[0].i)) : ''}.`;
 }
 /* one rival step on the table. run(G) changes the state; done() after the rest. Used live and by "Show again". */
 function showStep(m, s, was, run, done) {
@@ -226,12 +232,16 @@ function showStep(m, s, was, run, done) {
   if (UI.fast || UI.skip) { run(G); note1(m, s, was, key); done(); return; }
   UI.showing = s; tell(s); say(text); if (key) { UI.rung[key] = 1; const e = keyEl(key); if (e) e.classList.add('rung'); }
   if (m.t === 'buy' && phone() && gate() >= 3) { UI.stall = true; document.body.classList.add('stall-open'); }
-  wait(beatMs(m.t === 'pass' ? 200 : 800), () => {
+  wait(beatMs(m.t === 'pass' ? 200 : free ? 350 : 800), () => {
     const F = before(m, s); run(G); render(); say(text, gainLine(was, s)); const d = travel(m, s, was, F);
-    wait(beatMs(d + (m.t === 'pass' ? 900 : free ? 800 : 1500)), () => { note1(m, s, was, key); UI.stall = false; UI.showing = null; done(); });
+    wait(beatMs(free ? 900 : d + (m.t === 'pass' ? 900 : 1500)), () => { note1(m, s, was, key); UI.stall = false; UI.showing = null; done(); });
   });
 }
-function note1(m, s, was, key) { if (key) UI.rung[key] = 1; const t = gainLine(was, s); UI.lastR = (m.t === 'pass' ? short(s) + ' passed.' : caption(m, s, was).replace(/\.$/, '') + (t ? ': ' + t : '') + '.').replace(/!\./, '!').replace(/!:/, ':'); if (was.round !== G.round) UI.lastR = ''; }
+// what stays in the line: his main action and everything it brought, short enough for two lines on a phone
+function note1(m, s, was, key) {
+  if (key) UI.rung[key] = 1; const main = !m.free && m.t !== 'ans', p = was.p[s], N = UI.told || (UI.told = {}); if (main) { N.at = was; N.s = s; N.t = m.t === 'pass' ? 'passed' : m.t === 'play' && V.CARDS[p.hand[m.i]].free ? '' : caption(m, s, was).split(' ').slice(1).join(' ').replace(/^sends an explorer to/, 'digs at').replace(/[.!]$/, ''); }
+  if (N.t && N.s === s) { const t = gainLine(N.at, s); UI.lastR = `${short(s)} ${N.t}${t && N.t !== 'passed' ? ': ' + t : ''}.`; } if (was.round !== G.round) UI.lastR = '';
+}
 const ringKey = (m, g, s) => m.s != null ? 's' + m.s : m.t === 'buy' ? 'm' + m.r : m.t === 'res' && g ? 'r' + ((m.k === 'g' ? g.p[s].glass : g.p[s].note) + 1) + '.' + m.n : '';
 const keyEl = k => k[0] === 's' ? $(`.site[data-i="${k.slice(1)}"]`) : k[0] === 'm' ? $(`#row .cd[data-r="${k.slice(1)}"]`) : k[0] === 'r' ? $(`.st[data-r="${k.slice(1)}"]`) : null;
 function replay() {   // his turn once more, on the same table; nothing changes
@@ -295,7 +305,7 @@ function travel(m, s, was, F) {   // returns how long it takes
   return Math.max(last, 500) + 100;
 }
 function bump(e) { if (!e || !e.isConnected) return; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
-function pop(e, t) { const r = Rc(e); if (!r || !t || UI.fast) return; const d = document.createElement('div'); d.className = 'vpop'; d.textContent = t; document.body.appendChild(d); d.style.left = Math.max(6, Math.min(innerWidth - d.offsetWidth - 6, r.left)) + 'px'; let y = r.bottom + 4; $$('.vpop').forEach(o => { const q = o.getBoundingClientRect(), x = parseFloat(d.style.left); if (o !== d && x < q.right && x + d.offsetWidth > q.left && y < q.bottom && y + d.offsetHeight > q.top) y = q.bottom + 3; }); d.style.top = y + 'px'; setTimeout(() => d.remove(), 2200); }
+function pop(e, t) { const r = Rc(e); if (!r || !t || UI.fast) return; const d = document.createElement('div'); d.className = 'vpop' + (/^−/.test(t) ? ' neg' : ''); d.textContent = t; document.body.appendChild(d); d.style.left = Math.max(6, Math.min(innerWidth - d.offsetWidth - 6, r.left)) + 'px'; let y = r.bottom + 4; $$('.vpop').forEach(o => { const q = o.getBoundingClientRect(), x = parseFloat(d.style.left); if (o !== d && x < q.right && x + d.offsetWidth > q.left && y < q.bottom && y + d.offsetHeight > q.top) y = q.bottom + 3; }); d.style.top = y + 'px'; setTimeout(() => d.remove(), 2200); }
 // ---------------------------------------------------------------- a ruin I found: the one moment worth stopping for
 function found(was, s, next) {
   const e = (G.ev || []).find(x => x.k === 'discover' && x.s === s), g = (G.ev || []).find(x => x.k === 'guardian'), d = (G.ev || []).find(x => x.k === 'idolfind'), two = (G.ev || []).some(x => x.k === 'idolfind2'); if (!e || UI.fast || s !== UI.view) return rivalCrew(was, next);
