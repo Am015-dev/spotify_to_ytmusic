@@ -383,8 +383,8 @@ function drawMap() {
   });
   if (!(mine && G.stage === 'tile') && !G.over) out = WM.spots(env).map(function (c) { var p = pix(c); return '<polygon class="plot" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; }).join('') + out;   // the empty plots around the valley always show
   if (mine && G.stage === 'tile') {
-    var sb = {}, top = 0; if (hon) WM.spots(env).forEach(function (c) { sb[c] = pvSpot(env, c).d; top = Math.max(top, sb[c]); });
-    WM.spots(env).forEach(function (c) { var bst = top > 0 && sb[c] === top; if (UI.ghost && UI.ghost.c === c) return; var p = pix(c); out += '<polygon class="spot' + (UI.hov === c ? ' hov' : '') + (bst ? ' best' : '') + '" data-c="' + c + '" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; if (hon) bad += pvBadge(p[0], p[1], sb[c], c, 1, 0, bst); });
+    var sb = {}; if (hon) WM.spots(env).forEach(function (c) { sb[c] = pvSpot(env, c).d; });
+    WM.spots(env).forEach(function (c) { if (UI.ghost && UI.ghost.c === c) return; var p = pix(c); out += '<polygon class="spot' + (UI.hov === c ? ' hov' : '') + '" data-c="' + c + '" points="' + poly(p[0], p[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '"/>'; if (hon) bad += pvBadge(p[0], p[1], sb[c], c, 1, 0); });
     if (UI.ghost) { var p = pix(UI.ghost.c), gt = quickTok() && ghostTakes(); out += '<g class="ghost' + (gt ? ' tgt' : '') + '" data-c="' + UI.ghost.c + '">' + tileSvg(G.hold.tile, p[0], p[1], SZ - 1, UI.ghost.rot) + '<polygon class="gring" points="' + poly(p[0], p[1], SZ + 2, [0, 1, 2, 3, 4, 5]) + '"/>' + (gt ? '<polygon class="ring" points="' + poly(p[0], p[1], SZ - 4, [0, 1, 2, 3, 4, 5]) + '"/>' : '') + '</g>'; }
   }
   var wh = boardWH();
@@ -420,12 +420,10 @@ function cset(a) { return G && G.cards && G.cards[a] || 'a'; }
 function cinfo(a) { return WM.cardInfo ? WM.cardInfo(a, cset(a)) : WM.CARDS[a]; }
 function tileName(t) { return t.t.map(function (x) { return WM.TER_NAME[x]; }).join(' and ') + ' tile' + (t.key ? ' (keystone)' : '') + ', accepts ' + t.a.map(function (a) { return WM.ANI_NAME[a]; }).join(', '); }
 function renderDock() {
-  var swap = myTurn() && G.stage === 'tile' && !!UI.undo && !UI.free && !UI.wipe, mk = $('#mk'), mine = myTurn() && G.stage === 'pick' || swap, s = G.seats[G.cur], h = '', o = mine && !UI.wipe && !UI.free && !UI.lesson && hintsOn() ? pvOptions() : null, rp = UI.aiRun && UI.rivPick;
+  var swap = myTurn() && G.stage === 'tile' && !!UI.undo && !UI.free && !UI.wipe, mk = $('#mk'), mine = myTurn() && G.stage === 'pick' || swap, s = G.seats[G.cur], h = '', rp = UI.aiRun && UI.rivPick;
   for (var i = 0; i < 4; i++) {
-    var t = G.market.tiles[i], k = G.market.toks[i], fr = UI.free, sel = fr && (fr.ti === i), selk = fr && fr.ki === i, w = UI.wipe && UI.wipe.indexOf(i) >= 0, q = o && o.p[i], top = q && i === o.best, lat = q && i === o.other;
-    h += '<div class="pair' + (rp && (rp[0] === i || rp[1] === i) ? ' rpick' + (rp[0] === i ? ' rt' : '') + (rp[1] === i ? ' rk' : '') : '') + (mine && !UI.free && !UI.wipe ? ' live' : '') + (top ? ' top' : '') + (lat ? ' later' : '') + '" data-i="' + i + '">';
-    // every pair says what it scores now and why; two are marked: the most now, and the other one worth arguing for
-    if (hintsOn()) h += q ? '<span class="gain">' + (top ? 'Best ' : lat ? (o.grows ? 'Later ' : 'Or ') : '') + (q.d > 0 ? '+' : '') + q.d + '</span><span class="gwhy">' + esc(lat && o.grows ? 'then ' + WM.ANI_NAME[q.next.a] + ' +' + q.next.d : q.why) + '</span>' : '<span class="gain ph" aria-hidden="true">0</span><span class="gwhy ph" aria-hidden="true">0</span>';
+    var t = G.market.tiles[i], k = G.market.toks[i], fr = UI.free, sel = fr && (fr.ti === i), selk = fr && fr.ki === i, w = UI.wipe && UI.wipe.indexOf(i) >= 0;
+    h += '<div class="pair' + (rp && (rp[0] === i || rp[1] === i) ? ' rpick' + (rp[0] === i ? ' rt' : '') + (rp[1] === i ? ' rk' : '') : '') + (mine && !UI.free && !UI.wipe ? ' live' : '') + '" data-i="' + i + '">';
     h += t ? '<button type="button" class="mt' + (sel ? ' sel' : '') + '" data-i="' + i + '" aria-label="' + esc(tileName(t)) + '"' + (mine && !UI.wipe ? '' : ' disabled') + '>' + mkTile(t, 30) + '</button>' : swap && G.hold && G.hold.ti === i ? '<button type="button" class="mt gone back" data-i="' + i + '" aria-label="Put the tile back">' + mkTile(G.hold.tile, 30) + '</button>' : '<span class="mt gone"></span>';
     h += k ? '<button type="button" class="mk' + (selk ? ' sel' : '') + (w ? ' wsel' : '') + '" data-i="' + i + '" aria-label="Column ' + (i + 1) + ': ' + esc(WM.ANI_NAME[k]) + '"' + (mine ? '' : ' disabled') + '>' + mkTok(k) + '<i>' + esc(WM.ANI_NAME[k]) + '</i></button>' : swap && G.hold && G.hold.ki === i ? '<button type="button" class="mk gone back" data-i="' + i + '" aria-label="Put the animal back">' + mkTok(G.hold.tok) + '<i>Put back</i></button>' : '<span class="mk gone"></span>';
     h += '</div>';
@@ -462,7 +460,7 @@ function lineText(pv) {
   if (UI.aiRun || s.ai) return o(s.name + ' is choosing');
   if (UI.view !== G.cur) return o(valleyName(UI.view), 'Tap ' + s.name + ' to go back to your turn.');
   var A = G.hold && WM.ANI_NAME[G.hold.tok];
-  if (G.stage === 'pick') return UI.wipe ? o('Tap the animals to replace') : UI.free ? o(UI.free.ti == null ? 'Tap any tile' : 'Now tap any animal', 'The acorn joins any two.') : UI.acornMenu ? o('Spend an acorn') : o('Take a tile and its animal', hint && !L0 ? pickHint() : '');
+  if (G.stage === 'pick') return UI.wipe ? o('Tap the animals to replace') : UI.free ? o(UI.free.ti == null ? 'Tap any tile' : 'Now tap any animal', 'The acorn joins any two.') : UI.acornMenu ? o('Spend an acorn') : o('Take a tile and its animal');
   if (hint && UI.negT && (G.stage === 'tok' || UI.ghost)) var neg = '\u2212' + Math.abs(UI.negT.d) + ' ' + pvNegWhy(UI.negT.parts);
   if (G.stage === 'tile') return UI.ghost ? o(quickTok() && (ghostTakes() || WM.tokSpots(s.env, G.hold.tok).length) ? 'Place it, or tap a ring for the ' + A : 'Place it here', hint && pv ? pvReason(pv) : '') : o('Tap a spot for the tile', hint ? pv ? pvReason(pv) : 'The number is what it scores there.' : '');
   return WM.tokSpots(s.env, G.hold.tok).length ? o('Settle the ' + A + ' on a ringed tile', hint && pv ? pvReason(pv) : neg || 'Or skip it: it goes back to the bag.') : o('No tile takes the ' + A, 'It goes back to the bag.');
@@ -759,6 +757,7 @@ function boot() {
   UI.sv = 'title'; showTitle();
   if (!UI.prefs.played && !UI.prefs.offered && window.GXT && !GXT.isDone('wildmark')) { UI.prefs.offered = 1; savePrefs(); }
 }
+document.documentElement.style.zoom = '1';   // the table fills a big screen by itself: the shell's big-PC zoom would scale the page between screens
 window.addEventListener('DOMContentLoaded', boot);
 window.render_game_to_text = function () { return G ? WM.text(G) : 'title'; };
 window.UI = UI;
