@@ -1,86 +1,43 @@
 {
- "baseGap": [
-  "halfling",
-  "cleric",
-  "wizard",
-  "porter",
-  "snackstick",
-  "sousaphone",
-  "kneepads",
-  "hexmirror",
-  "hugjuice",
-  "uninvited",
-  "lantern",
-  "tiny"
- ],
+ "baseGap": [],
  "base": {
   "over": {
-   "35": {
-    "state": "part",
-    "note": "current book: combat strength may fall below 1; ours stops at 1"
-   },
-   "112": {
-    "state": "part",
-    "note": "current card: carries and uses any one extra item, +1, and may be sent away to escape a monster"
-   },
-   "149": {
-    "state": "part",
-    "note": "current card: only armor still counts"
-   },
-   "173": {
-    "state": "part",
-    "note": "current card: discarded after the roll, not before"
-   },
-   "182": {
-    "state": "part",
-    "note": "current card: for any face-up draw, doors and treasures, some or all of them"
-   },
    "189": {
     "state": "part",
-    "note": "the book allows it at any time, in a fight too"
-   },
-   "193": {
-    "state": "part",
-    "note": "current card: you may still loot the room"
-   },
-   "52": {
-    "state": "in"
+    "note": "on your own turn and in your own fight; the book says at any time"
    }
   },
   "rules": [
    {
     "rule": "Halfling: no minus to run; after a failed first roll discard a card and roll once more",
-    "state": "missing",
-    "test": "",
+    "state": "in",
+    "test": "rules-test.js halfling has no minus to run and may roll twice",
     "source": "PHOTO"
    },
    {
     "rule": "The hero who runs chooses the order of the monsters",
-    "state": "part",
-    "test": "",
-    "source": "BOOK",
-    "note": "always in the order they arrived"
+    "state": "in",
+    "test": "rules-test.js you choose which monster to run from first",
+    "source": "BOOK"
    },
    {
     "rule": "A helper may be paid with items you carry, not only with treasures",
-    "state": "part",
-    "test": "",
-    "source": "BOOK",
-    "note": "only a number of treasures can be promised"
+    "state": "in",
+    "test": "rules-test.js a helper can be paid with an item",
+    "source": "BOOK"
    },
    {
     "rule": "You and the helper agree who picks treasure first",
     "state": "part",
-    "test": "",
+    "test": "rules-test.js the helper picks the promised treasure",
     "source": "BOOK",
-    "note": "the helper always takes the promised number first"
+    "note": "the helper always picks first; the order cannot be bargained"
    },
    {
     "rule": "Treasure is drawn face up when somebody helped, face down when you won alone",
-    "state": "part",
-    "test": "",
-    "source": "BOOK",
-    "note": "treasure always goes to the hand unseen; the log names the number"
+    "state": "in",
+    "test": "rules-test.js the helper picks the promised treasure",
+    "source": "BOOK"
    },
    {
     "rule": "Items may be traded at any time outside a fight, not only on your own turn",
@@ -91,15 +48,14 @@
    },
    {
     "rule": "Cards that pay for a power may come from the table too, not only from the hand",
-    "state": "part",
-    "test": "",
-    "source": "BOOK",
-    "note": "only from the hand"
+    "state": "in",
+    "test": "rules-test.js powers may be paid with a card from the table",
+    "source": "BOOK"
    },
    {
     "rule": "A forced helper may leave when the fight is for the win; nobody can be forced to help you win",
-    "state": "missing",
-    "test": "",
+    "state": "in",
+    "test": "rules-test.js kneepads bind only higher levels, never for the win",
     "source": "BOOK"
    },
    {
@@ -111,10 +67,9 @@
    },
    {
     "rule": "The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one",
-    "state": "part",
-    "test": "",
-    "source": "BOOK",
-    "note": "cheat cards are thrown away, not looted"
+    "state": "in",
+    "test": "rules-test.js a cheat card is looted apart from its item",
+    "source": "BOOK"
    },
    {
     "rule": "A monster boost also counts for its double, whatever the order they are played in",
@@ -124,9 +79,33 @@
    },
    {
     "rule": "Undead from the hand may join a fight with undead without a guest card",
-    "state": "missing",
-    "test": "",
+    "state": "in",
+    "test": "rules-test.js undead from the hand join undead without a guest card",
     "source": "BOOK"
+   },
+   {
+    "rule": "Cleric: treasure won with a helper may come from the top of the discards, one card paid for each",
+    "state": "in",
+    "test": "rules-test.js cleric takes won treasure from the discards",
+    "source": "PHOTO"
+   },
+   {
+    "rule": "A hireling may be sent away to escape a lost fight; the item it holds goes too",
+    "state": "in",
+    "test": "rules-test.js porter takes the fall and his item goes with him",
+    "source": "PHOTO"
+   },
+   {
+    "rule": "A hireling that is killed leaves its item with you",
+    "state": "in",
+    "test": "rules-test.js firing a porter leaves his item with you",
+    "source": "BOOK"
+   },
+   {
+    "rule": "The sousaphone: +3 to run and a treasure for getting away",
+    "state": "in",
+    "test": "rules-test.js sousaphone: +3 to run, a treasure when you get away",
+    "source": "PHOTO"
    }
   ]
  },
@@ -444,16 +423,17 @@
      "rule": "Items belong to the hero",
      "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "logic-test.js 112",
+     "source": "BOOK",
+     "note": "the Porter does; the hirelings of this set do not yet"
     },
     {
      "rule": "Items belong to the hero",
      "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js porter takes the fall, firing a porter",
      "source": "BOOK"
     },
     {
@@ -647,16 +627,17 @@
      "rule": "Items belong to the hero",
      "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "logic-test.js 112",
+     "source": "BOOK",
+     "note": "the Porter does; the hirelings of this set do not yet"
     },
     {
      "rule": "Items belong to the hero",
      "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js porter takes the fall, firing a porter",
      "source": "BOOK"
     },
     {

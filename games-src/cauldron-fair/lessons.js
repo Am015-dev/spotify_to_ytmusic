@@ -125,7 +125,7 @@
     { id: 'game', title: 'A short real game', par: 14, moves: plays,
       rule: 'Two days: day 1 as usual, day 2 is the last day: secret Draw or Stop, no shop. Most points wins.',
       goal: 'Win a two-day game: the most points.',
-      setup: function () { return stack({ keep: 1, last: 2, rd: 1, rbag: ['O1', 'O1', 'O1', 'O1', 'O1', 'O1'] }); },
+      setup: function () { return stack({ keep: 1, last: 2, rd: 3, rbag: ['O1', 'O1', 'O1', 'O1', 'O1', 'O1'] }); },
       success: function () { return G.phase === 'over' && G.winner === 0; },
       fail: function () { return G.phase === 'over' && G.winner !== 0 ? 'Wynne finished ahead. Stop on a brown number each day to score points.' : false; },
       hints: ['Each day, stop on a brown number before the white chips pass 7.', { say: 'Draw to a brown number, Stop, then repeat on day 2.', target: draw }],

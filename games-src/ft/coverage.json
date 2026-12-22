@@ -1403,10 +1403,9 @@
      "rule": "A tile scores its value",
      "change": "cities: 5 / 20 / 45 / 80 / 125 IN ALL for holding 1 to 5 (each city tile is worth 5 times the number you hold)",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "BUG: ours adds 5/20/45/80/125 on top of the tile value 5, so each city is counted twice; X12 does not catch it"
+     "state": "in",
+     "test": "rules-ext-test.js X12",
+     "source": "BOOK"
     },
     {
      "rule": "(no cities)",

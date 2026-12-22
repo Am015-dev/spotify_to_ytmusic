@@ -1,11 +1,11 @@
 // Scripted bug sweep: plays the REAL page with touch taps (random choices) and checks every step.
 //   (python3 -m http.server 8096 in this dir)  NODE_PATH=/opt/node-tools/node_modules node sweep.js
-//   env: GAMES=40 (per run, split over both sizes) ROT=5 ANIM=6 (games that keep the full animations) PAR=3 (pages at once) STORY=1 C1=400 (headless chapter-1 games)
+//   env: GAMES=40 (per run, split over both sizes) ROT=5 ANIM=6 (games that keep the full animations) PAR=3 (pages at once)
 // Per step it asserts: no console/page errors, a tapped control responds, hint text and ghost finger agree, scores and bag on screen = engine,
-// something changes within 8 s, no horizontal scroll, no tappable control covered. Then story chapters 1, 3 and 10 are played and their boss twists checked.
+// something changes within 8 s, no horizontal scroll, no tappable control covered. The journey has its own test: journey-test.js.
 const PW = require(process.env.PW || 'playwright'), fs = require('fs'), path = require('path');
 const gx = require('../scripts/gx-serve.js');   // one shared http server (build-all passes GX_URL); never file://
-const QUICK = !!process.env.QUICK;   // QUICK=1: 4 games, 1 rotation, story chapter 1 only
+const QUICK = !!process.env.QUICK;   // QUICK=1: 4 games, 1 rotation
 let URL;
 const GAMES = process.env.GAMES != null ? +process.env.GAMES : (QUICK ? 4 : 40), ROT = process.env.ROT == null ? (QUICK ? 1 : 5) : +process.env.ROT, ANIMN = process.env.ANIM == null ? 6 : +process.env.ANIM, PAR = +process.env.PAR || 3, C1N = +process.env.C1 || 400;
 const SHOTS = path.join(__dirname, 'sweep-shots'); fs.mkdirSync(SHOTS, { recursive: true });
@@ -253,38 +253,6 @@ async function playGame(p, tag, opt) {
   }
   await fail(p, tag, 'timeout', 'game not finished in time'); return 'timeout';
 }
-// ---------------- the headless chapter-1 newcomer (draw until risk > 30 %, then stop; buy the "best" shop pick) ----------------
-function c1WinRate(n) {
-  const CF = require('./src/engine.js'); require('./src/ai.js'); const ch = require('./campaign.json').chapters[0]; let win = 0, goal = 0, tie = 0;
-  for (let g = 0; g < n; g++) {
-    const G = CF.newGame({ players: ch.setup.players, seed: 9000 + g, ai: ['simple', ch.opponent.aiLevel], setMode: ch.setup.setMode, firstCard: ch.setup.firstCard }); G.nolog = true; let st = 0;
-    while (G.phase !== 'over' && st++ < 6000) for (const s of CF.pending(G)) {
-      let m; if (s === 0) { const L = CF.moves(G, 0); if (G.phase === 'brew' && G.players[0].st === 'draw') { const dr = L.find(x => x.t === 'draw'), sp = L.find(x => x.t === 'stop'); m = dr && (!sp || CF.risk(G, 0).pBoom <= .3) ? dr : (sp || dr); } if (!m) m = CF.AI.choose(G, 0, 'normal'); } else m = CF.AI.choose(G, s);
-      if (!m) m = CF.moves(G, s)[0]; const mm = Object.assign({}, m); delete mm.label; CF.apply(G, s, mm);
-    }
-    const a = G.players[0].vp, b = G.players[1].vp; if (a > b) win++; else if (a === b) tie++; if (a >= 15) goal++;
-  }
-  return { n, win: win / n, tie: tie / n, goal: goal / n };
-}
-// ---------------- story ----------------
-async function playStory(b, id, W, H) {
-  const tag = 'story-' + id + '-' + W + 'x' + H, p = await newPage(b, W, H, false); await p.goto(URL); await sleep(900);
-  await p.evaluate(() => { const ch = {}; for (let i = 1; i <= 9; i++) ch['c' + i] = { beaten: true, stars: 1, tries: 1, losses: 0 }; localStorage.setItem('gns-campaign-cauldron', JSON.stringify({ v: 1, ch, unlocked: [], last: 'c9' })); });
-  await p.goto(URL); await sleep(900); await p.evaluate(() => { window.AIDELAY = 70; });
-  await p.evaluate(i => GXC.play(i), id); await sleep(300);
-  for (let k = 0; k < 10; k++) { const did = await p.evaluate(() => { const b = [...document.querySelectorAll('.gxc-btn.go')].find(x => /Fight|Next|Start|Meet|Play/.test(x.textContent)); if (b) { b.click(); return true; } return false; }); if (!did) break; await sleep(150); }
-  await sleep(500); await p.evaluate(() => { UI.pullMs = 0; }); await hook(p);
-  const info = await p.evaluate(() => ({ np: G.np, ai: G.players.map(q => q.ai), droplet: G.players.map(q => q.droplet), vp: G.players.map(q => q.vp), rubies: G.players.map(q => q.rubies), bag: G.players.map(q => q.bag.length + q.pot.length + q.newChips.length), coach: UI.coach.level, base: CF.DATA.startRubies }));
-  let twist = 'ok';
-  if (id === 'c10') twist = info.droplet[1] === 1 && info.ai[1] === 'hard' ? 'ok' : 'WRONG ' + JSON.stringify(info);
-  if (id === 'c3') twist = (info.droplet.every(d => d === 0) && info.rubies[1] === info.base && info.vp[1] === 0) ? 'ok (boss has no twist, none leaks)' : 'WRONG ' + JSON.stringify(info);
-  if (id === 'c1') twist = (info.coach === 'full' && info.ai[1] === 'easy' && info.droplet[1] === 0) ? 'ok' : 'WRONG ' + JSON.stringify(info);
-  if (twist.startsWith('WRONG')) await fail(p, tag, 'twist', twist);
-  const r = await playGame(p, tag, { maxMs: 300000 });
-  const res = await p.evaluate(() => ({ vp: G.players.map(q => q.vp), over: G.phase === 'over' }));
-  for (const e of pageErrs(p)) await fail(p, tag, 'js-error', e);
-  await p.context().close(); return { id, size: W + 'x' + H, ended: r === 'over', twist, vp: res.vp };
-}
 // ---------------- main ----------------
 (async () => {
   URL = process.env.URL || await gx.url('cauldron-fair', { file: path.resolve(__dirname, 'cauldron-fair.html') });
@@ -304,14 +272,10 @@ async function playStory(b, id, W, H) {
     }
   };
   await Promise.all(Array.from({ length: PAR }, worker));
-  const story = [];
-  if (process.env.STORY !== '0') for (const id of QUICK ? ['c1'] : ['c1', 'c3', 'c10']) for (const [W, H] of SIZES) { const r = await playStory(b, id, W, H); story.push(r); console.log('STORY', JSON.stringify(r)); if (r.ended && r.twist.startsWith('WRONG') === false) counts.pass++; }
   await b.close();
-  const c1 = c1WinRate(C1N); console.log('observed states (polls): ' + JSON.stringify(STAT)); console.log('help kit: bubbles per phase ' + JSON.stringify(HELP.bubbles) + ', bulb taps ' + HELP.bulbs + ' (' + HELP.bulbNull + ' with no suggestion), rules cards opened ' + HELP.rules + ', bulbs per phase ' + JSON.stringify(HELP.ph));
+  console.log('observed states (polls): ' + JSON.stringify(STAT)); console.log('help kit: bubbles per phase ' + JSON.stringify(HELP.bubbles) + ', bulb taps ' + HELP.bulbs + ' (' + HELP.bulbNull + ' with no suggestion), rules cards opened ' + HELP.rules + ', bulbs per phase ' + JSON.stringify(HELP.ph));
   console.log('\n===== SWEEP SUMMARY =====');
   console.log('games: ' + jobs.length + ' (' + ROT + ' with rotation), checks PASS ' + counts.pass + ' / FAIL-events ' + counts.fail + ', distinct failures ' + fails.length + ', ' + Math.round((Date.now() - t0) / 1000) + ' s');
-  story.forEach(s => console.log('story ' + s.id + ' ' + s.size + ': ' + (s.ended ? 'reached the end' : 'DID NOT END') + ', twist ' + s.twist + ', score ' + s.vp.join('-')));
-  console.log('chapter 1 newcomer (draw until risk>30%, buy best) vs ' + require('./campaign.json').chapters[0].opponent.aiLevel + ': win ' + Math.round(c1.win * 100) + '%, tie ' + Math.round(c1.tie * 100) + '%, goal(15 pts) ' + Math.round(c1.goal * 100) + '% over ' + c1.n + ' games');
   fails.slice(0, 10).forEach((f, i) => console.log((i + 1) + '. [' + f.tag + '] ' + f.kind + ': ' + f.detail + (f.shot ? '  shot: sweep-shots/' + f.shot : '')));
   console.log(fails.length ? 'RESULT: FAIL' : 'RESULT: CLEAN'); process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

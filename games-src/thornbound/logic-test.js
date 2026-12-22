@@ -4,7 +4,7 @@
 // demands (written here as literals, never read back from the engine's data). Failure line: "FAIL R<n>: expected <x>, got <y>".
 // Exit code 1 when any rule fails.
 const path=require('path');const SRC=process.env.LT_SRC||path.join(__dirname,'game','src');
-require(path.join(SRC,'data.js'));require(path.join(SRC,'engine.js'));
+require(path.join(SRC,'data.js'));require(path.join(SRC,'solo-data.js'));require(path.join(SRC,'engine.js'));require(path.join(SRC,'solo.js'));
 const T=TB.test,I=TB.internal;
 const SEC=[],RULES=[];let curSec='';
 function S(name,note){curSec=name;SEC.push({name,note:note||'',first:RULES.length+1})}

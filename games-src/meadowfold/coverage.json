@@ -615,38 +615,47 @@
     {
      "what": "New animal cards",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Card A: tree3, mount1, field home in a tight triangle; track 5/13",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Card B: tree1, mount1, building home in a tight triangle; track 4/10/17",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO"
     },
     {
-     "what": "Other 8 card faces",
-     "published": 8,
-     "ours": 0,
-     "state": "not public",
+     "what": "Seven more card faces (habitat and track), read on publisher pictures",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
      "source": "PHOTO",
-     "note": "searched the leaflet, publisher and shop pages, reviews: pictures show no readable habitats"
+     "note": "seen on three or more pictures; the third number of one card (3/10/15) sits in a dark edge"
     },
     {
      "what": "Mirror reminder card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "a page of the rules book with both ways of one home, instead of a card"
+    },
+    {
+     "what": "Last card face: water, tree of 1 (home), third token hidden; track 4/8/15",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the third token lies under another card on every public picture (publisher, 3 shops, reviews); we use a building, the only colour mix the other nine cards leave open"
     }
    ],
    "rules": [
@@ -654,32 +663,32 @@
      "rule": "Set-up: 32 animal cards",
      "change": "shuffle the 10 new cards into the animal deck (42)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: three-colour box: 42 cards shuffled together",
      "source": "BOOK"
     },
     {
      "rule": "A habitat may be turned in any direction, not mirrored",
      "change": "a habitat may now also be mirrored; the book says it changes nothing for the 32 base cards and matters for some new ones",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: each new card fits turned 6 ways and mirrored; the 42 base cards fit as before",
      "source": "BOOK"
     },
     {
      "rule": "Habitats use one or two token colours",
      "change": "new habitats can use three colours",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: 10 new animals, each with 3 colours and one home",
      "source": "BOOK"
     },
     {
      "rule": "Turn, end, scoring, players",
      "change": "no other change: same turn, end, scoring, 1-4 players",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: the box plays alone and with spirits, set-up otherwise unchanged; 40 games",
      "source": "BOOK"
     },
     {
@@ -878,38 +887,39 @@
     {
      "what": "Double-sided valley boards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Side C spaces: columns 3,4,4,4,4,4,3 around a hole in the middle column",
      "published": 26,
-     "ours": 0,
-     "state": "missing",
+     "ours": 26,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Side D spaces: columns 2,3,3,4,3,4,4,2",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
+     "ours": 25,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Side D dry spaces at start (7 ordinary: both outer columns and 1 space in column 7)",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "PHOTO",
-     "note": "confirm positions on a flat photo"
+     "note": "positions read hex by hex on a flat publisher photo"
     },
     {
      "what": "Reminder cards for C and D",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the scoring panel shows the values of the side in play instead of 4 cards"
     }
    ],
    "rules": [
@@ -917,83 +927,82 @@
      "rule": "Board side A or B",
      "change": "players may pick side C or D; all use the same",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: all players use the same new side",
      "source": "BOOK"
     },
     {
      "rule": "Side C: a space in the middle",
      "change": "no space in the centre; nothing can be placed there",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: side C: nothing lies in the middle; the gap is nobody's neighbour",
      "source": "BOOK"
     },
     {
      "rule": "Building: 5 points with 3+ colours around",
      "change": "side C: 8 points, and only with 4+ different colours around",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: side C: 3 colours = 0; 4 colours (red counts) = 8",
      "source": "BOOK"
     },
     {
      "rule": "Side C other landscapes",
      "change": "all others score as on side A (river)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: side C: river, trees and fields as on side A",
      "source": "BOOK"
     },
     {
      "rule": "All spaces are alike",
      "change": "side D: some spaces start dry; a dry space turns ordinary as soon as water is next to it (checked at game end for scoring)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: side D: 18 hexes start dry; water next to it makes a dry hex ordinary",
      "source": "BOOK"
     },
     {
      "rule": "Trees 1/3/7",
      "change": "side D: 2/4/9 on an ordinary space, 0 on a dry one",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: side D: trees 2/4/9 on ordinary hexes, 0 on a dry one",
      "source": "BOOK"
     },
     {
      "rule": "Fields 5 per group of 2+",
      "change": "side D: 6 per group of 2+ with at least one token on an ordinary space, else 0",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: side D: dry hexes only = 0; 6 when one hex is ordinary",
      "source": "BOOK"
     },
     {
      "rule": "Side D other landscapes",
      "change": "all others score as on side A (river)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js: side D: river and mountains as on side A",
      "source": "BOOK"
     },
     {
      "rule": "Solo suns on C and D",
      "change": "not stated",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js: solo on C and D: no side bonus",
      "source": "BOOK",
-     "note": "the book gives no side bonus for C or D; searched the rule book of this box, the publisher page and web reviews"
+     "note": "our reading: the book names a bonus for side A only, so C and D add none"
     },
     {
      "rule": "Placing on dry spaces",
      "change": "assume placing and habitats work as usual",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "BOOK",
-     "note": "the book limits no placing on dry spaces; only scoring is stated"
+     "state": "in",
+     "test": "boxes-test.js: side D: dry hexes take any token",
+     "source": "BOOK"
     },
     {
      "rule": "With the other modules",

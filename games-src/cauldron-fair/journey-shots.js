@@ -1,0 +1,15 @@
+// Pictures of the journey: node journey-shots.js <dir> [sizes]   map at the start, half way, at the end; a stop card; a result; my wagon; the table of a stop; nine scenes
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), OUT = process.argv[2], LIVE = path.join(__dirname, '../../games/cauldron-fair');
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/' ? path.join(__dirname, 'cauldron-fair.html') : path.join(LIVE, u); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': u === '/' ? 'text/html' : /webp$/.test(f) ? 'image/webp' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+srv.listen(0, async () => { const b = await chromium.launch();
+  await Promise.all((process.argv[3] || '2048x1146,402x724').split(',').map(async s => { const [W, H] = s.split('x').map(Number), c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: W < 600, isMobile: W < 600 }), p = await c.newPage(); p.on('pageerror', e => console.log(s, 'ERR', e.message));
+    const shot = async n => { await p.waitForTimeout(250); await p.screenshot({ path: path.join(OUT, n + '-' + W + '.png') }); };
+    await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForSelector('[data-a=story]'); await shot('title');
+    const at = n => p.evaluate(n => { const ch = {}; CAMPAIGN.chapters.slice(0, n).forEach((c, i) => ch[c.id] = { beaten: true, stars: 1 + i % 3, tries: 1, losses: 0 }); localStorage.setItem('gns-campaign-cauldron', JSON.stringify({ v: 1, road: 1, ch, unlocked: [] })); GXC.load(); GXC.open(); }, n);
+    for (const n of [0, 9, 20]) { await at(n); await shot('map' + n); }
+    await at(9); await p.evaluate(() => GXJ.card(CAMPAIGN.chapters[9])); await shot('card');
+    await p.evaluate(() => { GXC.play('c6'); }); await p.waitForSelector('.gxs-skip'); await p.click('.gxs-skip'); await p.waitForTimeout(1500); await shot('table');
+    await p.evaluate(() => { while (G.phase !== 'over') { CF.pending(G).forEach(x => { const m = Object.assign({}, CF.AI.choose(G, x, 'easy')); delete m.label; CF.apply(G, x, m); }); } G.winner = 0; G.players[0].vp = 60; G.players[1].vp = 41; GXC.finish(G); }); await p.waitForSelector('.gxs-skip'); await p.waitForTimeout(500); await shot('won'); await p.click('.gxs-skip'); await p.waitForTimeout(700); await shot('result');
+    await p.evaluate(() => { GXJ.shut(); campWagon(); }); await shot('wagon');
+    for (const [n, id, ph, k] of [['s-open', 'open', '', 4], ['s-n1', 'n1', 'before', 1], ['s-n3', 'n3', 'before', 3], ['s-r3', 'r3', '', 5], ['s-n6', 'n6', 'before', 1], ['s-r4', 'r4', '', 6], ['s-n8', 'n8', 'before', 0], ['s-c10', 'c10', 'before', 0], ['s-end', 'end', '', 4]]) { await p.evaluate(([id, ph]) => GXStory.play(id, ph), [id, ph]); await p.waitForTimeout(150); for (let i = 0; i < k; i++) { await p.click('.gxs-go'); await p.waitForTimeout(300); } await p.waitForTimeout(1000); await shot(n); await p.evaluate(() => GXStory.close()); }
+    await c.close(); })); await b.close(); srv.close(); });

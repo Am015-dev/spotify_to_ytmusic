@@ -1,6 +1,10 @@
 // boxes: "Boxes and maps", the page behind the title button: which map, which optional rules, which expansions. Every switch is off in the first game;
 // the choice is remembered. A new option = one line in OPTS (its key goes straight into VT.newGame).
 var OPTS = [
+  { k: 'salt', n: 'Salt', t: 'Salt cities. Salt stands for any other good.' },
+  { k: 'forum', n: 'Forum tiles', t: 'Start with a blue tile. Each Herald takes one more.' },
+  { k: 'auction', n: 'Tile auction', t: 'Bid points for your first forum tile.' },
+  { k: 'forum8', n: 'Eight more tiles', t: 'The small forum box, alone or mixed in.' },
   { k: 'early', n: 'Early scoring', t: 'Your first Herald counts your points. Best gets 2 coins, second 1.' },
   { k: 'rich', n: 'Coins instead of goods', t: 'Start with an empty storehouse and 25 coins or more.' }];
 function loadOpts() { try { UI.opt = JSON.parse(LS.get('opt')) || {}; } catch (e) { UI.opt = {}; } UI.map = LS.get('map') || null; }
@@ -10,8 +14,8 @@ function boxLine() { var on = optsOn(); return on.length ? 'With: ' + on.map(fun
 function showBoxes() {
   var maps = D.mapsFor(UI.np), now = mapNow();
   drawer('Boxes and maps', '<h3 class="ph">Map for ' + UI.np + ' players</h3><div class="bxs" role="radiogroup" aria-label="Map">' + maps.map(function (m) {
-    return '<button type="button" class="bx" role="radio" data-map="' + m + '" aria-checked="' + (m === now) + '"><b>' + D.MAP_NAME[m] + '</b><span>' + D.MAPS[m].PROVS.length + ' regions, ' + (D.MAPS[m].CITIES.length - 1) + ' cities</span></button>'; }).join('') + '</div>' +
-    '<h3 class="ph">Extra rules</h3><div class="bxs">' + OPTS.map(function (o) {
+    return '<button type="button" class="bx" role="radio" data-map="' + m + '" aria-checked="' + (m === now) + '"><b>' + D.mapName(m) + '</b><span>' + D.MAPS[m].PROVS.length + ' regions, ' + (D.MAPS[m].CITIES.length - 1) + ' cities</span></button>'; }).join('') + '</div>' +
+    '<h3 class="ph">Boxes and extra rules</h3><div class="bxs">' + OPTS.map(function (o) {
       return '<button type="button" class="bx" role="switch" data-opt="' + o.k + '" aria-checked="' + !!UI.opt[o.k] + '"><b>' + o.n + ': ' + (UI.opt[o.k] ? 'on' : 'off') + '</b><span>' + o.t + '</span></button>'; }).join('') + '</div>');
   function again(sel) { showTitle(); showBoxes(); var b = $('#drawer ' + sel); if (b) b.focus(); }
   $('#drawer').querySelectorAll('[data-map]').forEach(function (b) { b.onclick = function () { UI.map = b.getAttribute('data-map'); LS.set('map', UI.map); again('[data-map="' + UI.map + '"]'); }; });
