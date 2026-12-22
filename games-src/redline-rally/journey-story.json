@@ -38,34 +38,34 @@
 "bex(flat): Close is not won. | -kit +bex@46 bex>cup",
 "you: What a nice yellow cup. | -bex> you!nod"]},
 "end":{"bg":"lagoon","cast":"you@24 bex@52","lines":[
-"bex(oh): Second. So this is what it looks like from here. | bex!laugh",
+"bex(glad): Second. So this is what it looks like from here. | bex!laugh",
 "you: You wrote to everybody how to beat you. You must have wanted it!",
 "bex(sad): Forty wins. Forty times I got out of the car, and the road behind me was empty.",
 "bex: When you all came in, the band had gone home. I had nobody to tell. | bex!shrug",
 "you: So you did not want me to win.",
-"bex: I wanted somebody to be there. | bex!hug",
+"bex(glad): I wanted somebody to be there. | bex!hug",
 "dax: Ten thousand people. I counted twice. And one was missing, so I came down. | +dax@80 dax!wave",
 "you: I wrote you a note. It says: brake later in the last corner. | you>note",
-"bex(cross): I never brake late. Again. Tomorrow. All of you! | bex!jump",
+"bex(glad): I never brake late. Again. Tomorrow. All of you! | bex!jump",
 "mara: And the parcel? You never opened it. | -dax +mara@80 mara>parcel",
 "you: It says: for the driver of the red car. Oh. It is a cup! | you>newcup you!cheer"]}
 },
 "stops":{
-"c1":{"foe":"juno","pre":"open","before":[
+"c1":{"bg":"canyon","foe":"juno","pre":"open","before":[
 "juno: Sorry I am late! Has it started? | juno!wave",
 "you: The note says: play as many cards as your gear. | you>note",
 "dax(cross): Three people in the stand. Three too many. | -juno +dax@80 dax!hips"],
 "won":["juno: You drive like somebody with a delivery! | juno!laugh","mara: The car came back in one piece. I had planned for two. | mara!nod"],
 "close":"juno(oh): By a bumper! I braked late. I do everything late.",
 "lost":"juno: I was early for once! Do not tell anyone. Again? | juno!cheer"},
-"c2":{"foe":"pia","before":[
+"c2":{"bg":"canyon","foe":"pia","before":[
 "pia: Do not mind me. I will be right behind you. | pia!wave",
 "you: The note says: stop beside or behind a car, and it pulls you two spaces on. | you>note",
 "pia(oh): Who told you that? That is my whole secret! | pia!jump"],
 "won":["pia: I looked into your mirror and you were gone. | pia!shrug","mara: Nine people today. One of them had paid. | mara>ticket"],
 "close":"pia: I could read the number on your back. Lovely number. | pia!nod",
 "lost":"pia: Thank you for the wind! Shall I carry you next time? | pia!laugh"},
-"c3":{"foe":"dax","cast":"you@18 bex@46 dax@80","before":[
+"c3":{"bg":"canyon","foe":"dax","cast":"you@18 bex@46 dax@80","before":[
 "dax: I like a race with nobody in it. You are somebody. | dax!shake",
 "bex(flat): The road behind me is always empty. | bex>cup",
 "you: Is she the champion? The note says: if you are last, take the help. You get one space and one cooling. | -bex< you>note",
@@ -73,21 +73,21 @@
 "won":["dax(sad): You overtook me. You waved. Nobody waves. | dax!sulk","dax: Twenty-one people. Two of them know my name now. Terrible."],
 "close":"dax: I heard you breathing the whole last lap. | dax!shake",
 "lost":"dax: Peace at last. You may try again. Quietly. | dax!nod"},
-"c4":{"foe":"oto","before":[
+"c4":{"bg":"moor","pre":"r2","foe":"oto","before":[
 "oto: Come in out of the rain. The engine is warm. I am sitting on it. | oto!wave",
 "you: The note says: the first bend is fast. Go in with gear four! | you>note",
 "oto: Four? I have not used four since spring. | oto!shrug"],
 "won":["oto: So that is where the road goes. I must try it. | oto!laugh","mara: He gave the car a blanket. It rattles less. | mara!nod"],
 "close":"oto(oh): Nearly! I almost woke up.",
 "lost":"oto: Slow and warm wins too. Tea before you go again? | oto>coffee"},
-"c5":{"foe":"kit","before":[
+"c5":{"bg":"moor","foe":"kit","before":[
 "kit: Three new parts in my car. Tuned, naturally. | kit!hips",
 "mara: You get three as well. Everybody has three, that is the rule. | mara>spanner",
 "you: The note says: do not take the best parts. Take the ones that fit together. | you>note"],
 "won":["kit(cross): Impossible. I was told exactly what to do! | kit!jump","you: Told? By whom?","kit: By nobody. Good day. | -kit>"],
 "close":"kit(oh): One length. I shall write to somebody about this.",
 "lost":"kit: Do not be sad. Somebody has to finish behind me, naturally. | kit!bow"},
-"c6":{"foe":"juno","before":[
+"c6":{"bg":"moor","foe":"juno","before":[
 "you: Somebody is behind my car! Stop! | you!point",
 "dax(oh): I was... counting your wheels. Four. Too many. | -juno +dax@78 dax>sandwich",
 "you: The note says: look at the sky before you look at the road. | -dax> you>note",
@@ -95,21 +95,21 @@
 "won":["juno: Your note about the sky was good. Mine only said... oh. | juno!hide","you(oh): Yours? Juno, you get notes?"],
 "close":"juno(oh): Another metre and I had you. Late again!",
 "lost":"juno: Rain helps those who never brake. | juno!laugh"},
-"c7":{"foe":"pia","before":[
+"c7":{"bg":"moor","foe":"pia","before":[
 "juno: Here, read it yourself. It says: the red car runs hot in the last corner. Push it there. | -pia +juno@78 juno>note",
 "you(oh): That is how to beat ME! And it is the same ring! | you!jump",
 "pia: We all have them. Mine says: five cars, so the last two get help. I shall be one. | -juno +pia@78 pia>note"],
 "won":["pia: You left me no wind at all. That is almost rude. | pia!laugh","dax(cross): Two hundred people. They have started to sing. | -mara< +dax@50 dax!sulk"],
 "close":"pia(oh): If the line were one car further on! | pia!jump",
 "lost":"pia: I stayed behind you till it mattered. That is all I know. | pia!nod"},
-"c8":{"foe":"oto","before":[
+"c8":{"bg":"riviera","pre":"r3","foe":"oto","before":[
 "oto: Sea! Sun! My engine is asleep and so am I. | oto!wave",
 "you: The note says: there is a sign at every corner. Read it before you turn. | you>note",
 "oto: I read one. It said gravel. Then I was in it. | oto!shrug"],
 "won":["oto: My cup? Brown, no nick. I dropped it once, it bounced. | oto>coffee","you: Not Oto, then."],
 "close":"oto(oh): You passed me while I was looking at a boat.",
 "lost":"oto: The boat was faster than both of us. Try again. | oto!laugh"},
-"c9":{"foe":"dax","before":[
+"c9":{"bg":"riviera","foe":"dax","before":[
 "dax: One shelf of parts and four drivers. We pick in turn. I hate queues. | dax!sulk",
 "mara: I drink from a tin mug. You may stop looking at me like that. | mara>coffee",
 "you: The note says: take what the others need. | you>note",
@@ -117,7 +117,7 @@
 "won":["dax(sad): It was me at your car, in the rain. I took your sandwich. | dax!hide","you: I knew. There was a moustache hair on the plate. | you!laugh"],
 "close":"dax: Good race. I did not enjoy it. I may have enjoyed it. | dax!shrug",
 "lost":"dax: Four hundred people cheered for me. I had to sit down. | dax!hide"},
-"n1":{"foe":"kit","before":[
+"n1":{"bg":"riviera","foe":"kit","before":[
 "kit(sad): I believed the notes were for me. Because I am me. | kit!sulk",
 "mara: New parts on my shelf, clever ones. Read them twice. | mara>spanner",
 "kit: Today nobody helps me. I burned mine. I want to know if I am any good. | kit!point",
@@ -125,7 +125,7 @@
 "won":["kit: Second. And I did every corner myself. | kit!laugh","kit: Bex was the only one who did not laugh at me. She asked how it felt. Odd, no? | kit!shrug"],
 "close":"kit(oh): That was the best race of my life, and I lost it!",
 "lost":"kit: I am good! Nat... No. I was lucky. Again? | kit!cheer"},
-"n2":{"foe":"juno","before":[
+"n2":{"bg":"lagoon","pre":"r4","foe":"juno","before":[
 "juno: Two laps only, the drivers are on strike. I am on strike too, but I overslept it. | juno!shrug",
 "you: The note says: be bold in the press corner. Sponsors like photographs. | you>note",
 "juno: It is still warm, this note. And it smells of coffee! | juno!point"],
@@ -135,7 +135,7 @@
 "bex: They all read. Nobody has. | bex!shrug -bex>"],
 "close":"juno: One second late! That is early for me. | juno!laugh",
 "lost":"juno: I looked good in the photograph. You were behind my ear. | juno!laugh"},
-"n3":{"foe":"pia","before":[
+"n3":{"bg":"lagoon","foe":"pia","before":[
 "pia: Six cars. That is five to be behind. Bliss! | pia!cheer",
 "you: Why does she do it, Pia? You are always near everybody.",
 "pia: Not near her. Nobody is. You see a red helmet, then you see dust. | pia!shake",
@@ -143,7 +143,7 @@
 "won":["pia: I asked her once if she wanted company. She said: too slow. She looked sad. | pia!shrug","dax: Three thousand. They brought a band. Where is Bex? She never stays for the band. | -mara< +dax@50"],
 "close":"pia(oh): Six cars and one photograph! | pia!jump",
 "lost":"pia: You were in the crowd, I was in the wind. Again! | pia!wave"},
-"n4":{"foe":"kit","before":[
+"n4":{"bg":"lagoon","foe":"kit","before":[
 "kit: Weather, signs, parts, three laps. Everything at once. I have not slept. | kit!laugh",
 "mara: A buyer came for the red car. Good money. | mara!hips",
 "you: And?",
@@ -152,7 +152,7 @@
 "won":["kit: Beat her tomorrow. Or be close. I think close is what she wants. | kit!hug","mara: If you break the car, break it in front of everybody. | mara!nod"],
 "close":"kit: Side by side for three laps! I would pay to watch us. | kit!laugh",
 "lost":"kit: I won, and I did not say naturally. Be proud of me. | kit!cheer"},
-"n5":{"foe":"bex","before":[
+"n5":{"bg":"lagoon","post":"end","foe":"bex","before":[
 "you: The seat is empty. No note today.",
 "bex: You know it all. | bex>cup",
 "you: Then tell me one thing. Why? | you!point",

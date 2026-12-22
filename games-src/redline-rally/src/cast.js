@@ -10,6 +10,12 @@ var ARMS = {   /* [left, right]: shoulder, elbow, hand; the light comes from the
   hold: [[[33, 112], [25, 134], [28, 154]], [[87, 112], [98, 132], [110, 116]]],
   hide: [[[33, 112], [26, 96], [44, 84]], [[87, 112], [94, 96], [76, 84]]]
 };
+var MOOD = {   /* brows and mouth over the face; 'oh' is the gasp of art.js */
+  sad: Ln('M41 50L53 45M79 50L67 45', '#4a2a1c', 3) + Ln('M52 73Q60 65 68 73', '#8a2f2a', 2.8),
+  cross: Ln('M41 44L54 50M79 44L66 50', '#4a2a1c', 4) + Ln('M53 71H67', '#8a2f2a', 2.8),
+  sly: Ln('M41 47H53M67 47L79 42', '#4a2a1c', 3) + Ln('M52 68Q61 74 70 65', '#8a2f2a', 2.8),
+  flat: Ln('M41 47H53M67 47H79', '#4a2a1c', 3) + Ln('M53 70H67', '#8a2f2a', 2.8)
+};
 var THING = {   /* things to hold, box 40 x 40, held at the middle of the bottom edge */
   note: A('M5 2H35V36H5Z', '#fffaf0') + A('M27 2L35 10H27Z', '#e2d3ae') + Ln('M10 10H22M10 16H28', '#8f7fa0', 2.4) + '<path d="M26.5 22.5A6 6 0 1 0 28 27" fill="none" stroke="#a8683c" stroke-width="2.6"/>',
   cup: Ln('M29 14Q39 14 36 23Q34 28 28 27', '#c98a12', 4) + A('M7 8H31L28 36H10Z', '#f3b63f') + A('M22 8H31L28 36H22Z', '#ffd875') + '<ellipse cx="19" cy="8" rx="12" ry="3.6" fill="#6d3b22"/>' + A('M10 4L15 11L18 4Z', '#fff2d6'),
@@ -25,11 +31,19 @@ var THING = {   /* things to hold, box 40 x 40, held at the middle of the bottom
 function person(id, o) {
   o = o || {}; var f = SUIT[id] || SUIT.you, d = mix(f, INK, .28), l = mix(f, '#ffe7a6', .35), a = ARMS[o.hold ? 'hold' : o.pose || ''] || ARMS[''], sk = (FACE[id] || FACE.you).sk;
   var arm = function (q, c) { var j = 'M' + q[0].join(' ') + 'L' + q[1].join(' ') + 'L' + q[2].join(' '); return Ln(j, c, 15) + Ci(q[2][0], q[2][1], 7.6, sk); };
-  var head = face(id === 'you' ? '' : id, f).replace('<svg class="face', '<svg x="10" y="2" width="100" height="100" data-mood="' + (o.mood || '') + '" class="face');
-  return '<g class="ps">' + arm(a[0], d) + A('M36 150H58V194H38Z', d) + A('M62 150H84L82 194H62Z', f) + A('M30 194Q32 186 58 188V204H30Z', INK) + A('M90 194Q88 186 62 188V204H90Z', '#3f3360') +
+  var md = o.mood || (id === 'bex' ? 'flat' : ''), own = MOOD[md], head = face(id === 'you' ? '' : id, f).replace('<svg class="face', '<svg x="10" y="2" width="100" height="100" data-mood="' + (md === 'oh' ? 'gasp' : md) + '" class="face');
+  if (own) head = head.replace('<g class="mo">', '<g class="mo" style="display:none">') + own;
+  return '<g class="ps">' + (o.bare ? '' : arm(a[0], d)) + A('M36 150H58V194H38Z', d) + A('M62 150H84L82 194H62Z', f) + A('M30 194Q32 186 58 188V204H30Z', INK) + A('M90 194Q88 186 62 188V204H90Z', '#3f3360') +
     A('M29 108Q32 94 60 94T91 108L87 156H33Z', f) + A('M68 94Q90 96 91 108L87 156H70Q78 124 68 94Z', l) + Ln('M60 98V152', d, 2.4) + A('M33 144H87V152H33Z', INK) + A('M54 143H66V153H54Z', '#f3b63f') + Ci(77, 116, 6.4, CREAM) + head +
-    arm(a[1], l) + (o.hold && THING[o.hold] ? '<g transform="translate(' + (a[1][2][0] - 20) + ' ' + (a[1][2][1] - 36) + ')">' + THING[o.hold] + '</g>' : '') + '</g>';
+    (o.bare ? '' : arm(a[1], l)) + (o.hold && THING[o.hold] ? '<g transform="translate(' + (a[1][2][0] - 20) + ' ' + (a[1][2][1] - 36) + ')">' + THING[o.hold] + '</g>' : '') + '</g>';
 }
 function svgUrl(w, h, s) { return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w * 3 + '" height="' + h * 3 + '"><style>.mg,.mw{display:none}[data-mood=gasp] .mg,[data-mood=grin] .mw{display:block}[data-mood=gasp] .mo,[data-mood=grin] .mo{display:none}</style>' + s + '</svg>'); }
 var FIGS = {};
 function castFig(id) { return FIGS[id] || (FIGS[id] = { src: svgUrl(120, 210, person(id, { pose: id === 'bex' ? '' : id === 'dax' ? 'hips' : '', hold: id === 'bex' ? 'cup' : '' })), ar: 120 / 210 }); }
+
+/* for the stage of the story (shell/gx-story.js): body with the mood, arms apart so that they can wave and point */
+function actorOf(id) {
+  if (!SUIT[id]) return null; var f = SUIT[id];
+  return { box: [120, 206], moods: ['oh', 'sad', 'cross', 'sly', 'flat', 'glad'], svg: function (m) { return person(id, { mood: m, bare: 1 }); },
+    arms: { box: [30, 66], pivot: [15, 9], hand: [15, 56], at: [[34, 113], [86, 113]], svg: Ln('M15 9V46', mix(f, INK, .16), 15) + Ln('M18 9V44', mix(f, '#ffe7a6', .3), 5) + Ci(15, 54, 7.6, (FACE[id] || FACE.you).sk) } };
+}

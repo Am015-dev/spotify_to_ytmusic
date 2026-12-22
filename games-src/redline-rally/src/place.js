@@ -8,6 +8,12 @@ var RR_PLACE = (function () {
     lagoon: { ink: '#25304f', sun: '#fff3cf', shade: 'rgba(28,40,84,.32)', leaf: '#3f8a58', leafL: '#a9c45c', shut: '#25304f', g: ['#e9d3a0', '#f3e2b8', '#a9b866'] }
   };
   var NAMES = ['canyon', 'moor', 'riviera', 'lagoon'], cache = {};
+  /* paints with a WORLD of its own: the race's people and flags stay as they are */
+  function borrow(o, f) { var w = WORLD; WORLD = { x0: 0, y0: 0, w: o.w, h: o.h, flags: [], crowd: [], boats: [], glints: [], mills: [] }; try { return f(WORLD); } finally { WORLD = w; } }
+  function people(c, W, full, r) {
+    W.crowd.forEach(function (p) { if (r() > full) return; c.fillStyle = CROWD[p.c]; c.beginPath(); c.ellipse(p.x, p.y - 3, 3.7, 5, 0, 0, 7); c.fill(); c.fillStyle = ['#f6cfa6', '#a5673f', '#ffdcc0'][Math.floor(p.p) % 3]; c.beginPath(); c.arc(p.x + .6, p.y - 9.6, 2.9, 0, 7); c.fill(); });
+    W.flags.forEach(function (f) { c.strokeStyle = '#33265a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(f.x, f.y - 26); c.stroke(); c.fillStyle = f.c; c.beginPath(); c.moveTo(f.x, f.y - 26); c.quadraticCurveTo(f.x + 9, f.y - 30, f.x + 20, f.y - 24); c.lineTo(f.x + 20, f.y - 13); c.quadraticCurveTo(f.x + 9, f.y - 18, f.x, f.y - 14); c.fill(); });
+  }
   function build(o) {
     var road = [o.start].concat(o.stops), pts = [];
     GXJ.segs(road).forEach(function (s) { for (var t = 0; t < 1; t += .04) { var u = 1 - t; pts.push([0, 1].map(function (k) { return u * u * u * s[0][k] + 3 * u * u * t * s[1][k] + 3 * u * t * t * s[2][k] + t * t * t * s[3][k]; })); } });
@@ -25,12 +31,10 @@ var RR_PLACE = (function () {
       var tk = { id: 'sunline', dense: [], list: [], seg: 30, at: function () { return { x: -9999, y: -9999, a: 0 }; } }, k = new Kit(c, tk, th);
       k.clear = function (x0, y0, x1, y1, m) { return !hit(x0, y0, x1, y1, m == null ? o.pave : m); }; k.busy = function (x0, y0, x1, y1) { keep.push([x0, y0, x1, y1]); }; return k;
     }
-    /* paints with a WORLD of its own: the race's people and flags stay as they are */
-    function borrow(f) { var w = WORLD; WORLD = { x0: 0, y0: 0, w: o.w, h: o.h, flags: [], crowd: [], boats: [], glints: [], mills: [] }; try { return f(WORLD); } finally { WORLD = w; } }
     function paper(f) { var B = o.pad, q = o.q, cv = document.createElement('canvas'); cv.width = (o.w + 2 * B[0]) * q; cv.height = (o.h + 2 * B[1]) * q; var c = cv.getContext('2d'); c.setTransform(q, 0, 0, q, B[0] * q, B[1] * q); f(c); return '<image href="' + cv.toDataURL('image/webp', .92) + '" x="' + -B[0] + '" y="' + -B[1] + '" width="' + (o.w + 2 * B[0]) + '" height="' + (o.h + 2 * B[1]) + '"/>'; }
     function land() {
       if (cache[o.id]) return cache[o.id];
-      return cache[o.id] = paper(function (c) { borrow(function (W) {
+      return cache[o.id] = paper(function (c) { borrow(o, function (W) {
         o.draw(c, NAMES.map(function (n) { var k = kit(c, LANDS[n]); k.name = n; return k; }), hit);
         o.stands.forEach(function (s, i) { if (s) stand(kit(c, LANDS[NAMES[o.act[i]]]), s, i); });
         W.boats.forEach(function (b) { drawBoat(c, b, 0); });
@@ -39,13 +43,12 @@ var RR_PLACE = (function () {
     function stand(k, s, i) { k.stand4(s[0], s[1], o.sz[0], o.sz[1], ['#e2452b', '#1f8b97', '#f3b63f'][i % 3]); k.layShade(); k.stand(); }
     /* the people in the stands: more with every race that is done */
     function crowd(done) {
-      return paper(function (c) { borrow(function (W) {
+      return paper(function (c) { borrow(o, function (W) {
         var blank = document.createElement('canvas').getContext('2d'), r = rng(77);
         o.stands.forEach(function (s, i) {
           if (!s) return; W.crowd = []; W.flags = []; var k = kit(blank, LANDS.riviera); k.stand4(s[0], s[1], o.sz[0], o.sz[1], '#e2452b'); if (!done[i]) return;
           var full = .1 + .9 * Math.pow((i + 1) / o.stands.length, .85);
-          W.crowd.forEach(function (p) { if (r() > full) return; var f = CROWD[p.c]; c.fillStyle = f; c.beginPath(); c.ellipse(p.x, p.y - 3, 3.7, 5, 0, 0, 7); c.fill(); c.fillStyle = ['#f6cfa6', '#a5673f', '#ffdcc0'][Math.floor(p.p) % 3]; c.beginPath(); c.arc(p.x + .6, p.y - 9.6, 2.9, 0, 7); c.fill(); });
-          W.flags.forEach(function (f) { c.strokeStyle = '#33265a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(f.x, f.y - 26); c.stroke(); c.fillStyle = f.c; c.beginPath(); c.moveTo(f.x, f.y - 26); c.quadraticCurveTo(f.x + 9, f.y - 30, f.x + 20, f.y - 24); c.lineTo(f.x + 20, f.y - 13); c.quadraticCurveTo(f.x + 9, f.y - 18, f.x, f.y - 14); c.fill(); });
+          people(c, W, full, r);
         });
       }); });
     }
@@ -128,5 +131,26 @@ var RR_PLACE = (function () {
       k.forEach(function (q) { q.layShade(); }); k.forEach(function (q) { q.stand(); });
       WORLD.boats.push({ k: 'sail', x: 350, y: 150, s: .7 }, { k: 'yacht', x: 60, y: 748, s: .7, c: '#e2452b' }, { k: 'row', x: 60, y: 474, s: .7 });
     } });
-  return { wide: wide, tall: tall };
+  /* the place behind the actors: the paddock of a country. 600 units high, as wide as the stage; full = how many people sit in the stand */
+  function paddock(name, full) {
+    return function (g, w, h) {
+      var W = Math.ceil(w * 600 / h), m = W / 2, th = LANDS[name], r = rng(8), i, x; g.save(); g.scale(h / 600, h / 600); borrow({ w: W, h: 600 }, function (Wd) {
+        var k = new Kit(g, { id: 'sunline', dense: [], list: [], seg: 30, at: function () { return { x: -9999, y: -9999, a: 0 }; } }, th); k.name = name; k.clear = function () { return true; };
+        sky(k, 300, '#4fa3b8', '#f6c37a', '#ffe39d', m + W * .24); cloud(k, m - W * .3, 70, 1.2, '#fff0cb'); cloud(k, m + W * .1, 40, .9, '#fff0cb');
+        if (name === 'riviera' || name === 'lagoon') { k.R(0, 268, W, 100, '#1f8b97'); waves(k, 0, 280, W, 330, 14, 3); for (i = 0; i < 16; i++) k.R(m + W * .24 - 40 + r() * 70, 272 + r() * 50, 14 + r() * 20, 2.4, '#ffe7a6'); }
+        else if (name === 'canyon') { k.S('M-20 310L' + W * .06 + ' 170H' + W * .24 + 'L' + W * .32 + ' 310ZM' + W * .5 + ' 310L' + W * .56 + ' 220H' + W * .7 + 'L' + W * .76 + ' 310Z', '#d98a5e'); k.S('M' + W * .19 + ' 170H' + W * .24 + 'L' + W * .32 + ' 310H' + W * .23 + 'ZM' + W * .67 + ' 220H' + W * .7 + 'L' + W * .76 + ' 310H' + W * .7 + 'Z', '#f3b57e'); }
+        else { k.S('M0 310Q' + W * .2 + ' 200 ' + W * .45 + ' 270T' + W + ' 230V330H0Z', '#8fb58a'); }
+        k.R(0, name === 'riviera' || name === 'lagoon' ? 326 : 296, W, 320, th.g[1]); patches(k, [0, 330, W, 420], 12, 5);
+        for (x = 10 + r() * 30; x < W; x += 66 + r() * 40) { var y = 352 + r() * 14; if (name === 'canyon') { if (r() > .4) cactus(k, x, y, 1.3); } else if (name === 'moor') { r() > .7 ? sheep(k, x, y, 1.4) : k.tree(x, y, 1.2 + r() * .4); } else if (r() > .45) k.house(x, y, 50 + r() * 16, 40 + r() * 26, 20, name === 'lagoon' ? '#d9956a' : ['#f9e2b8', '#eea27c', '#f3c062'][i++ % 3], name === 'lagoon' ? '#5d6478' : '#cc4a2e', r, 'chim'); else if (name === 'riviera') k.palm(x, y, 1.2); else k.tree(x, y, 1.1); }
+        if (name === 'moor' && W > 700) mill(k, W * .9, 366, 1.5); if (name === 'lagoon') k.lighthouse(W * .95, 366, 1.1);
+        k.layShade(); k.stand();
+        k.pits(m - W * .02 - 372 * (W < 760 ? .5 : 1), 424, W < 760 ? 3 : 6); k.stand4(m + (W < 760 ? 20 : 60), 424, W < 760 ? 150 : 330, 4, '#e2452b'); k.layShade(); k.stand();
+        /* the paddock floor */
+        k.R(0, 424, W, 190, '#8d8390'); k.R(0, 424, W, 7, '#fff2d6'); g.globalAlpha = .12; for (i = 0; i < 26; i++) k.E(r() * W, 440 + r() * 160, 40 + r() * 90, 5 + r() * 9, r() > .5 ? '#ffffff' : '#33265a'); g.globalAlpha = 1; for (x = -40; x < W; x += 190) k.P([[x + 60, 446], [x + 72, 446], [x + 22, 600], [x + 6, 600]], '#fff2d6');
+        drawCar(g, 0, W < 760 ? m - 40 : m - 20, 474, .12, { k: 1.9, empty: 1 });   /* the red car, always there */
+        Wd.crowd = Wd.crowd.filter(function (p) { return p.s === 1; }); people(g, Wd, full, r);
+      }); g.restore();
+    };
+  }
+  return { wide: wide, tall: tall, paddock: paddock };
 })();

@@ -1,6 +1,6 @@
 # Redline Rally: the journey "The Yellow Cup"
 
-A touring year in the red car: 14 races on the four published circuits, four countries, four bosses. Every race is the published game or a published module
+A touring year in the red car: 14 races on the four published circuits, four countries, four bosses. Bex drives only in the last one. Every race is the published game or a published module
 (garage, weather, road signs, season event). No rule of our own, no head start for anybody. The old nine races keep their ids c1 to c9 (an old save stands where it stood), n1 to n5 are new.
 
 ## The question
@@ -37,7 +37,7 @@ Kit saves heat and never risks a corner. Juno brakes late. Dax keeps away from o
 |---|---|---|---|---|---|
 | 1 | c1 | Canyon x1, 1 | Juno | win | gear = cards you play |
 | 2 | c2 | Canyon x1, 3 | Pia | top 2 | slipstream |
-| 3 | c3 | Canyon x2, 3 | **Dax, boss** | in front of Dax | the last car gets help |
+| 3 | c3 | Canyon x2, 3 | **Dax, boss** | win | the last car gets help |
 | 4 | c4 | Foxmoor x1, 3 | Oto | top 2 | the fast bend, gear 4 |
 | 5 | c5 | Foxmoor x1, 3 | Kit | top 2 | three parts in the car |
 | 6 | c6 | Foxmoor x2, 3 | Juno | top 2 | weather |
@@ -50,8 +50,29 @@ Kit saves heat and never risks a corner. Juno brakes late. Dax keeps away from o
 | 13 | n4 | Lagoon x3, 3, weather and signs | Kit | top 2 | everything at once |
 | 14 | n5 | Lagoon x3, 4 | **Bex, boss** | win | no note |
 
-Difficulty is only how well the rivals plan: a mix of easy, normal and hard drivers per stop and level (`setup.mix`, first letter = the rival of the stop).
+Difficulty is only how well the rivals plan: a mix of drivers per stop and level (`setup.mix`, one letter each: gentle, easy, mild, normal, hard; first letter = the rival of the stop).
 After two losses "Easier game" makes every driver one step gentler. Old rules of the journey (tighter corners, 4 heat) are gone.
 
 ## Win rates
-Careful beginner = `sense` in sim-race.js. Table: see the end, written by `node sim-race.js journey`.
+Goal reached by a careful beginner (`sense` in sim-race.js: looks one corner ahead, always the first three parts, buys nothing), 300 races each, about 3 points of swing.
+Measured with `node sim-race.js journey 300`; it checks the limits itself (stops 1 to 3: 70 to 85 %, last boss 35 to 45 %, neighbours at most 10 apart, levels in order).
+On Riviera and Lagoon this player wins only 16 % of a race against three normal rivals (fair: 25 %), so the gentler drivers stay in those fields longer.
+
+| Stop | easy | medium | hard | rounds |
+|---|---|---|---|---|
+| 1 c1 | 88 % | 81 % | 56 % | 10.1 |
+| 2 c2 | 89 % | 74 % | 63 % | 10.1 |
+| 3 c3 | 88 % | 73 % | 47 % | 20.5 |
+| 4 c4 | 84 % | 72 % | 57 % | 9.0 |
+| 5 c5 | 84 % | 69 % | 53 % | 9.0 |
+| 6 c6 | 79 % | 69 % | 50 % | 17.5 |
+| 7 c7 | 84 % | 65 % | 53 % | 17.8 |
+| 8 c8 | 83 % | 66 % | 47 % | 10.8 |
+| 9 c9 | 83 % | 63 % | 48 % | 20.7 |
+| 10 n1 | 76 % | 55 % | 37 % | 20.5 |
+| 11 n2 | 72 % | 52 % | 38 % | 16.1 |
+| 12 n3 | 77 % | 46 % | 33 % | 15.7 |
+| 13 n4 | 69 % | 43 % | 29 % | 23.8 |
+| 14 n5 | 51 % | 38 % | 21 % | 23.9 |
+
+Longest: 24 rounds. Estimated 12 to 16 minutes from the measured 15 to 23 s a round plus choosing; not timed with a person.

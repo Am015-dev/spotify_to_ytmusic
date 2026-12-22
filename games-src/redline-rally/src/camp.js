@@ -18,10 +18,21 @@ var campHooks = {
   figure: castFig, me: function () { return castFig('you'); },
   mark: function (on) { var f = on ? '#e2452b' : '#ddd2bb'; return '<path d="M4 19V2" stroke="' + (on ? '#33265a' : '#a99c80') + '" stroke-width="2.4" stroke-linecap="round"/><path d="M5 2.5Q12-.5 21 3V12Q12 8.5 5 12Z" fill="' + f + '"/>'; },
   levelSetup: function (d, l) { var m = d.setup.mix[l]; d.opponent.aiLevel = { g: 'easy', e: 'easy', m: 'normal', n: 'normal', h: 'hard' }[m.charAt(0)]; },
-  beforeStop: function (d) { return d.setup.kit ? new Promise(function (go) { benchSheet(go, 'To the start'); }) : null; },
+  earned: function () { return UI.paid ? plural(UI.paid, 'coin') + ' for Mara\'s workbench. You have ' + benchLoad().coins + '.' : ''; },
   showReward: function () { return false; },
   buttons: function () { var p = GXC.progress().ch; if (!(p.c4 && p.c4.beaten)) return []; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Parts, ' + benchLoad().coins + (benchLoad().coins === 1 ? ' coin' : ' coins'); b.onclick = function () { benchSheet(function () { GXC.open(); }); }; return [b]; }
 };
+/* the story: words journey-story.json, stage shell/gx-story.js, people and things cast.js, places place.js */
+var campTold = !window.GXStory || !window.JSTORY ? null : (GXStory.init({
+  story: JSTORY, cast: function (st) { return 'you@20 mara@46 ' + st.foe + '@78'; }, figures: actorOf,
+  things: function (n) { return THING[n] ? { box: [40, 40], svg: THING[n] } : null; },
+  backdrops: function (n) { var i = ['canyon', 'moor', 'riviera', 'lagoon'].indexOf(n); return i < 0 ? null : { box: [200, 100], canvas: RR_PLACE.paddock(n, [.08, .3, .55, 1][i]) }; },
+  colours: function (n) { return n === 'kit' ? '#9a6500' : SUIT[n]; }
+}), GXStory.hooks({ how: function () { var a = campMe(G).fin, r = rankList(G)[campPlace(G)]; return a && r != null && G.cars[r].fin === a ? 'close' : ''; } }));
+if (campTold) {
+  campHooks.afterStop = campTold.afterStop;
+  campHooks.beforeStop = function (d) { return Promise.resolve(campTold.beforeStop(d)).then(function () { return d.setup.kit ? new Promise(function (go) { benchSheet(go, 'To the start'); }) : null; }); };
+}
 function campInit() {
   if (typeof GXC === 'undefined' || !window.CAMPAIGN) return;
   GXC.init({
