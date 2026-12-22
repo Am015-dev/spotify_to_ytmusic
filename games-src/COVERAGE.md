@@ -128,13 +128,13 @@ Things and rules: how many are in with the published number and function. A box 
 | lantern-dive | The base game | 31 of 32 | 54 of 58 | 1 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 2 of 2 | 9 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
-| meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
+| meadowfold | Launch gift set (promo) | 2 of 3 | 2 of 3 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
-| meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 4 of 5 | 0 | 2 | 1 | 0 | incomplete |
-| meadowfold | Refuge tiles (module) | 5 of 5 | 13 of 16 | 1 | 2 | 0 | 0 | incomplete |
-| meadowfold | New valleys, sides C and D (module) | 4 of 5 | 9 of 11 | 0 | 2 | 1 | 0 | incomplete |
+| meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
+| meadowfold | Refuge tiles (module) | 5 of 5 | 14 of 16 | 0 | 2 | 0 | 0 | incomplete |
+| meadowfold | New valleys, sides C and D (module) | 4 of 5 | 10 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Echo cards (module) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
-| meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| meadowfold | Second picture for one card (event promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | doorkick-dungeon | The base box | 15 of 15 | 214 of 218 | 4 | 0 | 0 | 0 | incomplete |
 | doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 0 | 10 | 4 | 0 | incomplete |
 | doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 0 | 9 | 2 | 0 | incomplete |
@@ -154,7 +154,7 @@ Things and rules: how many are in with the published number and function. A box 
 | ochre-horizon | Head start | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Moon outposts | 7 of 7 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The council | 10 of 11 | 13 of 13 | 0 | 1 | 0 | 0 | incomplete |
-| ochre-horizon | Head start, second helping | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | Head start, second helping | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
 | ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
 | ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
@@ -171,7 +171,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
-| shipwreck-isle | The Survey Ship | 1 of 20 | 0 of 29 | 0 | 0 | 47 | 1 | incomplete |
+| shipwreck-isle | The Survey Ship | 5 of 20 | 9 of 29 | 0 | 0 | 34 | 1 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -221,7 +221,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
 | vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
-| via-tessera | Two northern maps | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
+| via-tessera | Two northern maps | 5 of 5 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Salt and forum | 12 of 12 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Two western maps | 0 of 5 | 0 of 5 | 0 | 0 | 10 | 0 | not started |
 | via-tessera | Eight more forum tiles | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
@@ -235,7 +235,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
 | vinegrave | Two solo add-ons: crew goals and fierce crew | 0 of 2 | 0 of 11 | 0 | 0 | 13 | 0 | not started |
-| vinegrave | Leaders and two temples | 0 of 19 | 0 of 40 | 0 | 0 | 57 | 2 | not started |
+| vinegrave | Leaders and two temples | 18 of 19 | 40 of 40 | 0 | 1 | 0 | 0 | incomplete |
 | vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |

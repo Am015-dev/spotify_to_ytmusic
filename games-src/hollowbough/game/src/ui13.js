@@ -30,7 +30,7 @@ function titleArt() {
 // ---- end art: a painted banner on top of the result card
 function hbWon() {
   if (!G || !G.over) return true; const ov = G.over;
-  if (G.grim) return !!ov.win; if (watching()) return true;
+  if (campOn()) return campWon(); if (G.grim) return !!ov.win; if (watching()) return true;
   return ov.tie || humans().includes(ov.winner);
 }
 function endBanner() {
