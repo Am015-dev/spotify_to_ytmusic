@@ -47,6 +47,23 @@ function back(sim){
   return S.ROOT[sim.root[0]].back;
 }
 
-TB.solo={setup,sortTier,next,back};
+// Placeholder answers for the Bramble's questions until its rules are wired in: null means "use the default".
+function pick(d,G){return null}
+function sel(d,G){return null}
+function menu(d,G){}
+
+// What a seat may see of the Bramble: order-only copies, no hidden ids, no seed values, no mark.
+function view(sim,deck,downs){
+  const z=a=>a.map(()=>0);
+  const J=JSON.parse(JSON.stringify(sim));
+  J.will=z(sim.will);J.root=z(sim.root);J.seeds=z(sim.seeds);J.deck=z(sim.deck);J.mark=0;
+  J.briar=sim.briar.map(x=>x?1:0);
+  J.nextWill=next(sim);J.nextRoot=back(sim);
+  const tier=id=>S.CARDS[id%100].tier;
+  J.tiers={next:deck.slice(0,3).map(tier),down:downs.map(a=>a.map(tier))};
+  return J;
+}
+
+TB.solo={setup,sortTier,next,back,pick,sel,menu,view};
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
