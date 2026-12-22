@@ -21,7 +21,7 @@ function ffPick() {
   if (open('ax0') && !S.axis) return ['axis', 'Put a die on Axis. Equal dice keep the wings level.', ringSlot('ax0')];
   if (open('en0') && !S.engines) return ['engines', 'Both Engines dice add up: ' + (G.pl.aeroB + 1) + ' to ' + G.pl.aeroO + ' flies one space.', ringSlot('en0')];
   const at = G.planes.findIndex((n, i) => n && i >= G.pl.pos - 1) + 1, need = at - G.pl.pos + 1;
-  if (at && open('ra0') && !S.radio && need <= 6) return ['radio', 'A plane blocks space ' + at + '. A ' + need + ' on Radio clears it.', ringSlot('ra0')];
+  if (at && open('ra0') && !S.radio && need <= 6) return ['radio', 'A plane blocks space ' + at + '. A ' + need + ' on Radio clears it.', ringSlot('ra0'), need];
   if (r === 1 && open('ra0') && !S.radio) return ['radio', 'Radio clears planes: a 1 our space, a 2 the next.', ringSlot('ra0')];
   if (G.rrHand > 0 && !S.reroll) return ['reroll', 'Bad dice? The reroll token rolls them again, once.', '#acts [data-a=rr]'];
   if (open('co0') && !S.coffee) return ['coffee', 'Spare die? Coffee takes any number and gives a token.', ringSlot('co0')];
@@ -30,9 +30,19 @@ function ffPick() {
 // called while the dock is drawn: the line to show now ('' = the normal guide line). A line stays until the player acts.
 function ffLine() {
   if (!tutGame() || !UI.ff) return ''; const f = UI.ff, key = G.round + ':' + G.phase + (G.phase === 'brief' ? '' : G.evN), sel = UI.sel;
+  if (f.off === key) return '';
   if (f.key !== key) { f.key = key; f.cur = null; f.help = false; clearTimeout(f.t); f.t = setTimeout(() => { if (tutGame() && UI.ff === f && f.key === key) { f.help = true; drawGhost(); } }, 8000); }   // 8 s without a move: the ghost finger shows one
   if (!f.cur || (sel >= 0 && f.sel !== sel)) { const c = ffPick(); if (c && c !== f.cur) f.seen[c[0]] = 1; f.cur = c; }
-  f.sel = sel; return f.cur ? f.cur[1] : '';
+  f.sel = sel; if (f.cur) UI.aim = ffAim(f.cur); return f.cur ? f.cur[1] : '';
+}
+// what a coach line asks for, read from the very thing it rings
+function ffAim(c) {
+  const ring = c[2], one = /data-slot="(\w+)"/.exec(ring), grp = /data-g=(\w+)/.exec(ring);
+  if (one) return { keys: [one[1]], val: c[3] };
+  if (grp) return { keys: Object.keys(FA.SLOT).filter(k => FA.SLOT[k].grp === (grp[1] === 'gBrakes' ? 'brakes' : 'flaps')) };
+  if (/data-a=rr/.test(ring)) return { act: 'rr' };
+  if (/data-a=ready/.test(ring)) return { act: 'ready' };
+  return { coffee: true, d: UI.sel, keys: Object.keys(FA.SLOT) };
 }
 function ffRing() { $$('.ffspot').forEach(e => e.classList.remove('ffspot')); if (!tutGame() || !UI.ff || !UI.ff.cur) return; const e = document.querySelector(UI.ff.cur[2]); if (e) e.classList.add('ffspot'); }
 // ---------- undo and "play this round again": copies of the state
@@ -52,7 +62,7 @@ function ffEnd() {
   const win = G.result.win; if (win && typeof GXT !== 'undefined') GXT.markDone(TUT_GAME); $$('.fa-fin').forEach(e => e.remove());
   const b = (t, a, c) => h('button.tbtn' + (c || ''), { type: 'button', 'data-a': a }, h('b', t));
   document.body.appendChild(h('div.fa-fin.ffend', { role: 'dialog', 'aria-modal': 'true', 'aria-label': win ? 'You landed' : 'The flight is over' }, h('div.fc', h('h2', win ? 'You landed!' : endWords()),
-    h('p', win ? 'Level wings, a clear runway, and speed ' + G.landSpeed + ' within brakes ' + G.landBrake + '.' : G.result.msg),
+    h('p', win ? 'Level wings, a clear runway, and speed ' + G.landSpeed + ' within brakes ' + G.landBrake + '.' : missStory(G.result) || G.result.msg),
     win ? h('p', 'The full flight has seven rounds and nine planes. Every control is open from the start.') : null,
     win ? b('Full flight', 'play', '.go') : b('Try this round again', 'ffretry', '.go'), win ? b('Story', 'camp') : b('Full flight', 'play'), b('Back to the title', 'menu'))));
 }

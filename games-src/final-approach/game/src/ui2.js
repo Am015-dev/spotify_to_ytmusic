@@ -260,9 +260,18 @@ function lossIf(v, m) {
   try { const S = FA.cloneLite(G); if (FA.performMove(S, m, v, true).ok && S.result && !S.result.win) return S.result; } catch (e) { }
   return null;
 }
+// no die from 1 to 6 would be safe for the crewmate's half of this pair: the reason, else null (uses no hidden value)
+function dooms(v, m) {
+  const p = m.to.slice(0, 2), o = p + (1 - v);
+  if ((p !== 'ax' && p !== 'en') || !G.keys.includes(o) || G.slots[o]) return null;
+  try {
+    const S = FA.cloneLite(G); if (!FA.performMove(S, m, v, true).ok || S.result) return null;
+    const r = FA.tryValues(S, o); return r && !r.safe.length ? 'Any ' + (p === 'ax' ? 'Axis' : 'Engines') + ' die of ' + name(1 - v) + ' would ' + (r.how === 'collision' ? 'hit the planes on ' + r.at : r.how === 'spin' ? 'spin the plane' : 'lose the flight') + '.' : null;
+  } catch (e) { return null; }
+}
 function deadlySlots(v, legal) {
   const o = {}; if (!legal.length || typeof v !== 'number' || v < 0 || G.result) return o;
-  for (const k of legal) { const R = lossIf(v, { t: 'place', d: UI.sel, to: k, c: UI.cof }); if (R) o[k] = 'this ends the flight. ' + (R.msg || '') + ' Tap it twice if you really mean it.'; }
+  for (const k of legal) { const m = { t: 'place', d: UI.sel, to: k, c: UI.cof }, R = lossIf(v, m), why = R ? R.msg || '' : dooms(v, m); if (why != null) o[k] = 'this ends the flight. ' + why + ' Tap it twice if you really mean it.'; }
   return o;
 }
 // one line saying what the selected die would do on the mandatory spaces

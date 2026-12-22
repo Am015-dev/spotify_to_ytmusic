@@ -304,7 +304,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | wildmark | 6 8 8 8 8 7 | 6 8 8 8 8 8 | matches Meadowfold; tray tiles shrink late on the phone: in work |
 | wickdeep | **8 8 8 7 8 7** | **8 8 8 8 8 7** | real small fights; campaign start on the laptop fixed; rules audit first |
 | wildhaven | 6 6 7 7 6 7 | 5 6 7 7 6 7 | half the table shown, the break is not announced, lesson hangs; rules audit first |
-| doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | five expansions in; portal texts, cut powers: in work |
+| doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | gate A: all five sets at the published number, counted in a real game (632 cards + 20 dungeons); on by default; needs a new review |
 | emberclimb | 7 7 8 6 6 7 | 7 7 8 7 6 6 | a computer game, not a table; damage without a reason; rules audit first |
 | nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12 |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |

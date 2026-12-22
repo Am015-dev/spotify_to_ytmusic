@@ -45,7 +45,7 @@
   function start(seed) {
     VTUI.UI.fast = true;
     VTUI.startGame('vs', { lvl: 'easy', seed: seed, first: 0 });
-    return new Promise(function (r) { setTimeout(r, 400); });
+    return Promise.resolve();   // staged before the first paint: a lesson never shows another state first
   }
   function settle() { return !VTUI.UI.busy; }
   // the player's turn is over (the rival may already have moved, the judge runs only when settled)
