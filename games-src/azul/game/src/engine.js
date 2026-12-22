@@ -50,7 +50,7 @@ function newGame(o){o=o||{};const rule=o.rule||null;const seed=DEFSEED!=null?DEF
     score:0,lines:[[],[],[],[],[]],wall:[0,1,2,3,4].map(()=>[-1,-1,-1,-1,-1]),floor:[],st:{place:0,floor:0,rows:0,cols:0,colours:0,extra:0,order:0},tr:{broke:0,suns:0,big:0,ended:0},tool:rule&&rule.tool||(o.tool&&o.tool[i])||null,tu:0,order:(o.order&&o.order[i])||null,style:(o.style&&o.style[i])||null,last:null});
   for(const k of ['slip','K','roll'])if(o[k])G.pl.forEach((p,i)=>{if(o[k][i]!=null)p[k]=o[k][i]});
   const bag=[];const rm=ex.prism?PRISMSET[np].remove:0;for(let c=0;c<NC;c++)for(let k=0;k<PER_COLOUR-rm;k++)bag.push(c);if(ex.prism)for(let k=0;k<PRISMSET[np].add;k++)bag.push(PRISM);
-  G.total=bag.length;for(const t of bag)G.counts[t]++;G.bag=shuffle(bag);G.first=rnd(np);
+  G.total=bag.length;for(const t of bag)G.counts[t]++;G.bag=shuffle(bag);if(ex.kilns==='odd'){G.fk=Array(FACTORIES[np]).fill(null);const a=rnd(FACTORIES[np]);G.fk[a]='keep';let b=rnd(FACTORIES[np]-1);if(b>=a)b++;G.fk[b]='share';G.chips=[0,1,2,3,4];for(const p of G.pl)p.chip=null}G.first=rnd(np);
   lg(`A new atelier opens for ${np} glaziers${ex.gray?' on unmarked walls':''}${ex.prism?' with prism tiles':''}. ${P(G.first).nm} holds the Sun token.`,'big');
   for(let r=0;r<rl('start',0);r++)for(const p of G.pl){const k=G.bag.indexOf(0);if(k<0)break;G.bag.splice(k,1);p.wall[r][WALLCOL(0,r)]=0}
   newRound();if(typeof refresh==='function')refresh()}
@@ -63,7 +63,10 @@ function newRound(){G.round++;G.markerIn='ctr';G.ctr=[];G.fac=[];let short=false
   lg(`— Round ${G.round}: the kilns are loaded. ${P(G.first).nm} starts. —`,'round');fx('round')}
 // ---------- the offer: take one glaze from one kiln or the courtyard ----------
 // the take sets at a place: {src,c,j}: c a glaze (j=1 also takes the prisms there), or c=PRISM for the prisms alone
-function takeSets(S){const o=[];const srcs=S.fac.map((a,i)=>[i,a]).concat([[-1,S.ctr]]);
+function kindOf(S,src){return src>=0&&S.fk?S.fk[src]:null}
+function shareMoves(S){const src=S.go.src,n=S.fac.length,c=Math.min(...S.fac[src]);return [{act:'share',c,to:(src+n-1)%n},{act:'share',c,to:(src+1)%n}]}
+function applyShare(S,m){const src=S.go.src,mv=S.fac[src].filter(t=>t===m.c);S.fac[src]=S.fac[src].filter(t=>t!==m.c);S.fac[m.to].push(...mv);if(!S.fac[src].length)delete S.go}
+function takeSets(S){if(S.go)return [];const o=[];const srcs=S.fac.map((a,i)=>[i,a]).concat([[-1,S.ctr]]);
   for(const [src,a] of srcs){if(!a.length)continue;const has=[0,0,0,0,0,0];for(const t of a)has[t]++;
     for(let c=0;c<NC;c++)if(has[c]){o.push({src,c,j:0});if(has[PRISM])o.push({src,c,j:1})}if(has[PRISM])o.push({src,c:PRISM,j:1})}return o}
 function rowHas(p,r,col){return p.wall[r].some(v=>eff(v)===col)}
@@ -77,7 +80,7 @@ function applyTake(S,seat,m){const p=S.pl[seat];const a=m.src<0?S.ctr:S.fac[m.sr
   for(const t of a){if(t===m.c||(t===PRISM&&(m.j||m.c===PRISM)))got.push(t);else rest.push(t)}
   const info={n:got.length,nj:got.filter(t=>t===PRISM).length,line:0,fl:0,lid:0,sun:false};
   if(m.src<0){S.ctr=rest;if(S.markerIn==='ctr'){S.markerIn=seat;info.sun=true;if(p.floor.length>=7){S.lid.push(p.floor.pop());info.lid++}p.floor.push(SUN)}}
-  else if(m.gl)S.fac[m.src]=rest;else{S.fac[m.src]=[];S.ctr=S.ctr.concat(rest)}
+  else if(m.gl||kindOf(S,m.src)==='keep'||kindOf(S,m.src)==='share'){S.fac[m.src]=rest;if(kindOf(S,m.src)==='share'&&rest.length)S.go={p:seat,src:m.src,t:'share'}}else{S.fac[m.src]=[];S.ctr=S.ctr.concat(rest)}
   got.sort((x,y)=>x-y);// colours before prisms: if not everything fits, prisms overflow first
   for(const t of got){if(m.line<5&&p.lines[m.line].length<cap(m.line)){p.lines[m.line].push(t);info.line++}else placeFloor(S,p,t,info)}
   return info}
@@ -86,11 +89,13 @@ function doTake(m,seat){const p=P(seat);const info=applyTake(G,seat,m);p.tr.brok
   const what=m.c===PRISM?tn(PRISM,info.n):info.nj&&m.c<NC?`${tn(m.c,info.n-info.nj)} and ${tn(PRISM,info.nj)}`:tn(m.c,info.n);
   lg(`${p.nm} takes ${what} from ${srcName(m.src)}${m.line<5?` onto rack ${m.line+1}`:' straight to floor'}${m.line<5&&(info.fl||info.lid)?` (${info.fl+info.lid} overflow to floor)`:''}${info.sun?'; takes the Sun token (it takes a floor space)':''}${info.lid?`; ${info.lid} into the shard box`:''}${m.gl?'; the glove keeps the rest in the kiln':''}.`,info.fl||info.lid||m.line===5?'bad':'');
   p.last={src:m.src,c:m.c,line:m.line};fx('take',{p:seat,src:m.src,c:m.c,line:m.line,n:info.n,nj:info.nj,br:info.fl+info.lid,sun:info.sun,...(m.gl?{gl:1}:{})});if(info.fl||info.lid)fx('floor',seat);if(info.sun)fx('sun',seat);
-  if(offerEmpty()){beginWall();return}G.cur=(G.cur+1)%G.np}
+  if(G.go)return;if(offerEmpty()){beginWall();return}G.cur=(G.cur+1)%G.np}
 // ---------- wall-tiling ----------
 function wallCells(p,r){const L=p.lines[r];const lc=lineColour(L);const o=[];
   if(!G.ex.gray){if(lc>=0){const c=WALLCOL(lc,r);if(p.wall[r][c]<0)o.push(c)}else for(let c=0;c<5;c++)if(p.wall[r][c]<0)o.push(c);return o}
   for(let c=0;c<5;c++){if(p.wall[r][c]>=0)continue;if(lc>=0&&(rowHas(p,r,lc)||p.wall.some(row=>eff(row[c])===lc)))continue;o.push(c)}return o}
+// expansion x2: a full rack of colour k may take the doubling chip k once per player (a prism-only rack: the colour its space prints, painted wall only)
+function chipOk(p,r,c){if(!G.chips||p.chip!=null)return false;let k=lineColour(p.lines[r]);if(k<0){if(G.ex.gray)return false;k=WALLC(r,c)}return G.chips.includes(k)}
 // the row and column lines a set tile joins, for explaining its points
 function runsAt(w,r,c){let h=1,v=1;for(let x=c-1;x>=0&&w[r][x]>=0;x--)h++;for(let x=c+1;x<5&&w[r][x]>=0;x++)h++;for(let y=r-1;y>=0&&w[y][c]>=0;y--)v++;for(let y=r+1;y<5&&w[y][c]>=0;y++)v++;return [h,v]}
 function adjPts(wall,r,c){let h=1,v=1;for(let x=c-1;x>=0&&wall[r][x]>=0;x--)h++;for(let x=c+1;x<5&&wall[r][x]>=0;x++)h++;for(let y=r-1;y>=0&&wall[y][c]>=0;y--)v++;for(let y=r+1;y<5&&wall[y][c]>=0;y++)v++;
@@ -99,17 +104,17 @@ function beginWall(){G.phase='wall';const order=[];for(let k=0;k<G.np;k++)order.
 function runWall(){const W=G.wt;while(W.k<W.order.length){const p=P(W.order[W.k]);
     while(W.r<5){const r=W.r;if(p.lines[r].length===cap(r)){const cells=wallCells(p,r);
         if(!cells.length){lineToFloor(p,r);W.r++;continue}
-        if(cells.length===1){placeWall(p,r,cells[0]);W.r++;continue}
+         if(cells.length===1&&!chipOk(p,r,cells[0])){placeWall(p,r,cells[0]);W.r++;continue}
         W.q={p:p.i,r,cells};G.stats.wallChoices++;return}W.r++}
     W.k++;W.r=0}
   W.q=null;if(rl('burn',0)){let n=0;for(const p of G.pl)for(let r=0;r<5;r++){n+=p.lines[r].length;G.lid.push(...p.lines[r]);p.lines[r]=[]}if(n){lg('The kiln burns every rack that is not full.','bad');fx('burn')}}
   scoreFloors();endRound()}
 function lineToFloor(p,r){const L=p.lines[r];p.lines[r]=[];const info={fl:0,lid:0};for(const t of L)placeFloor(G,p,t,info);G.stats.blocked++;
   lg(`${p.nm}'s rack ${r+1} has no legal space on the unmarked wall: all ${L.length} tiles drop to floor.`,'bad');fx('floor',p.i)}
-function placeWall(p,r,c){const L=p.lines[r];const lc=lineColour(L);const k=L.indexOf(PRISM);let v;
+function placeWall(p,r,c,x2){const L=p.lines[r];const lc=lineColour(L);const k=L.indexOf(PRISM);const ck=lc>=0?lc:WALLC(r,c);let v;
   if(k>=0){L.splice(k,1);v=lc>=0?10+lc:G.ex.gray?15:10+WALLC(r,c)}else{L.pop();v=lc}
-  p.wall[r][c]=v;G.lid.push(...L);p.lines[r]=[];const pts=adjPts(p.wall,r,c);p.score+=pts;p.st.place+=pts;if(G.rsum){G.rsum[p.i].place+=pts;G.rsum[p.i].n++}if(pts>p.tr.big)p.tr.big=pts;if(pts>G.stats.maxChain)G.stats.maxChain=pts;
-  lg(`${p.nm} sets a ${k>=0?'Prism':TNAME[lc]} tile in wall row ${r+1}${G.ex.gray||lc<0?', column '+(c+1):''}: +${pts}.`,'good');fx('wall',{p:p.i,r,c,pts,run:runsAt(p.wall,r,c)})}
+  p.wall[r][c]=v;G.lid.push(...L);p.lines[r]=[];let pts=adjPts(p.wall,r,c);if(x2){pts*=2;G.chips.splice(G.chips.indexOf(ck),1);p.chip=ck}p.score+=pts;p.st.place+=pts;if(G.rsum){G.rsum[p.i].place+=pts;G.rsum[p.i].n++}if(pts>p.tr.big)p.tr.big=pts;if(pts>G.stats.maxChain)G.stats.maxChain=pts;
+  lg(`${p.nm} sets a ${k>=0?'Prism':TNAME[lc]} tile in wall row ${r+1}${G.ex.gray||lc<0?', column '+(c+1):''}: +${pts}.${x2?` (doubled with the ${TNAME[ck]} chip)`:''}`,'good');fx('wall',{p:p.i,r,c,pts,run:runsAt(p.wall,r,c),...(x2?{x2:1}:{})})}
 // n tiles on the floor of player p (without p: the plain rule). sun: the Sun token is one of them
 function floorPenalty(n,p,sun){let s=0,own=0;if(p){if(sun===undefined)sun=p.floor.includes(SUN);own=n-(sun?1:0);if(p.tool==='apron'&&own>0&&p.tu<TOOLS.apron.uses)n--}for(let i=0;i<Math.min(7,n);i++)s+=FLOOR[i];
   if(rl('floorx',1)!==1)s*=rl('floorx',1);if(sun&&p&&p.tool==='tongs')s-=TOOLS.tongs.sun;return s}
@@ -134,13 +139,13 @@ function finish(){if(G.over)return;for(const p of G.pl){const b=endBonus(p),B=bo
 // ---------- the API ----------
 function sideToAct(){if(!G||G.over)return -1;if(G.phase==='offer')return G.cur;if(G.phase==='wall'&&G.wt&&G.wt.q)return G.wt.q.p;return -1}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s<0||s!==sideToAct())return[];
-  if(G.phase==='offer')return legalTakes(G,s);if(G.phase==='wall')return G.wt.q.cells.map(c=>({act:'wall',r:G.wt.q.r,c}));return[]}
+  if(G.phase==='offer')return G.go?shareMoves(G):legalTakes(G,s);if(G.phase==='wall'){const q=G.wt.q;return q.cells.map(c=>({act:'wall',r:q.r,c})).concat(q.cells.filter(c=>chipOk(P(q.p),q.r,c)).map(c=>({act:'wall',r:q.r,c,x2:1})))}return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function performMove(m,s){if(s===undefined)s=sideToAct();
   if(m&&m.act==='tool'&&s>=0&&s===sideToAct()&&toolMoves(s).some(x=>same(x,m))){const p=P(s);applyTool(G,s,m);p.tu=1;lg(m.t==='sponge'?`${p.nm} wipes rack ${m.line+1} clean.`:`${p.nm} swaps a ${TNAME[m.a]} tile from kiln ${m.f+1} with a ${TNAME[m.b]} tile from the middle.`,'big');fx('tool',Object.assign({p:s},m));if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
   if(m&&m.gl){const b={act:'take',src:m.src,c:m.c,j:m.j,line:m.line};if(!validMoves(s).some(x=>same(x,b))||!gloveOk(m,s))return {success:false,error:'illegal move '+JSON.stringify(m)};P(s).tu=1;doTake(Object.assign(b,{gl:1}),s);if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
   if(!m||!validMoves(s).some(x=>same(x,m)))return {success:false,error:'illegal move '+JSON.stringify(m)};
-  if(m.act==='take')doTake(m,s);else if(m.act==='wall'){const p=P(s);placeWall(p,m.r,m.c);G.wt.q=null;G.wt.r++;runWall()}
+  if(m.act==='take')doTake(m,s);else if(m.act==='share'){const src=G.go.src,n=G.fac[src].filter(t=>t===m.c).length;applyShare(G,m);lg(`${P(s).nm} sends ${tn(m.c,n)} to kiln ${m.to+1}.`);fx('share',{p:s,src,c:m.c,to:m.to,n});if(!G.go){if(offerEmpty())beginWall();else G.cur=(G.cur+1)%G.np}}else if(m.act==='wall'){const p=P(s);placeWall(p,m.r,m.c,m.x2);G.wt.q=null;G.wt.r++;runWall()}
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
 function scoreOf(p){return {total:p.score}}
 // ---------- invariants and test hooks ----------
@@ -156,6 +161,7 @@ function checkInvariants(){const v=[];if(!G)return v;const cnt=[0,0,0,0,0,0];let
   for(let t=0;t<6;t++)if(cnt[t]!==G.counts[t])v.push(`${TNAME[t]} tiles ${cnt[t]} != ${G.counts[t]}`);
   const sunWant=G.markerIn==='ctr'?0:1;if(sun!==sunWant)v.push('sun token count '+sun+' (marker '+G.markerIn+')');
   if(G.markerIn!=='ctr'&&!P(G.markerIn).floor.includes(SUN))v.push('sun token not with its holder');
+  if(G.chips){const ch=[...G.chips,...G.pl.map(p=>p.chip)].filter(x=>x!=null).sort((a,b)=>a-b);if(ch.join()!=='0,1,2,3,4')v.push('doubling chips '+ch.join())}
   if(!G.over&&sideToAct()<0)v.push('stuck in '+G.phase);if(!G.over&&!validMoves().length)v.push('no legal move in '+G.phase);
   if(G.phase==='offer'&&offerEmpty())v.push('offer empty but still in offer');return v}
 function render_game_to_text(){if(!G)return '{}';return JSON.stringify({round:G.round,phase:G.phase,cur:sideToAct(),fac:G.fac,ctr:G.ctr,sun:G.markerIn,bag:G.bag.length,lid:G.lid.length,

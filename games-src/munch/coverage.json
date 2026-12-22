@@ -10,34 +10,30 @@
     {
      "what": "Door cards",
      "published": 95,
-     "ours": 94,
-     "state": "part",
-     "source": "LIST",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "ours": 95,
+     "state": "in",
+     "source": "LIST"
     },
     {
      "what": "Treasure cards",
      "published": 73,
-     "ours": 74,
-     "state": "part",
-     "source": "LIST",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "ours": 73,
+     "state": "in",
+     "source": "LIST"
     },
     {
      "what": "Races (3 kinds, 3 each)",
      "published": 9,
-     "ours": 6,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Classes (4 kinds, 3 each)",
      "published": 12,
-     "ours": 6,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Two-race and two-class cards",
@@ -56,26 +52,23 @@
     {
      "what": "Monster boosts",
      "published": 6,
-     "ours": 5,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 6,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Curses",
      "published": 19,
-     "ours": 18,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 19,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other door cards",
      "published": 8,
-     "ours": 5,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Level cards",
@@ -87,26 +80,23 @@
     {
      "what": "Items worn or carried",
      "published": 38,
-     "ours": 35,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 38,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "One-shots",
      "published": 23,
-     "ours": 21,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 23,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Hireling, treasure pile, level thief",
      "published": 3,
-     "ours": 2,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "waiting: Halfling, Cleric, Wizard, Porter, Snack on a Stick, Soothing Sousaphone, Charming Kneepads, Spiteful Mirror, Hug Juice, Uninvited Guest, Wishing Lantern, Tiny"
+     "ours": 3,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Die",
@@ -137,7 +127,7 @@
      "source": "BOOK"
     },
     {
-     "rule": "The deck has 94 door and 74 treasure cards (168 in all).",
+     "rule": "The deck has 95 door and 73 treasure cards (168 in all).",
      "state": "in",
      "test": "logic-test.js 3",
      "source": "BOOK"
@@ -329,11 +319,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "Tiny (-5) cannot take a monster below level 1.",
-     "state": "part",
+     "rule": "Tiny (-5) may push the strength of a monster below 1.",
+     "state": "in",
      "test": "logic-test.js 35",
-     "source": "BOOK",
-     "note": "current book: combat strength may fall below 1; ours stops at 1"
+     "source": "BOOK"
     },
     {
      "rule": "Tiny takes away a treasure but never below 1.",
@@ -792,11 +781,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "A Porter allows one extra Big item.",
-     "state": "part",
+     "rule": "A Porter adds 1 and holds one extra item, even one the hero could not use, outside hands and the Big limit.",
+     "state": "in",
      "test": "logic-test.js 112",
-     "source": "BOOK",
-     "note": "current card: carries and uses any one extra item, +1, and may be sent away to escape a monster"
+     "source": "BOOK"
     },
     {
      "rule": "A Go-Up-A-Level card gives one level.",
@@ -1015,11 +1003,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "Spiteful Mirror: no weapon bonus in the next fight only.",
-     "state": "part",
+     "rule": "Spiteful Mirror: in the next fight only armor still gives its bonus.",
+     "state": "in",
      "test": "logic-test.js 149",
-     "source": "BOOK",
-     "note": "current card: only armor still counts"
+     "source": "BOOK"
     },
     {
      "rule": "A curse played on someone is discarded after it takes effect (not kept).",
@@ -1160,11 +1147,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "Wizard Flight: discard up to 3 cards, +1 each to run away.",
-     "state": "part",
+     "rule": "Wizard Flight: after the roll discard up to 3 cards, +1 each to run away.",
+     "state": "in",
      "test": "logic-test.js 173",
-     "source": "BOOK",
-     "note": "current card: discarded after the roll, not before"
+     "source": "BOOK"
     },
     {
      "rule": "Wizard Charm needs the whole hand and at least 3 cards.",
@@ -1216,10 +1202,9 @@
     },
     {
      "rule": "Cleric Resurrection: instead of kicking, take the top door discard and discard a card from hand.",
-     "state": "part",
+     "state": "in",
      "test": "logic-test.js 182",
-     "source": "BOOK",
-     "note": "current card: for any face-up draw, doors and treasures, some or all of them"
+     "source": "BOOK"
     },
     {
      "rule": "A hero may hold only one class (a new class card replaces the old).",
@@ -1262,7 +1247,7 @@
      "state": "part",
      "test": "logic-test.js 189",
      "source": "BOOK",
-     "note": "the book allows it at any time, in a fight too"
+     "note": "on your own turn and in your own fight; the book says at any time"
     },
     {
      "rule": "Gone Fishing: all monsters leave and the fighter draws 2 treasures.",
@@ -1283,11 +1268,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "Hug Juice: all monsters leave, no treasure.",
-     "state": "part",
+     "rule": "Hug Juice: all monsters leave, no treasure, but the room may still be looted.",
+     "state": "in",
      "test": "logic-test.js 193",
-     "source": "BOOK",
-     "note": "current card: you may still loot the room"
+     "source": "BOOK"
     },
     {
      "rule": "Parrotify Potion: monster leaves, you take its treasure, no level.",
@@ -1345,37 +1329,34 @@
     },
     {
      "rule": "Halfling: no minus to run; after a failed first roll discard a card and roll once more",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js halfling has no minus to run and may roll twice",
      "source": "PHOTO"
     },
     {
      "rule": "The hero who runs chooses the order of the monsters",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "always in the order they arrived"
+     "state": "in",
+     "test": "rules-test.js you choose which monster to run from first",
+     "source": "BOOK"
     },
     {
      "rule": "A helper may be paid with items you carry, not only with treasures",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "only a number of treasures can be promised"
+     "state": "in",
+     "test": "rules-test.js a helper can be paid with an item",
+     "source": "BOOK"
     },
     {
      "rule": "You and the helper agree who picks treasure first",
      "state": "part",
-     "test": "",
+     "test": "rules-test.js the helper picks the promised treasure",
      "source": "BOOK",
-     "note": "the helper always takes the promised number first"
+     "note": "the helper always picks first; the order cannot be bargained"
     },
     {
      "rule": "Treasure is drawn face up when somebody helped, face down when you won alone",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "treasure always goes to the hand unseen; the log names the number"
+     "state": "in",
+     "test": "rules-test.js the helper picks the promised treasure",
+     "source": "BOOK"
     },
     {
      "rule": "Items may be traded at any time outside a fight, not only on your own turn",
@@ -1386,15 +1367,14 @@
     },
     {
      "rule": "Cards that pay for a power may come from the table too, not only from the hand",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "only from the hand"
+     "state": "in",
+     "test": "rules-test.js powers may be paid with a card from the table",
+     "source": "BOOK"
     },
     {
      "rule": "A forced helper may leave when the fight is for the win; nobody can be forced to help you win",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js kneepads bind only higher levels, never for the win",
      "source": "BOOK"
     },
     {
@@ -1406,10 +1386,9 @@
     },
     {
      "rule": "The body: a hireling and a cheat card lie apart from the item they hold and can be looted one by one",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "cheat cards are thrown away, not looted"
+     "state": "in",
+     "test": "rules-test.js a cheat card is looted apart from its item",
+     "source": "BOOK"
     },
     {
      "rule": "A monster boost also counts for its double, whatever the order they are played in",
@@ -1419,9 +1398,33 @@
     },
     {
      "rule": "Undead from the hand may join a fight with undead without a guest card",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js undead from the hand join undead without a guest card",
      "source": "BOOK"
+    },
+    {
+     "rule": "Cleric: treasure won with a helper may come from the top of the discards, one card paid for each",
+     "state": "in",
+     "test": "rules-test.js cleric takes won treasure from the discards",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "A hireling may be sent away to escape a lost fight; the item it holds goes too",
+     "state": "in",
+     "test": "rules-test.js porter takes the fall and his item goes with him",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "A hireling that is killed leaves its item with you",
+     "state": "in",
+     "test": "rules-test.js firing a porter leaves his item with you",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The sousaphone: +3 to run and a treasure for getting away",
+     "state": "in",
+     "test": "rules-test.js sousaphone: +3 to run, a treasure when you get away",
+     "source": "PHOTO"
     }
    ]
   },
@@ -1449,81 +1452,81 @@
      "what": "Monsters",
      "published": 27,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Monster boosts and moods",
      "published": 7,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Curses",
      "published": 11,
      "ours": 2,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Other door cards",
      "published": 3,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Items",
      "published": 23,
      "ours": 2,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Item boosters",
      "published": 1,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "One-shots",
      "published": 8,
      "ours": 1,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Level cards",
      "published": 7,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Other treasures",
      "published": 2,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Blank cards (2 doors, 2 treasures)",
      "published": 4,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "All cards of the set",
@@ -1608,73 +1611,73 @@
      "what": "Monsters",
      "published": 27,
      "ours": 2,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Monster boosts",
      "published": 7,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Curses",
      "published": 8,
      "ours": 1,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Other door cards",
      "published": 1,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Items",
      "published": 17,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Item boosters",
      "published": 3,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "One-shots",
      "published": 12,
      "ours": 3,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Level cards",
      "published": 7,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Other treasures",
      "published": 4,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "All cards of the set",
@@ -1760,81 +1763,81 @@
      "what": "Steeds",
      "published": 9,
      "ours": 2,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Hirelings",
      "published": 14,
      "ours": 1,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Monsters",
      "published": 27,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Monster boosts",
      "published": 8,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Curses",
      "published": 5,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Items",
      "published": 12,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Boosters for items, steeds and hirelings",
      "published": 8,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "One-shots",
      "published": 4,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Level cards",
      "published": 5,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Other treasures",
      "published": 2,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "All cards of the set",
@@ -1865,16 +1868,17 @@
      "rule": "Items belong to the hero",
      "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "logic-test.js 112",
+     "source": "BOOK",
+     "note": "the Porter does; the hirelings of this set do not yet"
     },
     {
      "rule": "Items belong to the hero",
      "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js porter takes the fall, firing a porter",
      "source": "BOOK"
     },
     {
@@ -2006,73 +2010,73 @@
      "what": "Hirelings",
      "published": 2,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Monsters",
      "published": 27,
      "ours": 1,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Monster boosts",
      "published": 4,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Curses",
      "published": 9,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Items",
      "published": 25,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Boosters for items and steeds",
      "published": 5,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "One-shots",
      "published": 9,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Level cards",
      "published": 7,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Other treasures",
      "published": 3,
      "ours": 0,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "All cards of the set",
@@ -2111,16 +2115,17 @@
      "rule": "Items belong to the hero",
      "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "logic-test.js 112",
+     "source": "BOOK",
+     "note": "the Porter does; the hirelings of this set do not yet"
     },
     {
      "rule": "Items belong to the hero",
      "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js porter takes the fall, firing a porter",
      "source": "BOOK"
     },
     {
@@ -2406,17 +2411,17 @@
      "what": "Dungeons",
      "published": 20,
      "ours": 4,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Portals (8 kinds, 2 each)",
      "published": 16,
      "ours": 2,
-     "state": "part",
+     "state": "ours",
      "source": "PHOTO",
-     "note": "the rest still has effects of our own; being replaced by the published ones"
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "All cards of the set",

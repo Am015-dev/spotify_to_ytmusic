@@ -36,7 +36,9 @@ var OAI = (function () {
     }
     return G;
   }
-  function after(G, seq, p) { var H = E.clone(G); for (var i = 0; i < seq.length; i++) { E.performMove(H, seq[i], true); } settle(H, p); return H; }
+  // nobody knows what the bag brings: a refill is weighed on a guessed mix, never on the real one
+  function guess(G) { var H = E.clone(G); H.seed ^= 0x5bd1e995; return H; }
+  function after(G, seq, p) { var H = seq[0].t === 'refill' ? guess(G) : E.clone(G); for (var i = 0; i < seq.length; i++) { E.performMove(H, seq[i], true); } settle(H, p); return H; }
   // every plan: [optional privilege] [optional refill] + one mandatory action
   function plans(G) {
     var p = G.turn, out = [], vs = E.validMoves(G);
@@ -47,7 +49,7 @@ var OAI = (function () {
     var ref = vs.some(function (m) { return m.t === 'refill'; });
     // a privilege first: only plans that then buy (keeps the search small)
     favs.forEach(function (f) { var H = E.clone(G); E.performMove(H, f, true); E.validMoves(H).forEach(function (m) { if (m.t === 'buy') out.push([f, m]); }); });
-    if (ref || !man.length) { var H = E.clone(G); E.performMove(H, { t: 'refill' }, true); E.validMoves(H).forEach(function (m) { if (m.t !== 'fav') out.push([{ t: 'refill' }, m]); }); }
+    if (ref || !man.length) { var H = guess(G); E.performMove(H, { t: 'refill' }, true); E.validMoves(H).forEach(function (m) { if (m.t !== 'fav') out.push([{ t: 'refill' }, m]); }); }
     return out;
   }
   function score(G, seq, p, lvl) {
@@ -77,7 +79,8 @@ var OAI = (function () {
     for (i = 0; i < L.length; i++) if (score(G, L[i].s, p, 1) > L[i].v - 1) return L[i].s;   // the first plan without a threat
     return L[0].s;
   }
-  function pick(G, level) {
+  function pick(G, level) { var s = choose(G, level); return s.length > 1 && s[0].t === 'refill' ? s.slice(0, 1) : s; }   // after a refill he looks at the new tray and thinks again
+  function choose(G, level) {
     var skill = typeof level === 'number' ? level : null;
     var p = G.turn, lvl = skill !== null ? 0 : level === 'easy' ? 0 : level === 'hard' ? 2 : 1, ps = plans(G);
     if (!ps.length) return [];

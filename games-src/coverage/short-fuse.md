@@ -165,31 +165,31 @@
 | Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | in | game/x-test.js x1-4 |
 | A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | in | game/x-test.js x1-5 x1-6 |
 
-### Three pencil jobs (68-70) (2024, off by default): not started
+### Three pencil jobs (68-70) (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Job cards 68, 69, 70 | 3 | 0 | missing | BOOK |
-| Tracking sheet for job 68 (13 two-box rows) | 1 | 0 | missing | BOOK |
-| Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups) | 1 | 0 | missing | BOOK |
-| Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links) | 1 | 0 | missing | BOOK |
-| Pencil (players supply) | 1 | 0 | missing | BOOK |
+| Job cards 68, 69, 70 | 3 | 3 | in: test game/x-test.js x2-1 x2-8 x2-14 | BOOK |
+| Tracking sheet for job 68 (13 two-box rows) | 1 | 1 | in: our own grid, same counts; test game/x-test.js x2-1 x2-2 | BOOK |
+| Tracking sheet for job 69 (5 rows of 5 boxes, 6 break cups) | 1 | 1 | in: our own grid, same counts; test game/x-test.js x2-8 x2-11 | BOOK |
+| Tracking sheet for job 70 (13 two-box nodes, 4 break cups, 3 bonus links) | 1 | 1 | in: our own map, same counts; test game/x-test.js x2-14 | BOOK |
+| Pencil (players supply) | 1 | 1 | in: the page ticks the boxes you choose; test game/x-test.js x2-3 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 68 set-up: wire mix | adds: 1 red, 4 yellow; a shared grid of 13 rows of two boxes (each blue value twice, two boxes for yellow pairs) | missing |  |
-| 68: a cut has no side effect | adds: After each cut pair, one box of that value must be ticked (cutter chooses which); a four-wire solo ticks both | missing |  |
-| 68: the dial moves only on misses | adds: A completed row forces its printed effect: 6 rows push the dial on one step, 6 pull it back one, 1 row does nothing | missing |  |
-| 68: the dial may not be turned past its start by the rewind card | replaces: Being pushed back past the starting space also loses (as does reaching the end) | missing |  |
-| 69 set-up: wire mix | adds: 1 red, 2 yellow; five rows of five boxes holding each blue pair once or twice and the yellow pair | missing |  |
-| Any value you hold may be cut | exception: 69: only a value that is the left-most unticked box of some row may be cut | missing |  |
-| 69: solo cut | exception: A four-wire solo ticks both boxes even if only one is open; at least one must be open | missing |  |
-| 69: finishing a row | adds: Makes one break cup usable; one cup is usable from the start | missing |  |
-| 69/70: you must act | adds: At the start of your turn you may spend a usable cup to pass and name the next player; with no legal cut and no cup the dial advances 1 | missing |  |
-| 70 set-up | adds: 1 red, 4 yellow; a map of 13 two-box nodes around a start square. After the opening tokens, the first player and the next two each draw one link from the start to a node | missing |  |
-| Any value you hold may be cut | exception: 70: only values written in a node linked to the start (directly or through finished nodes); order inside a node is free | missing |  |
-| 70: finishing a node | adds: The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link | missing |  |
-| 70: solo cut of four | exception: Both boxes of that value must be reachable | missing |  |
+| 68 set-up: wire mix | adds: 1 red, 4 yellow; a shared grid of 13 rows of two boxes (each blue value twice, two boxes for yellow pairs) | in | game/x-test.js x2-1 |
+| 68: a cut has no side effect | adds: After each cut pair, one box of that value must be ticked (cutter chooses which); a four-wire solo ticks both | in | game/x-test.js x2-3 x2-4 |
+| 68: the dial moves only on misses | adds: A completed row forces its printed effect: 6 rows push the dial on one step, 6 pull it back one, 1 row does nothing | in | game/x-test.js x2-2 x2-5 x2-6 |
+| 68: the dial may not be turned past its start by the rewind card | replaces: Being pushed back past the starting space also loses (as does reaching the end) | in | game/x-test.js x2-7 |
+| 69 set-up: wire mix | adds: 1 red, 2 yellow; five rows of five boxes holding each blue pair once or twice and the yellow pair | in | game/x-test.js x2-8 |
+| Any value you hold may be cut | exception: 69: only a value that is the left-most unticked box of some row may be cut | in | game/x-test.js x2-9 |
+| 69: solo cut | exception: A four-wire solo ticks both boxes even if only one is open; at least one must be open | in | game/x-test.js x2-10 |
+| 69: finishing a row | adds: Makes one break cup usable; one cup is usable from the start | in | game/x-test.js x2-11 |
+| 69/70: you must act | adds: At the start of your turn you may spend a usable cup to pass and name the next player; with no legal cut and no cup the dial advances 1 | in | game/x-test.js x2-12 x2-13 |
+| 70 set-up | adds: 1 red, 4 yellow; a map of 13 two-box nodes around a start square. After the opening tokens, the first player and the next two each draw one link from the start to a node | in | game/x-test.js x2-14 x2-15 |
+| Any value you hold may be cut | exception: 70: only values written in a node linked to the start (directly or through finished nodes); order inside a node is free | in | game/x-test.js x2-16 |
+| 70: finishing a node | adds: The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link | in | game/x-test.js x2-17 |
+| 70: solo cut of four | exception: Both boxes of that value must be reachable | in | game/x-test.js x2-18 |
 
 ### Pair job for two (71) (2025, off by default): not started
 
