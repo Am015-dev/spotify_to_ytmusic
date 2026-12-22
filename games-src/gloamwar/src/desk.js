@@ -50,8 +50,8 @@ PH.look = function (rids, share) {
 };
 PH.follow = function () {   // a new question or a new choice: a phone goes to where it happens (once; after that the player may drag it away)
   if (!PH.on || PH.wide() || PH.whole || T2.myTurn() && T2.auto() || !DIR.on() || !DIR.ready || DIR.busy() || !(T2.myTurn() || SIMPLE.pending)) return;
-  var tg = T2.tg || {}, key = [PH.state(), SIMPLE.pending, PH.pick && PH.pick.id, tg.kind, T2.as, T2.who, T2.cm, T2.recK].join('|'); if (key === PH.fkey) return; PH.fkey = key;
-  var p = PH.pick && PH.pick.o, r = p ? (p.rids || []).concat(p.from || []) : null;
+  var tg = T2.tg || {}, key = [PH.state(), SIMPLE.pending, PH.pick && PH.pick.id, PH.pk, tg.kind, T2.as, T2.who, T2.cm, T2.recK].join('|'); if (key === PH.fkey) return; PH.fkey = key;
+  var pn = !PH.pick && PH.plan(), x0 = pn && pn.steps[0], p = PH.pick && PH.pick.o, r = p ? (p.rids || []).concat(p.from || []) : x0 ? [x0.to || G.F.loc].concat(x0.from || []).filter(function (q) { return REG[q]; }) : null;
   if (!r) { var ks = Object.keys(tg.r || {}), rank = PH.good && PH.good.length ? PH.good : ks; r = T2.from ? [T2.from].concat(ks) : T2.sel >= 0 || G.pend ? rank : DIR.homeRids(); if (tg.relic && T2.sel >= 0) r = [G.F.loc]; if (T2.sel >= 0 && r.some(function (x) { return REG[x] && DIR.where(x) !== 'off'; })) return; if (r.length > 6) r = r.slice(0, 1); }
   if (r.length) PH.look(r, .8);
 };
@@ -114,25 +114,48 @@ TW.go = function (k) {
   var c0 = SIMPLE.choose; SIMPLE.choose = function (x) { SIMPLE.choose = c0; x.atk = o.atk; x.mv = o.mv; x.c = o.c; c0(x); };
   try { T2.play(o.m, o.atk ? { from: o.m.from, to: o.atk.to } : o.mv ? { from: o.mv.from, to: o.mv.to } : null); } finally { SIMPLE.choose = c0; }
 };
-// ---------------------------------------------------------------- my best aim this turn: one true line with its reason, read from the same weighing the rival uses
-PH.best = function () {
-  if (!PH.free()) return null; var key = PH.state().replace(/:[^:]*:-?\d+:\d:[^:]*:/, ':') + G.rs; if (PH._bk === key) return PH._b; PH._bk = key; PH._b = null;
-  var o = TW.opts().sort(function (a, b) { return b.v - a.v; })[0]; if (!o) return null;
-  var m = o.m, me = T2.me(), n, t = '', y = '', st;
-  if (o.atk) { var from = m.from || o.atk.from, w = PH.odds(m, o.atk.to); t = 'attack ' + rn(o.atk.to) + ' from ' + rn(from); y = 'You have ' + o.atk.ua + ' against ' + o.atk.ud + (w == null ? '.' : ' and win ' + w + ' times in 100.'); }
-  else if (o.mv) { n = units(G.A[o.mv.from]); t = 'march from ' + rn(o.mv.from) + ' to ' + rn(o.mv.to); y = FG.march(o.mv.from, o.mv.to, n, n).trim().replace(/ [^.]* (keeps \d+|is left empty)\.$/, ''); }
-  else if (m.a === 'cmove') { st = SIMPLE.track(); n = Math.round(riskOfMove(G) * 100); t = 'walk the relic'; y = (n ? 'Found only ' + n + ' times in 100' : 'No die hunts it now') + ', then ' + (st.n - st.w - 1) + ' steps to go.'; if (n > 40) y = y.replace('only ', ''); }
-  else if (m.a === 'chide') { t = 'hide the relic'; y = 'The Watch saw it, and until it hides it cannot walk.'; }
-  else if (m.a === 'dip') { st = G.pol[m.n].s; t = 'call the ' + NATIONS[m.n].n.replace(/^The /, ''); y = st <= 1 ? 'It goes to war: its armies can then attack.' : 'It is ' + st + ' steps from war, and only at war can it attack.'; }
-  else if (m.a === 'recruit') { t = 'raise troops'; y = 'Each troop is one more battle die, up to five.'; }
-  else if (m.a === 'card') { t = 'play ' + CARD[m.c].n; y = CARD[m.c].text; }
-  else if (m.a === 'draw') { t = 'draw a card'; y = 'You hold ' + G.hand[me].length + ' of 6, and no other die use gains more now.'; }
-  else if (m.a === 'hero' || m.a === 'minion') { t = 'call ' + CHARS[m.c].short; y = 'You then roll one more die every turn.'; }
-  else if (m.a === 'csep') { t = 'send a hero ahead'; y = 'A hero in a sleeping nation\'s city wakes it.'; }
-  else if (m.a === 'charmove') { t = 'move your heroes'; y = 'An army with a hero fights better.'; }
-  else if (m.a === 'nzmove') { t = 'fly the Lamp Wraiths'; y = 'Beside the relic they give the Watch a second try.'; }
-  else return null;
-  return PH._b = { m: m, t: t, y: y };
+// ---------------------------------------------------------------- the situation: two or three plans with gain and risk (WAR.plans), what threatens me, what the rival is after
+PH.plans = function () {   // asked anew only when the table changed
+  if (!PH.free()) return []; var k = G.turn + ':' + G.log.length + ':' + (G.used[T2.me()] || []).join('') + (G.dice[T2.me()] || []).join(''); if (PH._pk === k) return PH._pl; PH._pk = k; PH.adv = null;
+  try { PH._pl = WAR.plans(G, T2.me(), validMoves(G).filter(function (m) { return m.t === 'die' && T2.inPlayMove(m); })); PH._th = WAR.threats(G, T2.me()).slice(0, 3); } catch (e) { PH._pl = []; PH._th = []; } return PH._pl;
+};
+PH.plan = function () { return T2.sel < 0 && !T2.lamp && PH.free() && PH.plans().filter(function (p) { return p.k === PH.pk; })[0] || null; };   // the plan I touched: it stays until I let it go
+PH.step = function (x) {   // one touch on a marked place does the step
+  if (x.k === 'attack') { PH.askAtk(x.m, x.to, x.from); return; } if (x.k === 'card') { T2.sfx('card'); T2.cardZoom(x.c); return; }
+  T2.play(x.m, x.k === 'march' ? { from: x.from, to: x.to } : null);
+};
+PH.planChips = function () {
+  var on = PH.plan(); return PH.plans().map(function (p) { var x = p.steps[0]; return { id: 'pl' + p.k, t: p.t, s: p.gain, r: p.risk, on: !!on && on.k === p.k, pl: 1, go: function () { PH.pk = PH.pk === p.k ? null : p.k; T2.sfx('lift'); render(); } }; });
+};
+PH.DO = { walk: 'Walk one step', hide: 'Hide it now', march: 'March', attack: 'Strike', raise: 'Raise troops', levy: 'Send the envoy', card: 'Look at the card', hero: 'Call now', hunt: 'Fly there', draw: 'Draw' };
+PH.askAtk = function (m, rid, from) {   // an attack is the one thing asked twice: it cannot be taken back
+  var o = WAR.odds(G, T2.me(), m.a === 'sortie' ? rid : from || m.from, rid), pc = WAR.pc(o.p), wall = controller(G, rid) !== T2.me() && /^(city|fort)$/.test(REG[rid].set);
+  PH.pick = { id: 'atk' + rid, o: { t: 'Attack ' + rn(rid) + (from && from !== rid ? ' from ' + rn(from) : '') + '?', cta: 'Attack', s: (o.siege ? 'This storm takes it ' : 'You win ') + pc, y: 'Your ' + o.ua + ' against ' + o.ud + '. You would lose about ' + Math.round(o.la) + '. ' + (o.siege ? 'Behind the walls: only a 6 hits them.' : wall ? 'City walls: you hit on 6 first, then on 5.' : o.walls ? 'They may fall back behind the walls.' : '5 or 6 hits.'), atk: 1, rids: [rid], from: from && from !== rid ? [from] : [], go: function () { T2.play(m, m.t === 'die' && m.a !== 'sortie' ? { to: rid, from: from } : null); } } };
+  T2.sfx('lift'); render();
+};
+PH.hint = function () { var h = null; try { h = WAR.hint(G, validMoves(G).filter(function (m) { return m.t === 'die' && T2.inPlayMove(m); })); } catch (e) { } if (!h) return; PH.plans(); PH.adv = h.t; if (h.rid && REG[h.rid]) { T2.rings = {}; T2.rings[h.rid] = Date.now() + 2600; PH.look([h.rid], .6); } T2.sfx('card'); render(); };
+PH.foe = function () { return G && G.plan && G.plan[other(T2.me())] && !FG.on() && !G.scn ? G.plan[other(T2.me())].k : ''; };
+PH.foeWin = function () {   // what he is after, how near he is, how to spoil it
+  var k = PH.foe(), me = T2.me(), rv = other(me), th = WAR.threats(G, me)[0], t = '<h3>' + T2.esc(WAR.PLAN_TEXT[k] || T2.rival()) + '</h3>', s = '';
+  if (me === 'D') { if (k === 'hunt') s = 'He keeps many dice for the hunt, so few are left for war. Rest the relic a round, or strike while his armies stand still.'; else { var l = (WAR.FRONTS[k] || []).filter(function (r) { return controller(G, r) === me; }); s = l.length ? 'He wants ' + l.map(rn).join(', ') + '. ' + (th ? 'Nearest is his army at ' + rn(th.from) + ', next to ' + rn(th.to) + '. Put troops there, or strike him first.' : 'No army of his stands next to your cities yet.') : ''; } }
+  else s = 'The relic has ' + Math.max(0, SIMPLE.track().n - SIMPLE.track().w) + ' steps to go. More dice in the hunt find it sooner, but they are missing for war.' + (th ? ' His army at ' + rn(th.from) + ' can strike ' + rn(th.to) + '.' : '');
+  T2.zoom('<div class="scard">' + t + '<p>' + T2.esc(s) + '</p><p>' + T2.esc(T2.rival()) + ' has ' + vpOf(G, rv) + ' of ' + VPWIN[rv] + ' city points and ' + TW.left(rv) + ' dice left this round.</p></div>', null);
+};
+PH.SAY = { G: { hunt: ['Keep your walls. I will have your lamp instead.', 'I smell oil and smoke. The bearer is near.'], front: ['Enough hunting. Your gates will do.', 'I have changed my mind about which of your cities burns first.'], took: ['Count your bells tonight. One is missing.', 'They opened the gates sooner than you hoped.'], lost: ['You will not keep it long.', 'A wall is only stone. I have more men than you have stones.'], hurt: ['It grows heavier. Does he still sleep?', 'It has begun to call me by name.'], road: ['So. You have come to my door.', 'Climb, then. Everyone falls on the last steps.'] },
+  D: { war: ['We stop hiding. Look to your walls.', 'The bells are ringing for war.'], relic: ['While you count armies, we walk.', 'Watch the roads. You will not see us.'], took: ['That city was ours. It is again.', 'Your garrison ran.'], lost: ['We will remember that city.', 'You took walls, not hearts.'], hurt: ['He is tired. He walks on.', 'It hurts him. It will not stop him.'], road: ['We see the Furnace.', 'Five steps, and it is over.'] } };
+PH.voice = function () {   // one sentence of his at a turning point, at most once a round
+  if (!G || FG.on() || G.scn || !G.plan) return; var me = T2.me(), rv = other(me), k = PH.foe(), n = { g: G.turn, k: k, a: vpOf(G, rv), b: vpOf(G, me), t: G.F.taint, r: G.F.road >= 0, id: G.rs0 || (G.rs0 = G.log.length + ':' + Math.abs(G.rs)) }, o = PH._v; PH._v = n; if (!o || o.id !== n.id || PH._vt === n.g) return;
+  var w = n.r && !o.r ? 'road' : n.a > o.a ? 'took' : n.b > o.b || n.a < o.a ? 'lost' : n.t >= o.t + 3 ? 'hurt' : o.k && k && k !== o.k ? rv === 'G' ? k === 'hunt' ? 'hunt' : 'front' : k : ''; if (rv === 'D' && w === 'took') w = 'took';
+  var L = PH.SAY[rv][w]; if (!L) return; PH._vt = n.g; PH.vsay = L[(G.turn + n.a + n.t) % 2]; clearTimeout(PH.vT); PH.vT = setTimeout(function () { PH.vsay = ''; PH.plate(); }, 6000); PH.plate();
+};
+PH.plate = function () {   // his plan beside his dice; when he speaks, his words
+  var e = T2.el('dkPlan', 'button', document.getElementById('app')), k = PH.foe(), t = PH.vsay ? '<q>' + T2.esc(PH.vsay) + '</q>' : k && WAR.PLAN_TEXT[k] ? '<b>' + T2.esc(T2.rival()) + '</b> ' + T2.esc(WAR.PLAN_TEXT[k].replace(/^./, function (c) { return c.toLowerCase(); })) : ''; e.type = 'button'; e.hidden = !t || !PH.on || G.win || document.body.classList.contains('bsc'); if (e._h !== t) { e._h = t; e.innerHTML = t; } e.onclick = function (v) { v.stopPropagation(); if (!DIR.busy()) PH.foeWin(); };
+};
+PH.danger = function () {   // his armies that can strike next: an arrow and the odds
+  var L = TB.layer('gwT', 'gwP'); if (!L) return; var h = '', k = MV.k || 1, on = PH.free() && T2.sel < 0 && !T2.lamp && !PH.pick && !G.scn; if (on) PH.plans();
+  if (on) (PH._th || []).forEach(function (t) { var a = REG[t.from], c = REG[t.to]; if (t.from !== t.to) { var d = Math.hypot(c.x - a.x, c.y - a.y) || 1, ux = (c.x - a.x) / d, uy = (c.y - a.y) / d, s = 13 / k, x0 = a.x + ux * d * .24, y0 = a.y + uy * d * .24, x1 = a.x + ux * d * .74, y1 = a.y + uy * d * .74; h += '<path class="tw" style="stroke-width:' + 5 / k + ';stroke-dasharray:' + 10 / k + ' ' + 6 / k + '" d="M' + x0 + ',' + y0 + 'L' + x1 + ',' + y1 + '"/><path class="tt" d="M' + (x1 + ux * s * 1.3) + ',' + (y1 + uy * s * 1.3) + 'L' + (x1 - uy * s) + ',' + (y1 + ux * s) + 'L' + (x1 + uy * s) + ',' + (y1 - ux * s) + 'Z"/>'; }
+    var w = (REG[t.to].set === 'strong' && t.from !== t.to ? 'beaten ' : 'falls ') + WAR.pc(t.p), W = w.length * 7.4 + 16; h += '<g transform="translate(' + c.x + ',' + (c.y - (62 + 14) * Math.max(1, .84 / k)) + ') scale(' + 1 / k + ')"><rect x="' + -W / 2 + '" y="-12" width="' + W + '" height="24" rx="12"/><text y="5.5" font-size="15">' + w + '</text></g>'; });
+  if (L._h !== h) { L._h = h; L.innerHTML = h; }
 };
 PH.odds = function (m, to) {   // how often this attack takes the place: fought 40 times on a copy
   try { if (m.a === 'sortie') return null; var c = aiClone(G); if (m.t === 'die') performMove(c, m); var x = validMoves(c).filter(function (q) { return (q.t === 'atk' || q.t === 'eatk') && q.to === to && (!q.from || !m.from || q.from === m.from); })[0], r = x && ADV.sim(x, 40, c); return r ? r.p : null; } catch (e) { return null; }
@@ -145,7 +168,7 @@ PH.TROOP = { r: ['2 skutatoi', 'Foot soldiers, in 2 cities'], e: ['1 cataphract'
 PH.chips = function () {
   var tg = T2.tg || {}, P = SIMPLE.pending, p = G.pend, me = T2.me(), out = [], cards = Object.keys(tg.card || {}), add = function (o) { out.push(o); };
   if (tg.bdice) { if (cards.length) add({ id: 'bcards', t: cards.length === 1 ? 'Play ' + CARD[cards[0]].cb.t : 'Play a battle card', s: cards.length === 1 ? CARD[cards[0]].cb.text : 'You have ' + cards.length + ' for this battle', go: function () { if (cards.length === 1) T2.cardZoom(cards[0]); else PH.handWin(cards); } }); add({ id: 'bd', t: tg.bdice.cont ? 'Go on' : cards.length ? 'Roll without a card' : 'Roll the battle dice', gold: 1, go: function () { if (tg.bdice.cont) SIMPLE.act('cont'); else T2.play(tg.bdice.m); } }); return out; }
-  if (tg.wbox) { add({ id: 'wb', t: 'Go on', gold: 1, go: function () { SIMPLE.act('cont'); } }); return out; }
+  if (tg.wbox) { add({ id: 'wb', t: T2.bagHeld() ? 'Draw a tile' : 'Go on', gold: 1, go: function () { SIMPLE.act('cont'); } }); return out; }
   if (P || !T2.myTurn() || T2.auto()) return out;
   if (PH.pick) { var o = PH.pick.o; add({ id: 'do', t: o.cta, s: o.s, gold: 1, atk: 1, go: function () { PH.pick = null; o.go(); } }); add({ id: 'no', t: 'Not this one', quiet: 1, go: function () { PH.pick = null; T2.sfx('knock'); render(); } }); return out; }
   if (T2.split) return T2.split.map(function (m) { var k = units(m.u), all = units(G.A[m.from]), rest = all - k; return { id: 'sp' + k, t: rest ? k + ' of ' + all + ' march' : 'All ' + all + ' march', s: rest ? rest + (rest === 1 ? ' stays' : ' stay') + ' in ' + rn(m.from) : rn(m.from) + (REG[m.from].set ? ' is left empty' : ' is free again'), gold: !rest, go: function () { T2.play(m); } }; });
@@ -166,7 +189,7 @@ PH.chips = function () {
   }
   if (!TW.mine()) return out;
   if (T2.lamp) return out;
-  if (T2.sel < 0) { if (tg.die) add(PH.of(tg.die.m, 'Set a die aside', 'No die has a use now', { gold: 1 })); if (tg.seat) add(PH.of(tg.seat.m, 'Wait', 'The rival acts first, you keep your dice', { quiet: 1 })); return out; }
+  if (T2.sel < 0) { if (!FG.on()) PH.planChips().forEach(add); var ps = PH.plan(); if (ps && ps.steps[0]) { var x0 = ps.steps[0]; out.forEach(function (c) { if (c.on) { c.go = function () { PH.step(x0); }; c.do = PH.DO[x0.k]; } }); return out.filter(function (c) { return c.on; }); } if (tg.die) add(PH.of(tg.die.m, 'Set a die aside', 'No die has a use now', { gold: 1 })); if (tg.seat && FG.on()) add(PH.of(tg.seat.m, 'Wait', 'The rival acts first, you keep your dice', { quiet: 1 })); return out; }
   if (T2.from) { add(PH.back()); return out; }
   if (tg.faces && !T2.as) { tg.faces.forEach(function (f) { add({ id: 'f' + f, t: f === 'W' ? 'Champion' : DICE.word(f), s: { C: 'Relic, heroes', A: 'March, attack', M: 'Troops, nations', E: 'Cards', W: 'One more die a turn' }[f], f: f === 'W' ? null : f, go: function () { T2.as = f; T2.kind = null; T2.sfx('lift'); render(); } }); }); return out; }
   if (tg.relic) { var m = tg.relic.m, rk = Math.round(riskOfMove(G) * 100); add(m.a === 'chide' ? PH.of(m, 'Hide the relic', 'It can walk again after that', { ic: 'hidden' }) : PH.of(m, G.F.road >= 0 ? 'Climb the road' : 'Walk the relic', G.F.road >= 0 ? 'The Watch strikes at every step' : rk ? 'Found ' + rk + ' times in 100' : 'No die hunts it now', { ic: 'lantern' })); }
@@ -200,8 +223,8 @@ PH.say = function (old) {
   }
   if (G.phase === 'company') return Object.keys(tg.r || {}).length ? 'Roll, or rest the relic in a lit place' : 'Turn ' + G.turn + ': roll your dice';
   if (G.phase === 'hunt') return old.call(T2);
-  if (T2.lamp) return T2.lampI < 0 ? 'The lamp changes one die: tap a die' : 'Tap the face it turns to';
-  if (T2.fateOk() && T2.sel < 0) return 'A fate card lies here: tap it'; if (T2.sel < 0) { n = TW.left(T2.me()); return n ? 'Your turn: tap a die. ' + n + (n === 1 ? ' left' : ' left') : 'No dice left'; }
+  if (T2.lamp) return 'The lamp turns ' + (T2.sel >= 0 ? 'this die' : 'your weakest die') + ' into:';
+  if (T2.fateOk() && T2.sel < 0) return 'A fate card lies here: tap it'; if (T2.sel < 0) { n = TW.left(T2.me()); var pn = PH.plan(); return pn ? pn.t : n ? (PH.wide() ? 'Your move: a plan, or any die. ' : 'Your move, ') + n + (n === 1 ? ' die left' : ' dice left') : 'No dice left'; }
   if (T2.from) return Object.keys(tg.r).some(function (r) { return tg.r[r][0].kind === 'atk'; }) ? 'From ' + rn(T2.from) + ': gold is a march, red an attack' : 'From ' + rn(T2.from) + ': tap where to march';
   w = DICE.word(T2.as && T2.as !== 'W' ? T2.as : G.dice[T2.me()][T2.sel]); if (tg.faces && !T2.as) return 'Which die shall it be?';
   k = { army: 'tap a lit army', raise: 'tap a lit city', nation: 'tap a lit capital', hero: 'tap a lit hero', call: 'tap a lit place' }[tg.kind];
@@ -220,7 +243,7 @@ PH.why = function () {   // the line of reason: what my best aim is, or what the
   if (G.phase === 'company' && G.turn === 1 && !G.scn) return T2.me() === 'D' ? 'You are the Empire. Carry the relic to the Furnace, or take cities worth 4 points.' : 'You are the Night Court. Corrupt the relic to 12, or take cities worth 10 points.';
   if (G.phase === 'company' && G.turn === 1 && G.scn && G.scn.goal) return (window.ARC && ARC.goalLine && ARC.goalLine(G)) || G.scn.goal.text;
   if (G.phase === 'company') return G.F.prog ? 'Resting puts the relic there for real. It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen.' : 'Your dice come back every turn. The rival first sends some to hunt the relic.';
-  if (TW.mine()) { var o = PH.best(); return o ? 'Best aim: ' + o.t + '. ' + o.y : ''; } return '';
+  if (TW.mine()) { if (PH.adv && T2.sel < 0) return PH.adv; var pn = PH.plan(); return pn ? 'Touch the marked place, or the plan itself. Any other die is still free.' : ''; } return '';
 };
 // ---------------------------------------------------------------- where the relic really stands: what each place keeps of the road
 PH.road = function (rid) { var d0 = gateDist('lanternvale'); return Math.max(0, d0 - gateDist(rid)); };
@@ -250,7 +273,7 @@ PH.badges = function () {   // the unlit board steps back; every lit place says 
 };
 PH.trace = function () {   // what the rival changed stays ringed until I make my move, with his last move in words
   var L = TB.layer('gwK', 'dyn'), e = T2.el('dkLast', 'button', document.getElementById('app')); if (!L) return; e.type = 'button';
-  var S = (DIR.lastTurn || []).filter(function (x) { return x.rids && x.rids.length; }), on = PH.on && !FG.on() && !G.win && !DIR.cur && T2.myTurn() && !PH.traceOff && !G.pend && S.length;
+  var S = (DIR.lastTurn || []).filter(function (x) { return x.rids && x.rids.length; }), on = PH.on && !FG.on() && !G.win && !DIR.cur && T2.myTurn() && !PH.traceOff && !G.pend && !PH.pk && S.length;
   var last = on && S[S.length - 1], seen = {}, h = on && T2.sel < 0 ? S.map(function (x) { var r = x.rids[x.rids.length - 1]; if (seen[r] || !REG[r]) return ''; seen[r] = 1; return '<path d="' + polyD(REG[r].poly) + '"/>'; }).join('') : '';
   if (L._h !== h) { L._h = h; L.innerHTML = h; } e.hidden = !last; if (!last) return; var t = '<span>' + T2.esc(last.cap) + '</span><b>Show again</b>'; if (e._h !== t) { e._h = t; e.innerHTML = t; e.onclick = function (ev) { ev.stopPropagation(); DIR.replay(); }; }
 };
@@ -269,17 +292,18 @@ PH.paint = function () {
   else list = md === 'shot' || md === 'tray' ? [] : PH.chips();
   if (stg && PH.pick) { var o = PH.pick.o; list = [{ id: 'do', t: o.cta || 'Do it', s: '', gold: 1, go: function () { PH.pick = null; o.go(); } }, { id: 'no', t: 'Back', s: '', quiet: 1, go: function () { PH.pick = null; T2.sfx('knock'); render(); } }]; }
   PH.list = list; var rich = stg && !PH.pick && TW.mine();
-  h = list.map(function (x, i) { return '<button type="button" class="twr' + (x.gold ? ' gold' : '') + (x.atk ? ' atk' : '') + (x.on ? ' on' : '') + (x.quiet ? ' quiet' : '') + '" data-k="' + i + '"' + (x.on != null ? ' aria-pressed="' + !!x.on + '"' : '') + (x.rids && x.rids[0] ? ' data-rid="' + x.rids[0] + '"' : '') + '>' + (x.f ? T2.dieHtml(x.f, 'twd' + (T2.me() === 'G' ? ' r' : ''), '', 22) : x.ic ? '<i class="ci">' + ico(x.ic, 'currentColor', 22) + '</i>' : '')
-    + '<span class="twt"><b>' + T2.esc(x.t) + (rich && x.tag ? '<i class="odds' + (/^no risk|^wins/.test(x.tag) ? ' ok' : '') + '">' + T2.esc(x.tag) + '</i>' : '') + '</b>' + (x.s ? '<em>' + T2.esc(x.s) + '</em>' : '') + '</span></button>'; }).join('');
-  sh.setAttribute('data-mode', md); sh.setAttribute('data-n', list.length === 1 && list[0].quiet && !stg ? 0 : list.length); el.hidden = !h; el.className = (rich ? 'sug' : '') + (list.length === 1 && list[0].quiet && !stg ? ' lone' : ''); if (el._h !== h) { el._h = h; el.innerHTML = h; }
+  h = list.map(function (x, i) { return '<button type="button" class="twr' + (x.gold ? ' gold' : '') + (x.atk ? ' atk' : '') + (x.on ? ' on' : '') + (x.quiet ? ' quiet' : '') + (x.pl ? ' plan' : '') + '" data-k="' + i + '"' + (x.on != null ? ' aria-pressed="' + !!x.on + '"' : '') + (x.rids && x.rids[0] ? ' data-rid="' + x.rids[0] + '"' : '') + '>' + (x.f ? T2.dieHtml(x.f, 'twd' + (T2.me() === 'G' ? ' r' : ''), '', 22) : x.ic ? '<i class="ci">' + ico(x.ic, 'currentColor', 22) + '</i>' : '')
+    + '<span class="twt"><b>' + T2.esc(x.t) + (rich && x.tag ? '<i class="odds' + (/^no risk|^wins/.test(x.tag) ? ' ok' : '') + '">' + T2.esc(x.tag) + '</i>' : '') + '</b>' + (x.s ? '<em>' + T2.esc(x.s) + '</em>' : '') + (x.r ? '<em class="rk">' + T2.esc(x.r) + '</em>' : '') + '</span>' + (x.do ? '<strong>' + x.do + '</strong>' : '') + '</button>'; }).join('');
+  sh.setAttribute('data-mode', md); sh.setAttribute('data-n', list.length === 1 && list[0].quiet && !stg ? 0 : list.length); el.hidden = !h; el.className = (rich ? 'sug' : '') + (list.some(function (x) { return x.pl; }) ? ' plans' : '') + (list.length === 1 && list[0].quiet && !stg ? ' lone' : ''); if (el._h !== h) { el._h = h; el.innerHTML = h; }
   el.querySelectorAll('.twr').forEach(function (b) { b.onclick = function () { var x = PH.list[+b.getAttribute('data-k')]; if (!x) return; if (stg && !x.now && x.o) { PH.pick = { id: x.id, o: x }; T2.sfx('lift'); render(); return; } x.go(); }; });
-  var y = stg ? PH.pick ? PH.pick.o.t + '. ' + PH.pick.o.s : '' : PH.why(), bm = !stg && y.indexOf('Best aim') === 0 && PH.best(); aim.hidden = !y; if (aim._h !== y) { aim._h = y; aim.innerHTML = T2.esc(y).replace(/^Best aim:/, '<b>Best aim:</b>'); }
-  aim.disabled = !bm || T2.sel >= 0; aim.onclick = function () { var b = PH.best(); if (!b || !TW.mine() || T2.sel >= 0) return; T2.sel = b.m.i; T2.as = b.m.as || (b.m.a === 'hero' ? 'W' : null); T2.kind = T2.kindOf(b.m); T2.sfx('lift'); render(); };   // a tap on the aim lifts its die: the places it speaks of light up
+  var y = stg ? PH.pick ? PH.pick.o.t + '. ' + PH.pick.o.s : '' : PH.why(), hb = T2.el('dkSide', 'div', sh); aim.hidden = !y; if (aim._h !== y) { aim._h = y; aim.textContent = y; }
+  aim.disabled = true; var pl0 = PH.plan(), free = !stg && PH.free() && T2.sel < 0 && !PH.pick && !T2.lamp, seat = (T2.tg || {}).seat, hh = !free ? '' : pl0 ? '<button type="button" data-h="all">All plans</button>' : (seat ? '<button type="button" data-h="wait">Wait</button>' : '') + (PH.adv ? '' : '<button type="button" data-h="hint">Hint</button>');
+  hb.hidden = !hh; if (hb._h !== hh) { hb._h = hh; hb.innerHTML = hh; } hb.querySelectorAll('button').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var k = b.getAttribute('data-h'); if (k === 'hint') PH.hint(); else if (k === 'all') { PH.pk = null; T2.sfx('knock'); render(); } else T2.play(seat.m); }; }); var pd = PH.plan(), dd = pd ? pd.dice : []; document.querySelectorAll('#t2tray .t2d[data-i]').forEach(function (d) { d.classList.toggle('pl', dd.indexOf(+d.getAttribute('data-i')) >= 0); });
   document.querySelectorAll('#t2tray .t2d[data-i]').forEach(function (d) { d.setAttribute('data-w', DICE.word(G.dice[T2.me()][+d.getAttribute('data-i')])); });
   FG.words(sh); PH.objects(); PH.size();
   var cup = document.getElementById('t2cup'); if (cup && T2.huntNow()) { var hn = T2.huntN(); cup.textContent = hn ? 'Hunt with ' + hn + (hn === 1 ? ' die' : ' dice') : 'Send no dice'; }
-  var mk = PH.pick ? PH.pick.o : T2.split && T2.split.length ? { rids: [T2.split[0].to], from: [T2.split[0].from] } : DIR.cur ? PH.shotMk : G.pend && G.pend.h === 'battle' ? { rids: [G.pend.d.to], from: REG[G.pend.d.from] && G.pend.d.from !== G.pend.d.to ? [G.pend.d.from] : [], atk: 1 } : null;
-  document.body.classList.toggle('phpick', !!mk && !DIR.cur); PH.mark(mk); PH.trace();
+  var pp = !PH.pick && !DIR.cur && PH.plan(), mk = PH.pick ? PH.pick.o : pp ? { plan: 1, rids: pp.steps[0].to && REG[pp.steps[0].to] ? [pp.steps[0].to] : [], from: pp.steps[0].from && pp.steps[0].from !== pp.steps[0].to ? [pp.steps[0].from] : [], atk: pp.steps[0].k === 'attack' } : T2.split && T2.split.length ? { rids: [T2.split[0].to], from: [T2.split[0].from] } : DIR.cur ? PH.shotMk : G.pend && G.pend.h === 'battle' ? { rids: [G.pend.d.to], from: REG[G.pend.d.from] && G.pend.d.from !== G.pend.d.to ? [G.pend.d.from] : [], atk: 1 } : null;
+  document.body.classList.toggle('phpick', !!mk && !DIR.cur && !mk.plan); PH.mark(mk); PH.trace(); PH.danger(); PH.voice(); PH.plate();
 };
 PH.size = function () { var sh = document.getElementById('phSheet'); if (!sh) return; if (!sh._ro) { sh._ro = 1; try { new ResizeObserver(PH.size).observe(sh); } catch (e) { } } document.body.style.setProperty('--shh', Math.round(sh.offsetHeight) + 'px'); };
 PH.tok = function (c, cls) { return '<i class="ht ' + (cls || '') + '">' + ico(CHARS[c].icon, 'currentColor', 20) + '</i>'; };
@@ -455,15 +479,15 @@ PH.explain = function (k) {
   var rd = render; render = function () { var r = rd.apply(this, arguments); if (PH.on && !T2.active()) PH.sync(); return r; };
   wrap(T2, 'tapRegion', function (old, _t, rid) {   // an attack is the one thing asked twice: it cannot be taken back
     if (PH.whole) { PH.all(false, rid); return true; } if (T2.split && T2.split.length && T2.split[0].to === rid) { T2.play(T2.split[0]); return true; }   // the place again = all of them
+    var pl = !PH.pick && PH.plan(), st = pl && pl.steps[0]; if (st && (st.to === rid || st.from === rid || (st.k === 'walk' || st.k === 'hide') && rid === G.F.loc)) { PH.step(st); return true; }
     var o = PH.pick && PH.pick.o; if (o) { if ((o.rids || [])[0] === rid) { PH.pick = null; o.go(); return true; } if (!FG.on()) PH.pick = null; }
     var a = !FG.on() && T2.myTurn() && T2.tg && (T2.tg.r[rid] || []).filter(function (x) { return x.kind === 'atk' && /^(die|atk|eatk)$/.test(x.m.t); })[0]; if (!a) return old.call(T2, rid);
-    var m = a.m, from = T2.from || m.from || G.pend && G.pend.d && G.pend.d.from, me = T2.me(), foe = armyAt(G, rid, other(me)) || inAt(G, rid), ua = from && G.A[from] ? units(atWarPart(G, G.A[from])) : 0, ud = foe ? units(foe) : 0, r = REG[rid];
+    var m = a.m, from = T2.from || m.from || G.pend && G.pend.d && G.pend.d.from, me = T2.me();
     if (m.t === 'die' && m.a !== 'sortie' && m.a !== 'attack' && m.a !== 'lattack') m = validMoves(G).filter(function (x) { return x.t === 'die' && (x.a === 'attack' || x.a === 'lattack') && x.from === from && G.dice[me][x.i] === G.dice[me][T2.sel]; })[0] || m;
-    var w = PH.odds(m, rid), wall = controller(G, rid) !== me && (r.set === 'city' || r.set === 'fort');
-    PH.pick = { id: 'atk' + rid, o: { t: 'Attack ' + rn(rid) + (from && from !== rid ? ' from ' + rn(from) : '') + '?', cta: 'Attack', s: w == null ? '' : 'Wins ' + w + ' times in 100', y: ua ? 'Your ' + ua + ' against ' + ud + '. Each troop rolls a die, up to five; ' + (wall ? 'walls: you hit on 6 in round one, then on 5.' : r.set === 'strong' && controller(G, rid) !== me ? 'they may fall back behind the walls.' : '5 or more hits.') : '', atk: 1, rids: [rid], from: from && from !== rid ? [from] : [], go: function () { T2.play(m, m.t === 'die' && m.a !== 'sortie' ? { to: rid, from: from } : null); } } };
-    T2.sfx('lift'); render(); return true;
+    PH.askAtk(m, rid, from); return true;
   });
-  var bs = T2.best; T2.best = function () { if (PH.on && PH.free()) { var o = T2.sel < 0 && PH.best(); return o ? o.m : null; } return bs.apply(this, arguments); };   // the soft glow and the aim line always say the same
+  var bs = T2.best; T2.best = function () { return PH.on && PH.free() ? null : bs.apply(this, arguments); };   // no move is ever marked as the best one
+  var tt = T2.targets; T2.targets = function () { var tg = tt.apply(this, arguments), pl = PH.on && !FG.on() && !PH.pick && G && !G.win && T2.sel < 0 && PH.plan(), x = pl && pl.steps[0]; if (x && (x.k === 'walk' || x.k === 'hide')) tg.relic = { m: x.m }; return tg; };
   wrap(T2, 'statusZoom', PH.war);
   wrap(T2, 'cardZoom', function (_o, _t, cid) {   // reading a card never plays it by accident: the button does
     var tg = T2.tg && T2.tg.card[cid], m = tg ? tg.m : TW.mine() && PH.playable(cid), h = cardHtml(cid), i = m && m.t === 'die' ? DICE.word(G.dice[T2.me()][m.i]) : '';
@@ -486,12 +510,13 @@ PH.explain = function (k) {
     var r = gs.apply(this, arguments); if (PH.on && SIMPLE.pending === 'roll' && PH.rollNow === G.turn && !DIR.busy()) { PH.rollNow = 0; T2.sfx('rattle'); T2.rolling = true; SIMPLE.act('roll'); } return r;
   };
   wrap(T2, 'place', function (_o, _t, el, rid) {   // the battle dice lie beside the place, where they hide the least of both armies
-    if (!REG[rid]) return; var V = PH.view(), w = el.offsetWidth || 150, h = el.offsetHeight || 90, d = G.pend && G.pend.d || {}, S = DIR.cur && DIR.cur.from || d.from, box = function (r) { var u = PH.box([r]); return { l: MV.tx + u.l * MV.k, r: MV.tx + u.r * MV.k, t: MV.ty + u.t * MV.k - 14, b: MV.ty + u.b * MV.k }; };
+    if (!REG[rid]) return; if (el.classList.contains('hasbag')) { var Vb = PH.view(); el.style.left = Math.round(Math.max(Vb.l + 4, Vb.cx - el.offsetWidth / 2)) + 'px'; el.style.top = Math.round(Math.max(Vb.t + 40, Vb.b - el.offsetHeight - 14)) + 'px'; return; }
+    var V = PH.view(), w = el.offsetWidth || 150, h = el.offsetHeight || 90, d = G.pend && G.pend.d || {}, S = DIR.cur && DIR.cur.from || d.from, box = function (r) { var u = PH.box([r]); return { l: MV.tx + u.l * MV.k, r: MV.tx + u.r * MV.k, t: MV.ty + u.t * MV.k - 14, b: MV.ty + u.b * MV.k }; };
     var B = box(rid), all = [B].concat(REG[S] && S !== rid ? [box(S)] : []), cx = (B.l + B.r) / 2, cy = (B.t + B.b) / 2, best = null, bv = 1e9;
     [[cx - w / 2, B.b + 8], [B.r + 8, cy - h / 2], [B.l - w - 8, cy - h / 2], [cx - w / 2, B.t - h - 8], [V.l + 8, V.b - h - 8], [V.r - w - 8, V.b - h - 8], [V.l + 8, V.t + 8], [V.r - w - 8, V.t + 8]].forEach(function (c, i) {
       var x = Math.max(V.l + 8, Math.min(V.r - w - 8, c[0])), y = Math.max(V.t + 8, Math.min(V.b - h - 8, c[1])), v = i * 40; all.forEach(function (q) { var a = Math.min(x + w, q.r) - Math.max(x, q.l), b = Math.min(y + h, q.b) - Math.max(y, q.t); if (a > 0 && b > 0) v += a * b; }); if (v < bv) { bv = v; best = [x, y]; } });
     el.style.left = Math.round(best[0]) + 'px'; el.style.top = Math.round(best[1]) + 'px';
   });
-  var sg = startGame; startGame = function () { PH.pick = null; PH.fkey = ''; PH.zoomed = false; PH.whole = false; PH.traceOff = ''; PH.rollNow = 0; PH._bk = ''; PH.good = []; document.body.classList.remove('dkwhole'); return sg.apply(this, arguments); };
+  var sg = startGame; startGame = function () { PH.pick = null; PH.pk = null; PH._pk = ''; PH.adv = null; PH._v = null; PH._vt = 0; PH.vsay = ''; PH.fkey = ''; PH.zoomed = false; PH.whole = false; PH.traceOff = ''; PH.rollNow = 0; PH.good = []; document.body.classList.remove('dkwhole'); return sg.apply(this, arguments); };
   PH.good = [];
 })();

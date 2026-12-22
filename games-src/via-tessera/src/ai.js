@@ -8,7 +8,7 @@
   // value of a position for seat pi: final score + what the position is worth for the rest of the game
   VAI.value = function (G, pi, lvl) {
     var p = G.pl[pi], w = W[lvl] || W.normal, s = VT.score(G, pi).total;
-    var phase = Math.min(1, (G.turn / 2) / 24);      // 0 at the start, 1 late
+    var phase = Math.min(1, (G.turn / G.np) / 24);      // 0 at the start, 1 late
     var future = 0;
     var wealth = p.coins; GOODS.forEach(function (g) { wealth += p.goods[g] * PRICE[g]; });
     future += Math.min(wealth, 40) * 0.22 + Math.max(0, wealth - 40) * 0.06;   // goods and coins trade at par, so value them as one pile
@@ -89,7 +89,7 @@
     var p = G.pl[pi], b = 0;
     VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && p.houses.length < D.HOUSES) { var cost = VT.buildCost(G, pi, cid); var ok = p.coins >= cost.coins; for (var g in cost.goods) if (p.goods[g] < cost.goods[g]) ok = false; if (ok) b += 1.2; } });
     // late game: the market must empty for the game to end, so the leader wants goods for the last cards
-    var lead = VT.score(G, pi).total >= VT.score(G, 1 - pi).total, cardB = G.deck.length === 0 ? (lead || G.turn > 160 ? 4 : 1.5) : 0.5;
+    var lead = G.pl.every(function (q, o) { return o === pi || VT.score(G, pi).total >= VT.score(G, o).total; }), cardB = G.deck.length === 0 ? (lead || G.turn > 80 * G.np ? 4 : 1.5) : 0.5;
     G.disp.forEach(function (id, s) { if (id != null && VT.canBuyCard(G, pi, s, false)) b += cardB; });
     return Math.min(b, G.deck.length === 0 ? 9 : 4);
   }
