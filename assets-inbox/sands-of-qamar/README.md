@@ -24,6 +24,13 @@ The **Wired** column says what happens after the drop: `auto` = shows up in the 
 |---|---|---|---|---|---|
 | `item-ring.webp` | 1024x1024 | 1:1 | yes (flat white background, we key it) | Dawn Ring, a drawn stand-in is in the game now. Prompt: "A single golden finger ring with a glowing orange sun stone and two small spread wings with blue enamel, engraved band, hand-painted storybook illustration with fine ink lines, same style as the brass lamp and the curved blade, centred, flat white background, no text" | auto |
 
+## Wonder Cities, 22 Dec: two new djinns (2)
+
+| Name | Size | Ratio | Transparent | What it is | Wired |
+|---|---|---|---|---|---|
+| `djinn-dafa.webp` | 1024x768 | 4:3 | no | Dafa, the djinn who pushes; a recoloured stand-in is in the game now. Prompt: "A grinning strong djinn with a smoke tail shoves two round camel tokens along a stone path, hand-painted storybook illustration with fine ink lines, warm lantern light, same style as the other djinns, no text" | auto |
+| `djinn-amani.webp` | 1024x768 | 4:3 | no | Amani, the djinn of wishes; a recoloured stand-in is in the game now. Prompt: "A gentle djinn woman with a smoke tail holds a glowing violet card between her hands while small gold coins fall, hand-painted storybook illustration with fine ink lines, same style as the other djinns, no text" | auto |
+
 ## Wave 7 pictures (14)
 
 | Name | Size | Ratio | Transparent | What it is | Wired |

@@ -1,7 +1,8 @@
 // The deck against the published one, counted (public card table and rulebook appendix, 22 Dec 2026): kinds of power, colours, habitats, nests,
 // egg limits, points, food, wing classes, bonus cards and goals.   node tests/deck-mix.js [--md]
-const { DATA: D, power } = require('../src/engine.js');
-const count = f => D.birds.reduce((o, b) => { [].concat(f(b)).forEach(k => { o[k] = (o[k] || 0) + 1; }); return o; }, {});
+const PP = require('../src/engine.js'), { DATA: D, power } = PP;
+const DECK = D.birds.filter(b => !b.ln), LEARN = D.birds.filter(b => b.ln);   // the 170 birds of the box, and the 10 learner birds of newer printings
+const count = f => DECK.reduce((o, b) => { [].concat(f(b)).forEach(k => { o[k] = (o[k] || 0) + 1; }); return o; }, {});
 const POWERS = { none: 6,
   allDraw: 4, 'allFood:fish': 1, 'allFood:berry': 1, 'allFood:grub': 2, 'allFood:seed': 1, 'layAll:bowl': 1, 'layAll:cavity': 1, 'layAll:ground': 1, 'cacheS:seed': 5, 'cacheF:seed': 6,
   'eggFood:1': 3, 'eggFood:2': 2, trade: 2, 'payTuck:fish': 2, 'payTuck:seed': 3, draw1: 1, 'sift:1': 3, 'sift:2': 4, share: 2, 'gainS:berry': 1, 'gainS:grub': 2, 'gainS:seed': 1,
@@ -31,6 +32,9 @@ const BON = { 'small-wings': '4:3 6:6', 'big-wings': '4:3 6:6', 'bowl-keeper': '
   'grub-digger': '2', woodland: '3:4 5:8', prairie: '2:3 4:8', marsh: '3:3 5:7', bargain: '5:3 7:6', brood: '1', nursery: '7:3 9:6', 'hunt-watch': '2', 'flock-friend': '2', 'even-rows': '2', sketchbook: '5:4 8:7', 'anything-goes': '2',
   paintbox: '4:3 6:6', herbarium: '2:3 4:7', 'sky-diary': '2', 'map-maker': '2:3 4:7' };
 D.bonus.forEach(b => { const s = typeof b.sc === 'string' ? b.sc : b.sc.map(t => t.join(':')).join(' '); if (BON[b.id] !== s) { bad++; console.log('DIFFERENT bonus ' + b.id + ': published ' + BON[b.id] + ' ours ' + s); } });
-if (D.birds.length !== 170 || D.bonus.length !== 26 || D.goals.length !== 16 || D.tiles.length !== 8) { bad++; console.log('DIFFERENT totals'); }
-console.log((bad ? 'FAIL' : 'PASS') + ' deck-mix: ' + D.birds.length + ' birds, ' + Object.keys(POWERS).length + ' printed powers in ' + new Set(D.birds.map(b => b.pw).filter(Boolean)).size + ' kinds, ' + D.bonus.length + ' bonus cards, ' + D.goals.length + ' goals, differences ' + bad);
+if (D.birds.length !== 180 || D.bonus.length !== 26 || D.goals.length !== 16 || D.tiles.length !== 8) { bad++; console.log('DIFFERENT totals'); }
+const WORDS = { paintbox: [58, 63], herbarium: [40, 45], 'sky-diary': [19, 20], 'map-maker': [37, 38] };   // birds the name cards find: in the 170, in all 180
+Object.keys(WORDS).forEach(k => { const g = [DECK, D.birds].map(l => l.filter(b => PP.bonusHit(k, b, null)).length); if (g.join() !== WORDS[k].join()) { bad++; console.log('DIFFERENT name card ' + k + ': published ' + WORDS[k] + ' ours ' + g); } });
+if (LEARN.length !== 10) { bad++; console.log('DIFFERENT learner birds ' + LEARN.length); }
+console.log((bad ? 'FAIL' : 'PASS') + ' deck-mix: ' + D.birds.length + ' birds, ' + Object.keys(POWERS).length + ' printed powers in ' + new Set(DECK.map(b => b.pw).filter(Boolean)).size + ' kinds, ' + D.bonus.length + ' bonus cards, ' + D.goals.length + ' goals, differences ' + bad);
 process.exit(bad ? 1 : 0);

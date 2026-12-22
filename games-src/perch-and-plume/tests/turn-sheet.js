@@ -13,6 +13,7 @@ const { chromium } = require('playwright'), path = require('path'), out = proces
         g.pl[0].board[0] = take('cacheS', 'F', 1).concat(take('laySelf', 'F', 1)).slice(0, 2); g.pl[0].board[1] = take('layAny', 'G', 1); g.pl[1].board[2] = take('huntDie', 'W', 2); g.pl[1].board[2][0].eggs = 1; g.feeder = ['seed', 'fish', 'berry', 'grub', 'rodent']; g.pl[0].food.fish = 2; g.pl[0].cubes = 6; g.pl[0].spent = [1, 0, 0, 1]; g.pl[1].cubes = 6; g.pl[1].spent = [0, 0, 2, 0];
       } }); UI.fast = false; UI.force = 1; const ch = PPAI.choose; PPAI.choose = (g, s, l) => (!g.q && s === 1 ? { t: 'act', a: 'cards' } : ch(g, s, l)); render(); });
     const tap = async s => { const r = await p.locator(s).first().boundingBox(); t ? await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2) : await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
+    await p.evaluate(() => setInterval(() => { const e = document.querySelector('#line [data-a="mv"].pri'); if (e && G.q && !UI.busy && G.q.h !== 'die') e.click(); }, 900));   // every power is asked first: yes
     let i = 0; const shot = async k => { await p.screenshot({ path: `${out}/${n}-${String(++i).padStart(2, '0')}-${k}.png` }); }, W = ms => p.waitForTimeout(ms);
     await W(300); await shot('my turn'); await tap('#mat .mhd[data-h="0"]'); await W(300); await shot('touch the forest row');
     await tap('#line [data-a="go"]'); await W(1200); await shot('the cube is placed'); 
