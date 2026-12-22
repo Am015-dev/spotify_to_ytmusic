@@ -103,7 +103,7 @@ function edgesHtml(L){const b=track().filter(x=>x.b);
 // ---------- put it on screen ----------
 function put(s,h){const e=$(s);if(e&&e._h!==h){e.innerHTML=h;e._h=h}}
 function render(){if(!G){document.body.classList.add('nogame');renderModal();return}document.body.classList.remove('nogame');layout();const L=lights(),mp=viewP();
-  put('#round',`Round ${G.round}${JR.on&&JR.st&&JR.st.tw.limit?' of '+JR.st.tw.limit:''}${G.endTrig&&!G.over?' <b>last round</b>':''}`);put('#goal',JR.on&&JR.st?`<b>${jName(JR.st)}</b> ${esc(jGoalText(JR.st))}`:'');
+  put('#round',`Round ${G.round}${JR.on&&JR.st&&JR.st.tw.limit?' of '+JR.st.tw.limit:''}${G.endTrig&&!G.over?' <b>last round</b>':''}`);put('#goal',JR.on&&JR.st?`<b>${jName(JR.st)}</b> ${esc(jGoalShort(JR.st))}`:'');
   $('#foes').dataset.n=G.pl.length-1;put('#foes',G.pl.filter(p=>p!==mp).map(p=>matHtml(p,L)).join(''));put('#mine',matHtml(mp,L,UI.mode==='pc'));
   put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);renderTray(L);
   document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep()}
