@@ -48,7 +48,7 @@ function tutSteps() {
     tPlace('axis', 'Axis: the higher die tips the wings. Your 4 beats 3.', 0, 0, 'ax0'),
     tLift('turns', 'Take turns. Fill Axis and Engines every round, or we crash.', 0, 1, 'en1'),
     tPlace('engines', "Engines add up: 5 plus Ravi's 2 is 7. We move one.", 0, 1, 'en0'),
-    tPlace('coffee', 'A spare die on Concentration earns a coffee token.', 0, 2, 'co1'),
+    tPlace('coffee', 'A spare die on Coffee earns a coffee token.', 0, 2, 'co1'),
     tPlace('gear', 'Gear needs 1-2, 3-4 or 5-6. Each raises blue.', 0, 3, 'lg0'),
     // round 2, 2000 ft: you go first; a reroll token comes aboard
     tRoll('altitude', 'We drop 1000 feet each round. Reach the runway in time.', 1),

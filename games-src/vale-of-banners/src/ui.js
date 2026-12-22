@@ -194,7 +194,7 @@ function srcOf(s) {   /* points by source: the score chips and the result table 
 function shownSeat() { return G.over || UI.across == null ? UI.view : UI.across; }   /* whose side of the table is in front of me */
 function trackerEl() {   /* the strip: where I am and when */
   var s = shownSeat(), n = G.seats[s].name, my = isHuman(s) && G.seats.filter(function (x) { return x.human; }).length < 2, est = my ? 'Your estate' : n + '\'s estate';
-  var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (my ? 'Your turn' : n + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
+  var where = G.over ? est : !phoneTabs() ? (UI.across == null ? (isHuman(VB.actor(G)) && G.seats.filter(function (x) { return x.human; }).length < 2 ? 'Your turn' : G.seats[VB.actor(G)].name + '\'s turn') : n + '\'s turn, ' + est) : UI.tab === 'market' ? 'The market' + (UI.across == null ? '' : ', ' + n + '\'s turn') : est;
   return h('div', { id: 'tt', style: '--sc:' + VB.SEATCOL[s] }, [h('b', { text: where }), h('span', { text: G.over ? 'Game over' : VB.PHASES[Math.min(G.phase, 4)] + ', round ' + Math.min(G.round + 1, nRounds()) + ' of ' + nRounds() })]);
 }
 function sim(m) { var c = VB.fclone(G), s = VB.actor(G), r = VB.performMove(c, m); return r.ok ? { G: c, ev: r.ev, s: s } : null; }
