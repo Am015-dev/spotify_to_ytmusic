@@ -24,7 +24,7 @@ for(let s=0;s<4;s++)for(let k=0;k<19;k++){const id=s*100+k;const i=TB.cardInfo(G
       if(!/puts this card from your hand face-up next to a region/.test(line))bad(id,i,line,'Deploy must move THIS card');
       if(!new RegExp('stays '+P.x+' more Winter'+(P.x>1?'s':'')+'\\b').test(line))bad(id,i,line,'Deploy duration X='+P.x+' missing')}
     if(c==='flank'&&!/moves this card to another region/.test(line))bad(id,i,line,'Flank');
-    if(c==='deadly'){if(!/Eliminates ALL rival Active cards/.test(line))bad(id,i,line,'Deadly');
+    if(c==='deadly'){if(!/removes every rival card in this fight/.test(line))bad(id,i,line,'Deadly');
       const dr=i.fx.includes('agentDrawback');if(dr!==/Follower Eliminates this card/.test(line))bad(id,i,line,'Deadly drawback shown='+!dr);if(dr&&basicTxt&&!/Drawback/.test(t))bad(id,i,line,'drawback not in text')}
     if(c==='ambret'&&!(/Ambush or Retreat/.test(line)&&(!basicTxt||/Ambush OR Retreat/.test(t))))bad(id,i,line,'Ambush OR Retreat');
     if(c==='ambush'&&!/Ambush, adds a face-down card/.test(line))bad(id,i,line,'Ambush');
