@@ -99,8 +99,8 @@ async function run(b, W, H) {
       await tap('.gxst-hd .gxst-ib[aria-label="Minimise"]'); if (!(await st()).min || !(await p.$('.gxst-chip'))) note('minimise gave no chip');
       await tick(p, 1500); await tap('.gxst-chip'); await tick(p, 500); if ((await st()).min) note('chip did not restore');
       await p.evaluate(() => { try { GX.show('rulesd'); } catch (e) { } }); await tick(p, 300);
-      if (!(await p.evaluate(() => { const e = document.querySelector('.gx-drawer.open,.gx-drawer[open],#rulesd'); return !!e && e.getBoundingClientRect().width > 50; }))) note('Rules did not open mid-lesson');
-      await p.evaluate(() => { try { GX.close(); } catch (e) { } }); await tick(p, 200);
+      if (!(await p.evaluate(() => { return !!window.GXR && GXR.isOpen(); }))) note('Rules did not open mid-lesson');
+      await p.evaluate(() => { try { GXR.close(); } catch (e) { } }); await tick(p, 200);
       await p.evaluate(() => GXST.retry()); await live(id).catch(() => { }); await myTurn(); await tick(p, 300);
     }
     if (WRONG[id]) {

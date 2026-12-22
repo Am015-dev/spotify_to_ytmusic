@@ -4,7 +4,7 @@
 global.window = global;
 const fs = require('fs'), store = {};
 global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'foes', 'gear', 'cards', 'heroes2', 'regions', 'tune', 'story', 'craft', 'engine', 'ai', 'camp', 'town', 'legacy'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'foes', 'gear', 'cards', 'heroes2', 'pub', 'regions', 'tune', 'story', 'craft', 'pubrules', 'engine', 'ai', 'camp', 'town', 'legacy'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, T = E._t, AI = WDAI, C = WDC, TW = WDT, L = WDL;
 const R = {};
 function t(id, fn) { try { R[id] = fn() ? 'pass' : 'FAIL'; } catch (e) { R[id] = 'FAIL ' + e.message.slice(0, 80); } }
@@ -111,7 +111,7 @@ t('TURN-22', () => { const G = G0(); G.el.fire = 2; mon(G, 'rat', hx(6, 8)); G.m
 t('TURN-23', () => { const G = G0(), f = hero(G); const c = f.amd.draw.pop(); f.amd.disc.push(c); f.amd.resh = true; G.mamd.disc.push(G.mamd.draw.pop()); G.mamd.resh = true; T.endRound(G); return f.amd.draw.length === 20 && G.mamd.draw.length === 20; });
 t('TURN-24', () => { const G = G0(), f = hero(G); f.disc = f.hand.splice(0, 2); T.endRound(G); return G.ask && G.ask.h === 'srest' && G.ask.id === 'h0'; });
 t('TURN-25', () => { const G = G0(), f = hero(G); f.rnd.shd = 2; T.endRound(G); return !f.rnd.shd; });
-t('TURN-26', () => { const G = G0(); G.order = [{ id: 'h0', init: 50, hero: 1 }]; G.ti = 0; G.phase = 'turns'; G.md.bat = { fam: 'tlate', draw: [], disc: [], cur: null, acted: false }; D.MDECK.tlate = [{ i: 10, a: 'a+0' }]; mon(G, 'bat', hx(6, 6)); G.md.bat.fam = 'tlate'; G.md.bat.draw = [0]; T.lateJoin(G, 'bat'); return !G.order.some(o => o.mt === 'bat'); });
+t('TURN-26', () => { const G = G0(); G.order = [{ id: 'h0', init: 50, hero: 1 }]; G.ti = 0; G.phase = 'turns'; G.md.bat = { fam: 'tlate', draw: [], disc: [], cur: null, acted: false }; D.MDECK.tlate = [{ i: 10, a: 'a+0' }]; mon(G, 'bat', hx(6, 6)); G.md.bat.fam = 'tlate'; G.md.bat.draw = [0]; T.lateJoin(G, 'bat', G.figs[G.figs.length - 1]); return G.order[1].mt === 'bat' && !G.order[1].ids; });
 na('TURN-27', 'round tracker is shown in the UI; optional bookkeeping');
 
 // ================= ACT =================
@@ -261,7 +261,7 @@ t('TERR-8', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringe
 t('TERR-9', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1 }); const d = Object.keys(G.hex).find(k => G.hex[k].t === 'door'); const n0 = G.figs.length; T.walk(G, hero(G), [d], {}); return G.hex[d].open && G.figs.length > n0; });
 t('TERR-10', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1 }); const f = hero(G), d = Object.keys(G.hex).find(k => G.hex[k].t === 'door'); f.pos = E.nb(d).find(k => G.hex[k] && G.hex[k].room === 0 && !E.figAt(G, k)); const a = card('m4', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); E.apply(G, { t: 'half', c: a, h: 'top' }); E.apply(G, { t: 'hex', k: d }); return G.ask.h === 'move' && G.ask.v === 3; });
 t('TERR-11', () => { const G = G0(); G.order = [{ id: 'h0', init: 20, hero: 1 }, { id: 'h1', init: 60, hero: 1 }]; G.ti = 0; G.phase = 'turns'; mon(G, 'bat', hx(6, 6)); D.MDECK.tl2 = [{ i: 40, a: 'a+0' }]; G.md.bat = { fam: 'tl2', draw: [0], disc: [], cur: null, acted: false }; T.lateJoin(G, 'bat'); return G.order[1].mt === 'bat'; });
-t('TERR-12', () => { const G = G0(); G.order = [{ id: 'h0', init: 20, hero: 1 }]; G.ti = 0; mon(G, 'bat', hx(6, 6)); G.md.bat.acted = true; T.lateJoin(G, 'bat'); return !G.order.some(o => o.mt === 'bat'); });
+t('TERR-12', () => { const G = G0(); G.order = [{ id: 'h0', init: 20, hero: 1 }]; G.ti = 0; const b = mon(G, 'bat', hx(6, 6)); G.md.bat.acted = true; T.lateJoin(G, 'bat', G.figs[G.figs.length - 1]); return G.order[1].mt === 'bat' && G.order[1].ids.length === 1; });
 t('TERR-13', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1 }); const d = Object.keys(G.hex).find(k => G.hex[k].t === 'door'); G.hex[d].open = true; return E.reach(G, mon(G, 'rat', E.nb(d).find(k => G.hex[k] && !E.figAt(G, k))), 2, {})[d] !== undefined; });
 t('TERR-14', () => { const G = E.newScenario(13, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], { seed: 1 }), f = hero(G), pl = Object.keys(G.hex).find(k => G.hex[k].plate), lk = Object.keys(G.hex).find(k => G.hex[k].lock), n = E.nb(pl).find(k => G.hex[k] && G.hex[k].t === 'f'); f.pos = n; T.walk(G, f, [n, pl], {}); return !!lk && !G.hex[lk].lock && G.hex[lk].open; });
 t('TERR-15', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 1 }); const d = Object.keys(G.hex).find(k => G.hex[k].t === 'door'); const m = mon(G, 'rat', E.nb(d).find(k => G.hex[k] && G.hex[k].room === 0 && !E.figAt(G, k))); return !E.reach(G, m, 5, {})[d]; });
@@ -381,8 +381,8 @@ t('PERK-5', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; h
 
 // ================= BGOAL =================
 t('BGOAL-1', () => C.goalsFor(17).length === 2);
-t('BGOAL-2', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: true, round: 3, res: [{ xp: 0, gold: 0, goal: 'g8', exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 1; });
-t('BGOAL-3', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: false, round: 3, res: [{ xp: 0, gold: 0, goal: 'g8', exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 0; });
+t('BGOAL-2', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: true, round: 3, res: [{ xp: 0, gold: 0, goal: 'b25', lrests: 0, exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 1; });
+t('BGOAL-3', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: false, round: 3, res: [{ xp: 0, gold: 0, goal: 'b25', lrests: 0, exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 0; });
 t('BGOAL-4', () => C.goalsFor(1)[0] && C.goalsFor(1 + D.GOAL.length)[0] === C.goalsFor(1)[0]);
 
 // ================= SCEN =================

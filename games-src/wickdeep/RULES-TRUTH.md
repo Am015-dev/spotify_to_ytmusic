@@ -67,7 +67,7 @@ Each rule is tagged with its source type and marked (basic) if it is needed to p
 - **TURN-23** In cleanup, any attack modifier deck (hero or monster) that drew a x2 or null this round is reshuffled with its discards. `[src: rulebook]` (basic)
 - **TURN-24** In cleanup, heroes may take a short rest if they have at least two cards in their discard pile (see REST). `[src: rulebook]` (basic)
 - **TURN-25** Round-duration bonuses end in cleanup; their cards go to discard (or lost, if marked). `[src: rulebook]` (basic)
-- **TURN-26** The round order is fixed once revealed; a figure that appears mid-round acts later only if its type's initiative has not yet passed. `[src: rulebook]` (advanced)
+- **TURN-26** The round order is fixed once revealed; foes that appear mid-round act at their number, or right after the current turn if it has passed. `[src: rulebook of this box, p. 17; corrected 22 Dec]` (advanced)
 - **TURN-27** A round tracker is optional; some scenarios count rounds for special rules. `[src: rulebook]` (advanced)
 
 ## ACT (actions)
@@ -215,7 +215,7 @@ Each rule is tagged with its source type and marked (basic) if it is needed to p
 - **TERR-9** When a hero opens a door, reveal the next room and place its monsters and overlays for the current hero count immediately. `[src: rulebook]` (basic)
 - **TERR-10** The hero's turn continues after opening a door; the opened door becomes a normal corridor hex. `[src: rulebook]` (basic)
 - **TERR-11** Newly revealed monsters act this round if their type's initiative is later than the current figure; if their type has no ability card yet this round, draw one now. `[src: rulebook]` (basic)
-- **TERR-12** Newly revealed monsters whose type already acted this round do not act until next round. `[src: rulebook]` (basic)
+- **TERR-12** Newly revealed or spawned monsters always act this round: if their initiative has passed, or their type has acted already, right after the current turn. `[src: rulebook of this box, p. 17 and 25; corrected 22 Dec, the old line was the big game's]` (basic)
 - **TERR-13** Corridors are normal hexes that join map tiles; they may contain overlays. `[src: rulebook]` (basic)
 - **TERR-14** Pressure plates activate when a figure stands on them, with effects set by the scenario. `[src: rulebook]` (advanced)
 - **TERR-15** Monsters never open doors. `[src: rulebook]` (basic)

@@ -110,22 +110,23 @@
 |---|---|---|---|
 | Animal card 13 | replaces: same habitat and track, other picture; no rule change | missing |  |
 
-### Three-colour habitats (mini expansion) (2026, off by default): not started
+### Three-colour habitats (mini expansion) (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New animal cards | 10 | 0 | missing | BOOK |
-| Card A: tree3, mount1, field home in a tight triangle; track 5/13 | 1 | 0 | missing | PHOTO |
-| Card B: tree1, mount1, building home in a tight triangle; track 4/10/17 | 1 | 0 | missing | PHOTO |
-| Other 8 card faces | 8 | 0 | not public: searched the leaflet, publisher and shop pages, reviews: pictures show no readable habitats | PHOTO |
-| Mirror reminder card | 1 | 0 | missing | BOOK |
+| New animal cards | 10 | 10 | in | BOOK |
+| Card A: tree3, mount1, field home in a tight triangle; track 5/13 | 1 | 1 | in | PHOTO |
+| Card B: tree1, mount1, building home in a tight triangle; track 4/10/17 | 1 | 1 | in | PHOTO |
+| Seven more card faces (habitat and track), read on publisher pictures | 7 | 7 | in: seen on three or more pictures; the third number of one card (3/10/15) sits in a dark edge | PHOTO |
+| Mirror reminder card | 1 | 1 | ours: a page of the rules book with both ways of one home, instead of a card | BOOK |
+| Last card face: water, tree of 1 (home), third token hidden; track 4/8/15 | 1 | 1 | ours: the third token lies under another card on every public picture (publisher, 3 shops, reviews); we use a building, the only colour mix the other nine cards leave open | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up: 32 animal cards | adds: shuffle the 10 new cards into the animal deck (42) | missing |  |
-| A habitat may be turned in any direction, not mirrored | replaces: a habitat may now also be mirrored; the book says it changes nothing for the 32 base cards and matters for some new ones | missing |  |
-| Habitats use one or two token colours | adds: new habitats can use three colours | missing |  |
-| Turn, end, scoring, players | exception: no other change: same turn, end, scoring, 1-4 players | missing |  |
+| Set-up: 32 animal cards | adds: shuffle the 10 new cards into the animal deck (42) | in | boxes-test.js: three-colour box: 42 cards shuffled together |
+| A habitat may be turned in any direction, not mirrored | replaces: a habitat may now also be mirrored; the book says it changes nothing for the 32 base cards and matters for some new ones | in | boxes-test.js: each new card fits turned 6 ways and mirrored; the 42 base cards fit as before |
+| Habitats use one or two token colours | adds: new habitats can use three colours | in | boxes-test.js: 10 new animals, each with 3 colours and one home |
+| Turn, end, scoring, players | exception: no other change: same turn, end, scoring, 1-4 players | in | boxes-test.js: the box plays alone and with spirits, set-up otherwise unchanged; 40 games |
 | Mirroring with other modules | combination: the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included | missing |  |
 
 ### Refuge tiles (module) (2026, off by default): not started
@@ -157,28 +158,28 @@
 | Pouch, end trigger, solo | adds: not stated | not public: not mentioned: solo use and solo suns; searched the rule book of this box, the publisher page and web reviews |  |
 | With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | missing |  |
 
-### New valleys, sides C and D (module) (2026, off by default): not started
+### New valleys, sides C and D (module) (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Double-sided valley boards | 4 | 0 | missing | BOOK |
-| Side C spaces: columns 3,4,4,4,4,4,3 around a hole in the middle column | 26 | 0 | missing | PHOTO |
-| Side D spaces: columns 2,3,3,4,3,4,4,2 | 25 | 0 | missing | PHOTO |
-| Side D dry spaces at start (7 ordinary: both outer columns and 1 space in column 7) | 18 | 0 | missing: confirm positions on a flat photo | PHOTO |
-| Reminder cards for C and D | 4 | 0 | missing | BOOK |
+| Double-sided valley boards | 4 | 4 | in | BOOK |
+| Side C spaces: columns 3,4,4,4,4,4,3 around a hole in the middle column | 26 | 26 | in | PHOTO |
+| Side D spaces: columns 2,3,3,4,3,4,4,2 | 25 | 25 | in | PHOTO |
+| Side D dry spaces at start (7 ordinary: both outer columns and 1 space in column 7) | 18 | 18 | in: positions read hex by hex on a flat publisher photo | PHOTO |
+| Reminder cards for C and D | 4 | 1 | ours: the scoring panel shows the values of the side in play instead of 4 cards | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Board side A or B | replaces: players may pick side C or D; all use the same | missing |  |
-| Side C: a space in the middle | removes: no space in the centre; nothing can be placed there | missing |  |
-| Building: 5 points with 3+ colours around | replaces: side C: 8 points, and only with 4+ different colours around | missing |  |
-| Side C other landscapes | adds: all others score as on side A (river) | missing |  |
-| All spaces are alike | adds: side D: some spaces start dry; a dry space turns ordinary as soon as water is next to it (checked at game end for scoring) | missing |  |
-| Trees 1/3/7 | replaces: side D: 2/4/9 on an ordinary space, 0 on a dry one | missing |  |
-| Fields 5 per group of 2+ | replaces: side D: 6 per group of 2+ with at least one token on an ordinary space, else 0 | missing |  |
-| Side D other landscapes | adds: all others score as on side A (river) | missing |  |
-| Solo suns on C and D | adds: not stated | not public: the book gives no side bonus for C or D; searched the rule book of this box, the publisher page and web reviews |  |
-| Placing on dry spaces | adds: assume placing and habitats work as usual | not public: the book limits no placing on dry spaces; only scoring is stated |  |
+| Board side A or B | replaces: players may pick side C or D; all use the same | in | boxes-test.js: all players use the same new side |
+| Side C: a space in the middle | removes: no space in the centre; nothing can be placed there | in | boxes-test.js: side C: nothing lies in the middle; the gap is nobody's neighbour |
+| Building: 5 points with 3+ colours around | replaces: side C: 8 points, and only with 4+ different colours around | in | boxes-test.js: side C: 3 colours = 0; 4 colours (red counts) = 8 |
+| Side C other landscapes | adds: all others score as on side A (river) | in | boxes-test.js: side C: river, trees and fields as on side A |
+| All spaces are alike | adds: side D: some spaces start dry; a dry space turns ordinary as soon as water is next to it (checked at game end for scoring) | in | boxes-test.js: side D: 18 hexes start dry; water next to it makes a dry hex ordinary |
+| Trees 1/3/7 | replaces: side D: 2/4/9 on an ordinary space, 0 on a dry one | in | boxes-test.js: side D: trees 2/4/9 on ordinary hexes, 0 on a dry one |
+| Fields 5 per group of 2+ | replaces: side D: 6 per group of 2+ with at least one token on an ordinary space, else 0 | in | boxes-test.js: side D: dry hexes only = 0; 6 when one hex is ordinary |
+| Side D other landscapes | adds: all others score as on side A (river) | in | boxes-test.js: side D: river and mountains as on side A |
+| Solo suns on C and D | adds: not stated | ours: our reading: the book names a bonus for side A only, so C and D add none | boxes-test.js: solo on C and D: no side bonus |
+| Placing on dry spaces | adds: assume placing and habitats work as usual | in | boxes-test.js: side D: dry hexes take any token |
 | With the other modules | combination: any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B | missing |  |
 
 ### Echo cards (module) (2026, off by default): not started
