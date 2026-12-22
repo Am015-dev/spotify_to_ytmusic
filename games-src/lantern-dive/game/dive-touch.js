@@ -45,7 +45,7 @@ async function cutCheck(p, tag) {
     let a = await tapAt(p, 'button', '^(Next|Got it|Continue|OK|Dive|Ready|Tap to go on)$');
     if (!a && s.must && !s.busy) {
       if (s.ph === 'play' && tAfter) { waits.push((Date.now() - tAfter) / 1000); tAfter = 0; }
-      if (s.ph === 'assign') a = (await tapAt(p, '.jcard.glow')) || (await tapAt(p, '[data-a=seat].glow, .seat.glow')) || (await tapAt(p, '#acts button.go, #acts button'));
+      if (s.ph === 'assign') a = (await tapAt(p, '[data-a=takejob]')) || (await tapAt(p, '.jcard.glow')) || (await tapAt(p, '[data-a=seat].glow, .seat.glow')) || (await tapAt(p, '#acts button.go, #acts button'));
       else if (s.ph === 'distress') a = await tapAt(p, '#acts button', 'No flare|No|Skip');
       else if (s.ph === 'signal') a = await tapAt(p, '#acts button', 'No signal');
       else if (s.ph === 'predict') { const n = await p.evaluate(() => { let m = null; try { m = LD.AI.choose(G, viewSeat(), 'easy'); } catch (e) { } return m && m.n != null ? m.n : 1; }); a = await tapAt(p, '#acts button', '^' + n + '$'); if (a) { await sleep(200); await tapAt(p, '#acts button', '^(Confirm|OK|Done|Say it)'); } }

@@ -299,7 +299,7 @@ html .jobrow .btn{min-width:64px;min-height:48px}
 html .st-main .seg .btn{min-width:60px;min-height:46px}
 /* ---- scorecard.js: tracker, score breakdown, preview / turn-over strip ---- */
 #sc{flex:none;display:flex;flex-direction:column;gap:2px;padding:2px 8px;background:#101c26;border-bottom:1px solid rgba(255,255,255,.14);font:700 .875rem var(--fb);color:#fff}
-#sc[hidden],#pv[hidden]{display:none}
+#sc[hidden]{display:none}
 #sc .tr{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
 #sc .tr b{color:#ffe066}
 #sc .tr span{color:#dfe9f2}
@@ -313,23 +313,12 @@ html .st-main .seg .btn{min-width:60px;min-height:46px}
 #sc .sch b{font-size:.9375rem}
 #sc .sch.me{background:#2b4256}
 #sc .sch.lead{background:#5a4608;border-color:#ffd34d}
-#pv{flex:none;margin:0;padding:4px 10px;font:600 .875rem/1.25 var(--fb);color:#fff;background:#14283a;border-bottom:2px solid #4a6a88;max-height:44px;overflow:hidden}
-#pv b{color:#ffe066}
-#pv.pre.good{background:#0f3a24;border-bottom-color:#47d37c}
-#pv.pre.mid{background:#3a3210;border-bottom-color:#ffd34d}
-#pv.pre.bad{background:#3d1717;border-bottom-color:#ff6b5e}
-#pv.card{background:#1a2f44;border-bottom-color:#ffd34d}
-#pv.card.good{background:#0f3a24}#pv.card.poor{background:#3d1717}
-#pv .rt{font-weight:800;padding:0 6px;border-radius:8px;color:#10151b}
-#pv .rt.good{background:#7ae6a0}#pv .rt.okay{background:#ffd34d}#pv .rt.poor{background:#ff8f84}
 .pvb{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:5;font:800 .8125rem/1 var(--fb);padding:2px 5px;border-radius:9px;background:#10151b;color:#fff;border:2px solid #9fb4c6;pointer-events:none;white-space:nowrap}
 .pvb.best{background:#ffd34d;color:#1c1408;border-color:#fff}
 html.short #sc .tr span:nth-child(2){display:none}
-#pv .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pv.pre{white-space:normal}
-@media (min-width:900px){#sc,#sc .tk,#sc .sch,#pv,.cc{font-size:1rem}#sc .sch b{font-size:1.0625rem}#sc{padding:4px 12px}#pv{max-height:52px}}
+@media (min-width:900px){#sc,#sc .tk,#sc .sch,.cc{font-size:1rem}#sc .sch b{font-size:1.0625rem}#sc{padding:4px 12px}}
 .briefc .bpts{margin:2px 14px 6px;padding-left:18px;text-align:left;font:700 1rem/1.3 var(--fb);color:#1c1408}.briefc .bjob{margin:0 12px 6px;font:700 .875rem var(--fb);color:#4a3418}
-#bulbbtn.hon{box-shadow:0 0 0 3px #ffd34d,0 0 14px #ffd34d}#pv .wsd{font:800 .875rem var(--fb);color:#1c1408;background:#ffd34d;border:0;border-radius:12px;padding:2px 10px;min-height:28px;cursor:pointer}
+
 .card2.briefc .bn{display:none}
 /* review R1 (row 4): each stand is one framed rack; two stands are labelled and spaced apart; a wrapped stand shows a return arrow */
 .stand{border-radius:7px;background:rgba(8,14,28,.32);box-shadow:0 0 0 3px rgba(8,14,28,.32),0 0 0 4px rgba(255,255,255,.16)}

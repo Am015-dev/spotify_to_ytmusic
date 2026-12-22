@@ -1,56 +1,70 @@
-// ===================== clues.js: help reading the table (rule-legal: only what you can see) =====================
-// From your own wires, the cut wires, the info tokens, the "≠" marks and the Red at / Yellow at strip, work out what each crew wire
-// can still be (the same deduction a careful player does in their head; no odds, no move grades). On your turn:
-//  - pick one of your numbers: crew wires that cannot hold it go dim, a wire that must be it gets a green ring, "!" = might be red;
-//  - pick a crew wire first: the line says what it can be ("Clues: 5, 6 or 7"), your numbers that cannot match go dim;
-//  - a "safe to say" check: pointing at a dim wire or a "!" wire asks for a second tap first.
-// Off in the tutorial and when Hints are off.
-const CL={key:'',by:null,ok:null,css:0};
-function clOn(){if(!G||G.over||!UI.started||UI.tut||UI.brief)return false;try{if(typeof GXH!=='undefined'&&GXH.enabled&&!GXH.enabled())return false}catch(e){}
-  const V=UI.V;return !!(V&&V.seat>=0&&V.legal&&decider()===V.seat&&!(V.q&&V.q.who===V.seat))}
-function clRead(){const V=UI.V;const key=G.mission+':'+G.logN+':'+G.turn+':'+V.seat;if(CL.key===key)return CL.by;CL.key=key;CL.by=null;CL.ok=null;
-  try{const K=knowledge(V.seat);const Z=solve(K,240,mkRng((G.logN*7919+V.seat*104729+G.turn)>>>0),0,3);if(!Z.exact||!Z.samples.length)return null;
-    const by={};Z.M.hid.forEach((h,i)=>{const st=K.stands.find(s=>s.i===h.st);if(!st||st.mine)return;const vals=new Set();for(const s of Z.samples)vals.add(s[i]);by[h.u]={vals}});CL.by=by}catch(e){CL.by=null}
-  return CL.by}
-const clName=c=>c===14?'red':c===13?'yellow':String(c);
-function clList(vals){const a=[...vals].sort((x,y)=>x-y).filter(c=>c!==14).map(clName);if(!a.length)return 'red';const s=a.length>4?a[0]+' to '+a[a.length-1]:a.length===1?a[0]:a.slice(0,-1).join(', ')+' or '+a[a.length-1];return s}
-function clSel(){const s=UI.sel;return s&&s.mode==='dual'&&!s.tool&&!s.two&&s.fu==null?s:null}
-// a risky wire (might be red, or cannot be the picked number) does not glow while a sensible one does: it stays tappable (two-tap warning) as .rk
-function clQuiet(sel){const all=[...document.querySelectorAll(sel)];const bad=e=>e.classList.contains('cl-no')||e.classList.contains('cl-red');if(!all.some(e=>!bad(e)))return;
-  all.filter(bad).forEach(e=>{e.classList.remove('glow');e.classList.add('rk');if(!e.classList.contains('cl-red')&&!e.querySelector('.clm'))mark2(e)})}
-function mark2(e){if(getComputedStyle(e).position==='static')e.style.position='relative';const i=document.createElement('i');i.className='clm';i.textContent='!';i.setAttribute('aria-hidden','true');e.appendChild(i)}
-function clDecorate(){
-  if(!CL.css){CL.css=1;const st=document.createElement('style');st.textContent=
-    '#tb .tile.cl-no{opacity:.42}#tb .tile.rk{cursor:pointer}#tb .tile.cl-sure{outline:3px solid #8cf06a;outline-offset:-3px}'+
-    '#tb .tile .clm{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:4px;background:#b3140c;color:#fff;font-weight:800;font-size:15px;line-height:18px;text-align:center;pointer-events:none;z-index:3;font-style:normal}'+
-    '#tb .tile.cl-sure .clm{display:none}'+
-    '#tb .tile .clv{position:absolute;left:2px;right:2px;bottom:2px;border-radius:4px;background:#10152b;text-align:center;font-weight:700;font-size:15px;line-height:18px;color:#fff;pointer-events:none;font-style:normal;white-space:nowrap;letter-spacing:-.3px}';document.head.appendChild(st)}
-  document.querySelectorAll('#tb .rk').forEach(e=>{e.classList.remove('rk');e.classList.add('glow')});document.querySelectorAll('#tb .cl-no,#tb .cl-sure,#tb .cl-red').forEach(e=>e.classList.remove('cl-no','cl-sure','cl-red'));document.querySelectorAll('#tb .clm,#tb .clv').forEach(e=>e.remove());
-  if(!clOn())return;const by=clRead();if(!by)return;const sel=clSel();
-  const mark=e=>{e.classList.add('cl-red');if(getComputedStyle(e).position==='static')e.style.position='relative';const i=document.createElement('i');i.className='clm';i.textContent='!';i.setAttribute('aria-hidden','true');e.appendChild(i)};
-  if(sel&&sel.tg.length===1&&sel.v==null){const t=sel.tg[0];const c=by[G.st[t.st].w[t.k].u];if(!c)return;
-    document.querySelectorAll('#mine .tile.glow.g-val').forEach(e=>{const sl=G.st[+e.dataset.s].w[+e.dataset.k];if(sl&&sl.v!=null&&!c.vals.has(CODE(sl.v)))e.classList.add('cl-no')});clQuiet('#mine .tile.glow.g-val');return}
-  const code=sel&&sel.v!=null&&!sel.tg.length?CODE(sel.v):null;
-  document.querySelectorAll('#crew .tile.glow.g-tgt').forEach(e=>{const c=by[+e.dataset.u];if(!c)return;
-    if(code!=null){if(!c.vals.has(code))e.classList.add('cl-no');else if(c.vals.size===1)e.classList.add('cl-sure')}
-    if(c.vals.has(14)&&!e.classList.contains('cl-no'))mark(e)});
-  clQuiet('#crew .tile.glow.g-tgt');
-  // a short note on every hidden crew wire the clues narrow to 1-3 values ("7", "5·6", "3-5"): the notes a careful player keeps
-  document.querySelectorAll('#crew .tile.back:not(.cut)').forEach(e=>{const c=by[+e.dataset.u];if(!c)return;const t=clNote(c.vals);if(!t)return;
-    if(getComputedStyle(e).position==='static')e.style.position='relative';const i=document.createElement('i');i.className='clv';i.textContent=t;i.setAttribute('aria-hidden','true');e.appendChild(i)})}
-function clNote(vals){const a=[...vals].filter(c=>c!==14).sort((x,y)=>x-y);if(!a.length||a.length>3)return '';const n=c=>c===13?'Y':String(c);
-  if(a.length===3){if(a[0]!==13&&a[2]!==13&&a[2]-a[0]===2)return n(a[0])+'-'+n(a[2]);return ''}return a.map(n).join('\u00b7')}
-(function(){const o=refresh;refresh=function(){o();try{clDecorate()}catch(e){console.error(e)}}})();
-(function(){const o=sayText;sayText=function(V){const t=o(V);try{if(!clOn())return t;const by=clRead();if(!by)return t;const sel=clSel();
-    if(sel&&sel.tg.length===1&&sel.v==null){const tg=sel.tg[0];const c=by[G.st[tg.st].w[tg.k].u];if(c)return 'Clues: '+clList(c.vals)+(c.vals.has(14)?'. Might be red!':'. Not red.')}
-    if(sel&&sel.v!=null&&!sel.tg.length)return 'Dim wires can’t be '+VNm(sel.v)+'. ! = maybe red.';
-    if(!sel&&/^Your turn: tap a crew wire/.test(t)){const any=Object.values(by).some(c=>c.vals.has(14));return any?'Your turn: tap a crew wire. A ! may be red.':t}}catch(e){}return t}})();
-// the "safe to say" check: a dim wire, or a wire that might be red, needs a second tap (each wire warns once per turn, so going
-// back and forth between two wires never leaves every tap answered by a warning only)
-document.addEventListener('click',e=>{if(!e.target.closest)return;const t=e.target.closest('#tb .tile.rk');if(!t||!clOn())return;
-  const u=+t.dataset.u;const tk=G.turn+':'+G.logN;if(CL.okT!==tk){CL.okT=tk;CL.okS=new Set()}if(CL.okS.has(u))return;CL.okS.add(u);e.stopPropagation();e.preventDefault();
-  const sel=clSel();const mine=t.classList.contains('mine');let msg;
-  if(t.classList.contains('cl-no'))msg=mine?'Clues say that wire can’t match. Tap again to say it.':'Clues say it can’t be '+(sel&&sel.v!=null?VNm(sel.v):'that')+'. Tap again to point.';
-  else msg='Careful: this one might be red. Tap again to point.';
-  t.classList.remove('buzz');void t.offsetWidth;t.classList.add('buzz');setTimeout(()=>t.classList.remove('buzz'),700);
-  const el=document.getElementById('say');if(el){el.textContent=msg;TBL.sayT=Date.now()+2500}try{sfx('select')}catch(_){}},true);
+// ===================== clues.js: my own notes, one hint on request, one worked example =====================
+// The deduction is the game: the table shows only facts (order, tokens, cut wires, "≠" marks). What a wire can be is worked out by the player,
+// who can write it on the wire ("Notes"). The bulb works out ONE wire (src/facts.js) when asked. Nothing computed shows by itself.
+const CL={pad:null,hint:null,ex:null,noting:false};
+const clKey=()=>G.seed+':'+G.mission+':'+(UI.V?UI.V.seat:-1);
+const clMoment=()=>G.logN+':'+G.turn;
+const clMine=()=>{const V=UI.V;return !!(V&&V.seat>=0&&V.legal&&decider()===V.seat&&!G.q)};
+function clCan(){const V=UI.V;return !!(G&&!G.over&&UI.started&&!UI.tut&&!UI.brief&&V&&V.seat>=0&&passTo()<0)}
+function clSlot(u){for(const st of UI.V.stands)for(let k=0;k<st.slots.length;k++)if(st.slots[k].u===u)return {si:st.i,k,x:st.slots[k],mine:st.mine,own:st.owner};return null}
+// ---------- notes: {wire uid: [codes]} of the current game and seat, kept over a reload ----------
+function notes(){const k=clKey();if(!CL.n||CL.n.k!==k){const s=lsGet('sf_notes',null);CL.n=s&&s.k===k?s:{k,m:{}}}return CL.n.m}
+function noteSet(u,codes){const m=notes();if(codes.length)m[u]=codes.sort((a,b)=>a-b);else delete m[u];lsSet('sf_notes',CL.n)}
+const clNm=c=>c===13?'Y':c===14?'R':String(c);
+function clShort(a){const run=a.length>2&&a[a.length-1]<13&&a[a.length-1]-a[0]===a.length-1;return run?a[0]+'-'+a[a.length-1]:a.length>4?a.slice(0,3).map(clNm).join('·')+'…':a.map(clNm).join('·')}
+function noteBtn(){return clCan()&&!(window.GXST&&GXST.active())&&UI.V.stands.some(s=>!s.mine&&s.slots.some(x=>!x.cut))?`<button class="chip sm nb${CL.noting?' on':''}" data-note aria-pressed="${CL.noting}">${CL.noting?'Done':'Notes'}</button>`:''}
+function padClose(){if(CL.pad){CL.pad.remove();CL.pad=null}}
+function padOpen(u){padClose();const f=clSlot(u),t=tileEl(u),tb=document.getElementById('tb');if(!f||!t)return;const V=UI.V;
+  const codes=[];for(let v=1;v<=V.blueMax;v++)codes.push(v);if(V.tot.Y)codes.push(13);if(V.markers.redN)codes.push(14);
+  const p=CL.pad=document.createElement('div');p.id='npad';p.dataset.u=u;p.setAttribute('role','group');p.setAttribute('aria-label',nm(f.own)+"'s wire "+LET(f.k)+': what it could be');
+  p.innerHTML=codes.map(c=>`<button data-nc="${c}" class="${c===13?'y':c===14?'r':''}" aria-label="${c===13?'yellow':c===14?'red':c}" aria-pressed="${(notes()[u]||[]).includes(c)}">${clNm(c)}</button>`).join('');
+  p.style.setProperty('--n',Math.min(7,codes.length));tb.appendChild(p);const b=tb.getBoundingClientRect(),z=b.width/(tb.offsetWidth||1),sr=t.closest('.stand').getBoundingClientRect(),r=t.getBoundingClientRect(),m=document.getElementById('mine').getBoundingClientRect();
+  const h=p.offsetHeight,w=p.offsetWidth,below=(sr.bottom-b.top)/z+6,above=(sr.top-b.top)/z-h-6;
+  p.style.top=(below+h<=(m.top-b.top)/z||above<0?below:above)+'px';p.style.left=Math.max(6,Math.min(tb.offsetWidth-w-6,(r.left-b.left+r.width/2)/z-w/2))+'px';clDecorate()}
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);const stop=()=>{e.stopPropagation();e.preventDefault()};
+  if(q('[data-note]')){stop();CL.noting=!CL.noting;padClose();UI.sel=null;TBL.sayT=0;sfx('select');refresh();return}
+  const n=q('#npad [data-nc]');if(n){stop();const u=+CL.pad.dataset.u,c=+n.dataset.nc,a=(notes()[u]||[]).slice(),i=a.indexOf(c);if(i<0)a.push(c);else a.splice(i,1);noteSet(u,a);n.setAttribute('aria-pressed',i<0);sfx('select');clDecorate();return}
+  if(!CL.noting||!q('#tb'))return;
+  const t=q('#crew .tile');if(t&&!t.closest('.cmp')&&!t.classList.contains('cut')){stop();const u=+t.dataset.u;if(CL.pad&&+CL.pad.dataset.u===u)padClose();else padOpen(u);clDecorate();return}
+  padClose();clDecorate();if(q('#mine .tile')){stop();toast('Tap Done first, then play.')}},true);
+// ---------- where a wire sits, in words ----------
+function clWhere(r,who){const n=x=>x.v==='Y'?'yellow':VN(x.v);return r.l&&r.r?`between ${who} ${n(r.l)} and ${n(r.r)}`:r.r?`left of ${who} ${n(r.r)}`:r.l?`right of ${who} ${n(r.l)}`:''}
+// ---------- the hint: one wire, when the bulb is tapped; a second tap shows the move (gx-help) ----------
+function clHint(){const V=UI.V,sel=UI.sel;let t=null,us=[],txt='';
+  if(sel&&sel.mode==='dual'&&sel.tg.length===1)t={si:sel.tg[0].st,k:sel.tg[0].k};
+  else{const b=scBest(V),m=b&&b.m;if(!m)return false;if(m.a==='dual'&&ownerOf(m.st)!==V.seat)t={si:m.st,k:m.ks[0]};
+    else{txt='Hint: '+scHint(V,m);if(m.a==='solo')us=V.stands.filter(s=>s.mine).flatMap(s=>s.slots).filter(x=>!x.cut&&x.v===m.v).map(x=>x.u)}}
+  let vals=null;if(t){const r=factRead(V,t.si,t.k),x=factStand(V,t.si).slots[t.k],own=nm(ownerOf(t.si))+"'s";us=[x.u];vals=r.vals;
+    const w=clWhere(r,'the');txt=factKnown(x)?`Hint: ${own} token says ${factList(vals)}.`:`Hint: ${own} ${scOrd(t.k+1)} wire${w?' is '+w:', low to high'}: ${factList(vals)}.`;
+    if(vals.includes(14)&&vals.length>1)txt+=' It may be red!'}
+  if(t&&factKnown(factStand(V,t.si).slots[t.k]))vals=null;   // its token already says it
+  CL.hint={at:clMoment(),us,vals,txt};return true}
+const hintOn=()=>!!(CL.hint&&G&&CL.hint.at===clMoment()&&clMine());
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#bulbbtn')||!G||!UI.started||G.over||UI.brief||(window.GXST&&GXST.active()))return;
+  if(G.q||hintOn())return;   // an open question, or the second tap: the shared helper points at the move
+  e.stopImmediatePropagation();e.preventDefault();if(!clMine()){toast('Hints come on your turn.');return}
+  if(clHint()){TBL.sayT=0;sfx('select');refresh()}},true);
+// ---------- one worked example, on the first turn of the first job ----------
+function clExample(){if(CL.ex||G.mission!==1||!clCan()||!clMine()||lsGet('sf_example',0)||Date.now()<TBL.sayT||(window.GXST&&GXST.active()))return;
+  const V=UI.V;let best=null,bs=99;for(const st of V.stands)if(!st.mine)st.slots.forEach((x,k)=>{if(x.cut||factKnown(x))return;const r=factRead(V,st.i,k);if(!r.l&&!r.r)return;
+    const lo=r.l?r.l.s:1,hi=r.r?r.r.s:V.blueMax;const gone=[];for(let v=lo;v<=hi;v++)if(!r.vals.includes(v))gone.push(v);if(!r.vals.length||gone.length>1)return;   // the order, and at most one number that is used up
+    const near=Math.min(r.l?k-r.l.k:9,r.r?r.r.k-k:9),s=Math.abs(r.vals.length-2)*2+near+gone.length*3;if(s<bs){bs=s;best={u:x.u,r,gone,who:nm(st.owner)+"'s"}}});
+  if(!best)return;lsSet('sf_example',1);noteSet(best.u,best.r.vals.slice());
+  CL.ex={at:clMoment(),u:best.u,until:Date.now()+6000,txt:`Example: ${clWhere(best.r,best.who)}, ${best.gone.length?`and every ${best.gone[0]} is known. `:'so '}${best.gone.length?'So ':''}${factList(best.r.vals)}: noted.`};setTimeout(()=>{if(G&&UI.started)refresh()},6050)}
+const exOn=()=>!!(CL.ex&&G&&CL.ex.at===clMoment()&&clMine());
+// ---------- drawing: strips and rings on the wires ----------
+function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.querySelectorAll('.nte').forEach(e=>e.remove());tb.querySelectorAll('.hring,.npick').forEach(e=>e.classList.remove('hring','npick'));
+  if(!G||!UI.V||UI.V.seat<0||G.over)return;
+  const strip=(u,t,c)=>{const e=tileEl(u);if(!e||e.classList.contains('cut'))return;const i=document.createElement('i');i.className='nte'+c;i.textContent=t;e.appendChild(i)};
+  const m=notes();for(const u in m){const f=clSlot(+u);if(f&&!factKnown(f.x))strip(u,clShort(m[u]),'')}
+  if(CL.pad){const e=tileEl(CL.pad.dataset.u);if(e&&!e.classList.contains('cut'))e.classList.add('npick');else padClose()}
+  if(hintOn()){CL.hint.us.forEach(u=>{const e=tileEl(u);if(e)e.classList.add('hring')});if(CL.hint.vals)strip(CL.hint.us[0],clShort(CL.hint.vals),' hnt')}
+  if(exOn()){const e=tileEl(CL.ex.u);if(e)e.classList.add('hring')}}
+(function(){const o=refresh;refresh=function(){if(CL.noting&&!clCan()){CL.noting=false;padClose()}o();try{if(G&&UI.started){const x=CL.ex;clExample();clDecorate();if(CL.ex!==x)setSay(sayText(UI.V))}}catch(e){console.error(e)}}})();
+(function(){const o=kitReset;kitReset=function(){CL.hint=CL.ex=null;CL.noting=false;padClose();return o.apply(this,arguments)}})();
+(function(){const o=sayText;sayText=function(V){const t=o(V);if(!clCan())return t;
+  if(CL.noting)return CL.pad?'Tap every number it could be.':'Notes: tap a crew wire, then what it could be.';
+  const s=UI.sel,on=u=>!s||(s.mode==='dual'&&s.v==null&&s.tg.length===1&&G.st[s.tg[0].st].w[s.tg[0].k].u===u);
+  if(hintOn()&&(!s||on(CL.hint.us[0])))return CL.hint.txt;
+  if(exOn()&&!s)return Date.now()<CL.ex.until?CL.ex.txt:'Now you: work out a wire, then tap it.';
+  return t}})();

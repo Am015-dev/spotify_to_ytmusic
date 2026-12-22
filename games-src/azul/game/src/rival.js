@@ -20,7 +20,7 @@ function rvSay(S,p){const nm=esc(p.nm);if(!G||G.over||G.phase!=='offer'||BF.busy
   if(sel&&hp){try{const S2=cloneS(G);applyTake(S2,hp.i,{act:'take',src:sel.src,c:sel.c,j:sel.j,line:5});const q=S2.pl[p.i];
       if(want&&rvCount(S2,c)<want.n)b=`Your take leaves her rack ${want.r+1} short`;
       if(!b&&sel.src>=0){const rest=G.fac[sel.src].filter(t=>t!==sel.c&&!(t===PRISM&&sel.j)&&t<NC);let g=-1,gn=0;for(const t of new Set(rest)){const n=S2.ctr.filter(x=>x===t).length;if(n>gn){gn=n;g=t}}
-        if(g>=0){const rm=rvRoom(S2,q,g);const fl=q.floor.length;const pen=floorPenalty(Math.min(7,fl+Math.max(0,gn-rm.n)))-floorPenalty(fl);
+        if(g>=0){const rm=rvRoom(S2,q,g);const fl=q.floor.length;const pen=floorPenalty(Math.min(7,fl+Math.max(0,gn-rm.n)),P(p.i),q.floor.includes(SUN))-floorPenalty(fl,P(p.i),q.floor.includes(SUN));
           b=`Leaves ${gn} ${rvCol(g)}: `+(!rm.n?`${nm} can't use them`+(pen?` (${String(pen).replace('-','−')})`:''):gn>rm.n?`too many for ${nm} (${String(pen).replace('-','−')})`:gn===rm.n&&q.lines[rm.r].length?`fills ${nm}'s rack ${rm.r+1}`:`${nm} can use them`)}}
       if(!b)b=want?`${rvCount(S2,c)} ${rvCol(c)} left for her after this`:'Your take changes little for her'}catch(e){}}
   else if(!sel)b=want?'Take them before she does':'';
@@ -32,7 +32,7 @@ function bfRivHTML(S){const i=rvSeat();if(i<0)return '';const p=S.pl[i];const c=
     const need=live&&c>=0&&nd.some(x=>x.r===r&&x.c===c),could=live&&c>=0&&!need&&!nd.some(x=>x.c===c)&&rvRoom(S,p,c).r===r;
     rows+=`<div class="rv-row${need?' need':could?' could':''}"><div class="rv-rk">${rk}</div><div class="rv-wl">${wl}</div></div>`}
   let fl='';for(let k=0;k<7;k++){const key=`x${i}_${k}`;const t=p.floor[k];fl+=`<b class="rv-c f" data-s="${key}">${t!=null?bfTile(t,key):''}</b>`}
-  const pen=floorPenalty(Math.min(7,p.floor.length));const s=rvSay(S,p);
+  const pen=floorPenalty(Math.min(7,p.floor.length),P(p.i),p.floor.includes(SUN));const s=rvSay(S,p);
   return `<div class="rv-hd" style="--pc:${PCOL[i]}">${pc?`<i class="pic" style="background-image:url(media/${pc})"></i>`:'<i></i>'}<b>${esc(p.nm)}</b><span>${p.score}</span>${S.markerIn===i?`<em>${bfSun()}</em>`:''}</div>
     <div class="rv-bd" title="${esc(p.nm)}'s board: racks on the left, wall on the right">${rows}<div class="rv-fl">${fl}${pen?`<span class="rv-pen">${String(pen).replace('-','−')}</span>`:''}</div></div>
     <div class="rv-say"><b>${s.a}</b>${s.b?`<span>${esc(s.b)}</span>`:''}</div>`}
@@ -57,6 +57,6 @@ function rvPre(x){const S=BF.disp;if(!S||!G)return null;const pl=P(x.p);const q=
   if(!q.rv&&pl&&pl.human&&S.np===2){const o=S.pl[(x.p+1)%2];const w=rvNeeds(S,o).find(n=>n.c===x.c);if(w){const S2=cloneS(S);applyTake(S2,x.p,{act:'take',src:x.src,c:x.c,j:x.nj||x.c===PRISM?1:0,line:x.line});if(rvCount(S2,x.c)<w.n)q.deny={nm:o.nm,r:w.r}}}
   return q}
 function rvPost(x,q){const p=BF.disp.pl[x.p];const brk=p.floor.length-q.f0-(q.sunIn?1:0);
-  if(q.rv&&brk>=1&&(x.src<0||(BF.lastLeft||[]).includes(x.c))){const pen=floorPenalty(p.floor.length)-floorPenalty(q.f0);bfBanner(`${q.pl.nm}'s floor: ${String(pen).replace('-','−')}`,`You forced ${brk} tile${brk>1?'s':''} there`);sfx('wall',3)}
+  if(q.rv&&brk>=1&&(x.src<0||(BF.lastLeft||[]).includes(x.c))){const pen=floorPenalty(p.floor.length,P(p.i),p.floor.includes(SUN))-floorPenalty(q.f0,P(p.i),false);bfBanner(`${q.pl.nm}'s floor: ${String(pen).replace('-','−')}`,`You forced ${brk} tile${brk>1?'s':''} there`);sfx('wall',3)}
   if(q.pl&&q.pl.human){BF.lastLeft=q.left0;if(q.deny){bfBanner(`You blocked ${q.deny.nm}'s rack ${q.deny.r+1}!`,'She needed that colour');sfx('wall',2)}}}
 function rvTip(t){BF.tip=t;bfHintSet();clearTimeout(BF.tipT);BF.tipT=setTimeout(()=>{BF.tip=null;bfHintSet()},bfReadMs(t))}

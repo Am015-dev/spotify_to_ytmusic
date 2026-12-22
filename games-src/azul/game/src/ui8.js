@@ -75,7 +75,7 @@ function phRackMini(p,m,pv){const n=m.line<5?cap(m.line):7;const L=m.line<5?p.li
 // ---------- the pop-up for taking tiles ----------
 function phReason(p,r,c){const L=p.lines[r];if(L.length>=cap(r))return 'full';const lc=lineColour(L);if(c<NC&&lc>=0&&lc!==c)return 'holds '+TNAME[lc];const Y=c<NC?c:lc;if(Y>=0&&rowHas(p,r,Y))return 'wall row '+(r+1)+' has '+TNAME[Y];return 'no space'}
 // what a take does right now: the points a filled rack scores, minus the tiles of its own that break (the Sun token is shown apart: it comes with every courtyard take)
-function phNow(m,seat){const pv=preview(m,seat);const f0=P(seat).floor.length;const sp=pv.info.sun?floorPenalty(f0+1)-floorPenalty(f0):0;const tp=pv.pen-sp;
+function phNow(m,seat){const pv=preview(m,seat);const f0=P(seat).floor.length;const sp=pv.info.sun?floorPenalty(f0+1,P(seat),true)-floorPenalty(f0,P(seat)):0;const tp=pv.pen-sp;
   return {m,pv,sp,tp,n:pv.info.fl+pv.info.lid-(pv.info.sun&&f0>=7?1:0),net:(pv.full&&pv.pts!=null?pv.pts:0)+tp}}
 // the starred rack: best right now; ties go to a filled rack, then more tiles kept, then the computer's look-ahead
 function phRec(ms,seat){if(!ms.length)return null;const R=ms.map(m=>phNow(m,seat));PHN.alt=null;const top=Math.max(...R.map(x=>x.net));let c=R.filter(x=>x.net===top);
@@ -88,7 +88,7 @@ function phWhy(x){const m=x.m,pv=x.pv,n=x.n;const brk=x.tp?`, ${n} break (${x.tp
   const ends=pv.full&&P(focusSeat()).wall[m.line].filter(v=>v>=0).length===4?` It completes wall row ${m.line+1}: the game ends after this round.`:'';
   if(pv.full)return `Rack ${m.line+1} fills: +${pv.pts} at round end${brk}.${ends}${alt}`;
   return `Rack ${m.line+1}: ${pv.cnt} of ${cap(m.line)} so far${brk}.${last||' Fill it later to score.'}${alt}`}
-function phLast(){for(const p of G.pl)for(let r=0;r<5;r++){const n=p.wall[r].filter(v=>v>=0).length;if(n>=5||(n===4&&p.lines[r].length===cap(r)))return true}return false}
+function phLast(){if(rl('rounds',0)||rl('endcol',0)||rl('endrows',1)>1)return endNear(G);for(const p of G.pl)for(let r=0;r<5;r++){const n=p.wall[r].filter(v=>v>=0).length;if(n>=5||(n===4&&p.lines[r].length===cap(r)))return true}return false}
 function phPtsWhy(run){if(!run)return '';const [h,v]=run;if(h===1&&v===1)return 'alone';const b=[];if(h>1)b.push(h+' across');if(v>1)b.push(v+' down');return '= '+b.join(' + ')}
 // how the game is won and how close the end is (any complete mosaic row ends the game after that round)
 function phBonus(p){const b=endBonus(p);return b.rows*BONUS.row+b.cols*BONUS.col+b.colours*BONUS.colour}
@@ -97,7 +97,7 @@ function phGoalHTML(){let best=null;for(const p of G.pl)for(let r=0;r<5;r++){con
     if(!best||n+ready>best.n+best.ready||(n+ready===best.n+best.ready&&ready>best.ready))best={p,r,n,ready}}
   const warn=best&&best.n+best.ready>=5?`<b class="bad">Last round: ${esc(best.p.nm)}${isYou(best.p.i)?' (you)':''} will complete wall row ${best.r+1}.</b>`:best&&best.n>=4?`<b>${esc(best.p.nm)}${isYou(best.p.i)?' (you)':''} has 4 of 5 in wall row ${best.r+1}.</b>`:'';
   const left=G.ctr.filter(t=>t!==SUN).length+G.fac.reduce((a,f)=>a+f.length,0);const late=G.phase==='offer'&&left>0&&left<=8?`<b>Only ${left} tile${left===1?'':'s'} left this round: every tile must be taken, and what fits no rack breaks.</b>`:'';
-  return `<div class="ph-goal">${IC('trophy')}<span${warn||late?' class="wq"':''}><span class="gl">Most stars wins. The game ends after a round in which someone completes a wall row. Then: full row +2, full column +7, all 5 of a colour +10.</span><span class="gs">Most stars wins · ends after a wall row is full · end bonus: row +2, column +7, colour +10</span> ${warn||late}${(()=>{const o=G.pl.filter(q=>q.i!==focusSeat()&&phBonus(q));return o.length?` <b class="ph-bn">End bonus so far: ${o.map(q=>esc(q.nm)+' +'+phBonus(q)+' ('+phBonusWhy(q)+')').join(', ')}.</b>`:''})()}</span></div>`}
+  return `<div class="ph-goal">${IC('trophy')}<span${warn||late?' class="wq"':''}><span class="gl">Most points wins. The game ends after a round in which someone completes a wall row. Then: full row +2, full column +7, all 5 of a colour +10.</span><span class="gs">Most stars wins · ends after a wall row is full · end bonus: row +2, column +7, colour +10</span> ${warn||late}${(()=>{const o=G.pl.filter(q=>q.i!==focusSeat()&&phBonus(q));return o.length?` <b class="ph-bn">End bonus so far: ${o.map(q=>esc(q.nm)+' +'+phBonus(q)+' ('+phBonusWhy(q)+')').join(', ')}.</b>`:''})()}</span></div>`}
 function phTakeHTML(hp){const sel=UI.sel,src=sel?sel.src:PHN.src;const a=src<0?G.ctr:G.fac[src];if(!a||!a.length)return '';
   const cnt={};for(const t of a)cnt[t]=(cnt[t]||0)+1;const keys=Object.keys(cnt).map(Number).sort((x,y)=>x-y);const nj=cnt[PRISM]||0;
   const chips=keys.map(c=>{const on=sel&&sel.c===c;return `<button class="ph-g${on?' on':''}" data-ph="pick" data-pick='${JSON.stringify({src,c,j:c===PRISM?1:0})}' aria-pressed="${!!on}" aria-label="${cnt[c]} ${TNAME[c]}">${tileChip(c,cnt[c])}<span>${TNAME[c]}</span></button>`}).join('');

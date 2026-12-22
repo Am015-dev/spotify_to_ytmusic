@@ -41,7 +41,7 @@ async function run(b, W, H) {
   };
   const tap = sel => tapEl(s => [...document.querySelectorAll(s)].find(e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8; }), sel, sel);
   const tapHand = c => tapEl(c => { const L = { C: 0, T: 1, K: 2, S: 3, L: 4 }, id = D.card(L[c[0]], +c.slice(1)); return document.querySelector('#hand .hc[data-id="' + id + '"]'); }, c, 'card ' + c);
-  const tapJob = id => tapEl(id => [...document.querySelectorAll('#pool .jcard')].find(e => G.tasks[+e.dataset.i].id === id), id, 'job ' + id);
+  const tapJob = async id => (await tapEl(id => [...document.querySelectorAll('#pool .jcard')].find(e => G.tasks[+e.dataset.i].id === id), id, 'job ' + id)) && tap('#dlg [data-a=takejob]');
   const myTurn = () => p.waitForFunction(() => typeof canAct === 'function' && canAct() && !UI.busy && !UI.cards.length, null, { timeout: 15000 }).then(() => true, () => false);
   const live = id => p.waitForFunction(id => { const s = GXST.state(); return s.id === id && s.phase === 'play' && s.live; }, id, { timeout: 20000 });
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 12000 }).then(() => true, () => false);

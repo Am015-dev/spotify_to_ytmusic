@@ -156,8 +156,8 @@ function playSel() {
   const m = myMoves().find(x => x.t === 'play' && x.c === UI.sel); if (!m) { snd('error'); return; }
   doMove(m);
 }
-// tap a job card on the table: it flies to your seat
-function tapJob(i) {
+// the named button of the large job view: the card flies to your seat (a tap on the card itself only opens the view)
+function takeJob(i) {
   if (!canAct() || G.phase !== 'assign') return; const m = myMoves().find(x => x.t === 'take' && x.i === i);
   if (!m) { snd('error'); toast(iMustAct() ? (!TASKS[G.tasks[i].id].cap && actorSeat() === G.cap ? 'The Captain cannot take that.' : 'You cannot take that one.') : 'Wait for your turn.'); return; }
   doMove(m);
