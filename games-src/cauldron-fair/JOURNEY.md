@@ -92,3 +92,7 @@ A sensible beginner (draws while the risk is 30 % or less, buys like the easy co
 | 19 The Honest Price | 63 | 45 | 29 | 47 : 48 |
 | 20 The Golden Ladle | 55 | 42 | 34 | 43 : 45 |
 400 games a cell, 108 s
+
+## Where the added boxes could come in (nothing built, the journey is unchanged)
+- **The Hedge Aunts:** after stop 10 (the Seer's Wager), when all four base books of a colour are known. First only the three aunts (one new thing), the bowls when a pot can be full (stop 15), book sets 5 and 6 and the Moonbell on a road of their own after stop 20. Vesper already sits at stops of the journey, so the fifth maker needs no new person.
+- **The Night Distillers:** only after stop 20, one patient per stop, eight stops. Goose Stare first (prizes at once), the Lost Thread and The Jitters last (they ask for planning).

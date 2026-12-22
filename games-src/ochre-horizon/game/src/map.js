@@ -62,7 +62,9 @@
   }
   var OFFMAP = {
     m1: { id: 'm1', name: 'Lantern Moon Port', offmap: true, adj: [], bonus: [] },
-    m2: { id: 'm2', name: 'Far-Moon Habitat', offmap: true, adj: [], bonus: [] }
+    m2: { id: 'm2', name: 'Far-Moon Habitat', offmap: true, adj: [], bonus: [] },
+    v1: { id: 'v1', name: 'Morning Station', offmap: true, sister: true, adj: [], bonus: [] }, v2: { id: 'v2', name: 'White Dust Moon', offmap: true, sister: true, adj: [], bonus: [] },
+    v3: { id: 'v3', name: 'Furnace Plain', offmap: true, sister: true, adj: [], bonus: [] }, v4: { id: 'v4', name: 'Cloudtop', offmap: true, sister: true, adj: [], bonus: [] }
   };
   // the published five and five, by what they count; the names are ours
   var MILESTONES = [
@@ -111,6 +113,28 @@
   var MAPS = { base: Object.assign(lay(ROWS, ['Mount Ember', 'Cinder Crown', 'Ash Throne', 'Red Anvil']), { MILESTONES: MILESTONES, AWARDS: AWARDS }),
     a: Object.assign(lay(BASIN, []), { MILESTONES: GOALS_A, AWARDS: PRIZES_A }), b: Object.assign(lay(PEAKS, ['Kettle Top', 'Twin Horn', 'Paper Mountain', 'Old Bellows']), { MILESTONES: GOALS_B, AWARDS: PRIZES_B }) };
   MAPS.a.spaces.s8_2.name = 'The Pole';
-  root.OH_MAP = Object.assign({ OFFMAP: OFFMAP, id: 'base', use: function (id) { if (this.id !== id) { this.id = id; Object.assign(this, MAPS[id]); } } }, MAPS.base);   // use(id): the map on the table
+  // x5: eleven outpost tiles. build: for the settler at once; trade: what the marker's step gives (steps 1 to 7); bonus: for each settler at every trade
+  var on = function (n, kind) { return { op: 'addres', n: n, to: 'any', kind: kind, mine: 1 }; }, gain = function (r, l) { return l.map(function (n) { return n ? [{ op: 'gain', r: r, n: n }] : []; }); }, pr = function (r, n) { return [{ op: 'prod', r: r, n: n || 1 }]; }, got = function (r, n) { return [{ op: 'gain', r: r, n: n }]; };
+  var OUT = {
+    power: { name: 'Beacon', col: '#8a78b8', i: 'energy', steps: [0, 2, 3, 5, 7, 10, 13], build: pr('energy'), trade: gain('energy', [0, 2, 3, 5, 7, 10, 13]), bonus: got('energy', 3) },
+    steel: { name: 'Rustball', col: '#a8643a', i: 'steel', steps: [1, 2, 3, 4, 6, 8, 10], build: pr('steel'), trade: gain('steel', [1, 2, 3, 4, 6, 8, 10]), bonus: got('steel', 2) },
+    microbe: { name: 'Slushpot', col: '#a9c46a', i: 'microbe', holds: 'microbe', steps: [0, 1, 2, 3, 4, 4, 5], build: [on(3, 'microbe')], trade: [0, 1, 2, 3, 4, 4, 5].map(function (n) { return n ? [on(n, 'microbe')] : []; }), bonus: [on(1, 'microbe')] },
+    sea: { name: 'Blue Shell', col: '#6fb3d8', i: 'ocean', steps: ['mc', 'mc', 'energy', 'energy', 'plant', 'plant', 'plant'], build: [{ op: 'ocean', n: 1 }], trade: ['mc', 'mc', 'energy', 'energy', 'plant', 'plant', 'plant'].map(function (r) { return pr(r); }), bonus: got('mc', 1) },
+    plant: { name: 'Big Garden', col: '#6f9a58', i: 'plant', steps: [0, 1, 2, 3, 4, 5, 6], build: pr('plant'), trade: gain('plant', [0, 1, 2, 3, 4, 5, 6]), bonus: got('plant', 1) },
+    heat: { name: 'Old Furnace', col: '#d06a3a', i: 'heat', steps: [2, 3, 4, 6, 8, 10, 13], build: pr('heat'), trade: gain('heat', [2, 3, 4, 6, 8, 10, 13]), bonus: got('heat', 2) },
+    credit: { name: 'Harbour Moon', col: '#d8cfa8', i: 'mc', steps: [1, 2, 4, 7, 10, 13, 17], build: pr('mc', 2), trade: gain('mc', [1, 2, 4, 7, 10, 13, 17]), bonus: got('mc', 2) },
+    animal: { name: 'Cliffside', col: '#b98a6a', i: 'animal', holds: 'animal', steps: [0, 1, 1, 2, 2, 3, 3], build: [on(1, 'animal')], trade: [0, 1, 1, 2, 2, 3, 3].map(function (n) { return n ? [on(n, 'animal')] : []; }), bonus: [{ op: 'draw', n: 1 }] },
+    cards: { name: 'Far Library', col: '#9a7a8a', i: 'card', steps: [0, 1, 2, 2, 3, 3, 4], build: [{ op: 'draw', n: 2 }], trade: [0, 1, 2, 2, 3, 3, 4].map(function (n) { return n ? [{ op: 'draw', n: n }] : []; }), bonus: [{ op: 'draw', n: 1 }, { op: 'drop', n: 1 }] },
+    floater: { name: 'Orange Haze', col: '#e09a4a', i: 'floater', holds: 'floater', steps: [0, 1, 1, 2, 3, 3, 4], build: [on(3, 'floater')], trade: [0, 1, 1, 2, 3, 3, 4].map(function (n) { return n ? [on(n, 'floater')] : []; }), bonus: [on(1, 'floater')] },
+    ti: { name: 'Backward Moon', col: '#8fa0ae', i: 'ti', steps: [0, 1, 1, 2, 3, 4, 5], build: got('ti', 3), trade: gain('ti', [0, 1, 1, 2, 3, 4, 5]), bonus: got('ti', 1) }
+  };
+  // x3 adds one goal and one prize to whatever map lies there
+  var SISTER = { goal: { k: 'float', name: 'Light as Air', text: '7 floaters on your cards', short: 'floaters', need: 7, m: 'floaters', i: 'floater', p: [] }, prize: { k: 'zohra', name: 'Friend of Zohra', text: 'Most Zohra tags', short: 'Zohra tags', m: 'zohraTags', i: 'Zohra', p: [] } }, made = {};
+  function table(x) {   // the map with the goals and prizes of the boxes in play (made once, so the lists stay the same objects)
+    var id = x.x2 || 'base', key = id + (x.x3 ? '3' : '');
+    if (!made[key]) { var M = MAPS[id]; made[key] = Object.assign({}, M, { id: id, key: key, MILESTONES: M.MILESTONES.concat(x.x3 ? [SISTER.goal] : []), AWARDS: M.AWARDS.concat(x.x3 ? [SISTER.prize] : []) }); }
+    return made[key];
+  }
+  root.OH_MAP = Object.assign({ OUT: OUT, OFFMAP: OFFMAP, use: function (x) { var t = table(x || {}); if (this.key !== t.key) Object.assign(this, t); } }, table({}));   // use(G.x): what lies on the table
   if (typeof module !== 'undefined') module.exports = root.OH_MAP;
 })(typeof window !== 'undefined' ? window : globalThis);

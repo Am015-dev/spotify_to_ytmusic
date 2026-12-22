@@ -525,10 +525,9 @@
      "rule": "Walled kiln next to the sharing kiln",
      "change": "it may receive shared tiles",
      "kind": "combination",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (applyShare); its own test follows"
+     "state": "in",
+     "test": "sim/boxes.test.js O4",
+     "source": "BOOK"
     },
     {
      "rule": "Wall-tiling may be simultaneous",
@@ -557,37 +556,38 @@
     {
      "what": "Two-sided replacement boards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Doubling side: printed coloured x2 spaces per board",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bonus side: printed coloured spaces per board",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Floor spaces with new values, both sides",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
+     "ours": 7,
+     "state": "in",
      "source": "FORUM"
     },
     {
      "what": "Clear frames that hold tiles and marker in place",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "tiles and numbers cannot slip on a screen; the board gets a glass rim instead"
     }
    ],
    "rules": [
@@ -595,64 +595,64 @@
      "rule": "Use the base boards",
      "change": "all players swap to the new boards and agree on one side; other set-up unchanged",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1 G7; box-play.js",
      "source": "BOOK"
     },
     {
      "rule": "Painted wall: every space has its colour",
      "change": "only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1",
      "source": "BOOK"
     },
     {
      "rule": "Printed space",
      "change": "only its own colour may go there (positions in EXPANSION-RULES.md)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1",
      "source": "PHOTO"
     },
     {
      "rule": "Floor penalties -1 -1 -2 -2 -2 -3 -3",
      "change": "-1 0 -1 -2 -1 -2 -3 on both sides (full floor -10)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G2",
      "source": "FORUM"
     },
     {
      "rule": "Doubling side: a placed tile scores its lines",
      "change": "on an x2 space the score of that placement is doubled",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G3",
      "source": "BOOK"
     },
     {
      "rule": "Doubling side: end bonuses 2 / 7 / 10",
      "change": "unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G3",
      "source": "BOOK"
     },
     {
      "rule": "Bonus side: end bonuses 2 / 7 / 10",
      "change": "3 per row, 10 per column, 12 per colour; no x2 spaces",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G4",
      "source": "BOOK"
     },
     {
      "rule": "End, winner and tie-break",
      "change": "unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R58 R59 R60; sim/boxes.test.js G7",
      "source": "BOOK"
     }
    ]
@@ -666,45 +666,43 @@
     {
      "what": "Kilns that are two-sided (normal / gold)",
      "published": 9,
-     "ours": 0,
-     "state": "missing",
+     "ours": 9,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Gold kiln: one extra tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO",
-     "note": "count per type from the book icons, not stated in words: 1 + 5 + 1 + 1 + 1 = 9"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Gold kiln: pulls one colour from both neighbours (one per colour)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO",
-     "note": "count read from the icon stack"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Gold kiln: keeps left-overs",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Gold kiln: shares left-overs left and right",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Gold kiln: becomes a spare floor space",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "PHOTO"
     }
    ],
@@ -713,48 +711,48 @@
      "rule": "Kilns are all the same",
      "change": "before the first round and again in every refill: shuffle all 9 normal side up, lay the usual number, turn as many gold side up as there are players",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js K1",
      "source": "BOOK"
     },
     {
      "rule": "Fill every kiln with 4",
      "change": "extra-tile kiln gets one more tile from the bag after set-up",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js K2",
      "source": "BOOK"
     },
     {
      "rule": "Fill every kiln with 4",
      "change": "pulling kiln: after set-up, take one tile of its colour from each direct neighbour, if there is one",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js K2",
      "source": "BOOK"
     },
     {
      "rule": "Left-overs go to the middle",
      "change": "keeping kiln: they stay on it",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js K3",
      "source": "BOOK"
     },
     {
      "rule": "Left-overs go to the middle",
      "change": "sharing kiln: the taker splits them between both neighbours, one colour never split",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js K3 K6",
      "source": "BOOK"
     },
     {
      "rule": "Floor line has 7 spaces",
      "change": "spare kiln: left-overs go to the middle, then the taker puts this kiln by their floor line until the round ends; their next floor tile lies on it with no penalty",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js K4",
      "source": "BOOK"
     },
     {
@@ -762,9 +760,9 @@
      "change": "order is not stated",
      "kind": "combination",
      "state": "not public",
-     "test": "",
+     "test": "sim/boxes.test.js K2",
      "source": "BOOK",
-     "note": "searched the edition rule book"
+     "note": "searched the edition rule book and a reference site; ours: first the extra tile, then the pulls in ring order"
     },
     {
      "rule": "Keeping and sharing kilns",
@@ -773,7 +771,7 @@
      "state": "not public",
      "test": "",
      "source": "BOOK",
-     "note": "searched both rule sheets"
+     "note": "searched both rule sheets; ours: one kiln box at a time, so they never meet"
     }
    ]
   },
@@ -786,15 +784,15 @@
     {
      "what": "Kiln: one of each colour",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Kiln: six tiles, opens last",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -803,40 +801,40 @@
      "rule": "Set-up: normal kilns",
      "change": "one normal kiln is replaced by the special kiln you choose",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js M3",
      "source": "BOOK"
     },
     {
      "rule": "Take all tiles of one colour",
      "change": "mixed kiln: take one tile of each different colour instead; the rest go to the middle",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js M1 M2",
      "source": "BOOK"
     },
     {
      "rule": "All taken tiles go to one line",
      "change": "mixed kiln: each taken tile goes to a pattern line or the floor by the normal rules, so different colours go to different places",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js M1",
      "source": "BOOK"
     },
     {
      "rule": "Fill every kiln with 4",
      "change": "big kiln is filled with 6 at the start of each round",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js M3",
      "source": "BOOK"
     },
     {
      "rule": "Any kiln may be taken from",
      "change": "big kiln may not be taken from while any other kiln still has tiles (the middle does not block it)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js M3",
      "source": "BOOK"
     },
     {
@@ -846,7 +844,7 @@
      "state": "not public",
      "test": "",
      "source": "BOOK",
-     "note": "searched the promo rule sheet"
+     "note": "searched the promo rule sheet; ours: one of the two at a time, as the sheet words it"
     }
    ]
   },

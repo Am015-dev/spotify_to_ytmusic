@@ -261,7 +261,7 @@
   };
 
   // ----- chests by number, foe variants, starter decks -----
-  D.CHEST = { 1: { xp: 10 }, 2: { item: 'i31' }, 3: { xp: 15 }, 4: { gold: 5 }, 5: { check: 1 }, 6: { gold: 10 }, 7: { gold: 5 }, 8: { dmg: 3, cond: 'poi' }, 9: { gold: 5 }, 10: { item: 'i27' }, 11: { item: 'i30' }, 12: { gold: 5 }, 13: { gold: 5 }, 14: { loot: 3 }, 15: { check: 1 }, 16: { item: 'i14' }, 99: {} };
+  D.CHEST = { 1: { xp: 10 }, 2: { item: 'i31' }, 3: { xp: 15 }, 4: { gold: 5 }, 5: { check: 1 }, 6: { gold: 10 }, 7: { gold: 5 }, 8: { dmg: 3, cond: 'poi' }, 9: { gold: 5 }, 10: { item: 'i27' }, 11: { item: 'i30' }, 12: { gold: 5 }, 13: { gold: 5 }, 14: { coins: 3 }, 15: { check: 1 }, 16: { item: 'i14' }, 99: {} };
   function c(i, a, sh) { var o = { i: i, a: a }; if (sh) o.sh = 1; return o; }
   D.MDECK.bandit0 = [c(50, 'm+0, a+0')];
   D.MDECK.bandit1 = [c(85, 'd0 push1 all, a+1 r2', 1), c(36, 'm+0, a-1 r2'), c(59, 'a+0 r2 t2'), c(50, 'm+0, a+0')];

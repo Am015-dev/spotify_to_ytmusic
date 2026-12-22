@@ -312,6 +312,7 @@ html body.gwp #phSheet > #dkSide { z-index: 60 !important; } html body.gwp #t2ma
 @media (orientation: portrait) { #dkObj { align-self: stretch !important; } html body.gwp.dkfull.dirshot #phFoot { position: absolute; right: 12px; bottom: calc(56px + var(--sab, 0px)); min-height: 0; } html body.gwp.dkfull.dirshot #t2tray .t2rvrow.show { justify-content: flex-start; } #phFoot button { min-height: 40px; } }
 body.dkwhole #t2undo { display: none !important; }
 @media (orientation: portrait) { html body.gwp.dkfull #t2undo { top: calc(5px + var(--sat, 0px)) !important; bottom: auto !important; right: 8px; } html body.gwp.dkfull:not(.dirshot):has(#t2undo:not(.off)) #t2view { display: none; } }   /* undo takes the place of the flag while it can be used: over the map a touch beside it took the order back */
+#map [data-tap]:active { opacity: .999; }   /* the map counts as touchable: without this a browser hands a touch near a button to the button (20 of 60 touches beside the top bar, now 0) */
 
 /* players and boxes (seats.js) */
 .strow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; } .strow.two { grid-template-columns: 1fr 1fr; } .sttab h4 { margin: 12px 0 0; }
@@ -321,3 +322,6 @@ body.dkwhole #t2undo { display: none !important; }
 #dkPhase .seats { display: inline-flex; gap: 6px; margin-left: 14px; } #dkPhase .seats em { font-style: normal; padding: 2px 8px; border-radius: 5px; color: #fff; background: #1f4f9a; opacity: .7; } #dkPhase .seats em.g { background: #8a2430; } #dkPhase .seats em.now { opacity: 1; box-shadow: 0 0 0 2px #ffd76a; } #dkPhase .seats u { text-decoration: none; color: #ffd76a; margin-right: 3px; }
 @media (orientation: portrait) { #dkPhase { flex-wrap: wrap; } #dkPhase .seats { flex: 1 0 100%; margin: 3px 0 0; justify-content: space-between; } #dkPhase .seats em { flex: 1; text-align: center; white-space: nowrap; padding: 2px 4px; } .strow { gap: 6px; } .stb { padding: 6px 8px; } }
 @media (orientation: portrait) { body #phSheet #dkPhase:has(.seats) { min-height: 52px; flex: 0 0 auto; align-content: space-between; } html body.dkfull #phSheet:has(#dkPhase .seats) #dkSide { top: 52px; } }
+/* a special die (box keepers): a gold rim, so it is not taken for one of the usual dice */
+html body.gwp #t2tray .t2d.spd { box-shadow: 0 0 0 3px #e8b63c, 0 3px 0 #8a6414 !important; border-radius: 50% !important; } .kpq .hrow .phdo { min-height: 48px; } #kpGo { margin-top: 12px; width: 100%; }
+.dk2.dk3 { gap: 5px !important; } .dk2.dk3 .dkb { width: 86px; height: 36px; grid-auto-flow: column; gap: 6px; align-items: center; } .dk2.dk3 .dkb b { font-size: 15px; }

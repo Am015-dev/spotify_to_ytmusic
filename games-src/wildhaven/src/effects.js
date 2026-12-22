@@ -7,21 +7,25 @@ var WH_EFFECTS = (function () {
   function cardsOf(G, s, kind) { return G.pl[s].hand.filter(function (c) { return E.CARD[c] && E.CARD[c].type === kind; }); }
   function rivalsAhead(G, s, track) { var me = P(G, s)[track]; return G.pl.filter(function (q, i) { return i !== s && q[track] > me && hittable(G, i); }).map(function (q) { return q.seat; }); }
   function hittable(G, i) { var q = P(G, i); return q.appeal >= 5 && !E.hasSp(q, 225); }
-  function most(G, s, track, min) {   // rival with the most of a track (ties: nearest clockwise)
-    var best = -1, bv = -1;
-    for (var d = 1; d < G.n; d++) { var i = (s + d) % G.n, v = P(G, i)[track]; if (v >= (min || 0) && v > bv && hittable(G, i)) { bv = v; best = i; } }
-    return best >= 0 && bv >= P(G, s)[track] ? best : -1;   // the zoo with the most; if that is mine: no effect
+  function leaders(G, s, track, min) {   // the rivals with the most of a track, clockwise: several when they tie (the attacker chooses)
+    var best = [], bv = -1;
+    for (var d = 1; d < G.n; d++) { var i = (s + d) % G.n, v = P(G, i)[track]; if (v >= (min || 0) && v >= bv && hittable(G, i)) { if (v > bv) best = []; bv = v; best.push(i); } }
+    return bv >= P(G, s)[track] ? best : [];   // the zoo with the most; if that is mine: no effect
   }
   function pool(G, s, cards, keep, why, filter) { E.push(G, { k: 'keepOf', seat: s, pool: cards, keep: keep, why: why, filter: filter || null }); }
 
   // ---------------------------------------------------------------- animal abilities (when the animal is played)
   function animal(api, G, s, a) {
     a.ab.forEach(function (x) { ability(G, s, x.k, x.v, a); });
+    if (a.reef) P(G, s).zoo.slice().reverse().forEach(function (id) { var r = E.CARD[id].reef; if (r) ability(G, s, r.k, r.v, E.CARD[id]); });   // a reef animal wakes the whole reef, the newest first
   }
   function ability(G, s, k, v, a) {
     var p = P(G, s), why = a ? a.name : '';
     switch (k) {
       case 'PETTING_ZOO_ANIMAL': return E.gainAppeal(G, s, 3 * (E.icons(G, s).pet || 0), why);
+      case 'TIP': return E.gainMoney(G, s, v, why);
+      case 'WAVE': return E.gainAppeal(G, s, v, why);
+      case 'FAME': return E.gainRep(G, s, v, why);
       case 'SPRINT': return E.draw(G, s, v, why);
       case 'PACK': return E.gainAppeal(G, s, E.icons(G, s).pred || 0, why);
       case 'ICONIC_ANIMAL': return E.gainAppeal(G, s, Math.min(8, E.allIcons(G, v)), why);
@@ -89,8 +93,9 @@ var WH_EFFECTS = (function () {
   function hunter(G, s, v, why) { var l = []; for (var i = 0; i < v; i++) { var c = E.drawOne(G); if (c) l.push(c); } pool(G, s, l, 1, why, 'animal'); }
   function pilfer(G, s, tracks, why) {
     if (calm(G)) return E.draw(G, s, tracks.length, why);
-    var done = {};
-    tracks.forEach(function (t) { var v = most(G, s, t, t === 'cons' ? 1 : 0); if (v >= 0 && !done[v]) { done[v] = 1; E.push(G, { k: 'pilf', seat: v, to: s, why: why }); } });
+    var done = {}, tied = [];
+    tracks.forEach(function (t) { var l = leaders(G, s, t, t === 'cons' ? 1 : 0); if (l.length > 1) tied.push(l); else if (l.length && !done[l[0]]) { done[l[0]] = 1; E.push(G, { k: 'pilf', seat: l[0], to: s, why: why }); } });
+    tied.forEach(function (l) { E.push(G, { k: 'target', seat: s, opts: l.filter(function (i) { return !done[i]; }), why: why }); });   // nobody is hit twice by one card
   }
 
   // ---------------------------------------------------------------- icon triggers (an icon is added to a zoo)
@@ -120,6 +125,7 @@ var WH_EFFECTS = (function () {
     own(250, 'rept', function () { E.push(G, { k: 'sell', seat: s, n: 2, why: 'Turtle Lagoon' }); });
     own(252, 'pred', function () { hunter(G, s, E.icons(G, s).pred || 0, 'Hyena Yard'); });
     own(253, 'herb', function () { if ((p.spTok.s253 || 0) > 0) E.push(G, { k: 'okapi', seat: s, why: 'Forest Stable' }); });
+    own(601, 'sea', function () { E.gainMoney(G, s, 2, 'Tide Station'); });
     // any-zoo triggers: every owner of the sponsor
     G.pl.forEach(function (q, i) {
       var any = function (n, k, fn) { if (E.hasSp(q, n) && cnt[k]) for (var j = 0; j < cnt[k]; j++) fn(); };
@@ -157,6 +163,9 @@ var WH_EFFECTS = (function () {
       case 229: return E.gainAppeal(G, s, sizes(p, small), sp.name);
       case 230: return E.gainAppeal(G, s, 2 * sizes(p, large), sp.name);
       case 242: return E.gainAppeal(G, s, 3 * Math.floor((c.rock || 0) / 2), sp.name);
+      case 651: return E.gainAppeal(G, s, E.distinct(c, E.CATS), sp.name);
+      case 602: return E.gainAppeal(G, s, c.sea || 0, sp.name);
+      case 605: return E.gainX(G, s, Math.min(3, c.sea || 0), sp.name);
       case 201: case 254: return E.push(G, { k: 'take', seat: s, n: 1, why: sp.name });
       case 207: n = Math.floor((E.distinct(c, E.CATS) + E.distinct(c, E.CONTS)) / 2); return grant(G, s, n, sp.name);
       case 222: n = Math.min(3, c.sci || 0); return grant(G, s, n, sp.name);
@@ -191,12 +200,18 @@ var WH_EFFECTS = (function () {
       switch (sp.n) {
         case 201: E.push(G, { k: 'take', seat: s, n: 1, why: sp.name + ' income' }); break;
         case 206: E.gainCons(G, s, 1, sp.name); break;
+        case 651: E.gainMoney(G, s, 2, sp.name); break;
+        case 604: var ci = E.icons(G, s); E.gainMoney(G, s, Math.min(6, (ci.sea || 0) + (ci.water || 0)), sp.name); break;
         case 209: E.gainX(G, s, 1, sp.name); break;
         case 220: E.gainMoney(G, s, 3, sp.name); break;
         case 231: case 232: case 233: case 234: case 235: E.gainMoney(G, s, patron(G, s, sp.n), sp.name); break;
         case 257: E.gainMoney(G, s, 2 * sideEntrance(p), sp.name); break;
       }
     });
+  }
+  function touching(p, type) {   // how many other buildings touch this one
+    var I = E.mapInfo(p), me = p.bld.filter(function (b) { return b.type === type; })[0]; if (!me) return 0;
+    return p.bld.filter(function (b) { return b !== me && b.cells.some(function (k) { return I.nb[k].some(function (x) { return me.cells.indexOf(x) >= 0; }); }); }).length;
   }
   function sideEntrance(p) {
     var I = E.mapInfo(p), se = p.bld.filter(function (b) { return b.type === 's257'; })[0]; if (!se) return 0;
@@ -213,6 +228,9 @@ var WH_EFFECTS = (function () {
       var sp = E.CARD[id], n = 0;
       switch (sp.n) {
         case 201: n = (c.sci || 0) >= 6 ? 2 : (c.sci || 0) >= 3 ? 1 : 0; break;
+        case 602: n = (c.sea || 0) >= 7 ? 2 : (c.sea || 0) >= 4 ? 1 : 0; break;
+        case 652: n = touching(p, 's652') >= 4 ? 1 : 0; break;
+        case 603: n = p.bld.filter(function (b) { return E.HOUSE[b.type] === 'aq'; }).length >= 2 ? 1 : 0; break;
         case 208: case 261: n = E.distinct(c, E.CATS) >= 5 ? 1 : 0; break;
         case 215: case 218: n = p.supports >= 5 ? 1 : 0; break;
         case 203: case 209: n = p.unis.length >= 3 ? 1 : 0; break;
@@ -307,9 +325,16 @@ var WH_EFFECTS = (function () {
     H.assert = {
       moves: function (G, e) {
         var used = {}; G.base.concat(G.played).forEach(function (x) { used[x] = 1; }); G.pl.forEach(function (q) { q.hand.forEach(function (x) { used[x] = 1; }); });
-        return E.BASE_PROJ.filter(function (x) { return !used[x] && (!e.only || x === e.only); }).map(function (x) { return { t: 'assert', p: x }; });
+        return E.BASE_PROJ.concat(E.sea(G) ? 'p601' : []).filter(function (x) { return !used[x] && (!e.only || x === e.only); }).map(function (x) { return { t: 'assert', p: x }; });
       },
       apply: function (G, e, mv) { P(G, e.seat).hand.push(mv.p); E.log(G, e.seat, 'takes project ' + E.nameOf(mv.p), e.why); }
+    };
+    H.target = {   // several rivals tie for the most: the attacker chooses one
+      moves: function (G, e) { return e.opts.map(function (i) { return { t: 'target', who: i }; }); },
+      apply: function (G, e, mv) {
+        G.pend.forEach(function (q) { if (q.k === 'target') q.opts = q.opts.filter(function (i) { return i !== mv.who; }); });
+        E.push(G, { k: 'pilf', seat: mv.who, to: e.seat, why: e.why });
+      }
     };
     H.pilf = {   // the victim decides: 1 random hand card or 5 money
       moves: function (G, e) {
@@ -352,10 +377,8 @@ var WH_EFFECTS = (function () {
     };
     H.trance = {   // Hypnosis: use a slot 1-3 card of the rival with the most appeal
       moves: function (G, e) {
-        var t = most(G, e.seat, 'appeal', 5), out = [{ t: 'skip' }];
-        if (t < 0) return out;
-        var q = P(G, t);
-        q.slots.slice(0, 3).forEach(function (k, i) {   // X-tokens may be added; strengths that change nothing are left out
+        var out = [{ t: 'skip' }];
+        leaders(G, e.seat, 'appeal', 5).forEach(function (t) { var q = P(G, t); q.slots.slice(0, 3).forEach(function (k, i) {   // X-tokens may be added; strengths that change nothing are left out
           var last = null;
           for (var x = 0; x <= P(G, e.seat).x; x++) {
             var st = Math.max(0, i + 1 + x - (q.constr[k] ? 2 : 0));
@@ -363,7 +386,7 @@ var WH_EFFECTS = (function () {
             last = st; out.push({ t: 'trance', who: t, a: k, x: x });
             if ((k === 'cards' || k === 'animals') && st >= 5) break;
           }
-        });
+        }); });
         return out;
       },
       apply: function (G, e, mv) {

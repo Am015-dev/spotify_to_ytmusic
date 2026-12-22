@@ -118,6 +118,20 @@ const PAGES=()=>[
   ['line','<b>The bowl.</b> Is your pot full? More chips go into the bowl. They have no power, but white still counts. The bowl scores half its numbers.'],
   ['line','A power for the next chip is lost when the pot fills up.'],
   ['line','Book sets 5 and 6 each have their own black book.']]},
+ {id:'still',title:'The Night Distillers',blocks:[
+  ['line','A box you switch on before the game. Each maker picks one of three patients.'],
+  ['step','After the brew your essence starts at 0, even if your pot exploded.'],
+  ['step','1 for each colour in your pot. White does not count.'],
+  ['step','1 more if your whites are exactly 7.'],
+  ['step','1 more for each neighbour whose pot exploded.'],
+  ['line','Your patient\'s glass at that number is your prize. You may take a lower glass.'],
+  ['note','On day 9 there is no prize. Each essence is 1 point.']]},
+ {id:'patients',title:'Patients and essence',blocks:[
+  ['row',()=>patSVG('goose',56),'Prizes tonight','Some patients pay at once: Stuck Tune, Goose Stare, Long Tooth.'],
+  ['row',()=>patSVG('kite',56),'Help tomorrow','Others keep your essence for the next brew: The Jitters, Root Nose, Kite Ears, Camel Back, Lost Thread.'],
+  ['row',I('rat'),'A rat in the glass','Your first chip starts one space further tomorrow.'],
+  ['line','Tap the distilling board to read your patient and all ten glasses.'],
+  ['note','The Moonbell has four more books here. They go with any set.']]},
  {id:'special',title:'Special cases',blocks:[
   ['heading','Empty bag'],['line','You stop. Your last chip still picks your space.'],
   ['heading','Chip powers'],['line','You may turn a power down or take a smaller reward where the game asks.'],
@@ -130,7 +144,7 @@ const PAGES=()=>[
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow a published push-your-luck bag game. Names, card text and art are ours.'],
   ['line','One face of the bonus die is our guess: a second face with 1 point.'],
-  ['line','Left out: the second big box with the distilling boards, and a small rack for the table.'],
+  ['line','Left out: 17 fortune cards of the Night Distillers and a small rack for the table. Their words and numbers are not public.'],
   ['line','Art and music by Am015-dev. Painted table: PixiJS (MIT licence).']]}];
 GXR.init({key:'cauldron-fair',title:'How to play',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fff8e6',ink:'#3a2616',soft:'#634a35',line:'#e3d2ac',head:'#4a2a22',headInk:'#fff8e6',go:'#f2c230',goInk:'#3a2616'}});

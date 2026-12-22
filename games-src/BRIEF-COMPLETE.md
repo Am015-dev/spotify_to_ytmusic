@@ -2,7 +2,7 @@
 
 **The owner's words (22 Dec 21:40):** "fix the incomplete games first, assign max 50 workers and work on all expansions items. Make sure you don't miss rules and items. For example the rules will
 change with the expansions sometimes. So include a table with what we have covered and what is missing."
-Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions are in" was said without counting), M20, 4.4b, 4.4c, the gates, your game's rows in the owner's table.
+**THE FOUR LAWS at the top of PLAYBOOK-MISTAKES.md come first: your report starts with these four lines, your numbers go into laws.json.** Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions are in" was said without counting), M20, 4.4b, 4.4c, the gates, your game's rows in the owner's table.
 
 ## Order, never skip a step
 1. **Count the base box** against public sources (rule book PDF, component list, card lists, fan databases, open pictures). Every component, card, rule, variant, solo mode, player count.

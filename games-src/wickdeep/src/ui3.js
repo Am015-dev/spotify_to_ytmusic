@@ -95,7 +95,7 @@ function showBrief(id) {
   monTypes(sc).forEach(function (t) { var d = el('span', 'mon'); d.appendChild(tileCanvas(D.MON[t] ? D.MON[t].tile : D.BOSS[t].tile, D.BOSS[t] ? 'rgba(160,30,20,.25)' : '')); d.appendChild(document.createTextNode(D.MON[t] ? D.MON[t].n : D.BOSS[t].n)); ml.appendChild(d); });
   p.appendChild(el('h3', '', 'Foes')); p.appendChild(ml);
   var st = WDT.startText((sc.start || []).concat(CAMP.done[id] ? [] : (CAMP.town || {}).next || []));
-  if (st || sc.note) p.insertAdjacentHTML('beforeend', '<h3>Mind this</h3>' + (st ? '<p>Every hero: ' + esc(st) + '.</p>' : '') + (sc.note ? '<p>' + esc(sc.note) + '</p>' : ''));
+  if (st || sc.note && !sc.pub) p.insertAdjacentHTML('beforeend', '<h3>Mind this</h3>' + (st ? '<p>Every hero: ' + esc(st) + '.</p>' : '') + (sc.note && !sc.pub ? '<p>' + esc(sc.note) + '</p>' : ''));
   s.appendChild(p);
   // teaching ladder: the first five scenarios each teach one part of the real rules before you enter
   var NEW = {
@@ -208,7 +208,7 @@ function stageEnd(sum, won, wasDone) {
     lastText: 'The last wick is lit and the Wickdeep sleeps again. Every scenario stays open to replay.',
     hint: won ? '' : exh ? 'A hero was exhausted: rest before your hand runs low, and keep the weakest hero out of reach.' : 'Push the goal sooner: every round the dark draws closer.',
     sfx: function () { try { sfx('coin'); } catch (e) {} },
-    onNext: function () { G = null; showCamp(); showBrief(next.id); }, onReplay: function () { G = null; showCamp(); showBrief(id); }, onRetry: function () { G = null; showCamp(); showBrief(id); }, onMap: function () { G = null; showCamp(); } });
+    onNext: function () { G = null; showCamp(); if (!(sc.pub && CAMP.town.pending)) showBrief(next.id); }, onReplay: function () { G = null; showCamp(); showBrief(id); }, onRetry: function () { G = null; showCamp(); showBrief(id); }, onMap: function () { G = null; showCamp(); } });
   if (sum.heroes.some(function (h) { return h.lvlUp; })) setTimeout(function () { sfx('levelup'); }, 1400);
 }
 

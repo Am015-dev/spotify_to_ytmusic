@@ -36,10 +36,11 @@ const lastTile = col => col === 'bld' ? tile('bld', 'inn') : col === 'pas' ? til
 /* ===================================================================== */
 S('A. Setup', 'Published counts, estates and stall colours.');
 R('The estate is a hexagon of 37 spaces', () => eq(37, C.length));
-R('Every one of the 9 estates has 4 keep, 3 mine, 6 lore, 12 building, 6 pasture and 6 barge spaces', () => eq('9/4/3/6/12/6/6', VB.MAPS.length + '/' + [...new Set(VB.MAPS.map(m => ['castle', 'mine', 'know', 'bld', 'pas', 'ship'].map(c => m.COLCOUNT[c]).join('/')))].join(' ')));
-R('No two estates are alike', () => eq(9, new Set(VB.LAYOUTS.map(l => l.join())).size));
+const OWN = VB.MAPS.filter(m => !m.box);   // the estates of the base box: 9 of the first printing, 1 of the later ones
+R('Every one of the 10 estates has 4 keep, 3 mine, 6 lore, 12 building, 6 pasture and 6 barge spaces', () => eq('10/4/3/6/12/6/6', OWN.length + '/' + [...new Set(OWN.map(m => ['castle', 'mine', 'know', 'bld', 'pas', 'ship'].map(c => m.COLCOUNT[c]).join('/')))].join(' ')));
+R('No two estates are alike', () => eq(10, new Set(OWN.map(m => m.CELLS.map(c => c.col[0] + c.num).join())).size));
 R('Estate 1 has four building outlines: one of 1, two of 3, one of 5', () => eq('1,3,3,5', VB.REGIONS.filter(r => r.col === 'bld').map(r => r.cells.length).sort().join()));
-R('Every estate has 2 to 6 building outlines, of 1 to 8 spaces', () => eq(true, VB.MAPS.every(m => { const b = m.REGIONS.filter(r => r.col === 'bld'); return b.length >= 2 && b.length <= 6 && b.every(r => r.cells.length <= 8); })));
+R('Every estate has 2 to 6 building outlines, of 1 to 8 spaces', () => eq(true, OWN.every(m => { const b = m.REGIONS.filter(r => r.col === 'bld'); return b.length >= 2 && b.length <= 6 && b.every(r => r.cells.length <= 8); })));
 R('The middle space of estate 1 is a keep space with a 6', () => eq('castle/6', C[HOME].col + '/' + C[HOME].num));
 R('First game: everybody plays estate 1 from the middle', () => eq('1.18,1.18,1.18,1.18', VB.newGame({ n: 4, seed: 3 }).P.map(p => p.map + '.' + p.home).join()));
 R('Another estate: I get it with the start keep I chose, the others get different ones', () => { const ok = []; for (let g = 0; g < 30; g++) { const k = VB.MAPS[4].KEEPS[g % 4], G = VB.newGame({ n: 4, seed: g, map: 5, keep: k }); ok.push(G.P[0].map === 5 && G.P[0].home === k && new Set(G.P.map(p => p.map)).size === 4 && G.P.every(p => VB.mapOf(p).CELLS[p.home].col === 'castle' && p.estate[p.home].t === 'castle')); } return eq(true, ok.every(Boolean)); });
