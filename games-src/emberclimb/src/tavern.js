@@ -18,19 +18,24 @@
   function IA(stem, k) { var t = /^(hero|enemy|relic)-/.test(stem) ? 0 : THING[k]; if (!t || !HAVE[t]) { var a = A(stem, ''); if (!a.classList.contains('tva')) a.appendChild(svgIc(k)); return a; } var e = h('div', 'art tva'); e.appendChild(pic(t)); return e; }
   function dieEl(n, cls) { var d = h('span', 'ecdie' + (cls ? ' ' + cls : '')); d.innerHTML = dieSvg(n); return d; }
   function dieSvg(n) { return '<img class="tvp" alt="" draggable="false" src="' + url('die' + n) + '">'; }
-  // before the first screen every picture of the table is loaded and decoded, so nothing pops in later
-  TV.ready = Promise.all(Object.keys(HAVE).filter(function (n) { return wide() ? !/^(tall|leathert)$/.test(n) : !/^(wide\d|leatherw)$/.test(n); }).map(function (n) { var i = new Image(); i.src = url(n); return (i.decode ? i.decode() : Promise.resolve()).catch(function () { }); }));
+  // what the screen shows comes first; then, four at a time, the rest in the order a climb meets it, so nothing pops in later
+  function preload() {
+    var ON = ['^(hide|leather|st-|pawn|slip|slab|parch|tag|plank|art|chalk)', '^(card|scorch|slice|berry|hollow|apple|ember|spent|dish|back|die|pouch|coin)', '^(walnut|flint|acorn|leaf|nail|feather)', '^(cloth|hearth)', '^pot-', '^(?!relic-)', '^relic-'].map(function (r) { return new RegExp(r); }), rank = function (n) { for (var i = 0; i < ON.length; i++) if (ON[i].test(n)) return i; return 9; };
+    var L = Object.keys(HAVE).filter(function (n) { return wide() ? !/^(tall\d|leathert|hearth\d)$/.test(n) : !/^(wide\d|leatherw|hearthw\d)$/.test(n); }).sort(function (a, b) { return rank(a) - rank(b); }), next = function () { var n = L.shift(), i; if (!n) return; i = new Image(); i.onload = i.onerror = next; i.src = url(n); };
+    for (var k = 0; k < 4; k++) next();
+  }
+  addEventListener('load', function () { setTimeout(preload, 50); });
 
   // an event without a painting is told with things that lie about on this table
   var EVT = { 'three-doors': 'st-v st-v st-v', 'golden-idol': 'sun-idol', 'bone-fire': 'ember fishbone ember', 'ash-library': 'relic-thick-book relic-black-book', 'harvest-table': 'apple relic-soup-bone berry', 'wind-wheel': 'relic-ship-wheel die6', 'kind-pilgrim': 'relic-prayer-beads coin', 'bad-water': 'pot-chaos-draught pot-frost-gas pot-rust-oil', 'toll-gate': 'feather coin feather', 'forge-spirit': 'relic-great-hammer ember', 'sudden-fight': 'cellar-bat flint', 'hungry-floor': 'mire-slug coin', 'talking-skull': 'relic-red-skull', 'tooth-puller': 'nail relic-red-scarf', 'cursed-chest': 'relic-black-book relic-candle-stub', 'sphere-room': 'flint pit-champion', 'silent-forge': 'st-m st-r', 'note-in-wall': 'back relic-split-quill', 'hungry-shade': 'ashen-wraith', 'ash-choir': 'relic-tin-flute relic-hand-bell', 'grave-goods': 'coin relic-gold-tooth coin', beggar: 'cup coin', 'white-tomb': 'relic-ash-urn', 'blood-price-door': 'relic-pain-mark berry', falling: 'feather pebble', 'mask-trader': 'relic-red-scarf relic-twin-mirror', 'masked-gang': 'relic-red-scarf tomb-king', 'stone-face': 'sleeper-statue', 'mind-garden': 'lavender leaf mushroom', 'winding-halls': 'relic-star-map relic-blue-candle', 'secret-door': 'relic-dark-key st-v', 'sensory-stone': 'relic-smooth-stone' };
   function still(id) { var L = (EVT[id] || '').split(' ').filter(function (n) { return HAVE[n]; }); return L.length ? h('div', 'still', null, L.map(function (n) { return pic(n); })) : null; }
   // a choice is laid ON the table: the wood itself comes with it, nothing is darkened. Small choices (a row of buttons) lie over the fight
-  function onTable(ov) { if (!ov.classList.contains('ov')) return ov; if (ov.querySelector('.grid,.picks,.items,.rsec')) ov.insertBefore(backdrop(null, 1), ov.firstChild); else ov.classList.add('small'); return ov; }
+  function onTable(ov) { if (!ov.classList.contains('ov')) return ov; if (ov.querySelector('.grid,.picks,.items,.rsec')) ov.insertBefore(backdrop(null, 1), ov.firstChild); else { ov.classList.add('few'); var bx = h('div', 'box'); while (ov.firstChild) bx.appendChild(ov.firstChild); ov.appendChild(bx); } return ov; }
   function backdrop(stem, plain) {   // the table; at the campfire we have turned round to the hearth, at the pedlar's a cloth lies on it
     var b = h('div', 'tvbg'), g = G(), at = UI.mode === 'title' || !g ? 'title' : g.scr, k = (at === 'rest' && !plain && HAVE[wide() ? 'hearthw1' : 'hearth1'] ? wide() ? 'hearthw' : 'hearth' : wide() ? 'wide' : 'tall'); (wide() ? [1, 2, 3, 4] : [1, 2]).forEach(function (i) { b.appendChild(pic(k + i)); });
     if (at === 'shop' && !plain && HAVE.cloth) b.appendChild(pic('cloth', 'cloth')); if (!stem) return b;
     // who stands on the table beside it: the heroes on the left, whom they met on the right; the beaten lie down
-    var me = g ? g.hs.map(function (x) { return x.k; }) : [], foe = [], L = 0, R = 0; if (at === 'title') { if (UI.sub === 'quick') return b; me = ['w', 's', 'a', 'm']; foe = ['gnawer', 'hat-imp', 'gate-colossus']; }
+    var me = g ? g.hs.map(function (x) { return x.k; }) : [], foe = [], L = 0, R = 0; if (at === 'title') { if (UI.sub === 'quick') return b; me = ['w', 's', 'a', 'm']; foe = wide() ? ['gnawer', 'hat-imp', 'gate-colossus'] : []; }
     else if (at === 'reward') { if (!g.rw.treasure) { foe = (UI.lastEn || []).map(function (e) { return e.id; }).slice(0, 3); R = 1; } } else if (at === 'over') { foe = [g.won ? g.boss : g.killer]; R = g.won; L = !g.won; } else if (at === 'shop' || at === 'rest') return b; else if (at === 'event' && g.evn && g.evn.start) foe = [g.boss];
     var crew = function (ids, cls, down) { b.appendChild(h('div', 'tvcrew ' + cls + (down ? ' down' : ''), null, ids.filter(function (i) { return HAVE[i]; }).map(function (i) { return pic(i); }))); }; crew(me, 'l', L); crew(foe, 'r', R); if (at === 'event' && g.evn && g.evn.start) { var bm = D.ENEMIES[g.boss]; b.lastChild.appendChild(h('div', 'tvslab', null, [h('div', 'nm', bm.name), h('b', 'tvhn', 'the boss')])); } return b;
   }
@@ -39,7 +44,7 @@
   var IS = { blk: 'Walnut shell', str: 'Horseshoe nails', weak: 'Wilted leaf', vuln: 'Cracked acorn', poison: 'Mushroom cap', spikes: 'Burr', gold: 'Copper coins', w: 'Red pepper', c: 'Lavender', L: 'Amber', F: 'Clear quartz', D: 'Sloe' };
   function tok(k, n, name, say) {
     var b = h('button', 'tvt k-' + k, null, [pic(THING[k] || k), n == null ? null : num(n)]), P = [{ k: k, s: 'x', say: name + (n == null ? '' : ' ' + n) + ': ' + say }], ttl = IS[k] || name; b.type = 'button'; b.setAttribute('data-k', k); b.setAttribute('aria-label', name + (n == null ? '' : ' ' + n) + ': ' + say); b.tip = { k: k, t: ttl, say: P[0].say };
-    on(b, function () { var en = b.closest('.en'); if (en && G().b && G().b.ph === 'p' && (UI.sel === 's' || (G().b.pk && G().b.pk.k === 'foe') || (UI.sel >= 0 && needTarget()))) return onEnemy(+en.getAttribute('data-w').slice(1)); UI.explain(P, ttl, b); });
+    on(b, function () { var en = b.closest('.en'), me = b.closest('.lh[data-ch]'); if (me) return UI.busy ? 0 : chDo(+me.getAttribute('data-ch')); if (en && G().b && G().b.ph === 'p' && (UI.sel === 's' || (G().b.pk && G().b.pk.k === 'foe') || (UI.sel >= 0 && needTarget()))) return onEnemy(+en.getAttribute('data-w').slice(1)); UI.explain(P, ttl, b); });
     return b;
   }
   function toks(o, hero, cost) {
@@ -47,14 +52,14 @@
     Object.keys(STN).forEach(function (k) { if (o.st[k]) w.appendChild(tok(k, STV(k, o.st[k]), STN[k], STS[k](o.st[k], hero))); });
     if (o.spk) w.appendChild(tok('spikes', o.spk, 'Spikes', 'each attack on it costs you ' + o.spk + ' HP.'));
     if (hero && o.stance !== 'n') w.appendChild(tok(o.stance === 'w' ? 'w' : 'c', null, o.stance === 'w' ? 'Wrath' : 'Calm', o.stance === 'w' ? 'your hits deal 1 more. You take 1 at the end of the turn.' : 'leaving it gives 2 energy.'));
-    if (hero) o.orbs.forEach(function (q) { w.appendChild(tok(q.k, q.k === 'D' ? E.dark(o) : null, ({ L: 'Lightning', F: 'Frost', D: 'Dark' })[q.k], ({ L: '1 damage each turn. Evoked: 2.', F: '1 Block each turn. Evoked: 1.', D: 'waits. Evoked: ' + E.dark(o) + ' damage.' })[q.k])); });
+    if (hero) o.orbs.forEach(function (q, i) { var t = tok(q.k, q.k === 'D' ? E.dark(o) : null, ({ L: 'Lightning', F: 'Frost', D: 'Dark' })[q.k], ({ L: '1 damage each turn. Evoked: 2.', F: '1 Block each turn. Evoked: 1.', D: 'waits. Evoked: ' + E.dark(o) + ' damage.' })[q.k]), pk = G().b && G().b.pk; if (pk && pk.k === 'orb' && G().hs[pk.h] === o && G().b.ph === 'p') { t.classList.add('pick'); t.setAttribute('data-ch', i); t.addEventListener('click', function (e) { e.stopImmediatePropagation(); if (!UI.busy) chDo(i); }, true); } w.appendChild(t); });   // "which orb?": the orb itself is the answer
     if (hero) Object.keys(o.pw).filter(function (k) { return PN[k]; }).forEach(function (k) { w.appendChild(powChip(k)); });
     if (w.children.length > 4) w.classList.add('many'); return w;
   }
   // health: red berries in a row of hollows cut into the wood; an apple is ten berries
   function hpBox(x, hero) {
     var n = Math.max(0, x.hp), b = h('div', 'tvhp'), i; b.setAttribute('aria-label', n + ' of ' + x.mhp + ' HP');
-    if (hero) { b.classList.add('trk'); b.style.setProperty('--m', x.mhp > 12 ? Math.ceil(x.mhp / 2) : x.mhp); for (i = 0; i < x.mhp; i++) b.appendChild(h('i', '', null, [pic('hollow'), i < n ? pic('berry') : null])); }
+    if (hero) { b.classList.add('trk'); if (x.mhp > 12) b.classList.add('two'); b.style.setProperty('--m', x.mhp > 12 ? Math.ceil(x.mhp / 2) : x.mhp); for (i = 0; i < x.mhp; i++) b.appendChild(h('i', '', null, [pic('hollow'), i < n ? pic('berry') : null])); }
     else { b.style.setProperty('--m', Math.floor(n / 10) + n % 10 || 1); for (i = 0; i < Math.floor(n / 10); i++) b.appendChild(h('i', 'ten', null, [pic('apple')])); for (i = 0; i < n % 10; i++) b.appendChild(h('i', '', null, [pic('berry')])); }
     return b;
   }
@@ -62,14 +67,15 @@
 
   function heroCell(g, b, hh, i, PV, FC) {
     var nm = D.H[hh.k].name.split(' ')[0], me = b.cur === i && b.ph === 'p', p = h('div', 'lh' + (me ? ' act' : '') + (b.ph === 'e' && UI.target === i ? ' aimed' : '') + (hh.dead ? ' dead' : '')); p.setAttribute('data-w', 'h' + i); p.setAttribute('role', 'button'); p.setAttribute('aria-label', nm + ', ' + hh.hp + ' HP, ' + hh.blk + ' Block');
-    on(p, function () { if (UI.busy) return; if (b.ph === 'p' && !me && !b.pk && !b.dw && E.performMove({ t: 'swap', h: i })) { UI.sel = -1; render(); return; } tellHero(i); });
+    var ask = b.ph === 'p' && b.pk && b.pk.k === 'hero' && !UI.rolling && E.okPick(i); if (ask) { p.classList.add('glow'); p.setAttribute('data-ch', i); }   // "who gets it?": the figure itself is the answer
+    on(p, function () { if (UI.busy) return; if (ask) return chDo(i); if (b.ph === 'p' && !me && !b.pk && !b.dw && E.performMove({ t: 'swap', h: i })) { UI.sel = -1; render(); return; } tellHero(i); });
     p.appendChild(h('div', 'tvfig', null, [h('i', 'tvring'), A('hero-' + hh.k, '', { noph: 1 })])); p.appendChild(toks(hh, 1, FC && FC.tot[i])); p.appendChild(slab(nm + (hh.done && b.ph === 'p' ? ' ✓' : ''), hh, 1));
     if (FC && !hh.dead && (FC.tot[i] || incoming(g, i))) p.appendChild(h('span', 'linc' + (FC.tot[i] ? ' cut' : ''), FC.tot[i] >= hh.hp ? 'would fall' : FC.tot[i] ? '-' + FC.tot[i] + ' HP' : 'safe'));   // what the end of this turn costs, all foes together
     if (PV && (PV.blk[i] > 0 || PV.heal[i] > 0)) p.appendChild(h('div', 'w4hb', PV.blk[i] > 0 ? '+' + PV.blk[i] + ' block' : '+' + PV.heal[i] + ' HP')); return p;
   }
   function foeCell(g, b, e, i, tgt, PV, cur, FC) {
     var d = D.ENEMIES[e.id], x = h('div', 'en' + (e.dead ? ' dead' : '') + (tgt && !e.dead ? ' glow' : '') + (d.boss ? ' boss' : '')); x.setAttribute('data-w', 'e' + i);
-    x.appendChild(h('div', 'tvfig', null, [h('i', 'tvring'), A('enemy-' + e.id, '', { noph: 1, cls: 'pic' })])); if (!e.dead) { var ib = intentBox(e), L = FC && e.intent && e.intent.atk && FC.by[i]; if (L) { var who = L.map(function (n, k) { return n ? (g.hs.length > 1 && (L.filter(Boolean).length > 1 || g.hs[k].row !== e.row) ? D.H[g.hs[k].k].name.split(' ')[0] + ' ' : '') + '-' + n + ' HP' : ''; }).filter(Boolean); ib.appendChild(h('span', 'ip lose' + (who.length ? '' : ' ok'), who.length ? (g.hs.length > 1 ? '' : 'you ') + who.join(', ') : 'Block holds')); } x.appendChild(ib); } x.appendChild(toks(e)); x.appendChild(slab(d.name, e));
+    x.appendChild(h('div', 'tvfig', null, [h('i', 'tvring'), A('enemy-' + e.id, '', { noph: 1, cls: 'pic' })])); if (!e.dead) { var ib = intentBox(e), L = FC && e.intent && e.intent.atk && FC.by[i]; if (L) { var hit = L.filter(Boolean), lo = Math.min.apply(0, hit), hi = Math.max.apply(0, hit), k1 = L.findIndex(Boolean), own = k1 < 0 || g.hs[k1].row === e.row; ib.appendChild(h('span', 'ip lose' + (hit.length ? '' : ' ok'), !hit.length ? 'Block holds' : g.hs.length === 1 ? 'you -' + hi + ' HP' : hit.length > 1 ? (lo === hi ? 'each -' + hi : '-' + lo + ' to -' + hi) + ' HP' : (own ? '' : D.H[g.hs[k1].k].name.split(' ')[0] + ' ') + '-' + hi + ' HP')); } x.appendChild(ib); } x.appendChild(toks(e)); x.appendChild(slab(d.name, e));
     if (b.ph === 'e' && UI.actor === i) x.classList.add('acting'); if (UI.rolling === 2 && e.intent && e.intent.die && !e.dead) x.classList.add('told'); if (!e.dead) on(x, function () { onEnemy(i); });
     var pv = PV && PV.en[i]; if (pv && !e.dead && (pv.dmg > 0 || pv.kill)) x.appendChild(h('div', 'w4pv' + (pv.kill ? ' kill' : ''), null, [h('b', '', (PV.rnd ? '~' : '') + '-' + (pv.kill ? pv.dmg : pv.hpLoss)), h('i', '', pv.kill ? 'kills' : pv.stripped ? pv.stripped + ' block off' : (whyMods(cur, cur.hand[UI.sel], e) || 'HP'))])); return x;
   }
@@ -82,7 +88,8 @@
   function line() { var n = h('div', 'w7now'); n.setAttribute('role', 'status'); n.setAttribute('aria-live', 'polite'); return n; }
 
   function battle() {
-    var g = G(), b = g.b, cur = g.hs[b.pk ? b.pk.h : b.cur >= 0 ? b.cur : 0], st = h('div', 'tv'), W = wide(), my = b.ph === 'p'; hud(); st.id = 'stage'; st.setAttribute('data-board', '1'); st.appendChild(backdrop()); st.appendChild(party(g)); st.appendChild(tag(g)); var nwp = line(); st.appendChild(nwp);
+    var g = G(), b = g.b, cur = g.hs[b.pk ? b.pk.h : b.cur >= 0 ? b.cur : 0], st = h('div', 'tv'), W = wide(), my = b.ph === 'p'; hud(); st.id = 'stage'; st.setAttribute('data-board', '1'); on(st, function () { if (UI.sel !== -1 && !UI.busy) { UI.sel = -1; render(); } });   // a touch on the bare table puts a lifted card back
+    st.appendChild(backdrop()); st.appendChild(party(g)); st.appendChild(tag(g)); var nwp = line(); st.appendChild(nwp);
     if (UI.sel >= 0 && my && !b.pk && !b.dw && g.hs[b.cur] && g.hs[b.cur].hand[UI.sel]) { var kwb = kwBox([g.hs[b.cur].hand[UI.sel]]); if (kwb) st.appendChild(h('div', 'kwf', null, [kwb])); }
     var tgt = my && !b.dw && (b.pk ? b.pk.k === 'foe' : (UI.sel === 's' || UI.sel >= 0) && needTarget()), PV = previewSel(g, b), FC = my && !UI.rolling ? E.previewEnd() : null, many = b.en.length > 3, fk = g.act + ':' + g.floor + ':' + g.at;
     if (!UI.fs || UI.fs.key !== fk) UI.fs = { key: fk, kind: b.kind, hp0: g.hs.reduce(function (a, x) { return a + x.hp; }, 0), mhp: g.hs.reduce(function (a, x) { return a + x.mhp; }, 0), waste: 0, turns: 1, over: 0 }; UI.fs.turns = Math.max(UI.fs.turns, b.turn || 1);
@@ -91,7 +98,7 @@
     var add = function (hc, list, cls) { nr++; rows.appendChild(h('div', 'row f' + list.length + (cls || ''), null, [hc, h('div', 'foes', null, list.map(function (q) { return q[1]; }).concat(list.length ? [] : [h('span', 'clear', 'Row clear')]))])); };
     if (top.length) { nr++; rows.appendChild(h('div', 'row top', null, [h('div', 'foes', null, top.map(function (q) { return q[1]; }))])); }
     g.hs.slice().sort(function (p, q) { return p.row - q.row; }).forEach(function (hh) { add(heroCell(g, b, hh, g.hs.indexOf(hh), PV, FC), foes.filter(function (q) { return top.indexOf(q) < 0 && (solo || q[0].row === hh.row); })); });
-    rows.style.setProperty('--n', nr); rows.classList.add('n' + nr); var mf = Math.max.apply(0, [1].concat([].map.call(rows.querySelectorAll('.foes'), function (n) { return n.children.length; }))); rows.style.setProperty('--f', mf); if (mf > 1) rows.classList.add('f' + Math.min(6, mf)); st.appendChild(rows);
+    rows.style.setProperty('--n', nr); rows.style.setProperty('--k', nr - 1); if (top.length) rows.classList.add('vs'); rows.classList.add('n' + nr); var mf = Math.max.apply(0, [1].concat([].map.call(rows.querySelectorAll('.foes'), function (n) { return n.children.length; }))); rows.style.setProperty('--f', mf); if (mf > 1) rows.classList.add('f' + Math.min(6, mf)); st.appendChild(rows);
 
     // my edge of the table: embers, both piles, the die, the board that ends my turn
     var tray = h('div', 'tray'), emax = Math.max(cur.en, E.maxEn(cur)), k, any = my && cur.hand.some(function (c) { return E.canPlay(cur, c) && (E.cost(cur, c) <= cur.en || E.eff(c).cost === 'X'); }), en = my ? cur.en : 0;
