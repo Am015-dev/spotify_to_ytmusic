@@ -146,7 +146,7 @@ var WHL = (function () {
       ] }
   ];
   function best() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
-  function saveBest(id, n) { var b = best(); if (!(b[id] >= n)) b[id] = n; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { } try { if (window.WHJ && WHJ.sync && !WHL.onDone) WHJ.sync(); } catch (e) { } }
+  function saveBest(id, n) { var b = best(); if (!(b[id] >= n)) b[id] = n; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { } }
   function idx(id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i; return -1; }
   var lesDisp = null, doneT = 0, curO = null;
   // feature reveal: lessons 1-3 use only Animals and Build; Cards opens in lesson 4, Association in 5, Sponsors in 6

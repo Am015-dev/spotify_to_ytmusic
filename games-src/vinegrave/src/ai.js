@@ -13,8 +13,8 @@
     var v = 0; (ops || []).forEach(function (o) {
       if (o.per) v += 1.4 * w[Object.keys(o.g)[0]]; else if (o.g) for (var k in o.g) v += w[k] * o.g[k];
       if (o.p) for (var k2 in o.p) v -= w[k2] * o.p[k2];
-      if (o.pt) v -= 0.8; if (o.d) v += w.draw * o.d; if (o.x) v += w.dread; if (o.u) v += (o.u.length ? opVal(o.u, w) : 0) - 0.8; if (o.tv) v += 0.7 * o.tv.length; if (o.r) v += 2.6; if (o.rd) v += 0.8 * w[Object.keys(o.rd)[0]] * o.rd[Object.keys(o.rd)[0]]; if (o.b) v += 0.55 * Math.min(4, o.o) + (o.top ? 0.3 : 0); if (o.look) v += w.draw * (o.look > 2 ? 1.6 : o.look > 1 ? 1.35 : 1); if (o.peek) v += o.peek === 2 ? 5.6 : 3; if (o.dug) v += 2.4; if (o.res) v += 2.6; if (o.fear) v -= 1.1;
-      if (o.fd) v += 1.2; if (o.mv != null) v += 2 + o.mv * 0.5; if (o.act) v += 3; if (o.beat) v += 2.4; if (o.up) v += 1.2; if (o.rf) v += 0.9; if (o.use) v += o.use === 'g' ? 1.7 : 1.1;
+      if (o.pt) v -= 0.8; if (o.d) v += w.draw * o.d; if (o.x) v += w.dread; if (o.u) v += (o.u.length ? opVal(o.u, w) : 0) - 0.8; if (o.tv) v += 0.7 * o.tv.length; if (o.r) v += 2.6; if (o.rd) v += 0.8 * w[Object.keys(o.rd)[0]] * o.rd[Object.keys(o.rd)[0]]; if (o.b) v += 0.55 * Math.min(4, o.o) + (o.top ? 0.3 : 0) + (o.to ? 0.9 : 0); if (o.end) v -= 0.8; if (o.look) v += w.draw * (o.look > 2 ? 1.6 : o.look > 1 ? 1.35 : 1); if (o.peek) v += o.peek === 2 ? 5.6 : 3; if (o.dug) v += 2.4; if (o.res) v += 2.6; if (o.fear) v -= 1.1;
+      if (o.fd) v += o.tw ? 4.4 : 1.2; if (o.mv != null) v += 2 + o.mv * 0.5; if (o.act) v += o.act > 1 ? 4.6 : o.l ? 3.2 : 2.4; if (o.own) v += 2.8; if (o.go) v += 1 + 0.8 * o.go.length + (o.cp || 0) * 0.6; if (o.bk) v += 1.3; if (o.wild) v += 0.7; if (o.brave) v += 0.6; if (o.cr) v += 3; if (o.off) v += 2.2; if (o.sw) v += 1; if (o.beat) v += 2.4; if (o.up) v += 1.2; if (o.rf) v += 0.9 * o.rf; if (o.use) v += o.use === 'g' ? 1.7 : 1.1;
       if (o.two) v += w.compass + w.tablet; if (o.or) v += Math.max.apply(null, o.or.map(function (x) { return opVal(x, w); })) + 0.15;
     }); return v;
   }
@@ -58,10 +58,10 @@
         if (left.n <= 0 && !(m.t === 'pass' && !seq.length)) return; var key = m.t === 'play' ? 'p' + p.hand[m.i] : m.t === 'idol' ? 'i' + m.sh : JSON.stringify(m); if (key.indexOf('pgrant') === 0) key = 'pgrant'; if (key.indexOf('ptrail') === 0) key = 'ptrail'; if (seen[key]) return; seen[key] = 1;
         if (m.t === 'pass') { m = { t: 'pass', keep: keepOf(p, w, H.rounds - H.round) }; if (seq.length && d < depth) { /* free actions before passing */ } }
         var N = VG.sim(H); left.n--; if (!VG.apply(N, m).ok) return; settle(N, s, w); var q = seq.concat(m);
-        if (m.free) { frees.push({ N: N, q: q, v: value(N, s, w) }); return; }
+        if (m.free && N.phase === 'play' && N.round === H.round && !N.p[s].passed) { frees.push({ N: N, q: q, v: value(N, s, w) }); return; }
         out.push({ m: q[0], v: value(N, s, w), seq: q });
       });
-      if (d > 0) { frees.sort(function (a, b) { return b.v - a.v; }); frees.slice(0, seq.length ? 3 : 6).forEach(function (o) { var k = JSON.stringify(o.N.p[s].res) + o.N.p[s].hand.slice().sort().join() + o.N.p[s].trav.join() + o.N.p[s].helpers.map(function (h) { return +h.used; }).join('') + o.N.p[s].idols.map(function (h) { return +h.used; }).join(''); if (tried[k] || left.n <= 0) return; tried[k] = 1; go(o.N, o.q, d - 1); }); }
+      if (d > 0) { frees.sort(function (a, b) { return b.v - a.v; }); frees.slice(0, seq.length ? 3 : 6).forEach(function (o) { var k = JSON.stringify(o.N.p[s].res) + o.N.p[s].hand.slice().sort().join() + o.N.p[s].trav.join() + +!!o.N.p[s].wild + o.N.p[s].helpers.map(function (h) { return +h.used; }).join('') + o.N.p[s].idols.map(function (h) { return +h.used; }).join(''); if (tried[k] || left.n <= 0) return; tried[k] = 1; go(o.N, o.q, d - 1); }); }
     })(G, [], depth);
     return out.sort(function (a, b) { return b.v - a.v; });
   }
