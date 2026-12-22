@@ -1,5 +1,5 @@
-// ui16 (fixall): keyword tips the first time a word shows up in your hand, and a Glossary section at the top of the Rules window.
-// Presentation only. Seen words are remembered in localStorage (wd-kw-seen).
+// ui16: word tips on a tap (the 1st / 2nd slot, the piles), never by themselves, and a Glossary section at the top of the Rules window.
+// Presentation only.
 (function () {
   var KW = [
     ['Initiative', /^\d+$/, 'The big number on a card. Lowest acts first; your turn uses the number of your first card.', '.cd.wc .in'],
@@ -8,13 +8,10 @@
     ['Hit back', /Hit back/, 'Any foe that attacks this figure from next to it takes this much damage.'],
     ['Shield', /Shield/, 'Lowers the damage of every attack on this figure by this much, until the round ends.'],
     ['lost / played', /lost/, 'Played cards come back when you rest. A card marked lost is gone for the rest of the scenario.'],
-    // anchored anywhere on the screen (5th field 'doc'), shown once the first time the thing appears
-    ['Modifier card', null, 'Every attack flips one card from its 20-card deck: +0, +1, -1, +2, -2, x2 or MISS. It changes the damage, so no hit is certain.', '#modc:not([hidden])', 'doc'],
-    ['Rest', null, 'Instead of 2 cards you may rest: lose 1 played card and get the others back into your hand. Rest when your hand runs low.', '#lrbtn', 'doc']
+    ['Modifier card', null, 'Every attack flips one card from its 20-card deck: +0, +1, -1, +2, -2, x2 or MISS. It changes the damage, so no hit is certain.'],
+    ['Rest', null, 'Instead of 2 cards you may rest: lose 1 played card and get the others back into your hand. Rest when your hand runs low.']
   ];
   window.WD_GLOSSARY = KW;
-  var AUTO = { 'Initiative': 1, 'Modifier card': 1, 'Rest': 1 };   // the rest are glossary-only: they are not about the current step
-  var seen = {}; try { seen = JSON.parse(localStorage.getItem('wd-kw-seen') || '{}'); } catch (e) { }
   var tip = null, tq = 0;
   function close() { if (tip) { tip.remove(); tip = null; } }
   function show(k, el) {
@@ -34,28 +31,15 @@
       var zb = document.querySelector(sel), zr = zb && zb.getBoundingClientRect();
       if (zr && zr.width && !(x + w < zr.left || x > zr.right || y + h < zr.top || y > zr.bottom)) { if (zr.left - w - 6 >= 8) x = zr.left - w - 6; else if (zr.top - h - 6 >= 56) y = zr.top - h - 6; else y = zr.bottom + 6; }
     });
-    var ns = $('nstrip'), nr = ns && ns.getBoundingClientRect(); if (nr && nr.height) { x = innerWidth <= 700 ? 8 : nr.right - w - 8; y = nr.bottom + 4; }   // phones: under the instruction line, where no piece ever stands
+    if (isDesk()) { x = r.left - w - 12; y = r.top; }   // PC: left of the panel, over the table edge
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
     tip.addEventListener('click', close);
     clearTimeout(tq); tq = setTimeout(close, 6000);
   }
-  function picking() { return Object.keys(UI.sel || {}).some(function (id) { return (UI.sel[id] || []).length && !(G.sel && G.sel[id]); }); }
-  function scan() {
-    if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST) || (window.GXST && GXST.active && GXST.active())) return;
-    if (UI.busy || UI.insp || !G.ask || G.ask.h !== 'sel') return;   // only while you choose cards: never over the fight or a decision
-    var tray = $('tray'); if (!tray || !tray.offsetParent) return;
-    for (var i = 0; i < KW.length; i++) {
-      var k = KW[i]; if (!AUTO[k[0]] || seen[k[0]] || picking()) continue;
-      var hit = null;
-      if (k[0] === 'Modifier card') hit = UI.modSeen ? $('nstrip') : null;   // explained at the next calm moment, not over the attack
-      else if (k[3]) { hit = (k[4] === 'doc' ? document : tray).querySelector(k[3]); if (hit && !hit.getClientRects().length) hit = null; }
-      else [].some.call(tray.querySelectorAll('.cd.wc .aw, .cd.wc .tg, .cd.wc .am'), function (e) { var r = e.getBoundingClientRect(); if (k[1].test(e.textContent) && r.right > 0 && r.left < innerWidth) { hit = e; return true; } });
-      if (!hit) continue;
-      seen[k[0]] = 1; try { localStorage.setItem('wd-kw-seen', JSON.stringify(seen)); } catch (e) { }
-      show(k, hit); return;
-    }
-  }
-  var _rd = renderDock; renderDock = function () { _rd(); if (UI.busy || !G || !G.ask || G.ask.h !== 'sel' || picking()) { close(); return; } setTimeout(scan, 900); };   // no tips over a decision prompt
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('#tray .plan .slot, #tray .piles'); if (!s) return;
+    show(KW.filter(function (k) { return k[0] === (s.classList.contains('piles') ? 'lost / played' : 'Initiative'); })[0], s);
+  });
   document.addEventListener('pointerdown', function (e) {
     if (!tip || tip.contains(e.target)) return;
     var r = tip.getBoundingClientRect(), inTip = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;

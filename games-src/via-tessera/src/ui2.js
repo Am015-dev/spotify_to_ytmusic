@@ -30,7 +30,8 @@ function renderPrompt() {
     if (pd.steps <= 0) say('No steps left: build now');
     else if (UI.selCol != null) say('Tap a stop. Green ones let you build');
     else say('Move a cart or ship: ' + word(pd.steps, 'step', 'steps'));
-    acts([{ t: 'Build', glow: pd.steps <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }]);
+    var canB = VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); });   // never offer a build that leads nowhere
+    acts([{ t: canB ? 'Build' : pd.steps <= 0 ? 'End moves' : 'Skip moving', alt: !canB && pd.steps > 0, glow: pd.steps <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }]);
   } else if (h === 'arch-build') {
     var n = VT.validMoves(G).filter(function (m) { return m.t === 'build'; }).length;
     say(n ? 'Tap a glowing city to build' : buildWhy(pi));
@@ -39,7 +40,8 @@ function renderPrompt() {
     var tx = taxSum();
     if (UI.selProv) { var pv = prodPreview(UI.selProv); say(pv); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv; UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { move({ t: 'pcoins' }); } }]); }
     else { say('Tap a region to make it produce. Drag for more'); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { move({ t: 'pcoins' }); } }]); }
-  } else if (h === 'merc') { say('Trade up to 2 kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); if (!UI.sheet && UI._auto !== 'm' + G.turn) { UI._auto = 'm' + G.turn; openTrade(); } }
+  } else if (h === 'merc') { say('Trade up to 2 kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
+    if (!UI.sheet && !(ls && ls.id === 'play') && UI._auto !== 'm' + G.turn) { UI._auto = 'm' + G.turn; openTrade(); } }
   else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn) { UI._auto = 'b' + G.turn; openMarket(true); } }
   else if (h === 'colo') {
     var coins = D.COLONIST_COINS + VT.onBoard(p), can = VT.validMoves(G).some(function (m) { return m.t === 'place'; });
@@ -238,27 +240,37 @@ function runAI() {
   if (!G || G.phase !== 'play') return;
   var pi = VT.sideToAct(G); if (isHuman(pi)) { render(); return; }
   UI.busy = true; UI.cap = G.pl[pi].name + ' is thinking…'; UI._aiCard = null; $('#banner').classList.remove('on'); render();
-  var game = G, start = snap(), list = [];
+  var game = G, start = snap(), list = [], grp = null;   // grp: what the rival did since the last tap
   var end = function () { UI.busy = false; UI.cap = ''; UI._aiCard = null; UI.skipR = false; UI._tapw = false; mark(); };
+  // one line for the whole group, every stop ringed, then the tap
+  var tell = function (p2, f) {
+    var g = grp, n = g.ms.length, res = changes(g.before, g.pi, g.k !== 'mv'), line = g.line;
+    if (g.k === 'mv' && n > 1) line = G.pl[g.pi].name + ' moves carts and ships ' + n + ' times';
+    else if (g.k === 'build' && n > 1) line = G.pl[g.pi].name + ' builds in ' + g.ms.map(function (m) { return VT.CITY[m.c].n; }).join(', ');
+    grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f);
+  };
   var step = function () {
     if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); } return; }
     var p2 = VT.sideToAct(G);
+    if (isHuman(p2) && grp) { tell(p2, step); return; }
     if (isHuman(p2)) { end(); recap(pi, start, list); render(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
     var m = VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
     if (m.t === 'play') { UI._aiCard = G.pl[p2].hand[m.i]; renderRival(); }
     if (!t) { VT.performMove(G, m); render(); save(); wait(20, step); return; }   // "done" steps: nothing changes on the table
+    if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step); return; }   // the choice is made again after the tap
     caption(t); fitPoints(pts); mark(pts);
     if (m.t === 'play') fly('<span class="flycard">' + esc(D.CARDS[UI._aiCard].n) + '</span>', mid('#race [data-pl="' + p2 + '"]'), mid('#rivalcard'));
     wait(STEP.look, function () {
       if (G !== game) return;
       var before = snap(), src = pts[0];
       VT.performMove(G, m);
-      var res = changes(before, p2, m.t === 'build' || m.t === 'trade');
       if (m.t === 'play') list.push(D.CARDS[UI._aiCard].n); else if (m.t === 'build') list.push('house in ' + VT.CITY[m.c].n); else if (m.t === 'buy') list.push('bought ' + D.CARDS[G.pl[p2].hand[G.pl[p2].hand.length - 1]].n); else if (m.t === 'prov') list.push(D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ' produced');
-      UI.cap = t + (res ? ': ' + res : m.t === 'play' ? '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('the rival’s', 'your') : '');
+      if (!grp || grp.k === 'play') grp = { k: m.t, pi: p2, before: before, ms: [], pts: [], line: t };
+      if (m.t === 'play') grp.line = t + '. ' + cardWhat(D.CARDS[UI._aiCard]).replace('the rival’s', 'your');
+      grp.ms.push(m); grp.pts = grp.pts.concat(m.t === 'mv' ? pts.slice(1) : pts);
       render(); mark(pts); showMove(m, p2, before, src); bumpScores(before); warnMarket(); save();
       if (G.phase === 'end') { end(); setTimeout(showResult, UI.fast ? 50 : 1800); return; }
-      afterRead(step);
+      wait(STEP.look, step);
     });
   };
   wait(400, step);
@@ -453,7 +465,7 @@ function hideBubble() { var g = $('#gbub'); g.classList.remove('on'); $('#prompt
 function showBubble(t) {
   var g = $('#gbub'), L = lessonStep(), txt = L ? L[1] : $('#prompt').textContent;
   if (!txt || (!L && (!UI.learn || !UI.hints))) { hideBubble(); return; }
-  g.textContent = txt; if (UI.tipFor && G && G.pend && G.pend.h === UI.tipFor.h) { var sp = document.createElement('div'); sp.className = 'sub'; sp.textContent = UI.tipFor.t; g.appendChild(sp); } var n = $('#note'), ex = n.classList.contains('on') ? [n.getBoundingClientRect()] : [];
+  g.textContent = txt; if (L && !G.pend && UI.sel == null) { var sc = document.createElement('div'); sc.className = 'sub'; sc.textContent = 'Fewer cards in lessons: you have ' + VT.score(G, 0).total + ' points.'; g.appendChild(sc); } if (UI.tipFor && G && G.pend && G.pend.h === UI.tipFor.h) { var sp = document.createElement('div'); sp.className = 'sub'; sp.textContent = UI.tipFor.t; g.appendChild(sp); } var n = $('#note'), ex = n.classList.contains('on') ? [n.getBoundingClientRect()] : [];
   placeBubble(g, t, ex); g.classList.add('on'); $('#prompt').classList.add('sr');
 }
 var noteT = null;

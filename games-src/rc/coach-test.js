@@ -1,7 +1,7 @@
 // Coached first game (flag ?coach=1): plays it with free legal moves through the UI (tap a pawn, tap a glowing place, then the plan helper, Start day, Continue)
 // and asserts the coach explained the rules in time, one bubble at a time, never blocking the board, and a "Things you'll meet later" card at the end.
 //   PLAYWRIGHT_BROWSERS_PATH=... NODE_PATH=../node_modules node coach-test.js [WxH]
-const PW=require('playwright');const fs=require('fs'),path=require('path');
+const PW=require(process.env.PW||'playwright');const fs=require('fs'),path=require('path');
 const MODE=process.argv[3]||'play';const [W,H]=(process.argv[2]||'390x763').split('x').map(Number);
 const html=fs.readFileSync(path.join(__dirname,'shipwreck.html'));const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const br=await PW.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -25,16 +25,16 @@ const html=fs.readFileSync(path.join(__dirname,'shipwreck.html'));const sleep=ms
   console.log(`coach leave ${W}x${H}: ${probs.length?'FAIL '+probs.join('; '):'PASS'}`);await br.close();process.exit(probs.length?1:0)}
  let first=true,maxBub=0,t0=Date.now();
  while(Date.now()-t0<420000){
-   const st=await p.evaluate(()=>({over:!!G.over,st:PHO.st,later:!!document.querySelector('#coachb[data-rule=later]:not([hidden])'),bub:document.querySelectorAll('#coachb:not([hidden])').length,pe:getComputedStyle(document.querySelector('#coachb')||document.body).pointerEvents}));
+   const st=await p.evaluate(()=>({over:!!G.over,st:PHO.st,later:!!document.querySelector('#coachb[data-rule=later]:not([hidden])'),bub:document.querySelectorAll('.coachslot,#coachb:not([hidden])').length,pe:getComputedStyle(document.querySelector('#coachb')||document.body).pointerEvents}));
    maxBub=Math.max(maxBub,st.bub);if(st.later)break;
-   if((st.st==='plan'||st.st==='plan2')&&first){first=false;await tap('#bf .bfpw');await sleep(300);await p.touchscreen.tap(...(await p.evaluate(()=>{const e=document.querySelector('#bfglow>*');if(!e)return [5,5];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})));await sleep(400)}
-   if(st.bub&&!st.later){await sleep(900);await tap('#coachb [data-coach=x]')}   // read it, then dismiss
+   if((st.st==='plan'||st.st==='plan2')&&first){first=false;await tap('#bf .bfpw');await sleep(300);await p.touchscreen.tap(...(await p.evaluate(()=>{const e=document.querySelector('.spot:not(.no) .hit');if(!e)return [5,5];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})));await sleep(400)}
+   if(st.bub&&!st.later){await sleep(900);await tap('.coachslot [data-coach=x]')}   // read it, then dismiss
    if(st.st==='plan'||st.st==='plan2')await sleep(1300);   // a human takes a moment to plan: the coach speaks meanwhile
    let did=false;
    for(const sel of ['.gxh-bub .gxh-ok','#modal button:not([data-a=new]):not([data-a=rules]):not([data-a=cards]):not([data-a=close])','.bf-opts .opt','#bf [data-a=go][data-force]','#bf [data-a=next]','#bf [data-a=suggest]','#bf [data-a=go]']){
      if(sel==='#bf [data-a=suggest]'){const need=await p.evaluate(()=>{try{return (PHO.st==='plan'||PHO.st==='plan2')&&planProblems().length>0}catch(e){return false}});if(!need)continue}
      if(await tap(sel)){did=true;break}}
-   if(!did){const g=await p.evaluate(()=>{const e=document.querySelector('#bfglow>*');if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});if(g)await p.touchscreen.tap(g[0],g[1])}
+   if(!did){const g=await p.evaluate(()=>{const e=document.querySelector('.spot:not(.no) .hit');if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});if(g)await p.touchscreen.tap(g[0],g[1])}
    await sleep(did?700:400)}
  const r=await p.evaluate(()=>({done:COACHX.done(),all:COACHX.rules,over:!!(G&&G.over)}));
  const must=['goal','pawns','prod','night','skill','fog','ready'];for(const m of must)if(!r.done.includes(m))probs.push('rule not explained: '+m);

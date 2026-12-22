@@ -139,7 +139,7 @@ function ringStrip() {
   box.insertBefore(h('span.ntok', { title: 'The spool: only the 3 patches after it are for sale', 'aria-label': 'Spool. The 3 patches after it are for sale' }, h('i')), box.firstChild);
   if (L <= 3) return; /* W767: one 'Up next' chip instead of a scrolling strip of every patch; the full ring lives in the All patches window */
   var nx = h('button.upchip', { type: 'button', 'data-a': 'upnext', 'aria-label': 'Up next: ' + (L - 3) + ' more patches. Open all patches' }, h('span.upl', 'Next'));
-  for (var k = 3; k < Math.min(L, 5); k++) { var pid = G.ring[(G.start + k) % L], bb = bbox(PATCHES[pid].cells); nx.appendChild(patchShape(pid, '', Math.max(5, Math.min(9, Math.floor(40 / bb[0]), Math.floor(30 / bb[1]))))); }
+  for (var k = 3; k < Math.min(L, document.documentElement.classList.contains('lap') ? 9 : 5); k++) { var pid = G.ring[(G.start + k) % L], bb = bbox(PATCHES[pid].cells); nx.appendChild(patchShape(pid, '', Math.max(5, Math.min(9, Math.floor(40 / bb[0]), Math.floor(30 / bb[1]))))); }
   nx.appendChild(h('span.upn', '+' + (L - 3))); box.appendChild(nx);
 }
 document.addEventListener('click', function (e) {
@@ -180,7 +180,7 @@ function t2Steps() {
   var adv = function () { return $('[data-a=adv]'); }, sew = function () { return $('[data-a=sew]'); }, ghost = function () { return $('#ghost'); };
   var advStep = function (id, rule, say, done) { return { id: id, rule: rule, say: say, target: adv, allow: function (a) { return a === 'adv'; }, done: done }; };
   return [
-    { id: 'buy', rule: 'buy', say: 'Fill the 3 gold gaps. Only 3 patches are for sale: tap this.', target: t2Offer(1), allow: function (a, k) { return a === 'offer' && k === 1; }, done: function () { return UI.sel === 1; } },
+    { id: 'buy', rule: 'buy', say: 'Fill the gold gaps. Only 3 patches are for sale: tap this.', target: t2Offer(1), allow: function (a, k) { return a === 'offer' && k === 1; }, done: function () { return UI.sel === 1; } },
     { id: 'rotate', rule: 'rotate', say: 'Turn it to match the top gap. Tap Rotate.', target: function () { return $('[data-a=rot]'); }, allow: function (a) { return a === 'rot'; }, done: function () { return UI.o === T2.o1; } },
     { id: 'place', rule: 'place', say: 'Drag the patch into the gold gap.', target: ghost, gap: 'h1', allow: function (a) { return a === 'rot' || a === 'flip'; }, done: function () { return t2AtGap(T2.h1); } },
     { id: 'pay', rule: 'pay', say: 'Sew it on. You pay its 4 buttons.', target: sew, gap: 'h1', allow: function (a) { return a === 'sew' && t2AtGap(T2.h1); }, done: function () { return G.owned[0].length >= 1; } },

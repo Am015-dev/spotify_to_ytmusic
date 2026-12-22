@@ -16,7 +16,7 @@ async function pxInit() {
     if (/jsdom/i.test(navigator.userAgent || '') || /[?&]px=0/.test(location.search) || typeof LD_ART === 'undefined' || !KIT.ART.emb0) return false;
     if (!window.PIXI) { const src = document.getElementById('pixi-src'); if (!src) return false; const s = document.createElement('script'); s.textContent = src.textContent; document.head.appendChild(s); }
     if (!window.PIXI || !PIXI.Application) return false;
-    const bd = $('#bd'); const cv = document.createElement('canvas'); cv.id = 'pxc'; cv.setAttribute('aria-hidden', 'true'); bd.insertBefore(cv, bd.firstChild);
+    const bd = $('#bd'); const cv = document.createElement('canvas'); cv.id = 'pxc'; cv.setAttribute('aria-hidden', 'true'); bd.insertBefore(cv, $('#tbl').nextSibling);   // over the wood, under everything else
     PX.q = gfxLevel(); PX.res = pxBasePR();
     const want = /[?&]px=canvas/.test(location.search) ? ['canvas'] : ['webgl', 'canvas'];
     let app = null;
@@ -143,23 +143,16 @@ function pxResize(force) {
 }
 function pxRect(el, B) { const r = el.getBoundingClientRect(); return { x: r.left - B.left, y: r.top - B.top, w: r.width, h: r.height }; }
 function pxDrawFelt(R) {
-  const g = PX.mat; g.clear(); if (!R) return;
-  const tp = document.querySelector('#tpad'), TR = tp && !tp.hidden && PX.B ? pxRect(tp, PX.B) : null, padTR = !!(PADIMG && TR && TR.w > 40);   // G4: the pad sits under the trick
-  if (PADIMG && !padTR && R.w <= 760 && R.h <= 520) pxPad(R); else {
-  g.roundRect(R.x + 4, R.y + 2, R.w - 8, R.h - 4, 22).fill({ color: 0x0d3b6e, alpha: .5 });
-  g.roundRect(R.x + 4, R.y + 2, R.w - 8, R.h - 4, 22).stroke({ color: 0x8fcdf5, alpha: .3, width: 2 });
-  }
-  if (padTR) { pxPad({ x: TR.x - 4, y: TR.y - 2, w: TR.w + 8, h: TR.h + 4 }); try { const L = PX.L.felt, mi = L.getChildIndex(PX.mat); if (L.getChildIndex(PX.padS) < mi) L.setChildIndex(PX.padS, mi); } catch (e) { } }
-  else if (!(PADIMG && R.w <= 760 && R.h <= 520) && PX.padS) PX.padS.visible = false;
-  g.roundRect(R.x + 12, R.y + 9, R.w - 24, R.h - 18, 16).stroke({ color: 0xffd873, alpha: .16, width: 1.5 });
-  PX.caus.x = R.x + 4; PX.caus.y = R.y + 2; PX.caus.width = Math.max(1, R.w - 8); PX.caus.height = Math.max(1, R.h - 4);
-  PX.feltR = R;
+  const g = PX.mat; g.clear(); if (!R) return; PX.feltR = R;
+  const tp = document.querySelector('#tpad'), M = tp && !tp.hidden && PX.B ? pxRect(tp, PX.B) : null, on = !!(M && M.w > 40);   // the mat under the places; the wood itself is #tbl
+  if (PADIMG && on) pxPad(M); else { if (PX.padS) PX.padS.visible = false; if (on) g.roundRect(M.x, M.y, M.w, M.h, 18).fill({ color: 0x0d2c4a }).stroke({ color: 0xc79a4b, width: 4 }); }
+  PX.caus.visible = on; if (on) { PX.caus.x = M.x + 12; PX.caus.y = M.y + 12; PX.caus.width = Math.max(1, M.w - 24); PX.caus.height = Math.max(1, M.h - 24); }
 }
 // the painted trick pad (media/ui-trick-pad-c.webp): nine-sliced on a canvas at the felt's size, shown as a sprite under the felt strokes
 function pxPad(R) {
-  const w = Math.round(R.w - 8), h = Math.round(R.h - 4), key = w + 'x' + h; if (w < 40 || h < 40) return;
+  const w = Math.round(R.w), h = Math.round(R.h), key = w + 'x' + h; if (w < 40 || h < 40) return;
   if (!PX.padS) { PX.padS = new PIXI.Sprite(); PX.L.felt.addChildAt(PX.padS, PX.L.felt.getChildIndex(PX.mat)); }
-  PX.padS.visible = true; PX.padS.x = R.x + 4; PX.padS.y = R.y + 2;
+  PX.padS.visible = true; PX.padS.x = R.x; PX.padS.y = R.y;
   if (PX.padKey === key) return; PX.padKey = key;
   const r = Math.min(2, Math.max(1, PX.res || 1)), c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(h * r); const x = c.getContext('2d'); x.scale(r, r);
   const iw = PADIMG.naturalWidth, ih = PADIMG.naturalHeight, k = Math.min(iw * .16, 56), d = Math.min(24, w / 4, h / 4);   // k source px per corner, drawn d px
@@ -182,7 +175,7 @@ function pxSync() {
     const key = el.dataset.pk, R = pxRect(el, B), id = +el.dataset.id; seen.add(key);
     const isTrick = key[0] === 't', isHand = key[0] === 'h';
     let o = PX.objs.get(key), fresh = false;
-    if (!o && isTrick) { const old = PX.objs.get('h:' + id); if (old && !seen.has('h:' + id)) { PX.objs.delete('h:' + id); old.key = key; old.detached = false; old.c.parent && old.c.parent.removeChild(old.c); PX.L.trick.addChild(old.c); old.layer = 'trick'; PX.objs.set(key, old); o = old; PX.nPlay++; if (ANIM) pxTween(o, { x: R.x, y: R.y, w: R.w, a: 1 }, 440, 'out'); } }
+    if (!o && isTrick) { const old = PX.objs.get('h:' + id); if (old && !seen.has('h:' + id)) { PX.objs.delete('h:' + id); old.key = key; old.detached = false; old.c.parent && old.c.parent.removeChild(old.c); PX.L.trick.addChild(old.c); old.layer = 'trick'; PX.objs.set(key, old); o = old; PX.nPlay++; if (ANIM) pxTween(o, { x: R.x, y: R.y, w: R.w, a: 1 }, 480, 'out'); } }
     if (!o) { o = pxCardObj(key, isTrick ? 'trick' : 'hand'); fresh = true; }
     o.id = id; o.sel = el.classList.contains('sel'); o.dim = el.classList.contains('dim'); o.pk = el.classList.contains('pk'); o.pinged = el.classList.contains('pinged'); o.gw = el.classList.contains('glow');
     o.tx = R.x; o.ty = R.y; o.tw = R.w; o.seatOf = +(el.dataset.seat || -1); o.drone = el.classList.contains('dc');
@@ -190,7 +183,7 @@ function pxSync() {
     if (fresh) {
       if (isTrick) {
         const sr = o.seatOf >= 0 ? pxSeatRect(o.seatOf, B) : null;
-        if (sr && ANIM) { o.x = sr.x + sr.w / 2 - R.w * .25; o.y = sr.y + sr.h / 2 - R.w * .35; o.w = R.w * .5; o.a = .95; PX.nPlay++; pxTween(o, { x: R.x, y: R.y, w: R.w, a: 1 }, 300, 'out'); }   // R5: the card is visible all the way from the seat (was a 0-alpha fade that read as a pop) else { o.x = R.x; o.y = R.y; o.w = R.w; }
+        if (sr && ANIM) { o.x = sr.x + sr.w / 2 - R.w * .25; o.y = sr.y + sr.h / 2 - R.w * .35; o.w = R.w * .5; o.a = .95; PX.nPlay++; pxTween(o, { x: R.x, y: R.y, w: R.w, a: 1 }, 500, 'out'); }   // R5: the card is visible all the way from the seat (was a 0-alpha fade that read as a pop) else { o.x = R.x; o.y = R.y; o.w = R.w; }
       } else if (ANIM && ent === 'deal' && !o.drone) { o.x = PX.w / 2 - R.w / 2; o.y = -R.w * 1.6; o.w = R.w * .7; o.delay = now + hi * 32; o.rot = -.4 + hi * .06; o.flip = 1; o.flipUntil = now + 1100 + hi * 40; }
       else { o.x = R.x; o.y = R.y; o.w = R.w; }
     }

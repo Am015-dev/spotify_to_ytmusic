@@ -1,6 +1,6 @@
 // Lesson pointers: every step of every lesson must ring a REAL target on screen that MATCHES the instruction, with the coach bubble
 // beside it (owner 19 Dec: "tap the size 2 pen" glowed on another tile; the pointer vanished on the rival's turn). Plays each lesson in
-// real time (rival turns included) tapping only the ringed target (or Next on a read-only step; never the rival-turn label).
+// real time (rival turns included) tapping only the ringed target (or Next on a read-only step; the rival's card gets the tap it asks for: 'Tap to go on').
 // FAIL when: the ringed element does not match the words (size N, the action named, a space for "space", the track for "track", the
 // card / choice named); nothing is pointed at for more than 1.2 s and no "<rival>'s turn" label shows; the target is off screen or
 // covered (elementFromPoint); the bubble covers it or stands > 30 px away; more than one sentence; a step never advances; a lesson
@@ -88,7 +88,8 @@ const TITLE = () => {
       for (let k = 0; k < 140; k++) {
         const m = await p.evaluate(MEAS);
         if (m.end) { ended = true; break; }
-        if (m.miss) { if (m.ok) missT = 0; else if ((missT += 300) > 1200) { errs.push('step ' + m.step + ': nothing pointed at and no rival-turn label for > 1.2 s'); S.gaps++; missT = -1e9; } await p.waitForTimeout(300); continue; }
+        if (m.miss) { if (m.ok) { missT = 0; await p.evaluate(() => { const e = document.querySelector('#wht-turnpill'); if (e && WHP.state().aiTap) e.click(); }); }   // the rival's step waits for a tap (playbook 4.5)
+          else if ((missT += 300) > 1200) { errs.push('step ' + m.step + ': nothing pointed at and no rival-turn label for > 1.2 s'); S.gaps++; missT = -1e9; } await p.waitForTimeout(300); continue; }
         missT = 0; S.steps++; S.minFont = Math.min(S.minFont, m.minFont);
         if (!m.bad.some(b => /^MISMATCH/.test(b))) S.match++;
         if (m.bad.some(b => /covered/.test(b))) S.covered++;

@@ -25,7 +25,7 @@ function tutBegin(){try{GX.close()}catch(e){}try{closeMenu()}catch(e){}
   try{newGame({scen:'marooned',chars:['carpenter','cook'],humans:[true,true],mode:'solo',friday:true,dog:false,items:0,diff:'easy',noIntro:true,tutorial:true})}finally{DEFSEED=keep}
   UI.reportMark=G.logN;V3.layout=null;for(const k in V3.tiles){V3.scene&&V3.scene.remove(V3.tiles[k].g)}V3.tiles={};refresh()}
 // leave the staged game: nothing of it is saved, and the board goes quiet behind the menu
-function tutLeave(){clearTimeout(BF.autoT);BF.autoT=null;try{BF.cardClear()}catch(e){}try{GXH.hide()}catch(e){}
+function tutLeave(){try{BF.cardClear()}catch(e){}try{GXH.hide()}catch(e){}
   if(TUT_KEEP.auto!=null)UI.auto=TUT_KEEP.auto;if(TUT_KEEP.ghost!=null)BF.ghostDone=TUT_KEEP.ghost;TUT_KEEP.auto=TUT_KEEP.ghost=null;
   try{PHO.closePop(true)}catch(e){}
   G=null;UI.beats.length=0;UI.shown=-1;UI.sel=null;UI.tileSel=null;V3.layout=null;for(const k in V3.tiles){V3.scene&&V3.scene.remove(V3.tiles[k].g)}V3.tiles={};try{render()}catch(e){console.error(e)}}
@@ -42,10 +42,11 @@ const ccard=k=>{try{return CARD[k].n}catch(e){return 'the card'}};
 const cwx=()=>{try{return (viewState()||G).lastWx||{}}catch(e){return {}}};
 // kind: 'rule' (first time it matters), 'move' (a good or poor choice, one line why), 'rival' (what the island just did to us)
 const COACH_RULES=[
- {id:'goal',when:()=>!!G&&G.round===1,say:"Our ship is gone. Build a fire and stack 15 wood by day 12. A ship will see it."},
- {id:'pick',when:()=>cplan()&&G.round===1&&!!COACH.done.goal,say:"Pick a pawn, then a glowing place. The lightbulb shows a good plan."},
- {id:'pawns',when:()=>cplan()&&G.round===1&&G.plan.acts.some(a=>a.pw.length),say:"Each pawn does one job. I cook and heal, the Carpenter builds, Friday helps."},
- {id:'dice',when:()=>cplan()&&!!G.plan.acts.find(a=>a.pw.length===1&&actNeed(a).roll),say:"One pawn alone rolls dice and can fail or get hurt. A second pawn makes it sure."},
+ {id:'goal',when:()=>!!G&&G.round===1,say:"You win if everyone lives and a ship sees us: make fire and pile 15 wood by day 12."},
+ {id:'pick',when:()=>cplan()&&G.round===1&&!!COACH.done.goal,say:"Tap a place to put the Carpenter there. The first ring shows the odds of one pawn."},
+ {id:'pawns',when:()=>cplan()&&G.round===1&&G.plan.acts.some(a=>a.pw.length),say:"Now the next pawn. Each does one job. I cook and heal, the Carpenter builds, Friday helps."},
+ {id:'dice',when:()=>cplan()&&!!G.plan.acts.find(a=>a.pw.length===1&&actNeed(a).roll),say:"One pawn rolls dice: it can fail or get hurt. Put a second one there to be sure."},
+ {id:'tonight',when:()=>cplan()&&G.round===1&&!!COACH.done.dice&&!hasShelter(),say:"Tap these cards to stop tonight's harm"},
  {id:'sure',kind:'move',when:()=>cplan()&&!!G.plan.acts.find(a=>a.pw.length>=2),say:"Good move: two pawns, no dice. A sure thing."},
  {id:'explore',when:()=>cplan()&&!!cact('explore'),say:"Exploring finds new land; we can gather there from tomorrow."},
  {id:'build',when:()=>cplan()&&!!cact('build'),say:"Building costs wood. A shelter costs 2 wood and ends night wounds."},
@@ -62,7 +63,7 @@ const COACH_RULES=[
  {id:'fight',when:()=>{const b=cbeat();return b&&(b.kind==='fight'||b.kind==='adventure'||b.kind==='mystery')},say:"Adventures, mysteries and beasts are risky: weapons and dice decide."},
  {id:'weather',kind:'rival',when:()=>{const b=cbeat();return b&&b.kind==='weather'},say:()=>{const w=cwx(),n=(w.rain||0)+(w.snow||0);return (n?'The weather brings '+n+' cloud'+(n>1?'s':'')+'. ':'The sky is calm. ')+'Clouds above our roof (level '+G.camp.roof+') ruin 1 food and 1 wood each.'}},
  {id:'night',when:()=>{const b=cbeat();return b&&b.kind==='night'},say:"Night: everyone eats 1 food (or takes 2 wounds). No shelter means a wound each."},
- {id:'wounds',when:()=>{const b=cbeat();return b&&b.kind==='daysum'},say:"Each wound costs a life ♥. Resting heals one. Build a shelter soon."},
+ {id:'wounds',when:()=>{const b=cbeat();return b&&b.kind==='daysum'},say:()=>'Each wound costs a life ♥. Resting heals one.'+(hasShelter()?'':' Build a shelter soon.')},
  {id:'skill',when:()=>cplan()&&G.round>=2&&G.chars.some(c=>!c.npc&&c.det>=2),say:"We have determination . Open the Camp tab and use a skill: once per round, and it can turn a bad roll."},
  {id:'fog',when:()=>cplan()&&G.map.some(m=>m.fog),say:"Fog hides a place: work there needs one more pawn, and a fogged camp makes nothing."}
 ];
@@ -75,10 +76,16 @@ const TUT_KEY='gxt-'+TUT_GAME;
 const coachMark=p=>{try{const o=JSON.parse(localStorage.getItem(TUT_KEY)||'{}');Object.assign(o,p);localStorage.setItem(TUT_KEY,JSON.stringify(o))}catch(e){}};
 function coachEl(){let e=document.getElementById('coachb');if(!e){e=document.createElement('div');e.id='coachb';e.className='coachb';e.setAttribute('role','status');document.body.appendChild(e);
   e.addEventListener('click',ev=>{const b=ev.target.closest('[data-coach]');if(!b)return;const k=b.dataset.coach;if(k==='x')coachHide();else coachFinish(k)})}return e}
-function coachSkipEl(){let e=document.getElementById('coachskip');if(!e){e=document.createElement('button');e.id='coachskip';e.className='coachskip';e.type='button';e.textContent='Skip tutorial';e.setAttribute('aria-label','Skip the tutorial and leave this game');document.body.appendChild(e);
+function coachSkipEl(){let e=document.getElementById('coachskip');if(!e){e=document.createElement('button');e.id='coachskip';e.className='coachskip';e.type='button';e.textContent='Skip tutorial';e.setAttribute('aria-label','Skip the tutorial and leave this game');const h=document.querySelector('.gx-bar h1');if(h)h.after(e);else document.body.appendChild(e);
   e.addEventListener('click',()=>coachFinish('skip'))}return e}
-function coachHide(){const e=document.getElementById('coachb');if(e)e.hidden=true;COACH.cur=null}
-function coachShow(id,say,kind){const e=coachEl();COACH.cur=id;COACH.shownAt=Date.now();e.hidden=false;e.dataset.rule=id;e.dataset.kind=kind||'rule';e.innerHTML='<b class="cn">Cook</b><span class="ct"></span><button type="button" data-coach="x" aria-label="Dismiss">✕</button>';e.querySelector('.ct').textContent=say}
+function coachHide(){const e=document.getElementById('coachb'),was=COACH.cur;if(e)e.hidden=true;COACH.cur=null;if(was&&was!=='later'&&G)try{render()}catch(x){}}
+// the coach speaks in the tray (bf.js coachSlot), above the pawns: never over the island, a place or the status line
+function coachShow(id,say,kind){if(id==='tonight'){BF.say(say);return}   // it points at the row the coach would cover, so it speaks in the status line
+  COACH.cur=id;COACH.say=say;COACH.at=coachAt();COACH.shownAt=Date.now();try{render()}catch(e){}}
+// a tip belongs to one moment: it goes when a pawn is placed or the next step comes
+const coachAt=()=>{try{return PHO.st==='story'?'s'+storyIdx():'p'+G.round+':'+placedIds().size}catch(e){return ''}};
+function coachHtml(){return COACH.cur&&COACH.cur!=='later'&&COACH.at===coachAt()?'<b>Cook</b><span>'+esc(COACH.say)+'</span><button type="button" data-coach="x" aria-label="Dismiss">✕</button>':''}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.coachslot [data-coach=x]'))coachHide()});
 // the end of the coached game: the final scoring walked through rule by rule with the player's real numbers, then what comes later
 function coachFinal(){COACH.finished=true;const over=!!G.over,w=!!(G.over&&G.over.win);const alive=G.chars.filter(c=>!c.npc&&!c.dead).length,tot=G.chars.filter(c=>!c.npc).length;
   const fire=has('fire'),pile=(G.sc&&G.sc.pile)||0;
@@ -101,7 +108,7 @@ function coachTick(){try{
   if(cplan()&&G.round>=2){if(!COACH.forced.fog&&!G.map.some(m=>m.fog)){COACH.forced.fog=1;try{G.map[TUT_FOG].fog=1;refresh()}catch(e){}}
     if(!COACH.forced.det){COACH.forced.det=1;for(const c of G.chars)if(!c.npc)c.det=Math.max(c.det||0,3);try{refresh()}catch(e){}}}
   if(!COACH.done.later&&cplan()&&G.round>=4&&COACH.done.fog&&COACH.done.skill&&COACH.done.ready&&Object.keys(COACH.done).length>=14){COACH.done.later=1;coachFinal();return}
-  if(COACH.cur&&Date.now()-COACH.shownAt>9000)coachHide();
+  if(COACH.cur&&(Date.now()-COACH.shownAt>9000||COACH.at!==coachAt()))coachHide();
   if(COACH.cur)return;
   for(const r of COACH_RULES){if(COACH.done[r.id])continue;let ok=false;try{ok=!!r.when()}catch(e){}if(ok){COACH.done[r.id]=1;let t=r.say;try{if(typeof t==='function')t=t()}catch(e){t=''}if(t){coachShow(r.id,t,r.kind);return}}}
  }catch(e){console.error(e)}}

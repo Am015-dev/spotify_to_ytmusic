@@ -129,7 +129,7 @@ function hlpSuggest(){try{const ph=hlpPhase();if(!ph||!G)return null;const bf=ty
     const why=hcap(advice().say,15)||'This spot is a good start.';return {why,target:el}}
   if(ph==='planShip'){const el=()=>hv('.bfring.need');if(!el())return null;return {why:'Tap your ship, then choose where it flies.',target:el}}
   if(ph==='planMove'){const sh=ship((bf&&BF.sel)||UI.sel);if(!sh||!sh.alive||sh.side!==planSide())return null;const sg=suggestDial(sh);if(sg==null||sg<0)return null;
-    const why=whyDial(sh,sg);if(!why)return null;const el=()=>hv(bf?'.bfm.sug':'.mv.sugg');if(!el())return null;return {why,target:el}}
+    const why=whyDial(sh,sg);if(!why)return null;const el=()=>hv(bf?(BF.dlist&&hv('#bfdial .dface')?`#bfdial .ditem[data-k="${BF.dlist.findIndex(o=>o.i===sg)}"]`:'.bfm.sug'):'.mv.sugg');if(!el())return null;return {why,target:el}}
   if(ph==='planFly'){const el=()=>hv('[data-bf=fly],[data-a=lock]');if(!el())return null;return {why:'Every ship has a move. Tap Fly.',target:el}}
   if(ph==='action'&&s){const rec=recAct(s);if(!rec)return null;const sel=bf?`.bfact[data-bfa="${rec}"]`:`[data-act=action][data-a2="${rec}"]`;const el=()=>hv(sel);if(!el())return null;
     const mi=inArcOf(s),th=arcsOnMe(s);let why;

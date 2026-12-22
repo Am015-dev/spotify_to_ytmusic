@@ -392,21 +392,26 @@ html.ph-p #dkCard .gx-drawer-head{margin-bottom:4px}
 /* phone landscape: names stay on two lines so no card grows past the bottom edge */
 html.rd.ph-l .mine .hand>.card .cn{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important;max-height:2.2em!important;font-size:13px!important}
 
-/* 2-row overlap fan (short phones, 5-8 cards): row 2 covers the lower 40% of row 1, so both rows sit above the bar */
-html.rd.ph .mine .hand.rdfan2{max-height:none!important;overflow:visible!important;row-gap:0!important}
-html.rd.ph .mine .hand.rdfan2>.card{margin-bottom:var(--rdvov,-36px)!important}
-
 /* phone landscape, hand wider than one row: one fanned row above the bottom edge; tap lifts the whole card */
 html.rd.ph .mine .hand.rdfan{flex-wrap:nowrap!important;gap:0!important;max-height:none!important;overflow:visible!important}
 html.rd.ph .mine .hand.rdfan>.card+.card{margin-left:var(--rdhov,-20px)!important}
 html.rd.ph .mine .hand.rdfan>.card:not(:last-child) :is(.gold,.aw){display:none!important}
 
-/* 9-12 cards, short portrait phone: two rows that also overlap sideways; the first card of row 2 starts flush */
-html.rd.ph .mine .hand.rdfan2x{column-gap:0!important}
-html.rd.ph .mine .hand.rdfan2x>.card+.card{margin-left:var(--rdhov,-10px)!important}
-html.rd.ph .mine .hand.rdfan2x>.card.rdr2{margin-left:0!important}
-html.rd.ph .mine .hand.rdfan2x>.card .cn{font-size:13px!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important;max-height:2.2em!important}
 /* story map (owner "unreadable"): wider path, 100px rows, labels 15px, sheet floats clear of the viewport edge */
 @media (min-width:1000px) and (orientation:landscape){html.rd .gxc-path{max-width:min(1000px,70vw)!important}html.rd .gxc-map-on .gxc-screen{max-width:min(1100px,78vw)!important}html.rd .gxc-lab{font-size:16px!important;max-width:240px!important}html.rd .gxc-act b{font-size:17px!important}html.rd .gxc-act small{font-size:15px!important}}
 html.rd.ph .gxc-sheet{bottom:0!important;max-height:92%!important}
 html.rd .gxc-act{margin-top:0!important}
+
+/* the hand can be read where it lies: one sideways row on a portrait phone, bigger cards on a big laptop, both with the short rule text */
+html.rd.ph .mine .hand.rdrow{flex-wrap:nowrap!important;justify-content:safe center!important;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;padding:6px 4px 4px!important;align-items:stretch!important;scrollbar-width:none}
+html.rd.ph .mine .hand.rdrow>.card{touch-action:pan-x!important;translate:0 0!important}
+html.rd.ph .mine .hand.rdrow>.card .cn{font-size:16px!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important}
+html.rd .mine .hand.rdtxt{max-height:none!important}
+html.rd .mine .hand.rdtxt>.card{grid-template-rows:auto minmax(56px,1fr) auto!important}
+html.rd .mine .hand.rdtxt>.card:not(.carry) .cx{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3!important;overflow:hidden!important;font-size:14px!important;line-height:1.15!important;max-height:none!important;padding:3px 4px!important;background:#e6d6b0!important}
+html.rd:not(.ph) .mine .hand.rdtxt>.card .cx{font-size:16px!important}html.rd:not(.ph) .mine .hand.rdtxt>.card .cn{font-size:18px!important}
+/* an item you could only carry says why before you spend it; a card without a use now is quieter than the glowing ones */
+html.rd .mine .hand>.card .why{display:block;font:700 14px/1.15 "Alegreya Sans",var(--hand);color:#fff;background:#6a1a10;border-radius:4px;padding:3px 4px;text-align:center}
+html.rd:not(.ph) .mine .hand>.card .why{font-size:16px}
+html.rd:not(.bf-wait):not(.bf-holding) .mine .hand>.card:not(.play):not(.sel):not(.sug){box-shadow:none!important;filter:saturate(.4) brightness(.78)}
+html.rd:not(.bf-wait):not(.bf-holding) .mine .hand>.card.carry{filter:saturate(.6) brightness(.9)}
