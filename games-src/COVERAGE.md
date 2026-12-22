@@ -221,7 +221,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
 | vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
-| via-tessera | Two northern maps | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
+| via-tessera | Two northern maps | 5 of 5 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Salt and forum | 12 of 12 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Two western maps | 0 of 5 | 0 of 5 | 0 | 0 | 10 | 0 | not started |
 | via-tessera | Eight more forum tiles | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |

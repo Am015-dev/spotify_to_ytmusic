@@ -29,6 +29,7 @@ const path = require('path'), { chromium } = require('playwright'), out = proces
         else if (m.t === 'mdone') await btn('^(Build|End moves|Skip moving)'); else if (m.t === 'build' && !m.by) { if (pic) await sh('build'); await mapTap(`.city[data-c="${m.c}"] .hit`); }
         else if (m.t === 'build') { await pg.evaluate(x => move(x), m); }
         else if (m.t === 'prov') { for (let k = 0; k < 3 && (await pg.evaluate(() => UI.selProv)) !== m.p; k++) { await mapTap(`.prov[data-p="${m.p}"] .hit`); await pg.waitForTimeout(60); } await btn('^Produce'); if (+s.spots.split(':')[1] > 1) { if (pic) await sh('bonus'); await tap(`#sheet [data-mi="${s.spots.split(':')[0]}"]`); } }
+        else if (m.t === 'fort') { if (pic) await sh('fort'); await mapTap(`.city[data-c="${m.c}"] .hit`); }
         else if (m.t === 'pcoins') await btn('^Taxes'); else if (m.t === 'ccoins') await btn('coins$');
         else if (m.t === 'trade') { if (!sheet) await btn('^Trade'); if (pic) await sh('trade'); for (const [g, n] of m.ops) for (let k = 0; k < Math.abs(n); k++) await tap(`#sheet .step[data-g="${g}"][data-d="${n > 0 ? 1 : -1}"]`); await tap('#tgo'); }
         else if (m.t === 'buy') { if (!sheet) await btn('^Market'); if (m.cons) await tap('#mcens'); if (pic) await sh('market'); await tap(`#sheet .cd[data-s="${m.s}"]`); }

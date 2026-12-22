@@ -86,6 +86,7 @@
   // how promising the cities around my colonists are (unbuilt by me, good value, cheap)
   function spotValue(G, pi) {
     var v = 0; VT.nearCities(G, pi).forEach(function (cid) { var c = G.city[cid]; if (c.h.indexOf(pi) < 0) v += 0.35 + PRICE[c.g] * 0.06 - c.h.length * 0.2; });
+    if (G.fort) G.pl[pi].cols.forEach(function (c) { if (c.t === 'L' && c.at && c.at.r != null) [VT.ROUTE[c.at.r].a, VT.ROUTE[c.at.r].b].forEach(function (id) { if (G.fort[id]) v += 0.3; }); });   // a marker to fetch with the next Herald
     return v;
   }
 
