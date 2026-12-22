@@ -2,6 +2,7 @@
    fields = open regions, race = colours, goals = my lore tiles, wishes = tiles a rival would take after me, stakes = the sentence of the turn. */
 (function (V) {
   V.colWord = function (c) { return V.COLNAME[c].toLowerCase(); };
+  V.colN = function (c, n) { return V.colWord(c) + (c === 'know' ? n === 1 ? ' tile' : ' tiles' : n === 1 ? '' : 's'); };   /* 1 mine, 2 mines, 2 lore tiles */
   /* every region that still has empty spaces: what is missing, what closing it brings now and next season */
   V.fields = function (G, s) {
     var p = G.P[s], ph = Math.min(4, G.phase);
@@ -51,15 +52,15 @@
   V.stakes = function (G, s) {
     var L = [], p = G.P[s], add = function (k, t) { L.push({ k: k, t: t }); }, last = G.nRounds || 5, F = V.openFields(G, s);
     if (G.phase === G.nPhases - 1 && G.round >= last - 1) add('last', 'Last round. Silver, crates and workers count now.');
-    F.filter(function (f) { return f.left.length === 1; }).slice(0, 2).forEach(function (f) { add('one' + f.id, 'One more ' + V.colWord(f.col) + ' closes a field for ' + pts(f.now) + '.'); });
+    F.filter(function (f) { return f.left.length === 1; }).slice(0, 2).forEach(function (f) { add('one' + f.id, 'One more ' + V.colN(f.col, 1) + ' closes a field for ' + pts(f.now) + '.'); });
     if (G.phase < G.nPhases - 1 && G.round >= last - 2) add('season', 'Closing a field pays ' + V.PHASE_BONUS[G.phase] + ' extra, next season ' + V.PHASE_BONUS[G.phase + 1] + '.');
     V.race(G, s).forEach(function (r) {
-      if (!r.prize || r.done || !r.rival) return; var a = r.total - r.me, b = r.total - r.rival.n, w = V.colWord(r.col);
-      if (b > 0 && b <= 2 && a > 0) add('race' + r.col, G.seats[r.rival.s].name + ' needs ' + b + ' more ' + w + ' for the colour bonus.');
-      else if (a > 0 && a <= 2) add('race' + r.col, 'You need ' + a + ' more ' + w + ' for the colour bonus.');
+      if (!r.prize || r.done || !r.rival) return; var a = r.total - r.me, b = r.total - r.rival.n;
+      if (b > 0 && b <= 2 && a > 0) add('race' + r.col, G.seats[r.rival.s].name + ' needs ' + b + ' more ' + V.colN(r.col, b) + ' for the colour bonus.');
+      else if (a > 0 && a <= 2) add('race' + r.col, 'You need ' + a + ' more ' + V.colN(r.col, a) + ' for the colour bonus.');
     });
     V.goodsTypes(p).forEach(function (g) { if (p.goods[g] >= 2) add('sell' + g, 'A ' + g + ' sells your ' + p.goods[g] + ' ' + V.GOODS[g] + ' for ' + pts(V.saleVP(G, p, p.goods[g])) + '.'); });
-    F.filter(function (f) { return f.left.length === 2; }).slice(0, 2).forEach(function (f) { add('two' + f.id, 'Two more ' + V.colWord(f.col) + ' tiles close a field for ' + pts(f.now) + '.'); });
+    F.filter(function (f) { return f.left.length === 2; }).slice(0, 2).forEach(function (f) { add('two' + f.id, 'Two more ' + V.colN(f.col, 2) + ' close a field for ' + pts(f.now) + '.'); });
     if (p.store.length >= V.cap(p)) add('full', 'Your storage is full: build before you take.');
     F.filter(function (f) { return f.left.length > 2 && f.have; }).slice(0, 1).forEach(function (f) { add('big' + f.id, 'The big ' + V.colWord(f.col) + ' field pays ' + f.now + ', ' + f.left.length + ' tiles missing.'); });
     F.filter(function (f) { return f.left.length > 2 && !f.have; }).slice(0, 1).forEach(function (f) { add('new' + f.id, 'Next to you: a ' + V.colWord(f.col) + ' field of ' + f.size + ' for ' + pts(f.now) + '.'); });

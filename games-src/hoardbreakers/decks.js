@@ -1,0 +1,4 @@
+// Is one hand much stronger than another? Two heroes, normal; each card of a hero in and out. node decks.js <hero> [games]
+const E = require('./src/engine.js'), D = require('./src/data.js'), A = require('./src/ai.js'), id = process.argv[2] || 'fighter', N = +process.argv[3] || 700, o = id === 'cleric' ? 'fighter' : 'cleric', W = {}; let w = 0, r = 12345; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+for (let s = 1; s <= N; s++) { const deck = E.randomDeck(id, rnd), G = E.newGame({ seed: s, heroes: [{ id, deck }, { id: o }] }); let i = 0; while (!G.over && i++ < 3000) E.apply(G, A.think(G).m); const x = G.over && G.over.win ? 1 : 0; w += x; deck.forEach(c => { W[c] = W[c] || [0, 0]; W[c][0] += x; W[c][1]++; }); }
+console.log(id, 'all hands', Math.round(100 * w / N) + '%  ', D.HEROES[id].all.map(c => c + ' ' + Math.round(100 * W[c][0] / W[c][1])).join(', '));
