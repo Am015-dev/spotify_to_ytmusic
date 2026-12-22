@@ -15,7 +15,7 @@
   "sim": {
    "init": "({G:PP.newGame({seats:seed%2?[{name:'R',kind:'ai',lvl:level},{name:'Me',kind:'human'}]:[{name:'Me',kind:'human'},{name:'R',kind:'ai',lvl:level}],seed:seed}),me:seed%2})",
    "mine": "PP.sideToAct(S.G)===S.me",
-   "legal": "return PP.validMoves(S.G,S.me)",
+   "legal": "return PP.validMoves(S.G,S.me).map(function(x){if(!x.any)return x;var k=Math.floor(Math.random()*6),mix=function(a){return a.map(function(v){return [Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})};return {t:'keep',birds:mix([0,1,2,3,4]).slice(0,k),food:mix(PP.FOODS).slice(0,5-k),bonus:Math.random()<.5?0:1}})",
    "rival": "PPAI.choose(S.G,1-S.me,level)",
    "hint": "PPAI.hint(S.G,S.me)",
    "apply": "PP.performMove(S.G,m,PP.sideToAct(S.G))",
@@ -25,22 +25,155 @@
   "can": "#mat .mhd",
   "popline": "p",
   "skip": "^(cancel|back|read|undo|a plan)",
-  "pri": ".pri,.primary,#keepgo"
+  "pri": ".pri,.primary,#keepgo",
+  "canIf": "!G.q&&!UI.sel"
  },
  "gloamwar": {
   "play": "Play the full war (you are the Empire, rival on Easy)",
   "start": [
    "#fullB"
   ],
-  "line": "#t2say",
-  "lit": ".tgt,.can,#dyn .lit,.nm.lit",
-  "can": "#t2tray .t2d[data-i]:not(.used)",
+  "line": "#t2bt .bline,#t2say",
+  "lit": ".tgt,.can",
+  "can": "#t2tray .t2d[data-i]:not(.used),.trf",
   "go": "#twActs .twr,#dkPop button,#t2bt .bbt,#t2bag,#t2roll,#t2cup",
   "pri": ".phdo,.gold,.pri",
   "pop": "#t2zoom",
-  "skip": "^(menu|hint|rules|the war)",
-  "mine": "G&&T2.myTurn()&&!T2.auto()&&!DIR.busy()||DIR.waiting",
+  "skip": "^(menu|hint|rules|the war|set it aside)",
+  "mine": "G&&T2.myTurn()&&!T2.auto()&&!DIR.busy()||DIR.waiting&&!DIR.auto(DIR.waiting)",
   "move": "[G.turn,(G.log||[]).length]",
-  "over": "!!G.win"
+  "over": "!!G.win",
+  "sim": {
+   "init": "AI.s=seed;return {G:newGame({seed:seed}),me:'D'}",
+   "mine": "sideToAct(S.G)===S.me",
+   "legal": "validMoves(S.G)",
+   "rival": "AI.move(S.G,level)",
+   "hint": "AI.move(S.G,'expert')",
+   "apply": "performMove(S.G,m);S.G.ev=[];return 0",
+   "over": "!!S.G.win||S.G.turn>40",
+   "won": "!!S.G.win&&S.G.win.side===S.me"
+  },
+  "litjs": "T2.myTurn()&&!DIR.busy()?Object.keys(T2.tg&&T2.tg.r||{}).map(function(r){return [].slice.call(document.querySelectorAll('[data-tap=\"r:'+r+'\"]')).pop()}):[]"
+ },
+ "sunglaze": {
+  "start": [],
+  "sim": {
+   "init": "UI.sim=1;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:[level,level],ex:UI.setup.ex});return {}",
+   "mine": "sideToAct()===0",
+   "legal": "validMoves(0)",
+   "rival": "aiMove(sideToAct())",
+   "hint": "var a=adviceFor(0);return a&&a.m||hlpFallback(P(0))",
+   "apply": "performMove(m,sideToAct())",
+   "over": "!!G.over",
+   "won": "P(0).score>P(1).score"
+  }
+ },
+ "sands-of-qamar": {
+  "start": [],
+  "sim": {
+   "init": "UI.sim=1;AIPLAN=null;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:['hard',level],mode:'x'});return {}",
+   "mine": "sideToAct()===0",
+   "legal": "validMoves(0)",
+   "rival": "aiMove(sideToAct())",
+   "hint": "aiMove(0)",
+   "apply": "var r=performMove(m,sideToAct());if(m.act==='start'&&G.cur===0&&!AIPLAN)AIPLAN=null;return r",
+   "over": "!!G.over",
+   "won": "!!G.over&&G.over.win.length===1&&G.over.win[0]===0"
+  }
+ },
+ "rampart-and-vine": {
+  "start": [],
+  "sim": {
+   "init": "UI.sim=1;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:[level,level],draw:true,ex:setupOpts().ex});return {}",
+   "mine": "sideToAct()===0",
+   "legal": "validMoves(0)",
+   "rival": "aiMove(sideToAct())",
+   "hint": "G.step==='place'?aiPlan(0,'normal').place:bestFigNow(0,'normal')",
+   "apply": "performMove(m,sideToAct())",
+   "over": "!!G.over",
+   "won": "!!G.over&&G.over.win.length===1&&G.over.win[0]===0"
+  }
+ },
+ "short-fuse": {
+  "start": [],
+  "sim": {
+   "init": "setSeed(seed);newGame({np:3,mission:1,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});return {}",
+   "mine": "sideToAct()===0",
+   "legal": "validMoves(0)",
+   "rival": "aiStep()",
+   "hint": "aiStep()",
+   "apply": "return m.m?performMove(m.m,m.seat):performMove(m,0)",
+   "over": "!!G.over",
+   "won": "!!G.over.win",
+   "note": "The crew wins or loses together. The two computer mates play on the level, my seat plays at random or as the advisor."
+  }
+ },
+ "meadowfold": {
+  "start": [],
+  "sim": {
+   "init": "E.newGame({np:2,seats:[{human:true},{ai:level}]});return {}",
+   "mine": "G.cur===0",
+   "legal": "E.moves()",
+   "rival": "AI.plan(level)",
+   "hint": "AI.plan('hard')",
+   "apply": "[].concat(m).forEach(function(x){if(!G.over)E.apply(x)});return 0",
+   "over": "!!G.over",
+   "won": "var s=G.result.scores;return s[0].total>s[1].total"
+  }
+ },
+ "onyx-atelier": {
+  "start": [],
+  "sim": {
+   "init": "return {G:OA_TEST.E.newGame(seed,seed%2)}",
+   "mine": "S.G.turn===0",
+   "legal": "OA_TEST.E.validMoves(S.G)",
+   "rival": "OA_TEST.AI.pick(S.G,level)",
+   "hint": "OA_TEST.AI.hint(S.G)",
+   "apply": "[].concat(m).forEach(function(x){if(!S.G.over)OA_TEST.E.performMove(S.G,x)});return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.over.winner===0"
+  }
+ },
+ "stitchwise": {
+  "start": [],
+  "sim": {
+   "init": "return {G:swNew({seed:seed,first:seed%2})}",
+   "mine": "swWho(S.G)===0",
+   "legal": "var o=[];swMoves(S.G).forEach(function(m){if(m.t!=='buy'){o.push(m);return}swPlacements(S.G.board[0],PATCHES[m.pid]).forEach(function(p){o.push({t:'buy',k:m.k,pid:m.pid,o:p[0],x:p[1],y:p[2]})})});return o",
+   "rival": "aiMove(S.G,level)",
+   "hint": "aiMove(S.G,'hard')",
+   "apply": "swApply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "swWinner(S.G)===0"
+  }
+ },
+ "emberclimb": {
+  "start": [],
+  "sim": {
+   "init": "EC.E.newGame({heroes:['w'],acts:3,bless:1,gentle:level==='easy'?1:0,seed:seed});return {G:EC.E.G()}",
+   "mine": "!(S.G.b&&S.G.b.ph==='e')",
+   "legal": "EC.E.validMoves()",
+   "rival": "'settle'",
+   "hint": "EC.E.aiMove(Math.random)",
+   "apply": "if(m==='settle'){EC.E.settle();return 0}return EC.E.performMove(m)?0:false",
+   "over": "S.G.scr==='over'",
+   "won": "!!S.G.won",
+   "note": "One climber, the whole climb of 3 acts. Normal is the game's 'Real rules', Easy its 'Easy'."
+  }
+ },
+ "crown-city-smash": {
+  "start": [],
+  "sim": {
+   "setup": "window.__Q=[];window.setTimeout=function(f){__Q.push(f);return 0};window.clearTimeout=function(){};window.setInterval=function(){return 0};schedule=function(){};aiWait=function(){return false};render=function(){};try{ANIM=0;AIDELAY=0}catch(e){}",
+   "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {}",
+   "mine": "!__Q.length&&(UI.choice?UI.choice.who===0:!!cur().human)",
+   "legal": "if(UI.choice)return UI.choice.options.map(function(o){return {opt:o.k}});var p=cur();if(G.phase==='roll'){var R=function(){return {roll:G.dice.map(function(){return Math.random()<.5})}};return G.rolls>0?[{done:1},R(),R()]:[{done:1}]}var L=[{end:1}];G.market.forEach(function(id,k){if(canBuy(p,k))L.push({buy:k})});return L",
+   "rival": "'step'",
+   "hint": "if(UI.choice){var o=UI.choice.options;return {opt:(o.find(function(x){return x.rec||/Recommended/.test(x.d||'')})||o[0]).k}}var p=cur();if(G.phase==='roll'){if(G.rolls>0){var m=suggestMask(p);if(!m.every(Boolean))return {roll:m}}return {done:1}}var k=suggestCard(p);return k>=0&&canBuy(p,k)?{buy:k}:{end:1}",
+   "apply": "if(m==='step'){if(__Q.length){__Q.shift()();return 0}if(UI.choice){var c=UI.choice;UI.choice=null;var o=c.options,k=c.ai?c.ai():o[0].k;if(!o.some(function(x){return x.k===k}))k=o[0].k;c.cb(k);return 0}UI.busy=false;UI.pending=false;aiStep();return 0}UI.busy=false;UI.pending=false;if(m.opt!==undefined){var d=UI.choice;UI.choice=null;d.cb(m.opt)}else if(m.roll){G.dice.forEach(function(x,k){x.d=0;x.k=!!m.roll[k]});if(G.dice.every(function(x){return x.k}))resolve();else doReroll('roll')}else if(m.done)resolve();else if(m.buy!==undefined)buy(m.buy);else endTurn();return 0",
+   "over": "!!G.winner",
+   "won": "G.winner==='P1'",
+   "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
+  }
  }
 }

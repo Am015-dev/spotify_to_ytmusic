@@ -1,0 +1,37 @@
+{
+ "slug": "gloamwar",
+ "commit": "c0d48a6b4",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 969,
+   "far": 41,
+   "worst": 1881,
+   "jumps": 66,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 178,
+   "far": 7,
+   "worst": 611,
+   "jumps": 61,
+   "scrolled": 2
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 39
+ },
+ "emptyTouch": 15.7,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 55,
+  "empty": 4,
+  "decisions": 4770
+ }
+}
