@@ -109,3 +109,13 @@ table.stats tr.win{background:var(--yellow);color:#1a1320}
   .btn{min-height:40px}
 }
 #dock .dk-p{font-size:.8rem;font-weight:800;line-height:1.2}
+
+/* the extras of the box on the start card (ui.js extrasLine) */
+.xts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.6rem 0 .2rem}
+.xts p{grid-column:1/-1;margin:0;font-weight:700}
+.xt{min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 6px;border:2px solid #6b5a86;border-radius:10px;background:#fffdf5;color:#1a1320;text-align:center;line-height:1.1;box-shadow:none}
+.xt b{font-size:14.5px;letter-spacing:-.02em;white-space:nowrap}.xt small{font-size:14px;color:#4a3d55}
+.xt.on{background:#17653a;border-color:#ffd23f;color:#fff}.xt.on small{color:#fff}.xt.on b::before{content:'✓ '}
+html:not(.ph) .xts p{font-size:19px;color:#f6efff}html:not(.ph) .xt b{font-size:18px}html:not(.ph) .xt small{font-size:16px}
+@media (max-height:1000px){html:not(.ph) .xts{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:.3rem 0 0}html:not(.ph) .xt{min-height:44px;padding:2px}html:not(.ph) .xt b{font-size:15px}html:not(.ph) .xt small{font-size:14px}
+html:not(.ph) #modal .dlg.start{padding-top:20px;padding-bottom:14px}html:not(.ph) .dlg.start>.acts .btn:not(.primary){min-height:58px;padding-block:5px}html:not(.ph) .dlg.start>.acts{gap:8px}}

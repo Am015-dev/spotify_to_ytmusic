@@ -1,12 +1,14 @@
 /* ---------- expansion switches and setup: cultists, tower, berserk, menace, costumes, curses ---------- */
+/* c: what the start screen says next to the name; duo is only for two monsters */
 const EXPS=[
- {k:'evo',n:'Evolutions',d:'Each monster has its own 8 evolution cards. Start with one; whenever you resolve three hearts, pick another. Keep them secret and play them when their text allows.'},
- {k:'cult',n:'Cultists',d:'Resolve four of a kind to gain a cultist (one per face). Spend one on your turn for a heart, an energy or an extra reroll.'},
- {k:'tower',n:'The Spire',d:'If you are already in the city, resolve four 1s to climb a level of the Tower. Levels 1 and 2 give hearts and energy each turn. Reaching the top wins at once.'},
- {k:'bers',n:'Rampage',d:'Resolve four claws to go on a rampage and roll the rampage die too. Healing with hearts calms you down.'},
- {k:'wick',n:'Menace gauge',d:'Each three 1s gives 2 menace and each three 2s gives 1 (up to 10). At 3, 6 and 10 take a menace tile.'},
- {k:'cost',n:'Costume Party',d:'Everyone starts in a costume with a power. Smash a monster with 3+ claws to buy its costume off its back.'},
- {k:'curse',n:'Curses',d:'A curse changes the rules for everyone. The Omen Die can swap it, punish you or bless you, and the Brass Beetle protects its holder from some curses.'}];
+ {k:'evo',n:'Secret powers',c:'72 cards',d:'Evolutions: each monster has its own 8 cards. Start with one; whenever you resolve three hearts, pick another. Keep them secret and play them when their text allows.'},
+ {k:'cult',n:'Cultists',c:'tokens',d:'Resolve four of a kind to gain a cultist (one per face). Spend one on your turn for a heart, an energy or an extra reroll.'},
+ {k:'tower',n:'The Spire',c:'3 levels',d:'If you are already in the city, resolve four 1s to climb a level of the Tower. Levels 1 and 2 give hearts and energy each turn. Reaching the top wins at once.'},
+ {k:'bers',n:'Rampage',c:'1 die',d:'Resolve four claws to go on a rampage and roll the rampage die too. Healing with hearts calms you down.'},
+ {k:'wick',n:'Menace gauge',c:'10 tiles',d:'Each three 1s gives 2 menace and each three 2s gives 1 (up to 10). At 3, 6 and 10 take a menace tile.'},
+ {k:'cost',n:'Costume Party',c:'12 cards',d:'Everyone starts in a costume with a power. Smash a monster with 3+ claws to buy its costume off its back.'},
+ {k:'curse',n:'Curses',c:'24 cards',d:'A curse changes the rules for everyone. The Omen Die can swap it, punish you or bless you, and the Brass Beetle protects its holder from some curses.'},
+ {k:'duo',n:'Duel city',c:'energy, no ★',two:true,d:'Only with two monsters: moving into the city gives 1 energy instead of 1 star, and starting your turn there gives 1 energy instead of 2 stars.'}];
 const BFACES=['C2','E2','O','C','C','E'];   /* rampage die: double claw, double energy, ouch (lose 1 heart), claw, claw, energy */
 const FFACES=['FE','FW','FS','FA'];        /* Omen Die: eye, water, snake, ankh */
 function faceOf(d){return d.t==='b'?BFACES[rnd(6)]:d.t==='f'?FFACES[rnd(4)]:FACES[rnd(6)]}
