@@ -150,3 +150,8 @@ The two agree on every line below except dive 3.
 Computer crews (normal), 30 or 40 dives each, no dive stuck: dive 8: 78 % with 4 divers, 98 % with 3; dive 12: 50 % with 4, 70 % with 5 and with 2;
 dive 21: 73 % with 4, 80 % with 5; dive 23: 98 % with 4, 100 % with 2; dive 27: 68 % with 4, 78 % with 3, 83 % with 2.
 Not checked: the wording and numbers of the 96 jobs against printed cards.
+
+## Journey (own additions, 22 Dec)
+* A stop is one logbook dive with a limited number of tries ("air"). The published game counts tries without a limit.
+* Dives 8, 12, 21, 23 and 27 have only a rule in the logbook. In the journey (`mission.plus` in `engine.js`) 3 to 8 points of job cards come on top, and the rule must hold until the last job is done (dive 27: to the last trick).
+* The Descent (above) is no longer offered on the title: one journey per game. Its code and saved dives still work.

@@ -117,3 +117,11 @@ conflicts): run it at merge time.
   to go back; the turn banner waits for a score pop; tutorial shows the second acorn power (Replace animals).
 - Gate: `node g5-check.js` (default Play by touch at 390x844 + 375x667 to the result: min spot/target 47 px, result text 14px / 12.9:1, 0 errors).
 - r2: rules-test "salmon D" case expected a run of 2 to score; the published card D scores only runs of 3+ (1 per salmon + 1 per adjacent other animal). The engine was right; the test is fixed (+2 cases). rules-test green. Left: the ghost tile is still ~54 px.
+
+## 22 Dec, evening: complete box, extras, new laptop table
+- Counts and claims: `coverage.json` (table `../COVERAGE.md`), rule changes and sources: `EXPANSIONS.md`, report: `../REVIEWS/publish/wildmark-complete.md`.
+- Code: `src/engine.js` (limits `G.lim`, extras `G.x`, stages `key` and `row`), `src/cards.js` (cards E F G P in capitals; small f is the Family card), `src/waymarks.js` (tiles, waymark cards, computer's choice),
+  `src/goals.js` (goals, limits, trail), `src/extras.js` (everything of it on screen, rules pages), `src/scenarios.js` (16 to 35 = far scenarios).
+- Without extras and limits the game is move for move the same as before (checked: hash over 12 computer games).
+- Tests: `base-box-test.js`, `x-test.js`, `x-play.js [names]` (taps, both sizes), `x-sim.js` (win rates).
+- Open: art for the 18 new animal cards (they show the drawn pattern); the parts that are not public (EXPANSIONS.md).

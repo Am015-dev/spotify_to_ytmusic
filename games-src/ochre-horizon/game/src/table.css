@@ -182,3 +182,8 @@ body.tall .n4 .rm{padding:3px;gap:4px;border-left-width:4px!important}body.tall 
 @media (max-width:1699px){body.wide .many .r1 .cu{font-size:14px}body.wide .n4 .por,body.wide .n4 .who span{display:none}body.wide .many.n4 .rm{gap:5px;padding:6px 5px}body.wide .n4 .who{min-width:0}body.wide .n4 .rs{gap:4px}}
 /* reading windows: 45 to 75 letters a line */
 #win .bd :is(p,li){max-width:29em}
+
+/* the extra boxes: a row for each switch, head start cards */
+.bx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,220,150,.2)}.bx .seg{flex-wrap:nowrap}
+body.tall .bx{flex-wrap:wrap}
+.card.opener,.mini.opener,.mp.opener{--k:#8a55c8}.cost.gift{padding:0;display:grid;place-items:center}.cost.gift .gl{width:1.2em;height:1.2em}

@@ -22,5 +22,7 @@ TB.DATA={
 "LOCIDS":["castle","wilderness","harvest_field","battlefield","shrine","necropolis"],
 "RNAMES":["The North Reach","The Crossroads","The South Weald"]
 };
+TB.DATA.FNAME.bramble='The Bramble';TB.DATA.FSHORT.bramble='Bramble';TB.DATA.FCOLOR.bramble='#6b7f3a';TB.DATA.FBLURB.bramble='It has no court and no heir. It only grows.';
+TB.DATA.TACTICS.bramble=[];TB.DATA.FAVOUR.bramble={nm:'More Thorns',txt:'Start of the Year: the Bramble reveals one more Thorn.',step:'start'};TB.DATA.BASICNAMES.bramble=[];
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
