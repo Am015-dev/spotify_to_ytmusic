@@ -103,7 +103,7 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | Renowned cards, first set | 0 of 12 | 0 of 7 | 0 | 0 | 18 | 1 | not started |
 | hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 78 | 0 | 0 | not started |
 | hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 5 | 1 | not started |
-| hollowbough | The jubilee box | 0 of 46 | 0 of 19 | 0 | 0 | 63 | 2 | not started |
+| hollowbough | The jubilee box | 0 of 49 | 0 of 27 | 0 | 76 | 0 | 0 | not started |
 | hollowbough | The mountain box | 0 of 61 | 0 of 22 | 0 | 83 | 0 | 0 | not started |
 | hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
 | hollowbough | The railway box | 0 of 89 | 0 of 19 | 0 | 0 | 107 | 1 | not started |
@@ -168,7 +168,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Eastern birds, pairs and big table | 13 of 24 | 22 of 23 | 3 | 9 | 0 | 0 | incomplete |
 | perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
-| perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
+| perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Survey Ship | 5 of 20 | 9 of 29 | 0 | 0 | 34 | 1 | incomplete |

@@ -122,6 +122,15 @@ const PAGES = [
     ['note', 'All four skies lie open from the start. The sky of your own season changes your climbs.']] },
   { id: 'ridge2', title: 'The Bell Ridge: its cards, and solo', blocks: HB.RIDGE.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear stacks a cairn on the lowest free ledge.']]), size: CARD },
+  { id: 'fair', title: 'Extra box: The Harvest Fair', blocks: [
+    ['line', 'Switch it on at the title. Four contests stand at the fair, and 10 more cards join the deck.'],
+    ['step', '<b>Enter a card</b>, instead of a worker or a card: give 1 hand card to a contest and take its gift. Twice a season, at most 3 cards at one contest.'],
+    ['line', 'Each contest counts something else: berries in the price, points on a critter, and so on.'],
+    ['step', 'At the end the best total wins 7 points, the second 3. Level totals both take the higher prize.'],
+    ['line', 'Before the first turn everybody keeps 1 of 2 <b>talents</b>. It helps all game long.'],
+    ['note', 'A card that is worth little in your city can still win at the fair.']] },
+  { id: 'fair2', title: 'The Harvest Fair: its cards, and solo', blocks: HB.FAIR.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+    ['line', 'Solo: at each of his Prepares the bear adds 1 to 3 at every contest. He takes prizes like a player.']]), size: CARD },
   { id: 'about', title: 'About this version', blocks: [
     ['line', 'This is the base game with solo play. The extra boxes are our own design and can be mixed as you like.'],
     ['line', 'Names, pictures, texts and the story are ours.'],

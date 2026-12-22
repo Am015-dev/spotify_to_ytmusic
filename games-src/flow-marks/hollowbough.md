@@ -129,56 +129,59 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x6: The jubilee box
 
-36 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 12. Pictures in: 0. Prompt cards: `exp-x6-contest_big_voice`, `exp-x6-contest_bright_ribbon`, `exp-x6-contest_full_basket`, `exp-x6-contest_odd_find`, `exp-x6-contest_pie_table`, `exp-x6-contest_shiny_stone`, `exp-x6-contest_snug_home`, `exp-x6-contest_tall_tower`, `exp-x6-jury_bench`, `exp-x6-pumpkin_boar`, `exp-x6-ribbon_loom`, `exp-x6-toffee_toad`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Jubilee board | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Player boards | 6 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Market board | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Market tokens | 4 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Ribbon prize tiles (1 per game) | 7 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Flower feast basic event (4 pts) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New special events | 9 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | New forest places | 4 |  | missing |
-| **FLOW** | Player power cards | 15 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Any-good tokens | 8 | token picture, 1:1 (Flow 1:1) | missing |
-| no picture | Old schemer marker |  |  | missing |
-| **FLOW** | Extra critter figures (2 new colours, 6 each) | 12 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | Frog ambassadors for the river box | 2 |  | missing |
-| **FLOW** | Ribbon: most green cards: 6 first, 3 second | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Ribbon: most buildings: 6 / 3 | 1 | tile, 1:1 (Flow 1:1) | missing |
-| ? | Ribbon: most critters: 6 / 3 | 1 |  | missing |
-| ? | The other four ribbon categories | 4 |  | not public |
-| **FLOW** | Goods and cards on the 4 market tokens | 4 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Forest place E: activate 2 green cards of yours | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Forest place F: 3 resin | 1 |  | missing |
-| ? | Forest place G: 2 resin or 2 berries | 1 |  | missing |
-| ? | Forest place H: pay the full 3 twigs, gain 3 any goods | 1 |  | missing |
-| **FLOW** | X6 special event 1: needs 4 unique buildings; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 3: needs 5 common buildings; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 4: needs 5 common critters; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 5: needs 4 unique critters; 5 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Axolotl power: one any-good token on each basic place; take it when you visit; each usable once | 1 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Cardinal power: hand limit +2; after any draw you may draw 1 more | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times | 1 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Mouse power: after a basic or forest visit gain 1 good you have none of | 1 |  | missing |
-| **FLOW** | Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble | 1 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Otter power: for buildings resin counts as any good | 1 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good | 1 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck | 1 |  | missing |
-| **FLOW** | Toad power: when playing a green card discard 1 to activate it twice, once per card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Jubilee board |  |  | ours |
+| no picture | Player boards |  |  | ours |
+| no picture | Market board |  |  | ours |
+| no picture | Market tokens |  |  | ours |
+| no picture | Ribbon prize tiles (1 per game) |  |  | ours |
+| no picture | Flower feast basic event (4 pts) |  |  | ours |
+| no picture | New special events |  |  | ours |
+| no picture | New forest places |  |  | ours |
+| no picture | Player power cards |  |  | ours |
+| no picture | Any-good tokens |  |  | ours |
+| no picture | Old schemer marker |  |  | ours |
+| no picture | Extra critter figures (2 new colours, 6 each) |  |  | ours |
+| no picture | Frog ambassadors for the river box |  |  | ours |
+| no picture | Ribbon: most green cards: 6 first, 3 second |  |  | ours |
+| no picture | Ribbon: most buildings: 6 / 3 |  |  | ours |
+| no picture | Ribbon: most critters: 6 / 3 |  |  | ours |
+| no picture | The other four ribbon categories |  |  | ours |
+| no picture | Goods and cards on the 4 market tokens |  |  | ours |
+| no picture | Forest place E: activate 2 green cards of yours |  |  | ours |
+| no picture | Forest place F: 3 resin |  |  | ours |
+| no picture | Forest place G: 2 resin or 2 berries |  |  | ours |
+| no picture | Forest place H: pay the full 3 twigs, gain 3 any goods |  |  | ours |
+| no picture | X6 special event 1: needs 4 unique buildings; 5 pts |  |  | ours |
+| no picture | X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts |  |  | ours |
+| no picture | X6 special event 3: needs 5 common buildings; 5 pts |  |  | ours |
+| no picture | X6 special event 4: needs 5 common critters; 5 pts |  |  | ours |
+| no picture | X6 special event 5: needs 4 unique critters; 5 pts |  |  | ours |
+| no picture | X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts |  |  | ours |
+| no picture | X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts |  |  | ours |
+| no picture | X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts |  |  | ours |
+| no picture | X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts |  |  | ours |
+| no picture | Axolotl power: one any-good token on each basic place; take it when you visit; each usable once |  |  | ours |
+| no picture | Cardinal power: hand limit +2; after any draw you may draw 1 more |  |  | ours |
+| no picture | Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) |  |  | ours |
+| no picture | Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times |  |  | ours |
+| no picture | Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied |  |  | ours |
+| no picture | Mouse power: after a basic or forest visit gain 1 good you have none of |  |  | ours |
+| no picture | Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble |  |  | ours |
+| no picture | Otter power: for buildings resin counts as any good |  |  | ours |
+| no picture | Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 |  |  | ours |
+| no picture | Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score |  |  | ours |
+| no picture | Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo |  |  | ours |
+| no picture | Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good |  |  | ours |
+| no picture | Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck |  |  | ours |
+| no picture | Toad power: when playing a green card discard 1 to activate it twice, once per card |  |  | ours |
+| no picture | Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end |  |  | ours |
+| **FLOW** | Ours: city cards, 4 kinds | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: contests, 4 of 8 in play | 0 | tile, 1:1 (Flow 1:1) | ours |
+| no picture | Ours: talents, keep 1 of 2 |  |  | ours |
 
 ## x7: The mountain box
 

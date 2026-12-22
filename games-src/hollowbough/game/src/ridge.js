@@ -13,6 +13,7 @@ const songPts = (s, k) => { const q = R.songs[k]; if (q.flat) return q.flat; if 
 const goods = n => n + (n === 1 ? ' good' : ' goods');
 
 HB.BOX.ridge = {
+  did: 'climbs the ridge',
   setup() {
     const g0 = gs(), of = h => X.shuffle(R.ledges.map((l, i) => i).filter(i => R.ledges[i].high === h)), lo = of(0), hi = of(1), idx = a => X.shuffle(a.map((_, i) => i));
     Object.assign(S(), { steps: [lo.slice(0, 2), lo.slice(2, 4), hi.slice(0, 2), hi.slice(2, 4)], cairn: R.price.map(() => [-1, -1]), sky: idx(R.skies).slice(0, 4), songs: idx(R.songs).slice(0, g0.np + 2), bells: 0, pl: g0.players.map(() => ({ pos: -1, side: 0, n: 0, songs: [], rang: 0 })) });

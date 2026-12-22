@@ -625,6 +625,7 @@ function pvNeed(cost, res) { const a = []; for (const r of RESK) { const d = (co
 // what a card does, in a line short enough for its face (the whole text is in the big card); the word in front says when it works
 const PV_WHEN = { traveler: 'Once', production: 'Produces', destination: 'Visit', governance: 'Always', prosperity: 'At the end' };
 const PV_DOES = {
+  ribbon_loom: '1 twig, 1 pt with 3 contests', toffee_toad: 'enter a card, gain 1 berry', jury_bench: '1 pt per contest entered', pumpkin_boar: 'draw 1, enter 1 card free',
   rope_bridge: 'climbs cost 1 good less', ledge_porter: 'climb 1 step free', herb_terrace: '1 berry, 2 from step 2 on', weather_hare: '1 good you have none of', bell_foundry: '2 pts per bell rung, up to 4', cairn_marmot: 'stack a cairn, draw 1',
   reedlamp_pier: 'gain 1 lantern', lamplighter_newt: 'sail, then draw 1', skiffwrights_shed: 'sail 3 times a season', towpath_heron: '1 lantern, sail once more', regatta_stand: '1 pt per float part, up to 5', crayfish_cook: '1 lantern: 2 berries, 1 token',
   master_lathwright: '1 pt a resin or pebble, max 6', ballad_finch: 'discard up to 5 cards, 1 pt each', reedpunt_toad: '2 twigs per Allotment', tinder_chipmunk: 'repeat 1 green card',

@@ -472,78 +472,89 @@
 |---|---|---|---|
 | Needs the river box | adds: more keepsakes, forest places and special events join its piles | missing |  |
 
-### The jubilee box (2020, off by default): not started
+### The jubilee box (2020, off by default (The Harvest Fair, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Jubilee board | 1 | 0 | missing | BOOK |
-| Player boards | 6 | 0 | missing | BOOK |
-| Market board | 1 | 0 | missing | BOOK |
-| Market tokens | 4 | 0 | missing | BOOK |
-| Ribbon prize tiles (1 per game) | 7 | 0 | missing | BOOK |
-| Flower feast basic event (4 pts) | 1 | 0 | missing | BOOK |
-| New special events | 9 | 0 | missing | BOOK |
-| New forest places | 4 | 0 | missing | BOOK |
-| Player power cards | 15 | 0 | missing | BOOK |
-| Any-good tokens | 8 | 0 | missing | BOOK |
-| Old schemer marker | 1 | 0 | missing | BOOK |
-| Extra critter figures (2 new colours, 6 each) | 12 | 0 | missing | BOOK |
-| Frog ambassadors for the river box | 2 | 0 | missing | BOOK |
-| Ribbon: most green cards: 6 first, 3 second | 1 | 0 | missing | BOOK |
-| Ribbon: most buildings: 6 / 3 | 1 | 0 | missing | BOOK |
-| Ribbon: most critters: 6 / 3 | 1 | 0 | missing | BOOK |
-| The other four ribbon categories | 4 | 0 | not public: only 3 tiles are pictured in the book | BOOK |
-| Goods and cards on the 4 market tokens | 4 | 0 | not public: pictured too small to read in the book | BOOK |
-| Forest place E: activate 2 green cards of yours | 1 | 0 | missing | LIST |
-| Forest place F: 3 resin | 1 | 0 | missing | LIST |
-| Forest place G: 2 resin or 2 berries | 1 | 0 | missing | BOOK |
-| Forest place H: pay the full 3 twigs, gain 3 any goods | 1 | 0 | missing | BOOK |
-| X6 special event 1: needs 4 unique buildings; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 3: needs 5 common buildings; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 4: needs 5 common critters; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 5: needs 4 unique critters; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | 0 | missing | LIST |
-| Axolotl power: one any-good token on each basic place; take it when you visit; each usable once | 1 | 0 | missing | BOOK |
-| Cardinal power: hand limit +2; after any draw you may draw 1 more | 1 | 0 | missing | BOOK |
-| Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) | 1 | 0 | missing | BOOK |
-| Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times | 1 | 0 | missing | BOOK |
-| Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied | 1 | 0 | missing | BOOK |
-| Mouse power: after a basic or forest visit gain 1 good you have none of | 1 | 0 | missing | BOOK |
-| Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble | 1 | 0 | missing | BOOK |
-| Otter power: for buildings resin counts as any good | 1 | 0 | missing | BOOK |
-| Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 | 1 | 0 | missing | BOOK |
-| Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score | 1 | 0 | missing | BOOK |
-| Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo | 1 | 0 | missing | BOOK |
-| Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good | 1 | 0 | missing | BOOK |
-| Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck | 1 | 0 | missing | BOOK |
-| Toad power: when playing a green card discard 1 to activate it twice, once per card | 1 | 0 | missing | BOOK |
-| Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end | 1 | 0 | missing | BOOK |
+| Jubilee board | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Player boards | 6 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Market board | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Market tokens | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon prize tiles (1 per game) | 7 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Flower feast basic event (4 pts) | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| New special events | 9 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| New forest places | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Player power cards | 15 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Any-good tokens | 8 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Old schemer marker | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Extra critter figures (2 new colours, 6 each) | 12 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Frog ambassadors for the river box | 2 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon: most green cards: 6 first, 3 second | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon: most buildings: 6 / 3 | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon: most critters: 6 / 3 | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| The other four ribbon categories | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Goods and cards on the 4 market tokens | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Forest place E: activate 2 green cards of yours | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| Forest place F: 3 resin | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| Forest place G: 2 resin or 2 berries | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Forest place H: pay the full 3 twigs, gain 3 any goods | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| X6 special event 1: needs 4 unique buildings; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 3: needs 5 common buildings; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 4: needs 5 common critters; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 5: needs 4 unique critters; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| Axolotl power: one any-good token on each basic place; take it when you visit; each usable once | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Cardinal power: hand limit +2; after any draw you may draw 1 more | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Mouse power: after a basic or forest visit gain 1 good you have none of | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Otter power: for buildings resin counts as any good | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Toad power: when playing a green card discard 1 to activate it twice, once per card | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ours: city cards, 4 kinds | 0 | 10 | ours: our own piece | OWN |
+| Ours: contests, 4 of 8 in play | 0 | 8 | ours: our own piece | OWN |
+| Ours: talents, keep 1 of 2 | 0 | 8 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| No modules | adds: choose any modules before setup; usable with the base game or other boxes | missing |  |
-| Great tree stand-up | replaces: flat board may replace it | missing |  |
-| 11 forest places | adds: 4 more may be shuffled in; the twig place needs all 3 twigs | missing |  |
-| 4 special events drawn from 16 | replaces: three options: shuffle all together; 2 new + 2 old; or only the new ones | missing |  |
-| 4 basic events | adds: a fifth: one card of each colour, 4 pts | missing |  |
-| No set awards | adds: draw 1 ribbon tile at setup; at end most cards of the type 6, second 3; ties both get the full value; need at least 1 such card | missing |  |
-| Haven and places only | adds: market: worker spot, one of yours at a time; gain: take a token on the gain side (goods and cards) and move it to the trade side; or trade: pay the goods and discard the cards of a trade-side token for 3 point tokens + 2 any goods, token back to gain; all 4 start on gain | missing |  |
-| 2 to 4 players | adds: 5 and 6 players allowed | missing |  |
-| Spring Prepare gives +1 worker | removes: 5-6 players: no spring worker | missing |  |
-| 4 special events | replaces: 5 players 5 events, 6 players 6 | missing |  |
-| Hand limit 8 | replaces: 5-6 players: 7 | missing |  |
-| Start hands 5/6/7/8 | replaces: 5-6 players: 5,5,6,6,7,7 | missing |  |
-| Hand kept at end | adds: 5-6 players: after passing discard your hand | missing |  |
-| Empty deck: reshuffle discard | adds: 5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded | missing |  |
-| All players alike | adds: player powers: deal 2, keep 1; they add to the rules, are not card-playing abilities | missing |  |
-| Spring Prepare gives +1 worker | removes: with player powers nobody gets it (solo rival still gets all his workers) | missing |  |
-| Solo | exception: no Rat power; rival scores 4 for the flower feast; powers: add at least one hard variant | missing |  |
-| Solo optional variants | adds: purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card | missing |  |
-| Great beasts of the mountain box | combination: player powers do not combine with them | missing |  |
+| No modules | adds: choose any modules before setup; usable with the base game or other boxes | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Great tree stand-up | replaces: flat board may replace it | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 11 forest places | adds: 4 more may be shuffled in; the twig place needs all 3 twigs | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 4 special events drawn from 16 | replaces: three options: shuffle all together; 2 new + 2 old; or only the new ones | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 4 basic events | adds: a fifth: one card of each colour, 4 pts | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| No set awards | adds: draw 1 ribbon tile at setup; at end most cards of the type 6, second 3; ties both get the full value; need at least 1 such card | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Haven and places only | adds: market: worker spot, one of yours at a time; gain: take a token on the gain side (goods and cards) and move it to the trade side; or trade: pay the goods and discard the cards of a trade-side token for 3 point tokens + 2 any goods, token back to gain; all 4 start on gain | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 2 to 4 players | adds: 5 and 6 players allowed | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Spring Prepare gives +1 worker | removes: 5-6 players: no spring worker | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 4 special events | replaces: 5 players 5 events, 6 players 6 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Hand limit 8 | replaces: 5-6 players: 7 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Start hands 5/6/7/8 | replaces: 5-6 players: 5,5,6,6,7,7 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Hand kept at end | adds: 5-6 players: after passing discard your hand | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Empty deck: reshuffle discard | adds: 5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| All players alike | adds: player powers: deal 2, keep 1; they add to the rules, are not card-playing abilities | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Spring Prepare gives +1 worker | removes: with player powers nobody gets it (solo rival still gets all his workers) | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Solo | exception: no Rat power; rival scores 4 for the flower feast; powers: add at least one hard variant | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Solo optional variants | adds: purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Great beasts of the mountain box | combination: player powers do not combine with them | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Ours: set-up: 4 contests, everybody keeps 1 of 2 talents |  | ours: our own rule | fair-test.js: off by default; on |
+| Ours: entering 1 hand card is a turn: its worth counts, the gift comes at once |  | ours: our own rule | fair-test.js: entering is a turn |
+| Ours: a card that counts nothing cannot be entered |  | ours: our own rule | fair-test.js: a card that counts nothing |
+| Ours: two entries a season, at most 3 cards at one contest |  | ours: our own rule | fair-test.js: two entries a season |
+| Ours: best total 7 points, second 3, level totals share the higher prize |  | ours: our own rule | fair-test.js: prizes |
+| Ours: each talent does what it says |  | ours: our own rule | fair-test.js: Forager; Tinkerer; Show-off; Early Riser; Old Favourite; Collector; Crowd Pleaser |
+| Ours: solo rival adds 1 to 3 at every contest at each Prepare and takes prizes |  | ours: our own rule | fair-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | fair-test.js: 9 computer games with all boxes |
 
 ### The mountain box (2020, off by default (The Bell Ridge, our own design in its place)): not started
 
