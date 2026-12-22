@@ -11,7 +11,7 @@ Things and rules: how many are in with the published number and function. A box 
 | sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
 | sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
 | sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
-| emberclimb | The base game | 41 of 58 | 75 of 131 | 48 | 4 | 21 | 0 | incomplete |
+| emberclimb | The base game | 43 of 58 | 76 of 131 | 45 | 4 | 21 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 27 of 31 | 1 | 3 | 0 | 1 | incomplete |
@@ -235,8 +235,8 @@ Things and rules: how many are in with the published number and function. A box 
 | Gilded Tokens in the reward decks (2 per hero) | 8 | 8 | in: test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
 | Curse cards | 17 | 17 | in: test: rules-test.js "cards in the box" | BOOK |
 | Colourless cards | 22 | 22 | in: 17 uncommon, 5 rare; test: rules-test.js "cards in the box" | BOOK |
-| Status cards (two-sided: burn or slime) | 36 | 0 | part: the effects exist, but the game makes them without a supply limit; no test of the number | BOOK |
-| Daze cards | 10 | 0 | part: effect exists, no supply limit of 10; no test | BOOK |
+| Status cards (two-sided: burn or slime) | 36 | 36 | in: test: rules-test.js "10 Daze and 36 Status cards in the box" | BOOK |
+| Daze cards | 10 | 10 | in: test: rules-test.js "10 Daze and 36 Status cards in the box" | BOOK |
 | First-encounter cards | 4 | 4 | in: test: rules-test.js "encounter, elite and boss decks" | BOOK |
 | Encounter cards, acts 1/2/3 | 34 | 34 | in: 12/12/10; test: rules-test.js "encounter, elite and boss decks" | BOOK |
 | Encounter cards added by ascension | 9 | 9 | in: 3/3/3; test: rules-test.js "encounter, elite and boss decks" | BOOK |
@@ -334,7 +334,7 @@ Things and rules: how many are in with the published number and function. A box 
 | A shiv gained with none left may be used at once or skipped |  | part: not checked by this count; no test |  |
 | Miracles: max 5, +1 energy any time, may pass 6 if spent at once; one from the starting ability |  | in | rules-test.js "one Miracle at the start; a Miracle may pass the 6 energy" |
 | Stances: start neutral; leaving calm +2 energy; wrath +1 per hit and 1 damage at turn end; no re-entry |  | in | rules-test.js "Wrath +1 per hit and 1 damage at the end of the turn (Block helps); Calm gives 2 energy" |
-| Tokens gained from another hero follow that hero's rules; their limit is shared by all players |  | part: poison limit is shared and tested; shiv and miracle limits are per hero |  |
+| Tokens gained from another hero follow that hero's rules; their limit is shared by all players |  | in | rules-test.js "Shivs and Miracles are one supply for the table" |
 | Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk |  | missing: no such relic |  |
 | Golden ticket of another hero draws from that hero's rare deck |  | part: tickets use the deck they lie in; no test with another hero |  |
 | Transforming a colourless or foreign card gives a card from your own reward deck |  | part: built in the transform rule; only own cards tested ("transform: a card leaves, the top reward card comes; not for Curses") |  |
