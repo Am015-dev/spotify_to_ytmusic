@@ -78,8 +78,8 @@ owner picks which incoming goods to take until the storehouse is full; the rest 
 - Tie: the player holding the Grand Governor wins, else the tied player it would reach next (it goes round to the right).
 
 ## Deviations and unknowns (tell the orchestrator)
-- **Small map lines**: read from a small rulebook picture and photos taken at an angle. Every line was seen, two of them (Lucena-Napora: left out;
-  Verana-Akeila road: in) are the least certain. Names and shapes are ours.
+- **Small map lines**: read from a small rulebook picture and photos taken at an angle, not from a flat scan. Least certain: the road Verana-Akeila
+  (we have it) and a road Lucena-Napora (we saw none, so there is none). Names and shapes are ours.
 - **City token mix per letter**: A, B and C read from a photo of a full game on the small map (all 25 tokens face up, bonus markers agree):
   A = 2 brick, 2 grain, 1 tool, 1 wine, 1 cloth; B = 2/2/2/1/1; C = 3/2/2/2/1. D = one of each [unverified: no photo found].
 - **Coin side of the bonus markers**: grain 2, tools 2, cloth 1 read from photo pairs of the same region before and after it produced, and from
@@ -90,3 +90,12 @@ owner picks which incoming goods to take until the storehouse is full; the rest 
 ## Simplified on purpose
 Nothing in the rules. Phone fit is solved with zoom, pan, a camera that frames your legal targets, bottom sheets for the market and the trade,
 and a horizontally scrolling hand.
+
+## Simulation (22 Dec 2026, computer against computer)
+632 games without random play: none stuck, no broken rule. Rounds / average points: 2 players small map 30 / 118; 3 players 27 / 101; 4 players
+25 / 92; 5 players 23 / 83. 9 of 10 games end with the last market card, the others with the 15th house. Every kind in decks III to V was played.
+- Random play against Normal: 0 of 63. Easy against Normal: 14 of 54.
+- Plans (two Normal players, each leaning on its own sources): regions and houses v makers 25-19, regions v ships 19-15, makers v ships 20-35;
+  average points at most 4 apart.
+- Open: with 2 players the start player wins about 6 of 10 (85 of 139, Normal). It is the published rule, so nothing was changed.
+- Open: Hard is no stronger than Normal (21 of 43).
