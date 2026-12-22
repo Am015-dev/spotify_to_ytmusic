@@ -7,7 +7,7 @@ function startGame(mode, o) {
   var names = mode === 'hot' ? ['Red', 'Green'] : ['You', 'Rival'];
   G = VT.newGame({ seed: o.seed, names: names, ai: mode === 'hot' ? [null, null] : [null, UI.lvl], first: o.first != null ? o.first : (o.learn ? 0 : null) });
   if (o.first == null && !o.learn && o.seed == null) { /* random start player */ var f = Math.random() < 0.5 ? 0 : 1; G = VT.newGame({ seed: G.seed, names: names, ai: G.pl.map(function (p) { return p.ai; }), first: f }); }
-  UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null;
+  UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.cap = ''; UI._aiCard = null; UI._warn = ''; UI._warned = null; _wait = null; $('#banner').classList.remove('on'); hideNote(); UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null;
   $('#start').hidden = true; $('#result').hidden = true; $('#drawer').hidden = true; closeSheet();
   buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); save();
   if (UI.learn) { tip('Goal: most points at the end', '#race'); setTimeout(function () { if (G && G.turn < 3) banner('Tap a score to see the points', '#race'); }, 5200); }
@@ -46,7 +46,7 @@ function showResult() {
   if (!G) return;
   var sc = G.pl.map(function (p, i) { return VT.score(G, i); }), w = VT.winner(G), r = $('#result');
   var rows = D.GODS.map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
-  rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts + ' <span class="small pad">(0×0)</span>' : '–') + '</td>'; }).join('') + '</tr>';
+  rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
   rows += '<tr class="tot"><td>Total</td>' + sc.map(function (s) { return '<td>' + s.total + '</td>'; }).join('') + '</tr>';
   var youWin = UI.mode !== 'hot' && w === 0;
   r.innerHTML = '<div class="panel"><h2>' + (UI.mode === 'hot' ? esc(G.pl[w].name) + ' wins!' : youWin ? 'You win!' : 'The rival wins') + '</h2>' +
@@ -64,7 +64,7 @@ function showResult() {
 function drawer(title, html) {
   var d = $('#drawer');
   d.innerHTML = '<div class="panel"><div class="sh-head"><h2>' + esc(title) + '</h2><button type="button" class="x" data-x aria-label="Close">×</button></div>' + html + '</div>';
-  d.hidden = false;
+  d.hidden = false; hideNote();
   d.querySelector('[data-x]').onclick = function () { d.hidden = true; };
   d.onclick = function (e) { if (e.target === d) d.hidden = true; };
 }
@@ -93,23 +93,23 @@ function showPlayer(i) {
 }
 function showLog() { drawer('What happened', '<div class="rules">' + (G ? G.log.slice(-30).reverse().map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') : '') + '</div>'); }
 function showRules() {
-  var G5 = ['brick', 'food', 'tool', 'wine', 'cloth'], gi = function (g) { return '<span class="gi" style="color:' + GOOD_COL[g] + '">' + icon(g) + '</span>'; };
+  var G5 = ['brick', 'food', 'tool', 'wine', 'cloth'], gi = function (g) { return gIcon(g); };
   var role = function (k, txt) { return '<li class="rl"><span class="ri">' + icon(D.ACTS[k].icon) + '</span><span><b>' + D.ACTS[k].n + ':</b> ' + txt + '</span></li>'; };
   var god = function (id, txt) { var g = D.GODS.filter(function (x) { return x.id === id; })[0]; return '<li class="rl"><span class="ri">' + icon(g.icon) + '</span><span><b>' + g.n + ':</b> ' + txt + '</span></li>'; };
   drawer('How to play', '<div class="rules">' +
     '<h3>1. The goal</h3><p>Finish with the most points. You score at the end, and <b>every card you own</b> (in your hand or played) scores for the symbol printed on it. So buy cards that match how you play.</p>' +
     '<h3>2. Your turn</h3><ol><li><b>Play ONE card</b> from your hand.</li><li><b>Do what it says</b> (see the roles below).</li><li>Your played cards pile up face up. Play the <b>Herald</b> to take them all back.</li></ol>' +
     '<h3>3. The roles</h3><ul class="rls">' +
-    role('arch', 'moves your ' + icon('meeple') + ' carts and ' + icon('ship') + ' ships, then you build ' + icon('house') + ' houses next to them.') +
+    role('arch', 'moves your ' + icon('cart') + ' carts and ' + icon('ship') + ' ships, then you build ' + icon('house') + ' houses next to them.') +
     role('pref', 'a region with its good showing makes goods for every house there, and you get 1 extra. Or collect the coins on flipped regions.') +
-    role('merc', 'take 3 ' + icon('coins') + ' (5 if bought), then buy or sell goods, 2 kinds at most.') +
+    role('merc', 'take 3 ' + COIN + ' (5 if bought), then buy or sell goods, 2 kinds at most.') +
     role('sen', 'buy up to 2 cards from the market.') +
     role('cons', 'buy 1 card, but only pay the goods printed on it.') +
     role('dipl', 'do the same as the top card of the rival’s pile.') +
-    role('colo', 'add carts or ships (1 ' + gi('food') + ' + 1 ' + gi('tool') + ' each), or take 5 ' + icon('coins') + ' + 1 per cart or ship on the map.') +
-    role('trib', 'take all your played cards back (+1 ' + icon('coins') + ' per card over 3). You may also buy 1 cart or ship.') +
+    role('colo', 'add carts or ships (1 ' + gi('food') + ' + 1 ' + gi('tool') + ' each), or take 5 ' + COIN + ' + 1 per cart or ship on the map.') +
+    role('trib', 'take all your played cards back (+1 ' + COIN + ' per card over 3). You may also buy 1 cart or ship.') +
     role('spec', 'each of your houses in cities of its good makes 1 of that good.') + '</ul>' +
-    '<h3>4. Goods and coins</h3><p>' + G5.map(gi).join('') + ' brick, grain, tools, wine, cloth. Buy and sell price: 3, 4, 5, 6, 7 ' + icon('coins') + '. Your storehouse has 12 spaces. Each holds 1 good <i>or</i> 1 waiting cart or ship. If more arrives than fits, you choose what to keep.</p>' +
+    '<h3>4. Goods and coins</h3><p>' + G5.map(gi).join('') + ' brick, grain, tools, wine, cloth. Buy and sell price: 3, 4, 5, 6, 7 ' + COIN + '. Your storehouse has 12 spaces. Each holds 1 good <i>or</i> 1 waiting cart or ship. If more arrives than fits, you choose what to keep.</p>' +
     '<h3>5. Moving and building</h3><ol><li>Carts use roads, ships use sea lanes. You get 1 step per cart or ship on the map.</li><li>First step goes onto a line. Each next step goes through a city onto the next line.</li><li>You may pass a busy line, but never end on one.</li><li>Then build in cities at either end of a line you stand on.</li></ol>' +
     '<p>A house costs 1 ' + gi('brick') + ' + 1 of the city’s good (brick cities: just 1 ' + gi('food') + '), plus coins: brick 1, grain 2, tools 3, wine 4, cloth 5, times the houses there after yours. One house per city each. Never in the capital (Caput).</p>' +
     '<h3>6. The market</h3><p>A card costs the goods printed on it plus an extra for its slot: slot 1 none, 2–3 any 1 good, 4–5 1 ' + gi('cloth') + ', 6 any 1 good + 1 ' + gi('cloth') + ', 7 two ' + gi('cloth') + '. Gaps close and the market refills at the end of your turn.</p>' +
@@ -151,12 +151,12 @@ function boot() {
   UI.hints = LS.get('hints') !== '0'; UI.mute = LS.get('mute') === '1'; UI.lvl = LS.get('lvl') || 'normal';
   wireCamera();
   $('#hand').addEventListener('click', onHandTap);
-  $('#menub').onclick = showMenu; $('#helpb').onclick = showRules; $('#plb').onclick = showScoreNow; $('#undob').onclick = doUndo;
+  $('#menub').onclick = showMenu; $('#lesb').onclick = function () { GXST.picker(); }; $('#helpb').onclick = showRules; $('#plb').onclick = showScoreNow; $('#undob').onclick = doUndo;
   $('#mktb').onclick = function () { if (G) openMarket(!!(G.pend && G.pend.h === 'buy' && isHuman(VT.sideToAct(G)))); };
   document.addEventListener('click', function (e) { var st = e.target.closest('[data-pl]'); if (st && G) showPlayer(+st.getAttribute('data-pl')); });
   document.addEventListener('click', function (e) { if (e.target.closest('#pileb') && G) { var pp = G.pl[UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0]; drawer('Played cards', '<p class="small">They come back with the Herald.</p><div class="mrow">' + pp.disc.slice().reverse().map(function (id) { return cardHTML(id, '', 'tabindex="-1" disabled'); }).join('') + '</div>'); } });
-  document.addEventListener('click', function (e) { if (e.target.closest('#storeb') && G) { var p = G.pl[UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0]; banner(VT.used(p) + ' of 12 spaces used'); } });
-  var rl = function () { if (G) fanHand(); if (UI.view && UI.view.w >= VTART.W - 1) homeView(); else if (UI.view) setView(UI.view); placeFinger(); };
+  document.addEventListener('click', function (e) { if (e.target.closest('#storeb') && G) { var p = G.pl[UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0]; var tp = e.target.closest('[data-tip]'); banner(tp ? tp.getAttribute('data-tip') : VT.used(p) + ' of 12 spaces used', tp || '#store'); } });
+  var rl = function () { if (G) fanHand(); homeView(); placeFinger(); };
   window.addEventListener('resize', function () { clearTimeout(UI._rz); UI._rz = setTimeout(rl, 120); });
   window.addEventListener('orientationchange', function () { setTimeout(rl, 250); });
   try { buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); } catch (e) { }   // the mosaic backs every menu, even before a game starts
