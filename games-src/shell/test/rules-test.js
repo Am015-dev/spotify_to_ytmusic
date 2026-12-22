@@ -22,11 +22,11 @@ const LOOK = () => {
 (async () => {
   const br = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}); let fails = 0;
   for (const slug of A[0].split(',')) await Promise.all(Object.keys(SIZES).filter(z => !A.includes('--only') || A[A.indexOf('--only') + 1] === z).map(async size => {
-    const F = [], ctx = await br.newContext(SIZES[size]), p = await ctx.newPage(); p.on('pageerror', e => F.push('error ' + e.message.slice(0, 80)));
+    const F = [], ctx = await br.newContext(SIZES[size]), p = await ctx.newPage(); p.on('pageerror', e => F.push('error ' + (e.stack || e.message).split('\n').slice(0, 3).join(' ').slice(0, 300)));
     await p.goto(await gx.url(slug, { query: '?dev=1', ...(HTML ? { file: HTML } : {}) }), { waitUntil: 'load' }); await p.waitForFunction(() => window.GXDEV_ACT && window.GXR, null, { timeout: 30000 }); await p.waitForTimeout(800);
     await p.evaluate(async () => { try { await GXDEV_ACT('newGame', {}); } catch (e) { } await new Promise(r => setTimeout(r, 700)); try { await GXDEV_ACT('move', { index: 0 }); } catch (e) { } }); await p.waitForTimeout(700);
     await p.addStyleTag({ content: '[id^=gxdev],[class*=gxdev]{display:none!important}' });
-    await p.evaluate(() => { GXR.open(); window.requestAnimationFrame = () => 0; const c = document.createElement('style'); c.textContent = 'canvas,video{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}'; document.head.appendChild(c); });    // the table stands still and hidden from here: software 3D takes minutes
+    await p.evaluate(() => { GXR.open(); window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 300); const c = document.createElement('style'); c.textContent = 'canvas:not(#gxr *),video{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}'; document.head.appendChild(c); });    // the table is hidden and nearly stands still from here: software 3D takes minutes
     const N = await p.evaluate(() => GXR.pages().length), rows = [];
     const tap = s => p.click(s, { timeout: 15000 }).catch(e => F.push('cannot tap ' + s + ': ' + ((e.message.match(/.*intercepts.*|.*not stable.*|.*not visible.*|.*detached.*/) || ['too slow'])[0].trim().slice(0, 160)))), cur = () => p.evaluate(() => document.querySelector('#gxr article h2').textContent);
     for (let i = 0; i < N; i++) {

@@ -48,6 +48,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   G={v:1,seed,rng:seed,np,mission:n,phase:'setup',step:null,turn:0,round:0,cur:-1,actor:-1,captain:0,pos:[],seats:[],st:[],robot:null,pile:[],aside:[],box:[],gone:[],
     dial:0,eq:[],eqPool:[],eqDeck:[],tokSup:clone(INFO_TOKENS),tokBox:{},valid:[],fin:{},validOff:0,ann:[],hist:[],marks:[],ms:{},markers:{},tot:{},clock:0,ag:[],agI:0,q:null,over:null,winText:'',
     log:[],logN:0,uid:0,tfx:{},prompt:null,blockRun:0,stats:{dual:0,dualOk:0,solo:0,miss:0,eqUse:0,turns:0},opts:{turnSec:o.turnSec||12,realtime:!!o.realtime,full:!!o.full},eqOut:[],tokFam:M.tok};
+  if(o.years)G.opts.years=Math.min(99,o.years|0);
   G.captain=o.captain!=null?o.captain:rnd(np);
   for(let i=0;i<np;i++){G.pos.push(i);const h=o.seats?o.seats[i]==='human':(o.mode==='hot'||(o.mode==='solo'&&i===0));
     G.seats.push({i,nm:(o.names&&o.names[i])||SEAT_NAMES[i],human:!!h,lv:(o.lv&&o.lv[i])||o.level||'normal',ch:null,chUsed:0,chDown:0,noItem:0,role:null,con:null,conDown:0,ox:0,cards:[],out:0})}
@@ -376,7 +377,7 @@ function eqMoves(seat){const o=[];if(G.phase!=='turn'||G.q||G.over)return o;
     case 'eq8':for(const v of NUMS)o.push({a:'eq',id,v});break;
     case 'eq9':o.push({a:'eq',id});break;
     case 'eq22':for(const x of ownBlue(seat,true))o.push({a:'eq',id,s:x.s,k:x.k});break;
-    case 'eq1111':for(const si of teamStands(seat))for(const k of targetable(seat,si,{tool:'x'}))for(const d of standsOf(seat))o.push({a:'eq',id,ts:si,tk:k,s:d});break}}
+    case 'eq1111':for(const si of teamStands(seat))for(const k of targetable(seat,si,{tool:'eq1111'}))for(const d of standsOf(seat))o.push({a:'eq',id,ts:si,tk:k,s:d});break}}
   if(itemOK(seat,'sweep'))for(const v of NUMS)o.push({a:'item',k:'sweep',v});
   if(itemOK(seat,'handsets'))for(const x of mine)if(!x.sl.cut)for(const q of G.seats)if(q.i!==seat&&hasWires(q.i))o.push({a:'item',k:'handsets',s:x.s,k2:x.k,to:q.i});
   return o.filter(m=>!legal(m,seat))}

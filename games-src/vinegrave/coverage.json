@@ -131,9 +131,9 @@
      "what": "Temple tiles (2, 6 and 11 points)",
      "published": 24,
      "ours": 24,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "stacks tested (A11); total of 24 = six stacks of up to 4, no test of the total"
+     "note": "test logic-test.js A11, A11b"
     },
     {
      "what": "Camp blocking tiles",
@@ -146,18 +146,18 @@
     {
      "what": "Fear tiles (-2) for an empty Dread deck",
      "published": 10,
-     "ours": null,
-     "state": "part",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK",
-     "note": "unlimited in code; the box has 10, the book calls them a rare reserve (test E9)"
+     "note": "test logic-test.js E9, E9b: 10 in the box, counted by VG.check in every computer game"
     },
     {
      "what": "Rival action tiles (5 camp tiles, 5 pairs calm/bold)",
      "published": 15,
      "ours": 15,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "10 card ids with a bold flag; which tiles rest in round 5, and the discover/guardian details, are partly our reading"
+     "note": "test logic-test.js K2, K4, K6 to K18: 15 tiles with their arrows, read from the printed tiles"
     },
     {
      "what": "Coin, compass, tablet, arrowhead, jewel tokens",
@@ -171,17 +171,17 @@
      "what": "Moon marker",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "round and row behaviour tested (B12-B14); no separate test of the object"
+     "note": "test logic-test.js B12 to B14: it stands between the last item and the first artifact"
     },
     {
      "what": "Start player marker",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "marker passing tested (B6); no test of the object"
+     "note": "test logic-test.js B6, A3b; the 1 beside the player who started the round"
     }
    ],
    "rules": [
@@ -775,10 +775,9 @@
     },
     {
      "rule": "10 tiles a round: 5 that block a place by its goods, 5 that act.",
-     "state": "part",
-     "test": "logic-test.js K2",
-     "source": "BOOK",
-     "note": "tile behaviour partly our reading"
+     "state": "in",
+     "test": "logic-test.js K2, K6 to K18",
+     "source": "BOOK"
     },
     {
      "rule": "It plays one tile after each of your main actions, and all the rest after you pass.",
@@ -787,11 +786,10 @@
      "source": "BOOK"
     },
     {
-     "rule": "Level = how many of its five acting tiles are the bold ones: 0, 2 or 5.",
-     "state": "part",
+     "rule": "Level 0 to 5 = how many of its five acting tiles are the bold ones; the title offers all six.",
+     "state": "in",
      "test": "logic-test.js K4",
-     "source": "BOOK",
-     "note": "the book has bold levels 0 to 5, we offer 0, 2 and 5"
+     "source": "BOOK"
     },
     {
      "rule": "It scores its marker, temple tiles, guardians, cards and idols (a double idol 2), never Dread.",
@@ -891,66 +889,57 @@
     },
     {
      "rule": "Set-up: the start player is chosen by the table (who last travelled somewhere new)",
-     "state": "ours",
-     "note": "the human in seat 1 always starts round 1",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js A3b"
     },
     {
      "rule": "Alone: the decision arrow on the next rival tile picks left or right in every tie",
-     "state": "part",
-     "note": "we draw the side at random",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js K6, K7"
     },
     {
      "rule": "Alone: rival Dig prefers the higher row",
-     "state": "part",
-     "note": "built in rivalTurn; no own test",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js K8"
     },
     {
      "rule": "Alone: rival Discover narrows to one row first (bottom row for deep ruins), then the arrow; level and guardian are shown on the tile; round-5 symbol means no action",
-     "state": "part",
-     "note": "levels and guardian rounds are our schedule",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js K9 to K11"
     },
     {
      "rule": "Alone: rival Research takes the bonus tile and the top helper of the highest stack; past the temple it takes a 6-point tile",
-     "state": "part",
-     "note": "built in rivalTurn; no own test; on the far shore it also takes a waiting lost explorer",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js K14, K15, K16"
     },
     {
      "rule": "Alone: rival Overcome with no guarded ruin of its own researches instead, taking no helper",
-     "state": "part",
-     "note": "built; no own test",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js K13"
     },
     {
      "rule": "Alone: rival buys the lowest value card (calm) or highest (bold)",
-     "state": "part",
-     "note": "built; no own test",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js K17"
     },
     {
      "rule": "Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones",
-     "state": "part",
-     "note": "built; no own test",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "logic-test.js K12"
     },
     {
      "rule": "Player counts 1 to 4 (alone against the rival crew, or 2 to 4)",
-     "state": "part",
-     "note": "all offered on the title; seats and camp blocking tested (A8), no whole-game test listed per count",
+     "state": "in",
      "source": "BOOK",
-     "test": ""
+     "test": "rules-test.js: whole games alone and with 2, 3 and 4 players"
     }
    ]
   },

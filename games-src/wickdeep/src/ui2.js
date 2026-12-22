@@ -254,7 +254,8 @@ function renderDock0() {
         f.disc.forEach(function (c) { var el = cardEl(c, { lost: UI.b2.indexOf(c) >= 0 }); el.addEventListener('click', function () { var i = UI.b2.indexOf(c); if (i >= 0) UI.b2.splice(i, 1); else UI.b2.push(c); if (UI.b2.length === 2) { var cs = UI.b2.slice(); UI.b2 = null; doMove({ t: 'block2', cs: f.disc.filter(function (x) { return cs.indexOf(x) >= 0; }) }); } else renderDock(); }); tray.appendChild(el); });
         return;
       }
-      setPrompt(H.n + ': ' + A.n + ' damage ' + (A.n >= f.hp ? 'knocks you out' : '(HP ' + f.hp + ' → ' + (f.hp - A.n) + ')') + ', or lose cards to ignore it', [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { UI.b2 = []; renderDock(); } }] : []));
+      if (A.ward) { var wl = E.fig(G, A.ward); setPrompt('The ward lamp takes ' + A.n + ' damage (HP ' + wl.hp + '). ' + H.n + ' may lose a card to stop it', [{ t: 'Let it burn', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { UI.b2 = []; renderDock(); } }] : [])); }
+      else setPrompt(H.n + ': ' + A.n + ' damage ' + (A.n >= f.hp ? 'knocks you out' : '(HP ' + f.hp + ' → ' + (f.hp - A.n) + ')') + ', or lose cards to ignore it', [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { UI.b2 = []; renderDock(); } }] : []));
       E.validMoves(G).filter(function (m) { return m.t === 'block'; }).forEach(function (m) { var el = cardEl(m.c); el.addEventListener('click', function () { doMove(m); }); tray.appendChild(el); });
       itemsCol(f);   // armour can be used as the hit lands
       tray.insertBefore(infoP('Or tap a card: lose it for good, take no damage.'), tray.firstChild); return;
@@ -574,6 +575,7 @@ function float(id, text, cls) {
 }
 function modHTML(v) { var cls = v === 'x2' ? 'crit' : v === 'null' ? 'miss' : v > 0 ? 'good' : v < 0 ? 'bad' : ''; var t = v === 'x2' ? '×2' : v === 'null' ? 'MISS' : (v >= 0 ? '+' + v : '' + v); return { cls: cls, t: t }; }
 function logLine(t) { if (UI.replay) return; UI.log = UI.log || []; UI.log.push(t); if (UI.log.length > 300) UI.log.shift(); }
+function chestText(t) { return t.item ? D.ITEM_BY[t.item].n : t.xp ? '+' + t.xp + ' XP' : t.check ? '1 goal check' : t.coins ? t.coins + ' coins' : t.dmg ? 'a needle: ' + t.dmg + ' damage and Poison' : t.gold ? t.gold + ' gold' : 'what they stole'; }
 async function playEv(e) {
   var v, f; await TURN.show(e);
   switch (e.e) {
@@ -641,7 +643,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'retal-hit': await say(nm(e.a) + ' hits back', e.a); float(e.a, 'Hits back!', 'info'); return sleep(speed(200));
     case 'infuse': case 'consume': renderBar(); if (e.e === 'infuse') { var af = UI.actId && E.fig(G, UI.actId), ap = af && af.pos ? toScreen(af.pos) : null; WDFeel.infuse(e.el, ap && ap.x, ap && ap.y); sfx('infuse'); } await say(D.EL_NAME[e.el] + (e.e === 'consume' ? ' is used for the bonus' : ' is charged for the next cards')); return sleep(speed(120));
     case 'coin': await say(nm(e.id) + ' picks up ' + e.n + (e.n > 1 ? ' coins' : ' coin'), e.id); float(e.id, '+' + e.n + ' coin', 'info'); sfx('loot'); lootPop(e.id); return sleep(speed(150));
-    case 'treasure': await say(nm(e.id) + (e.t.xp ? ' reads the book: +' + e.t.xp + ' XP' : ' opens the chest: ' + (e.t.item ? D.ITEM_BY[e.t.item].n : (e.t.gold || 0) + ' gold')), e.id, null, { ms: 1800 }); float(e.id, e.t.item ? D.ITEM_BY[e.t.item].n : e.t.xp ? '+' + e.t.xp + ' XP' : '+' + (e.t.gold || 0) + ' gold', 'info'); sfx('coin'); toast('Treasure!'); lootPop(e.id); return sleep(speed(500));
+    case 'treasure': await say(nm(e.id) + (e.t.xp ? ' reads the book: +' + e.t.xp + ' XP' : ' opens the chest: ' + chestText(e.t)), e.id, null, { ms: 1800 }); float(e.id, chestText(e.t), 'info'); sfx('coin'); toast('Treasure!'); lootPop(e.id); return sleep(speed(500));
     case 'trap': case 'haz': await say(nm(e.id) + (e.e === 'trap' ? ' steps on a trap: ' : ' wades through brine: ') + e.v + ' damage', null, e.id); float(e.id, (e.e === 'trap' ? 'Trap ' : 'Brine ') + '−' + e.v, 'dmg'); sfx('hit'); return sleep(speed(200));
     case 'wound': await say(nm(e.id) + ' bleeds from a wound', null, e.id); float(e.id, 'Wound', 'dmg'); return sleep(speed(150));
     case 'block': await say(nm(e.id) + ' loses ' + e.cards.map(function (c) { return D.CARD[c].n; }).join(' and ') + ' to ignore ' + e.n + ' damage', e.id, null, { ms: 1500 }); float(e.id, 'Blocked', 'info'); logLine(figName(E.fig(G, e.id)) + ' loses ' + e.cards.map(function (c) { return D.CARD[c].n; }).join(' + ') + ' to ignore ' + e.n + '.'); return sleep(speed(300));
@@ -787,7 +789,7 @@ var TURN = (function () {
     var d = f.disc.length, h = f.hand.length, tr = $('tray'); tr.innerHTML = ''; tr.className = 'restt';
     setPrompt(hn(f) + ': how do you rest?', [{ t: 'Back', fn: function () { UI.restA = null; renderDock(); } }]); $('prompt').textContent = hn(f) + ': how do you rest?';
     [['srb', 'Short rest', ['Lose 1 of ' + d + ' played cards, at random', 'Take ' + (d - 1) + ' back and act this round', 'Cards last ' + rw(rounds(h + d - 1, 0))], { t: 'srest', id: f.id }],
-      ['lrbtn', 'Long rest', ['Miss this turn, act last', 'Lose 1 played card that you choose', 'Heal 2, used items are ready again'], { t: 'lrest', id: f.id }]].forEach(function (x) {
+      ['lrbtn', 'Long rest', ['Miss this turn, act last', 'Lose 1 played card that you choose', 'Heal 2, used items are ready again'], { t: 'lrest', id: f.id }]].filter(function (x) { return E.validMoves(G).some(function (m) { return m.t === x[3].t && m.id === f.id; }); }).forEach(function (x) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'rtile'; b.id = x[0]; b.innerHTML = '<b>' + x[1] + '</b>' + x[2].map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
       b.addEventListener('click', function () { UI.sel[f.id] = []; doMove(x[3]); }); tr.appendChild(b);
     });
@@ -831,7 +833,7 @@ var TURN = (function () {
     else if (A.h === 'push') $('prompt').textContent = (A.dir > 0 ? 'Push ' : 'Pull ') + figName(E.fig(G, A.t)) + ': choose the tile' + (A.n > 1 ? ', ' + A.n + ' steps.' : '.');
     else if (A.h === 'first') { $('prompt').textContent = hn(f) + ': one top, one bottom, your order.'; markCards(f); }
     else if (A.h === 'second') { var hf = G.act.firstHalf === 'top' ? 'bottom' : 'top'; $('prompt').textContent = hn(f) + ': now a ' + hf + '.' + steps; markCards(f); }
-    else if (A.h === 'block' && !UI.b2) { var i0 = q('#tray>.info'), h = f.hand.length, d = f.disc.length, a = rounds(h, d); $('prompt').textContent = hn(f) + ' is hit for ' + A.n + '. Take it, or lose a card?'; var tb = q('#pbtns .btn'); if (tb) tb.textContent = 'Take it: ' + (A.n >= f.hp ? 'knocked out' : 'HP ' + f.hp + ' to ' + (f.hp - A.n)); if (i0) i0.textContent = 'Or lose a card: no damage, ' + rounds(Math.max(0, h - 1), d) + ' rounds of cards left, not ' + a + '.'; }
+    else if (A.h === 'block' && !UI.b2) { var i0 = q('#tray>.info'), h = f.hand.length, d = f.disc.length, a = rounds(h, d); $('prompt').textContent = A.ward ? 'A ward lamp is hit for ' + A.n + '. ' + hn(f) + ' may lose a card.' : hn(f) + ' is hit for ' + A.n + '. Take it, or lose a card?'; var tb = q('#pbtns .btn'); if (tb) tb.textContent = 'Take it: ' + (A.n >= f.hp ? 'knocked out' : 'HP ' + f.hp + ' to ' + (f.hp - A.n)); if (i0) i0.textContent = 'Or lose a card: no damage, ' + rounds(Math.max(0, h - 1), d) + ' rounds of cards left, not ' + a + '.'; }
     // on every step of my turn: an idea, take back, and my items, always in the same corner
     if (E.validMoves(G).some(function (m) { return m.t === 'finish'; })) { $('prompt').textContent = 'Goal met and no foe left. Play on, or finish the round.'; $('pbtns').appendChild(btn('Finish the round', 'go', function () { doMove({ t: 'finish' }); }, 'finbtn')); }
     var pb = $('pbtns'), hero = f && f.kind === 'hero' && /^(first|second|move|target|heal|aoe|end|push|consume|summon|recover|cmd|cmdtgt|cmdhex|dig|heap)$/.test(A.h), ph = PH() || A.h === 'sel', old = $('hintbtn'), side = q('#tray>.side'), add = [];

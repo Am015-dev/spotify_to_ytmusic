@@ -86,43 +86,43 @@
 | Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
 | Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
 
-### Two more maps (2017, off by default): not started
+### Two more maps (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals (5 per map) | 10 | 0 | missing | BOOK |
-| Prizes (5 per map) | 10 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals (5 per map) | 10 | 10 | in | BOOK |
+| Prizes (5 per map) | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | missing |  |
-| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | missing |  |
-| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | missing |  |
-| Prize order | exception: the highest-rating prize is scored before the others | missing |  |
+| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | in | boxes-test.js x2: loading and taking back a move brings the right map |
+| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | in | boxes-test.js x2: a map without volcanoes or kept site |
+| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | in | boxes-test.js x2: the pole: 6 credits for a sea; heat spaces give heat |
+| Prize order | exception: the highest-rating prize is scored before the others | in | boxes-test.js x2: the rating prize looks at the rating alone |
 
-### The sister planet (2017, off by default): not started
+### The sister planet (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Project cards | 49 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Sister board with track and 4 city spaces | 1 | 0 | missing | BOOK |
-| Track marker | 1 | 0 | missing | BOOK |
-| Extra goal and prize tile | 2 | 0 | missing | BOOK |
-| Extra standard project | 1 | 0 | missing | BOOK |
-| New resource (floater) and tag | 2 | 0 | missing | BOOK |
+| Project cards | 49 | 49 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
+| Sister board with track and 4 city spaces | 1 | 1 | in | BOOK |
+| Track marker | 1 | 1 | in | BOOK |
+| Extra goal and prize tile | 2 | 2 | in | BOOK |
+| Extra standard project | 1 | 1 | in | BOOK |
+| New resource (floater) and tag | 2 | 2 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Three planet tracks | adds: a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 % | missing |  |
-| End of game | exception: the fourth track does not end the game | missing |  |
-| Standard projects | adds: 15 mc raises the new track | missing |  |
-| 5 goals, 5 prizes, 3 of each | adds: a sixth goal (7 floaters) and prize (most new tags), still 3 | missing |  |
-| Requirement changers | adds: also change the new track's requirements | missing |  |
-| Turn order: production then next generation | adds: solar phase: end check, then the first player raises one track or places a sea for nobody | missing |  |
-| Solo goal | replaces: all four tracks must be full | missing |  |
-| Variants | adds: skip the government step; deal one new company each | missing |  |
+| Three planet tracks | adds: a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 % | in | boxes-test.js x3: fourth track: 15 steps of 2 % |
+| End of game | exception: the fourth track does not end the game | in | boxes-test.js x3: it does not end the game with rivals |
+| Standard projects | adds: 15 mc raises the new track | in | boxes-test.js x3: fourth track (project air) |
+| 5 goals, 5 prizes, 3 of each | adds: a sixth goal (7 floaters) and prize (most new tags), still 3 | in | boxes-test.js x3: a sixth goal and prize, still three of each |
+| Requirement changers | adds: also change the new track's requirements | in | boxes-test.js x3: cards that shift requirements |
+| Turn order: production then next generation | adds: solar phase: end check, then the first player raises one track or places a sea for nobody | in | boxes-test.js x3: government step |
+| Solo goal | replaces: all four tracks must be full | in | boxes-test.js x3: alone it must be full too |
+| Variants | adds: skip the government step; deal one new company each | in | boxes-test.js x3: the variant without the government step; one new company for each |
 
 ### Head start (2018, off by default): complete
 
