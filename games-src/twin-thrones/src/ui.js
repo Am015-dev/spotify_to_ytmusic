@@ -222,7 +222,7 @@ var TT_TEST = {};
     var age = G.phase === 'draft' ? 'Wonder draft<br>pick ' + Math.min(8, G.draft.n + 1) + ' of 8' : 'Age ' + AGE[G.age] + ' of III<br>' + G.pyr.filter(function (c) { return !c.taken; }).length + ' cards left';
     var d = '', k = '', sc0 = Object.keys(E.sciCounts(G, 0)).length, sc1 = Object.keys(E.sciCounts(G, 1)).length, toLoss = 9 + G.mil, toWin = 9 - G.mil;
     if (G.phase === 'play' && !G.over) {
-      if (toLoss <= 4) { d = '&#9888; Pawn ' + toLoss + ' step' + (toLoss === 1 ? '' : 's') + '<br>from your city'; k = 'bad'; }
+      if (toLoss <= 4) { d = '&#9888; Pawn ' + toLoss + ' step' + (toLoss === 1 ? '' : 's') + ' from you.<br>Red pushes it back'; k = 'bad'; }
       else if (sc1 >= 4) { d = '&#9888; Rival has<br>' + sc1 + ' of 6 symbols'; k = 'bad'; }
       else if (toWin <= 4) { d = '&#9733; Pawn ' + toWin + ' step' + (toWin === 1 ? '' : 's') + '<br>from victory'; k = 'ok'; }
       else if (sc0 >= 4) { d = '&#9733; You have<br>' + sc0 + ' of 6 symbols'; k = 'ok'; }
@@ -256,7 +256,7 @@ var TT_TEST = {};
       if (mv == null || bv == null) return null; var d = bv - mv;
       if (d <= 1) return { g: 'good', t: 'Good move: about as good as the star.' };
       if (d <= 3.5) return { g: 'okay', t: 'Okay. Best was ' + moveName(G, best) + '.' };
-      if (U.first) TT_FG.poor(BY[G.pyr[best.i].id].nm, best, best.t === 'wonder' ? BY[best.w] : BY[G.pyr[best.i].id]); return { g: 'poor', t: 'Poor move. Best was ' + moveName(G, best) + '.' };
+      return { g: 'poor', t: 'Poor move. Best was ' + moveName(G, best) + '.' };
     } catch (e) { return null; }
   }
   function renderMil() {
@@ -492,7 +492,7 @@ var TT_TEST = {};
     }
     G.pyr.forEach(function (c) { prevUp[c.i] = c.up; });
     if (U.first && p === 0) TT_FG.before(G);
-    var rated = (U.hintsOn && !U.tut && U.mode === 'cpu' && p === 0 && G.phase === 'play' && !G.pend.length && m.i != null) ? rateMove(G, p, m) : null; if (U.first) rated = null;   // the first game says it in its own words on my next turn
+    var rated = (U.hintsOn && !U.tut && U.mode === 'cpu' && p === 0 && G.phase === 'play' && !G.pend.length && m.i != null) ? rateMove(G, p, m) : null; var say = U.first && rated && rated.g === 'poor' ? TT_FG.comment(G, m) : ''; if (U.first) rated = null;   // the first game says it in its own words, about this card only, before the rival moves
     if (U.tut && p === 0 && window.TT_TUTOR && TT_TUTOR.beforePlayerMove) TT_TUTOR.beforePlayerMove(G, m);
     var mine = U.mode === 'cpu' && p === 0 && !U.tut && (m.t === 'build' || m.t === 'discard' || m.t === 'wonder');
     E.apply(G, m); if (mine) U.myMoves = (U.myMoves || 0) + 1; U.sel = null; U.wpick = false; U.fingerDone = true; U.seq++; clearRest(); U.hintShow = false; clearTimeout(U.idleT);
@@ -506,6 +506,7 @@ var TT_TEST = {};
       if (hold) { setInstr(items[0].tag, items[0].kind, items[0].text); rest(function () { U.busy = false; after(); }, p); return; }
       after(); };
     if (rated && rated.g === 'poor') items.push({ tag: 'Coach', kind: 'info', text: rated.t }); // the line after a weak move only; every rating is in the log
+    if (say) items.push({ tag: 'You', kind: 'you', text: say, ms: 1900 });
     render(); dock0Lock(); if (U.tut && window.TT_TUTOR && TT_TUTOR.afterMove) { try { TT_TUTOR.afterMove(G, evs, p, snap, m); } catch (e) { console.error(e); } }
     if (G.over && delay() < 300) { U.narr = false; end(); return; }
     narrate(items, end);
