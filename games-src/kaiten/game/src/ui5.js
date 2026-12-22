@@ -74,19 +74,20 @@ function renderDrawers() {
   if (GX.open === 'rivald') renderRival();
   if (GX.open === 'setd') renderMenu();
 }
-function renderMenu() {
+function renderMenu() { GX.short('setd', $('#setbody'), () => [['Rules', () => GX.show('rulesd')]].concat(NET.on ? [] : [['First game', 'first', !!(G && !G.over)], ['New game', 'menu']]), renderPrefs); }
+document.documentElement.classList.add('gx-plain');   // plain reading windows (shell.css), also before the menu was opened once
+function renderPrefs() {
   const b = $('#setbody'); b.innerHTML = '';
   const row = (l, ...k) => b.appendChild(h('div.mrow', h('div.lbl', l), h('div.mbt', k)));
   const tog = (name, on, label) => h('button.btn' + (on ? '' : '.alt'), { 'data-a': name, type: 'button', 'aria-pressed': on ? 'true' : 'false' }, label + ': ' + (on ? 'On' : 'Off'));
   if (NET.on) row('Online', h('button.btn', { 'data-a': 'netopen', type: 'button' }, 'Lobby'), h('button.btn.alt', { 'data-a': 'netleave', type: 'button' }, isHost() ? 'Close the room' : 'Leave the room'));
-  else row('Game', h('button.btn', { 'data-a': 'menu', type: 'button' }, 'New game'), h('button.btn.alt', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.btn.alt' + (hasSave() ? '' : '.dis'), { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load'));
+  else row('Game', h('button.btn.alt', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.btn.alt' + (hasSave() ? '' : '.dis'), { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load'));
   if (!NET.on) { const cur = UI.prefs.waitTap ? 'tap' : AIDELAY <= 150 ? '150' : '650'; row('Speed of the rivals', ...[['Calm', '650'], ['Fast', '150'], ['Wait for my tap', 'tap']].map(([n, v]) => h('button.btn' + (cur === v ? '' : '.alt'), { 'data-a': 'speed', 'data-v': v, type: 'button', 'aria-pressed': cur === v ? 'true' : 'false' }, n))); }
   try { hlpInit(); const t = h('div'); t.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); b.append(...t.childNodes); } catch (e) { }
   row('Help on the belt', tog('hints', UI.prefs.hint, 'Show +N scores'), tog('grab1', UI.prefs.grab1 !== false, 'One tap grabs'), UI.prefs.grab1 === false ? tog('tap2', UI.prefs.tap2, 'Tap twice to serve') : null);
   row('Sound', tog('sound', UI.prefs.sound, 'Sound effects'), tog('music', UI.prefs.music, 'Music'), h('button.btn.alt', { 'data-a': 'musicopen', type: 'button' }, 'Pick the songs\u2026'));
   { const g = gfxPref(); row('Graphics' + (PX.on ? (g === 'auto' ? ' (now ' + PX.q + ')' : '') : ' (simple view)'), ...[['auto', 'Auto'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']].map(([v, n]) => h('button.btn' + (g === v ? '' : '.alt'), { 'data-a': 'gfx', 'data-v': v, type: 'button', 'aria-pressed': g === v ? 'true' : 'false' }, n))); }
-  if (!NET.on) b.appendChild(h('div.mrow', fgOn() ? FG.stage < 4 ? h('button.btn.gxt-menu', { 'data-a': 'fgknow', type: 'button' }, 'I know this: skip stage ' + FG.stage) : null : fgBtn('btn.gxt-menu')));
-  row('Info', h('button.btn.alt', { 'data-a': 'rules', type: 'button' }, 'How to play'));
+  if (!NET.on && fgOn() && FG.stage < 4) row('First game', h('button.btn', { 'data-a': 'fgknow', type: 'button' }, 'I know this: skip stage ' + FG.stage));
 }
 // ---------- start screens: painted title -> setup (diner cards) / online ----------
 // the four chefs who can join you (you are seat 0 with Mina's portrait). Default level = the character's temper; every level can be changed.

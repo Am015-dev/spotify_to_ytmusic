@@ -58,6 +58,7 @@ const READ = () => {
   for (const t of T) if (top(t)) { const a = up(t); if (free(a)) G.set(a, (G.get(a) || 0) + 1); }
   for (const [a] of G) G.set(a, [G.get(a), T.filter(t => a.contains(t.n))]);
   const best = [...G.values()].sort((a, b) => b[0] - a[0])[0]; if (!best || best[0] < 3) return null; T = best[1];
+  const mine = new Set(T.map(t => t.n)), rest = P.texts().filter(t => inView(t) && !mine.has(t.n)), still = rest.filter(top).length; if (rest.length > 8 && still > rest.length * .5) return null;   // the table still lies open: nothing was opened, it only moved
   const vis = [], W = innerWidth, H = innerHeight;
   const box = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/(auto|scroll)/.test(getComputedStyle(a).overflowY) && a.scrollHeight > a.clientHeight + 2) return a.getBoundingClientRect(); return { top: 0, bottom: H }; };
   for (const t of T) {
