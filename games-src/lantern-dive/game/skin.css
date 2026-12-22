@@ -284,3 +284,10 @@ html body #pool .tjob b{white-space:normal;line-height:1.2}
 .dbox.jview h3{font-size:26px;line-height:1.25;color:#10233f;margin:8px 0 10px}
 .dbox.jview p{font-size:17px;color:#27261f}.dbox.jview p.sm{font-size:15px}.dbox.jview p.why{font-weight:800}
 .dbox.jview .btn{min-height:48px}
+
+/* a dive without jobs: its rule on a wooden sign over the table. Open briefing: what the partners say about a job */
+#ruleplate{position:absolute;left:8px;right:8px;top:4px;margin:auto;width:fit-content;max-width:calc(100% - 16px);z-index:3;pointer-events:none;padding:6px 12px;border:2px solid #0b1f3a;border-radius:10px;background:#fbf3dd;color:#27261f;font-size:16px;line-height:1.25;text-align:center}
+.jcard .wish{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.2;font-weight:700}
+.jcard .wish i{font-style:normal}.jcard .wish .y,.jcard .wish .l{color:#1d5a35}.jcard .wish .n{color:#8c2f1f}
+@media (max-width:1023px){html body #pool .jcard:has(.wish){min-height:0;padding:6px 8px 6px 14px;gap:4px}}
+.talk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.talk .btn{min-height:44px;font-size:16px}.talk .btn[disabled]{opacity:.65}

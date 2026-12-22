@@ -117,7 +117,7 @@ function tableGeo() {
   const T = $('#table'), bd = $('#bd'); if (!T) return null;
   const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh(), wide = W >= 1000, flat = W > H * 1.9 && H < 420, low = wide && !flat && H < 600, short = document.documentElement.classList.contains('ph-short');
   const drone = G.players.findIndex(p => p.helper), from = Math.max(0, viewSeat()), list = seatsClockwise(from), dIdx = list.indexOf(drone);
-  const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0), small = flat || short;
+  const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0) + (LD.noJobs(G.mission) ? (wide ? 44 : 60) : 0), small = flat || short;
   const TW = wide ? Math.min(W - 40, 1640) : W;   // the wooden table's width (#tbl)
   const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((wide ? 520 : W - 16) / 7) - 4)), droneW = Math.min(W - 8, dw * 7 + 60), dh = (wide ? 66 : 58) + Math.round(dw * 1.4) + 14;
   const stack = dIdx >= 0 && !wide && !flat;      // a phone with the drone: its rows lie across the top, the other diver sits beside the mat
@@ -186,6 +186,7 @@ function renderFelt(v) {
       const c = h('button.jcard' + (can ? '.glow' : (mineTurn && mv.some(m => m.t === 'take') ? '.no' : '.off')), { type: 'button', 'data-a': 'pool', 'data-i': i, 'data-key': 'job' + i, style: 'width:' + tw + 'px', 'aria-label': jobText(i) + ' Difficulty ' + jobDiff(i) + (can ? '' : ', not available') });
       const dd = h('span.dd', ...Array.from({ length: jobDiff(i) }, () => h('i')));
       c.append(h('b', jobText(i)), dd);
+      { const wt = t.want || {}, crew = G.players.filter(p => p.ai && !p.helper).length, nm = w => { const l = Object.keys(wt).filter(q => wt[q] === w).map(q => pname(+q)); return l.length === crew && crew > 2 ? 'all partners' : l.join(', '); }, w = [['y', 'Takes it: ', nm(2)], ['l', 'Wants it: ', nm(1)], ['n', 'Rather not: ', nm(-1)]].filter(x => x[2]); if (w.length) c.append(h('span.wish', w.map(x => h('i.' + x[0], x[1] + x[2])))); }
       if (!d.cap) c.append(h('span.nocap', { title: 'Not for the Captain', html: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke-width="2.4"/><path d="M6 6L18 18" stroke-width="2.4"/></svg>' }));
       pool.append(c);
     });
@@ -333,7 +334,7 @@ function actModel(v) {
         return M;
       }
       if (A.mode === 'vol') { M.p = A.need === 1 ? 'Take every job? Yes or no.' : 'Volunteer with a partner?'; btn('Yes', 'yes', { cls: 'go' }); if (mv.some(m => m.t === 'no')) btn('No', 'no', { cls: 'alt' }); return M; }
-      if (A.mode === 'free') M.p = 'Take your jobs, then tap Done.';
+      if (A.mode === 'free') M.p = 'Talk about the jobs, take yours, then tap Done.';
       else if (A.mode === 'hardfirst') M.p = 'Take the hardest job first.';
       else if (A.mode === 'split') M.p = 'Share the jobs fairly.';
       else M.p = G.players[act] && G.players[act].helper ? 'Tap a job for the drone.' : 'Tap a job to read it.';
