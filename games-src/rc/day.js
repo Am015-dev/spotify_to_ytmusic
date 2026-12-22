@@ -24,9 +24,9 @@ async function playDay(){if(T.busy||!G||UI.modal)return;T.busy=true;const tok=T.
       paint();if(T.ask&&G.q.opts.some(o=>qpos(o)!=null)){page('isle');paint()}while(!old()&&G.q&&G.q.title+G.logN===sig)await new Promise(r=>T.poke=r);T.ask=null;if(old())return;paint()}
   }catch(e){console.error(e)}finally{if(tok===T.tok){T.busy=false;T.show=null;T.say=null;T.at=null;T.ring=null;T.skip=false;T.night=0;clearDice();paint();schedule();if(G&&G.over)renderModal()}}}
 // ---------- opening of a scene ----------
-const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);if(p&&p.x&&id!=='dog')continue;const k=p?p.c!=null?'the '+P(p.c).nm:p.f?'Friday':'the '+pawnLabel(p).toLowerCase():'someone';n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
+const workers=pw=>{const n={};for(const id of pw){const p=pawnInfo(id);if(!p||p.x&&id!=='dog')continue;const k=p.c!=null?'the '+P(p.c).nm:p.f?'Friday':'the '+pawnLabel(p).toLowerCase();n[k]=1}const a=Object.keys(n);return cap(a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'We')};
 const DOES={threat:'',hunt:'goes hunting',explore:'explores the jungle',camp:'tidies the camp',rest:'rests'};
-function doingWords(d,s){const many=workers(d.pw).includes(' and ');const v=(one,all)=>many?all:one;const w=workers(d.pw);switch(d.type){case 'hunt':return `${w} ${v('goes','go')} hunting.`;case 'explore':return `${w} ${v('explores','explore')} the jungle.`;case 'camp':return `${w} ${v('tidies','tidy')} the camp.`;case 'rest':return `${w} ${v('rests','rest')}.`;case 'threat':return `${w} ${v('deals','deal')} with ${withState(s,()=>jobName(d.type,d.tgt))}.`;default:return `${w} ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase().replace(/^\w+/,x=>many?x:/ch$/.test(x)?x+'es':x+'s')}.`}}
+function doingWords(d,s){const w=withState(s,()=>workers(d.pw)),many=w.includes(' and ');const v=(one,all)=>many?all:one;switch(d.type){case 'hunt':return `${w} ${v('goes','go')} hunting.`;case 'explore':return `${w} ${v('explores','explore')} the jungle.`;case 'camp':return `${w} ${v('tidies','tidy')} the camp.`;case 'rest':return `${w} ${v('rests','rest')}.`;case 'threat':return `${w} ${v('deals','deal')} with ${withState(s,()=>jobName(d.type,d.tgt))}.`;default:return `${w} ${withState(s,()=>jobName(d.type,d.tgt)).toLowerCase().replace(/^\w+/,x=>many?x:/ch$/.test(x)?x+'es':x+'s')}.`}}
 // who did the job this card came from
 function actorN(i){for(let k=i;k>=0;k--){const x=UI.beats[k];if(x.kind==='act')return x.data.actor>=0?P(x.data.actor).nm:'Friday'}return 'Somebody'}
 const cardW=(ops,i)=>plain(opsText(ops)).replace(/the acting character|whoever does it/gi,actorN(i));
@@ -38,13 +38,13 @@ async function beatIn(i,b){const d=b.data||{},prev=i>0?beatState(i-1):beatState(
   T.part=k==='night'||k==='daysum'||k==='over'?'night':['go','act','adventure','mystery','fight','finds','weather'].includes(k)&&T.part!=='morning'||k==='go'?'day':'morning';
   if(!quiet)show(prev);
   switch(k){
-  case 'dawn':if(b.round>1){sfx('round');say({h:`Day ${b.round} of ${G.rounds}`,t:'A new morning.'});await rest(1100)}break;
+  case 'dawn':if(b.round>1){sfx('round');say({h:`Day ${b.round} of ${lastDay()}`,t:'A new morning.'});await rest(1100)}break;
   case 'event':{sfx('event');page('camp');T.ring='t1';paint();const w=withState(prev,()=>cardTold(d.card,d.late));
     say({ev:1,pic:'media/icon-act-threat.webp',h:`New card: ${w.name}`,t:`Now: ${w.now}`,s:d.late?w.can:`We can: ${w.can}`,s3:w.leave?`If we leave it for 2 mornings: ${w.leave}`:''});await rest(3400,2);break}
   case 'threat':{const c=CARD[d.card];sfx('bad');page('camp');T.ring='t0';paint();say({pic:'media/icon-act-threat.webp',h:`${c.n} strikes`,t:`Nobody dealt with it. ${sent(plain(opsText(c.te))||'nothing happens')}`,c:'bad',ev:1});await rest(2400,2);break}
   case 'go':sfx('click');say({h:'The day begins',t:'One job after the other.'});await rest(1000);break;
   case 'act':{const id=placeOfAct({type:d.type,tgt:d.tgt});page(placeArea(id));T.ring=id;paint();say({h:doingWords(d,prev),t:d.dice?'Not enough pawns to be sure: the dice decide.':'Enough pawns: no dice.'});
-    sfx('place');await walk(d.pw,id);T.at={id,pw:d.pw};paint();if(!d.dice)await rest(700);else{await rest(300);await throwDice(d.dice,id,null)}break}
+    sfx('place');await withState(prev,()=>walk(d.pw,id));T.at={id,pw:d.pw};paint();if(!d.dice)await rest(700);else{await rest(300);await throwDice(d.dice,id,null)}break}
   case 'adventure':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Surprise card: ${c.n}`,t:c.decide?'We may choose.':cardW(c.ops,i)||'Nothing happens now.',s:c.shuffle&&c.ev?`It may come back later as “${c.ev.n}”.`:''});await rest(2800,1);break}
   case 'mystery':{const c=CARD[d.card];sfx('mystery');say({pic:'media/back-default.webp',h:`Mystery card: ${c.n}`,t:cardW(c.ops,i)||(KEEPX[c.k]?'We keep it. '+KEEPX[c.k]:'Nothing happens now.')});await rest(2600,1);break}
   case 'fight':{const B=BEAST[d.beast]||(d.str!=null?{str:d.str}:null),w=prev.weapon;sfx('fight');say({pic:d.beast?artUrl('beast-'+d.beast):'media/icon-act-hunt.webp',h:cap(d.name||'A beast'),t:B?`Strength ${B.str} against our weapon ${w}${B.str>w?`: ${pl(B.str-w,'life','life')} at risk.`:': we are strong enough.'}`:'We have to fight.'});await rest(2200,1);break}

@@ -36,7 +36,7 @@
       "id": "c1", "act": 1, "title": "Driftwood Dawn", "boss": false,
       "intro": [
         { "who": "log", "text": "Day one. The Gull's Wake broke on the reef in the night. Two of us made it to the sand." },
-        { "who": "cook", "text": "Before anything clever: everyone eats one food each night, or takes two wounds." },
+        { "who": "cook", "text": "Before anything clever: everyone eats one food each night, or loses two life." },
         { "who": "carpenter", "text": "Then let's gather food today and keep our hands whole. Friday and the dog will help." }
       ],
       "outro": [
@@ -51,16 +51,16 @@
       "hints": true,
       "stars": [
         { "text": "Survive to the end of day 3", "test": { "k": "won" } },
-        { "text": "Take 3 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 3 } },
+        { "text": "Lose 3 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 3 } },
         { "text": "End with at least 1 food in camp", "test": { "k": "food", "op": ">=", "v": 1 } }
       ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true }, "maxStars": 2, "text": "Same gentle island; the coach points at the food every morning." },
+      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true }, "maxStars": 2, "text": "The dog helps and you start with 4 items." },
       "unlock": [ { "type": "portrait", "id": "carpenter", "text": "The Carpenter's portrait" }, { "type": "portrait", "id": "cook", "text": "The Cook's portrait" } ]
     },
     {
       "id": "c2", "act": 1, "title": "A Roof Overhead", "boss": false,
       "intro": [
-        { "who": "log", "text": "Day four. Rain clouds over the ridge. Sleeping in the open costs a wound every night." },
+        { "who": "log", "text": "Day four. Rain clouds over the ridge. Sleeping in the open costs each of us 1 life every night." },
         { "who": "carpenter", "text": "Wood is everything here. Gather it, then put two of us on the Shelter to make it a sure thing." },
         { "who": "cook", "text": "Two pawns on one build is a sure success. One pawn rolls the dice." }
       ],
@@ -77,16 +77,16 @@
       "stars": [
         { "text": "Build the Shelter by day 5", "test": { "k": "won" } },
         { "text": "Have it built by day 4", "test": { "k": "rounds", "op": "<=", "v": 4 } },
-        { "text": "Take 4 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 4 } }
+        { "text": "Lose 4 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 4 } }
       ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true }, "maxStars": 2, "text": "The coach reminds you to stack wood first, then build." },
+      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true }, "maxStars": 2, "text": "The dog helps and you start with 4 items." },
       "unlock": [ { "type": "portrait", "id": "friday", "text": "Friday's portrait" } ]
     },
     {
       "id": "c3", "act": 1, "title": "Beyond the Treeline", "boss": false,
       "intro": [
         { "who": "log", "text": "Day seven. The beach is picked clean. We need to know what else this island holds." },
-        { "who": "carpenter", "text": "Exploring finds new tiles with food, wood and shelter. Two tiles out costs one more pawn." },
+        { "who": "carpenter", "text": "Exploring finds new places with food, wood and shelter. Two places out costs one more pawn." },
         { "who": "cook", "text": "Mind the eyes in the dark. Something hunts out there, and it will notice us." }
       ],
       "outro": [
@@ -97,14 +97,14 @@
         "aiLevel": "easy", "aiStyle": "beasts" },
       "setup": { "scen": "marooned", "chars": ["carpenter", "cook"], "friday": true, "dog": true, "items": 4, "diff": "easy" },
       "twist": null,
-      "goal": { "type": "custom", "value": { "explored": 4, "byDay": 6 }, "text": "Have 4 island tiles explored (3 new ones) before the end of day 6." },
+      "goal": { "type": "custom", "value": { "explored": 4, "byDay": 6 }, "text": "Find 3 new places before day 6 ends." },
       "hints": true,
       "stars": [
-        { "text": "Explore 4 tiles by day 6", "test": { "k": "won" } },
-        { "text": "Explore 5 tiles or more", "test": { "k": "explored", "op": ">=", "v": 5 } },
-        { "text": "Take 5 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 5 } }
+        { "text": "Find 3 new places by day 6", "test": { "k": "won" } },
+        { "text": "Find 4 new places or more", "test": { "k": "explored", "op": ">=", "v": 5 } },
+        { "text": "Lose 5 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 5 } }
       ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true }, "maxStars": 2, "text": "The coach marks the closest unexplored space each morning." },
+      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true }, "maxStars": 2, "text": "The dog helps and you start with 4 items." },
       "unlock": [ { "type": "portrait", "id": "prowlers", "text": "The Night Prowlers' portrait" } ]
     },
     {
@@ -125,21 +125,21 @@
         "praise": "A column of smoke, and a ship that turns. Fine. I was never yours to keep." },
       "setup": { "scen": "marooned", "chars": ["carpenter", "cook"], "friday": true, "dog": true, "items": 4, "diff": "easy" },
       "twist": null,
-      "goal": { "type": "mission", "value": "marooned", "text": "Marooned: have Fire and a full 15-wood signal pile in round 10, 11 or 12." },
+      "goal": { "type": "mission", "value": "marooned", "text": "Make a fire and a signal pile of 15 wood. A ship can see us on day 10, 11 or 12." },
       "hints": true,
       "stars": [
         { "text": "Get rescued", "test": { "k": "won" } },
-        { "text": "Take 8 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 8 } },
+        { "text": "Lose 8 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 8 } },
         { "text": "Finish with morale 0 or higher", "test": { "k": "morale", "op": ">=", "v": 0 } }
       ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true, "friday": true }, "maxStars": 2, "text": "The coach watches the signal pile and tells you when a stage is due." },
+      "easier": { "aiLevel": "easy", "twist": null, "setup": { "items": 4, "dog": true, "friday": true }, "maxStars": 2, "text": "The dog helps and you start with 4 items." },
       "unlock": [ { "type": "act", "id": "2", "text": "Act 2: The Hexed Isle" }, { "type": "title", "id": "signal-keeper", "text": "Title: Signal Keeper" }, { "type": "portrait", "id": "horizon", "text": "The Empty Horizon's portrait" } ]
     },
     {
       "id": "c5", "act": 2, "title": "Strange Crosses", "boss": false,
       "intro": [
         { "who": "log", "text": "The fog has not lifted in a week. The cook found old crosses carved into the cliff." },
-        { "who": "cook", "text": "Every tale I know says the same: crosses on five different tiles break a curse like this." },
+        { "who": "cook", "text": "Every tale I know says the same: crosses on five different places break a curse like this." },
         { "who": "whisper", "text": "Plant your sticks. I will sit on your best ground and make every step cost double." }
       ],
       "outro": [
@@ -150,14 +150,14 @@
         "aiLevel": "normal", "aiStyle": "fog" },
       "setup": { "scen": "hexed", "chars": ["carpenter", "cook"], "friday": true, "dog": false, "items": 2, "diff": "standard" },
       "twist": null,
-      "goal": { "type": "custom", "value": { "crosses": 2, "byDay": 6 }, "text": "Raise 2 crosses on different tiles before the end of day 6." },
+      "goal": { "type": "custom", "value": { "crosses": 2, "byDay": 6 }, "text": "Raise 2 crosses on different places before the end of day 6." },
       "hints": false,
       "stars": [
         { "text": "Raise 2 crosses by day 6", "test": { "k": "won" } },
         { "text": "Raise 3 crosses", "test": { "k": "crosses", "op": ">=", "v": 3 } },
-        { "text": "Take 6 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 6 } }
+        { "text": "Lose 6 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 6 } }
       ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "diff": "easy", "items": 4, "dog": true }, "maxStars": 2, "text": "Fewer book events (less fog), the dog joins and you start with 4 items." },
+      "easier": { "aiLevel": "easy", "twist": null, "setup": { "diff": "easy", "items": 4, "dog": true }, "maxStars": 2, "text": "Fewer island cards (less fog), the dog joins and you start with 4 items." },
       "unlock": [ { "type": "portrait", "id": "whisper", "text": "The Whispering Fog's portrait" } ]
     },
     {
@@ -179,17 +179,17 @@
       "hints": false,
       "stars": [
         { "text": "Temple searched and 3 crosses by day 8", "test": { "k": "won" } },
-        { "text": "Explore 6 tiles or more", "test": { "k": "explored", "op": ">=", "v": 6 } },
-        { "text": "Take 8 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 8 } }
+        { "text": "Find 5 new places or more", "test": { "k": "explored", "op": ">=", "v": 6 } },
+        { "text": "Lose 8 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 8 } }
       ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "diff": "easy", "items": 4 }, "maxStars": 2, "text": "Fewer book events and 4 starting items." },
+      "easier": { "aiLevel": "easy", "twist": null, "setup": { "diff": "easy", "items": 4 }, "maxStars": 2, "text": "Fewer island cards and 4 starting items." },
       "unlock": [ { "type": "portrait", "id": "explorer", "text": "The Explorer's portrait" }, { "type": "table", "id": "temple-ruins", "text": "Table skin: Temple Ruins" } ]
     },
     {
       "id": "c7", "act": 2, "title": "The Fifth Cross", "boss": true,
       "intro": [
         { "who": "log", "text": "The soldier came down from the hideouts with a rusted musket and no memory of the last month." },
-        { "who": "soldier", "text": "Five crosses, five tiles. I'll keep the beasts off whoever is carrying the wood." },
+        { "who": "soldier", "text": "Five crosses, five places. I'll keep the beasts off whoever is carrying the wood." },
         { "who": "shroud", "text": "I have kept this island for a hundred years. I already took the edge of your first night." }
       ],
       "outro": [
@@ -202,15 +202,15 @@
         "taunt": "Ten days, and still the island is mine. Lie down in the fog.",
         "praise": "Five crosses. The bell rings and I go quiet. You earned your sky." },
       "setup": { "scen": "hexed", "chars": ["carpenter", "explorer", "soldier"], "friday": false, "dog": false, "items": 2, "diff": "standard" },
-      "twist": { "id": "early-threat", "param": 1, "text": "Boss rule: the Grey Shroud starts with an event card already in the left threat slot. It fires on day 2 unless you deal with it." },
-      "goal": { "type": "mission", "value": "hexed", "text": "The Hexed Isle: raise a cross on five different tiles within 10 rounds." },
+      "twist": { "id": "early-threat", "param": 1, "text": "Boss rule: the Grey Shroud starts with a trouble card already in our camp. It strikes on day 2 unless we deal with it." },
+      "goal": { "type": "mission", "value": "hexed", "text": "Raise a cross on five different places within 10 days." },
       "hints": false,
       "stars": [
         { "text": "Break the curse", "test": { "k": "won" } },
-        { "text": "Do it by round 9", "test": { "k": "rounds", "op": "<=", "v": 9 } },
-        { "text": "Take 8 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 8 } }
+        { "text": "Do it by day 9", "test": { "k": "rounds", "op": "<=", "v": 9 } },
+        { "text": "Lose 8 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 8 } }
       ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "diff": "easy", "items": 4 }, "maxStars": 2, "text": "No early threat, fewer book events and 4 starting items." },
+      "easier": { "aiLevel": "easy", "twist": null, "setup": { "diff": "easy", "items": 4 }, "maxStars": 2, "text": "No early trouble card, fewer island cards and 4 starting items." },
       "unlock": [ { "type": "act", "id": "3", "text": "Act 3: The Way Home" }, { "type": "portrait", "id": "soldier", "text": "The Soldier's portrait" }, { "type": "cardback", "id": "cross", "text": "Card back: Driftwood Cross" } ]
     },
     {
@@ -228,14 +228,14 @@
         "aiLevel": "hard", "aiStyle": "storms" },
       "setup": { "scen": "marooned", "chars": ["carpenter", "cook"], "friday": true, "dog": false, "items": 1, "diff": "hard" },
       "twist": null,
-      "goal": { "type": "mission", "value": "marooned", "text": "Marooned on Harder: Fire and a full 15-wood signal pile in round 10, 11 or 12." },
+      "goal": { "type": "mission", "value": "marooned", "text": "With only one useful item: make a fire and a signal pile of 15 wood. A ship can see us on day 10, 11 or 12." },
       "hints": false,
       "stars": [
         { "text": "Get the ship to turn", "test": { "k": "won" } },
-        { "text": "Take 8 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 8 } },
+        { "text": "Lose 8 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 8 } },
         { "text": "Finish with morale 0 or higher", "test": { "k": "morale", "op": ">=", "v": 0 } }
       ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "diff": "standard", "items": 2 }, "maxStars": 2, "text": "Standard book events and 2 starting items." },
+      "easier": { "aiLevel": "normal", "twist": null, "setup": { "diff": "standard", "items": 2 }, "maxStars": 2, "text": "Standard island cards and 2 starting items." },
       "unlock": [ { "type": "portrait", "id": "gale", "text": "The Autumn Gale's portrait" } ]
     },
     {
@@ -254,21 +254,21 @@
         "aiLevel": "hard", "aiStyle": "scarcity" },
       "setup": { "scen": "settlers", "chars": ["carpenter", "cook", "soldier"], "friday": false, "dog": false, "items": 1, "diff": "hard" },
       "twist": { "id": "low-morale", "param": 1, "text": "Season rule: the camp is homesick. Morale starts at -1 instead of 0." },
-      "goal": { "type": "mission", "value": "settlers", "text": "Settlers: shelter, roof, palisade and weapon at 1+, and all 9 dealt inventions within 12 rounds." },
+      "goal": { "type": "mission", "value": "settlers", "text": "Build a shelter, a roof, a palisade and a weapon, and make all 9 tools within 12 days." },
       "hints": false,
       "stars": [
         { "text": "Settle the island", "test": { "k": "won" } },
-        { "text": "Take 10 wounds or fewer in all", "test": { "k": "wounds", "op": "<=", "v": 10 } },
+        { "text": "Lose 10 life or less in all", "test": { "k": "wounds", "op": "<=", "v": 10 } },
         { "text": "End with 3 or more food in camp", "test": { "k": "food", "op": ">=", "v": 3 } }
       ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "diff": "standard", "items": 2 }, "maxStars": 2, "text": "Morale starts at 0, standard book events and 2 starting items." },
+      "easier": { "aiLevel": "normal", "twist": null, "setup": { "diff": "standard", "items": 2 }, "maxStars": 2, "text": "Morale starts at 0, standard island cards and 2 starting items." },
       "unlock": [ { "type": "portrait", "id": "winter", "text": "The Lean Season's portrait" }, { "type": "table", "id": "homestead", "text": "Table skin: Homestead" } ]
     },
     {
       "id": "c10", "act": 3, "title": "The Last Rescue", "boss": true,
       "intro": [
         { "who": "log", "text": "Spring storms. Ada is weaker than she was, and the sea around her rock is all teeth." },
-        { "who": "explorer", "text": "Rescue Raft first, row out and bring her in, then the Lifeboat. Two wounds a night on that rock." },
+        { "who": "explorer", "text": "Rescue Raft first, row out and bring her in, then the Lifeboat. She loses 2 life a night on that rock." },
         { "who": "undertow", "text": "She is mine already. Every night I take a little more of her." }
       ],
       "outro": [
@@ -281,15 +281,15 @@
         "taunt": "The rock is empty now. The sea keeps what it takes.",
         "praise": "A lifeboat with every soul aboard. Go, then. The sea will remember you." },
       "setup": { "scen": "stranded", "chars": ["carpenter", "cook", "explorer"], "friday": false, "dog": false, "items": 1, "diff": "hard" },
-      "twist": { "id": "ada-adrift", "param": 2, "text": "Boss rule: Ada has spent a long winter on the rock. She starts with 2 wounds." },
-      "goal": { "type": "mission", "value": "stranded", "text": "Stranded Friend: rescue Ada with the Rescue Raft and build the Lifeboat within 8 rounds." },
+      "twist": { "id": "ada-adrift", "param": 2, "text": "Boss rule: Ada has spent a long winter on the rock. She starts with 2 life less." },
+      "goal": { "type": "mission", "value": "stranded", "text": "Fetch Ada with the Rescue Raft and build the Lifeboat within 8 days." },
       "hints": false,
       "stars": [
         { "text": "Sail home with Ada", "test": { "k": "won" } },
-        { "text": "Do it by round 7", "test": { "k": "rounds", "op": "<=", "v": 7 } },
-        { "text": "Ada has 6 wounds or fewer at the end", "test": { "k": "adaWounds", "op": "<=", "v": 6 } }
+        { "text": "Do it by day 7", "test": { "k": "rounds", "op": "<=", "v": 7 } },
+        { "text": "Ada has lost 6 life or less at the end", "test": { "k": "adaWounds", "op": "<=", "v": 6 } }
       ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "diff": "standard", "items": 2 }, "maxStars": 2, "text": "Ada starts unhurt, standard book events and 2 starting items." },
+      "easier": { "aiLevel": "normal", "twist": null, "setup": { "diff": "standard", "items": 2 }, "maxStars": 2, "text": "Ada starts unhurt, standard island cards and 2 starting items." },
       "unlock": [ { "type": "portrait", "id": "ada", "text": "Ada's portrait" }, { "type": "title", "id": "homeward", "text": "Title: Homeward Bound" }, { "type": "cardback", "id": "lifeboat", "text": "Card back: The Lifeboat" } ]
     }
   ]
