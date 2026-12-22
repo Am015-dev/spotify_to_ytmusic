@@ -38,6 +38,24 @@
     ]
   });
   GXS.add({
+    id: 'tt-journey', name: 'Journey: the map half way', ask: 'Is it a place you want to travel through?', seed: 5, when: booted,
+    setup: function () { var ch = {}; CAMPAIGN.chapters.slice(0, 9).forEach(function (c, i) { ch[c.id] = { beaten: true, stars: 1 + i % 3, tries: 1, losses: 0 }; }); try { localStorage.setItem('gns-campaign-twin-thrones', JSON.stringify({ v: 1, road: 1, ch: ch, unlocked: [] })); } catch (e) { } TT_JOURNEY.open(); return wait(400); },
+    checks: [
+      { kind: 'visible', sel: '.gxj-call .gxj-go', name: 'Play at the next stop' },
+      { kind: 'visible', sel: '.gxj-me', name: 'my figure on the road' },
+      { kind: 'fn', name: 'both cities have nine new buildings', fn: function () { return TT_PLACE.grown.n === 9 || 'grown ' + TT_PLACE.grown.n; } }
+    ]
+  });
+  GXS.add({
+    id: 'tt-story', name: 'Journey: the opening', ask: 'Do you want to know why we are one behind?', seed: 5, when: booted,
+    setup: function () { GXStory.play('open'); return wait(400); },
+    checks: [
+      { kind: 'visible', sel: '.gxs-text', name: 'the words' },
+      { kind: 'visible', sel: '.gxs-actor[data-who="ione"]', name: 'Ione on the stage' },
+      { kind: 'visible', sel: '.gxs-skip', name: 'Skip' }
+    ]
+  });
+  GXS.add({
     id: 'tt-result', name: 'Result: how the duel ended', ask: 'Can you read who won and why?', seed: 3, when: booted,
     setup: function () { begin(3, 0); TT_TEST.forceEnd(0); return wait(300); },
     checks: [

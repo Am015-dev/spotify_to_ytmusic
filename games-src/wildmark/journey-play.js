@@ -1,9 +1,9 @@
 // Whole stops with real taps: node journey-play.js [stops=1,10,20] [sizes=402x724,2048x1146] [folder for pictures]
 // map -> card -> every line of the scenes -> 20 turns -> result page -> scene -> result card. Prints the score; fails on a page error or when it gets stuck.
-const { chromium } = require('playwright'), path = require('path'), { humanTurn } = require('./smoke.js');
+const { chromium } = require('playwright'), path = require('path'), { humanTurn, EXE } = require('./smoke.js');
 const STOPS = (process.argv[2] || '1,10,20').split(',').map(Number), SIZES = (process.argv[3] || '402x724,2048x1146').split(',').map(s => s.split('x').map(Number)), OUT = process.argv[4];
 (async () => {
-  const b = await chromium.launch(); let bad = 0;
+  const b = await chromium.launch(EXE); let bad = 0;
   await Promise.all(SIZES.flatMap(([w, h]) => STOPS.map(async n => {
     const touch = w < 600, c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.setDefaultTimeout(60000);
     const tap = s => touch ? p.locator(s).first().tap() : p.locator(s).first().click(), shot = k => OUT && p.screenshot({ path: path.join(OUT, `play-${w}-${n}-${k}.png`) });
