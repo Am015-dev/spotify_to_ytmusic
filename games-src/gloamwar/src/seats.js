@@ -61,3 +61,8 @@ XBOX.smithy.pages = [{ id: 'box-smithy', title: 'Box: The fallen smithy', blocks
   ['heading', 'The start'], ['line', 'The Smiths are awake. They stand in ' + REG.ironreach.n + ' and ' + REG.westdelve.n + '; Anatol\'s eastern men in ' + REG.ferrystone.n + '; two Throne skutatoi in ' + REG.hammerdeep.n + '.'],
   ['heading', 'Cards'], ['line', 'Six cards are replaced. ' + CHARS.brokk.short + ' calls his people in ' + REG.ironreach.n + ' and ' + REG.westdelve.n + '.'],
   ['heading', 'Two more cities'], ['line', 'If you like: ' + REG.westdelve.n + ' and ' + REG.steppegate.n + ' count as cities.']] }];
+XBOX.oak.pages = [{ id: 'box-oak', title: 'Box: The old oak', blocks: [
+  ['row', function () { return PH.tok('oak', ''); }, CHARS.oak.n, 'A Levy die brings him into ' + REG.whisperwood.n + ' when ' + CHARS.kindled.short + ' is in play and a hero stands in that wood.'],
+  ['heading', 'Asleep, then awake'], ['line', 'At first he stands still. After the first card or battle half of the wood he walks 2 regions.'],
+  ['heading', 'What he does'], ['line', 'He adds a combat die when the defender stands in ' + REG.whisperwood.n + ', ' + REG.corvel.n + ' or among the Thrakans.'], ['line', 'When you play a card of the wood, one miss is rolled again.'],
+  ['line', 'In the wood and among the Thrakans he counts as a hero for your cards. He leads nobody and wakes no nation.']] }];

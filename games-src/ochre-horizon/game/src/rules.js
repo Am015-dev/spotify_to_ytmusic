@@ -109,9 +109,9 @@
       ['line', 'Tags are the small round pictures on a card. Some cards, goals and prizes count them.']].concat(Object.keys(OHART.TAG).map(function (t) { return ['row', rbTag(t), OHART.TAG[t][1], '']; })) },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'The rules, prices and card functions follow the published base game. Names, words and pictures of cards, companies and places are our own.'],
-      ['line', 'Not in this game: expansions and other maps.'],
-      ['line', 'The map layout is taken from a written description and was not checked space by space.'],
+      ['line', 'The extra boxes are off until you turn them on in a new game.'],
       ['note', 'Letters: Righteous (Astigmatic) and Space Grotesk (Florian Karsten), SIL Open Font License.']] }];
+  rbPages.splice(rbPages.length - 1, 0, ...boxPages());   // a page for each extra box, before the last one
   GXR.init({ key: 'ochre-horizon', title: 'Rules and symbols', pages: rbPages, opens: '[data-do="rules"]',
     colors: { paper: '#fbf1d8', ink: '#2a1a22', soft: '#5a3f45', line: '#d8bd8a', head: '#5a3324', headInk: '#fbe9c4', go: '#a8431f', goInk: '#fff', tile: '#e8cf9c' } });
 })();

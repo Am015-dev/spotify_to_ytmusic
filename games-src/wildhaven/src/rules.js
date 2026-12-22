@@ -79,23 +79,26 @@ var WH_RULEBOOK = (function () {
       ['row', act('association'), 'Task costs', 'Strength: reputation 2 (gain 2 reputation), partner zoo 3, university 4, conservation project 5.'],
       ['row', ic('worker'), 'Helpers', 'A second worker on the same task costs 2 workers.'],
       ['line', 'Side I: one task. Side II: several different tasks within your strength, and one donation after a task.'],
-      ['line', 'Donation cost goes up: 2, 2, 5, 5, 7, 7, 10, 10, then 12 (2 players: 2, 5, 7, 10, 12).']] },
+      ['line', 'Donation cost goes up: 2, 5, 5, 7, 7, 10, 10, then 12 (2 players: 2, 5, 7, 10, 12).']] },
     { id: 'partners', sec: 'Association card', title: 'Zoos and universities', blocks: [
       ['row', ic('partner'), 'Partner zoo', 'The 3rd and 4th need side II. The 2nd upgrades an action card. The 3rd wakes a helper.'],
+      ['line', 'An animal that asks for a partner zoo wants one of its own continent. A sponsor takes any.'],
       ['row', ic('uni'), 'University', 'The 2nd upgrades an action card.'],
       ['row', ic('cons'), 'Map pay', 'The 4th partner zoo, the 3rd university and the last helper pay conservation on some maps.']] },
     { id: 'projects', sec: 'Association card', title: 'Projects', blocks: [
       ['row', ic('cons'), 'Support', 'Once per project. You may take a free level if you meet its condition. Move a left-edge token to gain its bonus: some pay once, others again at every break.'],
       ['line', 'Played projects above the board are capped at the player count (at least 2). The oldest is discarded.'],
-      ['row', bld('enc2'), 'Return projects', 'Need an enclosure of size 4+, 3 or 2- for their level. Lose the animal\'s appeal, then gain conservation. The enclosure flips to empty.']] },
+      ['row', bld('enc2'), 'Return projects', 'Need an enclosure of size 4+, 3 or 2- for their level. Lose the animal\'s appeal, then gain conservation. The enclosure flips to empty. Putting out a new one gives 1 reputation.'],
+      ['row', ic('partner'), 'Breeding projects', 'One animal of the kind and a partner zoo of its continent open every free level.']] },
     { id: 'sponsors', sec: 'Sponsors card', title: 'Sponsors', blocks: [
       ['row', act('sponsors'), 'Side I', 'Play one sponsor whose level is at most your strength.'],
-      ['row', ic('spon'), 'Side II', 'Play several sponsors with total level at most your strength + 1. Sponsors taken from the display in reach give money.'],
+      ['row', ic('spon'), 'Side II', 'Play several sponsors with total level at most your strength + 1. Sponsors from the display in reach cost their place number in money.'],
       ['row', ic('money'), 'Break option', 'Take money instead. Move the break marker +X and gain X money (2X money on side II).']] },
     { id: 'tokens', sec: 'Sting and Squeeze tokens', title: 'Sting and Squeeze', blocks: [
       ['line', 'They hit zoos with 5 appeal or more. A card never holds two of the same kind. Using the card removes them, and so does the break.'],
       ['row', ic('money'), 'Sting', 'Lies on the cards in the lowest slots. If your turn removes none while one still lies there, you pay 2 money.'],
-      ['row', ic('card'), 'Squeeze', 'Lies on the cards in the highest slots. That card has 2 strength less next time.']] },
+      ['row', ic('card'), 'Squeeze', 'Lies on the cards in the highest slots. That card has 2 strength less next time.'],
+      ['line', 'Friendly game: choose it when you start. Attack cards then have their solo effect.']] },
     { id: 'appeal', sec: 'Appeal track', title: 'Appeal track', blocks: [
       ['row', ic('appeal'), 'Appeal', 'Runs from 0 to 113. It is your main score and pays income at each break.'],
       ['table', [['Appeal', 'Money', 'Appeal', 'Money'], ['0', '5', '12-14', '14'], ['1', '6', '15-17', '15'], ['2', '7', '18-20', '16'], ['3', '8', '21-23', '17'], ['4', '9', '24-26', '18'], ['5', '10', '27-29', '19'], ['6-7', '11', '30-33', '20'], ['8-9', '12', '34-37', '21'], ['10-11', '13', '38-41', '22']]],
@@ -152,7 +155,9 @@ var WH_RULEBOOK = (function () {
     { id: 'solo', sec: 'Solo mode', title: 'Solo mode', blocks: [
       ['row', ic('again'), 'Against the clock', 'Six rounds of 7, 6, 5, 4, 3 and 2 turns (27 turns in all). A break follows each of the first five.'],
       ['row', ic('appeal'), 'Start appeal', 'It depends on difficulty: easy and normal 20, hard 10, expert 0.'],
-      ['line', 'You win if your final score is 0 or more.']] },
+      ['line', 'You win if your final score is 0 or more.'],
+      ['line', 'Attack cards do what their solo line says. The final card that compares you with a neighbour stays in the box.'],
+      ['row', ic('twice'), '3 in a row', 'Used cards, projects, offered maps and bonus tiles stay out of the next game. The three scores together must be 0 or more.']] },
     { id: 'bonus1', sec: 'Map bonus spaces', title: 'Map bonus spaces', size: [48, 48], blocks: [['line', 'A bonus space pays once, when you build over it.']].concat(legend(['x', 'm2', 'm5', 'm10', 'card'])) },
     { id: 'bonus2', sec: 'Map bonus spaces', title: 'More bonus spaces', size: [48, 48], blocks: legend(['rep', 'worker', 'clever', 'spon', 'mult']) },
     { id: 'bonus3', sec: 'Map bonus spaces', title: 'Zoos and patrons', size: [48, 48], blocks: legend(['zoo', 'uni', 'kiosk', 'patron']) },
@@ -162,7 +167,7 @@ var WH_RULEBOOK = (function () {
       ['line', 'The zoo deck is the animal, sponsor and non-starting project cards together (212 cards).']] },
     { id: 'about', sec: 'About', title: 'About this version', blocks: [
       ['line', 'Names, words and drawings are ours. Numbers, costs and card effects follow the published game.'],
-      ['line', 'Nine of the ten zoo maps have the published spaces. River Bend is our own drawing on the same grid, because we found no public picture of that one.']] }];
+      ['line', 'All ten zoo maps have the published spaces.']] }];
   // every page ends with a picture of the book; it is drawn when its page is opened (String() of the line asks for it)
   var PIC = { win: 'f-007', turn: 's-262', xtok: 's-209', strength: 's-230', actions: 's-254', animals: 'ui-act-animals', animals2: 'a-426', build: 'ui-act-build', place: 's-217', cards: 'ui-act-cards', assoc: 'ui-act-association', partners: 'z-PZ-Africa', projects: 'p-113', sponsors: 'ui-act-sponsors', tokens: 'a-475', appeal: 's-261', income: 's-220', cons: 'f-005', rep: 's-215', break: 's-256', kiosk: 's-246', end: 'f-009', end2: 's-264', example: 's-207', finals: 'f-001', setup: 's-208', setup2: 's-219', solo: 'a-410', bonus1: 's-262', bonus2: 'f-004', bonus3: 's-257', box: 's-229', about: 's-222' };
   PAGES.forEach(function (p) { if (PIC[p.id]) p.blocks.push(['line', { toString: function () { return '<img class="wh-rulepic" alt="" src="' + WHART.url(PIC[p.id]) + '">'; } }]); });

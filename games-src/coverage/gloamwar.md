@@ -142,20 +142,20 @@
 | Three players: one Empire player, never twice in a row the same nation or army |  | in | party-test.js: not the same nation twice running; the same mixed army |
 | Three and four players: who of the winning side has won |  | in | party-test.js: the Court: own conquests minus own losses; equal: both |
 
-### The old oak (small set) (2012, off by default): not started
+### The old oak (small set) (2012, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Hero card: the old oak | 1 | 0 | missing | PHOTO |
-| Figure | 1 | 0 | missing | PHOTO |
+| Hero card: the old oak | 1 | 1 | in | PHOTO |
+| Figure | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Seven heroes and two raised forms | adds: A Levy die brings him into the whispering wood when the raised lamplighter is in play and a hero stands there; level 0, no leadership | missing |  |
-| Only heroes count for card texts | exception: In the wood or a Thrakan region he counts as a hero for event and battle cards | missing |  |
-| Each die of a wood card is rolled once | exception: One miss of any of the three wood cards is rolled again | missing |  |
-| Heroes give +1 die in battle | adds: He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region | missing |  |
-| Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | missing |  |
+| Seven heroes and two raised forms | adds: A Levy die brings him into the whispering wood when the raised lamplighter is in play and a hero stands there; level 0, no leadership | in | oak-test.js: a Levy brings him; level 0, no leadership |
+| Only heroes count for card texts | exception: In the wood or a Thrakan region he counts as a hero for event and battle cards | in | oak-test.js: a companion for cards in the wood and among the Thrakans only |
+| Each die of a wood card is rolled once | exception: One miss of any of the three wood cards is rolled again | in | oak-test.js: one miss is rolled again |
+| Heroes give +1 die in battle | adds: He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region | in | oak-test.js: +1 die against an army among the Thrakans |
+| Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | in | oak-test.js: asleep he does not walk; awake he walks 2; a battle half of the wood wakes him too |
 | The three wood cards | combination: With the hidden peoples: another card for him; the march of the wood or a call of the wood makes him level 2 | missing: His second card: only this sentence is public |  |
 
 ### Keepers of the lamps (2012, off by default): not started

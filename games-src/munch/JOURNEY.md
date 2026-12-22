@@ -30,29 +30,29 @@ No market: it would be a list of numbers. Nothing in the story says where cards 
 | # | Id | Stop | Rivals | Rule card for everybody | New cards in the decks | Treasures | Wins at | Win rate Easy / Medium / Hard | Rounds |
 |---|---|---|---|---|---|---|---|---|---|
 | | | **The Front Hall** | | | | | | | |
-| 1 | c1 | The First Door | Pip, Tansy | none | none | 2 | 5 | 83 % / 74 % / 66 % | 6 |
-| 2 | c2 | Occupied! | Tansy, Pip | none | none | 2 | 5 | 89 % / 80 % / 67 % | 5 |
-| 3 | n1 | Sorry in Advance | Pip, Grub | Help win a fight and you go up a level too. | none | 2 | 6 | 88 % / 76 % / 59 % | 7 |
-| 4 | n2 | Forwards, Backwards | Bodkin, Tansy | Everyone has +1 to run away. | none | 2 | 6 | 89 % / 75 % / 58 % | 7 |
-| 5 | c3 | Grub's Toll, boss | Grub, Pip | 700 gold of items buys a level. | none | 2 | 7 | 90 % / 71 % / 60 % | 6 |
+| 1 | c1 | The First Door | Pip, Tansy | none | none | 2 | 5 | 83 % / 74 % / 63 % | 5 |
+| 2 | c2 | Occupied! | Tansy, Pip | none | none | 2 | 5 | 83 % / 81 % / 59 % | 6 |
+| 3 | n1 | Sorry in Advance | Pip, Grub | Help win a fight and you go up a level too. | none | 2 | 6 | 87 % / 71 % / 62 % | 6 |
+| 4 | n2 | Forwards, Backwards | Bodkin, Tansy | Everyone has +1 to run away. | none | 2 | 6 | 85 % / 72 % / 61 % | 6 |
+| 5 | c3 | Grub's Toll, boss | Grub, Pip | 700 gold of items buys a level. | none | 2 | 7 | 87 % / 70 % / 54 % | 7 |
 | | | **The Wet Floor** | | | | | | | |
-| 6 | c4 | Four at the Table | Bodkin, Pip, Tansy | none | none | 3 | 8 | 92 % / 67 % / 55 % | 8 |
-| 7 | n3 | Cousins to Tea | Grub, Tansy | none | Orcs | 3 | 9 | 78 % / 66 % / 63 % | 8 |
-| 8 | c5 | The Unpaid Bill | Grub, Tansy, Pip | Everyone started with 5 more treasures. | none | 5 | 9 | 86 % / 63 % / 53 % | 7 |
-| 9 | n4 | Bodkin Sings | Bodkin, Morwen, Tansy | none | Small Folk | 3 | 9 | 80 % / 57 % / 53 % | 7 |
-| 10 | c6 | Morwen's List, boss | Morwen, Bodkin, Tansy | No charity: extra cards are thrown away. | Orcs | 3 | 10 | 78 % / 58 % / 51 % | 9 |
+| 6 | c4 | Four at the Table | Bodkin, Pip, Tansy | none | none | 3 | 8 | 91 % / 68 % / 53 % | 8 |
+| 7 | n3 | Cousins to Tea | Grub, Tansy | none | Orcs | 3 | 9 | 76 % / 64 % / 53 % | 8 |
+| 8 | c5 | The Unpaid Bill | Grub, Tansy, Pip | Everyone started with 5 more treasures. | none | 5 | 9 | 83 % / 60 % / 51 % | 7 |
+| 9 | n4 | Bodkin Sings | Bodkin, Morwen, Tansy | none | Small Folk | 3 | 9 | 77 % / 60 % / 46 % | 7 |
+| 10 | c6 | Morwen's List, boss | Morwen, Bodkin, Tansy | No charity: extra cards are thrown away. | Orcs | 3 | 10 | 77 % / 61 % / 52 % | 9 |
 | | | **The Stables** | | | | | | | |
-| 11 | c7 | Pony Rides | Pip, Grub, Bodkin | none | Saddle Up | 3 | 10 | 70 % / 59 % / 41 % | 7 |
-| 12 | n5 | Help Wanted | Wrenna, Grub, Pip | Every won fight gives 1 extra treasure. | Saddle Up | 3 | 10 | 71 % / 55 % / 49 % | 6 |
-| 13 | c8 | Mind the Elbows | Bodkin, Grub, Tansy, Pip | none | Small Folk | 3 | 10 | 74 % / 47 % / 41 % | 8 |
-| 14 | n6 | He Has a Job at the Bank | Tansy, Morwen, Grub | none | Wild Things | 3 | 10 | 69 % / 55 % / 49 % | 8 |
-| 15 | c9 | All According to Plan, boss | Wrenna, Morwen, Tansy | none | Saddle Up, Wild Things | 3 | 10 | 65 % / 54 % / 38 % | 6 |
+| 11 | c7 | Pony Rides | Pip, Grub, Bodkin | none | Saddle Up | 3 | 10 | 76 % / 62 % / 43 % | 6 |
+| 12 | n5 | Help Wanted | Wrenna, Grub, Pip | Every won fight gives 1 extra treasure. | Saddle Up | 3 | 10 | 70 % / 58 % / 43 % | 6 |
+| 13 | c8 | Mind the Elbows | Bodkin, Grub, Tansy, Pip | none | Small Folk | 3 | 10 | 70 % / 53 % / 42 % | 8 |
+| 14 | n6 | He Has a Job at the Bank | Tansy, Morwen, Grub | none | Wild Things | 3 | 10 | 69 % / 55 % / 48 % | 8 |
+| 15 | c9 | All According to Plan, boss | Wrenna, Morwen, Tansy | none | Saddle Up, Wild Things | 3 | 10 | 67 % / 52 % / 37 % | 6 |
 | | | **The Bottom** | | | | | | | |
-| 16 | n7 | The Floor That Walks | Grub, Wrenna, Pip | Starts in the Brass Corridor. | Cellars | 3 | 10 | 65 % / 55 % / 35 % | 9 |
-| 17 | n8 | Nobody Is Quite Dead | Morwen, Bodkin, Grub | Starts in the Hall of Bones. | Small Folk, Cellars | 3 | 10 | 64 % / 51 % / 34 % | 8 |
-| 18 | n9 | They Brought Chairs | Bodkin, Tansy, Grub, Pip | Starts on the Crowded Stairs. | Saddle Up, Cellars | 3 | 10 | 55 % / 47 % / 30 % | 7 |
-| 19 | n10 | One Honest Game | Pip, Wrenna, Morwen | Starts in the Spring Wall Room. | Wild Things, Cellars | 3 | 10 | 56 % / 43 % / 29 % | 7 |
-| 20 | c10 | The Last Door, boss | Hobb, Morwen, Wrenna | Starts on the Beetle Floor. | all five | 3 | 10 | 59 % / 42 % / 30 % | 6 |
+| 16 | n7 | The Floor That Walks | Grub, Wrenna, Pip | Starts in the Brass Corridor. | Cellars | 3 | 10 | 60 % / 50 % / 36 % | 8 |
+| 17 | n8 | Nobody Is Quite Dead | Morwen, Bodkin, Grub | Starts in the Hall of Bones. | Small Folk, Cellars | 3 | 10 | 62 % / 53 % / 31 % | 8 |
+| 18 | n9 | They Brought Chairs | Bodkin, Tansy, Grub, Pip | Starts on the Crowded Stairs. | Saddle Up, Cellars | 3 | 10 | 52 % / 44 % / 36 % | 7 |
+| 19 | n10 | One Honest Game | Pip, Wrenna, Morwen | Starts in the Spring Wall Room. | Wild Things, Cellars | 3 | 10 | 55 % / 43 % / 33 % | 7 |
+| 20 | c10 | The Last Door, boss | Hobb, Morwen, Wrenna | Starts on the Beetle Floor. | all five | 3 | 10 | 59 % / 42 % / 31 % | 6 |
 
 Ids c1 to c10 are the old chapters: a player keeps the stars and prizes, and a new stop in front of a won old one counts as passed.
 
