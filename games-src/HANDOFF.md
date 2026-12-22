@@ -1,11 +1,11 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
-## 22 Dec 17:45 UTC
+## 22 Dec 17:36 UTC
 - Owner 17:28: "use all workers and speed up to publish". 17 publish workers started 17:34 (BRIEF-PUBLISH.md, all 28 games without another worker), plus gloamwar, hand-still, nebula-aces/thornbound = 20.
 - Their verdicts land in REVIEWS/publish/<slug>.md (READY or NOT READY) with two pictures each. READY games go on ONE page for the owner's look; the games he names are recorded
   (`build-all.py <slug>`, then `--approve-visual <slug>`: records the new staged build since today) and published in batches of a few, row in DEPLOYS.md.
-- Meadowfold, Sunglaze: 25 checks pass, 5 picture comparisons fail (scenarios.log, 16:50 run); pictures of the new screens sent to him 17:45.
+- Meadowfold, Sunglaze: 25 checks pass, 5 picture comparisons fail (scenarios.log, 16:50 run); pictures of the new screens sent to him 17:36.
 
 ## 22 Dec 17:10 UTC
 - Basileia stays the two-player war game (owner). Its worker was stopped by mistake at 17:05 and started again.
