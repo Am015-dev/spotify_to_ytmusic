@@ -57,39 +57,24 @@ html.sk.ph.ph .dlg.start>.acts .btn{width:100%;margin:0;min-height:56px;font-siz
 html.sk.ph.ph .dlg.start>.acts .btn.primary{order:-1;min-height:70px}
 html.sk.ph.ph .dlg.start>.acts .btn.primary span{font-size:22px!important}
 html.sk.ph.ph .dlg.start>.acts .btn :is(span,small){background:none;font-size:15px!important}
-html.sk.ph.ph .dlg.start details.custom{border:0;border-top:1px solid rgba(31,23,48,.2);border-radius:0;background:none;margin:12px 0 0;padding:4px 0 0}
+
 html.ph.ph.ph .dlg.start>p.small{padding:0;margin:10px 0 0}
-html.ph.ph.ph .dlg.start>details.custom+.acts{margin-top:10px!important}
-html.ph.ph.ph .dlg.start details.custom summary{min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink);font-weight:700}
+
 html.ph.ph.ph .dlg.start p.small.muted,html.ph.ph.ph .dlg .muted{color:var(--muted)!important}
 html.ph.ph.ph:has(.dlg.start) header.gx-bar{visibility:hidden}
 
 /* ---- every panel and drawer: paper inside the painted metal frame's place, ink text, a plain heading ---- */
-html.sk.ph.ph .gx-drawer,html.sk.ph.ph #modal .dlg:not(.paper),html.sk.ph.ph .gxc-sheet,html.sk.ph.ph .gxc-scene,html.sk.ph.ph .gxc-boss,html.sk.ph.ph .gxc-res{--ink:#1f1730;--ink2:#43385a;--muted:#5b5070;--card:#fffdf6;--paper:#fff6e0;--gxc-ink:#1f1730;--gxc-dim:#43385a;
+html.sk.ph.ph #modal .dlg:not(.paper),html.sk.ph.ph .gxc-sheet,html.sk.ph.ph .gxc-scene,html.sk.ph.ph .gxc-boss,html.sk.ph.ph .gxc-res{--ink:#1f1730;--ink2:#43385a;--muted:#5b5070;--card:#fffdf6;--paper:#fff6e0;--gxc-ink:#1f1730;--gxc-dim:#43385a;
   border:2px solid #1f1730;border-image:none;border-radius:18px;background:#fff6e0;color:#1f1730;filter:none;box-shadow:0 14px 34px rgba(31,23,48,.5)}
-html.ph.ph.ph .gx-drawer{padding:0;overflow:hidden;border:2px solid #1f1730}
-html.ph-p.ph.ph.ph .gx-drawer{border-radius:18px 18px 0 0;border-width:2px 0 0;padding-bottom:var(--sab,0px)}
-html.sk.ph.ph .gx-drawer-head{background:#fff6e0;border-bottom:2px solid rgba(31,23,48,.16);border-radius:16px 16px 0 0;box-shadow:none;color:#1f1730;padding:8px 12px 8px 16px}
-html.sk.ph.ph .gx-drawer-head h2,html.sk.ph.ph .gx-drawer h3,html.sk.ph.ph #modal .dlg h2,html.sk.ph.ph #modal .dlg h3{color:#1f1730;text-shadow:none;-webkit-text-stroke:0}
-html.sk.ph.ph .gx-drawer-head h2{font-size:22px}
-html.sk.ph.ph .gx-drawer-head .gx-x{color:#1f1730;background:none;filter:none;text-shadow:none}
-html.ph.ph.ph .gx-drawer-body{padding:12px 16px 20px}
-html.ph.ph.ph .gx-drawer .log,html.ph.ph.ph .gx-drawer :is(ol,ul) li *{color:#43385a}
-html.ph.ph.ph #gxhset .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-html.sk.ph.ph .btn.mrow{border-image-source:url(media/ui-button-cream-c.webp);border-image-slice:30 42 fill;border-image-width:8px 12px;color:var(--ink);text-shadow:none;text-align:left}
-html.ph.ph.ph.ph .btn.mrow{border-width:8px 12px;border-style:solid;padding:2px 8px;font-size:17px;font-weight:700}
-html.sk.ph.ph .menu .btn.mrow>span,html.sk.ph.ph .menu .btn.mrow>small,html.sk.ph.ph .menu .btn>small,html.sk.ph.ph .menu .btn>span,html.sk.ph.ph #gxhset .mrow>span{background:none;color:var(--ink2);padding:0;border-radius:0}
-html.sk.ph.ph #gxhset,html.sk.ph.ph #gxhset *{color:var(--ink)!important;text-shadow:none!important;background-color:transparent}
-html.sk.ph.ph #gxhset .btn{border:2px solid var(--line)!important;border-radius:10px;min-height:44px;background:var(--card)!important}
-html.sk.ph.ph #gxhset .btn[aria-pressed=true]{background:var(--go)!important}
-html.ph.ph.ph .gx-drawer :is(li,p,small,.small,.muted):not(.btn *):not(.chip):not(.mc *){color:inherit;opacity:1}
+
+html.sk.ph.ph #modal .dlg h2,html.sk.ph.ph #modal .dlg h3{color:#1f1730;text-shadow:none;-webkit-text-stroke:0}
+
 html.ph.ph.ph .dlg .acts:has(>.btn.primary),html.sk.ph.ph .dlg .acts:has(>.btn.primary){background:none}
 /* the shop pop-up shares the same head */
 html.ph.ph.ph #pcx{background:var(--paper)}
 html.ph.ph.ph .pcx-h{background:var(--paper);border-bottom:2px solid rgba(31,23,48,.16);border-top:2px solid var(--line)}
 html.ph.ph.ph .pcx-h b{color:var(--ink);text-shadow:none;font-weight:700}
 html.ph.ph.ph .pcx-h .gx-x{border-width:2px;background:var(--card);color:var(--ink)}
-html.ph.ph.ph .pcard b,html.ph.ph.ph .mon>b{font-weight:700}
 
 /* ---- "You are X": the monster is the hero of the sheet ---- */
 html.ph.ph.ph #ob #obmid #choice{border:2px solid var(--line);border-radius:20px;background:#fff6e0;color:var(--ink);box-shadow:0 10px 30px rgba(31,23,48,.5);padding:14px 16px 16px;scrollbar-width:none}
@@ -145,6 +130,7 @@ html.ph.ph.ph #ob .obc.ok{box-shadow:0 0 0 3px #12a150,var(--lift)}
 html.ph.ph.ph #ob .obc b{font-size:15px;font-weight:700;letter-spacing:-.1px}
 html.ph-p.ph.ph #ob .obc .fx{display:block;font-size:14px;font-weight:400;line-height:1.15;-webkit-line-clamp:none;overflow:visible}
 html.ph.ph.ph #ob .obbig,html.ph.ph.ph #ob .obbig:is(.K,.D,.C){border-width:2px;background:var(--paper);box-shadow:0 10px 26px rgba(31,23,48,.5);padding:12px 14px}
+
 html.ph.ph.ph #ob .obbig .ex{border:0;background:none;box-shadow:none;padding:0;color:#a3281d;font-weight:700}
 html.ph.ph.ph #ob .obbig .obbtns .btn{border-image:none;filter:none;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
 html.ph.ph.ph #ob .obbig .obbtns .obbuy{background:var(--go)}
@@ -207,11 +193,10 @@ html.sk.ph-l.ph.ph .gx-dock .gx-dock-head{background:var(--paper);border-radius:
 html.sk.ph-l.ph.ph .gx-dock-head .gx-dt{background:none;color:var(--ink);text-shadow:none;font-weight:700}
 
 /* bare text lines up with the text inside the framed rows */
-html.ph.ph.ph .dlg.start details.custom summary,html.ph.ph.ph .dlg.start>p.small,html.ph.ph.ph #gxhset .mrow{padding-left:12px;padding-right:12px}
-html.ph.ph.ph .gx-drawer-head{padding:8px 12px 8px 28px;border-bottom:2px solid rgba(31,23,48,.16)}
-html.ph.ph.ph .gx-drawer-head h2{font-size:22px}
+html.ph.ph.ph .dlg.start>p.small{padding-left:12px;padding-right:12px}
+
 html.ph.ph.ph .gxc-act small{padding:0 30px}
-html.ph.ph.ph.ph #gxhset .btn{padding:0 12px;min-width:44px;border-width:2px;border-style:solid}
+
 /* 22 Dec faults: "You" on my monster and chip; the rival's step waits for a tap */
 html.ph .bm.you,html.ph .bm.who{background:#fffdf6;color:#1a1320;border:2px solid #1a1320;border-radius:8px;padding:2px 8px;font:900 14px/1.2 Nunito,sans-serif;white-space:nowrap}
 html.ph .bm.you{background:#ffd23f}

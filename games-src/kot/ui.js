@@ -51,45 +51,42 @@ function renderPanel(){
   ro.innerHTML=G.phase==='roll'?`Rolls left: ${Array.from({length:Math.max(G.rolls,rerollsOf(p))},(_,k)=>`<span class="pip ${k<G.rolls?'':'used'}"></span>`).join('')}`:'<span class="muted small">Dice resolved.</span>';
   pv.innerHTML=G.phase==='roll'&&G.dice.length?`<b>${humanTurn()?'If you smash now':'These dice give'}:</b> ${esc(scoreDice(p,G.dice).text)}.${humanTurn()?pairNote(G.dice):''}`:'';
   const buyPh=humanTurn()&&G.phase==="buy";const sg=buyPh?suggestCard(p):-1;
-  document.getElementById('market').innerHTML=G.market.map((id,k)=>{const C=CARDS[base(id)];const c=costOf(p,id);return `<div class="pc ${C.t} ${k===sg?'sugg':''}"><div class="hd"><span class="nm">${esc(C.n)}</span><span class="cost" aria-label="costs ${c} energy">${c}</span></div><div class="art" aria-hidden="true">${cardIcon(id)}</div><span class="ty">${chipOf(C)}${C.kw?' · '+C.kw.toUpperCase():''}</span><p>${cx(C.x)}</p>${buyPh?`<button class="btn buy ${canBuy(p,k)?'primary':''}" data-card="${k}" ${canBuy(p,k)?'':'disabled'}>${esc(buyLabel(p,k))}</button>`:''}</div>`}).join('')+`<p class="small muted" style="grid-column:1/-1;margin:.2rem 0 0"><i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards in the deck. <b>ONE-SHOT</b> cards happen at once. <b>PERMANENT</b> cards stay with you. <b>SAVE FOR LATER</b> cards wait until their moment (you get a pop-up).</p>`;
+  document.getElementById('market').innerHTML=G.market.map((id,k)=>{const C=CARDS[base(id)],c=costOf(p,id),ok=canBuy(p,k);return `<div class="pn-sale ${k===sg?'sugg':''}">${cardPic(id,'pn-pic')||`<span class="pn-pic">${cardIcon(id)}</span>`}<h3>${esc(C.n)}</h3><p class="k"><span class="pn-cost" aria-label="costs ${c} energy">${pnIcon('E')}${c}</span><span>${PN_KIND[C.t]||'Card'}${C.kw?', '+esc(C.kw):''}</span></p><p>${esc(C.x)}</p>${buyPh?`<button class="pb ${ok?'go':''}" data-card="${k}" ${ok?'':'disabled'}>${esc(buyLabel(p,k))}</button>`:''}</div>`}).join('')+`<p class="pn-note"><i class="cc-back" aria-hidden="true"></i>${G.deck.length} cards are left in the deck. How each kind works: Rules, Power cards.</p>`;
   renderBuyMini(p,buyPh,sg);
   const who2=me||p;
-  const tk=who2.tok||{};const list=[...who2.cards.map(id=>{const C=CARDS[base(id)];const b=base(id);return `<div class="mc ${C.t}">${cardPic(id,'cthumb')}<b>${esc(C.n)}</b>${C.t==='C'?` <i>consumable · ${esc(C.kw)}</i>`:''}${b==='smoke'?` (${tk.smoke} puffs)`:''}${b==='cell'?` (${tk.cell} energy on it)`:''}${b==='mimic'&&tk.mim?` (copying ${esc(CN(tk.mim.id))})`:''}${(tk.ufo||[]).includes(id)?' ':''}<br>${cx(C.x)}</div>`}),
-    ...who2.evo.map(e=>`<div class="mc E">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>${EVO[e].t==='P'?'permanent':'temporary'} evolution in play</i>${e===18&&tk.icy?` (copying ${esc(evoName(tk.icy.e))})`:''}${e===24?` (${tk.adapt} tokens)`:''}<br>${esc(evoText(e))}</div>`),
-    ...(who2===me||!me||G.mode==='hot'||G.mode==='ai'?who2.hand.map(e=>`<div class="mc E hand">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>in hand (${EVO[e].t==='P'?'permanent':'temporary'}${EVO[e].kw?', '+EVO[e].kw:''})</i><br>${esc(evoText(e))}</div>`):[])];
-  if(tk.poison||tk.shrink)list.unshift(`<div class="mc B"><b>${tk.poison?' Poison tokens: '+tk.poison+' ':''}${tk.shrink?' Shrink tokens: '+tk.shrink:''}</b><br>Poison: lose 1 heart per token at the end of your turn. Shrink: roll 1 die fewer per token. A heart die outside the city can remove one token.</div>`);
-  if(G.frz&&G.frz.t===who2.i)list.unshift(`<div class="mc E"><b>❄ ${esc(evoName(11))}</b> from ${esc(mname(P(G.frz.o)))}${G.tf&&G.tf.void&&G.active===who2.i?`: your ${esc(fname(G.tf.void))} faces do nothing this turn`:''}</div>`);
-  if(exOn('curse'))list.unshift(`<div class="mc K"><b>𓂀 Curse: ${esc(CURSES[G.curse].n)}</b><br>${cx(CURSES[G.curse].x)}<br><i>Ankh: ${esc(CURSES[G.curse].a)} Snake: ${esc(CURSES[G.curse].s)}</i><br> Brass Beetle: <b>${scarab()>=0?esc(mname(P(scarab()))):'nobody'}</b></div>`);
-  if(exOn('tower'))list.unshift(`<div class="mc T"><b> Crown Spire levels: ${G.tower.map((o,l)=>`${l+1}: ${o<0?'free':esc(mname(P(o)))}`).join(' · ')}</b><br>Already in the city, resolve four 1s to climb one level. Reaching level 3 wins.</div>`);
-  if(exOn('wick'))list.unshift(`<div class="mc W"><b> Menace: ${who2.wk}/10</b> (tiles at 3, 6 and 10)</div>`);
-  if(exOn('bers')&&who2.tok.berserk)list.unshift(`<div class="mc B"><b> RAMPAGE!</b><br>You roll the rampage die. Heal with hearts to calm down.</div>`);
-  if(exOn('cult'))list.unshift(`<div class="mc M"><b> Cultists: ${who2.cult}</b><br>Four of a kind gains one (per face). Spend one on your turn for a heart, an energy or a reroll.</div>`);
-  if(mbOn())list.unshift(`<div class="mc M"><b> Brainjack tokens: ${who2.mb}</b><br>When another monster finishes rolling, spend one to resolve its dice as yours and take its Enter and Buy steps; it then rolls again.</div>`);
-  document.getElementById('mine').innerHTML=list.length?list.join(''):'<span class="muted small">No cards yet. Buy them with energy after rolling.</span>';
-  const dm=document.getElementById('dr-mine');if(dm)dm.querySelector('h2').textContent=me?`Your cards (${mname(me)})`:`${mname(who2)}'s cards`;
+  const tk=who2.tok||{};const list=[...who2.cards.map(id=>{const C=CARDS[base(id)],b=base(id);return pnCard(id,C.n,[PN_KIND[C.t]+(C.kw?', '+C.kw:''),b==='smoke'?tk.smoke+' puffs left':'',b==='cell'?tk.cell+' energy on it':'',b==='mimic'&&tk.mim?'copies '+CN(tk.mim.id):''].filter(Boolean).join(' · '),C.x)}),
+    ...who2.evo.map(e=>pnCard(e,evoName(e),[(EVO[e].t==='P'?'Permanent':'Temporary')+' evolution, in play',e===18&&tk.icy?'copies '+evoName(tk.icy.e):'',e===24?tk.adapt+' tokens':''].filter(Boolean).join(' · '),evoText(e))),
+    ...(who2===me||!me||G.mode==='hot'||G.mode==='ai'?who2.hand.map(e=>pnCard(e,evoName(e),(EVO[e].t==='P'?'Permanent':'Temporary')+' evolution, in your hand'+(EVO[e].kw?', '+EVO[e].kw:''),evoText(e))):[])];
+  const info=(on,h,t)=>{if(on)list.unshift(`<div class="pn-card info"><div><b>${esc(h)}</b><p>${esc(t)}</p></div></div>`)};
+  info(tk.shrink,`Shrink tokens: ${tk.shrink}`,'You roll 1 die fewer for each. A heart die outside the city can remove one.');
+  info(tk.poison,`Poison tokens: ${tk.poison}`,'You lose 1 heart for each at the end of your turn. A heart die outside the city can remove one.');
+  if(G.frz&&G.frz.t===who2.i)info(1,evoName(11),`From ${mname(P(G.frz.o))}${G.tf&&G.tf.void&&G.active===who2.i?`: your ${fname(G.tf.void)} faces do nothing this turn.`:'.'}`);
+  if(exOn('curse'))info(1,`Curse: ${CURSES[G.curse].n}`,`${CURSES[G.curse].x} Ankh: ${CURSES[G.curse].a} Snake: ${CURSES[G.curse].s} Brass Beetle: ${scarab()>=0?mname(P(scarab())):'nobody'}.`);
+  if(exOn('tower'))info(1,`The Spire: ${G.tower.map((o,l)=>`level ${l+1} ${o<0?'free':mname(P(o))}`).join(', ')}`,'In the city already, resolve four 1s to climb one level. Level 3 wins.');
+  if(exOn('wick'))info(1,`Menace: ${who2.wk} of 10`,'You take a tile at 3, 6 and 10.');
+  info(exOn('bers')&&who2.tok.berserk,'Rampage','You roll the rampage die. Heal with hearts to calm down.');
+  if(exOn('cult'))info(1,`Cultists: ${who2.cult}`,'Four of a kind gains one for each face. Spend one on your turn for a heart, an energy or a reroll.');
+  if(mbOn())info(1,`Brainjack tokens: ${who2.mb}`,'When another monster finishes rolling, spend one to use its dice as yours. It then rolls again.');
+  document.getElementById('mine').innerHTML=list.length?list.join(''):'<p class="pn-none">No cards yet. Buy them with energy after you use your dice.</p>';
+  const dm=document.getElementById('dr-mine');if(dm)dm.querySelector('h2').textContent=me?'Your cards':`Cards of ${mname(who2)}`;
   const yb=document.getElementById('youbox');yb.classList.remove('hidden');
   yb.innerHTML=`<b class="t" style="color:#fff7dd;border-bottom:3px solid ${MONS[who2.m].c}">${esc(mname(who2))}</b> ${me?'(you)':''} <b>♥${who2.hp} ★${who2.vp} ⚡${who2.en}${mbOn()?' '+who2.mb:''}</b>${exIcons(who2)} · ${who2.cards.length} card${who2.cards.length===1?'':'s'}${who2.evo.length||who2.hand.length?` ·  ${who2.evo.length} in play, ${who2.hand.length} in hand`:''}<button class="btn" data-gx="dr-mine"> Details</button>`;
-  const L=document.getElementById('log');L.innerHTML=G.log.slice(0,80).map(l=>{const h=headline(l);return `<li class="${l.s>=0&&G.pl[l.s]&&G.pl[l.s].human&&G.mode==='solo'?'me':''}${h?' news':''}">${h?`<b>${esc(h)}</b><small>${esc(l.t)}</small>`:esc(l.t)}</li>`}).join('');
+  if(GX.open==='dr-log')document.getElementById('log').innerHTML=logHTML();
 }
 function renderBuyMini(p,buyPh,sg){const el=document.getElementById('buymini');
   if(!G||G.winner||G.phase!=='buy'||!G.market.length){el.classList.add('hidden');el.innerHTML='';return}el.classList.remove('hidden');
   el.innerHTML=`<h3>Cards for sale <button class="btn" data-gx="dr-market">🃏 Full view</button></h3>`+G.market.map((id,k)=>{const C=CARDS[base(id)];const c=costOf(p,id);
     return `<div class="bm ${C.t} ${k===sg?'sugg':''}"><span class="cost">${c}</span><span class="nm">${esc(C.n)} ${chipOf(C)}${C.kw?`<i>${esc(C.kw)}</i>`:''}</span>${buyPh?`<button class="btn ${canBuy(p,k)?'primary':''}" data-card="${k}" ${canBuy(p,k)?'':'disabled'} aria-label="Buy ${esc(C.n)}">${esc(buyLabel(p,k))}</button>`:'<span></span>'}<p>${cx(C.x)}</p></div>`}).join('')}
 // every monster's details (popup); the plates on the board show the short version
-function monDetail(p){const k=p.i;const hidden=(G.mode==='solo'||G.mode==='net')&&!(NET.on?k===NET.mySeat:p.human);
-  const cards=p.cards.map(id=>{const C=CARDS[base(id)];return `<div class="mc ${C.t}">${cardPic(id,'cthumb')}<b>${esc(C.n)}</b>${C.t==='C'?` <i>consumable · ${esc(C.kw)}</i>`:''}<br>${cx(C.x)}</div>`});
-  const evo=p.evo.map(e=>`<div class="mc E">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>evolution in play</i><br>${esc(evoText(e))}</div>`);
-  const hand=p.hand.length?(hidden?[`<div class="mc E hand"><b> ${p.hand.length} evolution card${p.hand.length===1?'':'s'} in hand</b> <i>hidden</i></div>`]:p.hand.map(e=>`<div class="mc E hand">${cardPic(e,'cthumb')}<b> ${esc(evoName(e))}</b> <i>in hand</i><br>${esc(evoText(e))}</div>`)):[];
-  const all=[...cards,...evo,...hand];
-  return `<div class="mon ${p.i===G.active&&!G.winner?'on':''} ${p.alive?'':'ko'}" id="mon-${k}"><b style="border-top:8px solid ${MONS[p.m].c}">${inCity(p.i)?'<i class="crn"></i> ':''}${esc(mname(p))}${(G.mode==='solo'&&p.human)||(NET.on&&k===NET.mySeat)?' <i>you</i>':''}${pname(p)?' <i>'+esc(pname(p))+'</i>':''}</b>
-    <div class="st2">${p.alive?`♥${p.hp}/${maxhp(p)} ★${p.vp} ⚡${p.en}${mbOn()?' '+p.mb:''}${exIcons(p)} · ${esc(where(p.i))}`:'Knocked out'}</div>
-    <div class="small muted" style="padding:0 .5rem .3rem">${esc(MONS[p.m].d)}</div><div class="mine">${all.length?all.join(''):'<span class="muted small">No cards.</span>'}</div></div>`}
-function renderScore(){const el=document.getElementById('score');if(!G){el.innerHTML='<p class="muted">No game yet.</p>';return}
+function monDetail(p){const k=p.i,me=(G.mode==='solo'&&p.human)||(NET.on&&k===NET.mySeat),hidden=G.mode==='hot'?k!==G.active:(G.mode==='solo'||G.mode==='net')&&!(NET.on?k===NET.mySeat:p.human);   // one shared screen: only the monster on turn sees its hand
+  const all=[...p.cards.map(id=>{const C=CARDS[base(id)];return pnCard(id,C.n,PN_KIND[C.t]+(C.kw?', '+C.kw:''),C.x)}),...p.evo.map(e=>pnCard(e,evoName(e),'Evolution in play',evoText(e))),
+    ...(hidden?(p.hand.length?[`<p class="pn-none">${p.hand.length} secret evolution${p.hand.length===1?'':'s'} in hand.</p>`]:[]):p.hand.map(e=>pnCard(e,evoName(e),'Evolution in hand',evoText(e))))];
+  const n=(ic,v,l)=>`<span aria-label="${v} ${l}">${pnIcon(ic)}${v}</span>`;
+  return `<section class="pn-monster ${p.i===G.active&&!G.winner?'on':''} ${p.alive?'':'ko'}" id="mon-${k}"><div class="pn-head">${pnFace(k)}${pname(p)?`<i>${esc(pname(p))}</i>`:''}<span class="where">${p.alive?(inCity(k)?'In ':'')+esc(inCity(k)?where(k):'Outside the city'):'Knocked out'}</span></div>
+    ${p.alive?`<p class="stats">${n('star',p.vp,'stars')}${n('H',p.hp+' of '+maxhp(p),'hearts')}${n('E',p.en,'energy')}${mbOn()?`<span>Brainjack ${p.mb}</span>`:''}</p>`:''}
+    ${all.length?all.join(''):'<p class="pn-none">No cards.</p>'}</section>`}
+function renderScore(){const el=document.getElementById('score');if(!G){el.innerHTML='<p class="pn-none">No game yet.</p>';return}
   el.innerHTML=G.pl.map(monDetail).join('')}
-function renderLegend(){document.getElementById('legend').innerHTML=[
-  ['1','Three 1s score 1 star; each extra 1 adds 1 more.'],['2','Three 2s score 2 stars, +1 per extra.'],['3','Three 3s score 3 stars, +1 per extra.'],
-  ['E','Energy: 1 each. Spend it on power cards.'],['C','Claw: 1 damage each. From the city you hit everyone outside; from outside you hit the city.'],['H','Heart: heal 1 each (not while in the city). Three hearts also draw an evolution when evolutions are on.']]
-  .map(([f,t])=>faceSVG(f)+`<span>${t}</span>`).join('')}
 
 // ---------- modal ----------
 // The title is drawn once, by the TITLE_READY=true;render() line at the end of dev.js, after every game script has defined its buttons.
@@ -115,6 +112,7 @@ const exOnSetup=e=>e.k==='evo'?UI.evo:!!UI.ex[e.k];
 function extrasLine(){const chip=(on,at,n,c)=>`<button class="xt ${on?'on':''}" ${at} aria-pressed="${on}"><b>${esc(n)}</b><small>${esc(c)}</small></button>`;
   const L=EXPS.filter(e=>!e.two||UI.n===2);
   return `<div class="xts" role="group" aria-label="Extras of the box"><p>Extras: tap to add</p>${chip(UI.xp!=='base',`data-xp="${UI.xp==='base'?'trial':'base'}"`,'Brainjack','24 cards')}${L.map(e=>chip(exOnSetup(e),`data-exk="${e.k}"`,e.n,e.k==='evo'?`${UI.xp==='base'?48:72} cards`:e.c)).join('')}</div>`}
+const opt=(l,h,k,now,o)=>pnSeg(l,h,k,now,o).replace(/data-set="(\w+):([^"]*)"/g,'data-$1="$2"');   // the setup reads data-n, data-lvl, data-xp
 function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try{localStorage.removeItem(SAVE)}catch(e){}}const xp=UI.xp;
   const pool=MONS.map((M,k)=>k).filter(k=>xp!=='base'||k<6);if(!pool.includes(UI.mon))UI.mon=0;
   const xpn={base:'classic rules',trial:'Brainjack Taster',exp:'Brainjack Full Set'}[xp];const lv={easy:'Easy',normal:'Normal',hard:'Hard'}[UI.lvl]||'Normal';
@@ -126,54 +124,34 @@ function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try
     ${campStartBtn()}
    </div>
    ${extrasLine()}
-   <details class="custom" ${UI.custOpen?'open':''}><summary>Options ▸ <span class="small muted">rules, expansions, players, other ways to play</span></summary>
-   <p style="margin:.3rem 0 .2rem"><b>Your monster</b> <span class="small muted">(tap to choose)</span></p>
-   <div class="monpick">${pool.map(k=>`<button class="${UI.mon===k?'on':''}" data-mon="${k}" title="${esc(MONS[k].d)}">${monPic(k)}<span>${esc(MONS[k].n)}${MONS[k].x?' ':''}</span></button>`).join('')}</div>
-   <p class="small muted" style="margin:.2rem 0">${esc(MONS[UI.mon].n)}: ${esc(MONS[UI.mon].d)}.</p>
-
-   <div class="row"><b>Game:</b>${[['base','Classic'],['trial','Brainjack Taster'],['exp','Brainjack Full Set']].map(([k,l])=>`<button class="btn ${xp===k?'on':''}" data-xp="${k}">${l}</button>`).join('')}</div>
-   <p class="small muted" style="margin:.1rem 0 .3rem">${xp==='base'?'The classic game: best for a first game.':xp==='trial'?'Adds Brainjack tokens (steal another monster\'s roll), 3 new monsters and 24 new cards shuffled into the classic deck.':'Brainjack tokens and 3 new monsters, playing with only the 24 new cards.'}</p>
-   <p style="margin:.35rem 0 .15rem"><b>Expansions</b> <span class="small muted">(tap to switch on or off)</span> <button class="btn mini" data-preset="none">None</button><button class="btn mini" data-preset="all">All</button></p>
-   <div class="exps">${EXPS.filter(e=>!e.two||UI.n===2).map(e=>{const on=exOnSetup(e);return `<button class="ex ${on?'on':''}" data-exk="${e.k}"><b>${on?'✔':'＋'} ${esc(e.n)}</b><small>${esc(e.d)}</small></button>`}).join('')}</div>
-   <div class="row"><b>Computer skill:</b>${[['easy','Easy'],['normal','Normal'],['hard','Hard']].map(([k,l])=>`<button class="btn ${UI.lvl===k?'on':''}" data-lvl="${k}">${l}</button>`).join('')}<span class="small muted">${UI.lvl==='hard'?'Thinks ahead about every reroll.':UI.lvl==='easy'?'Makes mistakes. Good for learning.':'A solid, fair opponent.'}</span></div>
-   <div class="row"><b>Monsters:</b>${[2,3,4,5,6].map(k=>`<button class="btn ${UI.n===k?'on':''}" data-n="${k}">${k}</button>`).join('')}<span class="small muted">The Harbor (a second city space) opens with 5–6.</span></div>
-   <div class="acts" style="margin-top:.6rem">
-    <button class="btn" data-start="hot">Everyone on one screen<small>${UI.n} players take turns on this device.</small></button>
-    <button class="btn" data-start="ai">Watch the computer play<small>A quick way to see the rules in action.</small></button>
-   </div>${onlineBlock()}</details>
+   <details class="custom" ${UI.custOpen?'open':''}><summary><b>Options</b><small>Monster, players, extras, online</small></summary>
+   <section><h3>Your monster</h3><div class="monpick">${pool.map(k=>`<button class="${UI.mon===k?'on':''}" data-mon="${k}" aria-pressed="${UI.mon===k}" title="${esc(MONS[k].d)}">${monPic(k)}<span>${esc(MONS[k].n)}</span></button>`).join('')}</div>
+   <p class="pn-help">${esc(MONS[UI.mon].n)}: ${esc(MONS[UI.mon].d)}.</p></section>
+   <section><h3>Table</h3>
+   ${opt('Monsters',UI.n>4?'The Harbor is open: a second place in the city.':'','n',UI.n,[2,3,4,5,6].map(k=>[k,k]))}
+   ${opt('Rivals',UI.lvl==='hard'?'They think ahead about every reroll.':UI.lvl==='easy'?'They make mistakes. Good for learning.':'Solid and fair.','lvl',UI.lvl,[['easy','Easy'],['normal','Normal'],['hard','Hard']])}
+   ${opt('Cards',xp==='base'?'The classic deck. Best for a first game.':xp==='trial'?'Brainjack tokens, 3 new monsters and 24 new cards mixed into the classic deck.':'Brainjack tokens, 3 new monsters and only the 24 new cards.','xp',xp,[['base','Classic'],['trial','Taster'],['exp','Full set']])}</section>
+   <section><h3>Extras</h3>${EXPS.filter(e=>!e.two||UI.n===2).map(e=>{const on=exOnSetup(e);return `<div class="pn-row" role="group" aria-label="${esc(e.n)}"><div><b>${esc(e.n)}</b><p>${esc(e.d)}</p></div><span class="pn-seg">${[['On',on],['Off',!on]].map(([l,s])=>`<button type="button" ${s?'':`data-exk="${e.k}"`} aria-pressed="${s}">${l}</button>`).join('')}</span></div>`}).join('')}
+   <div class="pn-row"><div><b>All extras</b></div><span class="pn-seg"><button type="button" data-preset="all">All on</button><button type="button" data-preset="none">All off</button></span></div></section>
+   <section><h3>Other ways to play</h3><div class="pn-ways">
+    <button class="pb" data-start="hot"><b>Everyone on one screen</b><small>${UI.n} players take turns here</small></button>
+    <button class="pb" data-start="ai"><b>Watch the computer play</b><small>See the rules in action</small></button>
+   </div>${onlineBlock()}</section></details>
    <div class="acts" style="margin:.5rem 0">
     <button class="btn" data-gx="dr-rules"><b>Rules</b><small>How to play and what each dice face does</small></button>
     ${saved&&!saved.winner&&saved.pl?`<button class="btn" data-start="load">Continue saved game<small>Round ${saved.turn}, ${saved.pl.length} monsters</small></button>`:''}
    </div>
    <p class="small muted">The names, card text and art are original, for copyright reasons. The rules follow the published rulebook.</p></div>`}
-function rulesHTML(){return `<div>
-  <h3>How a turn works</h3><ol class="hat"><li>Roll the dice, up to 3 times.</li><li>Tap dice to keep them. Roll the rest.</li><li>Tap SMASH! to use the dice.</li><li>Buy a power card with ⚡, or skip.</li><li>Tap End turn.</li></ol>
-  <h3>Your turn in 5 steps</h3><ol><li><b>Roll</b> all dice. Keep any dice you like and reroll the rest, up to twice. You can reroll dice you kept earlier.</li>
-  <li><b>Resolve</b>: three of a kind of 1, 2 or 3 scores that many stars, and each extra matching die adds 1. Energy gives 1 each. Hearts heal 1 each, but only outside the city (max 10). Claws smash.</li>
-  <li><b>City</b>: from the city (Downtown or the Harbor) your claws hit every monster outside. From outside, they hit every monster in the city. When smashed by dice, a city monster may <b>yield</b>. It still takes the damage, and the smasher moves in. If Downtown is empty, you must move in (+1 star). With 5–6 monsters, if Downtown is taken and the Harbor is empty, you move into the Harbor.</li>
-  <li><b>Buy</b> power cards with energy. <b>New cards (2 ⚡)</b> throws the three cards for sale away and deals three fresh ones. <b>ONE-SHOT</b> cards happen at once, <b>PERMANENT</b> cards stay with you, <b>SAVE FOR LATER</b> cards wait for their moment.</li>
-  <li><b>End of turn</b> effects happen, then the next monster goes.</li></ol>
-  <h3>The city</h3><p>The crown marks the monster in Downtown. Starting your turn in the city scores 2 stars. You cannot heal with hearts there, and everyone outside is hitting you. When only four monsters remain, the Harbor closes.</p>
-  <h3>Brainjack expansion</h3><ul><li><b>Brainjack tokens</b>: every monster starts with 1. When another monster finishes rolling, you may spend one to resolve its dice as if they were yours. You then do your own Enter and Buy steps, and the Brainjacked monster rolls again from scratch.</li>
-  <li><b>Consumable</b> cards: you keep them until the moment their keyword applies, use them once, then discard them. You are asked automatically when you can use one.</li>
-  <li><b>Keywords</b>: ${Object.entries(KWHELP).map(([k,v])=>`<b>${KWN[k].toUpperCase()}</b>: ${esc(v)}`).join(' ')}</li>
-  <li><b>Evolutions</b> (optional): each monster has 8. Start with one of two; whenever you resolve three or more hearts (even in the city), look at two more and keep one. <b>Permanent</b> ones stay in play; <b>temporary</b> ones are used once. Some are played from your hand at a special moment: you get a pop-up when you can.</li>
-  <li><b>Taster</b> mixes the 24 new cards into the classic deck. <b>Full Set</b> uses only the new cards.</li></ul>
-  <h3>More expansions (switch them on at the start)</h3><ul>${EXPS.filter(e=>e.k!=='evo').map(e=>`<li><b>${esc(e.n)}</b>: ${esc(e.d)}</li>`).join('')}</ul>
-  <h3>Online play</h3><p class="small">On the start screen press <b>Host a game</b> and share the invite code. Friends open this same page (share it with them as Contributors or Editors first), type the code and press <b>Join a game</b>. The host's page runs the game. If the host leaves, the player in the lowest seat takes over automatically from the last calm moment (at worst, the current roll is replayed). Empty seats are filled with computer monsters, and if someone drops out the computer takes over their monster until they come back.</p>
-  <h3>Keyboard shortcuts</h3><p class="small"><b>R</b> reroll · <b>Space</b> resolve / end turn · <b>1–8</b> keep a die · <b>H</b> suggest dice · <b>P</b> pause the computer</p>
-  <h3>Winning</h3><p>Reach <b>20 stars</b> and survive your turn, or be the last monster standing. If everyone falls at once, nobody wins.</p>
-  <h3>About this version</h3><p class="small">All 66 classic cards, the 24 Brainjack cards, 72 evolutions, 12 costumes, 24 curses and 10 menace tiles follow the published cards, with new names and wording.</p>
-  <h3>House rules (kept on purpose)</h3><ul class="hat"><li>The first player is picked at random, not by a dice roll-off.</li><li>The 20-star win is checked when the active monster ends its turn; it must survive the turn.</li><li>Dice order: stars and energy come first. Hearts or claws next is your pick: you are asked when a monster you hit can strike back. Menu, Dice order, asks every time.</li><li>Evolutions: keep 1 of 2 cards at the start; resolving 3 hearts shows 2 and keeps 1.</li><li>Where an expansion card’s text was unclear, one reading is used (listed in rules-notes.md).</li></ul>
-  <h3>What is ours or left out</h3><p class="small">Names, pictures, card wording and the Journey are ours. Journey chapters may add their own rule; the chapter card says it. Extra monsters sold on their own and promo cards are left out.</p>
-  <div class="acts"><button class="btn primary" data-gx="close">Got it</button></div></div>`}
 
 function render(){if(isHost())netPush();if(G&&G.winner&&UI.wonSnd!==G.gid){UI.wonSnd=G.gid;snd('win');try{const me=G.pl.find(q=>q.human);if(G.mode==='solo'&&me&&G.winner==='P'+(me.i+1)&&!G.tut)localStorage.setItem('ccs_won','1')}catch(e){}if(ANIM){UI.statsT=setTimeout(()=>{UI.stats=true;render()},2600)}}if(V3.on)sync3D();else renderMap();renderScore();renderPanel();renderModal();
   if(window.GX&&GX.app&&G&&!G.winner&&!UI.info&&humanTurn()&&UI.dockTurn!==G.tid+':'+G.active){UI.dockTurn=G.tid+':'+G.active;GX.showDock()}
   try{if(typeof ppAfter==='function')ppAfter()}catch(e){}if(typeof FG!=='undefined')FG.paint()}
-const ORDERHTML=()=>'↕ Dice order: '+(UI.order==='ask'?'Ask me every time':'Ask me when it matters')+'<small>Hearts or claws first: your pick when a rival can strike back</small>';
 const SPEEDS=[['slow',1300],['normal',650],['fast',260]];
-function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];const b=document.getElementById('speedbtn');if(b)b.innerHTML='⏩ Speed: '+SPEEDS[k][0][0].toUpperCase()+SPEEDS[k][0].slice(1)+'<small>'+(k===2?'Rivals run on by themselves':'Rivals wait for your tap')+' (tap to change)</small>';try{localStorage.setItem('ccs_speed',k)}catch(e){}}
+function setSpeed(k){UI.speed=k;AIDELAY=SPEEDS[k][1];try{localStorage.setItem('ccs_speed',k)}catch(e){}}
+
+function freshGame(k){UI.info=false;let toured=false;try{toured=!!localStorage.getItem(TOUR);localStorage.setItem(TOUR,'1')}catch(x){}UI.firstGame=!toured&&k==='solo';newbieLvl();UI.intro=true;UI.adv=false;UI.coach=-1;UI.freeze=false;UI.tour=false;UI.tipSeen={};newGame(k)}
+function toTitle(){if(NET.on){UI.stats=false;if(isHost()){G=null;NET.inLobby=true;netPush(true)}else NET.inLobby=true;render();return}
+  UI.info=true;UI.choice=null;UI.intro=false;UI.coach=-1;UI.adv=false;if(GX.open)GX.close();render()}
 
 // ---------- events ----------
 document.addEventListener('click',e=>{
@@ -189,14 +167,13 @@ document.addEventListener('click',e=>{
   if(ds.lvl){UI.lvl=ds.lvl;UI.lvlUser=true;saveSetup();render();return}
   if(ds.start){const k=ds.start;UI.info=false;
     if(k==='load'){G=load();if(!saveOK(G)){G=null;try{localStorage.removeItem(SAVE)}catch(e){}render();return}if(!G.gid)G.gid=Math.random();G.xq=G.xq||[];G.log=G.log||[];G.tf=Object.assign(tfBase(),G.tf||{});G.disc=G.disc||[];G.curseDeck=G.curseDeck||[];G.curseDisc=G.curseDisc||[];G.tower=G.tower||[-1,-1,-1];G.pl.forEach(q=>{q.tok=q.tok||{};q.hand=q.hand||[];q.edeck=q.edeck||[];q.edisc=q.edisc||[];q.mb=q.mb||0;q.cult=q.cult||0;q.wk=q.wk||0;q.dmod=q.dmod||0;q.stats=q.stats||{dmg:0,stars:0,cards:0,city:0,kos:0}});G.revealed=G.revealed||[];UI.choice=null;UI.busy=false;UI.pending=null;UI.fx={};if(G.phase==='start')G.dice=[];if(G.phase==='end'){G.phase='buy';G.step=4}if(G.phase==='resolve'||G.phase==='start'){G.phase='roll';G.step=1}fixRoll();refresh()}
-    else{let toured=false;try{toured=!!localStorage.getItem(TOUR);localStorage.setItem(TOUR,'1')}catch(x){}UI.firstGame=!toured&&k==='solo';newbieLvl();UI.intro=true;UI.adv=false;UI.coach=-1;UI.freeze=false;UI.tour=false;UI.tipSeen={};newGame(k)}return}
+    else freshGame(k);return}
   if(ds.tour){tourClick(ds.tour);return}
   if(ds.emo){sendEmote(ds.emo);return}
   if(ds.a==='story'){UI.intro=false;render();if(typeof schedule==='function')schedule();return}
   if(ds.a==='advise'){UI.adv=!UI.adv;renderAdvice();return}
   if(ds.a){if(ds.a==='nethost'){netJoin('host',newCode());return}if(ds.a==='netjoin'){const v=(document.getElementById('joincode')||{}).value;netJoin('client',v);return}if(ds.a==='netstart'){netStart();return}if(ds.a==='netleave'){netLeave();return}if(ds.a==='netcopy'){netCopy();return}
-    if(ds.a==='new'&&NET.on){UI.stats=false;if(isHost()){G=null;NET.inLobby=true;netPush(true)}else NET.inLobby=true;render();return}
-    if(ds.a==='new'){UI.info=true;UI.choice=null;UI.intro=false;UI.coach=-1;UI.adv=false;if(GX.open)GX.close();render()}else if(ds.a==='rules'){GX.show('dr-rules')}else if(ds.a==='speed')setSpeed((UI.speed+1)%3);else if(ds.a==='order'){UI.order=UI.order==='ask'?'auto':'ask';const ob=document.getElementById('orderbtn');if(ob)ob.innerHTML=ORDERHTML()}else if(ds.a==='snd')toggleSound();else if(ds.a==='pause'){UI.paused=!UI.paused;const b=document.getElementById('pausebtn');if(b)b.innerHTML=UI.paused?'<span>▶ Resume</span>':PAUSEHTML;render();schedule()}else if(ds.a==='closestats'){UI.stats=false;render()}else if(ds.a==='hints'){UI.hints=!UI.hints;const b=document.getElementById('hintbtn');if(b)b.innerHTML='Dice outlines: '+(UI.hints?'on':'off')+'<small>Blue dashed outlines on the dice worth keeping</small>';render()}else if(ds.a==='mus')toggleMusic();else if(ds.a==='gfx'&&typeof cycleGfx==='function')cycleGfx();return}
+    if(ds.a==='new'){toTitle()}else if(ds.a==='rules'){GX.show('dr-rules')}else if(ds.a==='closestats'){UI.stats=false;render()}return}
   if(t.classList.contains('seat')&&G){seatInfo(+ds.seat);return}
   if(ds.act==='again'&&NET.on){t.dataset.a='new';document.querySelector('[data-a="new"]')&&0;UI.stats=false;if(isHost()){G=null;NET.inLobby=true;netPush(true)}else NET.inLobby=true;render();return}
   if(UI.intro&&ds.act&&!NET.on)UI.intro=false;
@@ -223,7 +200,7 @@ function gameAct(ds,seat){if(G&&G.first&&!FG.act(ds))return;
   }}
 document.addEventListener('keydown',e=>{
   if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key==='p'||e.key==='P'){document.querySelector('[data-a="pause"]')?.click();return}
+  if(e.key==='p'||e.key==='P'){setOption('pause',UI.paused?'0':'1');return}
   if(!G||G.winner||UI.choice||UI.info||UI.rules||UI.intro||!humanTurn())return;const click=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){b.click();e.preventDefault()}};
   if(G.phase==='roll'){if(e.key==='r'||e.key==='R')click('[data-act="reroll"]');else if(e.key===' '||e.key==='Enter')click('[data-act="resolve"]');else if(e.key==='h'||e.key==='H')click('[data-act="hint"]');else if(/^[1-9]$/.test(e.key))click(`[data-die="${+e.key-1}"]`)}
   else if(G.phase==='buy'&&(e.key===' '||e.key==='Enter'||e.key==='e'||e.key==='E'))click('[data-act="end"]')});
@@ -243,25 +220,24 @@ GX.init({key:'ccs'});
 GX.drawer('dr-market','Power cards for sale',document.getElementById('marketwrap'),true);
 GX.drawer('dr-mine','Your cards',document.getElementById('minewrap'));
 GX.drawer('dr-mons','Monsters',document.getElementById('monswrap'));
-GX.drawer('dr-log','The Crown City Clarion',document.getElementById('logwrap'));
+GX.drawer('dr-log','What happened',document.getElementById('logwrap'));
 GX.drawer('dr-rules','How to play',document.getElementById('ruleswrap'),true);
 GX.drawer('dr-menu','Menu',document.getElementById('menuwrap'));
-const PAUSEHTML=(document.getElementById('pausebtn')||{}).innerHTML||'Pause';
-document.getElementById('rulesbody').innerHTML=rulesHTML();
+GX.drawer('dr-settings','Settings',document.getElementById('settings'));
 // reading the rules pauses the computer, as the old rules dialog did
-GX.onShow=id=>{const was=UI.rules;UI.rules=id==='dr-rules';if(was&&!UI.rules&&typeof schedule==='function')schedule()};
+GX.onShow=id=>{const was=UI.rules;UI.rules=id==='dr-rules';
+  if(id==='dr-rules')document.getElementById('rulesbody').innerHTML=rulesHTML();else if(id==='dr-log')document.getElementById('log').innerHTML=logHTML();else if(id==='dr-settings')renderSettings();else if(id==='dr-menu')resetMenu();
+  if(was&&!UI.rules&&typeof schedule==='function')schedule()};
 GX.onClose=id=>{if(id==='dr-rules'){UI.rules=false;if(typeof schedule==='function')schedule()}};
 // ---- 3D start-up that can never block the menu (iPhone: a slow or failing GPU must not stop the game) ----
 // The menu is drawn first; 3D starts after the first paint (or at once when a game starts). If it throws, is missing or the
 // GPU is lost later, the game drops to the flat 2D board and goes on.
 const BOOT3={done:false};
-function flat3(why){try{if(V3.r){try{V3.r.dispose()}catch(_){}try{V3.r.forceContextLoss()}catch(_){}}}catch(_){}V3.on=false;document.body.classList.remove('three');document.body.classList.add('flat3');console.warn('3D off, flat board:',why);try{gfxLabel()}catch(_){}try{render()}catch(e){console.error(e)}}
+function flat3(why){try{if(V3.r){try{V3.r.dispose()}catch(_){}try{V3.r.forceContextLoss()}catch(_){}}}catch(_){}V3.on=false;document.body.classList.remove('three');document.body.classList.add('flat3');console.warn('3D off, flat board:',why);try{render()}catch(e){console.error(e)}}
 function boot3D(){if(BOOT3.done)return;BOOT3.done=true;let ok=false;
   try{ok=init3D()}catch(e){console.warn('3D init failed',e);flat3('init failed');return}
   if(ok){const cv3=document.getElementById('c3');if(cv3)cv3.addEventListener('webglcontextlost',e=>{e.preventDefault();flat3('context lost')},false)}
-  try{if(typeof gfxLabel==='function')gfxLabel()}catch(_){}try{render()}catch(e){console.error(e)}}
+  try{render()}catch(e){console.error(e)}}
 {const _ng=newGame;newGame=function(){try{boot3D()}catch(e){}return _ng.apply(this,arguments)}}
-if(typeof soundBtns==='function')soundBtns();if(typeof gfxLabel==='function')gfxLabel();
-{const b=document.getElementById('speedbtn');if(b&&!/Speed/.test(b.textContent))b.innerHTML='⏩ Speed: '+SPEEDS[UI.speed][0][0].toUpperCase()+SPEEDS[UI.speed][0].slice(1)+'<small>How fast the computer plays (tap to change)</small>';const h=document.getElementById('hintbtn');if(h)h.innerHTML='Dice outlines: '+(UI.hints?'on':'off')+'<small>Blue dashed outlines on the dice worth keeping</small>'}
-renderLegend();render();
+render();
 {const go=()=>setTimeout(boot3D,40);if(window.requestAnimationFrame)requestAnimationFrame(go);else go();setTimeout(boot3D,2500);window.addEventListener('load',()=>boot3D())}
