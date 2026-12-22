@@ -12,10 +12,10 @@ if kind == 'flat':
     for n in names or FLAT: f, w, h, k = FLAT[n]; go(n, f, w, h, .1, 0, 89, k, 14, light=1.45)
 if kind == 'fig':
     import figures, foes
-    for n in names or figures.FIG: w, h, cz = figures.SIZE.get(n, (11, 13, 5.3)); go(n, figures.FIG[n], w, h, .6, cz, 26, 42, 10)
+    for n in names or figures.FIG: w, h, cz = figures.SIZE.get(n, (11, 13, 5.3)); go(n, figures.FIG[n], w, h, .6, cz, 26, 42, 10, 48)
 if kind == 'scene':
     import scene
     for n in names or scene.SCENE: t = time.time(); reset(40 if FAST else 64); scene.SCENE[n](out + '/' + n + '.png', K); print('OK', n, round(time.time() - t, 1), flush=True)
 if kind == 'relic':
     import relics
-    for n in names or relics.ALL: pot = n.startswith('pot-'); go(n, relics.ALL[n], 3.7 if pot else 4.9, 5.0 if pot else 4.3, .25, 1.75 if pot else .85, 42, 46, 4, 64)
+    for n in names or relics.ALL: pot = n.startswith('pot-'); go(n, relics.ALL[n], 3.7 if pot else 4.9, 5.0 if pot else 4.9, .25, 1.75 if pot else 1.12, 42, 46, 4, 64)

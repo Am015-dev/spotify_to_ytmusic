@@ -3,11 +3,12 @@
   var TAV = /[?&]look=tavern/.test(Q), TV = {}; if (TAV) UI.TV = TV;
   if (TAV) (function () {
     var HAVE = {}; (window.MEDIA_PRESENT || []).forEach(function (s) { if (s.indexOf('tav-') === 0) HAVE[s.slice(4)] = 1; });
+    window.MEDIA_VIDEO = [];   // the carved boss steps on the table himself; the films belong to the older look
     var url = function (n) { return 'media/tav-' + n + '.webp'; };
     var pic = TV.pic = function (n, cls) { var i = h('img', 'tvp' + (cls ? ' ' + cls : '')); i.src = url(n); i.alt = ''; i.draggable = false; i.decoding = 'sync'; return i; };
     // one thing for each meaning
     var THING = { atk: 'flint', blk: 'walnut', str: 'nail', weak: 'leaf', vuln: 'acorn', poison: 'mushroom', sleep: 'feather', burn: 'ember', nrg: 'ember', gold: 'coin', shiv: 'fishbone', mir: 'bead', cube: 'cup', spikes: 'burr', L: 'amber', F: 'frost', D: 'sloe', w: 'chili', c: 'lavender' };
-    var REL = { 'relic-ember-brand': 'brand', 'relic-whetstone-ring': 'ring', 'pot-healing-draught': 'heal', 'pot-fire-flask': 'fire' };
+    var REL = { 'relic-ember-brand': 'brand', 'relic-whetstone-ring': 'ring', 'pot-healing-draught': 'heal', 'pot-fire-flask': 'fire', 'icon-remove': 'relic-knife-roll' };
     var wide = function () { return innerWidth >= 1024 && innerWidth > innerHeight; };
     // every named slot of the game first looks for its thing on the table; without one the older picture stays
     var A0 = A; A = window.EC_A = function (stem, label, o) {
@@ -30,8 +31,12 @@
     var battle0 = battle, map0 = mapScr; battle = function () { if (TV.scr.battle) TV.scr.battle(); else battle0(); }; mapScr = function () { if (TV.scr.map) TV.scr.map(); else map0(); };
 
     function backdrop(stem) {   // the table; at the campfire we have turned round to the hearth, at the pedlar's a cloth lies on it
-      var b = h('div', 'tvbg'), k = (/^bg-rest/.test(stem || '') && HAVE[wide() ? 'hearthw1' : 'hearth1'] ? wide() ? 'hearthw' : 'hearth' : wide() ? 'wide' : 'tall'); (wide() ? [1, 2, 3, 4] : [1, 2]).forEach(function (i) { b.appendChild(pic(k + i)); });
-      if (/^bg-shop/.test(stem || '') && HAVE.cloth) b.appendChild(pic('cloth', 'cloth')); return b;
+      var b = h('div', 'tvbg'), g = G(), at = UI.mode === 'title' || !g ? 'title' : g.scr, k = (at === 'rest' && HAVE[wide() ? 'hearthw1' : 'hearth1'] ? wide() ? 'hearthw' : 'hearth' : wide() ? 'wide' : 'tall'); (wide() ? [1, 2, 3, 4] : [1, 2]).forEach(function (i) { b.appendChild(pic(k + i)); });
+      if (at === 'shop' && HAVE.cloth) b.appendChild(pic('cloth', 'cloth')); if (!stem) return b;
+      // who stands on the table beside it: the heroes on the left, whom they met on the right; the beaten lie down
+      var me = g ? g.hs.map(function (x) { return x.k; }) : [], foe = [], L = 0, R = 0; if (at === 'title') { if (UI.sub === 'quick') return b; me = ['w', 's', 'a', 'm']; foe = ['gnawer', 'hat-imp', 'gate-colossus']; }
+      else if (at === 'reward') { if (!g.rw.treasure) { foe = (UI.lastEn || []).map(function (e) { return e.id; }).slice(0, 3); R = 1; } } else if (at === 'over') { foe = [g.won ? g.boss : g.killer]; R = g.won; L = !g.won; } else if (at === 'shop') return b;
+      var crew = function (ids, cls, down) { b.appendChild(h('div', 'tvcrew ' + cls + (down ? ' down' : ''), null, ids.filter(function (i) { return HAVE[i]; }).map(function (i) { return pic(i); }))); }; crew(me, 'l', L); crew(foe, 'r', R); return b;
     }
     function num(n) { return h('span', 'tvn', null, [pic('slice'), h('b', '', String(n))]); }   // a slice of birch carries every number
     // a thing with its number; its name and meaning at a touch
@@ -46,14 +51,14 @@
       if (o.spk) w.appendChild(tok('spikes', o.spk, 'Spikes', 'attack it and take ' + o.spk + '.'));
       if (hero && o.stance !== 'n') w.appendChild(tok(o.stance === 'w' ? 'w' : 'c', null, o.stance === 'w' ? 'Wrath' : 'Calm', o.stance === 'w' ? 'your hits deal 1 more. End of turn: take 1.' : 'leaving it gives 2 energy.'));
       if (hero) o.orbs.forEach(function (q) { w.appendChild(tok(q.k, q.k === 'D' ? E.dark(o) : null, ({ L: 'Lightning', F: 'Frost', D: 'Dark' })[q.k], ({ L: '1 damage each turn. Evoked: 2.', F: '1 Block each turn. Evoked: 1.', D: 'waits. Evoked: ' + E.dark(o) + ' damage.' })[q.k])); });
-      if (hero) Object.keys(o.pw).filter(function (k) { return PN[k]; }).forEach(function (k) { w.appendChild(h('span', 'tvpw', PN[k])); });
+      if (hero) Object.keys(o.pw).filter(function (k) { return PN[k]; }).forEach(function (k) { w.appendChild(powChip(k)); });
       if (w.children.length > 4) w.classList.add('many'); return w;
     }
     // health: red berries in a row of hollows cut into the wood; an apple is ten berries
     hpBox = function (x, hero) {
       var n = Math.max(0, x.hp), b = h('div', 'tvhp'), i; b.setAttribute('aria-label', n + ' of ' + x.mhp + ' HP');
-      if (hero) { b.classList.add('row'); b.style.setProperty('--m', x.mhp > 12 ? Math.ceil(x.mhp / 2) : x.mhp); for (i = 0; i < x.mhp; i++) b.appendChild(h('i', '', null, [pic('hollow'), i < n ? pic('berry') : null])); }
-      else { for (i = 0; i < Math.floor(n / 10); i++) b.appendChild(h('i', 'ten', null, [pic('apple')])); for (i = 0; i < n % 10; i++) b.appendChild(h('i', '', null, [pic('berry')])); }
+      if (hero) { b.classList.add('trk'); b.style.setProperty('--m', x.mhp > 12 ? Math.ceil(x.mhp / 2) : x.mhp); for (i = 0; i < x.mhp; i++) b.appendChild(h('i', '', null, [pic('hollow'), i < n ? pic('berry') : null])); }
+      else { b.style.setProperty('--m', Math.floor(n / 10) + n % 10 || 1); for (i = 0; i < Math.floor(n / 10); i++) b.appendChild(h('i', 'ten', null, [pic('apple')])); for (i = 0; i < n % 10; i++) b.appendChild(h('i', '', null, [pic('berry')])); }
       return b;
     };
     function slab(name, x, hero, extra) { return h('div', 'tvslab', null, [h('div', 'nm', name), h('b', 'tvhn', x.hp + ' HP'), hpBox(x, hero), extra]); }
@@ -107,11 +112,12 @@
       right.appendChild(endc); if (small.children.length) right.appendChild(small); st.appendChild(tray); st.appendChild(right);
 
       // the hand: a fan; more cards lie closer together, the lifted one is always whole
-      var hand = h('div', 'hand fan'), hc = my && !UI.rolling ? cur.hand : [], n = hc.length, vw = document.documentElement.clientWidth, cw = W ? Math.min(236, vw * .125, innerHeight * .205) : Math.min(118, (vw - 8) / 5), room = W ? vw - (vw > 1700 && innerHeight > 880 ? 880 : 590) : vw - 8, step = n > 1 ? Math.min(cw * (W ? .95 : 1), (room - cw) / (n - 1)) : cw;
+      var hand = h('div', 'hand fan'), hc = my && !UI.rolling ? places(cur.hand, g.floor + ':' + b.turn + ':' + b.cur) : [], n = hc.length, vw = document.documentElement.clientWidth, cw = W ? Math.min(236, vw * .125, innerHeight * .205) : Math.min(118, (vw - 8) / 5), room = W ? vw - (vw > 1700 && innerHeight > 880 ? 880 : 590) : vw - 8, step = n > 1 ? Math.min(cw * (W ? .95 : 1), (room - cw) / (n - 1)) : cw;
       hand.style.setProperty('--cw', Math.floor(cw - (W ? 0 : 2)) + 'px'); hand.style.setProperty('--st', step + 'px');
-      hc.forEach(function (c, i) {
-        var ok = E.canPlay(cur, c) && (E.cost(cur, c) <= cur.en || E.eff(c).cost === 'X'), co = { h: cur, str: E.eff(c).type === 'A' ? (cur.st.str || 0) : 0 }, el = cardEl(c, co), t = i - (n - 1) / 2; el.classList.add(ok ? 'ok' : 'no'); if (UI.sel === i) el.classList.add('sel');
-        el.style.setProperty('--x', t * step + 'px'); el.style.setProperty('--r', t * (W ? 2.1 : .7) * Math.min(1, 6 / n) + 'deg'); el.style.setProperty('--y', t * t * (W ? 3.4 : .8) + 'px'); el.style.zIndex = UI.sel === i ? 40 : i + 1;
+      hc.forEach(function (c, slot) {   // a played card leaves its place empty, the others lie still (places() in ui.js)
+        var i = cur.hand.indexOf(c); if (i < 0) return;
+        var ok = E.canPlay(cur, c) && (E.cost(cur, c) <= cur.en || E.eff(c).cost === 'X'), co = { h: cur, str: E.eff(c).type === 'A' ? (cur.st.str || 0) : 0 }, el = cardEl(c, co), t = slot - (n - 1) / 2; el.classList.add(ok ? 'ok' : 'no'); if (UI.sel === i) el.classList.add('sel');
+        el.style.setProperty('--x', t * step + 'px'); el.style.setProperty('--r', t * (W ? 2.1 : .7) * Math.min(1, 5 / n) + 'deg'); el.style.setProperty('--y', t * t * (W ? 3.4 : .8) * Math.min(1, 25 / n / n) + 'px'); el.style.zIndex = UI.sel === i ? 40 : slot + 1;
         if (UI.sel === i) { var full = W ? cw * 1.16 : 166, lim = vw / 2 - full / 2 - 6; el.style.setProperty('--x', Math.max(-lim, Math.min(lim, t * step)) + 'px'); el.style.setProperty('--cw', full + 'px'); }
         el.setAttribute('data-c', i); holdPeek(el, c, co); if (ok) dragPlay(el, i); on(el, function () { if (UI.peeked && Date.now() - UI.peeked < 700) return; onCard(i); }); hand.appendChild(el);
       });
@@ -122,19 +128,20 @@
 
     // ---- the tower, drawn with charcoal on a hide; small stones lie where the rooms are
     function rng(s) { return function () { s = (s * 16807 + 11) % 2147483647; return s / 2147483647; }; }
-    function coal(c, r, p, w, a, k) {   // a charcoal stroke: crumbs along the way, thicker where the hand pressed
-      for (var i = 1; i < p.length; i++) { var x = p[i - 1][0], y = p[i - 1][1], dx = p[i][0] - x, dy = p[i][1] - y, l = Math.hypot(dx, dy), n = Math.ceil(l * k * 1.05), wob = r() * 9; for (var q = 0; q < n; q++) { var t = q / n, pr = .72 + .28 * Math.sin(t * l / 21 + wob), j = Math.sin(t * l / 26 + wob) * w * .35; for (var z = 0; z < 2; z++) { var o = (r() + r() - 1) * w * pr; c.globalAlpha = a * (.25 + .75 * r()); c.fillRect(x + dx * t - dy / l * (o + j), y + dy * t + dx / l * (o + j), .6 + r() * .9, .6 + r() * .9); } } }
+    function coal(c, r, p, w, a, k) {   // a charcoal stroke: crumbs along the way, thicker where the hand pressed. c = { d: pixels, w, h }; a crumb is a pixel
+      for (var i = 1; i < p.length; i++) { var x = p[i - 1][0] * k, y = p[i - 1][1] * k, dx = p[i][0] * k - x, dy = p[i][1] * k - y, l = Math.hypot(dx, dy), n = Math.ceil(l * 2.6), wob = r() * 9, W = w * k; for (var q = 0; q < n; q++) { var t = q / n, m = t * l / k / 21 + wob, o = (r() + r() - 1) * W * (.72 + .28 * Math.sin(m)) + Math.sin(m * .8) * W * .35, X = x + dx * t - dy / l * o | 0, Y = y + dy * t + dx / l * o | 0; if (X < 0 || Y < 0 || X >= c.w || Y >= c.h) continue; var z = (Y * c.w + X) * 4 + 3; var v = 255 * a * (.45 + .55 * r()); if (v > c.d[z]) c.d[z] = v; if (k > 1 && v > c.d[z + 4]) c.d[z + 4] = v; } }
     }
     function drawTower(cv, w, hh, g, pos) {
-      var k = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d'), r = rng(Math.abs(g.seed | 0) % 99991 + 7), F = g.F || 9; cv.width = w * k; cv.height = hh * k; c.scale(k, k); c.fillStyle = '#22150d';
+      var k = Math.min(2, window.devicePixelRatio || 1), ct = cv.getContext('2d'), r = rng(Math.abs(g.seed | 0) % 99991 + 7), F = g.F || 9; cv.width = w * k; cv.height = hh * k; var im = ct.createImageData(cv.width, cv.height), c = { d: im.data, w: cv.width, h: cv.height }; new Uint32Array(im.data.buffer).fill(0x000d1522);   // all charcoal, nothing visible yet
       var L = w * .035, R = w * .965, T = hh * .045, B = hh * .985, m = Math.max(8, w * .012), bw = (R - L) / 9, pts = [[L, B], [L + m * .6, T + m * 3]];   // the walls, the battlements, a gate
-      for (var i = 0; i < 9; i++) { var up = i % 2 ? m * 2.2 : 0; pts.push([L + bw * i + (i ? 0 : 0), T + up], [L + bw * (i + 1), T + up]); } pts.push([R - m * .6, T + m * 3], [R, B]); coal(c, r, pts, w > 600 ? 3.4 : 2, .5, k);
+      for (var i = 0; i < 9; i++) { var up = i % 2 ? m * 2.2 : 0; pts.push([L + bw * i + (i ? 0 : 0), T + up], [L + bw * (i + 1), T + up]); } pts.push([R - m * .6, T + m * 3], [R, B]); coal(c, r, pts, w > 600 ? 3.6 : 2.4, .75, k);
       var u0 = w > 600 ? 1 : .62, S = function (p, sw, al) { coal(c, r, p, sw * (w > 600 ? 1 : .7), al, k); }, arch = function (x, y, a, b) { var P = [[x - a, y], [x - a, y - b * .55]]; for (var q = 1; q < 6; q++) P.push([x - a * Math.cos(q * .5236), y - b * .55 - b * .45 * Math.sin(q * .5236)]); P.push([x + a, y - b * .55], [x + a, y]); return P; };
       for (i = 1; i < F + 1; i++) { var fy = B - (B - T - m * 3) * i / (F + 1.4), sd = i % 2 ? L : R, sg = i % 2 ? 1 : -1; S([[L + 2, fy], [L + m * 2.6, fy + 2]], 1.6, .4); S([[R - 2, fy], [R - m * 2.6, fy + 2]], 1.6, .4);   // a ledge for every floor, loopholes and bricks by turns
         S(arch(sd + sg * m * 1.7, fy + m * 3, m * .55, m * 2), 1.8, .5); for (var z = 0; z < 3; z++) { var bx = i % 2 ? R - m * (1 + z % 2) - m * 1.3 : L + m * (.5 + z % 2), by = fy + m * (1.1 + z * .9); S([[bx, by], [bx + m * 1.3, by], [bx + m * 1.3, by + m * .7]], 1, .32); } }
       S(arch(w / 2, B, m * 5.2, m * 5.4), 3, .5); S(arch(w / 2, B, m * 4.2, m * 4.4), 1.4, .35);   // the gate
       [[L + bw * .5, 1], [R - bw * .5, -1]].forEach(function (f) { S([[f[0], T], [f[0], T - m * 3.2]], 2, .6); S([[f[0], T - m * 3.2], [f[0] + f[1] * m * 3, T - m * 2.5], [f[0], T - m * 1.7]], 2, .6); });
-      g.map.forEach(function (n) { n.nx.forEach(function (q) { var a = pos(n), b = pos(g.map[q]), dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy), u = a.s * .5, v = b.s * .5; if (l < u + v) return; var P = [a.x + dx / l * u, a.y + dy / l * u], Z = [b.x - dx / l * v, b.y - dy / l * v], walked = n.vis && g.map[q].vis, open = n.id === g.at; S([P, Z], walked ? 5.4 : open ? 3.8 : 2, walked ? .8 : open ? .85 : .5); }); });
+      g.map.forEach(function (n) { n.nx.forEach(function (q) { var a = pos(n), b = pos(g.map[q]), dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy), u = a.s * .44, v = b.s * .44; if (l < u + v) return; var P = [a.x + dx / l * u, a.y + dy / l * u], Z = [b.x - dx / l * v, b.y - dy / l * v], walked = n.vis && g.map[q].vis, open = n.id === g.at; S([P, Z], walked ? 5.6 : open ? 4.2 : 2.6, walked ? 1 : open ? 1 : .8); }); });
+      ct.putImageData(im, 0, 0);
     }
     function tavMap() {
       var g = G(), m = h('div', 'tv'), W = wide(), rc = E.reachable(), F = g.F || 9; hud(); m.id = 'map'; m.setAttribute('data-board', '1'); m.appendChild(backdrop()); m.appendChild(party(g)); m.appendChild(tag(g)); m.appendChild(line()); var hide = h('div', 'hide', null, [pic(W ? 'leatherw' : 'leathert', 'skin')]), inn = h('div', 'in'), cv, ck; hide.appendChild(inn); m.appendChild(hide); app.appendChild(m);

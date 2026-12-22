@@ -18,7 +18,7 @@ async function run(b, W, H) {
   await p.addInitScript(() => { try { localStorage.setItem('gns-prefs', JSON.stringify({ anim: 'fast', ai: 'fast' })); } catch (e) { } });   // the foes' turn is played out now, also in lessons
   p.on('pageerror', e => note('PAGE ERROR ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|favicon|404/.test(m.text())) note('console error ' + m.text().slice(0, 140)); });
-  await p.goto('https://ec.test/?lessons=1');
+  await p.goto('https://ec.test/?lessons=1' + (process.env.LOOK ? '&look=tavern' : ''));
   await p.waitForFunction(() => window.GXST && GXST.state() && GXST.state().open, null, { timeout: 20000 });
   await p.evaluate(() => { window.__ev = []; addEventListener('gxst', e => __ev.push(e.detail.type + ':' + (e.detail.id || ''))); });
   const st = () => p.evaluate(() => GXST.state());

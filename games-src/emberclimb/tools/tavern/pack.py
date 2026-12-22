@@ -21,7 +21,7 @@ def save(im, n, q=90):
     print(n, im.size, os.path.getsize(out + '/' + n) // 1000, 'KB q', q)
 for f in sorted(glob.glob(src + '/*.png')):
     im = clean(Image.open(f)); n = os.path.basename(f)[:-4]
-    if n in ('wide', 'tall'):   # the table is laid down in tiles so that every file stays small
-        im = evening(im, *((.42, .42) if n == 'wide' else (.46, .40))); c, r = (2, 2) if n == 'wide' else (1, 2); w, h = im.width // c, im.height // r
+    if n in ('wide', 'tall', 'hearthw', 'hearth'):   # the table is laid down in tiles so that every file stays small
+        im = im if 'hearth' in n else evening(im, *((.42, .42) if n == 'wide' else (.46, .40))); c, r = (2, 2) if n[0] + n[-1] in ('we', 'hw') else (1, 2); w, h = im.width // c, im.height // r
         for i in range(c * r): save(im.crop((i % c * w, i // c * h, (i % c + 1) * w, (i // c + 1) * h)), '%s%s%d.webp' % (pre, n, i + 1), 88)
     else: save(im, pre + n + '.webp')
