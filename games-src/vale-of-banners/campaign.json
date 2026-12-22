@@ -44,7 +44,7 @@
   {
    "act": 1,
    "title": "Thaw",
-   "blurb": "Learn to build, sell and finish a region."
+   "blurb": "Learn to build, sell and close a field."
   },
   {
    "act": 2,
@@ -205,7 +205,7 @@
     "name": "Dilly Hart",
     "emoji": "",
     "cast": "dilly",
-    "personality": "Chatty trader. Sells early, rarely plans a region.",
+    "personality": "Chatty trader. Sells early, rarely plans a field.",
     "aiLevel": "easy",
     "aiStyle": null
    },
@@ -278,11 +278,11 @@
     },
     {
      "who": "odo",
-     "text": "Finish a region and score big: the earlier the season, the bigger the bonus."
+     "text": "Close a field and score big: the earlier the season, the bigger the bonus."
     },
     {
      "who": "cass",
-     "text": "Fill a region, steward, or I will fill it for you."
+     "text": "Close a field, steward, or I will fill it for you."
     }
    ],
    "outro": [
@@ -324,7 +324,7 @@
      }
     },
     {
-     "text": "Finish a region",
+     "text": "Close a field",
      "test": {
       "k": "regions",
       "op": ">=",
@@ -484,7 +484,7 @@
     "name": "Marla Venn",
     "emoji": "",
     "cast": "marla",
-    "personality": "Patient shepherd queen. Fills regions of pasture, sells wool.",
+    "personality": "Patient shepherd queen. Closes fields of pasture, sells wool.",
     "aiLevel": "normal",
     "aiStyle": "flocks",
     "portrait": "portrait-marla"
@@ -509,7 +509,7 @@
      }
     },
     {
-     "text": "Finish 3 regions",
+     "text": "Close 3 fields",
      "test": {
       "k": "regions",
       "op": ">=",
@@ -561,7 +561,7 @@
     },
     {
      "who": "odo",
-     "text": "He goes first and chains his Keeps. Beat him to the regions."
+     "text": "He goes first and chains his Keeps. Beat him to the fields."
     }
    ],
    "outro": [
@@ -676,7 +676,7 @@
     "name": "Marla Venn",
     "emoji": "",
     "cast": "marla",
-    "personality": "Patient shepherd queen. Fills regions of pasture, sells wool.",
+    "personality": "Patient shepherd queen. Closes fields of pasture, sells wool.",
     "aiLevel": "hard",
     "aiStyle": "flocks",
     "portrait": "portrait-marla"
@@ -752,7 +752,7 @@
     },
     {
      "who": "odo",
-     "text": "Do not race his chains. Finish your regions first."
+     "text": "Do not race his chains. Close your fields first."
     }
    ],
    "outro": [
@@ -802,7 +802,7 @@
      }
     },
     {
-     "text": "Finish 4 regions",
+     "text": "Close 4 fields",
      "test": {
       "k": "regions",
       "op": ">=",
@@ -996,7 +996,7 @@
      }
     },
     {
-     "text": "Finish 5 regions",
+     "text": "Close 5 fields",
      "test": {
       "k": "regions",
       "op": ">=",

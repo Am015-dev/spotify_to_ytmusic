@@ -12,12 +12,12 @@ window.VSTORY = {
   storyLose: {
     c1: { who: 'odo', text: 'Tobin got there first. Try again, and build from your edges.' },
     c2: { who: 'odo', text: 'Crates rot in barns. Sell when the die says so, and try again.' },
-    c3: { who: 'cass', text: 'The river is mine, little steward. Come back when you can fill a region.' },
+    c3: { who: 'cass', text: 'The river is mine, little steward. Come back when you can close a field.' },
     c4: { who: 'odo', text: 'Keeps and halls want chaining. One build should pull the next.' },
     c5: { who: 'marla', text: 'Grass and patience, steward. You had neither today.' },
     c6: { who: 'hask', text: 'Stone first, steward. You built straw. Try me again.' },
     c7: { who: 'marla', text: 'The wool price beat you. Sell more often next time.' },
-    c8: { who: 'hask', text: 'My workers bent every die. Finish your regions first.' },
+    c8: { who: 'hask', text: 'My workers bent every die. Close your fields first.' },
     c9: { who: 'odo', text: 'Without the back lane every tile must count. Plan, then take.' },
     c10: { who: 'ivo', text: 'Everything has a price, steward. Today it was your estate.' }
   }
