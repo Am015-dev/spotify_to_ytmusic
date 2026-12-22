@@ -26,7 +26,8 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function food0() { return { grub: 0, seed: 0, fish: 0, berry: 0, rodent: 0 }; }
   function log(G, s) { G.log.push(s); if (G.log.length > 300) G.log.shift(); }
-  function fx(G, e) { G.fx.push(e); }
+  var watch = null;   // the page's camera: watch(G) = the table as it lies right after this step; the computer's own thinking never sets it
+  function fx(G, e) { if (watch) e.s = watch(G); G.fx.push(e); }
   function nameOf(G, s) { return G.pl[s].name; }
 
   // ---------------- setup
@@ -141,7 +142,7 @@
   // ---------------- turns and rounds
   function startRound(G) {
     G.phase = 'play';
-    G.pl.forEach(function (p) { p.cubes = G.cubes[G.round]; p.pink = false; birds(p).forEach(function (x) { x.s.pk = false; }); if (p.auto) autoDeal(G, p); });
+    G.pl.forEach(function (p) { p.cubes = G.cubes[G.round]; p.spent = [0, 0, 0, 0]; p.pink = false; birds(p).forEach(function (x) { x.s.pk = false; }); if (p.auto) autoDeal(G, p); });
     G.cur = G.first; G.turn++;
     log(G, 'Round ' + (G.round + 1) + ' begins. Goal: ' + GOL[G.goals[G.round]].n + '.');
     fx(G, { k: 'round', r: G.round });
@@ -153,7 +154,7 @@
   }
   function endTurn(G) {
     var p = G.pl[G.cur];
-    p.cubes--; refillTray(G);
+    p.cubes--; if (G.tray.some(function (x) { return !x; })) { refillTray(G); fx(G, { k: 'refill' }); }
     G.q = null; G.work = []; G.owe = 0;
     if (G.pl.every(function (x) { return x.cubes <= 0; })) { endRound(G); return; }
     var n = G.pl.length, s = G.cur;
@@ -563,6 +564,7 @@
       if (m.t === 'act') {
         var h = m.a === 'food' ? 0 : m.a === 'eggs' ? 1 : 2, y = rowYield(p, h);
         log(G, nameOf(G, seat) + ' uses the ' + HABS[h] + ': ' + (h === 0 ? 'gain ' + y.n + ' food' : h === 1 ? 'lay ' + y.n + ' eggs' : 'draw ' + y.n + ' cards') + '.');
+        if (p.spent) p.spent[h]++;   // where this round's cubes lie: the three row heads, then 'played a bird'
         fx(G, { k: 'action', seat: seat, h: h, n: y.n });
         G.work = []; G.got = {};
         if (y.bonus) push(G, { k: 'bonusOffer', seat: seat, kind: h === 0 ? 'card' : h === 1 ? 'food' : 'egg', act: h });
@@ -571,7 +573,7 @@
         queuePinks(G, seat, m.a === 'cards' ? 'cards' : m.a);
         run(G); return { ok: true };
       }
-      if (m.t === 'play') { var r = doPlay(G, seat, m, null); if (!r.ok) return r; run(G); return r; }
+      if (m.t === 'play') { if (p.spent) p.spent[3]++; var r = doPlay(G, seat, m, null); if (!r.ok) { if (p.spent) p.spent[3]--; return r; } run(G); return r; }
       return err('bad move');
     }
     switch (q.h) {
@@ -762,7 +764,7 @@
     return L.join('\n');
   }
 
-  var PP = { DATA: DATA, B: B, BON: BON, GOL: GOL, FOODS: FOODS, FACES: FACES, HABS: HABS, YIELD: YIELD, BONUSSP: BONUSSP, EGGCOST: EGGCOST, CUBES: CUBES, GOALPTS: GOALPTS,
+  var PP = { setWatch: function (f) { watch = f; }, DATA: DATA, B: B, BON: BON, GOL: GOL, FOODS: FOODS, FACES: FACES, HABS: HABS, YIELD: YIELD, BONUSSP: BONUSSP, EGGCOST: EGGCOST, CUBES: CUBES, GOALPTS: GOALPTS,
     newGame: newGame, validMoves: validMoves, performMove: performMove, sideToAct: sideToAct, checkInvariants: checkInvariants, render_game_to_text: render_game_to_text,
     payOptions: payOptions, playInfo: playInfo, playable: playable, eggSources: eggSources, rowYield: rowYield, power: power, scoreOf: scoreOf, bonusScore: bonusScore, bonusHit: bonusHit,
     goalCount: goalCount, placeGoal: placeGoal, birds: birds, slotCost: slotCost, eggsOn: eggsOn, eggSpace: eggSpace, foodN: foodN, allSame: allSame, drawCard: drawCard, nestIs: nestIs, eats: eats, clone: clone, rnd: rnd, shuffle: shuffle };

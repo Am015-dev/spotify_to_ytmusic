@@ -11,7 +11,7 @@ async function run(b, W, H) {
   const c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: touch, isMobile: touch }), p = await c.newPage(); p.on('pageerror', e => ok(false, 'page error ' + e.message)); p.setDefaultTimeout(20000);
   await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k) { return /webgl/.test(k) ? null : g.apply(this, arguments); }; window.CAMP_WAIT = 60; });
   const J = (f, a) => p.evaluate(f, a), tap = s => touch ? p.tap(s) : p.click(s), txt = s => p.textContent(s), pic = async k => { if (shots) await p.screenshot({ path: path.join(shots, k + '-' + W + '.png') }); };
-  const skip = async () => { if (await J(() => typeof STORY !== 'undefined')) { for (let k = 0; k < 4; k++) { const q = await p.waitForSelector('.gxst-skip', { timeout: 1500 }).catch(() => 0); if (!q) break; await q.click().catch(() => { }); await p.waitForTimeout(350); } } };
+  const skip = async () => { if (await J(() => typeof GXStory !== 'undefined')) { for (let k = 0; k < 4; k++) { const q = await p.waitForSelector('.gxs-skip', { timeout: 1500 }).catch(() => 0); if (!q) break; await q.click().catch(() => { }); await p.waitForTimeout(350); } } };
   await p.goto('http://127.0.0.1:' + srv.address().port + '/', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-a=story]'); await p.waitForTimeout(500);
   ok(/king/i.test(await txt('[data-a=story]')), 'the title asks the question'); await tap('[data-a=story]'); await p.waitForSelector('.gxj-call');
   ok(await J(() => document.querySelectorAll('.gxj-stop').length) === 16, '16 stops'); ok(/Stop 1/.test(await txt('.gxj-call')), 'stop 1 is next');
