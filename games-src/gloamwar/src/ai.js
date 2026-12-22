@@ -268,7 +268,7 @@ function effectChoice(G, s, ms, L) {
 // One unit everywhere: 10 = the war is won. So a Court point is 1, an Empire point 2.5, a relic step about 1, a corruption about 0.8.
 // Armies march on places worth points and guard places in danger; every march is scored by the difference it makes to the two regions it touches.
 var WAR = { memo: {}, odd: {} };
-WAR.on = function (G) { return !G.scn && !G.st; };
+WAR.on = function (G) { return !G.scn; };
 WAR.W = { step: 1.2, taint: 0.8, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: 0.62, def: { D: 0.75, G: 0.8 }, pol: 0.4, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.25, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
 WAR.PLAN = { D: { relic: { step: 1.35, off: 0.75, def: 0.8 }, war: { step: 0.95, off: 1.4, def: 0.9 }, mix: { step: 1, off: 1, def: 1 } } };
 WAR.FRONTS = { au: ['citadel', 'seawatch', 'brinemouth'], va: ['shieldkeep', 'hallowmead'], west: ['lanternvale', 'sailhaven', 'thistledown'], north: ['silverbough', 'oakthrone', 'hammerdeep', 'brightwater'] };
