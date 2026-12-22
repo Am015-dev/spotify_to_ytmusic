@@ -118,6 +118,7 @@
   function heroForSel() { var hs = E.liveHeroes(G), i = UI.tab < hs.length ? UI.tab : 0; if (hs[i] && G.sel[hs[i].id]) { var nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) i = nx; } return hs[i]; }
   function cardBtn(c) { return q('#tray .cd[data-c="' + c + '"]'); }
   function btnByText(t) { return [].slice.call(document.querySelectorAll('#pbtns .btn')).filter(function (b) { return b.textContent.trim() === t && !b.disabled; })[0]; }
+  function offBoard(k) { var s = toScreen(k), dk = $('dock').getBoundingClientRect(), br = $('board').getBoundingClientRect(); return !UI.gliding && (s.x < 10 || s.x > BW - 10 || s.y < 40 || s.y > Math.min(BH, dk.left < br.right && dk.top > br.top ? dk.top - br.top : BH) - 10); }
   function hot(k) { return q('#hot .hot[data-k="' + k + '"]'); }
   function aiMove() {
     var key = JSON.stringify(G.ask) + '|' + G.round + '|' + (G.act && G.act.used ? G.act.used.join() : '') + '|' + G.figs.map(function (f) { return f.pos + ':' + f.hp; }).join();
@@ -136,7 +137,7 @@
     if (gx && !(window.GXST && GXST.active && GXST.active())) return { el: gx, say: 'Close the lesson to go back.' };   // during a live lesson the ring belongs on the lesson's own target, never on its Close button
     var dr = q('.gx-drawer.on .gx-x, .gx-drawer.open .gx-x, .gx-drawer.on [data-close], [role=dialog]:not([hidden]) .x');   // the shell marks an open drawer with .on if (dr && dr.getClientRects().length) return { el: dr, say: 'Close this to keep playing.' };
     if (!G || G.done) return { el: null, say: G && G.done ? (G.done.won ? 'Room clear!' : 'Knocked out.') : '' };
-    if (UI.busy || !G.ask) { var mt = G.order && G.order[G.ti] && G.order[G.ti].mt; return { el: null, say: (mt ? (D.MON[mt] || D.BOSS[mt]).n + ' turn' : 'Turns play out') + ': watching… tap the board to speed up.', wait: 1 }; }
+    if (UI.busy || !G.ask) { var mt = G.order && G.order[G.ti] && G.order[G.ti].mt; return { el: null, say: UI.cap || (mt ? (D.MON[mt] || D.BOSS[mt]).n + ' turn' : 'Next turn'), wait: 1 }; }
     if (UI.insp && !UI.insp.lesson) return { el: $('inspx'), say: 'Tap Close to go back to your cards.' };
     var A = G.ask, hs = E.liveHeroes(G), two = hs.length > 1, who = function (f) { return two && f ? D.HERO[f.cls].n + ': ' : ''; };
     if (A.h === 'sel') {
@@ -161,10 +162,10 @@
       }
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
-        if (!hot(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing exit.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        if (offBoard(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing ' + (h && h.ex ? 'exit.' : 'door.') : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
-      case 'tgt': { var t = E.fig(G, m.id); if (t && t.pos && !hot(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
+      case 'tgt': { var t = E.fig(G, m.id); if (t && t.pos && offBoard(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
         return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };
@@ -207,10 +208,11 @@
     var quiet = UI.mode === 'play' && !guideOn();
     document.body.classList.toggle('nx-quiet', quiet);
     document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play' && !quiet);
-    if (quiet && n.say) { var pt = ($('prompt') && $('prompt').textContent.trim()) || ''; n = Object.assign({}, n, { say: pt || n.say.replace(/:.*$/, ': your move') }); }
+    if (quiet && n.say && !n.wait) { var pt = ($('prompt') && $('prompt').textContent.trim()) || ''; n = Object.assign({}, n, { say: pt || n.say.replace(/:.*$/, ': your move') }); }
     strip.textContent = n.say || ''; strip.hidden = !n.say || UI.mode !== 'play' || !!(window.GXST && GXST.active && GXST.active());
+    document.documentElement.style.setProperty('--nsh', (strip.offsetHeight || 40) + 'px');   // the turn order and goal sit under the strip, however many lines it has
     if (!el) { ring.style.display = 'none'; return; }
-    var r = el.getBoundingClientRect(), p = el.closest && el.closest('.fan.grid') ? -2 : 5;   // grid cards sit 5 px apart: the ring hugs the card instead of covering its neighbours
+    var r = el.getBoundingClientRect(), p = el.closest && el.closest('.fan.grid') ? 2 : el.classList.contains('hot') ? 9 : 4;   // grid cards sit 5 px apart: the ring hugs the card instead of covering its neighbours
     ring.style.display = 'block'; ring.style.left = (r.left - p) + 'px'; ring.style.top = (r.top - p) + 'px'; ring.style.width = (r.width + 2 * p) + 'px'; ring.style.height = (r.height + 2 * p) + 'px';
     ring.classList.toggle('round', el.classList.contains('hot'));
   }

@@ -10,20 +10,15 @@ function f1Snd(n){try{if(!SND.on||!SND.ctx||SND.ctx.state!=='running')return;con
   case 'palace':[392,494,587,784].forEach((f,k)=>tone(f,.5,{type:'triangle',v:.06,at:k*.07}));break;
   case 'lose':[392,349,294,247].forEach((f,k)=>tone(f,.35,{type:'sawtooth',v:.05,lp:1100,at:k*.16}));break}}catch(e){}}
 (function(){const s=document.createElement('style');s.textContent=
- '.f1pt{position:absolute;transform:translate(-50%,-50%);font:800 22px/1 var(--ff-h,system-ui);color:var(--pc,#ffd35a);text-shadow:0 0 3px #2a1206,0 2px 4px #2a1206;pointer-events:none;animation:f1pt .9s ease-out forwards;z-index:3}'+
- '@keyframes f1pt{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}'+
  '#trk.f1slide{animation:f1slide .5s cubic-bezier(.2,.9,.3,1) both}'+
  '@keyframes f1slide{0%{opacity:0;transform:translateX(-60px)}100%{opacity:1;transform:none}}'+
  '#f1conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}'+
- '@media (prefers-reduced-motion:reduce){.f1pt{display:none}#trk.f1slide{animation:none}#f1conf{display:none}}';
+ '@media (prefers-reduced-motion:reduce){#trk.f1slide{animation:none}#f1conf{display:none}}';
  document.head.appendChild(s)})();
-function f1Float(at,d,i){const fx=$('#fx');if(!fx)return;const e=document.createElement('div');e.className='f1pt';e.textContent='+'+d;e.style.left=at.x+'px';e.style.top=at.y+'px';
-  try{e.style.setProperty('--pc',PCOL[i])}catch(x){}fx.appendChild(e);setTimeout(()=>e.remove(),950)}
 function f1Anim(prev){if(!f1Ok()||!G||!prev||G.over)return;const cur=snapState();
-  const actor=prev.cur!=null&&prev.cur>=0?prev.cur:cur.cur;const te=cur.act&&cur.act.tile!=null?tileEl(cur.act.tile):null;
+
   if(prev.cur!==cur.cur&&cur.cur>=0)juCls(document.getElementById('trk'),'f1slide',520);
   cur.tot.forEach((t,i)=>{const d=t-(prev.tot[i]||0);if(d<=0)return;
-    if(te&&i===actor){const r=ctr(te.getBoundingClientRect());f1Float({x:r.x,y:r.y-6},d,i)}
     for(let k=0;k<Math.min(5,d);k++)setTimeout(()=>f1Snd('tick'),60+k*70)});
   for(let i=0;i<cur.tiles.length;i++){const a=prev.tiles[i],b=cur.tiles[i];if(a&&b&&!a.pal&&b.pal){f1Snd('palace');break}}}
 (function(){if(typeof animate!=='function')return;const o=animate;animate=function(prev){try{f1Anim(prev)}catch(e){console.error(e)}return o.apply(this,arguments)}})();

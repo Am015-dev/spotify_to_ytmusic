@@ -4,6 +4,7 @@ The owner rejected the current screens: "not a board game", "fast animations I c
 tokens", "messy and unreadable", "AI slop". Passing gates did not catch any of it. You fix ONE game.
 
 ## Before editing
+Film a full turn with scripts/turn-strip.js and answer the five questions in PLAYBOOK-MISTAKES.md; film again at the end.
 Load Skills: impeccable (then its critique and reference/craft-floor.md), boardgame-builder, fun-game-design. Web search
 for front-end game UI guidance if you need it. Read games-src/PLAYBOOK-MISTAKES.md.
 Build: `python3 scripts/build-all.py <slug> --no-check --out <scratchpad>/stg` (from games-src). Play at least TWO full
@@ -17,7 +18,7 @@ List the defects you see against the bar below BEFORE you change anything.
 3. Calm screen: one primary action, the board is the biggest thing, a short line says whose turn it is and what to do.
    No flat empty block over 20% of the screen, no panel covering the thing being talked about, no decoration that competes
    with pieces.
-4. Followable: nothing happens without the player seeing it. Each non-player step lasts at least 1.2 s, has a caption
+4. Followable: nothing happens without the player seeing it. Each non-player step waits for Continue by default (never under 1.2 s), has a caption
    (who did what, result in words) and highlights source and target. Never two events at once. Tap speeds up. Dice tumble
    under 1 s, then rest with the result written out. Pieces travel visibly, never teleport. Respect reduced motion.
 5. Feels like a board game: a physical board, pieces, dice tray, player mats; not a web dashboard of boxes and buttons.

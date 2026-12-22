@@ -171,10 +171,10 @@ async function playGame(browser,W,H,gi){
         if(!pts.length){note(tag,s.k+': no glowing location');break}
         const t=pts.find(x=>x.rec&&Math.random()<.6)||pts[Math.floor(Math.random()*pts.length)];await tapAt(t.x,t.y);acted=true;if(!(await responded(before))){dead++;note(tag,'dead tap on glowing location ('+s.k+')')}break}
       case 'bidRes':{
-        const kc=await p.evaluate(()=>[...document.querySelectorAll('#handw .kcb.glow')].map(e=>{const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,steal:e.classList.contains('steal'),rg:e.classList.contains('rg')}}));
+        const kc=await p.evaluate(()=>[...document.querySelectorAll('#handw .kcb.glow')].map(e=>{const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,steal:e.dataset.a==='confirm',rg:e.classList.contains('rg')}}));
         const keep=await ctr('#act [data-a=mv]');
         if(kc.length&&(Math.random()<.8||!keep)){const t=kc.find(x=>x.rg&&Math.random()<.6)||kc[Math.floor(Math.random()*kc.length)];await tapAt(t.x,t.y);acted=true;
-          if(t.steal){await sleep(250);const ok=await ctr('#ppop [data-a=mv]');if(!ok){dead++;note(tag,'steal asked for no confirmation')}else{await tapAt(...ok)}}}
+          if(t.steal){await sleep(250);const ok=await ctr('#ppop [data-a=mv]');if(!ok){dead++;note(tag,'a Kingdom Card asked for no confirmation')}else{await tapAt(...ok)}}}
         else if(keep){await tapAt(...keep);acted=true}
         if(acted&&!(await responded(before))){dead++;note(tag,'dead tap in bid resolution'+await diag())}break}
       case 'clashOrder':{

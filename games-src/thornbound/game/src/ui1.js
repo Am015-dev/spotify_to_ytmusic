@@ -166,7 +166,7 @@ function newGame(mode,o){o=o||{};mode=mode||'me';UI.camp=o.camp||null;UI.campDon
   G=g;if(UI.camp&&typeof campApply==='function')campApply(UI.camp);resetUI();UI.coachDone={};UI.started=true;UI.holder=hn[0]!=null?hn[0]:0;
   UI.rs0=snapInf();UI.rsLog=0;
   try{localStorage.setItem('tb_played','1')}catch(e){}saveGame();hideStart();afterStart();return G}
-function resetUI(){UI.rush=0;UI.evq=[];UI.card=null;UI.pop=null;UI.popArg=null;UI.busy=false;UI.tip={};UI.seen={};UI.clashRes={};UI.placed=[];UI.sel={};UI.toast='';UI.lastLog=G?G.logN:0;UI.nowT=null;UI.moreOpen=false;UI.watchPaused=false;UI.passed=null;UI.lastShown=null;UI.mapReset=true}
+function resetUI(){UI.rush=0;UI._hid='';UI.evq=[];UI.card=null;UI.pop=null;UI.popArg=null;UI.busy=false;UI.tip={};UI.seen={};UI.clashRes={};UI.placed=[];UI.sel={};UI.toast='';UI.lastLog=G?G.logN:0;UI.nowT=null;UI.moreOpen=false;UI.watchPaused=false;UI.passed=null;UI.lastShown=null;UI.mapReset=true}
 function saveGame(){try{if(NET.on||!G||G.over||!UI.cfg||UI.camp||UI.cfg.tutorial)return;localStorage.setItem('tb_save',JSON.stringify({v:1,G,cfg:UI.cfg,holder:UI.holder,guide:UI.guide,ai:UI.aiSeed,coach:UI.coachDone||{},tip:UI.tip,t:Date.now()}))}catch(e){}}
 function loadSave(){try{const s=localStorage.getItem('tb_save');return s?JSON.parse(s):null}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem('tb_save')}catch(e){}}
@@ -194,6 +194,7 @@ function pump(){clearTimeout(_pumpT);_pumpT=0;if(!G||!UI.started)return;
       if(!G.q){renderAll();return}
       const w=whoActs();
       if(w.ai.length){ // AI answers (simultaneous hidden decisions are collected in any order)
+        if(w.hum.length){aiStep(w);continue}   // hidden choices made together with yours are taken first, then told in one caption: your cards never wake up before it
         if(AIDELAY>0&&ANIM&&!UI.rush){renderAll();if(UI.mode==='watch'&&UI.watchPaused)return;_pumpT=setTimeout(()=>{aiStep(w);pump()},AIDELAY*(UI.mode==='watch'?1:.15)/UI.speed/(UI.cfg&&UI.cfg.tutorial?3:1));return}
         aiStep(w);continue}
       // only humans are pending: a skip-all ends here, at your own decision
@@ -204,8 +205,11 @@ function pump(){clearTimeout(_pumpT);_pumpT=0;if(!G||!UI.started)return;
       if(typeof autoSkip==='function'&&autoSkip(h))continue;                 // a season with nothing to use is skipped for you
       renderAll();return}
   }finally{UI.pumping=false}}
-function aiStep(w){const s=w.ai[0];const mv=aiChoose(s);if(!mv){console.warn('AI has no move',s,G.q&&G.q.kind);G.q=null;return}
-  if(!doMove(mv)){const alt=legal(s);if(alt.length)doMove(alt[0])}}
+// hidden choices made at the same time (bids, cards at the regions) get one caption, once every rival has chosen
+function hiddenNote(k,w){if(!ANIM||UI.rush||!(k==='bid'||k==='place')||!G.q||G.q.kind!==k||whoActs().ai.length||!whoActs().hum.length)return;const key=k+G.round;if(UI._hid===key)return;UI._hid=key;UI.hand=null;
+  const n=G.pl.filter(p=>p.ai).length,s=w.ai[0],who=n>1?'Rivals':sideName(s);UI.evq.push({t:'news',s:n>1?null:s,lab:'Rivals',text:who+(k==='bid'?(n>1?' have':' has')+' chosen a secret bid.':(n>1?' hide':' hides')+' a card in each region.'),k:'',keep:true,m:null})}
+function aiStep(w){const s=w.ai[0],k0=G.q&&G.q.kind;const mv=aiChoose(s);if(!mv){console.warn('AI has no move',s,G.q&&G.q.kind);G.q=null;return}
+  if(!doMove(mv)){const alt=legal(s);if(alt.length)doMove(alt[0])}hiddenNote(k0,w)}
 function pickHumanSeat(hum){
   if(!hotSeat())return hum[0];
   if(hum.includes(UI.holder)&&UI.passed===UI.holder)return UI.holder;

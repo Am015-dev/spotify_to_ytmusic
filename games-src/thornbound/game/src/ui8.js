@@ -22,13 +22,19 @@ function visibleActs(mv){return mv.filter(m=>m.t!=='act'||(taught(actKind(m.a))&
 function wantNews(){return !!ANIM&&!UI.noNews}
 function touchesMe(e,me){if(me<0)return false;const m=e.m;if(!m)return e.s===me;if(m.s===me||m.v===me)return true;if(m.ids&&m.ids.some(id=>ownerOf(id)===me))return true;return false}
 const BIGK=['inf','steal','elim','kcsteal','rm','inv','tac','fav'];
+// Royal Audit halves every other bid: say what the numbers became
+function auditLine(s){const me=vs();return (s===me?'You play':sideName(s)+' plays')+' Royal Audit. '+G.pl.map((p,i)=>i===s||p.bid==null?'':(i===me?'Your ':sideName(i)+'\u2019s ')+cinfo(p.bid).strength+' counts as '+G.bstr[i]).filter(Boolean).join(', ')+'.'}
+// cards turned up for a Clash: one caption with every side's card and its number
+function flipItem(l0){const L=G.log.filter(e=>e.i>l0&&/ reveals .*\(\d+\)/.test(e.t)&&!/reveals their hand/.test(e.t));if(!L.length||!G.clash)return null;const me=vs(),nums=e=>(e.t.match(/\((\d+)\)/g)||[]).map(x=>+x.slice(1,-1)),vals={};for(const e of L)vals[e.s]=nums(e);
+  return {t:'news',at:L[0].i,s:null,lab:'Flip',flip:1,vals,text:(L.length<3?REG[G.clash.r].replace(/^The /,'')+': ':'')+L.sort((a,b)=>(b.s===me)-(a.s===me)).map(e=>(e.s===me?(L.length<3?'you ':'You '):sideName(e.s)+' ')+nums(e).join('+')).join(', ')+'.',k:'flip',big:false,keep:true,mine:true,m:{k:'flip',r:G.clash.r}}}
 function newsItem(e,human,me){const t=e.t,m=e.m||{};
-  if(/^(Strength in |Clash [IV]+: |The Thornbound Throne begins|Round \d+ of \d+ begins)/.test(t)||/ reveals /.test(t)||/ bids .*\(Strength/.test(t))return null;
+  if(/^(Strength in |Clash [IV]+: |The Thornbound Throne begins|Round \d+ of \d+ begins)/.test(t)||/ reveals /.test(t)||/ bids .*\(Strength/.test(t)||/ wins the Clash in |^Tie in /.test(t))return null;   // the flip and the Clash itself tell these
   if(m.k==='rm'&&m.why==='Winter'||m.k==='supp')return null;            // listed on the end-of-round card
   if(m.k==='tally')return null;
   const mine=touchesMe(e,me);
   if(human&&e.s===me&&!['inf','steal','elim','kcsteal','inv'].includes(m.k))return null;   // your own plain choices are not narrated back to you
   const big=me>=0&&(mine&&BIGK.includes(m.k)||(m.k==='tac'||m.k==='fav'||m.k==='kcsteal')&&e.s!==me)||m.k==='elim'&&UI.mode==='watch';
+  if(/ plays Royal Audit:/.test(t)&&G.bstr)return {t:'news',at:e.i,s:e.s,text:auditLine(e.s),k:'tac',big:true,keep:false,mine,m:e.m||null};
   return {t:'news',at:e.i,s:e.s,text:t,k:m.k||'',big:!!big,keep:!big&&(m.k==='inf'||m.k==='steal'||((m.k==='move'||m.k==='elim')&&inMyClash())),mine,m:e.m||null}}
 // a rival's move inside a Clash you fight in is never skipped by a tap
 function inMyClash(){const me=vs();try{return me>=0&&!!G.clash&&!!(G.clash.cards[me]||[]).length}catch(e){return false}}
@@ -36,7 +42,7 @@ function newsSince(l0,seat){const me=vs();const human=seat!=null&&G.pl[seat]&&!G
 (function(){const o=doMove;doMove=function(mv){const q=G&&G.q?{kind:G.q.kind,t:G.q.t,title:G.q.title}:null;const l0=G?G.logN:0,e0=UI.evq.length,seat=mv&&mv.seat;
   const ok=o(mv);if(!ok||!G)return ok;
   const added=UI.evq.splice(e0);let news=[];
-  if(wantNews()){news=newsSince(l0,seat);}
+  if(wantNews()){news=newsSince(l0,seat);const fl=flipItem(l0);if(fl)news.push(fl)}
   // eliminations inside a Clash are told on the Clash card itself (with the breakdown), not twice
   const cl=added.filter(e=>e.t==='clash').map(e=>e.r);news=news.filter(n=>!((n.k==='elim'||n.k==='inv')&&n.m&&cl.includes(n.m.r)));
   const all=added.concat(news).sort((a,b)=>(a.at||0)-(b.at||0));UI.evq.push(...all);return ok}})();
@@ -44,8 +50,7 @@ function newsSince(l0,seat){const me=vs();const human=seat!=null&&G.pl[seat]&&!G
 function netNews(l0){if(!wantNews()||!G)return;const me=vs();for(const e of G.log){if(e.i<=l0)continue;const it=newsItem(e,false,me);if(it&&!(it.s===me&&!it.big))UI.evq.push(it)}}
 function infK(it){return it.m&&(it.m.k==='inf'||it.m.k==='steal')}
 function showNews(first){const items=[first];if(first.big&&infK(first)){while(UI.evq.length&&items.length<4){const n=UI.evq[0];if(n.t!=='news'||!n.big||!infK(n))break;items.push(UI.evq.shift())}}
-  if(!first.big){while(UI.evq.length&&items.length<4){const n=UI.evq[0];if(n.t!=='news'||n.big)break;items.push(UI.evq.shift())}}
-  const c={kind:'news',items,big:first.big,id:(UI._nid=(UI._nid||0)+1)};UI.card=c;
+  const c={kind:'news',items,big:first.big,lab:first.lab,id:(UI._nid=(UI._nid||0)+1)};UI.card=c;
   try{if(ANIM)for(const x of items){const m=x.m;if(m&&m.k==='inf'&&m.n){const r=seatPopRect(m.s);if(r)bfPopAt(r,(m.n>0?'+':'\u2212')+Math.abs(m.n),fcol(m.s),m.s)}}}catch(e){}
   const dur=newsDur(c);
   clearTimeout(UI._nt);UI._nt=setTimeout(()=>{if(UI.card===c&&!(typeof tutHold==='function'&&tutHold(c))){UI.card=null;pump()}},dur)}
@@ -156,6 +161,7 @@ function stealPreview(s,m){const P=G.pl[s],V=G.pl[m.s2],T=V.ks[m.j];if(!T)return
   const zero=P.bid!=null&&cinfo(P.bid).text&&/treat the Occupying card's Strength as 0/.test(cinfo(P.bid).text);
   return 'Your bid '+bid+(crew?' + 2 (Knife Guild) = '+(bid+crew):'')+' vs their '+esc(cinfo(T.occ).name)+' '+(zero?'0 (your card ignores it)':theirs)+': you take '+esc(TB.kingdomInfo(T.kc).name)+'. Their '+esc(cinfo(T.occ).name)+' goes back to their hand. Your bid card is tucked under it.'}
 function confirmHTML(k){const s=viewSeatForQ();if(s==null)return '';const m=legal(s).find(x=>x.k===k);if(!m)return '';let body='';
+  if(m.t==='take'){const K=TB.kingdomInfo(m.kc);return popShell(esc(K.name),'<div class="cf"><p class="cf-p">'+gloss(K.text)+'</p><div class="pp-act"><button class="btn pri" data-a="mv" data-k="'+esc(k)+'">Take this card</button><button class="btn" data-a="pclose">Look at others</button></div></div>','cf-b')}
   if(m.t==='steal')body='<p class="cf-p">'+stealPreview(s,m)+'</p>';
   else if(m.a==='t:cln_t3'){const T=G.pl[m.p.s2].ks[m.p.j];body='<p class="cf-p">'+gloss('Reed Ambush is a Tactic, once per game. Take '+TB.kingdomInfo(T.kc).name+' from '+sideName(m.p.s2)+' with no Strength check. Their '+cinfo(T.occ).name+' goes back to their hand. You tuck a card from your hand under it.')+'</p>'}
   else body='<p class="cf-p">'+esc(m.label)+'</p>';
