@@ -150,7 +150,7 @@ Things and rules: how many are in with the published number and function. A box 
 | ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | ochre-horizon | The sister planet | 0 of 7 | 0 of 8 | 0 | 0 | 15 | 0 | not started |
-| ochre-horizon | Head start | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | Head start | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Moon outposts | 0 of 7 | 0 of 6 | 0 | 0 | 13 | 0 | not started |
 | ochre-horizon | The council | 0 of 11 | 0 of 13 | 0 | 0 | 24 | 0 | not started |
 | ochre-horizon | Head start, second helping | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
