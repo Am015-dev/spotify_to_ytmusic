@@ -58,3 +58,6 @@ UNVERIFIED / GUESSED (official PDF and the catalogue page blocked by captcha/403
 - Whether destroyed monsters return to the deck (base text silent; assume removed from play, except cannon-ed ones go to bottom of leviathan deck in expansion).
 - Moving monster onto a stationary monster: stationary destroyed (confirmed); whether a ship adjacent to a placed/spawned monster dies on another's turn: only the ACTIVE player's ship is destroyed by adjacency; a ship next to a monster otherwise survives until its turn.
 - Deck Cannon: whether remaining hand-size rule with cannons counts in 3-tile hand (assume cannons occupy hand slots).
+
+## 22 Dec 2026
+No public list of the doubled currents or of the arrows on the leviathan tiles was found, so both stay our own spread. The rules page says it in the open, and names Calm sea as a house option.

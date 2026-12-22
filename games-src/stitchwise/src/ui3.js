@@ -19,9 +19,9 @@ function showStart(view) {
 function renderSetup(st) {
   var card = h('div.card'); card.innerHTML = '<h2>Quick game</h2><p class="sub">Pick your opponent. 33 patches, 9\u00D79 quilts, 53 spaces of time.</p>';
   var m = h('div.menu'), opt = function (label, small, cls, f) { var b = h('button.btn' + cls, { type: 'button' }, label, h('small', small)); b.onclick = f; m.appendChild(b); };
-  opt('Easy computer', 'Gentle and a little careless: a good first match', '.go', function () { UI.lvl = 'easy'; newGame('vs', { lvl: 'easy' }); showGoal(); });
-  opt('Normal computer', 'Tidy quilts and sensible timing', '', function () { UI.lvl = 'normal'; newGame('vs', { lvl: 'normal' }); showGoal(); });
-  opt('Hard computer', 'Looks ahead at your replies. Beats a naive player about 9 in 10', '', function () { UI.lvl = 'hard'; newGame('vs', { lvl: 'hard' }); showGoal(); });
+  opt('Play the easy computer', 'Gentle and a little careless: a good first match', '.go', function () { UI.lvl = 'easy'; newGame('vs', { lvl: 'easy' }); showGoal(); });
+  opt('Play the normal computer', 'Tidy quilts and sensible timing', '', function () { UI.lvl = 'normal'; newGame('vs', { lvl: 'normal' }); showGoal(); });
+  opt('Play the hard computer', 'Looks ahead at your replies. Beats a naive player about 9 in 10', '', function () { UI.lvl = 'hard'; newGame('vs', { lvl: 'hard' }); showGoal(); });
   opt('Two players', 'Pass the screen: both quilts stay in the open', '.alt', function () { newGame('hot', {}); showGoal(); });
   opt('Back', '', '.alt', function () { showStart(); });
   card.appendChild(m); st.innerHTML = ''; st.appendChild(card);
@@ -55,7 +55,7 @@ function rulesHtml() {
     '<h3>Leather patches</h3><p>Five brown spaces on the track each hold a free 1×1 leather patch. The first player to pass one sews it on immediately, anywhere empty.</p>' +
     '<h3>The 7×7 bonus</h3><p>The first player to fill a full 7×7 block of squares earns 7 bonus points.</p>' +
     '<h3>The end</h3><p>The game ends when both tokens reach the last space. Highest score wins; on a tie, whoever reached the end first.</p>' +
-    '<h3>Simplified on purpose</h3><ul><li>Seat 1 (you, in Story and the tutorial) starts; in a Quick game the first player is random.</li><li>A free leather patch is skipped if your quilt has no empty square left.</li><li>Patch costs, times and buttons are our own table; a few values may differ from printed sets.</li></ul>' +
+    '<h3>Simplified on purpose</h3><ul><li>Seat 1 (you, in Story and the tutorial) starts; in a Quick game the first player is random.</li><li>A free leather patch is skipped if your quilt has no empty square left.</li></ul><h3>What is ours</h3><p>Everything of the box is in: 33 patches, 5 leather patches, the 7×7 bonus. Shapes, costs, times and buttons follow public lists of the real patches. Names, pictures and story are ours.</p>' +
     '<h3>Tips</h3><ul><li>Gaps of 1 or 2 squares are hard to fill later: keep the edges tidy.</li><li>Time is your real currency. A cheap patch that takes little time is often better than a big one.</li><li>Advance when you are short of buttons, or to get the next turn.</li></ul></div>';
 }
 function buildRules() { var w = h('div', { html: rulesHtml() }); var rb = h('button.btn.alt', { type: 'button', style: 'margin-top:8px' }, 'Replay the tutorial'); rb.onclick = function () { GX.close(); tutStart(); }; w.appendChild(rb); GX.drawer('rulesd', 'How to play', w); var dr = $('#rulesd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(w); }

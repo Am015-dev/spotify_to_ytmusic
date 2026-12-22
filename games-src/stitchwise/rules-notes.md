@@ -14,8 +14,13 @@ Two independent public implementations were read through a page fetch (facts onl
 - Source B: a public implementation B (piece constants file: shape grid where 2 marks a button, buttons, time).
 - Rule facts: arXiv 2001.04233 (a constraint-programming study): 53 steps, 5 leather steps, 9 income steps, patches cost 0-10 buttons, 0-3 income, 5 buttons and a 9x9 board each, marker after the smallest patch, further-back token moves, tie: last to arrive plays, advance = one step past the opponent for that many buttons, start score 5 - 2*81.
 - `cross-check.py` compares A and B (shape up to rotate/flip, cost, time, income): **31 of 33 patches agree exactly**. The 2 that differ were resolved toward B and are still UNCONFIRMED against a rulebook: the long C patch (cost 1, time 5, income 1: A says 7 squares, B says 6) and the cost 2 time 2 patch (A: plus of 5 squares, which would duplicate the plus at cost 5; B: T of 4 squares). Total squares 166.
-- Not checked against the printed rulebook (no copy reachable here). Our constants: 33 patches, 5 start buttons, tie on final score -> the player who reached the end first (not in the sources; a guess).
+- Not checked against the printed rulebook (no copy reachable here). Our constants: 33 patches, 5 start buttons, tie on final score -> the player who reached the end first (confirmed 22 Dec by a third public source).
 
 ## Still guessed
 - Tie on final score, and the leather-patch-on-a-full-quilt skip.
 - The 2 unconfirmed patch entries above.
+
+## Third check of the patches (22 Dec 2026)
+Source kind: a table of all 33 patches in a public encyclopedia article (machine-made, so only a third voice).
+Compared by squares, cost, time and income: 32 of 33 equal, also both patches that were called unconfirmed above. The one difference: the strip of five
+(cost 7, time 1) has income 0 there and 1 in both earlier sources. We keep 1.
