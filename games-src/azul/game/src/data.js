@@ -20,7 +20,7 @@ const WALLCOL=(k,r)=>(k+r)%5;             // column of glaze k in row r
 // prism promo: tiles removed per glaze and prisms added, by player count
 const PRISMSET={2:{remove:1,add:5},3:{remove:2,add:10},4:{remove:2,add:10}};
 // extra kiln boxes, one at a time; the key goes into G.ex.kilns ('' = none)
-const KILNBOX={odd:'Odd pair'};
+const KILNBOX={odd:'Odd pair',gold:'Gold kilns',mix:'Mixed kiln',big:'Big kiln'};
 // glass board sides, one at a time; the key goes into G.ex.glass ('' = none). A glass side replaces the wall
 const GLASSBOX={x2:'Doubling side',bonus:'Bonus side'};
 const PNAMES=['Coral','Olive','Indigo','Plum'];

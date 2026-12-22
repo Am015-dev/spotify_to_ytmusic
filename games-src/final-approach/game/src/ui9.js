@@ -9,9 +9,9 @@ function campHelp(def) { const lv = ['easy', 'medium', 'hard'].indexOf(def.level
 function campSetup(g, def) { FAJ.prepare(g, def.setup, campHelp(def), hangar().kit); }   // right after FA.newGame (ui3.js)
 function campHelpText(def) {
   const h = campHelp(def), n = (k, one, many) => h[k] ? h[k] + ' ' + (h[k] === 1 ? one : many) : '', k = FAJ.KIT[hangar().kit], and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  const set = [n('g', 'pair of wheels down', 'pairs of wheels down'), n('f', 'flap out', 'flaps out'), n('b', 'brake set', 'brakes set'), n('i', 'brake column swept free', 'brake columns swept free')].filter(Boolean), have = [n('c', 'coffee', 'coffees'), n('r', 'reroll', 'rerolls')].filter(Boolean);
+  const set = [n('g', 'wheel down', 'wheels down'), n('f', 'flap out', 'flaps out'), n('b', 'brake set', 'brakes set'), n('i', 'brake column swept', 'brake columns swept')].filter(Boolean), have = [n('c', 'coffee', 'coffees'), n('r', 'reroll', 'rerolls')].filter(Boolean);
   const all = have.concat(set, h.p > 0 ? [h.p + (h.p === 1 ? ' plane' : ' planes') + ' sent away'] : []);
-  return [all.length ? 'Help from the ground: ' + and(all) + '.' : '', h.p < 0 ? 'Busy sky: ' + -h.p + (h.p === -1 ? ' more plane' : ' more planes') + ' ahead.' : '', k ? k.name + ' on board: ' + k.text : ''].filter(Boolean).join(' ');
+  return [all.length ? 'Help: ' + and(all) + '.' : '', h.p < 0 ? 'Busy sky: ' + -h.p + (h.p === -1 ? ' more plane' : ' more planes') + ' ahead.' : '', k ? k.name + ' on board: ' + k.text : ''].filter(Boolean).join(' ');
 }
 function campMetrics(g) {
   const u = g.used || {};

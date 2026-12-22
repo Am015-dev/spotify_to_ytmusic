@@ -73,7 +73,7 @@ function eatersNeed(){const n=living().filter(c=>!c.out).length;return n*(1+G.ni
 function aiCandidates(st){const o=[];const ex=explored();const np=living().length;const r=G.round;
   const add=(type,tgt,v,extra)=>{if(v<=0.2)return;if(!MULTI.includes(type)&&findAct(type,tgt))return;const why=targetWhy(type,tgt,extra&&extra.alt||0,extra&&extra.forC);if(why)return;o.push(Object.assign({type,tgt,v},extra||{}))};
   // threats
-  G.ev.threat.forEach((k,i)=>{if(!k)return;const th=CARD[k].th;const harm=-opsValue(CARD[k].te);const rw=opsValue(th.rw||th.rw2||th.rw1||[]);const r0=th.req||{};const alts=r0.alt?r0.alt.length:1;
+  G.ev.threat.forEach((k,i)=>{if(!k)return;const th=CARD[k].th;const harm=SCENARIOS[G.scen].noThreat?0:-opsValue(CARD[k].te);const rw=opsValue(th.rw||th.rw2||th.rw1||[]);const r0=th.req||{};const alts=r0.alt?r0.alt.length:1;
     for(let al=0;al<alts;al++)add('threat',i,AIW.thr*((i===0?harm+1:harm*.35)+rw*.8)+(k==='crates'?2:0),{alt:al})});
   // camp buildings
   const cl=cloudsAhead();

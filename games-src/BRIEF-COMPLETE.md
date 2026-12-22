@@ -2,7 +2,7 @@
 
 **The owner's words (22 Dec 21:40):** "fix the incomplete games first, assign max 50 workers and work on all expansions items. Make sure you don't miss rules and items. For example the rules will
 change with the expansions sometimes. So include a table with what we have covered and what is missing."
-Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions are in" was said without counting), M20, 4.4b, 4.4c, the gates, your game's rows in the owner's table.
+**THE FOUR LAWS at the top of PLAYBOOK-MISTAKES.md come first: your report starts with these four lines, your numbers go into laws.json.** Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions are in" was said without counting), M20, 4.4b, 4.4c, the gates, your game's rows in the owner's table.
 
 ## Order, never skip a step
 1. **Count the base box** against public sources (rule book PDF, component list, card lists, fan databases, open pictures). Every component, card, rule, variant, solo mode, player count.
@@ -36,6 +36,12 @@ Playbook: 3.5, 3.5c, 3.5d (board and cards ARE the rules), M2 ("all expansions a
   random under 10 %, hint under 60 %, no expansion makes one plan more than 15 points better.
 - Journey: do not change it; write in JOURNEY.md at which stop each expansion could come in.
 - Names, words and pictures are ours; the function and the numbers are the published ones; never copy printed text.
+
+## Mark the pictures for Flow (owner, 22 Dec: "mark the expansion items so I can generate in the future flow items")
+Every new piece gets a drawing by code first, so the box is playable, AND a named place for a painted picture: the game shows `media/exp-<box id>-<name>.webp` when the file is there, else the drawing.
+Write one prompt card per picture into `games-src/next-wave/flow-2d/<slug>/prompts-exp-<box id>-ratio-<5x7|1x1|5x3>.json`:
+`{"box":"x1","ratio":"5:7","flow_aspect":"3:4","style":"<the look the game has TODAY>","cards":[["exp-x1-<name>","<style> <what is seen, no text in the picture>"]]}`. Share one picture between equal pieces.
+Rows that need none or whose kind is not clear from their name get `"pic":{"kind":"none"}` or `"pic":{"kind":"card|tile|board|portrait|token|3d"}` in coverage.json. Then `python3 scripts/flow-marks.py` (FLOW-EXPANSIONS.md).
 
 ## Others are working too
 In many games a journey, look, table or rules-book worker is still busy. Steps 1, 3 and 4 only touch your own new files. Before step 2 and 5: fetch, read `git log -5 -- <folder>`, merge often, do not touch journey,

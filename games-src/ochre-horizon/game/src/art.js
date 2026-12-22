@@ -35,7 +35,7 @@
     undo: '<path d="M9 5L4 10l5 5M5 10h9a5.500 5.500 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1.500 2 1.500 3h5c0-1 .5-2 1.500-3A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
     cup: '<path d="M6 3h12v5a6 6 0 0 1-12 0zM9 18h6v3H9zM11 13h2v5h-2z" fill="currentColor"/>'
   };
-  g.Zohra = '<circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.500 9q5-3 8 0t7 0M4.500 14.500q4-3 8 0t7 0" fill="none" stroke="currentColor" stroke-width="2"/>'; g.floater = '<path d="M12 2a7 7 0 0 1 7 7c0 4-4 5-4.500 8h-5C9 14 5 13 5 9a7 7 0 0 1 7-7z" fill="currentColor"/><path d="M9.500 18.500h5V22h-5z" fill="currentColor"/>'; g.camp = '<path d="M12 4L2 20h20zM12 11l-4 9h8z" fill="currentColor" fill-rule="evenodd"/>'; g.ship = '<path d="M12 2c4 4 5 8 5 13H7C7 10 8 6 12 2zM7 12l-4 6h4zM17 12l4 6h-4zM9 17h6l-3 5z" fill="currentColor"/>'; g.outpost = '<path d="M3 19a9 9 0 0 1 18 0z" fill="currentColor"/><path d="M12 10V3h6l-2 2 2 2h-6" fill="currentColor" stroke="currentColor"/>'; g.asteroid = '<path d="M8 4l7-1 5 5 1 7-5 5-8 1-5-5V9z" fill="currentColor"/>';
+  g.Zohra = '<circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.500 9q5-3 8 0t7 0M4.500 14.500q4-3 8 0t7 0" fill="none" stroke="currentColor" stroke-width="2"/>'; g.floater = '<path d="M12 2a7 7 0 0 1 7 7c0 4-4 5-4.500 8h-5C9 14 5 13 5 9a7 7 0 0 1 7-7z" fill="currentColor"/><path d="M9.500 18.500h5V22h-5z" fill="currentColor"/>'; g.camp = '<path d="M12 4L2 20h20zM12 11l-4 9h8z" fill="currentColor" fill-rule="evenodd"/>'; g.ship = '<path d="M12 2c4 4 5 8 5 13H7C7 10 8 6 12 2zM7 12l-4 6h4zM17 12l4 6h-4zM9 17h6l-3 5z" fill="currentColor"/>'; g.outpost = '<path d="M3 19a9 9 0 0 1 18 0z" fill="currentColor"/><path d="M12 10V3h6l-2 2 2 2h-6" fill="currentColor" stroke="currentColor"/>'; g.lock = '<path d="M5 11h14v10H5z" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/>'; g.council = '<path d="M3 9l9-6 9 6zM5 10h3v8H5zM10.500 10h3v8h-3zM16 10h3v8h-3zM3 19h18v3H3z" fill="currentColor"/>'; g.cube = '<path d="M12 2l9 5v10l-9 5-9-5V7z" fill="currentColor"/>'; g.asteroid = '<path d="M8 4l7-1 5 5 1 7-5 5-8 1-5-5V9z" fill="currentColor"/>';
   g.power = g.energy; g.wild = '<path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/>'; g.gift = '<path d="M4 10h16v11H4z" fill="currentColor"/><path d="M3 6.500h18V10H3zM12 6C9 1 5 3 7 6M12 6c3-5 7-3 5 0" fill="none" stroke="currentColor" stroke-width="2"/>';
   var ARW = function (d) { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; };
   g.look = '<path d="M2 12q10-11 20 0q-10 11-20 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>';
@@ -52,7 +52,7 @@
   // ---------- effect symbols (the sentence comes on touch) ----------
   function many(n, f) { var a = Math.abs(n), s = ''; if (a > 3) return '<b class="q">' + a + '</b>' + f; for (var i = 0; i < a; i++) s += f; return s; }
   function amount(r, n) { return r === 'mc' ? cube('mc', Math.abs(n)) : many(n, cube(r)); }
-  function per(o) { var k = o.per.split(':'), d = o.div || 1, t = o.per === 'here' ? kindIcon(o._res || 'floater') : o.per === 'plain' ? gb('card') + q('0') : k[0] === 'floaters' ? kindIcon('floater') : k[0] === 'outposts' ? gb('outpost') : k[0] === 'outpostsAll' ? '<span class="anyt">' + gb('outpost') + '</span>' : k[0] === 'tagAll' ? tag(k[1], 1) : k[0] === 'tags' ? k[1].split(',').map(function (x) { return tag(x); }).join('') : k[0] === 'tag' || k[0] === 'tagOthers' ? tag(k[1], k[0] === 'tagOthers') : k[0] === 'events' ? tag('event', 1) : '<span class="anyt">' + hx('city') + '</span>'; return '<b class="q">/</b>' + (d > 1 ? '<b class="q">' + d + '</b>' : '') + t; }
+  function per(o) { var k = o.per.split(':'), d = o.div || 1, t = o.per === 'here' ? kindIcon(o._res || 'floater') : o.per === 'plain' ? gb('card') + q('0') : k[0] === 'floaters' ? kindIcon('floater') : o.per === 'parties' ? gb('council') : o.per === 'bare' ? gb('claim') : k[0] === 'outposts' ? gb('outpost') : k[0] === 'outpostsAll' ? '<span class="anyt">' + gb('outpost') + '</span>' : k[0] === 'tagAll' ? tag(k[1], 1) : k[0] === 'tags' ? k[1].split(',').map(function (x) { return tag(x); }).join('') : k[0] === 'tag' || k[0] === 'tagOthers' ? tag(k[1], k[0] === 'tagOthers') : k[0] === 'events' ? tag('event', 1) : '<span class="anyt">' + hx('city') + '</span>'; return '<b class="q">/</b>' + (d > 1 ? '<b class="q">' + d + '</b>' : '') + t; }
   function box(s, red) { return '<span class="pb' + (red ? ' red' : '') + '">' + s + '</span>'; }
   function opSym(o, card) {
     var n = o.n || 1; if (o.per === 'here') o = Object.assign({ _res: card.res }, o);
@@ -80,6 +80,7 @@
       case 'reveal': return gb('look') + tag(o.tag) + q(':') + opsSym(o.do, card);
       case 'find': return gb('look') + q(':') + many(n, gb('card')) + (o.tag ? tag(o.tag) : o.icon ? kindIcon(o.icon) : q('0'));
       case 'sister': return many(n, sis());
+      case 'delegate': return many(n, gb('council')) + (o.same ? q('=') : ''); case 'oust': return q('-') + gb('council'); case 'swapdel': return gb('council') + q('⇄'); case 'chair': return gb('council') + q('1'); case 'sellprod': return box(q('-1')) + q('➜') + q(n); case 'fine': return q('-') + cube('mc', n);
       case 'settle': return gb('outpost') + (o.any ? q('*') : ''); case 'fleet': return gb('ship'); case 'freetrade': return gb('ship') + q('➜'); case 'newtile': return q('+1') + gb('outpost'); case 'markers': return gb('outpost') + q('±1'); case 'bonuses': return gb('outpost') + q(':') + q('+');
       case 'drawper': return many(n, gb('card')) + per(o);
       case 'addper': return many(n, kindIcon(o.kind)) + per(o) + q('*');
@@ -115,6 +116,7 @@
     if (e.e === 'onStd') return hx('special') + to + opsSym(e.do, card);
     if (e.e === 'onBonus') return cube('steel') + q('/') + cube('ti') + to + opsSym(e.do, card);
     if (e.e === 'stdDisc') return hx('special') + tag(e.which) + to + '<b class="q">-</b>' + cube('mc', e.n);
+    if (e.e === 'influence') return gb('council') + q('+' + e.n); if (e.e === 'seaBonus') return hx('ocean') + to + cube('mc', e.n); if (e.e === 'calm') return q('no') + '<i class="gb tr">' + gl('tr') + '</i>' + to + kindIcon(card.res) + cube('mc', e.n);
     if (e.e === 'tradeDisc') return gb('ship') + to + q('-' + e.n); if (e.e === 'tradeStep') return gb('ship') + to + gb('outpost') + q('+' + e.n);
     if (e.e === 'newKind') return q('new') + tag('wild') + to + opsSym(e.do, card); if (e.e === 'cardPrice') return gb('card') + to + cube('mc', e.n); if (e.e === 'onSettle') return '<span class="anyt">' + gb('outpost') + '</span>' + to + opsSym(e.do, card); if (e.e === 'heatFrom') return kindIcon(card.res) + q('=') + many(e.n, cube('heat'));
     if (e.e === 'onStep') return '<span class="anyt">' + sis() + '</span>' + to + opsSym(e.do, card);
@@ -132,7 +134,7 @@
     if (!q) return '';
     var o = [];
     ['temp', 'oxy', 'ocean', 'sister'].forEach(function (k) { var v = q[k]; if (!v) return; o.push((v.max !== undefined ? 'max ' + v.max : v.min) + (k === 'temp' ? '°' : k === 'oxy' ? '% O₂' : k === 'sister' ? '%' + sis() : hx('ocean'))); });
-    if (q.floaters) o.push(q.floaters + kindIcon('floater')); if (q.outposts) o.push((q.outposts.max !== undefined ? 'max ' + q.outposts.max : q.outposts.min) + gb('outpost')); if (q.citiesMine) o.push(hx('city')); if (q.tr) o.push(q.tr + '<i class="gb tr">' + gl('tr') + '</i>');
+    if (q.floaters) o.push(q.floaters + kindIcon('floater')); if (q.party) o.push(gb('council') + ' ' + root.OH_MAP.PARTY[q.party].name); if (q.chair || q.coup) o.push(gb('council') + (q.chair ? ' chairman' : ' leader')); if (q.outposts) o.push((q.outposts.max !== undefined ? 'max ' + q.outposts.max : q.outposts.min) + gb('outpost')); if (q.citiesMine) o.push(hx('city')); if (q.tr) o.push(q.tr + '<i class="gb tr">' + gl('tr') + '</i>');
     for (var t in q.tags || {}) o.push((q.tags[t] > 1 ? q.tags[t] : '') + tag(t));
     for (var r in q.prod || {}) o.push(box(cube(r)));
     if (q.citiesAll) o.push(q.citiesAll + '<span class="anyt">' + hx('city') + '</span>'); if (q.greeneries) o.push(hx('greenery'));

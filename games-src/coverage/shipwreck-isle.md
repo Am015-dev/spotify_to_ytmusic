@@ -226,7 +226,7 @@
 | Volcano trail | 1 | 1 | in | BOOK |
 | The Gamer, a castaway | 1 | 1 | in | PHOTO |
 | The Sailor, a castaway | 1 | 1 | in | PHOTO |
-| Scenarios | 5 | 0 | missing: treasure chart, poachers, two times, the boy’s island, the lost doctor | PHOTO |
+| Scenarios | 5 | 3 | part: in: the cage thieves, two times, the clock and the crocodile; open: treasure chart, lost doctor | PHOTO |
 | Blank cards to write on | 9 | 0 | ours: no rules; a computer game has nothing to write on | BOOK |
 | Coloured food pieces | 16 | 0 | ours: only another look: both kinds count as food | BOOK |
 
@@ -261,7 +261,11 @@
 | A shelter is a shelter | adds: One upgrade by the land of the camp, a build job; lost when the camp moves to another kind of land | in | logic-test.js X3-110 to 112 |
 | Determination comes from work and rest | adds: A spyglass, once each: 5 determination | in | logic-test.js X3-126 |
 | The smoking mountain: the crater is closed | exception: On days 1 to 3 once a day an exploring job up the volcano, three rewards, each once | in | logic-test.js X3-125 |
-| Five new scenarios | adds: Own goals, weather, jobs, totems and finds | missing |  |
+| Scenario: The Cage Thieves | adds: 3 hurt animals, cages, river closed, gathering takes 1 more pawn, own totems, finds, tools and weather | in | logic-test.js X3-180 to 193 |
+| Scenario: Yesterday and Today | adds: Odd days in the past, even days in the present: other plants, finds and book card; poison; the cure | in | logic-test.js X3-194 to 202 |
+| Scenario: The Clock and the Crocodile | adds: 6 days, no skills, a gather job gives 2, luring, spears, the spell, one random totem each | in | logic-test.js X3-203 to 214 |
+| Scenario: the treasure chart | adds: Own goal, weather, jobs, totems, letters and finds | missing |  |
+| Scenario: the lost doctor | adds: Own goal, weather, jobs, a leaflet with a branching story | missing |  |
 
 ### The Thick Logbook (2024, off by default): not started
 
