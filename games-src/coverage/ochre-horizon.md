@@ -86,20 +86,20 @@
 | Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
 | Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
 
-### Two more maps (2017, off by default): not started
+### Two more maps (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals (5 per map) | 10 | 0 | missing | BOOK |
-| Prizes (5 per map) | 10 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals (5 per map) | 10 | 10 | in | BOOK |
+| Prizes (5 per map) | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | missing |  |
-| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | missing |  |
-| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | missing |  |
-| Prize order | exception: the highest-rating prize is scored before the others | missing |  |
+| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | in | boxes-test.js x2: loading and taking back a move brings the right map |
+| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | in | boxes-test.js x2: a map without volcanoes or kept site |
+| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | in | boxes-test.js x2: the pole: 6 credits for a sea; heat spaces give heat |
+| Prize order | exception: the highest-rating prize is scored before the others | in | boxes-test.js x2: the rating prize looks at the rating alone |
 
 ### The sister planet (2017, off by default): not started
 
