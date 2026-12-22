@@ -341,36 +341,36 @@
     {
      "what": "Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players",
      "published": 23,
-     "ours": 0,
-     "state": "missing",
+     "ours": 23,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Misty Isle map: regions",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "River Forts map: cities, 2 to 5 players",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
+     "ours": 30,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "River Forts map: regions",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "River Forts map: forts with a marker",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -379,72 +379,72 @@
      "rule": "30 city tokens in play",
      "change": "Misty Isle: the A tokens stay in the box",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: misty: 23 cities, letters 0,8,10,5",
      "source": "BOOK"
     },
     {
      "rule": "Everybody starts in the capital",
      "change": "Misty Isle: the cart starts in one harbour town, the ship in another",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Misty Isle: cart and ship start in two towns",
      "source": "BOOK"
     },
     {
      "rule": "Herald and Settler: new pieces in the capital",
      "change": "Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Misty Isle: a Herald puts carts in the first, ships in the second town; a Settler also in own cities",
      "source": "BOOK"
     },
     {
      "rule": "Bonus markers left over stay in the box",
      "change": "River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: 10 forts with the markers left over",
      "source": "BOOK"
     },
     {
      "rule": "Everybody starts in the capital",
      "change": "River Forts: cart and ship start in two different towns; new pieces of both kinds go to either",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: cart and ship start apart; new pieces of both kinds in either town",
      "source": "BOOK"
     },
     {
      "rule": "Herald: cards back, then a new piece",
      "change": "River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: a Herald beside two forts chooses one; one marker only; no room, no marker",
      "source": "BOOK"
     },
     {
      "rule": "Builder: 1 step per piece",
      "change": "River Forts: every ship gives 2 steps",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: a ship gives 2 steps",
      "source": "BOOK"
     },
     {
      "rule": "One piece per line",
      "change": "River Forts: any number of ships share a river line; carts still 1 per road",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: ships share a river line, carts never a road",
      "source": "BOOK"
     },
     {
      "rule": "Houses in cities next to a piece",
      "change": "River Forts: never on a fort",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: never a house on a fort",
      "source": "BOOK"
     }
    ]

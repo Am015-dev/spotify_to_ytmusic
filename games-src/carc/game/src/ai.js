@@ -63,7 +63,7 @@ function figValue(k,d,figs,s,lv){const p=P(s),left=tilesLeft(),prog=1-left/Math.
   if(k==='bld'){if(d.done||left<G.np*2)return -1;return (d.p<.05?.5:3.2)*Math.min(1,left/20)+.3}
   if(k==='pig'){const sh=shares(figs);if(!sh[s])return -1;return d.cities.reduce((a,q)=>a+(q>=1?1:q*.6),0)-.3}
   return 0}
-function figOptionsFromProbe(pr,s){const p=P(s),o=[];pr.groups.forEach(g=>{const i=g.segs[0];if(G.rules&&G.rules.nofield&&g.ty==='F')return;
+function figOptionsFromProbe(pr,s){if(G.cur&&TT[G.cur.t].vol)return [];const p=P(s),o=[];pr.groups.forEach(g=>{const i=g.segs[0];if(G.rules&&G.rules.nofield&&g.ty==='F')return;
     if(!g.figs.length&&p.sup.abb>0&&(g.ty==='G'||g.ty==='M'))o.push({k:'abb',l:i,g});
     if(!g.figs.length&&g.ty!=='G'){if(p.sup.f>0)o.push({k:'f',l:i,g});if(p.sup.big>0)o.push({k:'big',l:i,g})}
     const mine=g.figs.some(f=>f.p===s&&(f.k==='f'||f.k==='big'));if(mine&&(g.ty==='C'||g.ty==='R')&&p.sup.bld>0)o.push({k:'bld',l:i,g});if(mine&&g.ty==='F'&&p.sup.pig>0)o.push({k:'pig',l:i,g})});return o}
@@ -71,8 +71,11 @@ function figOptionsFromProbe(pr,s){const p=P(s),o=[];pr.groups.forEach(g=>{const
 function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t=G.cur.t,places=legalPlacements(t);let best=null;const all=[];
   for(const q of places){const virt={x:q.x,y:q.y,t,r:q.r};const pr=probe(t,q.r,q.x,q.y);const pv=placeValue(pr,s,lv,virt);
     let bonus=0;if(G.ex.tb&&!G.cur.bonus){const b=G.figs.find(f=>f.p===s&&f.k==='bld');if(b){const br=find(b.s);if(pr.groups.some(g=>(g.ty==='C'||g.ty==='R')&&g.roots.includes(br)))bonus=G.stack.length>1?4:0}}
-    let bf=null,bfv=0;for(const op of figOptionsFromProbe(pr,s)){const d=descGroup(op.g,pr,lv,virt);const v=figValue(op.k,d,op.g.figs,s,lv);if(v>bfv){bfv=v;bf=op}}
-    const tot=pv.v+bonus+bfv;const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+     let bf=null,bfv=0;for(const op of figOptionsFromProbe(pr,s)){const d=descGroup(op.g,pr,lv,virt);const v=figValue(op.k,d,op.g.figs,s,lv);if(v>bfv){bfv=v;bf=op}}
+    // wyrm era: a lady on this tile is worth calling when a rival leads her town and I do not; a closed road or town that beats the crown
+    let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
+    if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
+    const tot=pv.v+bonus+wb+bfv;const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer
@@ -83,7 +86,7 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t=G.cur.t,places=legalPlacements(
       if(ops.length)best.bf=ops[rnd(ops.length)]}
     if(best.bf&&P(s).sup.f<=EASYK.keep)best.bf=null}
   const place={act:'place',x:best.q.x,y:best.q.y,r:best.q.r};const fig=best.bf?{act:'fig',k:best.bf.k,l:best.bf.l}:{act:'skip'};
-  return {place,fig,why:best.pv.why,bonus:best.bonus,figOpt:best.bf,v:best.v,pr:best.pr}}
+  return {place,fig,why:best.pv.why,bonus:best.bonus,figOpt:best.bf,bfv:best.bfv,v:best.v,pr:best.pr}}
 // hard: one ply ahead. For the best few plans, play them on a copy of the state and ask what the next rival could
 // gain with any tile still in the bag (weighted by how many are left; the hidden order of the bag is never used).
 function lookAhead(s,all){all.sort((a,b)=>b.v-a.v);const top=all.slice(0,HARDK.top);const pool=poolCounts();
@@ -96,16 +99,67 @@ function lookAhead(s,all){all.sort((a,b)=>b.v-a.v);const top=all.slice(0,HARDK.t
       c.v2=c.v-HARDK.w*c.threat;if(!best||c.v2>best.v2)best=c}}
   finally{G=JSON.parse(snap);UI.sim=sim;FITC.key=''}
   return best}
+// wyrm era: what one figure is worth where it stands (a follower counts only if its owner holds the majority there)
+function figWorth(f,lv){let v=1;if(isFol(f.k)){const r=find(f.s);v+=majority(figsIn(r)).includes(f.p)?worth(descRoot(r,lv),lv):.4}
+  else if(f.k==='bld')v+=3;else if(f.k==='pig')v+=2;return v}
+// the wyrm's step: eat the figures of rivals, spare my own; a step that the next seat could use against me costs a little
+function aiWyrm(s){const lv=lvOf(s),w=G.wyr,dirs=wyrmDirs();if(!dirs.length)return null;
+  if(lv==='easy')return {act:'wyrm',d:dirs[rnd(dirs.length)]};
+  const top=Math.max(...G.pl.map(q=>q.score));const [x,y]=unkey(w.at);let best=[],bv=-Infinity;
+  for(const d of dirs){const k=key(x+DX[d],y+DY[d]);let v=0;
+    for(const f of G.figs){if(G.sk[f.s]!==k)continue;const fw=figWorth(f,lv);if(f.p===s)v-=1.3*fw;else v+=fw*(P(f.p).score===top?1.2:1)}
+    if(w.mv.left>1){let dmg=0;for(let e=0;e<4;e++){const n=key(x+DX[d]+DX[e],y+DY[d]+DY[e]);if(!G.tiles[n]||w.mv.seen.includes(n)||(G.spr&&G.spr.k===n))continue;
+      let h=0;for(const f of G.figs)if(G.sk[f.s]===n&&f.p===s)h+=figWorth(f,lv);dmg=Math.max(dmg,h)}v-=.5*dmg}
+    if(v>bv+1e-9){bv=v;best=[d]}else if(Math.abs(v-bv)<=1e-9)best.push(d)}
+  return {act:'wyrm',d:best[rnd(best.length)]}}
+// tower tile and the four lines up to h tiles (gaps do not block): the placed tiles reached
+function towTiles(q,h){const [x,y]=unkey(q),t=[q];for(let d=0;d<4;d++)for(let j=1;j<=h;j++){const k=key(x+DX[d]*j,y+DY[d]*j);if(G.tiles[k])t.push(k)}return t}
+// the cap step after a floor: the best rival figure (or tower top) the new floors reach; {act:'nocap'} when none
+function aiCap(s){const lv=lvOf(s),top=Math.max(...G.pl.map(q=>q.score));let best=null,bv=-Infinity;
+  for(const m of validMoves(s)){if(m.act!=='cap'&&m.act!=='captop')continue;
+    let v,o;
+    if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;o=f.p;v=figWorth(f,lv)}
+    else{const f=G.tow[m.q].f;if(!f)continue;o=f.p;v=2.5}
+    if(o===s)continue;
+    if(P(o).pris.some(q=>q.p===s))v+=2;
+    if(P(o).score===top)v*=1.2;
+    if(v>bv){bv=v;best=m}}
+  return best||{act:'nocap'}}
+// the best lady / gate / sprite / tower move for seat s (null when there is none)
+function extraFig(s,lv){const cache={};let best=null;
+  for(const m of figMoves(s)){let v;
+    if(m.act==='lady'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f||f.p===s)continue;v=figWorth(f,lv);const F=G.fd[find(f.s)];if(F&&F.oe&&F.oe.length===0)v*=1.2}
+    else if(m.act==='gate'){const r=find(m.s),ck=r+'|'+m.k;if(!(ck in cache))cache[ck]=figValue(m.k,descRoot(r,lv),[],s,lv);v=cache[ck]}
+    else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
+      const cur=G.spr&&G.spr.id&&G.figs.find(q=>q.p===s&&q.s+q.k+q.p===G.spr.id);if(cur)v-=sv(cur)}   // already with me: only the gain counts
+    else if(m.act==='tower'){const W=G.tow[m.q],tl=towTiles(m.q,W.h+1),top=Math.max(...G.pl.map(q=>q.score));let rb=null,rv=0,own=0;
+      for(const f of G.figs){if(!tl.includes(G.sk[f.s])||!isFol(f.k))continue;const fw=figWorth(f,lv);
+        if(f.p!==s){const val=fw*(P(f.p).score===top?1.2:1)+(P(f.p).pris.some(q=>q.p===s)?2:0);if(!rb||val>rv){rb=f;rv=val}}
+        else if(fw>6)own=1}
+      if(rb)v=rv+.1;else if(own)v=.3;else continue}
+    else if(m.act==='top'){if(m.k!=='f'||P(s).sup.f<=2)continue;const W=G.tow[m.q],[tx,ty]=unkey(m.q);let sum=0;
+      for(const f of G.figs){if(f.p!==s||!isFol(f.k))continue;const [fx_,fy_]=unkey(G.sk[f.s]);if(Math.max(Math.abs(fx_-tx),Math.abs(fy_-ty))<=W.h+2)sum+=figWorth(f,lv)}
+      v=.5*sum-2.5}
+    else continue;
+    if(!best||v>best.v)best={m,v}}
+  return best}
 function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
-  if(G.step==='place'){const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
-  if(G.step==='fig'){if(AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s))return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}
+  if(G.step==='place'){if(G.tow&&lvOf(s)!=='easy'&&P(s).score>=6&&tilesLeft()>G.np*4){const b=buyMoves().find(m=>P(s).sup.f<=1||m.k==='big');if(b)return b}
+    const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
+  if(G.step==='wyrm')return aiWyrm(s);
+  if(G.step==='cap')return aiCap(s);
+  if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
+    if(G.wyr||G.tow){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
+    if(ok)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}
   return null}
 // is it time to call the abbot home? When little more can come and there is still time to use him again
 function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r=abbotOut(s),F=G.fd[r],n=nbrCount(F.x,F.y),left=tilesLeft();if(left<G.np*5||lvOf(s)==='easy')return null;
   let hard=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(!G.tiles[key(F.x+dx,F.y+dy)]&&fitCount(F.x+dx,F.y+dy)<=2)hard++;return n>=7&&hard||n>=8?{act:'abb'}:null}
 // follower choice on an already placed tile (used when no plan exists, e.g. a human asks the advisor after placing)
 function bestFigNow(s,lvIn){const lv=lvIn||lvOf(s);const T=G.tiles[G.cur.k];let best={act:'skip'},bv=0;
-  for(const m of figMoves(s)){if(m.act!=='fig')continue;const r=find(T.s0+m.l);const v=figValue(m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}return best.act==='skip'?abbotHome(s)||best:best}
+  for(const m of figMoves(s)){if(m.act!=='fig')continue;const r=find(T.s0+m.l);const v=figValue(m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
+  if(G.wyr||G.tow){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
+  return best.act==='skip'?abbotHome(s)||best:best}
 // ---------- the advisor: the normal computer's choice, in plain words ----------
 function adviceText(plan,s){const bits=[];const nm=i=>P(i).nm;
   for(const w of plan.why){if(w.k==='close'){const others=w.win.filter(i=>i!==s);bits.push(`closes the ${FEAT[w.ty]} for ${Math.round(w.pts)} points${w.win.includes(s)?'':' (for '+others.map(nm).join(' & ')+')'}${w.mine?` and frees your follower${w.mine>1?'s':''}`:''}`)}

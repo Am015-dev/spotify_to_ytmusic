@@ -1,7 +1,7 @@
 # Expansion rules (read before coding)
 
 ## x1: Stand-in Commander dives (2021, promo sheet, 1 card, 2 dives)
-Source: the publisher's own promo sheet (BOOK), read 22 Dec. State: not built. No new cards or tokens.
+Source: the publisher's own promo sheet (BOOK), read 22 Dec. State: built, a switch at set-up ("Two extra dives"), off by default. No new cards or tokens. Journey: could come in after its stop for dive 16; the journey was not changed.
 The two dives sit between dive 16 and dive 17, or are played alone. Everything not named below follows the normal rules (no signalling symbol, so normal signalling).
 
 ### Dive 16a
@@ -14,13 +14,10 @@ The two dives sit between dive 16 and dive 17, or are played alone. Everything n
 - Draw and hand out job cards by the normal rules, passing included, but keep them **face down**. Only the number counts.
 - Each diver must win **exactly** the sum of the numbers on the cards they took (cards worth 2 and 4 = 6 tricks).
 
-### Not public
-- Two divers: no total or drone rule is shown.
-- A diver who took no card: the totals imply zero tricks, but it is not printed.
-
-### Builder notes
-- Needs: a Commander chosen by another card; a trick-count goal with a banned-value limit; a two-stage dive; hidden jobs used as numbers.
-- One switch, off by default; with it off the dive list is unchanged. There is no second expansion, so no combinations.
+### Ours (not printed)
+- Two divers: 16b uses 13, the 3-diver numbers, with the drone as third member; in 16a the drone never gets Lantern 1.
+- A diver with no job in 16b must win no trick.
+- A failed second stage of 16a is retried as the second stage.
 
 ## Looked at and not counted
 - A fan-made extension (unofficial).
