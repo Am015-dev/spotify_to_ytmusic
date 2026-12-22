@@ -61,6 +61,10 @@
       D.CITIES.forEach(function (c) { if (c.p === pv.id && G.city[c.id] && G.city[c.id].g !== 'salt' && (!best || PRICE[G.city[c.id].g] > PRICE[best])) best = G.city[c.id].g; });
       if (best) G.prov[pv.id] = { g: best, up: true };   // up = good side showing
     });
+    if (D.M.forts) {   // River Forts: the markers the regions did not use go onto the forts, two are left over
+      var pool = []; for (var fg in D.MARKERS) { var left = D.MARKERS[fg]; for (var pk in G.prov) if (G.prov[pk].g === fg) left--; while (left-- > 0) pool.push(fg); }
+      shuffle(G, pool); G.fort = {}; D.CITIES.forEach(function (c) { if (c.fort) G.fort[c.id] = pool.shift(); });
+    }
     // market deck: the numbered stacks for this player count, each shuffled, I on top
     G.deck = [];
     D.STACKS(G).forEach(function (stack) { G.deck = G.deck.concat(shuffle(G, stack.slice())); });
@@ -132,6 +136,8 @@
   function routesAt(cid, t) { return D.ROUTES.filter(function (r) { return r.t === t && (r.a === cid || r.b === cid); }); }
   function occupied(G, rid) { for (var i = 0; i < G.np; i++) for (var k = 0; k < G.pl[i].cols.length; k++) { var a = G.pl[i].cols[k].at; if (a && a.r === rid) return true; } return false; }
   VT.occupied = occupied;
+  function full(G, rid) { return !(D.M.share && ROUTE[rid].t === 'sea') && occupied(G, rid); }   // no place left to stop: some maps let ships share a lane
+  VT.steps = function (p) { return p.cols.reduce(function (a, c) { return a + (!c.at ? 0 : c.t === 'S' && D.M.shipSteps || 1); }, 0); };   // steps of a Builder
   // every route a colonist can stop on within `steps` steps: map rid -> steps needed. A step = city -> adjacent route, or route -> route sharing a city.
   // Colonists may pass through occupied routes but never stop on one.
   VT.reach = function (G, pi, k, steps) {
@@ -146,7 +152,7 @@
       var r = ROUTE[rid];
       [r.a, r.b].forEach(function (cid) { routesAt(cid, t).forEach(function (n) { go(n, d); }); });
     }
-    for (var id in dist) if (dist[id] > 0 && dist[id] <= steps && !ROUTE[id].pass && !occupied(G, id)) out[id] = dist[id];   // pass: a crossing, never a stop
+    for (var id in dist) if (dist[id] > 0 && dist[id] <= steps && !ROUTE[id].pass && !full(G, id)) out[id] = dist[id];   // pass: a crossing, never a stop
     return out;
   };
   VT.onBoard = function (p) { return p.cols.filter(function (c) { return c.at; }).length; };
@@ -314,6 +320,7 @@
       m = m.concat(VT.tileMoves(G, pi));
     } else if (h === 'trib') {
       if (!pd.placed) heraldSpots(G, pi).forEach(function (s) { m.push({ t: 'place', c: s.c, k: s.k }); });
+      fortSpots(G, pi).forEach(function (c) { m.push({ t: 'fort', c: c }); });
       m = m.concat(VT.tileMoves(G, pi)); m.push({ t: 'done' });
     } else if (h === 'forum') {   // a Herald may take one open tile
       G.forum.open.slice(0, pd.max).forEach(function (id, s) { if (id) m.push({ t: 'grab', s: s }); });
@@ -337,6 +344,12 @@
   VT.maySpy = function (G, pi) { return has(G.pl[pi], 'spy') && G.pend && G.pend.h === 'pref' && !G.pend.spied; };   // Informer: a Governor copied this way governs, or two of them could copy each other for ever
   function heraldSpots(G, pi) { var m = []; ['L', 'S'].forEach(function (k) { D.START[k].forEach(function (c) { if (VT.canPlaceCol(G, pi, c, k)) m.push({ c: c, k: k }); }); }); return m; }
   VT.heraldSpots = heraldSpots;
+  // River Forts: forts with a marker beside one of my carts. A Herald takes one of them, if there is room for the good
+  function fortSpots(G, pi) {
+    var s = {}, p = G.pl[pi]; if (!G.fort || !G.pend || G.pend.h !== 'trib' || G.pend.fort || room(p) < 1) return [];
+    p.cols.forEach(function (c) { if (c.t === 'L' && c.at && c.at.r != null) [ROUTE[c.at.r].a, ROUTE[c.at.r].b].forEach(function (id) { if (G.fort[id]) s[id] = 1; }); });
+    return Object.keys(s);
+  }
   VT.mayCensor = function (G, pi) { var pd = G.pend; return has(G.pl[pi], 'veteran') && pd && pd.h === 'buy' && !pd.consul && pd.left === 2; };   // Old Patron
   // goods a Governor may take as the bonus of a region (Connoisseur: any good made there)
   VT.bonusChoice = function (G, pi, pid) {
@@ -373,7 +386,7 @@
     return m;
   };
   // team play: a city for the second partner's first pieces, not next to the capital
-  VT.canStart = function (G, cid) { return !!G.city[cid] && !D.ROUTES.some(function (r) { return (r.a === cid && !G.city[r.b]) || (r.b === cid && !G.city[r.a]); }); };
+  VT.canStart = function (G, cid) { var cap = D.START.L.concat(D.START.S); return !!G.city[cid] && !D.ROUTES.some(function (r) { return (r.a === cid && cap.indexOf(r.b) >= 0) || (r.b === cid && cap.indexOf(r.a) >= 0); }); };
   VT.playable = function (G, pi, id) { return !(G.tt && G.tt.alone && D.CARDS[id].act === 'legat'); };   // every card may be played (an action may do nothing); a partner who plays alone cannot use the Courier
   VT.colonistSpots = function (G, pi) { return D.START.L.concat(D.START.S.filter(function (c) { return D.START.L.indexOf(c) < 0; }), G.pl[pi].houses); };
   VT.canPlaceCol = function (G, pi, cid, k, paid) {   // paid: with a forum tile, no goods
@@ -512,6 +525,11 @@
       if (m.t === 'done') return endTurn(G);
     }
     if (h === 'trib') {
+      if (m.t === 'fort') {
+        if (fortSpots(G, pi).indexOf(m.c) < 0) throw new Error('no marker to take');
+        var fg = G.fort[m.c]; G.fort[m.c] = null; p.goods[fg]++; lg(G, p.name + ' takes 1 ' + D.GOOD_NAME[fg] + ' from ' + CITY[m.c].n + '.');
+        return heraldPiece(G, pi, pd.card, 1);
+      }
       if (m.t === 'place' && !pd.placed) { if (D.START[m.k].indexOf(m.c) < 0) throw new Error('herald places in the capital'); placeCol(G, pi, m.c, m.k); pd.placed = 1; return endTurn(G); }
       if (m.t === 'done') return endTurn(G);
     }
@@ -543,9 +561,9 @@
     lg(G, p.name + ' builds in ' + CITY[cid].n + '.');
     if (p.houses.length >= D.HOUSES) triggerEnd(G, pi, 'built the last house');
   }
-  function heraldPiece(G, pi, id) {
-    G.pend = { h: 'trib', card: id };
-    if (!heraldSpots(G, pi).length && !(has(G.pl[pi], 'taster') && nGoods(G.pl[pi]))) return endTurn(G);
+  function heraldPiece(G, pi, id, fort) {
+    G.pend = { h: 'trib', card: id }; if (fort) G.pend.fort = 1;
+    if (!heraldSpots(G, pi).length && !fortSpots(G, pi).length && !(has(G.pl[pi], 'taster') && nGoods(G.pl[pi]))) return endTurn(G);
     return G;
   }
   // a forum tile in use. Goods it gives go into the storehouse at once
@@ -569,7 +587,7 @@
     else if (id === 'errand') { no(!okG(m.g) || VT.purse(G, pi) < PRICE[m.g] || room(p) < 1); spend(G, pi, PRICE[m.g]); p.goods[m.g]++; pd.errand = 1; }
     else if (id === 'taster') { no(!okG(m.g) || p.goods[m.g] < 1 || (!G.salt && !okG(m.to))); p.goods[m.g]--; p.goods[G.salt ? 'salt' : m.to]++; pd.tasted = 1; }
     else if (id === 'bazaar') pd.six = 1;
-    else if (id === 'guide') G.pend = { h: 'arch-move', free: 1, back: pd, steps: VT.onBoard(p) };
+    else if (id === 'guide') G.pend = { h: 'arch-move', free: 1, back: pd, steps: VT.steps(p) };
     else { pd.fx = pd.fx || {}; pd.fx[id] = 1; }   // loan, gift, miner: for the houses of this turn
     if (!t.blue) useUp(G, pi, id);
     lg(G, p.name + ' uses ' + t.n + '.');
@@ -629,7 +647,7 @@
       if (max) { G.pend = { h: 'forum', card: id, max: max }; return G; }
       return heraldPiece(G, pi, id);
     }
-    if (a === 'arch') { G.pend = { h: 'arch-move', card: id, steps: VT.onBoard(p) + (has(p, 'path') ? 1 : 0) }; return G; }
+    if (a === 'arch') { G.pend = { h: 'arch-move', card: id, steps: VT.steps(p) + (has(p, 'path') ? 1 : 0) }; return G; }
     if (a === 'pref') { G.pend = { h: 'pref', card: id }; return G; }
     if (a === 'merc') { p.coins += c.coins || D.MERCATOR_COINS; G.pend = { h: 'merc', card: id }; return G; }
     if (a === 'sen') { G.pend = { h: 'buy', card: id, left: 2, consul: false }; return G; }
@@ -702,10 +720,10 @@
       if (used(p) > slots(p) && !(G.drop && G.drop.indexOf(i) >= 0)) errs.push(p.name + ' storehouse over ' + D.SLOTS);
       if (p.houses.length > D.HOUSES) errs.push('too many houses');
       var cards = p.hand.length + p.disc.length; if (cards < D.HAND(G, i).length) errs.push('lost cards');
-      var seen = {}; p.cols.forEach(function (c) { if (c.at && c.at.r != null) { if (seen[c.at.r]) errs.push('two colonists on one route'); seen[c.at.r] = 1; var r = ROUTE[c.at.r]; if ((r.t === 'land') !== (c.t === 'L')) errs.push('colonist on wrong route type'); } });
+      var seen = {}; p.cols.forEach(function (c) { if (c.at && c.at.r != null) { if (seen[c.at.r] && full(G, c.at.r)) errs.push('two colonists on one route'); seen[c.at.r] = 1; var r = ROUTE[c.at.r]; if ((r.t === 'land') !== (c.t === 'L')) errs.push('colonist on wrong route type'); } });
       p.houses.forEach(function (cid) { if (G.city[cid].h.indexOf(i) < 0) errs.push('house mismatch'); });
     });
-    var occ = {}; G.pl.forEach(function (p) { p.cols.forEach(function (c) { if (c.at && c.at.r != null) { if (occ[c.at.r]) errs.push('route shared'); occ[c.at.r] = 1; } }); });
+    var occ = {}; G.pl.forEach(function (p) { p.cols.forEach(function (c) { if (c.at && c.at.r != null) { if (occ[c.at.r] && full(G, c.at.r)) errs.push('route shared'); occ[c.at.r] = 1; } }); });
     var total = G.deck.length + G.disp.filter(function (x) { return x != null; }).length; G.pl.forEach(function (p, i) { total += p.hand.length + p.disc.length - D.HAND(G, i).length; });
     if (total !== D.STACKS(G).reduce(function (a, s) { return a + s.length; }, 0)) errs.push('card count ' + total);
     if (G.forum) { var nt = (G.auc ? G.auc.tiles.length : 0) + G.forum.stack.length + G.forum.open.filter(Boolean).length + G.forum.gone.length; G.pl.forEach(function (p) { nt += p.tiles.length; }); if (nt !== G.forum.n) errs.push('forum tiles ' + nt); }

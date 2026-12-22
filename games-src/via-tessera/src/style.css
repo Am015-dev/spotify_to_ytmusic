@@ -349,3 +349,5 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 .rt.pass { stroke-dasharray: 9 7; }
 .ft.gone { border-style: dashed; opacity: .5; align-content: center; }
 @media (max-width: 599px) { body.many .strip .nm small { display: none; } body.five #result .sc-table td .small { display: none; } body.five #result .sc-table { font-size: 14px; } body.five #result .sc-table th, body.five #result .sc-table td { padding-left: 2px; padding-right: 2px; } body.five #result .sc-table td .gi .ic { display: none; } body.five #result .tot td { font-size: 16px; } }
+.rt.sea.river { stroke: #4f9cc0; stroke-width: 7; stroke-dasharray: none; opacity: .75; }
+.city.insel .ring { stroke: #2b2018; stroke-width: 5; opacity: 1; }
