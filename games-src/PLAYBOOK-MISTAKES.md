@@ -29,6 +29,8 @@ Why the same mistakes return:
 Rules
 1.1 The same complaint twice: stop patching, redesign that part, delete the old layer.
 1.2 Only the owner closes an owner complaint. Until he says yes, the status is "please retest".
+1.2b Before giving a game a worker: is it on the shelf, and is it not a twin of another one? (22 Dec: two workers and two reviews went into
+    deep-signal, a twin of lantern-dive that is not even on the shelf.)
 1.3 A new rule replaces an old one in this file. No new rule files, no new CHECK files that only say PASS.
 
 ## 2. Tutorials: a staged first game (changed 22 Dec after the owner: "one step actions make the user annoyed")
@@ -183,7 +185,7 @@ played to the end. Bold = 7 or more in every row, waiting for the owner's retest
 | vinegrave | 6 | 7 | 6 | 6 | 6 | 5 |
 | final-approach | 7 | 7 | 8 | 6 | 8 | 6 |
 | lantern-dive | 5 | 6 | 5 | 6 | 6 | 6 |
-| deep-signal | 5 | 6 | 7 | 7 | 4 | 5 |
+| deep-signal (PARKED: same game as lantern-dive) | 5 | 6 | 7 | 7 | 4 | 5 |
 
 Faults that repeat across the suite:
 - The lesson card covers or squeezes the board, often at the moment of success (2.5).
