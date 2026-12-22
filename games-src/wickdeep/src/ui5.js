@@ -44,11 +44,11 @@
   };
   startTutorial = function () { startRoom(1); };
   var _qp = quickPlay; quickPlay = function () { if (!loadGame() && !C.load() && !roomsDone()) return startRoom(1); _qp(); };
-  var _eb = enterBoard; enterBoard = function () { var mc = $('modc'); if (mc) { mc.hidden = true; mc.innerHTML = ''; } _eb(); };
+  var _eb = enterBoard; enterBoard = function () { UI.rest = null; var mc = $('modc'); if (mc) { mc.hidden = true; mc.innerHTML = ''; } _eb(); };
   var _sc = showCamp; showCamp = function () { UI.room = 0; _sc(); };
   var _ss = startScenario; startScenario = function (id, o) { UI.room = 0; _ss(id, o); };
   var _gl = goalLine; goalLine = function () {
-    if (G && G.goalMet && !G.done) return 'Goal met! You win when this round ends';
+    if (G && G.goalMet && !G.done) return 'Goal met! Finish the round to win';
     if (UI.room === 1) return 'Goal: reach the exit';
     var g = D.SCEN[G.sc].goal; return g.t === 'kill' ? 'Goal: beat all foes' : g.t === 'reach' ? 'Goal: reach the exit' : g.t === 'escape' ? 'Goal: all to the exit' : 'Goal: ' + _gl();
   };
@@ -120,9 +120,14 @@
   function btnByText(t) { return [].slice.call(document.querySelectorAll('#pbtns .btn')).filter(function (b) { return b.textContent.trim() === t && !b.disabled; })[0]; }
   function offBoard(k) { var s = toScreen(k), dk = $('dock').getBoundingClientRect(), br = $('board').getBoundingClientRect(); return !UI.gliding && (s.x < 10 || s.x > BW - 10 || s.y < 40 || s.y > Math.min(BH, dk.left < br.right && dk.top > br.top ? dk.top - br.top : BH) - 10); }
   function hot(k) { return q('#hot .hot[data-k="' + k + '"]'); }
+  function lesson() { return window.GXST && GXST.active && GXST.active(); }
   function aiMove() {
     var key = JSON.stringify(G.ask) + '|' + G.round + '|' + (G.act && G.act.used ? G.act.used.join() : '') + '|' + G.figs.map(function (f) { return f.pos + ':' + f.hp; }).join();
     if (NX.ask !== key) { NX.ask = key; try { NX.mv = AI.choose(G); } catch (e) { NX.mv = null; } }
+    var L = lesson(), vm = L && L.play ? E.validMoves(G) : [], own = null;   // a lesson points at its own goal, not at the helper's favourite move
+    if (L && L.play && (G.ask.h === 'first' || G.ask.h === 'second')) L.play.some(function (c) { return own = vm.filter(function (m) { return m.t === 'half' && !m.basic && m.c === c[0] && m.h === c[1]; })[0]; });
+    if (L && L.hex && G.ask.h === 'move') own = vm.filter(function (m) { return m.t === 'hex' && m.k === L.hex(); })[0];
+    if (own) return own;
     return NX.mv;
   }
   function halfKind(m) { var c = D.CARD[m.c], text = m.basic ? (m.h === 'top' ? 'a2' : 'm2') : c[m.h], a = E.parse(text)[0]; return a ? a.t : ''; }
@@ -137,28 +142,30 @@
     if (gx && !(window.GXST && GXST.active && GXST.active())) return { el: gx, say: 'Close the lesson to go back.' };   // during a live lesson the ring belongs on the lesson's own target, never on its Close button
     var dr = q('.gx-drawer.on .gx-x, .gx-drawer.open .gx-x, .gx-drawer.on [data-close], [role=dialog]:not([hidden]) .x');   // the shell marks an open drawer with .on if (dr && dr.getClientRects().length) return { el: dr, say: 'Close this to keep playing.' };
     if (!G || G.done) return { el: null, say: G && G.done ? (G.done.won ? 'Room clear!' : 'Knocked out.') : '' };
+    if (lesson() && GXST.state().phase !== 'play') return { el: null, say: '' };   // won or lost: only the lesson card speaks
     if (UI.busy || !G.ask) { var mt = G.order && G.order[G.ti] && G.order[G.ti].mt; return { el: null, say: UI.cap || (mt ? (D.MON[mt] || D.BOSS[mt]).n + ' turn' : 'Next turn'), wait: 1 }; }
     if (UI.insp && !UI.insp.lesson) return { el: $('inspx'), say: 'Tap Close to go back to your cards.' };
     var A = G.ask, hs = E.liveHeroes(G), two = hs.length > 1, who = function (f) { return two && f ? D.HERO[f.cls].n + ': ' : ''; };
     if (A.h === 'sel') {
       var f = heroForSel(); if (!f) return { el: null, say: '' };
       var p = UI.sel[f.id] || [], key = G.sc + ':' + G.rs + ':' + G.round + ':' + f.id + ':' + f.hand.join();
-      if (p.length === 2) return { el: $('readybtn'), say: UI.room === 1 ? 'Step 1 of 2: tap Go.' : who(f) + 'Tap Go to play these 2 cards.' };
+      if (p.length === 2) return { el: $('readybtn'), say: who(f) + 'Tap Go to play these 2 cards.' };
+      var L = lesson(); if (L && L.play && G.round === 1) NX.sel[key] = L.play.map(function (c) { return c[0]; });
       if (!NX.sel[key]) NX.sel[key] = hintSel(f) || 'rest';
       var s = NX.sel[key] === 'rest' ? 'rest' : NX.sel[key].filter(function (x) { return f.hand.indexOf(x) >= 0; });
       if ((s === 'rest' || f.hand.length < 2) && $('lrbtn')) return { el: $('lrbtn'), say: who(f) + (f.hand.length < 2 ? 'Out of cards: tap Rest to get them back.' : 'Low on cards: tap Rest to get your played cards back.') };
       if (s === 'rest') s = [];   // resting is not allowed yet (fewer than 2 played cards): ring a card instead
       var c = s.filter(function (x) { return p.indexOf(x) < 0; })[0] || f.hand.filter(function (x) { return p.indexOf(x) < 0; })[0];
-      var say = p.length ? who(f) + 'Pick one more card.' : UI.room === 1 ? 'Step 1 of 2: tap the glowing card.' : UI.room === 2 && G.round === 1 ? 'A rat! Pick cards with a sword to hit it.' : UI.room === 3 && G.round === 1 ? who(f) + 'Each hero picks 2 cards.' : who(f) + 'Tap the glowing card.';
+      var say = p.length ? who(f) + 'Pick one more card.' : UI.room === 1 ? 'Reach the exit to win. Tap the glowing card.' : UI.room === 2 && G.round === 1 ? 'Beat the rat to win. Pick cards with Attack.' : UI.room === 3 && G.round === 1 ? who(f) + 'Each hero picks 2 cards.' : who(f) + 'Tap the glowing card.';
       return { el: cardBtn(c), say: say };
     }
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
-    var pre = UI.room === 1 ? 'Step 2 of 2: ' : who(fig);
+    var pre = who(fig);
     switch (m.t) {
       case 'half': {
         var el = m.basic ? q('#tray .cd[data-c="' + m.c + '"] .basic button[data-b="' + m.h + '"]') : q('#tray .cd[data-c="' + m.c + '"] .half[data-h="' + m.h + '"]'), k = halfKind(m);
         var noFoe = k === 'atk' && fig && !E.attackTargets(G, fig, E.parse(m.basic ? 'a2' : D.CARD[m.c][m.h])[0]).length;
-        return { el: el, say: pre + (k === 'move' ? 'tap the glowing boot to walk.' : noFoe ? 'nothing to hit from here, but this half must be played: tap it to end your turn.' : k === 'atk' ? 'tap the glowing sword to attack.' : k === 'heal' ? 'tap the glowing heart to heal.' : k === 'shield' ? 'tap the glowing shield.' : 'tap the glowing half.') };
+        return { el: el, say: pre + (k === 'move' ? 'tap the glowing ' + (!m.basic && E.parse(D.CARD[m.c][m.h])[0].jump ? 'Jump.' : 'Move to walk.') : noFoe ? 'no foe in reach. Tap the glowing Attack to ' + (A.h === 'second' ? 'end your turn.' : 'use up this card.') : k === 'atk' ? 'tap the glowing Attack.' : k === 'heal' ? 'tap the glowing Heal.' : k === 'shield' ? 'tap the glowing Shield.' : 'tap the glowing half.') };
       }
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
@@ -209,6 +216,7 @@
     document.body.classList.toggle('nx-quiet', quiet);
     document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play' && !quiet);
     if (quiet && n.say && !n.wait) { var pt = ($('prompt') && $('prompt').textContent.trim()) || ''; n = Object.assign({}, n, { say: pt || n.say.replace(/:.*$/, ': your move') }); }
+    if (n.say) n = Object.assign({}, n, { say: n.say.charAt(0).toUpperCase() + n.say.slice(1) });
     strip.textContent = n.say || ''; strip.hidden = !n.say || UI.mode !== 'play' || !!(window.GXST && GXST.active && GXST.active());
     document.documentElement.style.setProperty('--nsh', (strip.offsetHeight || 40) + 'px');   // the turn order and goal sit under the strip, however many lines it has
     if (!el) { ring.style.display = 'none'; return; }
@@ -228,8 +236,6 @@
   addEventListener('scroll', nxUpdate, true); if (window.ResizeObserver) { var ro = new ResizeObserver(nxUpdate); ['dock', 'board', 'tray'].forEach(function (id) { if ($(id)) ro.observe($(id)); }); }
   addEventListener('transitionend', nxUpdate, true);
   if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
-  // the strip takes the top of the board: keep the map below it
-  var _fc = fitCam; fitCam = function (force) { var bh = BH, sh = UI.mode === 'play' ? 40 : 0; BH = bh - sh; try { _fc(force); } finally { BH = bh; } if (sh && G) CAM.y -= (sh / 2) / CAM.z; };
   // a wrong board tap says why in one line instead of doing nothing
   var _bt = onBoardTap; onBoardTap = function (k) {
     if (G && G.ask && !UI.busy) {

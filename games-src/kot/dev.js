@@ -15,6 +15,7 @@
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   /* legal = what the human at the table can tap now: each entry is the data-* set uiAct/gameAct takes */
   function legal() {
+    if (typeof UI !== 'undefined' && UI.wait) return [{ i: 0, move: { goOn: 1 }, label: 'tap to go on after a rival' }];
     var L = [], add = function (m, l) { L.push({ i: L.length, move: m, label: l }); };
     if (typeof G === 'undefined' || !G || !G.pl || G.winner) return L;
     var c = UI.choice;
@@ -37,7 +38,7 @@
     args = args || {};
     if (name === 'list') return { actions: { legal: 'moves available to the human now: [{i, move}] (move = {die}|{card}|{act}|{opt, cid})', move: '{index} or {move}: apply through gameAct (the UI tap path)', newGame: '{players?, seed?}: start a solo game like the title screen' } };
     if (name === 'legal') return legal();
-    if (name === 'move') { var L = legal(), m = args.move || (L[args.index] && L[args.index].move); if (!m) throw new Error('no such legal move'); gameAct(m, G.active); return { applied: m }; }
+    if (name === 'move') { var L = legal(), m = args.move || (L[args.index] && L[args.index].move); if (!m) throw new Error('no such legal move'); if (m.goOn) aiGoOn(1); else gameAct(m, G.active); return { applied: m }; }
     if (name === 'newGame') {
       if (args.seed !== undefined) setSeed(args.seed);
       UI.n = args.players || UI.n || 4; UI.firstGame = false; UI.intro = false; UI.adv = false; UI.coach = -1; UI.freeze = false; UI.tour = false; UI.tipSeen = {}; UI.info = false;
