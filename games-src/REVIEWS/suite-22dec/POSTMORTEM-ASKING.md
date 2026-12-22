@@ -20,4 +20,5 @@ gate does not pass?". Nobody could answer them from the coordinator's session. T
 - CLAUDE.md and playbook 6.11: nobody asks the owner to open a session, press a button or type an answer.
 - The two jobs were started again. Cost of the mistake: about 80 minutes of work done twice.
 
-**What this does not change.** A safety refusal stays a refusal: it is reported once, not worked around. Today that is one thing: publishing the site from the coordinator's session.
+**What this does not change.** A safety refusal stays a refusal: it is reported once, not worked around. Correction, 16:35: deploys are not "blocked for the coordinator"
+in general; single commands were refused on 19 Dec, see playbook M19 and 6.12.
