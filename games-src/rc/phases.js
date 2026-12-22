@@ -124,7 +124,7 @@ function targetWhy(type,tgt,alt,forC){
   }return null}
 // validate the whole plan: returns list of problems (empty = ready)
 function planProblems(){const pr=[];const placed=placedIds();
-  for(const p of allPawns())if(p.c!=null&&!placed.has(p.id)&&canGo(p.id))pr.push(`${P(p.c).nm} still has a pawn to place.`);
+  for(const p of allPawns())if(p.c!=null&&!P(p.c).npc&&!placed.has(p.id)&&canGo(p.id))pr.push(`${P(p.c).nm} still has a pawn to place.`);
   for(const a of G.plan.acts){const n=actNeed(a);const ps=a.pw.map(pawnInfo).filter(Boolean);const lead=ps.find(p=>p.c!=null)||ps.find(p=>p.f);
     if(!lead)pr.push(`${actLabel(a)} needs a character (or Friday) to lead it.`);
     else if(isAttack(a)&&lead.c==null)pr.push(`${actLabel(a)} needs a castaway to lead it.`);
