@@ -83,6 +83,7 @@ const T=[
 ['Greedy Chest: no charity, Dwarves go up','start("e");race(1,"dwarf");dungeon("chest");P(0).lvl=9;return P(1).lvl===4&&!charityTargets(P(0)).length'],
 ['Purple Smoke Room: a curse hits everyone','start("e");dungeon("smoke");applyCurse(P(0),inst("hexlvl"),1);return G.pl.every(p=>p.lvl===2)'],
 ['Scroll Room: wear anything, off again on leaving','start("e");dungeon("scroll");const id=give(0,"mace");go("play",0);const a=P(0).eq[0].on;dungeon("wind");return a&&!P(0).eq[0].on'],
+['Scroll Room: an ex-Dwarf still has to drop extra Big items','start("e");dungeon("scroll");race(0,"dwarf");wear(0,"boulderitem");wear(0,"stepstool");const a=bigCount(P(0));dropTrait(P(0),P(0).race[0]);return a===2&&bigCount(P(0))===1'],
 ['Goblin Office: 700 gold buys a level','start("e");dungeon("office");const id=give(0,"flipflops");const ok=performMove({act:"sell",cards:String(id)},0).success;return ok&&P(0).lvl===4'],
 ['Party Room: the helper goes up too, never to 10','start("e");dungeon("party");P(1).lvl=9;P(2).lvl=5;fight(0,"imp");G.cb.help=2;win();const a=P(2).lvl;fight(0,"rooster");G.cb.help=1;win();return a===6&&P(1).lvl===9'],
 ['Spring Wall Room: nobody can help','start("e");dungeon("spring");fight(0,"horde");return !can("ask",0)'],

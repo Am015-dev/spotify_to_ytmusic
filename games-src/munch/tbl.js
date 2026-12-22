@@ -118,7 +118,7 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
 // the stage card: the full text (and a monster's Mishap), not the 7-word teaser
 function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
   let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}
-  cx.innerHTML=esc(c.x||'')+(c.t==='monster'&&c.badt?`<b class="bad">${esc(c.badt)}</b>`:'');
+  cx.innerHTML=esc((G&&!G.cb&&phOn()&&!e.closest('#bfrev')?shortX(c):c.x)||'')+(c.t==='monster'&&c.badt?`<b class="bad">${esc(c.badt)}</b>`:'');
   e.style.removeProperty('height');
   const k=(G?G.gid+':'+G.turn:'')+':'+id;if(!RD.seen[k]){RD.seen[k]=1;if(BF.motion()&&!e.closest('#bfrev'))e.classList.add('rdnew')}});rdGrow()}
 // the stage card takes the table's free height (a bigger picture), never more than a real card's shape
