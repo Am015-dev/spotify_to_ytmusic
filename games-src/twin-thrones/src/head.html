@@ -633,7 +633,6 @@ body>#hintbtn{display:none}
 #instr #hintbtn{flex:0 0 44px;background:#3b2414;color:#f6e3b8;border:1px solid #7a5428}
 #instr #hintbtn.on{background:#f2c230;color:#231a05;border-color:#f2c230}
 #instr{height:auto;min-height:48px}
-#s1 .tab{display:none}
 #s1 .plate .who{text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:3px}
 .strip .tab{min-height:44px}
 @media (max-width:999px){.gx-bar h1{display:none}}
@@ -845,4 +844,27 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 @media (min-width:1000px){.gx-dock .picker .tk{height:auto;min-height:62px!important}}
 @media (max-width:999px){.gx-app.ttsheet .picker{gap:5px;padding:2px 0 14px}.gx-app.ttsheet .gx-dock .picker .tk{min-height:46px!important;padding-top:3px;padding-bottom:3px;line-height:1.1}.gx-app.ttsheet .gx-dock .picker .tk>.art{width:38px;height:38px;margin-top:-19px}
 .gx-app.ttsheet .gx-dock-head{min-height:0;padding-top:3px;padding-bottom:3px}.gx-app.ttsheet .gx-dock-body{padding:0 8px!important}.gx-app.ttsheet .gx-grab{display:none}}
+/* both cities: every pile is a small upright card with its colour frame; what the pile gives is printed on it */
+.strip .tab,#s0 .tab{min-height:48px;padding:1px 7px;gap:7px}.strip,#s0,#s1{padding:3px 6px;gap:3px}.strip .plate{min-height:42px}.strip .wt{height:40px}
+#instr{min-height:48px;padding-top:2px;padding-bottom:2px}
+.stk,.strip .stk,.stk.rs{flex:0 1 31px;width:31px;min-width:24px;height:44px;display:block}
+.stk .mc,.stk.rs .mc{position:absolute;inset:0;width:auto;height:auto;border:2px solid var(--cc);border-top-width:7px;border-radius:5px;background:#fff6dc;box-shadow:0 0 0 1px var(--ink);overflow:visible;font-style:normal}
+.stk .mc.p2{box-shadow:0 0 0 1px var(--ink),3px -2px 0 0 #fff6dc,3px -2px 0 1px var(--ink)}
+.stk .mc.p3{box-shadow:0 0 0 1px var(--ink),3px -2px 0 0 #fff6dc,3px -2px 0 1px var(--ink),6px -4px 0 0 #fff6dc,6px -4px 0 1px var(--ink)}
+.stk .mc>.art,.stk .mc>.art.big{position:absolute;inset:0;width:auto;height:auto;background-size:cover;background-position:center;border-radius:0 0 3px 3px}
+.stk .mv{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;height:19px;background:var(--paper);font:900 15px/19px inherit;font-size:15px;font-weight:900;color:var(--ink);--tk:19px}
+.stk>b{right:-6px;top:auto;bottom:-4px;font-size:14px;min-width:18px;padding:1px 3px;z-index:2}
+/* the rival's city lies on the table too: beside the name without wonders, under it with wonders */
+#s1 .tab{display:flex;min-height:40px;padding:0 7px}#s1 .plate{min-height:38px}#s1 .wt{height:36px}
+#s1 .stk{height:36px;flex-basis:27px;width:27px}#s1 .stk .mc{border-top-width:5px}#s1 .stk .mv{height:17px;line-height:17px;--tk:17px}
+#s1 .tab:has(.emp){display:none}
+#s1.nowon{flex-direction:row;align-items:center}#s1.nowon .plate{flex:0 0 auto}#s1.nowon .tab{flex:1 1 0;min-width:0}
+/* the wonder draft: four fixed places; a taken wonder leaves a gap, the others never move */
+#draft,#draft[data-n]{display:grid;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr;grid-auto-rows:1fr;align-content:stretch}
+#draft .wcard,#draft[data-n] .wcard,#draft[data-n] .wcard:last-child{flex-direction:column;grid-column:auto!important;min-height:0;height:auto}
+#draft .wcard>.art,#draft[data-n] .wcard>.art{flex:1 1 40px;width:auto;min-height:34px;border-right:0;border-bottom:3px solid #7a5a2c}
+#draft .wcard .wb,#draft[data-n] .wcard .wb{flex:0 0 auto}
+#draft .wslot{border:2px dashed rgba(255,243,210,.4);border-radius:12px}
+@media (min-width:1000px){.strip .tab,#s0 .tab{min-height:64px;gap:12px;padding:4px 10px}.stk,.strip .stk,.stk.rs{flex-basis:40px;width:40px;height:56px}.stk .mv{height:24px;font-size:18px;--tk:24px}.stk>b{font-size:16px}#s1,#s1.nowon{flex-direction:row;align-items:center;gap:14px}#s1 .plate{flex:0 0 auto}#s1 .tab{min-height:56px;flex:1 1 0;min-width:0}#s1 .wrow{order:2}#s1 .stk{height:50px;width:36px;flex-basis:36px}#s1 .stk .mv{height:21px;font-size:16px;--tk:21px}}
+@media (min-width:1000px){#draft,#draft[data-n]{display:grid!important;grid-template-columns:repeat(4,minmax(0,290px))!important;grid-template-rows:minmax(0,340px);justify-content:center;align-content:center;gap:14px}#draft .wcard,#draft[data-n] .wcard{width:100%!important;max-width:none!important;flex:none!important;height:100%!important}}
 </style></head>

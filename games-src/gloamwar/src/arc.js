@@ -414,21 +414,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
         G.scn.echoed = 1; var ch = CAMPAIGN.chapters, ix = ch.findIndex(function (c) { return c.id === G.scn.id; }), pm = ix > 0 ? ARC.memory(ch[ix - 1].id) : null;
         if (pm) setTimeout(function () { toast('Last chapter you chose: ' + pm.split(': ').slice(1).join(': ') + '. Word of it has spread.'); }, 1200);
       }
-      if (on() && SIMPLE.pending === 'roll' && !ARC.due(G) && !ARC.showing && !ARC.rollT) ARC.rollT = setTimeout(function () { ARC.rollT = 0; if (SIMPLE.pending === 'roll' && !ARC.showing && !UI.hold) SIMPLE.act('roll'); }, UI.fast ? 30 : 900);   // the dice roll themselves at turn start
       if (on() && SIMPLE.pending === 'roll' && ARC.due(G) && !G.pend && !ARC.showing) setTimeout(function () { if (SIMPLE.pending === 'roll' && ARC.due(G)) ARC.evCard(); }, UI.fast ? 0 : 500);   // the turn opens with the event, before the roll
     } catch (e) { }
     return r;
   };
-  // ---- a scene whose only button is Continue moves on by itself after a short beat (no tap that decides nothing)
-  var acT = 0;
-  setInterval(function () {
-    if (!window.G || !SIMPLE.active() || UI.fast) return;
-    var sc = document.getElementById('sscene'); if (!sc || !sc.classList.contains('on')) { acT = 0; return; }
-    var bs = [].filter.call(sc.querySelectorAll('.sbtns button'), function (x) { return x.offsetParent; }), b = bs.length === 1 && bs[0].getAttribute('data-act') === 'cont' && !sc.querySelector('.rskip') ? bs[0] : null;
-    if (!b || (window.PACE && PACE.mode && PACE.mode() === 'hold')) { acT = 0; return; }
-    if (!acT) { acT = Date.now(); return; }
-    if (Date.now() - acT > 1300) { acT = 0; b.click(); }
-  }, 250);
   // ---- the payoff: each star with the reason it was or was not earned, the way you won, what the story remembers
   if (window.GXC && GXC.result) {
     var res0 = GXC.result;

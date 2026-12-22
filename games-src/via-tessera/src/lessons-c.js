@@ -79,6 +79,16 @@
       if (G.lastPlayed !== cardId('merc')) return 'Played the ' + cardName(G.lastPlayed) + ', not the Trader: no goods were sold, so you ended with ' + coinsOf() + ' coins.';
       return 'Sold the cheap kinds (brick and grain): you ended with ' + coinsOf() + ' coins, short of 12. Wine and brick reach 13.';
     },
+    step: function () {
+      if (!G.pend) return VTUI.UI.sel === 0 ? ['#acts .btn', 'Tap Play Trader.'] : ['#hand .cd[data-i="0"]', 'Tap the Trader.'];
+      if (G.pend.h !== 'merc') return null;
+      if (VTUI.UI.sheet !== 'Trade') return ['#acts .btn', 'Tap Trade.'];
+      var q = VTUI.UI.trade && VTUI.UI.trade.q; if (!q) return null;
+      if (q.wine >= 0) return ['#sheet .step[data-g="wine"][data-d="-1"]', 'Sell wine: it pays 6.'];
+      if (q.brick >= 0) return ['#sheet .step[data-g="brick"][data-d="-1"]', 'Sell brick too.'];
+      return ['#tgo', 'Tap Trade to take the coins.'];
+    },
+    no: 'That earns no coins.',
     par: 2,
     moves: function () { return counted; },
     hints: [
@@ -125,6 +135,12 @@
       if (G.lastPlayed !== cardId('sen')) return 'Played the ' + cardName(G.lastPlayed) + ', not the Patron: no card was bought.';
       return 'Bought the free Settler first: only wine was left, and the Wing needs 2 goods, so the Wing stayed in the market.';
     },
+    step: function () {
+      if (!G.pend) return VTUI.UI.sel === 0 ? ['#acts .btn', 'Tap Play Patron.'] : ['#hand .cd[data-i="0"]', 'Tap the Patron.'];
+      if (G.pend.h !== 'buy') return null;
+      return VTUI.UI.sheet ? ['#sheet .cd[data-s="1"]', 'Buy the Wing: it scores points.'] : ['#acts .btn', 'Open the Market.'];
+    },
+    no: 'That buys nothing yet.',
     par: 2,
     moves: function () { return counted; },
     hints: [
