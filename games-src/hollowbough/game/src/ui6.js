@@ -54,7 +54,7 @@ function renderStart() {
       h('div.seg', h('span.lbl', 'Mode'), modes.map(m => h('button.chipb' + (mode === m[0] ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'mode', 'data-v': m[0], type: 'button' }, m[1]))),
       mode === 'vs' || mode === 'hot' ? seg('Players', 'np', [2, 3, 4]) : null,
       mode === 'vs' ? seg('Computer', 'level', ['easy', 'normal', 'hard']) : null,
-      mode === 'solo' ? seg('Rival', 'solo', [1, 2, 3], v => D.soloLevels[v - 1]) : null),
+      mode === 'solo' ? seg('Rival', 'solo', [1, 2, 3, 'run'], v => v === 'run' ? 'All three in a row' : D.soloLevels[v - 1]) : null),
     netBlock(),
     hasSave() ? h('button.btn', { 'data-a': 'loadsave', type: 'button' }, 'Continue saved game') : null);
   s.appendChild(h('div.skylogo', { 'aria-hidden': 'true' }, 'Hollowbough', h('small', 'Build a woodland city. Outlast the winter.')));
@@ -87,7 +87,7 @@ document.addEventListener('click', ev => {
     case 'cont': nextCard(); break;
     case 'reresult': if (G && G.phase === 'over' && !UI.cards.length) { UI.resultDone = true; queueOver(); } break;
     case 'take': takeDevice(); break;
-    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, solo: c.solo }); break; }
+    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, solo: c.run ? 'run' : c.solo, run: c.run ? runNext(c.run, !!(G && G.over && G.over.win)) : 0 }); break; }
     case 'menu': UI.camp = null; showStart(); break;
     case 'story': storyOpen(); break;
     case 'campfin': campFinish(); break;
