@@ -22,7 +22,7 @@
     map: ['........', '.S.S..$.', '.....a..', '..a.....'], legend: { a: M('rat') } };
   function startRoom(n) {
     UI.room = n; UI.tut = false; UI.goals = null; UI.roomT = 0; CAMP = CAMP || C.load();
-    var party = n < 3 ? [{ cls: 'warden', lvl: 1 }] : [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }];
+    var party = n < 3 ? [{ cls: 'warden', lvl: 1, cards: ['ww01', 'ww05', 'ww04', 'ww07'].concat(n === 2 ? ['ww02', 'ww03'] : []) }] : [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }];
     G = E.newScenario(100 + n, party, { seed: 4240 + n, diff: -2 });
     UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null; NX.sel = {};
     enterBoard();

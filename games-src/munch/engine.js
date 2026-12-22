@@ -76,7 +76,9 @@ function newGame(mode,n){n=n||DEFN;const seed=DEFSEED!=null?DEFSEED:Math.floor(M
   for(const p of G.pl){drawTo(p,'door',R.START);drawTo(p,'treasure',R.START)}
   // who starts: everyone rolls, highest goes first [R: "roll dice and argue about it"]
   let best=-1,who=[];for(const p of G.pl){const r=d6();if(r>best){best=r;who=[p.i]}else if(r===best)who.push(p.i)}G.active=who[rnd(who.length)];
-  G.first=G.active;G.rv={};G.mom=[];lg(-1,`${P(G.active).nm} rolls highest and goes first.`);
+  // alone against the computer you go first: the game never opens on rival turns (same dice rolled, so seeds replay alike)
+  const solo=mode!=='net'&&G.pl.filter(p=>p.human).length===1?G.pl.find(p=>p.human):null;if(solo)G.active=solo.i;
+  G.first=G.active;G.rv={};G.mom=[];lg(-1,solo?`You go first.`:`${P(G.active).nm} rolls highest and goes first.`);
   G.phase='setup';G.setupOrd=G.pl.map((_,j)=>(G.active+j)%n);G.setupI=0;
   UI.info=false;UI.menu=null;UI.fx=[];UI.sell=null;refresh()}
 const HERO_NAMES=['Pip','Morwen','Grub','Tansy','Bodkin','Wrenna'];

@@ -228,7 +228,7 @@ var WHW = (function () {
       },
       speed: function (S) {
         var cur = speedGet();
-        if (window.WHT && WHT.on()) { S.appendChild(GX.row('Speed', GX.seg([['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur === 'tap' ? 'normal' : cur, function (v) { speedSet(v); }, 'Rival move speed'), 'How fast the rival moves its pieces')); return; }
+        if (window.WHT && WHT.on()) { S.appendChild(GX.row('Speed', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Rival move speed'), 'Tap: the rival waits for you after each step')); return; }
         S.appendChild(GX.row('Opponent turns', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Opponent turn speed'),
           'Tap to continue waits for you after each rival move'));
       },
