@@ -33,6 +33,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M19 | "Deploy is blocked for the coordinator" was repeated for three days as a fixed fact. It was a judgement on single commands of 19 Dec: two deploys that day went through, the next ones, first with the picture check switched off (VIS_SLUGS=","), were refused, and it was not looked at again | "why were the others not blocked, what have you changed?" | 6.12: say what was refused, when and why; never switch a check off in a deploy |
 | M20 | False answers: "Nothing is deployed" 11 times on 22 Dec while picture pushes were going live; "all five expansions are in"; "ready to try"; "blocked for the coordinator". Each was copied from a note, a summary or a worker, none was checked at that moment | "I want you to not repeat the same mistakes and false answers" | BEFORE I ANSWER, below; facts.py; ANSWER-CHECK.md |
 | M21 | From one photo of another game on his table the coordinator concluded "wrong original", stopped the Basileia worker and started a new game, without asking | "no, keep it, do not waste my time" | 1.7: a photo or remark that would throw work away is answered with ONE short question first; nothing is stopped or restarted before his answer |
+| M22 | The first game hides half of the box (Vinegrave: ruins, stall, guardians and four of six ways to score gone until round 2 or 3). The coordinator played "Play" and never pressed the big red "First game" button he presses | "what is the aim? lot of the rules and assets are missing, UNPLAYABLE" (22 Dec 17:27; the same as Sands, "djinns are not shown") | 2.3 changed: nothing of the real table is hidden; gate F starts with the big button |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -51,12 +52,14 @@ One cause behind all false answers: an old note was repeated as if it had just b
 - **D. A stranger learns it by playing.** Staged first game, free choice, a true reason each turn (chapter 2).
 - **E. It works.** Both of his sizes; every button on the title pressed; first game, normal game and journey started AND one game played to its end at each
   size; 3 loads in a row show the same title; nothing cut off, covered or stuck.
-- **F. The coordinator plays three rounds** at both sizes and one game to its end, with the published rule book open: turn by turn, is this what the book says? Only then: "please try", with what was not checked.
+- **F. The coordinator plays three rounds**, first of all with the big lit button on the title (that is what the owner presses), then with Play, at both sizes and one game to its end, with the published rule book open: turn by turn, is this what the book says? Only then: "please try", with what was not checked.
 - **G. The owner says yes.** Until then the game is open.
 
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 17:37 | hoardbreakers (hero choice, laptop) | "very ugly designs. maybe more paper craft style?" (flat cartoon figures with thick outlines) | paper craft: two real screens first behind ?look=paper, then the rest after his yes |
+| 22 Dec 17:27 | vinegrave (First game, laptop) | "gamers are confused. What is the aim of the game? Comply with the playbook. Make sure it plays like the board game. Currently a lot of the rules and assets are missing. UNPLAYABLE UNFAIR" | 2.3, 2.3b; own worker; same check in every game with a staged first game |
 | 22 Dec | gloamwar (Basileia) | sent a photo of a rich table of a sister game; "no, keep it (the two-player war game), do not waste my time" | the original stays; the photo is a picture of how full and rich a table looks (4.14) |
 | 22 Dec | redline-rally | "plays better but still has gameplay issues, it does not play like the board game, the rules do not apply well" (5th no; Play started a circuit of our own, reactions were three questions) | 3.5c; REVIEWS/suite-22dec/POSTMORTEM-REDLINE.md |
 | 22 Dec | **hoardbreakers** | **"it plays well"** but "needs much better design, e.g. the inventory should be more like a board game or a video game and not a spreadsheet" | play stays; 4.14b |
@@ -131,9 +134,10 @@ Status: ON TRIAL in twin-thrones and eternal-decks (its lessons were rejected tw
 
 2.1 One big button on the title: "First game". One sentence says who you are and how you win. The first real move comes within 10 seconds.
 2.2 It is ONE real game against an easy rival on the real board, in 3 or 4 stages of about 2 minutes. No tour of the screen.
-2.3 A stage adds 1 to 3 rules that belong together. What is not taught yet is not on the table (hidden, not greyed out).
-2.3b Hiding has a price: in sands-of-qamar the hidden market, bids and djinns read as MISSING ("very staged"). Hide only in the first game, say
-    "more comes later", offer the full game beside it on the title, and never hide parts in the journey or a quick game.
+2.3 **The first game shows the WHOLE real table from the first second** (changed 22 Dec, Vinegrave and Sands): every place, market, deck, way to score and rival part is there and
+    can be used. A stage only decides what is EXPLAINED now. What is explained later may be a little quieter, and a touch on it says in one line what it is. Never hidden,
+    never locked, no empty board, no "from round 3".
+2.3b The first text on the table is the aim: how I win, what gives points, and what I could aim for this round, with the things themselves lit on the board.
 2.4 Inside a stage the player chooses freely among all legal moves. At most ONE pointed-at move per new rule, only the first time it matters.
 2.5 A rule is told when it first matters, in one sentence with its reason ("Take wood now: later cards that need wood are then free").
     Never "tap to go on" bubbles. Max 2 texts per turn, max 12 words each, beside the thing, never over the board or the target.
@@ -273,7 +277,7 @@ Hide the text: it must still look like people at a table.
 | | Value |
 |---|---|
 | Owner's phone (first) | 402x724, dpr 3, touch, Safari |
-| Owner's laptop (same weight, he uses both) | 2048x1085, dpr 1.25 |
+| Owner's laptop (same weight, he uses both) | 2048x1146 and 2048x1085, dpr 1.25 |
 | Must not break | 375x667 and 1366x768 |
 | Text | body 16, nothing under 14 on a phone; 16 on PC; contrast 4.5:1 |
 | Touch target / board piece | 44 px / 32 px |
@@ -346,7 +350,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | - | - | real circuit, 2 laps, 3 rivals, one reaction step. Coordinator played 2 rounds on the laptop with the rule book open (17:00): move, cool, boost offer, slipstream 2, discard, draw to 7, 2 heat for speed 9 at limit 7 all as printed. NOT yet gate F: no whole race, phone only the title. Faults: the hand slides after each card laid, so the next tap misses; top line said "3rd" after I had passed Oto; worker still running |
+| redline-rally | - | - | real circuit; worker played a whole 2 lap race and the first game at both sizes with the book; coordinator 2 rounds on the laptop. Open: hand slides, top line place (in work); last act of the journey reachable in 3 to 13 % (too hard); full race and season not played by hand; owner's word |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work. owner YES to it as it is; Play asks for an extra goal of ours (3.5c): told the owner, not changed |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
@@ -360,17 +364,17 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12. Play stays a 1 against 2 duel for good (3.5c): in work |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
-| gloamwar (Basileia) | - | - | two-player war game, stays. Strategy rebuilt, battle face to face on the ground (pushed 16:46, worker says; not played by the coordinator). To do: finish the battle worker's list, a tap on the capital that did nothing on the phone, the long war's balance |
+| gloamwar (Basileia) | - | - | two-player war game, stays. Coordinator 17:30, laptop, short war, first battle: armies face to face, field and walls with their own odds, defender withdraws behind the walls, "stay outside / march in" is a real choice: good. Faults: the war page (flag, or a tap near "Your move") is a form with bars and boxes (4.14); map flat and empty beside the owner's photo; "Throw your dice" was pressed and nobody threw, because the defender withdrew; the row of plans moves up after the roll, so a tap lands elsewhere. Worker running |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
 | thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work. 4 rounds instead of 5 (3.5c): in work; real cards: second start 16:23 |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work. default had no weather, a dog and 4 items too many (3.5c): in work |
-| vinegrave | - | - | gates A and B look good: coordinator played 1.5 rounds of the normal game on the laptop against the real rules, phone opened only; NOT yet gate F. To do: empty title, six white boxes, bare tray, wrong ring after a rival buys: in work |
+| vinegrave | - | - | owner NO (22 Dec 17:27) to the First game: half the box hidden, no aim. Play itself shows everything. In work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work. 22 of 61 map spaces not the printed ones (3.5c): in work |
-| hoardbreakers | - | - | NEW, first adventure playable; coordinator played: stage 1 and 2 on the phone, 3 turns of the full game on the laptop (gate F: yes for the slice); owner's word next. To do: the Try Again card covers the monster it is about; cards at the phone's right edge are cut |
+| hoardbreakers | - | - | plays well (owner), LOOK rejected twice; paper craft in work, two screens first. 13 adventures playable by taps (worker says). Not to be published in the old look |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:
