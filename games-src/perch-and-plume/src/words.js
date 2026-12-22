@@ -1,5 +1,5 @@
 // ===================== words.js: what a bird, a bonus card or a goal says, in short plain sentences =====================
-var FOODW = { seed: 'seed', fish: 'fish', berry: 'berry', grub: 'grub', rodent: 'rodent', any: 'any food' };
+var FOODW = { seed: 'seed', fish: 'fish', berry: 'berry', grub: 'grub', rodent: 'rodent', nectar: 'nectar', any: 'any food' };
 var NESTW = { cup: 'cup', bowl: 'bowl', cavity: 'hole', ground: 'ground', platform: 'platform', star: 'any', wild: 'any', none: 'no' };
 // the power as one short sentence: "When played: draw 1 card."
 function shortPower(id) {
@@ -21,6 +21,7 @@ function shortPower(id) {
     wPlay: 'play another bird in ' + (x[0] === '*' ? 'the same row.' : 'your ' + hab(x[0]) + '.'), pEgg: 'when a rival lays eggs, lay 1 on another ' + (NESTW[x[0]] || x[0]) + ' nest.', pPlay: 'when a rival plays in their ' + hab(x[0]) + ', gain 1 ' + x[1] + '.', pCache: 'when a rival gathers any ' + f + ', store 1 here (1 point).',
     pTuck: 'when a rival plays in their ' + hab(x[0]) + ', tuck a hand card here.'
   };
+  if (PPX.K[k]) { var w0 = { white: 'When played', pink: "On a rival's turn", brown: 'When its row is used', teal: 'When a round ends', yellow: 'When the game ends' }[pw.col], t0 = pw.txt.charAt(0).toLowerCase() + pw.txt.slice(1); if (pw.col === 'pink' && typeof G !== 'undefined' && G && G.pl && G.pl.some(function (q) { return q.auto; })) w0 = 'Solo'; return { col: pw.col, when: w0, txt: w0 === 'Solo' ? t0.replace(/^when a rival [^,]*, /, 'when the Flock wakes your pink birds: ') : t0 }; }
   var when = pw.col === 'white' ? 'When played' : pw.col === 'pink' ? "On a rival's turn" : 'When its row is used';
   var solo = typeof G !== 'undefined' && G && G.pl && G.pl.some(function (q) { return q.auto; });
   if (solo && pw.col === 'pink') return { col: pw.col, when: 'Solo', txt: 'fires when the Rival Flock wakes your pink powers.' };   // solo: pinks fire only on the Flock's pink icon

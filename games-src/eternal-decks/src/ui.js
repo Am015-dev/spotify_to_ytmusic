@@ -538,7 +538,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     if (U.pend && U.pend.k === 'draw' && (d.seat != null || d.pile != null)) { var ds = +(d.seat != null ? d.seat : d.pile);
       if (drawNext().indexOf(ds) < 0) return refuse('That deck has no more cards', []); U.pend.got.push(ds); sfx('card');
       var dm = U.pend.opts[0].draw.length === U.pend.got.length && U.pend.opts.filter(function (m) { return m.draw.join() === U.pend.got.slice().sort().join(); })[0]; if (dm) return act(dm, U.pend.src); return render(); }
-    if (U.pend && U.pend.k === 'coil' && d.coil) { if (d.cid === U.pend.one) { U.pend = null; return render(); } var cg = [U.pend.one, d.cid];   // R41: always two
+    if (U.pend && U.pend.k === 'coil' && d.coil) { if (d.cid === 'kprism') return refuse('That Prism stays in the River', []); if (d.cid === U.pend.one) { U.pend = null; return render(); } var cg = [U.pend.one, d.cid];   // R41: always two
       return act(U.pend.opts.filter(function (m) { return m.take.length === cg.length && cg.every(function (id) { return m.take.indexOf(id) >= 0; }); })[0]); }
     if (U.pend && U.pend.k === 'gemTo' && d.woke != null) { var gm = U.pend.opts.filter(function (m) { return m.to === +d.woke; })[0]; if (gm) return U.info(t, { label: 'Give the Gem to ' + ED.ETERNALS[d.eid].name, go: function () { act(gm); } }); }
     if (U.pend && U.pend.k === 'gemTo' && d.own) { var go1 = U.pend.opts.filter(function (m) { return m.to === d.own; })[0]; if (go1) return act(go1); }
@@ -570,6 +570,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       if (fm.length === 1) return act(fm[0], sr);
       if (fm.length > 1) { U.pend = fm[0].wake && fm[0].bonusRow == null ? { k: 'wake', opts: fm, row: +d.row, src: sr, card: c0.id } : { k: 'bonus', opts: fm, src: sr, card: c0.id }; U.sel = []; tb.querySelector('[data-hand="' + c0.id + '"]'); sfx('tick'); return render(); }
     }
+    if (d.coil && c0.ab === 'coil' && d.cid === 'kprism') return refuse('That Prism stays in the River', []);
     if (d.coil && c0.ab === 'coil') {   // R41: any one or two River cards
       var cm = pick(function (m) { return m.t === 'ab'; }); if (cm.length === 1) return act(cm[0]);
       U.pend = { k: 'coil', opts: cm, one: d.cid, card: c0.id }; U.sel = []; sfx('tick'); return render();
@@ -695,10 +696,12 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
 
   // ---------------------------------------------------------------- game life
   function save() { if (U.nosave) return; try { lsSet('ed2-game', JSON.stringify(U.G)); } catch (e) { } }
+  // F3s: my Bright Sleeper; the teammates take what goes well with it
+  function brights(np) { var m = U.bright, r = [0, 1, 2, 3].filter(function (c) { return c !== m; }); return m == null || !(m >= 0) ? undefined : np === 2 ? [m, m === 2 ? 3 : 2] : np === 3 ? [m].concat(m === 3 ? [0, 2] : [1, 2, 0].filter(function (c) { return c !== m; }).slice(0, 2)) : [m].concat(r); }
   // the game chosen on the title screen: chapter, level, Dusk version, mode
   U.opts = function () {
     var st = U.stageId || 'A', md = U.mode || '', dusk = U.plus && st !== 'F' && md !== 'practice';
-    return { seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle && !dusk && (st === 'A' || st === 'B') && md !== 'practice', stage: md === 'practice' ? undefined : st, plus: dusk || undefined, mode: md || undefined, dkdeck: U.dkdeck && lsGet('ed2-wonF') ? [0] : undefined };
+    return { seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle && !dusk && (st === 'A' || st === 'B') && md !== 'practice', stage: md === 'practice' ? undefined : st, plus: dusk || undefined, mode: md || undefined, bright: st === 'F' ? brights(md === 'solo' ? 3 : U.players) : undefined, dkdeck: U.dkdeck && lsGet('ed2-wonF') ? [0] : undefined };
   };
   function newGame(np) {
     stopTell();
@@ -713,7 +716,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       '<button class="ib" id="b-rules" aria-label="Rules" data-help>' + svg('<path d="M3 3h6a2 2 0 0 1 1 1v13a2 2 0 0 0-1-1H3zM17 3h-6a2 2 0 0 0-1 1v13a2 2 0 0 1 1-1h6z"/>') + '</button>' +
       '<button class="ib" id="b-bulb" aria-label="Hint">' + BULB + '</button><div id="bd"></div>';
     bd = D.getElementById('bd'); var app = D.getElementById('app'); if (app) app.remove();
-    U.auto = lsGet('ed2-auto') === '1'; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 2; U.level = lsGet('ed2-level') || 'beginner'; U.gentle = lsGet('ed2-gentle') === '1'; U.stageId = lsGet('ed2-stage') || 'A'; U.plus = lsGet('ed2-plus') === '1'; U.mode = lsGet('ed2-mode') || ''; U.dkdeck = lsGet('ed2-dkdeck') === '1';
+    U.auto = lsGet('ed2-auto') === '1'; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 2; U.level = lsGet('ed2-level') || 'beginner'; U.gentle = lsGet('ed2-gentle') === '1'; U.stageId = lsGet('ed2-stage') || 'A'; U.plus = lsGet('ed2-plus') === '1'; U.mode = lsGet('ed2-mode') || ''; U.dkdeck = lsGet('ed2-dkdeck') === '1'; U.bright = lsGet('ed2-bright') ? +lsGet('ed2-bright') : 2;
     fit();
     var old = null; try { old = JSON.parse(lsGet('ed2-game')); } catch (e) { }
     if (old && old.v === 2 && !old.over && old.seats) U.G = old; else U.G = ED.newGame(U.opts());

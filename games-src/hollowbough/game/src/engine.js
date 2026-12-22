@@ -8,14 +8,19 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
+if (!HB.EXTRA && typeof require === 'function') require('./data-water.js');
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
 
 // ---------- static tables ----------
-const CARDS = DATA.cards, CIDX = {}, CARD_OF = [];
-CARDS.forEach((c, i) => { CIDX[c.key] = i; for (let k = 0; k < c.copies; k++) CARD_OF.push(i); });
-const NCARDS = CARD_OF.length; // 128
+const CARDS = DATA.cards.slice(), CIDX = {}, CARD_OF = [], CBOX = [];   // CBOX: the add-on box a card comes from ('' = the plain deck)
+const PLAIN = CARDS.length; (HB.EXTRA || []).forEach(x => x.cards.forEach(c => { CARDS.push(Object.assign({ box: x.box }, c)); }));
+CARDS.forEach((c, i) => { CIDX[c.key] = i; for (let k = 0; k < c.copies; k++) { CARD_OF.push(i); CBOX.push(c.box || ''); } });
+const NALL = CARD_OF.length, NCARDS = CBOX.filter(b => !b).length; // every card there is; 128 = the plain deck
+// add-on boxes: BOX[name] = { setup, moves, act, prepare, score, grimPrep, check, strip }; G.x exists only when a box is switched on
+const BOX = {}, inPlay = (g, id) => !CBOX[id] || !!(g.x && g.x[CBOX[id]]);
+function boxes(fn, ...a) { if (G.x) for (const b in G.x) if (BOX[b] && BOX[b][fn]) BOX[b][fn](...a); }
 const def = id => CARDS[CARD_OF[id]];
 const key = id => CARDS[CARD_OF[id]].key;
 const cn = id => CARDS[CARD_OF[id]].name;
@@ -161,9 +166,12 @@ function scoreOf(seat) {
   for (const e of G.bev) if (e.o === seat) events += DATA.basicEvents[e.k].pts;
   for (const i of so) events += sevScore(seat, G.sev[i]);
   for (const pl of p.dep) if (pl.k === 'journey') journey += DATA.journey[pl.i].points;
-  const total = cards + toks + bonus + events + journey;
+  const X0 = { det, bonus: 0, pts: 0 }; boxes('score', seat, X0); bonus += X0.bonus;
+  const total = cards + toks + bonus + events + journey + X0.pts;
   let left = rsum(p.res);
-  return { seat, total, cards, tokens: toks, bonus, events, journey, evCount: nb + so.length, left, detail: det };
+  const out = { seat, total, cards, tokens: toks, bonus, events, journey, evCount: nb + so.length, left, detail: det };
+  if (G.x) out.boxes = X0.pts;
+  return out;
 }
 function sevScore(seat, ev) {
   const p = P(seat), sp = DATA.specialEvents[ev.k], s = sp.score; if (!s) return 0;
@@ -213,7 +221,8 @@ function newGame(o) {
     players: [], deck: [], discard: [], meadow: [], limbo: [], lpriv: -1, forest: [], bev: [], sev: [], grim: null,
     cur: 0, first: 0, turn: 1, phase: 'play', ag: [], agI: 0, q: null, log: [], logN: 0, used: {}, over: null, nolog: false,
   };
-  const ids = []; for (let i = 0; i < NCARDS; i++) ids.push(i);
+  const on = o.boxes ? Object.keys(BOX).filter(b => o.boxes[b]) : []; if (on.length) { G.x = {}; for (const b of on) G.x[b] = {}; }
+  const ids = []; for (let i = 0; i < NALL; i++) if (inPlay(G, i)) ids.push(i);
   G.deck = shuffle(ids);
   for (let i = 0; i < 8; i++) G.meadow.push(G.deck.pop());
   pl.forEach((x, i) => {
@@ -227,6 +236,7 @@ function newGame(o) {
   shuffle(si); for (const i of si.slice(0, 4)) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
   if (solo) G.grim = { diff: solo.difficulty, city: [], pts: 0, mb: [], fi: 0, bi: 4, ji: -1 };
   lg(solo ? 'A solo game against ' + DATA.soloName + ' (' + DATA.soloLevels[solo.difficulty - 1] + ') begins.' : 'A game for ' + np + ' begins. ' + pn(0) + (pn(0) === 'You' ? ' go first.' : ' goes first.'));
+  boxes('setup'); if (G.x) flow();
   const r = G; G = null; return r;
 }
 function withG(g, fn) { const prev = G; G = g; try { return fn(); } finally { G = prev; } }
@@ -244,6 +254,7 @@ function genMoves(seat) {
   const p = P(seat), out = [];
   if (availW(p) > 0) for (const l of locOpts(seat)) { const m = { type: 'worker' }; for (const k in l) if (k !== 'label') m[k] = l[k]; m.label = 'Place a worker: ' + l.label; out.push(m); }
   for (const m of playMoves(seat)) out.push(m);
+  boxes('moves', seat, out);
   if (availW(p) === 0 && p.season < 3) out.push({ type: 'prepare', label: 'Prepare for ' + SEASONS[p.season + 1] + ' (recall workers' + (p.season === 0 ? ', +1 worker, run production' : p.season === 1 ? ', +1 worker, draw from the meadow' : ', +2 workers, run production') + ')' });
   // the rule book: you pass when you cannot or do not wish to act any more, in any season; passing ends the game for you
   out.push({ type: 'pass', label: 'Pass (you are done for the game)' });
@@ -455,7 +466,8 @@ function doAction(seat, m) {
     now('prepare', { seat });
   } else if (m.type === 'pass') {
     p.passed = true; lg(p.name + ' passes.');
-  } else throw new Error('bad move');
+  } else if (BOX[m.box] && G.x && G.x[m.box]) BOX[m.box].act(seat, m);
+  else throw new Error('bad move');
 }
 H.endTurn = d => {
   G.turn++;
@@ -1036,6 +1048,7 @@ H.prepRecall = d => {
   if (p.season === 2) now('mtake', { seat: d.seat, left: 2, opt: true, taken: [], title: 'Summer: take up to 2 cards from the meadow' });
   else activateProduction(d.seat);
   if (G.grim) now('grimPrep', { season: p.season });
+  boxes('prepare', d.seat);
 };
 
 // ================= solo opponent =================
@@ -1062,6 +1075,7 @@ H.grimPrep = d => {
     else gr.bi = 1;
   }
   lg(DATA.soloName + ' prepares for ' + SEASONS[s] + '.');
+  boxes('grimPrep', s);
 };
 
 // ================= views / helpers for UI & AI =================
@@ -1072,6 +1086,7 @@ function stripView(g, seat) {
   v.deck = v.deck.map(() => -1);
   if (v.lpriv >= 0 && v.lpriv !== seat) v.limbo = v.limbo.map(() => -1);
   for (const e of v.sev) if (e.hid && !(e.o === seat)) e.tuck = e.tuck.map(() => -1);
+  if (v.x) for (const b in v.x) if (BOX[b] && BOX[b].strip) BOX[b].strip(v, seat);
   if (v.q && v.q.who !== seat) v.q = { who: v.q.who, kind: v.q.kind, title: v.q.title, opts: [] };
   return v;
 }
@@ -1108,7 +1123,9 @@ function checkInvariants(g) {
   });
   g.sev.forEach(e => { e.tuck.forEach(id => add(id, 'tuck')); for (const r of RES) if (e.stock[r] < 0) err.push('negative stock'); });
   if (g.grim) g.grim.city.forEach(id => add(id, 'grim'));
-  if (seen.size !== NCARDS) err.push('card count ' + seen.size + ' != ' + NCARDS);
+  let want = 0; for (let i = 0; i < NALL; i++) if (inPlay(g, i)) want++;
+  if (seen.size !== want) err.push('card count ' + seen.size + ' != ' + want);
+  if (g.x) withG(g, () => boxes('check', err));
   // occupancy: exclusive spots hold one worker; forest holds <= slots
   const occ = {};
   for (const p of g.players) for (const pl of p.dep) { const k = pl.k + ':' + (pl.i != null ? pl.i : pl.c); occ[k] = (occ[k] || 0) + 1; }
@@ -1120,10 +1137,10 @@ function checkInvariants(g) {
 Object.assign(HB, {
   newGame, moves, apply, stripView, score, actor, status, clone, checkInvariants, cardCount,
   grimScore: g => withG(g, grimScore),
-  cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, HAND, CITY, RES, SEASONS,
+  cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, NALL, inPlay, BOX, HAND, CITY, RES, SEASONS,
   cityCount: (g, seat) => withG(g, () => cityCount(P(seat))),
   // internals the AI and tests use
-  _: { withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
+  _: { withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
 });
 if (typeof module === 'object' && module.exports) module.exports = HB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

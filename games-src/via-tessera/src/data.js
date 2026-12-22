@@ -37,7 +37,8 @@ VTD.ACTS = {
   trib: { w: 'Get back', n: 'Herald', icon: 'bugle', what: 'Take your played cards back' },
   spec: { w: 'Make', n: 'Maker', icon: 'trowel', what: 'Your cities of one good produce' } };
 VTD.SPEC_NAME = { brick: 'Potter', food: 'Reaper', tool: 'Tinker', wine: 'Presser', cloth: 'Dyer' };
-var C = [], mk = function (act, god, cost, deck, extra) { var c = { id: C.length, act: act, god: god, cost: cost || {}, deck: deck }; for (var k in extra || {}) c[k] = extra[k]; c.n = act === 'spec' ? VTD.SPEC_NAME[c.spec] : VTD.ACTS[act].n; C.push(c); return c.id; };
+var C = [], mk = function (act, god, cost, deck, extra) { var c = { id: C.length, act: act, god: god, cost: cost || {}, deck: deck }; for (var k in extra || {}) c[k] = extra[k]; c.n = c.nm ? c.nm : act === 'spec' ? VTD.SPEC_NAME[c.spec] : VTD.ACTS[act].n; C.push(c); return c.id; };
+VTD.mkCard = mk;
 // starting hand (each player has these 7, two of them Governors; the second one is made after the market cards so older card ids stay put)
 VTD.START_HAND = [mk('trib', 'shield', {}, 0), mk('arch', 'eagle', {}, 0), mk('pref', 'sickle', {}, 0), mk('merc', 'wing', {}, 0, { coins: 3 }), mk('dipl', 'eagle', {}, 0), mk('sen', 'hearth', {}, 0)];
 // market decks I (8), II (7), III (6), IV (5), V (4): a game uses the decks up to its number of players
@@ -70,7 +71,7 @@ SMALL.ROUTES.push({"id":"k62","t":"sea","a":"akeila","b":"ravella"});   // the 2
 VTD.MAPS = { small: SMALL, large: LARGE };
 VTD.MAP_NAME = { small: 'Small map', large: 'Large map' };
 VTD.mapsFor = function (np) {   // first = the normal one; then the maps of the expansions (maps-x.js) for this number of players
-  var l = np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];
+  var l = np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];   // 6 players: teams only
   for (var id in VTD.MAPS) { var m = VTD.MAPS[id]; if (m.np && np >= m.np[0] && np <= m.np[1]) l.push(id); }
   return l;
 };

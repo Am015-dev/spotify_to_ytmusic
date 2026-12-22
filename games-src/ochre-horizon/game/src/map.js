@@ -128,13 +128,22 @@
     floater: { name: 'Orange Haze', col: '#e09a4a', i: 'floater', holds: 'floater', steps: [0, 1, 1, 2, 3, 3, 4], build: [on(3, 'floater')], trade: [0, 1, 1, 2, 3, 3, 4].map(function (n) { return n ? [on(n, 'floater')] : []; }), bonus: [on(1, 'floater')] },
     ti: { name: 'Backward Moon', col: '#8fa0ae', i: 'ti', steps: [0, 1, 1, 2, 3, 4, 5], build: got('ti', 3), trade: gain('ti', [0, 1, 1, 2, 3, 4, 5]), bonus: got('ti', 1) }
   };
+  // x6: the six parties in the order the marker goes round (clockwise). bonus: when it takes power; policy: while it rules, in the action phase
+  var PARTY = {
+    S: { name: 'Settlers First', col: '#c8553a', i: 'building', bonus: '1 credit for each building tag', policy: 'Each tile you place on Ochre gives 1 steel.' },
+    F: { name: 'Furnace', col: '#4a3a3a', i: 'heat', bonus: '1 credit for each heat production', policy: 'Pay 10 credits: +1 energy and +1 heat production, as often as you like.', act: 10 },
+    K: { name: 'Keepers', col: '#8a2f4a', i: 'lock', bonus: 'the lowest rating gets +1', policy: 'Each step of rating costs 3 credits. If you cannot pay, you cannot do it.' },
+    G: { name: 'Growers', col: '#4f9140', i: 'plant', bonus: '1 credit for each plant, microbe and animal tag', policy: 'Each greenery you place gives 4 credits.' },
+    U: { name: 'Unionists', col: '#2f78ad', i: 'earth', bonus: '1 credit for each earth, jovian and Zohra tag', policy: 'Titanium is worth 1 credit more.' },
+    R: { name: 'Researchers', col: '#8f8a78', i: 'science', bonus: '1 credit for each science tag', policy: 'Pay 10 credits: draw 3 cards, once a generation.', act: 10 }
+  };
   // x3 adds one goal and one prize to whatever map lies there
   var SISTER = { goal: { k: 'float', name: 'Light as Air', text: '7 floaters on your cards', short: 'floaters', need: 7, m: 'floaters', i: 'floater', p: [] }, prize: { k: 'zohra', name: 'Friend of Zohra', text: 'Most Zohra tags', short: 'Zohra tags', m: 'zohraTags', i: 'Zohra', p: [] } }, made = {};
   function table(x) {   // the map with the goals and prizes of the boxes in play (made once, so the lists stay the same objects)
-    var id = x.x2 || 'base', key = id + (x.x3 ? '3' : '');
-    if (!made[key]) { var M = MAPS[id]; made[key] = Object.assign({}, M, { id: id, key: key, MILESTONES: M.MILESTONES.concat(x.x3 ? [SISTER.goal] : []), AWARDS: M.AWARDS.concat(x.x3 ? [SISTER.prize] : []) }); }
+    var id = x.x2 || 'base', key = id + (x.x3 ? '3' : '') + (x.x6 ? '6' : '');
+    if (!made[key]) { var M = MAPS[id]; made[key] = Object.assign({}, M, { id: id, key: key, MILESTONES: M.MILESTONES.map(function (g) { return x.x6 && g.k === 'terra' ? Object.assign({}, g, { need: 26, text: 'A rating of 26' }) : g; }).concat(x.x3 ? [SISTER.goal] : []), AWARDS: M.AWARDS.concat(x.x3 ? [SISTER.prize] : []) }); }
     return made[key];
   }
-  root.OH_MAP = Object.assign({ OUT: OUT, OFFMAP: OFFMAP, use: function (x) { var t = table(x || {}); if (this.key !== t.key) Object.assign(this, t); } }, table({}));   // use(G.x): what lies on the table
+  root.OH_MAP = Object.assign({ OUT: OUT, PARTY: PARTY, OFFMAP: OFFMAP, use: function (x) { var t = table(x || {}); if (this.key !== t.key) Object.assign(this, t); } }, table({}));   // use(G.x): what lies on the table
   if (typeof module !== 'undefined') module.exports = root.OH_MAP;
 })(typeof window !== 'undefined' ? window : globalThis);
