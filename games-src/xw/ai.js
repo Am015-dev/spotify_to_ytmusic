@@ -2,7 +2,11 @@ var AIW={off:2.6,def:.8,tough:.4};// planning weights (tuned with the gauntlet)
 // ---------- computer pilots ----------
 // Planning is simultaneous and dials are secret, so the AI never reads enemy dials: it samples plausible enemy
 // maneuvers (a determinisation per sample, re-drawn each time) and scores each of its own maneuvers against them.
-const LV={easy:{samples:3,noise:3.5,look:0},normal:{samples:6,noise:.6,look:0},hard:{samples:14,noise:0,look:1}};
+const LV={easy:{samples:3,noise:3.5,look:0},normal:{samples:6,noise:.6,look:0},hard:{samples:14,noise:0,look:1},
+  novice:{samples:2,noise:7,look:0},ace:{samples:26,noise:0,look:1}};// these two only in the journey: Easy goes one step below 'easy', Hard one above 'hard'
+const LVSTEP=['novice','easy','normal','hard','ace'],STYLE={bold:.6,balanced:1,cautious:1.4};// STYLE: how much a journey rival fears return fire
+// a journey rival's skill: the stop's own level, one step down or up with the journey's level, one more down for the easier try
+function journeyLvl(base,level,easier){return LVSTEP[Math.max(0,Math.min(4,LVSTEP.indexOf(base)+(level==='easy'?-1:level==='hard'?1:0)-(easier?1:0)))]}
 // expected damage of an attack with n attack dice into m defense dice, optionally with focus on either side
 function expDmg(n,m,af,df){const ah=n*(.5+(af?.25:0)),de=m*(.375+(df?.25:0));return Math.max(0,ah-de)+(ah>0?.08*n:0)}
 function threatTo(att,atkPose,def,defPose){const r=arcReach(atkPose,B(att),defPose,B(def),att.arc);if(!r)return 0;const rg=rangeOf(r.d);if(rg>3)return 0;
@@ -21,13 +25,13 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   let off=0,def=0,near=1e9;
   for(const [e,poses] of enemyPoses){let o=0,d=0;for(const ep of poses){o+=threatTo(s,p,e,ep)*(1+1.4/Math.max(1,remaining(e)));d+=threatTo(e,ep,s,p);near=Math.min(near,len(sub(ep,p)))}off+=o/poses.length;def+=d/poses.length}
   // reward shots, fear return fire less than we value our own; flanking (a shot with no return fire) is the ideal
-  sc+=off*AIW.off-def*(AIW.def+(remaining(s)<=2?.8:0))*(1-AIW.tough*Math.min(1,remaining(s)/6));if(off>.3&&def<.15)sc+=1.2;
+  sc+=off*AIW.off-def*(AIW.def*(lv.fear||1)+(remaining(s)<=2?.8:0))*(1-AIW.tough*Math.min(1,remaining(s)/6));if(off>.3&&def<.15)sc+=1.2;
   if(near>330)sc-=(near-330)/60;if(lv.chase)sc-=Math.min(near,600)*lv.chase;// first-game rival: always closes on you, so the fight never drifts apart
   if(G.ms)sc+=msGoal(s,p,m);if(lv.noise)sc+=(rnd(1000)/1000-.5)*lv.noise*2;return sc}
 // a computer ship may start turned up to 45 degrees: it takes the facing with the fewest opening moves into a rock
 function aiTurnStart(s){const h0=s.h,hits=h=>{const at=Object.assign({},s,{h});return dialOf(s).filter(m=>{const p=finalPose(at,B(s),m);return offBoard(p,B(s))||G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tplPoints(at,B(s),m,6).some(q=>polyPointDist(q,R)<=TPL_W/2)})}).length};
   let best=h0,bv=hits(h0);for(const d of [15,-15,30,-30,45,-45]){const h=h0+d*Math.PI/180;const P=corners({x:s.x,y:s.y,h},B(s)),y0=s.side===0?RANGE:MAT-RANGE;if(!G.close&&P.some(c=>s.side===0?c.y>y0||c.y<0:c.y<y0||c.y>MAT))continue;if(G.ships.some(o=>o!==s&&polyOverlap(P,corners(o,B(o)))))continue;const v=hits(h)+Math.abs(d)/60;if(v<bv-1){bv=v;best=h}}s.h=normA(best)}
-function aiPlan(k){const lv=LV[G.players[k].lvl]||LV.normal;const mine=alive().filter(s=>s.side===k&&!s.token).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
+function aiPlan(k){const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);const mine=alive().filter(s=>s.side===k&&!s.token).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
   const enemyPoses=enemiesOf(mine[0]||{side:k}).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
   for(const s of mine){const opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(s,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
     // wingmen that move after this ship are still at their start positions when it arrives

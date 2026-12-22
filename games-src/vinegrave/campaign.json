@@ -1,148 +1,142 @@
 {
  "game": "vinegrave",
- "title": "The Vine Trail",
- "version": 1,
+ "title": "Who Lights the Lamp?",
+ "version": 2,
+ "journey": true,
  "cast": {
   "pell": {
    "name": "Pell Ardent",
-   "emoji": "🧭",
    "color": "#2f6b45"
   },
   "tamsin": {
    "name": "Tamsin Reed",
-   "emoji": "🎒",
    "color": "#2a8c86"
   },
   "quell": {
    "name": "Captain Ines Quell",
-   "emoji": "⚓",
    "color": "#2a5a8a"
   },
   "okoro": {
    "name": "Dr Okoro Bell",
-   "emoji": "📚",
    "color": "#8a6a2a"
   },
   "mira": {
    "name": "Mira Holt",
-   "emoji": "🗺️",
    "color": "#7a3a8a"
   },
   "sallow": {
    "name": "The Sallow Twins",
-   "emoji": "🐍",
    "color": "#5a6a2a"
   },
   "vane": {
    "name": "Dr Aurel Vane",
-   "emoji": "🎩",
    "color": "#6a1a1a"
   },
   "warden": {
    "name": "The Old Warden",
-   "emoji": "🗿",
    "color": "#5a5a5a"
+  },
+  "clerk": {
+   "name": "Vane's clerk",
+   "color": "#6a1a1a"
   }
  },
  "acts": [
   {
    "act": 1,
-   "title": "The Mangrove Coast",
-   "blurb": "Dig ruins and face guardians."
+   "title": "The Landing Coast",
+   "blurb": "The whole island, one part in the light at each stop."
   },
   {
    "act": 2,
    "title": "The Deep Green",
-   "blurb": "Crowded jungle, sharper rivals, storms."
+   "blurb": "Crowds, storms and traps."
   },
   {
    "act": 3,
-   "title": "The Temple Highlands",
-   "blurb": "Hard rivals, short seasons, and Dr Vane."
+   "title": "The Far Shore",
+   "blurb": "The other side of the island."
+  },
+  {
+   "act": 4,
+   "title": "Temple Hill",
+   "blurb": "The race to the lamp."
   }
  ],
  "twists": [
   {
-   "id": "woken",
+   "id": "purse",
    "where": "setup",
-   "how": "N level-1 ruins start discovered with a guardian awake"
+   "how": "everybody starts with these goods more"
   },
   {
-   "id": "rich",
+   "id": "woken",
    "where": "setup",
-   "how": "each rival starts with +N coins and compasses"
+   "how": "N ruins start open with a guardian awake"
   },
   {
    "id": "storm",
    "where": "setup",
-   "how": "a plane costs 2+N coins"
-  },
-  {
-   "id": "short",
-   "where": "setup",
-   "how": "the game lasts N rounds"
-  },
-  {
-   "id": "shrewd",
-   "where": "setup",
-   "how": "solo rival starts with 3N points"
-  },
-  {
-   "id": "head",
-   "where": "setup",
-   "how": "rivals' magnifier starts on row N, notebook on N-1"
+   "how": "a Plane costs 2+N coins"
   },
   {
    "id": "dread",
    "where": "setup",
-   "how": "you start with N extra Dread cards"
+   "how": "everybody starts with N more Dread cards"
+  },
+  {
+   "id": "noplane",
+   "where": "setup",
+   "how": "coins hire no Planes"
   },
   {
    "id": "idols",
    "where": "setup",
-   "how": "rivals start with N idols"
+   "how": "everybody starts with an idol"
+  },
+  {
+   "id": "head",
+   "where": "setup",
+   "how": "every magnifier starts on step N"
   }
  ],
  "chapters": [
   {
    "id": "c1",
    "act": 1,
-   "title": "First Footprints",
+   "title": "First Steps",
    "boss": false,
-   "intro": [
-    {
-     "who": "pell",
-     "text": "Welcome to Vinegrave. The island hides a temple under a thousand vines."
-    },
-    {
-     "who": "pell",
-     "text": "Tamsin is new too. Race her across the coast: dig, buy, climb."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "Good. You read the trail like a veteran."
-    }
-   ],
+   "stop": {
+    "line": "A short trip: up the hill as far as you can. Today the climb is your best way to points.",
+    "new": "The climb. Dig at a camp, pay for the next bridge, step up. Every step is worth more.",
+    "after": "A cup turns up in the sand."
+   },
    "opponent": {
     "name": "Tamsin Reed",
-    "emoji": "🎒",
     "cast": "tamsin",
-    "personality": "Eager, grabs whatever is closest.",
-    "aiLevel": "easy",
-    "aiStyle": "greedy",
-    "praise": "Fine. You read the coast better than me. Next time the ruin is mine.",
-    "taunt": "Ha! Beat you to the shore. Pell says try again, and so do I."
+    "personality": "Grabs whatever shines first.",
+    "aiLevel": "normal"
    },
    "setup": {
-    "players": 2
+    "rounds": 3,
+    "rivals": [
+     {
+      "name": "Tamsin Reed",
+      "style": "research"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j0",
+     "medium": "j24",
+     "hard": "j36"
+    }
    },
    "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win the expedition."
+    "text": "After 3 rounds, have more points than Tamsin."
    },
    "hints": true,
    "stars": [
@@ -153,10 +147,10 @@
      }
     },
     {
-     "text": "Score 45 or more",
+     "text": "Reach step 3 of the climb",
      "test": {
-      "k": "score",
-      "v": 45
+      "k": "glass",
+      "v": 3
      }
     },
     {
@@ -169,57 +163,65 @@
    ],
    "unlock": [
     {
-     "type": "portrait",
-     "id": "tamsin",
-     "text": "Tamsin's portrait"
+     "type": "relic",
+     "id": "cup",
+     "text": "A find for your cloth",
+     "name": "Cup"
     }
    ],
    "easier": {
     "aiLevel": "easy",
     "twist": null,
     "maxStars": 2,
-    "text": "Rivals play a little easier."
+    "text": "The rivals play a little gentler."
    }
   },
   {
    "id": "c2",
    "act": 1,
-   "title": "Under the Roots",
+   "title": "Low Tide",
    "boss": false,
-   "intro": [
-    {
-     "who": "pell",
-     "text": "Hidden ruins pay best. Three compasses and a short walk flip one."
-    },
-    {
-     "who": "tamsin",
-     "text": "I'll find one first, you'll see!"
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "Two ruins opened. The island noticed."
-    }
-   ],
+   "stop": {
+    "line": "The tide is out and the hidden ruins lie open. Each one holds an idol: 3 points.",
+    "new": "Everybody starts with 3 more compasses. That is one ruin, if you can pay the trip.",
+    "after": "Somebody has been turning the signposts."
+   },
    "opponent": {
-    "name": "Tamsin Reed",
-    "emoji": "🎒",
-    "cast": "tamsin",
-    "personality": "Loves discovering new ruins.",
-    "aiLevel": "easy",
-    "aiStyle": "explorer",
-    "praise": "You went under the roots and came back richer. Annoying.",
-    "taunt": "The roots kept you busy and I kept the idols. Again?"
+    "name": "Mira Holt",
+    "cast": "mira",
+    "personality": "Never wrong. The island is.",
+    "aiLevel": "normal"
    },
    "setup": {
-    "players": 2
+    "rounds": 4,
+    "rivals": [
+     {
+      "name": "Mira Holt",
+      "style": "explore"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j7",
+     "medium": "j32",
+     "hard": "j39"
+    }
    },
-   "twist": null,
+   "twist": {
+    "id": "purse",
+    "goods": {
+     "compass": 3
+    },
+    "text": "Everybody starts with 3 more compasses. That is one ruin, if you can pay the trip."
+   },
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win and discover 2 ruins."
+    "text": "Win, and discover a ruin. 4 rounds.",
+    "test": {
+     "k": "found",
+     "v": 1
+    }
    },
    "hints": true,
    "stars": [
@@ -237,17 +239,30 @@
      }
     },
     {
-     "text": "Score 48 or more",
+     "text": "Win by 5 or more",
      "test": {
-      "k": "score",
-      "v": 48
+      "k": "margin",
+      "v": 5
      }
     }
    ],
-   "unlock": [],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "bowl",
+     "text": "A find for your cloth",
+     "name": "Bowl"
+    }
+   ],
    "easier": {
     "aiLevel": "easy",
-    "twist": null,
+    "twist": {
+     "id": "purse",
+     "goods": {
+      "compass": 3
+     },
+     "text": "Everybody starts with 3 more compasses. That is one ruin, if you can pay the trip."
+    },
     "maxStars": 2,
     "text": "The rivals play a little gentler."
    }
@@ -255,46 +270,47 @@
   {
    "id": "c3",
    "act": 1,
-   "title": "The Captain's Cove",
-   "boss": true,
-   "intro": [
-    {
-     "who": "pell",
-     "text": "Captain Quell landed at dawn. Her crew woke two guardians already."
-    },
-    {
-     "who": "quell",
-     "text": "The coast is mine, little digger. Keep out of my coves."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "Quell sails off. The coast is ours."
-    }
-   ],
+   "title": "Something Woke Up",
+   "boss": false,
+   "stop": {
+    "line": "Two ruins stand open, and somebody sits in each.",
+    "new": "Guardians. Dig beside one and pay its price: 5 points and a gift. Walk off and you take a Dread card.",
+    "after": "It only wanted Tamsin's lunch."
+   },
    "opponent": {
-    "name": "Captain Ines Quell",
-    "emoji": "⚓",
-    "cast": "quell",
-    "personality": "A brash captain who buys everything shiny.",
-    "aiLevel": "easy",
-    "aiStyle": "greedy",
-    "taunt": "My crew owns this coast!",
-    "praise": "Fair winds. You earned the cove."
+    "name": "Tamsin Reed",
+    "cast": "tamsin",
+    "personality": "Grabs whatever shines first.",
+    "aiLevel": "normal"
    },
    "setup": {
-    "players": 2
+    "rounds": 4,
+    "rivals": [
+     {
+      "name": "Tamsin Reed",
+      "style": "explore"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j8",
+     "medium": "j25",
+     "hard": "j39"
+    }
    },
    "twist": {
     "id": "woken",
     "param": 2,
-    "text": "Boss rule: two guardians start awake."
+    "text": "Guardians. Dig beside one and pay its price: 5 points and a gift. Walk off and you take a Dread card."
    },
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win against Captain Quell."
+    "text": "Win, and beat a guardian. 4 rounds.",
+    "test": {
+     "k": "guards",
+     "v": 1
+    }
    },
    "hints": true,
    "stars": [
@@ -305,161 +321,7 @@
      }
     },
     {
-     "text": "Overcome a guardian",
-     "test": {
-      "k": "guards",
-      "v": 1
-     }
-    },
-    {
-     "text": "Score 50 or more",
-     "test": {
-      "k": "score",
-      "v": 50
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "maxStars": 2,
-    "text": "No guardians wait at the start."
-   },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "quell",
-     "text": "Captain Quell's portrait"
-    }
-   ]
-  },
-  {
-   "id": "c4",
-   "act": 2,
-   "title": "The Scholar's Wager",
-   "boss": false,
-   "intro": [
-    {
-     "who": "okoro",
-     "text": "Ruins are a library, not a quarry. I bet my notes on research."
-    },
-    {
-     "who": "pell",
-     "text": "Beat him at his own game: climb the track."
-    }
-   ],
-   "outro": [
-    {
-     "who": "okoro",
-     "text": "Remarkable. You out-read me."
-    }
-   ],
-   "opponent": {
-    "name": "Dr Okoro Bell",
-    "emoji": "📚",
-    "cast": "okoro",
-    "personality": "Methodical, climbs the research track.",
-    "aiLevel": "normal",
-    "aiStyle": "scholar",
-    "praise": "Your notes beat my library. I shall have to read faster.",
-    "taunt": "Theory wins, explorer. Study the track and come back."
-   },
-   "setup": {
-    "players": 2
-   },
-   "twist": null,
-   "goal": {
-    "type": "score",
-    "value": 50,
-    "text": "Win with 50 points or more."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win with 50+",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Research worth 10+",
-     "test": {
-      "k": "research",
-      "v": 10
-     }
-    },
-    {
-     "text": "Score 60 or more",
-     "test": {
-      "k": "score",
-      "v": 60
-     }
-    }
-   ],
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "okoro",
-     "text": "Dr Bell's portrait"
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "maxStars": 2,
-    "text": "The rivals play a little gentler."
-   }
-  },
-  {
-   "id": "c5",
-   "act": 2,
-   "title": "Three Camps",
-   "boss": false,
-   "intro": [
-    {
-     "who": "pell",
-     "text": "The deep green is crowded. Okoro and Mira both want these ruins."
-    },
-    {
-     "who": "mira",
-     "text": "Three maps, one jungle. Try to keep up."
-    }
-   ],
-   "outro": [
-    {
-     "who": "mira",
-     "text": "Fine. Your map was better."
-    }
-   ],
-   "opponent": {
-    "name": "Mira Holt",
-    "emoji": "🗺️",
-    "cast": "mira",
-    "personality": "Sharp cartographer, digs far and fast.",
-    "aiLevel": "normal",
-    "aiStyle": "explorer",
-    "praise": "Three camps and you held them all. Well played.",
-    "taunt": "I was in every camp before you. Pack faster."
-   },
-   "setup": {
-    "players": 3
-   },
-   "twist": null,
-   "goal": {
-    "type": "win",
-    "value": null,
-    "text": "Win against two rivals."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Overcome 2 guardians",
+     "text": "Beat 2 guardians",
      "test": {
       "k": "guards",
       "v": 2
@@ -475,63 +337,71 @@
    ],
    "unlock": [
     {
-     "type": "portrait",
-     "id": "mira",
-     "text": "Mira's portrait"
+     "type": "relic",
+     "id": "napkin",
+     "text": "A find for your cloth",
+     "name": "Napkin ring"
     }
    ],
    "easier": {
     "aiLevel": "easy",
-    "twist": null,
+    "twist": {
+     "id": "woken",
+     "param": 2,
+     "text": "Guardians. Dig beside one and pay its price: 5 points and a gift. Walk off and you take a Dread card."
+    },
     "maxStars": 2,
     "text": "The rivals play a little gentler."
    }
   },
   {
-   "id": "c6",
-   "act": 2,
-   "title": "Storm Season",
+   "id": "c4",
+   "act": 1,
+   "title": "Market Day",
    "boss": false,
-   "intro": [
-    {
-     "who": "pell",
-     "text": "Storms ground planes. A Plane now costs 3 coins."
-    },
-    {
-     "who": "mira",
-     "text": "Boots and boats, then. My favourite."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "You walked through a hurricane."
-    }
-   ],
+   "stop": {
+    "line": "Fresh crates at the stall. Okoro is already in the queue.",
+    "new": "Everybody starts with 3 more coins. Items come to your hand in later rounds, artifacts work at once.",
+    "after": "The cup has company: a spoon."
+   },
    "opponent": {
-    "name": "Mira Holt",
-    "emoji": "🗺️",
-    "cast": "mira",
-    "personality": "Never wastes a step.",
-    "aiLevel": "normal",
-    "aiStyle": "explorer",
-    "praise": "You walked through the storm like it was drizzle.",
-    "taunt": "The storm sent you home early. I stayed out."
+    "name": "Dr Okoro Bell",
+    "cast": "okoro",
+    "personality": "Certain of everything.",
+    "aiLevel": "normal"
    },
    "setup": {
-    "players": 2
+    "rounds": 4,
+    "rivals": [
+     {
+      "name": "Dr Okoro Bell",
+      "style": "cards"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j21",
+     "medium": "j29",
+     "hard": "j44"
+    }
    },
    "twist": {
-    "id": "storm",
-    "param": 1,
-    "text": "Storm: a plane costs 3 coins."
+    "id": "purse",
+    "goods": {
+     "coin": 3
+    },
+    "text": "Everybody starts with 3 more coins. Items come to your hand in later rounds, artifacts work at once."
    },
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win while the storm lasts."
+    "text": "Win, and buy 2 cards. 4 rounds.",
+    "test": {
+     "k": "bought",
+     "v": 2
+    }
    },
-   "hints": false,
+   "hints": true,
    "stars": [
     {
      "text": "Win",
@@ -540,10 +410,186 @@
      }
     },
     {
-     "text": "Score 58 or more",
+     "text": "Own 4 bought cards",
      "test": {
-      "k": "score",
-      "v": 58
+      "k": "bought",
+      "v": 4
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "v": 5
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "spoon",
+     "text": "A find for your cloth",
+     "name": "Spoon"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "purse",
+     "goods": {
+      "coin": 3
+     },
+     "text": "Everybody starts with 3 more coins. Items come to your hand in later rounds, artifacts work at once."
+    },
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c5",
+   "act": 1,
+   "title": "Write It Down",
+   "boss": false,
+   "stop": {
+    "line": "A notebook with nothing in it is only heavy. Follow your own magnifier up and write.",
+    "new": "Everybody starts with a jewel. The notebook climbs behind the magnifier, and steps 1 and 2 hire helpers.",
+    "after": "The helpers eat well. Who taught them to cook?"
+   },
+   "opponent": {
+    "name": "Dr Okoro Bell",
+    "cast": "okoro",
+    "personality": "Certain of everything.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "rivals": [
+     {
+      "name": "Dr Okoro Bell",
+      "style": "research"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j23",
+     "medium": "j34",
+     "hard": "j44"
+    }
+   },
+   "twist": {
+    "id": "purse",
+    "goods": {
+     "jewel": 1
+    },
+    "text": "Everybody starts with a jewel. The notebook climbs behind the magnifier, and steps 1 and 2 hire helpers."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win, and hire a helper. From now on: 5 rounds.",
+    "test": {
+     "k": "helpers",
+     "v": 1
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Hire 2 helpers",
+     "test": {
+      "k": "helpers",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "v": 5
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "salt",
+     "text": "A find for your cloth",
+     "name": "Salt pot"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "purse",
+     "goods": {
+      "jewel": 1
+     },
+     "text": "Everybody starts with a jewel. The notebook climbs behind the magnifier, and steps 1 and 2 hire helpers."
+    },
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c6",
+   "act": 1,
+   "title": "The Captain's Cove",
+   "boss": true,
+   "stop": {
+    "line": "The Captain and her crew own every landing strip on this coast. She says.",
+    "new": "The Captain's toll: a Plane costs 3 coins instead of 2. She has to pay it too.",
+    "after": "The Captain lets you pass, and the lamp comes on."
+   },
+   "opponent": {
+    "name": "Captain Ines Quell",
+    "cast": "quell",
+    "personality": "Loud, brave, alone.",
+    "aiLevel": "normal",
+    "taunt": "Not yet.",
+    "praise": "Well played."
+   },
+   "setup": {
+    "rivals": [
+     {
+      "name": "Captain Ines Quell",
+      "style": "explore"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j26",
+     "medium": "j40",
+     "hard": "j47"
+    }
+   },
+   "twist": {
+    "id": "storm",
+    "param": 1,
+    "text": "The Captain's toll: a Plane costs 3 coins instead of 2. She has to pay it too."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Captain Quell."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 2 guardians",
+     "test": {
+      "k": "guards",
+      "v": 2
      }
     },
     {
@@ -554,138 +600,65 @@
      }
     }
    ],
-   "unlock": [],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "ladle",
+     "text": "A find for your cloth",
+     "name": "Soup ladle"
+    }
+   ],
    "easier": {
     "aiLevel": "easy",
-    "twist": null,
+    "twist": {
+     "id": "storm",
+     "param": 1,
+     "text": "The Captain's toll: a Plane costs 3 coins instead of 2. She has to pay it too."
+    },
     "maxStars": 2,
-    "text": "The rivals play a little gentler and the special rule is off."
+    "text": "The rivals play a little gentler."
    }
   },
   {
    "id": "c7",
    "act": 2,
-   "title": "The Sallow Twins",
-   "boss": true,
-   "intro": [
-    {
-     "who": "sallow",
-     "text": "Two of us, one of you. And our pockets are full."
-    },
-    {
-     "who": "pell",
-     "text": "Smugglers with a head start. Outdig them."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "The twins slink back to their boat."
-    }
-   ],
-   "opponent": {
-    "name": "The Sallow Twins",
-    "emoji": "🐍",
-    "cast": "sallow",
-    "personality": "Smugglers who buy up the market.",
-    "aiLevel": "normal",
-    "aiStyle": "greedy",
-    "taunt": "Two heads beat one!",
-    "praise": "Hm. We'll find easier marks."
-   },
-   "setup": {
-    "players": 3
-   },
-   "twist": {
-    "id": "rich",
-    "param": 2,
-    "text": "Boss rule: each twin starts with 2 extra coins and compasses."
-   },
-   "goal": {
-    "type": "win",
-    "value": null,
-    "text": "Beat both twins."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Score 58 or more",
-     "test": {
-      "k": "score",
-      "v": 58
-     }
-    },
-    {
-     "text": "Set an idol and keep 2",
-     "test": {
-      "k": "idols",
-      "v": 2
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "twist": null,
-    "maxStars": 2,
-    "text": "The twins play gently and start with nothing extra."
-   },
-   "unlock": [
-    {
-     "type": "portrait",
-     "id": "sallow",
-     "text": "The twins' portrait"
-    }
-   ]
-  },
-  {
-   "id": "c8",
-   "act": 3,
-   "title": "Race the Rains",
+   "title": "Three Camps",
    "boss": false,
-   "intro": [
-    {
-     "who": "pell",
-     "text": "The rains come early in the highlands. Four rounds, no more."
-    },
-    {
-     "who": "mira",
-     "text": "Then every move counts."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "Done before the first drop."
-    }
-   ],
+   "stop": {
+    "line": "Mira wants the maps, Okoro wants the stones, and all of you want the same camp.",
+    "new": "Two rivals. Two of the camps have a second place: it costs two Boots.",
+    "after": "Three fires in the jungle, and one smell of soup."
+   },
    "opponent": {
     "name": "Mira Holt",
-    "emoji": "🗺️",
     "cast": "mira",
-    "personality": "At her best: fast and precise.",
-    "aiLevel": "hard",
-    "aiStyle": "explorer",
-    "praise": "You beat the rains. The highlands are open to you.",
-    "taunt": "The rains caught you. They always catch the slow."
+    "personality": "Never wrong. The island is.",
+    "aiLevel": "normal"
    },
    "setup": {
-    "players": 2
+    "players": 3,
+    "rivals": [
+     {
+      "name": "Mira Holt",
+      "style": "cards"
+     },
+     {
+      "name": "Dr Okoro Bell",
+      "style": "explore"
+     }
+    ],
+    "n": 3,
+    "skills": {
+     "easy": "j21",
+     "medium": "j28",
+     "hard": "j37"
+    }
    },
-   "twist": {
-    "id": "short",
-    "param": 4,
-    "text": "The expedition lasts only 4 rounds."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Win in 4 rounds."
+    "text": "Have more points than both rivals."
    },
    "hints": false,
    "stars": [
@@ -696,10 +669,10 @@
      }
     },
     {
-     "text": "Score 42 or more",
+     "text": "Reach step 6 of the climb",
      "test": {
-      "k": "score",
-      "v": 42
+      "k": "glass",
+      "v": 6
      }
     },
     {
@@ -710,58 +683,57 @@
      }
     }
    ],
-   "unlock": [],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "plate",
+     "text": "A find for your cloth",
+     "name": "Plate"
+    }
+   ],
    "easier": {
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "twist": null,
     "maxStars": 2,
-    "text": "The rivals play a little gentler and the special rule is off."
+    "text": "The rivals play a little gentler."
    }
   },
   {
-   "id": "c9",
-   "act": 3,
-   "title": "The Old Warden",
+   "id": "c8",
+   "act": 2,
+   "title": "Storm Season",
    "boss": false,
-   "intro": [
-    {
-     "who": "warden",
-     "text": "..."
-    },
-    {
-     "who": "pell",
-     "text": "Vane's crew is racing through the ruins. Outscore them alone."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "The Warden lets you pass. The temple is near."
-    }
-   ],
+   "stop": {
+    "line": "The sky is black by noon. Nobody will be out here for a fifth round.",
+    "new": "The storm takes a round away: only 4.",
+    "after": "A guardian comes in out of the rain, and it wears a collar."
+   },
    "opponent": {
-    "name": "The Old Warden",
-    "emoji": "🗿",
-    "cast": "warden",
-    "personality": "An ancient stone guardian watches a rival crew.",
-    "aiLevel": "hard",
-    "aiStyle": "rival",
-    "praise": "The Warden bows. The path to the temple is yours.",
-    "taunt": "The Warden keeps his secrets. Prove you deserve them."
+    "name": "Tamsin Reed",
+    "cast": "tamsin",
+    "personality": "Grabs whatever shines first.",
+    "aiLevel": "normal"
    },
    "setup": {
-    "players": 1,
-    "solo": true
+    "rounds": 4,
+    "rivals": [
+     {
+      "name": "Tamsin Reed",
+      "style": "cards"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j32",
+     "medium": "j44",
+     "hard": "j67"
+    }
    },
-   "twist": {
-    "id": "shrewd",
-    "param": 1,
-    "text": "Vane's crew starts 3 points ahead."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat the rival expedition alone."
+    "text": "Have more points than Tamsin after 4 rounds."
    },
    "hints": false,
    "stars": [
@@ -772,81 +744,235 @@
      }
     },
     {
-     "text": "Overcome 2 guardians",
+     "text": "Discover 2 ruins",
+     "test": {
+      "k": "found",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "v": 8
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "jug",
+     "text": "A find for your cloth",
+     "name": "Milk jug"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c9",
+   "act": 2,
+   "title": "The Sallow Twins",
+   "boss": true,
+   "stop": {
+    "line": "The twins have hunted guardians for years. They have set traps all over the forest, and forgotten where.",
+    "new": "Everybody starts with 2 more Dread cards. Each still pays for one Boot.",
+    "after": "The twins have never caught a thing."
+   },
+   "opponent": {
+    "name": "The Sallow Twins",
+    "cast": "sallow",
+    "personality": "Hunters who never caught one.",
+    "aiLevel": "normal",
+    "taunt": "Not yet.",
+    "praise": "Well played."
+   },
+   "setup": {
+    "players": 3,
+    "rivals": [
+     {
+      "name": "Sal Sallow",
+      "style": "explore"
+     },
+     {
+      "name": "Lowe Sallow",
+      "style": "explore"
+     }
+    ],
+    "n": 3,
+    "skills": {
+     "easy": "j22",
+     "medium": "j29",
+     "hard": "j42"
+    }
+   },
+   "twist": {
+    "id": "dread",
+    "param": 2,
+    "text": "Everybody starts with 2 more Dread cards. Each still pays for one Boot."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than both twins."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 2 guardians",
      "test": {
       "k": "guards",
       "v": 2
      }
     },
     {
-     "text": "Score 55 or more",
+     "text": "Win by 8 or more",
      "test": {
-      "k": "score",
-      "v": 55
+      "k": "margin",
+      "v": 8
      }
     }
    ],
    "unlock": [
     {
-     "type": "portrait",
-     "id": "warden",
-     "text": "The Warden's portrait"
+     "type": "relic",
+     "id": "fork",
+     "text": "A find for your cloth",
+     "name": "Fork"
     }
    ],
    "easier": {
-    "aiLevel": "normal",
-    "twist": null,
+    "aiLevel": "easy",
+    "twist": {
+     "id": "dread",
+     "param": 2,
+     "text": "Everybody starts with 2 more Dread cards. Each still pays for one Boot."
+    },
     "maxStars": 2,
-    "text": "The rivals play a little gentler and the special rule is off."
+    "text": "The rivals play a little gentler."
    }
   },
   {
    "id": "c10",
    "act": 3,
-   "title": "Vane's Gambit",
-   "boss": true,
-   "intro": [
-    {
-     "who": "vane",
-     "text": "You reached my temple? Charming. My scholars climbed it weeks ago."
-    },
-    {
-     "who": "pell",
-     "text": "He starts high on the track. Beat him anyway."
-    }
-   ],
-   "outro": [
-    {
-     "who": "pell",
-     "text": "The vines part. Vinegrave's temple is yours."
-    },
-    {
-     "who": "tamsin",
-     "text": "You did it! Can I carry the idols?"
-    }
-   ],
+   "title": "The Far Shore",
+   "boss": false,
+   "stop": {
+    "line": "The Captain rows you to the other side. She rows alone.",
+    "new": "Another shore, other bridges. An idol pays for step 4, where a lost explorer joins you.",
+    "after": "The lost explorer was never lost. Just full."
+   },
    "opponent": {
-    "name": "Dr Aurel Vane",
-    "emoji": "🎩",
-    "cast": "vane",
-    "personality": "A ruthless collector with a head start.",
-    "aiLevel": "hard",
-    "aiStyle": "scholar",
-    "taunt": "The temple belongs to the highest bidder.",
-    "praise": "Impossible... Take it, then."
+    "name": "Captain Ines Quell",
+    "cast": "quell",
+    "personality": "Loud, brave, alone.",
+    "aiLevel": "normal"
    },
    "setup": {
-    "players": 3
+    "side": 2,
+    "rivals": [
+     {
+      "name": "Captain Ines Quell",
+      "style": "research"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j42",
+     "medium": "j49",
+     "hard": "j78"
+    }
    },
-   "twist": {
-    "id": "head",
-    "param": 3,
-    "text": "Boss rule: Vane and Mira start on research row 3."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
-    "text": "Beat Dr Vane to the temple."
+    "text": "Have more points than Captain Quell."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Reach step 4 of the climb",
+     "test": {
+      "k": "glass",
+      "v": 4
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "v": 8
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "teapot",
+     "text": "A find for your cloth",
+     "name": "Teapot"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c11",
+   "act": 3,
+   "title": "Night Shift",
+   "boss": false,
+   "stop": {
+    "line": "A big boat, bright lights, a brass band: Dr Vane has arrived. Nobody on the shore can sleep.",
+    "new": "The night shift: one round more, 6 in all.",
+    "after": "There is wet paint on the signpost."
+   },
+   "opponent": {
+    "name": "Vane's clerk",
+    "cast": "clerk",
+    "personality": "Works by the clock.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "rounds": 6,
+    "rivals": [
+     {
+      "name": "Vane's clerk",
+      "style": "mixed"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j41",
+     "medium": "j47",
+     "hard": "j59"
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Vane's clerk after 6 rounds."
    },
    "hints": false,
    "stars": [
@@ -864,31 +990,365 @@
      }
     },
     {
-     "text": "Score 62 or more",
+     "text": "Win by 8 or more",
      "test": {
-      "k": "score",
-      "v": 62
+      "k": "margin",
+      "v": 8
      }
     }
    ],
-   "easier": {
-    "aiLevel": "normal",
-    "twist": null,
-    "maxStars": 2,
-    "text": "Vane plays normal and starts at the bottom."
-   },
    "unlock": [
     {
-     "type": "portrait",
-     "id": "vane",
-     "text": "Dr Vane's portrait"
+     "type": "relic",
+     "id": "sieve",
+     "text": "A find for your cloth",
+     "name": "Sieve"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c12",
+   "act": 3,
+   "title": "The Guide",
+   "boss": true,
+   "stop": {
+    "line": "Pell stands in the middle of the path, with a paint pot.",
+    "new": "Coins hire no Planes today, for nobody. Plan your trips with cards.",
+    "after": "Pell tells you about Juno."
+   },
+   "opponent": {
+    "name": "Pell Ardent",
+    "cast": "pell",
+    "personality": "Knows every path but one.",
+    "aiLevel": "normal",
+    "taunt": "Not yet.",
+    "praise": "Well played."
+   },
+   "setup": {
+    "rivals": [
+     {
+      "name": "Pell Ardent",
+      "style": "research"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j43",
+     "medium": "j49",
+     "hard": "j72"
+    }
+   },
+   "twist": {
+    "id": "noplane",
+    "text": "Coins hire no Planes today, for nobody. Plan your trips with cards."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Pell."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
     },
     {
-     "type": "title",
-     "id": "temple-finder",
-     "text": "Title: Temple Finder"
+     "text": "Reach step 6 of the climb",
+     "test": {
+      "k": "glass",
+      "v": 6
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "v": 8
+     }
     }
-   ]
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "butter",
+     "text": "A find for your cloth",
+     "name": "Butter dish"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "noplane",
+     "text": "Coins hire no Planes today, for nobody. Plan your trips with cards."
+    },
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c13",
+   "act": 4,
+   "title": "Everybody Uphill",
+   "boss": false,
+   "stop": {
+    "line": "It is nearly seven, and every guardian on the island is walking the same way.",
+    "new": "Four ruins are open from the start, and a guardian sits in each.",
+    "after": "They are not hunting. They are hungry."
+   },
+   "opponent": {
+    "name": "Mira Holt",
+    "cast": "mira",
+    "personality": "Never wrong. The island is.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 3,
+    "rivals": [
+     {
+      "name": "Mira Holt",
+      "style": "explore"
+     },
+     {
+      "name": "Captain Ines Quell",
+      "style": "cards"
+     }
+    ],
+    "n": 3,
+    "skills": {
+     "easy": "j34",
+     "medium": "j40",
+     "hard": "j50"
+    }
+   },
+   "twist": {
+    "id": "woken",
+    "param": 4,
+    "text": "Four ruins are open from the start, and a guardian sits in each."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than both rivals."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 3 guardians",
+     "test": {
+      "k": "guards",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "v": 5
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "pepper",
+     "text": "A find for your cloth",
+     "name": "Pepper pot"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "woken",
+     "param": 4,
+     "text": "Four ruins are open from the start, and a guardian sits in each."
+    },
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c14",
+   "act": 4,
+   "title": "The Old Warden",
+   "boss": false,
+   "stop": {
+    "line": "A stone face at the last gate. It has let nobody by in forty years, because nobody came.",
+    "new": "Everybody starts with an idol. Keep it for 3 points, or put it in a shrine for a gift.",
+    "after": "The gate opens. It smells of onions."
+   },
+   "opponent": {
+    "name": "The Old Warden",
+    "cast": "warden",
+    "personality": "Patient as stone.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "rivals": [
+     {
+      "name": "The Old Warden",
+      "style": "mixed"
+     }
+    ],
+    "n": 2,
+    "skills": {
+     "easy": "j50",
+     "medium": "j58",
+     "hard": "j85"
+    }
+   },
+   "twist": {
+    "id": "idols",
+    "text": "Everybody starts with an idol. Keep it for 3 points, or put it in a shrine for a gift."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than the Old Warden."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Fill 2 shrines",
+     "test": {
+      "k": "shrines",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "v": 8
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "lid",
+     "text": "A find for your cloth",
+     "name": "Lid of a pot"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "idols",
+     "text": "Everybody starts with an idol. Keep it for 3 points, or put it in a shrine for a gift."
+    },
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
+  },
+  {
+   "id": "c15",
+   "act": 4,
+   "title": "The Lamp",
+   "boss": true,
+   "stop": {
+    "line": "Dr Vane wants to buy the lamp and switch it off. The race to the door is on.",
+    "new": "The lower path is closed: every magnifier starts on step 2. The first in the temple gets 23.",
+    "after": "You knock. Somebody says: it is open."
+   },
+   "opponent": {
+    "name": "Dr Aurel Vane",
+    "cast": "vane",
+    "personality": "Sells light by the hour.",
+    "aiLevel": "normal",
+    "taunt": "Not yet.",
+    "praise": "Well played."
+   },
+   "setup": {
+    "players": 3,
+    "rivals": [
+     {
+      "name": "Dr Aurel Vane",
+      "style": "research"
+     },
+     {
+      "name": "Vane's clerk",
+      "style": "cards"
+     }
+    ],
+    "n": 3,
+    "skills": {
+     "easy": "j36",
+     "medium": "j41",
+     "hard": "j62"
+    }
+   },
+   "twist": {
+    "id": "head",
+    "param": 2,
+    "text": "The lower path is closed: every magnifier starts on step 2. The first in the temple gets 23."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Have more points than Vane and the clerk."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Be first in the temple",
+     "test": {
+      "k": "first",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win by 8 or more",
+     "test": {
+      "k": "margin",
+      "v": 8
+     }
+    }
+   ],
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "pot",
+     "text": "A find for your cloth",
+     "name": "Soup pot"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "head",
+     "param": 2,
+     "text": "The lower path is closed: every magnifier starts on step 2. The first in the temple gets 23."
+    },
+    "maxStars": 2,
+    "text": "The rivals play a little gentler."
+   }
   }
  ]
 }

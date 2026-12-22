@@ -1,0 +1,93 @@
+Stitchwise stops: 40 games per cell, seed-fixed. plain = {n:9,g:.08,r:0,l:.3}; hint = 'hard'. Rival = aiSkill(k, style).
+stop  name                    level    k   plain%  hint%  goal1%  goal2%  moves
+   1  The Sewing Room         Easy     20    50.0   80.0   100.0    35.0    39.7
+   1  The Sewing Room         Medium   45    70.0   92.5   100.0    32.5    39.0
+   1  The Sewing Room         Hard     70    50.0   57.5   100.0    35.0    39.5
+   2  The Button Tin          Easy     20    57.5   80.0   100.0   100.0    38.9
+   2  The Button Tin          Medium   45    55.0   70.0   100.0   100.0    38.4
+   2  The Button Tin          Hard     70    50.0   67.5   100.0   100.0    38.5
+   3  The Washing Line        Easy     20    67.5   85.0    97.5    52.5    39.8
+   3  The Washing Line        Medium   45    57.5   75.0    95.0    42.5    39.9
+   3  The Washing Line        Hard     70    30.0   55.0   100.0    20.0    39.4
+   4  The Old Mill            Easy     20    65.0   72.5   100.0   100.0    38.9
+   4  The Old Mill            Medium   45    40.0   72.5   100.0   100.0    38.8
+   4  The Old Mill            Hard     70    35.0   75.0   100.0   100.0    39.0
+   5  The Cake Stain          Easy     20    50.0   70.0   100.0    82.5    39.9
+   5  The Cake Stain          Medium   45    45.0   75.0    97.5    67.5    38.9
+   5  The Cake Stain          Hard     70    50.0   55.0   100.0    90.0    39.8
+   6  The Village Green       Easy     20    60.0   65.0   100.0    35.0    38.9
+   6  The Village Green       Medium   45    52.5   82.5   100.0    35.0    39.4
+   6  The Village Green       Hard     70    40.0   50.0   100.0    37.5    39.1
+   7  The Fair Gate           Easy     20    75.0   77.5   100.0    52.5    39.5
+   7  The Fair Gate           Medium   45    60.0   65.0    97.5    40.0    40.5
+   7  The Fair Gate           Hard     70    32.5   57.5   100.0    17.5    40.4
+   8  The Corner Contest      Easy     20    50.0   67.5    72.5    75.0    39.9
+   8  The Corner Contest      Medium   45    40.0   72.5    70.0    67.5    39.8
+   8  The Corner Contest      Hard     70    40.0   62.5    65.0    80.0    40.2
+   9  The Saddler's Tent      Easy     20    65.0   85.0    57.5    97.5    43.3
+   9  The Saddler's Tent      Medium   45    40.0   60.0    72.5    95.0    42.2
+   9  The Saddler's Tent      Hard     70    32.5   57.5    65.0    95.0    42.0
+  10  The Raffle              Easy     20    67.5   82.5    97.5    57.5    39.2
+  10  The Raffle              Medium   45    45.0   72.5    97.5    27.5    39.5
+  10  The Raffle              Hard     70    37.5   47.5    92.5    20.0    39.5
+  11  Rain at Noon            Easy     20    57.5   75.0   100.0    90.0    40.3
+  11  Rain at Noon            Medium   45    45.0   82.5   100.0    85.0    40.9
+  11  Rain at Noon            Hard     70    40.0   57.5   100.0    90.0    40.2
+  12  The Bargain Table       Easy     20    70.0   80.0    82.5    47.5    38.4
+  12  The Bargain Table       Medium   45    50.0   75.0    85.0    27.5    38.2
+  12  The Bargain Table       Hard     70    27.5   47.5    85.0    12.5    38.4
+  13  The Ferry               Easy     20    47.5   77.5    95.0     7.5    43.1
+  13  The Ferry               Medium   45    52.5   72.5    95.0    22.5    42.3
+  13  The Ferry               Hard     70    40.0   72.5    90.0    15.0    42.2
+  14  The Toll Bridge         Easy     20    67.5   77.5    92.5    47.5    43.0
+  14  The Toll Bridge         Medium   45    47.5   62.5    95.0    22.5    43.2
+  14  The Toll Bridge         Hard     70    47.5   80.0    97.5    20.0    42.4
+  15  The Inn                 Easy     20    67.5   82.5    90.0     5.0    40.6
+  15  The Inn                 Medium   45    65.0   75.0    92.5    17.5    40.8
+  15  The Inn                 Hard     70    40.0   62.5    90.0    12.5    40.3
+  16  The Windy Moor          Easy     20    60.0   77.5   100.0    77.5    39.4
+  16  The Windy Moor          Medium   45    42.5   77.5   100.0    77.5    39.7
+  16  The Windy Moor          Hard     70    20.0   50.0   100.0    80.0    39.1
+  17  The Shepherd's Hut      Easy     20    55.0   75.0    95.0    50.0    39.4
+  17  The Shepherd's Hut      Medium   45    37.5   85.0    85.0    40.0    39.1
+  17  The Shepherd's Hut      Hard     70    35.0   57.5    92.5    72.5    39.5
+  18  The County Fair         Easy     20    40.0   65.0    70.0    62.5    39.2
+  18  The County Fair         Medium   45    42.5   52.5    62.5    65.0    39.3
+  18  The County Fair         Hard     70    40.0   60.0    70.0    65.0    39.3
+  19  The City Gate           Easy     20    70.0   77.5   100.0    50.0    30.3
+  19  The City Gate           Medium   45    65.0   62.5    95.0    52.5    30.3
+  19  The City Gate           Hard     70    35.0   62.5   100.0    27.5    30.1
+  20  Tailor Street           Easy     20    70.0   85.0    97.5    85.0    39.8
+  20  Tailor Street           Medium   45    52.5   67.5    97.5    75.0    39.5
+  20  Tailor Street           Hard     70    45.0   60.0   100.0    62.5    39.3
+  21  The Night Market        Easy     20    57.5   82.5    45.0    92.5    40.5
+  21  The Night Market        Medium   45    47.5   77.5    37.5    92.5    40.7
+  21  The Night Market        Hard     70    37.5   60.0    35.0    92.5    40.2
+  22  The Round Tower         Easy     20    55.0   62.5    97.5     0.0    40.3
+  22  The Round Tower         Medium   45    35.0   72.5   100.0     7.5    40.3
+  22  The Round Tower         Hard     70    32.5   60.0    90.0     2.5    40.5
+  23  The Moth Cellar         Easy     20    72.5   77.5    97.5    55.0    39.6
+  23  The Moth Cellar         Medium   45    42.5   55.0    92.5    22.5    39.9
+  23  The Moth Cellar         Hard     70    30.0   57.5   100.0    17.5    39.8
+  24  The Grand Fair          Easy     20    52.5   67.5    42.5    70.0    39.5
+  24  The Grand Fair          Medium   45    55.0   60.0    42.5    80.0    39.1
+  24  The Grand Fair          Hard     70    25.0   40.0    25.0    70.0    39.8
+  25  The Palace Gate         Easy     20    60.0   70.0    92.5    85.0    41.0
+  25  The Palace Gate         Medium   45    50.0   75.0    97.5    90.0    41.0
+  25  The Palace Gate         Hard     70    52.5   65.0   100.0    97.5    41.3
+  26  The Rose Garden         Easy     20    57.5   77.5    55.0    87.5    40.0
+  26  The Rose Garden         Medium   45    47.5   62.5    52.5    85.0    40.0
+  26  The Rose Garden         Hard     70    40.0   55.0    35.0    90.0    39.9
+  27  The Linen Room          Easy     20    70.0   87.5    97.5    62.5    33.8
+  27  The Linen Room          Medium   45    47.5   70.0    95.0    32.5    33.5
+  27  The Linen Room          Hard     70    35.0   60.0    97.5    20.0    33.4
+  28  The Mending Hall        Easy     20    65.0   77.5    57.5    87.5    43.8
+  28  The Mending Hall        Medium   45    55.0   57.5    50.0    87.5    42.9
+  28  The Mending Hall        Hard     70    37.5   72.5    60.0    67.5    43.1
+  29  The Long Stairs         Easy     20    70.0   80.0    50.0    97.5    39.5
+  29  The Long Stairs         Medium   45    55.0   67.5    60.0    92.5    39.1
+  29  The Long Stairs         Hard     70    37.5   62.5    55.0    95.0    39.3
+  30  The Queen's Hall        Easy     20    62.5   82.5    55.0     7.5    39.6
+  30  The Queen's Hall        Medium   45    50.0   57.5    65.0    12.5    40.4
+  30  The Queen's Hall        Hard     70    40.0   52.5    65.0     5.0    39.4
+games stopped at the turn cap (counted as losses): 0

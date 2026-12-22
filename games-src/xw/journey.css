@@ -1,0 +1,4 @@
+/* the journey's colours: map and stage (journey.js, place.js) */
+.gxc.gxj-on{--gxj-head:#1b2744;--gxj-road:#33507a;--gxj-road-edge:#6f93bd;--gxj-walk:#ffc65c;--gxj-walk-edge:#a9691a;--gxj-ahead:#e6f0ff;--gxj-go:#a8441c;--gxj-next:#e0622f}
+.gxj-on .gxj-road .edge,.gxj-on .gxj-road .base{opacity:.72}
+.na-stage{--gxs-room:#1b2744;--gxs-sky:#16223f;--gxs-go:#a8441c;--gxs-paper:#fbf3e2;--gxs-ink:#241d1a}

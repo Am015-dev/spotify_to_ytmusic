@@ -19,6 +19,9 @@ const key = id => CARD_KEY[id];
 const cname = id => T[CARD_KEY[id]].name;
 const NIGIRI = { salmon: 2, squid: 3, egg: 1 };
 const ICONS = { roll1: 1, roll2: 2, roll3: 3 };
+// house rules: the printed values are the defaults; the texts are rewritten from the printed ones
+const DEF = { makiFirst: DATA.makiFirst, makiSecond: DATA.makiSecond, puddingMost: DATA.puddingMost, puddingFewest: DATA.puddingFewest, sun: NIGIRI.egg };
+const TX0 = {}; ['roll1', 'roll2', 'roll3', 'egg', 'pudding'].forEach(k => { TX0[k] = TYPES.find(t => t.id === k).text; });
 const CATS = ['maki', 'tempura', 'sashimi', 'dumpling', 'nigiri', 'wasabi'];
 const NAMES = ['Ann', 'Bo', 'Cy', 'Di', 'Ed'];
 
@@ -83,12 +86,26 @@ function roundScores(G) {
 }
 
 // ---------- setup ----------
+// House rules are global state: one table is played at a time, so setHouse rewrites the shared DATA and NIGIRI objects.
+function setHouse(house) {
+  const h = house || {}, r = Array.isArray(h.rolls) ? h.rolls : [];
+  const num = (v, d) => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : d;
+  const a = num(r[0], DEF.makiFirst), b = num(r[1], DEF.makiSecond), cu = num(h.custard, DEF.puddingMost);
+  const sun = Math.max(1, num(h.sun, DEF.sun));   // 0 would make the nigiri look like a non-nigiri (falsy test everywhere)
+  DATA.makiFirst = a; DATA.makiSecond = b; DATA.puddingMost = cu; DATA.puddingFewest = cu; NIGIRI.egg = sun;
+  for (const k of ['roll1', 'roll2', 'roll3']) T[k].text = TX0[k].replace(/scores \d+, second most scores \d+\./, 'scores ' + a + ', second most scores ' + b + '.');
+  T.egg.text = TX0.egg.replace(/Worth \d+ points?, or \d+ if/, 'Worth ' + sun + (sun === 1 ? ' point' : ' points') + ', or ' + 3 * sun + ' if');
+  T.pudding.text = TX0.pudding.replace(/score \d+, fewest lose \d+ /, 'score ' + cu + ', fewest lose ' + cu + ' ');
+}
 function newGame(o) {
+  KK.setHouse((o && o.house) || null);
   o = o || {};
   const dummy = !!o.dummy && (o.players | 0) === 2, np = dummy ? 3 : Math.max(2, Math.min(5, (o.players | 0) || 2));
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
-  const G = { v: 1, np, seed, rng: seed, round: 1, turn: 1, hand: DATA.handSize[np], phase: 'pick', deck: [], discard: [], players: [], hist: [], rs: [], log: [], logN: 0, events: [], evN: 0, used: {}, winner: -1, winners: [], winText: '', final: null };
-  if (o.alt) G.alt = 1;
+  const G = { v: 1, np, seed, rng: seed, round: 1, turn: 1, hand: DATA.handSize[np] - ((o.house && o.house.fewer) | 0), phase: 'pick', deck: [], discard: [], players: [], hist: [], rs: [], log: [], logN: 0, events: [], evN: 0, used: {}, winner: -1, winners: [], winText: '', final: null };
+  if (o.alt) G.alt = o.alt === 2 ? 2 : 1;
+  if (typeof o.skill === 'number' && Number.isFinite(o.skill)) G.skill = o.skill;   // computer strength -1..2, read by the AI
+  if (o.house) G.house = clone(o.house);
   if (dummy) { G.dummy = 1; G.pile = []; G.ctl = rnd(G, 2); }
   if (o.deals) { G.deals = clone(o.deals); G.len = Math.min(DATA.rounds, G.deals.length); }   // first game only: chosen dishes, one [hand per seat] per round
   for (let i = 0; i < np; i++) G.players.push({ seat: i, name: (o.names && o.names[i]) || NAMES[i], ai: (o.ai && o.ai[i]) || null, hand: [], table: [], pud: [], pick: null, picked: false, mem: [] });
@@ -112,7 +129,7 @@ function deal(G) {
 }
 
 // who gets my hand, and whose hand comes to me
-const dirOf = G => G.alt && G.round === 2 ? -1 : 1;
+const dirOf = G => G.alt === 2 || (G.alt && G.round === 2) ? -1 : 1;
 const nextSeat = (G, s) => G.dummy ? 1 - s : (s + dirOf(G) + G.np) % G.np;
 const prevSeat = (G, s) => G.dummy ? 1 - s : (s - dirOf(G) + G.np) % G.np;
 // the controller of the third table draws the top card of its pile
@@ -292,7 +309,7 @@ function checkInvariants(G) {
   return e;
 }
 
-Object.assign(KK, { nextSeat, prevSeat, dirOf, isCtl, newGame, moves, apply, pending, stripView, score, checkInvariants, clone, NCARDS, TYPES, HAND: DATA.handSize,
+Object.assign(KK, { nextSeat, prevSeat, dirOf, isCtl, setHouse, newGame, moves, apply, pending, stripView, score, checkInvariants, clone, NCARDS, TYPES, HAND: DATA.handSize,
   cardKey: key, cardName: cname, cardType: id => T[CARD_KEY[id]], makiPoints, puddingPoints, dumplingPts, roundScores, tableCounts, placeOrder: orderPick,
   _: { rnd, shuffle, resolve, endRound, hasChop, place, NIGIRI, ICONS, CATS, T } });
 if (typeof module === 'object' && module.exports) module.exports = KK;

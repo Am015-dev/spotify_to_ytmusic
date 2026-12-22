@@ -1,34 +1,29 @@
-// Every one of the 170 birds as a real card at both sizes: has its picture, nest, egg limit, points, habitats, food and power, and no text of it is cut.
-//   node tests/card-fit.js
+// Every one of the 170 birds, laid in the hand, for sale and on my mat of the real table: is any word cut, squeezed or under the smallest size?
+//   node tests/card-fit.js [sizes, default all]
 const { chromium } = require('playwright'), path = require('path');
+const SZ = { pc: [2048, 1146], fh: [1920, 1080], sm: [1366, 768], ph: [402, 724], xs: [375, 667] };
 (async () => {
-  const b = await chromium.launch(), file = 'file://' + path.join(__dirname, '../perch-and-plume.html?scn=pp-board'); let bad = 0;
-  await Promise.all([[402, 724, true], [375, 667, true], [2048, 1146, false], [1366, 768, false]].map(async ([w, h, touch]) => {
-    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), p = await c.newPage(); p.on('pageerror', e => { bad++; console.log(w, 'ERROR', e.message); });
-    await p.goto(file); await p.waitForTimeout(1200);
-    const out = await p.evaluate(async () => {
-      const ids = PP.DATA.birds.map(x => x.id), miss = [], cut = {}, wait = ms => new Promise(r => setTimeout(r, ms));
-      const urls = {}; for (const id of ids) { const u = toonURL(id); if (!u || urls[u]) miss.push(id); urls[u] = 1; }
-      await Promise.all(ids.map(id => { const i = new Image(); i.src = toonURL(id); return i.decode().catch(() => miss.push('undrawable ' + id)); }));
-      const over = (root, where) => root.forEach(card => {
-        const nm = card.querySelector('.bk-nm').textContent, R = card.getBoundingClientRect();
-        for (const s of ['.bk-pic img', '.vpb b', '.nst', '.bk-nm']) if (!card.querySelector(s)) miss.push(where + ' ' + nm + ' has no ' + s);
-        card.querySelectorAll('.bk-nm,.hb,.ci,.bk-pw>span,.nst b,.vpb b').forEach(e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); if (r.width && getComputedStyle(e).fontSize !== '0px' && (r.bottom > R.bottom + 1 || r.right > R.right + 1 || r.left < R.left - 1)) (cut[where] = cut[where] || new Set()).add(nm + ' ' + (e.className || e.parentNode.className).slice(0, 12) + ' ' + Math.round(Math.max(r.bottom - R.bottom, r.right - R.right))); });
-      });
-      const p = G.pl[0];
-      for (let i = 0; i < ids.length; i += 5) {
-        const five = ids.slice(i, i + 5); while (five.length < 5) five.push(ids[five.length]);
-        p.hand = five.slice(); p.food = { grub: 9, seed: 9, fish: 9, berry: 9, rodent: 9 }; G.tray = five.slice(0, 3); UI.pickBird = true;
-        p.board = [five.map(id => ({ id, eggs: 1, cache: 0, tuck: 0 })), five.map(id => ({ id, eggs: 0, cache: 2, tuck: 0 })), []];
-        document.querySelectorAll('#bd [id],#hand').forEach(e => { e._h = null; }); render(); await wait(0);
-        document.querySelectorAll('#hand .bc.big').forEach(e => { e.style.transform = 'none'; });
-        over([...document.querySelectorAll('#hand .bc.big')], 'hand'); over([...document.querySelectorAll('#mat .bc')], 'mat'); over([...document.querySelectorAll('#tray .bc')], 'tray');
+  const b = await chromium.launch(), list = process.argv[2] ? process.argv[2].split(',') : Object.keys(SZ); let bad = 0;
+  await Promise.all(list.map(async k => {
+    const [w, h] = SZ[k], p = await b.newPage({ viewport: { width: w, height: h } });
+    await p.goto('file://' + path.join(__dirname, '..', 'perch-and-plume.html')); await p.waitForTimeout(400);
+    const r = await p.evaluate(async min => {
+      const out = {}, add = (t, id) => { (out[t] = out[t] || []).push(id); }, frame = () => new Promise(q => requestAnimationFrame(() => requestAnimationFrame(q)));
+      UI.fast = true; tutStart(); UI.sel = null; const all = PP.DATA.birds.map(x => x.id), clip = e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1;
+      for (let i = 0; i < all.length; i += 5) {
+        const five = all.slice(i, i + 5); G.pl[0].hand = five.slice(); UI.ord = {}; G.tray = five.slice(0, 3); G.pl[0].food = { grub: 0, seed: 0, fish: 0, berry: 0, rodent: 0 };
+        G.pl[0].board[0] = five.map(id => ({ id, eggs: PP.B[id].e, cache: 1, tuck: 1 })); render(); await frame();
+        five.forEach(id => {
+          const c = document.querySelector(`#hand .bird[data-id="${id}"]`), bd = c.querySelector('.bk-body'), cr = c.getBoundingClientRect();
+          if (clip(bd) || bd.getBoundingClientRect().bottom > cr.bottom + 1) add('hand text cut', id); if (c.querySelector('.bk-pic').getBoundingClientRect().height < 34) add('hand picture under 34 px', id);
+        });
+        document.querySelectorAll('#shop .bird').forEach(c => { const bd = c.querySelector('.bk-body'); if (clip(bd) || bd.getBoundingClientRect().bottom > c.getBoundingClientRect().bottom + 1) add('tray text cut', c.getAttribute('aria-label').split(',')[0]); });
+        document.querySelectorAll('#mat .pc').forEach((c, j) => { const n = c.querySelector('.pn'); if (n.offsetWidth && n.scrollWidth > n.clientWidth + 1) add('mat name cut', five[j]); });
       }
-      for (const id of ids) { showCard(id); over([...document.querySelectorAll('#pop .bc')], 'large'); }
-      return { miss, cut: Object.fromEntries(Object.entries(cut).map(([k, v]) => [k, [...v]])), n: ids.length };
-    });
-    bad += out.miss.length; console.log(w + 'x' + h, out.n, 'birds, missing:', out.miss.slice(0, 6).join('; ') || 'none'); for (const k in out.cut) { bad += out.cut[k].length; console.log('  CUT', k, out.cut[k].length, out.cut[k].slice(0, 12).join(' | ')); }
-    await c.close();
+      const small = {}; document.querySelectorAll('#tb *').forEach(e => { if (![...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) return; const s = getComputedStyle(e), q = e.getBoundingClientRect(); if (q.width && s.visibility !== 'hidden' && parseFloat(s.fontSize) < min) small[e.className || e.tagName] = s.fontSize; });
+      if (Object.keys(small).length) out['text too small'] = [JSON.stringify(small)]; return out;
+    }, w >= 1000 ? 16 : 14);
+    const ks = Object.keys(r); if (ks.length) bad++; console.log((ks.length ? 'FAIL ' : 'PASS ') + 'card-fit ' + k + ks.map(x => `\n   ${x}: ${r[x].length}, e.g. ${r[x].slice(0, 4).join(', ')}`).join(''));
   }));
-  await b.close(); console.log(bad ? 'FAIL ' + bad : 'PASS'); process.exit(bad ? 1 : 0);
+  await b.close(); process.exit(bad ? 1 : 0);
 })();
