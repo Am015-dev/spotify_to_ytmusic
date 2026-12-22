@@ -387,3 +387,6 @@ Confirmed means taken from the rulebook (RB), the official FAQ of 11 July 2025, 
 12. **Challenge 1** when the wire is red: assume it counts as revealed.
 13. **The dial cannot go above 6, or above the starting segment.** Untested.
 14. **Several mission-level ambiguities**, listed in each mission's `gaps` field in `missions.json`.
+
+## 22 Dec 2026
+The rules page names the house rule of the four rounds, what story chapters may change, and that later add-ons are left out.

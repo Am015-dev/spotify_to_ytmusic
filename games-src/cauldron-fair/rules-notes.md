@@ -223,3 +223,6 @@ effects match what I remember of the box).
   (green set 3) may be declined when sliding would lose the ruby on the scoring space (otherwise the slide is always better and
   automatic). Ruby moss, Cinder Moth and the other automatic powers have no downside.
 * Bonus die: see guess 1 (unverified).
+
+## 22 Dec 2026
+The rules page now names what is not in (tube side, expansions) and the guessed sixth face of the bonus die.
