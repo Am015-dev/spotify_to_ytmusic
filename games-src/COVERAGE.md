@@ -16,7 +16,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Taverns and basilicas | 0 of 8 | 5 of 8 | 10 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Merchants and masons | 0 of 8 | 6 of 12 | 11 | 1 | 1 | 1 | incomplete |
 | rampart-and-vine | Crown and outlaw | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
-| rampart-and-vine | The Count's City | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
+| rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
 | rampart-and-vine | The wyrm and the lady | 0 of 7 | 0 of 13 | 0 | 0 | 20 | 0 | not started |
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
@@ -27,24 +27,24 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
-| rampart-and-vine | Tunnels (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Bridges, keeps and bazaars | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Spans, keeps and market auctions | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
 | rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
-| rampart-and-vine | The pestilence (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Jubilee festival | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
-| rampart-and-vine | The phantom | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | The shadow helper | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
 | rampart-and-vine | The schoolhouse | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
-| rampart-and-vine | Flying machines | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Gliders | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Royal messengers | 0 of 3 | 0 of 12 | 0 | 0 | 15 | 0 | not started |
 | rampart-and-vine | River crossings by ferry | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
-| rampart-and-vine | Gold mines | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
-| rampart-and-vine | Mage and witch | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
-| rampart-and-vine | Road robbers | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Buried silver-and-gold | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | The two spellcasters | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Toll thieves | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Field signs (second set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
-| rampart-and-vine | The besiegers | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Camped armies | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
 | rampart-and-vine | Hills, flocks and vineyards | 0 of 10 | 0 of 13 | 0 | 0 | 23 | 0 | not started |
 | rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
@@ -59,7 +59,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
 | rampart-and-vine | Peasant risings | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Gift cards | 0 of 2 | 0 of 5 | 0 | 0 | 6 | 1 | not started |
-| rampart-and-vine | Signposts | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Way markers | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -104,6 +104,18 @@ Things and rules: how many are in with the published number and function. A box 
 | meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
 | meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
 | meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| ochre-horizon | The base game | 16 of 23 | 37 of 41 | 4 | 6 | 1 | 0 | incomplete |
+| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| ochre-horizon | The sister planet | 0 of 7 | 0 of 8 | 0 | 0 | 15 | 0 | not started |
+| ochre-horizon | Head start | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | Moon outposts | 0 of 7 | 0 of 6 | 0 | 0 | 13 | 0 | not started |
+| ochre-horizon | The council | 0 of 11 | 0 of 13 | 0 | 0 | 24 | 0 | not started |
+| ochre-horizon | Head start, second helping | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
+| ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| ochre-horizon | The lone rival | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
@@ -127,6 +139,13 @@ Things and rules: how many are in with the published number and function. A box 
 | twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
 | twin-thrones | The Assembly | 0 of 40 | 0 of 29 | 0 | 0 | 68 | 1 | not started |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| wildhaven | The base game | 16 of 37 | 142 of 157 | 24 | 6 | 6 | 0 | incomplete |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | The base game | 10 of 15 | 32 of 47 | 0 | 2 | 18 | 0 | incomplete |
 | wildmark | Rare Visitors (small card pack) | 0 of 3 | 0 of 4 | 0 | 0 | 5 | 2 | not started |
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -422,7 +441,7 @@ Things and rules: how many are in with the published number and function. A box 
 | of these: tiles with a tavern by a road | 6 | 6 | part: no count test | BOOK |
 | of these: basilica towns | 2 | 2 | part: no count test | BOOK |
 | of these: the other 10 (special splits of towns, roads, fields) | 10 | 10 | part: no count test | BOOK |
-| Champion (large follower), one per colour | 6 | 6 | part: rule tested (R61); no count test | BOOK |
+| Champion, one per colour | 6 | 6 | part: rule tested (R61); no count test | BOOK |
 | Sixth player colour: 8 followers | 8 | 7 | part: engine seats 6 (R71); start screen offers at most 4 players | BOOK |
 | Sixth player abbot | 1 | 1 | part: as above; no test | BOOK |
 | 50/100 score tiles | 6 | 0 | ours: running number | BOOK |
@@ -447,8 +466,8 @@ Things and rules: how many are in with the published number and function. A box 
 | Grain symbols | 6 | 6 | part: no count test | BOOK |
 | Cloth symbols | 5 | 5 | part: no count test | BOOK |
 | Goods tokens | 20 | 20 | part: counted per player, supply never runs out; no count test | BOOK |
-| Mason (builder), one per colour | 6 | 6 | part: rule tested R65; no count test | BOOK |
-| Hog (pig), one per colour | 6 | 6 | part: rule tested R66; no count test | BOOK |
+| Mason, one per colour | 6 | 6 | part: rule tested R65; no count test | BOOK |
+| Hog, one per colour | 6 | 6 | part: rule tested R66; no count test | BOOK |
 | Cloth draw bag (in the single expansion box, not in compilations) | 1 | 0 | ours: the computer stack is the bag | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -479,24 +498,24 @@ Things and rules: how many are in with the published number and function. A box 
 | Finished town | adds: First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over | missing |  |
 | Finished road | adds: Same for the outlaw and the longest road | missing |  |
 | Final scoring | adds: Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road | missing |  |
-| With x2 | combination: No extra for a basilica or tavern; the count's city counts for the crown | missing |  |
+| With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | missing |  |
 | With x17 | combination: A keep is not a finished town for the crown | missing |  |
 
-### The Count's City (2004, off by default): not started
+### The walled capital (2004, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Big city tiles, 2x3 each (one city, 12 squares) | 2 | 0 | missing | BOOK |
 | First printing: separate small city tiles | 12 | 0 | missing | LIST |
-| Count figure | 1 | 0 | missing | BOOK |
+| Overseer figure | 1 | 0 | missing | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Start tile | replaces: The two city tiles start the map (flag side = with effects); tiles next to them match edges and grid | missing |  |
-| After scoring | adds: If your tile gave points to others and none to you, you may put 1 figure from supply into one of 4 quarters (keep, market, smithy, minster), then move the count to any quarter; once per turn | missing |  |
+| After scoring | adds: If your tile gave points to others and none to you, you may put 1 figure from supply into one of 4 quarters (keep, market, smithy, minster), then move the overseer to any quarter; once per turn | missing |  |
 | Scoring a finished feature | adds: Before it is scored, from your left round to you, each may move figures from the matching quarter onto it, even past the one-follower limit (keep: town; smithy: road; minster: monastery/shrine; market: none) | missing |  |
-| Quarter with the count | exception: Nobody may take figures out of it | missing |  |
-| Game end | adds: If the count is not in the market, players in turn move market figures one by one to fields as farmers | missing |  |
+| Quarter with the overseer | exception: Nobody may take figures out of it | missing |  |
+| Game end | adds: If the overseer is not in the market, players in turn move market figures one by one to fields as farmers | missing |  |
 | Fields | adds: The city counts as a finished town for the fields round it | missing |  |
 | Abbot | exception: May enter the minster only | missing |  |
 | With x2 / x11 / x41 | combination: Champion, cart (not market), reeve (keep only), showmaster may enter | missing |  |
@@ -535,7 +554,7 @@ Things and rules: how many are in with the published number and function. A box 
 |---|---|---|---|
 | Placing a follower | exception: Not on a volcano tile; the wyrm moves onto that tile instead | missing |  |
 | Turn | adds: A wyrm tile: after your figure, players in turn from you move the wyrm 1 orthogonal step, 6 steps in all, never back onto a tile visited in this move and never onto the sprite; it stops early if stuck | missing |  |
-| Followers stay until scoring | adds: Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the count's city | missing |  |
+| Followers stay until scoring | adds: Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the capital's city | missing |  |
 | Draw order | exception: Wyrm tiles drawn before the first volcano are set aside and shuffled back once the wyrm is in | missing |  |
 | Joined town | adds: A lady tile joined to an occupied town may send home 1 knight of your choice; then you place or move no figure this turn | missing |  |
 | Only the new tile takes a figure | exception: A magic gate lets the follower go onto any earlier tile, unoccupied and unfinished | missing |  |
@@ -599,7 +618,7 @@ Things and rules: how many are in with the published number and function. A box 
 |---|---|---|---|---|
 | Land tiles | 12 | 0 | missing | BOOK |
 | Abbey tiles | 6 | 0 | missing | BOOK |
-| Reeve (mayor) figures | 6 | 0 | missing | BOOK |
+| Reeve figures | 6 | 0 | missing | BOOK |
 | Cart figures | 6 | 0 | missing | BOOK |
 | Granary figures | 6 | 0 | missing | BOOK |
 
@@ -686,12 +705,12 @@ Things and rules: how many are in with the published number and function. A box 
 | Place a follower | adds: Or on a free crown space of the wheel | missing |  |
 | Crown spaces | adds: When the pig stops on a sector: single space 3; in a 2-space sector a lone follower 6, two followers 3 each; then they go home | missing |  |
 
-### Tunnels (magazine set) (2009, off by default): not started
+### Underpasses (magazine set) (2009, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Land tiles | 4 | 0 | missing | LIST |
-| Tunnel tokens, 6 colours | 12 | 0 | missing | LIST |
+| Underpass tokens, 6 colours | 12 | 0 | missing | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -699,7 +718,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Turn | adds: You may put a token on a free tunnel mouth anywhere, besides your follower | missing |  |
 | Road | exception: A road at a mouth is not finished; two tokens of one colour join two mouths into one road for everyone | missing |  |
 
-### Bridges, keeps and bazaars (2010, off by default): not started
+### Spans, keeps and market auctions (2010, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -737,7 +756,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
 | Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
 
-### The pestilence (magazine set) (2010, off by default): not started
+### The fever (magazine set) (2010, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -772,17 +791,17 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Place a follower | adds: On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither | missing |  |
-| With x5/x15 | combination: Figures may leave the count's city or a crown space; prisoners not | missing |  |
+| With x5/x15 | combination: Figures may leave the capital's city or a crown space; prisoners not | missing |  |
 
-### The phantom (2011, off by default): not started
+### The shadow helper (2011, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Phantom figures, 6 colours | 6 | 0 | missing | LIST |
+| Shadow figures, 6 colours | 6 | 0 | missing | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One figure per turn | adds: You may place the phantom as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse | missing |  |
+| One figure per turn | adds: You may place the shadow as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse | missing |  |
 | With x3/x7/x21 | combination: It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate | missing |  |
 
 ### The schoolhouse (2011, off by default): not started
@@ -799,7 +818,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Next scoring | adds: Teacher holder gets the same points as the next scoring (twice if it is theirs), then returns the teacher; all school roads finished: teacher stays | missing |  |
 | Combinations | exception: Made for base and x2 only | missing |  |
 
-### Flying machines (2012, off by default): not started
+### Gliders (2012, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -849,7 +868,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Turn order | replaces: Tile, figure, place ferry, move ferry, score | missing |  |
 | With x2/x3 | combination: Lake tiles of x2 are not ferry lakes; moving a ferry gives no double turn | missing |  |
 
-### Gold mines (2012, off by default): not started
+### Buried silver-and-gold (2012, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -864,7 +883,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Scoring | adds: Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first | missing |  |
 | Final scoring | adds: Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+) | missing |  |
 
-### Mage and witch (2012, off by default): not started
+### The two spellcasters (2012, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -879,7 +898,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Feature score | exception: Mage: +1 per tile; witch: half, rounded up (after tavern/basilica bonus); then that figure leaves | missing |  |
 | Final scoring | combination: Same; an unfinished tavern road with mage pays 1 per tile; no banners for the mage | missing |  |
 
-### Road robbers (2012, off by default): not started
+### Toll thieves (2012, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -933,7 +952,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Place a follower | adds: Or lay one building on the new tile | missing |  |
 | Scoring | adds: Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1 | missing |  |
 
-### The besiegers (2013, off by default): not started
+### Camped armies (2013, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -1156,7 +1175,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Cards: cash out | adds: Take back one of your followers and score 2 per follower on that feature | missing |  |
 | Cards: change of front and take two | adds: Effects are on the second page (German/English) | not public: sheet page not read in full |  |
 
-### Signposts (2021, off by default): not started
+### Way markers (2021, off by default): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -2402,7 +2421,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Pearls | 25 | 0 | missing | BOOK |
 | Point tokens (24 of 3, 32 of 1) | 56 | 0 | missing | BOOK |
 | River destination cards (6 citizens, 6 places; 4 in play) | 12 | 0 | missing | BOOK |
-| Shoal river spot | 1 | 0 | missing | BOOK |
+| Free river spot | 1 | 0 | missing | BOOK |
 | Keepsake cards | 12 | 0 | missing | BOOK |
 | Great work models | 4 | 0 | missing | BOOK |
 | New deck cards | 20 | 0 | missing | BOOK |
@@ -2457,7 +2476,7 @@ Things and rules: how many are in with the published number and function. A box 
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Setup | adds: river board beside the board; pearl supply on the shoal | missing |  |
+| Setup | adds: river board beside the board; pearl supply on the free spot | missing |  |
 | 4 basic events on the board | removes: covered by 4 great works: basic events are not used | missing |  |
 | No river | adds: set aside 2 random citizens and 2 places, shuffle the 4, one face down per river spot with 1 pearl on each; rest to the box | missing |  |
 | Deck | adds: 20 new cards shuffled in before dealing | missing |  |
@@ -2465,8 +2484,8 @@ Things and rules: how many are in with the published number and function. A box 
 | 4 special events at random | exception: at least 1 of them from this box | missing |  |
 | Each player has workers only | adds: plus a frog ambassador: river spots only, never a worker; returns at Prepare for Season | missing |  |
 | Visit a place | adds: river card needs your city to meet the spot requirement (e.g. 3 green cards); one frog per card; hidden cards may be visited | missing |  |
-| - | adds: first visit: take the pearl on the card, flip it, and use the card at once if you can | missing |  |
-| - | adds: shoal: shared; pay 2 any goods and discard 2 cards for 1 pearl | missing |  |
+| (no base rule) | adds: first visit: take the pearl on the card, flip it, and use the card at once if you can | missing |  |
+| (no base rule) | adds: free river spot: shared; pay 2 any goods and discard 2 cards for 1 pearl | missing |  |
 | A turn is worker, card or Prepare | adds: new action: play one keepsake for 1 pearl; no city space; at most one per turn; both may be played; none drawn later | missing |  |
 | A turn is worker, card or Prepare | adds: new action: place a worker on a great work: pay goods, pearls and cards; no card ability may help; worker returns next Prepare; a player may build several; each work only once | missing |  |
 | Scoring | adds: add great work points, keepsake end values and 2 pts per unused pearl | missing |  |
@@ -2630,10 +2649,10 @@ Things and rules: how many are in with the published number and function. A box 
 |---|---|---|---|
 | Setup | adds: mountain board under the lower half; 1 face-down weather card per season; 3 find decks; home tile per player; players+1 map tiles face up on area 1, same number face down on areas 2 and 3; travellers on area 1; reveal winter weather | missing |  |
 | Prepare for Season ends the action | adds: after every Prepare: explore = chart, discover, travel | missing |  |
-| - | adds: chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all) | missing |  |
-| - | adds: discover: reveal 3 find cards, keep 1: first free, second 1 card or 1 good, third 2 cards, 2 goods or one of each; others under their deck; find cards take no city space | missing |  |
+| (no base rule) | adds: chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all) | missing |  |
+| (no base rule) | adds: discover: reveal 3 find cards, keep 1: first free, second 1 card or 1 good, third 2 cards, 2 goods or one of each; others under their deck; find cards take no city space | missing |  |
 | Card-playing abilities do not stack | adds: find-card discounts are card-playing abilities too | missing |  |
-| - | adds: travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather | missing |  |
+| (no base rule) | adds: travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather | missing |  |
 | Same rules all game | exception: only the weather of your own season binds you; players can differ | missing |  |
 | Costs and places as printed | exception: weather changes them; extra costs are ignored for free plays; forced discards happen at turn end; copy cards such as Spyglass Perch ignore weather on places | missing |  |
 | A worker is a worker | replaces: a great beast replaces one of your workers, goes anywhere a worker may, movable by Trailwarden Fox | missing |  |
@@ -2700,7 +2719,7 @@ Things and rules: how many are in with the published number and function. A box 
 | X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | missing | LIST |
 | X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | missing | LIST |
 | X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | missing | LIST |
-| Basic event: big city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | missing | BOOK |
+| Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | missing | BOOK |
 | Basic event: high flight: 3 purple cards: 3 pts | 1 | 0 | missing | BOOK |
 | X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | missing | LIST |
 | X9 special event 2: needs 9 buildings; 5 pts | 1 | 0 | missing | LIST |
@@ -2758,9 +2777,9 @@ Things and rules: how many are in with the published number and function. A box 
 | Critter free by occupied token on its named building | replaces: new cards use only golden tokens, placed on a building of the stated colour / unique / common; max 3 per game; lost with the card; only exception: the great tree may host a new critter with a normal token | missing |  |
 | Play from hand or Meadow | adds: also from the station; then take the car tile reward after the card is fully resolved, draw a new tile, refill from the deck | missing |  |
 | Meadow abilities (e.g. Lantern Rest) | exception: do not apply to station cards | missing |  |
-| - | adds: knoll: shared, 1 of yours; discard any 3 from Meadow/station, refill those from the deck, draw any 3 from Meadow/station into hand, may take 1 car tile reward, refill | missing |  |
-| - | adds: station spot: shared, 1 of yours; discard 1 face-up guest, take one of the 2 face-up guests, take 1 car tile reward | missing |  |
-| - | adds: guest points only if met at end; leftover goods may serve a guest and another bonus; empty guest pile: shuffle discards, split again; used tiles return only when the bag is empty | missing |  |
+| (no base rule) | adds: hill spot: shared, 1 of yours; discard any 3 from Meadow/station, refill those from the deck, draw any 3 from Meadow/station into hand, may take 1 car tile reward, refill | missing |  |
+| (no base rule) | adds: station spot: shared, 1 of yours; discard 1 face-up guest, take one of the 2 face-up guests, take 1 car tile reward | missing |  |
+| (no base rule) | adds: guest points only if met at end; leftover goods may serve a guest and another bonus; empty guest pile: shuffle discards, split again; used tiles return only when the bag is empty | missing |  |
 | 4 basic events | adds: 2 more basic events (not with the river box) | missing |  |
 | 4 special events | replaces: new ones: shuffle all, or 2 new + 2 base, or only new; advised to drop card-dependent base events | missing |  |
 | A turn is worker, card or Prepare | adds: ticket actions: flip outbound ticket to move 1 deployed worker anywhere legal and activate it; after summer Prepare discard inbound ticket for one more move; not frog, great beast or permanent workers | missing |  |
@@ -2813,7 +2832,7 @@ Things and rules: how many are in with the published number and function. A box 
 | X10 card 15: 1 good after playing a critter; up to 2 cards after a building | 1 | 0 | missing | BOOK |
 | Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player | 1 | 0 | missing | BOOK |
 | Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space | 1 | 0 | missing | BOOK |
-| Spider power: a marker on any basic, forest, haven, journey, market, station or knoll spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | 0 | missing | BOOK |
+| Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | 0 | missing | BOOK |
 | Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble | 1 | 0 | missing | BOOK |
 | X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | 0 | missing | BOOK |
 | X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | 0 | missing | BOOK |
@@ -2877,18 +2896,18 @@ Things and rules: how many are in with the published number and function. A box 
 | Renowned cards (x3) | adds: 10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied | missing |  |
 | Spring Prepare gives +1 worker | removes: with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one) | missing |  |
 | Solo opponent or 2 players | adds: new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players | missing |  |
-| - | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | missing |  |
-| - | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | missing |  |
+| (no base rule) | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | missing |  |
+| (no base rule) | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | missing |  |
 | Seat order | replaces: she starts; solo alternates | missing |  |
 | Opponent rules | exception: she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it | missing |  |
 | Giving to an opponent | exception: cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target | missing |  |
 | Turn | adds: her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can | missing |  |
-| - | adds: limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible | missing |  |
-| - | adds: actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare) | missing |  |
-| - | adds: spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens | missing |  |
-| - | adds: destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market) | missing |  |
-| - | adds: tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right | missing |  |
-| - | adds: she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free | missing |  |
+| (no base rule) | adds: limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible | missing |  |
+| (no base rule) | adds: actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare) | missing |  |
+| (no base rule) | adds: spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens | missing |  |
+| (no base rule) | adds: destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market) | missing |  |
+| (no base rule) | adds: tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right | missing |  |
+| (no base rule) | adds: she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free | missing |  |
 | Game ends when all pass | replaces: ends when all people passed and she finishes autumn; trophy cards go into her city even when full (jester discarded); one last free basic event | missing |  |
 | Win by more points; tie break by events | replaces: you must score more; a tie loses | missing |  |
 | Scoring | adds: she: card base values, tokens, journey, events, plus level bonuses: per 0-value card 0,1,1,1,2; per purple/renowned/railway card 0,0,1,2,3; each special event 3,4,5,6,6; keepsake 3,4,5,6,7; activity point gain = level 0-4 | missing |  |
@@ -3264,7 +3283,7 @@ Things and rules: how many are in with the published number and function. A box 
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: shuffle the tiles into a face-down-state pile (in-progress side up), lay 2 beside it: 3 are visible (pile top plus 2) | missing |  |
+| Set-up | adds: shuffle the tiles into a pile, in-progress side up, lay 2 beside it: 3 are visible (pile top plus 2) | missing |  |
 | Optional turn actions: take a card, place cubes | adds: also once per turn take 1 of the 3 visible tiles (on top of the card action) | missing |  |
 | At most 4 unfinished cards | replaces: at most 4 cards and tiles together | missing |  |
 | End of turn refill | adds: if a side tile was taken, refill it from the pile; once 2 or fewer remain no refill keeps 3 visible | missing |  |
@@ -3335,6 +3354,280 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | One base card | replaces: other picture only; no rule change | missing |  |
+
+
+## ochre-horizon
+
+### The base game (2016, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Project cards, all | 208 | 208 | in: price, tags, requirement, effect, points: data/compare.js (run by rules-test.js) | LIST |
+| One-time (green) cards | 112 | 112 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
+| Lasting (blue) cards | 59 | 59 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
+| Event (red) cards | 37 | 37 | in: rules-test.js: 112 automated / 59 active / 37 events | LIST |
+| Blue cards with an action | 35 | 35 | in: rules-test.js: 35 cards with an action | LIST |
+| Cards of the corporate block inside the 208 | 71 | 71 | in: data/compare.js (run by rules-test.js); cannot be switched off, see the rules | LIST |
+| Companies | 12 | 12 | in: data/compare.js (run by rules-test.js) | LIST |
+| Beginner company (book: 5 identical cards, one a player) | 1 | 1 | in: rules-test.js: 12 corporations + 1 beginner | BOOK |
+| Game board: map spaces | 61 | 61 | in: rules-test.js: 61 map spaces; all spaces and bonuses compared with LIST on 22 Dec | LIST |
+| Sea-only spaces | 12 | 12 | in: rules-test.js: 12 ocean spaces | BOOK |
+| Volcano spaces, reserved city site, off-planet city spaces | 7 | 7 | in: rules-test.js: 4 named volcanic spaces, 1 reserved, 2 off-map | BOOK |
+| Goals on the board | 5 | 5 | in: rules-test.js: milestones: rating 35, 3 cities | BOOK |
+| Prizes on the board | 5 | 5 | in: rules-test.js: awards: tiles, credit production | BOOK |
+| Sea tiles | 9 | 9 | in: rules-test.js: ocean max 9 | BOOK |
+| City/greenery tiles | 60 | 0 | ours: drawn on screen, no limit | BOOK |
+| Special tiles, each its own picture | 11 | 1 | part: one look for all special tiles (the capital counts and works) | BOOK |
+| Player boards | 5 | 5 | ours: screen mats; production and stock as published; no separate test of the picture | BOOK |
+| Player marker colours | 5 | 5 | ours: digital markers | BOOK |
+| Resource cubes (200) and the 3 big track markers | 203 | 0 | ours: digital numbers and tracks | BOOK |
+| Reference cards | 8 | 0 | ours: replaced by the rules page and the coach | BOOK |
+| First-player marker | 1 | 1 | ours: shown on screen | BOOK |
+| Standard projects (6, incl. selling cards) | 6 | 6 | in: rules-test.js: standard project costs; sell cards | BOOK |
+| Tags (building space power science jovian earth plant microbe animal city event) | 11 | 11 | in: data/compare.js (run by rules-test.js) | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 10 cards each, keep any at 3 each; company gives money and powers |  | in | rules-test.js: setup: cards cost 3 each |
+| Set-up: 2 companies dealt, beginner gets 10 cards free |  | in | rules-test.js: setup: each player offered 2 corps |
+| Rating starts 20, no production in the extended game |  | in | rules-test.js: setup: rating starts at 20 |
+| Temperature -30, oxygen 0, no seas |  | in | rules-test.js: globals start |
+| Generation 1 has no research and no order change |  | in | rules-test.js: after production: research with 4 cards each |
+| First player moves on clockwise each generation |  | in | rules-test.js: turn order runs clockwise |
+| Research: draw 4, buy any at 3, rest discarded; no hand limit |  | in | rules-test.js: research: buying costs 3 each |
+| Action phase: 1 or 2 actions, pass = out for the generation |  | in | rules-test.js: a passed player is skipped |
+| Card requirements (min and max, tags, production, tiles) |  | in | rules-test.js: requirements block play; max requirement |
+| Steel 2 on building, titanium 3 on space, no change given |  | in | rules-test.js: payment: my own mix |
+| Event cards turn face down: their tags stop counting |  | in | rules-test.js: event tags do not count |
+| Blue card action once a generation |  | in | rules-test.js: card action once per round |
+| Standard projects 11/14/18/23/25, city gives 1 mc production, selling 1 each |  | in | rules-test.js: standard project costs |
+| 8 plants -> greenery; 8 heat -> temperature |  | in | rules-test.js: 8 heat -> +1 temperature; 8 plants |
+| Production: energy to heat, mc = production + rating |  | in | rules-test.js: production: energy becomes heat |
+| Credit production may go to -5, no other below 0 |  | in | effects-test.js: production, stock, attacks checks; rules-test.js: negative production needs the production |
+| Each track step gives +1 rating to whoever raised it |  | in | rules-test.js: comet strike raises temp |
+| Full track: no more rating, the card may still be played |  | in | rules-test.js: maxed global: a card that raises it |
+| Track bonuses: -24 and -20 heat production, 0 sea, 8 % oxygen temperature |  | in | rules-test.js: temp bonus; oxygen bonus |
+| Sea only on sea spaces, max 9, owned by nobody |  | in | rules-test.js: oceans only on ocean spaces |
+| City never beside a city (reserved site excepted) |  | in | rules-test.js: cities never next to cities |
+| Greenery beside own tiles if possible, else anywhere; raises oxygen |  | in | rules-test.js: greenery next to your own tile |
+| Placement bonus and 2 mc per neighbouring sea |  | in | rules-test.js: placement bonus paid; each adjacent ocean |
+| Reserved and off-planet spaces only by their card |  | in | rules-test.js: reserved and off-map spaces |
+| A card that cannot place its tile cannot be played |  | in | effects-test.js: reserved site, the two places off the map |
+| Decrease any production: somebody (maybe me) loses the full amount, else unplayable |  | in | rules-test.js: production cut: nobody has it |
+| Remove resources from any player: all, part or nothing, any one player |  | part: ours takes the full amount, always from another player, and cannot be declined | rules-test.js: removing plants with 4 players |
+| Protected resources cannot be taken |  | in | effects-test.js: protected plants, animals and microbes stay |
+| Goals: 8 mc, need it now, one owner, 3 in the game, 5 points |  | in | rules-test.js: milestone: 8 credits |
+| Prizes: 8/14/20, 3 in the game, 5 and 2 points, ties in full, no second at 2 players |  | in | rules-test.js: award with 3 players |
+| Game ends after the generation in which all three are full; production still happens |  | in | rules-test.js: end: all globals maxed |
+| After the end each may still turn plants into greenery, in turn order |  | in | rules-test.js: end: all globals maxed -> final greenery |
+| Score: rating, goals, prizes, 1 per greenery, 1 per greenery beside own city, cards |  | in | rules-test.js: scoring: greenery 1 each |
+| Tie: most mc (full tie shared) |  | in | rules-test.js: tie-break: most credits |
+| Players 1 to 5 |  | in | rules-test.js: 20 random games with 5 player(s) |
+| Variant draft: take 1 of 4, direction alternates, not in generation 1 |  | in | rules-test.js: draft: even generations pass |
+| Variant standard game: no corporate block (137 cards, 10 companies), 1 production of all six |  | missing |  |
+| Solo: rating 14, 14 generations, no goals or prizes, win = planet finished |  | in | rules-test.js: solo: 14 generations exactly |
+| Solo: 2 neutral cities + greeneries placed by the cost numbers of 4 revealed cards |  | part: ours places them at random, not by revealed card costs | rules-test.js: solo: rating 14, two neutral cities |
+| Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
+| Solo: last greenery after generation 14 does not raise oxygen |  | part: ours lets it raise a non-full oxygen track; only matters for a lost game; no test |  |
+
+### Extra cards (2016, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 0 | missing | LIST |
+| Extra opener cards | 11 | 0 | missing | LIST |
+| Extra companies | 10 | 0 | missing | LIST |
+| Tiles for the 3 replacement cards | 3 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
+| Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
+
+### Two more maps (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map boards | 2 | 0 | missing | BOOK |
+| Goals (5 per map) | 10 | 0 | missing | BOOK |
+| Prizes (5 per map) | 10 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base board, goals and prizes | replaces: one of the new maps with its own five goals and five prizes | missing |  |
+| Volcano and reserved-city cards | exception: no restriction on a map without those spaces | missing |  |
+| Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | missing |  |
+| Prize order | exception: the highest-rating prize is scored before the others | missing |  |
+
+### The sister planet (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Project cards | 49 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+| Sister board with track and 4 city spaces | 1 | 0 | missing | BOOK |
+| Track marker | 1 | 0 | missing | BOOK |
+| Extra goal and prize tile | 2 | 0 | missing | BOOK |
+| Extra standard project | 1 | 0 | missing | BOOK |
+| New resource (floater) and tag | 2 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Three planet tracks | adds: a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 % | missing |  |
+| End of game | exception: the fourth track does not end the game | missing |  |
+| Standard projects | adds: 15 mc raises the new track | missing |  |
+| 5 goals, 5 prizes, 3 of each | adds: a sixth goal (7 floaters) and prize (most new tags), still 3 | missing |  |
+| Requirement changers | adds: also change the new track's requirements | missing |  |
+| Turn order: production then next generation | adds: solar phase: end check, then the first player raises one track or places a sea for nobody | missing |  |
+| Solo goal | replaces: all four tracks must be full | missing |  |
+| Variants | adds: skip the government step; deal one new company each | missing |  |
+
+### Head start (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Opener cards | 35 | 0 | missing | BOOK |
+| Project cards | 7 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 4 openers dealt, keep 2 free, played after companies in player order | missing |  |
+| Wild tag | adds: chosen when used; nothing when played, not for prizes or scoring | missing |  |
+| Solo 14 generations | replaces: 12 generations with openers | missing |  |
+| Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | missing |  |
+| Use without openers | adds: projects and companies may be used alone | missing |  |
+
+### Moon outposts (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Project cards | 49 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+| Outpost tiles | 11 | 0 | missing | BOOK |
+| Trade fleets | 8 | 0 | missing | BOOK |
+| Track markers | 8 | 0 | missing | BOOK |
+| Fleet and reference tiles | 2 | 0 | missing | BOOK |
+| Settle standard project | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | missing |  |
+| Closed tiles | adds: three tiles open only when a card can hold their resource | missing |  |
+| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | missing |  |
+| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | missing |  |
+| After production | adds: solar phase: fleets return, markers +1 | missing |  |
+| Solo | exception: mc production -2; draw 4 tiles keep 3 | missing |  |
+
+### The council (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Event cards | 31 | 0 | missing | BOOK |
+| Project cards | 16 | 0 | missing | BOOK |
+| Companies | 5 | 0 | missing | BOOK |
+| Parties and policy tiles | 6 | 0 | missing | BOOK |
+| Neutral delegates | 14 | 0 | missing | BOOK |
+| Player delegates | 35 | 0 | missing | BOOK |
+| Council board and event board | 2 | 0 | missing | BOOK |
+| Dominance marker | 1 | 0 | missing | BOOK |
+| Rating-goal replacement tile | 1 | 0 | missing | BOOK |
+| Reference cards | 2 | 0 | missing | BOOK |
+| Promo event cards (need x3 and x5) | 5 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party | missing |  |
+| Goal: rating 35 | replaces: rating 26 | missing |  |
+| Actions | adds: lobby a delegate: free from the lobby once, else 5 mc | missing |  |
+| Leader, dominance, chairman | adds: strictly more delegates takes the post | missing |  |
+| Influence | adds: 0-3, changes event results; event counts capped at 5 | missing |  |
+| Ruling policy | adds: each party has an effect or action during action phase | missing |  |
+| Party requirements | adds: card needs that party ruling or 2 delegates of mine there | missing |  |
+| Rating | adds: everyone loses 1 rating each generation | missing |  |
+| After production | adds: council step: rating loss, event, new government and bonus, event cards move | missing |  |
+| First-player placements by events | exception: give no bonus or rating | missing |  |
+| Full track | exception: events cannot lower or raise it | missing |  |
+| Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | missing |  |
+| Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | missing |  |
+
+### Head start, second helping (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Opener cards | 25 | 0 | missing | BOOK |
+| Project cards | 24 | 0 | missing | LIST |
+| Companies | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Needs x4 | adds: only with the openers | missing |  |
+| Openers | exception: may have actions and effects, never count as blue cards | missing |  |
+| Card needs other boxes | adds: leave out or discard and redraw | missing |  |
+| Opener that cannot be done | adds: discard for 15 mc | missing |  |
+| Variant longer start | adds: 3 companies and 6 openers | missing |  |
+
+### The wide plain and the north sea (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map boards | 2 | 0 | missing | BOOK |
+| Goals | 10 | 0 | missing | BOOK |
+| Prizes | 10 | 0 | missing | BOOK |
+| Extra sea tiles | 2 | 0 | missing | BOOK |
+| Extra city/greenery tiles | 13 | 0 | missing | BOOK |
+| Standard project tile | 1 | 0 | missing | BOOK |
+| Longer sister-planet board | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Planet tracks | replaces: wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33 | missing |  |
+| Track bonuses | replaces: wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22 | missing |  |
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
+| Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | missing |  |
+| Volcano and reserved cards | exception: no reserved city; own volcano spaces | missing |  |
+
+### The north flats and the southern heights (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map boards | 2 | 0 | missing | BOOK |
+| Goals | 10 | 0 | missing | BOOK |
+| Prizes | 10 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
+| Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | missing |  |
+| Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | missing |  |
+
+### Goals and prizes box (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Goal tiles | 35 | 0 | missing | BOOK |
+| Prize tiles | 35 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | missing |  |
+| With x3 | combination: its goal and prize are still added | missing |  |
+
+### The lone rival (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Rival boards (per map) | 6 | 0 | missing | BOOK |
+| Rival bonus cards | 32 | 0 | missing | BOOK |
+| Rival company cards | 46 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Solo goal and neutral opponent | replaces: a card-driven rival you must outscore | missing |  |
+| Rival turn | adds: action deck from unbought cards and bonus cards; tag tracks, no card text, no production | missing |  |
+| End | replaces: loss at generation 20 (18 with openers); rival scores its mc at a falling rate | missing |  |
+| Difficulty | adds: four levels | missing |  |
+| With x3, x4, x5, x6, x7 | combination: each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet) | missing |  |
 
 
 ## onyx-atelier
@@ -4300,6 +4593,330 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | 16 plot cards | adds: 17th card joins the plot deck | missing |  |
+
+
+## wildhaven
+
+### The base game (2021, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Predator animal cards (401-425): cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R146-R170 | PHOTO |
+| Grazer animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R171-R195 | PHOTO |
+| Primate animal cards: cost, size, printed gain, category, continent, rock/water | 18 | 18 | in: test: logic-test.js R196-R213 | PHOTO |
+| Reptile animal cards | 25 | 24 | part: 482 misses its 1 water need (and water icon) | PHOTO |
+| Bird animal cards: cost, size, printed gain, category, continent, rock/water | 25 | 25 | in: test: logic-test.js R239-R263 | PHOTO |
+| Petting animal cards (519-528) | 10 | 0 | part: all 10 give a flat 3 appeal; published 0 printed appeal and +3 per petting icon in your zoo | PHOTO |
+| Animal cards: play conditions and ability numbers | 128 | 0 | part: only spot-checked against the card pictures (those seen agree); not compared one by one | PHOTO |
+| Sponsors 201-209 research | 9 | 4 | part: 203: no money on play, no end point for 3 universities. 204: no money per research icon on play. 206: no appeal per supported project on play. 208: draws a card instead of 1 appeal per research icon (replaced printing). 209: no X-token on play, no end point for 3 universities | PHOTO |
+| Sponsors 210-214 continent scouts | 5 | 0 | part: none gives 1 appeal per own icon of its continent on play; end effects missing on 210 (5 kiosks: 1 cons), 211 (5 occupied size-1: 1 cons), 214 (1 appeal per X-token) | PHOTO |
+| Sponsors 215-230 staff and pledges | 16 | 5 | part: end missing: 216 (9 reputation: 1), 217 (map full: 5 appeal), 219 (up to 3 water+rock pairs: 2 appeal), 220 (9 reputation: 1), 221 (all border spaces: 1). Play effects missing: 220 (3 money), 224, 225 (1 X-token), 228 (2 money per small animal), 229 (1 appeal per small), 230 (2 appeal per large). 222 has no max of 3. 228 asks reputation 6, published 3 | PHOTO |
+| Sponsors 231-235 patronages | 5 | 0 | part: on play ours pays the break income; published: 1 appeal per icon of that kind | PHOTO |
+| Sponsors 236-240 experts | 5 | 5 | in: test: logic-test.js R274-R337 | PHOTO |
+| Sponsors 241-242 water and rock staff | 2 | 0 | part: on play: published 1 appeal per water icon (241) and 3 appeal per 2 rock icons (242); ours pays money per covered space | PHOTO |
+| Sponsors 243-253 unique buildings | 11 | 5 | part: 243-247 miss the end point for 6 icons of their kind; 251 misses its water need and its end points (3/6 bears: 1/2) | PHOTO |
+| Sponsors 254-264 | 11 | 9 | part: 256 gives 0 appeal (published 4); 261 lacks its 1 conservation and 1 appeal (replaced printing seen) | PHOTO |
+| Base conservation projects (101-112) | 12 | 12 | in: test: logic-test.js R338-R349 | PHOTO |
+| Release projects (113-122) | 10 | 0 | part: values right, but the player who puts one out should get 1 reputation; missing on all 10 | PHOTO |
+| Breeding projects (123-127) | 5 | 0 | part: rewards right; each space asks 1 animal of the kind with a matching partner zoo, ours asks 3/2/1 | PHOTO |
+| Other zoo-deck projects (128-132) | 5 | 4 | part: 129 middle space asks 3 rock icons, ours 4 | PHOTO |
+| Final scoring cards (001-011) | 11 | 11 | in: test: logic-test.js R370-R380 | PHOTO |
+| Action cards (5 types, 2 sides, 4 colours) | 20 | 20 | in: test: logic-test.js R22-R70 | BOOK |
+| Universities: kinds (4 tiles each) | 3 | 3 | in: test: logic-test.js R381-R383 | BOOK |
+| Partner zoos: continents (4 tiles each) | 5 | 5 | in: test: logic-test.js R384-R388 | BOOK |
+| Bonus tiles (9, 4 per game) | 9 | 9 | part: count and placement right; what each tile does is our own list, not checked against a picture | BOOK |
+| Zoo maps for first games (A and 0) | 2 | 1 | part: map 0 spaces are our own (no public picture found); A: last-worker bonus unreadable, none given | PHOTO |
+| Advanced zoo maps (1-8) | 8 | 8 | in: test: logic-test.js R113-R145 | PHOTO |
+| Game board, association board (tracks, display, break, donations) | 2 | 2 | in: test: logic-test.js R71-R89 | BOOK |
+| Standard enclosures (sizes 1-5) | 90 | 90 | ours: digital supply without limit; the book allows substitutes when tiles run out | BOOK |
+| Special enclosures (petting yard, reptile house, aviary; 4 each) | 12 | 12 | in: test: logic-test.js R130 | BOOK |
+| Kiosk / pavilion tiles | 34 | 34 | ours: digital supply without limit | BOOK |
+| Unique buildings | 15 | 15 | part: outlines are our own; the card pictures show the published ones | PHOTO |
+| X-tokens, double, sting and squeeze tokens (20 + 8 + 8 + 8) | 44 | 44 | ours: kept as counters without supply limit | BOOK |
+| Break token | 1 | 1 | in: test: logic-test.js R11 | BOOK |
+| Per player: 3 counters, 4 workers, 25 tokens | 32 | 32 | in: test: logic-test.js R10 | BOOK |
+| Money (pieces; editions differ 55 or 70) | 70 | 70 | ours: a number on the board, no pieces | BOOK |
+| Solo tile | 1 | 1 | in: test: logic-test.js R109 | BOOK |
+| Aids: rule book, glossary, icon overview | 3 | 3 | ours: our own rules window, words list and card texts | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Every player starts with 25 money. |  | in | logic-test.js R1 |
+| Starting appeal follows turn order: 0, 1, 2, 3. |  | in | logic-test.js R2 |
+| Conservation starts at 0 and reputation on its first space (1). |  | in | logic-test.js R3 |
+| Each player draws 8 zoo cards and keeps 4. |  | in | logic-test.js R4 |
+| Each player keeps 2 final scoring cards. |  | in | logic-test.js R5 |
+| The display holds 6 face-up cards once hands are chosen. |  | in | logic-test.js R6 |
+| 3 base conservation projects are dealt (4 with 4 players). |  | in | logic-test.js R7 |
+| 2 players: the left level of the left base project, the middle level of the middle one and the right level of the right one are blocked. |  | in | logic-test.js R8 |
+| The Animals card starts in slot 1; the other four are shuffled into slots 2-5. |  | in | logic-test.js R9 |
+| Each player starts with 1 active helper (association worker); 3 more are asleep. |  | in | logic-test.js R10 |
+| The break track is 9 / 12 / 15 spaces long for 2 / 3 / 4 players. |  | in | logic-test.js R11 |
+| Beginner map: a printed kiosk and an empty size-3 enclosure are already in the zoo. |  | part: printed kiosk rests on a public FAQ reading | logic-test.js R12 |
+| 4 bonus tiles are in play: 2 beside conservation space 5 and 2 beside space 8. |  | in | logic-test.js R13 |
+| The zoo deck has 212 cards (128 animals, 64 sponsors, 20 conservation projects). |  | in | logic-test.js R14 |
+| After an action the used card goes to slot 1 and the cards left of its old slot shift one slot right. |  | in | logic-test.js R15 |
+| Each X-token spent adds 1 strength. |  | in | logic-test.js R16 |
+| X-token action: take 1 X-token and move any card to slot 1. |  | in | logic-test.js R17 |
+| The X-token action is not allowed while holding 5 X-tokens. |  | in | logic-test.js R18 |
+| A player holds at most 5 X-tokens. |  | in | logic-test.js R19 |
+| You may not do nothing: an Animals action with no playable animal is not offered. |  | in | logic-test.js R20 |
+| An upgraded card works on its upgraded side only from your next action. |  | in | logic-test.js R21 |
+| Cards side I by strength 1-5: draw 1,1,2,2,3 and discard 1,0,1,0,1. |  | in | logic-test.js R22 |
+| Cards side II by strength 1-5: draw 1,2,2,3,4 and discard 0,1,0,1,1. |  | in | logic-test.js R23 |
+| The Cards action first moves the break marker 2 spaces. |  | in | logic-test.js R24 |
+| Side I may snap a display card only at strength 5. |  | in | logic-test.js R25 |
+| Side II may snap from strength 3. |  | in | logic-test.js R26 |
+| Side II may take display cards within reputation range while drawing. |  | in | logic-test.js R27 |
+| Animals played per action: side I 0,1,1,1,2 and side II 1,1,2,2,2 for strength 1-5. |  | in | logic-test.js R28 |
+| Playing an animal pays its cost, fills an empty enclosure and adds its appeal. |  | in | logic-test.js R29 |
+| An animal needs a standard enclosure at least as big as its size. |  | in | logic-test.js R30 |
+| Rock/water needs count distinct adjacent rock/water spaces of the enclosure. |  | in | logic-test.js R31 |
+| A standard enclosure holds one animal: once occupied it is no longer a home. |  | in | logic-test.js R32 |
+| Petting-yard animals never go into standard enclosures. |  | in | logic-test.js R33 |
+| A reptile house holds reptile tokens up to 5. |  | in | logic-test.js R34 |
+| Animals II requirement: the animal needs an upgraded Animals card. |  | in | logic-test.js R35 |
+| Each partner zoo lowers an animal's cost by 3 per matching continent icon. |  | in | logic-test.js R36 |
+| Side II may play animals from the display within reputation range for extra money equal to the folder number. |  | in | logic-test.js R37 |
+| Side II at strength 5 may first gain 1 reputation. |  | in | logic-test.js R38 |
+| Interactive abilities hit only zoos with at least 5 appeal. |  | in | logic-test.js R39 |
+| A building costs 2 money per space. |  | in | logic-test.js R40 |
+| Side I builds exactly 1 building of size up to the strength. |  | in | logic-test.js R41 |
+| Side II builds several different buildings with total size up to the strength. |  | in | logic-test.js R42 |
+| A new building must share an edge with an existing building. |  | in | logic-test.js R43 |
+| Your first building must cover at least one border space. |  | in | logic-test.js R44 |
+| Buildings never cover rock or water spaces. |  | in | logic-test.js R45 |
+| Spaces marked II can be covered only after upgrading Build. |  | in | logic-test.js R46 |
+| Kiosks must be at least 3 spaces apart. |  | in | logic-test.js R47 |
+| A pavilion gives 1 appeal when built. |  | in | logic-test.js R48 |
+| Covering a placement-bonus space gives its bonus at once. |  | in | logic-test.js R49 |
+| Covering every buildable space gives 7 appeal at once. |  | in | logic-test.js R50 |
+| Only one petting yard per zoo. |  | in | logic-test.js R51 |
+| Reptile house and big bird aviary need Build side II. |  | in | logic-test.js R52 |
+| A size-5 building is the largest; strength above 5 does not allow bigger buildings. |  | in | logic-test.js R53 |
+| Task values: reputation 2, partner zoo 3, university 4, conservation project 5. |  | in | logic-test.js R54 |
+| Reputation task: +2 reputation. |  | in | logic-test.js R55 |
+| Side I performs exactly one task. |  | in | logic-test.js R56 |
+| A second worker of yours on the same task needs 2 workers. |  | in | logic-test.js R57 |
+| A 3rd and 4th partner zoo need Association side II. |  | in | logic-test.js R58 |
+| Side II: after at least one task you may make one donation: pay, gain 1 conservation. |  | in | logic-test.js R59 |
+| Donation costs rise 2, 2, 5, 5, 7, 7, 10, 10, then 12 each. |  | in | logic-test.js R60 |
+| 2 players: the left donation column is blocked, so donations cost 2, 5, 7, 10, then 12. |  | part: layout of the 2-player donation column is read from art | logic-test.js R61 |
+| Supporting a project gives its conservation and moves a left-edge token, gaining the bonus it uncovered. |  | in | logic-test.js R62 |
+| A player supports each project at most once. |  | in | logic-test.js R63 |
+| Played projects above the board are capped at the player count (2 for 2 players); the oldest is discarded. |  | in | logic-test.js R64 |
+| Releasing an animal: lose its appeal first, then gain conservation; its enclosure empties. |  | in | logic-test.js R65 |
+| Side I plays one sponsor with level up to the strength. |  | in | logic-test.js R66 |
+| Side II plays sponsors with total level up to strength + 1. |  | in | logic-test.js R67 |
+| Break option side I: move the break marker X spaces and take X money. |  | in | logic-test.js R68 |
+| Break option side II: take 2X money. |  | in | logic-test.js R69 |
+| Sponsors II requirement needs the upgraded Sponsors card. |  | in | logic-test.js R70 |
+| Appeal income table: appeal 0 -> 5, 5 -> 10, 7 -> 11, 15 -> 15, 50 -> 25, 113 -> 37. |  | in | logic-test.js R71 |
+| Conservation space 2: upgrade an action card or wake a helper. |  | in | logic-test.js R72 |
+| Conservation spaces 5 and 8: 5 money or one of the bonus tiles there. |  | in | logic-test.js R73 |
+| The first player to reach 10 conservation makes everyone drop one final scoring card. |  | in | logic-test.js R74 |
+| Reputation stops at 9 until the Cards card is upgraded. |  | in | logic-test.js R75 |
+| Reputation above 15 turns into appeal. |  | in | logic-test.js R76 |
+| Reputation 5 gives an upgrade, reputation 8 wakes a helper. |  | in | logic-test.js R77 |
+| Appeal stops at 113 and conservation at 41. |  | in | logic-test.js R78 |
+| Reputation range: reputation 1 reaches folder 1, 4 reaches folder 3, 10 reaches folder 5 (other steps HOUSE), 13 reaches folder 6. |  | part: middle steps of the reputation range are our reading of the printed track | logic-test.js R79 |
+| The break happens after the turn of the player who filled the track; that player gains 1 X-token. |  | in | logic-test.js R80 |
+| Break step 1: discard down to 3 cards (5 with the hand-limit university). |  | in | logic-test.js R81 |
+| Break: all helpers come back. |  | in | logic-test.js R82 |
+| Break: display folders 1 and 2 are discarded and the rest slide down. |  | in | logic-test.js R83 |
+| Kiosk income: 1 money per adjacent building except empty standard enclosures and kiosks. |  | in | logic-test.js R84 |
+| Break: Double, Sting and Squeeze tokens return to the supply. |  | in | logic-test.js R85 |
+| Kiosk income: an empty special enclosure next to a kiosk still pays 1 money (only empty standard enclosures do not). |  | in | logic-test.js R86 |
+| 2 players: the left level of the first base project, the middle of the second and the right of the third are blocked. |  | in | logic-test.js R87 |
+| Side I Association: one task and no donation (the donation is on the upgraded side). |  | in | logic-test.js R88 |
+| Break income: appeal income plus kiosk income. |  | in | logic-test.js R89 |
+| Double token: the next time you use that card you may do the action twice. |  | in | logic-test.js R90 |
+| Sting X: every zoo with more appeal gets a token on its cards in the X lowest slots; a second one on the same card is discarded. |  | in | logic-test.js R91 |
+| Sting token: the strength stays; using the card discards the token and costs nothing. |  | in | logic-test.js R92 |
+| Sting token: a turn that discards none while one still lies there costs 2 money. |  | in | logic-test.js R93 |
+| Squeeze: a zoo ahead on appeal and on conservation gets a token on its cards in slots 4 and 5, ahead on one track only on slot 5. |  | in | logic-test.js R94 |
+| Squeeze token: 2 strength less, X-tokens still help, then it is discarded. |  | in | logic-test.js R95 |
+| Swipe and Trance hit the zoo with the highest appeal; nothing happens if that is yours or it has less than 5. |  | in | logic-test.js R96 |
+| Trance: X-tokens may be added, and the used card goes to slot 1 of its owner. |  | in | logic-test.js R97 |
+| The red appeal condition of a sponsor is a maximum: playable up to 25 appeal, not above. |  | in | logic-test.js R98 |
+| Using a card with a Sting token for the X-token action discards the token. |  | in | logic-test.js R99 |
+| Score = appeal + 2 per conservation up to 10 + 3 per conservation above 10 - 114. |  | in | logic-test.js R100 |
+| Game end at the end of your own turn when your counters meet: every other player takes one more turn. |  | in | logic-test.js R101 |
+| After the last turns the game is scored and over. |  | in | logic-test.js R102 |
+| Game end triggered in a break: everyone, the triggering player too, takes one more turn. |  | in | logic-test.js R103 |
+| Tie on score: most supported conservation projects wins. |  | in | logic-test.js R104 |
+| If nobody reached 10 conservation, each player scores only one of the two final scoring cards. |  | in | logic-test.js R105 |
+| A final scoring card gives at most 4 conservation. |  | in | logic-test.js R106 |
+| Solo: start with 20 appeal (10 or 0 for the harder levels). |  | in | logic-test.js R107 |
+| Solo: break-track moves do nothing but their money still comes. |  | in | logic-test.js R108 |
+| Solo: the game lasts 27 turns (rounds of 7, 6, 5, 4, 3, 2) with a break after each of the first five rounds. |  | in | logic-test.js R109 |
+| Solo: each break covers the lowest open donation space. |  | in | logic-test.js R110 |
+| Solo: you win with a score of 0 or more. |  | in | logic-test.js R111 |
+| Second partner zoo and second university each give an upgrade; the third partner zoo wakes a helper. |  | in | logic-test.js R112 |
+| Lookout map: +2 appeal when an enclosure next to the tower is filled. |  | in | logic-test.js R113 |
+| Open-range map: standard enclosures next to the open area count 2 spaces larger. |  | in | logic-test.js R114 |
+| 10 zoo maps: 2 beginner maps without a power and 8 advanced maps, each with its own. |  | in | logic-test.js R115 |
+| Every zoo map: one connected building area, all bonus spaces on it, 7 left-edge bonuses. |  | in | logic-test.js R116 |
+| Tower and garden kitchen count as rock spaces, open areas as water. |  | in | logic-test.js R117 |
+| An uncovered left-edge income space pays at once and again in every break (5 money). |  | in | logic-test.js R118 |
+| Every zoo map has 9 columns of 6 or 7 spaces: 58 in all. |  | in | logic-test.js R119 |
+| Beginner map: 12 placement bonuses, 7 rock, 9 water and 2 locked spaces, as printed in the rule book. |  | in | logic-test.js R120 |
+| Left edge of every map: a card from the display, a size 2 pen and 5 money pay at once and in every break; 12 money and 3 X-tokens pay once. |  | in | logic-test.js R121 |
+| Left edge: the size 2 pen is free, and the display card is any of the six. |  | in | logic-test.js R122 |
+| Left edge once: 12 money, 3 X-tokens, a university (dock map), a partner zoo (patron map). |  | in | logic-test.js R123 |
+| Sponsor bonus: play a hand sponsor for money equal to its level, the Sponsors card does not move. |  | in | logic-test.js R124 |
+| Quick Wit bonus space: after the action is finished any action card may go to slot 1. |  | in | logic-test.js R125 |
+| Study map left edge: two action cards may go to slot 1, at once and in every break. |  | in | logic-test.js R126 |
+| Lake map left edge: another action after this one. |  | in | logic-test.js R127 |
+| Bonuses on the 4th partner zoo, the 3rd university and the last helper add up to 3 conservation on every special map. |  | in | logic-test.js R128 |
+| 4th partner zoo, 3rd university and last helper pay where the map prints it. |  | in | logic-test.js R129 |
+| Petting yard, reptile house and aviary have the printed outlines. |  | in | logic-test.js R130 |
+| Both beginner maps have a conservation space on the left edge: 1 at once and 1 in every break. |  | in | logic-test.js R131 |
+| Lake map: the 11 spaces around the lake, and only they, pay back 2 money each, once. |  | in | logic-test.js R132 |
+| Trade dock: no sale before a building stands next to the dock. |  | in | logic-test.js R133 |
+| Trade dock: once per own turn 1 hand card for 3 money, before or during the action. |  | in | logic-test.js R134 |
+| Trade dock: last chance after the action when a break follows, never during the break. |  | in | logic-test.js R135 |
+| Garden kitchen: 1 money in the break per space next to it that has a building, empty pens too. |  | in | logic-test.js R136 |
+| Garden kitchen map: the left edge gives a free reptile house or aviary without the Build upgrade. |  | in | logic-test.js R137 |
+| Study house: once connected, an animal may miss 1 condition (also the upgraded Animals card), not 2. |  | in | logic-test.js R138 |
+| Study house: sponsors get no help. |  | in | logic-test.js R139 |
+| Kiosk lane: covering a kiosk space lets you place a free kiosk; the choice is yours. |  | in | logic-test.js R140 |
+| Kiosk lane: with all three kiosk spaces covered every kiosk pays 1 more in the break. |  | in | logic-test.js R141 |
+| Kiosk lane map: the left edge tucks up to 2 hand cards for 2 appeal each, at once and in every break. |  | in | logic-test.js R142 |
+| Patron heights: a building on a patron space turns deck cards over until a sponsor shows; the others are discarded. |  | in | logic-test.js R143 |
+| Patron heights: patron spaces are no placement bonus (Dig Site ignores them). |  | in | logic-test.js R144 |
+| Patron heights: with all three covered every sponsor counts 1 level lower, also when you pay for it. |  | in | logic-test.js R145 |
+| Solo and friendly play: the sting ability becomes "gain X-tokens" (1 or 2) |  | missing: ours does nothing in solo |  |
+| Solo and friendly play: the squeeze ability becomes "one action card to slot 1" |  | missing: ours does nothing in solo |  |
+| Solo and friendly play: the stealing ability becomes "draw 1 or 2 deck cards" |  | part: ours takes a display card in range; no test |  |
+| Solo and friendly play: the trance ability becomes "take one other action" |  | part: ours uses an own slot 1-3 card; no test |  |
+| Solo: the "more categories than your right neighbour" final card is replaced by another draw |  | missing |  |
+| Groups that dislike attacks may use the solo effects instead (option) |  | missing |  |
+| Solo challenge: 3 games in a row, used cards, offered maps and tiles leave the box, total score 0 or more |  | missing |  |
+| Advanced maps may also be laid out (players + 1) and picked in reverse turn order |  | missing |  |
+| Suggested starting decks for a first game |  | ours: ours suggests a hand picked by the computer player |  |
+| A new reptile house or aviary takes in fitting animals, once, each by choice; the smallest fitting enclosure empties |  | part: built (engine.js moveIn), no test |  |
+| A released animal in a special enclosure gives its token spaces back |  | part: no test found for the special-enclosure case |  |
+| The display is refilled only after the whole turn |  | part: no test row found |  |
+
+### Ravine Maps (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Zoo map 9 (five lands) | 1 | 0 | missing | FORUM |
+| Zoo map 10 (rescue post) | 1 | 0 | missing | FORUM |
+| Spaces, terrain and left edge of maps 9 and 10 | 2 | 0 | not public: searched publisher shop text and two hobby blogs | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Advanced maps: dealt 2, keep 1 | adds: maps 9 and 10 join the pool | missing |  |
+| No zones on a map | adds: map 9: a marker per continent zone, a reward for the first matching animal, all five: +1 conservation | missing |  |
+| Zone rewards | combination: a left-edge project bonus completes one zone; a reptile house or aquarium across two zones counts twice | missing |  |
+| Cards are in the zoo only when played | exception: map 10: 3 dig bonuses; a dug-out animal slid under the map counts for its top icons only and cannot be released | missing |  |
+
+### Sea Wing (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Sea animal cards 529-554 | 26 | 0 | missing | PHOTO |
+| Land animal cards 555-560 | 6 | 0 | missing | PHOTO |
+| New sponsor cards 265-280 | 16 | 0 | missing | PHOTO |
+| New base project 133 | 1 | 0 | missing | PHOTO |
+| New management-plan projects 134-139 | 6 | 0 | missing | PHOTO |
+| New final scoring cards 012-017 | 6 | 0 | missing | PHOTO |
+| Replacement final cards | 7 | 0 | missing: new printing; compare with ours | BOOK |
+| Replacement sponsor cards | 8 | 0 | missing: new printing; compare with ours | BOOK |
+| Replacement projects 101, 102, 131 | 3 | 0 | missing: new printing; compare with ours | BOOK |
+| Alternate action cards (4 per action) | 20 | 0 | missing: effects only from a fan write-up | BOOK |
+| Replacement standard action cards | 20 | 0 | missing | BOOK |
+| Small aquariums | 4 | 0 | missing | BOOK |
+| Large aquariums | 4 | 0 | missing | BOOK |
+| Unique buildings | 4 | 0 | missing | BOOK |
+| Kiosk / pavilion tiles | 3 | 0 | missing | BOOK |
+| Animal universities and the generic tile | 7 | 0 | missing | BOOK |
+| New bonus tiles | 6 | 0 | missing: functions from a fan write-up | BOOK |
+| Replacement bonus tile | 1 | 0 | missing | BOOK |
+| Replacement association board | 1 | 0 | missing | BOOK |
+| Solo tile (35 / 45) | 1 | 0 | missing | BOOK |
+| Alternate counters per colour | 3 | 0 | missing | BOOK |
+| Animal-shaped project tokens per colour | 7 | 0 | missing | BOOK |
+| Outlines of aquariums and unique buildings, university bonuses | 6 | 0 | not public: rule book text has none; glossary could not be opened | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Base cards 001, 003, 005, 008-011, 101, 102, 131, 207, 208, 225-227, 250, 261, 262 | replaces: leave the box; new printings with "different" categories/continents, some re-powered | missing |  |
+| Base action cards and association board | replaces: replaced by new-layout versions and a new board | missing |  |
+| Sponsor-for-money bonus tile is used at once | replaces: new printing may be kept and used later | missing |  |
+| Set-up: action cards | adds: draft 2 alternates from 3 with passing; two different action types; redraw rule for three of a kind | missing |  |
+| Set-up: solo action cards | exception: draw 3, keep 2 of different types | missing |  |
+| Set-up: bonus tiles | adds: one extra random tile at reputation 15 | missing |  |
+| Reputation beyond 15 is appeal | exception: with the tile there you may take it instead of the 1 appeal | missing |  |
+| Seven categories | adds: sea animals are an eighth category | missing |  |
+| Special enclosures: petting, reptile, aviary | adds: small (2) and large (5) aquarium, next to water, each a water icon, one each, buildable with Build I | missing |  |
+| One animal, one home | adds: tokens of one sea animal may be split over both aquariums, never aquarium and reptile house | missing |  |
+| Rock/water need of an animal | adds: applies to every aquarium holding its tokens | missing |  |
+| Enclosure size decides where an animal fits | exception: a red size means aquarium only (still counts as small/large) | missing |  |
+| New special enclosure takes animals in | exception: only the first aquarium, once; the second takes none; reptiles may move back with a later reptile house | missing |  |
+| Release returns enclosure spaces | adds: choose which kind of special enclosure gives the tokens back | missing |  |
+| Refill of the display | exception: a wave card pushes out folder 1 and refills again; not at set-up | missing |  |
+| Each ability fires once for its own card | adds: playing a reef animal fires the reef effects of all reef animals in the zoo | missing |  |
+| Take a university from the board | adds: animal university only while the generic tile is there, one per player, one per break | missing |  |
+| University gives its printed bonus | adds: animal university: its animal icon, 1 research, search the deck for a card with that icon | missing |  |
+| Action powers are the same for everyone | replaces: 2 of your 5 cards have their own bonus or numbers | missing |  |
+| Bonus tiles act at once | adds: grey tiles are kept and used when wanted | missing |  |
+| "At most 25 appeal" sponsors in solo | exception: at starting appeal 10 or 20 they read 35 or 45 (also without this box) | missing |  |
+| Player counters and tokens | replaces: animal-shaped project tokens and new counters, no rule change | missing |  |
+| Turn order, end, final score, player counts | combination: unchanged | missing |  |
+| Map boxes used together with this one | combination: all maps stay usable; on map 9 a two-zone aquarium counts twice | missing |  |
+
+### Five Plots (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Zoo maps 11-14 and tournament map 15 | 5 | 0 | missing | FORUM |
+| Spaces, left edges and exact numbers of maps 11-15 | 5 | 0 | not public: searched shop texts and hobby blogs | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Advanced maps: dealt 2, keep 1 | adds: five more maps join the pool | missing |  |
+| Hand limit applies to all hand cards | exception: map 11: up to 3 stored cards do not count, cannot be stolen, pay 2 money each break | missing |  |
+| Strength is the slot number | replaces: map 12: covered numbers raise strengths (up to 3 on slots 1-2, 6 on slots 4-5) | missing |  |
+| Build from the border | replaces: map 13: start at a centre enclosure; full segments pay now and every break | missing |  |
+| Sponsors need the Sponsors action | exception: map 14: bonuses search for sponsors and play one free | missing |  |
+| Strength is raised only with X-tokens | adds: map 15: after the top project reward, discard a card to raise it | missing |  |
+
+### Guest Cards (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Promo petting animal | 1 | 0 | missing | LIST |
+| Promo person sponsor | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Zoo deck of 212 cards | adds: the 2 cards are shuffled in (214) | missing |  |
+| Petting animal: +3 appeal per petting icon | adds: this one gives 2 more when the petting yard touches water | missing |  |
+| No trigger on person sponsors | adds: each one played anywhere pays 2 money and 1 appeal; 5 in your zoo: 1 conservation at the end | missing |  |
+
+### Game Hall (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Promo unique building tile and its card | 2 | 0 | missing: name seen on a public database listing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 15 unique buildings | adds: one more building; function not public | not public: searched the web and the accessory project updates |  |
+
+### Redrawn Maps (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Rebalanced zoo maps printed with a 2026 accessory set | None | 0 | not public: number of boards not stated; searched the web | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Printed zoo maps | replaces: some are redrawn for balance; which and how: not public | not public: searched the web |  |
 
 
 ## wildmark
