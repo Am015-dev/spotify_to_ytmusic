@@ -151,7 +151,7 @@ function render(v) {
   $('bar').innerHTML = '<button class="ib" id="bmenu" aria-label="Menu">' + A.gl('menu') + '</button><span id="gen">' + (L.wide ? 'Generation ' : 'Gen ') + G.gen + (G.solo ? '/14' : '') + '</span><button class="sc" id="syou" data-w="points" style="' + pc(0) + '"><small>You</small><span data-pts>' + s[0] + '</span></button>' + (G.solo || L.wide ? '' : '<button class="sc" data-w="points" style="' + pc(s.indexOf(Math.max.apply(null, s.slice(1)), 1)) + '"><small>' + (s.length > 2 ? 'Best' : 'Rival') + '</small><span>' + Math.max.apply(null, s.slice(1)) + '</span></button>');
   var one = G.pl.length === 2; $('riv').className = one ? 'one' : 'many'; $('riv').innerHTML = G.solo ? '<div class="rm wood" style="--pc:#9a9a94"><span class="who"><b>Solo game</b><span>' + OHAI.left(G) + ' steps to go, ' + (15 - G.gen) + ' generations left</span></span></div>' : OH.others(0).map(function (p) { return rivalMat(p, one); }).join('');
   $('map').innerHTML = mapSVG(); UI.fresh = null;
-  $('rt').innerHTML = '<i class="gb temp' + (UI.ring.temp ? ' chg' : '') + '">' + A.gl('temp') + '</i>' + G.temp + '°' + (L.wide ? '<small>to 8°</small>' : ''); $('ro').innerHTML = G.oxy + '%<i class="gb oxy' + (UI.ring.oxy ? ' chg' : '') + '">' + A.gl('oxy') + '</i>';
+  $('rt').innerHTML = '<i class="gb temp' + (UI.ring.temp ? ' chg' : '') + '">' + A.gl('temp') + '</i>' + G.temp + '°' + (L.wide && G.temp < 8 ? '<small>to 8°</small>' : ''); $('ro').innerHTML = G.oxy + '%<i class="gb oxy' + (UI.ring.oxy ? ' chg' : '') + '">' + A.gl('oxy') + '</i>';
   $('sg').innerHTML = A.gl('cup') + '<span>' + (G.solo ? 'Points' : 'Goals') + '</span>'; $('sp').innerHTML = A.gl('special') + '<span>Projects</span>';
   myMat(v); myHand();
   if (L.wide) {
