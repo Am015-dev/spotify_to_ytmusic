@@ -1,5 +1,5 @@
 // Plays short and long wars between the computer players, in node, and prints one row per Empire plan.
-// node tools/war-sim.js [--war gold|long] [--n 200] [--secs 50] [--quick] [--d normal] [--g normal] [--procs 4] [--choices]
+// node tools/war-sim.js [--war gold|long] [--n 200] [--from 1] [--secs 50] [--quick] [--d normal] [--g normal] [--procs 4] [--choices]
 //   --quick: N=6 games per plan, invariants checked after every move; exit 1 on a violation, an error, or a game still running after 60 rounds.
 //   --choices: at --pos 10 random Empire decisions (act phase, no pending question, first or second die of a round) take the best
 //   candidate of each action kind, play each out --play 30 times with normal players from the same seeds, print the win % per kind.
@@ -96,17 +96,17 @@ function runPool(jobs, procs, deadline) {
 function pct(a, p) { var s = a.slice().sort(function (x, y) { return x - y; }); return s.length ? s[Math.floor(p * (s.length - 1))] : 0; }
 
 function table(results, plans) {
-  var lines = ['plan    games  Empire%  won by vp/kiln/taint/limit   rounds med (10-90)   dice  battles  lead changes'];
+  var lines = ['plan    games  Empire%  won by                       rounds med (10-90)   dice  battles  lead changes'];
   var all = [];
   plans.forEach(function (p) {
     var rs = results.filter(function (x) { return x.job.name === p.name && x.job.kind === 'game' && x.ok; }).map(function (x) { return x.r; });
     if (!rs.length) { lines.push(pad(p.name, 8) + '0'); return; }
     all = all.concat(rs);
-    var emp = rs.filter(function (r) { return r.side === 'D'; }).length, why = { vp: 0, kiln: 0, taint: 0, dawn: 0 };
+    var emp = rs.filter(function (r) { return r.side === 'D'; }).length, why = { vp: 0, kiln: 0, taint: 0 };
     rs.forEach(function (r) { why[r.why] = (why[r.why] || 0) + 1; });
     var rounds = rs.map(function (r) { return r.rounds; });
     lines.push(pad(p.name, 8) + pad(String(rs.length), 7) + pad((100 * emp / rs.length).toFixed(0), 9) +
-      pad(['vp', 'kiln', 'taint', 'dawn'].map(function (k) { return (k === 'dawn' ? 'limit' : k) + ' ' + why[k]; }).join(', '), 29) +
+      pad(['vp', 'kiln', 'taint'].map(function (k) { return k + ' ' + why[k]; }).join(', '), 29) +
       pad(pct(rounds, 0.5) + ' (' + pct(rounds, 0.1) + '-' + pct(rounds, 0.9) + ')', 21) +
       pad(avg(rs.map(function (r) { return r.duty; })).toFixed(1), 6) + pad(avg(rs.map(function (r) { return r.battles; })).toFixed(1), 9) +
       avg(rs.map(function (r) { return r.changes; })).toFixed(1));
@@ -124,11 +124,11 @@ function avg(a) { return a.length ? a.reduce(function (s, x) { return s + x; }, 
 function pad(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
 
 function parse(argv) {
-  var o = { war: 'gold', n: 200, secs: 50, quick: false, d: 'normal', g: 'normal', procs: 4, choices: false, pos: 10, play: 30 };
+  var o = { war: 'gold', n: 200, from: 1, secs: 50, quick: false, d: 'normal', g: 'normal', procs: 4, choices: false, pos: 10, play: 30 };
   for (var i = 0; i < argv.length; i++) {
     var a = argv[i];
     if (a === '--quick') o.quick = true; else if (a === '--choices') o.choices = true;
-    else if (a === '--war') o.war = argv[++i]; else if (a === '--n') o.n = +argv[++i]; else if (a === '--secs') o.secs = +argv[++i];
+    else if (a === '--war') o.war = argv[++i]; else if (a === '--n') o.n = +argv[++i]; else if (a === '--from') o.from = +argv[++i]; else if (a === '--secs') o.secs = +argv[++i];
     else if (a === '--d') o.d = argv[++i]; else if (a === '--g') o.g = argv[++i]; else if (a === '--pos') o.pos = +argv[++i]; else if (a === '--play') o.play = +argv[++i]; else if (a === '--procs') o.procs = +argv[++i];
     else throw new Error('unknown option ' + a);
   }
@@ -141,7 +141,7 @@ function main() {
   if (o.quick) o.n = 6;
   if (o.choices) return choices(o);
   var jobs = [];
-  for (var seed = 1; seed <= o.n; seed++) plans.forEach(function (p) { jobs.push({ kind: 'game', name: p.name, war: o.war, plan: p.plan, seed: seed, dLevel: p.d, gLevel: o.g, quick: o.quick, choice: false }); });
+  for (var seed = o.from; seed < o.from + o.n; seed++) plans.forEach(function (p) { jobs.push({ kind: 'game', name: p.name, war: o.war, plan: p.plan, seed: seed, dLevel: p.d, gLevel: o.g, quick: o.quick, choice: false }); });
   var deadline = o.quick ? 0 : started + o.secs * 1000;
   runPool(jobs, o.procs, deadline).then(function (res) {
     var bad = res.filter(function (x) { return !x.ok; });

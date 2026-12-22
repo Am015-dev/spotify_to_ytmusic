@@ -1,3 +1,10 @@
+# 22 Dec 2026, evening: gate C, a place and not a form
+- Title: `titleScene(w, h, crowd)` at the end of pics.js draws island, camp and explorers for the size of the window; signs are the same buttons; "Change rivals" opens a note.
+- My side: `PIC.heap` (bowls), `PIC.camp`, `renderAim` = the field journal (two pages on the laptop, a strip on the phone; a red ring = who is ahead), `slotsOf` = a card keeps its place in the fan for the round.
+- Gains: `haul()` sums the engine's events, so a good that was also paid is still named. The resting line counts the rival's whole turn. `UI.got` = the card a rival bought (picture in the line, no ring on the slot).
+- "Do it all": `idolWays` / `chainWay`; an idol and its gift are chosen by the player. Chains that need two idols have no button.
+- Test: gains-test.js. Not done: the result, "found" and stage cards are still plain paper cards; in solo play the crew's bought card is only told in words.
+
 # 22 Dec 2026: real rules, an aim on the table, plans (owner's 2nd no: "tap anywhere, no aim, not the real rules")
 - Rules: `rules-notes.md` (table real / ours / now, balance table), `RULES-CHECKLIST.md` = printed by `node logic-test.js --md`. `engine.js`, `data.js`, `ai.js` are new; saves of version 1 are dropped.
 - Table: `#aim` = the score row with six sources (ui1 renderAim, ui2 aimSlip). `reach()` in ui1 = everything my free actions make possible this turn: soft glow, green numbers on goods, "Do it all".
