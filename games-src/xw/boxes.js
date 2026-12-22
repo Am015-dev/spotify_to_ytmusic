@@ -50,3 +50,18 @@ addBox('x7',{
   m_catch:{n:'Launch Safety',slot:'Mo',pts:1,t:'A weapon you must discard to fire stays with you if the attack does not hit.'},
   m_veil:{n:'Veil Tuning',slot:'Mo',pts:2,t:'After you cloak or decloak, you may take a free evade action.'},
   m_shroud:{n:'Quick Shroud',slot:'Mo',pts:4,ship:'shade',t:'After you attack, you may take a free cloak action.'}});
+// ---------- x8: Compact aces ----------
+EXPS.push({k:'x8',n:'Compact aces',d:'Two Needle and two Keel aces, a refit that saves points, close-burst rockets and new crew.'});
+titleSlot('needle');
+addBox('x8',{
+  perrin:{n:'Perrin Locke',ship:'needle',ps:7,pts:24,u:['T','Ms'],uniq:1,ab:'perrin',t:'After you take a focus action or receive a focus token, you may take a free boost or barrel roll.'},
+  junia:{n:'Junia Vale',ship:'needle',ps:5,pts:22,u:['Ms'],uniq:1,ab:'junia',t:'Your agility is 1 higher while an enemy is at range 1.'},
+  halden:{n:'Halden Rusk',ship:'keel',ps:7,pts:29,u:['T','Sy','Ca','Tp','Tp'],uniq:1,ab:'halden',t:'When attacking, you may remove 1 stress token to change all focus results to hits.'},
+  nell:{n:'Nell Arrow',ship:'keel',ps:5,pts:26,u:['T','Sy','Ca','Tp','Tp'],uniq:1,ab:'nell',t:'You can fire torpedoes at enemies outside your firing arc.'}},{
+  u_lull:{n:'Delay Circuit',slot:'Sy',pts:1,t:'Your pilot skill counts as 0 during the Activation phase.'},
+  u_refit:{n:'Stripped Racks',slot:'Ms',pts:-2,ship:'needle',t:'Costs -2 points: your squad gets cheaper, and the missile slot is gone.'},
+  u_rockets:{n:'Close-Burst Rockets',slot:'Ms',pts:3,t:'Attack (focus): discard this card, keep the focus. Attack 2, range 1. Roll extra dice equal to your agility, up to 3.',wpn:WPN(2,[1,1],{need:'F',discard:1,agiDice:3})},
+  u_koa:{n:'Engineer Koa',slot:'C',pts:3,uniq:1,fac:0,t:'After you remove a stress token from your ship, you may take a focus token.'},
+  u_ferro:{n:'Decoy Officer Ferro',slot:'C',pts:2,uniq:1,fac:0,t:'Once per round, when a friendly ship at range 1-3 gets a focus token, you may give it an evade token instead.'},
+  t_proof:{n:'Proving Flight',slot:'Ti',pts:0,ship:'needle',minPs:2,addSlot:'T',t:'Your upgrade bar gains a talent slot. Two different talents only, pilot skill 2 or higher.'},
+  m_seat:{n:'Second Seat',slot:'Mo',pts:1,ship:'keel',addSlot:'C',t:'Your upgrade bar gains a crew slot.'}});

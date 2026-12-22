@@ -214,19 +214,19 @@
     { "rule": "Ion weapon gives 1 ion token", "change": "ion missile gives 2", "kind": "exception", "state": "in", "test": "boxes-test.js ion missile", "source": "LIST" }
    ] },
   { "id": "x8", "name": "Compact aces pack", "year": 2014, "switch": "off by default", "items": [
-    { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Needle", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Keel", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New system upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New missile upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 21, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Needle", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Keel", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New system upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New missile upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 21, "ours": 11, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Upgrades cost 0 or more", "change": "negative-cost upgrade lowers squad total", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Pilot skill from the card", "change": "a system sets skill 0 in Activation; latest effect wins", "kind": "exception", "state": "missing", "test": "", "source": "BOOK" }
+    { "rule": "Upgrades cost 0 or more", "change": "negative-cost upgrade lowers squad total", "kind": "adds", "state": "in", "test": "boxes-test.js u_refit", "source": "BOOK" },
+    { "rule": "Pilot skill from the card", "change": "a system sets skill 0 in Activation; latest effect wins", "kind": "exception", "state": "in", "test": "boxes-test.js u_lull", "source": "BOOK" }
    ] },
   { "id": "x9", "name": "Wave 5", "year": 2014, "switch": "off by default", "items": [
     { "what": "New ship classes (model, stats): Drifter, Anvilhead", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
