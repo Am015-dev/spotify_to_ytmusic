@@ -25,6 +25,7 @@ for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     body = body.replace(tag, '<script>\n' + rd(p).replace('</script', '<\\/script') + '\n</script>')
 out = h + body
+out = out.replace('<script>', '<script>\nconst GXM={' + re.search(r'^  menuList\(.*?return m\}(?=,$)', rd(SH('shell.js')), re.S | re.M).group(0) + '};\n</script>\n<script>', 1)   # the shared short menu alone, without the rest of shell.js
 open(os.path.join(D, 'via-tessera.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
 print('via-tessera.html', len(out.encode('utf-8')), 'bytes')

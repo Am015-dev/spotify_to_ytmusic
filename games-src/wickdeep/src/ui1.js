@@ -152,6 +152,7 @@ function renderHot() {
     b.addEventListener('click', function (e) { e.stopPropagation(); onBoardTap(k); });
     box.appendChild(b);
   });
+  var rc = $('regchip'); if (rc) rc.classList.toggle('under', [].some.call(box.children, function (b) { return b.offsetLeft + sz > rc.offsetLeft && b.offsetLeft < rc.offsetLeft + rc.offsetWidth && b.offsetTop + sz > rc.offsetTop && b.offsetTop < rc.offsetTop + rc.offsetHeight; }));   // the place name steps aside for a spot I may tap
   TURN.marks();
 }
 function drawNow() {

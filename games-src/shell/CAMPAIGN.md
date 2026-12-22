@@ -121,8 +121,51 @@ unlocked:[ids], last}`. Stars keep the best ever. `GNS.result({..., mode:'campai
    under(): SVG below the road, over(): SVG above it (the front half of a gate), bleed: colour outside}`. Draw past the box on all sides, other screen shapes show it.
 4. Hooks: `figure(castId)` -> `{src, ar}` cut-out picture and width/height · `me()` -> my piece, same shape · `mark(on)` -> SVG in a 24x20 box, `markName`
    ("crown"; never the word for the game's own points) · `startLine(def)` every head start in words (3.10) · `levelSetup(def, 'easy'|'medium'|'hard')` ·
-   `beforeStop(def)` -> Promise, e.g. a clip · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line.
+   `beforeStop(def)` -> Promise, e.g. a clip · `afterStop(def, result)` -> Promise, after a game and before its result (`result.won`, `.first`, `.stars`) · `showReward(unlock)` · `buttons()` extra header buttons · `extra` ("monster") · `done` last line.
 5. Easy / Medium / Hard is the whole journey's level: the rivals' `aiLevel` goes one step down / as written / one step up; the best level won is kept (`lv`).
    Measure it (`kot/campsim.js 20 all normal hard`).
+   `face(castId)` -> another picture for the cards (default `figure`). After two losses the card offers Easier game and Go on (`passed`; a later win still brings the prize).
 6. No words in the scenery: signs, plates and cards are plain panels drawn by the kit. Keep things off the road with a rule, not by eye (`clear()` in place.js).
 7. Theme with `--gxj-*`. Test: copy `kot/journey-test.js` (real taps, all stops, four screens), then look at both of the owner's sizes.
+
+## 6. The story, told on a stage (opt-in)
+`gx-story.js` + `gx-story.css`: figures act out short scenes before and after a game and between two regions. The game brings the words, figures, backdrops and things;
+the kit has the stage, the moves, the label, tap, Enter / Space / arrow, Skip / Escape, reduced motion. A game that does not call `GXStory.init` is unchanged.
+Build: inline both files, `gx-story.js` before the file that calls it. Look at a running example: `gx-story-test.html`. Test: `node gx-story-test.js [folder for pictures]`.
+```js
+GXStory.init({
+  story: window.JSTORY,                                   // journey-story.json, inlined by the build
+  figures: {
+    you: { box: [100, 180], moods: ['oh', 'sad'],         // drawn with these moods; every other mood gets a small sign beside the head
+      svg: mood => `<circle cx="50" cy="36" r="24" fill="#e9b98f"/><path d="M30 62h40l6 116H24z" fill="#3f6fa8"/>`,
+      arms: { box: [20, 60], pivot: [10, 8], hand: [10, 56], at: [[30, 70], [70, 70]],      // optional: left and right shoulder in the figure's box
+        svg: '<path d="M10 8v42" stroke="#5b8bc4" stroke-width="14" stroke-linecap="round"/>' } },
+    baker: { src: 'media/baker.webp', box: [120, 180], hand: [96, 120], faces: -1 }         // a cut-out picture that looks to the left
+  },
+  things: { loaf: { canvas: (g, w, h) => { g.fillStyle = '#c98a45'; g.fillRect(10, 30, 80, 45); } } },
+  backdrops: { green: { box: [200, 100], svg: '<path d="M0 0h200v100H0z" fill="#8fb56f"/>' }, hall: { src: 'media/hall.webp' } },
+  colours: { you: '#3f6fa8', baker: '#a8503f' }           // the name plate; made dark enough for white letters by the kit
+});
+const story = GXStory.hooks({ how: (def, r) => G.score[0] - G.score[1] <= 2 ? 'close' : r.stars === 3 ? 'big' : '' });
+GXC.init({ /* as in 2 */ journey: { wide: WIDE, tall: TALL, beforeStop: story.beforeStop, afterStop: story.afterStop } });
+```
+**The words**, `journey-story.json`: `{"cast": {id: name}, "bg": [backdrop of region 1, 2, ...], "scenes": {id: {bg, cast, lines}}, "stops": {stopId: {...}}}`. Stop ids = chapter ids.
+- A stop: `foe`, `before` [2 to 4 lines], `won` [1 or 2], `lost`; optional `close` and `big` (take the place of the first `won` line), `pre` / `post` (a scene of `scenes`
+  before the first line / after a win: the opening, between regions, the ending), `cast`, `after` (cast after the game), `bg` (without it the regions are equally long: with
+  regions of unequal length write it at every stop).
+- `cast`: `"you@24 baker@76"`, places 0 to 100. Without it: the first id of the cast and the foe. Another usual cast: `GXStory.init({cast: stop => 'you@20 wren@42 ' + stop.foe + '@78'})`.
+- A line: `"who(mood): words | acts"`, acts with blanks between them. Up to about 95 letters fit.
+- Moods: `oh sad cross sly flat`, or any the figure draws.
+- Acts: `+who@50` comes in, `who@30` walks, `-who` goes (`-who<` left, `-who>` right), `~who` turns, `who>loaf` holds, `who>` gives it away, `who<` drops it, `*moths5` five things fly about,
+  `who!move` with wave point cheer shrug jump nod shake laugh bow stitch sulk hips hide fall hug flap.
+
+**The pictures**: one of `canvas(g, w, h, mood)`, `svg` (what goes inside the svg tag, or a function of the mood) or `src` (address, or `{'': url, sad: url}`), drawn in `box` units (default 100 x 100).
+- Figure: feet on the lower edge, transparent ground, looking to the right (`faces: -1` if to the left), `size` 1 = a grown-up, `hand` where a thing is held, `glides: true` for ships and ghosts
+  (no steps). Without `arms` it leans and hops instead of waving. `figures`, `things`, `backdrops`, `colours` may each be a function of the name.
+- A picture that is missing or breaks shows a grey shape or nothing; the story goes on.
+
+**Play it yourself**: `GXStory.play(stopId, 'before' | 'won' | 'lost', done, how)` or `GXStory.play('r2', '', done)`. `done` runs once, at once if there are no words. `hooks()` plays 'before' only the
+first time a stop is opened and 'won' / 'lost' after every game.
+**The look**: `--gxs-room` round the stage, `--gxs-cloth` and `--gxs-cloth2` the curtain, `--gxs-sky`, `--gxs-paper` and `--gxs-ink` the label, `--gxs-go`, `--gxs-go-ink`, `--gxs-mark`, `--gxs-mark-off`, `--gxs-font`, `--gxs-round`.
+`frame: 'none'`, or an own frame as a picture that is stretched over the stage. `theme: 'my-class'` puts a class on the whole stage.
+**Read it all**: `?story=all`; one moment: `?story=c4:before`, `?story=c4:won:big,r2`. `?story=none` keeps it quiet.

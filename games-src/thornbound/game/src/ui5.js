@@ -113,9 +113,12 @@ function renderSideLog(){const el=$('#sidelog');if(!el)return;if(!UI.desk||!G||!
   for(const e of L){if(e.c!=='big'&&e.c!=='warn'&&!(e.m&&['inf','steal','elim','kcsteal','tac','fav','inv','move'].includes(e.m.k)))continue;if(e.r!==r){r=e.r;h+='<li class="lr">Round '+r+'</li>'}h+='<li><i style="background:'+(e.s>=0?fcol(e.s):'#777')+'"></i><span>'+esc(plain(e.t))+'</span></li>'}
   h+='</ol>';if(el._h!==h){el._h=h;el.innerHTML=h;const o=el.querySelector('ol');if(o)o.scrollTop=o.scrollHeight}}
 function renderMenu(){const el=$('#setbody');if(!el)return;
+  GX.short('setd',el,()=>[['Rules',()=>GX.show('rulesd')]].concat(typeof GXST!=='undefined'?[['Lessons','lessons']]:[],NET.on&&!isHost()?[]:[[NET.on?'New setup':'New game','newgame']]),()=>renderPrefs(el))}
+document.documentElement.classList.add('gx-plain');
+function renderPrefs(el){
   const seg=(a,cur,opts)=>'<div class="seg">'+opts.map(([v,l])=>'<button class="'+(String(cur)===String(v)?'on':'')+'" data-a="'+a+'" data-v="'+v+'">'+l+'</button>').join('')+'</div>';
-  el.innerHTML=(NET.on?'<div class="mrow"><button class="btn pri" data-a="netopen">Online lobby</button>'+(isHost()?'<button class="btn" data-a="newgame">Change setup</button>':'')+'<button class="btn" data-a="netleave">Leave the room</button></div>':'<div class="mrow"><button class="btn pri" data-a="newgame">New game / main menu</button><button class="btn" data-a="savenow">Save now</button></div>')+
-       (typeof tutBtn==='function'?'<div class="mrow">'+tutBtn('btn')+'</div>':'')+(typeof GXST!=='undefined'?'<div class="mrow"><button class="btn" data-a="lessons">Lessons: learn by playing</button></div>':'')+'<div class="mrow"><span>Hints</span>'+seg('gdset',UI.guide,[['full','On'],['light','Light'],['off','Off']])+'</div>'+
+  el.innerHTML=(NET.on?'<div class="mrow"><button class="btn pri" data-a="netopen">Online lobby</button>'+'<button class="btn" data-a="netleave">Leave the room</button></div>':'<div class="mrow"><span>Game</span><button class="btn" data-a="savenow">Save now</button></div>')+
+       (typeof tutBtn==='function'?'<div class="mrow"><span>First game</span>'+tutBtn('btn')+'</div>':'')+'<div class="mrow"><span>Hints</span>'+seg('gdset',UI.guide,[['full','On'],['light','Light'],['off','Off']])+'</div>'+
    (typeof hlpInit==='function'&&(hlpInit(),typeof GXH!=='undefined')?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):'')+
    '<div class="mrow"><span>Rival\'s moves</span>'+seg('spd',UI.pace,[['calm','Calm'],['fast','Fast'],['tap','Wait for my tap']])+'</div>'+
    '<div class="mrow"><span>Sound</span><button class="btn" data-a="snd" aria-pressed="'+UI.sound+'">'+(UI.sound?'On':'Off')+'</button><span>Music</span><button class="btn" data-a="mus" aria-pressed="'+UI.music+'">'+(UI.music?'On':'Off')+'</button><button class="btn" data-a="music">Pick the songs…</button></div>'+

@@ -180,3 +180,5 @@ body.wide #lt.sm{font-size:15px;line-height:1.15}
 body.wide .many.n4 .rm{gap:7px;padding:6px 8px}body.wide .n4 .por{width:42px;height:42px}body.wide .n4 .r1{font-size:1em}body.wide .n4 .r1 .cu{font-size:14px}body.wide .n4 .rs{gap:4px 6px}body.wide .n4 .who{min-width:78px}body.wide .n4 .r1 em{margin-left:1px}
 body.tall .n4 .rm{padding:3px;gap:4px;border-left-width:4px!important}body.tall .n4 .por{width:28px;height:28px}body.tall .n4 .who b{font-size:14px}
 @media (max-width:1699px){body.wide .many .r1 .cu{font-size:14px}body.wide .n4 .por,body.wide .n4 .who span{display:none}body.wide .many.n4 .rm{gap:5px;padding:6px 5px}body.wide .n4 .who{min-width:0}body.wide .n4 .rs{gap:4px}}
+/* reading windows: 45 to 75 letters a line */
+#win .bd :is(p,li){max-width:29em}
