@@ -240,6 +240,7 @@ R('Component: 28 pasture tiles, 7 of each of the 4 animal kinds, each tile showi
 R('Component: 56 building tiles, 7 of each of the 8 kinds', () => eq('56/7,7,7,7,7,7,7,7', cnt(t => t.t === 'bld') + '/' + VB.BLDKEYS.map(k => cnt(t => t.t === 'bld' && t.k === k)).join()));
 R('Component: 40 tiles have a black back (6 barges, 2 mines, 2 keeps, 6 Lore, 8 pastures, 16 buildings)', () => eq('40/6,2,2,6,8,16', cnt(t => t.b) + '/' + ['ship', 'mine', 'castle', 'know', 'pas', 'bld'].map(c => cnt(t => t.b && t.t === c)).join()));
 R('Component: every tile has a unique id', () => eq(164, new Set(VB.pool().map(t => t.id)).size));
+R('Component: the black-backed lore tiles are k7 k12 k14 k15 k24 k25, the other 20 light', () => { const kn = VB.pool().filter(t => t.t === 'know'); return eq('k7,k12,k14,k15,k24,k25/20', kn.filter(t => t.b).map(t => t.k).join() + '/' + kn.filter(t => !t.b).length); });
 R('Component: the back lane holds only black-backed tiles', () => { const G = G0(4); return eq(true, G.black.length === 8 && G.black.every(t => t && t.b)); });
 R('Component: the numbered stalls never hold a black-backed tile', () => { const G = G0(4); let ok = true; for (let d = 1; d <= 6; d++) G.depots[d].forEach(t => { if (!t || t.b) ok = false; }); return eq(true, ok); });
 R('Component: 4 players can play all 5 seasons without a stall or back-lane space left empty', () => { const G = G0(4); let bad = 0; for (let ph = 0; ph < 5; ph++) { for (let d = 1; d <= 6; d++) G.depots[d].forEach(t => { if (!t || t.b) bad++; }); G.black.forEach(t => { if (!t || !t.b) bad++; }); let k = 0; const cur = G.phase; while (G.phase === cur && !G.over && k++ < 30) burn(G); } return eq(0, bad); });
@@ -260,7 +261,7 @@ if (process.argv.includes('--md')) {
     'Run: `node logic-test.js` prints one line per failing rule (number, expected, got) and the total.', '',
     'Checked against: the published rulebook text (setup, storage, goods, barge/ship, selling, season end, colour and region bonus, final scoring, tie-break),',
     'cross-checked on 8 Nov 2026 against a rulebook summary page, plus our own `rules-notes.md`. The existing `rules-test.js` was written by the builders and is not used as evidence.', '',
-    'Not published, so ours: which 6 Lore tiles are black-backed, and how many animals each pasture tile shows.',
+    'Ours so far: how many animals each pasture tile shows.',
     'Not original rules and not tested here: the solo and 2 v 2 team modes.', '',
     'Not decidable from the published text: whether one meadow may hold two animal kinds. Our engine allows it (kinds are scored separately); no rule is asserted.', '',
     'W505 gameplay gate (8 Nov 2026), checked against the rulebook text and two rules pages: goods crates left on the stalls now stay into the next season (only',
