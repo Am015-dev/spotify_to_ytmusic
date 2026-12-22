@@ -30,36 +30,8 @@
 .cl{display:flex;flex-direction:column;align-items:center;color:#fff6e0;text-shadow:0 1px 2px #000a;background:#3b2a17d9;border-radius:6px;padding:2px 5px}
 .cl .pips{display:flex;gap:2px;margin-top:2px}.cl .pips i{width:9px;height:12px;border-radius:2px;background:#0003;box-shadow:inset 0 1px 1px #0004}.cl .pips i.on{background:#ffe1a0;box-shadow:0 1px 1px #0005}
 /* threat slots: two event cards, the left one strikes next */
-.mthr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tcard{min-height:54px;padding:8px;border-radius:8px;background:linear-gradient(#fbf0dc,#efe0bd);border:1px solid #a27c4a;box-shadow:0 3px 5px #0003;cursor:pointer}
-.tcard.hot{border-color:#9a2d1d;box-shadow:0 0 0 2px #c4452f66,0 3px 5px #0003}
-.tcard.empty{background:none;border:1px dashed #a88d5c;box-shadow:none;cursor:default}
-.tcard b{display:block}.tcard small{color:#5c3a1d}
 /* the action board: wooden spaces, one open */
 .mboard{padding:8px;border-radius:12px;background:linear-gradient(#8b5f36,#6a4524);box-shadow:inset 0 2px 0 #ffffff30,inset 0 -3px 0 #0004,0 3px 6px #0004}
-.msps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.msp{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:6px 4px;border-radius:8px;border:0;background:linear-gradient(#f3e2bb,#dcc28c);color:var(--ink);font:inherit;box-shadow:0 3px 0 #4b2f15,0 4px 6px #0004;cursor:pointer;transition:transform .12s}
-.msp b{font-size:14px}.msp .spw{display:flex;gap:2px;min-height:16px;align-items:center}.msp .spw small{color:#5c4526}
-.msp.on{transform:translateY(2px);background:linear-gradient(#fff6dc,#f0d9a5);box-shadow:0 1px 0 #4b2f15,0 0 0 3px #f2b84b}
-.msp.dim{background:linear-gradient(#e6d8b8,#d2bf95);box-shadow:0 1px 0 #4b2f15}.msp.dim .ai{opacity:.55}.msp.dim .spw small{color:#3f2d14}
-.msp.rec::after{content:'★';position:absolute;margin:-10px 0 0 46px;color:#c27a00;font-size:15px}
-.msp{position:relative}
-.mjobs{display:flex;flex-direction:column;gap:7px;margin-top:9px}
-.jc{position:relative;display:grid;grid-template-columns:1fr auto;gap:3px 8px;text-align:left;padding:9px 10px;border-radius:9px;border:1px solid #b99f67;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 3px 0 #c9b382,0 5px 8px #0003;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.jc:hover:not(.no){transform:translateY(-2px);box-shadow:0 5px 0 #c9b382,0 8px 12px #0003}
-.jc .jart{grid-row:1/4;grid-column:2;width:46px;height:46px;object-fit:cover;border-radius:6px}
-.jc .jt{grid-column:1;font-size:15px}.jc .star{color:#c27a00;font-style:normal;margin-right:4px}
-.jc .jg{grid-column:1;font-weight:600;color:#2c5a1f}
-.jc .jx{grid-column:1/3;color:#4d3c22;font-size:13px}
-.jc .jr{grid-column:1/3;display:flex;gap:6px;flex-wrap:wrap}
-.mk{padding:2px 7px;border-radius:10px;font-size:13px;font-weight:600}
-.mk.roll{background:#f6d8c8;color:#7a2a12}.mk.sure{background:#d6ead0;color:#1f4d17}
-.jc .jon{position:absolute;right:8px;bottom:8px;display:flex;gap:2px}
-.jc.rec{border-color:#c27a00;box-shadow:0 3px 0 #d9a440,0 0 0 2px #f2b84b,0 5px 8px #0003}
-.jc.has{background:#fff7e3}
-.jc.no{opacity:.55;cursor:not-allowed}
-.mnone,.mlater{margin:2px 4px;color:#f6e7c4;font-size:13px}
-.mdisc{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pc);box-shadow:inset 0 -2px 0 #0004,0 1px 1px #0006;border:1px solid #0005}
 /* castaway mats */
 .mcast{display:flex;flex-direction:column;gap:8px}
 .cmat{display:flex;gap:9px;align-items:center;padding:7px 9px;border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 28%,#f7ecd2),#f7ecd2 60%);border:1px solid #b99f67;box-shadow:0 2px 4px #0002}
@@ -122,7 +94,6 @@ html.bf #phview #phlabel{max-height:none!important;height:auto!important}
  #modal .mbox.start .morep .btn,#modal .mbox.start .morep .online>summary,#modal .mbox.start .morep .gxt-menu .tutb{height:100%;min-height:72px;font-size:13px}
 }
 /* critic 6: camp job stands out in the dock */
-.gx-dock .jc[data-place*="camp"]{border-color:#c99a35;box-shadow:inset 4px 0 0 #c99a35}
 /* critic 7: phone 3+ option sheet stacks in one column; three title cards share one fixed height */
 @media (max-width:600px){
  html.bf .bf-opts.n3,html.bf .bf-opts.n4,html.bf .bf-opts.n5,html.bf .bf-opts.n6{grid-template-columns:minmax(0,1fr)}
@@ -217,7 +188,6 @@ html.bf .gx-app[data-phs=story] #bfzoom{display:none!important}
 html.ph #labels .tl .pt:empty{display:none}html.ph #labels .tl b{gap:0;background:rgba(20,14,6,.86);border-radius:11px;padding:0 6px;box-shadow:0 0 0 1px rgba(255,220,160,.5)}
 html.ph #labels .tl .pn,html.ph #labels .tl.far .pn,html.ph #labels .tl .pt{background:none;box-shadow:none;min-width:0;padding:0 2px;color:#fff4d8}
 /* pop-up rows, tray, header */
-.bfr .b{display:inline-flex;align-items:center;gap:6px;font-size:16px!important}.bfr .b svg{width:22px;height:22px}.bfr .t em{font:700 14px/1 var(--sans);background:#23591f;color:#fff;border-radius:6px;padding:3px 6px;margin-right:4px}
 html.bf #ppop{font-size:16px}
 html.bf .gx-ibtn.bf-s .bf-sl{font-size:14px}
 html.bf #phview #phlabel .bfb{font-size:14px!important;text-transform:none;letter-spacing:0}
@@ -225,7 +195,6 @@ html.bf #phview #phlabel .bfb{font-size:14px!important;text-transform:none;lette
  html.bf .bf-opts .opt .os{font-size:15px}html.bf #bf .qwarn{font-size:15px}}
 /* mat: supply tokens and pawn discs are the same pieces */
 .tmat .tok{min-width:60px;padding:5px 6px}.tmat .tok .tk b{color:#fff}.tmat .tok.zero .rx{filter:grayscale(.7)}
-.tmat .spw .pd,.tmat .jon .pd{width:32px;height:32px;box-shadow:0 0 0 1px #2a2014}.tmat .spw .pd+.pd{margin-left:-10px}.tmat .spw .pd sub,.tmat .jon .pd sub{display:none}
 @media (min-width:1024px){html.bf .pd{width:46px;height:46px}html.bf .bfa s{width:38px;height:38px}html.sk-acts .bfa s .ai{width:32px;height:32px}html.bf .bfa.home .pd{width:42px;height:42px}
  html.bf .bfscn{font-size:17px;flex:0 0 auto}.dieb small,html.bf #bfres>span em,html.bf #bfres>span small,html.bf #bfres>span.bad small{font-size:16px!important}html.bf #bf[data-st=story] .bf-main{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.dieb svg,.bfscn.rolled h3,.bfscn.rolled ul,.bfscn .dieb small,.bfgl,html.bf .bfa.warn .pd{animation:none!important}html.bf .bfpop{animation-name:bfPopR}@keyframes bfPopR{0%,95%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}}
@@ -236,9 +205,6 @@ html.bf #bf .bfpw.set{background:#fffaf0;color:#2a2014;text-shadow:none}
 html.bf .bfa em{position:absolute;right:-9px;top:-7px;margin:0}
 #bfglow{z-index:0}html.bf #bfzoom:not([hidden]){display:grid;grid-template:44px 1fr/44px 44px;left:5px;right:auto;top:62px;bottom:6px;pointer-events:none}html.bf #bfzoom .gx-ibtn{pointer-events:auto}html.bf #bfzoom #phcamp{grid-column:1;align-self:end}
 html.bf .bfpc .bfpw{width:50px;height:50px;min-width:50px}
-.bfcards{display:flex;gap:6px;flex:0 0 auto}
-.bfth{flex:1 1 0;min-width:0;padding:6px 8px;border-radius:8px;background:#fffaf0;border:1px solid #b99f67;box-shadow:0 2px 3px rgba(90,60,20,.25);color:#2a2014;font:400 14px/1.2 var(--sans)}
-.bfth b{display:block;font-size:16px}.bfth.hot{border:2px solid #b3271c}.bfth.hot span{color:#8f1f14;font-weight:700}
 @media (min-width:1024px){html.bf .bfa .dots .pd{width:46px;height:46px}html.bf .bfpc .bfpw{width:64px;height:64px;min-width:64px}}
 html.bf .bfpop{width:max-content}
 html.bf .bfa .dots .pd+.pd{margin-left:-14px}html.bf .bfa s{margin-right:-10px}html.bf .bfa em{right:-4px;top:-9px}
@@ -249,13 +215,101 @@ html.bf .bfscn.ask h3{font-family:var(--sans)!important;font-variant:normal!impo
 .bf-opts .opt{justify-content:center}
 html.bf #bf .bfpw{overflow:visible}html.bf #bf .bfpw:has(.bfpic) .ico{display:none}html.bf #bf .bfpw sub{position:absolute;right:-5px!important;bottom:-4px!important}
 /* phone: the job list opens over the tray, so the place it talks about stays in sight */
-html.ph.bf.ph-p #ppop.tile:not([hidden]){position:fixed;inset:calc(108px + var(--sat,0px) + var(--bhb)) 0 0 0;max-height:none;border-radius:0;box-shadow:none;border-width:2px 0 0;z-index:20;display:flex;flex-direction:column}
-html.ph.bf.ph-p #ppop.tile .pp-b{flex:1;min-height:0;max-height:none;overflow-y:auto}
 html.ph #hud .phases span:not(.on),html.ph #hud .mt i:not(.on),html.ph #hud em,html.ph #hud .rleg{color:#e9dcc0!important;opacity:1}
 @media (max-width:600px){.bfscn .dieb{flex-direction:row;min-width:0;gap:4px}.bfscn .dieb svg{width:40px;height:40px;flex:0 0 40px}.bfscn .dice3{gap:6px}.bfscn .dice3 .dieb small{padding:2px 5px}
  .bfscn:not(.ask){padding-bottom:14px;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}}
 html.ph #labels .tl.sel .pn,html.ph #labels .tl.pulse .pn{background:none;color:#ffd76a;transform:none}
 /* very short phones: the pawns and the button come first; goal and threats stay in the camp drawer */
-@media (max-height:640px) and (max-width:600px){.bfcards{display:none}html.bf #bf{gap:4px;padding-top:4px}}
+@media (max-height:700px) and (max-width:600px){html.bf #bf{gap:4px;padding-top:4px}}
 @media (max-height:640px) and (max-width:600px){html.bf .bfa,html.bf .bfa.warn,html.bf .bfa.sure,html.bf .bfa.dice{min-height:34px;min-width:34px}html.bf .bfa .dots .pd,html.bf .bfa.home .pd{width:32px;height:32px}html.bf .bfa .dots .pd+.pd{margin-left:-17px}html.bf .bfa s{width:24px;height:24px}html.sk-acts .bfa s .ai{width:20px;height:20px}html.bf .bfa em{width:18px;min-width:18px;height:18px}html.bf .bfa em svg{width:18px;height:18px}.bfg{gap:0}html.bf .bfgl{scale:.8}}
 html.bf.ph-l #bfzoom:not([hidden]){grid-template:44px/44px 44px 44px}html.bf.ph-l #bfzoom #phcamp{grid-column:3;align-self:start}
+
+/* ===== places: every job is a place on the board; one ring per pawn, the ring says the odds ===== */
+:root{--cph:104px}
+html.bf:not(.ph-p){--cph:0px}
+.spot{position:relative;color:#2a2014;font:700 14px/1.1 var(--sans)}
+.spot .hit{position:relative;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:inherit;background:none;color:inherit;font:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.spot .rings .hit{display:inline-flex;gap:3px}.spot .rings .hit::after{content:'';position:absolute;inset:-6px -6px -6px 0}.spot.has{pointer-events:auto;cursor:pointer}
+.spot .rings{display:inline-flex;gap:3px;justify-content:center}
+.spot .ring,.spot .pin{box-sizing:border-box;width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--sans);font-style:normal;letter-spacing:-.03em}
+.spot .ring{border:2px dashed #7d5430;background:#fffaf0;color:#2a2014}
+.spot .ring.odds{border:2.500px solid #b4540a;background:#ffe9cf;color:#7a2a12}
+.spot .ring.ok{border:2.500px solid #2c7a36;background:#e2f2dc;color:#23591f}
+.spot .ring svg{width:19px;height:19px}
+.spot .pin{position:relative;min-height:0;min-width:0;padding:0;border:0;background:none;pointer-events:auto!important;cursor:pointer}
+.spot .pin .pd{width:34px;height:34px}
+.spot .tag{font-style:normal;font:700 14px/1.15 var(--sans);border-radius:6px;padding:1px 5px;white-space:nowrap;background:#fffaf0;color:#2a2014}
+.spot .tag.dice{background:#8a3c06;color:#fff}.spot .tag.short{background:#8f1f14;color:#fff}.spot .tag.go{background:#23591f;color:#fff}.spot .tag.lock{background:none;color:#4a3a22;white-space:normal;font-weight:600}
+.spot .hit:focus-visible{outline:3px solid #1c5fa8;outline-offset:2px}
+.spot.hot,.spot.look{animation:spLook .6s ease-in-out 3}.spot.hot{animation:none;filter:brightness(1.12)}
+@keyframes spLook{50%{box-shadow:0 0 0 5px #ffd76a}}
+/* on the island */
+.spot.isl:not(.has) .hit::after{content:'';position:absolute;inset:-5px}
+.spot.isl{position:relative;border-radius:21px;background:rgba(42,32,20,.8)}.spot.isl.has,.spot.isl:not(.has)>.hit{display:flex;justify-content:center;align-items:center;padding:3px}
+.spot.isl s{position:absolute!important;right:-10px;top:-14px;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#fffaf0;box-shadow:0 0 0 1.500px #2a2014;text-decoration:none}
+.spot.isl s .rx{width:24px;height:24px;flex-basis:24px}html.sk-acts .spot.isl s .ai{width:23px;height:23px}
+.spot .pin .tag{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:-8px;transform:translateX(-50%);box-shadow:0 0 0 1px #fff4d8;z-index:4;padding:0 3px}.spot.isl>.tag{position:absolute;left:-10px;top:-8px}
+.bfg:has(.spot){gap:12px}html.ph-p .bfg:has(.spot){flex-direction:row;gap:9px;align-items:flex-start;max-width:none}html.ph-p .spot.isl s{width:24px;height:24px;right:-7px;top:-12px}
+/* in the camp: the wooden row */
+#bfcampw,.cpls{--wd:linear-gradient(#a7774a,#7d5430)}
+#bfcampw{display:none}
+html.ph.bf.ph-p .gx-app[data-phs=plan] #bfcampw,html.ph.bf.ph-p .gx-app[data-phs=plan2] #bfcampw{display:flex;gap:5px;position:absolute;left:0;right:0;bottom:0;height:var(--cph);box-sizing:border-box;padding:5px 5px 7px 8px;background:var(--wd);box-shadow:inset 0 2px 0 #ffffff40;z-index:5}
+#bfcamp{flex:1;min-width:0;display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;touch-action:pan-x}
+#bfcamp>.spot{flex:0 0 calc((100% - 15px)/4);height:100%;scroll-snap-align:start}
+#bfmore{flex:0 0 44px;border:0;border-radius:9px;background:#4b2f15;color:#fff4d8;font:800 24px/1 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}#bfmore b{font-size:16px}
+html.ph.bf.ph-p .gx-app[data-phs=plan] .gx-board .view,html.ph.bf.ph-p .gx-app[data-phs=plan2] .gx-board .view{bottom:var(--cph)}
+#bfcampw.look,.cpls.look{animation:spLook .6s ease-in-out 3}
+.cpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;border-radius:12px;background:var(--wd);box-shadow:inset 0 2px 0 #ffffff40,inset 0 -3px 0 #0003;flex:0 0 auto}
+.spot.plc{min-width:0;border-radius:9px;background:linear-gradient(#fff6dc,#ecd6a4);box-shadow:0 2px 0 #4b2f15;box-sizing:border-box}
+.spot.plc.has,.spot.plc:not(.has)>.hit{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;width:100%;height:100%;padding:4px 3px;box-sizing:border-box}
+.spot.plc b:first-child{flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spot.plc.lock .mid{min-height:0;height:32px;flex-shrink:0}.spot.plc.lock{text-align:center}.spot.plc .mid{display:flex;align-items:center;justify-content:center;gap:4px;min-height:32px}
+.spot.plc .pa{width:32px;height:32px;object-fit:contain;border-radius:6px;display:grid;place-items:center}html.sk-acts .spot.plc .pa .ai{width:32px;height:32px}
+.spot.plc .cost{display:inline-flex;gap:3px}html .spot.plc .cost .rx{width:20px;height:20px;flex-basis:20px}
+.spot.plc .tag:not(.lock):not(.go){position:absolute;right:-2px;top:20px}
+.spot.plc.threat{background:linear-gradient(#ffe6dd,#eeb8a6)}
+.spot.plc.no{background:linear-gradient(#e0d0a8,#cdb988)}.spot.plc.no .pa{opacity:.6}
+.spot.plc.lock{background:linear-gradient(#d3c7a6,#bfae86)}
+.spot.plc.has{box-shadow:0 2px 0 #4b2f15,0 0 0 2.500px #f2b84b}
+/* tonight: what the island takes unless a pawn stops it */
+.tonight{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto}
+.rk{flex:1 0 auto;max-width:200px;height:44px;box-sizing:border-box;padding:1px 9px;border-radius:9px;border:2px solid #b99f67;background:#fffaf0;color:#2a2014;font:600 14px/1.2 var(--sans);text-align:left;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.rk b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk span{white-space:nowrap}html .tonight .rk .rx{width:18px;height:18px;flex-basis:18px}.rk .tk{gap:2px;margin-right:3px}
+.rk.bad{border-color:#b3271c;background:#ffe7e0}.rk.dice{border-color:#b4540a;background:#fff0db}.rk.ok{border-color:#2c7a36;background:#e8f4e2}
+/* life on the pawn */
+.bfpw .lf{position:absolute;left:-7px;bottom:-5px;z-index:3;min-width:20px;height:20px;padding:0 3px;box-sizing:border-box;border-radius:10px;background:#b3271c;color:#fff;font:800 14px/20px var(--sans);text-align:center}
+.bfpw .lf.low{outline:2px solid #ffd76a}
+/* dice on the board */
+#bfdice{position:absolute;left:0;top:0;z-index:7;display:flex;gap:10px;padding:8px 10px;border-radius:14px;background:#3f6b4a;border:3px solid #7d5430;box-shadow:0 6px 16px rgba(0,0,0,.5);pointer-events:none}
+#bfdice .dv{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px}
+#bfdice svg{width:50px;height:50px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+#bfdice small{font:700 14px/1.1 var(--sans);color:#fff;white-space:nowrap}
+#bfdice.roll .dv{animation:dvT .5s calc(var(--j)*70ms) ease-in-out 2}
+@keyframes dvT{0%{transform:none}35%{transform:translateY(-22px) rotate(160deg)}70%{transform:translateY(0) rotate(320deg)}100%{transform:rotate(360deg)}}
+.bfscn.rolled h3,.bfscn.rolled ul{animation-delay:1s}
+/* the coach speaks in the tray */
+.coachslot{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:10px;background:#fff6dc;border:2px solid #c99a3e;color:#2a2014;font:600 15px/1.25 var(--sans)}
+.coachslot b{color:#7a3b12}.coachslot span{flex:1}.coachslot button{width:44px;height:44px;flex:0 0 44px;border:0;background:none;color:#2a2014;font-size:18px;cursor:pointer}
+/* phone budget: one status row, one tonight row, one pawn row, one button row */
+html.ph.bf.ph-p #phview:not([hidden]){min-height:48px;height:48px;box-sizing:border-box}
+html.ph.bf.ph-p #phview #phlabel{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
+html.ph.bf.ph-p #phview #phlabel .bfb{margin:0;white-space:nowrap}html.ph.bf.ph-p #phview #phlabel .bft{font-size:16px}
+@media (max-width:600px){html.bf #bf{gap:6px;padding:6px 8px calc(6px + var(--sab,0px))}html.bf #bf .pawnrow.bf-pw{flex-wrap:nowrap;gap:2px}
+ html.bf .bfpc{flex:1 1 0;min-width:0;max-width:none}html.bf .bfpc .bfpw{width:46px;height:46px;min-width:46px}
+ html.ph.bf .bf-main .btn,html.ph.bf .gx-ibtn.bf-s{min-height:50px;height:50px}}
+@media (max-width:600px){html.ph.bf #bf .bfpn i,html.ph.bf #bf .bfpn br{display:none}}
+/* a pawn on the board leaves a shadow in the tray */
+html.bf #bf .bfpw.set:not(.bad)>:not(.lf):not(sub){opacity:.35}html.bf #bf .bfpw.set{border-style:dashed}
+@media (min-width:1024px){.spot .ring,.spot .pin,.spot .pin .pd{width:46px;height:46px;flex-basis:46px;font-size:17px}.spot{font-size:16px}.spot .tag{font-size:16px}.spot.isl{border-radius:30px}.spot.isl.has,.spot.isl:not(.has)>.hit{padding:6px}.spot.isl s{width:38px;height:38px;right:-14px;top:-22px}.spot.isl s .rx{width:34px;height:34px}html.sk-acts .spot.isl s .ai{width:34px;height:34px}
+ .spot.plc{min-height:132px}.spot.plc.has,.spot.plc:not(.has)>.hit{padding:7px 5px;min-height:132px}.spot.plc b:first-child{flex:0 0 auto;font-size:16px}.spot.plc .ring,.spot.plc .pin,.spot.plc .pin .pd{width:42px;height:42px;flex-basis:42px}.spot.plc .pa,html.sk-acts .spot.plc .pa .ai{width:44px;height:44px}.spot.plc .tag:not(.lock):not(.go){top:30px}
+ .tonight{flex-wrap:wrap;overflow:visible}.rk{font-size:16px;height:54px}.bfpw .lf{font-size:16px;height:24px;line-height:24px;min-width:24px;border-radius:12px}
+ #bfdice svg{width:76px;height:76px}#bfdice .dv{min-width:92px}#bfdice small{font-size:18px}}
+@media (hover:hover){.spot:not(.no):not(.lock):hover{filter:brightness(1.07)}}
+@media (prefers-reduced-motion:reduce){.spot,#bfdice .dv,#bfcampw,.cpls{animation:none!important}}
+@media (max-height:700px) and (max-width:600px){html.ph.bf #bf .bfpn{display:none}html.ph.bf #bf .bfpc .bfpw{width:42px;height:42px;min-width:42px}html.bf #bf{gap:7px}}
+@media (max-height:600px) and (max-width:600px){:root{--cph:92px}.spot.plc .mid{min-height:24px}.spot.plc .pa,html.sk-acts .spot.plc .pa .ai{width:24px;height:24px}}
+@media (min-width:1024px){html.bf .bfpc .bfpn{min-height:38px}html.bf.ph-l #bf[data-st^=plan] .pawnrow,html.bf.ph-l #bf[data-st^=plan] .bf-main{order:-1}}
+#bfcamp>.off{visibility:hidden}
+@media (max-width:600px){.spot.plc b:first-child{letter-spacing:-.035em}.spot.plc.has,.spot.plc:not(.has)>.hit{padding:4px 1px}}
+/* the painted frame is 16 px wide: the words stay inside it */
+#modal .mbox.start .morep .gxt-menu{padding:10px 17px!important}

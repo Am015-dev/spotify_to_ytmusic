@@ -58,7 +58,7 @@
     window.TUTPH = true; try { PHN.apply(); } catch (e) { } try { boot3D(); } catch (e) { }
     if (typeof NET !== 'undefined' && NET.on) netLeave(true);
     Object.assign(UI, { mode: 'solo', camp: null, info: false, stats: false, rules: false, build: null, draft: {}, pass: null, sel: null, sugCache: null, autoSetup: false, advOpen: false, hints: false, hold: null, holdK: [], paused: false, sumSeen: 0 });
-    L.on = true; L.n = 0; L.shots = []; L.force = null; L.relock = sp.relock || null;
+    L.on = true; L.n = 0; L.shots = []; L.force = null; L.shown = false; L.relock = sp.relock || null; aimSay = '';
     L.a0 = sp.a0 || []; L.d0 = sp.d0 || []; L.a1 = sp.a1 || ['blank']; L.d1 = sp.d1 || []; L.foe = sp.foeMove || { s: 2, t: 'S' };
     newGame({ fac: [0, 1], players: [{ human: true }, { human: false, lvl: 'easy' }], squads: [[{ p: sp.me || 'kael', u: [] }], [{ p: sp.foe || 'slate', u: [] }]], ex: { noRocks: true }, seed: sp.seed || 20261124 });
     while (G.phase === 'ask' && G.q && G.q.key === 'deploy' && G.round === 0) { var q = G.q; resolveAsk(q.opts[Math.floor(q.opts.length / 2)].k); if (G.q && G.q.kid === q.kid) break; }
@@ -76,10 +76,59 @@
   var ring = function () { return $('.bfring.need') || $('.qc.me'); };
   var noShot = 'Your guns fire forward only, and the Slate ended outside that arc. Straight moves keep it ahead.';
 
+  // ---- aim: the goal line follows what is on screen. Unmatched states keep the last text shown (aimSay, reset in stage()).
+  var AIM_START = 'Destroy rival ships to win. Tap your ship.', aimSay = '';
+  var aimPick = function () {
+    var m = me(), f = foe(), W = BF.wave;
+    if (W && W.path && W.a === f.id) return 'The Slate flies its move first.';
+    if (W && W.path && W.a === m.id) return 'You fly your move.';
+    if (G.atk && G.atk.a === f.id) return 'The Slate has you in its arc, so it shoots back.';
+    if (G.phase === 'plan') {
+      if (BF.sel) {
+        var pk = UI.draft.s1;
+        if (pk == null) return 'Keep the Slate in front of you: tap a straight arrow.';
+        var pose = finalPose(m, B(m), dialOf(m)[pk]);
+        return inArcOf(m, pose).some(function (x) { return x.e === f; }) ? 'The Slate is in your gold arc. Tap Lock.' : 'From there you cannot shoot. Try a straight arrow.';
+      }
+      if (UI.draft.s1 != null) return 'Tap Fly: every ship now flies its move.';
+      return AIM_START;
+    }
+    if (G.phase === 'action' && G.cur === m.id) return 'Take Focus: each eye you roll becomes a hit.';
+    if (G.phase === 'target' && G.cur === m.id) return 'The Slate is in your arc. Tap Shoot.';
+    if (G.phase === 'amod' && G.atk && G.atk.a === m.id) {
+      if (G.atk.dice.indexOf('focus') >= 0 && m.focus > 0) return 'You rolled an eye. Tap Use focus: it becomes a hit.';
+      return 'Those are your hits. Now the Slate dodges.';
+    }
+    return null;
+  };
+  var aimGoal = function () {
+    try { var t = aimPick(); if (t) aimSay = t; } catch (e) { }
+    return aimSay || AIM_START;
+  };
+  // the card only draws its goal on its own events: keep the goal text (card and minimised chip) on the current step
+  var syncGoal = function () {
+    if (!live()) return;
+    var s = GXST.active(); if (!s || typeof s.goal !== 'function') return;
+    var t = s.goal(), g = $('.gxst-play .gxst-goal'), c = $('.gxst-chip');
+    if (g && g.textContent !== t) g.textContent = t;
+    if (c && c.textContent !== s.title + ': ' + t) c.textContent = s.title + ': ' + t;
+  };
+  { var oR = render; render = function () { var r = oR.apply(this, arguments); try { syncGoal(); } catch (e) { } return r; }; }
+  setInterval(function () { try { syncGoal(); } catch (e) { } }, 250);
+  // the lesson card on a laptop: a strip under the last ship card of the left (your) column, never over the ship cards
+  var laptopSlot = function () {
+    if (!(innerWidth >= 1200 && innerWidth > innerHeight * 1.4)) return null;
+    var sec = document.querySelector('#bfside section.y');
+    if (!sec || !sec.getClientRects().length) return null;
+    var r = sec.getBoundingClientRect(), cards = sec.querySelectorAll('.scard'), last = cards[cards.length - 1];
+    var top = last ? last.getBoundingClientRect().bottom + 8 : r.top + 40;
+    return { left: r.left + 6, top: top, width: r.width - 12, height: Math.max(0, Math.min(340, innerHeight - 60 - top)) };
+  };
+
   var lessons = [
-    { id: 'aim', title: 'Aim', rule: 'You can only shoot what is inside your forward arc. Straight moves keep a target ahead; turns swing the nose away.', par: 2,
-      goal: 'Win by destroying rival ships. Tap your ship, fly straight.',
-      setup: function () { return stage({ mp: ME, fp: FOE, a0: ['hit', 'blank', 'blank', 'blank'], d0: [], d1: [] }); },
+    { id: 'aim', title: 'Aim', rule: 'You can only shoot what is inside your forward arc. Straight moves keep a target ahead; turns swing the nose away.', par: 3,
+      goal: aimGoal,
+      setup: function () { return stage({ mp: ME, fp: FOE, a0: ['hit', 'focus', 'blank', 'blank'], d0: [], d1: [] }); },
       success: function () { return harm(foe()) > 0; },
       fail: function () { return over() ? (mine().length ? 'The shot missed. Try again.' : noShot) : false; },
       hints: ['Where will the Slate be, and which of your moves keeps it in front?', { say: 'Fly straight: the Slate stays in your arc.', target: man(1, 'S') }],
@@ -132,7 +181,9 @@
   var go = function () {
     if (!(typeof UI !== 'undefined' && typeof GX !== 'undefined' && window.GXH && typeof render === 'function')) { setTimeout(go, 200); return; }
     GXST.init({ game: 'nebula-aces', scenarios: lessons, noBtn: true, dock: innerWidth < 600 ? 'top' : null, keepClear: ['.bfring', '#bfdial', '#bfbtns', '#bfdice', '.bfm', '.bfact', '.bftgt', '#bftop', '.bfdial'],
-      settled: function () { return !!G && G.phase !== 'setup' && !UI.busy; } });
+      phoneSlot: laptopSlot,
+      // judge only what the player has seen: wait for the step on screen. The aim lesson ends right after my own shot's result, before the Slate answers
+      settled: function () { if (!G || G.phase === 'setup' || UI.busy) return false; var w = BF.wave, s = GXST.active(); if (w && w.R && w.R.a === 's1') { L.shown = true; return false; } return !(w || UI.hold) || (!!L.shown && !!s && s.id === 'aim'); } });
     window.addEventListener('gxst', function (ev) {
       var t = ev.detail && ev.detail.type;
       var say = t === 'picker' && $('.gxst-say'); if (say) say.textContent = 'Win by destroying every rival ship. Tap a lesson.';

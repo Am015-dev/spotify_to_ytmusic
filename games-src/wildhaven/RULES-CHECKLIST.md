@@ -178,7 +178,7 @@ Source tags: RB = publisher rulebook, FAQ = publisher errata/FAQ, WIKI = online 
 130. [WIKI] Reef Sea Lion (a422): plays for 18 and gives 7 appeal, 1 conservation; Bask: Sell up to 3 hand cards for 4 money each.
 131. [WIKI] Kelp Sea Lion (a423): plays for 17 and gives 6 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
 132. [WIKI] Outback Dog (a424): plays for 13 and gives 3 appeal; Pack: Gain 1 appeal per predator icon in your zoo.
-133. [WIKI] Night Screecher (a425): plays for 11 and gives 4 appeal, 1 reputation; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
+133. [WIKI] Night Leafnose (a425): plays for 11 and gives 4 appeal, 1 reputation; Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.
 134. [WIKI] Savanna Elephant (a426): plays for 36 and gives 10 appeal, 1 reputation; Grit: Draw 2 final scoring cards, keep 1.
 135. [WIKI] Broadlip Rhino (a427): plays for 24 and gives 9 appeal; Claim: Take any 1 base conservation project that is not in play into your hand.
 136. [WIKI] Treetop Giraffe (a428): plays for 16 and gives 7 appeal; Rally: After this action, you may move your Sponsors card to slot 1 or slot 5.
@@ -212,9 +212,9 @@ Source tags: RB = publisher rulebook, FAQ = publisher errata/FAQ, WIKI = online 
 164. [WIKI] Rock Macaque (a456): plays for 13 and gives 6 appeal; Swipe: The rival with the most appeal gives you 1 hand card or 5 money (they choose).
 165. [WIKI] Painted Mandrill (a457): plays for 28 and gives 9 appeal, 2 conservation; Echo: Put a Double token on your Cards card.
 166. [WIKI] Hot Spring Macaque (a458): plays for 18 and gives 7 appeal; Double Swipe: Swipe from the rival with most appeal and from the rival with most conservation.
-167. [WIKI] Crimson Leg Douc (a459): plays for 17 and gives 7 appeal, 1 reputation; Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.
-168. [WIKI] Spectacled Langur (a460): plays for 12 and gives 5 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
-169. [WIKI] Big-eye Tarsier (a461): plays for 14 and gives 3 appeal, 2 reputation; Leap: Move the break marker 4 spaces and gain 4 money.
+167. [WIKI] Whitehand Gibbon (a459): plays for 17 and gives 7 appeal, 1 reputation; Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.
+168. [WIKI] Crested Leaf Langur (a460): plays for 12 and gives 5 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
+169. [WIKI] Slim Night Loris (a461): plays for 14 and gives 3 appeal, 2 reputation; Leap: Move the break marker 4 spaces and gain 4 money.
 170. [WIKI] Plains Langur (a462): plays for 13 and gives 6 appeal; Leap: Move the break marker 3 spaces and gain 3 money.
 171. [WIKI] Whiteface Capuchin (a463): plays for 11 and gives 5 appeal; Swipe: The rival with the most appeal gives you 1 hand card or 5 money (they choose).
 172. [WIKI] Long-limb Spider Monkey (a464): plays for 17 and gives 6 appeal, 1 conservation; Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.
@@ -223,7 +223,7 @@ Source tags: RB = publisher rulebook, FAQ = publisher errata/FAQ, WIKI = online 
 175. [WIKI] Canopy Squirrel Monkey (a467): plays for 12 and gives 5 appeal; Quick Wit: After this action, you may move any 1 of your action cards to slot 1.
 176. [WIKI] Crested Tamarin (a468): plays for 15 and gives 4 appeal, 1 conservation, 1 reputation.
 177. [WIKI] Great River Crocodile (a469): plays for 13 and gives 9 appeal; Double Snap: Twice: take any 1 card from the display (refill in between).
-178. [UNVERIFIED] Emerald Mamba (a470): plays for 13 and gives 6 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
+178. [UNVERIFIED] Emerald Tree Snake (a470): plays for 13 and gives 6 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
 179. [WIKI] Desert Tortoise (a471): plays for 22 and gives 6 appeal, 1 conservation; Bask: Sell up to 3 hand cards for 4 money each.
 180. [WIKI] Boulder Monitor (a472): plays for 12 and gives 5 appeal; Bask: Sell up to 3 hand cards for 4 money each.
 181. [WIKI] Sunrise Agama (a473): plays for 9 and gives 3 appeal; Bask: Sell up to 2 hand cards for 4 money each.
@@ -245,7 +245,7 @@ Source tags: RB = publisher rulebook, FAQ = publisher errata/FAQ, WIKI = online 
 197. [WIKI] Estuary Crocodile (a489): plays for 23 and gives 9 appeal; Double Snap: Twice: take any 1 card from the display (refill in between).
 198. [WIKI] Sand Goanna (a490): plays for 15 and gives 6 appeal; Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.
 199. [WIKI] Frillneck (a491): plays for 12 and gives 5 appeal; Dash: Draw 1 deck cards.
-200. [UNVERIFIED] Desert Taipan (a492): plays for 10 and gives 5 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
+200. [UNVERIFIED] Desert Death Adder (a492): plays for 10 and gives 5 appeal; Sting: Every rival ahead of you on appeal takes 2 Sting token(s).
 201. [WIKI] Spike Devil (a493): plays for 6 and gives 3 appeal.
 202. [WIKI] Plains Ostrich (a494): plays for 20 and gives 8 appeal; Dash: Draw 2 deck cards.
 203. [WIKI] Quill Hunter (a495): plays for 14 and gives 4 appeal, 1 conservation.
@@ -273,10 +273,10 @@ Source tags: RB = publisher rulebook, FAQ = publisher errata/FAQ, WIKI = online 
 225. [WIKI] Chuckle Kingfisher (a517): plays for 9 and gives 0 appeal; Icon: Gain 1 appeal per Oceania icon in all zoos (max 8).
 226. [WIKI] Plume Dancer (a518): plays for 15 and gives 5 appeal; Strut: Up to 1 times: place a free kiosk or pavilion.
 227. [WIKI] Billy Goat (a519): plays for 7 and gives 3 appeal.
-228. [WIKI] Woolly Ewe (a520): plays for 7 and gives 3 appeal.
+228. [WIKI] Blackface Ewe (a520): plays for 7 and gives 3 appeal.
 229. [WIKI] Pony (a521): plays for 7 and gives 3 appeal, 1 reputation.
 230. [WIKI] Little Donkey (a522): plays for 7 and gives 3 appeal; Tinker: Gain 1 X-token.
-231. [WIKI] Lop Rabbit (a523): plays for 7 and gives 3 appeal.
+231. [WIKI] Burrow Rabbit (a523): plays for 7 and gives 3 appeal.
 232. [WIKI] Curly Pig (a524): plays for 7 and gives 3 appeal; Rummage: Up to 1 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.
 233. [WIKI] Cavy (a525): plays for 7 and gives 3 appeal.
 234. [WIKI] Fleece Alpaca (a526): plays for 7 and gives 3 appeal.

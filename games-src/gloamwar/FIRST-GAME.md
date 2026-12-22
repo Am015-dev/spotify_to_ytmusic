@@ -6,8 +6,8 @@ One story in four stages, real rules, easy to say aloud. Owner status: please re
 
 | Stage | You must | Each turn you choose | New on the table | Lost when |
 |---|---|---|---|---|
-| 1 The relic | carry it 4 steps, Lychnia to Hydrea, in 3 days | walk now (odds shown) or hide until tomorrow | one road, the relic, 2 searching dice, corruption | corruption 4, or 3 days gone |
-| 2 The armies | hold Hydrea and Dendropolis for 3 turns against one raider army | which army marches, or strike first | armies, battles, raiders | one of the two cities falls |
+| 1 The relic | carry it 4 steps, Lychnia to Hydrea, in 3 days | walk now (odds shown) or hide until tomorrow | one road, the relic, 2 Watch dice, corruption | corruption 4, or 3 days gone |
+| 2 The armies | hold Hydrea for 3 turns against one raider army | which army marches, or strike first | armies, battles, raiders | Hydrea falls |
 | 3 The dilemma | carry it 4 more steps, Hydrea to Argyra, in 4 turns while Hydrea holds | an Envoy die walks the relic OR leads an army; a Legion die only marches | rolled dice, the rival's Eye | corruption 6, Hydrea falls, or 4 turns gone |
 | 4 The war | the full game: relic to the Furnace, or 4 city points | everything | cards, nations, heroes, lamps, sieges, whole map | corruption 12, or 10 rival points |
 

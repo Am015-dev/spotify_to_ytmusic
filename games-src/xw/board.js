@@ -43,7 +43,7 @@ const LOW=()=>innerHeight<620;/* a short phone frames the chosen move only, so t
 const XY=s=>({x:s.x,y:s.y});
 function around(s,r){r=r||B(s)*1.2;return [{x:s.x-r,y:s.y-r},{x:s.x+r,y:s.y+r}]}
 function framePts(k){const all=alive();const pts=[];const add=a=>{for(const p of a)pts.push(p)};
-  if(k==='plan'&&BF.sel){const s=ship(BF.sel);add(around(s,B(s)*.9));if(window.NBL&&NBL.on)alive().filter(e=>e.side!==s.side).forEach(e=>add(around(e,B(e)*1.5)));/* a lesson's target stays in view while aiming */dialOf(s).forEach((m,i)=>{if(LOW()&&i!==UI.draft[s.id])return;const p=finalPose(s,B(s),m);add(around(p,B(s)*.75))});return dialOn()?{pts,min:200,sd:16,tp:LOW()?48:58,bp:()=>BF.dial?BF.dial.offsetHeight+(LOW()?-36:6):270}:{pts,min:200,sd:30,tp:104}}
+  if(k==='plan'&&BF.sel){const s=ship(BF.sel);add(around(s,B(s)*.9));alive().filter(e=>e.side!==s.side).forEach(e=>add(around(e,B(e)*1.2)));/* every living rival stays in view while aiming */dialList(s).forEach(o=>{const p=finalPose(s,B(s),o.m);add(around(p,B(s)*.75))});return dialOn()?{pts,min:200,sd:16,tp:LOW()?48:58,bp:()=>BF.dial?BF.dial.offsetHeight+6:270}:{pts,min:200,sd:30,tp:104}}
   if(k==='action'||k==='sub'){const s=ship(G.cur);add(around(s,B(s)*1.6));if(k==='action')all.forEach(o=>add(around(o)));if(k==='sub'&&BF.sub){if(BF.sub.opts)BF.sub.opts.forEach(o=>o.p&&add(around(o.p,B(s)*.8)));if(BF.sub.targets)BF.sub.targets.forEach(id=>add(around(ship(id))))}return {pts,min:400,tp:80,sd:34,bp:k==='action'?96:0}}
   if(k==='target'){const s=ship(G.cur);add(around(s));for(const w of weaponsFor(s))for(const t of w.targets)add(around(ship(t.id)));return {pts,min:340,tp:140,sd:50}}
   if(k==='dice'&&G.atk){add(around(ship(G.atk.a),B(ship(G.atk.a))*1.3));add(around(ship(G.atk.d),B(ship(G.atk.d))*1.3));return {pts,min:220,sd:40,tp:64,bp:()=>dice.offsetHeight+Math.max(0,132-(bar?bar.offsetHeight:0))}}
@@ -87,8 +87,9 @@ function caption(side,t){let m;const S=n=>{const s=byN(n,side);return s?nmS(s):e
   if(m=t.match(/^(.+) is destroyed!/))return {h:`${S(m[1])} is destroyed!`,a:id(m[1])};
   if(m=t.match(/^(.+) fires .*at (.+?) \(range/)){const s=byN(m[1],side),d=byN(m[2],1-side);return {h:`${S(m[1])} shoots at ${O(m[2])}`,a:s&&s.id,d:d&&d.id,shot:1,ms:1900}}
   if(m=t.match(/^(.+) rolls \d+ defense dic?e: (.+)\.$/)||t.match(/^(.+) rolls \d+ defense die: (.+)\.$/))return {h:`${S(m[1])} dodges: ${faces(m[2])}`,a:null,d:id(m[1]),shot:1,ms:1900};
-  if(m=t.match(/^(.+) (?:spends focus|jinks): (.+)\.$/))return {h:`${S(m[1])} uses ${tok('focus')} focus: ${faces(m[2].replace(/,? ?\d+ focus/,''))}`,a:id(m[1]),shot:1};
-  if(m=t.match(/^(.+) spends an evade token/))return {h:`${S(m[1])} uses ${tok('evade')}: 1 more dodge`,a:id(m[1]),shot:1};
+  if(m=t.match(/^(.+) jinks: /))return {h:`${S(m[1])} turns 1 eye into a dodge`,a:id(m[1]),shot:1};
+  if(m=t.match(/^(.+) spends focus: (.+)\.$/))return {h:`${S(m[1])} uses ${tok('focus')} focus: ${faces(m[2].replace(/,? ?\d+ focus/,''))}`,a:id(m[1]),shot:1};
+  if(m=t.match(/^(.+) spends an evade token/))return {h:`${S(m[1])} uses ${tok('evade')} Evade: 1 more dodge`,a:id(m[1]),shot:1};
   if(m=t.match(/^(.+) (?:spends its lock and )?rerolls \d+ \w+: (.+)\.$/))return {h:`${S(m[1])} rerolls: ${faces(m[2])}`,a:id(m[1]),shot:1,ms:1700};
   if(m=t.match(/^(.+) suffers a critical hit: ([^.]+)\./))return {h:`${S(m[1])}: critical hit, ${esc(m[2])}`,a:id(m[1])};
   const s=G.ships.find(x=>t.startsWith(x.name)&&x.side===side)||G.ships.find(x=>t.startsWith(x.name));const rest=(s?t.slice(s.name.length):t).split(/[.;:(]/)[0].trim();
@@ -163,7 +164,7 @@ BF.circ=()=>{const c=V3.r.domElement.getBoundingClientRect();return alive().map(
 function mvLabel(m,s,deg){if(!m)return '';if(m.s===0)return '■';const a=ARROW[m.t]||['↑','↑'];return rotIco(m.d>0?a[1]:a[0],s,deg)+'<b>'+m.s+'</b>'}
 // ---- render: rebuild the overlay when the situation changes ----
 function legend(h){const el=document.createElement('div');el.className='bfleg';el.innerHTML=h;ov.appendChild(el);BF.leg=el}
-function clear(){if(BF.dial&&!(G&&G.phase==='plan'&&BF.sel))BF.dial.hidden=true;if(BF.leg){BF.leg.remove();BF.leg=null}BF.items=BF.items.filter(it=>{if(it.tmp)return true;it.el.remove();return false});svg.innerHTML='';BF.paths=[];BF.fing=null;if(fing)fing.hidden=true;setBtns('')}
+function clear(){if(BF.dial&&!(G&&G.phase==='plan'&&BF.sel))BF.dial.hidden=true;if(BF.leg){BF.leg.remove();BF.leg=null}BF.items=BF.items.filter(it=>{if(it.tmp)return true;it.el.remove();return false});svg.innerHTML='';BF.paths=[];BF.shot=null;BF.fing=null;if(fing)fing.hidden=true;setBtns('')}
 function setBtns(h){if(btns&&btns._h!==h){btns._h=h;btns.innerHTML=h}}
 function item(html,cls,o){const el=document.createElement(o&&o.tag||'button');if(el.tagName==='BUTTON')el.type='button';el.className=cls;el.innerHTML=html;for(const k in (o&&o.data)||{})el.dataset[k]=o.data[k];if(o&&o.label)el.setAttribute('aria-label',o.label);el.style.visibility='hidden';lay.appendChild(el);const it=Object.assign({el},o||{});BF.items.push(it);return it}
 function pathW(pts,cls,h){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',cls);svg.appendChild(p);BF.paths.push({el:p,pts,h:h||.4});return p}
@@ -176,11 +177,11 @@ function ghost3D(){const want=BF.g3w||[];BF.g3w=[];const key=want.map(g=>g.id+':
   for(const o of (BF.g3||[]))if(o.parent)o.parent.remove(o);BF.g3=[];if(!v3()||typeof W!=='function')return;
   if(!GHM)GHM=new THREE.MeshBasicMaterial({color:0xaee9ff,transparent:true,opacity:.38,depthWrite:false});
   for(const g of want){const src=V3.ships[g.id];if(!src||!src.parent||!src.userData.mdl)continue;const mdl=src.userData.mdl,c=new THREE.Group(),mc=mdl.clone(true);mc.position.copy(mdl.position);mc.rotation.copy(mdl.rotation);mc.scale.copy(mdl.scale);c.add(mc);c.traverse(o=>{if(o.isMesh){o.material=GHM;o.castShadow=false;o.receiveShadow=false}else if(o.isSprite||o.isPoints||o.isLight)o.visible=false});
-    c.position.copy(W(g.p.x,g.p.y));c.rotation.y=g.p.h;c.userData.bfGhost=1;src.parent.add(c);BF.g3.push(c)}}
+    c.position.copy(W(g.p.x,g.p.y));c.rotation.y=g.p.h;c.userData.bfGhost=1;c.userData.src=src;src.parent.add(c);BF.g3.push(c)}}
 function sideCol(s){return s.side===me()?'mine':'foe'}
 function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classList.toggle('bf',on);if(!on){R.classList.remove('bf-play','bf-sheet');if(ov)ov.hidden=true;flush()}requestAnimationFrame(()=>{try{resize3D()}catch(e){}BF.key='';BF.fkey='';if(BF.on)bfRender()})}
   if(!on)return;build();if(!ov)return;ov.hidden=false;if(G&&G.winner){if(BF.overG!==G){BF.overG=G;BF.wantStats=false}if(UI.stats&&!BF.wantStats){UI.stats=false;setTimeout(render,0)}}const play=playing();R.classList.toggle('bf-play',play);
-  if(!play){R.classList.remove('bf-sheet','bf-wide');if($('bfside'))$('bfside').hidden=true;clear();BF.key='';bar.hidden=true;top.innerHTML='';top._h='';fing.hidden=true;return}bar.hidden=false;
+  if(!play){R.classList.remove('bf-sheet','bf-wide');if($('bfside'))$('bfside').hidden=true;clear();BF.key='';bar.hidden=true;top.innerHTML='';top._h='';fing.hidden=true;return}bar.hidden=ctx()==='plan'&&!!BF.sel&&dialOn();/* the dial has its own Lock button: the mat gets the bar's height */
   // my ship had nobody to shoot: say so on the board, with the fix
   {const N=(UI.notes&&UI.notes[G.round])||[];for(const n of N){if(n.kind==='noshot'&&!n.bf){n.bf=1;const s=ship(n.id);if(s&&ANIM&&!UI.hold)Q.push({fx:[],a:s.id,g:G,n:++stepN,ms:ms1(1700),h:`${nmS(s)} has no enemy ahead: no shot`})}}if(Q.length&&!BF.wave)nextStep()}
   // the round summary between rounds is a board banner here, not a page of text
@@ -192,7 +193,8 @@ function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classLis
   const key=[k,G.round,G.phase,G.cur,G.q&&G.q.kid,BF.sel,BF.sub&&BF.sub.a,k==='plan'?JSON.stringify(UI.draft):'',G.atk&&[G.atk.step,(G.atk.dice||[]).join(),(G.atk.def||[]).join(),G.atk.rr&&JSON.stringify(G.atk.rr)].join('/'),UI.hold&&UI.hold.kind,alive().length,PHN.pop&&PHN.pop.kind,BF.wave&&BF.wave.n].join('|');
   const sheet=k==='ask'||(!!PHN.pop&&PHN.pop.kind==='info');R.classList.toggle('bf-sheet',sheet);
   topLine(k);
-  const fk=[k,BF.sel,LOW()&&BF.sel?UI.draft[BF.sel]:'',k==='fly'||k==='watch'?'':G.cur,G.round,BF.sub&&BF.sub.a,G.atk&&G.atk.a+G.atk.d,k==='fly'&&BF.wave.path?BF.wave.n:''].join('|');if(fk!==BF.fkey&&k!=='res'&&k!=='note'){BF.fkey=fk;BF.fitP=1;requestAnimationFrame(()=>{BF.fitP=0;if(!G)return;const f=framePts(k==='sub'?'sub':k),dh=R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;fit(f.pts,f.min,f.sd,f.tp+dh,typeof f.bp==='function'?f.bp():f.bp)})}
+  if(!G.atk)BF.myDice='';else if(k==='dice'&&!BF.wave&&humanTurn())BF.myDice=G.atk.a+G.atk.d+G.phase;/* my buttons make the bar taller: frame once more, so the dice tray never lies on a ship */
+  const fk=[k,BF.sel,LOW()&&BF.sel?UI.draft[BF.sel]:'',k==='fly'||k==='watch'?'':G.cur,G.round,BF.sub&&BF.sub.a,G.atk&&G.atk.a+G.atk.d,BF.myDice,k==='fly'&&BF.wave.path?BF.wave.n:''].join('|');if(fk!==BF.fkey&&k!=='res'&&k!=='note'){BF.fkey=fk;BF.fitP=1;requestAnimationFrame(()=>{BF.fitP=0;if(!G)return;const f=framePts(k==='sub'?'sub':k),dh=R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;fit(f.pts,f.min,f.sd,f.tp+dh,typeof f.bp==='function'?f.bp():f.bp)})}
   if(key===BF.key)return;BF.key=key;clear();dice.hidden=true;
   BF.fingT=null;
   if(k==='brief')briefUI();else if(k==='setup')setupUI();else if(k==='plan')planUI();else if(k==='action'||k==='sub')actionUI(s);else if(k==='target')targetUI(s);
@@ -220,7 +222,7 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
   if(BF.sel&&!my.some(s=>s.id===BF.sel))BF.sel=null;
   for(const s of my){const pk=UI.draft[s.id];if(pk!=null&&s.id!==BF.sel){const m=dialOf(s)[pk];pathW(tplPoints(s,B(s),m,4),'bfp set '+exColor(s,m).c);const gp=ghostW(s,m,exColor(s,m).c,true),lp=add(gp,mul(leftOf(gp.h),B(s)*1.05));item(mvLabel(m,s),'bfm small set '+exColor(s,m).c,{x:lp.x,y:lp.y,data:{bfship:s.id},label:s.name+': '+mvWords(m)})}
     if(s.id!==BF.sel){const it=item('','bfring'+(pk==null?' need':' done'),{ship:s.id,data:{bfship:s.id},label:s.name+(pk==null?': plan its move':': change its move'),ring:true});if(pk==null&&!BF.fingT){BF.fingT=it.el}}}
-  if(BF.sel&&dialOn()){dialPlan(ship(BF.sel),all);return}
+  if(BF.sel&&dialOn()){dialPlan(ship(BF.sel));return}
   if(BF.sel){const s=ship(BF.sel);const b=B(s),d=dialOf(s),sug=(UI.hints||(typeof tutStaged==='function'&&tutStaged()))?suggestDial(s):-1,pick=UI.draft[s.id];
     d.forEach((m,i)=>{const c=exColor(s,m).c;if(c==='r'&&s.stress)return;const tp=tplPoints(s,b,m,4);pathW(tp,'bfp '+c+(pick===i?' on':'')+(sug===i&&pick==null?' sug':''));
       const p=finalPose(s,b,m);if(pick===i||(pick==null&&sug===i)||m.t==='K')ghostW(s,m,c+(pick===i?' on':''),pick===i);const om=offBoard(p,b),rk=rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,p).length>0}catch(e){}const it=item(mvLabel(m,s)+(sug===i?'<em class="st">★</em>':'')+(om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':'')+(aim?`<em class="tg">${SHOOT}</em>`:''),'bfm '+c+(pick===i?' on':'')+(sug===i?' sug':'')+(rk||offBoard(p,b)?' danger':''),{x:pick===i?p.x+leftOf(p.h).x*b*1.05:p.x,y:pick===i?p.y+leftOf(p.h).y*b*1.05:p.y,data:{bfm:i},label:mvWords(m)+(sug===i?', suggested':'')+(om?', leaves the mat: the ship is destroyed':rk?', hits an asteroid':'')+(aim?', ends with an enemy in your sights':''),relax:true});
@@ -230,37 +232,31 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
   else setHint(all?'Ready? Tap <b>Fly</b>':`Round ${G.round}: tap ${my.length>1?'a glowing':'your'} ship`);
   setBtns(`<button class="btn" data-bf="auto" aria-label="Suggested moves for every ship">★ Auto</button><button class="btn primary big" data-bf="fly" ${all?'':'disabled'}>Fly ▶</button>`);
   if(all&&!BF.sel)BF.fingT=btns.querySelector('[data-bf="fly"]');if(typeof tutPlanHook==='function'){const f=tutPlanHook();if(f)BF.fingT=f}finger(BF.fingT)}
-// ---- the secret dial: a big wheel you spin with your thumb; the move in the window is the one you fly ----
+// ---- the secret dial: a grid of the moves (row = speed). Nothing is picked for you; a picked move is shown on the mat with what it gives and what it risks ----
+const AIM='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.2"/><path d="M8 1.5v4M8 10.5v4M1.5 8h4M10.5 8h4"/></svg>';   // a rival would be in my arc: gold, like the arc and the outline on the mat
 function dialOn(){return !/[?&]dial=0/.test(location.search||'')&&!(typeof tutOn==='function'&&tutOn())&&!(typeof tutStaged==='function'&&tutStaged())}
 function dialList(s){const dk=m=>m.s*10+(m.t==='K'?5:m.t==='S'?2:m.t==='B'?(m.d<0?1:3):(m.d<0?0:4));return dialOf(s).map((m,i)=>({m,i})).filter(o=>!(exColor(s,o.m).c==='r'&&s.stress)).sort((a,b)=>dk(a.m)-dk(b.m))}
-function dialEl(){if(BF.dial)return BF.dial;const el=document.createElement('div');el.id='bfdial';el.hidden=true;el.innerHTML='<div class="dwin" aria-live="polite"></div><div class="dface" role="slider" aria-label="Maneuver dial: spin to choose a move"></div><div class="dhub"></div>';ov.appendChild(el);BF.dial=el;
-  const face=el.querySelector('.dface');let D=null;
-  const ang=e=>{const r=face.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))};
-  face.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();try{face.setPointerCapture(e.pointerId)}catch(_){}D={a0:ang(e),r0:BF.drot||0,x:e.clientX,y:e.clientY,moved:false,it:e.target.closest('.ditem')}});
-  face.addEventListener('pointermove',e=>{if(!D)return;if(BF.dgrid!==false)return;/* grid layout: tap a chip, no spinning */e.stopPropagation();let da=ang(e)-D.a0;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;if(Math.hypot(e.clientX-D.x,e.clientY-D.y)>8)D.moved=true;if(!D.moved)return;BF.drot=D.r0+da;D.a0=ang(e);D.r0=BF.drot;dialSpin(false)});
-  const up=e=>{if(!D)return;e.stopPropagation();const d0=D;D=null;if(!d0.moved&&d0.it){const k=+d0.it.dataset.k;BF.drot=-k*BF.dstep}dialSpin(true)};
-  face.addEventListener('pointerup',up);face.addEventListener('pointercancel',up);face.addEventListener('click',e=>e.stopPropagation());return el}
-function dialSpin(snap){const el=BF.dial,L=BF.dlist;if(!el||!L||!L.length)return;const n=L.length,st=BF.dstep;let k=Math.round(-BF.drot/st);k=((k%n)+n)%n;if(snap)BF.drot=-Math.round(-BF.drot/st)*st;
-  el.querySelectorAll('.ditem').forEach(it=>{const a=+it.dataset.k*st+BF.drot;it.classList.toggle('on',+it.dataset.k===k)});
-  el.querySelector('.dface').style.setProperty('--rot',BF.drot+'rad');
-  const s=ship(BF.sel);if(!s)return;const o=L[k];if(UI.draft[s.id]!==o.i){UI.draft[s.id]=o.i;try{sfx('click');GX.buzz(8)}catch(e){}if(snap||true){BF.dkeep=1;render()}}}
-function dialPlan(s,all){const b=B(s),L=dialList(s),pick0=UI.draft[s.id];let pick=pick0;const sug=window.NBL&&NBL.on?-1:suggestDial(s);
-  if(pick==null||!L.some(o=>o.i===pick)){pick=sug>=0&&L.some(o=>o.i===sug)?sug:L[0].i;UI.draft[s.id]=pick}
-  const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+sug+'|'+s.id+':'+L.map(o=>o.i).join(',')+'@'+Math.round(shipDeg(s)/5);BF.dlist=L;BF.dstep=2*Math.PI/Math.max(L.length,8);
-  if(BF.dkey!==key){BF.dkey=key;face.innerHTML=L.map((o,k)=>{const c=exColor(s,o.m).c;const rk=rockHits(s,o.m)||offMat(s,o.m);return `<div class="ditem ${c}${rk?' danger':''}${o.i===sug?' sug':''}" data-k="${k}" style="grid-column:${o.m.t==='K'?6:o.m.t==='S'?3:o.m.t==='B'?(o.m.d<0?2:4):(o.m.d<0?1:5)};grid-row:${1+Math.max(...L.map(x=>x.m.s))-o.m.s}">${mvLabel(o.m,s)}${rk?'<em class="rk">!</em>':o.i===sug?'<em class="st">★</em>':''}</div>`}).join('');face.classList.toggle('six',L.some(o=>o.m.t==='K'));BF.drot=-L.findIndex(o=>o.i===pick)*BF.dstep}
-  if(pick0==null||!L.some(o=>o.i===pick0))BF.drot=-L.findIndex(o=>o.i===pick)*BF.dstep;/* a fresh dial opens ON the ★ move: the wheel's old rotation from last round must not pick for you */
-  el.hidden=false;el.style.setProperty('--dbar',((bar?bar.offsetHeight:114)+8)+'px');dialSpin(false);
-  const m=dialOf(s)[pick],c=exColor(s,m).c,om=offMat(s,m),rk=om?0:rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,finalPose(s,b,m)).length>0}catch(e){}
-  el.querySelector('.dwin').innerHTML=`<span class="dwd"><b>${esc(shortName(s))}:</b> ${esc(mvWords(m))}</span><span class="dwx ${om||rk?'bad':'ok'}">${om?'off mat: ship lost':rk?'hits a rock':aim?'enemy ahead':m.c==='r'||c==='r'?'gives stress':'safe'}</span><small class="dkey">Green clears stress, red adds it.</small>`;
-  pathW(tplPoints(s,b,m,4),'bfp on '+c);ghostW(s,m,c+' on',true);item('','bfring sel',{ship:s.id,ring:true,tag:'div'});
-  setHint('');
-  setBtns(`<button class="btn" data-bf="dclose" aria-label="Close the dial">Back</button><button class="btn primary big" data-bf="dlock">Lock move ✓</button>`);el.style.setProperty('--dbar',((bar?bar.offsetHeight:114)+4)+'px');finger(null)}
+function dialPick(i){UI.draft[BF.sel]=i;sfx('click');try{GX.buzz(8)}catch(e){}render()}
+function dialEl(){if(BF.dial)return BF.dial;const el=document.createElement('div');el.id='bfdial';el.hidden=true;el.innerHTML='<div class="dwin" aria-live="polite"></div><div class="dface"></div>';ov.appendChild(el);BF.dial=el;
+  el.querySelector('.dface').addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.ditem');if(it&&BF.sel&&BF.dlist)dialPick(BF.dlist[+it.dataset.k].i)});return el}
+// what a move gives and risks, measured against the rivals where they stand now: [class, words] per line
+function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,m))return [['bad','Off the mat: ship lost']];const a=inArcOf(s,p),t=arcsOnMe(s,p);
+  return [rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['','No rival ahead: no shot'],
+    c==='r'?['bad','Hard move: stress, no action']:c==='g'&&s.stress?['ok','Easy move: clears stress']:t.length?['bad',t.length>1?t.length+' rivals can shoot you':shortName(t[0].e)+' can shoot you']:['ok','No rival can shoot you']]}
+function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i).join(',')+'@'+Math.round(shipDeg(s)/5);BF.dlist=L;
+  if(BF.dkey!==key){BF.dkey=key;const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
+      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5)};grid-row:${1+top-m.s}">${mvLabel(m,s)}${rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',L.some(o=>o.m.t==='K'))}
+  face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
+  el.hidden=false;const m=pick!=null&&dialOf(s)[pick];
+  el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>${esc(mvWords(m))}</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> danger</span><span>The rivals will move too</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Lock ✓</button>`;
+  if(m){const p=finalPose(s,b,m);pathW(tplPoints(s,b,m,4),'bfp on '+exColor(s,m).c);ghostW(s,m,exColor(s,m).c+' on',true);if(!offMat(s,m))inArcOf(s,p).forEach(x=>item('','bfring dst',{ship:x.e.id,ring:true,tag:'div'}))}
+  item('','bfring sel',{ship:s.id,ring:true,tag:'div'});setHint('');setBtns('');finger(null)}
 function actionUI(s){if(!s)return;const acts=actionsFor(s);const rec=recAct(s);
   if(BF.sub){const a=BF.sub;setHint(a.a==='TL'?'Tap the enemy to lock on':'Tap where to go');
     if(a.targets)a.targets.forEach(id=>{const t=ship(id);const it=item(`<span>${tok('lock')}</span><i>Lock</i>`,'bftgt lock',{ship:id,data:{bfarg:id},label:'Lock onto '+t.name});finger(it.el)});
     if(a.opts)a.opts.forEach((o,i)=>{const p=o.p||(o.m?finalPose(s,B(s),o.m):null);if(!p)return;pathW(corners(p,B(s)).concat([corners(p,B(s))[0]]),'bfp ghost');const it=item(a.a==='BR'||a.a==='EH'?(o.dir<0?'⇠':'⇢'):'⇑','bfm w',{x:p.x,y:p.y,data:{bfarg:i},label:actLabel(a,o),relax:true});if(i===0)finger(it.el)});
     setBtns(`<button class="btn" data-bf="back">◀ Back</button>`);return}
-  const why={F:'Focus: your next shot hits harder',E:'Evade: dodge one hit',TL:'Lock: reroll your missed dice'}[rec];setHint(why?`Tap ${why}`:`Pick an action for ${esc(shortName(s))}`);
+  const why={F:`Focus: each eye you roll becomes a ${inArcOf(s).length?'hit':'dodge'}`,E:'Evade: dodge one hit',TL:'Lock: reroll your missed dice'}[rec];setHint(why?`Tap ${why}`:`Pick an action for ${esc(shortName(s))}`);
   const list=acts.slice();list.push({a:'skip',l:'Skip'});const n=list.length;
   list.forEach((a,i)=>{const ic=ACT_ICO[a.a]||(/^RP\d/.test(a.a)?tok('hull'):'★');const w=ACT_W[a.a]||(/^RP\d/.test(a.a)?'Repair':String(a.l||a.a).split(/[ :]/)[0]);
     const it=item(`<span>${ic}</span><i>${esc(w)}</i>`,'bfact'+(a.a===rec?' rec':'')+(a.a==='skip'?' skip':''),{ship:s.id,ring:false,arc:{i,n},data:{bfa:a.a},label:(a.l||a.a)+(a.d?': '+a.d:'')});
@@ -285,7 +281,7 @@ function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:
   return `<div class="bfd-r atk"><span class="who"><b class="${mineS(a)?'y':'e'}">${esc(shortName(a))}</b>attack</span><div class="dice">${ar||'<i class="muted">no dice</i>'}</div></div>
   <div class="bfd-r def"><span class="who"><b class="${mineS(d)?'y':'e'}">${esc(shortName(d))}</b>dodge</span><div class="dice">${dr||(rolled?'<i class="muted">no dice</i>':'<i class="muted">rolls next</i>')}</div></div>
   <div class="bfd-out${late}">${out}</div>`}
-function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;pathW([shownXY(a),shownXY(d)],'bfshot fire',2.5)}
+function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;BF.shot=[shownXY(a),shownXY(d)];pathW(BF.shot,'bfshot fire',2.5)}
 function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';
   if(BF.wave){setHint(BF.wave.h,capSide());setBtns('');return}
   if(G.phase==='ask'){const q=G.q;setHint(esc(q.title));
@@ -300,14 +296,14 @@ function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(
   if(!humanTurn()){setHint(G.phase==='amod'?`${nmS(a)} aims at ${nmS(d)}`:`${nmS(d)} tries to dodge`,mineS(G.phase==='amod'?a:d)?'mine':'foe');setBtns('');return}
   if(G.phase==='damod'){setHint('Tamper with the attack dice?');setBtns(exDAMods().map(m=>`<button class="btn" data-act="damod" data-k="${m.k}">${esc(m.l)}</button>`).join('')+`<button class="btn primary" data-act="damod" data-k="done">Done</button>`);return}
   const pv=preview(A);const mods=G.phase==='amod'?atkMods():(pv.hits+pv.crits?defMods():[]);const rk=recMod();
-  setHint(G.phase==='amod'?(mods.length?'Improve your dice, or go on':'Your shot: now the rival dodges'):(mods.length?'Defend: use a token, or Done':pv.hits+pv.crits?'You are hit':'You dodged'));
+  setHint(G.phase==='amod'?(mods.length?'Improve your dice, or go on':a.focus>0&&!(A.dice||[]).includes('focus')?'No eye rolled: Focus waits for your defence':'Your shot: now the rival dodges'):(mods.length?'Defend: use a token, or Done':pv.hits+pv.crits?'You are hit':'You dodged'));
   // nothing to decide while defending: carry on by itself after a beat
   if(G.phase==='dmod'&&!mods.length){const kk=BF.key;setTimeout(()=>{if(BF.key===kk&&G&&G.phase==='dmod'&&humanTurn())uiAct({act:'dmod',k:'done'})},ANIM?ms1(1500):0)}
   setBtns(mods.map(m=>`<button class="btn${m.k===rk?' primary rec':''}" data-act="${G.phase}" data-k="${m.k}">${modIco(m.k)} ${esc(shortMod(m))}${msub(m)}</button>`).join('')+`<button class="btn${rk==='done'||!rk||!mods.length?' primary':''}" data-act="${G.phase}" data-k="done">${G.phase==='amod'?'Rival dodges ▶':'Done'}</button>`);
   finger(btns.querySelector('.rec')||btns.querySelector('.primary'))}
 const modIco=k=>/focus/i.test(k)?tok('focus'):/tl|lock|rr|reroll/i.test(k)?tok('lock'):/evade/i.test(k)?tok('evade'):'★';
-const msub=m=>{const t=m.k==='kael'?'Free: 1 focus becomes a dodge':m.d||'';return t&&t.length<=36?`<small class="msub">${esc(t)}</small>`:''};
-function shortMod(m){const l=String(m.l);if(/^Spend focus/i.test(l))return 'Use focus';if(/target lock|reroll/i.test(l))return 'Reroll';if(/focus\s*→\s*evade|focus.*(into|to) an? evade/i.test(l))return 'Focus → evade';if(/evade/i.test(l))return 'Use evade';return l.length>18?l.slice(0,17)+'…':l}
+const msub=m=>{const t=m.k==='kael'?'Free: keeps your Focus':m.k==='focus'?`Spent: every eye becomes a ${G.phase==='amod'?'hit':'dodge'}`:m.d||'';return t&&t.length<=36?`<small class="msub">${esc(t)}</small>`:''};
+function shortMod(m){const l=String(m.l);if(/^Spend focus/i.test(l))return 'Use focus';if(/target lock|reroll/i.test(l))return 'Reroll';if(/focus\s*→\s*evade|focus.*(into|to) an? evade/i.test(l))return '1 eye → dodge';if(/evade/i.test(l))return 'Use evade';return l.length>18?l.slice(0,17)+'…':l}
 function critCards(R){if(!R.crits||!R.crits.length||BF.critT===R.t||typeof DAMAGE==='undefined')return;BF.critT=R.t;R.crits.forEach((c,i)=>{const D=DAMAGE[c];if(!D)return;
   const it=item(`<div class="in" style="animation-delay:${(.45+i*.5).toFixed(2)}s"><div class="cb">✦</div><div class="cf"><b>${esc(D.n)}</b><span>${esc(String(D.t).split('. ')[0].slice(0,70))}</span></div></div>`,'bfcard',{ship:R.d,dy:-1.9-i*1.2,tag:'div',tmp:true});
   setTimeout(()=>{it.el.remove();BF.items=BF.items.filter(x=>x!==it)},5200)})}
@@ -347,6 +343,7 @@ function selShip(id){const s=ship(id);if(!s||!s.alive||G.phase!=='plan'||planSid
 PHN.tapBF=function(e){if(!BF.on||!G)return false;if(performance.now()-(BF.pdSup||0)<400)return true;if(typeof tutOn==='function'&&tutOn())return true;const r=V3.r.domElement.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
   if(UI.hold){if(BF.holdT){clearTimeout(BF.holdT);BF.holdT=0}releaseHold();return true}
   if(BF.wave){BF.skip();return true}
+  if(BF.sel&&dialOn()&&ctx()==='plan'){const s=ship(BF.sel),me0=px(s.x,s.y,1.2);let g=null,gd=34;for(const o of dialList(s)){const e=finalPose(s,B(s),o.m),q=px(e.x,e.y,.5),d=Math.hypot(q[0]-x,q[1]-y);if(d<gd){gd=d;g=o}}if(g&&Math.hypot(me0[0]-x,me0[1]-y)>gd){BF.selAt=performance.now();dialPick(g.i);return true}}   // tap where a move ends: the same as its key on the dial
   let best=null,bd=1e9;for(const s of alive()){const p=px(s.x,s.y,1.2);const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<Math.max(30,shipR(s)*1.4)&&dd<bd){bd=dd;best=s}}
   const k=ctx();
   if(best){if(k==='plan'&&best.side===planSide()){selShip(best.id);return true}
@@ -358,13 +355,13 @@ PHN.tapBF=function(e){if(!BF.on||!G)return false;if(performance.now()-(BF.pdSup|
   return false};
 // ---- every frame: keep the overlay glued to the board as the camera and ships move ----
 function relaxItems(list,Wd,Ht){const top=document.querySelector('.bfleg')?108:80;for(let it=0;it<30;it++){for(const a of list){const m=a.hw||24;a.sx=Math.max(m,Math.min(Wd-m,a.sx));a.sy=Math.max(top,Math.min(Ht-(bar?bar.offsetHeight:90)-22,a.sy))}for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const a=list[i],b=list[j];let dx=b.sx-a.sx,dy=b.sy-a.sy;if(Math.hypot(dx,dy)<.5){dx=Math.cos(j*2.4);dy=Math.sin(j*2.4)}const d=Math.hypot(dx,dy);const min=(a.r+b.r)*.95;if(d<min){const p=(min-d)/2,ux=dx/d,uy=dy/d;a.sx-=ux*p;a.sy-=uy*p;b.sx+=ux*p;b.sy+=uy*p}}}}
-function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G)return;if(typeof NCH!=='undefined'&&NCH.cur&&BF.fing&&BF.fing.offsetParent)(NCH.fs=NCH.fs||{})[NCH.cur]=1;V3.camera.updateMatrixWorld();const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
+function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G)return;if(typeof NCH!=='undefined'&&NCH.cur&&BF.fing&&BF.fing.offsetParent)(NCH.fs=NCH.fs||{})[NCH.cur]=1;V3.camera.updateMatrixWorld();BF.g3&&BF.g3.forEach(g=>{const sm=g.userData.src&&g.userData.src.userData.mdl;if(sm&&g.children[0])g.children[0].scale.copy(sm.scale)});const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
   // tappable chips sit where they will END from their first frame: projected with the camera's target (not the glide in progress) and the ship's real
   // pose (not the mesh still flying), so a quick tap never lands where a chip used to be. Paths and rings below still follow what is drawn.
   const cam=V3.camera,glide=!!(V3.ez&&!V3.debugCam);let sp0,sq0;if(glide){sp0=cam.position.clone();sq0=cam.quaternion.clone();placeCam(0,0,V3.cam);cam.updateMatrixWorld()}
   if(BF.fitP){if(glide){cam.position.copy(sp0);cam.quaternion.copy(sq0);cam.updateMatrixWorld()}return}// the camera target is set next frame: keep new chips hidden until then
   const rel=[];for(const it of BF.items){let x,y,r=0;if(it.ship){const s=ship(it.ship);if(!s||!s.alive){it.el.style.display='none';continue}const p=it.ring?shownXY(s):XY(s);const q=px(p.x,p.y,1);r=shipR(s);x=q[0];y=q[1];
-      if(it.ring){const d=Math.round(r*2.6);it.el.style.width=it.el.style.height=d+'px'}
+      if(it.ring){const rm=V3.ships[s.id]&&V3.ships[s.id].userData.room,b=S3(B(s)),d=Math.round(rm&&rm<b*.85?Math.min(Math.max(56,r*2.6),4*rm/b*r):Math.max(56,r*2.6));it.el.style.width=it.el.style.height=d+'px'}
       if(it.arc){const n=it.arc.n,i=it.arc.i;const base=y<Ht-(bar?bar.offsetHeight:50)-165?Math.PI/2:-Math.PI/2,R0=Math.max(r*1.5+40,86)+(base>0?46:0);const span=Math.min(Math.PI*1.1,(n-1)*74/R0);const ang=base+(n>1?(i/(n-1)-.5)*span:0);x+=Math.cos(ang)*R0;y+=Math.sin(ang)*R0}
       if(it.dy)y+=it.dy*(r*1.3+26);
       else if(/\block\b/.test(it.el.className)&&G.cur&&G.cur!==it.ship){const m=ship(G.cur);if(m){const mq=px(XY(m).x,XY(m).y,1);y+=(y<=mq[1]?-1:1)*(r*1.3+26)*.6}}}   // the Lock chip sits on the far side of the enemy from your ship, clear of your name plate
@@ -375,7 +372,10 @@ function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G
   if(glide){cam.position.copy(sp0);cam.quaternion.copy(sq0);cam.updateMatrixWorld()}
   svg.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);for(const p of BF.paths){const d=p.pts.map((q,i)=>{const v=px(q.x,q.y,p.h);return (i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}).join('');if(p.el._d!==d){p.el._d=d;p.el.setAttribute('d',d)}}
   if(!dice.hidden)dice.style.setProperty('--dbar',(bar?bar.offsetHeight:70)+'px');
-  if(BF.fing&&document.body.contains(BF.fing)&&BF.fing.offsetParent&&!(window.GXH&&GXH.state().cur&&GXH.state().cur.kind==='bulb')){const b=BF.fing.getBoundingClientRect(),o=ov.getBoundingClientRect();fing.hidden=false;const low=b.top-o.top+b.height*.55>o.height-48;fing.textContent='👆';fing.style.transform=`translate(${(b.left-o.left+b.width*(low?.62:.5)-6).toFixed(0)}px,${(low?b.top-o.top+2:b.top-o.top+b.height*.55).toFixed(0)}px)`}else fing.hidden=true}
+  if(BF.fing&&document.body.contains(BF.fing)&&BF.fing.offsetParent&&!BF.fing.querySelector('.msub')/* a button full of words: its colour marks it, a hand would cover them */&&!(window.GXH&&GXH.state().cur&&GXH.state().cur.kind==='bulb')){const b=BF.fing.getBoundingClientRect(),o=ov.getBoundingClientRect();fing.hidden=false;const L=b.left-o.left,T=b.top-o.top,low=T+b.height+34>o.height,cy=T+b.height/2;
+    // the hand stands beside or under its target, never on the words or numbers: right of it when that place is free, else under it; on a bottom button, at its empty end
+    const side=!low&&L+b.width+42<o.width&&!BF.items.some(it=>it.el!==BF.fing&&(it.r||it.ring)&&it.sx!=null&&Math.abs(it.sx-(L+b.width+20))<20+(it.hw||22)&&Math.abs(it.sy-cy)<48);fing.classList.toggle('lf',side);
+    fing.style.transform=side?`translate(${(L+b.width-6).toFixed(0)}px,${(cy-26).toFixed(0)}px)`:low?`translate(${(L+b.width-58).toFixed(0)}px,${(T+8).toFixed(0)}px)`:`translate(${(L+b.width/2-24).toFixed(0)}px,${(T+b.height-8).toFixed(0)}px)`}else fing.hidden=true}
 // ---- hooks ----
 const _sync=sync3D;sync3D=function(){try{if(BF.on&&ANIM&&G)capture()}catch(e){console.error(e)}return _sync.apply(this,arguments)};
 const _render=render;render=function(){_render();try{bfRender()}catch(e){console.error(e)}};

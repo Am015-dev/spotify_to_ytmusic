@@ -45,13 +45,9 @@ const hq=s=>()=>document.querySelector(s);
 const hfirst=(...sels)=>()=>{for(const s of sels){const e=document.querySelector(s);if(e&&e.getBoundingClientRect().width)return e}return null};
 const hpt=p=>p?{left:p.ox+p.x-26,top:p.oy+p.y-26,width:52,height:52}:null;
 const hlpOpts=()=>{const q=G&&G.q;return q&&humanQ()?q:null};
-// the glowing place a bubble points at: the recommended one, else the first
-function hlpJobTarget(){try{const cur=curPawn();const rt=cur&&BF.recTile(cur);if(rt){const r=hpt(BF.tilePt(rt.id));if(r)return r}}catch(e){}
-  return hfirst('#bfglow .bfgl','#bf .bfpw.on')()}
 function hlpPostTarget(){try{const o=BF.posQ();if(o){const r=hpt(BF.tilePt(o[0].pos));if(r)return r}}catch(e){}return hfirst('#bfglow .bfgl')()}
 const HLP_STEPS={
- job:{target:()=>{const c=document.querySelector('#bf .tmat .jc.rec:not(.no)');return c&&c.getBoundingClientRect().height?c:hlpJobTarget()},title:'Give a job',text:'Tap the ★ job card or a glowing place. Red dice can fail or hurt; green is sure.',pic:()=>HP.tap()},
- ready:{target:hfirst('#bf .btn.go'),title:'Start the day',text:'Every pawn has a job. Check the chips on the island, then tap Start day.',pic:()=>HP.btn('Start')},
+ ready:{target:hfirst('#bf .btn.go'),title:'Start the day',text:'Every pawn has a job. Check the odds on each place, then tap Start day.',pic:()=>HP.btn('Start')},
  confirm:{target:hfirst('#bf .btn.go','#bf .btn'),title:'Start anyway?',text:'Something is not covered today. Go back to fix it, or start anyway.',pic:()=>HP.cross()},
  place:{target:hlpPostTarget,title:'Choose a place',text:'The fog has to settle somewhere. Tap a glowing place on the island.',pic:()=>HP.fog()},
  choice:{target:hfirst('#bf .bf-opts','#story .opts'),title:'Your choice',text:'Tap one button. The card text explains what each option does.',pic:()=>HP.scroll()},
@@ -114,10 +110,9 @@ const wcount=t=>String(t||'').replace(/[^a-zA-Z0-9'’+]+/g,' ').trim().split(' 
 const cap15=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return t&&wcount(t)<=15?t:''};
 // the plan for the pawn in hand: the same recommended job the glowing star and the ghost finger use
 function hlpPlan(){if(!BF.on||PHO.st!=='plan2'||UI.confirm)return null;const cur=curPawn();if(!cur)return null;
-  const rt=BF.recTile(cur);if(!rt)return null;const p=BF.tilePt(rt.id);if(!p)return null;
+  const e=BF.recEl(),rec=recPlan().map[cur.id];if(!e||!rec)return null;let r=e.getBoundingClientRect();if((r.left<0||r.right>innerWidth)&&e.closest('.plc')){e.closest('.plc').scrollIntoView({block:'nearest',inline:'nearest'});r=e.getBoundingClientRect()}
   const fromEl=document.querySelector('#bf [data-pawn="'+cur.id+'"]');
-  const rowEl=PHO.pop&&PHO.pop.k==='tile'&&PHO.pop.id===rt.id?document.querySelector('#ppop [data-rec="1"]'):null;
-  return {id:rt.id,rec:rt.rec,cur,to:{x:p.ox+p.x,y:p.oy+p.y},fromEl,rowEl}}
+  return {id:e.dataset.place,rec,cur,to:{x:r.left+r.width/2,y:r.top+r.height/2},fromEl,rowEl:e}}
 function whyJob(rec){return cap15(rec.label+(rec.why?': '+rec.why:''))||cap15(rec.why)||cap15(rec.label)||cap15('The advisor\'s best job for this pawn.')}
 // the choice the computer would make for the human's question
 function hlpChoice(){const q=hlpOpts();if(!q||!q.opts||q.opts.length<2)return null;let i=-1;try{i=aiChoose(q.title,q.opts,P(q.who),q)}catch(e){return null}
@@ -139,7 +134,7 @@ function hlpSuggest(){try{const ph=hlpPhase();if(!ph||typeof UI==='undefined')re
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
-  GXH.init({game:'shipwreck-isle',defaultOn:false,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.bfgl,#bf .bfpw,#bf .btn,#bf .opt,.bfa,.bfcard,#ppop .bfr,#bfzoom .gx-ibtn'});
+  GXH.init({game:'shipwreck-isle',defaultOn:false,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.bfgl,.spot,#bf .bfpw,#bf .btn,#bf .opt,.bfa,#bfzoom .gx-ibtn'});
   GXH.bulb({el:'#bulbbtn',suggest:hlpSuggest,rulesFor:hlpRulesPhase});
   for(const [sel,pos] of [['#hlpset',null],['#rulesd .gx-drawer-head','afterend']]){const e=document.querySelector(sel);if(!e)continue;
     if(!pos)e.innerHTML=GXH.settingsHTML();else{const d=document.createElement('div');d.className='hlp-rules-set';d.innerHTML=GXH.settingsHTML();e.insertAdjacentElement(pos,d)}}}

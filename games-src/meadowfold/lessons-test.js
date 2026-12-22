@@ -19,7 +19,7 @@ const PLAN = () => {
   const a1 = n0, a2 = nb(a1).find(k => k !== c && nb(c).indexOf(k) < 0), a3 = nb(a2).find(k => k !== a1 && k !== c && nb(c).indexOf(k) < 0 && nb(a1).indexOf(k) < 0);
   return {
     pocket: { wrong: [{ s: '.pocket[data-pocket="0"]' }], right: [{ s: '.pocket[data-pocket="1"]' }, ...place(0, c), ...place(0, c), ...place(0, c)] },
-    stack: { wrong: [...place(0, c), ...place(0, n0), ...place(0, n1)], right: [...place(0, c), ...place(0, c), ...place(0, c)] },
+    stack: { wrong: [...place(0, c), ...place(0, n0), ...place(0, n1)], right: [...place(0, c), ...place(0, c), ...place(0, n0)] },
     tree: { wrong: [...place(2, c), ...place(0, n0), ...place(0, n1)], right: [...place(0, c), ...place(1, c), ...place(0, n0)] },
     fields: { wrong: [...place(0, c), ...place(0, f1), ...place(0, f2)], right: [...place(0, c), ...place(0, n0), ...place(0, f1)] },
     river: { wrong: [...place(0, f1), ...place(0, f2), ...place(0, f3)], right: [...place(0, a1), ...place(0, a2), ...place(0, a3)] },

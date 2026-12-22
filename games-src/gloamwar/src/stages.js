@@ -9,9 +9,9 @@ var STAGES = (function () {
   S.LIST = [
     { k: 1, name: 'The relic', path: ['lanternvale', 'coldstead', 'ferrystone', 'oakthrone', 'brightwater'], goal: { k: 'walk', n: 4 }, max: 3, lim: 3, dice: { D: 4, G: 2 }, watch: 2,
       faces: { D: ['C'], G: ['Y'] }, allow: { D: ['cmove', 'chide'], G: [] }, armies: {}, war: [] },
-    { k: 2, name: 'The armies', path: null, goal: { k: 'hold', rids: ['brightwater', 'oakthrone'] }, lim: 3, dice: { D: 2, G: 2 }, watch: 0,
+    { k: 2, name: 'The armies', path: null, goal: { k: 'hold', rids: ['brightwater'] }, lim: 3, dice: { D: 2, G: 2 }, watch: 0,
       faces: { D: ['X'], G: ['A'] }, allow: { D: ['amove', 'attack'], G: ['amove', 'attack'] },
-      armies: { brightwater: { hl: [3, 0, 1] }, oakthrone: { gr: [2, 1, 1] }, hammerdeep: { df: [1, 1, 0] }, steppegate: { sh: [5, 1, 0] } }, war: ['hl', 'gr', 'df', 'sh'] },
+      armies: { brightwater: { hl: [2, 0, 1] }, oakthrone: { gr: [2, 1, 1] }, hammerdeep: { df: [1, 1, 0] }, steppegate: { sh: [5, 1, 0] } }, war: ['hl', 'gr', 'df', 'sh'] },
     { k: 3, name: 'The dilemma', path: ['brightwater', 'hazelbarrow', 'ashfen', 'badgermarsh', 'silverbough'], goal: { k: 'hold', rids: ['brightwater'], walk: 4 }, max: 5, lim: 4, dice: { D: 4, G: 5 }, watch: 2,
       faces: { D: ['C', 'X', 'W'], G: ['A', 'X', 'Y'] }, allow: { D: ['cmove', 'chide', 'amove', 'lmove', 'attack', 'lattack'], G: ['amove', 'attack'] },
       armies: { brightwater: { hl: [2, 0, 1] }, oakthrone: { gr: [2, 1, 1] }, hammerdeep: { df: [1, 1, 1] }, steppegate: { sh: [4, 0, 0] } }, war: ['hl', 'gr', 'df', 'sh'] }
@@ -54,7 +54,7 @@ var STAGES = (function () {
   S.options = function (G) {
     var out = {}, s = sideToAct(G);
     validMoves(G).forEach(function (m) {
-      var k = S.kind(m), put = function (id, o) { if (!out[id] || m.as && !o.seq[0].as) { if (!out[id]) out[id] = o; } };
+      var k = S.kind(m), cost = 'XACW'.indexOf(G.dice[s][m.i]), put = function (id, o) { if (!out[id] || cost < out[id].cost) { o.cost = cost; out[id] = o; } };   // the least useful die that can do it pays
       if (k === 'march') {
         var c = S.copy(G); performMove(c, m);
         validMoves(c).forEach(function (x) { if (x.t !== 'mv') return; var n = units(x.u), all = units(G.A[x.from]); if (n < all - 1) return; put('march' + x.from + x.to + n, { k: k, seq: [m, x], from: x.from, to: x.to, n: n, all: all }); });
@@ -66,13 +66,14 @@ var STAGES = (function () {
   // ---- how good a position is for the Empire in this stage (only for the suggestions and the simulation; the rival does not see it)
   S.score = function (G) {
     if (G.win) return G.win.side === 'D' ? 400 : -400;
-    var d = S.def(G), v = 0, mine = 0, foe = 0;
+    var d = S.def(G), v = 0, mine = 0, foe = 0, safe = 1;
     Object.keys(G.A).forEach(function (r) { var u = units(G.A[r]); if (armySide(G.A[r]) === 'D') mine += u; else foe += u; });
     v += (mine - foe) * 5;
     (d.goal.rids || []).forEach(function (r) {
       var t = 0, near = 0; Object.keys(G.A).forEach(function (x) { if (!units(G.A[x])) return; var q = DIST[x][r]; if (armySide(G.A[x]) === 'G') t += units(G.A[x]) * (q <= 1 ? 1 : q === 2 ? .75 : .4); else if (q === 1) near += units(G.A[x]); });
-      var a = armyAt(G, r, 'D'), g = a ? units(a) + .5 * leaders(a) + .8 : -3; v += 160 / (1 + Math.exp(-(g + .25 * near - t) * .8)); if (!a && t) v -= 60;
+      var a = armyAt(G, r, 'D'), g = a ? units(a) + .5 * leaders(a) + .8 : -3; safe *= 1 / (1 + Math.exp(-(g + .25 * near - t) * .8)); if (!a && t) v -= 60;
     });
+    if (d.goal.rids) v += 200 * safe;   // losing one city loses the stage: the chances multiply
     if (d.path) v += S.walked(G) * 26 - 70 * Math.pow(G.F.taint / (d.max + 1), 1.4) - (G.F.hid ? 0 : 14);
     return v;
   };

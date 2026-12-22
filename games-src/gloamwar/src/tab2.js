@@ -730,7 +730,7 @@ T2.huntTray = function (el, H) {   // the Watch rolls beside the relic: eyes tha
   el.className = 'on hunt' + (T2.bkey !== key && T2.fx() ? ' fresh' : '');
   el.innerHTML = '<div class="btray' + (T2.tg && T2.tg.wbox ? ' tgt' + (T2.bestTarget === 'wbox' ? ' pulse' : '') : '') + '" id="t2bdice" role="button" tabindex="0" aria-label="The Watch dice"><div class="bdr">' + row + '</div>' + res + '</div>';
   if (T2.bkey !== key) { T2.sfx('rattle'); T2.bkey = key; }
-  T2.place(el, G.F.loc);
+  T2.place(el, FG.on() ? STAGES.at(G) : G.F.loc);
 };
 T2.lossTok = function (side, n) { return '<span class="bloss ' + (side === 'D' ? 'd' : 'g') + '">' + (side === T2.me() ? 'You lose ' : T2.rival() + ' loses ') + (n || 'none') + '</span>'; };
 T2.place = function (el, rid) {   // beside the region, inside the board, never covering it

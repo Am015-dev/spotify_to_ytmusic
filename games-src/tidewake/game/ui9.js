@@ -35,8 +35,8 @@ function hproj(wx,wz,wy){try{const P=ovMakeProj();const bd=$('#board');if(!P||!b
 function hlpPipExample(){try{const d=sideToAct();const info=startInfo(d);let best=null,bd=1e9;
   for(const o of info){const p=hproj(o.w[0],o.w[1]);if(!p)continue;const dd=Math.abs(p.x-innerWidth/2)*.6+Math.abs(p.y-innerHeight*.55);if(dd<bd){bd=dd;best=p}}return best}catch(e){return null}}
 const HLP_STEPS={
- start:{target:()=>hlpPipExample(),title:'Your start',text:'Tap a gold mark.',pic:()=>HP.mark()},
- lay:{target:hq('#ppop .ph-tiles','#ps .ps-tiles','#pin .hand'),title:'Lay a current',text:'Pick a tile, turn it, then tap Place. Your junk sails along the new line.',pic:()=>HP.tile()},
+ start:{target:hq('#ps .tray'),title:'Your start',text:'Every square on the edge has marks. Yours stays there until your first tile.',pic:()=>HP.mark()},
+ lay:{target:hq('#ps .ps-tiles'),title:'Lay a tile',text:'Tap one, turn it, place it. Your junk sails its line.',pic:()=>HP.tile()},
  nolay:{target:hq('#ps .ps-x .pb','#ps .ps-ctl .pb','#pin .row .btn','#main .row .btn'),title:'Nothing to lay',text:'No tile fits. Tap Pass, or use a Rift Gate or Deck Cannon if you have one.',pic:()=>HP.pass()},
  doom:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'Junk in danger',text:'A leviathan is about to sink you. Pick a rescue below, or Accept.',pic:()=>HP.lev()},
  cannon:{target:hq('#pc [data-qkind] h4','#main [data-qkind] h4'),title:'A Deck Cannon',text:'Keep it to shoot a leviathan later, or discard it and draw a different tile.',pic:()=>HP.cannon()},
@@ -109,11 +109,13 @@ function hlpSuggest(){let p=null;try{p=hlpPlan()}catch(e){console.error(e)}if(!p
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
-  GXH.init({game:'tidewake',defaultOn:true,tapFirst:true,beside:true,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.opip,.oring,.otok,.ostop,#ps .pt,#ps .pb:not(.zoom),#ppop .pb,#ppop .ph-t,#pc .btn,#pin .hc,#pin .btn,#dockbody .btn'});
+  GXH.init({game:'tidewake',defaultOn:true,tapFirst:true,beside:true,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.opip,.oring,.ostop,#ps button.pt,#ps .pb:not(.zoom),#ppop .pb,#ppop .ph-t,#pc .btn,#pin .hc,#pin .btn,#dockbody .btn'});
   GXH.bulb({el:'#bulbbtn',suggest:hlpSuggest,rulesFor:hlpPhase});
   {const rl=()=>{try{GXH.relayout()}catch(_){}};addEventListener('resize',()=>{[120,250,450,700].forEach(t=>setTimeout(rl,t))});addEventListener('orientationchange',()=>{[120,250,450,700].forEach(t=>setTimeout(rl,t))})}   // pips re-flow after the bubble: place the bubble again once the board settles
-  const b=$('#bulbbtn');if(b)b.addEventListener('click',()=>{try{const c=GXH.state().cur;if(c&&c.kind==='bulb'&&G&&UI.started)UI.campHints=(UI.campHints||0)+1}catch(e){}})}
-function hlpAfter(){hlpInit();if(typeof GXH==='undefined'||HLP.quiet||UI.tut||!GXH.enabled()||document.querySelector('.gxt-end,.gxt-bub')||(typeof GXT!=='undefined'&&GXT.running&&GXT.running())||(typeof tutOn==='function'&&tutOn()))return;GXH.phase(hlpPhase())}
+}
+function hlpAfter(){hlpInit();if(typeof GXH==='undefined'||HLP.quiet||UI.tut||!GXH.enabled()||document.querySelector('.gxt-end,.gxt-bub')||(typeof GXT!=='undefined'&&GXT.running&&GXT.running())||(typeof tutOn==='function'&&tutOn()))return;
+  // the first tips (pick a start, lay a tile) are told in the tray, never in a bubble over the chart
+  const p=hlpPhase();GXH.phase(p==='start'||p==='lay'?null:p)}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{hlpAfter()}catch(e){console.error(e)}return r};
  const _pa=phAfter;phAfter=function(){const r=_pa.apply(this,arguments);try{hlpAfter()}catch(e){console.error(e)}return r}}
 hlpInit();
