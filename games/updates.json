@@ -1,6 +1,36 @@
 [
  {
   "date": "2026-12-22",
+  "game": "stitchwise",
+  "title": "Stitchwise: you find the place",
+  "items": [
+   "You look for the best place yourself",
+   "A fairer rival and a steady phone board"
+  ],
+  "check": "Place five patches"
+ },
+ {
+  "date": "2026-12-22",
+  "game": "sands-of-qamar",
+  "title": "Sands of Qamar: a new table",
+  "items": [
+   "Bids, market and djinns always in reach",
+   "The 22 djinns have their real points"
+  ],
+  "check": "Play three rounds"
+ },
+ {
+  "date": "2026-12-22",
+  "game": "rampart-and-vine",
+  "title": "Rampart & Vine: steady table, clearer tiles",
+  "items": [
+   "The table no longer zooms when you place a tile",
+   "The abbot and his gardens are in, with a switch"
+  ],
+  "check": "Place ten tiles"
+ },
+ {
+  "date": "2026-12-22",
   "game": "crown-city-smash",
   "title": "Crown City Smash: a journey through the city",
   "items": [
