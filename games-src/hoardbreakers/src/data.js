@@ -3,11 +3,11 @@
 var D = {};
 // ---- heroes: [armour, hit points, speed, surge value]
 D.HEROES = {
-  fighter: { nm: 'Berta', role: 'Miner', ac: 17, hp: 8, sp: 5, sv: 4, cards: ['sure', 'rush', 'grit', 'again', 'lunch'], more: ['shove', 'twice', 'circle', 'crash', 'feet'], ab: 'Iron stomach', abt: '+5 on the die to shake off poison.' },
-  cleric: { nm: 'Anselm', role: 'Priest', ac: 16, hp: 8, sp: 5, sv: 4, cards: ['glow', 'ward', 'thunder', 'hymn', 'word'], more: ['stern', 'mercy', 'dawn', 'candles', 'carry'], ab: 'Kind hands', abt: 'Whoever is healed on his tile also stops being poisoned or dazed.' },
-  paladin: { nm: 'Isaude', role: 'Guard', ac: 17, hp: 8, sp: 6, sv: 4, cards: ['stand', 'dare', 'oath', 'palm', 'clear'], more: ['bash', 'lance', 'verdict', 'vow', 'behind'], ab: 'Steady heart', abt: 'A surge spent on her tile heals 1 more.' },
-  rogue: { nm: 'Fitch', role: 'Lock mender', ac: 14, hp: 8, sp: 6, sv: 4, cards: ['lucky', 'jab', 'whirl', 'roll', 'fury'], more: ['flank', 'dart', 'ribs', 'sand', 'hands'], ab: 'Second wind', abt: 'A 20 on his tile turns Fury face up again.' },
-  wizard: { nm: 'Sefa', role: 'Star reader', ac: 14, hp: 6, sp: 6, sv: 3, cards: ['arc', 'frost', 'ball', 'mirror', 'ember'], more: ['gust', 'torch', 'sleep', 'places', 'page'], ab: 'Far hand', abt: 'She opens doors from anywhere on the tile.' }
+  fighter: { nm: 'Berta', role: 'Miner', ac: 17, hp: 8, sp: 5, sv: 4, cards: ['sure', 'rush', 'grit', 'again', 'lunch'], more: ['double', 'vault', 'hook', 'forme', 'ready'], extra: ['shove', 'twice', 'circle', 'crash', 'feet'], ab: 'Iron stomach', abt: '+5 on the die to shake off poison.' },
+  cleric: { nm: 'Anselm', role: 'Priest', ac: 16, hp: 8, sp: 5, sv: 4, cards: ['glow', 'ward', 'thunder', 'hymn', 'word'], more: ['onward', 'thorns', 'sermon', 'shelter', 'bargain'], extra: ['stern', 'mercy', 'dawn', 'candles', 'carry'], ab: 'Kind hands', abt: 'Whoever is healed on his tile also stops being poisoned or dazed.' },
+  paladin: { nm: 'Isaude', role: 'Guard', ac: 17, hp: 8, sp: 6, sv: 4, cards: ['stand', 'dare', 'oath', 'palm', 'clear'], more: ['steady', 'scythe', 'relief', 'courage', 'onme'], extra: ['bash', 'lance', 'verdict', 'vow', 'behind'], ab: 'Steady heart', abt: 'A surge spent on her tile heals 1 more.' },
+  rogue: { nm: 'Fitch', role: 'Lock mender', ac: 14, hp: 8, sp: 6, sv: 4, cards: ['lucky', 'jab', 'whirl', 'roll', 'fury'], more: ['dance', 'tumble', 'castle', 'lure', 'nose'], extra: ['flank', 'dart', 'ribs', 'sand', 'hands'], ab: 'Second wind', abt: 'A 20 on his tile turns Fury face up again.' },
+  wizard: { nm: 'Sefa', role: 'Star reader', ac: 14, hp: 6, sp: 6, sv: 3, cards: ['arc', 'frost', 'ball', 'mirror', 'ember'], more: ['strings', 'comet', 'hurl', 'unseen', 'peep'], extra: ['gust', 'torch', 'sleep', 'places', 'page'], ab: 'Far hand', abt: 'She opens doors from anywhere on the tile.' }
 };
 // ---- powers. use: will (every turn), day (once), help (once, no attack). rg: 'adj' or tiles away. when: hero | miss | struck | hit
 D.POW = {
@@ -16,19 +16,19 @@ D.POW = {
   grit: { nm: 'Last Laugh', use: 'day', rg: 'adj', atk: 7, dmg: 2, heal: 2, keep: 1, txt: 'If it hits, you heal 2. If it misses, you keep the card.' },
   again: { nm: 'Try Again', use: 'help', when: 'miss', keep: 1, txt: 'When any hero misses: roll again. Misses again, card stays.' },
   lunch: { nm: 'Second Lunch', use: 'help', when: 'hero', move: 1, self: 4, txt: 'Instead of a move: heal 4.' },
-  glow: { nm: 'Candle Flame', use: 'will', rg: 1, atk: 6, dmg: 1, tileHeal: 1, txt: 'Reaches 1 tile. If it hits, the most hurt hero on your tile heals 1.' },
-  ward: { nm: 'Warding Blow', use: 'will', rg: 'adj', atk: 6, dmg: 1, ward: 2, txt: 'Hit or miss: the most hurt hero on your tile gets +2 armour until you do this again.' },
-  thunder: { nm: 'Bell Stroke', use: 'day', rg: 'adj', atk: 6, dmg: 3, miss: 1, txt: 'A great blow. Even a miss does 1.' },
+  glow: { nm: 'Candle Flame', use: 'will', rg: 1, atk: 6, dmg: 1, tileHeal: 1, txt: 'Reaches 1 tile. If it hits, a hero on your tile heals 1.' },
+  ward: { nm: 'Warding Blow', use: 'will', rg: 'adj', atk: 6, dmg: 1, ward: 2, txt: 'Hit or miss: a hero on your tile gets +2 armour until you do this again.' },
+  thunder: { nm: 'Bell Stroke', use: 'day', rg: 'adj', atk: 6, dmg: 3, miss: 1, hand: 1, txt: 'A miss does 1. Then a monster on your tile goes over to the hero on your right.' },
   hymn: { nm: 'Old Hymn', use: 'help', when: 'hero', song: 2, txt: 'You and another hero on your tile heal 2.' },
-  word: { nm: 'Go Away', use: 'help', when: 'hero', shoo: 1, txt: 'Send one monster on your tile 2 tiles away.' },
+  word: { nm: 'Go Away', use: 'help', when: 'hero', rg: 0, send: 2, txt: 'Send a monster on your tile to a tile within 2.' },
   stand: { nm: 'Stand Firm', use: 'will', rg: 'adj', atk: 8, dmg: 1, crowd: 1, txt: '+1 on the die for each monster next to you.' },
   dare: { nm: 'Come Here', use: 'will', rg: 1, atk: 8, dmg: 1, pull: 1, txt: 'Pulls a monster within 1 tile next to you, then hits it.' },
   oath: { nm: 'Oath Blow', use: 'day', rg: 'adj', atk: 9, dmg: 3, miss: 1, song: 1, txt: 'Hit or miss: everyone on your tile heals 1. A miss does 1.' },
   palm: { nm: 'Warm Palm', use: 'help', when: 'hero', next: 2, txt: 'A hero next to you heals 2.' },
   clear: { nm: 'Clear Head', use: 'help', when: 'hero', cure: 1, txt: 'A hero next to you stops being poisoned or dazed.' },
   lucky: { nm: 'Coin Toss', use: 'will', rg: 1, atk: 7, dmg: 1, even: 1, txt: 'Reaches 1 tile. An even number on the die does 1 more.' },
-  jab: { nm: 'Jab and Run', use: 'will', rg: 'adj', atk: 7, dmg: 1, after: 1, txt: 'After the blow, move up to your speed for free.' },
-  whirl: { nm: 'Four Knives', use: 'day', rg: 0, atk: 7, dmg: 1, times: 4, txt: 'Four throws at monsters on your tile.' },
+  jab: { nm: 'Jab and Run', use: 'will', rg: 'adj', atk: 7, dmg: 1, after: 1, shove: 1, txt: 'A hit moves the monster 1 space. Then move up to your speed for free.' },
+  whirl: { nm: 'Four Knives', use: 'day', rg: 0, atk: 7, dmg: 1, times: 4, step: 1, txt: 'Four throws at monsters on your tile. Then stand anywhere on it.' },
   roll: { nm: 'Not There', use: 'help', when: 'struck', txt: 'When a monster hits you: it misses, and you roll to the next tile.' },
   fury: { nm: 'Fury', use: 'help', when: 'hit', txt: 'When you hit: 1 more damage.' },
   arc: { nm: 'Forked Spark', use: 'will', rg: 1, atk: 7, dmg: 1, n: 2, txt: 'Hits up to two monsters within 1 tile.' },
@@ -36,7 +36,33 @@ D.POW = {
   ball: { nm: 'Storm Ball', use: 'day', rg: 2, atk: 9, dmg: 2, miss: 1, area: 1, txt: 'Hits every monster on one tile within 2 tiles. A miss does 1.' },
   mirror: { nm: 'Three of Me', use: 'help', when: 'hero', images: 3, txt: '+6 armour. Every miss takes 2 of it away.' },
   ember: { nm: 'Ember Breath', use: 'day', rg: 2, atk: 5, dmg: 1, area: 1, free: 1, txt: 'Hits every monster on one tile within 2. You may still attack.' },
-  // the other five of each hero: chosen before the adventure, or won at level 2. Kinds as published, numbers and texts ours
+  // the other five of each hero: chosen before the adventure, or won at level 2. at: a tile is chosen, reach in rg. pre: what comes before the blow. No atk = a card that waits (when) or helps
+  onward: { nm: 'Walk With Me', use: 'will', rg: 'adj', atk: 6, dmg: 1, lead: 2, txt: 'Hit or miss: a hero on your tile walks 2 spaces.' },
+  thorns: { nm: 'Five Thorns', use: 'day', rg: 2, at: 1, lay: 5, txt: 'Lay five thorns on one tile within 2. A monster that stops on one loses 1.' },
+  sermon: { nm: 'Loud Sermon', use: 'day', rg: 1, at: 1, plus: 2, flee: 2, txt: 'One tile within 1: every other hero there next to a monster strikes, +2 on the die. Then the monsters there run.' },
+  shelter: { nm: 'Not Yet', use: 'help', rg: 2, when: 'acts', txt: 'Before the dungeon acts: a hero within 2 tiles vanishes, and comes back on any tile next turn.' },
+  bargain: { nm: 'We Know This One', use: 'help', when: 'card', txt: 'Any encounter: buying it off costs 1 less for each hero on your tile.' },
+  double: { nm: 'Left and Right', use: 'will', rg: 'adj', atk: 4, dmg: 1, blows: 2, txt: 'Two blows at the same monster.' },
+  vault: { nm: 'Here I Am', use: 'day', rg: 'adj', atk: 7, dmg: 3, miss: 1, pre: 'jump', txt: 'Jump next to a hero within 2 tiles, then strike. A miss does 1.' },
+  hook: { nm: 'Come and Get It', use: 'day', rg: 2, atk: 8, dmg: 3, miss: 1, pre: 'walk', pull: 1, txt: 'Walk, then pull a monster within 2 tiles next to you and strike it. A miss does 1.' },
+  forme: { nm: 'Leave It to Me', use: 'help', when: 'card', txt: 'When another hero turns over an encounter: it is yours instead.' },
+  ready: { nm: 'On Your Feet', use: 'help', when: 'spawn', txt: 'When a new monster appears: you and a hero on your tile may walk.' },
+  steady: { nm: 'Long Look', use: 'will', rg: 'adj', atk: 8, dmg: 1, held: 1, txt: 'Does 1 more if you began your turn next to it.' },
+  scythe: { nm: 'Wide Blow', use: 'day', rg: 'adj', atk: 9, dmg: 3, miss: 1, n: 2, txt: 'One or two monsters next to you. A miss does 1.' },
+  relief: { nm: 'Change of Guard', use: 'day', rg: 'adj', atk: 8, dmg: 3, miss: 1, pre: 'swap', far: 2, txt: 'Trade places with a hero within 2 tiles, then strike. A miss does 1.' },
+  courage: { nm: 'Step Forward', use: 'help', rg: 1, when: 'acts', txt: 'When a monster within 1 tile acts: stand next to it and heal 1.' },
+  onme: { nm: 'Only Me', use: 'help', when: 'acts', txt: 'When a monster strikes at you and others: it strikes only you, as if with a 20.' },
+  dance: { nm: 'Dance With Me', use: 'will', rg: 2, atk: 7, dmg: 1, set: 1, txt: 'Reaches 2 tiles. Hit or miss: put the monster on your tile or the next one.' },
+  tumble: { nm: 'Somersault', use: 'day', rg: 'adj', atk: 7, dmg: 2, miss: 1, leap: 2, txt: 'A miss does 1. Then stand on any tile within 2 and strike again with a card for every turn.' },
+  castle: { nm: 'Swap and Stab', use: 'day', rg: 2, atk: 7, dmg: 3, miss: 1, pre: 'swap', far: 1, txt: 'Trade places with a hero within 1 tile, then strike within 2 tiles. A miss does 1.' },
+  lure: { nm: 'Psst, Over Here', use: 'help', rg: 3, when: 'hero', send: 1, txt: 'A monster within 3 tiles goes to a tile next to its own.' },
+  nose: { nm: 'Good Nose', use: 'help', when: 'struck', txt: 'When a trap or an attack card hits you: it misses. You may try to stop a trap at once.' },
+  strings: { nm: 'On Strings', use: 'will', rg: 1, atk: 9, dmg: 1, send: 1, flat: 1, txt: 'Move a monster within 1 tile by 1 tile. It strikes another one next to it there.' },
+  comet: { nm: 'Rolling Fire', use: 'day', rg: 1, at: 1, fire: 3, txt: 'A fire ball lies on a tile within 1. It rolls 1 tile instead of you. After your move it can burn, three times: 1 damage to all monsters there.' },
+  hurl: { nm: 'Big Push', use: 'day', rg: 2, atk: 9, dmg: 3, miss: 1, fling: 2, txt: 'Reaches 2 tiles. A miss does 1. Hit or miss: it lands up to 2 tiles away.' },
+  unseen: { nm: 'Nobody Here', use: 'help', when: 'hero', hide: 1, txt: 'Until your next turn you are never the nearest hero. Blows at all still hit you.' },
+  peep: { nm: 'Paper Eye', use: 'help', rg: 1, when: 'hero', at: 1, look: 1, txt: 'An eye lies on a tile within 1. It goes 1 tile instead of you, and you can open tiles from there.' },
+  // our own 25, not published: the named extra pack (D.EXTRA), off by default
   shove: { nm: 'Shoulder', use: 'will', rg: 'adj', atk: 8, dmg: 1, push: 1, txt: 'If it still stands, it is pushed onto the next tile.' },
   twice: { nm: 'Two Tries', use: 'will', rg: 'adj', atk: 6, dmg: 1, best: 1, txt: 'Throw two dice. The better one counts.' },
   circle: { nm: 'Full Circle', use: 'day', rg: 'adj', atk: 8, dmg: 2, round: 1, txt: 'Hits every monster next to you.' },
@@ -63,7 +89,8 @@ D.POW = {
   places: { nm: 'Trade Places', use: 'help', when: 'hero', swap: 1, txt: 'You and another hero trade places, however far away.' },
   page: { nm: 'Second Page', use: 'help', when: 'hero', refresh: 1, txt: 'Turn your used once-only blow up again.' }
 };
-for (var hero in D.HEROES) D.HEROES[hero].all = D.HEROES[hero].cards.concat(D.HEROES[hero].more);   // all ten
+['lunch', 'hymn', 'palm', 'fury', 'ember'].forEach(function (p) { D.POW[p].mine = 1; });   // the personal card: always in the hand
+for (var hero in D.HEROES) D.HEROES[hero].all = D.HEROES[hero].cards.concat(D.HEROES[hero].more);   // the published ten
 // ---- monsters. o = orders, the first that fits: at (adj|tile|1|2), do (hit|step|all|open), then the blow [bonus, damage, miss, condition]
 D.MON = {
   newt: { nm: 'Tunnel Newt', ac: 16, hp: 1, xp: 1, fam: 'scale', watch: 1, o: [{ at: 'adj', do: 'hit', b: [7, 1], t: 'Next to a hero: stabs. +7, 1 damage' }, { at: 'edge', do: 'open', t: 'Alone at an open edge: lets a friend in' }] },
@@ -120,7 +147,7 @@ D.TILE.bell = { id: 'bell', exits: 'ESW', arrow: 'white', mark: [2, 1], walls: [
 // ---- encounters. k: attack | event | curse | env | hazard | trap. who: me | tile | near (within 1) | all. b as above, 5th = condition on a miss
 var C = function (id, k, nm, txt, o) { o = o || {}; o.id = id; o.k = k; o.nm = nm; o.txt = txt; return o; };
 D.ENC = [
-  C('bomb', 'attack', 'Flash Pot', 'All heroes within 1 tile: +8, dazed.', { who: 'near', b: [8, 0, 0, 'daze'] }),
+  C('bomb', 'attack', 'Flash Pot', 'All heroes within 1 tile: +8, dazed. Then every guard goes 1 tile towards an open edge.', { who: 'near', b: [8, 0, 0, 'daze'], then: 'guards' }),
   C('bolt', 'attack', 'Out of the Dark', 'You: +10, 1 damage.', { who: 'me', b: [10, 1] }),
   C('blast', 'attack', 'Foul Air Burns', 'All on your tile: +8, 2 damage, miss 1. Then you are thrown one tile on.', { who: 'tile', b: [8, 2, 1], then: 'throw' }),
   C('tremor', 'attack', 'Loose Ceiling', 'All heroes: +8, 1 damage.', { who: 'all', b: [8, 1] }),
@@ -150,33 +177,42 @@ D.ENC = [
   C('call-odd', 'event', 'It Smells Wrong Here', 'Five monster cards: the odd ones among them come next.', { fx: 'call', fam: 'odd' }),
   C('scream', 'event', 'A Cry for Help', 'The monster nearest to you opens a new tile. A monster stands on it.', { fx: 'scream' }),
   C('seen', 'event', 'Seen!', 'A new tile opens at the edge nearest to you. A guard stands on it if one is near.', { fx: 'seen' }),
-  C('pack', 'event', 'Somebody\'s Pack', 'It lies on your tile. The first hero who ends a move there finds a treasure in it.', { fx: 'pack', lays: 1 }),
-  C('trade', 'event', 'A Fair Trade', 'You lose your newest treasure and draw a new one. Without a treasure nothing happens.', { fx: 'trade' }),
+  C('pack', 'event', 'Somebody\'s Pack', 'It lies on a tile without a hero. Who ends a move there finds a treasure. Then draw another card.', { fx: 'pack', more: 1 }),
+  C('lair', 'event', 'Somebody Lives Here', 'The bottom tile opens at the edge nearest to you. A monster stands on it, and a treasure lies there.', { fx: 'lair' }),
   C('strap', 'curse', 'Torn Strap', '-4 armour. Stand still for a whole turn to mend it.', {}),
   C('jinx', 'curse', 'Black Cat', 'You draw one more encounter each turn. After it, 10 or more on the die ends this.', {}),
   C('rage', 'curse', 'Red Mist', 'You lose 1 at the start of your turn. Beat a monster to end this.', {}),
   C('dread', 'curse', 'Dread', 'You lose 1 when you walk onto another tile. 10 or more at the end of your move ends this.', {}),
   C('shakes', 'curse', 'The Shakes', '-4 on your attacks. 10 or more at the end of your move ends this.', {}),
   C('marked', 'curse', 'Marked', 'Each turn the nearest monster on another tile jumps next to you. 10 or more ends this.', {}),
-  C('lead', 'curse', 'Heavy Legs', '-2 speed. 10 or more at the end of your move ends this.', {}),
-  C('loud', 'curse', 'Loud Boots', 'You cannot buy off encounters. 10 or more at the end of your move ends this.', {}),
+  C('cage', 'curse', 'The Cage', '-2 armour, and you cannot walk. You or a hero on your tile opens it: 10 or more instead of a blow.', {}),
+  C('hours', 'curse', 'Lost Hours', 'You vanish. A monster stands where you stood. At the start of your next turn you come back on any tile.', {}),
   C('snipers', 'env', 'Eyes in the Dark', 'End your move on a tile without another hero: lose 1.', {}),
   C('alarm', 'env', 'Alarm', 'After each turn the hero passes one monster card on.', {}),
   C('ring', 'env', 'Surrounded', 'A hero with no monster card after exploring draws one. It comes to the nearest open edge.', {}),
   C('glowwall', 'env', 'Glowing Walls', 'End your move next to a wall: lose 1.', {}),
   C('oiled', 'env', 'Oiled Springs', '-4 when you try to stop a trap.', {}),
-  C('lamps', 'env', 'Lamps Out', '-2 on every blow at a monster on another tile.', {}),
-  C('cavein', 'hazard', 'Cave-In', 'All on your tile now and each turn: +9, 2 damage, miss 1. Then it is over.', { b: [9, 2, 1], once: 1 }),
+  C('poor', 'env', 'Slim Pickings', 'Whoever finds a treasure draws two and keeps the cheaper one.', {}),
+  C('cavein', 'hazard', 'Cave-In', 'All on your tile: +9, 2 damage, miss 1.', { b: [9, 2, 1], once: 1 }),
   C('vapour', 'hazard', 'Green Vapour', 'Lies on your tile. Whoever walks in or starts there is poisoned.', { lies: 1 }),
-  C('floor', 'hazard', 'Rotten Floor', 'Lies on your tile. Whoever ends a move there throws: under 10 he loses 1.', { lies: 1 }),
+  C('pit', 'hazard', 'The Floor Is Gone', 'All on your tile: +10, 2 damage, and down into the pit. Start of a turn: 10 or more gets you out, else no move.', { b: [10, 2, 0, 'pit'], lies: 1 }),
   C('darts', 'trap', 'Dart Wall', 'Lies on your tile. Each turn, all there: +8, 2 damage and poison, miss 1.', { b: [8, 2, 1, 'poison'] }),
   C('boulder', 'trap', 'Rolling Boulder', 'Each turn it rolls 1 tile to the nearest hero. All there lose 2.', { roll: 1 }),
   C('blades', 'trap', 'Spinning Blades', 'Each turn it comes 1 tile closer. All there: +8, 2 damage, miss 1.', { roll: 1, b: [8, 2, 1] }),
-  C('pipe', 'trap', 'Hissing Pipe', 'Lies on your tile. Each turn, all there: +8, 1 damage and dazed.', { b: [8, 1, 0, 'daze'] })
+  C('lava', 'trap', 'Creeping Lava', 'Each turn it creeps onto one more tile next to it. All on its tiles lose 1. Stopping it clears them all.', { creep: 1 })
 ];
+// our own cards, not published: a named extra pack, off by default (newGame: extra). Encounters, treasures and five power cards a hero
+D.EXTRA = { nm: 'The Attic Box', txt: '36 cards of our own: 6 encounters, 5 treasures, 25 hero cards.', enc: [
+  C('trade', 'event', 'A Fair Trade', 'You lose your newest treasure and draw a new one. Without a treasure nothing happens.', { fx: 'trade' }),
+  C('lead', 'curse', 'Heavy Legs', '-2 speed. 10 or more at the end of your move ends this.', {}),
+  C('loud', 'curse', 'Loud Boots', 'You cannot buy off encounters. 10 or more at the end of your move ends this.', {}),
+  C('lamps', 'env', 'Lamps Out', '-2 on every blow at a monster on another tile.', {}),
+  C('floor', 'hazard', 'Rotten Floor', 'Lies on your tile. Whoever ends a move there throws: under 10 he loses 1.', { lies: 1 }),
+  C('pipe', 'trap', 'Hissing Pipe', 'Lies on your tile. Each turn, all there: +8, 1 damage and dazed.', { b: [8, 1, 0, 'daze'] })
+], items: [] };   // items: below, with the others
 // things that lie on a tile, one a tile, shown like a trap. work = what a hero can do there instead of a blow (doors: see the engine)
-D.THINGS = [C('packed', 'thing', 'Somebody\'s Pack', 'End your move here: a treasure is in it.'), C('tacks', 'thing', 'Tacks', 'The next three monsters that walk in lose 1 each.'), C('door', 'thing', 'Shut Door', 'Stand next to it and try it. It may be open, locked, or worse.')];
-D.E = {}; D.ENC.concat(D.THINGS).forEach(function (c) { D.E[c.id] = c; });
+D.THINGS = [C('packed', 'thing', 'Somebody\'s Pack', 'End your move here: a treasure is in it.'), C('carpet', 'thing', 'Grandmother\'s Carpet', 'Instead of a walk, its owner lets it fly 1 tile, with everybody on it.'), C('door', 'thing', 'Shut Door', 'Stand next to it and try it. It may be open, locked, or worse.')];
+D.E = {}; D.ENC.concat(D.EXTRA.enc, D.THINGS).forEach(function (c) { D.E[c.id] = c; });
 D.DOORS = ['open', 'open', 'open', 'trap', 'trap', 'lock', 'lock', 'lock'];   // 8 as published, the mix is ours
 // ---- chamber cards, turned over when a gate is found. foe: a villain, add: figures that stand there, each: monsters every hero draws. win: the foe, or all that stand there
 var R = function (id, nm, txt, o) { return Object.assign({ id: id, nm: nm, txt: txt, add: [], each: 1, win: o.foe ? 'foe' : 'all' }, o); };
@@ -194,26 +230,37 @@ D.ITEMS = [
   I('sword1', 'Keen Sword', '+1 on the die against monsters next to you.', { atk: 1 }), I('sword2', 'Old Kings\' Sword', '+2 on the die against monsters next to you.', { atk: 2 }),
   I('amulet', 'Lucky Amulet', '+1 armour.', { ac: 1 }), I('banner', 'Shield of the Watch', '+2 armour for you and all heroes on your tile.', { ac: 2, tile: 1 }), I('buckler', 'Small Shield', '+1 armour.', { ac: 1 }),
   I('boots', 'Good Boots', '+1 speed.', { sp: 1 }), I('bracers', 'Bracers', 'Once: take 1 less damage.', { when: 'hurt', flip: 1 }), I('gloves', 'Heavy Gloves', '+1 damage to monsters next to you.', { dmg: 1 }),
-  I('hammer', 'Smith\'s Hammer', '+1 on the die next to you, +3 if you did not move.', { atk: 1, still: 3 }), I('charm', 'Rabbit\'s Foot', 'Once: throw a die again.', { when: 'miss', n: 2 }),
-  I('pearl', 'Black Pearl', 'Once: turn a used card up again.', { when: 'hero', fx: 'flip', flip: 1 }), I('salve', 'Healing Salve', 'Once: you or a hero next to you heals 2.', { when: 'hero', fx: 'heal', n: 3 }),
-  I('salts', 'Smelling Salts', 'Once: you or a hero next to you stops being poisoned or dazed.', { when: 'hero', fx: 'cure', n: 2 }), I('tonic', 'Morning Tonic', 'Once: turn a used card up again.', { when: 'hero', fx: 'flip' }),
+  I('hammer', 'Smith\'s Hammer', '+1 on the die next to you, +3 if you did not move.', { atk: 1, still: 3 }), I('charm', 'Rabbit\'s Foot', 'Once, after any throw: throw the die again.', { when: 'miss', n: 2 }),
+  I('pearl', 'Black Pearl', 'Once: turn a used card or treasure up again.', { when: 'hero', fx: 'flip', things: 1, flip: 1 }), I('salve', 'Healing Salve', 'Once: you or a hero next to you heals 2.', { when: 'hero', fx: 'heal', n: 3 }),
+  I('salts', 'Smelling Salts', 'Once, at any time: you or a hero next to you stops being poisoned or dazed.', { when: 'hero', fx: 'cure', n: 2 }), I('tonic', 'Morning Tonic', 'Once: turn a used card up again.', { when: 'hero', fx: 'flip' }),
   I('swift', 'Quick Broth', 'Once: move up to your speed for free.', { when: 'hero', fx: 'run' }), I('ringstar', 'Ring of Sparks', 'Once: +8, 1 damage within 2 tiles. You may still attack.', { when: 'hero', fx: 'bolt', flip: 1, atkp: { rg: 2, atk: 8, dmg: 1, free: 1 } }),
   I('staff', 'Storm Staff', '+2 on the die against monsters within 1 tile.', { atk: 2, far: 1 }), I('book', 'Book of Deeds', 'Once: go up to level 2.', { when: 'hero', fx: 'level' }),
   I('edge', 'Whisper Blade', '+2 on the die next to you. 18 or more on the die does 1 more.', { atk: 2, crit: 18 }), I('fang', 'Fang Pick', '+1 on the die next to you. 19 or more does 1 more.', { atk: 1, crit: 19 }),
   I('picks', 'Lock Picks', '+4 when you try to stop a trap or open a lock.', { trap: 4 }),
-  I('discus', 'Round Thrower', '+1 armour. Once: throw it, +6, 1 damage within 2 tiles. You may still attack.', { ac: 1, when: 'hero', fx: 'bolt', flip: 1, atkp: { rg: 2, atk: 6, dmg: 1, free: 1 } }),
-  I('frogs', 'Wand of Frogs', 'Once: a monster on your tile turns into another one. Not villains, not Fiends.', { when: 'hero', fx: 'frogs' }), I('tacks', 'Box of Tacks', 'Once: strew them on your tile. The next three monsters that walk in lose 1.', { when: 'hero', fx: 'tacks' }),
-  I('rug', 'Flying Rug', '+2 speed.', { sp: 2 }), I('helm', 'Miner\'s Helm', '+1 armour, and +2 on the die to shake off poison.', { ac: 1, save: 2 }),
-  I('flask', 'Fire Flask', 'Once: +8, 2 damage to every monster on one tile within 1. You may still attack.', { when: 'hero', fx: 'bolt', atkp: { rg: 1, atk: 8, dmg: 2, area: 1, free: 1 } }),
-  I('horn', 'Old Horn', 'Once: every hero on your tile heals 1.', { when: 'hero', fx: 'horn' }), I('cloak', 'Grey Cloak', 'Once: when a monster hits you, it misses.', { when: 'struck' })
+  I('discus', 'Round Thrower', '+2 armour. Every turn: throw it, +6, 1 damage within 2 tiles. You may still attack.', { ac: 2, when: 'hero', fx: 'bolt', turn: 1, atkp: { rg: 2, atk: 6, dmg: 1, free: 1 } }),
+  I('frogs', 'Wand of Frogs', 'Instead of a blow, once: a monster within 2 tiles turns into another one. Not villains.', { when: 'hero', fx: 'frogs', flip: 1 }), I('tacks', 'Box of Tacks', 'Once: lay three tacks on your tile. A monster that stops on one loses 1.', { when: 'hero', fx: 'tacks' }),
+  I('carpet', 'Grandmother\'s Carpet', 'Lay it on any tile. Instead of a walk it flies 1 tile, with everybody on it.', { when: 'hero', fx: 'carpet', stay: 1 }), I('letter', 'Letter on Strings', 'Once: a monster of your turn does not act. You move it within 1 tile, and it strikes another one next to it, +9, 1 damage.', { when: 'acts', atkp: { rg: 1, atk: 9, dmg: 1, flat: 1 } }),
+  I('bow', 'Quick Crossbow', 'Instead of a walk: +4, 1 damage within 1 tile.', { when: 'hero', fx: 'bolt', stay: 1, atkp: { rg: 1, atk: 4, dmg: 1, walk: 1 } }),
+  I('boo', 'Wand of Boo', 'Instead of a blow, once: all monsters on a tile within 1 run up to 2 tiles away from you.', { when: 'hero', fx: 'boo', flip: 1 }), I('hood', 'Cloak of Leaves', 'Before you draw a monster for a new tile: the next hero draws and keeps it instead.', { when: 'spawn' })
 ];
-D.ITEM = {}; D.ITEMS.forEach(function (c) { D.ITEM[c.id] = c; });
+D.EXTRA.items = [
+  I('flask', 'Fire Flask', 'Once: +8, 2 damage to every monster on one tile within 1. You may still attack.', { when: 'hero', fx: 'bolt', atkp: { rg: 1, atk: 8, dmg: 2, area: 1, free: 1 } }),
+  I('cloak', 'Grey Cloak', 'Once: when a monster hits you, it misses.', { when: 'struck' }),
+  I('rug', 'Flying Rug', '+2 speed.', { sp: 2 }),
+  I('helm', 'Miner\'s Helm', '+1 armour, and +2 on the die to shake off poison.', { ac: 1, save: 2 }),
+  I('horn', 'Old Horn', 'Once: every hero on your tile heals 1.', { when: 'hero', fx: 'horn' })
+];
+// price in gold: which find is the poorer one, and what a market will ask
+D.GOLD = { sword1: 1000, sword2: 1500, amulet: 1000, banner: 2000, boots: 1000, tacks: 1000, bracers: 1000, fang: 1500, hammer: 1500, gloves: 2000, charm: 600, pearl: 2000, salve: 600, salts: 300, tonic: 1000, swift: 300, ringstar: 2000, buckler: 1000, staff: 1500, picks: 600, discus: 2000, book: 1500, edge: 2000, frogs: 1500, bow: 2000, hood: 600, carpet: 1000, letter: 2000, boo: 1500, flask: 1000, cloak: 600, rug: 1000, helm: 1000, horn: 600 };
+D.ITEM = {}; D.ITEMS.concat(D.EXTRA.items).forEach(function (c) { D.ITEM[c.id] = c; c.gp = D.GOLD[c.id]; });
 // ---- levels: surges are the published dial, everything else that differs stands in the adventure (tune)
 D.LEVELS = { easy: { nm: 'Easy', surges: 3 }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
 // ---- the four encounters that only their adventure brings. sure = cannot be bought off (as published)
 D.ENCA = [
-  C('song', 'event', 'They Sing Louder', 'The gate opens wider: it must be closed once more, but never more than four times.', { fx: 'song', sure: 1 }), C('flare', 'event', 'The Gate Flares', 'Every hero within 1 tile of the gate loses 1. Gate not found yet: a monster comes to the nearest open edge.', { fx: 'flare', sure: 1 }),
-  C('comes', 'event', 'It Turns Over', 'Two more noises. If the dragon is awake, it walks to you.', { fx: 'comes', sure: 1 }), C('breath', 'event', 'Hot Wind', 'Dragon awake: +8, 2 damage, miss 1 on all within 1 tile of it. Asleep: one more noise.', { fx: 'breath', sure: 1 })
+  C('comes', 'event', 'Wings Over Us', 'The dragon lands on the tile with an open edge nearest to you. Then draw another card.', { fx: 'comes', sure: 1, more: 1 }),
+  C('song', 'event', 'They Sing Louder', 'One hour less at the gate. The last one gone: all is lost. Draw another card. This one comes every time.', { fx: 'song', sure: 1, more: 1, back: 'top' }),
+  C('flare', 'event', 'The Gate Flares', 'One of the odd ones steps out beside the gate. This card is soon back.', { fx: 'flare', sure: 1, back: 3 }),
+  C('breath', 'event', 'Hot Wind', 'All within 1 tile of the dragon: +9, 3 damage, miss 1. This card is soon back.', { fx: 'breath', b: [9, 3, 1], sure: 1, back: 3 })
 ];
 D.ENCA.forEach(function (c) { D.E[c.id] = c; });
 // things that adventures put on tiles. load = carried away by whoever ends a move there with no monster left; need = the die for working on it instead of a blow
@@ -259,13 +306,13 @@ D.ADV = {
     tune: { easy: { strew: [2, 4, 5], hp: [3, 5, 6, 8, 9], dark: 5 }, normal: { strew: [3, 5, 7], hp: [3, 6, 7, 8, 9], dark: 4 }, hard: { strew: [3, 6, 8], hp: [3, 6, 7, 8, 9], dark: 4 } },
     before: ['Down here a man without a lamp calls the miners by name.', 'Light the old lamps, or you will not hit him.'], after: 'He leaves one lamp behind, and it never goes out.', lost: 'Now he knows your names too.',
     ask: { q: 'Where does his lamp go?', a: [{ id: 'lamp-us', t: 'With you' }, { id: 'lamp-gate', t: 'Down to the gate' }] } },
-  gate: { no: 11, nm: 'The Red Gate', where: 'The Bone Gate', goal: 'Beat the guards, then push the Red Gate shut. Pushes needed: {n}.', rule: ['It stands open', 'Every {every} rounds a monster comes through the gate, until it is closed.'], size: 11, tile: 't29', room: ['cells', 'camp', 'bears', 'choir', 'nest', 'spoils'], thing: 'rift', rift: 1, enca: ['song', 'flare'], win: 'work',
-    tune: { easy: { at: [2, 3], n: [1, 1, 2, 3, 4], every: 6, room: ['cells', 'camp', 'choir'] }, normal: { at: [2, 4], n: [1, 1, 2, 3, 4], every: 4 }, hard: { at: [2, 4], n: [1, 2, 2, 3, 4], every: 4 } },
+  gate: { no: 11, nm: 'The Red Gate', where: 'The Bone Gate', goal: 'Beat the guards, then push the Red Gate shut. Pushes needed: {n}.', rule: ['It stands open', 'Every {every} rounds a monster comes through. The gate has {time} hours, and a card takes one each time.'], size: 11, tile: 't29', room: ['cells', 'camp', 'bears', 'choir', 'nest', 'spoils'], thing: 'rift', rift: 1, enca: ['flare'], win: 'work',
+    tune: { easy: { at: [2, 3], n: [1, 1, 2, 3, 4], every: 6, time: 9, room: ['cells', 'camp', 'choir'] }, normal: { at: [2, 4], n: [1, 1, 2, 3, 4], every: 4, time: 8 }, hard: { at: [2, 4], n: [1, 2, 2, 3, 4], every: 4, time: 7 } },
     before: ['Red Hoods hold a gate open for the dragon\'s guards.', 'Clear the hall and close it.'], after: 'The gate is shut, and far above you the bell is ringing.', lost: 'The gate stands open, and more are coming.' },
   night: { no: 12, nm: 'The Long Night', where: 'Emberhold', goal: 'Hold the yard for {n} rounds.', rule: ['No way on', 'No tiles tonight. Every turn a monster climbs in, from round {wave} on two. Every second turn an encounter comes too.'], size: 0, laid: [['0,-1', 't16', 0], ['1,-1', 't04', 0], ['0,1', 't11', 2], ['1,1', 't03', 2]], siege: 1, win: 'last',
     tune: { easy: { n: [10, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, normal: { n: [11, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, hard: { n: [11, 7, 6, 5, 5], wave: [5, 5, 5, 5, 5] } },
     before: ['All that still walks is at the walls of Emberhold.', 'Hold the yard until morning.'], after: 'The sun comes up, and the mountain opens one eye.', lost: 'The bell rings on, but nobody hears it.' },
-  dragon: { no: 13, nm: 'The Hoard', where: 'The heart of the mountain', goal: 'Find the Bone Gate. Beat the Red One.', rule: ['Noise', 'Every encounter is a noise. At {noise} noises the dragon wakes and comes to you.'], size: 13, tile: 't29', room: 'hoard', enca: ['comes', 'breath'], win: 'beat', foe: 'dragon',
+  dragon: { no: 13, nm: 'The Hoard', where: 'The heart of the mountain', goal: 'Find the Bone Gate. Beat the Red One.', rule: ['Noise', 'Every encounter is a noise. At {noise} noises the dragon wakes and comes to you.'], size: 13, tile: 't29', room: 'hoard', enca: ['comes'], win: 'beat', foe: 'dragon',
     tune: { easy: { at: [3, 5], noise: 9, hp: [4, 5, 7, 8, 9] }, normal: { at: [4, 6], noise: 8, hp: [6, 6, 7, 8, 9] }, hard: { at: [4, 6], noise: 7, hp: [5, 6, 7, 8, 9] } },
     before: ['The Red One turns in its sleep, and every noise counts.', 'Go down and end it, before it comes up.'], after: 'The bell rings over Emberhold, and this time nobody is afraid.', lost: 'It goes back to sleep. For now.' }
 };
