@@ -73,4 +73,4 @@ function showPiece(e){const f=e._f;if(!f)return;const ty=G.fd[find(f.s)]?G.fd[fi
   d.innerHTML=`${pcHtml(FIGICON[f.k],f.p)}<span><b>${esc(who(f.p)==='You'?'Your '+nm:who(f.p)+'’s '+nm)}</b><i>${PIECEDO[f.k==='f'?ty:f.k]}</i></span>`;
   d.onclick=()=>d.remove();clearTimeout(UI.pinT);UI.pinT=setTimeout(()=>d.remove(),5000);boardEl().appendChild(d);
   const b=boxOf(e),m=measure();d.classList.toggle('up',b.y-m.T>m.H*.6);if(d.classList.contains('up'))d.style.top=topSafe()+'px'}
-document.addEventListener('click',e=>{const p=e.target.closest('#ov .mp');if(p&&!UI.moved&&!UI.show)showPiece(p)});
+document.addEventListener('click',e=>{const p=e.target.closest('#ov .mp');if(!p||UI.moved||UI.show)return;const g=myTurn('place')&&glowAt(e.clientX,e.clientY);if(g)onGlow(+g.dataset.x,+g.dataset.y);else showPiece(p)});   // on a small view a figure leans over the open square beside it
