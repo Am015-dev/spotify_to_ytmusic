@@ -551,7 +551,7 @@ function sevPts(dd) {
   if (s.per_berry_on_event) return cap(s.per_berry_on_event, 'berry');
   if (s.per_card_beneath) return cap(s.per_card_beneath, 'card tucked');
   if (s.per_critter_beneath) return cap(s.per_critter_beneath, 'critter tucked');
-  if (s.per_husband_wife_pair_in_all_cities) return s.per_husband_wife_pair_in_all_cities + ' per vole pair, all cities';
+  if (s.per_husband_wife_pair_in_all_cities) return s.per_husband_wife_pair_in_all_cities + ' per vole pair anywhere';
   if (s.per_dungeon_prisoner) return s.per_dungeon_prisoner + ' per prisoner';
   if (s.per_worker_in_monastery) return s.per_worker_in_monastery + ' per cloister worker';
   if (s.per_cemetery_worker) return s.per_cemetery_worker + ' per buried worker';
@@ -885,7 +885,7 @@ function pvRender() {
   const mini = (tiny && !UI.handOpen) || room > 0, hx = tiny ? 64 : 0;   // mini: name-only cards, 48 px high, after a Hand toggle on the left
   const wideW = Math.max(104, Math.min(big ? Math.min(206, Math.round(H * .2)) : Math.max(124, Math.min(170, Math.round(H * .2))), Math.floor(HD / (lap ? 7 : 8)) - gapH));   // laptop: as large as the height allows; eight cards overlap a little, like a held fan
   const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(236, Math.round(H * .23)) : Math.round(cw * 1.16) + 8;
-  const step = lap ? Math.min(cw - 8, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
+  const step = lap ? Math.min(cw + 14, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
   if (mini) ch = 48;
   if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
@@ -930,7 +930,7 @@ function pvRender() {
   meadFix();   // R35: a glowing meadow card is never left off the edge
   { const sp = bd.querySelector('.pv-spots.pv-board:not(.pv-board-t):not(.pv-board-s)'); if (sp && sp.clientHeight) { const low = () => { const q = sp.getBoundingClientRect().top; let m = 0; for (const e of sp.querySelectorAll('.tile, .tile *')) { const r = e.getBoundingClientRect(); if (r.height) m = Math.max(m, r.bottom - q); } return m; };
     let over = low() - (sp.clientHeight - 2); if (over > 0) { sp.classList.add('pv-shrunk'); sp.style.setProperty('--pvph', Math.max(52, 64 - Math.ceil(over)) + 'px'); } } }   // every row of places fits the board (390x763: the last row was cut by 4-8 px)
-  if (lap && spots.clientHeight) { const w = spots.clientWidth, hh = spots.clientHeight, ph = Math.max(40, Math.min(150, Math.floor(hh / 3 - (big ? 90 : 70)))); spots.classList.remove('pv-shrunk'); spots.style.setProperty('--pvph', ph + 'px'); spots.insertBefore(lapWood(w, hh, spots.lapAt, ph), spots.firstChild); }   // laptop: the pictures take the height the rows have, the wood is drawn around them
+  if (lap && spots.clientHeight) { const w = spots.clientWidth, hh = spots.clientHeight, ph = Math.max(40, Math.min(150, Math.floor(hh / 3 - (big ? 90 : 80)))); spots.classList.remove('pv-shrunk'); spots.style.setProperty('--pvph', ph + 'px'); spots.insertBefore(lapWood(w, hh, spots.lapAt, ph), spots.firstChild); }   // laptop: the pictures take the height the rows have, the wood is drawn around them
   if (tiny) { spots.scrollLeft = UI.pvBx || 0; spots.addEventListener('scroll', () => { UI.pvBx = spots.scrollLeft; }, { passive: true });
     const gs = [...spots.querySelectorAll('.glow')], q = spots.getBoundingClientRect(), vis = e => { const r = e.getBoundingClientRect(); return r.left >= q.left - 1 && r.right <= q.right + 1; };
     if (gs.length && !gs.some(vis)) pvScrollTo(gs[0]); }   // a glowing place is always in view

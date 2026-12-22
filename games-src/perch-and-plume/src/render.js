@@ -180,10 +180,10 @@ function renderDock(p, vs, cur) {
     if (tuckQ) st = '<div class="bk-st go">Tap to use this card</div>';
     else if (!mine) st = '';
     else if (ok[i]) st = '<div class="bk-st go">' + (UI.sel === i ? (UI.pend ? 'Chosen: tap Play to confirm' : 'Now tap a marked space on your board') : hintsOn() ? 'Tap to play: +' + b.p + (b.p === 1 ? ' point' : ' points') : 'Tap to play this bird') + '</div>';
-    else if (!Q) st = '<div class="bk-st no">' + esc(whyCant(id)).replace(/ for [^.]*/, '') + '</div>';   // the card itself says which bird
+    else if (!Q) { var why = whyCant(id); st = '<div class="bk-st no" title="' + esc(why) + '">' + (/food/.test(why) ? 'Needs food' : /egg/.test(why) ? 'Needs eggs' : 'No room') + '</div>'; }   // two words on the picture; a tap says the whole reason
     else st = '';
     var cls = (UI.sel === i ? 'sel' : '') + (mine && !Q && !ok[i] ? ' cant' : '') + (bp && bp.i === i ? ' bestc' : '');
-    var adv = mine ? bonusAdv(p, id) : null; if (adv) { cls += ' bonadv'; st = st ? st.replace(/<\/div>$/, '<span class="adv"> \u00b7 &#9733; ' + esc(adv) + '</span></div>') : '<div class="bk-st go">&#9733; Counts for ' + esc(adv) + '</div>'; }
+    if (mine && bonusAdv(p, id)) cls += ' bonadv';   // the star behind its name: it counts for my bonus card
     return bigCardHTML(id, 'data-a="hand" data-i="' + i + '" style="--k:' + ((k - (p.hand.length - 1) / 2) / p.hand.length).toFixed(3) + ';--n:' + p.hand.length + '" role="button" tabindex="0"', (bp && bp.i === i ? '<em class="bestb">Best</em>' : '') + st, cls);
   }).join('') : '<span class="empty">' + (G.phase === 'setup' ? 'Your starting birds are being chosen in the window above.' : !mine ? 'Your hand is empty right now.' : 'No birds in hand. Use Draw birds to get some.') + '</span>');
   if (UI.hix == null || UI.hix >= p.hand.length) UI.hix = 0;

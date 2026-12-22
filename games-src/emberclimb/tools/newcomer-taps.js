@@ -13,7 +13,7 @@ const VW = +(process.env.VW || 390), VH = +(process.env.VH || 844), RUNS = +(pro
     let rs = SEED0 * 977 + run * 131; const r = () => { rs = (rs * 1103515245 + 12345) & 0x7fffffff; return rs / 0x7fffffff; };
     const T = async s => { const x = await tap(pg, true, s); if (x && process.env.DBG) console.log('  skip', x); return !x; };
     const byText = async (sel, re) => { for (const x of await pg.$$(sel)) { const t = (await x.innerText().catch(() => '')).trim(); if (re.test(t) && await x.isVisible()) return x; } return null; };
-    await pg.goto(base); await pg.waitForSelector('#title'); const t0 = Date.now(); let last = '', stuck = 0, out = null, maxFloor = 0, blocked = 0;
+    await pg.goto(base + (process.env.LOOK ? '?look=tavern' : '')); await pg.waitForSelector('#title'); const t0 = Date.now(); let last = '', stuck = 0, out = null, maxFloor = 0, blocked = 0;
     if (TUT) { const b = await byText('#title button, #title a', /New here|Learn/i); if (b) await T(b); }
     for (let i = 0; i < 6000 && !out; i++) {
       await sleep(200);
