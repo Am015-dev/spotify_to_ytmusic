@@ -1,47 +1,192 @@
 # What is in, what is missing (made by scripts/coverage.py, do not edit by hand)
 
-Things and rules: how many are in with the published number and function. A box is complete only when nothing is left in the other columns.
+Things and rules: how many are in with the published number and function. A box is complete only when nothing is left in the other columns. Every thing and rule of a game: coverage/<game>.md.
 
 | Game | Box | Things in | Rules in | Part | Our own | Missing | Not public | State |
 |---|---|---|---|---|---|---|---|---|
-| sunglaze | The base game | 14 of 16 | 33 of 38 | 2 | 5 | 0 | 0 | incomplete |
-| sunglaze | Prism tiles (wild tiles promo) | 0 of 3 | 0 of 9 | 12 | 0 | 0 | 0 | incomplete |
+| sunglaze | The base game | 14 of 16 | 35 of 38 | 0 | 5 | 0 | 0 | incomplete |
+| sunglaze | Prism tiles (wild tiles promo) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
 | sunglaze | The two odd kilns and doubling chips | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
 | sunglaze | Glass-frame boards | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
 | sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
 | sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
 | sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
-| emberclimb | The base game | 41 of 58 | 75 of 131 | 48 | 4 | 21 | 0 | incomplete |
+| rampart-and-vine | The base box | 33 of 42 | 33 of 36 | 5 | 5 | 2 | 0 | incomplete |
+| rampart-and-vine | River (first set) | 4 of 5 | 3 of 7 | 4 | 0 | 0 | 1 | incomplete |
+| rampart-and-vine | Taverns and basilicas | 0 of 8 | 5 of 8 | 10 | 1 | 0 | 0 | incomplete |
+| rampart-and-vine | Merchants and masons | 0 of 8 | 6 of 12 | 11 | 1 | 1 | 1 | incomplete |
+| rampart-and-vine | Crown and outlaw | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
+| rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | The wyrm and the lady | 0 of 7 | 0 of 13 | 0 | 0 | 20 | 0 | not started |
+| rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | Watch keeps and hostages | 0 of 3 | 0 of 6 | 0 | 0 | 9 | 0 | not started |
+| rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Abbeys and reeves | 0 of 5 | 0 of 12 | 0 | 0 | 17 | 0 | not started |
+| rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
+| rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Spans, keeps and market auctions | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| rampart-and-vine | Jubilee festival | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | The shadow helper | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | The schoolhouse | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Gliders | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Royal messengers | 0 of 3 | 0 of 12 | 0 | 0 | 15 | 0 | not started |
+| rampart-and-vine | River crossings by ferry | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Buried silver-and-gold | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | The two spellcasters | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Toll thieves | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Field signs (second set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Camped armies | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Hills, flocks and vineyards | 0 of 10 | 0 of 13 | 0 | 0 | 23 | 0 | not started |
+| rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| rampart-and-vine | Lookout towers | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | The big tent | 0 of 12 | 0 of 9 | 0 | 0 | 21 | 0 | not started |
+| rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
+| rampart-and-vine | Orchards | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
+| rampart-and-vine | Peasant risings | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Gift cards | 0 of 2 | 0 of 5 | 0 | 0 | 6 | 1 | not started |
+| rampart-and-vine | Way markers | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
+| rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| cauldron-fair | The base game | 28 of 30 | 27 of 29 | 1 | 2 | 0 | 1 | incomplete |
+| cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| cauldron-fair | The Hedge Aunts | 0 of 17 | 0 of 29 | 0 | 0 | 46 | 0 | not started |
+| cauldron-fair | The Night Distillers | 0 of 10 | 0 of 18 | 0 | 1 | 26 | 1 | not started |
+| emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
+| eternal-decks | Base box: levels, Keys and stage B | 4 of 5 | 9 of 22 | 1 | 0 | 13 | 0 | incomplete |
+| eternal-decks | Base box: stage C | 0 of 2 | 0 of 8 | 0 | 0 | 10 | 0 | not started |
+| eternal-decks | Base box: stage D | 0 of 6 | 0 of 14 | 0 | 0 | 20 | 0 | not started |
+| eternal-decks | Base box: stage E | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| eternal-decks | Base box: stage F | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| eternal-decks | Base box: Dusk versions of A to E | 0 of 2 | 0 of 5 | 0 | 0 | 7 | 0 | not started |
+| eternal-decks | Base box: Practice, Solo, story, titles | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
 | final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
 | final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
 | final-approach | Rough Air | 0 of 42 | 0 of 23 | 0 | 0 | 63 | 2 | not started |
+| sands-of-qamar | The base game | 17 of 26 | 38 of 41 | 6 | 6 | 0 | 0 | incomplete |
+| sands-of-qamar | Three more djinns (promo cards) | 0 of 4 | 2 of 4 | 5 | 0 | 0 | 1 | incomplete |
+| sands-of-qamar | The Crafters | 13 of 21 | 6 of 18 | 19 | 1 | 0 | 0 | incomplete |
+| sands-of-qamar | The Cutpurses (mini box) | 0 of 3 | 1 of 17 | 17 | 0 | 2 | 0 | incomplete |
+| sands-of-qamar | Wonder Cities | 6 of 32 | 6 of 20 | 9 | 2 | 29 | 0 | incomplete |
 | gloamwar | The base game | 44 of 46 | 79 of 88 | 0 | 1 | 10 | 0 | incomplete |
 | gloamwar | The old oak (small set) | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
 | gloamwar | Keepers of the lamps | 0 of 14 | 0 of 26 | 0 | 0 | 40 | 0 | not started |
 | gloamwar | The hidden peoples | 0 of 14 | 0 of 17 | 0 | 0 | 30 | 1 | not started |
 | gloamwar | Straight to the Furnace (joke cards) | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
-| gloamwar | The fallen smithy | 0 of 6 | 0 of 10 | 0 | 0 | 16 | 0 | not started |
+| gloamwar | The fallen smithy | 4 of 6 | 8 of 10 | 2 | 0 | 2 | 0 | incomplete |
 | gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
 | gloamwar | The seeing glass (small set) | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
+| hollowbough | The base game | 68 of 77 | 210 of 223 | 12 | 10 | 0 | 0 | incomplete |
+| hollowbough | Old schemer cards | 0 of 5 | 0 of 4 | 0 | 0 | 8 | 1 | not started |
+| hollowbough | Fairground news cards | 0 of 9 | 0 of 3 | 0 | 0 | 11 | 1 | not started |
+| hollowbough | Renowned cards, first set | 0 of 12 | 0 of 7 | 0 | 0 | 18 | 1 | not started |
+| hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 0 | 78 | 0 | not started |
+| hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 5 | 1 | not started |
+| hollowbough | The jubilee box | 0 of 46 | 0 of 19 | 0 | 0 | 63 | 2 | not started |
+| hollowbough | The mountain box | 0 of 57 | 0 of 13 | 0 | 0 | 69 | 1 | not started |
+| hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
+| hollowbough | The railway box | 0 of 89 | 0 of 19 | 0 | 0 | 107 | 1 | not started |
+| hollowbough | The misty wood box | 0 of 92 | 0 of 28 | 0 | 0 | 117 | 3 | not started |
+| hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 27 of 31 | 1 | 3 | 0 | 1 | incomplete |
 | kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
+| crown-city-smash | The base game | 11 of 14 | 30 of 38 | 8 | 2 | 0 | 1 | incomplete |
+| crown-city-smash | Gift cards of the first year | 0 of 11 | 0 of 1 | 0 | 0 | 12 | 0 | not started |
+| crown-city-smash | Secret powers | 0 of 11 | 0 of 10 | 16 | 0 | 5 | 0 | incomplete |
+| crown-city-smash | Costume Party | 0 of 7 | 0 of 7 | 5 | 1 | 7 | 1 | incomplete |
+| crown-city-smash | Cult pack | 0 of 4 | 0 of 6 | 4 | 0 | 6 | 0 | incomplete |
+| crown-city-smash | Spire pack | 0 of 4 | 0 of 6 | 6 | 0 | 4 | 0 | incomplete |
+| crown-city-smash | Curse pack | 0 of 5 | 0 of 7 | 10 | 0 | 2 | 0 | incomplete |
+| crown-city-smash | Rampage pack | 0 of 6 | 0 of 8 | 7 | 0 | 7 | 0 | incomplete |
+| crown-city-smash | Anniversary crate | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| crown-city-smash | Menace gauge | 0 of 4 | 0 of 5 | 6 | 0 | 3 | 0 | incomplete |
+| crown-city-smash | Mask pack | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
+| crown-city-smash | Brainjack | 0 of 12 | 0 of 9 | 19 | 0 | 1 | 1 | incomplete |
+| crown-city-smash | Stray gifts (later promo cards and monsters) | 0 of 6 | 0 of 1 | 0 | 0 | 3 | 4 | not started |
 | lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
+| meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
+| meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
+| meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| meadowfold | Three-colour habitats (mini expansion) | 0 of 5 | 0 of 5 | 0 | 0 | 9 | 1 | not started |
+| meadowfold | Refuge tiles (module) | 0 of 5 | 0 of 16 | 0 | 0 | 18 | 3 | not started |
+| meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
+| meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
+| meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| doorkick-dungeon | The base box | 5 of 15 | 196 of 214 | 25 | 0 | 3 | 0 | incomplete |
+| doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 10 | 0 | 4 | 0 | incomplete |
+| doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 9 | 0 | 2 | 0 | incomplete |
+| doorkick-dungeon | Saddle Up | 2 of 12 | 9 of 16 | 10 | 0 | 7 | 0 | incomplete |
+| doorkick-dungeon | Wild Things | 4 of 13 | 10 of 18 | 9 | 0 | 8 | 0 | incomplete |
+| doorkick-dungeon | Beyond Level Ten | 0 of 3 | 0 of 17 | 0 | 0 | 20 | 0 | not started |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 4 of 11 | 3 | 0 | 6 | 0 | incomplete |
+| doorkick-dungeon | Stacked Decks | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| doorkick-dungeon | Hooves and Scales | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
+| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Two more maps | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| ochre-horizon | The sister planet | 0 of 7 | 0 of 8 | 0 | 0 | 15 | 0 | not started |
+| ochre-horizon | Head start | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | Moon outposts | 0 of 7 | 0 of 6 | 0 | 0 | 13 | 0 | not started |
+| ochre-horizon | The council | 0 of 11 | 0 of 13 | 0 | 0 | 24 | 0 | not started |
+| ochre-horizon | Head start, second helping | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
+| ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| ochre-horizon | The lone rival | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
+| perch-and-plume | The base game | 55 of 65 | 31 of 42 | 15 | 5 | 1 | 0 | incomplete |
+| perch-and-plume | Old World birds | 0 of 18 | 0 of 31 | 0 | 0 | 47 | 2 | not started |
+| perch-and-plume | Southern Isles | 0 of 18 | 0 of 36 | 0 | 0 | 50 | 4 | not started |
+| perch-and-plume | Eastern birds, pairs and big table | 0 of 24 | 0 of 23 | 0 | 0 | 44 | 3 | not started |
+| perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
+| perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
+| perch-and-plume | Learner pack | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
+| short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
+| short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| short-fuse | Three pencil jobs (68-70) | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| short-fuse | Pair job for two (71) | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
+| short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
+| short-fuse | Upright wires and end wires kit | 0 of 19 | 0 of 15 | 0 | 0 | 23 | 11 | not started |
 | stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
 | stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
-| tidewake | The base game | 4 of 8 | 26 of 31 | 5 | 2 | 0 | 2 | incomplete |
-| tidewake | Deepwater Perils | 4 of 6 | 27 of 37 | 10 | 0 | 1 | 1 | incomplete |
-| twin-thrones | The base game | 10 of 32 | 42 of 48 | 23 | 4 | 1 | 0 | incomplete |
+| thornbound | The base game | 18 of 29 | 23 of 37 | 0 | 0 | 25 | 0 | incomplete |
+| thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
+| thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
+| tidewake | The base game | 6 of 8 | 27 of 31 | 0 | 4 | 0 | 2 | incomplete |
+| tidewake | Deepwater Perils | 5 of 6 | 36 of 37 | 0 | 1 | 0 | 1 | incomplete |
+| twin-thrones | The base game | 29 of 32 | 48 of 48 | 0 | 3 | 0 | 0 | incomplete |
 | twin-thrones | The far-row wonder (small gift card) | 0 of 2 | 0 of 2 | 0 | 0 | 3 | 1 | not started |
 | twin-thrones | The set-aside wonder (small gift card) | 0 of 2 | 0 of 3 | 0 | 0 | 4 | 1 | not started |
 | twin-thrones | The High Gods | 0 of 31 | 0 of 24 | 0 | 0 | 55 | 0 | not started |
@@ -49,2141 +194,76 @@ Things and rules: how many are in with the published number and function. A box 
 | twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
 | twin-thrones | The Assembly | 0 of 40 | 0 of 29 | 0 | 0 | 68 | 1 | not started |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
+| vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| vale-of-banners | Four odd tiles | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| vale-of-banners | Contest estate one | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| vale-of-banners | Boundary stones | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
+| vale-of-banners | Pale halls | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| vale-of-banners | Waystations | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
+| vale-of-banners | Contest estate two | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| vale-of-banners | Pedlar's road | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| vale-of-banners | Two against two on one estate | 0 of 3 | 1 of 7 | 3 | 2 | 4 | 0 | incomplete |
+| vale-of-banners | Lone steward | 0 of 2 | 3 of 12 | 1 | 0 | 9 | 1 | incomplete |
+| vale-of-banners | Crests | 0 of 1 | 0 of 22 | 0 | 0 | 23 | 0 | not started |
+| vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
+| vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
+| vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
+| via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
+| via-tessera | Two northern maps | 0 of 5 | 0 of 9 | 0 | 0 | 14 | 0 | not started |
+| via-tessera | Salt and forum | 0 of 12 | 0 of 14 | 0 | 0 | 26 | 0 | not started |
+| via-tessera | Two western maps | 0 of 5 | 0 of 5 | 0 | 0 | 10 | 0 | not started |
+| via-tessera | Eight more forum tiles | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| via-tessera | Great river and bull island | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
+| via-tessera | Partners | 0 of 9 | 0 of 16 | 0 | 0 | 24 | 1 | not started |
+| via-tessera | Fish market | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
+| via-tessera | Lone rival | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
+| via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
+| via-tessera | Ships only | 0 of 4 | 0 of 5 | 0 | 0 | 9 | 0 | not started |
+| vinegrave | The base game | 15 of 22 | 115 of 126 | 15 | 3 | 0 | 0 | incomplete |
+| vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
+| vinegrave | Two solo add-ons: crew goals and fierce crew | 0 of 2 | 0 of 11 | 0 | 0 | 13 | 0 | not started |
+| vinegrave | Leaders and two temples | 0 of 19 | 0 of 40 | 0 | 0 | 57 | 2 | not started |
+| vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
+| vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
+| vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
+| wildhaven | The base game | 16 of 37 | 142 of 157 | 24 | 6 | 6 | 0 | incomplete |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 0 | 46 | 1 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | The base game | 10 of 15 | 32 of 47 | 0 | 2 | 18 | 0 | incomplete |
 | wildmark | Rare Visitors (small card pack) | 0 of 3 | 0 of 4 | 0 | 0 | 5 | 2 | not started |
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | Waymarks (the big box) | 0 of 11 | 0 of 31 | 0 | 0 | 42 | 0 | not started |
 | wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
-
-## sunglaze
-
-### The base game (2017, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Tiles: Blue (cobalt) (test logic-test.js R1) | 20 | 20 | in | BOOK |
-| Tiles: Yellow (saffron) (test logic-test.js R1) | 20 | 20 | in | BOOK |
-| Tiles: Red (garnet) (test logic-test.js R1) | 20 | 20 | in | BOOK |
-| Tiles: Black (obsidian) (test logic-test.js R1) | 20 | 20 | in | BOOK |
-| Tiles: White-teal (snowflake) (test logic-test.js R1) | 20 | 20 | in | BOOK |
-| Kilns: most used, at 4 players (test logic-test.js R2-R4: 5 / 7 / 9) | 9 | 9 | in | BOOK |
-| Player boards, two-sided (test logic-test.js R4 R8: one board per player, up to 4) | 4 | 4 | in | LIST |
-| Painted wall side: 25 printed spaces (test logic-test.js R9) | 25 | 25 | in | BOOK |
-| Blank wall side: 25 free spaces (test sim/rules.test.js "200 random mixes end" (invariants)) | 25 | 25 | in | BOOK |
-| Pattern lines per board, capacity 1 to 5 (test logic-test.js R8) | 5 | 5 | in | BOOK |
-| Floor spaces per board (test logic-test.js R27 R40) | 7 | 7 | in | BOOK |
-| First-player marker (test logic-test.js R7 R15) | 1 | 1 | in | BOOK |
-| Bag (test logic-test.js R6 R48) | 1 | 1 | in | BOOK |
-| Box lid used as discard (test logic-test.js R33 R48) | 1 | 1 | in | BOOK |
-| Score markers | 4 | 0 | ours: scores are shown as numbers; no marker is moved | BOOK |
-| Score track on each board | 4 | 0 | ours: no track drawn; the number replaces it | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: all players use the same side of the board |  | in | sim/rules.test.js "200 random mixes end" (invariants) |
-| Set-up: kilns in a ring, 5 / 7 / 9 for 2 / 3 / 4 players |  | in | logic-test.js R2 R3 R4 |
-| Set-up: 100 tiles in the bag, every kiln gets 4 drawn at random |  | in | logic-test.js R1 R5 R6 |
-| Set-up: scores start at 0, boards empty |  | in | logic-test.js R8 |
-| Player counts 2, 3, 4; no solo mode in the book |  | in | logic-test.js R2 R3 R4 |
-| First player of the game: who last visited a given country |  | ours: picked at random |  |
-| The marker starts the offer in the middle |  | in | logic-test.js R7 |
-| Turns go clockwise, one take each |  | in | logic-test.js R19 |
-| Take all tiles of one colour from one kiln; the rest go to the middle |  | in | logic-test.js R10 R11 R12 R13 R18 |
-| Or take all tiles of one colour from the middle |  | in | logic-test.js R14 R31 |
-| First take from the middle each round also takes the marker, onto the leftmost free floor space |  | in | logic-test.js R15 R16 R28 |
-| Taken tiles go to one pattern line, filled right to left |  | in | logic-test.js R20 R25 |
-| A part-filled line accepts only its colour; a full line accepts nothing |  | in | logic-test.js R22 R24 R25 |
-| Tiles that do not fit go to the floor line |  | in | logic-test.js R21 |
-| A line cannot take a colour its wall row already has |  | in | logic-test.js R23 |
-| A player may put tiles on the floor on purpose; no passing |  | in | logic-test.js R26 R29 |
-| Floor fills left to right; beyond 7 the tiles go to the lid |  | in | logic-test.js R27 |
-| Offer ends when middle and all kilns are empty |  | in | logic-test.js R30 |
-| Wall-tiling: full lines, top to bottom, move the rightmost tile to its colour space |  | in | logic-test.js R9 R32 R45 |
-| The rest of a full line goes to the lid; unfinished lines stay |  | in | logic-test.js R33 R34 |
-| A tile with no neighbour scores 1 |  | in | logic-test.js R35 |
-| Scoring: length of the joined row, plus length of the joined column |  | in | logic-test.js R36 R37 R38 R39 |
-| Floor penalties -1 -1 -2 -2 -2 -3 -3, after wall scoring |  | in | logic-test.js R40 R41 |
-| Score never drops below 0 |  | in | logic-test.js R41 |
-| Floor tiles go to the lid; the marker does not |  | in | logic-test.js R42 R43 |
-| Marker holder starts the next round |  | in | logic-test.js R44 |
-| New round only if nobody has a full row; kilns refilled with 4 |  | in | logic-test.js R46 R47 R52 |
-| Empty bag is refilled from the lid, then filling continues |  | in | logic-test.js R48 R49 |
-| Bag and lid both empty: start the round with kilns short |  | in | logic-test.js R50 |
-| Game ends after the tiling of a round with a full row |  | in | logic-test.js R51 R53 R61 |
-| End bonuses: +2 row, +7 column, +10 colour |  | in | logic-test.js R54 R55 R56 R57 |
-| Most points wins; tie: more full rows; then shared |  | in | logic-test.js R58 R59 R60 |
-| Blank side: a moved tile may go on any free space of its row |  | part: built (engine wallCells); no test asserts that every free space is offered |  |
-| Blank side: a colour appears once per column (and per row) |  | in | sim/rules.test.js "200 random mixes end" (invariants) |
-| Blank side: a full line with no legal space sends all its tiles to the floor |  | part: built (engine lineToFloor) as the later edition book states it; no direct test |  |
-| Blank side: all other rules as normal |  | in | sim/base.test.js (24 seeded games, gray included) |
-| Marker taken when the floor is already full (not covered by the book) |  | ours: last floor tile goes to the lid, the marker takes its space; no test |  |
-| Blank side: two rounds with no tile set end the game (not in the book) |  | ours: our guard against an endless game | sim/rules.test.js "two rounds without a tile set end the game" |
-
-### Prism tiles (wild tiles promo) (2017, off by default): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Wild tiles, 3 or 4 players | 10 | 10 | part: built (data.js PRISMSET); no test counts them | BOOK |
-| Wild tiles, 2 players | 5 | 5 | part: built; no test counts them | BOOK |
-| Coloured tiles removed per colour (2 players / 3-4 players: 1 / 2) | 2 | 2 | part: built; no test | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: 20 tiles of each colour | replaces: remove 2 per colour and add 10 wild (3-4 players), or remove 1 and add 5 (2 players) | part: built; no test |  |
-| Take one colour from one place | adds: you may take all wild tiles of one place, and with them all of one other colour of that place | part: built (takeSets); no test |  |
-| A pattern line holds one colour | exception: a line holds one colour plus any wild tiles; all go to one line, overflow to floor | part: built; no test |  |
-| Move the rightmost tile to the wall | replaces: a full line with a wild tile is re-ordered so that a wild tile is the one that moves | part: built (placeWall); no test |  |
-| Tile goes on its colour space | adds: wild from a line with a colour goes on that colour space; from an all-wild line on any free space of the row | part: built; no test |  |
-| No colour already in the row | adds: a wild tile standing on a colour space closes that colour for that line | part: built (eff); no test |  |
-| Scoring of a placed tile | adds: unchanged; a row or column may hold several wild tiles and they count for rows and columns | part: built; no test |  |
-| +10 per colour with all 5 tiles | exception: a wild tile never counts as a colour, so a covered colour space loses that bonus | part: built (endBonus); no test |  |
-| Blank wall side with wild tiles (book only speaks of the painted side for the colour space) | combination: we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour | part: our reading; random-mix test only checks no crash and no repeats |  |
-
-### The two odd kilns and doubling chips (2018, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Special kiln with a wall round it | 1 | 0 | missing | BOOK |
-| Special kiln that shares with its neighbours | 1 | 0 | missing | BOOK |
-| Doubling chips, one per colour | 5 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: 5 / 7 / 9 normal kilns | replaces: two of them are swapped for the two special kilns; the total stays | missing |  |
-| Set-up | adds: the 5 doubling chips lie beside the kilns as a shared supply | missing |  |
-| Left-over tiles of a kiln go to the middle | exception: walled kiln: they stay on it, and it stays a kiln to take from | missing |  |
-| Left-over tiles of a kiln go to the middle | exception: sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together | missing |  |
-| Walled kiln next to the sharing kiln | combination: it may receive shared tiles | missing |  |
-| Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | missing |  |
-| A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | missing |  |
-
-### Glass-frame boards (2020, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Two-sided replacement boards | 4 | 0 | missing | BOOK |
-| Doubling side: printed coloured x2 spaces per board | 5 | 0 | missing | BOOK |
-| Bonus side: printed coloured spaces per board | 5 | 0 | missing | BOOK |
-| Floor spaces with new values, both sides | 7 | 0 | missing | FORUM |
-| Clear frames that hold tiles and marker in place | 4 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Use the base boards | replaces: all players swap to the new boards and agree on one side; other set-up unchanged | missing |  |
-| Painted wall: every space has its colour | replaces: only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule) | missing |  |
-| Printed space | adds: only its own colour may go there (positions in EXPANSION-RULES.md) | missing |  |
-| Floor penalties -1 -1 -2 -2 -2 -3 -3 | replaces: -1 0 -1 -2 -1 -2 -3 on both sides (full floor -10) | missing |  |
-| Doubling side: a placed tile scores its lines | adds: on an x2 space the score of that placement is doubled | missing |  |
-| Doubling side: end bonuses 2 / 7 / 10 | adds: unchanged | missing |  |
-| Bonus side: end bonuses 2 / 7 / 10 | replaces: 3 per row, 10 per column, 12 per colour; no x2 spaces | missing |  |
-| End, winner and tie-break | adds: unchanged | missing |  |
-
-### Five gold kilns (from a later special edition of the base game) (2022, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Kilns that are two-sided (normal / gold) | 9 | 0 | missing | BOOK |
-| Gold kiln: one extra tile | 1 | 0 | missing: count per type from the book icons, not stated in words: 1 + 5 + 1 + 1 + 1 = 9 | PHOTO |
-| Gold kiln: pulls one colour from both neighbours (one per colour) | 5 | 0 | missing: count read from the icon stack | PHOTO |
-| Gold kiln: keeps left-overs | 1 | 0 | missing | PHOTO |
-| Gold kiln: shares left-overs left and right | 1 | 0 | missing | PHOTO |
-| Gold kiln: becomes a spare floor space | 1 | 0 | missing | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Kilns are all the same | replaces: before the first round and again in every refill: shuffle all 9 normal side up, lay the usual number, turn as many gold side up as there are players | missing |  |
-| Fill every kiln with 4 | exception: extra-tile kiln gets one more tile from the bag after set-up | missing |  |
-| Fill every kiln with 4 | adds: pulling kiln: after set-up, take one tile of its colour from each direct neighbour, if there is one | missing |  |
-| Left-overs go to the middle | exception: keeping kiln: they stay on it | missing |  |
-| Left-overs go to the middle | exception: sharing kiln: the taker splits them between both neighbours, one colour never split | missing |  |
-| Floor line has 7 spaces | adds: spare kiln: left-overs go to the middle, then the taker puts this kiln by their floor line until the round ends; their next floor tile lies on it with no penalty | missing |  |
-| Two gold kilns act on each other at set-up | combination: order is not stated | not public: searched the edition rule book |  |
-| Keeping and sharing kilns | combination: same function as the two kilns of x2; using both boxes together is not stated | not public: searched both rule sheets |  |
-
-### Two festival kilns (promo set) (2026, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Kiln: one of each colour | 1 | 0 | missing | BOOK |
-| Kiln: six tiles, opens last | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: normal kilns | replaces: one normal kiln is replaced by the special kiln you choose | missing |  |
-| Take all tiles of one colour | replaces: mixed kiln: take one tile of each different colour instead; the rest go to the middle | missing |  |
-| All taken tiles go to one line | replaces: mixed kiln: each taken tile goes to a pattern line or the floor by the normal rules, so different colours go to different places | missing |  |
-| Fill every kiln with 4 | exception: big kiln is filled with 6 at the start of each round | missing |  |
-| Any kiln may be taken from | exception: big kiln may not be taken from while any other kiln still has tiles (the middle does not block it) | missing |  |
-| Both special kilns in one game | combination: the sheet speaks of replacing one kiln with one of your choice; two at once is not stated | not public: searched the promo rule sheet |  |
-
-### Cosmetic extras (not public, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Alternate tile sets, 20 tiles each, that replace one colour | 6 | 0 | missing: number of sets from shop listings only | LIST |
-| Resin first-player marker (replaces the card one of the first print) | 1 | 1 | ours: our sun token is already a solid piece | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Tile look | replaces: a set only replaces the look of one colour; no rule changes | missing |  |
-
-
-## emberclimb
-
-### The base game (2024, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Player cards in all | 381 | 381 | in: test: rules-test.js "cards in the box" | BOOK |
-| warrior: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | BOOK |
-| warrior: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| warrior: common cards (15 kinds, 2 copies) | 30 | 30 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| warrior: uncommon cards | 28 | 28 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| warrior: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| warrior: upgraded sides (distinct cards) | 61 | 61 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
-| rogue: all cards | 87 | 87 | in: test: rules-test.js "cards in the box" | BOOK |
-| rogue: starter cards | 12 | 12 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| rogue: common cards (13 kinds, 2 copies) | 26 | 26 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| rogue: uncommon cards | 32 | 32 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| rogue: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| rogue: upgraded sides (distinct cards) | 64 | 64 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
-| automaton: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | BOOK |
-| automaton: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| automaton: common cards (16 kinds, 2 copies) | 32 | 32 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| automaton: uncommon cards | 26 | 26 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| automaton: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| automaton: upgraded sides (distinct cards) | 61 | 61 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
-| monk: all cards | 85 | 85 | in: test: rules-test.js "cards in the box" | BOOK |
-| monk: starter cards | 10 | 10 | in: starter size from the card list in rules-notes.md; test: rules-test.js "starter decks and HP" | LIST |
-| monk: common cards (13 kinds, 2 copies) | 26 | 26 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| monk: uncommon cards | 32 | 32 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| monk: rare cards | 15 | 15 | in: rarity split from the card list recorded in rules-notes.md, not in the rule book; not re-counted against a public list by this count; test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| monk: upgraded sides (distinct cards) | 64 | 64 | in: every card has an upgraded back (book); card numbers from the card list; test: rules-test.js "every card line is 9 words or fewer, every upgrade changes the card" | LIST |
-| Gilded Tokens in the reward decks (2 per hero) | 8 | 8 | in: test: rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" | LIST |
-| Curse cards | 17 | 17 | in: test: rules-test.js "cards in the box" | BOOK |
-| Colourless cards | 22 | 22 | in: 17 uncommon, 5 rare; test: rules-test.js "cards in the box" | BOOK |
-| Status cards (two-sided: burn or slime) | 36 | 0 | part: the effects exist, but the game makes them without a supply limit; no test of the number | BOOK |
-| Daze cards | 10 | 0 | part: effect exists, no supply limit of 10; no test | BOOK |
-| First-encounter cards | 4 | 4 | in: test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Encounter cards, acts 1/2/3 | 34 | 34 | in: 12/12/10; test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Encounter cards added by ascension | 9 | 9 | in: 3/3/3; test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Summon cards (35/31/20 and 0/2/1) | 89 | 47 | part: 47 summon cards are modelled with a supply (imps and "+" foes); foes named directly in an encounter have no card supply; no test of 89 | BOOK |
-| Elite cards, base (3 per act) | 9 | 9 | in: test: rules-test.js "encounter, elite and boss decks" | BOOK |
-| Elite cards of ascension 1 and 12 (harder faces) | 18 | 18 | part: 9 x 2 faces are data on the elite entry; only one foe is checked by test "ascension 1 to 13" | BOOK |
-| Event cards | 51 | 51 | in: 12/14/11, ascension 6/5/2, 1 in the unlock deck; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Boss cards (11; 26 including unlocks) | 26 | 20 | part: we have 9 bosses + last boss = 10 base faces and 10 harder faces; which cards make up the 26 is not public in the rule book; no test of the card number | BOOK |
-| Blessing cards | 20 | 20 | in: 14 + 6 unlocks; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Relic cards | 58 | 58 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Boss relic cards | 20 | 20 | in: one die face of one relic disputed between sources; test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Potion cards | 29 | 29 | in: test: rules-test.js "relics, boss relics, potions, blessings, events" | BOOK |
-| Solo relic (die) | 1 | 1 | in: test: rules-test.js "solo: 2 gold and the solo die" | BOOK |
-| Relic for using another hero's orbs or stances (indicator cards) | 4 | 0 | missing: no such relic in items.js | BOOK |
-| Act boards (2 main boards) | 2 | 2 | part: acts 1-3 boards drawn as maps, printed rooms from a fan copy; test "the act boards: rows, printed rooms, links and the token supply" covers the layout, not the board count | BOOK |
-| Act 1 map layouts | 2 | 2 | in: layouts from a card/board copy listed in rules-notes.md; test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
-| Map tokens (dark 3 fights, 3 elites, 2 events; light 3 campfires, 2 merchants, 2 treasures) | 15 | 15 | in: test: rules-test.js "the act boards: rows, printed rooms, links and the token supply" | LIST |
-| Burning-elite map token | 1 | 1 | in: test: rules-test.js "finale: three keys, rest, merchant, heart" | BOOK |
-| Hero boards (HP track, energy, block, starting ability) | 4 | 4 | part: shown as hero panels; no test of the board | BOOK |
-| Hero miniatures | 4 | 4 | part: shown as painted figures; no test | BOOK |
-| Merchant board / player aid | 1 | 1 | part: shop screen and rules page; no test of the object | BOOK |
-| HP board (large foe HP per player count) | 1 | 0 | part: HP per player count is in the data and tested ("elite and boss HP per number of heroes"), the board object is not on the table | BOOK |
-| Die | 1 | 1 | part: die and die tower in tavern.js; no test of the object | BOOK |
-| Boot marker on the map | 1 | 0 | part: current room is marked on the map; no boot piece; no test | BOOK |
-| Plastic cubes (HP, tracks, orbs) | 50 | 0 | part: shown as numbers, tracks and orbs; no cube supply | BOOK |
-| Game tokens (block, strength, weak, vulnerable, poison, shiv, miracle, gold, keys) | 113 | 0 | part: all kinds exist as counters; no shared supply ("none left = effect ignored") except poison 30; no test of 113 | BOOK |
-| Ascension reference card | 1 | 1 | part: 13 lines on the setup sheet (ui-screens.js); no test of the list on screen | BOOK |
-| Sleeves, dividers (450 sleeves, 31 + 8 dividers) | 489 | 0 | ours: storage only, nothing to play | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 1 to 4 players, cooperative, one row each |  | in | rules-test.js "four heroes, four rows" |
-| Play any number of acts; stop, or save, after any act |  | in | rules-test.js "stop after any act" |
-| Save and continue a climb later |  | in | rules-test.js "a saved game of the older version loads" |
-| Victory: the final boss of the last act played is beaten |  | in | rules-test.js "without the keys the climb ends after act 3" |
-| Defeat: any player at 0 HP, at once |  | in | rules-test.js "any hero at 0 HP: the party loses; optional rule for bosses" |
-| Set-up: hero board, starter deck, reward deck, rare deck; energy 3, block 0, HP at the printed top |  | in | rules-test.js "starter decks and HP" |
-| Set-up: encounter, elite, event, relic, potion, boss relic, curse decks shuffled; summons not shuffled; 1st encounters apart |  | part: decks built and shuffled; same-name summons are drawn at random; no single test of the set-up |  |
-| Set-up: random act map, tokens face down on dark and light spaces, then flipped up |  | in | rules-test.js "the act boards: rows, printed rooms, links and the token supply" |
-| Set-up: a random act boss is revealed at the top of the map (the die may pick it) |  | part: random boss chosen at act start (engine.js startAct); no test |  |
-| Set-up: blessing: gain the red reward, then choose 1 of 3 |  | in | rules-test.js "blessing: the red gift, then one of three" |
-| Solo: gain gold and the solo die relic |  | in | rules-test.js "solo: 2 gold and the solo die" |
-| The first room is the first-encounter card in every row |  | part: 4 first encounters in the data (test "encounter, elite and boss decks"); no test that the first room uses them |  |
-| Acts 2 and 3: new decks, new board and boss |  | in | rules-test.js "act change: full heal, new board, new decks" |
-| Acts 2 and later: all heal to full |  | in | rules-test.js "act change: full heal, new board, new decks" |
-| Act change: reward decks shuffled again with skipped cards; rare decks not shuffled |  | part: startAct shuffles the reward decks only; no assertion on the order |  |
-| Turn order by player: all take one shared turn in three phases (start, play, end) |  | in | rules-test.js "heroes play in any order inside one turn" |
-| Start of turn: energy to 3, block to 0 |  | in | rules-test.js "turn: 3 energy, 5 cards, Block gone" |
-| Draw 5; no maximum hand size |  | in | rules-test.js "no hand limit; the discard pile becomes the draw pile" |
-| Empty draw pile: discard pile is shuffled into it; the card being played is set aside |  | part: reshuffle tested in "no hand limit..."; the set-aside card is not tested |  |
-| One die roll per round for all foes and die relics; die changers act before anything resolves |  | in | rules-test.js "die changers: a foe with a printed order already shows its move, one with die faces waits for the die; once per room" |
-| Start-of-turn, start-of-combat and die abilities trigger in the order players choose |  | ours: the engine resolves them in a fixed order |  |
-| Play cards, potions and abilities in any order; discuss |  | in | rules-test.js "heroes play in any order inside one turn" |
-| To play: pay energy, choose targets, resolve top to bottom; triggers wait until the card is done |  | part: engine stack does this; no test of the trigger delay |  |
-| After play: card to discard; power stays on the table; exhaust card to its own pile |  | part: built; exhaust tested ("Exhaust chain..."), power pile has no own test |  |
-| Energy at most 6 |  | in | rules-test.js "caps: 6 energy, 20 Block, 8 Strength, 3 Weak, 5 Shivs, 5 Miracles" |
-| X cost: spend any amount including 0 |  | in | rules-test.js "X cards" |
-| Two copies of every common in a reward deck |  | in | rules-test.js "two copies of every common, 15 rares, 2 tokens per hero" |
-| End of turn: end-of-turn abilities (players choose the order), then discard the hand |  | part: order is fixed in the engine; discard tested in "hand is discarded, Dazed exhausts, Retain stays" |  |
-| Enemy turn: foes lose leftover block |  | part: in order() of engine.js; no own test |  |
-| Foes act highest row first, left to right, one action each; bosses and "acts last" foes at the end |  | part: in order() of engine.js; no test of the order |  |
-| A foe hits the player of its row; area actions hit all players |  | in | rules-test.js "a foe hits the hero of its row; heroes may change rows" |
-| Foe action types: single, die face, cube track (red slot loops, grey once) |  | in | rules-test.js "one-time moves are not met again" |
-| Dead foes lose their tokens and stay until the end of combat |  | part: built; no test |  |
-| Combat ends when all foes are dead or gone, unless an on-death summon follows |  | part: built (split and late foes); covered only by single foe tests such as "split boss..." |  |
-| End of combat abilities, then rewards from the enemy in your own row (elite and boss: everybody) |  | in | rules-test.js "elite: gold, a relic per hero, a card (upgraded from act 2)" |
-| Reset after combat: powers, discard, exhaust back; status and daze removed; block, energy, all tokens but gold, orbs and stance reset |  | part: resetCombat in engine.js; no own test |  |
-| Players may switch rows between a combat and the next combat room |  | missing: rows change only through card effects |  |
-| Each player has a row; one encounter card per row; summons to the right of their summoner |  | in | rules-test.js "one encounter card per hero, its summons in the same row" |
-| Elite in the bottom row; its summons in every row; elites and bosses hit everybody |  | in | rules-test.js "elites and bosses hit every hero" |
-| Boss counts as being in every row |  | in | rules-test.js "row attacks: one row and always the boss" |
-| Summons: taken from the summons deck at start or by an action; same names drawn at random |  | in | rules-test.js "Summons deck: different cards, never more than there are" |
-| Foes over 10 HP and the HP board: HP per player count |  | in | rules-test.js "elite and boss HP per number of heroes" |
-| Summoned foes stay when their summoner dies |  | part: no flee rule in the engine; no test |  |
-| Players may target any foe |  | part: engine offers every living foe as target; no own test |  |
-| Area effect of a player: one row, always including the boss; "all foes" hits every row |  | in | rules-test.js "row cards: one row and the boss, never everybody" |
-| Boss modes: only the current mode acts; on change the cube goes to its first action |  | in | rules-test.js "mode shift: Block left = 6 damage; Block broken = no attack, attacks on it cost 1" |
-| Multi-hit: one target, same bonuses on every hit, one token spent per whole attack |  | in | rules-test.js "Strength adds to every hit, Vulnerable doubles after it, one token per card" |
-| Vulnerable (max 3): damage doubled after bonuses, then one token off |  | in | rules-test.js "Strength adds to every hit, Vulnerable doubles after it, one token per card" |
-| Weak (max 3): each hit -1, then one token off |  | in | rules-test.js "Weak: -1 per hit, one token per card, not spent by Skills" |
-| Weak attacker on Vulnerable target: neither counts, both lose one |  | in | rules-test.js "Weak against Vulnerable: neither counts, both lose one" |
-| Strength max 8, +1 per hit |  | in | rules-test.js "caps: 6 energy, 20 Block, 8 Strength, 3 Weak, 5 Shivs, 5 Miracles" |
-| Block max 20; does not stop "lose HP" |  | in | rules-test.js "Poison: 1 HP per token at the end of the heroes turn, through Block, tokens stay" |
-| Block of players ends at their turn, of foes at the enemy turn |  | part: built; only the player side is tested |  |
-| Daze goes on top of the draw pile; status cards go on the discard pile |  | in | rules-test.js "Dazed go on top of the draw pile, Burn and slime into the discard pile" |
-| Status card uses the burn or the slime side according to the foe; slime costs 1 and exhausts back |  | part: two separate card kinds instead of one two-sided card; "a Burn in hand..." tests burn only |  |
-| Ethereal: exhaust if in hand at end of turn; Retain: stays in hand, "forgets" after leaving |  | in | rules-test.js "hand is discarded, Dazed exhausts, Retain stays" |
-| Unplayable cards cannot be played; an effect that would play one discards it |  | part: built; no own test found |  |
-| Exhaust: out until end of combat |  | in | rules-test.js "Exhaust chain: draw, Block and row damage" |
-| Scry X: look at top X, discard any, rest back in order; not beyond the draw pile |  | in | rules-test.js "Scry: discard any of the top cards, order stays" |
-| Orbs: 3 slots; channel into any slot; evoke any orb; full slots force an evoke |  | in | rules-test.js "full orb slots: evoke one of your choice first" |
-| Lightning and frost act at end of turn, targets chosen per orb |  | part: end-of-turn orbs aim themselves at the weakest foe (ours); values tested in "orbs: start with Lightning; end of turn 1 / 1 Block; evoked 2 / 1 / 3" |  |
-| Poison: max 30 over all foes, 1 HP per token at end of turn, tokens stay |  | in | rules-test.js "30 Poison on all foes together" |
-| Shivs: max 5, each a separate 1-damage attack at any time, kept until end of combat |  | in | rules-test.js "Shivs: separate 1-damage attacks, kept between turns, one Vulnerable each" |
-| A shiv gained with none left may be used at once or skipped |  | part: not checked by this count; no test |  |
-| Miracles: max 5, +1 energy any time, may pass 6 if spent at once; one from the starting ability |  | in | rules-test.js "one Miracle at the start; a Miracle may pass the 6 energy" |
-| Stances: start neutral; leaving calm +2 energy; wrath +1 per hit and 1 damage at turn end; no re-entry |  | in | rules-test.js "Wrath +1 per hit and 1 damage at the end of the turn (Block helps); Calm gives 2 energy" |
-| Tokens gained from another hero follow that hero's rules; their limit is shared by all players |  | part: poison limit is shared and tested; shiv and miracle limits are per hero |  |
-| Using another hero's stances or orbs: gain the extra relic; no extra orb slots; its stance is closed to the monk |  | missing: no such relic |  |
-| Golden ticket of another hero draws from that hero's rare deck |  | part: tickets use the deck they lie in; no test with another hero |  |
-| Transforming a colourless or foreign card gives a card from your own reward deck |  | part: built in the transform rule; only own cards tested ("transform: a card leaves, the top reward card comes; not for Curses") |  |
-| Played copies: free, same X, own targets; only one "play twice" effect per card; no copy of a copy |  | in | rules-test.js "played twice: the next Attack only, one doubling per card" |
-| Trigger words: on death, start of turn, start of combat, next round, end of turn, end of combat, once per combat, once per room |  | part: each built where an item needs it; tested item by item, not as a list |  |
-| A card's text beats the rules |  | part: follows from per-card code; no test possible as one rule |  |
-| Rewards in any order, any may be skipped, all visible before choosing |  | part: all rewards on one screen with skip; no own test |  |
-| Card reward: top 3, take 1 or none, rest to the bottom |  | in | rules-test.js "reward: 3 cards, the rest to the bottom of the deck" |
-| Gilded Token: add the top rare to the choice, token back to the bottom |  | in | rules-test.js "a Gilded Token shows the top rare instead" |
-| Upgraded card reward; rare reward (3 rares) |  | in | rules-test.js "boss: 3 gold, 3 rare cards, boss relics 3 (solo) or heroes + 1" |
-| Potions: at most 3 per player; over the limit skip, pass, drink or discard |  | part: one shared belt of 3 per hero; limit tested ("3 potions per hero, 2 from ascension 4") |  |
-| Some potions may be used outside combat |  | part: engine allows it for potions flagged "out"; no own test |  |
-| Potions may be given to other players outside combat; nothing else is traded |  | ours: belt and gold are one shared purse |  |
-| Relic: draw, take or skip (to the bottom) |  | in | rules-test.js "elite: gold, a relic per hero, a card (upgraded from act 2)" |
-| Boss relics: players + 1 shown (solo 3), each may take one |  | in | rules-test.js "boss: 3 gold, 3 rare cards, boss relics 3 (solo) or heroes + 1" |
-| Gold may pay for another player's purchase or event |  | ours: one shared purse |  |
-| Remove, upgrade, transform; curses cannot be transformed |  | in | rules-test.js "transform: a card leaves, the top reward card comes; not for Curses" |
-| Event room: draw an event; each player picks an option, any order; pay/give needs the thing; event goes under the deck |  | in | rules-test.js "every hero picks something else" |
-| Campfire: each rests (3 HP) or upgrades |  | in | rules-test.js "campfire: heal 3 or upgrade; treasure: a relic each" |
-| Treasure: a relic each |  | in | rules-test.js "campfire: heal 3 or upgrade; treasure: a relic each" |
-| Merchant: 3 relics, 3 potions, 3 cards per player; first relic 1 cheaper; removal once per player; unsold cards back |  | in | rules-test.js "merchant: 2 / 3 / 6 for cards, 3 relics (first -1), 3 potions, removal 3 once each" |
-| Boss beaten = act beaten |  | in | rules-test.js "stop after any act" |
-| Die changers and once-per-room abilities may be used at events |  | part: not checked by this count; no test named for it |  |
-| Unlock sheet: after a game 1 box per boss + 1; own hero first, then colourless or finale |  | in | rules-test.js "unlock sheet: 1 box per boss + 1, own boxes first (1, 3, 4), then colourless 3, finale 5" |
-| Unlocked colourless deck: its reward deck, 3 cards at the merchant, its events and blessings join |  | in | rules-test.js "unlock as you go: packs, colourless deck and their events stay out until opened" |
-| Ascension 1 unlocks after an act 2 boss (act 3 solo); each next needs all before |  | part: engine boxes() does it; the lock is optional (default all open) and has no test |  |
-| Ascension 1: harder elites |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 2: 1 less maximum HP |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 3: harder events added |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 4: 2 potions |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 5: start with a curse |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 6: heal 4 after a boss instead of full |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 7: harder encounters and summons |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 8: card removal costs 4 |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 9: start 1 HP damaged |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 10: harder bosses |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 11: harder act 4 (boss and elites) |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 12: harder elites again |  | in | rules-test.js "ascension 1 to 13" |
-| Ascension 13: two act 3 bosses |  | in | rules-test.js "ascension 1 to 13" |
-| Daily climb: roll twice, one modifier from each of two lists |  | missing |  |
-| Daily modifier: start with 5 random colourless cards |  | missing |  |
-| Daily modifier: start with 5 random rares |  | missing |  |
-| Daily modifier: start with a random boss relic |  | missing |  |
-| Daily modifier: all upgrade rewards become transforms |  | missing |  |
-| Daily modifier: card rewards from encounters become another reward (icon not readable in our text copy) |  | missing |  |
-| Daily modifier: start with the other-hero relic; rewards come from other heroes' decks |  | missing |  |
-| Daily modifier: lose 1 HP at the end of combat |  | missing |  |
-| Daily modifier: transform a random card at the end of combat |  | missing |  |
-| Daily modifier: map tokens stay face down until you land |  | missing |  |
-| Daily modifier: start with 2 curses |  | missing |  |
-| Daily modifier: lose 2 HP after each event |  | missing |  |
-| Daily modifier: no resting |  | missing |  |
-| Custom run: pick modifiers instead of rolling |  | missing |  |
-| Achievements: 19 goals (limits reached, boss on turn 1, party of 4, tiny deck, each hero beats act 3, and so on) |  | missing |  |
-| Finale unlocked by the unlock sheet; needs all 3 keys after act 3 |  | in | rules-test.js "without the keys the climb ends after act 3" |
-| Red key: all players take no campfire action |  | in | rules-test.js "finale: three keys, rest, merchant, heart" |
-| Blue key: all players skip the relic at a treasure or merchant; relics may be looked at first |  | part: offered at rewards; the merchant side is empty in the code (engine.js shop moves); only the finale test covers keys |  |
-| Green key: beat the burning elite; each player shuffles a status card into the deck first |  | part: we shuffle 2 burns; number of cards is an icon in the book and was not readable here |  |
-| Act 4 map: campfire, merchant, elite (rows may be swapped into), last boss; heal at the start |  | in | rules-test.js "finale: three keys, rest, merchant, heart" |
-| Quick start in act 2, 3 or 4: bonus blessing, gold, card rewards, transforms, die rolls, potion, relic, rare rewards, boss relics, removals 0/1/2, upgrades 2/4/6, merchant |  | missing: startAct option only starts in a later act with the starter deck |  |
-| Catch up: a new player joins at an act start using the quick start table |  | missing |  |
-| Last Stand (optional): others fight on; foes of an empty row target the nearest row below, else above; surviving counts as act beaten, no next act |  | part: fight goes on and the climb ends after that boss; retargeting order not tested | rules-test.js "any hero at 0 HP: the party loses; optional rule for bosses" |
-| Sequential turns (optional): one player turn at a time from the bottom row, die rolled once |  | missing |  |
-| Choose your relic (optional) |  | in | rules-test.js "choose your relic: the first hero may take the second relic" |
-
-### Crowdfunding extras (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Extra copies/variants of one 0-cost automaton attack (pack) | 9 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request); other sellers say 8 | LIST |
-| Special die for that pack | 1 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request); its faces are not public | LIST |
-| Foil versions of cards (look only) | 28 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request); another listing says 32 | LIST |
-| Acrylic key pieces (look only) | 3 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Merchant playmat (look only) | 1 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Blank cards | 10 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Deluxe edition: hero mats | 4 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Deluxe edition: deck mat, merchant bag | 2 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Deluxe edition: metal coins | None | 0 | not public: number not public; from a search summary of a fan database listing (the page itself refused the request) | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Base: the automaton reward deck holds its printed copies of that 0-cost attack | replaces: the pack's cards are used in their place or beside them; how, and what each does, is not public (searched: web search, publisher rule book; crowdfunding and fan database pages refused) | not public: one fan guide swaps out the 2 base copies for 2 to 4 pack copies; not an official rule |  |
-
-### The bosses' climb (2027, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| New playable heroes (ooze king, clockwork sentinel, flame wraith, exiled gunner) | 4 | 0 | missing: press reports of the campaign | LIST |
-| New hero miniatures | 4 | 0 | missing: press reports of the campaign | LIST |
-| New hero boards | 4 | 0 | missing: press reports of the campaign | LIST |
-| New hero cards (starter, common, uncommon, rare, upgrades) | None | 0 | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
-| New bosses | None | 0 | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
-| New relics, potions, events, blessings, encounters, elites, maps | None | 0 | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
-| New token kind of the clockwork sentinel | None | 0 | not public: number and use not public | LIST |
-| New token kind of the flame wraith | None | 0 | not public: number and use not public | LIST |
-| Acrylic tokens (deluxe edition) | 92 | 0 | missing: trade press report; look only | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| The base box is played alone | adds: needs the base game | missing |  |
-| Players pick 1 of 4 heroes | adds: 4 boss heroes can be played | missing |  |
-| The climb is against the tower's foes and bosses | replaces: the party climbs to defeat the figure who gives the blessings; new bosses stand in the way | missing: how the run ends and what happens to acts and the finale is not public |  |
-| 1 to 4 players | exception: 1 to 4 players, unchanged | missing |  |
-| Set-up and turn order | exception: changes not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
-| Scoring, unlock sheet, ascension | exception: changes not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
-| Mixing old and new heroes in one party; use with the crowdfunding extras | combination: not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
-
-
-## final-approach
-
-### The base game (2023, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Control panel | 1 | 1 | in: test: rules-test.js colours / values | BOOK |
-| Pilot dice (blue) | 4 | 4 | in: test: rules-test.js setup | BOOK |
-| Co-pilot dice (orange) | 4 | 4 | in: test: rules-test.js setup | BOOK |
-| Player screens (hidden dice) | 2 | 2 | in: test: rules-test.js hidden information; hidden-test.js | BOOK |
-| Axis disc | 1 | 1 | in: test: rules-test.js axis | BOOK |
-| Aerodynamics markers | 2 | 2 | in: test: rules-test.js engines | BOOK |
-| Brake marker | 1 | 1 | in: test: rules-test.js brakes | BOOK |
-| Switches (3 gear, 4 flaps, 3 brakes) | 10 | 10 | in: test: rules-test.js landing gear / flaps / brakes | BOOK |
-| Coffee tokens | 3 | 3 | in: test: rules-test.js concentration | BOOK |
-| Reroll tokens (2 basic + 1 module) | 3 | 3 | in: test: rules-test.js reroll: mastery (3 in total) | LIST |
-| Plane tokens | 12 | 12 | in: test: rules-test.js traffic: no plane left | BOOK |
-| Traffic die | 1 | 1 | in: test: rules-test.js traffic: dice results | LIST |
-| Altitude track, two sides | 1 | 1 | in: test: rules-test.js altitude | LIST |
-| Approach strips (double-sided; 11 airports, 21 flight sides used here) | 11 | 11 | part: space-by-space planes, traffic icons and tabs come from a second-hand digital copy, never compared with the printed strips; tests check totals and shape only | LIST |
-| Flight booklets (rules pages) | 2 | 1 | ours: replaced by in-game help cards, coach and tutorial in our own words | BOOK |
-| Record of flights landed (tick on the scenario) | 1 | 1 | part: tick in the flight picker (ui3.js / ui5.js); no test | BOOK |
-| Module: fuel track and marker (start 20) | 1 | 1 | in: test: rules-test.js fuel watch | BOOK |
-| Module: fuel leak (uses the fuel track, space blocked) | 1 | 1 | in: test: rules-test.js fuel leak | BOOK |
-| Module: tail wind dial and marker | 1 | 1 | in: test: rules-test.js wind (3 tests) | BOOK |
-| Module: trainee board | 1 | 1 | in: test: rules-test.js trainee | BOOK |
-| Trainee tokens (values 1 to 6) | 6 | 6 | in: test: rules-test.js trainee: six tokens | LIST |
-| Module: icy-runway brake board (columns 2,3,4,5) | 1 | 1 | in: test: rules-test.js icy runway (3 tests) | BOOK |
-| Module: real-time timer, 60 s (no component) | 1 | 1 | in: test: rules-test.js against the clock | BOOK |
-| Approach effect: traffic die icons | 1 | 1 | in: test: rules-test.js traffic | BOOK |
-| Approach effect: corridor turns | 1 | 1 | in: test: rules-test.js tabs | BOOK |
-| Ability card: Second Look (first player rerolls one die each round) | 1 | 1 | in: test: rules-test.js second look | BOOK |
-| Ability card: Flip Side (once per game, turn a die over) | 1 | 1 | in: test: rules-test.js flip side | BOOK |
-| Ability card: Twin Thrust (equal engine dice give a reroll) | 1 | 1 | in: test: rules-test.js twin thrust / steady hands | BOOK |
-| Ability card: Steady Hands (equal axis dice give a coffee) | 1 | 1 | in: test: rules-test.js twin thrust / steady hands | BOOK |
-| Ability card: Cross-Check (gear + flaps die: roll traffic die as extra die) | 1 | 1 | in: test: rules-test.js cross-check | BOOK |
-| Ability card: Hand-Over (swap one die each, once a round) | 1 | 1 | in: test: rules-test.js hand-over | BOOK |
-| Flight g1 Port Alder (green): modules none; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight g2 Foxmere (green): modules none; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight g3 Seabright (green): modules none; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight g4 Lake Orrin (green): modules fuel; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight g5 Grand Crossing (green): modules trainee; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight g6 Castlemoor (green): modules fuel; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight y1 Foxmere (yellow): modules trainee; ability cards 0 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight y2 Bowlrock (yellow): modules fuel; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight y3 Palmreach (yellow): modules wind; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight y4 Frostmere (yellow): modules ice; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight y5 Castlemoor (yellow): modules leak; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight y6 Twin Spires (yellow): modules fuel; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight y7 Grand Crossing (yellow): modules leak; ability cards 1 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight r1 Cloudspire (red): modules fuel + real time; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight r2 Seabright (red): modules trainee; ability cards 1 | 1 | 1 | part: flight card shows trainee + 1 ability only; our data.js also gives it the fuel module (remove "kero" from r2) | BOOK |
-| Flight r3 Palmreach (red): modules wind + leak; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight r4 Lake Orrin (red): modules leak + ice; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight r5 Bowlrock (red): modules fuel + wind; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight b1 Frostmere (black): modules wind + ice; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight b2 Twin Spires (black): modules fuel + real time; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-| Flight b3 Cloudspire (black): modules fuel + real time; ability cards 2 | 1 | 1 | in: test: rules-test.js data: module and ability counts | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: axis level, switches unset, blue marker 4/5, orange 8/9, brake left of 2, altitude 6000, traffic planes placed per space |  | in | rules-test.js: setup: starter airport numbers |
-| Two players, Pilot blue, Co-pilot orange, win or lose together |  | in | rules-test.js: setup / colours |
-| Before each round talk strategy, never dice values; silent after rolling |  | ours: talk is a list of preset phrases (online and computer play) | rules-test.js: briefing: preset phrases |
-| Both roll 4 dice behind screens |  | in | rules-test.js: setup: dice are rolled only when both crew are ready |
-| Reroll token on the altitude row goes to supply; spend any time, each player rerolls any unplaced dice once |  | in | rules-test.js: reroll (4 tests) |
-| Alternate one die at a time; first player given by the altitude row |  | in | rules-test.js: turns |
-| Colour and number limits of each space; one die per space |  | in | rules-test.js: colours / values / refusals |
-| Axis and engines mandatory every round, else loss |  | in | rules-test.js: axis: both axis and both engine dice |
-| Axis turns by the difference toward the higher die, never resets |  | in | rules-test.js: axis (2 tests) |
-| Axis reaching the X (3) is a spin: loss |  | in | rules-test.js: axis: a total tilt of 3 |
-| Engines: below blue 0, between 1, above orange 2 spaces |  | in | rules-test.js: engines: 0 / 1 / 2 spaces |
-| Leaving a space with planes is a collision (arriving is not) |  | in | rules-test.js: approach: leaving a space |
-| Advancing past the airport is an overshoot |  | in | rules-test.js: approach: moving past the airport |
-| Radio: pilot 1 space, co-pilot 2; die value counts from current space, remove one plane; no plane no effect |  | in | rules-test.js: radio (2 tests) |
-| Landing gear: pilot, 1/2 3/4 5/6 any order; blue marker +1 first time only |  | in | rules-test.js: landing gear |
-| Flaps: co-pilot, 1/2 2/3 4/5 5/6 in order; orange marker +1 |  | in | rules-test.js: flaps |
-| Concentration: any die, gain coffee, maximum 3 |  | in | rules-test.js: concentration |
-| Coffee: +1 or -1 per token, stays 1..6, either player, tokens carry over |  | in | rules-test.js: coffee (2 tests) |
-| Brakes: pilot, exactly 2 then 4 then 6; marker moves; matter only in last round |  | in | rules-test.js: brakes |
-| End of round: altitude down one, dice back, 7 rounds |  | in | rules-test.js: altitude / end of round |
-| Airport reached early: holding pattern, engines must advance 0 |  | in | rules-test.js: approach: overshoot; reaching it early |
-| Last altitude row without being at the airport: crash |  | in | rules-test.js: end of round: crash short |
-| Last round: engine total compared with brakes when the second engine die lands; brakes at least 2 |  | in: we accept speed equal to the last brake number (marker stands past it) | rules-test.js: final round (3 tests) |
-| Win: no planes on track, all gear and flaps green, axis level, speed below brake marker |  | in | rules-test.js: landing: all of A/B/C/D |
-| Choose a flight; use its strip, its modules, and the given number of ability cards chosen freely |  | in | rules-test.js: ability cards in newGame; data |
-| Traffic die: roll once per icon on the current space at round start; plane placed that many spaces ahead (own = 1), clamped to the airport; no roll for spaces flown through; none if supply empty |  | in | rules-test.js: traffic (2 tests) |
-| Turns: leaving a marked space needs the axis in a shown position (both spaces of a double step); not checked at 0 |  | in | rules-test.js: tabs (2 tests) |
-| Fuel: start 20, a die on the space burns its value, unused round burns 6, running out loses (also in last round) |  | in | rules-test.js: fuel watch |
-| Fuel leak: no fuel space; burn engine difference + 1 |  | in | rules-test.js: fuel leak |
-| Wind: modifier added to engine total every round; after the axis step the marker turns as far as the axis is off level |  | in: printed ring values and start not compared with the component | rules-test.js: wind (3 tests) |
-| Trainee: die of own colour, value different from next token; token placed like a die (not on concentration, no coffee); all six before the end |  | in | rules-test.js: trainee (3 tests) |
-| Icy runway: both spaces of the next column with that number in one round; lone die lost; marker past 5 needed; speed below marker |  | in | rules-test.js: icy runway (3 tests) |
-| Real time: 60 s from rolling; unplaced dice ignored; missing axis/engine loses |  | in: our timer pauses on hand-over screens and computer turns | rules-test.js: against the clock |
-| Ability Second Look, Flip Side, Twin Thrust, Steady Hands, Cross-Check, Hand-Over effects |  | in | rules-test.js: six ability tests |
-| A die with no legal space (books silent) |  | ours: our ruling: thrown away as the turn | rules-test.js: no legal place |
-| Player count: exactly 2; no solo mode in the box |  | ours: we add a computer crew mate (easy, normal, hard), pass-the-device and online play | logic-test.js |
-
-### Postcard airports (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Printable promo airport strips (double-sided) | 7 | 0 | missing | PHOTO |
-| Flight x1 P1 (yellow): ice; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x1 P1 (black): fuel + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P2 (yellow): leak; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x1 P2 (black): real time + leak; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P3 (yellow): wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P3 (red): fuel + wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P4 (red): head wind + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P4 (black): head wind + ice + fuel + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P5 (yellow): ice; engines unusable; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x1 P5 (black): ice; engines unusable; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P6 (green): leak; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P6 (red): fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x1 P7 (yellow): wind; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x1 P7 (red): wind, start at 5000; ability cards 2 | 1 | 0 | missing | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Base flight uses a strip from the box | adds: adds 7 airport strips and 14 flights built from base modules | missing |  |
-| Wind is a tail wind | replaces: head wind: the wind ring is set up upside down (P4) | missing |  |
-| Start at 6000 ft with a reroll token | exception: P7 red starts at 5000 ft, so no starting reroll and one round less | missing |  |
-| Engines are mandatory and move the plane | replaces: P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used | missing |  |
-
-### Return visits (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Remix flights on box strips | 4 | 0 | missing | PHOTO |
-| Flight x2 Port Alder (red): ice + trainee; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x2 Foxmere (red): no module; 1 extra plane on space 1; start at 5000; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x2 Castlemoor (red): fuel + wind; extra plane on spaces 1 and 2; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x2 Grand Crossing (black): fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| A flight fixes strip, altitude side, modules and ability count | adds: box strips are reused with other modules and altitude side | missing |  |
-| Planes are only those printed on the strip | adds: set-up may add planes to named spaces | missing |  |
-| Altitude starts at 6000 | exception: one flight starts at 5000 (no starting reroll) | missing |  |
-
-### Rough Air (2024, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Approach strips (double-sided) | 10 | 0 | missing | BOOK |
-| Altitude tracks A to D (2 double-sided strips) | 2 | 0 | missing | BOOK |
-| Alarm board | 1 | 0 | missing | BOOK |
-| Alarm token: flaps (reset with a blue 4) | 1 | 0 | missing | PHOTO |
-| Alarm token: co-pilot radio (reset with a blue 6) | 1 | 0 | missing | PHOTO |
-| Alarm token: concentration (reset with a 1, either colour) | 1 | 0 | missing | PHOTO |
-| Alarm token: landing gear (reset with an orange 3) | 1 | 0 | missing | PHOTO |
-| Alarm token: brakes (orange die; number hidden in the picture) | 1 | 0 | missing | PHOTO |
-| Alarm token: pilot radio (reset with an orange 5) | 1 | 0 | missing | PHOTO |
-| Penguin tokens (stand in for planes) | 6 | 0 | missing | BOOK |
-| Spare switches | 2 | 0 | missing | BOOK |
-| New special ability cards | 0 | 0 | missing: none in this box; the base six are reused | BOOK |
-| Module: alarms | 1 | 0 | missing | PHOTO |
-| Module: turbulence | 1 | 0 | missing | PHOTO |
-| Module: bad visibility | 1 | 0 | missing | PHOTO |
-| Module: turbulence + bad visibility together | 1 | 0 | missing | PHOTO |
-| Module: total trust | 1 | 0 | missing | PHOTO |
-| Module: engines out (glide) | 1 | 0 | missing | PHOTO |
-| Module: landing gear stuck | 1 | 0 | missing | PHOTO |
-| Module: head wind | 1 | 0 | missing | PHOTO |
-| Module: penguins on the strip | 1 | 0 | missing | PHOTO |
-| Module: start at 5000 ft | 1 | 0 | missing | PHOTO |
-| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Base panel only | adds: set-up with alarms: alarm board beside the panel, the 6 tokens shuffled face down | missing |  |
-| Every action space is usable | exception: alarm symbol on the current space at round start: flip one token; that action is off until reset; a die put on it does nothing | missing |  |
-| A die goes on a panel space | adds: a die of the right colour and number on an open alarm token removes token and die for the round; the action works again | missing |  |
-| No token left to flip | exception: nothing happens | missing |  |
-| Landing conditions | exception: active alarms do not stop a landing | missing |  |
-| Concentration makes coffee | exception: with the concentration alarm no new coffee; held coffee still usable | missing |  |
-| Strategy talk before every round | removes: total trust: if its symbol is on the current space at round end, the next round has no talk, just roll | missing |  |
-| Standard altitude track | replaces: track A, B, C or D replaces it; its symbols switch turbulence or bad visibility on for that round | missing |  |
-| Dice stay as rolled | adds: turbulence: after every die placed on an action, reroll all your remaining dice | missing |  |
-| All 4 dice are rolled at once | replaces: bad visibility: roll only 2, keep 2 aside; after each of your next two placements roll one aside die into your hand, the other keeps its value; never more than 2 to choose from | missing |  |
-| Turbulence and bad visibility separately | combination: both in one round: the 2-dice rule, and each time a new die comes in, roll both held dice | missing |  |
-| Start at 6000 with a reroll token | removes: start at 5000: no starting reroll, one round less | missing |  |
-| Axis and engines are both mandatory | removes: engines out: two face-down tokens block the engine spaces; engines no longer mandatory | missing |  |
-| All 4 dice are placed | exception: engines out: roll 4, place only 3 | missing |  |
-| The engine total moves the plane | replaces: engines out: approach and altitude tracks each advance 1 at the end of every round | missing |  |
-| Normal brakes | replaces: engines out flights use the icy-runway brake board as an emergency brake | missing |  |
-| Gear is deployed to land | removes: stuck gear: 3 face-down tokens block the gear spaces, blue marker stays at 5, gear is not a landing condition, brakes used as normal | missing |  |
-| All alarm tokens are in play | combination: stuck gear: only the two blue-die tokens and the concentration token; other 3 out | missing |  |
-| Tail wind | replaces: head wind: wind module turned the other way, arrows down | missing |  |
-| Planes on the approach strip | replaces: one airport uses penguin tokens instead of plane tokens (same rules) | missing |  |
-| The box flights | adds: 20 new flights on 10 new airports: green 3, yellow 6, red 6, black 5 | missing |  |
-| Rounds with symbols on altitude tracks A to D, and their reroll rows | replaces: which rounds carry turbulence / bad visibility | not public: searched: expansion rules PDF, publisher product page, web search |  |
-| Approach strip contents of the 10 new airports | adds: planes, traffic icons, turns, alarm and total trust symbols | not public: searched: expansion rules PDF, publisher product page, web search |  |
-
-
-## gloamwar
-
-### The base game (2011, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Regions of the map | 105 | 105 | in | PHOTO |
-| Empire strongholds | 8 | 8 | in | BOOK |
-| Empire cities | 4 | 4 | in | BOOK |
-| Court strongholds | 8 | 8 | in | BOOK |
-| Court cities | 2 | 2 | in | BOOK |
-| Fortifications | 2 | 2 | in | BOOK |
-| Nations of the Empire | 5 | 5 | in | BOOK |
-| Nations of the Court | 3 | 3 | in | BOOK |
-| Empire foot (skutatoi) | 45 | 45 | in | BOOK |
-| Empire elites (cataphracts) | 30 | 30 | in | BOOK |
-| Empire leaders (strategoi) | 20 | 20 | in | BOOK |
-| Court foot | 72 | 72 | in | BOOK |
-| Court elites | 18 | 18 | in | BOOK |
-| Court riders (Lamp Wraiths) | 8 | 8 | in | BOOK |
-| Units of the Mountain Monks | 15 | 15 | in | BOOK |
-| Units of the Chaldon Smiths | 10 | 10 | in | BOOK |
-| Units of the Golden City | 20 | 20 | in | BOOK |
-| Units of Anatol | 15 | 15 | in | BOOK |
-| Units of the Thrakans | 15 | 15 | in | BOOK |
-| Units of the Night Throne | 42 | 42 | in | BOOK |
-| Units of the Dark Lamp Cult | 18 | 18 | in | BOOK |
-| Units of the Salt Corsairs | 30 | 30 | in | BOOK |
-| Heroes beside the relic | 7 | 7 | in | BOOK |
-| Raised forms of two heroes (one more die each) | 2 | 2 | in | BOOK |
-| The last guide | 1 | 1 | in | BOOK |
-| Champions of the Court | 3 | 3 | in | BOOK |
-| Empire action dice | 6 | 6 | in | BOOK |
-| Court action dice | 10 | 10 | in | BOOK |
-| Battle dice | 5 | 5 | in | BOOK |
-| Empire hero deck | 24 | 24 | in | LIST |
-| Empire war deck: army cards | 8 | 8 | in | LIST |
-| Empire war deck: levy cards | 16 | 16 | in | LIST |
-| Court hero deck | 24 | 24 | in | LIST |
-| Court war deck: army cards | 11 | 11 | in | LIST |
-| Court war deck: levy cards | 13 | 13 | in | LIST |
-| Battle halves of the cards | 96 | 96 | in | LIST |
-| Cards that stay on the table | 14 | 14 | in | LIST |
-| Standard watch tiles | 16 | 16 | in | FORUM |
-| Special watch tiles of the Empire | 4 | 4 | in | BOOK |
-| Special watch tiles of the Court | 4 | 4 | in | BOOK |
-| Lamps (used by one side, then by the other) | 3 | 3 | in | BOOK |
-| Steps of the political track | 4 | 4 | in | BOOK |
-| Steps of the relic and corruption track | 12 | 12 | in | BOOK |
-| Steps of the last road | 5 | 5 | in | BOOK |
-| Boxes for armies too large for a region | 3 | 0 | ours: The badge of a region counts all its figures, so no box is needed | BOOK |
-| Tokens of the leading player (three and four players) | 2 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: armies, leaders and reserves of every nation |  | in | tools/board-test.js: capital 3/1/1; rules-test.js: units per nation |
-| Set-up: track positions, only one Empire nation awake |  | in | rules-test.js: political start steps; active at start |
-| Set-up: relic in the monks' valley, hidden, corruption 0, seven heroes |  | in | rules-test.js: companions |
-| In the first round the player may name either hero of level 3 as guide |  | in | heroes-test.js: the ranger as guide |
-| Free region: no enemy army and no enemy settlement; also a besieged stronghold |  | in | tools/board-test.js: p. 32: an army next door relieves a siege |
-| Black borders are never crossed; seas are no regions |  | in | tools/board-test.js: ... are walled off |
-| Unconquered: held by the first owner, also when won back or besieged |  | in | tools/board-test.js: p. 32: a captured town raises troops for nobody |
-| Six phases: cards, relic, watch, roll, actions, victory |  | in | tools/board-test.js: p. 44: points are counted at the end of the turn only |
-| One card from each own deck every round, the first too |  | in | rules-test.js: turn 1: one card from each deck |
-| Six cards in hand, the rest goes at once; a deck is not shuffled again |  | in | rules-test.js: hand limit 6 |
-| Watch dice: up to the number of heroes with the relic, one is always allowed |  | in | tools/board-test.js: p. 19: one die may always hunt; rules-test.js: hunt allocation |
-| At least one watch die when the Empire took dice back |  | in | rules-test.js: at least 1 hunt die after the Empire retrieved one |
-| Rolled Watch faces go into the watch box |  | in | rules-test.js: the Watch tile deals one corruption per hunt success |
-| A great hero or champion brings a die from the next round, at most 6 and 10; lost with him |  | in | rules-test.js: Zoe Crowned adds an Empire die; Night Court dice max 10 |
-| Empire first, then in turn; who has fewer dice may pass; the rest is played out |  | in | rules-test.js: a side with fewer dice left may pass; no pass with as many dice |
-| A die may be set aside |  | in | tools/board-test.js: p. 21: a die may be set aside without effect |
-| Hero die: relic one step, hide, heroes leave, heroes walk, army with a leader, hero card |  | in | rules-test.js: Character die moves only an army with a strategos |
-| Hero die of the Court: all riders and champions, army with a leader, hero card |  | in | tools/board-test.js: p. 24: riders land beside an Empire army |
-| March die: two armies one region each, or one attack, or a card |  | in | rules-test.js: Army die moves up to two armies |
-| Levy die: one nation one step, troops, a champion, or a card |  | in | rules-test.js: nation at war musters in its free settlements |
-| Decree die: draw one card or play any card |  | in | rules-test.js: Event die draws a card |
-| Any die: every face, or raise a great hero |  | in | rules-test.js: Will of the Empire is any face |
-| Lamp: one a round for each side, then to the Court, then gone |  | in | rules-test.js: a used Lamp changes a die and passes to the Night Court; one Lamp per turn |
-| A Lamp never makes the Any face; the Court may make a Watch, never change one |  | in | rules-test.js: Empire Lamp: never to Will of the Empire; a Lamp turned to the Watch |
-| Cards: by a Decree die or the die of their kind; condition; as much of the text as possible |  | in | cards-test.js: 96 cards, each three times |
-| Cards that stay end when their condition ends |  | in | cards-test.js: 96 cards, each three times |
-| A card that strikes all units also takes the leaders of the Empire, not riders and heroes |  | in | rules-test.js: a garrison destroyed by a card |
-| Heroes walk alone or in groups as far as the best of them |  | in | tools/board-test.js: p. 24: a group walks as far as its best |
-| Heroes stop at a Court stronghold and never pass a siege line |  | in | tools/board-test.js: p. 24: and must stop there |
-| Level 0 never moves |  | in | tools/board-test.js: p. 31: a character of level 0 is left behind |
-| Riders fly anywhere, not alone into an unbesieged Empire stronghold |  | in | rules-test.js: riders fly anywhere |
-| Champions come under the conditions of their cards |  | in | heroes-test.js: Hierax; the Marshal; the Voice |
-| Ten units in a region; the rest back to the reserve |  | in | rules-test.js: stack limit 10 |
-| Levy: 2 foot, 2 leaders, one of each, or 1 elite; two places |  | in | rules-test.js: one cataphract ends the muster; muster: second skutatos or strategos |
-| Levy only for nations at war, in own free settlements, never in a siege |  | in | tools/board-test.js: p. 26: no muster behind besieged walls |
-| Riders rise only in strongholds of the Throne |  | in | rules-test.js: Lamp Wraiths only in Throne strongholds |
-| Fallen of the Empire are gone, fallen of the Court go back |  | in | rules-test.js: Empire losses are gone |
-| A card raises troops of nations not at war and inside a siege |  | in | tools/board-test.js: p. 27: a card may raise troops inside a besieged stronghold |
-| An army may be split; no figure twice; leaders never alone |  | in | tools/board-test.js: p. 27 |
-| A nation not at war never crosses the border of another |  | in | tools/board-test.js: p. 27, 35 |
-| A long march by card picks up and leaves nobody |  | in | cards-test.js: gs07, gs08 |
-| Attack with all or part; the rearguard is out of it; nations not at war stay in it |  | in | tools/board-test.js: p. 28 |
-| Battle: up to 5 dice, 5 and 6 hit; up to 5 rolls again for leadership |  | in | rules-test.js: field battle: 5s hit; five dice and five strategos re-rolls at most |
-| 1 always misses, 6 always hits |  | in | battle-cards-test.js (in cards-test.js) |
-| One battle card each a round; attacker first, unseen; lower number first, defender first when equal |  | in | rules-test.js: battle cards by initiative |
-| Rest a leader for a card: he does not count this round |  | in | cards-test.js: battle halves |
-| First strikes of cards: own dice, no roll again, losses at once |  | in | cards-test.js: battle halves |
-| Losses: 1 hit = 1 foot or an elite steps down; 2 hits may take an elite; attacker chooses first |  | in | tools/board-test.js: p. 30 |
-| With the last unit leaders and heroes fall |  | in | rules-test.js: Empire strategoi without units fall |
-| After a round: stop, or the defender may retreat to a free neighbour with everybody |  | in | tools/board-test.js: p. 31: the whole army retreats |
-| The winner may move in with all or part |  | in | tools/board-test.js: p. 31: with all or part of the army |
-| City and fortification: only 6 hits in round 1 |  | in | tools/board-test.js: p. 31: a fortification helps whoever defends it |
-| Stronghold: before every round fight outside or go behind the walls, 5 units at most |  | in | rules-test.js: stronghold defender may fall back; at most 5 units behind the walls |
-| Storm: 6 hits; one round, one more for each elite stepped down |  | in | tools/board-test.js: p. 32: one round |
-| Sortie: field battle, a guard may stay, back inside when broken off, no moving in |  | in | tools/board-test.js: p. 32: a sortie |
-| Relief from outside; the garrison does not fight and comes out after |  | in | tools/board-test.js: p. 32 |
-| More troops may join a siege |  | in | tools/board-test.js: p. 26: more than 10 |
-| A place falls when an army enters it or its last defender falls |  | in | rules-test.js: VP count; a garrison destroyed by a card |
-| Sleeping nations wake: army in the land, attack, relic declared, fitting hero |  | in | tools/board-test.js: p. 34; heroes-test.js: wakes |
-| One step for each attack and each place lost; asleep stops before war |  | in | rules-test.js: sleeping nation cannot reach war; attacked nation wakes |
-| Heroes, champions and riders count as at war |  | in | tools/board-test.js: p. 28 |
-| Beaten troops may retreat over a border |  | in | tools/board-test.js: p. 35: a nation not at war crosses a border only in retreat |
-| The highest level guides; among equals the player chooses, also when the group changes |  | in | tools/board-test.js: p. 37 |
-| Only the gift as guide works beside the relic |  | in | heroes-test.js: guides |
-| Without heroes the last guide leads |  | in | rules-test.js: no companions left |
-| A step of the relic: roll, then the die lies in the watch box; a card puts none there |  | in | rules-test.js: a company move |
-| Declare: up to the steps walked, stays hidden; own city or stronghold heals 1 and wakes, every round |  | in | tools/board-test.js: p. 39: resting in a stronghold heals every turn |
-| Found: the player moves it, not into an own city or stronghold; hide before the next step |  | in | tools/board-test.js: p. 38 |
-| Found: one more tile for each Court stronghold left, passed or entered |  | in | rules-test.js: revealed path; board-test.js: p. 39 |
-| Heroes leave: steps walked plus level; inside a siege they stay |  | in | tools/board-test.js: p. 39: heroes who leave the relic inside a besieged stronghold stay there |
-| Watch roll: up to 5 dice, 6 finds, +1 for each Empire die in the box, 1 never |  | in | rules-test.js: each Empire die already in the watch box; a hunt roll of 1 always misses |
-| One roll again each for stronghold, army, riders |  | in | rules-test.js: a Night Court army in the Company region |
-| Watch tile = number of hits; from a stronghold or card 0 |  | in | rules-test.js: the Watch tile deals one corruption per hunt success |
-| Damage: card, gift of the guide, one hero falls (guide or by lot), the rest corrupts |  | in | heroes-test.js: one casualty for one tile |
-| A new guide may use his gift at once |  | in | heroes-test.js: the other becomes guide and does the same |
-| An empty cup takes the standard tiles back |  | in | rules-test.js: drawn Watch tiles stay out |
-| Last road: from either gate, in the relic phase; Watch and special tiles into the cup |  | in | rules-test.js: the Unlit Road starts at a gate; Watch tiles come back |
-| Last road: a tile for each step; Watch = dice in the box; stop mark; nobody leaves; +1 corruption for standing still |  | in | tools/board-test.js: p. 43; rules-test.js: on the Unlit Road |
-| Win at once: 12 corruption or the Furnace; at the end of the round: 10 points or 4 points; in this order |  | in | rules-test.js: 12 corruption; fifth road step; 10 VP wins; Empire wins at 4 VP |
-| Four players: who holds which nations and champions |  | missing |  |
-| Four players: leading player changes every round and decides relic, watch dice and tiles |  | missing |  |
-| Four players: order of play, other player first, side by side |  | missing |  |
-| Four players: hand of 4; round 1 one card from each deck, later one from a deck of choice; one blind swap |  | missing |  |
-| Four players: only own nations march, fight, rise and step; cards with a player's sign only for him |  | missing |  |
-| Four players: mixed armies, who leads them |  | missing |  |
-| Four players: elites of Cult and Corsairs lead while the hierophant is in play |  | missing |  |
-| Three players: one Empire player, never twice in a row the same nation or army |  | missing |  |
-| Three and four players: who of the winning side has won |  | missing |  |
-
-### The old oak (small set) (2012, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Hero card: the old oak | 1 | 0 | missing | PHOTO |
-| Figure | 1 | 0 | missing | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Seven heroes and two raised forms | adds: A Levy die brings him into the whispering wood when the raised lamplighter is in play and a hero stands there; level 0, no leadership | missing |  |
-| Only heroes count for card texts | exception: In the wood or a Thrakan region he counts as a hero for event and battle cards | missing |  |
-| Each die of a wood card is rolled once | exception: One miss of any of the three wood cards is rolled again | missing |  |
-| Heroes give +1 die in battle | adds: He gives +1 when the defender stands in the wood, the Cult's tower or a Thrakan region | missing |  |
-| Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | missing |  |
-| The three wood cards | combination: With the hidden peoples: another card for him; the march of the wood or a call of the wood makes him level 2 | missing: His second card: only this sentence is public |  |
-
-### Keepers of the lamps (2012, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Dice of the keepers | 3 | 0 | missing | BOOK |
-| Dice of the lesser champions | 2 | 0 | missing | BOOK |
-| Figures | 8 | 0 | missing | BOOK |
-| New heroes: two keepers and the tamed wretch | 3 | 0 | missing | PHOTO |
-| Other forms of the seven heroes | 7 | 0 | missing | PHOTO |
-| New lesser champions | 2 | 0 | missing | PHOTO |
-| Other forms of two champions | 2 | 0 | missing | PHOTO |
-| Event cards of the Empire | 6 | 0 | missing | PHOTO |
-| Event cards of the Court | 7 | 0 | missing | PHOTO |
-| Special event card: it comes back | 1 | 0 | missing | PHOTO |
-| Watch tiles of the tamed wretch | 4 | 0 | missing | BOOK |
-| Lamps with their keepers | 3 | 0 | missing | BOOK |
-| Tokens: one free action of the Court | 2 | 0 | missing | BOOK |
-| Marker: the thing below awake or asleep | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: Twelve cards more, one replaces hero card 17 of the Court; two wretch tiles into the cup; either hero of level 3 may guide from the start | missing |  |
-| Each die is used | adds: Special dice are rolled with the others; of several one result is chosen, the rest rest; a Watch face must be chosen | missing |  |
-| Both roll and act | adds: When both must choose: who rolled more dice chooses first, the Empire when equal | missing |  |
-| Only the Court has Watch faces | exception: A Watch face of a keeper's die goes into the watch box and is no action | missing |  |
-| Six faces | adds: New faces: draw a card; use the thing below; leave the game after use | missing |  |
-| Pass with fewer dice | adds: A chosen special die counts for passing and as "any die" | missing |  |
-| Lamps change any die | exception: A Lamp never changes a special die | missing |  |
-| A used die comes back | exception: A die with the leave sign is gone when the raised lamplighter (Empire) or the marshal (Court) is in play as the dice come back | missing |  |
-| A die in the box forces one watch die | exception: A keeper's Watch die in the box does not | missing |  |
-| Three equal Lamps | adds: Each Lamp has its keeper; when used for a die the player names which one | missing |  |
-| One Lamp a round | exception: A keeper's gift is used besides that limit; then the Lamp goes to the Court | missing |  |
-| Heroes of the monks | adds: First keeper: Levy die, Throne or Monks at war, Lychnia unconquered; level 0 and leadership 2; his die; elites there lead too; his Lamp keeps a die just used (not Any) | missing |  |
-| Heroes of the monks | adds: Second keeper in Argyra, same conditions; troops may rise there in a siege; her Lamp takes a drawn standard Watch tile out of the game and draws again | missing |  |
-| A hero of level 0 | exception: Both count as level 3 for battle cards; both fall when their stronghold is lost | missing |  |
-| The lamplighter | replaces: May be taken in another form: his die when he guides and an Empire die came back from the box (also in round 1); his Lamp and any die bring the nation where he stands to war | missing |  |
-| The last guide comes when the relic is alone | exception: A wretch tile brings him tame: he guides, level of the best hero, tile 0; gone when declared in an own city or stronghold or sent away: then the special card lies on the table | missing |  |
-| Watch dice by heroes | adds: The tame wretch counts and may fall like a hero | missing |  |
-| Champions | adds: The thing below: Levy die, in its hall; one Throne unit there; Monks and Smiths one step; leadership 3, +2 dice; asleep level 0, awake level 2 | missing |  |
-| Hall of the thing | adds: Relic declared or found into, out of or through its region: one more tile; a Watch tile kills it and the guide | missing |  |
-| Any die, hero die | adds: The Empire puts it to sleep with an Any die, or a hero die with the lamplighter there; outside its hall it dies | missing |  |
-| Champions | adds: The lieutenant: Throne at war, Phasma Pass unconquered, no black marshal; Levy die in his army: one foot or foot to elite; his die leaves when the black marshal comes | missing |  |
-| The voice comes late | replaces: His other form comes when the Empire has 1 point: one storm round more without an elite; once a round a Levy die counts as a hero die for his army | missing |  |
-| The marshal comes to an army | replaces: His other form comes to the relic unless it is in an own stronghold; draws after hero cards beside the relic; follows when it is declared; may become the other form once | missing |  |
-| A champion lets the lamplighter rise | exception: The two lesser ones, and the other marshal, do not count | missing |  |
-| Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | missing |  |
-| Two sides | combination: Three and four players: who holds the new figures and chooses the dice | missing |  |
-
-### The hidden peoples (2016, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Dice of the peoples | 2 | 0 | missing | BOOK |
-| Figures: the drowned | 8 | 0 | missing | LIST |
-| Figures: the eagles | 8 | 0 | missing | LIST |
-| Figures: the wood | 8 | 0 | missing | LIST |
-| Figures: the fire-ships | 8 | 0 | missing | LIST |
-| Figures: the hill tribes | 8 | 0 | missing | LIST |
-| Figures: the spiders | 8 | 0 | missing | LIST |
-| Cards of the peoples, Empire | 20 | 0 | missing | LIST |
-| Cards of the peoples, Court | 20 | 0 | missing | LIST |
-| Call cards, Empire | 6 | 0 | missing | LIST |
-| Call cards, Court | 6 | 0 | missing | LIST |
-| Event cards that replace, Empire | 6 | 0 | missing | LIST |
-| Event cards that replace, Court | 3 | 0 | missing | LIST |
-| Second card of the old oak | 1 | 0 | not public: Only two of its lines are public | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Two decks each | adds: Six hero cards of the Empire and three of the Court are replaced; a third deck of 20 each; one card more each round | missing |  |
-| Six cards in hand | exception: Cards of the peoples do not count; four of them at most; that deck is shuffled again | missing |  |
-| A card needs its die | adds: They are played by the people's die, a Decree die or the die of their sign | missing |  |
-| Dice | adds: Each side gets a people's die the round after its first people came; it leaves with the last one; only for peoples, counts only for passing; the Court has a Watch face and a free face | missing |  |
-| Levy die | adds: Brings a people when its condition is met | missing |  |
-| Units and heroes | exception: People's figures are neither: no strength, no stack, no control, no track, armies pass them | missing |  |
-| Battle cards from the hand | adds: Call cards: two for each people that can reach the battle; again every round; blocked like battle cards | missing |  |
-| Fallen of the Empire are gone | adds: Also its peoples; those of the Court come back | missing |  |
-| The drowned | adds: The ranger near the dark door; 2 figures; he and his friends walk with them; a figure for each step and each attack of 3 dice, 4+; the beaten must retreat | missing |  |
-| The eagles | adds: Relic not at home or lamplighter raised; 2 figures; fly anywhere; called from 4 regions | missing |  |
-| The wood | adds: Hierophant in play and a hero or the relic in the wood; a chain of figures; attack 3 dice, 4+; an empty tower kills the hierophant | missing |  |
-| The fire-ships | adds: Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region | missing |  |
-| The hill tribes | adds: Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region | missing |  |
-| The spiders | adds: Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army | missing |  |
-| Who is out | adds: A people without figures or without its home is out; its cards do nothing | missing |  |
-| Two sides | combination: Three players a hand of 3; the leading player draws; both may use the die | missing |  |
-| Both boxes | combination: With the keepers of the lamps: both set-ups together | missing |  |
-
-### Straight to the Furnace (joke cards) (2016, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Card of the eagles, Empire | 1 | 0 | missing | LIST |
-| Answer card, Court | 1 | 0 | missing | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| The relic walks | adds: Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it | missing |  |
-| Hands are secret | adds: The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins | missing |  |
-
-### The fallen smithy (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Tile for three regions | 1 | 0 | missing | BOOK |
-| Walls of the fallen stronghold | 1 | 0 | missing | BOOK |
-| City tiles (choice) | 2 | 0 | missing | BOOK |
-| Cards that replace, Empire | 4 | 0 | missing | BOOK |
-| Cards that replace, Court | 2 | 0 | missing | BOOK |
-| Other forms of the smith | 2 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Map | replaces: Sideros is a stronghold of the Throne; it gives the Court no points, the Empire 2 | missing |  |
-| Map | replaces: Hydrea is a fortification without nation; Chalkeia is a city | missing |  |
-| Set-up | replaces: Smiths: 2 foot in Dytika, 2 foot and a leader in Chalkeia; Anatol: 2 foot and a leader in Pontika; Throne: 2 foot in Sideros | missing |  |
-| Smiths asleep | replaces: They are awake from the start | missing |  |
-| The smith calls his people at home | replaces: He does so in Chalkeia or Dytika | missing |  |
-| Four Empire cards | replaces: They look to Chalkeia, Dytika and the regions beside Hydrea | missing |  |
-| Two Court cards | replaces: They may raise in Sideros, or in the eastern woods | missing |  |
-| Towns | adds: Choice: Dytika and the southern steppe town are cities | missing |  |
-| Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | missing |  |
-| Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | missing |  |
-
-### The five governors (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Dice of the governors | 2 | 0 | missing | BOOK |
-| Governors, awake | 5 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5 | BOOK |
-| Governors, corrupted | 5 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5 | BOOK |
-| Dark captains | 3 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 3 | BOOK |
-| Figures | 13 | 0 | missing | BOOK |
-| Event cards of the Empire | 10 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 10 events, 1 battle half | BOOK |
-| Event cards of the Court | 9 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 9 events, 1 battle half | BOOK |
-| Watch tiles with a crown | 2 | 0 | missing | BOOK |
-| Governor tokens | 5 | 0 | missing | BOOK |
-| Board of their corruption | 1 | 0 | missing | BOOK |
-| Stronghold tile of a corrupted governor | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Anemoupoli and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup | missing |  |
-| Dice | adds: A governor's die for each side the round after its first governor or captain; then one die is put away after the roll, Court first; Watch faces may not be put away except on that die | missing |  |
-| Watch box | exception: The Court's governor's die is never laid into it before the roll | missing |  |
-| Lamps | adds: A Lamp may change this die; not in the round of a governor token | missing |  |
-| A Court action | adds: Takes a Watch die out of the box (at least 2 there, the Empire still has a die): draws as many tiles as Watch dice stay, 3 at most, lays one hidden on a governor | missing |  |
-| Tiles | exception: Watch and special tiles are drawn again; a crown tile is laid open and counts 0; no card changes these draws | missing |  |
-| Governor lost | adds: Tiles reach his number: corrupted, highest tile out of the game, level 0, his weakness counts | missing |  |
-| Governor awake | adds: Levy die or any face of the die: a hero with two gifts; tiles back into the cup | missing |  |
-| Tiles away | adds: A fitting hero beside him when his nation wakes or steps: one tile back | missing |  |
-| Corrupted governor away | adds: A fitting hero beside him and a hero die | missing |  |
-| Tokens | adds: Once a game: turn the die to the face of his second gift | missing |  |
-| Champions | adds: Dark captains: one for each Court nation; Levy die or their die; level and leadership; do not let the lamplighter rise; one battle gift | missing |  |
-| A battle card has its effect | exception: A gift takes the place of the effect of a card that could be played | missing |  |
-| Two sides | combination: Three and four players: who wakes, who corrupts, in turn | missing |  |
-| With other boxes | combination: Dismay tokens; special and people's dice are never put away; dice of the captain of despair do not count | missing |  |
-| Choice for contests | adds: Open tiles; stop drawing early; no governor tokens | missing |  |
-
-### The seeing glass (small set) (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Card of the Empire | 1 | 0 | missing | LIST |
-| Card of the Court | 1 | 0 | missing | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Decks are secret | adds: Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card | missing |  |
-| Leaders roll again | adds: Battle half: the crowned ranger or an awake governor rests: the Court has no roll again | missing |  |
-| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | missing |  |
-| Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | missing |  |
-
-### Towers and catapults (2026, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Siege towers | 6 | 0 | missing | FORUM |
-| Catapults | 6 | 0 | missing | FORUM |
-| Dice of the brave deed | 3 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: the six faces are not public | FORUM |
-| Despair markers | 12 | 0 | missing | FORUM |
-| Friendship tokens (second side: seeing glass) | 2 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: their use is not public | FORUM |
-| Event cards | 2 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages | FORUM |
-| Card of the brave deed | 1 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: only its frame is public | FORUM |
-| Small set with it: event card and hero card | 2 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Levy die | adds: An engine rises where a siege is: as the whole action, or half of it beside a foot or a rider | missing |  |
-| Units | exception: Engines are no units: no strength, no losses; they leave when the siege ends | missing |  |
-| Leaders roll again | adds: A tower: one roll again in a storm, also without leaders | missing |  |
-| One round more for an elite | exception: A tower may be given up instead | missing |  |
-| A storm ends | adds: Each catapult leaves a despair marker, 5 in a region at most; they go when the siege ends | missing |  |
-| A 1 always misses | exception: A despair marker turns a 1 into a 6 in a later storm or sortie | missing |  |
-| Attack by a battle | adds: A catapult is given up: battle dice by the markers there, no cards, no answer | missing: Which markers are spent is not public |  |
-| A battle card each round | adds: A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm | missing: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages |  |
-| Tokens | adds: Used by the Empire they become a gift for the Court | missing: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages |  |
-
-
-## kaiten-kitchen
-
-### The base game (2013, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Playing cards in all | 108 | 108 | in: test: logic-test.js R1 | BOOK |
-| Crispy Prawn | 14 | 14 | in: test: logic-test.js R1 | BOOK |
-| Fish Slice | 14 | 14 | in: test: logic-test.js R1 | BOOK |
-| Steam Bun | 14 | 14 | in: test: logic-test.js R1 | BOOK |
-| Seaweed Roll, 2 icons | 12 | 12 | in: test: logic-test.js R1, 26 | BOOK |
-| Seaweed Roll, 3 icons | 8 | 8 | in: test: logic-test.js R1, 26 | BOOK |
-| Seaweed Roll, 1 icon | 6 | 6 | in: test: logic-test.js R1, 26 | BOOK |
-| Sunset Nigiri | 10 | 10 | in: test: logic-test.js R1 | BOOK |
-| Moon Nigiri | 5 | 5 | in: test: logic-test.js R1 | BOOK |
-| Sun Nigiri | 5 | 5 | in: test: logic-test.js R1 | BOOK |
-| Fire Paste | 6 | 6 | in: test: logic-test.js R1 | BOOK |
-| Twin Sticks | 4 | 4 | in: test: logic-test.js R1 | BOOK |
-| Custard Cup | 10 | 10 | in: test: logic-test.js R1 | BOOK |
-| Rule sheet | 1 | 1 | ours: our own rules page and lessons, own words | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 2 to 5 diners; deal 10 / 9 / 8 / 7 cards |  | in | logic-test.js R2-5 |
-| Three rounds |  | in | logic-test.js R6 |
-| All pick one card in secret, then reveal together |  | in | logic-test.js R7-8 |
-| Pass the rest to the left |  | in | logic-test.js R9-10 |
-| A round ends when the last card is on the table |  | in | logic-test.js R11 |
-| Crispy Prawn: 5 per pair |  | in | logic-test.js R15-18 |
-| Fish Slice: 10 per set of three |  | in | logic-test.js R19-22 |
-| Steam Bun: 1 / 3 / 6 / 10 / 15 |  | in | logic-test.js R23-24 |
-| Most roll icons 6, second 3 |  | in | logic-test.js R25-26, 32-34 |
-| Tie for most splits 6, rounded down, no second place |  | in | logic-test.js R27-29 |
-| Tie for second splits 3, rounded down |  | in | logic-test.js R30-31 |
-| Nigiri 1 / 2 / 3 points |  | in | logic-test.js R35-37 |
-| A nigiri on Fire Paste is tripled; one nigiri per paste; an empty paste scores 0 |  | in | logic-test.js R38-44, 46 |
-| Twin Sticks: on a later turn take two cards, then the sticks go back into the hand and pass on |  | in | logic-test.js R48-53, 55-57 |
-| Only one Twin Sticks may be used in a turn |  | in | logic-test.js R51-55 |
-| Round end: score, discard all but Custard Cups, deal the same number again from the rest |  | in | logic-test.js R13-14, 75 |
-| Game end: Custard Cups most +6 (ties split, rounded down) |  | in | logic-test.js R60-64, 70 |
-| Fewest Custard Cups, none included, lose 6 (ties split) |  | in | logic-test.js R65-68 |
-| With 2 diners nobody loses custard points |  | in | logic-test.js R69 |
-| All equal in Custard Cups: nobody scores |  | in | logic-test.js R71-72 |
-| Cards left in the deck are ignored |  | in | logic-test.js R13 |
-| Highest total wins; a tie goes to most Custard Cups |  | in | logic-test.js R76-78, 80 |
-| Twin Sticks user calls out a phrase |  | ours: no spoken call on a screen; the pick is shown at the reveal |  |
-| Nigiri is laid onto a waiting Fire Paste |  | in: placed automatically, oldest paste first | logic-test.js R38, R43 |
-| Full tie after the custard tie-break |  | ours: sheet does not say; the win is shared | logic-test.js R79 |
-| Variant: pass left in rounds 1 and 3, right in round 2 |  | in | game/variant-test.js (direction in round) |
-| Variant for two: three hands of 9, the third kept face down as a draw pile |  | in | game/variant-test.js (3 hands of 9) |
-| Variant for two: the controller draws the top card, then picks one card for their own table and one for the third |  | in | game/variant-test.js (the controller must serve the third table) |
-| Variant for two: after the reveal the two players swap hands; control alternates; three rounds, normal scoring |  | in | game/variant-test.js (control changes) |
-| Variant for two: no custard points are lost in a two-player game |  | part: MISMATCH TO CHECK: engine.js treats the third table as a third diner, so fewest cups lose 6; the sheet says no custard loss with two players and names no exception for this variant | game/variant-test.js |
-| Variant for two: Twin Sticks on the third table, and whether it can win |  | not public: sheet does not say; ours never uses them and never wins |  |
-
-### Dipping Bowl promo (2014, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Dipping Bowl cards | 4 | 0 | missing | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| The deck has 108 cards | adds: four Dipping Bowl cards join it | missing |  |
-| Deal, passing, three rounds, player counts 2-5 | exception: no change found | missing |  |
-| Cards score by their own set | adds: at round end a Dipping Bowl scores 4 if its owner has the most different card background colours on the table among all diners (diners without a bowl are compared too) | missing |  |
-| Card colour has no meaning | adds: the background colour of each card now counts; the bowl's own colour counts too | missing |  |
-| Custard Cups are kept to the end | exception: a Custard Cup counts as a colour only in the round it was played | missing |  |
-| Ties are split (rolls, custard) | exception: tie for most colours: sources disagree (each tied owner scores 4 / the 4 are split rounded down) | not public: searched publisher-style rules of the later standalone box, retailer pages and forum reports; the promo sheet itself was not found |  |
-| Each card scores | exception: several Dipping Bowls with one diner: sources disagree (each scores / only one) | not public: same search |  |
-| Deck composition by card | exception: how many bowls are shuffled in for each player count, and any set-up change | not public: only the number of cards in the promo (4) is public |  |
-| Card colours | adds: which base cards share a background colour (needed to score) | not public: no written source found; needs a photo of the cards |  |
-| Printed variants | combination: how the bowl counts for the third table in the two-player variant | not public: no source found |  |
-
-
-## lantern-dive
-
-### The base game (2021, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Colour cards: 4 colours, values 1-9 | 36 | 36 | in: test: logic-test.js R1-2 | BOOK |
-| Lantern trump cards 1-4 | 4 | 4 | in: test: logic-test.js R3-4 | BOOK |
-| Job cards with three difficulty numbers (3 / 4 / 5 divers) | 96 | 96 | in: test: logic-test.js R23, 111-206; the 96 numbers and functions come from two community tables, not from printed cards | BOOK |
-| Job cards: trick-count comparisons with others or the Commander | 6 | 6 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: one trick by its values or total | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win with, or win a value with, a given value | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win named cards | 15 | 15 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win a number of one value | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win a number of cards of a colour | 6 | 6 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win no card of a colour | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: one of every colour, or a whole colour | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win certain Lanterns or a Lantern count | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win no Lantern | 1 | 1 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win a card using a Lantern | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: never lead some colours | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win none of a value | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: none of the first tricks | 3 | 3 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: win no trick | 1 | 1 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: tricks in a row | 5 | 5 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: first / last trick positions | 7 | 7 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: exact number of tricks | 3 | 3 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: predict the trick count | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: equal numbers of two colours | 3 | 3 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Job cards: more of one colour than another | 2 | 2 | in: test: logic-test.js R111-206; group size from community tables | LIST |
-| Dives in the logbook | 32 | 32 | in: test: logic-test.js R108; dive numbers from a mission sheet and a retailer text, which differ on dive 3 (3 or 4; we use 3) | BOOK |
-| Large reminder cards | 5 | 0 | part: drawn only in the reference drawer (ui5.js); no card goes to a diver when they signal; no test | BOOK |
-| Sonar signal tokens | 5 | 5 | in: test: game/rules-test.js: ping: one per diver per dive | BOOK |
-| Distress flare token | 1 | 1 | in: test: logic-test.js R45-52 | BOOK |
-| Commander token | 1 | 1 | in: test: logic-test.js R11 (function; the drawn token itself is not tested) | BOOK |
-| Logbook (team, attempts, flare mark per dive) | 1 | 1 | part: attempts and flare are saved per dive (ui4.js, ui1.js); no test | BOOK |
-| Rule book | 1 | 1 | ours: our own rules page and first-dive lessons, own words | BOOK |
-| Two-diver drone: double row, 7 face-up over 7 face-down | 14 | 14 | in: test: logic-test.js R15-16 | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: all 40 cards are dealt as evenly as possible; 3 divers get 14/13/13 and one card is never played |  | in | logic-test.js R5-10 |
-| 4 divers play 10 tricks, 5 divers play 8 |  | in | logic-test.js R6-9 |
-| The holder of Lantern 4 is the Commander for this attempt and leads the first trick |  | in | logic-test.js R11-12 |
-| Hands are secret |  | in | logic-test.js R14 |
-| Jobs are drawn until the numbers for the team size add up exactly; a card that would overshoot is skipped |  | in | logic-test.js R22, 24 |
-| Commander picks a job first, then clockwise, one each turn until all are taken |  | in | logic-test.js R26-27 |
-| Passing only with fewer jobs than divers, and every job is taken within one round |  | in | logic-test.js R28-29 |
-| The Commander may not take the three jobs that compare with the Commander |  | in | logic-test.js R30 |
-| Jobs two different divers could never both do are replaced by another of the same difficulty |  | in | logic-test.js R39 |
-| Some Lantern jobs can be impossible in a deal: deal again, no attempt counted |  | in | logic-test.js R40-41 |
-| Leader plays any card; clockwise; everyone follows the led suit if able, else plays anything |  | in | logic-test.js R72-75, 78 |
-| Lanterns are a suit of their own: not played on a colour lead while holding the colour; a Lantern lead must be followed |  | in | logic-test.js R76-77 |
-| Highest card of the led colour wins; a Lantern beats every colour; highest Lantern wins |  | in | logic-test.js R79-82 |
-| Nobody is forced to win |  | in | logic-test.js R83 |
-| The winner takes the trick and leads the next |  | in | logic-test.js R84-85 |
-| A job is done when met and unable to fail; the dive is won when all are done |  | in | logic-test.js R90, 93-94 |
-| A job that can no longer be done loses the attempt at once |  | in | logic-test.js R91 |
-| Only the owner of a job can complete it |  | in | logic-test.js R92 |
-| After a failure deal again; keep the same jobs or draw new ones |  | in | logic-test.js R42, 95 |
-| No signalling until the jobs are taken |  | in | logic-test.js R53 |
-| Signal one colour card that is your highest, lowest or only one; Lanterns never |  | in | logic-test.js R54-55 |
-| Token at top = highest, middle = only, bottom = lowest |  | in | logic-test.js R56 |
-| One signal per diver per attempt; the card stays in hand, face up |  | in | logic-test.js R57-58, 61 |
-| Signal before any trick, never during one |  | in | logic-test.js R59-60, 65-66 |
-| Distress flare: after jobs are taken and before any signal, optional, a team decision |  | in | logic-test.js R45-46 |
-| Flare: all pass one card the same way (left or right) or none; Lanterns never passed |  | in | logic-test.js R47-50 |
-| Flare stays on until the dive is won, may be used at each new attempt, adds one attempt in the logbook |  | in | logic-test.js R51-52 |
-| Murky water: show the card without a token mark |  | in | logic-test.js R62 |
-| Deep narcosis: two tokens fewer than divers, shared; one diver may take several |  | in | logic-test.js R63-64 |
-| Unknown waters: a random colour card decides 1-3 normal, 4-6 murky, 7-9 narcosis; a Lantern is redrawn |  | in | logic-test.js R68 |
-| Real-time dives: the clock starts after the jobs are taken; time out loses |  | in | logic-test.js R97 |
-| Without a clock the real-time dives use their alternative rule |  | in | logic-test.js R98 |
-| One-volunteer dives (14-16): asked clockwise, yes or no only, the yes takes every job |  | in | logic-test.js R36 |
-| Two-volunteer dive (26): the two share all jobs, at least one each |  | in | logic-test.js R37 |
-| Open briefing: talk about jobs, never about cards; one diver may take all |  | in | logic-test.js R38 |
-| Two divers: Lantern 4 set aside, 14 cards to the drone, Lantern 4 shuffled back, 13 each |  | in | logic-test.js R15-16 |
-| Two divers: the drone is a third team member (3-diver numbers); the Commander takes its jobs and plays its cards alone |  | in | logic-test.js R17-19, 21 |
-| Two divers: a face-down drone card turns up only after its cover was played, after the trick |  | in | logic-test.js R20 |
-| Dive 6: the team agrees on one diver for all jobs |  | in | logic-test.js R35 |
-| Dives 10 and 13: Commander keeps all jobs or hands all to a willing diver; then signal before trick 1 |  | in | logic-test.js R33-34, 70 |
-| Dive 19: Commander takes the hardest job first |  | in | logic-test.js R31 |
-| Dive 25: Commander takes no job |  | in | logic-test.js R32 |
-| Dive 8: nobody may win two more 9s than another |  | in | logic-test.js R99-100 |
-| Dive 21: the same limit for 1s |  | in | logic-test.js R101 |
-| Dive 12: no trick is led with Coral or a Lantern |  | in | logic-test.js R102-103 |
-| Dive 23: the first winner always has more tricks than anyone; no signal before trick 2 |  | in | logic-test.js R71, 104 |
-| Dive 27: the Sunstar 5 is the very last card played |  | in | logic-test.js R105-106 |
-| Dive 32: four fixed jobs |  | in | logic-test.js R25 |
-| Prediction jobs: state the number before the first trick, openly or secretly |  | in | logic-test.js R43-44 |
-| Endless challenge after dive 32: difficulty 18, one higher after each win |  | in | logic-test.js R107 |
-| Player counts 2 to 5; no published solo mode |  | in | logic-test.js R5-7, 15 |
-| Only the last won trick may be looked at |  | part: built (ui4.js Last trick); no test |  |
-| Missions may be played out of order |  | part: every dive is pickable (ui5.js); no test |  |
-| Used job cards are reshuffled only when the job deck runs out |  | part: in engine.js drawTasks; no test |  |
-| A failure nobody could have avoided is not counted: swap jobs or deal again |  | part: only the named impossible Lantern deals and job pairs are free; every other failure counts |  |
-| No talk or hints about your cards outside the signals |  | ours: a table rule: computer divers use only public knowledge; people are on their honour |  |
-| Two divers: the players choose where the third member sits |  | ours: the drone has a fixed seat |  |
-| Two divers: flare passing and number of shared narcosis tokens |  | not public: rule book does not say; we swap between the two divers and use one token |  |
-
-### Stand-in Commander dives (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Promo sheet (one card) | 1 | 0 | missing | BOOK |
-| Extra dives, played between dives 16 and 17 or alone | 2 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| The logbook has 32 dives | adds: two more dives sit between 16 and 17 (dive 16a and 16b); each may also be played on its own | missing |  |
-| The holder of Lantern 4 is the Commander | replaces: 16a only: the holder of Lantern 1 is the Commander; if that diver holds all four Lanterns, deal again | missing |  |
-| Dives are solved by job cards | replaces: 16a: no job cards; the Commander must win exactly 2 tricks, and those may hold no 7, 8 or 9 | missing |  |
-| A dive is over when it is won | adds: 16a: after a success play it again, now with exactly 3 tricks (same limit); the dive has these two stages | missing |  |
-| The overall difficulty is fixed by the dive | replaces: 16b: the difficulty total equals the number of tricks: 13 with 3 divers, 10 with 4, 8 with 5 | missing |  |
-| Job cards are read and done | replaces: 16b: jobs stay face down; only their difficulty number counts, the fronts are ignored | missing |  |
-| A diver wins when the jobs are met | replaces: 16b: each diver must win exactly as many tricks as the sum of the numbers on the cards they took (cards 2 and 4 = 6 tricks) | missing |  |
-| Jobs are taken Commander first, clockwise, with passing when allowed | exception: 16b: unchanged | missing |  |
-| Signalling, flare, set-up, player counts | exception: no change is printed on the sheet: normal rules | missing |  |
-| A diver with no job has no condition | exception: 16b: whether that diver must win no trick | not public: follows from the totals but is not printed |  |
-| Two divers use the 3-diver numbers | exception: two-diver difficulty total and the drone in these two dives | not public: sheet shows only 3, 4 and 5 divers; searched publisher sheet and web |  |
-
-
-## onyx-atelier
-
-### The base game (2022, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Goal tile showing the three ways to win | 1 | 1 | in: test: rules-test.js 'win text: 20 points, 10 crowns, 10 points in one colour' | BOOK |
-| Jewel cards | 67 | 67 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | BOOK |
-| Cost, bonus, points, crowns and power of each single jewel | 67 | 67 | part: second public list of all 67 cards compared once by script on 22 Dec: no difference in level, bonus, cost, points, crowns or power; rules-test.js checks only the totals, not card by card | LIST |
-| Level 1 jewels (Rings) | 30 | 30 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | LIST |
-| Level 2 jewels (Brooches) | 24 | 24 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | LIST |
-| Level 3 jewels (Tiaras) | 13 | 13 | in: test: rules-test.js '67 jewels: 30 / 24 / 13' | LIST |
-| Jewels with a one-colour bonus (11 in each of 5 colours, the double ones included) | 55 | 55 | in: test: rules-test.js '11 jewels of each colour' | LIST |
-| Jewels whose bonus copies a colour | 9 | 9 | in: test: rules-test.js '9 matching jewels, 3 with no colour' | LIST |
-| Jewels with no bonus | 3 | 3 | in: test: rules-test.js '9 matching jewels, 3 with no colour' | LIST |
-| Jewels with a double bonus | 5 | 5 | in: test: rules-test.js '5 jewels give a double bonus' | LIST |
-| Power: another turn | 6 | 6 | in: test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch' | LIST |
-| Power: take a token of the card colour | 5 | 5 | in: test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch' | LIST |
-| Power: take a Favour | 5 | 5 | in: test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch' | LIST |
-| Power: take a token from the rival | 5 | 5 | in: test: rules-test.js 'powers: 6 encore, 5 polish, 5 favour, 5 pinch' | LIST |
-| Points printed on all jewels | 92 | 92 | in: test: rules-test.js 'all jewels: 92 points, 28 crowns' | LIST |
-| Crowns printed on all jewels | 28 | 28 | in: test: rules-test.js 'all jewels: 92 points, 28 crowns' | LIST |
-| Patron cards | 4 | 4 | in: test: rules-test.js '4 patrons on show' | BOOK |
-| Token bag | 1 | 1 | in: test: rules-test.js 'setup: all 25 tokens on the board' | BOOK |
-| Favour scrolls | 3 | 3 | in: 3 in all; checkInvariants in engine.js after every move of the test games | BOOK |
-| Gem tokens (4 of each of 5 colours) | 20 | 20 | in: test: rules-test.js 'tokens: 4 of each gem, 2 pearls, 3 gold' | BOOK |
-| Pearl tokens | 2 | 2 | in: test: rules-test.js 'tokens: 4 of each gem, 2 pearls, 3 gold' | BOOK |
-| Gold tokens | 3 | 3 | in: test: rules-test.js 'tokens: 4 of each gem, 2 pearls, 3 gold' | BOOK |
-| Token board (5 x 5 with a printed spiral) | 1 | 1 | in: test: rules-test.js 'refill spiral covers 25 spaces from the centre'; the book's board picture shows the same spiral as ours turned a quarter, which does not change play | BOOK |
-| Player aid sheet (our rules panel) | 1 | 1 | in: test: rules-test.js 'Rules panel uses every shared rule sentence' | BOOK |
-| Players | 2 | 1 | part: one person against the computer only; no two people on one device | BOOK |
-| Patron: 3 points, no power | 1 | 1 | in: test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' | LIST |
-| Patron: 2 points and another turn | 1 | 1 | in: test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' | LIST |
-| Patron: 2 points and a Favour | 1 | 1 | in: test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' | LIST |
-| Patron: 2 points and take a token from the rival | 1 | 1 | in: test: rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: three jewel decks shuffled separately |  | in | rules-test.js: 'decks hold the rest' |
-| Set-up: face up 3 of level 3, 4 of level 2, 5 of level 1 |  | in | rules-test.js: 'pyramid 5 / 4 / 3' |
-| Set-up: all 25 tokens placed at random from the centre along the spiral |  | in | rules-test.js: 'setup: all 25 tokens on the board' |
-| Set-up: 3 Favours above the board, 4 patrons below |  | in | rules-test.js: '4 patrons on show' |
-| Set-up: first player at random |  | part: ui.js newGame picks at random; no test |  |
-| Set-up: the second player takes 1 Favour |  | in | rules-test.js: 'the second player starts with 1 Favour' |
-| Turn: optional actions first (Favour, then refill), then exactly one mandatory action |  | in | rules-test.js: 'no Favour after a refill' |
-| Favour: return one or more, take 1 gem or pearl each, never gold |  | in | rules-test.js: 'a Favour takes any one gem, never gold' |
-| Tokens a player holds are visible to the rival |  | part: shown in the rival strip (ui.js); no test |  |
-| Refill: not with an empty bag |  | in | rules-test.js: 'empty bag: no refill' |
-| Refill: bag mixed, empty spaces filled along the spiral until the bag is empty, rival takes a Favour |  | in | rules-test.js: 'refill: bag onto board, rival gains a Favour' |
-| Favour to take with none above the board: from the rival |  | in | rules-test.js: 'none in the supply: Favour taken from the player' |
-| Already holding all 3 Favours: nothing happens |  | in | rules-test.js: 'rival already holds all 3: nothing happens' |
-| If no mandatory action is possible you must refill first |  | in | rules-test.js: 'no action possible: you must refill' |
-| Take 1 to 3 gems or pearls touching in one straight row, column or diagonal, no gaps |  | in | rules-test.js: 'take 3 on a diagonal' |
-| Gold is never taken by the take action |  | in | rules-test.js: 'gold never taken with the take action' |
-| Taking 3 of one colour: rival takes a Favour |  | in | rules-test.js: '3 of one colour: rival gains a Favour' |
-| Taking 2 pearls: rival takes a Favour |  | in | rules-test.js: '2 pearls in a take: rival gains a Favour' |
-| Keep: not without gold on the board |  | in | rules-test.js: 'keep: impossible with no gold on the board' |
-| Keep: never more than 3 kept jewels |  | in | rules-test.js: 'at most 3 kept jewels' |
-| Keep: take a gold of your choice, then a jewel from the pyramid or the top of any deck |  | in | rules-test.js: 'reserve blind from the deck, take a gold' |
-| Kept jewels are secret from the rival; the owner may look at any time |  | part: ui.js shows only the number for the rival and a blind draw as hidden; no test |  |
-| Keeping is the only way to get gold |  | in | rules-test.js: 'gold never taken with the take action' |
-| Kept jewels have no effect until bought and no penalty at the end |  | part: engine.js counts only bought cards; no test |  |
-| Taken or bought pyramid card is replaced from its deck |  | in | rules-test.js: 'keep from the pyramid: the slot refills from its deck' |
-| Empty deck: the space stays empty |  | in | rules-test.js: 'empty deck: the slot stays empty' |
-| Buy from the pyramid or your kept jewels |  | part: engine.js validMoves; buying a kept jewel has no test of its own |  |
-| Gold stands for any gem or pearl (also when you hold the gem) |  | in | rules-test.js: 'the gem stays, a gold goes' |
-| Spent tokens go back into the bag |  | in | rules-test.js: 'paid tokens go back into the bag' |
-| Each bonus lowers the cost in its colour by 1; a double bonus by 2 |  | in | rules-test.js: 'bonus lowers cost only of its colour' |
-| A cost cannot go below 0: no tokens gained |  | part: engine.js price() clamps at 0; no test |  |
-| There are no pearl bonuses |  | in | rules-test.js: 'no jewel gives a pearl bonus' |
-| Bought cards are sorted by colour with points, crowns and bonus visible |  | part: ui.js player columns; no test |  |
-| A card power is resolved at once when bought |  | in | rules-test.js: 'matching jewel asks for a colour' |
-| Power: another turn right after this one |  | in | rules-test.js: 'Encore: the same player goes again' |
-| Copy bonus: the card joins a card that has a bonus and counts as its colour |  | in | rules-test.js: 'it joins that colour (bonus and points)' |
-| Copy bonus: cannot be bought without a card with a bonus |  | in | rules-test.js: 'a matching jewel needs a coloured jewel first' |
-| Power: take 1 board token of the card colour |  | part: engine.js resolve; no test of the token being taken |  |
-| That power does nothing when no such token is on the board |  | in | rules-test.js: 'Polish with no gem of its colour on the board: nothing happens' |
-| Power: take a Favour (from the rival if none are left) |  | part: engine.js resolve; no test through a bought card |  |
-| Power: take 1 gem or pearl from the rival, never gold |  | in | rules-test.js: 'Pinch: take a gem from the rival (not gold)' |
-| That power does nothing when the rival has no gem or pearl |  | part: engine.js resolve; no test |  |
-| 3rd crown: take one patron and resolve it |  | in | rules-test.js: '3 crowns: choose a patron' |
-| 6th crown: take a second patron |  | in | rules-test.js: '6 crowns: a second patron' |
-| A patron power is resolved at once |  | part: engine.js royal then resolve; no test of a patron power firing |  |
-| Taking a patron is not an action |  | part: engine.js resolve; no test |  |
-| End of turn: down to 10 tokens (gems, pearls, gold), extras into the bag |  | in | rules-test.js: 'more than 10 tokens: return the extra' |
-| The token limit is settled before the win check |  | in | rules-test.js: 'the 10-token limit is settled before the win check' |
-| Win: 20 points |  | in | rules-test.js: '20 points win' |
-| Win: 10 crowns |  | in | rules-test.js: '10 crowns win' |
-| Win: 10 points on cards of one colour (copy cards count in their colour) |  | in | rules-test.js: '10 points in one colour wins' |
-| Game ends at once when a condition is met at the end of your turn |  | in | rules-test.js: 'the win is checked at the end of your own turn' |
-| Bag empty and no action possible: the book does not say |  | ours: we let the player pass; base book searched, no rule |  |
-
-### Alternate patron pictures (early-order extra) (2022, art only, no switch): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Alternate picture versions of the 4 patron cards (same points and powers) | 4 | 0 | missing: art only; shop listings; publisher page names no promo | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Patron points and powers | replaces: unchanged | missing: pictures only, nothing to code |  |
-
-### The Glassworks (2026, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Glass tokens (new purple token kind) | 4 | 0 | missing | BOOK |
-| Workshop cards (new card deck) | 17 | 0 | missing | BOOK |
-| Workshop: each glass takes 2 off one fixed colour, up to 2 glass (one card per colour) | 5 | 0 | missing: cost each: 1 glass + 2 of that same colour (LIST) | BOOK |
-| Workshop: up to 2 glass, each takes 1 off any colour | 1 | 0 | missing: cost: 1 glass + 1 blue + 1 black (LIST) | BOOK |
-| Workshop: 2 glass take 3 off one single colour | 1 | 0 | missing: cost: 2 glass + 1 pearl (LIST) | BOOK |
-| Workshop: 1 glass takes 1 off the pearl cost | 1 | 0 | missing: cost: 1 glass + 1 pearl (LIST) | BOOK |
-| Workshop: a Favour takes 2 tokens instead of 1 | 1 | 0 | missing: cost: 2 glass + 1 green + 1 blue (LIST) | BOOK |
-| Workshop: glass + Favour at end of turn gives another turn | 1 | 0 | missing: cost: 2 glass + 1 black + 1 red (LIST) | BOOK |
-| Workshop: glass + Favour at end of turn takes a token from the rival | 1 | 0 | missing: cost: 2 glass + 1 pearl (LIST) | BOOK |
-| Workshop: glass at end of turn buys a patron | 1 | 0 | missing: cost: 3 glass + 1 gold (LIST) | BOOK |
-| Workshop: your glass does not count for the token limit | 1 | 0 | missing: cost: 2 glass + 1 white + 1 pearl (LIST) | BOOK |
-| Workshop: 2 crowns when taken | 1 | 0 | missing: cost: 2 glass + 1 gold (LIST) | BOOK |
-| Workshop: hold 5 kept jewels and keep 2 at once | 1 | 0 | missing: cost: 1 glass + 1 green + 1 pearl (LIST) | BOOK |
-| Workshop: the "take a token" jewel power gives 2 of that colour or any 1 token | 1 | 0 | missing: cost: 1 glass + 1 red + 1 white (LIST) | BOOK |
-| Workshop: 2 glass, look at 3 cards of a deck and keep 1 | 1 | 0 | missing: cost: 2 glass (LIST) | BOOK |
-| New patron cards | 8 | 0 | missing | BOOK |
-| Patron: 2 points, keep a jewel without gold | 1 | 0 | missing | BOOK |
-| Patron: 1 point, win at 9 points in one colour | 1 | 0 | missing | BOOK |
-| Patron: 1 point, win at 9 crowns | 1 | 0 | missing | BOOK |
-| Patron: 1 point, a free workshop card | 1 | 0 | missing | BOOK |
-| Patron: 1 point, up to 4 tokens of one kind | 1 | 0 | missing | BOOK |
-| Patron: 1 point, 2 random tokens from the bag | 1 | 0 | missing | BOOK |
-| Patron: 1 point, take a gold | 1 | 0 | missing | BOOK |
-| Patron: 0 points, any 3 tokens except gold | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up step 2: jewel cards revealed | adds: also shuffle the 17 workshop cards into a deck above the others and reveal 3 in a row | missing |  |
-| Set-up step 3: 25 tokens all on the board | replaces: 29 tokens (with 4 glass) in the bag; fill the 25 spaces along the spiral; 4 random tokens stay in the bag | missing |  |
-| Set-up step 5: 4 patrons on show | replaces: shuffle all 12, show 4, the other 8 form a patron deck | missing |  |
-| Favour takes 1 gem or pearl | adds: may also take 1 glass | missing |  |
-| Take up to 3 gems or pearls in a line | adds: glass counts as a gem or pearl in the line | missing |  |
-| 3 of one colour gives the rival a Favour | adds: 3 glass tokens taken together also give the rival a Favour | missing |  |
-| Keep a jewel | exception: workshop cards are not jewels and can never be kept | missing |  |
-| Three mandatory actions | adds: a fourth: buy 1 of the 3 face-up workshop cards; pay its cost (always at least 1 glass), tokens to the bag, refill from the workshop deck | missing |  |
-| Gold stands for a gem or pearl | adds: gold also stands for glass | missing |  |
-| Rival power takes a gem or pearl | replaces: may take a glass instead | missing |  |
-| 10-token limit | adds: glass counts, unless a workshop card says otherwise | missing |  |
-| No card can be used again after buying | adds: each workshop card ability once per turn; several different cards in one turn are allowed | missing |  |
-| Price of a jewel or workshop card | adds: while buying, spend glass through your workshop cards for the discounts (1 glass = 2 off one fixed colour, up to 2 glass; 1 off any colour per glass, up to 2; 2 glass = 3 off one colour; 1 glass = 1 pearl off) | missing |  |
-| A Favour takes 1 token | exception: with that workshop card the first Favour of the turn takes 2 tokens; later ones 1 | missing |  |
-| End of turn: token limit, then win check | adds: end-of-turn workshop abilities come first, then the limit, then the win check | missing |  |
-| Another turn only from a jewel or patron | adds: at end of turn: 1 glass + return 1 Favour = another turn | missing |  |
-| Token from the rival only from a power | adds: at end of turn: 1 glass + return 1 Favour = take 1 gem, pearl or glass from the rival | missing |  |
-| Patrons only at 3 and 6 crowns | adds: at end of turn pay 1 glass + 1 per patron you own, take a face-up patron and refill its place from the deck | missing |  |
-| Patrons taken by crowns are not replaced | exception: stays so; only patrons bought through the workshop card are replaced | missing |  |
-| Token limit counts everything | exception: owner of the card ignores their own glass | missing |  |
-| Crowns come only from jewels | adds: one workshop card gives 2 crowns at once; can trigger a patron or a win | missing |  |
-| At most 3 kept jewels; keep 1 per action | exception: owner: up to 5 kept; the keep action may take 2 (1 gold), each from any level or deck | missing |  |
-| Keep only as an action and with gold | adds: at end of turn 2 glass: look at the top 3 of one deck, keep 1, other 2 to the bottom in any order; no gold taken; works with no gold on the board; not when already at the limit | missing |  |
-| "Take a token" power: 1 token of the card colour | replaces: owner takes 2 of that colour, or any 1 gem, pearl or glass | missing |  |
-| New patron: keep a card | adds: keep a card from any deck or level with no gold needed or taken; skip if at the limit | missing |  |
-| New patron: gold | adds: take 1 gold from the board if any; keep no card | missing |  |
-| Win: 10 points in one colour | exception: owner of that patron wins at 9 | missing |  |
-| Win: 10 crowns | exception: owner of that patron wins at 9 | missing |  |
-| New patron: workshop card | adds: take 1 face-up workshop card free (refill), or the top card of the deck free | missing |  |
-| New patron: 4 alike | adds: up to 4 board tokens all of one colour, or all glass, or all pearls; never gold | missing |  |
-| New patron: bag | adds: take up to 2 random tokens from the bag, gold included | missing |  |
-| New patron: any 3 | adds: take up to 3 board tokens of your choice except gold | missing |  |
-| Game end | adds: unchanged apart from the two patron win numbers | missing |  |
-| Workshop deck or patron deck runs out | adds: not stated | not public: book of this box and publisher page searched: no rule |  |
-| A workshop card bought this turn: usable at the end of the same turn? | adds: not stated | not public: book searched: not stated |  |
-| Combination with the alternate patron art | combination: no rule change | missing: art only, no rule; our patrons have their own art |  |
-
-
-## shipwreck-isle
-
-### The base game (2012, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Event cards with a book sign | 39 | 39 | in | PHOTO |
-| Event cards with an adventure sign | 34 | 34 | in | PHOTO |
-| Wreckage cards | 3 | 3 | in | PHOTO |
-| Adventure cards: build | 30 | 30 | in | LIST |
-| Adventure cards: gather | 30 | 30 | in | LIST |
-| Adventure cards: explore | 30 | 30 | in | LIST |
-| Mystery cards: treasures | 26 | 26 | in | LIST |
-| Mystery cards: traps | 13 | 13 | in | LIST |
-| Mystery cards: creatures | 13 | 13 | in | LIST |
-| Animal cards | 16 | 16 | in | PHOTO |
-| Starting item cards | 8 | 8 | in | PHOTO |
-| Invention cards: starting | 9 | 9 | in | PHOTO |
-| Invention cards: random | 17 | 17 | in | PHOTO |
-| Invention cards: own invention of a castaway | 4 | 4 | in | PHOTO |
-| Inventions printed on the six scenario sheets | 12 | 12 | in | PHOTO |
-| Island tiles, with the volcano side of one | 11 | 11 | in | PHOTO |
-| Island spaces on the board | 10 | 10 | in | BOOK |
-| Finds with a fixed effect | 18 | 18 | in | BOOK |
-| Finds whose effect the scenario gives | 4 | 4 | in | PHOTO |
-| Castaway sheets | 4 | 4 | in | PHOTO |
-| Friday and the dog | 2 | 2 | in | PHOTO |
-| Action dice | 9 | 9 | in | PHOTO |
-| Weather dice | 3 | 3 | in | PHOTO |
-| Scenarios (without the licensed one) | 6 | 6 | in | PHOTO |
-| Card for tidying the camp with four castaways | 1 | 1 | in | PHOTO |
-| Special wound marks: head, arm, belly, leg | 4 | 4 | in | BOOK |
-| Weather marks, one of each kind | 3 | 3 | in | BOOK |
-| Adventure marks, one for each job | 3 | 3 | in | BOOK |
-| Scenario sheet 7, a licensed film story | 1 | 0 | ours: Not built: the sheet belongs to a film licence. Its rules are known; a version with our own giant beast could be made if the owner wants it. | PHOTO |
-| Two portrait sides of each castaway sheet | 8 | 4 | ours: The two sides play the same. We show one portrait for each castaway. | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: 9 starting and 5 random inventions, own inventions beside their castaway |  | in | logic-test.js A7 |
-| Set-up: event deck, half of the rounds from each pile |  | in | logic-test.js A10 |
-| Set-up: 2 starting items of 8, two uses each |  | in | logic-test.js A9 |
-| Set-up: food crates on the right threat space |  | in | logic-test.js A11 |
-| Set-up: camp tile on the left end of the middle row, the other tiles in one pile |  | in | logic-test.js A5, PB43 |
-| Six phases in order; no event in the first round |  | in | logic-test.js B1 |
-| Event: icon first, then the effect, then the card goes to the threat row |  | in | logic-test.js B2, B3, B4 |
-| Event: a card pushed off the row strikes |  | in | logic-test.js B6 |
-| Event: adventure or mystery card from the deck: lower half, then draw again |  | in | logic-test.js B7 |
-| Event: what cannot be paid hurts everyone |  | in | logic-test.js PB11 |
-| Fights in the event phase hurt the first player only |  | in | logic-test.js B2 |
-| Morale: gain or lose determination, choice at the top |  | in | logic-test.js C1 to C7 |
-| Production of the camp tile, with +1 marks |  | in | logic-test.js D1, PB31 |
-| Production: shortcut, its source is used for the day |  | in | logic-test.js D5, PB32 |
-| Production halved: half of the total, our choice |  | in | logic-test.js PB30 |
-| Two pawns each, all must be used; helpers cannot lead |  | in | logic-test.js E1, E11 |
-| One pawn throws three dice, two are sure |  | in | logic-test.js E5, M1 |
-| Far places: 1 more pawn for each place crossed, no limit |  | in | logic-test.js E6, E7, E9 |
-| Things needed for a job must be there when planning |  | in | logic-test.js E13, E14 |
-| Items gained in a round work from the next |  | in | logic-test.js F5, F6, I15 |
-| Marks on an action space count for the first job of that kind |  | in | logic-test.js PB15 |
-| Marks that come during the work count from the next round |  | in | logic-test.js PB16 |
-| Slow and danger marks on a place, also on the camp |  | in | logic-test.js H8, PB44 |
-| One mark of each kind on a space |  | in | logic-test.js PB14 |
-| Order: threat, hunt, build, gather, explore, tidy, rest |  | in | logic-test.js F1 |
-| Who leads the job takes gain and harm |  | in | logic-test.js PB10 |
-| Threat jobs and wreckage with 1 or 2 pawns |  | in | logic-test.js G1 to G7 |
-| Hunt and combat, step by step |  | in | logic-test.js H1 to H7 |
-| Temporary weapon helpers, also against the animals die |  | in | logic-test.js PB29 |
-| Shelter, roof, palisade, weapon: cost by number of players |  | in | logic-test.js I1 to I9 |
-| Roof and palisade need a shelter, also when a card gives them |  | in | logic-test.js I4, PB13 |
-| Inventions: land, items, resources; an item lost loses its effect |  | in | logic-test.js I10 to I35, PB53 |
-| Gather: +1 marks, sack and basket |  | in | logic-test.js J1 to J6, I27, I28 |
-| Explore: land, animal, totem, finds in this order |  | in | logic-test.js K1 to K6, H9 |
-| Mystery cards: search until a wanted kind comes; stop after any card |  | in | logic-test.js PB3, PB4 |
-| Treasures arrive at the end of the actions; trapdoor |  | in | logic-test.js PB5, PB6 |
-| Night in the wild: own food, own finds, no weather, back at dawn |  | in | logic-test.js PB17, PB18, PB19 |
-| Tidy the camp; the choice with four castaways |  | in | logic-test.js L1, L2 |
-| Rest |  | in | logic-test.js L4 |
-| Weather: heating, clouds over the roof, animals, storm |  | in | logic-test.js N1 to N18 |
-| Night: eat, heal, move, shelter, food spoils, next first player |  | in | logic-test.js O1 to O18 |
-| Moving the camp: halves rounded up, natural shelter lost, marks move |  | in | logic-test.js O7, O8, O9, O10 |
-| What cannot be paid is wounds; whoever can pay must pay |  | in | logic-test.js P4, PB12, PB49 |
-| Discarding invention cards: we choose from the board, back into the deck |  | in | logic-test.js PB8, PB9 |
-| The castaways and their 16 skills |  | in | logic-test.js P5 to P16, PB55 |
-| One castaway for each strong treasure in a round |  | in | logic-test.js PB7, PB28 |
-| Two players: Friday joins; the soldier is only advised against |  | in | logic-test.js A14, A16 |
-| Friday: own pawn, no event or weather harm, 1 wound for an adventure, rerolls, mystery cards, rest |  | in | logic-test.js Q1 to Q9, PB20, PB21, PB22, PB23 |
-| Solo: Friday and the dog, morale +1 each morning, cost of two players, always first |  | in | logic-test.js A13, A17, C8, O17 |
-| Three and four players without helpers |  | in | logic-test.js A15 |
-| Easier and harder game by the book |  | in | logic-test.js A15 marooned, A15 hexed |
-| Variant: random wreckage card |  | in | logic-test.js PB57 |
-| Scenario 1: pile stage by stage, win on days 10 to 12 at once |  | in | logic-test.js V1 to V8, PB36, PB37 |
-| Scenario 2: fog, five crosses to the end of the round, totems |  | in | logic-test.js V9 to V20, V14 |
-| Scenario 3: rescue, storm on the book sign, four totems |  | in | logic-test.js V21 to V28, PB38 |
-| Scenario 4: lava, ash, shrines, new lands, boat |  | in | logic-test.js W1 to W23, PB39 |
-| Scenario 5: villages, fort, raids |  | in | logic-test.js Y1 to Y26, PB40 |
-| Scenario 6: nine inventions, children, bad crops, wasteland, reclaim |  | in | logic-test.js V29 to V40, V35, PB41, PB42 |
-| Points of the scenario sheets |  | in | logic-test.js PB58 |
-| Finds, items, skills and treasures can be used at almost any time, also to meet a sudden demand |  | in | logic-test.js PB60, P15, R4, R5 |
-| Jobs of one kind are done in the order we like |  | in | logic-test.js PB61 |
-| Saving 1 wood (carpenter) when planning or when the job is resolved |  | in | logic-test.js P5, PB62 |
-
-
-## stitchwise
-
-### The base game (2014, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Personal quilt boards, 9x9 | 2 | 2 | in: test R2 | BOOK |
-| Time board, 53 spaces after the start (two sides that differ only in looks) | 1 | 1 | in: test R5 | BOOK |
-| Regular patches in the ring | 33 | 33 | in: count: test R3; printed values have their own row | BOOK |
-| Printed shape, price, time and income of each of the 33 patches | 33 | 33 | part: two or three public lists agree on 32 or 33; one disagrees on the income of one strip of five; not checked against a box; test R65 checks ranges only | LIST |
-| Leather 1x1 patches | 5 | 5 | in: test R7 | BOOK |
-| Income marks on the time board | 9 | 9 | in: test R6 | LIST |
-| Leather spaces on the time board | 5 | 5 | in: test R7 | LIST |
-| Neutral marker | 1 | 1 | part: built and drawn; rule covered by R66, the piece itself has no test | BOOK |
-| Time tokens | 2 | 2 | part: built; drawing has no rules test | BOOK |
-| Seven-by-seven special tile | 1 | 1 | in: test R8, R53 | BOOK |
-| Starting buttons per player | 5 | 5 | in: test R1 | BOOK |
-| Button tokens of value 1 | 32 | 0 | ours: buttons are a number on screen, not tokens | BOOK |
-| Button tokens of value 5 | 12 | 0 | ours: buttons are a number on screen, not tokens | BOOK |
-| Button tokens of value 10 | 5 | 0 | ours: buttons are a number on screen, not tokens | BOOK |
-| Button tokens of value 20 | 1 | 0 | ours: buttons are a number on screen, not tokens | BOOK |
-| Player count | 2 | 2 | in: test R1, R2; vs computer or two people at one screen | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: each player has an empty board, a token at the start and 5 buttons |  | in | stitchwise/logic-test.js R1, R2, R5 |
-| Set-up: the 33 patches lie in a circle in random order |  | in | stitchwise/logic-test.js R3 |
-| Set-up: the marker stands between the smallest patch (two squares) and the next one clockwise |  | in | stitchwise/logic-test.js R4 |
-| Set-up: the five leather patches lie on their marked spaces, the special tile is set aside |  | in | stitchwise/logic-test.js R7, R8 |
-| Set-up: the person who last used a needle starts |  | ours: the app chooses the first player (random in quick play) | stitchwise/logic-test.js R9 |
-| The player whose token is furthest behind takes the turn, possibly several turns in a row |  | in | stitchwise/logic-test.js R10, R12 |
-| Both tokens on one space: the token on top moves first |  | in | stitchwise/logic-test.js R11 |
-| A turn is exactly one action: advance, or take and place a patch |  | in | stitchwise/logic-test.js R13 |
-| Advance: move to the space just ahead of the opponent, 1 button per space moved |  | in | stitchwise/logic-test.js R14, R15, R16, R18 |
-| Take a patch only from the three clockwise of the marker; too dear or unwanted means advance |  | in | stitchwise/logic-test.js R19, R26 |
-| The marker moves to the gap of the taken patch |  | in | stitchwise/logic-test.js R20, R31 |
-| Pay the price in buttons |  | in | stitchwise/logic-test.js R21, R22 |
-| Place the patch turned or mirrored any way, no overlap, wholly on the 9x9 board |  | in | stitchwise/logic-test.js R23, R24, R25 |
-| Move the token by the patch time; on the opponent space you go on top |  | in | stitchwise/logic-test.js R27, R28 |
-| A token stops on the last space; buttons only for spaces really moved |  | in | stitchwise/logic-test.js R17, R29 |
-| Passing or reaching an income mark pays one button per button icon on your board |  | in | stitchwise/logic-test.js R30, R32, R33, R34, R35, R36, R37 |
-| The first to pass a leather space takes that patch and places it at once; only the first gets it |  | in | stitchwise/logic-test.js R38, R39, R40, R41 |
-| A leather patch fills one empty square and is the only way to fill a single square |  | in | stitchwise/logic-test.js R42, R43, R44, R45 |
-| Leather patch won with a full board |  | ours: the rule book says nothing: we drop the patch | stitchwise/logic-test.js R46 |
-| The first to fill a 7x7 square takes the tile; only one tile exists |  | in | stitchwise/logic-test.js R47, R48, R49, R50, R51, R52 |
-| The game ends when both tokens reach the last space |  | in | stitchwise/logic-test.js R54, R55, R56, R57 |
-| Score: buttons, plus 7 for the tile, minus 2 per empty square; may be negative; high score wins |  | in | stitchwise/logic-test.js R53, R58, R59, R60, R61, R62, R63 |
-| Tie: the player who reached the last space first wins |  | in | stitchwise/logic-test.js R64 |
-
-### The button box (cosmetic promo) (2014, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Blue button tokens replacing the card ones | 50 | 0 | missing: looks only | LIST |
-| Black leather patches | 3 | 0 | missing: looks only | LIST |
-| Grey leather patches | 2 | 0 | missing: looks only | LIST |
-| Spool of thread | 1 | 0 | missing: looks only | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Components of the base game | replaces: swapped for nicer pieces; no rule changes | missing: use not stated beyond replacing tokens |  |
-
-### The small ribbon card (promo) (2017, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Five-by-five bonus card | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Special tile for the first 7x7 | adds: adds a second card: the first player to fill a 5x5 area takes it | missing |  |
-| Offer: three patches clockwise of the marker | exception: the card holder chooses from the first four, for the rest of the game | missing |  |
-| Cover rule for the 7x7 | adds: same for 5x5: squares filled outside the area do not matter | missing |  |
-| Score: the 7x7 tile gives 7 | exception: the 5x5 card gives no points | missing |  |
-| Who gets it | combination: first player only; 7x7 tile unchanged, one player can hold both | missing |  |
-
-### The paper rival (solo cards) (2018, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Solo opponent cards | 24 | 0 | missing | BOOK |
-| Plain deck (nothing on the backs) | 12 | 0 | missing | BOOK |
-| Planning deck (budget shown on the backs) | 12 | 0 | missing | BOOK |
-| Difficulty levels | 5 | 0 | missing: ours has its own easy, normal and hard computer players, a different thing | BOOK |
-| Choice filters on the cards | 4 | 0 | missing | BOOK |
-| Budget, filter order and income printed on each of the 24 cards | 24 | 0 | not public: searched the publisher rule books (English and German), rules summary sites and a web search for card data; only ranges found (income 0 to 5) | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Two players | replaces: one person plays against a card-driven opponent | missing |  |
-| Each player gets a board and 5 buttons | exception: the opponent gets no board and no starting buttons | missing |  |
-| Set-up | adds: pick one deck of 12, shuffle, discard 2 unseen | missing |  |
-| Set-up: difficulty | adds: a button marker goes 1, 9, 12, 15 or 18 spaces before the last space (levels 1 to 5) | missing |  |
-| Start player | replaces: the person always starts | missing |  |
-| Turn: buy a patch for its price | replaces: the opponent reveals a card; its number is a budget for this turn; it never pays real buttons | missing |  |
-| Turn: advance when you cannot or will not buy | exception: it advances only when it can afford none of the three; advancing gives it no per-space buttons; income marks still count | missing |  |
-| Turn: free choice | replaces: exactly one affordable patch: it takes it | missing |  |
-| Turn: free choice | replaces: several affordable: apply the three filters of the card top to bottom until one remains; skip a filter that would leave none | missing |  |
-| Filter: time | adds: keep patches whose time does not put it past your token | missing |  |
-| Filter: buttons | adds: keep the patches with the most button icons | missing |  |
-| Filter: size | adds: keep the patches with the most squares | missing |  |
-| Filter: distance | adds: keep the patch furthest from the marker | missing |  |
-| Turn: place the patch | replaces: it places nothing; it keeps two piles, with and without button icons; marker and token move as normal | missing |  |
-| Card after use | adds: discarded; turn order as in the base game | missing |  |
-| Income: one button per icon | replaces: on passing an income mark it takes the number in the bottom corner of the current card (0 to 5) | missing |  |
-| Empty deck | adds: shuffle the discards, including the two set-up cards, and again discard 2 unseen | missing |  |
-| 7x7 tile to the first full square | replaces: it takes the tile when its token reaches or passes the marker, unless you filled 7x7 first; then remove the marker | missing |  |
-| Its score: tile | replaces: all levels: 7 if it holds the tile | missing |  |
-| Its score: level 1 | replaces: nothing else | missing |  |
-| Its score: level 2 | replaces: plus 1 per button it holds | missing |  |
-| Its score: level 3 | replaces: plus 1 per button held and 1 per patch with icons | missing |  |
-| Its score: level 4 | replaces: plus 1 per button held and 1 per icon on its patches | missing |  |
-| Its score: level 5 | replaces: plus 1 per button held, 1 per patch with icons and 1 per icon | missing |  |
-| Win and tie | exception: you win with more points; tie as in the base game | missing |  |
-| Leather patches taken by the opponent |  | not public: the rule book text read (English, German) does not mention them |  |
-| With the five-by-five card | combination: the solo rules give it no board, so it cannot earn the card; nothing is published for the pair | not public: searched the card sheet and the solo rule book |  |
-
-
-## tidewake
-
-### The base game (2012, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Game board, 7x7 squares | 1 | 1 | part: size from public descriptions, not the rule book; which row and column lack a number is our choice; test: tidewake/game/rules-test.js 7x7 checks | LIST |
-| Wake tiles | 56 | 56 | in: test R1, R2 | BOOK |
-| Which pairings are doubled among the 56 | 21 | 21 | not public: searched rule summaries, fan tile lists and math posts; our own spread | LIST |
-| Leviathan tiles | 10 | 10 | in: test R4 | BOOK |
-| Arrows, order numbers and gold marks on the leviathan tiles | 10 | 10 | not public: searched the rule text, retailer and fan pages; our own layouts | BOOK |
-| Ships | 8 | 8 | part: 8 built; no test names the ship count, only seats 2 to 8 (R5, R6) | BOOK |
-| Dice (column die, row die) | 2 | 2 | in: test R7 | BOOK |
-| Player count, most seats | 8 | 8 | in: test R5, R6 | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: shuffle wake tiles, each player holds 3 face down |  | in | tidewake/logic-test.js R5 |
-| Set-up: 6 leviathans for 2 to 4 players, 5 for 5 or 6, 4 for 7 or 8 |  | in | tidewake/logic-test.js R6 |
-| Set-up: each leviathan goes on the rolled square, reroll if taken, random facing |  | in | tidewake/logic-test.js R7, R8 |
-| Set-up: all ships go on edge start marks in turn order before any tile |  | in | tidewake/logic-test.js R10, R11 |
-| Oldest player first, then clockwise |  | ours: the app picks the first seat | tidewake/logic-test.js R9 |
-| Turn order: roll, leviathans maybe move, place a tile, sail, draw to 3 |  | in | tidewake/logic-test.js R12 |
-| Leviathans move only on a total of 6, 7 or 8 |  | in | tidewake/logic-test.js R13 |
-| Place a tile in any of 4 turns on the square ahead; it stays |  | in | tidewake/logic-test.js R3, R14 |
-| Ships sail to the open end, also other ships whose wake was extended; no collisions |  | in | tidewake/logic-test.js R15, R16, R17, R18 |
-| Draw to 3; an empty pile gives nothing |  | in | tidewake/logic-test.js R19, R20 |
-| No self-loss to the edge, a loop, a leviathan or a shared direction unless forced |  | in | tidewake/logic-test.js R22, R23, R24, R25, R26 |
-| Two ships forced onto one wake the same way |  | ours: the book only forbids it; we sink both | tidewake/logic-test.js R27 |
-| Head-on wakes send both ships back off the board |  | in | tidewake/logic-test.js R28 |
-| Out ships take no more turns |  | in | tidewake/logic-test.js R21 |
-| Sinking others: swap hand tiles for theirs, rest to the pile bottom |  | in | tidewake/logic-test.js R29, R31, R32 |
-| Order of leviathan moves by corner number, gold mark breaks ties |  | in | tidewake/logic-test.js R33 |
-| One die per leviathan picks a step or a quarter turn |  | in | tidewake/logic-test.js R34, R35 |
-| A 6 keeps it still and adds a new leviathan |  | in | tidewake/logic-test.js R36, R46 |
-| Off the board means out of the game |  | in | tidewake/logic-test.js R37 |
-| Entering a wake tile removes the tile to the pile bottom and sinks its ships |  | in | tidewake/logic-test.js R38, R45 |
-| Entering another leviathan removes the one standing there |  | in | tidewake/logic-test.js R39 |
-| Landing ahead of the active ship sinks it; others sink only when their turn starts |  | in | tidewake/logic-test.js R40, R41, R89 |
-| Second ship on the same side of one tile, same facing, is spared |  | part: only the square ahead counts in ours; no test |  |
-| A blocked start may move to another free mark on that edge |  | in | tidewake/logic-test.js R42 |
-| Fewer than 3 leviathans: next player places up to 3 and rolls no movement |  | in | tidewake/logic-test.js R43 |
-| Last ship wins; all out at once share the win; no points |  | in | tidewake/logic-test.js R30, R48, R49, R50 |
-| Variant without leviathans |  | in | tidewake/logic-test.js R47 |
-| Two players use the normal rules |  | in | tidewake/logic-test.js R84 |
-| Solo: two-player set-up, survive all 10 leviathans |  | in | tidewake/logic-test.js R80 |
-| Easy solo: destroyed tiles discarded, survive all wake tiles |  | part: our 4 starting leviathans and 24-turn goal; the source gives neither | tidewake/logic-test.js R81, tidewake/game/rules-test.js |
-| Teams: place ahead of your own or a mate ship; last team wins; mates do not show tiles |  | part: we allow only 4, 6 or 8 players; published team sizes not found | tidewake/logic-test.js R82, R83 |
-
-### Deepwater Perils (2013, off by default (one switch per piece)): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Rift gate tile | 1 | 1 | in: test R51 | BOOK |
-| Rogue wave tile (in the leviathan pile) | 1 | 1 | in: test R59 | BOOK |
-| Rogue wave marker tile for the board edge | 1 | 0 | missing: wave drawn as one piece; no edge marker | BOOK |
-| Maelstrom tile | 1 | 1 | in: test R68 | BOOK |
-| Deck cannon tiles | 5 | 5 | in: test R74; one shop page says 4, the rule book says 5 | BOOK |
-| Arrows on the wave and maelstrom tiles | 2 | 2 | not public: picture only in the rule book; our own layouts | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Base set-up | adds: each of the pieces is optional and may be used alone | in | tidewake/logic-test.js R1, R51, R59, R68, R74 |
-| Wake deck | adds: the gate is shuffled in | in | tidewake/logic-test.js R51 |
-| Turn: place a wake tile | exception: the gate may be played instead, on the square ahead, replacing nothing | in | tidewake/logic-test.js R52 |
-| Elimination | exception: the holder may play the gate to escape, also out of turn; holds 2 tiles until own turn ends | part: square for an out-of-turn gate is our choice (free neighbour); the book says wake-tile placement | tidewake/logic-test.js R57 |
-| Ships on the gate square | adds: move one at a time in play order, active player last, then leviathans | in | tidewake/logic-test.js R55 |
-| Where a ship lands | adds: two dice give the square, as when placing a leviathan | part: ours rerolls a square with a leviathan or the gate, or an empty one if you hold no tile | tidewake/logic-test.js R53 |
-| Landing on an empty square | adds: the player places a tile from hand, picks wake and direction, sails to its end | in | tidewake/logic-test.js R53 |
-| Landing on a tile | adds: pick wake and direction, sail to its end | in | tidewake/logic-test.js R54 |
-| Shared wake, same direction | exception: not allowed on arrival either; opposite direction is fine | part: no test |  |
-| Sailing into the gate later | adds: carried through instead of being lost | part: ours stops after two passes in one move, our guard against a loop | tidewake/logic-test.js R56 |
-| Leviathans entering the gate | exception: the active player rolls a new square; the gate stays all game | in | tidewake/logic-test.js R58 |
-| Leviathan pile | adds: the wave tile is shuffled in; may appear at set-up | in | tidewake/logic-test.js R59 |
-| Placing the wave | adds: placed like a leviathan, spun at random; arrow 2 shows travel direction; does not count toward the minimum of 3 | in | tidewake/logic-test.js R60 |
-| Wave row | adds: its square and all squares left and right of its facing | in | tidewake/logic-test.js R61 |
-| Strength | adds: 2 when placed, 3 in the second and third rounds on the board, 4 from the fourth on | in | tidewake/logic-test.js R62 |
-| Active ship in the row | adds: roll one die, at least the strength, or the ship capsizes; also at strength 2 when the wave appears on it | part: no roll when the wave appears on the active ship | tidewake/logic-test.js R63 |
-| Ship pushed into or through the row by another tile | adds: rolls at once | in | tidewake/logic-test.js R64 |
-| Wave movement | adds: one square once per round, before the placing player takes their next turn | in | tidewake/logic-test.js R65 |
-| Wave against tiles | adds: passes over tiles, leviathans and pieces; only ships are hurt; ships may end on its square | in | tidewake/logic-test.js R66 |
-| Wave leaving the board | exception: both wave tiles leave the game, not back to the pile | in | tidewake/logic-test.js R67 |
-| Leviathan pile | adds: the maelstrom is shuffled in, placed like a leviathan, not counted toward 3 | in | tidewake/logic-test.js R68, R44 |
-| Calm roll (no 6, 7 or 8) | adds: the maelstrom moves one square by one die | in | tidewake/logic-test.js R69 |
-| Maelstrom die | adds: faces 1 to 4 are directions, 5 and 6 keep it still | in | tidewake/logic-test.js R70 |
-| Maelstrom entering a square | replaces: tile and ships leave the game (not recycled), leviathan removed | in | tidewake/logic-test.js R71 |
-| Leviathan entering the maelstrom | exception: removed from the board | in | tidewake/logic-test.js R73 |
-| Maelstrom off the board | adds: out of the game | in | tidewake/logic-test.js R72 |
-| Wake deck | adds: 5 cannons are shuffled in | in | tidewake/logic-test.js R74 |
-| Drawing | exception: a drawn cannon may be kept, or shown, discarded from the game and replaced | in | tidewake/logic-test.js R75 |
-| Hand of 3 | exception: at most 2 cannons | in | tidewake/logic-test.js R76 |
-| Turn: place a wake tile | exception: a cannon may instead destroy a leviathan next to your wake | part: ours reads this as next to the ship current tile or the square ahead | tidewake/logic-test.js R77 |
-| Leviathan would sink a ship | exception: its owner may fire a cannon at any time, also out of turn; holds 2 tiles until own turn ends | in | tidewake/logic-test.js R78 |
-| Used cannon and leviathan | replaces: cannon leaves the game; leviathan goes to the bottom of its pile and counts against the minimum of 3 | in | tidewake/logic-test.js R77, R79 |
-| Gate with maelstrom or wave on one square | combination: all may share it; the gate still works, ships leave before meeting them; only ships and leviathans use the gate | part: wrong for the maelstrom: ours throws it through the gate like a leviathan; no test |  |
-| Wave and maelstrom | combination: neither counts toward the minimum of 3 leviathans | in | tidewake/logic-test.js R44 |
-| Cannon against wave or maelstrom | combination: cannons hit leviathans only | part: built; no test |  |
-| Cannon and gate both in hand | combination: either may save a ship | part: no test |  |
-| Solo with cannons and gate | combination: a published solo variant adds both | part: switches can be on in solo; no preset, no test; details not public |  |
-
-
-## twin-thrones
-
-### The base game (2015, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Age I brown cards (raw goods) | 6 | 6 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I grey cards (made goods) | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I blue cards (civic) | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I green cards (learning) | 4 | 4 | part: points, symbols, two coin costs tested (R115); goods costs of the other two have no test | LIST |
-| Age I yellow cards (trade) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age I red cards (war) | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II brown cards | 3 | 3 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II grey cards | 2 | 2 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II blue cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II green cards: cost, points, symbol, link | 4 | 4 | in | LIST |
-| Age II yellow cards | 4 | 4 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age II red cards | 5 | 5 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Age III blue cards | 6 | 6 | part: 3 costs tested (R124); 3 blue costs have no test | LIST |
-| Age III green cards: cost, points, symbol | 4 | 4 | in | LIST |
-| Age III yellow cards: coin effect and points | 5 | 5 | part: coin effects tested (R45-49); only 2 of 5 costs tested (R122) | LIST |
-| Age III red cards | 5 | 5 | part: 4 costs tested (R123); one has no test | LIST |
-| Guild cards: coin and point effect | 7 | 7 | in | BOOK |
-| Guild cards: build cost | 7 | 7 | part: numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group | LIST |
-| Wonder cards: effect | 12 | 12 | in | BOOK |
-| Wonder cards: build cost | 12 | 12 | part: all 12 match the published list (compared 22 Dec); 6 have no cost assert (archive, barrow, riddle, orchard, merchant road, titan by resources) | LIST |
-| Progress tokens: effects | 10 | 10 | in | BOOK |
-| Military loot tokens (two of 2 coins, two of 5) | 4 | 4 | in | BOOK |
-| Conflict pawn | 1 | 1 | in | BOOK |
-| War board: 19 spaces, scoring zones, token places | 1 | 1 | in | BOOK |
-| Coins (14 of value 1, 10 of 3, 7 of 6 = 31) | 31 | 0 | ours: shown as a number per city, no limited supply of pieces | BOOK |
-| Score pad | 1 | 1 | in | BOOK |
-| Card backs: Age I, II, III and a separate guild back | 4 | 3 | part: guild cards use the Age III back, so a face-down guild cannot be told apart on the table; in the published game it can | BOOK |
-| Rule book | 1 | 1 | part: in-game rules page; no test compares it with the rules | BOOK |
-| Help sheet (symbols and the three layouts) | 1 | 1 | part: card list and rules page; no test | BOOK |
-| Player count: exactly 2 | 2 | 2 | in | BOOK |
-| Play modes: against computer, two on one device, watch | 0 | 3 | ours: the box has only two-player; computer levels are our own | BOOK |
-| Journey (ten stops with own rule changes) and ten practice lessons | 0 | 2 | ours: our own content, not in any box; tests journey-rules-test.js, lessons-test.js | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Board between the players, pawn on the middle space |  | in | logic-test.js R44 |
-| 4 loot tokens laid on their places |  | in | logic-test.js R44 R55 |
-| 10 progress tokens shuffled: 5 face up, rest back in the box |  | in | logic-test.js R43 |
-| Each player takes 7 coins |  | in | logic-test.js R1 |
-| A first player is chosen |  | in: ours is random | logic-test.js R14 R15 |
-| 12 wonders shuffled; 4 shown; first takes 1, second 2, first the last; then 4 more, second player first |  | in | logic-test.js R2 R3 R4 R5 R16 |
-| First game: fixed set of 4 wonders each instead of the draft |  | ours: our first game uses a different fixed split (first.js): mine sky-tomb, stone-riddle, moon-grove, terraced-orchard; published has lighthouse and statue instead of riddle and orchard |  |
-| 3 cards of each Age returned to the box unseen |  | in | logic-test.js R8 |
-| 3 of 7 guilds drawn into the Age III deck |  | in | logic-test.js R9 |
-| Each Age lays 20 cards in its own structure, some face up, some face down |  | in | logic-test.js R10 R11 R12 R13 |
-| Only a card that nothing covers may be taken |  | in | logic-test.js R17 R18 |
-| Newly uncovered face-down cards are turned after the turn |  | in | logic-test.js R19 |
-| On a turn: build the card, discard it for coins, or use it for a wonder |  | in | logic-test.js R20 R24 R26 |
-| Free cards cost nothing; coin costs go to the bank |  | in | logic-test.js R20 R21 R36 R37 |
-| Resources are not used up; own production counts every turn |  | in | logic-test.js R29 |
-| Missing resource costs 2 + the number the rival makes on brown and grey cards; no limit on how many are bought |  | in | logic-test.js R30 R36 |
-| Yellow and wonder production do not raise the price |  | in | logic-test.js R31 |
-| Depot and customs cards fix a price at 1 |  | in | logic-test.js R32 R33 |
-| A card or wonder with a choice gives one unit a turn |  | in | logic-test.js R34 R35 |
-| Linked card: owning the symbol makes it free |  | in | logic-test.js R27 R28 R121 |
-| Discard: 2 coins + 1 per own yellow card |  | in | logic-test.js R23 |
-| The discard pile may be looked through at any time |  | missing: only visible inside the rebuild picker |  |
-| Wonder: pay the wonder cost, the card goes face down under it and has no effect |  | in | logic-test.js R24 |
-| Only 7 wonders in the game; the eighth goes back to the box |  | in | logic-test.js R25 |
-| Extra turn starts after uncovered cards are turned |  | in | logic-test.js R92 |
-| Extra turn earned on the last card of an Age is lost |  | in | logic-test.js R93 |
-| An Age ends when all 20 cards are gone |  | in | logic-test.js R93 R106 |
-| Weaker military chooses who starts; pawn in the middle: who played last |  | in | logic-test.js R103 R104 R105 R106 |
-| Each shield moves the pawn 1 space towards the rival |  | in | logic-test.js R50 R51 |
-| Entering a zone: apply its token once, then it leaves the game |  | in | logic-test.js R52 R53 R55 R56 R57 |
-| Loot takes all coins if the loser has too few |  | in | logic-test.js R54 |
-| Pawn on the rival capital wins at once |  | in | logic-test.js R58 |
-| A pair of equal symbols: take one face-up progress token |  | in | logic-test.js R62 R63 R64 R65 |
-| 6 different symbols of 7 wins at once (the law token counts) |  | in | logic-test.js R66 R67 R68 R69 |
-| Game ends at once on a supremacy, else after Age III |  | in | logic-test.js R107 R112 |
-| Score: war zone 0/2/5/10, cards, wonders, progress, 1 per 3 coins |  | in | logic-test.js R61 R108 R109 |
-| Tie: most blue-card points; still tied: shared |  | in | logic-test.js R110 R111 |
-| Rival coin loss by wonder and loot goes to the bank |  | in | logic-test.js R90 R52 |
-| Trade-cost discounts do not change that the open-trade token gives the money actually paid |  | in | logic-test.js R38 R39 |
-| War token: only red cards built afterwards, not wonders |  | in | logic-test.js R59 R60 |
-| Play-again token does not stack on a wonder that already has it |  | part: engine has one again flag; no test for the double case | logic-test.js R76 |
-| Destroyed cards go to the discard pile |  | in | logic-test.js R87 |
-| Cards returned to the box in set-up are not part of the discard pile |  | part: engine keeps them outside the discard list; no test |  |
-| Rebuild wonder: any card in the discard pile, built free |  | in | logic-test.js R83 R84 |
-| Library wonder: 3 of the boxed tokens, one is played, two go back |  | in | logic-test.js R82 |
-| Guild coins once when built; points at the end; the city with most may differ between the two |  | part: no test for the two moments picking different cities | logic-test.js R94 R100 R101 |
-| Fleet guild: one single city for brown and grey together |  | in | logic-test.js R95 |
-| Coin effects of yellow cards count only when built |  | part: engine pays in gainCard only; no test that nothing is paid later |  |
-
-### The far-row wonder (small gift card) (2015, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Wonder card, 2 points | 1 | 0 | missing | FORUM |
-| Its build cost | 1 | 0 | not public: searched retailer pages, fan database listings, publisher site results: not found | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 12 wonders in the draft pool | adds: 13th wonder joins the pool | missing |  |
-| Only uncovered cards can be taken | exception: When built: take one card from the row farthest from being free, even if covered, and build it free | missing: sources disagree whether that is the top or the bottom row |  |
-
-### The set-aside wonder (small gift card) (2016, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Wonder card, 5 points | 1 | 0 | missing | BOOK |
-| Its build cost | 1 | 0 | not public: the one-page leaflet shows none; searched publisher downloads and fan listings | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 12 wonders in the pool | adds: One more wonder joins the pool | missing |  |
-| Cards left out in set-up never return | exception: Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free | missing |  |
-| Scoring | adds: 5 points | missing |  |
-
-### The High Gods (2016, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Upper board with 6 god places, two prices each | 1 | 0 | missing | BOOK |
-| God cards in 5 families of 3 | 15 | 0 | missing | BOOK |
-| Open Door card | 1 | 0 | missing | BOOK |
-| Great shrine cards (purple) | 5 | 0 | missing | BOOK |
-| Wonder cards (Refuge, Playhouse) | 2 | 0 | missing | BOOK |
-| Family marks (2 per family) | 10 | 0 | missing | BOOK |
-| Gift tokens worth 2, 3 and 4 coins off | 3 | 0 | missing | LIST |
-| Copy mark | 1 | 0 | missing | BOOK |
-| Barrier pawn | 1 | 0 | missing | BOOK |
-| Progress tokens (Inner Rite, Siege Craft, Shortcut Craft) | 3 | 0 | missing | BOOK |
-| Score pad | 1 | 0 | missing | BOOK |
-| Rule book | 1 | 0 | missing | BOOK |
-| Help card | 1 | 0 | missing | BOOK |
-| God learning: the Archivist: on reveal, 2 unused progress tokens are put on it; on activation take one, the other returns to the box | 1 | 0 | missing | BOOK |
-| God learning: the Star Lady: gives the law symbol | 1 | 0 | missing | BOOK |
-| God learning: the Copyist: put the copy mark on a rival green card; counts as that symbol for you | 1 | 0 | missing | BOOK |
-| God trade: the Hoard Keeper: 7 bank coins on the card, safe from loss, spendable; each left is 1 point | 1 | 0 | missing | BOOK |
-| God trade: the Taker: take a rival brown or grey card into your city | 1 | 0 | missing | BOOK |
-| God trade: the Gold Giver: 12 coins | 1 | 0 | missing | BOOK |
-| God civic: the Fair One: 9 points | 1 | 0 | missing | BOOK |
-| God civic: the Finder: look through the discard pile, build one card free | 1 | 0 | missing | BOOK |
-| God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it | 1 | 0 | missing | BOOK |
-| God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again | 1 | 0 | missing | BOOK |
-| God works: the Mender: build one of your wonders free using a card from the discard pile | 1 | 0 | missing | BOOK |
-| God works: the Claimant: take a rival unbuilt wonder | 1 | 0 | missing | BOOK |
-| God war: the Spear: 2 shields | 1 | 0 | missing | BOOK |
-| God war: the Sentinel: place the barrier pawn on any space; the conflict pawn stops on entering it, then the barrier is gone | 1 | 0 | missing | BOOK |
-| God war: the Sapper: discard one loot token unused, then apply and discard another (either side) | 1 | 0 | missing | BOOK |
-| Great shrine costs (5 cards) | 5 | 0 | missing | LIST |
-| Card backs: 5 god families | 5 | 0 | missing | BOOK |
-| Great shrine back (same style as guild back) | 1 | 0 | missing | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: Upper board placed; 5 family decks shuffled; open door, gift tokens, copy mark, barrier set aside | missing |  |
-| Age I structure | adds: 5 of 10 family marks, random, on 5 face-down places (2 in row 2: 1st and 3rd; 3 in row 4: 1st, 3rd, 5th), then shown; other 5 boxed | missing |  |
-| Turning a face-down card | adds: If it holds a mark or gift, you take the token first | missing |  |
-| Taking a family mark | adds: Draw 2 gods of that family, place one face down on any empty god place, put the other back on top of its deck | missing |  |
-| Age II set-up | adds: Open door goes face up on the empty place; all gods are shown; 3 gift tokens on row 2 of the structure (1st, 3rd, 5th) then shown | missing |  |
-| Three actions on a turn | adds: Fourth from Age II: activate a god; no card is taken from the structure | missing |  |
-| God price | adds: Places cost you 3,4,5,6,7,8 from your end; the rival pays the mirror (8..3). Pay in coins and/or gift tokens; gift tokens are used once, no change given | missing |  |
-| Open door price and effect | adds: Twice its place; show the top god of all 5 decks, activate one free, put the others back face down | missing |  |
-| Activating with no possible effect | adds: Allowed | missing |  |
-| Age III deck: 17 cards + 3 guilds | replaces: All guilds boxed; 17 cards + 3 of 5 great shrines, unseen | missing |  |
-| Guild coins and points | replaces: No guilds; great shrines score 5 / 12 / 21 points for 1 / 2 / 3 built | missing |  |
-| Free by link | adds: A family mark you hold builds the great shrine of that family free; the mark is kept | missing |  |
-| 12 wonders, 10 progress tokens | adds: 14 wonders and 13 tokens in the pools | missing |  |
-| Refuge wonder | adds: god prices 2 coins lower for you; extra turn | missing |  |
-| Playhouse wonder | adds: see all gods of one family deck, activate one free, stack the rest in any order; 2 points | missing |  |
-| Inner Rite token | adds: 2 points per family mark and gift token you still hold | missing |  |
-| Siege Craft token | adds: rival loses 1 coin per space you push the pawn forward | missing |  |
-| Shortcut Craft token | exception: build any card that shows a link symbol in its cost for 1 coin; does not count as a link (no city-planning coins) | missing |  |
-| Only 7 wonders | exception: Still 7 in all, also after a claim or unmaking; a player may own more than 4; the boxed 8th never returns | missing |  |
-| Open Door or Playhouse shows the Archivist but it is not chosen | exception: its 2 tokens go back to the box | missing |  |
-| Science pairs | adds: Copied and star symbols count like any symbol, also for pairs | missing |  |
-| Score | adds: God points added; score pad line | missing |  |
-| Loot token effect | exception: Sapper may pick a token on your own side so the rival loses coins | missing |  |
-| Barrier | adds: may also be put on your own capital space | missing |  |
-
-### Two picture variants of wonders (small gift cards) (2019, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| First alternate picture, same as the 9-point tomb wonder | 1 | 0 | missing: year not confirmed | FORUM |
-| Second alternate picture, same as the library wonder | 1 | 0 | missing: year not confirmed | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| A wonder card | replaces: Only the picture differs; use in place of or beside the copied wonder | missing: whether both may be in one game: not public |  |
-
-### Playing alone (free print-at-home set) (2020, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Leader cards | 5 | 0 | missing | FORUM |
-| Decision cards | 12 | 0 | missing | FORUM |
-| Leaflet | 1 | 0 | missing | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 2 players | replaces: 1 player against a paper leader | missing |  |
-| Coins at start | replaces: you 7, leader 0 | missing |  |
-| Wonder draft | replaces: 3 drawn: you 2, leader 1; twice. Leader wonders count as already built; only shields, coins, coin loss and token effects apply | missing |  |
-| First player | replaces: Leader opens Age I and chooses to start later Ages when it may | missing |  |
-| Rival turn | replaces: Draw a decision card: it names a direction and up to 3 card colours; leader takes the first match, else the first free card from that side, and builds it free | missing |  |
-| Guild colour | exception: skipped outside Age III | missing |  |
-| Extra turns | adds: a symbol on the decision card matching the leader gives another turn | missing |  |
-| Progress | adds: each leader starts with 1 or 2 fixed tokens; a symbol pair gives another | missing |  |
-| Scoring | adds: as normal; one leader adds 5 points if the game reaches the end of Age III | missing |  |
-
-### The Assembly (2020, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Assembly board with 6 halls | 1 | 0 | missing | BOOK |
-| Influence pieces, 12 per player | 24 | 0 | missing | BOOK |
-| Speaker cards (2 left, 3 middle, 2 right) | 7 | 0 | missing | LIST |
-| Plotter cards | 6 | 0 | missing | BOOK |
-| Wonder cards (Plot House, Council Isle) | 2 | 0 | missing | BOOK |
-| Plot cards | 16 | 0 | missing | BOOK |
-| Edict tokens | 16 | 0 | missing | BOOK |
-| Progress tokens (Open Purse, Wide Net) | 2 | 0 | missing | BOOK |
-| Loot tokens with hall actions | 4 | 0 | missing | BOOK |
-| Score pad | 1 | 0 | missing | BOOK |
-| Help card | 1 | 0 | missing | BOOK |
-| Rule book | 1 | 0 | missing | BOOK |
-| Speaker/plotter card back | 1 | 0 | missing | BOOK |
-| Plot card back with preparation space | 1 | 0 | missing | BOOK |
-| Plot 1 claim a plan: take a rival unbuilt wonder; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 2 squeeze: take half the rival coins, rounded up; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 3 seize a civic work: rival blue card to the discard; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 4 seize a market: rival yellow card to the discard; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 5 silence: lock away any progress token (board, rival or box) for the game | 1 | 0 | missing | LIST |
-| Plot 6 sudden rising: 2 shields | 1 | 0 | missing | LIST |
-| Plot 7 back door: take a building from the far end of the structure and build it free; no speaker or plotter cards | 1 | 0 | missing | LIST |
-| Plot 8 raid the box: choose from the cards left out so far (3 / 6 / 9 by Age) and build one free | 1 | 0 | missing | LIST |
-| Plot 9 manoeuvre: place 1 piece, remove 1 rival piece, move 1 piece | 1 | 0 | missing | LIST |
-| Plot 10 spies: look at all boxed progress tokens, take one | 1 | 0 | missing | LIST |
-| Plot 11 upheaval: discard 1 free card of the structure, then may do it again; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 12 skim: gain coins equal to your pieces in the halls; rival loses coins equal to theirs | 1 | 0 | missing | LIST |
-| Plot 13 foreclose: take a rival brown or grey card into your city | 1 | 0 | missing | LIST |
-| Plot 14 forced swap: take a rival blue or green card, give one of yours of the same colour; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 15 inside hand: move an edict under the edict of another hall; move 1 piece | 1 | 0 | missing | LIST |
-| Plot 16 wreck: a rival built wonder goes back to the box; its points and production are lost, coins and shields already received stay | 1 | 0 | missing | LIST |
-| Edicts: each time anyone builds a blue / green / yellow / red card, holder gets 1/2/3 coins by Age | 4 | 0 | missing | LIST |
-| Edicts: one cost symbol ignored for yellow / red / green cards | 3 | 0 | missing | LIST |
-| Edict: wonders 1 resource less | 1 | 0 | missing | BOOK |
-| Edict: coins by Age whenever anyone builds a wonder | 1 | 0 | missing | BOOK |
-| Edicts: bought brown / grey goods 1 coin cheaper, never below 1 | 2 | 0 | missing | LIST |
-| Edict: +2 blue cards when counting hall actions | 1 | 0 | missing | BOOK |
-| Edict: 1 shield while held | 1 | 0 | missing | BOOK |
-| Edict: discarding pays 2 more | 1 | 0 | missing | BOOK |
-| Edict: you may use the rival links | 1 | 0 | missing | BOOK |
-| Edict: recruiting a plotter gives another turn | 1 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up | adds: Assembly board under the war board; 16 plot cards shuffled; 12 pieces each | missing |  |
-| Age decks of 20 | replaces: 13 speakers and plotters shuffled; 5 added to Age I, 5 to II, 3 to III (25, 25, 23) | missing |  |
-| Structures of 20 | replaces: Age I rows 3,4,5,6,7; Age II 7,6,5,4,3; Age III 2,3,4,5,4,3,2; rows alternate, first face up | missing |  |
-| Edicts | adds: 6 of 16, one per hall, halls 1,3,5 face up, 2,4,6 face down until a piece enters; rest boxed unseen | missing |  |
-| Loot tokens make the rival lose 2 or 5 coins | replaces: No coin loss. First zone token: you place 1 piece. Second zone token: remove 1 rival piece, then may move 1 of yours | missing |  |
-| Recruit | adds: Cost in coins = number of speaker and plotter cards you already have; it can also be discarded or used for a wonder | missing |  |
-| Speaker | adds: 1 / 2 / 3 actions with 0-1 / 2-3 / 4+ blue cards; each action: place a piece in a hall of the printed section, or move one to a neighbouring hall (the one just placed, or twice the same, allowed) | missing |  |
-| Plotter | adds: Either place 1 piece in any hall, or draw 2 plots, keep 1 face down, put the other on top or bottom | missing |  |
-| No pieces left | adds: placing is no longer possible | missing |  |
-| Card actions | adds: Fourth use of a card: slide it face down under a plot to prepare it; free; any card | missing |  |
-| Start of turn | adds: May reveal one prepared plot (one per turn) and then takes the normal turn | missing |  |
-| Hall control | adds: More pieces than the rival: one goes to the control spot and you hold the edict; tie: nobody | missing |  |
-| War edict lost | exception: lose the shield, pawn 1 back; taken over by the rival: 2 back | missing |  |
-| Victory | adds: Holding all 6 halls wins at once | missing |  |
-| Score | adds: Held halls score 1,2,3,3,2,1 points | missing |  |
-| Ties | exception: most blue-card points, then shared | missing |  |
-| 12 wonders, 10 tokens | adds: 14 wonders, 12 tokens in the pools | missing |  |
-| Plot House wonder | adds: on choosing: draw 2 plots as a plotter does; on building: may trigger an unprepared plot, 6 coins, extra turn | missing |  |
-| Council Isle wonder | adds: on choosing: place 1 piece; on building: place 1 and move 1; 3 points | missing |  |
-| Open Purse token | adds: all speakers and plotters recruited free | missing |  |
-| Wide Net token | adds: when a plotter draws plots, keep both | missing |  |
-| Edict moved by a plot | exception: one hall has none (still scores), another has two | missing |  |
-| May the rebuild-from-discard effect take a speaker or plotter | exception: not stated in the leaflet | not public: publisher FAQ page not read |  |
-| With The High Gods: turn order | combination: trigger a plot (optional), then take a card OR activate a god | missing |  |
-| With The High Gods: Age III deck | combination: 17 cards + 3 great shrines + 3 speakers/plotters = 23 | missing |  |
-| With The High Gods: family marks in Age I of the large structure | combination: row 2: places 2 and 4; row 4: places 1, 3 and 6 | missing |  |
-| With The High Gods: gift tokens in Age II of the large structure | combination: row 2: places 1, 3 and 6 | missing |  |
-| With The High Gods: war tokens and the Sapper god | combination: the token applied by the Sapper gives its hall action to the activator | missing |  |
-| With The High Gods: pools | combination: 16 wonders, 15 progress tokens | missing |  |
-
-### One extra plot (small gift card, needs The Assembly) (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Plot card: repeat a plot already revealed, yours or the rival’s | 1 | 0 | missing: exact wording not public; searched publisher shop, fan database and retailer listings | FORUM |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 16 plot cards | adds: 17th card joins the plot deck | missing |  |
-
-
-## wildmark
-
-### The base game (2021, always): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Keystone tiles (one land, one animal) | 25 | 25 | in | LIST |
-| Tiles with two lands | 60 | 60 | in | LIST |
-| Starting triads | 5 | 5 | in | BOOK |
-| Animals: 20 each of bear, elk, salmon, hawk, fox | 100 | 100 | in | BOOK |
-| Acorns | 25 | 25 | in | BOOK |
-| Scoring cards A to D, four per animal | 20 | 20 | in | BOOK, PHOTO |
-| Family card (one card for all animals) | 1 | 1 | in | BOOK |
-| Middle card (one card for all animals) | 1 | 1 | in | BOOK, PHOTO |
-| Scenarios | 15 | 15 | in | BOOK |
-| Season goals of the normal game | 25 | 0 | missing | BOOK |
-| Rule limits | 10 | 0 | missing | BOOK |
-| Trail: steps to walk (15 + 25 + 10) | 50 | 0 | missing | BOOK |
-| Trail: names on the way | 6 | 0 | missing | BOOK |
-| Trails to fill in, one per player | 5 | 1 | ours: one trail per device: a device has one owner | BOOK |
-| Score sheet | 1 | 1 | in | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| Set-up: 20 tiles per player and 3 more; solo as for two |  | in | logic-test.js R9 |
-| Set-up: one of four cards drawn per animal, the A cards for a first game |  | in | gate-a-test.js |
-| Set-up: one starting triad each |  | in | logic-test.js R8 |
-| Set-up: four tiles open, each with an animal |  | in | logic-test.js R10 |
-| First player: whoever saw one of the animals last, or by lot |  | ours: you begin; the computer players sit after you |  |
-| Four alike are swept away at once, again and again |  | in | logic-test.js R50-R51 |
-| Three alike may be swept once per turn |  | in | logic-test.js R44-R49 |
-| Swept animals go back to the bag only after the new ones are drawn |  | in | logic-test.js R38 |
-| Take a tile and its animal |  | in | logic-test.js R13-R14 |
-| Acorn: any tile with any animal |  | in | logic-test.js R35-R36 |
-| Acorn: sweep any number of animals |  | in | logic-test.js R37 |
-| No limit on acorns in a turn |  | in | logic-test.js R118 |
-| Tile and animal may be laid in any order |  | in | logic-test.js R15-R18 |
-| A tile touches one of your tiles, never lies on one, never moves |  | in | logic-test.js R15-R17 |
-| Lands need not match |  | in | logic-test.js R19-R20 |
-| An animal goes on an empty tile that shows it, or back to the bag |  | in | logic-test.js R21-R25 |
-| An animal on a keystone brings an acorn |  | in | logic-test.js R26-R29 |
-| Only the empty places of the market are filled |  | in | logic-test.js R31 |
-| Everybody has 20 turns |  | in | logic-test.js R52-R53 |
-| Bears: groups may not touch, exact size |  | in | logic-test.js R65-R67, R105-R107 |
-| Elk: each in one group, best reading counts |  | in | logic-test.js R68-R72, R108-R110 |
-| Salmon: runs, each touching at most two |  | in | logic-test.js R73-R76, R111-R113 |
-| Hawks: sight is stopped only by a hawk |  | in | gate-a-test.js |
-| Foxes: what is beside them |  | in | logic-test.js R79-R81, R116-R117 |
-| Lands: largest joined group, one point per tile |  | in | logic-test.js R82-R90 |
-| Bonus for two: 2, tied 1 each |  | in | logic-test.js R92-R95 |
-| Bonus for three and four: 3 and 1, ties 2 or 1 each, tied second nothing |  | in | logic-test.js R96-R101 |
-| Bonus solo: 2 for a group of 7 or more |  | in | logic-test.js R102-R103 |
-| Acorns: one point each |  | in | logic-test.js R43 |
-| Tie: most acorns, then shared |  | in | logic-test.js R57-R58 |
-| Solo: the far pair leaves the game, the rest slides |  | in | logic-test.js R59-R64 |
-| Solo: a word for the score from 60 to 110 |  | missing |  |
-| Family and Middle game: one card for all; the bonus may be left out |  | in | gate-a-test.js |
-| Scenario: all goals met, alone or with rivals, no win needed |  | in | gate-a-test.js |
-| Goals: the winner of a game with rivals ticks at most one |  | missing |  |
-| Limit: one per game, the winner ticks it |  | missing |  |
-| Limit 1: one edge must match |  | missing |  |
-| Limit 2: no matching edges, lands do not score |  | missing |  |
-| Limit 3: groups of exactly three score three |  | missing |  |
-| Limit 4: groups need five |  | missing |  |
-| Limit 5: three pairs in the market |  | missing |  |
-| Limit 6: two sets of cards, each picks |  | missing |  |
-| Limit 7: two random tiles instead of the triad |  | missing |  |
-| Limit 8: acorn powers cost two |  | missing |  |
-| Limit 9: not on the tile just laid |  | missing |  |
-| Limit 10: one secret card each, open once an acorn is spent |  | missing |  |
-| Every tick is one step on the trail |  | missing |  |
-
-### Rare Visitors (small card pack) (2021, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Card P: salmon, hawk, fox | 3 | 0 | missing | PHOTO |
-| Card P: bear, elk | 2 | 0 | not public: only the first line of each table can be seen; searched shops, publisher, databases, reviews | PHOTO |
-| Rule sheet | 1 | 0 | not public: only its front is pictured | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| One of four cards is drawn per animal | adds: one more card for salmon, hawk and fox joins the draw | missing |  |
-| Salmon score by the length of the run | replaces: a run of 3+ scores the groups of other animals beside it: 1, 3, 5 | missing |  |
-| Hawks score by number or sight | replaces: free spaces beside all hawks, each counted once | missing |  |
-| Foxes score what is beside them | replaces: a single, a pair and a triple of one kind: 1, 2, 2 | missing: players ask whether the last number is a misprint; we use the printed one |  |
-
-### Two Strangers (two cards) (2022, not built): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Card for the bear, card for the hawk | 2 | 0 | not public: the idea is described, the points are nowhere: publisher, shops, databases searched | LIST |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| One of four cards is drawn per animal | adds: one more card for bear and hawk | not public: no points known |  |
-
-### Waymarks (the big box) (2023, off by default): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Tiles | 45 | 0 | missing: number, keystones and splits as published; no public list; counts and split fit the book and the pictures; about 30 of the animals on them are ours | BOOK, PHOTO |
-| of these keystones | 15 | 0 | missing | BOOK |
-| Starting triads | 5 | 0 | missing | BOOK |
-| Animals, 7 of each | 35 | 0 | missing | BOOK |
-| Acorns | 15 | 0 | missing | BOOK |
-| Scoring cards E, F, G | 15 | 0 | missing | BOOK, PHOTO |
-| Waymark pieces, 6 per land | 30 | 0 | missing | BOOK |
-| Waymark cards, 12 per land | 60 | 0 | missing: 56 seen or fixed by the book, 4 follow from the pattern of the others | BOOK, PHOTO |
-| Scenarios | 20 | 0 | missing | BOOK |
-| Season goals with waymarks | 20 | 0 | missing | BOOK |
-| Trail: steps to walk | 40 | 0 | missing | BOOK |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| One to four players | replaces: one to six; 103 and 123 tiles | missing |  |
-| A keystone has one land | exception: some show three lands; still one animal and an acorn | missing |  |
-| A tile has two halves | exception: also 4 edges to 2, or three lands of 2 edges | missing |  |
-| One of four cards per animal | adds: E, F and G join the draw | missing |  |
-| Card bear E | adds: lone bears at the edge, 3 each | missing |  |
-| Card bear F | adds: groups of 3+ that meet all other animals, 12 | missing |  |
-| Card bear G | adds: pairs with forest: 5 12 20 29 | missing |  |
-| Card elk E | adds: half rings of three: 10 21 33 | missing |  |
-| Card elk F | adds: triangle 13, minus 1 per neighbour | missing |  |
-| Card elk G | adds: shapes with meadow: 3 6 10 14 | missing |  |
-| Card salmon E | adds: zig-zag: 2 5 9 13 17 21 | missing |  |
-| Card salmon F | adds: run 1 3 7 10 13 17 22 and 1 per bear | missing |  |
-| Card salmon G | adds: run 2 4 7 10 14 and 1 per salmon on river | missing |  |
-| Card hawk E | adds: pairs that see only each other, 7 | missing |  |
-| Card hawk F | adds: hawks that see a fox: 2 5 8 10 15 18 25 | missing |  |
-| Card hawk G | adds: pairs over three lands: 7 14 22 30 | missing |  |
-| Card fox E | adds: six around it 4, four or five 2 | missing |  |
-| Card fox G | adds: lands at its edges, 1 each | missing |  |
-| Card fox F | adds: exactly two kinds around it: 4 | missing: the card says 4, the text of the book 3 |  |
-| Set-up of the stack | adds: one more tile per player | missing |  |
-| Set-up of the valley | adds: an extra keystone each, last player picks first | missing |  |
-| Set-up of the table | adds: per land as many cards and pieces as players, solo two cards | missing |  |
-| Laying a tile | adds: a group of 5+ lets you put that waymark on this tile and take a card, one per land | missing |  |
-| Any fitting tile takes an animal | exception: not one with a waymark | missing |  |
-| A keystone brings an acorn | exception: not for a waymark | missing |  |
-| End scoring | adds: points of the waymark cards | missing |  |
-| Largest group of a land and its bonus | exception: cards I and J make it bigger, also for the bonus | missing |  |
-| 20 turns each | replaces: quick rules: 15 turns and five own pairs between the turns | missing |  |
-| What an acorn does | adds: swaps two animals of your own row | missing |  |
-| Scenarios 11 to 20: a card taken is gone | exception: two players may take the same one | missing |  |
-| Goals: one tick for the winner | replaces: with waymarks everybody who reaches a goal may tick one, solo too | missing |  |
-
-### Far Waymarks (small card pack) (2024, off by default, needs Waymarks): not started
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Waymark cards P1 | 5 | 0 | missing: the meadow card is half hidden in every picture | PHOTO |
-| Waymark cards P2, P3 | 10 | 0 | missing: text seen for forest, taken over for the other lands | PHOTO |
-
-| Rule | Change by this box | State | Test |
-|---|---|---|---|
-| 12 waymark cards per land | adds: up to 3 more join each pile | missing: 14 of 15 built |  |
+| nebula-aces | The base game | 11 of 14 | 32 of 46 | 14 | 1 | 0 | 2 | incomplete |
+| nebula-aces | Wave 1 | 0 of 13 | 0 of 3 | 15 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 2 | 0 of 16 | 0 of 7 | 22 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Wave 3 | 0 of 18 | 0 of 3 | 20 | 0 | 0 | 1 | incomplete |
+| nebula-aces | Armada aces pack | 0 of 7 | 0 of 1 | 0 | 0 | 7 | 1 | not started |
+| nebula-aces | Large ship: transport | 0 of 14 | 0 of 14 | 0 | 0 | 27 | 1 | not started |
+| nebula-aces | Large ship: frigate | 0 of 13 | 0 of 4 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 4 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Compact aces pack | 0 of 10 | 0 of 2 | 0 | 0 | 11 | 1 | not started |
+| nebula-aces | Wave 5 | 0 of 12 | 0 of 2 | 0 | 0 | 13 | 1 | not started |
+| nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
+| nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
+| nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
+| nebula-aces | Second core set | 0 of 11 | 0 of 5 | 0 | 0 | 15 | 1 | not started |
+| nebula-aces | Wave 8 | 0 of 25 | 0 of 4 | 0 | 0 | 28 | 1 | not started |
+| nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
+| nebula-aces | Armada veterans pack | 0 of 8 | 0 of 2 | 0 | 0 | 9 | 1 | not started |
+| nebula-aces | Wave 9 | 0 of 18 | 0 of 2 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Compact heroes pack | 0 of 12 | 0 of 3 | 0 | 0 | 14 | 1 | not started |
+| nebula-aces | Wave 10 | 0 of 17 | 0 of 5 | 0 | 0 | 21 | 1 | not started |
+| nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
+| nebula-aces | Wave 11 | 0 of 16 | 0 of 3 | 0 | 0 | 18 | 1 | not started |
+| nebula-aces | Outlaw aces pack | 0 of 9 | 0 of 2 | 0 | 0 | 10 | 1 | not started |
+| nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
+| nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Combinations of expansions | 0 of 0 | 0 of 8 | 2 | 0 | 6 | 0 | incomplete |

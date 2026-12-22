@@ -8,8 +8,9 @@ fonts = '/* Cinzel and Alegreya Sans: SIL Open Font License 1.1 (shell/fonts/OFL
 SRC = {'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js')}
 for f in ('scn.js', 'data.js', 'engine.js', 'ai.js', 'art.js', 'ui.js', 'tutor.js', 'people.js', 'place.js', 'backdrops.js', 'story.js'): SRC[f] = os.path.join(S, f)
 for f in ('gx-story.js', 'gx-journey.js', 'gx-campaign.js'): SRC[f] = os.path.join(SP, 'shell', f)   # the journey: shared kits, campaign.json (stops), journey-story.json (words)
+SRC['gx-rules.js'] = os.path.join(SP, 'shell', 'gx-rules.js'); SRC['rules.js'] = os.path.join(S, 'rules.js')
 SRC['campaign-data.js'] = None
-h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + rd(os.path.join(SP, 'shell', 'gx-journey.css')) + rd(os.path.join(SP, 'shell', 'gx-story.css')))
+h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + rd(os.path.join(SP, 'shell', 'gx-journey.css')) + rd(os.path.join(SP, 'shell', 'gx-story.css')) + rd(os.path.join(SP, 'shell', 'gx-rules.css')))
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f

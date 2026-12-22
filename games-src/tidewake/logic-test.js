@@ -289,23 +289,60 @@ S('K. Table-only rules (cannot be checked headless; kept for the record)');
 R('base','The oldest player goes first (the app lets the host or the dice choose the first seat instead).',null);
 R('base','Tiles in hand are kept hidden from the other players (the app shows each player only their own hand).',null);
 R('base','Teams: teammates may not show each other their tiles (a table courtesy; the app hides hands).',null);
-R('exp-wave','The blue Rogue Wave marker tile sits on the board edge to show where the wave is heading (the app draws the wave directly).',null);
+R('exp-wave','The blue Rogue Wave marker tile sits on the board edge the wave is heading for and shows its strength (drawn by the chart).',null);
 
 S('L. Turn timing (found in the W498 playthrough)');
 R('base','A ship blocked by a leviathan at the start of its turn rolls first: if the leviathans move it away, the ship survives and plays.',()=>{
   mk(3);rig({cur:0,tiles:[{x:4,y:3,id:1}],ships:[{x:2,y:0,e:0},{x:4,y:4,e:1,on:[4,3]},{x:5,y:3,e:2}],mons:[{id:0,x:4,y:4},...FILL],fill:false});
   startTurn(1,[3,4,2,RDIE[7],RDIE[8],RDIE[9]]);eq(pos(mon(0)),[5,4],'the leviathan swam east');eq(ship(1).alive,true,'not sunk');eq([X.G.cur,X.G.step],[1,'act'],'its turn goes on')});
 
+S('M. Published edge cases of the expansion and the table');
+const EXA=(o)=>mk(3,Object.assign({exp:{rift:1,wave:1,maelstrom:1,cannon:1}},o||{}));
+R('exp-wave','A wave that is placed on the row of the active ship makes it roll at once, at strength 2.',()=>{
+  const go=die=>{EXA();rig({fill:false,tiles:[{x:2,y:1,id:1}],ships:[{x:2,y:2,e:0,on:[2,1]}],mdeck:[10]});DQ=[3,2,die];step('spawn');return ship(0).alive};
+  eq(go(1),false,'a 1 capsizes');eq(go(2),true,'a 2 is enough')});
+R('exp-wave',"A ship that another player's tile carries through the wave's row rolls, even when it ends outside it.",()=>{
+  EXA();rig({fill:false,tiles:[{x:2,y:1,id:36}],ships:[{x:2,y:0,e:0},{x:2,y:0,e:1},{x:5,y:4,e:2}],hands:[[1,5,6]],wave:{x:5,y:0,r:0,owner:2}});DQ=[1];place(1,0);
+  eq(ship(1).alive,false,'passed through row 1 and rolled a 1');eq(ship(0).alive,true,'the active ship ends outside the row: no roll')});
+R('exp-mael','The Maelstrom shares the Rift Gate square: it is not thrown through, and a ship reaching the square is carried off before it meets the whirlpool.',()=>{
+  EXA();rig({fill:false,gates:[{x:3,y:2}],mons:[{id:11,x:2,y:2}]});DQ=[1];step('mael');eq(pos(mon(11)),[3,2]);eq(X.G.gates,[{x:3,y:2}],'the gate stays');
+  eq(X.checkInvariants().filter(v=>/gate$/.test(v)),[]);
+  X.G.bd[2*6+4]=[1,0];const r=E.follow(X.G,4,2,2);eq([r.st,r.x,r.y],['gate',3,2])});
+R('exp-wave','The Rogue Wave may rise on the Rift Gate square and the gate keeps working under it.',()=>{
+  EXA();rig({fill:false,gates:[{x:2,y:3}],mdeck:[10]});DQ=[3,4];step('spawn');eq([X.G.wave.x,X.G.wave.y],[2,3]);X.G.bd[3*6+3]=[1,0];eq(E.follow(X.G,3,3,2).st,'gate')});
+R('exp-gate','A ship carried by the gate may not take a wake that another ship rides in the same direction; the opposite direction is free.',()=>{
+  EXA();rig({fill:false,tiles:[{x:2,y:2,id:1}],ships:[{x:2,y:0,e:0},{x:2,y:1,e:5},{x:5,y:4,e:2}]});   // a straight tile: the northward ride ends where junk 2 waits
+  X.G.ships[0].x=X.G.ships[0].y=X.G.ships[0].e=null;X.G.ships[0].tp={x:2,y:2};DQ=[3,3];X.G.hands[0]=[5];step('gateShip',{seat:0});
+  eq(X.G.q.kind,'gateWake');const ends=X.G.q.opts.map(o=>{const r=E.follow(X.G,2,2,o.d.p);return [r.x,r.y,r.e].join()});eq(ends.includes('2,1,5'),false,'taken in that direction');
+  ok(ends.includes('2,3,0')||ends.includes('2,3,1'),'the other direction stays open',ends)});
+R('exp-cannon','Cannons only hit leviathans: never the Rogue Wave or the Maelstrom.',()=>{
+  EXA();rig({fill:false,tiles:[{x:2,y:1,id:1}],ships:[{x:2,y:2,e:0,on:[2,1]}],mons:[{id:11,x:3,y:2}],wave:{x:1,y:2,r:1,owner:2},hands:[[57,1,5]]});
+  eq(X.validMoves(0).filter(m=>m.a==='cannon'),[]);step('doom',{seat:0,cause:{k:'wave'},near:[2,1]});eq(X.G.q,null);eq(ship(0).alive,false,'no cannon against the wave')});
+R('exp-cannon','Holding a Deck Cannon and the Rift Gate, either one may save the ship.',()=>{
+  for(const re of [/Cannon/,/Rift Gate/]){EXA();rig({fill:false,ships:[{x:2,y:0,e:0},{x:5,y:2,e:2},{x:5,y:3,e:2}],mons:[{id:0,x:2,y:0}],hands:[[57,56,1]]});
+    step('doom',{seat:0,cause:{k:'mon',id:0},near:[2,0]});eq(X.G.q.opts.filter(o=>/Cannon|Rift Gate/.test(o.l)).length,2);ansBy(o=>re.test(o.l));
+    if(X.G.q&&X.G.q.kind==='gateSq')ans(0);eq(ship(0).alive,true,String(re))}});
+R('exp-gate','An escape gate played out of turn is laid like a current: on the free square at the bow.',()=>{
+  EXA();rig({fill:false,ships:[{x:2,y:0,e:0},{x:3,y:3,e:0},{x:5,y:3,e:2}],hands:[[1,5,6],[56,11,12]]});
+  step('doom',{seat:1,cause:{k:'wave'},near:[3,3]});ansBy(o=>/Rift Gate/.test(o.l));eq(X.G.q.opts.map(o=>[o.d.x,o.d.y]),[[3,3]])});
+R('variant','Solo can be played with the Deck Cannons and the Rift Gate.',()=>{
+  const G=mk(1,{variant:'solo',exp:{rift:1,cannon:1,wave:0,maelstrom:0}});const c=[].concat(G.deck,...G.hands,G.limbo!=null?[G.limbo]:[]);eq(c.filter(x=>x>=56).length,6);eq(X.checkInvariants(),[])});
+R('base','A leviathan arriving at two bows on the same side of one tile sinks only the active ship; the second may still get away.',()=>{
+  mk(3);rig({fill:false,tiles:[{x:2,y:1,id:1}],ships:[{x:2,y:2,e:0,on:[2,1]},{x:2,y:2,e:1,on:[2,1]},{x:5,y:3,e:2}],mons:[{id:0,x:3,y:2},...FILL]});
+  step('monAct',{id:0,die:4});eq(pos(mon(0)),[2,2]);step('blockCheck');eq(ship(0).alive,false);eq(ship(1).alive,true,'spared until its own turn')});
+R('base','The box holds 8 ships, one for each of up to 8 players.',()=>{const G=mk(8);eq(G.ships.length,8);eq(new Set(G.seats.map(x=>x.nm)).size,8)});
+
 if(process.argv.includes('--md')){
   const out=['# Tidewake rules checklist','','One numbered entry per rule of the original rulebook and its expansion, in our own words and names (current = wake tile, leviathan = monster, Rift Gate, Rogue Wave, Maelstrom, Deck Cannon). Every entry marked TEST has exactly one assertion in `logic-test.js` with the same number (`node logic-test.js`). Written from the rulebook text recorded in `rules-notes.md` and a web search; items the sources disagree on are listed at the end.','',
    'Source tags: base = base game, exp-gate / exp-wave / exp-mael / exp-cannon = the expansion pieces, variant = official variants.',''];
   let sec='';for(const r of RULES){if(r.sec!==sec){sec=r.sec;out.push('','## '+sec,'')}out.push(`${r.n}. **[${r.src}]** ${r.text} — ${r.fn?'TEST R'+r.n:'TABLE-ONLY, no test'}`)}
   out.push('','## Rules the sources do not settle (our decisions; not scored as failures)','',
-   '- Board size: sources say 6x6, 7x7 or 8x8; the dice only reach 1-6. We keep 6x6 (planner decision, see `game/RULES-AUDIT.md` 2). Consequence: "last available square" and "play every tile" endings are not reachable in practice.',
+   '- Board: 7x7, as published descriptions give it (game/rules-test.js checks it). The tests above set up positions on a 6x6 board because these rules do not depend on the size. Which column and row carry no number is our choice.',
    '- Which leviathan has which arrows and corner numbers, and the exact 21 repeated wake tiles: not published in the text found; our own layouts (`src/data.js`).',
    '- What happens when two ships are forced onto one wake in one direction: sources only forbid placing it; we eliminate both.',
-   '- Easy solo: the sources give no start count or turn goal; the engine starts with 4 leviathans and adds a 24-turn win because a 6x6 board cannot hold all 56 tiles.',
-   '- Leviathan beside a waiting ship: the rulebook text gives an exception for a second ship on the same side of the same tile facing the same way; the engine kills only the active ship whose front square is entered (see `game/RULES-AUDIT.md` 6). Not testable from the sources, so not scored.',
+   '- Easy solo: the sources give no start count or turn goal; the engine starts with 4 leviathans and adds a 24-turn win.',
+   '- Teams: published team sizes not found; we allow 4, 6 or 8 players.',
+   '- A ship carried by the gate that holds no current: empty squares are rolled again.',
    '- Maelstrom arrows (which die face goes where) and Rogue Wave tile arrows: our own layout.','');
   fs.writeFileSync(__dirname+'/RULES-CHECKLIST.md',out.join('\n'));console.log('wrote RULES-CHECKLIST.md with',RULES.length,'rules');process.exit(0)}
 

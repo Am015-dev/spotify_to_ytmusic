@@ -77,7 +77,7 @@ const SCEN={
   goal(){const g=G.sc.goals.filter(has).length;return `Home: shelter ${hasShelter()?'✓':'✗'}, roof ${G.camp.roof}, palisade ${G.camp.pal}, weapon ${G.weapon} (each 1+) · inventions ${g}/${G.sc.goals.length} · children ${G.sc.kids}`},
   book(){G.prod.half=1;lg('Bad crops: production is halved this round.','bad')},
   totem(pos,ctx){const t=tileAt(pos);const other=G.map.some(m=>m.id!==pos&&tileAt(m.id)&&tileAt(m.id).terr===t.terr);if(!other){G.map[pos].waste=1;lg(`Wasteland: this ${t.terr} is barren and counts as unexplored.`,'bad')}},
-  roundStart(){if([7,9,11].includes(G.round)){G.sc.kids++;lg(` A child is born! (${G.sc.kids} now, each needs 1 food a night)`,'big')}},
+  roundStart(){if([7,9,11].includes(G.round)){G.sc.kids++;lg(` A child comes to us! (${G.sc.kids} now, each needs 1 food a night)`,'big')}},
   specials:{reclaim:{n:'Reclaim the land (remove a black marker)',dice:null,need:2,why(){return blackMarkers().length?null:'no black markers on the island'},win(ctx){push({f:'fn',k:'reclaimPick'})}}},
   nightKids(){if(!G.sc.kids)return;const have=G.res.food+G.res.pfood;if(have<G.sc.kids){G.over={win:false,why:'A child went hungry.'};lg('There is not enough food for the children. The settlement fails.','bad');fx('lose');return}pay('food',G.sc.kids,[],true);lg(`The children eat (${G.sc.kids} food).`)},
   check(){if(hasShelter()&&G.camp.roof>=1&&G.camp.pal>=1&&G.weapon>=1&&G.sc.goals.every(k=>G.inv.built[k]))win('Snug house, strong walls, every tool you need: the settlers are home.')},
@@ -178,7 +178,21 @@ FN.reclaim=fr=>{const b=fr.b;if(b.w)delete G.map[b.p].waste;else delete G.map[b.
 
 // ---------- story campaign: chapter twists and checkpoint goals (only when a chapter is played; normal games never set G.cmp) ----------
 // cmp = {id, goal:{type,value,text}, twist:{id,param}|null}. Twists change the starting position only; a day's rules never change.
-function campSetup(cmp){G.cmp={id:cmp.id,goal:cmp.goal||null,twist:cmp.twist||null};const t=cmp.twist;if(!t)return;
+// a story stop may start with things already in camp (cmp.start); normal games have no start, so nothing here runs for them
+function campStart(s){
+  if(s.chest){const n=G.items.length,rest=G.items.filter(i=>!s.chest.includes(i.k));G.items=s.chest.map(k=>({k,uses:2})).concat(rest).slice(0,n)}
+  if(s.food)G.res.food+=s.food;
+  if(s.wood)G.res.wood+=s.wood;
+  if(s.fur)G.res.fur+=s.fur;
+  if(s.shelter)G.camp.shelter=true;
+  if(s.roof!=null)G.camp.roof=Math.max(G.camp.roof,s.roof);
+  if(s.pal!=null)G.camp.pal=Math.max(G.camp.pal,s.pal);
+  if(s.weapon!=null)G.weapon=Math.max(G.weapon,s.weapon);
+  for(const k of s.built||[]){G.inv.built[k]=1;G.inv.board=G.inv.board.filter(x=>x!==k)}
+  if(s.tools)for(const k of (G.sc.goals||[]).slice(0,s.tools))G.inv.built[k]=1;   // Settlers: some of the nine are already made
+  if(s.morale!=null)G.morale=s.morale;
+  if(s.wxFrom!=null){const w=wxTab(),keep={};if(s.wxFrom>0)for(const r in w)if(+r>=s.wxFrom)keep[r]=w[r].slice();G.wxT=keep;G.wxFrom=s.wxFrom}}
+function campSetup(cmp){G.cmp={id:cmp.id,goal:cmp.goal||null,twist:cmp.twist||null,start:cmp.start,level:cmp.level,easy:cmp.easy};if(cmp.start)campStart(cmp.start);const t=cmp.twist;if(!t)return;
   if(t.id==='early-threat'){const k=G.ev.deck.shift();if(k)G.ev.threat[0]=k}
   else if(t.id==='low-morale')G.morale=Math.max(-3,-(t.param||1));
   else if(t.id==='ada-adrift'&&G.scen==='stranded')G.sc.ada=t.param||0}
@@ -189,6 +203,16 @@ function campParts(){const v=G.cmp&&G.cmp.goal&&G.cmp.goal.type==='custom'&&G.cm
   if(v.explored)o.push(['new places',G.stats.explored-1,v.explored-1]);
   if(v.temple)o.push(['temple searched',G.sc.templeDone?1:0,true]);
   if(v.crosses)o.push(['crosses',(G.sc.crosses||[]).length,v.crosses]);
+  if(v.fire)o.push(['fire',has('fire')?1:0,true]);
+  if(v.pile)o.push(['wood on the pile',G.sc.pile||0,v.pile]);
+  if(v.shrines)o.push(['shrines',(G.sc.shrines||[]).length,v.shrines]);
+  if(v.burnt)o.push(['villages burnt',G.sc.burnt||0,v.burnt]);
+  if(v.rescued)o.push(['Ada fetched',G.sc.rescued?1:0,true]);
+  if(v.food)o.push(['food left',food(),v.food]);
+  if(v.wood)o.push(['wood left',G.res.wood,v.wood]);
+  if(v.roof)o.push(['roof',G.camp.roof,v.roof]);
+  if(v.raft)o.push(['raft',has('jraft')?1:0,true]);
+  if(v.tools)o.push(['tools',Object.keys(G.inv.built).length,v.tools]);
   return o}
 function campMet(){const v=G.cmp.goal.value;const ok=[];
   if(v.surviveDays)ok.push(G.round>=v.surviveDays&&!G.chars.some(c=>c.dead&&!c.npc));
@@ -196,9 +220,19 @@ function campMet(){const v=G.cmp.goal.value;const ok=[];
   if(v.explored)ok.push(G.stats.explored>=v.explored);
   if(v.temple)ok.push(!!G.sc.templeDone);
   if(v.crosses)ok.push((G.sc.crosses||[]).length>=v.crosses);
+  if(v.fire)ok.push(has('fire'));
+  if(v.pile)ok.push((G.sc.pile||0)>=v.pile);
+  if(v.shrines)ok.push((G.sc.shrines||[]).length>=v.shrines);
+  if(v.burnt)ok.push((G.sc.burnt||0)>=v.burnt);
+  if(v.rescued)ok.push(!!G.sc.rescued);
+  if(v.food)ok.push(food()>=v.food);
+  if(v.wood)ok.push(G.res.wood>=v.wood);
+  if(v.roof)ok.push(G.camp.roof>=v.roof);
+  if(v.raft)ok.push(has('jraft'));
+  if(v.tools)ok.push(Object.keys(G.inv.built).length>=v.tools);
   return ok.length>0&&ok.every(Boolean)}
 // end of a day: a met checkpoint wins the chapter; a missed deadline loses it. true when the game is over.
 function campCheck(){const g=G.cmp.goal;if(!g||g.type!=='custom'||!g.value)return false;
-  if(campMet()){G.over={win:true,why:'Chapter goal reached: '+g.text.replace(/\.$/,'')+'.'};lg(' '+G.over.why,'big');fx('win');return true}
-  const by=g.value.byDay||g.value.surviveDays;if(by&&G.round>=by){G.over={win:false,why:'Day '+by+' ended before the chapter goal: '+g.text.replace(/\.$/,'')+'.'};lg(G.over.why,'bad');fx('lose');return true}
+  if(campMet()){G.over={win:true,why:'Goal reached: '+g.text.replace(/\.$/,'')+'.'};lg(' '+G.over.why,'big');fx('win');return true}
+  const by=g.value.byDay||g.value.surviveDays;if(by&&G.round>=by){G.over={win:false,why:'Day '+by+' ended before the goal: '+g.text.replace(/\.$/,'')+'.'};lg(G.over.why,'bad');fx('lose');return true}
   return false}

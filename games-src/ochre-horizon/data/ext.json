@@ -1,0 +1,1158 @@
+{
+ "x4": {
+  "cards": [
+   {
+    "id": "h01",
+    "x": "x4",
+    "name": "Blueprint Copy Shop",
+    "type": "auto",
+    "cost": 7,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "room|papers@0,1.3|stall@34,.6",
+    "text": "Draw 1 card. Worth 1 point."
+   },
+   {
+    "id": "h02",
+    "x": "x4",
+    "name": "Brick Press Yard",
+    "type": "auto",
+    "cost": 10,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "dusk|crates@-6,1.1|kiln@34,.7",
+    "text": "+1 steel production. Worth 1 point."
+   },
+   {
+    "id": "h03",
+    "x": "x4",
+    "name": "Quiet Side Radio Town",
+    "type": "auto",
+    "cost": 12,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     }
+    ],
+    "req": {
+     "tags": {
+      "earth": 2
+     }
+    },
+    "pic": "space|moon@0,2.2,-8|dish@-10,.7,26;domes@24,.6,26",
+    "text": "+4 credit production."
+   },
+   {
+    "id": "h04",
+    "x": "x4",
+    "name": "Old Bones Expedition",
+    "type": "event",
+    "cost": 9,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ],
+    "req": {
+     "oxy": {
+      "max": 4
+     }
+    },
+    "vp": 1,
+    "pic": "dusk|canyon@0,1|drill@-20,.6;lens@28,.7",
+    "text": "Draw 2 cards. Worth 1 point."
+   },
+   {
+    "id": "h05",
+    "x": "x4",
+    "name": "Any Desk Institute",
+    "type": "auto",
+    "cost": 4,
+    "tags": [
+     "wild"
+    ],
+    "play": [],
+    "pic": "day|hall@0,1.1|flags@0,1,18",
+    "text": "No effect of its own."
+   },
+   {
+    "id": "h06",
+    "x": "x4",
+    "name": "Ember Rim Burrow",
+    "type": "auto",
+    "cost": 15,
+    "tags": [
+     "building",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "volcanicAny"
+     }
+    ],
+    "pic": "night|volcano@-12,1.2|domes@28,.7",
+    "text": "-1 energy production. +2 credit production. Place a city on a volcano, even beside other cities."
+   },
+   {
+    "id": "h07",
+    "x": "x4",
+    "name": "Nitrogen Crumbs",
+    "type": "active",
+    "cost": 2,
+    "tags": [
+     "microbe"
+    ],
+    "play": [],
+    "req": {
+     "temp": {
+      "max": -20
+     }
+    },
+    "res": "microbe",
+    "effect": [
+     {
+      "e": "pays",
+      "tag": "plant",
+      "n": 2
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "pic": "ice|cells@-8,1.1|sprout@32,.8",
+    "text": "When you pay for a card with a plant tag, each microbe here is worth 2 credits. Action: add 1 microbe to this card."
+   }
+  ],
+  "corps": [
+   {
+    "id": "hf1",
+    "x": "x4",
+    "name": "Gantry and Daughters",
+    "tags": [
+     "building"
+    ],
+    "mc": 44,
+    "flavor": "We build it, then we ask what it is.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 3
+     }
+    ],
+    "effect": [
+     {
+      "e": "disc",
+      "n": 2,
+      "tag": "building"
+     }
+    ],
+    "pic": "dusk|crane@0,1.1|crates@-36,.6",
+    "text": "Start: +3 credit production. Your building cards cost 2 less."
+   },
+   {
+    "id": "hf2",
+    "x": "x4",
+    "name": "Longline Relay",
+    "tags": [
+     "space",
+     "earth"
+    ],
+    "mc": 38,
+    "flavor": "We heard that. We hear everything.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "earth",
+      "do": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|sat@10,.9,30|globe@-32,.8,20",
+    "text": "Start: +1 titanium production. Draw 1 card. Each time you play an earth tag: draw 1 card."
+   },
+   {
+    "id": "hf3",
+    "x": "x4",
+    "name": "Patchwork Union",
+    "tags": [],
+    "mc": 47,
+    "flavor": "Mend the weakest seam first.",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 4
+       }
+      ],
+      "do": [
+       {
+        "op": "lowprod",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "day|net@0,1|people@0,.7",
+    "text": "Action: pay 4 credits to get +1 to the lowest of your productions."
+   },
+   {
+    "id": "hf4",
+    "x": "x4",
+    "name": "Juniper Fund",
+    "tags": [
+     "earth"
+    ],
+    "mc": 37,
+    "flavor": "Small seeds, long patience.",
+    "first": [
+     {
+      "op": "openers",
+      "n": 3
+     }
+    ],
+    "effect": [
+     {
+      "e": "disc",
+      "n": 2,
+      "tag": "science"
+     }
+    ],
+    "pic": "green|sprout@-14,1.3|coins@26,.9",
+    "text": "Your first action: draw 3 head starts, play 1, drop the others. Your science cards cost 2 less."
+   },
+   {
+    "id": "hf5",
+    "x": "x4",
+    "name": "Goodname House",
+    "tags": [
+     "earth"
+    ],
+    "mc": 48,
+    "flavor": "A good name is worth more than ore.",
+    "first": [
+     {
+      "op": "freeprize"
+     }
+    ],
+    "effect": [
+     {
+      "e": "onVP",
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "pic": "room|statue@0,1.2|flags@0,1,20",
+    "text": "Your first action: fund a prize for free. Each time you play a card worth 0 or more printed points: gain 3 credits."
+   }
+  ],
+  "openers": [
+   {
+    "id": "o01",
+    "x": "x4",
+    "name": "Rich Uncle on the Line",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     },
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 3
+     }
+    ],
+    "pic": "room|phone@-12,1.2|coins@28,1",
+    "text": "+4 credit production. Gain 3 credits."
+   },
+   {
+    "id": "o02",
+    "x": "x4",
+    "name": "Glass Walls Everywhere",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 2
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -1
+     }
+    ],
+    "pic": "green|greenhouse@0,1.2|",
+    "text": "+2 plant production. -1 credit production."
+   },
+   {
+    "id": "o03",
+    "x": "x4",
+    "name": "First Pipe to the Shore",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "power"
+    ],
+    "play": [
+     {
+      "op": "ocean",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 2
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 3
+     }
+    ],
+    "pic": "sea|pump@0,1.2|",
+    "text": "Place an ocean. +2 energy production. Pay 3 credits."
+   },
+   {
+    "id": "o04",
+    "x": "x4",
+    "name": "Warm Cellar",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "heat",
+      "n": 2
+     }
+    ],
+    "pic": "room|kettle@-14,1|cask@24,.9",
+    "text": "+1 steel production. +2 heat production. Gain 2 heat."
+   },
+   {
+    "id": "o05",
+    "x": "x4",
+    "name": "Garden Shaft",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     }
+    ],
+    "pic": "night|domes@0,1.1|sprout@0,.8",
+    "text": "+1 plant production. Place a city."
+   },
+   {
+    "id": "o06",
+    "x": "x4",
+    "name": "Living Cupboard",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "microbe"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 2
+     }
+    ],
+    "pic": "room|shelf@0,1.2|cells@28,.6",
+    "text": "+1 energy production. +1 plant production. Gain 2 plants."
+   },
+   {
+    "id": "o07",
+    "x": "x4",
+    "name": "Wall of Batteries",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "power"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 3
+     }
+    ],
+    "pic": "night|battery@0,1.4|",
+    "text": "+3 energy production."
+   },
+   {
+    "id": "o08",
+    "x": "x4",
+    "name": "Tents at the Landing",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     }
+    ],
+    "pic": "dusk|tents@0,1.2|rocket@38,.6",
+    "text": "+2 credit production. Place a city."
+   },
+   {
+    "id": "o09",
+    "x": "x4",
+    "name": "Red Sand Foundry Loan",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 4
+     }
+    ],
+    "pic": "dusk|anvil@0,1.4|",
+    "text": "+2 steel production. Gain 4 steel."
+   },
+   {
+    "id": "o10",
+    "x": "x4",
+    "name": "Handshake at Home",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 3
+     },
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "pic": "day|hands@0,1.2|flags@0,1,20",
+    "text": "+3 rating. Draw 1 card."
+   },
+   {
+    "id": "o11",
+    "x": "x4",
+    "name": "Shared Kitchen Farm",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     }
+    ],
+    "pic": "green|rows@0,1.1|kettle@30,.6",
+    "text": "+2 credit production. +1 plant production."
+   },
+   {
+    "id": "o12",
+    "x": "x4",
+    "name": "Borrowed Fortune",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 6
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 6
+     }
+    ],
+    "pic": "night|bank@0,1.2|",
+    "text": "+6 credit production. Pay 6 credits."
+   },
+   {
+    "id": "o13",
+    "x": "x4",
+    "name": "Sea of Signatures",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 21
+     }
+    ],
+    "pic": "room|stamp@-14,1.1|papers@28,.9",
+    "text": "Gain 21 credits."
+   },
+   {
+    "id": "o14",
+    "x": "x4",
+    "name": "Moss on Every Boot",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "tr",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 5
+     }
+    ],
+    "pic": "green|moss@0,1.3|",
+    "text": "+1 plant production. +1 rating. Gain 5 credits."
+   },
+   {
+    "id": "o15",
+    "x": "x4",
+    "name": "Breathing Rock Plant",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "oxy",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 5
+     }
+    ],
+    "pic": "teal|vents@-12,1.1|fan@28,.8",
+    "text": "Raise oxygen 2 steps. Gain 5 steel."
+   },
+   {
+    "id": "o16",
+    "x": "x4",
+    "name": "Spare Reactor",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "power"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 4
+     }
+    ],
+    "pic": "night|reactor@0,1.2|",
+    "text": "+2 energy production. Gain 4 steel."
+   },
+   {
+    "id": "o17",
+    "x": "x4",
+    "name": "Three Full Holds",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 3
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 8
+     },
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 3
+     }
+    ],
+    "pic": "space|shuttle@0,1.1,24|crates@0,.7",
+    "text": "Gain 3 titanium. Gain 8 steel. Gain 3 plants."
+   },
+   {
+    "id": "o18",
+    "x": "x4",
+    "name": "Two Springs",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "ocean",
+      "n": 2
+     }
+    ],
+    "pic": "sea|geyser@-24,.9|geyser@24,1.1",
+    "text": "Place 2 oceans."
+   },
+   {
+    "id": "o19",
+    "x": "x4",
+    "name": "Night Shift Lab",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 3
+     }
+    ],
+    "pic": "night|tubes@0,1.3|",
+    "text": "+1 plant production. Draw 3 cards."
+   },
+   {
+    "id": "o20",
+    "x": "x4",
+    "name": "Dozer Pool",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 6
+     }
+    ],
+    "pic": "dusk|truck@0,1.3|",
+    "text": "+1 energy production. +1 steel production. Gain 6 credits."
+   },
+   {
+    "id": "o21",
+    "x": "x4",
+    "name": "Ring Watchers",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "jovian",
+     "science"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "pic": "space|ringed@16,1.2,30|telescope@-24,.9",
+    "text": "+1 titanium production. Draw 1 card."
+   },
+   {
+    "id": "o22",
+    "x": "x4",
+    "name": "Warm Ditch",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 2
+     },
+     {
+      "op": "ocean",
+      "n": 1
+     }
+    ],
+    "pic": "dusk|wave@0,1.1|vents@30,.6",
+    "text": "+2 heat production. Place an ocean."
+   },
+   {
+    "id": "o23",
+    "x": "x4",
+    "name": "Sun, Moss and Pipes",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -1
+     }
+    ],
+    "pic": "green|panels@0,1.1|moss@30,.5",
+    "text": "+1 plant production. +1 energy production. +1 heat production. -1 credit production."
+   },
+   {
+    "id": "o24",
+    "x": "x4",
+    "name": "Far Yard Lease",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "jovian"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 2
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 5
+     }
+    ],
+    "pic": "space|giant@20,1,30|port@-20,.8",
+    "text": "+2 titanium production. Pay 5 credits."
+   },
+   {
+    "id": "o25",
+    "x": "x4",
+    "name": "One Big Stone",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "temp",
+      "n": 3
+     },
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 5
+     }
+    ],
+    "pic": "space|comet@0,1.4,14|",
+    "text": "Raise the temperature 3 steps. Pay 5 credits."
+   },
+   {
+    "id": "o26",
+    "x": "x4",
+    "name": "A Bit of Everything",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     }
+    ],
+    "pic": "dusk|cart@-20,1|coins@24,1",
+    "text": "+1 credit production. +1 steel production. +1 titanium production."
+   },
+   {
+    "id": "o27",
+    "x": "x4",
+    "name": "Quick Money",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 30
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -2
+     }
+    ],
+    "pic": "room|coins@0,1.6|",
+    "text": "Gain 30 credits. -2 credit production."
+   },
+   {
+    "id": "o28",
+    "x": "x4",
+    "name": "Hot Spring Rights",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 3
+     },
+     {
+      "op": "gain",
+      "r": "heat",
+      "n": 3
+     }
+    ],
+    "pic": "dusk|geyser@0,1.3|",
+    "text": "+3 heat production. Gain 3 heat."
+   },
+   {
+    "id": "o29",
+    "x": "x4",
+    "name": "Split Boulder",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "temp",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 4
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 4
+     }
+    ],
+    "pic": "dusk|meteors@0,1|crater@0,.9",
+    "text": "Raise the temperature 1 step. Gain 4 titanium. Gain 4 steel."
+   },
+   {
+    "id": "o30",
+    "x": "x4",
+    "name": "Loaded Tug",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 4
+     }
+    ],
+    "pic": "space|shuttle@-8,1.2,24|",
+    "text": "+1 titanium production. Gain 4 titanium."
+   },
+   {
+    "id": "o31",
+    "x": "x4",
+    "name": "Hangar Keys",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 6
+     },
+     {
+      "op": "find",
+      "n": 2,
+      "tag": "space"
+     }
+    ],
+    "pic": "night|port@0,1.2|lock@34,.6",
+    "text": "Gain 6 titanium. Turn over cards until you find 2 with a space tag. Keep those, drop the rest."
+   },
+   {
+    "id": "o32",
+    "x": "x4",
+    "name": "Notebook of Plans",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "wild"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 3
+     }
+    ],
+    "pic": "room|book@0,1.4|",
+    "text": "+1 credit production. Draw 3 cards."
+   },
+   {
+    "id": "o33",
+    "x": "x4",
+    "name": "Odd Benefactor",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "playhand",
+      "disc": 25
+     }
+    ],
+    "pic": "room|curtain@0,1.1|",
+    "text": "Now play a card from your hand for 25 less."
+   },
+   {
+    "id": "o34",
+    "x": "x4",
+    "name": "Seed Vault Team",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant",
+     "microbe"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "playhand",
+      "slack": 99
+     }
+    ],
+    "pic": "ice|egg@0,1.1|seeds@30,.8",
+    "text": "+1 plant production. Now play a card from your hand and ignore what it needs from the planet."
+   },
+   {
+    "id": "o35",
+    "x": "x4",
+    "name": "First Lawn",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "tile",
+      "t": "greenery"
+     },
+     {
+      "op": "find",
+      "n": 2,
+      "tag": "plant"
+     }
+    ],
+    "pic": "green|grass@0,1.2|flag@30,.7",
+    "text": "Place a greenery. Turn over cards until you find 2 with a plant tag. Keep those, drop the rest."
+   }
+  ]
+ }
+}
