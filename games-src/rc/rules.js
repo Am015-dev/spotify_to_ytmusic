@@ -166,6 +166,26 @@ const PAGES=[
   ['line','Have a shelter, with roof, palisade and weapon at 1 or more, and all 9 dealt inventions, when a day ends.'],
   ['line','Children arrive on days 7, 9 and 11. They must be fed.'],
   ['line','Book cards spoil crops. Totems are wasteland. Restore land removes a black marker.']]),
+ scen('doctor','The Missing Surgeon',[
+  ['example',goal('doctor'),'Driftwood Box, sheet 8. 10 days of rain.'],
+  ['line','Lands with a totem are his old camps. Finding one costs 1 morale.'],
+  ['line','<b>Search</b> one a day: 1 or 2 pawns, only the good-or-bad die. Each camp tells a part of the story, sets a rule and gives a new idea. There are 30 pages and 16 endings.'],
+  ['line','The fifth camp says how we win.']]),
+ scen('doctor2','The surgeon: rain and ideas',[
+  ['line','Rain hurts people, not stores: each rain cloud over the roof costs the first castaway 1 life, each snow cloud everybody.'],
+  ['line','Few tools are known: Fire, Knife and Rope are made, Basket, Lantern and Sack can be made.'],
+  ['line','<b>Think up a tool:</b> 1 pawn and 3 determination bring any idea for tomorrow. Everybody can make every tool here.'],
+  ['line','Book cards are fog: 1 more pawn for the next exploring job. Several add up.']]),
+ scen('captain','The Old Captain’s Chart',[
+  ['example',goal('captain'),'Driftwood Box, sheet 9. 6 days.'],
+  ['line','<b>Dig</b> on four lands with a totem: a gather job, only the good-or-bad die, and 1 determination or more. One card for each.'],
+  ['line','The fourth hole costs exactly 1 and holds a letter.'],
+  ['line','With the letter and 20 gold we leave when night falls.'],
+  ['table',[['Gold','Worth'],['Diamonds','as printed'],['Other cards we keep','1'],['Doubloon','2'],['Chest of Gold','5']]]]),
+ scen('captain2','The chart: animals and letters',[
+  ['line','Nobody hunts. An animal of new land comes the next morning. Everybody fights it alone. Then our weapon drops by its strength, and we get its food and fur.'],
+  ['line','Book cards are pirates: palisade −1.'],
+  ['line','There are 8 letters. After each one the next trip starts with 5 determination and costs 5 more gold. One letter leads to the great treasure.']]),
  scen('cages','The Cage Thieves',[
   ['example',goal('cages'),'Driftwood Box, sheet 10. 10 days.'],
   ['line','Save 3 hurt animals and have the camp on the first beach when a day ends.'],

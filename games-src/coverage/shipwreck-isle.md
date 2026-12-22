@@ -226,7 +226,7 @@
 | Volcano trail | 1 | 1 | in | BOOK |
 | The Gamer, a castaway | 1 | 1 | in | PHOTO |
 | The Sailor, a castaway | 1 | 1 | in | PHOTO |
-| Scenarios | 5 | 3 | part: in: the cage thieves, two times, the clock and the crocodile; open: treasure chart, lost doctor | PHOTO |
+| Scenarios | 5 | 5 | in | PHOTO |
 | Blank cards to write on | 9 | 0 | ours: no rules; a computer game has nothing to write on | BOOK |
 | Coloured food pieces | 16 | 0 | ours: only another look: both kinds count as food | BOOK |
 
@@ -264,8 +264,8 @@
 | Scenario: The Cage Thieves | adds: 3 hurt animals, cages, river closed, gathering takes 1 more pawn, own totems, finds, tools and weather | in | logic-test.js X3-180 to 193 |
 | Scenario: Yesterday and Today | adds: Odd days in the past, even days in the present: other plants, finds and book card; poison; the cure | in | logic-test.js X3-194 to 202 |
 | Scenario: The Clock and the Crocodile | adds: 6 days, no skills, a gather job gives 2, luring, spears, the spell, one random totem each | in | logic-test.js X3-203 to 214 |
-| Scenario: the treasure chart | adds: Own goal, weather, jobs, totems, letters and finds | missing |  |
-| Scenario: the lost doctor | adds: Own goal, weather, jobs, a leaflet with a branching story | missing |  |
+| Scenario: The Old Captain’s Chart | adds: Digging, 32 cards of finds, 8 letters over several games, animals attack instead of being hunted, gold to leave | in | logic-test.js X3-220 to 232 |
+| Scenario: The Missing Surgeon | adds: Five old camps, a story of 30 pages and 16 endings, rain hurts people, ideas must be thought up | in | logic-test.js X3-240 to 278 |
 
 ### The Thick Logbook (2024, off by default): not started
 

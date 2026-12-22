@@ -4,7 +4,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: Prism tiles (wild tiles promo)
 
-3 rows need pictures. Prompts ready: 0. Pictures in: 0.
+3 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x1-tile-prism`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x2: The two odd kilns and doubling chips
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 7. Pictures in: 0. Prompt cards: `exp-x2-chip-black`, `exp-x2-chip-blue`, `exp-x2-chip-red`, `exp-x2-chip-white`, `exp-x2-chip-yellow`, `exp-x2-kiln-shared`, `exp-x2-kiln-walled`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x4: Five gold kilns (from a later special edition of the base game)
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x4-kiln-gold`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x5: Two festival kilns (promo set)
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 2. Pictures in: 0. Prompt cards: `exp-x5-kiln-big`, `exp-x5-kiln-rainbow`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|

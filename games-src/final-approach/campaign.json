@@ -443,8 +443,8 @@
    },
    "help": [
     5,
-    1,
-    -2
+    3,
+    1
    ],
    "twist": null,
    "goal": {
@@ -493,7 +493,7 @@
    "boss": true,
    "stop": {
     "line": "The Chief flies along and looks at your wings.",
-    "new": "Two crew cards, each a small extra power for both of you.",
+    "new": "Two crew cards: small extra powers for you both.",
     "after": "You have the logbook. Somebody tore out its last page.",
     "also": "The Chief's check: a tilt of 2 already ends the flight."
    },
@@ -668,7 +668,7 @@
    },
    "help": [
     13,
-    12,
+    11,
     10
    ],
    "twist": null,
@@ -805,7 +805,7 @@
    "boss": false,
    "stop": {
     "line": "The runway is ice, the plough is a broom.",
-    "new": "Ice: brakes come in 4 columns, and both spaces of a column need the same number in one round.",
+    "new": "Ice: 4 brake columns. Fill both spaces of one with its number in the same round.",
     "after": "The voice is a tape, thirty-one years old."
    },
    "opponent": {
@@ -826,7 +826,7 @@
    "help": [
     16,
     14,
-    9
+    8
    ],
    "twist": null,
    "goal": {
@@ -1046,7 +1046,7 @@
    "help": [
     11,
     7,
-    5
+    6
    ],
    "twist": null,
    "goal": {
@@ -1204,7 +1204,7 @@
    },
    "help": [
     14,
-    13,
+    12,
     11
    ],
    "twist": null,
@@ -1274,7 +1274,7 @@
     ]
    },
    "help": [
-    9,
+    10,
     7,
     5
    ],
@@ -1345,11 +1345,11 @@
     ]
    },
    "help": [
+    16,
     {
      "i": 4,
      "p": -2
     },
-    16,
     11
    ],
    "twist": null,
@@ -1512,8 +1512,7 @@
     6,
     {
      "i": 3,
-     "c": 1,
-     "p": 1
+     "c": 1
     }
    ],
    "twist": null,
@@ -1584,7 +1583,7 @@
    },
    "help": [
     12,
-    9,
+    10,
     6
    ],
    "twist": null,

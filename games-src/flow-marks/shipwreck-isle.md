@@ -80,7 +80,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 | ? | Volcano trail | 1 |  | in |
 | ? | The Gamer, a castaway | 1 |  | in |
 | ? | The Sailor, a castaway | 1 |  | in |
-| ? | Scenarios | 5 |  | missing |
+| ? | Scenarios | 5 |  | part |
 | **FLOW** | Blank cards to write on | 9 | card picture, 5:7 (Flow 3:4) | ours |
 | **FLOW** | Coloured food pieces | 16 | token picture, 1:1 (Flow 1:1) | ours |
 

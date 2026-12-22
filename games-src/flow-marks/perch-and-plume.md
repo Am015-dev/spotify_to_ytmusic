@@ -8,24 +8,24 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Bird cards | 81 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Bonus cards | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Goal tiles, two-sided (10 goals) | 5 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Egg pieces, new colour | 15 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Food tokens | 38 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Solo rival cards (2 of them solo-only bonus cards) | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Solo goal-count cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Reference tile | 1 | tile, 1:1 (Flow 1:1) | missing |
-| no picture | Score pad (multiplayer and solo sides) |  |  | missing |
-| no picture | Storage tray with lid |  |  | missing |
-| **FLOW** | Goals: food in supply; bird cards in hand; birds worth over 4; birds without eggs; birds in fullest row | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Goals: full columns; brown birds; white or powerless birds; birds with tucked cards; food in bird costs | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Bonus: birds costing 3 food (2-3 birds 3 pts, 4+ 6 pts) | 1 | person or creature, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Bonus: birds with tucked cards (4-6 birds 3 pts, 7+ 6 pts) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Bonus: per power colour in one row, powerless counts as white | 1 |  | missing |
-| ? | Bonus: columns holding 3 different power colours | 1 |  | missing |
-| **FLOW** | Fifth bonus card | 1 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | How many birds carry each new power | 1 | person or creature, 1:1 (Flow 1:1) | not public |
+| **FLOW** | Bird cards | 81 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Bonus cards | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Goal tiles, two-sided (10 goals) | 5 | tile, 1:1 (Flow 1:1) | in |
+| **FLOW** | Egg pieces, new colour | 15 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Food tokens | 38 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Solo rival cards (2 of them solo-only bonus cards) | 4 | card picture, 5:7 (Flow 3:4) | part |
+| **FLOW** | Solo goal-count cards | 2 | card picture, 5:7 (Flow 3:4) | part |
+| **FLOW** | Reference tile | 1 | tile, 1:1 (Flow 1:1) | ours |
+| no picture | Score pad (multiplayer and solo sides) |  |  | ours |
+| no picture | Storage tray with lid |  |  | ours |
+| **FLOW** | Goals: food in supply; bird cards in hand; birds worth over 4; birds without eggs; birds in fullest row | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Goals: full columns; brown birds; white or powerless birds; birds with tucked cards; food in bird costs | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Bonus: birds costing 3 food (2-3 birds 3 pts, 4+ 6 pts) | 1 | person or creature, 1:1 (Flow 1:1) | in |
+| **FLOW** | Bonus: birds with tucked cards (4-6 birds 3 pts, 7+ 6 pts) | 1 | card picture, 5:7 (Flow 3:4) | in |
+| ? | Bonus: per power colour in one row, powerless counts as white | 1 |  | in |
+| ? | Bonus: columns holding 3 different power colours | 1 |  | in |
+| **FLOW** | Bonus: birds of two or more habitats (4-5 birds 4 pts, 6+ 7 pts) | 1 | person or creature, 1:1 (Flow 1:1) | in |
+| **FLOW** | How many birds carry each new power | 1 | person or creature, 1:1 (Flow 1:1) | in |
 
 ## x2: Southern Isles
 
@@ -33,24 +33,24 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Bird cards | 95 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Bonus cards | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Goal tiles, two-sided | 4 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | New player mats (replace the old ones) | 5 | board or map, 5:3 (Flow 16:9) | missing |
-| no picture | New food dice (replace all 5) |  |  | missing |
-| **FLOW** | Nectar tokens | 69 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Egg pieces, new colour | 15 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Solo rival cards | 7 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Reference tile | 1 | tile, 1:1 (Flow 1:1) | missing |
-| no picture | Score pad |  |  | missing |
-| ? | Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8) | 1 |  | missing |
-| ? | Bonus: columns with matching nests (pair 1, trio 3) | 1 |  | missing |
-| **FLOW** | Bonus: run of rising or falling wing widths in one row, one card per row (3 birds 3, 4 birds 5, 5 birds 8) | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Goals: beak left, beak right, cubes on play-a-bird, no goal |  |  | missing |
-| no picture | Goals: named food symbols in bird costs (the other sides) |  |  | not public |
-| no picture | Die faces of the new dice |  |  | not public |
-| **FLOW** | Row yields and trades on the new mats | 1 | board or map, 5:3 (Flow 16:9) | not public |
-| **FLOW** | How many birds carry each new power | 1 | person or creature, 1:1 (Flow 1:1) | not public |
+| **FLOW** | Bird cards | 95 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Bonus cards | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Goal tiles, two-sided | 4 | tile, 1:1 (Flow 1:1) | in |
+| **FLOW** | New player mats (replace the old ones) | 5 | board or map, 5:3 (Flow 16:9) | in |
+| no picture | New food dice (replace all 5) |  |  | in |
+| **FLOW** | Nectar tokens | 69 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Egg pieces, new colour | 15 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Solo rival cards | 7 | card picture, 5:7 (Flow 3:4) | part |
+| **FLOW** | Reference tile | 1 | tile, 1:1 (Flow 1:1) | ours |
+| no picture | Score pad |  |  | ours |
+| ? | Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8) | 1 |  | in |
+| ? | Bonus: columns with matching nests (pair 1, trio 3) | 1 |  | in |
+| **FLOW** | Bonus: run of rising or falling wing widths in one row, one card per row (3 birds 3, 4 birds 5, 5 birds 8) | 3 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Goals: beak left, beak right, cubes on play-a-bird, no goal |  |  | in |
+| no picture | Goals: grubs, berries and seeds, rodents and fish in bird costs, birds worth 3 or less |  |  | in |
+| no picture | Die faces of the new dice |  |  | in |
+| **FLOW** | Row yields and trades on the new mats | 15 | board or map, 5:3 (Flow 16:9) | in |
+| **FLOW** | How many birds carry each new power | 1 | person or creature, 1:1 (Flow 1:1) | in |
 
 ## x3: Eastern birds, pairs and big table
 
@@ -89,7 +89,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Alternate-art bird cards (same rules as existing birds) | 255 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Alternate-art bird cards (same rules as existing birds) | 255 | card picture, 5:7 (Flow 3:4) | ours |
 
 ## x5: Six region promo packs
 
@@ -133,5 +133,5 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Learner bird cards | 10 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Learner guides | 4 |  | missing |
+| **FLOW** | Learner bird cards | 10 | card picture, 5:7 (Flow 3:4) | in |
+| ? | Learner guides | 4 |  | ours |
