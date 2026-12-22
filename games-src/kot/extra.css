@@ -104,3 +104,8 @@ header .btn{padding:.3rem .65rem}
 html:not(.ph) .xts p{font-size:19px;color:#f6efff}html:not(.ph) .xt b{font-size:18px}html:not(.ph) .xt small{font-size:16px}
 @media (max-height:1000px){html:not(.ph) .xts{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:.3rem 0 0}html:not(.ph) .xt{min-height:44px;padding:2px}html:not(.ph) .xt b{font-size:15px}html:not(.ph) .xt small{font-size:14px}
 html:not(.ph) #modal .dlg.start{padding-top:20px;padding-bottom:14px}html:not(.ph) .dlg.start>.acts .btn:not(.primary){min-height:58px;padding-block:5px}html:not(.ph) .dlg.start>.acts{gap:8px}}
+
+/* later boxes: a die that cannot be rerolled (madness, frozen), the orange dice, buttons on my own cards in the turn of another monster */
+.die.lock{border-style:dashed;border-color:#6a3fb0;background:#efe4ff}
+html.dice-orange .die:not([class*="sp-"]):not(.lock){background:#ffb45e}html.dice-orange .die.kept:not([class*="sp-"]):not(.lock){background:#ffd23f}
+.pn-card .pb{margin:.4rem .4rem 0 0}

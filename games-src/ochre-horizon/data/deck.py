@@ -279,7 +279,7 @@ for c in CORPS:
 RN=dict(mc='credit',steel='steel',ti='titanium',plant='plant',energy='energy',heat='heat')
 def res(n,r): return '%d %s%s'%(n,RN[r],'s' if n!=1 and r in('mc','plant') else '')
 def kinds(n,k): return '%d %s%s'%(n,k,'' if n==1 or k=='science' else 's')
-PER=dict(plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
+PER=dict(parties='party in which you have a delegate',bare='empty space beside your tiles',plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
 def per(o):
     k=o['per'].split(':');d=o.get('div',1)
     if k[0]=='tags': return 'per '+' and '.join(k[1].split(','))+' tag you have'
@@ -308,11 +308,16 @@ def op(o,c):
     if k=='temp': return 'Raise the temperature %d step%s.'%(n,'' if n==1 else 's')
     if k=='oxy': return 'Raise oxygen %d step%s.'%(n,'' if n==1 else 's')
     if k=='ocean': return ('Place an ocean' if n==1 else 'Place %d oceans'%n)+(' on a land space' if o.get('where') else '')+'.'+(' You may remove %d credits from one owner of a tile beside it.'%o['flood'] if o.get('flood') else '')
-    if k=='tr': return '+%d rating.'%n
+    if k=='tr': return '%s%d rating.'%('+' if n>0 else '',n)
     if k=='trper': return '+%d rating %s.'%(n,per(o))
     if k=='tile': return WHOLE.get(o.get('where')) or 'Place %s%s.'%(TILES[o['t']],WH.get(o.get('where'),''))+(' +1 production of that metal.' if o.get('mine') else '')
     if k=='draw': return 'Draw %d card%s.'%(n,'' if n==1 else 's')
     if k=='look': return 'Look at the top card: buy it for %d, or drop it.'%o['pay'] if o['pay'] else 'Look at %d cards, keep %d.'%(n,o['keep'])
+    if k=='delegate': return ('Add a delegate of yours to a party.' if n==1 else 'Add %d delegates of yours to one party.'%n if o.get('same') else 'Add %d delegates of yours, each to any party.'%n)
+    if k=='oust': return 'Send a delegate home who does not lead a party.'
+    if k=='swapdel': return 'Put a delegate of yours in the place of a neutral one who does not lead.'
+    if k=='chair': return 'Your delegate becomes chairman.'
+    if k=='sellprod': return 'Give up 1 production of any kind for %d of that kind.'%n
     if k=='settle': return 'Settle an outpost%s.'%(', even where you already have one' if o.get('any') else '')
     if k=='fleet': return 'You get one more ship.'
     if k=='markers': return 'Move the marker of one outpost tile up a step and that of another one down a step.'
@@ -371,6 +376,9 @@ def eff(e,c):
     if k=='stdDisc': return 'The power project costs you %d less.'%n
     if k=='greenCost': return 'A greenery costs you %d plants.'%n
     if k=='pays': return 'When you pay for a card with %s tag, each %s here is worth %d credits.'%(an(e['tag']),c['res'],n)
+    if k=='influence': return '+%d influence in the council.'%n
+    if k=='seaBonus': return 'A tile beside the sea gives you %d credits per ocean instead of 2.'%n
+    if k=='calm': return 'At each harvest, if your rating did not rise this generation: add 1 %s here and gain %d credits.'%(c['res'],n)
     if k=='tradeDisc': return 'Trading costs you %d less, whatever you pay with.'%n
     if k=='tradeStep': return 'Before you trade you may move that marker up %d step%s.'%(n,'' if n==1 else 's')
     if k=='newKind': return 'Each time you play a kind of tag you did not have yet (not on events): '+low(ops(e['do'],c))

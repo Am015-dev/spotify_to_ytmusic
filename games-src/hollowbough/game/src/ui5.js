@@ -23,7 +23,8 @@ function newGame(mode, o) {
   else if (mode === 'ai') { players = []; for (let i = 0; i < cfg.np; i++) players.push({ name: PNAMES[i], ai: cfg.level }); if (cfg.np < 2) players.push({ name: PNAMES[1], ai: cfg.level }); }
   else { players = [{ name: 'You', ai: null }]; for (let i = 1; i < cfg.np; i++) players.push({ name: PNAMES[i - 1], ai: (o.levels && o.levels[i - 1]) || cfg.level }); }
   if (o.camp && mode === 'vs') { const cn = o.camp.names || []; players.forEach((p, i) => { if (i > 0 && cn[i - 1]) p.name = cn[i - 1]; }); }
-  G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined });
+  if (!o.camp && ['vs', 'solo', 'hot', 'ai'].includes(mode)) cfg.boxes = o.boxes || boxesOn();   // add-on boxes: never in the story, the lessons or the guided first game
+  G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined, boxes: cfg.boxes });
   if (o.camp) campTwist(o.camp);
   if (mode === 'tutorial') tutStage(G);
   UI.seed = null;
@@ -40,11 +41,13 @@ function newGame(mode, o) {
   return G;
 }
 function kitNewGame() { GX.undo.clear(); recapSeats(); UI.t0 = Date.now(); UI.resultDone = false; UI.earned = null; }
+// seats from first to last: the real winner (goals, then goods left, break a tie) always leads
+const overOrder = ov => G.players.map((p, i) => i).sort((a, b) => (b === ov.winner) - (a === ov.winner) || ov.scores[b].total - ov.scores[a].total || ov.scores[b].left - ov.scores[a].left);
 // the result breakdown: one column per player, winner first, one row per way to score (zero rows left out)
 function overTable(ov) {
-  const ord = G.players.map((p, i) => i).sort((a, b) => ov.scores[b].total - ov.scores[a].total || ov.scores[b].left - ov.scores[a].left);
+  const ord = overOrder(ov);
   const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (k === 0 ? '.win' : ''), pawn(s, 20), ' ' + G.players[s].name))));
-  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey']].forEach(([k, f]) => { if (ord.some(s => ov.scores[s][f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), ov.scores[s][f] || 0)))); });
+  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['High Water', 'boxes']].forEach(([k, f]) => { if (ord.some(s => ov.scores[s][f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), ov.scores[s][f] || 0)))); });
   t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), h('b', ov.scores[s].total)))));
   if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', ov.scores[s].left))));
   return t;
@@ -217,7 +220,7 @@ function queueOver() {
   const ov = G.over; if (!ov) return;
   GX.undo.clear(); GX.recap.clear(); kitResult();
   const rows = (sc, name, s) => {
-    const l = [['Printed card points', sc.cards], ['Point tokens', sc.tokens], ['Prosperity bonuses', sc.bonus], ['Events', sc.events], ['The Long Road', sc.journey]];
+    const l = [['Printed card points', sc.cards], ['Point tokens', sc.tokens], ['Prosperity bonuses', sc.bonus], ['Events', sc.events], ['The Long Road', sc.journey]].concat(sc.boxes ? [['High Water', sc.boxes]] : []);
     const t = h('div.score');
     l.forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v))));
     if (sc.detail && sc.detail.length) t.appendChild(h('p.sm', 'Bonuses: ' + sc.detail.map(d => cname(d.card) + ' +' + d.bonus).join(', ')));
@@ -225,10 +228,10 @@ function queueOver() {
     return t;
   };
   // one result card: who won, both totals side by side, then the breakdown in columns
-  if (!G.grim) UI.cards.push({ kind: 'over-score', title: (() => { const ord = G.players.map((p, i) => i).sort((a, b) => ov.scores[b].total - ov.scores[a].total), w = ord[0], nm = G.players[w].name;
+  if (!G.grim) UI.cards.push({ kind: 'over-score', title: (() => { const ord = overOrder(ov), w = ord[0], nm = G.players[w].name;
       if (ov.tie) return 'A tie at ' + ov.scores[w].total + ' points';
       return nm + (nm === 'You' ? ' win, ' : ' wins, ') + (G.np === 2 ? ov.scores[w].total + ' to ' + ov.scores[ord[1]].total : 'with ' + ov.scores[w].total + ' points'); })(),
-    sub: 'Final score', body: () => h('div', h('div.seasonrow', h('img.hero-tree', { src: 'models/ever-tree@512.webp', alt: '', draggable: 'false' })), overTable(ov)) });
+    sub: !ov.tie && ov.scores.some((s, i) => i !== ov.winner && s.total === ov.scores[ov.winner].total) ? 'Level on points: more goals win, then goods left' : 'Final score', body: () => h('div', h('div.seasonrow', h('img.hero-tree', { src: 'models/ever-tree@512.webp', alt: '', draggable: 'false' })), overTable(ov)) });
   if (G.grim) UI.cards.push({ kind: 'over-score', title: 'Final score: ' + D.soloName, sub: 'Your solo rival', body: () => { const g = ov.grim, t = h('div.score'); [['Cards', g.cardPts], ['Events', g.basic + g.special], ['The Long Road', g.journey], ['Point tokens', g.tokens]].forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v)))); t.appendChild(h('div.kv.tot', h('span', 'Total'), h('b', g.total))); return t; } });
   const order = G.players.map((p, i) => i).sort((a, b) => ov.scores[b].total - ov.scores[a].total);
   UI.cards.push({

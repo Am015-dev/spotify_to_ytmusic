@@ -351,6 +351,59 @@ function blocked(seat,l){
 // Herald reward multiplier in Region r: Heavy Hearts doubles it.
 function mult(r){return on(12,r)?2:1;}
 
+// Looking Down (Thorn 23): after Night, the Bramble's cards stronger than every player card in the Clash steal Influence from each player there.
+function afterNight(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r;
+  if(!on(23,r))return;
+  const players=G.clash.parts.filter(q=>q!==s);
+  const pc=[];
+  for(const q of players)for(const id of (G.clash.cards[q]||[]))pc.push(id);
+  if(!pc.length)return;
+  const top=Math.max(...pc.map(id=>I.strOf(id)));
+  const n=(G.clash.cards[s]||[]).filter(id=>I.strOf(id)>top).length;
+  if(n<=0)return;
+  for(const q of players)I.stealInf(s,q,n,'Looking Down');
+}
+
+// Slow Hours (Thorn 18): the first Clash of a Region with a Briar, won by a player, counts as a tie of everybody in it.
+function tied18(w){
+  const G=TB.internal.G,sim=G.sim;
+  if(!sim||!G.clash)return false;
+  if(!on(18,G.clash.r)||G.clash.n!==1)return false;
+  return w!==sim.s&&G.order.includes(w);
+}
+
+// Before any reward of a Clash won by w (or tied, w = -1): the Bramble's own Thorns pay out, or a player's Thorns act against the Bramble.
+function decided(w){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r,c=wish().suit;
+  if(w===s){
+    if(on(4,r)&&sim.co[c]>0)I.gainInf(s,sim.co[c],'Sweet Scent');
+    if(on(8,r))I.gainInf(s,1,'Creeping Gain');
+    if(on(24,r))I.gainInf(s,1,'All of Them');
+    if(on(17,r)){I.gainInf(s,3,'The Great Tree');lore(3);}
+    return;
+  }
+  if(!G.order.includes(w)||w===s)return;
+  if(on(4,r)){
+    sim.co[c]+=1;
+    I.lg('The Bramble\'s Thorn adds a token to the '+I.councilName(c)+'.',s);
+  }
+  if(on(13,r)){
+    for(const q of G.order){
+      if(q===s)continue;
+      const P=G.pl[q];
+      if(P.site.length){
+        const id=P.site.splice(I.rnd(P.site.length),1)[0];
+        I.toBurn(id);
+        I.lg(P.name+' burns a Site card.',q);
+      }else{
+        P.lore=0;
+        I.lg(P.name+' has no Site card left: its Lore becomes 0.',q);
+      }
+    }
+  }
+}
+
 // ---- Autumn, Winter, Cleanup procedures.
 
 // Location reward for l: Influence, then the Toll Bridges, then the Location's own effect.
@@ -569,6 +622,6 @@ function view(sim,deck,downs){
 
 TB.solo={setup,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
   day,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult};
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided};
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
