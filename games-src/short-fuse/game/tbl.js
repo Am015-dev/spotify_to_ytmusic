@@ -5,7 +5,7 @@
 const TBL={fxq:[],lay:null,sig:'',ann:null,drag:null,sayT:0,ghostSig:'',tray:'',lastG:null,vsig:''};
 const TOKC={n:'b',y:'y',p:'p',c:'c',f:'f'};
 function tokInfo(t){if(!t)return null;if(t.t==='n')return t.v==='Y'?{c:'y',s:'Y'}:{c:'b',s:String(t.v),sp:t.sp};if(t.t==='y')return {c:'y',s:'Y'};
-  if(t.t==='p')return {c:'p',s:t.v==='e'?'E':'O'};if(t.t==='c')return {c:'c',s:'×'+t.v};if(t.t==='f')return {c:'f',s:'≠'+(t.v==='Y'?'Y':t.v)};return null}
+  if(t.t==='w')return {c:'e',s:'E'};if(t.t==='p')return {c:'p',s:t.v==='e'?'E':'O'};if(t.t==='c')return {c:'c',s:'×'+t.v};if(t.t==='f')return {c:'f',s:'≠'+(t.v==='Y'?'Y':t.v)};return null}
 // ---------- what glows ----------
 // returns {u:Map(uid -> kind), plates:Set(seat), solo:Set(value)}; kinds: val (a number I can say), solo (a solo cut), tgt (a wire to point at), opt (an answer), flip (my face-down wire), rev (reveal)
 function glowInfo(V){const g={u:new Map(),plates:new Set()};
@@ -40,10 +40,10 @@ function glowInfo(V){const g={u:new Map(),plates:new Set()};
   if(L.other.some(m=>m.a==='reveal'))for(const m of mineSlots)if(!m.x.cut)add(m.x.u,'rev');
   return g}
 // ---------- tiles ----------
-function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c==='r'?'r':x.c==='y'?'y':'b'):'';
+function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c==='r'?'r':x.c==='y'?'y':x.c==='e'?'e':'b'):'';
   const gk=g.u.get(x.u);let cls='tile '+(mine?'mine':'crew')+(known?' known '+col:' back')+(x.cut?' cut':'')+(x.flip?' flip':'')+(x.x?' xw':'')+(gk&&gk!=='sel'?' glow g-'+gk:'')+(gk==='sel'?' sel':'')+(TBL.hot&&TBL.hot.has(x.u)?' just':'')+(TBL.chg&&TBL.chg.has(x.u)?' chg':'');
-  const face=known?(x.c==='r'?'R':x.c==='y'?'Y':String(x.v)):(mine&&!x.cut?'?':'');
-  const small=known&&x.c!=='b'&&x.s!=null?`<small>${esc(String(x.s))}</small>`:'';
+  const face=known?(x.c==='r'?'R':x.c==='y'?'Y':x.c==='e'?'E':String(x.v)):(mine&&!x.cut?'?':'');
+  const small=known&&x.c!=='b'&&x.s!=null?`<small>${x.c==='e'?'end':esc(String(x.s))}</small>`:'';
   const toks=(x.tok||[]).map(tokInfo).filter(Boolean).slice(0,2).map(t=>`<i class="coin c-${t.c}${t.sp?' said':''}">${esc(t.s)}</i>`).join('');
   const not=(x.not||[]).length?`<em class="nt">≠${esc((x.not||[]).slice(0,3).map(VNm).map(s=>s==='yellow'?'Y':s).join(','))}</em>`:'';
   const lab=(mine?'Your wire ':(who?who+'\u2019s wire ':'Wire '))+LET(k)+(known&&x.v!=null&&(mine||x.cut)?', '+VNm(x.v):'')+(x.cut?', cut':'');
@@ -62,7 +62,7 @@ function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.
   return `<${tag} class="plate${cur?' cur':''}${gl?' glow g-plate':''}${q.nUncut?'':' out'}${mine?' mine':''}" data-seat="${q.i}" style="--sc:${SEATC[posOf(q.i)%5]}"><i class="pdot"${campFace(q)||(q.ch&&!q.chDown?` style="--ai:var(--a-${q.ch})"`:'')}></i><b>${esc(mine&&modeOf()==='solo'?'You':q.nm)}</b>${star}${q.human?'':ico('robot','pbot')}<em${q.nUncut===1?' class="one"':''}>${q.nUncut}</em>${mine?'':plateHolds(V,q.i)}${tool}${con}${ox}</${tag}>`}
 // a miss proves its speaker holds that number: a public fact, shown until one of that number is cut on their stands
 function plateHolds(V,s){const cut=v=>V.stands.reduce((n,st)=>n+(st.owner===s?st.slots.filter(x=>x.cut&&x.v===v).length:0),0);
-  const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&cut(h.v)<=(h.done||0)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':esc(v)).join(', ')}</u>`:''}
+  const vs=[...new Set(V.hist.filter(h=>h.seat===s&&h.kind==='dual'&&!h.ok&&h.v!=null&&cut(h.v)<=(h.done||0)).map(h=>h.v))];return vs.length?`<u class="hld">holds ${vs.map(v=>v==='Y'?'yellow':v==='E'?'an end wire':esc(v)).join(', ')}</u>`:''}
 function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j<G.np;j++)o.push(G.pos.indexOf((posOf(me)+j)%G.np));return V.seat>=0?o:(function(){const a=[];for(let p=0;p<G.np;p++)a.push(G.pos.indexOf(p));return a})()}
 // ---------- the fuse ----------
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?12:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
@@ -160,7 +160,7 @@ function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!
   set('fuse',fuseHTML(),fuseHTML());set('cutc',cutCountHTML(V));set('track',trackHTML(V));set('clk',clockHTML(V));
   set('gear',gearHTML(V));set('crew',crew+'<div class="mcue" aria-hidden="true"><span>&#9662; more wires below</span></div>');set('mine',mine);
   const trh=trayHTML(V,items,false);const tr=set('tray',trh);tr.classList.toggle('on',trh.length>0);
-  tb.classList.toggle('over',!!G.over);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
+  tb.classList.toggle('over',!!G.over);tb.classList.toggle('up',!!G.up);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
   setSay(sayText(V));
   renderOverlays(V);
   layoutTable();flushFx();placeGhost(V);
@@ -276,7 +276,7 @@ const JOBTIP={71:'You may only point at the stand with the heart.',68:'The fuse 
 function cleanCap(n){return n<=1?0:n<=4?1:2}
 // the loss line names who did it: a crewmate's red is theirs, never the player's
 function redBy(w,by){return /pointed at|probe pointed|called red/.test(w)&&by!=null&&G.seats[by]?by:null}
-function overWhy(w,by,V){w=String(w||'');if(/fuse|step|burn/i.test(w))return 'The fuse ran out';const s=redBy(w,by);
+function overWhy(w,by,V){w=String(w||'');if(/end wire/.test(w))return (V&&V.seat===by?'You':G.seats[by]?G.seats[by].nm:'Someone')+' said a wrong number at an end wire';if(/fuse|step|burn/i.test(w))return 'The fuse ran out';const s=redBy(w,by);
   if(s!=null){const me=V&&V.seat===s;const nmS=me?'You':G.seats[s].nm;return nmS+(/called red/.test(w)?' called red on a wire that was not red':' cut a red wire')}
   if(/red/i.test(w))return 'A red wire was cut';return w.split(/\s+/).slice(0,6).join(' ')}
 function blameCrew(w,by,V){if(/fuse|step|burn/i.test(String(w||''))&&G.stats.miss&&G.seats.some(q=>q.human)&&!G.hist.some(h=>h.ok===0&&G.seats[h.seat].human))return 'None of the misses were yours. The crew guessed wrong. Go again.';

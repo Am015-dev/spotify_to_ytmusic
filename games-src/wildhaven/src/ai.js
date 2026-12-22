@@ -172,6 +172,7 @@ var WHAI = (function () {
   //   proj: a project level is ready -> walk Association to strength 5 (X-tokens bridge), keep a helper free, then support it
   //   (zoo / animals-at-5 plans and a big-first-building rule were tried: a little better solo, but lost 2p games; see BALANCE.md)
   var UPORD = ['animals', 'assoc', 'build', 'sponsors', 'cards'];
+  var TWORD = ['tw3', 'tw1', 'tw10', 'tw7', 'tw2', 'tw4', 'tw9', 'tw8', 'tw6', 'tw5'];   // Sea Wing: which action twist a computer player keeps first
   function slot(p, k) { return p.slots.indexOf(k) + 1; }
   function readyProj(G, s) {   // best project support available with Association at 5 and a free helper: VP value
     var p = G.pl[s]; if (p.leftUsed.indexOf(false) < 0) return null;
@@ -259,6 +260,7 @@ var WHAI = (function () {
       if (e.k === 'turn') { var pl = planMoves(G, s, L); if (pl) { if (pl.length === 1) return pl[0]; L = pl; } if (cfg.wb) L = noWeakBuild(G, s, L); }
       else if (e.k === 'build' && cfg.zoo && e.n === 0) { var hb = homeBuilds(G, s, L, st); if (hb) L = hb; }
       else if (e.k === 'assoc') { var pj = L.filter(function (m) { return m.k === 'proj'; }); if (pj.length) L = pj; }
+      else if (e.k === 'twist') { for (var tw = 0; tw < TWORD.length; tw++) { var tm = L.filter(function (m) { return m.o === TWORD[tw]; }); if (tm.length) return tm[0]; } }
       else if (e.k === 'upgrade') { for (var u = 0; u < UPORD.length; u++) { var um = L.filter(function (m) { return m.a === UPORD[u]; }); if (um.length) return um[0]; } }
     }
     if (cfg.prune !== false) L = prune(G, s, L);

@@ -28,7 +28,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     var a3 = shuffle(G, D.CARDS.filter(function (c) { return c.age === 3 && c.col !== 'purple'; }).map(function (c) { return c.id; })).slice(0, 17);
     var gl = G.x && G.x.x3 ? X.age3(G) : shuffle(G, D.CARDS.filter(function (c) { return c.col === 'purple'; }).map(function (c) { return c.id; })).slice(0, 3);
     G.decks[3] = shuffle(G, a3.concat(gl));
-    if (G.x) { X.setup(G); layAge(G, 1); }   // with a box the first pyramid lies on the table before the wonders are chosen
+    if (G.x) { X.setup(G, o); layAge(G, 1); }   // with a box the first pyramid lies on the table before the wonders are chosen
     if (o.rule) {
       var R = G.rule = clone(o.rule), Y = D.LAYOUT, L = G.tokensUp, B = G.tokensBox;
       if (R.coins != null) G.players.forEach(function (P) { P.coins = R.coins; });
@@ -37,7 +37,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
       if (R.law && L.indexOf('t-law') < 0) { B[B.indexOf('t-law')] = L[4]; L[4] = 't-law'; }
       if (R.deal) o.wonders = [wl.slice(0, 4), wl.slice(4, 8)];
     }
-    G.firstSeat = o.first != null ? o.first : rnd(G) < 0.5 ? 0 : 1; // random first player: picks the first wonder and opens Age I (W492)
+    G.firstSeat = G.lead ? 1 : o.first != null ? o.first : rnd(G) < 0.5 ? 0 : 1; // random first player: picks the first wonder and opens Age I (W492)
     if (o.wonders) {   // the first game: both cities get four fixed wonders instead of the draft; everything else is the normal set-up
       G.players.forEach(function (P, p) { P.wonders = o.wonders[p].map(function (id) { return { id: id, card: null }; }); });
       G.phase = 'play'; G.draft = { n: 8, avail: [], pool: [] }; startAge(G, 1); G.turn = G.firstSeat | 0; G.ev = [];
@@ -47,6 +47,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
   function sideToAct(G) {
     if (G.over) return null;
     if (G.pend.length) return G.pend[0].pl;
+    if (G.phase === 'draft' && G.lead) return 0;   // alone: I choose two of three, the leader gets the third
     if (G.phase === 'draft') return DRAFT_ORDER[G.draft.n] ^ (G.firstSeat | 0);
     return G.turn;
   }
@@ -208,7 +209,9 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     if (p == null) return M;
     if (G.pend.length) {
       var pd = G.pend[0];
-      if (pd.type === 'first') { M.push({ t: 'first', who: p }, { t: 'first', who: other(p) }); }
+      if (G.lead && p === 1 && pd.type === 'first') M.push({ t: 'first', who: 1 });
+      else if (G.lead && p === 1 && pd.type === 'token') M.push({ t: 'token', id: X.leadToken(G, G.tokensUp) });
+      else if (pd.type === 'first') { M.push({ t: 'first', who: p }, { t: 'first', who: other(p) }); }
       else if (pd.type === 'token') (pd.from === 'lib' ? pd.list : G.tokensUp).forEach(function (id) { M.push({ t: 'token', id: id }); });
       else if (pd.type === 'destroy') pd.list.forEach(function (id) { M.push({ t: 'destroy', id: id }); });
       else if (pd.type === 'ask') X.Q[pd.k].o(G, pd).forEach(function (v) { M.push({ t: 'ans', v: v }); });
@@ -216,6 +219,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
       return M;
     }
     if (G.phase === 'draft') { G.draft.avail.forEach(function (w) { M.push({ t: 'pick', w: w }); }); return M; }
+    if (G.lead && p === 1) return X.leadMoves(G);
     var P = G.players[p];
     available(G).forEach(function (cell) {
       if (cell.id == null) return; var c = C(cell.id);
@@ -254,9 +258,9 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     if (m.t === 'pick') {
       var k = G.draft.avail.indexOf(m.w); if (k < 0) throw new Error('bad pick');
       G.draft.avail.splice(k, 1); P.wonders.push({ id: m.w, card: null }); G.draft.n++; G.ev.push({ t: 'pick', p: p, w: m.w }); if (G.halls) X.picked(G, p, m.w);
-      if (G.draft.avail.length === 1) { var lp = DRAFT_ORDER[G.draft.n] ^ (G.firstSeat | 0), lw = G.draft.avail.pop(); G.players[lp].wonders.push({ id: lw, card: null }); G.draft.n++; G.ev.push({ t: 'pick', p: lp, w: lw, auto: 1 }); if (G.halls) X.picked(G, lp, lw); } // the last wonder of a group goes to its player without a choice (W492)
-      if (G.draft.n === 4) G.draft.avail = G.draft.pool.slice(4, 8);
-      if (G.draft.n >= 8) { G.phase = 'play'; startAge(G, 1); G.turn = G.firstSeat | 0; } // the player who picked the first wonder opens Age I
+      if (G.draft.avail.length === 1) { var lp = G.lead ? 1 : DRAFT_ORDER[G.draft.n] ^ (G.firstSeat | 0), lw = G.draft.avail.pop(); G.players[lp].wonders.push({ id: lw, card: null }); G.draft.n++; G.ev.push({ t: 'pick', p: lp, w: lw, auto: 1 }); if (G.halls) X.picked(G, lp, lw); if (G.lead) X.leadWonder(G, lw); } // the last wonder of a group goes to its player without a choice (W492)
+      var half = G.draft.pool.length / 2; if (G.draft.n === half) G.draft.avail = G.draft.pool.slice(half);
+      if (G.draft.n >= 2 * half) { G.phase = 'play'; startAge(G, 1); G.turn = G.firstSeat | 0; } // the player who picked the first wonder opens Age I
       return G;
     }
     if (m.t === 'first') { G.turn = m.who; G.pend.shift(); G.ev.push({ t: 'first', who: m.who }); return G; }
@@ -279,6 +283,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
       var q = G.pend[0]; if (!q || q.type !== 'ask' || X.Q[q.k].o(G, q).indexOf(m.v) < 0) throw new Error('bad answer');
       G.pend.shift(); X.Q[q.k].f(G, q, m.v); endMoveAfterPend(G); return G;
     }
+    if (m.t === 'lead') { G.lastTaker = p; endMove(G, X.lead(G, m)); return G; }
     if (m.t === 'plot') { if (!X.plotMoves(G, p).some(function (x) { return x.id === m.id; })) throw new Error('bad plot'); G.mid = 1; G.plotted = 1; X.trigger(G, p, m.id); finishTurn(G); return G; }   // on top of the turn
     if (m.t === 'prep') { G.lastTaker = p; X.prep(G, p, m.i, m.id); endMove(G, false); return G; }
     if (m.t === 'god') { G.lastTaker = p; X.callGod(G, p, m); endMove(G, false); return G; }
@@ -305,7 +310,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
   function checkInvariants(G) {
     var e = [], seen = {};
     function see(id, w) { if (id == null) return; if (seen[id]) e.push('dup ' + id + ' ' + w + '/' + seen[id]); seen[id] = w; }
-    G.players.forEach(function (P, p) { P.cards.forEach(function (id) { see(id, 'city' + p); }); P.wonders.forEach(function (w) { if (w.card) see(w.card, 'wond' + p); }); if (P.coins < 0) e.push('neg coins'); });
+    G.players.forEach(function (P, p) { P.cards.forEach(function (id) { see(id, 'city' + p); }); P.wonders.forEach(function (w) { if (w.card && w.card !== 'leader') see(w.card, 'wond' + p); }); if (P.coins < 0) e.push('neg coins'); });
     G.discard.forEach(function (id) { see(id, 'disc'); }); G.pyr.forEach(function (c) { if (c.taken && c.id != null) { } });
     var tk = {}; G.players.forEach(function (P) { P.tokens.forEach(function (t) { if (tk[t]) e.push('dup token ' + t); tk[t] = 1; }); });
     G.tokensUp.forEach(function (t) { if (tk[t]) e.push('token both'); });
@@ -314,7 +319,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
     if (G.phase === 'play' && !G.over && !G.pend.length && sideToAct(G) != null && !validMoves(G).length) e.push('stuck');
     return e;
   }
-  var X = D.boxRules({ other: other, shuffle: shuffle, covered: covered, builtWonders: builtWonders, purse: purse, spend: spend, addCoins: addCoins, milMove: milMove, checkSci: checkSci, hasTok: hasTok, win: win, cap: cap, raise: raise, gainCard: gainCard, count: count, ownsSym: ownsSym, sciCounts: sciCounts });
+  var X = D.boxRules({ other: other, shuffle: shuffle, covered: covered, builtWonders: builtWonders, purse: purse, spend: spend, addCoins: addCoins, milMove: milMove, checkSci: checkSci, hasTok: hasTok, win: win, cap: cap, raise: raise, gainCard: gainCard, count: count, ownsSym: ownsSym, sciCounts: sciCounts, rnd: rnd, available: available });
   TT.E = { X: X, purse: purse, newGame: newGame, clone: clone, sideToAct: sideToAct, validMoves: validMoves, apply: apply, performMove: function (G, m) { return apply(G, m); }, mask: mask, score: score, buildInfo: buildInfo, wonderInfo: wonderInfo, discardGain: discardGain, available: available, covered: covered,
     count: count, fixedProd: fixedProd, choiceProd: choiceProd, sciCounts: sciCounts, ownsSym: ownsSym, hasTok: hasTok, builtWonders: builtWonders, checkInvariants: checkInvariants, other: other, C: C, milVP: milVP, guildCount: guildCount, cap: cap, unitPrice: unitPrice, payFor: payFor, rnd: rnd };
   if (typeof module !== 'undefined') module.exports = TT.E;

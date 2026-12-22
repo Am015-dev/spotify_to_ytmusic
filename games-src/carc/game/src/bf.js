@@ -6,7 +6,7 @@ const MINC=30,MAXC=118;// cell size in screen pixels
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
 Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{},mp:{},fxSeen:0,view:{s:.4,x:0,y:0},camp:null,first:false,moved:false,
-  legal:[],rots:[],figs:[],ov:[],setup:{rivals:1,lv:'easy',river:false,ic:false,tb:false,abb:true},tween:0,overT:0,lastKey:null,humanTurns:0});
+  legal:[],rots:[],figs:[],ov:[],setup:{people:1,nofield:false,rivals:1,lv:'easy',river:false,ic:false,tb:false,abb:true,wy:false,kr:false},tween:0,overT:0,lastKey:null,humanTurns:0});
 try{UI.first=localStorage.getItem('rv_seen')!=='1';UI.speed=localStorage.getItem('rv_fast')==='1'?3:1}catch(e){}
 const human=()=>G&&G.pl.some(p=>p.human);
 // Addendum 7: PLAY is clean; HINTS (top-bar toggle, off by default) turns on previews, badges, ratings and the bulb; the coached game always teaches
@@ -27,6 +27,7 @@ function capNow(){return UI.cap&&Date.now()<UI.cap.until?UI.cap.t:''}
 const FEATW={C:'town',R:'road',M:'priory',F:'field',G:'garden'},isRing=F=>!!F&&(F.ty==='M'||F.ty==='G');
 function scoreCap(d,final){const F=G.fd[d.r];const ty=F?FEATW[F.ty]:'feature',n=F&&!isRing(F)?(F.tiles||[]).length:0;
   const ws=d.win&&d.win.length?d.win:[d.by||0],nm=ws.length>2?ws.length+' players':ws.length===2?(ws.some(i=>P(i).human)?'You both':'Both'):who(ws[0]);   // a shared score stays short
+  if(d.extra==='sprite')return `${nm} +${d.pts}: the sprite`;
   const why=F&&F.ty==='F'?`field, ${d.n||d.pts/3|0} town${(d.n||d.pts/3|0)===1?'':'s'}`:isRing(F)?d.early?'abbot called home':(d.pts>=9?'full ':'unfinished ')+ty:`${final?'unfinished ':'finished '}${ty}, ${n} tile${n===1?'':'s'}${F&&F.ty==='C'&&F.pen?`, ${F.pen} banner${F.pen>1?'s':''}`:''}`;
   return `${nm} +${d.pts}: ${why}`}
 // ---------- view: world units are 100 per tile; the world div is translated and scaled ----------
@@ -82,7 +83,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show)return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm'))return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -162,7 +163,10 @@ function renderMeeples(){const live={};
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
   for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
-  UI.figs=[];if(!myTurn('fig'))return;const p=sideToAct(),T=G.tiles[G.cur.k],all=figMoves(p).filter(m=>m.act==='fig');if(!all.some(m=>m.k===UI.figK))UI.figK=all.length?all[0].k:'f';const moves=all.filter(m=>m.k===UI.figK);
+  UI.figs=[];if(!myTurn('fig'))return;const p=sideToAct(),T=G.tiles[G.cur.k],FM=figMoves(p),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr');
+  {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||((UI.figK==='lady'||UI.figK==='spr')&&ex.some(m=>m.act===UI.figK));
+    if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':'f'}}
+  const moves=all.filter(m=>m.k===UI.figK);
   const byL={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);
   const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
   if(up>1&&UI.tl[G.cur.k]){const e=UI.tl[G.cur.k];e.classList.add('lift');e.style.scale=up;for(const id in UI.mp){const o=UI.mp[id]._o;if(o&&Math.max(Math.abs(o.wx-cx),Math.abs(o.wy-cy))<50*up+20)UI.mp[id].classList.add('under')}}
@@ -170,6 +174,7 @@ function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.c
     ms.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+(TSEG[T.t][+l].ty==='F'&&m.k!=='pig'?' lie':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
       b.setAttribute('aria-label',`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(nm&&ms.length===1||nm&&i===0){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
       addOv(b,wx,wy,{dx:ms.length>1?(i-(ms.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}
+  if(ex.length)xpSpots(p);
   clearTimeout(UI.figT);UI.figT=setTimeout(figShow,700);
   placeOverlay()}
 // ---------- ghost finger (first game, and chapters that give hints): points at the move the computer would pick ----------
@@ -188,12 +193,12 @@ function updateGhost(){const old=$('#ghost');if(old)old.remove();if(!hintOn()||!
     else{const [wx,wy]=spotWorld(G.cur.k,UI.hintFig.l);const b=UI.figs.find(q=>q._m.k===UI.hintFig.k&&q._m.l===UI.hintFig.l);if(b)b.classList.add('hintspot');showGhost(wx,wy,null,null,b?b._o.dx:0)}}}
 // ---------- top strip, hand, status ----------
 function renderTop(){const el=$('#seats'),cur=UI.step&&!myTurn()?UI.step.p:sideToAct();el.dataset.n=G.pl.length;el.innerHTML=G.pl.map(p=>{const s=p.sup,wait=UI.show?goneFrom().filter(([,e])=>e._f.p===p.i&&e._f.k==='f').length:0;   // followers whose walk home has not been shown yet
-    return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${s.abb?fi('abbot',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}</span></div>`}).join('');
+    return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${s.abb?fi('abbot',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}${xpHeld(p.i)}</span></div>`}).join('');
   $('#left').innerHTML=`<i class="pile"></i><svg class="plain" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span class="lt"><b>${tilesLeft()}</b><small>tiles</small></span>`+(G.rules&&G.rules.peek&&nextTile()!=null?`<span class="nextt" role="img" aria-label="Next tile"><em>Next</em>${tileSvg(nextTile(),0)}</span>`:'');renderMats()}
 // wide screens: a player mat on each side of the board (you left, rivals right) with the pieces still in hand and the points by kind
 function renderMats(){if(innerWidth<1200||UI.show&&$('#matL').firstChild)return;const me=Math.max(0,G.pl.findIndex(p=>p.human)),n=G.pl.length-1;
   const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over&&!Object.values(UI.owe||{}).some(o=>o>0)?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig'],['abbot','abb']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q]||0)+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,(all[q]||0)-(s[q]||0)))).join('');   // a faded slot = that piece is on the board
-    return `<section class="mat" style="--c:${PCOL[p.i]}"><div class="mhead"><img src="${rivalPic(p)||MEDIA+'camp-garnet.webp'}" alt=""><h2>${esc(who(p.i))}</h2></div><h3>Followers</h3><div class="mset">${set}</div><dl>${[['road','Roads'],['town','Towns'],['priory','Priories']].concat(G.over?[['field','Farms']]:[],G.ex.tb&&G.over?[['goods','Goods']]:[]).map(([k,l])=>`<div><dt>${l}</dt><dd>${v(k)}</dd></div>`).join('')}</dl></section>`};
+    return `<section class="mat" style="--c:${PCOL[p.i]}"><div class="mhead"><img src="${rivalPic(p)||MEDIA+'camp-garnet.webp'}" alt=""><h2>${esc(who(p.i))}</h2></div><h3>Followers</h3><div class="mset">${set}</div><dl>${[['road','Roads'],['town','Towns'],['priory','Priories']].concat(G.over?[['field','Farms']]:[],G.ex.tb&&G.over?[['goods','Goods']]:[]).concat(p.sc.extra||p.end.extra?[['extra','Extras']]:[]).map(([k,l])=>`<div><dt>${l}</dt><dd>${v(k)}</dd></div>`).join('')}</dl></section>`};
   $('#matL').innerHTML=mat(G.pl[me]);const r=$('#matR');r.dataset.n=n;r.innerHTML=G.pl.filter(p=>p.i!==me).map(mat).join('')}
 // feedback: a tile lands with a thud + dust ring; a follower pops, then hops home to its owner's chip
 function thud(k){const e=UI.tl[k];if(!e||UI.reduce)return;const [x,y]=unkey(k),w=$('#world');
@@ -214,10 +219,11 @@ function renderHand(){const h=$('#hand');
     const b=$('#htile');b.disabled=!myTurn('place');b.classList.toggle('mine',myTurn('place'));b.style.setProperty('--c',c);$('#hturn').hidden=!(myTurn('place')&&UI.rots.length>1);
     b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`;let hp=$('#hplace');const want=!!(UI.sel&&myTurn('place'));h.classList.toggle('hassel',want);
     if(want&&!hp){hp=document.createElement('button');hp.id='hplace';hp.type='button';hp.textContent='Place here';hp.addEventListener('click',()=>{if(UI.sel)placeAt(UI.sel.x,UI.sel.y)});h.appendChild(hp)}else if(!want&&hp)hp.remove()}
+  else if(G.step==='wyrm'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='fig'){UI.handKey=null;
-    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,can=new Set(figMoves(G.cur.p).map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
+    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}}
-function holdFig(k){if(UI.figK===k||!myTurn('fig'))return;UI.figK=k;sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
+function holdFig(k){if(UI.figK===k||!myTurn('fig'))return;UI.figK=k;UI.gateR=null;if(G.wyr)xpCam();sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
 // ---------- drag the real tile from the tray onto a glowing square (a tap still turns it) ----------
 function glowAt(x,y){for(const g of document.querySelectorAll('#world .glow')){if(g.style.visibility==='hidden')continue;const r=g.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return g}return null}
 function hookDrag(b){if(!b||b._dg)return;b._dg=1;
@@ -235,24 +241,29 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   else if(sc){tn='Scoring';t=c}
   else if(G.over){tn='Final count';t='Unfinished roads, towns and fields score.'}
   else if(UI.tut&&UI.tutTile){tn='Learn';t='Tap the lit tile to go on.'}
-  else if(G.cur){const me=myTurn();const p=P(G.cur.p);tn=me?'Your turn':`${shortName(p.i)}’s turn`;
+  else if(G.cur){const me=myTurn();const p=P(G.step==='wyrm'?sideToAct():G.cur.p);tn=me?'Your turn':`${shortName(p.i)}’s turn`;
     if(me&&c&&UI.cap.intro&&G.step==='place')t=c;
     else if(me&&G.step==='place'&&UI.prev)t=UI.prev.t;
     else if(me&&G.step==='place'&&UI.sel){let l='';try{l=prevCalc(UI.sel.x,UI.sel.y,UI.sel.r).line}catch(e){}t=(hintsOn()&&l&&!/^Nothing/.test(l)?l+' ':'')+'Place here, or turn the tile.'}
     else if(me&&G.step==='place'){const f=G.pl[G.cur.p].sup.f;t=(G.cur.bonus?'Extra turn! Place your tile.':isRiver(G.cur.t)?'Place it to continue the river.':'Place it on a yellow square.')+(f===0?' No followers left: just the tile.':f===1?' Last follower in hand.':'')}
+    else if(me&&G.step==='wyrm'){tn='The wyrm';t='Step '+(7-G.wyr.mv.left)+' of 6. Tap an arrow.'}
+    else if(me&&G.step==='fig'&&UI.figK==='lady')t='Tap the knight who goes home.';
+    else if(me&&G.step==='fig'&&UI.figK==='spr')t='Tap a follower for the sprite.';
+    else if(me&&G.step==='fig'&&figMoves(G.cur.p).some(m=>m.act==='gate'&&m.k===UI.figK))t='Add it here, or anywhere through the gate.';
     else if(me)t=!UI.figs.length?'Call your abbot home, or Skip.':UI.figK==='abb'?'Add your abbot, or Skip.':`Add a ${FIGN[UI.figK]||'follower'}, or Skip.`;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
-function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step;if(key===UI.stepKey)return;UI.stepKey=key;
+function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;
   if(myTurn('place')){UI.legal=legalPlacements(G.cur.t);UI.rots=[...new Set(UI.legal.map(g=>g.r))].sort();UI.hint=null;
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;
     if(hintOn()){try{const plan=aiPlan(G.cur.p,'normal');UI.hint={x:plan.place.x,y:plan.place.y,r:plan.place.r};UI.rot=plan.place.r;UI.hintFig=null}catch(e){UI.hint=null}}
     UI.deg=UI.rot*90;UI.user=false;UI.sel=null;UI.camDue=()=>camAim()}
-  else if(myTurn('fig')){UI.legal=[];UI.hintFig=hintOn()?bestFigNow(G.cur.p,'normal'):null;UI.figK='f';if(!UI.user)UI.camDue=()=>zoomTile(G.cur.k,true)}
+  else if(myTurn('fig')){UI.legal=[];UI.hintFig=hintOn()?bestFigNow(G.cur.p,'normal'):null;UI.figK='f';if(!UI.user)UI.camDue=figMoves(G.cur.p).some(m=>m.act==='gate')?()=>xpCam():()=>zoomTile(G.cur.k,true)}
+  else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
 // ---------- the main render ----------
-function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderFigSpots();renderHand();renderStatus();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
+function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();renderStatus();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
 function save(){if(UI.tut||UI.coach||UI.lesson)return;try{if(G&&!G.over&&G.pl.some(p=>p.human)&&!UI.camp)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
 function refresh(){if(UI.sim||!G)return;const mv=UI.mv,ev=UI.fx.slice(UI.fxSeen),keep=UI.step;UI.mv=null;const fl=UI.flown;stopShow();UI.flown=fl;UI.step=keep;const L=showOn()?showSteps(ev,mv):[];
   if(!L.length){settle();return}
@@ -320,24 +331,28 @@ function finishUp(){if(UI.endShown)return;UI.endShown=true;UI.aiT&&clearTimeout(
   let tm=0;if(on)finalShow(()=>{tm=setTimeout(go,pace(1200))});else tm=setTimeout(go,UI.reduce?300:wait)}
 // the result table: winner first, points per kind so a new player sees why
 function resTable(){const ps=[...G.pl].sort((a,b)=>b.score-a.score),v=(p,k)=>((p.sc||{})[k]||0)+((p.end||{})[k]||0);
-  const rows=[['road','Roads'],['town','Towns'],['priory','Priories'],['field','Farms']];if(G.ex.tb)rows.push(['goods','Goods']);
+  const rows=[['road','Roads'],['town','Towns'],['priory','Priories'],['field','Farms']];if(G.ex.tb)rows.push(['goods','Goods']);if(G.pl.some(p=>v(p,'extra')>0))rows.push(['extra','Extras']);
   return `<table class="restab"><thead><tr><th></th>${ps.map(p=>`<th style="--c:${PCOL[p.i]}"><i></i>${esc(seatName(p))}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,l])=>`<tr><th>${l}</th>${ps.map(p=>`<td>${v(p,k)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th>${ps.map(p=>`<td>${p.score}</td>`).join('')}</tr></tfoot></table>`}
-function showResult(){const win=G.over.win,me=G.pl.find(p=>p.human);const iWon=me&&win.includes(me.i)&&win.length===1;
-  const title=!human()?G.winText:win.length>1?'A tie!':iWon?'You win!':P(win[0]).nm+' wins';
-  const rv=G.pl.find(p=>!p.human),line=UI.camp||typeof STORY==='undefined'||!me?'':(win.length>1?STORY.quickTie:iWon?STORY.quickWin:STORY.quickLose(rv?rv.nm:'The rival'));
+function showResult(){const win=G.over.win,me=G.pl.find(p=>p.human);const iWon=me&&win.includes(me.i)&&win.length===1;const many=G.pl.filter(p=>p.human).length>1;
+  const title=many?(win.length>1?'A tie!':P(win[0]).nm+' wins'):!human()?G.winText:win.length>1?'A tie!':iWon?'You win!':P(win[0]).nm+' wins';
+  const rv=G.pl.find(p=>!p.human),line=many||UI.camp||typeof STORY==='undefined'||!me?'':(win.length>1?STORY.quickTie:iWon?STORY.quickWin:STORY.quickLose(rv?rv.nm:'The rival'));
   $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Result"><h2>${esc(title)}</h2>${line?`<p class="sub">${esc(line)}</p>`:''}${resTable()}<div class="resbtns"><button class="btn big" data-a="again">Play again</button><button class="btn alt" data-a="menu">Menu</button></div></div></div>`;
   $('#modal').querySelector('[data-a=again]').onclick=()=>beginGame(UI.lastOpts);$('#modal').querySelector('[data-a=menu]').onclick=()=>showStart()}
 // ---------- start screen, menu, rules ----------
 function savedGame(){try{const g=JSON.parse(localStorage.getItem(SAVE));return g&&g.v===1&&!g.over?g:null}catch(e){return null}}
-function showStart(){closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
+function setupClamp(){const o=UI.setup,cap=o.ic?6:5;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
+function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
-  $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${tutFirst()?tutBtn('btn alt'):''}<button class="btn big" data-a="play">Play vs computer</button>
+  const rivalVals=[[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals']].filter(v=>v[0]<=(o.ic?6:5)-o.people);
+  const moreOn=[...(o.people>1?[o.people+' people']:[]),...(o.rivals>3?[o.rivals+' rivals']:[]),...(o.wy?['Wyrm']:[]),...(o.kr?['Crown']:[]),...(o.nofield?['no farmers']:[])].join(', ');
+  $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${tutFirst()?tutBtn('btn alt'):''}<button class="btn big" data-a="play">${o.rivals===0?'Play together':'Play vs computer'}</button>
     <button class="btn alt" data-a="story">Journey</button>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${tutFirst()?'':tutBtn('btn alt')}
-    <div class="opts">${chips('rivals',[[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals']])}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
-    <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div><p class="sub xn">Abbot: 1 figure each, 8 gardens. More tiles: River 12, Taverns 18, Merchants 24.</p></div></div>`;
-  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else o[b.dataset.t]=!o[b.dataset.t];showStart()});
-  m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};
+    <div class="opts">${chips('rivals',rivalVals)}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
+    <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div><p class="sub xn">Abbot: 1 figure each, 8 gardens. More tiles: River 12, Taverns 18, Merchants 24.</p>
+    <button class="btn alt" data-a="more">More players and boxes${moreOn?`<small>${esc(moreOn)}</small>`:''}</button></div></div>`;
+  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else o[b.dataset.t]=!o[b.dataset.t];setupSave();showStart()});
+  m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};m.querySelector('[data-a=more]').onclick=()=>showMore();
   const c=m.querySelector('[data-a=cont]');if(c)c.onclick=loadSaved}
 // two pages: the short menu, and behind it every switch (page==='set')
 function openMenu(page){const set=page==='set',was=$('#menu');if(was){if(!set)return closeMenu();was.remove();document.removeEventListener('pointerdown',menuAway,true)}
@@ -361,7 +376,7 @@ function beginGame(o){UI.lesson=!!(o&&o.lesson);UI.camp=o&&o.camp?o.camp:null;if
 function showGoal(){const o=$('#goal');if(o)o.remove();return;if(UI.coach||UI.tut||UI.sim||!G||!human()||/[?&]scn=/.test(location.search))return;const d=document.createElement('section');d.id='goal';d.setAttribute('aria-label','Goal');
   d.innerHTML='<h2>How you win</h2><p class="gwin">Have the most points when the last tile is laid.</p><ul><li>Put a follower on a road, town or priory.</li><li>Finish it, and you score. Towns pay double.</li><li>Farmers in fields score at the very end.</li></ul><button type="button" id="goalok">Got it, start</button>';
   $('#app').appendChild(d);$('#goalok').addEventListener('click',()=>d.remove())}
-function setupOpts(){const s=UI.setup,np=1+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i?'ai':'human');return {np,seats,lv:seats.map(()=>s.lv),draw:true,ex:{river:s.river,ic:s.ic,tb:s.tb,abb:s.abb}}}
+function setupOpts(){setupClamp();const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.lv),draw:true,ex:{river:s.river,ic:s.ic,tb:s.tb,abb:s.abb,wy:s.wy,kr:s.kr},...(s.nofield?{rules:{nofield:true}}:{})}}
 function resetUI(){stopShow();UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
 function loadSaved(){const g=savedGame();if(!g)return;resetUI();G=g;UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);schedAI()}
 // ---------- gestures: drag to move, pinch / wheel to zoom, tap during a computer turn to speed it up ----------
@@ -401,4 +416,5 @@ function boot(){UI.reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion
   if(window.ResizeObserver)new ResizeObserver(()=>{if(innerWidth>=1024&&G&&!UI.show&&Math.abs(botSafe()-UI.camBot)>4)camRefresh()}).observe($('#hand'));   // desktop: the tray floats over the table, so a taller tray means a new frame
   GXV.watch(camRefresh);window.addEventListener('gxst',()=>setTimeout(camRefresh,250));   // a lesson card opening or closing changes the free band (lessonBand)
   showStart()}
+try{const sv=JSON.parse(localStorage.getItem('rv_setup')||'null');if(sv&&typeof sv==='object')for(const k in UI.setup)if(k in sv&&typeof sv[k]===typeof UI.setup[k])UI.setup[k]=sv[k]}catch(e){}
 boot();

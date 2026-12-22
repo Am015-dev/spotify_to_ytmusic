@@ -695,6 +695,7 @@ var WHT = (function () {
     }
     if (k === 'income' || k === 'breakEnd') return 'Break: every zoo collects its income';
     if (k === 'animRep') return 'Bonus: take 1 reputation?';
+    if (k === 'twist') return 'Sea Wing: pick ' + (t.n > 1 ? '2 twists' : '1 more twist') + ' for your action cards';
     if (k === 'again') return 'Double token: do ' + ACT[t.a] + ' again?';
     if (k === 'target') return 'Two zoos tie: pick the one to take from';
     return /^(Bonus|Keep)/.test(P.prompt || '') ? P.prompt : fit(P.prompt || 'Tap a lit piece to continue');

@@ -1,5 +1,5 @@
-// ---------- djinns: 22 base + 3 promos + 2 Crafters + 1 Cutpurse djinn. Our own names. Points, costs and powers of the 22 base djinns are the published ones; pub:0 = the points on the card are our guess (no public print found). ----------
-const DJN={wazira:3,hikma:4,nakhla:5,majlis:4,jawhar:3,sana:2};
+// ---------- djinns: 22 base + 3 promos + 2 Crafters + 1 Cutpurse + 2 Wonder Cities. Our own names. Points, costs and powers are the published ones; pub:0 = the points printed on the card are in no public source. ----------
+const DJN={wazira:3,hikma:4,nakhla:5,majlis:5,jawhar:3,sana:2};
 // cost: null (always on) | 'EF' (1 Sage or 1 Mystic) | 'EEF' (1 Sage + 1 Sage-or-Mystic) | 'F' (1 Mystic) | 'F+' (1+ Mystics, bidding)
 const DJINNS=[
  {k:'zarifa',s:'Every 2 Mystics you hold count as 1 good of any kind at the end.',n:'Zarifa',vp:5,cost:null,x:'At the end, every 2 Mystics you hold count as 1 good.'},
@@ -25,14 +25,17 @@ const DJINNS=[
  {k:'suqra',s:'Take the top card of the goods deck.',u:'a good',n:'Suqra',vp:8,cost:'F',x:'Take the top goods card from the deck.'},
  {k:'fath',s:'Claim a tile where only people stand.',u:'claim tile',n:'Fath',vp:4,cost:'EEF',x:'Place a camel on a tile that holds only people.'},
  // promos
- {k:'amir',pub:0,s:'1 coin when you take Advisors, 2 when a rival does.',n:'Amir',vp:5,cost:null,set:'promos',x:'Each time Advisors are taken: 1 coin to you if yours, 2 if a rival\'s.'},
- {k:'majlis',pub:0,s:'Each of your djinns is worth 4 more points.',n:'Majlis',vp:0,cost:null,set:'promos',x:`At the end, every djinn you own earns ${DJN.majlis} extra points.`,},
- {k:'dukkan',pub:0,s:'Take a good whenever a rival ends on a market tile.',n:'Dukkan',vp:0,cost:null,set:'promos',x:'When a rival finishes on a Bazaar you take a good.'},
+ {k:'amir',s:'1 coin when you take Advisors, 2 when a rival does.',n:'Amir',vp:6,cost:null,set:'promos',x:'Each time Advisors are taken: 1 coin to you if yours, 2 if a rival\'s.'},
+ {k:'majlis',pub:0,s:'Each of your djinns, this one too, is worth 5 more points.',n:'Majlis',vp:0,cost:null,set:'promos',x:`At the end, every djinn you own, this one too, earns ${DJN.majlis} extra points.`,},
+ {k:'dukkan',s:'Take a good whenever a rival ends on a market tile.',n:'Dukkan',vp:0,cost:null,set:'promos',x:'When a rival finishes on a Bazaar you take a good.'},
  // Crafters expansion
- {k:'jawhar',pub:0,s:'Each precious item is worth 3 more points.',n:'Jawhar',vp:5,cost:null,set:'artisans',x:`Each precious item you hold earns ${DJN.jawhar} extra points.`,},
- {k:'sana',pub:0,s:'Each Crafter is worth 2 more points.',n:'San’a',vp:5,cost:null,set:'artisans',x:`Each Crafter you keep earns ${DJN.sana} extra points.`,},
+ {k:'jawhar',s:'Each precious item is worth 3 more points.',n:'Jawhar',vp:6,cost:null,set:'artisans',x:`Each precious item you hold earns ${DJN.jawhar} extra points.`,},
+ {k:'sana',s:'Each Crafter is worth 2 more points.',n:'San’a',vp:6,cost:null,set:'artisans',x:`Each Crafter you keep earns ${DJN.sana} extra points.`,},
  // Cutpurse expansion
- {k:'hafiz',pub:0,s:'Cutpurses cannot take from you.',n:'Hafiz',vp:5,cost:null,set:'thieves',x:'Cutpurses cannot touch you.'}];
+ {k:'hafiz',s:'Cutpurses cannot take from you.',n:'Hafiz',vp:9,cost:null,set:'thieves',x:'Cutpurses of other players cannot touch you.'},
+ // Wonder Cities expansion
+ {k:'dafa',s:'1 coin when you push a rival back on the bid path, 2 when a rival pushes you.',n:'Dafa',vp:5,cost:null,set:'sultan',x:'Bidding on a place somebody holds pushes them back: 1 coin to you if you push a rival, 2 if a rival pushes you.'},
+ {k:'amani',s:'1 coin when you take a wish card, 2 when a rival does.',n:'Amani',vp:6,cost:null,set:'sultan',x:'Each time a wish card is taken: 1 coin to you if it is yours, 2 if a rival\'s.'}];
 const DJ={};for(const d of DJINNS)DJ[d.k]=d;
 function DJINNS_FOR(ex){return DJINNS.filter(d=>!d.set||ex[d.set])}
 function hasDj(p,k){return p.dj.includes(k)}
@@ -72,6 +75,7 @@ function trig(kind,actor,data){for(const q of G.pl){const gainC=n=>{q.coins+=n;l
   if(kind==='palace'&&hasDj(q,'qasra'))gainC(own?1:2);
   if(kind==='kill'&&hasDj(q,'khanjar'))gainC(own?1:2);
   if(kind==='vizier'&&hasDj(q,'amir'))gainC(own?1:2);
+  if(kind==='wish'&&hasDj(q,'amani'))gainC(own?1:2);
   if(kind==='drop'&&hasDj(q,'tariq')&&data&&(G.board[data.i].camel===q.i||G.board[data.i].tent===q.i))gainC(own?1:2);
   if(kind==='market'&&hasDj(q,'dukkan')&&!own&&G.rdeck.length){lg(`${q.nm}'s ${DJ.dukkan.n} slips a card from the deck.`,'good');gainCard(q,G.rdeck.shift())}}}
-function trigDj(kind){return {djinn:'harith',palace:'qasra',kill:'khanjar',vizier:'amir',drop:'tariq',market:'dukkan'}[kind]}
+function trigDj(kind){return {djinn:'harith',palace:'qasra',kill:'khanjar',vizier:'amir',drop:'tariq',market:'dukkan',wish:'amani'}[kind]}

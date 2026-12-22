@@ -69,7 +69,7 @@ const PAGES=[
   ['row',money,'5 buttons','Each player.'],
   ['row',shot(16),'33 patches','In a ring, in a new order each game. The neutral marker sits just after the smallest.'],
   ['row',leather,'5 leather patches','On the track.'],
-  ['line','In Play the first player is random. In Story and the tutorial you start.'],
+  ['line','In Play the first player is random. In the tutorial you start. On the journey you start odd stops, the rival even ones.'],
   ['note','Tap <b>All patches</b> to see them in sale order.']]},
  {id:'tips',title:'Tips',blocks:[
   ['row',gaps,'Keep edges tidy','Gaps of 1 or 2 squares are hard to fill later.'],

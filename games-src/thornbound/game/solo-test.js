@@ -3,6 +3,7 @@ require('./src/data.js');
 require('./src/solo-data.js');
 require('./src/engine.js');
 require('./src/solo.js');
+require('./src/ai.js');
 const TB=globalThis.TB;
 const S=TB.SOLO, solo=TB.solo, I=TB.internal;
 
@@ -728,7 +729,7 @@ test('autumn: Ram, Governing, Secrets, Oaths and 1 Lore in order',()=>{
   stubbed((G)=>{
     board(G);const P=player(G,{herald:-1});
     G.sim.cw=3;G.sim.co={relics:0,secrets:0,oaths:0};
-    solo.autumn();
+    solo.autumn();I.AG.solGovern();
     eq(G.sim.co.secrets,1,'governed');
     eq(P.lore,1,'Lore');
   });
@@ -742,7 +743,7 @@ test('menu: day and autumn steps call the matching procedures',()=>{
     G.clash.cards={1:[119]};
     solo.menu({step:'day',restrict:[]},G);
     eq(G.sim.main,0,'day with empty restrict does nothing');
-    solo.menu({step:'autumn'},G);
+    solo.menu({step:'autumn'},G);I.AG.solGovern();
     eq(P.lore,1,'autumn ran');
   });
 });
@@ -785,6 +786,158 @@ test('cleanup: Map Supporters go 3 to the board and the rest lost; Thorns and Br
     eq(G.sim.cw,-1,'cw reset');
     eq(G.sim.cr,-1,'cr reset');
   });
+});
+
+// ---- Thorns that change Strength, traits and commands (real engine, no stubs)
+
+// A scene with Thorn n open and a Briar in Region 0 only.
+function thornScene(n){
+  const G=scene();
+  G.sim.main=n;G.sim.side=[];G.sim.briar=[9,0,0];
+  return G;
+}
+// Puts card id alone in Region r's Active row (removed from the other Regions).
+function place(G,id,r){
+  for(const R of G.reg)R.up=R.up.filter(x=>x!==id);
+  G.reg[r].up.push(id);
+}
+// A player's basic card with a printed Invulnerable or Resilient, found in the data.
+function innateCard(){
+  for(let k=0;k<14;k++){
+    const d=I.cdef(k);
+    if((d.tr||[]).some(t=>t==='inv'||t==='res'))return k;
+  }
+  throw new Error('no basic card with inv or res');
+}
+
+test('Thorn 1 Bare Spikes: Bramble card next to a Briar gains Deadly, not elsewhere',()=>{
+  const G=thornScene(1);
+  place(G,101,0);
+  ok(I.eff(101).cm.deadly,'Deadly in Region 0');
+  place(G,101,1);
+  ok(!I.eff(101).cm.deadly,'no Deadly in Region 1');
+});
+
+test('Thorn 2 Thick Bark: Bramble card next to a Briar gains Invulnerable, not elsewhere',()=>{
+  const G=thornScene(2);
+  // Hedge Captain (105) has no printed Invulnerable, so it gains it only next to a Briar.
+  place(G,105,0);
+  ok(I.eff(105).tr.has('inv'),'Invulnerable in Region 0');
+  place(G,105,1);
+  ok(!I.eff(105).tr.has('inv'),'no Invulnerable in Region 1');
+});
+
+test('Thorn 5 Tall Growth: +3 Strength next to a Briar, not elsewhere',()=>{
+  const G=thornScene(5);
+  eq(solo.strength(0),3,'+3 in Region 0');
+  eq(solo.strength(1),0,'none in Region 1');
+});
+
+test('Thorn 7 Tangled Feet: no Rally or Retreat next to a Briar, not elsewhere',()=>{
+  const G=thornScene(7);
+  place(G,101,0);
+  eq(solo.allows(0,'cmd:rally',{card:101}),false,'Rally blocked in Region 0');
+  eq(solo.allows(0,'cmd:retreat',{card:101}),false,'Retreat blocked in Region 0');
+  eq(solo.allows(0,'cmd:ambush',{card:101}),true,'Ambush not affected');
+  place(G,101,1);
+  eq(solo.allows(0,'cmd:rally',{card:101}),true,'Rally allowed in Region 1');
+});
+
+test('Thorn 10 Wall of Green: +5 Strength next to a Briar, not elsewhere',()=>{
+  const G=thornScene(10);
+  eq(solo.strength(0),5,'+5 in Region 0');
+  eq(solo.strength(1),0,'none in Region 1');
+});
+
+test('Thorn 12 Heavy Hearts: Herald Reward doubled next to a Briar, not elsewhere',()=>{
+  stubbed((G,rec)=>{
+    G.sim.main=12;G.sim.side=[];G.sim.briar=[9,0,0];
+    player(G,{herald:0});G.pl[0].herald=-1;
+    eq(solo.mult(0),2,'doubled in Region 0');
+    eq(solo.mult(1),1,'single in Region 1');
+    solo.heraldReward(0);
+    eq(rec.gains,[[1,2,'Herald Reward']],'Influence doubled in Region 0');
+    rec.gains=[];
+    G.pl[1].herald=2;
+    solo.heraldReward(2);
+    eq(rec.gains,[[1,1,'Herald Reward']],'Influence single in Region 1');
+  });
+});
+
+test('Thorn 16 Rust and Rot: printed Invulnerable and Resilient lost next to a Briar, not elsewhere',()=>{
+  const id=innateCard();
+  const t=I.cdef(id).tr.find(x=>x==='inv'||x==='res');
+  const G=thornScene(16);
+  place(G,id,0);
+  ok(!I.eff(id).tr.has(t),'lost in Region 0');
+  place(G,id,1);
+  ok(I.eff(id).tr.has(t),'kept in Region 1');
+});
+
+test('Thorn 19 No Way Through: no Ambush or Flank next to a Briar, not elsewhere',()=>{
+  const G=thornScene(19);
+  place(G,101,0);
+  eq(solo.allows(0,'cmd:ambush',{card:101}),false,'Ambush blocked in Region 0');
+  eq(solo.allows(0,'cmd:flank',{card:101}),false,'Flank blocked in Region 0');
+  eq(solo.allows(0,'cmd:rally',{card:101}),true,'Rally not affected');
+  place(G,101,1);
+  eq(solo.allows(0,'cmd:flank',{card:101}),true,'Flank allowed in Region 1');
+});
+
+test('Thorn 21 Overgrown Paths: no Location Reward on the arrow side next to a Briar, not elsewhere',()=>{
+  const G=thornScene(21);
+  G.sim.cw=3; // Will 3: arrow R, so odd Locations
+  eq(solo.blocked(0,1),true,'R side of Region 0 blocked');
+  eq(solo.blocked(0,0),false,'L side of Region 0 open');
+  eq(solo.blocked(0,3),false,'Region 1 open');
+});
+
+test('Thorn 24 All of Them: Bramble cards next to a Briar count as Followers, not elsewhere',()=>{
+  const G=thornScene(24);
+  place(G,105,0);
+  ok(I.eff(105).fol,'Follower in Region 0');
+  place(G,105,1);
+  ok(!I.eff(105).fol,'not a Follower in Region 1');
+});
+
+test('Thorn 5 and 10 together give +8 Strength next to a Briar',()=>{
+  const G=thornScene(5);
+  G.sim.side=[10];
+  eq(solo.strength(0),8,'3 + 5');
+  eq(solo.strength(1),0,'none in Region 1');
+});
+
+// Whole games: one computer player (seat 0, level normal) against the Bramble (seat 1), factions in turn, seeds 1-40.
+test('WHOLE GAMES: 40 solo games finish in Round 5 with invariants clean after every move',()=>{
+  const FACS=['nobility','clans','uprising','gathering'];
+  const t0=Date.now();
+  let wins=0,games=0,sumMe=0,sumBr=0;
+  const problems=[];
+  for(let seed=1;seed<=40;seed++){
+    const faction=FACS[(seed-1)%FACS.length];
+    const G=TB.newGame({players:[{faction,name:'Computer'}],seed});
+    let n=0;
+    while(G.phase!=='over'){
+      if(n++>20000){problems.push('seed '+seed+': no end after 20000 decisions');break}
+      const p=TB.pending(G);
+      if(!p){problems.push('seed '+seed+': stalled in '+G.phase+' '+G.step);break}
+      const s=p.seats[0];
+      const r=TB.apply(G,TB.AI.choose(G,s,'normal'));
+      if(!r||!r.ok){problems.push('seed '+seed+': move refused: '+(r&&r.err));break}
+      const inv=TB.invariants(G);
+      if(inv.length){problems.push('seed '+seed+': invariant after move: '+inv.slice(0,2).join('; '));break}
+    }
+    games++;
+    if(G.phase==='over'){
+      if(G.round!==5)problems.push('seed '+seed+': ended in Round '+G.round);
+      if(G.over.winner===0)wins++;
+      sumMe+=G.pl[0].inf;sumBr+=G.pl[1].inf;
+    }
+  }
+  const secs=(Date.now()-t0)/1000;
+  console.log('WHOLE GAMES: '+games+' games in '+secs.toFixed(1)+' s; computer win rate '+(100*wins/games).toFixed(1)+'% ('+wins+'/'+games+'); average score computer '+(sumMe/games).toFixed(1)+', Bramble '+(sumBr/games).toFixed(1));
+  if(problems.length)throw new Error(problems.slice(0,3).join(' | '));
+  ok(secs<60,'took '+secs.toFixed(1)+' s, over 60 s');
 });
 
 console.log('solo tests: '+passed+' passed, '+failed+' failed');

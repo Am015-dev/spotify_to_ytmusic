@@ -262,7 +262,10 @@ function bfTurn(t){BF.say=t;try{bfDraw()}catch(e){}}   // the instruction line a
 // one idea at a time, in two short lines at most, above the action (guided game only, each once)
 const BF_TIPS={nofit:'Red ✗ colours fit no rack.',slide:'Leftovers slid to the middle.',tiling:'Each full rack sends one tile to the wall!',chain:'Touching tiles score more!',
   floor:'Extra tiles break: minus points.',sun:'☀ is the start tile: −1 on your floor, but you go first next round.',bonus:'Full column +7 at the end!',
-  end:'A full wall row ends the game.',keep:'Unfinished racks wait for next round.'};
+     end:'A full wall row ends the game.',keep:'Unfinished racks wait for next round.',
+   b_keep:'Walled kiln: what you leave stays there.', b_share:'Sharing kiln: you send the rest left or right.', b_chip:'A ×2 chip doubles one tile. Once a game!', b_glassx2:'Tiles on ×2 spaces score double.', b_glassbonus:'Printed spaces take only their own colour.', b_extra:'The +1 kiln holds one tile more.', b_pull:'This gold kiln pulled tiles from its neighbours.', b_spare:'Take from the 0 kiln: next floor tile is free.', b_mix:'Mixed kiln: you get one of each colour.', b_big:'The big kiln opens last.'};
+// the one new extra-box tip to show now (glass side first, then the first kiln kind present with tiles and an unseen tip)
+function bfNewTip(){if(G.ex.glass){const k='b_glass'+G.ex.glass;return bfTipSeen(k)?null:k}if(!G.fk)return null;for(const w of ['keep','share','extra','pull','spare','mix','big']){const has=G.fk.some((k,i)=>k&&(w==='pull'?k.slice(0,4)==='pull':k===w)&&G.fac[i]&&G.fac[i].length);if(has&&!bfTipSeen('b_'+w))return 'b_'+w}return null}
 function bfTipSeen(k){try{return (localStorage.getItem('sgz_tips')||'').split(',').includes(k)}catch(e){return false}}
 function bfTipMark(k){try{const a=(localStorage.getItem('sgz_tips')||'').split(',').filter(Boolean);if(!a.includes(k)){a.push(k);localStorage.setItem('sgz_tips',a.join(','))}}catch(e){}}
 function bfTip(k,force){if(UI.tut)return;if(!force&&(!UI.coach||(typeof GXH!=='undefined'&&!GXH.enabled())||bfTipSeen(k)))return;if(BF.seen['tip_'+k])return;BF.seen['tip_'+k]=1;if(!force)bfTipMark(k);BF.tip=BF_TIPS[k];bfHintSet();
@@ -513,7 +516,8 @@ function bfGuide(hp){clearTimeout(BF.idleT);if(G&&G.go&&G.go.t==='share')hp=null
   if(hp&&!G.over&&(guided||BF.fingerOn))bfFinger(bfFingerTarget(hp));else bfFinger(null);
   if(hp&&!G.over&&!BF.fingerOn&&!guided)BF.idleT=setTimeout(()=>{if(!BF.busy&&me()){BF.fingerOn=true;bfDraw()}},UI.coach?9000:16000);
   if(hp&&G.phase==='offer'&&!G.over){try{if(!UI.tut&&phLast()&&BF.lastWarn!==G.round){BF.lastWarn=G.round;bfBanner('Last round!',rl('rounds',0)||lateEnd()&&G.round>=LASTR?'Then we count':rl('endcol',0)?'A wall column will be full':'A wall row will be full');bfTip('end',true)}}catch(e){}
-    if(G.markerIn==='ctr')bfTip('sun');else if(BF.seen.took&&BF.tbl&&BF.tbl.querySelector('.nofit'))bfTip('nofit')}}
+     const nt=bfNewTip();if(nt)bfTip(nt);else if(G.markerIn==='ctr')bfTip('sun');else if(BF.seen.took&&BF.tbl&&BF.tbl.querySelector('.nofit'))bfTip('nofit')}
+  if(hp&&G.phase==='wall'&&!G.over&&validMoves(hp.i).some(m=>m.x2))bfTip('b_chip')}
 // ---------- input: everything is a tap on the thing itself ----------
 // stray taps: the menu and the board pop-ups ignore a tap that is probably meant for the board. While a tile is picked the tap only puts it back;
 // right after a take, a rack tap or a tutorial bubble tap (0.9 s) it does nothing; in the guided game they stay shut (Skip tutorial is the way out)

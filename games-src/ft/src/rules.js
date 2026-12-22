@@ -66,10 +66,10 @@ const PAGES=[
   ['row',M('djinn-'+DJINNS[1].k),'Summon','At a Shrine, pay and take a face-up djinn.'],
   ['row',M('djinn-'+DJINNS[2].k),'Use','From the turn you get it. A power with a price works once a turn, on your own turn.'],
   ['row',M('djinn-'+DJINNS[3].k),'Refill','Goods and djinns are filled up after everyone has played.'],
-  ['line','There are 22 djinns. Expansions add more, up to 28. Read them all in the Menu under Cards and pieces.']]},
+  ['line','There are 22 djinns. Expansions add more, up to 30. Read them all in the Menu under Cards and pieces.']]},
  {id:'end',title:'The end and the score',blocks:[
   ['line','When someone places their last camel, the round is finished and the game ends. It also ends if no walk is possible.'],
-  ['table',[['You score','Points'],['Coins','1 each'],['Advisors','1 each, and 10 per rival with fewer'],['Sages','2 each'],['Palm, palace','3 and 5'],['Tiles you hold','the number on each'],['Djinns','as printed'],['Goods','your best sets']]],
+  ['table',[['You score','Points'],['Coins','1 each'],['Advisors','1 each, and 10 per rival with fewer'],['Sages','2 each'],['Palm, palace','3 and 5'],['Tiles you hold','the number on each'],['Djinns','as printed; an unsent [[thieves|cutpurse]] adds 6'],['Goods','your best sets']]],
   ['note','With expansions, items, Crafters and Wonder Cities score too.']]},
  {id:'example',title:'A Mason turn',blocks:[
   ['example',exMasons,'You stop in the middle with 3 Masons. Blue rims mark blue tiles.'],
@@ -86,8 +86,8 @@ const PAGES=[
  {id:'players',title:'Two and five players',blocks:[
   ['row',M('token-camel-1'),'2 players','11 camels and two markers each, so you play twice a round.'],
   ['row',M('token-camel-2'),'3 or 4 players','8 camels and one marker each.'],
-  ['row',M('token-camel-4'),'5 players','Needs [[cities|Wonder Cities]]. 8 camels each.'],
-  ['line','Five-player track: 18, 12, 8, 5, 5, 3, 3, 1, 1, 0, 0, 0.'],
+  ['row',M('token-camel-4'),'5 players','Needs [[cities|Wonder Cities]] or [[crafters|Crafters]] for the bigger board. 8 camels each.'],
+  ['line','Five-player track: 18, 12, 8, 5, 5, 3, 3, 1, 1, 0, 0, 0. Two may bid 5, 3 or 1: the later one plays first.'],
   ['note','Other people can be computer players, people on this screen, or online.']]},
  {id:'special',title:'Special cases',blocks:[
   ['heading','Cannot pay'],['line','A bidder who can pay for no free spot takes the cheapest one and pays what is left.'],
@@ -99,27 +99,40 @@ const PAGES=[
   ['row',()=>tile('workshop',5),'Workshop','Pay 1 Crafter or 2 Mystics for an item.'],
   ['row',()=>tile('exchange',10),'Spice Exchange','Pay 4 coins for any face-up good.'],
   ['row',M('token-tent-0'),'Tent','Its tile also scores 1 per red tile around it.'],
-  ['line','The most Crafters: 3 points each. Everyone else: 2 each. A 6 by 6 board, with a Ravine and mountains.']]},
+  ['line','The most Crafters: 3 points each. Everyone else: 2 each. The board is 6 by 6: the new tiles lie in the middle. Nobody may enter the Ravine.']]},
  {id:'crafters2',title:'Items',blocks:[
   ['line','18 items. 11 are precious and score points: 6 worth 5, 3 worth 7, 2 worth 9.'],
-  ['line','7 are magic: each is used once, at most one a turn.'],
+  ['line','7 are magic: use one at any time in your turn, at most one a turn. Then it is gone.'],
   ...['carpet','lamp','flute'].map(k=>['row',M('item-'+k),ITEMS[k].n,ITEMS[k].x]),
   ['note','The game ends once all camels and the tent are placed.']]},
  {id:'crafters3',title:'More magic items',blocks:[
   ...['scimitar','talisman','horn','ring'].map(k=>['row',M('item-'+k),ITEMS[k].n,ITEMS[k].x]),
-  ['line','Mountains: two beside each Workshop. Every tile can still be reached.']]},
+  ['line','Mountains stand above and left of each Workshop. They stop people who walk, not Shadows, Masons or the tent.']]},
  {id:'cities',title:'Expansion: Wonder Cities',blocks:[
   ['row',()=>tile('city',5),'Wonder Cities','Holding 1 to 5 cities scores 5, 20, 45, 80 or 125 in all. The 5 on the tile is part of it.'],
   ['row',()=>tile('lake'),'Great Lake','Palms and palaces beside it score double.'],
-  ['line','The board is 6 by 6, or 6 by 7 with the Crafters. A fifth player may join.']]},
+  ['line','The board is 6 by 6, or 6 by 7 with the Crafters. 15 more people join. A fifth player may, too.'],
+  ['row',M('djinn-dafa'),'Dafa','1 coin when you push a rival back on the bid path, 2 when one pushes you.'],
+  ['row',M('djinn-amani'),'Amani','1 coin when you take a wish card, 2 when a rival does.']]},
+ {id:'wishes',title:'Wish cards',blocks:[
+  ['line','One lies face up on every Wonder City. End your walk there and take it, after the tribe did its work.'],
+  ['step','<b>Met already?</b> You get its coins at once.'],
+  ['step','<b>Not yet?</b> Keep it. It pays the moment you meet it.'],
+  ['line','You show goods and items for it, you never lose them. Not met at the end: no points, no loss.'],
+  ['line','Cities without a card get a new one when everyone has played.'],
+  ['note','A person your Shadows remove counts, even when Sirra lets you keep them.']]},
  {id:'thieves',title:'Expansion: Cutpurses',blocks:[
-  ['line','Hire the face-up cutpurse at a Shrine, like a djinn. Later, take its colour: every rival gives something up and you keep the best.'],
-  ['table',[['Cutpurse','Rivals give up'],['Red','a camel on a tile'],['Blue','a palm or palace'],['Green','2 goods'],['Gold','an Advisor'],['White','a djinn'],['Purple','an item']]],
-  ['note','Three promo djinns can be switched on at the start too.']]},
+  ['line','At a Shrine you may hire the face-up cutpurse instead of a djinn, for the same price. From your next turn on: send it right after the tribe of its colour did its work. Rivals choose what to give up; you take one.'],
+  ['table',[['Cutpurse','Rivals give up'],['Red','a camel on a tile'],['Blue','a palm or palace'],['Green','2 goods; you take 2'],['Gold','an Advisor'],['White','a djinn'],['Purple','an item (only with Crafters)']]],
+  ['line','A cutpurse you never send adds 6 points. Hafiz (9 points) protects you from the others.'],
+  ['note','Whoever lacks something gives what there is. The last camel stays the last, even if a red one sends it back.']]},
+ {id:'promos',title:'Expansion: three djinns',blocks:[
+  ...['amir','majlis','dukkan'].map(k=>['row',M('djinn-'+k),DJ[k].n,DJ[k].x]),
+  ['note','They are shuffled into the djinn deck.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules and numbers follow the published game. Names, card text and pictures are our own.'],
-  ['line','Changes: coins are open, and the Wonder Cities whim cards are left out.'],
-  ['line','Points on the 3 promo, 2 Crafters and 1 Cutpurse djinns are our guess.'],
+  ['line','Changes: coins and wish cards in the hand are open for all to see.'],
+  ['line','Not printed anywhere public, so ours: the card points of Majlis (0) and the coins for removing a Mason or a Crafter (5).'],
   ['line','Tip: touch anything on the table to read what it is.'],
   ['note','Art and music by Am015-dev. All sounds were trimmed, loudness-normalised and converted to MP3 for this game.']]}];
 GXR.init({key:'soq',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>{if(G){schedule();autoStep()}},

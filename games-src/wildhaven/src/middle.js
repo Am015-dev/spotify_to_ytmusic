@@ -54,7 +54,7 @@ var WHM = (function () {
         var it = el('span', 'whm-items');
         if (t[0] === 'rep') it.appendChild(el('span', '', '+2'));
         if (t[0] === 'zoo') ['afr', 'ame', 'asi', 'aus', 'eur'].forEach(function (k) { it.appendChild(el('span', 'whm-zoo' + (G.zoosAv.indexOf(k) < 0 ? ' whm-gone' : ''), iname(k))); });
-        if (t[0] === 'uni') D.unis.forEach(function (u) { var z = el('span', 'whm-uni' + (G.unisAv.indexOf(u.id) < 0 ? ' whm-gone' : ''), UNI[u.id]); it.appendChild(z); });
+        if (t[0] === 'uni') D.unis.concat(D.sea.schools.filter(function (u) { return G.unisAv.indexOf(u.id) >= 0; })).forEach(function (u) { var z = el('span', 'whm-uni' + (G.unisAv.indexOf(u.id) < 0 ? ' whm-gone' : ''), UNI[u.id] || u.name); it.appendChild(z); });
         if (t[0] === 'proj') it.appendChild(el('span', '', 'see below'));
         x.appendChild(it); h.appendChild(x);
       });
