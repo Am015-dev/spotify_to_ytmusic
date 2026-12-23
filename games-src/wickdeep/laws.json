@@ -1,40 +1,77 @@
 {
  "slug": "wickdeep",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "e687eea8",
+ "commit": "a4fd68a5",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 445,
-   "far": 11,
-   "worst": 1293,
+   "median": 281,
+   "far": 1,
+   "worst": 826,
    "jumps": 58,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 347,
-   "far": 28,
-   "worst": 598,
-   "jumps": 59,
+   "median": 179,
+   "far": 0,
+   "worst": 293,
+   "jumps": 58,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 74,
-  "silent": 44,
-  "right": 9,
-  "who": "a fresh reader who saw only the ten pictures"
+  "waits": 86,
+  "silent": 0
  },
- "emptyTouch": 6.8,
+ "emptyTouch": 8.1,
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 100,
+  "hint": 35,
   "empty": 16.8,
   "decisions": 3426
+ },
+ "own": {
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+  "commit": "e687eea8",
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 445,
+    "far": 11,
+    "worst": 1293,
+    "jumps": 58,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 347,
+    "far": 28,
+    "worst": 598,
+    "jumps": 59,
+    "scrolled": 0
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 74,
+   "silent": 44,
+   "right": 9,
+   "who": "a fresh reader who saw only the ten pictures"
+  },
+  "emptyTouch": 6.8,
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 0,
+   "hint": 100,
+   "empty": 16.8,
+   "decisions": 3426
+  }
  }
 }
