@@ -513,28 +513,28 @@
 | Turret or fixed rear arc | adds: movable arc in one of four quarters, turned by the rotate-arc action | in | box-x17-test.js the turning arc, the arc is chosen at the start |
 | Rear arc on one large ship | adds: rear arcs on small ships | in | box-x17-test.js rear arcs on small ships |
 
-### Compact heroes pack (2016, off by default): not started
+### Compact heroes pack (2016, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
-| New pilot cards, Longhaul | 4 | 0 | missing | LIST |
-| New title upgrade cards | 2 | 0 | missing | LIST |
-| New modification upgrade cards | 1 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
-| New tech upgrade cards | 2 | 0 | missing | LIST |
-| New talent upgrade cards | 2 | 0 | missing | LIST |
-| New mech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New pilot cards, Lancer II | 4 | 4 | in | LIST |
+| New pilot cards, Longhaul | 4 | 4 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 3 | 3 | in | LIST |
+| New tech upgrade cards | 2 | 2 | in | LIST |
+| New talent upgrade cards | 2 | 2 | in | LIST |
+| New mech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 20 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Deploy within range 1 of own edge | exception: one pilot deploys anywhere beyond range 3 of enemies | missing |  |
-| Stressed: no actions | exception: a tech allows boost/roll with up to 2 stress | missing |  |
-| Stress check right after the move | replaces: a tech moves it after the action | missing |  |
+| Deploy within range 1 of own edge | exception: one pilot deploys anywhere beyond range 3 of enemies | in | box-x18-test.js hal |
+| Stressed: no actions | exception: a tech allows boost/roll with up to 2 stress | in | box-x18-test.js u_warm |
+| Stress check right after the move | replaces: a tech moves it after the action | in | box-x18-test.js u_record |
 
 ### Wave 10 (2016, off by default): not started
 
