@@ -92,10 +92,10 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | Keepers of the lamps | 14 of 14 | 26 of 26 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | The hidden peoples | 13 of 15 | 17 of 17 | 0 | 0 | 0 | 2 | incomplete |
 | gloamwar | Straight to the Furnace (joke cards) | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
-| gloamwar | The fallen smithy | 6 of 6 | 9 of 10 | 0 | 0 | 0 | 1 | incomplete |
-| gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
+| gloamwar | The fallen smithy | 6 of 6 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
+| gloamwar | The five governors | 6 of 11 | 15 of 16 | 0 | 4 | 0 | 2 | incomplete |
 | gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
-| gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
+| gloamwar | Towers and catapults | 3 of 8 | 6 of 9 | 0 | 4 | 0 | 4 | incomplete |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
 | hoardbreakers | Duskholm (box B) | 21 of 31 | 49 of 51 | 2 | 0 | 7 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |

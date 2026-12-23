@@ -20,7 +20,7 @@ function pickL(c, idx, res, X) {
 }
 if (A.merge) {
   global.window = undefined;
-  const vm = require('vm'); ['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
+  const vm = require('vm'); ['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'gov.js', 'siege.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
   const D = JSON.parse(fs.readFileSync(FILE, 'utf8')), all = {};
   process.argv.slice(3).filter(f => f.endsWith('.json')).forEach(f => Object.assign(all, JSON.parse(fs.readFileSync(f, 'utf8'))));
   D.chapters.forEach((c, idx) => {
