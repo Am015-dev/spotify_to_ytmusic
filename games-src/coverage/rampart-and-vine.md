@@ -417,17 +417,17 @@
 | With x7 | combination: A wyrm tile placed during an auction moves the wyrm at once | in | x17-test.js |
 | With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | in | x41-test.js |
 
-### Field signs (first set) (2010, off by default): not started
+### Field signs (first set) (2010, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 6 | 0 | missing | LIST |
+| Land tiles | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
-| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
-| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | in | small2-test.js |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | in | small2-test.js |
+| Shapes | adds: The shapes cut roads and fields and take no follower | in | small2-test.js |
 
 ### The fever (magazine set) (2010, off by default): not started
 
@@ -586,17 +586,17 @@
 | Final scoring | adds: Robber still on the track: 3 | missing |  |
 | With x25 | combination: Robbed points can trigger a message | missing |  |
 
-### Field signs (second set) (2012, off by default): not started
+### Field signs (second set) (2012, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 6 | 0 | missing | BOOK |
+| Land tiles | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
-| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
-| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | in | small2-test.js |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | in | small2-test.js |
+| Shapes | adds: The shapes cut roads and fields and take no follower | in | small2-test.js |
 
 ### Compass roses (2012, off by default): not started
 

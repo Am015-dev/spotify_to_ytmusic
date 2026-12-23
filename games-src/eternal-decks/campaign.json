@@ -152,7 +152,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -230,7 +230,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -303,7 +303,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -382,7 +382,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -459,7 +459,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -532,7 +532,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -572,7 +572,8 @@
      "gentle": true
     },
     "hard": {
-     "prisms": 1
+     "prisms": 2,
+     "favors": 2
     }
    },
    "twist": null,
@@ -610,7 +611,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -683,7 +684,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -721,7 +722,7 @@
    },
    "levels": {
     "easy": {
-     "prisms": 4,
+     "prisms": 5,
      "favors": 3
     },
     "hard": {
@@ -763,7 +764,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -803,7 +804,7 @@
      "gentle": true
     },
     "hard": {
-     "prisms": 2
+     "prisms": 1
     }
    },
    "twist": null,
@@ -841,7 +842,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -876,7 +877,7 @@
      "prisms": 4
     },
     "hard": {
-     "level": "standard"
+     "prisms": 1
     }
    },
    "twist": null,
@@ -914,7 +915,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -925,7 +926,7 @@
    "boss": false,
    "stop": {
     "line": "Nobody has ever found the way out of this library.",
-    "new": "Two rows change their rules while you lay the puzzles.",
+    "new": "Two rows change their rules, the middle one and the bottom one.",
     "after": "Mazehorn finds your book."
    },
    "crew": [
@@ -937,312 +938,6 @@
     "personality": "Nobody has ever found the way out of this library.",
     "taunt": "Not yet.",
     "praise": "Mazehorn finds your book.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "C",
-    "level": "standard",
-    "prisms": 5
-   },
-   "levels": {
-    "easy": {
-     "level": "beginner"
-    },
-    "hard": {
-     "prisms": 3
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Make 4 puzzles on the rows, one of each level."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 60 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 60
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": [
-    {
-     "type": "title",
-     "id": "riddle",
-     "text": "Title: Road Reader"
-    }
-   ]
-  },
-  {
-   "id": "n13",
-   "act": 3,
-   "title": "The Attic Stairs",
-   "boss": true,
-   "stop": {
-    "line": "The Doorkeeper lets nobody up. He has orders.",
-    "new": "Skulls: a number laid on one is damage. Damage wins Keys.",
-    "after": "The attic door is open."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "The Doorkeeper",
-    "cast": "owl",
-    "personality": "The Doorkeeper lets nobody up. He has orders.",
-    "taunt": "Not yet.",
-    "praise": "The attic door is open.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "D",
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 4
-    },
-    "hard": {
-     "prisms": 1
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Take 4 Keys from the Doorkeeper."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 54 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 54
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": []
-  },
-  {
-   "id": "n14",
-   "act": 4,
-   "title": "The Toy Corner",
-   "boss": false,
-   "stop": {
-    "line": "Embertail wants to play. She chooses the game: statues.",
-    "new": "Secret tasks, and a bottom row that changes its rule.",
-    "after": "The toys are tidy. Almost."
-   },
-   "crew": [
-    "bones"
-   ],
-   "opponent": {
-    "name": "Embertail",
-    "cast": "ember",
-    "personality": "Embertail wants to play. She chooses the game: statues.",
-    "taunt": "Not yet.",
-    "praise": "The toys are tidy. Almost.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "E",
-    "level": "standard"
-   },
-   "levels": {
-    "easy": {
-     "prisms": 5
-    },
-    "hard": {
-     "prisms": 1
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Bring all 4 Keys home, without talking."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 54 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 54
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": []
-  },
-  {
-   "id": "c8",
-   "act": 4,
-   "title": "The Washing Line",
-   "boss": false,
-   "stop": {
-    "line": "Three sheets and one real ghost.",
-    "new": "The top row has four rules of its own.",
-    "after": "Pale Lantern burns again."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "Pale Lantern",
-    "cast": "lantern",
-    "personality": "Three sheets and one real ghost.",
-    "taunt": "Not yet.",
-    "praise": "Pale Lantern burns again.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "B",
-    "gentle": true,
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 4
-    },
-    "hard": {
-     "gentle": false
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Wake the four Hollow Sleepers and win their 4 Keys."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 58 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 58
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": [
-    {
-     "type": "table",
-     "id": "dusk",
-     "text": "Table: Dusk felt"
-    }
-   ]
-  },
-  {
-   "id": "n16",
-   "act": 4,
-   "title": "The Clock Loft",
-   "boss": true,
-   "stop": {
-    "line": "Night Count has counted to four thousand and six.",
-    "new": "Two rows change their rules.",
-    "after": "Ten hooks. Nine names."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "Night Count",
-    "cast": "count",
-    "personality": "Night Count has counted to four thousand and six.",
-    "taunt": "Not yet.",
-    "praise": "Ten hooks. Nine names.",
     "aiLevel": "normal"
    },
    "setup": {
@@ -1294,40 +989,120 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "riddle",
+     "text": "Title: Road Reader"
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "act": 3,
+   "title": "The Attic Stairs",
+   "boss": true,
+   "stop": {
+    "line": "The Doorkeeper lets nobody up. He has orders.",
+    "new": "Skulls: a number laid on one is damage. Damage wins Keys.",
+    "after": "The attic door is open."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "The Doorkeeper",
+    "cast": "owl",
+    "personality": "The Doorkeeper lets nobody up. He has orders.",
+    "taunt": "Not yet.",
+    "praise": "The attic door is open.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "D",
+    "prisms": 2
+   },
+   "levels": {
+    "easy": {
+     "gentle": true
+    },
+    "hard": {
+     "prisms": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Take 4 Keys from the Doorkeeper."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 54 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 54
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
   {
-   "id": "n17",
-   "act": 5,
-   "title": "The Chimney",
+   "id": "n14",
+   "act": 4,
+   "title": "The Toy Corner",
    "boss": false,
    "stop": {
-    "line": "Quiet now. Somebody up here is sniffing.",
-    "new": "The quiet table with three players.",
-    "after": "Wren climbs the last ladder."
+    "line": "Embertail wants to play. She chooses the game: statues.",
+    "new": "Secret tasks, and a bottom row that changes its rule.",
+    "after": "The toys are tidy. Almost."
    },
    "crew": [
-    "wren",
     "bones"
    ],
    "opponent": {
-    "name": "Ashwing",
-    "cast": "ash",
-    "personality": "Quiet now. Somebody up here is sniffing.",
+    "name": "Embertail",
+    "cast": "ember",
+    "personality": "Embertail wants to play. She chooses the game: statues.",
     "taunt": "Not yet.",
-    "praise": "Wren climbs the last ladder.",
+    "praise": "The toys are tidy. Almost.",
     "aiLevel": "normal"
    },
    "setup": {
-    "players": 3,
+    "players": 2,
     "stage": "E",
-    "gentle": true
+    "level": "standard",
+    "gentle": true,
+    "prisms": 2
    },
    "levels": {
     "easy": {
-     "prisms": 5
+     "prisms": 3
     },
     "hard": {
      "prisms": 1
@@ -1356,11 +1131,11 @@
      }
     },
     {
-     "text": "Win in 56 turns or fewer",
+     "text": "Win in 54 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 56
+      "v": 54
      }
     }
    ],
@@ -1368,35 +1143,35 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
   {
-   "id": "c9",
-   "act": 5,
-   "title": "The Moon",
-   "boss": true,
+   "id": "c8",
+   "act": 4,
+   "title": "The Washing Line",
+   "boss": false,
    "stop": {
-    "line": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
-    "new": "Secret tasks, a changing row and a thin River, without a word.",
-    "after": "Good night, Long Dark. Good morning, everybody."
+    "line": "Three sheets and one real ghost.",
+    "new": "The top row has four rules of its own.",
+    "after": "Pale Lantern burns again."
    },
    "crew": [
     "wren"
    ],
    "opponent": {
-    "name": "The Long Dark",
-    "cast": "dark",
-    "personality": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
+    "name": "Pale Lantern",
+    "cast": "lantern",
+    "personality": "Three sheets and one real ghost.",
     "taunt": "Not yet.",
-    "praise": "Good night, Long Dark. Good morning, everybody.",
+    "praise": "Pale Lantern burns again.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
-    "stage": "E",
-    "level": "standard",
+    "stage": "B",
+    "gentle": true,
     "prisms": 2
    },
    "levels": {
@@ -1404,7 +1179,162 @@
      "prisms": 4
     },
     "hard": {
-     "level": "expert"
+     "prisms": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Wake the four Hollow Sleepers and win their 4 Keys."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 58 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 58
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dusk",
+     "text": "Table: Dusk felt"
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "act": 4,
+   "title": "The Clock Loft",
+   "boss": true,
+   "stop": {
+    "line": "Night Count has counted to four thousand and six.",
+    "new": "Puzzles, while two rows change their rules.",
+    "after": "Ten hooks. Nine names."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "Night Count",
+    "cast": "count",
+    "personality": "Night Count has counted to four thousand and six.",
+    "taunt": "Not yet.",
+    "praise": "Ten hooks. Nine names.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "C",
+    "level": "standard",
+    "prisms": 5
+   },
+   "levels": {
+    "easy": {
+     "level": "beginner"
+    },
+    "hard": {
+     "prisms": 3
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Make 4 puzzles on the rows, one of each level."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 62 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 62
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n17",
+   "act": 5,
+   "title": "The Chimney",
+   "boss": false,
+   "stop": {
+    "line": "Quiet now. Somebody up here is sniffing.",
+    "new": "The changing row and the secret tasks with three at the table.",
+    "after": "Wren climbs the last ladder."
+   },
+   "crew": [
+    "wren",
+    "bones"
+   ],
+   "opponent": {
+    "name": "Ashwing",
+    "cast": "ash",
+    "personality": "Quiet now. Somebody up here is sniffing.",
+    "taunt": "Not yet.",
+    "praise": "Wren climbs the last ladder.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 3,
+    "stage": "E",
+    "level": "standard",
+    "gentle": true
+   },
+   "levels": {
+    "easy": {
+     "level": "beginner"
+    },
+    "hard": {
+     "favors": 2
     }
    },
    "twist": null,
@@ -1430,11 +1360,11 @@
      }
     },
     {
-     "text": "Win in 56 turns or fewer",
+     "text": "Win in 60 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 56
+      "v": 60
      }
     }
    ],
@@ -1442,7 +1372,82 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 5,
+   "title": "The Moon",
+   "boss": true,
+   "stop": {
+    "line": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
+    "new": "Secret tasks, two changing rows and a thin River, all at once.",
+    "after": "Good night, Long Dark. Good morning, everybody."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "cast": "dark",
+    "personality": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
+    "taunt": "Not yet.",
+    "praise": "Good night, Long Dark. Good morning, everybody.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "E",
+    "level": "expert",
+    "gentle": true,
+    "prisms": 2
+   },
+   "levels": {
+    "easy": {
+     "prisms": 3
+    },
+    "hard": {
+     "prisms": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Bring all 4 Keys home, without talking."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 55 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {

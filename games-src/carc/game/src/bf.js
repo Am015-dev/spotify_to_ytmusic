@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#c8372d','#2d62b8','#e2ae22','#3b8a45','#34323b','#a064c0'];
 const MINC=30,MAXC=118;// cell size in screen pixels
-// the added boxes of the "More players and boxes" page, one row each: k switch in G.ex (r:1 = a house rule in G.rules instead), pic picture in xpSvg, n name, t text, l label on the start card
+// the added boxes of the "More players and boxes" page, one row each: k switch in G.ex (r:1 = a house rule in G.rules instead), pic picture in xpSvg, n name, t text, l label on the start card, h:1 = not offered yet (the switch works, the row is not shown)
 const XPBOX=[
   {k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.',l:'Crown'},
   {k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.',l:'Wyrm'},
@@ -16,6 +16,10 @@ const XPBOX=[
   {k:'sk',pic:'camp',n:'Camps',t:'6 more tiles for besieged towns.',l:'Camps'},
   {k:'sh',pic:'shrine',n:'Shrines',t:'5 tiles. A shrine and a priory race for the points.',l:'Shrines'},
   {k:'fe',pic:'firework',n:'Festival',t:'10 tiles. Take any figure of yours back home.',l:'Festival'},
+  {k:'cs',pic:'sign',n:'Field signs',t:'6 tiles. All players add a follower, or all take one home.',l:'Signs'},
+  {k:'c2',pic:'sign',n:'More field signs',t:'6 more tiles with signs.',l:'More signs'},
+  {k:'ph',pic:'meeple',n:'Shadow helper',t:'A second follower on the same turn.',l:'Shadow',h:1},
+  {k:'lb',pic:'tower',n:'Little buildings',t:'Houses that make a tile worth 1 more.',l:'Houses',h:1},
   {k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.',l:'no farmers',r:1},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster'};
@@ -101,7 +105,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('flock')||myTurn('baz'))return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('flock')||myTurn('baz'))return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -174,15 +178,20 @@ function edgeGo(k){if(!myTurn('place'))return;sfx('click');const m=measure(),c=U
   const L=(($('.gedges')||{})._side||{})[k]||[];if(!L.length)return;
   L.sort((a,b)=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy)-Math.hypot(b[0]+.5-cx,b[1]+.5-cy));UI.user=true;tweenView(focusView(L[0][0]+.5,L[0][1]+.5,c),380)}
 function spotWorld(k,l){const T=G.tiles[k],[x,y]=unkey(k),sp=rotP(buildGeo(T.t).spots[l],T.r);if(TSEG[T.t][l].ty==='M')return [x*100+80,y*100+70];return [x*100+sp[0],y*100+sp[1]]}   // on a priory the follower stands beside the church, not on it
-function renderMeeples(){const live={};
-  for(const f of G.figs){const bn=f.k==='brn',id=bn?'b'+f.x+','+f.y+'|'+f.p:f.s+f.k+f.p;live[id]=f;if(UI.mp[id])continue;const k=bn?0:G.sk[f.s],l=bn?0:G.sl[f.s],[wx,wy]=bn?barnPlace(f):spotWorld(k,l);
+// two followers of one seat and kind on one segment: the second one gets the id '#2' (and is drawn 16 px right)
+const figBase=f=>f.s+f.k+f.p;
+const figIdOf=(f,n)=>figBase(f)+(n>1?'#'+n:'');
+// is the figure behind this map id still on the map? (an id with '#n' is the n-th figure of its base id)
+function figLive(id){const m=/#(\d+)$/.exec(id),base=id.replace(/#\d+$/,''),n=m?+m[1]:1;return G.figs.filter(f=>figBase(f)===base).length>=n}
+function renderMeeples(){const live={},seen={};
+  for(const f of G.figs){const bn=f.k==='brn',base=bn?'b'+f.x+','+f.y+'|'+f.p:figBase(f);seen[base]=(seen[base]||0)+1;const id=bn?base:figIdOf(f,seen[base]);live[id]=f;if(UI.mp[id])continue;const k=bn?0:G.sk[f.s],l=bn?0:G.sl[f.s],[wx,wy]=bn?barnPlace(f):spotWorld(k,l);
     const sub=f.k==='bld'||f.k==='pig',ty=bn?'C':G.fd[find(f.s)].ty,e=document.createElement('div');e.className='mp'+(UI.flown?' set':'')+(ty==='F'&&f.k!=='pig'&&f.k!=='shp'?' lie':'');e._f=f;e.setAttribute('role','button');e.setAttribute('aria-label',`${seatName(P(f.p))}: ${bn?'granary':FIGN[f.k]+' on the '+FEATW[ty]}`);e.style.setProperty('--c',PCOL[f.p]);e.innerHTML=pcHtml(FIGICON[f.k],f.p);
-    e._p=f.p;addOv(e,wx,wy,{dx:sub?26:0,dy:sub?-14:0});UI.mp[id]=e}
+    e._p=f.p;addOv(e,wx,wy,{dx:(sub?26:0)+(seen[base]>1?16:0),dy:sub?-14:0});UI.mp[id]=e}
   if(!UI.show)for(const id in UI.mp)if(!live[id]){const e=UI.mp[id];delete UI.mp[id];flyHome(e)}
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
   for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
-  UI.figs=[];keepSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM=figMoves(p),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
+  UI.figs=[];keepSpots();signSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM=figMoves(p),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
   {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
     if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
   const moves=all.filter(m=>m.k===UI.figK);
@@ -243,6 +252,7 @@ function renderHand(){const h=$('#hand');
   else if(G.step==='pre'){UI.handKey=null;if(myTurn())preHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='cart'){UI.handKey=null;if(myTurn())cartHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='keep'){UI.handKey=null;if(myTurn())keepHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='sign'){UI.handKey=null;if(myTurn())signHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='flock'){UI.handKey=null;if(myTurn())flockHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='wyrm'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='baz'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
@@ -280,6 +290,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='pre')t=validMoves(sideToAct()).some(m=>m.act==='draw')?'Draw a tile, or tap a hole for your abbey.':'Last chance for your abbey.';
     else if(me&&G.step==='cart'){tn='Your cart';t='Tap where the cart goes on.'}
     else if(me&&G.step==='keep'){tn='Small town';t='Make it a keep, or score it.'}
+    else if(G.step==='sign'){tn='Field sign';t=!G.sq||G.sq.add==null?'Choose for all players.':G.sq.add===1?'Add a second follower beside one of yours.':'Take one of these home.';if(G.pl.filter(q=>q.human).length>1&&G.sq&&G.sq.ask&&G.sq.ask.length)tn=`Field sign: ${shortName(P(G.sq.ask[0]).i)}`}
     else if(me&&G.step==='flock'){tn='Your flock';t=`${flockSum(G.cur.p)} sheep. Draw again, or drive home?`}
     else if(me&&G.step==='fig'&&UI.figK==='brn')t='Tap the corner for your granary.';
     else if(me&&G.step==='fig'&&UI.figK==='bridge')t='Tap a tile for your bridge.';
@@ -297,7 +308,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
-function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;
+function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;
   if(G.ex.sp&&G.step==='baz'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;return}
   if(myTurn('place')){UI.legal=legalPlacements(G.cur.t);if(G.ex.sp)UI.legal=UI.legal.concat(bridgeLegal());UI.rots=[...new Set(UI.legal.map(g=>g.r))].sort();UI.hint=null;
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;
@@ -307,6 +318,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else if(myTurn('pre')){UI.legal=[];UI.camDue=()=>preCam()}
   else if(myTurn('cart')){UI.legal=[];UI.camDue=()=>cartCam()}
   else if(myTurn('keep')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>keepCam()}
+  else if(myTurn('sign')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>signCam()}
   else if(myTurn('flock')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>flockCam()}
   else if(myTurn('cap')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>capCam()}
   else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}

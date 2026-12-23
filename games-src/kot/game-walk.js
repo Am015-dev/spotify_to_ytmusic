@@ -46,6 +46,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
     if (st && !done.mid && (st.vp >= 9 || st.dead) ) { done.mid = 1; await L.sleep(600); await shot('mid-game') }
     if (st && st.yld) { const lv = st.hp <= 5; if (await L.tapSel(p, '#choice:not(.hidden) [data-opt]', { text: lv ? 'yield|leave' : 'stay' })) { taps++; await L.sleep(300); continue } }
     if (st && !st.me && await L.tapSel(p, '#aiwait button')) { idle = 0; taps++; await L.sleep(250); continue }   // the rival's turn waits for my tap: skip to my turn
+    if (await L.tapSel(p, '#fgend [data-fg="next"]')) { idle = 0; taps++; await L.sleep(400); continue }   // the first game: the window at the end of a stage
     a = await L.step(p);
     if (a) { idle = 0; taps++ } else { idle++; await L.sleep(250) }
     if (idle > 400) { console.log('FAIL game-walk stuck: no tappable control for 100 s'); break }
