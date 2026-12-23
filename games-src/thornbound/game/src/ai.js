@@ -179,6 +179,10 @@ PICK.tie=(S,seat,q,mv,lv,rng)=>{const hand=S.pl[seat].hand;const c=S.clash;const
   if(rv>=1.8||rng()<0.6)return mid||mv.find(m=>m.pass);return mv.find(m=>m.pass)};
 PICK.location=(S,seat,q,mv,lv,rng)=>{let b=null,bs=-1e9;for(const m of mv){const s=locValue(S,seat,m.loc)+rng()*0.2*lv.noise;if(s>bs){bs=s;b=m}}return b};
 PICK.joustLoc=PICK.location;
+// first expansion: visit the Market when its Influence and a road card beat the reward; take the best card, replace the worst (a rival's first)
+PICK.visit=(S,seat,q,mv)=>{const l=q.ctx.l,kc=Math.max(0,...S.road.filter(Boolean).map(kcv)),full=(S.x.mk||[]).every(m=>m&&m.o===seat);return S.x.mkInf+kc*0.45-(full?1:0)>locValue(S,seat,l)?mv[0]:mv[mv.length-1]};
+PICK.market=(S,seat,q,mv)=>mv.slice().sort((a,b)=>kcv(b.kc)-kcv(a.kc))[0];
+PICK.marketSlot=(S,seat,q,mv)=>{const v=m=>{const k=S.x.mk[m.i];return k.o===seat?-kcv(k.kc):5};return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 // advanced start: a new hand only for a weak one, the best Kingdom Card, a middling card under it (never the Heir)
 PICK.advMull=(S,seat,q,mv)=>{const poor=sum(S.pl[seat].hand.map(id=>cd(S,id).s))<27;return mv.find(m=>!!m.yes===poor)||mv[0]};
 PICK.advPick=(S,seat,q,mv)=>mv.slice().sort((a,b)=>kcv(b.kc)-kcv(a.kc))[0];
