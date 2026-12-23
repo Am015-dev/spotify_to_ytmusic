@@ -14,6 +14,7 @@ async function fly(browser, url, id, W, H) {
   try {
     await p.goto(url); await sleep(900);
     await p.evaluate(() => { AIDELAY = 120; UI.sv = 'setup'; UI.seed = 4711; UI.prefs.sound = false; renderStart(); }); await sleep(150);
+    await tapOn('[data-a=boxall][data-v="0"]');   // base box only, asked by name
     if (phone && await p.locator('#cfg[hidden]').count()) await tapOn('[data-a=cfgopen]');
     if (await p.locator('[data-a=scen][data-id=' + id + ']').count()) bad.add('the flight is offered although its box is off');
     await tapOn('[data-a=boxsw][data-id=' + box + ']'); if (!await p.locator('[data-a=scen][data-id=' + id + ']').count()) bad.add('the switch does not bring the flight');

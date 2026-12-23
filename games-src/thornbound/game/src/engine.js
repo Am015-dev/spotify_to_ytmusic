@@ -538,7 +538,7 @@ AG.councilOut=d=>{const o=[{k:'stay',stay:1,label:'Leave it in the Discard Pile'
   if(!G.pl[d.seat].disc.includes(d.id))return;askPick(d.seat,'councilOut',cname(d.id)+' was removed from a Council.',o,'councilOut',d)};
 PICKH.councilOut=(seat,opt,d)=>{if(opt.stay)return;if(opt.to==='hand'){toHand(seat,d.id);stat('councilToHand')}else{toLost(d.id);rmLog(nm(seat)+' moves '+cname(d.id)+' to the Lost Pile (Keeper of Seals).',seat,[d.id],'lost','Keeper of Seals')}};
 AG.solLoc=d=>TB.solo.loc(d.l);
-AG.heraldRw=d=>{if(isSim(d.seat)){TB.solo.heraldReward(d.l);return}const {seat,l}=d,P=G.pl[seat];if(!standsAt(seat,l))return;stat('heraldRw');gainInf(seat,1,'Herald Reward','their Herald stands on '+locName(l));
+AG.heraldRw=d=>{if(G.rm.plenty){lg('Too Much of Everything: no Herald Reward this Round.',d.seat,'warn');return}if(isSim(d.seat)){TB.solo.heraldReward(d.l);return}const {seat,l}=d,P=G.pl[seat];if(!standsAt(seat,l))return;stat('heraldRw');gainInf(seat,1,'Herald Reward','their Herald stands on '+locName(l));
   for(const o of others(seat))if(standsAt(o,l))stealInf(seat,o,1,'Herald Reward',nm(o)+'\'s Herald also stands on '+locName(l));
   const items=[];for(const id of G.council.relics)if(own(id)===seat)items.push({v:id,label:cardLbl(id)+' ('+votesOf(id)+' vote'+(votesOf(id)>1?'s':'')+')'});
   const mk=G.cmk.relics[seat];for(let i=0;i<mk[0];i++)items.push({v:'mu'+i,label:'Marker (1 vote)'});for(let i=0;i<mk[1];i++)items.push({v:'mw'+i,label:'Whisper marker (1 vote)'});
@@ -634,7 +634,7 @@ AG.croneRefill=()=>{refillRoad(0)};
 kcact(30,'spring','',seat=>G.pl.some(p=>p.herald>=0)?[0,1,2,3,4,5].map(l=>({id:l,p:{l},label:'Lure Song: move Heralds to '+locName(l)+' (then discard this card)'})):[],(seat,p,ctx,j)=>{
   dropKC(seat,j,'hand','kdisc');const items=G.pl.flatMap(q=>pieces(q.seat)).filter(x=>x.l!==p.l&&x.o!==p.l).map(x=>({v:x.v,label:x.label+' (at '+locName(x.l)+')'}));
   if(items.length)askSel(seat,'sirens','Lure Song: choose which Heralds move to '+locName(p.l)+'.',items,'sirens',{l:p.l},{min:0})});
-SELH.sirens=(seat,ch,d)=>{for(const s of ch){if(s<10)G.pl[s].herald=d.l;else if(G.pl[s-10].herald!==d.l)G.pl[s-10].b=d.l}if(ch.length)lg(nm(seat)+' moves '+ch.length+' Herald'+(ch.length>1?'s':'')+' to '+locName(d.l)+'.',seat)};
+SELH.sirens=(seat,ch,d)=>{for(const s of ch.slice().sort((a,b)=>a-b)){if(s<10)G.pl[s].herald=d.l;else if(G.pl[s-10].herald!==d.l)G.pl[s-10].b=d.l}if(ch.length)lg(nm(seat)+' moves '+ch.length+' Herald'+(ch.length>1?'s':'')+' to '+locName(d.l)+'.',seat)};
 kcact(38,'spring','',seat=>G.order.some(s=>G.pl[s].hand.length)?[{label:'Melee Trial: every player secretly plays a card. Highest unique Strength claims any Location Reward'}]:[],(seat,p,ctx,j)=>{
   dropKC(seat,j,'hand','kdisc');const seats=G.order.filter(s=>G.pl[s].hand.length);const q=mkq('joust','Melee Trial: choose a card from your hand to play (secret).',seats,true);q.t='simul';q.h='joust';
   for(const s of seats)q.o[s]=G.pl[s].hand.map(id=>({t:'bid',k:'b:'+id,id,label:'Play '+cardLbl(id)}));q.pl={};if(G.sim){const id=TB.solo.draw();if(id!=null){q.pl[G.sim.s]=id;G.limbo.push(id)}}G.q=q});
@@ -907,8 +907,9 @@ TB.invariants=function(Gx){const E=[];G=Gx;const np=Gx.np;
     P.ks.forEach((T,j)=>{if(T&&T.occ!=null)put(T.occ,s+'occ'+j)});if(P.bid!=null)put(P.bid,s+'bid');for(const id of P.sup2||[])put(id,s+'sup2')}
   for(let r=0;r<NREG;r++){for(const id of Gx.reg[r].up)put(id,'up'+r);for(const id of Gx.reg[r].down)put(id,'down'+r)}
   for(const c of COUNCILS)for(const id of Gx.council[c])put(id,'council'+c);for(const id of Gx.lost)put(id,'lost');for(const id of Gx.burned)put(id,'burned');for(const id of Gx.limbo)put(id,'limbo');
+  for(const id of (Gx.x&&Gx.x.gone)||[])put(id,'gone');
   for(const P of Gx.pl)for(let k=0;k<(isSim(P.seat)?20:19);k++)if(seen[P.seat*100+k]==null)E.push('card '+(P.seat*100+k)+' is nowhere');
-  for(const id of (Gx.x&&Gx.x.gone)||[])put(id,'gone');for(const id in Gx.al||{})if(seen[id]==null)E.push('Ally '+id+' is nowhere');
+  for(const id in Gx.al||{})if(seen[id]==null)E.push('Ally '+id+' is nowhere');
   for(const P of Gx.pl)if(P.b!=null){if(seen[P.seat*100+20]==null)E.push('creature of '+P.seat+' is nowhere');if(P.b>=0&&P.b===P.herald)E.push('Herald and creature on one place')}
   const kseen={};const kput=(n,w)=>{if(kseen[n])E.push('KC '+n+' twice: '+kseen[n]+' and '+w);else kseen[n]=w};
   for(const n of Gx.kdeck)kput(n,'deck');for(const n of Gx.klimbo)kput(n,'limbo');for(const n of Gx.road)if(n)kput(n,'road');for(const n of Gx.kdisc)kput(n,'disc');for(const n of Gx.kburn)kput(n,'burn');
@@ -918,7 +919,7 @@ TB.invariants=function(Gx){const E=[];G=Gx;const np=Gx.np;
   for(let n=1;n<=(Gx.x&&Gx.x.out?66:51);n++)if(!kseen[n]&&!(Gx.x&&Gx.x.out&&Gx.x.out.includes(n)))E.push('KC '+n+' is nowhere');
   const q=Gx.q;const pendingDiscard=(Gx.ag.some(x=>x.h==='enforceHand'))||(q&&q.kind==='discardDown');
   for(const P of Gx.pl){if(P.hs<3||P.hs>8)E.push('hand size '+P.hs+' out of range for '+P.seat);if(P.hand.length>P.hs&&!pendingDiscard)E.push('hand over limit '+P.seat+': '+P.hand.length+'>'+P.hs);
-    if(P.inf<0||P.lore<0)E.push('negative tokens '+P.seat);const sp=P.supp;const tot=sp.b+sp.l+sp.r.reduce((a,b)=>a+b,0)+sp.x.reduce((a,b)=>a+b,0)+(sp.u||0);if(tot!==(isSim(P.seat)?10:5))E.push('supporters '+P.seat+' total '+tot);
+    if(P.inf<0||P.lore<0)E.push('negative tokens '+P.seat);const sp=P.supp;const tot=sp.b+sp.l+sp.r.reduce((a,b)=>a+b,0)+sp.x.reduce((a,b)=>a+b,0)+(sp.u||0);if(tot!==(isSim(P.seat)?10:5)+(sp.g||0))E.push('supporters '+P.seat+' total '+tot);
     if(sp.b<0||sp.l<0||sp.r.some(x=>x<0)||sp.x.some(x=>x<0))E.push('negative supporters');
     if(P.herald<-1||P.herald>5)E.push('bad herald');if(P.ks[2]&&!hqHas(P,'upr_hq1'))E.push('hollow slot without HQ');if(P.gate<0)E.push('gate<0');
     P.tac.forEach(t=>{if(t.mk<0)E.push('tactic markers<0')});for(let l=0;l<6;l++)if(P.mk[l]<0)E.push('mk<0');

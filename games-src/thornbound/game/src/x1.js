@@ -21,6 +21,7 @@ function setup(o){const I=TB.internal,G=I.G;
 
 // Influence lying on Location l goes to the first player who claims it
 function lying(seat,l){const I=TB.internal,G=I.G,X=G.x;
+  if(X&&X.pr)TB.x.broken(seat,l);
   if(X&&X.out)TB.x.caravan(seat,l);   // the Gold Caravan pays at every claim
   if(!X||!X.li||!X.li[l])return;
   const n=X.li[l];X.li[l]=0;I.gainInf(seat,n,'left by the Market');

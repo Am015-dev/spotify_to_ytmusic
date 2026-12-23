@@ -90,7 +90,7 @@
       hints: ['How many 7s exist? How many do you hold?', { say: 'You hold all four 7s: tap one.', target: my(7) }],
       debrief: 'All four 7s were yours, so a solo cut was free. A check mark went up.' },
     { id: 'gear', title: 'Gear card', rule: 'Gear unlocks once two wires of its number are cut. Then use it once, any time.', par: 2,
-      goal: 'Cut two 6s to unlock the gear card. Then tap it: the fuse grows back a step.',
+      goal: 'Cut two 6s to unlock the gear card. Then tap it and Use it: the fuse grows back a step.',
       setup: function () { return stack({ me: ['6', '9', '12'], s1: ['6t', '7', '11'], s2: ['7t', '11t'], eq: ['eq6'], dial: 2 }); },
       success: function () { return G.dial >= 3; },
       fail: missMsg('That wire was not a 6. Two cut 6s are what unlock the Rewind card.'),

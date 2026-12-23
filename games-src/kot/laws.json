@@ -1,0 +1,37 @@
+{
+ "slug": "crown-city-smash",
+ "commit": "77e3eedc",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 294,
+   "far": 1,
+   "worst": 743,
+   "jumps": 56,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 124,
+   "far": 1,
+   "worst": 370,
+   "jumps": 54,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 7
+ },
+ "emptyTouch": 11.4,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 2.5,
+  "easy": 7.5,
+  "hint": 35,
+  "empty": 35.2,
+  "decisions": 1076
+ }
+}

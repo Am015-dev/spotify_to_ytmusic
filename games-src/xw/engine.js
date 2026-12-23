@@ -54,9 +54,10 @@ function placeWhy(q,x,y,h){const F=q&&q.free;if(!F||![x,y,h].every(Number.isFini
   if(F.kind==='rock'){const o=Object.assign({},F.rock,{x,y,rot:h});return F.ms?msRockOK(o):rockWhy(o)}
   if(F.kind==='sat')return msSatWhy({x,y},F.r);
   const free=F.roam&&!alive().some(o=>o.side!==F.roam-1&&!o.flags.unplaced&&baseDist({x,y,h},F.b,o,B(o))<=3*RANGE);// a pilot who may start anywhere beyond range 3 of the enemy
+  const by=F.near&&(d=>d<=2*RANGE)(baseDist({x,y,h},F.b,ship(F.near),B(ship(F.near))));// a pilot who lets friends start near its own ship
   const P=corners({x,y,h},F.b),inZ=z=>P.every(c=>c.x>=z[0]-1e-6&&c.y>=z[1]-1e-6&&c.x<=z[2]+1e-6&&c.y<=z[3]+1e-6);
   const over=z=>F.b>60&&(z[1]<1||z[3]>MAT-1)&&inZ([0,0,MAT,MAT])&&P.some(c=>z[1]<1?c.y<3:c.y>MAT-3);// a turned large base may stick out of the band when it stands right at its own edge
-  if(!F.zones.some(z=>inZ(z)||over(z))&&!(free&&inZ([0,0,MAT,MAT])))return F.roam?'Too close to an enemy':'Outside your start zone';
+  if(!F.zones.some(z=>inZ(z)||over(z))&&!((free||by)&&inZ([0,0,MAT,MAT])))return F.roam?'Too close to an enemy':'Outside your start zone';
   if(alive().some(o=>o.id!==F.id&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';
   return G.rocks.some(o=>polyOverlap(P,rockPoly(o)))?'On top of an asteroid':''}
 function askShip(side,key,title,text,ids,none,fn){const opts=ids.map(id=>({k:id,l:ship(id).name,p:{x:ship(id).x,y:ship(id).y,h:ship(id).h},b:B(ship(id))}));if(none)opts.push({k:'-',l:none});return ask(side,key,title,text,opts,a=>fn(a==='-'?null:ship(a)))}
@@ -114,19 +115,21 @@ const CLOSE_MM=150;// first-game option (G.close): both squads start this far fu
 const DEPLOY_Y=s=>{const c=G&&G.close?CLOSE_MM:0;return s.side===0?RANGE-B(s)/2-5+c:MAT-RANGE+B(s)/2+5-c};// the whole base inside range 1 of its own edge (less the first-game push in)
 function deploySpots(){for(const side of [0,1]){const mine=G.ships.filter(s=>s.side===side&&!s.docked),n=mine.length;
   mine.forEach((s,k)=>Object.assign(s,{x:MAT/2+(k-(n-1)/2)*Math.min(170,(MAT-160)/Math.max(1,n)),y:DEPLOY_Y(s),h:side===0?Math.PI/2:-Math.PI/2}))}}
-function deploy(k){const I=s=>s.side===G.init?0:1;const order=G.ships.filter(s=>!s.docked).sort((a,b)=>(psOf(a)-psOf(b))||(I(a)-I(b)));const placed=[];// ascending pilot skill, initiative first on ties
+function deploy(k0){const k=()=>k0();seqEach(G.ships.filter(s=>!s.docked),(s,nx)=>hkSeq('preDeploy',nx,s),()=>deploy2(k))}
+function deploy2(k){const I=s=>s.side===G.init?0:1;const order=G.ships.filter(s=>!s.docked).sort((a,b)=>((a.flags.dps!=null?a.flags.dps:psOf(a))-(b.flags.dps!=null?b.flags.dps:psOf(b)))||(I(a)-I(b)));const placed=[];// ascending pilot skill, initiative first on ties
   for(const s of order)if(isHuman(s.side))s.flags.unplaced=true;// still in the hangar: shown at a default spot, not yet on the mat
-  seqEach(order,(s,nx)=>{if(!isHuman(s.side)){aiTurnStart(s);placed.push(s);return nx()}
+  seqEach(order,(s,nx9)=>{const nx=()=>hkSeq('placed',nx9,s,placed);if(!isHuman(s.side)){aiTurnStart(s);placed.push(s);return nx()}
     const b=B(s),spots=[];for(let i=0;i<9;i++){const x=b/2+4+(MAT-b-8)*i/8;const p={x,y:DEPLOY_Y(s),h:s.h};if(!placed.some(o=>o.side===s.side&&polyOverlap(corners(p,b),corners(o,B(o)))))spots.push({k:'x'+i,l:`Spot ${s.side===0?i+1:9-i}`,p,b})}
     if(!spots.length){s.flags.unplaced=false;placed.push(s);return nx()}
     const c0=G.close?CLOSE_MM:0,zone=s.side===0?[0,c0,MAT,RANGE+c0]:[0,MAT-RANGE-c0,MAT,MAT-c0];
-    askPlace(s.side,'deploy',`Deploy ${s.name}`,`Place ${s.name} (pilot skill ${psOf(s)}) anywhere within range 1 of your edge, facing any way. Ships deploy from the lowest pilot skill up.`,{kind:'ship',id:s.id,b,zones:[zone],roam:hkAny('roam',s)?s.side+1:0},spots.sort((a,b)=>+a.l.slice(5)-+b.l.slice(5)),null,p=>{Object.assign(s,{x:p.x,y:p.y,h:normA(p.h)});s.flags.unplaced=false;placed.push(s);nx()})},k)}
+    askPlace(s.side,'deploy',`Deploy ${s.name}`,`Place ${s.name} (pilot skill ${psOf(s)}) anywhere within range 1 of your edge, facing any way. Ships deploy from the lowest pilot skill up.`,{kind:'ship',id:s.id,b,zones:[zone],roam:hkAny('roam',s)?s.side+1:0,near:hkFold('near',null,s,placed)},spots.sort((a,b)=>+a.l.slice(5)-+b.l.slice(5)),null,p=>{Object.assign(s,{x:p.x,y:p.y,h:normA(p.h)});s.flags.unplaced=false;placed.push(s);nx()})},k)}
 // ---- round flow ----
 function startRound(){if(G.winner)return;G.round++;G.turn=G.round;G.phase='plan';G.step=1;G.touch=[];G.inCombat=false;
   if(G.ms)msRound();
   for(const s of alive()){s.dial=s.token?0:null;s.stuck=s.bumped?(s.stuck||0)+1:0;s.bumped=false;s.rockHit=false;s.fired=false;s.moved=false;s.acted=false;s.doneR=[];
     Object.assign(s.flags,{noAtk:false,juke:false,dead:false,bonus:0,rest:s.flags.restNext,restNext:false,late:false,echo:false,skipAct:false,adren:false,second:false,redline:false,redlining:false,gunned:false,gunnerFocus:false,captive:false,psT:null,peek:null,guard:false,bombed:false,ferro:false,ram:false,quick:false,flares:false,numb:false,cover:0,qdA:false,qdD:false,beta:false,brake:false,disarm:false,dust:false,miro:false,sweep:false,deb:0,debS:0})}
-  lg(-1,`Round ${G.round}: set your maneuver dials.`);
+  seqEach(alive(),(s,nx)=>hkSeq('startPlan',nx,s),startPlan)}
+function startPlan(){G.phase='plan';lg(-1,`Round ${G.round}: set your maneuver dials.`);
   for(const k of [0,1])if(!isHuman(k)&&!(typeof NET!=='undefined'&&NET.on&&NET.role==='client'))aiPlan(k);
   if([0,1].every(planDone)){refresh();beginActivationLater();return}
   refresh()}
@@ -135,7 +138,7 @@ function planDone(k){return alive().filter(s=>s.side===k).every(s=>s.dial!=null)
 function setDial(s,mi){s.dial=mi;if([0,1].every(planDone))beginActivation();else refresh()}
 function psOrder(asc){const I=s=>s.side===G.init?0:1;return alive().filter(s=>!s.token).sort((a,b)=>asc?(psOf(a)-psOf(b))||(I(a)-I(b)):(psOf(b)-psOf(a))||(I(a)-I(b)))}// [R3]
 function beginActivation(){G.phase='activate';G.step=2;G.order=psOrder(true).map(s=>s.id);G.oi=0;lg(-1,'All dials set. Ships move from lowest pilot skill up.');
-  seqEach(alive().filter(s=>hasUp(s,'u_spot')),(s,nx)=>exIntel(s,nx),()=>seqEach(psOrder(true).filter(s=>s.cloak),exDecloak,()=>{G.phase='activate';msActivationOr(nextActivation)}))}// Spotter: start of the Activation phase [#14]
+  seqEach(alive(),(s,nx)=>hkSeq('startActivation',nx,s),()=>seqEach(alive().filter(s=>hasUp(s,'u_spot')),(s,nx)=>exIntel(s,nx),()=>seqEach(psOrder(true).filter(s=>s.cloak),exDecloak,()=>{G.phase='activate';msActivationOr(nextActivation)})))}// Spotter: start of the Activation phase [#14]
 function nextActivation(){if(G.winner)return;if(G.oi<G.order.length&&hkAny('arrive',ship(G.order[G.oi])))return;
   while(G.oi<G.order.length&&!ship(G.order[G.oi]).alive)G.oi++;
   if(G.oi>=G.order.length){beginCombat();return}
@@ -157,7 +160,7 @@ function stressCheck(s,m,k){if(!(s.stress>0&&exColor(s,m).c==='r')||hkAny('redSt
     wh.map(o=>({k:''+o.i,l:mText(o.x)+(o.e.c==='g'?' (green)':''),p:finalPose(s,B(s),o.x),b:B(s)})),a=>fin(wh.find(o=>''+o.i===a)));
   fin(aiPickForcedWhite(s,wh))}
 function proceedMove(s,m){const c0=m.c;m=exColor(s,m);if(m.c!==c0)mark(m.c==='r'?'engine':m.c==='w'&&s.flags.adren?'adrenwhite':hasUp(s,'u_nib')&&m.t==='S'?'nib':'assist');s.rev=m;G.phase='activate';executeMove(s,m,()=>afterMove(s,m))}
-function mText(m){return m.s===0?'full stop':m.t==='S'?`straight ${m.s}`:m.t==='K'?`K-turn ${m.s}`:`${m.t==='B'?'bank':m.t==='L'?'loop':m.t==='H'?'half roll':'turn'} ${m.d<0?'left':'right'} ${m.s}`}
+function mText(m){return m.s===0?'full stop':m.t==='S'?`straight ${m.s}`:m.t==='K'?`K-turn ${m.s}`:m.t==='V'?`reverse ${m.d?`bank ${m.d<0?'left':'right'}`:'straight'} ${m.s}`:`${m.t==='B'?'bank':m.t==='L'?'loop':m.t==='H'?'half roll':'turn'} ${m.d<0?'left':'right'} ${m.s}`}
 // move with overlap back-up, obstacle and edge checks [R5][R6][R7]
 function executeMove(s,m,done){const b=B(s),p0={x:s.x,y:s.y,h:s.h},L=m.s===0?0:tplLen(m),total=m.s===0?0:b+L;let q=total,fin=m.s===0?Object.assign({},p0):finalPose(p0,b,m),bumpedInto=null;
   const others=alive().filter(o=>o!==s);
@@ -230,13 +233,13 @@ function poseFree(s,p){const b=B(s);if(offBoard(p,b))return false;if(alive().som
 // barrel roll anywhere along the side (5 positions per side); large bases use the template's long edge [#23][#28]
 function rollOptions(s){const out=[];const b=B(s);for(const dir of [-1,1])for(const off of rollOffsets(b)){const p=rollPose(s,b,dir,off);if(poseFree(s,p))out.push({dir,sh:Math.round(off),p})}
   if(pilotHas(s,'slide'))for(const dir of [-1,1])for(let sh=-10;sh<=10;sh++){const p=sidePose(s,dir,sh,{s:2,t:'S',d:0});if(poseFree(s,p))out.push({dir,sh,far:1,p})}
-  return out.concat(exRollBanks(s))}
+  return hkFold('rolls',out.concat(exRollBanks(s)),s)}
 // slam: any maneuver on the dial with the speed just flown; it can never be a free action (freeActs)
 function slamOptions(s){const v=s.rev&&s.moved?s.rev.s:0;return v?dialOf(s).filter(m=>m.s===v&&dialOK(s,m)&&!(s.stress&&exColor(s,m).c==='r')).map(m=>({m})):[]}
 function boostOptions(s){const out=[];for(const m of [{s:1,t:'S',d:0},{s:1,t:'B',d:-1},{s:1,t:'B',d:1}].concat(pilotHas(s,'brisa')?[{s:1,t:'T',d:-1},{s:1,t:'T',d:1}]:[])){const p=finalPose(s,B(s),m);const tp=tplPoints(s,B(s),m,4);
   if(poseFree(s,p)&&(pilotHas(s,'mirel')||s.flags.sweep||hkAny('rockOK',s)||!G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)})))out.push({m,p})}return out}
 function actLabel(a,x){if(x&&x.l&&a.opts)return x.l;if(a.a==='TL')return 'Lock onto '+ship(x).name;if(a.a==='SL')return a.l+': '+ship(x).name;if(a.a==='SB')return 'Sabotage '+ship(x).name;
-  if(a.a==='BR'||a.a==='EH')return `${a.a==='EH'?'Snap roll':'Barrel roll'} ${x.dir<0?'left':'right'}${x.far?', far':''}${x.bk?`, banking ${x.bk>0?'forward':'back'} (1 stress)`:x.sh?` (${Math.abs(x.sh)} mm ${x.sh>0?'forward':'back'})`:''}`;
+  if(a.a==='BR'||a.a==='EH')return `${a.a==='EH'?'Snap roll':'Barrel roll'} ${x.dir<0?'left':'right'}${x.far?', far':''}${x.bk?`, banking ${x.bk>0?'forward':'back'}${x.free?'':' (1 stress)'}`:x.sh?` (${Math.abs(x.sh)} mm ${x.sh>0?'forward':'back'})`:''}`;
   if(a.a==='SA')return 'Slam: '+mText(x.m);if(a.a==='DD')return `Hairpin turn ${x.m.d<0?'left':'right'}`;if(a.a==='BO')return `Boost ${x.m.t==='S'?'straight':x.m.t==='T'?'hard '+(x.m.d<0?'left':'right'):x.m.d<0?'left':'right'}`;return a.l}
 // every concrete choice of a list of actions, as {k,a,arg,l,p}
 function actOpts(s,acts){const out=[];for(const a of acts){if(a.targets)a.targets.forEach(t=>out.push({k:a.a+'|'+t,a:a.a,arg:t,l:actLabel(a,t)}));
@@ -249,7 +252,7 @@ function applyAction(s,act,arg,k9){const was=s.stress>0,k=()=>hkSeq('acted',k9,s
   if(act==='F'){rec();gainFocus(s,hasUp(s,'u_scout')?2:1,true);if(hasUp(s,'u_scout'))mark('scout');lg(s.side,`${sname(s)} focuses.`);fx('token',{id:s.id,k2:'focus'});k();return true}// Scout Specialist: every focus action, free ones too [#25]
   if(act==='E'){rec();s.evade++;lg(s.side,`${sname(s)} readies an evade.`);fx('token',{id:s.id,k:'evade'});k();return true}
   if(act==='TL'){const t=ship(arg);if(!t||!lockTargets(s).includes(arg))return false;rec();if(pilotHas(t,'kade'))mark('kade');if(rangeOf(baseDist(s,B(s),t,B(t)))>3)mark('writ');lg(s.side,`${sname(s)} locks onto ${sname(t)}.`);acquireLock(s,t,k);return true}
-  if(act==='BR'){const o=rollOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(o.bk){mark('lira');addStress(s)}lg(s.side,`${sname(s)} barrel rolls ${o.dir<0?'left':'right'}.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});k();return true}
+  if(act==='BR'){const o=rollOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(o.bk&&!o.free){mark('lira');addStress(s)}lg(s.side,`${sname(s)} barrel rolls ${o.dir<0?'left':'right'}.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});k();return true}
   if(act==='BO'){const o=boostOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});lg(s.side,`${sname(s)} boosts.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0});if(!pilotHas(s,'reavg')){k();return true}
     offerFree(s,a=>a.a==='E','reavg',`${s.name}: free evade`,`After a boost ${s.name} may take a free evade action.`,ok=>{if(ok)mark('reavg');k()},['E']);return true}
   if(act==='SA'){const o=slamOptions(s)[arg];if(!o)return false;rec();lg(s.side,`${sname(s)} slams ahead: no attack this round.`);const m=exColor(s,o.m);s.rockHit=s.bumped=false;
@@ -293,17 +296,17 @@ function nextAttacker(){if(G.winner)return;
   while(G.oi<G.order.length){const s=ship(G.order[G.oi]);const psNow=psOf(s);
     {const z=!s.fired&&s.alive&&s.dmg.find(x=>x.up&&DAMAGE[x.c].k==='noatk');if(z){z.up=false;s.fired=true;lg(s.side,`${sname(s)} is dazzled and cannot attack; ${DAMAGE[z.c].n} goes facedown.`)}}
     // ships destroyed earlier this step at the same pilot skill still fire (simultaneous fire) [R10]
-    if((s.alive||s.flags.dyingPS===psNow)&&!s.fired&&(weaponsFor(s).length||feedTargets(s).length||(G.ms&&scanTargets(s).length)))break;G.oi++;flushDeaths()}
+    if((s.alive||s.flags.dyingPS===psNow)&&!s.fired&&(weaponsFor(s).length||feedTargets(s).length||(G.ms&&scanTargets(s).length)||hkAny('canInstead',s)))break;G.oi++;flushDeaths()}
   if(G.winner)return;
   if(G.oi>=G.order.length){seqEach(alive(),(s,nx)=>s.alive?hkSeq('lateCombat',nx,s):nx(),()=>{flushDeaths();if(!G.winner)endPhase()});return}
-  const s=ship(G.order[G.oi]);G.cur=s.id;G.phase='target';refresh()}
+  const s=ship(G.order[G.oi]);G.cur=s.id;hkSeq('instead',()=>{if(s.fired)return afterAttackDone(s);if(!weaponsFor(s).length&&!feedTargets(s).length&&!(G.ms&&scanTargets(s).length)){s.fired=true;return afterAttackDone(s)}G.phase='target';refresh()},s)}
 function flushDeaths(){const nextPS=G.oi<G.order.length?psOf(ship(G.order[G.oi])):-1;for(const s of G.ships)if(s.flags.dyingPS!=null&&s.flags.dyingPS!==nextPS){s.flags.dyingPS=null;bury(s)}checkWin()}
 // every weapon this ship could fire now, with its legal targets
-function weaponsFor(s){if(s.token||s.cloak||s.flags.rest||s.flags.disarm||(s.flags.noAtk&&!up(s,'u_steady'))||crit(s,'noatk'))return [];const out=[];
-  const prim={k:'P',n:'Primary weapon',atk:primary(s),rmin:1,rmax:3,arc:G.bonus&&G.bonus.id===s.id&&G.bonus.arc||s.arc,bonus:true};
-  const open=up(s,'t_open')&&s.ups.some(u=>!u.gone&&UPGRADES[u.id].slot==='Ca');const bn=G.bonus&&G.bonus.id===s.id&&G.bonus,front=up(s,'t_trigger');/* a bonus attack: the primary weapon, or only cards of one slot */const list=open||bn&&bn.only?[]:[prim];if(!bn||bn.only||bn.any)s.ups.forEach((u,i)=>{const U=UPGRADES[u.id];if(U&&U.wpn&&!u.gone&&(!bn||bn.any||U.slot===bn.only)){// secondary weapons fire from the front arc only; an auxiliary arc is for the primary weapon [#5]
+function weaponsFor(s){if(s.token||s.cloak||s.flags.rest||s.flags.disarm&&!HK.armed||(s.flags.noAtk&&!up(s,'u_steady'))||crit(s,'noatk'))return [];const out=[];
+  const prim={k:'P',n:'Primary weapon',atk:primary(s),rmin:1,rmax:3,arc:G.bonus&&G.bonus.id===s.id&&G.bonus.arc||(s.arc==='T'&&hkAny('frontOnly',s)?'F':s.arc),bonus:true};
+  const open=up(s,'t_open')&&s.ups.some(u=>!u.gone&&UPGRADES[u.id].slot==='Ca');const bn=G.bonus&&G.bonus.id===s.id&&G.bonus,front=up(s,'t_trigger')||hkAny('frontOnly',s);/* a bonus attack: the primary weapon, or only cards of one slot */const list=open||bn&&(bn.only||bn.notw==='P')?[]:[prim];if(!bn||bn.only||bn.any)s.ups.forEach((u,i)=>{const U=UPGRADES[u.id];if(U&&U.wpn&&!u.gone&&(!bn||bn.any&&bn.notw!=='U'+i||U.slot===bn.only)){// secondary weapons fire from the front arc only; an auxiliary arc is for the primary weapon [#5]
     const w={k:'U'+i,n:U.n,atk:U.wpn.atk,rmin:U.wpn.r[0],rmax:U.wpn.r[1],arc:front?'F':U.wpn.arc||(U.slot==='Tp'&&pilotHas(s,'nell')||U.slot==='Ca'&&open?'T':U.slot==='Ca'&&pilotHas(s,'edda')?s.arc:'F'),need:U.wpn.need,spend:U.wpn.spend,ui:i,bonus:false};const r=exRange(s,w);w.rmin=r[0];w.rmax=r[1];list.push(w)}});
-  for(const w of list){const t=[];for(const o of enemiesOf(s)){if(bn&&bn.target&&bn.target!==o.id)continue;if(G.touch.some(p=>(p[0]===s.id&&p[1]===o.id)||(p[1]===s.id&&p[0]===o.id))&&!exTouchOK(s,o))continue;// touching ships can't attack each other [R5]
+  for(const w of list){const t=[];for(const o of hkFold('foes',enemiesOf(s),s)){if(s.flags.disarm&&!hkAny('armed',s,w,o))continue;if(bn&&(bn.target&&bn.target!==o.id||bn.not===o.id)||hkAny('noTarget',s,o))continue;if(G.touch.some(p=>(p[0]===s.id&&p[1]===o.id)||(p[1]===s.id&&p[0]===o.id))&&!exTouchOK(s,o))continue;// touching ships can't attack each other [R5]
       const r=arcReach(s,B(s),o,B(o),w.arc);if(!r)continue;const rg=rangeOf(r.d);if(rg<w.rmin||rg>w.rmax)continue;
       if(!(G.again&&w.ui!=null)&&!exWeaponNeedOK(s,w,o))continue;
       const obstructed=!up(s,'u_steady')&&(G.rocks.some(q=>segHitsPoly(r.q,r.p,rockPoly(q)))||enemiesOf(s).some(q=>q!==o&&up(q,'m_bulk')&&segHitsPoly(r.q,r.p,corners(q,B(q)))));t.push({id:o.id,rg:hkFold('rg',rg,s,o,w),obstructed,p:r.p,q:r.q})}
@@ -325,7 +328,7 @@ function declare(s,wk,tid){if(G.phase!=='target'||G.cur!==s.id)return false;
   const d=ship(tid),again=G.again,bonus=G.bonus;G.again=false;G.bonus=null;s.fired=true;mark('wpn:'+w.n);G.phase='combat';
   exPreRoll(s,d,w,t,again,P=>rollAttack(s,d,w,t,again,bonus,P));return true}
 // a card that must be discarded: an ordnance token goes first. True = the card stays
-function spendCard(u){if(u.spare){u.spare=0;mark('spare');return true}u.gone=true;return false}
+function spendCard(u){if(u.spare){u.spare--;mark('spare');return true}u.gone=true;return false}
 function rollAttack(s,d,w,t,again,bonus,P){const WU=w.ui!=null?UPGRADES[s.ups[w.ui].id].wpn:{};let spared=false;if(WU.discard&&(WU.twice?again:!again))spared=spendCard(s.ups[w.ui]);// a two-shot missile is discarded after its second attack
   const blind=s.dmg.find(x=>x.up&&DAMAGE[x.c].k==='blinded');/* Flash Blindness: the next attack rolls no attack dice and cannot be modified */
   let nAtk=blind?0:shotDice(s,w,t,d).atk+P.extra;
@@ -357,11 +360,12 @@ function atkMods(){const A=G.atk,s=ship(A.a),d=ship(A.d),out=[];if(A.locked)retu
 const REROLL_MAX={fury:3,oldhand:2,wired:9,dorn:9,tl:99,horace:99,wailer:1,hunter:1,krell:1,iveth:1,joren:2,lone:1};
 function rerollPool(k){const A=G.atk;const idx=A.dice.map((f,i)=>i).filter(i=>!A.rr[i]);if(k==='wired')return idx.filter(i=>A.dice[i]==='focus');if(k==='horace'||k==='lone')return idx.filter(i=>A.dice[i]==='blank');return idx}
 const nearFoes=s=>enemiesOf(s).filter(o=>within(o,s,1)).length;
-const rerollMax=k=>ARER[k]?ARER[k](G.atk,ship(G.atk.a),ship(G.atk.d)).max:k==='dorn'?nearFoes(ship(G.atk.a)):k==='hunter'&&psOf(ship(G.atk.d))<=2?2:k==='oldhand'&&!PILOTS[ship(G.atk.d).pilot].uniq?1:REROLL_MAX[k];
+const rerollMax=k=>Math.min(rerollMax0(k),hkAny('rrCap',ship(G.atk.a),ship(G.atk.d))?1:99);
+const rerollMax0=k=>ARER[k]?ARER[k](G.atk,ship(G.atk.a),ship(G.atk.d)).max:k==='dorn'?nearFoes(ship(G.atk.a)):k==='hunter'&&psOf(ship(G.atk.d))<=2?2:k==='oldhand'&&!PILOTS[ship(G.atk.d).pilot].uniq?1:REROLL_MAX[k];
 function applyAtkMod(k,sel){const A=G.atk,s=ship(A.a),d=ship(A.d);const back=()=>{G.phase='amod';fx('mod',{id:s.id});refresh()};if(AMOD[k]){mark('amod:'+k);A.used.push(k);return AMOD[k](A,s,d,back)}
   if(REROLL_MAX[k]||ARER[k]){const ar=ARER[k]&&ARER[k](A,s,d),pool=ar?ar.pool:rerollPool(k);
     if(!sel){if(isHuman(s.side))return pickDice(s.side,'atk',(atkMods().find(m=>m.k===k)||{l:'Reroll'}).l,pool,rerollMax(k),x=>x?applyAtkMod(k,x):back());sel=aiRerollAtk(s,pool,rerollMax(k))}
-    mark('amod:'+k);A.used.push(k);if(k==='tl'){const lk=lockBy(s,d);if(lk!==s){mark('lender');dropLock(lk,d)}else if(s.tl===A.d)s.tl=null;else s.tl2=null;A.lockSpent=true}
+    mark('amod:'+k);A.used.push(k);A.rrUsed=true;if(k==='tl'){const lk=lockBy(s,d);if(lk!==s){mark('lender');dropLock(lk,d)}else if(s.tl===A.d)s.tl=null;else s.tl2=null;A.lockSpent=true}
     for(const i of sel){A.dice[i]=ATK_FACES[rnd(8)];A.rr[i]=true}lg(s.side,`${sname(s)} ${k==='tl'?'spends its lock and ':''}rerolls ${sel.length} ${sel.length===1?'die':'dice'}: ${diceText(A.dice)}.`);return k==='tl'?exLockSpent(s,back):back()}
   mark('amod:'+k);
   if(k==='jax'){A.used.push('jax');const pool=rerollPool('jax');for(const i of pool){A.dice[i]=ATK_FACES[rnd(8)];A.rr[i]=true}lg(s.side,`${sname(s)} rerolls everything: ${diceText(A.dice)}.`);return back()}
@@ -397,7 +401,7 @@ function compareDice(){const A=G.atk,s=ship(A.a),d=ship(A.d);const r=preview(A);
   if(A.one&&r.hits+r.crits>0){G.stats[s.id].dmg++;lg(d.side,`${sname(d)} is hit: 1 damage; the other dice are cancelled.`);return dealDamage(d,1,0,s,()=>exAfterAttack(s,d,A),{open:A.open})}
   if(A.shard&&r.hits+r.crits>0){G.stats[s.id].dmg++;mark('shard');lg(d.side,`${sname(d)} is hit by shards: 1 damage${d.stress?'':' and 1 stress token'}; the other dice are cancelled.`);return dealDamage(d,1,0,s,()=>{if(d.alive&&!d.stress)addStress(d);exAfterAttack(s,d,A)},{open:A.open})}
   if(r.hits+r.crits<=0){lg(d.side,`${sname(d)} evades every shot.`);fx('miss',{id:d.id});return exAfterAttack(s,d,A)}
-  const go=()=>exGrosh(s,r,()=>exShare(s,d,r,hurt)),hurt=()=>{if(r.hits+r.crits<=0)return exAfterAttack(s,d,A);lg(s.side,`${sname(s)} hits ${sname(d)}: ${r.hits} damage${r.crits?` and ${r.crits} critical`:''}.`);G.stats[s.id].dmg+=r.hits+r.crits;dealDamage(d,r.hits,r.crits,s,()=>exAfterAttack(s,d,A),{varn:true,open:A.open})};
+  const go=()=>exGrosh(s,r,()=>exShare(s,d,r,()=>hkSeq('takeAll',hurt,s,d,r))),hurt=()=>{if(r.hits+r.crits<=0)return exAfterAttack(s,d,A);lg(s.side,`${sname(s)} hits ${sname(d)}: ${r.hits} damage${r.crits?` and ${r.crits} critical`:''}.`);G.stats[s.id].dmg+=r.hits+r.crits;dealDamage(d,r.hits,r.crits,s,()=>exAfterAttack(s,d,A),{varn:true,open:A.open})};
   const h=r.crits>0&&friendsOf(d).find(o=>talentOn(o,'u_heat')&&within(o,d,1));if(!h)return go();
   const take=()=>{r.crits--;mark('heat');lg(h.side,`${sname(h)} takes the heat: 1 crit meant for ${sname(d)}.`);dealDamage(h,0,1,s,go)};
   if(isHuman(h.side))return ask(h.side,'heat','Take the Heat',`${d.name} is about to take ${r.crits} crit${r.crits>1?'s':''}. Should ${h.name} suffer 1 of them instead?`,[{k:'y',l:'Take the heat'},{k:'n',l:'No'}],a=>a==='y'?take():go());
@@ -415,7 +419,7 @@ function dealDamage(d,hits,crits,src,k,o){o=o||{};if(!d.alive&&d.flags.dyingPS==
   const next=()=>{if(i)destroyCheck(d,src);if(d.spared){d.spared=false;i=cards.length}// destroyed as soon as the damage reaches the hull
     if(i<cards.length&&(d.alive||d.flags.dyingPS!=null))return dealOne(d,cards[i++],src,!!k,o,next);if(cards.length)fx('hull',{id:d.id,n:cards.length});if(k)hkSeq('suffered',k,d,{sh:shH+shC,cards:cards.length},src)};next()}
 // one faceup damage card dealt straight to the ship, past its shields (Plasma Bombs) [#6]
-function dealCardDirect(d,src,k){if(!d.alive)return k&&k();dealOne(d,!d.token,src,!!k,{},()=>{fx('hull',{id:d.id,n:1});destroyCheck(d,src);if(k)k()})}
+function dealCardDirect(d,src,k){if(!d.alive)return k&&k();dealOne(d,!d.token,src,!!k,{},()=>{fx('hull',{id:d.id,n:1});destroyCheck(d,src);if(k)G.bombT?hkSeq('bombCard',k,d):k()})}
 // drawn cards wait in G.limbo while a question about them is open, so the deck count stays whole
 const hold=c=>{(G.limbo=G.limbo||[]).push(c);return c},unhold=c=>{const i=(G.limbo||[]).indexOf(c);if(i>=0)G.limbo.splice(i,1);return c};
 function dealOne(d,faceup,src,inter,o,k){if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE[x.c].k==='faceup'&&x.r<G.round))faceup=true;const human=side=>inter&&isHuman(side);
@@ -443,7 +447,7 @@ function dealOne(d,faceup,src,inter,o,k){if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE
   const fn=faceup?hkFold('faceups',pilotHas(d,'bex')?2:1,d):1;
   if(fn>1){const two=Array.from({length:fn},()=>hold(drawDamage()));const pick=j=>{const c=two[j];two.forEach((o,i)=>{if(i!==j){unhold(o);G.disc.push(o)}});mark(fn>2?'vessane':'bex');lg(d.side,`${sname(d)} draws ${fn} damage cards and keeps ${DAMAGE[c].n}.`);place(c)};
     if(human(d.side))return ask(d.side,'bex',d.name,fn>2?'Choose the damage card to resolve. The others are discarded.':'Choose the damage card to resolve. The other one is discarded.',two.map((c,j)=>({k:''+j,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),a=>pick(+a));let lo=0;two.forEach((c,i)=>{if(critRank(c)<critRank(two[lo]))lo=i});return pick(lo)}
-  place(hold(drawDamage()))}
+  const dc=faceup?hkFold('dealt',null,d):null;place(dc||hold(drawDamage()))}
 function destroyCheck(d,src){if(hullDmg(d)>=d.hull&&d.alive&&exDelayDeath(d)){if(!d.flags.doomed){d.flags.doomed=true;mark('grudge');lg(d.side,`${sname(d)} is crippled but keeps fighting until the end of combat!`)}return}
   if(hullDmg(d)>=d.hull&&d.alive){if(hkAny('save',d,src))return;const same=G.inCombat&&!!src&&!d.token&&psOf(src)===psOf(d);destroy(d,`${sname(d)} is destroyed!`,same)}}
 function critNow(d,x,inter,k){k=k||(()=>{});const K=DAMAGE[x.c].k;

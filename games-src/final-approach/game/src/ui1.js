@@ -76,7 +76,9 @@ function hasSave() { try { return !!localStorage.getItem('fa_save'); } catch (e)
 function clearSave() { try { localStorage.removeItem('fa_save'); } catch (e) { } }
 // ---------- derived numbers for the panel ----------
 // the add-on boxes (boxes.js): off by default, the choice is remembered; every list of flights on the screen comes from here
-const boxOn = id => !!(UI.prefs.boxes && UI.prefs.boxes[id]);
+const boxOn = id => !(UI.prefs.boxes2 && UI.prefs.boxes2[id] === false);   // on by default; a new key, so that everybody starts with the boxes on once
+const boxesLine = () => { const b = boxesOn(); return b.length ? 'With ' + b.length + ' extra' + (b.length === 1 ? '' : 's') + ': ' + b.map(x => x.name).join(', ') + '.' : 'Base box only.'; };
+const boxSays = () => { const n = boxesOn().length; return n === FA.BOXES.length ? 'with all extras' : n ? 'with ' + n + ' extra' + (n === 1 ? '' : 's') : 'base box only'; };
 const boxesOn = () => FA.BOXES.filter(b => boxOn(b.id));
 const flightList = () => D.scenarios.concat(...boxesOn().map(b => b.scenarios));
 const boxMark = s => s.box ? h('i.bxm', FA.BOXES.find(b => b.id === s.box).name) : null;

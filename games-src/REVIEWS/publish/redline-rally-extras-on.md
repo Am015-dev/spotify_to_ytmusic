@@ -1,0 +1,5 @@
+On: Rain, Tunnels and Gravel boxes (6 circuits in the choice and in "Surprise me", box garage and stress cards in full races and seasons, up to 9 cars); "Base box only" and "All extras"; saved settings start with the three on once.
+Off and why: rivals box (not built), promo circuits (not public). A basic race of up to 6 cars on a base circuit is the old game; box rules come with their circuit.
+Played: whole full races with the default on by taps at 402x724 and 2048x1085 (Storm Bridge, 9 cars, both finished); all 12 game tests pass (box-3 taps need a longer time limit when 7 races run at once); pictures looked at; quick build 9/14, the same 5 failures as before this change.
+Win rates, Red Canyon full race, 80 games, base -> default: hint 2 cars 71% -> 60%, 4: 44% -> 39%, 6: 23% -> 28%, 9: 20%; random 0% at every size.
+Open: Cactus Bend (2 rival lines, some arrows, one press letter) and Dune Ring (some arrows) use our values where no public picture shows them; 5 old screen-check failures (fonts, a heat card covered, missing baselines).

@@ -229,7 +229,7 @@ function bellMove(G, p, chip) {
 function copyOf(p) { for (let i = p.pot.length - 1; i >= 0; i--) { const c = p.pot[i]; if (c.c !== 'W') return c.c === 'T' ? c.as || null : ck(c); } return null; }
 // place `chip` (already out of the bag) and run its immediate power. Sets p.q for powers that need a decision, enters the post stage on a pop.
 function placeChip(G, p, chip, how) {
-  if (aunts(G) && how !== 'peek' && p.pot.length && lastPos(p) >= LASTC) { intoBowl(G, p, chip, how); return; }
+  if (aunts(G) && p.pot.length && lastPos(p) >= LASTC) { intoBowl(G, p, chip, how); return; }
   if (chip.c === 'T' && effOf(G, 'T') === 't2') { const as = copyOf(p); if (as) chip.as = as; }
   const f = p.f, eff = effOf(G, cOf(chip)), prev = p.pot[p.pot.length - 1] || null, covered = f.safe > 0, after = how === 'after', cv = vOf(chip);   // after = placed after the stop: no power that needs another draw
   if (how === 'peek') {   // Peek and Pick: placed by its number only; no power runs, and a white over the limit does not explode
@@ -272,9 +272,9 @@ function placeChip(G, p, chip, how) {
 }
 // a full pot with the bowls in play: the chip only lies in the bowl; white still counts
 function intoBowl(G, p, chip, how) {
-  const f = p.f, covered = f.safe > 0; f.safe = 0; f.dbl = false; f.canFlask = false; f.frOpen = false;
+  const f = p.f, covered = f.safe > 0; if (f.safe > 0) f.safe--; f.dbl = false; f.canFlask = false; f.frOpen = false;
   chip.pos = LASTC; chip.o = 1; p.pot.push(chip); ev(G, { t: 'place', seat: p.seat, chip: { i: chip.i, c: chip.c, v: chip.v }, pos: LASTC, mv: 0, how: how || 'draw', ruby: false, bowl: true }); use(G, 'bowl');
-  if (chip.c === 'W') { f.whites++; f.canFlask = true; if (whiteSum(p) > limitOf(G, p) && !p.boom && !f.tune) explode(G, p, covered); }
+  if (chip.c === 'W') { f.whites++; f.canFlask = true; if (whiteSum(p) > limitOf(G, p) && !p.boom && !f.tune && how !== 'peek') explode(G, p, covered); }
 }
 const bowlSum = p => p.pot.reduce((a, c) => a + (c.o ? c.v : 0), 0);
 function explode(G, p, covered) {
@@ -597,6 +597,7 @@ function H(G, p, m) {
 }
 // a side chip added after the stop: place after the last chip (no draw), run its power; whites cannot be here
 function placeChipPost(G, p, chip) {
+  if (aunts(G) && p.pot.length && lastPos(p) >= LASTC) { intoBowl(G, p, chip, 'side'); return; }
   const prev = p.pot[p.pot.length - 1];
   chip.pos = Math.min(LASTC, lastPos(p) + chip.v); p.pot.push(chip);
   ev(G, { t: 'place', seat: p.seat, chip: { i: chip.i, c: chip.c, v: chip.v }, pos: chip.pos, mv: chip.v, how: 'side', ruby: !!D.RUBY[chip.pos] });
@@ -635,8 +636,9 @@ function goldPts(G, p) {
   if (G.aunts.g === 1) return D.X2.colorPts[new Set(p.pot.filter(c => c.c !== 'W').map(c => c.c)).size];
   return 2 * p.bag.filter(c => c.c === 'P' || c.c === 'T' || (c.c !== 'W' && c.c !== 'K' && c.v > 1)).length;
 }
-// bronze 2 and 4 change the coins of this evening
+// bronze 2 and 4 change the coins of this evening. Bronze 4 also helps an exploded maker who took the points: then only the coins of the rubies count (d.own)
 function askCoins(G, p) {
+  if (p.pen.b && G.aunts.b === 4 && p.res.mode === 'vp' && p.boom && p.rubies && G.round < lastOf(G)) { ask(G, p, 'coins', { n: 2 * p.rubies, own: 1 }); return; }
   if (!p.pen.b || p.res.coins <= 0 || !(p.res.mode === 'both' || p.res.mode === 'buy' || G.round === lastOf(G))) return;
   const n = G.aunts.b === 2 ? p.res.coins : G.aunts.b === 4 ? 2 * p.rubies : 0; if (n) ask(G, p, 'coins', { n });
 }
@@ -665,9 +667,9 @@ function auntMoves(G, p, q, out) {
     case 'six': out.push(L({ t: 'six', i: -1 }, 'Done, the rest go back')); for (const c of p.six) if (c) out.push(L({ t: 'six', i: c.i }, 'Place the ' + nameOf(ck(c)))); break;
     case 'asidep': for (const c of p.aside) out.push(L({ t: 'asidep', i: c.i }, 'Place the ' + nameOf(ck(c)) + ' you laid aside')); break;
     case 'y6': yn('Pay 1 ruby: 3 more spaces', 'Leave it there'); break;
-    case 'g5': out.push(L({ t: 'g5', o: '' }, 'Start tomorrow as usual')); for (const k of new Set(p.pot.filter(c => c.v <= d.max && !c.sw).map(ck))) out.push(L({ t: 'g5', o: k }, 'Start tomorrow with the ' + nameOf(k))); break;
+    case 'g5': out.push(L({ t: 'g5', o: '' }, 'Start tomorrow as usual')); for (const k of new Set(p.pot.filter(c => c.v <= d.max && !c.sw && !c.o).map(ck))) out.push(L({ t: 'g5', o: k }, 'Start tomorrow with the ' + nameOf(k))); break;
     case 'gold': { const a = A.g[d.k].name; yn(a + ': ' + (d.k < 3 ? d.n + ' points' : d.k === 3 ? d.n + ' rubies' : 'each step costs 1 ruby tonight'), 'Keep the penny'); break; }
-    case 'coins': yn(A.b[G.aunts.b].name + ': ' + d.n + ' more coins', 'Keep the penny'); break;
+    case 'coins': yn(A.b[G.aunts.b].name + ': ' + d.n + (d.own ? ' coins' : ' more coins'), 'Keep the penny'); break;
     case 'polish': for (const x of d.opts) out.push(L({ t: 'polish', o: x.o }, x.o === '' ? 'Keep the penny' : x.o === 'both' ? 'Aunt Polish: the last two chips, one size up' : 'Aunt Polish: the ' + nameOf(x.o) + ' becomes a ' + x.o[1] * 2)); break;
     case 'again': out.push(L({ t: 'again', o: '' }, 'Keep the penny')); for (const k of d.opts) out.push(L({ t: 'again', o: k }, 'Aunt Again: one more ' + nameOf(k))); break;
     default: return false;
@@ -682,9 +684,9 @@ function auntAnswer(G, p, m, h, d) {
   else if (h === 'six') { if (m.i === -1) sixBack(p); else { const c = p.six.splice(p.six.findIndex(x => x.i === m.i), 1)[0]; ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'crow' }); placeChip(G, p, c, 'six'); } }
   else if (h === 'asidep') { const c = p.aside.splice(p.aside.findIndex(x => x.i === m.i), 1)[0]; if (p.aside.length) p.postq.unshift({ h: 'asidep' }); ev(G, { t: 'draw', seat: p.seat, chip: { i: c.i, c: c.c, v: c.v }, how: 'side' }); if (p.boom) p.f.safe = 0; placeChip(G, p, c, 'after'); }
   else if (h === 'y6') { if (m.yes) { const c = p.pot.find(x => x.i === d.id); p.rubies--; c.pos = Math.min(LASTC, c.pos + 3); ev(G, { t: 'slide', seat: p.seat, chip: c.i, pos: c.pos }); lg(G, nm(G, p) + ' pays a ruby: the ' + nameOf(ck(c)) + ' leaps 3 spaces.'); use(G, 'y6'); } }
-  else if (h === 'g5') { if (m.o) { p.pot.find(c => ck(c) === m.o && !c.sw).keep = 1; use(G, 'g5'); lg(G, nm(G, p) + ' keeps a ' + nameOf(m.o) + ' for tomorrow.'); } }
+  else if (h === 'g5') { if (m.o) { p.pot.find(c => ck(c) === m.o && !c.sw && !c.o).keep = 1; use(G, 'g5'); lg(G, nm(G, p) + ' keeps a ' + nameOf(m.o) + ' for tomorrow.'); } }
   else if (h === 'gold') { if (m.yes) { spend(G, p, 'g'); if (d.k < 3) addVp(G, p, d.n, D.X2.aunts.g[d.k].name); else if (d.k === 3) { addRuby(G, p, d.n, 'Aunt Garnet'); p.res.ruby += d.n; p.res.garnet = true; } else p.res.thrift = true; } }
-  else if (h === 'coins') { if (m.yes) { spend(G, p, 'b'); p.res.coins += d.n; if (G.round === lastOf(G) && p.boom && !p.prot && !p.res.saved) p.res.mode = Math.floor(p.res.coins / D.endCoinsPerVp) > p.res.vp ? 'buy' : 'vp'; } }
+  else if (h === 'coins') { if (m.yes) { spend(G, p, 'b'); if (d.own) { p.res.glitter = d.n; return null; } p.res.coins += d.n; if (G.round === lastOf(G) && p.boom && !p.prot && !p.res.saved) p.res.mode = Math.floor(p.res.coins / D.endCoinsPerVp) > p.res.vp ? 'buy' : 'vp'; } }
   else if (h === 'polish') { if (m.o) { spend(G, p, 'b'); if (m.o === 'both') for (const c of lastTwo(p)) raise(G, p, c); else raise(G, p, p.pot.find(c => ck(c) === m.o && nextSize(G, c))); } }
   else if (h === 'again') { if (m.o) { spend(G, p, 'b'); if (m.o === 'K1' && effOf(G, 'K') === 'k5') mothGift(G, p, false); else give(G, p, m.o, false, 'Aunt Again'); p.res.bought.push(m.o); } }
   return null;
@@ -873,7 +875,8 @@ function evalStep(G) {
         const p = order[E.i];
         if (p.q) { G.shopSeat = p.seat; return 'wait'; }
         if (p.pen && p.pen.b && !p.res.bz) { p.res.bz = 1; if (G.aunts.b === 1) { const o = polishOpts(G, p); if (o.length > 1) ask(G, p, 'polish', { opts: o }); } else askCoins(G, p); if (p.q) { G.shopSeat = p.seat; return 'wait'; } }
-        if (E.asked !== p.seat && (p.res.mode === 'both' || p.res.mode === 'buy') && p.res.coins > 0 && buyList(G, p, p.res.coins).length) { E.asked = p.seat; ask(G, p, 'shop', { coins: p.res.coins }); G.shopSeat = p.seat; return 'wait'; }
+        const coins = p.res.mode === 'vp' ? p.res.glitter | 0 : p.res.coins;
+        if (E.asked !== p.seat && coins > 0 && buyList(G, p, coins).length) { E.asked = p.seat; ask(G, p, 'shop', { coins }); G.shopSeat = p.seat; return 'wait'; }
         if (p.pen && p.pen.b && G.aunts.b === 3 && !p.res.b3 && (p.res.shop || []).some(k => G.supply[k] > 0)) { p.res.b3 = 1; ask(G, p, 'again', { opts: p.res.shop.filter(k => G.supply[k] > 0) }); G.shopSeat = p.seat; return 'wait'; }
       }
       G.shopSeat = -1; E.step = 'ruby2'; return 'go';

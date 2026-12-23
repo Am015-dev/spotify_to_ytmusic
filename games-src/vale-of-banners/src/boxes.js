@@ -1,11 +1,11 @@
 /* Vale of Banners: the add-on boxes, data only (node + page). What was read from public pictures and what is ours: BOXES-DESIGN.md. */
 (function (V) {
-  /* built: the switch is offered. opts: small switches inside a box */
+  /* built: the switch is offered (box-ui.js: on by default; x9, x10 and x14 are ways to play). opts: small switches inside a box */
   V.BOXES = [
-    { id: 'x1', name: 'More estates', line: 'Eight more estates. Everybody plays one of them.', opts: [{ id: 'x1o', name: 'Keep ties', line: 'Tiles must link to a keep in their own colour.' }] },
+    { id: 'x1', name: 'More estates', line: 'Eight more estates in the choice, dealt by chance.', opts: [{ id: 'x1o', name: 'Keep ties', line: 'Tiles must link to a keep in their own colour.' }] },
     { id: 'x2', name: 'Four odd tiles', line: 'Two lore tiles, a hoist and a pair of swans.' },
     { id: 'x3', name: 'Contest estate one', line: 'One more estate to choose.' },
-    { id: 'x4', name: 'Boundary stones', line: 'Link three stones at the edge of your estate.' },
+    { id: 'x4', name: 'Boundary stones', line: 'Eight estates in the choice, with three stones to link.' },
     { id: 'x5', name: 'Pale halls', line: 'A building that lets you use the white die.' },
     { id: 'x6', name: 'Waystations', line: 'A tile for any colour. It makes a field larger.' },
     { id: 'x7', name: 'Contest estate two', line: 'One more estate to choose.' },

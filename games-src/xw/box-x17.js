@@ -25,20 +25,20 @@ addBox('x17',{
   hexx:{n:'Hexx Marlowe',ship:'prowler',ps:5,pts:35,u:['C','Il','Il'],uniq:1,ab:'hexx',t:'When defending against an enemy at range 1-2 in your turning arc, you may add 1 focus result.'},
   darkp:{n:'Darkport Hunter',ship:'prowler',ps:2,pts:33,u:['C','Il','Il']}},{
   t_over2:{n:'Compact Overhaul',slot:'Ti',pts:0,ship:'steadfast',t:'Primary weapon: roll 1 more die at a ship in your front arc. At a ship in your rear arc only, you may change 1 focus result to a crit.'},
-  t_spec:{n:'Special Ops Drill',slot:'Ti',pts:0,ship:'talonops',t:'Primary weapon to the front: you may roll 1 more die. If you do not, you may attack once more from your rear arc.'},
+  t_spec:{n:'Raider Drill',slot:'Ti',pts:0,ship:'talonops',t:'Primary weapon to the front: you may roll 1 more die. If you do not, you may attack once more from your rear arc.'},
   t_duel:{n:'Clan Colours',slot:'Ti',pts:1,ship:'duelist',t:'When defending at range 1 while you and the attacker are in each other\'s firing arcs, add 1 evade result.'},
   t_caster:{n:'Long Shadow',slot:'Ti',pts:3,ship:'prowler',uniq:1,t:'After your attack hits a ship at range 1-2 in your turning arc, you may give it 1 tractor token.'},
   u_r3:{n:'Mech "Barter"',slot:'M',pts:2,t:'Once per round, when attacking with your primary weapon, you may cancel 1 of your focus results to take 1 evade token.'},
   m_vector:{n:'Side Thrusters',slot:'Mo',pts:2,small:1,addAct:'BR',t:'Your action bar gains barrel roll.'},
   u_rearg:{n:'Rear Watch',slot:'C',pts:2,lim:1,t:'When attacking a ship in your rear arc, its agility is 1 lower.'},
   u_collide:{n:'Collision Sensor',slot:'Sy',pts:0,t:'You may boost, barrel roll and decloak onto or across obstacles. You ignore crits when you roll for an obstacle.'},
-  u_cluster:{n:'Sensor Cluster',slot:'Te',pts:2,t:'When defending, you may spend a focus token to change 1 blank to an evade.'},
+  u_cluster:{n:'Dodge Computer',slot:'Te',pts:2,t:'When defending, you may spend a focus token to change 1 blank to an evade.'},
   u_fearless:{n:'No Fear',slot:'T',pts:1,fac:2,t:'When attacking at range 1 while you and the defender are in each other\'s firing arcs, you may add 1 hit.'},
   u_brain:{n:'Reaver Brain Core',slot:'C',pts:1,uniq:1,fac:2,t:'You also have the pilot ability of every friendly ship with Shared Mind.'},
   u_whip:{n:'Whipmaster Irsa',slot:'C',pts:2,uniq:1,fac:2,t:'When defending, you may remove 1 stress token from the attacker to add 1 evade result.'},
   u_maeva:{n:'Maeva Strix',slot:'C',pts:1,uniq:1,uid:'maeva',fac:2,t:'At the start of the End phase, choose an enemy in your firing arc at range 1-2: it keeps its tractor tokens.'},
   u_seismic:{n:'Quake Torpedo',slot:'Tp',pts:2,t:'Action: discard this card and choose an obstacle at range 1-2 in your front arc. Each ship at range 1 of it rolls 1 attack die and suffers that hit or crit. The obstacle is gone.'},
-  u_chute:{n:'Cargo Chute',slot:'Il',pts:1,large:1,t:'Action: discard this card to drop a cargo token behind you. It works like a debris cloud for the rest of the battle.'},
+  u_chute:{n:'Dump Chute',slot:'Il',pts:1,large:1,t:'Action: discard this card to drop a cargo token behind you. It works like a debris cloud for the rest of the battle.'},
   m_gyro:{n:'Gyro Mount',slot:'Mo',pts:2,ship:'prowler',t:'At the end of combat, if you flew a speed 3, 4 or 5 maneuver this round, you may turn your turning arc.'},
   u_slicer:{n:'Back-Alley Slicer',slot:'Il',pts:1,t:'Action: choose a stressed enemy at range 1-2 and roll 1 attack die. On a hit or crit, it loses 1 stress token and gets 1 facedown damage card.'}});
 // ---- arcs: M0 to M3 = the front arc and a turning arc that points ahead, left, back or right (geo.js knows them) ----
@@ -80,10 +80,10 @@ on('dmods',(o,A,s,d)=>{const me=!isHuman(d.side);if(pilotHas(d,'odessa')&&lockOn
   if(pilotHas(d,'hexx')&&inMob(d,s,2)&&!A.used.includes('hexx'))o.push({k:'hexx',l:`${d.name}: add a focus result`,d:'The attacker is in your turning arc.',ai:me&&d.focus>0});
   if(up(d,'t_duel')&&faceOff(s,d,A.rg)&&!A.used.includes('duel'))o.push({k:'duel',l:'Clan Colours: add 1 evade',d:'You face each other at range 1.',ai:1});
   if(up(d,'u_whip')&&s.stress>0&&!A.used.includes('whip'))o.push({k:'whip',l:'Irsa: add 1 evade',d:'The attacker loses 1 stress token.',ai:1});
-  if(up(d,'u_cluster')&&d.focus>0&&!quelled(d)&&cnt(A.def,'blank'))o.push({k:'cluster',l:'Sensor Cluster: blank → evade',d:'Spend a focus token.',ai:me&&!cnt(A.def,'focus')})});
+  if(up(d,'u_cluster')&&d.focus>0&&!quelled(d)&&cnt(A.def,'blank'))o.push({k:'cluster',l:'Dodge Computer: blank → evade',d:'Spend a focus token.',ai:me&&!cnt(A.def,'focus')})});
 const addDef=(A,d,f,k)=>{A.def.push(f);lg(d.side,`${sname(d)} adds ${f==='evade'?'an evade':'a focus'}: ${diceText(A.def)}.`);k()};
 DMOD.odessa=(A,s,d,k)=>{dropLock(d,s);addDef(A,d,'focus',()=>exLockSpent(d,k))};DMOD.hexx=(A,s,d,k)=>addDef(A,d,'focus',k);DMOD.duel=(A,s,d,k)=>addDef(A,d,'evade',k);DMOD.whip=(A,s,d,k)=>{dropStress(s);addDef(A,d,'evade',k)};
-DMOD.cluster=(A,s,d,k)=>{A.def[A.def.indexOf('blank')]='evade';lg(d.side,`${sname(d)}'s sensors find a gap: ${diceText(A.def)}.`);spendFocus(d,k)};
+DMOD.cluster=(A,s,d,k)=>{A.def[A.def.indexOf('blank')]='evade';lg(d.side,`${sname(d)}'s computer finds a gap: ${diceText(A.def)}.`);spendFocus(d,k)};
 on('afterAttack',(s,d,A,k)=>{seqEach(friendsOf(d).filter(o=>pilotHas(o,'jorrel')&&inArcs(o,s)&&within(o,s,3)),(o,nx)=>offerFree(o,()=>true,'jorrel',`${o.name}: free action`,`${s.name} attacked ${d.name} in front of you. You may take 1 free action.`,ok=>{if(ok)mark('jorrel');nx()}),k)});
 on('flown',(s,m,green,k)=>{if(!pilotHas(s,'hobb')||!s.stress)return k();mark('hobb');const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} takes a breath: rolls ${f}.`);if(f==='hit'||f==='crit')dropStress(s);k()});// no downside: always rolled
 on('suffered',(d,i,src,k)=>{if(!i.sh||!d.alive||!pilotHas(d,'snapd')||once(d,'snapd')||!weaponsFor(d).some(w=>w.k==='P'))return k();may(d,'snapd',d.name,'You lost a shield: attack now with your primary weapon?','Shoot','No',true,()=>{setOnce(d,'snapd');bonusAttack(d,{},did=>{if(did)mark('snapd');k()})},k)});
@@ -95,11 +95,11 @@ pickFoe('wenlock',(s,o)=>within(o,s,1)&&inArcs(o,s)&&o.focus+o.evade>0,'','Which
 pickFoe('maeva',(s,o)=>within(o,s,1)&&inFront(s,o)&&inMob(s,o,1),'','Which ship at range 1 gets a tractor token?','Nobody',(s,o,k)=>giveTractor(o,k));
 pickFoe('nyssa',(s,o)=>inMob(s,o,2),'','Which ship in your turning arc gets 1 stress token?','Nobody',(s,o,k)=>{addStress(o);lg(s.side,`${sname(s)} rattles ${sname(o)}: 1 stress.`);flushStress(k)},(a,b)=>a.stress-b.stress);
 // ---- upgrades that follow an attack ----
-on('preRoll',(s,d,w,t,P,k)=>{if(!up(s,'t_spec')||w.k!=='P'||!inFront(s,d)||G.bonus)return k();const back=enemiesOf(s).some(e=>e!==d&&inRear(s,e)&&!inFront(s,e)&&within(e,s,3));may(s,'spec','Special Ops Drill','Roll 1 more die? If not, you may attack again to the rear.','1 more die','Rear attack later',!back,()=>{P.extra++;setOnce(s,'spec');mark('spec');k()},k)});
+on('preRoll',(s,d,w,t,P,k)=>{if(!up(s,'t_spec')||w.k!=='P'||!inFront(s,d)||G.bonus)return k();const back=enemiesOf(s).some(e=>e!==d&&inRear(s,e)&&!inFront(s,e)&&within(e,s,3));may(s,'spec','Raider Drill','Roll 1 more die? If not, you may attack again to the rear.','1 more die','Rear attack later',!back,()=>{P.extra++;setOnce(s,'spec');mark('spec');k()},k)});
 on('afterAttack',(s,d,A,k)=>{if(!up(s,'t_spec')||A.w!=='P'||A.gun||once(s,'spec')||!s.alive)return k();setOnce(s,'spec');bonusAttack(s,{arc:'R'},did=>{if(did)mark('spec2');k()})});
 on('afterAttack',(s,d,A,k)=>{if(!A.hit||!d.alive||!up(s,'t_caster')||!inMob(s,d,2))return k();may(s,'caster','Long Shadow',`Give ${d.name} 1 tractor token?`,'Give it','No',true,()=>{mark('caster');giveTractor(d,k)},k)});
 on('endPhase',(s,k)=>{if(!up(s,'u_maeva'))return k();const l=enemiesOf(s).filter(o=>o.tractor&&within(o,s,2)&&inArcs(s,o));if(!l.length)return k();const go=o=>{if(o){o.tow=G.round;mark('maevac');lg(s.side,`${sname(s)}'s crew holds on to ${sname(o)}: the tractor tokens stay.`)}k()};if(isHuman(s.side))return askShip(s.side,'maevac','Maeva Strix','Which enemy keeps its tractor tokens?',l.map(o=>o.id),'Nobody',go);go(l[0])});
-READYX.x17=[rdy('lirae+t_over2 odessa+t_over2+u_adren cadet cadet'),rdy('snapd+t_spec+u_held backb+t_spec+u_adren omegasp+t_spec+u_cluster+u_adren drill'),rdy('maeva+t_caster+m_gyro+u_maeva+u_slicer+u_chute garro+t_duel+u_fearless clanvet+t_duel+u_fearless')];
+READYX.x17=[rdy('lirae+t_over2 odessa+t_over2+u_adren cadet cadet'),rdy('snapd+t_spec+u_cluster+u_adren backb+t_spec+u_adren omegasp+t_spec+u_cluster+u_adren drill'),rdy('maeva+t_caster+m_gyro+u_brain+u_slicer+u_chute garro+t_duel+u_fearless clanvet+t_duel+u_fearless')];
 TOKW.push(s=>hasM(s)?`arc ${MARC[+s.arc[1]]}: the front arc and this one fire`:'');
 BOXPAGES.push((mv,pic,H)=>[{id:'x17',title:'Expansion: Border patrol',size:[112,56],blocks:[
   ['row',pic('steadfast'),'Steadfast','Free Compact. Sturdy, and it shoots to the rear too.'],['row',pic('talonops'),'Talon Ops','Iron Armada. A Talon with a gun to the rear and three shields.'],
@@ -108,6 +108,6 @@ BOXPAGES.push((mv,pic,H)=>[{id:'x17',title:'Expansion: Border patrol',size:[112,
  {id:'x17b',title:'Border patrol: the turning arc',size:[112,56],blocks:[
   ['row',mv.rear,'Turning arc','The Prowler fires its primary weapon ahead and to one more side. You choose that side at the start.'],
   ['line','The action <b>Turn arc</b> points it to another side.'],
-  ['row',mv.debris,'Cargo','<b>Cargo Chute</b> drops a token that works like a debris cloud until the end of the battle.'],
+  ['row',mv.debris,'Cargo','<b>Dump Chute</b> drops a token that works like a debris cloud until the end of the battle.'],
   ['row',mv.bomb,'Quake Torpedo','An action. It removes an obstacle; ships at range 1 of it roll 1 attack die and suffer it.'],
   ['line','<b>Lirae Toss</b> lends her target locks to friends at range 1 and 2.']]}]);

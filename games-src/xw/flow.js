@@ -101,8 +101,8 @@ function renderNotice(){const el=$('notice');if(!el)return;if(!G||G.winner||UI.i
   if(G.phase!=='plan'){const R=UI.results.find(r=>r.r===G.round&&Date.now()-r.t<45000);if(R&&!(UI.hold&&UI.hold.R===R))h+=resultHTML(R)}
   el.innerHTML=h}
 // ---- step boxes for each decision ----
-const MVW={T:'Turn',B:'Bank',S:'Straight',K:'K-turn',L:'Loop',H:'Half roll'};
-function mvWords(m){return m.s===0?'Full stop':m.t==='S'?`Straight ${m.s}`:m.t==='K'?`K-turn ${m.s} (turn around)`:`${MVW[m.t]} ${m.d<0?'left':'right'} ${m.s}`}
+const MVW={T:'Turn',B:'Bank',S:'Straight',K:'K-turn',L:'Loop',H:'Half roll',V:'Reverse'};
+function mvWords(m){return m.s===0?'Full stop':m.t==='S'?`Straight ${m.s}`:m.t==='K'?`K-turn ${m.s} (turn around)`:m.t==='V'&&!m.d?`Reverse ${m.s}`:`${MVW[m.t]} ${m.d<0?'left':'right'} ${m.s}`}
 const colWords=c=>c==='g'?'green = easy, clears a stress token':c==='r'?'red = hard, gives a stress token (no action while stressed)':'white = normal';
 function rockHits(s,m){const key=[G.round,s.id,s.x,s.y,s.h,m.s,m.t,m.d||0].join('|');const C=UI.rhC=(UI.rhC&&UI.rhC.g===G)?UI.rhC:{g:G,v:{}};if(key in C.v)return C.v[key];return C.v[key]=rockHits0(s,m)}
 // the final pose leaves the mat: the ship is destroyed (marked red "off mat!" on every dial)

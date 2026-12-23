@@ -73,7 +73,7 @@ addBox('x14',{
 // ---- tractor tokens: -1 agility each until the End phase. The first one in a round lets the opponent drag a small ship along a straight 1: sideways, or ahead ----
 function dragOptions(t){const out=[],b=B(t),free=p=>!offBoard(p,b)&&!alive().some(o=>o!==t&&polyOverlap(corners(p,b),corners(o,B(o)))),put=(k,l,p)=>{if(free(p))out.push({k,l:l+(G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o)))?', onto an obstacle':''),p,b})};
   put('a','Pull it ahead',finalPose(t,b,{s:1,t:'S',d:0}));for(const d of [-1,1])for(const sh of [0,10,-10])put(['s',d,sh].join('_'),`Drag it ${d<0?'left':'right'}${sh?sh>0?', nose ahead':', nose behind':''}`,rollPose(t,b,d,sh));return out}
-function giveTractor(t,k){t.tractor=(t.tractor||0)+1;mark('tractor');lg(t.side,`${sname(t)} gets a tractor token: 1 agility less until the End phase.`);fx('token',{id:t.id,k2:'evade'});if(t.base==='L'||once(t,'drag')||t.token)return k();setOnce(t,'drag');const o=dragOptions(t),opp=1-t.side;if(!o.length)return k();
+function giveTractor(t,k,by){t.tractor=(t.tractor||0)+1;mark('tractor');lg(t.side,`${sname(t)} gets a tractor token: 1 agility less until the End phase.`);fx('token',{id:t.id,k2:'evade'});if(t.base==='L'||once(t,'drag')||t.token)return k();setOnce(t,'drag');const o=dragOptions(t),opp=by!=null?by:1-t.side;if(!o.length)return k();
   const go=x=>{if(!x)return k();mark('drag');const from={x:t.x,y:t.y,h:t.h};Object.assign(t,{x:x.p.x,y:x.p.y});lg(opp,`${sname(t)} is dragged out of line.`);fx('move',{id:t.id,path:[from,{x:t.x,y:t.y,h:t.h}],dur:ANIM?420:0});
     const R=G.rocks.find(r=>polyOverlap(corners(t,B(t)),rockPoly(r)));if(!R||pilotHas(t,'mirel')||t.flags.sweep)return k();const f=ATK_FACES[rnd(8)];lg(t.side,`${sname(t)} is pulled onto ${R.deb?'debris':'an asteroid'}: rolls ${f}.`);if(R.deb){addStress(t);return f==='crit'?dealDamage(t,0,1,null,k):k()}t.flags.noAtk=true;f==='hit'||f==='crit'?dealDamage(t,f==='hit'?1:0,f==='crit'?1:0,null,k):k()};
   if(isHuman(opp))return ask(opp,'drag','Tractor token',`Drag ${t.name} along a straight 1?`,o.concat([{k:'-',l:'Leave it there'}]),a=>go(o.find(x=>x.k===a)));
@@ -83,8 +83,9 @@ on('agi',s=>-(s.tractor||0));on('cleanup',s=>{if(s.tow!==G.round)s.tractor=0});
 HITFX.beacon=(s,d,A,r,k)=>{mark('beacon');lg(s.side,`${sname(d)} is marked: friends at range 1-2 may lock it.`);seqEach(friendsOf(s).filter(o=>within(o,s,2)&&lockTargets(o).includes(d.id)&&!lockOn(o,d)),(o,nx)=>may(o,'beacon','Beacon Missiles',`${o.name}: lock ${d.name}?`,'Lock on','No',!(o.tl&&ship(o.tl).alive),()=>acquireLock(o,d,nx),nx),k)};
 BOMBN.thermal='a thermal charge';FUSED.push('thermal');BOMBFX.thermal=(s,nx)=>{mark('thermal');lg(s.side,`${sname(s)} is scorched: 1 damage and 1 stress.`);dealDamage(s,1,0,null,()=>{if(s.alive)addStress(s);flushStress(nx)})};
 // ---- docking: the shuttle is off the mat until its mother ship lets it go. It leaves over her rear edge with any maneuver of its own dial, right after her activation, and then acts and fights as usual ----
+const DOCKS=[['t_nest','t_pup']];// titles of mother ship and shuttle that belong together
 const shuttleOf=s=>G.ships.find(o=>o.docked===s.id);
-on('squads',()=>{for(const k of [0,1]){const m=G.ships.find(s=>s.side===k&&up(s,'t_nest')),s=G.ships.find(s=>s.side===k&&up(s,'t_pup'));if(m&&s)dock(s,m)}});
+on('squads',()=>{for(const k of [0,1]){for(const [a,b] of DOCKS){const m=G.ships.find(s=>s.side===k&&up(s,a)&&!shuttleOf(s)),s=G.ships.find(s=>s.side===k&&up(s,b));if(m&&s)dock(s,m)}}});
 function dock(s,m){s.docked=m.id;s.alive=false;m.arc='A';lg(s.side,`${sname(s)} starts docked on ${sname(m)}.`)}
 function launchOptions(s,m){const h=m.h+Math.PI,p=add(m,mul(fwd(h),B(m)/2-B(s)/2)),at={x:p.x,y:p.y,h:normA(h)},b=B(s);return {at,l:dialOf(s).map((x,i)=>({m:x,i,p:finalPose(at,b,x)})).filter(o=>!offBoard(o.p,b)&&!alive().some(a=>polyOverlap(corners(o.p,b),corners(a,B(a)))))}}
 on('flown',(s,m,green,k)=>{const c=shuttleOf(s);if(!c||c.launch||!launchOptions(c,s).l.length)return k();const go=()=>{c.launch=true;G.order.splice(G.oi+1,0,c.id);k()};
@@ -173,7 +174,7 @@ on('afterAttack',(s,d,A,k)=>{if(!(d.alive&&s.alive&&up(s,'u_masked')&&d.dmg.slic
   if(isHuman(s.side))return ask(s.side,'masked','Dorn Falk',`Discard this card to discard 1 upgrade of ${d.name}?`,l.map(u=>({k:u.id,l:UPGRADES[u.id].n})).concat([{k:'-',l:'Keep the card'}]),a=>go(l.find(u=>u.id===a)));const b=l.sort((a,c)=>UPGRADES[c.id].pts-UPGRADES[a.id].pts)[0];go(UPGRADES[b.id].pts>=3?b:null)});
 // this box brings its own Talon II and Lancer II, so these pilots fly without the second core box too
 for(const k of ['dirge','spotless','riposte','lorne','neva'])PILOTS[k].own=1;
-READYX.x14=[rdy('homest+t_nest+u_roof evin+t_pup cadet cadet'),rdy('examiner+t_proto ulric+t_proto dirge+u_breath spotless drill'),rdy('krull+u_minds+u_prophet telk+u_minds+u_hoard lurkvet+u_minds+t_fog+u_tow+u_sink+u_mantle+u_masked')];
+READYX.x14=[rdy('homest+t_nest+u_roof evin+t_pup cadet cadet'),rdy('examiner+t_proto ulric+t_proto dirge+u_breath spotless drill'),rdy('krull+u_minds+u_prophet telk+u_minds+u_hoard lurkvet+u_minds+t_fog+u_tow+u_sink+u_mantle+u_hired')];
 TOKW.push(s=>s.tractor?`tractor ${s.tractor}: ${s.tractor} agility less this round`:'',s=>s.alive&&shuttleOf(s)?`${shuttleOf(s).name} docked: fires to the rear too`:'');
 BOXPAGES.push((mv,pic,H)=>[{id:'x14',title:'Expansion: Night work',size:[112,56],blocks:[
   ['row',pic('homestead'),'Homestead','Free Compact. Large, four attack dice, sixteen hull and shields, no agility.'],['row',pic('skiff'),'Skiff','Free Compact. A small shuttle that can ride on the Homestead.'],
