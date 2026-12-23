@@ -138,7 +138,7 @@
 | God trade: the Gold Giver: 12 coins | 1 | 1 | in | BOOK |
 | God civic: the Fair One: 9 points | 1 | 1 | in | BOOK |
 | God civic: the Finder: look through the discard pile, build one card free | 1 | 1 | in | BOOK |
-| God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it | 1 | 1 | in | BOOK |
+| God civic: the Sweeper: discard any card of the structure, face up or down, and take the token on it | 1 | 1 | in | BOOK |
 | God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again | 1 | 1 | in | BOOK |
 | God works: the Mender: build one of your wonders free using a card from the discard pile | 1 | 1 | in | BOOK |
 | God works: the Claimant: take a rival unbuilt wonder | 1 | 1 | in | BOOK |

@@ -270,7 +270,7 @@
    "id": "x1",
    "name": "Deepwater Perils",
    "year": 2013,
-   "switch": "off by default (one switch per piece)",
+   "switch": "on by default (one switch per piece)",
    "items": [
     {
      "what": "Rift gate tile",

@@ -157,6 +157,12 @@ const PAGES=[
        {id:'showmaster',title:'Showmaster',blocks:[
         ['row',()=>xpSvg('showmaster'),'Showmaster','He works like any follower, but not as an acrobat.'],
         ['line','When his town, road, priory or field scores, you also get 2 points for each ring or acrobat tile on his tile and the eight round it. You get them even without the most followers.']]},
+        {id:'small1',title:'Sieges, shrines, festival',blocks:[
+         ['row',()=>xpSvg('camp'),'Besieged town','Pays 1 per tile and banner when finished, 0 at the end if open. For farmers it counts double.'],
+         ['line','A priory beside a siege tile, corners too, lets one follower a turn slip out of the town.'],
+         ['row',()=>xpSvg('shrine'),'Shrine','Works like a priory. No tile may put two shrines beside one priory, or two priories beside one shrine.'],
+         ['line','Followers on a shrine and a priory side by side race. The first finished scores 9, the other gets nothing.'],
+         ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home.']]},
 
       {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
@@ -164,7 +170,7 @@ const PAGES=[
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box, the hills box and the circus box are in.'],
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box, the hills box, the circus box and the first small sets are in.'],
    ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],

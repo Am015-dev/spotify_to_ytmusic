@@ -74,7 +74,7 @@ function titleEl() {
   const sv = hasSave();
   return h('div.ttl', bg, h('div.ttl-in',
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Kaiten Kitchen')),
-    h('p.tag', 'You are Mina, a hungry diner. Most points wins. ' + soyLine()),
+    h('p.tag', 'You are Mina, a hungry diner. Most points wins.'), h('button.exbtn', { 'data-a': 'play', type: 'button' }, soyLine() + ' Change'),
     h('ol.menuboard', { 'aria-label': 'How a meal goes' }, h('li', h('b', '1'), 'Pick one dish'), h('li', h('b', '2'), 'Pass your hand'), h('li', h('b', '3'), 'Most points wins')),
     h('div.tbtns',
       firstTime() ? fgBtn('tbtn' + (sv ? '' : '.go')) : null,

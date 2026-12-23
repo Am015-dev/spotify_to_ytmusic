@@ -198,7 +198,7 @@ addBox('x12',{
   u_double:{n:'Double Laser Turret',slot:'Tu',pts:6,t:'Attack 3, range 2-3, any direction, twice. Each hit deals 1 damage; then cancel all dice.',wpn:WPN(3,[2,3],{arc:'T',twice:1,one:1})},
   u_scatter:{n:'Scatter Mines',slot:'Bo',pts:4,t:'Action: discard this card to drop 3 small mines. The ship that touches one rolls 2 attack dice and suffers 1 damage for each hit and crit.',act:'PC',actL:'Drop scatter mines'},
   u_bay:{n:'Bay Chief',slot:'C',pts:1,t:'You may drop bombs along a straight 2 instead of a straight 1.'},
-  u_crack:{n:'Crack Shot',slot:'T',pts:1,t:'When attacking a ship in your firing arc, before dice are compared, you may discard this card to cancel 1 evade result.'},
+  u_crack:{n:'Parting Word',slot:'T',pts:1,t:'When attacking a ship in your firing arc, before dice are compared, you may discard this card to cancel 1 evade result.'},
   u_pierce:{n:'Piercing Missiles',slot:'Ms',pts:3,t:'Attack (target lock): discard this card. Attack 3, range 2. On a hit, deal 1 faceup damage card straight past the shields; then cancel all dice.',wpn:WPN(3,[2,2],{need:'TL',discard:1,face:1})},
   m_slam:{n:'Smooth Slam',slot:'Mo',pts:2,needAct:'SA',t:'After a slam, if you touched no ship and no obstacle, you may take 1 free action.'},
   m_bank:{n:'Twin Ion Mark Two',slot:'Mo',pts:1,ships:['talon','talonx','maul','trident','razor','shade','bulwark','talon2','seed','brute','ferry','whisper','hatchet','talonops'],t:'All your bank maneuvers count as green. Only for small Armada hulls.'},
@@ -225,7 +225,7 @@ addBox('x13',{
   omend:{n:'"Omen"',ship:'talon2',ps:7,pts:20,u:['T','Te'],uniq:1,ab:'omend',t:'When attacking, you may spend a focus token and your lock on the defender to change all your results to crits.'}},{
   u_roller:{n:'Mech "Roller"',slot:'M',pts:2,uniq:1,t:'When you reveal a green maneuver, you may take a free barrel roll.'},
   u_sweep:{n:'Mech "Sweeper"',slot:'M',pts:1,uniq:1,t:'Before you reveal your maneuver, you may discard this card to ignore obstacles until the end of the round.'},
-  u_wired:{n:'Wired',slot:'T',pts:1,t:'When attacking or defending while stressed, you may reroll any of your focus results.'},
+  u_wired:{n:'Live Nerves',slot:'T',pts:1,t:'When attacking or defending while stressed, you may reroll any of your focus results.'},
   u_guide:{n:'Weapon Guidance',slot:'Te',pts:2,t:'When attacking, you may spend a focus token to change 1 blank to a hit.'}});
 // the second damage deck: 33 cards, 14 kinds. x = copies in the first deck, x2 = copies in the second; four cards are the same in both
 Object.assign(DAMAGE,{
