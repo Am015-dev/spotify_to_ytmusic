@@ -130,7 +130,16 @@ Object.assign(CARDS,{
  gf_stomp:{n:'Quake Stomp',c:3,t:'K',v:3,x:'If you gain 4 or more stars in a turn, everyone rolls 1 die fewer until your next turn.'},
  gf_park:{n:'Fun Fair',c:6,t:'D',x:'Gain 4 stars.'},
  gf_army:{n:'Private Army',c:2,t:'D',x:'Gain 1 star and lose 1 heart for each power card you have.'},
- gf_draw:{n:'Wild Mutation',c:5,t:'K',v:3,x:'When you roll three or more claws, look at 2 secret powers and keep 1.'}});
+ gf_draw:{n:'Wild Mutation',c:5,t:'K',v:3,x:'When you roll three or more claws, look at 2 secret powers and keep 1.'},
+ /* seven single gift cards of later years (switch gift3) */
+ gf_horde:{n:'Wild Fans',c:4,t:'K',v:3.6,x:'At the end of your turn every monster loses 1 heart, you too, unless you pay 1 energy.'},
+ gf_blood:{n:'Blood Money',c:3,t:'K',v:3,x:'When you buy power cards, you may pay with hearts instead of energy, 1 for 1. Never your last heart.'},
+ gf_undead:{n:'Not Dead Yet',c:4,t:'K',v:4.5,x:'The first time you reach 0 hearts: lose all your stars, leave the city and go to 12 hearts. From then on 12 is your limit and heart dice do nothing for you.'},
+ gf_team:{n:'Helping Claw',c:4,t:'K',v:3.8,x:'After the last roll of another monster you may offer it one more roll. If it takes it, it gives you 1 star.'},
+ gf_share:{n:'Best Friends',c:1,t:'K',v:2,x:'Once each turn: gain 1 star, and another monster you choose gains 1 star.'},
+ gf_coach:{n:'Kind Trainer',c:2,t:'K',v:3,x:'When another monster gains hearts, you may let it gain 1 more. If you do, gain 1 star or 1 heart.'},
+ gf_secret:{n:'Secret Fan',c:4,t:'K',v:3.6,x:'Secretly choose another player when you get this card. If that player wins, you win too.'}});
+const GIFTDECK3=['gf_horde','gf_blood','gf_undead','gf_team','gf_share','gf_coach','gf_secret'];
 const GIFTDECK=['gf_walk','gf_pal','gf_mirror','gf_leap','gf_swap','gf_bite','gf_truck','gf_roar','gf_stomp','gf_park','gf_army'];
 /* ---- Menace tiles, second sides: 4, 4, 2. Published text: spit, flux, defend, sonic, burst. The other five are ours. ---- */
 const WTILES2={
