@@ -2237,8 +2237,8 @@
      "rule": "Bazaar variant",
      "change": "No bidding: from the left each takes and places one of the drawn tiles",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
@@ -2838,22 +2838,22 @@
     {
      "what": "Marked tiles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Mage",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Witch",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
@@ -2861,7 +2861,8 @@
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "one promo tile from a list; no public picture of it found"
     }
    ],
    "rules": [
@@ -2869,24 +2870,24 @@
      "rule": "Place a tile",
      "change": "On a marked tile you must first put or move mage or witch onto an unfinished road or town, never both on one; none possible: remove one",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Feature score",
      "change": "Mage: +1 per tile; witch: half, rounded up (after tavern/basilica bonus); then that figure leaves",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Same; an unfinished tavern road with mage pays 1 per tile; no banners for the mage",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "BOOK"
     }
    ]
@@ -3004,22 +3005,22 @@
     {
      "what": "Compass tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "of these: compass start tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "of these: quarter compass tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -3028,24 +3029,24 @@
      "rule": "Start tile",
      "change": "The compass tile starts and splits the table into 4 quarters (its row and column count for both)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "LIST"
     },
     {
      "rule": "Scoring",
      "change": "A quarter tile placed in its own quarter scores its placer 3 at once",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "LIST"
     },
     {
      "rule": "Compass tile drawn later",
      "change": "It becomes the new centre",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "LIST"
     },
     {
@@ -3054,7 +3055,8 @@
      "kind": "replaces",
      "state": "missing",
      "test": "",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "we play the four quarters of the later printing"
     }
    ]
   },
@@ -3093,10 +3095,9 @@
      "rule": "Scoring",
      "change": "Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1",
      "kind": "adds",
-     "state": "part",
+     "state": "in",
      "test": "small2-test.js",
-     "source": "BOOK",
-     "note": "the variant with 3, 2 and 1 points works in the rules but has no switch on the start screen yet"
+     "source": "BOOK"
     }
    ]
   },
