@@ -1,38 +1,40 @@
 {
  "slug": "crown-city-smash",
- "commit": "77e3eedc",
+ "commit": "73a6e10a",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 294,
-   "far": 1,
-   "worst": 743,
-   "jumps": 56,
+   "median": 200,
+   "far": 0,
+   "worst": 555,
+   "jumps": 57,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
    "median": 124,
-   "far": 1,
-   "worst": 370,
-   "jumps": 54,
+   "far": 0,
+   "worst": 344,
+   "jumps": 56,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 7
+  "silent": 0,
+  "right": 10,
+  "who": "another AI that had seen neither the game nor its rules, not a person; sure in 8 of 10"
  },
  "emptyTouch": 11.4,
  "random": {
   "games": 40,
   "unfinished": 0,
-  "normal": 2.5,
-  "easy": 7.5,
-  "hint": 35,
-  "empty": 35.2,
-  "decisions": 1076
+  "normal": 5,
+  "easy": 2.5,
+  "hint": 25,
+  "empty": 19.6,
+  "decisions": 1542
  },
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }
