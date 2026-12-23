@@ -244,9 +244,9 @@ Things and rules: how many are in with the published number and function. A box 
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |
-| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 4 | 3 | 0 | not started |
-| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 25 | 22 | 0 | not started |
-| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 7 | 0 | 0 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 44 | 3 | 0 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 8 | 0 | 0 | not started |
 | wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 5 | 0 | 0 | not started |
 | wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
