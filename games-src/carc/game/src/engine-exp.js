@@ -445,7 +445,7 @@ function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
   lg(`${o.nm} turns the small town into a keep.`,'good');fx('keep',{p,ks})}
 // merchants: whoever closes a town takes its goods
 function takeGoods(F,who){if(F.ty==='C'&&G.ex.tb){const got=GOODS.filter(g=>F.gd[g]);if(got.length){const p=P(who);for(const g of GOODS)p.goods[g]+=F.gd[g];lg(`${p.nm} finished it and takes ${got.map(g=>F.gd[g]+' '+g).join(', ')}.`,'good');fx('goods',who)}}}
-function endTurn(){const c=G.cur;if(G.ex.sl&&c.k&&TT[G.tiles[c.k].t].fair&&!c.fairD){c.fairD=1;fairStart(c.k,c.p);return}G.step=null;if(G.tea)teaAfter(c);
+function endTurn(){const c=G.cur;if(G.bets&&betTurn())return;if(G.ex.sl&&c.k&&TT[G.tiles[c.k].t].fair&&!c.fairD){c.fairD=1;fairStart(c.k,c.p);return}G.step=null;if(G.tea)teaAfter(c);
   if(G.ex.go)goldShare(c);
   // the circus: the tent's value is shown and scored, then the tent moves to the circus tile just laid (after the features, keeps and carts)
   if(c.circ!=null){const k=c.circ;c.circ=null;scoreCircus();moveTent(k)}
@@ -655,3 +655,55 @@ function buyMoves(){const me=G.cur.p;if(G.cur.bought||P(me).score<3)return[];con
 function doBuy(m){const c=G.cur,p=P(c.p),H=P(m.i),j=H.pris.findIndex(q=>q.p===c.p&&q.k===m.k);H.pris.splice(j,1);p.sup[m.k]++;
   p.score-=3;p.sc.extra-=3;H.score+=3;H.sc.extra+=3;c.bought=1;if(G.ex.ms){mkMove(c.p,-3);mkMove(H.i,3)}
   lg(`${p.nm} buys back a ${FIGN[m.k]} from ${H.nm} for 3 points; ${H.nm} gets 3.`,'good');fx('buy',{i:m.i,k:m.k})}
+// ---------- the city festival (switch da): tiles with flag hall (a town) and flag lily (a priory) ----------
+// festHall: a town finished this turn on a tile with flag hall pays 3 to each seat that scores it (the majority, ties all). Not in the final scoring.
+function festHall(c){for(const r of finRoots(c)){const F=G.fd[r];if(F.done||F.ty!=='C'||!F.tiles.some(k=>TT[G.tiles[k].t].hall))continue;
+  for(const w of majority(figsIn(r))){pay(w,3,'extra','hall');lg(`${P(w).nm}’s town has a festival hall: 3 points.`,'good')}}}
+// festLily: a priory finished this turn on a tile with flag lily pays 3 to the seat or seats with most followers on its 9 tiles, before the monk goes home. Not in the final scoring.
+function festLily(c){for(const r of finPriories(c)){const F=G.fd[r];if(F.ty!=='M')continue;const k=key(F.x,F.y);if(!G.tiles[k]||!TT[G.tiles[k].t].lily)continue;
+  const near=ciNine(k),cnt={};for(const f of G.figs){if(isFol(f.k)&&near.includes(G.sk[f.s]))cnt[f.p]=(cnt[f.p]||0)+1}
+  const top=Math.max(0,...Object.values(cnt));if(!top)continue;
+  for(const p of Object.keys(cnt).map(Number)){if(cnt[p]!==top)continue;pay(p,3,'extra','lily');lg(`${P(p).nm}’s followers on the lily priory score 3 points.`,'good')}}}
+// ---------- wagers (switch be): six chips a seat; a chip laid face down on a bet tile (flag bet) ----------
+// G.bets[tile key] = {l:[{p,c}], open:[global segments of the roads and towns of the tile unfinished when the chips were laid]}. c is an index into CHIPS.
+const CHIPS=[{n:[2,6]},{n:[3,6]},{n:[3,5]},{n:[4],x2:1},{n:[4,7],plus:1},{n:[5,8],plus:1}];
+function betInit(){for(const p of G.pl)p.chips=[0,1,2,3,4,5];G.bets={}}
+// the chips of a seat in hand and in the piles are the six, every time
+function betInv(v){for(const p of G.pl){const all=p.chips.slice();for(const k in G.bets)for(const e of G.bets[k].l)if(e.p===p.i)all.push(e.c);all.sort((a,b)=>a-b);
+  if(all.join()!=='0,1,2,3,4,5')v.push(`${p.nm} chips ${all.join(',')} are not the six`)}}
+// called first in endTurn (once per turn in its flags): settles the piles with a finished open feature (asks betw when two finished at once), then, for a bet tile laid this turn, opens step 'bet'.
+// Returns true when a step was opened; endTurn is called again afterwards.
+function betTurn(){const c=G.cur;
+  for(const k of Object.keys(G.bets)){const B=G.bets[k],fin=[];
+    for(const g of B.open){const r=find(g);if(G.fd[r].done&&!fin.some(q=>q.r===r))fin.push({r,s:g})}
+    if(!fin.length)continue;
+    if(fin.length>1){c.betW={k,segs:fin.map(q=>q.s)};G.step='betw';lg(`${P(c.p).nm} chooses the finished feature that the wagers on “${TT[G.tiles[k].t].n}” go to.`,'big');return true}
+    betSettle(k,fin[0].r);return betTurn()}
+  if(c.betD)return false;c.betD=1;
+  const k=c.k,N=k!=null?G.tiles[k]:null;if(!N||!TT[N.t].bet||tilesLeft()<=0)return false;
+  const open=[];TSEG[N.t].forEach((s,i)=>{if(s.ty!=='C'&&s.ty!=='R')return;const g=N.s0+i;if(!G.fd[find(g)].done)open.push(g)});
+  if(!open.length)return false;
+  const seats=[];for(let i=0;i<G.np;i++){const q=(c.p+i)%G.np;if(P(q).chips.length)seats.push(q)}
+  if(!seats.length)return false;
+  G.bets[k]={l:[],open};c.betQ=seats;G.step='bet';lg(`${P(c.p).nm} lays a bet tile: each seat with chips may lay one chip face down.`,'big');return true}
+function betMoves(s){return P(s).chips.map(c=>({act:'bet',c})).concat([{act:'bet',no:1}])}
+// a chip laid face down: hidden (fx 'betlay' names only the seat and the tile); the next seat of the step, or the end of the step
+function doBet(m){const c=G.cur,s=c.betQ.shift(),p=P(s),B=G.bets[c.k];
+  if(m.no)lg(`${p.nm} lays no chip.`);
+  else{p.chips.splice(p.chips.indexOf(m.c),1);B.l.push({p:s,c:m.c});fx('betlay',{p:s,k:c.k});lg(`${p.nm} lays a chip face down on the bet tile.`)}
+  if(c.betQ.length)return;
+  c.betQ=null;G.step=null;if(!B.l.length)delete G.bets[c.k];endTurn()}
+function betwMoves(){return G.cur.betW.segs.map(s=>({act:'betw',s}))}
+// the seat of the turn names the finished feature the pile settles on
+function doBetw(m){const c=G.cur,k=c.betW.k;c.betW=null;G.step=null;betSettle(k,find(m.s));endTurn()}
+// the pile k settles on the finished feature r (null: none, all chips lose): a chip wins by the tiles of the feature; the chips go back to their seats
+function betSettle(k,r){const B=G.bets[k],F=r==null?null:G.fd[r],n=F?F.tiles.length:0,res=[];
+  for(const {p,c} of B.l){const ch=CHIPS[c],last=ch.n[ch.n.length-1];let pts=0;
+    if(ch.n.includes(n))pts=ch.x2?8:n;else if(ch.plus&&n>last)pts=last;
+    res.push({p,c,pts})}
+  lg(`The wagers on “${TT[G.tiles[k].t].n}” are settled: the feature has ${n} tile${n===1?'':'s'}.`,'big');
+  for(const e of res)if(e.pts>0){pay(e.p,e.pts,'extra','bet');lg(`${P(e.p).nm}’s chip wins ${e.pts} point${e.pts===1?'':'s'}.`,'good')}
+  for(const e of res){const o=P(e.p);o.chips.push(e.c);o.chips.sort((a,b)=>a-b)}
+  delete G.bets[k];fx('bet',{k,n,l:res})}
+// the end of the game (see finish): each pile left settles on its open feature with most tiles
+function betEnd(){for(const k of Object.keys(G.bets)){let best=null;for(const g of G.bets[k].open){const r=find(g);if(best===null||G.fd[r].tiles.length>G.fd[best].tiles.length)best=r}betSettle(k,best)}}

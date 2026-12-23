@@ -318,6 +318,14 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
       const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
       if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
     if(ok&&AIPLAN.plan.pr)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}   // no pr: the bridge-only placement, its figure is chosen now
+  if(G.step==='bet'){const ch=P(s).chips,B=G.bets[G.cur.k];if(!ch.length||tilesLeft()<6||!B)return {act:'bet',no:1};
+    const N=G.tiles[G.cur.k],open=B.open.map(g=>G.fd[find(g)]).filter(F=>!F.done);if(!open.length)return {act:'bet',no:1};
+    const guess=Math.max(...open.map(F=>F.tiles.length))+2;let best=ch[0],bd=Infinity;
+    for(const c of ch){const d=Math.min(...CHIPS[c].n.map(v=>Math.abs(v-guess)));if(d<bd){bd=d;best=c}}
+    return {act:'bet',c:best}}
+  if(G.step==='betw'){const segs=G.cur.betW.segs,ch=P(s).chips.map(c=>CHIPS[c]);
+    const fit=segs.find(g=>{const n=G.fd[find(g)].tiles.length;return ch.some(x=>x.n.includes(n)||(x.plus&&n>x.n[x.n.length-1]))});
+    return {act:'betw',s:fit!=null?fit:segs[0]}}
   if(G.step==='keep')return aiKeep(s,lvOf(s));
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);

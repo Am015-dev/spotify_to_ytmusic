@@ -433,7 +433,7 @@ function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;
   if(F.ty==='M'||F.ty==='G')return complete?9+(F.ty==='M'&&G.ex.hi?3*vinAround(F.x,F.y):0):nbrCount(F.x,F.y);return 0}
 function scoreAfter(){const c=G.cur;
   // city festival (switch da): the lily priories pay their followers' seats before any monk goes home (see festLily)
-  if(G.ex.da)festLily(c);
+  if(G.ex.da){festHall(c);festLily(c)}
   if(G.ex.lo){c.lookS={};for(const k of G.order)if(TT[G.tiles[k].t].look)c.lookS[k]=lookPts(k)}
   for(const r of finRoots(c))if(!G.fd[r].done)complete(r);
   barnScore(c);
