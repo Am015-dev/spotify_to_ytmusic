@@ -56,3 +56,4 @@
 #wht .wht-turnpill:not(:has(.wht-pillart)) { justify-content: center; } #wht .wht-turnpill:not(:has(.wht-pillart)) .wht-pilltx { text-align: center; }
 #wht.wht-ph .wht-tray .wht-tile { min-height: 66px; padding: 2px 3px; gap: 1px; }
 #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray:has(.wht-turnpill) { align-items: center; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray > .wht-skipme { margin: 0; }
+@media (min-width: 1200px) { #wh-brkpay { justify-content: flex-end !important; padding-right: 330px !important; } }   /* the break is said beside the action cards, my next touch */
