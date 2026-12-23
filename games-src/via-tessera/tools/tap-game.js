@@ -24,7 +24,8 @@ const path = require('path'), { chromium } = require('playwright'), out = proces
         const m = s.m; used[m.t === 'tile' ? 'tile ' + m.id : m.t] = 1; const kind = m.t === 'tile' ? 'tile' : m.t; const pic = !shots[kind + s.h] && (shots[kind + s.h] = 1);
         const sheet = await pg.evaluate(() => !document.querySelector('#sheet').hidden && UI.sheet);
         if (sheet && ['tile'].includes(m.t)) { if (await pg.$('#sheet [data-x]')) await tap('#sheet [data-x]'); }
-        if (m.t === 'play') { await tap(`#hand .cd[data-i="${m.i}"]`); await btn('^Play'); }
+        if (m.t === 'play') { for (let k = 0; k < 4 && await pg.$(`#hand .cd.off[data-i="${m.i}"]`); k++) { await tap('#hand .hmore'); await pg.waitForTimeout(450); }   // the card lies on another page of the hand
+          await tap(`#hand .cd[data-i="${m.i}"]`); await btn('^Play'); }
         else if (m.t === 'mv') { for (let k = 0; k < 3 && !(await pg.$(`.col.sel[data-ks~="${m.k}"]`)); k++) { await mapTap(`.col[data-pk^="0:"][data-ks~="${m.k}"] .colhit`); await pg.waitForTimeout(60); } if (!(await pg.$(`.slothit[data-r="${m.r}"]`))) console.log(id, 'no stop', await pg.evaluate(m => JSON.stringify({ sel: UI.selCol, pend: G.pend, cols: G.pl[0].cols, side: VT.sideToAct(G), reach: Object.keys(VT.reach(G, 0, m.k, G.pend.steps || 0)), m }), m)); if (pic) await sh('move'); await mapTap(`.slothit[data-r="${m.r}"]`); }
         else if (m.t === 'prize') { for (let k = 0; k < 3 && !(await pg.$(`.col.sel[data-ks~="${m.k}"]`)); k++) { await mapTap(`.col[data-pk^="0:"][data-ks~="${m.k}"] .colhit`); await pg.waitForTimeout(60); } if (pic) await sh('prize'); await mapTap(`.cell[data-bx="${m.to}"] .cellbg`); if (+s.near.split(':')[1] > 1) await tap(`#sheet [data-mi="${s.near.split(':')[0]}"]`); }
         else if (m.t === 'mdone') await btn('^(Build|End moves|Skip moving)'); else if (m.t === 'build' && !m.by) { if (pic) await sh('build'); await mapTap(`.city[data-c="${m.c}"] .hit`); }

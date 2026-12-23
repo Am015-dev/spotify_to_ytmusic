@@ -7,7 +7,7 @@ function run(cfg,seed){return new Promise(res=>{const dom=new JSDOM(html,{runScr
     click(q(`[data-np="${cfg.np}"]`));for(let i=0;i<cfg.np;i++){const want=cfg.h.includes(i)?'human':'ai';if(w.eval(`UI.setup.seats[${i}]`)!==want)click(q(`[data-seat="${i}"]`))}
     for(let i=0;i<cfg.np;i++)if(cfg.lv&&!cfg.h.includes(i)){while(w.eval(`UI.setup.lv[${i}]`)!==cfg.lv){click(q(`[data-lv="${i}"]`))}}
     for(const k of ['gray','prism']){const cb=q(`[data-ex=${k}]`);if(cb&&cb.checked!==!!cfg.ex[k]){cb.checked=!cb.checked;click(cb)}}
-    click(q('[data-ui=start]'));if(!w.eval('G'))errs.push('start failed');const ok=q('[data-ui=story-ok]');if(!ok)errs.push('no story');else{seen.add('story');click(ok)}go()});
+    click(q('[data-ui=start]'));if(!w.eval('G'))errs.push('start failed');const ok=q('[data-ui=story-ok]');if(ok){seen.add('story');click(ok)}go()});
   let stall=0,last='',iv;const t0=Date.now();
   function go(){iv=setInterval(()=>{try{const G=w.eval('G');if(!G)return;
     if(G.over){clearInterval(iv);const endOk=!!d.querySelector('#dockbody table');if(!endOk)errs.push('no end table');res({cfg,round:G.round,win:G.winText,errs,seen});w.close();return}

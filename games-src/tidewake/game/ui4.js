@@ -38,7 +38,7 @@ function render(){if(!G||!UI.started)return;try{if(window.PerfHUD)PerfHUD.wake()
   if(key!==UI.lastKey){UI.lastKey=key;if(!UI.busy&&d>=0&&G.seats[d].human&&!mustPass(d)&&!G.over)sfx('turn')}
   if(!UI.busy&&d>=0&&G.seats[d].human&&!G.over&&!mustPass(d))GX.showDock();
   if(!UI.busy&&(G.over||d>=0&&G.seats[d].human))UI.skipAll=false;
-  coachTriggers();renderBar();renderRoad();renderSteps();renderRes();renderCards();renderCoach();kitOverlay();musicEval();ovUpdate();
+  coachTriggers();xpieceHint();renderBar();renderRoad();renderSteps();renderRes();renderCards();renderCoach();kitOverlay();musicEval();ovUpdate();
   const t=$('#chip');if(t)t.textContent=!UI.busy&&G.phase==='setup'&&d>=0&&G.seats[d].human&&!mustPass(d)?'Tap a gold mark on the edge':'';
   if(GX.open)renderOpenDrawer();qTimerSync();netAfter()}
 function refresh(){if(!G||!UI.started||UI.acting)return;kitSync();render()}
@@ -138,8 +138,17 @@ function piecesHTML(){const cnt=t=>1+(EXTRA_TYPES.indexOf(t)>=0?1:0);
   <h3>Other things on the board</h3><ul><li><b>Gold marks</b> on the edge: where junks start (two per number).</li><li><b>Gold line</b> on a tile preview: the exact path your junk will sail.</li><li><b>Teal frames</b>: squares you may choose.</li><li><b>Blue strip</b>: the Rogue Wave's row or column.</li></ul>`}
 // ---------- start screen ----------
 function teamN(s){const n=s.np;if(s.variant!=='teams')return n;return [4,6,8].includes(n)?n:n<4?4:n%2?n-1:n}
+// xv:2 = the setup knows the four extras are on by default. An older saved setup (no xv) gets them all on once; after that the player's switches are kept.
 function defaultSetup(){const s=lsGet('tw_setup',null);const seats=[];for(let i=0;i<8;i++)seats.push({h:i===0,lv:'normal',col:[0,3,2,1,4,5,6,7][i]});
-  return Object.assign({mode:'me',np:3,seats,exp:{rift:0,wave:0,maelstrom:0,cannon:0},variant:null,noMon:false,calmV:false},s&&s.seats&&s.seats.length===8?s:{})}
+  const o=Object.assign({mode:'me',np:3,seats,exp:{rift:1,wave:1,maelstrom:1,cannon:1},variant:null,noMon:false,calmV:false},s&&s.seats&&s.seats.length===8?s:{});
+  if(o.xv!==2){o.exp={rift:1,wave:1,maelstrom:1,cannon:1};o.xv=2}
+  return o}
+// ---------- the four expansion pieces: one line the first time each one matters on this device (never in lessons, First game or Journey) ----------
+const XHINT={cannon:'Deck Cannon: shoot a leviathan about to sink you.',rift:'Rift Gate: sends junks and leviathans to a rolled square.',wave:'Rogue Wave: sweeps a row. Roll high or capsize.',maelstrom:'Maelstrom: moves on calm turns and swallows what it enters.'};
+function xpieceHint(){if(!G||!UI.started||UI.busy||UI.tut||UI.fg||UI.jr||G.over)return;try{if(typeof lessonOn==='function'&&lessonOn())return}catch(e){return}
+  const d=sideToAct(),h=d>=0&&G.seats[d].human?G.hands[d]:[];
+  const k=!lsGet('tw_xh_cannon',0)&&h.some(c=>CANNON_IDS.includes(c))?'cannon':!lsGet('tw_xh_rift',0)&&(h.includes(GATE_ID)||G.gates.length)?'rift':!lsGet('tw_xh_wave',0)&&G.wave?'wave':!lsGet('tw_xh_maelstrom',0)&&G.mons.some(m=>m.k==='M')?'maelstrom':null;
+  if(!k)return;lsSet('tw_xh_'+k,1);say(XHINT[k],'')}
 function startGame(s,o){o=o||{};if(isClient())return;let plan=null;if(isHost()){plan=netPlan(s);if(plan.err){NET.err=plan.err;UI.netOpen=true;netRender();return}NET.err='';s.np=plan.np;s.seats.forEach((x,i)=>{x.h=i<plan.hum.length});o.guided=false}
   UI.gen++;clearTimeout(UI.tm);kitReset();
   const solo=s.variant==='solo'||s.variant==='easysolo';let np=solo?1:teamN(s);const seats=s.seats.slice(0,np);

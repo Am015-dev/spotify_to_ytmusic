@@ -404,8 +404,9 @@ html.short #sc .tr span:nth-child(2){display:none}
 /* very large screens: every seat sits on its own workbench panel that fills the felt, with the wires as big as the room allows */
 @media (min-width:1500px) and (min-height:850px){
  #crew{padding:8px 14px;column-gap:14px}
- #crew .sg{background:rgba(8,18,30,.72);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:34px 12px 12px;justify-content:center}
- #crew.two{align-content:stretch}#crew.two .sg{height:100%;box-sizing:border-box}
- #mine .sg.me{background:rgba(8,18,30,.72);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:10px 14px 14px;width:min(1180px,96%);box-sizing:border-box;margin:0 auto}
+ #crew .sg{background:rgba(8,18,30,.72);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:4px 12px 10px;justify-content:center}
+ #crew.two{align-content:space-around;grid-template-columns:repeat(2,590px);justify-content:center}
+ #crew .sg{width:min(620px,100%);margin-inline:auto;box-sizing:border-box}#crew.two .sg{width:100%}
+ #mine .sg.me{background:rgba(8,18,30,.72);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:10px 14px 14px;width:min(660px,96%);box-sizing:border-box;margin:0 auto}
  #mine{padding-top:6px}
 }

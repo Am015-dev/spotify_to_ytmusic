@@ -173,7 +173,12 @@
   function cr(p, no) { return !!(p.cr && p.cr[no] != null); } V.hasCrest = cr;
   V.cap = function (p) { return p && cr(p, 4) ? 99 : 3; };
   V.size = function (t) { return t.t === 'dbl' ? 2 : 1; };
-  function crowded(G, p) { if (V.load(p) > (G.t9 ? 4 : 3)) G.pend.push({ t: 'discard' }); }   /* Deep Cellars is gone: throw away down to the limit */
+  /* Deep Cellars is gone: throw away down to the limit. Partners keep 2 of their own and 2 together; what the partner holds too many of goes at once, the oldest first (ours: the books are silent) */
+  function crowded(G, p) {
+    if (!G.t9) { if (V.load(p) > 3) G.pend.push({ t: 'discard' }); return; }
+    var part = V.load(p, 0) > 2 ? 0 : V.load(p, 1) > 2 ? 1 : null; if (part != null) return G.pend.push({ t: 'discard', part: part, trim: 1 });
+    var q = G.P[(G.P.indexOf(p) + 2) % 4]; while (V.load(q, 0) > 2) { G.discard = (G.discard || 0) + 1; q.store.splice(q.store.findIndex(function (t) { return !t.sh; }), 1); }
+  }
   V.load = function (p, part) { return p.store.reduce(function (a, t) { return a + (part == null || !!t.sh === !!part ? V.size(t) : 0); }, 0); };
   V.full = function (G, p) { return G.t9 ? V.load(p) >= 4 : V.load(p) >= V.cap(p); };
   /* a tile comes into storage; when there is no room an older one has to go. Partners have 2 spaces of their own and 2 together */
@@ -276,7 +281,7 @@
   }
   function pendMoves(G, p, top) {
     var M = [];
-    if (top.t === 'discard') { for (var di = 0; di < p.store.length - 1; di++) if (top.part == null || !!p.store[di].sh === !!top.part) M.push({ k: 'discard', s: di }); return M; }   /* room is made first: the new tile stays */
+    if (top.t === 'discard') { for (var di = 0; di < p.store.length - (top.trim ? 0 : 1); di++) if (top.part == null || !!p.store[di].sh === !!top.part) M.push({ k: 'discard', s: di }); return M; }   /* room is made first: the new tile stays */
     if (top.t === 'where') return [{ k: 'put', to: 0 }, { k: 'put', to: 1 }];
     if (top.t === 'copy') { for (var i = 0; i < G.n; i++) if (G.P[i] !== p) M.push({ k: 'copy', p: i }); return M; }
     if (top.t === 'tbonus') { Object.keys(G.opool).forEach(function (f) { if (G.opool[f] > 0) M.push({ k: 'tbonus', id: +f }); }); return M; }
@@ -321,7 +326,7 @@
   function move1(G, m) {
     var ok = V.validMoves(G).filter(function (x) { return V.same(x, m); })[0]; if (!ok) return { ok: false, why: 'illegal' };
     if (m.w !== ok.w || m.c16 !== ok.c16) { m = Object.assign({}, m, { w: ok.w }); if (ok.c16) m.c16 = 1; else delete m.c16; }
-    var s = V.actor(G), p = G.P[s], ev = [], t, hadPend = G.pend.length > 0;
+    var s = V.actor(G), p = G.P[s], ev = [], t, hadPend = G.pend.length > 0, trim = hadPend && G.pend[G.pend.length - 1].trim;
     G.seq++; if (p.road) p.roadSet = 1; if (m.c16) p.c16 = 0;
     if (m.k !== 'end' && m.k !== 'skip' && m.k !== 'discard' && m.die !== 'x' && typeof m.die === 'number') {
       var di = m.die; if (p.used[di] && !p.used[1 - di] && p.dice[0] === p.dice[1]) di = 1 - di;
@@ -370,6 +375,7 @@
       case 'stew': V.stewTurn(G, s, ev, FX); endTurn(G); ev.push({ e: 'end', p: s }); break;
       case 'discard':
         t = p.store.splice(m.s, 1)[0]; G.discard = (G.discard || 0) + 1; ev.push({ e: 'discard', p: s, tile: t }); if (G.aside && t.t === 'castle') G.aside.push(t);
+        if (trim) { crowded(G, p); break; }
         var nw0 = p.store[p.store.length - 1]; if (G.t9 && !cr(p, 4)) { if (t.sh) nw0.sh = 1; else delete nw0.sh; if (V.load(p, t.sh ? 1 : 0) > 2) G.pend.push({ t: 'discard', part: t.sh ? 1 : 0 }); } else if (V.load(p) > V.cap(p)) G.pend.push({ t: 'discard' });
         break;
       case 'place':

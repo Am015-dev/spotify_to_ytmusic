@@ -198,18 +198,18 @@
 | With x9 | combination: No captures inside the city | missing |  |
 | With x34 | combination: No shepherd inside; a figure from a quarter may go to an unfinished hill feature and gets the hill effect | missing |  |
 
-### Besieged towns (magazine set) (2004, off by default): not started
+### Besieged towns (magazine set) (2004, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 4 | 0 | missing | LIST |
+| Land tiles | 4 | 4 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Finished town 2 per tile and banner | exception: A town with a siege tile: 1 per tile and banner (with basilica 2) | missing |  |
-| End: unfinished town | exception: Besieged: 0 | missing |  |
-| Farmers 3 per finished town | exception: A besieged finished town pays double (6, with hog 8) | missing |  |
-| Followers stay until scoring | adds: At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home | missing |  |
+| Finished town 2 per tile and banner | exception: A town with a siege tile: 1 per tile and banner (with basilica 2) | in | small-test.js |
+| End: unfinished town | exception: Besieged: 0 | in | small-test.js |
+| Farmers 3 per finished town | exception: A besieged finished town pays double (6, with hog 8) | in | small-test.js |
+| Followers stay until scoring | adds: At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home | in | small-test.js |
 
 ### The wyrm and the lady (2005, off by default (More players and boxes)): complete
 
@@ -310,33 +310,33 @@
 | With x17 | combination: Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it | in | x17-test.js |
 | With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | in | x11-test.js |
 
-### Shrines and heretics (2008, off by default): not started
+### Shrines and heretics (2008, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Shrine tiles | 5 | 0 | missing | BOOK |
+| Shrine tiles | 5 | 5 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Tile placement | exception: A shrine may not touch 2 monasteries, nor a monastery 2 shrines | missing |  |
-| Monastery | adds: A shrine works like a monastery; a follower there is a heretic (abbot may use it) | missing |  |
-| Monastery scores 9 | exception: Heretic and monk on touching tiles duel: the first finished scores 9, the other then 0; both at once: both 9; both go home | missing |  |
-| Final scoring | adds: Open duels are ignored; both score as usual | missing |  |
-| With x2/x11/x34/x41 | combination: Champion, cart, showmaster may use shrines; a monk in an abbey can duel; vineyards count for the duel winner only | missing |  |
+| Tile placement | exception: A shrine may not touch 2 monasteries, nor a monastery 2 shrines | in | small-test.js |
+| Monastery | adds: A shrine works like a monastery; a follower there is a heretic (abbot may use it) | in | small-test.js |
+| Monastery scores 9 | exception: Heretic and monk on touching tiles duel: the first finished scores 9, the other then 0; both at once: both 9; both go home | in | small-test.js |
+| Final scoring | adds: Open duels are ignored; both score as usual | in | small-test.js |
+| With x2/x11/x34/x41 | combination: Champion, cart, showmaster may use shrines; a monk in an abbey can duel; vineyards count for the duel winner only | in | small-test.js |
 
-### Shrines, sieges and blank tiles (second publisher) (2008, off by default): not started
+### Shrines, sieges and blank tiles (second publisher) (2008, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Shrine tiles (x12 again plus one crossroads) | 6 | 0 | missing | LIST |
-| Siege tiles (x6 redrawn) | 4 | 0 | missing | LIST |
+| Shrine tiles (x12 again plus one crossroads) | 6 | 5 | part: the five of x12; the extra crossroads tile is a base tile | LIST |
+| Siege tiles (x6 redrawn) | 4 | 4 | in: the same four tiles as in x6 | LIST |
 | Blank tiles | 2 | 0 | missing | LIST |
 | Land tiles in all (two sources of one compilation say 10 plus 2 blanks) | 10 | 0 | missing | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Besieged town | replaces: As x6, but the escape monastery may touch any tile of the besieged town | missing |  |
-| Shrines | adds: As x12 | missing |  |
+| Besieged town | replaces: As x6, but the escape monastery may touch any tile of the besieged town | part: played by the rule of x6: the priory must touch a siege tile | small-test.js |
+| Shrines | adds: As x12 | in | small-test.js |
 
 ### The fair and the sling (2008, off by default): not started
 
@@ -417,17 +417,17 @@
 | With x7 | combination: A wyrm tile placed during an auction moves the wyrm at once | in | x17-test.js |
 | With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | in | x41-test.js |
 
-### Field signs (first set) (2010, off by default): not started
+### Field signs (first set) (2010, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 6 | 0 | missing | LIST |
+| Land tiles | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
-| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
-| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | in | small2-test.js |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | in | small2-test.js |
+| Shapes | adds: The shapes cut roads and fields and take no follower | in | small2-test.js |
 
 ### The fever (magazine set) (2010, off by default): not started
 
@@ -455,16 +455,16 @@
 |---|---|---|---|
 | Final scoring | adds: Placer picks one of two uses of the tile; one gives a follower owner of the finished town a bonus at game end | not public: only partly given in the compilation; unofficial set |  |
 
-### Jubilee festival (2011, off by default): not started
+### Jubilee festival (2011, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 10 | 0 | missing | LIST |
+| Land tiles | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Place a follower | adds: On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither | missing |  |
-| With x5/x15 | combination: Figures may leave the capital's city or a crown space; prisoners not | missing |  |
+| Place a follower | adds: On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither | in | small-test.js |
+| With x5/x15 | combination: Figures may leave the capital's city or a crown space; prisoners not | part: prisoners and keeps are safe; the capital (x5) and the wheel (x15) are not in | small-test.js |
 
 ### The shadow helper (2011, off by default): not started
 
@@ -586,17 +586,17 @@
 | Final scoring | adds: Robber still on the track: 3 | missing |  |
 | With x25 | combination: Robbed points can trigger a message | missing |  |
 
-### Field signs (second set) (2012, off by default): not started
+### Field signs (second set) (2012, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 6 | 0 | missing | BOOK |
+| Land tiles | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
-| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
-| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | in | small2-test.js |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | in | small2-test.js |
+| Shapes | adds: The shapes cut roads and fields and take no follower | in | small2-test.js |
 
 ### Compass roses (2012, off by default): not started
 
@@ -625,18 +625,18 @@
 | Place a follower | adds: Or lay one building on the new tile | missing |  |
 | Scoring | adds: Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1 | missing |  |
 
-### Camped armies (2013, off by default): not started
+### Camped armies (2013, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 6 | 0 | missing | LIST |
+| Land tiles | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Finished town | exception: Besieged: 1 per tile and banner (basilica 2) | missing |  |
-| End | exception: Unfinished besieged town 0 | missing |  |
-| Farmers | exception: A finished besieged town pays double | missing |  |
-| Turn | adds: A monastery touching a besieger tile lets one knight go home at turn end | missing |  |
+| Finished town | exception: Besieged: 1 per tile and banner (basilica 2) | in | small-test.js |
+| End | exception: Unfinished besieged town 0 | in | small-test.js |
+| Farmers | exception: A finished besieged town pays double | in | small-test.js |
+| Turn | adds: A monastery touching a besieger tile lets one knight go home at turn end | in | small-test.js |
 
 ### Hills, flocks and vineyards (2014, off by default): complete
 
