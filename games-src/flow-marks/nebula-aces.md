@@ -345,27 +345,27 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x17: Wave 9
 
-14 rows need pictures. Prompts ready: 0. Pictures in: 0.
+14 rows need pictures. Prompts ready: 4. Pictures in: 0. Prompt cards: `exp-x17-duelist`, `exp-x17-prowler`, `exp-x17-steadfast`, `exp-x17-talonops`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 |  | missing |
-| **FLOW** | Ship models in the box set | 4 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 4 |  | missing |
-| **FLOW** | New pilot cards, Steadfast | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Duelist | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Prowler | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Talon Ops | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New system upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New tech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New torpedo upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New illicit upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| ? | New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 |  | in |
+| **FLOW** | Ship models in the box set | 4 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 4 |  | in |
+| **FLOW** | New pilot cards, Steadfast | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Duelist | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Prowler | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Talon Ops | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New system upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New tech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New torpedo upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New illicit upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x18: Compact heroes pack
@@ -374,17 +374,17 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | New pilot cards, Lancer II | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Longhaul | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New tech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | New pilot cards, Lancer II | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Longhaul | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New tech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x19: Wave 10

@@ -128,7 +128,7 @@ const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
 const within=(a,b,r)=>baseDist(a,B(a),b,B(b))<=r*RANGE;
 function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s)}
-const lockOn=(s,o)=>s.tl===o.id||s.tl2===o.id;
+const lockOn=(s,o)=>s.tl===o.id||s.tl2===o.id,lockBy=(s,o)=>lockOn(s,o)?s:hkFold('lender',null,s,o);// whose lock s may spend on o: its own, or one a friend lends
 function dropLock(s,o){if(s.tl===o.id){s.tl=s.tl2;s.tl2=null}else if(s.tl2===o.id)s.tl2=null}
 function exPS(s){return (upT(s,'u_oldinst')?2:0)+hkSum('ps',s)}
 function exExtraBar(s){let out=[];s.ups.forEach(u=>{const U=UPGRADES[u.id];if(U&&U.addAct&&!u.gone)out.push(U.addAct)});out=s.flags.grant?out.concat(s.flags.grant):out;hkEach('bar',s,out);return out}
@@ -145,7 +145,7 @@ function sidePose(s,dir,sh,m){const a=dir<0?Math.PI/2:-Math.PI/2,q=add(s,mul(fwd
 function exRollBanks(s){if(!pilotHas(s,'lira'))return [];const out=[];for(const dir of [-1,1])for(const bk of [1,-1])for(const sh of [0,10,-10]){const p=sidePose(s,dir,sh,{s:1,t:'B',d:-dir*bk});if(poseFree(s,p))out.push({dir,sh,bk,p})}return out}
 // ---- cloak: a cloaked ship may decloak before the first ship moves: sideways or ahead along a straight 2 (Sidle: a bank 2). No maneuver, no action; stress does not matter ----
 function decloakOptions(s){const out=[],bank=pilotHas(s,'sidle');const put=(k,l,p,clear)=>{if(poseFree(s,p)&&clear!==false)out.push({k,l,p,b:B(s)})};
-  const clear=m=>!tplPoints(s,B(s),m,4).some(q=>G.rocks.some(o=>polyPointDist(q,rockPoly(o))<=TPL_W/2));
+  const clear=m=>hkAny('rockOK',s)||!tplPoints(s,B(s),m,4).some(q=>G.rocks.some(o=>polyPointDist(q,rockPoly(o))<=TPL_W/2));
   for(const m of bank?[{s:2,t:'B',d:-1},{s:2,t:'B',d:1}]:[{s:2,t:'S',d:0}])put('a'+m.d,`Ahead, ${mText(m)}`,finalPose(s,B(s),m),clear(m));
   for(const dir of [-1,1])for(const bk of bank?[1,-1]:[0])for(const sh of [0,10,-10])put(['r',dir,bk,sh].join('_'),`${dir<0?'Left':'Right'}${bk?bk>0?', leaning forward':', leaning back':''}${sh?sh>0?', nose ahead':', nose behind':''}`,sidePose(s,dir,sh,bk?{s:2,t:'B',d:-dir*bk}:{s:2,t:'S',d:0}));
   return out}
@@ -385,7 +385,7 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
 // "Snapshot Eye" (Deadeye): an Attack (target lock) weapon may use focus instead; "Hex" stops attackers spending focus, so neither a
 // focus-cost weapon nor paying a lock cost with focus works against him [#18]
 function eyeOK(s,o,w){return !quelled(s)&&s.base!=='L'&&upT(s,'u_snapeye')&&s.focus>0&&!(w.spend==='TL'&&pilotHas(o,'hex'))}
-function exWeaponNeedOK(s,w,o){if(w.need==='TL')return s.tl===o.id||s.tl2===o.id||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
+function exWeaponNeedOK(s,w,o){if(w.need==='SNAP')return !!G.bonus&&G.bonus.only==='T';if(w.need==='TL')return !!lockBy(s,o)||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
 function exRange(s,w){if(w.k!=='P'&&pilotHas(s,'rhane'))return [Math.max(1,w.rmin-1),Math.min(3,w.rmax+1)];return [w.rmin,w.rmax]}
 function exTouchOK(s,o){return pilotHas(s,'arlo')||hkAny('touchOK',s,o)}
 // "Shiv": outside the defender's printed firing arc; a turret ship's firing arc is its front arc [#16]
@@ -398,7 +398,7 @@ function exPreRoll(s,d,w,t,again,k){const P={extra:0,lockSpent:false};
   if(pilotHas(s,'arlo')&&G.touch.some(p=>p.includes(s.id)&&p.includes(d.id)))mark('arlo');if(w.k!=='P'&&pilotHas(s,'rhane')){const U=UPGRADES[s.ups[w.ui].id].wpn;if(t.rg<U.r[0]||t.rg>U.r[1])mark('rhane')}
   if(!again&&up(d,'u_captive')&&!d.flags.captive){d.flags.captive=true;mark('captive');addStress(s);lg(d.side,`${sname(d)}'s informant rattles ${sname(s)}: 1 stress.`)}
   const pay=nx=>{if(again)return nx();
-    if(w.spend==='TL'){const lock=s.tl===d.id||s.tl2===d.id,eye=eyeOK(s,d,w);const byLock=()=>{if(s.tl===d.id)s.tl=null;else s.tl2=null;P.lockSpent=true;exLockSpent(s,nx)};
+    if(w.spend==='TL'){const lk=lockBy(s,d),lock=!!lk,eye=eyeOK(s,d,w);const byLock=()=>{if(lk!==s){mark('lender');dropLock(lk,d)}else if(s.tl===d.id)s.tl=null;else s.tl2=null;P.lockSpent=true;exLockSpent(s,nx)};
       const byFocus=()=>{mark('snapeye');lg(s.side,`${sname(s)} spends focus in place of a lock.`);attackFocus(s,d,nx)};
       if(lock&&eye&&isHuman(s.side))return ask(s.side,'pay',w.n,`Pay for ${w.n} with your target lock, or spend a focus token instead (Snapshot Eye)?`,[{k:'l',l:'Spend the target lock'},{k:'f',l:'Spend a focus token'}],a=>a==='l'?byLock():byFocus());
       return lock?byLock():eye?byFocus():nx()}
@@ -492,9 +492,9 @@ function exDMods(out){const A=G.atk,d=ship(A.d),s=ship(A.a);
 function exApplyDMod(k,sel,back){const A=G.atk,d=ship(A.d);if(k==='rafe'){A.used.push('rafedef');mark('dmod:rafe');A.def[A.def.indexOf('focus')]='evade';lg(d.side,`${sname(d)} reads the shot: ${diceText(A.def)}.`);return back()}
   if(k==='dust'){mark('dmod:dust');A.def=A.def.map(f=>f==='focus'?'evade':f);lg(d.side,`${sname(d)} sees it coming: ${diceText(A.def)}.`);return back()}
   if(k==='reflex'){A.used.push('reflex');mark('dmod:reflex');A.def[A.def.indexOf('blank')]='evade';lg(d.side,`${sname(d)}'s thrusters kick in: ${diceText(A.def)}.`);return back()}
-  if(!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=defPool(k),max=k==='dorn'?nearFoes(d):k==='wired'?9:1;
+  const dr=DRER[k]&&DRER[k](A,ship(A.a),d);if(!dr&&!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=dr?dr.pool:defPool(k),max=dr?dr.max:k==='dorn'?nearFoes(d):k==='wired'?9:1;
   if(!sel){if(isHuman(d.side))return pickDice(d.side,'def',k==='instr'?'Flight Instructor: reroll 1 die':k==='lone'?'Lone Hunter: reroll 1 blank':`${d.name}: reroll ${max>1?'dice':'1 die'}`,pool,max,x=>{if(x)return exApplyDMod(k,x,back);G.phase='dmod';refresh()});sel=aiRerollDef(d,pool,max)}
-  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
+  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':dr||k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
 // how many hits get through, with uncancellable results [R11]
 function exPreview(A){const s=ship(A.a),U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{};let hits=cnt(A.dice,'hit'),crits=cnt(A.dice,'crit'),ev=cnt(A.def||[],'evade');
   if(U.hard){const c=Math.min(ev,crits);crits-=c;ev-=c;A.critCancelled=c>0;return {hits,crits}}// Rapid Blaster: hits can't be cancelled, crits can (so Kira Scald still triggers) [#21]
@@ -545,7 +545,7 @@ function exAfterAttack(s,d,A){const U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{}
 // ---- damage cards ----
 function exKeepFocus(s){return up(s,'t_kite')||hkAny('keepFocus',s)}
 // Mech "Scrapper": in the end phase the owner may flip 1 faceup Ship-trait card facedown [#29]
-function exEndPhase(k9){const k=()=>seqEach(alive(),(s,nx)=>s.alive?hkSeq('endPhase',nx,s):nx(),k9);seqEach(alive().filter(s=>up(s,'u_scrap')&&s.dmg.some(x=>x.up&&DAMAGE[x.c].tr==='Ship')),(s,nx)=>{const cs=s.dmg.filter(x=>x.up&&DAMAGE[x.c].tr==='Ship');
+function exEndPhase(k9){const k=()=>seqEach(alive(),(s,nx)=>s.alive?hkSeq('endPhase',nx,s):nx(),()=>{for(const s of alive())hkEach('cleanup',s);k9()});seqEach(alive().filter(s=>up(s,'u_scrap')&&s.dmg.some(x=>x.up&&DAMAGE[x.c].tr==='Ship')),(s,nx)=>{const cs=s.dmg.filter(x=>x.up&&DAMAGE[x.c].tr==='Ship');
     const flip=x=>{if(x){mark('scrap');x.up=false;lg(s.side,`${sname(s)}'s mech flips ${DAMAGE[x.c].n} facedown.`)}nx()};
     if(isHuman(s.side))return ask(s.side,'scrap','Mech "Scrapper"','You may flip 1 of your faceup Ship damage cards facedown.',cs.map((x,i)=>({k:''+i,l:`${DAMAGE[x.c].n}: ${DAMAGE[x.c].t}`})).concat([{k:'-',l:'Leave them'}]),a=>flip(a==='-'?null:cs[+a]));
     flip(cs.sort((a,b)=>critRank(b.c)-critRank(a.c))[0])},k)}
