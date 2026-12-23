@@ -11,7 +11,6 @@ addBox('x20',{
   u_arc2:{n:'Arc Projector, empty',slot:'Ca',pts:2,fac:2,back:1,twin:'u_arc',t:'At the start of combat, you may switch off your weapons for the round to turn this card back.'},
   u_crimelord:{n:'The Crime Lord',slot:'C',pts:5,uniq:1,fac:2,t:'Every illicit card of your squad gets 1 spare use.'},
   u_fence:{n:'The Fence',slot:'C',pts:0,uniq:1,fac:2,t:'At the end of the round, you may discard this card to swap one of your illicit cards for another that costs as much or less.'}});
-for(const k of ['skipper','tavish','nila','sefa'])PILOTS[k].own=1;
 const allSame=D=>D.length>1&&D.every(f=>f===D[0]);
 on('amods',(o,A,s,d)=>{if(pilotHas(s,'skipper')&&!once(s,'skipper')&&allSame(A.dice)&&!pilotHas(d,'hex'))o.push({k:'skipper',l:`${s.name}: one more ${A.dice[0]}`,d:'All dice are the same: add 1 more.',ai:!isHuman(s.side)&&A.dice[0]!=='blank'});if(pilotHas(s,'sefa2')&&s.sh>0&&!A.used.includes('sefa2')&&rerollPool('all').length&&!pilotHas(d,'hex'))o.push({k:'sefa2',l:'Sefa Dax: reroll any dice',d:'Spend 1 shield.',ai:!isHuman(s.side)&&A.dice.length>1&&A.dice.every(f=>f==='blank')})});
 AMOD.skipper=(A,s,d,k)=>{setOnce(s,'skipper');addDie(A,s,A.dice[0],k)};ARER.sefa2=(A,s)=>({max:99,pool:rerollPool('all'),after:()=>paySh(s)});
