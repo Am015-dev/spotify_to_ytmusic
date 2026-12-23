@@ -1,3 +1,20 @@
+# Stitchwise, one move in one place (23 Dec 2026)
+
+**The four laws** (measured on the official build with scripts/measure-laws.js; numbers in `stitchwise/laws.json`)
+1. The eye stays: **kept**. Laptop: median 289 px (at most 350), 0 of 55 ways over 700 px, longest 687. Phone: median 171 px (at most 181), 0 of 54 over 362 px, longest 359. Before: laptop median 1125, 46 of 65 far; phone 241, 22 of 69 far (older script, touches only). The same old script now, whole games: laptop median 135 to 189, phone 86 to 98.
+2. Always clear what next: a stranger (another AI, not a person) was right in 10 of 10 pictures; 73 waits, 0 without a clear line and a lit thing.
+3. Random taps lose: 1.5 % on Normal, 4.5 % on Easy, always the hint 56 % (200 games each). **Red: touches without a choice 27.5 % (under 25).** The rules did not change; the older count in this file said 16 % because it counted other touches. Random play is often broke and can only advance.
+4. Nothing missing: unchanged, no row open.
+
+**Report**
+1. **The table:** my quilt, beside it one column (three patches and Advance; after a pick the patch, Rotate and Flip in the same place), the line under the quilt, next to the buttons; "Sew it on" appears at the patch itself and only where it fits. A tap on the patch turns it, a tap beside it lays it there. Time track and the rival's quilt stay outside this block and are always visible, on the phone too. My quilt never moves or changes its size in a turn. Same order at 402x724, 724x402, tablet and laptop, both looks kept. Places and sizes: `src/table.css` and `layout()` in `src/ui1.js`; about 330 old layout rules are gone.
+2. **Found and repaired on the way:** when a free 1x1 patch waited, no square was lit (now exactly the allowed ones are). The shell enlarges the page on big screens about 1.7 times, which would stretch every way again: it now rests while the table shows and works on the title as before.
+3. **The four red scenarios:** `story-scene` is repaired at its cause (the page still carried the old story engine; it is gone, 50 KB less, and the check now tests the longest line of the real story). **Title, menu and board are still red, so the quick build says FAIL, 53 of 56.** They compare with approved pictures of the old table; the playbook allows new ones only after the owner's yes. His yes given: `python3 scripts/build-all.py --approve-visual stitchwise`. The title itself is pixel for pixel the same as before; that check photographs the started table.
+4. **Played:** by a script with real taps, not by a person: 8 whole games to the result (both looks, with and without the extra boxes, three sizes), journey stops 1 and 2, the lesson at both sizes. Wide-screen gate 0 failures. Tests changed with the table: the lesson test asks for squares of 28 px on the phone (30 to 37 before), two tests drag from the patch and skip a drag that goes nowhere. Red before and still red: `art-test`, `first-launch-test` and the menu step of `noscroll-test` look for screens the game no longer has.
+5. **Open:** on the phone no way inside a move can be too far, whatever is touched. On the laptop 4 % of all pairs card and square (6 % for Rotate and Flip) are over 700 px, up to 788: the far corners of the quilt. A whole game had 0 to 2 of them. The quilt's squares are smaller for it: laptop 60 px (79 before), phone 28 px (31). The stranger missed names on the phone's two score plates and found the small text on the laptop hard to read.
+
+---
+
 # Stitchwise, complete box and extras (22 Dec 2026)
 
 **The four laws** (measured on the finished build; numbers in `stitchwise/laws.json`)

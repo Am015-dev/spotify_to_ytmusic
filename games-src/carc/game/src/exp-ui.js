@@ -423,7 +423,12 @@ function xpAI(m,s,end){
     barn:`${who(s)} builds a granary.`,
     bridge:`${who(s)} lays a bridge.`,
     keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
-    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`
+    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
+    pick:`${who(s)} picks a tile and bids ${m.b}.`,
+    bid:`${who(s)} bids ${m.b}.`,
+    nobid:`${who(s)} passes.`,
+    take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
   if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
@@ -445,7 +450,7 @@ function xpAI(m,s,end){
 function xpHeld(i){
   if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)&&!(G.ex&&G.ex.sp)))return '';
   let h='';
-  if(G.ex&&G.ex.sp&&P(i)){const p=P(i);h+=`<span class="xpheld" title="Bridges left">${xpSvg('bridge')}<em>${p.brg}</em></span><span class="xpheld" title="Keeps left">${xpSvg('keep')}<em>${p.kee}</em></span>`}
+  if(G.ex&&G.ex.sp&&P(i)){const p=P(i);h+=`<span class="xpheld" title="Bridges left" data-w="1">${xpSvg('bridge')}<em>${p.brg}</em></span><span class="xpheld" title="Keeps left" data-w="1">${xpSvg('keep')}<em>${p.kee}</em></span>`}
   if(G.kr){
     if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
     if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
@@ -474,7 +479,7 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
@@ -491,3 +496,51 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
   m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x;o[k]=!o[k];setupSave();showMore(card?card.scrollTop:top)});
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
+
+// ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
+function bazKey(){const b=G.baz;return [b.tiles.length,b.pick?1:0,b.who,b.bid,b.top,b.ask.join(','),Object.keys(b.own).length].join('|')}
+function bazPanel(){
+  let p=$('#baz');
+  if(!G||!G.ex||!G.ex.sp||G.step!=='baz'||!G.baz||G.over||UI.show){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='baz';p.setAttribute('role','group');p.setAttribute('aria-label','The bazaar');document.body.appendChild(p)}
+  const b=G.baz,s=sideToAct(),mine=myTurn('baz'),multi=G.pl.filter(q=>q.human).length>1,nm=shortName(s),tk=bazKey();
+  if(UI.bazKey!==tk){UI.bazKey=tk;UI.bazB=b.pick==null?0:b.bid+1}
+  const lo=b.bid+1,hi=99,floor=b.pick==null?0:lo;
+  const top=b.top!=null?b.top:b.who,wh=who(top),lead=`${wh} ${wh==='You'?'bid':'bids'} ${b.bid}.`;
+  const tiles=b.tiles,cols=PHONE()?(tiles.length>4?3:Math.max(1,tiles.length)):Math.min(6,Math.max(1,tiles.length));
+  const owned=Object.keys(b.own).map(q=>`<span class="bzown">${tileSvg(b.own[q],0)}${fi('meeple',+q)}</span>`).join('');
+  const pts=mine?`<span class="bzpts">${multi?esc(nm)+' has':'You have'} ${P(s).score} points</span>`:'';
+  const rival=(UI.step&&UI.step.t)||`${nm} is choosing.`;
+  let art='',ctl='',line=rival;
+  if(b.pick==null){
+    if(UI.bazI==null||UI.bazI>=tiles.length)UI.bazI=0;
+    line=mine?(multi?`${nm}, pick a tile and say your bid.`:'Pick a tile and say your bid.'):rival;
+    if(mine){
+      art=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map((t,i)=>`<button type="button" class="bzt" data-i="${i}" aria-pressed="${i===UI.bazI}" aria-label="Tile ${i+1}">${tileSvg(t,0)}</button>`).join('')}</div>`;
+      ctl=`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="offer">Offer this tile</button></div>`;
+    }
+  }else{
+    const grid=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map(t=>`<span class="bzt off">${tileSvg(t,0)}</span>`).join('')}</div>`;
+    const up=`<div class="bzup">${tileSvg(b.pick.t,0)}</div>`;
+    if(b.ask.length){
+      line=mine?`${lead} ${multi?esc(nm)+', bid more, or pass.':'Bid more, or pass.'}`:rival;
+      if(mine){UI.bazB=Math.min(hi,Math.max(lo,UI.bazB));
+        art=up+grid;
+        ctl=`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="bid">Bid ${UI.bazB}</button><button type="button" class="bzb" data-a="nobid">Pass</button></div>`}
+    }else{
+      line=mine?`${lead}${multi?' '+esc(nm)+', keep it or sell it.':''}`:rival;
+      if(mine){art=up+grid;
+        ctl=`<div class="bzbtns"><button type="button" class="bzb pri" data-a="take">Keep it: pay ${b.bid}</button><button type="button" class="bzb" data-a="sell">Sell it: get ${b.bid}</button></div>`}
+    }
+  }
+  p.innerHTML=`<h2 class="bzh">The bazaar</h2>${owned?`<div class="bzowned">${owned}</div>`:''}${art}<p class="bzl">${esc(line)}</p>${ctl}`;
+  const act=m=>{if(!UI.moved)performMove(m,s)};
+  p.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{UI.bazI=+e.dataset.i;sfx('click');bazPanel()});
+  p.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{UI.bazB=Math.min(hi,Math.max(floor,UI.bazB+ +e.dataset.d));sfx('click');bazPanel()});
+  p.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;
+    if(a==='offer')act({act:'pick',i:UI.bazI,b:UI.bazB});
+    else if(a==='bid')act({act:'bid',b:UI.bazB});
+    else act({act:a})});
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;
+  p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px';
+}
