@@ -3,6 +3,7 @@
    Replaces the dashboard scenarios (scn.js, scn-feel.js): the main screen is now the table (src/table.js, TABLETOP-SPEC.md). */
 (function () {
   if (!window.GXS) return;
+  if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Lilita One');   // this game's own title face (fonts/), inlined by build.py; the check still proves that it loads
   GXS.glowSel = '#wht .wht-lit:not(.wht-sel), #wht [data-legal]:not(.wh-ghost)';
   var fp0 = GXS.fp;
   GXS.fp = function () { var u = ''; try { u = JSON.stringify(WHP.ui()) + '|' + (window.WHT && WHT.view()) + '|' + ((document.querySelector('.gx-drawer.on h2') || {}).textContent || ''); } catch (e) { } return fp0.apply(this, arguments) + '|' + u; };
@@ -43,7 +44,8 @@
       { kind: 'visible', sel: '#wht [data-act="animals"]', name: 'action card' },
       { kind: 'fn', name: 'only 4 icons + 1 line', fn: screen },
       { kind: 'fn', name: '5 printed slots', fn: function () { return document.querySelectorAll('#wht .wht-acts .wht-slot').length === 5 || 'slots ' + document.querySelectorAll('#wht .wht-acts .wht-slot').length; } },
-      { kind: 'fn', name: 'board is big', fn: function () { var r = document.querySelector('#wht .wht-boardwrap').getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * 0.55 || Math.round(r.width) + 'x' + Math.round(r.height); } }] });
+      { kind: 'fn', name: 'board is big', fn: function () { var r = document.querySelector('#wht .wht-boardwrap').getBoundingClientRect(); var ph = document.querySelector('#wht').classList.contains('wht-ph'), m = document.querySelector('#wht .wht-boardwrap .wht-board svg').getBoundingClientRect(), a = r.width * r.height / innerWidth / innerHeight;   // a phone also shows the action cards and the hand: there the board is as wide as the screen, the map fills it, and it still takes half the screen
+        return (ph ? a > 0.5 && r.width >= innerWidth * 0.94 && m.width >= r.width * 0.9 : a > 0.55) || 'map ' + Math.round(m.width) + ', board ' + Math.round(r.width) + 'x' + Math.round(r.height); } }] });
   GXS.add({ id: pre('coins'), name: 'Table view: your money', ask: 'Does Table view show your money?', ls: LS, when: when,
     setup: function () { var G = base(5, true); G.pl[0].money = 23; go(G); },
     checks: [{ kind: 'play', name: 'Table view icon opens the status window with money = engine', snap: function () { return {}; }, steps: [{ sel: '#whtview', after: 300 }],
@@ -54,12 +56,12 @@
     checks: [{ kind: 'fn', name: 'marker on space 12 with its number', fn: function () { var m = document.querySelector('#wht .wht-boardwrap [data-k="mk-appeal-0"]'), cs = document.querySelectorAll('#wht .wht-boardwrap .wht-st-appeal .wht-stc'); if (!m || !cs.length) return 'no track'; var c = cs[12].getBoundingClientRect(), r = m.getBoundingClientRect(); return (m.textContent === '12' && Math.abs((c.left + c.width / 2) - (r.left + r.width / 2)) < 4) || 'marker ' + m.textContent + ' at ' + Math.round(r.left) + ' space 12 at ' + Math.round(c.left); } }] });
   GXS.add({ id: pre('mat'), name: 'Turn mat: whose turn, which step, one caption', ask: 'Can you tell whose turn it is and what to do?', ls: LS, when: when,
     setup: function () { go(base(5, true)); },
-    checks: [{ kind: 'fn', name: 'one sentence names the step: Your turn, 4-10 words', fn: function () { var c = (document.querySelector('#wht .wht-line') || {}).textContent || '', w = c.trim().split(/\s+/).length; return (/Your turn/.test(c) && w >= 4 && w <= 10) || c; } },
+    checks: [{ kind: 'fn', name: 'one sentence names the step (pick a card) in 4-10 words, and my seat is the marked one', fn: function () { var c = (document.querySelector('#wht .wht-line') || {}).textContent || '', w = c.trim().split(/\s+/).length; var s = document.querySelectorAll('.wht-seat.wht-turnnow'); return (/^(Pick a card|Your turn)/.test(c) && w >= 4 && w <= 10 && s.length === 1 && /^You/.test(s[0].textContent.trim())) || c + ' / marked seats: ' + s.length; } },
       { kind: 'play', name: 'after your action the mat shows the rival step, then your Pick step again', snap: function () { return { seen: 0 }; },
         steps: [{ sel: q('#wht [data-act="cards"]'), after: 250 }, { sel: q('#wht [data-deck].wht-lit'), skip: function () { return !document.querySelector('#wht [data-deck].wht-lit'); }, after: 250 },
           { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 250 }, { sel: GO, skip: noGo, after: 250 }, { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 250 }, { sel: GO, skip: noGo, after: 250 }, { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 250 }, { sel: GO, skip: noGo, after: 250 }],
         idle: function () { if (WHT.step() === 'rival') window.__whRivalStep = 1; var t = top(); return idle() && t.seat === 0 && t.k === 'turn' && G.turn >= 2; },
-        verify: function () { return (window.__whRivalStep && WHT.step() === 'pick' && /Your turn|took|added|built|played/.test((document.querySelector('#wht .wht-line') || {}).textContent)) || 'rival step seen ' + !!window.__whRivalStep + ', now ' + WHT.step(); } }] });
+        verify: function () { return (window.__whRivalStep && WHT.step() === 'pick' && /Pick a card|Your turn|took|added|built|played/.test((document.querySelector('#wht .wht-line') || {}).textContent)) || 'rival step seen ' + !!window.__whRivalStep + ', now ' + WHT.step(); } }] });
   GXS.add({ id: pre('penzoom'), name: 'Tap an enclosure: its animal card', ask: 'Tap the animal in your zoo', ls: LS, when: when,
     setup: function () { var G = base(10, true); G.seats[0].ai = 'normal'; for (var i = 0; i < 4000 && !G.over && !(G.pl[0].zoo.length && top(G).seat === 0 && top(G).k === 'turn'); i++) WH.apply(G, WHAI.choose(G, G.seats[WH.toMove(G)].ai || 'normal')); G.seats[0].ai = null; go(G); },
     checks: [{ kind: 'play', name: 'tap the pen -> the card zoom', snap: function () { return {}; },
@@ -73,12 +75,13 @@
       verify: function () { return !!document.querySelector('.gx-drawer.on .wh-zoom .wh-card') || 'no card zoom'; } }] });
 
   // ---- touch to play
-  GXS.add({ id: pre('keep'), name: 'First turn: keep 4 cards', ask: 'Tap the Keep token', ls: LS, when: when,
-    setup: function () { go(base(7, 'raw')); },
-    checks: [{ kind: 'play', name: 'Keep token takes the 4 lifted cards', snap: function () { return { k: top().k }; },
-      steps: [{ sel: q('#wht .wht-tok.wht-prim'), after: 250 }],
+  var pick4 = { sel: function () { var c = document.querySelector('#wht .wht-hand .wht-card:not(.wht-sel)'), id = c && c.getAttribute('data-hand'); if (id && window.__whKeep.indexOf(id) < 0) window.__whKeep.push(id); return c; }, after: 350 }, lift = { sel: GO, after: 350 };   // the next card not yet chosen lifts up; its button takes it
+  GXS.add({ id: pre('keep'), name: 'First turn: keep 4 cards', ask: 'Tap 4 cards, then Keep', ls: LS, when: when,
+    setup: function () { window.__whKeep = []; go(base(7, 'raw')); },
+    checks: [{ kind: 'play', name: 'nothing is chosen for me; I tap 4 cards, Keep takes exactly those', snap: function () { return { k: top().k, none: !document.querySelector('#wht .wht-tok.wht-prim, #wht .wht-hand .wht-sel') }; },
+      steps: [pick4, lift, pick4, lift, pick4, lift, pick4, lift, { sel: q('#wht .wht-tok.wht-prim'), after: 250 }],
       idle: function () { return idle() && top().k === 'turn'; },
-      verify: function (b) { return (b.k === 'keep' && P0().hand.length === 4) || 'hand ' + P0().hand.length + ' top ' + top().k; } }],
+      verify: function (b) { return (b.k === 'keep' && b.none && P0().hand.length === 4 && P0().hand.slice().sort().join() === window.__whKeep.slice().sort().join()) || 'hand ' + P0().hand.join() + ' tapped ' + window.__whKeep.join() + ' top ' + top().k; } }],
     mut: [{ name: 'keep does nothing', js: 'var _a=WH.apply;WH.apply=function(g,m){if(m&&m.t==="keep")return g;return _a(g,m)}' }] });
   GXS.add({ id: pre('act'), name: 'Action card: strength = its slot', ask: 'Tap Build in slot 3', ls: LS, when: when,
     setup: function () { var G = base(8, true); setSlot(G, 'build', 3); G.pl[0].x = 0; go(G); },
@@ -167,9 +170,9 @@
         idle: function () { return idle(); },
         verify: function (b) { return (G.turn !== b.t || G.pend.length !== b.n || top().k !== b.k || JSON.stringify(WHP.ui()) !== '{}') || 'nothing happened'; } }] });
   GXS.add({ id: pre('view'), name: 'Table view: one status window (rival, display, log)', ask: 'Tap the Table view icon', ls: LS, when: when,
-    setup: function () { go(base(15, true)); },
+    setup: function () { var G = base(15, true); for (var i = 0; i < 400 && !(G.turn >= 2 && G.log.length && top(G).seat === 0 && top(G).k === 'turn'); i++) WH.apply(G, WHAI.choose(G, 'normal')); go(G); },   // one round played, so there are moves to list
     checks: [{ kind: 'play', name: 'status window lists the rival zoo, the display and the last moves', snap: function () { return {}; }, steps: [{ sel: '#whtview', after: 300 }],
-      idle: function () { return !!document.querySelector('.gx-drawer.on .wh-sheet'); }, verify: function () { var w = document.querySelector('.gx-drawer.on .wh-sheet'), t = w ? w.textContent : ''; return (/zoo/.test(t) && /Display/.test(t) && /Last moves/.test(t) && !!w.querySelector('[data-disp]')) || 'window ' + t.slice(0, 60); } }] });
+      idle: function () { return !!document.querySelector('.gx-drawer.on .wh-sheet'); }, verify: function () { var w = document.querySelector('.gx-drawer.on .wh-sheet'), t = w ? w.textContent : ''; var d = w ? w.querySelectorAll('[data-md] .wht-card').length : 0, want = G.disp.filter(Boolean).length; return (/Rival's zoo/.test(t) && !!w.querySelector('.wh-oppmap svg') && want > 0 && d === want && /You reach card/.test(t) && /Deck: \d+ cards/.test(t) && /Last moves/.test(t) && G.log.length > 0 && w.querySelectorAll('.wh-tvlog li').length === Math.min(8, G.log.length)) || 'display cards ' + d + ' of ' + want + ', window ' + t.slice(0, 60); } }] });
 
   // ---- windows from Menu (allowed over the table)
   GXS.add({ id: pre('result'), name: 'Result window: score breakdown', ask: 'Is every scoring part listed?', ls: LS, when: when,

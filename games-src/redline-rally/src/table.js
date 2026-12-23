@@ -74,7 +74,10 @@ function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or 
   });
   $('#hand').style.setProperty('--n', Math.max(7, ids.length)); $('#hand').innerHTML = h;
 }
-function say(t, cls) { var m = $('#msg'); if (m.textContent !== t) m.textContent = t; m.className = cls || ''; }
+function say(t, cls) { var m = $('#msg'); if (m.textContent !== t) m.textContent = t; m.className = cls || ''; signsClear(); }
+function signsClear() {   /* a corner sign whose number lies behind the message is not drawn half: the note on the road says the limit */
+  var m = $('#msg').getBoundingClientRect(); document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { var r = e.querySelector('.sh text').getBoundingClientRect(); e.style.visibility = m.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom ? 'hidden' : ''; });
+}
 
 /* the places as the cars stand on the table now; the engine may already be further in the round */
 function laneRank(v) { var l = v.lane || 0; return l > 1.5 ? -Math.round(l) : Math.round(l); }   /* a car beside the road goes first */
@@ -180,7 +183,7 @@ function applyCam(c) {
   l.style.transform = 'translate(' + ((WORLD.x0 - c.x) * c.s + MAP.W / 2).toFixed(2) + 'px,' + ((WORLD.y0 - c.y) * c.s + MAP.H / 2).toFixed(2) + 'px) scale(' + c.s / l._q + ')';
   var ks = signK(c.s); document.querySelectorAll('#mSigns .sign').forEach(function (e) { e.setAttribute('transform', 'translate(' + e.dataset.x + ' ' + e.dataset.y + ') scale(' + ks.toFixed(3) + ')'); });
   UI.vis.forEach(function (v, i) { placeCar(i); });
-  drawTags();
+  drawTags(); signsClear();
 }
 function signK(s) { return Math.max(1, 19 / (36 * s)); }   /* a sign is never smaller than 38 px */
 function seen(q, pad) { var c = MAP.cam, y = (q.y - c.y) * c.s; return Math.abs(q.x - c.x) * c.s < MAP.W / 2 - pad && y > -MAP.H / 2 + MAP.pt + pad - 14 && y < MAP.H / 2 - MAP.pb - pad + 14; }
