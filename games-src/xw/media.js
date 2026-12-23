@@ -28,7 +28,7 @@ function slot(){
   return['main',0]}
 const HULLART=['lancer','talon','anvil','needle','razor','warden','maul','herald','hauler','keel','kestrel'];   // every hull shows its own picture, ship-<type>.webp; lancer and talon are pictures of the very models on the mat (cut from models/na-*.webp)
 const BORROW={envoy:'herald'};   // the envoy shuttle has its own empty slot (ship-envoy.webp, prompt in the inbox README); until it is filled it shows the picture of the closest hull. Move it to HULLART when the file is there
-const EXPART={adder:'x10',gnat:'x10',reaver:'x10'};   // hulls of later boxes: exp-<box>-<type>.webp when the picture is there (prompts in next-wave/flow-2d/nebula-aces), else the drawn model
+const EXPART={adder:'x10',gnat:'x10',reaver:'x10',barge:'x12',jackal:'x12',mule:'x12',bulwark:'x12'};   // hulls of later boxes: exp-<box>-<type>.webp when the picture is there (prompts in next-wave/flow-2d/nebula-aces), else the drawn model
 window.paintedShip=s=>{if(EXPART[s.type]){const f='exp-'+EXPART[s.type]+'-'+s.type;return IMG_OK[f]===1?MEDIA+f+'.webp':null}if(BORROW[s.type]&&!HULLART.includes(s.type))s={type:BORROW[s.type]};try{return HULLART.includes(s.type)&&IMG_OK['ship-'+s.type]===1?MEDIA+'ship-'+s.type+'.webp':null}catch(e){return null}};
 function boot(){
   try{GXSK.init({dark:true,sets:{'sk-ico':['focus','evade','lock','shield','hull'].map(k=>'icon-'+k),'sk-cards':['white','green','red'].map(k=>'ui-move-card-'+k),'sk-tail':['ui-bubble-tail']}})}catch(e){}

@@ -168,6 +168,17 @@ const PAGES=[
   ['line','<b>Feedback Rig</b> works instead of an attack, against 1 enemy at range 1.'],
   ['line','<b>Last Word Charge</b> also hits friends at range 1.'],
   ['line','With <b>Second Trigger</b> an Anvil fires its primary weapon, then a turret card, both only to the front.']]},
+ {id:'x12',title:'Expansion: Heavy ordnance',size:[112,56],blocks:[
+  ['row',pic('mule'),'Mule','Free Compact. A bomber with a turret, and it can slam.'],['row',pic('bulwark'),'Bulwark','Iron Armada. Room for six bombs, torpedoes and missiles.'],
+  ['row',pic('barge'),'Barge','Outlaws. Large. Its primary weapon fires at the whole front half.'],['row',pic('jackal'),'Jackal','Outlaws. Three attack dice on a small hull.'],
+  ['heading','Slam'],['line','An action: fly another maneuver with the speed you just flew. Then no attack this round. It is never a free action.'],
+  ['heading','Escape Pod'],['line','A Barge with <b>Double Hull</b> launches it when it is destroyed. It starts where the Barge was.']]},
+ {id:'x12b',title:'Heavy ordnance: bombs',size:[112,56],blocks:[
+  ['row',mv.ion,'Ion charge','Goes off after all moves: every ship at range 1 gets 2 ion tokens.'],
+  ['row',mv.bomb,'Snare net','The ship that touches it suffers 1 damage, gets 2 ion tokens and skips its action.'],
+  ['row',mv.bomb,'Scatter mines','Three small mines. Each rolls 2 attack dice: hits and crits are 1 damage each.'],
+  ['line','Nets and mines go off when a base or a move touches them, at once if they are dropped onto a ship.'],
+  ['line','<b>Spare Racks</b> let you use every torpedo, missile and bomb card one more time.']]},
  {id:'modes',title:'Squads and teams',blocks:[
   ['heading','Build your own squad'],['line','In Options choose <b>Custom squads</b>. You have 100 points. A named pilot or crew member may be in it once.'],
   ['heading','Upgrades'],['line','A pilot shows which kinds it can carry. Every ship has room for one modification.'],
