@@ -11,11 +11,12 @@
      lit    the things that are lit because I can touch them now. Write only selectors the player SEES as lit: look at the pictures of --probe first
      litjs  js: more lit elements, when no selector names them (places of a map)
      can    things that can be touched too but are NOT lit (they are touched as well and named in the report); canIf  js: only while this is true
+     goWaits  false: such buttons also show while the game goes on by itself (Skip, Faster), they do not mean that it waits
      go     confirm buttons and other answers offered as buttons
      pop    a window that waits for me (its own text is the line, its buttons the things)        popline  the sentence in that window, if it is not the whole text
             pri    the main button (default .pri, .primary, .big): pressed more and more often the longer a move lasts
             skip   text of buttons never pressed (menu, hint, undo, read)
-     start  taps from the title to a normal game: a selector, or the text a button begins with   play   how many players or which level that is, in words
+     start  taps from the title to a normal game: a selector, or the text a button begins with ("?" in front: only if it is there)   play   how many players or which level that is, in words
      mine   js: the game waits for me        move   js: a value that changes when one move of mine is over      over   js: the game has ended
      sim    the engine for law 3, js: init(seed, level) => state; mine, legal, rival, hint, apply, over, won get the state S. level is "normal" or "easy"
 
@@ -25,7 +26,7 @@
             unmarked buttons when nothing offered works any more, is reported, not measured.
             far = distances over 700 px (laptop 2048x1146) or 362 px (phone 402x724). Touches are random among the lit things and buttons, real mouse or finger.
      next   waits = every moment before a touch. silent = no line in view, or the line has no verb (a question with its answers as
-            buttons counts as one), or it says "finish this step", or it left its usual place,
+            buttons counts, and so does what the rival did with a button Continue), or it says "finish this step", or it left its usual place,
             or nothing lit and no answer button (go) can be touched. A window (pop) needs words and a button, its place is free. A second line
             (a battle screen) has its own usual place. Touches on things that are allowed but not lit (can) are named in the report, not counted as silent.
      random share of games won by random legal moves on Normal and Easy and by the game's own hint on Normal. empty = share of the random player's decisions with
@@ -40,12 +41,12 @@ const slugs = argv.filter((a, i) => !a.startsWith('--') && !(i && VAL.includes(a
 const TOUCHES = +opt('touches', 30), GAMES = +opt('games', 40), SEED = +opt('seed', 1), ONLY = opt('only'), PROBE = opt('probe');
 const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require(path.join(SRC, 'node_modules', 'playwright')); } })();
 const SIZES = { laptop: { far: 700, ctx: { viewport: { width: 2048, height: 1146 } } }, phone: { far: 362, ctx: { viewport: { width: 402, height: 724 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } } };
-const VERB = /\b(touch|tap|take|pick|play|choose|place|put|lay|pay|move|roll|throw|draw|build|buy|sell|keep|give|swap|cut|pass|end|start|go|drag|turn|use|answer|point|attack|fight|march|discard|spend|sow|set|drop|finish|continue|select|press|send|call|claim|collect|add|fill|store|skip|open|climb|rest|win|name|say|tell|guess|decide|stop|stay|leave|hold|defend|retreat|smash|heal|score|look|read|try|bring|carry|tuck|stitch|sew|fit|patch|raise|lower|recruit|muster|shut|hide|show|find|get|make|do)\b/i;
+const VERB = new RegExp('(^|[.:!?,;×·\\d]\\s*|\\b(to|then|or|and|now|may|can|must|please|just)\\s+)(bid|touch|tap|take|pick|play|choose|place|put|lay|pay|move|roll|throw|draw|build|buy|sell|keep|give|swap|cut|pass|end|start|go|drag|turn|use|answer|point|attack|fight|march|discard|spend|sow|set|drop|finish|continue|select|press|send|call|claim|collect|add|fill|store|skip|open|climb|rest|win|name|say|tell|guess|decide|stop|stay|leave|hold|defend|retreat|smash|heal|score|look|read|try|bring|carry|tuck|stitch|sew|fit|patch|raise|lower|recruit|muster|shut|hide|show|find|get|make|do)\\b', 'i');   // as an order: at the start of a sentence or after "now", "or", "to"; not "your 4 are cut"
 
 // ---------------- in the page
 const HELP = `window.LAWS = (function () {
   var C = {}, W = function () { return innerWidth; }, H = function () { return innerHeight; };
-  function set(c) { C = c; ['line', 'lit', 'go'].forEach(function (k) { C[k] = (c[k] ? c[k] + ',' : '') + '[data-law="' + k + '"]'; }); C.skipRe = new RegExp(c.skip || '^(menu|hint|undo|rules|help|cancel|back|read|log)', 'i'); }
+  function set(c) { C = c; ['line', 'lit', 'go'].forEach(function (k) { C[k] = (c[k] ? c[k] + ',' : '') + '[data-law="' + k + '"]'; }); C.skipRe = new RegExp(c.skip || '^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|faster|stop|set it aside|a plan)', 'i'); }
   function js(s, d) { try { return s ? (0, eval)('(' + s + ')') : d; } catch (e) { return d; } }
   function seen(e) { return e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getClientRects().length > 0; }
   // the point of e that a finger can hit: middle first, then a grid; null when all of it is covered or off the screen
@@ -86,19 +87,19 @@ async function play(b, base, slug, cfg, size) {
   const Z = SIZES[size], R = { size, steps: [], rival: [], stalls: 0, dead: 0, errs: [], note: '' }, p = await open(b, base, slug, cfg, Z.ctx), wait = ms => p.waitForTimeout(ms);
   const tap = async at => size === 'phone' ? p.touchscreen.tap(at.x, at.y) : p.mouse.click(at.x, at.y), snap = () => p.evaluate(() => LAWS.snap()), pic = () => p.screenshot({ type: 'jpeg', quality: 70, scale: 'css', animations: 'allow' });
   const good = s => s.line && !s.line.covered && s.lit.concat(s.go).some(x => x.on);
-  for (const s of cfg.start) { let at = null; for (let i = 0; i < 25 && !at; i++) { at = await p.evaluate(t => LAWS.press(t), s); if (!at) await wait(400); } if (!at) { if (/^\?/.test(s)) continue; R.note = `start: "${s}" not found`; break; } await wait(300); at = await p.evaluate(t => LAWS.press(t), s) || at; await tap(at); await wait(1500); }
+  const begin = async () => { for (const S of cfg.start) { const s = S.replace(/^\?/, ''); let at = null; for (let i = 0; i < (S === s ? 25 : 5) && !at; i++) { at = await p.evaluate(t => LAWS.press(t), s); if (!at) await wait(400); } if (!at) { if (S !== s) continue; R.note = `start: "${s}" not found`; break; } await wait(300); at = await p.evaluate(t => LAWS.press(t), s) || at; await tap(at); await wait(1500); } }; await begin();
   if (cfg.after) await p.evaluate(s => (0, eval)(s), cfg.after);
   const until = Date.now() + (+process.env.MS || 600000); let last = null, tried = {}, known = new Set(), run = 0, live = 0;
   while (!R.note && live < TOUCHES + 5 && R.steps.length < TOUCHES * 3 && Date.now() < until) {
     // wait until the game waits for me and the picture stands still. A wait without line or light gets 5 s (1.5 s the next time) before it is called silent
     let s = await snap(), f = s.fp, t0 = Date.now(), t1 = Date.now();
-    for (;;) { await wait(220); s = await snap(); if (s.fp !== f) { f = s.fp; t1 = Date.now(); } const w = s.mine || s.pop || s.go.length; if (s.over && !s.pop) break; if (w && Date.now() - t1 > (good(s) ? 500 : known.has(s.line ? s.line.text : '') ? 1500 : 5000)) { if (!good(s)) known.add(s.line ? s.line.text : ''); break; }
+    for (;;) { await wait(220); s = await snap(); if (s.fp !== f) { f = s.fp; t1 = Date.now(); } const w = s.mine || s.pop || cfg.goWaits !== false && s.go.length; if (s.over && !s.pop) break; if (w && Date.now() - t1 > (good(s) ? 500 : known.has(s.line ? s.line.text : '') ? 1500 : 5000)) { if (!good(s)) known.add(s.line ? s.line.text : ''); break; }
       if (!w && size === 'laptop' && s.line && R.rival.length < 3 && Date.now() - t1 > 400 && !R.rival.some(x => x.text === s.line.text)) R.rival.push({ text: s.line.text, img: await pic(), rival: true });
       if (Date.now() - t0 > 60000 || Date.now() > until) break; }
-    if (s.over && !s.pop) { R.ended = true; break; }
-    const waits = s.mine || s.pop || s.go.length > 0;
+    if (s.over && !s.pop) { R.ended = (R.ended || 0) + 1; if (R.ended > 8) break; last = null; tried = {}; await p.evaluate(() => { try { localStorage.clear(); } catch (e) { } }); await p.reload({ waitUntil: 'load' }); await wait(2500); await p.evaluate(HELP); await p.evaluate(c => LAWS.set(c), cfg); await p.addStyleTag({ content: HIDE }); await begin(); if (cfg.after) await p.evaluate(s => (0, eval)(s), cfg.after); continue; }   // a short game: the next one goes on
+    const waits = s.mine || s.pop || cfg.goWaits !== false && s.go.length > 0;
     if (!waits) { R.stalls++; const a = await p.evaluate(() => LAWS.any()); if (!a.length || R.stalls > 4) { R.note = `the game stood still: nothing to press after ${R.steps.length} touches`; R.stuck = await pic(); break; } await tap(a[Math.floor(rnd() * a.length)]); continue; }
-    const img = await pic(), st = { n: R.steps.length + 1, size, key: s.key, line: s.line, pop: s.pop, lit: s.lit.length, litOn: s.lit.filter(x => x.on).length, can: s.can.length, go: s.go.length, img };
+    const img = await pic(), st = { n: R.steps.length + 1, size, key: s.key, line: s.line, pop: s.pop, lit: s.lit.length, litOn: s.lit.filter(x => x.on).length, can: s.can.length, go: s.go.length, goOn: s.go.some(x => /^\W*(continue|go on|next|ok\b|got it)|tap to go on/i.test(x.name)), img };
     // what I touch: mostly the confirm button once something is picked, else any lit thing
     const mark = s.key + s.st + (s.line && s.line.text), no = tried[mark] = tried[mark] || new Set(), fresh = L => L.filter(x => !no.has(x.name + '@' + Math.round(x.x) + ',' + Math.round(x.y))); let lit = fresh(s.lit), go = fresh(s.go), t = null; const same = last && last.key === s.key, pri = go.find(x => x.pri); lit = lit.concat(fresh(s.can)); run = same ? run + 1 : 0;
     st.only = lit.concat(go).length === 1 && s.lit.length + s.go.length + s.can.length === 1;
@@ -116,7 +117,7 @@ async function play(b, base, slug, cfg, size) {
   if (live < TOUCHES && !R.note) R.note = `only ${live} touches ${R.ended ? 'until the game ended' : 'in the time given'}`;
   // silent waits: judged when the usual place of the line is known
   const W = Z.ctx.viewport;
-  R.steps.forEach(s => { if (s.silent) return; const L = s.line && !s.pop ? R.steps.filter(q => q.line && !q.pop && q.line.k === s.line.k) : [], mx = med(L.map(q => q.line.l)), my = med(L.map(q => q.line.y)), mc = med(L.map(q => q.line.x)), t = s.line ? s.line.text : ''; s.silent = !t ? 'no line' : s.line.covered ? 'the line is covered' : t.split(/\s+/).length < 2 || !VERB.test(t) && !(/\?\s*$/.test(t) && s.go > 1) ? `no instruction: "${t.slice(0, 80)}"` : /finish this step/i.test(t) ? '"finish this step"' :
+  R.steps.forEach(s => { if (s.silent) return; const L = s.line && !s.pop ? R.steps.filter(q => q.line && !q.pop && q.line.k === s.line.k) : [], mx = med(L.map(q => q.line.l)), my = med(L.map(q => q.line.y)), mc = med(L.map(q => q.line.x)), t = s.line ? s.line.text : ''; s.silent = !t ? 'no line' : s.line.covered ? 'the line is covered' : t.split(/\s+/).length < 2 || !VERB.test(t) && !(/\?\s*$/.test(t) && s.go > 1) && !s.goOn ? `no instruction: "${t.slice(0, 80)}"` : /finish this step/i.test(t) ? '"finish this step"' :
     !s.pop && (Math.abs(s.line.y - my) > W.height * .12 || Math.min(Math.abs(s.line.l - mx), Math.abs(s.line.x - mc)) > W.width * .12) ? `the line left its place (${Math.round(s.line.x)},${Math.round(s.line.y)}, usually ${mc},${my}): "${t.slice(0, 60)}"` : !(s.litOn + s.go) ? `nothing lit: "${t.slice(0, 80)}"` : ''; });
   const T = R.steps.filter(s => s.to && !s.dead && !s.blind), D = []; R.steps.forEach(s => { s.jumps = []; }); T.forEach(s => { if (s.dLine != null) s.jumps.push(['line to touch', s.dLine, s.to.scrolled]); if (s.dTouch != null) s.jumps.push(['touch to touch', s.dTouch, s.scrollMove]); D.push(...s.jumps); });
   R.eye = { touches: T.length, median: med(D.map(d => d[1])), far: D.filter(d => d[1] > Z.far || d[2]).length, worst: Math.round(Math.max(0, ...D.map(d => d[1]))), jumps: D.length, scrolled: D.filter(d => d[2]).length };
