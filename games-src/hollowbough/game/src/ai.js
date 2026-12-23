@@ -58,7 +58,7 @@ const GMAX = 0.135;
 const GSLOPE = 0.0075;
 const GFLOOR = [4, 10, 16, 25];
 // rough worth of achieving each special event (points + effect) and the extra growth expected after it is owned
-const EVV = { sev_grand_market_scheme: 6, sev_hurry_scurry_dash: 5.5, sev_night_of_sparklers: 5, sev_lost_parchments_unearthed: 4, sev_acorn_bandits_seized: 3.5, sev_marsh_fever_remedy: 2.5, sev_wingborne_healers: 3, sev_commencement_of_pupils: 4.5, sev_counsel_for_scoundrels: 3, sev_pilgrims_trail: 4, sev_resident_minstrel: 5, sev_gilded_shrine_vault: 5, sev_vigil_of_remembrance: 4, sev_toll_holiday: 6, sev_grand_hollow_games: 9, sev_change_of_proprietors: 5 };
+const EVV = { sev_lantern_parade: 6, sev_regatta_day: 6, sev_fish_supper: 5, sev_heron_post: 6.5, sev_bridge_of_boats: 6, sev_high_tide: 5, sev_grand_market_scheme: 6, sev_hurry_scurry_dash: 5.5, sev_night_of_sparklers: 5, sev_lost_parchments_unearthed: 4, sev_acorn_bandits_seized: 3.5, sev_marsh_fever_remedy: 2.5, sev_wingborne_healers: 3, sev_commencement_of_pupils: 4.5, sev_counsel_for_scoundrels: 3, sev_pilgrims_trail: 4, sev_resident_minstrel: 5, sev_gilded_shrine_vault: 5, sev_vigil_of_remembrance: 4, sev_toll_holiday: 6, sev_grand_hollow_games: 9, sev_change_of_proprietors: 5 };
 const EVX = { sev_counsel_for_scoundrels: 2, sev_pilgrims_trail: 2.5, sev_vigil_of_remembrance: 2.5, sev_wingborne_healers: 1 };
 const remProd = p => p.season === 0 ? 2 : p.season < 3 ? 1 : 0;
 const farms = p => { let n = 0; for (const e of p.city) if (key(e.id) === 'bramble_allotment') n++; return n; };
@@ -227,7 +227,7 @@ function locVal(W, seat, l) {
   if (l.k === 'basic') { const b = D.basic[l.i]; let v = 0; for (const r of RES) if (b.gain[r]) v += b.gain[r] * resGain(W, seat, r); return v + 0.7 * b.draw + 1.0 * b.pts; }
   if (l.k === 'forest') {
     const fk = D.forest[W.forest[l.i]].key;
-    const t = { forest_berry_thicket: 0.9 + 0.7, forest_foragers_crossing: 1.4, forest_rummage_hollow: 1.0, forest_echoing_meadow: 2.2, forest_quarry_burrow: 0.7 + 2.0, forest_mixed_glade: 1.25, forest_bumper_bramble: 1.35, forest_sapwell_copse: 1.3, forest_postbag_clearing: 1.9, forest_barter_stump: 0.8, forest_meadow_bazaar: 2.3 };
+    const t = { forest_berry_thicket: 0.9 + 0.7, forest_foragers_crossing: 1.4, forest_rummage_hollow: 1.0, forest_echoing_meadow: 2.2, forest_quarry_burrow: 0.7 + 2.0, forest_mixed_glade: 1.25, forest_bumper_bramble: 1.35, forest_sapwell_copse: 1.3, forest_postbag_clearing: 1.9, forest_barter_stump: 0.8, forest_meadow_bazaar: 2.3, forest_otter_slide: 1.5, forest_wishing_pool: 1.8, forest_duck_ferry: 1.3, forest_drying_nets: 1.5 };
     return t[fk] || 1;
   }
   return 0;

@@ -4,7 +4,7 @@ The box is our own design: the rows of the published box stay as the count of wh
 import json, pathlib, re, subprocess, sys
 D = pathlib.Path(__file__).resolve().parent; bid, key = sys.argv[1:3]
 file = 'packs' if key in ('lodgers', 'players', 'plans') else key   # the three small packs share one file
-d = json.loads(subprocess.run(['node', '-e', f"const w=require('./game/src/data-{file}.js');console.log(JSON.stringify(w.{key}||w))"], cwd=D, capture_output=True, text=True, check=True).stdout)
+d = json.loads(subprocess.run(['node', '-e', f"console.log(JSON.stringify(require('./game/src/engine.js')['{key}'.toUpperCase()]))"], cwd=D, capture_output=True, text=True, check=True).stdout)
 c = json.loads((D / 'coverage.json').read_text()); b = next(x for x in c['boxes'] if x['id'] == bid); own = json.loads((D / 'boxes-own.json').read_text())[key]
 b['items'] = [r for r in b['items'] if not r.get('own')]; b['rules'] = [r for r in b['rules'] if not r.get('own')]
 b['switch'] = f"off by default ({d['name']}, our own design in its place)"; b['offered'] = True

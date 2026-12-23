@@ -38,11 +38,12 @@ function renderDrawers() {
 // ---- start screen
 // the add-on boxes in play, chosen on the title and remembered on this device (key hb_boxes2). All boxes at once double the length of a game (144 turns, not 69) and need
 // more tabs than a phone shows, so a new player starts with what we would put on a real table: one big box and the three small packs (86 turns)
-const BOXPICK = ['ridge', 'lodgers', 'players', 'plans'], BIGBOX = ['water', 'ridge', 'fair', 'rails', 'fog'];
+const BOXPICK = ['ridge', 'ridgex', 'lodgers', 'players', 'plans', 'promos'], BIGBOX = ['water', 'ridge', 'fair', 'rails', 'fog'];
 const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
-const BOXADDS = { water: 'A stream to sail, lanterns, floats and a secret promise.', ridge: 'A climb with cairns, songs and a bell.', fair: 'Four contests for spare cards, and a talent for you.', rails: 'One shared train, parcels and lamp posts.', fog: 'Fog on the places, wisps and rare wonders.', lodgers: 'Three single cards join the deck.', players: 'Fifteen cards join the deck.', plans: 'Two secret plans for each player.' };
+const BOXADDS = { water: 'A stream to sail, lanterns, floats and a secret promise.', ridge: 'A climb with cairns, songs and a bell.', fair: 'Four contests for spare cards, and a talent for you.', rails: 'One shared train, parcels and lamp posts.', fog: 'Fog on the places, wisps and rare wonders.', lodgers: 'Three single cards join the deck.', players: 'Fifteen cards join the deck.', plans: 'Two secret plans for each player.', promos: 'Six single cards join the deck.', ridgex: 'Three great beasts, more ledges and songs. Goes with The Bell Ridge.', waterx: 'More promises, forest places and special events. Goes with High Water.' };
 const boxSet = l => Object.fromEntries(HB.EXTRA.map(e => [e.box, l.includes(e.box)]));
-function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return b; } catch (e) { } return boxSet(BOXPICK); }
+function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) { if (Object.values(b).some(Boolean)) HB.EXTRA.forEach(e => { if (b[e.box] === undefined) b[e.box] = HB.NEEDS[e.box] ? !!b[HB.NEEDS[e.box]] : BOXPICK.includes(e.box); }); return b; } }   // a box younger than the saved choice is on once, unless the choice was the base box only
+  catch (e) { } return boxSet(BOXPICK); }
 // is box b in the game on the table (G.x holds it), or on the title while no game runs
 function boxShown(b) { return G && UI.started ? !!(G.x && G.x[b]) : !!boxesOn()[b]; }
 function boxLine() { const on = HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
@@ -53,7 +54,7 @@ function boxNew() {
   if (!G || !G.x || UI.cards.length || G.q || UI.hold || !UI.cfg || !UI.cfg.boxes || /[?&]scn=/.test(location.search)) return null;
   const s = HB.actor(G), at = G.turn + ':' + s; if (s < 0 || G.players[s].ai) return null; if (UI.boxNote && UI.boxNote.at === at) return UI.boxNote;
   let seen = {}; try { seen = JSON.parse(localStorage.getItem('hb_seen') || '{}'); } catch (e) { }
-  const mm = myMoves(), own = G.players[s].hand.concat(G.meadow.filter(c => c != null && c >= 0)), k = Object.keys(BOXNEW).concat('lodgers', 'players').filter(b => UI.cfg.boxes[b] && !seen[b]).find(b => b === 'plans' || (BOXNEW[b] ? mm.some(m => m.box === b) : own.some(c => cdef(c).box === b)));
+  const mm = myMoves(), own = G.players[s].hand.concat(G.meadow.filter(c => c != null && c >= 0)), k = Object.keys(BOXNEW).concat('lodgers', 'players', 'promos').filter(b => UI.cfg.boxes[b] && !seen[b]).find(b => b === 'plans' || (BOXNEW[b] ? mm.some(m => m.box === b) : own.some(c => cdef(c).box === b)));
   if (!k) return null; seen[k] = 1; try { localStorage.setItem('hb_seen', JSON.stringify(seen)); } catch (e) { }
   return UI.boxNote = { at, t: BOXNEW[k] || 'New: ' + cdef(own.find(c => cdef(c).box === k)).name + ', a pack card.', page: BOXNEW[k] ? k : 'packs' };
 }
@@ -122,7 +123,7 @@ document.addEventListener('click', ev => {
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
     case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
-    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? HB.EXTRA.map(e => e.box) : d.v === 'pick' ? BOXPICK : []); if (a === 'box') b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
+    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? HB.EXTRA.map(e => e.box) : d.v === 'pick' ? BOXPICK : []); if (a === 'box') { b[d.v] = !b[d.v]; const need = HB.NEEDS[d.v]; if (need && b[d.v]) b[need] = true; HB.EXTRA.forEach(e => { if (HB.NEEDS[e.box] === d.v) b[e.box] = b[d.v]; }); } try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;
