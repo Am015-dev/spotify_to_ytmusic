@@ -34,6 +34,7 @@ function xKingdom(){const X=G.x;if(!X)return '';let h='';
   return h}
 function xRival(s){const P=G.pl[s];let h='';if(P.sup2)h+='<p class="lc-h"><b>'+esc(beastNm(s))+':</b> '+(P.b>=0?'stands on '+esc(LOCN[LK(P.b)]):'at home')+'. Its card (13) is '+(P.sup2.length?'waiting':'in play')+'.</p>';
   if(G.x&&G.x.ch){const L=xMyCharms(s);h+='<p class="lc-h"><b>Charms:</b> '+(s===vs()?(L.length?'</p>'+L.map(n=>'<p class="lc-x"><b>'+esc(charmOf(n).nm)+'.</b> '+esc(charmOf(n).txt)+'</p>').join('')+'<p class="hint">In Spring, put them on your hidden cards (Powers).':'<em>none</em>'):L.length+' hidden')+'</p>'}
+  if(G.x&&G.x.dc){const n=G.x.dc[s].length,al=G.x.al.find(p=>p.includes(s)),pr=G.x.pr.filter(p=>p.by===s);h+='<p class="lc-h"><b>Deal cards:</b> '+n+' ('+(TB.x.dealScore(s)>0?'+':'')+TB.x.dealScore(s)+' Influence at the end)</p>'+(al?'<p class="lc-h"><b>Allied</b> with '+esc(shortName(al.find(x=>x!==s)))+' this round.</p>':'')+pr.map(p=>'<p class="lc-h"><b>Promise:</b> does not claim '+esc(LOCN[LK(p.l)])+' this round.</p>').join('')}
   if(G.x&&G.x.ship===s)h+='<p class="lc-h"><b>The Sky Ferry</b> is '+(G.x.shipR<0?'at home':'in '+esc(REG[G.x.shipR]))+': a Supporter with 3 Strength.</p>';
   const c=xCards(s);if(c.length)h+='<p class="lc-h"><b>On the Market:</b> '+c.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+'</button>').join(', ')+'</p>';return h}
 // ---- the Leaning Light: charms
