@@ -172,7 +172,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
-| shipwreck-isle | The Survey Ship | 7 of 20 | 12 of 29 | 5 | 1 | 24 | 0 | incomplete |
+| shipwreck-isle | The Survey Ship | 8 of 20 | 15 of 29 | 8 | 1 | 17 | 0 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |

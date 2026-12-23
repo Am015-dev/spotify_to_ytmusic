@@ -18,7 +18,7 @@ FN.startRound=fr=>{G.phase='start';if(G.x){G.dayOff={};if(G.restBan&&G.restBan.n
   G.outBox=null;
   if(G.ev.wait){const k=G.ev.wait;G.ev.wait=null;lg(`The waiting ${cname(k)} attacks before dawn!`,'bad');push({f:'fn',k:'fight',beast:Object.assign({},BEAST[k]),who:G.first,ctx:{}})}
   SC().roundStart&&SC().roundStart()};
-FN.event=fr=>{G.phase='event';if(G.round===1)return;if(SCENARIOS[G.scen].lairs&&G.hunt.some(k=>BEAST[k])){push({f:'fn',k:'lair'},{f:'fn',k:'drawEvent'});return}drawEvent()};
+FN.event=fr=>{G.phase='event';if(G.round===1&&!SCENARIOS[G.scen].ev1)return;if(SCENARIOS[G.scen].lairs&&G.hunt.some(k=>BEAST[k])){push({f:'fn',k:'lair'},{f:'fn',k:'drawEvent'});return}drawEvent()};
 function drawEvent(){if(!G.ev.deck.length){lg('The event deck is empty.');return}const k=G.ev.deck.shift();const c=CARD[k];beat('event',{card:k,late:!!(c.deck||c.type)});
   if(c.deck||c.type){ // an adventure or mystery card shuffled in earlier: resolve its event half, then draw again
     lg(`Event: ${c.ev.n} (from ${c.n}).`,'bad');fx('event',k);G.ev.disc.push(k);push({f:'fn',k:'drawEvent'});ops(c.ev.ops,{actor:G.first,card:k,half:'ev'});return}
