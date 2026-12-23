@@ -243,3 +243,14 @@ html body .gx-set :is(button)[aria-pressed=true],html body .gx-set :is(button)[a
 /* four or more gifts: smaller cards, one row */
 .evgot:has(.card:nth-child(4)){--cw:22.5vw;gap:6px}}
 @media (min-width:1701px) and (min-height:881px){.items>.say1{min-width:560px;text-align:center}}
+/* shop with two or more heroes: one more row of wares; on the phone everything stays above Leave */
+.togo{position:relative;display:flex;align-items:center;justify-content:center;gap:8px}
+@media (min-width:1701px) and (min-height:881px){.reward:has(.togo) .item.shoptile{min-height:178px;padding:14px 24px 16px}.reward:has(.togo) .shoptile .art{width:92px;height:88px}.reward:has(.togo) .items{gap:8px 20px}}
+@media (max-width:1023px),(orientation:portrait){.togo{gap:4px;width:100%}.togo .sub{font-size:15px;line-height:1.05;padding:5px 12px 7px;flex:0 1 auto}.togo .seg{flex:none}.togo .seg button{padding-left:8px;padding-right:8px;font-size:16px}.reward:has(.togo) .item.shoptile{min-height:101px;padding:6px 3px 6px}.reward:has(.togo) .shoptile .art{width:42px;height:40px}.reward:has(.togo) .shoptile .price{padding-top:0;padding-bottom:1px}.reward:has(.togo) .say1{padding:2px 14px 4px;font-size:16px}.reward:has(.togo){gap:4px;padding-bottom:6px}}
+.reward>.evgo{position:sticky;bottom:4px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.evgo .btn{min-width:260px}.evgot .item>*{align-self:center!important}
+@media (min-width:1024px){.reward:has(.evgo){gap:12px;padding-bottom:8px}.reward:has(.ecdie):not(:has(.shopdet)) .evgot{--cw:min(210px,19vh)}.reward .evgot .item:not(.shoptile){min-height:0!important}}
+@media (max-width:1023px),(orientation:portrait){.evgot .item:nth-last-child(1):nth-child(n+3),.evgot:has(>:nth-child(3)) .item{flex-basis:118px;padding:8px 8px 12px;font-size:15px}}
+/* five or more cards to choose from: smaller, in one or two rows, so that the button below stays on the screen */
+@media (min-width:1024px){.ov.tdw .picks:has(.card:nth-child(5)){--cw:min(272px,15vw,27vh)!important;gap:14px;max-width:98vw}.ov.tdw{gap:14px}}
+@media (min-width:700px) and (max-height:500px){:is(.reward,.ov.tdw) .picks:has(.card){--cw:92px!important}.ov.tdw{padding-top:44px;gap:5px}}
