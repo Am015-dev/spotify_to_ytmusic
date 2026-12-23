@@ -601,7 +601,8 @@
      "ours": 4,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons'"
+     "note": "test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop cards (new card deck)",
@@ -609,7 +610,8 @@
      "ours": 17,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons'"
+     "note": "test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: each glass takes 2 off one fixed colour, up to 2 glass (one card per colour)",
@@ -617,7 +619,8 @@
      "ours": 5,
      "state": "in",
      "source": "BOOK",
-     "note": "cost each: 1 glass + 2 of that same colour (LIST); test: test/glass-rules.js 'dye: each glass takes 2 of its colour off, up to 2 glass'; cost from one public list only"
+     "note": "cost each: 1 glass + 2 of that same colour (LIST); test: test/glass-rules.js 'dye: each glass takes 2 of its colour off, up to 2 glass'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: up to 2 glass, each takes 1 off any colour",
@@ -625,7 +628,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 blue + 1 black (LIST); test: test/glass-rules.js 'mixed dye: 1 off any colour for each glass, same or different'; cost from one public list only"
+     "note": "cost: 1 glass + 1 blue + 1 black (LIST); test: test/glass-rules.js 'mixed dye: 1 off any colour for each glass, same or different'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: 2 glass take 3 off one single colour",
@@ -633,7 +637,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'deep dye: 2 glass take 3 off one colour'; cost from one public list only"
+     "note": "cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'deep dye: 2 glass take 3 off one colour'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: 1 glass takes 1 off the pearl cost",
@@ -641,7 +646,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 pearl (LIST); test: test/glass-rules.js 'milk glass: 1 glass takes 1 pearl off'; cost from one public list only"
+     "note": "cost: 1 glass + 1 pearl (LIST); test: test/glass-rules.js 'milk glass: 1 glass takes 1 pearl off'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: a Favour takes 2 tokens instead of 1",
@@ -649,7 +655,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 green + 1 blue (LIST); test: test/glass-rules.js 'double seal: the first Favour takes a second token, never gold'; cost from one public list only"
+     "note": "cost: 2 glass + 1 green + 1 blue (LIST); test: test/glass-rules.js 'double seal: the first Favour takes a second token, never gold'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: glass + Favour at end of turn gives another turn",
@@ -657,7 +664,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 black + 1 red (LIST); test: test/glass-rules.js 'night lamp: 1 glass and 1 Favour for another turn'; cost from one public list only"
+     "note": "cost: 2 glass + 1 black + 1 red (LIST); test: test/glass-rules.js 'night lamp: 1 glass and 1 Favour for another turn'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: glass + Favour at end of turn takes a token from the rival",
@@ -665,7 +673,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'glass hook: a gem, pearl or glass from the rival'; cost from one public list only"
+     "note": "cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'glass hook: a gem, pearl or glass from the rival'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: glass at end of turn buys a patron",
@@ -673,7 +682,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 3 glass + 1 gold (LIST); test: test/glass-rules.js 'court mirror: 1 glass for a patron, his place is refilled'; cost from one public list only"
+     "note": "cost: 3 glass + 1 gold (LIST); test: test/glass-rules.js 'court mirror: 1 glass for a patron, his place is refilled'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: your glass does not count for the token limit",
@@ -681,7 +691,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 white + 1 pearl (LIST); test: test/glass-rules.js 'straw crate: my glass does not count for the limit'; cost from one public list only"
+     "note": "cost: 2 glass + 1 white + 1 pearl (LIST); test: test/glass-rules.js 'straw crate: my glass does not count for the limit'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: 2 crowns when taken",
@@ -689,7 +700,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 gold (LIST); test: test/glass-rules.js 'glass crown: 2 crowns at once, a patron can follow'; cost from one public list only"
+     "note": "cost: 2 glass + 1 gold (LIST); test: test/glass-rules.js 'glass crown: 2 crowns at once, a patron can follow'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: hold 5 kept jewels and keep 2 at once",
@@ -697,7 +709,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 green + 1 pearl (LIST); test: test/glass-rules.js 'show case: one gold keeps up to 2, from any rank or deck'; cost from one public list only"
+     "note": "cost: 1 glass + 1 green + 1 pearl (LIST); test: test/glass-rules.js 'show case: one gold keeps up to 2, from any rank or deck'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: the \"take a token\" jewel power gives 2 of that colour or any 1 token",
@@ -705,7 +718,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 red + 1 white (LIST); test: test/glass-rules.js 'big lens: any 1 token but gold'; cost from one public list only"
+     "note": "cost: 1 glass + 1 red + 1 white (LIST); test: test/glass-rules.js 'big lens: any 1 token but gold'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Workshop: 2 glass, look at 3 cards of a deck and keep 1",
@@ -713,7 +727,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass (LIST); test: test/glass-rules.js 'spyglass: the top 3 of one deck'; cost from one public list only"
+     "note": "cost: 2 glass (LIST); test: test/glass-rules.js 'spyglass: the top 3 of one deck'; cost from one public list only",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "New patron cards",
@@ -721,7 +736,8 @@
      "ours": 8,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'points and power of the 8 patrons'"
+     "note": "test: test/glass-rules.js 'points and power of the 8 patrons'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 2 points, keep a jewel without gold",
@@ -729,7 +745,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'Collector: keep from any deck or rank'"
+     "note": "test: test/glass-rules.js 'Collector: keep from any deck or rank'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 1 point, win at 9 points in one colour",
@@ -737,7 +754,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'Painter: his owner wins with 9 points in one colour'"
+     "note": "test: test/glass-rules.js 'Painter: his owner wins with 9 points in one colour'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 1 point, win at 9 crowns",
@@ -745,7 +763,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'Regent: his owner wins with 9 crowns'"
+     "note": "test: test/glass-rules.js 'Regent: his owner wins with 9 crowns'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 1 point, a free workshop card",
@@ -753,7 +772,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'Glazier: a free workshop card'"
+     "note": "test: test/glass-rules.js 'Glazier: a free workshop card'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 1 point, up to 4 tokens of one kind",
@@ -761,7 +781,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'Merchant: up to 4 of one kind'"
+     "note": "test: test/glass-rules.js 'Merchant: up to 4 of one kind'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 1 point, 2 random tokens from the bag",
@@ -769,7 +790,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'Conjurer: up to 2 random tokens'"
+     "note": "test: test/glass-rules.js 'Conjurer: up to 2 random tokens'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 1 point, take a gold",
@@ -777,7 +799,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'Miser: 1 gold from the board'"
+     "note": "test: test/glass-rules.js 'Miser: 1 gold from the board'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     },
     {
      "what": "Patron: 0 points, any 3 tokens except gold",
@@ -785,7 +808,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: test/glass-rules.js 'any 3 tokens, anywhere'"
+     "note": "test: test/glass-rules.js 'any 3 tokens, anywhere'",
+     "checked": "23 Dec, second reader: published rule book (pages 2 to 6), test/extras-check.js"
     }
    ],
    "rules": [

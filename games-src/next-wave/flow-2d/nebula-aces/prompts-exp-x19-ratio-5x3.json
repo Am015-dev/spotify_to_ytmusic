@@ -1,0 +1,24 @@
+{
+ "box": "x19",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x19-tallsh",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A command shuttle: a low armoured cabin between two towering upright wings. Black and dark grey hull, white edges, red lamps."
+  ],
+  [
+   "exp-x19-grappler",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A squat tug with four fat engine drums and a pair of open pincers in front. Bronze and brown hull, green trim."
+  ],
+  [
+   "exp-x19-hatchet",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A slim round-nosed fighter between two flat blade wings that sweep forward. Black and dark grey hull, white edges, red lamps."
+  ],
+  [
+   "exp-x19-dropship",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A wide troop transport with a big glass front and two long wings that reach far forward, engines on the roof. Cream hull, orange trim."
+  ]
+ ]
+}

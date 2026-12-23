@@ -28,6 +28,8 @@ function tableApply(){const R=document.documentElement,id=unl('table')||jobTable
 function titleArt(){const R=document.documentElement,s=document.getElementById('start');if(!s)return;
   if(LOWGFX){s.classList.remove('art');return}
   if(R.dataset.tart){s.classList.add('art');return}
+  // the first time the page shows only when it is painted and has its size: no plain page first, no Play button that jumps
+  if(!R.dataset.tshown){R.dataset.tshown='1';s.classList.add('wait');const t0=Date.now(),t=setInterval(()=>{if(!(R.dataset.tart&&R.classList.contains('sk'))&&Date.now()-t0<2500)return;clearInterval(t);s.classList.remove('wait');if(window.GXW)try{GXW.eval()}catch(e){}},40)}
   const im=new Image();im.onload=()=>{R.dataset.tart='1';const s2=document.getElementById('start');if(s2&&!LOWGFX)s2.classList.add('art')};im.src=MEDIA+'title.webp'}
 // ---- end art: the painted banner is in the result card (renderOverlays); here we only pick the picture
 function endArt(){const R=document.documentElement;R.style.setProperty('--end-win','url('+MEDIA+'end-win.webp)');R.style.setProperty('--end-lose','url('+MEDIA+'end-lose.webp)')}
