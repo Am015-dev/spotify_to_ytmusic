@@ -24,3 +24,13 @@ Two independent public implementations were read through a page fetch (facts onl
 Source kind: a table of all 33 patches in a public encyclopedia article (machine-made, so only a third voice).
 Compared by squares, cost, time and income: 32 of 33 equal, also both patches that were called unconfirmed above. The one difference: the strip of five
 (cost 7, time 1) has income 0 there and 1 in both earlier sources. We keep 1.
+
+## Fourth check: the row is closed (22 Dec 2026)
+A second full public list (shape, cost, time, income of all 33) equals ours, 33 of 33: `logic-test.js` R74 holds that list. Another public data file
+and the first source also give the strip of five an income of 1; only the machine-made table says 0. The two entries once called unconfirmed are confirmed by it.
+
+## The paper rival: which card values are real
+The publisher's solo rule book and one review picture show five cards. Read whole: budget 1, time-buttons-distance, income 4 | 8, buttons-time-distance, 0 |
+8, size-buttons-distance, 0. Read in part: 4, time-size-distance | budget hidden, buttons-size-distance. They stand first in `src/solo.js`, marked "photo" and "part".
+Which deck the review cards belong to cannot be seen; they lie beside a plain back, so they are in the plain deck. The other 19 cards are ours: distance last, high budget = low income.
+Incomes and budgets were set with `node sim/extras.sim.js 200`; the first try (average income 2.2) beat a strong player 95 times in 100 at level 3.
