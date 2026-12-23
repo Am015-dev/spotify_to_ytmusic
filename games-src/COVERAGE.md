@@ -45,7 +45,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Camped armies | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Hills, flocks and vineyards | 0 of 10 | 0 of 13 | 0 | 0 | 23 | 0 | not started |
+| rampart-and-vine | Hills, flocks and vineyards | 10 of 10 | 12 of 13 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
