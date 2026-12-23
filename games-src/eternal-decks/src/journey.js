@@ -50,7 +50,7 @@
     var first = '<button type="button" class="edj-b ' + (learned ? 'sec' : 'pri') + '" data-go="first">First game<small>' + (fs ? 'Go on at stage ' + fs + ' of 4' : 'The whole game, explained as you play') + '</small></button>';
     var quick = '<button type="button" class="edj-b ' + (learned ? 'pri' : 'sec') + '" data-go="quick">Play<small>' + chosen() + '</small></button>';
     var jour = '<button type="button" class="edj-b sec" data-go="journey">Journey<small>9 nights, each harder, with rewards</small></button>';
-    TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [N(4, 'blue'), N(7, 'red'), N(9, 'yellow')].map(function (c) { return U.cardHTML(c, 0, 0, 84, 116, { cls: 'fan' }).replace('data-cid', 'data-z'); }).join('') + '</div>' +
+    TT.innerHTML = '<div class="edj-in"><div class="edj-hero"><div class="edj-fan" aria-hidden="true">' + [['bones', 'sleep'], ['ash', 'grump'], ['brew', 'happy']].map(function (c) { return '<span>' + U.h.emblem(c[0], c[1]) + '</span>'; }).join('') + '</div>' +
       '<h1>Nine Sleepers</h1><p class="edj-tag">Together, win 4 stars before anyone is stuck without a move.</p></div><div class="edj-go">' +
       (learned ? quick + jour + first : first + quick + jour) +
       '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="setup">Chapter and level</button></div>' +
