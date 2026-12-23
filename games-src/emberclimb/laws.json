@@ -1,0 +1,37 @@
+{
+ "slug": "emberclimb",
+ "commit": "d3953a0c1",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 545,
+   "far": 21,
+   "worst": 1360,
+   "jumps": 54,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 199,
+   "far": 3,
+   "worst": 459,
+   "jumps": 53,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 72,
+  "silent": 5
+ },
+ "emptyTouch": 11.1,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 0,
+  "empty": 23.8,
+  "decisions": 1679
+ }
+}
