@@ -3,7 +3,7 @@
 // Visual (needs GX_URL, e.g. GX_URL=http://127.0.0.1:8765): on a 390x844 touch phone, the dial icon's arrowhead, the ghost's nose
 // and the 3D ghost ship all point BACK down the screen for a K-turn, and forward for a straight.  Run: node reverse-test.js
 const fs=require('fs'),vm=require('vm'),path=require('path');let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('FAIL '+m)}else console.log('ok   '+m)};
-const C={console,Math,Date,JSON};vm.createContext(C);for(const f of ['geo','data','exp'])vm.runInContext(fs.readFileSync(path.join(__dirname,f+'.js'),'utf8'),C,{filename:f});
+const C={console,Math,Date,JSON};vm.createContext(C);for(const f of ['geo','data','hooks','exp'])vm.runInContext(fs.readFileSync(path.join(__dirname,f+'.js'),'utf8'),C,{filename:f});
 const r=s=>vm.runInContext(s,C);
 for(const sp of [3,4,5]){const p=r(`finalPose({x:400,y:100,h:Math.PI/2},40,{s:${sp},t:'K',d:0})`);
   ok(Math.abs(Math.abs(p.h)-Math.PI/2)<1e-6&&p.h<0,`K${sp}: ends facing back (h=${p.h.toFixed(3)})`);

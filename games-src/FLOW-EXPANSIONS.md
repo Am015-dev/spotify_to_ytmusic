@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1107 rows of the box lists need pictures (**FLOW**), 264 are not clear from their name (**?**, the builder decides), 796 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1107 rows of the box lists need pictures (**FLOW**), 264 are not clear from their name (**?**, the builder decides), 801 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -239,7 +239,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
 | nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 | 4 |  |
 | nebula-aces | Second core set | x13 | 6 | 5 card picture, 1 figure (3D source) | 3 | 2 |  |
-| nebula-aces | Wave 8 | x14 | 21 | 20 card picture, 1 figure (3D source) | 2 |  |  |
+| nebula-aces | Wave 8 | x14 | 21 | 20 card picture, 1 figure (3D source) | 2 | 5 |  |
 | nebula-aces | Large ship: brood carrier | x15 | 9 | 8 card picture, 1 figure (3D source) | 3 |  |  |
 | nebula-aces | Armada veterans pack | x16 | 6 | 5 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 9 | x17 | 14 | 13 card picture, 1 figure (3D source) | 2 |  |  |

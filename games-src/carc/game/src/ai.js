@@ -169,6 +169,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
     if(G.wyr||G.tow||G.ex.ab){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
     if(ok&&AIPLAN.plan.pr)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}   // no pr: the bridge-only placement, its figure is chosen now
   if(G.step==='keep')return aiKeep(s,lvOf(s));
+  if(G.step==='flock')return {act:'flock',go:lvOf(s)==='easy'||P(s).score<6?0:1};
   if(G.step==='baz')return aiBaz(s);
   return null}
 // is it time to call the abbot home? When little more can come and there is still time to use him again
