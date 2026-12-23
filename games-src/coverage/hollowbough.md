@@ -308,7 +308,7 @@
 | Toppled Hall may be played in a full city; no other card may be discarded just to make room. |  | in | logic-test.js R102, R222 |
 | Meadow cards numbered 1 to 8 for the solo die, top left to bottom right. |  | in | logic-test.js R171, R223 |
 
-### Old schemer cards (2018, off by default (Three Odd Lodgers, our own design in its place)): not started
+### Old schemer cards (2018, on by default (Three Odd Lodgers, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -333,7 +333,7 @@
 | Ours: Long Table: 1 berry for every 4 cards, at most 3 |  | ours: our own rule | packs-test.js: Long Table |
 | Ours: may be mixed with every other extra box |  | ours: our own rule | packs-test.js: 6 computer games with everything on |
 
-### Fairground news cards (2019, off by default (The Travelling Players, our own design in its place)): not started
+### Fairground news cards (2019, on by default (The Travelling Players, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -365,7 +365,7 @@
 | Ours: Grand Finale: 1 point per colour with 2 cards or more |  | ours: our own rule | packs-test.js: Grand Finale |
 | Ours: may be mixed with every other extra box |  | ours: our own rule | packs-test.js: 6 computer games with everything on |
 
-### Renowned cards, first set (2019, off by default (Master Plans, our own design in its place)): not started
+### Renowned cards, first set (2019, on by default (Master Plans, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -399,7 +399,7 @@
 | Ours: solo rival gets 3 points for each plan left |  | ours: our own rule | packs-test.js: solo |
 | Ours: may be mixed with every other extra box |  | ours: our own rule | packs-test.js: 6 computer games with everything on |
 
-### The river box (2019, off by default (High Water, our own design in its place)): not started
+### The river box (2019, one tap away (All extras): one big box at a time, all of them double the length (High Water, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -485,7 +485,7 @@
 | Solo optional | adds: purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
 | Other boxes | combination: book advises no other expansion material with this box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
 
-### River box extras (2019, off by default): not started
+### River box extras (2019, off: not finished yet): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -499,7 +499,7 @@
 |---|---|---|---|
 | Needs the river box | adds: more keepsakes, forest places and special events join its piles | missing |  |
 
-### The jubilee box (2020, off by default (The Harvest Fair, our own design in its place)): not started
+### The jubilee box (2020, one tap away (All extras): one big box at a time, all of them double the length (The Harvest Fair, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -583,7 +583,7 @@
 | Ours: solo rival adds 1 to 3 at every contest at each Prepare and takes prizes |  | ours: our own rule | fair-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | fair-test.js: 9 computer games with all boxes |
 
-### The mountain box (2020, off by default (The Bell Ridge, our own design in its place)): not started
+### The mountain box (2020, on by default: the one big box we would put on a table first (The Bell Ridge, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -674,7 +674,7 @@
 | Ours: solo rival stacks a cairn at each Prepare |  | ours: our own rule | ridge-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | ridge-test.js: 10 computer games together with High Water |
 
-### Mountain box extras (2020, off by default): not started
+### Mountain box extras (2020, off: not finished yet): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -689,7 +689,7 @@
 |---|---|---|---|
 | Needs the mountain box | adds: more find cards and beasts join its piles | missing |  |
 
-### The railway box (2022, off by default (The Acorn Line, our own design in its place)): not started
+### The railway box (2022, one tap away (All extras): one big box at a time, all of them double the length (The Acorn Line, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -819,7 +819,7 @@
 | Ours: solo rival drives 1 station and delivers the dearest open parcel at each Prepare |  | ours: our own rule | rails-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | rails-test.js: 6 computer games with all boxes |
 
-### The misty wood box (2022, off by default (The Quiet Fog, our own design in its place)): not started
+### The misty wood box (2022, one tap away (All extras): one big box at a time, all of them double the length (The Quiet Fog, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -960,7 +960,7 @@
 | Ours: solo rival takes the cheapest wonder at each Prepare |  | ours: our own rule | fog-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | fog-test.js: 6 computer games with all boxes |
 
-### Collector table pieces (2019, off by default): not started
+### Collector table pieces (2019, off: not finished yet): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -973,7 +973,7 @@
 |---|---|---|---|
 | Cardboard or wood pieces | replaces: finer pieces only, no rule change | missing |  |
 
-### Give-away promo cards (2024, off by default): not started
+### Give-away promo cards (2024, off: not finished yet): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

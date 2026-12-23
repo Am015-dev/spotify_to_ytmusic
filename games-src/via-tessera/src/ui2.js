@@ -88,9 +88,9 @@ function buildWhy(pi) {
 function prodPreview(pid) {
   var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid];
   D.CITIES.forEach(function (c) { if (c.p === pid) G.city[c.id].h.forEach(function (o) { gains[o]++; }); });
-  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'You +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
+  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'Produce: you +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
   gains[pi] += (st.ash ? 0 : G.pm === pi ? 2 : 1) + (D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0);
-  return 'You +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
+  return 'Produce: you +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
 }
 
 // ---------- taps ----------

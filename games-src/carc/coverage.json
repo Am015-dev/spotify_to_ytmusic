@@ -1403,8 +1403,8 @@
      "rule": "With x41",
      "change": "The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x41-test.js",
      "source": "LIST"
     }
    ]
@@ -1572,8 +1572,8 @@
      "rule": "With x41",
      "change": "Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x41-test.js",
      "source": "LIST"
     }
    ]
@@ -2241,10 +2241,9 @@
      "rule": "With x2/x3/x11/x41",
      "change": "Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5",
      "kind": "combination",
-     "state": "part",
+     "state": "in",
      "test": "x17-test.js",
-     "source": "BOOK",
-     "note": "all in except the showmaster (x41)"
+     "source": "BOOK"
     },
     {
      "rule": "With x3",
@@ -2266,10 +2265,9 @@
      "rule": "With x34/x41",
      "change": "Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats",
      "kind": "combination",
-     "state": "part",
-     "test": "x17-test.js",
-     "source": "BOOK",
-     "note": "hills and vineyards; the circus is still to come"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -3291,10 +3289,9 @@
      "rule": "With x2/x3/x11/x41",
      "change": "Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills",
      "kind": "combination",
-     "state": "part",
-     "test": "x34-test.js",
-     "source": "BOOK",
-     "note": "all in; the showmaster is in the engine, his box is not offered yet"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x7",
@@ -3576,86 +3573,89 @@
     {
      "what": "Land tiles",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces ours, only the counts are published"
     },
     {
      "what": "of these: circus tiles",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces ours, only the counts are published"
     },
     {
      "what": "of these: acrobat tiles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces ours, only the counts are published"
     },
     {
      "what": "Animal tokens",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 7",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 6",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 5",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 4",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 3",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Tent",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Showmaster figures",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3663,73 +3663,73 @@
      "rule": "Set-up",
      "change": "Animal tokens stacked face down; each player gets a showmaster",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Circus tile",
      "change": "First one gets a hidden token and the tent; no follower on the circus spot; spots close roads and cut fields",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "Next circus tile: score finished features, reveal the token, each figure on the 3x3 round the tent scores its value and stays; tent moves to the new tile with a new token; once more before final scoring",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Place a follower",
      "change": "Acrobat tile has 2 spots; also usable when you later place next to it; a third on top completes the stack (mixed colours, followers only)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "Instead of placing, score any full stack: 5 per acrobat to its owner",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Every acrobat 5",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Majority",
      "change": "Showmaster works as a follower; when scored or at the end also 2 per circus/acrobat tile on or round it, even without the majority; never an acrobat",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x2/x3/x11",
      "change": "Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x17",
      "change": "Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     }
    ]
   },

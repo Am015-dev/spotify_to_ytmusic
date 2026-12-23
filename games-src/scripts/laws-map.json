@@ -267,7 +267,7 @@
   "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
   "go": "#pacts .btn",
   "pop": "#choice:not(.hidden),#obcard.on",
-  "popline": ".aim,h2,h3",
+  "popline": ".aim,.ctext",
   "skip": "^(menu|hint|undo|new here)",
   "pri": ".primary",
   "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
@@ -289,7 +289,7 @@
   "query": "&gfx=low"
  },
  "hollowbough": {
-  "play": "Play: a whole game against one computer player, all extra boxes off",
+  "play": "Play: a whole game against one computer player, the four extras as offered",
   "start": [
    "[data-a=\"play\"]"
   ],
@@ -302,7 +302,7 @@
   "move": "[G.turn,G.cur]",
   "over": "G&&G.phase==='over'",
   "sim": {
-   "init": "({G:HB.newGame({players:[{name:'A',ai:level},{name:'B',ai:level}],seed:seed}),me:seed%2})",
+   "init": "({G:HB.newGame({players:[{name:'A',ai:level},{name:'B',ai:level}],seed:seed,boxes:{ridge:true,lodgers:true,players:true,plans:true}}),me:seed%2})",
    "mine": "HB.actor(S.G)===S.me",
    "legal": "var a=HB.moves(S.G,S.me),b=a.filter(function(m){return m.type!=='pass'});return b.length?b:a",
    "rival": "HB.AI.choose(S.G,1-S.me,level)",
@@ -343,12 +343,12 @@
   "start": [
    "#tvs"
   ],
-  "play": "two players, small map, Normal",
+  "play": "two players, small map, Normal, all five boxes on as offered",
   "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
   "move": "G.turn",
   "over": "!!G&&G.phase!=='play'",
   "sim": {
-   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2})}",
+   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2,salt:1,forum:1,forum8:1,fish:1,venus:1})}",
    "mine": "VT.sideToAct(S.G)===0",
    "legal": "return VT.validMoves(S.G)",
    "rival": "VAI.choose(S.G,level)",

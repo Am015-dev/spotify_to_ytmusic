@@ -70,7 +70,7 @@
 | Limit 10: one secret card each, open once an acorn is spent |  | in | base-box-test.js: limit 10 |
 | Every tick is one step on the trail |  | in | base-box-test.js: trail |
 
-### Rare Visitors (small card pack) (2021, off by default): incomplete
+### Rare Visitors (small card pack) (2021, on by default (the two cards that are not public are left out and named on its rule page)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -95,7 +95,7 @@
 |---|---|---|---|
 | One of four cards is drawn per animal | adds: one more card for bear and hawk | not public: no points known |  |
 
-### Waymarks (the big box) (2023, off by default): incomplete
+### Waymarks (the big box) (2023, on by default; quick rules = another way to play, offered in the set-up, off): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@
 | Scenarios 11 to 20: a card taken is gone | exception: two players may take the same one | in | x-test.js: scen same card |
 | Goals: one tick for the winner | replaces: with waymarks everybody who reaches a goal may tick one, solo too | in | x-test.js: goals |
 
-### Far Waymarks (small card pack) (2024, off by default, needs Waymarks): incomplete
+### Far Waymarks (small card pack) (2024, on by default, needs Waymarks (the card that is not public is left out and named on its rule page)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
