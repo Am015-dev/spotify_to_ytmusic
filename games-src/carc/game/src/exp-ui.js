@@ -128,6 +128,7 @@ function xpSvg(n){
       '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
       '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>',
     // the gold box (ex.go): a gold bar; the glider box (ex.fl): a yellow kite
+    coins:'<ellipse cx="22" cy="46" rx="13" ry="5" fill="#e0a830" stroke="#3a1a10" stroke-width="2"/><ellipse cx="22" cy="41" rx="13" ry="5" fill="#f0c040" stroke="#3a1a10" stroke-width="2"/><ellipse cx="40" cy="44" rx="13" ry="5" fill="#e0a830" stroke="#3a1a10" stroke-width="2"/><ellipse cx="40" cy="39" rx="13" ry="5" fill="#f0c040" stroke="#3a1a10" stroke-width="2"/><ellipse cx="31" cy="30" rx="13" ry="5" fill="#f0c040" stroke="#3a1a10" stroke-width="2"/>',
     gold:'<path d="M8 42 L16 24 H48 L56 42 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
       '<path d="M16 24 L22 14 H54 L48 24 Z" fill="#ffe27a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<path d="M22 33 H42" stroke="#d99a22" stroke-width="2"/>',
@@ -832,10 +833,11 @@ function bazPanel(){
   let art='',ctl='',line=rival;
   if(b.pick==null){
     if(UI.bazI==null||UI.bazI>=tiles.length)UI.bazI=0;
-    line=mine?(multi?`${nm}, pick a tile and say your bid.`:'Pick a tile and say your bid.'):rival;
+    const nobid=!!(G.rules&&G.rules.nobid);
+    line=mine?(nobid?'Take a tile.':multi?`${nm}, pick a tile and say your bid.`:'Pick a tile and say your bid.'):rival;
     if(mine){
       art=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map((t,i)=>`<button type="button" class="bzt" data-i="${i}" aria-pressed="${i===UI.bazI}" aria-label="Tile ${i+1}">${tileSvg(t,0)}</button>`).join('')}</div>`;
-      ctl=`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="offer">Offer this tile</button></div>`;
+      ctl=nobid?`<div class="bzbtns"><button type="button" class="bzb pri" data-a="offer">Take this tile</button></div>`:`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="offer">Offer this tile</button></div>`;
     }
   }else{
     const grid=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map(t=>`<span class="bzt off">${tileSvg(t,0)}</span>`).join('')}</div>`;
@@ -856,7 +858,7 @@ function bazPanel(){
   p.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{UI.bazI=+e.dataset.i;sfx('click');bazPanel()});
   p.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{UI.bazB=Math.min(hi,Math.max(floor,UI.bazB+ +e.dataset.d));sfx('click');bazPanel()});
   p.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;
-    if(a==='offer')act({act:'pick',i:UI.bazI,b:UI.bazB});
+    if(a==='offer')act({act:'pick',i:UI.bazI,b:G.rules&&G.rules.nobid?0:UI.bazB});
     else if(a==='bid')act({act:'bid',b:UI.bazB});
     else act({act:a})});
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;

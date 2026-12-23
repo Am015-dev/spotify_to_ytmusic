@@ -22,9 +22,10 @@ const XPBOX=[
   {k:'lb',pic:'house',n:'Little buildings',t:'Houses that make a tile worth 1 more.',l:'Houses'},
   {k:'go',pic:'gold',n:'Gold',t:'8 tiles, 16 bars. Finish something to take its gold.',l:'Gold'},
   {k:'fl',pic:'glider',n:'Gliders',t:'8 tiles. A follower flies up to three tiles.',l:'Gliders'},
+  {k:'nobid',pic:'coins',n:'Bazaar without bidding',t:'With bridges: everyone just takes a tile in turn.',l:'no bidding',r:1},
   {k:'bigbl',pic:'minitower',n:'Unequal houses',t:'With little buildings: tower 3, house 2, shed 1.',l:'big houses',r:1},
-  {k:'mg',pic:'mage',n:'Mage and witch',t:'8 tiles. One lifts a road or town, one halves it.',l:'Mage',h:1},
-  {k:'wr',pic:'rose',n:'Wind roses',t:'6 tiles. The right quarter of the map pays 3.',l:'Roses',h:1},
+  {k:'mg',pic:'mage',n:'Mage and witch',t:'8 tiles. One lifts a road or town, one halves it.',l:'Mage'},
+  {k:'wr',pic:'rose',n:'Wind roses',t:'6 tiles. The right quarter of the map pays 3.',l:'Roses'},
   {k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.',l:'no farmers',r:1},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};

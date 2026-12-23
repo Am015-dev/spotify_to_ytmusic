@@ -366,6 +366,7 @@ function aiBaz(s){const b=G.baz,lv=lvOf(s),W={};const wt=t=>bazWorth(t,s,W);cons
   if(b.pick==null){if(lv==='easy')return {act:'pick',i:rnd(b.tiles.length),b:0};
     let bi=0,bw=-Infinity;b.tiles.forEach((t,i)=>{const w=wt(t);if(w>bw){bw=w;bi=i}});
     const mo=mean(b.tiles.filter((_,i)=>i!==bi).map(wt));
+    if(G.rules&&G.rules.nobid)return {act:'pick',i:bi,b:0};
     return {act:'pick',i:bi,b:Math.max(0,Math.min(6,Math.floor((bw-mo)/2),sc))}}
   const lim=Math.min(sc,Math.floor((wt(b.pick.t)-mean(b.tiles.map(wt)))/2));
   if(b.ask.length){if(lv==='easy')return {act:'nobid'};const amt=b.bid+1;return amt<=lim&&amt<=99?{act:'bid',b:amt}:{act:'nobid'}}

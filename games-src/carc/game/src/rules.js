@@ -130,7 +130,9 @@ const PAGES=[
       ['line','After the turn that lays a bazaar tile, as many tiles are turned up as there are players.'],
       ['line','The next player picks one and says a bid. The others may each bid higher once, or pass.'],
       ['line','Then the picker pays the highest bidder and keeps the tile, or sells it to them for that bid. If nobody bids, the picker keeps it at his own bid, paid to nobody.'],
-      ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+       ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+       ['line','You may also play without bidding: then everyone takes one tile in turn.'],
+
       ['note','Too few tiles left? Then there is no bazaar. A bought bazaar tile starts no new one.']]},
       {id:'shepherd',title:'Shepherd',blocks:[
        ['row',()=>xpSvg('sheep'),'Shepherd','Instead of a follower, put your shepherd on a field of your new tile. A farmer may be there, another shepherd may not. Draw one sheep token at once.'],

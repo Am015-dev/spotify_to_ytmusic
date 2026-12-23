@@ -632,6 +632,7 @@ function bazPay(from,to,amt){if(from!=null){P(from).score-=amt;P(from).sc.extra-
 function bazEnd(owner,from,to,amt){const b=G.baz,t=b.pick.t;b.own[owner]=t;b.pick=null;bazPay(from,to,amt);
   fx('sold',{t,p:owner,b:amt,to});lg(to==null?`${P(owner).nm} takes “${TT[t].n}” for ${amt}, paid to nobody.`:`${P(owner).nm} gets “${TT[t].n}”; ${amt} points ${from===owner?'to '+P(to).nm:'from '+P(from).nm}.`,'good');nextPicker()}
 function doBaz(m){const b=G.baz,pk=b.who,pp=P(pk);
+  if(m.act==='pick'&&G.rules&&G.rules.nobid){const t=b.tiles.splice(m.i,1)[0];b.own[pk]=t;lg(`${pp.nm} takes "${TT[t].n}".`);fx('sold',{t,p:pk,b:0,to:null});nextPicker();return}   // bazaar without bidding: the tile is his at once, nothing paid
   if(m.act==='pick'){const t=b.tiles.splice(m.i,1)[0];b.pick={t,b:m.b};b.bid=m.b;b.top=null;b.ask=[];
     for(let i=1;i<G.np;i++){const q=(pk+i)%G.np;if(b.own[q]==null)b.ask.push(q)}
     lg(`${pp.nm} puts “${TT[t].n}” up at ${m.b}.`);
@@ -645,7 +646,7 @@ function doBaz(m){const b=G.baz,pk=b.who,pp=P(pk);
   if(m.act==='sell')bazEnd(b.top,b.top,pk,b.bid);   // the picker sells: the top bidder owns it and pays him
 }
 function bazMoves(){const b=G.baz;
-  if(b.pick==null){const o=[];b.tiles.forEach((t,i)=>{for(let x=0;x<=6;x++)o.push({act:'pick',i,b:x})});return o}
+  if(b.pick==null){const o=[];b.tiles.forEach((t,i)=>{if(G.rules&&G.rules.nobid){o.push({act:'pick',i,b:0});return}for(let x=0;x<=6;x++)o.push({act:'pick',i,b:x})});return o}
   if(b.ask.length){const o=[];for(let x=b.bid+1;x<=b.bid+5;x++)o.push({act:'bid',b:x});return o.concat([{act:'nobid'}])}
   return [{act:'take'},{act:'sell'}]}
 // the carts of this turn, in turn order from the mover: each drives to a free feature it can reach, or goes home
@@ -967,7 +968,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
   // the auction: a pick may name any whole price 0 to 99, a bid any whole price above the top bid up to 99
-  if(G.step==='baz'&&m.act==='pick'&&G.baz.pick==null)return Number.isInteger(m.i)&&m.i>=0&&m.i<G.baz.tiles.length&&Number.isInteger(m.b)&&m.b>=0&&m.b<=99;
+  if(G.step==='baz'&&m.act==='pick'&&G.baz.pick==null)return Number.isInteger(m.i)&&m.i>=0&&m.i<G.baz.tiles.length&&Number.isInteger(m.b)&&m.b>=0&&m.b<=99&&(!(G.rules&&G.rules.nobid)||m.b===0);
   if(G.step==='baz'&&m.act==='bid'&&G.baz.ask.length)return Number.isInteger(m.b)&&m.b>G.baz.bid&&m.b<=99;
   if(m.act==='place'){if(G.step!=='place'||!TT[G.cur.t]||!symRots(G.cur.t).includes(m.r))return false;
   if(m.b)return bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).some(q=>q.x===m.x&&q.y===m.y&&q.r===m.r&&q.b[0]===m.b[0]&&q.b[1]===m.b[1]);
