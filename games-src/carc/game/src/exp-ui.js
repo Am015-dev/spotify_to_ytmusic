@@ -31,8 +31,11 @@ function xpSvg(n){
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#3a1a10" stroke-width="4.4"/>'+
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#f0c040" stroke-width="2"/>'+
       '<circle cx="32" cy="42" r="3.2" fill="#f0c040" stroke="#3a1a10" stroke-width="1"/>',
-    robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" fill="#1e1a18" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+    robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" style="fill:var(--c,#1e1a18)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<ellipse cx="23" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/><ellipse cx="41" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/>',
+    letter:'<rect x="10" y="14" width="44" height="30" rx="14" fill="#f6ead2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 20 Q32 26 54 20 M10 38 Q32 32 54 38" fill="none" stroke="#9a6a3a" stroke-width="1.4"/>'+
+      '<circle cx="32" cy="32" r="7" fill="#c8372d" stroke="#3a1a10" stroke-width="1.6"/><path d="M29 32 H35" stroke="#ffd0c8" stroke-width="1.4"/>',
     cart:'<path d="M6 32 Q6 14 24 14 L40 14 Q56 14 56 32 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect x="6" y="32" width="50" height="10" rx="1.5" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M56 38 L62 46" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
@@ -66,7 +69,9 @@ function xpSvg(n){
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
       '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
     sign:'<circle cx="32" cy="32" r="22" fill="#e8cf74" stroke="#3a1a10" stroke-width="2"/><path d="M32 46 V20 M23 20 V28 Q23 33 32 33 Q41 33 41 28 V20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
+    ferry:'<rect x="6" y="30" width="52" height="16" rx="3" fill="#a06a36" stroke="#3a1a10" stroke-width="2"/><path d="M14 31 V45 M24 31 V45 M34 31 V45 M44 31 V45" stroke="#6b4324" stroke-width="1.6"/><path d="M52 38 Q58 26 48 16" fill="none" stroke="#c9a36a" stroke-width="2.4" stroke-linecap="round"/>',
     mage:'<path d="M32 4 L44 26 H20 Z" fill="#6a3d9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#7d4fb8" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
+    teacher:'<circle cx="32" cy="16" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M24 14 Q32 6 40 14 Z" fill="#3a2a1a" stroke="#3a1a10" stroke-width="1.2"/><path d="M18 60 Q18 30 32 28 Q46 30 46 60 Z" fill="#2e5e3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="38" width="16" height="12" rx="1.5" fill="#f4ecd8" stroke="#3a1a10" stroke-width="1.4"/><path d="M32 38 V50" stroke="#3a1a10" stroke-width="1"/>',
     witch:'<path d="M32 4 L44 26 H20 Z" fill="#d9822b" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#e88b35" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
     rose:'<circle cx="32" cy="32" r="26" fill="#f4ecd2" stroke="#3a1a10" stroke-width="2"/><path d="M32 6 L37 32 L32 58 L27 32 Z M6 32 L32 27 L58 32 L32 37 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.4" stroke-linejoin="round"/><circle cx="32" cy="32" r="4" fill="#3a1a10"/>',
     keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
@@ -164,8 +169,16 @@ function renderNeutrals(){
   if(G.ex&&G.ex.ci)renderCircus();
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
+  if(G.fer)renderFerries();
   if(G.ex&&G.ex.go)renderGold();
+  if(G.ex&&G.ex.sc)renderTeacher();
 }
+// the teacher in the schoolhouse (switch sc): an npc figure between the two school tiles while he is at school; no pointer events
+function renderTeacher(){
+  if(!G||!G.tea)return;
+  $('#ov').querySelectorAll('.school-fig').forEach(e=>e.remove());
+  if(G.tea.at!=='school')return;
+  const e=document.createElement('div');e.className='npc school-fig';e.style.pointerEvents='none';e.innerHTML=xpSvg('teacher');addOv(e,200,50)}
 // the gold on the tiles (switch go): a small gold bar in the lower left of each tile, the number beside it when more than one
 function renderGold(){
   const ov=$('#ov');if(!ov||!G)return;
@@ -473,12 +486,72 @@ function mageCam(){
   const near=magMoves().filter(m=>m.w===w&&m.s>=0&&G.sk[m.s]!=null).map(m=>{const [x,y]=unkey(G.sk[m.s]);return {k:G.sk[m.s],d:Math.abs(x-cx)+Math.abs(y-cy)}}).sort((a,b)=>a.d-b.d).slice(0,9);
   const keys=new Set([G.cur.k,...near.map(n=>n.k)]);
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the royal message steps (switch ms): step 'msg1' puts a glow on each own follower the moves name; the label is the points it would pay
+function msgSpots(){
+  if(!G||!G.cur||!G.ex||!G.ex.ms||!myTurn('msg1'))return;
+  const s=sideToAct();
+  xpClearSpots();
+  for(const m of validMoves(s).filter(q=>q.act==='msg1')){
+    if(m.s==null||m.s<0||G.sk[m.s]==null)continue;
+    const r=find(m.s),pts=majority(figsIn(r)).includes(s)?featPoints(G.fd[r],false):0;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+' pts','Score this follower alone: '+pts+' points',()=>performMove(m,s));
+  }
+  placeOverlay()}
+// the camera frames the cells of the follower spots (at most 9)
+function msgCam(){
+  if(!G||!G.cur||!myTurn('msg1'))return;
+  const keys=[...new Set(validMoves(sideToAct()).filter(q=>q.act==='msg1'&&q.s!=null&&G.sk[q.s]!=null).map(q=>G.sk[q.s]))].slice(0,9);
+  if(!keys.length)return;
+  tweenView(frameCells(keys.map(unkey),GLOWMIN(),CAMMAX()),400)}
 // the figures on the map (switch mg): the mage or the witch on its spot, 24 of 100 right of the middle, no pointer events
 function renderMage(){
   if(!G||!G.mag)return;
   $('#ov').querySelectorAll('.mage-fig').forEach(e=>e.remove());
   for(const w of ['m','w']){const s=G.mag[w];if(s==null||G.sk[s]==null)continue;const [wx,wy]=spotWorld(G.sk[s],G.sl[s]),e=document.createElement('div');e.className='npc mage-fig mage-'+w;e.style.pointerEvents='none';e.innerHTML=xpSvg(w==='m'?'mage':'witch');addOv(e,wx+24,wy)}
   placeOverlay()}
+
+// ---------- ferries (switch fr): the steps 'ferry' and 'fmove', the model is the mage ----------
+// the lake tile of the step: the tile of the first ferry move
+function ferryKey(){const ms=validMoves(sideToAct()).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);return ms.length?ms[0].k:G.cur.k}
+// a road's end on its tile: the middle of its edge points, turned with the tile
+function ferryEnd(T,seg){const pts=TSEG[T.t][seg].e.map(i=>rotP(MID[i],T.r));return [pts.reduce((a,p)=>a+p[0],0)/pts.length,pts.reduce((a,p)=>a+p[1],0)/pts.length]}
+function ferrySide(T,seg){return SIDE[(TSEG[T.t][seg].e[0]+T.r)%4]}
+// one spot per pair, in world units: halfway between the lake middle and the road ends; a spot on another spot moves 20 right
+function ferryPlaces(ms){const used=[];return ms.map(m=>{const [x,y]=unkey(m.k),T=G.tiles[m.k],A=ferryEnd(T,m.a),B=ferryEnd(T,m.b);
+  let px=(50+(A[0]+B[0])/2)/2,py=(50+(A[1]+B[1])/2)/2;
+  while(used.some(u=>Math.hypot(u[0]-(x*100+px),u[1]-(y*100+py))<14))px+=20;
+  used.push([x*100+px,y*100+py]);return {m,T,A,B,wx:x*100+px,wy:y*100+py}})}
+// a small svg layer over one tile on the map (world units, no pointer events)
+function ferryLayer(k,inner,cls){const [x,y]=unkey(k),s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class',cls);s.style.cssText=`position:absolute;left:${x*100}px;top:${y*100}px;width:100px;height:100px;overflow:visible;pointer-events:none;z-index:2`;
+  s.innerHTML=inner;$('#world').appendChild(s);return s}
+// the spots: one round button per pair on the lake tile, with a thin dashed line between its two road ends
+function ferrySpots(){
+  document.querySelectorAll('.ferry-guide').forEach(e=>e.remove());
+  if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;
+  const s=sideToAct(),ms=validMoves(s).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);
+  for(const q of ferryPlaces(ms)){
+    ferryLayer(q.m.k,`<line x1="${q.A[0]}" y1="${q.A[1]}" x2="${q.B[0]}" y2="${q.B[1]}" stroke="#fff6dc" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/>`,'ferry-guide');
+    const b=document.createElement('button');b.type='button';b.className='fglow xp ferry-btn';b.style.setProperty('--c',PCOL[s]);
+    b.setAttribute('aria-label',`Ferry from ${ferrySide(q.T,q.m.a)} to ${ferrySide(q.T,q.m.b)}`);b.innerHTML=xpSvg('ferry');
+    b.addEventListener('click',()=>ferryAns(q.m));addOv(b,q.wx,q.wy)}
+  placeOverlay()}
+function ferryAns(m){if(UI.moved||!(myTurn('ferry')||myTurn('fmove')))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the big button in the hand for the step 'fmove': 'Leave it' (the ferry stays where it is)
+function fmoveHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.cur||!myTurn('fmove'))return;
+  const b=document.createElement('button');b.id='hleave';b.type='button';b.className='btn big';b.textContent='Leave it';
+  b.addEventListener('click',()=>{if(UI.moved||!myTurn('fmove'))return;buzz(10);performMove({act:'fkeep'},sideToAct());markSeen()});h.appendChild(b)}
+// the camera frames the lake tile large
+function ferryCam(){if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;const [x,y]=unkey(ferryKey());tweenView(frameCells([[x,y]],GLOWMIN(),CAMMAX()),400)}
+// the ferries on the map (switch fr): a brown wooden raft between the two road ends, no pointer events, under the figures
+function renderFerries(){
+  if(!G||!G.fer)return;
+  document.querySelectorAll('.ferry-line').forEach(e=>e.remove());
+  for(const k in G.fer){const T=G.tiles[k];if(!T)continue;const [a,b]=G.fer[k],A=ferryEnd(T,a),B=ferryEnd(T,b);
+    ferryLayer(k,`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
 
 // ---------- gold and gliders (switches go and fl) ----------
 // the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
@@ -711,6 +784,8 @@ function wyrmSpots(){
 function xpAI(m,s,end){
   const txt={
     wyrm:`${who(s)} moves the wyrm.`,
+    msg:`${who(s)} reads a royal message.`,
+    msg1:`${who(s)} reads a royal message.`,
     lady:`${who(s)} lets the lady call a knight home.`,
     gate:`${who(s)} steps through the magic gate.`,
     spr:`${who(s)} calls the sprite.`,
@@ -740,6 +815,9 @@ function xpAI(m,s,end){
     capacro:`${who(s)} takes a prisoner.`,
     sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
     sadd:`${who(s)} adds a follower.`,
+    ferry:`${who(s)} lays a ferry.`,
+    fmove:`${who(s)} moves a ferry.`,
+    fkeep:`${who(s)} leaves the ferry.`,
     mage:`${who(s)} ${m.w==='w'?'moves the witch.':'moves the mage.'}`,
     stake:`${who(s)} takes a follower home.`,
     house:`${who(s)} puts up a house.`,
@@ -820,7 +898,23 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
 
 // ---------- the robbers, table side (switch ex.rb): the robber panel on step 'rob', and the masks in the seat strip ----------
+function robMasks(q){return G.pl.filter(o=>o.i!==q.i&&o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+// the teacher in a seat's score plate (switch sc): a small picture beside the robber masks
+function teachMark(q){return G.tea&&G.tea.at===q.i?`<span class="tchm" title="${esc(who(q.i))} has the teacher">${xpSvg('teacher')}</span>`:''}
 function robMasks(q){return G.pl.filter(o=>o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+// ---------- royal messages, table side (switch ex.ms): the message panel on step 'msg' ----------
+const MSG_SHORT={road:'smallest road',town:'smallest town',priory:'smallest priory',pen:'banners',kn:'knights',fa:'farmers',tile:'one more tile',one:'one follower'};
+const MSG_SAY={road:'Points of your smallest open road.',town:'Points of your smallest open town.',priory:'Points of your smallest open priory.',pen:'2 points for each banner in your towns.',kn:'2 points for each of your followers in towns.',fa:'2 points for each of your farmers.',tile:'Lay one more tile now.',one:'Score one follower alone. It comes home.'};
+function msgPanel(){
+  let p=$('#msgp');
+  if(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='msgp';p.setAttribute('role','group');p.setAttribute('aria-label','A royal message');document.body.appendChild(p)}
+  const s=sideToAct(),w=G.msgUp,pts=msgPts(w,s);
+  const take=w==='tile'?'Lay one more tile':w==='one'?'Choose a follower':`Take it: ${pts} points`;
+  p.innerHTML=`<h3 class="bzh">A royal message</h3><p class="bzl">${esc(MSG_SAY[w]||'')}</p><div class="bzbtns"><button type="button" class="bzb" data-do="1">${esc(take)}</button></div><div class="bzbtns"><button type="button" class="bzb" data-do="0">Take 2 points</button></div>`;
+  p.querySelector('[data-do="1"]').onclick=()=>performMove({act:'msg',do:1},s);
+  p.querySelector('[data-do="0"]').onclick=()=>performMove({act:'msg',do:0},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 function robPanel(){
   let p=$('#robp');
   if(!G||!G.ex||!G.ex.rb||G.step!=='rob'||G.over||UI.show||!myTurn('rob')){if(p)p.remove();return}
@@ -829,7 +923,8 @@ function robPanel(){
   const btns=vs.map(v=>`<button type="button" class="rbb" data-v="${v}">${G.pl.filter(q=>q.i!==s&&q.score===v).map(q=>fi('meeple',q.i)).join('')}<span>at ${v} points</span></button>`).join('');
   p.innerHTML=`<h3 class="bzh">Robber</h3><p class="bzl">Put your robber beside a rival. He takes half of their next points.</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
-  p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s)}
+  p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 
 // ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
 function bazKey(){const b=G.baz;return [b.tiles.length,b.pick?1:0,b.who,b.bid,b.top,b.ask.join(','),Object.keys(b.own).length].join('|')}

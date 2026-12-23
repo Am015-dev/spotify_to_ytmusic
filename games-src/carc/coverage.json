@@ -2489,16 +2489,16 @@
     {
      "what": "School tiles (one block by the start tile)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Teacher figure",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2506,33 +2506,33 @@
      "rule": "Set-up",
      "change": "Two school tiles stand beside the start tile",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small7-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Finished road",
      "change": "Whoever finishes a road leading to the school takes the teacher after scoring",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small7-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Next scoring",
      "change": "Teacher holder gets the same points as the next scoring (twice if it is theirs), then returns the teacher; all school roads finished: teacher stays",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small7-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Combinations",
      "change": "Made for base and x2 only",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small7-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -2561,8 +2561,7 @@
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK",
-     "note": "it is one of the six tiles of x30"
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2901,23 +2900,23 @@
     {
      "what": "Bag tiles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Robber figures, 6 colours",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Field-sign bonus tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2925,32 +2924,32 @@
      "rule": "Place a tile",
      "change": "On a bag tile put your robber on a track square with another player's marker (or move it); the next player without a robber out does the same",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small4-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "When that marker moves you also score half, rounded up; robber goes home; compulsory; own points cannot be stolen; stolen points cannot be stolen again",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small4-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Robber still on the track: 3",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small4-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x25",
      "change": "Robbed points can trigger a message",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small4-test.js",
      "source": "BOOK"
     }
    ]

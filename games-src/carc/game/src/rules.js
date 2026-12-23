@@ -179,8 +179,22 @@ const PAGES=[
           {id:'small5',title:'Robbers',blocks:[
            ['row',()=>xpSvg('robber'),'Robbers','After a money bag tile you may put your robber beside a rival on the score track. The next player with a robber may do the same.'],
            ['line','When that rival scores, you get half of it, rounded up, and your robber comes home. The rival loses nothing.'],
-           ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
-          {id:'small3',title:'Gold and gliders',blocks:[
+            ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
+           {id:'small6',title:'Schoolhouse',blocks:[
+            ['row',()=>xpSvg('teacher'),'Schoolhouse','The two school tiles lie beside the start tile. Five roads leave the school.'],
+            ['line','Finish one of them and take the teacher.'],
+            ['line','The next feature that pays anybody pays you the same points. Then the teacher goes back to school.'],
+            ['line','When all five roads are finished, the teacher stays at school. Not with the river or the wind roses.']]},
+           {id:'small7',title:'Ferries',blocks:[
+            ['row',()=>xpSvg('ferry'),'Ferries','Roads end at the lake. After laying a lake tile, lay a ferry: it joins two of the roads.'],
+            ['line','Make a road with a ferry longer, and you may turn the first ferry on it.'],
+            ['line','A mason left alone by a ferry comes home. Moving a ferry gives no extra turn.']]},
+           {id:'small8',title:'Royal messages',blocks:[
+            ['line','You have two score markers. Points move one of them.'],
+            ['line','On your turn, if a marker stops on a number that ends in 5 or 0, a royal message comes.'],
+            ['line','Do what it says, or take 2 points instead. The points may bring one more message.'],
+            ['line','The game moves the marker that brings a message, else the lower one.']]},
+           {id:'small3',title:'Gold and gliders',blocks:[
            ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
            ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],
            ['line','At the end 1 to 3 bars pay 1 each, 4 to 6 pay 2, 7 to 9 pay 3, 10 or more pay 4.'],
