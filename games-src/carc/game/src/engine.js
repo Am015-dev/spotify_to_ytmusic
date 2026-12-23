@@ -105,6 +105,8 @@ const WHEEL_REP={BA_Cc_1:2,BA_Rr:8,BA_RFr:7,BA_RFrG:1,BA_RRRR:1};
 // the field segments round the wheel: each list is one field (tile id and one of its half edges)
 const WHEEL_FIELDS=[[['WB_10',1],['WB_20',0],['WB_30',0],['WB_31',2],['WB_32',2]],[['WB_32',3],['WB_33',2],['WB_23',4]],[['WB_23',5],['WB_13',4],['WB_03',6],['WB_02',6],['WB_01',6]],[['WB_01',7],['WB_00',6],['WB_10',0]]];
 const WHEEL_NAMES=['luck','tax','famine','storm','inquisition','plague'];
+const WHEEL_SPACES=[1,2,1,2,1,2];   // crown spaces of each sector (assumed: the spec gives only the one- and two-space cases)
+const CROWNK=['f','big','shw','ph','may'];
 const GOODS=['wine','grain','cloth'];
 // the gift cards (switch gi): five of each kind; each kind is offered only when it can do something (see giftOK)
 const GIFTK=['synod','sweep','lie','cash','two'];
@@ -370,6 +372,7 @@ function magLeave(r){for(const w of magOn(r))G.mag[w]=null}
 function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;
   // tunnels (switch tu): once a turn, a token goes on any unclaimed mouth on the map; it does not end the step (see doTun)
   if(G.ex.tu&&!c.tund&&p.tun>0)for(const m of tunMouths())o.push({act:'tun',k:m.k,l:m.l});
+  if(G.whl&&!c.figPlaced&&!c.ph)crownMoves(pi,o);
   if(G.ex.ph&&c.ph){phMoves(pi,T,o);return o}const nf=G.rules&&G.rules.nofield;
   const ab=abbotOut(pi);if(ab!=null)o.push({act:'abb'});
   if(!TT[T.t].vol)segsOf(T.t).forEach((s,i)=>{const root=find(T.s0+i),fs=figsIn(root);
@@ -1270,7 +1273,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&nbrCount(x+dx,y+dy)===8)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -1296,6 +1299,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='gcash')return cashCands(G.cur.p);
   if(G.step==='gtwo')return G.cur.two.map((t,i)=>({act:'gtwo',i})).filter(m=>giftPlaceable(G.cur.two[m.i]));
   if(G.step==='gsyn')return synodCands(G.cur.p);if(G.step==='gswp')return sweepCands();if(G.step==='glie')return lieCands(G.cur.p);
+  if(G.step==='wplag')return wplagMoves();
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
@@ -1348,6 +1352,8 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'capno':doCapno();break;
     case 'msg':doMsg(m);break;
     case 'msg1':doMsg1(m);break;
+    case 'wplag':doWplag(m);break;
+    case 'crown':doCrown(m);break;
     case 'fly':doFly(m);break;
     case 'ferry':doFerry(m);break;
     case 'fmove':doFmove(m);break;
@@ -1576,22 +1582,37 @@ function wheelPts(s,at,p){
   if(at===3)return Object.keys(P(s).sup).filter(isFol).reduce((a,k)=>a+P(s).sup[k],0);
   if(at===4)return 2*G.figs.filter(f=>f.p===s&&isFol(f.k)&&(G.fd[find(f.s)].ty==='M'||G.fd[find(f.s)].ty==='G')).length;
   return 0}
-const WHEEL_TXT=['the luck: the active seat gets 3','the tax: 1 per follower and banner of each town of the seat, times its followers','the famine: 1 per finished town beside each farmer','the storm: 1 per follower in supply','the inquisition: 2 per follower on a priory','the plague: nothing yet'];
+const WHEEL_TXT=['the luck: the active seat gets 3','the tax: 1 per follower and banner of each town of the seat, times its followers','the famine: 1 per finished town beside each farmer','the storm: 1 per follower in supply','the inquisition: 2 per follower on a priory','the plague: from the active seat on, each seat with a follower on the map sends one home'];
 // a tile with the wheel mark (flag n) is drawn: the hog walks n sectors clockwise, then the event of the sector it stops on
 function wheelTurn(p,n){const W=G.whl;W.at=(W.at+n)%6;const at=W.at;
   lg(`The hog walks ${n} sector${n>1?'s':''} to ${WHEEL_NAMES[at]}: ${WHEEL_TXT[at]}.`,'big');
   const pts=[];for(let s=0;s<G.np;s++)pts.push(wheelPts(s,at,p));
   pts.forEach((v,s)=>{if(v>0){pay(s,v,'extra','wheel');lg(`${P(s).nm} gets ${v} from the wheel.`,'good')}});
-  fx('wheel',{at,pts})}
+  fx('wheel',{at,pts});
+  if(at===5){const q=[];for(let i=0;i<G.np;i++){const s=(p+i)%G.np;if(G.figs.some(f=>f.p===s&&isFol(f.k)))q.push(s)}
+    if(q.length){G.wq=q;G.step='wplag';lg('The plague: each seat with a follower on the map sends one home, from the active seat on.','bad');return}}
+  wheelCrowns(at)}
+// the crown spaces: a seat may put a follower on a free one in the figure step (no figure put yet this turn); these figures are not in G.figs
+function crownMoves(pi,o){G.whl.cr.forEach((C,i)=>{if(C.length<WHEEL_SPACES[i])for(const k of CROWNK)if(P(pi).sup[k]>0)o.push({act:'crown',i,k})})}
+function doCrown(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.whl.cr[m.i].push({p:c.p,k:m.k});c.figPlaced={k:m.k,crown:m.i};if(G.ex.ph&&m.k==='ph')c.ph=1;
+  lg(`${p.nm} puts a ${FIGN[m.k]} on a crown space of the ${WHEEL_NAMES[m.i]} sector.`,'good');fx('crown',{p:c.p,i:m.i,k:m.k});finishTurn()}
+// the crown spaces of sector i are paid after its event: a lone figure 3 (6 in a two-space sector); two figures 3 each; then they go home
+function wheelCrowns(i){const C=G.whl.cr[i];if(!C.length)return;const pts=C.length===1&&WHEEL_SPACES[i]===2?6:3;
+  for(const q of C){pay(q.p,pts,'extra','crown');P(q.p).sup[q.k]++;lg(`${P(q.p).nm}’s ${FIGN[q.k]} on the crown space scores ${pts} and goes home.`,'good')}
+  G.whl.cr[i]=[]}
+// the plague: the seat asked (G.wq[0]) sends one follower on the map home, without points
+function wplagMoves(){const o=[],seen=new Set();for(const f of G.figs){if(f.p!==G.wq[0]||!isFol(f.k))continue;const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'wplag',s:f.s,k:f.k})}}return o}
+function doWplag(m){const s=G.wq[0],f=G.figs.find(q=>q.p===s&&q.s===m.s&&q.k===m.k&&isFol(q.k));sprGone(f);lg(`${P(s).nm}’s ${FIGN[f.k]} goes home from the plague.`,'bad');fx('home',find(f.s));sendHome([f]);
+  G.wq.shift();if(!G.wq.length){G.wq=null;wheelCrowns(5);G.step='place'}}
 
 // ---------- invariants and test hooks ----------
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
-function heldOff(pi,k){let n=0;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;if(G.cap)for(const q of CPQ)for(const f of G.cap.q[q])if(f.p===pi&&f.k===k)n++;if(k==='f')for(const q in G.acr||{})n+=G.acr[q].filter(s=>s===pi).length;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
+function heldOff(pi,k){let n=0;if(G.whl)for(const c of G.whl.cr)for(const q of c)if(q.p===pi&&q.k===k)n++;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;if(G.cap)for(const q of CPQ)for(const f of G.cap.q[q])if(f.p===pi&&f.k===k)n++;if(k==='f')for(const q in G.acr||{})n+=G.acr[q].filter(s=>s===pi).length;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
 // steps that come before the scoring of the turn: a road or town closed by the new tile is still unscored in them
 const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit','flea'];
 function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   // every tile counted exactly once
-  const HOLD={place:1,gcash:1,gtwo:2,gsyn:1,gswp:1,glie:1};const inHand=G.cur?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
+  const HOLD={place:1,gcash:1,gtwo:2,gsyn:1,gswp:1,glie:1,wplag:1};const inHand=G.cur?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
   // tower floors: the players' floors and the floors on the towers add up to the start
   if(G.tow){let s=0;for(const p of G.pl)s+=p.fl;for(const q in G.tow)s+=G.tow[q].h;if(s!==G.flTotal)v.push(`floors ${s} != ${G.flTotal}`)}
   // every figure counted exactly once
