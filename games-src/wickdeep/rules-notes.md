@@ -127,3 +127,8 @@ abbot .75, unlit .5) because the heroes hit harder; these factors were always ou
 Simulated with the helper playing (5 parties of 2, 3 and 4 heroes, all 22 scenarios): 880 games, 614 won (70 %; the same helper before: 71 % of 176),
 then 660 games, 462 won (70 %). No stuck game, no illegal move. Average length 4 to 15 rounds. Hardest for the helper: scenarios 11, 18, 19 (40 to 50 %).
 Three heroes in scenario 11: the helper won 0 of 12, the same as before this change.
+
+## Special rules found on 23 Dec (public forum threads, not the book itself)
+10: first platform's traps hurt neighbours, second poison, third follow. 12: striking a great pillar costs 1 + L/2 (up). 17: the gap costs 4 moves. 18: C treasure tiles, then all on a way out at once. 23: half blue, half grey fans; the bigger half adds half the difference to its side; 2 x (C - 1) damage or healing wins one. 24: sand costs 1 + L/2 (up) at the end of a round. 25: a room falls at the end of the round.
+Ours, because no page is public: goals of 10, 13, 14, 16; number of fans (8); which half of 24 is sand. The sinking lift of 16 is not built: only one garbled text mentions it.
+Class modifier cards: 11, 13, 12, 13. The "-2" perk of two heroes takes out a -2 and a +1.

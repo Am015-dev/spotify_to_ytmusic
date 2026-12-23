@@ -16,7 +16,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Taverns and basilicas | 6 of 8 | 8 of 8 | 0 | 2 | 0 | 0 | incomplete |
 | rampart-and-vine | Merchants and masons | 7 of 8 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Crown and outlaw | 3 of 3 | 4 of 5 | 1 | 0 | 0 | 0 | incomplete |
-| rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
+| rampart-and-vine | The walled capital | 3 of 3 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Besieged towns (magazine set) | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | River (second set) | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
@@ -26,11 +26,11 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Shrines and heretics | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 1 of 4 | 1 of 2 | 2 | 0 | 2 | 0 | incomplete |
 | rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
-| rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
-| rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Wheel of luck (stand-alone set) | 4 of 4 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | Underpasses (magazine set) | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Field signs (first set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The fever (magazine set) | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Jubilee festival | 1 of 1 | 1 of 2 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | The shadow helper | 1 of 1 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
@@ -96,8 +96,8 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | The five governors | 6 of 11 | 15 of 16 | 0 | 4 | 0 | 2 | incomplete |
 | gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | Towers and catapults | 3 of 8 | 6 of 9 | 0 | 4 | 0 | 4 | incomplete |
-| hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
-| hoardbreakers | Duskholm (box B) | 21 of 31 | 49 of 51 | 2 | 0 | 7 | 3 | incomplete |
+| hoardbreakers | Under the mountain (box A) | 33 of 37 | 46 of 47 | 0 | 2 | 0 | 3 | incomplete |
+| hoardbreakers | Duskholm (box B) | 24 of 32 | 55 of 56 | 2 | 0 | 4 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
 | hollowbough | Old schemer cards | 0 of 8 | 0 of 9 | 0 | 17 | 0 | 0 | not started |
 | hollowbough | Fairground news cards | 0 of 14 | 0 of 10 | 0 | 24 | 0 | 0 | not started |
@@ -240,7 +240,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | The second story and two more temples | 22 of 26 | 31 of 32 | 1 | 2 | 2 | 0 | incomplete |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | vinegrave | Night and day temples | 11 of 13 | 19 of 19 | 1 | 1 | 0 | 0 | incomplete |
-| wickdeep | The base game | 19 of 24 | 382 of 402 | 10 | 14 | 1 | 0 | incomplete |
+| wickdeep | The base game | 20 of 24 | 392 of 409 | 0 | 15 | 0 | 6 | incomplete |
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |

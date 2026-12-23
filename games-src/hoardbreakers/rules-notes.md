@@ -154,7 +154,7 @@ Five choices, ten answers, six of them the boon cards; each changes a later adve
 ## Duskholm, the second box (published goals, set-up, special rules, monsters, encounters, treasures; names, pictures, tile drawings ours)
 Data `src/dusk.js`, rules `src/duskrules.js`, tests `dusk-test.js`, what is in and missing: `coverage.json`. Rows with `box: 'b'` never enter the decks of the mountain. All 13 stops of the book are in, in its order. Kasper is a figure nobody can strike (`calm`) until he turns; a coffin is one until somebody has looked into it.
 Slowed = `h.web`, held = `h.held`, both until the end of the hero phase. Luck works at once, a blessing (`G.bless`) until the end of the next hero phase. White arrows move `G.sun`.
-Ours, because it is not public: walls and arrow of each tile (22 black, 18 white), how many of the ten coffins are his (3). Where the players may choose a tile (the monster of the fountain, a guest at an edge) the game takes the one farthest from all heroes. The same for a new hidden group in stop 9, and the group that creeps is the farthest from the way in. Three of Patch's six things calm him (not public). Stop 7: the first hero is chosen, not thrown for; Easy gives 2 surges there.
+Ours, because it is not public: walls and arrow of each tile (22 black, 18 white), what five of the ten coffins show (nothing). One hides him, one a stake, three a treasure. Where the players may choose a tile (the monster of the fountain, a guest at an edge) the game takes the one farthest from all heroes. The same for a new hidden group in stop 9, and the group that creeps is the farthest from the way in. Three of Patch's six things calm him (not public). Stop 7: the first hero is chosen, not thrown for; Easy gives 2 surges there.
 
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).
@@ -168,7 +168,8 @@ Ours, because it is not public: walls and arrow of each tile (22 black, 18 white
 9. Both tiles of a long hall get a monster.
 
 10. Decided where the card text leaves room: the carpet lies on a whole tile and takes its marker place; all monsters that flee go to one tile the player chooses; the game chooses the next lava tile; the discus can be thrown once a turn.
-11. Still chosen by the game, where the card lets the player choose: which card (ghost), which monster (hurry, mend, scream), which treasure (thief).
+11. The player chooses whom a monster takes when two heroes are equally near, and which card (ghost), monster (hurry, mend, scream) or treasure (thief); "Stop asking" gives it back to the game. Companions choose for themselves. In the first game nothing is asked.
+12. Both boxes together (`B.ROADS`, `link` 1 to 3): which 15 encounters of each box, and where the giant wakes.
 
 ## The companion brain (22 Dec, night)
 Why the published places were lost almost every time. Numbers of heroes, monsters, villains and encounters were compared with the printed cards in the rule book and two public lists: all the same, nothing was changed.

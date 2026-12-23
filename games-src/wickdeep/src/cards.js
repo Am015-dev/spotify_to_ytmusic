@@ -173,16 +173,16 @@
   }
   function pk(times, out, inn) {
     var rm = (out || []).map(function (x) { return { v: x[1], n: x[0] }; }), ad = (inn || []).map(function (x) { return Object.assign({ v: x[1], n: x[0] }, x[2]); });
-    var a = rm.map(function (r) { return (r.n > 1 ? { 2: 'two ', 4: 'four ' }[r.n] : ad.length ? 'a ' : 'the ') + sg(r.v); }).join(''), b = ad.map(function (r) { return 'a ' + say(r); }).join('');
+    var a = rm.map(function (r) { return (r.n > 1 ? { 2: 'two ', 4: 'four ' }[r.n] : ad.length || r.v > 0 ? 'a ' : 'the ') + sg(r.v); }).join(' and '), b = ad.map(function (r) { return 'a ' + say(r); }).join('');
     var p = { text: rm.length && ad.length ? 'Swap ' + a + ' for ' + b : rm.length ? 'Take out ' + a : 'Add ' + b, fx: { rm: rm, add: ad } }, o = [];
     for (var i = 0; i < times; i++) o.push(p); return o;
   }
   function list() { return Array.prototype.concat.apply([], arguments); }
-  D.HERO.warden.perks = list(pk(1, [[4, 0]]), pk(1, [[2, -1]]), pk(1, [[1, -2]], [[1, 1]]), pk(2, [[1, -1]], [[1, 1]]), pk(2, [[1, 1]], [[1, 2, { e: 'fire' }]]), pk(2, [[1, 1]], [[1, 2, { e: 'light' }]]),
+  D.HERO.warden.perks = list(pk(1, [[4, 0]]), pk(1, [[2, -1]]), pk(1, [[1, -2], [1, 1]]), pk(2, [[1, -1]], [[1, 1]]), pk(2, [[1, 1]], [[1, 2, { e: 'fire' }]]), pk(2, [[1, 1]], [[1, 2, { e: 'light' }]]),
     pk(2, 0, [[1, 1, { e: ['fire', 'light'] }]]), pk(2, 0, [[1, 1, { shd: 1 }]]), pk(1, [[1, 0]], [[1, 1, { c: 'imm' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'wnd' }]]));
   D.HERO.ringer.perks = list(pk(2, [[2, -1]]), pk(1, [[1, 0]], [[1, 2, { c: 'mud' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'poi' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'wnd' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'imm' }]]),
     pk(1, [[1, 0]], [[1, 1, { push: 2 }]]), pk(1, [[1, 0]], [[1, 0, { c: 'stn' }]]), pk(1, [[1, 1]], [[1, 1, { c: 'stn' }]]), pk(3, 0, [[1, 2, { e: 'air' }]]), pk(3, [[1, 1]], [[1, 3]]));
-  D.HERO.ratter.perks = list(pk(1, [[4, 0]]), pk(2, [[2, -1]]), pk(1, [[1, -2]], [[1, 1]]), pk(2, [[1, 0]], [[1, 2, { c: 'mud' }]]), pk(1, [[1, -1]], [[1, 0, { c: 'poi' }]]), pk(2, 0, [[1, 2]]),
+  D.HERO.ratter.perks = list(pk(1, [[4, 0]]), pk(2, [[2, -1]]), pk(1, [[1, -2], [1, 1]]), pk(2, [[1, 0]], [[1, 2, { c: 'mud' }]]), pk(1, [[1, -1]], [[1, 0, { c: 'poi' }]]), pk(2, 0, [[1, 2]]),
     pk(2, [[1, 1]], [[1, 2, { e: 'earth' }]]), pk(2, [[1, 1]], [[1, 2, { e: 'fire' }]]), pk(2, 0, [[1, 0, { near: 1 }]]));
   D.HERO.lamp.perks = list(pk(1, [[2, -1]]), pk(1, [[1, -2]]), pk(2, [[1, 0]], [[1, 1, { e: 'dark' }]]), pk(2, [[1, 0]], [[1, 1, { e: 'ice' }]]), pk(2, [[1, -1]], [[1, 0, { fh: 1 }]]),
     pk(3, 0, [[1, 1, { fh: 1 }]]), pk(1, 0, [[1, 1, { c: 'poi' }]]), pk(1, 0, [[1, 3]]), pk(2, 0, [[1, 1, { c: 'crs' }]]));

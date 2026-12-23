@@ -74,7 +74,7 @@
     if (P) v += 26 * Object.keys(P.f).length + 16 * P.looked.length + 14 * P.chests.length + 26 * P.pulled.length; if (G.goalMet) v += 400;
     // stamina: turns count as long as there is work for them
     var need = Math.max(3, left / Math.max(1, live.length) / T.rate + 1.5 * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length + 1);
-    var last = /311|313|325/.test(s.id) || s.solo ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
+    var last = /311|313|318|325/.test(s.id) ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
     E.heroes(G).forEach(function (h) {
       if (h.exh) { v -= T.out * last; return; }
       var t = turns(h.hand.length, h.disc.length), low = Math.min(h.hp, 5);

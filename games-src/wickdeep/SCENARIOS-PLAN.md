@@ -15,7 +15,7 @@ pictures are to be written by us. `n` = normal, `e` = elite; three values = 2 / 
 | Chest contents (16) | yes, below |
 | Foe variants and the small starter decks | yes, below |
 | City events: 22 cards, 2 choices each, effects by kind and amount | yes, in the same data folder; not copied here |
-| Goal of each adventure | NO direct entry. A win is only stated for 12 and 20. The others are ours to read off the rooms; ask or look them up, do not guess silently |
+| Goal of each adventure | 23 Dec: 17, 18, 23, 24, 25 found in the forum and built; 10, 13, 14, 16 found nowhere, see coverage.json. Before: a win is only stated for 12 and 20. The others are ours to read off the rooms; ask or look them up, do not guess silently |
 | Maps: tile shape, hexes, where foes, doors, traps, obstacles, coins and marks (A, B, C, sections 1, 2) lie | NOT in the data. Only room order is known. Find a public picture per map or draw our own and say so |
 | Traps, hazards, difficult ground: number and place | NOT in the data |
 | Section texts (what happens at marks 1, 2, 3) | NOT in the data, only the foes that appear |
