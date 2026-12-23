@@ -256,7 +256,7 @@ function bidOpts(seat){const o=[];G.road.forEach((kc,i)=>{if(kc)o.push({t:'take'
   o.push({t:'return',k:'ret',label:'Take your bidding card back to your hand'});return o}
 AG.solBid=()=>TB.solo.bid();
 AG.bidNext=()=>{if(!G.bq.length)return;const seat=G.bq.shift();
-  if(G.bfirst){G.bfirst=false;if(holds(seat,5)){gainInf(seat,1,'Ward Towers: first to resolve a Bid');stat('kc5')}}
+  if(G.bfirst){G.bfirst=false;if(G.sim)TB.solo.first(seat);if(holds(seat,5)){gainInf(seat,1,'Ward Towers: first to resolve a Bid');stat('kc5')}}
   if(isSim(seat)){now('solBid');now('bidNext',{});return}
   now('bidNext',{});
   askPick(seat,'bidRes',nm(seat)+', resolve your Bid ('+cname(G.pl[seat].bid)+', Strength '+G.bstr[seat]+').',bidOpts(seat),'bidRes',{})};
@@ -446,7 +446,7 @@ AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
   const l0=2*r;askPick(w,'location','Choose a Location in '+regionName(r)+' to claim.',[l0,l0+1].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[l][2]+' Influence'+(D.LOCS[l][3]?' and '+D.LOCS[l][3].replace(/\.$/,''):'')})),'location',{})};
 PICKH.location=(seat,opt)=>{lg(nm(seat)+' claims '+locName(opt.loc)+'.',seat);now('heraldRw',{seat,l:opt.loc});now('locReward',{seat,l:opt.loc,noInf:false});now('regionDone')};
 AG.regionDone=()=>{const c=G.clash;if(!c)return;G.reg[c.r].done=true;endClashMods();G.clash=null};
-AG.locReward=d=>{const {seat,l}=d;if(G.sim&&TB.solo.blocked(d.seat,d.l)){lg('Overgrown Paths: no Location Reward here.',d.seat,'warn');return}stat('loc'+l);if(!d.noInf)gainInf(seat,D.LOCS[l][2],locName(l));
+AG.locReward=d=>{const {seat,l}=d;if(G.sim&&TB.solo.blocked(d.seat,d.l)){lg('Overgrown Paths: no Location Reward here.',d.seat,'warn');return}if(G.sim&&TB.solo.gate(l,false))return;stat('loc'+l);if(!d.noInf)gainInf(seat,D.LOCS[l][2],locName(l));
   for(const k of G.loc[l].kc)if(k.n===11){gainInf(k.o,1,'Toll Bridge');stat('kc11')}
   locText(seat,l)};
 function locText(seat,l){const P=G.pl[seat];
