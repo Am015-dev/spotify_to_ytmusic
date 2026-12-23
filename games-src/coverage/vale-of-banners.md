@@ -98,7 +98,7 @@
 | Lore tile 25: End: 1 point per crate sold |  | in | logic-test.js 186 |
 | Lore tile 26: End: points per colour bonus tile owned (first edition 2, later 3) |  | in | logic-test.js 187 |
 
-### More estates (2011, off by default): complete
+### More estates (2011, on by default (in the choice of the estate)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@
 | Turn actions | adds: optional: give both die actions and 5 points to fetch a set-aside keep tile into storage | in | test/box-test.js x1 R2 |
 | Combination | combination: the two optional rules work only with estates 11 to 18 | in | test/box-test.js x1 R3 |
 
-### Four odd tiles (2012, off by default): complete
+### Four odd tiles (2012, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -128,7 +128,7 @@
 | Hoist | adds: when placed use the effect of any building kind, owned or not; at game end counts as one building of your choice for lore 16-23 and 29 (may differ from the first choice) | in | test/box-test.js x2 R3 |
 | Roaming flock | adds: when placed score 2 plus one other animal kind in the meadow; scores 2 again whenever a pasture tile joins the meadow; counts as an extra kind for lore 24 (and 7 in the newest collected book) | in | test/box-test.js x2 R4 |
 
-### Contest estate one (2013, off by default): complete
+### Contest estate one (2013, on by default (in the choice of the estate)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@
 |---|---|---|---|
 | Set-up: estates 1 to 9 | adds: one extra layout, four copies; no rule change | in | test/box-test.js x3 R0 |
 
-### Boundary stones (2013, off by default): incomplete
+### Boundary stones (2013, on by default (in the choice of the estate)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@
 | Scoring during play | adds: first to join all three takes the large bonus 5/6/7, second the small 2/3/4; newest printing also scores the season value again for the third stone | in: printings differ on the third stone; we follow the newest: the season value again, then the bonus | test/box-test.js x4 R2 |
 | Combination | combination: the stones belong to the player board, so other estates may be used with them | in | test/box-test.js x4 R3 |
 
-### Pale halls (2014, off by default): incomplete
+### Pale halls (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@
 | Lore 29 | adds: 4 points per pale hall on your estate at game end | in | test/box-test.js x5 R2 |
 | Placement of pale halls | adds: they are building-bag tiles; whether the one-per-quarter limit applies is not written | ours: no book says it: we treat a pale hall like every building, one in a field unless the lore tile allows more | test/box-test.js x5 R3 |
 
-### Waystations (2015, off by default): complete
+### Waystations (2015, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -183,7 +183,7 @@
 | Region size 1 to 8, 36 points at 8 | replaces: the region counts one larger; 9 scores 45 (newest printing caps at 8) | in: printings differ on size 9; ours scores 45 | test/box-test.js x6 R3 |
 | Combination | combination: not usable with the paper steward | in | test/box-test.js x6 R4 |
 
-### Contest estate two (2016, off by default): complete
+### Contest estate two (2016, on by default (in the choice of the estate)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -194,7 +194,7 @@
 |---|---|---|---|
 | Set-up | adds: one extra layout; no rule change | in | test/box-test.js x7 R0 |
 
-### Pedlar's road (2017, off by default): incomplete
+### Pedlar's road (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@
 | Road full | adds: further sold crates go to the sold pile | in | test/box-test.js x8 R2 |
 | Combination | combination: the paper steward uses no road; it gets 1 extra point per sale | in | test/box-test.js x8 R3 |
 
-### Two against two on one estate (2017, off by default): complete
+### Two against two on one estate (2017, a way to play: 4 players, "2 v 2, one estate"): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -227,7 +227,7 @@
 | Most points wins | replaces: team totals are added | in | test/box-test.js x9 R5 |
 | Tie on points | replaces: team with more empty spaces wins | in | test/box-test.js x9 R6 |
 
-### Lone steward (2018, off by default): incomplete
+### Lone steward (2018, a way to play: alone, "River land"): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -250,7 +250,7 @@
 | Difficulty | adds: start the target below 50 (easier) or above (harder) | in | test/box-test.js x10 R10 |
 | Combination | combination: paper steward does not use these estates | in | test/box-test.js x10 R11 |
 
-### Crests (2019, off by default): complete
+### Crests (2019, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -281,7 +281,7 @@
 | Crest 18 | adds: place anywhere, no touching needed; worth 4 points at game end | in | test/box-test.js x11 R20 |
 | Combination | combination: paper steward: crest 2 removed; crest 6 copies abilities only; it collects crests without using them and scores 8/15/25/40 for 1/2/3/4+ | in | test/box-test.js x11 R21 |
 
-### Third-collection extras (2023, off by default): not started
+### Third-collection extras (2023, off: not finished yet): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -294,7 +294,7 @@
 |---|---|---|---|
 | Set-up | adds: two extra layouts and figures; no rule change | missing |  |
 
-### Orchard terraces (2023, off by default): complete
+### Orchard terraces (2023, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -318,7 +318,7 @@
 | Game end | adds: each bonus tile scores one separate connected area of its fruit: 1,3,6,10,15,21,28,36,45,55,66,78,91 for sizes 1-13; an area scores only once | in | test/box-test.js x13 R7 |
 | Combination | combination: with the paper steward: see its rules (cards 1 and 10-17, doubles pile scored by count) | in | test/box-test.js x13 R8 |
 
-### Paper steward (printed opponent) (2023, off by default): incomplete
+### Paper steward (printed opponent) (2023, a way to play: alone, or one more rival with 2 or 3 players): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

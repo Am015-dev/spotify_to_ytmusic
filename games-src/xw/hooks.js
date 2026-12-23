@@ -6,6 +6,9 @@ function hkAny(name,...a){for(const f of HK[name]||[])if(f(...a))return true;ret
 function hkEach(name,...a){for(const f of HK[name]||[])f(...a)}
 function hkFold(name,v,...a){for(const f of HK[name]||[])v=f(v,...a);return v}
 function hkSeq(name,k,...a){const L=HK[name]||[];let i=0;const nx=()=>i<L.length?L[i++](...a,nx):k();return nx()}
+// actions a stressed ship may still take: on('stressOK',s=>[actions]); full freedom is 'actStress'
+on('actStress',s=>HK.stressOK&&HK.stressOK.some(f=>f(s).length)?'some':false);
+on('actList',(l,s)=>{if(!s.stress||s.token||pilotHas(s,'tamsin')||HK.actStress.some(f=>f(s)===true))return l;const ok=(HK.stressOK||[]).flatMap(f=>f(s));return ok.length?l.filter(a=>ok.includes(a.a)):l});
 // rule pages of a box: BOXPAGES.push((mv,pic,H)=>[pages]), taken in by rules.js; the words of a token on a ship: TOKW.push(s=>text or '')
 const BOXPAGES=[],TOKW=[],TOKWORD=s=>TOKW.map(f=>f(s)).filter(Boolean);
 // rerolls of a box: ARER / DRER[k]=(A,s,d)=>({max,pool}) for attack and defence dice

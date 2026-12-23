@@ -158,7 +158,7 @@
     var nm = cur.nm; nm.hidden = !l.who; nm.textContent = (D.cast || {})[l.who] || l.who; nm.style.background = tint(pick(O.colours, l.who)); cur.tx.textContent = l.say;
     var S = cur.st.getBoundingClientRect(), B = cur.lb.getBoundingClientRect(), w = nm.offsetWidth, tx = S.left + (a ? a.at : 50) / 100 * S.width - B.left, x = Math.max(12, Math.min(B.width - w - 12, tx - w / 2));
     nm.style.left = x + 'px'; nm.style.setProperty('--tx', Math.max(12, Math.min(w - 12, tx - x)) + 'px'); nm.classList.toggle('gxs-off', !a);
-    cur.dot.innerHTML = cur.lines.map(function (_, i) { return '<i' + (i <= cur.i ? ' class="on"' : '') + '></i>'; }).join('');
+    var past = 0; cur.dot.innerHTML = cur.list.map(function (sc, j) { if (j < cur.s) past += sc.lines.length; return sc.lines.map(function () { return 0; }); }).reduce(function (x, y) { return x.concat(y); }, []).map(function (_, i) { return '<i' + (i <= past + cur.i ? ' class="on"' : '') + '></i>'; }).join('');   // one dash per line of ALL scenes of this story, so the end is where the dashes end
     if (!still() && cur.lb.animate) cur.lb.animate([{ transform: 'translateY(6px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 170 });
   }
   function go(f) { try { f(); } catch (e) { root.console.error('story: the scene ended early', e); close(); } }

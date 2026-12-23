@@ -46,6 +46,8 @@
       ['row', M('feather'), 'Ethereal', 'Exhausts if it is still in your hand.'],
       ['row', M('pebble'), 'Retain', 'Stays in your hand.'],
       ['row', M('bead'), 'Scry', 'Look at your top cards and discard any.'],
+      ['row', M('ember'), 'X', 'You choose how many embers go in, even none.'],
+      ['row', M('back'), 'Played twice', 'Each time you may choose another foe.'],
       ['note', 'Lift a card and its words are explained above it.']] },
     { id: 'tricks', title: 'Orbs, Shivs, Miracles', blocks: [
       ['row', M('amber'), 'Lightning orb', '1 damage each turn, 2 when Evoked.'],
@@ -53,7 +55,7 @@
       ['row', M('sloe'), 'Dark orb', 'Nothing each turn, 3 damage when Evoked.'],
       ['row', M('fishbone'), 'Shiv', 'A free knife for 1 damage.'],
       ['row', M('bead'), 'Miracle', '1 ember when you need it.'],
-      ['note', 'Orbs aim by themselves at the weakest foe.']] },
+      ['note', 'You choose the foe for every orb and every Shiv.']] },
     { id: 'stance', title: 'Stances', blocks: [
       ['line', 'The Monk stands in one of three stances.'],
       ['row', M('chili'), 'Wrath', 'Your hits deal 1 more. You take 1 damage at the end of your turn.'],

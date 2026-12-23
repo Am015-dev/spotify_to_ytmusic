@@ -1199,9 +1199,9 @@
     {
      "what": "Land tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -1209,33 +1209,33 @@
      "rule": "Finished town 2 per tile and banner",
      "change": "A town with a siege tile: 1 per tile and banner (with basilica 2)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "End: unfinished town",
      "change": "Besieged: 0",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Farmers 3 per finished town",
      "change": "A besieged finished town pays double (6, with hog 8)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Followers stay until scoring",
      "change": "At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -1767,8 +1767,8 @@
     {
      "what": "Shrine tiles",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1777,40 +1777,40 @@
      "rule": "Tile placement",
      "change": "A shrine may not touch 2 monasteries, nor a monastery 2 shrines",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery",
      "change": "A shrine works like a monastery; a follower there is a heretic (abbot may use it)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery scores 9",
      "change": "Heretic and monk on touching tiles duel: the first finished scores 9, the other then 0; both at once: both 9; both go home",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Open duels are ignored; both score as usual",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x2/x11/x34/x41",
      "change": "Champion, cart, showmaster may use shrines; a monk in an abbey can duel; vineyards count for the duel winner only",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     }
    ]
@@ -1824,16 +1824,18 @@
     {
      "what": "Shrine tiles (x12 again plus one crossroads)",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "part",
+     "source": "LIST",
+     "note": "the five of x12; the extra crossroads tile is a base tile"
     },
     {
      "what": "Siege tiles (x6 redrawn)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "note": "the same four tiles as in x6"
     },
     {
      "what": "Blank tiles",
@@ -1855,17 +1857,19 @@
      "rule": "Besieged town",
      "change": "As x6, but the escape monastery may touch any tile of the besieged town",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "part",
+     "test": "small-test.js",
+     "source": "LIST",
+     "note": "played by the rule of x6: the priory must touch a siege tile"
     },
     {
      "rule": "Shrines",
      "change": "As x12",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "LIST",
+     "note": ""
     }
    ]
   },
@@ -2418,9 +2422,9 @@
     {
      "what": "Land tiles",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2428,17 +2432,18 @@
      "rule": "Place a follower",
      "change": "On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x5/x15",
      "change": "Figures may leave the capital's city or a crown space; prisoners not",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "part",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "prisoners and keeps are safe; the capital (x5) and the wheel (x15) are not in"
     }
    ]
   },
@@ -3101,9 +3106,9 @@
     {
      "what": "Land tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3111,33 +3116,33 @@
      "rule": "Finished town",
      "change": "Besieged: 1 per tile and banner (basilica 2)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "End",
      "change": "Unfinished besieged town 0",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Farmers",
      "change": "A finished besieged town pays double",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "A monastery touching a besieger tile lets one knight go home at turn end",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     }
    ]
   },

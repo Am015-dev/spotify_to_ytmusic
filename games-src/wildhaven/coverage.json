@@ -1294,7 +1294,8 @@
      "ours": 1,
      "state": "ours",
      "source": "FORUM",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Ferry Steps, own layout and own power"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Ferry Steps, own layout and own power",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Zoo map 10 (rescue post)",
@@ -1302,7 +1303,8 @@
      "ours": 1,
      "state": "ours",
      "source": "FORUM",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Old Quarry, own layout and own power"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Old Quarry, own layout and own power",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Spaces, terrain and left edge of maps 9 and 10",
@@ -1321,7 +1323,8 @@
      "source": "LIST",
      "change": "maps 9 and 10 join the pool",
      "kind": "adds",
-     "note": "our two maps join the choice when \"New maps\" is on"
+     "note": "our two maps join the choice when \"New maps\" is on",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "No zones on a map",
@@ -1364,7 +1367,8 @@
      "ours": 16,
      "state": "ours",
      "source": "PHOTO",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 16 own sea animals"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 16 own sea animals",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Land animal cards 555-560",
@@ -1380,7 +1384,8 @@
      "ours": 5,
      "state": "ours",
      "source": "PHOTO",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 5 own sponsors"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 5 own sponsors",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "New base project 133",
@@ -1388,7 +1393,8 @@
      "ours": 1,
      "state": "ours",
      "source": "PHOTO",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own base project"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own base project",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "New management-plan projects 134-139",
@@ -1396,7 +1402,8 @@
      "ours": 1,
      "state": "ours",
      "source": "PHOTO",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own return project instead"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own return project instead",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "New final scoring cards 012-017",
@@ -1404,7 +1411,8 @@
      "ours": 2,
      "state": "ours",
      "source": "PHOTO",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 2 own final cards"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 2 own final cards",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Replacement final cards",
@@ -1436,7 +1444,8 @@
      "ours": 10,
      "state": "ours",
      "source": "BOOK",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 10 own twists, 2 per action"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 10 own twists, 2 per action",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Replacement standard action cards",
@@ -1452,7 +1461,8 @@
      "ours": 4,
      "state": "ours",
      "source": "BOOK",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Large aquariums",
@@ -1460,7 +1470,8 @@
      "ours": 4,
      "state": "ours",
      "source": "BOOK",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Unique buildings",
@@ -1468,7 +1479,8 @@
      "ours": 1,
      "state": "ours",
      "source": "BOOK",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own building, the tunnel"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own building, the tunnel",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Kiosk / pavilion tiles",
@@ -1484,7 +1496,8 @@
      "ours": 6,
      "state": "ours",
      "source": "BOOK",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 6 own schools, no generic tile"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 6 own schools, no generic tile",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "New bonus tiles",
@@ -1540,7 +1553,8 @@
      "ours": 3,
      "state": "ours",
      "source": "BOOK",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own outlines and bonuses"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own outlines and bonuses",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     }
    ],
    "rules": [
@@ -1578,7 +1592,8 @@
      "source": "BOOK",
      "change": "draft 2 alternates from 3 with passing; two different action types; redraw rule for three of a kind",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 4 twists dealt, 2 kept for different cards; no passing"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 4 twists dealt, 2 kept for different cards; no passing",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Set-up: solo action cards",
@@ -1587,7 +1602,8 @@
      "source": "BOOK",
      "change": "draw 3, keep 2 of different types",
      "kind": "exception",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the same in solo"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the same in solo",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Set-up: bonus tiles",
@@ -1614,7 +1630,8 @@
      "source": "BOOK",
      "change": "sea animals are an eighth category",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. ",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Special enclosures: petting, reptile, aviary",
@@ -1623,7 +1640,8 @@
      "source": "BOOK",
      "change": "small (2) and large (5) aquarium, next to water, each a water icon, one each, buildable with Build I",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. ",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "One animal, one home",
@@ -1632,7 +1650,8 @@
      "source": "BOOK",
      "change": "tokens of one sea animal may be split over both aquariums, never aquarium and reptile house",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one animal lives in one tank, never split"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one animal lives in one tank, never split",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Rock/water need of an animal",
@@ -1686,7 +1705,8 @@
      "source": "BOOK",
      "change": "playing a reef animal fires the reef effects of all reef animals in the zoo",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the newest first, no choice of order"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. the newest first, no choice of order",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Take a university from the board",
@@ -1695,7 +1715,8 @@
      "source": "BOOK",
      "change": "animal university only while the generic tile is there, one per player, one per break",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one school lies out, the next at each break; one per zoo"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one school lies out, the next at each break; one per zoo",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "University gives its printed bonus",
@@ -1704,7 +1725,8 @@
      "source": "BOOK",
      "change": "animal university: its animal icon, 1 research, search the deck for a card with that icon",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. "
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. ",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Action powers are the same for everyone",
@@ -1713,7 +1735,8 @@
      "source": "BOOK",
      "change": "2 of your 5 cards have their own bonus or numbers",
      "kind": "replaces",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own twists"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own twists",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Bonus tiles act at once",
@@ -1749,7 +1772,8 @@
      "source": "BOOK",
      "change": "unchanged",
      "kind": "combination",
-     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. unchanged"
+     "note": "Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. unchanged",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Map boxes used together with this one",
@@ -1854,7 +1878,8 @@
      "ours": 1,
      "state": "ours",
      "source": "LIST",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Speckled Hen"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Speckled Hen",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "what": "Promo person sponsor",
@@ -1862,7 +1887,8 @@
      "ours": 1,
      "state": "ours",
      "source": "LIST",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     }
    ],
    "rules": [
@@ -1873,7 +1899,8 @@
      "source": "LIST",
      "change": "the 2 cards are shuffled in (214)",
      "kind": "adds",
-     "note": "with our building card 3 cards join: 215"
+     "note": "with our building card 3 cards join: 215",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "Petting animal: +3 appeal per petting icon",
@@ -1882,7 +1909,8 @@
      "source": "LIST",
      "change": "this one gives 2 more when the petting yard touches water",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. the hen draws a card"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. the hen draws a card",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     },
     {
      "rule": "No trigger on person sponsors",
@@ -1891,7 +1919,8 @@
      "source": "LIST",
      "change": "each one played anywhere pays 2 money and 1 appeal; 5 in your zoo: 1 conservation at the end",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip pays per animal kind and each break"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip pays per animal kind and each break",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     }
    ]
   },
@@ -1907,7 +1936,8 @@
      "ours": 2,
      "state": "ours",
      "source": "LIST",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Merry-Go-Round, its card and building; the published function is not public"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. Merry-Go-Round, its card and building; the published function is not public",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     }
    ],
    "rules": [
@@ -1918,7 +1948,8 @@
      "source": "LIST",
      "change": "one more building; function not public",
      "kind": "adds",
-     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. end: 1 conservation when 4 other buildings touch it"
+     "note": "Our own design by decision (22 Dec): the published boards and cards are not copied. end: 1 conservation when 4 other buildings touch it",
+     "checked": "23 Dec, second reader: our own text against the engine, tests/extras-check.js"
     }
    ]
   },

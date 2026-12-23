@@ -65,7 +65,10 @@ function storyBanner(R){const p=R.p;const out=[...R.out];
 function mbHold(q){if(!(UI.firstGame&&G.mode==='solo'&&!UI.hadTurn))return false;lg(q.i,`${mname(q)} keeps its Brainjack token for a better roll.`);return true}
 
 // ---------- the opening story card ----------
-const curseLi=()=>exOn('curse')&&G.curse?`<li class="cu"><b>Curse in play, for everybody:</b> ${esc(CURSES[G.curse].x)} The extra Omen Die can change it, hurt you or help you.</li>`:'';
+// a box that is on says what it adds, not only its name
+const extraLi=()=>{const L=EXPS.filter(e=>e.k!=='curse'&&(e.k==='evo'?G.evoOn:exOn(e.k)));if(!L.length)return '';const t=e=>`<b>${esc(e.n)}:</b> ${esc(e.d)}`;
+  return L.length<2?`<li class="cu">${t(L[0])}</li>`:`<li class="cu"><details><summary>With ${L.length} extras: what they add</summary>${L.map(e=>`<p>${t(e)}</p>`).join('')}</details></li>`};
+const curseLi=()=>extraLi()+(exOn('curse')&&G.curse?`<li class="cu"><b>Curse in play, for everybody:</b> ${esc(CURSES[G.curse].x)} The extra Omen Die can change it, hurt you or help you.</li>`:'');
 function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.map(x=>mname(x));
   const cast=names.slice(0,-1).join(', ')+' and '+names[names.length-1];
   return `<div class="intro"><h2> Dawn over Crown City</h2>

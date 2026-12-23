@@ -26,10 +26,10 @@ function orders(stop){const riv=stop!=null?J.stops[stop].rivals:rivals();if(stop
   const d=C.drawOrders(rnd,3+riv.length);UI.ord={stop:stop==null?null:stop,mine:d.slice(0,3),riv:d.slice(3),ids:riv};UI.modal='orders';sfx('click');render()}
 function rec(id){const r=st.rec.riv[id];return r?`You ${r[0]}, ${fn(id)} ${r[1]}`:'Not played yet'}
 function ordersHtml(){const o=UI.ord;if(!o)return '';const s=id=>J.styles[cast(id).style];
-  return `<div class="mbox jy-ord"><div class="jy-hd"><h2>Choose your order</h2><button type="button" class="jy-back" data-jy="${o.stop!=null?'map':'title'}">Back</button></div><p class="jy-p">An extra goal that pays at the end.</p>
+  return `<div class="mbox jy-ord"><div class="jy-hd"><h2>Choose your order</h2><button type="button" class="jy-back" data-jy="${o.stop!=null?'map':'quick'}">Back</button></div><p class="jy-p">An extra goal that pays at the end.</p>
    <div class="jy-os">${o.mine.map((q,i)=>`<button type="button" class="jy-o" data-jy="ord:${i}">${mini(q.id)}<span><b>${q.name}</b><span>${q.text}</span></span><em>+${q.pay}</em></button>`).join('')}</div>
    <div class="jy-rv">${o.ids.map((id,i)=>`<div>${face(id)}<span><b>${fn(id)}</b><span>${o.stop!=null?'':s(id).does+' '}Order: ${o.riv[i].name.toLowerCase()}, +${o.riv[i].pay}.</span>${o.stop!=null?'':`<small>${rec(id)}</small>`}</span></div>`).join('')}</div>
-   ${o.stop!=null?'':`<button type="button" class="jy-b" data-ui="story-ok">Play without orders</button>`}</div>`}
+   ${o.stop!=null?'':`<button type="button" class="jy-b" data-ui="story-ok">Play without a secret goal</button>`}</div>`}
 // a small wall that shows an order; orders that are not a pattern get a sign of their own
 function mini(id){const c=(r,k)=>{if(PAT[id])return PAT[id].some(q=>q[0]===r&&q[1]===k);if(OCOL[id]!=null)return WALLC(r,k)===OCOL[id];return {col1:k===1,rows2:r===1||r===3,many:r<3||(r===3&&k===0),big:(r===2||k===2),trios:WALLC(r,k)<4&&r<3}[id]};
   if(['clean','nosun','suns'].includes(id))return `<svg class="jy-mi" viewBox="0 0 50 50" aria-hidden="true">${id==='clean'?'<rect x="3" y="3" width="44" height="44" rx="5" fill="#fbe9e4" stroke="#a0493a" stroke-width="2"/><path d="M14 26l8 9 15-19" fill="none" stroke="#2f7d46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':`<use href="#gzsun" x="5" y="5" width="40" height="40"/>${id==='nosun'?'<path d="M8 42L42 8" stroke="#a0302a" stroke-width="5" stroke-linecap="round"/>':''}`}</svg>`;
@@ -39,9 +39,9 @@ function titleHtml(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}c
   if(NET.on)return `<div class="mbox start sg-title"><h2>Sunglaze</h2><div class="acts"><button class="btn go bigb" data-a="netopen">Back to the online lobby</button></div></div>`;
   return `<div class="mbox start jy-title"><h2>Sunglaze</h2><p class="lede">Take tiles, fill your wall. Most points wins.</p>
    ${sv?`<button type="button" class="jy-b go bigb" data-ui="continue">Continue ${sv.jy?'stop '+(sv.jy.i+1):'your game'}</button>`:''}
-   <button type="button" class="jy-b${sv?'':' go bigb'} lg" data-ui="journey"><b>Journey</b><span>${nx<0?'The sun is set. Play any stop again':nx===0?'Build the great sun, in 24 games':`Stop ${nx+1} of ${N}: ${J.stops[nx].name}`}</span></button>
-   <div class="jy-two"><button type="button" class="jy-b lg" data-ui="start"><b>Quick game</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}, ${(n=>n?n+' extra'+(n>1?'s':''):'base box')(exNames(o.ex).length)}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
-   <button type="button" class="jy-b" data-a="tutorial">Learn by playing</button></div>`}
+   <div class="jy-two"><button type="button" class="jy-b lg${sv?'':' go bigb'}" data-ui="start"><b>Play</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}, ${(n=>n?n+' extra'+(n>1?'s':''):'base box')(exNames(o.ex).length)}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
+   <button type="button" class="jy-b lg" data-ui="journey"><b>Journey</b><span>${nx<0?'The sun is set. Play any stop again':nx===0?'Build the great sun, in 24 games':`Stop ${nx+1} of ${N}: ${J.stops[nx].name}`}</span></button>
+   <button type="button" class="jy-b" data-a="tutorial">Practise one rule</button></div>`}
 const EXNAME={odd:'Odd kilns',gold:'Gold kilns',mix:'Mixed kiln',big:'Big kiln'},GLASSNAME={x2:'Glass doubling',bonus:'Glass bonus'};
 // the extras of a player's ex: prism, one special kiln, a glass board (the unmarked wall is part of the base box)
 const exNames=ex=>[ex.prism&&'Prism tiles',ex.kilns&&EXNAME[ex.kilns],GLASSNAME[ex.glass]].filter(Boolean);
@@ -52,13 +52,14 @@ function exBlock(ex){const names=exNames(ex),n=names.length;
     <div class="jy-sws">${sw('prism','Prism tiles','A prism tile stands for any colour.',!!ex.prism)}${sw('odd','Odd kilns','Two kilns: one keeps, one shares.',ex.kilns==='odd')}${sw('gold','Gold kilns','Kilns that pull and add tiles.',ex.kilns==='gold')}${sw('mix','Mixed kiln','One tile of each colour.',ex.kilns==='mix')}${sw('big','Big kiln','Six tiles, and it opens last.',ex.kilns==='big')}</div>
     <p class="jy-exn">One special kiln set at a time.</p></section>`}
 function quickHtml(){const o=UI.setup,RO=sgRoster(),cur=o.rival||'tamsin',s=J.styles[cast(cur).style],R=st.rec,seg=(n,v,c)=>`<div class="qrow"${c||''}><span>${n}</span><div class="seg">${v.map(([a,t,on])=>`<button type="button" class="${on?'on':''}" ${a}>${t}</button>`).join('')}</div></div>`;
-  return `<div class="mbox start jy-quick"><div class="jy-hd"><h2>Quick game</h2><button type="button" class="jy-back" data-jy="title">Back</button></div>
+  return `<div class="mbox start jy-quick"><div class="jy-hd"><h2>Your game</h2><button type="button" class="jy-back" data-jy="title">Back</button></div>
    <div class="sg-rivals" role="radiogroup" aria-label="Rival">${RO.map(r=>`<button type="button" class="sg-rv${r.id===cur?' on':''}" data-rival="${r.id}" role="radio" aria-checked="${r.id===cur}" aria-label="${r.nm}"><img src="media/${r.pic}" alt=""></button>`).join('')}</div>
    <div class="jy-st">${face(cur,'l')}<div><b>${fn(cur)}: ${s.name.toLowerCase()}</b><p>${s.does}</p><p class="b">To win: ${s.beat.charAt(0).toLowerCase()+s.beat.slice(1)}</p><small>${rec(cur)}</small></div></div>
    ${seg('Players',[2,3,4].map(n=>[`data-np="${n}"`,n,o.np===n]))}${seg('Strength',['easy','normal','hard'].map(l=>[`data-alv="${l}"`,l==='normal'?'medium':l,(o.lv[1]||'easy')===l]))}
        ${seg('Wall',(w=>[['painted','Painted'],['unmarked','Unmarked'],['x2','Glass ×2'],['bonus','Glass bonus']].map(([k,t])=>[`data-jy="wall:${k}"`,t,w===k]))(o.ex.glass||(o.ex.gray?'unmarked':'painted')),' data-wall')}
    ${exBlock(o.ex)}
    <div class="jy-go2"><button type="button" class="jy-b go" data-ui="start">Play</button>${jbtn('sur','Surprise me')}</div>
+   ${UI.setup.seats.slice(0,o.np).filter(s=>s==='human').length===1?`<button type="button" class="jy-b jy-sg" data-jy="ords"><b>With a secret goal</b><span>Our own idea, not from the box: everybody gets an extra goal.</span></button>`:''}
    ${R.best?`<p class="jy-rec">Your records: best score ${R.best}, biggest win ${R.margin}, best tile +${R.big}${R.clean!=null?`, cleanest win ${R.clean} broken`:''}.</p>`:''}
       <details class="more"><summary>More options</summary>${looks()}
    <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seat" style="--pc:${PCOL[i]}"><i></i><b>${PNAMES[i]}</b><button class="btn sm" data-seat="${i}">${o.seats[i]==='human'?IC('person')+' you / a friend':IC('cpu')+' computer'}</button></div>`).join('')}</div>
@@ -126,11 +127,11 @@ function act(a){const [k,v]=a.split(':'),i=+v;if(k!=='tool')sfx('click');
     else if(k==='wall'){delete e.glass;e.gray=v==='unmarked';if(v==='x2'||v==='bonus'){e.glass=v;e.gray=true}}
     else if(v==='prism')e.prism=!e.prism;
     else if(e.kilns===v)delete e.kilns;else e.kilns=v;   // one special kiln at a time: tapping the on one turns it off
-    saveExtras();const q=()=>$('.jy-quick'),y=q()?q().scrollTop:0;render();if(q())q().scrollTop=y;return}if(k==='sur')return mixUp();if(k==='surgo')return surGo();
+    saveExtras();const q=()=>$('.jy-quick'),y=q()?q().scrollTop:0;render();if(q())q().scrollTop=y;return}if(k==='ords')return orders();if(k==='sur')return mixUp();if(k==='surgo')return surGo();
   if(k==='ord'){const o=UI.ord,L=[pay(o.mine[i])].concat(o.riv.map(pay));return o.stop!=null?go2(o.stop,L):begin(L)}
   if(k==='shut'){if($('#jy .jy-over')){shut();return $('#jy .jy-map')?map():null}return act('title')}
   if(k==='card')return card(i);if(k==='tale')return SGTALE.again(i,st.done[i],st.end);if(k==='play')return play(i);if(k==='market')return market();
-  if(k==='lvl'){st.lvl=i;keep();$('#jy .jy-p2').innerHTML=panel();return}if(k==='told'){st.told=1;delete st.conv;keep();return map()}if(k==='told3'){st.told=3;keep();return map()}
+  if(k==='lvl'){st.lvl=i;keep();$('#jy .jy-p2').innerHTML=panel();return}if(k==='told'){st.told=1;delete st.conv;keep();map();return C.next(st)===0?card(0):undefined}if(k==='told3'){st.told=3;keep();return map()}
   if(k==='buy'){if(C.buy(st,v)){C.wear(st,v);sfx('place')}else sfx('bad');keep();dress();return re(market)}if(k==='back'){C.refund(st,v);keep();dress();return re(market)}
   if(k==='use'){const c=$('#jy .jy-card.mk');if(!v)st.tool=null;else if(c||st.tool!==v)C.wear(st,v);keep();dress();if(c)return re(market);const m=$('#jy .jy-card footer [data-jy^="play"]');return re(()=>card(+m.dataset.jy.split(':')[1]))}
   if(k==='tool')return toolBtn();if(k==='same'){const g=G,p=g.pl[0];return start(g.cfg.o,g.cfg.meta,g.seed,{score:p.score,won:g.over.win.includes(0)})}
