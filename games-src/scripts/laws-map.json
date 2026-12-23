@@ -36,10 +36,10 @@
   "line": "#t2bt .bline,#t2say",
   "lit": ".tgt,.can",
   "can": "#t2tray .t2d[data-i]:not(.used),.trf",
-  "go": "#twActs .twr,#dkPop button,#t2bt .bbt,#t2bag,#t2roll,#t2cup",
+  "go": "#dkWhere button,#twActs .twr,#dkPop button,#t2bt .bbt,#t2bag,#t2roll,#t2cup",
   "pri": ".phdo,.gold,.pri",
-  "pop": "#t2zoom",
-  "skip": "^(menu|hint|rules|the war|set it aside)",
+  "pop": "#t2zoom,body.slipat #twActs",
+  "skip": "^(menu|hint|rules|the war|set it aside|change$)",
   "mine": "G&&T2.myTurn()&&!T2.auto()&&!DIR.busy()||DIR.waiting&&!DIR.auto(DIR.waiting)",
   "move": "[G.turn,(G.log||[]).length]",
   "over": "!!G.win",
@@ -422,7 +422,7 @@
   }
  },
  "thornbound": {
-  "play": "Play: the full game against one computer player, as offered (every switch off)",
+  "play": "Play: the full game against one computer player, as offered (every extra on)",
   "start": [
    "[data-a=play]",
    "[data-a=np][data-v=\"2\"]",

@@ -3339,7 +3339,8 @@ function baseDist(a,Ba,b,Bb){const A=corners(a,Ba),Bq=corners(b,Bb);if(polyOverl
 const rangeOf=d=>d<=RANGE?1:d<=2*RANGE?2:d<=3*RANGE?3:Math.ceil(d/RANGE);
 function offBoard(p,B){return corners(p,B).some(c=>c.x<0||c.y<0||c.x>MATX||c.y>MAT)}
 // ---- obstacles: convex-ish rock polygons ----
-function rockPoly(o){const out=[];for(let i=0;i<o.n;i++){const a=o.rot+i/o.n*2*Math.PI;out.push(V(o.x+Math.cos(a)*o.r*o.k[i],o.y+Math.sin(a)*o.r*o.k[i]))}return out}
+const rockName=o=>o.wreck?'wreck':o.deb?'debris cloud':'asteroid',aRock=o=>o.wreck?'the wreck':o.deb?'a debris cloud':'an asteroid';
+function rockPoly(o){if(o.wreck)return wreckPoly(o);const out=[];for(let i=0;i<o.n;i++){const a=o.rot+i/o.n*2*Math.PI;out.push(V(o.x+Math.cos(a)*o.r*o.k[i],o.y+Math.sin(a)*o.r*o.k[i]))}return out}
 
 </script>
 <script>
@@ -4365,7 +4366,7 @@ function dragOptions(t){const out=[],b=B(t),free=p=>!offBoard(p,b)&&!alive().som
   put('a','Pull it ahead',finalPose(t,b,{s:1,t:'S',d:0}));for(const d of [-1,1])for(const sh of [0,10,-10])put(['s',d,sh].join('_'),`Drag it ${d<0?'left':'right'}${sh?sh>0?', nose ahead':', nose behind':''}`,rollPose(t,b,d,sh));return out}
 function giveTractor(t,k,by){t.tractor=(t.tractor||0)+1;mark('tractor');lg(t.side,`${sname(t)} gets a tractor token: 1 agility less until the End phase.`);fx('token',{id:t.id,k2:'evade'});if(t.base==='L'||once(t,'drag')||t.token)return k();setOnce(t,'drag');const o=dragOptions(t),opp=by!=null?by:1-t.side;if(!o.length)return k();
   const go=x=>{if(!x)return k();mark('drag');const from={x:t.x,y:t.y,h:t.h};Object.assign(t,{x:x.p.x,y:x.p.y});lg(opp,`${sname(t)} is dragged out of line.`);fx('move',{id:t.id,path:[from,{x:t.x,y:t.y,h:t.h}],dur:ANIM?420:0});
-    const R=G.rocks.find(r=>polyOverlap(corners(t,B(t)),rockPoly(r)));if(!R||pilotHas(t,'mirel')||t.flags.sweep)return k();const f=ATK_FACES[rnd(8)];lg(t.side,`${sname(t)} is pulled onto ${R.deb?'debris':'an asteroid'}: rolls ${f}.`);if(R.deb){addStress(t);return f==='crit'?dealDamage(t,0,1,null,k):k()}t.flags.noAtk=true;f==='hit'||f==='crit'?dealDamage(t,f==='hit'?1:0,f==='crit'?1:0,null,k):k()};
+    const R=G.rocks.find(r=>polyOverlap(corners(t,B(t)),rockPoly(r)));if(!R||pilotHas(t,'mirel')||t.flags.sweep)return k();const f=ATK_FACES[rnd(8)];lg(t.side,`${sname(t)} is pulled onto ${R.deb?'debris':aRock(R)}: rolls ${f}.`);if(R.deb){addStress(t);return f==='crit'?dealDamage(t,0,1,null,k):k()}t.flags.noAtk=true;f==='hit'||f==='crit'?dealDamage(t,f==='hit'?1:0,f==='crit'?1:0,null,k):k()};
   if(isHuman(opp))return ask(opp,'drag','Tractor token',`Drag ${t.name} along a straight 1?`,o.concat([{k:'-',l:'Leave it there'}]),a=>go(o.find(x=>x.k===a)));
   const v=x=>(x.l.includes('obstacle')?2.5:0)+enemiesOf(t).reduce((n,e)=>n+threatTo(e,e,t,x.p)-threatTo(t,x.p,e,e),0),b=o.map(x=>[v(x),x]).sort((a,c)=>c[0]-a[0])[0];go(b[0]>v({l:'',p:t})+.2?b[1]:null)}
 HITFX.tractor=(s,d,A,r,k)=>giveTractor(d,k);
@@ -4565,7 +4566,7 @@ const setArc=(s,q)=>{s.arc='M'+q;mark('turnarc');lg(s.side,`${sname(s)} turns it
 // the quarter with the most to shoot at; the front quarter is covered anyway
 const bestArc=s=>[1,2,3,0].map(q=>[enemiesOf(s).reduce((t,e)=>t+(x=>x&&rangeOf(x.d)<=3?4-rangeOf(x.d):0)(arcReach(s,B(s),e,B(e),'Q'+q)),q===2?.1:0)-(q?0:1),q]).sort((a,b)=>b[0]-a[0])[0][1];
 on('acts',(s,o)=>{if(hasM(s)&&onBar(s,'RA')&&!(s.doneR||[]).includes('RA')&&!crit(s,'noact')){const opts=turnOpts(s),b=bestArc(s),i=opts.findIndex(x=>x.q===b);o.push({a:'RA',l:'Turn arc',d:'Point the turning arc to another side.',opts,ai:!isHuman(s.side)&&i>=0&&!shotsNow(s).length&&enemiesOf(s).some(e=>(x=>x&&rangeOf(x.d)<=3)(arcReach(s,B(s),e,B(e),'Q'+b)))?i:null})}
-  if(up(s,'u_seismic')){const l=G.rocks.filter(r=>inArc(s,r,'F',B(s))&&polyPointDist(r,corners(s,B(s)))-r.r<=2*RANGE);if(l.length)o.push({a:'QT',l:'Quake Torpedo',d:UPGRADES.u_seismic.t,opts:l.map((r,i)=>({r:G.rocks.indexOf(r),l:`Blow up ${r.cargo?'cargo':r.deb?'debris':'asteroid'} ${i+1}`,p:{x:r.x,y:r.y,h:0}})),ai:(j=>!isHuman(s.side)&&j>=0?j:null)(l.findIndex(r=>nearRock(r).reduce((t,x)=>t+(x.side===s.side?-1:1),0)>0))})}
+  if(up(s,'u_seismic')){const l=G.rocks.filter(r=>inArc(s,r,'F',B(s))&&rockGap(r,corners(s,B(s)))<=2*RANGE);if(l.length)o.push({a:'QT',l:'Quake Torpedo',d:UPGRADES.u_seismic.t,opts:l.map((r,i)=>({r:G.rocks.indexOf(r),l:`Blow up ${r.cargo?'cargo':r.deb?'debris':rockName(r)} ${i+1}`,p:{x:r.x,y:r.y,h:0}})),ai:(j=>!isHuman(s.side)&&j>=0?j:null)(l.findIndex(r=>nearRock(r).reduce((t,x)=>t+(x.side===s.side?-1:1),0)>0))})}
   if(up(s,'u_chute')&&!s.flags.bombed)o.push({a:'CC',l:'Drop cargo',d:UPGRADES.u_chute.t,ai:!isHuman(s.side)&&!shotsNow(s).length&&enemiesOf(s).some(e=>inRear(s,e)&&within(e,s,3))});
   if(up(s,'u_slicer')){const t=enemiesOf(s).filter(e=>e.stress>0&&!e.token&&within(e,s,2));if(t.length)o.push({a:'SX',l:'Back-Alley Slicer',d:UPGRADES.u_slicer.t,targets:t.map(e=>e.id),ai:!isHuman(s.side)&&(!shotsNow(s).length||remaining(t[0])<=1)?t[0].id:null})}});
 ACTS.RA=(s,i,rec,k)=>{const o=turnOpts(s)[i];if(!o)return false;rec();setArc(s,o.q);k();return true};
@@ -4573,12 +4574,12 @@ on('deployed',(s,k)=>{if(!hasM(s))return k();if(isHuman(s.side))return ask(s.sid
 on('endPhase',(s,k)=>{if(!hasM(s)||!up(s,'m_gyro')||!s.rev||s.rev.s<3)return k();if(isHuman(s.side))return ask(s.side,'gyro','Gyro Mount','Turn the arc?',turnOpts(s).map(o=>({k:''+o.q,l:o.l,p:o.p,b:40})).concat([{k:'-',l:'Leave it'}]),a=>{if(a!=='-'){setArc(s,+a);mark('gyro')}k()});const q=bestArc(s);if(q!==+s.arc[1]){setArc(s,q);mark('gyro')}k()});
 // ---- obstacles that come and go ----
 const nearRock=r=>alive().filter(o=>{const R=rockPoly(r),P=corners(o,B(o));return Math.min(...P.map(p=>polyPointDist(p,R)),...R.map(p=>polyPointDist(p,P)))<=RANGE});
-ACTS.QT=(s,i,rec,k)=>{const l=G.rocks.filter(r=>inArc(s,r,'F',B(s))&&polyPointDist(r,corners(s,B(s)))-r.r<=2*RANGE),r=l[i];if(!r)return false;rec();useUp(s,'u_seismic');mark('seismic');const hit=nearRock(r);G.rocks=G.rocks.filter(x=>x!==r);lg(s.side,`${sname(s)} blows up ${r.deb?'the debris':'an asteroid'}.`);fx('blast',{x:r.x,y:r.y});
+ACTS.QT=(s,i,rec,k)=>{const l=G.rocks.filter(r=>inArc(s,r,'F',B(s))&&rockGap(r,corners(s,B(s)))<=2*RANGE),r=l[i];if(!r)return false;rec();useUp(s,'u_seismic');mark('seismic');const hit=nearRock(r);G.rocks=G.rocks.filter(x=>x!==r);lg(s.side,`${sname(s)} blows up ${r.deb?'the debris':aRock(r)}.`);fx('blast',{x:r.x,y:r.y});
   seqEach(hit,(o,nx)=>{const f=ATK_FACES[rnd(8)];lg(o.side,`${sname(o)} is near the blast: rolls ${f}.`);f==='hit'||f==='crit'?dealDamage(o,f==='hit'?1:0,f==='crit'?1:0,s,nx):nx()},k);return true};
 ACTS.CC=(s,x,rec,k)=>{rec();useUp(s,'u_chute');s.flags.bombed=true;mark('chute');const p=sub(s,mul(fwd(s.h),B(s)/2+GEO.straight/2+8)),r=Object.assign({r:14,n:6,rot:s.h,k:[1,1,1,1,1,1]},{x:p.x,y:p.y,deb:1,cargo:1});G.rocks.push(r);lg(s.side,`${sname(s)} drops a load of cargo.`);k();return true};
 ACTS.SX=(s,id,rec,k)=>{const t=ship(id);if(!t||!t.stress)return false;rec();mark('slicer');const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)}'s slicer works on ${sname(t)}: ${f}.`);if(f!=='hit'&&f!=='crit'){k();return true}t.stress--;dealOne(t,false,s,true,{},()=>{fx('hull',{id:t.id,n:1});destroyCheck(t,s);k()});return true};
 on('rockOK',s=>up(s,'u_collide'));
-on('acted',(s,a,was,k)=>{if((a!=='BO'&&a!=='BR')||!up(s,'u_collide')||!s.alive)return k();const r=G.rocks.find(r=>polyOverlap(corners(s,B(s)),rockPoly(r)));if(!r||s.flags.sweep||pilotHas(s,'mirel'))return k();mark('collide');const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} slides over ${r.deb?'debris':'an asteroid'}: rolls ${f}, crits do not count.`);if(r.deb)addStress(s);else s.flags.noAtk=true;f==='hit'&&!r.deb?dealDamage(s,1,0,null,k):k()});
+on('acted',(s,a,was,k)=>{if((a!=='BO'&&a!=='BR')||!up(s,'u_collide')||!s.alive)return k();const r=G.rocks.find(r=>polyOverlap(corners(s,B(s)),rockPoly(r)));if(!r||s.flags.sweep||pilotHas(s,'mirel'))return k();mark('collide');const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} slides over ${r.deb?'debris':aRock(r)}: rolls ${f}, crits do not count.`);if(r.deb)addStress(s);else s.flags.noAtk=true;f==='hit'&&!r.deb?dealDamage(s,1,0,null,k):k()});
 on('rockDie',(f,s)=>f==='crit'&&up(s,'u_collide')?'blank':f);
 // ---- pilots ----
 on('lender',(o,s,d)=>o||friendsOf(s).find(f=>pilotHas(f,'lirae')&&lockOn(f,d)&&within(f,s,2))||null);
@@ -5240,6 +5241,23 @@ BOXPAGES.push((mv,pic,H)=>[{id:'x5',title:'Expansion: Supply line',size:[112,56]
 
 </script>
 <script>
+// ---------- one dead huge ship among the rocks: the optional rule of the box x5, one big obstacle instead of 3 of the 6 asteroids (normal battles only) ----------
+// a wreck lies in G.rocks like an asteroid, {wreck:1,x,y,rot,r}: r = half its diagonal, its outline is wreckPoly. It is never debris and rolls the asteroid die once
+EXPS.push({k:'wreck',n:'Drifting wreck',d:'One huge dead ship drifts among the rocks instead of 3 asteroids.'});
+const WRECK={w:40,l:(80+HGAP)/2},wreckShape=()=>({wreck:1,x:0,y:0,r:Math.hypot(WRECK.w,WRECK.l),rot:rnd(628)/100,n:0,k:[]});
+// corners and points between them, so that distances measured from outline points hold along the whole side
+const wreckPoly=o=>{const f=fwd(o.rot),l=leftOf(o.rot),{w,l:L}=WRECK;return [[L,w],[L,0],[L,-w],[L/2,-w],[0,-w],[-L/2,-w],[-L,-w],[-L,0],[-L,w],[-L/2,w],[0,w],[L/2,w]].map(([a,b])=>add(o,add(mul(f,a),mul(l,b))))};
+// distance from a ship's base to an obstacle, as the bomb cards measure it
+const rockGap=(r,P)=>r.wreck?Math.min(...rockPoly(r).map(p=>polyPointDist(p,P)),...P.map(p=>polyPointDist(p,rockPoly(r)))):polyPointDist(r,P)-r.r;
+// the hull of the huge transport, burnt out: two sections, one grey, flat like the rocks so that it never hides a ship
+function wreckMesh(o){const g=new THREE.Group(),inn=new THREE.Group(),dark=new THREE.MeshStandardMaterial({color:0x4d4a52,roughness:.85,metalness:.35}),hot=new THREE.MeshStandardMaterial({color:0x7a5a4a,roughness:.95,metalness:.1});
+  [['oxen',1],['oxen_a',-1]].forEach(([k,d],i)=>{let m;try{m=MODELS[k](FACCOL[0])}catch(e){m=new THREE.Mesh(new THREE.BoxGeometry(6,1,4),dark)}let n=0;m.traverse(x=>{if(x.isMesh){x.material=n++%4===3?hot:dark;x.castShadow=x.receiveShadow=true}else if(x.isLight||x.isSprite||x.isPoints)x.visible=false});
+    const b=new THREE.Box3().setFromObject(m),z=b.getSize(new THREE.Vector3());m.scale.set(m.scale.x*S3(WRECK.l)*.98/z.x,m.scale.y*1.5/z.y,m.scale.z*S3(2*WRECK.w)*.96/z.z);const c=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.set(d*S3(WRECK.l)/2-c.x,-c.y,-c.z);const t=new THREE.Group();t.add(m);t.rotation.y=i?.05:-.03;inn.add(t)});
+  inn.rotation.y=o.rot;g.add(inn);g.position.copy(W(o.x,o.y,1));return g}
+BOXPAGES.push(mv=>[{id:'wreck',title:'Drifting wreck',on:()=>!!(G&&!UI.info?G.ex:UI.ex).wreck,blocks:[['line','One dead huge ship and 3 asteroids drift between you, not 6 asteroids. It is placed first.'],['line','It counts as one asteroid: hit it and you roll 1 attack die and lose your action.'],['line','Sit on it and you cannot attack. A shot past it gives the defender 1 more die.']]}]);
+
+</script>
+<script>
 // ---------- x6: Old hands. Crew cards for every Compact ship; the huge Longbow frigate is in huge-cards.js ----------
 EXPS.push({k:'x6',n:'Old hands',d:'The huge Longbow frigate for the epic battle, and four famous crew members for Compact ships.'});
 addBox('x6',{},{
@@ -5709,7 +5727,7 @@ function placeWhy(q,x,y,h){const F=q&&q.free;if(!F||![x,y,h].every(Number.isFini
   const over=z=>F.b>60&&(z[1]<1||z[3]>MAT-1)&&inZ([0,0,MATX,MAT])&&P.some(c=>z[1]<1?c.y<3:c.y>MAT-3);// a turned large base may stick out of the band when it stands right at its own edge
   if(!F.zones.some(z=>inZ(z)||over(z))&&!((free||by)&&inZ([0,0,MATX,MAT])))return F.roam?'Too close to an enemy':'Outside your start zone';
   if(alive().some(o=>o.id!==F.id&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';
-  return G.rocks.some(o=>polyOverlap(P,rockPoly(o)))?'On top of an asteroid':''}
+  const on=G.rocks.find(o=>polyOverlap(P,rockPoly(o)));return on?'On top of '+(on.wreck?'the wreck':'an asteroid'):''}
 function askShip(side,key,title,text,ids,none,fn){const opts=ids.map(id=>({k:id,l:ship(id).name,p:{x:ship(id).x,y:ship(id).y,h:ship(id).h},b:B(ship(id))}));if(none)opts.push({k:'-',l:none});return ask(side,key,title,text,opts,a=>fn(a==='-'?null:ship(a)))}
 function seqEach(list,f,k){let i=0;const nx=()=>{if(G.winner)return;if(i>=list.length)return k();f(list[i++],nx)};nx()}
 // ---- setup [27]: initiative, alternating asteroid placement, deployment in pilot-skill order ----
@@ -5753,10 +5771,10 @@ function rockWhy(o){const P=rockPoly(o);if(P.some(p=>Math.min(p.x,p.y,MATX-p.x,M
   return G.rocks.some(q=>{const Q=rockPoly(q);let d=1e9;for(const p of P)d=Math.min(d,polyPointDist(p,Q));for(const p of Q)d=Math.min(d,polyPointDist(p,P));return d<=RANGE})?'Too close to another rock':''}// and beyond range 1 of each other [tournament rule]
 function rockSpots(o,side){const out=[];const lo=2*RANGE+o.r+2,hi=MAT-lo;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const x=lo+(hi-lo)*i/4,y=lo+(hi-lo)*(side===0?j:4-j)/4;
     if(rockLegal(Object.assign({},o,{x,y})))out.push({k:'r'+i+j,l:`${'ABCDE'[side===0?i:4-i]}${j+1}`,p:{x,y,h:o.rot},b:o.r*2})}return out}
-function placeRocks(k){if(G.epic)return epicRocks(k);const n=G.ex.noRocks?0:6;const shapes=[];for(let i=0;i<n;i++)shapes.push(rockShape());let i=0;
+function placeRocks(k){if(G.epic)return epicRocks(k);const w=!!G.ex.wreck,n=G.ex.noRocks?0:w?4:6;const shapes=[];for(let i=0;i<n;i++)shapes.push(w&&!i?wreckShape():rockShape());let i=0;
   const aiPlace=o=>{for(let t=0;t<4000;t++){o.x=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);o.y=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);if(rockLegal(o)&&!(G.close&&t<3600&&nearStart(o))){G.rocks.push(o);return}}};
   const next=()=>{if(i>=n)return k();const o=shapes[i],pl=(G.init+i)%2;if(G.ex.x13&&i%2)o.deb=1;/* with the second core box every other obstacle is a debris cloud */i++;// players alternate, the initiative player first
-    if(isHuman(pl)){const sp=rockSpots(o,pl);if(sp.length)return askPlace(pl,'rock',`Place ${o.deb?'debris cloud':'asteroid'} ${i} of ${n}`,'Anywhere beyond range 2 of every edge and beyond range 1 of the other asteroids, turned any way.',{kind:'rock',rock:o,b:o.r*2},sp,null,p=>{o.x=p.x;o.y=p.y;o.rot=p.h;G.rocks.push(o);lg(pl,`${sideName(pl)} places ${o.deb?'a debris cloud':'an asteroid'}.`);next()})}
+    if(isHuman(pl)){const sp=rockSpots(o,pl);if(sp.length)return askPlace(pl,'rock',o.wreck?`Place the wreck, 1 of ${n}`:`Place ${rockName(o)} ${i} of ${n}`,'Anywhere beyond range 2 of every edge and beyond range 1 of the other asteroids, turned any way.',{kind:'rock',rock:o,b:o.r*2},sp,null,p=>{o.x=p.x;o.y=p.y;o.rot=p.h;G.rocks.push(o);lg(pl,`${sideName(pl)} places ${aRock(o)}.`);next()})}
     aiPlace(o);next()};
   next()}
 // first game: no computer-placed rock right in front of a ship's start
@@ -5831,7 +5849,7 @@ function executeMove(s,m,done){const b=B(s),p0={x:s.x,y:s.y,h:s.h},L=m.s===0?0:t
   const jolt=()=>{if(((bumpedInto||touched.length||s.flags.deb)&&crit(s,'stunned')||(bumpedInto||lies)&&crit(s,'stunned2'))&&s.alive){lg(s.side,`${sname(s)}'s concussed pilot takes 1 damage from the jolt.`);return dealDamage(s,1,0,null,after)}after()};
   const after=()=>s.alive?exAfterMove(s,m,bumpedInto,tp,done):done();
   const rock=i=>{if(i>=touched.length||!s.alive)return jolt();const x=touched[i];s.rockHit=true;if(x.on)s.flags.noAtk=true;const f=hkFold('rockDie',ATK_FACES[rnd(8)],s);
-    lg(s.side,`${sname(s)} ${x.on?'lands on':'flies through'} an asteroid: rolls ${f}.`);fx('rock',{id:s.id,f});
+    lg(s.side,`${sname(s)} ${x.on?'lands on':'flies through'} ${aRock(x.o)}: rolls ${f}.`);fx('rock',{id:s.id,f});
     if(f==='hit'||f==='crit')return dealDamage(s,f==='hit'?1:0,f==='crit'?1:0,null,()=>rock(i+1));rock(i+1)};
   rock(0)}
 function afterMove(s,m){if(!s.alive){endActivation(s);return}
@@ -6911,7 +6929,7 @@ function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine
 // ---- sync the scene with G ----
 function sync3D(){if(!V3.on||!G)return;matFit();if(PH)PH.wake();
   const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
-    G.rocks.forEach((o,i)=>{const m=o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
+    G.rocks.forEach((o,i)=>{const m=o.wreck?wreckMesh(o):o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
   for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
@@ -8542,7 +8560,7 @@ function radioFor(side,t){let m;
   if(m=t.match(/^(.+) bumps into /)){say(byName(m[1],side),CHAT.bump);return}
   if(m=t.match(/^(.+) suffers a critical hit: ([^.]+)\./)){say(byName(m[1],side),CHAT.crit,{c:m[2]});return}
   if(m=t.match(/^(.+) evades every shot/)){say(byName(m[1],side),CHAT.miss);return}
-  if(m=t.match(/^(.+) (flies through|lands on) an asteroid/)){say(byName(m[1],side),CHAT.rock);return}
+  if(m=t.match(/^(.+) (flies through|lands on) (?:an asteroid|the wreck)/)){say(byName(m[1],side),CHAT.rock);return}
   if(m=t.match(/^(.+) flies a red maneuver/)){if(Math.random()<.4)say(byName(m[1],side),CHAT.stress);return}
   if(/^Round \d+:/.test(t)&&G.round>=2){const al=alive();if(al.length){const s=al[Math.floor(Math.random()*al.length)];say(s,CHAT.round[G.fac[s.side]]||CHAT.round[0])}}}
 // ---- attack result cards: snapshot the defender when the defense is final, compare when the attack is over ----
@@ -8617,7 +8635,7 @@ function recapItems(R){const me=soloSide()>=0?soloSide():planSide();const ev=UI.
     else if((m=t.match(/^(.+) is stressed and can't take an action/))&&e.s===me)out.push(`😵 You (${esc(m[1])}) were stressed from a red move, so no action. Fly a green move to clear it.`);
     else if((m=t.match(/^(.+) flies a red maneuver and takes a stress/))&&e.s===me)out.push(`❗ ${esc(m[1])} flew a red move and took stress: no action this turn, and no red moves until a green one clears it.`);
     else if((m=t.match(/^(.+) flies a green maneuver and clears/))&&e.s===me)out.push(`✅ ${esc(m[1])} cleared its stress with a green move.`);
-    else if(m=t.match(/^(.+) (flies through|lands on) an asteroid/))out.push(`🪨 ${esc(m[1])} ${m[2]==='lands on'?'landed on':'flew through'} an asteroid: a damage roll and no action${m[2]==='lands on'?', and no shooting this round':''}.`);
+    else if(m=t.match(/^(.+) (flies through|lands on) (an asteroid|the wreck)/))out.push(`🪨 ${esc(m[1])} ${m[2]==='lands on'?'landed on':'flew through'} ${m[3]}: a damage roll and no action${m[2]==='lands on'?', and no shooting this round':''}.`);
     else if(m=t.match(/^(.+) is stressed and can't fly the red/))out.push(`🔁 ${esc(m[1])} revealed a red move while stressed, so the other side picked a white one for it.`);
     else if(m=t.match(/^(.+) flies off the battlefield/))out.push(`🚫 ${esc(m[1])} flew off the battlefield and was destroyed.`)}
   const res=UI.results.filter(r=>r.r===R).reverse();res.forEach(r=>out.push('🎯 '+resultHTML(r,true)));
@@ -8737,22 +8755,23 @@ const _lgF=lg;lg=function(side,t){_lgF(side,t);try{if(G)flowLog(side,t)}catch(e)
 function flowLog(side,t){let m;const by=n=>byName(n,side);
   if(m=t.match(/^(.+) bumps into (.+) and skips its action\./)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'bump',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} bumped into ${esc(m[2])}: action lost.</b> Why: its move ended on top of ${esc(m[2])}, so it stopped short and skips its action. Ships that touch can't shoot each other this round.`,tip:'Next time pick a shorter, longer or sideways move so the bases do not overlap.'});return}
   if(m=t.match(/^(.+) is stressed and can't take an action/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'stressed',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} is stressed: action lost.</b> Why: a ship with a stress token (from a red move) can't take actions.`,tip:'Fly a green move (straight or gentle bank) to clear the stress.'});return}
-  if(m=t.match(/^(.+) (flies through|lands on) an asteroid: rolls (\w+)/)){const s=by(m[1]);if(!s)return;const on=m[2]==='lands on',f=m[3];
-    addNote({id:s.id,kind:'rock',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} ${on?'landed on':'flew through'} an asteroid: action lost.</b> It rolled a damage die: <b>${f}</b> (${f==='hit'?'1 damage':f==='crit'?'1 damage and a damage card':'no damage'})${on?'. A ship sitting on an asteroid can\'t shoot this round':''}.`,tip:'Check the ghost before you lock. Touching a rock costs your action.'});return}
+  if(m=t.match(/^(.+) (flies through|lands on) (an asteroid|the wreck): rolls (\w+)/)){const s=by(m[1]);if(!s)return;const on=m[2]==='lands on',f=m[4],rk=m[3];
+    addNote({id:s.id,kind:'rock',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} ${on?'landed on':'flew through'} ${rk}: action lost.</b> It rolled a damage die: <b>${f}</b> (${f==='hit'?'1 damage':f==='crit'?'1 damage and a damage card':'no damage'})${on?'. A ship sitting on '+rk+' can\'t shoot this round':''}.`,tip:'Check the ghost before you lock. Touching a rock costs your action.'});return}
   if(m=t.match(/^(.+) flies a red maneuver and takes a stress/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'red',t:`${nm(s)}${youTag(s)} flew a red move and got a <b>stress token</b>: no action while stressed, and no red moves until a green move clears it.`});return}
   if(m=t.match(/^(.+) flies a green maneuver and clears/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'green',t:`${nm(s)}${youTag(s)} flew a green move and cleared a stress token.`});return}
   if(m=t.match(/^(.+) is stressed and can't fly the red (.+?); (.+) picks (.+) instead/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'forced',hold:true,t:`<b>${nm(s)}${youTag(s)} was stressed and could not fly its red ${esc(m[2])}.</b> The other side picked ${esc(m[4])} for it instead. Stressed ships can't fly red moves.`});return}
   if(m=t.match(/^(.+) flies off the battlefield/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'off',hold:true,t:`<b>${nm(s)}${youTag(s)} flew off the battlefield and is lost.</b> A move that ends outside the mat destroys the ship.`});return}
   if(m=t.match(/^(.+) is ionised and drifts/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'ion',lost:true,t:`${nm(s)}${youTag(s)} was ionised: it drifted straight 1 instead of its dial and gets no action.`});return}}
 // why a ship has no legal target (read-only, the same checks weaponsFor makes)
-function whyNot(s,e){if(s.cloak)return 'it is cloaked, so it can\'t attack until it decloaks';if(s.flags.rest)return 'it attacked late last round, so it can\'t attack this round';if(s.flags.noAtk)return 'it is sitting on an asteroid, so it can\'t attack this round';
+const sitOn=s=>G.rocks.some(o=>o.wreck&&polyOverlap(corners(s,B(s)),rockPoly(o)))?'the wreck':'an asteroid';
+function whyNot(s,e){if(s.cloak)return 'it is cloaked, so it can\'t attack until it decloaks';if(s.flags.rest)return 'it attacked late last round, so it can\'t attack this round';if(s.flags.noAtk)return 'it is sitting on '+sitOn(s)+', so it can\'t attack this round';
   const dc=s.dmg.find(x=>x.up&&DAMAGE[x.c].k==='noatk');if(dc)return `its damage card ${esc(DAMAGE[dc.c].n)} stops it attacking`;
   if(G.touch.some(p=>(p[0]===s.id&&p[1]===e.id)||(p[1]===s.id&&p[0]===e.id))&&!exTouchOK(s,e))return `touching ${nm(s)} (ships in contact can't shoot each other)`;
   const r=arcReach(s,B(s),e,B(e),s.arc);if(!r){const rr=rangeOf(baseDist(s,B(s),e,B(e)));return rr<=3?`outside the firing arc (it is at range ${rr}, but not in front)`:'outside the firing arc and too far'}
   const rg=rangeOf(r.d);if(rg>3)return 'too far: range 4 or more (weapons reach range 1-3)';
   return 'protected: a guardian pilot next to it draws the fire'}
 function noShotText(s){const en=enemiesOf(s);const why=en.length?en.map(e=>`${nm(e)} is ${whyNot(s,e)}`).join('; '):'no enemies left';
-  return `<b>${nm(s)}${youTag(s)} can't shoot this round.</b> ${s.flags.noAtk?'It is sitting on an asteroid, so it can\'t attack.':why.charAt(0).toUpperCase()+why.slice(1)+'.'}`}
+  return `<b>${nm(s)}${youTag(s)} can't shoot this round.</b> ${s.flags.noAtk?'It is sitting on '+sitOn(s)+', so it can\'t attack.':why.charAt(0).toUpperCase()+why.slice(1)+'.'}`}
 // combat skips ships without a target without a word: note them (and pause in guided mode) before the skip happens
 const _nextAttacker=nextAttacker;nextAttacker=function(){let pause=false;
   try{if(G&&!G.winner&&G.order){for(let i=G.oi;i<G.order.length;i++){const s=ship(G.order[i]);if(!s)continue;const psNow=psOf(s);
@@ -8921,7 +8940,7 @@ const DEG=Math.PI/180;
 function placing(){return !!(G&&G.phase==='ask'&&G.q&&G.q.free&&humanTurn())}
 function placePoly(F,p){return F.kind==='rock'?rockPoly(Object.assign({},F.rock,{x:p.x,y:p.y,rot:p.h})):F.kind==='sat'?satPoly(p):corners(p,F.b)}
 function placeNow(){const q=G.q,k=q.kid+'|'+G.seed;if(!UI.pl||UI.pl.k!==k){const r=recOpt(q).o||q.opts[0],p=(r&&r.p)||{x:MATX/2,y:MAT/2,h:0};UI.pl={k,x:p.x,y:p.y,h:p.h}}return UI.pl}
-function placeWhat(q){return q.free.kind==='rock'?'the asteroid':q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
+function placeWhat(q){return q.free.kind==='rock'?'the '+rockName(q.free.rock):q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
 // kit = the board layer's own helpers (board.js)
 function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.pathW(pts.concat([pts[0]]),c);
   for(const z of F.zones||[])line([{x:z[0],y:z[1]},{x:z[2],y:z[1]},{x:z[2],y:z[3]},{x:z[0],y:z[3]}],'bfzone');
@@ -8944,7 +8963,7 @@ function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.
 // the real model stands where the piece will stand; ships still waiting to be placed stay off the mat
 function placeShow(F,P){if(typeof V3==='undefined'||!V3.on)return;
   if(F.kind==='ship'){const m=V3.ships[F.id];if(m){m.visible=true;m.position.copy(W(P.x,P.y));m.rotation.y=P.h}const l=V3.labels[F.id];if(l)l.style.display='none';return}
-  if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?rockMesh(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
+  if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?(F.rock.wreck?wreckMesh:rockMesh)(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
   V3.plM.position.copy(W(P.x,P.y,V3.plM.position.y));V3.plM.rotation.y=P.h-V3.plR}
 function placeTap(g){if(!placing()||!UI.pl||!UI.plDraw)return false;UI.pl.x=Math.max(0,Math.min(MATX,g.x));UI.pl.y=Math.max(0,Math.min(MAT,g.y));sfx('click');UI.plDraw();return true}
 function placeGo(){const P=UI.pl;if(!placing()||!P||placeWhy(G.q,P.x,P.y,P.h))return;sfx('token');uiAct({act:'place',x:P.x,y:P.y,h:P.h})}
@@ -9031,8 +9050,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 Object.assign(UI,{mode:'solo',fac:[0,1],lvl:'normal',size:'ready',draft:{},ex:{},hints:true,pass:null,dieFace:{}});
 UI.ex=allEx();// every finished wave is in; the first duel, the sorties and the lessons keep their own ships
 try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st){if(!(st.v>=3)){if(st.lvl==='easy')delete st.lvl;if(st.size==='core')delete st.size}// before v3 'easy' and 'core' were our defaults, not a choice
+  if(st.v===4&&st.ex&&EXPS.some(e=>st.ex[e.k]))st.ex.wreck=true;// v4 did not know the wreck yet: on once, then the player's choice
   Object.assign(UI,{lvl:st.lvl||'normal',size:st.size||'ready',fac:(st.fac||[0,1]).map(f=>FACTIONS[f]?f:0),ex:st.v>=4?st.ex||{}:Object.assign(UI.ex,(st.ex||{}).clockMin?{clockMin:st.ex.clockMin}:{})})}}catch(e){}
-function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:4,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
+function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:5,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
 // a side can be chosen when one of its pilots is in a box that is switched on; else both go back to the first two
 function sidesOn(){const on=FACTIONS.map((f,i)=>i).filter(i=>factionPilots(i,UI.ex).length);if(UI.fac.some(f=>!on.includes(f)))UI.fac=[0,1];return on}
 function announce(t){const el=$('live');if(el)el.textContent=t}
@@ -9127,7 +9147,7 @@ function sugTip(s,sug){const m=dialOf(s)[sug];const si=sugInfo(s,sug);let h=`<p 
   if(exColor(s,m).c==='r'){const alt=saferAlt(s);if(alt!=null&&alt!==sug)h+=` Safer: <b>${mText(dialOf(s)[alt])}</b> (${exColor(s,dialOf(s)[alt]).c==='g'?'green':'white'}).`}return h+'</p>'}
 function setupText(q){const r=recOpt(q);const rock=q.key==='rock';
   return `<div class="acts"><button class="btn primary big" data-a="autoplace">✨ Auto-place<small>Sensible spots for your ${rock?'rocks':'ships'}.</small></button></div>
-  ${rock&&G.rocks.length?`<p class="small">Both sides take turns placing 6 asteroids. ${G.rocks.length} ${G.rocks.length===1?'is':'are'} already down: the grey rocks.</p>`:''}${rock?'<p class="small">Flying through an asteroid hurts and skips your action. Shooting past one gives the defender +1 die.</p>':''}
+  ${rock&&G.rocks.length?`<p class="small">Both sides take turns placing ${G.ex.wreck?'the wreck and 3':'6'} asteroids. ${G.rocks.length} ${G.rocks.length===1?'is':'are'} already down: the grey rocks.</p>`:''}${rock?'<p class="small">Flying through an asteroid hurts and skips your action. Shooting past one gives the defender +1 die.</p>':''}
   <p class="small muted"><b>Or place ${rock?'it':'it'} yourself:</b> tap an outlined spot, or pick one below. ${rock?'Columns A-E run from your left. Rows 1-5 run from your edge.':'Spots 1-9 run along your edge, left to right.'} ★ <b>${esc(r.o.l)}</b> is suggested. Why: ${r.why}.</p>`}
 // long lists of short choices (asteroid spots A1…E5 and the like) become a compact grid; the spots are laid out like the mat
 function askButtons(q){const bf=typeof BF!=='undefined'&&BF.on;/* roll stops: a slider on the board, a few buttons in the old dock */q=Object.assign({},q,{opts:q.opts.filter(o=>o.sh==null||!bf&&o.sh%(o.b>60?10:5)===0)});const rk=(q.key==='rock'||q.key==='deploy')?recOpt(q).o.k:null;const pri=(o,i)=>rk?(o.k===rk?'primary rec':''):(q.opts.some(x=>x.pri)?o.pri:i===0)?'primary':'';const short=q.opts.length>6&&q.opts.every(o=>String(o.l).length<=14);
@@ -9240,7 +9260,7 @@ function renderDock(){const t=$('docktitle');if(!t)return;const pr=$('prompt');c
 if(PHONE.addEventListener)PHONE.addEventListener('change',()=>{render();if(V3.on)resize3D()});
 // ---- 2D fallback (no WebGL): a top-down SVG of the field ----
 function render2D(){const svg=$('map');if(!svg||!G)return;const F=typeof NET!=='undefined'&&NET.on&&NET.mySide===1,X=x=>F?MATX-x:x,Y=y=>F?y:MAT-y;/* online, side 1 sees the mat from its own edge */let h=`<rect width="${MATX}" height="${MAT}" fill="#0c0a22"/>`;
-  for(const o of G.rocks)h+=`<polygon points="${rockPoly(o).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="#6b5a55"/>`;
+  for(const o of G.rocks)h+=`<polygon points="${rockPoly(o).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="${o.wreck?'#4d4a52':'#6b5a55'}"${o.wreck?' stroke="#a9a4b4" stroke-width="3"':''}/>`;
   const sel=UI.sel&&ship(UI.sel);if(G.phase==='plan'&&sel&&myPlanShip(sel)){const di=UI.hoverDial!=null?UI.hoverDial:UI.draft[sel.id];if(di!=null){const m=dialOf(sel)[di];h+=`<polyline points="${tplPoints(sel,B(sel),m,4).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" stroke="${m.c==='r'?'#f55':m.c==='g'?'#5f8':'#fff'}" stroke-width="20" stroke-opacity=".4" fill="none"/>`;const fp=finalPose(sel,B(sel),m);h+=`<polygon points="${corners(fp,B(sel)).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="none" stroke="#fff" stroke-dasharray="4 3"/>`}}
   for(const s of G.ships){if(!s.alive)continue;const c=sideCol3(s.side).base;const P=corners(s,B(s));const f=add(s,mul(fwd(s.h),B(s)/2));
     h+=`<g data-ship="${s.id}" class="seat"><polygon points="${P.map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="#15122e" stroke="${c}" stroke-width="${G.cur===s.id?5:2.5}"/>${window.PHN&&PHN.on?`<circle cx="${X(s.x)}" cy="${Y(s.y)}" r="70" fill="rgba(0,0,0,0.01)"/>`:''}<line x1="${X(s.x)}" y1="${Y(s.y)}" x2="${X(f.x)}" y2="${Y(f.y)}" stroke="${c}" stroke-width="4"/><text x="${X(s.x)}" y="${Y(s.y)-B(s)/2-6}" text-anchor="middle" font-size="16" fill="#fff">${esc(s.name.split(' ')[0])} ${s.hull-hullDmg(s)}</text></g>`}
@@ -10835,7 +10855,7 @@ function caption(side,t,ids){const bn=(n,k)=>byN(n,k,ids);let m;const S=n=>{cons
   if(m=t.match(/^(.+) is stressed and can't take/))return {h:`${S(m[1])} is ${tok('stress')} stressed: no action`,a:id(m[1])};
   if(m=t.match(/^(.+) flies a red maneuver/))return firstStress()?{h:`${tok('stress')} Stress: no actions until a green move`,a:id(m[1]),ms:5000}:{h:`Hard move: ${S(m[1])} takes ${tok('stress')} stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies a green maneuver and clears/))return {h:`Easy move: ${S(m[1])} clears ${tok('stress')} stress`,a:id(m[1])};
-  if(m=t.match(/^(.+) (?:lands on|flies through) an asteroid: rolls (\w+)/))return {h:`${S(m[1])} hits a rock: ${m[2]==='hit'?'1 damage':m[2]==='crit'?'critical damage':'no damage'}`,a:id(m[1])};
+  if(m=t.match(/^(.+) (?:lands on|flies through) (?:an asteroid|the wreck): rolls (\w+)/))return {h:`${S(m[1])} hits a rock: ${m[2]==='hit'?'1 damage':m[2]==='crit'?'critical damage':'no damage'}`,a:id(m[1])};
   if(m=t.match(/^(.+) flies into a debris cloud/))return {h:`${S(m[1])} hits debris: 1 stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies off the battlefield/))return {h:`${S(m[1])} flew off the mat: lost`,a:id(m[1])};
   if(m=t.match(/^(.+) is destroyed!/))return {h:`${S(m[1])} is destroyed!`,a:id(m[1])};

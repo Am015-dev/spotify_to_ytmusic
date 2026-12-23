@@ -303,7 +303,7 @@ var TT_TEST = {};
       if (bestCell === cell.i && !cell.taken && cell.up && !E.covered(G, cell)) { e.classList.add('best'); e.insertAdjacentHTML('beforeend', '<i class="bv" title="Best value">&#9733;</i>'); }
       if (wipe && !cell.taken && TT_BOXUI.mayTap(cell.i)) { e.classList.add('av', 'wipe'); e.tabIndex = 0; if (U.askArm === cell.i) e.classList.add('sel'); }
       if (!cell.taken && av.indexOf(cell.i) >= 0) {
-        if (!(U.flips && U.flips.indexOf(cell.i) >= 0)) { e.classList.add('av'); if (!human) e.classList.add('dim'); e.setAttribute('role', 'button'); e.tabIndex = 0; if (U.sel === cell.i) e.classList.add('sel'); }
+        if (!(U.flips && U.flips.indexOf(cell.i) >= 0)) { e.classList.add('av'); if (!human || G.pend.length && !wipe) e.classList.add('dim'); e.setAttribute('role', 'button'); e.tabIndex = 0; if (U.sel === cell.i) e.classList.add('sel'); }
       }
       P.appendChild(e);
     });
@@ -393,7 +393,7 @@ var TT_TEST = {};
       msg.textContent = c.nm; sub.textContent = describe(c) + '. Cost: ' + (bi.chain ? 'free by chain' : bi.coins + ' coin' + (bi.coins === 1 ? '' : 's') + (bi.trade ? ' (' + bi.trade + ' for trade)' : ''));
       if (!U.first) instr(p, 'Build it, sell it, or raise a wonder.');
     } else {
-      msg.textContent = 'Tap a glowing card'; sub.textContent = ''; var tip = TT_BOXUI.tip(p); if (tip) instr(p, tip, true); else instr(p, U.first ? TT_FG.line() : U.hintsOn && U.hintShow ? 'Take a glowing card. The star is best.' : 'Take a glowing card.');
+      msg.textContent = 'Tap a glowing card'; sub.textContent = ''; var tip = TT_BOXUI.tip(p); if (tip) instr(p, tip, true); else instr(p, U.first ? TT_FG.line() : U.hintsOn && U.hintShow ? 'Take a glowing card. The star is good.' : 'Take a glowing card.');
     }
   }
   // ---------- zoom: the tapped card big, every detail, and the three ways to use it
@@ -426,6 +426,7 @@ var TT_TEST = {};
     var p = E.sideToAct(G), cell = G.pyr[U.sel], c = BY[cell.id], bi = E.buildInfo(G, p, c), M = legal(G), gain = E.discardGain(G, p), coins = G.players[p].coins;
     var okB = M.some(function (m) { return m.t === 'build' && m.i === cell.i; }), wz = dropZones(cell.i).filter(function (q) { return q.m.t === 'wonder'; }), wok = wz.filter(function (q) { return q.ok; });
     var sl = $('slip'), tr = (sl.offsetWidth ? sl : $('s' + p)).getBoundingClientRect(), side = innerWidth < 1000 && innerHeight <= 520 && innerWidth > innerHeight, free = bi.chain || !bi.coins;
+    if (sl.offsetWidth) { var ib = $('instr').getBoundingClientRect().bottom + 4; tr = new DOMRect(tr.left, ib, tr.width, tr.bottom - ib); }   // laptop: the order line stays in view above the card's buttons
     if (side) { var ir = $('instr').getBoundingClientRect(), mr = $('s0').getBoundingClientRect(); tr = new DOMRect(ir.left, ir.top, ir.width, mr.bottom - ir.top); }   // a phone on its side: the slip takes the whole left column
     var why = free ? (bi.chain ? 'Free: you own ' + chainOwned(G, p, c) + '.' : Object.keys(c.cost).length ? 'Free: your city makes what it needs.' : 'It costs nothing.') : okB ? 'You pay ' + plural(bi.coins, 'coin') + (bi.trade ? ' for what you lack.' : '.') : 'You need ' + plural(bi.coins, 'coin') + '. You have ' + coins + '.';
     if (U.first) why = TT_FG.why(G, c);
@@ -551,7 +552,7 @@ var TT_TEST = {};
     var evs = G.ev.slice(), items = moveItems(G, evs, p, snap, src); if (p === 1 && U.mode === 'cpu' && !U.tut) U.marks = U.marks.concat(marksOf(evs));
     if (evs.some(function (e) { return e.t === 'age'; })) { U.flips = null; U.hold = snap.draft ? 'draft' : 'age'; if (srcEl) srcEl.style.visibility = 'hidden'; if (snap.draft) document.querySelectorAll('#draft .wcard').forEach(function (e) { e.style.visibility = 'hidden'; }); }
     var end = function () { if (U.first && TT_FG.stageEnd()) return; U.disp = null; U.flips = null; if (U.hold) { U.hold = null; $('bd').classList.remove('drafting'); if (!G.over) renderPyr(); }
-      var rv = isAI(p) && !G.over; if (rv) U.rivalRun = evs.some(function (e) { return e.t === 'age'; }) ? 1 : U.rivalRun + 1; var hold = rv && U.mode === 'cpu' && !U.tut && delay() >= 300;
+      var rv = isAI(p) && !G.over; if (rv) U.rivalRun = evs.some(function (e) { return e.t === 'age'; }) ? 1 : U.rivalRun + 1; var hold = rv && items.length && U.mode === 'cpu' && !U.tut && delay() >= 300;
       if (!hold) U.busy = false; if (G.over) { render(); return; } strip(0); strip(1); renderMil(); drawMarks();
       if (hold) { setInstr(items[0].tag, items[0].kind, items[0].text); rest(function () { U.busy = false; after(); }); return; }
       after(); };
@@ -589,7 +590,7 @@ var TT_TEST = {};
     var G = U.G; if (!U.hintsOn || !U.hintShow || !G || G.phase !== 'play' || G.pend.length || !canAct()) return;
     try { var bm = hintMove(G); if (bm && bm.i != null) { var e = $('c' + bm.i); if (e && e.classList.contains('av')) { e.classList.add('best'); e.insertAdjacentHTML('beforeend', '<i class="bv" title="Best value">&#9733;</i>'); } } } catch (er) { }
   }
-  function render0() { if (U.G.x && U.G.phase === 'draft' && $('bd').classList.contains('drafting') === playView()) { render(); return; } if (setClean() && U.G.phase !== 'draft') renderPyr(); dock(); renderScore(); markBest(); if (U.G.phase !== 'draft' || playView()) { var P = $('pyr'); P.querySelectorAll('.card.av').forEach(function (e) { e.classList.toggle('dim', !canAct()); }); } else renderDraft(); strip(0); strip(1); drawMarks(); if (window.TT_FG) TT_FG.ring(); }
+  function render0() { if (U.G.x && U.G.phase === 'draft' && $('bd').classList.contains('drafting') === playView()) { render(); return; } if (setClean() && U.G.phase !== 'draft') renderPyr(); dock(); renderScore(); markBest(); if (U.G.phase !== 'draft' || playView()) { var P = $('pyr'); P.querySelectorAll('.card.av').forEach(function (e) { e.classList.toggle('dim', !canAct() || U.G.pend.length > 0 && !(U.G.x && TT_BOXUI.board(U.G))); }); } else renderDraft(); strip(0); strip(1); drawMarks(); if (window.TT_FG) TT_FG.ring(); }
   // drop everything that is under way (Undo, I know this)
   function reset() { dropReplay(); U.marks = []; U.lastRival = []; clearTimeout(U.nt); clearTimeout(U.aiTimer); clearTimeout(U.idleT); clearRest(); clearToast(); U.seq++; U.narr = false; U.skipNarr = null; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.sel = null; U.wpick = false; U.hintShow = false; U.mover = null; U.rivalRun = 0; U.skipTo = false; }
 
