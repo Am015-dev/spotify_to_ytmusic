@@ -286,6 +286,11 @@ var WH_EFFECTS = (function () {
     H.dig = {
       moves: function (G, e) {
         var p = P(G, e.seat), out = [];
+        if (e.rescue) {   // the shelter of a map: an animal, never a farm friend
+          var ok = function (c) { return c && E.CARD[c].type === 'animal' && E.CARD[c].cat[0] !== 'pet'; };
+          G.disp.forEach(function (c, i) { if (ok(c)) out.push({ t: 'digDisp', i: i }); }); p.hand.filter(ok).forEach(function (c) { out.push({ t: 'digHand', c: c }); });
+          return out.length ? out.concat({ t: 'stop' }) : [];
+        }
         G.disp.forEach(function (c, i) { if (c && (G.deck.length || G.disc.length)) out.push({ t: 'digDisp', i: i }); });
         if (G.deck.length || G.disc.length) E.uniq(p.hand).forEach(function (c) { out.push({ t: 'digHand', c: c }); });
         if (out.length) out.push({ t: 'stop' });
@@ -294,6 +299,7 @@ var WH_EFFECTS = (function () {
       apply: function (G, e, mv) {
         var p = P(G, e.seat);
         if (mv.t === 'stop') return;
+        if (e.rescue) { var rc = mv.c || G.disp[mv.i]; if (mv.t === 'digDisp') { G.disp[mv.i] = null; E.refill(G); } else p.hand.splice(p.hand.indexOf(rc), 1); return E.PLOTS.shelter(G, e.seat, rc, e.why); }
         if (mv.t === 'digDisp') { E.discard(G, G.disp[mv.i]); G.disp[mv.i] = null; E.refill(G); }
         else { p.hand.splice(p.hand.indexOf(mv.c), 1); E.discard(G, mv.c); E.draw(G, e.seat, 1, e.why); }
         if (e.n > 1) E.push(G, { k: 'dig', seat: e.seat, n: e.n - 1, why: e.why });
@@ -339,13 +345,13 @@ var WH_EFFECTS = (function () {
     H.pilf = {   // the victim decides: 1 random hand card or 5 money
       moves: function (G, e) {
         var p = P(G, e.seat), out = [];
-        if (p.hand.length) out.push({ t: 'pilf', give: 'card' });
+        if (E.PLOTS.loose(p).length) out.push({ t: 'pilf', give: 'card' });
         if (p.money >= 5) out.push({ t: 'pilf', give: 'money' });
         return out;
       },
       apply: function (G, e, mv) {
         var p = P(G, e.seat);
-        if (mv.give === 'card') { var i = Math.floor(E.rnd(G) * p.hand.length), c = p.hand.splice(i, 1)[0]; P(G, e.to).hand.push(c); E.log(G, e.to, 'swipes a card', e.why); }
+        if (mv.give === 'card') { var hs = E.PLOTS.loose(p), c = hs[Math.floor(E.rnd(G) * hs.length)]; p.hand.splice(p.hand.indexOf(c), 1); P(G, e.to).hand.push(c); E.log(G, e.to, 'swipes a card', e.why); }
         else { p.money -= 5; E.gainMoney(G, e.to, 5, e.why); }
       },
       empty: function (G, e) { var p = P(G, e.seat), m = p.money; p.money = 0; E.gainMoney(G, e.to, m, e.why); }
@@ -415,8 +421,8 @@ var WH_EFFECTS = (function () {
       apply: function (G, e, mv) { E.takeDisp(G, e.seat, mv.i); }
     };
     H.okapi = {
-      moves: function (G, e) { var o = E.sponsorOptions(G, e.seat, 1, 99, { handOnly: true, payLevel: true }); return o.length ? o.concat([{ t: 'skip' }]) : []; },
-      apply: function (G, e, mv) { if (mv.t === 'skip') return; var p = P(G, e.seat); if (!e.free) p.spTok.s253--; E.playSponsor(G, e.seat, mv, E.sponsorLvl(p, E.CARD[mv.c])); }
+      moves: function (G, e) { var o = E.sponsorOptions(G, e.seat, 1, 99, { handOnly: true, payLevel: !e.gift }).filter(function (m) { return !e.only || m.c === e.only; }); return o.length ? o.concat([{ t: 'skip' }]) : []; },
+      apply: function (G, e, mv) { if (mv.t === 'skip') return; var p = P(G, e.seat); if (!e.free) p.spTok.s253--; E.playSponsor(G, e.seat, mv, e.gift ? 0 : E.sponsorLvl(p, E.CARD[mv.c])); }
     };
   }
   var WH_feasible = function (G, s, k, st) { return (typeof module !== 'undefined' && typeof require === 'function' ? require('./engine.js') : WH).feasible(G, s, k, st); };

@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1124 rows of the box lists need pictures (**FLOW**), 269 are not clear from their name (**?**, the builder decides), 1075 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1132 rows of the box lists need pictures (**FLOW**), 271 are not clear from their name (**?**, the builder decides), 1163 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -131,7 +131,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | doorkick-dungeon | Beyond Level Ten | epic |  |  | 3 |  |  |
 | doorkick-dungeon | Shifting Cellars | x5 | 1 | 1 card picture | 2 |  |  |
 | doorkick-dungeon | Stacked Decks | x6 | 12 | 10 card picture, 2 person or creature | 1 | 75 |  |
-| doorkick-dungeon | Hooves and Scales | x7 | 2 | 2 card picture |  |  |  |
+| doorkick-dungeon | Hooves and Scales | x7 | 10 | 8 card picture, 2 person or creature | 2 | 88 |  |
 | doorkick-dungeon | Deeper Cellars | x8 |  |  | 2 |  |  |
 | doorkick-dungeon | Tooth and Fossil | x9 | 2 | 2 card picture |  |  |  |
 | doorkick-dungeon | Out of Time | x10 | 1 | 1 card picture |  |  |  |

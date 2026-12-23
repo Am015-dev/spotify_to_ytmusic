@@ -122,12 +122,22 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x7: Hooves and Scales
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+10 rows need pictures. Prompts ready: 88. Pictures in: 0. Prompt cards: `xg-again2`, `xg-ancestors`, `xg-ants`, `xg-ball`, `xg-beam`, `xg-berries`, `xg-blanket`, `xg-board`, `xg-both`, `xg-bridle`, `xg-bumper`, `xg-butter`, `xg-campfire`, `xg-carriage`, `xg-caveman`, `xg-centaur`, `xg-cherub`, `xg-cocoa`, `xg-counting`, `xg-crop`, `xg-cubicle`, `xg-drain`, `xg-early2`, `xg-ember`, `xg-express`, `xg-famous`, `xg-fans`, `xg-feeling`, `xg-figures`, `xg-films`, `xg-flaps`, `xg-fur2`, `xg-gecko`, `xg-glow2`, `xg-goat`, `xg-grumpy`, `xg-half`, `xg-hay2`, `xg-head2`, `xg-heir`, `xg-hobby`, `xg-horn`, `xg-horsehead`, `xg-hundred`, `xg-jumper`, `xg-keyring`, `xg-laces`, `xg-leaky`, `xg-lodger`, `xg-meeting`, `xg-newt2`, `xg-nightmare`, `xg-obtuse`, `xg-old`, `xg-onehorn`, `xg-opera`, `xg-ordinary`, `xg-other`, `xg-palm`, `xg-papers`, `xg-party2`, `xg-plumes`, `xg-porter2`, `xg-post`, `xg-quilt2`, `xg-racket`, `xg-ram`, `xg-rear`, `xg-rightangle`, `xg-ring`, `xg-rockstar`, `xg-scale`, `xg-scales2`, `xg-set`, `xg-shoes`, `xg-slipper`, `xg-smoker`, `xg-sofa`, `xg-stable`, `xg-star`, `xg-stew`, `xg-swamp`, `xg-syrup`, `xg-tea`, `xg-thumbs`, `xg-torch2`, `xg-whistle`, `xg-wild2`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Door cards | 77 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Treasure cards | 35 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Copies of cards from the base box and earlier sets | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Centaur and Scalefolk cards | 14 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Titles for races and classes | 9 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Curses | 14 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | Steeds | 4 |  | ours |
+| ? | Hirelings | 4 |  | ours |
+| **FLOW** | Monster boosts | 5 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Monsters | 23 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Boosters for steeds | 4 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Level cards | 6 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Items, one-shots and other treasures | 23 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | All cards of the set | 112 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x8: Deeper Cellars
 

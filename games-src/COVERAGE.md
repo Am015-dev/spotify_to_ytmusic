@@ -144,7 +144,7 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Beyond Level Ten | 3 of 3 | 17 of 17 | 0 | 0 | 0 | 0 | complete |
 | doorkick-dungeon | Shifting Cellars | 1 of 3 | 10 of 11 | 0 | 2 | 1 | 0 | incomplete |
 | doorkick-dungeon | Stacked Decks | 2 of 13 | 8 of 8 | 0 | 11 | 0 | 0 | incomplete |
-| doorkick-dungeon | Hooves and Scales | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| doorkick-dungeon | Hooves and Scales | 2 of 12 | 8 of 8 | 0 | 10 | 0 | 0 | incomplete |
 | doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -172,7 +172,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
-| shipwreck-isle | The Survey Ship | 7 of 20 | 12 of 29 | 5 | 1 | 24 | 0 | incomplete |
+| shipwreck-isle | The Survey Ship | 8 of 20 | 15 of 29 | 8 | 1 | 17 | 0 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -244,9 +244,9 @@ Things and rules: how many are in with the published number and function. A box 
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |
-| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 4 | 3 | 0 | not started |
-| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 25 | 22 | 0 | not started |
-| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 7 | 0 | 0 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 44 | 3 | 0 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 8 | 0 | 0 | not started |
 | wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 5 | 0 | 0 | not started |
 | wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |

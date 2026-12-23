@@ -86,7 +86,7 @@ function aiCalm(p,vm){const by=a=>vm.filter(m=>m.act===a);
     if(c.sp==='do'&&G.phase!=='setup'&&aiDo(p,c))return m;
     if(c.sp==='portal'&&aiPortal(p))return m;if(c.sp==='poach'&&hireV(hireC(P(m.tgt)))>hireV(hireC(p))+1)return m;
     if(isB(c)){const h=vm.filter(x=>x.act==='play'&&x.card===m.card).sort((a,b)=>hostV(p,b.tgt)-hostV(p,a.tgt))[0];if(hostV(p,h.tgt)>0)return h;continue}
-    if(c.steed){if((c.b||0)>steedB(p)||steedId(p)==null)return m;continue}
+    if(c.steed){if((c.b||0)>steedB(p)||steedId(p)==null||isRace(p,'centaur'))return m;continue}
     if(c.t==='special'&&c.sp==='cheat'){if(p.hand.includes(m.tgt)){const x=cd(m.tgt);if((x.b||0)>=2||x.tr)return m;continue}const e=p.eq.find(e=>e.id===m.tgt);if(e&&(cd(e.id).b||0)>=3)return m}
     if(c.t==='special'&&c.sp==='steal'&&G.phase!=='setup'){const l=leader(p.i);if(l&&m.tgt===l.i)return m}
     if(c.t==='item'){if(!equipWhy(p,m.card)&&!bigWhy(p,m.card))return m;if(!c.big)return m}

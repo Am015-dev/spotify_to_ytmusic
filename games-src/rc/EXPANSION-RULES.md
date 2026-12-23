@@ -32,7 +32,7 @@ Five linked scenarios and pieces for every scenario. Same castaways and same num
 
 Built (`ship.js`, tests X1-1 to X1-35): the 14 cards, the marks, the 5 crew members, the Missionary. The Surgeon's pawn has nothing else to do, so he works by himself: herb one day, healing the next time somebody is hurt.
 
-**Campaign** (the goals of its five scenarios stand on a page that no public source shows, so the goals are OURS; island 1 is built: `survey.js`, tests X1-40 to X1-61; islands 2 to 5 are not)
+**Campaign** (the goals of its five scenarios stand on a page that no public source shows, so the goals are OURS; islands 1 and 2 are built: `survey.js`, `survey-ship.js`, tests X1-40 to X1-86; islands 3 to 5 are not, see their open points below)
 - *The Naturalist* always plays, extra: 1 pawn, collects det, can be first player, eats, sleeps outside like all; not counted for costs or "number of players". Life 4 hearts, down arrow, 4 hearts (scenario 2 with bonus: 6, arrow, 4). Skills: 3 det cover a morale arrow on any sheet until the end of the scenario; 2 det when hunting: beast strength -1; own pawn + 2 det: remove a black marker from a place next to the camp (usable after the action phase).
 - *Crew* cards drawn per scenario: easy 2, standard 1, hard 0.
 - *6 event cards* only with him: no job today / action 1 pw + 1 det: morale -1, effect no job today; 2 wounds / 1 pw: he loses 1 det, effect 2 wounds; no skills today / 1 pw: 1 det, effect morale -1 and all -1 det; only Rest today / 1 pw + pot-herbs (medicine): 1 det, effect 2 wounds; must eat 1 more tonight or 2 wounds / 1 pw + 1 wood: 1 det, effect all 1 wound; if possible lose 1 find of any kind / 1 pw + 1 det: 1 fossil, effect he loses 2 det.
@@ -54,6 +54,11 @@ Built as its own island in the choice of islands (`survey1`). The Naturalist is 
 - Repair 6 parts, small or best: mast 1 tree + 1 fur / 2 trees + 1 fur (2 finds); cabin 1 wood / 2 wood + 1 fur (naturalist heals 2); cannons 1 wood / 2 wood + fire (weapon +2); rudder 1 wood / 2 wood + rope (morale +2); main hold 1 wood / 2 wood + 2 fur + medicine (all heal 1); fore hold 2 wood + 1 fur / 2 wood + 2 fur + rope (food lasts).
 - Barrel 1 wood, many times, holds 2 water. Big trees: gather 1/2 pw. Search for beasts: explore 1/2 pw at a lair, then the lair is exhausted: 1 beast card into the hunting pile. Fill barrels: 1 pw at a river, no dice, one barrel per river and day; a camp on a river fills one in production.
 - Book: all -1 det. Special finds: 1 fur; 1 build pawn; weapon +1; 2 det.
+
+Our goal for island 2 (OURS): all 6 parts repaired, small or best, and a full barrel for each of us and one for the Naturalist, in the evening of any day up to day 8. Our readings: one big tree on each land with a totem and wood, also on land we find later; one search for animals on each land; the 2 life more of the best bonus are two wounds that do not count; the ship brings its lasting food also when the island is played alone; the harder starts put lands, used-up spots, ideas and tools down at random.
+Going on from island 1: `carryOut()` keeps it in `swi_survey` on the device, `storm2()` applies the storm, the ship and the bonus.
+
+**Open before islands 3 to 5 can be built**: 3 needs the effects and numbers of the 11 encounters, 6 shoals and 3 risk cards and the prices of its tools; 4 needs the tribe table (how far gifts, trade and enticing move the mood, where each mood begins); 5 needs the 5 diseases and the 9 beach cards. This file names them, but not what they do.
 
 **Scenario 3, 12 days** at sea: no island. Weather: 2 ship dice each day, days 9-12 also the animal die.
 - Board: 12 sea places, start and goal, 14 encounters, 6 shoals, 3 islets. Hull 10 wood and 5 rope (rope is counted here). Each part starts at damage I (best) or II (small). Repair I step 1/2 pw: from IV 1 wood, from V 2 wood; then a reroll token on it. Damage beyond V: the ship is lost.
