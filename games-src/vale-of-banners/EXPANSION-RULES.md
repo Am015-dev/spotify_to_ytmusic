@@ -107,6 +107,8 @@ Pieces: Solo estates (beginner side, advanced side): 2; the beginner side read, 
 - [replaces] End-scoring lore scores at game end: scores at once when placed
 - [replaces] Colour bonus points: no points: take a back-lane tile and place it directly with its effect; repeats if that completes a colour
 - [adds] Points only count up: target marker at 50; after scoring you may buy points at 1 silver each; reaching the target resets the counter to 0 (excess lost), lowers the target by 5 (minimum 5 in the newest collected book) and gives a free die action
+- [adds] Order of points (designer's answer, 2020): first everything the built tile gives, then its field
+- [combination] With crest 5: the one kind comes from every stall before the other crates leave the game; with lore 5 the rest leaves after the second stall, also when both neighbours are empty
 - [adds] Difficulty: start the target below 50 (easier) or above (harder)
 - [combination] Combination: paper steward does not use these estates
 
@@ -123,7 +125,7 @@ Pieces: Crest tokens, all different: 18.
 - [adds] Crest 4: unlimited tile storage; worth 12 points at game end
 - [combination] Crest 4 lost by a team with one estate (x9): the team keeps 2 own and 2 shared places; what the partner holds too many of goes at once, the oldest first (ours: the books are silent)
 - [adds] Crest 5: on placing a barge also take all crates of one chosen kind from all stalls; worth 12 points at game end
-- [adds] Crest 6: copy every lore tile of one chosen player (not tile 27), including its end scoring with your own buildings; worth 12 points at game end
+- [adds] Crest 6 (the player is chosen when the crest is taken or at any later time): copy every lore tile of one chosen player (not tile 27), including its end scoring with your own buildings; worth 12 points at game end
 - [adds] Crest 7: your new colour bonuses score double; worth 8 points at game end
 - [adds] Crest 8: mines pay double; worth 8 points at game end
 - [adds] Crest 9: 1 silver per crate sold; worth 8 points at game end

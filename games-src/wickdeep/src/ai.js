@@ -220,5 +220,5 @@
     }
     return mv[0];
   }
-  g.WDAI = { choose: choose, halfValue: halfValue, pairValue: pairValue };
+  g.WDAI = { choose: choose, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, goalHexes: goalHexes };
 })(typeof window !== 'undefined' ? window : globalThis);

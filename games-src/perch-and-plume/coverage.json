@@ -786,7 +786,7 @@
    "id": "x1",
    "name": "Old World birds",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Bird cards",
@@ -1232,7 +1232,7 @@
    "id": "x2",
    "name": "Southern Isles",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Bird cards",
@@ -1717,7 +1717,7 @@
    "id": "x3",
    "name": "Eastern birds, pairs and big table",
    "year": 2022,
-   "switch": "off by default; the pair map has its own switch (2 players); 6 and 7 players appear when it is on",
+   "switch": "on by default (6 and 7 players in the choice of players); the pair map is a choice for 1 or 2, off",
    "items": [
     {
      "what": "Bird cards",
@@ -2163,7 +2163,7 @@
    "id": "x4",
    "name": "Guest painters pack",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "art only, nothing to switch",
    "items": [
     {
      "what": "Alternate-art bird cards (same rules as existing birds)",
@@ -2193,7 +2193,7 @@
    "id": "x5",
    "name": "Six region promo packs",
    "year": 2025,
-   "switch": "off by default; one switch for the six packs",
+   "switch": "on by default",
    "items": [
     {
      "what": "Region promo packs",
@@ -2342,7 +2342,7 @@
    "id": "x6",
    "name": "Southern Garden hummingbirds",
    "year": 2026,
-   "switch": "off by default; two switches of its own: without the hummingbirds, one turn less per round",
+   "switch": "on by default; playing without the hummingbirds or a shorter game are choices, off; 6 and 7 players play without the hummingbirds",
    "items": [
     {
      "what": "Bird cards (89 of them work without the small birds)",

@@ -13,11 +13,12 @@ Holding a finger on any piece for half a second always opens its sheet. Closing 
 Sheet, always in this order: picture, name, curse in words, power, its 8 cards, "Now:" one line about this very moment, at most one button.
 
 ## What the table says by itself, in every mode (src/clear.js; facts only, the bulb is the only advice)
-- Beside a glowing space: what my card leaves there ("next: 4 to 9, not red", "next: only a Prism fits", "too few numbers: 2 Prisms to fill it"). A last space says what it does ("wakes one").
+- Beside a glowing space: what my card leaves there ("next: 4 to 9, not red", "next: only a Prism fits", "blocks the row without 2 Prisms": one consequence, never two). A last space says what it does ("wakes one").
 - In the next free space of a row, always: the numbers that still fit, or "only" and a Prism.
-- Between board and hand the chain: Fill a row > Sleeper wakes: +8 cards > Gem on it > Star. The lit step and the line come from the same decision (`say`), so they never disagree.
+- Between board and hand the chain: Fill a row > Sleeper wakes: +8 cards > Gem on 1 to 3 (then 4 to 6, then all 9 awake) > Star: always a way that is still open; "curse stops" when a Gem now wins no Star. A touch on any star lists the ways, done and open. The lit step and the line come from the same decision (`say`), so they never disagree.
 - The line: at most 12 words, a verb first; danger (short of cards, River without a Prism) comes before every lesson. After a move: what it changed.
 - Cards left (hand and deck) for everyone, red from 3 down. Recipes I can pay have a blue frame. A curse asleep is grey, awake it is red and the hand cards it stops say "not on rows".
+- No line names one row unless the bulb was pressed: that would be advice. A teammate short of cards: the line says it and a button beside it gives a card. Each waking choice shows its picture and what its curse will stop.
 - After a loss: one sentence about this very table that would have helped (`helped`).
 
 ## A teammate's turn (4.5)

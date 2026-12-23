@@ -62,9 +62,12 @@
     if (H.z && !(G.q && /^(enc|hid|idp)$/.test(G.q.h))) { var z = {}, mix = function (o) { var r = {}; for (var k in o) r[k] = VG.shuf(H, o[k].slice()); return r; }; if (H.z.enc) z.enc = mix(H.z.enc); if (H.z.idp) z.idp = mix(H.z.idp); if (H.z.hid) z.hid = VG.shuf(H, H.z.hid.slice()); VG.setz(H, z); if (H.z.st) VG.ST.blind(H); } return H; }
   var OPENQ = { sift: 1, aid: 1, order: 1, look: 1 };   // here the own deck is being looked at: no mixing
   function settle(G, s, w) { var n = 0; while (G.q && G.q.seat === s && G.phase === 'play' && n++ < 9) { VG.apply(G, pickAnswer(G, s, w)); } }
-  function pickAnswer(G, s, w) {
-    var ms = VG.moves(G); if (ms.length === 1) return ms[0]; var best = null, bv = -1e9, seen = {};
-    ms.forEach(function (m) { if (m.v && m.v.z && G.q.h === 'exile') { var id = m.v.z === 'tile' ? 'tile' : m.v.z + G.p[s][m.v.z][m.v.i]; if (seen[id]) return; seen[id] = 1; } var H = VG.sim(G); VG.apply(H, m); settle(H, s, w); var v = value(H, s, w); if (v > bv) { bv = v; best = m; } }); return best;
+  // an answer may bring the next question, and that one more: with many boxes the tree could grow without end (a turn that never came back). With boxes one outer question may look at 400 answers, after that the first one is taken; the base box thinks as before
+  var deep = 0, fuel = 0;
+  function pickAnswer(G, s, w) { if (!deep) fuel = G.x ? 400 : 1e9; deep++; try { return bestAnswer(G, s, w); } finally { deep--; } }
+  function bestAnswer(G, s, w) {
+    var ms = VG.moves(G); if (ms.length === 1 || fuel <= 0) return ms[0]; var best = null, bv = -1e9, seen = {};
+    ms.forEach(function (m) { if (m.v && m.v.z && G.q.h === 'exile') { var id = m.v.z === 'tile' ? 'tile' : m.v.z + G.p[s][m.v.z][m.v.i]; if (seen[id]) return; seen[id] = 1; } if (best && fuel <= 0) return; fuel--; var H = VG.sim(G); VG.apply(H, m); settle(H, s, w); var v = value(H, s, w); if (v > bv) { bv = v; best = m; } }); return best;
   }
   function keepOf(p, w, left) { return left ? p.hand.map(function (id, i) { return i; }).filter(function (i) { return w.CV[p.hand[i]] > 2.1; }) : []; }
   // all chains of up to `depth` free actions and one main action; returns [{m: first move, v, seq}] best first. budget caps the looks
