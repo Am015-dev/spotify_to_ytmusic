@@ -559,9 +559,10 @@ function decided(w){
 function loc(l){
   if(gate(l,true))return;
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  I.gainInf(s,S.LOC[l][0],I.locName(l));
+  const k=I.lt(l);   // the kind of place l: what the Location does
+  I.gainInf(s,S.LOC[k][0],I.locName(l));
   for(const e of G.loc[l].kc)if(e.n===11)I.gainInf(e.o,1,'Toll Bridge');
-  switch(l){
+  switch(k){
     case 0: {
       const order=S.WILL[sim.cw].r.map(r=>S.SUIT_OF_REGION[r]);
       const players=G.order.filter(q=>q!==s);
@@ -977,8 +978,31 @@ function view(sim,deck,downs){
   J.briar=sim.briar.map(x=>x?1:0);
   J.nextWill=has(13,'b')?null:next(sim);J.nextRoot=has(14,'b')?null:back(sim);
   const tier=id=>S.CARDS[id%100].tier;
-  J.tiers={next:deck.slice(0,3).map(tier),down:downs.map(a=>a.map(tier))};
+  J.tiers={next:deck.slice(0,1).map(tier),down:downs.map(a=>a.map(tier))};
   return J;
+}
+
+// TB.poison for the Bramble's seat: mixes what nobody sees and keeps what the backs show (tier of the top card and of its face-down cards, first wish, Root back). map gets old id -> new id.
+function scramble(P,sh,map){
+  const sim=P.sim,Q=P.pl[sim.s],s=sim.s,mine=id=>Math.floor(id/100)===s&&id%100<50,tier=id=>S.CARDS[id%100].tier;
+  const slots=[];                                                        // [list, index, back is seen]
+  for(const R of P.reg)R.down.forEach((id,i)=>{if(mine(id))slots.push([R.down,i,true]);});
+  P.limbo.forEach((id,i)=>{if(mine(id))slots.push([P.limbo,i,true]);});
+  Q.deck.forEach((id,i)=>slots.push([Q.deck,i,i===0]));
+  const pool=sh(slots.map(([a,i])=>a[i]).sort((x,y)=>x-y)),olds=slots.map(([a,i])=>a[i]);
+  slots.forEach(([a,i,seen],n)=>{                                        // seen backs come first in slots or are matched before the rest of the Deck
+    const j=seen?pool.findIndex(id=>tier(id)===tier(olds[n])):0;
+    const id=pool.splice(j,1)[0];map[olds[n]]=id;a[i]=id;
+  });
+  const adv=Q.site.concat(P.burned.filter(id=>mine(id)&&id%100>=12)).sort((x,y)=>x-y);sh(adv);
+  let k=0;Q.site=Q.site.map(()=>adv[k++]);P.burned=P.burned.map(id=>mine(id)&&id%100>=12?adv[k++]:id);
+  const hid=Q.bid!=null&&!P.bidRev;                                      // a seed lies face-down: in the pile, as the bid, as the mark on the Order Track
+  const seeds=sh(sim.seeds.concat(sim.mark,hid?[Q.bid%100-50]:[]).sort((x,y)=>x-y));
+  sim.seeds=sim.seeds.map(()=>seeds.pop());sim.mark=seeds.pop();if(hid)Q.bid=s*100+50+seeds.pop();
+  const back=(a,f,keep)=>{const at=keep==='last'?a.length-1:0,want=f(a[at]);sh(a.sort((x,y)=>x-y));if(keep==='first'){const j=a.findIndex(x=>f(x)===want);[a[0],a[j]]=[a[j],a[0]];}};
+  if(sim.will.length)back(sim.will,x=>S.WILL[x].r[0],has(13,'b')?'':'first');
+  if(sim.root.length)back(sim.root,x=>S.ROOT[x].back,has(14,'b')?'':'first');
+  sh(sim.deck.sort((x,y)=>x-y));
 }
 
 // The result against the Bramble, at the end of the game (null without a Bramble). Stored by the engine as G.over.solo.
@@ -1005,7 +1029,7 @@ function result(){
   return out;
 }
 
-TB.solo={setup,has,start,options,bite,result,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,open,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
+TB.solo={scramble,setup,has,start,options,bite,result,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,open,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
   on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side,tie15,rank15,heirReturn,solFallen,gate,first};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions

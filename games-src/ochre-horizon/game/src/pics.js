@@ -190,6 +190,7 @@
   var n = 0, cache = {};
   function place(s) { var a = s.split('@'), b = (a[1] || '0,1').split(','), x = 60 + +b[0], k = +(b[1] || 1), y = 64 - (+b[2] || 0); return M[a[0]] ? '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + M[a[0]]() + '</g>' : ''; }
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  [(root.OH_LONE || {}).BONUS, (root.OH_LONE || {}).CORP].forEach(function (l) { for (var k in l) SCENE[k] = l[k].pic; }); SCENE.l00 = 'dusk|obelisk@0,1.2|';   // the lone rival's cards
   function inner(id) {
     if (cache[id]) return cache[id];
     var q = (SCENE[id] || 'dusk|dome|').split('|'), t = LIGHT[q[0]], h = hash(id), sx = 18 + h % 84, sy = 16 + (h >> 3) % 20, s = '', i;

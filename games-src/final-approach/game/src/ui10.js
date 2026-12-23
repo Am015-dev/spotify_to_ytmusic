@@ -116,6 +116,7 @@ function hlpWhy(m, v) {
   if (m.t === 'toss') return 'Nothing takes this die: put it aside.';
   if (m.t !== 'place') return '';
   const val = m.d === 'p' ? G.pend.d.val : G.dice[v][m.d].v, S = FA.SLOT[m.to], o = 1 - v;
+  if (FA.dead(G, m.to)) return 'An alarm has stopped this: it only uses up a spare die.';
   switch (S.grp) {
     case 'radio': { const at = G.pl.pos + val - 1, n = at >= 1 && at <= G.planes.length ? G.planes[at - 1] : 0; return n ? 'A ' + val + ' on the radio clears the plane on ' + (at === G.planes.length ? 'the airport' : 'space ' + at) + '.' : 'The radio clears nothing here: this just uses up a spare die.'; }
     case 'axis': { const x = G.slots['ax' + o]; if (x) { const nx = G.pl.axis + (v === 0 ? x.v - val : val - x.v); return 'Axis ' + val + ' against ' + x.v + ': the plane ends ' + (nx === 0 ? 'level' : 'tilted ' + Math.abs(nx) + (nx < 0 ? ' left' : ' right')) + '.'; } return 'Your partner\'s axis die decides the tilt.'; }
@@ -123,6 +124,7 @@ function hlpWhy(m, v) {
     case 'gear': return 'Lowers a landing gear. All three must be down to land.';
     case 'flaps': return 'Extends a flap. All four must be out to land.';
     case 'brakes': case 'ice': return 'Sets a brake. The last-round speed must stay within it.';
+    case 'alarm': return 'Resets this alarm: ' + ALSYS[FA.ALARMS[S.ix].sys].toLowerCase() + ' works again at once.';
     case 'conc': return 'A spare die on Coffee earns a token to bend a later die by one.';
     case 'kero': return 'Fuel space: this burns ' + val + ', skipping it burns ' + D.keroSkip + '.';
     case 'intern': return 'This trains the trainee: place the next token too.';
@@ -176,7 +178,7 @@ function hlpPlan(opt) {
 function hlpSafe(m, v) {
   if (!m || m.t !== 'place' || G.pend) return m;
   const mand = ['ax' + v, 'en' + v].filter(k => G.keys.includes(k) && !G.slots[k]);
-  if (!mand.length || mand.includes(m.to) || FA.unusedDice(G, v).length > mand.length) return m;
+  if (!mand.length || mand.includes(m.to) || FA.leftDice(G, v) > mand.length) return m;
   const ms = FA.validMoves(G, v).filter(x => x.t === 'place' && mand.includes(x.to)).sort((a, b) => Math.abs(a.c || 0) - Math.abs(b.c || 0));
   if (!ms.length) return m;
   const ok = x => { try { const c = FA.clone(G); const r = FA.performMove(c, x, v); return r.ok && !(c.result && !c.result.win); } catch (e) { return false; } };

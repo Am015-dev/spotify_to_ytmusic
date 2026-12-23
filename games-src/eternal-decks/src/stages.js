@@ -61,7 +61,7 @@
   };
   X.recipes = function (G, L, T, pos, h) {
     if (G.mode === 'practice') return true; if (G.stage !== 'F') return false;
-    var g = L.gems, port = L.port, per = port ? 5 : 2, st = port ? 79 : g.step, w = port ? 77 : g.w, hh = port ? g.h : 42, rs = port ? g.rowStep : 46;
+    var g = Object.assign({}, L.gems, { x: L.gems.fx, y: L.gems.fy }), port = L.port, per = port ? 5 : 2, st = port ? 79 : g.step, w = port ? 77 : g.w, hh = port ? g.h : 42, rs = port ? g.rowStep : 46;
     ['any3', 'trip', 'r159', 'rv1', 'rv2', 'rv3', 'rv4', 'rkey', 'rstar', 'rdisc'].forEach(function (id, i) {
       var rv = !!ED.RIVER[id], used = rv ? G.usedr[id] : G.used[id];
       h.push('<div class="rec f' + (used ? ' used' : '') + (T.recs[id] ? ' tgt' : '') + '" style="' + pos(g.x + (i % per) * st, g.y + Math.floor(i / per) * rs, w, hh) + '" ' + (rv ? 'data-sx="rv" data-rv="' + id + '" data-rec="' + id + '"' : 'data-rec="' + id + '"') + '>' + (RVL[id] ? five(RVL[id]) : '<span>' + (H.REC_LABEL[id] || { rkey: '5 / 7', rstar: '33 888', rdisc: 'Stone' }[id]) + '</span>') + (used ? svg('<path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3"/>', 0, 'done') : '') + '</div>');

@@ -17,7 +17,7 @@ function humQ() { return myTurn() && G.q && G.q.h === 'hum' ? G.q.d : null; }
 function humRows() { var o = {}; PP.validMoves(G, UI.view).forEach(function (m) { if (m.t === 'hum') o[m.h] = m.a; }); return o; }   // row: 'in' or 'out'
 function humRow() { var d = humQ(); if (!d) return null; var o = humRows(), k = Object.keys(o); if (k.length === 1) return +k[0]; return UI.humRow != null && o[UI.humRow] ? UI.humRow : null; }
 function gardenHTML(s, big) {
-  return s.gar.map(function (l, i) { var id = l[l.length - 1]; return id ? miniHTML(id, 'data-a="gar" data-g="' + i + '"', '', l.length) : '<div class="hbc none" data-g="' + i + '"></div>'; }).join('') + '<button type="button" class="hbc pile" data-a="gar" data-g="-1" aria-label="Hidden hummingbirds, ' + s.garN + ' left">' + artHTML('card-back') + '<b>' + s.garN + '</b></button>';
+  return s.gar.map(function (l, i) { var id = l[l.length - 1]; return id ? miniHTML(id, 'data-a="gar" data-g="' + i + '"', '', l.length) : '<div class="hbc none" data-a="gar" data-g="' + i + '" role="button" tabindex="0" aria-label="Empty space of the garden"></div>'; }).join('') + '<button type="button" class="hbc pile" data-a="gar" data-g="-1" aria-label="Hidden hummingbirds, ' + s.garN + ' left">' + artHTML('card-back') + '<b>' + s.garN + '</b></button>';
 }
 var TRKW = PPX && PP.TRKPTS;
 function trackHTML(p, seat, tag) {   // five lanes, one for each group; a small bird marks the steps that give one more action
@@ -44,7 +44,7 @@ function touchHum(a, t) {   // true = the touch was for the hummingbirds
   var Q = myTurn() && G.q; if (a === 'lane') { if (Q && Q.h === 'step' && Q.d.opts.indexOf(t.dataset.k) >= 0) human({ t: 'step', g: t.dataset.k }); else nope(t, 'Returned hummingbirds move this token'); return true; }
   if (a !== 'gar' && a !== 'mini') return false; var d = humQ(), h = humRow();
   if (a === 'mini') { if (d && humRows()[t.dataset.h]) { UI.humRow = +t.dataset.h; render(); } else nope(t, t.classList.contains('none') ? 'Use this row to attract one' : 'Use this row to return it'); return true; }
-  if (!d) { nope(t, +t.dataset.g < 0 ? 'Hidden hummingbirds' : cap1(GIFT[B[t.getAttribute('data-id') || S().gar[+t.dataset.g].slice(-1)[0]].ben])); return true; }
+  if (!d) { nope(t, t.classList.contains('none') ? 'Empty: filled when the turn ends' : +t.dataset.g < 0 ? 'Hidden hummingbirds' : cap1(GIFT[B[S().gar[+t.dataset.g].slice(-1)[0]].ben])); return true; }
   if (h == null) { nope(t, 'First touch one of your rows'); return true; }
   var m = PP.validMoves(G, UI.view).filter(function (x) { return x.t === 'hum' && x.h === h && x.g === +t.dataset.g; })[0]; if (!m) { nope(t, 'Not this one now'); return true; } UI.humRow = null; human(m); return true;
 }

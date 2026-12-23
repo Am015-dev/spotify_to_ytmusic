@@ -21,5 +21,5 @@ T.inv = G => { const e = FA.checkInvariants(G); if (e.length) throw new Error('i
 // jump to the start of a later round with a given state (planes cleared etc. are set by the caller afterwards)
 T.toRound = (G, r) => { while (G.round < r && !G.result) { G.round++; FA._.startRound(G); } return G; };
 // close the round the way real play would (mandatory dice present, nothing else changes) and run the end-of-round rules
-T.finishRound = G => { if (G.result) return; for (const s of [0, 1]) for (let i = 0; i < 4; i++) G.dice[s][i].u = true; G.pend = null; const f = (k, s, v) => { if (!G.slots[k]) G.slots[k] = { s, v, k: 'd' }; }; f('ax0', 0, 3); f('ax1', 1, 3); f('en0', 0, 1); f('en1', 1, 1); FA._.endRound(G); };
+T.finishRound = G => { if (G.result) return; for (const s of [0, 1]) for (let i = 0; i < 4; i++) G.dice[s][i].u = true; G.pend = null; const f = (k, s, v) => { if (G.keys.includes(k) && !G.slots[k]) G.slots[k] = { s, v, k: 'd' }; }; f('ax0', 0, 3); f('ax1', 1, 3); f('en0', 0, 1); f('en1', 1, 1); FA._.endRound(G); };
 module.exports = T;

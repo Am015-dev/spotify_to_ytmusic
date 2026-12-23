@@ -57,6 +57,7 @@ function showResult() {
   if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (D.M.SQ) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Incense and gold</span></td>' + sc.map(function (s) { return '<td>' + (s.by.square ? s.by.square.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (G.forum) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Triumph tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.triumph ? s.by.triumph.pts : '–') + '</td>'; }).join('') + '</tr>';
+  if (D.M.TRACK) rows += '<tr><td><span class="gi">' + icon('ship') + 'Ship track</span></td>' + sc.map(function (s) { return '<td>' + (s.by.byz ? s.by.byz.pts : '–') + '</td>'; }).join('') + '</tr>';
   rows += loneRows(sc);
   rows += '<tr class="tot"><td>Total</td>' + sc.map(function (s) { return '<td>' + s.total + '</td>'; }).join('') + '</tr>';
   var le = loneEnd(w);

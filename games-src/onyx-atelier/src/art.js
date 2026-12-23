@@ -99,7 +99,11 @@ var OART = (function () {
   function work(s, n, col) { return pic(s.k === 'dye' ? 'dye-' + DYE[s.a] : WORK[s.k], 60, 40, 'art', 'slice') || ware(n, col); }
   function icon(id, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function patron(i) { var b = false; try { b = i < 4 && localStorage.getItem('oa_pats') === '2'; } catch (e) { } var own = pic('patron-' + (i >= 4 ? PATS2[i - 4] : b ? PATS1[i] : 'none'), 48, 48); if (own) return own; return '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#patron' + (b ? 'B' : '') + i + '"/></svg>'; }
-  function jewel(l, col) { return '<svg class="art" viewBox="0 0 60 40" aria-hidden="true" style="color:' + (GEM[col] ? GEM[col].c[1] : '#efe2d6') + '"><use href="#jw' + l + '"/></svg>'; }
+  // four settings, so that neighbouring cards of one tier and colour are not the same drawing
+  var SET = ['', '<circle cx="9" cy="28" r="4.5" fill="currentColor" stroke="#a5741a" stroke-width="1.6"/><circle cx="51" cy="28" r="4.5" fill="currentColor" stroke="#a5741a" stroke-width="1.6"/>',
+    '<g stroke="#c99a2e" stroke-width="1.8" stroke-linecap="round"><path d="M6 8l7 5M54 8l-7 5M3 21h9M57 21h-9M7 34l7-4M53 34l-7-4"/></g>',
+    '<g fill="currentColor" stroke="#a5741a" stroke-width="1.2"><path d="M8 6l4 6-4 6-4-6zM52 6l4 6-4 6-4-6z"/><circle cx="8" cy="31" r="2.6"/><circle cx="52" cy="31" r="2.6"/></g>'];
+  function jewel(l, col, id) { return '<svg class="art" viewBox="0 0 60 40" aria-hidden="true" style="color:' + (GEM[col] ? GEM[col].c[1] : '#efe2d6') + '">' + SET[(id || 0) % 4] + '<use href="#jw' + l + '"/></svg>'; }
   function ware(n, col) { return '<svg class="art" viewBox="0 0 60 40" aria-hidden="true" style="color:' + (GEM[col] ? GEM[col].c[1] : '#b98be0') + '"><use href="#gw' + n + '"/></svg>'; }
   function mount() { if (document.getElementById('oa-sprite')) return; var d = document.createElement('div'); d.id = 'oa-sprite'; d.setAttribute('data-gx-skip', ''); d.innerHTML = S; document.body.insertBefore(d, document.body.firstChild); }
   return { mount: mount, gm: gm, icon: icon, use: use, patron: patron, jewel: jewel, ware: ware, work: work };

@@ -64,9 +64,11 @@ function actIcon(k) {
 }
 // ---- pictures by slot name: the only pictures are ours
 function cardBackSVG() { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice"><rect x="-100" y="-100" width="300" height="340" fill="#ff9a80"/><g stroke="' + INKC + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 14C74 14 90 48 90 80C90 108 72 124 50 124C28 124 10 108 10 80C10 48 26 14 50 14Z" fill="#fff3d6"/><path d="M11 74 L24 64 L36 75 L50 64 L63 75 L76 64 L89 74" fill="none"/>' + CK.c(40, 50, 9, '#fff') + CK.c(59, 49, 10, '#fff') + CK.c(38, 51, 3.4, INKC, CK.NS) + CK.c(57, 50, 3.800, INKC, CK.NS) + '</g></svg>'; }
+// a painted picture of an add-on species (media/exp-<box>-<species>.webp, prompt cards: gen-flow.py) wins over the drawing as soon as the file is there
+function paintURL(id) { var b = PP.B[id]; return window.gxExp && b && b.box ? gxExp(b.mini ? 'hummingbird_' + b.g : b.n.split(' ').pop().toLowerCase()) : ''; }
 function artHTML(stem, cls) {
   var u = '';
-  if (stem.slice(0, 5) === 'bird-') u = toonURL(stem.slice(5)); else if (stem === 'card-back') u = svgURL(stem, cardBackSVG);
+  if (stem.slice(0, 5) === 'bird-') u = paintURL(stem.slice(5)) || toonURL(stem.slice(5)); else if (stem === 'card-back') u = svgURL(stem, cardBackSVG);
   else if (stem.slice(0, 5) === 'nest-') return '<span class="art ' + (cls || '') + '">' + nestPic(stem.slice(5), 0) + '</span>';
   else if (stem === 'bg-title' || stem === 'bg-result') u = svgURL(stem, function () { return landSVG(stem === 'bg-title'); });
   else if (stem.slice(0, 5) === 'food-') return foodIcon(stem.slice(5), cls);

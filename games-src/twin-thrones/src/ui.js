@@ -196,6 +196,11 @@ var TT_TEST = {};
 
   // ---------- render
   var COLS = ['brown', 'grey', 'yellow', 'blue', 'green', 'red', 'purple', 'senate'];
+  // a narrow tile (phone) shows the two loudest things a wonder does, as signs; a wide one shows the words
+  function wsigns(w) {
+    var s = []; if (w.again) s.push('<i>&#8635;</i>'); if (w.shields) s.push(tkn('icon-shield', w.shields)); if (w.coin) s.push(tkn('coin', w.coin)); if (w.vp) s.push(tkn('icon-vp', w.vp));
+    if (w.destroy) s.push('<i>&#10005;</i>'); if (w.choice) s.push(tkn('res-' + w.choice[0])); return s.slice(0, 2).join('');
+  }
   function strip(p) {
     var G = U.G, P = G.players[p], el = $('s' + p), cur = (U.narr && U.mover != null ? U.mover : E.sideToAct(G)) === p;
     el.classList.toggle('act', cur); if (!P) return;
@@ -206,7 +211,7 @@ var TT_TEST = {};
     var sci = E.sciCounts(G, p), sk = Object.keys(sci); h += '<span class="scis">' + (sk.length ? tkn('sci-' + sk[sk.length - 1]) + '<em class="sc6">' + sk.length + '/6</em>' : '') + '</span>';
     // a player with no wonders yet (first game) gets no empty wonder slots; the rival's cards then share the plate's line
     if (!noW) { h += '<div class="wrow">'; P.wonders.forEach(function (w) {
-      var d = BY[w.id], wc = !w.card && G.built < E.cap(G) && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= E.cap(G) ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + '<span class="wn">' + esc(d.nm) + '</span>' + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
+      var d = BY[w.id], wc = !w.card && G.built < E.cap(G) && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= E.cap(G) ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + '<span class="wn">' + esc(d.nm) + '</span><span class="wx">' + esc(cap(wtx(d.text))) + '</span><span class="ws" aria-hidden="true">' + wsigns(d) + '</span>' + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
     });
     for (var k = P.wonders.length; k < (G.lead && p ? 2 : 4); k++) h += '<span class="wt empty"></span>'; h += '</div>'; }
     if (p === 0 && stg() && !U.first.quiet) h += '<span class="fgst">Age ' + stg() + '<br>of 3</span><button class="btn alt fgk" data-know="1">I know this</button>';
@@ -555,11 +560,8 @@ var TT_TEST = {};
     if (G.over && delay() < 300) { U.narr = false; end(); return; }
     narrate(items, end);
   }
-  // FIXED2: the star (and the glowing popup button) waits until you tap Hints or sit still for about 8 s, then pulses 3 times and holds
-  function armIdle() {
-    clearTimeout(U.idleT); var G = U.G; if (!G || G.over || !U.hintsOn || U.hintShow || U.tut || U.mode !== 'cpu' || !canAct()) return;
-    var k = G.log.length + ':' + G.pend.length; U.idleT = setTimeout(function () { if (U.G === G && G.log.length + ':' + G.pend.length === k && canAct()) showHint(); }, typeof window.TT_IDLE === 'number' ? window.TT_IDLE : 8000);
-  }
+  // Advice comes only from the Hint button. An idle player gets no star and no "best" words: the line just says "Take a glowing card."
+  function armIdle() { clearTimeout(U.idleT); }
   function showHint() { clearTimeout(U.idleT); U.hintShow = true; if (!U.G || U.G.over) return; if (U.G.phase !== 'draft') renderPyr(); render0(); }
   function dock0Lock() { $('acts').innerHTML = ''; var z = $('zoom'); if (z && !z.hidden) { z.hidden = true; z.innerHTML = ''; } }
   function after() {
@@ -681,9 +683,10 @@ var TT_TEST = {};
     });
   }
   function showCity(p) {
-    var G = U.G, b = $('cityd').querySelector('.gx-drawer-body'), h = '<h3>' + esc(name(p)) + '</h3><div class="ref" id="cityref"></div>'; b.innerHTML = h; var c = $('cityref');
+    var G = U.G; if (!G.players[p].cards.length && !G.players[p].wonders.some(function (w) { return w.card; }) && !G.players[p].tokens.length && !(G.x && TT_BOXUI.cityList(p))) { toast('No cards yet.'); return; }
+    var b = $('cityd').querySelector('.gx-drawer-body'), h = '<h3>' + esc(name(p)) + '</h3><div class="ref" id="cityref"></div>'; b.innerHTML = h; var c = $('cityref');
     G.players[p].cards.concat(G.players[p].wonders.filter(function (w) { return w.card; }).map(function (w) { return w.id; })).forEach(function (id) { var w = document.createElement('div'); w.className = 'rc'; w.appendChild(cardEl(BY[id], 104, BY[id].col ? (G.tag || {})[id] : null)); c.appendChild(w); });
-    G.players[p].tokens.forEach(function (id) { c.insertAdjacentHTML('beforeend', '<div class="rc tkr">' + slot(BY[id].stem) + '<b>' + esc(BY[id].nm) + '</b><small>' + esc(BY[id].text) + '</small></div>'); }); if (G.x) c.insertAdjacentHTML('beforeend', TT_BOXUI.cityList(p)); fillArt(c); if (!c.children.length) c.textContent = 'No cards yet.'; GX.show('cityd');
+    G.players[p].tokens.forEach(function (id) { c.insertAdjacentHTML('beforeend', '<div class="rc tkr">' + slot(BY[id].stem) + '<b>' + esc(BY[id].nm) + '</b><small>' + esc(BY[id].text) + '</small></div>'); }); if (G.x) c.insertAdjacentHTML('beforeend', TT_BOXUI.cityList(p)); fillArt(c); GX.show('cityd');
   }
 
   function goalHtml() { var c = U.camp, ns = U.G && U.G.rule && U.G.rule.noSudden; return '<h3>How to win</h3><p><b>Win:</b> most points after 3 ages' + (ns ? '.' : ', 9 war steps, or 6 science symbols.') + '</p>' + (c ? '<p><b>This stop:</b> ' + esc((c.goal.type === 'win' ? '' : c.goal.text + ' ') + c.stop.new) + '</p>' : ''); }

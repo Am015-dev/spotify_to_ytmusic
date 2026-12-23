@@ -73,31 +73,37 @@ function figOptionsFromProbe(pr,s){if(G.cur&&TT[G.cur.t].vol)return [];const p=P
      if(!g.figs.some(f=>isFol(f.k))&&p.sup.car>0&&(g.ty==='C'||g.ty==='R'||g.ty==='M'))o.push({k:'car',l:i,g});
      const mine=g.figs.some(f=>f.p===s&&(f.k==='f'||f.k==='big'));if(mine&&(g.ty==='C'||g.ty==='R')&&p.sup.bld>0)o.push({k:'bld',l:i,g});if(mine&&g.ty==='F'&&p.sup.pig>0)o.push({k:'pig',l:i,g})});return o}
 // the full plan: best placement + follower
-function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t=G.cur.t,places=legalPlacements(t);let best=null;const all=[];
-  for(const q of places){const virt={x:q.x,y:q.y,t,r:q.r};const pr=probe(t,q.r,q.x,q.y);const pv=placeValue(pr,s,lv,virt);
+function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlacements(t0).map(q=>({x:q.x,y:q.y,r:q.r,tt:t0}));
+  // bridge box (switch ex.sp): a bridge laid on the new tile is probed as the bridged kind and is worth 3 less; with no other place at all, a placement with the bridge on a neighbour
+  const brs=G.ex.sp?bridgePlacements(t0,s,!!G.cur.bridged):[];
+  for(const q of brs)if(q.b[0]===key(q.x,q.y))places.push({x:q.x,y:q.y,r:q.r,b:q.b,tt:brKind(t0,(q.b[1]-q.r+4)%2),br:1});
+  if(!places.length){const nb=brs[0];return {place:{act:'place',x:nb.x,y:nb.y,r:nb.r,b:nb.b},fig:{act:'skip'},why:[],bonus:0,figOpt:null,bfv:0,v:0,pr:null}}
+  let best=null;const all=[];
+  for(const q of places){const t=q.tt;const virt={x:q.x,y:q.y,t,r:q.r};const pr=probe(t,q.r,q.x,q.y);const pv=placeValue(pr,s,lv,virt);
     let bonus=0;if(G.ex.tb&&!G.cur.bonus){const b=G.figs.find(f=>f.p===s&&f.k==='bld');if(b){const br=find(b.s);if(pr.groups.some(g=>(g.ty==='C'||g.ty==='R')&&g.roots.includes(br)))bonus=G.stack.length>1?4:0}}
      let bf=null,bfv=0;for(const op of figOptionsFromProbe(pr,s)){const d=descGroup(op.g,pr,lv,virt);const v=figValue(op.k,d,op.g.figs,s,lv);if(v>bfv){bfv=v;bf=op}}
     // wyrm era: a lady on this tile is worth calling when a rival leads her town and I do not; a closed road or town that beats the crown
     let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
     if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
-    const tot=pv.v+bonus+wb+bfv;const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+     const tot=pv.v+bonus+wb+bfv-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
-    // a beatable first rival: mostly a random spot, one claim now and then, never a farmer
-    const r=rnd(100);if(r<EASYK.good){all.sort((a,b)=>b.pv.dl[s]-a.pv.dl[s]);best=all[rnd(Math.min(4,all.length))]}else best=all[rnd(all.length)];
+    // a beatable first rival: mostly a random spot, one claim now and then, never a farmer; bridge spots only when no other spot exists
+    const plain=all.filter(c=>!c.q.br),src=plain.length?plain:all;
+    const r=rnd(100);if(r<EASYK.good){src.sort((a,b)=>b.pv.dl[s]-a.pv.dl[s]);best=src[rnd(Math.min(4,src.length))]}else best=src[rnd(src.length)];
     if(best.bf&&(best.bf.g.ty==='F'||rnd(100)<EASYK.drop))best.bf=null;
     if(!best.bf&&rnd(100)<EASYK.claim){let ops=figOptionsFromProbe(best.pr,s).filter(o=>o.k==='f'&&o.g.ty!=='F');
       if(ops.length&&P(s).style){const mx=Math.max(...ops.map(o=>sty(P(s),o.g.ty)));ops=ops.filter(o=>sty(P(s),o.g.ty)===mx)}   // a styled seat takes its favourite kind of claim
       if(ops.length)best.bf=ops[rnd(ops.length)]}
     if(best.bf&&P(s).sup.f<=EASYK.keep)best.bf=null}
-  const place={act:'place',x:best.q.x,y:best.q.y,r:best.q.r};const fig=best.bf?{act:'fig',k:best.bf.k,l:best.bf.l}:{act:'skip'};
+  const place={act:'place',x:best.q.x,y:best.q.y,r:best.q.r,...(best.q.b?{b:best.q.b}:{})};const fig=best.bf?{act:'fig',k:best.bf.k,l:best.bf.l}:{act:'skip'};
   return {place,fig,why:best.pv.why,bonus:best.bonus,figOpt:best.bf,bfv:best.bfv,v:best.v,pr:best.pr}}
 // hard: one ply ahead. For the best few plans, play them on a copy of the state and ask what the next rival could
 // gain with any tile still in the bag (weighted by how many are left; the hidden order of the bag is never used).
 function lookAhead(s,all){all.sort((a,b)=>b.v-a.v);const top=all.slice(0,HARDK.top);const pool=poolCounts();
   const types=Object.keys(pool).map(Number).filter(t=>!isRiver(t)).sort((a,b)=>pool[b]-pool[a]).slice(0,HARDK.types);if(!types.length)return null;
   const snap=JSON.stringify(G),sim=UI.sim;UI.sim=1;let best=null;
-  try{for(const c of top){G=JSON.parse(snap);FITC.key='';const m=c.q;doPlace({act:'place',x:m.x,y:m.y,r:m.r});
+  try{for(const c of top){G=JSON.parse(snap);FITC.key='';const m=c.q;doPlace({act:'place',x:m.x,y:m.y,r:m.r,b:m.b});
       if(G.step==='fig'&&G.cur.p===s){if(c.bf)doFig({act:'fig',k:c.bf.k,l:c.bf.l});else finishTurn()}
       c.threat=0;if(!G.over&&G.cur.p!==s){const o=G.cur.p;let E=0,W=0;for(const t of types){const L=legalPlacements(t);let bv=0;const step=Math.max(1,Math.floor(L.length/HARDK.cap));
           for(let i=0;i<L.length;i+=step){const q=L[i];const pv=placeValue(probe(t,q.r,q.x,q.y),o,'normal',{x:q.x,y:q.y,t,r:q.r});const v=pv.dl[o]-pv.dl[s];if(v>bv)bv=v}E+=pool[t]*bv;W+=pool[t]}c.threat=W?E/W:0}
@@ -161,7 +167,9 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
     if(G.wyr||G.tow||G.ex.ab){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
-    if(ok)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}
+    if(ok&&AIPLAN.plan.pr)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}   // no pr: the bridge-only placement, its figure is chosen now
+  if(G.step==='keep')return aiKeep(s,lvOf(s));
+  if(G.step==='baz')return aiBaz(s);
   return null}
 // is it time to call the abbot home? When little more can come and there is still time to use him again
 function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r=abbotOut(s),F=G.fd[r],n=nbrCount(F.x,F.y),left=tilesLeft();if(left<G.np*5||lvOf(s)==='easy')return null;
@@ -193,6 +201,32 @@ function aiPre(s,lv){const last=!!G.abq,abs=validMoves(s).filter(m=>m.act==='abb
 function aiCart(s){const lv=lvOf(s);let best=null,bv=-Infinity;
   for(const m of validMoves(s)){if(m.act!=='cart'||m.s<0)continue;const d=descRoot(find(m.s),lv);const v=worth(d,lv)*(d.p!=null?d.p:1);if(v>bv){bv=v;best=m}}
   return best&&bv>2.5?{act:'cart',s:best.s}:{act:'cart',s:-1}}
+// the keep question (switch ex.sp): build a keep over the finished two-tile town when an open feature touching its six squares promises more than the town pays now
+function aiKeep(s,lv){const r=G.cur.keepQ[0].r;if(lv==='easy'||tilesLeft()<=4*G.np)return {act:'keep',yes:0};
+  const ks=G.fd[r].tiles.slice();const ay=unkey(ks[0])[1],by=unkey(ks[1])[1];
+  const perp=ay===by?[[0,-1],[0,1]]:[[-1,0],[1,0]];const area=ks.slice();
+  for(const k of ks){const [x,y]=unkey(k);for(const [dx,dy] of perp)area.push(key(x+dx,y+dy))}
+  const roots=new Set();for(const k of area){const T=G.tiles[k];if(!T)continue;segsOf(T.t).forEach((sg,i)=>{if(sg.ty==='C'||sg.ty==='R'||sg.ty==='M')roots.add(find(T.s0+i))})}
+  let promise=0;for(const rt of roots){if(rt===r)continue;const F=G.fd[rt];if(!F||F.done)continue;const d=descRoot(rt,lv);promise=Math.max(promise,worth(d,lv)*(d.p!=null?d.p:1))}
+  return {act:'keep',yes:promise>worth(descRoot(r,lv),lv)+1?1:0}}
+// the bazaar (switch ex.sp): what a free tile is worth to seat s: the best plan over legal places, a plain look (normal level, no look-ahead, no random)
+function bazWorth(t,s,W){if(t in W)return W[t];const sv=G.cur;let best=null;
+  try{G.cur=Object.assign({},sv,{t});   // figOptionsFromProbe reads the tile in hand
+    for(const q of legalPlacements(t)){const virt={x:q.x,y:q.y,t,r:q.r};const pr=probe(t,q.r,q.x,q.y);let v=placeValue(pr,s,'normal',virt).v;let bfv=0;
+      for(const op of figOptionsFromProbe(pr,s)){const fv=figValue(op.k,descGroup(op.g,pr,'normal',virt),op.g.figs,s,'normal');if(fv>bfv)bfv=fv}
+      if(best==null||v+bfv>best)best=v+bfv}}
+  finally{G.cur=sv}
+  return W[t]=best==null?0:best}
+// the bazaar answers: the picker's tile and price, a bidder's bid, the picker's take or sell. Limit = half of (worth of the tile up - mean worth of the other free tiles), rounded down, at most the score
+function aiBaz(s){const b=G.baz,lv=lvOf(s),W={};const wt=t=>bazWorth(t,s,W);const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;const sc=P(s).score;
+  if(b.pick==null){if(lv==='easy')return {act:'pick',i:rnd(b.tiles.length),b:0};
+    let bi=0,bw=-Infinity;b.tiles.forEach((t,i)=>{const w=wt(t);if(w>bw){bw=w;bi=i}});
+    const mo=mean(b.tiles.filter((_,i)=>i!==bi).map(wt));
+    return {act:'pick',i:bi,b:Math.max(0,Math.min(6,Math.floor((bw-mo)/2),sc))}}
+  const lim=Math.min(sc,Math.floor((wt(b.pick.t)-mean(b.tiles.map(wt)))/2));
+  if(b.ask.length){if(lv==='easy')return {act:'nobid'};const amt=b.bid+1;return amt<=lim&&amt<=99?{act:'bid',b:amt}:{act:'nobid'}}
+  if(lv==='easy')return {act:'sell'};
+  return b.bid<=lim?{act:'take'}:{act:'sell'}}
 // ---------- the advisor: the normal computer's choice, in plain words ----------
 function adviceText(plan,s){const bits=[];const nm=i=>P(i).nm;
   for(const w of plan.why){if(w.k==='close'){const others=w.win.filter(i=>i!==s);bits.push(`closes the ${FEAT[w.ty]} for ${Math.round(w.pts)} points${w.win.includes(s)?'':' (for '+others.map(nm).join(' & ')+')'}${w.mine?` and frees your follower${w.mine>1?'s':''}`:''}`)}
