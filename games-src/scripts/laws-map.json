@@ -422,7 +422,7 @@
   }
  },
  "thornbound": {
-  "play": "Play: the full game against one computer player, as offered (every switch off)",
+  "play": "Play: the full game against one computer player, as offered (every extra on)",
   "start": [
    "[data-a=play]",
    "[data-a=np][data-v=\"2\"]",
