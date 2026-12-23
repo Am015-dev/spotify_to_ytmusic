@@ -95,7 +95,7 @@ function showScore(d,next,final){const cells=featCells(d.r,d.k),w=d.win.length?d
 function finalSteps(){const L=[];
   for(const d of finalScores().det){let by1=null,pts=d.pts;
     if(d.ty==='F'){by1=d.ptsBy;pts=by1[d.win[0]]}
-    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='G$'?`${who(d.win[0])} +${d.pts}: gold bars`:d.ty==='FR'?`${who(d.win[0])} +${d.pts}: fruit`:d.ty==='GF'?`${who(d.win[0])} +${d.pts}: gifts`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':d.k==='rob'?'the robber':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
+    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='G$'?`${who(d.win[0])} +${d.pts}: gold bars`:d.ty==='FR'?`${who(d.win[0])} +${d.pts}: fruit`:d.ty==='MK'?`${who(d.win[0])} +${d.pts}: the tanners`:d.ty==='GF'?`${who(d.win[0])} +${d.pts}: gifts`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':d.k==='rob'?'the robber':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
     if(pts)L.push(n=>showScore({r:d.r,pts,by1,win:d.win,n:d.n,cap},n,true))}
   for(const p of G.pl)if(p.end.goods)L.push(n=>showScore({r:-1,pts:p.end.goods,win:[p.i],cap:`${who(p.i)} +${p.end.goods}: most goods`},n,true));
   return L}
