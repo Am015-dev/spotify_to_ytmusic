@@ -332,7 +332,7 @@ function doFlea(m){const k=m.k,F=G.fv;
   lg(`A fever flea lands on “${TT[G.tiles[k].t].n}”.`,'bad');fx('flea',{k,home:fs.length});
   if(fs.length){lg(`The flea sends home the figures of ${[...new Set(fs.map(f=>P(f.p).nm))].join(', ')}.`,'bad');sendHome(fs);if(hit)G.spr.id=null}
   if(t){G.tow[k].f=null;P(t.p).sup[t.k]++;lg(`The flea sends the ${FIGN[t.k]} home from the tower top.`,'bad')}
-  if(acrOn(k).length){for(const s of acrOn(k))P(s).sup.f++;G.acr[k]=[];lg('The flea sends the acrobats home.','bad')}
+  if(acrOn(k).length){if(G.spr&&G.spr.k===k&&(''+G.spr.id).startsWith('acro:'))G.spr.id=null;for(const s of acrOn(k))P(s).sup.f++;G.acr[k]=[];lg('The flea sends the acrobats home.','bad')}
   fevSettle();finishTurn()}
 // flight (switch pl, part 2): in step 'place', once a turn, one own follower may flee. Offered only for a follower on a tile with a side in common with a
 // flea tile or an active outbreak (shortcut: the book lets every follower flee; this only narrows the list). The way runs tile to tile inside the feature,
