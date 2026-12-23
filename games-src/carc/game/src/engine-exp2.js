@@ -273,9 +273,11 @@ function doCapno(){lg(`${P(G.cur.p).nm} puts no figure in the capital.`);G.step=
 function doCapov(m){const c=G.cur;G.cap.ov=m.q;lg(`${P(c.p).nm}’s overseer is in the ${m.q}.`,'good');fx('capov',{q:m.q});G.step=null;capEnd()}
 function capEnd(){const c=G.cur;if(c.keepQ&&c.keepQ.length){G.step='keep';return}afterKeeps()}
 // step capout: the head of c.coq is the seat asked about one feature and quarter; it moves its figures one by one or says capstay
-function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>f.p===c.coq[0].p))c.coq.shift();
+// a garden takes only an abbot
+const capoutOK=(e,f)=>f.p===e.p&&(G.fd[find(e.r)].ty!=='G'||f.k==='abb');
+function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>capoutOK(c.coq[0],f)))c.coq.shift();
   if(c.coq.length)return;c.coq=null;G.step=null;scoreDone()}
-function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>f.p===e.p).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
+function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>capoutOK(e,f)).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
 function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);G.figs.push({p:e.p,k:m.k,s:e.r});
   lg(`${P(e.p).nm}’s ${FIGN[m.k]} leaves the ${e.q} of the capital for the feature.`,'good');fx('capout',{p:e.p,q:e.q,k:m.k,r:e.r});capoutNext()}
 // step capend (the end of the game, when the market holds figures and the overseer is not in it): one figure at a time, round the table
@@ -284,7 +286,7 @@ function capEndStart(){if(!G.cap||G.cap.ov==='market'||!G.cap.q.market.length)re
   G.step='capend';lg('The last tile is down: the figures in the capital’s market go onto the fields beside a finished town.','big');capEndNext();return true}
 // the fields that touch a finished town, by their lowest segment number
 function capFields(){const low=new Map();for(let i=0;i<G.par.length;i++){const r=find(i);if(!low.has(r))low.set(r,i)}
-  return [...low].filter(([r])=>G.fd[r]&&G.fd[r].ty==='F'&&fieldCities(G.fd[r]).size>0).map(([r,s])=>s)}
+  return [...low].filter(([r])=>G.fd[r]&&G.fd[r].ty==='F'&&fieldCities(G.fd[r]).size>0&&!figsIn(r).some(f=>f.k==='brn')).map(([r,s])=>s)}
 function capEndMoves(p){const o=[];for(const k of new Set(G.cap.q.market.filter(f=>f.p===p).map(f=>f.k)))for(const s of capFields())o.push({act:'capend',k,s});return o.concat([{act:'capstay'}])}
 function capEndNext(){const q=G.cap.eq;while(q.length&&!capEndMoves(q[0]).some(m=>m.act==='capend'))q.shift();if(q.length)return;G.cap.eq=null;endGame()}
 function doCapend(m){const p=G.cap.eq[0],i=G.cap.q.market.findIndex(f=>f.p===p&&f.k===m.k);G.cap.q.market.splice(i,1);G.figs.push({p,k:m.k,s:m.s});

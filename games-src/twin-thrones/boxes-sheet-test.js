@@ -26,6 +26,7 @@ async function run(b, W, H) {
     try {
       const board = await p.evaluate(() => TT_BOXUI.board(TT_TEST.U.G));
       if (k === 'place') { await tap('[data-askpick]'); await tap('[data-gp="3"]'); } else if (board) { const s = '#pyr .card.wipe'; const id = await p.locator(s).last().getAttribute('id'); await tap('#' + id); await tap('#' + id); }
+      else if (k === 'plotkeep') { await p.locator('[data-askpick]').last().tap(); await tap('[data-ans="bottom"]'); }
       else if (await p.locator('[data-hall-ans]').count()) await tap('[data-hall-ans]'); else { await tap('[data-ans="0"]'); if (await p.locator('[data-ans="0"].arm').count()) await tap('[data-ans="0"]'); }
       if (await p.evaluate(k => { const q = TT_TEST.U.G.pend[0]; return !!q && q.pl === 0 && q.k === k && q.n !== 1; }, k)) say(k + ': the tap did not answer');
     } catch (e) { say(k + ': ' + e.message.slice(0, 200)); }

@@ -286,11 +286,21 @@ const PAGES=[
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box, the hills box, the circus box and the first small sets are in.'],
-   ['line','More of the published expansions are on the way.'],
+   ['line','The base game and more than forty added boxes are in, big and small. This book shows only the boxes that are switched on.'],
+   ['line','Left out: half tiles, country maps, toll houses, the fog game and a few single tiles. Their rules or pictures are not public, or they need another board.'],
+   ['line','Tile faces that nobody has published are our own: the third river, the edges of the start boards, seven betting tiles.'],
+   ['line','In the royal messages the game moves the marker for you.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],
   ['note','Open <b>Diary</b> to read what happened in this game.']]}];
+// a page of an added box shows only when its box is in play (on the start screen: when it is switched on)
+const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'wy',lady:'wy',towers:'tw',prisoners:'tw',abbey:'ab',cart:'ab',granary:'ab',bridge:'sp',keep:'sp',bazaar:'sp',shepherd:'hi',hills:'hi',circus:'ci',acrobats:'ci',showmaster:'ci',
+  small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm'};
+// pages that share several small boxes: [switches, name, number of blocks]; only the parts in play are shown
+const PAGE_PARTS={small1:[['sg sk','sieges',2],['sh','shrines',2],['fe','festival',1]],small2:[['cs c2','field signs',1],['c2','',1],['ph','shadow helper',1],['lb','little buildings',1]],small4:[['mg','mage and witch',2],['wr','wind roses',3]],small3:[['go','gold',3],['fl','gliders',2]]};
+for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks;if(ks)p.on=()=>{const e=G&&G.ex&&!G.over&&G.order.length?G.ex:UI.setup||{},has=q=>q.split(' ').some(k=>e[k]);
+  if(parts){const on=parts.filter(q=>has(q[0])),t=on.map(q=>q[1]).filter(Boolean).join(', ');let i=0;p.blocks=[];for(const q of parts){if(has(q[0]))p.blocks.push(...all.slice(i,i+q[2]));i+=q[2]}if(t)p.title=t[0].toUpperCase()+t.slice(1)}
+  return has(ks)}}
 GXR.init({key:'rampart-and-vine',title:'How to play',pages:PAGES,onClose:()=>schedAI(),
   colors:{paper:'#fbf3e0',ink:'#2d2016',soft:'#554332',line:'#e0cda6',head:'#6b1c2c',headInk:'#fdf1d8',go:'#a94a29',goInk:'#ffffff',tile:'#e7dcbb'}});
 })();

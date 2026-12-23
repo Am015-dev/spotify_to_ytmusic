@@ -212,6 +212,9 @@ function playAI(X,label){let n=0,bad=null;
     const res=X.performMove(m,s);n++;if(!res.success){bad='ai move refused '+JSON.stringify(m);break}
     const v=X.checkInvariants();if(v.length){bad='after '+JSON.stringify(m)+': '+v.join('; ');break}}
   ok(!bad,label+' '+(bad||''));ok(X.G.over,label+' ends (moves '+n+')');return n}
+// a computer answers every step whatever game a person picks (a rival on a priory too)
+{let n=0,sw=0;for(let g=1;g<=14;g++){const X=fresh({sl:true},3,g),r=gen(g);let k=0;while(!X.G.over&&k++<4000){const s=X.sideToAct();let m;if(X.G.step==='fairk'){const v=X.validMoves(s);m=v.find(q=>q.kind==='swap')||v[Math.floor(r()*v.length)]}else m=X.aiMove(s);if(!m){ok(false,'no computer move '+X.G.step);break}if(m.act==='swapw')sw++;const q=X.performMove(m,s);if(!q.success){ok(false,'computer move refused '+JSON.stringify(m));break}}if(X.G.over)n++}
+ eqT('14 games end when swap is always picked',14,n);ok(sw>50,'swaps happened ('+sw+')')}
 const T0=Date.now();
 for(let seed=1;seed<=6;seed++){for(const np of [2,3,5]){tst('ai game seed '+seed+' np '+np,()=>{playAI(fresh({sl:true},np,seed),'ai sl seed'+seed+' np'+np)})}}
 for(let seed=1;seed<=6;seed++){tst('ai game np 3 mixed seed '+seed,()=>{playAI(fresh({sl:true,ic:true,tb:true,wy:true,tw:true,ab:true,hi:true,ph:true},3,seed),'ai mixed seed'+seed)})}
