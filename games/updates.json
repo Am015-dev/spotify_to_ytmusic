@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-23",
+  "game": "doorkick-dungeon",
+  "title": "Four more sets",
+  "items": [
+   "The finished expansions are on",
+   "A told journey: Please Knock, 20 stops",
+   "Curses end when their card says",
+   "Stacked Decks",
+   "Hooves and Scales",
+   "Deeper Cellars, Tooth and Fossil"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "nebula-aces",
   "title": "A drifting wreck",
   "items": [
@@ -132,17 +146,6 @@
    "Real goals for 17, 18 and 23",
    "Three kinds of traps",
    "Every modifier card"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "doorkick-dungeon",
-  "title": "Expansions and Please Knock",
-  "items": [
-   "The finished expansions are on",
-   "A told journey: Please Knock, 20 stops",
-   "Curses end when their card says"
   ],
   "check": ""
  },
