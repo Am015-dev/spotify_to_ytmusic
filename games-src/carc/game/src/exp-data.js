@@ -309,4 +309,17 @@ TT.push({"id":"WY_CcCc_l","set":"wy","n":"Two corner towns, a lady (banner)","c"
 {"id":"SL_RFR","set":"sl","n":"Two roads to the fair, north and south","c":1,"e":["R","F","R","F"],"C":[],"R":[{"e":[0]},{"e":[2]}],"V":[],"F":[{"h":[1,2,3,4],"ac":[]},{"h":[0,5,6,7],"ac":[]}],"fair":1},
 {"id":"SL_RRr","set":"sl","n":"A road to the fair, a bend beside it","c":1,"e":["F","R","R","R"],"C":[],"R":[{"e":[3]},{"e":[1,2]}],"V":[],"F":[{"h":[7,0,1,2,5,6],"ac":[]},{"h":[3,4],"ac":[]}],"fair":1},
 {"id":"SL_RRRR","set":"sl","n":"Four roads meet round the fair","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0]},{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"fair":1},
-{"id":"SL_RrR","set":"sl","n":"A bend in the northeast, a road to the fair","c":1,"e":["R","R","F","R"],"C":[],"R":[{"e":[0,1]},{"e":[3]}],"V":[],"F":[{"h":[0,3,4,5,6,7],"ac":[]},{"h":[1,2],"ac":[]}],"fair":1});
+{"id":"SL_RrR","set":"sl","n":"A bend in the northeast, a road to the fair","c":1,"e":["R","R","F","R"],"C":[],"R":[{"e":[0,1]},{"e":[3]}],"V":[],"F":[{"h":[0,3,4,5,6,7],"ac":[]},{"h":[1,2],"ac":[]}],"fair":1},
+{"id":"DA_C4","set":"da","n":"Town all round, a festival hall","c":1,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"hall":1},
+{"id":"DA_RRRR","set":"da","n":"Round church, four roads end at it","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0]},{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"mon":1,"lily":1},
+{"id":"DA_RR","set":"da","n":"Church with golden domes, two roads end at it","c":1,"e":["F","R","R","F"],"C":[],"R":[{"e":[1]},{"e":[2]}],"V":[],"F":[{"h":[3,4],"ac":[]},{"h":[5,6,7,0,1,2],"ac":[]}],"mon":1,"lily":1},
+{"id":"BE_CcR","set":"be","n":"Corner town, a bend round a betting tent","c":1,"e":["C","R","R","C"],"C":[{"e":[0,3]}],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[2,5],"ac":[0]},{"h":[3,4],"ac":[]}],"bet":1},
+{"id":"BE_CcRp","set":"be","n":"Corner town with a banner, a bend round a betting tent","c":1,"e":["C","R","R","C"],"C":[{"e":[0,3],"p":1}],"R":[{"e":[1,2]}],"V":[],"F":[{"h":[2,5],"ac":[0]},{"h":[3,4],"ac":[]}],"bet":1},
+{"id":"BE_CR","set":"be","n":"Town edge, a bend round a betting tent","c":1,"e":["R","R","C","F"],"C":[{"e":[2]}],"R":[{"e":[0,1]}],"V":[],"F":[{"h":[1,2],"ac":[]},{"h":[0,3,6,7],"ac":[0]}],"bet":1},
+{"id":"BE_RFR","set":"be","n":"Straight road past a betting tent","c":1,"e":["F","R","F","R"],"C":[],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[7,0,1,2],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"bet":1},
+{"id":"BE_RR","set":"be","n":"Bend round a betting tent","c":1,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[5,6],"ac":[]},{"h":[7,0,1,2,3,4],"ac":[]}],"bet":1},
+{"id":"BE_C","set":"be","n":"Town edge, a betting tent before it","c":1,"e":["C","F","F","F"],"C":[{"e":[0]}],"R":[],"V":[],"F":[{"h":[2,3,4,5,6,7],"ac":[0]}],"bet":1},
+{"id":"BE_CC","set":"be","n":"Two towns, a betting tent between them","c":1,"e":["C","F","C","F"],"C":[{"e":[0]},{"e":[2]}],"R":[],"V":[],"F":[{"h":[2,3,6,7],"ac":[0,1]}],"bet":1},
+{"id":"BE_RRR","set":"be","n":"Three roads, a betting tent at the fork","c":1,"e":["F","R","R","R"],"C":[],"R":[{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[7,0,1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"bet":1},
+{"id":"BE_CCC","set":"be","n":"Town on three sides, a betting tent before it","c":1,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}],"bet":1},
+{"id":"BE_CRF","set":"be","n":"Town edge, a straight road past a betting tent","c":1,"e":["C","R","F","R"],"C":[{"e":[0]}],"R":[{"e":[1,3]}],"V":[],"F":[{"h":[2,7],"ac":[0]},{"h":[3,4,5,6],"ac":[]}],"bet":1});
