@@ -474,6 +474,7 @@
    "name": "The first expansion: Strange Season",
    "year": 2025,
    "switch": "one switch for each of its 7 parts, off by default",
+   "offered": true,
    "items": [
     {
      "what": "Neutral crew cards of the flying ship",
@@ -712,7 +713,7 @@
     },
     {
      "rule": "Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken",
-     "state": "part",
+     "state": "ours",
      "test": "game/x-table-test.js D2",
      "source": "BOOK",
      "change": "A broken deal gives your deal card to the other player",

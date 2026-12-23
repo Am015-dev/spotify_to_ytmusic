@@ -237,6 +237,25 @@ tst('bazaar: a bazaar tile drawn from the stack sets bazDue; an auctioned tile d
   X2.performMove(X2.validMoves(0).find(m=>m.act==='place'),0);while(X2.G.step==='fig')X2.performMove({act:'skip'},0);
   eqT('auctioned tile: no new auction',[null,null],[X2.G.bazDue,X2.G.baz]);});
 tst('bazaar: none without the switch',()=>{const X=fresh({},3,1);eqT('no bazaar state',undefined,X.G.baz);eqT('no queue',undefined,X.G.bazQ);});
+// ---- bazaar without bidding (rules.nobid): each seat in turn takes one tile, no money moves ----
+tst('nobid: picks in turn order, only price 0, the last seat gets the last tile, no score change',()=>{const X=fresh({sp:true},3,1);X.G.rules={nobid:true};startAuction(X,0);
+  const before=X.G.pl.map(p=>p.score);eqT('picker seat 1',1,X.sideToAct());
+  eqT('only pick at 0',true,X.validMoves().every(m=>m.act==='pick'&&m.b===0));eqT('3 tiles, 3 moves',3,X.validMoves().length);
+  eqT('price 1 refused',false,X.isLegal({act:'pick',i:0,b:1},1));
+  ok(X.performMove({act:'pick',i:0,b:0},1).success,'seat 1 takes a tile');eqT('seat 1 owns one',true,X.G.baz.own[1]!=null);eqT('seat 2 next',2,X.sideToAct());
+  ok(X.performMove({act:'pick',i:0,b:0},2).success,'seat 2 takes a tile');eqT('seat 0 gets the last tile',true,X.G.bazQ.some(q=>q.p===0&&q.t!=null));
+  eqT('no auction left',null,X.G.baz);eqT('scores unchanged',before,X.G.pl.map(p=>p.score));eqT('invariants',[],X.checkInvariants());});
+tst('nobid: laying order 1, 2, 0 after the picks',()=>{const X=fresh({sp:true},3,1);X.G.rules={nobid:true};startAuction(X,0);
+  X.performMove({act:'pick',i:0,b:0},1);X.performMove({act:'pick',i:0,b:0},2);
+  const seen=layAll(X);eqT('laying order',[1,2,0],seen);eqT('invariants',[],X.checkInvariants());});
+tst('nobid: a pick at a price is refused, a pick at 0 is accepted',()=>{const X=fresh({sp:true},3,1);X.G.rules={nobid:true};startAuction(X,0);
+  eqT('refused',false,X.performMove({act:'pick',i:0,b:3},1).success);eqT('accepted',true,X.performMove({act:'pick',i:0,b:0},1).success);});
+tst('nobid: one random whole game with pick at 0 only, invariants hold, the game ends',()=>{const X=fresh({sp:true},3,777);X.G.rules={nobid:true};const rnd=gen(77);let steps=0,bad=null,picks=0;
+  while(!X.G.over&&steps<8000){const s=X.sideToAct();const ms=X.validMoves(s);if(!ms.length){bad='no move in '+X.G.step;break}
+    const m=ms[Math.floor(rnd()*ms.length)];if(m.act==='pick'){picks++;if(m.b!==0){bad='price '+m.b;break}}
+    const r=X.performMove(m,s);if(!r.success){bad='refused '+JSON.stringify(m);break}
+    const v=X.checkInvariants();if(v.length){bad='after move '+steps+': '+v.join('; ');break}steps++}
+  ok(!bad,'random game: '+bad);ok(!!X.G.over,'game ends (steps '+steps+')');ok(picks>0,'some picks');});
 // whole random games (invariants after every move; the game ends)
 const BSETS=[[{sp:true},2],[{sp:true},3],[{sp:true},4],[{sp:true},5],[{sp:true,ic:true,tb:true,wy:true,tw:true,kr:true,ab:true},3],[{sp:true,ic:true,tb:true,wy:true,tw:true,kr:true,ab:true},5]];
 BSETS.forEach(([ex,np],i)=>tst(`bazaar random game ${i+1}: ${np} players, ${Object.keys(ex).length} switches`,()=>{const X=fresh(ex,np,300+i);const rnd=gen(40+i);let steps=0,bad=null,picks=0;

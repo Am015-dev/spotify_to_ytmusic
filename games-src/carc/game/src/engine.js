@@ -77,6 +77,7 @@ const SETN={
   go:'Gold',
   lb:'Little buildings',
   fl:'Gliders',
+  rb:'Robbers',
   wr:'Wind roses',
   mg:'Spellcasters',
   };
@@ -94,6 +95,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
    if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
    if(ex.mg)G.mag={m:null,w:null};   // the mage and the witch (switch mg): neutral figures, off the map at first; see mageAsk
+   if(ex.rb)G.rq=null;   // the robbers (switch rb): the step's asked seats, see robAsk; each seat's robber is p.rob (null: in stock, else its score)
   if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
    if(ex.hi)G.bag=SHEEP_BAG.slice();   // the hills box: the sheep bag (see drawSheep)
    // the circus box (switch ex.ci): the ring tile holds the tent; the bag gives each circus tile its value (see scoreCircus)
@@ -103,7 +105,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const brN=np<=4?3:2;if(ex.sp){G.brTotal=brN*np;G.keeps=[];G.keepTotal=brN*np}   // bridge supply: each seat has brN bridges and brN keeps; G.keeps holds the keeps built
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
-      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
+      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
   // little buildings (switch lb): G.bl maps a tile key to its buildings ('h','t','s'); each seat has floor(18/np) of them, dealt h,t,s,h,t,s...
   if(ex.lb){G.bl={};const n=Math.floor(18/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
@@ -188,9 +190,9 @@ function nextPlayer(first){const p=first?G.first||0:(G.cur.p+1)%G.np;startTurn(p
 // a sprite still on the board pays its owner 1 point at the start of each of his turns
 function spritePoint(p){if(G.spr&&G.spr.id&&G.spr.id.startsWith('acro:')){   // a sprite on an acrobat stack: 1 point for each acrobat of its owner there
     const seat=+G.spr.id.split(':')[2];const n=seat===p?acrOn(G.spr.k).filter(s=>s===p).length:0;
-    if(n){const o=P(p);o.score+=n;o.sc.extra+=n;lg(`${o.nm}’s sprite brings ${n} point${n>1?'s':''}.`,'good');fx('score',{r:-1,pts:n,win:[p],by:p,fs:[],extra:'sprite',k:G.spr.k})}
+    if(n){const o=P(p);pay(p,n,'extra','sprite');lg(`${o.nm}’s sprite brings ${n} point${n>1?'s':''}.`,'good');fx('score',{r:-1,pts:n,win:[p],by:p,fs:[],extra:'sprite',k:G.spr.k})}
     return}
-  if(G.spr&&G.spr.id){const sf=G.figs.find(f=>f.s+f.k+f.p===G.spr.id);if(sf&&sf.p===p){const o=P(p);o.score+=1;o.sc.extra+=1;lg(`${o.nm}’s sprite brings 1 point.`,'good');fx('score',{r:find(sf.s),pts:1,win:[p],by:p,fs:[],extra:'sprite'})}}}
+  if(G.spr&&G.spr.id){const sf=G.figs.find(f=>f.s+f.k+f.p===G.spr.id);if(sf&&sf.p===p){const o=P(p);pay(p,1,'extra','sprite');lg(`${o.nm}’s sprite brings 1 point.`,'good');fx('score',{r:find(sf.s),pts:1,win:[p],by:p,fs:[],extra:'sprite'})}}}
 function startTurn(p,bonus){if(G.over)return;
   // a sprite still on the board pays its owner 1 point at the start of each of his turns
   if(!bonus)spritePoint(p);
@@ -234,7 +236,7 @@ function roseLaid(t,r,x,y,p){if(TT[t].rose===5){G.rose={k:5,r,x,y};return}
   const R=G.rose;if(!R||TT[t].rose==null||TT[t].rose>3)return;
   let dx=x-R.x,dy=y-R.y;for(let i=0;i<R.r;i++){const z=dx;dx=dy;dy=-z}   // one quarter turn back per step
   if(!inQuarter(TT[t].rose,dx,dy))return;
-  const o=P(p);o.score+=3;o.sc.extra+=3;lg(`${o.nm} lays “${TT[t].n}” in its own quarter of the wind rose: 3 points.`,'good');fx('score',{r:-1,pts:3,win:[p],by:p,fs:[],extra:'rose',k:key(x,y)})}
+  const o=P(p);pay(p,3,'extra','rose');lg(`${o.nm} lays “${TT[t].n}” in its own quarter of the wind rose: 3 points.`,'good');fx('score',{r:-1,pts:3,win:[p],by:p,fs:[],extra:'rose',k:key(x,y)})}
 // the questions before the figure step, asked one after the other (flags c.goldDone; the mage and robber switches do not exist here).
 // With no switch on it is the figure step alone: G.step='fig', or finishTurn when no figure can be placed.
 function preFig(){const c=G.cur;
@@ -404,7 +406,7 @@ function wyrFigMoves(pi,T,o){const p=P(pi);
 // my abbot may come home early, on a turn in which I place no figure: it scores 1 for its tile and 1 for each neighbour there is now.
 // Not when this very tile finishes its ring: then it scores 9 by itself.
 function abbotOut(pi){const f=G.figs.find(q=>q.p===pi&&q.k==='abb');if(!f)return null;const r=find(f.s),F=G.fd[r];return nbrCount(F.x,F.y)<9?r:null}
-function doAbbot(){const c=G.cur,p=P(c.p),r=abbotOut(c.p),F=G.fd[r],pts=nbrCount(F.x,F.y),fs=figsIn(r);p.score+=pts;p.sc.priory+=pts;
+function doAbbot(){const c=G.cur,p=P(c.p),r=abbotOut(c.p),F=G.fd[r],pts=nbrCount(F.x,F.y),fs=figsIn(r);pay(c.p,pts,'priory','abbot');
   lg(`${p.nm} takes the abbot back from the ${FEAT[F.ty]}: ${pts} points.`,'good');fx('score',{r,pts,win:[c.p],by:c.p,fs:fs.map(f=>[f.p,f.k]),early:1});
   for(const f of fs){if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;P(f.p).sup[f.k]++;G.figs.splice(G.figs.indexOf(f),1)}fx('home',r);G.stats.scored['abbot-early']=(G.stats.scored['abbot-early']||0)+1;c.scored.push({r,pts,win:[c.p],ty:F.ty});finishTurn()}
 function figsIn(root){return G.figs.filter(f=>find(f.s)===root)}
@@ -437,7 +439,7 @@ function flockDraw(f,r){if(!G.bag.length){lg('The sheep bag is empty. Nothing is
   f.sh.push(n);lg(`${P(f.p).nm}’s shepherd brings in ${n} sheep.`,'good');fx('flock',{p:f.p,k:G.sk[f.s],n})}
 // drive home: the sum of all tokens of the field's shepherds is paid to each shepherd's owner; the tokens go back into the bag, the shepherds go home
 function flockHome(r,by){const shs=shepOf(r);const sum=shs.reduce((a,f)=>a+(f.sh||[]).reduce((b,n)=>b+n,0),0);const owners=[...new Set(shs.map(f=>f.p))];
-  if(sum>0)for(const p of owners){P(p).score+=sum;P(p).sc.field+=sum}
+  if(sum>0)for(const p of owners)pay(p,sum,'field','flock');
   lg(sum>0?`The flock is driven home: ${owners.map(p=>P(p).nm).join(' and ')} score ${sum} each.`:'The shepherds drive their flock home. No sheep.','good');
   if(sum>0)fx('score',{r,pts:sum,win:owners,by,fs:[],extra:'flock'});
   sendHome(shs);fx('home',r)}
@@ -514,7 +516,7 @@ function payKeeps(){const c=G.cur;if(!G.keeps||!G.keeps.length)return;let change
     for(const K of G.keeps){if(K.paid||K.born>=G.turn)continue;
       const cand=(c.fin||[]).filter(e=>e.keys.some(k=>K.area.includes(k)));if(!cand.length)continue;
       const pts=cand.reduce((a,b)=>b.pts>a.pts?b:a).pts,o=P(K.p);
-      o.score+=pts;o.sc.town+=pts;
+      pay(K.p,pts,'town','keep');
       if(K.k){o.sup[K.k]++;K.k=null}
       K.paid=1;lg(`${o.nm}’s keep earns ${pts} points.`,'good');fx('score',{r:K.r,pts,win:[K.p],by:c.p,fs:[],extra:'keep'});
       (c.fin=c.fin||[]).push({r:K.r,pts,keys:K.ks});if(G.ex.go)(c.gl=c.gl||[]).push({ks:K.area.slice(),win:[K.p]});changed=true}}}
@@ -594,12 +596,12 @@ function scoreCircus(){const C=G.cir;if(!C||C.at==null)return;const near=new Set
   for(const f of G.figs){if(!isFol(f.k)||!near.has(G.sk[f.s]))continue;pts[f.p]=(pts[f.p]||0)+v}
   for(const k of near)for(const s of acrOn(k))pts[s]=(pts[s]||0)+v;   // each acrobat is a follower on its tile
   for(const K of G.keeps||[]){if(!K.k||!K.ks.some(k=>near.has(k)))continue;pts[K.p]=(pts[K.p]||0)+v}
-  for(const p of Object.keys(pts).map(Number)){const o=P(p),n=pts[p];o.score+=n;o.sc.extra+=n;lg(`${o.nm}’s followers in the circus earn ${n}.`,'good')}
+  for(const p of Object.keys(pts).map(Number)){const o=P(p),n=pts[p];pay(p,n,'extra','circus');lg(`${o.nm}’s followers in the circus earn ${n}.`,'good')}
   fx('circus',{k:C.at,val:v,pts})}
 // the showmaster: 2 points for each circus or acrobat tile on his tile and the eight round it, even without the majority
 function showPts(k){const n=ciNine(k).filter(q=>G.tiles[q]&&(TT[G.tiles[q].t].cir||TT[G.tiles[q].t].acr)).length;return 2*n}
 // a feature is scored with the showmasters on it (the figures listed in fs, before they go home)
-function showAward(fs,r,by){for(const f of fs){if(f.k!=='shw')continue;const pts=showPts(G.sk[f.s]);if(!pts)continue;const o=P(f.p);o.score+=pts;o.sc.extra+=pts;
+function showAward(fs,r,by){for(const f of fs){if(f.k!=='shw')continue;const pts=showPts(G.sk[f.s]);if(!pts)continue;const o=P(f.p);pay(f.p,pts,'extra','show');
   lg(`${o.nm}’s showmaster was on the scored feature. ${o.nm} scores ${pts}.`,'good');fx('score',{r,pts,win:[f.p],by,fs:[],extra:'show'})}}
 
 // ---------- the bazaar auction (switch ex.sp) ----------
@@ -630,6 +632,7 @@ function bazPay(from,to,amt){if(from!=null){P(from).score-=amt;P(from).sc.extra-
 function bazEnd(owner,from,to,amt){const b=G.baz,t=b.pick.t;b.own[owner]=t;b.pick=null;bazPay(from,to,amt);
   fx('sold',{t,p:owner,b:amt,to});lg(to==null?`${P(owner).nm} takes “${TT[t].n}” for ${amt}, paid to nobody.`:`${P(owner).nm} gets “${TT[t].n}”; ${amt} points ${from===owner?'to '+P(to).nm:'from '+P(from).nm}.`,'good');nextPicker()}
 function doBaz(m){const b=G.baz,pk=b.who,pp=P(pk);
+  if(m.act==='pick'&&G.rules&&G.rules.nobid){const t=b.tiles.splice(m.i,1)[0];b.own[pk]=t;lg(`${pp.nm} takes "${TT[t].n}".`);fx('sold',{t,p:pk,b:0,to:null});nextPicker();return}   // bazaar without bidding: the tile is his at once, nothing paid
   if(m.act==='pick'){const t=b.tiles.splice(m.i,1)[0];b.pick={t,b:m.b};b.bid=m.b;b.top=null;b.ask=[];
     for(let i=1;i<G.np;i++){const q=(pk+i)%G.np;if(b.own[q]==null)b.ask.push(q)}
     lg(`${pp.nm} puts “${TT[t].n}” up at ${m.b}.`);
@@ -643,7 +646,7 @@ function doBaz(m){const b=G.baz,pk=b.who,pp=P(pk);
   if(m.act==='sell')bazEnd(b.top,b.top,pk,b.bid);   // the picker sells: the top bidder owns it and pays him
 }
 function bazMoves(){const b=G.baz;
-  if(b.pick==null){const o=[];b.tiles.forEach((t,i)=>{for(let x=0;x<=6;x++)o.push({act:'pick',i,b:x})});return o}
+  if(b.pick==null){const o=[];b.tiles.forEach((t,i)=>{if(G.rules&&G.rules.nobid){o.push({act:'pick',i,b:0});return}for(let x=0;x<=6;x++)o.push({act:'pick',i,b:x})});return o}
   if(b.ask.length){const o=[];for(let x=b.bid+1;x<=b.bid+5;x++)o.push({act:'bid',b:x});return o.concat([{act:'nobid'}])}
   return [{act:'take'},{act:'sell'}]}
 // the carts of this turn, in turn order from the mover: each drives to a free feature it can reach, or goes home
@@ -712,12 +715,12 @@ function doAcro(m){const c=G.cur,p=P(c.p);p.sup.f--;(G.acr[m.k]=G.acr[m.k]||[]).
 function doPyr(m){const c=G.cur,L=G.acr[m.k].slice(),by={};
   for(const s of L){by[s]=(by[s]||0)+5;P(s).sup.f++}
   const win=Object.keys(by).map(Number),pts=Math.max(...Object.values(by));
-  for(const s of win){const o=P(s);o.score+=by[s];o.sc.extra+=by[s]}
+  for(const s of win)pay(s,by[s],'extra','pyr');
   lg(`A stack of three acrobats is scored: ${win.map(s=>P(s).nm+' '+by[s]).join(', ')} points.`,'good');
   fx('score',{r:-1,pts,win,by1:win.length>1?by:undefined,by:c.p,fs:[],extra:'pyr',k:m.k});
   G.acr[m.k]=[];
   // the sprite on this stack: its owner scores 3, as for any scored feature
-  if(G.spr&&G.spr.id&&G.spr.id.startsWith('acro:')&&G.spr.k===m.k){const sd=+G.spr.id.split(':')[2];const o=P(sd);o.score+=3;o.sc.extra+=3;lg(`${o.nm}’s sprite was on the scored stack. ${o.nm} scores 3.`,'good');fx('score',{r:-1,pts:3,win:[sd],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}
+  if(G.spr&&G.spr.id&&G.spr.id.startsWith('acro:')&&G.spr.k===m.k){const sd=+G.spr.id.split(':')[2];const o=P(sd);pay(sd,3,'extra','sprite');lg(`${o.nm}’s sprite was on the scored stack. ${o.nm} scores 3.`,'good');fx('score',{r:-1,pts:3,win:[sd],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}
   finishTurn()}
 // the tower takes an acrobat within its reach: the stack closes up; a sprite on that seat ends when the seat is gone
 function doCapAcro(m){const c=G.cur,L=G.acr[m.k],i=L.indexOf(m.p);L.splice(i,1);
@@ -767,6 +770,15 @@ function doBuy(m){const c=G.cur,p=P(c.p),H=P(m.i),j=H.pris.findIndex(q=>q.p===c.
   p.score-=3;p.sc.extra-=3;H.score+=3;H.sc.extra+=3;c.bought=1;
   lg(`${p.nm} buys back a ${FIGN[m.k]} from ${H.nm} for 3 points; ${H.nm} gets 3.`,'good');fx('buy',{i:m.i,k:m.k})}
 // ---------- scoring ----------
+// every point a seat gains in the game goes through here: score and the sc part; with the robbers (switch rb) a seat's marker that
+// moves forward from v robs the robbers standing at v owned by other seats: each gives its owner half the points (rounded up) and goes home.
+// why 'rob' marks points won by robbing: they rob nothing, and robbers at the robbing seat's old score move on with it.
+function pay(seat,pts,cat,why){const o=P(seat),old=o.score;o.score+=pts;o.sc[cat]+=pts;
+  if(!G.ex.rb||!(pts>0))return;
+  if(why==='rob'){for(const q of G.pl)if(q.rob===old)q.rob=old+pts;return}
+  const takers=G.pl.filter(q=>q.i!==seat&&q.rob===old);
+  const owners=takers.map(q=>{q.rob=null;return q.i});
+  for(const w of owners){const half=Math.ceil(pts/2);lg(`${P(w).nm}’s robber takes ${half} from ${o.nm}.`,'good');fx('score',{r:-1,pts:half,win:[w],by:seat,fs:[],extra:'rob'});pay(w,half,'extra','rob')}}
 function nbrCount(x,y){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(G.tiles[key(x+dx,y+dy)])n++;return n}
 // a reeve counts the banners of the town he stands in (none: nothing)
 function strength(fs){const s={};for(const f of fs){let v=f.k==='f'||f.k==='abb'||f.k==='car'||f.k==='shw'||f.k==='ph'?1:f.k==='big'?2:0;if(f.k==='may'){const F=G.fd[find(f.s)];v=F&&F.ty==='C'?F.pen:0}if(v)s[f.p]=(s[f.p]||0)+v}return s}
@@ -814,7 +826,7 @@ function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority
   if(G.ex.lb&&pts>0&&win.length)pts+=houseSum(houseKeys(F));
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
   const what=F.ty==='C'?`town of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.inn?' with a tavern':''}`:FEAT[F.ty];
-  for(const w of win){P(w).score+=pts;P(w).sc[cat==='priory'?'priory':cat]+=pts}
+  for(const w of win)pay(w,pts,cat,'complete');
   // the gold switch: a town, road or priory with a winner shares the bars on its tiles (its 3x3 for a priory); see goldShare
   if(G.ex.go&&win.length&&(F.ty==='C'||F.ty==='R'||F.ty==='M'||F.ty==='G'))(c.gl=c.gl||[]).push({ks:F.ty==='C'||F.ty==='R'?F.tiles.slice():ciNine(key(F.x,F.y)),win:win.slice()});
   if(win.length){lg(`The ${what} is finished. ${win.map(w=>P(w).nm).join(' and ')} score${win.length>1?'':'s'} ${pts}.`,'good');fx('score',{r,pts,win,by:c.p,fs:fs.map(f=>[f.p,f.k])})}
@@ -841,12 +853,12 @@ function barnScore(c){const seen=new Set();
      const {n,q}=fieldCount(F),win=majority(fs),fresh=c.barn!=null&&find(c.barn)===r;
      if(n&&win.length){const per={},hb=G.ex.lb?houseSum(F.tiles):0;for(const w of win){const hog=fs.some(f=>f.p===w&&f.k==='pig');per[w]=(fresh?3:1)*n+q+(hog?n:0)+hb}
       const vals=win.map(w=>per[w]),top=Math.max(...vals);
-      for(const w of win){P(w).score+=per[w];P(w).sc.field+=per[w]}
+      for(const w of win)pay(w,per[w],'field','barn');
       lg(`A granary on the field: ${win.map(w=>P(w).nm+' '+per[w]).join(', ')} points.`,'good');
       fx('score',{r,pts:top,win,by1:vals.some(v=>v!==top)?per:undefined,by:c.p,fs:fs.map(f=>[f.p,f.k])});
       G.stats.scored['granary']=(G.stats.scored['granary']||0)+1}
     const spr=G.spr&&G.spr.id&&fs.find(f=>f.s+f.k+f.p===G.spr.id);
-    if(spr){const o=P(spr.p);o.score+=3;o.sc.extra+=3;lg(`${o.nm}’s sprite was on the field. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}
+         if(spr){const o=P(spr.p);pay(spr.p,3,'extra','sprite');lg(`${o.nm}’s sprite was on the field. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}
      showAward(fs,r,c.p);
      const gone=fs.filter(f=>f.k!=='shp');   // a shepherd stays on the field: the granary does not send him home
     if(gone.length){sendHome(gone);fx('home',r)}}}
@@ -956,7 +968,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
   // the auction: a pick may name any whole price 0 to 99, a bid any whole price above the top bid up to 99
-  if(G.step==='baz'&&m.act==='pick'&&G.baz.pick==null)return Number.isInteger(m.i)&&m.i>=0&&m.i<G.baz.tiles.length&&Number.isInteger(m.b)&&m.b>=0&&m.b<=99;
+  if(G.step==='baz'&&m.act==='pick'&&G.baz.pick==null)return Number.isInteger(m.i)&&m.i>=0&&m.i<G.baz.tiles.length&&Number.isInteger(m.b)&&m.b>=0&&m.b<=99&&(!(G.rules&&G.rules.nobid)||m.b===0);
   if(G.step==='baz'&&m.act==='bid'&&G.baz.ask.length)return Number.isInteger(m.b)&&m.b>G.baz.bid&&m.b<=99;
   if(m.act==='place'){if(G.step!=='place'||!TT[G.cur.t]||!symRots(G.cur.t).includes(m.r))return false;
   if(m.b)return bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).some(q=>q.x===m.x&&q.y===m.y&&q.r===m.r&&q.b[0]===m.b[0]&&q.b[1]===m.b[1]);
