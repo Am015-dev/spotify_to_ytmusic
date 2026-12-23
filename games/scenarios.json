@@ -1804,56 +1804,64 @@
   },
   {
    "id": "rr-board",
-   "name": "Race: pick gear and cards",
-   "ask": "Can you see your hand and Go?",
+   "name": "My mat, hand and the track",
+   "ask": "Do you see your mat, your hand and your car?",
    "sizes": "all",
    "group": "Cards",
    "mut": 0
   },
   {
    "id": "rr-corner",
-   "name": "Corner: brake or push",
-   "ask": "Does the corner warning show?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "rr-result",
-   "name": "Podium: results",
-   "ask": "Can you read the standings?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "rr-play",
-   "name": "Play: clean screen",
-   "ask": "Only board, hand, tracker, one score line and the top bar?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "rr-lights",
-   "name": "Start lights",
-   "ask": "Do the start lights show?",
-   "sizes": "all",
-   "group": "Board",
-   "mut": 0
-  },
-  {
-   "id": "rr-preview",
-   "name": "Preview before Go",
-   "ask": "Do you see where you land and what the corner costs?",
+   "name": "Corner: the price is on the road",
+   "ask": "Does the corner say what it costs?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
   },
   {
    "id": "rr-spin",
-   "name": "Spin out",
-   "ask": "Is the spin-out loud and clear?",
+   "name": "Corner: not enough heat",
+   "ask": "Does it warn that you spin?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-first",
+   "name": "First game, part 1",
+   "ask": "Do you know what to do?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-water",
+   "name": "Added box 1: water",
+   "ask": "Does the stick show what a lower gear costs?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-tunnel",
+   "name": "Added box 2: tunnel",
+   "ask": "Can you see that you are in a tunnel?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-gravel",
+   "name": "Added box 3: gravel",
+   "ask": "Can you see where the gravel lies?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-result",
+   "name": "The end of a race",
+   "ask": "Can you read who won and why?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -3200,6 +3208,264 @@
    "ask": "Pull the lever: does the water take everybody one hex down each round?",
    "sizes": "all",
    "group": "Road",
+   "mut": 0
+  }
+ ],
+ "wildhaven": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-board",
+   "name": "Table: your zoo board",
+   "ask": "Does it look like a board game on a table?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-coins",
+   "name": "Table view: your money",
+   "ask": "Does Table view show your money?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-track",
+   "name": "Track: appeal marker on the board edge",
+   "ask": "Is your marker on the right space?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-mat",
+   "name": "Turn mat: whose turn, which step, one caption",
+   "ask": "Can you tell whose turn it is and what to do?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-penzoom",
+   "name": "Tap an enclosure: its animal card",
+   "ask": "Tap the animal in your zoo",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-zoom",
+   "name": "Card: lift a card to read it",
+   "ask": "Can you read the whole card?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-keep",
+   "name": "First turn: keep 4 cards",
+   "ask": "Tap 4 cards, then Keep",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-act",
+   "name": "Action card: strength = its slot",
+   "ask": "Tap Build in slot 3",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-build",
+   "name": "Build: tile from the supply onto the board",
+   "ask": "Tap a tile, then a lit spot",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "wh-animal",
+   "name": "Animals: card into an enclosure",
+   "ask": "Tap the lit animal, then its lit enclosure",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-draw",
+   "name": "Cards: draw from the deck",
+   "ask": "Tap the lit deck",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-snap",
+   "name": "Cards: take a display card",
+   "ask": "Tap a lit display card",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-lift",
+   "name": "Tap a card: it lifts to read, nothing is played",
+   "ask": "Tap a hand card, read it, close it",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-seats",
+   "name": "Seats: look at every rival zoo and come back",
+   "ask": "Tap a rival seat, then yours",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-rival",
+   "name": "Rival turn: its pieces move, no text",
+   "ask": "Can you see what the rival did?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-xtok",
+   "name": "X-tokens: slide one onto the card",
+   "ask": "Tap Animals, an X-token, Animals again",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-starter",
+   "name": "Starter table: 3 action cards, small board",
+   "ask": "Are only 3 cards and part of the board in play?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-ghost",
+   "name": "Teaching: ghost hand on the one thing",
+   "ask": "Does the hand show what to touch?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-view",
+   "name": "Table view: one status window (rival, display, log)",
+   "ask": "Tap the Table view icon",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-result",
+   "name": "Result window: score breakdown",
+   "ask": "Is every scoring part listed?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wh-rules",
+   "name": "Rulebook window",
+   "ask": "Is the rulebook complete and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-menu",
+   "name": "Menu: windows, speed, sound",
+   "ask": "Is everything else one tap away?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-devreport",
+   "name": "Dev: bug note with frozen shot",
+   "ask": "Press F1 or Bug, type a note, Add",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-jmap",
+   "name": "Journey map: open the next stop",
+   "ask": "Is it a place, and is the next stop clear?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "wh-jstart",
+   "name": "Stop 12: goal, little money, ice on eight spaces",
+   "ask": "Do you see the goal and the ice?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "wh-jgoal",
+   "name": "Scenario card: goal pips = engine",
+   "ask": "Does the scenario card track each goal and the rounds?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-jstage",
+   "name": "Stage end: 2 homes filled, stars, Next scenario",
+   "ask": "Is there ONE big Next scenario button?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 2
+  },
+  {
+   "id": "wh-jshop",
+   "name": "Tool box: take a tool for tickets",
+   "ask": "Do you see what it gives and what it costs?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wh-jeasy",
+   "name": "Easier offer after 2 losses",
+   "ask": "Is \"Make it a bit easier\" offered?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wh-jjend",
+   "name": "Journey end card after the final boss",
+   "ask": "Does the journey end with a clear finish card?",
+   "sizes": "all",
+   "group": "Bosses",
+   "mut": 1
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
    "mut": 0
   }
  ],

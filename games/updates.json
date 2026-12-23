@@ -1,6 +1,28 @@
 [
  {
   "date": "2026-12-23",
+  "game": "redline-rally",
+  "title": "Rain, tunnels and gravel",
+  "items": [
+   "Rain, tunnels and gravel are on",
+   "The stick stands beside your hand",
+   "Lettered corners"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wildhaven",
+  "title": "Sea Wing and The Night Visitors",
+  "items": [
+   "Sea Wing, guests and new maps",
+   "A told journey: The Night Visitors, 15 stops",
+   "Drawn animals everywhere"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "gloamwar",
   "title": "Five big boxes, paper look",
   "items": [
