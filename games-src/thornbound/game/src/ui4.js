@@ -36,9 +36,9 @@ const kcShort=n=>(TBSTORY.kc||{})[n]||'',kcImg=n=>(typeof PA!=='undefined'&&PA['
 // moves I can make right now with a Kingdom Card I hold (they act from the card on the table)
 const kcMoves=n=>{const s=viewSeatForQ();return s==null||UI.card||!G.q||G.q.t!=='menu'?[]:visibleActs(legal(s)).filter(m=>m.t==='act'&&new RegExp('^kc'+n+'(\\D|$)').test(m.a))};
 // a seat's place on the table: the cards it took lie open there. big = picture tiles (laptop, two players), else a small picture beside the words
-function placeHTML(s,big,K){const P=UI.V.pl[s],me=s===vs(),L=P.ks.filter(Boolean).map(T=>T.kc).concat(P.sup);
+function placeHTML(s,big,K){const P=UI.V.pl[s],me=s===vs(),L=P.ks.filter(Boolean).map(T=>T.kc).concat(P.sup,xCards(s));
   const t=n=>{const on=me&&kcMoves(n).length,cls='mk'+(big?' big':'')+(on?' use':'')+(K&&K.kc.includes(n)?' nw':'');return '<button class="'+cls+'" data-a="kc" data-n="'+n+'" style="--fc:'+fcol(s)+'" aria-label="'+esc(TB.kingdomInfo(n).name)+': '+esc(kcShort(n))+(on?'. Tap to use it':'')+'"><span class="kt" style="background-image:url('+kcImg(n)+')"></span><span class="mt"><b>'+esc(TB.kingdomInfo(n).name)+'</b><span>'+esc(kcShort(n))+'</span></span></button>'};
-  return L.length?L.map(t).join(''):'<span class="mk0">'+(me?'Road cards you take lie here and work for you':'No road card yet')+'</span>'}
+  const xc=xChip(s);return L.length||xc?L.map(t).join('')+xc:'<span class="mk0">'+(me?'Road cards you take lie here and work for you':'No road card yet')+'</span>'}
 // phone: my place lies between the board and my hand; while the road lies there (bids) my cards show as small pictures on my plate
 const roadTime=()=>!!(G&&(G.q&&(G.q.kind==='bid'||G.q.kind==='bidRes')&&viewSeatForQ()!=null&&!UI.card||bidRoadHTML()));
 function renderMine(){const el=$('#mine');if(!el)return;const on=!!(G&&UI.V&&!UI.desk&&!UI.land&&vs()>=0&&!isPassing()&&!G.over),rt=on&&(roadTime()||innerHeight<620);document.documentElement.classList.toggle('tb-road',rt);el.hidden=!on||rt;
@@ -116,6 +116,7 @@ function heraldChips(l){const o=G.pl.filter(p=>p.herald===l);return o.length?o.m
 function popLoc(l){const s=vs();const L=DD.LOCS[LK(l)],V=UI.V;const q=G.q;let h='';
   h+='<p class="lc-r">'+esc(REG[l>>1])+' · reward <b>+'+L[2]+' Influence</b></p>';
   h+='<p class="lc-x">'+(L[3]&&!taught(['govern','lore','favour'][LK(l)]||'kc')?'Its extra gift comes with '+(LK(l)===2?'Tactics and Favour':'Autumn')+'.':L[3]?gloss(L[3]):'Plain Influence only')+'</p>';
+  h+=xLoc(l);
   h+='<p class="lc-h"><b>Heralds here:</b> '+heraldChips(l)+'</p>';
   const mk=V.pl.map((p,i)=>p.mk[l]?esc(shortName(i))+' '+p.mk[l]:'').filter(Boolean);if(mk.length)h+='<p class="lc-h"><b>Veil Council markers:</b> '+mk.join(', ')+'</p>';
   if(V.loc[l].kc.length)h+='<p class="lc-h"><b>Kingdom Cards here:</b> '+V.loc[l].kc.map(k=>esc(TB.kingdomInfo(k.n).name)+' ('+esc(nameOf(k.o))+')').join(', ')+'</p>';
@@ -129,6 +130,7 @@ function cardPicker(s,mv){const ids=[...new Set(mv.filter(m=>m.id!=null).map(m=>
 function popRegion(r){const s=vs(),V=UI.V,q=G.q;let h='';
   h+='<p class="lc-r">Locations: <button class="lk" data-a="loc" data-l="'+2*r+'">'+esc(LOCN[LK(2*r)])+'</button> and <button class="lk" data-a="loc" data-l="'+(2*r+1)+'">'+esc(LOCN[LK(2*r+1)])+'</button></p>';
   if(V.sim&&V.sim.briar[r])h+='<p class="lc-h"><b>A Briar lies here:</b></p>'+briarThorns(V.sim).map(t=>'<p class="lc-x"><b>'+esc(t.nm)+'.</b> '+esc(t.txt)+'</p>').join('');
+  h+=xRegion(r);
   const ci=V.cord.indexOf(r);h+='<p class="lc-h">'+(ci>=0?'Clash marker '+['I','II','III'][ci]+(V.reg[r].done?' (resolved)':''):'Clash order not set yet')+'</p>';
   h+='<div class="rg">';for(const p of V.pl){const t=p.seat;const up=V.reg[r].up.filter(id=>ownerOf(id)===t),dn=V.reg[r].down.filter(id=>ownerOf(id)===t);const sp=p.supp.r[r]+p.supp.x[r];
     h+='<div class="rg-r" style="--fc:'+fcol(t)+'"><b>'+esc(shortName(t))+'</b><span class="rg-c">'+up.map(id=>'<span class="th">'+cardEl(id,40).outerHTML+'</span>').join('')+
@@ -162,15 +164,15 @@ function popRival(s){if(G&&G.sim&&G.sim.s===s&&UI.V.sim)return popBramble(s);con
   h+='<ul class="kv"><li class="ki ki-influence"><b>Influence</b> '+P.inf+'</li><li><b>Cards in hand</b> '+P.hand.length+' (limit '+P.hs+')</li><li><b>Deck / Discard / Lost</b> '+P.deck.length+' / '+P.disc.length+' / '+V.lost.filter(id=>ownerOf(id)===s).length+'</li><li class="ki ki-lore"><b>Lore</b> '+P.lore+'</li><li class="ki ki-supporter"><b>Supporters</b> '+P.supp.b+' at home, '+(P.supp.r.reduce((a,b)=>a+b,0)+P.supp.x.reduce((a,b)=>a+b,0))+' on the map, '+P.supp.l+' lost</li>'+(V.fav.h===s?'<li><b>Kingdom\'s Favour</b> '+V.fav.u+' uses left</li>':'')+'</ul>';
   const ks=P.ks.map((T,j)=>T?'<button class="lk" data-a="kc" data-n="'+T.kc+'">'+esc(TB.kingdomInfo(T.kc).name)+'</button>':'').filter(Boolean).concat(P.sup.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+' (Supply)</button>'));
   h+='<p class="lc-h"><b>Kingdom Cards:</b> '+(ks.join(', ')||'<em>none</em>')+'</p>';
-  h+='<p class="lc-h ki ki-pledge"><b>Councils (votes):</b> '+DD.COUNCILS.map(c=>SUIT_N[c]+' '+TB.votes(G,s,c)).join(' · ')+'</p>';
-  h+='<p class="lc-h"><b>'+gloss('Tactics')+':</b></p><ul class="tacl">'+DD.TACTICS[P.fac].map((t,i)=>'<li class="tac'+(P.tac[i].burn?' burn':P.tac[i].ex?' ex':'')+'"><b>'+esc(t.nm)+'</b> <small>'+(P.tac[i].burn?'burned':P.tac[i].ex?'used up':t.mk>0?P.tac[i].mk+' use'+(P.tac[i].mk===1?'':'s')+' left, once a round':'once per game')+'</small><br>'+gloss(t.txt.replace(/^SETUP[^.]*\.\s*/,''))+'</li>').join('')+'</ul>';
+  h+=xRival(s);h+='<p class="lc-h ki ki-pledge"><b>Councils (votes):</b> '+DD.COUNCILS.map(c=>SUIT_N[c]+' '+TB.votes(G,s,c)).join(' · ')+'</p>';
+  h+='<p class="lc-h"><b>'+gloss('Tactics')+':</b></p><ul class="tacl">'+TB.tacs(G,s).map((t,i)=>P.tac[i].gone?'':'<li class="tac'+(P.tac[i].burn?' burn':P.tac[i].ex?' ex':'')+'"><b>'+esc(t.nm)+'</b> <small>'+(P.tac[i].burn?'burned':P.tac[i].ex?'used up':t.mk>0?P.tac[i].mk+' use'+(P.tac[i].mk===1?'':'s')+' left, once a round':'once per game')+'</small><br>'+gloss(t.txt.replace(/^SETUP[^.]*\.\s*/,''))+'</li>').join('')+'</ul>';
   h+='<p class="lc-h"><b>Site of Power:</b> '+(P.site.length?P.site.map(id=>esc(TB.cardName(G,id))+' ('+cinfo(id).cost+')').join(', '):'<em>empty</em>')+(P.hq.length?'. HQ: '+P.hq.map(id=>esc(TB.cardName(G,id))).join(', '):'')+'</p>';
   h+='<p class="lc-h"><b>'+gloss('Favour')+' power:</b> '+esc(DD.FAVOUR[P.fac].nm)+': '+gloss(DD.FAVOUR[P.fac].txt)+'</p>';
   return popShell(esc(P.name),h,'rv-b')}
 function popKingdom(){const V=UI.V;let h='';
   if(!UI.lowGfx)h+='<img class="thr3" src="models/throne'+(innerWidth<700?'@512':'')+'.webp" alt="" width="110" height="110" draggable="false" decoding="async" aria-hidden="true" onerror="this.remove()">'; // 3D throne render (models/throne), the hero of the Kingdom sheet
   h+='<h5>The Great Road</h5><div class="road4">'+V.road.map(n=>n?'<button class="kcth" data-a="kc" data-n="'+n+'" aria-label="'+esc(TB.kingdomInfo(n).name)+'">'+kcEl(n,52).outerHTML+'</button>':'<span class="kcth empty"></span>').join('')+'</div><p class="hint">Kingdom Card deck: '+V.kdeck.length+' left. Tap a card to read it.</p>';
-  h+='<h5>Councils</h5>';for(const c of DD.COUNCILS){const ids=V.council[c];h+='<p class="lc-h"><b>'+esc(DD.COUNCIL_NAMES[c])+'</b>: '+(ids.length?ids.map(id=>esc(TB.cardName(G,id))+' ('+esc(shortName(ownerOf(id)))+', '+cinfo(id).votes+')').join(', '):'<em>empty</em>')+'</p><p class="small">'+esc(DD.COUNCIL_TXT[c])+'</p>'}
+  h+=xKingdom();h+='<h5>Councils</h5>';for(const c of DD.COUNCILS){const ids=V.council[c];h+='<p class="lc-h"><b>'+esc(DD.COUNCIL_NAMES[c])+'</b>: '+(ids.length?ids.map(id=>esc(TB.cardName(G,id))+' ('+esc(shortName(ownerOf(id)))+', '+cinfo(id).votes+')').join(', '):'<em>empty</em>')+'</p><p class="small">'+esc(DD.COUNCIL_TXT[c])+'</p>'}
   h+='<h5>Favour and order</h5><p class="lc-h">Favour: '+(V.fav.h>=0?esc(nameOf(V.fav.h))+' ('+V.fav.u+' uses left)':'on the Market Cross')+'</p><p class="lc-h">Order this round: '+V.order.map((s,i)=>(i+1)+'. '+esc(shortName(s))).join(', ')+'</p><p class="lc-h">Lost Pile: '+V.lost.length+' card'+(V.lost.length===1?'':'s')+'.</p>';
   return popShell('The Kingdom',h,'kg-b')}
 // ---------------------------------------------------------------- the one card (events, pass the device, coach tips, game over)

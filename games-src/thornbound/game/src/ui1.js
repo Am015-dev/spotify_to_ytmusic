@@ -55,7 +55,9 @@ function cinfo(id){return TB.cardInfo(G,id)}
 function cardSpec(id,opt){opt=opt||{};
   if(id<0)return {faceDown:true,faction:FK[G.pl[-id-1].fac]};
   const i=cinfo(id),P=G.pl[i.owner],f=FK[P.fac];
-  const ar=i.archetype||(i.kind==='hq'?'':'ruse');const brm=!!G.sim&&G.sim.s===i.owner,bk=id%100,bc=brm&&bk<50?TB.SOLO.CARDS[bk]:null;   // the Bramble (solo): its cards and bid seeds
+  const ar=i.archetype||(i.kind==='hq'?'':'ruse');if(id%100>20&&id%100<50&&G.al&&G.al[id]){const a=G.al[id],nf=a.c!=null?'sky':a.b!=null?'bramble':FK[a.f];const bt=[];if(i.votes)bt.push(i.votes+' vote'+(i.votes>1?'s':''));if(i.lore)bt.push(i.lore+' lore');const k=a.c!=null?'c_crew_'+a.c:a.b!=null?'c_bramble_'+i.name.toLowerCase().replace(/ /g,'_'):'c_'+nf+'_'+a.k;
+    return {faction:nf,title:i.name,value:i.strength,cost:null,type:ARCH_TYPE[ar]||'unit',typeLabel:(ARCH_LBL[ar]||'Card')+' · Ally',art:k,img:k,text:((i.traits||[]).map(t=>TRAIT_N[t]||t).join(', ')+((i.traits||[]).length?'. ':'')+(i.commands||[]).map(c=>c[0].toUpperCase()+c.slice(1)).join(', ')+((i.commands||[]).length?'. ':'')+i.text).trim(),tag:bt.join(' · ')||undefined}}
+  if(id%100===20)return {faction:f,title:i.name,value:13,cost:null,type:'unit',typeLabel:'Creature',art:'c_beast_'+f,img:'c_beast_'+f,text:i.text};const brm=!!G.sim&&G.sim.s===i.owner,bk=id%100,bc=brm&&bk<50?TB.SOLO.CARDS[bk]:null;   // the Bramble (solo): its cards and bid seeds
   const art=brm?'c_bramble_'+(bk>=50?'seed_'+(bk-50):i.name.toLowerCase().replace(/ /g,'_')):'c_'+f+'_'+id%100;   // every card has its own drawing (kit.js); equal Bramble cards share one
   const tr=(i.traits||[]).map(t=>TRAIT_N[t]||t);
   const txt=((tr.length?tr.join(', ')+'. ':'')+(i.text||'')).trim();

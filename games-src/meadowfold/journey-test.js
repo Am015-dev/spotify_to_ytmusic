@@ -7,7 +7,7 @@ async function run(W, H) {
   const stop = budget(170000, 'journey ' + W), touch = W < 600, b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), bad = [], ok = (c, m) => { if (!c) { bad.push(m); console.log('  FAIL ' + W + ': ' + m); } };
   const c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: touch, isMobile: touch }); await turbo(c);
   const p = await c.newPage(); p.on('pageerror', e => ok(false, 'js error ' + e.message)); p.setDefaultTimeout(8000);
-  const tap = async s => { const e = await p.$(s); if (!e) return false; try { touch ? await e.tap({ timeout: 2500 }) : await e.click({ timeout: 2500 }); } catch (x) { if (/not attached/.test(x.message)) return false; throw x; } await tick(p, 60); return true; };   // a redraw between finding and tapping: the loop looks again
+  const tap = async s => { const e = await p.$(s); if (!e) return false; try { touch ? await e.tap({ timeout: 2500 }) : await e.click({ timeout: 2500 }); } catch (x) { if (/not attached/.test(x.message) || await p.evaluate(() => !!G && G.over && !!document.querySelector('.gxs-root')).catch(() => false)) return false; throw x; } await tick(p, 60); return true; };   // a redraw between finding and tapping: or the last move ended the game meanwhile: the loop looks again
   const url = 'file://' + path.join(__dirname, 'meadowfold.html'), J = (f, a) => p.evaluate(f, a);
   await p.goto(url); await tick(p, 300);
   ok(/stop 1 of 20/i.test(await p.textContent('#joB')), 'title says stop 1 of 20'); await tap('#joB');

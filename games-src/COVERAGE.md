@@ -45,7 +45,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Camped armies | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Hills, flocks and vineyards | 0 of 10 | 0 of 13 | 0 | 0 | 23 | 0 | not started |
+| rampart-and-vine | Hills, flocks and vineyards | 10 of 10 | 12 of 13 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
@@ -97,7 +97,7 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
-| hoardbreakers | Duskholm (box B) | 17 of 30 | 39 of 45 | 3 | 0 | 14 | 2 | incomplete |
+| hoardbreakers | Duskholm (box B) | 21 of 31 | 49 of 51 | 2 | 0 | 7 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
 | hollowbough | Old schemer cards | 0 of 8 | 0 of 9 | 0 | 17 | 0 | 0 | not started |
 | hollowbough | Fairground news cards | 0 of 14 | 0 of 10 | 0 | 24 | 0 | 0 | not started |
@@ -269,11 +269,11 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
 | nebula-aces | Wave 7 | 17 of 19 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Second core set | 9 of 11 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 8 | 0 of 25 | 0 of 4 | 0 | 0 | 28 | 1 | not started |
+| nebula-aces | Wave 8 | 23 of 25 | 4 of 4 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
-| nebula-aces | Armada veterans pack | 0 of 8 | 0 of 2 | 0 | 0 | 9 | 1 | not started |
-| nebula-aces | Wave 9 | 0 of 18 | 0 of 2 | 0 | 0 | 19 | 1 | not started |
-| nebula-aces | Compact heroes pack | 0 of 12 | 0 of 3 | 0 | 0 | 14 | 1 | not started |
+| nebula-aces | Armada veterans pack | 6 of 8 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 9 | 16 of 18 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Compact heroes pack | 10 of 12 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 10 | 0 of 17 | 0 of 5 | 0 | 0 | 21 | 1 | not started |
 | nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
 | nebula-aces | Wave 11 | 0 of 16 | 0 of 3 | 0 | 0 | 18 | 1 | not started |
@@ -281,4 +281,4 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
 | nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
 | nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
-| nebula-aces | Combinations of expansions | 0 of 0 | 4 of 8 | 0 | 0 | 4 | 0 | incomplete |
+| nebula-aces | Combinations of expansions | 0 of 0 | 5 of 8 | 0 | 0 | 3 | 0 | incomplete |

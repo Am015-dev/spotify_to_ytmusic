@@ -101,19 +101,16 @@
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
     hook();
-    // phones: the lesson card lives in the band where the animal cards sit (those cards are hidden meanwhile, except in the animal lesson), so it never covers the score bar, the valley or the tokens
+    // phones: the lesson card lives in the band where the animal cards sit (hidden meanwhile, except in the animal lesson), so it never covers the score bar, the valley or the tokens
     var slot = function () {
-      var s = GXST.active(), st = document.getElementById('strip'), tr = document.getElementById('tray'), de = document.documentElement;
-      var on = !!(s && innerWidth < 700 && st && s.id !== 'animal'); de.classList.toggle('mfls', on);
-      if (on) { var r = st.getBoundingClientRect(); if (r.height < 20) return null;
-        return { left: 8, top: r.top, right: innerWidth - 8, bottom: r.bottom, width: innerWidth - 16, height: r.height }; }
-      // wide (>=900): the empty part of the left column under its last content ("Your cards" / the card rows), above the token tray
-      if (!s || innerWidth < 900 || !st || !tr) return null;
-      var sr = st.getBoundingClientRect(), tt = tr.getBoundingClientRect(), bottom = 0;
-      Array.prototype.forEach.call(st.querySelectorAll('*'), function (e) { var b = e.getBoundingClientRect(); if (b.width > 0 && b.height > 0 && b.bottom > bottom) bottom = b.bottom; });
-      var top = Math.max(sr.top, bottom > sr.top ? bottom + 8 : sr.top), bot = Math.min(sr.bottom, tt.top - 8), h = bot - top;
-      if (h < 150 || sr.width < 200) return null;
-      return { left: sr.left + 8, top: top, right: sr.right - 8, bottom: bot, width: sr.width - 16, height: h };
+      var s = GXST.active(), st = document.getElementById('strip'), de = document.documentElement;
+      var big = wide(), mine = document.querySelector('#strip .sg-mine'); de.classList.toggle('mfls', !!(s && (big || s.id !== 'animal'))); if (!s || !st) return null;
+      if (!big && s.id !== 'animal') { var r = st.getBoundingClientRect(); if (r.height < 20) return null;
+        return { left: r.left + 8, top: r.top, right: r.right - 8, bottom: r.bottom, width: r.width - 16, height: r.height }; }
+      // laptop: the column of my cards, above them, right beside the valley
+      if (!big || !mine) return null;
+      var m = mine.getBoundingClientRect(), bot = mine.firstElementChild.getBoundingClientRect().top - 8, w = Math.min(420, m.width), h = Math.min(260, bot - m.top);
+      return h < 120 ? null : { left: m.right - w, top: bot - h, right: m.right, bottom: bot, width: w, height: h };
     };
     GXST.init({ game: 'meadowfold', scenarios: lessons, phoneSlot: slot, keepClear: ['#central', '#map', '#endB', '#strip', '#dockbody'], settled: function () { return typeof G !== 'undefined' && G && !UI.busy && G.cur === 0 && !G.over; } });
     var q = /[?&]lesson=([^&#]*)/.exec(location.search);
