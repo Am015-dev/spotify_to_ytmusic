@@ -72,7 +72,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 #msg{order:-1;box-sizing:border-box;height:60px;width:100%;padding:3px 10px;display:grid;place-items:center;text-align:center;font-size:17px;font-weight:700;line-height:1.12;border-radius:9px;background:var(--ink);color:#fff2d6;box-shadow:inset 0 0 0 2px rgba(255,242,214,.35),var(--sh)}
 #msg:empty{visibility:hidden}#msg small{display:block;font-size:max(14px,.8em);font-weight:500;line-height:1.15}
 #hand .cd.lit{box-shadow:0 0 0 3px #ffd35a,0 0 11px 2px rgba(255,211,90,.75)}.gb.lit{border-radius:10px;box-shadow:inset 0 0 0 3px #e0a019,0 0 9px rgba(255,211,90,.9)}
-#goB:disabled{background:none;box-shadow:none}   /* a count, not a button, until all cards lie */
+#goB:disabled{background:none;box-shadow:none;color:#fff6e2;text-shadow:0 0 3px var(--ink),0 0 6px var(--ink),0 1px 2px var(--ink)}   /* a count, not a button, until all cards lie */
 #msg.warn{background:#a5210f;color:#fff6e2}#msg.good{background:#23694a;color:#fff6e2}
 #mat{position:relative;display:grid;grid-template:auto auto/auto auto minmax(0,1fr);grid-template-areas:"dial gate store" "play play play";gap:7px 7px;align-items:center;justify-items:center;border-radius:12px}
 .asks .play{visibility:hidden}.gw{grid-area:gate}.dial{grid-area:dial}.store{grid-area:store}.play{grid-area:play}
