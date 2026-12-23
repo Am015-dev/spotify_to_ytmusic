@@ -10,7 +10,7 @@ const same=(a,b)=>assert.strictEqual(JSON.stringify(a),JSON.stringify(b));
 
 // ---------- asserts on factRead with hand-made K objects ----------
 function sl(o){return Object.assign({u:0,cut:0,v:null,s:null,x:0,flip:0,tok:[],not:[],c:'b'},o)}
-function mkK(stands,tot,cut,markers){return {blueMax:12,tot,cut:cut||{},markers:markers||{red:[],redN:0,redQ:0,yel:[],yelQ:0,yelN:0},stands,gone:[],seat:0}}
+function mkK(stands,tot,cut,markers){return {blueMax:12,tot,cut:cut||{},markers:markers||{red:[],redN:0,redQ:0,yel:[],yelQ:0,yelN:0},stands,gone:[],seat:0,ms:{}}}
 // stand 0 (theirs): cut 2 | target | cut 6
 const bound=(target)=>[{i:0,mine:false,slots:[sl({cut:1,v:2,s:2}),target,sl({cut:1,v:6,s:6})]}];
 {// between the bounds: 3, 4, 5 each has four copies
@@ -47,10 +47,8 @@ function pickCareful(){const K=X.knowledge(0);if(!K||!K.legal)return null;const 
   // 1. a solo cut when legal
   for(const m of L.solo||[]){if(!X.legal(m,0))return m}
   // 2. best plain cut by the odds from factRead
-  const odds=(st,k,v)=>{const r=F.factRead(K,st,k);const sum=r.vals.reduce((a,c)=>a+(r.w[c]||0),0);if(!sum)return {p:0,red:0};return {p:(r.w[v]||0)/sum,red:r.vals.includes(14)?(r.w[14]||0)/sum:0}};
-  const score=o=>o.p-3*o.red;
-  let best=null,bs=-Infinity;
-  for(const m of L.plain||[]){if(X.legal(m,0))continue;const o=odds(m.st,m.ks[0],m.v);const sc=score(o);if(sc>bs){bs=sc;best=m}}
+  const odds=(st,k,v)=>F.factOdds(K,st,k,v);
+  const best=F.factPick(K),o=best&&odds(best.st,best.ks[0],best.v),bs=o?o.p-3*o.red:-Infinity;
   if(best&&bs>=PROB_OK)return best;
   // 3. the Twin Probe: best pair on one stand without a possible red, if it beats the plain cut
   if(L.tools&&L.tools.dd){const vs=[...new Set((L.plain||[]).map(m=>m.v))];let pb=null,ps=-Infinity;
