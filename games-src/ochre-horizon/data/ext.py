@@ -83,7 +83,7 @@ ca('event','a06','Stone for the Neighbour',11,'s',[Z(),O_('rres',r='mc',n=4,tag=
 ca('auto','a07','Acid Proof Tailors',8,'z',[P('mc',2),TO(1,None,'Zohra')],pic='teal|mask@0,1.3|')
 ca('auto','a08','Morning Spire',15,'st',[P('energy',-1),P('ti',1),TILE('city','offmap:v1')],req=TG(science=4),vp=3,pic='space|spindle@0,1,24|telescope@30,.6')
 ca('active','a09','Mirror Kites',11,'zws',res=FL,action=[ACT([],ADD(1)),ACT([USE(1)],P('energy',1))],pic='teal|mirror@0,1,20|cloud@0,.9')
-ca('active','a10','Ferry Balloons',11,'z',res=FL,effect=[EFF('pays',tag='Zohra',n=3)],action=[ACT([],TO(1,FL,None,1))],pic='teal|bags@0,1.1,16|port@0,.7')
+ca('active','a10','Ferry Balloons',11,'z',res=FL,effect=[EFF('pays',tag='Zohra',n=3)],action=[ACT([],TO(1,FL))],pic='teal|bags@0,1.1,16|port@0,.7')
 ca('active','a11','Cloud Sieve Fleet',21,'z',[ADD(3)],res=FL,action=[ACT([],ADD(1)),ACT([USE(2)],Z())],pic='teal|bags@-14,1,18|fan@28,.8,10')
 ca('active','a12','Acid Loving Specks',3,'zm',req=TG(science=2),res='microbe',action=[ACT([],TO(1,'microbe'))],vp=RES(3),pic='teal|cells@0,1.3|')
 ca('active','a13','Paper Lantern Probes',5,'z',req=TG(science=2),res=FL,action=[ACT([L('mc',2)],TO(1,FL))],vp=RES(2),pic='night|lanterns@0,1.2,14|')
