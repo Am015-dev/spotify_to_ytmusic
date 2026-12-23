@@ -323,8 +323,8 @@
   "line": [
    "#prompt"
   ],
-  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
   "lit": [
+   "#hand .cd.glow",
    "#map .colhit.glow",
    "#map .slothit",
    "#map .city.glow .hit",
@@ -335,8 +335,10 @@
    "#acts .btn"
   ],
   "pop": [
-   "#sheet:not([hidden])"
+   "#sheet:not([hidden])",
+   "#drawer:not([hidden])"
   ],
+  "goWaits": false,
   "pri": ".glow,.pri",
   "skip": [
    "Rules",
@@ -351,7 +353,7 @@
    "#tvs"
   ],
   "play": "two players, small map, Normal, all five boxes on as offered",
-  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "mine": "!!G&&G.phase==='play'&&(UI._tapw&&UI.busy||VT.sideToAct(G)===0&&!UI.busy)",
   "move": "G.turn",
   "over": "!!G&&G.phase!=='play'",
   "sim": {
