@@ -59,7 +59,7 @@ function placeWhy(q,x,y,h){const F=q&&q.free;if(!F||![x,y,h].every(Number.isFini
   const over=z=>F.b>60&&(z[1]<1||z[3]>MAT-1)&&inZ([0,0,MATX,MAT])&&P.some(c=>z[1]<1?c.y<3:c.y>MAT-3);// a turned large base may stick out of the band when it stands right at its own edge
   if(!F.zones.some(z=>inZ(z)||over(z))&&!((free||by)&&inZ([0,0,MATX,MAT])))return F.roam?'Too close to an enemy':'Outside your start zone';
   if(alive().some(o=>o.id!==F.id&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';
-  return G.rocks.some(o=>polyOverlap(P,rockPoly(o)))?'On top of an asteroid':''}
+  const on=G.rocks.find(o=>polyOverlap(P,rockPoly(o)));return on?'On top of '+(on.wreck?'the wreck':'an asteroid'):''}
 function askShip(side,key,title,text,ids,none,fn){const opts=ids.map(id=>({k:id,l:ship(id).name,p:{x:ship(id).x,y:ship(id).y,h:ship(id).h},b:B(ship(id))}));if(none)opts.push({k:'-',l:none});return ask(side,key,title,text,opts,a=>fn(a==='-'?null:ship(a)))}
 function seqEach(list,f,k){let i=0;const nx=()=>{if(G.winner)return;if(i>=list.length)return k();f(list[i++],nx)};nx()}
 // ---- setup [27]: initiative, alternating asteroid placement, deployment in pilot-skill order ----
@@ -103,10 +103,10 @@ function rockWhy(o){const P=rockPoly(o);if(P.some(p=>Math.min(p.x,p.y,MATX-p.x,M
   return G.rocks.some(q=>{const Q=rockPoly(q);let d=1e9;for(const p of P)d=Math.min(d,polyPointDist(p,Q));for(const p of Q)d=Math.min(d,polyPointDist(p,P));return d<=RANGE})?'Too close to another rock':''}// and beyond range 1 of each other [tournament rule]
 function rockSpots(o,side){const out=[];const lo=2*RANGE+o.r+2,hi=MAT-lo;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const x=lo+(hi-lo)*i/4,y=lo+(hi-lo)*(side===0?j:4-j)/4;
     if(rockLegal(Object.assign({},o,{x,y})))out.push({k:'r'+i+j,l:`${'ABCDE'[side===0?i:4-i]}${j+1}`,p:{x,y,h:o.rot},b:o.r*2})}return out}
-function placeRocks(k){if(G.epic)return epicRocks(k);const n=G.ex.noRocks?0:6;const shapes=[];for(let i=0;i<n;i++)shapes.push(rockShape());let i=0;
+function placeRocks(k){if(G.epic)return epicRocks(k);const w=!!G.ex.wreck,n=G.ex.noRocks?0:w?4:6;const shapes=[];for(let i=0;i<n;i++)shapes.push(w&&!i?wreckShape():rockShape());let i=0;
   const aiPlace=o=>{for(let t=0;t<4000;t++){o.x=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);o.y=2*RANGE+o.r+rnd(MAT-4*RANGE-2*o.r);if(rockLegal(o)&&!(G.close&&t<3600&&nearStart(o))){G.rocks.push(o);return}}};
   const next=()=>{if(i>=n)return k();const o=shapes[i],pl=(G.init+i)%2;if(G.ex.x13&&i%2)o.deb=1;/* with the second core box every other obstacle is a debris cloud */i++;// players alternate, the initiative player first
-    if(isHuman(pl)){const sp=rockSpots(o,pl);if(sp.length)return askPlace(pl,'rock',`Place ${o.deb?'debris cloud':'asteroid'} ${i} of ${n}`,'Anywhere beyond range 2 of every edge and beyond range 1 of the other asteroids, turned any way.',{kind:'rock',rock:o,b:o.r*2},sp,null,p=>{o.x=p.x;o.y=p.y;o.rot=p.h;G.rocks.push(o);lg(pl,`${sideName(pl)} places ${o.deb?'a debris cloud':'an asteroid'}.`);next()})}
+    if(isHuman(pl)){const sp=rockSpots(o,pl);if(sp.length)return askPlace(pl,'rock',o.wreck?`Place the wreck, 1 of ${n}`:`Place ${rockName(o)} ${i} of ${n}`,'Anywhere beyond range 2 of every edge and beyond range 1 of the other asteroids, turned any way.',{kind:'rock',rock:o,b:o.r*2},sp,null,p=>{o.x=p.x;o.y=p.y;o.rot=p.h;G.rocks.push(o);lg(pl,`${sideName(pl)} places ${aRock(o)}.`);next()})}
     aiPlace(o);next()};
   next()}
 // first game: no computer-placed rock right in front of a ship's start
@@ -181,7 +181,7 @@ function executeMove(s,m,done){const b=B(s),p0={x:s.x,y:s.y,h:s.h},L=m.s===0?0:t
   const jolt=()=>{if(((bumpedInto||touched.length||s.flags.deb)&&crit(s,'stunned')||(bumpedInto||lies)&&crit(s,'stunned2'))&&s.alive){lg(s.side,`${sname(s)}'s concussed pilot takes 1 damage from the jolt.`);return dealDamage(s,1,0,null,after)}after()};
   const after=()=>s.alive?exAfterMove(s,m,bumpedInto,tp,done):done();
   const rock=i=>{if(i>=touched.length||!s.alive)return jolt();const x=touched[i];s.rockHit=true;if(x.on)s.flags.noAtk=true;const f=hkFold('rockDie',ATK_FACES[rnd(8)],s);
-    lg(s.side,`${sname(s)} ${x.on?'lands on':'flies through'} an asteroid: rolls ${f}.`);fx('rock',{id:s.id,f});
+    lg(s.side,`${sname(s)} ${x.on?'lands on':'flies through'} ${aRock(x.o)}: rolls ${f}.`);fx('rock',{id:s.id,f});
     if(f==='hit'||f==='crit')return dealDamage(s,f==='hit'?1:0,f==='crit'?1:0,null,()=>rock(i+1));rock(i+1)};
   rock(0)}
 function afterMove(s,m){if(!s.alive){endActivation(s);return}

@@ -232,6 +232,16 @@ const PAGES=[
   ['line','<b>Chests</b> (3 wood): 1 pawn puts up to 2 of 3 on wood, fishing and bird spots. Those spots give nothing any more. With all three kinds, each book card fills a set.'],
   ['line','<b>Cages</b> (rope, 2 wood): two each time, never more than 4 empty ones.'],
   ['line','Rain from day 5, animals from day 8, a storm on day 10.']]),
+ scen('survey2','The Broken Ship',[
+  ['example',goal('survey2'),'Survey Ship, second island. 8 days. The goal is ours.'],
+  ['line','Repair all <b>6 parts of the ship</b>, small or best, and fill a water barrel for each of us and one for the Naturalist. Then we sail in the evening.'],
+  ['table',[['Part','Small','Best, and what it gives'],['Mast','1 big tree, 1 fur','2 big trees, 1 fur: 2 finds'],['Cabin','1 wood','2 wood, 1 fur: Naturalist 2 life'],['Cannons','1 wood','2 wood, Fire: weapon +2'],['Rudder','1 wood','2 wood, Rope: morale +2'],['Main hold','1 wood','2 wood, 2 fur, Medicine: all 1 life'],['Fore hold','2 wood, 1 fur','2 wood, 2 fur, Rope: food keeps']]]]),
+ scen('survey2b','Trees, water and storms',[
+  ['line','<b>Big trees</b> stand on land with a totem and wood. Felling one is a gather job.'],
+  ['line','A <b>barrel</b> costs 1 wood. 1 pawn fills one at a river, no dice, once a day at each river. A camp on a river fills one every morning.'],
+  ['line','<b>Search for animals</b> on land with animal signs: one more card for the hunt, once on each land.'],
+  ['line','Rain every day, animals from day 3, a storm every night from day 6. Book cards: everybody loses 1 determination. There is a morning card on day 1 too.'],
+  ['line','After a won first island you can go on with the same castaways. The storm takes half of your tools, and more points give a better start.']]),
  {id:'mystery',title:'Mystery cards',blocks:[
   ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
   ['step','Turn cards until one counts. A trap or creature strikes at once.'],

@@ -323,6 +323,12 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
     const guess=Math.max(...open.map(F=>F.tiles.length))+2;let best=ch[0],bd=Infinity;
     for(const c of ch){const d=Math.min(...CHIPS[c].n.map(v=>Math.abs(v-guess)));if(d<bd){bd=d;best=c}}
     return {act:'bet',c:best}}
+  if(G.step==='mkt'){const ms=validMoves(s),no=ms.find(m=>m.act==='mktno')||{act:'mktno'};if(lvOf(s)==='easy')return no;
+    const e=G.cur.mq[0],pts=G.fd[e.r].tiles.length;if(!(tilesLeft()>=15&&pts<=6))return no;
+    const onF=G.figs.filter(f=>f.p===s&&isFol(f.k)&&G.fd[find(f.s)].ty==='F').length,allF=G.figs.filter(f=>f.p===s&&isFol(f.k)).length;
+    const order=tilesLeft()<30&&onF*2>allF?['tanner','binder','wagon','mint']:['binder','wagon','mint','tanner'];
+    for(const q of order){const c=ms.filter(m=>m.act==='mkt'&&m.q===q);if(!c.length)continue;return c.find(m=>m.k==='f')||c[0]}
+    return no}
   if(G.step==='betw'){const segs=G.cur.betW.segs,ch=P(s).chips.map(c=>CHIPS[c]);
     const fit=segs.find(g=>{const n=G.fd[find(g)].tiles.length;return ch.some(x=>x.n.includes(n)||(x.plus&&n>x.n[x.n.length-1]))});
     return {act:'betw',s:fit!=null?fit:segs[0]}}

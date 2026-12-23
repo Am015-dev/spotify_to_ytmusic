@@ -19,7 +19,7 @@ function radioFor(side,t){let m;
   if(m=t.match(/^(.+) bumps into /)){say(byName(m[1],side),CHAT.bump);return}
   if(m=t.match(/^(.+) suffers a critical hit: ([^.]+)\./)){say(byName(m[1],side),CHAT.crit,{c:m[2]});return}
   if(m=t.match(/^(.+) evades every shot/)){say(byName(m[1],side),CHAT.miss);return}
-  if(m=t.match(/^(.+) (flies through|lands on) an asteroid/)){say(byName(m[1],side),CHAT.rock);return}
+  if(m=t.match(/^(.+) (flies through|lands on) (?:an asteroid|the wreck)/)){say(byName(m[1],side),CHAT.rock);return}
   if(m=t.match(/^(.+) flies a red maneuver/)){if(Math.random()<.4)say(byName(m[1],side),CHAT.stress);return}
   if(/^Round \d+:/.test(t)&&G.round>=2){const al=alive();if(al.length){const s=al[Math.floor(Math.random()*al.length)];say(s,CHAT.round[G.fac[s.side]]||CHAT.round[0])}}}
 // ---- attack result cards: snapshot the defender when the defense is final, compare when the attack is over ----
@@ -94,7 +94,7 @@ function recapItems(R){const me=soloSide()>=0?soloSide():planSide();const ev=UI.
     else if((m=t.match(/^(.+) is stressed and can't take an action/))&&e.s===me)out.push(`😵 You (${esc(m[1])}) were stressed from a red move, so no action. Fly a green move to clear it.`);
     else if((m=t.match(/^(.+) flies a red maneuver and takes a stress/))&&e.s===me)out.push(`❗ ${esc(m[1])} flew a red move and took stress: no action this turn, and no red moves until a green one clears it.`);
     else if((m=t.match(/^(.+) flies a green maneuver and clears/))&&e.s===me)out.push(`✅ ${esc(m[1])} cleared its stress with a green move.`);
-    else if(m=t.match(/^(.+) (flies through|lands on) an asteroid/))out.push(`🪨 ${esc(m[1])} ${m[2]==='lands on'?'landed on':'flew through'} an asteroid: a damage roll and no action${m[2]==='lands on'?', and no shooting this round':''}.`);
+    else if(m=t.match(/^(.+) (flies through|lands on) (an asteroid|the wreck)/))out.push(`🪨 ${esc(m[1])} ${m[2]==='lands on'?'landed on':'flew through'} ${m[3]}: a damage roll and no action${m[2]==='lands on'?', and no shooting this round':''}.`);
     else if(m=t.match(/^(.+) is stressed and can't fly the red/))out.push(`🔁 ${esc(m[1])} revealed a red move while stressed, so the other side picked a white one for it.`);
     else if(m=t.match(/^(.+) flies off the battlefield/))out.push(`🚫 ${esc(m[1])} flew off the battlefield and was destroyed.`)}
   const res=UI.results.filter(r=>r.r===R).reverse();res.forEach(r=>out.push('🎯 '+resultHTML(r,true)));

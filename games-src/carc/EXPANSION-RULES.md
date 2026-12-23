@@ -120,9 +120,10 @@ Pieces: Land tiles with a tower base: 18; Tower floors: 30; Tile-dispenser tower
 - [combination, LIST] With x41: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower
 
 ## x10: Magazine river set (second publisher) (2006)
-Pieces: Land tiles, 1 source included: 12; Tile functions (mirrored or plain versions of known tiles; a source with a road): not public.
+Pieces: Land tiles, 1 source included: 12; the faces are not public, ours are our own.
 
 - [replaces, LIST] River: The source has a road leaving it, so it cuts the field; use only one source
+- [decision] It is played as more tiles for the first river (its lake ends it); with x8 its spring stays in the box
 
 ## x11: Abbeys and reeves (2007)
 Pieces: Land tiles: 12; Abbey tiles: 6; Reeve figures: 6; Cart figures: 6; Granary figures: 6.
@@ -357,18 +358,20 @@ Pieces: Monastery tiles: 6.
 - [combination, LIST] With x17/x12: An abbot monastery never counts as finished (no keep pay, no duel)
 
 ## x37: Half tiles (2014)
-Pieces: Triangle tiles, magazine set: 12; Triangle tiles, shop set: 12.
+Pieces: Triangle tiles, magazine set: 12; Triangle tiles, shop set: 12 (the 2020 sheet of the publisher has both, 4 of them with signs of other boxes).
 
-- [adds, LIST] Set-up: Each player holds 2 triangle tiles
-- [replaces, LIST] Draw a tile: Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile
-- [exception, LIST] Monastery: Triangles count as tiles; two in one square count once
-- [replaces, LIST] Game end: After the turn with the last square tile; unplayed triangles are lost
+- [adds, BOOK] Set-up: Each player draws 3 triangles and keeps them face down (or picks them in reverse order)
+- [replaces, BOOK] Draw a tile: Instead you may play one of your triangles: a short side must continue the land; the long side only against another triangle, never against a square tile
+- [adds, BOOK] Follower: On the new triangle, or on the triangle beside it in the same square
+- [exception, BOOK] Priory: A square with one triangle counts as a full square; two triangles in one square count once
+- [decision] Not built: two tiles in one square need a second layer in the board grid, in every rule that looks at a neighbour. That is a rebuild of the engine of a live game, not an extra
 
 ## x38: City festival promo (2014)
-Pieces: Land tiles: 3.
+Pieces: Land tiles: 3 (publisher's own sheet, a picture of the pack's back).
 
-- [adds, LIST] Finished town: With the congress hall: majority +3
-- [adds, LIST] Churches: Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all)
+- [adds, BOOK] Finished town: With the hall: the seat with the majority gets 3 more (ties all)
+- [adds, BOOK] Churches with the lily: Count as a priory; when finished the seat with most followers on the 9 tiles gets 3 more, ties all
+- [set-up, BOOK] The sheet advises 2 priories fewer when only the base box is played: not done, all stay in
 
 ## x39: Fair promo tile (2014)
 Pieces: Land tile: 1.
@@ -395,9 +398,15 @@ Pieces: Land tiles: 20; of these: circus tiles: 12; of these: acrobat tiles: 8; 
 - [combination, LIST] With x17: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17
 
 ## x42: Fair-city markets (2017)
-Pieces: Double-size tiles: 4; Rules: not public.
+Pieces: Double-size tiles: 4 (we lay them as 8 squares, 4 by 2; the outer faces are ours).
+Sources: a detailed review with all four quarters, and a general encyclopedia that names the same bonuses.
 
-- [adds, LIST, not public] Final scoring: Followers moved to market quarters score at game end (only a one-line summary found)
+- [replaces] Start: The four double tiles form a closed town that starts the map; it counts as a finished town for fields
+- [adds] Road: When a road that is linked with the city (directly or through crossings) is finished, each seat that would score it may give up its points and send one follower from it to a quarter of its choice; one follower of a seat per quarter; it stays to the end
+- [adds] Wagon makers: 1 more for each tile of every finished road the seat scores
+- [adds] Mint: 3 for each banner of a finished town in which the seat has a follower, majority or not
+- [adds] Book binders: 4 for every finished priory, whoever owns it
+- [adds] Tanners: at the end 2 for each farm building in fields with the majority. Our tiles have no farm buildings: we count the finished towns beside the field (ours)
 
 ## x43: Orchards (2018)
 Pieces: Tree tiles: 6; Fruit tokens (values 5,4,3,2 for each of 6 fruits): 24.
@@ -408,9 +417,9 @@ Pieces: Tree tiles: 6; Fruit tokens (values 5,4,3,2 for each of 6 fruits): 24.
 - [exception, BOOK] Combinations: Made for the base box; none official
 
 ## x44: Toll houses (2019)
-Pieces: Land tiles: 6; Toll tokens: 6.
+Pieces: Land tiles: 10; Toll tokens: 6.
 
-- [adds, LIST, not public] Road: Toll crossroads (searched the web and publisher pages; only counts from an encyclopedia)
+- [adds, LIST, not public] Road: a toll token goes on, or moves to, a crossing instead of a follower; it multiplies by 1 or 2 and turns over after each use. What it counts are small pictures beside the road and travellers on the new tiles; neither the pictures nor the full text are public, so it is not built
 
 ## x45: Country maps (2019)
 Pieces: Map sheets (sold singly, several countries): not public; Map markers: 30.
@@ -433,7 +442,8 @@ Pieces: Cards: 25; 5 kinds x 5 cards: 5.
 - [adds, BOOK] Cards: synod: A follower from supply onto any unfinished monastery, even occupied
 - [adds, BOOK] Cards: road sweeper: Score any unfinished road now; the follower goes home
 - [adds, BOOK] Cards: cash out: Take back one of your followers and score 2 per follower on that feature
-- [adds, BOOK, not public] Cards: change of front and take two: Effects are on the second page (German/English) (sheet page not read in full)
+- [adds, BOOK] Cards: change of front: Move one of your followers between a field and a road, town or priory of the same tile, even an occupied one
+- [adds, BOOK] Cards: take two: Draw one more tile, keep one of the two, the other goes back into the bag
 
 ## x48: Way markers (2021)
 Pieces: Land tiles (each shows 2 of 3 sign types): 12.
@@ -443,9 +453,13 @@ Pieces: Land tiles (each shows 2 of 3 sign types): 12.
 - [exception, BOOK] Combinations: None official
 
 ## x49: Wagers (2022)
-Pieces: Bookmaker tiles: 10; Chips: 36.
+Pieces: Betting tiles: 10 (3 faces pictured on the publisher's sheet, 7 are ours); Chips: 36, six a seat: 2/6, 3/6, 4, 4/7+, 5/8+ (on the sheet) and 3/5 (ours).
 
-- [adds, LIST, not public] Turn: Betting (searched the web; rule sheet exists, not found)
+- [adds, BOOK] After scoring: After the complete turn with a betting tile everybody may lay one chip face down on it; not when all its roads and towns are finished, not on the last tile
+- [adds, BOOK] Settling: When a road or town of the tile is finished, after the usual scoring, the chips are turned: the number of tiles on the chip brings that many points; the single 4 brings 8; a plus means that number or more, for the printed number
+- [adds, BOOK] Two features at once: The active player decides before the chips are turned
+- [adds, BOOK] Chips go back to their owners
+- [adds, BOOK] Game end: All chips left are settled first, with the tiles laid so far (ours: on the larger open feature of the tile)
 
 ## x50: Fog and ghosts (stand-alone) (2023)
 Pieces: Land tiles: 60; Guards: 30; Ghosts: 15.

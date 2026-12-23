@@ -198,6 +198,7 @@ function xpSvg(n){
       '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>'+
       '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
       '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>',
+    market:'<rect x="6" y="30" width="52" height="24" fill="#f4efe2" stroke="#3a1a10" stroke-width="2"/><rect x="2" y="22" width="60" height="10" fill="#c9482f" stroke="#3a1a10" stroke-width="2"/><path d="M8 22 l6 10 M20 22 l6 10 M32 22 l6 10 M44 22 l6 10 M56 22 l-6 10" stroke="#fff8e0" stroke-width="2.4"/><rect x="14" y="40" width="36" height="6" fill="#8a5a33" opacity=".7"/><ellipse cx="50" cy="50" rx="7" ry="8" fill="#a06a3a" stroke="#3a1a10" stroke-width="2"/><path d="M43 46 H57 M43 53 H57" stroke="#3a1a10" stroke-width="1.4"/>',
     overseer:'<ellipse cx="32" cy="50" rx="16" ry="6" fill="#5a4a3a" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M22 50 L22 30 Q22 26 32 26 Q42 26 42 30 L42 50 Z" fill="#2f3a6a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<circle cx="32" cy="20" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
@@ -236,6 +237,7 @@ function renderNeutrals(){
   if(G.fer)renderFerries();
   if(G.bets)renderBets();
   if(G.cap)renderCapital();
+  if(G.mkt)renderMarket();
   if(G.whl)renderWheel();
   if(G.fv)renderFever();
   if(G.tun)renderTunnels();
@@ -902,6 +904,8 @@ function xpAI(m,s,end){
     spr:`${who(s)} calls the sprite.`,
     acro:`${who(s)} puts an acrobat up.`,
     capin:`${who(s)} puts a follower in the capital.`,
+    mkt:`${who(s)} sends a follower to the market.`,
+    mktno:`${who(s)} scores the road.`,
     capov:`${who(s)} moves the overseer.`,
     capout:`${who(s)} sends a follower from the capital.`,
     capend:`${who(s)} sends a follower from the capital.`,

@@ -202,7 +202,7 @@
 | Asteroid: skip action, 1 die | replaces: huge ship takes 1 faceup card and removes the obstacle | in | huge-test.js an obstacle |
 | One damage deck | replaces: each huge ship section has its own damage deck (20 cards in this box) | in: cards from a second public list; copies of each card are not public: two of each | huge-test.js decks; damage cards |
 | One copy of a card may be doubled | adds: Limited trait: one per ship | in: one of each card per ship | huge-test.js epic battle |
-| Obstacles are asteroids | adds: optional: a huge ship token as one big obstacle instead of 3 asteroids | missing: optional rule of the book: not built |  |
+| Obstacles are asteroids | adds: optional: a huge ship token as one big obstacle instead of 3 asteroids | in: its own switch 'Drifting wreck', on by default; normal battles only (the epic battle sets its rocks out in pairs, missions keep theirs). The table is seeded the same without it | wreck-test.js |
 
 ### Large ship: frigate (2014, on by default; the huge ship flies in the Epic battle (battle size on the title)): incomplete
 
