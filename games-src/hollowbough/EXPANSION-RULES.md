@@ -1,7 +1,7 @@
 # Hollowbough: expansion rules (read before coding)
 
 Our own names; x1.. in order of year. Functions are described in our words. "Not public" = a value we could not find in the publisher rule sheets (public copies), a fan data project or web search: take it from a photo of the owner's box, never guess.
-Sources: BOOK = publisher rule book or rule sheet; LIST = open-source game data or component listing. This list was only used to count. What we built instead are our own boxes (rules in `game/src/<box>.js`, words and numbers in `game/src/data-<box>.js`, tests `<box>-test.js`): x1 Three Odd Lodgers, x2 The Travelling Players, x3 Master Plans, x4 High Water, x6 The Harvest Fair, x7 The Bell Ridge, x9 The Acorn Line, x10 The Quiet Fog. x5, x8, x11, x12: nothing built.
+Sources: BOOK = publisher rule book or rule sheet; LIST = open-source game data or component listing. This list was only used to count. What we built instead are our own boxes (rules in `game/src/<box>.js`, words and numbers in `game/src/data-<box>.js`, tests `<box>-test.js`): x1 Three Odd Lodgers, x2 The Travelling Players, x3 Master Plans, x4 High Water, x6 The Harvest Fair, x7 The Bell Ridge, x9 The Acorn Line, x10 The Quiet Fog; and, joining the piles of these: x5 Further Upstream (needs High Water), x8 Ridge Companions (needs The Bell Ridge), x12 Six Stray Cards. x11 is only nicer pieces: nothing to build.
 
 ## x1: Old schemer cards (2018)
 

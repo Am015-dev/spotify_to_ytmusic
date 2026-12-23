@@ -6,16 +6,16 @@ const HB = g.HB || require('./engine.js'), R = HB.RIDGE, X = HB._, H = X.H, RES 
 const { gs, P, has } = HB.BOXKIT, S = () => gs().x.ridge, me = s => S().pl[s];
 const sky = s => R.skies[S().sky[P(s).season]];
 const limit = s => sky(s).climbs || R.climbs, left = s => Math.max(0, limit(s) - me(s).n);
-const price = (s, t, i) => Math.max(0, R.price[t] + (sky(s).price || 0) - (S().cairn[t][i] !== -1 ? 1 : 0) - (has(s, 'rope_bridge') ? 1 : 0));
+const price = (s, t, i) => Math.max(0, R.price[t] + (sky(s).price || 0) - (S().cairn[t][i] !== -1 ? 1 : 0) - (has(s, 'rope_bridge') ? 1 : 0) - (gs().x.ridgex ? HB.BOX.ridgex.cut(s) : 0));
 const cairns = s => S().cairn.reduce((n, c) => n + c.filter(o => o === s).length, 0);
 const cairnPts = o => S().cairn.reduce((n, c, t) => n + c.filter(x => x === o).length * R.cairn[t], 0);
-const songPts = (s, k) => { const q = R.songs[k]; if (q.flat) return q.flat; if (q.sack) return X.rsum(P(s).res) <= 2 ? q.sack : 0; const n = q.cairns ? cairns(s) : P(s).city.filter(e => X.def(e.id).color === q.color).length; return Math.min(q.max, Math.floor(n * q.per)); };
+const songPts = (s, k) => { const q = R.songs[k]; if (q.flat) return q.flat; if (q.sack) return X.rsum(P(s).res) <= 2 ? q.sack : 0; const n = q.cairns ? cairns(s) : q.rings ? me(s).rang : q.tokens ? P(s).pts : q.events ? gs().bev.concat(gs().sev).filter(e => e.o === s).length : P(s).city.filter(e => q.kind ? X.def(e.id).kind === q.kind : X.def(e.id).color === q.color).length; return Math.min(q.max, Math.floor(n * q.per)); };
 const goods = n => n + (n === 1 ? ' good' : ' goods');
 
 HB.BOX.ridge = {
   did: 'climbs the ridge',
   setup() {
-    const g0 = gs(), of = h => X.shuffle(R.ledges.map((l, i) => i).filter(i => R.ledges[i].high === h)), lo = of(0), hi = of(1), idx = a => X.shuffle(a.map((_, i) => i));
+    const g0 = gs(), of = h => X.shuffle(R.ledges.map((l, i) => i).filter(i => R.ledges[i].high === h && X.inBox(R.ledges[i]))), lo = of(0), hi = of(1), idx = a => X.shuffle(a.map((_, i) => i).filter(i => X.inBox(a[i])));
     Object.assign(S(), { steps: [lo.slice(0, 2), lo.slice(2, 4), hi.slice(0, 2), hi.slice(2, 4)], cairn: R.price.map(() => [-1, -1]), sky: idx(R.skies).slice(0, 4), songs: idx(R.songs).slice(0, g0.np + 2), bells: 0, pl: g0.players.map(() => ({ pos: -1, side: 0, n: 0, songs: [], rang: 0 })) });
   },
   moves(s, out) {
@@ -41,9 +41,9 @@ HB.BOX.ridge = {
     const r = S(), w = me(s), t = w.pos + 1, at = (p, i) => r.pl.map((x, k) => k).filter(k => r.pl[k].pos === p && (p < 0 || r.pl[k].side === i));
     return { tab: 'Ridge', title: 'Ridge: climb to the bell', count: left(s), head: [left(s) + (left(s) === 1 ? ' climb left' : ' climbs left'), { t: 'At the foot', pawns: at(-1, 0) }],
       note: { h: 'Your sky: ' + sky(s).name, t: sky(s).text },
-      groups: [{ h: 'The climb', cols: 2, rows: r.steps.flatMap((p, st) => p.map((k, i) => { const l = R.ledges[k], c = price(s, st, i), o = r.cairn[st][i]; return { tg: st === t ? 'climb:' + i : 'step:' + st + ':' + i, pic: 'ledge_' + l.key, name: l.name, text: l.text, pawns: at(st, i), tag: 'Step ' + (st + 1) + ': ' + (c ? goods(c) : 'free'), own: o === -1 ? null : o, mark: o === -1 ? 'Cairn ' + R.cairn[st] : 'Cairn', why: st < t ? 'You are past this step.' : st > t ? 'Climb one step at a time.' : left(s) <= 0 ? 'No climb left this season.' : !r.songs.length ? 'Every song is gone, the bell is silent.' : X.rsum(P(s).res) < c ? 'You need ' + goods(c) + ' to climb here.' : '' }; })).reverse() },
+      groups: [{ h: 'The climb', cols: 2, rows: r.steps.flatMap((p, st) => p.map((k, i) => { const l = R.ledges[k], c = price(s, st, i), o = r.cairn[st][i]; return { tg: st === t ? 'climb:' + i : 'step:' + st + ':' + i, pic: 'ledge_' + l.key, name: l.name, text: l.text, pawns: at(st, i), tag: 'Step ' + (st + 1) + ': ' + (c ? goods(c) : 'free'), own: o === -1 ? null : o, mark: o === -1 ? 'Cairn ' + R.cairn[st] : 'Cairn', why: st < t ? 'You are past this step.' : st > t ? 'Climb one step at a time.' : left(s) <= 0 ? 'No climb left this season.' : !r.songs.length ? 'Every song is gone, the bell is silent.' : X.rsum(P(s).res) < c ? 'You need ' + goods(c) + ' to climb here.' : '' }; })).reverse() }].concat(gs().x.ridgex ? [HB.BOX.ridgex.group(s)] : [], [
         { h: 'Songs at the bell: first ring ' + (R.bell[Math.min(r.bells, 3)]) + ' points and 1 song', rows: r.songs.map(k => ({ name: R.songs[k].name, text: R.songs[k].text })) },
-        { h: 'The skies', cols: 2, rows: r.sky.map((k, i) => ({ name: HB.SEASONS[i] + ': ' + R.skies[k].name, text: R.skies[k].text, on: i === P(s).season })) }].concat(w.songs.length ? [{ h: 'Your songs', rows: w.songs.map(k => ({ name: R.songs[k].name, text: R.songs[k].text })) }] : []) };
+        { h: 'The skies', cols: 2, rows: r.sky.map((k, i) => ({ name: HB.SEASONS[i] + ': ' + R.skies[k].name, text: R.skies[k].text, on: i === P(s).season })) }], w.songs.length ? [{ h: 'Your songs', rows: w.songs.map(k => ({ name: R.songs[k].name, text: R.songs[k].text })) }] : []) };
   },
 };
 // pay any n goods, one by one; no question when there is nothing to choose
@@ -58,7 +58,7 @@ H.boxGet = d => { const t = d.get; X.gain(d.seat, t); P(d.seat).pts += t.pts || 
 H.rClimb = d => {
   const s = d.seat, w = me(s), t = w.pos + 1, l = R.ledges[S().steps[t][d.i]], q = sky(s); w.pos = t; w.side = d.i;
   X.use('ridge:ledge:' + l.key); X.use('ridge:sky:' + q.key); X.lg(P(s).name + ' climbs to ' + l.name + '.');
-  if (S().cairn[t][d.i] === -1 && !q.nocairn) { S().cairn[t][d.i] = s; X.lg(P(s).name + ' stacks a cairn (' + R.cairn[t] + ').'); if (has(s, 'cairn_marmot')) { X.use('fx:cairn_marmot'); X.now('draw', { seat: s, n: 1 }); } }
+  if (S().cairn[t][d.i] === -1 && !q.nocairn) { S().cairn[t][d.i] = s; X.lg(P(s).name + ' stacks a cairn (' + R.cairn[t] + ').'); if (gs().x.ridgex) X.now('boxHook', { fn: 'cairn', seat: s }); if (has(s, 'cairn_marmot')) { X.use('fx:cairn_marmot'); X.now('draw', { seat: s, n: 1 }); } }
   if (q.get) X.now('boxGet', { seat: s, get: q.get });
   X.now('boxGet', { seat: s, get: l.get });
   if (t === R.steps - 1) X.now('rBell', { seat: s });

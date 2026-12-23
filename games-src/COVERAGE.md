@@ -103,14 +103,14 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | Fairground news cards | 0 of 14 | 0 of 10 | 0 | 24 | 0 | 0 | not started |
 | hollowbough | Renowned cards, first set | 0 of 13 | 0 of 13 | 0 | 26 | 0 | 0 | not started |
 | hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 78 | 0 | 0 | not started |
-| hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 5 | 1 | not started |
+| hollowbough | River box extras | 0 of 8 | 0 of 4 | 0 | 12 | 0 | 0 | not started |
 | hollowbough | The jubilee box | 0 of 49 | 0 of 27 | 0 | 76 | 0 | 0 | not started |
 | hollowbough | The mountain box | 0 of 61 | 0 of 22 | 0 | 83 | 0 | 0 | not started |
-| hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
+| hollowbough | Mountain box extras | 0 of 9 | 0 of 7 | 0 | 16 | 0 | 0 | not started |
 | hollowbough | The railway box | 0 of 94 | 0 of 28 | 0 | 122 | 0 | 0 | not started |
 | hollowbough | The misty wood box | 0 of 96 | 0 of 37 | 0 | 133 | 0 | 0 | not started |
-| hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
-| hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 5 | 0 | 0 | not started |
+| hollowbough | Give-away promo cards | 0 of 7 | 0 of 8 | 0 | 15 | 0 | 0 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 28 of 31 | 0 | 3 | 0 | 1 | incomplete |
 | kaiten-kitchen | Dipping Bowl promo | 1 of 1 | 5 of 10 | 0 | 5 | 0 | 0 | incomplete |
 | crown-city-smash | The base game | 13 of 14 | 37 of 38 | 0 | 1 | 0 | 1 | incomplete |
@@ -146,7 +146,7 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Stacked Decks | 2 of 13 | 8 of 8 | 0 | 11 | 0 | 0 | incomplete |
 | doorkick-dungeon | Hooves and Scales | 2 of 12 | 8 of 8 | 0 | 10 | 0 | 0 | incomplete |
 | doorkick-dungeon | Deeper Cellars | 1 of 3 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
-| doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Tooth and Fossil | 2 of 10 | 4 of 4 | 0 | 8 | 0 | 0 | incomplete |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
 | ochre-horizon | Extra cards | 4 of 4 | 2 of 2 | 0 | 0 | 0 | 0 | complete |

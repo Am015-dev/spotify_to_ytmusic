@@ -2,7 +2,7 @@
 const FIC = {
   forest_berry_thicket: [['berry', 2], ['card', 1]], forest_foragers_crossing: [['any', 2]], forest_rummage_hollow: [['discard', '*'], ['card', '2ea']],
   forest_echoing_meadow: [['copy', ''], ['card', 1]], forest_quarry_burrow: [['pebble', 1], ['card', 3]], forest_mixed_glade: [['twig', 1], ['resin', 1], ['berry', 1]],
-  forest_bumper_bramble: [['berry', 3]], forest_sapwell_copse: [['resin', 2], ['twig', 1]], forest_postbag_clearing: [['card', 2], ['any', 1]],
+  forest_bumper_bramble: [['berry', 3]], forest_sapwell_copse: [['resin', 2], ['twig', 1]], forest_postbag_clearing: [['card', 2], ['any', 1]], forest_otter_slide: [['twig', 1], ['pebble', 1], ['card', 1]], forest_duck_ferry: [['resin', 1], ['pebble', 1], ['berry', 1]],
   forest_barter_stump: [['discard', '3'], ['any', '']], forest_meadow_bazaar: [['meadow', '2']]
 };
 const EVT = { production: 'production', destination: 'destination', governance: 'governance', traveler: 'traveler' };
@@ -547,6 +547,7 @@ function chipText(label) {
 function sevPts(dd) {
   const s = dd.score, up = (String(dd.text || '').match(/up to (\d)/) || [])[1];
   const cap = (per, txt) => per + ' per ' + txt + (up ? ', up to ' + per * up : '');
+  if (dd.short) return dd.short;
   if (!s) return dd.key === 'grand_market' || /point tokens/.test(dd.text || '') ? '2 tokens per good, up to 6' : (dd.pts ? dd.pts + ' points' : 'see card');
   if (s.flat != null) return s.flat + ' points';
   if (s.per_twig_on_event) return cap(s.per_twig_on_event, 'twig');
@@ -594,9 +595,9 @@ function pvWord(k, n) {
 }
 const PV_SPECIAL = {
   forest_rummage_hollow: ['Swap cards', 'draw 2 per discard', 'card'], forest_echoing_meadow: ['Copy a basic place', '+ 1 card', 'copy'],
-  forest_barter_stump: ['Cards to goods', '1 each, up to 3', 'any'], forest_meadow_bazaar: ['Take 2 meadow', 'play 1 for 1 less', 'meadow']
+  forest_barter_stump: ['Cards to goods', '1 each, up to 3', 'any'], forest_meadow_bazaar: ['Take 2 meadow', 'play 1 for 1 less', 'meadow'], forest_wishing_pool: ['1 lantern', '+ 1 card', 'card'], forest_drying_nets: ['1 meadow card', '+ any 1', 'meadow']
 };
-const PV_BOARD = { forest_rummage_hollow: 'Swap cards', forest_echoing_meadow: 'Copy a basic place', forest_barter_stump: 'Cards to goods', forest_mixed_glade: 'twig, resin, berry', forest_meadow_bazaar: 'Meadow card 1 off' };
+const PV_BOARD = { forest_rummage_hollow: 'Swap cards', forest_echoing_meadow: 'Copy a basic place', forest_barter_stump: 'Cards to goods', forest_mixed_glade: 'twig, resin, berry', forest_meadow_bazaar: 'Meadow card 1 off', forest_otter_slide: 'twig, pebble, card', forest_duck_ferry: 'resin, pebble, berry', forest_wishing_pool: 'lantern, card', forest_drying_nets: 'Meadow card, any 1' };
 const PV_TCOL = { production: 'green', destination: 'red', governance: 'blue', traveler: 'tan', prosperity: 'purple' };
 function pvSpot(kind, i) {
   const join = l => { const w = l.map(([k, n]) => pvWord(k, n)).filter(Boolean); return { main: w.slice(0, 2).join(' + '), sub: w.slice(2).join(' + '), ico: l[0] ? l[0][0] : 'any' }; };
@@ -605,7 +606,7 @@ function pvSpot(kind, i) {
   if (kind === 'haven') return { main: 'Cards to goods', sub: '2 cards = any 1', ico: 'haven' };
   if (kind === 'journey') return { main: 'Journey', sub: 'Autumn only · 2\u20115\u00a0pts', ico: 'road' };
   if (kind === 'bev') { const dd = D.basicEvents[G.bev[i].k], t = Object.keys(dd.need || {})[0]; return { main: dd.name, sub: t ? 'Needs ' + dd.need[t] + ' ' + (PV_TCOL[t] || t) + ' · ' + dd.pts + '\u00a0pts' : dd.pts + '\u00a0pts', ico: 'flag' }; }
-  if (kind === 'sev') { const dd = D.specialEvents[G.sev[i].k], nm = (dd.req || []).map(k => { const c = D.cards.find(x => x.key === k); return c ? c.name.split(' ').pop() : k; });   // last word of each name keeps the plate under 8 words; the full names show when the goal is held
+  if (kind === 'sev') { const dd = D.specialEvents[G.sev[i].k], nm = (dd.req || []).map(k => { const c = D.cards.concat(...HB.EXTRA.map(e => e.cards)).find(x => x.key === k); return c ? c.name.split(' ').pop() : k; });   // last word of each name keeps the plate under 8 words; the full names show when the goal is held
     return { main: dd.name, sub: (nm.length ? 'Needs ' + nm.join(' + ') + ': ' : dd.colors ? 'Needs 2 of each colour: ' : '') + sevPts(dd), ico: 'star' }; }
   return { main: '', sub: '', ico: 'any' };
 }
@@ -626,6 +627,7 @@ function pvNeed(cost, res) { const a = []; for (const r of RESK) { const d = (co
 const PV_WHEN = { traveler: 'Once', production: 'Produces', destination: 'Visit', governance: 'Always', prosperity: 'At the end' };
 const PV_DOES = {
   attic_moth: 'take 1 of the last 6 discards', crooked_house: '1 pt per empty space, up to 6', long_table: '1 berry per 4 cards, up to 3', juggling_otter: '1 pt per kind of good', puppet_wagon: 'draw 2, or 1 twig', drum_rabbit: '1 pt, 2 if you are behind', ticket_booth: 'shared place: draw 1', grand_finale: '1 pt per colour with 2 cards',
+  night_postman: 'draw 1 per red card, up to 3', weathervane: 'any 1 good when you prepare', snail_courier: 'take 1 worker back', seed_library: '1 berry, 1 card', choir_cricket: '1 pt per 5 cards in the city', moon_garden: '1 pt per 2 hand cards, up to 4',
   candle_hut: '1 wisp', dew_snail: '1 wisp: 2 pts, or 1 berry', mist_tower: '2 pts per wonder, up to 6', lantern_bat: 'clear 1 fog, 2 wisps', fog_cricket: 'candles are free',
   signal_box: 'drive 3 times a season', stoker_shrew: 'drive the train free', acorn_depot: '1 twig, a berry with a parcel', whistle_wren: 'draw 1, 1 pt with a parcel', platform_stork: '1 pt per parcel, up to 5',
   ribbon_loom: '1 twig, 1 pt with 3 contests', toffee_toad: 'enter a card, gain 1 berry', jury_bench: '1 pt per contest entered', pumpkin_boar: 'draw 1, enter 1 card free',

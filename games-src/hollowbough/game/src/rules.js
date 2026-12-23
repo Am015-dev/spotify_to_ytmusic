@@ -1,6 +1,7 @@
 // The rules book (shell/gx-rules.js). Follows rules-notes.md and engine.js. Pictures are the game's own cards, goods and workers.
 (function () {
 const cid = k => { for (let i = 0; i < HB.NALL; i++) if (HB.cardKey(i) === k) return i; return 0; };
+const artPic = k => () => h('img', { src: HBKit.paintedHref(k) || '', alt: '', style: 'width:72px;height:72px;border-radius:12px;object-fit:cover' });
 const cardPic = (k, w) => () => cardEl(cid(k), w || 72), I = (k, px) => () => ic(k, px || 52), Wk = () => pawn(0, 56), Se = i => () => seasonIcon(i, 60);
 // the worked example: a city the game scores at 27
 const EX = () => '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px">' + ['bramble_allotment', 'kindling_raft', 'reedpunt_toad', 'goodman_vole', 'goodwife_vole', 'tallyshop_mouse', 'chronicle_owl', 'glowworm_playhouse'].map(k => cardPic(k, 68)().outerHTML).join('') + '</div>';
@@ -113,6 +114,9 @@ const PAGES = () => [
     ['note', 'Prepare takes your skiff back to the spring. Two unused lanterns score 1 point.']] },
   { id: 'water2', title: 'High Water: its cards, and solo', on: () => boxShown('water'), blocks: HB.WATER.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear builds the next part of the first unfinished float.']]), size: CARD },
+  { id: 'waterx', title: 'Further Upstream', on: () => boxShown('waterx'), blocks: [
+    ['line', 'Four more secret promises for High Water, four more forest places and six more special events.'],
+    ['line', 'They join their piles before the game. At least 1 of the 4 open special events is one of these:']].concat(D.specialEvents.filter(e => e.x === 'waterx').map(e => ['row', artPic(e.key), e.name, e.text])), size: CARD },
   { id: 'ridge', title: 'Extra box: The Bell Ridge', on: () => boxShown('ridge'), blocks: [
     ['line', 'A ridge of four steps rises behind the city, and 14 more cards join the deck.'],
     ['step', '<b>Climb</b>, instead of a worker or a card: go up 1 step, pick 1 of its 2 ledges, pay any goods and take what it gives. Twice a season.'],
@@ -122,6 +126,11 @@ const PAGES = () => [
     ['note', 'All four skies lie open from the start. The sky of your own season changes your climbs.']] },
   { id: 'ridge2', title: 'The Bell Ridge: its cards, and solo', on: () => boxShown('ridge'), blocks: HB.RIDGE.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear stacks a cairn on the lowest free ledge and sings: 5 more points.']]), size: CARD },
+  { id: 'ridgex', title: 'Ridge Companions', on: () => boxShown('ridgex'), blocks: [
+    ['line', 'Four more ledges and five more songs join The Bell Ridge.'],
+    ['step', 'The first time you stack a cairn, a <b>great beast</b> follows you. Pick one of those still free. There are three.'],
+    ].concat(HB.RIDGEX.beasts.map(b => ['row', artPic('beast_' + b.key), b.name, b.text]), [
+    ['note', 'With four players, one may stay without a beast. The bear never takes one.']]), size: CARD },
   { id: 'fair', title: 'Extra box: The Harvest Fair', on: () => boxShown('fair'), blocks: [
     ['line', 'Four contests stand at the fair, and 10 more cards join the deck.'],
     ['step', '<b>Enter a card</b>, instead of a worker or a card: give 1 hand card to a contest and take its gift. Twice a season, at most 3 cards at one contest.'],
@@ -148,10 +157,11 @@ const PAGES = () => [
     ['note', 'Two unused wisps score 1 point.']] },
   { id: 'fog2', title: 'The Quiet Fog: its cards, and solo', on: () => boxShown('fog'), blocks: HB.FOG.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear takes the cheapest open wonder. He scores its price and 2 more.']]), size: CARD },
-  { id: 'packs', title: 'Three small packs', on: () => boxShown('lodgers') || boxShown('players'), blocks: [
+  { id: 'packs', title: 'Small packs', on: () => boxShown('lodgers') || boxShown('players') || boxShown('promos'), blocks: [
     ['line', 'Each has its own switch at the title and goes with every box.']].concat(boxShown('lodgers') ? [
     ['heading', 'Three Odd Lodgers'], ['line', 'Three single cards join the deck.']].concat(HB.LODGERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : [],
-    boxShown('players') ? [['heading', 'The Travelling Players'], ['line', 'Fifteen cards join the deck, 3 of each kind.']].concat(HB.PLAYERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : []), size: CARD },
+    boxShown('players') ? [['heading', 'The Travelling Players'], ['line', 'Fifteen cards join the deck, 3 of each kind.']].concat(HB.PLAYERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : [],
+    boxShown('promos') ? [['heading', 'Six Stray Cards'], ['line', 'Six single cards join the deck.']].concat(HB.PROMOS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : []), size: CARD },
   { id: 'plans', title: 'Small pack: Master Plans', on: () => boxShown('plans'), blocks: [
     ['line', 'Everybody gets 2 secret plans at the start.'],
     ['step', '<b>Finish a plan</b>, instead of a worker or a card, while what it asks for is true. You pay nothing and keep everything.'],

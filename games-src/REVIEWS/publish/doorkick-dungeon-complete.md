@@ -23,3 +23,18 @@
    Epic, 4 heroes, 400 games: 21 to 33 %, about 70 turns instead of 48. All sets, 500 games: 18 (Wizard) to 35 % (Warrior). Random play wins 1 to 3 %, playing by the hints 53 % (base), 54 % (epic) and 58 % (all sets) against two easy rivals.
    The journey was not touched, but its stops use the sets: 13 stops measured before and after, 54 % and 52 % on average, single stops up to 8 points either way (250 games each).
 5. **The owner could photograph:** the lasting curses of the first set and the boosters of all sets. For those we have the rule, but the numbers on our cards are our own.
+
+# Third round: the later sets (23 Dec)
+
+1. **In:** four more sets and the last open rule, each behind its own switch, on by default. Stacked Decks (70 doors, 42 treasures), Hooves and Scales (77, 35), Deeper Cellars (20 dungeons, 16 portals), Tooth and Fossil (67, 45). Every rule of their four public rule sheets is a row with a test (`munch/EXPANSION-RULES.md`, `more-test.js`).
+   Shifting Cellars is whole now: the Red Door takes only you into the new dungeon, the others follow on their own turn, each place has its own rules, no help and no trade between them.
+   Corrected: with expansions Stacked Decks puts half of its doors in, not all. The rule sheet keeps the full stack for a second base box.
+   A saved choice of sets stays; the new sets come on for everybody who had at least one set on, and stay off for "Base box only".
+2. **Missing, and why:** the set Out of Time: not even its card names are public. Levels, bonuses and texts of the single cards are our own designs in all sets (state `ours`), with the published number of each kind. Two numbers are ours because the books give none: how many Centaur and Scalefolk cards stay in the box when few sets are on (3, 5 or 7 of each go in), and what the scales do.
+   Not tested: online play with the new questions. The new cards borrow pictures; 282 picture prompts are ready.
+3. **Really played by taps** (`set-play.js`, whole games to the end, phone 402x724 and laptop 2048x1146): Stacked Decks, Hooves and Scales, both cellars together, Tooth and Fossil, all nine sets with the long game; all nine sets without it on the phone only. 11 games, 1,602 taps, 19 moves made by the script (12 of them thefts). In these games the rivals' turns were skipped to save time. The splitting door was looked at in staged positions.
+   Two phone games first stood still: the test had opened Sell and then wanted to wear an item. The game was right (Cancel closes it), the test now presses Cancel.
+4. **Numbers:** rule tests 86 (new sets), 197 (old sets), 202 and 58 (base box), 14 (out of turn), 329 (journey), all pass. 18,017 checks of each card against its own words. 76 games in 38 mixes with the rules counted after every move: none stuck, no error. 1,968 checks of switches and rules book by taps. 30 old saves play on. Base box, sets one to four and the long game are move for move the same as before (36 seeded games).
+   All nine sets, 3 heroes, two easy rivals: random play wins 1.7 % (60 games), always the hint 61.5 % (820 games; single runs 51 to 77 %). One set added to the first five: 59 to 66 %, against 58 % without. The 20 journey stops, 200 games each, moved by at most 7 points; the error is about 7.
+   The official build passes. It skips the phone check without `--full`. Nothing was deployed.
+5. **The owner could photograph:** the Centaur and the second new race of the seventh box, its three kinds of title cards, and the eight portals of the second cellar box. For those we have the rules, but the effects on our cards are our own.

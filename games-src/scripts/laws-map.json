@@ -697,5 +697,62 @@
    "over": "!!G.winner",
    "won": "G.winner==='P1'"
   }
+ },
+ "lantern-dive": {
+  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive",
+  "start": [
+   "[data-a=\"play\"]",
+   "[data-a=\"start\"][data-m=\"vs\"]"
+  ],
+  "line": "#prompt",
+  "lit": "#hand .hc.glow,#opp .dc.glow,.jcard.glow,#opp .seat.glow,.me.glow",
+  "go": "#acts .btn:not([disabled]),#tapon",
+  "goWaits": false,
+  "pop": "#rstep .rsb,#dlg:not([hidden]) .dbox,#ppop:not([hidden])",
+  "pri": ".go",
+  "skip": "^(menu|hint|rules|skip|last|close|×|result)",
+  "mine": "typeof G!=='undefined'&&!!G&&UI.started&&(!!UI.goon||!UI.busy&&!UI.rstep&&!UI.dlg&&(canAct()&&iMustAct()||preWait()))",
+  "move": "[G.att,G.phase,G.tricks.length,G.players[0].hand.length,G.pings.length,G.tasks.filter(function(t){return t.owner>=0}).length]",
+  "over": "typeof G!=='undefined'&&!!G&&G.phase==='over'&&!UI.goon",
+  "sim": {
+   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],s=seed,n=0,g;do{g=LD.newGame({players:4,seed:s,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:1}});s=(s+7919)|0}while(g.tasks.some(function(t){return FAST_JOBS.includes(t.id)})&&++n<20);g.share=1;return {G:g}",
+   "mine": "return LD.pending(S.G).includes(0)&&!LD.AI.talkDue(S.G)&&!(S.G.phase==='play'&&!S.G.trick.plays.length&&S.G.players.some(function(p){return p.ai&&LD.AI.pingChoice(S.G,p.seat)}))",
+   "legal": "LD.moves(S.G,0)",
+   "rival": "'crew'",
+   "hint": "LD.AI.choose(S.G,0,'normal')",
+   "apply": "return m==='crew'?{ok:LD.AI.step(S.G)}:LD.apply(S.G,0,m)",
+   "over": "S.G.phase==='over'",
+   "won": "!!(S.G.result&&S.G.result.ok)"
+  }
+ },
+ "hoardbreakers": {
+  "play": "Play: the adventure the Play button opens for a new player, team as offered (you are the fighter, the cleric comes along), Normal",
+  "start": [
+   "[data-a=setup]",
+   "[data-a=go]",
+   "?[data-a=told]",
+   "?[data-a=told]"
+  ],
+  "line": "#say,#stage .bigc p,#stage .odds b,#stage .hintl,#tale p",
+  "lit": ".cell,.ghost,.spot,.fig.tgt,#hand .card.can,#pack .it.can,.pile.lit,.deal .pc",
+  "go": "#die,#stage .btns button,#acts button,#tale [data-a=told]",
+  "pop": "#tale,#peek",
+  "pri": ".btn:not(.quiet),#die",
+  "skip": "^(menu|rules|undo|take back|show again|stop asking|ask me)",
+  "mine": "!!window.HB&&!!HB.state()&&!HB.state().over&&(!!document.querySelector('#tale')||(!HB.busy()&&HB.legal().length>0))",
+  "move": "(function(){var g=HB.state();return JSON.stringify([g.turn,g.cur,g.phase,g.act.mv,g.act.atk,g.act.walk,g.pend&&g.pend.k,g.uid,Object.keys(g.tiles).length,g.heroes.map(function(h){return [h.items.length,Object.keys(h.used).length,h.hp]})])})()",
+  "over": "!!window.HB&&!!HB.state()&&!!HB.state().over",
+  "sim": {
+   "init": "var k=HBE.stops({}).filter(function(a){return !(HBD.ADV[a].max<2)})[0];return {G:HBE.newGame({seed:seed,lvl:level,adv:k,askDaily:1,guest:true,heroes:['fighter','cleric'].map(function(id,i){return {id:id,ctl:i?'ai':'me',deck:HBD.HEROES[id].strong.slice()}})})}",
+   "mine": "var a=HBE.actor(S.G);return a>=0&&S.G.heroes[a].ctl==='me'",
+   "legal": "HBE.legal(S.G)",
+   "rival": "HBE.actor(S.G)===-2?{t:'go'}:HBL.think(S.G).m",
+   "hint": "HBL.think(S.G).m",
+   "apply": "HBE.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "!!(S.G.over&&S.G.over.win)",
+   "ms": 180000,
+   "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. The companion and the hint are the game's own look-ahead advisor."
+  }
  }
 }

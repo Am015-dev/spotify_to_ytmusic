@@ -67,3 +67,6 @@ Hobb stops anybody within three levels of the end and helps nobody there.
 
 ## Tests
 `node journey-test.js` (cards, plates and all lines at four sizes, losing twice, old saves), `node journey-play.js 1,10,20` (whole games by taps), `?story=all` reads everything.
+
+## Where the later sets could come in (not built, the journey is unchanged)
+Stacked Decks from stop 13 (races and classes are known by then), Hooves and Scales from stop 12 (steeds and hirelings), Deeper Cellars from stop 17, Tooth and Fossil at stop 19. The Red Door (Cellars, stops 16 to 20) now takes only the hero who opens it; measured again on 23 Dec with 200 games a stop: all 20 stops within the error of the table above.
