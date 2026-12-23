@@ -233,5 +233,85 @@
    "station_view_point": "a lookout tower with a brass telescope on a curving mountain track",
    "station_meadow_end": "the end of the rails in a meadow full of flowers, a red buffer and a blank sign"
   }
+ },
+ "fog": {
+  "about": "fog on the places of the map, wisps caught by candlelight, one-off wonders",
+  "items": [
+   [
+    "city cards, 5 kinds",
+    13,
+    "card"
+   ],
+   [
+    "wonders, 4 open",
+    10,
+    "tile"
+   ],
+   [
+    "fog patches, at most 5",
+    5,
+    "token"
+   ],
+   [
+    "wisps",
+    1,
+    "token"
+   ]
+  ],
+  "rules": [
+   [
+    "set-up: fog on 2 places, 4 open wonders",
+    "off by default; on"
+   ],
+   [
+    "a foggy place works as always; a candle for any 1 good gives 2 wisps and clears it",
+    "a worker in the fog; fog on a forest place"
+   ],
+   [
+    "the candle may be left, then the fog stays",
+    "the candle may be left"
+   ],
+   [
+    "at every Prepare fog settles on one more place, never on more than 5",
+    "at every Prepare"
+   ],
+   [
+    "taking a wonder is a turn, paid in wisps, one of each",
+    "taking a wonder"
+   ],
+   [
+    "each wonder does what it says",
+    "wonder; Lost Key; gifts at once"
+   ],
+   [
+    "two unused wisps score 1 point",
+    "two unused wisps"
+   ],
+   [
+    "solo rival takes the cheapest wonder at each Prepare",
+    "solo"
+   ],
+   [
+    "may be mixed with the other extra boxes",
+    "6 computer games with all boxes"
+   ]
+  ],
+  "pics": {
+   "candle_hut": "a small thatched hut at night with lit windows, candles of all sizes burning in front of it",
+   "dew_snail": "a smiling snail at night, its blue-grey shell covered in dewdrops",
+   "mist_tower": "a slender stone lookout tower rising out of night mist with a glowing top room",
+   "lantern_bat": "a friendly purple bat carrying a small lantern through the fog",
+   "fog_cricket": "a green cricket playing a tiny fiddle on a grass stem, little lights in the air",
+   "wonder_starlit_jar": "a glass jar full of small stars standing on a tree stump at night",
+   "wonder_glass_acorn": "an acorn made of pale green and blue glass on a tree stump by moonlight",
+   "wonder_silver_thread": "a wooden spool of shining silver thread, its end floating up towards the moon",
+   "wonder_moon_pool": "a small round pool ringed with stones, the moon mirrored in it, reeds and lights around",
+   "wonder_whisper_shell": "a large pale pink snail shell on a stump, soft sound waves coming out of it",
+   "wonder_frost_flower": "a white flower with six icy petals glowing in a dark wood",
+   "wonder_night_map": "an unfolded old map on a stump with a red dotted way, a moon and a mountain, no writing",
+   "wonder_lost_key": "a big golden key with a little leaf in its ring lying on a stump",
+   "wonder_owl_feather": "one large brown and cream owl feather standing on a stump in moonlight",
+   "wonder_hush_stone": "three stacked grey stones, the top one with a sleeping face, quiet rings in the air"
+  }
  }
 }
