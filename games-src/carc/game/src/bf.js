@@ -42,7 +42,7 @@ const XPBOX=[
   {k:'gi',pic:'giftbox',n:'Gifts',t:'25 cards. Help a rival’s road or town and get a gift.',l:'Gifts'},
   {k:'pl',pic:'rat',n:'The fever',t:'6 outbreak tiles. The fever spreads by one tile each turn.',l:'Fever'},
   {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
-  {k:'cp',pic:'overseer',n:'The walled capital',t:'A city of 12 tiles starts the map. Helpers wait inside.',l:'Capital',h:1},
+  {k:'cp',pic:'overseer',n:'The walled capital',t:'A city of 12 tiles starts the map. Helpers wait inside.',l:'Capital'},
  ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up

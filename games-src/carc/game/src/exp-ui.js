@@ -660,36 +660,77 @@ function renderFerries(){
 // ---------- the walled capital (switch cp): a stone ring, four quarters with their buildings, the figures and the overseer; no pointer events ----------
 const CAPMID={minster:[120,95],castle:[280,95],smithy:[120,205],market:[280,205]};   // the middle of each quarter (world units)
 const CAPNM={castle:'Castle',minster:'Minster',smithy:'Smithy',market:'Market'};
-const CAPBOX={castle:[200,40,160,110,'#e8d9a8'],minster:[40,40,160,110,'#d6e4b0'],smithy:[40,150,160,110,'#d9cfb8'],market:[200,150,160,110,'#f0e2b8']};   // x, y, width, height, ground
+const CAPBOX={castle:[200,40,160,110,'#d9a53a'],minster:[40,40,160,110,'#6a9a3a'],smithy:[40,150,160,110,'#7a7a7a'],market:[200,150,160,110,'#c0392b']};   // x, y, width, height, quarter tint (opacity .16)
+// the walled town: an outline with cut corners and uneven sides, the wall towers, and the house spots tested against the middle, the figures, the name and the streets
+const CAPPOLY=[[76,40],[200,42],[326,40],[360,74],[358,150],[360,226],[326,260],[200,258],[74,260],[40,226],[42,150],[40,74]];
+const CAPTOW=[[58,57],[342,57],[342,243],[58,243],[200,41],[200,259]];
+const capIn=(x,y)=>{let c=false;for(let i=0,j=CAPPOLY.length-1;i<CAPPOLY.length;j=i++){const [xi,yi]=CAPPOLY[i],[xj,yj]=CAPPOLY[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const capOver=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+// the name baseline per quarter: just above the building's top
+const CAPNMY={castle:57,minster:50,smithy:156,market:192};
+function capHouses(q){const [mx,my]=CAPMID[q],[x0,y0,w,h]=CAPBOX[q],ny=CAPNMY[q],out=[];
+  for(let gx=x0+14;gx<=x0+w-14;gx+=26)for(let gy=y0+14;gy<=y0+h-14;gy+=22){
+    if(Math.abs(gx-200)<14||Math.abs(gy-150)<14)continue;
+    if(!capIn(gx-8,gy-8)||!capIn(gx+8,gy-8)||!capIn(gx-8,gy+8)||!capIn(gx+8,gy+8))continue;
+    if(Math.hypot(gx-mx,gy-my)<34)continue;
+    const hb=[gx-6,gy-4,gx+6,gy+4];
+    if(capOver(hb,[mx-64,my+22,mx+66,my+58])||capOver(hb,[mx-40,ny-12,mx+40,ny+4])||capOver(hb,[mx-36,my+CAPBOFF[q]-24,mx+36,my+CAPBOFF[q]+24]))continue;
+    out.push([gx,gy])}
+  const n=Math.min(out.length,6);return Array.from({length:n},(_,i)=>out[n<2?0:Math.round(i*(out.length-1)/(n-1))])}
 const CAPBOFF={castle:-8,minster:-8,smithy:4,market:4};   // the building's offset from the middle (y)
 // the buildings, painted from above, centred on (0,0)
+const BS='#43200f',SHD=(x,y,w,h)=>`<rect x="${x+2.5}" y="${y+3}" width="${w}" height="${h}" fill="#22150a" opacity=".3"/>`;
 const CAPBLD={
-  castle:'<rect x="-20" y="-6" width="40" height="28" fill="#d8c9a3" stroke="#3a1a10" stroke-width="2"/><rect x="-9" y="-18" width="18" height="14" fill="#8c2a22" stroke="#3a1a10" stroke-width="1.6"/><rect x="-4" y="12" width="8" height="10" fill="#6b4a2a"/>'+
-    [[-20,-6],[20,-6],[-20,22],[20,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#c9b48a" stroke="#3a1a10" stroke-width="1.8"/>`).join(''),
-  minster:'<rect x="-26" y="-8" width="52" height="16" fill="#e9e0cc" stroke="#3a1a10" stroke-width="2"/><rect x="-26" y="-8" width="52" height="6" fill="#7a5a3a"/><path d="M0 -24 V-6 M-6 -18 H6" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
-  smithy:'<rect x="-18" y="-4" width="36" height="22" fill="#b8a58a" stroke="#3a1a10" stroke-width="2"/><path d="M-22 -4 L0 -18 L22 -4 Z" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.8"/><rect x="8" y="-26" width="7" height="16" fill="#6b4a3a" stroke="#3a1a10" stroke-width="1.4"/><circle cx="11" cy="-32" r="4" fill="#ddd9d0"/><circle cx="15" cy="-39" r="5" fill="#ddd9d0" opacity=".8"/><circle cx="-4" cy="8" r="5" fill="#e0603a" stroke="#3a1a10" stroke-width="1.2"/>',
-  market:[0,1,2].map(i=>{const x=-26+i*18;return `<rect x="${x}" y="-2" width="16" height="20" fill="#f4efe2" stroke="#3a1a10" stroke-width="1.6"/><rect x="${x-1}" y="-10" width="18" height="9" fill="${i===1?'#fff8e0':'#c9482f'}" stroke="#3a1a10" stroke-width="1.4"/><path d="M${x+5} -10 V-1 M${x+11} -10 V-1" stroke="${i===1?'#c9482f':'#fff8e0'}" stroke-width="2"/>`}).join('')
+  castle:SHD(-33,-20,66,40)+`<rect x="-33" y="-20" width="66" height="40" fill="#cdbf98" stroke="${BS}" stroke-width="1.2"/><rect x="-33" y="-20" width="66" height="8" fill="#e6dab8"/>`+
+    SHD(-13,-12,26,24)+`<rect x="-13" y="-12" width="26" height="24" fill="#e2d4ad" stroke="${BS}" stroke-width="1.2"/>`+
+    [-13,-7,-1,5].map(x=>`<rect x="${x}" y="-16" width="6" height="4" fill="#e2d4ad" stroke="${BS}" stroke-width="1"/>`).join('')+
+    `<rect x="-9" y="-8" width="18" height="16" fill="#d8c9a3"/><rect x="-3" y="4" width="6" height="8" fill="#6b4a2a"/>`+
+    [[-33,-20],[33,-20],[-33,20],[33,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#c9b48a" stroke="${BS}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="4.5" fill="#b9502c" stroke="${BS}" stroke-width=".9"/><path d="M${x-4.5} ${y}A4.5 4.5 0 0 1 ${x+4.5} ${y}Z" fill="#dc7a4c"/>`).join('')+
+    `<path d="M33 -20 L42 -18.5 L33 -16Z" fill="#c9482f" stroke="${BS}" stroke-width=".8"/>`,
+  minster:SHD(-33,-12,66,24)+`<rect x="-33" y="-6" width="66" height="14" fill="#e9e0cc" stroke="${BS}" stroke-width="1.2"/>`+
+    `<rect x="-33" y="-14" width="66" height="8" fill="#d9cfb8" stroke="${BS}" stroke-width="1"/>`+
+    roof(0,-2,64,11,0,['#7f9fc2','#5b7ea6'])+
+    `<rect x="22" y="-18" width="12" height="36" fill="#ddd3bd" stroke="${BS}" stroke-width="1.2"/><path d="M21 -18 L28 -34 L35 -18Z" fill="#5b7ea6" stroke="${BS}" stroke-width="1"/><path d="M28 -40 V-34 M25 -38 H31" stroke="${BS}" stroke-width="1.6"/>`+
+    [-24,-12,0,12].map(x=>`<path d="M${x} -11 v-3 a2 2 0 0 1 4 0 v3z" fill="#43200f"/>`).join('')+
+    `<rect x="-33" y="6" width="50" height="4" fill="#7a5a3a" opacity=".5"/>`,
+  smithy:SHD(-30,-16,60,32)+`<rect x="-30" y="-16" width="60" height="30" fill="#b8a58a" stroke="${BS}" stroke-width="1.2"/><rect x="-30" y="-16" width="60" height="7" fill="#d2c6ac"/>`+
+    roof(0,-4,58,12,0,['#a8583a','#7a3e26'])+
+    `<rect x="-22" y="4" width="20" height="10" fill="#f08a2a" stroke="${BS}" stroke-width="1"/><circle cx="-12" cy="9" r="6" fill="#ffb347" opacity=".55"/><rect x="-24" y="2" width="24" height="3" fill="#5a4a3a"/>`+
+    `<rect x="4" y="2" width="14" height="6" fill="#4a4540" stroke="${BS}" stroke-width="1"/><rect x="5" y="-1" width="10" height="3" fill="#3a3530"/>`+
+    `<rect x="14" y="-30" width="7" height="16" fill="#6b4a3a" stroke="${BS}" stroke-width="1"/><circle cx="17" cy="-35" r="3.5" fill="#ddd9d0" opacity=".9"/><circle cx="21" cy="-41" r="4.5" fill="#ddd9d0" opacity=".75"/><circle cx="25" cy="-47" r="3.5" fill="#ddd9d0" opacity=".55"/>`+
+    `<rect x="-12" y="16" width="10" height="5" fill="#3a3530" stroke="${BS}" stroke-width=".8"/>`,
+  market:[0,1,2].map(i=>{const x=-30+i*21,col=['#c9482f','#3a6fb0','#e8c23a'][i],cr=i===1?'#fff8e0':'#fff8e0';return SHD(x,-12,18,22)+`<rect x="${x}" y="-12" width="18" height="22" fill="#f4efe2" stroke="${BS}" stroke-width="1.2"/><rect x="${x-2}" y="-14" width="22" height="6" fill="${col}" stroke="${BS}" stroke-width="1"/><path d="M${x+2} -14 l3 6 M${x+8} -14 l3 6 M${x+14} -14 l3 6" stroke="${cr}" stroke-width="1.6"/><rect x="${x+3}" y="0" width="12" height="4" fill="#8a5a33" opacity=".7"/>`}).join('')+
+    `<rect x="-30" y="12" width="12" height="8" fill="#a06a3a" stroke="${BS}" stroke-width="1"/><circle cx="-24" cy="10" r="3" fill="#e0603a"/><circle cx="-20" cy="9" r="2.6" fill="#e8c23a"/>`+
+    `<rect x="-14" y="12" width="12" height="8" fill="#a06a3a" stroke="${BS}" stroke-width="1"/><circle cx="-8" cy="10" r="3" fill="#7a4aa0"/><circle cx="-4" cy="9" r="2.6" fill="#c9482f"/>`+
+    `<circle cx="18" cy="16" r="5" fill="#c9a86a" stroke="${BS}" stroke-width="1"/><circle cx="26" cy="16" r="4.5" fill="#e0603a" stroke="${BS}" stroke-width="1"/>`
 };
 // the ring, the quarters, their names, buildings, the overseer and the figure row (a '+n' label from the 5th on); the figures are overlays
 function renderCapital(){
   if(!G||!G.cap)return;
   const SV='http://www.w3.org/2000/svg',C=G.cap;
   document.querySelectorAll('.cap-svg,.cap-fig').forEach(e=>e.remove());
-  let g='<rect x="40" y="40" width="320" height="220" fill="#8d8478"/>';
-  for(const q in CAPBOX){const [x,y,w,h,c]=CAPBOX[q];g+=`<rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="${c}"/>`}
-  g+='<path d="M200 40 V260 M40 150 H360" stroke="#7d7468" stroke-width="5"/>';
-  g+='<rect x="44" y="44" width="312" height="212" fill="none" stroke="#7d7468" stroke-width="9" stroke-dasharray="14 4"/><rect x="40" y="40" width="320" height="220" fill="none" stroke="#3a3530" stroke-width="3"/>';
-  for(const q in CAPMID){const [mx,my]=CAPMID[q],[x,y]=CAPBOX[q],L=C.q[q]||[];
-    g+=`<text x="${mx}" y="${y+16}" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a10" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">${CAPNM[q]}</text>`;
+  TXR=0;const poly=polyD(CAPPOLY);
+  let g=`<clipPath id="capclip"><path d="${poly}"/></clipPath>`;
+  g+=`<path d="${poly}" fill="${TX('town',PAL.town)}"/><path d="${poly}" fill="#f3d9a6" opacity=".42"/>`;
+  for(const q in CAPBOX){const [x,y,w,h,c]=CAPBOX[q];g+=`<rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="${c}" opacity=".16" clip-path="url(#capclip)"/>`}
+  // two streets crossing, the paved square and the well
+  g+=`<path d="M200 42 V258 M42 150 H358" stroke="${PAL.roadEdge}" stroke-width="13.5" fill="none"/><path d="M200 42 V258 M42 150 H358" stroke="${TX('road',PAL.road)}" stroke-width="10" fill="none"/>`;
+  g+=`<circle cx="200" cy="150" r="15" fill="${TX('road',PAL.road)}" stroke="${PAL.roadEdge}" stroke-width="1.5"/><circle cx="200" cy="150" r="5" fill="#2a1c10" stroke="#8a7a5c" stroke-width="1.5"/>`;
+  // the wall: a dark line on both sides of the wall texture, round towers at the corners and the middle of the long sides
+  g+=`<path d="${poly}" fill="none" stroke="${BS}" stroke-width="11.4" stroke-linejoin="round"/><path d="${poly}" fill="none" stroke="${TX('wall','#8a7f70')}" stroke-width="9" stroke-linejoin="round"/>`;
+  for(const [x,y] of CAPTOW)g+=`<circle cx="${x}" cy="${y}" r="9" fill="#a8a39a" stroke="${BS}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="6" fill="#b9502c" stroke="${BS}" stroke-width=".9"/><path d="M${x-6} ${y}A6 6 0 0 1 ${x+6} ${y}Z" fill="#dc7a4c"/>`;
+  for(const q in CAPMID){const [mx,my]=CAPMID[q],L=C.q[q]||[];
+    capHouses(q).forEach(([hx,hy],i)=>{g+=roof(hx,hy,11,8,(hx+hy)%2?0:90,ROOFS[i%3])});
+    g+=`<text x="${mx}" y="${CAPNMY[q]}" text-anchor="middle" font-size="13" font-weight="700" fill="${BS}" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">${CAPNM[q]}</text>`;
     g+=`<g transform="translate(${mx} ${my+CAPBOFF[q]})">${CAPBLD[q]}</g>`;
     if(C.ov===q){const ox=mx<200?mx-74:mx+30;g+=xpSvg('overseer').replace('<svg viewBox="0 0 64 64"',`<svg x="${ox}" y="${my-26}" width="44" height="44" viewBox="0 0 64 64"`)}
-    if(L.length>4)g+=`<text x="${mx+60}" y="${my+45}" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a10">+${L.length-4}</text>`}
+    if(L.length>4)g+=`<text x="${mx+62}" y="${my+24}" text-anchor="middle" font-size="13" font-weight="700" fill="${BS}">+${L.length-4}</text>`}
   const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','40 40 320 220');s.setAttribute('class','cap-svg');
   s.style.cssText='position:absolute;left:40px;top:40px;width:320px;height:220px;pointer-events:none;z-index:2';
   s.innerHTML=g;$('#world').appendChild(s);
   // the figures in each quarter: the first four, in a row under the building
   for(const q in CAPMID){const [mx,my]=CAPMID[q],L=C.q[q]||[];
-    L.slice(0,4).forEach((f,i)=>{const el=document.createElement('div');el.className='cap-fig';el.style.cssText='width:34px;height:34px;pointer-events:none';el.innerHTML=fi(FIGICON[f.k]||'meeple',f.p);addOv(el,mx+(i-2)*30,my+40)})}
+    L.slice(0,4).forEach((f,i)=>{const el=document.createElement('div');el.className='cap-fig';el.style.cssText='width:34px;height:34px;pointer-events:none';el.innerHTML=pcHtml(FIGICON[f.k]||'meeple',f.p);addOv(el,mx+(i-2)*30,my+40)})}
   placeOverlay()}
 // the camera for the capital's own steps: the whole town (capin, capov), the feature's tiles (capout), the farmers' fields (capend)
 function capBoardCam(){boardCam(4,3,150)}
