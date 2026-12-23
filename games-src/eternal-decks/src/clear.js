@@ -98,7 +98,7 @@
   }
   C.pick = function (G, c, T, flip) {   // one card is picked and a row takes it
     var rs = Object.keys(T.rows).map(Number), full = rs.filter(function (r) { return ED.wouldFill(G.rows[r]); })[0], two = c.k === 'n' && c.c.length > 1;
-    C.picked = 1; if (full != null) return G.rows[full].et.length ? 'The last space: a Sleeper wakes, you get its 8 cards.' : 'This fills the ' + H.ruleName(G.rows[full]) + ' for the last time.';
+    C.picked = 1; if (full != null) return G.rows[full].et.length ? 'Place it. The last space wakes a Sleeper: 8 new cards.' : 'This fills the ' + H.ruleName(G.rows[full]) + ' for the last time.';
     var rec = Object.keys(T.recs)[0]; if (rec) { C.picked = 3; return 'It can also pay the “' + H.REC_LABEL[rec] + '” Gem.'; }
     if (two) return 'Tap it again to turn it: only the touching colour counts.';
     rs.sort(function (a, b) { return ED.openSpaces(G.rows[a]) - ED.openSpaces(G.rows[b]); }); if (!rs.length) return null;
