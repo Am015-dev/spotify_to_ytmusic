@@ -1,5 +1,5 @@
 // ===================== the second story: six chapters alone against a rival crew. Its pieces on the table, its screens, what is kept between the chapters (engine side: tale.js) =====================
-const TALEKEY = 'vinegrave-story5', S5 = V.STORY, stS = () => G ? VG.ST.on(G) : null;
+const TALEKEY = 'vinegrave-story5', S5 = V.SAGA, stS = () => G ? VG.ST.on(G) : null;
 const taleGet = () => { try { const C = JSON.parse(localStorage.getItem(TALEKEY) || 'null'); return C && C.v === 1 ? C : null; } catch (e) { return null; } }, talePut = C => { try { localStorage.setItem(TALEKEY, JSON.stringify(C)); } catch (e) { } };
 // ---------------------------------------------------------------- pictures: the eight signs and the pieces only this story has, in the same pen
 const S5SVG = (d, box) => `<svg class="pi" viewBox="${box || '0 0 100 100'}" aria-hidden="true" stroke="#4b3626" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`;

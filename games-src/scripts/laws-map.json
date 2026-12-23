@@ -95,7 +95,21 @@
   }
  },
  "short-fuse": {
-  "start": [],
+  "start": [
+   "[data-a=\"start\"]"
+  ],
+  "play": "Play: job 1, a crew of three (you and two computer mates on Normal)",
+  "line": "#say",
+  "lit": "#tb .tile.glow,#tb .plate.glow",
+  "can": "#tb .eqk.glow",
+  "go": "#tray .chip,#mine .chip",
+  "pop": "#cover:not([hidden]) .card2",
+  "popline": ".bgoal",
+  "pri": ".go",
+  "skip": "^(menu|hint|undo|notes|✕)",
+  "mine": "!!G&&UI.started&&!G.over&&!UI.brief&&!!UI.V&&decider()===UI.V.seat",
+  "move": "[G.turn,(G.hist||[]).length]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "setSeed(seed);newGame({np:3,mission:1,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});return {}",
    "mine": "sideToAct()===0",
@@ -162,7 +176,20 @@
   }
  },
  "crown-city-smash": {
-  "start": [],
+  "start": [
+   "[data-start=\"solo\"]"
+  ],
+  "play": "Play now: you against three computer monsters",
+  "line": "#bpc:not([hidden]),#bline:not(.hid)",
+  "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
+  "go": "#pacts .btn,#choice:not(.hidden) .btn",
+  "pop": "#choice:not(.hidden):has(.intro)",
+  "popline": ".aim",
+  "skip": "^(menu|hint|undo|new here)",
+  "pri": ".primary",
+  "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
+  "move": "[G.round,G.active,G.phase]",
+  "over": "!!G&&!!G.winner",
   "sim": {
    "setup": "window.__Q=[];window.setTimeout=function(f){__Q.push(f);return 0};window.clearTimeout=function(){};window.setInterval=function(){return 0};schedule=function(){};aiWait=function(){return false};render=function(){};try{ANIM=0;AIDELAY=0}catch(e){}",
    "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {}",
@@ -201,10 +228,40 @@
   }
  },
  "via-tessera": {
-  "line": ["#prompt"], "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))", "lit": ["#map .colhit.glow", "#map .slothit", "#map .city.glow .hit", "#map .prov.glow .hit", "#map .cell.glow .hit"],
-  "go": ["#acts .btn"], "pop": ["#sheet:not([hidden])"], "pri": ".glow,.pri", "skip": ["Rules", "Menu", "Goals", "Cards", "Lessons", "Undo", "?"],
-  "start": ["#tvs"], "play": "two players, small map, Normal",
-  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)", "move": "G.turn", "over": "!!G&&G.phase!=='play'",
+  "line": [
+   "#prompt"
+  ],
+  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
+  "lit": [
+   "#map .colhit.glow",
+   "#map .slothit",
+   "#map .city.glow .hit",
+   "#map .prov.glow .hit",
+   "#map .cell.glow .hit"
+  ],
+  "go": [
+   "#acts .btn"
+  ],
+  "pop": [
+   "#sheet:not([hidden])"
+  ],
+  "pri": ".glow,.pri",
+  "skip": [
+   "Rules",
+   "Menu",
+   "Goals",
+   "Cards",
+   "Lessons",
+   "Undo",
+   "?"
+  ],
+  "start": [
+   "#tvs"
+  ],
+  "play": "two players, small map, Normal",
+  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "move": "G.turn",
+  "over": "!!G&&G.phase!=='play'",
   "sim": {
    "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2})}",
    "mine": "VT.sideToAct(S.G)===0",
