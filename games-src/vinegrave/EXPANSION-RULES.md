@@ -1,7 +1,7 @@
 # Vinegrave: what each add-on changes (own words; read before coding)
 
 Made 22 Dec 2026 from public rule books (BOOK), publisher and database pages (LIST), board pictures in the books (PHOTO) and player pages (FORUM).
-Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Built so far: the base box, x3, x4, x5 (its story for one player) and x7, each with switches on the title under "More for the table", all off by default. Correction, 22 Dec: the functions of the x3, x4, x5 and x7 pieces ARE public, on scans of the pieces made for a virtual table; each function is transcribed from them.
+Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Built so far: the base box, x3, x4, x5 (its story for one player) and x7, each with switches on the title under "More for the table", every box on from the first visit, each with its own switch; the other climbs are offered in the choice of the climb. Correction, 22 Dec: the functions of the x3, x4, x5 and x7 pieces ARE public, on scans of the pieces made for a virtual table; each function is transcribed from them.
 
 Build order (smallest first where the facts are complete): x3, x4 (leaders, then tracks), x5 (standard game, then story), x7. x1, x2 and x6 wait for card facts.
 
@@ -139,7 +139,7 @@ Pieces: 1 Double-sided island board (night temple / day temple), larger; 2 Ruin 
 - [adds] Base: Night scoring. **Now:** unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points.
 - [adds] Base: Night supply values. **Now:** the points per supply space and per altar are printed on the board only.
 - [replaces] Base: Temple tiles as in the box. **Now:** day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players).
-- [exception] Base: One idol on deep ruins face up and one down. **Now:** day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more.
+- [exception] Base: One idol on deep ruins face up and one down. **Now:** day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 coins more.
 - [removes] Base: All new idols usable. **Now:** day: two x5 idol kinds are removed.
 - [adds] Base: Day: secret passages. **Now:** 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player.
 - [replaces] Base: Day: buying tiles. **Now:** a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing.
