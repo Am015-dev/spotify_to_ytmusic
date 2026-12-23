@@ -840,8 +840,8 @@ var UI = (function () {
     $('#title').hidden = true; render(); save();
     U.rings = []; U.news = null;
     if (U.G.turn === 1) aiTurn(); else {
-      toast(hot() ? who(0) + ' goes first. Up to 3 gems in a line' : '20 points, 10 crowns or 10 in one colour wins'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
-      setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast((hot() ? who(1) : 'Rival') + ' goes second: starts with a Favour'); startFav(dead); setTimeout(function () { if (!dead() && !U.tut && !U.sel.length) toast('20 points, 10 crowns or 10 in one colour wins'); }, 3200); } }, 700);
+      toast(hot() ? who(0) + ' goes first. Up to 3 gems in a line' : '20 points, 10 crowns or 10 in a colour wins'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
+      setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast((hot() ? who(1) : 'Rival') + ' goes second: starts with a Favour'); startFav(dead); setTimeout(function () { if (!dead() && !U.tut && !U.sel.length) toast('20 points, 10 crowns or 10 in a colour wins'); }, 3200); } }, 700);
     }
   }
   function resume() { try { var s = JSON.parse(LS('oa_save')); U.G = s.G; U.level = s.level || 'normal'; } catch (e) { return newGame(U.level); } $('#title').hidden = true; render(); if (hot() && U.G.turn === 0 && !U.G.over) cover(); else after(); }
