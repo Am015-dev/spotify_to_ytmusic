@@ -44,7 +44,8 @@ function perimeter(P,step){const out=[];for(let i=0;i<P.length;i++){const a=P[i]
 // arc: 'F' front 90° (lines through the base centre and front corners), 'T' turret 360°, 'A' front + rear auxiliary
 // 1st-edition arcs: the lines start just inside the front corners (2.95 mm small, 3.95 mm large) and open to 80.9° / 84.05° [R14]
 // 'M0'..'M3' = front arc plus a turning arc (0 ahead, 1 left, 2 rear, 3 right); 'Q0'..'Q3' = that quarter alone; 'R' = the rear arc alone
-function inArc(att,pt,arc,Ba){if(arc==='T')return true;const q=arc&&'MQR'.includes(arc[0])?arc[0]==='R'?2:+arc[1]:null;if(q!=null)return arc[0]==='M'&&inArc(att,pt,'F',Ba)||inArc({x:att.x,y:att.y,h:att.h+q*Math.PI/2},pt,'F',Ba);Ba=Ba||40;const big=Ba>60,ins=big?3.95:2.95,half=(big?84.05:80.9)/2*Math.PI/180,t=Math.tan(half);
+// 'B' = the narrow lane straight ahead, as wide as the gap between the front guides (15 mm)
+function inArc(att,pt,arc,Ba){if(arc==='T')return true;if(arc==='B'){const d=sub(pt,att);return dot(d,fwd(att.h))>=(Ba||40)/2-1e-6&&Math.abs(dot(d,leftOf(att.h)))<=7.5}const q=arc&&'MQR'.includes(arc[0])?arc[0]==='R'?2:+arc[1]:null;if(q!=null)return arc[0]==='M'&&inArc(att,pt,'F',Ba)||inArc({x:att.x,y:att.y,h:att.h+q*Math.PI/2},pt,'F',Ba);Ba=Ba||40;const big=Ba>60,ins=big?3.95:2.95,half=(big?84.05:80.9)/2*Math.PI/180,t=Math.tan(half);
   const f=fwd(att.h),l=leftOf(att.h),d=sub(pt,att),x=dot(d,f),y=dot(d,l),h=Ba/2;
   const inF=x>=h-1e-6&&Math.abs(y)<=h-ins+(x-h)*t+1e-6;if(inF)return true;
   if(arc==='H')return x>=-1e-6;// the whole front half: front arc plus both side arcs

@@ -143,7 +143,7 @@
 | Three players: one Empire player, never twice in a row the same nation or army |  | in | party-test.js: not the same nation twice running; the same mixed army |
 | Three and four players: who of the winning side has won |  | in | party-test.js: the Court: own conquests minus own losses; equal: both |
 
-### The old oak (small set) (2012, off by default): incomplete
+### The old oak (small set) (2012, on by default in the full war): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@
 | The three wood cards | combination: With the hidden peoples: a call of the wood or a march of the wood makes him level 2 | in | peoples-test.js: the walking oak and the wood |
 | The three wood cards | combination: With the hidden peoples: his second card | not public: Only the sentence that it exists is public; its text was found nowhere. Photograph needed |  |
 
-### Keepers of the lamps (2012, off by default): complete
+### Keepers of the lamps (2012, on by default in the full war, with the council): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -208,7 +208,7 @@
 | Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | in: A hill boy lost in a battle turns up next door: the Empire says where | keepers-test.js: the council |
 | Two sides | combination: Three and four players: who holds the new figures and chooses the dice | in | keepers-test.js: three and four players |
 
-### The hidden peoples (2016, off by default): incomplete
+### The hidden peoples (2016, on by default in the full war): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -248,7 +248,7 @@
 | Two sides | combination: Three players a hand of 3; the leading player draws; both may use the die | in: Each player his own hand of 3; the leading player draws and may hand one on | peoples-test.js: three and four players |
 | Both boxes | combination: With the keepers of the lamps: both set-ups together | in | peoples-test.js: whole games by the computer |
 
-### Straight to the Furnace (joke cards) (2016, off by default): complete
+### Straight to the Furnace (joke cards) (2016, off: a joke that can end the war; offered under its own heading, All extras leaves it out): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -260,7 +260,7 @@
 | The relic walks | adds: Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it | in: Against the computer: it finds a good reason one half of the time | small-test.js |
 | Hands are secret | adds: The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins | in | small-test.js |
 
-### The fallen smithy (2021, off by default): incomplete
+### The fallen smithy (2021, on by default in the full war, with the two more cities): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -284,7 +284,7 @@
 | Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | in | keepers-test.js: two homes to choose from |
 | Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | not public: Belongs to the box of the governors, most of whose cards are not public |  |
 
-### The five governors (2023, off by default): not started
+### The five governors (2023, off: not finished yet, the set-up says so): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -319,7 +319,7 @@
 | With other boxes | combination: Dismay tokens; special and people's dice are never put away; dice of the captain of despair do not count | missing |  |
 | Choice for contests | adds: Open tiles; stop drawing early; no governor tokens | missing |  |
 
-### The seeing glass (small set) (2023, off by default): complete
+### The seeing glass (small set) (2023, on by default in the full war): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -333,7 +333,7 @@
 | Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | in: The second glass is a card of the box of the governors: without that box the seen card always goes back into the deck | small-test.js |
 | Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | in | small-test.js |
 
-### Towers and catapults (2026, off by default): not started
+### Towers and catapults (2026, off: not finished yet, the set-up says so): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

@@ -100,7 +100,7 @@
 | Jobs of one kind are done in the order we like |  | in | logic-test.js PB61 |
 | Saving 1 wood (carpenter) when planning or when the job is resolved |  | in | logic-test.js P5, PB62 |
 
-### The Survey Ship (2013, off by default): incomplete
+### The Survey Ship (2013, on by default (mornings, Missionary); crew helpers off, they make it easier; campaign not finished, not offered): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -157,7 +157,7 @@
 | Campaign only in a row | adds: Each scenario alone, with a table of set-up values for easy, normal and hard | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
 | Together with the Driftwood Box | combination: The trait of the Moaner cannot be used in this campaign | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
 
-### The Whispering Dark (2019, off by default): not started
+### The Whispering Dark (2019, not finished yet, not offered): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -205,7 +205,7 @@
 | The morning pile | replaces: Horror mode: half of the days (rounded up) from the book cards and half from the others, all new cards | missing |  |
 | The surprise cards of the base box | removes: Not used in campaign and horror mode | missing |  |
 
-### The Driftwood Box (2020, off by default): incomplete
+### The Driftwood Box (2020, on by default; the one crew member and the hunting dog off, they make it easier): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -267,7 +267,7 @@
 | Scenario: The Old Captain’s Chart | adds: Digging, 32 cards of finds, 8 letters over several games, animals attack instead of being hunted, gold to leave | in | logic-test.js X3-220 to 232 |
 | Scenario: The Missing Surgeon | adds: Five old camps, a story of 30 pages and 16 endings, rain hurts people, ideas must be thought up | in | logic-test.js X3-240 to 278 |
 
-### The Thick Logbook (2024, off by default): not started
+### The Thick Logbook (2024, not public, not offered): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
