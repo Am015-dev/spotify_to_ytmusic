@@ -109,7 +109,16 @@
   }
  },
  "meadowfold": {
-  "start": [],
+  "play": "Play now: you and one computer player on Easy, base box or as offered",
+  "start": ["#goB"],
+  "line": "#line",
+  "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
+  "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
+  "can": "#strip .acard.playable,.htok:not(.sel):not(:disabled)",
+  "pop": ".gx-drawer.on",
+  "mine": "typeof G!=='undefined'&&!!G&&(myTurn()||!!UI.go)",
+  "move": "[G.round,G.cur,!!UI.busy]",
+  "over": "G&&G.over",
   "sim": {
    "init": "E.newGame({np:2,seats:[{human:true},{ai:level}]});return {}",
    "mine": "G.cur===0",
