@@ -8,6 +8,7 @@ const [, , filter = 'all', size = '402x724', seed = '7', shots] = process.argv, 
 const FAR = {}, CFG = []; for (const st of 'ABCDEF') CFG.push({ id: st, players: 2, stage: st }); for (const st of 'ABCDE') CFG.push({ id: st + '+', players: 3, stage: st, plus: true });
 CFG.push({ id: 'practice', players: 2, mode: 'practice' }); for (const st of 'ABCDEF') CFG.push({ id: 'solo' + st, stage: st, mode: 'solo' }); CFG.push({ id: 'C-pro', players: 4, stage: 'C', level: 'pro' }, { id: 'E-pro', players: 3, stage: 'E', level: 'pro' }, { id: 'B-exp', players: 4, stage: 'B', level: 'expert' }, { id: 'D-exp', players: 3, stage: 'D', level: 'expert' });
 for (const st of 'ABCDE') CFG.push({ id: 'story' + st, stage: st, mode: 'story', grown: 1 }); for (const t of ['keeper', 'calm', 'sun', 'sealed']) CFG.push({ id: t, players: 2, stage: t === 'calm' ? 'A' : 'B', title: t });
+CFG.push({ id: 'Fg', players: 2, stage: 'F', gentle: true });
 const IDS = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'))).chapters.map(c => c.id); IDS.forEach((id, i) => CFG.push({ id: 'j' + (i + 1), stop: i }));
 (async () => {
   await new Promise(ok => srv.listen(0, ok)); const b = await chromium.launch(); let bad = 0;
