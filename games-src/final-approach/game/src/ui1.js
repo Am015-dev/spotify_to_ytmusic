@@ -37,8 +37,9 @@ function toast(t) {
 // ---------- names, wording ----------
 const SEATN = ['Pilot', 'Co-pilot'], SEATC = ['#2f6fd0', '#e8821f'];
 const SAYT = { adv0: 'Hold position this round', adv1: 'Move one space', adv2: 'Move two spaces', plane: 'Clear the traffic', level: 'Level the axis', gear: 'Landing gear next', flaps: 'Flaps next', brakes: 'Brakes soon', coffee: 'We need coffee', slow: 'Keep the speed low', fuel: 'Watch the fuel', trainee: 'Train the trainee', first: 'I would like to go first', ok: 'All good here' };
-const SLOTG = { axis: 'Axis', engines: 'Engines', radio: 'Radio', gear: 'Landing gear', flaps: 'Flaps', brakes: 'Brakes', conc: 'Coffee', kero: 'Fuel', intern: 'Trainee', ice: 'Icy-runway brakes' };
-function slotName(k) { const S = FA.SLOT[k]; return SLOTG[S.grp] + (S.grp === 'gear' || S.grp === 'flaps' || S.grp === 'brakes' ? ' ' + (S.ix + 1) : S.grp === 'ice' ? ' column ' + (S.ix + 1) + (S.row ? ' (lower)' : ' (upper)') : ''); }
+const SLOTG = { axis: 'Axis', engines: 'Engines', radio: 'Radio', gear: 'Landing gear', flaps: 'Flaps', brakes: 'Brakes', conc: 'Coffee', kero: 'Fuel', intern: 'Trainee', ice: 'Icy-runway brakes', alarm: 'Alarm' };
+const ALSYS = { conc: 'Coffee', brakes: 'Brakes', gear: 'Gear', flaps: 'Flaps', radio0: 'Pilot radio', radio1: 'Co-pilot radio' }, alDie = i => { const a = FA.ALARMS[i]; return (a.s === null ? 'a ' : a.s ? 'orange ' : 'blue ') + a.v; };
+function slotName(k) { const S = FA.SLOT[k]; if (S.grp === 'alarm') return 'Alarm: ' + ALSYS[FA.ALARMS[S.ix].sys]; return SLOTG[S.grp] + (S.grp === 'gear' || S.grp === 'flaps' || S.grp === 'brakes' ? ' ' + (S.ix + 1) : S.grp === 'ice' ? ' column ' + (S.ix + 1) + (S.row ? ' (lower)' : ' (upper)') : ''); }
 function slotNeed(k) { const S = FA.SLOT[k]; if (S.vals) return S.vals.length === 1 ? 'needs a ' + S.vals[0] : 'needs ' + S.vals.join(' or '); return 'any die'; }
 const crewAt = s => typeof UI !== 'undefined' && UI.camp && UI.camp.setup.role ? 1 - s : s;   // the journey: when you take the right seat, Ravi sits on the left
 const name = s => (D.crew[s] && D.crew[crewAt(s)].short) || SEATN[s];   // one short name everywhere in play (tips, log lines, dock, cards); the full name only on the story / crew cards
@@ -74,6 +75,18 @@ function saveGame() { try { if (G && !G.result && UI.mode !== 'net' && !(UI.cfg 
 function hasSave() { try { return !!localStorage.getItem('fa_save'); } catch (e) { return false; } }
 function clearSave() { try { localStorage.removeItem('fa_save'); } catch (e) { } }
 // ---------- derived numbers for the panel ----------
+// the add-on boxes (boxes.js): off by default, the choice is remembered; every list of flights on the screen comes from here
+const boxOn = id => !!(UI.prefs.boxes && UI.prefs.boxes[id]);
+const boxesOn = () => FA.BOXES.filter(b => boxOn(b.id));
+const flightList = () => D.scenarios.concat(...boxesOn().map(b => b.scenarios));
+const boxMark = s => s.box ? h('i.bxm', FA.BOXES.find(b => b.id === s.box).name) : null;
+const flies = () => G.keys.includes('en0') || !!G.mods.glide;   // the approach strip is in play
+// every extra rule of a flight, as ids of D.mods: its modules and what its strip and its altitude track carry
+const flightMods = sc => { const sp = D.tracks[sc.trk].sp, wx = D.alt[sc.alt].slice(sc.start ? 1 : 0).map(r => r[3] || '').join(); return sc.mods.concat(wx.includes('t') ? ['turb'] : [], wx.includes('v') ? ['vis'] : [], sp.some(s => (s[3] || '').includes('t')) ? ['trust'] : []); };
+// small signs of box x3 (a painted media/exp-x3-<name>.webp replaces the drawing)
+const SIGN = { bell: '<path d="M12 3a6 6 0 0 1 6 6v5l2 3H4l2-3V9a6 6 0 0 1 6-6zM10 20h4"/>', mute: '<path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/>', waves: '<path d="M3 7c3-3 6 3 9 0s6 3 9 0M3 12c3-3 6 3 9 0s6 3 9 0M3 17c3-3 6 3 9 0s6 3 9 0"/>', fog: '<path d="M2 12c5-7 15-7 20 0-5 7-15 7-20 0zM4 20L20 4"/><circle cx="12" cy="12" r="3"/>', penguin: '<path d="M12 2c4 0 5 3 5 6 3 4 3 8 1 11l-3 3H9l-3-3c-2-3-2-7 1-11 0-3 1-6 5-6z" fill="#14202c"/><path d="M12 9c3 2 4 5 3 9H9c-1-4 0-7 3-9z" fill="#fff"/><path d="M11 7l3 1-3 1z" fill="#f29a3e"/>' };
+const signEl = (n, label) => { const f = window.gxExp && gxExp('exp-x3-' + n); return h('i.sgn.s-' + n, label ? { role: 'img', 'aria-label': label, title: label } : { 'aria-hidden': 'true' }, f ? h('img', { src: f, alt: '' }) : h('span', { html: '<svg viewBox="0 0 24 24">' + SIGN[n] + '</svg>' })); };
+const WXWORD = { t: 'Turbulence', v: 'Bad visibility', tv: 'Storm: both' }, wxSigns = w => [w.includes('t') ? signEl('waves', 'turbulence') : null, w.includes('v') ? signEl('fog', 'bad visibility') : null];
 const trackOf = () => D.tracks[G.tk];
 const scenOf = () => FA.scen(G.sid);
 function altRows() { return D.alt[G.alt]; }

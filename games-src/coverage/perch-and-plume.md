@@ -23,8 +23,8 @@
 | Dice feeder | 1 | 1 | in: logic-test.js R2 | BOOK |
 | First player token | 1 | 1 | in | BOOK |
 | Score pad | 1 | 1 | ours: live points table on the table and result screen | BOOK |
-| Rule book and card appendix | 2 | 1 | part: our rules page is short; appendix clarifications are not all on it | BOOK |
-| Solo rival action cards (plus 1 expert card) | 11 | 11 | part: counts match; card faces are our own, not the published ones; R141-R145 | BOOK |
+| Rule book and card appendix | 2 | 1 | ours: our own rules pages; what a power does stands on its card | BOOK |
+| Solo rival action cards (plus 1 expert card) | 11 | 11 | ours: 11 cards like the published ones in kind and number; which action stands in which round is ours, the faces are not public as text | BOOK |
 | Solo rival summary and goal-count cards | 4 | 0 | ours: 2 summary and 2 goal cards; goal counts are in the engine | BOOK |
 | Birds with power: no power | 6 | 6 | in: tests/deck-mix.js | LIST |
 | Birds with power: all draw 1 from the deck | 4 | 4 | in: tests/deck-mix.js | LIST |
@@ -86,10 +86,10 @@
 | Grassland: eggs 2,2,3,3,4,4, within egg limits, extra eggs are lost |  | in | logic-test.js R55 R56 R57 R58 R59 |
 | Wetland: cards 1,1,2,2,3,3 from tray or deck; no hand limit; tray refills at turn end |  | in | logic-test.js R63 R64 R65 R68 R70 |
 | Row trades: 1 card for +1 food, 1 food for +1 egg, 1 egg for +1 card, optional, at most one |  | in | logic-test.js R170 |
-| Row trade is taken after the row gain |  | part: ours offers the trade before the gain (rules-notes.md) |  |
+| Row trade is taken after the row gain |  | in | logic-test.js R170 |
 | Empty feeder is rerolled; one face showing may be rerolled before gaining; two-food face is its own face |  | in | logic-test.js R48 R49 R50 R51 R52 R53 R76 |
 | Food and eggs are unlimited and public |  | in | logic-test.js R54 |
-| Hands may be private or public; other supplies are public |  | part: a rival hand is hidden, which the book allows; the open variant is not offered |  |
+| Hands may be private or public; other supplies are public |  | ours: a rival hand stays hidden, which the book allows |  |
 | Empty deck: shuffle the discards |  | in | logic-test.js R69 |
 | Brown powers right to left in the used row |  | in | logic-test.js R71 R72 R73 |
 | Every bird power is optional |  | in | logic-test.js R172 R173 |
@@ -109,10 +109,10 @@
 | Tie: most unused food, else shared win |  | in | logic-test.js R139 R140 |
 | 2 to 5 players |  | in | rules-test.js |
 | Solo: you always start; rival takes one turn per action and loses one card after rounds 1-3 |  | in | logic-test.js R141 R142 |
-| Solo rival actions: play by its bonus card (highest value, else hidden), draw clears the tray, take all dice of one face by key, lay eggs, add or remove goal cube, wake your pink powers |  | part: no one test per action; card faces are ours | rules-test.js |
-| Solo rival bonus card is drawn from cards about bird cards themselves |  | part: it never scores; R143 covers the egg exclusion only | logic-test.js R143 |
+| Solo rival actions: play by its bonus card (highest value, else hidden), draw clears the tray, take all dice of one face by key, lay eggs, add or remove goal cube, wake your pink powers |  | in | logic-test.js R179 R180 R181 R182 |
+| Solo rival bonus card is drawn from cards about bird cards themselves |  | in | logic-test.js R143 R183 |
 | Solo scoring: hidden birds 3/4/5 by level, eggs 1 each, goal base value plus cubes, birds-in-row capped at 5 |  | in | logic-test.js R144 R145 |
-| Solo: what the rival gets or gives when your power involves other players |  | part: ours leaves it out of everyone/fewest powers; the published base wording was not read (only a later rule book with food tokens for the rival) |  |
+| Solo: what the rival gets or gives when your power involves other players | : the rival takes no part in brown powers, gains nothing and loses every comparison | in | logic-test.js R184 |
 | Solo tie: rival wins if it holds more tokens than your unused food |  | in | logic-test.js R178 |
 
 ### Old World birds (2019, off by default): incomplete
@@ -144,7 +144,7 @@
 | Round end order | adds: Round-end powers resolve in player order from the round starter; one owner picks the order of their own | in | tests/box-rules.js B1 B2 |
 | Between-turns powers react to other players | exception: Round-end powers never trigger between-turns powers | in | tests/box-rules.js B3 |
 | Cubes move to the left end and are removed at round end | replaces: Action cubes stay in their rows until round end because some powers count them | in | tests/box-rules.js B4 |
-| Either goal side may be chosen | exception: Friendly goal side is not recommended: some new goals do not work with it | part: both sides can be chosen; nothing on the page advises against the friendly side yet |  |
+| Either goal side may be chosen | exception: Friendly goal side is not recommended: some new goals do not work with it | in | tests/box-rules.js B231 |
 | Set-up | adds: New birds, bonus cards, goals, eggs and food are shuffled in; no other set-up change; 4 goals still drawn | in | tests/box-rules.js B5 |
 | One deck | adds: New birds alone are enough for a game of 1 to 3 | in | tests/box-rules.js B6 |
 | Food cost is paid from the supply | exception: Some costs carry a mark: when played you may tuck hand cards instead of paying each food; counts as a tuck and as a successful hunt | in | tests/box-rules.js B7 |
@@ -299,72 +299,76 @@
 |---|---|---|---|
 | Card art | replaces: Only the pictures change; each card plays exactly like the bird it shows | ours: our pictures are our own, so this box may stay out |  |
 
-### Six region promo packs (2025, off by default): not started
+### Six region promo packs (2025, off by default; one switch for the six packs): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Region promo packs | 6 | 0 | missing | LIST |
-| New birds (25 per pack) | 150 | 0 | missing | LIST |
-| Clarification cards (2-3 per pack) | not public | 0 | not public: exact number per pack not listed | FORUM |
-| Powers and numbers on the 150 birds | not public | 0 | not public: searched store pages and one review; no card list | LIST |
+| Region promo packs | 6 | 6 | in: one switch for all six | LIST |
+| New birds (25 per pack) | 150 | 150 | in | LIST |
+| Clarification cards (2-3 per pack) | not public | 0 | not public: exact number per pack not listed; our rules page and the card texts say it | FORUM |
+| Powers and numbers on the 150 birds | card table | card table | in: counted line by line against a public card table (tests/box-mix.js); 2 stored any-food tokens are kept as seed | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One deck | adds: Each pack is shuffled into the bird deck; bonus cards and set-up unchanged | missing |  |
-| Hunt powers | adds: Discard the top card and store food if its cost holds that food | missing |  |
-| Bonus cards score at game end | adds: When played: draw and discard 3 bonus cards; one may be scored at once as stored seed equal to its points | missing |  |
-| Birds are played from hand | adds: When played: play another bird in the row from the tray | missing |  |
-| One action per turn | adds: A power runs the whole row action of its habitat again, brown powers included | missing |  |
-| Bonus cards are yours | adds: When played: draw 2 bonus cards, then everyone passes one to the left | missing |  |
-| Discards are dead | adds: Some birds use the bird and bonus discard piles; one tucks a brown bird and uses it at once | missing |  |
-| Whether a "fruit or nectar" cost must be paid with nectar when nectar is in play |  | not public: open question in a review; no official ruling found |  |
+| One deck | adds: Each pack is shuffled into the bird deck; bonus cards and set-up unchanged | in | tests/box-rules.js B177 |
+| Hunt powers | adds: Discard the top card and store food if its cost holds that food | in | tests/box-rules.js B196 B197 |
+| Bonus cards score at game end | adds: When played: draw and discard 3 bonus cards; one may be scored at once as stored seed equal to its points | in | tests/box-rules.js B218 |
+| Birds are played from hand | adds: When played: play another bird in the row from the tray | in | tests/box-rules.js B223 |
+| One action per turn | adds: A power runs the whole row action of its habitat again, brown powers included | in | tests/box-rules.js B222 |
+| Bonus cards are yours | adds: When played: draw 2 bonus cards, then everyone passes one to the left | in | tests/box-rules.js B217 |
+| Discards are dead | adds: Some birds use the bird and bonus discard piles; one tucks a brown bird and uses it at once | in | tests/box-rules.js B193 B200 B187 |
+| Whether a "fruit or nectar" cost must be paid with nectar when nectar is in play |  | not public: open question in a review; here either food pays |  |
+| Supply food pays costs | adds: Food stored on some birds may be spent: to play a bird (as any food), for powers, while an egg lies there, or any time | in | tests/box-rules.js B179 B180 |
+| Round goal | exception: When played: the goal of this round is taken away; nobody scores it and everyone has 1 turn more in the rounds that follow | in | tests/box-rules.js B220 |
+| Bonus cards score at game end | adds: One bonus card may lie open and score for every player; one bird counts twice for each bonus card that it fits | in | tests/box-rules.js B216 B229 |
+| Between-turns powers | adds: New triggers: a rival trades for one more, draws bonus cards, stores food, gains a named food, tucks behind a flocking bird | in | tests/box-rules.js B204 B205 B206 B207 B210 |
 
-### Southern Garden hummingbirds (2026, off by default): not started
+### Southern Garden hummingbirds (2026, off by default; two switches of its own: without the hummingbirds, one turn less per round): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Bird cards (89 of them work without the small birds) | 111 | 0 | missing | BOOK |
-| Hummingbird mini cards | 40 | 0 | missing | LIST |
-| Shared garden board | 1 | 0 | missing | LIST |
-| Player mat overlays | 5 | 0 | missing | LIST |
-| Hummingbird track boards | 5 | 0 | missing | LIST |
-| Track tokens | 25 | 0 | missing | LIST |
-| Bonus cards | 8 | 0 | missing | LIST |
-| Goal tiles, two-sided | 5 | 0 | missing | LIST |
-| Egg pieces | 15 | 0 | missing | LIST |
-| Solo hummingbird cards | 12 | 0 | missing | LIST |
-| Solo summary cards | 2 | 0 | missing | LIST |
-| Solo bonus card | 1 | 0 | missing | LIST |
-| Solo tracker card | 1 | 0 | missing | LIST |
-| Solo scoring cards | 2 | 0 | missing | LIST |
-| Reference tile | 1 | 0 | missing | LIST |
-| Score pad | 1 | 0 | missing | LIST |
+| Bird cards (89 of them work without the small birds) | 111 | 111 | in | BOOK |
+| Hummingbird mini cards | 40 | 40 | in | LIST |
+| Shared garden board | 1 | 1 | in | LIST |
+| Player mat overlays | 5 | 5 | in | LIST |
+| Hummingbird track boards | 5 | 5 | in | LIST |
+| Track tokens | 25 | 25 | in | LIST |
+| Bonus cards | 8 | 8 | in | LIST |
+| Goal tiles, two-sided | 5 | 4 | part: 8 of the 10 goals are in; what stands on the fifth tile could not be read in a public source | LIST |
+| Egg pieces | 15 | unlimited | ours: drawn eggs | LIST |
+| Solo hummingbird cards | 12 | 12 | ours: 12 cards of our own that do the same work: the printed ones could not be read (B176) | LIST |
+| Solo summary cards | 2 | 0 | ours: our rules page of the Flock | LIST |
+| Solo bonus card | 1 | 1 | in | LIST |
+| Solo tracker card | 1 | 0 | ours: kept by the page | LIST |
+| Solo scoring cards | 2 | 0 | ours: kept by the page | LIST |
+| Reference tile | 1 | 1 | ours: our rules pages | LIST |
+| Score pad | 1 | 1 | ours: the live table has a line for the hummingbirds | LIST |
 | Extra nectar tokens | not public | 0 | not public: listed without a number | LIST |
-| Card lists: benefits on the small cards, bonus and goal conditions, bird powers | not public | 0 | not public: searched store page, publisher page and five reviews; the rule book download is a 7 GB archive that did not reach it | LIST |
+| Card lists: benefits on the small cards, bonus and goal conditions, bird powers | card table | card table | in: the printed marks were known for 2 sides of the track board; both are used | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base box | adds: Needs the base box, or x3 alone | missing |  |
-| Set-up | adds: Set-up: 5 small birds face up in the garden; small birds gained in set-up give no benefit | missing |  |
-| Player mat | adds: Each player takes a track board (5 family tracks) and a mat overlay with 1 extra space per habitat | missing |  |
-| Turn ends when the cube reaches the left end | adds: After the row and its powers you must attract (space empty) or release (space full) a small bird | missing |  |
-| Row rewards | adds: Attract: put a garden bird on the space and take its benefit (card, nectar, egg) or a track step | missing |  |
-| Row rewards | adds: Release: return the bird to an empty garden space or on top of another; advance the track of the returned bird or of the covered one | missing |  |
-| Row rewards | adds: Passing a mark on a track grants one more attract or release, every time it is passed going up; never going down | missing: from the publisher page |  |
-| Tracks | adds: A full track passes further steps to another track | missing |  |
-| Powers act on the used row | adds: Card powers that attract or release may target any row | missing: from the publisher page |  |
-| Tray refill | adds: Garden refills at the end of each turn and is fully replaced at round end | missing |  |
-| Final score | adds: Game end: each track scores where its token stands (from -3 to 10) | missing |  |
-| Track lengths, start spot and point steps, round-end bonus on the track board |  | not public: picture on the board; reviews give only the range |  |
-| Only mat birds count | adds: Small birds are birds for goals and bonus cards such as beak direction | missing |  |
-| Empty spaces | exception: Empty small-bird spaces count for powers about empty spaces but not for "leftmost empty space" | missing: from the publisher page |  |
-| 5 columns | exception: Full-column goals count the small-bird column | missing: from the publisher page |  |
-| Food types | adds: Nectar is wild food here; no majority points for spent nectar and no nectar dice | missing |  |
-| 8,7,6,5 actions | removes: Optional: everyone gives up 1 action cube to keep the game short | missing: from the publisher page |  |
-| One deck | adds: The box can be played without the small-bird part; birds that need it are discarded and redrawn | missing: from the publisher page |  |
-| Pair map and big table | combination: With x3: attracting gives no pair-map token; the 6-7 player mode is not supported | missing: from the publisher page |  |
-| Final score | combination: With x2: both nectar rules meet; no score pad covers both | missing |  |
-| Solo rival | adds: Solo adds 12 small cards that act only on the small birds | missing |  |
+| Base box | adds: Needs the base box, or x3 alone | in | tests/box-rules.js B151 B164 |
+| Set-up | adds: Set-up: 5 small birds face up in the garden; small birds gained in set-up give no benefit | in | tests/box-rules.js B151 |
+| Player mat | adds: Each player takes a track board (5 family tracks) and a mat overlay with 1 extra space per habitat | in | tests/box-rules.js B151 B158 |
+| Turn ends when the cube reaches the left end | adds: After the row and its powers you must attract (space empty) or release (space full) a small bird | in | tests/box-rules.js B152 |
+| Row rewards | adds: Attract: put a garden bird on the space and take its benefit (card, nectar, egg) or a track step | in | tests/box-rules.js B152 B153 B154 |
+| Row rewards | adds: Release: return the bird to an empty garden space or on top of another; advance the track of the returned bird or of the covered one | in | tests/box-rules.js B155 |
+| Row rewards | adds: Passing a mark on a track grants one more attract or release, every time it is passed going up; never going down | in | tests/box-rules.js B156 |
+| Tracks | adds: A full track passes further steps to another track | in | tests/box-rules.js B157 |
+| Powers act on the used row | adds: Card powers that attract or release may target any row | in | tests/box-rules.js B166 |
+| Tray refill | adds: Garden refills at the end of each turn and is fully replaced at round end | in | tests/box-rules.js B154 |
+| Final score | adds: Game end: each track scores where its token stands (from -3 to 10) | in | tests/box-rules.js B158 |
+| Track lengths, start spot and point steps, round-end bonus on the track board |  | not public: point steps and marks of 2 track sides are in; other sides and a bonus printed for the end of a round are not public |  |
+| Only mat birds count | adds: Small birds are birds for goals and bonus cards such as beak direction | in | tests/box-rules.js B159 |
+| Empty spaces | exception: Empty small-bird spaces count for powers about empty spaces but not for "leftmost empty space" | in | tests/box-rules.js B160 |
+| 5 columns | exception: Full-column goals count the small-bird column | in | tests/box-rules.js B160 |
+| Food types | adds: Nectar is wild food here; no majority points for spent nectar and no nectar dice | in | tests/box-rules.js B161 |
+| 8,7,6,5 actions | removes: Optional: everyone gives up 1 action cube to keep the game short | in | tests/box-rules.js B163 |
+| One deck | adds: The box can be played without the small-bird part; birds that need it are discarded and redrawn | in | tests/box-rules.js B164 |
+| Pair map and big table | combination: With x3: attracting gives no pair-map token; the 6-7 player mode is not supported | in | tests/box-rules.js B164 B165 |
+| Final score | combination: With x2: both nectar rules meet; no score pad covers both | in | tests/box-rules.js B162 |
+| Solo rival | adds: Solo adds 12 small cards that act only on the small birds | in | tests/box-rules.js B176 |
 
 ### Learner pack (not public, always (in the base deck, as in newer printings)): incomplete
 

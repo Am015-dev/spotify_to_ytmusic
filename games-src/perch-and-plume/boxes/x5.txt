@@ -1,0 +1,150 @@
+Harbour Flycatcher ; F ; grub grub ; 2 ; star ; 2 ; 23 ; L ; topGain:grub:1
+Hollow Swift ; FGW ; grub grub ; 3 ; cavity ; 2 ; 57 ; L ; wAct
+Pebble Swallow ; FGW ; grub grub ; 1 ; star ; 3 ; 31 ; R ; yCrossLay
+Harbour Wigeon ; FGW ; seed seed ; 5 ; ground ; 4 ; 88 ; LR ; allTuck:W
+Meadow Starling ; FG ; grub berry ; 4 ; cavity ; 3 ; 28 ; R ; wBonusAgain:3
+Meadow Florican ; G ; grub seed berry ; 6 ; ground ; 1 ; 141 ; R ; wBonusSeed
+Russet Robin ; F ; grub grub ; 4 ; cavity ; 2 ; 20 ; R ; wBonusPass
+Russet Finch ; G ; grub grub seed ; 5 ; cavity ; 3 ; 33 ; R ; wBonusEggs
+Ashen Moss Chickadee ; F ; grub|seed ; 3 ; cavity ; 3 ; 19 ; R ; wPlayTray
+Cobalt Fern Grebe ; W ; grub fish ; 5 ; star ; 2 ; 58 ; L ; pPlayCost:3
+Saffron Warbler ; FW ; grub ; 2 ; bowl ; 3 ; 20 ; L ; rollEither
+Amber Rush Broadbill ; FW ; grub grub ; 4 ; star ; 2 ; 34 ; R ; pStore
+Gilded Warbler ; F ; grub grub ; 2 ; bowl ; 3 ; 22 ; L ; wPlayBonus
+Hazel Pheasant ; FG ; grub seed ; 4 ; ground ; 4 ; 78 ; R ; foodElse
+Opal Duck ; W ; grub grub berry ; 8 ; cavity ; 3 ; 73 ; R ; resetNone:rodent
+Rust Clover Teal ; W ; grub seed ; 3 ; ground ; 4 ; 58 ; L ; tResetDraw:seed
+Bramble Grackle ; GW ; * * ; 4 ; bowl ; 2 ; 45 ; L ; pStoreDie
+Merry Starling ; FGW ; grub * ; 1 ; cavity ; 4 ; 31 ; R ; payTuckDie
+Ember Creeper ; F ; grub|seed ; 1 ; star ; 3 ; 19 ; L ; wPlayUse:F
+Russet Thrasher ; FG ; * * ; 2 ; bowl ; 3 ; 31 ; L ; trayCopy
+Sleepy Wren ; G ; seed * ; 4 ; star ; 2 ; 29 ; L ; cardNestEggs
+Marsh Jay ; FG ; * * ; 3 ; platform ; 3 ; 39 ; L ; pTrade
+Ridge Jay ; F ; * * ; 3 ; bowl ; 2 ; 45 ; R ; storeMatch
+Dune Warbler ; F ; grub ; 4 ; ground ; 2 ; 19 ; L ; allEither
+Slate Marsh Pheasant ; F ; grub seed ; 2 ; ground ; 6 ; 78 ; L ; tFullCols
+Solemn Crane ; FGW ; * * ; 5 ; ground ; 1 ; 230 ; L ; pileGain:seed
+Restless Eider ; W ; fish ; 5 ; star ; 1 ; 94 ; L ; eggPass
+Fancy Auk ; W ; fish fish ; 3 ; star ; 1 ; 67 ; R ; yCrossTuck
+Noble Pheasant ; FG ; grub seed berry ; 4 ; ground ; 5 ; 80 ; R ; tThreeRows
+Jolly Snipe ; W ; grub ; 3 ; ground ; 3 ; 46 ; L ; tWays
+Wisp Tern ; W ; fish ; 3 ; ground ; 2 ; 88 ; R ; peekGain:A:fish!h
+Solemn Pigeon ; F ; seed|berry ; 2 ; platform ; 2 ; 74 ; R ; pairDie
+Larch Tit ; F ; grub seed ; 5 ; cavity ; 4 ; 19 ; L ; yFiveFoods
+Amber Bramble Tragopan ; F ; seed berry ; 3 ; platform ; 3 ; 76 ; R ; giveEggs
+Pebble Warbler ; G ; grub grub ; 5 ; bowl ; 4 ; 15 ; L ; wAllNest:bowl
+Dune Jackdaw ; FGW ; * * ; 4 ; cavity ; 3 ; 69 ; R ; wNoGoal
+Whistling Crane ; GW ; grub|seed|rodent ; 1 ; ground ; 2 ; 168 ; R ; drawBack
+Proud Auk ; W ; fish fish ; 3 ; star ; 1 ; 40 ; L ; yFreeCount
+Marsh Meadowlark ; G ; grub grub seed ; 4 ; ground ; 4 ; 38 ; R ; layTwoAll:ground
+Brook Nightjar ; F ; grub grub ; 3 ; star ; 2 ; 48 ; L ; wBonusBoth
+Gilded Pine-Tidal Blackcap ; F ; grub berry ; 4 ; bowl ; 3 ; 22 ; L ; yLayEats:berry
+Ashen Ridge Tit ; F ; grub seed ; 2 ; cavity ; 5 ; 18 ; L ; pGain:seed
+Tidal Curlew ; GW ; grub grub grub ; 7 ; ground ; 3 ; 98 ; R ; tHunterEggs
+Brook Siskin ; FG ; seed seed ; 5 ; bowl ; 3 ; 22 ; L ; wAskAll
+Hollow Lark ; GW ; grub seed ; 5 ; ground ; 4 ; 33 ; L ; pBonus
+Pebble Wigeon ; GW ; seed seed ; 2 ; ground ; 4 ; 80 ; R ; trayEats:seed
+Harbour Wren ; FGW ; grub ; 3 ; star ; 4 ; 15 ; L ; pPlayWhite
+Moss Meadow Wryneck ; FG ; grub ; 1 ; cavity ; 5 ; 26 ; R ; mostFood
+Ashen Hollow Plover ; GW ; grub grub ; 5 ; ground ; 2 ; 70 ; R ; tuckShare
+Copper Marsh Greenfinch ; F ; seed seed ; 2 ; bowl ; 3 ; 26 ; L ; allOf:seed
+Tidal Gull ; W ; * ; 3 ; star ; 2 ; 140 ; R ; tuckPile
+Meadow Serin ; FG ; grub seed seed ; 3 ; bowl ; 3 ; 19 ; L ; allForThree
+Tidal Shag ; W ; fish fish ; 5 ; platform ; 2 ; 95 ; L ; tuckFood:fish
+Marsh Chat ; GW ; grub|seed|berry ; 2 ; bowl ; 3 ; 20 ; L ; tPayEggs:3:grub:seed:berry
+Pine Grosbeak ; F ; grub seed berry ; 7 ; bowl ; 2 ; 33 ; L ; wBonusEach
+Solemn Fernbird ; GW ; grub seed berry ; 7 ; bowl ; 3 ; 23 ; R ; topKeepEgg:grub
+Jolly Warbler ; FG ; grub|berry ; 1 ; star ; 3 ; 20 ; R ; wPlayLay
+Clever Owl ; FW ; fish fish fish ; 8 ; cavity ; 2 ; 180 ; R ; wBonusFish:1
+Wisp Argus ; F ; grub seed berry ; 5 ; cavity ; 2 ; 72 ; L ; stashFor:F:grub:seed:berry
+Rush Nightjar ; F ; grub grub ; 5 ; ground ; 1 ; 71 ; L ; untilNot:F:grub
+Copper Owl ; FGW ; rodent rodent rodent ; 8 ; platform ; 2 ; 142 ; N ; fiveFish:rodent
+Fancy Kiwi ; FG ; grub grub * ; 4 ; star ; 1 ; 0 ; LR ; tPurse:grub:2
+Moss Drongo ; F ; grub berry ; 4 ; bowl ; 2 ; 45 ; R ; tuckBrown
+Sleepy Scaup ; W ; grub seed ; 2 ; ground ; 4 ; 77 ; N ; peekBack
+Rust Goose ; GW ; seed seed seed ; 9 ; ground ; 2 ; 150 ; R ; tMoveEggs:4
+Dandy Eagle ; FGW ; rodent rodent ; 4 ; platform ; 2 ; 171 ; R ; trayHuntAll:45
+Wisp Falcon ; GW ; rodent rodent ; 3 ; star ; 2 ; 131 ; L ; huntBack:100
+Shy Duck ; W ; grub fish ; 3 ; ground ; 3 ; 61 ; R ; payTrayTwo:grub:fish
+Hollow Magpie ; FG ; grub seed * ; 6 ; platform ; 4 ; 39 ; R ; yNearNest:platform
+Dune Courser ; G ; grub grub ; 3 ; ground ; 2 ; 54 ; R ; pCards:tray
+Hollow Flycatcher ; F ; grub grub ; 5 ; bowl ; 2 ; 27 ; L ; wAllThree
+Meadow Sparrow ; G ; grub seed ; 4 ; cavity ; 4 ; 23 ; R ; someEggs
+Copper Gull ; W ; * * ; 3 ; ground ; 2 ; 114 ; R ; pileStore
+Fancy Eider ; W ; grub * ; 3 ; ground ; 3 ; 94 ; R ; fewFood:4
+Humble Gull ; W ; fish * * ; 4 ; ground ; 2 ; 104 ; L ; pResetDie
+Dune Grouse ; G ; grub seed ; 5 ; ground ; 4 ; 61 ; R ; wBonusOpen
+Humble Woodpecker ; FW ; grub grub ; 2 ; cavity ; 4 ; 26 ; R ; payEggs:grub:2
+Nettle Cuckoo ; F ; grub * ; 4 ; none ; 0 ; 50 ; R ; pRowEgg
+Amber Sorrel-Dune Pigeon ; F ; grub|seed|berry ; 3 ; platform ; 2 ; 38 ; L ; pushPoints:6
+Amber Petrel ; W ; fish fish ; 6 ; star ; 1 ; 102 ; R ; wBonusSend
+Ridge Shearwater ; W ; fish fish fish ; 8 ; star ; 1 ; 77 ; L ; wNestFlock:star
+Meadow Tit ; F ; grub|seed|berry ; 1 ; cavity ; 5 ; 18 ; R ; wLikeSide:R
+Quarry Warbler ; FGW ; grub berry ; 4 ; bowl ; 2 ; 20 ; L ; yCopy
+Hollow Pipit ; G ; grub seed ; 4 ; ground ; 4 ; 23 ; L ; wAllNest:ground
+Brook Shearwater ; W ; fish fish ; 5 ; cavity ; 1 ; 88 ; R ; wBonusTrade
+Dandy Falcon ; FG ; rodent ; 3 ; platform ; 3 ; 58 ; R ; pTuckFlock!h
+Hollow Quail ; FG ; grub seed ; 1 ; ground ; 5 ; 38 ; R ; tDiceEggs
+Pebble Grebe ; W ; grub fish ; 3 ; star ; 3 ; 41 ; R ; drawBackOne
+Brook Tern ; W ; grub grub fish ; 6 ; ground ; 2 ; 49 ; R ; wBonusFish:3
+Tidal Falcon ; FG ; grub|rodent ; 3 ; ground ; 2 ; 70 ; R ; tuckSmall:65:rodent
+Ridge Wren ; G ; grub grub berry ; 6 ; cavity ; 2 ; 15 ; L ; wBonusAgain:2:any
+Dune Scaup ; W ; grub seed ; 3 ; star ; 3 ; 60 ; R ; topOr:grub
+Quarry Pigeon ; FGW ; grub seed berry ; 7 ; platform ; 2 ; 56 ; L ; yTuckHand:5
+Quarry Wattlebird ; F ; berry berry * ; 6 ; bowl ; 2 ; 51 ; L ; maybeReset:berry:nectar
+Moss Meadow Pintail ; GW ; grub seed ; 3 ; ground ; 4 ; 88 ; R ; tuckRedraw
+Marsh Owl ; FW ; rodent ; 2 ; cavity ; 4 ; 45 ; L ; huntDieTwo:rodent
+Dapper Ovenbird ; F ; grub ; 4 ; star ; 3 ; 23 ; R ; pPlayNest:star
+Hollow Eagle ; FW ; fish fish rodent ; 7 ; platform ; 2 ; 223 ; R ; tTuckEats:fish
+Velvet Shelduck ; GW ; grub|seed ; 0 ; cavity ; 5 ; 100 ; R ; nearEggDraw
+Tiny Phainopepla ; FG ; grub berry ; 3 ; bowl ; 2 ; 28 ; L ; echoNear
+Nettle Grosbeak ; F ; grub|seed|berry ; 2 ; bowl ; 2 ; 33 ; R ; tPurseTwo:seed
+Gilded Juniper Pinktail ; G ; seed ; 3 ; bowl ; 2 ; 19 ; R ; yFlockCount
+Wisp Plover ; W ; grub ; 3 ; ground ; 2 ; 38 ; L ; rollStore:3:grub
+Pebble Falcon ; G ; rodent rodent ; 4 ; platform ; 2 ; 107 ; N ; trayHuntOr:65:rodent
+Slate Finch ; FGW ; grub seed berry ; 5 ; bowl ; 3 ; 25 ; L ; drawTuckHand
+Ember Sunbird ; F ; grub|nectar ; 4 ; bowl ; 2 ; 16 ; L ; resetShareDie
+Clever Pyrrhuloxia ; G ; grub|seed|berry ; 1 ; bowl ; 2 ; 28 ; R ; wResetTuck:seed
+Shy Bunting ; FG ; grub seed ; 2 ; ground ; 2 ; 27 ; L ; wTuckBonus:5
+Saffron Fern Parakeet ; F ; grub|seed|berry ; 1 ; cavity ; 5 ; 35 ; R ; tuckDie
+Copper Moss Falcon ; GW ; grub rodent ; 5 ; star ; 2 ; 70 ; R ; peekGain:A:rodent!h
+Fancy Rifleman ; FG ; grub ; 3 ; cavity ; 4 ; 15 ; R ; ifNone:rodent:grub
+Smoke Ptarmigan ; G ; seed berry ; 2 ; ground ; 5 ; 61 ; L ; feedPurse:seed:berry
+Rust Turnstone ; W ; grub ; 3 ; ground ; 2 ; 55 ; R ; topGain:grub
+Opal Hummingbird ; FGW ; * * ; 5 ; bowl ; 2 ; 11 ; R ; wBonusRound
+Cinder Blackbird ; FW ; grub seed * ; 6 ; bowl ; 2 ; 36 ; L ; wBonusCycle
+Solemn Martin ; GW ; grub grub ; 1 ; star ; 3 ; 27 ; L ; tRowTuck
+Ridge Tern ; W ; fish fish ; 6 ; ground ; 2 ; 99 ; R ; giveTuckEgg:fish
+Ashen Tanager ; F ; grub berry berry ; 7 ; bowl ; 2 ; 28 ; L ; maybeTwo:grub:berry
+Nettle Grouse ; FG ; seed berry ; 4 ; ground ; 6 ; 51 ; R ; pPlayEgg:G
+Pebble Plover ; W ; grub grub ; 4 ; ground ; 2 ; 38 ; R ; wBonusRodent
+Grumpy Thrush ; FG ; grub berry ; 3 ; bowl ; 4 ; 34 ; R ; pGain:grub
+Larch Marsh Saddleback ; F ; grub * ; 3 ; cavity ; 2 ; 35 ; L ; wPlayKeep:F
+Harbour Swamphen ; GW ; seed seed * ; 5 ; ground ; 1 ; 0 ; R ; wBonusAlone
+Clever Starling ; FG ; grub berry ; 5 ; cavity ; 3 ; 38 ; R ; topCopy
+Shy Shag ; W ; fish ; 5 ; platform ; 2 ; 95 ; R ; wTuckHand:5
+Quarry Eagle ; G ; rodent rodent rodent ; 9 ; ground ; 2 ; 213 ; L ; wBonusLost
+Whistling Stitchbird ; F ; grub|berry|nectar ; 2 ; bowl ; 4 ; 24 ; L ; beakEggs
+Sorrel Tidal Hornbill ; F ; berry berry berry ; 9 ; cavity ; 2 ; 74 ; R ; yBonusCount
+Bold Sandpiper ; W ; grub grub ; 5 ; ground ; 2 ; 66 ; L ; allDrawSwap
+Rust Marsh Magpie ; F ; * * ; 2 ; bowl ; 3 ; 98 ; L ; anyForDice
+Russet Owl ; F ; rodent rodent ; 6 ; cavity ; 1 ; 99 ; N ; yTuckEats:rodent
+Whistling Robin ; F ; grub|berry ; 0 ; cavity ; 4 ; 18 ; R ; stashFor:egg:grub
+Clever Pipit ; F ; grub berry ; 4 ; star ; 2 ; 26 ; L ; gainShare:grub
+Fern Puffin ; W ; grub fish fish ; 8 ; star ; 1 ; 38 ; R ; tRollThree:fish
+Quarry Swan ; W ; seed seed seed ; 5 ; ground ; 2 ; 180 ; L ; pCards
+Smoke Oystercatcher ; GW ; grub fish ; 6 ; ground ; 2 ; 86 ; R ; wPileFan
+Quill Thrush ; F ; grub berry ; 5 ; bowl ; 2 ; 36 ; R ; yStoreEats:F:grub:berry
+Quarry Rail ; W ; grub fish ; 5 ; platform ; 5 ; 35 ; L ; wCycle
+Frost Weka ; FGW ; * * ; 2 ; ground ; 4 ; 0 ; L ; pResetKeep
+Hollow Capercaillie ; F ; seed berry berry ; 7 ; ground ; 5 ; 110 ; R ; wBonusGive
+Meadow Martin ; FG ; grub grub ; 4 ; cavity ; 2 ; 28 ; R ; wLikeSide:L
+Tidal Jackdaw ; FGW ; grub * * ; 3 ; cavity ; 2 ; 70 ; R ; tStoreDice
+Pebble Owl ; FG ; grub rodent ; 4 ; cavity ; 2 ; 55 ; N ; rollTwice:grub:rodent
+Cinder Moss-Marsh Wagtail ; FGW ; grub grub ; 3 ; star ; 4 ; 25 ; R ; yDouble
+Drowsy Swift ; FW ; grub ; 3 ; bowl ; 1 ; 35 ; R ; stashFor:card:grub
+Lantern Swan ; GW ; seed seed seed ; 4 ; ground ; 3 ; 220 ; R ; flockCol
+Restless Warbler ; FG ; grub berry ; 1 ; star ; 3 ; 19 ; L ; tCubeFlock:F
+Opal Nettle Magpie ; F ; * * ; 5 ; star ; 3 ; 60 ; R ; yHuntAll
+Slate Willow Penguin ; W ; fish fish fish ; 3 ; star ; 2 ; 0 ; R ; yFive:fish
+Cobalt Briar Tit ; F ; grub berry ; 5 ; bowl ; 2 ; 20 ; R ; yResetTwice:grub

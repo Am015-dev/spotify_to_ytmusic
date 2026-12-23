@@ -1,0 +1,20 @@
+{
+ "box": "x10",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x10-adder",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A slim assault fighter: a narrow spine between two long upright armour blades that open to the front like a jaw. Tan and olive hull, green engine glow."
+  ],
+  [
+   "exp-x10-gnat",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A tiny cheap interceptor: one round pod with a bubble window hung under a single drooping blade wing with a tail fin. Tan and olive hull, green engine glow."
+  ],
+  [
+   "exp-x10-reaver",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A large pilotless hunter drone: no window, a heavy oval hull with three claws reaching forward, one glowing red sensor eye and a metal ring on its back. Tan and olive hull, green engine glow."
+  ]
+ ]
+}
