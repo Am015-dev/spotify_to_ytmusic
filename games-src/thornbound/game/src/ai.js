@@ -16,7 +16,7 @@ const own=id=>(id/100)|0;const NREG=3;
 function mkRng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function hashStr(h,x){h=Math.imul(h^(x|0),2246822519)>>>0;h^=h>>>13;return h>>>0}
 function viewSeed(G,seat,salt){let h=0x9e3779b9^(salt||0);h=hashStr(h,seat);h=hashStr(h,G.round);h=hashStr(h,G.logN);h=hashStr(h,G.q?G.q.kind.length*31+G.q.title.length:0);h=hashStr(h,G.pl[seat].inf);for(const id of G.pl[seat].hand)h=hashStr(h,id+1);for(const s of G.pl)h=hashStr(h,s.inf*7+s.lore);return h}
-const cd=(S,id)=>{const k=id%100;if(S.sim&&S.sim.s===own(id)){if(k>=50)return {id:'seed',nm:'seed '+(k-50),kind:'seed',s:k-50,ar:'',tr:[],cm:[],v:0,l:0,lc:0,fx:[],txt:''};return TB.SOLO.CARDS[k]}return k<14?D.BASIC[k]:D.SITE[S.pl[own(id)].fac][k-14]};
+const cd=(S,id)=>{const k=id%100;if(S.sim&&S.sim.s===own(id)){if(k>=50)return {id:'seed',nm:'seed '+(k-50),kind:'seed',s:k-50,ar:'',tr:[],cm:[],v:0,l:0,lc:0,fx:[],txt:''};return TB.SOLO.CARDS[k]}if(k>=20)return TB.xdef(S,id);return k<14?D.BASIC[k]:D.SITE[S.pl[own(id)].fac][k-14]};
 const nameOf=(S,id)=>TB.cardName(S,id);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sum=a=>a.reduce((x,y)=>x+y,0);
@@ -35,7 +35,7 @@ function regionOfLoc(l){return l>>1}
 function herald(S,seat){return S.pl[seat].herald}
 // worth of claiming location l for `seat` (including Herald swing)
 function locValue(S,seat,l){const k=lt(S,l);let v=LOCV[k];const P=S.pl[seat];
-  if(P.herald===l){v+=1;for(const o of S.pl)if(o.seat!==seat&&o.herald===l&&S.pl[o.seat].inf>0)v+=1}
+  if(P.herald===l||P.b===l){v+=1;for(const o of S.pl)if(o.seat!==seat&&(o.herald===l||o.b===l)&&S.pl[o.seat].inf>0)v+=1}
   if(k===2){if(S.fav.h===seat&&S.fav.u===3)v-=0.6}
   if(k===0||k===1){/*govern/journey need a card*/if(!P.hand.length&&!P.deck.length)v-=0.4}
   return v}
@@ -46,7 +46,8 @@ function haveKC(S,seat,n){return S.pl[seat].ks.some(x=>x&&x.kc===n)}
 // hidden pool of a rival: the cards that are in their hand, deck, face-down or bid (everything not in a public place)
 function hiddenPool(S,o){const P=S.pl[o];const known=new Set();for(const id of P.disc.concat(P.site,P.hq))known.add(id);for(const id of S.lost.concat(S.burned))if(own(id)===o)known.add(id);
   for(const R of S.reg)for(const id of R.up)if(own(id)===o)known.add(id);for(const c of ['relics','secrets','oaths'])for(const id of S.council[c])if(own(id)===o)known.add(id);for(const T of P.ks)if(T&&T.occ!=null)known.add(T.occ);
-  const pool=[];for(let k=0;k<19;k++){const id=o*100+k;if(!known.has(id)&&!P.hq.includes(id))pool.push(id)}return pool}
+  const pool=[];for(let k=0;k<19;k++){const id=o*100+k;if(!known.has(id)&&!P.hq.includes(id))pool.push(id)}
+  if(P.sup2&&!P.sup2.length&&!known.has(o*100+20))pool.push(o*100+20);return pool}
 function poolStrengths(S,o){return hiddenPool(S,o).map(id=>cd(S,id).s).sort((a,b)=>b-a)}
 // ---------------------------------------------------------------- card utility (what a card is worth keeping in hand)
 function keepValue(S,seat,id){const d=cd(S,id);let v=d.s*0.6;if(d.kind==='heir')v+=5;if(d.kind==='advanced')v+=2;const cm=d.cm.map(c=>c.n);if(cm.includes('deadly'))v+=1;if(cm.includes('ambret'))v+=1.5;if(cm.includes('flank'))v+=cm.includes('deadly')?2.8:0.8;if(cm.includes('deploy'))v+=0.5;return v}
@@ -172,6 +173,7 @@ PICK.edict=(S,seat,q,mv)=>{const my=S.bstr[seat];const best=Math.max(...S.bstr.f
 PICK.herald=(S,seat,q,mv,lv,rng)=>{let b=null,bs=-1e9;for(const m of mv){const l=m.loc,k=lt(S,l);let s=LOCV[k]*(1+0.15*(k===3))+rng()*lv.noise*0.5;
     const others=S.pl.filter(o=>o.seat!==seat&&o.herald===l).length;s-=others*0.7;if(k===3)s+=0.5;
     s+=Math.min(0.8,0.2*sum(myDown(S,seat,l>>1).map(id=>cd(S,id).s))/3);s+=rng()*0.5;if(s>bs){bs=s;b=m}}return b};
+PICK.beast=PICK.herald;
 PICK.clashOrder=(S,seat,q,mv,lv,rng)=>{ // put my best prize first when I am strong; the Region where rivals have Heralds last
   let b=null,bs=-1e9;for(const m of mv){const o=m.order;let s=0;for(let i=0;i<3;i++){const r=o[i];const w=[1.0,0.1,-0.8][i];s+=w*(regionValue(S,seat,r)+0.04*sum(myDown(S,seat,r).map(id=>cd(S,id).s)))}s+=rng()*0.4;if(s>bs){bs=s;b=m}}return b};
 PICK.tie=(S,seat,q,mv,lv,rng)=>{const hand=S.pl[seat].hand;const c=S.clash;const rv=regionValue(S,seat,c.r);if(!hand.length)return mv.find(m=>m.pass);
@@ -179,6 +181,10 @@ PICK.tie=(S,seat,q,mv,lv,rng)=>{const hand=S.pl[seat].hand;const c=S.clash;const
   if(rv>=1.8||rng()<0.6)return mid||mv.find(m=>m.pass);return mv.find(m=>m.pass)};
 PICK.location=(S,seat,q,mv,lv,rng)=>{let b=null,bs=-1e9;for(const m of mv){const s=locValue(S,seat,m.loc)+rng()*0.2*lv.noise;if(s>bs){bs=s;b=m}}return b};
 PICK.joustLoc=PICK.location;
+// first expansion: visit the Market when its Influence and a road card beat the reward; take the best card, replace the worst (a rival's first)
+PICK.visit=(S,seat,q,mv)=>{const l=q.ctx.l,kc=Math.max(0,...S.road.filter(Boolean).map(kcv)),full=(S.x.mk||[]).every(m=>m&&m.o===seat);return S.x.mkInf+kc*0.45-(full?1:0)>locValue(S,seat,l)?mv[0]:mv[mv.length-1]};
+PICK.market=(S,seat,q,mv)=>mv.slice().sort((a,b)=>kcv(b.kc)-kcv(a.kc))[0];
+PICK.marketSlot=(S,seat,q,mv)=>{const v=m=>{const k=S.x.mk[m.i];return k.o===seat?-kcv(k.kc):5};return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 // advanced start: a new hand only for a weak one, the best Kingdom Card, a middling card under it (never the Heir)
 PICK.advMull=(S,seat,q,mv)=>{const poor=sum(S.pl[seat].hand.map(id=>cd(S,id).s))<27;return mv.find(m=>!!m.yes===poor)||mv[0]};
 PICK.advPick=(S,seat,q,mv)=>mv.slice().sort((a,b)=>kcv(b.kc)-kcv(a.kc))[0];
@@ -293,7 +299,7 @@ function hardChoose(G,seat,rng,budget,samples){const q=G.q,k=q.kind;const mv=TB.
     const bm=base&&base.id;if(bm!=null&&!cs.includes(bm))cs.push(bm);
     const seqs=cs.map(id=>{const first=mv.find(m=>m.id===id);const rest=hand.filter(x=>x!==id);return [first].concat(completionMoves(S,seat,rest,st.n+1,rng))});
     const res=pickByRollouts(G,seat,seqs,budget/(st.n===0?1.5:3),rng,samples);return seqs[res.best][0]}
-  if(k==='herald'||k==='clashOrder'||k==='location'||k==='tie'||k==='bidRes'||k==='bid'||(k==='menu'&&menuCritical(G,seat,mv))){
+  if(k==='herald'||k==='beast'||k==='clashOrder'||k==='location'||k==='tie'||k==='bidRes'||k==='bid'||(k==='menu'&&menuCritical(G,seat,mv))){
     let cs=mv;if(k==='menu')cs=menuCandidates(S,seat,mv);if(k==='bid')cs=bidCandidates(S,seat,mv,rng);if(cs.length<=1)return cs[0]||base;
     const seqs=cs.map(m=>[m]);const res=pickByRollouts(G,seat,seqs,budget,rng,samples);return cs[res.best]}
   return base}

@@ -34,7 +34,7 @@ var TT_TEST = {};
 
   // ---------- turn layer: the always-visible instruction line, the turn banner, and step-by-step captions (tap to speed up)
   function whoTag(p) { return isAI(p) ? name(p) + (U.mode === 'cpu' ? "'s turn" : ' plays') : U.mode === 'two' ? name(p) + "'s turn" : 'Your turn'; }
-  function setInstr(tag, kind, text) { var e = $('instr'); if (!e) return; if (!U.tut && !U.first) text = short8(text); e.dataset.k = kind; e.querySelector('.tg').textContent = tag; e.querySelector('.tx').textContent = text; }
+  function setInstr(tag, kind, text, full) { var e = $('instr'); if (!e) return; if (!U.tut && !U.first && !full) text = short8(text); e.dataset.k = kind; e.querySelector('.tg').textContent = tag; e.querySelector('.tx').textContent = text; }
   function clearToast() { var e = $('toast'); if (e) { e.style.display = 'none'; clearTimeout(toast.t); } }
   function banner(text, kind, ms) {
     var b = $('banner'); if (!b) return; var zm = $('zoom'); if ((zm && !zm.hidden) || document.querySelector('.gxt-bub, .gxh-bub')) return; var tt = $('toast'); if (tt && tt.style.display === 'block') return; /* FIXED2: one helper at a time; the instruction line already names whose turn it is */ ms = ms || Math.max(560, delay() * 1.05); b.className = 'k-' + kind; b.textContent = text; b.style.display = 'block'; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = 'bann ' + ms + 'ms ease forwards';
@@ -291,7 +291,7 @@ var TT_TEST = {};
     if (U.camp && U.camp.hints && U.hintShow && human && !U.tut && G.phase === 'play' && !G.pend.length) { try { var hm = hintMove(G); if (hm && hm.i != null) hintCell = hm.i; } catch (e) { } }
     G.pyr.forEach(function (cell) {
       var c = BY[cell.id], e = document.createElement('div');
-      e.className = 'card v4 ' + d.mode + (d.w < 76 ? ' sm' : d.w >= 150 ? ' lg' : '') + (d.big && d.h < 126 ? ' low' : '') + (d.h < (d.big ? 104 : 84) ? ' tiny' : '') + ' face'; e.style.setProperty('--nmh', d.nmh + 'px'); e.dataset.col = c.col; e.id = 'c' + cell.i; e.style.setProperty('--cw', d.w + 'px'); e.style.setProperty('--cc', 'var(--c-' + c.col + ')');
+      e.className = 'card v4 ' + d.mode + (d.w < 76 ? ' sm' : d.w >= 150 ? ' lg' : '') + (d.big && d.h < 126 ? ' low' : '') + (d.h < (d.big ? 104 : 84) ? ' tiny' : '') + ' face'; e.style.setProperty('--nmh', (d.nmh === 17 && d.h >= 66 && av.indexOf(cell.i) >= 0 ? 31 : d.nmh) + 'px');   /* a free card has room for its whole name */ e.dataset.col = c.col; e.id = 'c' + cell.i; e.style.setProperty('--cw', d.w + 'px'); e.style.setProperty('--cc', 'var(--c-' + c.col + ')');
       e.style.width = d.w + 'px'; e.style.height = d.h + 'px'; e.style.left = (d.ox + cell.x * d.u - d.w / 2) + 'px'; e.style.top = (d.oy + cell.r * d.step) + 'px'; e.style.zIndex = cell.r + 1;
       if (d.step < d.h - 8 && G.pyr.some(function (q) { return !q.taken && q.r === cell.r + 1 && q.x < cell.x && cell.x - q.x < 1.9; })) e.classList.add('lap');   // the card on top hides this price
       if (cell.taken) e.classList.add('taken');
@@ -361,7 +361,7 @@ var TT_TEST = {};
     var r = P.getBoundingClientRect(), sw = Math.min(640, r.width); d.style.left = r.left + (r.width - sw) / 2 + 'px'; d.style.width = sw + 'px'; d.style.top = 'auto'; d.style.bottom = Math.max(0, innerHeight - r.bottom) + 'px'; var tr = $('tokrow').getBoundingClientRect(); d.style.maxHeight = r.bottom - Math.max(r.top, tr.height ? tr.bottom + 4 : 0) + 'px'; // the sheet covers the pyramid only: the war track, both mats and the token row stay in view and tappable; more choices scroll with a fade cue
     var hk = d.querySelector('.picker .arm') || d.querySelector('.picker .hint'); if (hk && hk.scrollIntoView) try { hk.scrollIntoView({ block: 'nearest' }); } catch (e) { } // FIXED1: a long revive list scrolls; the hinted choice is brought into view
   }
-  function instr(p, text) { if (U.narr) return; setInstr(whoTag(p), isAI(p) ? 'rival' : 'you', text); }
+  function instr(p, text, full) { if (U.narr) return; setInstr(whoTag(p), isAI(p) ? 'rival' : 'you', text, full); }
   function dock0() {
     var G = U.G, p = E.sideToAct(G), msg = $('msg'), sub = $('sub'), acts = $('acts'), dt = $('dt'); acts.innerHTML = ''; sub.textContent = '';
     if (G.over) { dt.textContent = 'Game over'; msg.textContent = 'Final result'; return; }
@@ -393,7 +393,7 @@ var TT_TEST = {};
       msg.textContent = c.nm; sub.textContent = describe(c) + '. Cost: ' + (bi.chain ? 'free by chain' : bi.coins + ' coin' + (bi.coins === 1 ? '' : 's') + (bi.trade ? ' (' + bi.trade + ' for trade)' : ''));
       if (!U.first) instr(p, 'Build it, sell it, or raise a wonder.');
     } else {
-      msg.textContent = 'Tap a glowing card'; sub.textContent = ''; instr(p, U.first ? TT_FG.line() : U.hintsOn && U.hintShow ? 'Take a glowing card. The star is best.' : 'Take a glowing card.');
+      msg.textContent = 'Tap a glowing card'; sub.textContent = ''; var tip = TT_BOXUI.tip(p); if (tip) instr(p, tip, true); else instr(p, U.first ? TT_FG.line() : U.hintsOn && U.hintShow ? 'Take a glowing card. The star is best.' : 'Take a glowing card.');
     }
   }
   // ---------- zoom: the tapped card big, every detail, and the three ways to use it
@@ -425,7 +425,8 @@ var TT_TEST = {};
     if (!G || U.sel == null || G.over || G.phase !== 'play' || G.pend.length || !canAct()) { U.wpick = false; U.ppick = false; if (!z.hidden) { z.hidden = true; z.innerHTML = ''; } return; }
     var p = E.sideToAct(G), cell = G.pyr[U.sel], c = BY[cell.id], bi = E.buildInfo(G, p, c), M = legal(G), gain = E.discardGain(G, p), coins = G.players[p].coins;
     var okB = M.some(function (m) { return m.t === 'build' && m.i === cell.i; }), wz = dropZones(cell.i).filter(function (q) { return q.m.t === 'wonder'; }), wok = wz.filter(function (q) { return q.ok; });
-    var sl = $('slip'), tr = (sl.offsetWidth ? sl : $('s' + p)).getBoundingClientRect(), free = bi.chain || !bi.coins;
+    var sl = $('slip'), tr = (sl.offsetWidth ? sl : $('s' + p)).getBoundingClientRect(), side = innerWidth < 1000 && innerHeight <= 520 && innerWidth > innerHeight, free = bi.chain || !bi.coins;
+    if (side) { var ir = $('instr').getBoundingClientRect(), mr = $('s0').getBoundingClientRect(); tr = new DOMRect(ir.left, ir.top, ir.width, mr.bottom - ir.top); }   // a phone on its side: the slip takes the whole left column
     var why = free ? (bi.chain ? 'Free: you own ' + chainOwned(G, p, c) + '.' : Object.keys(c.cost).length ? 'Free: your city makes what it needs.' : 'It costs nothing.') : okB ? 'You pay ' + plural(bi.coins, 'coin') + (bi.trade ? ' for what you lack.' : '.') : 'You need ' + plural(bi.coins, 'coin') + '. You have ' + coins + '.';
     if (U.first) why = TT_FG.why(G, c);
     var hm = (U.hintsOn && U.hintShow && !U.tut && !isAI(p)) ? hintMove(G) : null; if (hm && hm.i !== cell.i) hm = null; // FIXED2: read before the Build button (was declared after it, so Build never glowed)
@@ -580,7 +581,7 @@ var TT_TEST = {};
         narrate([intent(G, p, m)],
           function () { if (seq !== U.seq || U.G !== G) return; U.busy = false; doMove(m); });
       }, delay() >= 300 ? 300 : stepMs());
-    } else { if (G.x && delay() >= 300 && !U.replay) TT_BOXUI.coach(); U.rivalRun = 0; U.skipTo = false; U.busy = false; if (U.first) TT_FG.save(G); render0(); armIdle(); if (U.tut && window.TT_TUTOR && TT_TUTOR.onTurn) TT_TUTOR.onTurn(G); }
+    } else { U.rivalRun = 0; U.skipTo = false; U.busy = false; if (U.first) TT_FG.save(G); render0(); armIdle(); if (U.tut && window.TT_TUTOR && TT_TUTOR.onTurn) TT_TUTOR.onTurn(G); }
   }
   // the star on the computer's best pick among the glowing cards (only on your turn)
   function markBest() {
@@ -601,16 +602,16 @@ var TT_TEST = {};
     var seg = '<div class="seg" id="lvls">' + ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === lv ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === lv) + '">' + l + '</button>'; }).join('') + '</div>';
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
       (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +
-      '<button class="btn big ' + (fd ? 'go' : 'alt') + '" data-start="1" data-a="play">Play<small id="boxl">' + esc(TT_BOXUI.label()) + '</small></button>' + seg +
-      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Journey</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-boxes="1">Add-on boxes</button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm" data-practise="1">Practise one rule</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
+      '<button class="btn big ' + (fd ? 'go' : 'alt') + '" data-start="1" data-a="play">Play<small class="boxl">' + esc(TT_BOXUI.label()) + '</small></button>' + seg +
+      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Journey</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-solo="1"><b>Play alone</b><span>A very hard paper leader</span></button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-boxes="1"><b>Extras</b><span class="boxl">' + esc(TT_BOXUI.label()) + '</span></button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm" data-practise="1">Practise one rule</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
     U.tut = false; SND.sync(); bgSlot($('lid'), 'title-bg');
   }
   function sndLabel() { return 'Sound: ' + (SND.isOn() ? 'on' : 'off'); }
   var FLAVOUR = (window.CAMPAIGN && CAMPAIGN.quick && CAMPAIGN.quick.intro) || ['Two thrones stand empty. Draft your wonders, then out-build the rival.'];
-  // the leader takes the rival's seat, so he is out when two play or two computers do
-  function boxesFor(mode) { var x = TT_BOXUI.chosen(); if (mode !== 'cpu') delete x.x5; return x; }
-  function newGame(mode, seed, camp) {
-    try { localStorage.setItem('tt_seen', '1'); } catch (e) { } U.mode = mode; U.ai = [mode === 'watch', mode !== 'two']; if (!U.firstKeep) U.first = null; U.firstKeep = false; U.G = U.firstG || E.newGame({ seed: seed, first: U.tut || U.first ? 0 : undefined, x: camp || U.tut || U.first ? undefined : boxesFor(mode), leader: TT_BOXUI.leader(), rule: camp && camp.setup.rule, wonders: camp && camp.setup.wonders }); U.firstG = null; U.camp = camp || null; U.finished = false; U.marks = []; U.lastRival = []; U.replay = null; U.logs = []; U.sel = null; U.fingerDone = false; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.mover = null; U.wpick = false; U.seq++; clearRest(); U.rivalRun = 0; U.skipTo = false; U.narr = false; U.lastSide = null; clearTimeout(U.nt); if (!U.tut) U.rivalName = U.G.lead ? BY[U.G.lead.id].nm.replace(/^The /, '') : null;
+  // mode: cpu, two, watch, or solo (against the paper leader: he sits in the computer's seat). x: the add-on boxes by name, for tests and scenes; without it, the player's choice
+  function newGame(mode, seed, camp, x) {
+    U.solo = mode === 'solo'; if (U.solo) mode = 'cpu'; x = x || (U.solo ? TT_BOXUI.solo() : TT_BOXUI.chosen());
+    try { localStorage.setItem('tt_seen', '1'); } catch (e) { } U.mode = mode; U.ai = [mode === 'watch', mode !== 'two']; if (!U.firstKeep) U.first = null; U.firstKeep = false; U.G = U.firstG || E.newGame({ seed: seed, first: U.tut || U.first ? 0 : undefined, x: camp || U.tut || U.first ? undefined : x, leader: TT_BOXUI.leader(), rule: camp && camp.setup.rule, wonders: camp && camp.setup.wonders }); U.firstG = null; U.camp = camp || null; U.finished = false; U.marks = []; U.lastRival = []; U.replay = null; U.logs = []; U.sel = null; U.fingerDone = false; U.busy = false; U.disp = null; U.flips = null; U.hold = null; U.mover = null; U.wpick = false; U.seq++; clearRest(); U.rivalRun = 0; U.skipTo = false; U.narr = false; U.lastSide = null; clearTimeout(U.nt); if (!U.tut) U.rivalName = U.G.lead ? BY[U.G.lead.id].nm.replace(/^The /, '') : null;
     $('start').hidden = true; $('res').hidden = true; buildBoard(); render();
     var fl = camp ? (camp.goal.type === 'win' ? '' : 'Goal: ' + camp.goal.text + ' ') + camp.stop.new : FLAVOUR[Math.floor(Math.random() * FLAVOUR.length)];
     if (U.tut || U.first) { after(); return; }
@@ -664,7 +665,7 @@ var TT_TEST = {};
     h += '<details class="rtab"' + (U.tut ? ' open' : '') + '><summary>Full score</summary><table><tr><th></th><th>' + esc(U.mode === 'cpu' ? 'You' : name(0)) + '</th><th>' + esc(name(1)) + '</th></tr>';
     [['Civic cards', 'blue'], ['Science', 'green'], ['Trade cards', 'yellow'], [G.x && G.x.x3 ? 'Great shrines' : 'Guilds', 'guild'], ['Gods', 'gods'], ['Halls', 'halls'], ['Leader', 'leader'], ['Wonders', 'wonder'], ['Science bonus', 'token'], ['Coins', 'coins'], ['War', 'mil']].forEach(function (k) { if (!a[k[1]] && !b[k[1]]) return; h += '<tr><td>' + k[0] + '</td><td class="cu" data-n="' + a[k[1]] + '">0</td><td class="cu" data-n="' + b[k[1]] + '">0</td></tr>'; });
     h += '<tr class="hl"><td>Points</td><td class="cu" data-n="' + a.total + '">0</td><td class="cu" data-n="' + b.total + '">0</td></tr></table></details>' + (G.reason === 'military' || G.reason === 'science' || G.reason === 'halls' ? '<p class="sm">An early ' + ({ military: 'war', science: 'science', halls: 'Assembly' }[G.reason]) + ' win: points do not decide this game.</p>' : G.winner < 0 ? '<p class="sm">A tie: same points and same civic points, so nobody wins.</p>' : '');
-    var nudge = ''; if (U.first) TT_FG.finished(); if (!U.tut && !U.camp && !U.first && U.mode === 'cpu' && (U.lvl === 'easy' || U.lvl === 'medium')) { var nx = U.lvl === 'easy' ? 'medium' : 'normal', nk = 'tt_w_' + U.lvl, ew = 0; try { ew = G.winner === 0 ? (+localStorage.getItem(nk) || 0) + 1 : 0; localStorage.setItem(nk, ew); } catch (e) { ew = G.winner === 0 ? 1 : 0; } if (ew >= 2) nudge = '<p class="sm">You beat ' + U.lvl[0].toUpperCase() + U.lvl.slice(1) + ' ' + ew + ' times in a row. Try ' + nx[0].toUpperCase() + nx.slice(1) + '?</p><button class="btn alt" data-trylvl="' + nx + '">Play ' + nx[0].toUpperCase() + nx.slice(1) + '</button>'; }
+    var nudge = ''; if (U.first) TT_FG.finished(); if (!U.tut && !U.camp && !U.first && !U.solo && U.mode === 'cpu' && (U.lvl === 'easy' || U.lvl === 'medium')) { var nx = U.lvl === 'easy' ? 'medium' : 'normal', nk = 'tt_w_' + U.lvl, ew = 0; try { ew = G.winner === 0 ? (+localStorage.getItem(nk) || 0) + 1 : 0; localStorage.setItem(nk, ew); } catch (e) { ew = G.winner === 0 ? 1 : 0; } if (ew >= 2) nudge = '<p class="sm">You beat ' + U.lvl[0].toUpperCase() + U.lvl.slice(1) + ' ' + ew + ' times in a row. Try ' + nx[0].toUpperCase() + nx.slice(1) + '?</p><button class="btn alt" data-trylvl="' + nx + '">Play ' + nx[0].toUpperCase() + nx.slice(1) + '</button>'; }
     h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p>' + (U.first ? '<button class="btn" data-start="1">Play: a new full game</button><button class="btn alt" data-again="1">First game again</button>' : '<button class="btn" data-again="1">Play again</button>') + '<button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
   }
 
@@ -689,7 +690,7 @@ var TT_TEST = {};
     G.players[p].tokens.forEach(function (id) { c.insertAdjacentHTML('beforeend', '<div class="rc tkr">' + slot(BY[id].stem) + '<b>' + esc(BY[id].nm) + '</b><small>' + esc(BY[id].text) + '</small></div>'); }); if (G.x) c.insertAdjacentHTML('beforeend', TT_BOXUI.cityList(p)); fillArt(c); GX.show('cityd');
   }
 
-  function goalHtml() { var c = U.camp, ns = U.G && U.G.rule && U.G.rule.noSudden; return '<h3>How to win</h3><p><b>Win:</b> most points after 3 ages' + (ns ? '.' : ', 9 war steps, or 6 science symbols.') + '</p>' + (c ? '<p><b>This stop:</b> ' + esc((c.goal.type === 'win' ? '' : c.goal.text + ' ') + c.stop.new) + '</p>' : ''); }
+  function goalHtml() { var c = U.camp, ns = U.G && U.G.rule && U.G.rule.noSudden; return '<h3>How to win</h3><p><b>Win:</b> most points after 3 ages' + (ns ? '.' : U.G && U.G.halls ? ', 9 war steps, 6 science symbols, or all 6 halls.' : ', 9 war steps, or 6 science symbols.') + '</p>' + (c ? '<p><b>This stop:</b> ' + esc((c.goal.type === 'win' ? '' : c.goal.text + ' ') + c.stop.new) + '</p>' : ''); }
   function peek(html, noX, bubble) { var b = $('peek'); if (!b) { b = document.createElement('div'); b.id = 'peek'; document.body.appendChild(b); } b.classList.toggle('pkb', !!bubble); b.innerHTML = '<div class="pk" role="dialog" aria-modal="true">' + html + (noX ? '' : '<button class="btn pkx" data-peekx="1">Close</button>') + '</div>'; b.hidden = false; fillArt(b); if (bubble) { var pk = b.firstChild, ins = $('instr'), r = ins && ins.getBoundingClientRect(); if (r && r.height) { pk.style.top = Math.round(r.bottom + 12) + 'px'; var pw = pk.getBoundingClientRect(); pk.style.setProperty('--ax', Math.max(14, Math.round(r.right - pw.left - 60)) + 'px'); } } }
   function peekScore() {
     var G = U.G, a = sbreak(G, 0), b = sbreak(G, 1), rows = [['Civic and trade cards, guilds', 'civ'], ['Science cards and tokens', 'sci'], ['War: pawn on their side', 'war'], ['Wonders', 'won'], ['Coins (1 point per 3)', 'coin']]; if (G.x) rows.push(['Add-on boxes', 'box']);
@@ -725,9 +726,9 @@ var TT_TEST = {};
     if (q('[data-practise]')) { GX.close(); if (window.GXST) GXST.picker(); return; }
     if ((b = q('[data-lvl]'))) { U.lvl = b.dataset.lvl; try { localStorage.setItem('tt_lvl', U.lvl); } catch (e) { } $('lvls').innerHTML = ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === U.lvl ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === U.lvl) + '">' + l + '</button>'; }).join(''); return; }
     if (q('[data-story]')) { if (window.TT_JOURNEY) TT_JOURNEY.open(); return; }
-    if ((b = q('[data-start]'))) { var k = b.dataset.start; var sd = +(new URLSearchParams(location.search).get('seed')) || undefined; newGame(k === '1' ? 'cpu' : k === '2' ? 'two' : 'watch', U.seeded ? undefined : sd); U.seeded = true; return; }
-    if ((b = q('[data-trylvl]'))) { U.lvl = b.dataset.trylvl; try { localStorage.setItem('tt_lvl', U.lvl); localStorage.setItem('tt_w_easy', '0'); localStorage.setItem('tt_w_medium', '0'); } catch (e) { } newGame(U.mode); return; }
-    if ((b = q('[data-again]'))) { newGame(U.mode); return; }
+    if ((b = q('[data-start]'))) { var k = b.dataset.start; var sd = +(new URLSearchParams(location.search).get('seed')) || undefined; $('peek') && ($('peek').hidden = true); newGame(k === 'solo' ? k : k === '1' ? 'cpu' : k === '2' ? 'two' : 'watch', U.seeded ? undefined : sd); U.seeded = true; return; }
+    if ((b = q('[data-trylvl]'))) { U.lvl = b.dataset.trylvl; try { localStorage.setItem('tt_lvl', U.lvl); localStorage.setItem('tt_w_easy', '0'); localStorage.setItem('tt_w_medium', '0'); } catch (e) { } newGame(U.solo ? 'solo' : U.mode); return; }
+    if ((b = q('[data-again]'))) { newGame(U.solo ? 'solo' : U.mode); return; }
     if (q('[data-title]')) { showStart(); return; }
     if (q('#menubtn')) { GX.show('menud'); return; }
     if ((b = q('#hintbtn')) && U.hintsOn && !U.hintShow && U.G && !U.G.over && !U.tut && canAct()) { showHint(); return; } // FIXED2: Hints = show the best move now; tap again to turn hints off
@@ -740,7 +741,7 @@ var TT_TEST = {};
     if (q('[data-menu="music"]')) { SND.openPicker(); return; }
     if ((b = q('[data-menu="restart"]'))) {
       if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to restart this game'; setTimeout(function () { b.dataset.sure = ''; b.textContent = 'Restart game'; }, 3000); return; }
-      GX.close(); if (U.first) TT_FG.start(); else newGame(U.mode); return;
+      GX.close(); if (U.first) TT_FG.start(); else newGame(U.solo ? 'solo' : U.mode); return;
     }
     if (!U.G) return;
     if (U.narr && U.skipNarr && !q('button') && (q('#instr') || q('#banner') || q('#pyr') || q('#bd'))) { U.skipNarr(); return; }
