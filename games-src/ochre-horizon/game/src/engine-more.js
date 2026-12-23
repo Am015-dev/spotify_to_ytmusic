@@ -76,7 +76,7 @@
         }),
         twostd: pick('twostd', function (p, k, d) { E.spend(p, Math.max(0, OH.stdCost(p, k))); E.log(p, OH.who(p) + ' bought ' + OH.STD_NAME[k] + '.'); E.stdDo(p, k); E.onProject(p, k); if (d.left > 1) E.queueOps(p, [{ op: 'twostd', n: d.left - 1 }], d.src); }),
         gardencity: touch('gardencity', function (p, s, d) { delete G().tiles[s]; E.placeTile(p, 'city', s, null, d); if (E.sp(s).ocean) G().tiles[s].moved = true; }),
-        cathedral: touch('cathedral', function (p, s, d) { var T = G().tiles[s]; T.spire = true; E.log(p, OH.who(p) + ' built a bell tower.'); E.ev({ k: 'spire', p: p, s: s }); if (T.o >= 0) G().q.unshift({ p: T.o, op: may([{ op: 'lose', r: 'mc', n: 2 }, { op: 'draw', n: 1 }]), src: d.src }); }),
+        cathedral: touch('cathedral', function (p, s, d) { var T = G().tiles[s]; T.spire = true; E.log(p, OH.who(p) + ' built a bell tower.'); E.ev({ k: 'spire', p: p, s: s }); if (OH.isBot(T.o)) OH.bot.tower(); else if (T.o >= 0) G().q.unshift({ p: T.o, op: may([{ op: 'lose', r: 'mc', n: 2 }, { op: 'draw', n: 1 }]), src: d.src }); }),
         camp: touch('camp', function (p, s, d) { var g = G(); g.camp = g.camp || {}; g.camp[s] = d.src; E.log(p, OH.who(p) + ' put up a camp.'); }),
         campstep: touch('campstep', function (p, s, d) {   // the space pays as if a special tile came there, then the camp stands on it
           var g = G(); delete g.camp[campOf(d.src)]; E.placeTile(p, 'special', s, null, { camp: true }); delete g.tiles[s]; g.camp[s] = d.src;
