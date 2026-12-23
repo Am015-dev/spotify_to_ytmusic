@@ -359,8 +359,9 @@ button.pw{touch-action:none;cursor:grab;transition:transform .18s cubic-bezier(.
 /* explanations */
 #say{grid-area:say;background:var(--paper);border-radius:16px;padding:12px 16px;box-shadow:0 2px 6px rgba(60,45,30,.16);position:relative;min-width:0;overflow:auto;scrollbar-width:thin}
 #say h3{font-size:1.12em;padding-right:44px}#say p+p{margin-top:2px}.now{color:var(--ok)}.ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}.ids button{font-size:max(16px,.96em);background:#f4e8d2;box-shadow:inset 0 0 0 1.500px var(--line);border-radius:12px;padding:8px 12px;text-align:left;display:flex;flex-direction:column;line-height:1.15}.ids button:hover{background:#eedfc2}.ids .price{font-weight:400}
-.price{color:var(--bad);font-weight:700}#say .gd{font-weight:700}
-.sx.bad h3,.sx.bad p{color:var(--bad)}.sx.good h3{color:var(--ok)}.sp{float:left;width:84px;height:84px;object-fit:cover;border-radius:12px;margin:0 14px 4px 0}
+.price{color:var(--bad);font-weight:700}#say .gd{font-weight:700}#say .ord{font-weight:700}
+#now{grid-area:now;margin:0;font-weight:700;text-align:center;align-self:center;text-wrap:balance}button.pw.glow .pawn{filter:drop-shadow(0 0 1.5px var(--lit)) drop-shadow(0 0 5px var(--lit))}
+.sx.bad h3,.sx.bad p{color:var(--bad)}.sx.good h3{color:var(--ok)}.sp{float:right;width:84px;height:84px;object-fit:cover;border-radius:12px;margin:0 0 4px 14px}
 .cx{position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:12px;font-weight:700}
 .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.b1,.b2{border-radius:12px;min-height:44px;padding:8px 18px;font-weight:700;text-align:center}.b1{background:var(--go);color:#fff}.b1:hover{background:var(--go2)}.b2{background:#f4e8d2;box-shadow:inset 0 0 0 1.500px var(--line)}.b2:hover{background:#eedfc2}.b2:disabled{opacity:.5;cursor:default}
 .idl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.skip{text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px;color:var(--soft)}.snds{float:right;display:flex;gap:6px;align-items:flex-end;margin:0 44px 4px 12px}.snds .pw{padding:0}.snd{color:var(--soft)}.tg{display:flex;gap:8px;align-items:center;min-height:44px}.tg input{width:22px;height:22px}
@@ -398,26 +399,26 @@ body .gxc{background:linear-gradient(#d6ebe7,#f1e2c4)}body .gxc-htitle,body .gxc
 /* ----- laptop: island and camp side by side, everything on screen ----- */
 @media (min-width:761px){
  body{font-size:clamp(16px,.42vw + 10.500px,20px)}
- body{--gap:clamp(8px,.65vw,14px);--pw:clamp(34px,3.100vw,62px);--fc:clamp(44px,3vw,64px);--die:92px}
- #app{grid-template-columns:auto minmax(0,1fr) clamp(170px,13vw,270px);grid-template-rows:6.900em minmax(0,1fr) clamp(150px,18.500vh,204px);grid-template-areas:"story story story" "board board board" "tray say go"}
+ body{--gap:clamp(8px,.65vw,14px);--pw:clamp(30px,2.100vw,42px);--fc:clamp(40px,2.500vw,52px);--die:92px;--cw:clamp(340px,25.500vw,540px);--hw:clamp(226px,12.200vw,256px)}
+ #app{grid-template-columns:minmax(0,1fr) var(--cw) var(--hw) minmax(0,43vw) minmax(0,1fr);grid-template-rows:6.900em minmax(0,1fr) auto auto auto auto minmax(0,1fr) clamp(120px,14vh,160px);grid-template-areas:"story story story story story" ". camp . isle ." ". camp mid isle ." ". camp tray isle ." ". camp now isle ." ". camp go isle ." ". camp . isle ." ". say say say ."}
  .tn{flex:2.300}.tn ul{columns:2;column-gap:22px}.tn li{break-inside:avoid;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.sb{overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}.so{flex:1.100}.go2{flex:1.300;padding-right:92px}.gp{position:absolute;right:8px;top:8px;bottom:8px;width:76px}.gp img{width:100%;height:100%;object-fit:cover;border-radius:10px}
- #board{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--gap);grid-template-rows:minmax(0,1fr)}#isle{width:calc(var(--R)*8.662 + 8px)}
- #mid{position:absolute;right:calc(var(--gap) + 14px);z-index:2;top:var(--midt,130px)}#tabs{display:none}#camp .camphd{min-height:44px;align-items:center;justify-content:flex-start;gap:22px}
+ #board{display:contents}#camp{grid-area:camp}#isle{grid-area:isle;width:auto;place-items:center start}#camp .grid.n12{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,148px);align-content:center}#now{font-size:1.2em}#tray{flex-direction:column;gap:8px}.who{flex-direction:row;align-items:center;gap:8px;padding:6px 10px}.pws{gap:4px}.who.fr .pws{flex-wrap:wrap;justify-content:flex-end;flex:1}.bagb{grid-auto-flow:column;align-items:center;gap:8px;padding:4px 10px;justify-content:center}.start{min-height:64px}.store span{white-space:nowrap}
+ #mid{grid-area:mid}#stores{display:grid;grid-template-columns:1fr 1fr}#tabs{display:none}#camp .camphd{min-height:44px;align-items:center;justify-content:flex-start;gap:22px}
  .srcs{top:27%}.srcw .st{top:84%}.srcw .st .pw{--pw:calc(var(--R)*.44)}
  .ttl{position:relative;margin:0 auto 0 0;width:36vw;min-width:360px;background:none;box-shadow:none;align-content:safe center;align-self:safe center;min-height:100%;padding:24px 3vw}.ttl .tp{position:fixed;left:37vw;right:0;top:0;bottom:0;height:auto;border-radius:0;background-position:78% 60%}
- .pic img{max-height:min(100%,128px)}#say{padding:12px 18px}.sb p,.tn li{line-height:1.2}
+ .pic img{max-height:min(100%,128px)}#say{padding:12px 18px;width:min(100%,940px);margin-left:max(0px,calc(var(--cw) + var(--gap) + var(--hw)/2 - 470px))}.sb p,.tn li{line-height:1.2}#say.play{text-align:center}#say.play .bt{justify-content:center}
 }
 /* ----- phone: island and camp one swipe apart, pawns always under the thumb ----- */
 @media (max-width:760px){
  body{--gap:6px;--pw:36px;--fc:40px;--die:84px}
- #app{grid-template-columns:minmax(0,1fr);grid-template-rows:118px minmax(0,1fr) 44px 142px 98px;grid-template-areas:"story" "board" "mid" "say" "tray"}
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:118px minmax(0,1fr) 21px 98px 44px 127px;grid-template-areas:"story" "board" "now" "tray" "mid" "say"}
  #story{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 6px;background:var(--paper);border-radius:14px;padding:6px 4px 6px 12px;box-shadow:0 2px 5px rgba(60,45,30,.14)}.sb{background:none;box-shadow:none;padding:0;border-radius:0;line-height:1.2}.tn{grid-column:1}.so,.go2{grid-column:1/-1;display:flex;gap:6px;min-height:24px;align-items:center}.sb.so>b,.sb.go2>b{flex:none}.ib{grid-column:2;grid-row:1;box-shadow:none}.gp{display:none}.tn em{display:none}.tn li{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.sb p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#story{align-content:space-between;grid-template-rows:minmax(0,1fr) auto auto;overflow:hidden}
- #board{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gap)*-1)}#board::-webkit-scrollbar{display:none}#board>section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}#camp{flex-basis:calc(100% - 12px)!important;margin:0 6px;padding:6px 8px 8px;gap:4px}
+ #board{display:block;margin:0}#board>section{height:100%}body:not([data-pg=camp]) #camp,body[data-pg=camp] #isle{display:none}#camp{margin:0;padding:12px 8px 6px;gap:3px}#now{white-space:nowrap;font-size:16px}.who{flex-direction:column-reverse}
  #mid{grid-area:mid;display:flex;justify-content:space-between;gap:6px}#tabs{display:flex;background:#a9d1c9;border-radius:12px;padding:2px}#tabs button{min-height:40px;padding:0 11px;border-radius:10px;font-weight:700}#tabs [aria-pressed=true]{background:var(--paper)}#tabs i{font-style:normal;color:var(--ok)}
  #stores{gap:3px}.store{padding:0 5px;min-height:44px;gap:2px;display:grid;grid-template-columns:auto auto;justify-items:center;align-content:center;column-gap:3px;line-height:1;position:relative}.store .rx{width:20px;height:20px}.store span{grid-column:1/-1;font-size:14px}.store em{position:absolute;right:-2px;top:-7px;background:var(--okbg);border-radius:8px;padding:0 4px;font-size:14px}
  .grid{gap:6px}.pl{padding:4px 3px 5px;border-radius:10px;line-height:1.02}.pl>b,.pl>small{font-size:14px}.lab{padding:1px 5px 2px;border-radius:8px}.lab b,.lab small,.src small{font-size:14px}.lab{line-height:1.02}.lab.land{--y:.12}
- #say{padding:8px 12px;line-height:1.16}#say h3{font-size:16px;line-height:1.2}.snds .pw{--pw:29px}.lab.sm{--y:.04}.lab.land:has(.rx){display:flex;align-items:center;gap:2px}#say.ask{max-height:none;position:fixed;left:6px;right:6px;bottom:6px;z-index:32;max-height:52vh}.sp{width:58px;height:58px;margin-right:10px}.b2{padding:6px 12px}.idl{gap:6px;margin-top:6px}.bt{margin-top:6px}.chg{columns:1}
- #tray{gap:5px}.who{padding:5px 6px 4px;flex:1 1 auto;border-radius:12px}.who.hp{flex:0 1 auto}.hw small{font-size:14px;line-height:1}.face{gap:7px}.face b,.face small{font-size:15px}.pws{gap:3px}.hw small{display:none}.bagb{padding:4px;border-radius:12px;width:52px}.bagb .rx{width:32px;height:32px}.bagb small{font-size:14px;line-height:1}
+ #say{padding:8px 12px;line-height:1.16}#say h3{font-size:16px;line-height:1.2}.snds .pw{--pw:29px}.lab.sm{--y:.04}.lab.land:has(.rx){display:flex;align-items:center;gap:2px}#say.ask{max-height:none;position:fixed;left:6px;right:6px;bottom:6px;z-index:32;max-height:52vh}.sp{width:58px;height:58px;margin-left:10px}.b2{padding:6px 12px}.idl{gap:6px;margin-top:6px}.bt{margin-top:6px}.chg{columns:1}
+ #tray{gap:5px}.who{padding:3px 6px 4px;flex:1 1 auto;border-radius:12px}.who.hp{flex:0 1 auto}.hw small{font-size:14px;line-height:1}.face{gap:7px}.face b,.face small{font-size:15px}.pws{gap:3px}.hw small{display:none}.bagb{padding:4px;border-radius:12px;width:52px}.bagb .rx{width:32px;height:32px}.bagb small{font-size:14px;line-height:1}
  #say.evc{position:fixed;left:6px;right:6px;bottom:6px;z-index:32;max-height:62vh;overflow:auto}
  #go{display:none}#say.card .start{position:sticky;bottom:0}.start{width:100%;margin-top:5px;display:flex;gap:10px;justify-content:center;align-items:center;min-height:48px;padding:4px 12px;border-radius:14px}
  #sheet{padding:0;place-items:end stretch}.shw{border-radius:20px 20px 0 0;max-height:92%}.shb{padding:2px 16px 20px}.shw>header{padding-left:16px}#sheet[data-k=menu] header{padding-left:26px}.box{padding:14px 16px 18px}.tp{height:28vh;background-image:url(media/title.webp)}.scard img{width:104px}#modal{padding:8px}
@@ -428,11 +429,14 @@ body .gxc{background:linear-gradient(#d6ebe7,#f1e2c4)}body .gxc-htitle,body .gxc
  .cell>.st{top:-5px}.st .pw{--pw:32px}.srcw .st{top:-14px}.srcw .st .pw{--pw:30px}#tabs .lt{box-shadow:0 0 0 2px var(--lit)}
  .isles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:760px) and (max-height:690px){body{--pw:32px;--fc:36px}.srcw .st{top:-17px}.srcw .st .pw{--pw:26px}#app{grid-template-rows:116px minmax(0,1fr) 44px 128px 90px}}
+@media (max-width:760px) and (max-height:690px){body{--pw:32px;--fc:36px}.srcw .st{top:-17px}.srcw .st .pw{--pw:26px}#app{grid-template-rows:112px minmax(0,1fr) 22px 90px 44px 112px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .qn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:34px;height:34px;border-radius:50%;background:var(--go);color:#fff;display:grid;place-items:center;font-size:18px;pointer-events:none;box-shadow:0 0 0 3px #fff}
 @media (max-width:760px){#say.ask.places{max-height:37vh}}
 @media (min-width:761px){.tn ul:not(.one){columns:1}}
+/* a small laptop: the camp four jobs wide, so its pictures keep their size */
+@media (min-width:761px) and (max-width:1700px){body{--cw:37vw;--hw:226px}#app{grid-template-columns:0 var(--cw) var(--hw) minmax(0,1fr) 0;column-gap:calc(var(--gap)*.8)}#story,#say{grid-column:1/-1}#camp .grid.n12{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:761px) and (max-height:820px){#tray{gap:5px}.who{padding:2px 10px}.start{min-height:50px}.store{min-height:36px}#stores{gap:5px}}
 body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}body.night .hex.no .hx.fog{filter:opacity(.8) brightness(.55) saturate(.75)}
 /* scenario 5: the hidden place, the fort, village and fort signs */
 .hx.hid{background-image:url(media/hex-fog-a.webp)}.hx.fort{background-image:url(media/hex-fort.webp)}
@@ -456,10 +460,21 @@ body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}bod
 .ttl .ops .xline{font-size:16px}
 /* a switch of an extra: its name, its one line, on or off */
 .sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin:6px 0}.sw{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;min-height:56px;padding:8px 14px;border-radius:12px;background:#f4e8d2;box-shadow:inset 0 0 0 1.500px var(--line)}.sw small{grid-row:2;font-size:max(16px,.9em);line-height:1.300}.sw i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700}.sw.on{background:var(--lit);color:#fff}
-#isle.tight .srcs.n3{top:18%}#isle.tight .srcs.n3 .src{width:calc(var(--R)*.6);height:calc(var(--R)*.6)}
+#isle.tight .srcs.n3{top:23%}#isle.tight .srcs.n3 .src{width:calc(var(--R)*.6);height:calc(var(--R)*.6)}
+/* something to do on land we do not know yet: under the word Explore */
+#isle .hex:not(:has(.lab.land)) .srcs{top:50%}@media (max-width:760px){#isle .hex:not(:has(.lab.land)) .srcs{top:56%}}
 /* four or five things on one land: small enough to stay clear of the name of the land below */
 .srcs.n4,.srcs.n5{flex-wrap:wrap;top:18%;gap:0 calc(var(--R)*.04)}#isle .srcs.n4 .src,#isle .srcs.n5 .src{width:calc(var(--R)*.6);height:calc(var(--R)*.6)}
 @media (max-width:760px){#isle .srcs.n4 .src,#isle .srcs.n5 .src{width:calc(var(--R)*.82);height:calc(var(--R)*.6);gap:0}#isle .srcs.n4 .rx,#isle .srcs.n5 .rx{width:16px}#isle.tight .srcs.n3{top:18%}#isle.tight .srcs.n3 .src{width:calc(var(--R)*.82);height:calc(var(--R)*.6);gap:0}#isle.tight .srcs.n3 .rx{width:16px}#tray.full.n4:has(.who:nth-child(5)) .face img{width:22px;height:22px}#tray.full.n4:has(.who:nth-child(5)) .face small{font-size:14px;white-space:nowrap}#isle .srcs.n5 .src{width:calc(var(--R)*.56)}#isle .srcs.n5 small{display:none}}
+/* the sea chart: three rows of four places, start and harbour at the ends, the jobs of the ship under it */
+.chart3{width:calc(var(--R)*7.4);display:grid;gap:calc(var(--R)*.12);justify-items:center;text-align:center}.chart3>p{font-weight:700}
+.sqs{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr)) minmax(0,1.2fr);grid-template-rows:repeat(3,calc(var(--R)*1.5));gap:4px;width:100%}
+.sq{position:relative;background:#cfe8e2;border-radius:10px;display:grid;align-content:center;justify-items:center;gap:2px;line-height:1.05;box-shadow:inset 0 0 0 1.500px #a9d1c9;font-size:14px;overflow:hidden;min-width:0}
+.sq.end{background:var(--sand)}.sq.next{box-shadow:inset 0 0 0 3px #d39a1e}.sq.here{background:var(--paper);box-shadow:inset 0 0 0 3px var(--ink)}.sq em{font-style:normal;font-weight:700;color:var(--ok)}.sq em.bad{color:var(--bad)}.sq small{border-radius:8px;padding:0 5px;font-size:14px;font-weight:700}.sho{background:#7fb7b5;color:#1d3331}.isl{background:var(--sand2)}
+.sq .rx{width:22px;height:22px;opacity:.55}.shp{display:block;width:calc(var(--R)*.72);height:calc(var(--R)*.72);transition:rotate .5s}.shp svg{width:100%;height:100%}
+.sjobs{display:flex;justify-content:center;gap:calc(var(--R)*.18)}.sjobs .src{width:calc(var(--R)*1.05);height:calc(var(--R)*1.05)}.sjobs .st{position:absolute;left:0;right:0;top:-10px}.sjobs .srcw.no .src{opacity:.6}.sjobs .srcw::after{content:attr(data-n);display:block;font-weight:700;margin-top:3px}.sjobs .srcw:not(.lit):not(:has(.st>*)) .src small{display:none}
+.rx[data-r=wheel]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%2343342a' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M24 5v38M5 24h38M10.500 10.500l27 27M37.500 10.500l-27 27'/%3E%3C/g%3E%3Cg fill='none' stroke='%23a5743f' stroke-width='3.500' stroke-linecap='round'%3E%3Cpath d='M24 5v38M5 24h38M10.500 10.500l27 27M37.500 10.500l-27 27'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='12' fill='none' stroke='%2343342a' stroke-width='8'/%3E%3Ccircle cx='24' cy='24' r='12' fill='none' stroke='%23c08a4e' stroke-width='3.500'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%23e0b04a' stroke='%2343342a' stroke-width='2'/%3E%3C/svg%3E")}.rx[data-r=oars]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg stroke='%2343342a' stroke-width='2.500' stroke-linejoin='round' fill='%23a5743f'%3E%3Cpath d='M9 5l4-2 21 27-4 3z'/%3E%3Cpath d='M39 5l-4-2-21 27 4 3z'/%3E%3Cpath fill='%23c08a4e' d='M29 32l6-4 8 11q-2 6-8 5zM19 32l-6-4-8 11q2 6 8 5z'/%3E%3C/g%3E%3C/svg%3E")}
+@media (min-width:761px){.sq,.sq small{font-size:16px}.chart3{align-self:center}}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -714,7 +729,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
 <body>
 <div id="app">
   <header id="story" aria-label="The story of the day"></header>
-  <main id="board"><section id="isle" aria-label="The island"></section><section id="camp" aria-label="Our camp"></section></main>
+  <main id="board"><section id="isle" aria-label="The island"></section><section id="camp" aria-label="Our camp"></section></main><p id="now" data-law="line" aria-live="polite"></p>
   <div id="mid"><nav id="tabs" aria-label="Island or camp"><button data-page="isle" aria-pressed="true">Island</button><button data-page="camp" aria-pressed="false">Camp</button></nav><div id="stores" aria-label="What we have"></div></div>
   <section id="say" aria-label="What this means"></section>
   <footer id="tray" aria-label="Our pawns"></footer>
@@ -3272,7 +3287,7 @@ function invReq(k){const I=INVENTIONS[k]||SCENARIOS[G.scen].invs[k];return I}
 // anyOwn: all of them lie beside the other ideas, and everybody can make them
 const isOwn=k=>!!INVENTIONS[k]&&INVENTIONS[k].kind==='personal'&&!SCENARIOS[G.scen].anyOwn;
 const ownInv=k=>SCENARIOS[G.scen].noOwn||SCENARIOS[G.scen].anyOwn?null:(SCENARIOS[G.scen].own||{})[k]||CHARS[k].inv;
-function invWhy(k,forC){const I=invReq(k);if(!I)return 'unknown';if(I.kind==='personal'&&(isOwn(k)?ownInv(I.owner)!==k:!G.inv.board.includes(k)))return 'not on this island';if(I.kind==='home')return !X('homes')||!G.camp.shelter?'needs a shelter first':G.home?'already built':campTile().terr!==I.t?`needs ${I.t} under our camp`:null;if(G.inv.built[k]&&!I.multi)return 'already made';const ex=explored();
+function invWhy(k,forC){const I=invReq(k);if(!I)return 'unknown';if(I.kind==='personal'&&(isOwn(k)?ownInv(I.owner)!==k:!G.inv.board.includes(k)))return 'not on this island';if(I.kind==='home')return !X('homes')||!G.camp.shelter?'needs a shelter first':G.home?'already built':!campTile()||campTile().terr!==I.t?`needs ${I.t} under our camp`:null;if(G.inv.built[k]&&!I.multi)return 'already made';const ex=explored();
   if(I.t&&!ex.has(I.t))return `needs ${I.t} explored`;for(const it of I.it||[])if(!has(it))return `needs ${(INVENTIONS[it]||{}).n||it}`;
   if(isOwn(k)&&forC&&forC.k!==I.owner)return `only the ${CHARS[I.owner].n} can make it`;
   if(isOwn(k)&&!G.chars.some(c=>c.k===I.owner&&!c.dead))return 'nobody here can make it';
@@ -3381,7 +3396,7 @@ FN.startRound=fr=>{G.phase='start';if(G.x){G.dayOff={};if(G.restBan&&G.restBan.n
   G.outBox=null;
   if(G.ev.wait){const k=G.ev.wait;G.ev.wait=null;lg(`The waiting ${cname(k)} attacks before dawn!`,'bad');push({f:'fn',k:'fight',beast:Object.assign({},BEAST[k]),who:G.first,ctx:{}})}
   SC().roundStart&&SC().roundStart()};
-FN.event=fr=>{G.phase='event';if(G.round===1&&!SCENARIOS[G.scen].ev1)return;if(SCENARIOS[G.scen].lairs&&G.hunt.some(k=>BEAST[k])){push({f:'fn',k:'lair'},{f:'fn',k:'drawEvent'});return}drawEvent()};
+FN.event=fr=>{G.phase='event';if(SC().event){SC().event();return}if(G.round===1&&!SCENARIOS[G.scen].ev1)return;if(SCENARIOS[G.scen].lairs&&G.hunt.some(k=>BEAST[k])){push({f:'fn',k:'lair'},{f:'fn',k:'drawEvent'});return}drawEvent()};
 function drawEvent(){if(!G.ev.deck.length){lg('The event deck is empty.');return}const k=G.ev.deck.shift();const c=CARD[k];beat('event',{card:k,late:!!(c.deck||c.type)});
   if(c.deck||c.type){ // an adventure or mystery card shuffled in earlier: resolve its event half, then draw again
     lg(`Event: ${c.ev.n} (from ${c.n}).`,'bad');fx('event',k);G.ev.disc.push(k);push({f:'fn',k:'drawEvent'});ops(c.ev.ops,{actor:G.first,card:k,half:'ev'});return}
@@ -3398,7 +3413,7 @@ FN.morale=fr=>{G.phase='morale';beat('morning');const c=firstC();const m=G.moral
   if(G.chars.filter(c=>!c.nat).length===1&&m<3)morale(1);const mm=G.morale;
   if(mm<0)loseDet(c,-mm,'low morale');else if(mm===1||mm===2)gainDet(c,mm);else if(mm===3){if(c.w&&(!c.human||true)){const o=[...(tr(c,'rough')?[]:[{l:'Gain 2 determination',ops:[['det','first',2]]}]),{l:'Heal 1 wound',ops:[['heal','first',1]]}];ask(c.i,'Morale is high!',o,{kind:'morale'})}else gainDet(c,2)}
   if(has('diary')||has('mdiary'))gainDet(c,1);if(has('drums'))gainDet(c,2)};
-FN.prod=fr=>{G.phase='prod';beat('prod');const t=campTile();const m=G.map[G.camp.pos];if(G.prod.skip||!t||m.fog){lg('No production this round.','bad');return}
+FN.prod=fr=>{G.phase='prod';beat('prod');if(SC().prodAll){SC().prodAll();return}const t=campTile();const m=G.map[G.camp.pos];if(G.prod.skip||!t||m.fog){lg('No production this round.','bad');return}
   // a +1 marker counts only beside a source of its kind that is not used up, and a place holds one marker of each kind (more only where the scenario says so)
   let food=0,wd=0;for(const s of srcs(G.camp.pos))if(!s.ex){if(s.s==='wood')wd++;else food++}
   const extra=(m.tok.c_food?1:0)+(m.tok.c_food2?1:0)+(m.tok.food&&t.src.some(s=>s!=='wood')?1:0);if(food)food+=SC().manyFood?extra:Math.min(1,extra);if(wd&&m.tok.c_wood)wd++;if(SC().woodAt===G.camp.pos)wd++;
@@ -3470,7 +3485,7 @@ function targetWhy(type,tgt,alt,forC){
   case 'threat':{const k=G.ev.threat[tgt];if(!k)return 'no card there';const no=SC().threatWhy&&SC().threatWhy();if(no)return no;if(G.plan.acts.some(a=>a.type==='threat'&&a.tgt===tgt))return 'already planned';const r=CARD[k].th.req||{};const o=r.alt?r.alt[alt||0]:r;
     for(const it of o.items||[])if(!has(it)||G.itemsAway)return `needs ${INVENTIONS[it].n}`;if(o.weapon&&G.weapon<o.weapon)return `needs weapon ${o.weapon}`;return null}
   case 'hunt':return SCENARIOS[G.scen].lairs?'the animals come to us here':G.hunt.length?(G.plan.acts.filter(a=>a.type==='hunt'&&a.pw.length>=2).length>=G.hunt.length?'no more beasts to hunt':null):'no beasts in the hunting grounds yet';
-  case 'build':{const t=tgt.k;if(t==='shelter')return hasShelter()?(G.camp.shelter?'already built':'this tile already gives shelter'):null;
+  case 'build':{const t=tgt.k;if(SC().atSea&&!Object.keys(SCENARIOS[G.scen].invs).includes(t))return 'not on the ship';if(t==='shelter')return hasShelter()?(G.camp.shelter?'already built':'this tile already gives shelter'):null;
     if(t==='roof'||t==='pal')return hasShelter()?null:'needs a shelter first';
     if(t==='weapon')return null;if(t==='cross'){if(tgt.cross==null)return 'pick a tile';if(!tileAt(tgt.cross))return 'not an explored tile';if(dist(G.camp.pos,tgt.cross)>=99)return 'no path to it';if(G.sc.crosses&&G.sc.crosses.includes(tgt.cross))return 'this tile already has a cross';if(G.plan.acts.some(a=>a.type==='build'&&a.tgt.k==='cross'&&a.tgt.cross===tgt.cross))return 'already planned';}
     if(!G.inv.board.includes(t)&&!Object.keys(SCENARIOS[G.scen].invs||{}).includes(t)&&!isOwn(t))return invWhy(t)||'not available';
@@ -3556,7 +3571,7 @@ const hadItem=k=>G.phase==='act'&&G.plan.had?!!G.plan.had[k]:has(k);
 function rollDice(type){return {w:DICE[type+'-wound'][rnd(6)]==='wound',s:DICE[type+'-success'][rnd(6)]==='success',q:DICE[type+'-adventure'][rnd(6)]==='?'}}
 FN.afterRoll=fr=>{const a=G.plan.acts.find(x=>x.id===fr.id);const d=fr.d;const c=fr.actor>=0?P(fr.actor):null;
   // forced reroll of a success (marker on the action space, or a curse on the character)
-  const dt=dtype(a),lt=actPos(a),lrr=lt!=null&&G.map[lt].tok.reroll;if(d.s&&!fr.forced&&(G.tok[dt].reroll||lrr||(c&&c.rrNow))){fr.forced=1;if(G.tok[dt].reroll)delete G.tok[dt].reroll;else if(lrr)delete G.map[lt].tok.reroll;const s2=DICE[dt+'-success'][rnd(6)]==='success';if(c&&c.rr==='once')c.rr=c.rrNow=0;lg(`A forced reroll of the success die: ${s2?'still a success':'now a failure'}.`,s2?'':'bad');d.s=s2}
+  const dt=dtype(a),lt=actPos(a),lrr=lt!=null&&G.map[lt].tok.reroll,srr=a.type==='special'&&SPEC(a.tgt).rr&&SPEC(a.tgt).rr();if(d.s&&!fr.forced&&(G.tok[dt].reroll||lrr||srr||(c&&c.rrNow))){fr.forced=1;if(srr)SPEC(a.tgt).rrOff();else if(G.tok[dt].reroll)delete G.tok[dt].reroll;else if(lrr)delete G.map[lt].tok.reroll;const s2=DICE[dt+'-success'][rnd(6)]==='success';if(c&&c.rr==='once')c.rr=c.rrNow=0;lg(`A forced reroll of the success die: ${s2?'still a success':'now a failure'}.`,s2?'':'bad');d.s=s2}
   beatSet({dice:Object.assign({},d),dtype:dt});G.lastRoll={type:dt,d:Object.assign({},d),who:fr.actor,id:(G.lastRoll?G.lastRoll.id:0)+1};fx('dice',a.type);
   lg(`${c?c.nm:handN()} rolls for ${actLabel(a).toLowerCase()}: ${d.w?'a wound':'no wound'}, ${d.s?'success':'failure'}, ${d.q?'an adventure':'no adventure'}.`);
   // rerolls from skills (once each)
@@ -3665,6 +3680,7 @@ FN.needNight=fr=>{if(fr.w){const w=G.wxNow,own=G.own.filter(o=>!o.fut),soft=(SC(
   push({f:'fn',k:'aid',kind:'food',n:inCamp().length})};
 FN.moon=fr=>{const c=P(fr.c);c.used.moonshine=1;c.det-=3;if(fr.m==='rain')G.wxNow.rain=Math.max(0,G.wxNow.rain-1);else{G.wxNow.snow--;G.wxNow.rain++}lg(`${c.nm} brews something strong: the weather bites less.`,'good')};
 FN.weather2=fr=>{const w=G.wxNow;
+  if(w.animal&&SC().animal){SC().animal(w.animal);w.animal=null;if(G.over)return}
   if(has('furnace')&&w.snow){w.snow--;lg('The furnace keeps 1 snow cloud off.','good')}
   if(G.kept.m_clothes&&w.snow){w.snow--;w.rain++}
   while(G.kept.m_blankets&&w.snow){G.kept.m_blankets--;w.snow--;lg('Wool blankets keep out 1 snow cloud.','good');if(!G.kept.m_blankets)delete G.kept.m_blankets}
@@ -3828,7 +3844,7 @@ const tr=(c,k)=>!!c&&c.tr===k&&!c.dead,trOf=k=>G.chars.find(c=>tr(c,k)),sec=c=>c
 function secEnd(c,how){if(!c.sec)return;lg(`${c.nm}: “${XSECRETS[c.sec].n}” is over${how?': '+how:''}.`,'good');c.sec=null}
 // a job this castaway's trait forbids; own = already one of his pawns there
 const trNo=(c,k,own)=>c.tr==='child'&&k==='hunt'?`${c.nm} is a Child and never hunts`:c.tr==='elder'&&k==='explore'?`${c.nm} has Old Bones and never explores`:c.tr==='lazy'&&own?`${c.nm} is a Sleepyhead: only 1 pawn on each job`:null;
-const skillsOf=c=>CHARS[c.k].skills.concat(c.tr&&XTRAITS[c.tr].sk?[XTRAITS[c.tr].sk]:[]);
+const skillsOf=c=>CHARS[c.k].skills.concat(c.tr&&XTRAITS[c.tr].sk?[XTRAITS[c.tr].sk]:[]).concat(SC().skills?SC().skills(c):[]);
 // ---------- set-up of the parts ----------
 function xSetup(o){const X1=G.x;
  if(X1.spy)for(let i=0;i<3;i++)G.own.push({k:'d_spy',fut:false});
@@ -4612,7 +4628,7 @@ const NATEV=[
 for(const c of PLANTS.concat(NATEV))CARD[c.k]=c;
 const HAUL={plants:['plant','plants',5,6],beasts:['rare animal','rare animals',5,6],sets:['chest set','chest sets',4,5],fossils:['fossil','fossils',1,9]};
 const haulLoses=k=>{G.sc[k]--;lg(`We lose 1 ${HAUL[k][0]} of our collection.`,'bad')};
-const haulAdd=k=>{if(G.sc[k]>=HAUL[k][3]){lg(`We have ${HAUL[k][3]} ${HAUL[k][1]} already: more do not count.`);return}G.sc[k]++;lg(`${cap(HAUL[k][0])} number ${G.sc[k]}: we have ${haulPts()} points.`,'big');fx('build')};
+const haulAdd=k=>{if(typeof G.sc[k]!=='number'){if(G.haul)G.haul[k]=(G.haul[k]||0)+1;lg(`1 ${HAUL[k][0]} for our collection.`,'good');return}if(G.sc[k]>=HAUL[k][3]){lg(`We have ${HAUL[k][3]} ${HAUL[k][1]} already: more do not count.`);return}G.sc[k]++;lg(`${cap(HAUL[k][0])} number ${G.sc[k]}: we have ${(SC().points||haulPts)()} points.`,'big');fx('build')};
 const haulPts=g=>{const s=(g||G).sc;return Object.keys(HAUL).reduce((n,k)=>n+s[k]*HAUL[k][2],0)};
 Object.assign(XOP,{
  nat:([,l])=>{const n=natC();if(n)ops(l,{actor:n.i})},
@@ -4623,7 +4639,7 @@ Object.assign(XOP,{
  feedPlant:([,n])=>{const no={l:'Let the plant die',frames:[{f:'fn',k:'haulGone',h:'plants'}]};if(food()<n){if(G.sc.plants)haulLoses('plants');return}ask('team',`The plant is hungry. Give it ${n} food?`,[{l:`Give ${n} food`,frames:[{f:'fn',k:'plantFed',n}]},no],{kind:'first'})},
  exhaustLand:(op,ctx)=>{if(ctx.pos==null)return;const t=tileAt(ctx.pos);t.src.forEach((s,i)=>{G.map[ctx.pos].exh[i]=G.map[ctx.pos].exh[i]||1});lg('The vine has choked everything on that land: its spots are used up.','bad')},
  finderReroll:()=>{const c=P(G.sc.finder);if(c&&!c.dead){c.rr=1;lg(`${c.nm} itches: from now on a good throw must be thrown again.`,'bad')}},
- findLost:()=>{const l=Object.keys(HAUL).filter(k=>G.sc[k]);ask('team','What do we lose of our collection?',l.sort((a,b)=>HAUL[a][2]-HAUL[b][2]).map(k=>({l:`1 ${HAUL[k][0]} (${pts(HAUL[k][2])})`,frames:[{f:'fn',k:'haulGone',h:k}]})),{kind:'first'})},
+ findLost:()=>{const l=Object.keys(HAUL).filter(k=>typeof G.sc[k]==='number'&&G.sc[k]);ask('team','What do we lose of our collection?',l.sort((a,b)=>HAUL[a][2]-HAUL[b][2]).map(k=>({l:`1 ${HAUL[k][0]} (${pts(HAUL[k][2])})`,frames:[{f:'fn',k:'haulGone',h:k}]})),{kind:'first'})},
  fossil:()=>haulAdd('fossils')});
 const pts=n=>`${n} point${n===1?'':'s'}`;
 FN.haulGone=fr=>{if(G.sc[fr.h])haulLoses(fr.h)};FN.plantFed=fr=>{pay('food',fr.n,[],true);lg('The plant is fed.','good')};
@@ -4706,7 +4722,7 @@ const fillAt=p=>({n:'Fill a barrel',short:'Water',icon:'water',as:'fill',dice:nu
 const lairAt=p=>({n:'Search for animals',short:'Tracks',icon:'paw',as:'explore',dice:'explore',tile:1,pos:()=>p,shown:()=>!!tileAt(p)&&!!tileAt(p).beast&&!G.sc.lair.includes(p),why(){return !this.shown()?'no animals here':!G.beast.length?'no animals are left':hereJob(p)},gives:()=>'One more animal for the hunt. Then this land has no more.',worth:()=>G.hunt.length?0:G.weapon>2?4:1,win(){G.sc.lair.push(p);const k=G.beast.shift();if(k)G.hunt.push(k);shuffle(G.hunt);lg('Fresh tracks: one more animal for the hunt.','good')}});
 const fill2=w=>{if(G.sc.empty<1)return;G.sc.empty--;G.sc.full++;lg(`${w}A barrel is full (${G.sc.full} of ${need2()}).`,'good')};
 // what is left of the first island when it is won, and what its points are worth here
-function carryOut(){return {np:G.np,pts:haulPts(),chars:G.chars.map(c=>({k:c.k,w:c.w,det:c.det,sp:c.sp,cov:c.cov,nat:c.nat,tr:c.tr,trN:c.trN,sec:c.sec})),fri:G.fri&&!G.fri.dead?{w:G.fri.w,det:G.fri.det}:null,dog:G.dog,morale:G.morale,res:G.res,camp:{pos:G.camp.pos,shelter:G.camp.shelter,roof:G.camp.roof,pal:G.camp.pal},weapon:G.weapon,map:G.map.map(m=>({tile:m.tile,exh:m.exh})),deck:G.tileDeck,board:G.inv.board,idea:G.inv.deck,built:Object.keys(G.inv.built).filter(k=>INVENTIONS[k]),beast:G.beast}}
+function carryOut(){return {np:G.np,pts:haulPts(),chars:G.chars.map(c=>({k:c.k,w:c.w,det:c.det,sp:c.sp,cov:c.cov,nat:c.nat,tr:c.tr,trN:c.trN,sec:c.sec})),fri:G.fri&&!G.fri.dead?{w:G.fri.w,det:G.fri.det}:null,dog:G.dog,morale:G.morale,res:G.res,camp:{pos:G.camp.pos,shelter:G.camp.shelter,roof:G.camp.roof,pal:G.camp.pal},weapon:G.weapon,map:G.map.map(m=>({tile:m.tile,exh:m.exh})),deck:G.tileDeck,board:G.inv.board,idea:G.inv.deck,built:Object.keys(G.inv.built).filter(k=>INVENTIONS[k]),beast:G.beast,haul:{plants:G.sc.plants,beasts:G.sc.beasts,sets:G.sc.sets,fossils:G.sc.fossils}}}
 const TOKTOOL=['snare','hatchet','corral','shortcut'];   // tools that only put a marker down: the storm takes them
 function storm2(C){G.inv.built={};for(const k of ['camp','res'])Object.assign(G[k],C[k]);C.map.forEach((m,i)=>{G.map[i].tile=m.tile;G.map[i].exh=m.exh});G.tileDeck=C.deck;G.inv.board=C.board;G.inv.deck=C.idea;G.beast=C.beast;G.morale=C.morale;G.weapon=C.weapon;G.dog=C.dog;G.fri=C.fri?Object.assign({dead:false},C.fri):null;
  for(const c of G.chars){const o=C.chars.find(x=>x.k===c.k);if(o)Object.assign(c,{w:o.w,det:o.det,sp:o.sp,cov:o.cov},X('traits')&&o.tr?{tr:o.tr,trN:o.trN}:{},X('secrets')?{sec:o.sec}:{})}for(const k of C.built)G.inv.built[k]=1;
@@ -4721,7 +4737,7 @@ function fresh2(){const s=START2[G.diff]||START2.standard,o=[G.camp.pos];for(let
  for(const c of G.chars)c.w=s.w;G.morale=s.mor;G.res.wood=G.res.fur=s.res;G.res.pfood=G.np+1}
 FN.keep2=fr=>{const l=Object.keys(G.inv.built).filter(k=>INVENTIONS[k]);if(l.length<=G.sc.keepN)return;ask('team',`The storm: which tool is lost? ${l.length-G.sc.keepN} to go.`,l.sort((a,b)=>(INV_BASE[a]||2)-(INV_BASE[b]||2)).map(k=>({l:INVENTIONS[k].n,d:INVENTIONS[k].x,frames:[{f:'fn',k:'loseInvK',key:k},{f:'fn',k:'keep2'}]})),{kind:'heal'})};
 SCEN.survey2={
- setup(){const n=addNat();natDeck();G.items=[];G.ev.threat=[null,null];G.sc={big:[],trees:0,lair:[],empty:0,full:0};const C=G.carry;delete G.carry;if(C){storm2(C);G.from1=1}else fresh2();for(const m of G.map)if(treeLand(m.id))G.sc.big.push(m.id);G.stats.explored=G.map.filter(m=>m.tile!=null).length},
+ setup(){const n=addNat();natDeck();G.items=[];G.ev.threat=[null,null];G.sc={big:[],trees:0,lair:[],empty:0,full:0};const C=G.carry;delete G.carry;if(C){storm2(C);G.from1=1}else fresh2();if(C&&C.haul)G.haul=C.haul;for(const m of G.map)if(treeLand(m.id))G.sc.big.push(m.id);G.stats.explored=G.map.filter(m=>m.tile!=null).length},
  goal(){return `Ship ${parts2().length}/6. Water ${G.sc.full}/${need2()}`},
  words(){const l=Object.keys(PARTS2).filter(k=>!done2(k)).map(k=>PARTS2[k][0].toLowerCase());return `Ship: ${parts2().length} of 6 parts repaired${l.length?`. To do: ${l.join(', ')}`:''}. Water: ${G.sc.full} of ${need2()} barrels full${G.sc.empty?`, ${G.sc.empty} empty`:''}. Big trees: ${G.sc.trees}.`},
  soon(){const a=6-parts2().length,b=need2()-G.sc.full,d=9-G.round;return `${d===1?'The last day':d+' days left'}. ${a+Math.max(0,b)?`Still to do: ${[a?`${a} part${a>1?'s':''} of the ship`:'',b>0?`${b} barrel${b>1?'s':''} of water`:''].filter(Boolean).join(' and ')}.`:'All is ready: tonight we sail.'}${G.round>=5?` ${G.round>5?'A storm tonight.':'Storms from tomorrow.'}`:''}`},
@@ -4741,6 +4757,239 @@ SCEN.survey2={
  exploreWorth:()=>G.map.some(m=>tileAt(m.id)&&tileAt(m.id).terr==='river')&&(G.sc.big.length||G.sc.trees||done2('mast'))?-1:4,woodNeed:()=>parts2().length<6?3:0,aiMove:()=>null,
  score:g=>Object.keys(PARTS2).filter(k=>g.inv.built[k+'1']||g.inv.built[k+'2']).length*26+Math.min(g.np+1,g.sc.full)*18+Math.min(g.np+1,g.sc.full+g.sc.empty)*9+Math.min(1,g.sc.trees)*10,
  endRound(){if(parts2().length===6&&G.sc.full>=need2())win('The ship floats. Six good parts, full barrels, and a fair wind: we sail on.')}};
+
+</script>
+<script>
+// ---------- the Survey Ship (box x1), third linked island: the open sea. Rules: EXPANSION-RULES.md, x1, "Scenario 3". Names and words ours ----------
+// OURS, not from the box (not public): the goal, the chart, what encounters, risk cards and sea tools do, and the prices of the tools.
+// The chart: 0 to 11 are three rows of four sea places, 12 the start left of the middle row, 13 the harbour right of it. Sides: 0 up, 1 right, 2 down, 3 left.
+const seaTo=(p,d)=>p===12?(d===1?4:null):p===13?(d===3?7:null):p===4&&d===3?12:p===7&&d===1?13:d===0?(p>3?p-4:null):d===2?(p<8?p+4:null):d===1?(p%4<3?p+1:null):p%4?p-1:null;
+const NEED3=5,SIDES=['up','right','down','left'],SEAN=p=>p===12?'the start':p===13?'the harbour':`place ${p+1}`;
+const MEET={calm:['Calm Water',2,0,'Nothing happens.'],dolphin:['Dolphins',1,0,'Everybody gets 1 determination.'],fish:['Shoal of Fish',2,0,'2 food.'],drift:['Driftwood',2,0,'2 wood.'],stream:['Current',1,1,'Tonight the ship sails 2 places.'],fog:['Fog',1,1,'Exploring takes 1 pawn more today.'],
+ whirl:['Whirlpool',1,2,'The ship turns, nobody knows where to.'],rocks:['Rocks',2,3,'One part of the ship gets 1 damage.'],squall:['Squall',2,3,'Tonight one more part gets damage.'],shark:['Shark',1,3,'We must fight.'],boarders:['Boarders',1,4,'We must fight, and lose 1 food.']};
+const SHORT3={calm:'Calm',dolphin:'Dolphins',fish:'Fish',drift:'Wood',stream:'Current',fog:'Fog',whirl:'Whirl',rocks:'Rocks',squall:'Squall',shark:'Shark',boarders:'Boarders'};
+const HULL={mast:['Mast','the ship cannot sail'],cabin:['Cabin','morale -2 when it breaks'],guns:['Cannons','we cannot hunt'],rudder:['Rudder','we cannot turn'],hold:['Main hold','1 barrel of water is lost every morning'],fore:['Fore hold','1 chest set is lost every morning']};
+const LVL=['','I','II','III','IV','V'];
+const seaTool=(n,wood,rope,x,loose)=>({n,kind:'scen',r:wood?{wood}:{},rp:rope,multi:1,x:`${x} Needs ${rope?`${rope} rope`:'no rope'}. Then it hangs loose: every morning ${loose}, until a pawn stows it.`});
+const invs3={anchor:seaTool('Drag Anchor',1,1,'The ship does not sail tonight.','the hull loses 1 wood'),net:seaTool('Fishing Net',0,1,'3 food.','we lose 1 food'),harpoon:seaTool('Harpoon',1,1,'Weapon +2.','the first castaway loses 1 life'),
+ pump:seaTool('Bilge Pump',2,0,'The worst part of the ship gets 2 steps better.','everybody loses 1 determination'),sail:seaTool('Spare Sail',1,1,'Tonight the ship sails 2 places.','the mast gets 1 damage'),sheet:seaTool('Rain Sheet',0,1,'One more full barrel of water.','morale -1')};
+const START3={easy:{small:0,w:0,weapon:3,mor:1,wood:2},standard:{small:3,w:1,weapon:2,mor:0,wood:1},hard:{small:6,w:2,weapon:1,mor:-1,wood:0}};
+SCENARIOS.survey3={ref:'scen-s3',box:'survey',n:'The Open Sea',no:'S3',pic:SHIPPIC,rounds:12,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
+ x:'We sail with the survey ship. Every night it sails one place on, the way it looks. Every day the sea breaks two parts of it. The Naturalist wants to sound five shoals on the way. Reach the harbour within 12 days, before a part breaks for good.',
+ goal1:'Within 12 days take 5 soundings and bring the ship into the harbour.',more:'The ship sails one place a night, the way it looks. Turning it is a job. Two parts get damage every day: repair them before they break for good.',
+ wx:{9:['animals'],10:['animals'],11:['animals'],12:['animals']},
+ finds:[{n:'Coil of Rope',x:'1 rope.',ops:[['rope3',1]]},{n:'Turtle Eggs',x:'2 food.',ops:[['res','food',2]]},{n:'Whale Bone',x:'Weapon +1.',ops:[['weapon',1]]},{n:'Bottle Post',x:'2 determination.',ops:[['det','choose',2]]}],
+ invs:invs3,book:'none',totem:'none'};
+XOP.rope3=([,n])=>{G.sc.rope+=n;lg(`+${n} rope (now ${G.sc.rope}).`,'good')};XVAL.rope3=1.5;XTEXT.rope3=([,n])=>`${n} rope`;
+const what3=p=>p>11?SEAN(p):[G.sc.shoal.includes(p)?'a shoal':'',G.sc.isl[p]?'an islet':'',token3(p).open&&!token3(p).gone?MEET[token3(p).k][0].toLowerCase():''].filter(Boolean).join(', ')||'open sea';
+const inSea=()=>G.scen==='survey3',token3=p=>G.sc.sea[p],ahead3=()=>seaTo(G.sc.at,G.sc.dir);
+function look3(){for(const p of [G.sc.at,...[0,1,2,3].map(d=>seaTo(G.sc.at,d))])if(p!=null&&token3(p))token3(p).open=1}
+function damage3(k,n){const s=G.sc;s.lv[k]+=n;if(s.lv[k]>5){G.over={win:false,why:`The ${HULL[k][0].toLowerCase()} breaks for good. The ship is lost.`};lg(G.over.why,'bad');fx('lose');return}
+ lg(`${HULL[k][0]}: damage ${LVL[s.lv[k]]}${s.lv[k]===5?`. Now ${HULL[k][1]}`:''}.`,'bad');if(s.lv[k]===5&&k==='cabin')morale(-2)}
+const anyPart=()=>Object.keys(HULL)[rnd(6)];
+// a fight at sea: three wound dice, each wound our weapon does not stop costs 1 life; then the weapon loses 1
+function fight3(who,name){const n=['build','gather','explore'].filter(d=>DICE[d+'-wound'][rnd(6)]==='wound').length,h=Math.max(0,n-G.weapon);G.stats.fights++;beat('fight',{name,str:n,who});lg(`${cap(name)}: the dice show ${n} wound${n===1?'':'s'} against our weapon ${G.weapon}.`,'big');if(h)wound(who===-1?'fri':P(who)||firstC(),h,name);if(G.weapon&&!G.over)weapon(-1)}
+FN.fight3=fr=>fight3(fr.who,fr.n);
+FN.risk3=()=>{const k=['ballast','ropes','crew'][rnd(3)],d=1+rnd(6),bad=d<4;lg(`Risk card: ${{ballast:'loose ballast',ropes:'rotten ropes',crew:'the crew mutters'}[k]}. The die shows ${d}.`,'big');
+ if(k==='ballast'){if(bad)damage3('hold',1);else gain('wood',1,{})}else if(k==='ropes'){if(bad){G.sc.rope=Math.max(0,G.sc.rope-2);lg(`2 rope rot away (now ${G.sc.rope}).`,'bad')}else XOP.rope3([,1])}else morale(bad?-1:1)};
+const calls3=k=>`${MEET[k][0]}: ${MEET[k][3]}`;
+FN.meet3=fr=>{const t=token3(G.sc.at);let k=fr.key;if(!k){if(!t||t.gone)return;t.gone=t.open=1;G.sc.used.push(k=t.k)}const M=MEET[k];
+ const who=M[2]?living().filter(c=>c.det>=2):[];if(!who.length){FN.meetGo({key:k});return}
+ ask('team',calls3(k),[{l:'Let it happen',v:M[2]*2,frames:[{f:'fn',k:'meetGo',key:k}]}].concat(who.map(c=>({l:`${c.nm} stops it (2 determination)`,v:3,frames:[{f:'fn',k:'meetStop',c:c.i,key:k}]}))),{kind:'lesser',exp:'x1-meet-'+k})};
+FN.meetStop=fr=>{loseDet(P(fr.c),2,'the sea');lg(`${P(fr.c).nm} keeps the ship clear: ${MEET[fr.key][0]}.`,'good')};
+FN.meetGo=fr=>{const k=fr.key,s=G.sc;lg(calls3(k),MEET[k][2]?'bad':'good');switch(k){case 'dolphin':for(const c of living())gainDet(c,1);break;case 'fish':gain('food',2,{});break;case 'drift':gain('wood',2,{});break;case 'stream':s.more=1;break;case 'fog':G.tok.explore.time=1;break;
+ case 'whirl':s.dir=rnd(4);lg(`The ship now looks ${SIDES[s.dir]}.`,'big');break;case 'rocks':damage3(anyPart(),1);break;case 'squall':s.squall=(s.squall||0)+1;break;case 'shark':fight3(G.first,'a shark');break;case 'boarders':fight3(G.first,'boarders');if(!G.over)pay('food',1,[],true)}};
+FN.loose3=()=>{for(const k of G.sc.loose){if(G.over)return;lg(`${invs3[k].n} hangs loose.`,'bad');if(k==='anchor')G.sc.hull=Math.max(0,G.sc.hull-1);if(k==='net')pay('food',1,[],true);if(k==='harpoon')wound(firstC(),1,'the loose harpoon');if(k==='pump')for(const c of living())if(c.det)loseDet(c,1,'the noise of the pump');if(k==='sail')damage3('mast',1);if(k==='sheet')morale(-1)}};
+FN.rope3=()=>{G.sc.rope--;lg(`The hull loses 1 rope (now ${G.sc.rope}).`,'bad')};FN.hull3=()=>{G.sc.hull--;lg(`The hull loses 1 wood (now ${G.sc.hull}).`,'bad')};
+// how far the ship is from what it still needs, for the computer and the hint: sound the nearest shoal, then the harbour
+const far3=(a,b)=>{const xy=p=>p===12?[-1,1]:p===13?[4,1]:[p%4,p/4|0],[x,y]=xy(a),[u,v]=xy(b);return Math.abs(x-u)+Math.abs(y-v)};
+function aim3(s,at){const l=s.snd<NEED3?s.shoal.filter(p=>p!==at):[];if(!l.length||G.round>G.rounds-far3(at,13)-1)return 13;return l.sort((a,b)=>far3(at,a)+far3(a,13)*.3-far3(at,b)-far3(b,13)*.3)[0]}
+const cost3=d=>{const q=seaTo(G.sc.at,d);return q==null?9:far3(q,aim3(G.sc,G.sc.at))+(token3(q)&&token3(q).open&&!token3(q).gone?MEET[token3(q).k][2]*.15:0)};
+const onShip=o=>Object.assign({as:'explore',tile:1,pos:()=>G.camp.pos,shown:inSea,advWound:1},o);
+const fix3=k=>({n:`Repair the ${HULL[k][0].toLowerCase()}`,as:'build',dice:'build',advWound:1,shown:inSea,brief:'one step better',get cost(){const l=G.sc.lv[k];return l===5?{wood:2}:l===4?{wood:1}:{}},why:()=>G.sc.lv[k]<2?'as good as new':null,gives:()=>`Damage ${LVL[G.sc.lv[k]]} becomes ${LVL[Math.max(1,G.sc.lv[k]-1)]}. At damage V ${HULL[k][1]}; one more and the ship is lost.${G.sc.rr[k]?' Repaired before: a good throw must be thrown again.':''}`,
+ rr:()=>G.sc.rr[k],rrOff(){delete G.sc.rr[k]},worth:()=>[0,0,4,9,16,30][G.sc.lv[k]],win(){G.sc.lv[k]=Math.max(1,G.sc.lv[k]-1);G.sc.rr[k]=1;lg(`${HULL[k][0]}: damage ${LVL[G.sc.lv[k]]}.`,'good')}});
+const islet3=()=>G.sc.isl[G.sc.at];
+const JOBS3={
+ turn:onShip({n:'Turn the ship',short:'Turn',icon:'wheel',dice:'explore',why:()=>G.sc.lv.rudder>4?'the rudder is broken':null,gives:()=>`The ship looks ${SIDES[G.sc.dir]}. When it works we choose the new side.`,worth:()=>cost3(G.sc.dir)-Math.min(...[0,1,2,3].map(cost3))>.9?14:0,win(ctx){ask(ctx.actor>=0?ctx.actor:'team','Which way does the ship look?',SIDES.map((n,d)=>({l:cap(n),d:seaTo(G.sc.at,d)==null?'The edge of the chart: the ship stays.':`To ${what3(seaTo(G.sc.at,d))}.`,v:cost3(d),frames:[{f:'fn',k:'turn3',d}]})),{kind:'lesser'})}}),
+ clear:onShip({n:'Clear the way',short:'Clear',icon:'oars',dice:'explore',why(){const p=ahead3(),t=p!=null&&token3(p);return !t||t.gone?'nothing lies ahead':null},gives(){const t=token3(ahead3());return `What lies ahead goes away: ${t?calls3(t.k):''}`},worth(){const t=token3(ahead3());return t?MEET[t.k][2]*1.2:0},win(){const p=ahead3(),t=p!=null&&token3(p);if(t&&!t.gone){t.gone=1;G.sc.used.push(t.k);lg(`${MEET[t.k][0]}: gone.`,'good')}}}),
+ sound:onShip({nat:1,n:'Sound the shoal',short:'Sound',icon:'water',dice:null,need:1,why:()=>G.sc.shoal.includes(G.sc.at)?null:'no shoal here',leadWhy:c=>c!=='fri'&&c.nat?null:'for the Naturalist',gives:()=>`Sounding ${G.sc.snd+1}. We need ${NEED3}.`,worth:()=>G.sc.snd<NEED3?30:.5,win(){G.sc.shoal=G.sc.shoal.filter(p=>p!==G.sc.at);G.sc.snd++;lg(`Sounding number ${G.sc.snd} is on the chart.`,'big');fx('build')}}),
+ islet:onShip({n:'Row to the islet',short:'Islet',icon:'hut',as:'gather',dice:'gather',why:()=>islet3()?null:'no islet here',gives:()=>islet3()&&islet3().length?`We choose one: ${islet3().map(k=>ISL3[k]).join(', ')}.`:'Something the sea has left there.',worth:()=>8,win(ctx){const l=islet3();if(!l)return;if(!l.length){delete G.sc.isl[G.sc.at];const k='sc'+(1+rnd(4));G.own.push({k,fut:true});lg(`Found: ${discName(k)}.`,'good');return}
+  ask(ctx.actor>=0?ctx.actor:'team','What do we take from the islet?',l.map(k=>({l:cap(ISL3[k]),v:k==='tree'?6-G.sc.lv.mast:k==='food'?(food()<eatersNeed()?1:4):3,frames:[{f:'fn',k:'islet3',key:k}]})),{kind:'lesser'})}}),
+ fish:{n:'Hunt at sea',as:'hunt',soft:1,dice:null,need:2,shown:inSea,brief:'2 food, but a fight',why:()=>G.sc.lv.guns>4?'the cannons are broken':null,gives:()=>'2 food. First a fight: three dice, and our weapon stops that many wounds. Then the weapon loses 1.',worth:()=>food()<eatersNeed()?5+G.weapon:G.weapon>2?2:.3,win(ctx){fight3(ctx.actor,'a big fish');if(!G.over)gain('food',2,ctx)}},
+ hull:{n:'Take wood from the hull',as:'gather',dice:'gather',advWound:1,shown:inSea,brief:'1 wood for repairs',why:()=>G.sc.hull>0?null:'the hull has no wood left',gives:()=>`1 wood. The hull still has ${G.sc.hull} of 10.`,worth:()=>G.res.wood<3?6-G.res.wood:1,win(ctx){if(G.sc.hull>0){G.sc.hull--;gain('wood',1,ctx)}}},
+ stow:{n:'Stow a loose tool',as:'camp',dice:null,need:1,shown:inSea,brief:'ends its harm',why:()=>G.sc.loose.length?null:'nothing hangs loose',gives:()=>`Loose now: ${G.sc.loose.map(k=>invs3[k].n).join(', ')}. It can be made again.`,worth:()=>7,win(){const l=G.sc.loose;if(l.length)ask('team','Which tool do we stow?',l.map(k=>({l:invs3[k].n,frames:[{f:'fn',k:'stow3',key:k}]})),{kind:'heal'})}}};
+const ISL3={tree:'the tree: the mast is as good as new',wood:'2 wood',food:'3 food'};
+FN.turn3=fr=>{G.sc.dir=fr.d;look3();lg(`The ship now looks ${SIDES[fr.d]}.`,'big')};FN.stow3=fr=>{G.sc.loose=G.sc.loose.filter(k=>k!==fr.key);lg(`${invs3[fr.key].n}: stowed.`,'good')};
+FN.islet3=fr=>{const l=islet3();if(!l)return;l.splice(l.indexOf(fr.key),1);if(fr.key==='tree'){G.sc.lv.mast=1;lg('A new mast.','good')}else gain(fr.key,fr.key==='wood'?2:3,{fut:true})};
+// ---------- the chart on the table ----------
+const SHIP3='<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#43342a" stroke-width="2.500" stroke-linejoin="round"><path fill="#a5743f" d="M24 3Q36 14 34 38q-10 7-20 0Q12 14 24 3z"/><path fill="#f6ead0" d="M10 20q14-8 28 0l-2 5q-12-6-24 0z"/><path fill="#f6ead0" d="M11 31q13-7 26 0l-2 4q-11-5-22 0z"/></g></svg>';
+function chart3(){const s=G.sc,q=ahead3();const cell=p=>{const t=token3(p),here=p===s.at,nm=p===12?'Start':p===13?'Harbour':'';
+  const say=[nm,s.shoal.includes(p)?'Shoal':'',s.isl[p]?'Islet':''].filter(Boolean).join(', ');
+  return `<div class="sq ${here?'here':''} ${p===q?'next':''} ${p>11?'end':''}" style="grid-area:${p>11?2:(p/4|0)+1}/${p===12?1:p===13?6:p%4+2}">${nm?`<b>${nm}</b>`:''}${here?`<span class="shp" style="rotate:${s.dir*90}deg">${SHIP3}</span>`:t&&!t.gone?t.open?`<em class="${MEET[t.k][2]?'bad':''}">${SHORT3[t.k]}</em>`:'<i class="rx" data-r="what"></i>':''}${s.shoal.includes(p)?'<small class="sho">Shoal</small>':''}${s.isl[p]?'<small class="isl">Islet</small>':''}<span class="sr">${esc(say)}</span></div>`};
+ return `<div class="chart3"><div class="sqs">${G.sc.sea.map((x,p)=>cell(p)).join('')}</div><p>The ship looks ${SIDES[s.dir]}: ${q==null?'the chart ends there, the ship stays':'tonight it sails to the yellow place'}.</p><div class="sjobs">${specBtns(G.camp.pos)}</div></div>`}
+// ---------- the step from one island to the next ----------
+// OURS: wounds, determination, morale, weapon, food, wood, fur and tools come along; the crossing heals 3
+function carryNext(){return {from:G.scen,np:G.np,pts:0,chars:G.chars.map(c=>({k:c.k,w:c.w,det:c.det,sp:c.sp,cov:c.cov,nat:c.nat,tr:c.tr,trN:c.trN,sec:c.sec})),fri:G.fri&&!G.fri.dead?{w:G.fri.w,det:G.fri.det}:null,dog:G.dog,morale:G.morale,weapon:G.weapon,res:G.res,built:Object.keys(G.inv.built).filter(k=>INVENTIONS[k]&&!TOKTOOL.includes(k)),haul:G.haul,best:G.scen==='survey2'?Object.keys(PARTS2).filter(k=>G.inv.built[k+'2']):null,cul:G.sc.cul,secrets:G.sc.sec}}
+function arrive(C){G.from1=1;G.haul=C.haul;G.morale=C.morale;G.weapon=C.weapon;G.dog=C.dog;G.fri=C.fri?Object.assign({dead:false},C.fri):null;Object.assign(G.res,C.res);G.camp.shelter=true;
+ for(const c of G.chars){const o=C.chars.find(x=>x.k===c.k);if(o)Object.assign(c,{w:Math.max(0,o.w-3),det:o.det,sp:o.sp||{},cov:o.cov||[]},X('traits')&&o.tr?{tr:o.tr,trN:o.trN}:{},X('secrets')?{sec:o.sec}:{})}
+ for(const k of C.built){G.inv.built[k]=1;if(!G.inv.board.includes(k)){G.inv.deck=G.inv.deck.filter(x=>x!==k);G.inv.board.push(k)}}lg('We go on with the same crew. The crossing gives everybody up to 3 life back.','big')}
+SCEN.survey3={atSea:1,campN:'Our ship',box:{q:0,r:0,w:7.4,h:6.7},isle:chart3,animalW:'Something may come up from the deep: it takes food, hurts the ship or bites.',
+ setup(){const C=G.carry,o=START3[G.diff]||START3.standard;delete G.carry;addNat();natDeck();for(const m of G.map){m.tile=null;m.down='sea';m.tok={}}G.tileDeck=[];G.hunt=[];G.items=[];G.ev.threat=[null,null];
+  const parts=shuffle(Object.keys(HULL)),small=C?parts.filter(k=>!C.best.includes(k)):parts.slice(0,o.small);
+  const all=shuffle(Object.keys(MEET).flatMap(k=>Array(MEET[k][1]).fill(k))),places=shuffle([...Array(12).keys()]);
+  G.sc={at:12,dir:1,lv:Object.fromEntries(Object.keys(HULL).map(k=>[k,small.includes(k)?2:1])),rr:{},hull:10,rope:5,full:G.np+1,sets:(C&&C.haul&&C.haul.sets)||0,snd:0,sea:all.slice(0,14).map(k=>({k})),pool:all.slice(14),used:[],shoal:places.slice(0,6),isl:Object.fromEntries(places.slice(6,9).map(p=>[p,['tree','wood','food']])),loose:[]};
+  G.camp.shelter=true;if(C)arrive(C);else{for(const c of G.chars)c.w=o.w;G.weapon=o.weapon;G.morale=o.mor;G.res.wood=o.wood;G.res.pfood=G.np+1}look3()},
+ goal(){return `Soundings ${G.sc.snd}/${NEED3}`},
+ words(){const s=G.sc;return `${s.snd} of ${NEED3} soundings. The ship is at ${SEAN(s.at)}, ${far3(s.at,13)} places from the harbour. Hull: ${s.hull} wood, ${s.rope} rope. Water: ${s.full} of ${need2()} barrels.`},
+ soon(){const s=G.sc,w=Object.keys(HULL).filter(k=>s.lv[k]>4).map(k=>HULL[k][0].toLowerCase());return w.length?`Damage V: ${w.join(' and ')}. One more breaks the ship.`:`${13-G.round===1?'The last day':13-G.round+' days left'}, ${far3(s.at,13)} place${far3(s.at,13)===1?'':'s'} to the harbour.`},
+ campIds:()=>[...Object.keys(HULL).map(k=>'s_fix_'+k),'s_fish','s_hull','work','s_stow','camp','rest'],
+ pics:Object.fromEntries(Object.keys(HULL).map(k=>['s_fix_'+k,'media/icon-act-build.webp']).concat([['s_fish','media/icon-act-hunt.webp'],['s_hull','media/icon-res-wood.webp'],['s_stow','media/icon-act-camp.webp']])),small:Object.fromEntries(Object.keys(HULL).map(k=>['s_fix_'+k,HULL[k][0]]).concat([['s_fish','Hunt at sea'],['s_hull','Wood from the hull'],['s_stow','Stow a tool']])),
+ lvl:id=>/^s_fix_/.test(id)?LVL[G.sc.lv[id.slice(6)]]:id==='s_hull'?G.sc.hull:'',
+ roundStart(){G.sc.more=0;G.sc.stay=0;G.sc.squall=0;G.night.fresh=1;if(G.sc.lv.hold>4&&G.sc.full){G.sc.full--;lg('The main hold leaks: 1 barrel of water is lost.','bad')}if(G.sc.lv.fore>4&&G.sc.sets){G.sc.sets--;if(G.haul)G.haul.sets=G.sc.sets;lg('The fore hold leaks: 1 chest set is lost.','bad')}},
+ // the morning at sea: only the sign of the card counts, then what lies here, then every loose tool
+ event(){const k=G.ev.deck.shift(),c=k&&CARD[k];push({f:'fn',k:'meet3'},{f:'fn',k:'loose3'});if([3,6,9].includes(G.round))push({f:'fn',k:'risk3'});if(!c)return;G.ev.disc.push(k);const s=G.sc;
+  if(c.icon==='book'){s.dir=(s.dir+(rnd(2)?1:3))%4;look3();lg(`The wind turns the ship: it now looks ${SIDES[s.dir]}.`,'big')}
+  else if(c.icon==='build'){const o=[...(s.hull?[{l:`1 wood from the hull (${s.hull} left)`,frames:[{f:'fn',k:'hull3'}]}]:[]),...(s.rope?[{l:`1 rope (${s.rope} left)`,frames:[{f:'fn',k:'rope3'}]}]:[])];ask('team','A wave takes something. What?',o,{kind:'heal'})}
+  else if(c.icon==='gather'){const o=RES.filter(r=>G.res[r]).map(r=>({l:`1 ${RNAME[r]}`,v:r==='fur'?0:r==='wood'?1:2,ops:[['lose',r,1]]}));ask('team','The sea wants its share. What do we lose?',o.concat([{l:`${firstC().nm} loses 1 life`,v:4,ops:[['wound','first',1]]}]),{kind:'lesser'})}
+  else{if(!s.pool.length){s.pool=shuffle(s.used);s.used=[]}const m=s.pool.shift();if(m){s.used.push(m);lg('Something more comes our way.','bad');push({f:'fn',k:'meet3',key:m})}}},
+ prodAll(){gain('food',1,{})},
+ invWhy(k){const I=invs3[k];if(!I)return null;const plan=G.plan.acts.filter(a=>a.type==='build'&&a.tgt.k!==k&&invs3[a.tgt.k]).reduce((n,a)=>n+invs3[a.tgt.k].rp,0);return G.sc.loose.includes(k)?'it hangs loose: stow it first':G.sc.rope-plan<I.rp?'not enough rope':k==='pump'&&Object.values(G.sc.lv).every(l=>l<2)?'no part is damaged':null},
+ built(k){const s=G.sc;if(s.rope<invs3[k].rp){lg('No rope is left for it.','bad');return}s.rope-=invs3[k].rp;s.loose.push(k);lg(`${invs3[k].n}: ready.`,'big');fx('build');if(k==='anchor')s.stay=1;if(k==='net')gain('food',3,{fut:true});if(k==='harpoon')weapon(2);if(k==='sail')s.more=1;if(k==='sheet'){s.full=Math.min(need2(),s.full+1);lg(`${s.full} of ${need2()} barrels are full.`,'good')}
+  if(k==='pump'){const w=Object.keys(HULL).sort((a,b)=>s.lv[b]-s.lv[a])[0];s.lv[w]=Math.max(1,s.lv[w]-2);lg(`${HULL[w][0]}: damage ${LVL[s.lv[w]]}.`,'good')}},
+ afterActions(){for(let i=0;i<2+(G.sc.squall||0)&&!G.over;i++)damage3(anyPart(),1)},
+ animal(f){if(f==='blank')return;if(/food/.test(f))pay('food',1,[],true);else if(/palisade/.test(f))damage3(anyPart(),1);else fight3(G.first,'a beast from the deep')},
+ night(){const n=need2()-G.sc.full;if(n>0)wound(firstC(),n,'thirst')},
+ tonight(add){const s=G.sc,sure=k=>G.plan.acts.some(a=>a.type==='special'&&a.tgt==='fix_'+k&&jobSure(a)===1),w=Object.keys(HULL).filter(k=>s.lv[k]>4&&!sure(k));add('sea',w.length?'bad':'maybe',w.length?`The ${w.map(k=>HULL[k][0].toLowerCase()).join(' and the ')} may break for good tonight: then all is lost.`:`Tonight the sea damages ${2+(s.squall||0)} parts of the ship.`,w.length?1:0,w.length?'s_fix_'+w[0]:null);const n=need2()-s.full;if(n>0)add('water','bad',`${n} barrel${n>1?'s':''} of water missing: the first castaway loses ${n} life.`,n)},
+ specials:Object.assign(Object.fromEntries(Object.keys(HULL).map(k=>['fix_'+k,fix3(k)])),JOBS3),
+ invWorth:k=>({anchor:0,net:food()<eatersNeed()?6:-3,harpoon:-1,pump:Math.max(...Object.values(G.sc.lv))>3?4:-4,sail:0,sheet:G.sc.full<need2()?5:-4})[k]||0,exploreWorth:()=>0,aiMove:()=>null,
+ score:g=>{const s=g.sc,at=s.at,d=far3(at,s.snd<NEED3&&s.shoal.length?s.shoal.slice().sort((a,b)=>far3(at,a)-far3(at,b))[0]:13);return s.snd*45-d*9-Object.values(s.lv).reduce((n,l)=>n+[0,0,2,6,15,34][l],0)-s.loose.length*8+s.full*6+s.rope+s.hull*.5},
+ endRound(){const s=G.sc;if(s.lv.mast>4)lg('No mast, no sailing: the ship stays.','bad');else if(s.stay)lg('The anchor holds the ship.');else for(let i=0;i<1+(s.more?1:0);i++){const q=ahead3();if(q==null){lg('The chart ends here: the ship stays.');break}if(s.at===13)break;s.at=q;lg(`The ship sails to ${SEAN(q)}.`,'big');look3();if(q===13)break}
+  if(s.at===13&&s.snd>=NEED3)win('The harbour. Five soundings on the chart, and the ship still floats.');else if(s.at===13)lg(`The harbour, but only ${s.snd} of ${NEED3} soundings. We must turn back.`,'bad')}};
+
+</script>
+<script>
+// ---------- the Survey Ship (box x1), fourth linked island: the tribes. Rules: EXPANSION-RULES.md, x1, "Scenario 4". Names and words ours ----------
+// OURS, not from the box (not public): the goal, the numbers of the mood table, who reacts at night, what gifts and enticing do, the start.
+const TRIBES={wood:['Carvers','wood'],food:['Fishers','food'],fur:['Hunters','fur'],weapon:['Smiths','a weapon']};
+const HUTS='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><path fill="#bfe0da" d="M0 0h320v240H0z"/><path fill="#7fb06a" d="M0 120q70-40 150-18t170-14v152H0z"/><path fill="#ecd6a0" d="M0 176q90-26 170-10t150-10v84H0z"/>'+[[30,92,1],[190,84,1.1],[108,124,1.3]].map(q=>`<g transform="translate(${q[0]} ${q[1]}) scale(${q[2]})" stroke="#43342a" stroke-width="4" stroke-linejoin="round"><path fill="#9a7146" d="M14 74l4-34h44l4 34z"/><path fill="#2a1d16" d="M32 74V50h16v24z"/><path fill="#c9a253" d="M4 44L32 4h16l28 40q-36-12-72 0z"/></g>`).join('')+'<g stroke="#43342a" stroke-width="4" stroke-linejoin="round"><path fill="#a5743f" d="M56 212l14-8 14 8-4 12H60z"/><path fill="#e0702c" d="M70 204q-14-14 0-34 14 20 0 34z"/></g></svg>');
+const START4={easy:{lands:7,weapon:3,finds:5,rp:3,mor:1,res:2,tools:3},standard:{lands:6,weapon:2,finds:4,rp:2,mor:0,res:1,tools:2},hard:{lands:5,weapon:1,finds:3,rp:1,mor:-1,res:0,tools:1}};
+SCENARIOS.survey4={ref:'scen-s4',box:'survey',n:'The Neighbours',no:'S4',pic:HUTS,rounds:10,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
+ x:'People live on this island. Each tribe wants one thing, and each has its mood. Win them as friends: in good mood they teach us every night, and in the best mood they tell a secret. On the evening of day 10 we need 3 culture points for each tribe, and at least 1 secret.',
+ goal1:'By the evening of day 10 collect 3 culture points for each tribe, and hear at least 1 secret.',more:'Only tribes on our land or next to it react at night. A gift of what they want lifts their mood. The hungry animals make the nearest tribe angry.',
+ wx:Object.fromEntries([1,2,3,4,5,6,7,8,9,10].map(d=>[d,['animals']])),
+ finds:[{n:'Woven Pouch',x:'With a Knife: 2 fur.',ops:[['ifItem','knife',[['res','fur',2]],[]]]},{n:'Hard Wood',x:'With a Knife: weapon +2.',ops:[['ifItem','knife',[['weapon',2]],[]]]},{n:'Smoked Meat',x:'1 food, and one more animal for the hunt.',ops:[['res','food',1],['track4']]},{n:'Glass Beads',x:'A gift for any tribe: its mood rises by 1.',ops:[['beads4']]}],
+ invs:{},book:'moods',totem:'none'};
+const tribe=i=>G.sc.tr[i],tribeN=t=>`${TRIBES[t.w][0]}`,near4=t=>t.p===G.camp.pos||MAP[G.camp.pos].adj.includes(t.p),need4=()=>3*G.sc.tr.length;
+const FACE4=m=>m<2?'furious':m<4?'angry':m<7?'calm':m<9?'friendly':'best friends';
+const mood4=(i,n)=>{const t=tribe(i),b=t.m;t.m=Math.max(0,Math.min(10,b+n));if(t.m!==b)lg(`The ${tribeN(t)}: mood ${t.m} of 10 (${FACE4(t.m)}).`,n>0?'good':'bad')};
+const owns4=w=>w==='weapon'?G.weapon:w==='food'?food():G.res[w];
+Object.assign(XOP,{track4:()=>{const k=G.beast.shift();if(k){G.hunt.push(k);shuffle(G.hunt)}},beads4:()=>ask('team','Which tribe gets the glass beads?',G.sc.tr.map((t,i)=>({l:`The ${tribeN(t)} (mood ${t.m})`,v:t.m,frames:[{f:'fn',k:'mood4',i,n:1}]})),{kind:'lesser'})});
+Object.assign(XVAL,{track4:.5,beads4:3});Object.assign(XTEXT,{track4:()=>'one more animal for the hunt',beads4:()=>'the mood of one tribe rises by 1'});
+FN.mood4=fr=>mood4(fr.i,fr.n);
+// one step on the map; over the edge we come back at the other side of the same line
+const STEP4=[[1,0],[-1,0],[.5,-1],[-.5,-1],[.5,1],[-.5,1]];
+function step4(p,d){const at=(q,r)=>MAP.find(m=>ISLE10.includes(m.id)&&m.q===q&&m.r===r),[dq,dr]=STEP4[d];let m=MAP[p],n=at(m.q+dq,m.r+dr);if(n)return n.id;for(;;){n=at(m.q-dq,m.r-dr);if(!n)return m.id;m=n}}
+const entice4=i=>({icon:'hut',as:'explore',dice:null,tile:1,get n(){return `Invite the ${tribeN(tribe(i))}`},get short(){return `${tribeN(tribe(i))} ${tribe(i).m}`},get need(){return 1+way(tribe(i).p)},pos:()=>tribe(i)?tribe(i).p:null,shown:()=>!!tribe(i),
+ why(){const t=tribe(i);return hereJob(t.p)||(owns4(t.w)<1?`they want to see ${TRIBES[t.w][1]}`:t.p===G.camp.pos&&t.m>9?'they are here, in the best mood':null)},gives(){const t=tribe(i);return `The ${tribeN(t)} are ${FACE4(t.m)}: mood ${t.m} of 10. They want ${TRIBES[t.w][1]}. We show it, and they come to our land: mood +1.`},
+ worth(){const t=tribe(i);return calm(t.m<9?8-(near4(t)?1.5:0):near4(t)?1:6)},win(){const t=tribe(i);t.p=G.camp.pos;lg(`The ${tribeN(t)} come to our camp.`,'big');mood4(i,1)}});
+const secret4=i=>({icon:'what',as:'explore',dice:'explore',tile:1,short:'Secret',get n(){return `Ask the ${tribeN(tribe(i))} for a secret`},pos:()=>tribe(i)?tribe(i).p:null,shown:()=>!!tribe(i)&&tribe(i).m>6&&!tribe(i).s,why(){return tribe(i).s?'we know it':hereJob(tribe(i).p)},gives:()=>'A secret of this tribe. We need at least 1.',worth:()=>G.sc.sec?4:calm(12),win(){tell4(tribe(i))}});
+const SPECS4=[0,1,2,3,4].map(n=>Object.assign({},...[0,1,2,3].slice(0,n).map(i=>({['en'+i]:entice4(i),['se'+i]:secret4(i)}))));
+const tell4=t=>{if(t.s)return;t.s=1;G.sc.sec++;lg(`The ${tribeN(t)} tell us a secret.`,'big');fx('build')};
+const TALK4={k:'talk',n:'Talk It Over',c:0,get x(){return `All of us together pay ${G.np+1} determination: draw 2 ideas and keep 1.`}};
+PLANSKILLS.push('talk');XSKILL_AI.push(['talk',()=>G.chars.reduce((n,c)=>n+c.det,0)>G.np+6]);
+XSKILL.talk={why:()=>living().reduce((n,c)=>n+c.det,0)<G.np+1?`needs ${G.np+1} determination from all of us`:null,use(){for(let i=0;i<G.np+1;i++){const c=living().sort((a,b)=>b.det-a.det)[0];c.det--}invRefill();const l=G.inv.deck.splice(0,2);if(l.length)ask('team','Which idea do we keep?',l.map((k,i)=>({l:INVENTIONS[k].n,d:INVENTIONS[k].x,frames:[{f:'fn',k:'addInv',key:k},{f:'fn',k:'back4',key:l[1-i]}]})),{kind:'inv'})}};
+FN.back4=fr=>{if(fr.key)G.inv.deck.push(fr.key)};
+// ---------- the evening with the tribes near us ----------
+FN.gift4=fr=>{const t=tribe(fr.i);if(!near4(t)||owns4(t.w)<1||t.m>9)return;ask('team',`Give the ${tribeN(t)} 1 ${t.w==='weapon'?'weapon level':t.w}?`,[{l:'Give it',d:`Mood ${t.m} becomes ${t.m+1}.`,v:t.w==='food'&&food()<2&&t.m>6?3:0,frames:[{f:'fn',k:'give4',i:fr.i}]},{l:'Not tonight',v:1,frames:[]}],{kind:'lesser'})};
+FN.give4=fr=>{const t=tribe(fr.i);if(t.w==='weapon')weapon(-1);else pay(t.w,1,[],true);mood4(fr.i,1)};
+FN.trade4=fr=>{const o=G.own.map((x,i)=>({x,i})).filter(q=>!q.x.fut),l=G.inv.board.filter(k=>!has(k)&&INVENTIONS[k]&&['start','normal'].includes(INVENTIONS[k].kind));if(fr.n<1||!o.length||!l.length||!G.sc.tr.some(near4))return;
+ ask('team','Trade a find for a tool?',[{l:'No trade tonight',v:1,frames:[]}].concat(o.map(q=>({l:`Give: ${discName(q.x.k)}`,v:q.x.k==='sc4'?2:0,frames:[{f:'fn',k:'tradeFor4',d:q.x.k,n:fr.n}]}))),{kind:'lesser'})};
+FN.tradeFor4=fr=>{const l=G.inv.board.filter(k=>!has(k)&&INVENTIONS[k]&&['start','normal'].includes(INVENTIONS[k].kind)).sort((a,b)=>(INV_BASE[b]||2)-(INV_BASE[a]||2));ask('team','Which tool do they make for us?',l.map(k=>({l:INVENTIONS[k].n,d:INVENTIONS[k].x,frames:[{f:'fn',k:'got4',key:k,d:fr.d},{f:'fn',k:'trade4',n:fr.n-1}]})),{kind:'inv'})};
+FN.got4=fr=>{const i=G.own.findIndex(o=>o.k===fr.d&&!o.fut);if(i<0)return;G.own.splice(i,1);completeInv(fr.key,null,true)};
+FN.react4=fr=>{const t=tribe(fr.i);if(G.over||!near4(t))return;const n=tribeN(t);if(t.m<4){lg(`The ${n} are ${FACE4(t.m)} and come at night.`,'bad');if(t.m<2)roofPal('pal',-1,false,false,inCamp());for(const c of living())if(!G.over)loseDet(c,1,`the ${n}`)}
+ else if(t.m>6){G.sc.cul++;lg(`The ${n} sit by our fire: culture point ${G.sc.cul}.`,'good');if(t.m>8)tell4(t)}else lg(`The ${n} watch us and stay calm.`)};
+// lands, used-up spots, ideas and tools for an island played alone
+function openLands(n){const o=[G.camp.pos];for(let i=1;i<n;i++){const f=[...new Set(o.flatMap(p=>MAP[p].adj))].filter(p=>!o.includes(p)&&G.map[p].down!=='sea');const p=f[rnd(f.length)];G.map[p].tile=G.tileDeck.shift();o.push(p)}G.stats.explored=n}
+function giveTools(l){for(const k of l){G.inv.built[k]=1;if(k==='knife')G.weapon++}}
+SCEN.survey4={
+ setup(){const C=G.carry,o=START4[G.diff]||START4.standard;delete G.carry;addNat();natDeck();G.items=[];G.ev.threat=[null,null];openLands(o.lands);G.camp.shelter=true;G.camp.roof=0;G.camp.pal=o.rp;
+  const n=Math.max(2,G.np),far=ISLE10.filter(p=>p!==G.camp.pos),kinds=shuffle(Object.keys(TRIBES)).slice(0,n);G.sc={cul:0,sec:0,tr:kinds.map(w=>({w,m:5,p:far[rnd(far.length)],s:0}))};
+  if(C)arrive(C);else{G.weapon=o.weapon;G.morale=o.mor;G.res.wood=G.res.fur=o.res;G.res.pfood=G.np+1;giveTools(shuffle(G.inv.board.filter(k=>INVENTIONS[k].kind==='start')).slice(0,o.tools))}drawDiscs(C?1:o.finds,{})},
+ goal(){return `Culture ${G.sc.cul}/${need4()}, secret ${Math.min(1,G.sc.sec)}/1`},
+ words(){return `${G.sc.cul} of ${need4()} culture points, ${G.sc.sec} secret${G.sc.sec===1?'':'s'}. ${G.sc.tr.map(t=>`${tribeN(t)} ${t.m}${near4(t)?', near us':''}`).join('; ')}.`},
+ soon(){const d=11-G.round,l=need4()-G.sc.cul,a=G.sc.tr.filter(t=>t.m<4&&near4(t));return a.length?`The ${a.map(tribeN).join(' and the ')} are angry and near us.`:`${d===1?'The last day':d+' days left'}. ${l>0?`${l} culture point${l===1?'':'s'} to go.`:G.sc.sec?'We have enough. Stay alive.':'Still no secret.'}`},
+ bookText:'the mood of every tribe falls by 1',book(){G.sc.tr.forEach((t,i)=>mood4(i,-1))},animalW:'The animals may make the nearest tribe angry: mood -1.',
+ skills:c=>c.nat?[TALK4]:[],
+ roundStart(){if(G.round>1)for(const t of G.sc.tr){t.p=step4(t.p,rnd(6));lg(`The ${tribeN(t)} move on to place ${t.p+1}.`)}},
+ animal(f){if(f==='blank')return;const l=G.sc.tr.map((t,i)=>({i,d:t.p===G.camp.pos?0:MAP[G.camp.pos].adj.includes(t.p)?1:2+Math.abs(MAP[t.p].q-MAP[G.camp.pos].q)})).sort((a,b)=>a.d-b.d);lg('The hungry animals run through a village.','bad');mood4(l[0].i,-1)},
+ night(){push(...G.sc.tr.map((t,i)=>({f:'fn',k:'gift4',i})),{f:'fn',k:'trade4',n:3},...G.sc.tr.map((t,i)=>({f:'fn',k:'react4',i})))},
+ tonight(add){for(const t of G.sc.tr)if(near4(t))add('tribe'+t.w,t.m<4?'bad':'ok',t.m<4?`The ${tribeN(t)} are ${FACE4(t.m)}: everybody loses 1 determination${t.m<2?', palisade -1':''}.`:t.m>6?`The ${tribeN(t)} are near and ${FACE4(t.m)}: 1 culture point.`:`The ${tribeN(t)} are near and calm. A gift helps.`,0)},
+ note:p=>G.sc.tr.filter(t=>t.p===p).map(t=>` The ${tribeN(t)} live here now.`).join(''),
+ get specials(){return SPECS4[G.sc.tr?G.sc.tr.length:0]},
+ aiMove(){const v=p=>G.sc.tr.reduce((n,t)=>n+(t.p===p||MAP[p].adj.includes(t.p)?t.m>6?3:t.m>4?.5:-2:0),0),o=MAP[G.camp.pos].adj.filter(campCan).sort((a,b)=>v(b)-v(a))[0];return o!=null&&G.round<10&&v(o)>v(G.camp.pos)+2?o:null},
+ invWorth:k=>k==='knife'?3:0,weaponWorth:()=>G.sc.tr.some(t=>t.w==='weapon')?2:0,woodNeed:()=>G.sc.tr.some(t=>t.w==='wood')?2:0,exploreWorth:()=>1,
+ score:g=>g.sc.cul*22+Math.min(1,g.sc.sec)*45+g.sc.tr.reduce((n,t)=>n+t.m*5+(t.p===g.camp.pos||MAP[g.camp.pos].adj.includes(t.p)?(t.m-5)*2:0),0),
+ endRound(){if(G.round<10)return;if(G.sc.cul>=need4()&&G.sc.sec)win('The drums play for us all night. We leave as friends, with a secret nobody at home will believe.');else{G.over={win:false,why:G.sc.cul>=need4()?'No tribe has told us a secret.':`Only ${G.sc.cul} of ${need4()} culture points. The tribes remain strangers.`};lg(G.over.why,'bad');fx('lose')}}};
+
+</script>
+<script>
+// ---------- the Survey Ship (box x1), fifth linked island: the fever. Rules: EXPANSION-RULES.md, x1, "Scenario 5". Names and words ours ----------
+// OURS, not from the box (not public): the goal, the five diseases, the beach cards, the price of mending a set, the lands at the start.
+const TENT='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><path fill="#cfe3d6" d="M0 0h320v240H0z"/><path fill="#7fb06a" d="M0 132q80-34 160-16t160-12v136H0z"/><path fill="#ecd6a0" d="M0 186q90-22 170-8t150-10v72H0z"/><g stroke="#43342a" stroke-width="5" stroke-linejoin="round"><path fill="#f6ead0" d="M60 196L140 66l80 130z"/><path fill="#c9b48c" d="M140 66l80 130h-46z"/><path fill="#43342a" d="M118 196l22-56 22 56z"/><path fill="#a5743f" d="M236 188h50v24h-50z"/><path fill="#5c9a52" d="M262 186q-30-6-28-30 26 2 28 30zM262 178q4-28 30-28-2 26-30 28z"/></g></svg>');
+const goods5=n=>({wood:3,food:3,herb:2,talk:3})[n];
+const BEACH5={wood:['Driftwood','3 wood'],food:['Coconuts','3 food'],herb:['Sea Fennel','2 herbs'],talk:['Message in a Bottle','everybody gets 1 determination'],crab:['Crab','it pinches: 1 life lost']};
+SCENARIOS.survey5={ref:'scen-s5',box:'survey',n:'The Fever',no:'S5',pic:TENT,rounds:8,spaces:ISLE10,start:8,startTile:8,out:[],carry:1,ev1:1,noItems:1,
+ x:'The collection is dying, and so are we. Plants wilt, animals are sick, and a fever goes through the camp. The Naturalist must feed, heal and mend what we have found. On the evening of day 8 the ship comes home: the collection must be worth 12 points again.',
+ goal1:'By the evening of day 8 bring the collection back to 12 points.',more:'Only the Naturalist can heal, feed, mend and look for fossils. Herbs grow on plains: they stop the die of the day and heal the animals.',
+ wx:{},finds:[{n:'Dry Hide',x:'1 fur.',ops:[['res','fur',1]]},{n:'Wild Herbs',x:'1 herb.',ops:[['herb5',1]]},{n:'Honeycomb',x:'2 food.',ops:[['res','food',2]]},{n:'Good News',x:'2 determination.',ops:[['det','choose',2]]}],
+ invs:{},book:'none',totem:'none'};
+XOP.herb5=([,n])=>{G.sc.herb+=n;lg(`+${n} herb${n>1?'s':''} (now ${G.sc.herb}).`,'good')};XVAL.herb5=2;XTEXT.herb5=([,n])=>`${n} herb${n>1?'s':''}`;
+XOP.thirst5=()=>{G.sc.thirst=1;lg(`Tonight ${firstC().nm} needs 1 more food, or loses 2 life.`,'bad')};XVAL.thirst5=-1.5;XTEXT.thirst5=()=>'tonight the first castaway needs 1 more food, or loses 2 life';
+const ill=(k,n,icon,op)=>({k,n,icon,type:'ill',ops:[],ev:{n,ops:op}});
+const ILLS=[ill('i_shake','Shaking Fever','build',[['pawnMinusNext','first']]),ill('i_rash','Red Rash','gather',[['ldet','all',1]]),ill('i_cough','Deep Cough','explore',[['wound','first',2]]),ill('i_eyes','Weak Eyes','build',[['onlyActs','first',['rest','camp']]]),ill('i_thirst','Great Thirst','gather',[['thirst5']])];
+for(const c of ILLS)CARD[c.k]=c;
+const worth5=g=>{const s=(g||G).sc,v=[0,2,5];return s.plants.concat(s.beasts).reduce((n,l)=>n+v[l],0)+s.mended*4+s.fossils},GOAL5=12;
+const TROUBLE=['the first castaway has 1 pawn less tomorrow','morale -1','everybody loses 1 life','a rain cloud','1 food is lost, or a rare animal','an old disease comes back'];
+FN.die5=()=>{const d=rnd(6),o=[{l:'Let it happen',v:[3,2,6,G.camp.roof?0:3,2,3][d],frames:[{f:'fn',k:'trouble5',d}]}];if(G.sc.herb)o.push({l:`Use 1 herb (we have ${G.sc.herb})`,v:2.5,frames:[{f:'fn',k:'cure5'}]});lg(`The die of the day shows ${d+1}: ${TROUBLE[d]}.`,'big');ask('team',`The die shows ${d+1}: ${TROUBLE[d]}.`,o,{kind:'lesser'})};
+FN.cure5=()=>{G.sc.herb--;lg('A herb stops it.','good')};
+FN.trouble5=fr=>{const c=firstC();switch(fr.d){case 0:c.pmNext=1;lg(`${c.nm} will have only 1 pawn tomorrow.`,'bad');break;case 1:morale(-1);break;case 2:for(const x of living())wound(x,1,'the fever');break;case 3:G.wx.rain++;break;case 4:if(food())pay('food',1,[],true);else fade5('beasts');break;
+ case 5:{const l=G.ev.disc.filter(k=>CARD[k]&&CARD[k].type==='ill');if(!l.length){lg('No disease has been here yet.');break}const k=l[rnd(l.length)];lg(`${CARD[k].ev.n} comes back.`,'bad');ops(CARD[k].ev.ops,{actor:G.first,card:k,half:'ev'})}}};
+// a plant or an animal that nobody has cared for dies
+const fade5=w=>{const l=G.sc[w],i=l.indexOf(0);if(i<0)return;l.splice(i,1);lg(w==='plants'?'A plant nobody has fed dies.':'A rare animal nobody has healed dies.','bad')};
+FN.fade5=()=>{if(G.round>3)fade5('plants');if(G.round>4)fade5('beasts')};
+const natJob=o=>Object.assign({nat:1,dice:null,need:1,leadWhy:c=>c!=='fri'&&c.nat?null:'for the Naturalist'},o);
+const fit5=v=>{const n=natC();return !n||lifeN(n)<4?v*.2:v};
+const next5=l=>l.includes(1)?1:l.includes(0)?0:-1;   // the one that is worth most: finish what is begun
+const care5=(w,n,kind,brief)=>({n,as:'gather',brief,shown:()=>true,gives(){const l=G.sc[w],a=next5(l);return a<0?'':`${a?'The second time':'The first time'}: worth ${a?5:2} points.${l.includes(0)?` Not cared for yet: ${l.filter(x=>!x).length}.`:''}`},win(){const l=G.sc[w],a=next5(l);if(a<0)return;l[l.indexOf(a)]=a+1;lg(`${kind}: worth ${a?5:2} points. The collection: ${worth5()}.`,'big');fx('build')}});
+const JOBS5={
+ heal:natJob(Object.assign(care5('beasts','Heal a rare animal','A rare animal is better','1 herb: 2, then 5 points'),{why:()=>next5(G.sc.beasts)<0?'no sick animal':G.sc.herb<1?'no herb yet':null,worth:()=>fit5(next5(G.sc.beasts)?17:14)})),
+ feed:natJob(Object.assign(care5('plants','Feed a plant','A plant stands up again','1 food: 2, then 5 points'),{cost:{food:1},why:()=>next5(G.sc.plants)<0?'no hungry plant':null,worth:()=>fit5(next5(G.sc.plants)?18:15)})),
+ mend5:natJob({n:'Mend a chest set',as:'build',brief:'1 wood: 4 points',cost:{wood:1},shown:()=>true,why:()=>G.sc.sets>0?null:'no broken set',gives:()=>`4 points. Broken sets: ${G.sc.sets}.`,worth:()=>fit5(22),win(){G.sc.sets--;G.sc.mended++;lg(`A chest set is whole again. The collection: ${worth5()}.`,'big');fx('build')}}),
+ comb:{n:'Search the beach',as:'explore',dice:null,need:1,brief:'turn 2 cards, find a pair',shown:()=>true,why:()=>G.sc.beach.filter(b=>!b.gone).length>1?null:'nothing is left there',gives:()=>'We turn 2 of the cards on the beach. A pair is ours, else both are turned back. Remember them.',worth:()=>calm(4),win(){push({f:'fn',k:'comb5'})}}};
+{const w=JOBS5.heal.win;JOBS5.heal.win=()=>{if(G.sc.herb<1)return;G.sc.herb--;w()}}
+FN.comb5=fr=>{const b=G.sc.beach,a=fr.a,o=b.map((x,i)=>i).filter(i=>!b[i].gone&&i!==a);if(!o.length)return;const kn=G.chars.some(hum)?()=>false:i=>b[i].seen,mate=i=>o.find(j=>j!==i&&kn(j)&&kn(i)&&b[j].k===b[i].k&&b[i].k!=='crab');
+ ask('team',a==null?'Which card on the beach do we turn?':`${BEACH5[b[a].k][0]}. Which card do we turn now?`,o.map(i=>({l:`Card ${i+1}`,v:a==null?(mate(i)!=null?0:kn(i)?3:1):kn(i)&&b[i].k===b[a].k?0:kn(i)?3:1,frames:a==null?[{f:'fn',k:'turn5',i},{f:'fn',k:'comb5',a:i}]:[{f:'fn',k:'turn5',i},{f:'fn',k:'pair5',a,i}]})),{kind:'lesser'})};
+FN.turn5=fr=>{const c=G.sc.beach[fr.i];c.seen=1;lg(`Card ${fr.i+1}: ${BEACH5[c.k][0]}.`,'big');if(c.k==='crab'){c.gone=1;wound(firstC(),1,'a crab')}};
+FN.pair5=fr=>{const [x,y]=[G.sc.beach[fr.a],G.sc.beach[fr.i]];if(x.k!==y.k){lg('No pair: the cards are turned back.');return}x.gone=y.gone=1;lg(`A pair: ${BEACH5[x.k][1]}.`,'good');if(x.k==='talk')for(const c of living())gainDet(c,1);else if(x.k==='herb')XOP.herb5([,2]);else gain(x.k,goods5(x.k),{fut:true})};
+const herbSpec=p=>({n:'Pick herbs',short:'Herbs',icon:'plant',as:'gather',dice:'gather',tile:1,pos:()=>p,shown:()=>!!tileAt(p)&&tileAt(p).terr==='plains',why(){return !this.shown()?'no plains here':hereJob(p)},gives:()=>'1 herb. It stops the die of the day, or heals a rare animal.',worth:()=>G.sc.herb<2?9:3,win(){XOP.herb5([,1])}});
+const dig5=p=>natJob({n:'Look for fossils',short:'Fossils',icon:'dot',as:'gather',dice:'gather',need:null,tile:1,pos:()=>p,shown:()=>!!tileAt(p)&&['hills','mountains'].includes(tileAt(p).terr),why(){return !this.shown()?'no fossils here':G.sc.fossils>8?'we have them all':hereJob(p)},gives(){return tileAt(p)&&tileAt(p).terr==='hills'?'2 fossils: 2 points.':'1 fossil: 1 point.'},worth:()=>!tileAt(p)?0:fit5(tileAt(p).terr==='hills'?9:4),win(){const n=tileAt(p).terr==='hills'?2:1;G.sc.fossils=Math.min(9,G.sc.fossils+n);lg(`Fossils: ${G.sc.fossils}. The collection: ${worth5()}.`,'big')}});
+SCEN.survey5={
+ setup(){const C=G.carry,h=C&&C.haul||{};delete G.carry;addNat();natDeck();G.items=[];G.ev.threat=[null,null];openLands(6);G.camp.shelter=true;const o=({easy:4,standard:3,hard:2})[G.diff]||3;G.camp.roof=o;G.camp.pal=o-1;
+  G.ev.deck=shuffle(G.ev.deck.concat(shuffle(ILLS.map(c=>c.k)).slice(0,G.np+1)));
+  const z=n=>Array(n).fill(0),cul=C&&C.cul!=null?C.cul:null,pawns=cul!=null?Math.min(3,1+(cul/(3*Math.max(2,G.np))|0)):({easy:3,standard:2,hard:1})[G.diff]||2;
+  G.sc={herb:0,plants:z(Math.max(3,h.plants||0)),beasts:z(Math.max(2,h.beasts||0)),sets:Math.max(2,h.sets||0),mended:0,fossils:0,beach:shuffle(['wood','food','herb','talk'].flatMap(k=>[k,k]).concat('crab')).map(k=>({k})),thirst:0};
+  if(C)arrive(C);for(const k of ['knife','rope','pot'])if(!G.inv.built[k])giveTools([k]);const i=Math.min(4,G.np)-1;G.morale=[-1,-2,-3,-3][i];for(const c of G.chars)c.w=(i===3?5:4);if(!C)G.res.pfood=G.np+1;for(let n=0;n<pawns;n++)G.xp.push({t:'any',uses:1,src:'find'})},
+ points:()=>worth5(),goal(){return `Points ${worth5()}/${GOAL5}`},
+ words(){const s=G.sc;return `The collection: ${worth5()} of ${GOAL5} points. Herbs: ${s.herb}. Plants ${s.plants.filter(x=>x).length} of ${s.plants.length} fed, animals ${s.beasts.filter(x=>x).length} of ${s.beasts.length} healed, ${s.mended} set${s.mended===1?'':'s'} mended.`},
+ soon(){const r=G.round,l=GOAL5-worth5();return r<4?`From day 4 a plant nobody has fed dies every evening, from day 5 an animal too.`:`${9-r===1?'The last day':9-r+' days left'}. ${l>0?`${l} point${l===1?'':'s'} to go.`:'We have enough. Stay alive.'}`},
+ places:()=>['s_feed','s_heal','s_mend5','s_comb'],pics:{s_feed:'media/icon-act-gather.webp',s_heal:'art/inv-medicine.webp',s_mend5:CHESTS,s_comb:'media/hex-beach.webp'},small:{s_feed:'Feed plants',s_heal:'Heal animals',s_mend5:'Mend sets',s_comb:'Beach cards'},
+ afterActions(){push({f:'fn',k:'die5'},{f:'fn',k:'fade5'})},
+ nightKids(){if(!G.sc.thirst)return;G.sc.thirst=0;const c=firstC();if(!c||c.dead||c.out)return;if(food()>0)pay('food',1,[],true);else wound(c,2,'the great thirst')},
+ tonight(add){const s=G.sc;add('die5',s.herb?'ok':'maybe',s.herb?'The die of the day brings trouble, but a herb can stop it.':'The die of the day brings trouble. A herb would stop it.',s.herb?0:1);const p=G.round>3&&s.plants.includes(0),b=G.round>4&&s.beasts.includes(0);if(p||b)add('fade5','bad',`Tonight ${[p?'a plant nobody has fed':'',b?'an animal nobody has healed':''].filter(Boolean).join(' and ')} die${p&&b?'':'s'}.`,0,p?'s_feed':'s_heal');if(s.thirst)add('thirst5',food()-committed().food>living().length?'ok':'bad','The first castaway needs 1 more food tonight, or loses 2 life.',2,'food')},
+ specials:Object.assign({},JOBS5,...ISLE10.map(p=>({['hg'+p]:herbSpec(p),['dg'+p]:dig5(p)}))),
+ invWorth:k=>k==='medicine'?1:0,exploreWorth:()=>G.map.some(m=>tileAt(m.id)&&tileAt(m.id).terr==='plains')?0:4,woodNeed:()=>G.sc.sets?1:0,aiMove:()=>null,
+ score:g=>worth5(g)*14+Math.min(3,g.sc.herb)*5+g.sc.sets*2+g.sc.plants.length*2+g.sc.beasts.length*2,
+ endRound(){if(G.round<8)return;const n=worth5();if(n>=GOAL5)win(`Home at last. The museum opens a new hall for our collection: ${n} points.`);else{G.over={win:false,why:`The collection is worth only ${n} of ${GOAL5} points.`};lg('Most of it did not survive the voyage.','bad');fx('lose')}}};
 
 </script>
 <script>
@@ -4847,7 +5096,7 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   // hunting
   if(G.hunt.length){const short=Math.max(0,4-G.weapon);add('hunt',null,AIW.hunt-short*AIW.huntw+(G.res.fur<2?1:0))}
   // scenario actions
-  for(const k in SPECS()){const v={temple:6,ada:18,reclaim:1.5}[k]||(SPEC(k).worth?SPEC(k).worth():3);add('special',k,v)}
+  for(const k in SPECS()){const v={temple:6,ada:18,reclaim:1.5}[k]||(SPEC(k).worth?SPEC(k).worth():3);add('special',k,v,SPEC(k).nat&&natC()?{owner:natC().i}:undefined)}
   if(G.kept.m_tmap)add('tmap',null,4);
   return o}
 // Marooned: wood a day that the signal pile still needs beyond what the camp makes
@@ -5596,7 +5845,7 @@ function riskOf(type,tgt,k,a){const n=actNeed(a||{type,tgt,alt:0,pw:[]});const d
   if(k<n.need)return {short:`${n.need-k} more`,text:`Needs ${pl(n.need-k,'more pawn')}.`,need:n.need-k};
   if(!n.roll||k>=n.max)return {sure:1,short:'sure',text:'Sure: no dice.'};
   const o=diceOdds(dt),oS=type==='special'&&SPEC(tgt).onlyS,w=o.s>=5?'Probably works':o.s===4?'More likely works than not':'May work';
-  return {odds:o,short:frac(o.s),text:oS?`${w}, ${frac(o.s)}. No other danger.`:`${w}, ${frac(o.s)}. May get hurt, ${frac(o.w)}. A surprise card, ${frac(o.q)}.`}}
+  return {odds:o,short:frac(o.s),text:oS?`${w}, ${frac(o.s)}. No other danger.`:type==='special'&&SPEC(tgt).advWound?`${w}, ${frac(o.s)}. May get hurt, ${frac(o.w)}. Rough water may cost 1 more life, ${frac(o.q)}.`:`${w}, ${frac(o.s)}. May get hurt, ${frac(o.w)}. A surprise card, ${frac(o.q)}.`}}
 // everything the table says about one job
 function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:alt||0,pw:[],pay:'wood'};const n=actNeed(a);const c=a.id>=0||type==='build'||type==='threat'?actCost(a):{};
   const base=targetWhy(type,tgt,a.alt,null);let why=base&&!(base==='already planned'&&a.id>=0)?base:null;
@@ -5650,7 +5899,7 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   else if(have>=need)add('food','ok',`Food: we eat ${need} of our ${have}.`);
   else if(have+may>=need)add('food','maybe',`Food for all only if the dice help. We have ${have} of ${need}.`,2*(need-have)*.4,'food');
   else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}${rot?` (the weather spoils ${rot} first)`:''}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
-  if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe','Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
+  if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe',SC().animalW||'Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
   if(G.wx.storm){const pal=G.camp.pal+planned(a=>a.type==='build'&&a.tgt.k==='pal'&&jobSure(a)===1).length,h=Math.max(0,G.wx.storm-pal);add('storm',h?'bad':'ok',h?`Storm tonight, palisade ${pal}: each loses ${h} life.`:'Storm tonight: our palisade holds.',h*all,'b_pal')}
   const bn=(G.night.bad||[]).reduce((n,b)=>n+b.n,0);if(bn)add('bad','bad',`A bad night: each loses ${bn} life.`,bn*all);
   const mk=(G.night.fever||[]).length*2*living().length;if(mk)add('fever','bad',`Fever tonight: ${mk} life lost.`,mk);
@@ -6375,6 +6624,7 @@ function netGo(){const s=NET.lens;if(netStarter(s)){if(!netNotReady(s).length)re
 </script>
 <script>
 const ART_HAVE=['beast-bear', 'beast-boa', 'beast-chamois', 'beast-cheetah', 'beast-fox', 'beast-goats', 'beast-gorilla', 'beast-iguana', 'beast-jaguar', 'beast-puma', 'beast-tapir', 'beast-tiger', 'beast-wild-dog', 'beast-wild-pig', 'inv-basket', 'inv-bed', 'inv-belts', 'inv-bow', 'inv-bricks', 'inv-cellar', 'inv-corral', 'inv-dam', 'inv-diary', 'inv-drums', 'inv-fire', 'inv-fireplace', 'inv-furnace', 'inv-knife', 'inv-lantern', 'inv-map', 'inv-medicine', 'inv-moat', 'inv-pit', 'inv-pot', 'inv-raft', 'inv-rope', 'inv-sack', 'inv-shield', 'inv-shortcut', 'inv-shovel', 'inv-sling', 'inv-snare', 'inv-spear', 'inv-wall', 'item-bible', 'item-biscuits', 'item-bottle', 'item-hammer', 'item-pipe', 'item-pistol', 'item-rum', 'item-stormglass'];
+const EXP_HAVE=[],expPic=(n,d)=>EXP_HAVE.includes("exp-"+n)?"media/exp-"+n+".webp":d;
 // ---------- painted extras: card paintings (art/*.webp, separate files), the card back, and the music (per screen + picker) ----------
 const ART_DIR='art/',MEDIA='media/';
 const ART_NO={};   // ART_HAVE: the paintings that exist (build.py lists art/)
@@ -6605,7 +6855,7 @@ function jobOf(id){let m;if((m=/^x(\d+)$/.exec(id)))return {type:'explore',tgt:+
   if((m=/^b_(\w+)$/.exec(id)))return {type:'build',tgt:{k:m[1]}};if((m=/^t([01])$/.exec(id)))return {type:'threat',tgt:+m[1],alt:Math.max(0,threatAlt(+m[1]))};if((m=/^s_(\w+)$/.exec(id)))return {type:'special',tgt:m[1]};
   if(['hunt','camp','rest','tmap'].includes(id))return {type:id,tgt:null};return null}
 const goalPlaces=()=>({marooned:['b_fire','pile'],hexed:['b_bell','goal'],stranded:[has('jraft')?'b_lifeboat':'b_jraft','s_ada'],settlers:['goal','s_reclaim'],volcano:['b_ladder','b_skiff'],raiders:['b_ballista','b_canoe']})[G.scen]||SC().places&&SC().places()||[];
-function campIds(){return ['b_shelter','b_roof','b_pal','b_weapon',...goalPlaces(),'work','hunt','camp','rest',...(G.ev.threat[0]?['t0']:[]),'t1']}
+function campIds(){return SC().campIds?SC().campIds():['b_shelter','b_roof','b_pal','b_weapon',...goalPlaces(),'work','hunt','camp','rest',...(G.ev.threat[0]?['t0']:[]),'t1']}
 function placeOfAct(a){switch(a.type){case 'explore':return 'x'+a.tgt;case 'gather':return `g${a.tgt.pos}_${a.tgt.i}`;case 'threat':return 't'+a.tgt;case 'special':return a.tgt==='temple'&&G.sc.temple!=null?'s_temple':'s_'+a.tgt;
   case 'build':{if(a.tgt.k==='cross')return 'c'+a.tgt.cross;const id='b_'+a.tgt.k;return campIds().includes(id)?id:'work'}case 'tmap':return 'work';default:return a.type}}
 // a scenario action that is done on a place of the island (its button lies there)
@@ -6625,49 +6875,51 @@ const PIC={b_shelter:'media/icon-res-shelter.webp',b_roof:'media/icon-res-roof.w
 const short=t=>String(t).replace(/\.$/,'').split('. ')[0].replace(/^Needs a shelter first$/,'needs shelter').replace(/^Needs (?:an? )?(mountains|hills|river|plain|beach)$/,'find $1').replace(/^[NCSO](?=[a-z])/,x=>x.toLowerCase());
 // what a place gives in a few words, on the place itself (laptop); the sentence is in the explanation
 function giveShort(id,j){if(!j)return ({work:'tools that help for good',pile:'half of our goal'})[id]||'';switch(j.type){case 'camp':return G.np===4?'morale or 2 determination':'morale +1, 2 determination';case 'rest':return living().some(c=>c.w)?'gets life back':'nobody is hurt now';case 'hunt':return 'food and fur, but a fight';
-  case 'special':return ({ada:'bring her to camp',reclaim:'ruined land grows again'})[j.tgt]||'';case 'threat':{const c=CARD[G.ev.threat[j.tgt]];if(!c)return '';const t=plain(opsText(c.th.pw==='1-2'?(pawnsAt(id).length>1?c.th.rw2:c.th.rw1):c.th.rw)).replace(/\bwe get /gi,'').replace(/ for that person/g,'');return t.length>46?'deal with this card':short(t)}
+  case 'special':return ({ada:'bring her to camp',reclaim:'ruined land grows again'})[j.tgt]||SPEC(j.tgt)&&SPEC(j.tgt).brief||'';case 'threat':{const c=CARD[G.ev.threat[j.tgt]];if(!c)return '';const t=plain(opsText(c.th.pw==='1-2'?(pawnsAt(id).length>1?c.th.rw2:c.th.rw1):c.th.rw)).replace(/\bwe get /gi,'').replace(/ for that person/g,'');return t.length>46?'deal with this card':short(t)}
   case 'build':return ({shelter:'no more nights outside',roof:'keeps 1 more cloud off',pal:'takes 1 hit for us',weapon:'safer hunts and fights',fire:'the other half of our goal',skiff:'sail away and win'})[j.tgt.k]||short(plain(invReq(j.tgt.k).x))}return ''}
 function campCell(id){const j=jobOf(id);let nm=SMALL[id],sub='',st='can',lvl='';const thr=/^t([01])$/.exec(id);
   if(thr){const k=G.ev.threat[+thr[1]];if(!k){nm='No card';sub=G.round===1?'from day 2':'no trouble';st='none'}else{const c=CARD[k];nm=c.n;const w=jobWords('threat',+thr[1],j.alt);st=w.why?'no':'can';sub=w.act?riskOf('threat',+thr[1],w.act.pw.length,w.act).short:w.why?short(w.why):cardTold(k).leave!==NOHARM?(thr[1]==='0'?'or it strikes at dawn':'or it strikes in 2 days'):'no danger'}}
   else if(id==='pile'){const w=pileWhy(1);sub=G.sc.pile+' of 15 wood';st=w?'no':'can'}
   else if(id==='goal'){sub=phone()?'tap to read':goalWords();st='info'}
   else if(id==='work'){const n=workIds().filter(k=>!jobWords('build',{k}).why).length;sub=n?pl(n,'tool')+' possible':'nothing possible now';st=n?'can':'no'}
-  else{const w=jobWords(j.type,j.tgt);st=w.why?'no':'can';lvl={b_roof:G.camp.roof||'',b_pal:G.camp.pal||'',b_weapon:G.weapon||''}[id]||'';
+  else{const w=jobWords(j.type,j.tgt);st=w.why?'no':'can';lvl={b_roof:G.camp.roof||'',b_pal:G.camp.pal||'',b_weapon:G.weapon||''}[id]||SC().lvl&&SC().lvl(id)||'';
     if(id==='b_shelter'&&hasShelter()||j.type==='build'&&!w.act&&INVENTIONS.fire&&has(j.tgt.k)){st='done';sub=id==='b_shelter'?'it stands':'ready'}
     else sub=w.act?riskOf(j.type,j.tgt,w.act.pw.length,w.act).short+(w.cost&&!phone()?', '+w.cost:''):w.why?short(w.why):w.cost||(phone()&&({hunt:'food, a fight',camp:'morale +1',rest:living().some(c=>c.w)?'1 life back':'nobody is hurt',s_ada:'bring her here'})[id])||(w.roll?'no cost':pl(w.need,'pawn')+', no dice')}
   const h=st!=='done'&&st!=='none'?holdSays(id):null;if(h){st+=h.ok?' lit':' dim';sub=h.ok&&phone()&&/^(camp|rest)$/.test(id)?sub:h.ok?(phone()||!h.c?'':h.c+', ')+h.t+(h.n&&!phone()?', '+h.n.replace(' pawns',''):''):short(h.t)||sub}
   return place1(id,`<span class="pic ${/^art|camp-|back-/.test(PIC[id]||'')?'card':''}">${PIC[id]?`<img src="${PIC[id]}" alt="" draggable="false">`:goalPic()}</span><b>${esc(nm)}${lvl!==''?` <i class="lvl">${lvl}</i>`:''}</b>${st!=='none'&&id!=='goal'?`<em>${esc(giveShort(id,j))}</em>`:''}<small>${esc(sub)}</small>`,st)}
 const goalPic=()=>`<img src="${GOALP[G.scen]}" alt="" draggable="false">`;
-function standing(id){const g=ghosts(id),a=pawnsAt(id);const can=planning();return `<div class="st">${a.map(x=>{const p=pawnInfo(x);return p?(can&&mine(p)?pawnBtn(p,'on'):`<span class="pw on">${pawnSvg(p)}</span>`):''}).join('')}${Array.from({length:Math.max(0,g-a.length)},()=>'<span class="pw gh">'+pawnSvg({x:1})+'</span>').join('')}</div>`}
+function standing(id){const g=ghosts(id),a=pawnsAt(id);const can=planning(),few=a.length&&can&&tooFew(),short=pid=>{const k=G.plan.acts.find(q=>q.pw.includes(pid));return !!k&&k.pw.length<actNeed(k).need};return `<div class="st">${a.map(x=>{const p=pawnInfo(x);return p?(can&&mine(p)?pawnBtn(p,'on'+(few&&short(p.id)?' glow':'')):`<span class="pw on">${pawnSvg(p)}</span>`):''}).join('')}${Array.from({length:Math.max(0,g-a.length)},()=>'<span class="pw gh">'+pawnSvg({x:1})+'</span>').join('')}</div>`}
 // first game only: on day 1, with no pawn placed or held, the aim is lit; the days explain fewer places, and the rest are a little quieter (still tappable)
 const AIM=['goal','b_fire','pile'],SOFT={1:['b_roof','b_pal','b_weapon','hunt','work'],2:['b_pal','b_weapon','hunt']};
 const aimOn=id=>!!G&&!!G.first3&&G.round===1&&AIM.includes(id)&&planning()&&!placedIds().size&&!UI.hold;
 function place1(id,html,st){const soft=!!SOFT[G.lesson]&&SOFT[G.lesson].includes(id)&&!/lit/.test(st)&&!UI.hold&&UI.open!==id&&!pawnsAt(id).length;
   return `<div class="cell ${st} ${soft?'soft':''} ${aimOn(id)?'aim':''} ${UI.open===id?'open':''} ${T.ring===id?'ring':''} ${ghosts(id)?'idea':''} ${pawnsAt(id).length?'has':''}"><button class="pl" data-id="${id}">${html}</button>${standing(id)}</div>`}
 function renderCamp(){const el=$('#camp');if(!el)return;const ids=campIds();
-  el.innerHTML=`<div class="camphd"><h2>Our camp</h2><span class="mor" title="Morale from -3 to 3. Below 0 the first castaway pays for it every morning.">Morale <b>${G.morale>0?'+':''}${G.morale}</b></span></div><div class="grid n${ids.length>6?12:6}">${ids.map(campCell).join('')}</div>`}
+  el.innerHTML=`<div class="camphd"><h2>${SC().campN||'Our camp'}</h2><span class="mor" title="Morale from -3 to 3. Below 0 the first castaway pays for it every morning.">Morale <b>${G.morale>0?'+':''}${G.morale}</b></span></div><div class="grid n${ids.length>6?12:6}">${ids.map(campCell).join('')}</div>`}
 // ---------- the island ----------
 const RXW={wood:'Wood',fish:'Fish',parrot:'Birds'};
 // the part of the map this scenario uses: first column and row, width and height in hexes of radius 1
-function isleBox(){const s=G.map.some(m=>m.down==='sea');return s?{q:.5,r:1,w:6.93,h:5}:{q:0,r:0,w:8.662,h:6.5}}
+function isleBox(){if(SC().box)return SC().box;const s=G.map.some(m=>m.down==='sea');return s?{q:.5,r:1,w:6.93,h:5}:{q:0,r:0,w:8.662,h:6.5}}
+// short enough for the round button of a spot
+const inRing=t=>t.replace(/^\d pawns?: |^needs /,'').replace(/^(\d) pawns$/,'need $1');
 function specBtns(id){let inner='';if(G.x&&mysOn(G.map[id].tok).length){const t=G.map[id].tok;inner+=`<span class="src fix"><i class="rx" data-r="what"></i><small>${t.hid?'What?':cap(mysOn(t)[0].slice(1))}</small></span>`}for(const k in SPECS()){const s=SPEC(k),sid='s_'+k;if(!s.tile||s.pos()!==id||!s.shown())continue;const h=holdSays(sid),w=jobWords('special',k);
-      inner+=`<span class="srcw ${w.why?'no':'can'} ${h?h.ok?'lit':'dim':''} ${ghosts(sid)?'idea':''} ${T.ring===sid?'ring':''} ${UI.open===sid?'open':''}"><button class="src" data-id="${sid}" aria-label="${esc(s.n)}"><i class="rx" data-r="${s.icon||'ask'}"></i><small>${h&&h.ok?esc(h.t.replace(/^\d pawns?: /,'')):w.act?esc(riskOf('special',k,w.act.pw.length,w.act).short):s.short||'Shrine'}</small></button>${standing(sid)}</span>`}return inner}
+      inner+=`<span class="srcw ${w.why?'no':'can'} ${h?h.ok?'lit':'dim':''} ${ghosts(sid)?'idea':''} ${T.ring===sid?'ring':''} ${UI.open===sid?'open':''}" data-n="${esc(s.short||'')}"><button class="src" data-id="${sid}" aria-label="${esc(s.n)}"><i class="rx" data-r="${s.icon||'ask'}"></i><small>${h&&h.ok?esc(inRing(h.t)):w.act?esc(riskOf('special',k,w.act.pw.length,w.act).short):s.short||'Shrine'}</small></button>${standing(sid)}</span>`}return inner}
 function hexHtml(m){const g=G.map[m.id],B=isleBox();if(g.down==='sea')return '';const t=tileAt(m.id),R='var(--R)',x=`calc(${R}*${((m.q-B.q)*1.732).toFixed(3)} + 4px)`,y=`calc(${R}*${((m.r-B.r)*1.5).toFixed(3)} + 4px)`,camp=m.id===G.camp.pos;let id,lab='',inner='',st='',cls='';
   if(!t){id='x'+m.id;const gh0=ghosts(id);const w=jobWords('explore',m.id),h=holdSays(id);const reach=!w.why;inner=specBtns(m.id);st=reach?'can':'no';cls=g.down?({lava:'lava',crater:'crater',fort:'hid',wild:'river'})[g.down]||'down':'fog f'+(m.id%4);
     if(h)st+=h.ok?' lit':' dim';if(phone()&&(pawnsAt(id).length||gh0))lab=w.act?`<span class="lab sm"><small>${esc(riskOf('explore',m.id,w.act.pw.length,w.act).short)}</small></span>`:'';else if(reach||h&&h.ok||pawnsAt(id).length)lab=`<span class="lab"><b>Explore</b>${h&&h.ok?`${phone()?'':'<small class="g">finds new land</small>'}<small>${esc(h.t)}</small>${h.n&&!phone()?`<small>${h.n}</small>`:''}`:w.act?`<small>${esc(riskOf('explore',m.id,w.act.pw.length,w.act).short)}</small>`:inner?'':'<small>new land</small>'}</span>`;else if(g.down)lab=`<span class="lab off"><b>${({lava:'Lava',crater:'Crater',fort:'Day 4',wild:'Wild river'})[g.down]||'Cut off'}</b></span>`}
   else{id='h'+m.id;cls=t.terr;const src=srcs(m.id);lab=`<span class="lab land"><b>${camp?'Our camp':TERRW[t.terr]}</b></span>`;
     const near=dist(G.camp.pos,m.id)<99;inner=src.map(s=>{const gid=`g${m.id}_${s.i}`,bx=g.box&&g.box[s.i],nm=bx?'Chest':RXW[s.s];if(camp&&g.exh[s.i]!=='lost')return `<span class="src fix ${s.ex?'ex':''}"><i class="rx" data-r="${bx?'chest':s.s}"></i><small>${nm}</small></span>`;
       const h=holdSays(gid),w=jobWords('gather',{pos:m.id,i:s.i});const c=(w.why?'no':'can')+(h?h.ok?' lit':' dim':'')+(s.ex?' ex':'')+(ghosts(gid)?' idea':'')+(T.ring===gid?' ring':'')+(UI.open===gid?' open':'');
-      return `<span class="srcw ${c}"><button class="src" data-id="${gid}" aria-label="${nm} at ${TERRW[t.terr]}"><i class="rx" data-r="${bx?'chest':s.s}"></i><small>${h&&h.ok?esc(h.t.replace(/^\d pawns?: /,'')):w.act?esc(riskOf('gather',{pos:m.id,i:s.i},w.act.pw.length,w.act).short):nm}</small></button>${standing(gid)}</span>`}).join('');
+      return `<span class="srcw ${c}"><button class="src" data-id="${gid}" aria-label="${nm} at ${TERRW[t.terr]}"><i class="rx" data-r="${bx?'chest':s.s}"></i><small>${h&&h.ok?esc(inRing(h.t)):w.act?esc(riskOf('gather',{pos:m.id,i:s.i},w.act.pw.length,w.act).short):nm}</small></button>${standing(gid)}</span>`}).join('');
     if(G.scen==='hexed'){const cid='c'+m.id,h=holdSays(cid),up=G.sc.crosses.includes(m.id);if(h&&h.ok)st+=' lit';lab=`<span class="lab land">${up?'<i class="rx" data-r="cross"></i> ':''}<b>${camp?'Our camp':TERRW[t.terr]}</b>${h&&h.ok&&!phone()?`<small>cross: ${esc(h.t)}</small>`:''}</span>`;if(h&&h.ok&&phone())lab=`<span class="lab land"><i class="rx" data-r="cross"></i><small>${esc(h.t)}</small></span>`;
-      if(G.sc.temple===m.id&&!G.sc.templeDone){const h=holdSays('s_temple');inner+=`<span class="srcw ${h?h.ok?'lit':'dim':''} ${T.ring==='s_temple'?'ring':''}"><button class="src" data-id="s_temple"><i class="rx" data-r="ask"></i><small>${h&&h.ok?esc(h.t.replace(/^\d pawns?: /,'')):'Temple'}</small></button>${standing('s_temple')}</span>`}}
+      if(G.sc.temple===m.id&&!G.sc.templeDone){const h=holdSays('s_temple');inner+=`<span class="srcw ${h?h.ok?'lit':'dim':''} ${T.ring==='s_temple'?'ring':''}"><button class="src" data-id="s_temple"><i class="rx" data-r="ask"></i><small>${h&&h.ok?esc(inRing(h.t)):'Temple'}</small></button>${standing('s_temple')}</span>`}}
     inner+=specBtns(m.id);{const k=SC().mark&&SC().mark(m.id);if(k)inner+=`<span class="src fix"><i class="rx" data-r="${k}"></i><small>${SC().markN}</small></span>`}
     if(!near&&!camp)st+=' far'}
   if(G.scen==='volcano'&&!g.down){const d=lavaDay(m.id);const b=d<99?`<i class="ld ${d===G.round+1?'soon':''}" title="Lava comes here on day ${d}">${d}</i>`:'';lab=lab?lab.replace(/<\/b>|<\/small>/,x=>b+x):b}
   if(g.fort&&t)lab=lab.replace(TERRW[t.terr],'The fort');if(g.fog)cls+=' haze';if(g.ash||t&&vilAt(m.id)&&vilAt(m.id).burnt)cls+=' ash';if(g.fort&&t)cls='fort';const gh=ghosts(id)+ghosts('c'+m.id);
   return `<div class="hex ${st} ${camp?'home':''} ${gh?'idea':''} ${UI.open===id||UI.open==='c'+m.id?'open':''} ${T.ring===id||T.ring==='c'+m.id?'ring':''}" style="left:${x};top:${y}"><button class="hb${inner?' top':''}" data-id="${id}" aria-label="${t?TERRW[t.terr]:'Unknown jungle'}"><i class="hx ${cls}"></i>${/^<span class="lab/.test(lab)?lab:''}</button>${qnum(m.id)>=0?`<b class="qn" aria-hidden="true">${qnum(m.id)+1}</b>`:''}${/^<span class="lab/.test(lab)?'':lab}${inner?`<div class="srcs n${(inner.match(/data-r=/g)||[]).length}">${inner}</div>`:''}${t?T.at&&T.at.id==='x'+m.id?standing('x'+m.id):standing('c'+m.id):standing(id)}</div>`}
-function renderIsle(){const el=$('#isle');if(!el)return;const B=isleBox();el.className=SCENARIOS[G.scen].box==='survey'?'tight':'';el.innerHTML=`<div class="sea" style="width:calc(var(--R)*${B.w} + 8px);height:calc(var(--R)*${B.h} + 8px)">${MAP.map(hexHtml).join('')}</div>`}
-function fit(){const hd=$('.camphd'),el=$('#isle');if(hd&&!phone()){const r=hd.getBoundingClientRect(),m=$('#mid');m.style.top=Math.round(r.top+(r.height-m.offsetHeight)/2)+'px'}else $('#mid').style.top='';if(!el||!el.clientWidth)return;const ph=phone(),h=el.clientHeight-8,w=ph?el.clientWidth-8:innerWidth*.56,B=isleBox();const R=Math.floor(Math.min(h/B.h,w/B.w)*10)/10;const v=Math.max(30,R)+'px';if(document.documentElement.style.getPropertyValue('--R')!==v)document.documentElement.style.setProperty('--R',v)}
+function renderIsle(){const el=$('#isle');if(!el)return;if(SC().isle){el.className='';el.innerHTML=SC().isle();return}const B=isleBox();el.className=SCENARIOS[G.scen].box==='survey'?'tight':'';el.innerHTML=`<div class="sea" style="width:calc(var(--R)*${B.w} + 8px);height:calc(var(--R)*${B.h} + 8px)">${MAP.map(hexHtml).join('')}</div>`}
+function fit(){const el=$('#isle');if(!el||!el.clientWidth)return;const ph=phone(),h=el.clientHeight-8,w=el.clientWidth-8,B=isleBox();let R=Math.floor(Math.min(h/B.h,w/B.w)*10)/10;if(!ph)R=Math.min(R,Math.max(84,innerWidth*.041));const v=Math.max(30,R)+'px';if(document.documentElement.style.getPropertyValue('--R')!==v)document.documentElement.style.setProperty('--R',v)}
 // ---------- the story of the day ----------
 function renderStoryBar(){const el=$('#story');if(!el)return;const play=T.busy&&T.part&&T.cur!=null&&(G.phase!=='plan'||T.part!=='day'||T.at),rest0=play&&T.part!=='day',TN=rest0?{items:[{st:'ok',t:T.part==='night'?'We eat and sleep. Below stands what the night costs.':'A new day. Below stands what it brings.'}],life:0}:tonight(),it=TN.items;const shown=phone()?it.slice(0,1):it.slice(0,4),more=it.slice(shown.length).filter(x=>x.st!=='ok').length;
   const head=rest0?T.part==='night'?'Night':'Morning':play?'Today':TN.life?`Tonight, with this plan: ${TN.life} life lost${TN.more?' or more':''}`:it.some(x=>x.st!=='ok')?'Tonight, with this plan: not safe yet':'Tonight, with this plan: safe';
@@ -6676,7 +6928,7 @@ function renderStoryBar(){const el=$('#story');if(!el)return;const play=T.busy&&
   <button class="ib" data-a="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`}
 // ---------- the pawns in front of me ----------
 function renderTray(){const el=$('#tray');if(!el)return;const on=placedIds(),busy=T.busy||!planOpen(),out=busy?new Set(T.at?T.at.pw:[]):on;const all=allPawns();
-  const slot=p=>out.has(p.id)?`<span class="pw gone" data-pawn="${p.id}">${pawnSvg(p)}</span>`:mine(p)&&!busy?pawnBtn(p):`<span class="pw" data-pawn="${p.id}">${pawnSvg(p)}</span>`;
+  const slot=p=>out.has(p.id)?`<span class="pw gone" data-pawn="${p.id}">${pawnSvg(p)}</span>`:mine(p)&&!busy?pawnBtn(p,planning()&&!UI.hold&&!UI.idea&&canGo(p.id)||UI.hold===p.id&&!canGo(p.id)?'glow':''):`<span class="pw" data-pawn="${p.id}">${pawnSvg(p)}</span>`;
   const cs=G.chars.map(c=>{const C=CHARS[c.k],left=c.dead?0:C.die-c.w,ps=all.filter(p=>p.c===c.i);
     return `<div class="who ${left<=3?'weak':''}" style="--pc:${pcol(c)}"><button class="face" data-who="${c.i}" aria-label="${esc(c.nm)}: ${left} of ${C.die} life. Skills"><img src="${facePic(c.k)}" alt="" draggable="false"><span><b>${esc(c.nm)}</b><small><i class="rx" data-r="life"></i>${left}<span class="dt"><i class="rx" data-r="det"></i>${c.det}</span></small></span></button><div class="pws">${ps.map(slot).join('')}${c.out?'<small>away tonight</small>':!busy&&c.pawnMinus?'<small>1 pawn today</small>':''}</div></div>`}).join('');
   const fr=all.filter(p=>p.f===1),xs=all.filter(p=>p.x),hx=xs.map(p=>`<span class="hw">${slot(p)}<small>${esc(p.n.split(' ')[0])}</small></span>`).join('');
@@ -6715,49 +6967,52 @@ function opens(id,j){if(!planning())return '';const w=targetWhy(j.type,j.tgt,j.a
 const LESSON={1:['Aim: make fire, pile up 15 wood, stay alive until the ship comes.','Take a pawn. One alone throws dice, two are sure.'],2:['Rain comes tonight. Each cloud over our roof spoils food and wood.','Gather food or wood, or explore for more land.'],3:['A shelter ends the cold nights and costs {w}.','Or keep the wood? The signal pile needs 15 of it.'],4:['Three days done. From here you play on without tips.','Fire, 15 wood, alive until day 10.']};
 // what a day explains; a shelter that stands already is not explained again
 const lesson=()=>G.lesson===3&&hasShelter()?[has('fire')?'Our shelter stands and the fire burns.':explored().has('mountains')?'Our shelter stands. Now make fire: we have found mountains.':'Our shelter stands. Fire needs mountains: explore until we find them.','The signal pile needs 15 wood, one stage a day.']:LESSON[G.lesson];
-function guide(){const f=allPawns().filter(p=>p.c!=null&&mine(p)&&!placedIds().has(p.id)).length,n=placedIds().size;if(UI.hold)return `${pawnLabel(pawnInfo(UI.hold)||{n:'Pawn'})} in your hand. Tap a lit place${phone()?', on the island or in the camp':', or drag it there'}.`;if(netOn()&&!f)return netLine();
-  if(!n)return 'Take a pawn: the places it can go light up.';return f?`${pl(f,'castaway pawn')} still free. Everyone works every day.`:'All have a job. Look at tonight, then start the day.'}
+const freeCount=()=>allPawns().filter(p=>p.c!=null&&mine(p)&&!placedIds().has(p.id)).length;
+const tooFew=()=>!UI.hold&&!UI.idea&&!netOn()&&placedIds().size>0&&!freeCount()&&planProblems().length>0;
+function guide(){const f=freeCount(),n=placedIds().size;if(UI.hold)return `${pawnLabel(pawnInfo(UI.hold)||{n:'Pawn'})} ${canGo(UI.hold)?'in hand: tap a lit place.':'has no job now: put it back.'}`;if(UI.idea)return 'Put the pawns like this, or close the plan.';if(netOn()&&!f)return netLine();
+  if(!n)return 'Take a pawn for the first job.';if(f)return `Take the next pawn: ${f} still free.`;return planProblems().length?'Too few pawns on a job: take one back.':'All have a job: start the day.'}
+function renderNow(){const el=$('#now');if(el)el.textContent=planning()&&!T.ask?guide():''}
 function newsHtml(){if(G.round<2||placedIds().size)return '';const lw=G.log.find(l=>l.r===G.round&&/\(low morale\)/.test(l.t)),low=lw?`<p class="why">Low morale this morning: ${esc(plain(lw.t).replace(/: low morale/,''))} Tidy the camp to raise it.</p>`:'';const k=G.ev.threat[1];if(!k||G.lastEvent!==k)return low;const c=CARD[k];return low+`<p class="news"><b>This morning’s card: ${esc(c.n)}.</b> ${esc(cardTold(k).now)}</p>`}
 // the first time a piece from an extra matters, one line says what it is, once (law 2); it stays for that day
 const XNEWS=[['beach',()=>G.beach&&LAND8()!=null,'New: once a day we can search the beach.'],['trail',()=>X('trail')&&G.scen==='volcano'&&G.round<=3,'New: climb the volcano on days 1 to 3.'],
  ['marks',()=>MTOK.some(k=>['build','gather','explore'].some(a=>G.tok[a]&&G.tok[a][k])||G.map.some(m=>m.tok&&m.tok[k])),'New: a mystery mark hides a surprise on that job.'],
  ['homes',()=>X('homes')&&G.camp.shelter,'New: one more build job improves our shelter.'],['garden',()=>X('garden')&&(G.herb||G.pen),'New: our garden and pen now help us by themselves.'],
  ['spy',()=>X('spy')&&G.round>=2,'New: break a spyglass for 5 determination.'],['glass',()=>X('glass')&&G.round>=3,'New: glass, made at the beach, unlocks more tools.']];
-function xNews(){if(!G.x||G.lesson||placedIds().size)return '';let n=G.xnews&&G.xnews.r===G.round?G.xnews.k:null;
+function xNews(){if(!G.x||G.lesson||SC().atSea||placedIds().size)return '';let n=G.xnews&&G.xnews.r===G.round?G.xnews.k:null;
   if(!n){let told=[];try{told=JSON.parse(localStorage.getItem('swi_told')||'[]')}catch(e){}const f=XNEWS.find(([k,on])=>!told.includes(k)&&on());if(!f)return '';n=f[0];G.xnews={r:G.round,k:n};try{localStorage.setItem('swi_told',JSON.stringify(told.concat(n)))}catch(e){}}
   return `<p class="news">${XNEWS.find(x=>x[0]===n)[2]}</p>`}
 function sayHtml(){const d=T.say;
   if(T.ask&&G.q)return askHtml();
-  if(T.busy&&d)return `${d.pic?`<img class="sp" src="${d.pic}" alt="">`:''}<div class="sx ${d.c||''}"><h3>${esc(d.h||'')}</h3>${d.t?`<p>${esc(d.t)}</p>`:''}${d.s?`<p class="${/^It cost n/.test(d.s)?'':'s2'}">${esc(d.s)}</p>`:''}${d.s3?`<p class="s2">${esc(d.s3)}</p>`:''}${d.more&&d.more.length&&UI.more?`<ul class="chg">${d.more.map(x=>`<li class="${x.c}">${esc(plain(x.t).replace(/→/g,'to'))}</li>`).join('')}</ul>`:''}</div>${d.btn?`<div class="bt"><button class="b1" data-a="nextday">${esc(d.btn)}</button>${d.more&&d.more.length?`<button class="b2" data-a="more">${UI.more?'Less':'Every change'}</button>`:''}</div>`:T.wait?'<div class="bt"><button class="b2" data-a="tapon">Go on</button></div>':`<button class="skip" data-a="skip">Skip</button>`}`;
+  if(T.busy&&d)return `${d.pic?`<img class="sp" src="${d.pic}" alt="">`:''}<div class="sx ${d.c||''}"><h3>${esc(d.h||'')}</h3>${d.t?`<p>${esc(d.t)}</p>`:''}${d.s?`<p class="${/^It cost n/.test(d.s)?'':'s2'}">${esc(d.s)}</p>`:''}${d.s3?`<p class="s2">${esc(d.s3)}</p>`:''}</div>${d.btn?`<div class="bt"><button class="b1" data-a="nextday">${esc(d.btn)}</button>${d.more&&d.more.length?`<button class="b2" data-a="more">${UI.more?'Less':'Every change'}</button>`:''}</div>${d.more&&d.more.length&&UI.more?`<ul class="chg">${d.more.map(x=>`<li class="${x.c}">${esc(plain(x.t).replace(/→/g,'to'))}</li>`).join('')}</ul>`:''}`:T.wait?'<div class="bt"><button class="b2" data-a="tapon">Go on</button></div>':`<button class="skip" data-a="skip">Skip</button>`}`;
   if(G.over)return `<h3>${G.over.win?'Rescued':'Lost on the island'}</h3><p>${esc(plain(G.over.why))}</p><div class="bt"><button class="b1" data-a="new">New game</button></div>`;
   if(!planning())return `<h3>${allAI()?'The computer plays':'One moment'}</h3><p>${netOn()&&planOpen()?esc(netLine()):''}</p>`;
   if(UI.open){const c=placeCard(UI.open);if(c)return phone()&&!freeN()&&!UI.hold?c+startBtn():c}
-  if(phone()&&!freeN()&&!UI.hold&&!UI.idea)return `<p class="gd">${esc(guide())}</p>${startBtn()}<button class="skip" data-a="clear">Take all pawns back</button>`;
+  if(phone()&&!freeN()&&!UI.hold&&!UI.idea)return `${startBtn()}<button class="skip" data-a="clear">Take all pawns back</button>`;
   const hint=UI.hint===G.round||UI.idea,L=hint?ideas():[],id=UI.idea&&L.find(x=>x.k===UI.idea);   // plans only on request (playbook 3.13)
   if(id)return `<button class="cx" data-a="shut" aria-label="Close">✕</button><h3>${id.n}</h3><p>${esc(id.t)}</p><p class="price">${esc(id.p)}</p><div class="bt"><button class="b2" data-a="take">Put the pawns like this</button></div>`;
-  const ls=G.lesson&&LESSON[G.lesson]&&!placedIds().size&&!UI.hold?`<p class="news${G.lesson===1?' aimt':''}">${esc(lesson()[0].replace('{w}',costW(actCost({id:-1,type:'build',tgt:{k:'shelter'},alt:0,pw:[],pay:'wood'}))))}</p>`:newsHtml(),nx=ls?'':xNews(),l2=G.lesson&&LESSON[G.lesson]&&!placedIds().size&&!UI.hold?lesson()[1]:guide();
-  return `${ls}${nx}<p class="gd">${esc(l2)}</p>${UI.hold?'<p>One pawn throws three dice: does it work, does it hurt, is there a surprise? With a second pawn the job is sure.</p>':!hint?'<div class="idl"><button class="b2" data-a="hint">Hint: show three plans</button></div>':phone()||innerWidth<1700?`<div class="idl"><span>Plans:</span>${L.map(x=>`<button class="b2" data-idea="${x.k}">${x.n}</button>`).join('')}</div>`:`<div class="ids">${L.map(x=>`<button data-idea="${x.k}"><b>${x.n}</b><span>${esc(x.t)}</span><span class="price">${esc(x.p)}</span></button>`).join('')}</div>`}${placedIds().size&&!UI.hold?'<button class="skip" data-a="clear">Take all pawns back</button>':''}`}
+  const ls=G.lesson&&LESSON[G.lesson]&&!placedIds().size&&!UI.hold?`<p class="news${G.lesson===1?' aimt':''}">${esc(lesson()[0].replace('{w}',costW(actCost({id:-1,type:'build',tgt:{k:'shelter'},alt:0,pw:[],pay:'wood'}))))}</p>`:newsHtml(),nx=ls?'':xNews(),l2=G.lesson&&LESSON[G.lesson]&&!placedIds().size&&!UI.hold?`<p>${esc(lesson()[1])}</p>`:'';
+  return `${ls}${nx}${l2}${UI.hold?'<p>One pawn throws three dice: does it work, does it hurt, is there a surprise? With a second pawn the job is sure.</p>':!hint?'<div class="idl"><button class="b2" data-a="hint">Hint: show three plans</button></div>':phone()||innerWidth<1700?`<div class="idl"><span>Plans:</span>${L.map(x=>`<button class="b2" data-idea="${x.k}">${x.n}</button>`).join('')}</div>`:`<div class="ids">${L.map(x=>`<button data-idea="${x.k}"><b>${x.n}</b><span>${esc(x.t)}</span><span class="price">${esc(x.p)}</span></button>`).join('')}</div>`}${placedIds().size&&!UI.hold?'<button class="skip" data-a="clear">Take all pawns back</button>':''}`}
 // a question about places: each answer's place carries its number on the island and can be tapped there
 const qpos=o=>o.pos!=null?o.pos:((o.frames||[])[0]||{}).p!=null?o.frames[0].p:(((o.frames||[])[0]||{}).b||{}).p;
 const qnum=pos=>T.ask&&G.q?G.q.opts.findIndex(o=>qpos(o)===pos):-1;
 function placeOpt(o,i){const p=qpos(o),t=tileAt(p),has_=t?[...new Set(srcs(p).filter(x=>!x.ex).map(x=>SRCN[x.s]))].join(' and '):'';return {l:`${i+1}. ${p===G.camp.pos?'Our camp':t?TERRW[t.terr]:G.map[p].down==='lava'?'Lava':'Unknown land'}`,d:t?(has_?`Has ${has_}`:'Nothing to gather there')+(isleNote(p)&&'.'+isleNote(p)):G.map[p].down==='lava'?'Already lost':'Not explored yet.'+isleNote(p)}}
 function askHtml(){const q=G.q,safe=q.kind==='roofpal'?(()=>{try{return aiChoose(q.title,q.opts,P(q.who),q)}catch(e){return -1}})():-1;const c=q.card&&CARD[q.card];const many=G.chars.filter(c=>c.human).length>1&&q.kind!=='starve';
-  const art=q.art||(q.beast?'beast-'+q.beast:null);
-  return `${art&&artOk(art)?`<img class="sp" src="${artUrl(art)}" alt="">`:''}<div class="sx"><h3>${esc(plain(q.title))}</h3>${many&&P(q.who)&&q.kind==='dice'?`<p>${esc(P(q.who).nm)} can throw one die again.</p>`:''}</div><div class="opts">${q.opts.map((o,i)=>{if(qpos(o)!=null)o=Object.assign({},o,placeOpt(o,i));return `<button class="opt" data-ans="${i}">${o.art&&artOk(o.art)?`<img src="${artUrl(o.art)}" alt="">`:''}<span><b>${esc(q.kind==='adv'&&q.who>=0&&P(q.who)?plain(o.l).replace(/whoever does it/gi,P(q.who).nm).replace(/^Keep it (?=But later)/,'Nothing happens now. '):plain(o.l))}</b>${o.d?`<small>${esc(plain(o.d))}</small>`:''}${i===safe?'<small>The safer one.</small>':''}</span></button>`}).join('')}</div>`}
-function paintSay(){const el=$('#say');if(!el||!G)return;withState(T.ask?null:T.show,()=>{const h=sayHtml();if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h;el.scrollTop=0}});el.className=(T.ask&&G.q?'ask'+(G.q.opts.some(o=>qpos(o)!=null)?' places':''):T.busy?'play':UI.open||UI.idea?'card':'')+(T.busy&&T.say&&T.say.c?' '+T.say.c:'')+(T.busy&&T.say&&T.say.ev?' evc':'')}
+  const art=q.art||(q.beast?'beast-'+q.beast:null),xp=q.exp&&expPic(q.exp,'');
+  return `${xp||art&&artOk(art)?`<img class="sp" src="${xp||artUrl(art)}" alt="">`:''}<div class="sx"><h3>${esc(plain(q.title))}</h3>${/\?$/.test(plain(q.title))?'':`<p class="ord">${esc(q.who>=0&&P(q.who)?`Choose for the ${P(q.who).nm}.`:'Choose one for all of us.')}</p>`}${many&&P(q.who)&&q.kind==='dice'?`<p>${esc(P(q.who).nm)} can throw one die again.</p>`:''}</div><div class="opts">${q.opts.map((o,i)=>{if(qpos(o)!=null)o=Object.assign({},o,placeOpt(o,i));return `<button class="opt" data-ans="${i}">${o.art&&artOk(o.art)?`<img src="${artUrl(o.art)}" alt="">`:''}<span><b>${esc(q.kind==='adv'&&q.who>=0&&P(q.who)?plain(o.l).replace(/whoever does it/gi,P(q.who).nm).replace(/^Keep it (?=But later)/,'Nothing happens now. '):plain(o.l))}</b>${o.d?`<small>${esc(plain(o.d))}</small>`:''}${i===safe?'<small>The safer one.</small>':''}</span></button>`}).join('')}</div>`}
+function paintSay(){const el=$('#say');if(!el||!G)return;withState(T.ask?null:T.show,()=>{const h=sayHtml();if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h;el.scrollTop=0}});el.className=(T.ask&&G.q?'ask'+(G.q.opts.some(o=>qpos(o)!=null)?' places':''):T.busy?'play':UI.open||UI.idea?'card':'')+(T.busy&&T.say&&T.say.c?' '+T.say.c:'')+(T.busy&&T.say&&T.say.ev?' evc':'');renderNow()}
 const freeN=()=>planning()?allPawns().filter(p=>p.c!=null&&mine(p)&&!placedIds().has(p.id)).length:0;
 // the start button: always beside the explanation on a laptop; on the phone it comes when everyone has a job
 function startBtn(){const f=freeN(),pb=planProblems(),nb=netOn()?netGo():null;return nb||`<button class="start ${pb.length?'wait':''}" data-a="start-day"><b>Start the day</b><small>${f?pl(f,'castaway pawn')+' still free':pb.length?'one job needs a pawn more':'everyone has a job'}</small></button>`}
 function renderGo(){const el=$('#go');if(!el||phone())return;el.innerHTML=planning()?startBtn():`<div class="start wait idle"><b>Day ${G.round}</b><small>${T.night===2?'night':T.night===1?'evening':G.phase==='plan'||G.phase==='act'||T.at?'at work':'morning'}</small></div>`}
 // ---------- paint everything from the state that is shown (the live game, or the scene that plays) ----------
 function paint(){if(!G||!$('#story'))return;const f=document.activeElement,key=f&&f.dataset&&(f.dataset.id?`[data-id="${f.dataset.id}"]`:f.dataset.pawn?`[data-pawn="${f.dataset.pawn}"]`:null);
-  document.body.classList.toggle('evening',T.night===1);document.body.classList.toggle('night',T.night===2);document.body.classList.toggle('holding',!!UI.hold);document.body.classList.toggle('playing',T.busy);
-  withState(T.show,()=>toCome(()=>{renderStoryBar();renderIsle();renderCamp();renderTray();renderStores();renderGo()}));paintSay();fit();tabs();
+  document.body.dataset.pg=UI.pg||'isle';document.body.classList.toggle('evening',T.night===1);document.body.classList.toggle('night',T.night===2);document.body.classList.toggle('holding',!!UI.hold);document.body.classList.toggle('playing',T.busy);
+  withState(T.show,()=>toCome(()=>{renderStoryBar();renderIsle();renderCamp();renderTray();renderStores();renderGo()}));paintSay();renderNow();fit();tabs();
   if(key){const e=document.querySelector(key);if(e)e.focus({preventScroll:true})}}
 // ---------- phone: island and camp are two pages, one swipe apart ----------
-function pageNow(){const b=$('#board');return b&&b.scrollLeft>b.clientWidth/2?'camp':'isle'}
-function page(p){if(!phone())return;const b=$('#board');if(!b||UI.pg===p&&pageNow()===p)return;UI.pg=p;b.scrollTo({left:p==='camp'?b.clientWidth:0,behavior:ANIM?'smooth':'auto'});tabs()}
-function tabs(){const p=UI.pg||'isle';document.querySelectorAll('#tabs [data-page]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.page===p));const n=a=>G&&G.plan?G.plan.acts.filter(x=>placeArea(placeOfAct(x))===a).reduce((s,x)=>s+x.pw.length,0):0;if(G)for(const a of ['isle','camp']){const e=$(`#tabs [data-page=${a}]`);if(e)e.innerHTML=(a==='isle'?'Island':'Camp')+(n(a)?` <i>${n(a)}</i>`:'');if(e)e.classList.toggle('lt',!!UI.hold&&!!document.querySelector(a==='isle'?'#isle .lit':'#camp .lit'))}}
+function pageNow(){return UI.pg||'isle'}
+function page(p){if(!phone())return;if(UI.pg!==p)UI.pg=p;document.body.dataset.pg=p;tabs();fit()}
+function tabs(){const p=UI.pg||'isle';document.querySelectorAll('#tabs [data-page]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.page===p));const n=a=>G&&G.plan?G.plan.acts.filter(x=>placeArea(placeOfAct(x))===a).reduce((s,x)=>s+x.pw.length,0):0;if(G)for(const a of ['isle','camp']){const e=$(`#tabs [data-page=${a}]`);if(e)e.innerHTML=(a==='isle'?SC().atSea?'Sea':'Island':SC().atSea?'Ship':'Camp')+(n(a)?` <i>${n(a)}</i>`:'');if(e)e.classList.toggle('lt',!!UI.hold&&!!document.querySelector(a==='isle'?'#isle .lit':'#camp .lit'))}}
 // ---------- moves ----------
 function act(m){if(netOn()){netDo(m);return null}let r=null;switch(m.t){case 'place':r=place(m.pid,m.type,m.tgt,m.alt);break;case 'rm':unplace(m.pid);break;case 'pay':setPay(m.id,m.pay);break;case 'first':doFirst(m.id);break;case 'clear':clearPlan(G.chars.filter(c=>c.human).map(c=>c.i));for(const a of G.plan.acts.slice())for(const p of a.pw.slice())if((pawnInfo(p)||{}).c==null)unplace(p);break;
     case 'pile':r=pileAdd(1);break;case 'unpile':r=pileTake();break;case 'skill':r=useSkill(m.ci,m.k);break;case 'item':r=useItem(m.k);break;case 'kept':r=useKept(m.k);break;case 'disc':r=discUse(m.i);break;case 'moveask':G.moveAsk=m.v?1:0;break;case 'ans':answer(m.i);return null;case 'start':r=startActions();break}
@@ -6767,7 +7022,9 @@ function send(pid,id){const j=jobOf(id);if(id==='work'){UI.hold=pid;openSheet('w
   if(phone()&&freeN()<=((pawnInfo(pid)||{}).c!=null?1:0))UI.open=null;UI.hold=null;sfx('place');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}act({t:'place',pid,type:j.type,tgt:j.tgt,alt:j.alt||0})}
 function tapPlace(id){if(!G)return;if(T.ask){const m=/^[xhc](\d+)$/.exec(id),i=m?qnum(+m[1]):-1,b=i>=0&&$(`#say [data-ans="${i}"]`);if(b){b.click();return}}if(T.busy)return;if(G.scen==='hexed'&&/^h\d/.test(id)&&!G.sc.crosses.includes(+id.slice(1))&&(!UI.hold||!placeWhy(UI.hold,'build',{k:'cross',cross:+id.slice(1)})))id='c'+id.slice(1);if(UI.hold&&planning()&&!/^h\d/.test(id)){send(UI.hold,id);return}if(UI.hold&&/^h\d/.test(id)){const p=+id.slice(1),s=srcs(p).filter(s=>!placeWhy(UI.hold,'gather',{pos:p,i:s.i}));if(s.length===1){send(UI.hold,`g${p}_${s[0].i}`);return}}
   if(id==='work'){openSheet('work');return}if(id==='goal'){openSheet('goal');return}UI.hold=null;UI.idea=null;UI.open=UI.open===id?null:id;sfx('click');paint()}
-function tapPawn(pid){if(!planning())return;const p=pawnInfo(pid);if(!mine(p))return;sfx('click');if(placedIds().has(pid)){act({t:'rm',pid});if(!netOn()){UI.hold=pid;UI.open=null;paint()}return}UI.hold=UI.hold===pid?null:pid;UI.open=null;UI.idea=null;paint()}
+function tapPawn(pid){if(!planning())return;const p=pawnInfo(pid);if(!mine(p))return;sfx('click');if(placedIds().has(pid)){act({t:'rm',pid});if(!netOn()){UI.hold=pid;UI.open=null;paint()}return}UI.hold=UI.hold===pid?null:pid;UI.open=null;UI.idea=null;paint();
+  // on the phone: all places for this pawn lie on the other page, so show that page
+  const lit=a=>!!document.querySelector(`#${a} .lit`),o=pageNow()==='isle'?'camp':'isle';if(phone()&&UI.hold&&!lit(pageNow())&&lit(o))page(o)}
 function startDay(){if(!planning())return;UI.hold=null;const pb=planProblems();if(pb.length){const f=allPawns().filter(p=>p.c!=null&&mine(p)&&!placedIds().has(p.id));toast(f.length?`${pl(f.length,'pawn')} still free: ${[...new Set(f.map(pawnLabel))].join(' and ')}.`:plain(pb[0]));return}UI.open=UI.idea=null;act({t:'start'})}
 function takeIdea(){const d=ideas().find(x=>x.k===UI.idea);if(!d)return;UI.idea=null;UI.hint=0;act({t:'clear'});for(let i=0;i<(d.pile||0);i++)act({t:'pile',n:1});for(const a of d.acts){for(const pid of a.pw)if(netOn())netDo({t:'place',pid,type:a.type,tgt:a.tgt,alt:a.alt||0});else place(pid,a.type,a.tgt,a.alt)}sfx('place');refresh()}
 // the pawn follows the finger or the mouse; it can also be tapped, then the place
@@ -7087,13 +7344,17 @@ campInit();
 <script>
 // ---------- the frame around the table: title, windows, menu, settings, start of a game, taps ----------
 const $=s=>document.querySelector(s);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// the end of a won first island of the Survey Ship: the second one can go on from it
-const carry1=()=>{try{const c=JSON.parse(localStorage.getItem('swi_survey')||'null');return c&&c.chars&&c.map?c:null}catch(e){return null}};
-function carrySave(){if(G.scen==='survey1'&&G.over.win&&!UI.cmpDef&&!netOn())try{localStorage.setItem('swi_survey',JSON.stringify(carryOut()))}catch(e){}}
-const goesOn=s=>s.scen==='survey2'&&s.goOn!==false&&!!carry1();
-function goOnSet(on){const s=UI.setup,c=carry1();s.scen='survey2';s.goOn=on;if(on&&c){s.chars=c.chars.filter(x=>!x.nat).map(x=>x.k);if(s.chars.includes('missionary'))s.x.sfolk=1;if(s.chars.some(k=>k==='gamer'||k==='sailor'))s.x.folk=1}setMode(s)}
+// the end of a won island of the Survey Ship: the next one can go on from it
+const PREV={survey2:'survey1',survey3:'survey2',survey4:'survey3',survey5:'survey4'},NTH=['first','second','third','fourth','fifth'],nextOf=k=>Object.keys(PREV).find(n=>PREV[n]===k),carryKey=k=>'swi_survey'+(k==='survey2'?'':k.slice(6));
+const carry1=k=>{try{const c=JSON.parse(localStorage.getItem(carryKey(k||'survey2'))||'null');return c&&c.chars&&(k&&k!=='survey2'||c.map)?c:null}catch(e){return null}};
+function carrySave(){const n=nextOf(G.scen);
+  // the whole voyage without one lost island is worth 10 points more
+  if(G.scen in PREV||n){if(!UI.cmpDef&&!netOn())try{if(!G.over.win)localStorage.setItem('swi_survey_lost','1');else if(G.scen==='survey1')localStorage.removeItem('swi_survey_lost');else if(G.scen==='survey5'&&G.from1&&!G.bonus&&!localStorage.getItem('swi_survey_lost')){G.bonus=1;G.over.why+=` All five without a repeat: 10 points more, ${worth5()+10} in all.`}}catch(e){}}
+  if(n&&G.over.win&&!UI.cmpDef&&!netOn())try{localStorage.setItem(carryKey(n),JSON.stringify(G.scen==='survey1'?carryOut():carryNext()))}catch(e){}}
+const goesOn=s=>!!PREV[s.scen]&&s.goOn!==false&&!!carry1(s.scen);
+function goOnSet(on){const s=UI.setup,c=carry1(s.scen);s.goOn=on;if(on&&c){s.chars=c.chars.filter(x=>!x.nat).map(x=>x.k);if(s.chars.includes('missionary'))s.x.sfolk=1;if(s.chars.some(k=>k==='gamer'||k==='sailor'))s.x.folk=1}setMode(s)}
 const boxN=S=>S.box==='survey'?', Survey Ship':', Driftwood Box';
-const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2'];
+const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2','survey3','survey4','survey5'];
 // one die: an ivory cube, a drawn sign and the word for it
 const DSYM={tick:'<path d="M13 25l8 8 15-18" stroke="#2c7a36" stroke-width="6"/>',cross:'<path d="M15 15l18 18M33 15L15 33" stroke="#b3271c" stroke-width="6"/>',drop:'<path d="M24 9c-6 9-10 14-10 19a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="#b3271c"/>',ask:'<path d="M17 18c0-9 15-9 15 0 0 6-8 5-8 12M24 37v.5" stroke="#8a5200" stroke-width="5"/>',dot:'<circle cx="24" cy="24" r="4" fill="#6b5a3c"/>',
  cloud:'<path d="M14 28a6 6 0 0 1 2-11 9 9 0 0 1 17 2 5 5 0 0 1 0 9z" fill="#4c7ba3"/><path d="M17 33l-2 5M25 33l-2 5M33 33l-2 5" stroke="#4c7ba3" stroke-width="3"/>',snow:'<path d="M24 10v28M12 17l24 14M36 17L12 31" stroke="#3d7fb5" stroke-width="4"/>',paw:'<ellipse cx="24" cy="30" rx="8" ry="6.500" fill="#5a3a1c"/><circle cx="14" cy="22" r="3.500" fill="#5a3a1c"/><circle cx="21" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="28" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="35" cy="22" r="3.500" fill="#5a3a1c"/>'};
@@ -7142,7 +7403,8 @@ function openSheet(k,arg){UI.sheet=k;UI.sheetArg=arg;const s=$('#sheet');s.hidde
 function closeSheet(){const s=$('#sheet');if(s.hidden)return false;s.hidden=true;const was=UI.sheet;UI.sheet=null;if(was==='work'&&UI.hold){UI.hold=null;paint()}if(was==='music')musicPreviewStop();return true}
 function drawSheet(){const s=$('#sheet');const f=SHEETS[UI.sheet];if(!f)return;const [t,h]=f(UI.sheetArg);const b=s.querySelector('.shb'),y=b.scrollTop;s.querySelector('h2').textContent=t;s.dataset.k=UI.sheet;b.innerHTML=h;b.scrollTop=y;if(UI.sheet==='music')renderMusic()}
 function workIds(){const all=G.inv.board.concat(Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='personal'&&G.chars.some(c=>c.k===INVENTIONS[k].owner&&!c.dead)||INVENTIONS[k].kind==='home'&&G.camp.shelter&&!invWhy(k)),Object.keys(SCENARIOS[G.scen].invs).filter(k=>k!=='cross'));return [...new Set(all)].filter(k=>invWhy(k)!=='not on this island'&&!campIds().includes('b_'+k)&&(!has(k)||invReq(k).multi))}
-const invPic=k=>artOk('inv-'+k)?ART_DIR+'inv-'+k+'.webp':'media/icon-act-build.webp';
+const invPic=k=>artOk('inv-'+k)?ART_DIR+'inv-'+k+'.webp':expPic('x1-tool-'+k,'media/icon-act-build.webp');
+for(const k of ['survey3','survey4','survey5'])GOALP[k]=expPic('x1-'+k,GOALP[k]);
 const SHEETS={
   menu:()=>['Menu',`<div class="menu"><button data-a="shutsheet">Continue</button><button data-open="rules">Rules</button><button data-a="lesson">First game (tips for three days)</button><button data-open="settings">Settings</button><button data-a="new">New game</button><button data-a="leave">Leave</button></div>`],
   log:()=>['What happened so far',`<ol class="log">${G.log.filter(MEANINGFUL).slice(0,200).map(l=>`<li class="${l.c}"><b>Day ${l.r}</b> ${esc(plain(l.t))}</li>`).join('')}</ol>`],
@@ -7187,7 +7449,7 @@ function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getI
    <button class="${nf&&!saved?'b1':'b2'}" data-a="lesson">First game, with tips for three days</button>
    <button class="${!nf&&!saved?'b1':'b2'}" data-a="start">Play<small>${xWith(o.x)}</small></button>
    <button class="lnk" data-a="opts" aria-expanded="${UI.opts}">${esc(SCENARIOS[o.scen].n)}, ${pl(o.chars.length,'castaway')}, ${MODES[o.diff].n.toLowerCase()}${xName(o.x)?', with '+xName(o.x):''}. Change</button>
-   ${UI.opts?`<div class="ops"><p class="xline"><b>${xCount(o.x)?`With ${pl(xCount(o.x),'extra')}: ${esc(xName(o.x))}.`:'The base box only.'}</b> ${o.x.crew||o.x.hdog||xOn(o.x,'crew').length?'Your helpers make it easier than the rule book.':'Helpers stay off, so it is as hard as the rule book.'}</p>${seg('Extras',[['x','base','Base box only',!xCount(o.x)],['x','def','All extras',Object.keys(XPARTS).every(k=>!!o.x[k]===(XPARTS[k].b!=='crew'))&&!o.x.crew&&!o.x.hdog]])}<div class="qrow"><h3>Which island</h3><div class="isles">${SCEN_ORDER.map((k,i)=>`<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><b>${esc(SCENARIOS[k].n)}</b><small>${SCENARIOS[k].rounds} days${SCENARIOS[k].box?boxN(SCENARIOS[k]):i?', harder':', start here'}</small></button>`).join('')}</div><div class="seg"><button class="sg" data-a="surprise">Surprise me</button></div></div><p>${esc(GOAL1[o.scen])}${o.scen==='captain'&&lettersHad().length?` Letters found: ${lettersHad().length} of 8. This trip costs ${20+5*lettersHad().length} gold, and we start with 5 determination.`:''}</p>${o.scen==='survey2'&&carry1()?seg('How we begin',[['goon','1',`Go on from the first island (${carry1().pts} points)`,goesOn(o)],['goon','0','A new crew',!goesOn(o)]]):''}${goesOn(o)?'<p>The same castaways, with their wounds and half of their tools.</p>':''}${goesOn(o)?'':seg('Who is washed ashore',playable(o).map(k=>['char',k,CHARS[k].n,o.chars.includes(k)]))}${o.chars.length<3&&o.chars.includes('soldier')?'<p>The rule book says: the Soldier is of less use with one or two castaways.</p>':''}${seg('Rules',Object.keys(MODES).filter(k=>MODES[k].kind==null||o.scen==='marooned').map(k=>['diff',k,MODES[k].n,o.diff===k]))}<p>${esc(MODES[o.diff].x)}</p>${seg('The wreck on day 1',[['wreck','0','Food crates',!o.wreck],['wreck','1','Drawn at random',!!o.wreck]])}${sw('The Driftwood Box: more cards',[['all','The whole box',xOn(o.x,'').length===xOf('').length]],xs(''))}${sw('The Survey Ship: pieces for every island',[['allship','All of it',xOn(o.x,'ship').length===xOf('ship').length]],xs('ship'))}${sw('From the ship’s crew, up to 2 (easier; the book: 2 easy, 1 normal, none hard)',[],xs('crew'))}${sw('Somebody from the crew comes along (easier)',[['nocrew','Nobody',!(o.x||{}).crew]],[...Object.keys(XCREW).map(k=>[k,XCREW[k].n,(o.x||{}).crew===k,XCREW[k].x]),['hdog','Hunting dog',!!(o.x||{}).hdog,HDOGX+' The book says: only one of the dogs.']])}<button class="b1" data-a="start">Play this island</button>${onlineBlock()}</div>`:''}
+   ${UI.opts?`<div class="ops"><p class="xline"><b>${xCount(o.x)?`With ${pl(xCount(o.x),'extra')}: ${esc(xName(o.x))}.`:'The base box only.'}</b> ${o.x.crew||o.x.hdog||xOn(o.x,'crew').length?'Your helpers make it easier than the rule book.':'Helpers stay off, so it is as hard as the rule book.'}</p>${seg('Extras',[['x','base','Base box only',!xCount(o.x)],['x','def','All extras',Object.keys(XPARTS).every(k=>!!o.x[k]===(XPARTS[k].b!=='crew'))&&!o.x.crew&&!o.x.hdog]])}<div class="qrow"><h3>Which island</h3><div class="isles">${SCEN_ORDER.map((k,i)=>`<button class="${o.scen===k?'on':''}" data-scen="${k}" aria-pressed="${o.scen===k}"><img src="${GOALP[k]}" alt=""><b>${esc(SCENARIOS[k].n)}</b><small>${SCENARIOS[k].rounds} days${SCENARIOS[k].box?boxN(SCENARIOS[k]):i?', harder':', start here'}</small></button>`).join('')}</div><div class="seg"><button class="sg" data-a="surprise">Surprise me</button></div></div><p>${esc(GOAL1[o.scen])}${o.scen==='captain'&&lettersHad().length?` Letters found: ${lettersHad().length} of 8. This trip costs ${20+5*lettersHad().length} gold, and we start with 5 determination.`:''}</p>${PREV[o.scen]&&carry1(o.scen)?seg('How we begin',[['goon','1',`Go on from the ${NTH[+PREV[o.scen].slice(6)-1]} island${o.scen==='survey2'?` (${carry1().pts} points)`:''}`,goesOn(o)],['goon','0','A new crew',!goesOn(o)]]):''}${goesOn(o)?`<p>The same castaways, with their wounds and ${o.scen==='survey2'?'half of ':''}their tools.</p>`:''}${goesOn(o)?'':seg('Who is washed ashore',playable(o).map(k=>['char',k,CHARS[k].n,o.chars.includes(k)]))}${o.chars.length<3&&o.chars.includes('soldier')?'<p>The rule book says: the Soldier is of less use with one or two castaways.</p>':''}${seg('Rules',Object.keys(MODES).filter(k=>MODES[k].kind==null||o.scen==='marooned').map(k=>['diff',k,MODES[k].n,o.diff===k]))}<p>${esc(MODES[o.diff].x)}</p>${seg('The wreck on day 1',[['wreck','0','Food crates',!o.wreck],['wreck','1','Drawn at random',!!o.wreck]])}${sw('The Driftwood Box: more cards',[['all','The whole box',xOn(o.x,'').length===xOf('').length]],xs(''))}${sw('The Survey Ship: pieces for every island',[['allship','All of it',xOn(o.x,'ship').length===xOf('ship').length]],xs('ship'))}${sw('From the ship’s crew, up to 2 (easier; the book: 2 easy, 1 normal, none hard)',[],xs('crew'))}${sw('Somebody from the crew comes along (easier)',[['nocrew','Nobody',!(o.x||{}).crew]],[...Object.keys(XCREW).map(k=>[k,XCREW[k].n,(o.x||{}).crew===k,XCREW[k].x]),['hdog','Hunting dog',!!(o.x||{}).hdog,HDOGX+' The book says: only one of the dogs.']])}<button class="b1" data-a="start">Play this island</button>${onlineBlock()}</div>`:''}
    <button class="b2" data-a="story">Journey: ${esc(campLine())}</button></div>`}
 // the weather of the scenario sheet in one sentence
 function wxLine(){const tb=wxTab(),by={};for(const [d,n] of [['rain','rain'],['snow','snow'],['animals','hungry animals']]){const r=Object.keys(tb).map(Number).filter(r=>r<=lastDay()&&tb[r].includes(d)).sort((a,b)=>a-b)[0];if(r)(by[r]=by[r]||[]).push(n)}
@@ -7197,7 +7459,7 @@ function introHtml(){return `<div class="box title"><img class="tp2" src="${GOAL
 function lettersHad(){try{return JSON.parse(localStorage.getItem('swi_letters')||'[]').filter(n=>LETTERS[n])}catch(e){return []}}
 function lettersSave(){if(G.scen!=='captain'||!G.over.win||!G.sc.letter)return;try{localStorage.setItem('swi_letters',JSON.stringify(G.sc.letter===9?[]:[...new Set(G.sc.had.concat(G.sc.letter))]))}catch(e){}}
 function overHtml(){lettersSave();carrySave();const w=G.over.win,st=G.stats,lc=w?null:lossCauses(),top=lc?lc.by.filter(([k])=>k!=='?').slice(0,3):[];const tip=!w&&goalTip()||top.map(([k])=>LOSS_TIP[k]).filter(Boolean)[0];
-  return `<div class="box title"><img class="tp2 wide" src="media/end-${w?'win':'lose'}.webp" alt=""><h2>${w?'Rescued':'Lost on the island'}</h2><p class="lede">${esc(lc&&lc.dies&&lc.dies.why&&/died\.$/.test(G.over.why)?`${lc.dies.who} died: ${plain(lc.dies.why)}.`:plain(G.over.why))}</p>${w?!vpRows().length?'':`<p><b>${vpRows().reduce((n,r)=>n+r[1],0)} points.</b> ${esc(vpRows().filter(r=>r[1]).map(r=>`${r[0]} ${r[1]}`).join(', '))}.</p>`:`<p>${esc(goalWords())}</p>`}${top.length?`<p>Life lost to: ${esc(top.map(([k,n])=>`${plain(k)} ${n}`).join(', '))}.${lc.worst?` Worst day: day ${lc.worst[0]}, ${lc.worst[1]} life.`:''}</p>`:''}${tip?`<p><b>Next time:</b> ${esc(tip)}</p>`:''}<p class="dim">${pl(G.round,'day')}, ${pl(Math.max(0,st.explored-1),'new place')} found, ${pl(st.built,'tool')} made.</p>${netOn()?`<button class="b1" data-a="new">${isHost()?'New game':'Leave the room'}</button>`:`${w&&G.scen==='survey1'&&!UI.cmpDef?'<button class="b1" data-a="goon">Go on to the second island</button>':''}<button class="${w&&G.scen==='survey1'?'b2':'b1'}" data-a="${w?'new':'retry'}">${w?'New game':'Try the same island again'}</button>${w?'':'<button class="b2" data-a="new">New game</button>'}`}<button class="b2" data-a="overok">Look at the island</button></div>`}
+  return `<div class="box title"><img class="tp2 wide" src="media/end-${w?'win':'lose'}.webp" alt=""><h2>${w?'Rescued':'Lost on the island'}</h2><p class="lede">${esc(lc&&lc.dies&&lc.dies.why&&/died\.$/.test(G.over.why)?`${lc.dies.who} died: ${plain(lc.dies.why)}.`:plain(G.over.why))}</p>${w?!vpRows().length?'':`<p><b>${vpRows().reduce((n,r)=>n+r[1],0)} points.</b> ${esc(vpRows().filter(r=>r[1]).map(r=>`${r[0]} ${r[1]}`).join(', '))}.</p>`:`<p>${esc(goalWords())}</p>`}${top.length?`<p>Life lost to: ${esc(top.map(([k,n])=>`${plain(k)} ${n}`).join(', '))}.${lc.worst?` Worst day: day ${lc.worst[0]}, ${lc.worst[1]} life.`:''}</p>`:''}${tip?`<p><b>Next time:</b> ${esc(tip)}</p>`:''}<p class="dim">${pl(G.round,'day')}, ${pl(Math.max(0,st.explored-1),'new place')} found, ${pl(st.built,'tool')} made.</p>${netOn()?`<button class="b1" data-a="new">${isHost()?'New game':'Leave the room'}</button>`:`${w&&nextOf(G.scen)&&!UI.cmpDef?`<button class="b1" data-a="goon">Go on to the ${NTH[+nextOf(G.scen).slice(6)-1]} island</button>`:''}<button class="${w&&nextOf(G.scen)?'b2':'b1'}" data-a="${w?'new':'retry'}">${w?'New game':'Try the same island again'}</button>${w?'':'<button class="b2" data-a="new">New game</button>'}`}<button class="b2" data-a="overok">Look at the island</button></div>`}
 function renderModal(){const m=$('#modal');if(!m)return;let h='';
   if(NET.gone)h=goneHTML();else if(NET.on&&NET.inLobby&&UI.modal!=='start')h=lobbyHTML();else if(UI.modal==='start')h=startHtml();else if(UI.modal==='intro'&&G)h=introHtml();else if(G&&G.over&&!UI.overSeen&&!T.busy&&!storyActive())h=campOver()?'':overHtml();
   m.hidden=!h;$('#app').inert=!!h;document.body.classList.toggle('modal',!!h);document.body.classList.toggle('intro',!!h&&UI.modal==='intro');if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h;const f=m.querySelector('[autofocus]');if(f)f.focus()}}
@@ -7212,7 +7474,7 @@ function tutDeal(){G.learn=1;G.res.food=Math.max(3,G.res.food);G.res.wood=Math.m
 function kindDeal(wxFrom){const wx=JSON.stringify(wxTab()),ev=G.ev.deck.slice(),th=G.ev.threat.slice();tutDeal();G.ev.deck=ev;G.ev.threat=th;G.wxT={};if(wxFrom){const w=JSON.parse(wx);for(const r in w)if(+r>=wxFrom)G.wxT[r]=w[r]}G.wxFrom=wxFrom||0}
 function clearTable(){UI.modal=null;UI.overSeen=false;UI.hold=UI.open=UI.idea=null;UI.hint=0;UI.fx.length=0;UI.cmpDone=false;UI.pg='isle';UI.ideaMemo=null;closeSheet();dayReset()}
 function beginGame(){const s=UI.setup;clearTable();const all=s.chars.every(k=>s.ai[k]);if(!UI.cmpDef)setMode(s);const m=UI.cmpDef?null:MODES[s.diff],kind=m&&m.kind!=null;
-  UI.recBusy=1;try{newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,wreck:!UI.cmpDef&&s.wreck,letters:lettersHad(),carry:!UI.cmpDef&&goesOn(s)?carry1():null,x:UI.cmpDef?null:s.x,diff:kind?'easy':s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist,start:UI.cmpDef.start,level:UI.cmpDef.level,easy:UI.cmpDef.easy}:null,noIntro:true});if(kind)kindDeal(m.kind);if(m)G.modeK=s.diff}finally{UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);   // day 1 begins at the plan: the picture told the story, nothing has happened yet
+  UI.recBusy=1;try{newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,wreck:!UI.cmpDef&&s.wreck,letters:lettersHad(),carry:!UI.cmpDef&&goesOn(s)?carry1(s.scen):null,x:UI.cmpDef?null:s.x,diff:kind?'easy':s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist,start:UI.cmpDef.start,level:UI.cmpDef.level,easy:UI.cmpDef.easy}:null,noIntro:true});if(kind)kindDeal(m.kind);if(m)G.modeK=s.diff}finally{UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);   // day 1 begins at the plan: the picture told the story, nothing has happened yet
   UI.modal='intro';renderModal();refresh();page('isle')}
 // the first game: Marooned, Carpenter and Cook and Friday, the whole camp and island from the first second; day 1 explains the aim and the pawns, day 2 the rain, day 3 the shelter, then the tips stop
 function firstGame(){UI.cmpDef=null;clearTable();const keep=DEFSEED;DEFSEED=7;UI.recBusy=1;try{newGame({scen:'marooned',chars:['carpenter','cook'],humans:[true,true],mode:'solo',friday:true,dog:false,items:0,diff:'easy',noIntro:true,tutorial:true});G.ev.threat=[null,'crates'];G.first3=1;G.lesson=1}finally{DEFSEED=keep;UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);
@@ -7236,9 +7498,9 @@ document.addEventListener('click',e=>{if(UI.noClick&&Date.now()-UI.noClick<250){
   if(d.first){act({t:'first',id:+d.first});sfx('click');return}
   if(d.skill){const [ci,k]=d.skill.split(':');closeSheet();act({t:'skill',ci:+ci,k});return}if(d.item){closeSheet();act({t:'item',k:d.item});return}if(d.kept){closeSheet();act({t:'kept',k:d.kept});return}if(d.disc!=null){closeSheet();act({t:'disc',i:+d.disc});return}
   if(d.chapter){closeSheet();UI.modal=null;renderModal();GXC.play(d.chapter);return}
-  if(d.goon!=null){goOnSet(d.goon==='1');renderModal();return}if(d.a==='goon'){goOnSet(true);beginGame();return}
+  if(d.goon!=null){goOnSet(d.goon==='1');renderModal();return}if(d.a==='goon'){UI.setup.scen=nextOf(G.scen);goOnSet(true);beginGame();return}
   if(d.a==='surprise'){UI.setup.scen=SCEN_ORDER[Math.floor(Math.random()*SCEN_ORDER.length)];setMode(UI.setup);renderModal();return}
-  if(d.scen){UI.setup.scen=d.scen;if(d.scen==='survey2'&&UI.setup.goOn!==false&&carry1())goOnSet(true);setMode(UI.setup);renderModal();return}
+  if(d.scen){UI.setup.scen=d.scen;if(PREV[d.scen]&&UI.setup.goOn!==false&&carry1(d.scen))goOnSet(true);setMode(UI.setup);renderModal();return}
   if(d.np){const s=UI.setup,n=+d.np;s.chars=playable(s).slice(0,n);setMode(s);renderModal();return}
   if(d.char){const s=UI.setup,h=s.chars.includes(d.char);if(h&&s.chars.length<2)return;if(!h&&s.chars.length>3)return;s.chars=playable(s).filter(k=>k===d.char?!h:s.chars.includes(k));setMode(s);renderModal();return}if(d.wreck){UI.setup.wreck=d.wreck==='1';renderModal();return}if(d.x){setX(d.x);renderModal();return}
   if(d.diff){const s=UI.setup;s.diff=d.diff;setMode(s);renderModal();return}
@@ -7257,8 +7519,8 @@ document.addEventListener('click',e=>{if(UI.noClick&&Date.now()-UI.noClick<250){
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.cq!=null){UI.cq=t.value;const p=t.selectionStart;drawSheet();const i=$('#sheet [data-cq]');if(i){i.focus();i.setSelectionRange(p,p)}}});
 document.addEventListener('keydown',e=>{if(netKey(e))return;if(e.key==='Escape'){if(closeSheet())return;if(G&&(UI.hold||UI.open||UI.idea)){UI.hold=UI.open=UI.idea=null;paint()}return}
   if(/^(INPUT|SELECT|BUTTON)$/.test(e.target.tagName)||!G||UI.modal||UI.sheet)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();if(T.next)T.next();else if(T.wake)T.wake();else if(e.key==='Enter')startDay()}});
-let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{if(G){paint();const b=$('#board');if(phone())b.scrollLeft=UI.pg==='camp'?b.clientWidth:0}},120)});
-function boot(){const b=$('#board');b.addEventListener('scroll',()=>{clearTimeout(UI.st);UI.st=setTimeout(()=>{if(!phone())return;const p=pageNow();if(p!==UI.pg){UI.pg=p;tabs()}},90)},{passive:true});openStart()}
+let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{if(G)paint()},120)});
+function boot(){const b=$('#board');b.addEventListener('touchstart',e=>{UI.sw=e.target.closest('button[data-pawn]')?null:{x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});b.addEventListener('touchend',e=>{const s=UI.sw;UI.sw=null;if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))page(dx<0?'camp':'isle')},{passive:true});openStart()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 
 </script>
@@ -7582,6 +7844,37 @@ const PAGES=[
   ['line','<b>Search for animals</b> on land with animal signs: one more card for the hunt, once on each land.'],
   ['line','Rain every day, animals from day 3, a storm every night from day 6. Book cards: everybody loses 1 determination. There is a morning card on day 1 too.'],
   ['line','After a won first island you can go on with the same castaways. The storm takes half of your tools, and more points give a better start.']]),
+ scen('survey3','The Open Sea',[
+  ['example',goal('survey3'),'Survey Ship, third part. 12 days at sea. The goal is ours.'],
+  ['line','Every night the ship sails <b>1 place</b>, the way it looks. Turning it is an explore job. Take <b>5 soundings</b> at shoals (only the Naturalist can), then reach the harbour.'],
+  ['line','Every day two dice break <b>two parts</b> of the ship, from I to V. One more after V, and the ship is lost.'],
+  ['table',[['At damage V',''],['Mast','no sailing'],['Cabin','morale -2, once'],['Cannons','no hunting'],['Rudder','no turning'],['Main hold','1 barrel lost each morning'],['Fore hold','1 chest set lost each morning']]]]),
+ scen('survey3b','Life on board',[
+  ['line','<b>Repair</b>: a build job, one step better. From IV it costs 1 wood, from V 2 wood. A part repaired before: a good throw must be thrown again.'],
+  ['line','<b>What we meet</b> happens in the morning. Bad things can be stopped by one of us for 2 determination, or cleared away the day before.'],
+  ['line','<b>Fights</b>: three dice, our weapon stops that many wounds, then it loses 1.'],
+  ['line','<b>Sea tools</b> work once, then hang loose and do harm every morning until a pawn stows them.'],
+  ['line','1 food comes in each morning. Nothing spoils. Of a morning card only the sign counts.']]),
+ scen('survey4','The Neighbours',[
+  ['example',goal('survey4'),'Survey Ship, fourth island. 10 days. The goal is ours.'],
+  ['line','On the evening of day 10 we need <b>3 culture points for each tribe</b> and 1 secret. Two tribes live here, three or four with as many castaways.'],
+  ['table',[['Mood','At night, on our land or next to it'],['0 to 1','palisade -1, everybody loses 1 determination'],['2 to 3','everybody loses 1 determination'],['4 to 6','nothing'],['7 to 8','1 culture point'],['9 to 10','1 culture point and the secret']]]]),
+ scen('survey4b','Friends and gifts',[
+  ['line','Every morning each tribe moves one land on. Over the edge it comes back at the other side.'],
+  ['line','<b>Invite</b>: 1 pawn, and we own what they want. They come to our land, mood +1. <b>Ask for a secret</b> from mood 7 on: an explore job.'],
+  ['line','<b>At night</b> we may give each tribe near us 1 of what it wants: mood +1. Finds can be traded for tools, up to 3.'],
+  ['line','<b>Talk It Over</b> (skill of the Naturalist): all of us pay determination, 2 ideas are drawn, 1 stays.'],
+  ['line','Book cards: every mood -1. The animal die makes the nearest tribe angry.']]),
+ scen('survey5','The Fever',[
+  ['example',goal('survey5'),'Survey Ship, fifth island. 8 days. The goal is ours.'],
+  ['line','On the evening of day 8 the collection must be worth <b>12 points</b>. Only the Naturalist can care for it.'],
+  ['table',[['Job','Cost','Points'],['Feed a plant','1 food','2, then 5'],['Heal an animal','1 herb','2, then 5'],['Mend a chest set','1 wood','4'],['Fossils','a throw','hills 2, mountains 1']]],
+  ['line','From day 4 a plant nobody has fed dies every evening, from day 5 an animal too.']]),
+ scen('survey5b','Fever, herbs and the beach',[
+  ['line','Every evening a die: 1 pawn less, morale -1, all lose 1 life, a rain cloud, 1 food lost, or an old disease. <b>1 herb</b> stops it. Herbs grow on plains.'],
+  ['line','<b>Diseases</b> lie among the morning cards. They hit the first castaway at once, then another card comes.'],
+  ['line','<b>Beach cards</b>: 1 pawn turns 2 of 9. A pair is ours: wood, food, herbs or determination. One is a crab.'],
+  ['line','We start sick: 4 life lost, morale below 0. We have Knife, Rope, Pot and a few helpers for one job each.']]),
  {id:'mystery',title:'Mystery cards',blocks:[
   ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
   ['step','Turn cards until one counts. A trap or creature strikes at once.'],
@@ -7673,7 +7966,7 @@ GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>PAGES.map(p=>Object.assig
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '3a2af1993e8e9d97780458d0498f243e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '7565299fb391f0db1662bbe88c6aa7f0', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

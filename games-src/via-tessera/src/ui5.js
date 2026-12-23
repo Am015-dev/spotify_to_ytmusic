@@ -77,7 +77,7 @@ document.addEventListener('pointerover', function (e) {
   t.innerHTML = '<b>' + esc(c.n) + '</b><span>' + esc(cardWhat(c)) + '</span><span>' + icon(gd.icon) + ' ' + esc(gd.n) + ': ' + esc(gd.rule) + '</span><i>Right-click for details</i>';
   var r = b.getBoundingClientRect(); t.classList.add('on');
   var w = t.offsetWidth, h = t.offsetHeight, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 10;
-  ['#prompt', '#banner.on'].forEach(function (q) { var e = document.querySelector(q), o = e && e.getBoundingClientRect(); if (o && o.width && x < o.right && x + w > o.left && y < o.bottom && y + h > o.top) y = o.top - h - 8; });   // never over the instruction or the rival's sentence
+  ['.prow', '#banner.on'].forEach(function (q) { var e = document.querySelector(q), o = e && e.getBoundingClientRect(); if (o && o.width && x < o.right && x + w > o.left && y < o.bottom && y + h > o.top) y = o.top - h - 8; });   // never over the instruction or the rival's sentence
   if (y < 8) y = Math.min(innerHeight - h - 8, r.bottom + 10);
   t.style.left = x + 'px'; t.style.top = y + 'px';
 });

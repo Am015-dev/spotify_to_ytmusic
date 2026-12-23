@@ -18,7 +18,7 @@ function renderForum() {
 }
 function openForum() {
   var pi = humanSeat(), p = G.pl[pi], ms = usable(pi), can = function (id) { return ms.some(function (m) { return m.id === id; }); };
-  drawer('Forum', '<h3 class="ph">Your tiles</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
+  drawer('Forum', '<h3 class="ph">Your tiles' + (ms.some(function (m) { return m.t === 'tile'; }) ? ': tap Use' : '') + '</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
     (G.forum.closed ? '' : '<h3 class="ph">Open for the next Herald</h3><div class="fts">' + G.forum.open.map(function (id, i) { return '<div class="fo">' + tileHTML(id) + '<span class="small">' + D.FORUM_NEED[i] + '+ cards back</span></div>'; }).join('') + '</div>') + (canSalt(pi) ? '<button type="button" class="btn alt" id="fsalt">Turn 1 salt into a good</button>' : ''));
   $('#drawer').querySelectorAll('[data-use]').forEach(function (b) { b.onclick = function () { $('#drawer').hidden = true; startTile(b.getAttribute('data-use')); }; });
   $('#drawer').querySelectorAll('[data-ft]').forEach(function (b) { b.onclick = function () { banner(D.TILES[b.getAttribute('data-ft')].n + ': ' + D.tileText(b.getAttribute('data-ft'), !!G.salt), b); }; });
@@ -45,8 +45,7 @@ function forumPrompt(pi, me) {
 function aucPrompt(pi, me) {
   var a = G.auc, free = a.k == null, last = a.tiles.length === 2;
   if (free) { say(me + (last ? 'Take one of the last two tiles' : 'Pick a tile and open the bidding')); acts([{ t: 'Choose', glow: true, f: openAuc }]); if (!UI.sheet) openAuc(); return; }
-  closeSheet(); var id = a.tiles[a.k]; say(me + D.TILES[id].n + ': ' + G.pl[a.by].name + ' bids ' + a.high);
-  $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(D.tileText(id, !!G.salt)) + '</small>');
+  closeSheet(); var id = a.tiles[a.k]; say(me + 'Bid for ' + D.TILES[id].n + ', or pass', false, G.pl[a.by].name + ' bids ' + a.high + '. ' + D.tileText(id, !!G.salt));
   acts([{ t: 'Bid ' + (a.high + 1), glow: true, f: function () { move({ t: 'bid', b: a.high + 1 }); } }, { t: 'Bid ' + (a.high + 2), alt: true, f: function () { move({ t: 'bid', b: a.high + 2 }); } }, { t: 'Pass', alt: true, f: function () { move({ t: 'pass' }); } }]);
 }
 function openAuc() {
@@ -84,5 +83,5 @@ function startTile(id) {
   var pi = VT.sideToAct(G), p = G.pl[pi], ms = usable(pi).filter(function (m) { return m.id === id; }), n = D.TILES[id].n; if (!ms.length) return;
   if (id === 'caravan') { pickGoods('Swap which 2 goods?', 2, p.goods, function (a) { if (G.salt) move({ t: 'tile', id: id, gs: a }); else pickGoods('Take which 2 goods?', 2, null, function (b) { move({ t: 'tile', id: id, gs: a, to: b }); }); }); return; }
   if (id === 'taster') { pickGoods('Swap which good?', 1, p.goods, function (a) { if (G.salt) move({ t: 'tile', id: id, g: a[0] }); else pickGoods('Take which good?', 1, null, function (b) { move({ t: 'tile', id: id, g: a[0], to: b[0] }); }); }); return; }
-  if (ms.length === 1) move(ms[0]); else chooseMove(n, ms);
+  if (ms.length === 1) move(ms[0]); else chooseMove(n + ': pick one', ms);
 }

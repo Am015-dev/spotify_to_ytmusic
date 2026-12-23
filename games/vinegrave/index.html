@@ -1028,7 +1028,7 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 .site.shut .pic{filter:grayscale(.8) brightness(.8)}.site.shut .plate .rew,.site.shut .cost{display:none}.shutm{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:3;background:#4b3b52;color:#fff;border-radius:8px;font-size:14px;font-weight:700;padding:1px 7px;white-space:nowrap}
 .trk{position:absolute;right:-12%;top:34%;width:52%;z-index:4;filter:drop-shadow(0 3px 2px rgba(50,30,10,.45))}.trk .pi{display:block;width:100%}
 .wl.tk .sg{width:34px;height:34px}.wl.tk .gb{display:flex;align-items:center;gap:2px}
-.tale{width:min(620px,100%)!important}.tale p{margin:8px 0}.tale .tbtns.row{margin-top:12px}#stagec .tale .tpic.s5h{display:flex;justify-content:center;align-items:flex-end;gap:14px;position:relative;height:120px!important}#stagec .tale .s5h .pi{height:112px!important;max-height:112px!important;width:auto;max-width:100%;min-width:0}#stagec .tale .s5h>*{flex:0 1 auto;min-width:0}.tale .s5h .hwv{position:absolute;left:0;right:0;bottom:0;height:38px}#stagec .tale .s5h .hwv .pi{width:100%;height:38px!important;max-height:none!important}
+.tale{width:min(620px,100%)!important}.tale p{margin:8px 0}.tale .tbtns.row{margin-top:12px}#stagec .tale .tpic.s5h{display:flex;justify-content:center;align-items:flex-end;gap:14px;position:relative;height:120px!important;max-height:none!important}#stagec .tale .s5h .pi{height:112px!important;max-height:112px!important;width:auto;max-width:100%;min-width:0}#stagec .tale .s5h>*{flex:0 1 auto;min-width:0}.tale .s5h .hwv{position:absolute;left:0;right:0;bottom:0;height:38px}#stagec .tale .s5h .hwv .pi{width:100%;height:38px!important;max-height:none!important}
 .s5g{background:var(--cream);border-radius:12px;padding:8px 12px}.s5r{margin:8px 0;padding-left:20px;display:grid;gap:7px;text-align:left}
 .s5c{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.s5c .btn{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;text-align:left;min-height:58px;margin:0;padding:5px 9px}.s5c .btn.now{box-shadow:0 0 0 3px var(--gold)}.s5c small{display:block;font-size:14px!important;font-weight:500}.s5n{display:grid;place-items:center;height:42px;border-radius:50%;background:#7d9a6b;color:#fff;border:2px solid #4b3626;font-weight:800}
 .s5l{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}.s5l .btn{padding:3px;min-height:0;margin:0}.s5l .btn.on{box-shadow:0 0 0 3px var(--gold);background:#fff4cf}.s5l .pi{width:100%;height:62px}.s5w{min-height:3.6em}
@@ -1056,6 +1056,14 @@ html:root body .gx-app .gx-dock{background:radial-gradient(ellipse at 50% 0,rgba
 @media (max-width:759px),(max-height:500px){.tsets{bottom:12px}.tsets .btn[data-a=boxes]:not(.b2end *),.tsets .btn[data-a=tset]{flex:none}}
 .b2end{display:grid;grid-template-columns:1fr 1fr;gap:8px}.b2end .btn{margin:0}
 @media (max-width:759px){.leads>.btn.go{position:sticky;bottom:6px;z-index:2}.leads{padding-bottom:6px}}
+/* the lost scholar */
+.rowm{position:absolute;left:-4%;right:0;height:0;z-index:2;pointer-events:none}.rowm i{position:absolute;left:0;right:0;top:-3px;border-top:6px dashed rgba(75,59,82,.75)}@media (min-width:760px){.rowm{right:9%}}.rowm.on::before{content:'';position:absolute;left:0;top:-8px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #4b3626}
+.cnt.w5{display:flex;align-items:center;gap:2px;width:auto;border-radius:12px;padding:0 6px}.cnt.w5 .ic{width:20px;height:20px}
+.s1m{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.s1m .btn{margin:0;min-height:58px;padding:4px;display:grid;justify-items:center;align-content:center}.s1m .btn b{font-size:16px}
+.s1g{list-style:none;margin:6px 0;padding:0;display:grid;gap:3px;text-align:left}.s1g li{padding:3px 10px;border-radius:8px;background:var(--cream)}.s1g li.on{background:#dcebc9;font-weight:700}
+.seg.s1n{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.seg.s1n .chipb{min-width:0;min-height:44px;padding:2px}@media (max-width:759px){.seg.s1n{grid-template-columns:repeat(6,1fr)}.s1m{grid-template-columns:repeat(2,1fr)}}
+.s5p .qp .pi{width:44px;height:44px}
+#rs .s1g{grid-template-columns:1fr 1fr;line-height:1.15}#rs .s1g li{padding:3px 8px}
 
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
@@ -5042,13 +5050,208 @@ window.VG_MUSIC=[];
 
 </script>
 <script>
+/* Box x1, "The lost scholar": the free story of four chapters for one player, with the pieces of the base box only. Rules read from the public rule sheet (23 Dec 2026); names, words and the story cards are ours. See STORY1-RULES.md.
+   Chapters 11 to 14 of V.SAGA: newGame({story: {ch, n, add, item, art, help}}), n = 0 to 10 how strong the crew is. State in G.z.st like the second story (tale.js), only ever replaced.
+   make() wraps the hooks of tale.js: a chapter above 10 uses the new ones, or the old one where it already fits. fresh1 / options1 / alone1 / close1 / choose1 = the story between the chapters. */
+(function (root) {
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./tale.js') : root.VD, S5 = V.SAGA, g = V.kit.g, make0 = S5.make, HERON = 'bone-heron';
+  var COINS = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1], SIXES = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], WATER = [0, 1, 2, 5, 7, 7], TOOLS = ['rope', 'hatchet', 'canteen', 'lantern', 'ropebridge', 'sling'], HOARD = { 3: 'world-seed', 4: 'vine-crown', 5: 'rain-drum' };
+  // the story cards (ours: the printed ones are not public): two choices each; the ones for the temple are one gift instead of the arrival tile
+  var D = { d: 1 }, X = { x: 1 }, F = { fear: 1 }, c = function (name, say, a, b) { return { name: name, say: say, a: a, b: b }; };
+  var CARDS = {
+    11: [c('Lost Lunch Box', 'A tin box with coins in it, and a compass that still points north.', [g(2)], [g(0, 2)]), c('Wet Map', 'The map is soaked. You can save a stone rubbing or read the back.', [g(0, 0, 1)], [D]), c('Rag Doll', 'Somebody\'s doll sits on a stump. It makes the night less dark.', [X], [g(1)]), c('Broken Spear', 'An old spear lies across the path, and under it a flat stone.', [g(0, 0, 0, 1)], [g(0, 0, 1)]),
+      c('Name in a Tree', '"Lund was here", cut into the bark, with an arrow below it.', [g(0, 1), D], [g(2)]), c('Warm Ashes', 'The camp fire is a week old. Beside it lie notes on two tablets.', [g(0, 0, 2)], [X]), c('Red Pebble', 'It glows. Something in the leaves would like to have it back.', [g(0, 0, 0, 0, 1), F], [g(2)]), c('Bird Bones', 'A ring of small bones. The cook turns round, you look closer.', [D, D], [g(0, 2)])],
+    12: { 2: [c('Forgotten Rucksack', 'Hardly used. Why would anybody leave this behind?', [g(2)], [g(0, 1), D]), c('Bandage Tin', 'Half the bandages are gone. Somebody was hurt here.', [X], [g(0, 0, 1)])], 6: [c('Cut Rope', 'The rope over the gap was cut, and not by a beast.', [g(0, 0, 0, 1)], [D, D]), c('Snake Relief', 'The wall shows a snake that eats its own tail.', [g(0, 0, 2)], [X])], 8: [c('The Gate Stands Open', 'Fresh scratches on the lock. Lund went in here.', [g(1, 0, 0, 0, 1)]), c('A Lamp Still Warm', 'You are close. Behind the gate a stair goes down.', [g(0, 0, 1, 1)])] },
+    13: [c('Lund\'s Chalk Marks', 'White arrows on the wall. Somebody counted his steps.', [X], [g(2)]), c('Bat Ceiling', 'Thousands of eyes. If you whisper, they let you pass.', [g(0, 2)], [g(0, 0, 1)]), c('The Last Door', 'It smells of rain. Behind this door is the sky.', [g(0, 0, 0, 1)], [X, X])],
+    14: { 2: [c('Tide Clock', 'A stone bowl fills drop by drop. It is a clock.', [g(2)], [g(0, 1), D]), c('Dry Shelf', 'High on a shelf lie things that never got wet.', [X], [g(0, 0, 1)])], 6: [c('Air Pocket', 'You breathe, laugh, and read the wall by lamp light.', [g(0, 0, 0, 1)], [D, D]), c('Stone Fish', 'The fish opens its mouth when you pull its fin.', [g(0, 0, 2)], [X])], 8: [c('Priest\'s Robe Room', 'Hooks for three things: a crown, a drum, a seed.', [g(1, 0, 0, 0, 1)]), c('The Dry Hall', 'Water ends at the last step, as if it were polite.', [g(0, 0, 1, 1)])] }
+  };
+  var CH = {
+    11: { side: 1, title: 'The Heron\'s Diary', goal: 'Reach the Bone Heron with your magnifier and beat it.', intro: 'Professor Lund sailed here a year ago and never came back. Behind the beach lies his plane. A huge stone heron flies off with a book in its beak.',
+      rules: ['Each ruin near the shore holds a story marker. Find the ruin: pick 1 of 2 places, read a story card, then put the marker beside a step of the climb.', 'Your markers may only enter steps that have a story marker. Step 6 has one from the start, the temple needs one too.', 'The Bone Heron sits on the right stone of step 6. Beat it there with 3 tablets, no other way. Nobody passes before.', 'The deep ruins stay closed and there are no idols.', 'Pay 5 coins at any time for the plane at the wreck: it comes into your hand and the camp is free again.'],
+      win: 'The heron looks at the three tablets for a long time. Then it steps aside. The book is Lund\'s diary: "We follow the small camps on the far shore."', loss: 'The heron still sits on its book. Tomorrow you try again.' },
+    12: { side: 2, title: 'The Survivor', goal: 'Be in the temple before the crew, take its last 11 tile, own 2 idols.', intro: 'Lund\'s people left good tools behind, camp after camp. Nobody does that without a reason. Colette Marsh, once your best student, walks the same trail.',
+      rules: ['Each ruin near the shore shows an item. Whoever finds the place takes it. Yours goes under your deck.', 'The deep ruins open for you when your magnifier reaches step 4.', 'As a main action a guardian you beat may leave the game: one step of the climb is free, for either marker.', 'A story card waits on steps 2 and 6 and in the temple. The one in the temple may replace your arrival tile.', 'Marsh already holds one tile worth 11. Only one is left.'],
+      win: 'You found one of Lund\'s people alive, and you stand in the temple first. On the floor somebody has opened a door. It leads down.', loss: 'The temple was not yours today. The trail is still there.' },
+    13: { side: 1, title: 'The Tunnel of Terror', goal: 'Clear all three tunnels and take a temple tile worth 11.', intro: 'Tunnels run under the island in every direction. Your tracker does not want to go in. "Beasts," she says. "Not one. Many."',
+      rules: ['The left column is one long tunnel: three places with 1, 2 and 3 sleeping guardians. Each place opens when the one below is empty.', 'Your first dig wakes everybody there. Beat them one by one, in any order.', 'At night you take a Dread card for each guardian where you stand.', 'The 6 tunnel guardians are worth no points, but their gifts work.', 'An empty place brings a story card. You start with one more helper.'],
+      win: 'Light at last. In a hall of old writing sits Professor Lund, thin, hurt and happy. "One of my friends is still in the water temple," he says.', loss: 'You come out where you went in. The tunnel can wait one more day.' },
+    14: { side: 2, title: 'The Temple of Tides', goal: 'Reach step 4 and the temple ahead of the water, and take its three artifacts.', intro: 'The water temple is dry for a few hours only. Lund gives you his notes, an idol and an artifact. "Do not stop on the stairs," he says.',
+      rules: ['Water rises after each round, to steps 1, 2, 5 and 7. A magnifier under water loses at once. The notebook takes a Dread card for each step it needs to get above the water. The temple stays dry.', 'After round 1 the sea takes three camps, after round 2 all of them. The wreck then serves as a camp.', 'In the temple three artifacts lie under small tiles worth 2. Take the last tile of a pile and its artifact is used at once. Then every temple tile can be bought.', 'Give back a tile worth 2 for 1 compass, as a free action.', 'Your notebook starts on step 3 and may enter the temple. When you find a place, pick 1 of 2.'],
+      win: 'With crown, drum and seed you walk out, and the guardians sit down in the grass. Lund\'s friend is with you. Marsh too: she has some explaining to do.', loss: 'The water was faster. Lund only nods: "It took me four tries."' }
+  };
+  // ---- the tasks: they need not be done to win, they bring points and a better present for the next chapter
+  var all = function (p) { return p.deck.concat(p.hand, p.play); }, dreads = function (p) { return all(p).filter(function (id) { return id === 'dread'; }).length; }, six = function (p) { return p.temple.filter(function (v) { return v === 6; }).length; };
+  var TASK = {
+    11: [{ vp: 4, say: 'Notebook on step 6', n: function (G, S, p) { return +(p.note >= 6); } }, { vp: 3, say: 'The same, and Dusty Journal still yours', n: function (G, S, p) { return +(p.note >= 6 && all(p).indexOf('journal') >= 0); } }, { vp: 5, say: 'Magnifier in the temple', n: function (G, S, p) { return +(p.glass === 8); } }],
+    12: [{ vp: 4, say: 'Two unused idols at the end', n: function (G, S, p) { return p.idols.filter(function (d) { return !d.used; }).length; }, of: 2 }, { vp: 3, say: 'No Dread card at the end', n: function (G, S, p) { return +!dreads(p); } }],
+    13: [{ vp: 2, say: 'A temple tile worth 6', n: function (G, S, p) { return six(p); } }, { vp: 5, say: 'A second tile worth 6', n: function (G, S, p) { return six(p); }, of: 2 }, { vp: 4, say: 'At most one Dread card at the end', n: function (G, S, p) { return +(dreads(p) < 2); } }],
+    14: [{ vp: 3, say: 'Notebook in the temple', n: function (G, S, p) { return +(p.note === 8); } }, { vp: 4, say: 'Beat 4 guardians', n: function (G, S, p) { return p.guards.length; }, of: 4 }, { vp: 3, say: 'At most three Dread cards at the end', n: function (G, S, p) { return +(dreads(p) < 4); } }]
+  };
+  for (var k in CH) { CH[k].rounds = 5; CH[k].k1 = 1; S5.CH[k] = CH[k]; TASK[k].forEach(function (t) { t.of = t.of || 1; }); S5.TASK[k] = TASK[k]; }
+  var done = function (G) { var S = G.z.st, p = G.p[0]; return TASK[S.ch].map(function (t, i) { return i; }).filter(function (i) { return TASK[S.ch][i].n(G, S, p) >= TASK[S.ch][i].of; }); };
+
+  // ============================================================ the hooks of the engine
+  S5.make = function (E) {
+    var B = make0(E), card = E.card, log = E.log, nm = E.nm, on = B.on, put = B.put, N = {}, ours = function (G) { var S = on(G); return !!S && S.ch > 10; };
+    var rec = function (G, k, i, v) { var q = Object.assign({}, on(G)[k]), o = {}; if (v === undefined) delete q[i]; else q[i] = v; o[k] = q; return put(G, o); };
+    var pull = function (L, id) { var i = L.indexOf(id); if (i >= 0) L.splice(i, 1); return i >= 0; }, away = function (G, id) { if (!pull(G.items, id) && !pull(G.arts, id)) { var r = G.row.indexOf(id); if (r >= 0) G.row[r] = null; } };
+    var left = function (G, S, i) { return B.left(G, S, i); }, tun = function (G, S) { return S.tun.reduce(function (n, i) { return n + left(G, S, i); }, 0); }, TOP = function (G) { return V.bd(G).TOP; };
+    // a random idol for the crew: a new face 3 points, one it has already 2
+    function crewIdol(G) { var S = on(G), R = G.rival, L = S.pool.slice(), id = L.pop(); if (!id) return 0; put(G, { pool: L }); var f = V.opText(V.IDOL[id].gift), dup = R.idols.indexOf(f) >= 0; R.vp += dup ? 2 : 3; if (!dup) R.idols.push(f); return dup ? 2 : 3; }
+    N.options = function (o) { var n = Math.max(0, Math.min(10, o.story.n || 0)); return Object.assign({}, o, { np: 1, solo: true, side: CH[o.story.ch].side, rounds: 5, track: 0, rivalLevel: Math.min(5, n), fierce: Math.max(0, n - 5), goals: 0, first: 0, rivalName: 'Marsh', leaders: null, x4: false, x5: false, x7: false, lead5: false, lead4: false, red: false }); };
+    N.mix = function () { };
+    N.starts = function () { return true; };   // the crew starts every round and takes a helper on step 4, as in a normal game
+    N.setup = function (G, o) {
+      var S = o.story, ch = S.ch, p = G.p[0], L1 = G.sites.slice(5, 13), L2 = G.sites.slice(13), n = Math.max(0, Math.min(10, S.n || 0)), st = { ch: ch, n: n, alone: !!S.alone, enc: {}, got: [], sg: '', took: [] }, free = function (L) { var out = []; L.forEach(function (x) { if (x.idol) out.push(x.idol); if (x.idol2) out.push(x.idol2); x.idol = x.idol2 = null; }); return out; };
+      p.res = { coin: COINS[n] + (S.add || 0), compass: 1, tablet: 0, arrow: 0, jewel: 0 }; var under = function (id) { if (!id) return; away(G, id); p.deck.push(id); };
+      if (ch === 11) {
+        ['twin-idols', 'brush', 'seaplane', 'journal'].forEach(function (id) { away(G, id); }); st.pool = E.shuf(G, free(G.sites)); L2.forEach(function (x) { x.shut = 1; }); st.box = {}; L1.forEach(function (x, i) { st.box[5 + i] = 1; });
+        var ci = G.sites.findIndex(function (x) { return x.lvl === 0 && V.SITE[x.tile].rew.compass; }); st.wreck = { i: ci, id: G.sites[ci].tile }; pull(G.s1, 'hollow-tree'); G.sites[ci].tile = 'hollow-tree';
+        pull(G.guards, HERON); st.bars = [{ id: HERON, r: 6, n: 1, calm: 1 }]; st.rows = { 6: 1 }; delete G.tiles['6.1']; st.deck = E.shuf(G, CARDS[11].map(function (x, i) { return i; }));
+      }
+      if (ch === 12) {
+        under(S.item || 'journal'); var three = E.shuf(G, G.items.filter(function (id) { return card(id).cost === 3; })).slice(0, 8); st.card = {}; three.forEach(function (id, i) { pull(G.items, id); st.card[5 + i] = id; }); st.pool = E.shuf(G, free(L1)); L2.forEach(function (x) { x.shut = 1; }); G.temple[0] = 1; G.rival.vp += 11; st.camp = G.rescue.slice();
+      }
+      if (ch === 13) {
+        away(G, 'vine-crown'); under(S.item || E.shuf(G, TOOLS.slice())[0]); ['snake-ford', 'echo-pit'].forEach(function (id) { pull(G.s1, id); }); pull(G.s2, 'thorn-palace'); st.tun = [5, 9, 13]; st.hid = {}; st.more = {}; st.box = { 5: 1, 9: 1, 13: 1 }; st.deck = E.shuf(G, [0, 1, 2]);
+        st.tun.forEach(function (i, k) { var x = G.sites[i]; free([x]); x.tile = ['snake-ford', 'echo-pit', 'thorn-palace'][k]; if (k) x.shut = 1; st.hid[i] = G.guards.splice(-(k + 1)); });
+      }
+      if (ch === 14) {
+        ['star-chart', 'world-seed', 'vine-crown', 'rain-drum'].forEach(function (id) { away(G, id); }); under(S.art || 'twin-idols'); p.note = 3; p.ns = 0; G.temple = [0, 0, 0, 2, 3, 2]; st.hoard = Object.assign({}, HOARD); st.tide = 0; G.rival.vp += 6 * SIXES[n];
+        var bi = G.sites.findIndex(function (x) { return x.lvl === 1 && x.cost.join() === 'boot,boot'; }), w = G.sites[bi]; st.pool = free([w]); pull(G.s1, 'hollow-tree'); w.tile = 'hollow-tree'; w.shut = 1; w.both = 1; st.hull = bi; p.idols.push({ id: st.pool.pop(), used: false });
+      }
+      if (ch === 12 || ch === 14) { st.deck = {}; [2, 6, 8].forEach(function (r) { st.deck[r] = Math.floor(E.rng(G) * 2); }); }
+      if (ch > 12) { var help = S.help, H = G.helpers; if (help) H.forEach(function (L) { pull(L, help); }), pull(G.rescue, help); else { var full = H.filter(function (L) { return L.length; }); help = full[Math.floor(E.rng(G) * full.length)].pop(); } p.helpers.push({ id: help, gold: false, used: false }); E.setz(p, { more: 1 }); }   // the first helper needs no place
+      E.setz(G, { st: st }); E.refillRow(G);
+    };
+    N.begin = function (G) { E.rivalTurn(G); };
+    N.tiles = function (G) { var L = V.RIVAL.map(function (x) { return x.id; }); if (on(G).ch === 11) pull(L, 'rv-compass'); return E.shuf(G, L); };
+    // ---- the crew
+    N.scout = function (G, R, lv) {   // what its Discover tile does: a sentence, or the level of the place it looks for
+      var S = on(G); if (S.ch === 11) { var v = [crewIdol(G)]; if (lv === 2) v.push(crewIdol(G)); return 'finds ' + (v.length > 1 ? 'two idols' : 'an idol') + ' (+' + v.reduce(function (a, b) { return a + b; }, 0) + ')'; }
+      return S.ch === 13 && lv === 2 && !G.sites.some(function (x) { return x.lvl === 2 && !x.tile; }) ? 1 : lv;
+    };
+    N.found = function (G, x, i) { var S = on(G); if (S.card && S.card[i]) { var id = S.card[i]; G.rival.vp += card(id).vp; rec(G, 'card', i); N.crewTook(G, id); crewIdol(G); } if (S.ch === 12) x.shut = undefined; };
+    N.crewTook = function (G, id) { put(G, { took: on(G).took.concat(id) }); };
+    N.idle = function (G) { if (on(G).ch !== 14) return ''; G.rival.vp++; return ' (+1)'; };   // nowhere to go: a coin, worth 1 at the end
+    N.six = function (G) { return on(G).ch === 14; };   // its temple tiles come from the box
+    // ---- my side
+    N.limit = function (G, r) { var S = on(G); return S.ch === 11 && (!S.rows[r] || (S.bars.length > 0 && r > 6)); };
+    N.two = function (G) { var c1 = on(G).ch; return c1 === 11 || c1 === 14; };
+    N.refs = function (G, s, eff) { return on(G).ch !== 11 ? B.refs(G, s, eff) : !eff && on(G).bars.length && G.p[s].glass === 6 && G.p[s].gs === 1 ? ['b0'] : []; };   // the heron: only its price, no card and no gift
+    N.beaten = function (G, s, ref) {
+      if (on(G).ch !== 11) return B.beaten(G, s, ref); G.p[s].guards.push({ id: HERON, used: false }); G.p[s].hand.push('journal'); put(G, { bars: [] });
+      log(G, s, nm(G, s) + ' beats ' + V.GUARD[HERON].name + '! Dusty Journal comes into your hand. +' + V.GUARD_VP + ' points and a gift.', { k: 'beat', guard: HERON });
+    };
+    function tell(G, s, x) { log(G, s, x.name + '. ' + x.say, { k: 'tale', name: x.name }); put(G, { now: { name: x.name, say: x.say } }); }
+    N.late = function (G, i) { return on(G).box && on(G).box[i] && !on(G).tun ? [{ st: 'tale', i: i }, { st: 'mark' }] : []; };
+    N.after = function (G) {
+      var S = on(G), ops = []; if (!S.tun) return ops; S.tun.forEach(function (i) { var x = G.sites[i]; if (!x.guard && (S.more[i] || []).length) { x.guard = S.more[i][0]; S = rec(G, 'more', i, S.more[i].slice(1)); } if (!left(G, S, i) && S.box[i]) ops.push({ st: 'tale', i: i }); }); open(G); return ops;
+    };
+    function open(G) { var S = on(G); S.tun.forEach(function (i, k) { if (k) G.sites[i].shut = left(G, S, S.tun[k - 1]) ? 1 : undefined; }); }
+    N.run = function (G, s, o, rest, main, ask) {
+      var S = on(G), p = G.p[s];
+      if (o.st === 'card') { var id = S.card && S.card[o.i]; if (id) { rec(G, 'card', o.i); p.deck.push(id); log(G, s, nm(G, s) + ' picks up ' + card(id).name + ' (under the deck).', { k: 'buy', card: id }); } return 0; }
+      if (o.st === 'tale') { var L = S.deck.slice(), x = CARDS[S.ch][L.pop()]; put(G, { deck: L }); rec(G, 'box', o.i); if (!x) return 0; tell(G, s, x); E.runOps(G, s, [{ or: [x.a, x.b], why: 'tale' }].concat(rest), main); return 1; }
+      if (o.st === 'mark') return N.marks(G).length && ask('mark', {}) ? 1 : 0;
+      return 0;
+    };
+    N.marks = function (G) { var S = on(G), L = []; for (var r = 1; r <= TOP(G); r++) if (!S.rows[r]) L.push(r); return L; };
+    N.mark = function (G, s, r) { rec(G, 'rows', r, 1); log(G, s, nm(G, s) + ' puts the story marker beside ' + (r === TOP(G) ? 'the temple' : 'step ' + r) + '.', { k: 'mark', row: r }); };
+    N.stepped = function (G, s, k, r, n) {
+      var S = on(G), p = G.p[s], ops = []; if (k !== 'g') return ops;
+      if (S.ch === 11 && r === 6 && n === 1 && !S.met) { put(G, { met: 1 }); log(G, s, 'You stand before the Bone Heron. It guards a book.', { k: 'prof', row: 6 }); }
+      if ((S.ch === 12 || S.ch === 14) && r === 4 && !S.met) { put(G, { met: 1 }); log(G, s, S.ch === 12 ? 'One of Lund\'s people, alive! The deep ruins are open to you now.' : 'Lund\'s friend is alive! Now up to the temple.', { k: 'prof', row: 4 }); if (S.ch === 12) G.sites.forEach(function (x) { if (x.lvl === 2 && !x.tile) x.shut = undefined; }); }
+      if ((S.ch === 12 || S.ch === 14) && (r === 2 || r === 6)) { var x = CARDS[S.ch][r][S.deck[r]]; tell(G, s, x); ops.push({ or: [x.a, x.b], why: 'tale' }); }
+      return ops;
+    };
+    N.arrive = function (G, s, ops, k) { var S = on(G); if (k === 'n') { put(G, { noteAt: G.templeOrder.length - 1 }); return ops; } if (S.ch !== 12 && S.ch !== 14) return ops; var x = CARDS[S.ch][8][S.deck[8]]; tell(G, s, x); return [{ or: [G.tstack.length ? ops : [], x.a].filter(function (L) { return L.length; }), why: 'gate' }]; };
+    N.deep = function (G) { return on(G).ch === 14; };   // the notebook may enter the temple
+    N.noteVP = function (G) { var S = on(G); return S.ch === 14 && S.noteAt != null ? V.bd(G).ARRIVE[Math.min(3, S.noteAt)] : null; };
+    N.less = function (G) { var S = on(G); return S.tun ? V.GUARD_VP * Math.min(6 - tun(G, S), G.p[0].guards.length) : 0; };
+    N.moves = function (G, s, out) {
+      var S = on(G), p = G.p[s]; if (S.wreck && p.res.coin >= 5) out.push({ t: 'plane' }); if (S.ch === 14 && p.temple.indexOf(2) >= 0) out.push({ t: 'back', free: true });
+      if (S.ch === 12 && p.guards.length) { var w = p.guards.findIndex(function (x) { return x.used; }), gd = w >= 0 ? w : 0; ['g', 'n'].forEach(function (k) { E.steps(G, s, k).forEach(function (x) { out.push({ t: 'res', k: k, n: x.n, gd: gd }); }); }); }
+    };
+    N.apply = function (G, s, m) {
+      var S = on(G), p = G.p[s];
+      if (m.t === 'plane') { G.turns++; p.res.coin -= 5; p.hand.push('seaplane'); G.sites[S.wreck.i].tile = S.wreck.id; put(G, { wreck: null }); log(G, s, nm(G, s) + ' pays 5 coins and mends the plane. ' + card('seaplane').name + ' comes into your hand, the old camp is back.', { k: 'buy', card: 'seaplane' }); E.endTurn(G); return { ok: true }; }
+      if (m.t === 'back') { p.temple.splice(p.temple.indexOf(2), 1); p.res.compass++; log(G, s, nm(G, s) + ' gives back a tile worth 2 for a compass.', { k: 'gain', g: { compass: 1 } }); return { ok: true }; }
+      return B.apply(G, s, m);
+    };
+    // a tile was taken from the temple: the last one of a pile sets its artifact free
+    N.taken = function (G, s, k) {
+      var S = on(G); if (!S.hoard || !S.hoard[k] || G.temple[k] > 0) return null; var id = S.hoard[k]; S = rec(G, 'hoard', k); G.p[s].play.push(id); log(G, s, nm(G, s) + ' frees the artifact ' + card(id).name + ' and uses it at once.', { k: 'buy', card: id });
+      if (!Object.keys(S.hoard).length) { G.temple = G.temple.map(function () { return 99; }); log(G, -1, 'All three artifacts are yours. Every temple tile can be bought now.', { k: 'temple' }); } return card(id).ops;
+    };
+    // ---- the clock
+    N.night = function (G) {
+      var S = on(G), p = G.p[0], t = WATER[G.round], gone = []; if (S.ch !== 14) return;
+      if (G.round < 3) { var L = G.sites.filter(function (x) { return x.lvl === 0 && !x.shut; }); if (G.round === 1) L = E.shuf(G, L).slice(0, 3); L.forEach(function (x) { x.shut = 1; gone.push(V.SITE[x.tile].name); }); if (G.round === 1) G.sites[S.hull].shut = undefined; }
+      put(G, { tide: t }); log(G, -1, 'The water rises to step ' + t + '.' + (gone.length ? ' The sea takes ' + (gone.length > 1 ? gone.length + ' camps' : 'a camp') + '.' : '') + (G.round === 1 ? ' A wreck is washed ashore: it serves as a camp.' : ''), { k: 'tide', row: t }); if (p.glass <= t) return fail(G, 'The water reached your magnifier.');
+      if (p.note <= t) { for (var k = p.note; k <= t; k++) E.takeDread(G, 0, 'play'); log(G, 0, 'Your notebook is under water: ' + (t + 1 - p.note) + ' Dread.', { k: 'fear' }); }
+      if (G.round === 4) { var m = 0; [13, 14, 15, 16, 9, 10, 11, 12, 5, 6, 7, 8].forEach(function (i) { var x = G.sites[i]; if (m < 4 && x.tile && !x.shut && !x.guard && G.guards.length) { x.guard = G.guards.pop(); m++; log(G, -1, V.GUARD[x.guard].name + ' comes to ' + V.SITE[x.tile].name + '.', { k: 'guardian', site: i, guard: x.guard }); } }); }
+    };
+    N.dawn = function () { };
+    N.tick = function (G) { var S = on(G); if (G.phase !== 'play' || G.q) return; if (S.now) put(G, { now: null }); if (S.tun) open(G); if (S.ch === 12 && G.templeOrder[0] === -2) fail(G, 'The crew was in the temple first.'); };
+    function fail(G, why) { if (G.phase === 'over') return; put(G, { lost: why }); G.q = null; G.phase = 'over'; G.winner = -2; log(G, -1, why + ' The chapter is lost.', { k: 'over' }); }
+    // the goals of a chapter: [text, reached]
+    N.goals = function (G) {
+      var S = on(G), p = G.p[0], top = p.glass === TOP(G);
+      if (S.ch === 11) return [['Magnifier beside the heron', !!S.met], ['Heron beaten', !S.bars.length]];
+      if (S.ch === 12) return [['Magnifier on step 4', p.glass >= 4], ['In the temple before the crew', G.templeOrder[0] === 0], ['The last tile worth 11', p.temple.indexOf(11) >= 0], ['Two idols', p.idols.length > 1]];
+      if (S.ch === 13) return [['Tunnels empty', !tun(G, S)], ['A tile worth 11', p.temple.indexOf(11) >= 0]];
+      return [['Magnifier on step 4', p.glass >= 4], ['Magnifier in the temple', top], ['Three artifacts', !Object.keys(S.hoard).length]];
+    };
+    N.goal = function (G) { return !on(G).lost && N.goals(G).every(function (x) { return x[1]; }); };
+    N.over = function (G) { var w = N.goal(G); if (!w && !on(G).lost) put(G, { lost: 'Not reached: ' + N.goals(G).filter(function (x) { return !x[1]; }).map(function (x) { return x[0].toLowerCase(); }).join(', ') + '.' }); G.winner = w ? 0 : -2; };
+    N.result = function (G) { var S = on(G), mine = E.score(G, 0).total, rival = E.rivalScore(G), L = done(G), add = L.reduce(function (n, i) { return n + TASK[S.ch][i].vp; }, 0); return { ch: S.ch, win: G.phase === 'over' && G.winner === 0, why: S.lost || '', mine: mine, rival: rival, add: add, vp: mine - rival + add, got: [], signs: '', done: L }; };
+    N.blind = function (H) { var S = on(H), o = {}, q = {}; if (Array.isArray(S.deck)) o.deck = E.shuf(H, S.deck.slice()); if (S.pool) o.pool = E.shuf(H, S.pool.slice()); if (S.hid) { for (var i in S.hid) q[i] = S.hid[i].map(function (id) { H.guards.unshift(id); return H.guards.pop(); }); o.hid = q; } put(H, o); };
+    // for the computer player: what the goals are worth to it now, on top of the points
+    N.worth = function (G, s) {
+      var S = on(G), p = G.p[s], v = 0, top = TOP(G), late = 1 + 0.25 * (G.round - 1); if (S.lost) return -60; N.goals(G).forEach(function (x) { if (x[1]) v += 14; }); done(G).forEach(function (i) { v += TASK[S.ch][i].vp; });
+      var near = function (k) { var b = 0; E.steps(G, s, k).forEach(function (x) { var need = 0, got = 0; for (var q in x.cost) { need += x.cost[q]; got += Math.min(x.cost[q], q === 'idol' ? p.idols.filter(function (d) { return !d.used; }).length : p.res[q] || 0); } b = Math.max(b, got / (need || 1)); }); return b; }; v += 4 * near('g');
+      if (S.ch === 11) { var up = 0; for (var r = p.glass + 1; r <= 6 && S.rows[r]; r++) up++; v += 9 * p.glass + 7 * up + 5 * Object.keys(S.rows).length; if (S.bars.length) v += p.glass === 6 ? (p.gs === 1 ? 6 + 2 * Math.min(3, p.res.tablet) : -30) : 0; }
+      if (S.ch === 12) v += 4 * p.glass + 6 * Math.min(2, p.idols.length) - (G.rival.row >= 6 && p.glass < top ? 4 : 0);
+      if (S.ch === 13) v += -8 * tun(G, S) + 5 * S.tun.filter(function (i) { return G.sites[i].guard && E.mine(G.sites[i], s); }).length + late * 2.5 * p.glass;
+      if (S.ch === 14) { v += 4 * p.glass + 9 * (3 - Object.keys(S.hoard).length) + (p.glass === top ? 2.5 * (7 - G.temple[3] - G.temple[4] - G.temple[5]) : 0) * (Object.keys(S.hoard).length ? 1 : 0); for (var t = G.round; t <= 5; t++) { var w = t === G.round ? 1 : t === G.round + 1 ? 0.35 : 0.15; v -= w * (18 * Math.max(0, WATER[t] + 1 - p.glass) + 0.8 * Math.max(0, WATER[t] + 1 - p.note)); } }
+      return v;
+    };
+    // the old hooks and the new ones under one roof. What only the new story has does nothing in the old one
+    var NONE = { starts: function (G) { return !on(G); }, scout: function (G, R, lv) { return lv; }, crewTook: function () { }, idle: function () { return ''; }, six: function () { return false; }, two: function () { return false; }, late: function () { return []; }, arrive: function (G, s, ops) { return ops; }, deep: function () { return false; }, noteVP: function () { return null; }, less: function () { return 0; }, taken: function () { return null; }, marks: function () { return []; }, mark: function () { }, goals: function () { return []; } }, H = { left: B.left, done: done };
+    Object.keys(Object.assign({}, B, NONE)).forEach(function (f) { if (f === 'on' || f === 'put' || f === 'left') { H[f] = B[f]; return; } var old = B[f] || NONE[f]; H[f] = N[f] ? function (G) { return ((f === 'options' ? G.story.ch > 10 : f === 'setup' || f === 'mix' ? arguments[1].story.ch > 10 : ours(G)) ? N[f] : old).apply(null, arguments); } : old; });
+    return H;
+  };
+
+  // ============================================================ between the chapters. ask = the open choices [{k: 'item' | 'art' | 'help', L: [ids]}]
+  function fresh1(n, fund) { return { v: 1, n: fund ? 10 : n || 0, fund: fund ? 15 : null, ch: 1, scores: [], item: null, art: null, help: null, ask: [], end: null }; }
+  function options1(C, add) { return { story: { ch: 10 + C.ch, n: C.n, add: C.fund == null ? 0 : Math.max(0, Math.min(C.fund, add || 0)), item: C.item, art: C.art, help: C.help } }; }
+  function alone1(ch, n) { return { story: { ch: 10 + ch, n: n || 0, alone: true } }; }
+  // a won chapter is written down with its present; a lost one is played again and changes nothing but the fund
+  function close1(C, r, G) {
+    var W = JSON.parse(JSON.stringify(C)), n = r.done.length, p = G.p[0], S = G.z.st, L = [], cheap = function (t, ids) { return ids.filter(function (id, i) { return V.CARDS[id].t === t && V.CARDS[id].cost <= 3 && ids.indexOf(id) === i; }); }, own = all(p); if (!r.win) return W;
+    W.scores.push({ ch: C.ch, vp: r.vp }); W.item = W.art = W.help = null;
+    if (C.ch === 1) L.push({ k: 'item', L: ['journal'].concat(n ? cheap('item', own.concat(n > 1 ? S.took : [])) : []) });
+    if (C.ch === 2) { L.push({ k: 'help', L: S.camp.filter(function (id) { return p.helpers.some(function (h) { return h.id === id; }); }) }); var T = TOOLS.slice(), q = G.seed0 >>> 0; for (var i = T.length - 1; i > 0; i--) { q = (Math.imul(q, 1664525) + 1013904223) >>> 0; var j = q % (i + 1), t = T[i]; T[i] = T[j]; T[j] = t; } L.push({ k: 'item', L: T.slice(0, 2 + n) }); }
+    if (C.ch === 3) { L.push({ k: 'help', L: p.helpers.map(function (h) { return h.id; }) }); L.push({ k: 'art', L: ['twin-idols'].concat(n ? cheap('art', own.concat(n > 1 ? S.took : [])) : []) }); }
+    W.ask = L.map(function (x) { return { k: x.k, L: x.L.filter(function (id, i) { return x.L.indexOf(id) === i; }) }; }); settle1(W); W.ch = C.ch + 1; if (C.ch === 4) { var sum = W.scores.reduce(function (a, s) { return a + s.vp; }, 0); W.end = { total: sum, band: sum < 0 ? 0 : sum < 21 ? 1 : sum < 41 ? 2 : 3 }; } return W;
+  }
+  function settle1(W) { W.ask = W.ask.filter(function (a) { if (a.L.length > 1) return true; if (a.L.length) W[a.k] = a.L[0]; return false; }); }
+  function choose1(C, id) { if (!C.ask.length || C.ask[0].L.indexOf(id) < 0) return C; var W = JSON.parse(JSON.stringify(C)); W[W.ask.shift().k] = id; return W; }
+  var END1 = ['Marsh writes the book, and it is a good one. Your name stands in the thanks. Lund still sends you a card every spring.', 'All your goals are reached. The university gives you a room with a window, and the next ship waits in the harbour.', 'Everybody talks about the beasts of the island. Letters come from six countries, and Marsh asks if you travel together next time.', 'The three treasures of the old temple change what people know about the island. You sign the first page, Lund the second.'];
+  Object.assign(S5, { fresh1: fresh1, options1: options1, alone1: alone1, close1: close1, choose1: choose1, END1: END1, CARDS1: CARDS, WATER1: WATER, COINS1: COINS, SIXES1: SIXES, TOOLS1: TOOLS, HOARD1: HOARD });
+  if (typeof module !== 'undefined' && module.exports) module.exports = V;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
 /* Vinegrave rules engine. All state in one JSON-safe G. Node + page (window.VG).
    VG.newGame(o) · VG.moves(G) (for the seat to act) · VG.apply(G, m) -> {ok, err} · VG.actor(G) · VG.score(G, s) · VG.check(G) (invariants) · VG.text(G)
    Main actions: dig{s} disc{s} beat{s} buy{r} play{i} res{k:'g'|'n', n:stone} temple{k} pass{keep:[hand index]} · asst{k} (the buyer)
    With the leaders of box x4: play{i, b:1} (a card's second, main effect) camp{k} (marshal: a waiting helper) bird{k} (hawker) idol{.., sl:shrine} boon{.., alt:'up'|'bird'} beat{s:'t'} (the guardian on the climb) buy{r:'s0'} (scholar's shelf) dig/disc{.., sn:snack}
    Free actions: play{i} (cards marked free) boon{k} idol{k,sh} asst{k} · answers to G.q: ans{v}. dig, disc and beat take an optional pay:{cards:[hand index], coins:n}. */
 (function (root) {
-  var V = (typeof module !== 'undefined' && module.exports) ? require('./tale.js') : root.VD;
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./scholar.js') : root.VD;
   function rng(G) { var t = G.rng = (G.rng + 0x6D2B79F5) >>> 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   function shuf(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -5078,7 +5281,7 @@ window.VG_MUSIC=[];
     }
     G.items = shuf(G, V.ITEMS.slice()); G.arts = shuf(G, V.ARTS.slice()); G.s1 = shuf(G, V.S1.slice()); G.s2 = shuf(G, V.S2.slice()); G.guards = shuf(G, V.GUARDS.slice());
     if (o.x4 || o.leaders || o.track || o.red || o.x5 || o.lead5 || o.x7) box4(G, o); if (o.story) ST.mix(G, o);
-    var idols = shuf(G, V.IDOLS.concat(G.x && G.x.x4 ? V.X4.IDOLS : [], (G.x && G.x.x5) || o.story ? V.X5.IDOLS : [], o.x7 ? V.X7.IDOLS : []).filter(function (i) { return !V.bd(G).day || !V.IDOL[i].gift.some(function (q) { return q.take2 || q.d; }); })), open2 = np === 4 ? [0, 1, 2, 3, 4] : np === 3 ? shuf(G, [0, 1, 2, 3, 4]).slice(0, 2) : [];   // the second space of a camp: all with 4, two with 3, none with 2
+    var idols = shuf(G, V.IDOLS.concat(G.x && G.x.x4 ? V.X4.IDOLS : [], (G.x && G.x.x5) || (o.story && o.story.ch < 11) ? V.X5.IDOLS : [], o.x7 ? V.X7.IDOLS : []).filter(function (i) { return !V.bd(G).day || !V.IDOL[i].gift.some(function (q) { return q.take2 || q.d; }); })), open2 = np === 4 ? [0, 1, 2, 3, 4] : np === 3 ? shuf(G, [0, 1, 2, 3, 4]).slice(0, 2) : [];   // the second space of a camp: all with 4, two with 3, none with 2
     if (V.bd(G).CHAM) preIdols(G, idols, tn);
     (V.bd(G).CAMP || V.CAMP).forEach(function (c, k) { G.sites.push({ id: c.id, lvl: 0, cost: c.cost.slice(), tile: c.id, occ: -1, o2: open2.indexOf(k) >= 0 ? -1 : null, guard: null, idol: null, idol2: null }); if (c.b) G.sites[k].c2 = c.b; });
     V.bd(G).SLOT1.forEach(function (c) { G.sites.push({ id: 'l1-' + G.sites.length, lvl: 1, cost: c.slice(), tile: null, occ: -1, o2: null, guard: null, idol: idols.pop(), idol2: null }); });
@@ -5160,6 +5363,7 @@ window.VG_MUSIC=[];
   var X5OPS = ['st', 'dark', 'cave', 'fb', 'sig', 'spec', 'lamp', 'load', 'stick', 'ups', 'tale', 'bare', 'sift', 'gxc', 'ifb', 'plus', 'enc', 'peekg', 'strew', 'twice', 'crate', 'gw', 'tire', 'slate', 'flint', 'take2', 'gid', 'feat', 'shove', 'gear', 'cog', 'mates', 'cham', 'idp', 'hid', 'xa'];
   function setz(o, more) { o.z = Object.assign({}, o.z || {}, more); }
   function mates(p) { return p.helpers.filter(function (h) { return h.id !== 'h-rusty'; }).length; }   // the monkey needs no place
+  function roomFor(p) { return 2 + (p.z && p.z.more || 0); }
   function dry(p, ops) { return p.z && p.z.lamp ? ops.filter(function (o) { return !o.fear; }) : ops; }
   function artsAt(p) { return p.hand.map(function (id, i) { return { z: 'hand', i: i, id: id }; }).concat(p.play.map(function (id, i) { return { z: 'play', i: i, id: id }; })).filter(function (x) { return card(x.id).t === 'art'; }); }
   function gone5(G) { return [].concat.apply(G.gone || [], G.p.map(function (p) { return p.exiled; })).filter(function (id) { return card(id).t === 'art'; }); }
@@ -5398,7 +5602,7 @@ window.VG_MUSIC=[];
   function priceOf(g, dbl) { if (!dbl) return g.cost; var c = {}; for (var k in g.cost) c[k] = 2 * g.cost[k]; return c; }
   // the stones a marker can step on next: [{n, cost, tile}]
   function steps(G, s, k) {
-    var p = G.p[s], B = V.bd(G), pos = posOf(G, s, k), r = nextRow(G, k, pos.r), at = pos.n; if (r > B.TOP || (k === 'n' && (r > topOf(p) + (p.lead === 'reporter' ? 1 : 0) || r >= B.TOP)) || (G.tg && !G.tg.done && r === G.tg.r + 1) || (ST.on(G) && ST.limit(G, r))) return [];
+    var p = G.p[s], B = V.bd(G), pos = posOf(G, s, k), r = nextRow(G, k, pos.r), at = pos.n; if (r > B.TOP || (k === 'n' && (r > topOf(p) + (p.lead === 'reporter' ? 1 : 0) || (r >= B.TOP && !ST.deep(G)))) || (G.tg && !G.tg.done && r === G.tg.r + 1) || (ST.on(G) && ST.limit(G, r))) return [];
     var cov = G.z && G.z.cat ? G.z.cat[r] : null, one = function (x, n) { return { k: k, r: r, n: n, to: x.same == null ? n : x.same, only: x.k, cost: x.c, tr: x.tr || [], use: x.use || 0, gx: x.gx, xa: x.xa, off: x.off, from: x.from, tile: G.pool && G.pool[r] && G.pool[r].length ? G.pool[r][0] : G.tiles[r + '.' + n] }; }, out = B.TRACK[r].sp.map(one).filter(function (x) { return x.from.indexOf(at) >= 0 && (!x.only || x.only === k) && !x.off && x.n !== cov; });
     if (k === 'g') B.TRACK[B.TOP].sp.forEach(function (x, n) { if (x.off === p.glass) { var j = one(x, 9); j.r = B.TOP; out.push(j); } }); return out;   // 9 = the short way straight to the temple
   }
@@ -5487,6 +5691,7 @@ window.VG_MUSIC=[];
       case 'give': p.shelf.forEach(function (id, k) { a(k); }); a(null); break;
       case 'take': G.row.forEach(function (id, r) { if (id && card(id).t === 'art') a(r); }); a(null); break;
       case 'gift': each(function (x) { return !x.tile && !!x.idol; }); a(null); break;
+      case 'mark': ST.marks(G).forEach(a); break;
       default: ans5(G, s, q, a, each);
     }
     return out;
@@ -5539,7 +5744,7 @@ window.VG_MUSIC=[];
       else if (o.on != null) return useSite(G, s, o.on, rest, main, ' digs again at ');
       else if (o.bt != null) { beatIt(G, s, o.bt); if (ST.on(G)) rest = ST.after(G).concat(rest), ops = rest, i = -1; }
       else if (o.b) { var st = stackOf(G, o.b), top = o.top && st.length ? st[st.length - 1] : null; if (top) log(G, s, card(top).name + ' lies on top of the stack.', { k: 'top', card: top }); if (ask('buy', { k: o.b, o: o.o, top: top, to: o.to, burn: o.burn }, top ? 1 : 2)) return; }
-      else if (o.res) { if (mates(p) < 2 && ask('rescue', {}, 1)) return; }
+      else if (o.res) { if (mates(p) < roomFor(p) && ask('rescue', {}, 1)) return; }
       else if (o.fear) { var ft = takeDread(G, s, o.top ? 'top' : 'play'); log(G, s, nm(G, s) + ' takes a ' + (ft ? 'fear tile (-2)' : 'Dread card') + '.', { k: 'fear' }); }
       else if (o.look) { if (ask('look', { n: Math.min(o.look, p.deck.length), low: !!o.low, back: !!o.back, ord: o.ord, keep: o.keep }, 1)) return; }
       else if (o.peek) { var S0 = o.peek === 2 ? G.s2 : G.s1, tl = S0.pop(); if (tl) { S0.unshift(tl); log(G, s, nm(G, s) + ' turns up ' + V.SITE[tl].name + '.', { k: 'peek', tile: tl }); return runOps(G, s, dry(p, V.siteOps(V.SITE[tl])).concat(rest), main); } }
@@ -5548,7 +5753,7 @@ window.VG_MUSIC=[];
       else if (o.mv != null) { var on = G.sites.map(function (x, j) { return mine(x, s) && (o.fr == null || x.lvl === o.fr) ? j : -1; }).filter(function (j) { return j >= 0; }); if (on.length > 1) { if (ask('from', { l: o.mv, fr: o.fr, ig: o.ig })) return; } else if (on.length && ask('to', { l: o.mv, a: on[0], ig: o.ig })) return; }
       else if (o.act) { if (ask('act', { n: o.act, no: o.no || [], l: o.l || 0, un: o.un, oc: o.oc, row: o.row, gd: o.gd, op: o.op, tw: o.tw, nb: o.nb })) return; }
       else if (o.beat) { if (ask('beat', { any: o.any })) return; }
-      else if (o.as) { if (mates(p) < 2 && ask('hire', {}, 1)) return; }
+      else if (o.as) { if (mates(p) < roomFor(p) && ask('hire', {}, 1)) return; }
       else if (o.up) { if (ask('up', {}, 1)) return; }
       else if (o.rf) { if (o.rf > 1) rest = [{ rf: o.rf - 1 }].concat(rest); if (ask('wake', {}, 1)) return; }
       else if (o.use) { if (ask('skill', { l: o.use, nt: o.nt, und: o.und })) return; }
@@ -5578,7 +5783,7 @@ window.VG_MUSIC=[];
       else if (o.blind) p.blind = 1;
       else if (o.rit) { var rt = rites(G, s); if (rt.length) return runOps(G, s, [{ or: rt.map(function (r) { return [{ fire: r.n }].concat(r.ops); }) }].concat(rest), main); }
       else if (o.fire) { burnPile(G, p, o.fire); log(G, s, nm(G, s) + ' performs a ritual with ' + o.fire + ' Dread cards.', { k: 'rite' }); }
-      else if (o.so) { var h0 = mates(p) < 2 && G.helpers.some(function (L) { return L.length; }), u0 = p.helpers.some(function (h) { return !h.gold; }); return runOps(G, s, (h0 && u0 ? [{ or: [[{ as: 1 }], [{ up: 1 }]] }] : h0 ? [{ as: 1 }] : u0 ? [{ up: 1 }] : []).concat(rest), main); }
+      else if (o.so) { var h0 = mates(p) < roomFor(p) && G.helpers.some(function (L) { return L.length; }), u0 = p.helpers.some(function (h) { return !h.gold; }); return runOps(G, s, (h0 && u0 ? [{ or: [[{ as: 1 }], [{ up: 1 }]] }] : h0 ? [{ as: 1 }] : u0 ? [{ up: 1 }] : []).concat(rest), main); }
       else if (o.vol) { G.q = { h: 'act', seat: s, ops: rest, main: main, d: { n: 1, no: [], l: 1, un: 1, vol: 1 } }; if (answers(G, s).length > 1) return; G.q = null; }
       else if (o.lava != null) { var vx = G.sites[o.lava]; log(G, s, 'The volcano swallows ' + V.SITE[vx.tile].name + '.', { k: 'lava', site: o.lava }); vx.tile = null; vx.guard = null; vx.idol = G.spare.length ? G.spare.pop() : null; }
       else if (o.mart) { var mc = card(G.mart); return runOps(G, s, [{ or: [mc.ops], may: G.mart }].concat(rest), main); }
@@ -5601,7 +5806,7 @@ window.VG_MUSIC=[];
     if (lan) { setz(p, { lan: { r: r, n: n } }); met(G, s, 'glass'); } else if (k === 'g') { p.glass = r; p.gs = n; met(G, s, 'glass'); } else { p.note = r; p.ns = n; }
     log(G, s, nm(G, s) + '\'s ' + what + ' climbs to ' + (r === B.TOP ? 'the temple' : 'step ' + r) + '.', { k: 'research', row: r, what: what });
     if (G.tg && k === 'g' && r === G.tg.r && !G.tg.open) { G.tg.open = true; log(G, s, V.GUARD[G.tg.id].name + ' bars the climb!', { k: 'guardian', guard: G.tg.id }); }
-    if (r === B.TOP) { G.templeOrder.push(s); ops = [{ tile: 1 }]; }
+    if (r === B.TOP) { G.templeOrder.push(s); ops = [{ tile: 1 }]; ops = ST.arrive(G, s, ops, k); }
     else { if (t != null) { delete G.tiles[key]; ops = ops.concat(V.TILES[t]); log(G, s, nm(G, s) + ' is first on this stone: ' + V.opText(V.TILES[t]) + '.', { k: 'first', row: r }); } if (r === 7 && snake(G)) ops.push({ tile: 1, from: 'seven' }); if (G.pool && (G.pool[r] || G.pool[key])) ops.push({ tile: 1, key: G.pool[r] ? String(r) : key }); ops = ops.concat(lan ? B.TRACK[r].l : B.TRACK[r].sp[n][k] || B.TRACK[r][k]); }
     if (G.z || p.z) ops = ops.concat(after5(G, p, k, r, n)); if (ST.on(G)) ops = ST.stepped(G, s, k, r, n).concat(ops);
     runOps(G, s, ops.concat(rest || []), main);
@@ -5615,12 +5820,12 @@ window.VG_MUSIC=[];
   // pay the compasses, take the idol and its gift, the place and what it does, then the guardian wakes
   function discover(G, s, i, cp, rest, main) {
     var x = G.sites[i], p = G.p[s], S = x.lvl === 1 ? G.s1 : G.s2, sto = ST.on(G); if (cp !== true) p.res.compass -= Math.max(0, V.DISC[x.lvl] - (cp || 0)); if (cp !== true && x.xc) p.res.coin -= x.xc;   // cp true: paid already, the place was chosen from two
-    if (p.dbl === 'site' && S.length > 1 && cp !== true) { G.q = { h: 'pair', seat: s, ops: rest || [], main: main, d: { of: 'site', i: i, a: [S.pop(), S.pop()] } }; return; }
+    if ((p.dbl === 'site' || ST.two(G)) && S.length > 1 && cp !== true) { G.q = { h: 'pair', seat: s, ops: rest || [], main: main, d: { of: 'site', i: i, a: [S.pop(), S.pop()] } }; return; }
     x.tile = S.pop(); p.found++; met(G, s, 'find'); log(G, s, nm(G, s) + ' discovers ' + V.SITE[x.tile].name + '!', { k: 'discover', site: i, tile: x.tile });
     var gift = []; if (x.idol) { p.idols.push({ id: x.idol, used: false }); gift = V.IDOL[x.idol].gift; log(G, s, nm(G, s) + ' finds the ' + V.IDOL[x.idol].name + '.', { k: 'idolfind', idol: x.idol }); }
     if (x.idol2) { p.idols.push({ id: x.idol2, used: false }); log(G, s, nm(G, s) + ' finds a second idol, the ' + V.IDOL[x.idol2].name + '.', { k: 'idolfind2', idol: x.idol2 }); } x.idol = x.idol2 = null;
     if (p.blind && gift.length) gift = [{ or: [gift, [{ x: 1 }]] }]; if (sto) { if (sto.fog) ST.put(G, { clue: sto.clue + 1 }); gift = [{ st: 'card', i: i }].concat(gift, [{ st: 'enc', i: i }]); }
-    runOps(G, s, gift.concat([{ dig: i }], sto && sto.vil && sto.vil.esc ? [] : [{ wake: i }], rest || []), main);
+    runOps(G, s, gift.concat([{ dig: i }], sto && sto.vil && sto.vil.esc ? [] : [{ wake: i }], ST.late(G, i), rest || []), main);
   }
   function digSite(G, s, i, rest, main) {
     var x = G.sites[i], p = G.p[s]; if (x.occ === -1) x.occ = s; else x.o2 = s; p.ex--; met(G, s, 'crew'); var dk7 = V.bd(G).DARK && V.bd(G).DARK[i]; useSite(G, s, i, dk7 ? dk7.concat(rest || []) : rest, main, ' digs at ');
@@ -5655,7 +5860,7 @@ window.VG_MUSIC=[];
     if (m.t === 'bird') { G.turns += V.BIRD[m.k].free ? 0 : 1; p.bird = 0; log(G, s, nm(G, s) + ' calls the hawk back.', { k: 'bird' }); runOps(G, s, V.BIRD[m.k].ops, !V.BIRD[m.k].free); return { ok: true }; }
     if (m.t === 'camp') { G.turns++; p.tent = true; p.ex--; var hc = V.HELP[G.helpers[m.k][0]]; log(G, s, hc.name + ' the ' + hc.job + ' helps ' + nm(G, s) + ' in the camp.', { k: 'help' }); runOps(G, s, hc.s, true); return { ok: true }; }
     if (m.t === 'cave' || m.t === 'altar') return apply7(G, s, m);
-    if (m.t === 'fog' || m.t === 'gate' || m.gd != null) return ST.apply(G, s, m);
+    if (m.t === 'fog' || m.t === 'gate' || m.t === 'plane' || m.t === 'back' || m.gd != null) return ST.apply(G, s, m);
     if (m.t === 'enc' || m.t === 'write' || m.t === 'news') return apply5(G, s, m);
     if (m.t === 'asst') { var h = p.helpers[m.k] = { id: p.helpers[m.k].id, gold: p.helpers[m.k].gold, used: true }, A = V.HELP[h.id]; if (A.main) G.turns++; log(G, s, A.name + ' the ' + A.job + ' helps ' + nm(G, s) + '.', { k: 'help' }); runOps(G, s, h.gold ? A.g : A.s, A.main); return { ok: true }; }
     if (m.t === 'play') {
@@ -5675,10 +5880,10 @@ window.VG_MUSIC=[];
     }
     if (m.t === 'buy') { takeCard(G, s, m.r, m.r === 'y0' ? card(G.z.st.side).cost - 2 : 0, [], true); return { ok: true }; }
     if (m.t === 'res') return climb(G, s, m.k, m.n, null, m.pay, [], true) ? { ok: true } : no;
-    if (m.t === 'temple') { takeTile(G, s, m.k); endTurn(G); return { ok: true }; }
+    if (m.t === 'temple') { runOps(G, s, takeTile(G, s, m.k) || [], true); return { ok: true }; }
     return { ok: false, err: 'unknown move' };
   }
-  function takeTile(G, s, k, off) { if (V.bd(G).day) return take7(G, s, k, off); var t = V.bd(G).TEMPLE[k], p = G.p[s]; payTile(G, s, less(t.cost, off)); G.temple[k]--; p.temple.push(t.vp); met(G, s, 'glass'); log(G, s, nm(G, s) + ' takes a temple tile worth ' + t.vp + '.', { k: 'temple', vp: t.vp }); }
+  function takeTile(G, s, k, off) { if (V.bd(G).day) return take7(G, s, k, off); var t = V.bd(G).TEMPLE[k], p = G.p[s]; payTile(G, s, less(t.cost, off)); G.temple[k]--; p.temple.push(t.vp); met(G, s, 'glass'); log(G, s, nm(G, s) + ' takes a temple tile worth ' + t.vp + '.', { k: 'temple', vp: t.vp }); return ST.taken(G, s, k); }
   function answer(G, s, v, own) {
     var q = G.q, p = G.p[s], rest = q.ops, main = q.main, d = q.d, x; G.q = null; if (v === null && q.h !== 'back' && q.h !== 'keep') { if (q.h === 'sift') sifted(G, s, p, d.k, d.back); if (q.h === 'crate') return runOps(G, s, [V.kit.g(0, 0, 0, 0, 1)].concat(rest), main); return runOps(G, s, rest, main); }
     switch (q.h) {
@@ -5692,6 +5897,7 @@ window.VG_MUSIC=[];
       case 'own': x = G.sites[v]; if (x.lvl === 2) pay(p, { compass: d.cost }); return useSite(G, s, v, rest, main, ' uses ');
       case 'gfrom': G.q = { h: 'gto', seat: s, ops: rest, main: main, d: { a: v } }; if (answers(G, s).length < 2) { G.q = null; break; } return;
       case 'gto': x = G.sites[d.a]; var gm = x.guard; x.guard = null; G.sites[v].guard = gm; if (ST.on(G)) rest = ST.after(G).concat(rest); log(G, s, V.GUARD[gm].name + ' moves to ' + V.SITE[G.sites[v].tile].name + '.', { k: 'gmove', site: v, guard: gm }); return useSite(G, s, v, rest, main, ' uses ');
+      case 'mark': ST.mark(G, s, v); break;
       case 'home': comeHome(G, s, v); break;
       case 'keep': if (v === null) return leave(G, s, d.k); var ks = d.k.concat(v); if (ks.length === p.hand.length) return leave(G, s, ks); G.q = { h: 'keep', seat: s, ops: rest, main: main, d: { k: ks } }; return;   // never change d: the look-ahead shares it
       case 'mate': G.q = { h: 'swap', seat: s, ops: rest, main: main, d: { a: v } }; if (answers(G, s).length < 2) { G.q = null; break; } return;
@@ -5700,7 +5906,7 @@ window.VG_MUSIC=[];
       case 'to': x = G.sites[d.a]; if (x.occ === s) x.occ = -1; else x.o2 = -1; p.ex++; if (d.ig && G.sites[v].occ !== -1) { if (G.sites[v].o2 == null) setz(G, { guest: (G.z && G.z.guest || []).concat(v) }); if (G.sites[v].o2 == null || G.sites[v].o2 === -1) G.sites[v].o2 = s; p.ex--; met(G, s, 'crew'); return useSite(G, s, v, rest, main, ' digs at '); } return digSite(G, s, v, rest, main);
       case 'act': return useSite(G, s, v, (d.n > 1 ? [{ act: d.n - 1, no: d.no.concat(v), l: d.l, un: d.un }] : d.tw ? [{ on: v }] : d.vol ? [{ lava: v }] : []).concat(rest), main, ' takes the goods of ');
       case 'beat': beatIt(G, s, v); if (ST.on(G)) rest = ST.after(G).concat(rest); break;
-      case 'step': if (v.cv != null) { payWay(G, s, v.cv, d.off); return runOps(G, s, wayOps(G, v.cv).concat(rest), main); } if (v.gt != null) { ST.openGate(G, s, v.gt, d.off); break; } if (v.t != null) { takeTile(G, s, v.t, d.off); break; } if (d.r) return step(G, s, v.k, v.n, rest, main); climb(G, s, v.k, v.n, d.off, null, rest, main); return;
+      case 'step': if (v.cv != null) { payWay(G, s, v.cv, d.off); return runOps(G, s, wayOps(G, v.cv).concat(rest), main); } if (v.gt != null) { ST.openGate(G, s, v.gt, d.off); break; } if (v.t != null) { rest = (takeTile(G, s, v.t, d.off) || []).concat(rest); break; } if (d.r) return step(G, s, v.k, v.n, rest, main); climb(G, s, v.k, v.n, d.off, null, rest, main); return;
       case 'hire': var hid = G.helpers[v].shift(); p.helpers.push({ id: hid, gold: false, used: false }); log(G, s, nm(G, s) + ' hires ' + V.HELP[hid].name + ' the ' + V.HELP[hid].job + '.', { k: 'hire', id: hid }); break;
       case 'skill': var hk = V.HELP[G.helpers[v][0]][d.l]; p.used1 = v; if (d.und && G.helpers[v].length > 1) G.helpers[v].push(G.helpers[v].shift()); return runOps(G, s, hk.concat(rest), main);
       case 'up': p.helpers[v] = { id: p.helpers[v].id, gold: true, used: false }; log(G, s, nm(G, s) + ' trains ' + V.HELP[p.helpers[v].id].name + ' to gold.', { k: 'train', id: p.helpers[v].id }); break;
@@ -5744,7 +5950,7 @@ window.VG_MUSIC=[];
     G.round++; refillRow(G);
     G.p.forEach(function (p) { draw(G, p, Math.max(0, V.HAND + (p.z && p.z.plus || 0) - p.hand.length)); if (p.z && p.z.plus) setz(p, { plus: 0 }); }); if (G.x) G.p.forEach(function (p) { dawn(G, p); }); if (ST.on(G)) ST.dawn(G);
     G.first = (G.first + 1) % G.np; G.turn = G.first;
-    if (G.rival) { if (G.goals) G.goals = []; rivalDeal(G); if (!ST.on(G) || G.round % 2 === 0) rivalTurn(G); if (G.phase === 'over') return; if (G.goals) goalDeal(G); }
+    if (G.rival) { if (G.goals) G.goals = []; rivalDeal(G); if (ST.starts(G) || G.round % 2 === 0) rivalTurn(G); if (G.phase === 'over') return; if (G.goals) goalDeal(G); }
     log(G, -1, 'Round ' + G.round + ' begins.', { k: 'round', round: G.round });
   }
   // a Dread card from the supply; when it is empty, a fear tile (-2 points) instead. Returns true for a tile.
@@ -5760,7 +5966,7 @@ window.VG_MUSIC=[];
   function glassVP(G, s, row, n) { if (row < V.bd(G).TOP) return vpAt(G, 'g', row, n); var t = G.templeOrder.indexOf(s); return V.bd(G).ARRIVE[Math.min(3, t < 0 ? G.templeOrder.length : t)]; }
   function score(G, s) {
     var p = G.p[s], cards = 0, fear = -2 * p.fearTiles; [p.deck, p.hand, p.play].forEach(function (L) { L.forEach(function (id) { var c = V.CARDS[id]; if (c.t === 'fear') fear += c.vp; else cards += c.vp; }); });
-    var D7 = V.bd(G).dark ? score7(G, s) : null, research = vpAt(G, 'n', p.note, p.ns) + glassVP(G, s, p.glass, p.gs) + (p.z && p.z.lan ? vpAt(G, 'g', p.z.lan.r, p.z.lan.n) : 0), temple = p.temple.reduce(function (a, b) { return a + b; }, 0), idols = p.idols.length * V.IDOL_VP, guards = p.guards.length * V.GUARD_VP;
+    var D7 = V.bd(G).dark ? score7(G, s) : null, research = (ST.noteVP(G) || vpAt(G, 'n', p.note, p.ns)) + glassVP(G, s, p.glass, p.gs) + (p.z && p.z.lan ? vpAt(G, 'g', p.z.lan.r, p.z.lan.n) : 0), temple = p.temple.reduce(function (a, b) { return a + b; }, 0), idols = p.idols.length * V.IDOL_VP, guards = p.guards.length * V.GUARD_VP - ST.less(G);
     var used = 0, slots = 0; p.idols.forEach(function (d) { if (d.used && !d.ext) used++; }); if (p.lead) { var S = slotsOf(p); openSlots(p).forEach(function (i) { if (i || !p.block) slots += S[i].v; }); } else for (var i = used; i < V.SLOTS; i++) slots += V.IDOL_SLOT_VP[i]; if (D7) { temple += D7.up; fear += D7.down; }
     return { research: research, temple: temple, idols: idols, slots: slots, guards: guards, cards: cards, fear: fear, total: research + temple + idols + slots + guards + cards + fear };
   }
@@ -5790,11 +5996,11 @@ window.VG_MUSIC=[];
   function rivalTurn(G) {
     var R = G.rival; if (!R.deck.length) return; var id = R.deck.shift(), c = rvOf(id), bold = R.bold.indexOf(id) >= 0, wild = fierce(R, id), a = c.a, said = 'waits', last = G.round >= G.rounds, k = c.k; R.played.push(id);
     var left = arrow(R) === 'left', side = function (L) { return L.length ? L[left ? 0 : L.length - 1] : null; }, row = function (L, f) { var m = f.apply(null, L.map(function (x) { return rowOf(G, x); })); return side(L.filter(function (x) { return rowOf(G, x) === m; })); };
-    if (a === 'dig') { var d = row(G.sites.filter(function (x) { return known(x) && x.occ === -1 && V.SITE[x.tile].rew[k] && !ST.wary(G, x); }), Math.max); if (d) { d.occ = -2; said = 'digs at ' + V.SITE[d.tile].name; G.ev.push({ s: -2, k: 'dig', site: G.sites.indexOf(d) }); met(G, -2, 'crew'); } if (ST.on(G)) { said += ST.digDone(G); if (G.phase === 'over') return; } }
+    if (a === 'dig') { var d = row(G.sites.filter(function (x) { return known(x) && x.occ === -1 && V.SITE[x.tile].rew[k] && !ST.wary(G, x); }), Math.max); if (d) { d.occ = -2; said = 'digs at ' + V.SITE[d.tile].name; G.ev.push({ s: -2, k: 'dig', site: G.sites.indexOf(d) }); met(G, -2, 'crew'); } else said += ST.idle(G); if (ST.on(G)) { said += ST.digDone(G); if (G.phase === 'over') return; } }
     if (a === 'scout' && (!last || bold)) {   // printed on the tile: which level and whether a guardian wakes, round by round
-      var F = V.RIVAL_FIND[wild ? 'fierce' : bold ? 'bold' : 'calm'][Math.min(G.round, V.ROUNDS) - 1] || [2, 0], lv = F[0], u = row(G.sites.filter(function (x) { return x.lvl === lv && !x.tile && x.occ === -1; }), Math.min), S = lv === 1 ? G.s1 : G.s2;
+      var F = V.RIVAL_FIND[wild ? 'fierce' : bold ? 'bold' : 'calm'][Math.min(G.round, V.ROUNDS) - 1] || [2, 0], lv = ST.scout(G, R, F[0]); if (typeof lv === 'string') return rivalSaid(G, R, lv, id); var u = row(G.sites.filter(function (x) { return x.lvl === lv && !x.tile && x.occ === -1; }), Math.min), S = lv === 1 ? G.s1 : G.s2;
       if (u && S.length) { u.tile = S.pop(); u.occ = -2; if (u.idol) { var face = V.opText(V.IDOL[u.idol].gift), dup = R.idols.indexOf(face) >= 0; R.vp += dup ? 2 : 3; if (!dup) R.idols.push(face); } if (u.idol2) R.vp += 2; if (ST.on(G)) ST.found(G, u, G.sites.indexOf(u)); if (R.fierce) R.ni += (u.idol ? 1 : 0) + (u.idol2 ? 1 : 0); u.idol = u.idol2 = null; if (F[1] && G.guards.length) u.guard = G.guards.pop();
-        said = 'discovers ' + V.SITE[u.tile].name + (u.guard ? '; ' + V.GUARD[u.guard].name + ' wakes' : ''); G.ev.push({ s: -2, k: 'discover', site: G.sites.indexOf(u), tile: u.tile }); met(G, -2, 'find'); met(G, -2, 'crew'); }
+        said = 'discovers ' + V.SITE[u.tile].name + (u.guard ? '; ' + V.GUARD[u.guard].name + ' wakes' : ''); G.ev.push({ s: -2, k: 'discover', site: G.sites.indexOf(u), tile: u.tile }); met(G, -2, 'find'); met(G, -2, 'crew'); } else said += ST.idle(G);
     }
     if (ST.on(G) && (a === 'hunt' || a === 'study')) { var own5 = ST.study(G, R, side); if (own5) { if (G.phase === 'over') return; if (a === 'study') { var hm5 = Math.max.apply(null, G.helpers.map(function (x) { return x.length; })); if (hm5) side(G.helpers.filter(function (x) { return x.length === hm5; })).shift(); } return rivalSaid(G, R, own5, id); } }
     if (a === 'hunt' && (!last || bold)) { if (G.tg && !G.tg.done && (R.row === G.tg.r || R.note === G.tg.r)) { G.tg = Object.assign({}, G.tg, { done: true }); R.vp += V.GUARD_VP; said = 'beats ' + (G.tg.open ? V.GUARD[G.tg.id].name : 'the guardian of the climb'); if (wild) said += rivalNote(G, R, side); return rivalSaid(G, R, said, id); } var gs = row(G.sites.filter(function (x) { return x.guard && x.occ === -2; }), Math.max); if (gs) { said = 'beats ' + V.GUARD[gs.guard].name; R.vp += V.GUARD_VP; G.ev.push({ s: -2, k: 'rivalbeat', site: G.sites.indexOf(gs) }); gs.guard = null; if (wild) said += rivalNote(G, R, side); } else a = 'study'; }
@@ -5806,15 +6012,15 @@ window.VG_MUSIC=[];
     if (a === 'buyi' || a === 'buya') {
       var take = function (want, top) {
         var C = G.row.map(function (x, r) { return r; }).filter(function (r) { return G.row[r] && card(G.row[r]).t === want && !card(G.row[r]).block; }), pv = function (r) { return card(G.row[r]).vp; }; if (!C.length) return null;
-        var bv = (top ? Math.max : Math.min).apply(null, C.map(pv)), best = side(C.filter(function (r) { return pv(r) === bv; })), cd = card(G.row[best]); R.vp += cd.vp; G.row[best] = null; G.ev.push({ s: -2, k: 'rivalbuy', r: best }); refillRow(G); met(G, -2, want); return cd.name;
+        var bv = (top ? Math.max : Math.min).apply(null, C.map(pv)), best = side(C.filter(function (r) { return pv(r) === bv; })), cd = card(G.row[best]); R.vp += cd.vp; ST.crewTook(G, cd.id); G.row[best] = null; G.ev.push({ s: -2, k: 'rivalbuy', r: best }); refillRow(G); met(G, -2, want); return cd.name;
       }, A = a === 'buyi' ? ['item', 'art'] : ['art', 'item'], got = [take(A[0], bold), wild ? take(A[1], false) : null].filter(Boolean);
       if (got.length) said = 'takes ' + got.join(' and ') + ' from the stall';
     }
     rivalSaid(G, R, said, id);
   }
   function rivalClimb(G, R, side) {
-    var B = V.bd(G); if (B.day) return crewDay(G, R, side); if (R.row < B.TOP) { if (ST.on(G)) ST.leftStone(G, R); var nr = nextRow(G, 'g', R.row), nx = side(B.TRACK[nr].sp.map(function (x, n) { return x.from.indexOf(R.rs) >= 0 && x.k !== 'n' && !x.off ? { n: x.same == null ? n : x.same } : null; }).filter(Boolean)); R.row = nr; R.rs = nx.n; delete G.tiles[R.row + '.' + nx.n]; if (G.pool && G.pool[R.row]) G.pool[R.row].shift(); if (G.z) rival5(G, R.row, nx.n, 'g'); if (snake(G) && R.row === 4 && !ST.on(G)) G.rescue.shift(); if (snake(G) && R.row === 7) G.seven.shift(); if (R.row === B.TOP) { G.templeOrder.push(-2); G.tstack.shift(); } met(G, -2, 'glass'); return 'climbs to ' + (R.row === B.TOP ? 'the temple' : 'step ' + R.row); }
-    var t6 = side([1, 2].filter(function (i) { return G.temple[i] > 0; })); if (t6) { G.temple[t6]--; R.vp += 6; met(G, -2, 'glass'); return 'takes a temple tile worth 6'; } return '';
+    var B = V.bd(G); if (B.day) return crewDay(G, R, side); if (R.row < B.TOP) { if (ST.on(G)) ST.leftStone(G, R); var nr = nextRow(G, 'g', R.row), nx = side(B.TRACK[nr].sp.map(function (x, n) { return x.from.indexOf(R.rs) >= 0 && x.k !== 'n' && !x.off ? { n: x.same == null ? n : x.same } : null; }).filter(Boolean)); R.row = nr; R.rs = nx.n; delete G.tiles[R.row + '.' + nx.n]; if (G.pool && G.pool[R.row]) G.pool[R.row].shift(); if (G.z) rival5(G, R.row, nx.n, 'g'); if (snake(G) && R.row === 4 && ST.starts(G)) G.rescue.shift(); if (snake(G) && R.row === 7) G.seven.shift(); if (R.row === B.TOP) { G.templeOrder.push(-2); G.tstack.shift(); } met(G, -2, 'glass'); return 'climbs to ' + (R.row === B.TOP ? 'the temple' : 'step ' + R.row); }
+    var t6 = side([1, 2].filter(function (i) { return G.temple[i] > 0; })); if (t6) { if (!ST.six(G)) G.temple[t6]--; R.vp += 6; met(G, -2, 'glass'); return 'takes a temple tile worth 6'; } return '';
   }
   // the fierce hunt: the notebook follows, never above the magnifier; it takes the extras on its way
   function rivalNote(G, R, side) {
@@ -5828,7 +6034,7 @@ window.VG_MUSIC=[];
     G.p.forEach(function (p, i) {
       for (var k in p.res) if (p.res[k] < 0 || p.res[k] !== Math.floor(p.res[k])) errs.push('seat ' + i + ' ' + k + ' = ' + p.res[k]);
       var on = 0; G.sites.forEach(function (x) { on += (x.occ === i) + (x.o2 === i); }); if (on + p.ex + (p.tent ? 1 : 0) !== expl(p)) errs.push('seat ' + i + ' explorers ' + on + '+' + p.ex);
-      if (p.note > topOf(p) + (p.lead === 'reporter' ? 1 : 0) && !(ST.on(G) && G.z.st.ch === 4)) errs.push('seat ' + i + ' notebook above magnifier'); dn += p.pile || 0; if (p.glass > V.bd(G).TOP) errs.push('seat ' + i + ' glass too high'); if (mates(p) > 2) errs.push('seat ' + i + ' has 3 helpers'); hs += mates(p);
+      if (p.note > topOf(p) + (p.lead === 'reporter' ? 1 : 0) && !(ST.on(G) && G.z.st.ch % 10 === 4)) errs.push('seat ' + i + ' notebook above magnifier'); dn += p.pile || 0; if (p.glass > V.bd(G).TOP) errs.push('seat ' + i + ' glass too high'); if (mates(p) > roomFor(p)) errs.push('seat ' + i + ' has 3 helpers'); hs += mates(p);
       p.deck.concat(p.hand, p.play, p.exiled).forEach(function (id) { var c = card(id); if (!c) return errs.push('bad card ' + id); if (id === 'dread') dn++; else { if (seen[id + (c.t === 'basic' ? i : '')]) errs.push('dup owned ' + id); seen[id + (c.t === 'basic' ? i : '')] = 1; } });
     });
     G.row.concat(G.items, G.arts, G.gone || [], G.mart || [], [].concat.apply([], G.p.map(function (p) { return p.shelf || []; }))).forEach(function (id) { if (id) { if (seen[id]) errs.push('dup ' + id); seen[id] = 1; } });
@@ -5841,9 +6047,9 @@ window.VG_MUSIC=[];
   function text(G) {
     return 'Round ' + G.round + '/' + G.rounds + ' turn ' + G.turn + (G.q ? ' q=' + G.q.h : '') + '\n' + G.p.map(function (p, i) { return i + ' ' + p.name + ' ' + JSON.stringify(p.res) + ' hand ' + p.hand.join(',') + ' note ' + p.note + ' glass ' + p.glass + ' vp ' + score(G, i).total; }).join('\n');
   }
-  // the second story (tale.js) works through these; outside of it ST.on(G) is null
-  var ST = V.SAGA.make({ card: card, log: log, nm: nm, setz: setz, shuf: shuf, swapped: swapped, refillRow: refillRow, rivalClimb: rivalClimb, rivalTurn: rivalTurn, payPlan: payPlan, spendTravel: spendTravel, afford: afford, mine: mine, steps: steps, step: step, canStep: canStep, has: has, pay: pay, less: less, endTurn: endTurn, takeDread: takeDread, score: score, rivalScore: rivalScore });
-  var VG = { ST: ST, posOf: posOf, topOf: topOf, vpAt: vpAt, ways7: ways7, altars7: altars7, minus7: minus7, score7: score7, rvOf: rvOf, priceOf: priceOf, lvlOf: lvlOf, newGame: newGame, stopGame: stopGame, moves: moves, apply: function (G, m) { var r = apply(G, m); if (r.ok && G.z && G.z.dk) back7(G); if (r.ok && ST.on(G)) ST.tick(G); return r; }, actor: actor, score: score, rivalScore: rivalScore, goalOf: goalOf, fierce: fierce, check: check, text: text, clone: clone, sim: sim, trOf: trOf, mayGo: mayGo, payPlan: payPlan, planOf: planOf, canOps: canOps, canGuard: canGuard, digCost: digCost, steps: steps, freeSite: freeSite, known: known, seen: seen, pile: pile, loose: loose, mine: mine, card: card, cardCost: cardCost, less: less, has: has, same: same, rowOf: rowOf, arrow: arrow, expl: expl, slotsOf: slotsOf, giftsOf: giftsOf, freeSlots: freeSlots, openSlots: openSlots, right5: right5, newsOpen: newsOpen, rowDone: rowDone, written: written, gone5: gone5, split5: split5, artsAt: artsAt, mates: mates, setz: setz, snacks: snacks, snackCost: snackCost, afford: afford, artTab: artTab, onStep: onStep, canStep: canStep, tilesFor: tilesFor, nextRow: nextRow, snake: snake, rites: rites, reached: reached, rng: rng, shuf: shuf, nItems: nItems, CAN: CAN, V: V };
+  // the stories (tale.js, scholar.js) work through these; outside ST.on(G) is null
+  var ST = V.SAGA.make({ card: card, log: log, nm: nm, setz: setz, shuf: shuf, swapped: swapped, refillRow: refillRow, rivalClimb: rivalClimb, rivalTurn: rivalTurn, payPlan: payPlan, spendTravel: spendTravel, afford: afford, mine: mine, steps: steps, step: step, canStep: canStep, has: has, pay: pay, less: less, endTurn: endTurn, takeDread: takeDread, score: score, rivalScore: rivalScore, rng: rng, runOps: runOps });
+  var VG = { ST: ST, posOf: posOf, topOf: topOf, vpAt: vpAt, ways7: ways7, altars7: altars7, minus7: minus7, score7: score7, rvOf: rvOf, priceOf: priceOf, lvlOf: lvlOf, newGame: newGame, stopGame: stopGame, moves: moves, apply: function (G, m) { var r = apply(G, m); if (r.ok && G.z && G.z.dk) back7(G); if (r.ok && ST.on(G)) ST.tick(G); return r; }, actor: actor, score: score, rivalScore: rivalScore, goalOf: goalOf, fierce: fierce, check: check, text: text, clone: clone, sim: sim, trOf: trOf, mayGo: mayGo, payPlan: payPlan, planOf: planOf, canOps: canOps, canGuard: canGuard, digCost: digCost, steps: steps, freeSite: freeSite, known: known, seen: seen, pile: pile, loose: loose, mine: mine, card: card, cardCost: cardCost, less: less, has: has, same: same, rowOf: rowOf, arrow: arrow, expl: expl, slotsOf: slotsOf, giftsOf: giftsOf, freeSlots: freeSlots, openSlots: openSlots, right5: right5, newsOpen: newsOpen, rowDone: rowDone, written: written, gone5: gone5, split5: split5, artsAt: artsAt, mates: mates, roomFor: roomFor, setz: setz, snacks: snacks, snackCost: snackCost, afford: afford, artTab: artTab, onStep: onStep, canStep: canStep, tilesFor: tilesFor, nextRow: nextRow, snake: snake, rites: rites, reached: reached, rng: rng, shuf: shuf, nItems: nItems, CAN: CAN, V: V };
   if (typeof module !== 'undefined' && module.exports) module.exports = VG; else root.VG = VG;
 })(typeof window !== 'undefined' ? window : this);
 
@@ -6766,8 +6972,8 @@ function movesFor(k, x) {
   if (k === 'site') return L.filter(m => siteOfRef(m.s) === x && (m.t === 'dig' || m.t === 'disc' || m.t === 'beat' || m.t === 'write'));
   if (k === 'row') return L.filter(m => m.t === 'buy' && m.r === x);
   if (k === 'hand') return L.filter(m => m.t === 'play' && m.i === x);
-  if (k === 'track') return L.filter(m => m.t === 'res' || m.t === 'temple' || (m.t === 'beat' && (m.s === 't' || String(m.s)[0] === 'b')) || m.t === 'gate' || m.t === 'fog' || m.t === 'altar' || m.t === 'cave');
-  if (k === 'chap') return L.filter(m => m.t === 'fog' || m.r === 'y0');
+  if (k === 'track') return L.filter(m => m.t === 'res' || m.t === 'temple' || (m.t === 'beat' && (m.s === 't' || String(m.s)[0] === 'b')) || m.t === 'gate' || m.t === 'fog' || m.t === 'back' || m.t === 'altar' || m.t === 'cave');
+  if (k === 'chap') return L.filter(m => m.t === 'fog' || m.r === 'y0' || m.t === 'back' || m.t === 'plane');
   if (k === 'enc') return L.filter(m => m.t === 'enc' && m.k === x); if (k === 'bag') return L.filter(m => m.t === 'buy' && typeof m.r === 'string' && m.r[0] === 'x');
   if (k === 'lead') return L.filter(m => m.t === 'news' || m.t === 'camp' || m.t === 'bird' || (m.t === 'buy' && typeof m.r === 'string' && m.r[0] === 's'));
   if (k === 'idol') return L.filter(m => m.t === 'idol' && m.k === x);
@@ -7116,14 +7322,14 @@ function climbSlip(ms, no) {
 function aimSlip(k) {
   const me = G.p[UI.view], T = table(), mine = T.P.find(x => x.i === UI.view).sc, o = T.P.filter(x => x.i !== UI.view).sort((a, b) => b.n - a.n)[0], vs = o ? ` ${short(o.i)}: ${o.sc[k]}.` : '', head = (t, s) => `<h3>${t}</h3><p>${s}</p>`;
   if (k === 'research') return climbSlip(movesFor('track'), t => t ? `<p class="no">${esc(t)}</p>` : '');
-  if (k === 'temple') return V.bd(G).x7 || me.glass >= TOP() || (V.bd(G).low && TOP() - me.glass < 3) ? climbSlip(movesFor('track'), () => '') : head('Temple tiles', `You: ${mine.temple}.${vs} Only a magnifier in the temple can take them. Yours has ${TOP() - me.glass} steps to go.`) + '<div class="tiles">' + V.bd(G).TEMPLE.map((t, i) => `<p class="row"><span class="g"><b>${t.vp}</b>${ic('star', 'points')}</span><small>for</small>${price(t.cost)}<small>${G.temple[i]} left</small></p>`).join('') + '</div>';
+  if (k === 'temple') return V.bd(G).x7 || me.glass >= TOP() || (V.bd(G).low && TOP() - me.glass < 3) ? climbSlip(movesFor('track'), () => '') : head('Temple tiles', `You: ${mine.temple}.${vs} Only a magnifier in the temple can take them. Yours has ${TOP() - me.glass} steps to go.`) + '<div class="tiles">' + V.bd(G).TEMPLE.map((t, i) => `<p class="row"><span class="g"><b>${t.vp}</b>${ic('star', 'points')}</span><small>for</small>${price(t.cost)}<small>${G.temple[i] > 50 ? 'enough' : G.temple[i]} left</small></p>`).join('') + '</div>';
   if (k === 'idols') { const e = VG.score(G, UI.view).slots, L = lackHTML(lack({ compass: 3 })); return head('Idols and shrines', `You: ${mine.idols}.${vs} ${me.idols.length} ${me.idols.length === 1 ? 'idol' : 'idols'} at 3 points, empty shrines ${e}.`) + pg(W1({ compass: 3 }) + '<span class="g"><b>and a trip</b></span>', star(3) + '<span class="g"><b>its gift and the goods of a ruin</b></span>') + '<p class="sm">A deep ruin costs 6 compasses and holds two idols. A guardian wakes at each.</p>' + (L || '<p><b>You can pay the compasses for a ruin.</b></p>'); }
   if (k === 'guards') { const A = G.sites.map((x, i) => ({ x, i })).filter(z => z.x.guard); return head('Guardians', `You: ${mine.guards}.${vs} 5 points each. Beat one where your explorer stands.`) + (A.length ? A.map(z => { const g = V.GUARD[z.x.guard], l = lack(g.cost, g.tr); return `<div class="grow sm2">${PIC.guard(z.x.guard)}<p><b>${esc(g.name)}</b>, ${esc(siteName(z.x))}${VG.mine(z.x, UI.view) ? ' (you are here)' : ''}<br>${gPrice(g)} ${Object.keys(l).length ? '<i>you lack ' + esc(list(Object.keys(l).map(q => q === 'trip' ? 'the trip' : l[q] + ' ' + rw(q, l[q])))) + '</i>' : '<i class="ok">you can pay this</i>'}</p></div>`; }).join('') : '<p class="sm">None is awake. One wakes at every ruin you find.</p>'); }
   if (k === 'cards') { const R = G.row.map((id, r) => ({ id, r })).filter(z => z.id).sort((a, b) => V.CARDS[b.id].vp - V.CARDS[a.id].vp || V.CARDS[a.id].cost - V.CARDS[b.id].cost).slice(0, 3); return head('Cards', `You: ${mine.cards}.${vs} Every card you own counts its points, and works for you until then.`) + '<div class="tiles">' + R.map(z => { const c = V.CARDS[z.id]; return `<p class="row"><span class="g"><b>${c.vp}</b>${ic('star', 'points')}</span>${esc(c.name)} <small>for</small> ${price(VG.cardCost(z.id))}</p>`; }).join('') + '</div><p class="sm">Items cost coins. Artifacts cost compasses and work at once.</p>'; }
   const g = G.sites.filter(x => x.guard && VG.mine(x, UI.view)).length; return head('Dread', `You: ${String(mine.fear).replace('-', '−')}.${vs.replace('-', '−')} Each Dread card costs 1 point.`) + `<p>${g ? `<b>${g} more tonight:</b> an explorer stands beside a guardian.` : 'You take one for each explorer that comes home from a guardian.'}</p><p class="sm">Cards that say "drop 1" throw one out for good. Until then it pays a Boot.</p>`;
 }
 // ---------------------------------------------------------------- a rival is somebody: what he likes, what he wants this round, where I can get in his way
-function deedOf(t) { return t.t === 'altar' ? 'call an altar' : t.t === 'cave' ? 'take a way into the rock' : t.t === 'res' ? (t.row === TOP() ? 'reach the temple' : (t.k === 'g' ? 'climb to step ' : 'bring the notebook to step ') + t.row) : t.t === 'beat' ? 'beat the ' + V.GUARD[t.guard].name.replace(/^The /, '') : t.t === 'disc' ? 'find a ' + (G.sites[t.site].lvl === 2 ? 'deep ' : '') + 'ruin' : t.t === 'temple' ? 'take a temple tile' : t.t === 'dig' ? 'dig at the ' + V.SITE[G.sites[t.site].tile].name : t.t === 'buy' ? 'buy ' + V.CARDS[t.card].name : t.t === 'play' ? 'play ' + V.CARDS[t.card].name : t.t === 'camp' ? 'call ' + V.HELP[t.wait].name + ' into the camp' : t.t === 'bird' ? 'call the hawk back' : ''; }
+function deedOf(t) { return t.t === 'altar' ? 'call an altar' : t.t === 'cave' ? 'take a way into the rock' : t.t === 'res' ? (t.row === TOP() ? 'reach the temple' : (t.k === 'g' ? 'climb to step ' : 'bring the notebook to step ') + t.row) : t.t === 'beat' ? 'beat the ' + V.GUARD[t.guard].name.replace(/^The /, '') : t.t === 'disc' ? 'find a ' + (G.sites[t.site].lvl === 2 ? 'deep ' : '') + 'ruin' : t.t === 'temple' ? 'take a temple tile' : t.t === 'dig' ? 'dig at the ' + V.SITE[G.sites[t.site].tile].name : t.t === 'buy' ? 'buy ' + V.CARDS[t.card].name : t.t === 'play' ? 'play ' + V.CARDS[t.card].name : t.t === 'camp' ? 'call ' + V.HELP[t.wait].name + ' into the camp' : t.t === 'bird' ? 'call the hawk back' : t.t === 'plane' ? 'mend the plane' : t.t === 'back' ? 'give back a tile worth 2 for a compass' : ''; }
 const BIGT = { res: 4, beat: 5, disc: 4, temple: 5, buy: 2 };
 function readRivals() {   // once at the start of my turn: his plan as if nobody were in his way
   UI.want = {}; UI.intent = {}; if (!G || G.phase !== 'play' || inLesson()) return;
@@ -7155,7 +7361,7 @@ function passSlip() {
 // a question from a card: drop a card, or choose one of two
 function renderQ(q) {
   const b = $('#qbox'); if (!q || SITEQ[q.h] || (q.h === 'buy' && (!q.d.top || q.d.shut) && !shelfAsk(q)) || q.h === 'use' || ROWQ[q.h]) { b.hidden = $('#qshade').hidden = true; b.innerHTML = ''; return; } const ms = VG.moves(G), p = G.p[UI.view], some = ms.some(m => m.v === null), skip = l => some ? mvBtn({ t: 'ans', v: null }, l, 'alt') : '', big = (m, pic, t, s) => mvBtn(m, `<span class="qp">${pic}</span><span><b>${t}</b><small>${s}</small></span>`, 'hire');
-  const H = { or: () => `<h3>${q.d.why === 'put' ? 'Where does it go?' : q.d.why === 'snack' ? 'Which snack do you pay?' : q.d.why === 'left' ? 'Drop the first item of the stall?' : q.d.left ? 'Pick ' + (q.d.left > 1 ? q.d.left + ' different things' : 'one') : q.d.may ? 'Use the ' + esc(V.CARDS[q.d.may].name) + ' now?' : q.d.two ? 'Pick two different things' : 'Choose one'}</h3><div class="ch">${q.d.opts.map((o, i) => { const m = ms.find(x => x.v === i); return m ? mvBtn(m, effHTML(o) || 'Nothing', 'gift', '', V.opText(o)) : `<button type="button" class="btn gift" disabled>${effHTML(o)}</button>`; }).join('')}</div>${skip(q.d.may ? 'Not now' : q.d.why === 'put' ? 'Under my deck' : q.d.why === 'left' ? 'Leave it' : q.d.opts.length === 1 ? 'No thanks' : 'Neither')}`,
+  const H = { mark: () => mark1(ms), or: () => `${card1(q)}<h3>${card1(q) ? 'Choose one' : q.d.why === 'put' ? 'Where does it go?' : q.d.why === 'snack' ? 'Which snack do you pay?' : q.d.why === 'left' ? 'Drop the first item of the stall?' : q.d.left ? 'Pick ' + (q.d.left > 1 ? q.d.left + ' different things' : 'one') : q.d.may ? 'Use the ' + esc(V.CARDS[q.d.may].name) + ' now?' : q.d.two ? 'Pick two different things' : 'Choose one'}</h3><div class="ch">${q.d.opts.map((o, i) => { const m = ms.find(x => x.v === i); return m ? mvBtn(m, effHTML(o) || 'Nothing', 'gift', '', V.opText(o)) : `<button type="button" class="btn gift" disabled>${effHTML(o)}</button>`; }).join('')}</div>${skip(q.d.may ? 'Not now' : q.d.why === 'put' ? 'Under my deck' : q.d.why === 'left' ? 'Leave it' : q.d.opts.length === 1 ? 'No thanks' : 'Neither')}`,
     ...boxQ(q, ms, p, skip, big),
     keep: () => `<h3>You pass</h3><p>Touch a card you want to keep. The others go under your deck.</p><div class="ch cds">${ms.filter(m => m.v !== null).map(m => qCard(m, p.hand[m.v])).join('')}</div>${skip(q.d.k.length ? 'That is all' : 'Keep none')}`,
     mate: () => `<h3>Who leaves?</h3><p>The new one is as well trained, and ready.</p><div class="hl">${ms.filter(m => m.v !== null).map(m => { const h = p.helpers[m.v], A = V.HELP[h.id]; return big(m, PIC.help(A.job, h.gold), esc(helpName(A.id)), esc(cap1(V.opText(A[h.gold ? 'g' : 's']))) + '.'); }).join('')}</div>${skip('Nobody')}`,
@@ -7305,8 +7511,8 @@ function caption(m, s, g) {
   const n = short(s), p = g.p[s];
   switch (m.t) {
     case 'play': return `${n} plays ${V.CARDS[p.hand[m.i]].name}.`; case 'dig': return `${n} sends an explorer to the ${V.SITE[g.sites[m.s].tile].name}.`; case 'disc': return `${n} discovers a ruin!`;
-    case 'camp': return `${n} calls ${helpName(g.helpers[m.k][0])} into the camp.`; case 'bird': return `${n} calls the hawk back.`; case 'beat': return `${n} beats the ${V.GUARD[gdAt(g, m.s)].name.replace(/^The /, '')}!`; case 'buy': return `${n} buys ${V.CARDS[rowId(g, s, m.r)].name}.`; case 'altar': case 'cave': return cap7(m, n); case 'fog': return `${n} pushes the fog one step up.`; case 'gate': return `${n} opens the way with a tile.`; case 'res': if (m.k === 'f') return `${n} brings the professor one step up.`; return m.n === 9 || VG.nextRow(g, m.k, VG.posOf(g, s, m.k).r) === TOP() ? `${n} reaches the temple!` : `${n} brings the ${m.k === 'g' ? (lanOf(p) ? 'lantern' : 'magnifier') : 'notebook'} to step ${VG.nextRow(g, m.k, VG.posOf(g, s, m.k).r)}.`; case 'temple': return `${n} takes a temple tile.`;
-    case 'pass': return `${n} passes for this round.`; case 'boon': return m.alt === 'con' ? `${n} frightens the convoy.` : `${n} uses the gift of the ${V.GUARD[p.guards[m.k].id].name.replace(/^The /, '')}.`; case 'asst': return `${n} asks ${helpName(p.helpers[m.k].id)}.`; case 'idol': return `${n} sets an idol in a shrine.`; case 'enc': return `${n} comes back to an encounter: ${V.ENC[p.z.enc[m.k]].name}.`; case 'write': return `${n} writes about the ${V.SITE[g.sites[m.s].tile].name}.`; case 'news': return `${n} prints an article.`; default: if (g.q && m.v !== null) { const h = g.q.h, v = m.v; if (h === 'hire') return `${n} hires ${helpName(g.helpers[v][0])}.`; if (h === 'up') return `${n} trains ${V.HELP[p.helpers[v].id].name} to gold.`; if (h === 'exile') return v.z === 'tile' ? `${n} drops a fear tile.` : `${n} drops ${V.CARDS[p[v.z][v.i]].name} for good.`; if (h === 'use') return `${n} uses up ${V.CARDS[p.hand[v]].name}.`; if (h === 'buy') return `${n} takes ${V.CARDS[rowId(g, s, v)].name}.`; if (BOXCAP[h]) return `${n} ${BOXCAP[h](g, p, v)}.`; if (h === 'or') return `${n} picks: ${V.opText(g.q.d.opts[v]) || 'nothing'}.`; if (h === 'wake') return `${n} wakes ${V.HELP[p.helpers[v].id].name}.`; if (h === 'rescue') return `${n} rescues ${helpName(g.rescue[v])}.`; if (h === 'look') return `${n} looks at the deck and keeps a card.`; if (h === 'back') return `${n} puts a card back.`; if (h === 'dug') return `${n} takes an old item: ${V.CARDS[v].name}.`; if (h === 'tile') return `${n} picks an extra.`; if (h === 'beat') return `${n} beats the ${V.GUARD[gdAt(g, v)].name.replace(/^The /, '')}!`; if (h === 'go' && !g.sites[v].tile) return `${n} discovers a ruin!`; if (h === 'keep') return `${n} keeps ${V.CARDS[p.hand[v]].name}.`; if (h === 'mate') return `${n} lets ${V.HELP[p.helpers[v].id].name} go.`; if (h === 'swap') return `${n} takes ${helpName(g.helpers[v][0])}.`; if (h === 'home') return `${n} calls an explorer home.`; if (h === 'gfrom') return `${n} sends off the ${V.GUARD[g.sites[v].guard].name.replace(/^The /, '')}.`; if (h === 'act' || h === 'own') return `${n} takes the goods of the ${V.SITE[g.sites[v].tile].name}.`; if (h === 'gto') return `${n} sends a guardian to the ${V.SITE[g.sites[v].tile].name}.`; if (SITEQ[h]) return `${n} goes to the ${V.SITE[g.sites[v].tile].name}.`; } return `${n} chooses.`;
+    case 'camp': return `${n} calls ${helpName(g.helpers[m.k][0])} into the camp.`; case 'bird': return `${n} calls the hawk back.`; case 'beat': return `${n} beats the ${V.GUARD[gdAt(g, m.s)].name.replace(/^The /, '')}!`; case 'buy': return `${n} buys ${V.CARDS[rowId(g, s, m.r)].name}.`; case 'altar': case 'cave': return cap7(m, n); case 'fog': return `${n} pushes the fog one step up.`; case 'gate': return `${n} opens the way with a tile.`; case 'plane': return `${n} mends the plane.`; case 'back': return `${n} gives back a tile worth 2.`; case 'res': if (m.k === 'f') return `${n} brings the professor one step up.`; return m.n === 9 || VG.nextRow(g, m.k, VG.posOf(g, s, m.k).r) === TOP() ? `${n} reaches the temple!` : `${n} brings the ${m.k === 'g' ? (lanOf(p) ? 'lantern' : 'magnifier') : 'notebook'} to step ${VG.nextRow(g, m.k, VG.posOf(g, s, m.k).r)}.`; case 'temple': return `${n} takes a temple tile.`;
+    case 'pass': return `${n} passes for this round.`; case 'boon': return m.alt === 'con' ? `${n} frightens the convoy.` : `${n} uses the gift of the ${V.GUARD[p.guards[m.k].id].name.replace(/^The /, '')}.`; case 'asst': return `${n} asks ${helpName(p.helpers[m.k].id)}.`; case 'idol': return `${n} sets an idol in a shrine.`; case 'enc': return `${n} comes back to an encounter: ${V.ENC[p.z.enc[m.k]].name}.`; case 'write': return `${n} writes about the ${V.SITE[g.sites[m.s].tile].name}.`; case 'news': return `${n} prints an article.`; default: if (g.q && m.v !== null) { const h = g.q.h, v = m.v; if (h === 'mark') return `${n} opens ${rowW(v)}.`; if (h === 'hire') return `${n} hires ${helpName(g.helpers[v][0])}.`; if (h === 'up') return `${n} trains ${V.HELP[p.helpers[v].id].name} to gold.`; if (h === 'exile') return v.z === 'tile' ? `${n} drops a fear tile.` : `${n} drops ${V.CARDS[p[v.z][v.i]].name} for good.`; if (h === 'use') return `${n} uses up ${V.CARDS[p.hand[v]].name}.`; if (h === 'buy') return `${n} takes ${V.CARDS[rowId(g, s, v)].name}.`; if (BOXCAP[h]) return `${n} ${BOXCAP[h](g, p, v)}.`; if (h === 'or') return `${n} picks: ${V.opText(g.q.d.opts[v]) || 'nothing'}.`; if (h === 'wake') return `${n} wakes ${V.HELP[p.helpers[v].id].name}.`; if (h === 'rescue') return `${n} rescues ${helpName(g.rescue[v])}.`; if (h === 'look') return `${n} looks at the deck and keeps a card.`; if (h === 'back') return `${n} puts a card back.`; if (h === 'dug') return `${n} takes an old item: ${V.CARDS[v].name}.`; if (h === 'tile') return `${n} picks an extra.`; if (h === 'beat') return `${n} beats the ${V.GUARD[gdAt(g, v)].name.replace(/^The /, '')}!`; if (h === 'go' && !g.sites[v].tile) return `${n} discovers a ruin!`; if (h === 'keep') return `${n} keeps ${V.CARDS[p.hand[v]].name}.`; if (h === 'mate') return `${n} lets ${V.HELP[p.helpers[v].id].name} go.`; if (h === 'swap') return `${n} takes ${helpName(g.helpers[v][0])}.`; if (h === 'home') return `${n} calls an explorer home.`; if (h === 'gfrom') return `${n} sends off the ${V.GUARD[g.sites[v].guard].name.replace(/^The /, '')}.`; if (h === 'act' || h === 'own') return `${n} takes the goods of the ${V.SITE[g.sites[v].tile].name}.`; if (h === 'gto') return `${n} sends a guardian to the ${V.SITE[g.sites[v].tile].name}.`; if (SITEQ[h]) return `${n} goes to the ${V.SITE[g.sites[v].tile].name}.`; } return `${n} chooses.`;
   }
 }
 function diff(was, s) { if (s < 0) return { res: {}, vp: 0 }; const a = G.p[s].res, b = was.p[s].res, res = {}; V.RES.forEach(k => { if (a[k] !== b[k]) res[k] = a[k] - b[k]; }); return { res, vp: VG.score(G, s).total - VG.score(was, s).total }; }
@@ -7418,7 +7624,7 @@ function showTitle() {
     <div class="tpost"><div class="tbtns">${sv ? '<button type="button" class="btn" data-a="loadsave">Continue<small>your last game</small></button>' : ''}${done ? play + first : first + play}<button type="button" class="btn" data-a="story">Journey<small>${esc(campLine())}</small></button></div></div>
     <button type="button" class="ttag" data-a="tset" aria-expanded="${!!UI.tset}">Rivals and island</button>
     ${UI.tset === 'box' ? boxPanel() : ''}<div class="tsets" ${UI.tset && UI.tset !== 'box' ? '' : 'hidden'}><b>Who comes along?</b><div class="seg">${[[1, '1 rival'], [2, '2'], [3, '3'], [0, 'Alone']].map(([v, l]) => `<button type="button" class="chipb${o.opp === v && !o.hot ? ' on' : ''}" data-a="opt" data-k="opp" data-v="${v}" aria-pressed="${o.opp === v && !o.hot}">${l}</button>`).join('')}<button type="button" class="chipb${o.hot ? ' on' : ''}" data-a="opt" data-k="hot" data-v="${o.hot ? 0 : 1}" aria-pressed="${!!o.hot}">Friends</button></div>
-    ${o.opp === 0 && !o.hot ? `<b>How strong is the crew?</b>` : ''}<div class="seg">${o.opp === 0 && !o.hot ? (BOXES().fierce ? [5, 6, 7, 8, 9, 10] : [0, 1, 2, 3, 4, 5]).map(v => `<button type="button" class="chipb num${o.solo === v ? ' on' : ''}" data-a="opt" data-k="solo" data-v="${v}" aria-label="Level ${v}" aria-pressed="${o.solo === v}">${v}</button>`).join('') : ['easy', 'normal', 'hard'].map(v => `<button type="button" class="chipb${o.lvl === v ? ' on' : ''}" data-a="opt" data-k="lvl" data-v="${v}" aria-pressed="${o.lvl === v}">${cap1(v)}</button>`).join('')}</div>${o.opp === 0 && !o.hot ? alonePanel() + '<button type="button" class="btn" data-a="tale">The second story<small>six chapters, alone</small></button>' : ''}<b>Which side of the island?</b><div class="seg">${[[1, 'Near shore', 'Start here'], [2, 'Far shore', 'Lost explorers']].map(([v, l, t]) => `<button type="button" class="chipb${(o.side || 1) === v ? ' on' : ''}" data-a="opt" data-k="side" data-v="${v}" aria-pressed="${(o.side || 1) === v}">${l}<small>${t}</small></button>`).join('')}</div><button type="button" class="btn" data-a="boxes">More for the table<small>${esc(boxWords().slice(2))}</small></button><button type="button" class="btn" data-a="tset">Done</button></div>`;
+    ${o.opp === 0 && !o.hot ? `<b>How strong is the crew?</b>` : ''}<div class="seg">${o.opp === 0 && !o.hot ? (BOXES().fierce ? [5, 6, 7, 8, 9, 10] : [0, 1, 2, 3, 4, 5]).map(v => `<button type="button" class="chipb num${o.solo === v ? ' on' : ''}" data-a="opt" data-k="solo" data-v="${v}" aria-label="Level ${v}" aria-pressed="${o.solo === v}">${v}</button>`).join('') : ['easy', 'normal', 'hard'].map(v => `<button type="button" class="chipb${o.lvl === v ? ' on' : ''}" data-a="opt" data-k="lvl" data-v="${v}" aria-pressed="${o.lvl === v}">${cap1(v)}</button>`).join('')}</div>${o.opp === 0 && !o.hot ? alonePanel() + '<button type="button" class="btn" data-a="tale">The second story<small>six chapters, alone</small></button>' + s1Btn() : ''}<b>Which side of the island?</b><div class="seg">${[[1, 'Near shore', 'Start here'], [2, 'Far shore', 'Lost explorers']].map(([v, l, t]) => `<button type="button" class="chipb${(o.side || 1) === v ? ' on' : ''}" data-a="opt" data-k="side" data-v="${v}" aria-pressed="${(o.side || 1) === v}">${l}<small>${t}</small></button>`).join('')}</div><button type="button" class="btn" data-a="boxes">More for the table<small>${esc(boxWords().slice(2))}</small></button><button type="button" class="btn" data-a="tset">Done</button></div>`;
   st.hidden = false; musicSync();
 }
 UIACT.tset = () => { UI.tset = !UI.tset; showTitle(); };
@@ -7545,20 +7751,20 @@ function storyStep(r, n) {   // what lies on this stone; null = nothing of the s
 }
 function storyBand() {   // fog and water lie across the whole climb
   const S = stS(), y = r => stoneAt(Math.min(r, TOP()), 0)[1]; if (!S) return ''; let h = ''; if (S.fog) h += `<span class="fogb" style="top:${y(S.fog) - 5}%" aria-label="Fog from step ${S.fog} up">${[0, 1, 2].map(i => `<i style="left:${i * 30 - 4}%"></i>`).join('')}</span>`;
-  if (S.tide) h += `<span class="wavb" style="top:${y(S.tide) - 3}%" aria-label="Water up to step ${S.tide}">${wave('rgba(76,156,200,.72)')}<i></i></span>`; return h;
+  h += band1(S); if (S.tide) h += `<span class="wavb" style="top:${y(S.tide) - 3}%" aria-label="Water up to step ${S.tide}">${wave('rgba(76,156,200,.72)')}<i></i></span>`; return h;
 }
 const nextTide = S => S.tide != null && G.phase === 'play' ? S5.TIDE[G.round] : 0;
 // ---------------------------------------------------------------- on a place: meetings, items to pick up, guardians behind guardians, the wreck, closed hills, the convoy
 const roadAt = i => S5.ROAD.indexOf(i);
 function storyPlace(x, i) {
-  const S = stS(); if (!S) return ''; let h = ''; const n = S.tun && S.tun.indexOf(i) >= 0 ? VG.ST.left(G, S, i) : 0;
+  const S = stS(); if (!S) return ''; let h = place1(S, x, i); const n = S.tun && S.tun.indexOf(i) >= 0 ? VG.ST.left(G, S, i) : 0;
   if (S.enc[i] && !x.tile) h += `<span class="mtg" aria-label="A meeting waits here">${PIC.encBack(S.ch)}</span>`; if (S.card && S.card[i]) h += `<span class="mtg itm" aria-label="${esc(V.CARDS[S.card[i]].name)} lies here">${PIC.obj(S.card[i])}</span>`; if (!x.tile && !x.idol && x.idol2) h += '<span class="idl dn" aria-label="A face-down idol">?</span>';
   if (n && (S.hid[i] || []).length) h += `<span class="gd hd" aria-label="${n} guardians sleep here"><b>${n}</b>${ic('guard')}</span>`; else if (n > 1) h += `<span class="cnt" aria-label="${n} guardians">${n}</span>`;
-  if (S.crash && S.crash.left && S.crash.i === i) h += `<span class="cnt" aria-label="${S.crash.left} more uses">${S.crash.left}</span>`; if (x.shut) h += `<span class="shutm">${x.lvl === 0 ? 'under water' : S.tun ? 'closed' : 'closed hill'}</span>`; if (S.ch === 5 && S5.ROAD[S.con] === i) h += `<span class="trk" aria-label="The convoy">${S5SVG(S5PIC.truck)}</span>`; return h;
+  if (S.crash && S.crash.left && S.crash.i === i) h += `<span class="cnt" aria-label="${S.crash.left} more uses">${S.crash.left}</span>`; if (x.shut) h += `<span class="shutm">${S.ch > 10 ? shut1(S, x, i) : x.lvl === 0 ? 'under water' : S.tun ? 'closed' : 'closed hill'}</span>`; if (S.ch === 5 && S5.ROAD[S.con] === i) h += `<span class="trk" aria-label="The convoy">${S5SVG(S5PIC.truck)}</span>`; return h;
 }
 function storySite(i, ms) {   // more lines on the slip of a place
-  const S = stS(), x = G.sites[i]; if (!S) return ''; let h = ''; if (x.shut) h += `<p class="no">${x.lvl === 0 ? 'The sea took this camp.' : S.tun ? (i === 13 && S.lvl === 'hard' && !VG.ST.left(G, S, 9) ? 'Three guardians you beat must go in with you.' : 'Opens when the tunnel below is empty.') : 'Opens when the sea takes the camps, after round 2.'}</p>`;
-  if (S.enc[i] && !x.tile) h += '<p><b>A meeting</b> waits here: now or later, you choose.</p>'; if (S.enc[i] && x.tile && S.tun) h += '<p class="sm">Beat every guardian here for a meeting.</p>'; if (S.card && S.card[i]) { const c = V.CARDS[S.card[i]]; h += `<div class="grow">${PIC.obj(c.id)}<p><b>${esc(c.name)}</b> comes with it, on top of your deck.<br>${esc(cap1(V.opText(c.ops)))}.</p></div>`; }
+  const S = stS(), x = G.sites[i]; if (!S) return ''; let h = S.ch > 10 ? site1(S, x, i) : ''; if (x.shut && S.ch < 11) h += `<p class="no">${x.lvl === 0 ? 'The sea took this camp.' : S.tun ? (i === 13 && S.lvl === 'hard' && !VG.ST.left(G, S, 9) ? 'Three guardians you beat must go in with you.' : 'Opens when the tunnel below is empty.') : 'Opens when the sea takes the camps, after round 2.'}</p>`;
+  if (S.enc[i] && !x.tile) h += '<p><b>A meeting</b> waits here: now or later, you choose.</p>'; if (S.enc[i] && x.tile && S.tun) h += '<p class="sm">Beat every guardian here for a meeting.</p>'; if (S.card && S.card[i]) { const c = V.CARDS[S.card[i]]; h += `<div class="grow">${PIC.obj(c.id)}<p><b>${esc(c.name)}</b> comes with it, ${S.ch > 10 ? 'under' : 'on top of'} your deck.<br>${esc(cap1(V.opText(c.ops)))}.</p></div>`; }
   if (S.crash && S.crash.left && S.crash.i === i) h += `<p class="sm">Use it ${S.crash.left} more ${S.crash.left === 1 ? 'time' : 'times'}: the plane is mended and yours.</p>`; if (S.hid && (S.hid[i] || []).length) h += `<p class="sm">${S.hid[i].length} guardians sleep here. They wake at the first dig.</p>`;
   ((S.more || {})[i] || []).forEach((id, j) => { const m = ms.find(q => (q.s || q.v) === 'm' + i + '.' + j), g = V.GUARD[id]; h += guardRow(id) + (VG.mine(x, UI.view) ? (m ? mvBtn(m, 'Beat it for ' + (gPrice(g) || 'nothing'), 'go') : `<p class="sm">Price: ${gPrice(g)}.</p>`) : ''); });
   if (S.ch === 5 && S5.ROAD[S.con] === i) h += '<p><b>The convoy is here.</b> With your explorer beside it, a guardian gift sends it back.</p>'; return h;
@@ -7568,7 +7774,7 @@ const siteOfRef = v => typeof v === 'string' && v[0] === 'm' ? +v.slice(1).split
 function storyClimb(ms) {
   const S = stS(); if (!S) return ''; let h = ''; const me = G.p[UI.view];
   if (S.fog) { const m = ms.find(q => q.t === 'fog'); h += `<p><b>Fog lies on step ${S.fog}.</b> Nobody climbs into it. ${S.clue ? (S.clue === 1 ? 'One find' : S.clue + ' finds') + ' can push it up.' : 'Find a place to push it up.'}</p>` + (m ? mvBtn(m, 'Push the fog up ' + ic('boot'), 'go') : S.clue ? '<p class="no">You need a Boot for it.</p>' : ''); }
-  if (S.tide != null) h += `<p><b>Tonight the water comes to step ${nextTide(S)}.</b> Your magnifier and the professor must be higher. The notebook takes Dread for each step below it.</p>`;
+  if (S.ch > 10) h += climb1(S, ms); else if (S.tide != null) h += `<p><b>Tonight the water comes to step ${nextTide(S)}.</b> Your magnifier and the professor must be higher. The notebook takes Dread for each step below it.</p>`;
   (S.bars || []).forEach((b, j) => { const g = V.GUARD[b.id], m = ms.find(q => q.t === 'beat' && q.s === 'b' + j), here = VG.ST.barsAt(G, UI.view).indexOf(j) >= 0, c = VG.priceOf(g, b.dbl); h += guardRow(b.id) + `<p class="sm">Bars step ${b.r}${b.n == null ? '' : ', right stone'}. ${b.calm ? 'It brings no Dread at night.' : 'Your marker must stand there. At night it takes Dread.'}</p>` + (here ? pg(W1(c) + trips(g.tr) + useW(g), star(5)) + (m ? mvBtn(m, 'Beat it', 'go') : lackHTML(lack(c, g.tr))) : ''); });
   if (S.gate) { const r = VG.ST.gateAt(G, UI.view), L = ms.filter(q => q.t === 'gate'); if (r) h += `<p><b>A tile bars step ${r}.</b> Buy it for one of these. It is worth 2.</p><div class="tiles">${[3, 4, 5].map(k => { const m = L.find(q => q.k === k), l = price(V.bd(G).TEMPLE[k].cost); return m ? mvBtn(m, l, 'go tile') : `<button type="button" class="btn tile" disabled>${l}</button>`; }).join('')}</div>`; }
   if (S.vil) h += `<p><b>Harrow is on step ${S.vil.r}.</b> ${S.vil.esc ? `Second rite: ${Object.keys(S.vil.f).filter(k => k[0] === '5').length} fear tiles. Have an idol on step 5 before the last tile of round 5.` : S.vil.r > 3 ? 'He comes down to step 3 for the first rite. Be there with an idol.' : `First rite: ${Object.keys(S.vil.f).length} of 4 fear tiles. Have an idol on step 3 before the fourth.`}</p>`;
@@ -7577,11 +7783,11 @@ function storyClimb(ms) {
 }
 function byGuard(ms, k, n) { const m = ms.find(q => q.t === 'res' && q.k === k && q.n === n && q.gd != null); if (!m) return ''; const g = G.p[UI.view].guards[m.gd]; return mvBtn(m, `Pay with ${esc(V.GUARD[g.id].name)} <span class="g"><b>−5</b>${ic('star', 'points')}</span>`, 'alt'); }
 // ---------------------------------------------------------------- the chapter card beside my finds
-function storyChip(L) { const S = stS(); if (!S) return ''; const T = S5.TASK[S.ch], hot = L.some(m => m.t === 'fog' || m.r === 'y0'); return `<button type="button" class="fnd ch5${hot ? ' glow' : ''}" data-a="chap" data-k="0" aria-label="Chapter ${S.ch}: goal and tasks, ${S.got.length} of 3 done">${PIC.encBack(S.ch)}<b>${S.got.length}/3</b></button>`; }
+function storyChip(L) { const S = stS(); if (!S) return ''; if (S.ch > 10) return chip1(S, L); const T = S5.TASK[S.ch], hot = L.some(m => m.t === 'fog' || m.r === 'y0'); return `<button type="button" class="fnd ch5${hot ? ' glow' : ''}" data-a="chap" data-k="0" aria-label="Chapter ${S.ch}: goal and tasks, ${S.got.length} of 3 done">${PIC.encBack(S.ch)}<b>${S.got.length}/3</b></button>`; }
 UIACT.chap = () => pick('chap', 0);
 const taskRow = (a, i, S) => { const n = S ? Math.min(a.of, a.n(G, S, G.p[UI.view])) : 0, ok = S && S.got.indexOf(i) >= 0; return `<div class="${ok ? 'done' : ''}"><span class="qp">${PIC.obj(a.card)}</span><span><b>${esc(a.say)}</b><small>${ok ? 'done' : S ? n + ' of ' + a.of : 'brings ' + esc(V.CARDS[a.card].name)}</small></span><span class="gb">${a.vp ? `<b>${a.vp}</b>${ic('star', 'points')}` : sg(a.sign)}</span></div>`; };
 function chapSlip(ms) {
-  const S = stS(), C = S5.CH[S.ch], f = ms.find(m => m.t === 'fog'), y = ms.find(m => m.r === 'y0'); let h = `<h3>${esc(C.title)}</h3><p><b>Goal:</b> ${esc(C.goal)}</p>`;
+  const S = stS(); if (S.ch > 10) return slip1(S, ms); const C = S5.CH[S.ch], f = ms.find(m => m.t === 'fog'), y = ms.find(m => m.r === 'y0'); let h = `<h3>${esc(C.title)}</h3><p><b>Goal:</b> ${esc(C.goal)}</p>`;
   if (f) h += mvBtn(f, `Push the fog to step ${S.fog + 1} ${ic('boot')}`, 'go', 'gobtn'); if (S.side) { const c = V.CARDS[S.side]; h += `<div class="grow">${PIC.obj(c.id)}<p><b>${esc(c.name)}</b> waits for you.<br>${esc(cap1(V.opText(c.ops)))}.</p></div>` + (y ? mvBtn(y, `Buy it ${price({ compass: 2 })}`, 'go') : `<p class="sm">It costs ${price({ compass: 2 })}.</p>`); }
   if (S.ch === 5) h += `<p>The convoy is on place ${S.con + 1} of ${S5.ROAD.length}.${VG.ST.lane(G) >= 0 ? ' Take the marked card of the stall to send it back.' : ''}</p>`; if (S.tun) h += `<p>Guardians left in the tunnels: ${S.tun.map(i => VG.ST.left(G, S, i)).join(', ')}.</p>`;
   return h + `<p><b>Three tasks</b> for a card on top of your deck:</p><div class="wl tk">${S5.TASK[S.ch].map((a, i) => taskRow(a, i, S)).join('')}</div><button type="button" class="btn alt" data-a="chrules">The rules of this chapter</button>`;
@@ -7591,7 +7797,7 @@ UIACT.chback = () => { $('#stagec').hidden = true; render(); };
 // ---------------------------------------------------------------- what just happened, said once
 const NEWSK = { fog: 1, tide: 2, flood: 3, villain: 4, prof: 3, convoy: 1, gone: 1 };
 function storyNews(was) {
-  if (!stS() || !G.log || !was) return; const L = G.log.slice(-Math.max(0, G.log.length - was.log.length) || G.log.length), ev = (G.ev || []).filter(e => e.k === 'task')[0]; if (ev && !UI.fast) bigTurn(0, 0, 'Task done!', V.CARDS[ev.card].name + ' lies on top of your deck');
+  if (!stS() || !G.log || !was) return; if (in1()) return news1(was); const L = G.log.slice(-Math.max(0, G.log.length - was.log.length) || G.log.length), ev = (G.ev || []).filter(e => e.k === 'task')[0]; if (ev && !UI.fast) bigTurn(0, 0, 'Task done!', V.CARDS[ev.card].name + ' lies on top of your deck');
   const K = L.map(l => l.t).filter(t => /water|sea takes|Harrow|Professor|rite|convoy (rolls|goes)|fog/i.test(t) && !/Task done/.test(t)); UI.s5 = K.slice(-2); if (K.length && G.phase === 'play') UI.tip = K[K.length - 1];
 }
 const storyLine = () => stS() && UI.s5 && UI.s5.length ? `<div class="newt"><div class="tpic" aria-hidden="true">${HERO[stS().ch]()}</div><p>${UI.s5.map(esc).join(' ')}</p></div>` : '';
@@ -7624,12 +7830,12 @@ UIACT.talego = () => { const C = taleGet(); let o; if (TL.solo || !C) o = S5.alo
 function startTale(o) { UI.taleOpt = o; startGame('tale', { np: 1, solo: true, leaders: o.leaders, story: o.story }); const S = stS(); UI.s5 = null; UI.tip = S5.CH[S.ch].goal; render(); }
 // ---------------------------------------------------------------- the end of a chapter
 function taleResult() {
-  const S = stS(), r = VG.ST.result(G), c = S5.CH[S.ch], box = $('#rs'); if (r.win && !S.alone && !UI.resDone) { UI.resDone = true; const C = taleGet(); if (C && C.ch === S.ch) talePut(S5.close(C, r, G)); }
+  const S = stS(); if (S.ch > 10) return result1(S); const r = VG.ST.result(G), c = S5.CH[S.ch], box = $('#rs'); if (r.win && !S.alone && !UI.resDone) { UI.resDone = true; const C = taleGet(); if (C && C.ch === S.ch) talePut(S5.close(C, r, G)); }
   box.innerHTML = `<div class="tbox rbox tale"><h2>${r.win ? 'Chapter won' : 'Chapter lost'}</h2><p>${esc(r.win ? c.win : r.why)}</p><p class="tag2">You ${r.mine}, the crew ${r.rival}${r.add ? ', tasks +' + r.add : ''}: chapter score ${String(r.vp).replace('-', '−')}.</p>${r.got.length || r.signs ? `<div class="s5got">${r.got.map(id => `<span>${PIC.obj(id)}<small>${esc(V.CARDS[id].name)}</small></span>`).join('')}${S.ch < 6 ? r.signs.split('').map(k => `<span class="sgn">${sg(k)}</span>`).join('') : ''}</div>` : ''}<div class="rplayers">${scoreTable()}</div>
     <div class="tbtns row">${r.win ? '<button type="button" class="btn go tbtn" data-a="talegoon">Go on</button>' : `<button type="button" class="btn go tbtn" data-a="taleagain">Try again</button>${S.alone ? '' : '<button type="button" class="btn" data-a="talelose">Accept it: −10</button>'}`}<button type="button" class="btn" data-a="look">See the island</button></div></div>`; box.hidden = false; musicSync(); sfx.play(r.win ? 'win' : 'fear');
 }
 UIACT.talegoon = () => { closeRes(); showTitle(); taleOpen(); };
-UIACT.taleagain = () => { closeRes(); const C = taleGet(), S = stS(), o = UI.taleOpt || (S.alone || !C ? S5.alone(S.ch, S.lvl, G.p[0].lead) : Object.assign(S5.options(C, S.lvl), { leaders: [G.p[0].lead] })); startTale(o); };
+UIACT.taleagain = () => { closeRes(); const C = taleGet(), S = stS(), o = UI.taleOpt || (S.ch > 10 ? again1(S) : S.alone || !C ? S5.alone(S.ch, S.lvl, G.p[0].lead) : Object.assign(S5.options(C, S.lvl), { leaders: [G.p[0].lead] })); startTale(o); };
 UIACT.talelose = () => { const C = taleGet(), S = stS(), r = VG.ST.result(G); if (C && C.ch === S.ch) talePut(S5.close(C, r, G)); closeRes(); showTitle(); taleShow(`<h2>You go on all the same</h2><div class="tpic s5h" aria-hidden="true">${HERO[S.ch]()}</div><p>${esc(S5.CH[S.ch].loss)}</p>${S5.CH[S.ch].pen ? `<p><b>${esc(S5.CH[S.ch].pen)}</b></p>` : ''}<div class="tbtns row"><button type="button" class="btn go" data-a="tale">Go on</button></div>`); };
 // where does a sign go, when there is more than one place for it
 function taleSigns() {
@@ -7639,6 +7845,85 @@ UIACT.talesign = t => { talePut(S5.choose(taleGet(), t.dataset.v)); sfx.play('ta
 function taleRows(C, small) { return `<div class="s5m${small ? ' small' : ''}">${Object.keys(S5.SIGN).map(k => `<div>${sg(k)}${Array.from({ length: S5.LEN[k] }, (x, i) => { const a = k + (i + 1); return `<i class="bd${C.marks[a] ? ' on' : ''}${S5.CARD[a] ? ' pl' : ''}">${S5.TWIN[a] ? `<em>${sg(S5.TWIN[a][0])}</em>` : ''}</i>`; }).join('')}</div>`).join('')}</div>`; }
 UIACT.talemap = () => { const C = taleGet(), W = S5.WAYS, n = w => Object.keys(W[w]).reduce((s, k) => s + W[w][k] * S5.count(C.marks, k), 0); taleShow(`<h2>Your paths</h2>${taleRows(C)}<p class="sm">Gold rings are plot points. Two signs in one place: it counts for both. Leader ${n('lead')}, beasts ${n('beast')}, scholar ${n('wise')}: the highest tells the end.</p><div class="tbtns row"><button type="button" class="btn go" data-a="talebook">Back</button></div>`); };
 function taleEnd() { const C = taleGet(), W = { lead: 'The way of the leader', beast: 'The way of the beasts', wise: 'The way of the scholar' }; C.end.seen = 1; talePut(C); taleShow(`<h2>${C.end.win ? W[C.end.way] : 'The tree is lost'}</h2><div class="tpic s5h" aria-hidden="true">${C.end.win ? HERO[{ lead: 2, beast: 1, wise: 6 }[C.end.way]]() : HERO[6]()}</div><p>${esc(S5.ending(C))}</p><p class="tag2">Six chapters: ${pts(C.end.total)}.</p><div class="tbtns row"><button type="button" class="btn go" data-a="talebook">Close the book</button></div>`); }
+// ===================== "The lost scholar": the free story of four chapters alone, base box pieces only. Its pieces on the table, its book, what is kept between the chapters (engine side: scholar.js) =====================
+const S1KEY = 'vinegrave-story1', in1 = () => { const S = stS(); return S && S.ch > 10 ? S : null; };
+const s1Get = () => { try { const C = JSON.parse(localStorage.getItem(S1KEY) || 'null'); return C && C.v === 1 ? C : null; } catch (e) { return null; } }, s1Put = C => { try { localStorage.setItem(S1KEY, JSON.stringify(C)); } catch (e) { } };
+HERO[11] = () => PIC.guard('bone-heron') + PIC.obj('journal') + PIC.obj('seaplane'); HERO[12] = () => PIC.obj('rope') + PIC.site('fern-steps') + PIC.obj('hatchet'); HERO[13] = () => PIC.guard('temple-cat') + PIC.site('echo-pit') + PIC.guard('moss-golem'); HERO[14] = () => PIC.obj('world-seed') + PIC.temple() + PIC.obj('rain-drum') + `<span class="hwv">${wave('#6cb8dc')}</span>`;
+const s1On = () => BOXES().saga1 !== false, s1Btn = () => s1On() ? '<button type="button" class="btn" data-a="s1">The lost scholar<small>four chapters, alone</small></button>' : '';
+const s1Chip = () => boxChip('saga1', '', s1On(), 'The lost scholar', 'a story of four chapters'), rowW = r => r === TOP() ? 'the temple' : 'step ' + r;
+// ---------------------------------------------------------------- on the table
+function band1(S) {   // chapter 1: which steps are open
+  if (!S.rows) return ''; let h = ''; for (let r = 1; r <= TOP(); r++) h += `<span class="rowm${S.rows[r] ? ' on' : ''}" style="top:${stoneAt(r, 0)[1]}%" aria-label="${cap1(rowW(r))} is ${S.rows[r] ? 'open' : 'closed'}">${S.rows[r] ? '' : '<i></i>'}</span>`; return h;
+}
+function place1(S, x, i) {
+  let h = ''; if (S.box && S.box[i]) h += `<span class="mtg" aria-label="A story marker">${PIC.encBack(S.ch - 10)}</span>`; if (S.wreck && S.wreck.i === i) h += `<span class="cnt w5" aria-label="Pay 5 coins for the plane">5${ic('coin')}</span>`; return h;
+}
+const shut1 = (S, x, i) => x.lvl === 0 ? 'under water' : S.ch === 14 ? 'not yet' : 'closed';
+function site1(S, x, i) {
+  let h = ''; if (x.shut) h += `<p class="no">${x.lvl === 0 ? 'The sea took this camp.' : S.tun ? 'Opens when the tunnel below is empty.' : S.ch === 14 ? 'The wreck is washed ashore after round 1.' : S.ch === 12 ? 'Deep ruins open when your magnifier is on step 4.' : 'Nobody goes that deep in this chapter.'}</p>`;
+  if (S.box && S.box[i]) h += S.tun ? '<p class="sm">Beat every guardian here for a story card.</p>' : '<p><b>A story marker</b> lies here. Find the place, read a card, open a step of the climb.</p>';
+  if (S.wreck && S.wreck.i === i) h += `<div class="grow">${PIC.obj('seaplane')}<p><b>${esc(V.CARDS.seaplane.name)}</b> for 5 coins, into your hand. No explorer needed.<br>${esc(cap1(V.opText(V.CARDS.seaplane.ops)))}.</p></div>` + plane1(); return h;
+}
+const plane1 = () => { const m = myTurn() && !G.q && VG.moves(G).find(m => m.t === 'plane'); return m ? mvBtn(m, 'Mend the plane ' + price({ coin: 5 }), 'go') : '<p class="sm">The plane at the wreck costs 5 coins, on your turn.</p>'; };
+const back1 = ms => { const m = ms.find(m => m.t === 'back'); return m ? mvBtn(m, `Give back a tile worth 2 for ${ic('compass')}`, 'alt') : ''; };
+const hoard1 = S => S.hoard ? `<div class="wl">${[3, 4, 5].map(k => { const id = S5.HOARD1[k]; return `<div class="${S.hoard[k] ? '' : 'done'}"><span class="qp">${PIC.obj(id)}</span><span><b>${esc(V.CARDS[id].name)}</b><small>${S.hoard[k] ? 'under ' + pl1(G.temple[k], 'tile') + ' for ' : 'yours'}</small></span><span class="gb">${S.hoard[k] ? price(V.bd(G).TEMPLE[k].cost) : ''}</span></div>`; }).join('')}</div>` : '', pl1 = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+function climb1(S, ms) {
+  let h = ''; if (S.rows) { const no = VG.ST.marks(G); h += `<p><b>Open: ${esc(list(Object.keys(S.rows).map(Number).sort((a, b) => a - b).map(rowW)))}.</b> ${no.length ? 'Find a ruin to open one more.' : ''}</p>`; }
+  if (S.tide != null) { const t = G.phase === 'play' ? S5.WATER1[G.round] : 0; h += `<p><b>Tonight the water comes to step ${t}.</b> Your magnifier must be higher, or all is lost. The notebook takes a Dread card for each step up to the dry one.</p>` + hoard1(S) + back1(ms); }
+  if (S.ch === 12 && G.p[UI.view].guards.length) h += '<p class="sm">A guardian you beat can pay a step. It leaves the game.</p>'; return h;
+}
+function chip1(S, L) { const g = VG.ST.goals(G), n = g.filter(x => x[1]).length; return `<button type="button" class="fnd ch5${L.some(m => m.t === 'back') ? ' glow' : ''}" data-a="chap" data-k="0" aria-label="Chapter ${S.ch - 10}: ${n} of ${g.length} goals reached">${PIC.encBack(S.ch - 10)}<b>${n}/${g.length}</b></button>`; }
+const T1PIC = { 11: [() => PIC.note('#f2bb3b'), () => PIC.obj('journal'), () => PIC.glass('#f2bb3b')], 12: [() => PIC.idol('idol-sun'), () => catPic('dread')], 13: [() => PIC.temple(), () => PIC.temple(), () => catPic('dread')], 14: [() => PIC.note('#f2bb3b'), () => PIC.guard('ash-jaguar'), () => catPic('dread')] };
+const tasks1 = (ch, S) => `<div class="wl tk">${S5.TASK[ch].map((a, i) => { const n = S ? Math.min(a.of, a.n(G, S, G.p[UI.view])) : 0, ok = S && n >= a.of; return `<div class="${ok ? 'done' : ''}"><span class="qp">${T1PIC[ch][i]()}</span><span><b>${esc(a.say)}</b><small>${ok ? 'done so far' : S ? n + ' of ' + a.of : 'at the end'}</small></span><span class="gb"><b>${a.vp}</b>${ic('star', 'points')}</span></div>`; }).join('')}</div>`;
+const goals1 = S => `<ul class="s1g">${VG.ST.goals(G).map(x => `<li class="${x[1] ? 'on' : ''}">${x[1] ? '✓ ' : ''}${esc(x[0])}</li>`).join('')}</ul>`;
+function slip1(S, ms) {
+  let h = `<h3>${esc(S5.CH[S.ch].title)}</h3><b>Goals, all of them by the end of round 5:</b>${goals1(S)}`; if (S.wreck) h += plane1(); if (S.tun) h += `<p>Guardians left in the tunnels: ${S.tun.map(i => VG.ST.left(G, S, i)).join(', ')}.</p>`; h += hoard1(S) + back1(ms);
+  return h + `<b>Tasks for more points:</b>${tasks1(S.ch, S)}<button type="button" class="btn alt" data-a="chrules">The rules of this chapter</button>`;
+}
+function mark1(ms) {   // where does the story marker go
+  const S = in1(), p = G.p[UI.view], nx = [p.glass + 1, p.note + 1], T = V.bd(G).TRACK; return `<h3>Open a step of the climb</h3><p>Your magnifier is ${p.glass ? 'on step ' + p.glass : 'at the start'}, the notebook ${p.note ? 'on step ' + p.note : 'at the start'}. Open: ${esc(list(Object.keys(S.rows).map(Number).sort((a, b) => a - b).map(rowW)))}.</p><div class="s1m">${ms.map(m => mvBtn(m, `<b>${cap1(rowW(m.v))}</b><small>${price(T[m.v].sp[0].c)}</small>`, m.v === nx[0] ? 'go' : '')).join('')}</div>`;
+}
+const card1 = q => { const N = q.d && (q.d.why === 'tale' || q.d.why === 'gate') && in1() && in1().now; return N ? `<h3>${esc(N.name)}</h3><p>${esc(N.say)}${q.d.why === 'gate' ? ' Or take a temple extra.' : ''}</p>` : ''; };
+function news1(was) {
+  const L = G.log.slice(-Math.max(0, G.log.length - was.log.length) || G.log.length), K = L.map(l => l.t).filter(t => /water|sea takes|wreck is|Lund|story marker|Heron|artifacts are|frees the|walks away/i.test(t)); UI.s5 = K.slice(-2); if (K.length && G.phase === 'play') UI.tip = K[K.length - 1];
+}
+// ================================================================ the book
+const T1 = { page: 0, ch: 1, n: 0, add: 0, fund: false, solo: false };
+UIACT.s1 = () => { closeSlip(); const C = s1Get(); T1.page = 0; T1.add = 0; if (C && C.ask.length) return ask1(); if (C && C.end && !C.end.seen) return end1(); book1(); };
+function book1() {
+  const C = s1Get(), t = C ? C.scores.reduce((n, s) => n + s.vp, 0) : 0; taleShow(`<h2>The lost scholar</h2><p class="tag2">${C ? (C.end ? 'The story is told. Play a chapter alone, or start anew.' : 'Chapter ' + C.ch + ' is next. ' + pts(t) + ' so far.') : 'Professor Lund went to the island and never came back.'}</p>
+    <div class="s5c">${[1, 2, 3, 4].map(i => { const s = C && C.scores.find(x => x.ch === i), now = C ? C.ch === i && !C.end : i === 1; return `<button type="button" class="btn${now ? ' now' : ''}" data-a="s1pick" data-v="${i}"><span class="s5n">${roman[i]}</span><span><b>${esc(S5.CH[10 + i].title)}</b><small>${s ? 'won, ' + pts(s.vp) : now ? 'next' : 'alone'}</small></span></button>`; }).join('')}</div>
+    <div class="tbtns row">${C && !C.end ? `<button type="button" class="btn go" data-a="s1pick" data-v="${C.ch}">Go on</button><button type="button" class="btn" data-a="s1new">Start anew</button>` : '<button type="button" class="btn go" data-a="s1new">Start the story</button>'}<button type="button" class="btn alt" data-a="talex">Close</button></div>`, 'book');
+}
+const level1 = () => `<b>How strong is the crew?</b><div class="seg s1n">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button type="button" class="chipb num${!T1.fund && T1.n === v ? ' on' : ''}" data-a="s1n" data-v="${v}" aria-pressed="${!T1.fund && T1.n === v}">${v}</button>`).join('')}</div>`;
+function how1() { taleShow(`<h2>The lost scholar</h2><p>Four chapters. Reach every goal of a chapter to go on; else play it again.</p>${level1()}<p class="sm">0 to 2 is right for a first time. It stays for the whole story.</p><button type="button" class="btn wide${T1.fund ? ' on' : ''}" data-a="s1fund" aria-pressed="${T1.fund}">Or: strength 10 and a purse<small>15 coins to spread over the story</small></button><div class="tbtns row"><button type="button" class="btn go" data-a="s1begin">Begin</button><button type="button" class="btn alt" data-a="s1book">Back</button></div>`); }
+UIACT.s1new = t => { const C = s1Get(); if (C && !C.end && !t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Really start anew?'; return; } T1.page = -1; how1(); };
+UIACT.s1n = t => { T1.n = +t.dataset.v; T1.fund = false; T1.page < 0 ? how1() : page1(); }; UIACT.s1fund = () => { T1.fund = !T1.fund; how1(); }; UIACT.s1book = () => { T1.page = 0; book1(); };
+UIACT.s1begin = () => { s1Put(S5.fresh1(T1.n, T1.fund)); UIACT.s1pick({ dataset: { v: 1 } }); };
+UIACT.s1pick = t => { const C = s1Get(); T1.ch = +t.dataset.v; T1.solo = !(C && !C.end && C.ch === T1.ch); T1.page = 1; T1.add = 0; page1(); };
+UIACT.s1next = () => { T1.page++; page1(); }; UIACT.s1back = () => { T1.page--; if (T1.page < 1) book1(); else page1(); }; UIACT.s1add = t => { const C = s1Get(); T1.add = Math.max(0, Math.min(C.fund, T1.add + +t.dataset.v)); page1(); };
+const carry1 = C => { const L = [C.item, C.art].filter(Boolean).map(id => `<div class="grow">${PIC.obj(id)}<p><b>${esc(V.CARDS[id].name)}</b> lies under your deck.</p></div>`); if (C.help) L.push(`<div class="grow">${PIC.help(V.HELP[C.help].job)}<p><b>${esc(helpName(C.help))}</b> comes along.</p></div>`); return L.join(''); };
+function page1() {
+  const c = S5.CH[10 + T1.ch], C = s1Get(), nav = (go, a) => `<div class="tbtns row"><button type="button" class="btn go" data-a="${a || 's1next'}">${go}</button><button type="button" class="btn alt" data-a="s1back">Back</button></div>`, head = `<h2>${roman[T1.ch]}. ${esc(c.title)}</h2>`;
+  if (T1.page === 1) return taleShow(`${head}<div class="tpic s5h" aria-hidden="true">${HERO[10 + T1.ch]()}</div><p>${esc(c.intro)}</p><p class="s5g"><b>Goal:</b> ${esc(c.goal)}</p>${nav('What is new?')}`);
+  if (T1.page === 2) return taleShow(`${head}<ul class="s5r">${c.rules.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${nav('The tasks')}`);
+  taleShow(`${head}<p><b>Tasks</b> bring points${T1.ch < 4 ? ' and a better choice for the next chapter' : ''}.</p>${tasks1(10 + T1.ch)}${T1.solo ? level1() : carry1(C)}${!T1.solo && C.fund != null ? `<b>Coins from your purse: ${T1.add} of ${C.fund}</b><div class="seg"><button type="button" class="chipb" data-a="s1add" data-v="-1">One less</button><button type="button" class="chipb" data-a="s1add" data-v="1">One more</button></div>` : ''}${nav('Start the chapter', 's1go')}`);
+}
+UIACT.s1go = () => { const C = s1Get(), o = T1.solo || !C ? S5.alone1(T1.ch, T1.n) : S5.options1(C, T1.add); $('#stagec').hidden = true; $('#start').hidden = true; startTale(o); };
+// ---------------------------------------------------------------- the end of a chapter
+function result1(S) {
+  const r = VG.ST.result(G), c = S5.CH[S.ch], box = $('#rs'), C = s1Get(), mine = !S.alone && C && C.ch === S.ch - 10 && !C.end; if (r.win && mine && !UI.resDone) { UI.resDone = true; const W = S5.close1(C, r, G); if (W.fund != null) W.fund -= Math.min(W.fund, UI.taleOpt && UI.taleOpt.story.add || 0); s1Put(W); }
+  box.innerHTML = `<div class="tbox rbox tale"><h2>${r.win ? 'Chapter won' : 'Chapter lost'}</h2><p>${esc(r.win ? c.win : (/^Not reached/.test(r.why) ? '' : r.why + ' ') + c.loss)}</p>${goals1(S)}${r.win ? `<p class="tag2">You ${r.mine}, the crew ${r.rival}${r.add ? ', tasks +' + r.add : ''}: chapter score ${String(r.vp).replace('-', '−')}.</p>` : ''}<div class="rplayers">${scoreTable()}</div>
+    <div class="tbtns row">${r.win ? '<button type="button" class="btn go tbtn" data-a="s1on">Go on</button>' : '<button type="button" class="btn go tbtn" data-a="taleagain">Try again</button><button type="button" class="btn" data-a="s1on">The book</button>'}<button type="button" class="btn" data-a="look">See the island</button></div></div>`; box.hidden = false; musicSync(); sfx.play(r.win ? 'win' : 'fear');
+}
+UIACT.s1on = () => { closeRes(); showTitle(); UIACT.s1(); };
+const again1 = S => { const C = s1Get(); return S.alone || !C ? S5.alone1(S.ch - 10, S.n) : S5.options1(C, 0); };
+function ask1() {
+  const C = s1Get(), a = C.ask[0], W = { item: ['What do you take along?', 'It lies under your deck in the next chapter.'], art: ['Which artifact do you take along?', 'It lies under your deck in the next chapter.'], help: ['Who comes along?', 'Ready from the first round on.'] }[a.k];
+  taleShow(`<h2>${W[0]}</h2><p>${W[1]}</p><div class="s5p">${a.L.map(id => a.k === 'help' ? `<button type="button" class="btn" data-a="s1take" data-v="${id}"><span class="qp">${PIC.help(V.HELP[id].job)}</span><span><b>${esc(helpName(id))}</b><small>${esc(cap1(V.opText(V.HELP[id].s)))}</small></span></button>` : `<button type="button" class="btn" data-a="s1take" data-v="${id}"><span class="qp">${PIC.obj(id)}</span><span><b>${esc(V.CARDS[id].name)}</b><small>${esc(cap1(V.opText(V.CARDS[id].ops)))}</small></span></button>`).join('')}</div>`, 'signs');
+}
+UIACT.s1take = t => { s1Put(S5.choose1(s1Get(), t.dataset.v)); sfx.play('tap'); UIACT.s1(); };
+function end1() { const C = s1Get(); C.end.seen = 1; s1Put(C); taleShow(`<h2>The scholar is found</h2><div class="tpic s5h" aria-hidden="true">${HERO[14]()}</div><p>${esc(S5.END1[C.end.band])}</p><p class="tag2">Four chapters: ${pts(C.end.total)}.</p><div class="tbtns row"><button type="button" class="btn go" data-a="s1book">Close the book</button></div>`); }
 // ===================== the night and the day temple on the table: altars and dark tablets, day tiles, ways into the rock, the lantern (engine: section "box x7") =====================
 const isNight = () => !!V.bd(G).dark, isDay = () => !!V.bd(G).day, posG = () => VG.posOf(G, UI.view, 'g'), lanOf = p => p.z && p.z.lan;
 const effAt = (k, r, n) => { const T = V.bd(G).TRACK[r]; return k === 'g' && lanOf(G.p[UI.view]) ? T.l : T.sp[n == null || n > 8 ? 0 : T.sp[n].same == null ? n : T.sp[n].same][k] || T[k]; };
@@ -7816,22 +8101,22 @@ function crewTiles() { return `<div class="ctl">${Object.keys(TPIC).map(id => { 
 const JOIN = { x4: 'New finds', x5: 'More finds', x7: 'New pieces', lead: 'Leaders', lead5: 'More leaders', red: 'Red moon' }, allBox = () => Object.keys(JOIN).reduce((o, k) => (o[k] = true, o), { v: 2 });
 // a new kind of piece: one line, the first time it matters
 const once = (k, t) => { const N = UI.prefs.news = UI.prefs.news || {}, now = G.round + '.' + G.turns; if (!N[k]) { N[k] = now; savePrefs(); } return N[k] === now ? t : ''; };
-const BOXES = () => { const b = UI.prefs.box; return b && b.v === 2 ? b : UI.prefs.box = Object.assign({}, b || {}, allBox()); };
+const BOXES = () => { const b = UI.prefs.box; return b && b.v === 2 ? b : UI.prefs.box = Object.assign({ saga1: true }, b || {}, allBox()); };
 const boxOn = () => Object.keys(JOIN).filter(k => BOXES()[k]), withW = () => { const n = boxOn().length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; };
 // "Surprise me": any shore or climb, drawn when the game starts
 const drawTrack = () => { const L = ['near', 'far', 'mimic', 'ember', 'cascade', 'root', 'night', 'day'], k = L[Math.floor(Math.random() * L.length)]; return k === 'near' ? { side: 1, track: 0 } : k === 'far' ? { side: 2, track: 0 } : { side: UI.opts.side || 1, track: k }; };
 const boxOpts = () => { const b = BOXES(); return Object.assign({ x4: !!b.x4, x5: !!b.x5, x7: !!b.x7, lead5: !!b.lead5, lead4: !!b.lead, track: b.track || 0, red: !!b.red }, b.track === 'any' ? drawTrack() : {}, UI.opts.opp === 0 && !UI.opts.hot ? { goals: +b.goals || 0, goalTop: !!b.top, fierce: !!b.fierce } : {}); };
 function boxWords() { const b = BOXES(), L = [withW(), b.track && (b.track === 'any' ? 'a drawn island' : V.CLIMBS[b.track].name.toLowerCase()), alone() && +b.goals && 'crew goals', alone() && b.fierce && 'fierce crew'].filter(Boolean); return ', ' + list(L); }
 // alone: the two add-ons and the second story stand right under the choice of players
-function alonePanel() { const b = BOXES(), chip = boxChip; return `<b>Two add-ons for playing alone</b><div class="seg">${chip('goals', '0', !+b.goals, 'No goals', 'as always')}${[2, 3, 4].map(n => chip('goals', n, +b.goals === n, n + ' goals', n === 2 ? 'a taste' : n === 3 ? 'best' : 'harder')).join('')}</div><div class="seg">${chip('top', '', b.top, 'First goal: 4', 'instead of 2')}${chip('fierce', '', b.fierce, 'Fierce crew', 'levels 5 to 10')}</div>`; }
+function alonePanel() { const b = BOXES(), chip = boxChip; return `<b>Two add-ons for playing alone</b><div class="seg">${chip('goals', '0', !+b.goals, 'No goals', 'as always')}${[2, 3, 4].map(n => chip('goals', n, +b.goals === n, n + ' goals', n === 2 ? 'a taste' : n === 3 ? 'best' : 'harder')).join('')}</div><div class="seg">${chip('top', '', b.top, 'First goal: 4', 'instead of 2')}${chip('fierce', '', b.fierce, 'Fierce crew', 'levels 5 to 10')}${s1Chip()}</div>`; }
 const boxChip = (k, v, on, l, s) => `<button type="button" class="chipb${on ? ' on' : ''}" data-a="box" data-k="${k}" data-v="${v}" aria-pressed="${!!on}">${l}<small>${s}</small></button>`;
 function boxPanel() {
   const b = BOXES(), chip = boxChip, on = boxOn();
-  return `<div class="tsets tbox2"><b>${cap1(withW())}${on.length ? ': ' + on.map(k => JOIN[k].toLowerCase()).join(', ') : ''}</b><div class="seg"><button type="button" class="chipb${on.length ? '' : ' on'}" data-a="boxall" data-v="0">Base box only</button><button type="button" class="chipb${on.length === 6 ? ' on' : ''}" data-a="boxall" data-v="1">All extras</button></div><b>Leaders</b><div class="seg">${chip('x4', '', b.x4, 'New finds', '46 pieces')}${chip('lead', '', b.lead, 'Leaders', 'six to choose')}${chip('red', '', b.red, 'Red moon', 'stall moves faster')}</div>${panel5(b, chip)}<b>Which climb?</b><div class="seg">${chip('track', '', !b.track, 'The shore\'s own', 'as always')}${chip('track', 'any', b.track === 'any', 'Surprise me', 'any island')}${['mimic', 'ember'].map(k => chip('track', k, b.track === k, V.CLIMBS[k].name, 'harder')).join('')}</div><div class="seg">${climbs5(b, chip)}</div>${panel7(b, chip)}${alone() ? alonePanel() : '<p class="sm">Alone, two more add-ons wait at the choice of players.</p>'}<div class="b2end"><button type="button" class="btn" data-a="tale">The second story<small>six chapters, alone</small></button><button type="button" class="btn" data-a="boxes">Done</button></div></div>`;
+  return `<div class="tsets tbox2"><b>${cap1(withW())}${on.length ? ': ' + on.map(k => JOIN[k].toLowerCase()).join(', ') : ''}</b><div class="seg"><button type="button" class="chipb${on.length ? '' : ' on'}" data-a="boxall" data-v="0">Base box only</button><button type="button" class="chipb${on.length === 6 ? ' on' : ''}" data-a="boxall" data-v="1">All extras</button></div><b>Leaders</b><div class="seg">${chip('x4', '', b.x4, 'New finds', '46 pieces')}${chip('lead', '', b.lead, 'Leaders', 'six to choose')}${chip('red', '', b.red, 'Red moon', 'stall moves faster')}</div>${panel5(b, chip)}<b>Which climb?</b><div class="seg">${chip('track', '', !b.track, 'The shore\'s own', 'as always')}${chip('track', 'any', b.track === 'any', 'Surprise me', 'any island')}${['mimic', 'ember'].map(k => chip('track', k, b.track === k, V.CLIMBS[k].name, 'harder')).join('')}</div><div class="seg">${climbs5(b, chip)}</div>${panel7(b, chip)}${alone() ? alonePanel() : '<p class="sm">Alone, two more add-ons wait at the choice of players.</p>'}<div class="b2end"><button type="button" class="btn" data-a="tale">The second story<small>six chapters, alone</small></button>${s1Btn()}<button type="button" class="btn" data-a="boxes">Done</button></div></div>`;
 }
 UIACT.boxes = () => { UI.tset = UI.tset === 'box' ? true : 'box'; showTitle(); };
-UIACT.boxall = t => { const b = UI.prefs.box = Object.assign({}, BOXES()); Object.keys(JOIN).forEach(k => { b[k] = t.dataset.v === '1'; }); savePrefs(); showTitle(); };
-UIACT.box = t => { const b = BOXES(), k = t.dataset.k; b[k] = k === 'track' ? (b.track === t.dataset.v ? '' : t.dataset.v) : k === 'goals' ? t.dataset.v : !b[k]; if (k === 'fierce') UI.opts.solo = b.fierce ? Math.max(5, UI.opts.solo) : Math.min(5, UI.opts.solo); savePrefs(); showTitle(); };
+UIACT.boxall = t => { const b = UI.prefs.box = Object.assign({}, BOXES()); Object.keys(JOIN).forEach(k => { b[k] = t.dataset.v === '1'; }); b.saga1 = t.dataset.v === '1'; savePrefs(); showTitle(); };
+UIACT.box = t => { const b = BOXES(), k = t.dataset.k; b[k] = k === 'track' ? (b.track === t.dataset.v ? '' : t.dataset.v) : k === 'goals' ? t.dataset.v : k === 'saga1' ? !s1On() : !b[k]; if (k === 'fierce') UI.opts.solo = b.fierce ? Math.max(5, UI.opts.solo) : Math.min(5, UI.opts.solo); savePrefs(); showTitle(); };
 // everybody at this device picks a leader; the computer players draw theirs
 const leadList = () => (BOXES().lead ? V.LEADS : []).concat(BOXES().lead5 ? V.LEADS5 : []);
 function pickLeaders(names, done) {
@@ -8145,9 +8430,9 @@ const example=()=>{const box=(pic,w,name)=>`<span style="display:flex;flex-direc
 // what lies on the table: the running game, or the choice on the title. A page or a line about a box that is off is not shown
 const on=k=>{const st=document.getElementById('start'),run=typeof G!=='undefined'&&G&&st&&st.hidden,b=BOXES(),any=(...L)=>L.some(on);
   if(k==='climb4')return any('mimic','ember');if(k==='climb5')return any('cascade','root');if(k==='climb7')return any('night','day');if(k==='second')return any('x5','lead5','climb5');
-  if(run){const x=G.x||{},lead=L=>G.p.some(p=>p.lead&&L.includes(p.lead));return k==='lead'?lead(V.LEADS):k==='lead5'?lead(V.LEADS5):k==='goals'?!!G.goals:k==='fierce'?!!(G.rival&&G.rival.fierce):k==='tale'?!!VG.ST.on(G):['x4','x5','x7','red','swap'].includes(k)?!!x[k]||(k==='x5'&&!!VG.ST.on(G)):G.track===k}
+  if(run){const x=G.x||{},lead=L=>G.p.some(p=>p.lead&&L.includes(p.lead));return k==='lead'?lead(V.LEADS):k==='lead5'?lead(V.LEADS5):k==='goals'?!!G.goals:k==='fierce'?!!(G.rival&&G.rival.fierce):k==='tale'||k==='saga1'?!!VG.ST.on(G)&&(VG.ST.on(G).ch>10)===(k==='saga1'):['x4','x5','x7','red','swap'].includes(k)?!!x[k]||(k==='x5'&&!!VG.ST.on(G)&&VG.ST.on(G).ch<11):G.track===k}
   if(k==='swap')k='lead';
-  return k==='goals'||k==='fierce'||k==='tale'?alone():V.CLIMBS[k]?b.track===k||b.track==='any':!!b[k]};
+  if(k==='saga1')return alone()&&s1On();return k==='goals'||k==='fierce'||k==='tale'?alone():V.CLIMBS[k]?b.track===k||b.track==='any':!!b[k]};
 window.tableHas=on;const pair=(a,b,both)=>on(a)&&on(b)?both:V.CLIMBS[on(a)?a:b].name;const lines=L=>L.filter(Boolean);
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
@@ -8270,6 +8555,11 @@ const PAGES=[
   ['line','<b>Three tasks</b> bring cards on top of your deck. Tasks and encounters bring signs for your paths; a gold ring there is a card for the next chapter.'],
   ['line','Your score minus the crew\'s is the chapter score. Paths and total decide one of twelve endings.'],
   ['line','You start rounds 1, 3 and 5. The chapter card beside your finds shows the goal, the tasks and the rules.']]},
+ {id:'saga1',on:()=>on('saga1'),title:'The lost scholar',blocks:[
+  ['line','Four chapters alone against a crew, with the pieces of the base box. The crew starts every round.'],
+  ['line','Reach <b>every goal</b> of a chapter within 5 rounds to go on, also with fewer points. Else play it again.'],
+  ['line','Your points and tasks minus the crew\'s are the chapter score. The sum of four decides the ending.'],
+  ['line','The chapter card beside your finds shows goals, tasks and the rules. What you carry over depends on your tasks.']]},
  {id:'enc',on:()=>on('x5'),title:'Encounters',blocks:[
   ['line','An encounter has two sides. Take the left one <b>now</b>, and the card is gone.'],
   ['line','Or <b>keep it</b>: it lies among your finds. With a bolt it is free, even at once. Without one it is your main action. Then it is gone.'],
@@ -8346,7 +8636,7 @@ GXR.init({key:'vinegrave',title:'Rules',pages:PAGES,drawer:'rulesd',
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '29f84467c85c9dc99497e3aeddd19304', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'f68e9491a0b809168b8a3809cd61cd6f', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

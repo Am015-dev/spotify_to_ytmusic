@@ -334,7 +334,7 @@ function targets() {
   } else if (pd.h === 'pref') {
     ms.forEach(function (m) { if (m.t === 'prov') t.prov[m.p] = 1; });
   } else if (pd.h === 'colo' || pd.h === 'trib' || pd.h === 'crew') {
-    ms.forEach(function (m) { if (m.t === 'place' || m.t === 'fort') t.city[m.c] = t.city[m.c] || {}; });
+    ms.forEach(function (m) { if (m.t === 'fort' || m.t === 'place' && (pd.h !== 'trib' || D.M.SAIL || D.M.SEAS)) t.city[m.c] = t.city[m.c] || {}; });   // the Herald's new cart or ship is asked with buttons: no town glows that a tap does not answer
   }
   return t;
 }
@@ -354,7 +354,7 @@ function setView(v) {
   var bb = boardBox(), k, over = freeBox().bot + (wideTable() ? 0 : 60);
   v.w = Math.max(Math.min(260, coverW()), Math.min(containW(), v.w)); k = v.w / bb.w; v.h = bb.h * k;
   v.x = v.w >= VTART.W ? (VTART.W - v.w) / 2 : Math.max(0, Math.min(VTART.W - v.w, v.x));
-  v.y = v.h >= VTART.H ? (VTART.H - v.h) / 2 : Math.max(0, Math.min(VTART.H - v.h + over * k, v.y));   // the last row can be pulled clear of the zoom buttons and a two-row turn bar
+  v.y = v.h >= VTART.H ? (VTART.H - v.h) / 2 : Math.max(-lowBy() * k, Math.min(VTART.H - v.h + over * k, v.y));   // the last row can be pulled clear of the zoom buttons and a two-row turn bar; on a phone the first row comes down towards the order
   UI.view = v;
   $('#map').setAttribute('viewBox', v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1));
   $('#map').classList.toggle('far', k > 1.36);
@@ -384,11 +384,13 @@ function freeBox() {
   var bb = boardBox(), r = $('#board').getBoundingClientRect(), pw = $('.prow').getBoundingClientRect();
   return { w: bb.w, h: bb.h, top: 0, bot: pw.height ? Math.max(0, r.bottom - pw.top) : 0 };
 }
+// phone, something on the map to choose: the map may come down this far, so that the top row lies near the order
+function lowBy() { return !wideTable() && !UI.busy && G && G.pend ? 60 : 0; }
 function fitPoints(pts, pad) {
   if (!pts.length || (wideTable() && UI.view && UI.view.w >= homeW() - 1)) return;   // the whole table is in view: nothing to move
-  var fb = freeBox(), hv = fb.h - fb.bot, v = UI.view, k0 = v.w / fb.w, m = pad == null ? 44 : pad;
-  if (v.w <= homeW() * 1.12 && pts.every(function (p) { return p.x - m > v.x && p.x + m < v.x + v.w && p.y - m > v.y && p.y + m < v.y + hv * k0; })) return;   // already in view: the camera stays still
-  var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; }), x0 = Math.min.apply(null, xs) - m, x1 = Math.max.apply(null, xs) + m, y0 = Math.min.apply(null, ys) - m, y1 = Math.max.apply(null, ys) + m;
+  var fb = freeBox(), hv = fb.h - fb.bot, v = UI.view, k0 = v.w / fb.w, m = pad == null ? 44 : pad, mt = m + lowBy();   // phone: things to tap lie low, near the order
+  if (v.w <= homeW() * 1.12 && pts.every(function (p) { return p.x - m > v.x && p.x + m < v.x + v.w && p.y - mt > v.y && p.y + m < v.y + hv * k0; })) return;   // already in view: the camera stays still
+  var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; }), x0 = Math.min.apply(null, xs) - m, x1 = Math.max.apply(null, xs) + m, y0 = Math.min.apply(null, ys) - mt, y1 = Math.max.apply(null, ys) + m;
   var w = Math.max(homeW(), Math.min(coverW(), homeW() * 1.1, Math.max(x1 - x0, (y1 - y0) * fb.w / hv))), k = w / fb.w;
   animView({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - hv * k / 2, w: w });
 }

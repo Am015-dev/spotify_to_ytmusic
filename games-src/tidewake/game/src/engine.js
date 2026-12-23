@@ -242,10 +242,10 @@ QH.gPlace=d=>{const h=G.hands[d.seat];const c=h.splice(d.i,1)[0];G.bd[d.ty*BW+d.
   for(const s of G.ships)if(s.alive&&s.i!==d.seat&&s.x===d.tx&&s.y===d.ty)now('moveShip',{seat:s.i});now('gateWakeAsk',{seat:d.seat,tx:d.tx,ty:d.ty})};
 AG.gateWakeAsk=d=>{if(G.ships[d.seat].alive)gateWake(d.seat,d.tx,d.ty)};
 function gateWake(seat,tx,ty){const taken=new Set(G.ships.filter(s=>s.alive&&s.i!==seat&&s.x!=null).map(s=>s.x+','+s.y+','+s.e));
-  const all=[],good=[];for(let p=0;p<8;p++){const r=follow(G,tx,ty,p);const o={l:`Ride the wake from port ${p} (${r.st==='ok'?'to the open end':r.st==='gate'?'into a Rift Gate':r.st==='edge'?'off the board':'into a leviathan'})`,h:'gWake',d:{seat,tx,ty,p}};
+  const all=[],good=[];for(let p=0;p<8;p++){const r=follow(G,tx,ty,p);const o={l:`${p+1}: ${r.st==='ok'?'open sea':r.st==='gate'?'Rift Gate':r.st==='edge'?'off the chart':'leviathan'}`,h:'gWake',d:{seat,tx,ty,p}};
     all.push(o);if(r.st==='gate'&&(G.ships[seat].gc||0)>=2)continue;if(!(r.st==='ok'&&taken.has(r.x+','+r.y+','+r.e)))good.push(o)}
   const fin=good.length?good:all.filter(o=>follow(G,tx,ty,o.d.p).st!=='gate'||(G.ships[seat].gc||0)<2);
-  ask(seat,'gateWake','Choose which wake to follow, and in which direction.',fin.length?fin:all,{tx,ty})}
+  ask(seat,'gateWake','Pick a numbered wake on the chart.',fin.length?fin:all,{tx,ty})}
 QH.gWake=d=>{const r=follow(G,d.tx,d.ty,d.p);G.ships[d.seat].tp=null;applyRes(d.seat,r,{});now('collide',{})};
 function applyRes(seat,r,o){const s=G.ships[seat];s.moved=true;
   if(r.st==='ok'){s.x=r.x;s.y=r.y;s.e=r.e;s.on=r.on;s.tp=null;if(r.path.length>=2)stat('chain')}
@@ -287,7 +287,8 @@ const mkey=m=>!m?'':m.a==='q'?'q'+m.i:m.a==='start'?`s${m.x},${m.y},${m.e}`:m.a=
 function legal(m,seat){if(!G)return 'no game';if(G.phase==='over')return 'The game is over.';if(seat!==sideToAct())return 'It is not your turn.';
   const k=mkey(m);for(const x of genMoves(G,seat))if(mkey(x)===k)return '';return 'That move is not allowed.'}
 function performMove(m,seat){if(seat==null)seat=sideToAct();const err=legal(m,seat);if(err)return {success:false,error:err};
-  G.agI=0;
+  runMove(m,seat);if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
+function runMove(m,seat){G.agI=0;   // the move itself, already known to be legal
   switch(m.a){
     case 'start':{const s=G.ships[seat];s.x=m.x;s.y=m.y;s.e=m.e;lg(`${G.seats[seat].nm} sets out from column ${m.x+1}, row ${m.y+1}.`);G.sp++;
       if(G.sp>=G.np){G.phase='play';G.cur=(G.first+G.np-1)%G.np;later('turnStart',{})}break}
@@ -296,7 +297,7 @@ function performMove(m,seat){if(seat==null)seat=sideToAct();const err=legal(m,se
     case 'gate':G.step=null;AG.gatePlay(m);break;
     case 'cannon':G.step=null;AG.cannonPlay(m);break;
     case 'pass':G.step=null;lg(`${G.seats[seat].nm} has nothing to play.`);now('afterPlace',{});break}
-  flow();if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
+  flow()}
 function validMoves(seat){return G?genMoves(G,seat):[]}
 // ---------- knowledge: the view a seat is allowed to see ----------
 function knowledge(seat){const K={seat,np:G.np,variant:G.variant,exp:G.exp,opts:G.opts,phase:G.phase,step:G.step,turn:G.turn,cur:G.cur,first:G.first,order:G.order.slice(),sp:G.sp,team:G.team?G.team.slice():null,

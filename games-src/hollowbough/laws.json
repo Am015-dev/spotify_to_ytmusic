@@ -1,6 +1,6 @@
 {
  "slug": "hollowbough",
- "commit": "dbdcb85f",
+ "commit": "8540bc9b",
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -13,28 +13,67 @@
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 724,
-   "far": 28,
-   "worst": 1782,
-   "jumps": 54,
+   "median": 283,
+   "far": 1,
+   "worst": 819,
+   "jumps": 55,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 312,
-   "far": 36,
-   "worst": 681,
-   "jumps": 58,
-   "scrolled": 15
+   "median": 179,
+   "far": 2,
+   "worst": 317,
+   "jumps": 51,
+   "scrolled": 2
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 31,
-  "right": 9,
-  "who": "a small model that saw only the ten pictures; wrong: missed the Tap that goes on after the rival (read as not my move)"
+  "silent": 0,
+  "right": 8,
+  "who": "second fresh reader, ten pictures, before the locked Prepare turned pale"
  },
- "emptyTouch": 10,
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "emptyTouch": 4.3,
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "own": {
+  "commit": "dbdcb85f",
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 2.5,
+   "easy": 12.5,
+   "hint": 45,
+   "empty": 8.1,
+   "decisions": 2166
+  },
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 724,
+    "far": 28,
+    "worst": 1782,
+    "jumps": 54,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 312,
+    "far": 36,
+    "worst": 681,
+    "jumps": 58,
+    "scrolled": 15
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 70,
+   "silent": 31,
+   "right": 9,
+   "who": "a small model that saw only the ten pictures; wrong: missed the Tap that goes on after the rival (read as not my move)"
+  },
+  "emptyTouch": 10,
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ }
 }

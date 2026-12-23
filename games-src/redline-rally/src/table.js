@@ -70,13 +70,14 @@ function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or 
   o = o || {}; var v = UI.vis[UI.seat], sel = o.sel || [], h = '', j = -1, ids = handPlaces(v.hand || []);
   ids.forEach(function (x) {
     if (x != null) j++; if (x == null || (sel.indexOf(j) >= 0 && !o.raise)) { h += '<span class="gap"></span>'; return; }
-    h += '<button class="cd ' + cardKind(x) + (o.live ? ((x === 'H' || (o.raise && x === 'X')) && !(o.raise && x === o.may) ? ' dead' : '') : ' still') + (sel.indexOf(j) >= 0 ? ' up' : '') + (o.hint && o.hint.indexOf(j) >= 0 ? ' hint' : '') + '" data-i="' + j + '" aria-label="' + esc(cardText(x)) + '">' + cardFace(x) + '</button>';
+    h += '<button class="cd ' + cardKind(x) + (o.live ? ((x === 'H' || (o.raise && x === 'X')) && !(o.raise && x === o.may) ? ' dead' : '') : ' still') + (o.lit && !(x === 'H' || (o.raise && x === 'X')) || o.raise && x === o.may ? ' lit' : '') + (sel.indexOf(j) >= 0 ? ' up' : '') + (o.hint && o.hint.indexOf(j) >= 0 ? ' hint' : '') + '" data-i="' + j + '" aria-label="' + esc(cardText(x)) + '">' + cardFace(x) + '</button>';
   });
   $('#hand').style.setProperty('--n', Math.max(7, ids.length)); $('#hand').innerHTML = h;
 }
-function say(t, cls) { var m = $('#msg'); if (m.textContent !== t) m.textContent = t; m.className = cls || ''; signsClear(); }
-function signsClear() {   /* a corner sign whose number lies behind the message is not drawn half: the note on the road says the limit */
-  var m = $('#msg').getBoundingClientRect(); document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { var r = e.querySelector('.sh text').getBoundingClientRect(); e.style.visibility = m.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom ? 'hidden' : ''; });
+function say(t, cls) {   /* the first sentence is the order (or the news), what follows stands small under it */
+  var m = $('#msg'), k = /^(.+?[.!?]) (.+)$/.exec(t || ''); if (m.textContent !== t) m.innerHTML = k ? '<span>' + esc(k[1]) + ' <small>' + esc(k[2]) + '</small></span>' : esc(t); m.className = cls || ''; signsClear(); }
+function signsClear() {   /* a corner sign whose number lies behind the message or the dashboard is not drawn half: the note on the road says the limit */
+  var m = $('#msg').getBoundingClientRect(), low = $('#mapw').getBoundingClientRect().bottom; document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { var r = e.querySelector('.sh text').getBoundingClientRect(); e.style.visibility = r.bottom > low || m.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom ? 'hidden' : ''; });
 }
 
 /* the places as the cars stand on the table now; the engine may already be further in the round */
@@ -159,7 +160,7 @@ function ringCar(i) { MAP.ring = i; }
 
 /* ---------- the camera: the whole circuit on a wide screen, my stretch on a phone. It moves only when something is off screen ---------- */
 function sizeMap() {
-  var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (!G) return; var w = isWide(); MAP.pt = w ? 58 : 116; MAP.pb = w ? 66 : 84; MAP.px = w ? Math.max(104, MAP.W * .066) : 0;
+  var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (!G) return; var w = isWide(); MAP.pt = w ? 58 : 116; MAP.pb = w ? 66 : 24; MAP.px = w ? Math.max(104, MAP.W * .066) : 0;
   liveSize(); paintDash(); landFor(!$('#title').hidden ? gridCam().s : w ? wholeCam().s : zoom()); lookAtMe(true);
 }
 function landFor(s) {   /* paint the land when the circuit or the size is new, sharp for this screen but never above 13 million pixels */
@@ -209,7 +210,7 @@ function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++)
 function drawTags() {
   var c = MAP.cam, box = $('#tags'); if (!c || !G) return; var list = overview() ? nextOnly() : MAP.tags.slice(), h = '';
   list.forEach(function (t, k) { h += '<span class="tag ' + (t.cls || '') + '" data-k="' + k + '">' + esc(t.txt) + '</span>'; }); if (box._h !== h) { box.innerHTML = h; box._h = h; }
-  var mb = $('#mapB'), put = mb.offsetWidth ? [{ x: mb.offsetLeft, y: mb.offsetTop, w: mb.offsetWidth, h: mb.offsetHeight }] : [], low = MAP.pb, top = MAP.pt - 8, ks = signK(c.s) * c.s, side = isWide() ? MAP.px : 5;
+  var mb = $('#mapB'), put = mb.offsetWidth ? [{ x: mb.offsetLeft, y: mb.offsetTop, w: mb.offsetWidth, h: mb.offsetHeight }] : [], low = MAP.pb, top = MAP.pt + (isWide() ? -8 : 10), ks = signK(c.s) * c.s, side = isWide() ? MAP.px : 5;
   if (list.length && list[0].idx != null && UI.vis[UI.seat] && !UI.vis[UI.seat].gone) { var me = carXY(UI.seat), cw = 50 * carK() * c.s, mx = (me.x - c.x) * c.s + MAP.W / 2, my = (me.y - c.y) * c.s + MAP.H / 2; put.push({ x: mx - cw, y: my - cw * .7, w: cw * 2, h: cw * 1.4 }); }   /* a price never hides my car */
   list.forEach(function (t, k) {
     var e = box.children[k], w = e.offsetWidth, hh = e.offsetHeight, r = 38 * ks + 7, sx = 0, sy = t.dy || 0, up = t.side ? -62 * ks : 0; if (t.side) { if (Math.abs(t.side[0]) > Math.abs(t.side[1])) sx = (r + w / 2) * Math.sign(t.side[0]); else sy = (r + hh / 2) * Math.sign(t.side[1]); }

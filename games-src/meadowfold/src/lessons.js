@@ -81,12 +81,12 @@
       fail: function () { return G && G.turn.hand.length === 0 && E.score(s0()).water < 8 ? 'Only the longest connected river scores: keep your water in one line.' : false; },
       hints: ['Water runs in one connected line.', { say: 'Lay each water next to the last, in one line from the drop.', target: '#map .hx.glow' }],
       debrief: 'A line of four water hexes makes a river of 8.' },
-    { id: 'animal', title: 'Settle an animal', rule: 'When a card says Ready, tap it and then the yellow hex; the animal moves in and scores.', par: 3,
+    { id: 'animal', title: 'Settle an animal', rule: 'When an animal can move in, tap a yellow hex: it settles and scores.', par: 3,
       goal: 'Take a card that fits, then settle its animal.',
       setup: function () { return stack({ board: { '2,2': ['leaf'], '1,1': ['water'] }, took: 0, hand: [], cards: [], row: [5, 1, 3, 10, 12] }); },
       success: function () { return G && E.score(s0()).animals >= 2; },
-      fail: function () { return G && s0().turns >= 1 ? 'The turn ended with no animal home: take a card whose habitat you built, then tap that card and the hex.' : false; },
-      hints: ['Take a card whose habitat you have already built.', { say: 'Take that card, then tap it again and the yellow hex.', target: '#strip .acard.playable' }],
+      fail: function () { return G && s0().turns >= 1 ? 'The turn ended with no animal home: take a card whose habitat you built, then tap the yellow hex.' : false; },
+      hints: ['Take a card whose habitat you have already built.', { say: 'Take that card, then tap the yellow hex.', target: '#strip .acard.playable' }],
       debrief: 'The animal moved in and scored.' }
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
@@ -107,8 +107,9 @@
       var big = wide(), mine = document.querySelector('#strip .sg-mine'); de.classList.toggle('mfls', !!(s && (big || s.id !== 'animal'))); if (!s || !st) return null;
       if (!big && s.id !== 'animal') { var r = st.getBoundingClientRect(); if (r.height < 20) return null;
         return { left: r.left + 8, top: r.top, right: r.right - 8, bottom: r.bottom, width: r.width - 16, height: r.height }; }
+      if (!big) { var q = st.getBoundingClientRect(); return { left: q.left + 8, top: q.top + 122, right: q.right - 8, bottom: q.bottom, width: q.width - 16, height: q.height - 122 }; }   // the offered card stays free above the window
       // laptop: the column of my cards, above them, right beside the valley
-      if (!big || !mine) return null;
+      if (!mine) return null;
       var m = mine.getBoundingClientRect(), bot = mine.firstElementChild.getBoundingClientRect().top - 8, w = Math.min(420, m.width), h = Math.min(260, bot - m.top);
       return h < 120 ? null : { left: m.right - w, top: bot - h, right: m.right, bottom: bot, width: w, height: h };
     };

@@ -100,28 +100,28 @@
       L.seat = { x: 4, y: y + g / 2, w: 346, h: 45, gap: 4, col: false }; L.fav = { x: 360, y: y + g / 2, s: 29 };
       y += 49 + g; L.board = { x: 2, y: y, w: 396 }; y += 9;
       L.wake = { x: 11, y: y, sw: 32, sh: 48, step: 34, gap: 24 }; y += 54;
-      L.ch = 64 + a; L.cw = 44; L.cx = 58; L.cstep = 47.6; L.plaq = { x: 9, w: 45 };
+      L.ch = 56 + a; L.cw = 44; L.cx = 58; L.cstep = 47.6; L.plaq = { x: 9, w: 45 };
       L.rows = three.map(function (r) { return { y: y + r * (L.ch + 4), h: L.ch }; }); y += 3 * (L.ch + 4) + 2;
-      L.ph = 58 + a; L.river = { y: y, h: L.ph }; L.rstep = 43; L.rw = 40; L.piles = { x: 277, step: 39, w: 34, h: 41 + a };
+      L.ph = 52 + a; L.river = { y: y, h: L.ph }; L.rstep = 43; L.rw = 40; L.piles = { x: 277, step: 39, w: 34, h: 36 + a };
       y += L.ph + 10; L.board.h = y - L.board.y; y += 4 + g / 2;
-      L.chain = { x: 2, y: y, w: 396, h: 24 }; y += 27 + g / 2;
-      L.ghead = { x: 4, y: y, w: 66, h: 68 }; L.gems = { x: 74, y: y, w: 78, h: 33, step: 81.4, perRow: 4, rowStep: 35, fx: 4, fy: y }; y += 71 + g;
-      L.line = { x: 4, y: y, w: 392, h: 60 }; y += 63 + g;
-      var hh = Math.min(128, H - y - 8);
-      L.hand = { x: 70, y: y, w: 270, cw: 84, ch: hh, up: 7 }; L.deck = { x: 6, y: y + (hh - 84) / 2, w: 58, h: 84 }; L.stones = { x: 350, y: y + hh / 2 - 38, s: 44, dx: 0, dy: 48 };
+      L.line = { x: 4, y: y, w: 392, h: 60 }; y += 63 + g;   // board, order, hand: the three things of a turn touch each other; the chain and the Gems stand below
+      var hh = Math.min(112 + a, H - y - 132 - g);
+      L.hand = { x: 70, y: y, w: 270, cw: 84, ch: hh, up: 7 }; L.deck = { x: 6, y: y + (hh - 84) / 2, w: 58, h: 84 }; L.stones = { x: 350, y: y + hh / 2 - 38, s: 44, dx: 0, dy: 48 }; y += hh + 14 + g / 2;
+      L.chain = { x: 2, y: y, w: 396, h: 24 }; y += 34 + g / 2;
+      L.ghead = { x: 4, y: y, w: 66, h: 68 }; L.gems = { x: 74, y: y, w: 78, h: 33, step: 81.4, perRow: 4, rowStep: 35, fx: 4, fy: y };
     } else {
       L.btn = [[12, 4], [60, 4], [W - 52, 4]]; L.goal = { x: 430, y: 4, w: 420, h: 40 };
       L.seat = { x: 12, y: 50, w: 264, h: 514, gap: 14, col: true };
-      L.board = { x: 288, y: 50, w: 704, h: 488 };
+      L.board = { x: 288, y: 50, w: 704, h: 425 };
       L.wake = { x: 304, y: 64, sw: 50, sh: 64, step: 56, gap: 44 };
-      L.ch = 92; L.cw = 74; L.cx = 390; L.cstep = 85; L.plaq = { x: 304, w: 76 };
-      L.rows = three.map(function (r) { return { y: 135 + r * 97, h: 92 }; });
-      L.ph = 90; L.river = { y: 435, h: 90 }; L.rstep = 78; L.rw = 72; L.piles = { x: 790, step: 65, w: 56, h: 72 };
-      L.chain = { x: 288, y: 542, w: 704, h: 28 };
+      L.ch = 78; L.cw = 74; L.cx = 390; L.cstep = 85; L.plaq = { x: 304, w: 76 };
+      L.rows = three.map(function (r) { return { y: 135 + r * 82, h: 78 }; });
+      L.ph = 80; L.river = { y: 383, h: 80 }; L.rstep = 78; L.rw = 72; L.piles = { x: 790, step: 65, w: 56, h: 62 };
+      L.chain = { x: 288, y: 644, w: 704, h: 28 };
       L.ghead = { x: 1008, y: 58, w: 252, h: 30 }; L.gems = { x: 1013, y: 90, w: 118, h: 45, step: 124, perRow: 2, rowStep: 51, fx: 1013, fy: 63 }; L.tray = { x: 1000, y: 50, w: 268, h: 336 };
       L.fav = { x: 1108, y: 303, s: 52 };
-      L.line = { x: 288, y: 570, w: 704, h: 38 };
-      L.hand = { x: 400, y: 612, w: 480, cw: 78, ch: 104, up: 5 }; L.deck = { x: 300, y: 614, w: 72, h: 98 }; L.stones = { x: 890, y: 642, s: 44, dx: 52, dy: 0 };
+      L.line = { x: 288, y: 481, w: 704, h: 38 };
+      L.hand = { x: 372, y: 525, w: 370, cw: 74, ch: 100, up: 5 }; L.deck = { x: 296, y: 526, w: 72, h: 98 }; L.stones = { x: 890, y: 555, s: 44, dx: 52, dy: 0 };
     }
     return L;
   }
@@ -257,7 +257,8 @@
   function mark(k) { return svg(MARK[k] || '<circle cx="10" cy="10" r="1.6"/>', 0, 'mark'); }
   function tagHTML(x, y, w) { return '<span class="who" style="left:' + (x + w / 2 - 40) + 'px;top:' + (y - 15) + 'px;background:' + COL[(U.view || U.G).seats[U.tagBy].color] + '">' + NAMES[U.tagBy] + '</span>'; }
   function lay(G) {   // wide table: the Gem box stands at the height of the hand; in the later chapters their own panel has that place
-    if (L.port) return; var d = G.stage ? 0 : 152; L.tray.y = 50 + d; L.ghead.y = 58 + d; L.gems.y = 90 + d; L.gems.fy = 63 + d; L.fav.y = 303 + d;
+    if (L.port) return; var d = G.stage ? 0 : 230; L.tray.y = 50 + d; L.ghead.y = 58 + d; L.gems.y = 90 + d; L.gems.fy = 63 + d; L.fav.y = 303 + d;
+    var two = U.pend && U.pend.k === 'wake' ? 24 : 0; L.line.h = 38 + two; L.hand.y = 525 + two; L.deck.y = 526 + two; L.stones.y = 555 + two; L.chain.y = 644 + two;   // three long answers: the question stands above them, in the middle
   }
   function render() {
     if (!U.view) U.me = U.G.solo && !U.G.over ? U.G.cur : U.G.solo ? U.me : 0;
@@ -378,7 +379,7 @@
     var said = prompt();   // before the chain: both speak of the same step
     if (!U.show && L.chain) h.push(U.clear.chain(G, pos(L.chain.x, L.chain.y, L.chain.w, L.chain.h)));
     var nb = nearHTML(), can = {}; if (myTurn() && !U.sel.length && !U.pend) moves().forEach(function (m) { (m.cards || [m.card]).forEach(function (id) { can[id] = 1; }); });
-    h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest || U.ask || stageBtn() ? ' rest' : '') + (nb ? ' nearby' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + said + '</span>' + nb + (U.rest ? '<button class="go" data-go="1">Go on</button>' : stageBtn() ? '<button class="go" data-sb="1">' + stageBtn() + '</button>' : U.ask ? '<button class="go" data-ask="1">Yes</button><button class="go no" data-ask="0">No</button>' : '') + '</div>');
+    h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest || U.ask || stageBtn() ? ' rest' : '') + (nb ? ' nearby' : '') + (!L.port && U.pend && U.pend.k === 'wake' ? ' twoline' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + said + '</span>' + nb + (U.rest ? '<button class="go" data-go="1">Go on</button>' : stageBtn() ? '<button class="go" data-sb="1">' + stageBtn() + '</button>' : U.ask ? '<button class="go" data-ask="1">Yes</button><button class="go no" data-ask="0">No</button>' : '') + '</div>');
     // my seat: deck, stones, hand
     var mylf = U.clear.left(S0);
     h.push('<div class="pile mine' + (mylf <= U.clear.LOW && !G.over ? ' low' : '') + (S0.deck.length ? '' : ' none') + (T.decks[U.me] ? ' tgt' : '') + '" style="' + pos(L.deck.x, L.deck.y, L.deck.w, L.deck.h) + ';--n:' + Math.min(6, S0.deck.length) + ';--sc:' + COL[S0.color] + '" data-pile="' + U.me + '"><span class="pn"><small>' + NAMES[U.me] + '</small>' + mylf + '<small>' + (mylf === 1 ? 'card' : 'cards') + '<br>left</small></span></div>');
@@ -694,7 +695,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   }
   // one suggestion, on the line and ringed on the table
   function hint() {
-    if (!myTurn() || U.pend || (U.G.asks && U.G.asks.length)) return; if ((U.G.seats[U.me].gf || {}).nohint) { U.tip = 'Your title gives no hints.'; return render(); } U.G.hint = 1; var M = moves(), m = null, bv = -1e9; M.forEach(function (x) { var v = BOT.score(U.G, x); if (v > bv) { bv = v; m = x; } }); if (!m) return;
+    if (!myTurn() || U.pend || (U.G.asks && U.G.asks.length)) return; if ((U.G.seats[U.me].gf || {}).nohint) { U.tip = 'Your title gives no hints.'; return render(); } U.G.hint = 1; var m = BOT.hint(U.G); if (!m) return;
     var ids = m.cards || [m.card], c = hcard(ids[0]); U.sel = []; if (m.t === 'field' && m.flip) U.flip[c.id] = true;
     if (m.t === 'st' || m.t === 'store' || m.t === 'extra' || m.stones) { U.tip = 'Tap Stones: ' + U.story.say(m) + '.'; U.hl = ['.sdraw']; return render(); }
     if (m.t === 'draw' || m.t === 'cover') { U.tip = m.t === 'draw' ? 'Draw a card with a signal stone.' : cname(c) + ' covers the skull.'; U.hl = m.t === 'draw' ? ['.sdraw'] : ['[data-fc="' + m.row + ':' + m.idx + '"]', '[data-hand="' + c.id + '"]']; U.tip = U.tip.charAt(0).toUpperCase() + U.tip.slice(1); if (m.flip) U.flip[c.id] = true; return render(); }

@@ -535,3 +535,9 @@ html.sk .menu button:not(.opt):not(.gx-mi){background:linear-gradient(rgba(251,2
 html.sk .menu.mset .opt{color:#2a1608;background:#fbf3de;border:2px solid #b89a63;border-image:none}html.sk .menu.mset .opt[aria-pressed=true]{background:#e9b949;border-color:#2a1608}
 /* the rules book keeps its own reading size */
 #gxr#gxr article li{font-size:var(--t)!important}
+/* the order lies on the tray, the buttons of a step lie at their tile (laws 1 and 2); a phone on its side keeps the line at the top */
+@media not all and (orientation:landscape) and (max-height:560px){#status,html.sk #status{top:auto;bottom:6px}#coach{bottom:calc(var(--dock,72px) + 6px)}}
+@media(min-width:1024px) and (min-height:561px){#status,html.sk #status{bottom:calc(var(--hh,148px) + 16px)}html.sk #hand{min-height:148px}}
+#spotbar{position:absolute;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center}#spotbar:empty{display:none}
+#spotbar #hturn{flex-direction:row;width:auto;min-height:52px;padding:2px 12px 2px 4px}#spotbar #hturn .tarr{width:42px;height:42px}#spotbar #hturn .tarr svg{width:32px;height:32px}
+body:has(#modal .scrim) #spotbar,body:has(#menu) #spotbar{visibility:hidden}

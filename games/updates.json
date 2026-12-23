@@ -1,41 +1,213 @@
 [
  {
   "date": "2026-12-23",
-  "game": "doorkick-dungeon",
-  "title": "Four more sets",
+  "game": "hoardbreakers",
+  "title": "Clearer table",
   "items": [
-   "The finished expansions are on",
-   "A told journey: Please Knock, 20 stops",
-   "Curses end when their card says",
-   "Stacked Decks",
-   "Hooves and Scales",
-   "Deeper Cellars, Tooth and Fossil"
+   "Heroes against monsters, card by card",
+   "The second box, Duskholm, with 13 stops",
+   "Told roads with a story",
+   "Rare guests can join",
+   "Three adventures for both boxes",
+   "You choose in a tie",
+   "The hint helps, it does not win for you",
+   "What to do stands over your hand"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wickdeep",
+  "title": "Clearer table",
+  "items": [
+   "25 adventures as one campaign",
+   "22 town events",
+   "A helper that finishes rooms",
+   "Real goals for 17, 18 and 23",
+   "Three kinds of traps",
+   "Every modifier card",
+   "Tiles first, then cards: one thing glows",
+   "Card orders always stay in sight"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "lantern-dive",
+  "title": "Clearer table",
+  "items": [
+   "A told journey: 32 dives through five depths",
+   "Two extra dives",
+   "Signal and Ready stay on the screen",
+   "What to do stands right above your hand",
+   "Cards and mat stay in place"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "twin-thrones",
+  "title": "Clearer table",
+  "items": [
+   "All seven extras, each with its own switch",
+   "Advice only when you ask for a hint",
+   "Only the cards you can take glow",
+   "A told journey: the story of two cities",
+   "No more freeze after a rival answer",
+   "What to do stands beside your cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "vinegrave",
+  "title": "A story to play alone",
+  "items": [
+   "Leaders, climbs, new temples",
+   "Six chapters to play alone",
+   "The board stays readable",
+   "A new story to play alone: the lost scholar"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "emberclimb",
+  "title": "Clearer table",
+  "items": [
+   "One tavern look",
+   "Card choices say what to tap",
+   "Shop fits with several heroes",
+   "Four fallen bosses",
+   "The Giver climb",
+   "Claw pack and shiny pieces",
+   "End turn stands beside your hand on the laptop"
   ],
   "check": ""
  },
  {
   "date": "2026-12-23",
   "game": "nebula-aces",
-  "title": "A drifting wreck",
+  "title": "Clearer table",
   "items": [
    "Many new waves of ships, on from the start",
    "Epic battle with huge ships",
    "Easy, Medium and Hard clearly differ",
-   "One wreck instead of three rocks, if you like"
+   "One wreck instead of three rocks, if you like",
+   "Questions stand under the ships",
+   "The dial opens beside the mat"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "doorkick-dungeon",
+  "title": "Clearer table",
+  "items": [
+   "The finished expansions are on",
+   "A told journey: Please Knock, 20 stops",
+   "Curses end when their card says",
+   "Stacked Decks",
+   "Hooves and Scales",
+   "Deeper Cellars, Tooth and Fossil",
+   "Cards you can play come first",
+   "What to do stands beside your cards"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "gloamwar",
+  "title": "Clearer table",
+  "items": [
+   "Five boxes for the full war",
+   "Paper-craft figures and board",
+   "Easier touches on the whole map",
+   "The map shows where the rival moved",
+   "Questions stand beside the army"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "thornbound",
+  "title": "Clearer table",
+  "items": [
+   "All seven parts, each with its own switch",
+   "Solo play",
+   "Rules checked, ten faults repaired",
+   "What to do stands between board and hand",
+   "Answers open beside it"
   ],
   "check": ""
  },
  {
   "date": "2026-12-23",
   "game": "shipwreck-isle",
-  "title": "Two new islands",
+  "title": "Clearer table",
   "items": [
    "Extras checked against the rule books",
    "Base box repaired",
    "The finished extras are on; \"Base box only\" is one tap",
    "A told journey: from castaway to rescue",
    "Two linked islands of the Survey Ship",
-   "Plants, chests and rare animals"
+   "Plants, chests and rare animals",
+   "Three more linked islands",
+   "Pawns, order and Start lie together"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wildmark",
+  "title": "Clearer table",
+  "items": [
+   "Rare Visitors, Waymarks, Two Strangers",
+   "Goals and trail complete the base box",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "Pairs you may take glow",
+   "What to do stands in the tray"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wildhaven",
+  "title": "Clearer table",
+  "items": [
+   "Sea Wing, guests and new maps",
+   "A told journey: The Night Visitors, 15 stops",
+   "Drawn animals everywhere",
+   "Five maps with their own powers",
+   "More of the Sea Wing",
+   "What to do stands under your zoo",
+   "The Normal rival plays better"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "final-approach",
+  "title": "Clearer table",
+  "items": [
+   "Rough Air: 10 airports, 20 flights",
+   "Return Visits: 4 flights",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "Your dice lie between your spaces",
+   "Clear orders, advice only with Hints"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "sands-of-qamar",
+  "title": "Clearer table",
+  "items": [
+   "All four extras, rules follow your choice",
+   "Walk tile by tile",
+   "The number before a move is what it gives",
+   "Every tile you can lift has a gold edge",
+   "What to do stands in the middle of the land"
   ],
   "check": ""
  },
@@ -69,33 +241,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "emberclimb",
-  "title": "Fallen bosses",
-  "items": [
-   "One tavern look",
-   "Card choices say what to tap",
-   "Shop fits with several heroes",
-   "Four fallen bosses",
-   "The Giver climb",
-   "Claw pack and shiny pieces"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "wildhaven",
-  "title": "Five new maps",
-  "items": [
-   "Sea Wing, guests and new maps",
-   "A told journey: The Night Visitors, 15 stops",
-   "Drawn animals everywhere",
-   "Five maps with their own powers",
-   "More of the Sea Wing"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "vale-of-banners",
   "title": "Third collection",
   "items": [
@@ -105,20 +250,6 @@
    "Estates 21 and 22",
    "Castle and score figures",
    "The finished extras are on; \"Base box only\" is one tap"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "hoardbreakers",
-  "title": "Rare guests and new adventures",
-  "items": [
-   "Heroes against monsters, card by card",
-   "The second box, Duskholm, with 13 stops",
-   "Told roads with a story",
-   "Rare guests can join",
-   "Three adventures for both boxes",
-   "You choose in a tie"
   ],
   "check": ""
  },
@@ -137,20 +268,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "wickdeep",
-  "title": "Goals and traps by the book",
-  "items": [
-   "25 adventures as one campaign",
-   "22 town events",
-   "A helper that finishes rooms",
-   "Real goals for 17, 18 and 23",
-   "Three kinds of traps",
-   "Every modifier card"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "cauldron-fair",
   "title": "Two big boxes and a small one",
   "items": [
@@ -158,28 +275,6 @@
    "The Night Distillers",
    "Eight more fortune cards",
    "A told journey: The One That Worked, 20 stops"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "final-approach",
-  "title": "Three extra boxes and a journey",
-  "items": [
-   "Rough Air: 10 airports, 20 flights",
-   "Return Visits: 4 flights",
-   "The finished extras are on; \"Base box only\" is one tap"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "thornbound",
-  "title": "The first expansion",
-  "items": [
-   "All seven parts, each with its own switch",
-   "Solo play",
-   "Rules checked, ten faults repaired"
   ],
   "check": ""
  },
@@ -207,45 +302,12 @@
  },
  {
   "date": "2026-12-23",
-  "game": "gloamwar",
-  "title": "Five big boxes, paper look",
-  "items": [
-   "Five boxes for the full war",
-   "Paper-craft figures and board",
-   "Easier touches on the whole map"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "onyx-atelier",
   "title": "The Glassworks",
   "items": [
    "The Glassworks: glass, new cards and patrons",
    "Colored cards, line beside the tray",
    "A journey with 20 stops"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "lantern-dive",
-  "title": "All dives as one descent",
-  "items": [
-   "A told journey: 32 dives through five depths",
-   "Two extra dives",
-   "Signal and Ready stay on the screen"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "vinegrave",
-  "title": "Every added box, checked",
-  "items": [
-   "Leaders, climbs, new temples",
-   "Six chapters to play alone",
-   "The board stays readable"
   ],
   "check": ""
  },
@@ -318,34 +380,12 @@
  },
  {
   "date": "2026-12-23",
-  "game": "wildmark",
-  "title": "More animals, goals and a journey",
-  "items": [
-   "Rare Visitors, Waymarks, Two Strangers",
-   "Goals and trail complete the base box",
-   "The finished extras are on; \"Base box only\" is one tap"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "short-fuse",
   "title": "Steady fuse, clearer turns",
   "items": [
    "The fuse flame no longer flickers",
    "Tap a wire: that one is cut",
    "Extra jobs 67 to 71"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "sands-of-qamar",
-  "title": "Four extras on, clearer moves",
-  "items": [
-   "All four extras, rules follow your choice",
-   "Walk tile by tile",
-   "The number before a move is what it gives"
   ],
   "check": ""
  },
@@ -358,18 +398,6 @@
    "One choice of the map",
    "The rules book follows your boxes",
    "A told journey: water the tree"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "twin-thrones",
-  "title": "Seven extras and a journey",
-  "items": [
-   "All seven extras, each with its own switch",
-   "Advice only when you ask for a hint",
-   "Only the cards you can take glow",
-   "A told journey: the story of two cities"
   ],
   "check": ""
  },
