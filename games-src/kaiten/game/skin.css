@@ -65,7 +65,7 @@ html.sk .gxh-set button.btn[aria-pressed=true],html.sk .btn.on{background-color:
 #prompt .kt{font-size:15px;line-height:1.2;font-weight:800;color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
 #prompt.kpop .kb{animation:kkpop .5s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes kkpop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
-html.ph.ph-p #beltz .lab{min-height:56px}
+html.ph.ph-p #beltz .lab{min-height:48px}html.ph.ph-p #beltw{padding-top:2px}   /* the dishes close under the line */
 html.ph.ph-p #labmid #prompt.kk2{display:flex;justify-content:center;white-space:normal;overflow:visible;font-size:15px;background:#2a1710;color:#fff3d6;border-radius:12px;padding:6px 10px;line-height:1.2}
 html.ph.ph-p #labmid #prompt.kk2.mine{color:#fff3d6;box-shadow:0 0 0 2px #ffd23a}
 html.ph.ph-p #labmid #prompt.kk2 .kt{-webkit-line-clamp:2}
@@ -232,7 +232,7 @@ html body #kkgoal h2#kkgoalt{font-family:inherit!important;font-variant:normal;l
 /* few dishes left: one row in the middle of the zone */
 #belt.few{align-items:center;align-content:center}
 #belt.two{align-content:center;row-gap:27px}
-html.ph.ph-p #belt.few{padding-top:44px;align-items:flex-start;align-content:flex-start}   /* the last dishes lie right under the line, where the first row lay */
+html.ph.ph-p #belt.few{padding-top:28px;align-items:flex-start;align-content:flex-start}   /* the last dishes lie right under the line, where the first row lay */
 /* the paper score sheet */
 #kkpad{position:absolute;left:10px;right:10px;top:4px;z-index:4;max-width:640px;margin:0 auto;background:#fff8e6;color:#3a1f17;border:2px solid #4a2a22;border-radius:6px;padding:6px 12px 8px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #kkpad .kph{display:flex;justify-content:space-between;font-size:16px;font-weight:900;border-bottom:2px solid #4a2a22;padding-bottom:3px}
