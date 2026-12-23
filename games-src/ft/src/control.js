@@ -57,7 +57,7 @@ function tray(L){const p=me();
 function undoBtn(){return UI.undo&&!online()&&UI.undo.h===hiddenKey()?ui('undo','Undo',''):''}
 const hiddenKey=()=>[G.rng,G.rdeck.length,G.djDeck.length,G.items.length,G.turn].join();
 function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);
-  if(G.q)return {text:esc(G.q.title)+(/[.?:]$/.test(G.q.title)?'':'.')+(G.q.opts.some(o=>qTile(o)!=null)?(qHere().length?' Which one?':' Touch a lit tile.'):''),btns:qBtns()};
+  if(G.q)return {text:esc(G.q.title)+(/[.?:]$/.test(G.q.title)?'':'.')+(G.q.opts.some(o=>qTile(o)!=null)?(qHere().length?' Which one?':' Touch a lit tile.'):''),two:UI.mode==='pc'&&qHere().length>2?2:0,btns:qBtns()};
   if(UI.pend){const q=UI.pend;if(q.k&&!q.pay){const pays=[];for(const m of pendMoves(vm))if(!pays.some(x=>same(x,m.pay)))pays.push(m.pay);return {text:`Pay for ${esc(DJ[q.k].n)} with:`,btns:pays.map(x=>ui('pay',payTxt(x),'go',`data-v='${esc(JSON.stringify(x))}'`)).join('')+ui('cancel','Cancel','')}}
     return {text:q.item==='lamp'?'Take a face-up djinn, or the top one of the deck unseen.':q.item==='talisman'?(q.from==null?'Touch the camel to move.':'Touch its new tile: any without a camel.'):`${esc(q.k?DJ[q.k].n:ITEMS[q.item].n)}: touch a lit tile.`,btns:(q.item==='lamp'&&G.djDeck.length?doBtn({act:'item',k:'lamp',dj:'deck'},'Top of the deck','go'):'')+ui('cancel','Cancel','')}}
   if(G.phase==='bid'){const two=p.markers>1,left=G.bidQueue.filter(m=>m.p===p.i).length;return {cls:'bid',text:`Bid for your ${two?(left===2?'first':'second')+' ':''}turn: higher plays earlier.`,two:1,btns:`<div class="path">${stones(L)}</div>`+dalil(L)}}
