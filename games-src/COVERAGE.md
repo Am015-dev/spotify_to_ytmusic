@@ -34,32 +34,32 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Jubilee festival | 1 of 1 | 1 of 2 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | The shadow helper | 1 of 1 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | The schoolhouse | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
-| rampart-and-vine | Gliders | 3 of 3 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Royal messengers | 0 of 3 | 0 of 12 | 0 | 0 | 15 | 0 | not started |
-| rampart-and-vine | River crossings by ferry | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
-| rampart-and-vine | Buried silver-and-gold | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | The schoolhouse | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | Gliders | 2 of 3 | 1 of 1 | 0 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | Royal messengers | 2 of 3 | 11 of 12 | 1 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | River crossings by ferry | 2 of 3 | 4 of 4 | 0 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | Buried silver-and-gold | 3 of 4 | 3 of 3 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | The two spellcasters | 3 of 4 | 3 of 3 | 0 | 0 | 1 | 0 | incomplete |
-| rampart-and-vine | Toll thieves | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Toll thieves | 2 of 3 | 4 of 4 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | Field signs (second set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Compass roses | 3 of 3 | 3 of 4 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | Little buildings (magazine set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Camped armies | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Hills, flocks and vineyards | 10 of 10 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
-| rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Famous monasteries (first country set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | Famous monasteries (second country set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
 | rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
-| rampart-and-vine | Lookout towers | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Lookout towers | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The big tent | 12 of 12 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
-| rampart-and-vine | Orchards | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Orchards | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
-| rampart-and-vine | Peasant risings | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Peasant risings | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Gift cards | 0 of 2 | 0 of 5 | 0 | 0 | 6 | 1 | not started |
-| rampart-and-vine | Way markers | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Way markers | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -260,25 +260,25 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 2 | 14 of 16 | 7 of 7 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 3 | 16 of 18 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Armada aces pack | 5 of 7 | 1 of 1 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Large ship: transport | 3 of 14 | 0 of 14 | 0 | 0 | 24 | 1 | incomplete |
-| nebula-aces | Large ship: frigate | 0 of 13 | 0 of 4 | 1 | 0 | 14 | 2 | incomplete |
+| nebula-aces | Large ship: transport | 12 of 14 | 13 of 14 | 0 | 1 | 1 | 1 | incomplete |
+| nebula-aces | Large ship: frigate | 10 of 13 | 4 of 4 | 0 | 2 | 0 | 1 | incomplete |
 | nebula-aces | Wave 4 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Compact aces pack | 8 of 10 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 5 | 10 of 12 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 6, third side | 20 of 22 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Large ship: raider frigate | 2 of 13 | 0 of 1 | 2 | 0 | 8 | 2 | incomplete |
+| nebula-aces | Large ship: raider frigate | 10 of 13 | 1 of 1 | 0 | 2 | 0 | 1 | incomplete |
 | nebula-aces | Wave 7 | 17 of 19 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Second core set | 9 of 11 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 8 | 23 of 25 | 4 of 4 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Large ship: brood carrier | 1 of 14 | 0 of 1 | 1 | 0 | 11 | 2 | incomplete |
+| nebula-aces | Large ship: brood carrier | 11 of 14 | 1 of 1 | 0 | 2 | 0 | 1 | incomplete |
 | nebula-aces | Armada veterans pack | 6 of 8 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 9 | 16 of 18 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Compact heroes pack | 10 of 12 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 10 | 15 of 17 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Large ship: trader cruiser | 3 of 15 | 0 of 2 | 3 | 0 | 9 | 2 | incomplete |
+| nebula-aces | Large ship: trader cruiser | 12 of 15 | 2 of 2 | 0 | 2 | 0 | 1 | incomplete |
 | nebula-aces | Wave 11 | 14 of 16 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Outlaw aces pack | 7 of 9 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 12 | 14 of 16 | 4 of 4 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 13 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 14 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Combinations of expansions | 0 of 0 | 6 of 8 | 0 | 0 | 2 | 0 | incomplete |
+| nebula-aces | Combinations of expansions | 0 of 0 | 8 of 8 | 0 | 0 | 0 | 0 | incomplete |

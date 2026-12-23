@@ -55,7 +55,7 @@ function netWho(k){if(!G||!G.players[k])return '';const p=G.players[k];if(k===NE
 function netStart(){if(!isHost())return;const r=netRemote(),f=r[0],pil=f=>({human:true,peer:f.peer,uid:f.by||(f.presence&&f.presence.uid)||null,name:peerName(f)}),team=netTeams();
   const players=[{human:true,host:true,peer:NET.peer,uid:NET.uid,name:NET.myName||'Host'},f?pil(f):{human:false,lvl:UI.lvl,name:''}];
   UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.advOpen=false;UI.mode='net';
-  newGame({fac:UI.fac.slice(),players,sizeK:UI.size,squads:typeof customSquads==='function'?customSquads():null,ex:Object.assign({},UI.ex),choose:true,seats:team?[2,r[2]?2:1]:null});
+  newGame({fac:UI.fac.slice(),players,sizeK:UI.size==='epic'?'std':UI.size,squads:typeof customSquads==='function'?customSquads():null,ex:Object.assign({},UI.ex),choose:true,seats:team?[2,r[2]?2:1]:null});
   if(team)G.mates=[r[1],r[2]].filter(Boolean).map((f,i)=>Object.assign(pil(f),{side:i}));
   NET.inLobby=false;NET.mySide=0;NET.myOwn=0;resetGuide();camView('tilt');render();netPush(true)}
 // three or four people in the room: partners share a side (the host's partner is the third to come, the friend's the fourth)

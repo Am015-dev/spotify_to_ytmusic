@@ -1,5 +1,5 @@
-// ---------- x6: Old hands. Crew cards for every Compact ship; the huge Compact frigate of this box is not built yet ----------
-EXPS.push({k:'x6',n:'Old hands',d:'Four famous crew members for Compact ships.'});
+// ---------- x6: Old hands. Crew cards for every Compact ship; the huge Longbow frigate is in huge-cards.js ----------
+EXPS.push({k:'x6',n:'Old hands',d:'The huge Longbow frigate for the epic battle, and four famous crew members for Compact ships.'});
 addBox('x6',{},{
   u_sparks6:{n:'"Sparks" the Mech',slot:'C',pts:4,uniq:1,fac:0,t:'At the end of the round, if you have no shields left, recover 1 shield. Then roll 1 attack die: on a hit, turn 1 of your facedown damage cards faceup.'},
   u_protocol:{n:'Protocol Droid',slot:'C',pts:3,uniq:1,fac:0,t:'Once a round, before you roll defense dice, you may guess how many evades you will roll. If you are right, add 1 evade result.'},
@@ -14,4 +14,4 @@ AMOD.gunhand=(A,s,d,k)=>{dropLock(s,d);A.lockSpent=true;A.dice=A.dice.map(f=>f==
 on('startActivation',(s,k)=>{if(!up(s,'u_general'))return k();const red=pilots(s.side).filter(o=>o.dial!=null&&(exColor(o,dialOf(o)[o.dial])||{}).c==='r').length;may(s,'general','The Envoy General','Discard this card? All friendly red maneuvers count as white this round.','Discard it','Keep it',red>1,()=>{useUp(s,'u_general');G.calm=G.calm||{};G.calm[s.side]=G.round;mark('general');lg(s.side,'The general steadies the fleet: red maneuvers count as white this round.');k()},k)});
 on('color',(c,s,m)=>c==='r'&&G.calm&&G.calm[s.side]===G.round?'w':c);
 READYX.x6=[rdy('lark+u_sparks6+u_gunhand juno+u_protocol+u_will cadet'),READY[1],READY[2]];
-BOXPAGES.push((mv,pic,H)=>[{id:'x6',title:'Expansion: Old hands',size:[112,56],blocks:[['line','Four crew cards of the Free Compact. Every ship with a crew slot can carry them.'],['line','<b>Protocol Droid</b>: guess your evades before you roll. If you are right, add 1 evade.'],['line','<b>The Envoy General</b>: discard the card, and friendly red maneuvers count as white this round.'],['line','<b>Lucky Gunhand</b>: spend the lock, and every focus result is a hit.']]}]);
+BOXPAGES.push((mv,pic,H)=>[{id:'x6',title:'Expansion: Old hands',size:[112,56],blocks:[['row',pic('longf'),'Longbow frigate','Free Compact. Two ship cards, a long gun that reaches range 3 to 5.'],['line','Four crew cards of the Free Compact. Every ship with a crew slot can carry them.'],['line','<b>Protocol Droid</b>: guess your evades before you roll. If you are right, add 1 evade.'],['line','<b>The Envoy General</b>: discard the card, and friendly red maneuvers count as white this round.'],['line','<b>Lucky Gunhand</b>: spend the lock, and every focus result is a hit.']]}]);

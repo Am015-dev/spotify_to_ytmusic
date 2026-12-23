@@ -2,6 +2,8 @@
 // Everything here does nothing when the expansion state is missing (G.wyr for the wyrm, sprite, lady and gate; G.kr for the crown and outlaw).
 
 // painted pictures, 64x64: dark #3a1a10 outline, warm fills, soft shadow under each
+// the cream disc and brown rim under each orchard token (switch tr)
+const FRD='<circle cx="32" cy="32" r="29" fill="#fbf1d6" stroke="#7a4a22" stroke-width="3.5"/>';
 function xpSvg(n){
   const sh='<ellipse cx="32" cy="59" rx="18" ry="3.5" fill="#3a1a10" opacity=".25"/>';
   const S={
@@ -31,8 +33,11 @@ function xpSvg(n){
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#3a1a10" stroke-width="4.4"/>'+
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#f0c040" stroke-width="2"/>'+
       '<circle cx="32" cy="42" r="3.2" fill="#f0c040" stroke="#3a1a10" stroke-width="1"/>',
-    robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" fill="#1e1a18" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+    robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" style="fill:var(--c,#1e1a18)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<ellipse cx="23" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/><ellipse cx="41" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/>',
+    letter:'<rect x="10" y="14" width="44" height="30" rx="14" fill="#f6ead2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 20 Q32 26 54 20 M10 38 Q32 32 54 38" fill="none" stroke="#9a6a3a" stroke-width="1.4"/>'+
+      '<circle cx="32" cy="32" r="7" fill="#c8372d" stroke="#3a1a10" stroke-width="1.6"/><path d="M29 32 H35" stroke="#ffd0c8" stroke-width="1.4"/>',
     cart:'<path d="M6 32 Q6 14 24 14 L40 14 Q56 14 56 32 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect x="6" y="32" width="50" height="10" rx="1.5" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M56 38 L62 46" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
@@ -42,6 +47,18 @@ function xpSvg(n){
       '<path d="M6 34 L32 10 L58 34 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect x="22" y="38" width="20" height="18" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M32 38 V56" stroke="#3a1a10" stroke-width="1.4"/>',
+    signpost:sh+'<path d="M29 58 V14 H35 V58 Z" fill="#a9743f" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 18 H42 L50 25 L42 32 H10 Z" fill="#e8cf9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M54 36 H22 L14 43 L22 50 H54 Z" fill="#e8cf9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M16 22 H36 M16 26 H30 M18 40 H46" stroke="#3a1a10" stroke-width="1.6"/>',
+    lookout:sh+'<path d="M16 58 L24 26 H40 L48 58" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="M18 26 H46 L42 16 H22 Z" fill="#a9743f" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="22" y="30" width="20" height="12" fill="#d8bd86" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 16 V4 M32 5 L44 8 L32 12 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.6"/>',
+    abbey2:sh+'<rect x="10" y="34" width="44" height="22" fill="#e9dcc0" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M6 36 L20 22 L34 36 Z M30 36 L44 22 L58 36 Z" fill="#3b6fc4" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M20 56 V44 Q20 40 26 40 Q32 40 32 44 V56" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 14 L38 20 L32 26 L26 20 Z" fill="#3b6fc4" stroke="#3a1a10" stroke-width="1.4"/>',
     abbey:'<ellipse cx="32" cy="52" rx="29" ry="9" fill="#9cc476" stroke="#3a1a10" stroke-width="2.2"/>'+
       '<rect x="16" y="32" width="26" height="20" fill="#ece4d2" stroke="#3a1a10" stroke-width="2"/>'+
       '<rect x="38" y="14" width="14" height="38" fill="#d8cfbb" stroke="#3a1a10" stroke-width="2"/>'+
@@ -66,7 +83,12 @@ function xpSvg(n){
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
       '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
     sign:'<circle cx="32" cy="32" r="22" fill="#e8cf74" stroke="#3a1a10" stroke-width="2"/><path d="M32 46 V20 M23 20 V28 Q23 33 32 33 Q41 33 41 28 V20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
+    fork:'<path d="M24 8 V30 M18 8 V20 Q18 26 24 26 Q30 26 30 20 V8 M24 30 V56" fill="none" stroke="#5a4a3a" stroke-width="3" stroke-linecap="round"/>'+
+      '<path d="M44 6 Q52 14 50 24 L44 30 L40 24 Q38 16 44 6 Z" fill="#e8892c" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M46 14 V56" stroke="#3a1a10" stroke-width="4" stroke-linecap="round"/>',
+    ferry:'<rect x="6" y="30" width="52" height="16" rx="3" fill="#a06a36" stroke="#3a1a10" stroke-width="2"/><path d="M14 31 V45 M24 31 V45 M34 31 V45 M44 31 V45" stroke="#6b4324" stroke-width="1.6"/><path d="M52 38 Q58 26 48 16" fill="none" stroke="#c9a36a" stroke-width="2.4" stroke-linecap="round"/>',
     mage:'<path d="M32 4 L44 26 H20 Z" fill="#6a3d9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#7d4fb8" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
+    teacher:'<circle cx="32" cy="16" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M24 14 Q32 6 40 14 Z" fill="#3a2a1a" stroke="#3a1a10" stroke-width="1.2"/><path d="M18 60 Q18 30 32 28 Q46 30 46 60 Z" fill="#2e5e3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="38" width="16" height="12" rx="1.5" fill="#f4ecd8" stroke="#3a1a10" stroke-width="1.4"/><path d="M32 38 V50" stroke="#3a1a10" stroke-width="1"/>',
     witch:'<path d="M32 4 L44 26 H20 Z" fill="#d9822b" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#e88b35" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
     rose:'<circle cx="32" cy="32" r="26" fill="#f4ecd2" stroke="#3a1a10" stroke-width="2"/><path d="M32 6 L37 32 L32 58 L27 32 Z M6 32 L32 27 L58 32 L32 37 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.4" stroke-linejoin="round"/><circle cx="32" cy="32" r="4" fill="#3a1a10"/>',
     keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
@@ -136,7 +158,14 @@ function xpSvg(n){
       '<path d="M22 33 H42" stroke="#d99a22" stroke-width="2"/>',
     glider:'<path d="M32 6 L56 30 L32 54 L8 30 Z" fill="#ffd23f" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
       '<path d="M32 6 V54 M8 30 H56" stroke="#3a1a10" stroke-width="1.4"/>'+
-      '<path d="M32 54 V62" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>'
+      '<path d="M32 54 V62" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>',
+    // the orchard tokens (switch tr): one round token, cream disc with a brown rim, and its fruit
+    fruit1:FRD+'<path d="M32 22 C22 14 12 20 14 34 C16 48 26 50 32 46 C38 50 48 48 50 34 C52 20 42 14 32 22Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 22 C32 16 34 12 38 10" fill="none" stroke="#5a3a20" stroke-width="2"/><path d="M36 14 C42 8 48 10 48 10 C46 16 40 18 36 14Z" fill="#4a8a3a" stroke="#3a1a10" stroke-width="1.2"/>',
+    fruit2:FRD+'<path d="M32 20 V12" stroke="#5a3a20" stroke-width="2"/><circle cx="24" cy="26" r="6" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.4"/><circle cx="40" cy="26" r="6" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.4"/><circle cx="32" cy="38" r="6" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.4"/><circle cx="22" cy="45" r="5" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.2"/><circle cx="42" cy="45" r="5" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.2"/>',
+    fruit3:FRD+'<path d="M22 28 Q30 14 34 12 M42 36 Q40 26 34 12" fill="none" stroke="#3a6a2a" stroke-width="2"/><circle cx="22" cy="40" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/><circle cx="42" cy="38" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/>',
+    fruit4:FRD+'<ellipse cx="32" cy="34" rx="16" ry="18" fill="#5b5fb8" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 16 Q34 10 40 10" fill="none" stroke="#5a3a20" stroke-width="2"/>',
+    fruit5:FRD+'<ellipse cx="32" cy="34" rx="16" ry="16" fill="#f0902e" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V50" stroke="#b0561a" stroke-width="1.6"/>',
+    fruit6:FRD+'<path d="M32 18 C20 18 16 30 18 38 C20 50 46 50 46 38 C48 30 44 18 32 18Z" fill="#e8c930" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V12" stroke="#5a3a20" stroke-width="2"/>'
   };
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
@@ -164,8 +193,17 @@ function renderNeutrals(){
   if(G.ex&&G.ex.ci)renderCircus();
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
+  if(G.fer)renderFerries();
+  if(G.ex&&G.ex.tr)renderFruit();
   if(G.ex&&G.ex.go)renderGold();
+  if(G.ex&&G.ex.sc)renderTeacher();
 }
+// the teacher in the schoolhouse (switch sc): an npc figure between the two school tiles while he is at school; no pointer events
+function renderTeacher(){
+  if(!G||!G.tea)return;
+  $('#ov').querySelectorAll('.school-fig').forEach(e=>e.remove());
+  if(G.tea.at!=='school')return;
+  const e=document.createElement('div');e.className='npc school-fig';e.style.pointerEvents='none';e.innerHTML=xpSvg('teacher');addOv(e,200,50)}
 // the gold on the tiles (switch go): a small gold bar in the lower left of each tile, the number beside it when more than one
 function renderGold(){
   const ov=$('#ov');if(!ov||!G)return;
@@ -416,6 +454,18 @@ function keepCam(){
   const F=G.fd[G.cur.keepQ[0].r];
   tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
 
+// ---------- peasant risings (switch ri): protect a follower, in the tray (data-k 'prot') ----------
+function protTap(){if(!G||!myTurn('fig'))return;UI.prot=!UI.prot;sfx('click');renderFigSpots();renderHand();renderStatus();
+  // the camera shows the new tile and the followers that can be protected (the 9 nearest)
+  if(UI.prot){const [cx,cy]=unkey(G.cur.k),near=[...new Set(figMoves(G.cur.p).filter(m=>m.act==='prot').map(m=>G.sk[m.s]))].map(unkey).sort((a,b)=>Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy)).slice(0,9);
+    tweenView(frameCells([[cx,cy],...near],GLOWMIN(),CAMMAX()),400)}}
+function protAns(m){if(UI.moved||!myTurn('fig'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the protect mode: 'pr' moves on the new tile (label -4), and a glow on each figure named by a 'prot' move (label -2)
+function protSpots(p,FM){
+  for(const m of FM){
+    if(m.act==='prot'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===p);if(!f)continue;const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,p,wx,wy,pcHtml(FIGICON[m.k]||'meeple',p),'−2','Protect this follower for 2 points',()=>protAns(m))}
+  }
+  placeOverlay()}
 // ---------- field signs (switches cs and c2): a sign calls on the followers of its kind ----------
 function signAns(m){if(UI.moved||!myTurn('sign'))return;buzz(10);performMove(m,sideToAct());markSeen()}
 // the sign step: a glow on each spot where a follower may be added, or taken home (the big buttons are in the hand)
@@ -473,12 +523,80 @@ function mageCam(){
   const near=magMoves().filter(m=>m.w===w&&m.s>=0&&G.sk[m.s]!=null).map(m=>{const [x,y]=unkey(G.sk[m.s]);return {k:G.sk[m.s],d:Math.abs(x-cx)+Math.abs(y-cy)}}).sort((a,b)=>a.d-b.d).slice(0,9);
   const keys=new Set([G.cur.k,...near.map(n=>n.k)]);
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the royal message steps (switch ms): step 'msg1' puts a glow on each own follower the moves name; the label is the points it would pay
+function msgSpots(){
+  if(!G||!G.cur||!G.ex||!G.ex.ms||!myTurn('msg1'))return;
+  const s=sideToAct();
+  xpClearSpots();
+  for(const m of validMoves(s).filter(q=>q.act==='msg1')){
+    if(m.s==null||m.s<0||G.sk[m.s]==null)continue;
+    const r=find(m.s),pts=majority(figsIn(r)).includes(s)?featPoints(G.fd[r],false):0;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+(pts===1?' pt':' pts'),'Score this follower alone: '+pts+(pts===1?' point':' points'),()=>performMove(m,s));
+  }
+  placeOverlay()}
+// the camera frames the cells of the follower spots (at most 9)
+function msgCam(){
+  if(!G||!G.cur||!myTurn('msg1'))return;
+  const keys=[...new Set(validMoves(sideToAct()).filter(q=>q.act==='msg1'&&q.s!=null&&G.sk[q.s]!=null).map(q=>G.sk[q.s]))].slice(0,9);
+  if(!keys.length)return;
+  tweenView(frameCells(keys.map(unkey),GLOWMIN(),CAMMAX()),400)}
 // the figures on the map (switch mg): the mage or the witch on its spot, 24 of 100 right of the middle, no pointer events
 function renderMage(){
   if(!G||!G.mag)return;
   $('#ov').querySelectorAll('.mage-fig').forEach(e=>e.remove());
   for(const w of ['m','w']){const s=G.mag[w];if(s==null||G.sk[s]==null)continue;const [wx,wy]=spotWorld(G.sk[s],G.sl[s]),e=document.createElement('div');e.className='npc mage-fig mage-'+w;e.style.pointerEvents='none';e.innerHTML=xpSvg(w==='m'?'mage':'witch');addOv(e,wx+24,wy)}
   placeOverlay()}
+
+// ---------- ferries (switch fr): the steps 'ferry' and 'fmove', the model is the mage ----------
+// the lake tile of the step: the tile of the first ferry move
+function ferryKey(){const ms=validMoves(sideToAct()).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);return ms.length?ms[0].k:G.cur.k}
+// a road's end on its tile: the middle of its edge points, turned with the tile
+// the quay of a road: the point 14 units from the tile's middle (50,50) towards the road's side
+function ferryEnd(T,seg){const pts=TSEG[T.t][seg].e.map(i=>rotP(MID[i],T.r));const x=pts.reduce((a,p)=>a+p[0],0)/pts.length-50,y=pts.reduce((a,p)=>a+p[1],0)/pts.length-50,d=Math.hypot(x,y)||1;return [50+x*14/d,50+y*14/d]}
+function ferrySide(T,seg){return SIDE[(TSEG[T.t][seg].e[0]+T.r)%4]}
+// a small svg layer over one tile on the map (world units, no pointer events)
+function ferryLayer(k,inner,cls){const [x,y]=unkey(k),s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class',cls);s.style.cssText=`position:absolute;left:${x*100}px;top:${y*100}px;width:100px;height:100px;overflow:visible;pointer-events:none;z-index:2`;
+  s.innerHTML=inner;$('#world').appendChild(s);return s}
+// the lake tile as a 100 by 100 picture for one move: green ground, lake, road stubs, the raft and the two roads it joins (yellow)
+function ferryPic(m){const T=G.tiles[m.k],SV='http://www.w3.org/2000/svg';
+  const edge=i=>rotP(MID[i],T.r);
+  let g=`<rect width="100" height="100" fill="#7fb35a"/>`;
+  for(const q of TSEG[T.t].map((s,i)=>({s,i})).filter(q=>q.s.ty==='R'))for(const i of q.s.e){const E=edge(i);g+=`<line x1="${E[0]}" y1="${E[1]}" x2="50" y2="50" stroke="#e3c58a" stroke-width="12"/>`}
+  for(const j of [m.a,m.b])for(const i of TSEG[T.t][j].e){const E=edge(i);g+=`<line x1="${E[0]}" y1="${E[1]}" x2="50" y2="50" stroke="#f6c945" stroke-width="12"/>`}
+  g+=`<circle cx="50" cy="50" r="17" fill="#4d93c2" stroke="#2f6f99" stroke-width="1.6"/>`;
+  const A=ferryEnd(T,m.a),B=ferryEnd(T,m.b),d=`M${A[0]} ${A[1]} Q50 50 ${B[0]} ${B[1]}`;
+  g+=`<path d="${d}" fill="none" stroke="#e9c79a" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6b3f1e" stroke-width="13" stroke-linecap="round"/>`;
+  const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('width','100');s.setAttribute('height','100');s.innerHTML=g;return s}
+// the moves of the step as picture buttons in the hand (52 by 52 px); 'fmove' adds 'Leave it' after them
+function ferryHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;
+  const row=document.createElement('div');row.className='ferryrow';
+  const ms=validMoves(sideToAct()).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);
+  for(const m of ms){const T=G.tiles[m.k];const b=document.createElement('button');b.type='button';b.className='ferry-btn';
+    b.setAttribute('aria-label',`Ferry from ${ferrySide(T,m.a)} to ${ferrySide(T,m.b)}`);b.appendChild(ferryPic(m));
+    b.addEventListener('click',()=>ferryAns(m));row.appendChild(b)}
+  h.appendChild(row);
+  if(myTurn('fmove')){const b=document.createElement('button');b.id='hleave';b.type='button';b.className='btn big';b.textContent='Leave it';
+    b.addEventListener('click',()=>{if(UI.moved||!myTurn('fmove'))return;buzz(10);performMove({act:'fkeep'},sideToAct());markSeen()});h.appendChild(b)}}
+function ferryAns(m){if(UI.moved||!(myTurn('ferry')||myTurn('fmove')))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// step 'fmove': a ring in the seat's colour on the lake tile whose ferry may move (no pointer events)
+function ferryRing(){
+  for(const e of document.querySelectorAll('.ferry-ring'))e.remove();
+  if(!G||!G.cur||!myTurn('fmove'))return;
+  const [x,y]=unkey(ferryKey()),r=document.createElement('div');r.className='spotring ferry-ring';r.style.pointerEvents='none';r.style.setProperty('--c',PCOL[sideToAct()]);addOv(r,x*100+50,y*100+50);placeOverlay()}
+// the camera frames the lake tile large
+function ferryCam(){if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;const [x,y]=unkey(ferryKey());tweenView(frameCells([[x,y]],GLOWMIN(),CAMMAX()),400)}
+// the ferries on the map (switch fr): a brown wooden raft between the two road ends, no pointer events, under the figures
+function renderFerries(){
+  if(!G||!G.fer)return;
+  document.querySelectorAll('.ferry-line').forEach(e=>e.remove());
+  for(const k in G.fer){const T=G.tiles[k];if(!T)continue;const [a,b]=G.fer[k],A=ferryEnd(T,a),B=ferryEnd(T,b);
+    // quay to quay on the lake: a straight raft for opposite sides, a quarter bend for neighbours (control point 50,50)
+    const d=`M${A[0].toFixed(1)} ${A[1].toFixed(1)} Q50 50 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`;
+    ferryLayer(k,`<path d="${d}" fill="none" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
 
 // ---------- gold and gliders (switches go and fl) ----------
 // the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
@@ -711,6 +829,8 @@ function wyrmSpots(){
 function xpAI(m,s,end){
   const txt={
     wyrm:`${who(s)} moves the wyrm.`,
+    msg:`${who(s)} reads a royal message.`,
+    msg1:`${who(s)} reads a royal message.`,
     lady:`${who(s)} lets the lady call a knight home.`,
     gate:`${who(s)} steps through the magic gate.`,
     spr:`${who(s)} calls the sprite.`,
@@ -731,15 +851,21 @@ function xpAI(m,s,end){
     back:`${who(s)} takes a figure home.`,
     keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
     flock:`${who(s)} ${m.go?'draws for the flock.':'drives the flock home.'}`,
+    prot:`${who(s)} protects a follower.`,
     cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
     pick:`${who(s)} picks a tile and bids ${m.b}.`,
     bid:`${who(s)} bids ${m.b}.`,
     nobid:`${who(s)} passes.`,
     take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
-    sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    sell:G&&G.step==='fruit'?`${who(s)} sells fruit.`:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    fruit:`${who(s)} picks fruit.`,
+    nofruit:`${who(s)} leaves the fruit.`,
     capacro:`${who(s)} takes a prisoner.`,
     sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
     sadd:`${who(s)} adds a follower.`,
+    ferry:`${who(s)} lays a ferry.`,
+    fmove:`${who(s)} moves a ferry.`,
+    fkeep:`${who(s)} leaves the ferry.`,
     mage:`${who(s)} ${m.w==='w'?'moves the witch.':'moves the mage.'}`,
     stake:`${who(s)} takes a follower home.`,
     house:`${who(s)} puts up a house.`,
@@ -820,7 +946,23 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
 
 // ---------- the robbers, table side (switch ex.rb): the robber panel on step 'rob', and the masks in the seat strip ----------
+function robMasks(q){return G.pl.filter(o=>o.i!==q.i&&o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+// the teacher in a seat's score plate (switch sc): a small picture beside the robber masks
+function teachMark(q){return G.tea&&G.tea.at===q.i?`<span class="tchm" title="${esc(who(q.i))} has the teacher">${xpSvg('teacher')}</span>`:''}
 function robMasks(q){return G.pl.filter(o=>o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+// ---------- royal messages, table side (switch ex.ms): the message panel on step 'msg' ----------
+const MSG_SHORT={road:'smallest road',town:'smallest town',priory:'smallest priory',pen:'banners',kn:'knights',fa:'farmers',tile:'one more tile',one:'one follower'};
+const MSG_SAY={road:'Points of your smallest open road.',town:'Points of your smallest open town.',priory:'Points of your smallest open priory.',pen:'2 points for each banner in your towns.',kn:'2 points for each of your followers in towns.',fa:'2 points for each of your farmers.',tile:'Lay one more tile now.',one:'Score one follower alone. It comes home.'};
+function msgPanel(){
+  let p=$('#msgp');
+  if(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='msgp';p.setAttribute('role','group');p.setAttribute('aria-label','A royal message');document.body.appendChild(p)}
+  const s=sideToAct(),w=G.msgUp,pts=msgPts(w,s);
+  const take=w==='tile'?'Lay one more tile':w==='one'?'Choose a follower':`Take it: ${pts} points`;
+  p.innerHTML=`<h3 class="bzh">A royal message</h3><p class="bzl">${esc(MSG_SAY[w]||'')}</p><div class="bzbtns"><button type="button" class="bzb" data-do="1">${esc(take)}</button></div><div class="bzbtns"><button type="button" class="bzb" data-do="0">Take 2 points</button></div>`;
+  p.querySelector('[data-do="1"]').onclick=()=>performMove({act:'msg',do:1},s);
+  p.querySelector('[data-do="0"]').onclick=()=>performMove({act:'msg',do:0},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 function robPanel(){
   let p=$('#robp');
   if(!G||!G.ex||!G.ex.rb||G.step!=='rob'||G.over||UI.show||!myTurn('rob')){if(p)p.remove();return}
@@ -829,7 +971,37 @@ function robPanel(){
   const btns=vs.map(v=>`<button type="button" class="rbb" data-v="${v}">${G.pl.filter(q=>q.i!==s&&q.score===v).map(q=>fi('meeple',q.i)).join('')}<span>at ${v} points</span></button>`).join('');
   p.innerHTML=`<h3 class="bzh">Robber</h3><p class="bzl">Put your robber beside a rival. He takes half of their next points.</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
-  p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s)}
+  p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+
+// ---------- orchards, table side (switch ex.tr): a small stack of fruit tokens on each tree tile, and the fruit panel on step 'fruit' ----------
+// the stack: the top token's picture and the count left on the tile; no pointer events
+function renderFruit(){
+  const ov=$('#ov');if(!ov||!G||!G.fru)return;
+  ov.querySelectorAll('.fruit-stack').forEach(e=>e.remove());
+  for(const k in G.fru){const F=G.fru[k];if(!F.v.length)continue;const [x,y]=unkey(k),e=document.createElement('div');
+    e.className='npc fruit-stack';e.style.pointerEvents='none';e.setAttribute('aria-hidden','true');
+    e.innerHTML=xpSvg('fruit'+F.f)+'<b>×'+F.v.length+'</b>';addOv(e,x*100+6,y*100+60)}}
+// the fruit panel (like the robber's): pick a token from a tree tile, or sell a set of different kinds
+const FR_SELL_PTS=[3,6,10,15];
+function fruitPanel(){
+  let p=$('#frup');
+  if(!G||!G.ex||!G.ex.tr||G.step!=='fruit'||G.over||UI.show||!myTurn('fruit')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='frup';p.setAttribute('role','group');p.setAttribute('aria-label','Fruit');document.body.appendChild(p)}
+  const s=sideToAct(),held=P(s).frt;
+  if(UI.frKey!==G.turn){UI.frKey=G.turn;UI.frSel=[1,2,3,4,5,6].filter(f=>held[f-1]>0).slice(0,4)}
+  UI.frSel=(UI.frSel||[]).filter(f=>held[f-1]>0);
+  const picks=validMoves(s).filter(m=>m.act==='fruit').map(m=>`<button type="button" class="frb" data-k="${m.k}" aria-label="Pick a fruit token, 2 to 5 points">${xpSvg('fruit'+G.fru[m.k].f)}<span>Pick<small>2 to 5 points</small></span></button>`).join('');
+  const kinds=[1,2,3,4,5,6].filter(f=>held[f-1]>0);
+  const n=UI.frSel.length;
+  const tog=kinds.map(f=>`<button type="button" class="frb frt" data-f="${f}" aria-pressed="${UI.frSel.includes(f)}" aria-label="Fruit ${f}, ${held[f-1]} held">${xpSvg('fruit'+f)}<b>×${held[f-1]}</b></button>`).join('');
+  const sell=kinds.length?`<div class="bzbtns">${tog}</div><div class="bzbtns"><button type="button" class="bzb pri" data-sell="1" ${n?'':'disabled'}>${n?`Sell ${n} for ${FR_SELL_PTS[n-1]}`:'Choose fruit to sell'}</button></div>`:'';
+  p.innerHTML=`<h3 class="bzh">Fruit</h3><p class="bzl">Pick one, or sell different kinds.</p>${picks?`<div class="bzbtns">${picks}</div>`:''}${sell}<div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
+  p.querySelectorAll('.frb[data-k]').forEach(b=>b.onclick=()=>performMove({act:'fruit',k:b.dataset.k},s));
+  p.querySelectorAll('.frt').forEach(b=>b.onclick=()=>{const f=+b.dataset.f;UI.frSel=UI.frSel.includes(f)?UI.frSel.filter(x=>x!==f):UI.frSel.length<4?[...UI.frSel,f].sort((a,c)=>a-c):UI.frSel;fruitPanel()});
+  const sb=p.querySelector('[data-sell]');if(sb)sb.onclick=()=>performMove({act:'sell',set:[...UI.frSel]},s);
+  p.querySelector('[data-no]').onclick=()=>performMove({act:'nofruit'},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 
 // ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
 function bazKey(){const b=G.baz;return [b.tiles.length,b.pick?1:0,b.who,b.bid,b.top,b.ask.join(','),Object.keys(b.own).length].join('|')}

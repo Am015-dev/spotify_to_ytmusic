@@ -75,7 +75,7 @@ function saveGame() { try { if (G && !G.result && UI.mode !== 'net' && !(UI.cfg 
 function hasSave() { try { return !!localStorage.getItem('fa_save'); } catch (e) { return false; } }
 function clearSave() { try { localStorage.removeItem('fa_save'); } catch (e) { } }
 // ---------- derived numbers for the panel ----------
-// the add-on boxes (boxes.js): off by default, the choice is remembered; every list of flights on the screen comes from here
+// the add-on boxes (boxes.js): on by default, the choice is remembered; every list of flights on the screen comes from here
 const boxOn = id => !(UI.prefs.boxes2 && UI.prefs.boxes2[id] === false);   // on by default; a new key, so that everybody starts with the boxes on once
 const boxesLine = () => { const b = boxesOn(); return b.length ? 'With ' + b.length + ' extra' + (b.length === 1 ? '' : 's') + ': ' + b.map(x => x.name).join(', ') + '.' : 'Base box only.'; };
 const boxSays = () => { const n = boxesOn().length; return n === FA.BOXES.length ? 'with all extras' : n ? 'with ' + n + ' extra' + (n === 1 ? '' : 's') : 'base box only'; };

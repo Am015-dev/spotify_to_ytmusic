@@ -10,13 +10,15 @@
     return '<span class="rbk" style="--cw:42px;--ch:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:14px 6px">' + card('4') + card('3') + card('2') + '<b style="font-size:26px">= 9</b><span style="width:40px">' + rbSign(7)() + '</span>' + card('H') + card('H') + '</span>';
   };
   var rows = function (list, f) { return list.map(function (k) { return f(k); }); };
-  var symRows = function (from, to) { return SYMBOLS.slice(from, to).map(function (y) { return [y[1], y[2].replace(/#/g, 'n').replace('(s)', 's') + (y[3] ? ' <b>Must.</b>' : '')]; }); };
+  /* the boxes the reader has: those of the running race, on the title those switched on. A page, a word or a card of another box is not in the book */
+  var has = function (b) { var t = document.querySelector('#title'); return ((t && t.hidden && G ? G.exp : UI.set.exp) || []).indexOf(b) >= 0; }, any = function () { return has(1) || has(2) || has(3); }, on = function (b) { return function () { return has(b); }; };
+  var symRows = function (from, to) { return SYMBOLS.filter(function (y) { return !y[5] || has(y[5]); }).slice(from, to).map(function (y) { return [y[1], y[2].replace(/#/g, 'n').replace('(s)', 's') + (y[3] ? ' <b>Must.</b>' : '')]; }); };
 
   /* the added boxes: cards and season straight from the data */
   var boxCards = function (b) { return [['table', [['Card', 'What it does']].concat(GARAGE.filter(function (g) { return g[3] === b; }).map(function (g) { var u = UPG['g' + g[0]]; return [u.sn + ' ' + (valOf('u:' + u.id)), u.txt]; }), SPONSOR.filter(function (q) { return q[4] === b; }).map(function (q) { return [q[1], UPG[q[0]].txt]; }))], ['note', 'Two of each garage card, seven of the sponsor card.']]; };
   var boxSeason = function (b) { return [['table', [['Circuit', 'Event']].concat(EVENTS.filter(function (e) { return e.exp === b; }).map(function (e) { return [TRACKDEFS[e.track].name, '<b>' + e.name + '.</b> ' + e.txt]; }))]]; };
 
-  var PAGES = [
+  var PAGES = function () { return [
     { id: 'win', title: 'How you win', blocks: [
       ['line', '<b>First over the line after all laps wins.</b>'],
       ['row', rbCar(0), 'Your car', 'You drive the red one.'],
@@ -103,7 +105,7 @@
       ['line', 'Three rounds before the race. Each time one card per driver and 3 more lie open.'],
       ['line', 'The back of the grid picks first, then the front, then the back.'],
       ['example', function () { return wrap(64, card('u:g1') + card('u:g8') + card('u:g11') + card('u:g34')); }, 'Your 3 cards go into your deck.'],
-      ['line', 'The 0, 5 and Heat start cards stay out. There are 34 regular and 62 advanced cards, and 12 more in each [[boxes|added box]].'],
+      ['line', 'The 0, 5 and Heat start cards stay out. There are 34 regular and 62 advanced cards' + (any() ? ', and 12 more in each [[boxes|added box]].' : '.')],
       ['note', 'A card you cannot pay for is thrown away. You flip one from the deck instead.']] },
     { id: 'words', title: 'Card words: must', blocks: [
       ['table', [['Word', 'What it does']].concat(symRows(0, 5))],
@@ -111,7 +113,7 @@
     { id: 'words2', title: 'Card words: may', blocks: [
       ['table', [['Word', 'What it does']].concat(symRows(5, 9))]] },
     { id: 'words3', title: 'Card words: more', blocks: [
-      ['table', [['Word', 'What it does']].concat(symRows(9, 12))]] },
+      ['table', [['Word', 'What it does']].concat(symRows(9, 15))]] },
     { id: 'weather', title: 'Weather', blocks: [
       ['line', 'One for the whole race.'],
       ['table', [['Weather', 'At the start']].concat(Object.keys(WEATHERS).map(function (k) { return [WEATHERS[k].name, WEATHERS[k].txt]; }))],
@@ -145,39 +147,39 @@
       ['heading', 'Less heat'],
       ['line', 'Start with 1 or 2 heat less than the others.'],
       ['note', 'Both are in <b>Change race</b>.']] },
-    { id: 'boxes', title: 'The added boxes', blocks: [
-      ['line', 'Switch them on in <b>Change race</b>. They all work together.'],
+    { id: 'boxes', on: any, title: 'The added boxes', blocks: [
+      ['line', 'Switch each on or off in <b>Change race</b>. They all work together.'],
       ['line', 'Each one brings 2 circuits, a car, 12 garage cards, 7 sponsor cards and a season.'],
       ['row', rbSign(4, '#2f7be0'), 'Blue signs', 'Two corner lines close together. Pay for each. They share one road sign; the press stands at the second.'],
       ['row', rbCar(5), 'Arrows by the road', 'An automated rival that starts there may cross one more corner for each arrow.'],
-      ['note', '[[rain|Rain]], [[tunnels|Tunnels]], [[gravel|Gravel]].']], size: [72, 80] },
-    { id: 'rain', title: 'Box: Rain', blocks: [
+      ['note', [[1, 'rain|Rain'], [2, 'tunnels|Tunnels'], [3, 'gravel|Gravel']].filter(function (q) { return has(q[0]); }).map(function (q) { return '[[' + q[1] + ']]'; }).join(', ') + '.']], size: [72, 80] },
+    { id: 'rain', on: on(1), title: 'Box: Rain', blocks: [
       ['row', rbGate(2), 'Water', 'Your turn starts on it: one gear down costs 1 heat, two cost 2. Driving through is free.'],
       ['row', rbCard('u:s6'), 'Deep cool', 'Heat goes from your discard straight into the engine. It works where cooling does not.'],
       ['line', 'Storm Bridge gives 7 heat, Cactus Bend 2 stress.'],
       ['note', '[[rainc|Its cards]], [[rains|its season]].']], size: [88, 100] },
-    { id: 'rainc', title: 'Rain: the cards', blocks: boxCards(1) },
-    { id: 'rains', title: 'Rain: season 4', blocks: boxSeason(1) },
-    { id: 'tunnels', title: 'Box: Tunnels', blocks: [
+    { id: 'rainc', on: on(1), title: 'Rain: the cards', blocks: boxCards(1) },
+    { id: 'rains', on: on(1), title: 'Rain: season 4', blocks: boxSeason(1) },
+    { id: 'tunnels', on: on(2), title: 'Box: Tunnels', blocks: [
       ['row', rbCard('2'), 'Tunnel', 'Inside, no card goes from your hand to the discard. Cooling and scrap still work.'],
       ['row', rbCard('u:s7'), 'Draft', 'Drive on over empty spaces to right behind a car. It is no speed and no slipstream.'],
       ['line', 'A draft may cross the finish line. Two draft cards: one by one, or added up.'],
       ['note', '[[tunnelsc|Its cards]], [[tunnelss|its season]].']], size: [64, 80] },
-    { id: 'tunnelsc', title: 'Tunnels: the cards', blocks: boxCards(2) },
-    { id: 'tunnelss', title: 'Tunnels: season 5', blocks: boxSeason(2) },
-    { id: 'gravel', title: 'Box: Gravel', blocks: [
+    { id: 'tunnelsc', on: on(2), title: 'Tunnels: the cards', blocks: boxCards(2) },
+    { id: 'tunnelss', on: on(2), title: 'Tunnels: season 5', blocks: boxSeason(2) },
+    { id: 'gravel', on: on(3), title: 'Box: Gravel', blocks: [
       ['row', rbCar(0), 'Gravel', 'Your turn ends on it: pay 1 heat. No heat, no harm. Often only the outside lane has it.'],
       ['row', rbCard('u:s8'), 'Slipstream again', 'Your slipstream ended beside or right behind a car: do it once more.'],
       ['line', 'Every slipstream bonus counts again.'],
       ['line', 'Ochre Valley gives 7 heat, Ironwood Ring 5.'],
       ['note', '[[gravelc|Its cards]], [[gravels|its season]].']], size: [72, 80] },
-    { id: 'gravelc', title: 'Gravel: the cards', blocks: boxCards(3) },
-    { id: 'gravels', title: 'Gravel: season 6', blocks: boxSeason(3) },
+    { id: 'gravelc', on: on(3), title: 'Gravel: the cards', blocks: boxCards(3) },
+    { id: 'gravels', on: on(3), title: 'Gravel: season 6', blocks: boxSeason(3) },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'All names, drawings and words are ours. So are the three short circuits.'],
       ['line', 'The four full circuits, garage cards, weather, road signs, rival cards and events follow the published numbers.'],
       ['line', 'Left out: a new hand for 1 heat before the race.'],
-      ['note', 'New to racing? <b>First game</b> on the title teaches it as you drive. <b>Practise one rule</b> is in the Menu.']] }];
+      ['note', 'New to racing? <b>First game</b> on the title teaches it as you drive. <b>Practise one rule</b> is in the Menu.']] }]; };
 
   GXR.init({ key: 'redline-rally', title: 'Rules', pages: PAGES,
     colors: { paper: '#fff6e2', ink: '#2a2140', soft: '#5a4a66', line: '#e3cda2', head: '#2a2140', headInk: '#fff6e2', go: '#b8260f', goInk: '#fffaf0', tile: '#f3e3bd' } });

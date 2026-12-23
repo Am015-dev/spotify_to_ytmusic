@@ -2,8 +2,8 @@
 // G.x = {part:1}: the parts of the boxes in this game; not there at all in a game without them
 const X=k=>!!(G&&G.x&&G.x[k]);
 const xDeal=(base,extra)=>G.x?base.concat(extra.filter(c=>X(c.x))):base;
-// the next real animal of a pile: stories on the hunt are skipped (they stay where they are)
-function takeBeast(pile){const i=G[pile].findIndex(k=>!!BEAST[k]);return i<0?null:G[pile].splice(i,1)[0]}
+// the next real animal of a pile: stories on the hunt are skipped, then the animal pile is shuffled again (rule book, page 4)
+function takeBeast(pile){const i=G[pile].findIndex(k=>!!BEAST[k]);if(i<0)return null;const k=G[pile].splice(i,1)[0];if(i&&pile==='beast')shuffle(G.beast);return k}
 const XOP={
  dayOff:([,a])=>{(G.dayOff=G.dayOff||{})[a]=1;lg(`Nobody can ${a==='camp'?'tidy the camp':'rest'} today.`,'bad')},
  skillsOff:([,n])=>{push(...living().filter(c=>!c.npc).map(c=>({f:'fn',k:'skillOff',c:c.i,n})))},
@@ -66,6 +66,7 @@ let SPECS;
 
 // ---------- helpers: one of the crew, the hunting dog ----------
 // Artist and Old Cook work like Friday (actor -1); G.hand says whose job is being done
+const itemUses=()=>crewIs('quarter')?4:2;
 const crewN=()=>XCREW[G.crew.k].n,crewUp=()=>!!(G.crew&&!G.crew.dead),crewIs=k=>crewUp()&&G.crew.k===k;
 const handN=()=>G.hand==='crew'&&G.crew?'The '+crewN():'Friday';
 const hand=()=>G.hand==='crew'&&crewUp()?G.crew:G.fri;
@@ -82,7 +83,7 @@ function xSetup(o){const X1=G.x;
  if(X1.spy)for(let i=0;i<3;i++)G.own.push({k:'d_spy',fut:false});
  if(X1.beach)G.beach=Object.keys(XBEACH).flatMap(k=>Array(XBEACH[k].cp).fill(k));
  if(X1.garden)G.herb=G.pen=0;if(X1.boy)G.boy=0;
- if(X1.crew){G.crew={k:X1.crew,w:0,dead:false};if(X1.crew==='quarter')for(const i of G.items)i.uses=4}
+ if(X1.crew)G.crew={k:X1.crew,w:0,dead:false};
  if(X1.traits){const l=shuffle(Object.keys(XTRAITS));G.chars.forEach((c,i)=>{c.tr=l[i];if(c.tr==='elder')c.trN=2;if(c.tr==='bull')G.camp.pal+=1;if(c.tr==='moaner')G.morale=-2;lg(`${c.nm}: ${XTRAITS[c.tr].n}. ${XTRAITS[c.tr].x} ${XTRAITS[c.tr].y}`)})}
  if(X1.secrets){const l=shuffle(Object.keys(XSECRETS));G.chars.forEach(c=>{const i=l.findIndex(k=>!XSECRETS[k].own||CHARS[c.k].inv);c.sec=l.splice(i,1)[0]})}}
 // ---------- morning ----------
@@ -120,7 +121,7 @@ function xGathered(a,s,n,ctx){if(!X('garden'))return;const t=tileAt(a.tgt.pos);i
  if(s.s==='parrot'&&!s.tok&&G.pen<2)ask(ctx.actor>=0?ctx.actor:'team',`The birds: eat them or keep them? The pen holds ${G.pen} of 2.`,[{l:`Take ${n} food`,frames:[]},{l:'Into the pen',d:G.pen?'From tomorrow on: 1 food every morning.':'With one more catch: 1 food every morning.',frames:[{f:'fn',k:'penPut',n}]}],{kind:'pen'})}
 FN.penPut=fr=>{G.fut.food=Math.max(0,G.fut.food-fr.n);G.pen++;lg(`The pen holds ${G.pen} of 2 birds.`,'good')};
 // new land: who waited for it
-function xLand(t,pos,first,ctx){if(first){G.firstLand=pos;const p=trOf('pirate');if(p&&ctx.actor===p.i){lg('The Pirate has been here before.','good');ops([['mystery',{treasure:1,draw:1}]],ctx)}}
+function xLand(t,pos,first,ctx){if(first)G.firstLand=pos;
  for(const c of living()){if(c.sec==='totem'&&t.totem){secEnd(c,'a totem, just as remembered');(G.tonight=G.tonight||[]).push({c:c.i,g:'treasure'})}if(c.sec==='tools'&&t.terr==='mountains'){secEnd(c,'the mountains are found');(G.tonight=G.tonight||[]).push({c:c.i,g:'item'})}}}
 function xBook(){for(const c of living())if(c.sec==='friend'){secEnd(c,'only his remains');if(c.det)lg(`${c.nm} loses all ${c.det} determination.`,'bad');c.det=0}}
 function xNight(){for(const g of G.tonight||[])ops(g.g==='item'?[['startItem']]:[['mystery',{treasure:1,draw:1}]],{actor:g.c});G.tonight=[]}
