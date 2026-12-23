@@ -188,10 +188,10 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | Pair job for two (71) | 2 of 2 | 6 of 7 | 0 | 1 | 0 | 0 | incomplete |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
 | short-fuse | Upright wires and end wires kit | 4 of 19 | 11 of 15 | 1 | 4 | 0 | 14 | incomplete |
-| stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
+| stitchwise | The base game | 12 of 16 | 21 of 23 | 0 | 6 | 0 | 0 | incomplete |
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
-| stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
-| stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
+| stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The base game | 18 of 29 | 23 of 37 | 0 | 0 | 25 | 0 | incomplete |
 | thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
 | thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
