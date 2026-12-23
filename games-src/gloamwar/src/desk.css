@@ -333,3 +333,8 @@ body:has(#t2zoom) #t2view { visibility: hidden; }   /* an open window lays its c
 /* the slip beside the thing touched (big table) */
 @media (orientation: landscape) { body.slipat #twActs { position: fixed; z-index: 30; box-sizing: border-box; width: 360px; padding: 12px 14px 14px; border-radius: 12px; background: #f6ead0; box-shadow: 0 0 0 2px #7a5a30, 0 10px 24px rgba(20, 8, 0, .55); }
   .slt { flex: 1 0 100%; margin: 0 0 4px; font: 17px/1.3 var(--ui); color: #3f2608; } .slt b { display: block; margin-bottom: 2px; font: 700 21px/1.2 var(--ui); color: #24180e; } body.slipat :is(#t2mat, #dkAim) { visibility: hidden; } }
+/* players and boxes: a window as wide as its two columns need, also on the title */
+body #t2zoom .zc:has(.sttab) { width: min(860px, 94vw) !important; max-width: none !important; } .sttab { max-width: none; box-sizing: border-box; }
+@media (min-width: 700px) { .sttab .strow.two { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
+.kpq #kpGo, .sttab #stGo { position: sticky; bottom: 0; }
+@media (orientation: landscape) and (max-height: 520px) { #phSheet #dkAim.coach { padding: 3px 10px; font-size: 14px; line-height: 1.1; } }

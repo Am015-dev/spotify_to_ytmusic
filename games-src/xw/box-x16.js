@@ -2,7 +2,7 @@
 EXPS.push({k:'x16',n:'Armada veterans',d:'Three Maul and three Trident pilots, refits that give up slots, long-range scanners and a systems officer.'});
 titleSlot('trident');titleSlot('maul');SLOTN.C4='Crew, up to 4 points';
 addBox('x16',{
-  tovar:{n:'Tovar Bren',ship:'maul',ps:8,pts:24,u:['T','Tp','Tp','Ms','Ms','Bo'],uniq:1,ab:'tovar',t:'Once per round, after you discard a talent card, it comes back at once.'},
+  tovar:{n:'Tovar Gant',ship:'maul',ps:8,pts:24,u:['T','Tp','Tp','Ms','Ms','Bo'],uniq:1,ab:'tovar',t:'Once per round, after you discard a talent card, it comes back at once.'},
   gammav:{n:'Gauntlet Squadron Veteran',ship:'maul',ps:5,pts:19,u:['T','Tp','Tp','Ms','Ms','Bo']},
   ashfall:{n:'"Ashfall"',ship:'maul',ps:3,pts:17,u:['Tp','Tp','Ms','Ms','Bo'],uniq:1,ab:'ashfall',t:'When you reveal your maneuver or after you take an action, you may use the action of one of your bomb cards for free.'},
   tineace:{n:'Tine Squadron Ace',ship:'trident',ps:6,pts:34,u:['T','Ca','Ms']},
@@ -21,7 +21,7 @@ on('faceups',(n,d)=>pilotHas(d,'vessane')?3:n);
 on('flown',(s,m,green,k)=>{if(!up(s,'t_x7')||!m||m.s<3||s.bumped||s.rockHit||s.flags.deb)return k();offerFree(s,a=>a.a==='E','x7',UPGRADES.t_x7.n,`${s.name} may take a free evade action.`,ok=>{if(ok)mark('x7');k()},['E'])});
 on('afterAttack',(s,d,A,k)=>{if(!up(s,'t_xd')||!s.alive||A.w==='P'||once(s,'xd')||UPGRADES[s.ups[A.ups].id].slot!=='Ca'||UPGRADES[s.ups[A.ups].id].pts>3)return k();setOnce(s,'xd');bonusAttack(s,{},did=>{if(did)mark('xd');k()})});
 on('locks',(l,s)=>up(s,'m_long')?enemiesOf(s).filter(o=>!within(o,s,2)).map(o=>o.id):l);
-on('flown',(s,m,green,k)=>{if(!green||!up(s,'u_sysoff'))return k();const fr=friendsOf(s).filter(o=>within(o,s,1)&&lockTargets(o).length);if(!fr.length)return k();
+on('flown',(s,m,green,k)=>{if(!green||!up(s,'u_sysoff'))return k();const fr=nearF(s,1).filter(o=>lockTargets(o).length);if(!fr.length)return k();
   const pick=f=>{if(!f)return k();const l=lockTargets(f),go=o=>{if(!o)return k();mark('sysoff');lg(s.side,`${sname(f)} locks ${sname(o)} for ${sname(s)}'s officer.`);acquireLock(f,o,k)};if(isHuman(f.side))return askShip(f.side,'sysoff2',f.name,'Lock onto which ship?',l,'No lock',go);go(aiLockPick(f,l))};
   if(isHuman(s.side))return askShip(s.side,'sysoff','Relay Officer','Which friendly ship at range 1 may lock an enemy?',fr.map(o=>o.id),'Nobody',pick);pick(fr.find(o=>!o.tl))});
 for(const k of ['tineace','vessane','countess','tovar','gammav','ashfall'])PILOTS[k].own=1;

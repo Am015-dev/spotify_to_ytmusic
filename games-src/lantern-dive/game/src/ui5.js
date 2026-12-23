@@ -61,7 +61,8 @@ function renderPrefs() {
 }
 // ---------- start screens: painted title -> setup (dive, crew) / online ----------
 const SEAT_ORDER = [0, 1, 2, 3];
-const x1Wanted = () => lsGet('ld_x1') === '1';
+const x1Wanted = () => lsGet('ld_x1v2') !== '0';   // on by default; the key is new so that an old stored 'off' does not count
+const x1Line = () => x1Wanted() ? 'With 1 extra: dives 16a and 16b.' : 'Base box only.';
 // a new logbook opens on dive 1, like the printed one
 function startDive() { return Math.min(32, Prog.load().cur || 1); }
 function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { mission: startDive(), lv: DEF.lv.slice(), seats: DEF.seats.slice() }); if (!Array.isArray(o.seats)) o.seats = chefsFor(o.np || 4, o).slice(1); if (!o.lv) o.lv = DEF.lv.slice(); o.np = o.seats.length + 1; return o; }
@@ -102,7 +103,7 @@ function titleEl() {
   const sv = hasSave();
   return h('div.ttl', bg, h('div.ttl-in',
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Lantern Dive')),
-    h('p.tag', 'You are one of a crew of divers. Finish every job card and you all win.' + (x1Wanted() ? ' Extra dives 16a and 16b are on.' : '')),
+    h('p.tag', 'You are one of a crew of divers. Finish every job card and you all win.' + ' ' + x1Line()),
     h('div.tbtns',
       firstTime() ? h('div.tutw', { html: firstBtn('tbtn go', true) }) : h('button.tbtn.go', { 'data-a': 'play', type: 'button' }, h('b', 'Play'), ' ', h('span', 'Dive ' + startDive() + ' of 32')),
       sv ? h('button.tbtn.res', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), ' ', h('span', 'your saved dive')) : null,
@@ -129,7 +130,6 @@ function diveCfg(o) {
   if (kind === 'log') {
     const cur = Math.min(32, o.mission | 0 || p.cur || 1);
     out.push(h('p.ssub', missionLine(Object.assign({}, o, { mission: cur }))));
-    out.push(h('div.seg', h('span.lbl', 'Extra'), h('button.chipb' + (x1Wanted() ? '.on' : ''), { 'data-a': 'x1', type: 'button', 'aria-pressed': x1Wanted() ? 'true' : 'false' }, 'Two extra dives: 16a, 16b')));
     const list = x1Wanted() ? D.missions.slice(0, 16).concat(D.x1[0], D.x1[2], D.missions.slice(16)) : D.missions;
     const g = h('div.lgrid'); list.forEach(m => { const k = m.id === 101 ? 102 : m.id, dn = p.done[k]; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', (m.label || m.id) + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? 'timed' : ({ murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' }[m.cmt] || m.cmt)) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[k] ? h('span.at', p.tries[k] + ' failed') : null))); });
     out.push(g);
@@ -150,6 +150,7 @@ function setupEl() {
   const o = optObj(), ph = isPh(), open = !!UI.cfgOpen;
   const head = h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Set up the dive'));
   const sum = h('div.ssum', h('div.sfaces', o.seats.map(c => h('span', { html: avatarC(c, 64) }))), h('span.sline', missionLine(o) + ' · ' + tableLine(o)), h('button.btn.alt', { 'data-a': 'cfgopen', type: 'button', 'aria-expanded': open ? 'true' : 'false' }, 'Configure'));
+  const extras = h('div.seg.exline', h('b', x1Line()), h('button.chipb', { 'data-a': 'x1', type: 'button' }, x1Wanted() ? 'Base box only' : 'All extras'));
   const cfg = h('div.cfg#cfg', { hidden: ph && !open ? true : null, role: ph ? 'dialog' : null, 'aria-label': ph ? 'Set up the dive' : null },
     ph ? h('div.cfghead', h('b', 'Set up the dive'), h('button.btn', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null,
     diveCfg(o),
@@ -167,7 +168,7 @@ function setupEl() {
       bGuided(false),
       h('button.sbtn', { 'data-start': 'hot', 'data-a': 'start', 'data-m': 'hot', type: 'button' }, h('b', 'Hot-seat'), ' ', h('span', o.np + ' people, one device')),
       h('button.sbtn', { 'data-start': 'ai', 'data-a': 'start', 'data-m': 'ai', type: 'button' }, h('b', 'Watch'), ' ', h('span', 'computers play'))));
-  return h('div.setup.scard', head, ph ? sum : h('p.ssub', 'Choose a dive and your crew. You can change each computer diver\'s level.'), cfg, go);
+  return h('div.setup.scard', head, extras, ph ? sum : h('p.ssub', 'Choose a dive and your crew. You can change each computer diver\'s level.'), cfg, go);
 }
 function onlineEl() {
   return h('div.setup.scard.onlv', h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Play online')),
@@ -233,7 +234,7 @@ document.addEventListener('click', ev => {
     case 'menu': showStart(); break;
     case 'start': newGame(d.m); break;
     case 'opt': { const o = optObj(); if (d.k === 'np') setNp(+d.v); else if (d.k === 'kind') { o.kind = d.v; if (d.v === 'log' && !o.mission) o.mission = Prog.load().cur > 32 ? 32 : Prog.load().cur; if (d.v === 'deep') o.deep = Math.max(D.deep.start, Prog.load().deep.level); } else if (d.k === 'timer') o.timer = d.v === '1'; else { o[d.k] = isNaN(+d.v) ? d.v : +d.v; } renderStart(); break; }
-    case 'x1': { lsSet('ld_x1', x1Wanted() ? '' : '1'); const o = optObj(); if (!x1Wanted() && o.mission > 100) o.mission = startDive(); renderStart(); break; }
+    case 'x1': { lsSet('ld_x1v2', x1Wanted() ? '0' : '1'); const o = optObj(); if (!x1Wanted() && o.mission > 100) o.mission = startDive(); renderStart(); break; }
     case 'pickdive': { const o = optObj(); o.mission = +d.v; renderStart(); break; }
     case 'jobstep': { const o = optObj(); o.job = Math.max(1, Math.min(96, ((o.job | 0) || 1) + (+d.v))); renderStart(); break; }
     case 'deepstep': { const o = optObj(); o.deep = Math.max(1, Math.min(60, (o.deep | 0) + (+d.v))); renderStart(); break; }

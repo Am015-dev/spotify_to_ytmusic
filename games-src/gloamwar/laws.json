@@ -4,25 +4,25 @@
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 526,
-   "far": 24,
+   "median": 731,
+   "far": 32,
    "worst": 2166,
-   "jumps": 64,
+   "jumps": 62,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 167,
-   "far": 8,
-   "worst": 425,
-   "jumps": 63,
+   "median": 130,
+   "far": 7,
+   "worst": 451,
+   "jumps": 57,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 70,
-  "silent": 18
+  "waits": 79,
+  "silent": 26
  },
  "random": {
   "games": 40,
@@ -63,5 +63,5 @@
   },
   "how": "tools/war-taps.js with LAW=1: whole wars with boxes on, line to touch (nearest edge of the line) and touch to next touch of the same move. Random: the better of the two sides, 40 wars each. Hint: mean of both sides, 100 wars each"
  },
- "emptyTouch": 4.3
+ "emptyTouch": 11.4
 }

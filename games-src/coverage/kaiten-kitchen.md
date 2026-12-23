@@ -53,7 +53,7 @@
 | Variant for two: no custard points are lost in a two-player game |  | in: rule sheet read again: with two players nobody loses points; no exception for the variant. Corrected. | rules-test.js third table: two diners |
 | Variant for two: Twin Sticks on the third table, and whether it can win |  | not public: sheet does not say; ours never uses them and never wins |  |
 
-### Dipping Bowl promo (2014, off by default): incomplete
+### Dipping Bowl promo (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -66,8 +66,8 @@
 | Cards score by their own set | adds: at round end a Dipping Bowl scores 4 if its owner has the most different card background colours on the table among all diners (diners without a bowl are compared too) | in | rules-test.js x1 X3 |
 | Card colour has no meaning | adds: the background colour of each card now counts; the bowl's own colour counts too | in | rules-test.js x1 X3 |
 | Custard Cups are kept to the end | exception: a Custard Cup counts as a colour only in the round it was played | in | rules-test.js x1 X6 |
-| Ties are split (rolls, custard) | exception: tie for most colours: every tied bowl scores 4 | ours: sources disagree and the promo sheet was not found; we follow the rules of the later stand-alone box | rules-test.js x1 X4 |
-| Each card scores | exception: each of several bowls with one diner scores 4 | ours: sources disagree; we follow the later stand-alone box | rules-test.js x1 X5 |
+| Ties are split (rolls, custard) | exception: tie for most colours: every tied bowl scores 4 | ours: the promo sheet was not found; the rule book of the later stand-alone box says 4 also when tied (read again) | rules-test.js x1 X4 |
+| Each card scores | exception: each of several bowls with one diner scores 4 | ours: the promo sheet was not found; the rule book of the later stand-alone box lets several bowls score (read again) | rules-test.js x1 X5 |
 | Deck composition by card | exception: all 4 bowls are shuffled in at every player count; no other set-up change | ours: only the number of cards in the promo is public | rules-test.js x1 X1 |
 | Card colours | adds: colours: nigiri and Fire Paste yellow, rolls red, prawn purple, fish green, bun blue, sticks teal, custard pink, the bowl its own brown | ours: base colours read from the card pictures on the published rule sheet (PHOTO); the bowl's own colour is our own (no picture read) | rules-test.js x1 X3 |
 | Printed variants | combination: with the third table, its counter is compared like a diner's | ours: no source found | rules-test.js x1 X7 |

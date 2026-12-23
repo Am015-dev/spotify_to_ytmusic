@@ -1,4 +1,4 @@
-// The extra boxes, each behind its own switch and off by default. The base game never reads this file's cards. Names are ours; numbers and functions are the published ones.
+// The extra boxes, each behind its own switch, on by default. The base game never reads this file's cards. Names are ours; numbers and functions are the published ones.
 // ---- new valleys: sides C and D ----
 // BOARDS counts hexes per column, START is the first row of each column, HOLES are gaps where nothing can lie, FRESH are the hexes of side D that never start dry.
 MF.BOARDS.C = [3, 4, 4, 5, 4, 4, 3]; MF.BOARDS.D = [2, 3, 3, 4, 3, 4, 4, 2];

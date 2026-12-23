@@ -198,7 +198,7 @@ addBox('x12',{
   u_double:{n:'Double Laser Turret',slot:'Tu',pts:6,t:'Attack 3, range 2-3, any direction, twice. Each hit deals 1 damage; then cancel all dice.',wpn:WPN(3,[2,3],{arc:'T',twice:1,one:1})},
   u_scatter:{n:'Scatter Mines',slot:'Bo',pts:4,t:'Action: discard this card to drop 3 small mines. The ship that touches one rolls 2 attack dice and suffers 1 damage for each hit and crit.',act:'PC',actL:'Drop scatter mines'},
   u_bay:{n:'Bay Chief',slot:'C',pts:1,t:'You may drop bombs along a straight 2 instead of a straight 1.'},
-  u_crack:{n:'Crack Shot',slot:'T',pts:1,t:'When attacking a ship in your firing arc, before dice are compared, you may discard this card to cancel 1 evade result.'},
+  u_crack:{n:'Parting Word',slot:'T',pts:1,t:'When attacking a ship in your firing arc, before dice are compared, you may discard this card to cancel 1 evade result.'},
   u_pierce:{n:'Piercing Missiles',slot:'Ms',pts:3,t:'Attack (target lock): discard this card. Attack 3, range 2. On a hit, deal 1 faceup damage card straight past the shields; then cancel all dice.',wpn:WPN(3,[2,2],{need:'TL',discard:1,face:1})},
   m_slam:{n:'Smooth Slam',slot:'Mo',pts:2,needAct:'SA',t:'After a slam, if you touched no ship and no obstacle, you may take 1 free action.'},
   m_bank:{n:'Twin Ion Mark Two',slot:'Mo',pts:1,ships:['talon','talonx','maul','trident','razor','shade','bulwark','talon2','seed','brute','ferry','whisper','hatchet','talonops'],t:'All your bank maneuvers count as green. Only for small Armada hulls.'},
@@ -225,7 +225,7 @@ addBox('x13',{
   omend:{n:'"Omen"',ship:'talon2',ps:7,pts:20,u:['T','Te'],uniq:1,ab:'omend',t:'When attacking, you may spend a focus token and your lock on the defender to change all your results to crits.'}},{
   u_roller:{n:'Mech "Roller"',slot:'M',pts:2,uniq:1,t:'When you reveal a green maneuver, you may take a free barrel roll.'},
   u_sweep:{n:'Mech "Sweeper"',slot:'M',pts:1,uniq:1,t:'Before you reveal your maneuver, you may discard this card to ignore obstacles until the end of the round.'},
-  u_wired:{n:'Wired',slot:'T',pts:1,t:'When attacking or defending while stressed, you may reroll any of your focus results.'},
+  u_wired:{n:'Live Nerves',slot:'T',pts:1,t:'When attacking or defending while stressed, you may reroll any of your focus results.'},
   u_guide:{n:'Weapon Guidance',slot:'Te',pts:2,t:'When attacking, you may spend a focus token to change 1 blank to a hit.'}});
 // the second damage deck: 33 cards, 14 kinds. x = copies in the first deck, x2 = copies in the second; four cards are the same in both
 Object.assign(DAMAGE,{
@@ -239,3 +239,12 @@ Object.assign(DAMAGE,{
   dizzy:{n:'Dizzy Pilot',tr:'Pilot',k:'stunned2',t:'After you fly a maneuver, if you touch another ship or lie on an obstacle, suffer 1 damage.',x:0,x2:2},
   misfire:{n:'Misfiring Guns',tr:'Ship',k:'weak2',t:'When attacking, roll 1 attack die fewer. Action: roll 1 attack die; on a hit or crit, flip this card facedown.',x:0,x2:2,fix:'hitcrit'}});
 Object.assign(DAMAGE.rupture,{x2:7});for(const k of ['cfire','canopy','stutter','flare'])DAMAGE[k].x2=2;
+// ---------- on by default: every finished wave (owner, 23 Dec). allEx() = all switches on, the ready squadrons of the later waves fly when their boxes are on ----------
+const allEx=()=>Object.fromEntries(EXPS.map(e=>[e.k,true]));
+const wing=l=>l.map(e=>Array.isArray(e)?{p:e[0],u:e.slice(1)}:{p:e,u:[]});
+// the ready squadrons of a battle: both sides fly the same page of this list; with the boxes off (tests, lessons, base box only) always the first one
+const READYS=[[{n:'First wing',sq:READY[0]},{n:'New wing',sq:wing(['corinne','brisa',['harlan','u_calm'],'odile'])},{n:'Heavy wing',sq:wing(['mirel','miro','junia','fenvet'])}],
+  [{n:'First wing',sq:READY[1]},{n:'New wing',sq:wing(['murk','sidle','omend','slide'])},{n:'Heavy wing',sq:wing(['sten','ysolde','omend','slide'])}],
+  [{n:'First wing',sq:READY[2]},{n:'Heavy wing',sq:wing(['edda','jory','orla','pip'])}]];
+const sqIn=(sq,ex)=>sq.every(e=>[PILOTS[e.p],...e.u.map(u=>UPGRADES[u])].every(c=>!c.ex||ex[c.ex]));
+function readySquad(f,fac,ex,seed){const n=[1,2].filter(i=>fac.every(g=>{const l=READYS[g];return sqIn(l[i%l.length].sq,ex)})).concat(Object.keys(READYX).filter(b=>ex[b]&&fac.every(g=>sqIn(READYX[b][g],ex)))),l=READYS[f];if(!n.length)return l[0].sq;const i=n[(seed>>>4)%n.length];return READYX[i]?READYX[i][f]:l[i%l.length].sq}

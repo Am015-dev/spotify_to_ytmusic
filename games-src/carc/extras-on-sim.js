@@ -1,9 +1,9 @@
 // Every finished extra on by default. node extras-on-sim.js mix <np> <from> <to>  |  node extras-on-sim.js win <np> <games>
 // mix: each switch alone, every pair, all on, all off and random mixes; invariants after every move. win: random play and the hint (normal computer) against easy.
 const fs=require('fs'),vm=require('vm'),D=__dirname+'/game/src/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},newGame,setSeed,performMove,validMoves,sideToAct,aiMove,checkInvariants,UI};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},get TT(){return TT},get SIDESEG(){return SIDESEG},get TSEG(){return TSEG},newGame,setSeed,performMove,validMoves,sideToAct,aiMove,checkInvariants,UI};';
 const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.UI.sim=1;
-const K=['river','ic','tb','kr','wy','tw','ab','sp'];let x=7;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return Math.floor(x/7)%n};
+const K=['river','ic','tb','kr','wy','tw','ab','sp','hi','ci','sg','sk','sh','fe','cs','c2'];let x=7;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return Math.floor(x/7)%n};
 function play(on,np,seed,lv,first,check){const ex={abb:true};for(const k of K)ex[k]=on.includes(k);X.setSeed(seed);X.newGame({np,seats:Array(np).fill('ai'),lv:Array.from({length:np},(_,i)=>i===0&&first==='hint'?'normal':lv),draw:true,ex});
   let n=0;while(!X.G.over&&n++<6000){const s=X.sideToAct();let m;if(s===0&&first==='random'){const l=X.validMoves(s);m=l[r(l.length)]}else m=X.aiMove(s);const res=m&&X.performMove(m,s);if(!res||!res.success)throw new Error('move '+JSON.stringify([on,np,seed,m,res]));if(check){const v=X.checkInvariants();if(v.length)throw new Error(JSON.stringify([on,np,seed,v]))}}
   if(!X.G.over)throw new Error('stuck '+JSON.stringify([on,np,seed]));return X.G.over.win.length===1&&X.G.over.win[0]===0}

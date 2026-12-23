@@ -24,7 +24,7 @@ function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');
 // ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
 function showAI(m,s){UI.aiFly=true;
   const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
-  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','capacro','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell','acro','pyr','sign','sadd','stake','house'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
 function aiPlace(m,s,end){const t=G.cur.t;showCap(s,m.b?`${who(s)} lays a ${tileWord(t)} tile and a bridge.`:`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
   const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
@@ -46,15 +46,23 @@ function showSteps(ev,mv){const L=[];
     else if(f.t==='ladyhome')L.push(n=>{showCap(G.cur?G.cur.p:0,'A knight goes home.','Knight');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='crown')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} takes ${f.x.k==='crown'?'the crown':'the outlaw'}.`,'Crown');beat(STEP,n)})
     else if(f.t==='bridge')L.push(n=>{showCap(G.cur?G.cur.p:0,'A bridge carries the road.','Bridge');beat(STEP,n)});
+    else if(f.t==='esc'||f.t==='back'){const k=mv&&mv.m&&mv.m.s!=null?G.sk[mv.m.s]:null;L.push(n=>{showCap(f.x.p,f.t==='esc'?`${who(f.x.p)} slips a follower out of the town.`:`${who(f.x.p)} takes a figure home.`,f.t==='esc'?'Siege':'Festival');if(k!=null)vanishHome(k);beat(STEP,n)})}
+    else if(f.t==='sign')L.push(n=>{showCap(f.x.p,f.x.add?`${who(f.x.p)} lets everyone add a follower.`:`${who(f.x.p)} sends one follower of each player home.`,'Field sign');beat(STEP,n)});
     else if(f.t==='keep')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} builds a keep.`,'Keep');vanishHome(f.x.ks[0]);beat(STEP,n)})
     else if(f.t==='flock'&&f.x.n>0)L.push(n=>{showCap(f.x.p,`${f.x.n} sheep join the flock.`,'Shepherd');sfx('fig');beat(STEP,n)});
-    else if(f.t==='flock')L.push(n=>{showCap(f.x.p,'A wolf! The flock runs off.','Wolf');sfx('bad');vanishHome(f.x.k);beat(STEP,n)})}
+    else if(f.t==='flock')L.push(n=>{showCap(f.x.p,'A wolf! The flock runs off.','Wolf');sfx('bad');vanishHome(f.x.k);beat(STEP,n)})
+    else if(f.t==='tent')L.push(n=>{showCap(G.cur?G.cur.p:0,'The tent moves here.','Circus');camArea(f.x.k);beat(STEP,n)})
+    else if(f.t==='circus')L.push(n=>{showCap(G.cur?G.cur.p:0,`The animal is worth ${f.x.val}.`,'Circus');sfx('fig');beat(STEP,()=>circusPops(f.x,n))})}
   return L}
+// the circus box (ex.ci): a pop over the tent tile for each seat that scores on the animal, in the seat's colour
+function circusPops(c,next){const seats=Object.keys(c.pts||{}).map(Number).filter(i=>c.pts[i]);if(!seats.length||c.k==null){beat(100,next);return}
+  const [x,y]=unkey(c.k);seats.forEach((i,j)=>{const e=document.createElement('div');e.className='pop still';e.style.setProperty('--c',PCOL[i]);e.textContent='+'+c.pts[i];addOv(e,x*100+50,y*100+50,{dy:-30-j*46});placeOverlay();setTimeout(()=>e.remove(),pace(1400)+j*pace(300))});
+  beat(STEP+300+seats.length*300,next)}
 // pieces that were on a tile and are gone from the engine now fly home, as in showScore
-function vanishHome(k){const home=Object.entries(UI.mp).filter(([id,e])=>!G.figs.some(f=>f.s+f.k+f.p===id)&&G.sk[e._f.s]===k);for(const [id,e] of home){delete UI.mp[id];flyHome(e)}return home.length}
+function vanishHome(k){const home=Object.entries(UI.mp).filter(([id,e])=>!figLive(id)&&G.sk[e._f.s]===k);for(const [id,e] of home){delete UI.mp[id];flyHome(e)}return home.length}
 function runSteps(L,done){UI.show=true;let i=0;const run=()=>{if(i<L.length)L[i++](run);else{UI.show=false;done()}};run()}
-const goneFrom=r=>Object.entries(UI.mp).filter(([id,e])=>!G.figs.some(f=>f.s+f.k+f.p===id)&&(r==null||find(e._f.s)===r));
-function showScore(d,next,final){const cells=featCells(d.r),w=d.win.length?d.win:[d.by||0];
+const goneFrom=r=>Object.entries(UI.mp).filter(([id,e])=>!figLive(id)&&(r==null||find(e._f.s)===r));
+function showScore(d,next,final){const cells=featCells(d.r,d.k),w=d.win.length?d.win:[d.by||0];
   const m=measure(),c=UI.view.s*100,off=([x,y])=>{const [sx,sy]=toScreen(x*100,y*100);return sx<0||sy<topSafe()||sx+c>m.W||sy+c>m.H-botSafe()};
   if(!final&&!UI.user&&cells.some(off))tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),pace(400));
   showCap(w[0],d.cap||scoreCap(d,final),'Points');sfx('score');
@@ -72,7 +80,7 @@ function showScore(d,next,final){const cells=featCells(d.r),w=d.win.length?d.win
 function finalSteps(){const L=[];
   for(const d of finalScores().det){let by1=null,pts=d.pts;
     if(d.ty==='F'){by1=d.ptsBy;pts=by1[d.win[0]]}
-    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
+    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
     if(pts)L.push(n=>showScore({r:d.r,pts,by1,win:d.win,n:d.n,cap},n,true))}
   for(const p of G.pl)if(p.end.goods)L.push(n=>showScore({r:-1,pts:p.end.goods,win:[p.i],cap:`${who(p.i)} +${p.end.goods}: most goods`},n,true));
   return L}

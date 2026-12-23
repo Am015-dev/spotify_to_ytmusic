@@ -28,7 +28,10 @@ function plSkip(){if(!TBL.sayT||Date.now()>=TBL.sayT)return false;TBL.sayT=0;UI.
 function plCut(){return G?wires(x=>x.cut):0}
 // ---------- captions: what a crewmate is about to do (announce) and what came of it, in words (from the log lines just written) ----------
 const plOf=(n)=>/^your$/i.test(n)?'Your':n+"'s";
-function plWords(L){const res=L.some(t=>/^(Hit|Miss)/.test(t));let out=L.filter(t=>!(res&&/ points? at /.test(t))).map(plain).map(t=>t
+// what a sweep brought out, in words; it stays on the line for the rest of the turn
+function plSweep(){const a=G.ann.filter(x=>x.k==='sweep'&&x.turn===G.turn).pop();if(!a)return '';const by=new Map();for(const r of a.res){const o=ownerOf(r.st);(by.get(o)||by.set(o,[]).get(o)).push(r)}
+  return `Who holds a ${a.v}? `+[...by].map(([o,rs])=>{const y=rs.filter(r=>r.yes),me=o===plSeat();return (me?'You':nm(o))+(!y.length?' no':' yes'+(rs.length>1?` (stand ${y.map(r=>seatStands(o).indexOf(r.st)+1).join(' and ')})`:''))}).join(', ')+'.'}
+function plWords(L){if(L.some(t=>/^Sweep for/.test(t))){const s=plSweep();if(s)return s}const res=L.some(t=>/^(Hit|Miss)/.test(t));let out=L.filter(t=>!(res&&/ points? at /.test(t))).map(plain).map(t=>t
     .replace(/^Hit! (\w+)(?:'s)? wire is (\S+); (\w+) cuts? a matching \S+ too\./,(m,a,v,b)=>`Match! ${plOf(a)} ${v} and ${/^you$/i.test(b)?'your':b+"'s"} ${v} are cut.`)
     .replace(/^Miss: none of those is ([^.]+)\./,'Miss! That wire is not $1.').replace(/^The fuse burns (\d+) steps?.*$/,(m,n)=>`The fuse burns ${n} step${n>1?'s':''}.`)
     .replace(/^The fuse turns back .*$/,'The fuse grows back a step.'));
@@ -56,10 +59,10 @@ function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;le
   p.innerHTML='<b>'+esc(big)+'</b>';const q=document.getElementById('cutc');if(q)p.style.left=(q.offsetLeft+q.offsetWidth/2)+'px';c.appendChild(p);if(cls==='good')plTick(18);void p.offsetWidth;p.className='on '+cls;clearTimeout(PL.pt);PL.pt=setTimeout(()=>p.remove(),1600/(UI.speed||1))}
 // ---------- (b) the one instruction line, in plain words ----------
 (function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V||V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
-  if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Show one wire: it helps your crew place the rest.';
+  if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Tap one of your own wires to show it to the crew.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
     if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return signs()?'Now tap your number to sign it.':'Now tap your number to say it.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
-    if(!sel&&t==='Tap a glowing wire')return 'Your turn: tap a crew wire to guess.';
+    if(!sel&&t==='Tap a glowing wire')return plSweep()?'Your turn. '+plSweep():'Your turn: tap a crew wire you can guess.';
     if(!sel&&t==='Tap your glowing wires')return 'You hold them all: tap to cut.'}
   if(s>=0&&s!==me&&!isHuman(s)&&!G.q)return nm(s)+' is thinking… tap to skip';return t}})();
 // a tap on the table ends the step on show (a caption, a crewmate's thinking or pointing) and starts the next one
@@ -74,8 +77,8 @@ setInterval(plClip,300);
 function plCenter(){const tb=document.getElementById('tb');if(!tb)return;let c=document.getElementById('midc');
   const off=()=>{if(c)c.hidden=true};if(!G||!UI.started||G.over||UI.brief)return off();
   const b=tb.getBoundingClientRect();if(!b.height)return off();
-  const rows=[...tb.querySelectorAll('#crew .sg,#gear,#mine,#tray.on')].map(e=>e.getBoundingClientRect()).filter(r=>r.height>4).sort((x,y)=>x.top-y.top);
-  const say=document.getElementById('say');let top=say?say.getBoundingClientRect().bottom:b.top,best=null;
+  const rows=[...tb.querySelectorAll('#crew .sg,#gear,#say,#mine,#tray.on')].map(e=>e.getBoundingClientRect()).filter(r=>r.height>4).sort((x,y)=>x.top-y.top);
+  const strip=document.getElementById('strip');let top=strip?strip.getBoundingClientRect().bottom:b.top,best=null;
   let k=0;for(const r of rows){const g=r.top-top;const w=g+(k>0&&g>=120?1000:0);if(w>(best?best.w:0))best={y:top,h:g,w};top=Math.max(top,r.bottom);k++}
   let side=null;if(!best||best.h<120){best=null;const cr=[...tb.querySelectorAll('#crew .sg')].map(e=>e.getBoundingClientRect()).filter(r=>r.height>4).sort((x,y)=>x.left-y.left);
     for(let i=1;i<cr.length;i++){const p=cr[i-1],q=cr[i];if(Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top)<20)continue;const w=q.left-p.right;if(w>=200&&(!side||w>side.w))side={x:p.right,w,y:Math.max(p.top,q.top),h:Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top)}}

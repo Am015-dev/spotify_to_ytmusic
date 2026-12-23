@@ -77,11 +77,11 @@
     if (F.card) return ' ';
     if (F.quiet) return '';
     var G = U.G, sel = U.sel.length, S = G.seats[0], w = G.woke, n = F.stage, near = G.rows.filter(function (r) { return !r.closed && r.et.length && ED.openSpaces(r) === 1; })[0];
+    var mate = U.clear.left(G.seats[1]); if (!sel && !F.aim() && (mate < 2 || U.clear.left(S) <= 3 || G.river.length === 4 && !G.bonus.length)) return '';   // danger comes before every lesson: clear.js says it
     if (!sel && S.hand.some(function (c) { return c.k === 'ab'; })) { var ab = once('ab', 'A power card! Pick it: the place to use it glows.'); if (ab) return ab; }
     // each rule once, when it first matters; else what holds in every game (clear.js)
-    if (!sel && !F.aim() && (U.clear.left(S) <= 3 || G.river.length === 4 && !G.bonus.length)) return '';
     if (n === 1) return sel ? Object.keys(U.targets().rows).some(function (r) { return ED.wouldFill(G.rows[r]); }) ? '' : once('tags', 'Each place shows what can follow your card there.') || '' : F.aim() ? 'Together, win 4 Stars before anyone runs out of cards. Tap a card.' : near ? '' : once('side', 'Side by side: never the same colour or the same number.') || '';
-    if (n === 2) return sel ? '' : (w.length && once('curse', name(w[w.length - 1]) + ' is awake: ' + curse(w[w.length - 1]) + ' on any row.')) || once('rows', 'Up row: each card higher. Down row: each lower.') || '';
+    if (n === 2) return sel ? '' : (w.length && !w[w.length - 1].gem && once('curse', name(w[w.length - 1]) + ' is awake: ' + curse(w[w.length - 1]) + ' on any row.')) || once('rows', 'Up row: each card higher. Down row: each lower.') || '';
     if (n === 3) {
       if (sel) { var ms = H.moves().filter(function (m) { return m.t === 'gem' && U.sel.every(function (id) { return m.cards.indexOf(id) >= 0; }); }); return sel === 1 && ms.length && !ms.some(function (m) { return m.cards.length === 1; }) ? once('two', 'Pick another card for a Gem, or place this one.') || '' : ''; }
       if (F.gemAt != null) return G.river.length >= 3 ? 'The River’s 5th card brings you a Prism. It fits anywhere.' : 'Gem cards lie in the River now. Any card can go there.';
@@ -99,7 +99,7 @@
   function felt(L, pos, by) {
     var h = [], P = L.port, n = F.stage;
     if (!F.practise) {
-      var un = F.undo.length && !F.card && !U.busy, U1 = '<button class="fbtn" data-undo="1">Undo</button>', K1 = '<button class="fbtn" data-know="1">I know this</button>';
+      var un = F.undo.length && !F.card && !U.busy && !(P && (U.sel.length || U.pend)), U1 = '<button class="fbtn" data-undo="1">Undo</button>', K1 = '<button class="fbtn" data-know="1">I know this</button>';
       if (!P) h.push('<div data-help class="fgoal side" style="' + pos(L.seat.x, L.seat.y + 212, L.seat.w, 302) + '">' + (F.quiet ? '' : '<b>First game, stage ' + n + ' of 4</b>') + '<p>' + GOAL + '</p>' + '<div class="frow">' + (un ? U1 : '') + (n < 4 && !F.card ? K1 : '') + '</div></div>');
       else if (un || F.aim() && !U.sel.length && !U.pend) h.push('<div class="fend" style="' + pos(L.line.x + L.line.w - 64, L.line.y + 2, 64, 44) + '">' + (un ? U1 : K1) + '</div>');   // a phone has one place for both
     } else h.push('<div class="starboard" style="' + pos(L.goal.x, L.goal.y, L.goal.w, L.goal.h) + '"><b>Practise: ' + F.practise.name + '</b></div>');
