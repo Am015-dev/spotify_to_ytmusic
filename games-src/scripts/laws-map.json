@@ -469,7 +469,7 @@
    "mine": "(S.auto(),S.G.cur===0)",
    "legal": "WM.moves(S.G)",
    "rival": "WM.AI.choose(S.G,level)",
-   "hint": "WM.AI.choose(S.G,'hard')",
+   "hint": "WM.AI.choose(S.G,'normal')",
    "apply": "WM.apply(S.G,m);S.auto();return 0",
    "over": "!!S.G.over",
    "won": "S.G.winner===0"

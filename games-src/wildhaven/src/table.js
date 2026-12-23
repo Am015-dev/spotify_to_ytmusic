@@ -269,7 +269,7 @@ var WHT = (function () {
     var foot = el('div', 'wht-foot'), row = el('div', 'wht-frow');
     if (fn) {
       var label = picked && (k === 'keep' || WHP.plan().pickDrop) ? 'Put it back' : (LIFT[k] || 'Play this card');
-      foot.appendChild(el('p', 'wht-ask', label + ', or close'));
+      foot.appendChild(el('p', 'wht-ask', label.replace(/this (card|animal|sponsor)|\bit\b/, nm(id)) + ', or close'));
       var b = el('button', 'wht-liftgo wht-pulse', label);
       b.type = 'button'; b.setAttribute('data-gx-primary', '1');
       b.onclick = function (e) { e.stopPropagation(); try { GX.close(); } catch (x) { } fn(); };
@@ -1011,7 +1011,7 @@ var WHT = (function () {
     if (ph) { if (R.acts.parentNode !== R.dock) R.dock.insertBefore(R.acts, R.dock.firstChild); if (R.mat.parentNode !== root) root.insertBefore(R.mat, R.right); }
     else { var sl = innerHeight < 520;   // a phone on its side: the action cards stand in the right column, the zoo map takes the height
       if (R.acts.parentNode !== R.right || R.right.firstChild !== R.acts) R.right.insertBefore(R.acts, R.right.firstChild);   // PC: the action cards stand in the right column, the zoo map takes the middle
-      var hh = big === R.boardwrap ? R.boardwrap : R.center; atHand = !sl && mine && !mkt && !P.choices.length && !$('#wh-event') && t.k !== 'turn' && !!(/^(keep|build|freeBuild|drop|handLimit|sponsors|okapi)$/.test(t.k) || P.selCard || Object.keys(P.hand).length || Object.keys(P.hex).length); if (!sl && R.hand.parentNode !== hh) hh.appendChild(R.hand);   // PC: the hand is a tray of readable cards on your board's front ledge, centred (under a rival's zoo while you look at it)
+      var hh = big === R.boardwrap ? R.boardwrap : R.center; atHand = !sl && st.aiTap && t && t.seat === H && /^(keep|handLimit)$/.test(t.k) || !sl && mine && !mkt && !P.choices.length && !$('#wh-event') && t.k !== 'turn' && !!(/^(keep|build|freeBuild|drop|handLimit|sponsors|okapi)$/.test(t.k) || P.selCard || Object.keys(P.hand).length || Object.keys(P.hex).length); if (!sl && R.hand.parentNode !== hh) hh.appendChild(R.hand);   // PC: the hand is a tray of readable cards on your board's front ledge, centred (under a rival's zoo while you look at it)
       if (sl) { if (R.mat.parentNode !== R.left) R.left.insertBefore(R.mat, R.left.firstChild); }
       else if (atHand) { if (R.hand.nextSibling !== R.mat) hh.insertBefore(R.mat, R.hand.nextSibling); }   // the order and its answers stand where I touch: over the hand, under the map ...
       else if (R.mat.previousSibling !== R.acts) R.right.insertBefore(R.mat, R.acts.nextSibling); }   // ... or between the action cards and what they offer

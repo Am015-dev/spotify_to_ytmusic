@@ -10,7 +10,7 @@
 .wht-footx:active { transform: translateY(2px); }
 @media (min-width: 900px) and (min-height: 520px) {   /* a lifted card stands lower, over the middle board, its footer near the hand */
   .gx-drawer.on.wht-lifted { top: auto !important; bottom: 14vh !important; transform: translateX(-50%) !important; left: 57% !important; max-height: 82vh; }
-  .gx-drawer.on.wht-lifted.wht-atmkt { left: auto !important; right: 300px !important; transform: none !important; }
+  .gx-drawer.on.wht-lifted.wht-atmkt { left: auto !important; right: 40px !important; transform: none !important; }
   .gx-drawer.on.wht-lifted .wht-ask { font-size: var(--t3); }
   .gx-drawer.on.wht-lifted .wht-frow { justify-content: center; }
   .gx-drawer.on.wht-lifted .wht-frow > button { max-width: 260px; }
@@ -50,3 +50,9 @@
   .gx-drawer.on.wht-lifted { bottom: 3vh !important; max-height: 94vh; } .gx-drawer.on.wht-lifted .wh-zoom .wh-card.wh-big .wh-cart { flex-basis: 250px; height: 250px; }
   .gx-drawer.on.wht-lifted .wht-foot { padding: 6px 16px 8px; } .gx-drawer.on.wht-lifted .wht-ask { margin-bottom: 4px; }
 }
+/* the rival's step just before I use my hand lies where my hand's order comes next */
+#wht.wht-pc:not(.wht-sl) .wht-mat:has(> .wht-tray .wht-turnpill) .wht-line { display: none; }
+#wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-turnpill { width: auto; min-width: 460px; min-height: 0; max-width: 760px; max-height: 96px; padding: 4px 16px; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-pillart { height: 76px; width: 64px; object-fit: cover; }
+#wht .wht-turnpill:not(:has(.wht-pillart)) { justify-content: center; } #wht .wht-turnpill:not(:has(.wht-pillart)) .wht-pilltx { text-align: center; }
+#wht.wht-ph .wht-tray .wht-tile { min-height: 66px; padding: 2px 3px; gap: 1px; }
+#wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray:has(.wht-turnpill) { align-items: center; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray > .wht-skipme { margin: 0; }
