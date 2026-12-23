@@ -43,7 +43,7 @@ function obShop(){const el=$ob('pshop');if(!el||!G)return;const mini=!phShopOK()
   const p=cur(),sg=UI.hints?suggestCard(p):-1;if(BF.sel>=G.market.length)BF.sel=-1;
   const arm=OB.pinK;
   el.innerHTML=G.market.map((id,k)=>obCardHTML(id,k,{p,sg:k===sg,ok:canBuy(p,k),arm:k===arm})).join('')}
-bfShop=obShop;
+bfShop=phTiles=obShop;
 function obTapCard(k,el){const p=cur();if(!phShopOK()){if(OB.pin&&OB.pinK===k){obHideCard();return}OB.look=1;obShowCard(G.market[k],humanTurn()?'You buy after your dice are scored.':'',{k,ok:false});OB.pin=1;OB.pinK=k;return}
   if(!canBuy(p,k)){BF.sel=k;obShop();obPin(k);const t=document.querySelector(`#pshop [data-shop="${k}"]`);if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}if(typeof sfx==='function')sfx('click');obFlash(whyNot(p,G.market[k])||'You can’t buy this one',1600);return}
   if(!obWillBuy(k)){if(OB.pin&&OB.pinK===k){BF.sel=-1;obHideCard();return}BF.sel=k;obPin(k);obShop();if(phOn())phRender();if(typeof sfx==='function')sfx('click');return}
@@ -101,8 +101,12 @@ function obSync(){const ob=$ob('ob'),dk=document.querySelector('.gx-dock');if(!o
 function obLine(){const w=$ob('obline');if(w)['bsub','bpcln','bline','fgline','pppreview'].forEach(id=>{const e=$ob(id);if(e&&e.parentNode!==w)w.appendChild(e)})}
 function obLabels(){const pa=$ob('pacts');if(!pa||!G||!humanTurn())return;
   const d=pa.querySelector('[data-act="resolve"]');if(d){const more=G.rolls>0&&G.dice.some(x=>!x.k);d.innerHTML=`<span class="bl"> SMASH!</span><small>${more?'stop and score':'score the dice'}</small>`;d.setAttribute('aria-label','Smash: stop and score these dice');d.classList.toggle('quiet',more);d.classList.toggle('pulse',G.rolls<=0||!G.dice.some(x=>!x.k))}
-  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':'save your ⚡'}</small>`}
+  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':obIdleEnd()?'or wait a moment':'save your ⚡'}</small>`}
 }
+// nothing to buy, to swap or to play: a turn without a choice ends by itself after a moment to read the result (a tap on End turn is faster)
+function obIdleEnd(){const p=G&&cur();if(!G||G.winner||G.tut||G.bug||G.phase!=='buy'||!humanTurn()||UI.busy||UI.choice||UI.info||OB.pin||NET.on||G.mode!=='solo'||/[?&]scn=/.test(location.search)||typeof FG!=='undefined'&&FG.on()||window.GXST&&GXST.active&&GXST.active())return false;
+  if(p.vp>=GOAL()||p.cards.length||p.evo.length||p.hand.length||p.mb||p.cult||G.market.some((_,k)=>canBuy(p,k)))return false;const b=[...document.querySelectorAll('#pacts .btn:not([disabled])')];return b.length===1&&b[0].dataset.act==='end'}
+setInterval(()=>{try{if(!obIdleEnd()||document.querySelector('.gx-drawer.on,.gxh-rules')){OB.idle=0;return}const id=G.tid+':'+G.phase;if(OB.idleId!==id||!OB.idle){OB.idleId=id;OB.idle=Date.now();return}if(Date.now()-OB.idle>3200){OB.idle=0;uiAct({act:'end'})}}catch(e){}},300);
 function obRender(){if(!obBuild())return;const ob=$ob('ob');
   ob.dataset.ph=G&&!G.winner?(humanTurn()?G.phase:'watch'):'';
   if(!phOn()){obShop();try{if(typeof bfRollWatch==='function'){bfRollWatch();bfDice()}}catch(e){}}

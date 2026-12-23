@@ -29,7 +29,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
 | rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
 | rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 12 of 13 | 0 | 0 | 1 | 0 | incomplete |
-| rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Field signs (first set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Jubilee festival | 1 of 1 | 1 of 2 | 1 | 0 | 0 | 0 | incomplete |
@@ -41,7 +41,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Buried silver-and-gold | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | The two spellcasters | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Toll thieves | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
-| rampart-and-vine | Field signs (second set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Field signs (second set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Camped armies | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
@@ -278,7 +278,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
 | nebula-aces | Wave 11 | 14 of 16 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Outlaw aces pack | 7 of 9 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
-| nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Wave 12 | 14 of 16 | 4 of 4 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 13 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
-| nebula-aces | Combinations of expansions | 0 of 0 | 5 of 8 | 0 | 0 | 3 | 0 | incomplete |
+| nebula-aces | Combinations of expansions | 0 of 0 | 6 of 8 | 0 | 0 | 2 | 0 | incomplete |

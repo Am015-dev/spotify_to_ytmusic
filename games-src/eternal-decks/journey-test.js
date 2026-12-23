@@ -22,7 +22,7 @@ async function run(b, W, H) {
     await end('lose'); await p.waitForSelector('.gxs-go'); ok(await talk() === 1, 'a line after a loss'); await p.waitForSelector('.gxj-card'); ok(/Not this time/.test(await txt('.gxj-card')), 'lost: says so'); ok(!!(await p.$('.gxj-row .gxj-sec:has-text("Go on")')) === (k === 1), 'Go on after two losses');
     await tap(k ? '.gxj-row .gxj-sec:has-text("Easier")' : '.gxj-row .gxj-go'); ok(await talk() === 0, 'no words before a retry'); await p.waitForFunction(() => GXC.active() && !EDUI.G.over);
   }
-  ok(await J(() => GXC.active().easy && EDUI.G.bonus.length === 4), 'the easier try has a fuller River');
+  ok(await J(() => GXC.active().easy && EDUI.G.bonus.length === 5), 'the easier try has a fuller River');
   await end('win'); await p.waitForSelector('.gxs-go'); ok(await talk() === ST.stops.c1.won.length, 'words after a win'); await p.waitForSelector('.gxj-card'); ok(/Stop 1 done/.test(await txt('.gxj-card')), 'won: says so');
   await tap('.gxj-row .gxj-go'); await p.waitForSelector('.gxj-card h3:has-text("' + CH[1].title + '")'); ok(await J(() => GXC.progress().ch.c1.beaten), 'saved'); await tap('.gxj-x');
   const card = i => J(i => { GXJ.card(GXC.data().chapters[i]); return document.querySelector('.gxj-card').textContent; }, i), seen = {};
