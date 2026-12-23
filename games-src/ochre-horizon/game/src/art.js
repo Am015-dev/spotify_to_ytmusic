@@ -168,6 +168,7 @@
   }
   // ---------- rivals: four people with a face ----------
   function portrait(i) {
+    var own = root.OHJ && root.OHJ.portrait(i); if (own) return own;
     var P = [['#2a9d94', '#c98a5c', '#2a1a22'], ['#8462cf', '#8a5432', '#e9e3cf'], ['#d99a1c', '#f0c49a', '#a8432a'], ['#3b7dd8', '#5d3a26', '#1b1320']][(i - 1) % 4], sk = P[1], hr = P[2], k = '#2a1a22';
     var hair = ['<path d="M13 24q-2-16 12-17t13 16l-4-7q-8 1-13-2-5 3-8 10z" fill="' + hr + '"/>', '<path d="M12 26q-3-20 13-20t13 20q-2-10-6-12-8 4-14 0-5 4-6 12z" fill="' + hr + '"/><circle cx="25" cy="5" r="5" fill="' + hr + '"/>', '<path d="M12 23q0-15 13-16 13 1 13 16l-3-5H15z" fill="' + hr + '"/><path d="M15 30q10 14 20 0l-1 9q-9 7-18 0z" fill="' + hr + '"/>', '<path d="M11 21q1-14 14-14t14 14z" fill="#d9a21b"/><path d="M8 21h34v3H8z" fill="#8a5f10"/>'][(i - 1) % 4];
     return '<svg class="por" viewBox="0 0 50 50" aria-hidden="true"><rect width="50" height="50" fill="' + P[0] + '"/><path d="M4 50q2-14 21-14t21 14z" fill="' + k + '"/><path d="M19 36l6 8 6-8z" fill="#fbe9c4"/><ellipse cx="25" cy="24" rx="11" ry="13" fill="' + sk + '"/>' + hair + '<g class="eyes"><circle cx="20.5" cy="24" r="1.6" fill="' + k + '"/><circle cx="29.5" cy="24" r="1.6" fill="' + k + '"/></g><path d="M21 31q4 2.500 8 0" fill="none" stroke="' + k + '" stroke-width="1.6" stroke-linecap="round"/></svg>';

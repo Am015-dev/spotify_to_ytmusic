@@ -1,0 +1,9 @@
+/* the journey map and the stage in the colours of Ochre: cream paper, rust, teal, plum */
+.gxc.gxj-on{--gxj-card:#fbf0d6;--gxj-ink:#2a1a22;--gxj-dim:#6a4a3c;--gxj-line:#e2cfa4;--gxj-go:#b3391b;--gxj-road:#f0d9a6;--gxj-road-edge:#7a3a28;--gxj-walk:#2a9d94;--gxj-walk-edge:#14595a;--gxj-ahead:#9a5a3c;--gxj-next:#c8431f;--gxj-done:#2f7a5a;--gxj-head:#2c1611;--gxj-title:var(--hd);font-family:var(--bd);user-select:none}
+.gxj-on .gxj-lv{background:#160a08}.gxj-on .gxj-lv button[aria-pressed=true]{background:#d9a24a;color:#2a1a22}
+.gxj-on .gxj-t h2,.gxj-on .gxj-card h3{font-weight:400;letter-spacing:0}
+.gxj-on .gxj-puck.next .rim{fill:#7a2411}.gxj-on .gxj-puck.next .in{fill:#e2703f}
+.gxj-on .gxj-puck.done .rim{fill:#1a4a38}.gxj-on .gxj-puck.done .in{fill:#4f9a72}
+.gxj-on .gxj-face{height:130px;border-radius:16px}
+.ohs{--gxs-room:#2c1611;--gxs-cloth:#b3391b;--gxs-cloth2:#8a2811;--gxs-sky:#d98a52;--gxs-paper:#fbf0d6;--gxs-ink:#2a1a22;--gxs-go:#1a6e69;--gxs-mark:#b3391b;--gxs-mark-off:#e2cfa4;--gxs-font:var(--bd)}
+@media (max-width:640px){.gxj-on .gxj-face{height:84px}}
