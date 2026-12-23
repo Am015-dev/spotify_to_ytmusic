@@ -161,7 +161,7 @@ var UI = (function () {
   function canGem(c) { var q = G().pend; return human() && q && (q.h === 'disc' || q.h === 'wild' || q.h === 'steal') && legalMove({ t: q.h, c: c }); }
   function choose() {
     var g = G(), l = E.toks(g).filter(canGem), a = $('#ask'), p = l.length && g.pend.h === 'steal' ? 1 : 0; a.hidden = !l.length;
-    a.innerHTML = l.map(function (c) { var n = g.pend.h === 'wild' ? '' : g.pl[p].t[c]; return '<button class="col glow" data-c="' + c + '" data-p="' + p + '" aria-label="' + NAME[c] + (n ? ': ' + n : '') + '">' + OART.gm(c) + (n ? '<b class="tn">' + n + '</b>' : '') + '</button>'; }).join('');
+    a.innerHTML = '<b class="askh">' + (p ? esc(who(1)) + "'s gems" : g.pend && g.pend.h === 'wild' ? 'Your colours' : 'Your own gems') + '</b>' + l.map(function (c) { var n = g.pend.h === 'wild' ? '' : g.pl[p].t[c]; return '<button class="col glow" data-c="' + c + '" data-p="' + p + '" aria-label="' + NAME[c] + (n ? ': ' + n : '') + '">' + OART.gm(c) + (n ? '<b class="tn">' + n + '</b>' : '') + '</button>'; }).join('');
   }
   function side() {
     var g = G(), h = '', P = g.pl[0], i;
@@ -175,7 +175,7 @@ var UI = (function () {
     var run = on && runFor(U.sel), got = on ? U.sel.map(function (s) { return g.board[s]; }) : [], sm = '';
     var many = E.held(P) + got.filter(function (c) { return c !== 'v' || !E.has(P, 'crate'); }).length; if (many > 10) sm = 'Over 10: return ' + (many - 10);
     if (got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2) sm = 'Rival gets a Favour';
-    h += on ? '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>' : '<button class="btn" id="takebtn" disabled>Take gems</button>';
+    var idle = human() && !g.pend && !U.mode && canTakeAny() ? 'Take<small>Pick gems first</small>' : 'Take gems'; h += on ? '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>' : '<button class="btn" id="takebtn" disabled>' + idle + '</button>';
     var q = human() && g.pend; if (q && (q.opt || q.h === 'bag')) h = '<button class="btn" id="clearbtn"' + (q.opt ? '' : ' disabled') + '>' + (q.h === 'end' ? 'End turn' : 'Done') + '</button>' + (q.h === 'bag' ? '<button class="btn pri" id="takebtn">Draw a token</button>' : q.h === 'end' ? '<button class="btn pri" id="takebtn">Workshop</button>' : '<button class="btn" id="takebtn" disabled>Take gems</button>');
     $('#sact').innerHTML = h; goals(); ringAll(); markAll();
   }
@@ -219,7 +219,7 @@ var UI = (function () {
   }
   // the one small button beside the line: skip while the rival plays, his turn once more while I think. It keeps its place when it has nothing to say
   function againBtn() {
-    var g = G(), b = $('#againbtn'), t = U.next ? 'Next' : U.rival && !g.over ? 'Skip' : human() && last() && !U.tut ? 'Show again' : '';
+    var g = G(), b = $('#againbtn'), t = U.next ? 'Next' : U.rival && !g.over ? 'Skip ' + (hot() ? 'ahead' : rivalName()) : human() && last() && !U.tut ? 'Show again' : '';
     b.style.visibility = t ? '' : 'hidden'; if (t && b.textContent !== t) b.textContent = t;
   }
   function fitStatus() { var el = $('#logbtn'); el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long'); }
@@ -507,14 +507,14 @@ var UI = (function () {
     if (g.pend && g.pend.roy !== undefined && m.t !== 'done') return 'From ' + PAT[g.pend.roy].n;
     if (m.t === 'royal') return 'A patron visits: ' + (p ? 'the rival' : 'you') + ' reached ' + (g.pl[p].roy.length ? 6 : 3) + ' crowns';
     if (m.t === 'fav') return 'The scroll goes back to the pile';
-    if (m.t === 'take') { var n = E.held(g.pl[p]) + m.cells.length; return (p ? 'The rival now holds ' : 'You now hold ') + n; }
+    if (m.t === 'take') { var n = E.held(g.pl[p]) + m.cells.length; return p ? 'The rival now holds ' + n : 'You now hold ' + n + '. Then ' + who(1) + ' plays'; }
     return '';
   }
   // why he takes these gems: the market jewel they bring closest (never one he keeps: that may be secret)
   function aim(m, g) {
     var P = g.pl[1], Q = E.clone(P), best = null; m.cells.forEach(function (s) { Q.t[g.board[s]]++; });
     g.pyr.forEach(function (row) { row.forEach(function (id) { if (id === null) return; var a = E.price(P, id), b = E.price(Q, id); if (a.why || b.short >= a.short) return; var c = E.card(id), v = A.worth(c) / (1 + b.short * .9); if (!best || v > best.v) best = { v: v, c: c, n: b.short }; }); });
-    return best && (best.n ? 'Now ' + best.n + ' short of the ' : 'Now it can buy the ') + (best.c.b && best.c.b !== 'x' ? NAME[best.c.b] + ' ' : '') + TIER[best.c.lvl - 1];
+    return best && (best.n ? 'Still needs ' + plural(best.n, 'gem') + ' for the ' : 'Now it can buy the ') + (best.c.b && best.c.b !== 'x' ? NAME[best.c.b] + ' ' : '') + TIER[best.c.lvl - 1];
   }
   function reason(m, g, next) {
     return m.t === 'take' && aim(m, g) || (m.t === 'fav' && next && next.t === 'buy' ? 'To pay for a jewel right after' : m.t === 'refill' ? 'To get fresh gems' : m.t === 'wild' ? 'The jewel counts as that colour' : detail(m, g, 1));
@@ -647,7 +647,7 @@ var UI = (function () {
       var q = Object.keys(swap).length ? E.goldPay(P, pr, swap) : pr, left = P.t.o - q.gold, all = [];
       if (Object.keys(swap).length) buyM.gold = swap; else delete buyM.gold;
       var may = able(); if (U.tut && U.tut.allow && may && !U.tut.allow(buyM)) may = false; b.disabled = !may;
-      d.querySelector('#paybox').innerHTML = pr.ok ? 'You pay ' + chips(q.pay, q.gold) : 'You are short ' + plural(pr.short, 'token') + ' (gold counts as any).';
+      d.querySelector('#paybox').innerHTML = pr.ok ? 'You pay ' + chips(q.pay, q.gold) + (q.gold ? '<small class="gfor">Gold stands in for the gem you ' + (Object.keys(swap).length ? 'keep' : 'lack') + '.</small>' : '') : 'You are short ' + plural(pr.short, 'token') + ' (gold counts as any).';
       if (!may || U.tut || !(P.t.o > pr.gold && Object.keys(pr.pay).length)) { sw.innerHTML = ''; return; }
       Object.keys(pr.pay).forEach(function (k) { for (var n = 0; n < pr.pay[k]; n++) { var on = n < (swap[k] || 0); all.push('<button class="gsw' + (on ? ' on' : '') + '" data-k="' + k + '" data-on="' + (on ? 1 : 0) + '"' + (on || left > 0 ? '' : ' disabled') + ' aria-pressed="' + on + '" aria-label="' + NAME[k] + (on ? ': paid with gold' : ': pay with gold instead') + '">' + OART.gm(on ? 'o' : k) + '</button>'); } });
       sw.innerHTML = '<p>' + (left ? 'Tap a gem to pay gold instead.' : 'No more gold.') + ' You hold ' + P.t.o + ' gold.</p><div class="gsr">' + all.join('') + '</div>';
@@ -840,7 +840,7 @@ var UI = (function () {
     $('#title').hidden = true; render(); save();
     U.rings = []; U.news = null;
     if (U.G.turn === 1) aiTurn(); else {
-      toast(hot() ? who(0) + ' goes first. Up to 3 gems in a line' : 'You go first. Up to 3 gems in a line'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
+      toast(hot() ? who(0) + ' goes first. Up to 3 gems in a line' : '20 points, 10 crowns or 10 in one colour wins'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
       setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast((hot() ? who(1) : 'Rival') + ' goes second: starts with a Favour'); startFav(dead); } }, 700);
     }
   }

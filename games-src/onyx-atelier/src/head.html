@@ -335,7 +335,7 @@ body:has(.modal) #coach :is(.twin,.tchip),body:has(#sheet) #coach :is(.twin,.tch
 /* the window of one jewel: opens over that jewel, its question stands over its buttons */
 .ask{margin:10px 0 8px!important;font-size:19px;font-weight:700;text-align:center}#sheet.at{border:4px solid var(--wood);border-radius:14px;padding-bottom:14px}
 /* the market slides down over the tray while a jewel must be kept */
-html.w-mkt #app.tbl::before,html.w-mkt #app.wide::before{content:"";grid-area:pyr;border:2px dashed rgba(251,241,220,.28);border-radius:10px;margin:2px 0}
+html.w-mkt #app.tbl::before,html.w-mkt #app.wide::before{content:"The jewels lie on the tray below until you keep one or cancel.";display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;font-size:18px;color:rgba(251,241,220,.8);grid-area:pyr;border:2px dashed rgba(251,241,220,.28);border-radius:10px;margin:2px 0}
 #win.over{transform-origin:top center;bottom:auto;animation:slid .4s ease-out;max-height:none}@keyframes slid{from{transform:translateY(-38vh)}}#win.over #whead{min-height:36px}#win.over #whead .ib{height:36px}#win.over #wbody{overflow:visible}
 #app:not(.wide) #goal{display:none}
 @media (min-width:1000px) and (min-height:560px){#win.over{max-width:none;width:max-content;padding:0 16px 14px}}
@@ -361,5 +361,8 @@ html.w-mkt #app.tbl::before,html.w-mkt #app.wide::before{content:"";grid-area:py
 @media (orientation:landscape) and (max-height:559px){#app.lnd #takebtn{order:-1}}
 #boardwrap{position:relative}#ask{position:absolute;inset:7px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,46%);gap:7px 6px;padding:8px;align-content:start;border-radius:6px;background:linear-gradient(var(--paper),var(--paper2))}#ask[hidden]{display:none}
 #ask .col{min-height:0;grid-template-columns:auto;justify-items:center;row-gap:2px}#ask .col .gm{width:min(34px,100%);height:34px}#ask .col .tn{font-size:20px}#app.wide #ask .col .gm{width:62px;height:62px}#app.wide #ask .col .tn{font-size:28px}#app.wide:not(.big) #ask .col .gm{width:40px;height:40px}
+html.w-mkt #win.over .card.work,html.w-mkt #win.over .wback{opacity:.35}.gfor{flex-basis:100%;display:block;font-size:16px;margin-top:3px}.askh{grid-column:1/-1;text-align:center;font-size:16px;line-height:1.1;color:var(--ink)}#ask{grid-template-rows:auto;grid-auto-rows:minmax(0,42%)}#app.wide #ask .askh{font-size:22px}
+.cell .gh{width:56%;height:56%;opacity:.26}
+html.w-mkt #app.lnd::before{content:""!important}
 </style>
 </head>
