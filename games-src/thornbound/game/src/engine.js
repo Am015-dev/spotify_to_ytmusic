@@ -331,9 +331,10 @@ function mkPlace(seats,small){const q=mkq('place',small?'You hold fewer than thr
   for(const s of seats){q.st[s]={n:0,small,regs:[]};q.o[s]=placeOpts(q,s)}G.q=q}
 AG.placeBig=()=>{const seats=G.order.filter(s=>G.pl[s].hand.length>=3);if(seats.length)mkPlace(seats,false)};
 AG.placeSmall=d=>{if(G.pl[d.seat].hand.length)mkPlace([d.seat],true)};
+AG.placeOne=d=>{const n=G.pl[d.seat].hand.length;if(n)mkPlace([d.seat],n<3)};
 AG.solPlace=()=>TB.solo.place();
 AG.solMenu=d=>TB.solo.menu(d,G);
-AG.placeCards=()=>{G.step='place';const small=G.order.filter(s=>G.pl[s].hand.length<3&&G.pl[s].hand.length>0);for(const s of small)now('placeSmall',{seat:s});now('placeBig');if(G.sim)now('solPlace')};
+AG.placeCards=()=>{G.step='place';if(G.sim){for(const s of G.order){if(isSim(s))now('solPlace');else if(G.pl[s].hand.length)now('placeOne',{seat:s})}return}const small=G.order.filter(s=>G.pl[s].hand.length<3&&G.pl[s].hand.length>0);for(const s of small)now('placeSmall',{seat:s});now('placeBig')};
 // ---------------------------------------------------------------- action steps (menus)
 const ACT={};
 function act(name,step,gen,run,card){ACT[name]={name,step,gen,run,card:!!card}}

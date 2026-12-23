@@ -977,7 +977,7 @@ function view(sim,deck,downs){
   J.briar=sim.briar.map(x=>x?1:0);
   J.nextWill=has(13,'b')?null:next(sim);J.nextRoot=has(14,'b')?null:back(sim);
   const tier=id=>S.CARDS[id%100].tier;
-  J.tiers={next:deck.slice(0,3).map(tier),down:downs.map(a=>a.map(tier))};
+  J.tiers={next:deck.slice(0,1).map(tier),down:downs.map(a=>a.map(tier))};
   return J;
 }
 
