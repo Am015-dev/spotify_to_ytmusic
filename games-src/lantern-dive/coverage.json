@@ -623,7 +623,7 @@
    "id": "x1",
    "name": "Stand-in Commander dives",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Promo sheet (one card)",
