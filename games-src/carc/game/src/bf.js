@@ -452,11 +452,13 @@ function showResult(){const win=G.over.win,me=G.pl.find(p=>p.human);const iWon=m
 // ---------- start screen, menu, rules ----------
 function savedGame(){try{const g=JSON.parse(localStorage.getItem(SAVE));return g&&g.v===1&&!g.over?g:null}catch(e){return null}}
 // the extras: every offered box is on from the first visit; a box not offered yet (h) stays off. The abbot belongs to today's base box.
-const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['mg','ms','fr'],XDONE=Object.keys(XTRA).filter(k=>!XNOTYET.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
+const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['ms'],XSTART=['sc','wr','cp','wf'],XDONE=Object.keys(XTRA).filter(k=>!XNOTYET.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
+// boxes with a start of their own (XSTART) forbid the rivers and each other: the rivers are on by default; switching one on switches the others off
+function startPick(o,k){if(o[k]&&XSTART.includes(k))for(const q of ['river','r2',...XSTART])if(q!==k)o[q]=false;if(o[k]&&(k==='river'||k==='r2'))for(const q of XSTART)o[q]=false}
 const xOn=o=>Object.keys(XTRA).filter(k=>o[k]);
 const xLine=o=>{const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}: ${xOn(o).map(k=>XTRA[k]).join(', ')}`:'Base box only'};
 function setExtras(all){const o=UI.setup;for(const k in XTRA)o[k]=all&&XDONE.includes(k);setupSave()}
-function setupClamp(){const o=UI.setup,cap=o.ic?6:5;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
+function setupClamp(){const o=UI.setup,cap=o.ic?6:5;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
 function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
@@ -467,7 +469,7 @@ function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup
     <div class="opts">${chips('rivals',rivalVals)}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
     <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div>
     <button class="btn alt" data-a="more">Extras and more players${moreOn?`<small>${esc(moreOn)}</small>`:''}</button></div></div>`;
-  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else o[b.dataset.t]=!o[b.dataset.t];setupSave();showStart()});
+  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else{o[b.dataset.t]=!o[b.dataset.t];startPick(o,b.dataset.t)}setupSave();showStart()});
   m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};m.querySelector('[data-a=more]').onclick=()=>showMore();
   const c=m.querySelector('[data-a=cont]');if(c)c.onclick=loadSaved}
 // two pages: the short menu, and behind it every switch (page==='set')
