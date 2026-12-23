@@ -133,6 +133,7 @@ MV.setTarget = function (rid, rel, soft) {
 MV.render = function (G, hl, viewer) {
   hl = hl || {}; MV.hl = hl; MV.paint(G);
   var dyn = document.getElementById('dyn'); if (!dyn) return;
+  if (hl.regions) hl.regions = hl.regions.map(function (r) { return String(r).replace('in:', ''); }).filter(function (r) { return REG[r]; });   // a garrison ('in:' + id) glows where its walls stand
   var s = [], pick = (hl.regions || []).length > 0;
   (hl.regions || []).forEach(function (rid) { s.push('<path class="rgglow" d="' + polyD(REG[rid].poly) + '"/>'); });
   if (hl.sel) s.push('<path class="rgsel" d="' + polyD(REG[hl.sel].poly) + '"/>');
@@ -147,7 +148,7 @@ MV.render = function (G, hl, viewer) {
   Object.keys(G.N || {}).forEach(function (rid) { s.push('<g transform="translate(-78,-14)">' + tokenSvg(G, rid, 'G', { pt: [0, 0, G.N[rid]] }, false) + '</g>'); });   // riders beside an Empire army
   Object.keys(G.IN).forEach(function (rid) { var a = G.IN[rid]; if (a && units(a)) s.push(tokenSvg(G, rid, armySide(a), a, true)); });
   var byR = {}; Object.keys(G.C).forEach(function (c) { var l = G.C[c]; if (REG[l] && c !== 'wretch') (byR[l] = byR[l] || []).push(c); });
-  Object.keys(byR).forEach(function (rid) { s.push(charBadges(G, rid, byR[rid])); }); if (G.pp) s.push(PPL.svg(G));
+  Object.keys(byR).forEach(function (rid) { s.push(charBadges(G, rid, byR[rid])); }); if (G.pp) s.push(PPL.svg(G)); if (G.gv) s.push(GUI.svg(G)); if (G.sg) s.push(SUI.svg(G));
   if (viewer === 'D' || !G.F.hid || G.F.road >= 0 || hl.showCompany) s.push(companySvg(G, viewer)); else s.push(companySvg(G, viewer));
   dyn.innerHTML = s.join('');
   var m0 = document.getElementById('map'); if (m0) m0.classList.toggle('picking', pick || (hl.tokens || []).length > 0);

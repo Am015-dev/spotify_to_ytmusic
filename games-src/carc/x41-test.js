@@ -1,7 +1,7 @@
 // x41-test.js: the circus box (switch ex.ci), part 1: the tent, the token, the scoring of followers, the showmaster's points.
 // Run: node games-src/carc/x41-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,unkey,P,holes,finish,endTurn,legalPlacements,majority,featPoints,isFol,moveTent,scoreCircus,showPts,showAward,ciNine,DX,DY,canBridge,spritePoint}';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,unkey,P,holes,finish,endTurn,legalPlacements,majority,featPoints,isFol,moveTent,scoreCircus,showPts,showAward,ciNine,DX,DY,canBridge,spritePoint}';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
 let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}};
 const eqT=(n,e,g)=>ok(JSON.stringify(e)===JSON.stringify(g),n+': expected '+JSON.stringify(e)+', got '+JSON.stringify(g));

@@ -65,5 +65,6 @@
    "how": "node sim/extras.sim.js 200; empty from 80 games"
   }
  },
- "emptyTouch": 32.9
+ "emptyTouch": 32.9,
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }

@@ -35,9 +35,15 @@ const XPBOX=[
   {k:'ri',pic:'fork',n:'Peasant risings',t:'9 of 12 tiles. Unprotected followers may be chased home.',l:'Risings'},
   {k:'si',pic:'signpost',n:'Way markers',t:'12 tiles. A road that obeys the signs pays more.',l:'Signposts'},
   {k:'lo',pic:'lookout',n:'Lookout towers',t:'12 tiles. Finish the road or town and score the view.',l:'Lookouts'},
-  {k:'mo',pic:'abbey2',n:'Great abbeys',t:'6 abbeys in place of the priories. Monk or abbot?',l:'Great abbeys',h:1},
-  {k:'m2',pic:'abbey2',n:'Pilgrim abbeys',t:'6 more abbeys. Works alone or with the great ones.',l:'Pilgrim abbeys',h:1},
-];
+  {k:'mo',pic:'abbey2',n:'Great abbeys',t:'6 abbeys in place of the priories. Monk or abbot?',l:'Great abbeys'},
+  {k:'m2',pic:'abbey2',n:'Pilgrim abbeys',t:'6 more abbeys. Works alone or with the great ones.',l:'Pilgrim abbeys'},
+  {k:'tu',pic:'tunnel',n:'Tunnels',t:'4 tiles. Two of your tokens join two tunnel mouths.',l:'Tunnels'},
+  {k:'r2',pic:'river2',n:'Second river',t:'12 tiles. A river that forks, with a fire hill at its end.',l:'Second river'},
+  {k:'gi',pic:'giftbox',n:'Gifts',t:'25 cards. Help a rival’s road or town and get a gift.',l:'Gifts'},
+  {k:'pl',pic:'rat',n:'The fever',t:'6 outbreak tiles. The fever spreads by one tile each turn.',l:'Fever'},
+  {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
+  {k:'cp',pic:'overseer',n:'The walled capital',t:'A city of 12 tiles starts the map. Helpers wait inside.',l:'Capital'},
+ ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
 Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{},mp:{},fxSeen:0,view:{s:.4,x:0,y:0},camp:null,first:false,moved:false,
@@ -125,7 +131,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('gold')||myTurn('land')||myTurn('msg')||myTurn('ferry')||myTurn('fmove')||myTurn('fruit'))return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('flea')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('wplag')||myTurn('capin')||myTurn('capov')||myTurn('capout')||myTurn('capend')||myTurn('gold')||myTurn('land')||myTurn('msg')||myTurn('ferry')||myTurn('fmove')||myTurn('fruit')||isGiftStep())return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -205,24 +211,26 @@ const figIdOf=(f,n)=>figBase(f)+(n>1?'#'+n:'');
 function figLive(id){const m=/#(\d+)$/.exec(id),base=id.replace(/#\d+$/,''),n=m?+m[1]:1;return G.figs.filter(f=>figBase(f)===base).length>=n}
 function renderMeeples(){const live={},seen={};
   for(const f of G.figs){const bn=f.k==='brn',base=bn?'b'+f.x+','+f.y+'|'+f.p:figBase(f);seen[base]=(seen[base]||0)+1;const id=bn?base:figIdOf(f,seen[base]);live[id]=f;if(UI.mp[id]){UI.mp[id].classList.toggle('prot',!!f.pr);continue}const k=bn?0:G.sk[f.s],l=bn?0:G.sl[f.s],[wx,wy]=bn?barnPlace(f):spotWorld(k,l);
-    const sub=f.k==='bld'||f.k==='pig',ty=bn?'C':G.fd[find(f.s)].ty,e=document.createElement('div');e.className='mp'+(UI.flown?' set':'')+(ty==='F'&&f.k!=='pig'&&f.k!=='shp'?' lie':'')+(f.pr?' prot':'');e._f=f;e.setAttribute('role','button');e.setAttribute('aria-label',`${seatName(P(f.p))}: ${bn?'granary':FIGN[f.k]+' on the '+FEATW[ty]}`);e.style.setProperty('--c',PCOL[f.p]);e.innerHTML=pcHtml(FIGICON[f.k],f.p);
+    const sub=f.k==='bld'||f.k==='pig',ty=bn?'C':G.fd[find(f.s)].ty,e=document.createElement('div');e.className='mp'+(UI.flown?' set':'')+((ty==='F'&&f.k!=='pig'&&f.k!=='shp')||f.ab?' lie':'')+(f.pr?' prot':'');e._f=f;e.setAttribute('role','button');e.setAttribute('aria-label',`${seatName(P(f.p))}: ${bn?'granary':FIGN[f.k]+' on the '+FEATW[ty]}`);e.style.setProperty('--c',PCOL[f.p]);e.innerHTML=pcHtml(FIGICON[f.k],f.p);
     e._p=f.p;addOv(e,wx,wy,{dx:(sub?26:0)+(seen[base]>1?16:0),dy:sub?-14:0});UI.mp[id]=e}
   if(!UI.show)for(const id in UI.mp)if(!live[id]){const e=UI.mp[id];delete UI.mp[id];flyHome(e)}
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
   for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
-  UI.figs=[];keepSpots();signSpots();mageSpots();msgSpots();goldSpots();landSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
+  UI.figs=[];keepSpots();signSpots();giftSpots();mageSpots();msgSpots();goldSpots();landSpots();feverSpots();fleeSpots();wplagSpots();capSpotsIn();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
   {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
     if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
-  const moves=all.filter(m=>m.k===UI.figK);
-  const byL={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);
-  const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
+  const moves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&!m.ab),abMoves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&m.ab);   // abbot moves (ab:1) show as a pair beside the monk move, see below
+  const byL={},byA={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);for(const m of abMoves)(byA[m.l]=byA[m.l]||[]).push(m);
+  const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024&&!UI.prot&&!UI.tun&&!UI.crown?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
   if(up>1&&UI.tl[G.cur.k]){const e=UI.tl[G.cur.k];e.classList.add('lift');e.style.scale=up;for(const id in UI.mp){const o=UI.mp[id]._o;if(o&&Math.max(Math.abs(o.wx-cx),Math.abs(o.wy-cy))<50*up+20)UI.mp[id].classList.add('under')}}
-  for(const l in byL){const [sx,sy]=spotWorld(G.cur.k,+l),wx=cx+(sx-cx)*up,wy=cy+(sy-cy)*up,ms=byL[l];
-    ms.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+(TSEG[T.t][+l].ty==='F'&&m.k!=='pig'&&m.k!=='shp'?' lie':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
-      b.setAttribute('aria-label',`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(prM)nm='−4';if(nm&&ms.length===1||nm&&i===0){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
-      addOv(b,wx,wy,{dx:ms.length>1?(i-(ms.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}
+  for(const l of new Set([...Object.keys(byL),...Object.keys(byA)])){const [sx,sy]=spotWorld(G.cur.k,+l),wx=cx+(sx-cx)*up,wy=cy+(sy-cy)*up,ms=byL[l]||[],ab=byA[l]||[],pair=ms.length===1&&ab.length===1,all2=pair?[ms[0],ab[0]]:[...ms,...ab];   // an abbey priory: Monk and Abbot side by side
+    all2.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+((TSEG[T.t][+l].ty==='F'&&m.k!=='pig'&&m.k!=='shp')||m.ab?' lie':'')+(pair?' pair':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
+      b.setAttribute('aria-label',pair?(m.ab?'Abbot':'Monk'):`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(prM)nm='−4';if(pair)nm=m.ab?'Abbot':'Monk';if(nm&&(pair||all2.length===1||i===0)){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
+      addOv(b,wx,wy,{dx:pair?(i?26:-26):all2.length>1?(i-(all2.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}
   if(prM)protSpots(p,FM0);   // protect mode: glows for the protected spots and for the figures named by 'prot'
+  if(UI.tun)tunSpots(p);
+  if(UI.crown)crownSpots(p);
   if(ex.length)xpSpots(p);if(UI.figK==='brn')barnSpots(p);if(UI.figK==='bridge')bridgeSpots(p);if(UI.figK==='acro'||UI.figK==='pyr')acroSpots(p);if(UI.figK==='esc')escSpots(p);if(UI.figK==='back')backSpots(p);
   clearTimeout(UI.figT);UI.figT=setTimeout(figShow,700);
   if(G.step==='cap'&&myTurn('cap'))capSpots();
@@ -243,7 +251,7 @@ function updateGhost(){const old=$('#ghost');if(old)old.remove();if(!hintOn()||!
     else{const [wx,wy]=spotWorld(G.cur.k,UI.hintFig.l);const b=UI.figs.find(q=>q._m.k===UI.hintFig.k&&q._m.l===UI.hintFig.l);if(b)b.classList.add('hintspot');showGhost(wx,wy,null,null,b?b._o.dx:0)}}}
 // ---------- top strip, hand, status ----------
 function renderTop(){const el=$('#seats'),cur=UI.step&&!myTurn()?UI.step.p:sideToAct();el.dataset.n=G.pl.length;el.innerHTML=G.pl.map(p=>{const s=p.sup,wait=UI.show?goneFrom().filter(([,e])=>e._f.p===p.i&&e._f.k==='f').length:0;   // followers whose walk home has not been shown yet
-    const bd=(G.ex&&G.ex.rb?robMasks(p):'')+(G.ex&&G.ex.sc?teachMark(p):'');const frt=G.ex&&G.ex.tr?` title="Fruit: ${p.frt.reduce((a,b)=>a+b,0)}"`:'';return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"${frt}><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${s.abb?fi('abbot',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}${xpHeld(p.i)}</span>${bd?`<span class="badges">${bd}</span>`:''}</div>`}).join('');
+    const bd=(G.ex&&G.ex.rb?robMasks(p):'')+(G.ex&&G.ex.sc?teachMark(p):'');const frt=G.ex&&G.ex.tr?` title="Fruit: ${p.frt.reduce((a,b)=>a+b,0)}"`:G.ex&&G.ex.gi?` title="Gifts: ${p.gf.length}"`:'';return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"${frt}><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${s.abb?fi('abbot',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}${xpHeld(p.i)}</span>${bd?`<span class="badges">${bd}</span>`:''}</div>`}).join('');
   $('#left').innerHTML=`<i class="pile"></i><svg class="plain" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span class="lt"><b>${tilesLeft()}</b><small>tiles</small></span>`+(G.rules&&G.rules.peek&&nextTile()!=null?`<span class="nextt" role="img" aria-label="Next tile"><em>Next</em>${tileSvg(nextTile(),0)}</span>`:'');renderMats()}
 // wide screens: a player mat on each side of the board (you left, rivals right) with the pieces still in hand and the points by kind
 function renderMats(){if(innerWidth<1200||UI.show&&$('#matL').firstChild)return;const me=Math.max(0,G.pl.findIndex(p=>p.human)),n=G.pl.length-1;
@@ -260,6 +268,24 @@ function flyHome(e){const chip=document.querySelector(`.seat[data-i="${e._p}"]`)
     setTimeout(()=>{bumpSeat(e._p);e.remove()},560)},300)}
 function bumpSeat(i){const e=document.querySelector(`.seat[data-i="${i}"]`);if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
 function hname(t,p){return '';const mine=P(p).human;return `<div class="hname"><b>${mine?'Your tile':esc(P(p).nm)+'’s tile'}</b><span>${esc(TT[t].n)}</span></div>`}
+// the walled capital's glows: step capin (a quarter's middle, for the figure kind UI.capK), capov (Here), capend (Farmer on the fields)
+function capKinds(){return [...new Set(validMoves(sideToAct()).filter(m=>m.act==='capin').map(m=>m.k))]}
+function capKind(){const ks=capKinds();return ks.includes(UI.capK)?UI.capK:ks.includes('f')?'f':ks[0]}
+function capSpotsIn(){
+  if(!G||!G.cap||!G.cur)return;
+  if(G.step==='capin'&&myTurn('capin')){
+    const s=sideToAct(),k=capKind();
+    for(const m of validMoves(s).filter(m=>m.act==='capin'&&m.k===k)){const [wx,wy]=CAPMID[m.q];
+      xpGlowBtn(m,s,wx,wy,xpSvg('overseer'),CAPNM[m.q],'Put a '+FIGN[m.k]+' in the '+CAPNM[m.q],()=>performMove(m,s))}}
+  else if(G.step==='capov'&&myTurn('capov')){
+    const s=sideToAct();
+    for(const m of validMoves(s).filter(m=>m.act==='capov')){const [wx,wy]=CAPMID[m.q];
+      xpGlowBtn(m,s,wx,wy,xpSvg('overseer'),'Here','The overseer goes to the '+CAPNM[m.q],()=>performMove(m,s))}}
+  else if(G.step==='capend'&&myTurn('capend')){
+    const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='capend'),k=ms.length?ms[0].k:null;
+    for(const m of ms.filter(m=>m.k===k)){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+      xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Farmer','Send a farmer to this field',()=>performMove(m,s))}}
+  placeOverlay()}
 function renderHand(){const h=$('#hand');
   if(UI.show&&!G.over){UI.handKey=null;h.classList.remove('hassel');h.innerHTML='<div class="slot" aria-hidden="true"></div>';return}
   if(G.over||!G.cur){h.innerHTML=`<div id="hinfo"><span class="big">Valley complete</span></div>`;return}
@@ -267,7 +293,7 @@ function renderHand(){const h=$('#hand');
   if(G.step==='place'){const t=G.cur.t;
     if(!UI.handKey||UI.handKey!==G.turn){UI.handKey=G.turn;UI.deg=UI.rot*90;h.innerHTML=`<button id="htile" style="--c:${c}" aria-label="Turn the tile"><div class="spin">${tileSvg(t,0)}</div></button><button id="hturn" type="button" aria-label="Turn the tile"><i class="tarr"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.6v4.2h-4.2"/></svg></i><span>Turn</span></button>`;$('#hturn').addEventListener('click',rotate);$('#htile').classList.add('nospin');$('#htile').addEventListener('click',()=>{if(UI.dragJust&&Date.now()-UI.dragJust<450)return;if(myTurn('place'))rotate()});hookDrag($('#htile'));setTimeout(()=>$('#htile')&&$('#htile').classList.remove('nospin'),30)}
     const b=$('#htile');b.disabled=!myTurn('place');b.classList.toggle('mine',myTurn('place'));b.style.setProperty('--c',c);$('#hturn').hidden=!(myTurn('place')&&UI.rots.length>1);
-    b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`;let hp=$('#hplace');const want=!!(UI.sel&&myTurn('place'));h.classList.toggle('hassel',want);
+    b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`;giftTray(h);fleeTray(h);let hp=$('#hplace');const want=!!(UI.sel&&myTurn('place'));h.classList.toggle('hassel',want);
     if(want&&!hp){hp=document.createElement('button');hp.id='hplace';hp.type='button';hp.textContent='Place here';hp.addEventListener('click',()=>{if(UI.sel)placeAt(UI.sel.x,UI.sel.y)});h.appendChild(hp)}else if(!want&&hp)hp.remove();
     if(typeof buyChip==='function')buyChip()}
   else if(G.step==='pre'){UI.handKey=null;if(myTurn())preHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
@@ -277,16 +303,25 @@ function renderHand(){const h=$('#hand');
   else if(G.step==='mage'){UI.handKey=null;if(myTurn())mageHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='ferry'||G.step==='fmove'){UI.handKey=null;if(myTurn())ferryHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='flock'){UI.handKey=null;if(myTurn())flockHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
-  else if(G.step==='gold'||G.step==='land'||G.step==='fruit'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='gold'||G.step==='land'||G.step==='fruit'||G.step==='flea'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='wyrm'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
-  else if(G.step==='baz'||G.step==='rob'||G.step==='msg'||G.step==='msg1'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(isGiftStep()){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='baz'||G.step==='rob'||G.step==='msg'||G.step==='msg1'||G.step==='wplag'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='fig'){UI.handKey=null;
-    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb],['reeve',s.may],['cart',s.car],['shepherd',s.shp],['showmaster',s.shw],['shadow',s.ph]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}${FM.some(m=>m.act==='tower')?`<button type="button" data-k="tower" aria-label="Build a tower floor" aria-pressed="${UI.figK==='tower'}">${xpSvg('tower')}<b>${P(G.cur.p).fl}</b></button>`:''}${FM.some(m=>m.act==='top')?`<button type="button" data-k="top" aria-label="Put a follower on a tower" aria-pressed="${UI.figK==='top'}">${fi('meeple',G.cur.p)}<span style="display:inline-block;width:22px;height:22px">${xpSvg('tower')}</span></button>`:''}${FM.some(m=>m.act==='barn')?`<button type="button" data-k="brn" aria-label="Granary" aria-pressed="${UI.figK==='brn'}">${xpPiece('brn',G.cur.p)}</button>`:''}${FM.some(m=>m.act==='bridge')?`<button type="button" data-k="bridge" aria-label="Bridge, ${P(G.cur.p).brg} left" aria-pressed="${UI.figK==='bridge'}">${xpSvg('bridge')}<b>${P(G.cur.p).brg}</b></button>`:''}${FM.some(m=>m.pr||m.act==='prot')?`<button type="button" data-k="prot" class="protb" aria-label="Protect a follower" aria-pressed="${!!UI.prot}">${xpSvg('fork')}<b>Protect</b></button>`:''}${G.ex.fl&&FM.some(m=>m.act==='fly')?`<button type="button" data-k="fly" aria-label="Send a glider off" aria-pressed="false">${xpSvg('glider')}</button>`:''}${FM.some(m=>m.act==='esc')?`<button type="button" data-k="esc" aria-label="Slip a follower out of the town" aria-pressed="${UI.figK==='esc'}">${xpSvg('esc')}</button>`:''}${FM.some(m=>m.act==='back')?`<button type="button" data-k="back" aria-label="Take a figure home" aria-pressed="${UI.figK==='back'}">${xpSvg('firework')}</button>`:''}${FM.some(m=>m.act==='acro')?`<button type="button" data-k="acro" aria-label="Acrobat" aria-pressed="${UI.figK==='acro'}">${xpSvg('acro')}</button>`:''}${FM.some(m=>m.act==='pyr')?`<button type="button" data-k="pyr" aria-label="Score a full stack" aria-pressed="${UI.figK==='pyr'}">${xpSvg('acro')}<b>15</b></button>`:''}${FM.filter(m=>m.act==='house').map(m=>`<button type="button" data-k="house-${m.b}" aria-label="Put up a ${HOUSE_KIND[m.b][1].toLowerCase()}">${xpSvg(HOUSE_KIND[m.b][0])}<b>${P(G.cur.p).bld[m.b]}</b></button>`).join('')}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
+    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb],['reeve',s.may],['cart',s.car],['shepherd',s.shp],['showmaster',s.shw],['shadow',s.ph]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}${FM.some(m=>m.act==='tower')?`<button type="button" data-k="tower" aria-label="Build a tower floor" aria-pressed="${UI.figK==='tower'}">${xpSvg('tower')}<b>${P(G.cur.p).fl}</b></button>`:''}${FM.some(m=>m.act==='top')?`<button type="button" data-k="top" aria-label="Put a follower on a tower" aria-pressed="${UI.figK==='top'}">${fi('meeple',G.cur.p)}<span style="display:inline-block;width:22px;height:22px">${xpSvg('tower')}</span></button>`:''}${FM.some(m=>m.act==='barn')?`<button type="button" data-k="brn" aria-label="Granary" aria-pressed="${UI.figK==='brn'}">${xpPiece('brn',G.cur.p)}</button>`:''}${G.whl&&FM.some(m=>m.act==='crown')?`<button type="button" data-k="crown" aria-label="Wheel" aria-pressed="${!!UI.crown}" class="wheelb">${xpSvg('wheel')}</button>`:''}${FM.some(m=>m.act==='bridge')?`<button type="button" data-k="bridge" aria-label="Bridge, ${P(G.cur.p).brg} left" aria-pressed="${UI.figK==='bridge'}">${xpSvg('bridge')}<b>${P(G.cur.p).brg}</b></button>`:''}${FM.some(m=>m.act==='tun')?`<button type="button" data-k="tun" class="tunb" aria-label="Tunnel, ${P(G.cur.p).tun} tokens left" aria-pressed="${!!UI.tun}">${xpSvg('tunnel')}<b>${P(G.cur.p).tun}</b><span>Tunnel</span></button>`:''}${FM.some(m=>m.pr||m.act==='prot')?`<button type="button" data-k="prot" class="protb" aria-label="Protect a follower" aria-pressed="${!!UI.prot}">${xpSvg('fork')}<b>Protect</b></button>`:''}${G.ex.fl&&FM.some(m=>m.act==='fly')?`<button type="button" data-k="fly" aria-label="Send a glider off" aria-pressed="false">${xpSvg('glider')}</button>`:''}${FM.some(m=>m.act==='esc')?`<button type="button" data-k="esc" aria-label="Slip a follower out of the town" aria-pressed="${UI.figK==='esc'}">${xpSvg('esc')}</button>`:''}${FM.some(m=>m.act==='back')?`<button type="button" data-k="back" aria-label="Take a figure home" aria-pressed="${UI.figK==='back'}">${xpSvg('firework')}</button>`:''}${FM.some(m=>m.act==='acro')?`<button type="button" data-k="acro" aria-label="Acrobat" aria-pressed="${UI.figK==='acro'}">${xpSvg('acro')}</button>`:''}${FM.some(m=>m.act==='pyr')?`<button type="button" data-k="pyr" aria-label="Score a full stack" aria-pressed="${UI.figK==='pyr'}">${xpSvg('acro')}<b>15</b></button>`:''}${FM.filter(m=>m.act==='house').map(m=>`<button type="button" data-k="house-${m.b}" aria-label="Put up a ${HOUSE_KIND[m.b][1].toLowerCase()}">${xpSvg(HOUSE_KIND[m.b][0])}<b>${P(G.cur.p).bld[m.b]}</b></button>`).join('')}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='cap'){UI.handKey=null;
     if(myTurn()){h.innerHTML='<button id="hskip">Take nobody</button>';$('#hskip').addEventListener('click',()=>performMove({act:'nocap'},sideToAct()))}
+    else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend'){UI.handKey=null;
+    if(!myTurn(G.step)){h.innerHTML='<div class="slot" aria-hidden="true"></div>';return}
+    if(G.step==='capin'){const ks=capKinds(),s=sideToAct();
+      h.innerHTML=(ks.length>1?ks.map(k=>`<button type="button" class="capk" data-k="${k}" aria-pressed="${k===capKind()}" aria-label="${FIGN[k]}">${fi(FIGICON[k]||'meeple',s)}</button>`).join(''):'')+'<button id="hskip" type="button">Not now</button>';
+      h.querySelectorAll('.capk').forEach(b=>b.onclick=()=>{UI.capK=b.dataset.k;render()});
+      $('#hskip').onclick=()=>performMove({act:'capno'},s)}
+    else if(G.step==='capend'){h.innerHTML='<button id="hskip" type="button">Stay</button>';$('#hskip').onclick=()=>performMove({act:'capstay'},sideToAct())}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}}
-function holdFig(k){if(k==='prot'){protTap();return}if(k==='fly'){flyTap();return}if(UI.figK===k||!myTurn('fig'))return;if(k.startsWith('house-')){if(!UI.moved)performMove({act:'house',b:k.slice(6)},sideToAct());return}UI.figK=k;UI.gateR=null;if(G.wyr||G.tow)xpCam();sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
+function holdFig(k){if(k==='crown'){crownTap();return}if(k==='prot'){protTap();return}if(k==='tun'){tunTap();return}if(k==='fly'){flyTap();return}if(UI.figK===k||!myTurn('fig'))return;if(k.startsWith('house-')){if(!UI.moved)performMove({act:'house',b:k.slice(6)},sideToAct());return}UI.figK=k;UI.gateR=null;if(G.wyr||G.tow)xpCam();sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
 // ---------- drag the real tile from the tray onto a glowing square (a tap still turns it) ----------
 function glowAt(x,y){for(const g of document.querySelectorAll('#world .glow')){if(g.style.visibility==='hidden')continue;const r=g.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return g}return null}
 function hookDrag(b){if(!b||b._dg)return;b._dg=1;
@@ -304,7 +339,16 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   else if(sc){tn='Scoring';t=c}
   else if(G.over){tn='Final count';t='Unfinished roads, towns and fields score.'}
   else if(G.step==='rob'){tn=shortName(sideToAct());t='Where does the robber go?'}
+  else if(G.cap&&(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend')){const s=sideToAct();
+    if(!myTurn()){tn=shortName(s);t='Is in the capital.'}
+    else if(G.step==='capin'){tn='The capital';t='Rivals scored. Put a follower inside?'}
+    else if(G.step==='capov'){tn='The overseer';t='Where does he go? He blocks that quarter.'}
+    else if(G.step==='capout'){tn='The capital';t='Send help before it scores?'}
+    else {tn='The market opens';t='Send a farmer to a field?'}}
+  else if(G.step==='wplag'){tn=myTurn()?'The plague':shortName(sideToAct());t=myTurn()?'Which follower goes home?':'Takes a follower home.';if(myTurn()&&G.pl.filter(q=>q.human).length>1)tn=shortName(sideToAct())+': the plague'}
+  else if(G.fv&&G.step==='flea'){tn='The fever';t=myTurn()?'Which tile gets the flea?':'The fever spreads.'}
   else if(G.ex&&G.ex.tr&&G.step==='fruit'){tn=myTurn('fruit')?'Fruit':shortName(sideToAct());t=myTurn('fruit')?'Pick one, or sell different kinds.':'Looks at the fruit.'}
+  else if(G.ex&&G.ex.gi&&isGiftStep()){tn=myTurn()?'Gift':shortName(sideToAct());t=myTurn()?GIFT_LINE[G.step]:shortName(sideToAct())+' uses a gift.'}
   else if(G.ex&&G.ex.ms&&G.step==='msg1'){tn=shortName(sideToAct());t='Tap the follower to score.'}
   else if(G.ex&&G.ex.ms&&G.step==='msg'){tn=shortName(sideToAct());t='A message from the king.'}
   else if(G.ex&&G.ex.sp&&G.step==='baz'){tn='The bazaar';t='Each player gets one tile.'}
@@ -322,6 +366,8 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(G.step==='land'){tn='Glider';t=`You flew ${G.cur.roll}. Choose where to land.`}
     else if(G.step==='sign'){tn='Field sign';t=!G.sq||G.sq.add==null?'Choose for all players.':G.sq.add===1?'Add a second follower beside one of yours.':'Take one of these home.';if(G.pl.filter(q=>q.human).length>1&&G.sq&&G.sq.ask&&G.sq.ask.length)tn=`Field sign: ${shortName(P(G.sq.ask[0]).i)}`}
     else if(me&&G.step==='flock'){tn='Your flock';t=`${flockSum(G.cur.p)} sheep. Draw again, or drive home?`}
+    else if(me&&G.step==='fig'&&UI.tun)t='Two of your tokens join two tunnel mouths.';
+    else if(me&&G.step==='fig'&&UI.crown)t='Put a follower on the wheel.';
     else if(me&&G.step==='fig'&&UI.prot&&figMoves(G.cur.p).some(m=>m.pr))t='Protected: 4 points here, 2 on the map.';
     else if(me&&G.step==='fig'&&UI.figK==='brn')t='Tap the corner for your granary.';
     else if(G.step==='mage'){tn='Mage or witch';t='Mage: 1 more per tile. Witch: half the points.'}
@@ -343,8 +389,12 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
-function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;
+function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.step==='wplag'?G.wq[0]:'')+(G.step==='capout'&&G.cur.coq?':'+G.cur.coq.length:'')+(G.step==='capend'&&G.cap.eq?':'+G.cap.eq.length:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
+  if(G.ex.gi&&isGiftStep()){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn())UI.camDue=()=>giftCam();return}
   if(G.step==='rob'||G.ex.tr&&G.step==='fruit'||G.ex.sp&&G.step==='baz'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;return}
+  if(G.step==='wplag'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn('wplag'))UI.camDue=()=>plagueCam();return}
+  if(G.cap&&(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn(G.step))UI.camDue=()=>capStepCam();return}
+  if(G.fv&&G.step==='flea'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn('flea'))UI.camDue=()=>fleaCam();return}
   if(myTurn('place')){UI.legal=legalPlacements(G.cur.t);if(G.ex.sp)UI.legal=UI.legal.concat(bridgeLegal());UI.rots=[...new Set(UI.legal.map(g=>g.r))].sort();UI.hint=null;
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;
     if(hintOn()){try{const plan=aiPlan(G.cur.p,'normal');UI.hint={x:plan.place.x,y:plan.place.y,r:plan.place.r};UI.rot=plan.place.r;UI.hintFig=null}catch(e){UI.hint=null}}
@@ -365,7 +415,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
 // ---------- the main render ----------
-function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();ferryRing();renderStatus();bazPanel();robPanel();fruitPanel();msgPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
+function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();ferryRing();renderStatus();bazPanel();robPanel();capoutPanel();fruitPanel();giftPanel();msgPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
 function save(){if(UI.tut||UI.coach||UI.lesson)return;try{if(G&&!G.over&&G.pl.some(p=>p.human)&&!UI.camp)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
 function refresh(){if(UI.sim||!G)return;const mv=UI.mv,ev=UI.fx.slice(UI.fxSeen),keep=UI.step;UI.mv=null;const fl=UI.flown;stopShow();UI.flown=fl;UI.step=keep;const L=showOn()?showSteps(ev,mv):[];
   if(!L.length){settle();return}
@@ -444,11 +494,13 @@ function showResult(){const win=G.over.win,me=G.pl.find(p=>p.human);const iWon=m
 // ---------- start screen, menu, rules ----------
 function savedGame(){try{const g=JSON.parse(localStorage.getItem(SAVE));return g&&g.v===1&&!g.over?g:null}catch(e){return null}}
 // the extras: every offered box is on from the first visit; a box not offered yet (h) stays off. The abbot belongs to today's base box.
-const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['mg','ms','fr'],XDONE=Object.keys(XTRA).filter(k=>!XNOTYET.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
+const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['ms'],XSTART=['sc','wr','cp','wf'],XDONE=Object.keys(XTRA).filter(k=>!XNOTYET.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
+// boxes with a start of their own (XSTART) forbid the rivers and each other: the rivers are on by default; switching one on switches the others off
+function startPick(o,k){if(o[k]&&XSTART.includes(k))for(const q of ['river','r2',...XSTART])if(q!==k)o[q]=false;if(o[k]&&(k==='river'||k==='r2'))for(const q of XSTART)o[q]=false}
 const xOn=o=>Object.keys(XTRA).filter(k=>o[k]);
 const xLine=o=>{const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}: ${xOn(o).map(k=>XTRA[k]).join(', ')}`:'Base box only'};
 function setExtras(all){const o=UI.setup;for(const k in XTRA)o[k]=all&&XDONE.includes(k);setupSave()}
-function setupClamp(){const o=UI.setup,cap=o.ic?6:5;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
+function setupClamp(){const o=UI.setup,cap=o.ic?6:5;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
 function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
@@ -459,7 +511,7 @@ function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup
     <div class="opts">${chips('rivals',rivalVals)}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
     <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div>
     <button class="btn alt" data-a="more">Extras and more players${moreOn?`<small>${esc(moreOn)}</small>`:''}</button></div></div>`;
-  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else o[b.dataset.t]=!o[b.dataset.t];setupSave();showStart()});
+  const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else{o[b.dataset.t]=!o[b.dataset.t];startPick(o,b.dataset.t)}setupSave();showStart()});
   m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};m.querySelector('[data-a=more]').onclick=()=>showMore();
   const c=m.querySelector('[data-a=cont]');if(c)c.onclick=loadSaved}
 // two pages: the short menu, and behind it every switch (page==='set')

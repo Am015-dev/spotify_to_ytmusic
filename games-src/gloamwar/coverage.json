@@ -1701,10 +1701,9 @@
      "rule": "Governors",
      "change": "With the five governors: those of the Smiths and of Hydrea are not used, two cards stay",
      "kind": "combination",
-     "state": "not public",
-     "test": "",
-     "source": "BOOK",
-     "note": "Belongs to the box of the governors, most of whose cards are not public"
+     "state": "in",
+     "test": "gov-test.js",
+     "source": "BOOK"
     }
    ],
    "offered": true
@@ -1713,222 +1712,223 @@
    "id": "x6",
    "name": "The five governors",
    "year": 2023,
-   "switch": "off: not finished yet, the set-up says so",
+   "switch": "on by default in the full war",
    "items": [
     {
      "what": "Dice of the governors",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Governors, awake",
      "published": 5,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5"
+     "ours": 5,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "All five cards seen on a public photo (23 Dec). Read and built: how each wakes, level, leadership, strength, first gift, the die face of the second. Hard to read or hidden, filled by us: levels of Dendropolis and Agrinia (2), the 3 of Agrinia's leadership, the end of the second gift of Sideros, Hydrea and Agrinia"
     },
     {
      "what": "Governors, corrupted",
      "published": 5,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5"
+     "ours": 5,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "All five cards seen on a public photo (23 Dec) and built. Hidden behind another card: the end of the second weakness of Hydrea; ours: the Court gives up its card, the Empire's is cancelled"
     },
     {
-     "what": "Dark captains",
+     "what": "Dark warlords",
      "published": 3,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 3"
+     "ours": 3,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "Throne and Corsairs read and built. The card of the Cult's warlord is too blurred: when he comes, his 2 and 2, his battle gift and what he does in the hunt are ours"
     },
     {
      "what": "Figures",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 13,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Event cards of the Empire",
      "published": 10,
-     "ours": 0,
+     "ours": 1,
      "state": "not public",
-     "source": "BOOK",
-     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 10 events, 1 battle half"
+     "source": "PHOTO",
+     "note": "1 of 10 readable (the new hero card) and built. The words of 3 new and 6 replaced ones are not public (searched 22 and 23 Dec: publisher refuses programs, rule sites, reviews, shops): the old cards stay"
     },
     {
      "what": "Event cards of the Court",
      "published": 9,
-     "ours": 0,
+     "ours": 1,
      "state": "not public",
-     "source": "BOOK",
-     "note": "Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 9 events, 1 battle half"
+     "source": "PHOTO",
+     "note": "1 of 9 readable (war card 18, replaced) and built. The words of 4 new and 4 replaced ones are not public (searched as above): the old cards stay"
     },
     {
      "what": "Watch tiles with a crown",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Governor tokens",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Board of their corruption",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Stronghold tile of a corrupted governor",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     }
    ],
    "rules": [
     {
      "rule": "Set-up",
-     "change": "Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Anemoupoli and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup",
+     "change": "Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Agrinia and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "ours",
+     "test": "gov-test.js",
+     "source": "BOOK",
+     "note": "Governors and tiles as published; of the cards one is replaced and one added, the other 17 are not public"
     },
     {
      "rule": "Dice",
-     "change": "A governor's die for each side the round after its first governor or captain; then one die is put away after the roll, Court first; Watch faces may not be put away except on that die",
+     "change": "A governor's die for each side the round after its first governor or warlord; then one die is put away after the roll, Court first; Watch faces may not be put away except on that die",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Watch box",
      "change": "The Court's governor's die is never laid into it before the roll",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Lamps",
      "change": "A Lamp may change this die; not in the round of a governor token",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "A Court action",
      "change": "Takes a Watch die out of the box (at least 2 there, the Empire still has a die): draws as many tiles as Watch dice stay, 3 at most, lays one hidden on a governor",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Tiles",
      "change": "Watch and special tiles are drawn again; a crown tile is laid open and counts 0; no card changes these draws",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Governor lost",
      "change": "Tiles reach his number: corrupted, highest tile out of the game, level 0, his weakness counts",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Governor awake",
-     "change": "Levy die or any face of the die: a hero with two gifts; tiles back into the cup",
+     "change": "Levy die or any face of the die, nation active (Dendropolis: at war), his place not taken: a hero with two gifts; tiles back into the cup",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Tiles away",
      "change": "A fitting hero beside him when his nation wakes or steps: one tile back",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Corrupted governor away",
      "change": "A fitting hero beside him and a hero die",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Tokens",
      "change": "Once a game: turn the die to the face of his second gift",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Champions",
-     "change": "Dark captains: one for each Court nation; Levy die or their die; level and leadership; do not let the lamplighter rise; one battle gift",
+     "change": "Dark warlords: one for each Court nation; Levy die or their die; level and leadership; do not let the lamplighter rise; one battle gift",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "A battle card has its effect",
      "change": "A gift takes the place of the effect of a card that could be played",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Two sides",
      "change": "Three and four players: who wakes, who corrupts, in turn",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With other boxes",
-     "change": "Dismay tokens; special and people's dice are never put away; dice of the captain of despair do not count",
+     "change": "Dismay tokens; special and people's dice are never put away; dice of the warlord of despair do not count",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Choice for contests",
-     "change": "Open tiles; stop drawing early; no governor tokens",
+     "change": "Open tiles; stop drawing early and keep the last; no governor tokens beside keepers or peoples. A switch of its own, off at first",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "gov-test.js",
      "source": "BOOK"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x7",
@@ -1967,7 +1967,7 @@
      "state": "in",
      "test": "small-test.js",
      "source": "BOOK",
-     "note": "The awake governor belongs to the box we do not have"
+     "note": "The awake governor is in with that box (gov-test.js)"
     },
     {
      "rule": "Hands are secret",
@@ -1976,7 +1976,7 @@
      "state": "in",
      "test": "small-test.js",
      "source": "BOOK",
-     "note": "The second glass is a card of the box of the governors: without that box the seen card always goes back into the deck"
+     "note": "The second glass is one of the governors' cards whose words are not public: the seen card always goes back into the deck"
     },
     {
      "rule": "Leaders roll again",
@@ -1993,68 +1993,68 @@
    "id": "x8",
    "name": "Towers and catapults",
    "year": 2026,
-   "switch": "off: not finished yet, the set-up says so",
+   "switch": "on by default in the full war",
    "items": [
     {
      "what": "Siege towers",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 6,
+     "state": "in",
+     "source": "GUIDE"
     },
     {
      "what": "Catapults",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 6,
+     "state": "in",
+     "source": "GUIDE"
     },
     {
      "what": "Dice of the brave deed",
      "published": 3,
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: the six faces are not public"
+     "ours": 3,
+     "state": "ours",
+     "source": "GUIDE",
+     "note": "Three dice as published. Public is only that they strike, protect or ask for a sacrifice; the six faces (2, 2, 1, 1 blank) are ours"
     },
     {
      "what": "Despair markers",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "FORUM"
+     "ours": 12,
+     "state": "in",
+     "source": "GUIDE"
     },
     {
      "what": "Friendship tokens (second side: seeing glass)",
      "published": 2,
      "ours": 0,
      "state": "not public",
-     "source": "FORUM",
-     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: their use is not public"
+     "source": "GUIDE",
+     "note": "Known: the Empire uses one, then it is a seeing token of the Court. What either side gets is not public (searched 22 and 23 Dec; the publisher's page refuses programs). Not in the game, not replaced"
     },
     {
      "what": "Event cards",
      "published": 2,
      "ours": 0,
      "state": "not public",
-     "source": "FORUM",
-     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+     "source": "GUIDE",
+     "note": "Their words are not public (searched as above). Not in the game"
     },
     {
      "what": "Card of the brave deed",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: only its frame is public"
+     "ours": 1,
+     "state": "ours",
+     "source": "GUIDE",
+     "note": "Its rule is public and built (window \"Who dares the deed?\"); the printed words are not"
     },
     {
      "what": "Small set with it: event card and hero card",
      "published": 2,
      "ours": 0,
      "state": "not public",
-     "source": "FORUM",
-     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+     "source": "GUIDE",
+     "note": "Its words are not public (searched as above). Not in the game"
     }
    ],
    "rules": [
@@ -2062,79 +2062,79 @@
      "rule": "Levy die",
      "change": "An engine rises where a siege is: as the whole action, or half of it beside a foot or a rider",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM"
+     "state": "in",
+     "test": "siege-test.js",
+     "source": "GUIDE"
     },
     {
      "rule": "Units",
      "change": "Engines are no units: no strength, no losses; they leave when the siege ends",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM"
+     "state": "in",
+     "test": "siege-test.js",
+     "source": "GUIDE"
     },
     {
      "rule": "Leaders roll again",
      "change": "A tower: one roll again in a storm, also without leaders",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM"
+     "state": "in",
+     "test": "siege-test.js",
+     "source": "GUIDE"
     },
     {
      "rule": "One round more for an elite",
      "change": "A tower may be given up instead",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM"
+     "state": "in",
+     "test": "siege-test.js",
+     "source": "GUIDE"
     },
     {
      "rule": "A storm ends",
      "change": "Each catapult leaves a despair marker, 5 in a region at most; they go when the siege ends",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM"
+     "state": "in",
+     "test": "siege-test.js",
+     "source": "GUIDE"
     },
     {
      "rule": "A 1 always misses",
      "change": "A despair marker turns a 1 into a 6 in a later storm or sortie",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM"
+     "state": "in",
+     "test": "siege-test.js",
+     "source": "GUIDE"
     },
     {
      "rule": "Attack by a battle",
      "change": "A catapult is given up: battle dice by the markers there, no cards, no answer",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM",
-     "note": "Which markers are spent is not public"
+     "state": "ours",
+     "test": "siege-test.js",
+     "source": "GUIDE",
+     "note": "Public: the catapult goes, dice by the markers, no cards, no answer. Ours: it needs a 6 like every throw at walls, and the markers stay"
     },
     {
      "rule": "A battle card each round",
      "change": "A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "FORUM",
-     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+     "state": "ours",
+     "test": "siege-test.js",
+     "source": "GUIDE",
+     "note": "Public and built: who leaves the army, dice by leadership up to 3, never rolled again, not counted for the limit, it lasts, cards from the next round on. Ours: the faces"
     },
     {
      "rule": "Tokens",
      "change": "Used by the Empire they become a gift for the Court",
      "kind": "adds",
-     "state": "missing",
+     "state": "not public",
      "test": "",
-     "source": "FORUM",
-     "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
+     "source": "GUIDE",
+     "note": "What they give is not public: not in the game"
     }
    ],
-   "offered": false
+   "offered": true
   }
  ]
 }

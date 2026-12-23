@@ -16,7 +16,7 @@ function setup(o){const I=TB.internal,G=I.G;
   if(o.table&&G.np>2&&!G.sim){X.table=1;TB.x.tableSetup()}
   if(o.ferry)TB.x.ferrySetup();
   if(o.light)TB.x.lightSetup();
-  if(o.market){X.at.market=chips.shift();X.mkInf=1;X.mk=[null,null];X.mkV=false;X.li=[0,0,0,0,0,0]}
+  if(o.market){X.at.market=chips.shift();X.mkInf=0;X.mk=[null,null];X.mkV=false;X.li=[0,0,0,0,0,0]}
 }
 
 // Influence lying on Location l goes to the first player who claims it
@@ -60,6 +60,7 @@ function putMk(seat,i,kc){const I=TB.internal,G=I.G;
 function winter(){const I=TB.internal,G=I.G,X=G.x;
   if(X.out)TB.x.strangeWinter();
   if(X.crew)TB.x.ferryWinter();
+  if(X.ch)TB.x.charmWinter();
   if(!X.li)return;
   const add=X.mkV?1:2;X.mkInf+=add;
   const from=X.at.market;X.li[from]+=1;X.at.market=travel(from);X.mkV=false;

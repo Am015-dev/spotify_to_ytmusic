@@ -70,9 +70,9 @@ function stairs(seat){const I=TB.internal,C=chOf();
   top(seat);
 }
 
-// the top: pay 1 Influence for the three charms of floor 2, then discard two of his charms
+// the top: pay 1 Lore for the three charms of floor 2, then discard two of his charms
 function top(seat){const I=TB.internal,P=I.G.pl[seat];
-  if(P.inf>=1)I.askYN(seat,'lightTop','Pay 1 Influence and climb to the top?','Pay 1 Influence and climb','Stay on the stairs','lightTop',{seat});
+  if(P.lore>=1)I.askYN(seat,'lightTop','Pay 1 Lore and climb to the top?','Pay 1 Lore and climb','Stay on the stairs','lightTop',{seat});
   else endVisit(seat);
 }
 
@@ -115,6 +115,7 @@ function charmReveal(ids){const I=TB.internal,G=I.G;
   for(const id of ids){if(!onCard(id,19))continue;const r=I.regOf(id);if(r>=0&&!regs.includes(r))regs.push(r)}
   for(const r of regs){let n=0;
     for(const P of G.pl){const k=P.supp.r[r];if(k){n+=k;P.supp.l+=k;P.supp.r[r]=0}}
+    if(G.x.shipR===r){n++;G.x.shipR=-1}   // the claimed Ferry is a Supporter too; it comes home in Winter anyway
     if(n)I.lg('The Lost Whistle: '+n+' Supporter'+(n>1?'s':'')+' in '+I.regionName(r)+' go to the Lost Pile.');
   }
 }
@@ -146,6 +147,9 @@ function charmDone(r,winner){const I=TB.internal,G=I.G,C=chOf();if(!C)return;
   charmTidy();
 }
 
+// Winter: the charms leave every card, also one that stays Active
+function charmWinter(){const X=TB.internal.G.x;for(const k in X.on)X.ch.used.push(...X.on[k]);X.on={}}
+
 // the charms on cards that are no longer on the map go to the used charms
 function charmTidy(){const I=TB.internal,G=I.G,C=chOf();if(!C)return;
   const X=G.x;if(!X.on)return;
@@ -171,7 +175,7 @@ function init(){const I=TB.internal;
   };
   I.PICKH.lightTop=(seat,opt)=>{const G=I.G,C=chOf(),P=G.pl[seat];
     if(!opt.yes){endVisit(seat);return}
-    P.inf-=1;I.lg(I.nm(seat)+' pays 1 Influence and climbs to the top of the Leaning Light.',seat);
+    P.lore-=1;I.lg(I.nm(seat)+' pays 1 Lore and climbs to the top of the Leaning Light.',seat);
     C.own[seat].push(...C.fl[2].splice(0));
     const k=Math.min(2,C.own[seat].length);
     if(k>0)I.askSel(seat,'lightDrop','Leaning Light: discard two of your charms.',
@@ -241,24 +245,24 @@ function init(){const I=TB.internal;
 
   // Day: Strong Wind (5) discards all cards of the Clash with Strength 3 or less
   I.act('charm:5','day',seat=>{const G=I.G,C=chOf(),c=G.clash;if(!C||!c)return[];const o=[];
-    for(const id of c.cards[seat]||[])if(onCard(id,5))o.push({id:'w'+id,p:{card:id},label:'Discard all cards here with Strength 3 or less'});
+    for(const id of c.cards[seat]||[])if(onCard(id,5)&&!I.usedK(seat,'charm5:'+id))o.push({id:'w'+id,p:{card:id},label:'Discard all cards here with Strength 3 or less'});
     return o;
   },(seat,p)=>{const G=I.G,c=G.clash;
-    useCharm(p.card,5);
+    I.useK(seat,'charm5:'+p.card);
     const list=[];
     for(const s in c.cards)for(const id of c.cards[s]||[])if(I.strOf(id)<=3)list.push(id);
     for(const id of list)I.toDisc(id);
     I.lg('Strong Wind: '+list.length+' card'+(list.length===1?'':'s')+' with Strength 3 or less are discarded.',seat);
   });
 
-  // Autumn: Honey Drop (18) puts 1 Influence token on the card; the charm is used up
+  // Autumn: Honey Drop (18) puts 1 Influence token on the card
   I.act('charm:18','autumn',seat=>{const G=I.G,C=chOf();if(!C)return[];const o=[];
-    for(let r=0;r<3;r++)for(const id of G.reg[r].up)if(I.own(id)===seat&&onCard(id,18))
+    for(let r=0;r<3;r++)for(const id of G.reg[r].up)if(I.own(id)===seat&&onCard(id,18)&&!I.usedK(seat,'charm18:'+id))
       o.push({id:'t'+id,p:{card:id},label:'Place 1 Influence token on '+I.cname(id)});
     return o;
   },(seat,p)=>{
     const m=I.cm(p.card);m.tok=(m.tok||0)+1;
-    useCharm(p.card,18);
+    I.useK(seat,'charm18:'+p.card);
     I.lg(I.nm(seat)+' places 1 Influence token on '+I.cname(p.card)+'.',seat);
   });
 
@@ -277,7 +281,7 @@ function init(){const I=TB.internal;
   });
 }
 
-Object.assign(TB.x=TB.x||{},{lightSetup,fill,lightAt,visitLight,charmTidy,onCard,charmEff,charmBlocks,charmReveal,charmDone});
+Object.assign(TB.x=TB.x||{},{lightSetup,fill,lightAt,visitLight,charmTidy,onCard,charmWinter,charmEff,charmBlocks,charmReveal,charmDone});
 if(TB.internal)init();
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

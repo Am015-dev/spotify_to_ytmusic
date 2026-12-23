@@ -66,7 +66,10 @@ const PAGES=[
   ['row',tl('RI_s'),'Spring','It takes the place of the start tile.'],
   ['row',tl('RI_1_II'),'River tiles first','Each one carries the river on from its open end. The lake comes last.'],
   ['row',tl('RI_1_II',1),'No double turns','The river may not bend the same way twice in a row.'],
-  ['line','Then the normal tiles follow. Followers go on roads, towns, priories and fields as usual.']]},
+  ['line','Then the normal tiles follow. Followers go on roads, towns, priories and fields as usual.'],
+  ['line','The second river forks. Lay river tiles on either branch. The branches never meet.'],
+  ['line','Whoever lays the lake below the fire hill takes another turn.'],
+  ['line','A hog herd on a field pays its farmers 1 more per town.']]},
  {id:'taverns',title:'Taverns and Basilicas',blocks:[
   ['row',tl('IC_RRR_i'),'Tavern road','2 per tile when finished. Nothing if unfinished.'],
   ['row',tl('IC_Cccc_c'),'Basilica town','3 per tile and 3 per banner when finished. Nothing if unfinished.'],
@@ -223,7 +226,39 @@ const PAGES=[
             {id:'small14',title:'Abbeys',blocks:[
              ['row',()=>xpSvg('abbey2'),'Abbeys','An abbey takes a monk or an abbot. You choose when you put him down.'],
              ['line','A monk scores as in a priory.'],
-             ['line','An abbot stays to the end: 1 point for the abbey and 1 for each tile in the four straight lines from it, up to the first gap.']]},
+              ['line','An abbot stays to the end: 1 point for the abbey and 1 for each tile in the four straight lines from it, up to the first gap.']]},
+             {id:'small12',title:'Tunnels',blocks:[
+              ['line','A road that ends at a tunnel mouth is open.'],
+              ['line','Once a turn you may lay one of your tokens on a free mouth.'],
+              ['line','Your second token joins the two mouths: the roads are one road, for everybody.'],
+              ['line','Only the tiles you see count. 2 players have 3 pairs of tokens, 3 have 2, more have 1.']]},
+              {id:'small15',title:'Gifts',blocks:[
+               ['line','Lay a tile that makes a rival’s road or town longer, and you draw a gift.'],
+               ['line','Before you lay a tile you may open one gift.'],
+               ['line','Synod: a follower onto any open priory.'],
+               ['line','Road sweeper: score any open road now.'],
+               ['line','Change of side: lie down or stand up on the same tile.'],
+               ['line','Cash out: a follower comes home, 2 points for each one there.'],
+               ['line','Take two: draw another tile and choose.'],
+                ['line','An unopened gift pays 2 points at the end.']]},
+              {id:'small16',title:'The fever',blocks:[
+               ['line','After the first outbreak tile, everybody puts one flea a turn on a tile beside the fever.'],
+               ['line','Figures on that tile go home without points.'],
+               ['line','Before you lay a tile, one follower beside the fever may flee along its road, town or field.'],
+                ['line','When regions meet, only the newest outbreak stays alive. When the 18 fleas are used up, the oldest outbreak ends.']]},
+               {id:'wheel',title:'Wheel of luck',blocks:[
+                ['line','A tile with a wheel mark moves the hog 1, 2 or 3 sectors. The sector where it stops counts at once.'],
+                ['line','Luck: 3 points for you. Tax: each follower in a town brings 1 for each of your followers and each banner there. Famine: each farmer brings 1 for each finished town of its field.'],
+                ['line','Storm: 1 for each follower at home. Inquisition: 2 for each monk. Plague: everybody takes one follower home.'],
+                ['line','Instead of a follower on the tile you may put one on a crown space. When the hog stops there it brings 3, or 6 when it is alone in a sector with two spaces.']]},
+ {id:'capital',title:'The walled capital',blocks:[
+  ['line','When your tile gives points to others and none to you, put a follower in one of four quarters and move the overseer.'],
+  ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],
+  ['line','Nobody leaves the quarter where the overseer stands.'],
+  ['line','At the end the market sends farmers to the fields.']]},
+
+
+
 
 
       {id:'special',title:'Special cases',blocks:[

@@ -591,10 +591,10 @@
     },
     {
      "rule": "A failure nobody could have avoided is not counted: swap jobs or deal again",
-     "state": "part",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js unavoidable (4), avoidable",
      "source": "BOOK",
-     "note": "only the named impossible Lantern deals and job pairs are free; every other failure counts"
+     "note": "free when it is proven with open cards that no sharing of the jobs and no order of play could win; what the search cannot finish counts. An unused flare is not held against the crew (ours)"
     },
     {
      "rule": "No talk or hints about your cards outside the signals",

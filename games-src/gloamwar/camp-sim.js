@@ -3,7 +3,7 @@
 // args 7: seed offset (games off..off+N-1); LIMCAP=1 stops each game at the chapter's own limit.
 // Engine runs in this context (vm.runInThisContext): ~3x faster than load.js's sandbox.
 const fs = require('fs'), path = require('path'), vm = require('vm');
-['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
+['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'gov.js', 'siege.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8'));
 function simChapter(c, N, cap, opt) {
   opt = opt || {};

@@ -202,7 +202,7 @@ function cardKeepValue(p,id){const C=CARDS[base(id)];return C.v!==undefined?C.v:
 function cardValue(p,id){const b=base(id),C=CARDS[b],oth=others(p);
   const lead=Math.max(0,...oth.map(q=>q.vp));const late=p.vp>=12||lead>=14;const vpv=late?2.2:1.5;
   const hpv=h=>p.hp-h<=0?-99:(p.hp-h<=3?-2.5*h:-0.7*h);
-  const cost=costOf(p,id);
+  let cost=costOf(p,id);if(has(p,'gf_blood')&&cost>p.en){const h=cost-p.en;cost+=p.hp-h<=4?9:h*.6}   /* Blood Money: hearts are dearer than energy */
   if(C.t==='D'){
     const vp={kiosk:1,train:2,tower:3,needle:4,refinery:2,reactor:2,jetsq:5,militia:2,tanks:4,cyclone:2,skydive:2}[b]||0;
     if(vp&&p.vp+vp>=winAt(p)&&!({jetsq:4,militia:2,tanks:3}[b]>=p.hp))return 99;

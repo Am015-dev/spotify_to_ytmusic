@@ -24,13 +24,13 @@ function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');
 // ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
 function showAI(m,s){UI.aiFly=true;
   const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
-  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','capacro','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell','acro','pyr','sign','mage','ferry','fmove','fkeep','sadd','stake','house','gold','fly','land','rob','msg','msg1','prot','fruit','sell','nofruit'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','capacro','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell','acro','pyr','sign','mage','ferry','fmove','fkeep','sadd','stake','house','gold','fly','land','rob','msg','msg1','prot','tun','fruit','sell','nofruit','gift','gcash','gsyn','gswp','glie','gtwo','flea','flee','crown','wplag','capin','capov','capout','capend'].includes(m.act))xpAI(m,s,end);else if(m.act==='capno'||m.act==='capstay')beat(STEP,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
 function aiPlace(m,s,end){const t=G.cur.t;showCap(s,m.b?`${who(s)} lays a ${tileWord(t)} tile and a bridge.`:`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
   const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
     const f=travel(tileSvg(t,0),'tile',boxOf(h),boxOf(a),1100,m.r===3?-90:m.r*90);f.style.setProperty('--c',PCOL[s]);h.classList.add('sent');sfx('turn');beat(1120,end)})}
 function aiFig(m,s,end){const k=G.cur.k,ty=TSEG[G.tiles[k].t][m.l].ty,[wx,wy]=spotWorld(k,m.l);
-  showCap(s,`${who(s)} puts ${m.k==='abb'?'an':'a'} ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
+  showCap(s,m.ab?`${who(s)} lies down as an abbot.`:`${who(s)} puts ${m.k==='abb'?'an':'a'} ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
   const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
   beat(500,()=>{const c=document.querySelector(`.seat[data-i="${s}"] .fl`);if(UI.reduce||!c){beat(900,end);return}
     travel(pcHtml(FIGICON[m.k],s),'piece'+(ty==='F'&&m.k!=='pig'&&m.k!=='shp'?' lie':''),{...boxOf(c),w:30},{...boxOf(r),w:mpSize()},900,0);sfx('fig');beat(1650,end)})}
@@ -45,10 +45,15 @@ function showSteps(ev,mv){const L=[];
     else if(f.t==='eaten')L.push(n=>{const c=f.x.fs.length;showCap(G.cur?G.cur.p:0,`The wyrm eats ${c} ${c===1?'figure':'figures'}.`,'The wyrm');sfx('bad');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='cap')L.push(n=>{showCap(G.cur?G.cur.p:0,'A follower is taken prisoner.','The tower');sfx('bad');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='ladyhome')L.push(n=>{showCap(G.cur?G.cur.p:0,'A knight goes home.','Knight');vanishHome(f.x.k);beat(STEP,n)});
+    else if(f.t==='wheel'){const C=['Luck','Tax','Famine','Storm','Inquisition','Plague'][f.x.at],T=['3 points for '+(f.x.p!=null?P(f.x.p).nm:'the one who drew')+'.','Points for followers in towns.','Points for farmers.','Points for followers at home.','2 points for each monk.','Everybody takes one follower home.'][f.x.at];
+      L.push(n=>{wheelCam();const w=hogWalk(f.x.at);showCap(mv?mv.p:G.cur.p,C+': '+T,'Wheel');beat(Math.max(2000,w+1200),n)})}
     else if(f.t==='crown')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} takes ${f.x.k==='crown'?'the crown':'the outlaw'}.`,'Crown');beat(STEP,n)})
     else if(f.t==='bridge')L.push(n=>{showCap(G.cur?G.cur.p:0,'A bridge carries the road.','Bridge');beat(STEP,n)});
     else if(f.t==='esc'||f.t==='back'){const k=mv&&mv.m&&mv.m.s!=null?G.sk[mv.m.s]:null;L.push(n=>{showCap(f.x.p,f.t==='esc'?`${who(f.x.p)} slips a follower out of the town.`:`${who(f.x.p)} takes a figure home.`,f.t==='esc'?'Siege':'Festival');if(k!=null)vanishHome(k);beat(STEP,n)})}
+    else if(f.t==='gift')L.push(n=>{const x=f.x;showCap(x.p,x.open?`${P(x.p).nm} opens a gift: ${GIFT_NAME[x.open]}.`:`${P(x.p).nm} gets a gift.`,'Gift');beat(STEP,n)});
     else if(f.t==='sign')L.push(n=>{showCap(f.x.p,f.x.add?`${who(f.x.p)} lets everyone add a follower.`:`${who(f.x.p)} sends one follower of each player home.`,'Field sign');beat(STEP,n)});
+    else if(f.t==='flea'&&f.x.home>0)L.push(n=>{showCap(G.cur?G.cur.p:0,`The fever sends ${f.x.home} home.`,'Fever');sfx('bad');beat(STEP,n)});
+    else if(f.t==='over')L.push(n=>{showCap(G.cur?G.cur.p:0,'An outbreak is over.','Fever');beat(STEP,n)});
     else if(f.t==='fly')L.push(n=>{showCap(G.cur?G.cur.p:0,`${f.x.n} ${f.x.n===1?'tile':'tiles'} far.`,'Glider');beat(STEP,n)});
     else if(f.t==='keep')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} builds a keep.`,'Keep');vanishHome(f.x.ks[0]);beat(STEP,n)})
     else if(f.t==='rise')L.push(n=>{const nm=f.x.hit==null?'':P(f.x.hit).nm;showCap(G.cur?G.cur.p:0,'A rising against the '+RISEW[f.x.kind]+'.','Rising');beat(2000,()=>{showCap(G.cur?G.cur.p:0,f.x.hit==null?'Nobody is hit.':`${nm} loses ${f.x.home.length} ${f.x.home.length===1?'follower':'followers'}.`,'Rising');f.x.home.forEach(h=>{const e=Object.values(UI.mp).find(q=>q._f&&q._f.k===h.k&&q._p===h.p);if(e)flyHome(e)});beat(STEP,n)})});
@@ -83,7 +88,7 @@ function showScore(d,next,final){const cells=featCells(d.r,d.k),w=d.win.length?d
 function finalSteps(){const L=[];
   for(const d of finalScores().det){let by1=null,pts=d.pts;
     if(d.ty==='F'){by1=d.ptsBy;pts=by1[d.win[0]]}
-    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='G$'?`${who(d.win[0])} +${d.pts}: gold bars`:d.ty==='FR'?`${who(d.win[0])} +${d.pts}: fruit`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':d.k==='rob'?'the robber':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
+    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='G$'?`${who(d.win[0])} +${d.pts}: gold bars`:d.ty==='FR'?`${who(d.win[0])} +${d.pts}: fruit`:d.ty==='GF'?`${who(d.win[0])} +${d.pts}: gifts`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':d.k==='rob'?'the robber':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
     if(pts)L.push(n=>showScore({r:d.r,pts,by1,win:d.win,n:d.n,cap},n,true))}
   for(const p of G.pl)if(p.end.goods)L.push(n=>showScore({r:-1,pts:p.end.goods,win:[p.i],cap:`${who(p.i)} +${p.end.goods}: most goods`},n,true));
   return L}

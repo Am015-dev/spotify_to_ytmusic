@@ -160,7 +160,7 @@ const MISSIONS = [
 ];
 // how a dive's size is said everywhere
 const sizeText = m => m.size ? m.size : m.sel === 'fixed' ? 'Four fixed jobs' : !m.d ? 'No jobs, one rule' : 'Difficulty ' + m.d;
-// ---- extra dives x1 (a switch, off by default): two dives that sit between 16 and 17. Stage two of 16a has its own entry (102).
+// ---- extra dives x1 (a switch, on by default): two dives that sit between 16 and 17. Stage two of 16a has its own entry (102).
 // Their goal cards are looked up by name ('c2', 'b3'), so the 96 job cards of the box stay as they are.
 TASKS.c2 = { id: 'c2', d: [0, 0, 0], cap: 1, k: 'clean', n: 2, vs: [7, 8, 9], t: 'Win exactly 2 tricks, with no 7, 8 or 9 in them.', s: 'Two tricks, no 7 to 9' };
 TASKS.c3 = { id: 'c3', d: [0, 0, 0], cap: 1, k: 'clean', n: 3, vs: [7, 8, 9], t: 'Win exactly 3 tricks, with no 7, 8 or 9 in them.', s: 'Three tricks, no 7 to 9' };

@@ -17,7 +17,7 @@ const { chromium } = require('playwright'), path = require('path'), out = proces
     let i = 0; const shot = async k => { await p.screenshot({ path: `${out}/${n}-${String(++i).padStart(2, '0')}-${k}.png` }); }, W = ms => p.waitForTimeout(ms);
     await W(300); await shot('my turn'); await tap('#mat .mhd[data-h="0"]'); await W(300); await shot('touch the forest row');
     await tap('#line [data-a="go"]'); await W(1200); await shot('the cube is placed'); 
-    await tap('#fdr .die[data-legal]'); await W(330); await shot('food flies to me'); await W(700); await tap('#fdr .die[data-legal]');
+    await tap('[data-a="die"][data-legal]'); await W(330); await shot('food flies to me'); await W(700); await tap('[data-a="die"][data-legal]');
     await p.waitForFunction(() => document.querySelector('.pwb'), null, { timeout: 6000 }).catch(() => { }); await W(500); await shot('the cube walks, bird by bird');
     await p.waitForFunction(() => UI.cube && UI.cube.c === 0 && document.querySelector('.pwb'), null, { timeout: 6000 }).catch(() => { }); await W(600); await shot('the last bird of the row');
     await p.waitForFunction(() => UI.rvOn, null, { timeout: 8000 }); await W(300); await shot('the rival begins'); await W(1300); await shot('the rival uses a row');

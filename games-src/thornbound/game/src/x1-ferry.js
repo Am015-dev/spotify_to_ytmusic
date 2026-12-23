@@ -43,6 +43,7 @@ function visitFerry(seat){const I=TB.internal;
     [{k:'inf',label:'Take 1 Influence'},{k:'lore',label:'Take 1 Lore'}],'ferryGift',{seat});
 }
 
+// The claimed Ferry is a Supporter: supOn, dropSupp (to the Lost Pile) and shiftSupp (to another Region, -1 = the board) in engine.js count it, always last.
 // the Ferry's Supporter strength: 3 on its Region until it is tallied
 function shipStr(seat,r){const X=TB.internal.G.x;return X&&X.ship===seat&&X.shipR===r&&!X.shipU?3:0}
 
@@ -111,8 +112,8 @@ function init(){const I=TB.internal;
   // Day: Longeye, once a Round per card
   I.act('card:longeye','day',seat=>{const G=I.G,X=G.x,c=G.clash;
     if(!X||!c)return[];const o=[];
-    for(const id of G.reg[c.r].up){
-      if(I.own(id)!==seat||!I.eff(id).fx.has('longeye')||I.usedK(seat,'longeye:'+id))continue;
+    for(const id of c.cards[seat]||[]){
+      if(!I.eff(id).fx.has('longeye')||I.usedK(seat,'longeye:'+id))continue;
       o.push({id:'d'+id,p:{card:id,mode:'deadly'},label:'Deadly this Round'});
       for(let r=0;r<3;r++)if(r!==c.r)for(const t of G.reg[r].up)
         o.push({id:'s'+id+'_'+t,p:{card:id,mode:'send',t},label:'Send '+I.cname(t)+' to its owner\'s Discard'});
@@ -123,7 +124,7 @@ function init(){const I=TB.internal;
     if(p.mode==='deadly'){const m=I.cm(p.card);m.gc=(m.gc||[]).concat([{n:'deadly',u:'round'}]);I.lg(I.cname(p.card)+' is Deadly this Round.',seat)}
     else{I.lg(I.cname(p.card)+' sends '+I.cname(p.t)+' to its owner\'s Discard.',seat);I.toDisc(p.t)}
     X.noRet=X.noRet||[];X.noRet.push(p.card);
-  });
+  },true);
 
   // Autumn: Sister Balm, up to three Discard cards to the deck bottom, once a Round per card
   I.SELH.balm=(seat,vals)=>{const P=I.G.pl[seat];

@@ -368,7 +368,7 @@ function day(restrict){
 }
 
 // Thorns that act in the Day of a Clash in the Region r of the Clash (only after the whole Day, not a restricted one).
-// Swallowed (20): the players' Clash cards of Strength 4 or less go to the Lost Pile. Fresh Shoots (6): with no Bloom in the Clash, the Bramble adds its top Deck card. Torn Coats (9): each player's Torn Coats step.
+// Swallowed (20): the players' Clash cards of Strength 4 or less go to the Lost Pile. Fresh Shoots (6): with no Active Bloom in the Region, the top Deck card becomes Active. Torn Coats (9): each player's Torn Coats step.
 function dayThorns(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,r=G.clash.r;
   const players=G.order.filter(q=>q!==s);
@@ -380,12 +380,13 @@ function dayThorns(){
       I.lg('Swallowed: '+hit.map(id=>I.cname(id)).join(', ')+' go to the Lost Pile.',s);
     }
   }
-  if(on(6,r)&&!(G.clash.cards[s]||[]).some(id=>S.CARDS[id%100].tier===3)){
+  if(on(6,r)&&!G.reg[r].up.some(id=>I.own(id)===s&&S.CARDS[id%100].tier===3)){
     const id=draw();
     if(id!=null){
-      G.reg[r].down.push(id);
-      G.clash.added.push(id);
-      I.lg('Fresh Shoots: the Bramble adds a card face-down to '+I.regionName(r)+'.',s);
+      G.reg[r].up.push(id);
+      (G.clash.cards[s]=G.clash.cards[s]||[]).push(id);
+      I.lg('Fresh Shoots: the Bramble adds '+I.cname(id)+' to '+I.regionName(r)+'.',s);
+      day([id]);   // it is Active at once: its own Day text works too
     }
   }
   if(on(9,r))for(const q of players)I.now('solTorn',{seat:q});
@@ -833,13 +834,12 @@ function secrets(){
   }
 }
 
-// Oaths: Supporters come back from the Lost Pile, then the Map, one more if every player has fewer Votes in Oaths.
+// Oaths: one Supporter for each token comes back from the Lost Pile, then the Map (the book gives it no extra one).
 function oaths(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
   const n=sim.co.oaths;
   if(!(n>0))return;
-  const others=G.order.filter(q=>q!==s);
-  let left=n+(others.every(q=>I.cvotes(q,'oaths')<n)?1:0);
+  let left=n;
   let got=0,m;
   m=Math.min(left,P.supp.l);P.supp.l-=m;left-=m;got+=m;
   for(const zone of [P.supp.x,P.supp.r])for(let r=0;r<3;r++){m=Math.min(left,zone[r]);zone[r]-=m;left-=m;got+=m;}

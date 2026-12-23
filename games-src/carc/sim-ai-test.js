@@ -1,7 +1,7 @@
 // sim-ai-test.js: simBest (one ply on copies of G, valued by posVal) and its use in aiMove.
 // Run: node games-src/carc/sim-ai-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm'),C=require('crypto');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const FILES=['data.js','exp-data.js','geo.js','engine.js','ai.js'];
+const FILES=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'];
 const EXPORT=';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,aiMove,simBest,posVal,shuffle};';
 function load(patch){let s=FILES.map(f=>fs.readFileSync(D+f,'utf8')).join('\n');if(patch)s=patch(s);return s+EXPORT}
 const SRC=load(),SRC_THROW=load(s=>{const k='function simBest(s,moves){';if(!s.includes(k))throw new Error('simBest not found');return s.replace(k,k+'throw new Error("simBest off");')});

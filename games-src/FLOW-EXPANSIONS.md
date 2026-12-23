@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1109 rows of the box lists need pictures (**FLOW**), 269 are not clear from their name (**?**, the builder decides), 839 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1115 rows of the box lists need pictures (**FLOW**), 269 are not clear from their name (**?**, the builder decides), 842 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -115,7 +115,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | crown-city-smash | Menace gauge | x9 | 5 | 3 tile, 1 board or map, 1 person or creature |  |  |  |
 | crown-city-smash | Mask pack | x10 | 6 | 4 card picture, 1 person or creature, 1 board or map | 1 |  |  |
 | crown-city-smash | Brainjack | x11 | 12 | 7 card picture, 3 board or map, 1 token picture, 1 person or creature |  |  |  |
-| crown-city-smash | Stray gifts (later promo cards and monsters) | x12 | 6 | 4 card picture, 2 board or map |  |  |  |
+| crown-city-smash | Stray gifts (later promo cards and monsters) | x12 | 12 | 10 card picture, 2 board or map |  |  |  |
 | lantern-dive | Stand-in Commander dives | x1 | 1 | 1 card picture | 1 |  |  |
 | meadowfold | Launch gift set (promo) | x1 | 2 | 2 card picture |  |  |  |
 | meadowfold | Second picture for one base card (promo) | x2 | 1 | 1 card picture |  |  |  |
@@ -162,7 +162,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | redline-rally | The rain box | x1 | 11 | 9 card picture, 2 board or map | 4 | 4 |  |
 | redline-rally | The tunnel box | x2 | 11 | 9 card picture, 2 board or map | 2 | 4 |  |
 | redline-rally | The gravel box | x3 | 11 | 9 card picture, 2 board or map | 1 | 4 |  |
-| redline-rally | The rivals box | x4 | 4 | 4 card picture |  |  |  |
+| redline-rally | The rivals box | x4 | 4 | 4 card picture |  | 3 |  |
 | redline-rally | Promo circuits and cards | promo | 1 | 1 card picture |  |  |  |
 | short-fuse | Extra job A: marked reds (job 67) | x1 | 1 | 1 card picture | 1 |  |  |
 | short-fuse | Three pencil jobs (68-70) | x2 | 4 | 3 board or map, 1 card picture | 1 |  |  |

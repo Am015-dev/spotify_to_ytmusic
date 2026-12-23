@@ -8,7 +8,7 @@ function bArmies(G, B) {   // {att, def} army objects (live references)
 }
 function startBattle(G, s, from, to, u, o) {
   o = o || {}; G.stats.battles++;
-  var B = { back: o.back || null, as: s, ds: other(s), from: from, to: to, siege: from === to && !o.sortie, sortie: !!o.sortie, round: 0, cards: {}, last: null, lead: !!o.lead, evt: !!o.evt, ext: 0, rounds: o.rounds || 0, nod: o.nod || 0, less: o.less || 0, toEnd: o.toEnd || 0, rear: {}, rearC: [] };
+  var B = { back: o.back || null, as: s, ds: other(s), from: from, to: to, siege: from === to && !o.sortie, sortie: !!o.sortie, round: 0, cards: {}, last: null, lead: !!o.lead, evt: !!o.evt, ext: 0, rounds: o.rounds || 0, nod: o.nod || 0, less: o.less || 0, toEnd: o.toEnd || 0, rear: {}, rearC: [] }; if (G.sg) B.sg = 1;
   var ar = bArmies(G, B); if (!ar.att || !ar.def) return;
   var may = B.evt ? copyArmy(ar.att) : atWarPart(G, ar.att), go = u && units(u) && hasArmy(may, u) ? copyArmy(u) : may, k = B.sortie ? 'IN' : 'A', at = B.sortie || B.siege ? to : from;
   if (!units(go)) return;
@@ -31,18 +31,18 @@ function rearBack(G, B) {   // the rearguard stands in its region again
   if (B.as === 'D' && !B.sortie && x && x.pt && !units(x)) { G.N[at] = (G.N[at] || 0) + x.pt[2]; delete G.A[at]; }   // Wraiths beside an Empire army whose attackers all fell: the region is not theirs, the rearguard still holds it
   addArmy(G, B.sortie ? 'IN' : 'A', at, r);
 }
-function newRound(G, B) { if (G.pp && !B.round && !B.gl && tableHas(G, 'glory') && bChars(G, B, 'D').length) { B.gl = 1; B.stage = 'glory'; G.pend.side = 'D'; return; } if (G.pp) B.ship2 = B.over = 0; B.round++; if (B.must) B.must = 0; B.cards = {}; B.stage = 'acard'; G.pend.side = B.as; if (!battleCards(G, B, B.as).length) { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length) resolveRound(G, B); } }
-function bChars(G, B, side) { var rid = side === B.as && !B.siege && !B.sortie ? B.from : B.to; return charsAt(G, rid, side).filter(function (c) { return (CHARS[c].ld > 0 || c === 'vael' || c === 'oak') && !(side === B.as && B.rearC && B.rearC.indexOf(c) >= 0); }); }
+function newRound(G, B) { if (G.pp && !B.round && !B.gl && tableHas(G, 'glory') && bChars(G, B, 'D').length) { B.gl = 1; B.stage = 'glory'; G.pend.side = 'D'; return; } if (G.pp) B.ship2 = B.over = 0; B.round++; if (B.must) B.must = 0; B.cards = {}; B.stage = 'acard'; G.pend.side = B.as; if (!battleCards(G, B, B.as).length) { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length && !sgDeeds(G, B).length) resolveRound(G, B); } }
+function bChars(G, B, side) { var rid = side === B.as && !B.siege && !B.sortie ? B.from : B.to; return charsAt(G, rid, side).filter(function (c) { return (CHARS[c].ld > 0 || c === 'vael' || c === 'oak') && !(side === 'D' && sgOut(B, c)) && !(side === B.as && B.rearC && B.rearC.indexOf(c) >= 0); }); }
 function battleMoves(G) {
   var B = G.pend.d, s = G.pend.side, out = [];
   if (B.stage === 'choose') { out.push({ t: 'field' }); out.push({ t: 'walls' }); }
   else if (B.stage === 'glory') { out.push({ t: 'glory', v: 0 }, { t: 'glory', v: 1 }); }
-  else if (B.stage === 'acard' || B.stage === 'dcard') { out.push({ t: 'bcard', c: null }); battleCards(G, B, s).forEach(function (c) { out.push({ t: 'bcard', c: c }); }); }
+  else if (B.stage === 'acard' || B.stage === 'dcard') { out.push({ t: 'bcard', c: null }); battleCards(G, B, s).forEach(function (c) { out.push({ t: 'bcard', c: c }); }); if (s === 'D' && B.stage === 'dcard') out = out.concat(sgDeeds(G, B)); }
   else if (B.stage === 'cbq') out = cbMoves(G, B);
   else if (B.stage === 'cas') casOpts(G, B, B.casr).forEach(function (o) { out.push(o); });
   else if (B.stage === 'cont') { out.push({ t: 'cont' }); if (!B.toEnd) out.push({ t: 'cease' }); }
   else if (B.stage === 'retreat') { if (!(B.must && B.ds === 'D')) out.push({ t: 'stand' }); retreatTargets(G, B).forEach(function (r) { out.push({ t: 'retreat', to: r }); }); if (REG[B.to].set === 'strong' && controller(G, B.to) === B.ds && !inAt(G, B.to) && !B.sortie) out.push({ t: 'walls' }); if (!out.length) out.push({ t: 'stand' }); }
-  else if (B.stage === 'extend') { out.push({ t: 'stop' }); if (G.sp && kpFree(G, B)) out.push({ t: 'extend', free: 1 }); if (B.ship2 && ppHere(G, 'ships', B.to)) out.push({ t: 'extend', free: 2 }); var ea = bArmies(G, B).att; natsIn(ea).forEach(function (n) { if (ea[n][1]) out.push({ t: 'extend', n: n }); }); }
+  else if (B.stage === 'extend') { out.push({ t: 'stop' }); if (G.sp && kpFree(G, B)) out.push({ t: 'extend', free: 1 }); if (G.sg && sgExtend(G, B)) out.push({ t: 'extend', free: 4 }); if (G.gv && gvExtend(G, B)) out.push({ t: 'extend', free: 3, n: gvExtend(G, B) }); if (B.ship2 && ppHere(G, 'ships', B.to)) out.push({ t: 'extend', free: 2 }); var ea = bArmies(G, B).att; natsIn(ea).forEach(function (n) { if (ea[n][1]) out.push({ t: 'extend', n: n }); }); }
   else if (B.stage === 'advance') { out.push({ t: 'stay' }); out.push({ t: 'adv' }); splits(G, B.as, B.from, G.A[B.from]).slice(1).forEach(function (q) { out.push({ t: 'adv', u: q.u, cs: q.cs.filter(function (c) { return !B.rearC || B.rearC.indexOf(c) < 0; }) }); }); }
   return out;
 }
@@ -56,7 +56,7 @@ function battleMove(G, mv) {
     case 'walls': intoWalls(G, B); return;
     case 'bcard':
       if (mv.c) { takeBattleCard(G, G.pend.side, mv.c); B.cards[G.pend.side === B.as ? 'att' : 'def'] = mv.c; }
-      if (B.stage === 'acard') { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length) resolveRound(G, B); }
+      if (B.stage === 'acard') { B.stage = 'dcard'; G.pend.side = B.ds; if (!battleCards(G, B, B.ds).length && !sgDeeds(G, B).length) resolveRound(G, B); }
       else resolveRound(G, B);
       return;
     case 'cas': casOne(G, B, B.casr, mv.k, mv.n); casualties(G, B); return;
@@ -65,7 +65,8 @@ function battleMove(G, mv) {
     case 'stand': newRound(G, B); return;
     case 'retreat': retreatArmy(G, B, mv.to); return;
     case 'glory': if (mv.v) { B.glory = 1; tableDrop(G, 'glory'); } newRound(G, B); return;
-    case 'extend': if (mv.free === 2) { if (!B.ship2 || !ppLose(G, 'ships', B.to, 1)) return; B.ext++; newRound(G, B); return; } if (mv.free) { if (!kpFree(G, B)) return; B.free = 1; B.ext++; log(G, 'G', CHARS.voice.short + ' drives them on: one more round', 'siege'); newRound(G, B); return; } var a = bArmies(G, B).att, n = mv.n || natsIn(a).filter(function (m) { return a[m][1] > 0; })[0]; if (!a[n] || !a[n][1]) return; stepDown(G, a, n); if (!units(a)) { endBattle(G, B, 'siege-over'); return; } B.ext++; newRound(G, B); return;
+    case 'deed': if (B.stage !== 'dcard' || !sgDeedOK(G, B, mv)) return; sgDeed(G, B, mv); resolveRound(G, B); return;
+    case 'extend': if (mv.free === 4) { if (!sgExtend(G, B)) return; G.sg.at[B.to].t--; B.ext++; log(G, 'G', 'A siege tower is given up for one more round', 'siege'); newRound(G, B); return; } if (mv.free === 3) { var gn = gvExtend(G, B); if (!gn) return; B.gvx = 1; var ga = bArmies(G, B).att; ga[gn][0]--; loseUnit(G, gn, 0); log(G, 'G', 'The lost governor weakens the walls: a skutatos buys one more round', 'siege'); if (!units(ga)) { endBattle(G, B, 'siege-over'); return; } B.ext++; newRound(G, B); return; } if (mv.free === 2) { if (!B.ship2 || !ppLose(G, 'ships', B.to, 1)) return; B.ext++; newRound(G, B); return; } if (mv.free) { if (!kpFree(G, B)) return; B.free = 1; B.ext++; log(G, 'G', CHARS.voice.short + ' drives them on: one more round', 'siege'); newRound(G, B); return; } var a = bArmies(G, B).att, n = mv.n || natsIn(a).filter(function (m) { return a[m][1] > 0; })[0]; if (!a[n] || !a[n][1]) return; stepDown(G, a, n); if (!units(a)) { endBattle(G, B, 'siege-over'); return; } B.ext++; newRound(G, B); return;
     case 'stop': endBattle(G, B, 'siege-over'); return;
     case 'stay': endBattle(G, B, 'done'); return;
     case 'adv': advance(G, B, mv.u, mv.cs); endBattle(G, B, 'done'); return;
@@ -140,7 +141,7 @@ function endBattle(G, B, why) {
   rearBack(G, B); if (G.hillcv) ppHillsBack(G, B);
   // garrison comes out when nobody besieges it
   clean(G, B.to); clean(G, B.from); ['to', 'from'].forEach(function (k) { releaseSiege(G, B[k]); });   // clean first: lone leaders left by a wiped besieger fall before the garrison comes out
-  clean(G, B.to); clean(G, B.from);
+  clean(G, B.to); clean(G, B.from); if (G.sg && B.siege) sgDoomUp(G, B.to);
   G.pend = B.back || null;
   ev(G, { k: 'battleEnd', why: why, to: B.to });
   if (stackAsk(G)) return;

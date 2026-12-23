@@ -28,7 +28,7 @@ function strangeWinter(){const I=TB.internal,G=I.G;
   for(const s of G.order){if(I.isSim(s))continue;const P=G.pl[s];
     if(I.holds(s,55)){const L=G.lost.filter(id=>I.own(id)===s);if(L.length){for(const id of L)I.toBurn(id);I.lg('Dark Bargain burns '+L.length+' Lost card'+(L.length>1?'s':'')+' of '+I.nm(s)+'.',s);I.gainLore(s,2,'Dark Bargain')}
       else{I.lg('Dark Bargain finds no Lost card and is discarded.',s);I.dropKC(s,I.slotOf(s,55),'hand','kdisc')}}
-    if(I.holds(s,62)){let n=0;for(let r=0;r<3;r++){n+=P.supp.r[r]+P.supp.x[r];P.supp.r[r]=P.supp.x[r]=0}if(n){P.supp.u=(P.supp.u||0)+n;I.lg('The Long Worm eats '+n+' Supporter'+(n>1?'s':'')+' of '+I.nm(s)+'. They are gone for good.',s,'warn')}}}
+    if(I.holds(s,62)){let n=0;for(let r=0;r<3;r++){n+=P.supp.r[r]+P.supp.x[r];P.supp.r[r]=P.supp.x[r]=0}const y=G.x.ship===s&&G.x.shipR>=0;if(y){G.x.ship=-2;G.x.shipR=-1;I.lg('The Long Worm eats the Sky Ferry too.',s,'warn')}if(n){P.supp.u=(P.supp.u||0)+n;I.lg('The Long Worm eats '+n+' Supporter'+(n>1?'s':'')+' of '+I.nm(s)+'. They are gone for good.',s,'warn')}}}
   for(const R of G.reg){const e=R.kc.find(k=>k.n===65);if(e){rm(R.kc,e);G.kdisc.push(65);I.lg('Black Noon is over. The card is discarded.')}}}
 
 function strangeEnd(){const I=TB.internal;for(const s of I.G.order)if(I.holds(s,52))I.gainInf(s,3,'The Lost Crown')}
@@ -38,9 +38,9 @@ function worm(seat,r){const I=TB.internal,G=I.G;return I.holds(seat,62)&&!!G.cla
 // 65: the Location Rewards of its Region are blank until Autumn
 const dark=l=>{const G=TB.internal.G;return !['autumn','winter'].includes(G.phase)&&G.reg[l>>1].kc.some(k=>k.n===65)};
 
-// 60: Site cards of rivals that can be bought; a bought one becomes an Ally in the hand
-function rivalSites(seat){const I=TB.internal,G=I.G;return G.order.filter(s=>s!==seat&&!I.isSim(s)).flatMap(s=>G.pl[s].site.filter(id=>I.cdef(id).kind!=='hq'))}
-function buyRival(seat,id){const I=TB.internal,G=I.G,P=G.pl[seat],from=I.own(id),n=I.cname(id);P.lore-=I.cdef(id).lc;const a=owned(id,seat);I.toHand(seat,a);
+// 60: Site cards of rivals that can be bought; a bought one becomes an Ally in the hand, a headquarters goes to the Supply
+function rivalSites(seat){const I=TB.internal,G=I.G;return G.order.filter(s=>s!==seat&&!I.isSim(s)).flatMap(s=>G.pl[s].site)}
+function buyRival(seat,id){const I=TB.internal,G=I.G,P=G.pl[seat],from=I.own(id),n=I.cname(id);P.lore-=I.cdef(id).lc;const a=owned(id,seat);if(I.cdef(a).kind==='hq'){P.hq.push(a);if(I.cdef(a).id==='gth_hq')P.gate=3}else I.toHand(seat,a);
   I.lg(I.nm(seat)+' buys '+n+' from the Site of Power of '+I.nm(from)+' (Tether Stone).',seat,'big');if(I.cdef(a).fx.includes('acqGovern3'))I.now('acqGovern',{seat,id:a,i:0})}
 // what The Still may take: a rival's creature stays with its faction (it goes home in Winter)
 const stillList=s=>{const I=TB.internal;return I.G.lost.filter(id=>I.own(id)===s||I.isSim(I.own(id))||id%100!==20)};
@@ -75,7 +75,7 @@ function init(){const I=TB.internal,has=(s,n)=>!!(I.G.x&&I.G.x.out)&&I.holds(s,n
   // 66: buy a used Tactic from a rival
   I.act('kc66','autumn',s=>{const G=I.G,P=G.pl[s];if(!has(s,66)||I.usedK(s,'kc66')||P.inf<1||P.lore<1)return[];const o=[];
       for(const q of I.foes(s))if(!I.isSim(q))G.pl[q].tac.forEach((t,i)=>{if(t.ex&&!t.burn&&!t.gone)o.push({id:q+'t'+i,p:{q,i},label:'Velvet Room: pay '+I.nm(q)+' 1 Influence and 1 Lore for '+I.tacs(q)[i].nm})});return o},
-    (s,p)=>{const G=I.G,P=G.pl[s],Q=G.pl[p.q],t=Q.tac[p.i],def=I.tacs(p.q)[p.i],f=t.f||Q.fac,i=t.f?t.i:p.i;I.useK(s,'kc66');P.inf--;P.lore--;Q.inf++;Q.lore++;
+    (s,p)=>{const G=I.G,P=G.pl[s],Q=G.pl[p.q],t=Q.tac[p.i],def=I.tacs(p.q)[p.i],f=t.f||Q.fac,i=t.f?t.i:p.i;I.useK(s,'kc66');P.inf--;P.lore--;Q.inf++;Q.lore++;I.now('siteBuy',{seat:p.q});
       Q.tac[p.i]={gone:true,f:t.f,i:t.i,ex:true,burn:true,mk:0};P.tac.push({ex:false,burn:false,mk:def.mk,f,i});I.lg(I.nm(s)+' pays '+I.nm(p.q)+' 1 Influence and 1 Lore and takes '+def.nm+', ready to use.',s,'big')});
 }
 Object.assign(TB.x=TB.x||{},{strangeDeck,kcBoldX,caravan,strangeWinter,strangeEnd,strangeTie,rivalSites,buyRival,gone,worm,dark});

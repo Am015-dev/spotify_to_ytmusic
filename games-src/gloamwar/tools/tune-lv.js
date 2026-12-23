@@ -13,7 +13,7 @@ if (process.argv[2] === 'run') {
   process.stdout.write(JSON.stringify(out));
 } else {
   global.window = undefined;
-  ['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), { filename: f }));
+  ['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'gov.js', 'siege.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(root, 'src', f), 'utf8'), { filename: f }));
   const D = JSON.parse(fs.readFileSync(FILE, 'utf8')), files = process.argv.slice(3).filter(f => f.endsWith('.json')), all = {};
   files.forEach(f => { const j = JSON.parse(fs.readFileSync(f, 'utf8')); Object.keys(j).forEach(id => { (all[id] = all[id] || []).push(j[id]); }); });
   D.chapters.forEach(c => {

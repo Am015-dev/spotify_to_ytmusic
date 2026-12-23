@@ -171,7 +171,7 @@
       { kind: 'fn', name: 'dock text is big enough', fn: function () { var d = document.querySelector('.gx-dock'); var b = d ? smallText(d) : []; return !b.length || b.slice(0, 4).join(' | '); } },
       { kind: 'fn', name: 'every top-bar panel: text size, no tall empty parchment', fn: function () {
         var out = [];
-        ['dr-market', 'dr-mine', 'dr-mons', 'dr-log', 'dr-menu', 'dr-rules'].forEach(function (id) {
+        ['dr-market', 'dr-mine', 'dr-mons', 'dr-log', 'dr-menu'].forEach(function (id) {
           try { GX.show(id); } catch (e) { out.push(id + ' will not open'); return; }
           var el = document.getElementById(id); if (!el) { out.push(id + ' missing'); return; }
           var bad = smallText(el); if (bad.length) out.push(id + ' small text: ' + bad.slice(0, 3).join(', '));

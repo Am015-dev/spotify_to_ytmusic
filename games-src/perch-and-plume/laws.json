@@ -1,30 +1,32 @@
 {
  "slug": "perch-and-plume",
- "commit": "f1e3f1a04",
+ "commit": "ffcffd27",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 850,
-   "far": 37,
-   "worst": 1391,
-   "jumps": 57,
+   "median": 324,
+   "far": 0,
+   "worst": 553,
+   "jumps": 63,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 157,
-   "far": 6,
-   "worst": 514,
-   "jumps": 58,
-   "scrolled": 1
+   "median": 113,
+   "far": 0,
+   "worst": 275,
+   "jumps": 65,
+   "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 28
+  "silent": 0,
+  "right": 10,
+  "who": "a helper that saw only the ten pictures, 23 Dec 2026"
  },
- "emptyTouch": 0,
+ "emptyTouch": 12.9,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -33,5 +35,6 @@
   "hint": 20,
   "empty": 1.3,
   "decisions": 3023
- }
+ },
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }
