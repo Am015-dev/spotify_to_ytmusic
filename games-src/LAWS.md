@@ -31,7 +31,7 @@ yes = measured and kept. Everything else says what breaks it.
 | tidewake | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | twin-thrones | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | vale-of-banners | **yes** | **yes** | **yes** | **yes** |
-| via-tessera | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
+| via-tessera | laptop: 19 jumps over 700 px, median 386 px; phone: 4 jumps over 362 px, median 173 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | vinegrave | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The second story and two more temples" half built: write offered true or false |
 | wickdeep | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | 11 of 426 rows of the base box open, first: Modifier cards |
 | wildhaven | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |

@@ -55,7 +55,7 @@ function showBoxes() {
 }
 // the first time a piece of a box matters: one line under the prompt, once on this device, one per turn; its rule page is one tap away
 var FIRSTS = [
-  { k: 'fish', p: 'fish', t: 'New: fish. Pay it at the market stalls before your card.', on: function (pi) { return !G.pend && G.mk && stallsNow(pi).length; } },
+  { k: 'fish', p: 'fish', t: 'New: fish. Pay it at the market stalls.', on: function (pi) { return !G.pend && G.mk && stallsNow(pi).length; } },
   { k: 'tile', p: 'forum', t: 'New: you own a forum tile. The Forum button shows it.', on: function (pi) { return !G.pend && G.forum && !G.auc && (G.pl[pi].tiles || []).length; } },
   { k: 'again', p: 'partners', t: 'New: the Scholar. He repeats the card you played last.', on: function (pi) { return !G.pend && G.pl[pi].disc.length && G.pl[pi].hand.indexOf(D.SCHOLAR) >= 0; } },
   { k: 'salt', p: 'salt', t: 'New: salt. It stands for any good you lack.', on: function (pi) { return G.pl[pi].goods.salt > 0; } }];
