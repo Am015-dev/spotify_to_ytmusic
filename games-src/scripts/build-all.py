@@ -296,13 +296,13 @@ def main():
                             if game: red.setdefault(game, set()).update([] if sp["ok"] else [sp["title"]])
                     for su in json.load(open(out / ".check" / "scn.json")).get("suites", []): reds(su)
                     miss = [s for s in passing if not red.get(s)]
-                    if miss: sys.exit("--rerun-red: no red check of an earlier run in this --out for: " + " ".join(miss))
-                    projects += ["--grep", "|".join("%s (%s)$" % (re.escape(s), "|".join(re.escape(x) for x in sorted(red[s]))) for s in passing)]
+                    if miss and (len(slugs) > 1 or passing[0] not in red): sys.exit("--rerun-red: no red check of an earlier run in this --out for: " + " ".join(miss))   # one game whose scenario checks are all green (its look check was red): go on to the look check
+                    if not miss: projects += ["--grep", "|".join("%s (%s)$" % (re.escape(s), "|".join(re.escape(x) for x in sorted(red[s]))) for s in passing)]
                     print("[scn] only the red checks: " + "; ".join("%s: %s" % (s, ", ".join(sorted(red[s]))) for s in passing), flush=True)
                 else: shutil.rmtree(out / ".inv", ignore_errors=True); shutil.rmtree(out / ".look-axe", ignore_errors=True)   # stale results of an earlier run
                 def pw(slugs, extra_env, log):
                     return run_check([str(SRC / "node_modules" / ".bin" / "playwright"), "test"] + projects, str(SRC), dict(env3, SCN_SLUGS=",".join(slugs), PW_JSON=str(out / ".check" / "scn.json"), INV_OUT=str(out / ".inv"), **extra_env), log, 1800)
-                code, tail = timed("all" if len(passing) > 1 else passing[0], "scenarios", lambda: pw(passing, {"LOOK_OUT": str(out / ".look-axe")} if look else {}, out / ".check" / "scenarios.log"))
+                if not (a.rerun_red and miss): code, tail = timed("all" if len(passing) > 1 else passing[0], "scenarios", lambda: pw(passing, {"LOOK_OUT": str(out / ".look-axe")} if look else {}, out / ".check" / "scenarios.log"))
                 def verdict():   # per game: (passed, total, first failures) from the JSON reporter; titles are  file > game > scenario
                     res = {}
                     try: rep = json.load(open(out / ".check" / "scn.json"))

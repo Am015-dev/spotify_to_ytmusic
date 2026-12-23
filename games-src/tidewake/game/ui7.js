@@ -116,7 +116,7 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#
 function phTileNote(K,d,sel){const A=analyse(K,d,{a:'place',t:sel.t,r:sel.r,s:sel.s});if(A.bad)return '<b class="warn-l">This way sinks you.</b> Turn the tile.';
   if(lessonOn()||UI.tut)return 'Drag a tile onto your junk, or tap Place.';
   const hit=A.others.filter(x=>x.coll||x.st==='edge'||x.st==='mon').map(x=>esc(nm(x.i)));if(hit.length)return `<b>This sinks ${hit.join(' and ')}!</b>`;
-  if(lsGet('tw_laid',0)<2)return 'Tap a tile to turn it, then Place. Your junk sails its line.';
+  if(lsGet('tw_laid',0)<2)return 'Tap a tile to turn it, then Place.';
   return A.st==='gate'?'You sail into the Rift Gate. It throws you far away.':`You sail ${A.n} tile${A.n>1?'s':''} and stop at the gold dot.`}
 // each tile keeps its own turn (Turn used to turn all three previews at once)
 function phRot(t){return (UI.rots&&UI.rots[t])||0}

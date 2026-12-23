@@ -71,13 +71,13 @@
 
   GXS.add({
     id: 'tw-help', name: 'Help: how this works', ask: 'Can you read the help cards?', seed: 6, when: booted, group: 'UI',
-    setup: function () { return table(6).then(function () { GXH.rules(null); return GXS.wait(function () { return $('.gxh-rules .gxh-card'); }, 5000); }).then(function () { return idle(400); }); },
+    setup: function () { return table(6).then(function () { GXR.open(); return GXS.wait(function () { return $('.gxr-book article'); }, 5000); }).then(function () { return idle(400); }); },
     checks: [
-      { kind: 'visible', sel: '.gxh-rules .gxh-card', name: 'help card' },
-      { kind: 'text', sel: '.gxh-rules .gxh-rt', re: /\S/, name: 'card title' },
-      { kind: 'text', sel: '.gxh-rules .gxh-rx', re: /\S/, name: 'card text' },
-      { kind: 'visible', sel: '.gxh-rules .gxh-x', name: 'Close button' },
-      { kind: 'tap', sel: '.gxh-rules .gxh-x', name: 'tap Close', state: function () { return !!$('.gxh-rules'); }, expect: function (a, b) { return (a && !b) || 'help did not close'; } }
+      { kind: 'visible', sel: '.gxr-book article', name: 'rules book page' },
+      { kind: 'text', sel: '.gxr-book header b', re: /\S/, name: 'book title' },
+      { kind: 'text', sel: '.gxr-book article', re: /\S{3}/, name: 'page text' },
+      { kind: 'visible', sel: '.gxr-book .gxr-x', name: 'Close button' },
+      { kind: 'tap', sel: '.gxr-book .gxr-x', name: 'tap Close', state: function () { return GXR.isOpen(); }, expect: function (a, b) { return (a && !b) || 'help did not close'; } }
     ]
   });
 
