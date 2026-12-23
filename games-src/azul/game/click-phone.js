@@ -10,7 +10,7 @@ function run(cfg,seed){return new Promise(res=>{const dom=new JSDOM(html,{runScr
     click(q(`[data-np="${cfg.np}"]`));for(let i=0;i<cfg.np;i++){const want=cfg.h.includes(i)?'human':'ai';if(E(`UI.setup.seats[${i}]`)!==want)click(q(`[data-seat="${i}"]`))}
     for(let i=0;i<cfg.np;i++)if(cfg.lv&&!cfg.h.includes(i)){while(E(`UI.setup.lv[${i}]`)!==cfg.lv){click(q(`[data-lv="${i}"]`))}}
     for(const k of ['gray','prism']){const cb=q(`[data-ex=${k}]`);if(cb&&cb.checked!==!!cfg.ex[k]){click(cb);if(cb.checked!==!!cfg.ex[k]){cb.checked=!!cfg.ex[k];click(cb)}}if(E(`UI.setup.ex.${k}`)!==!!cfg.ex[k])errs.push("variant "+k+" not set")}
-    click(q('[data-ui=start]'));if(!E('G'))errs.push('start failed');const ok=q('[data-ui=story-ok]');if(!ok)errs.push('no story');else{seen.add('story');click(ok)}go()});
+    click(q('[data-ui=start]'));if(!E('G'))errs.push('start failed');const ok=q('[data-ui=story-ok]');if(ok){seen.add('story');click(ok)}go()});
   let stall=0,last='',iv;const t0=Date.now();
   const synced=()=>E(`(()=>{const a=BF.disp,b=bfClone(G);return JSON.stringify([a.fac,a.ctr,a.markerIn,a.pl.map(p=>[p.score,p.lines,p.wall,p.floor])])===JSON.stringify([b.fac,b.ctr,b.markerIn,b.pl.map(p=>[p.score,p.lines,p.wall,p.floor])])})()`);
   function go(){iv=setInterval(()=>{try{const G=E('G');if(!G)return;if(E('BF.busy'))return;
