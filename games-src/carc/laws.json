@@ -1,0 +1,37 @@
+{
+ "slug": "rampart-and-vine",
+ "commit": "bea73533d",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 578,
+   "far": 16,
+   "worst": 999,
+   "jumps": 51,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 284,
+   "far": 20,
+   "worst": 567,
+   "jumps": 62,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 74,
+  "silent": 0
+ },
+ "emptyTouch": 0,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 2.5,
+  "hint": 42.5,
+  "empty": 0.2,
+  "decisions": 2190
+ }
+}

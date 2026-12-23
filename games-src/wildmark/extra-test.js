@@ -7,7 +7,7 @@ const URL = 'file://' + __dirname + '/wildmark.html';
     const ctx = await b.newContext({ viewport: vp, hasTouch: touch, isMobile: touch }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e)));
     const tap = s => touch ? p.locator(s).first().tap() : p.locator(s).first().click();
-    await p.goto(URL + '?fast=1'); await tap('#quickB'); await tap('.seg[data-k="humans"] .sg[data-v="2"]'); await tap('.seg[data-k="opp"] .sg[data-v="1"]'); await tap('#goB');
+    await p.goto(URL + '?fast=1'); await tap('#quickB'); await tap('[data-act="xbase"]'); await tap('.seg[data-k="humans"] .sg[data-v="2"]'); await tap('.seg[data-k="opp"] .sg[data-v="1"]'); await tap('#goB');
     for (let t = 0; t < 6; t++) { await p.waitForFunction(() => !document.getElementById('pass').hidden || (G.seats[G.cur].ai === null && G.stage === 'pick'), null, { timeout: 20000 }); if (await p.locator('#passB').isVisible()) { if (t === 1) await p.screenshot({ path: `shots/pass-${name}.png` }); await tap('#passB'); } const who = await p.evaluate(() => G.cur); await humanTurn(p, tap); ok(await p.evaluate(w => G.seats[w].done >= 1, who), name + ' hot-seat turn by seat ' + who); }
     ok(await p.evaluate(() => G.seats[0].done === 3 && G.seats[1].done === 3), name + ' hot-seat both humans played 3 turns');
     // large view: tap a placed tile, hold a market tile; menu items

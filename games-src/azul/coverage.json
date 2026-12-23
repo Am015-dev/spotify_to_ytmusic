@@ -360,7 +360,7 @@
    "id": "x1",
    "name": "Prism tiles (wild tiles promo)",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Wild tiles, 3 or 4 players",
@@ -464,7 +464,7 @@
    "id": "x2",
    "name": "The two odd kilns and doubling chips",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Special kiln with a wall round it",
@@ -551,7 +551,7 @@
    "id": "x3",
    "name": "Glass-frame boards",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "off: a board side, chosen under Wall; part of Surprise me",
    "items": [
     {
      "what": "Two-sided replacement boards",
@@ -661,7 +661,7 @@
    "id": "x4",
    "name": "Five gold kilns (from a later special edition of the base game)",
    "year": 2022,
-   "switch": "off by default",
+   "switch": "off: one special kiln set at a time, odd kilns are on",
    "items": [
     {
      "what": "Kilns that are two-sided (normal / gold)",
@@ -779,7 +779,7 @@
    "id": "x5",
    "name": "Two festival kilns (promo set)",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "off: one special kiln set at a time, odd kilns are on",
    "items": [
     {
      "what": "Kiln: one of each colour",
@@ -852,7 +852,7 @@
    "id": "x6",
    "name": "Cosmetic extras",
    "year": "not public",
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Alternate tile sets, 20 tiles each, that replace one colour",

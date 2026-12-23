@@ -40,7 +40,7 @@ function schedule() {
   if (!G || !UI.started) return;
   if (G.phase === 'over') return;
   try { autoSave(); } catch (e) { }
-  if (G.soy && !lsGet('kk_x1seen') && viewSeat() >= 0 && G.players[viewSeat()].hand.some(id => tkey(id) === 'soy')) { lsSet('kk_x1seen', '1'); toast('A Dipping Bowl: at the end of the round it scores 4 if your counter has the most colours. The dots show each dish’s colour.'); }
+  if (G.soy && !lsGet('kk_x1seen') && viewSeat() >= 0 && G.players[viewSeat()].hand.some(id => tkey(id) === 'soy')) { lsSet('kk_x1seen', '1'); toast('Dipping Bowl: most colours on your counter scores 4.'); }
   if (UI.busy) return;
   if (window.GXR && GXR.isOpen()) return;   // rivals wait while the rules book is open
   if (isClient()) { try { coachCheck(); } catch (e) { } return; }

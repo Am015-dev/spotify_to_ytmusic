@@ -5,13 +5,16 @@ const EXN=[['promos','Three more djinns','promo cards'],['artisans','The Crafter
 const need5=o=>o.np===5&&!o.ex.artisans;   // five players need a box that adds tiles
 const exText=ex=>EXN.filter(([k])=>ex[k]).map(x=>x[1].replace(/^The |^Three/,m=>m.toLowerCase())).join(', ');
 const exRows=(o,small)=>EXN.map(([k,n,x])=>{const must=k==='sultan'&&need5(o);return `<label class="chk"><input type="checkbox" data-ex="${k}" ${o.ex[k]||must?'checked':''} ${must?'disabled':''}><span><b>${n}</b>${small?'':' '+x}</span></label>`}).join('');
-function keepSetup(){const o=UI.setup;try{localStorage.setItem('soq_table',JSON.stringify({np:o.np,seats:o.seats,lv:o.lv,ex:o.ex}))}catch(e){}}
-function recallSetup(){try{const o=JSON.parse(localStorage.getItem('soq_table'));if(o&&o.ex&&o.np>=2&&o.np<=5&&Array.isArray(o.seats)&&o.seats.length===5&&Array.isArray(o.lv)&&o.lv.length===5){UI.setup.np=o.np;UI.setup.seats=o.seats;UI.setup.lv=o.lv;for(const [k] of EXN)UI.setup.ex[k]=!!o.ex[k]}}catch(e){}}
+const exN=o=>EXN.filter(([k])=>o.ex[k]).length;
+const exLine=o=>exN(o)?`With ${exN(o)} extra${exN(o)===1?'':'s'}: ${exText(o.ex)}.`:'Base box only.';
+const playSays=o=>exN(o)===EXN.length?'with all extras':exN(o)?`with ${exN(o)} extra${exN(o)===1?'':'s'}`:'base box only';
+function keepSetup(){const o=UI.setup;try{localStorage.setItem('soq_table',JSON.stringify({v:2,np:o.np,seats:o.seats,lv:o.lv,ex:o.ex}))}catch(e){}}
+function recallSetup(){try{const o=JSON.parse(localStorage.getItem('soq_table'));if(o&&o.ex&&o.np>=2&&o.np<=5&&Array.isArray(o.seats)&&o.seats.length===5&&Array.isArray(o.lv)&&o.lv.length===5){UI.setup.np=o.np;UI.setup.seats=o.seats;UI.setup.lv=o.lv;if(o.v===2)for(const [k] of EXN)UI.setup.ex[k]=!!o.ex[k]}}catch(e){}}
 function startHtml(){const run=savedGame();return `<div class="mbox start"><div class="lamp3d" id="lamp3d"></div><h1>Sands of Qamar</h1><p>You and a rival lead the desert tribes across the sands. Claim land, keep people, summon djinns. Most points win.</p>
-  <div class="acts">${run?wbtn('continue','Continue the game','go'):''}${wbtn('play',run?'Play a new game':'Play',run?'':'go')}${wbtn('learn','Learn')}${wbtn('journey','Journey')}</div>
-  <div class="small2">${wbtn('setup','More players, expansions, online','quiet')}${wbtn('drawer','Settings','quiet','data-v="setd"')}</div>${exText(UI.setup.ex)?`<p class="exon">Your own table: ${UI.setup.np} players with ${exText(UI.setup.ex)}. ${wbtn('start','Play it','quiet')}</p>`:''}</div>`}
+  <div class="acts">${run?wbtn('continue','Continue the game','go'):''}${wbtn('play',(run?'Play a new game':'Play')+` <small>${playSays(UI.setup)}</small>`,run?'':'go')}${wbtn('learn','Learn')}${wbtn('journey','Journey')}</div>
+  <div class="small2">${wbtn('setup','More players, expansions, online','quiet')}${wbtn('drawer','Settings','quiet','data-v="setd"')}</div><p class="exon">${exLine(UI.setup)}${UI.setup.np!==2?` Your table has ${UI.setup.np} players. ${wbtn('start','Play it','quiet')}`:''}</p></div>`}
 function setupHtml(){const o=UI.setup;const seg=(a,L)=>`<div class="seg">${L.map(([v,l,on])=>`<button type="button" class="${on?'on':''}" ${a}="${v}" aria-pressed="${!!on}">${l}</button>`).join('')}</div>`;
-  return `<div class="mbox setup"><h2>New game</h2><h3>Players</h3>${seg('data-np',[2,3,4,5].map(n=>[n,n,o.np===n]))}
+  return `<div class="mbox setup"><h2>New game</h2><p class="exon">${exLine(o)}</p><div class="acts">${wbtn('exbase','Base box only')}${wbtn('exall','All extras')}</div><h3>Players</h3>${seg('data-np',[2,3,4,5].map(n=>[n,n,o.np===n]))}
   <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seatrow">${pic('token-camel-'+i)}${seg(`data-seat-set="${i}" data-v`,[['human','Person',o.seats[i]==='human'],['ai','Computer',o.seats[i]==='ai']])}${o.seats[i]==='ai'?seg(`data-lv="${i}" data-v`,['easy','normal','hard'].map(v=>[v,v[0].toUpperCase()+v.slice(1),o.lv[i]===v])):''}</div>`).join('')}</div>
   <h3>Expansions</h3><div class="exs">${exRows(o)}</div>
   <div class="acts">${wbtn('start','Start','go')}${wbtn('title','Back')}</div>${onlineBlock()}</div>`}
@@ -35,7 +38,8 @@ function fillRef(){const ex=G?G.ex:UI.setup.ex;$('#refbody').innerHTML=`<h3>Trib
 function menuDo(a,v){switch(a){
   case 'drawer':if(!v)return GX.close();return GX.show(v);
   case 'continue':return loadSaved();
-  case 'play':return beginGame({seats:['human','ai'],lv:['normal','normal'],ex:{}});
+  case 'play':return beginGame({seats:['human','ai'],lv:['normal','normal']});
+  case 'exbase':case 'exall':for(const [k] of EXN)UI.setup.ex[k]=a==='exall';keepSetup();return render();
   case 'learn':return learnStart();
   case 'journey':case 'map':GX.close();return jOpen();
   case 'setup':UI.modal='setup';return render();
