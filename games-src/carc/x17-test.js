@@ -79,6 +79,23 @@ tst('a follower can be placed on the bridge road',()=>{const X=fresh({sp:true},2
   const m=X.validMoves(0).find(q=>q.act==='fig'&&q.k==='f'&&q.l===n);ok(!!m,'a follower on the bridge road is offered');
   if(m){X.performMove(m,0);const f=X.G.figs.find(q=>q.k==='f');ok(!!f&&f.s===brSeg(X,'0,0'),'the follower stands on the bridge');}
   eqT('invariants',[],X.checkInvariants());});
+// ---- keeps: a small town of two caps may become a keep ----
+// seat p lays tile tid at x,y and puts nothing on it
+const layMove=(X,p,tid,x,y,r)=>{X.G.cur={p,t:id(X,tid),bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';X.G.total++;const a=X.performMove({act:'place',x,y,r},p);if(!a.success)throw new Error(a.error);if(X.G.step==='fig'&&X.G.cur.p===p)X.performMove({act:'skip'},p)};
+const put=(X,p,k,x,y,l)=>{const T=X.G.tiles[X.key(x,y)];X.G.figs.push({p,k,s:T.s0+l});X.G.pl[p].sup[k]--};
+// a cap whose town looks south at (0,0); the closing cap goes to (0,1)
+const hamlet=(ex,np)=>{const X=fresh(Object.assign({sp:true},ex||{}),np||2,1);clear(X);lay(X,'BA_C',2,0,0);return X};
+tst('keeps in hand: 3 with four players, 2 with five',()=>{eqT('4',3,fresh({sp:true},4,1).P(0).kee);eqT('5',2,fresh({sp:true},5,1).P(0).kee)});
+tst('keep, no: the town scores 4 as always',()=>{const X=hamlet();put(X,0,'f',0,0,0);layMove(X,1,'BA_C',0,1,0);eqT('its winner is asked',['keep',0],[X.G.step,X.sideToAct()]);eqT('two answers',[1,0],X.validMoves().map(m=>m.yes));X.performMove({act:'keep',yes:0},0);eqT('points',[4,0],X.G.pl.map(p=>p.score));eqT('home',7,X.P(0).sup.f);eqT('no keep used',3,X.P(0).kee)});
+tst('keep, yes: no points, the follower moves in, others go home',()=>{const X=hamlet({ic:true,kr:true});put(X,0,'big',0,0,0);put(X,1,'f',0,0,0);layMove(X,1,'BA_C',0,1,0);X.performMove({act:'keep',yes:1},0);eqT('points',[0,0],X.G.pl.map(p=>p.score));eqT('one keep less, champion held, rival home',[2,0,7],[X.P(0).kee,X.P(0).sup.big,X.P(1).sup.f]);
+  const K=X.G.keeps[0];eqT('six squares of a town lying north to south','-1,0 -1,1 0,0 0,1 1,0 1,1',K.area.slice().sort().join(' '));eqT('no crown for a keep',null,X.G.kr.crown);eqT('invariants',[],X.checkInvariants());eqT('next seat',0,X.G.cur.p)});
+tst('six squares of a town lying west to east',()=>{const X=fresh({sp:true},2,1);clear(X);lay(X,'BA_C',1,0,0);put(X,0,'f',0,0,0);layMove(X,1,'BA_C',1,0,3);X.performMove({act:'keep',yes:1},0);eqT('area','0,-1 0,0 0,1 1,-1 1,0 1,1',X.G.keeps[0].area.slice().sort().join(' '))});
+tst('two tied winners are asked in turn; both no: both score',()=>{const X=hamlet();put(X,0,'f',0,0,0);put(X,1,'f',0,0,0);layMove(X,1,'BA_C',0,1,0);eqT('the mover first',1,X.sideToAct());X.performMove({act:'keep',yes:0},1);eqT('then the other',0,X.sideToAct());X.performMove({act:'keep',yes:0},0);eqT('both 4',[4,4],X.G.pl.map(p=>p.score))});
+tst('no question without a keep in hand, for a corner town, or for an empty one',()=>{let X=hamlet();put(X,0,'f',0,0,0);X.P(0).kee=0;X.G.keepTotal-=3;layMove(X,1,'BA_C',0,1,0);eqT('none left: scored',4,X.P(0).score);
+  X=hamlet();layMove(X,1,'BA_C',0,1,0);ok(X.G.step!=='keep'&&X.G.keeps.length===0,'nobody there: no question');
+  X=fresh({sp:true},2,1);clear(X);lay(X,'BA_Cc_1',2,0,0);lay(X,'BA_C',3,1,0);put(X,0,'f',0,0,0);layMove(X,1,'BA_C',0,1,0);ok(X.G.keeps.length===0&&X.G.step!=='keep'&&X.P(0).score===6,'three tiles: scored 6, got '+X.P(0).score)});
+tst('an unpaid keep earns nothing; its follower is home at the end',()=>{const X=hamlet();put(X,0,'f',0,0,0);layMove(X,1,'BA_C',0,1,0);X.performMove({act:'keep',yes:1},0);X.G.stack=[];X.finish();eqT('0 points',0,X.P(0).score);eqT('home',7,X.P(0).sup.f)});
+
 // ---- bridge while placing (bridgePlacements): the tile fails only at a road against a field, one bridge cures it ----
 // tile helpers: a base tile (not a river, abbey or bridge kind) matching a predicate on its sides at rotation 0
 const baseTiles=X=>X.TT.map((d,t)=>t).filter(t=>{const d=X.TT[t];return !d.V.length&&d.id!=='ABX'&&d.set!=='brv'&&!d.br});
