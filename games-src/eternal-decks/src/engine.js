@@ -409,7 +409,7 @@
     else out.push(base);
   }
   function campFills(B) { var i = openSkull(B); return wouldFill(B, i < 0 ? null : i); }
-  function drawMoves(G) { return G.story ? storyMoves(G) : G.solo ? G.seats.map(function (S, s) { return s; }).filter(function (s) { return canDraw(G, s); }).map(function (s) { return { t: 'draw', seat: s }; }) : []; }   // M2
+  function drawMoves(G) { return G.story ? (G.half ? [] : storyMoves(G)) : G.solo ? G.seats.map(function (S, s) { return s; }).filter(function (s) { return canDraw(G, s); }).map(function (s) { return { t: 'draw', seat: s }; }) : []; }   // M2
   // M3: what the stones of the seat on turn can do now (free, before the action), and the three new actions
   function storyMoves(G) {
     var S = G.seats[G.cur], g = S.gf, out = [], n = S.st, me = G.cur, st = function (a, x) { x = x || {}; x.t = 'st'; x.a = a; out.push(x); }, mates = [0, 1, 2].filter(function (s) { return s !== me; });

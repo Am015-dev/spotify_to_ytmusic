@@ -70,7 +70,7 @@ button { font: inherit; }
 .plaque .plbl { text-align: center; font-size: calc(16px * var(--tz, 1)); line-height: 1; font-weight: 700; }
 .plaque.river { background: #1f4d69; box-shadow: inset 0 0 0 1.5px #7fb4cf, 0 1px 2px rgba(0,0,0,.4); }
 .plaque.closed { background: #8a7a63; }
-.ptag { text-align: center; font-size: calc(15px * var(--tz, 1)); line-height: 17px; font-weight: 700; color: #fff; pointer-events: none; }
+.ptag { text-align: center; font-size: calc(15px * var(--tz, 1)); line-height: 17px; font-weight: 700; color: #fff; cursor: pointer; }
 .ptag.on-felt { color: var(--ink); }
 
 /* Sleepers */
@@ -101,8 +101,8 @@ button { font: inherit; }
 .pile { border-radius: 5px; box-shadow: 0 calc(var(--n) * 1px) 0 #c9b487, 0 calc(var(--n) * 1px + 2px) 3px rgba(30,18,8,.5); display: grid; place-items: center; cursor: pointer; }
 .pile .pn, .cnt, .favor em, .stone em { font: 700 calc(15px * var(--tz, 1))/1.2 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; background: #fff8e6; color: var(--dk); border-radius: 6px; padding: 0 3px; min-width: 9px; text-align: center; }
 .pile.mine .pn { font-size: 20px; padding: 2px 8px; }
-.pile.mine.active { box-shadow: 0 0 0 3px var(--gold), 0 4px 6px rgba(0,0,0,.4); }
-.cnt { z-index: 3; box-shadow: 0 0 0 1.5px var(--dk); pointer-events: none; }
+.pile.mine.active { box-shadow: 0 0 0 2px #7a5532, 0 4px 6px rgba(0,0,0,.4); }
+.cnt { z-index: 3; box-shadow: 0 0 0 1.5px var(--dk); }
 .stone { position: absolute; border-radius: 50%; background: radial-gradient(circle at 26% 18%, rgba(255,255,255,.7) 0 6%, rgba(255,255,255,0) 17%), var(--sc); box-shadow: inset 0 -4px 6px rgba(0,0,0,.35), 0 0 0 2px #fff8e6, 0 3px 4px 2px rgba(0,0,0,.45); display: grid; place-items: center; box-sizing: border-box; font-style: normal; }
 .stone b { font: 700 calc(var(--w) * .52)/1 'Alegreya Sans', sans-serif; color: #fff; }
 .stone em { position: absolute; right: -2px; bottom: -3px; box-shadow: 0 0 0 1.5px var(--dk); }
@@ -396,3 +396,6 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .port .line.nearby { flex-direction: column; justify-content: space-between; align-items: stretch; gap: 0; padding: 0 2px; } .port .line.nearby > span:first-child { flex: 1; display: grid; place-items: center; font-size: calc(15px * var(--tz, 1)); line-height: 1.25; white-space: nowrap; }
 .port .near { gap: 5px; padding: 0 2px 2px; } .port .nb { flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 4px; font-size: calc(15px * var(--tz, 1)); } .port .near.many .nb { letter-spacing: -.03em; padding: 0 1px; }
 .line.rest.nearby { cursor: default; }
+/* a sheet opened from the stones button lies low, near the finger; its choices stand in two columns */
+.win-bg:has(.win.low) { align-items: end; } .win.low .askl { grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; } .win.low .askl .btn { min-height: 46px; padding: 6px 10px; } .win.low .askl p { grid-column: 1 / -1; margin: 0; }
+.win .askl .btn { scroll-margin: 64px 0 76px; } @media (max-width: 600px) { .win.low { max-height: 54vh; } } @media (min-width: 1600px) and (min-height: 860px) { .win.low { max-height: 40vh; } }

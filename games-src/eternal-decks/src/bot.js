@@ -7,8 +7,17 @@
   var W0 = { hm: 1, gd: 1, wake: 22, low: 20, lt: 3, low3: 15, lowO: 20, w1: 15, starve: 15, stT: 4, key: 30, own: 14, hbl: 3, last: 20, last2: 60, last0: 25, two: 12, twoT: 5, two2: 6, two3: 4, two4: 8, disc: 5,
     cov: 6, dmg: 1.5, dkey: 34, base: 10, lap: 3, pz1: 2, pz: 14, gap: 2, room: 7, sk: 5, skop: 5, skl: 3, skd: 4, skh: 6, skr: 9,
     rab: 16, rsk: 4, rp: 20, rf: 12, ru: 5, rm: 6, rmT: 8, dry: 4, dryw: 0, rl: 0, gem: 14, star: 0, ghm: 2, gc: 7, gp: 8, gu: 3, gh: 4, ghelp: 12, gf: 14, gl: 10, g1: 18, gT: 1, give: 35, giT: 1, giM: 4, gip: 10,
-    crown: 26, bones: 14, brew: 18, mir: 12, maze: 6, coil: 6, coil2: 8, dust: 12, pzl: 4, keep: 10, cvk: 8, half: 3, ro0: 0, ro1: 0, ro2: 0, ord: 0, fit: 0, rk: 0, rk2: 0, rkn: 0, rs: 0, rs2: 0, rsn: 0, rj: 3, vol: 0, task: 1, trk: 0, fr: 0 };
-  var TUNE = {};
+    crown: 26, bones: 14, brew: 18, mir: 12, maze: 6, coil: 6, coil2: 8, dust: 12, pzl: 4, keep: 10, cvk: 8, half: 3, rd: 25, rd2: 10, ro0: 0, ro1: 0, ro2: 0, ord: 0, fit: 0, rk: 0, rk2: 0, rkn: 0, rs: 0, rs2: 0, rsn: 0, rj: 3, vol: 0, task: 1, trk: 0, fr: 0 };
+  var TUNE = {   // the numbers stand in the order of W0
+    B3: '2 -0.3 2.7 38.1 4.4 6.4 53.1 12.4 27.4 6.5 23 1.2 1.8 17.7 56.8 5.1 2.9 6.9 6.8 6 3.5 -0.2 1.5 2.3 22.4 7.8 7 -0.9 2.8 7.6 8.9 -0.5 9.5 -1 -0.2 10 6.6 17.7 10.1 40.8 15.4 11.9 2.5 16.1 7 1.8 0.1 15 5.7 2.3 9.1 15.9 -0.4 -2.9 9.2 10 23.1 3.5 0 66.2 0.3 1.6 19.6 17.6 19.9 14.6 6.9 2.1 2.5 13.5 16.2 2.3 11.1 2.3 1.3 25 10 6.1 -7.5 -4.3 -2.6 3.8 4.1 -2.5 -0.1 1.8 5 -0.6 0.1 -1.5 -0.6 -0.7 -0.6',
+    B4: '2.4 -0.9 24.9 31.6 3.3 7.3 38.2 3.4 24.2 8.2 25.4 14.4 1.1 10.9 90.3 20.8 5.3 3.4 5.7 5.6 4.8 -0.3 3.7 0.9 26.4 15 5.5 7.1 5.4 5 6.5 0.2 8.6 -2.3 3.6 7.4 10.9 8.5 5.9 15.9 5.8 10.6 4.7 19.3 3.7 0.3 -3.5 12.6 2 2.4 10.4 8.4 2.4 4.8 17.7 12.7 14.6 3.2 0.6 50.3 0.6 1.9 23 7.9 17.9 21.6 20.7 4.7 4.8 10.3 6.3 2.6 11.2 7.6 3.1 25 10 7.6 -2.6 -4.8 1.1 5.3 0.8 2.9 0.4 1.2 2.1 -1.8 2.4 0.8 2.6 -2.7 0.5',
+    C4: '-0.1 -1.4 -9.4 45.4 4.8 1.6 61 36.3 19.9 6.8 39.5 0.7 3.1 32.3 87.6 -3 19.6 3.4 6.9 4.9 4.4 2.5 2.8 1.3 28.5 13.3 4 2.6 7.6 7.9 10 -1.1 5.9 -6 -4.1 10.3 0.8 9.8 5.3 41.4 12.7 2.6 2.1 8.8 -0.3 -2.9 -2.3 24.2 -0.7 1.2 9.4 12.4 3.5 8.6 12.5 17.9 26.6 -3.7 0.4 52.2 0.3 1.2 13.3 8.9 14.9 5.2 21.2 11.5 6 3.7 17.4 9.7 2.2 7.6 -2.2 25 10 -0.7 -6.2 -1.5 -2.5 2.3 2 -0.7 -3.6 1.5 5.8 -1.7 7.7 -1.8 -0.3 0.5 1.8',
+    D3: '1.7 1.8 9.5 33.6 4.7 19.4 34.9 3.9 30.8 8.7 4.3 14.7 4.5 11.4 95.3 11.7 21.5 10.3 3.7 5 0.8 0.8 11 3.8 50.2 4.2 4.2 -4 15.1 5.1 5.8 1.2 -2.6 7.5 1.5 4 3.8 15.5 5.5 14.8 10.7 8.7 -1.9 14.2 2.8 -1.6 1 17.7 -2.3 1.9 10.1 2.4 3.4 4.4 6.6 1 19.5 14.1 1.6 38.4 0.4 0 20.2 15.3 5.5 4.5 16.9 9.4 2.4 5.8 12.6 5.7 0.1 6 -0.3 25 10 2.7 -3.8 -0.5 -0.4 3.1 1.7 -0.5 3.2 6.6 3.8 1 5.4 1.3 0.9 -0.5 -3.1',
+    D4: '1.6 0.2 12.3 35.4 4.2 6.5 30.1 13.4 18 3.7 44.7 5.1 3.4 6.7 114.6 20.8 21.4 8 7.8 1.9 8 0.4 8.1 2.9 27.5 1.7 5.8 2.8 12.6 4.1 6.5 6 -7 2.6 0.4 6.2 10.5 13.7 3.1 27.3 10.9 11.8 2.4 15.4 4.1 1.3 -1.4 14.3 -2.1 0.7 9.3 1.8 2.7 6.1 8.7 14.6 13.3 3.6 1.8 27.8 0.6 1 15 1.3 9.9 15.1 25.1 8.6 7.8 1.8 23.8 7 2.1 8.6 -3.9 25 10 3.4 -6.4 -0.1 -0.4 3.6 2.6 -0.4 -0.4 2.2 1.2 0.9 4.2 2.4 1.1 1.3 -5.3',
+    E3: '4.3 1.1 18.9 38.4 5.4 -3.8 46 3.2 35.9 13.3 9.9 26.5 0.8 21.1 176 25.3 1.3 1.3 13.3 3.8 0.9 2.5 5.7 1.2 72.6 19.8 4.7 1.4 4.6 9.7 6.4 2.6 3.1 0.9 0 0.6 12.4 8.7 2.3 36.2 17 11.4 6.1 13.8 3.1 -1.6 -3.7 10.2 -6.9 2.1 10 8.1 3.8 10.9 11 12.1 16.9 4.9 7.8 44.6 0.7 2.6 3.1 21.9 23.6 23.4 17.1 3.6 2.8 7.1 21.5 1.3 3.3 -1.8 -1.6 25 10 1.3 -4.4 -4.8 -2.4 5.8 7.1 -5 -4.6 0.6 2.5 5.2 4.4 2.9 0.6 -3.9 -3.4',
+    E4: '3.2 0.5 9.5 36.8 3.4 11.4 27 9.1 6.8 0.3 45.5 14 9.4 23.1 31.5 -1.9 1.4 2.9 8 2.5 2.9 0.7 5.9 1.9 54.4 16.1 4.1 0.4 9.2 6.9 -0.3 5 4.5 -1.7 -1.7 3.9 1.3 1.6 1.3 26.6 12.9 8.8 6.4 12.7 -0.7 -3.9 -3.2 14.3 -3.3 2.9 18.6 -0.3 3.2 8.9 9.6 7.8 8.2 30.8 3 64.8 0.6 3.5 10.6 23.6 9 7 24 7.8 1.9 6.7 30.1 0.6 10.4 5.3 -3.9 25 10 -2 -2.3 -0.2 0.5 7.1 0.7 0.1 -0.5 3.9 2.3 -0.3 2.8 0 1.1 -0.1 -2.6'
+  };
+  Object.keys(TUNE).forEach(function (k) { var o = {}, a = TUNE[k].split(' '); Object.keys(W0).forEach(function (q, i) { o[q] = +a[i]; }); TUNE[k] = o; });
   function weights(G) { return G.stage && TUNE[G.stage + (G.solo ? 3 : G.np)] || W0; }
   function lastNum(row) { for (var i = row.cards.length - 1; i >= 0; i--) if (!ED.isPrism(row.cards[i].card)) return row.cards[i].card.n; return null; }
   function byId(S, id) { for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
@@ -49,8 +58,9 @@
   function pickScore(G, m) {
     var S = G.seats[G.cur], HP = function (to) { var w = ED.gemAt(G, to); return HARM[w.id] || 0; };
     if (m.k === 'star') { var c = { id: '?', k: 'n', n: m.v, c: ['purple'] }; return (fieldable(G, c) ? 5 : 0) + (S.hand.some(function (h) { return h.k === 'n' && h.n === m.v; }) ? 1 : 0) + 0.1 * m.v; }
-    if (m.k === 'dk') { var d = G.dk.filter(function (x) { return x.id === m.v; })[0]; return d.k === 's' ? (d.c[0] === 'purple' ? 3 : 2) : d.dk === 'trip' && !G.used.trip && !(G.asks[0].egg) ? 9 : 0; }
-    if (m.k === 'keybonus') return { kprism: 5, kriver: G.bonus.length ? 2 : 9, kheart: G.favors ? 1 : 6, kfree: 3 }[m.v];
+    var ds = needStone(G);
+    if (m.k === 'dk') { var d = G.dk.filter(function (x) { return x.id === m.v; })[0]; return d.k === 's' ? (d.c[0] === 'purple' ? (ds && !purpleSkull(G) ? 12 : 3) : 2) : d.dk === 'trip' && !G.used.trip && !(G.asks[0].egg) ? 9 : 0; }
+    if (m.k === 'keybonus') return { kprism: ds ? 12 : 5, kriver: G.bonus.length ? 2 : 9, kheart: G.favors ? 1 : 6, kfree: 3 }[m.v];
     if (m.k === 'river') return m.v === 'none' ? 0 : m.v === 'rkey' ? 60 : m.v === 'rstar' || m.v === 'rdisc' ? 40 : 25 + HP(m.to) * 2 + (typeof m.to === 'number' ? 10 * starNew(G, m.v, m.to) : 0);
     if (m.k === 'free') return m.wake ? 20 - HARM[m.wake] : -ED.openSpaces(G.rows[m.v]);
     if (m.k === 'clay') return HP(m.v);
@@ -60,8 +70,16 @@
   // F: is the River still clean for a recipe of five equal kinds (5 or 7; green 3 and 8), and does this card fit it?
   function pure(G, id) { return G.usedr && !G.usedr[id] && G.river.every(function (x) { return fits5(x, id); }); }
   function fits5(c, id) { return c.k === 'p' || (c.k === 'n' && (id === 'rkey' ? c.n === 5 || c.n === 7 : c.n === 8 || (c.n === 3 && c.c[0] === 'green'))); }
+  // F8s: three players own only three stones. The Doorkeeper stone (Prism, purple skull, two purple, any) must bring the fourth
+  function needStone(G) { return G.stage === 'F' && G.np === 3 && !G.usedr.rdisc; }
+  function purpleSkull(G) { var f = function (c) { return c.k === 's' && c.c[0] === 'purple'; }; return G.seats[G.cur].hand.some(f) || G.river.some(f); }
+  function stonePlan(G, W, cards) {
+    if (!needStone(G)) return 0; var v = 0, S = G.river.some(function (c) { return c.k === 's' && c.c[0] === 'purple'; }), n = G.river.filter(function (c) { return c.k === 'n' && c.c[0] === 'purple'; }).length, room = 5 - G.river.length;
+    cards.forEach(function (c) { if (!G.kprism) { if (c.k === 's' && c.c[0] === 'purple') v -= W.rd; return; } if (c.k === 's' && c.c[0] === 'purple') { if (!S && room > 2 - Math.min(2, n)) v += W.rd; } else if (c.k === 'n' && c.c[0] === 'purple' && n < 2) v += W.rd2 * (S ? 2 : 1); else if (S && room <= (2 - Math.min(2, n))) v -= W.rd; });
+    return v;
+  }
   function riverPlan(G, W, cards) {
-    var v = 0, L = G.river.length; [['rkey', W.rk, W.rk2, W.rkn], ['rstar', W.rs, W.rs2, W.rsn]].forEach(function (x) { if (!pure(G, x[0])) return; if (cards.every(function (c) { return fits5(c, x[0]); })) v += x[1] + x[2] * L; else v -= x[3] * L; });
+    var v = stonePlan(G, W, cards), L = G.river.length; [['rkey', W.rk, W.rk2, W.rkn], ['rstar', W.rs, W.rs2, W.rsn]].forEach(function (x) { if (!pure(G, x[0])) return; if (cards.every(function (c) { return fits5(c, x[0]); })) v += x[1] + x[2] * L; else v -= x[3] * L; });
     return v;
   }
   // M3: the extra moves of the Solo story, for the hint and for the test games
@@ -92,7 +110,7 @@
     if (m.t === 'cover' && c.k === 'w') return S.hand.some(function (h) { return h.k === 'n' && h.n >= 6 && !fieldable(G, h) && !coverable(G, h); }) ? 9 : -4;   // D12
     if (c && c.k === 's' && m.t === 'field') {   // D5: a skull is a chance for damage, but it blocks its row
       var sr = G.rows[m.row]; v = W.sk - (ED.openSkull(sr) >= 0 ? 0 : W.skop) - (ED.openSpaces(sr) === 1 ? W.skl : 0) + (G.gk && G.gk.hp != null ? W.skd : 0) + (S.hand.some(function (h) { return h !== c && h.k === 'n' && h.c.indexOf(c.c[0]) >= 0; }) ? W.skh : 0) + [W.ro0, W.ro1, W.ro2][m.row];
-      return v + (G.stage === 'F' && G.usedr && !G.usedr.rdisc && c.c[0] === 'purple' ? -4 : 0);
+      return v + (G.stage === 'F' && G.usedr && !G.usedr.rdisc && c.c[0] === 'purple' ? (needStone(G) ? -W.rd : -4) : 0);
     }
     if (m.t === 'field' || m.t === 'cover') {
       var row = G.rows[m.row], P = lastNum(row), fills = ED.wouldFill(row, m.t === 'cover' ? m.idx : null), open = fills ? 1 : Math.max(2, ED.openSpaces(row) + (m.t === 'cover' ? 1 : 0)), rem = open - 1;
@@ -195,7 +213,7 @@
     if (H.gk && H.gk.hp != null) v += 0.7 * (20 - H.gk.hp) / (20 - H.gk.keys[0] || 1);
     if (H.stage === 'F') {   // how far each Key that is still missing has come
       var F = H.keyfrom, n = function (o) { return Object.keys(o).length; };
-      v += 0.05 * n(H.usedr) + (F.gems ? 0 : 0.22 * n(H.used)) + (F.stones ? 0 : 0.18 * n(H.stones)) + (F.stars ? 0 : 0.14 * ED.nStars(H)) + 0.02 * H.rows[2].lap;
+      v += 0.03 * n(H.usedr) + (F.gems ? 0 : 0.22 * n(H.used)) + (F.stones ? 0 : 0.18 * n(H.stones)) + (F.stars ? 0 : 0.2 * ED.nStars(H)) + (H.stars.egg || F.stars ? 0.1 : 0.07 * H.rows[2].lap) + 0.015 * n(H.stones);
     }
     return v;
   }

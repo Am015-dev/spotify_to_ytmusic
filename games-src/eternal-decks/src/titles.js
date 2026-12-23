@@ -70,13 +70,17 @@
     var G = U.G, y = G.story, S = G.seats[U.me], my = H.myTurn() && !G.half && !(G.asks && G.asks.length), M = my ? ED.legalMoves(G) : [], st = M.filter(function (m) { return m.t === 'st' || m.stones; }), act = M.filter(function (m) { return m.t === 'store' || m.t === 'extra'; });
     var btn = function (m) { return '<button class="btn" data-mv="' + M.indexOf(m) + '">' + Y.say(m) + '</button>'; };
     var w = H.win('<h3>' + SEAT[U.me] + '</h3><p><b>Stones: ' + S.st + '.</b> Use one before you play a card. Each works once in a chapter.</p><div class="askl">' + (st.length ? st.map(btn).join('') : '<p>Nothing to use now.</p>') + '</div><p><b>In place of a card:</b> store a number or a Prism, once in a chapter. All cards under a seat show the same number.</p><div class="askl">' + (act.length ? act.map(btn).join('') : '<p>' + (S.put ? 'Stored in this chapter.' : 'Nothing to store now.') + '</p>') + '</div>' +
-      '<p><b>Grow.</b> Growth points: ' + y.pts + '. Every Star brings one.</p>' + growList(y, U.me), 'sheet');
+      '<button class="btn big" data-gopen="1">Grow: ' + y.pts + (y.pts === 1 ? ' point' : ' points') + '</button>', 'sheet low');
     w.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-mv],[data-grow]'); if (!b || b.disabled) return;
+      var b = e.target.closest('[data-mv],[data-gopen]'); if (!b) return;
       if (b.dataset.mv) { H.closeWin(); return U.act(M[+b.dataset.mv]); }
-      var q = b.dataset.grow.split(':'); ED.grow(G.story, +q[0], q[1], G); U.saveGame(); H.sfx('star'); U.render(); Y.seat();
+      Y.growWin();
     });
     return true;
+  };
+  Y.growWin = function () {   // at any time in a chapter
+    var G = U.G, y = G.story, w = H.win('<h3>' + SEAT[U.me] + ' grows</h3><p>Growth points: ' + y.pts + '. Every Star brings one.</p>' + growList(y, U.me), 'sheet low');
+    w.addEventListener('click', function (e) { var b = e.target.closest('[data-grow]'); if (!b || b.disabled) return; var q = b.dataset.grow.split(':'); ED.grow(y, +q[0], q[1], G); U.saveGame(); H.sfx('star'); U.render(); Y.growWin(); });
   };
   function table(y) {
     var q = ED.storyScore(y), z = function (n) { return n == null ? '' : n; };
