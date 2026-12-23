@@ -1,7 +1,8 @@
 # Emberclimb: base box complete, monk, phone table, first choice (23 Dec)
 
 **Law 1, the eye stays: kept on the phone except the median, not kept on the laptop, by the shared measurement.** `scripts/measure-laws.js` (random touches, from the middle of the line): phone 402x724 median 200 px (aim 181), 0 far, longest 340; laptop 2048x1146 median 514 px (aim 350), 2 far (I lift the card at the far left, then press End turn). A player who plays to win (own tool, whole act 1, measured from the edge of the line): phone median 94 px (one hero) and 132 (two), laptop 141 and 174, 0 far in all four games.
-**Law 2, always clear what next: kept.** 0 silent of 70 waits (shared tool), 0 of 797 (own games). A stranger named the right touch in 10 of 10 pictures, unsure in one; that one was repaired afterwards and not shown again.
+Checked with another worker's settings for the same tool (Real rules, the speaker's slip counts as the line), old build against new: laptop 21 far to 3, median 545 to 514; phone 3 far to 3, median 199 to 183; silent moments 5 to 1.
+**Law 2, always clear what next: kept with my settings, one covered line with the other worker's.** 0 silent of 70 waits (shared tool), 0 of 797 (own games). A stranger named the right touch in 10 of 10 pictures, unsure in one; that one was repaired afterwards and not shown again.
 **Law 3, random taps lose: kept.** Random 0 % on Normal, 0 % on Easy (40 games each; own count 160 climbs each: 0 and 0). The game names no best move; the simple computer player stands for "always the hint": 0 % on Normal, 51 % on Easy. Touches without a choice 24 % (under 25).
 **Law 4, nothing missing: kept.** Base box 190 rows: 183 in, 6 ours, 1 not public, 0 part, 0 missing.
 

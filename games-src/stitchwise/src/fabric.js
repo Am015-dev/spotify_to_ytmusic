@@ -45,7 +45,6 @@ var FAB = CLOTH.on ? (function () {
     var e = h('div.clrun', { 'aria-hidden': 'true', style: '--ago:' + -ago + 'ms', html: '<svg width="' + 9 * cs + '" height="' + 9 * cs + '"><path d="' + d + '" pathLength="1"/></svg><i style="offset-path:path(\'' + d + '\');background-image:url(' + K.url('needle:fdf6e4', 14, 44) + ')"></i>' }); setTimeout(function () { e.remove(); }, 560 - ago); return e;
   }
   F.thumb = function (seat) { var c = h('canvas.thumb'); c.width = c.height = 90; var x = c.getContext('2d'); x.fillStyle = '#f2e6cb'; x.fillRect(0, 0, 90, 90); G.board[seat].forEach(function (p, i) { if (p === -1) return; x.fillStyle = p === 99 ? '#8d7f70' : p === 100 ? C.leather : p === 101 ? OLD[(i * 7) % 8] : pcol(p); x.fillRect(i % 9 * 10 + .5, (i / 9 | 0) * 10 + .5, 9, 9); }); return c; };
-  F.cell = function (cs, lap) { return UI.wide && cs > 30 ? cs - (lap ? 3 : 2) : cs; };   // the banner and the binding need a little more room
   // ---------- a patch in a card, a window, a list
   function patchPic(pid, cs, cells) { var b = bbox(cells || PATCHES[pid].cells), s = h('div.clshape', { style: 'width:' + b[0] * cs + 'px;height:' + b[1] * cs + 'px' }); s.appendChild(put(K.patch(cells || PATCHES[pid].cells, cs * D, pid, 0), 0, 0, cs, b[0], b[1])); return s; }
   F.shape = function (s, pid, oc, cells) { s.appendChild(patchPic(pid, oc, cells)); };
@@ -55,11 +54,10 @@ var FAB = CLOTH.on ? (function () {
   };
   // ---------- the shop: three cloths on their labels, the needle before them, the others folded behind
   F.offers = function () {
-    var off = swOffer(G), lap = isLap(), ph = RT.classList.contains('ph');
-    $$('#offers > .offer').forEach(function (e, k) { var pid = off[k], s = $('.shape', e); if (pid == null || !s) return; var b = bbox(PATCHES[pid].cells), W = lap ? (off.length > 3 ? 82 : 132) : ph ? (off.length > 3 ? 66 : 86) : 100, H = lap ? 132 : ph ? 52 : innerHeight < 520 ? 40 : 70; s.innerHTML = ''; s.style.cssText = 'height:' + H + 'px'; s.appendChild(patchPic(pid, Math.min(lap ? 46 : 26, Math.floor(W / b[0]), Math.floor(H / b[1])))); });
+    var off = swOffer(G), a = shopBox(off.length);
+    $$('#offers > .offer').forEach(function (e, k) { var pid = off[k], s = $('.shape', e); if (pid == null || !s) return; var b = bbox(PATCHES[pid].cells), H = a[1]; s.innerHTML = ''; s.style.cssText = 'height:' + H + 'px'; s.appendChild(patchPic(pid, Math.min(a[2], Math.floor(a[0] / b[0]), Math.floor(H / b[1])))); });
   };
-  F.marker = function (n) { if (n) { n.title = 'The needle: only the ' + swOffer(G).length + ' patches after it are for sale'; n.setAttribute('aria-label', n.title); n.innerHTML = ''; n.style.backgroundImage = 'url(' + K.url('needle', 26, 96) + ')'; }
-  };
+  F.marker = function (n) { n.title = 'The needle: only the ' + swOffer(G).length + ' patches after it are for sale'; n.setAttribute('aria-label', n.title); n.innerHTML = ''; n.style.backgroundImage = 'url(' + K.url('needle', 26, 96) + ')'; };
   F.opp = function (e, seat, cs) { var n = $('span', e), q = $('.oppq', e); q.style.backgroundImage = ''; q.style.setProperty('--frame', 'url(' + frame(seat, cs) + ')'); q.style.setProperty('--fb', -(UI.wide ? 15 : 9) + 'px'); if (UI.wide && UI.mode !== 'hot' && innerHeight > 620 && seat === 1) { n.insertBefore(face(1, 92), n.firstChild); e.classList.add('hasface'); } return e; };
   function dollOf(seat) { if (seat === 0) return 'you'; var o = UI.camp && UI.camp.opponent || {}, n = (o.portrait || '').replace(/^portrait-|\.webp$/g, '') || o.cast || nameOf(1).toLowerCase(); return K.DOLL[n] ? n : K.DOLL[nameOf(1).toLowerCase().split(' ').pop()] ? nameOf(1).toLowerCase().split(' ').pop() : 'marden'; }
   function face(seat, s) { return h('img.clface', { src: K.url('doll:' + dollOf(seat), s), width: s, height: s, alt: '' }); }

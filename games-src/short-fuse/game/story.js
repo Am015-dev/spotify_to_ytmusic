@@ -29,7 +29,7 @@ const STORY={
    wrong2:[2,'brix','Say a number','Say 2, a risky guess: nothing proves either is a 2.'],
    wrongres:[2,'quill','Tick, tick',()=>{const t=G.st[2].w[tutIdx(2,3)].tok[0];return 'Both missed: a fuse step burned; Plum\'s token shows '+(t?t.v:1)+'.'}],
    crew2:[2,'brix','Use the clue','Teal used that clue; a check means all four are cut.'],
-   gear:[3,'brix','Gear','Teal used that token; tap Rewind to turn the fuse back once.'],
+   gear:[3,'brix','Gear','Teal used that token; tap Rewind, then Use it: the fuse turns back once.'],
    yellow1:[3,'brix','Yellow wires','Yellow only matches yellow: tap Plum\'s yellow, his last wire.'],
    yellow2:[3,'brix','Say yellow','Tap your yellow to say "yellow".'],
    red:[3,'quill','Never red','Tap your red: never say red or point at one.'],
@@ -41,7 +41,7 @@ const STORY={
 
 STORY.coach={
  // id:[speaker,title,text]. Just-in-time: shown the first time the rule matters, one at a time, never blocking.
- goal:['brix','Prologue',()=>'We win when all '+G.st.reduce((a,s)=>a+s.w.length,0)+' wires are cut. A miss burns one of three fuse steps. A red wire ends it.'],
+ goal:['brix','Prologue',()=>'We win when all '+wires()+' wires are cut. A miss burns one of three fuse steps. A red wire ends it.'],
  mine:['brix','Your wires','The bottom wires are yours, lowest on the left. Teal and Plum hold the rest.'],
  crew:['brix','Your crew','Teal and Plum hold the rest. You only see their backs.'],
  fuse:['brix','The fuse','You have three fuse steps. A miss burns one; red ends it.'],
@@ -56,7 +56,7 @@ STORY.coach={
  crew1:['brix','Crew solo','Plum held every one left of that number. Plum cut them alone.'],
  crew2:['brix','Crew teamwork','Your crew plays by the same rules. They guess from tokens and sort order too.'],
  check:['brix','All four done','All four are cut, so the green check goes up.'],
- gear:['brix','Gear unlocked','Rewind is ready. Tap it to restore one fuse step.'],
+ gear:['brix','Gear unlocked','Rewind is ready. Tap it, then Use it: one fuse step comes back.'],
  probe:['brix','Twin Probe','Your trick, once per job. Point at two wires and say one number. It hits if either matches.'],
  yellow:['brix','Yellow wires','Quill loves yellow. A yellow only matches a yellow. You must hold one to say it.'],
  rmiss:['quill','Even they slip','Ha! Your crew burned a fuse step. Check the token it left.'],

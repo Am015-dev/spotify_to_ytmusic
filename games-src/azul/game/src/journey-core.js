@@ -5,6 +5,8 @@ const OLD_PRICE={steady:300,eye:400,purse:350,patience:450,distract:500,steady2:
 const COLOURS=['blue','yellow','red','black','snow'];
 const DECIDE=['rounds','endrows','endcol'];
 const GRAY_TEXT='The wall is unmarked. You choose the place, but no colour twice in a row or column.';
+const GLASS_TEXT={x2:'Glass doubling: tiles on the ×2 spaces score double.',bonus:'Glass bonus: printed spaces take only their own colour.'};
+const KILN_TEXT={odd:'Odd kilns: one kiln keeps its tiles, one shares them.',gold:'Gold kilns: the kilns hold special kinds.',mix:'Mixed kiln: one kiln gives one tile of each colour.',big:'Big kiln: six tiles, and it opens last.'};
 const PRISM_TEXT='Prism tiles join the sack. A prism fits any rack.';
 const LOOK_KINDS=['tile','board','table'];
 let D=null,ITEM=null;
@@ -112,17 +114,25 @@ function take(rnd,arr,k){const pool=arr.slice();const out=[];while(out.length<k&
 function pickRules(rnd,stops){const k=rnd(2)===1?2:1;
   for(let t=0;t<40;t++){const got=take(rnd,stops,k);if(got.length===k&&okSet(got))return got}
   return [stops[pick(rnd,stops.length)]]}
-function surprise(rnd){const d=need();
+// mine (optional): the player's extras. Then prism and kilns come from it, and the wall is drawn from painted, unmarked, glass x2, glass bonus
+function surprise(rnd,mine){const d=need();
   const r=rnd(6);const np=r<3?2:r<5?3:4;
   const cands=Object.keys(d.cast).filter(k=>k!=='guide');
   const rivals=take(rnd,cands,np-1);
   const ruleStops=d.stops.filter(s=>isObj(s.rule));
   const chosen=pickRules(rnd,ruleStops);
-  const gray=rnd(3)===0,prism=rnd(4)===0;
   const rule=Object.assign({},...chosen.map(s=>JSON.parse(JSON.stringify(s.rule))));
   const text=chosen.map(s=>s.neu).filter(Boolean);
-  if(gray)text.push(GRAY_TEXT);if(prism)text.push(PRISM_TEXT);
-  return {np,rivals,rule,ex:{gray,prism},text}}
+  if(!mine){const gray=rnd(3)===0,prism=rnd(4)===0;
+    if(gray)text.push(GRAY_TEXT);if(prism)text.push(PRISM_TEXT);
+    return {np,rivals,rule,ex:{gray,prism},text}}
+  const w=['painted','unmarked','x2','bonus'][rnd(4)];
+  const ex={gray:w==='unmarked'||w==='x2'||w==='bonus',prism:!!mine.prism};
+  if(w==='x2'||w==='bonus')ex.glass=w;
+  if(mine.kilns&&KILN_TEXT[mine.kilns])ex.kilns=mine.kilns;
+  if(w==='unmarked')text.push(GRAY_TEXT);if(w==='x2'||w==='bonus')text.push(GLASS_TEXT[w]);
+  if(ex.prism)text.push(PRISM_TEXT);if(ex.kilns)text.push(KILN_TEXT[ex.kilns]);
+  return {np,rivals,rule,ex,text}}
 // ---- records
 function record(st,g){const R=st.rec;const first=Object.keys(R.riv).length===0;const won=!!g.won;const out=[];
   if(!first){

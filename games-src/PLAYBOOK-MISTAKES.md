@@ -16,6 +16,8 @@ Above every look, story and expansion. Each has a number, is measured on the fin
 | **3. Random taps lose** | Points come from a plan over several turns; the game never plays the choice for me and never prints the best move (3.12, 3.13); no rows of touches with only one possibility | random legal play wins under 10 % on Normal and under 20 % on Easy, always the hint under 60 %, touches without a choice under 25 % | 40 games each, in the browser build's own engine; games played together: lost = not won |
 | **4. Nothing missing** | Every component, card and rule of the box counted against public sources (3.5, BRIEF-COMPLETE.md). An expansion is offered to the player only when all its rows are closed | 0 rows "missing" or "part" in the base box, and in every box that is offered; "not public" and "ours" say why | `coverage.json`, checked by scripts/coverage.py |
 
+Laws 1 to 3 are measured by one tool, about 6 minutes a game: `node scripts/measure-laws.js <slug>` (map per game in scripts/laws-map.json; faults in REVIEWS/laws/<slug>.md; ten pictures
+for the stranger in REVIEWS/laws/<slug>/). It leaves `right` out: a stranger fills it in. What it cannot see stands at the top of the tool.
 `laws.json`: `{"slug":"...","commit":"...","eye":{"laptop":{"touches":0,"median":0,"far":0},"phone":{...}},"next":{"pictures":10,"right":0,"waits":0,"silent":0,"who":"..."},"random":{"games":40,"normal":0,"easy":0,"hint":0,"empty":0}}`.
 Only measured numbers, never estimates; measure again after every change of table, turn or rules. In coverage.json a box that the player can switch on has `"offered":true`.
 If he orders a game out although a law is red: tell him which law and the number first, then his words and the time go into `"owner_yes"`.

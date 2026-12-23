@@ -94,7 +94,7 @@
    {"rule": "Finds, items, skills and treasures can be used at almost any time, also to meet a sudden demand", "state": "in", "test": "logic-test.js PB60, P15, R4, R5", "source": "BOOK"},
    {"rule": "Jobs of one kind are done in the order we like", "state": "in", "test": "logic-test.js PB61", "source": "BOOK"},
    {"rule": "Saving 1 wood (carpenter) when planning or when the job is resolved", "state": "in", "test": "logic-test.js P5, PB62", "source": "BOOK"}]},
- {"id": "x1", "name": "The Survey Ship", "year": 2013, "switch": "off by default",
+ {"id": "x1", "name": "The Survey Ship", "year": 2013, "switch": "on by default (mornings, Missionary); crew helpers off, they make it easier; campaign not finished, not offered",
   "items":[
    {"what": "Morning cards for every island", "published": 14, "ours": 14, "state": "in", "source": "PHOTO"},
    {"what": "Mystery tokens", "published": 6, "ours": 6, "state": "in", "source": "BOOK"},
@@ -146,7 +146,7 @@
    {"rule": "Scenario 5: the finds of the campaign", "change": "Lose their worth and must be healed, restored or fed again by the Naturalist", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK", "note": "not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows"},
    {"rule": "Campaign only in a row", "change": "Each scenario alone, with a table of set-up values for easy, normal and hard", "kind": "adds", "state": "missing", "test": "", "source": "BOOK", "note": "not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows"},
    {"rule": "Together with the Driftwood Box", "change": "The trait of the Moaner cannot be used in this campaign", "kind": "combination", "state": "missing", "test": "", "source": "PHOTO", "note": "not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows"}]},
- {"id": "x2", "name": "The Whispering Dark", "year": 2019, "switch": "off by default",
+ {"id": "x2", "name": "The Whispering Dark", "year": 2019, "switch": "not finished yet, not offered",
   "items":[
    {"what": "Castaways as cards, with a helper side", "published": 9, "ours": 0, "state": "missing", "source": "BOOK"},
    {"what": "Surprise cards", "published": 60, "ours": 0, "state": "missing", "source": "BOOK"},
@@ -189,7 +189,7 @@
    {"rule": "One scenario is one game", "change": "Five scenarios; life, sanity, things and levels are carried over; a new event pile each time", "kind": "adds", "state": "missing", "test": "", "source": "BOOK"},
    {"rule": "The morning pile", "change": "Horror mode: half of the days (rounded up) from the book cards and half from the others, all new cards", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK"},
    {"rule": "The surprise cards of the base box", "change": "Not used in campaign and horror mode", "kind": "removes", "state": "missing", "test": "", "source": "BOOK"}]},
- {"id": "x3", "name": "The Driftwood Box", "year": 2020, "switch": "off by default",
+ {"id": "x3", "name": "The Driftwood Box", "year": 2020, "switch": "on by default; the one crew member and the hunting dog off, they make it easier",
   "items":[
    {"what": "More finds (two sets)", "published": 13, "ours": 13, "state": "in", "source": "PHOTO"},
    {"what": "More animals", "published": 7, "ours": 7, "state": "in", "source": "PHOTO"},
@@ -246,7 +246,7 @@
    {"rule": "Scenario: The Clock and the Crocodile", "change": "6 days, no skills, a gather job gives 2, luring, spears, the spell, one random totem each", "kind": "adds", "state": "in", "test": "logic-test.js X3-203 to 214", "source": "PHOTO"},
    {"rule": "Scenario: The Old Captain’s Chart", "change": "Digging, 32 cards of finds, 8 letters over several games, animals attack instead of being hunted, gold to leave", "kind": "adds", "state": "in", "test": "logic-test.js X3-220 to 232", "source": "PHOTO"},
    {"rule": "Scenario: The Missing Surgeon", "change": "Five old camps, a story of 30 pages and 16 endings, rain hurts people, ideas must be thought up", "kind": "adds", "state": "in", "test": "logic-test.js X3-240 to 278", "source": "PHOTO"}]},
- {"id": "x4", "name": "The Thick Logbook", "year": 2024, "switch": "off by default",
+ {"id": "x4", "name": "The Thick Logbook", "year": 2024, "switch": "not public, not offered",
   "items":[
    {"what": "Stories of the book", "published": 0, "ours": 0, "state": "not public", "source": "LIST", "note": "a book of scenarios sold on its own; no public rule text or card list found, only shop texts; not taken from scans"}],
   "rules":[

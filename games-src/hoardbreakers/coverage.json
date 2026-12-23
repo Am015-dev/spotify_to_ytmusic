@@ -627,18 +627,17 @@
     {
      "what": "Treasures of the adventures",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "part",
      "source": "LIST",
-     "note": "Comes with the stops that need it"
+     "note": "In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public"
     },
     {
      "what": "Villains",
      "published": 8,
-     "ours": 2,
-     "state": "part",
-     "source": "LIST",
-     "note": "In: the Host, Doctor Thimble. Missing: Kasper, Aunt Mirre, the Forester, Patch, Old Mould, Rattlewing"
+     "ours": 8,
+     "state": "in",
+     "source": "LIST"
     },
     {
      "what": "Heroes, two levels each",
@@ -673,10 +672,9 @@
     {
      "what": "Adventures of the box",
      "published": 13,
-     "ours": 4,
-     "state": "part",
-     "source": "BOOK",
-     "note": "In: 1 to 4"
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Extra adventures, published on the web and in a contest",
@@ -714,6 +712,27 @@
      "source": "BOOK"
     },
     {
+     "what": "The boy",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "The jar with the heart",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Cold breath marker",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
      "what": "The lamp",
      "published": 1,
      "ours": 1,
@@ -723,42 +742,55 @@
     {
      "what": "Coffin tokens",
      "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "How many coffins are his",
+     "published": 1,
      "ours": 0,
-     "state": "missing",
+     "state": "not public",
      "source": "BOOK",
-     "note": "Comes with the stops that need it"
+     "note": "Searched book, index, photos. Ours: 3 of 10"
     },
     {
      "what": "Time tokens",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "Comes with the stops that need it"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Monster number tokens",
      "published": 40,
-     "ours": 0,
-     "state": "missing",
+     "ours": 40,
+     "state": "in",
      "source": "BOOK",
-     "note": "Comes with the stops that need it"
+     "note": "20 in stop 8, 20 in stop 9"
     },
     {
      "what": "Item tokens",
      "published": 17,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "part",
      "source": "BOOK",
-     "note": "Comes with the stops that need it"
+     "note": "The six of stop 12 and the six of stop 11; the others belong to the extra adventures"
     },
     {
      "what": "Reaction tokens",
      "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "How many reactions are calm",
+     "published": 1,
      "ours": 0,
-     "state": "missing",
+     "state": "not public",
      "source": "BOOK",
-     "note": "Comes with the stops that need it"
+     "note": "At least three are needed. Ours: 3 of 6"
     }
    ],
    "rules": [
@@ -915,83 +947,243 @@
      "source": "BOOK"
     },
     {
-     "rule": "Stop 4: no clock",
-     "change": "After the seventh white arrow an encounter every turn",
-     "kind": "adds",
+     "rule": "Stop 4: all heroes leave",
+     "change": "Any number of heroes who carry 12 between them is enough",
+     "kind": "replaces",
      "state": "in",
      "test": "dusk-test.js: Robbing the Host",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 5: the usual goal",
-     "change": "The boy follows, turns, and must reach the fountain five times",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "rule": "Stop 5: monsters see everybody on the board",
+     "change": "The boy: monsters and encounters pass him by, nobody can strike him",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: Kasper stands by the stairs",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 6: the usual goal",
-     "change": "A blow beside the heart costs the bone dragon 10",
+     "rule": "Stop 5: figures stay where they are",
+     "change": "He follows the hero who stood next to him when the turn began",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "dusk-test.js: Kasper follows only",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 7: the usual goal",
-     "change": "One hero after the other, three villains, no surges",
+     "rule": "Stop 5: a villain is on the board or not",
+     "change": "Alone or with a monster on his tile he turns and acts at once; with a hero and no monster there he turns back",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "dusk-test.js: Kasper turns",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 8: the usual goal",
-     "change": "Five by five field with number tokens",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "rule": "Stop 5: beat the villain",
+     "change": "Beat him and you have lost; five moves ended with him at the fountain win; every move brings a monster within 2 tiles",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: The fountain",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 9: the usual goal",
-     "change": "Tiles laid before the start, monsters walk to the village, 5 lives",
+     "rule": "Stop 6: hit points go one by one",
+     "change": "The jar broken from next to it costs the villain 10; the laboratory lies 4 or more tiles away",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "dusk-test.js: A Heart in a Jar",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 10: the usual goal",
-     "change": "The way out is shut; the beaten dead buy nothing off",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "rule": "A blow happens every time its line fits",
+     "change": "Cold breath only once",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: Rattlewing",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 11: the usual goal",
-     "change": "Calm the sewn man three times with hidden things",
+     "rule": "Heroes are pushed away from the figure",
+     "change": "Kasper sends them deeper, away from the way in; the bone dragon along the arrow",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "dusk-test.js: Kasper, turned; Rattlewing",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 12: the usual goal",
-     "change": "A guard by lot, then the Host; useful things at black arrows",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "rule": "Stop 10: experience of all monsters buys encounters off",
+     "change": "Not that of undead; it still counts for level 2",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: The Way Out Is Shut",
      "source": "BOOK"
     },
     {
-     "rule": "Stop 13: the usual goal",
-     "change": "Ten coffins, the Host heals beside whole ones",
+     "rule": "Stop 10: a shuffled encounter deck",
+     "change": "Ten named cards go into the top twenty",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: The Way Out Is Shut",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 10: one special tile",
+     "change": "Two: the nook as tile 6 to 10, the stair as 11 to 14; all leave by the stair",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "dusk-test.js: The Way Out Is Shut",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes are pushed away from the figure",
+     "change": "Aunt Mirre: to a corner crypt by lot, without one a neighbour tile; the Forester 2 tiles; Patch deeper",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Aunt Mirre; The Forester; Patch",
+     "source": "LIST"
+    },
+    {
+     "rule": "A figure never heals by itself",
+     "change": "The Forester heals 1 every time he acts, until the silver knife strikes at him",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: The Forester",
+     "source": "LIST"
+    },
+    {
+     "rule": "Stop 12: one villain",
+     "change": "Two: a guard drawn from five in the circle (tile 5 to 8), then the Host by the stair (9 to 12); his crypt stays out",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: First night: circle",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 12: treasures come from beaten monsters",
+     "change": "Each new black arrow also brings one of six things; who ends a move next to it has it",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: First night: a black arrow",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A treasure works at once and is gone",
+     "change": "Knife, stake, shackles leave a mark on the figure that stays",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: things against the Host",
+     "source": "LIST"
+    },
+    {
+     "rule": "Stop 13: a new tile brings a monster",
+     "change": "A hidden coffin as well: end a move next to it to look, then a blow breaks it",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Last night",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 13: hit points do not come back",
+     "change": "2 at the start of every villain phase on a tile with a whole coffin; all of them when his crypt is found",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: Last night",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 13: beat the villain",
+     "change": "And no coffin left on the table",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Last night",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 7: surges bring a hero back",
+     "change": "No surges: who falls is followed by the next hero at the stairs, until the fifth has fallen",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: One after the other: a lair",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 7: one goal tile",
+     "change": "Four corner crypts and two open tiles lie ready; three of six lairs, one among each eight tiles, each with its own villain; three beaten win",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: one after the other: four corner crypts",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 8: all start by the stairs",
+     "change": "No start tile: heroes in the corner crypts of a field of five by five tiles, the circle in the middle, 20 skull tiles; no tile outside the field",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: the choir: heroes in the corners",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 8: a new tile brings a monster",
+     "change": "A token says none, one, two or the hag; when she is there she only comes over; beaten too early she comes back",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: the choir: a new tile",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 8: beat the villain",
+     "change": "And begin and end five moves on the circle; no way left to it is lost; cards about the start tile are drawn again",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: the choir: begin and end; the choir: no way left",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 9: tiles are found one by one",
+     "change": "15 tiles lie open, ten hidden groups on them, none by the way in; every turn brings an encounter",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: the village: 15 open tiles",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 9: a monster steps out where a tile is laid",
+     "change": "A group turns over when a hero comes within 1 tile; a new one is laid; one group creeps along its arrow every turn",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: the village: a group; the village: groups creep",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 9: a monster with nobody to strike comes closer",
+     "change": "It goes along the arrow; by the stairs it is gone, and the fifth gone loses; 20 beaten win",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: the village: groups creep",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 11: a beaten monster leaves a treasure",
+     "change": "Or one of six things, if I like",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: the friend: a thing instead",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 11: beat the villain",
+     "change": "Or show him three things he likes, instead of blows on his tile; a wrong one costs all there 1; 5 experience tells before",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: the friend: shown on his tile",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 4: no clock",
+     "change": "After the seventh white arrow an encounter every turn",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Robbing the Host",
      "source": "BOOK"
     },
     {

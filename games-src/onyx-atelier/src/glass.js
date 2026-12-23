@@ -1,4 +1,4 @@
-// The Glassworks (first expansion with rules, a switch on the title, off by default): 4 glass tokens, 17 workshop cards, 8 patrons. Rules in engine.js. (FLAG: oa_glass)
+// The Glassworks (first expansion with rules, a switch on the title, on by default): 4 glass tokens, 17 workshop cards, 8 patrons. Rules in engine.js. (FLAG: oa_extras)
 var OG = {
   GLASS: 4,
   // k = what it does, a = its colour, c = cost (v glass, o gold), when = when it works, t = in words. Each works once a turn.

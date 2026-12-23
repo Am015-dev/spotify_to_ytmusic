@@ -1,4 +1,4 @@
-// ui4: tutorial (GXT), story (GXC), help bulb (GXH), music slots (GXMUS), boot
+// ui4: tutorial (GXT), story (journey-story.js), help bulb (GXH), music slots (GXMUS), boot
 var TUT_GAME = 'stitchwise', TUT_RING = [0, 30, 8, 17, 7, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32], TUT_RULES = 10;
 function tutOn() { return typeof GXT !== 'undefined' && GXT.active() && UI.tutorial; }
 function tutAct(x) { if (!tutOn()) return true; var ev = x.what === 'drop' || x.what === 'rot' || x.what === 'flip'; return GXT.act(Object.assign({ type: ev ? 'event' : 'tap' }, x)); }
@@ -17,7 +17,7 @@ function coachSay(key, vars, now) {
 function coachNext() { var C = UI.coach; if (!C || !C.q.length) return; var n = C.q.shift(); C.seen[n.k] = 1; C.line = n.t; C.ch = n.ch; C.fresh = 2; C.shown.push(n.k); GXCOACH.explained.push(n.k); coachRender(); }
 function coachRender() { try { if (UI.coach && UI.coach.line) { clearTimeout(toast.t); $('#toast').classList.remove('on'); } } catch (e) { } /* W470: one message at a time */
   var el = $('#guide'); if (!el) return; var C = UI.coach, txt = C && C.line ? C.line : '';
-  var sk = $('#skipmap'); if (UI.coach && UI.prologue && G && !G.over) { if (!sk) { sk = h('button#skipmap.btn.alt.sm', { type: 'button', 'data-a': 'skipmap' }, 'Skip to map'); var db = $('#dockbody'); if (db) db.appendChild(sk); } } else if (sk) sk.remove();
+  var sk = $('#skipmap'); if (UI.coach && UI.prologue && G && !G.over) { if (!sk) { sk = h('button#skipmap.btn.alt.sm', { type: 'button', 'data-a': 'skipmap' }, 'Skip to map'); $('#foot').appendChild(sk); } } else if (sk) sk.remove();
   el.hidden = !txt || !G || G.over; if (el.hidden) { el.dataset.k = ''; return; } var key = txt + '|' + (C ? C.ch : ''); if (el.dataset.k === key) return; el.dataset.k = key; el.innerHTML = '';
   var cast = ((window.CAMPAIGN || {}).cast || {}).wren || {}, chn = C ? (coachData().chapters || {})[C.ch] : '';
   el.appendChild(h('span.gface', { style: 'background:' + (C ? cast.color || '#3b7a8c' : '#a8432f'), 'aria-hidden': 'true' }, C ? (cast.emoji || '\u{1F9F5}') : '\u{1F380}')); var pim = C && artHas('portrait-wren') ? artImg('portrait-wren') : null; if (pim) { var gf = el.lastChild; gf.textContent = ''; pim.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover'; gf.appendChild(pim); }
@@ -90,7 +90,6 @@ document.addEventListener('click', function (e) { // mark the chosen menu sectio
 function boot() {
   try { GX.init({ key: 'sw' }); } catch (e) { console.error(e); }
   try { var gs = GX.show; GX.show = function () { try { GXH.hide(); } catch (e) { } return gs.apply(GX, arguments); }; } catch (e) { }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.querySelector('.gx-app.gx-dock-min') && G && UI.started) { try { GX.showDock(); } catch (x) { } } });
   try { var gr = GXT.running, gs2 = GXT.state; GXT.running = function () { return gr.apply(GXT, arguments) || !!(UI.coach && G && !G.over); }; GXT.state = function () { return gr.apply(GXT, arguments) ? gs2.apply(GXT, arguments) : null; }; } catch (e) { } // W470: the coached Learn game counts as a running tutorial for test drivers
   buildMenu(); buildPatchList(); bindQuilt(); hlpInit(); musInit(); try { if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) GX.offline({ sw: '../sw.js', scope: '../' }); } catch (e) { }
   try { GNS.achievements('stitchwise', [{ id: 'win', name: 'First ribbon', how: 'Win a game.', test: function (r) { return r.won; } }, { id: 'tidy', name: 'Not a gap', how: 'Finish a game with at most 3 empty squares.', test: function (r, st, raw) { return r.won && raw && raw.scores && raw.scores[0] > 20; } }]); } catch (e) { }
@@ -104,15 +103,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 // ui5 (W491): the full ring of patches as a scrollable strip, the rival's quilt a tap away, and a guided first game
 // that teaches every rule in order (one short line + one highlighted thing to tap per step), then hands over a real game.
 
-// ---------- the ring: spool (neutral token), the 3 on sale lifted, then every other patch clockwise
-function ringStrip() {
-  var box = $('#offers'); if (!box || !G || G.over || G.pend || box.style.display === 'none' || box.classList.contains('placing')) return;
-  var L = G.ring.length; box.classList.add('ring');
-  box.insertBefore(h('span.ntok', { title: 'The spool: only the ' + swOffer(G).length + ' patches after it are for sale', 'aria-label': 'Spool. The ' + swOffer(G).length + ' patches after it are for sale' }, h('i')), box.firstChild); if (FAB) FAB.marker(box.firstChild);
-  var n3 = swOffer(G).length; if (L <= n3) return; /* W767: one 'Up next' chip instead of a scrolling strip of every patch; the full ring lives in the All patches window */
-  var nx = h('button.upchip', { type: 'button', 'data-a': 'upnext', 'aria-label': 'Up next: ' + (L - n3) + ' more patches. Open all patches' }, h('span.upl', 'Next'));
-  for (var k = n3; k < Math.min(L, document.documentElement.classList.contains('lap') ? 9 : 5); k++) { var pid = G.ring[(G.start + k) % L], bb = bbox(PATCHES[pid].cells); nx.appendChild(patchShape(pid, '', Math.max(5, Math.min(9, Math.floor(40 / bb[0]), Math.floor(30 / bb[1]))))); }
-  nx.appendChild(h('span.upn', '+' + (L - n3))); box.appendChild(nx);
+function nextStrip() { // what comes after the patches for sale, in order: a quiet strip under my quilt (held sideways: at the track). The whole ring lives in the All patches window
+  var old = $('.upchip'); if (old) old.remove(); if (!G || G.over) return; var n3 = swOffer(G).length, L = G.ring.length; if (L <= n3) return;
+  var nx = h('button.upchip' + (UI.duo ? '.roomy' : ''), { type: 'button', 'data-a': 'upnext', 'aria-label': 'Up next: ' + (L - n3) + ' more patches. Open all patches' }, h('span.upl', 'Next'));
+  for (var k = n3; k < Math.min(L, n3 + (isLap() ? 6 : 4)); k++) { var pid = G.ring[(G.start + k) % L], bb = bbox(PATCHES[pid].cells); nx.appendChild(patchShape(pid, '', Math.max(5, UI.duo ? Math.min(14, Math.floor(56 / bb[0]), Math.floor(48 / bb[1])) : Math.min(9, Math.floor(40 / bb[0]), Math.floor(30 / bb[1]))))); }
+  nx.appendChild(h('span.upn', '+' + (L - n3))); $(UI.low ? '#side' : '#foot').appendChild(nx);
 }
 document.addEventListener('click', function (e) {
   if (e.target.closest && e.target.closest('header [data-gx="patchd"]')) buildPatchList();   // W767: the window shows the current sale order
@@ -185,9 +180,8 @@ function t2Tick() {
   t2Show();
 }
 function t2Show() {
-  var st = t2Step(); if (!st || $('#tutfin')) return; var db = $('#dockbody'); if (!db) return; var b = $('#tutb');
-  if (!b) { b = h('div#tutb', { role: 'status', 'aria-live': 'polite' }); } var bar = $('.gx-bar'), mb = bar && $('[data-gx=setd]', bar), ph = !UI.wide && innerWidth <= 600 && innerHeight > innerWidth; document.documentElement.classList.add('swtut'); /* R16: on a phone the coach line rides in the top bar (Menu stays), so the tutorial quilt is as big as the real game's */
-  if (ph && mb) { if (b.nextSibling !== mb) { bar.insertBefore(b, mb); requestAnimationFrame(function () { if (T2 && G) render(); }); } } else if (b.parentNode !== db || db.firstChild !== b) db.insertBefore(b, db.firstChild);
+  var st = t2Step(); if (!st || $('#tutfin')) return; var b = $('#tutb') || h('div#tutb', { role: 'status', 'aria-live': 'polite' }), sy = $('#say'); document.documentElement.classList.add('swtut');
+  if (b.parentNode !== sy) sy.appendChild(b);   // the lesson speaks where the game's own line stands
   var n = T2.seen.length, key = st.id + ':' + T2.pressed;
   if (b.dataset.key !== key) { b.dataset.key = key; b.dataset.rule = st.rule; b.dataset.step = st.id; b.innerHTML = '';
     b.appendChild(h('span.t2n', Math.min(n, TUT_RULES) + '/' + TUT_RULES)); b.appendChild(h('span.t2t', st.say));

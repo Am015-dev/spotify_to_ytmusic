@@ -5,9 +5,9 @@ const [WHAT = 'facts', SIZE = 'phone', SEED = '5', GLASS = '', OUT = ''] = proce
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else if (WHAT === 'facts') console.log('ok', m); };
 (async () => {
   const b = await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }), ph = SIZE === 'phone';
-  const ctx = await b.newContext({ viewport: ph ? { width: 402, height: 724 } : { width: 2048, height: 1146 }, hasTouch: ph, isMobile: ph }), p = await ctx.newPage(), errs = [];
+  const ctx = await b.newContext({ viewport: ph ? { width: 402, height: 724 } : { width: 2048, height: 1085 }, hasTouch: ph, isMobile: ph }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message)); const url = 'file://' + path.join(__dirname, '..', 'onyx-atelier.html');
-  await p.goto(url); await p.evaluate(g => { localStorage.clear(); localStorage.setItem('oa_seen', '1'); if (g) localStorage.setItem('oa_glass', '1'); }, GLASS === 'glass'); await p.reload(); await p.evaluate(() => { window.AIDELAY = 0; });
+  await p.goto(url); await p.evaluate(g => { localStorage.clear(); localStorage.setItem('oa_seen', '1'); if (!g) localStorage.setItem('oa_extras', '0'); }, GLASS === 'glass'); await p.reload(); await p.evaluate(() => { window.AIDELAY = 0; });
   const tap = async s => { const l = p.locator(s).first(); if (ph) await l.tap({ timeout: 4000 }); else await l.click({ timeout: 4000 }); };
   const shot = async n => { if (OUT) await p.screenshot({ path: OUT + '/' + n + '.png' }); };
   if (WHAT === 'facts') {
@@ -20,7 +20,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } e
     ok(r.r === '2' && r.p === '1' && r.tot === '3/10', "the rival's tokens are on show"); ok(r.resb === '2/3' && r.count && !r.leak, 'kept jewels are secret: only their number is shown');
     ok(r.rubyJewels === 2 && r.rubyPts === '1' && r.blue === '+2', 'bought jewels lie under their colour with points and bonus'); ok(/\/10/.test(r.crowns), 'crowns are always visible');
   } else {
-    if (WHAT === 'two') { await tap('[data-lv=two]'); await tap('#title [data-t=play]'); } else { await tap('[data-lv=normal]'); await p.evaluate(s => { OA_TEST.newGame('normal', +s, 0, localStorage.getItem('oa_glass') === '1'); }, SEED); }
+    if (WHAT === 'two') { await tap('[data-lv=two]'); await tap('#title [data-t=play]'); } else { await tap('[data-lv=normal]'); await p.evaluate(s => { OA_TEST.newGame('normal', +s, 0, localStorage.getItem('oa_extras') !== '0'); }, SEED); }
     const seen = {}; let turns = 0, passes = 0, moves = 0, stuck = 0;
     for (; moves < 900;) {
       const st = await p.evaluate(() => { const U = OA_TEST.U, G = U.G; return { over: G.over, pass: !!document.querySelector('#pass'), me: G.turn === 0 && !U.busy, h: G.pend && G.pend.h, who: G.who, n: G.n }; });
@@ -36,7 +36,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } e
     }
     await p.waitForTimeout(1300); await shot('end'); const fin = await p.evaluate(() => ({ over: OA_TEST.U.G.over, h2: (document.querySelector('.modal h2') || {}).textContent, n: OA_TEST.U.G.n, shop: OA_TEST.U.G.pl.map(P => (P.shop || []).length) }));
     ok(fin.over && /win/.test(fin.h2 || ''), 'the game ends with a result'); console.log(JSON.stringify({ WHAT, SIZE, SEED, GLASS, taps: moves, passes, fin, kinds: Object.keys(seen) }));
-    async function play(m) {
+    async function play(m, st) {
       if (m.t === 'take') { await p.evaluate(() => { OA_TEST.U.sel = []; OA_TEST.U.mode = null; OA_TEST.render(); }); for (const c of m.cells) await tap(`#board [data-cell="${c}"]`); return tap('#takebtn'); }
       if (m.t === 'reserve') { await tap(`#board [data-cell="${m.gold}"]`); return tap(m.deck ? `#pyr [data-deck="${m.l}"]` : `#pyr .card[data-l="${m.l}"][data-i="${m.i}"]`); }
       if (m.t === 'keep') return tap(m.deck ? `#pyr [data-deck="${m.l}"]` : `#pyr .card[data-l="${m.l}"][data-i="${m.i}"]`);
@@ -46,7 +46,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } e
       if (m.t === 'wild' || m.t === 'disc') return tap(`#me .col[data-c="${m.c}"]`); if (m.t === 'steal') return tap(`#rival .col[data-c="${m.c}"]`);
       if (m.t === 'tok' || m.t === 'fav2' || m.t === 'many') return tap(`#board [data-cell="${m.cell}"]`); if (m.t === 'royal') return tap(`[data-pick="${m.id}"]`);
       if (m.t === 'fav') { await tap('[data-fav]'); return tap(`#board [data-cell="${m.cell}"]`); } if (m.t === 'refill') return tap('#refillbtn');
-      if (m.t === 'bag') return tap('#takebtn'); if (m.t === 'done') return tap(await p.locator('.modal [data-done]').count() ? '.modal [data-done]' : '#clearbtn');
+      if (m.t === 'bag') return tap('#takebtn'); if (m.t === 'done') return tap(st.h === 'end' ? '[data-done]' : '#clearbtn');
       if (m.t === 'end') { await tap(`[data-end="${m.id}"]`); if (m.roy !== undefined) await tap(`[data-royal="${m.roy}"]`); if (m.l !== undefined) await tap(`[data-peek="${m.l}"]`); return; }
       if (m.t === 'peek') return tap(`[data-top="${m.k}"]`); throw new Error('no tap for ' + m.t);
     }

@@ -104,24 +104,29 @@
 | Treasures: things | 20 | 20 | in | LIST |
 | Treasures: luck, works at once | 20 | 20 | in | LIST |
 | Treasures: blessings | 5 | 5 | in | LIST |
-| Treasures of the adventures | 10 | 0 | missing: Comes with the stops that need it | LIST |
-| Villains | 8 | 2 | part: In: the Host, Doctor Thimble. Missing: Kasper, Aunt Mirre, the Forester, Patch, Old Mould, Rattlewing | LIST |
+| Treasures of the adventures | 10 | 6 | part: In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public | LIST |
+| Villains | 8 | 8 | in | LIST |
 | Heroes, two levels each | 5 | 0 | missing: The five heroes of the first box play here until then | LIST |
 | Power cards, ten a hero | 50 | 0 | missing | LIST |
 | Tiles of the stack | 40 | 40 | in | BOOK |
 | Walls and arrow of each tile | 40 | 0 | not public: Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows | BOOK |
-| Adventures of the box | 13 | 4 | part: In: 1 to 4 | BOOK |
+| Adventures of the box | 13 | 13 | in | BOOK |
 | Extra adventures, published on the web and in a contest | 6 | 0 | missing | BOOK |
 | Adventures for this box and the first together | 3 | 0 | missing | BOOK |
 | Promo villain cards | 2 | 0 | missing | LIST |
 | Sun token | 1 | 1 | in | BOOK |
 | The machine | 1 | 1 | in | BOOK |
+| The boy | 1 | 1 | in | BOOK |
+| The jar with the heart | 1 | 1 | in | BOOK |
+| Cold breath marker | 1 | 1 | in | BOOK |
 | The lamp | 1 | 1 | in | BOOK |
-| Coffin tokens | 10 | 0 | missing: Comes with the stops that need it | BOOK |
-| Time tokens | 5 | 0 | missing: Comes with the stops that need it | BOOK |
-| Monster number tokens | 40 | 0 | missing: Comes with the stops that need it | BOOK |
-| Item tokens | 17 | 0 | missing: Comes with the stops that need it | BOOK |
-| Reaction tokens | 6 | 0 | missing: Comes with the stops that need it | BOOK |
+| Coffin tokens | 10 | 10 | in | BOOK |
+| How many coffins are his | 1 | 0 | not public: Searched book, index, photos. Ours: 3 of 10 | BOOK |
+| Time tokens | 5 | 5 | in | BOOK |
+| Monster number tokens | 40 | 40 | in: 20 in stop 8, 20 in stop 9 | BOOK |
+| Item tokens | 17 | 12 | part: The six of stop 12 and the six of stop 11; the others belong to the extra adventures | BOOK |
+| Reaction tokens | 6 | 6 | in | BOOK |
+| How many reactions are calm | 1 | 0 | not public: At least three are needed. Ours: 3 of 6 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -144,15 +149,35 @@
 | Stop 3: my five cards stay | adds: At a white arrow I may give a treasure for one of my unused power cards | in | dusk-test.js: Doctor Thimble: an encounter |
 | Stop 3: beat the villain | adds: The machine (armour 15, 5 hit points) must break as well | in | dusk-test.js: Doctor Thimble: he and his machine |
 | Stop 4: a goal tile | replaces: None: out with 12 treasures; used-up ones do not count; heroes leave one by one | in | dusk-test.js: Robbing the Host |
+| Stop 4: all heroes leave | replaces: Any number of heroes who carry 12 between them is enough | in | dusk-test.js: Robbing the Host |
+| Stop 5: monsters see everybody on the board | exception: The boy: monsters and encounters pass him by, nobody can strike him | in | dusk-test.js: Kasper stands by the stairs |
+| Stop 5: figures stay where they are | adds: He follows the hero who stood next to him when the turn began | in | dusk-test.js: Kasper follows only |
+| Stop 5: a villain is on the board or not | adds: Alone or with a monster on his tile he turns and acts at once; with a hero and no monster there he turns back | in | dusk-test.js: Kasper turns |
+| Stop 5: beat the villain | replaces: Beat him and you have lost; five moves ended with him at the fountain win; every move brings a monster within 2 tiles | in | dusk-test.js: The fountain |
+| Stop 6: hit points go one by one | adds: The jar broken from next to it costs the villain 10; the laboratory lies 4 or more tiles away | in | dusk-test.js: A Heart in a Jar |
+| A blow happens every time its line fits | exception: Cold breath only once | in | dusk-test.js: Rattlewing |
+| Heroes are pushed away from the figure | adds: Kasper sends them deeper, away from the way in; the bone dragon along the arrow | in | dusk-test.js: Kasper, turned; Rattlewing |
+| Stop 10: experience of all monsters buys encounters off | exception: Not that of undead; it still counts for level 2 | in | dusk-test.js: The Way Out Is Shut |
+| Stop 10: a shuffled encounter deck | replaces: Ten named cards go into the top twenty | in | dusk-test.js: The Way Out Is Shut |
+| Stop 10: one special tile | adds: Two: the nook as tile 6 to 10, the stair as 11 to 14; all leave by the stair | in | dusk-test.js: The Way Out Is Shut |
+| Heroes are pushed away from the figure | adds: Aunt Mirre: to a corner crypt by lot, without one a neighbour tile; the Forester 2 tiles; Patch deeper | in | dusk-test.js: Aunt Mirre; The Forester; Patch |
+| A figure never heals by itself | exception: The Forester heals 1 every time he acts, until the silver knife strikes at him | in | dusk-test.js: The Forester |
+| Stop 12: one villain | adds: Two: a guard drawn from five in the circle (tile 5 to 8), then the Host by the stair (9 to 12); his crypt stays out | in | dusk-test.js: First night: circle |
+| Stop 12: treasures come from beaten monsters | adds: Each new black arrow also brings one of six things; who ends a move next to it has it | in | dusk-test.js: First night: a black arrow |
+| A treasure works at once and is gone | adds: Knife, stake, shackles leave a mark on the figure that stays | in | dusk-test.js: things against the Host |
+| Stop 13: a new tile brings a monster | adds: A hidden coffin as well: end a move next to it to look, then a blow breaks it | in | dusk-test.js: Last night |
+| Stop 13: hit points do not come back | exception: 2 at the start of every villain phase on a tile with a whole coffin; all of them when his crypt is found | in | dusk-test.js: Last night |
+| Stop 13: beat the villain | adds: And no coffin left on the table | in | dusk-test.js: Last night |
+| Stop 7: surges bring a hero back | replaces: No surges: who falls is followed by the next hero at the stairs, until the fifth has fallen | in | dusk-test.js: One after the other: a lair |
+| Stop 7: one goal tile | replaces: Four corner crypts and two open tiles lie ready; three of six lairs, one among each eight tiles, each with its own villain; three beaten win | in | dusk-test.js: one after the other: four corner crypts |
+| Stop 8: all start by the stairs | replaces: No start tile: heroes in the corner crypts of a field of five by five tiles, the circle in the middle, 20 skull tiles; no tile outside the field | in | dusk-test.js: the choir: heroes in the corners |
+| Stop 8: a new tile brings a monster | replaces: A token says none, one, two or the hag; when she is there she only comes over; beaten too early she comes back | in | dusk-test.js: the choir: a new tile |
+| Stop 8: beat the villain | adds: And begin and end five moves on the circle; no way left to it is lost; cards about the start tile are drawn again | in | dusk-test.js: the choir: begin and end; the choir: no way left |
+| Stop 9: tiles are found one by one | replaces: 15 tiles lie open, ten hidden groups on them, none by the way in; every turn brings an encounter | in | dusk-test.js: the village: 15 open tiles |
+| Stop 9: a monster steps out where a tile is laid | replaces: A group turns over when a hero comes within 1 tile; a new one is laid; one group creeps along its arrow every turn | in | dusk-test.js: the village: a group; the village: groups creep |
+| Stop 9: a monster with nobody to strike comes closer | replaces: It goes along the arrow; by the stairs it is gone, and the fifth gone loses; 20 beaten win | in | dusk-test.js: the village: groups creep |
+| Stop 11: a beaten monster leaves a treasure | adds: Or one of six things, if I like | in | dusk-test.js: the friend: a thing instead |
+| Stop 11: beat the villain | adds: Or show him three things he likes, instead of blows on his tile; a wrong one costs all there 1; 5 experience tells before | in | dusk-test.js: the friend: shown on his tile |
 | Stop 4: no clock | adds: After the seventh white arrow an encounter every turn | in | dusk-test.js: Robbing the Host |
-| Stop 5: the usual goal | adds: The boy follows, turns, and must reach the fountain five times | missing |  |
-| Stop 6: the usual goal | adds: A blow beside the heart costs the bone dragon 10 | missing |  |
-| Stop 7: the usual goal | adds: One hero after the other, three villains, no surges | missing |  |
-| Stop 8: the usual goal | adds: Five by five field with number tokens | missing |  |
-| Stop 9: the usual goal | adds: Tiles laid before the start, monsters walk to the village, 5 lives | missing |  |
-| Stop 10: the usual goal | adds: The way out is shut; the beaten dead buy nothing off | missing |  |
-| Stop 11: the usual goal | adds: Calm the sewn man three times with hidden things | missing |  |
-| Stop 12: the usual goal | adds: A guard by lot, then the Host; useful things at black arrows | missing |  |
-| Stop 13: the usual goal | adds: Ten coffins, the Host heals beside whole ones | missing |  |
 | Stops 14 to 19: the usual goal | adds: Six extra adventures | missing |  |
 | Both boxes: the usual goal | combination: Three adventures with a mixed deck of both, five surges for all three | missing |  |

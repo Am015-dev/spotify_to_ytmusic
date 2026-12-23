@@ -13,4 +13,15 @@ To use your own picture, put the file in `games/eternal-decks/media/` and name i
 | snow, eye, pond, clay | Drift Sleepers (chapters E, F, Pro): Snowmaul, Lone Eye, Pondshell, Claybound | same, no power card | 3:4, 600x800 |
 | c1, c2, c3 | Clay One, Two, Three (Practice) | same, no power card | 3:4, 600x800 |
 | heart | the power card that brings all Favors back (chapter F): still a drawn sign | power card | 3:4, 600x800 |
-| wren, dark, tide | the faces of the Journey (one mood each, `portrait` in `src/journey.js`) | story scenes, map, rival card | square crop, 400x464 |
+| wren, dark, tide | the old faces of the Journey (one mood each) | not shown any more, the Journey has standing figures (below) | square crop, 400x464 |
+
+## The Journey (`jr-*.webp`, painted by `node make-journey.js`, see JOURNEY.md)
+| slot | what | size |
+|---|---|---|
+| `jr-f-<who>-<mood>` | a whole standing figure, cut out, looking to the right, without arms | 424x628 |
+| `jr-a-<who>` | one hanging arm of that figure | 120x200 |
+| `jr-r-<room>` | a room as the stage of a scene; the middle must read alone on a phone | 1680x760 |
+| `jr-t-<thing>` | a thing to hold, cut out | 156x162 |
+| `jr-map-wide`, `jr-map-tall`, and `-day` | the whole house by night and in the morning; stops and rooms stand in `src/journey-map.js` | 3178x1536, 1005x4975 |
+
+An own picture with the same name and shape takes the place of ours without a change in the code.

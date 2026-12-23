@@ -487,9 +487,9 @@
     "personality": "Collects Favours and patrons.",
     "aiLevel": "normal",
     "skill": [
-     0.29,
-     0.52,
-     0.68
+     0.27,
+     0.45,
+     0.69
     ],
     "ai": {
      "fav": 1.6,
@@ -966,8 +966,8 @@
     "personality": "Buys anything cheap, as fast as possible.",
     "aiLevel": "normal",
     "skill": [
-     0.44,
-     0.61,
+     0.43,
+     0.56,
      0.76
     ],
     "ai": {
@@ -1034,9 +1034,9 @@
     "personality": "Counts crowns, and nothing else.",
     "aiLevel": "normal",
     "skill": [
-     0.38,
-     0.54,
-     0.7
+     0.39,
+     0.5,
+     0.76
     ],
     "ai": {
      "cr": 2.0
@@ -1110,8 +1110,8 @@
     "aiLevel": "hard",
     "skill": [
      0.5,
-     0.67,
-     0.88
+     0.71,
+     0.9
     ],
     "ai": {
      "fav": 1.6,
@@ -1328,7 +1328,7 @@
     "skill": [
      0.45,
      0.61,
-     0.78
+     0.86
     ]
    },
    "setup": {

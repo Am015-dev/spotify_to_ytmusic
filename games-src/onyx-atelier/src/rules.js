@@ -79,21 +79,21 @@ const PAGES=[
  {id:'rings',title:'All the Rings',blocks:[['line','30 jewels of the first rank.'],['example',all(1),'Points at the top, cost at the bottom.']]},
  {id:'brooches',title:'All the Brooches',blocks:[['line','24 jewels of the second rank.'],['example',all(2),'Bigger costs, bigger rewards.']]},
  {id:'tiaras',title:'All the Tiaras',blocks:[['line','13 jewels of the third rank.'],['example',all(3),'The richest jewels.']]},
- {id:'glass',title:'The Glassworks',blocks:[
-  ['line','An extra box. Switch it on at the title.'],
+ {id:'glass',on:()=>OA_X2(),title:'The Glassworks',blocks:[
+  ['line','An extra box. Switch it on or off at the title.'],
   ['row',gm('v'),'4 glass tokens','They lie with the gems. Take them the same way. 3 glass at once give your rival a Favour. Gold may stand for glass.'],
   ['row',icon('wk-back'),'17 workshop cards','3 are for sale. Buying one is a fourth thing you can do on your turn. Your jewels make it cheaper too. You cannot keep one with gold.'],
   ['line','4 tokens stay in the bag at the start. Glass counts for the 10 tokens.']]},
- {id:'glassuse',title:'Using your workshop',blocks:[
+ {id:'glassuse',on:()=>OA_X2(),title:'Using your workshop',blocks:[
   ['line','Each card works once a turn. You may use several cards in one turn.'],
   ['step','<b>When you buy:</b> spend glass to lower the cost.'],
   ['step','<b>End of your turn:</b> use your other cards, even one you bought this turn.'],
   ['step','Then return tokens down to 10, and check if you have won.'],
   ['line','Spent glass goes into the bag.']]},
- {id:'glasscards',title:'Cards for buying',blocks:[['line','8 cards. The cost is under each.'],['example',works([0,1,2,3,4,5,6,7]),'They help with jewels and workshop cards.']]},
- {id:'glassmore',title:'The other cards',blocks:[['line','9 cards.'],['example',works([8,9,10,16,12,13,14,15,11]),'A gold in a cost must be a gold.']]},
- {id:'glasspats',title:'The new patrons',blocks:[['line','All 12 patrons are mixed and 4 are on show. A patron you win with crowns leaves an empty place. One taken with the Court mirror is replaced.'],['example',pats2,'The Painter and the Regent help only their owner.']]},
- {id:'glassours',title:'What the box leaves open',blocks:[
+ {id:'glasscards',on:()=>OA_X2(),title:'Cards for buying',blocks:[['line','8 cards. The cost is under each.'],['example',works([0,1,2,3,4,5,6,7]),'They help with jewels and workshop cards.']]},
+ {id:'glassmore',on:()=>OA_X2(),title:'The other cards',blocks:[['line','9 cards.'],['example',works([8,9,10,16,12,13,14,15,11]),'A gold in a cost must be a gold.']]},
+ {id:'glasspats',on:()=>OA_X2(),title:'The new patrons',blocks:[['line','All 12 patrons are mixed and 4 are on show. A patron you win with crowns leaves an empty place. One taken with the Court mirror is replaced.'],['example',pats2,'The Painter and the Regent help only their owner.']]},
+ {id:'glassours',on:()=>OA_X2(),title:'What the box leaves open',blocks:[
   ['heading','A deck runs out'],['line','The place stays empty.'],
   ['heading','A second jewel or token'],['line','“Up to” means you may stop earlier.'],
   ['heading','Two extra turns'],['line','You get one extra turn, never two at once.']]},
@@ -102,6 +102,25 @@ const PAGES=[
   ['line','Names, pictures and texts are ours. So are the Journey and the rules of its stops, which hold for both sides.'],
   ['line','We could not check which way the refill spiral first turns. We start upwards.'],
   ['line','Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art is drawn in code.']]}];
-GXR.init({key:'onyx-atelier',title:'How to play',pages:PAGES,
+// with The Glassworks on, these sentences of the base pages change: [page, from, to]
+const X2=[
+ ['turn','buy a jewel]]</b>.','buy a jewel]]</b> or <b>[[glass|buy a workshop card]]</b>.'],
+ ['turn',X.order,'Each turn: Favours and a refill if you like, then exactly one action.'],
+ ['turn','[[limit|Return tokens]] down','Use your [[glassuse|workshop]] cards. Then [[limit|return tokens]] down'],
+ ['take',X.take,'Take 1 to 3 gems, pearls or glass in one straight line: touching, no gaps, never gold.'],
+ ['take',X.takeFav,'Taking 3 gems of one colour, 3 glass or 2 pearls gives your rival a Favour.'],
+ ['fav',X.fav,'Before your move, spend a Favour to take any one gem, pearl or glass from the board, never gold.'],
+ ['keep',X.keep,X.keep+' A workshop card can raise this to 5.'],
+ ['powers','Take a gem or pearl, never gold','Take a gem, pearl or glass, never gold'],
+ ['limit',X.limit,'End your turn with at most 10 tokens (gems, pearls, glass and gold together). Return the extra.'],
+ ['limit','Gems, pearls and gold.','Gems, pearls, glass and gold.'],
+ ['setup','All 25 tokens go from the bag to the board','29 tokens are in the bag. 25 go to the board'],
+ ['setup','4 patrons are on show.','4 of 12 patrons are on show, and 3 workshop cards.'],
+ ['box','The next three pages show all 67 jewels.','The next pages show all 67 jewels, then the workshop cards.']],
+ ROWS={tokens:[['row',gm('v'),'Glass','4']],box:[['Workshop cards','17']]},NUM={'Tokens':'29','Patrons':'12'};
+const mixed=p=>{const L=X2.filter(r=>r[0]===p.id);if(!L.length&&!ROWS[p.id])return p;
+ const B=p.blocks.map(b=>b[0]==='table'?['table',b[1].map(r=>NUM[r[0]]?[r[0],NUM[r[0]]]:r).concat(ROWS[p.id])]:b.map(t=>typeof t==='string'?L.reduce((a,r)=>a.split(r[1]).join(r[2]),t):t));
+ return Object.assign({},p,{blocks:p.id==='tokens'?B.concat(ROWS.tokens):B})};
+GXR.init({key:'onyx-atelier',title:'How to play',pages:()=>OA_X2()?PAGES.map(mixed):PAGES,
   colors:{paper:'#f4e8cf',ink:'#2a1c10',soft:'#5b4630',line:'#cfb88a',head:'#21433a',headInk:'#fbf1dc',go:'#ffd45e',goInk:'#2a1c10',tile:'#21433a'}});
 })();

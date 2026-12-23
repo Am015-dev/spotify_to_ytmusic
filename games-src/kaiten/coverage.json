@@ -318,7 +318,7 @@
    "id": "x1",
    "name": "Dipping Bowl promo",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Dipping Bowl cards",
@@ -377,7 +377,7 @@
      "source": "FORUM",
      "change": "tie for most colours: every tied bowl scores 4",
      "kind": "exception",
-     "note": "sources disagree and the promo sheet was not found; we follow the rules of the later stand-alone box"
+     "note": "the promo sheet was not found; the rule book of the later stand-alone box says 4 also when tied (read again)"
     },
     {
      "rule": "Each card scores",
@@ -386,7 +386,7 @@
      "source": "FORUM",
      "change": "each of several bowls with one diner scores 4",
      "kind": "exception",
-     "note": "sources disagree; we follow the later stand-alone box"
+     "note": "the promo sheet was not found; the rule book of the later stand-alone box lets several bowls score (read again)"
     },
     {
      "rule": "Deck composition by card",
@@ -415,7 +415,8 @@
      "kind": "combination",
      "note": "no source found"
     }
-   ]
+   ],
+   "checked": "23 Dec 2026, independent check: kaiten/game/extras-check-test.js (800 games, own scoring), extras-page-test.js"
   }
  ]
 }

@@ -462,7 +462,7 @@ function cbEnd(G, B) {
 function cbFinish(G, B, g) { if (g === 'cas') afterCas(G, B); else if (g === 'walls') intoWalls(G, B); else cbLeave(G, B, g); }
 function cbLeave(G, B, to) {   // 'scouts': the army slips away before the throw
   if (B.ds === 'D') { retreatArmy(G, B, to); return; }
-  var fr = B.siege || B.sortie ? B.to : B.from, k = B.sortie ? 'IN' : 'A', cs = charsAt(G, fr, 'D'); if (k === 'A') { var u = {}, a = G.A[fr]; for (var n in a) u[n] = a[n].slice(); moveArmy(G, 'D', fr, to, u, cs); } endBattle(G, B, 'retreat');
+  var fr = B.siege || B.sortie ? B.to : B.from, k = B.sortie ? 'IN' : 'A', cs = charsAt(G, fr, 'D').filter(function (c) { return !B.rearC || B.rearC.indexOf(c) < 0; }); if (k === 'A') { var u = {}, a = G.A[fr]; for (var n in a) u[n] = a[n].slice(); rearBack(G, B); /* first: else a Court army in the walls comes out onto the rearguard */ moveArmy(G, 'D', fr, to, u, cs); } endBattle(G, B, 'retreat');
 }
 var CBSTEP = {
   white: function (G, B) { if (B.round > 1 || B.white != null || bChars(G, B, 'D').indexOf('kindled') < 0 || !wraithsIn(G, B)) return false; return cbQ(G, B, 'D', 'white', [{ v: 1, w: 'Silence the Lamp Wraiths' }, { v: 0, w: CHARS.kindled.short + ' leads' }]); },

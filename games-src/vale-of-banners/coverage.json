@@ -613,7 +613,7 @@
    "id": "x1",
    "name": "More estates",
    "year": 2011,
-   "switch": "off by default",
+   "switch": "on by default (in the choice of the estate)",
    "items": [
     {
      "what": "Estate layouts 11 to 18",
@@ -679,7 +679,7 @@
    "id": "x2",
    "name": "Four odd tiles",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Lore tiles 27 and 28",
@@ -763,7 +763,7 @@
    "id": "x3",
    "name": "Contest estate one",
    "year": 2013,
-   "switch": "off by default",
+   "switch": "on by default (in the choice of the estate)",
    "items": [
     {
      "what": "Estate layout 19",
@@ -802,7 +802,7 @@
    "id": "x4",
    "name": "Boundary stones",
    "year": 2013,
-   "switch": "off by default",
+   "switch": "on by default (in the choice of the estate)",
    "items": [
     {
      "what": "Stone estates (23 to 30; the 2019 collection has only 6)",
@@ -889,7 +889,7 @@
    "id": "x5",
    "name": "Pale halls",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Pale hall tiles (6 in the building bag, 2 black-backed)",
@@ -954,7 +954,7 @@
    "id": "x6",
    "name": "Waystations",
    "year": 2015,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Waystation tiles",
@@ -1017,7 +1017,7 @@
    "id": "x7",
    "name": "Contest estate two",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default (in the choice of the estate)",
    "items": [
     {
      "what": "Estate layout 20",
@@ -1056,7 +1056,7 @@
    "id": "x8",
    "name": "Pedlar's road",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Road tiles of 3 spaces",
@@ -1132,7 +1132,7 @@
    "id": "x9",
    "name": "Two against two on one estate",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "a way to play: 4 players, \"2 v 2, one estate\"",
    "items": [
     {
      "what": "Shared team estate sheets (two halves per team, two sides)",
@@ -1231,7 +1231,7 @@
    "id": "x10",
    "name": "Lone steward",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "a way to play: alone, \"River land\"",
    "items": [
     {
      "what": "Solo estates (beginner side, advanced side)",
@@ -1371,7 +1371,7 @@
    "id": "x11",
    "name": "Crests",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Crest tokens, all different",
@@ -1570,7 +1570,7 @@
    "id": "x12",
    "name": "Third-collection extras",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Estate layouts 21 and 22",
@@ -1624,7 +1624,7 @@
    "id": "x13",
    "name": "Orchard terraces",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Double tiles (two fruit halves)",
@@ -1780,7 +1780,7 @@
    "id": "x14",
    "name": "Paper steward (printed opponent)",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "a way to play: alone, or one more rival with 2 or 3 players",
    "items": [
     {
      "what": "Steward board, first side",

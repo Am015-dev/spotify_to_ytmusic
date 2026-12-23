@@ -234,7 +234,7 @@
   var IDOL = {}; ID.forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; });
   var HELP = {}; AS.forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
   // everything a place does, as one op list: goods first, then the rest
-  function siteOps(S) { return S.use ? [{ u: [{ g: S.rew }] }] : (S.alt ? [] : [{ g: S.rew }]).concat(S.more); }
+  function siteOps(S) { return S.pays ? [{ or: [[{ p: S.pays }, { g: S.rew }]] }] : S.use ? [{ u: [{ g: S.rew }] }] : (S.alt ? [] : [{ g: S.rew }]).concat(S.more); }
   // plain-words text of an op list
   var n1 = function (t) { return t.map(function (x) { return TNAME[x]; }).join(' and '); };
   function opText(ops) {
