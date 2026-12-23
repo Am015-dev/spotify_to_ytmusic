@@ -77,6 +77,7 @@ const SETN={
   go:'Gold',
   lb:'Little buildings',
   fl:'Gliders',
+  si:'Way markers',
   rb:'Robbers',
   wr:'Wind roses',
   sc:'Schoolhouse',
@@ -891,10 +892,21 @@ function onHill(f){const T=G.tiles[G.sk[f.s]];return !!(T&&TT[T.t].hill)}
 function hillBreak(fs,w){if(w.length<2)return w;const on=w.filter(p=>fs.some(f=>f.p===p&&isFol(f.k)&&onHill(f)));return on.length?on:w}
 // the hills box: the vineyards among the 8 tiles round a tile
 function vinAround(x,y){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(N&&TT[N.t].vin)n++}return n}
+// the way markers (switch ex.si): a tile with flag way 1 = left and ahead, 2 = left and right, 3 = ahead and right. Its road is read in both directions it leaves the tile.
+const WAYK={1:['L','A'],2:['L','R'],3:['A','R']};
+// the direction a traveller takes when he leaves tile (x,y) through side s and goes on along the road of the neighbour: 'A' ahead, 'L' left, 'R' right; null when the road ends or stops there
+function wayDir(x,y,s){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)return null;const j=SIDESEG[N.t][(OPP(s)-N.r+4)%4];if(j<0||TSEG[N.t][j].ty!=='R')return null;
+  const o=segWorld(N.t,N.r,j);if(o.length!==2)return null;const e=o.find(q=>q!==OPP(s));return e===s?'A':e===(s+3)%4?'L':e===(s+1)%4?'R':null}
+// the correct signs of road F (its tiles with flag way) and the number of different kinds among them; each sign counts once
+function waySigns(F){const z={n:0,k:0};if(!G.ex.si||!Array.isArray(F.tiles))return z;const kinds=new Set();
+  for(const k of F.tiles){const T=G.tiles[k];if(!T||!TT[T.t].way)continue;const [x,y]=unkey(k);const dirs=[];
+    TSEG[T.t].forEach((sg,i)=>{if(sg.ty!=='R'||G.fd[find(T.s0+i)]!==F)return;for(const s of segWorld(T.t,T.r,i))dirs.push(wayDir(x,y,s))});
+    for(const K of WAYK[TT[T.t].way])if(dirs.includes(K)){z.n++;kinds.add(K)}}
+  z.k=kinds.size;return z}
 function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;
   if(F.sg){if(!complete)return 0;return F.cat?2*(n+F.pen):n+F.pen}   // a besieged town: 1 per tile and banner (2 with a basilica); nothing unfinished
   if(complete)return F.cat?3*(n+F.pen):2*(n+F.pen);return F.cat?0:n+F.pen}
-  if(F.ty==='R'){const n=F.tiles.length;if(complete)return F.inn?2*n:n;return F.inn?0:n}
+  if(F.ty==='R'){const n=F.tiles.length,w=waySigns(F);if(complete)return (F.inn?2*n:n)+w.n*w.k;return (F.inn?0:n)+w.n}
   if(F.ty==='M'||F.ty==='G')return complete?9+(F.ty==='M'&&G.ex.hi?3*vinAround(F.x,F.y):0):nbrCount(F.x,F.y);return 0}
 function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const roots=new Set();
   TSEG[T.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(T.s0+i))});
@@ -925,6 +937,7 @@ function complete(r){// a hamlet whose winner still has a keep may cover it inst
       G.fd[r].done=1;(c.keepQ=c.keepQ||[]).push({r,win:T});return}}
   completeNow(r)}
 function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs);let pts=featPoints(F,true);const c=G.cur;
+  if(G.ex.si&&F.ty==='R'&&win.length){const w=waySigns(F);if(w.n)lg(`Way signs on the road: ${w.n} correct, ${w.k} kind${w.k>1?'s':''}: +${w.n*w.k}.`,'good')}
   // the mage and the witch on a finished road or town: they pay after the taverns and basilicas, then leave the map (see magPts)
   if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length){const on=magOn(r);if(win.length)pts=magPts(pts,F,on);lg(`The ${on.map(w=>MAGN[w]).join(' and ')} leaves the ${FEAT[F.ty]}.`);magLeave(r)}
   // little buildings: the buildings on the feature's tiles add to a feature that pays (see houseKeys)
