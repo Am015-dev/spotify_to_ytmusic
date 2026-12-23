@@ -18,4 +18,4 @@
 
 **Pictures:** pics/eternal-decks-lawsfix-laptop.jpg, pics/eternal-decks-lawsfix-phone.jpg
 
-**Checks:** scenarios 144 of 144 (4 sizes), before the last line of css (Yes and No beside the question). Whole games by taps: chapter A on the phone, first journey stop on the laptop, both to the end, 0 far, 0 silent. The other chapters were not played through; three of them were looked at. Nothing deployed.
+**Checks:** gate-wide 3, the live build has the same 3. Scenarios 144 of 144 (4 sizes), before the last line of css (Yes and No beside the question). Whole games by taps: chapter A on the phone, first journey stop on the laptop, both to the end, 0 far, 0 silent. The other chapters were not played through; three of them were looked at. Nothing deployed.

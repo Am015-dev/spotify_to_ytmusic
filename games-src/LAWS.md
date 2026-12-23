@@ -8,11 +8,11 @@ yes = measured and kept. Everything else says what breaks it.
 | crown-city-smash | laptop: 1 jumps over 700 px, median 294 px; phone: 1 jumps over 362 px, median 124 px | not measured (10 pictures shown to a stranger) | touches without a choice: 35.2 % (under 25) | **yes** |
 | doorkick-dungeon | laptop: 4 jumps over 700 px, median 319 px; phone: 5 jumps over 362 px, median 167 px | stranger right 7 of 10 | **yes** | **yes** |
 | emberclimb | phone: 0 jumps over 362 px, median 200 px | stranger right 9 of 10 | **yes** | **yes** |
-| eternal-decks | laptop: 4 jumps over 700 px, median 354 px; phone: 3 jumps over 362 px, median 231 px | 1 of 70 waits without a clear line or a lit thing | always the hint wins: 65 % (under 60) | **yes** |
+| eternal-decks | **yes** | stranger right 8 of 10 | **yes** | **yes** |
 | final-approach | **yes** | **yes** | **yes** | **yes** |
 | gloamwar | laptop: 12 jumps over 700 px, median 372 px; phone: 8 jumps over 362 px, median 191 px | stranger right 9 of 10 | **yes** | **yes** |
 | hoardbreakers | laptop: 5 jumps over 700 px, median 428 px; phone: 3 jumps over 362 px, median 147 px | stranger right 9 of 10; 4 of 70 waits without a clear line or a lit thing | **yes** | box "Duskholm (box B)" half built: write offered true or false |
-| hollowbough | laptop: 28 jumps over 700 px, median 724 px; phone: 36 jumps over 362 px, median 312 px | stranger right 9 of 10; 31 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
+| hollowbough | laptop: 1 jumps over 700 px, median 283 px; phone: 2 jumps over 362 px, median 179 px | stranger right 8 of 10 | **yes** | **yes** |
 | kaiten-kitchen | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | lantern-dive | **yes** | stranger right 9 of 10 | random taps win on Normal: 11.9 % (under 10) | **yes** |
 | meadowfold | **yes** | **yes** | **yes** | **yes** |

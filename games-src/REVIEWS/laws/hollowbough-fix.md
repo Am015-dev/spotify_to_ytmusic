@@ -26,4 +26,4 @@
 
 **Pictures:** pics/hollowbough-lawsfix-laptop.jpg, pics/hollowbough-lawsfix-phone.jpg
 
-**Checks:** scenarios 36 of 46; the same ten are red in the live build. choice-check passes. `lessons-test` (Lessons button) and `extras-ui` (box line on the title) are red before and after. Whole-game sweep not run. Nothing deployed.
+**Checks:** gate-wide 58, the live build has the same 58 (title and journey map). Scenarios 36 of 46; the same ten are red in the live build. choice-check passes. `lessons-test` (Lessons button) and `extras-ui` (box line on the title) are red before and after. Whole-game sweep not run. Nothing deployed.
