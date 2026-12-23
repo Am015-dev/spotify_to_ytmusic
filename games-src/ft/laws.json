@@ -1,40 +1,40 @@
 {
  "slug": "sands-of-qamar",
- "commit": "4a4419f3e",
+ "commit": "3c4745ab",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 586,
-   "far": 18,
-   "worst": 1091,
+   "median": 231,
+   "far": 0,
+   "worst": 648,
    "jumps": 62,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 222,
-   "far": 18,
-   "worst": 575,
+   "median": 157,
+   "far": 0,
+   "worst": 299,
    "jumps": 62,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 71,
-  "silent": 24,
-  "right": 8,
-  "who": "a small model that saw only the ten pictures; wrong: both \"touch a tile\" moments: touched the own camel tile, which has no people (nothing lit there)"
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "a small model that saw only the ten pictures; right next step in all ten, sure in one, guessing in nine (mostly: which lit tile)"
  },
- "emptyTouch": 0,
+ "emptyTouch": 12.9,
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
   "hint": 52.5,
-  "empty": 33.5,
-  "decisions": 5140
+  "empty": 15.3,
+  "decisions": 4050
  },
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }
