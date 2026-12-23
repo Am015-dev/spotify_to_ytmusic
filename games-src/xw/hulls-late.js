@@ -83,4 +83,8 @@ DESIGN.fortress=K=>{K.add('hull',plate([[2.9,.35],[2.3,.75],[-2.2,.85],[-2.7,.5]
   K.pair('hull',sd=>plate([[.9,.6*sd],[.2,2.5*sd],[-1.3,2.7*sd],[-1.7,.6*sd]],.22,.05),[0,.35,0]);K.pair('trim',sd=>plate([[.35,1.8*sd],[.16,2.35*sd],[-1.2,2.5*sd],[-1.3,1.9*sd]],.05,0),[0,.49,0]);K.pair('hull2',()=>latheX([[.2,.9],[.34,.6],[.36,-.7],[.26,-1.1]],14),[-.7,.35,2.55]);
   K.add('hull2',new THREE.SphereGeometry(.4,14,8,0,PI*2,0,PI/2),[.9,.64,0]);K.pair('metal',()=>cyl(.05,.05,1,8),[1.5,.78,.12]);K.add('hull2',new THREE.SphereGeometry(.34,14,8),[-.1,-1.38,0]);
   for(const sd of [1,-1]){engine(K,[-1.9,.35,2.55*sd],.32);engine(K,[-2.75,.35,.36*sd],.32);K.fx.push({k:'lamp',p:[-.6,.75,2.55*sd],c:sd>0?0x6fff9a:0xff5050,blink:1,ph:sd})}};
+// Armada "Talon Ferry": a flat broad troop carrier, a round cabin between two slab wings that sweep out and down
+DESIGN.ferry=K=>{K.add('hull',new THREE.SphereGeometry(.8,18,12),[.5,.05,0],null,[1.15,.75,1]);K.add('glass',new THREE.SphereGeometry(.42,12,8),[1.15,.2,0],null,[.7,.8,1.1]);K.add('hull2',plate([[.7,.75],[-1.5,.95],[-1.9,.6],[-1.9,-.6],[-1.5,-.95],[.7,-.75]],.6,.12));
+  K.pair('hull',sd=>plate([[1.2,.7*sd],[.7,2.3*sd],[-1.2,2.9*sd],[-1.9,2.4*sd],[-1.5,.7*sd]],.2,.05),[0,.12,0]);K.pair('hull2',sd=>plate([[.4,2.2*sd],[-1.1,2.75*sd],[-1.7,2.35*sd],[-1.3,2*sd]],.5,.06),[0,-.12,0]);K.pair('trim',sd=>plate([[.7,1.5*sd],[.45,2.1*sd],[-1,2.6*sd],[-1,2.3*sd],[.2,1.5*sd]],.05,0),[0,.25,0]);
+  K.pair('metal',()=>cyl(.05,.04,.9,8),[1.5,-.25,.3]);for(let i=0;i<3;i++)K.add('metal',box(.14,.1,1),[-.4-i*.4,.36,0]);for(const sd of [1,-1]){engine(K,[-1.95,0,.42*sd],.3);K.fx.push({k:'lamp',p:[-1.4,.3,2.5*sd],c:0xff3040,s:.5,blink:1,ph:sd})}};
 for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);

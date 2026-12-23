@@ -106,10 +106,11 @@ on('atkDice',s=>pilotHas(s,'highcard')&&s.dmg.length<=1?1:0);
 on('dmodDone',(s,d,A,k)=>{if(!pilotHas(d,'tminus')||d.stress)return k();const r=preview(A);if(r.hits+r.crits<1)return k();may(d,'tminus',d.name,`${r.hits+r.crits} damage is coming. Suffer 1 damage and take 1 stress token to cancel all dice?`,'Cancel all dice','No',r.hits+r.crits>1||r.crits>0,()=>{mark('tminus');A.dice=[];A.def=[];lg(d.side,`${sname(d)} takes the edge off: 1 damage, all dice cancelled.`);dealDamage(d,1,0,s,()=>{if(d.alive)addStress(d);k()})},k)});
 // ---- the forced first move of the Hatchet title ----
 const FLAPS=[{s:1,t:'S',d:0,c:'w'},{s:1,t:'B',d:-1,c:'w'},{s:1,t:'B',d:1,c:'w'}];
-on('before',(s,k)=>{const base=hkFold('flaps',up(s,'t_flaps'),s);if(!base||s.stress||isIonized(s))return k();const go=m=>{if(!m)return k();mark('flaps');lg(s.side,`${sname(s)}'s wing flaps carry it ${mText(m)}.`);/* it is no reason to lose the action, and only the place after the second move counts */executeMove(s,m,()=>{s.rockHit=s.bumped=s.moved=s.flags.noAtk=false;k()})};const free=pilotHas(s,'baroness');
-  const b=B(s);if(isHuman(s.side))return ask(s.side,'flaps','Wing Flaps','Fly this first, then your dial.',FLAPS.map((m,i)=>({k:''+i,l:mText(m),p:finalPose(s,b,m),b})).concat(free?[{k:'-',l:'Skip it'}]:[]),a=>go(a==='-'?null:FLAPS[+a]));
+const hasFlaps=s=>up(s,'t_flaps')||up(s,'t_spoil');
+on('before',(s,k)=>{const base=hkFold('flaps',hasFlaps(s),s);if(!base||s.stress||isIonized(s))return k();const go=m=>{if(!m)return k();mark('flaps');lg(s.side,`${sname(s)}'s flaps carry it ${mText(m)}.`);/* it is no reason to lose the action, and only the place after the second move counts */executeMove(s,m,()=>{s.rockHit=s.bumped=s.moved=s.flags.noAtk=false;k()})};const free=pilotHas(s,'baroness');
+  const b=B(s);if(isHuman(s.side))return ask(s.side,'flaps','Flaps','Fly this first, then your dial.',FLAPS.map((m,i)=>({k:''+i,l:mText(m),p:finalPose(s,b,m),b})).concat(free?[{k:'-',l:'Skip it'}]:[]),a=>go(a==='-'?null:FLAPS[+a]));
   const EP=enemiesOf(s).map(e=>[e,[aiPose(s.side,e)]]),m2=dialOf(s)[s.dial],v=p=>scorePose(Object.assign({},s,p),finalPose(p,b,m2),exColor(s,m2),EP,[],{noise:0}),l=FLAPS.map(m=>{const p=finalPose(s,b,m);return [v(p)-(rockOn(s,m)?6:0)-(offBoard(p,b)?900:0)-(alive().some(o=>o!==s&&polyOverlap(corners(p,b),corners(o,B(o))))?3:0),m]});if(free)l.push([v(s),null]);go(l.sort((x,y)=>y[0]-x[0])[0][1])});
-on('planFrom',s=>up(s,'t_flaps')&&!s.stress&&!isIonized(s)?Object.assign({},s,finalPose(s,B(s),FLAPS[0])):s);
+on('planFrom',s=>hasFlaps(s)&&!s.stress&&!isIonized(s)?Object.assign({},s,finalPose(s,B(s),FLAPS[0])):s);
 // ---- two-sided wings ----
 const turnCard=(s,a)=>{const u=s.ups.find(u=>u.id===a&&!u.gone);if(u){u.id=UPGRADES[a].twin;mark('turncard');lg(s.side,`${sname(s)} turns its card: ${UPGRADES[u.id].n}.`)}};
 on('agi',s=>up(s,'t_wingup')?1:0);
