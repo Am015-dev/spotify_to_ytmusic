@@ -215,3 +215,31 @@ html body .gx-set :is(button)[aria-pressed=true],html body .gx-set :is(button)[a
 /* one line with a verb right above what can be touched, on every screen; equal cards of a deck lie as one card with their number */
 .sub.say1{color:var(--ink);font-size:20px}.card .xn{position:absolute;right:-6px;top:-9px;z-index:3;padding:3px 13px 5px;font-weight:700;font-size:20px;background:url(media/tav-tag.webp) 50%/112% 130% no-repeat}
 @media (max-width:1023px),(orientation:portrait){.sub.say1{font-size:17px}.card .xn{font-size:17px;padding:2px 10px 4px}}
+/* phone: five and more different cards lie three abreast, so the whole choice fits on the screen */
+@media (max-width:1023px),(orientation:portrait){:is(.ov .grid:has(>.card:nth-child(5)),.ov.mid .grid){--cw:29.6vw;gap:11px 6px}:is(.ov .grid:has(>.card:nth-child(5)),.ov.mid .grid)>.card{height:calc(var(--c)*1.72)}:is(.ov .grid:has(>.card:nth-child(5)),.ov.mid .grid)>.card .ct{padding:0;justify-content:center;text-align:center;font-size:16px;min-height:34px}:is(.ov .grid:has(>.card:nth-child(5)),.ov.mid .grid)>.card .cb{font-size:15px;line-height:1.05;margin:0 -4px}:is(.ov .grid:has(>.card:nth-child(5)),.ov.mid .grid)>.card .cx{width:34px;height:34px;font-size:19px;top:34px;left:-6px}:is(.ov .grid:has(>.card:nth-child(5)),.ov.mid .grid)>.card .cty{display:none}}
+.card .upb{position:absolute;z-index:4;left:50%;bottom:-36px;transform:translateX(-50%);min-height:48px;padding:6px 20px 9px;font-size:19px;white-space:nowrap}
+@media (min-width:1701px) and (min-height:881px){.tray.r{flex-direction:row-reverse;justify-content:flex-start}.reward:has(.shoptile)>.shopleave{position:absolute!important;right:auto;bottom:auto;left:calc(50% + 330px);top:66px}.ov .card .upb{min-height:60px;font-size:25px;padding:8px 26px 12px}}
+@media (max-width:1023px),(orientation:portrait){.card .upb{padding:4px 12px 7px;font-size:17px}}
+.items>.say1{grid-column:1/-1;justify-self:center}
+@media (max-width:1023px),(orientation:portrait){
+  .ov.mid h2{font-size:19px;padding:7px 34px 10px}.ov.mid{gap:12px}
+  /* the pedlar on the phone: four wares abreast with picture, name and price; a tap shows the rest */
+  .items{grid-template-columns:repeat(4,1fr)!important;gap:5px 4px;width:100%}.item.shoptile{width:auto!important;min-height:132px;padding:9px 4px 9px;gap:1px;justify-content:flex-start}.shoptile .art{width:54px;height:52px}.shoptile .stn{font-size:14px;line-height:1;letter-spacing:-.2px}.shoptile :is(.sty,.sds){display:none}.shoptile .price{font-size:15px;padding:2px 2px 3px 22px;background-size:20px auto;white-space:nowrap;margin-top:auto}.reward:has(.shoptile)>.host{display:none}.reward:has(.shoptile){gap:6px}
+}
+@media (max-width:1023px),(orientation:portrait){.reward>.shopleave{align-self:flex-end;min-width:176px}}
+@media (min-width:1024px){.reward:has(.opts) .evart{width:min(340px,34vh);height:min(220px,21vh)}.reward:has(.opts) .still{height:min(230px,21vh)}.reward:has(.opts){gap:14px}.tvcrew .tvslab{width:min(420px,96%)}}
+@media (max-width:1023px),(orientation:portrait){.shopdet>*{order:3}.shopdet>:is(.card,.art,b){order:0}.shopdet>span{order:1}.shopdet.dn>#buy{order:-1}.shopdet.up>#buy{order:9}}
+/* laptop: Shiv, Miracle and cubes lie beside the line; a picker stands in the middle of the table */
+@media (min-width:1024px) and (orientation:landscape){.tv>.small{z-index:13;left:calc(50% + 236px);right:auto;bottom:calc(max(338px,31vh) - 4px)}.tv>.small .tvt{--tk:74px}.ov:not(.few){justify-content:safe center}}
+@media (min-width:1024px) and (max-width:1700px),(min-width:1024px) and (max-height:880px){.tv>.small{left:calc(50% + 190px);bottom:228px}.tv>.small .tvt{--tk:54px}}
+/* big laptop: relics and potions lie above the draw pile, beside the hand, not at the far edge of the table */
+@media (min-width:1701px) and (min-height:881px){.tv>.tvparty{left:252px;top:auto;bottom:210px;transform:scale(.68);transform-origin:0 100%}}
+/* phone: what an event gave lies side by side, so that Continue stays on the screen */
+@media (max-width:1023px),(orientation:portrait){.evgot{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}.evgot .item{flex:0 1 180px;min-width:0;display:flex;flex-direction:column;text-align:center}.reward:has(.evgot) .ecdie.mid{width:76px;height:80px}
+/* three slips on the phone move to the side of the lifted card */
+.whoms:has(.whom:nth-of-type(3)):not(:has(.whom:nth-of-type(4))) .whom{flex-basis:112px}.whoms.l{justify-content:flex-start}.whoms.r{justify-content:flex-end}
+/* four or five slips are narrow and stand at the side of the lifted card; six or more in rows of four */
+.whoms:has(.whom:nth-of-type(4)):not(:has(.whom:nth-of-type(5))) .whom{flex-basis:84px}.whoms:has(.whom:nth-of-type(5)):not(.lots) .whom{flex-basis:64px;font-size:14px}.whoms.lots .whom{flex-basis:66px}.whoms.lots.l{padding-right:110px}.whoms.lots.r{padding-left:110px}
+/* four or more gifts: smaller cards, one row */
+.evgot:has(.card:nth-child(4)){--cw:22.5vw;gap:6px}}
+@media (min-width:1701px) and (min-height:881px){.items>.say1{min-width:560px;text-align:center}}

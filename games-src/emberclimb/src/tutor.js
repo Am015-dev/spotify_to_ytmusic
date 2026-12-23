@@ -22,7 +22,7 @@
   // ---- one line beside a thing (sel); it moves with the thing when the table is laid again and leaves with it
   var T = null;
   function drop() { if (T) T.d.remove(); T = null; }
-  function place() { if (!T) return; var el = $(T.sel); if (!el || !el.getBoundingClientRect().width || $('.itip') || $('.ec-potpop') || $('.w4boss')) return drop(); UI.besides(T.d, el); }
+  function place() { if (!T) return; var el = $(T.sel); if (!el || !el.getBoundingClientRect().width || $('.itip') || $('.ec-potpop') || $('.w4boss')) return drop(); UI.besides(T.d, el); if (el.classList.contains('t-rm') && innerWidth < 700) { var r = el.getBoundingClientRect(); if (r.left < 20) { T.d.style.left = r.right + 4 + 'px'; T.d.style.maxWidth = innerWidth - r.right - 10 + 'px'; T.d.style.top = r.top + 'px'; T.d.style.bottom = 'auto'; } } }   // phone shop: the last row is empty beside "Remove a card", so no ware is covered
   function show(sel, title, text) {
     drop(); var d = document.createElement('div'), s = document.createElement('span'); d.className = 'ectip'; d.setAttribute('role', 'status'); if (title) { var b = document.createElement('b'); b.textContent = title; d.appendChild(b); } s.textContent = text; d.appendChild(s);
     document.body.appendChild(d); T = { d: d, sel: sel, end: Date.now() + UI.readMs(text) + 2000 }; place();

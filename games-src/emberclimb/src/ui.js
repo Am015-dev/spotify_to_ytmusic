@@ -443,7 +443,7 @@
   // choices outside fights: which card to upgrade, remove or change, which of the cards on the table to take
   // the aim, said before the first choice: who stands at the top of this act
   function aimSlip(g, t) { var m = D.ENEMIES[g.boss]; return h('div', 'chip aim', (t || '') + 'Your aim: climb ' + g.F + ' rooms and beat ' + m.name + ' at the top.'); }
-  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'upgrade a card' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.', give: 'choose the card you give away.', deck: (t.rare ? 'whose rare card?' : 'which reward deck?') + ' Pick ' + (3 - (t.picks || []).length) + '.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
+  function tdSay(g) { var t = g.td[0], w = g.hs.length > 1 ? D.H[g.hs[t.h].k].name.split(' ')[0] + ': ' : '', m = g.td.filter(function (x) { return x.k === t.k && x.h === t.h; }).length; return w + ({ card: 'take a card, or none.', rare: 'take a rare card, or none.', cless: 'take a colourless card, or none.', upg: 'tap a card to upgrade it' + (t.flt ? (t.flt === 'A' ? ' (Attack)' : ' (Skill)') : '') + '.', rem: 'remove a card.', xform: 'transform a card: the top reward card comes.', give: 'choose the card you give away.', deck: (t.rare ? 'whose rare card?' : 'which reward deck?') + ' Pick ' + (3 - (t.picks || []).length) + '.' })[t.k] + (m > 1 ? ' ' + m + ' to go.' : ''); }
   function tdWin(g) {
     var t = g.td[0], hh = g.hs[t.h], ov, go = function (i) { E.performMove({ t: 'td', i: i }); UI.pickSel = -1; render(); };
     if (t.k === 'deck' && !t.ids) { ov = h('div', 'ov'); ov.appendChild(h('h2', '', tdSay(g))); var dp = h('div', 'pkrow'); E.validMoves().forEach(function (m) { if (m.t !== 'td' || m.i < 0) return; var k = E.DECKS[m.i], b = on(h('button', 'btn', k === 'n' ? 'Colourless' : D.H[k].role), function () { go(m.i); }); b.setAttribute('data-td', m.i); dp.appendChild(b); }); ov.appendChild(dp); }
@@ -633,17 +633,17 @@
     if (r.gold) s.appendChild(h('div', 'chip', '+' + r.gold + ' gold')); if (r.relics && Object.keys(r.cards).length) s.classList.add('tight');
     // R7: a taken potion / relic stays as a greyed "Taken" tile, so nothing below jumps under the next tap
     r.pots.forEach(function (pt, i) { var tk = r.took['p' + i], full = !tk && g.pots.length >= g.pslots, pb = on(h('button', 'item' + (tk ? ' taken' : ''), null, [A('pot-' + pt, D.POTIONS[pt].name, { ph: '#5a8a5a' }), h('b', '', (tk ? '\u2713 ' : '') + D.POTIONS[pt].name), h('span', '', tk ? 'Taken: on your belt' : full ? 'Belt full: use or discard one first.' : D.POTIONS[pt].t)]), function () { if (tk) return; if (!E.performMove({ t: 'takepot', i: i })) toast('Your belt is full'); render(); }); if (tk) pb.disabled = true; s.appendChild(pb); });
-    if (r.relics) { var rl = h('div', 'picks'); r.relics.forEach(function (id, i) { if (!id) return; var tk = !!r.took['r' + i], gone = !tk && !!r.took.relic; var b = on(h('button', 'item' + (tk || gone ? ' taken' : ''), null, [A('relic-' + id, D.RELICS[id].name, { ph: '#8a6a2a' }), h('b', '', (tk ? '\u2713 ' : '') + D.RELICS[id].name), h('span', '', (g.hs.length > 1 && !r.boss && !g.cyr ? D.H[g.hs[i % g.hs.length].k].name.split(' ')[0] + ': ' : '') + (tk ? 'taken' : gone ? 'not taken' : D.RELICS[id].t))]), function () { if (tk || gone) return; E.performMove({ t: 'relic', i: i }); render(); }); if (tk || gone) b.disabled = true; rl.appendChild(b); }); if (!r.took.relic) s.appendChild(h('div', 'sub say1', r.nrel > 1 ? 'Tap a relic for each hero.' : 'Tap a relic to take it.')); s.appendChild(rl); }
+    if (r.relics) { var rl = h('div', 'picks'); r.relics.forEach(function (id, i) { if (!id) return; var tk = !!r.took['r' + i], gone = !tk && !!r.took.relic; var b = on(h('button', 'item' + (tk || gone ? ' taken' : ''), null, [A('relic-' + id, D.RELICS[id].name, { ph: '#8a6a2a' }), h('b', '', (tk ? '\u2713 ' : '') + D.RELICS[id].name), h('span', '', (g.hs.length > 1 && !r.boss && !g.cyr ? D.H[g.hs[i % g.hs.length].k].name.split(' ')[0] + ': ' : '') + (tk ? 'taken' : gone ? 'not taken' : D.RELICS[id].t))]), function () { if (tk || gone) return; E.performMove({ t: 'relic', i: i }); render(); }); if (tk || gone) b.disabled = true; rl.appendChild(b); }); if (!r.took.relic) s.appendChild(h('div', 'sub say1', r.nrel > 1 ? 'Tap a relic for each hero.' : 'First tap a relic to take it.')); s.appendChild(rl); }
     if (E.validMoves().some(function (m) { return m.t === 'key'; })) { var kb = on(h('button', 'btn alt keyb', 'Take no relic: win the blue key'), function () { E.performMove({ t: 'key', k: 's' }); render(); }); kb.id = 'key-s'; s.appendChild(kb); }
     var act = h('div', 'rwact');   // R21: Skip + Continue in one row that sticks to the bottom of the reward, so it never falls below the fold
     var asked = 0;   // several heroes: one choice on the table at a time
     Object.keys(r.cards).forEach(function (hi) {
       if (r.took['c' + hi]) { s.appendChild(h('div', 'sub w7done', (UI.rwNote && UI.rwNote[rk + ':' + hi]) || 'Card choice done.')); return; } if (asked++) return; if (g.hs.length > 1) s.appendChild(h('div', 'sub say1', D.H[g.hs[hi].k].name.split(' ')[0] + ': tap one card to add it.'));
-      else s.appendChild(h('div', 'sub say1', 'Tap one card to add it to your deck.'));
+      else s.appendChild(h('div', 'sub say1', r.relics && !r.took.relic ? 'Then tap one card for your deck.' : 'Tap one card to add it to your deck.'));
       var pk = h('div', 'picks'); r.cards[hi].forEach(function (id, i) { var c = cardEl({ id: id, u: r.up ? 1 : 0 }); c.setAttribute('data-pick', i); c.classList.add('w4rw'); if (D.CARDS[id].rar === 'r') (c.querySelector('.cart') || c).appendChild(h('span', 'w4vt', 'rare')); on(c, function () { if (!tutOk({ type: 'tap', w: 'pick', i: i })) return; UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = '\u2713 ' + D.CARDS[id].name + ' added to your deck.'; E.performMove({ t: 'pick', h: +hi, i: i }); render(); }); pk.appendChild(c); }); s.appendChild(pk); var kr = kwBox(r.cards[hi].map(function (id) { return { id: id, u: r.up ? 1 : 0 }; })); if (kr) s.appendChild(kr);
-      act.appendChild(on(h('button', 'btn alt', 'Skip'), function () { UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = 'Card skipped: your deck stays lean.'; E.performMove({ t: 'skip', h: +hi }); render(); }));
+      act.appendChild(on(h('button', 'btn alt', 'Skip the card'), function () { UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = 'Card skipped: your deck stays lean.'; E.performMove({ t: 'skip', h: +hi }); render(); }));
     });
-    var lv = on(h('button', 'btn' + (Object.keys(r.cards).some(function (hi) { return !r.took['c' + hi]; }) ? ' alt' : ''), 'Continue'), function () { E.performMove({ t: 'leave' }); render(); }); lv.id = 'leave'; if (!asked && !(r.relics && !r.took.relic)) s.appendChild(h('div', 'sub say1', 'Done here. Tap Continue.')); if (g.hs.length === 1 || !asked) act.appendChild(lv); s.appendChild(act);
+    var lv = on(h('button', 'btn' + (Object.keys(r.cards).some(function (hi) { return !r.took['c' + hi]; }) ? ' alt' : ''), asked || (r.relics && !r.took.relic) ? 'Leave the rest' : 'Continue'), function () { E.performMove({ t: 'leave' }); render(); }); lv.id = 'leave'; if (!asked && !(r.relics && !r.took.relic)) s.appendChild(h('div', 'sub say1', 'Done here. Tap Continue.')); if (g.hs.length === 1 || !asked) act.appendChild(lv); s.appendChild(act);
     hud(); app.appendChild(s);
   }
   // W420: one-line fight rating + reward value tags
@@ -657,16 +657,15 @@
   function distinct(deck, ok) { var o = {}, L = []; deck.forEach(function (c, i) { if (!ok(c, i)) return; var k = c.id + '|' + c.u; if (o[k]) o[k].n++; else L.push(o[k] = { i: i, c: c, n: 1 }); }); return L; }   // equal cards of a deck: one of them stands for all
   function pileEl(q) { var el = cardEl(q.c); if (q.n > 1) el.appendChild(h('b', 'xn', '\u00d7' + q.n)); return el; }
   function deckPicker(title, hi, filter, cb, up) {
-    var g = G(), ov = h('div', 'ov'); ov.appendChild(h('h2', '', title, [on(h('button', 'x', '✕'), function () { UI.ov = null; UI.pickSel = -1; render(); })]));
-    var ps = UI.pickSel != null ? UI.pickSel : -1, pc = up && ps >= 0 ? g.hs[hi].deck[ps] : null;
-    if (up) {
-      var pv = h('div', 'ec-upv');
-      if (pc) { var a0 = cardEl(pc), a1 = cardEl({ id: pc.id, u: 1 }); pv.appendChild(a0); pv.appendChild(h('span', 'arr', '→')); pv.appendChild(a1);
-        var ok = on(h('button', 'btn', 'Upgrade ' + D.CARDS[pc.id].name), function () { UI.pickSel = -1; cb(ps); }); ok.id = 'upg-ok'; pv.appendChild(ok); }
-      else pv.appendChild(h('div', 'sub', 'Tap a card to see it upgraded.'));
-      ov.appendChild(pv);
-    }
-    var gr = h('div', 'grid'); distinct(g.hs[hi].deck, filter).forEach(function (q) { var i = q.i, el = pileEl(q); el.setAttribute('data-di', hi + ':' + i); if (up && i === ps) el.classList.add('sel'); on(el, function () { if (up) { UI.pickSel = i; render(); } else cb(i); }); gr.appendChild(el); });
+    var g = G(), ov = h('div', 'ov'), ps = UI.pickSel != null ? UI.pickSel : -1, L = distinct(g.hs[hi].deck, filter), mid = !wide() && L.length > 6 ? 6 : 0, gr = h('div', 'grid'), hd = h('h2', '', title, [on(h('button', 'x', '✕'), function () { UI.ov = null; UI.pickSel = -1; render(); })]);
+    if (!mid) ov.appendChild(hd);
+    L.forEach(function (q, n) {   // phone, a long list: the line stands in the middle of the cards, so it is never far from the one you want
+      if (mid && n === mid) { ov.appendChild(gr); ov.appendChild(hd); ov.classList.add('mid'); gr = h('div', 'grid'); }
+      var i = q.i, on1 = up && i === ps, el = pileEl(on1 ? { c: { id: q.c.id, u: 1 }, n: q.n } : q); el.setAttribute('data-di', hi + ':' + i);
+      on(el, function () { if (up && UI.pickSel !== i) { UI.pickSel = i; render(); } else { UI.pickSel = -1; cb(i); } });
+      if (on1) { el.classList.add('sel'); var ok = on(h('button', 'btn upb', 'Upgrade'), function () { UI.pickSel = -1; cb(i); }); ok.id = 'upg-ok'; ok.setAttribute('aria-label', 'Upgrade ' + D.CARDS[q.c.id].name); el.appendChild(ok); }   // the card is turned over where it lies; the button lies on it
+      gr.appendChild(el);
+    });
     ov.appendChild(gr); return ov;
   }
   function rest() {
@@ -705,7 +704,7 @@
       ov = h('div', 'ov'); ov.appendChild(h('h2', '', UI.ov === 'deck' ? 'Your deck' : UI.ov === 'draw' ? 'Draw pile' : 'Discard pile', [on(h('button', 'x', '✕'), close)]));
       var gg = h('div', 'grid'), cards = []; if (UI.ov === 'deck') g.hs.forEach(function (x) { cards = cards.concat(x.deck); }); else { var cu = g.hs[g.b.cur]; cards = UI.ov === 'draw' ? cu.draw.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }) : cu.disc; }
       cards.forEach(function (c) { gg.appendChild(cardEl(c)); }); ov.appendChild(gg);
-    } else if (UI.ov === 'smith') { var hi = g.rest.todo[0]; ov = deckPicker('Upgrade which card?', hi, E.canUp, function (i) { E.performMove({ t: 'upg', h: hi, c: i }); UI.ov = null; render(); toast('Upgraded ' + D.CARDS[G().hs[hi].deck[i].id].name + '+', 2200); }, 1); }
+    } else if (UI.ov === 'smith') { var hi = g.rest.todo[0]; ov = deckPicker('Tap a card to see its better side.', hi, E.canUp, function (i) { E.performMove({ t: 'upg', h: hi, c: i }); UI.ov = null; render(); toast('Upgraded ' + D.CARDS[G().hs[hi].deck[i].id].name + '+', 2200); }, 1); }
     else if (UI.ov === 'remove') { ov = h('div', 'ov'); ov.appendChild(h('h2', '', 'Remove which card?', [on(h('button', 'x', '✕'), close)])); var gr2 = h('div', 'grid'); g.hs.forEach(function (x, hi) { distinct(x.deck, function (c) { return E.canRem(c) && g.shop.remh.indexOf(hi) < 0; }).forEach(function (q) { var i = q.i, el = pileEl(q); el.setAttribute('data-di', hi + ':' + i); on(el, function () { E.performMove({ t: 'remove', h: hi, c: i }); UI.ov = null; render(); }); gr2.appendChild(el); }); }); ov.appendChild(gr2); }
     if (ov) { onTable(ov); ov.addEventListener('click', function (e) { if (e.target === ov) close(); }); app.appendChild(ov); }
   }
