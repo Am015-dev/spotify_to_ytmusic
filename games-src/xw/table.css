@@ -241,3 +241,12 @@ html #modal .dlg.start .launchbar.two .na-play:not(.primary) small{color:#fff}
 #bfhint .bfnew{display:block;font-size:14px;font-weight:600;line-height:1.25}#bfhint .bfnew button{pointer-events:auto;border:0;background:none;color:#ffd27a;font:inherit;text-decoration:underline;padding:10px 6px;margin:-10px 0}
 .dlg.start .fleet{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media (max-width:599px){.dlg.start .fleet{gap:4px}html #modal .dlg.start .fleet .btn{font-size:15px;padding:6px 4px;border:2px solid #6a63b8!important;border-image:none!important;background:#c9ced6!important;border-radius:12px}html #modal .dlg.start .fleet .btn.on{background:#ffd98a!important}.dlg.start .sides{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dlg.start .sides .btn{grid-column:1/-1}}
+/* phone: line and buttons at the tray's top edge, next to the board; the cards and the dice lie below them */
+html.bf.bf-play:not(.bf-wide) #bfbar{top:calc(100% - var(--tray,290px));justify-content:flex-start}
+html.bf.bf-play:not(.bf-wide) #bfside.strip{bottom:calc(2px + var(--sab,0px));z-index:9}
+html.bf.bf-play:not(.bf-wide) :is(#bfdice,#bfdice.res){bottom:var(--sab,0px);z-index:9;border-radius:14px}
+html.bf.bf-play:not(.bf-wide) #bfagain{z-index:10}
+/* laptop: the dial opens beside the ships, not in the far corner; a question has its story in small print above it */
+html.bf-wide #bfdial{left:calc(16.5% + 8px)}
+#bfhint .bfabout{display:block;font:600 16px/1.25 "Exo 2",sans-serif;color:#dfe3f2;margin-bottom:2px}
+html.bf-wide #bfbtns{flex-wrap:wrap}
