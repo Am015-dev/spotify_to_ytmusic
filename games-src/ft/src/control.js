@@ -64,7 +64,7 @@ function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);
   switch(G.step){
   case 'move':
     if(G.move){const mv=G.move,h=sortP(mv.hand),st=by('step'),last=h.length===1&&st.length===1?foresee({s:mv.start,e:st[0].tile,c:h[0],path:mv.path.concat(st[0].tile)}):null;
-      return {text:last?`Touch it to end there.<small>${tellWalk(last)}</small>`:h.length===1?`Last one: it joins another ${MNAME[h[0]]}. Touch a lit tile.`:UI.dropAt!=null?`Choose who stays on ${the(G.board[UI.dropAt])}.`:'Touch the next tile.',pts:last&&last.sure?last.pts:null,ok:last&&UI.mode==='ph'?undoBtn():'',btns:last&&UI.mode==='ph'?'':`<span class="hand" aria-label="In your hand">${UI.dropAt!=null?stayBtns(UI.dropAt):h.map(c=>pawn(c)).join('')}</span>`+(mv.drops.length?undoBtn():doBtn({act:'undo'},'Put back',''))}}
+      return {text:last?`Touch it to end there.<small>${tellWalk(last)}</small>`:h.length===1?`Last one: it joins another ${MNAME[h[0]]}. Touch a lit tile.`:UI.dropAt!=null?`Choose who stays on ${the(G.board[UI.dropAt])}.`:'Touch the next tile.',pts:last&&last.sure?last.pts:null,ok:last&&UI.mode==='ph'?undoBtn():'',btns:last&&UI.mode==='ph'?'':(UI.dropAt!=null?'':`<span class="hand" aria-label="In your hand">${h.map(c=>pawn(c)).join('')}</span>`)+(mv.drops.length?undoBtn():doBtn({act:'undo'},'Put back',''))}}
     const hint=UI.hint===hintKey()?'':ui('hint','Hint','quiet'),pt=ideas()[0];
     {const again=p.markers>1&&G.order.slice(0,G.turnIdx).some(k=>k.p===p.i);return {text:pt?`Look at ${the(G.board[pt.s])}: its people can end among ${MPLUR[pt.c]}.`:(UI.sayLog===G.logN?esc(UI.say)+' ':again?'Second turn. ':'')+'Touch a tile to lift its people.',btns:hint+(UI.mode==='pc'?'':powBtns(L))}}
   case 'tribe':{const a=G.act,tr=by('tribe');
@@ -85,7 +85,7 @@ function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);
   case 'sell':{const kinds=[...new Set(p.res)],end=by('end')[0];
     if(UI.sell){const n=UI.sell.length;return {text:`Sell ${n} different good${n===1?'':'s'} for ${sellValue(n)||0} coins. Touch goods to change.`,two:2,[UI.mode==='pc'?'pre':'ok']:n?doBtn({act:'sell',kinds:UI.sell.slice().sort()},UI.mode==='pc'?`Sell for ${sellValue(n)}`:'Sell','go'):'',btns:(`<span class="hand shop">${kinds.map(r=>`<button type="button" class="hp${UI.sell.includes(r)?' on':''}" data-good="${r}" aria-label="${RNAME[r]}">${pic('good-'+r)}</button>`).join('')}</span>`)+ui('cancel','Keep them','')}}
     if(autoMove())return {text:esc(UI.say)};
-    return {text:'End your turn.'+(gainLine()?`<small>${esc(gainLine())}</small>`:''),btns:doBtn(end,'End turn','go')+(kinds.length?ui('sell','Sell goods',''):'')+(UI.mode!=='pc'?powBtns(L):'')+undoBtn()}}}
+    return {text:'End your turn.'+(gainLine()?`<small>${esc(gainLine())}</small>`:''),two:UI.mode==='ph'?2:0,btns:doBtn(end,'End turn','go')+(kinds.length?ui('sell','Sell goods',''):'')+(UI.mode!=='pc'?powBtns(L):'')+undoBtn()}}}
   return {text:''}}
 const bigTray=()=>UI.mode==='pc'&&innerWidth>=1700;   // room for the djinns' prices beside the line
 // phone: the faces lie in the line's own slip; the touched one says what it does and shows its price beside the words

@@ -184,3 +184,5 @@ html[data-mode=pc] #tray.two .say p small{display:inline;margin-left:8px}
 html[data-mode=ph] .shop .dj1{flex:0 1 42px}html[data-mode=ph] #tray.col .btns .btn{padding-left:8px;padding-right:8px}
 html[data-mode=pc] #tray{justify-content:center}html[data-mode=pc] #tray .say{flex:0 1 auto}html[data-mode=pc] #tray.two .btns,html[data-mode=pc] #tray.col .btns{justify-content:center}
 html[data-mode=pc] #tray.col .path{flex:none;padding-top:7px}html[data-mode=pc] #tray.col .stone{width:44px;height:40px}
+html[data-mode=ph] #tray:has(.path){padding:1px 8px;gap:0}html[data-mode=ph] #tray .say p small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html[data-mode=ph] #tray .btns{justify-content:safe center}html[data-mode=ph] #tray .shop{flex:0 1 auto}
