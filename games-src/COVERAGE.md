@@ -237,7 +237,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
 | vinegrave | Two solo add-ons: crew goals and fierce crew | 2 of 2 | 11 of 11 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | Leaders and two temples | 18 of 19 | 40 of 40 | 0 | 1 | 0 | 0 | incomplete |
-| vinegrave | The second story and two more temples | 17 of 26 | 21 of 32 | 0 | 1 | 18 | 1 | incomplete |
+| vinegrave | The second story and two more temples | 22 of 26 | 31 of 32 | 1 | 2 | 2 | 0 | incomplete |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
 | wickdeep | The base game | 19 of 24 | 382 of 402 | 10 | 14 | 1 | 0 | incomplete |

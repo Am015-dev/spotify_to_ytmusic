@@ -3,7 +3,7 @@ const RIVALS = ['Tamsin Reed', 'Dr Okoro Bell', 'Mira Holt'], LIKES = { 'Tamsin 
 function startGame(mode, o) {
   o = o || {}; clearTimeout(wait.t); wait.fn = null; const np = o.np || 2, seats = [];
   for (let i = 0; i < np; i++) seats.push(mode === 'hot' ? { name: 'Player ' + (i + 1) } : i === 0 ? { name: 'You' } : { name: (o.names && o.names[i - 1]) || RIVALS[(i - 1) % 3], ai: o.lvl || 'normal' }); seats.forEach(s => { if (s.ai) s.style = LIKES[s.name] || 'mixed'; }); if (o.seats) seats.splice(0, 9, ...o.seats);
-  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce });
+  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce, story: o.story });
   UI.mode = mode; UI.humans = seats.map((s, i) => s.ai ? -1 : i).filter(i => i >= 0); UI.view = UI.humans[0] || 0; UI.camp = o.camp || null; UI.resDone = false;
   if (o.setup) o.setup(G); enterGame(); return G;
 }
@@ -49,7 +49,7 @@ function scoreTable() {
   return `<table class="sct"><tr><th></th>${P.map(x => `<th><span class="pwn">${PIC.pawn(x.i >= 0 ? HEX[x.i] : GREY)}</span>${esc(short(x.i))}</th>`).join('')}</tr>${CATS.map(c => `<tr><td>${catPic(c[1])}${c[2]}</td>${P.map(x => `<td>${x.sc[c[0]] || 0}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Points</td>${P.map(x => `<td>${x.sc.total}</td>`).join('')}</tr></table>`;
 }
 function showResult() {
-  if (!G || G.phase !== 'over') return; const r = $('#rs'), def = UI.camp && typeof GXC !== 'undefined' && GXC.active() ? UI.camp : null, one = UI.humans.length === 1, me = UI.humans[0] || 0, iWon = one ? G.winner === me : G.winner >= 0, ok = def ? campIsWon(G, def) : iWon, m = def ? campMetrics(G) : null, T = table(), won = G.winner;
+  if (!G || G.phase !== 'over') return; if (stS()) return taleResult(); const r = $('#rs'), def = UI.camp && typeof GXC !== 'undefined' && GXC.active() ? UI.camp : null, one = UI.humans.length === 1, me = UI.humans[0] || 0, iWon = one ? G.winner === me : G.winner >= 0, ok = def ? campIsWon(G, def) : iWon, m = def ? campMetrics(G) : null, T = table(), won = G.winner;
   const mine = VG.score(G, me).total, rest = T.P.filter(x => x.i !== me).map(x => x.n), best = rest.length ? Math.max.apply(null, rest) : 0, tie = T.P.filter(x => x.n === Math.max.apply(null, T.P.map(y => y.n))).length > 1;
   const head = def ? (ok ? 'Stop won' : 'Stop lost') : won === -1 ? 'A tie' : one ? (iWon ? 'You win' : short(won) + ' wins') : G.p[won].name + ' wins';
   const why = won === -1 ? 'Same points, same climb.' : tie ? 'Equal points. The first in the temple wins, then the higher climb.' : `${one ? `${mine} to ${best}` : ''}${T.why ? (one ? ', ' : '') + 'by ' + T.why.replace('climb', 'the climb').replace('temple', 'temple tiles') : ''}.`;
@@ -104,7 +104,7 @@ function menu() {
     game: S => { S.appendChild(GX.row("The rival's turn", GX.seg([['calm', 'Calm'], ['fast', 'Fast']], UI.prefs.pace || 'calm', v => { UI.prefs.pace = v; savePrefs(); }, "The rival's turn"), 'A tap always hurries it')); const c = document.createElement('button'); c.type = 'button'; c.className = 'btn'; c.textContent = 'All cards'; c.addEventListener('click', () => GX.show('refd')); S.appendChild(GX.row('Every card and place', c)); },
     about: { name: 'Vinegrave', version: '2.0', text: 'An original island expedition for the Game Night Shelf. All pictures on the table are drawn for this game.' } });
 }
-function restartGame() { if (UI.camp && typeof GXC !== 'undefined') { const id = UI.camp.id; closeRes(); try { GXC.play(id); } catch (e) { UIACT.quick(); } return; } closeRes(); if (UI.mode === 'first') return startFirst(); if (G && UI.mode === 'hot') return startGame('hot', { np: G.np }); UIACT.quick(); }
+function restartGame() { if (UI.camp && typeof GXC !== 'undefined') { const id = UI.camp.id; closeRes(); try { GXC.play(id); } catch (e) { UIACT.quick(); } return; } closeRes(); if (stS()) return UIACT.taleagain(); if (UI.mode === 'first') return startFirst(); if (G && UI.mode === 'hot') return startGame('hot', { np: G.np }); UIACT.quick(); }
 // ---------------------------------------------------------------- music (silent until files exist in media/music)
 function musicSlot() { if (!G || !$('#start').hidden) return ['tavern', 0]; if (G.phase === 'over') return [G.winner === UI.humans[0] ? 'victory' : 'defeat', 1]; if (UI.camp && UI.camp.boss) return ['fight', 0]; return ['main', 0]; }
 function musicInit() {

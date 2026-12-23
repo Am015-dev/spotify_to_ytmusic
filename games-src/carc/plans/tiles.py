@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tiles of the added boxes, read from public tile pictures. Writes ../game/src/exp-data.js.
+hill = tie-breaker hill, vin = vineyard, split = one side shared by two pieces (1 = side 1 by both towns, 2 = side 1 by both fields), own = our own face (the published one is not public).
 Line: id | set | name | copies | edges NESW | towns | roads | fields | flags. Sides 0..3 = N,E,S,W; halves 0..7 clockwise from the NW corner.
 Towns "01p" = sides 0 and 1 with a banner, "02pp" two banners; roads "23"; fields "4567" or "in01" = no half edge, touches towns 0 and 1."""
 import json, os
@@ -77,6 +78,23 @@ SP_F_b|sp|Bazaar in the fields|1|FFFF|||01234567|baz=1
 SP_R_b|sp|Lane to a bazaar|1|FFRF||2|01234567|baz=1
 SP_RFR_b|sp|Two roads meet at a bazaar|2|RFRF||0 2|1234 0567|baz=1
 SP_RFrM|sp|Priory above a straight road|1|FRFR||13|0127 3456|mon=1 side=1
+HI_CfCf_v|hi|Two towns back to back, vineyard|1|FCFC|1 3||01 45|vin=1
+HI_CRc_v|hi|Road from a town gate past a vineyard|1|FRCC|2 3|1|012 3|vin=1
+HI_RrC_h|hi|Town edge, bend north to east, hill|1|RRFC|3|01|0345 12|hill=1
+HI_RxR_h|hi|Road through a hamlet, hill|1|RFRF||0 2|1234 0567|hill=1
+HI_LCRr|hi|Priory between a town and a bend|2|CRRF|0|12|2567 34|mon=1
+HI_CcSp_v|hi|Two towns share one side, vineyard|1|CCCF|01 2||67|vin=1 split=1
+HI_FcSp_v|hi|Two fields share one side, vineyard|1|FFFC|3||012 345|vin=1 split=2
+HI_C_h|hi|Town edge under a hill|1|CFFF|0||234567|hill=1 own=1
+HI_Cc_h|hi|Corner town by a hill|1|CCFF|01||4567|hill=1 own=1
+HI_CFc_h|hi|Two town edges with a hill between|1|CFCF|0 2||2367|hill=1 own=1
+HI_RFR_h|hi|Straight road by a hill|1|FRFR||13|0127 3456|hill=1 own=1
+HI_RRR_h|hi|Three-way junction by a hill|1|FRRR||1 2 3|0127 34 56|hill=1 own=1
+HI_CcRr_h|hi|Corner town and a bend by a hill|1|CCRR|01|23|47 56|hill=1 own=1
+HI_F_v|hi|Vineyard in the fields|1|FFFF|||01234567|vin=1 own=1
+HI_C_v|hi|Town edge and a vineyard|1|CFFF|0||234567|vin=1 own=1
+HI_Rr_v|hi|Bend round a vineyard|1|FFRR||23|012347 56|vin=1 own=1
+HI_CRR_v|hi|Town edge, straight road, vineyard|1|CRFR|0|13|27 3456|vin=1 own=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -92,6 +110,9 @@ for l in T.strip().split('\n'):
         t, _, more = t.partition('t')   # "56t01": also touches towns 0 and 1 (seen on the picture)
         h = [int(x) for x in t]
         o['F'].append({'h': h, 'ac': [k for k, d in enumerate(o['C']) if any(q in h for sd in d['e'] for q in ((2*sd+7) % 8, (2*sd+2) % 8)) or str(k) in more]})
+    if i == 'HI_CRc_v': o['F'][1]['ac'] = [0, 1]
+    if i == 'HI_CfCf_v':
+        for f in o['F']: f['ac'] = [0, 1]
     if i == 'AB_Cp':
         for f in o['F']: f['ac'] = [0]
     if i in ('KR_CcRR', 'TW_CcRF'):   # the corner town reaches the far corner of the tile, so every field beside a lane touches it
@@ -104,11 +125,12 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
 assert cnt('baz', 'sp') == 8
+assert (cnt('hill', 'hi'), cnt('vin', 'hi'), cnt('mon', 'hi')) == (8, 8, 2)
 assert (cnt('vol'), cnt('wyr'), cnt('gate'), cnt('lady')) == (6, 12, 6, 6)
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
