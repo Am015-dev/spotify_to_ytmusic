@@ -22,7 +22,8 @@
     F4: '-0.7 -3.5 3.6 53.8 4.3 -0.5 67.1 0 0.2 8.3 79 33.5 5.9 5 65.5 -3.3 26.1 27.1 3.1 7.9 1.8 1.4 17.2 2.8 27.5 8 6.6 1.8 8.7 9.8 -0.3 12.3 -5.3 19.7 -1.4 11.3 0.4 52.7 3.6 28.6 25.2 21.4 -14.4 46.3 -5.3 0.6 -4.8 -1.8 -0.4 2.1 -10.6 17.2 3.8 9.6 13.2 1.5 6 20 3.6 105.3 0.6 2 25.2 -14.1 120.7 1 0.4 -3 -4.2 7.4 -14.7 5.3 9.3 3.5 4.5 6.4 0.9 -1 -4.2 -3.2 -1.2 5.8 5.2 10.3 16.7 -5.2 3.9 2.9 7.7 -5.7 1.8 -2.7 -1.2 4.6 -0.2 -0.5 0.8 1.1'
   };
   Object.keys(TUNE).forEach(function (k) { var o = JSON.parse(SHAPE), a = TUNE[k].split(' '); Object.keys(W0).forEach(function (q, i) { o[q] = a[i] == null ? W0[q] : +a[i]; }); TUNE[k] = o; });
-  function weights(G) { var k = G.stage + (G.solo ? 3 : G.np); return G.stage && (G.stage === 'F' && G.keys >= 3 && TUNE[k + 'z'] || TUNE[k]) || W0; }   // chapter F: other habits once three Keys are won
+  function weights(G) { var W = weights0(G); return W === W0 && own ? OWN : W; }
+  function weights0(G) { var k = G.stage + (G.solo ? 3 : G.np); return G.stage && (G.stage === 'F' && G.keys >= 3 && TUNE[k + 'z'] || TUNE[k]) || W0; }   // chapter F: other habits once three Keys are won
   function lastNum(row) { for (var i = row.cards.length - 1; i >= 0; i--) if (!ED.isPrism(row.cards[i].card)) return row.cards[i].card.n; return null; }
   function byId(S, id) { for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
   function curseOf(id) { return ED.ETERNALS[id].curse; }
@@ -186,6 +187,9 @@
     if (G.half && (m.t === 'field' || m.t === 'river' || m.t === 'cover')) v -= W.half;   // B4: a second card of a half turn
     return v - keep;
   }
+  // the bulb: what is good for my own cards. What the others need (who runs dry, whose stone lies where) is mine to see
+  var own = false, OWN = Object.assign({}, W0, { low: 0, low3: 0, lowO: 0, w1: 0, starve: 0, two: 0, two2: 0, two3: 0, two4: 0, disc: 0 });
+  function hint(G) { own = true; try { return best(G); } finally { own = false; } }
   function best(G, rnd, noise) {
     var M = ED.legalMoves(G), b = null, bv = -1e9;
     M.forEach(function (m) { var v = score(G, m) + (rnd ? rnd() * (noise || 0.5) : 0); if (v > bv) { bv = v; b = m; } });
@@ -293,6 +297,6 @@
     while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : o.policy === 'smart' ? think(G, o) : o.policy === 'team' ? teamMove(G) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
     return G;
   }
-  var B = { W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, think: think, teamMove: teamMove, signal: signal, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
+  var B = { W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, hint: hint, think: think, teamMove: teamMove, signal: signal, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
   if (typeof module !== 'undefined' && module.exports) module.exports = B; else root.EDBOT = B;
 })(this);

@@ -307,6 +307,7 @@ html:not(.bf-land) #bf .bf-table{flex:none;height:var(--th);margin:4px 6px 0}
 html:not(.bf-land) #bf .bf-side{padding:0 4px 4px}
 html:not(.bf-land) #bf .bf-line,html:not(.bf-land) #bf .bf-line:has(.bf-bossb){position:static;height:50px;pointer-events:auto}
 html:not(.bf-land) #bf .bf-line .bf-bw{position:static}
+html:not(.bf-land) #bf .bf-line:has(.bf-flb) .bf-did{display:none}html:not(.bf-land) #bf .bf-line:has(.bf-flb) .bf-sayw{min-height:42px}
 #bf .bf-sayw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:0 1 auto;min-width:0;background:rgba(10,20,50,.84);border-radius:14px;padding:2px 12px}
 #bf .bf-sayw .bf-say,html.bf-land #bf .bf-line .bf-say{background:none;padding:0;max-width:100%}
 #bf .bf-did{font-weight:700!important;font-size:14px!important;line-height:1.15!important;color:#dfe8ff;max-width:100%;text-align:center;overflow-wrap:anywhere}
@@ -326,7 +327,7 @@ html.bf-wide #bf .bf-table{grid-area:1/1;margin:0;height:var(--th);min-width:0}
 html.bf-wide #bf .bf-side{grid-area:2/1;padding:0;justify-content:flex-start}
 html.bf-wide #bf .bf-riv{grid-area:1/2/3/3;align-self:start;align-content:start;height:calc(var(--rc)*6 + 178px);overflow:hidden;margin:0;width:auto;box-sizing:border-box;grid-template-rows:auto auto minmax(60px,auto)}
 html.bf-wide #bf .bf-line{height:64px;justify-content:flex-start;width:calc(var(--cs)*10.45 + 40px)}
-html.bf-wide #bf .bf-did{font-size:17px!important}html.bf.bf-wide #bf .bf-say{font-size:23px}
+html.bf-wide #bf .bf-flb{height:52px;font-size:21px}html.bf-wide #bf .bf-did{font-size:17px!important}html.bf.bf-wide #bf .bf-say{font-size:23px}
 html.bf-wide #bf .bf-sunlbl{transform:translate(-50%,-50%);box-sizing:border-box}
 html.bf-wide #bf .rv-say{width:calc(var(--rc)*10 + 30px)}
 html:not(.bf-land) #bf .bf-me{align-self:stretch;box-sizing:border-box}

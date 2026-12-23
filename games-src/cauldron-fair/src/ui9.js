@@ -5,6 +5,7 @@
 // and sends the same moves (act() with CF.moves()).
 const STG = { run: false, round: 0, tm: [], iv: [], dirty: false };
 const FORT_SHORT = {
+  bestnose: 'Most essence: roll the die, or flask.',
   lucky7: 'Exactly 7 white: droplet moves one.', spilled: 'If you boom, left rival takes a 2-chip.', doover: 'After chip 5: restart once.', twice: 'Bonus die rolls twice today.',
   thick: 'White limit is 9 today.', marrowfair: 'Orange chips move one extra today.', peek: 'Stop safely: draw 5, place one.', glint: 'Ruby space scores 2 points, even boomed.',
   spring: 'Flasks refill free tonight.', froth: 'First white chip may go back.', spark: 'Ruby space gives one extra ruby.', pick: 'Black chip, any 2-chip, or 3 rubies.',
@@ -194,16 +195,16 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
   const body = h('div.rsbody'); box.appendChild(body);
   if (kind === 'market' || kind === 'ruby') body.appendChild(sd.body);
   else {
-    if (!hotPriv) { const tab = h('div.dtable'); (kind === 'sheet' && isPh() ? ds.filter(d => d.p.seat === v) : ds).forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
+    if (!hotPriv) { const tab = h('div.dtable'); if (dec && myq.h === 'de') tab.appendChild(h('div.dord', 'Take the points, or go shopping.')); (kind === 'sheet' && isPh() ? ds.filter(d => d.p.seat === v) : ds).forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
     if (!hotPriv && kind === 'tally' && ds.length) body.appendChild(stgRace(ds, v, play, R));
     if (kind === 'sheet') { const sh = h('div.dsheet'); sh.appendChild(sd.body); body.appendChild(sh); }
     if (hotShared) body.appendChild(h('div.dwait', 'Next: private choices'));
   }
   const foot = h('div.rsfoot');
   const done = G.phase !== 'eval' && !myq && !hotShared;
-  const next = G.phase === 'over' ? 'See the final scores' : 'On to day ' + G.round;
+  const next = G.phase === 'over' ? 'See the final scores' : 'Go on to day ' + G.round;
   if (play || hold) { foot.hidden = true; }
-  else if (UI.rsFoot) UI.rsFoot.forEach(e => foot.appendChild(e));
+  else if (UI.rsFoot) { UI.rsFoot.forEach(e => foot.appendChild(e)); foot.hidden = !UI.rsFoot.length; }
   else if (hotShared) foot.appendChild(h('div.cbtns', h('button.btn.go', { 'data-a': 'hotgo', type: 'button' }, 'Next: private choices')));
   else {
     const btns = h('div.cbtns', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' });
@@ -242,28 +243,33 @@ function marketEl(p, q) {
     });
     st.appendChild(row); stalls.appendChild(st);
   }
-  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.appendChild(rubyBar(p)); UI.rubyShown = true; } else UI.rubyShown = false;
+  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight > innerWidth ? stalls.children[3] : null); UI.rubyShown = true; } else UI.rubyShown = false;
   const more = h('button.smore', { type: 'button', hidden: true, 'aria-label': 'Scroll down to more stalls' });
   more.addEventListener('click', ev => { ev.stopPropagation(); stalls.scrollBy({ top: stalls.clientHeight * .8, behavior: 'smooth' }); });
   wrap.appendChild(h('div.stw', stalls, more)); stalls.addEventListener('scroll', () => smoreUpd(stalls, more), { passive: true });
   requestAnimationFrame(() => { smoreUpd(stalls, more); stFit(stalls); smoreUpd(stalls, more); });
   // a tap on a chip the scroll edge cuts still buys it, and the stall slides fully into view
   stalls.addEventListener('click', ev => { const b = ev.target.closest('.tok,.rbt'), sx = ev.target.closest('.stall,.rbar'); if ((b && b.classList.contains('tcut')) || (!b && sx && sx.querySelector('.tout'))) { const s = sx; if (s) setTimeout(() => { const ns = s.isConnected ? s : null; if (ns) ns.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 0); } });
-  { const k = UI.shopPick, bk = k ? CF.bookOf(G, k[0]) : null;
+  let info, buyB; { const k = UI.shopPick, bk = k ? CF.bookOf(G, k[0]) : null;
     const ri = UI.shopInfo && UI.rubyShown ? RUBY_INFO[UI.shopInfo] : null;
-    let line = q.d.one ? 'One chip for these coins, apart from your shopping.' : q.d.extra ? 'A second stall: up to 2 chips, apart from your shopping.' : 'Tap a chip to see what it does. Buy up to 2, different colours.', buy = null;
-    if (ri) line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1));
+    let ord = q.d.one ? 'Tap one chip to buy it.' : 'Tap a chip. Buy up to 2.', line = q.d.one ? 'One chip for these coins, apart from your shopping.' : q.d.extra ? 'A second stall, apart from your shopping.' : 'Two different colours. A tap shows what a chip does.', buy = null;
+    if (ri) { ord = 'Tap a chip, or start the day.'; line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1)); }
     else if (bk) {
       const price = CF.price(G, k[0], +k.slice(1)), on = sel.indexOf(k) >= 0, rest = sel.filter(x => x[0] !== k[0]).reduce((a, x) => a + CF.price(G, x[0], +x.slice(1)), 0);
-      const why = on ? '' : !CF.bookOut(G, k[0]) ? 'On sale from day ' + D.BOOK_ROUND[k[0]] + '.' : G.supply[k] < 1 ? 'Sold out.' : price + rest > coins ? 'Costs ' + price + ', you have ' + (coins - rest) + ' coins.' : '';
+      const why = on ? '' : !CF.bookOut(G, k[0]) ? 'On sale from day ' + D.BOOK_ROUND[k[0]] + '.' : G.supply[k] < 1 ? 'Sold out.' : price + rest > coins ? 'Costs ' + price + ', you have ' + (coins - rest) + '.' : '';
       line = h('span', h('b', keyName(k) + ': '), bk.text);
-      buy = why ? h('b.swhy', why) : h('button.btn.go.sbuy', { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
+      ord = why ? why + (stalls.querySelector('.tok.tglow') ? ' Tap a lit chip.' : ' Start the day.') : !on ? 'Buy ' + keyName(k) + ', or tap another.' : sel.length < 2 && !q.d.one ? 'Tap one more chip, or start the day.' : 'Bag packed. Tap ' + nextLabel() + '.';
+      buy = why ? null : h('button.btn.go.sbuy', { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
     }
-    if (UI.noBuyWarn === G.round && !sel.length) line = h('b', 'You have ' + coins + ' coins and no chip. Coins do not carry over: tap again to leave.');
-    wrap.appendChild(h('div.sinfo' + (buy ? '.act' : ''), h('span.stx', line), buy)); }
+    if (UI.noBuyWarn === G.round && !sel.length) { ord = 'Coins do not keep. Buy, or start anyway.'; line = 'You have ' + coins + ' coins and no chip.'; }
+    info = h('div.sinfo', h('span.stx', h('b.sord', ord), h('span.sdesc', line))); buyB = buy; }
   const bagArt = KIT.ART.bag ? h('img.sbimg', { src: KIT.ART.bag, alt: '' }) : h('span.sbimg', { html: ico('bag', 56) });
   const bagz = h('div.shopbag', { 'aria-label': 'Your bag' }, bagArt, h('div.sbin', sel.length ? sel.map(k => h('button.sbc', { 'data-a': 'shopsel', 'data-k': k, type: 'button', 'aria-label': 'Take ' + keyName(k) + ' out again' }, chipN(k, 40))) : h('span.sbe', { html: ico('bag', 22) })));
-  UI.rsFoot = [h('div.shopfoot', bagz, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()))];
+  const foot = h('div.shopfoot', bagz, buyB, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()));
+  // the order, the bag and the buttons lie across the middle of the stalls: every chip is near them. Low screens keep them under the stalls
+  if (matchMedia('(min-width:1024px) and (min-height:900px),(orientation:portrait) and (min-height:700px)').matches) {
+    const n = stalls.children.length, cols = innerWidth >= 1024 ? 3 : 2; stalls.insertBefore(h('div.smid', info, foot), stalls.children[cols * Math.floor(Math.ceil(n / cols) / 2)]); UI.rsFoot = [];
+  } else { wrap.appendChild(info); UI.rsFoot = [foot]; }
   try { sugMark(wrap, p, q, []); } catch (e) { }
   return wrap;
 }
@@ -286,7 +292,7 @@ function stFit(st) {
 addEventListener('resize', () => { const st = document.querySelector('.mkt .stw > .stalls'), mb = st && st.parentElement.querySelector('.smore'); if (!st || !mb) return; const fit = () => { smoreUpd(st, mb); stFit(st); smoreUpd(st, mb); }; fit(); requestAnimationFrame(fit); });   // R37: refit at once (the help finger reads the layout right after a rotation), and once more next frame
 // R8: at 375 the stalls scroll; say how many are below and fade the bottom edge
 function smoreUpd(st, btn) {
-  if (!st.isConnected) return; const b = st.getBoundingClientRect().bottom, n = [...st.children].filter(c => c.getBoundingClientRect().bottom > b + 6).length;
+  if (!st.isConnected) return; const b = st.getBoundingClientRect().bottom, n = [...st.children].filter(c => !c.classList.contains('smid') && c.getBoundingClientRect().bottom > b + 6).length;
   st.classList.toggle('more', n > 0); btn.hidden = !n; if (n) btn.textContent = n + ' more stall' + (n > 1 ? 's' : '') + ' \u25BC';
   // R17/R22: a chip cut by the scroll edge (tcut) stays visible and buys on a tap, then its stall slides into view; one whose centre is past the edge
   // (tout) cannot take a tap at its centre, so it is hidden and inert until it scrolls in (a tap on its stall scrolls it in)
@@ -324,14 +330,13 @@ function rubyBoard(p) {   // the ruby-only screen: a zoomed cauldron, the drople
   const sz = Math.max(6, Math.max(x1 - x0, y1 - y0) + 3), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, vx = cx - sz / 2, vy = cy - sz / 2;
   const svg = KIT.potSVG({ pot: [], droplet: p.droplet + S.sel.drop, rat: 0, space: null, boom: false, mini: false, uid: 'rb', label: 'Your cauldron', size: 400 }).replace(/viewBox="[^"]*" width="\d+" height="\d+"/, 'viewBox="' + vx.toFixed(2) + ' ' + vy.toFixed(2) + ' ' + sz.toFixed(2) + ' ' + sz.toFixed(2) + '"');
   const wrap = h('div.rboard'); wrap.appendChild(h('div.rtop', rubyGems(p, S.cost), h('b.rcost', { html: S.cost ? ico('ruby', 20) : '' }, S.cost ? '−' + S.cost : '')));
-  wrap.appendChild(h('div.rhelp', 'Spend ' + plural(CF.rubyCost(p), 'ruby', 'rubies') + ': tap a glowing drop to start one space further, or tap the flask to refill it. Or keep them.'));
   const pot = h('div.rpot', { html: svg });
   for (let k = 0; k <= S.mx; k++) {
     const q = pts[p.droplet + k]; if (!q) break; const key = S.keyFor(k, S.sel.flask); if (!key) continue; const here = k === S.sel.drop;
     pot.appendChild(h('button.rtg.tglow' + (here ? '.here' : '') + (key === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': key, type: 'button', 'aria-pressed': here ? 'true' : 'false', 'aria-label': k ? 'Start ' + k + ' further on' : 'Keep the droplet here', style: 'left:' + ((q.x - vx) / sz * 100).toFixed(2) + '%;top:' + ((q.y - vy) / sz * 100).toFixed(2) + '%;width:' + (1.15 / sz * 100).toFixed(2) + '%;height:' + (1.15 / sz * 100).toFixed(2) + '%' },
       here ? null : h('span.rgh', { html: ico('drop', 26) }), k ? h('i', { html: ico('ruby', 12) }, k * CF.rubyCost(p)) : null));
   }
-  wrap.appendChild(pot);
+  wrap.appendChild(pot); wrap.appendChild(h('div.rhelp', 'Tap a glowing drop, the flask, or start.'));   // under the pot: near the drops, the flask and the button
   const fk = S.flaskKey();
   wrap.appendChild(h('div.rside', h('button.rbt.rflask.big' + (S.sel.flask ? '.on' : '') + (fk ? '.tglow' : '') + (fk && fk === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': fk || '', type: 'button', disabled: fk ? null : true, 'aria-label': p.flask ? 'Flask is full' : 'Refill the flask for ' + plural(CF.rubyCost(p), 'ruby', 'rubies') }, h('span', { html: ico('flask', 54, p.flask || S.sel.flask) }), p.flask ? null : h('i', '−' + D.rubySpend), h('em.rlb', p.flask ? 'Flask full' : S.sel.flask ? 'Refilled' : 'Refill flask')),
     h('span.rdp', { html: ico('drop', 22) }, h('b', p.droplet + S.sel.drop), h('em.rlb', 'Start space'))));

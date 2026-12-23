@@ -113,7 +113,7 @@ async function helpFlow(page, note, seenPh, bulbN) {
   // 2) the lightbulb: the first time in every phase, then a quarter of the time
   if ((!seenPh.has('bulb:' + hs.ph) || Math.random() < .25) && bulbN.n < 14) {
     seenPh.add('bulb:' + hs.ph); bulbN.n++; totals.bulbs++;
-    const pre = await page.evaluate(() => { const p = hlpPlan(); const c = r => { const e = hlpEl(r); if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, w: q.width, h: q.height }; };
+    const pre = await page.evaluate(() => { const p = hlpSuggest() && { ...hlpPlan(), from: null }; const c = r => { const e = hlpEl(r); if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, w: q.width, h: q.height }; };
       return { plan: p && { kind: p.kind, to: c(p.to), from: p.from ? c(p.from) : null, why: p.why }, sig: __sw.sig() }; });
     const bb = await ctr(page, '#bulbbtn'); if (!bb) { note('no bulb button'); return false; }
     await page.touchscreen.tap(...bb); await sleep(350);
@@ -126,7 +126,7 @@ async function helpFlow(page, note, seenPh, bulbN) {
         if (pre.plan.from && (!r.f.fx || Math.abs(+r.f.fx - pre.plan.from.x) > pre.plan.from.w / 2 + 4 || Math.abs(+r.f.fy - pre.plan.from.y) > pre.plan.from.h / 2 + 4)) note('bulb finger start != the advised number (' + hs.ph + ')'); }
       if (!r.ring) note('bulb: nothing glows at the suggestion');
       if (!r.why || wc(r.why) > 15) note('bulb why ' + wc(r.why) + ' words: ' + r.why); if (!r.link) note('bulb bubble has no "How does this work?"');
-      { const cv = await page.evaluate(() => { const p = hlpPlan(); const e = p && hlpEl(p.to), b = document.querySelector('.gxh-bub.on'); if (!e || !b) return false; const q = e.getBoundingClientRect(), r = b.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; }); if (cv) note('bubble covers the advised wire (' + hs.ph + ')'); }
+      { const cv = await page.evaluate(() => { const p = hlpSuggest() && hlpPlan(); const e = p && hlpEl(p.to), b = document.querySelector('.gxh-bub.on'); if (!e || !b) return false; const q = e.getBoundingClientRect(), r = b.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; }); if (cv) note('bubble covers the advised wire (' + hs.ph + ')'); }
       for (const x of await page.evaluate(GEO)) { note(x + ' (bulb ' + hs.ph + ')'); if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/bulbgeo_' + Date.now() + '.png' }).catch(() => { }); }
       if (Math.random() < .5 && r.link) { const lk = await ctr(page, '.gxh-bub .gxh-link'); if (lk) { await page.touchscreen.tap(...lk); await sleep(250); await rulesCheck(page, note, hs.ph); } }
       else { await page.touchscreen.tap(...NEUTRAL); await sleep(150); }

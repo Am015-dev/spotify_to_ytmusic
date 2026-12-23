@@ -62,7 +62,7 @@
   ],
   "line": ".bf-line .bf-say",
   "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
-  "go": ".bf-floor.ok,.bf-line button.big",
+  "go": ".bf-line .bf-flb,.bf-line button.big",
   "can": ".bf-table .bf-t.nofit",
   "pop": ".mbox",
   "mine": "typeof G!=='undefined'&&!!G&&!UI.modal&&!BF.busy&&!!me()",
@@ -110,10 +110,10 @@
    "?Play now"
   ],
   "line": "#status .ins,#status",
-  "lit": ".glow,[aria-label^=\"Place follower\"],[aria-label*=\"follower here\"]",
+  "lit": ".glow,.fglow,.wstep",
   "can": "#hturn",
   "canIf": "!!UI.sel",
-  "go": "#hok,#hskip",
+  "go": "#hplace,#hskip,#habb,#hand .btn,.ferry-btn,.swapk,#baz button,#betp button,#capp button,#fairp button,#frup button,#gifp button,#mktp button,#msgp button,#robp button",
   "mine": "myTurn()",
   "move": "[G.turn]",
   "over": "!!G.over",
@@ -133,7 +133,7 @@
   "start": [
    "[data-a=\"start\"]"
   ],
-  "play": "Play: job 1, a crew of three (you and two computer mates on Normal)",
+  "play": "Laws 1 and 2: Play, job 1, a crew of three (you and two computer mates on Normal). Law 3: jobs 9 to 66, 40 of them spread evenly, the box after its eight training jobs",
   "line": "#say",
   "lit": "#tb .tile.glow,#tb .plate.glow",
   "can": "#tb .eqk.glow",
@@ -146,15 +146,15 @@
   "move": "[G.turn,(G.hist||[]).length]",
   "over": "!!G&&!!G.over",
   "sim": {
-   "init": "setSeed(seed);newGame({np:3,mission:1,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});return {}",
+   "init": "setSeed(seed);newGame({np:3,mission:9+seed*13%58,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});UI.wwk=null;return {}",
    "mine": "sideToAct()===0",
    "legal": "validMoves(0)",
    "rival": "aiStep()",
-   "hint": "aiStep()",
+   "hint": "UI.V=knowledge(0);var b=G.q?null:scBest(UI.V);return b?{m:b.m,seat:0}:aiStep()",
    "apply": "return m.m?performMove(m.m,m.seat):performMove(m,0)",
    "over": "!!G.over",
    "won": "!!G.over.win",
-   "note": "The crew wins or loses together. The two computer mates play on the level, my seat plays at random or as the advisor."
+   "note": "The crew wins or loses together. The two computer mates play on the level, my seat plays at random or follows the bulb: its wire, and the number that fits it best by what lies open."
   }
  },
  "meadowfold": {
@@ -304,6 +304,7 @@
   "lit": "#bd .glow,#acts .glow,[data-a=\"tm\"]",
   "go": "#acts .btn,#acts button",
   "pop": "#pc:not([hidden]),#rivalhold",
+  "popline": ".goal,#rivalhold p",
   "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|pass|skip to)",
   "mine": "typeof G!=='undefined'&&G&&G.phase!=='over'&&(!!document.getElementById('rivalhold')||UI.cards.length>0||(!UI.hold&&!UI.animBusy&&HB.actor(G)>=0&&!G.players[HB.actor(G)].ai))",
   "move": "[G.turn,G.cur]",
@@ -323,8 +324,8 @@
   "line": [
    "#prompt"
   ],
-  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
   "lit": [
+   "#hand .cd.glow",
    "#map .colhit.glow",
    "#map .slothit",
    "#map .city.glow .hit",
@@ -335,8 +336,10 @@
    "#acts .btn"
   ],
   "pop": [
-   "#sheet:not([hidden])"
+   "#sheet:not([hidden])",
+   "#drawer:not([hidden])"
   ],
+  "goWaits": false,
   "pri": ".glow,.pri",
   "skip": [
    "Rules",
@@ -351,7 +354,7 @@
    "#tvs"
   ],
   "play": "two players, small map, Normal, all five boxes on as offered",
-  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "mine": "!!G&&G.phase==='play'&&(UI._tapw&&UI.busy||VT.sideToAct(G)===0&&!UI.busy)",
   "move": "G.turn",
   "over": "!!G&&G.phase!=='play'",
   "sim": {
@@ -413,7 +416,7 @@
    "mine": "S.G.cur===0",
    "legal": "ED.legalMoves(S.G)",
    "rival": "EDBOT.teamMove(S.G)||EDBOT.best(S.G)",
-   "hint": "EDBOT.best(S.G)",
+   "hint": "EDBOT.hint(S.G)",
    "apply": "ED.play(S.G,m);return 0",
    "over": "!!S.G.over",
    "won": "S.G.over==='win'"
@@ -534,7 +537,7 @@
    "[data-a=start]"
   ],
   "line": "#prompt",
-  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow",
+  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow,#stallB.glow",
   "can": "#map .site,#track,#hand .cd,#row .cd,#stallB",
   "go": "#slip [data-a=mv],#slip [data-a=chain],#slip [data-a=chpick],#slip [data-a=keep],#slip [data-a=passgo],#slip [data-a=freepass],#passw button",
   "goWaits": false,
@@ -783,5 +786,89 @@
    "note": "The hint is what \"What should I do?\" rings (hlpPlan in ui10.js)."
   },
   "can": "#pz .slot.legal"
+ },
+ "redline-rally": {
+  "play": "Race: two laps of the first circuit against three rivals on Normal",
+  "start": [
+   "#playB"
+  ],
+  "line": "#msg",
+  "lit": "#hand .cd.lit,#gears .gb.lit,#mat .place.lit",
+  "can": "#hand .cd:not(.dead):not(.up),#gears .gb:not(.on):not(.far)",
+  "canIf": "G.phase==='plan'&&!UI.busy",
+  "go": "#goB,#react .btn,#discB",
+  "pop": "#modal:not([hidden]) .sheet",
+  "pri": ".go",
+  "skip": "^(menu|hint|rules|show again|whole track|my car|✕)",
+  "mine": "!!G&&!G.over&&document.getElementById('title').hidden&&(UI.asking&&(!document.getElementById('react').hidden||!!document.getElementById('discB'))||G.phase==='plan'&&!UI.busy&&!UI.asking)",
+  "move": "[G.round]",
+  "over": "!!G&&!!G.over",
+  "sim": {
+   "init": "G=newGame({track:'canyon',n:4,humans:1,seed:seed,diff:level});return {G:G}",
+   "mine": "return S.G.phase==='plan'?!S.G.cars[0].plan&&!S.G.cars[0].fin:!!S.G.pend",
+   "legal": "var g=S.G,c=g.cars[0],p=g.pend;if(g.phase==='plan'){var play=c.hand.map(function(x,j){return j}).filter(function(j){return c.hand[j]!=='H'}),L=[];gearOpts(c,g).forEach(function(o){combos(play,needCards(c,o.g)).forEach(function(i){L.push({k:'plan',v:{gear:o.g,idx:i,boost:false}})})});return L}if(p.t==='react')return p.opts.filter(function(q){return q.ok}).map(function(q){return {k:'do',v:q.id,j:q.id==='dig'?[0]:q.j}}).concat(p.end?[{k:'do',v:'end'}]:[]);if(p.t==='slip')return [{k:'slip',v:0}].concat(p.opts.map(function(q){return {k:'slip',v:q.n}}));if(p.t==='value')return p.vals.map(function(v){return {k:'value',v:v}});if(p.t==='back')return [{k:'back',v:p.cards},{k:'back',v:[]}];return [{k:'disc',v:[]}].concat(c.hand.map(function(x,j){return j}).filter(function(j){return c.hand[j]!=='H'&&c.hand[j]!=='X'}).map(function(j){return {k:'disc',v:[j]}}))",
+   "rival": "{k:'on'}",
+   "hint": "var g=S.G,c=g.cars[0],p=g.pend;if(g.phase==='plan'){var a=suggestPlan(g,c);return {k:'plan',v:{gear:a.gear,idx:a.idx,boost:false}}}if(p.t==='react'){var r=suggestReact(g,c);r=[].concat(r||(p.end?'end':'heat'));return {k:'do',v:r[0],j:r[1]}}if(p.t==='slip'){var h=JSON.parse(JSON.stringify(g));h.cars[0].lvl='pro';return {k:'slip',v:aiSlipN(h,h.cars[0],h.pend.opts)||0}}return {k:'disc',v:[]}",
+   "apply": "var g=S.G,r;if(m.k==='on'){if(g.phase==='plan'){commitRivals(g);r=startResolve(g)}else r=resolveNext(g)}else r=m.k==='plan'?submitPlan(g,0,m.v):m.k==='do'?fullDo(g,m.v,m.j):m.k==='slip'?fullSlip(g,m.v):m.k==='value'?fullValue(g,m.v):m.k==='back'?fullBack(g,m.v):discardChoice(g,0,m.v);if(r&&typeof r==='string')return {ok:false,error:r}",
+   "over": "!!S.G.over",
+   "won": "!!S.G.over&&S.G.rank[0]===0",
+   "note": "Won = first over the line. The hint is the planner behind the lit gear and cards of the first game."
+  }
+ },
+ "kaiten-kitchen": {
+  "play": "Play, Start the meal: you against two computer diners on Easy, Dipping Bowls on (as offered), rivals at the speed Fast (Menu)",
+  "start": [
+   ".ttl [data-a=play]",
+   "[data-start=vs]"
+  ],
+  "line": "#prompt",
+  "lit": ".kkmy #belt .hc[data-a=hcard]:not(.locked),.kkmy #tbl .grp.usable",
+  "go": "#labacts .lbtn,#rs [data-a=rsnext],#stage .goon",
+  "pri": ".go,.goon,[data-a=rsnext]",
+  "skip": "^(menu|hint|undo|again|show the last)",
+  "mine": "UI.started&&!!G&&G.phase==='pick'&&!UI.busy&&!UI.rsOpen&&canPick()",
+  "move": "[G&&G.round,G&&G.turn]",
+  "over": "!!G&&G.phase==='over'&&!!document.querySelector('#rs.kkfin')",
+  "state": "[G,UI.sel,UI.twin]",
+  "sim": {
+   "init": "return KK.newGame({players:3,seed:seed,ai:[null,level,level],soy:1})",
+   "mine": "KK.pending(S)[0]===0",
+   "legal": "KK.moves(S,0)",
+   "rival": "KK.AI.choose(S,KK.pending(S)[0],level)",
+   "hint": "KK.AI.choose(S,0,'normal')",
+   "apply": "return KK.apply(S,KK.pending(S)[0],m)",
+   "over": "S.phase==='over'",
+   "won": "S.winner===0",
+   "note": "The hint is the lightbulb's own advice (hlpSuggest in ui10.js)."
+  },
+  "after": "AIDELAY=150"
+ },
+ "cauldron-fair": {
+  "play": "Play: you against one computer maker on Easy, Hedge Aunts, Night Distillers and Exchange Rack on (as offered)",
+  "start": [
+   "[data-a=start][data-m=vs]"
+  ],
+  "line": "#qbox:not([hidden]) .qx,#instr:not(.rv)",
+  "lit": "#acts .bagb:not(.off):not(.rbag),#acts .stopb:not(.off),#acts .flb,#qbox [data-a=mv],#ratchip .ratb,#patsheet .patpick,#x2act button,.dec [data-a=mv],.dpick,#rs .tok.tglow:not([disabled]),#rs .rtg.tglow:not(.here),#rs .rbt.tglow",
+  "go": "#ratchip .ratrow button",
+  "pop": "#goalcard,#patsheet,#auntsheet,#rs:not([hidden])",
+  "popline": ".dord,.dsheet .dec .sm,.sord,.rhelp,.drhl,#goalcard h3,#patsheet h3,#auntsheet h3",
+  "pri": ".go,.gcok,.stopb",
+  "skip": "^(menu|hint|undo|rules|close|×|back|log|speed|exchange rack|distilling|the three aunts|patient)",
+  "mine": "UI.started&&!!G&&G.phase!=='over'&&!UI.rsOpen&&!BF.pulling&&Date.now()>BF.fxUntil&&(!!G.players[0].q||G.phase==='brew'&&G.players[0].st==='draw'&&!G.players[0].lock)",
+  "move": "[G&&G.round,G&&G.phase,G&&G.players[0].pot.length,G&&G.players[0].q&&G.players[0].q.h]",
+  "over": "!!G&&G.phase==='over'",
+  "state": "[G,UI.shopSel,UI.shopInfo,UI.rubySel,UI.ratOpen]",
+  "sim": {
+   "init": "var o=optObj();return CF.newGame({players:2,seed:seed,ai:[null,level],setMode:o.sets==='own'?1:o.sets,aunts:!!o.aunts,still:!!o.still,rack:!!o.rack})",
+   "mine": "CF.pending(S)[0]===0",
+   "legal": "CF.moves(S,0)",
+   "rival": "CF.AI.choose(S,CF.pending(S)[0],level)",
+   "hint": "CF.AI.choose(S,0,'normal')",
+   "apply": "return CF.apply(S,CF.pending(S)[0],m)",
+   "over": "S.phase==='over'",
+   "won": "S.winners.length===1&&S.winners[0]===0",
+   "note": "The hint is the lightbulb's own advice (hlpSuggest in ui10.js)."
+  }
  }
 }

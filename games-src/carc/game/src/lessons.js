@@ -139,9 +139,9 @@
   var booted = false, capT = 0;
   function boot() {
     if (booted) return window.__RVL; booted = true;
-    GXST.init({ game: 'rampart-and-vine', scenarios: lessons, keepClear: ['#hand', '#seats', '#top', '#status'],
+    GXST.init({ game: 'rampart-and-vine', scenarios: lessons, keepClear: ['#hand', '#spotbar', '#seats', '#top', '#status'],
       phoneSlot: function () {   // phones: the card sits in a fixed band just above the hand; the camera (bf.js botSafe) frames the tile and the follower spots above it, so it never covers them
-        if (innerWidth >= 700 || !GXST.active()) return null; var h = document.querySelector('#hand'); if (!h) return null; var r = h.getBoundingClientRect(), H = LESSON_BAND - 8;
+        if (innerWidth >= 700 || !GXST.active()) return null; var h = document.querySelector('#hand'); if (!h) return null; var r = h.getBoundingClientRect(), H = LESSON_BAND - 8; if (plateTop()) r = { top: boardEl().getBoundingClientRect().top + plateTop() };
         var w = document.querySelector('.gxst-inslot.gxst-win,.gxst-inslot.gxst-fail'); if (w) { w.style.maxHeight = 'none'; H = Math.max(H, Math.min(w.offsetHeight, 250)); }   // the lesson is over: the whole text shows, over the board
         return { left: 8, right: innerWidth - 8, top: r.top - H - 6, bottom: r.top - 6, width: innerWidth - 16, height: H };
       },

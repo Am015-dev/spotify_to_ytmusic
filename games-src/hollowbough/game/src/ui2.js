@@ -457,7 +457,11 @@ function trayChip(m, i, tg) {
 function renderActs(mm, qm, qShown) {
   const R = UI.lay; if (!R || !G) return;
   const old = $('#acts'); if (old) old.remove();
+  const od = R.strip && $('#bd .pv-order'), col = od && od.parentNode;
+  if (od) { const one = R.one, y = col.offsetTop + od.offsetTop, w = one ? Math.round(od.offsetWidth * .5) : Math.min(od.offsetWidth, 680); R.acts = { x: col.offsetLeft + od.offsetLeft + (one ? od.offsetWidth - w - 4 : Math.round((od.offsetWidth - w) / 2)), y: one ? y + 3 : y + od.offsetHeight - (R.tall ? 48 : 54), w, h: one ? od.offsetHeight - 6 : R.tall ? 46 : 50 }; }   // the buttons lie under the order (small laptops: beside it)
   const box = R.acts, a = placeBox(h('div#acts'), box); $('#bd').appendChild(a);
+  // a tall tray hangs down from the order over the hand; what does not fit below pushes the order up a little. Without the strip it grows up from the bottom edge
+  const grow = hh => { let y = box.y + box.h - hh; if (od) { y = R.one ? box.y + box.h + 6 : box.y; const over = y + hh + 4 - R.H; if (over > 0) { col.style.height = (parseFloat(col.style.height) - over) + 'px'; y -= over; } } a.style.top = y + 'px'; a.style.height = hh + 'px'; };
   if (G.phase === 'over') {   // R24: after "Look at the board" the result is always one tap away
     if (!UI.cards.length && !(UI.cfg && UI.cfg.tutorial)) { a.appendChild(h('button.btn.prep.glow', { 'data-a': 'reresult', type: 'button' }, h('span', 'See the result'))); if (!NET.on && !campOn()) a.appendChild(h('button.btn.pass', { 'data-a': 'again', type: 'button' }, h('span', 'Play again'))); }
     return; }
@@ -475,14 +479,16 @@ function renderActs(mm, qm, qShown) {
     a.classList.add('tray');
     const nCards = chips.filter(c => c.classList.contains('tcard')).length, hasCard = nCards > 0, many = chips.length > 3 && !hasCard && qShown.size === 0;
     const big = hasCard && chips.some(c => c.classList.contains('tbig'));   // R39: face-up "Keep one" cards are hand-card size
+    if (big && od) { box.x = col.offsetLeft + od.offsetLeft; box.w = od.offsetWidth; a.style.left = box.x + 'px'; a.style.width = box.w + 'px'; }   // whole cards: the full width of the strip
     if (hasCard || many) {
       let rows;
       if (hasCard) { const per = big ? Math.max(2, Math.floor((box.w - 8) / (R.tall ? 140 : 222))) : Math.max(1, Math.floor((box.w - 8) / (UI.trayCw + 12 + 6))); rows = Math.ceil(chips.length / per); } else rows = Math.min(4, Math.ceil(chips.length * 150 / Math.max(120, box.w)));   // G8: chips carry words now
       const hh = big ? rows * (R.tall ? 176 : 244) + 10 : hasCard ? rows * (Math.round(UI.trayCw * CARD_AR) + 14) + 10 : Math.max(box.h, rows * 50 + 6);
-      a.style.top = (box.y + box.h - hh) + 'px'; a.style.height = hh + 'px'; a.classList.add('tall', 'wrap');
+      a.classList.add('tall', 'wrap'); grow(hh);
     }
     chips.forEach(c => a.appendChild(c));
-    if (a.classList.contains('wrap') && (!hasCard || big) && a.scrollHeight > a.clientHeight + 1) { const hh2 = a.scrollHeight + 6; a.style.top = (box.y + box.h - hh2) + 'px'; a.style.height = hh2 + 'px'; }   // G8: grow to fit every choice
+    if (od && !a.classList.contains('wrap') && a.scrollWidth > a.clientWidth + 1) { a.classList.add('tall', 'wrap'); grow(Math.max(box.h, a.scrollHeight + 6)); }   // long answers go below each other, never off the side
+    if (a.classList.contains('wrap') && (!hasCard || big) && a.scrollHeight > a.clientHeight + 1) grow(a.scrollHeight + 6);   // G8: grow to fit every choice
     if (UI.sel) a.appendChild(h('button.tchip.tx', { 'data-a': 'selx', type: 'button', 'aria-label': 'Cancel' }, '×'));
     return;
   }
@@ -491,18 +497,25 @@ function renderActs(mm, qm, qShown) {
   if (GX.undo.can() && !(NET.on)) a.appendChild(h('button.btn.alt.undo', { 'data-a': 'undo', type: 'button', 'aria-label': 'Undo my last step' }, '↶'));
   if (mine) {
     if (prep) { const e = h('button.btn.prep.glow', { type: 'button', 'aria-label': 'Prepare for ' + SEASN[p.season + 1] }, seasonIcon(p.season + 1, 26), h('span', 'Prepare')); UI.tgEls.prep = e; e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'prep'); a.appendChild(e); }
-    else if (p.season < 3) { const n = availW(p); a.appendChild(h('button.btn.prep.dis', { type: 'button', 'aria-disabled': 'true', 'data-a': 'noprep', 'aria-label': 'Prepare after your last worker' }, seasonIcon(p.season + 1, 26), h('span.prepw', n > 0 ? [h('b', 'Prepare'), h('small', n + ' worker' + (n > 1 ? 's' : '') + ' left')] : 'Prepare'))); }   // says why it is off
-    if (pass) { const armed = UI.passArm && Date.now() - UI.passArm < 2600, early = p.season < 3; const e = h('button.btn.pass' + (armed ? '.armed' : '') + (early ? '.early' : ''), { type: 'button', 'aria-label': 'Pass: you are done for the whole game' }, armed ? (early ? 'Stop for the whole game?' : 'Sure?') : 'Pass'); UI.tgEls.pass = e; e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'pass'); a.appendChild(e); }
+    else if (p.season < 3 && !G.q) { const n = availW(p); a.appendChild(h('button.btn.prep.dis', { type: 'button', 'aria-disabled': 'true', 'data-a': 'noprep', 'aria-label': 'Prepare after your last worker' }, seasonIcon(p.season + 1, 26), h('span.prepw', n > 0 ? [h('b', 'Prepare'), h('small', n + ' worker' + (n > 1 ? 's' : '') + ' left')] : 'Prepare'))); }   // says why it is off
+    if (pass) { const armed = UI.passArm && Date.now() - UI.passArm < 2600, early = p.season < 3, last = mm.length === 1; const e = h('button.btn.pass' + (armed ? '.armed' : '') + (early ? '.early' : '') + (last ? '.glow' : ''), { type: 'button', 'aria-label': 'Pass: you are done for the whole game' }, armed ? (early ? 'Stop for the whole game?' : 'Sure?') : 'Pass'); UI.tgEls.pass = e; e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'pass'); a.appendChild(e); }
   }
 }
 function renderPrompt() {
   const pr = $('#prompt'); if (!pr || !G) return;
-  pr.textContent = promptText(); const nw = boxNew(); if (nw) pr.appendChild(h('small.bxnew', nw.t + ' ', h('button', { type: 'button', 'data-gxr-open': nw.page }, 'Rules')));
+  pr.textContent = promptText(); const nw = boxNew(), strip = !!pr.closest('.pv-order'), bar = $('#barprompt');
+  let rl = $('#rline'); if (!rl && bar) bar.appendChild(rl = h('div#rline')); if (rl) rl.textContent = UI.rline && UI.rline.g === G ? UI.rline.t : '';   // what the rival did: the quiet line, never the order
+  if (nw) (strip && rl ? rl : pr).appendChild(h('small.bxnew', (strip && isPh() ? nw.t.split(/[.,] /)[0].replace(/\.?$/, '.') : nw.t) + ' ', h('button', { type: 'button', 'data-gxr-open': nw.page }, 'Rules')));
   pr.classList.toggle('flintpit', !!(G.phase !== 'over' && !G.players[HB.actor(G)].ai && (!NET.on || HB.actor(G) === viewSeat())));
 }
 function renderBar() { }
 function renderDock() { renderPrompt(); }
-function placePrompt() { }
+function placePrompt(box) { const pr = promptEl(); if (pr) (box || $('#barprompt')).appendChild(pr); }   // the one order line moves into the strip, or back into the bar
+function promptEl() { return UI.prEl = $('#prompt') || UI.prEl; }
+// no worker, no card: what an add-on box still lets me do is the order, and its panel comes to the front
+const BOXDO = { water: 'sail your skiff', ridge: 'climb the ridge', plans: 'finish a secret plan', fair: 'enter a contest', rails: 'drive the train', fog: 'take a wonder' };
+function boxOnly() { const mm = myMoves(), m = !G.q && !mm.some(m => m.type === 'worker' || m.type === 'play') && mm.find(m => BOXDO[m.box]); return m ? m.box : null; }
+function homeTab() { const b = boxOnly(); return b ? (b === 'water' ? 'stream' : b) : availW(G.players[Math.max(0, viewSeat())]) > 0 ? 'places' : 'meadow'; }
 function promptText() {
   if (!G) return '';
   if (G.phase === 'over') return 'Game over.';
@@ -513,16 +526,17 @@ function promptText() {
   if (UI.hold) return p.ai ? p.name + ' moved' : 'Your turn next';
   if (p.ai) return UI.aiCap || p.name + ' is playing…';
   if (G.q) return qShort(G.q);
-  const n = availW(p);
-  if (isPh() && !hotSeat() && humans().length <= 1) { const canB = myMoves().some(m => m.type === 'play'); return n > 0 ? (canB ? 'Place a worker or build' : 'Place a worker') : p.season < 3 ? (canB ? 'Build or Prepare' : 'Prepare') : (canB ? 'Build or Pass' : 'Pass'); }   // phone: one short line (Pass only in Autumn)
+  const n = availW(p), bx = boxOnly();
+  if (bx) { const t = BOXDO[bx] + ' or ' + (p.season < 3 ? 'Prepare' : 'pass'); return isPh() || hotSeat() ? t[0].toUpperCase() + t.slice(1) : 'Your turn: ' + t + '.'; }
+  if (isPh() && !hotSeat() && humans().length <= 1) { const canB = myMoves().some(m => m.type === 'play'); return n > 0 ? (canB ? 'Place a worker or build' : 'Place a worker') : p.season < 3 ? (canB ? 'Build a lit card or Prepare' : 'Press Prepare for ' + SEASN[p.season + 1]) : (canB ? 'Build a lit card or Pass' : 'Pass to end your game'); }   // phone: one short line (Pass only in Autumn)
   const pre = hotSeat() || humans().length > 1 ? p.name + ': ' : 'Your turn: ';
   const last = p.season < 3 ? 'Prepare' : 'Pass';
-  return pre + (n > 0 ? (PV_ON ? (myMoves().some(m => m.type === 'play') ? 'place a worker or build.' : 'place a worker.') : 'tap a glowing spot.') : (PV_ON ? 'build or ' + last + '.' : 'play a card or ' + last + '.'));
+  return pre + (n > 0 ? (PV_ON ? (myMoves().some(m => m.type === 'play') ? 'place a worker or build.' : 'place a worker.') : 'tap a glowing spot.') : (PV_ON ? (myMoves().some(m => m.type === 'play') ? 'build a lit card or ' + last + '.' : last === 'Pass' ? 'pass to end your game.' : 'press Prepare for ' + SEASN[p.season + 1] + '.') : 'play a card or ' + last + '.'));
 }
 // the line for a pending decision: plain, whole, 12 words at most (wraps to 2 lines in the bar; the long wording stays in the log)
 function qShort(q) {
   if (q.kind === 'discard') { const d = q.opts[0] && q.opts[0].d, c = (d && d.count) || 0, mx = d && d.max; if (c || (mx && mx < 9)) { const mn = (d && d.min) || 0, ex = mn && mn === mx; return c + (mx && mx < 9 ? ' of ' + mx : '') + ' discarded. ' + (ex ? 'Tap ' + (mx - c) + ' more.' : c >= mn ? 'Tap more, or Done.' : 'Tap ' + (mn - c) + ' more.'); } }   // a running count before Done
-  const m = ({ discard: 'Tap cards to discard, then tap Done.', resource: 'Pick the resource you want to gain.', meadow: 'Tap a meadow card to take it.', production: 'Pick which green card works next.', toppled_hall: 'Raze a building for its cost back.', recipient: 'Pick the rival who gets it.', give: 'Pick what to give away.', stack: 'Pick how many to put here.', trigger: 'Pick which effect goes first.', thistle_regent: 'Play a card worth up to 3 free.', lantern_rest: 'Play a meadow card 3 cheaper.', lorewood_college: 'Remove a card for its cost back.', mossgrave_glade: 'Reveal 4 from the deck or discards?', copy: 'Tap a place to copy its reward.', prisoner: 'Tap a critter to lock in the cells.', clear: 'Tap a meadow card to clear away.', recall: 'Tap a worker to bring back to you.', trailwarden_fox: 'Pick a worker, then where it goes.', tuck: 'Tuck a critter under the goal.', cityDisc: 'Tap a city card to discard.', banish: 'Tap a card to remove from the game.', teach: 'Keep one; your rival gets the other.', pigeon: 'Play a shown card free, or skip.', waive: 'Pick resources to leave off the cost.', gavel_marten: 'Pick a resource in the cost to swap.', spend: 'Spend goods for tokens, or stop.', trade: 'Trade up to 2 goods for any 2.', bazaar: 'Play one card you took for 1 less?', scroll: 'Keep it, or tuck it for 1 point?', clock: 'Belfry: repeat a place, or skip.', mole: 'Pick a rival green card to copy.', chip: 'Pick a green card to run again.', stock: 'Pick a stack for the cellar.' })[q.kind];
+  const m = ({ discard: 'Tap cards to discard, then tap Done.', resource: 'Pick the resource you want to gain.', meadow: 'Tap a meadow card to take it.', production: 'Pick which green card works next.', toppled_hall: 'Pick a building to raze for its cost.', recipient: 'Pick the rival who gets it.', give: 'Pick what to give away.', stack: 'Pick how many to put here.', trigger: 'Pick which effect goes first.', thistle_regent: 'Play a card worth up to 3 free.', lantern_rest: 'Play a meadow card 3 cheaper.', lorewood_college: 'Pick a card to give back for its cost.', mossgrave_glade: 'Reveal 4 from the deck or discards?', copy: 'Tap a place to copy its reward.', prisoner: 'Tap a critter to lock in the cells.', clear: 'Tap a meadow card to clear away.', recall: 'Tap a worker to bring back to you.', trailwarden_fox: 'Pick a worker, then where it goes.', tuck: 'Tuck a critter under the goal.', cityDisc: 'Tap a city card to discard.', banish: 'Tap a card to remove from the game.', teach: 'Keep one; your rival gets the other.', pigeon: 'Play a shown card free, or skip.', waive: 'Pick resources to leave off the cost.', gavel_marten: 'Pick a resource in the cost to swap.', spend: 'Spend goods for tokens, or stop.', trade: 'Trade up to 2 goods for any 2.', bazaar: 'Play one card you took for 1 less?', scroll: 'Keep it, or tuck it for 1 point?', clock: 'Belfry: repeat a place, or skip.', mole: 'Pick a rival green card to copy.', chip: 'Pick a green card to run again.', stock: 'Pick a stack for the cellar.' })[q.kind];
   const n = qLeft(q), t = m || wordsCap(q.title, 12);
   return n > 1 ? t.replace(/[.?]$/, '') + ': ' + n + ' left.' : t;
 }
@@ -675,7 +689,7 @@ function pvSetTab(v, quiet) {
   if (!quiet) { const p = bd.querySelector('.pv-panel.on'); if (p) { p.classList.remove('pvin'); void p.offsetWidth; p.classList.add('pvin'); } }
   try { const p = bd.querySelector('.pv-panel.on'); if (p) pvFitWords(p); } catch (e) { }   // labels in a panel that was hidden at render are fitted now
   try { meadFix(); } catch (e) { }
-  bd.querySelectorAll('.wpan .wbox').forEach(b => { const g = b.querySelector('.glow'); if (!g || !b.clientHeight) return; const q = b.getBoundingClientRect(), r = g.getBoundingClientRect(); if (r.top < q.top || r.bottom > q.bottom) b.scrollTop += r.bottom - q.bottom + 8; });   // what can be tapped in a box is in view
+  bd.querySelectorAll('.wpan .wbox').forEach(b => { const gs = [...b.querySelectorAll('.glow')], g = gs[0]; if (!g || !b.clientHeight) return; const q = b.getBoundingClientRect(), r = g.getBoundingClientRect(), z = gs[gs.length - 1].getBoundingClientRect(), low = z.bottom - r.top <= q.height ? z.bottom : r.bottom; if (r.top < q.top || low > q.bottom) b.scrollTop += low - q.bottom + (low === z.bottom ? 2 : 8); });   // what can be tapped in a box is in view
   pvRects(); if (!quiet) { try { placeFinger(); } catch (e) { } }
 }
 // the meadow row scrolls sideways: bring the card the finger points at (else the first glowing one) fully into view, moving the row as little as possible
@@ -710,10 +724,10 @@ function pvChip(s, n) {
 }
 // ===== The laptop table (#bd.lap): the places are clearings in a drawn wood, joined by paths. pvRender calls these two (lap.css). =====
 // centres of the clearings in percent of the board: the forest places and the trading burrow stand at the wood's edge above, the eight basic places below
-function lapSpots(nForest) {
+function lapSpots(nForest, big) {
   const up = nForest + 1, xs = Array.from({ length: up }, (_, k) => 50 + (k - (up - 1) / 2) * (up > 4 ? 19.6 : 24.4)), four = [13.4, 37.8, 62.2, 86.6];
   const row = (l, y, j) => l.map((x, k) => [x, y + (k % 2 ? j : 0)]);
-  return { basic: row(four, 34.6, 1.6).concat(row(four, 67.4, 1.6)), forest: row(xs, 1.4, 1.2) };   // top edge of each clearing
+  return big ? { basic: row(four, 1.4, 1.2).concat(row(four, 34.6, 1.6)), forest: row(xs, 67.4, 1.6) } : { basic: row(four, 34.6, 1.6).concat(row(four, 67.4, 1.6)), forest: row(xs, 1.4, 1.2) };   // top edge of each clearing
 }
 function lapWood(w, h, pts, ph) {
   const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(4711), n1 = v => v.toFixed(1), C = pts.map(p => [p[0] * w / 100, p[1] * h / 100 + ph * .55]);
@@ -806,7 +820,7 @@ function pvRender() {
   const host = $('#board'), bd = $('#bd'); if (!host || !bd || !G) return;
   const W = host.clientWidth || 390, H = host.clientHeight || 600;
   const tall = W < H && !document.documentElement.classList.contains('ph-l');
-  bd.setAttribute('data-board', ''); bd.innerHTML = ''; bd.style.width = W + 'px'; bd.style.height = H + 'px';
+  promptEl(); bd.setAttribute('data-board', ''); bd.innerHTML = ''; bd.style.width = W + 'px'; bd.style.height = H + 'px';
   const short = !tall && H < 560;   // phone landscape: the hand becomes a column on the right so the board keeps the height
   const plates = tall || !short;   // the places are the painted pictures on the wooden table: phone and laptop
   const tiny = tall && H < 600;   // short portrait phones (375x553): the board takes the hand's room; the hand is a one-row strip that opens on tap
@@ -820,14 +834,17 @@ function pvRender() {
   const okp = new Set(mm.filter(m => m.type === 'play').map(tgOf));
   const qm = G.q && mine ? mm.filter(m => m.type === 'choose') : [];
   const qCard = new Map(); qm.forEach(m => { if (m.card !== undefined && !qCard.has(m.card)) qCard.set(m.card, m.i); });
+  if (mine && !G.q && UI.homeTurn !== G.turn) { UI.homeTurn = G.turn; const b = boxOnly(); UI.wPan = b ? homeTab() : 'map'; if (b && tall) UI.pvForce = UI.wPan; }   // each turn opens on what its order names
   const qShown = new Set(), qLoc = new Map();
   if (qm.length) G.q.opts.forEach((o, i) => { let loc = o.d && o.d.loc; if (!loc && o.d && o.d.j != null && o.d.seat != null && G.players[o.d.seat] && (o.h === 'rangerTo' || o.h === 'recallGo')) loc = G.players[o.d.seat].dep[o.d.j]; const tg = loc ? tgOf(Object.assign({ type: 'worker' }, loc)) : ''; if (tg && !qLoc.has(tg)) qLoc.set(tg, i); });
   if (UI.sel && (UI.sel.logN !== G.logN || !UI.sel.ms.every(m => mm.some(x => sameM(x, m))))) UI.sel = null;
   if (UI.cityOpen) { UI.cityOpen = null; UI.pvForce = 'city'; }
   const regTg = (tg, e) => { if (tg) { e.setAttribute('data-t', tg); e.setAttribute('data-a', 't'); UI.tgEls[tg] = e; } };
-  const actsH = 54, R = { W, H, tall, acts: { x: 6, y: H - actsH, w: W - 12, h: actsH - 4 } }; UI.lay = R;
+  const actsH0 = 54, R = { W, H, tall, acts: { x: 6, y: H - actsH0, w: W - 12, h: actsH0 - 4 } }; UI.lay = R;
   // a running lesson on a tall phone: the lesson card gets its own band under the top bar, so it never lies over the HUD, tabs or places
   const lc = document.querySelector('.gxst-card'), room = tall && !tiny && typeof GXST !== 'undefined' && GXST.active() ? Math.max(150, (lc ? lc.offsetHeight : 0)) + 8 : 0;
+  // the order line lies between the boards and the hand (.pv-order); short screens and a phone lesson keep it in the bar
+  const strip = !short && !tiny && !room, actsH = strip ? 0 : actsH0; R.strip = strip; R.one = strip && !tall && !big; bd.classList.toggle('ord', strip);
   bd.classList.toggle('minihand', tiny || room > 0);
   bd.classList.toggle('lsn-done', room > 0 && GXST.state().phase !== 'play');   // the taller result card: the hand and tabs step aside, the places keep their height
   const col = h('div.pv-col'); col.style.height = (H - actsH - room) + 'px'; if (room) col.style.top = room + 'px'; bd.appendChild(col);
@@ -892,7 +909,7 @@ function pvRender() {
   else if (tall) { const short = H < 780 || room > 0, nc = short ? 4 : 3, xs = short ? [13, 38, 62, 87] : [19, 50, 81]; spots.classList.add('pv-board'); if (short) spots.classList.add('pv-board-s');   // short phones (and a lesson's card band): 4 across, 3 rows
     const n = spots.children.length, rows = Math.ceil(n / nc), y0 = short ? 15 : 13, yr = short ? 66 : 74;
     Array.from(spots.children).forEach((c, k) => { const r = Math.floor(k / nc), col = k % nc; c.style.left = xs[col] + '%'; c.style.top = (0.6 + r * 99 / rows + (short ? 0 : col % 2 ? 1.2 : 0)) + '%';   /* rows hang from the top of their band, so nothing overlaps or leaves the board */ }); }
-  else if (lap) { spots.classList.add('pv-board'); const S = lapSpots(G.forest.length), at = S.basic.concat(S.forest);   // laptop: clearings on a drawn map
+  else if (lap) { spots.classList.add('pv-board'); const S = lapSpots(G.forest.length, big), at = S.basic.concat(S.forest);   // laptop: clearings on a drawn map
     spots.lapAt = at; if (G.forest.length > 3) { spots.style.setProperty('--cwp', '19.4%'); spots.classList.add('five'); }
     Array.from(spots.children).forEach((c, k) => { c.style.left = at[k][0] + '%'; c.style.top = at[k][1] + '%'; }); }
   // ---- goals (events): their own panel, so Places fits one screen
@@ -934,15 +951,17 @@ function pvRender() {
     const tg = 'd:' + it.id;
     if (okw.has(tg)) { b.classList.add('glow'); regTg(tg, b); }
     else if (qLoc.has(tg)) { b.classList.add('glow'); regTg('q:' + qLoc.get(tg), b); qShown.add(qLoc.get(tg)); }
+    else if (qCard.has(it.id) && lap && big && faceQ()) { }   // up to five city cards to choose from: they lie face up under the order, not a screen away
     else if (qCard.has(it.id)) { b.classList.add('glow'); regTg('q:' + qCard.get(it.id), b); qShown.add(qCard.get(it.id)); }
     else { b.setAttribute('data-a', 't'); b.setAttribute('data-t', 'x:c' + it.id); }
   };
   const nSl = Math.max(15, me.city.length);
+  const low = e => { if (strip && tall && nSl <= 15) e.style.gridArea = (5 - Math.floor(i4 / 3)) + '/' + (i4 % 3 + 1); return e; }; let i4 = 0;   // phone: my city grows upward from the order line
   for (let i = 0; i < nSl; i++) {
-    const it = me.city[i];
-    if (!it) { grid.appendChild(h('i.pv-slot', { 'aria-hidden': 'true' }, i === me.city.length ? h('span', '+') : null)); continue; }
+    const it = me.city[i]; i4 = i;
+    if (!it) { grid.appendChild(low(h('i.pv-slot', { 'aria-hidden': 'true' }, i === me.city.length ? h('span', '+') : null))); continue; }
     const b = h('button.sc', { 'data-zoom': 'card:' + it.id, 'data-id': it.id, type: 'button', 'aria-label': cname(it.id) }, pvMini(it.id, it));
-    cityCard(b, { id: it.id }); grid.appendChild(b);
+    cityCard(b, { id: it.id }); grid.appendChild(low(b));
   }
   if (vis.length) {
     const vr = h('div.pv-visit', h('span.pv-sub', 'Visit a rival’s place:')); city.appendChild(vr);
@@ -952,29 +971,32 @@ function pvRender() {
   if (side) { side.appendChild(pCi); side.appendChild(pGo); col.appendChild(side); }
   // ---- my hand: a fan at the bottom; drag a card up to build it, or tap it
   const held = v >= 0 ? G.players[v].hand : [], hand = v >= 0 ? handPlaces(G.players[v]) : [], nH = hand.length;
-  const hs = h('div.strip.hand.hscroll'); col.appendChild(hs);
+  const hs = h('div.strip.hand.hscroll'), ord = strip ? h('div.pv-order') : null; if (ord) col.appendChild(ord); col.appendChild(hs);
+  placePrompt(ord);
   // whole cards side by side, never overlapping (every name readable); more than fit -> the row scrolls sideways
   // phone: when not all fit, a whole number k of cards fills the row exactly (no card half off the edge); the row snaps card by card
-  const HD = lap ? Math.floor((W - 56) * 2 / 2.86) + 14 : W;   // the room the hand has: laptop = under the map and the meadow
-  const HW = 104, gapH = 6, fits = lap || nH * ((tall ? HW : 118) + gapH) <= W - 16, kFit = Math.max(1, Math.floor((W - 8) / (HW + gapH)));   // R10: 96+ wide so 14px names fit whole
+  const HD = lap ? Math.floor((W - 56) * 2 / (big ? 3.25 : 2.86)) + 14 : W;   // the room the hand has: laptop = under the map and the meadow
+  const HW = 104, gapH = 6, fits = lap || nH * ((tall ? HW : 118) + gapH) <= W - 16, rows4 = strip && tall && !fits, kFit = Math.max(1, Math.floor((W - 8) / (HW + gapH)));   // R10: 96+ wide so 14px names fit whole
   const mini = (tiny && !UI.handOpen) || room > 0, hx = tiny ? 64 : 0;   // mini: name-only cards, 48 px high, after a Hand toggle on the left
   const wideW = Math.max(104, Math.min(big ? Math.min(206, Math.round(H * .2)) : Math.max(124, Math.min(170, Math.round(H * .2))), Math.floor(HD / (lap ? 7 : 8)) - gapH));   // laptop: as large as the height allows; eight cards overlap a little, like a held fan
-  const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(236, Math.round(H * .23)) : Math.round(cw * 1.16) + 8;
-  const step = lap ? Math.min(cw + 14, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
+  const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(286, Math.round(H * .28)) : Math.round(cw * 1.16) + 8;
+  const step = lap ? Math.min(cw + 14, big ? 133 : 999, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
   if (mini) ch = 48;
-  if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
+  const gw = Math.floor((W - 16 - 3 * gapH) / 4), two = nH > 4; if (strip && tall) ch = rows4 && two ? 94 : 186;   // phone: the whole hand in sight, rows of four, nothing to swipe
+  if (strip && tall) hs.style.height = '208px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
     hs.lastChild.addEventListener('click', e => { e.stopPropagation(); UI.handOpen = mini ? G.logN : 0; renderBoard(); }); }
   else if (room) hs.classList.add('mini');   // a lesson: name cards only, all in one row (hold one to read it)
-  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/8' + (fits ? '' : ' ›') : ''));
+  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/8' + (fits || rows4 ? '' : ' ›') : ''));
   if (hs.lastChild) { const sc = hs.querySelector('.scount'); const keep = () => { if (sc) sc.style.transform = 'translateX(' + hs.scrollLeft + 'px)'; }; hs.addEventListener('scroll', keep, { passive: true }); requestAnimationFrame(keep); }   // the Hand label stays put while the cards scroll
   const x0 = hx || (lap ? (HD - cw - (nH - 1) * step) / 2 : fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
-  const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
+  const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits || rows4 ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
   hand.forEach((id, i) => {
     if (!held.includes(id)) return;
     const tg = 'p:hand:' + id, off = i - (nH - 1) / 2;
     const b = h('button.sc.hc', { 'data-zoom': 'card:' + id, 'data-id': id, type: 'button', 'aria-label': cname(id) + ' (in hand)' }, pvFace(id, { small: true }));
     b.style.cssText = short ? `left:0;top:${20 + i * (ch + gapH)}px;width:${cw}px;height:${ch}px;--dy:0px;z-index:${i + 2}` : `left:${x0 + i * step}px;width:${cw}px;height:${ch}px;${lap ? '--z:' + (i + 2) + ';--ro:' + (off * 1.5).toFixed(2) + 'deg;--ov:' + Math.max(0, Math.round(cw - step - 4)) + 'px;' : ''}--dy:${lap ? -Math.round(((nH - 1) ** 2 / 4 - off * off) * 1.3 + Math.abs(off) * 2) : fits && tall && !mini && !tiny ? Math.round(off * off * 1.6) : 0}px;z-index:${i + 2}`;
+    if (rows4) { b.classList.add(two ? 'g4' : 'g1'); b.style.cssText = `left:${8 + (i % 4) * (gw + gapH)}px;top:${16 + (i >> 2) * (ch + 4)}px;bottom:auto;width:${gw}px;height:${ch}px;--dy:0px;z-index:${i + 2}`; }
     if (okp.has(tg)) { b.classList.add('glow'); regTg(tg, b); }
     else if (qCard.has(id)) { b.classList.add('glow'); regTg('q:' + qCard.get(id), b); qShown.add(qCard.get(id)); }
     else { b.setAttribute('data-a', 't'); b.setAttribute('data-t', 'x:h' + id); }
@@ -998,7 +1020,7 @@ function pvRender() {
   // ---- action row / choice tray (shared with the old board)
   renderActs(mm, qm, qShown);
   // R17: a choice tray that grows up over the hand: the hand steps out and the panel above takes its room, so the tray never covers a city row
-  { const ae = document.getElementById('acts'); if (tall && ae && ae.classList.contains('tall')) { const top = parseFloat(ae.style.top); if (top > 0) { hs.style.display = 'none'; col.style.height = Math.max(200, top - 4) + 'px'; } } }
+  { const ae = document.getElementById('acts'); if (tall && !strip && ae && ae.classList.contains('tall')) { const top = parseFloat(ae.style.top); if (top > 0) { hs.style.display = 'none'; col.style.height = Math.max(200, top - 4) + 'px'; } } }
   if (UI.sel) bd.querySelectorAll('.glow:not(.tchip)').forEach(e => e.classList.remove('glow'));
   pvSetTab(UI.pvTab, true);
   mead.scrollLeft = UI.pvMx || 0;

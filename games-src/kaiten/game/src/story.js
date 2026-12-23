@@ -12,8 +12,9 @@ KK.STORY = {
   // the live-turn instruction line (banner | text, 8 words at most together: gate rule 5); %N = next diner, %R = a rival
   say: {
     mine: 'Your turn|Tap a dish to take it.',
-    twin: 'Your turn|Tap two dishes.',
-    twin2: 'Your turn|Tap a second dish.',
+    mineTwin: 'Your turn|Tap Sticks, or take a dish.',
+    twin: 'Your turn|Now tap two dishes.',
+    twin2: 'Your turn|Now tap a second dish.',
     tap2: 'Your turn|Tap it again.',
     wait: '%R\'s turn|Waiting for %R.',
     cover: 'Picks are in|Everyone has chosen.',

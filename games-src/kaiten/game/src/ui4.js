@@ -110,7 +110,7 @@ async function runTally(sc, last, tok) {
   markCur(null);
   const tot = G.players.map((p, s) => bankedOf(s) + F.tally[s]), mx = Math.max(...tot), top = tot.map((t, s) => s).filter(s => tot[s] === mx);
   top.forEach(s => { const r = padRow(s); if (r) r.classList.add('w'); });
-  F.lead = top.length > 1 ? 'A tie for the lead with ' + mx + '.' : (top[0] === viewSeat() ? 'You lead with ' : pname(top[0]) + ' leads with ') + mx + '.';
+  F.lead = top.length > 1 ? 'A tie.' : top[0] === viewSeat() ? 'You lead.' : pname(top[0]) + ' leads.';
   return true;
 }
 function rsBar(btns) {
@@ -138,7 +138,7 @@ function showRound(sc, ge) {
       return;
     }
     if (fgOn() && FG.stage < 4) { fgWindow(); return; }
-    say('Round ' + sc.round + ' scored|' + (F.lead || 'Ready for the next round?'));
+    say('Round ' + sc.round + ' scored|' + (F.lead ? F.lead + ' ' : '') + 'Tap Next round.');
     rsBar([{ label: 'Next round', a: 'rsnext', cls: 'go' }]);
     try { document.querySelector('#rs [data-a=rsnext]').focus({ preventScroll: true }); } catch (e) { }
   })();

@@ -116,3 +116,21 @@ html[data-mat] #bd.pv.lap .strip.city{background:linear-gradient(rgba(246,232,19
 #bd.pv.lap.lap-s .hc .pvc.small :is(.pvc-ci b,.pvc-free,.pvc-pts b,.pvc-pts .pvc-w),#bd.pv.lap.lap-s .hc .pvc.small .pvc-cost *{font-size:16px!important}
 #bd.pv.lap.lap-s .pvc-pw{line-height:1.02!important;letter-spacing:-.2px!important}
 #bd.pv.lap:not(.short) .pv-board .tile.pv-place.taken{opacity:1!important;filter:none!important}   /* a taken place: grey picture, words as clear as ever */
+
+/* the order line between the boards and the hand (.pv-order, src/ui2.js): one cream strip, its buttons under it; the rival's move stands small in the bar */
+#bd.pv.ord .pv-order{display:flex;align-items:flex-start;justify-content:center;flex:none;background:#fff4dc;border:2px solid #5a3b1f;border-radius:12px;box-shadow:0 3px 8px rgba(40,24,8,.35);box-sizing:border-box}
+html #bd.pv .pv-order #prompt,html.ph #bd.pv .pv-order #prompt{background:none;border:0;padding:0 6px;text-align:center;font-size:18px!important;font-weight:800;line-height:1.15!important;color:#6e3205!important;font-family:inherit}
+#rline{font-size:14px;line-height:1.2;font-weight:600;color:#2a1f19}#rline:empty{display:none}
+#rline .bxnew{display:block;font-size:14px}#rline button{border:0;background:none;color:#8a2f12;font:inherit;font-weight:700;text-decoration:underline;padding:10px 6px;margin:-10px 0}
+@media (min-width:1024px){#rline,#rline .bxnew{font-size:16px}#rline .bxnew{display:inline;margin-left:10px}}
+#bd.pv.lap.ord .pv-col{grid-template-rows:auto minmax(0,1fr) auto auto}
+#bd.pv.lap.ord:not(.lap-s) .pv-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)}
+#bd.pv.lap.ord .pv-order{grid-area:3/1/4/3;height:92px;padding-top:4px}
+#bd.pv.lap.ord .strip.hand{grid-area:4/1/5/3}
+#bd.pv.lap.ord .lap-side{grid-area:2/3/5/4;padding-bottom:8px}
+html #bd.pv.lap:not(.lap-s) .pv-order #prompt{font-size:24px!important}
+#bd.pv.lap.lap-s.ord .pv-order{height:50px;padding:0;align-items:center;justify-content:flex-start}
+html #bd.pv.lap.lap-s .pv-order #prompt{width:50%}
+html:has(#bd.lap:not(.lap-s)) #pc[data-card="goal"]{padding-right:788px}   /* Start lies where the first order will stand */
+#bd.pv.ord #acts.tray.wrap{align-content:flex-start}   /* a tray measures its own height from the top */
+#bd.pv.lap.ord:not(.lap-s) #acts.tray.wrap .tchip:not(.tcard):not(.teff):not(.tx){flex:1 1 20%}

@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 @keyframes way{to{stroke-dashoffset:-28}}
 #mapB{position:absolute;right:7px;bottom:50px}#againB{position:absolute;left:7px;bottom:50px;z-index:2}
 #reveal{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
-#reveal b{font-size:clamp(34px,5vw,72px);line-height:1;background:var(--go);color:#fff6e2;padding:10px 40px 14px;border-radius:12px;box-shadow:0 0 0 5px #fff6e2,0 14px 30px rgba(38,20,50,.5);animation:rv .4s cubic-bezier(.2,1,.3,1)}
+#reveal b{font-size:clamp(34px,5vw,72px);line-height:1;font-weight:700;color:#fff6e2;text-shadow:0 0 3px var(--ink),0 0 8px var(--ink),0 0 18px var(--ink),0 4px 0 var(--ink);animation:rv .4s cubic-bezier(.2,1,.3,1)}
 @keyframes rv{from{transform:scale(1.5) rotate(-5deg)}}
 .attract #foot,.attract #rivals,.attract #tags,.attract #mapB,.attract #againB,.attract .gx-bar,.attract #mSigns{display:none!important}
 /* ---- cards ---- */
@@ -67,12 +67,15 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 /* ---- my cockpit ---- */
 #foot{grid-area:2/1;position:relative;z-index:4;padding:17px 6px calc(5px + var(--sab,env(safe-area-inset-bottom,0px)));background:#6d341b;box-shadow:0 -8px 18px rgba(38,20,50,.35)}
 #dash{position:absolute;inset:0;width:100%;height:100%}
-#line{position:absolute;left:6px;right:6px;bottom:calc(100% - 7px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}#line>*{pointer-events:auto}
-#msg{order:-1;min-height:38px;width:max-content;max-width:calc(100% - 12px);padding:5px 16px 6px;display:grid;place-items:center;text-align:center;font-size:17px;font-weight:700;line-height:1.12;border-radius:9px;background:var(--ink);color:#fff2d6;box-shadow:inset 0 0 0 2px rgba(255,242,214,.35),var(--sh)}
-#msg:empty{display:none}
+#line{position:relative;z-index:2;margin:5px 0 7px;display:flex;flex-direction:column;align-items:center;pointer-events:none}   /* phone: the order lies in one fixed place right above the hand, its buttons on it */
+#line #react{position:absolute;left:-6px;right:-6px;bottom:calc(100% + 1px);padding:4px 6px;min-height:76px;box-sizing:border-box;gap:5px;background:#6d341b}#line #react .btn{flex:1 1 70px;min-width:0;max-width:190px;padding:3px 4px;line-height:1.1}   /* covers the row of laid cards as a whole */#line>*{pointer-events:auto}
+#msg{order:-1;box-sizing:border-box;height:60px;width:100%;padding:3px 10px;display:grid;place-items:center;text-align:center;font-size:17px;font-weight:700;line-height:1.12;border-radius:9px;background:var(--ink);color:#fff2d6;box-shadow:inset 0 0 0 2px rgba(255,242,214,.35),var(--sh)}
+#msg:empty{visibility:hidden}#msg small{display:block;font-size:max(14px,.8em);font-weight:500;line-height:1.15}
+#hand .cd.lit{box-shadow:0 0 0 3px #ffd35a,0 0 11px 2px rgba(255,211,90,.75)}.gb.lit{border-radius:10px;box-shadow:inset 0 0 0 3px #e0a019,0 0 9px rgba(255,211,90,.9)}
+#goB:disabled{background:none;box-shadow:none;color:#fff6e2;text-shadow:0 0 3px var(--ink),0 0 6px var(--ink),0 1px 2px var(--ink)}   /* a count, not a button, until all cards lie */
 #msg.warn{background:#a5210f;color:#fff6e2}#msg.good{background:#23694a;color:#fff6e2}
-#mat{position:relative;display:grid;grid-template:auto auto/auto auto minmax(0,1fr);grid-template-areas:"gate dial store" "play play play";gap:7px 7px;align-items:center;justify-items:center;border-radius:12px}
-.gw{grid-area:gate}.dial{grid-area:dial}.store{grid-area:store}.play{grid-area:play}
+#mat{position:relative;display:grid;grid-template:auto auto/auto auto minmax(0,1fr);grid-template-areas:"dial gate store" "play play play";gap:7px 7px;align-items:center;justify-items:center;border-radius:12px}
+.asks .play{visibility:hidden}.gw{grid-area:gate}.dial{grid-area:dial}.store{grid-area:store}.play{grid-area:play}
 .play{display:flex;gap:7px;align-items:center;justify-self:stretch;min-height:calc(var(--ch) + 4px)}
 .places{display:flex;gap:4px;align-items:center;flex:0 0 auto}
 .place{width:calc(var(--cw) + 2px);height:calc(var(--ch) + 2px);border-radius:calc(var(--cw)*.13);display:grid;place-items:center;flex:0 0 auto}
@@ -208,11 +211,11 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   :root{--cw:clamp(56px,min(4.2vw,11.6vh),108px)}
   #foot{display:flex;justify-content:center;align-items:center;gap:calc(var(--cw)*.3);padding:34px 28px 14px}
   #mat{display:flex;gap:calc(var(--cw)*.22);flex:0 0 auto}
-  .store{order:0;--cw:calc(clamp(56px,min(4.2vw,11.6vh),108px)*.8);gap:calc(var(--cw)*.14)}.dial{order:1}.play{order:2}.gw{order:3}   /* the stick stands beside the hand */
+  .store{order:0;--cw:calc(clamp(56px,min(4.2vw,11.6vh),108px)*.8);gap:calc(var(--cw)*.14)}.dial{order:1}.play{order:2}.gw{order:3;margin-right:calc(var(--cw)*-.15)}   /* the stick stands beside the hand */
   #hands{position:relative;flex:0 0 auto}
-  #line{left:calc(var(--cw)*-1.92);right:auto;bottom:calc(100% + 20px);flex-direction:row;width:max-content;max-width:calc(var(--cw)*9.1 + (100vw - var(--cw)*19.2)/2 - 14px);gap:10px}#msg{order:0;text-align:left;flex:0 1 auto}
-  #react{flex-wrap:nowrap;flex:0 0 auto}
-  .play{min-width:calc(var(--cw)*4.3);min-height:calc(var(--ch) + 6px)}
+  #line{position:absolute;margin:0;left:calc(var(--cw)*-1.92);right:0;bottom:calc(100% + 16px);min-height:134px;gap:8px}#line #react{position:static;padding:0;min-height:0;gap:10px;background:none}#line #react .btn{flex:0 1 auto;max-width:none;padding:4px 12px}   /* over the stick and the hand: the order, its buttons under it */
+  #react{flex-wrap:wrap;flex:0 0 auto}
+  .asks .play{visibility:visible}.play{min-width:calc(var(--cw)*4.3);min-height:calc(var(--ch) + 6px)}
   .acts{flex:0 0 auto;min-width:0}.acts:empty{display:none}
   .acts .btn{flex:0 0 auto;max-width:none;min-height:58px;min-width:calc(var(--cw)*1.62);font-size:21px;padding:3px 18px}
   .gate{width:calc(var(--cw)*1.62);height:calc(var(--ch) + 6px)}
@@ -225,7 +228,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   #hand{flex:0 0 auto;padding:0;height:auto;width:calc(var(--cw)*7.2);justify-content:center}
   #hand .cd,#hand .gap{margin-inline:min(4px,calc((var(--cw)*7.2 - var(--n)*var(--cw))/var(--n)/2))}
   #hand .cd.live:hover,#hand .cd:not(.still):not(.dead):hover{transform:translateY(-10px)}
-  #msg{font-size:21px;min-height:48px;padding:6px 22px 8px}
+  #msg{font-size:21px;height:auto;width:max-content;min-height:48px;padding:6px 22px 8px}#msg:empty{display:none}
   .gx-bar.gx-bar{padding:12px 16px 0}#where{font-size:21px;padding:7px 16px 9px}.gx-bar button,#againB{font-size:18px}
   #mapB{display:none}#againB{left:16px;bottom:18px}
   #rivals{display:contents}
@@ -249,7 +252,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   .tbox{align-items:flex-start;justify-content:center;gap:26px;padding:4vh 6vw}.poster,.tbox .col{width:clamp(400px,30vw,600px)}.poster{padding:3.4vh 24px 2.6vh}.poster h1{font-size:clamp(64px,6.1vw,124px)}.poster p{font-size:21px}
 }
 @media (min-width:900px) and (max-width:1600px) and (min-aspect-ratio:5/4){.mini{right:-25px}#riv1 .mini{left:-25px}.rk{width:28px;height:28px;font-size:18px}}
-@media (max-height:680px) and (max-width:899px){:root{--cw:43px}#msg{font-size:16px;min-height:34px}.gate{height:90px;width:92px}.dial{width:80px;height:80px}.store{--cw:35px;gap:4px}}
+@media (max-height:680px) and (max-width:899px){:root{--cw:43px}#msg{font-size:16px;height:54px}.gate{height:90px;width:92px}.dial{width:80px;height:80px}.store{--cw:35px;gap:4px}}
 /* reading windows: 45 to 75 letters a line */
 #modal .sheet :is(p,li){max-width:29em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

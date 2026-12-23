@@ -502,3 +502,7 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 :is(.eternal, .nb, .abe) :is(.art, .emb) { pointer-events: none; }
 /* phone: Undo stays in reach beside the button that gives a card */
 .fend { z-index: 5; }
+
+.land .line.twoline { flex-wrap: wrap; justify-content: center; align-content: space-around; } .land .line.twoline > span:first-child { flex: 1 0 100%; text-align: center; }
+.land .line:not(.nearby):not(.rest) { padding-right: 166px; }   /* the words stand over the hand */
+.land .line:has([data-ask]) { justify-content: center; } .land .line:has([data-ask]) > span:first-child { flex: 0 1 auto; margin-right: 24px; }   /* yes and no beside the question */

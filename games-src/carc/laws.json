@@ -1,30 +1,32 @@
 {
  "slug": "rampart-and-vine",
- "commit": "bea73533d",
+ "commit": "b93d28d7",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 578,
-   "far": 16,
-   "worst": 999,
-   "jumps": 51,
+   "median": 253,
+   "far": 0,
+   "worst": 663,
+   "jumps": 57,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 284,
-   "far": 20,
-   "worst": 567,
-   "jumps": 62,
+   "median": 161,
+   "far": 0,
+   "worst": 353,
+   "jumps": 61,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 74,
-  "silent": 0
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "a stranger who saw only the ten pictures, 23 Dec; three of the ten were right but a guess"
  },
- "emptyTouch": 0,
+ "emptyTouch": 38.6,
  "random": {
   "games": 40,
   "unfinished": 0,

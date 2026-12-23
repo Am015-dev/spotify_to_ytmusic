@@ -16,17 +16,17 @@ function patSVG(id, size) {
 Object.assign(QINFO, {
   patient: ['Your patient', () => 'Pick one patient for the whole game'],
   ess: ['Your essence', (p, d) => 'You reached glass ' + d.max + '. Take that prize or a lower one'],
-  kite: ['Kite Ears', p => 'You have ' + p.ess + ' essence. What about this white chip?'],
+  kite: ['Kite Ears', p => 'You have ' + p.ess + ' essence. Use it on this white chip?'],
   root: ['Root Nose', p => 'You have ' + p.ess + ' essence. Send it to the ruby space?'],
-  camel: ['Camel Back', p => 'A ruby space! You have ' + p.ess + ' essence'],
-  t5: ['Take-back bell', () => 'One coloured chip may go back in the bag'],
-  nose: ['The Best Nose', () => 'You have the most essence tonight'],
-  pennyw: ['A Penny\'s Worth', () => 'Hand in a penny for any chip?'],
+  camel: ['Camel Back', p => 'A ruby space! You have ' + p.ess + ' essence. Pick one'],
+  t5: ['Take-back bell', () => 'Put one coloured chip back in the bag?'],
+  nose: ['The Best Nose', () => 'Most essence tonight! Pick your prize'],
+  pennyw: ['A Penny\'s Worth', () => 'Pay a penny for any chip?'],
   givetake: ['Give and Get', p => 'You have ' + p.rubies + (p.rubies === 1 ? ' ruby' : ' rubies') + '. Pay for a chip, or take 2'],
   basket: ['Full Basket', () => 'Pick one of the ' + (G.round > 1 ? 'three' : 'two')],
   strong: ['Strong Drop', p => 'Your droplet is on ' + p.droplet + '. Move it back for a chip?'],
   trade: ['Better Trade', () => 'Swap one chip of your pot for good?'],
-  penback: ['Penny Back', () => 'Which penny comes back?']
+  penback: ['Penny Back', () => 'Pick the penny that comes back']
 });
 ['ess', 'nose', 'penback'].forEach(k => { EVAL_Q[k] = 1; });
 // ---- the distilling board of the maker you look at: 10 glasses, the marker, the prizes
@@ -46,8 +46,8 @@ function patientSheet(force) {
   const v = viewSeat(), p = v >= 0 ? G.players[v] : null, pick = p && p.q && p.q.h === 'patient', legal = pick ? (UI.legal[v] = mvList(v)) : [];
   const f = G.players[focusSeat()], who = G.players.map(q => q.pat ? (q.seat === v ? 'You' : q.name) + ': ' + CF.PAT[q.pat].name : '').filter(Boolean);
   const s = h('div#patsheet', { role: 'dialog', 'aria-label': pick ? 'Pick your patient' : 'The patient' }, h('div.asbox', h('div.ashead', h('h3', pick ? 'Pick your patient' : CF.PAT[f.pat].name), pick ? null : h('button.asx', { type: 'button', 'data-a': 'patient', 'aria-label': 'Close' }, '×')),
-    h('p', pick ? 'After each brew you distil essence. Your patient turns it into help.' : 'Essence after the brew: 1 for each colour in the pot, 1 for whites exactly 7, 1 for each neighbour who exploded.'),
-    pick ? G.patients.map(id => patRow(id, h('div.abtn', h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.findIndex(m => m.o === id) }, 'Treat ' + CF.PAT[id].name)))) : [patRow(f.pat, h('ol.glist', D.X3.patients[0].glass.map((x, n) => n && CF.PAT[f.pat].glass[n] ? h('li' + (n === f.ess ? '.here' : ''), { value: n }, CF.glassLine(f.pat, n).replace(/^./, c => c.toUpperCase())) : null))), h('p', who.join(' · '))]));
+    pick ? null : h('p', 'Essence after the brew: 1 for each colour in the pot, 1 for whites exactly 7, 1 for each neighbour who exploded.'),
+    pick ? G.patients.map(id => h('button.auntrow.patpick', { type: 'button', 'data-a': 'mv', 'data-i': legal.findIndex(m => m.o === id), 'aria-label': 'Treat ' + CF.PAT[id].name }, h('span.apic', { html: patSVG(id, 64) }), h('span.atx', h('b', CF.PAT[id].name), h('span', CF.PAT[id].text)))).concat(h('p', 'After each brew you distil essence. Your patient turns it into help.')) : [patRow(f.pat, h('ol.glist', D.X3.patients[0].glass.map((x, n) => n && CF.PAT[f.pat].glass[n] ? h('li' + (n === f.ess ? '.here' : ''), { value: n }, CF.glassLine(f.pat, n).replace(/^./, c => c.toUpperCase())) : null))), h('p', who.join(' · '))]));
   s.addEventListener('click', e => { if (e.target.closest('[data-a=mv]')) setTimeout(() => s.remove(), 0); else if (e.target === s && !pick) s.remove(); });
   document.body.appendChild(s);
 }

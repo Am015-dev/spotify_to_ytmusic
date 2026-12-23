@@ -1,4 +1,40 @@
 {
  "slug": "kaiten-kitchen",
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "commit": "a867c462",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 250,
+   "far": 0,
+   "worst": 627,
+   "jumps": 37,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 159,
+   "far": 0,
+   "worst": 267,
+   "jumps": 39,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "another AI that had seen neither the game nor its rules, not a person"
+ },
+ "emptyTouch": 14.3,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 5,
+  "hint": 25,
+  "empty": 11.1,
+  "decisions": 1080
+ }
 }

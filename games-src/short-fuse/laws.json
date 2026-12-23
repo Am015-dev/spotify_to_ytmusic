@@ -1,10 +1,10 @@
 {
  "slug": "short-fuse",
- "commit": "5d8cd8e0",
+ "commit": "30e996ea",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 197,
+   "median": 188,
    "far": 0,
    "worst": 629,
    "jumps": 58,
@@ -12,27 +12,29 @@
   },
   "phone": {
    "touches": 35,
-   "median": 168,
-   "far": 1,
-   "worst": 415,
-   "jumps": 57,
+   "median": 177,
+   "far": 0,
+   "worst": 349,
+   "jumps": 56,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "a small model that saw only the ten pictures: named the right touch, or to wait, in all ten; sure of it in five; judged by the worker"
  },
- "emptyTouch": 10,
+ "emptyTouch": 8.6,
  "random": {
   "games": 40,
   "unfinished": 0,
-  "normal": 10,
-  "easy": 12.5,
-  "hint": 97.5,
-  "empty": 1.7,
-  "decisions": 178
+  "normal": 0,
+  "easy": 0,
+  "hint": 30,
+  "empty": 1,
+  "decisions": 200
  },
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }

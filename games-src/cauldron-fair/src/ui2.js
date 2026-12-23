@@ -4,23 +4,23 @@ const QINFO = {
   pick: ['Pedlar\'s Pick', () => 'Take a chip or 3 rubies'],
   swap: ['Swap Stall', () => 'Trade 1 ruby for a chip'],
   clear: ['Clear the Pods', () => 'Score 4, or drop a white 1'],
-  bribe: ['Rat Bribe', (p, d) => 'Rat back up to ' + d.max + ', rubies each'],
+  bribe: ['Rat Bribe', (p, d) => 'Move the rat back: 1 ruby a space'],
   bounty: ['Rat Bounty', p => p.ratTails > 0 ? 'Take a 4-chip or points' : 'Take a 4-chip. No rat tails, no points.'],
-  fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Droplet +2. Dusk Sighs arrive on day 3.' : 'Droplet +2. The Dusk Sighs are gone.'],
+  fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Take droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Take droplet +2. Dusk Sighs arrive day 3.' : 'Take droplet +2. No Dusk Sighs left.'],
   tube: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   tubep: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
   crow: ['Wren Feather: pick one', () => 'Place one as your next chip'],
   peek: ['Peek and Pick', () => 'Place one chip, or none'],
-  y1: ['Send a white back', () => 'Return the white chip to the bag?'],
-  restart: ['Do-Over', () => 'Restart the day? Once only'],
+  y1: ['Send a white back', () => 'Put the white chip back in the bag?'],
+  restart: ['Do-Over', () => 'Start the day again? Once only'],
   side: ['Scarlet Cap beside the pot', () => 'Add it, keep it, or return it'],
   gift: ['Spilled Brew', () => 'Take any 2-chip'],
   g2: ['Mossback gift', () => 'Pick your free chip'],
-  g4: ['Drip moss', (p, d) => '1 ruby per step, up to ' + d.max],
+  g4: ['Drip moss', (p, d) => 'Buy steps: 1 ruby each, up to ' + d.max],
   p1: ['Gentle sigh', d => 'Take up to ' + d.n + ' rewards'],
   g3: ['Lucky-seven moss', d => 'Slide ' + d.s + ' spaces, or stay'],
-  p2: ['Trade wind', () => 'Trade purple chips for rewards'],
+  p2: ['Trade wind', () => 'Swap purple chips for rewards'],
   p4: ['A bigger chip', () => 'Swap one pot chip for a bigger'],
   de: ['Your cauldron exploded', (p, d) => 'Take ' + d.vp + ' points or shop'],
   shop: ['The fair stalls', (p, d) => 'Buy up to 2 chips'],
@@ -188,7 +188,7 @@ function renderQ(p, legal, qb) {
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
   if (q.h === 'six') qb.classList.add('q-six'); else qb.classList.remove('q-six');
   if (q.h === 'tubep') qb.append(tubesEl(p, q.d.max));
-  const opts = h('div.opts' + (legal.length > 3 ? '.g2' : ''));
+  const opts = h('div.opts' + (legal.length > 12 ? '.g2.many' : legal.length > 3 ? '.g2' : ''));
   legal.forEach(m => opts.appendChild(moveBtn(m, p)));
   qb.append(opts);
   if (typeof sugMark === 'function') sugMark(qb, p, q, legal);

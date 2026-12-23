@@ -674,18 +674,19 @@ html:not(.bf-w) #act:has(.autc){flex-wrap:nowrap;padding:0 6px}html:not(.bf-w) #
 @media (max-height:620px) and (orientation:portrait){
 html:not(.bf-w) #act .btn{max-height:44px;flex-direction:row;gap:6px;align-items:center;justify-content:center}html:not(.bf-w) #act .btn b{display:inline-block}}
 /* ===== F16 PC (mouse, wide, not a phone): left panel = scores + log, centre = the map at full height, right panel = the turn strip, Great Road and action buttons, bottom = your hand across the whole width ===== */
-html.desk{--sidew:clamp(300px,25vw,520px)}
-html.desk.bf-w body .gx-main{grid-template-columns:var(--sidew) minmax(0,1fr) var(--sidew)!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
-  grid-template-areas:"lg bd tb" "lg bd mn" "lg bd rd" "lg bd ac" "hd hd hd"!important;
+html.desk{--sidew:clamp(300px,28.5vw,600px)}
+html.desk.bf-w body .gx-main{grid-template-columns:var(--sidew) minmax(0,1fr) var(--sidew)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;
+  grid-template-areas:"lg bd mn" "lg bd rd" "lg tb rd" "hd hd hd"!important;
   background:linear-gradient(90deg,#1c1117 0,#1c1117 var(--sidew),transparent var(--sidew),transparent calc(100% - var(--sidew)),#1c1117 calc(100% - var(--sidew)))}
 html.desk .gx-dock,html.desk .gx-dock-body{display:contents!important}
-html.desk #main{grid-area:mn;min-width:0;padding:0 12px}html.desk #netst,html.desk #now{grid-area:mn}
+html.desk.bf-w #main.on{grid-area:bd;bottom:auto;align-self:end;justify-self:center;position:relative;z-index:8;width:min(760px,100%);box-sizing:border-box;max-height:46%;padding:10px 16px;border-radius:14px 14px 0 0}html.desk #netst,html.desk #now{grid-area:mn}
 html.desk #road{grid-area:rd!important;min-height:0;border-left:2px solid var(--line);background:#1c1117}
-html.desk #act{grid-area:ac;border-left:2px solid var(--line);background:#1c1117;flex-wrap:wrap;padding:10px 14px!important}
+html.desk #act{grid-area:tb;justify-self:end;align-self:center;z-index:4;max-width:56%;height:64px;min-height:0;box-sizing:border-box;border:0!important;background:none;flex-wrap:nowrap;padding:0 8px!important}html.desk #act .btn{min-width:0;max-height:58px;overflow:hidden}html.desk #act:empty{display:none}
+@media (max-width:1700px){html.desk .gx-main:has(#act:not(:empty)) #tbturn .tbt-chip{display:none}html.desk #act{max-width:58%;gap:5px;padding:0 4px!important}html.desk #act .btn{font-size:14px;padding:3px 7px}html.desk #act .btn b{white-space:nowrap}html.desk #act [data-a=powers]{flex:0 0 auto;flex-direction:column;gap:2px}}
 html.desk #act .btn{min-height:48px;font-size:1rem}
 html.desk #handw{grid-area:hd;width:100%;box-sizing:border-box;border-top:2px solid var(--line);background:linear-gradient(#2a1820,#1a0f13)}
 html.desk #handw[hidden]{display:block;visibility:hidden}
-html.desk body #tbturn{grid-area:tb;height:auto;min-height:84px;border-left:2px solid var(--line);padding:10px 14px;gap:12px}
+html.desk body #tbturn{grid-area:tb;height:64px;min-height:64px;padding:4px 14px;gap:12px}html.desk #tbturn .tbt-line{text-align:center}html.desk .gx-main:has(#act:not(:empty)) #tbturn .tbt-line{flex:0 1 44%}@media (max-width:1700px){html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-line.tbt-line{flex:0 1 41%;font-size:16px;line-height:1.15}html.desk body .gx-main:has(#act:not(:empty)) #tbturn .tbt-sub{display:none}}html.desk .gx-main:has(#act:not(:empty)) #tbturn :is(.tbt-goal,.tbt-again){display:none}
 html.desk body #tbturn .tbt-line,html.desk body #tbturn .tbt-line.sm,html.desk body #tbturn .tbt-line.xs{font-size:18px;line-height:1.3;max-height:none;letter-spacing:0}
 html.desk body #tbturn .tbt-chip{font-size:14px;max-width:none}
 html.desk #rivals{grid-area:lg;align-self:start;z-index:2;border:0;background:transparent;padding:10px 12px}
@@ -881,7 +882,6 @@ body.tb-bubturn #tbturn{visibility:hidden}
 @media (max-width:520px){.gxc .gxc-head{flex-wrap:wrap;justify-content:space-between;row-gap:4px}.gxc .gxc-htitle{order:-1;flex:1 0 100%;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:20px}}
 .gxc .gxc-act{height:auto;min-height:38px;padding:3px 0;margin-top:0}
 /* F16b: PC, a pick list (Ossuary, Pledges...) fills the right column: the Great Road cards must not show in the gap under the list / above "Choose none" */
-html.desk:has(#main .opts) #road>*{visibility:hidden}
 /* F16b: round summary: one line per Region (who won, the Strength on each side) */
 .cd-sum .regs{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:.95rem;line-height:1.25;text-align:left;max-width:34em}
 .cd-sum .regs li{padding:3px 8px;border-left:3px solid var(--line,#5a4a30);background:rgba(255,255,255,.05);border-radius:4px}
@@ -964,7 +964,7 @@ html.bf-w:not(.desk) #handw{height:calc(var(--ch,72px) + 24px)}
 #rivals .four .rv{padding:2px 3px;gap:2px;justify-content:space-between}html:not(.desk) #rivals .four .rv-e svg{width:25px;height:25px}html:not(.desk) #rivals .four .rv-n{margin-left:0;min-width:31px;height:31px;line-height:27px!important;padding:0 2px!important}html:not(.desk) #rivals .four .bidc{width:22px;height:34px}
 html.desk.bf-w body .gx-main{background:linear-gradient(rgba(8,18,12,.45),rgba(8,18,12,.45)),#16331f var(--tbl-img,none) center/cover!important}
 html.desk #road,html.desk #act,html.desk #handw,html.desk #tbturn{background:transparent!important;border-color:transparent!important}
-html.desk body #tbturn{background:#2a1712!important;border-radius:10px;margin:10px 12px 0}
+html.desk body #tbturn{background:#2a1712!important;border-radius:10px;margin:4px 12px 0}
 html.desk .kcb{height:auto;max-height:none;aspect-ratio:1/1.25}
 html.desk .dk-h{color:#fff3c4;text-shadow:0 1px 3px #000}
 /* title and setup: names big enough to read at a glance, one gold button on each screen */
@@ -989,7 +989,7 @@ html.desk #rivals .rv{min-height:60px!important}
 html.desk .gxh-bub{left:12px!important;top:auto!important;bottom:calc(var(--ch,100px) + 64px)!important;width:calc(var(--sidew) - 24px);max-width:none!important;font-size:16px}
 html.desk .gxh-bub [class*=arr],html.desk .gxh-bub::before,html.desk .gxh-bub::after{display:none!important}
 html.desk .gxh-bub .gxh-tt{font-size:18px}html.desk .gxh-bub .gxh-tx{font-size:16px}
-html.desk #road{align-self:start!important;justify-content:flex-start!important}
+html.desk #road{align-self:end!important;align-items:flex-start!important;justify-content:flex-end!important;padding-bottom:0!important}   /* the four cards lie by the line and the hand, close to the board */
 body:has(.gx-drawer.on) #tbturn,body:has(.gx-drawer.on) #tbgoal.side{visibility:hidden}
 /* lesson card docked under the top bar (portrait phone, lessons.js dock:'top'): compact. Play state <= 100px tall with or without a hint:
    the hint replaces the goal line, Hint/Restart stack small beside the text; the title bar is slimmer; close/minimise keep 40px tap width.
@@ -1116,6 +1116,9 @@ html:not(.desk) #handw .hcb b{font-family:"TB Body",Georgia,serif;font-size:15px
 
 /* phone: the rules book fills the screen, so the top bar behind it is out of reach for fingers, keys and screen readers */
 html.ph.gxr-on .gx-bar{visibility:hidden}
+
+html:not(.bf-w) #main{bottom:calc(100% + var(--tbh,52px))}
+html.desk #road .roadrow{display:grid!important;grid-template-columns:repeat(2,max-content)}   /* two and two, as deskKcW counts them */
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -10339,26 +10342,27 @@ var TBSTORY={
   },
   // the always-visible line, by decision kind (<= 2 short lines)
   // what this move wins me and what the rival threatens: never the best move itself (the bulb gives advice when asked)
-  ask:{bid:()=>'Bid one hidden card. The highest bid takes a road card first.',
-    bidRes:'Take a road card and use its power every round. Or keep your card.',
+  ask:{bid:()=>'Pick a card to bid in secret.\nThe highest bid takes a road card first.',
+    bidRes:'Take a road card, or keep your card.\nA road card works for you every round.',
     edict:'Set every rival bid to 0 with Royal Audit?',
-    herald:()=>'Place your Herald: +1 if you win there. '+tbThreat(),
-    place:()=>'One hidden card per region, highest wins. '+tbThreat(),
-    clashOrder:()=>'Tap the regions in the order they fight. '+tbThreat(),
-    location:()=>'You won. '+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[LK(l)]+' pays +'+tbPays(vs(),l)).join(', ')+'.',
-    castle:'Gift of Bell Tower: put a card with votes into a Council, or skip.',
-    wilderness:'Gift of Standing Stones: send a card away for its Lore, or skip.',
-    shrine:'Gift of Wishing Well: put used cards back under your deck, or skip.',
-    ossuary:'Gift of Ash Heap: take used cards back, or skip.',
-    siteBuy:()=>'Your '+G.pl[vs()].lore+' Lore buys a stronger card. Keep it if nothing fits.',
-    occupier:'Pick a weak card to lie under your new road card. It cannot fight.',
+    herald:()=>'Place your Herald on a lit place.\n+1 if you win there. '+tbThreat(),
+    place:()=>'Pick a card to hide in a region.\n'+(tbThreat()||'One per region. The highest total wins.'),
+    clashOrder:()=>'Tap the region that fights '+['first','second','last'][Math.min(2,(UI.ord||[]).length)]+'.\n'+tbThreat(),
+    location:()=>'You won: claim a lit place.\n'+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[LK(l)]+' +'+tbPays(vs(),l)).join(', ')+'.',
+    castle:'Put a card into a Council, or skip.\nGift of Bell Tower: a card with votes.',
+    wilderness:'Send a card away for Lore, or skip.\nGift of Standing Stones.',
+    shrine:'Put used cards under your deck, or skip.\nGift of Wishing Well.',
+    ossuary:'Take used cards back, or skip.\nGift of Ash Heap.',
+    siteBuy:()=>'Buy a stronger card, or keep your Lore.\nYou have '+G.pl[vs()].lore+' Lore.',
+    occupier:'Pick a weak card to give up.\nIt lies under your new road card.',
     applause:'Pick your turn slot.',
     discardPick:'Tap a card to discard.',
     menu:'Use a power now, or go on.',
-    menuSpring:()=>'Tap a region: each Supporter adds +1. '+tbThreat(),
-    menuDay:()=>{const P=preview(),m=vs();if(!P||P.tot[m]==null)return 'Use a power now, or count the Clash.';const o=Math.max(0,...Object.keys(P.tot).filter(s=>+s!==m).map(s=>P.tot[s])),w=tbBest(m,P.r);
-      return P.tot[m]>o?'You lead '+P.tot[m]+' to '+o+'. Winning here pays +'+w+'.':P.tot[m]===o?'It is level at '+o+'. A power can win you +'+w+'.':'You are behind '+P.tot[m]+' to '+o+'. Only a power can turn it.'},
-    menuAutumn:'A card left in hand can still earn Lore or votes.',
+    menuSpring:()=>'Send Supporters to a region, or go on.\nEach adds +1. '+tbThreat(),
+    menuDay:()=>'Use a power, or count the Clash.\n'+TBSTORY.ask.dayScore(),
+    dayScore:()=>{const P=preview(),m=vs();if(!P||P.tot[m]==null)return '';const o=Math.max(0,...Object.keys(P.tot).filter(s=>+s!==m).map(s=>P.tot[s])),w=tbBest(m,P.r);
+      return (P.tot[m]>o?'You lead '+P.tot[m]+' to '+o:P.tot[m]===o?'It is level at '+o:'You are behind '+P.tot[m]+' to '+o)+'. A win pays +'+w+'.'},
+    menuAutumn:'Tap a lit card, or end the round.\nIt can still earn Lore or votes.',
     menuAutumnCard:'Choose what this card does.'},
   // Kingdom Cards: what each one does, in one short line (the full text is one tap away)
   kc:{1:'Lore from played cards',2:'In a Council: +1',3:'Followers: 1-2 votes',4:'Saves hand size, once',5:'+5 to your bids',6:'Burn a Tactic: 3 Lore',7:'A free card of yours',8:'1-Lore cards: +1 Lore',9:'+3 to steal a card',10:'Votes from one region',11:'Claims there pay you +1',12:'Pathfinders pay +1',13:'No Lore: +1 Influence',14:'Take a used card',15:'Favour without disc',16:'Votes for hand size +1',17:'Hand size +1',18:'Council cards return',19:'New hands for anyone',20:'Take a laid card back',21:'Send equal cards home',22:'Move your Supporters',23:'Peek, then swap yours',24:'Push out Council cards',25:'Swap for a lost card',26:'Trade for 2 road cards',27:'You set the turn order',28:'Borrow a rival\u2019s Favour',29:'Copy any lost card',30:'Move any Heralds, once',31:'Lost cards come back',32:'Take a played card',33:'Removed cards return',34:'See 2 more cards',35:'Heirs remove cards',36:'A Follower comes back',37:'Engines stay on map',38:'Big card wins a place',39:'Your Heir can move',40:'Swap in a laid card',41:'Your Heir stays on',42:'2 Supporters return',43:'Halve rivals once',44:'Leave a lost Clash',45:'Add a hidden card',46:'+5 in one Clash, once',47:'One region: no powers',48:'A Tactic works again',49:'Rival cards lose powers',50:'One card removes all',51:'Survive one Clash'},
@@ -12492,7 +12496,7 @@ window.addEventListener('pointerdown',e=>{try{const b=document.getElementById('b
 function bulbState(){const b=$('#bulbbtn');if(!b)return;const on=UI.guide==='full'&&G&&UI.started;b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Hints are on. Tap to see why':'Hint: what should I do?')}
 // the note sits just above the pile chips / action row, over the lower map: never on the turn prompt, the score bar or the hand
 function bfMsgPlace(el){try{const vis=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height&&r.top>0&&r.top<innerHeight?r:null};
-  const a=vis($('#cstrip'))||vis($('#act'))||vis($('#handw'));const tt=vis($('#tbturn'));const top=tt?tt.bottom:0;const h=el.offsetHeight||48;
+  const a=vis($('#cstrip'))||vis($('#act'))||vis($('#handw'));const tt=vis($('.gx-bar'));const top=tt?tt.bottom:0;const h=el.offsetHeight||48;
   let y=a?a.top-h-8:innerHeight*.6;if(y<top+6)y=top+6;el.style.top=Math.round(y)+'px';el.style.bottom='auto'}catch(e){}}
 function bfMsg(t){toast(t);let el=$('#tbhmsg');if(!el){el=document.createElement('div');el.id='tbhmsg';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.hidden=false;bfMsgPlace(el);clearTimeout(bfMsg._t);bfMsg._t=setTimeout(()=>{el.hidden=true},2200)}
 function hlpAfter(){hlpInit();if(typeof GXH==='undefined')return;
@@ -12979,7 +12983,9 @@ html.desk #tbturn .tbt-again{width:auto;padding:0 12px;font-size:16px}
 #tbturn.voice{background:#2a1838}
 #tbturn.pulse .tbt-chip{animation:tbtp .45s ease-out}
 @keyframes tbtp{0%{transform:scale(.8);opacity:.3}100%{transform:scale(1);opacity:1}}
-html:not(.bf-w) .gx-main{grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"rv" "tb" "bd" "dk"!important}
+#tbturn .tbt-sub{display:block;font-weight:500;font-size:.86em;color:#d9c8a2}
+/* the line stands between the board and the hand, beside the buttons that answer it */
+html:not(.bf-w) .gx-main{grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-areas:"rv" "bd" "tb" "dk"!important}
 html.bf-w .gx-main{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"bd rv" "bd tb" "bd dk"!important}
 html:not(.bf-w) #board{margin-bottom:0!important}
 body:has(.gxh-bub.on) #tbturn:not(.voice) .tbt-line{display:none}
@@ -13011,8 +13017,8 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
   else if(G.over){key='over';html='<span class="tbt-chip">Game over</span><span class="tbt-line">The last round is done.</span>'}
   else if(G.q){const s=viewSeatForQ();
     if(s!=null){const k=G.q.kind;const ask=(ST().ask||{});const mph=(k==='menu'||G.q.t==='menu')?menuPhase(G.q):'';key='me'+k+(G.q.t||'')+mph+(UI.autCard!=null?'c':'');const line=mph?(UI.autCard!=null&&ask.menuAutumnCard?ask.menuAutumnCard:(ask['menu'+mph]||ask.menu)):ask[k];
-      const bn=k==='bidRes'?bidNote():null;const t=bn?bn.why+': your '+bn.pr+' is '+bn.v+'. Take or keep.':(typeof line==='function'?line():line)||(typeof promptText==='function'?(t0=>t0.replace(/[.!?…]+$/,'')+'.')(String(promptText(G.q,s)).trim()):'Make your move.');key+=t;html='<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(t,20)))+'</span>';
-      if(UI.hand!=null&&typeof cardLine==='function'){try{const ci=cinfo(UI.hand),tt=cardTitle(ci);key+='h'+UI.hand;html='<span class="tbt-chip">'+esc2(ci.strength)+'</span><span class="tbt-line"><b>'+esc2(tt)+'</b>: '+esc2(cardSay(UI.hand))+'</span><button class="tbt-info" data-tbinfo="'+UI.hand+'" type="button" aria-label="Full text of '+esc2(tt)+'">i</button>'}catch(x){}}}
+      const bn=k==='bidRes'?bidNote():null;const t=bn?bn.why+': your '+bn.pr+' is '+bn.v+'. Take or keep.':(typeof line==='function'?line():line)||(typeof promptText==='function'?(t0=>t0.replace(/[.!?…]+$/,'')+'.')(String(promptText(G.q,s)).trim()):'Make your move.');const [t1,t2]=String(t).split('\n');key+=t;const say=(a,b)=>'<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(a,14)))+(b&&b.trim()?'<small class="tbt-sub">'+b+'</small>':'')+'</span>';html=say(t1,t2&&esc2(eight(t2,14)));
+      if(UI.hand!=null&&typeof cardLine==='function'){try{const ci=cinfo(UI.hand),tt=cardTitle(ci);key+='h'+UI.hand;const sd=typeof cardDriven==='function'&&cardDriven(UI.bf);html=say(k==='bid'?'Bid it: tap the lit spot.':sd?'Place it: tap a lit region.':t1,'<b>'+esc2(tt)+'</b>: '+esc2(cardSay(UI.hand)))+'<button class="tbt-info" data-tbinfo="'+UI.hand+'" type="button" aria-label="Full text of '+esc2(tt)+'">i</button>'}catch(x){}}}
     else{const w=whoActs();const a=w.ai[0];if(a!=null){if(UI._aiAt!==G.logN){UI._aiAt=G.logN;UI._aiT=Date.now();setTimeout(paint,600)}if(e.dataset.key&&Date.now()-UI._aiT<550)return;
       key='ai'+a;e.style.setProperty('--c',fcol(a));html='<span class="tbt-chip rv">'+esc2(shortName(a))+'</span><span class="tbt-line">'+esc2(shortName(a))+' is thinking\u2026</span><button class="tbt-skip2" data-tbskip type="button" aria-label="Skip the rest of the rivals\u2019 turn">Skip</button>'}
       else{key='w';html='<span class="tbt-chip wt">Wait</span><span class="tbt-line">Waiting for the other players.</span>'}}}
@@ -13022,7 +13028,7 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
   if(e.dataset.key!==key&&/^me/.test(key)&&UI.pop&&UI._popRival){try{closePop(true)}catch(x){}}   // an info card opened during the rival's turn must not cover your own move
   if(cls==='voice')e.removeAttribute('data-fa-skip');else e.setAttribute('data-fa-skip','');
   if(e.dataset.key!==key)UI._jgKey=key;
-  if(e.dataset.key!==key){e.dataset.key=key;e.className=cls+(cls==='voice'?' pulse':'');e.innerHTML=html;try{const ln=e.querySelector('.tbt-line');if(ln&&tbLineOver(ln))ln.classList.add('sm');if(ln&&tbLineOver(ln)){ln.classList.add('xs');e.classList.add('tbxs')}}catch(x){}try{document.documentElement.classList.toggle('tb-dim',!!(UI.bf&&(UI.bf.kind==='herald'||UI.bf.kind==='location')&&!UI.card))}catch(x){}}
+  if(e.dataset.key!==key){e.dataset.key=key;e.className=cls+(cls==='voice'?' pulse':'');e.innerHTML=html;document.documentElement.style.setProperty('--tbh',e.offsetHeight+'px');try{const ln=e.querySelector('.tbt-line');if(ln&&tbLineOver(ln))ln.classList.add('sm');if(ln&&tbLineOver(ln)){ln.classList.add('xs');e.classList.add('tbxs')}}catch(x){}try{document.documentElement.classList.toggle('tb-dim',!!(UI.bf&&(UI.bf.kind==='herald'||UI.bf.kind==='location')&&!UI.card))}catch(x){}}
   else{try{document.documentElement.classList.toggle('tb-dim',!!(UI.bf&&(UI.bf.kind==='herald'||UI.bf.kind==='location')&&!UI.card))}catch(x){}}}
 // the full text of the message on screen (news, clash, bids, round end): shown whole in the strip, timed by its length
 const one=t=>{t=String(t||'').trim();const m=t.match(/^.+?[.!?](?=\s|$)/);t=m?m[0]:t;
@@ -13737,7 +13743,7 @@ GXR.init({key:'thornbound',title:'How to play',pages:PAGES,opens:'[data-a="rules
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'fc4aff174615128ad1ce5329fca617a9', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '4d44d99e5db22260a3fb383194b097ca', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
