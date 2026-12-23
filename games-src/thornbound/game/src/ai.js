@@ -22,6 +22,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const LOCV=[1.5,1.5,1.7,2.2,1.2,1.3];            // rough worth of claiming each Location (influence + its text)
 const LOCINF=[1,1,1,2,1,1];
+const lt=(S,l)=>S.map?S.map[l]:l;                  // Night Map: what stands on place l
 // Kingdom Card values (0-8) as a computer sees them
 const KCV=[0,4,4,3,5,7,3,4,3,4,3,4,5,5,4,3,3,6,3,2,3,2,2,4,3,3,4,3,3,3,3,3,4,3,3,5,4,3,4,3,3,3,3,5,3,3,4,3,4,3,3,4,3];
 const kcv=n=>KCV[n]||3;
@@ -33,10 +34,10 @@ function strengthNow(S,id){return TB.cardInfo(S,id).strength}
 function regionOfLoc(l){return l>>1}
 function herald(S,seat){return S.pl[seat].herald}
 // worth of claiming location l for `seat` (including Herald swing)
-function locValue(S,seat,l){let v=LOCV[l];const P=S.pl[seat];
+function locValue(S,seat,l){const k=lt(S,l);let v=LOCV[k];const P=S.pl[seat];
   if(P.herald===l){v+=1;for(const o of S.pl)if(o.seat!==seat&&o.herald===l&&S.pl[o.seat].inf>0)v+=1}
-  if(l===2){if(S.fav.h===seat&&S.fav.u===3)v-=0.6}
-  if(l===0||l===1){/*govern/journey need a card*/if(!P.hand.length&&!P.deck.length)v-=0.4}
+  if(k===2){if(S.fav.h===seat&&S.fav.u===3)v-=0.6}
+  if(k===0||k===1){/*govern/journey need a card*/if(!P.hand.length&&!P.deck.length)v-=0.4}
   return v}
 function regionValue(S,seat,r){return Math.max(locValue(S,seat,2*r),locValue(S,seat,2*r+1))}
 function oppHeraldPressure(S,seat,r){let n=0;for(const o of S.pl)if(o.seat!==seat&&o.herald>=0&&(o.herald>>1)===r)n++;return n}
@@ -168,8 +169,8 @@ function journeyScore(S,seat,p,lv){lv=lv||LV.normal;const P=S.pl[seat],id=p.id,d
 const PICK={};
 PICK.applause=(S,seat,q,mv)=>{const lead=S.pl[seat].inf>=Math.max(...S.pl.map(p=>p.inf));return mv.find(m=>lead?m.who===seat:m.who!==seat&&false)||mv.slice().sort((a,b)=>(a.who===seat?1:0)-(b.who===seat?1:0))[0]};
 PICK.edict=(S,seat,q,mv)=>{const my=S.bstr[seat];const best=Math.max(...S.bstr.filter((x,i)=>i!==seat));const bestKC=Math.max(0,...S.road.map(kcv));return mv.find(m=>!!m.yes===(best>my&&bestKC>=5))};
-PICK.herald=(S,seat,q,mv,lv,rng)=>{let b=null,bs=-1e9;for(const m of mv){const l=m.loc;let s=LOCV[l]*(1+0.15*(l===3))+rng()*lv.noise*0.5;
-    const others=S.pl.filter(o=>o.seat!==seat&&o.herald===l).length;s-=others*0.7;if(l===3)s+=0.5;
+PICK.herald=(S,seat,q,mv,lv,rng)=>{let b=null,bs=-1e9;for(const m of mv){const l=m.loc,k=lt(S,l);let s=LOCV[k]*(1+0.15*(k===3))+rng()*lv.noise*0.5;
+    const others=S.pl.filter(o=>o.seat!==seat&&o.herald===l).length;s-=others*0.7;if(k===3)s+=0.5;
     s+=Math.min(0.8,0.2*sum(myDown(S,seat,l>>1).map(id=>cd(S,id).s))/3);s+=rng()*0.5;if(s>bs){bs=s;b=m}}return b};
 PICK.clashOrder=(S,seat,q,mv,lv,rng)=>{ // put my best prize first when I am strong; the Region where rivals have Heralds last
   let b=null,bs=-1e9;for(const m of mv){const o=m.order;let s=0;for(let i=0;i<3;i++){const r=o[i];const w=[1.0,0.1,-0.8][i];s+=w*(regionValue(S,seat,r)+0.04*sum(myDown(S,seat,r).map(id=>cd(S,id).s)))}s+=rng()*0.4;if(s>bs){bs=s;b=m}}return b};
@@ -206,7 +207,7 @@ PICK.favClanSup=(S,seat,q,mv)=>mv.filter(m=>!m.skip).sort((a,b)=>S.pl[seat].supp
 PICK.favUpr=(S,seat,q,mv)=>mv.slice().sort((a,b)=>regionValue(S,seat,b.r)-regionValue(S,seat,a.r))[0];
 PICK.favUpr2=(S,seat,q,mv)=>mv.find(m=>m.skip);
 PICK.favGath=(S,seat,q,mv)=>mv.filter(m=>!m.skip).sort((a,b)=>cd(S,b.id).s-cd(S,a.id).s)[0];
-PICK.secPlace=(S,seat,q,mv)=>{const P=S.pl[seat];return mv.slice().sort((a,b)=>(P.mk[b.loc]+(b.loc===1||b.loc===2?0.6:0)+(b.loc===0?0.3:0))-(P.mk[a.loc]+(a.loc===1||a.loc===2?0.6:0)+(a.loc===0?0.3:0)))[0]};
+PICK.secPlace=(S,seat,q,mv)=>{const P=S.pl[seat];return mv.slice().sort((a,b)=>(P.mk[b.loc]+[0.3,0.6,0.6,0,0,0][lt(S,b.loc)])-(P.mk[a.loc]+[0.3,0.6,0.6,0,0,0][lt(S,a.loc)]))[0]};
 PICK.helm=(S,seat,q,mv)=>mv.find(m=>!!m.yes);
 PICK.cellar=(S,seat,q,mv)=>mv.find(m=>m.inf);
 PICK.councilOut=(S,seat,q,mv)=>mv.find(m=>m.to==='hand')||mv[0];
@@ -217,7 +218,7 @@ PICK.ferry1=(S,seat,q,mv)=>mv.slice().sort((a,b)=>cd(S,b.id).s-cd(S,a.id).s)[0];
 PICK.ferry2=(S,seat,q,mv)=>mv.slice().sort((a,b)=>keepValue(S,seat,a.id)-keepValue(S,seat,b.id))[0];
 PICK.govern3=(S,seat,q,mv)=>mv.filter(m=>!m.skip).sort((a,b)=>cd(S,b.id).s-cd(S,a.id).s)[0]||mv[0];
 PICK.placeRegion=(S,seat,q,mv)=>mv.slice().sort((a,b)=>regionValue(S,seat,b.r)-regionValue(S,seat,a.r))[0];
-PICK.placeLoc=(S,seat,q,mv)=>mv.slice().sort((a,b)=>LOCV[b.loc]-LOCV[a.loc])[0];
+PICK.placeLoc=(S,seat,q,mv)=>mv.slice().sort((a,b)=>LOCV[lt(S,b.loc)]-LOCV[lt(S,a.loc)])[0];
 PICK.offering2=(S,seat,q,mv)=>mv.filter(m=>!m.skip).sort((a,b)=>cd(S,b.id).s-cd(S,a.id).s)[0]||mv[0];
 // ---------------------------------------------------------------- sel policies: return the values to choose, in order
 const SEL={};

@@ -1,7 +1,7 @@
 // x34-test.js: the hills box (switch ex.hi), part 1: hidden tiles under hills, hill ties, vineyards, split sides, fixSave.
 // Run: node games-src/carc/x34-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,canBridge,BRV,isLegal,drawTurn,payKeeps,completeNow,endTurn,legalPlacements,majority,featPoints,fixSave,hillTake,BR0,SIDESEG2,unkey}';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,canBridge,BRV,isLegal,drawTurn,payKeeps,completeNow,endTurn,legalPlacements,majority,featPoints,fixSave,hillTake,BR0,SIDESEG2,unkey,isFol}';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
 function gen(seed){let t=seed>>>0;return ()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,t|1);r^=r+Math.imul(r^r>>>7,r|61);return ((r^r>>>14)>>>0)/4294967296}}
 let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}};
@@ -105,6 +105,43 @@ for(const np of [2,3,4,5]){const ex={hi:true};tst(`random game {hi} np ${np}`,()
   eqT(`np ${np} invariants and end`,[],o.bad);ok(o.over,`np ${np} game ends (moves ${o.n})`)})}
 tst('random game {hi} np 3 with the other switches',()=>{const ex={hi:true,sp:true,ic:true,tb:true,abb:true,wy:true,tw:true,kr:true,ab:true};
   const X=fresh(ex,3,31);const o=playOut(X,11,8000);eqT('invariants and end',[],o.bad);ok(o.over,'game ends (moves '+o.n+')')});
+
+// ---- the shepherd (hills box, part 2) ----
+// a field tile at 0,0 with the current move set to put a figure on it (the test sets the board; performMove does the rest)
+function shpBoard(X,bag){clear(X);lay(X,'HI_F_v',0,0,0);const k='0,0',fi=segOf(X,k,'F');
+  X.G.stack=[];X.G.cur={p:0,k,t:null,bonus:false,k,bonusEarned:false,figPlaced:null,scored:[]};X.G.cur.k=k;X.G.step='fig';
+  if(bag)X.G.bag=bag;return {k,fi}}
+// a figure already on the board: the supply is taken from the owner, as the game does
+const fig2=(X,p,k,i,kind)=>{fig(X,p,k,i,kind);X.G.pl[p].sup[kind]--};
+tst('shepherd: supply 1 with the hills box, none without',()=>{const X=fresh({hi:true},2,1);eqT('shp in supply',1,X.P(0).sup.shp);
+  const Y=fresh({},2,1);eqT('no shp without the switch',undefined,Y.P(0).sup.shp);});
+tst('shepherd: the bag holds the 18 sheep tokens',()=>{const X=fresh({hi:true},2,1);eqT('bag',[0,0,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4],X.G.bag.slice().sort((a,b)=>a-b));});
+tst('shepherd: placed on a field, draws a 3 into his flock',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X,[3]);
+  const m={act:'fig',k:'shp',l:B.fi};ok(X.validMoves(0).some(x=>JSON.stringify(x)===JSON.stringify(m)),'shepherd offered on the field');
+  X.performMove(m,0);const s=X.G.figs.find(f=>f.k==='shp');ok(!!s,'shepherd on the board');eqT('flock holds the 3',[3],s.sh);eqT('bag empty',[],X.G.bag);eqT('supply used',0,X.P(0).sup.shp);
+  eqT('shepherd is no follower',false,X.isFol('shp'));});
+tst('shepherd: placed on a field, draws the wolf and goes home',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X,[0]);
+  X.performMove({act:'fig',k:'shp',l:B.fi},0);eqT('no shepherd on the board',[],X.G.figs.filter(f=>f.k==='shp'));eqT('supply back',1,X.P(0).sup.shp);eqT('wolf back in the bag',[0],X.G.bag);});
+tst('shepherd: not beside another shepherd',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X);fig2(X,1,B.k,B.fi,'shp');
+  const ms=X.figMoves(0);ok(!ms.some(m=>m.act==='fig'&&m.k==='shp'),'no second shepherd on the same field');});
+tst('shepherd: yes beside a farmer on the same field',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X);fig2(X,1,B.k,B.fi,'f');
+  ok(X.figMoves(0).some(m=>m.act==='fig'&&m.k==='shp'),'shepherd offered beside a farmer');});
+tst('shepherd: a farmer joins a field with a shepherd',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X);fig2(X,1,B.k,B.fi,'shp');
+  ok(X.figMoves(0).some(m=>m.act==='fig'&&m.k==='f'&&m.l===B.fi),'farmer offered on the shepherd field');});
+tst('shepherd: a shepherd alone does not block a farmer from the field (figMoves offers the farmer)',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X);fig2(X,1,B.k,B.fi,'shp');
+  ok(X.figMoves(0).some(m=>m.act==='fig'&&m.k==='f'&&m.l===B.fi),'farmer may join a shepherd field');});
+tst('shepherd: a farmer already on the field blocks a shepherd? no: he is offered only where none stands',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X);fig2(X,1,B.k,B.fi,'f');
+  ok(!X.figMoves(0).some(m=>m.act==='fig'&&m.k==='f'&&m.l===B.fi),'no farmer on a field with a farmer');});
+tst('shepherd: no points at the end',()=>{const X=fresh({hi:true},2,1);clear(X);lay(X,'HI_F_v',0,0,0);const k='0,0',fi=segOf(X,k,'F');
+  fig2(X,0,k,fi,'shp');const {add}=X.finalScores();eqT('nothing for the shepherd',0,add[0].field+add[0].road+add[0].town+add[0].priory+add[0].extra);});
+tst('shepherd: checkInvariants holds with a shepherd and sheep in the bag',()=>{const X=fresh({hi:true},2,1);const B=shpBoard(X,[1]);
+  X.performMove({act:'fig',k:'shp',l:B.fi},0);const v=X.checkInvariants().filter(s=>!/^(tiles|sheep)/.test(s));eqT('no violation',[],v);});
+tst('shepherd: a second shepherd of one seat breaks the invariant',()=>{const X=fresh({hi:true},2,1);clear(X);lay(X,'HI_F_v',0,0,0);const k='0,0',fi=segOf(X,k,'F');
+  fig2(X,0,k,fi,'shp');X.G.pl[0].sup.shp=0;fig2(X,0,k,fi,'shp');ok(X.checkInvariants().some(s=>/two shepherds/.test(s)),'flagged');});
+// random whole games with the shepherd are in the list below (random game {hi} ...)
+// the sheep stay whole in random games: the invariant covers the bag and the flocks after each move
+for(const np of [2,3,4,5]){tst(`random game {hi} np ${np} with sheep`,()=>{const X=fresh({hi:true},np,300+np);const o=playOut(X,17+np,6000);
+  eqT(`np ${np} sheep invariants`,[],o.bad);ok(o.over,`np ${np} game ends (moves ${o.n})`)})}
 
 console.log(pass+' passed, '+fail+' failed');
 process.exit(fail?1:0);

@@ -29,8 +29,9 @@ const OUT = process.env.OUT; const t0 = Date.now(); let taps = 0;
     if (m.t === 'leather') { const c = await (await pg.$$('#quilt .qc'))[m.y * 9 + m.x].boundingBox(); await at(c.x + c.width / 2, c.y + c.height / 2); continue; }
     await tap('#offers .offer[data-k="' + m.k + '"]'); await pg.waitForSelector('#ghost', { timeout: 4000 });
     for (let i = 0; i < 9 && await pg.evaluate(() => UI.o) !== m.o; i++) await tap(i === 4 ? '[data-a=flip]' : '[data-a=rot]');
-    const q = await (await pg.$('#quilt')).boundingBox(), g = await pg.evaluate(() => ({ b: bbox(curCells()), cs: UI.cs, l: $('#quilt').clientLeft }));
-    await drag(q.x + q.width / 2, q.y + q.height / 2, q.x + g.l + (m.x + Math.floor(g.b[0] / 2) + .5) * g.cs, q.y + g.l + (m.y + Math.floor(g.b[1] / 2) + (touch ? 2 : 0) + .5) * g.cs);
+    const q = await (await pg.$('#quilt')).boundingBox(), g = await pg.evaluate(() => ({ at: [UI.gx + Math.floor(bbox(curCells())[0] / 2) + .5, UI.gy + Math.floor(bbox(curCells())[1] / 2) + .5], b: bbox(curCells()), cs: UI.cs, l: $('#quilt').clientLeft }));
+    const to = [m.x + Math.floor(g.b[0] / 2) + .5, m.y + Math.floor(g.b[1] / 2) + (touch ? 2 : 0) + .5]; if (to.join() === g.at.join()) g.at[0] += g.at[0] > 4 ? -1 : 1;   // a drag has to move: a tap turns the patch
+    if (await pg.evaluate(m => UI.gx !== m.x || UI.gy !== m.y, m)) await drag(q.x + g.l + g.at[0] * g.cs, q.y + g.l + g.at[1] * g.cs, q.x + g.l + (m.x + Math.floor(g.b[0] / 2) + .5) * g.cs, q.y + g.l + (m.y + Math.floor(g.b[1] / 2) + (touch ? 2 : 0) + .5) * g.cs);
     const where = await pg.evaluate(() => [UI.o, UI.gx, UI.gy]); if (where.join() !== [m.o, m.x, m.y].join() && !(touch && m.y + g.b[1] > 6)) throw new Error('patch lies at ' + where + ', wanted ' + [m.o, m.x, m.y]);
     if (!await pg.evaluate(() => ghostOk())) { await tap('[data-a=cancel]'); await tap('[data-a=adv]'); continue; } await tap('[data-a=sew]');
   }
