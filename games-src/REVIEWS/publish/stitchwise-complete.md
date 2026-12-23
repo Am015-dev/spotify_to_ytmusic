@@ -29,3 +29,11 @@
 3. **Played:** by a script with real taps, not by a person: whole games to the result at 402x724 and 2048x1146 with no extra, with each and with both, in both looks; one journey stop; save, reload, old save, two players. 95 rule checks and 137 engine checks pass; with both extras off 1 fingerprint test shows the game is move for move the same. **The wide-screen gate has 0 failures. The official quick build says FAIL: 52 of 56 scenarios.** The four red ones are red on the build before my work too: the approved pictures of title, menu and board are out of date (8 to 13 % of the pixels differ now, 13 to 18 % before), and `story-scene` looks for the old chapter story the game no longer has. Nine others were tests that looked at the wrong moment; I repaired the tests, not the game (the rival opens the even journey stops; the stall covers the map).
 4. **Win rates** (200 games a row, plus or minus 7): paper rival, always the hint, levels 1 to 5: 83, 37, 23, 15, 8 % with hidden cards, 82, 48, 31, 21, 10 % with open cards; random 3 % at most. **Level 1 is over the 60 % line**: there it can only score 7 or 0, that is the published rule. With the ribbon: hint 53 % on Normal, random 1 %; who holds the ribbon wins 62 % (also because the better quilt gets it).
 5. **The owner could photograph:** the fronts of the 24 solo cards, twelve in a picture. Then the 19 cards of ours are replaced by typing them into `src/solo.js`, nothing else.
+
+# 23 Dec: the button box (x1)
+
+1. **In:** a look the player can choose, in both cloths: Settings, "Button box". Blue buttons for every button token, three black and two grey leather squares, a blue spool as my marker. Off by default, never on the journey. It changes no rule; the game record stays the same.
+2. **Not public:** what the wooden spool of that box is for. It is my marker here; that is ours.
+3. **Checked:** by real taps on the switch and pictures of the table in both looks at 402x724 and 2048x1085; page test 34, rules 95, extras 76219 checks, all pass. A whole game was not played again: no rule and no button of play changed.
+4. **Win rates:** unchanged, the rules and the computer were not touched.
+5. **Open:** the quick gate shows 53 of 56 scenes; the red ones have no comparison pictures on this machine.

@@ -795,6 +795,8 @@ function save() { if (!G || G.over || UI.mode === 'tut' || UI.fast) return; try 
 function load(mode) { try { var d = JSON.parse(localStorage.getItem(saveKey(mode))); if (!d || !d.G) return false; G = d.G; UI.cfg = d.cfg; UI.mode = d.mode; UI.fg = d.fg; UI.undo = []; UI.sel = null; UI.busy = false; UI.actor = null; UI.foeOpen = false; hideOverlays(); document.documentElement.classList.add('mf-play'); UI.view = firstHuman(); render(); nextActor(); return true; } catch (e) { return false; } }
 
 // ---------- boot ----------
+// boxes x2 and x5: another picture for the Clover Rabbit and the owl spirit, same cards, no rule
+function picPref() { E.card(13).an = UI.prefs.pics ? 'rabbit2' : 'rabbit'; E.card(39).an = UI.prefs.pics ? 'barn-owl2' : 'barn-owl'; }
 function boot() {
   GX.init({ key: 'mf' });
   var sb = document.createElement('div'); sb.id = 'scoresb'; GX.drawer('scored', 'Scores', sb, true);
@@ -806,12 +808,13 @@ function boot() {
         var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'gx-sb'; rs.textContent = 'Restart'; rs.onclick = function () { GX.close(); if (UI.mode === 'first') { try { localStorage.removeItem('mf_save_f'); } catch (e) { } FG.start(); } else newGame(Object.assign({}, UI.cfg, { seed: null })); };
         S.appendChild(GX.row('This game', [rs, a])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; try { localStorage.setItem('mf_prefs', JSON.stringify(UI.prefs)); } catch (e) { } }))); },
-      help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); GXR.open(); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Practise one rule'; tu.onclick = function () { GX.close(); if (window.GXST) GXST.picker(); }; S.appendChild(GX.row('Read', [r, tu])); },
+      help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); GXR.open(); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Practise one rule'; tu.onclick = function () { GX.close(); if (window.GXST) GXST.picker(); }; S.appendChild(GX.row('Read', [r, tu])); S.appendChild(GX.row('Second pictures', GX.onoff(!!UI.prefs.pics, function (v) { UI.prefs.pics = v; picPref(); try { localStorage.setItem('mf_prefs', JSON.stringify(UI.prefs)); } catch (e) { } if (G) render(); }, 'Second pictures'), 'Another rabbit and another owl on two cards')); },
       about: { name: 'Meadowfold', version: '1.0', text: 'Paper art drawn in code. Animal silhouettes: game-icons.net (CC BY 3.0).' } });
     AIDELAY = GX.aiDelay ? GX.aiDelay(650) : 650; if (GX.onPref) GX.onPref(function (k) { if (k === 'ai') AIDELAY = GX.aiDelay(650); });
     if (GX.applyPrefs) GX.applyPrefs();
   } catch (e) { }
   try { UI.prefs = Object.assign(UI.prefs, JSON.parse(localStorage.getItem('mf_prefs') || '{}')); } catch (e) { }
+  picPref();
   document.addEventListener('click', onTap); dragInit();
   (function lessonsIcon() { var q = $('.gx-bar .gxst-q'); if (q && !q.querySelector('svg')) { q.textContent = ''; q.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/></svg>'; } else if (!q) setTimeout(lessonsIcon, 400); })();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && UI.pp && !(window.GX && GX.open)) closePanel(); });
