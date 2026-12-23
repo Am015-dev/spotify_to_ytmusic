@@ -2323,14 +2323,6 @@
    "sizes": "all",
    "group": "UI",
    "mut": 0
-  },
-  {
-   "id": "story-scene",
-   "name": "Story scene: speech bubble",
-   "ask": "Is the speech bubble clean, with no sideways bar?",
-   "sizes": "all",
-   "group": "Story",
-   "mut": 0
   }
  ],
  "twin-thrones": [

@@ -1,6 +1,28 @@
 [
  {
   "date": "2026-12-23",
+  "game": "vinegrave",
+  "title": "Every added box, checked",
+  "items": [
+   "Leaders, climbs, new temples",
+   "Six chapters to play alone",
+   "The board stays readable"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "tidewake",
+  "title": "Four extra pieces, The Far Light",
+  "items": [
+   "Four extra pieces",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "A told journey: The Far Light"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "via-tessera",
   "title": "More maps, fish market, a lone rival",
   "items": [
