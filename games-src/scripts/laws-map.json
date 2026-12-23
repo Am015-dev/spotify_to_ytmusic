@@ -56,7 +56,16 @@
   "litjs": "T2.myTurn()&&!DIR.busy()?Object.keys(T2.tg&&T2.tg.r||{}).map(function(r){return [].slice.call(document.querySelectorAll('[data-tap=\"r:'+r+'\"]')).pop()}):[]"
  },
  "sunglaze": {
-  "start": [],
+  "play": "Play: the box game against one computer player on Easy, extras as offered",
+  "start": ["[data-ui=\"start\"]"],
+  "line": ".bf-line .bf-say",
+  "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
+  "go": ".bf-floor.ok,.bf-line button.big",
+  "can": ".bf-table .bf-t.nofit",
+  "pop": ".mbox",
+  "mine": "typeof G!=='undefined'&&!!G&&!UI.modal&&!BF.busy&&!!me()",
+  "move": "[G.logN]",
+  "over": "G&&!!G.over",
   "sim": {
    "init": "UI.sim=1;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:[level,level],ex:UI.setup.ex});return {}",
    "mine": "sideToAct()===0",
