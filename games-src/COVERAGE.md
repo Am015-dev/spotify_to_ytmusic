@@ -193,7 +193,7 @@ Things and rules: how many are in with the published number and function. A box 
 | stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The base game | 27 of 29 | 41 of 42 | 0 | 3 | 0 | 0 | incomplete |
-| thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
+| thornbound | The first expansion: Strange Season | 14 of 15 | 29 of 31 | 1 | 2 | 0 | 0 | incomplete |
 | thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
 | tidewake | The base game | 6 of 8 | 27 of 31 | 0 | 4 | 0 | 2 | incomplete |

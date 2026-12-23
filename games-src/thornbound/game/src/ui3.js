@@ -82,6 +82,7 @@ function whyFor(s,mv){if(!mv)return '';const q=G.q,k=q.kind;
     if(k==='ossuary')return 'It brings a useful card back from your discard pile.';
     if(k==='rally'||k==='brine')return 'Taking your Active cards back to your hand saves them from Winter\'s discard.';
     return 'Of the choices here this one gains you the most.'}
+  if(XWHY[k]){const t=XWHY[k](mv,s);if(t)return t}
   if(k==='occupier')return 'The card under a Kingdom Card cannot fight.';
   if(k==='slot')return 'Replace the Kingdom Card that helps you least now.';
   if(k==='councilOut')return 'A card back in your hand can fight again next round.';
