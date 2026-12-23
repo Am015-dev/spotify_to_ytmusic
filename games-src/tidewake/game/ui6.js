@@ -100,6 +100,7 @@ function ovUpdate(){if(!G||!UI.started||!kitOk()){TWLOOK.arrow(null);ovApply([])
       for(const k in Q){const q=Q[k];if(!q.pk)continue;const a=k.split(',').map(Number),w=sqW(a[0],a[1]);D.push({k:'pip',sq:1,id:'q'+k+(q.best?'b':''),wx:w[0],wz:w[1],t:q.t.join(' / '),best:q.best,pk:true,mx:a[0],my:a[1],me:q.me})}}}
   TWLOOK.arrow(UI.arrow);
   for(const m of UI.marks||[])D.push({k:'mark',id:'mk'+m.id+m.seat,wx:m.at[0],wz:m.at[1],t:nm(m.seat)+' sunk'});
+  if(myTurn&&G.q&&G.q.kind==='gateWake')for(const o of G.q.opts){const w=pw(o.d.tx,o.d.ty,o.d.p),c=sqW(o.d.tx,o.d.ty);D.push({k:'num',id:'gw'+o.d.p,wx:w[0]+(w[0]-c[0])*.2,wz:w[1]+(w[1]-c[1])*.2,t:String(o.d.p+1)})}   // the wakes I may ride carry the numbers of the buttons
   if(PH.pop==='info'){const I=phInfoData(PH.pd);if(I&&I.at)D.push({k:'ring',id:'ri',wx:I.at[0]-BC,wz:I.at[1]-BC})}
   {const seen={};for(const t of D){if(t.k!=='tag')continue;const k=t.wx.toFixed(1)+','+t.wz.toFixed(1);const n=seen[k]=(seen[k]||0)+1;if(n>1)t.wy+=.28*(n-1)}}
   ovApply(D)}
@@ -116,6 +117,7 @@ function ovApply(D){const sig=JSON.stringify(D);if(sig===OV.sig&&OV.items.length
       else if(ds.k==='ring')e.className='oring focus';
       else if(ds.k==='tok'){e.className='otok'+(ds.me?' me':'');e.innerHTML=tokSVG(ds.ci)+(ds.me?'<b>You</b>':'')}
       else if(ds.k==='pip'){e.className='opip'+(ds.sq?' osq':'')+(ds.best?' best':'')+(ds.dim?' dim':'');if(!ds.dim&&ds.pk){e.className+=' pickable';e.setAttribute('role','button');e.setAttribute('aria-label','Start here: '+ds.t);try{const pe=TWKit.portEdge(ds.mx,ds.my,ds.me);if(pe&&pe.edge)e.className+=' e-'+pe.edge;if(pe&&(pe.edge==='left'||pe.edge==='right'))e.className+=' pv'}catch(_){}if(UI.tut||PH.on)e.dataset.ph='pip';else e.dataset.a='startmark';e.dataset.x=ds.mx;e.dataset.y=ds.my;e.dataset.e=ds.me}e.innerHTML=`<b>${esc(ds.t)}</b>${ds.best?'<u>best</u>':''}`}
+      else if(ds.k==='num'){e.className='onum';e.textContent=ds.t}
       else if(ds.k==='mark'){e.className='omark';e.innerHTML=`<b>&#10006;</b><span>${esc(ds.t)}</span>`}
       root.appendChild(e);it.el=e}
     OV.items.push(it)}

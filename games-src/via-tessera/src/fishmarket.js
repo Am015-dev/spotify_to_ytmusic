@@ -9,7 +9,7 @@ function withFish(list) {
 function fishPrompt(pi, me) {
   var pd = G.pend; if (!G.mk || !pd || (G.drop && G.drop.length)) return false;
   if (pd.h === 'fish') { say(me + 'Fish market first?'); acts([{ t: 'Fish market', glow: true, f: openFish }, { t: 'Skip', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); return true; }
-  if (pd.h === 'crew') { var none = VT.validMoves(G)[0].t === 'done'; say(me + (none ? 'Nothing left to pay with' : 'Tap a town for a cart or ship')); acts(none ? [{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }] : []); return true; }
+  if (pd.h === 'crew') { var none = VT.validMoves(G)[0].t === 'done'; say(me + (none ? 'Nothing left to pay: tap Done' : 'Tap a town for a cart or ship')); acts(none ? [{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }] : []); return true; }
   return false;
 }
 function openFish() {
