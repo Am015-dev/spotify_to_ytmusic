@@ -424,7 +424,7 @@
    "id": "x1",
    "name": "The rain box",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default (circuits in the choice; cards and rules come with their circuit, a full race or a season)",
    "items": [
     {
      "what": "Circuits",
@@ -653,7 +653,7 @@
    "id": "x2",
    "name": "The tunnel box",
    "year": 2025,
-   "switch": "off by default",
+   "switch": "on by default (same as the rain box)",
    "items": [
     {
      "what": "Circuits",
@@ -858,7 +858,7 @@
    "id": "x3",
    "name": "The gravel box",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "on by default (same as the rain box)",
    "items": [
     {
      "what": "Circuits",
@@ -1071,7 +1071,7 @@
    "id": "x4",
    "name": "The rivals box",
    "year": 2026,
-   "switch": "not built",
+   "switch": "not built, not offered",
    "items": [
     {
      "what": "Automated rival cards (three packs, 12 colours, with stars)",
@@ -1168,7 +1168,7 @@
    "id": "promo",
    "name": "Promo circuits and cards",
    "year": 2026,
-   "switch": "none",
+   "switch": "not public, not offered",
    "items": [
     {
      "what": "Promo circuits, promo cards",
