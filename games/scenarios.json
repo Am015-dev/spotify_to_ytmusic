@@ -755,6 +755,208 @@
    "mut": 0
   }
  ],
+ "gloamwar": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-table",
+   "name": "The table",
+   "ask": "Does it look like a board game on a table: board, tracks, dice tray, cards?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "gw-die",
+   "name": "A die lifted",
+   "ask": "With the Legion die lifted, do your armies glow?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-army",
+   "name": "An army lifted",
+   "ask": "Gold = march, red = attack: can you tell where it may go?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-battle",
+   "name": "Battle tray",
+   "ask": "Do both armies roll dice beside the region, hits lit?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-watch",
+   "name": "Watch roll",
+   "ask": "Do the Watch dice roll beside the relic, finds lit?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-card",
+   "name": "Card lifted",
+   "ask": "Can you read the card you lifted from your hand?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "gw-scen",
+   "name": "Scenario card",
+   "ask": "Does the scenario card say how to win this chapter?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "gw-own",
+   "name": "Own-hunt goal",
+   "ask": "Does the hunting chapter say only your own hunts (your dice, riders you sent) count?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-rival",
+   "name": "Rival seat",
+   "ask": "Is it clear the rival acts (seat token), with nothing to tap?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-small",
+   "name": "Smaller table",
+   "ask": "Chapter 2: is the rest of the map folded away, two dice faces in play?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "gw-gloam",
+   "name": "Play the Night Court",
+   "ask": "As the Night Court, can you send dice to the Watch box?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-book",
+   "name": "Rulebook page from the mat",
+   "ask": "Does the page match the phase on the mat, with a picture of the table?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-company",
+   "name": "The relic walks",
+   "ask": "Is the relic the one thing lit, and does tapping it walk on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-result",
+   "name": "Result screen",
+   "ask": "Can you play again?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-rules",
+   "name": "Rules drawer",
+   "ask": "Do the rules read clearly?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-menu",
+   "name": "Game menu",
+   "ask": "Can you read the menu?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-event",
+   "name": "Fate card",
+   "ask": "Is a fate card dealt onto the table, and does tapping it show its two choices?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "gw-shot",
+   "name": "Rival shot",
+   "ask": "Is the camera on the rival's move (mover and target framed, central), with ONE sentence saying what it does?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-beat",
+   "name": "Battle beats",
+   "ask": "Does the battle play in beats on its region (attacker dice, then defender dice), with the battle sentence?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "gw-story-beat",
+   "name": "Story beat card",
+   "ask": "Do you see who speaks, their picture, one line, and how to go on?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "gw-story-brief",
+   "name": "Chapter briefing",
+   "ask": "Do you know why this chapter matters and what to do?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "gw-journal",
+   "name": "Journal",
+   "ask": "Can you read the story so far and see who is who?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-opening",
+   "name": "Opening cutscene",
+   "ask": "Does the opening tell you who, what and why in six pictures?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  }
+ ],
  "hoardbreakers": [
   {
    "id": "menu",
@@ -1246,6 +1448,192 @@
    "ask": "Is the speech bubble clean, with no sideways bar?",
    "sizes": "all",
    "group": "Story",
+   "mut": 0
+  }
+ ],
+ "onyx-atelier": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-board",
+   "name": "Board: gems, jewels and both players",
+   "ask": "Can you see what to take and buy?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "oa-take",
+   "name": "Take 3 gems in a line",
+   "ask": "Tap three gems, then Take: do they move to you?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "oa-zoom",
+   "name": "Jewel close-up: cost and Buy",
+   "ask": "Do you see the cost, Buy and Keep?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "oa-buy",
+   "name": "Buy a jewel",
+   "ask": "Tap a lit jewel, then Buy: is it yours?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "oa-result",
+   "name": "Result: who won and why",
+   "ask": "Can you read who won and how?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-panels",
+   "name": "Guide steps aside for Rules, Menu and Log",
+   "ask": "With the guide up, can you read and close every panel?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-power",
+   "name": "Powers lesson: ringed gem clear, Skip always moves on",
+   "ask": "After buying the power jewel, can you tap the ringed gem?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-practice",
+   "name": "Practice lesson rings something you can see",
+   "ask": "In Practice, does the ring point at a real button?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-fit",
+   "name": "Favour button 44 px, one-line status, PC guide beside the board",
+   "ask": "Are the small controls big enough and the top line short?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "oa-status-line",
+   "name": "Top-bar instruction on one line",
+   "ask": "Is the top line one short line?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-rival-refill",
+   "name": "Rival refills, then takes gems",
+   "ask": "After it: what did the rival take, and what did you get?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-rival-patron",
+   "name": "Rival spends a Favour, buys, wins a patron",
+   "ask": "After it: what did the rival buy, and who came to it?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-rival-again",
+   "name": "Rival buys, goes again and keeps a jewel",
+   "ask": "After it: what are the two things the rival did?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "oa-journey-0",
+   "name": "Journey map: 0 stops done",
+   "ask": "Does it look like a place, with my piece on the road?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-journey-9",
+   "name": "Journey map: 9 stops done",
+   "ask": "Does it look like a place, with my piece on the road?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-journey-20",
+   "name": "Journey map: 20 stops done",
+   "ask": "Does it look like a place, with my piece on the road?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-1",
+   "name": "Journey: stop 1 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-4",
+   "name": "Journey: stop 4 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-9",
+   "name": "Journey: stop 9 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-17",
+   "name": "Journey: stop 17 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-20",
+   "name": "Journey: stop 20 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
    "mut": 0
   }
  ],
