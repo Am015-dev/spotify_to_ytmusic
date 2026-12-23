@@ -28,7 +28,7 @@ yes = measured and kept. Everything else says what breaks it.
 | stitchwise | **yes** | **yes** | touches without a choice: 27.5 % (under 25) | **yes** |
 | sunglaze | **yes** | **yes** | **yes** | **yes** |
 | thornbound | laptop: 3 jumps over 700 px, median 406 px; phone: 5 jumps over 362 px, median 163 px | stranger right 9 of 10 | **yes** | **yes** |
-| tidewake | laptop: 9 jumps over 700 px, median 486 px; phone: 4 jumps over 362 px, median 172 px | stranger right 9 of 10; 22 of 76 waits without a clear line or a lit thing | random taps win on Normal: 27.5 % (under 10); random taps win on Easy: 27.5 % (under 20) | **yes** |
+| tidewake | **yes** | stranger right 9 of 10 | random taps win on Normal: 10 % (under 10) | **yes** |
 | twin-thrones | **yes** | **yes** | **yes** | **yes** |
 | vale-of-banners | **yes** | **yes** | **yes** | **yes** |
 | via-tessera | **yes** | **yes** | **yes** | **yes** |
