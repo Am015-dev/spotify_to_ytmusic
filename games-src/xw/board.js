@@ -408,7 +408,9 @@ function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G
   for(const it of BF.items){if(it.sx==null)continue;const hw=it.hw||22,x=Math.max(hw,Math.min(Wd-hw,it.sx)),y=Math.max(22,Math.min(/bfm/.test(it.el.className)?Ht-(bar?bar.offsetHeight:90)-20:Ht-22,it.sy));it.el.style.display='';it.el.style.visibility='';it.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`}
   if(glide){cam.position.copy(sp0);cam.quaternion.copy(sq0);cam.updateMatrixWorld()}
   svg.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);for(const p of BF.paths){const d=p.pts.map((q,i)=>{const v=px(q.x,q.y,p.h);return (i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}).join('');if(p.el._d!==d){p.el._d=d;p.el.setAttribute('d',d)}}
-  ov.style.setProperty('--tray',tray()+'px');ov.style.setProperty('--dbar',(bar?bar.offsetHeight:70)+'px');
+  ov.style.setProperty('--tray',tray()+'px');
+  if(!dice.hidden){const k=WIDE()?1:Math.min(1,(tray()-barH()-6)/dice.offsetHeight);dice.style.transform=k<1?`scale(${k.toFixed(3)})`:''}   // phone: the dice never reach up over the buttons
+ ov.style.setProperty('--dbar',(bar?bar.offsetHeight:70)+'px');
   if(BF.fing&&document.body.contains(BF.fing)&&BF.fing.offsetParent&&!BF.fing.querySelector('.msub,small')/* a button full of words: its colour marks it, a hand would cover them */&&!(window.GXH&&GXH.state().cur&&GXH.state().cur.kind==='bulb')){const b=BF.fing.getBoundingClientRect(),o=ov.getBoundingClientRect();fing.hidden=false;const L=b.left-o.left,T=b.top-o.top,low=T+b.height+34>o.height,cy=T+b.height/2;
     // the hand stands beside or under its target, never on the words or numbers: right of it when that place is free, else under it; on a bottom button, at its empty end
     const side=!low&&L+b.width+42<o.width&&!BF.items.some(it=>it.el!==BF.fing&&(it.r||it.ring)&&it.sx!=null&&Math.abs(it.sx-(L+b.width+20))<20+(it.hw||22)&&Math.abs(it.sy-cy)<48);fing.classList.toggle('lf',side);

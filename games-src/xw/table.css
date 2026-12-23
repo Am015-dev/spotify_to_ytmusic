@@ -244,7 +244,7 @@ html #modal .dlg.start .launchbar.two .na-play:not(.primary) small{color:#fff}
 /* phone: line and buttons at the tray's top edge, next to the board; the cards and the dice lie below them */
 html.bf.bf-play:not(.bf-wide) #bfbar{top:calc(100% - var(--tray,290px));justify-content:flex-start}
 html.bf.bf-play:not(.bf-wide) #bfside.strip{bottom:calc(2px + var(--sab,0px));z-index:9}
-html.bf.bf-play:not(.bf-wide) :is(#bfdice,#bfdice.res){bottom:var(--sab,0px);z-index:9;border-radius:14px}
+html.bf.bf-play:not(.bf-wide) :is(#bfdice,#bfdice.res){bottom:var(--sab,0px);z-index:9;border-radius:14px;transform-origin:50% 100%}
 html.bf.bf-play:not(.bf-wide) #bfagain{z-index:10}
 /* laptop: the dial opens beside the ships, not in the far corner; a question has its story in small print above it */
 html.bf-wide #bfdial{left:calc(16.5% + 8px)}
