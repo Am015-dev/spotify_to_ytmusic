@@ -38,7 +38,7 @@ const XPBOX=[
   {k:'mo',pic:'abbey2',n:'Great abbeys',t:'6 abbeys in place of the priories. Monk or abbot?',l:'Great abbeys'},
   {k:'m2',pic:'abbey2',n:'Pilgrim abbeys',t:'6 more abbeys. Works alone or with the great ones.',l:'Pilgrim abbeys'},
   {k:'tu',pic:'tunnel',n:'Tunnels',t:'4 tiles. Two of your tokens join two tunnel mouths.',l:'Tunnels',h:1},
-  {k:'r2',pic:'river2',n:'Second river',t:'12 tiles. A river that forks, with a fire hill at its end.',l:'Second river',h:1},
+  {k:'r2',pic:'river2',n:'Second river',t:'12 tiles. A river that forks, with a fire hill at its end.',l:'Second river'},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
