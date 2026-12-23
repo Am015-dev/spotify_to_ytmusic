@@ -16,6 +16,7 @@ const aiDodge=(p,id)=>curseHarm(p,id)>=5;
 function aiWild(p,c){return p.lvl>=3&&c.asMon.lvl<pStr(p)-1&&steedB(p)>=(c.b||0)-1}
 // is the mishap of the monster at your heels worth a card or two?
 function aiRisk(p){const r=G.cb&&G.cb.runs&&G.cb.runs.find(x=>!x.done&&x.w===p.i);if(!r)return true;const c=mdef(runMon(r));return isDeadly(c)||(c.bad||[]).some(o=>(o[0]==='lvl'&&p.lvl>1)||o[0]==='item'||o[0]==='pick'||o[0]==='gold'||o[0]==='clsOr')}
+function aiDeadlyRun(p){const r=G.cb&&G.cb.runs&&G.cb.runs.find(x=>!x.done&&x.w===p.i);return !!r&&isDeadly(mdef(runMon(r)))}
 function aiFall(p,cb){return cb.mons.some(m=>{const c=mdef(m);return isDeadly(c)||(c.bad||[]).some(o=>(o[0]==='lvl'&&(o[1]==='all'||o[1]>=2))||(o[0]==='item'&&['best','any'].includes(o[1]))||o[0]==='gold')})||!(hireC(p).b>0)}
 const hireV=c=>c?(c.b||0)*2+(c.run||0)+(c.bigx||0)+(c.tr||0)*3+(c.carry?2:0)+(c.vu||c.vh?.5:0)+(c.hl?1:0)+(c.tin?1:0):-1;
 // cards that simply do something: when is it worth it?
@@ -35,6 +36,8 @@ function aiPick(p,why,opts,cont){const worth=id=>id==='hand'?3:itemWorth(p,id)+c
   case 'cave':if(cont&&cont.k==='rival'&&cont.w!=='down')return opts.slice().sort((a,b)=>P(b).hand.length-P(a).hand.length)[0];return opts.slice().sort((a,b)=>P(b).lvl-P(a).lvl||threat(P(b))-threat(P(a)))[0];
   case 'dunpick':return opts.slice().sort((a,b)=>DUNV(b)-DUNV(a))[0];
   case 'lose':case 'taxpay':case 'slug':return opts.slice().sort((a,b)=>worth(a)-worth(b))[0];
+  case 'guest':return G.cb&&(G.cb.who===p.i||G.cb.help===p.i)?opts[opts.length-1]:opts.slice(0,-1).sort((a,b)=>cd(b).lvl-cd(a).lvl)[0];
+  case 'tail':{const l=opts.slice(0,-1).sort((a,b)=>worth(a)-worth(b))[0];return aiRisk(p)&&worth(l)<14||aiDeadlyRun(p)?l:'No'}
   case 'trait':return opts.slice().sort((a,b)=>cardValue(p,a)-cardValue(p,b))[0];
   case 'handOr':return p.hand.length<=2||(p.lvl<=2)?'hand':(p.hand.reduce((a,id)=>a+cardValue(p,id),0)>14?'lvl':'hand');
   case 'take':case 'loot':case 'dowse':return opts.slice().sort((a,b)=>(b==='hand'?3:cardValue(p,b))-(a==='hand'?3:cardValue(p,a)))[0];
@@ -77,13 +80,13 @@ function aiCalm(p,vm){const by=a=>vm.filter(m=>m.act===a);
   if(p.curse.length&&Object.values(G.ex||{}).some(Boolean)){const l=freeMoves(p.i).find(m=>m.act==='lift'&&!(cd(m.tgt).pers||{}).once);if(l)return l}
   for(const m of vm.filter(m=>m.act==='play')){const c=cd(m.card);
     if(c.t==='level'&&m.tgt===p.i)return m;
-    if(c.t==='race'&&(p.race.length===0||(p.half!=null&&p.race.length<2&&!p.race.some(x=>cd(x).race===c.race))))return m;
-    if(c.t==='class'&&(p.cls.length===0||(p.sup!=null&&p.cls.length<2&&!p.cls.some(x=>cd(x).cls===c.cls))))return m;
-    if(c.t==='special'&&(c.sp==='half'||c.sp==='super'||(c.sp==='hire'&&hireV(c)>hireV(hireC(p)))||c.sp==='divine'))return m;
+    if(c.t==='race'&&(p.race.length===0||(p.half!=null&&p.race.length<capOf(p.half)&&!p.race.some(x=>cd(x).race===c.race))))return m;
+    if(c.t==='class'&&(p.cls.length===0||(p.sup!=null&&p.cls.length<capOf(p.sup)&&!p.cls.some(x=>cd(x).cls===c.cls))))return m;
+    if(c.t==='special'&&(c.sp==='half'&&capOf(p.half)<(c.cap||2)||c.sp==='super'&&capOf(p.sup)<(c.cap||2)||c.sp==='junior'||c.sp==='rank'||(c.sp==='hire'&&hireV(c)>hireV(hireC(p)))||c.sp==='divine'))return m;
     if(c.sp==='do'&&G.phase!=='setup'&&aiDo(p,c))return m;
     if(c.sp==='portal'&&aiPortal(p))return m;if(c.sp==='poach'&&hireV(hireC(P(m.tgt)))>hireV(hireC(p))+1)return m;
     if(isB(c)){const h=vm.filter(x=>x.act==='play'&&x.card===m.card).sort((a,b)=>hostV(p,b.tgt)-hostV(p,a.tgt))[0];if(hostV(p,h.tgt)>0)return h;continue}
-    if(c.steed){if((c.b||0)>steedB(p)||steedId(p)==null)return m;continue}
+    if(c.steed){if((c.b||0)>steedB(p)||steedId(p)==null||isRace(p,'centaur'))return m;continue}
     if(c.t==='special'&&c.sp==='cheat'){if(p.hand.includes(m.tgt)){const x=cd(m.tgt);if((x.b||0)>=2||x.tr)return m;continue}const e=p.eq.find(e=>e.id===m.tgt);if(e&&(cd(e.id).b||0)>=3)return m}
     if(c.t==='special'&&c.sp==='steal'&&G.phase!=='setup'){const l=leader(p.i);if(l&&m.tgt===l.i)return m}
     if(c.t==='item'){if(!equipWhy(p,m.card)&&!bigWhy(p,m.card))return m;if(!c.big)return m}
@@ -124,10 +127,11 @@ function aiFight(p,vm){const cb=G.cb;vm=vm.filter(m=>!['berserk','turn','enthral
   const ghost=by('phantom').filter(m=>cd(m.card).lvl>=gap).sort((a,b)=>cd(a.card).lvl-cd(b.card).lvl);if(ghost.length)return ghost[0];
   const avail=boosts.reduce((a,m)=>a+(cd(m.card).b||0),0)+bers.length+turn.length*R.TURN_B;
   if(avail>=gap||deadly){if(turn.length)return turn[0];if(boosts.length&&(avail>=gap))return boosts[0];if(bers.length&&avail>=gap)return bers[0]}
-  const weaken=plays.filter(m=>cd(m.card).t==='enh'&&cd(m.card).b<0);if(weaken.length&&gap<=5)return weaken[0];
+  const weaken=plays.filter(m=>cd(m.card).t==='enh'&&enhB(cb.mons[m.tgt],cd(m.card))<0);if(weaken.length&&gap<=5)return weaken[0];
   const trip=plays.find(m=>cd(m.card).sp==='triple');if(trip&&2*bestB(p)>=gap)return trip;
   const half=plays.filter(m=>cd(m.card).sp==='shrink'&&Math.floor(mdef(cb.mons[m.tgt]).lvl/2)>=gap);if(half.length)return half[0];
-  const bare=plays.find(m=>cd(m.card).sp==='strip');if(bare&&cb.mons.reduce((a,m)=>a+m.enh.reduce((x,id)=>x+(cd(id).b||0),0),0)>=gap)return bare;
+  const bare=plays.find(m=>cd(m.card).sp==='strip');if(bare&&cb.mons.reduce((a,m)=>a+enhSum(m.enh).b,0)>=gap)return bare;
+  const late=plays.filter(m=>cd(m.card).sp==='cheat').sort((a,b)=>(cd(b.tgt).b||0)-(cd(a.tgt).b||0))[0];if(late&&(cd(late.tgt).b||0)+(cd(late.card).plus||0)>=gap)return late;
   const dbl=plays.find(m=>cd(m.card).sp==='dbl');if(dbl&&sideStr(cb)*2>monStr(cb))return dbl;
   const water=plays.find(m=>cd(m.card).sp==='elfwater');if(water&&gap<=2*fighters(cb).filter(f=>isRace(f,'elf')).length)return water;
   const borrow=plays.find(m=>cd(m.card).sp==='borrow');if(borrow)return borrow;
@@ -158,7 +162,7 @@ function aiInterfere(p,vm){const cb=G.cb;const f=P(cb.who);if(!winning(cb)||aiHo
   const hostile=wouldWin||(lead&&lead.i===cb.who&&f.lvl>=p.lvl+1)||(p.lv==='hard'&&f.lvl>=p.lvl+2)||(p.sty==='warden'&&f.lvl>=R.WIN-3);if(!hostile)return null;
   const gap=sideStr(cb)-monStr(cb)+(fighters(cb).some(x=>isCls(x,'warrior'))?1:0);
   const opts=vm.filter(m=>m.act==='play'||m.act==='join').map(m=>{const c=cd(m.card);let b=0;
-    if(m.act==='join')b=cd(m.card).lvl;else if(c.t==='enh'&&c.b>0)b=c.b;else if(c.t==='enh'&&c.sp==='mate')b=mStr(cb.mons[m.tgt],cb);else if(c.t==='oneshot'&&m.tgt==='m'&&!c.sp)b=c.b||0;else if(c.sp==='sexpot')b=5;else if(c.sp==='wander')b=cd(m.tgt).lvl;else if(c.sp==='illusion')b=cd(m.opt).lvl-mStr(cb.mons[m.tgt],cb);
+    if(m.act==='join')b=cd(m.card).lvl;else if(c.up)b=enhB(cb.mons[m.tgt],c);else if(c.t==='enh'&&c.b>0)b=c.b;else if(c.t==='enh'&&c.sp==='mate')b=mStr(cb.mons[m.tgt],cb);else if(c.t==='oneshot'&&m.tgt==='m'&&!c.sp)b=c.b||0;else if(c.sp==='sexpot')b=5;else if(c.sp==='wander')b=cd(m.tgt).lvl;else if(c.sp==='illusion')b=cd(m.opt).lvl-mStr(cb.mons[m.tgt],cb);
     return {m,b}}).filter(x=>x.b>0).sort((a,b)=>b.b-a.b);
   const bs=vm.filter(m=>m.act==='backstab'&&p.hand.includes(m.card));const spoil=vm.find(m=>m.act==='play'&&cd(m.card).sp==='coward')||vm.find(m=>m.act==='play'&&cd(m.card).sp==='apathy'&&cb.help>=0&&sideStr(cb)-pStr(P(cb.help))<=monStr(cb));if(spoil&&(wouldWin||f.lvl>=6))return spoil;
   if(opts.length&&(opts[0].b>=gap||wouldWin))return opts[0].m;
@@ -190,7 +194,7 @@ function aiAnswer(p,vm){const q=G.q;const yes={act:'opt',opt:'yes'},no={act:'opt
   return vm[0]}
 // a swap has to make me better off; from a hero close to winning, also better off than it makes them
 const tradeWorth=p=>pStr(p)*3+p.eq.reduce((a,e)=>a+(cd(e.id).g||0)/300+(e.on?(cd(e.id).run||0)*2:0),0);
-function aiTrade(f,p,give,get){const a=tradeWorth(p),b=tradeWorth(f);const [x,y]=tradeTry(f,p,give,get,()=>[tradeWorth(p)-a,tradeWorth(f)-b]);return x>.5&&(f.lvl<R.WIN-2||x>y)}
+function aiTrade(f,p,give,get){const a=tradeWorth(p),b=tradeWorth(f);const [x,y]=tradeTry(f,p,give,get,()=>[tradeWorth(p)-a,tradeWorth(f)-b]);const hv=(id,s)=>id!=null&&cd(id).sp==='hire'?s*hireV(cd(id)):0,z=x+hv(give,1)+hv(get,-1);return z>.5&&(f.lvl<R.WIN-2||z>y)}
 // ---- the scheduler: the computer acts one step at a time so humans can follow ----
 let aiTimer=null;
 function schedule(){if(aiTimer||!G||G.winner||UI.pause||PB.cur||PB.q.length||window.GXR&&GXR.isOpen()||typeof GX!=='undefined'&&GX.open==='dkTrade')return;if(G.mode==='net'&&(G.nw||typeof isHost!=='function'||!isHost()))return;const s=sideToAct();if(s<0)return;if(P(s).human)return;if(UI.busy)return;

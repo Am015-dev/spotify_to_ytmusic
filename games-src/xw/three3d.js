@@ -384,7 +384,7 @@ function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine
 // ---- sync the scene with G ----
 function sync3D(){if(!V3.on||!G)return;matFit();if(PH)PH.wake();
   const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
-    G.rocks.forEach((o,i)=>{const m=o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
+    G.rocks.forEach((o,i)=>{const m=o.wreck?wreckMesh(o):o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
   for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}

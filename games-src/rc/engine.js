@@ -44,6 +44,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const EVS=xDeal(EVENTS,XEVENTS).filter(e=>!(S.noEv||[]).includes(e.k));const book=shuffle(EVS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
   const half=Math.ceil(S.rounds/2),bk=S.book==='none'?-2:2;   // fewer book cards is easier, but not where the book icon does nothing (scenario 1): there the other cards bite more
   const nb=o.diff==='easy'?Math.max(1,half-bk):o.diff==='hard'?half+bk:half;G.diff=o.diff||'standard';G.ev.deck=shuffle(book.slice(0,nb).concat(advE.slice(0,2*half-nb)));
+  if(S.carry&&o.carry)G.carry=JSON.parse(JSON.stringify(o.carry));   // the second linked island goes on from the end of the first
   if(S.letters)G.letters=(o.letters||[]).slice();
   G.ev.threat=[null,S.wreck?S.wreck:o.wreck?WRECKS[rnd(WRECKS.length)].k:'crates'];
   for(const d of ['build','gather','explore'])G.adv[d]=shuffle(ADVENTURES.filter(a=>a.deck===d).flatMap(a=>Array(a.cp||1).fill(a.k)));
@@ -76,7 +77,7 @@ function dist(from,to){if(from===to)return 0;const seen={[from]:0},q=[from];whil
 function wood(){return G.res.wood}
 function food(){return G.res.food+G.res.pfood}
 // weapon with permanent items is just G.weapon (items add to it when built)
-function srcs(pos){const t=tileAt(pos);if(!t)return[];const m=G.map[pos];const o=t.src.map((s,i)=>({s,i,ex:!!m.exh[i]}));if(m.tok.food&&!t.src.some(s=>s!=='wood'))o.push({s:'parrot',i:9,ex:!!m.exh[9],tok:1});return o}
+function srcs(pos){const t=tileAt(pos);if(!t)return[];const m=G.map[pos];const o=t.src.map((s,i)=>({s,i,ex:!!(m.exh[i]||m.box&&m.box[i])}));if(m.tok.food&&!t.src.some(s=>s!=='wood'))o.push({s:'parrot',i:9,ex:!!m.exh[9],tok:1});return o}
 // ---------- the frame interpreter ----------
 function run(){let n=0;while(!G.q&&!G.over&&G.stk.length&&n++<5000){const fr=G.stk.pop();const h=FR[fr.f];if(!h){console.error('no frame '+fr.f);continue}h(fr)}if(n>=5000){console.error('frame loop limit '+JSON.stringify(G.stk.slice(-3)).slice(0,400));G.stk=[]}}
 function push(...frs){for(let i=frs.length-1;i>=0;i--)G.stk.push(frs[i])}   // push so the first runs first
@@ -113,7 +114,7 @@ function demands(op,ctx){const [k,a,b,c]=op,o=[],add=(kind,n,who)=>{if(have(kind
 // ---------- wounds, determination, morale ----------
 function whoList(who,ctx){if(who==='all')return living();if(who==='first')return [firstC()];if(who==='actor')return ctx&&ctx.actor!=null&&ctx.actor>=0?[P(ctx.actor)]:(ctx&&ctx.actor===-1?[]:[firstC()]);if(who==='sp')return ctx.sp!=null?[P(ctx.sp)]:[];if(typeof who==='number')return [P(who)];return [firstC()]}
 function wound(c,n,why){if(c==='fri'){if(n>0)friWound(n);return}if(!c||c.dead||n<=0)return;
-  for(let k=0;k<n;k++){c.w++;G.lastWound={who:c.i,why:why||''};G.stats.wounds++;if(CHARS[c.k].arrows.includes(c.w)&&!c.cov.includes(c.w)&&!tr(c,'rough')){if(c.sec==='strong'){morale(-2,true);secEnd(c,'not that strong after all')}else morale(-1,true)}if((CHARS[c.k].up||[]).includes(c.w)&&!tr(c,'rough'))morale(1,true);if(c.w>=CHARS[c.k].die){c.dead=true;lg(` ${c.nm} dies${why?' ('+why+')':''}. The castaways have lost.`,'bad');G.over={win:false,why:`${c.nm} died.`};fx('lose');return}}
+  for(let k=0;k<n;k++){if(c.extra){c.extra--;continue}c.w++;G.lastWound={who:c.i,why:why||''};G.stats.wounds++;if(CHARS[c.k].arrows.includes(c.w)&&!c.cov.includes(c.w)&&!tr(c,'rough')){if(c.sec==='strong'){morale(-2,true);secEnd(c,'not that strong after all')}else morale(-1,true)}if((CHARS[c.k].up||[]).includes(c.w)&&!tr(c,'rough'))morale(1,true);if(c.w>=CHARS[c.k].die){c.dead=true;lg(` ${c.nm} dies${why?' ('+why+')':''}. The castaways have lost.`,'bad');G.over={win:false,why:`${c.nm} died.`};fx('lose');return}}
   lg(`${c.nm} takes ${n} wound${n>1?'s':''}${why?' ('+why+')':''}.`,'bad');fx('wound',c.i)}
 function friWound(n){if(G.hand==='crew'){crewWound(n);return}if(!G.fri||G.fri.dead)return;G.fri.w+=n;if(G.fri.w>=FRIDAY.die){G.fri.dead=true;lg('Friday is killed. The others carry on.','bad')}else lg(`Friday takes ${n} wound${n>1?'s':''}.`,'bad')}
 function heal(c,n){if(!c||c.dead)return 0;const h=Math.min(n,c.w);if(h&&crewIs('sawbones'))for(const a of CHARS[c.k].arrows)if(a<=c.w&&a>c.w-h&&!c.cov.includes(a)){lg('The Sawbones did good work.','good');morale(1)}c.w-=h;if(h){lg(`${c.nm} heals ${h} wound${h>1?'s':''}.`,'good');fx('heal',c.i)}return h}
@@ -136,7 +137,7 @@ function opWhy(ctx){const c=ctx&&ctx.card&&typeof CARD!=='undefined'&&CARD[ctx.c
 function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   switch(k){
   case 'res':gain(a,b,ctx);break;
-  case 'resPer':gain(a,living().filter(c=>!c.npc).length,ctx);break;
+  case 'resPer':gain(a,living().filter(c=>!c.npc&&!c.nat).length,ctx);break;
   case 'lose':pay(a,b,payers(ctx),!!c2,ctx.card&&CARD[ctx.card]?`${opWhy(ctx)}: no ${RNAME[a]} to pay`:null);break;
   case 'loseAllRes':for(const r of RES){if(G.res[r])lg(`Lose all ${RNAME[r]} (${G.res[r]}).`,'bad');G.res[r]=0}break;
   case 'wound':if(a==='actor'&&ctx.actor===-1){friWound(b);break}for(const c of who(a))wound(c,b,opWhy(ctx));break;

@@ -55,22 +55,23 @@ const _lgF=lg;lg=function(side,t){_lgF(side,t);try{if(G)flowLog(side,t)}catch(e)
 function flowLog(side,t){let m;const by=n=>byName(n,side);
   if(m=t.match(/^(.+) bumps into (.+) and skips its action\./)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'bump',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} bumped into ${esc(m[2])}: action lost.</b> Why: its move ended on top of ${esc(m[2])}, so it stopped short and skips its action. Ships that touch can't shoot each other this round.`,tip:'Next time pick a shorter, longer or sideways move so the bases do not overlap.'});return}
   if(m=t.match(/^(.+) is stressed and can't take an action/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'stressed',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} is stressed: action lost.</b> Why: a ship with a stress token (from a red move) can't take actions.`,tip:'Fly a green move (straight or gentle bank) to clear the stress.'});return}
-  if(m=t.match(/^(.+) (flies through|lands on) an asteroid: rolls (\w+)/)){const s=by(m[1]);if(!s)return;const on=m[2]==='lands on',f=m[3];
-    addNote({id:s.id,kind:'rock',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} ${on?'landed on':'flew through'} an asteroid: action lost.</b> It rolled a damage die: <b>${f}</b> (${f==='hit'?'1 damage':f==='crit'?'1 damage and a damage card':'no damage'})${on?'. A ship sitting on an asteroid can\'t shoot this round':''}.`,tip:'Check the ghost before you lock. Touching a rock costs your action.'});return}
+  if(m=t.match(/^(.+) (flies through|lands on) (an asteroid|the wreck): rolls (\w+)/)){const s=by(m[1]);if(!s)return;const on=m[2]==='lands on',f=m[4],rk=m[3];
+    addNote({id:s.id,kind:'rock',lost:true,hold:true,t:`<b>${nm(s)}${youTag(s)} ${on?'landed on':'flew through'} ${rk}: action lost.</b> It rolled a damage die: <b>${f}</b> (${f==='hit'?'1 damage':f==='crit'?'1 damage and a damage card':'no damage'})${on?'. A ship sitting on '+rk+' can\'t shoot this round':''}.`,tip:'Check the ghost before you lock. Touching a rock costs your action.'});return}
   if(m=t.match(/^(.+) flies a red maneuver and takes a stress/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'red',t:`${nm(s)}${youTag(s)} flew a red move and got a <b>stress token</b>: no action while stressed, and no red moves until a green move clears it.`});return}
   if(m=t.match(/^(.+) flies a green maneuver and clears/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'green',t:`${nm(s)}${youTag(s)} flew a green move and cleared a stress token.`});return}
   if(m=t.match(/^(.+) is stressed and can't fly the red (.+?); (.+) picks (.+) instead/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'forced',hold:true,t:`<b>${nm(s)}${youTag(s)} was stressed and could not fly its red ${esc(m[2])}.</b> The other side picked ${esc(m[4])} for it instead. Stressed ships can't fly red moves.`});return}
   if(m=t.match(/^(.+) flies off the battlefield/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'off',hold:true,t:`<b>${nm(s)}${youTag(s)} flew off the battlefield and is lost.</b> A move that ends outside the mat destroys the ship.`});return}
   if(m=t.match(/^(.+) is ionised and drifts/)){const s=by(m[1]);if(s)addNote({id:s.id,kind:'ion',lost:true,t:`${nm(s)}${youTag(s)} was ionised: it drifted straight 1 instead of its dial and gets no action.`});return}}
 // why a ship has no legal target (read-only, the same checks weaponsFor makes)
-function whyNot(s,e){if(s.cloak)return 'it is cloaked, so it can\'t attack until it decloaks';if(s.flags.rest)return 'it attacked late last round, so it can\'t attack this round';if(s.flags.noAtk)return 'it is sitting on an asteroid, so it can\'t attack this round';
+const sitOn=s=>G.rocks.some(o=>o.wreck&&polyOverlap(corners(s,B(s)),rockPoly(o)))?'the wreck':'an asteroid';
+function whyNot(s,e){if(s.cloak)return 'it is cloaked, so it can\'t attack until it decloaks';if(s.flags.rest)return 'it attacked late last round, so it can\'t attack this round';if(s.flags.noAtk)return 'it is sitting on '+sitOn(s)+', so it can\'t attack this round';
   const dc=s.dmg.find(x=>x.up&&DAMAGE[x.c].k==='noatk');if(dc)return `its damage card ${esc(DAMAGE[dc.c].n)} stops it attacking`;
   if(G.touch.some(p=>(p[0]===s.id&&p[1]===e.id)||(p[1]===s.id&&p[0]===e.id))&&!exTouchOK(s,e))return `touching ${nm(s)} (ships in contact can't shoot each other)`;
   const r=arcReach(s,B(s),e,B(e),s.arc);if(!r){const rr=rangeOf(baseDist(s,B(s),e,B(e)));return rr<=3?`outside the firing arc (it is at range ${rr}, but not in front)`:'outside the firing arc and too far'}
   const rg=rangeOf(r.d);if(rg>3)return 'too far: range 4 or more (weapons reach range 1-3)';
   return 'protected: a guardian pilot next to it draws the fire'}
 function noShotText(s){const en=enemiesOf(s);const why=en.length?en.map(e=>`${nm(e)} is ${whyNot(s,e)}`).join('; '):'no enemies left';
-  return `<b>${nm(s)}${youTag(s)} can't shoot this round.</b> ${s.flags.noAtk?'It is sitting on an asteroid, so it can\'t attack.':why.charAt(0).toUpperCase()+why.slice(1)+'.'}`}
+  return `<b>${nm(s)}${youTag(s)} can't shoot this round.</b> ${s.flags.noAtk?'It is sitting on '+sitOn(s)+', so it can\'t attack.':why.charAt(0).toUpperCase()+why.slice(1)+'.'}`}
 // combat skips ships without a target without a word: note them (and pause in guided mode) before the skip happens
 const _nextAttacker=nextAttacker;nextAttacker=function(){let pause=false;
   try{if(G&&!G.winner&&G.order){for(let i=G.oi;i<G.order.length;i++){const s=ship(G.order[i]);if(!s)continue;const psNow=psOf(s);

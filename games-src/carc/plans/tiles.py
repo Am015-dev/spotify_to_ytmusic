@@ -338,6 +338,14 @@ R3_RIIR|r3|River bend, a road bend across from it|1|RVVR||03|70 1256 34|riv=12
 R3_CcII|r3|River bend by a corner town|1|CCVV|01||47 56|riv=32
 R3_MII|r3|A priory in the river bend|1|FFVV|||701234 56|riv=32 mon=1
 R3_CIFI|r3|River past a town|1|CVFV|0||27 3456|riv=31
+FM_00|fm|The market city, northwest corner|0|FCCF|12||6701|cap=1 own=1
+FM_10|fm|The market city, north gate|0|RCCC|123|0|0 1|cap=1 own=1
+FM_20|fm|The market city, north wall|0|FCCC|123||01|cap=1 own=1
+FM_30|fm|The market city, east gate|0|FRCC|23|1|012 3|cap=1 own=1
+FM_01|fm|The market city, west gate|0|CCFR|01|3|456 7|cap=1 own=1
+FM_11|fm|The market city, south wall|0|CCFC|013||45|cap=1 own=1
+FM_21|fm|The market city, south gate|0|CCRC|013|2|4 5|cap=1 own=1
+FM_31|fm|The market city, southeast corner|0|CFFC|03||2345|cap=1 own=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -373,7 +381,7 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0, 'wb': 0, 'wf': 19, 'sl': 12, 'da': 3, 'be': 10, 'r3': 12}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0, 'wb': 0, 'wf': 19, 'sl': 12, 'da': 3, 'be': 10, 'r3': 12, 'fm': 0}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)

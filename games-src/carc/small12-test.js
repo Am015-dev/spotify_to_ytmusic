@@ -154,5 +154,9 @@ tst('random game np 3 with ic,tb,wy,tw,ab,sp,hi,rb,cs and gi',()=>{const ex={ic:
   const X=fresh(ex,3,990);const o=playOut(X,800,8000);eqT('invariants',[],o.bad);ok(o.over,'game ends (moves '+o.n+')')});
 tst('random games: gifts were opened',()=>{ok(giftSeen>0,'no gift move in the random games')});
 
+tst('lie: of two on one spot the unprotected one moves; an abbot of an abbey becomes a plain follower',()=>{const X=fresh({gi:true,ri:true,m2:true},2,1),G=X.G;handKit(X);lay(X,'BA_RCr',0,0,0);const r=sOf(X,'0,0','R'),f=sOf(X,'0,0','F');
+  putFig(X,0,r);putFig(X,0,r);G.figs[0].pr=1;G.figs[1].ab=1;G.cur={p:0,t:id(X,'BA_L'),k:null,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};G.step='glie';
+  const rr=X.performMove({act:'glie',s:r,k:'f',to:f},0);ok(rr.success,'moved');eqT('the protected one stays on the road',r,G.figs.find(q=>q.pr).s);const m=G.figs.find(q=>!q.pr);eqT('the other lies on the field, a plain follower',[f,undefined],[m.s,m.ab])});
+tst('synod: not onto the tile of the wyrm',()=>{const X=fresh({gi:true,wy:true},2,1);handKit(X);lay(X,'BA_L',0,0,0);lay(X,'BA_L',0,1,0);X.G.wyr.at='0,0';eqT('only the other priory',['1,0'],[...new Set((X.G.cur={p:0,t:id(X,'BA_L'),k:null,bonus:false,bonusEarned:false,figPlaced:null,scored:[]},X.G.step='gsyn',X.validMoves(0)).map(m=>X.G.sk[m.s]))])});
 console.log(pass+' passed, '+fail+' failed');
 process.exit(fail?1:0);
