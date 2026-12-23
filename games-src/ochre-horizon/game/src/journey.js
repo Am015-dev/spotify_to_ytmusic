@@ -34,5 +34,6 @@ var OHJ = (function () {
   function finish() { var id = UI.jr; if (!id || !GXC.active()) return false; LS.del('oh3_save'); closeWin(); UI.on = false; UI.jr = null; GXC.finish(OH.G); return true; }
   // a saved game of a stop goes on: the kit has to know which stop it is, on which level
   function again(s) { init(); GXC.load(); var c = KIT && KIT.byId(s.jr); if (!c) return false; var d = GXJ.prepare(c, s.je, s.jl); SAVED = s; KIT.start(d); return true; }
+  if (/[?&]scn=story-scene/.test(location.search)) setTimeout(init, 0);   // the shared story check needs the story loaded without a tap
   return { init: init, open: open, line: line, portrait: portrait, finish: finish, again: again, start: start };
 })();

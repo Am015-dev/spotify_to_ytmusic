@@ -213,6 +213,7 @@ html body .gxh-bub button{background:var(--yel);border:var(--b);border-radius:12
 .gxc.gxj-on{--gxj-card:var(--paper);--gxj-ink:var(--ink);--gxj-dim:var(--soft);--gxj-line:#e6dcc6;--gxj-go:var(--yel);--gxj-road:#ffe9b0;--gxj-road-edge:var(--line);--gxj-walk:#ff9a80;--gxj-walk-edge:var(--line);--gxj-ahead:#c9a25a;--gxj-next:#e9604c;--gxj-done:#7cc35c;--gxj-head:var(--paper);background:var(--desk);color:var(--ink)}
 .gxj-head{color:var(--ink);border-bottom:var(--b)}
 .gxj-t h2,html body .gxj-t h2{color:var(--ink);font-family:var(--head);font-weight:400;font-size:var(--t4)}
+@media (max-width:600px){html body .gxj-t h2{font-size:20px!important}}   /* the title ends before the Notebook button */
 .gxj-t p{color:var(--ink)}
 .gxj-lv{background:none;gap:6px;padding:0}
 .gxj-lv button{background:var(--paper);color:var(--ink);border:var(--b);border-radius:12px;font-weight:800}

@@ -34,7 +34,7 @@
     },
     mut: [{ name: 'browns never fire', js: 'var _o=PP.performMove;PP.performMove=function(G2,m,s){if(m.t==="act"){G2.pl[s].board[m.a==="food"?0:m.a==="eggs"?1:2]=G2.pl[s].board[m.a==="food"?0:m.a==="eggs"?1:2].map(function(x){return {id:PP.DATA.birds.find(function(b){return !b.pw&&b.h.indexOf("F")>=0}).id,eggs:x.eggs,cache:x.cache,tuck:x.tuck}})}return _o.apply(this,arguments)}' }],
     checks: [{ kind: 'play', name: 'forest action fires every bird', snap: function () { return { gain: PP.birds(G.pl[0]).reduce(function (a, x) { return a + x.s.eggs + x.s.cache; }, 0), cubes: G.pl[0].cubes }; },
-      steps: [{ sel: '#mat .mhd[data-h="0"]' }, { sel: '#line [data-a="go"]' }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#line [data-a="mv"]', skip: function () { return UI.gsDie == null; } }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }],
+      steps: [{ sel: '#mat .mhd[data-h="0"]' }, { sel: '#line [data-a="go"]' }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#line [data-a="mv"]', skip: function () { return UI.gsDie == null; } }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#line .btn.sm[data-a="mv"]', skip: function () { return !G.q || G.q.h !== 'pwMay'; } }],
       idle: settled, verify: function (b, a) { return a.gain - b.gain >= 4 && a.cubes === b.cubes - 1 || 'gain ' + (a.gain - b.gain) + ' cubes ' + b.cubes + '->' + a.cubes; } }]
   });
   GXS.add({
@@ -73,6 +73,6 @@
   GXS.add({
     id: 'pp-story', name: 'Story map opens', ask: 'Does the story map show 3 acts?', seed: 2, when: booted,
     setup: function () { showTitle(); openStory(); return GXS.wait(function () { return document.querySelector('.gxc'); }); },
-    checks: [{ kind: 'visible', sel: '.gxc', name: 'story map' }, { kind: 'fn', name: 'ten chapters', fn: function () { return window.CAMPAIGN.chapters.length === 10 || 'n=' + window.CAMPAIGN.chapters.length; } }]
+    checks: [{ kind: 'visible', sel: '.gxc', name: 'story map' }, { kind: 'fn', name: 'fifteen stops', fn: function () { return window.CAMPAIGN.chapters.length === 15 || 'n=' + window.CAMPAIGN.chapters.length; } }]
   });
 })();
