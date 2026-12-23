@@ -70,8 +70,8 @@ const PAGES = [
   ['heading', 'A third table for two diners'],
   ['line', 'Three hands of 9, one face down. In turn, one diner draws its top card, serves themself one dish and the third table one dish. Then you swap hands.'],
   ['note', 'Not offered online.']] },
- { id: 'bowls', title: 'Extra set: Dipping Bowls', size: [60, 84], blocks: [
-  ['line', 'A switch at set-up, off at first. It changes only this:'],
+ { id: 'bowls', title: 'Extra set: Dipping Bowls', size: [60, 84], on: () => UI.started && G && $('#start').hidden ? !!G.soy : soyWanted(), blocks: [
+  ['line', 'A switch at set-up. It changes only this:'],
   R('soy', 'Four bowls join', 'The deck has 112 plates. Draft a bowl like any dish.'),
   ['step', 'At the end of a round, count the different colours on each counter. Every dish has a colour dot; the bowl’s brown counts too.'],
   ['step', 'A bowl scores <b>4</b> if its counter shows the most colours. Tied counters all score, and every bowl scores.'],

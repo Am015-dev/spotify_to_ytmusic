@@ -30,8 +30,8 @@ HB.BOX.ridge = {
     o.pts += cairnPts(s) + me(s).songs.reduce((n, k) => n + songPts(s, k), 0);
     for (const e of P(s).city) if (X.key(e.id) === 'bell_foundry') { const b = Math.min(4, 2 * me(s).rang); if (b) { o.bonus += b; o.det.push({ card: e.id, bonus: b }); } }
   },
-  // the solo rival stacks a cairn on the lowest free ledge at each of his Prepares
-  grimPrep() { for (let t = 0; t < R.steps; t++) { const i = S().cairn[t].indexOf(-1); if (i < 0) continue; S().cairn[t][i] = 'G'; gs().grim.pts += R.cairn[t]; X.lg(X.pn('G') + ' stacks a cairn at ' + R.ledges[S().steps[t][i]].name + ' (' + R.cairn[t] + ').'); return; } },
+  // the solo rival stacks a cairn on the lowest free ledge at each of his Prepares, and sings (without the song the ridge made solo games far too easy: the hint won 40 of 40)
+  grimPrep() { for (let t = 0; t < R.steps; t++) { const i = S().cairn[t].indexOf(-1); if (i < 0) continue; S().cairn[t][i] = 'G'; gs().grim.pts += R.cairn[t] + R.bear; X.lg(X.pn('G') + ' stacks a cairn at ' + R.ledges[S().steps[t][i]].name + ' (' + R.cairn[t] + ') and sings up there (' + R.bear + ').'); return; } },
   check(err) { const r = S(); r.pl.forEach((x, i) => { if (x.pos < -1 || x.pos >= R.steps - (gs().q || gs().ag.length ? 0 : 1)) err.push('climber off the ridge seat ' + i); }); if (r.songs.length + r.pl.reduce((n, x) => n + x.songs.length, 0) !== gs().np + 2) err.push('songs lost'); },
   value(V, s) {
     return X.withG(V, () => { const w = me(s), more = 3 - P(s).season;   // height already paid for is worth something only while the bell can still be reached

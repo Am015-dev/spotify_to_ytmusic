@@ -401,7 +401,6 @@ function buildWorld(){const sc=V3.scene;const TX=V3.tex;
     const lat=mesh(new THREE.TorusGeometry(r0*.97,.09,6,6),white,0,y+.06,0,tw);lat.rotation.x=Math.PI/2;V3.tsegs.push(m)});
   mesh(new THREE.SphereGeometry(.25,12,10),glowMat(0xff3355,3),0,8.6,0,tw,true);
   V3.tsign=sprite(signTex('CROWN SPIRE','#ffd23f','#fff6d0'),0,10.2,0,4.4,1.1,tw);tw.visible=false;
-  V3.csign=sprite(signTex('CURSE','#b57bff','#ffffff'),0,12.6,-9,6.4,1.6);V3.csign.visible=false;V3.curseShown=null;
   sc.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false});
   V3.icons={star:iconTex('star'),heart:iconTex('heart'),bolt:iconTex('bolt'),brain:iconTex('brain'),fire:iconTex('fire'),puff:iconTex('puff'),spark:iconTex('spark')};
   refreshSigns();
@@ -595,7 +594,6 @@ function sync3D(){if(!V3.on)return;if(PH)PH.wake();
     el.style.setProperty('--mc',MONS[p.m].c);
     el.innerHTML=`<b>${inCity(p.i)?'<i class="crn"></i> ':''}${esc(mname(p))}${(G.mode==='solo'&&p.human)||(NET.on&&k===NET.mySeat)?' <i>you</i>':''}${NET.on&&pname(p)?' <i>'+esc(pname(p))+'</i>':''}</b>${p.alive?`<span><em class="h">♥${p.hp}</em><em class="v">★${p.vp}</em><em class="e">⚡${p.en}</em>${mbOn()?`<em class="m">${p.mb}</em>`:''}${exIcons(p)?`<em>${exIcons(p)}</em>`:''}</span>`:'<span>K.O.</span>'}`});
   V3.tower.visible=exOn('tower');if(exOn('tower'))G.tower.forEach((o,l)=>{const m=V3.tsegs[l].material;m.color.set(o>=0?MONS[P(o).m].c:'#d8442e');m.emissive.set(o>=0?0x331100:0x000000)});
-  V3.csign.visible=exOn('curse');if(exOn('curse')&&V3.curseShown!==G.curse){V3.curseShown=G.curse;V3.csign.material.map=signTex(CURSES[G.curse].n.toUpperCase(),'#b57bff','#ffffff');V3.csign.material.needsUpdate=true}
   G.pl.forEach((p,k)=>{const o=V3.mons[k];if(o.anim.forms)o.anim.forms.forEach((f,j)=>{f.visible=(j===1)===(p.form==='a')});o.berserk=!!(p.tok&&p.tok.berserk&&p.alive);const n=p.alive?(p.cult||0):0;o.cults=o.cults||[];
     while(o.cults.length<n){const c=mesh(new THREE.IcosahedronGeometry(.26,2),glowMat(0xc08bff,2.6),0,0,0,V3.scene,true);o.cults.push(c)}
     while(o.cults.length>n)V3.scene.remove(o.cults.pop())});
@@ -688,7 +686,7 @@ function loop3D(){(PH?PH.raf:requestAnimationFrame)(loop3D);V3.frames=(V3.frames
     let sq=0;if(o.land>0){o.land=Math.max(0,o.land-dt*3.2);sq=Math.sin(o.land*Math.PI)*.12}
     const b=Math.sin(t*2.2+o.phase),S=MS;const bob=(act?Math.abs(Math.sin(t*6))*.05:0);g.scale.set(S*(1+sq*.6),S,S*(1+sq*.6));o.fig.scale.set(1-b*.02+sq*.3,1+b*.035+bob-sq,1-b*.02+sq*.3);
     if(o.ko!==undefined){o.ko=Math.min(1,o.ko+dt*1.5);const e=1-Math.pow(1-o.ko,3);o.fig.rotation.z=e*Math.PI/2*.92;o.fig.position.y=.14+e*.45;g.position.y=Math.max(.2,g.position.y);o.mats.forEach(m=>m.color.lerp(_ko,.05))}
-    else{const tgt=V3.cam.position;const want=Math.atan2(tgt.x-g.position.x,tgt.z-g.position.z)*.8;g.rotation.y+=(want-g.rotation.y)*.1}
+    else{const tgt=V3.cam.position;const want=Math.atan2(tgt.x-g.position.x,tgt.z-g.position.z)*.8+(phOn()&&MONS[p.m].n==='Voltusk'?1.05:0)/* on the phone the boar stands side-on: from the front and above only its back shows */;g.rotation.y+=(want-g.rotation.y)*.1}
     {const st=o.fig.children[o.fig.children.length-1],cp=V3.cam.position;if(st&&st.userData.standee){const dx=cp.x-g.position.x,dz=cp.z-g.position.z,e=Math.atan2(cp.y-g.position.y,Math.hypot(dx,dz));st.rotation.x=-Math.max(0,Math.min(1.2,e*.9))}}
     if(o.shakeT>0){o.shakeT-=dt;g.position.x+=Math.sin(t*60)*.03}
     if(o.flash>0){o.flash-=dt*2;const f=Math.max(0,o.flash);o.mats.forEach(m=>m.emissive.copy(m.userData.e0).lerp(_red,f))}

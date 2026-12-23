@@ -81,7 +81,7 @@
 | End scoring: coins and rubies | adds: side 1: add all numbers of your chips, white too, divide by the number of your glass, that many points more | missing |  |
 | Shopping buys chips only | adds: side 2: coins also buy points, at the price of your glass | missing |  |
 
-### The Hedge Aunts (2019, off by default): complete
+### The Hedge Aunts (2019, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -118,24 +118,24 @@
 | Shopping phase | adds: bronze 1: the last 2 chips, or any one chip, go up one size (not orange, not chips just bought); also after choosing points | in | x2-test.js: bronze 1: the last two chips |
 | Coins of the space | exception: bronze 2: double, also for points on the last day | in | x2-test.js: bronze 2: double coins |
 | At most 2 chips, different colours | exception: bronze 3: one of the chips just bought a second time, free | in | x2-test.js: bronze 3: one of the chips |
-| Coins of the space | exception: bronze 4: 2 more for every ruby you own; you keep the rubies | in | x2-test.js: bronze 4: 2 more coins |
+| Coins of the space | exception: bronze 4: 2 more for every ruby you own; you keep the rubies; an exploded maker who took the points may shop with these coins alone (second English print) | in | x2-test.js: bronze 4: 2 more coins; bronze 4: exploded and the points taken |
 | Points phase | adds: gold 1: points for colours in the pot without white: 1 to 4 = 3, 5 = 4, 6 = 7, 7 = 10, 8 = 14; also after choosing to shop | in | x2-test.js: gold 1: points for colours |
 | Points phase | adds: gold 2: 2 points for every coloured 2, 4 or 6, purple and teal chip still in the bag; also after choosing to shop | in | x2-test.js: gold 2: 2 points |
 | A ruby space gives 1 ruby | exception: gold 3: as many rubies as the points on the space; instead of the card that gives an extra ruby, not on top | in | x2-test.js: gold 3: as many rubies |
 | 2 rubies for a droplet step or the flask | exception: gold 4: 1 ruby each this evening | in | x2-test.js: gold 4: this evening |
 | End scoring | adds: an unused penny is 2 points | in | x2-test.js: an unspent penny is 2 points |
-| A full pot: more chips are only stacked on the last space | replaces: they go into the bowl: half of their sum, rounded down, as points; no powers there, white still counts; a power for the next chip is lost | in | x2-test.js: bowl: chips after a full pot |
-| Blue powers | adds: set 5: points equal to its number if at least that many orange chips are in the pot. Set 6: a ruby for every white 1 among the last 1, 2 or 4 chips | in: the English book says "no gaps", the card itself and the fan translation "the last chips": we count the last chips | x2-test.js: blue 5: points / blue 6: a ruby |
+| A full pot: more chips are only stacked on the last space | replaces: they go into the bowl: half of their sum, rounded down, as points; no powers there, white still counts; a power for the next chip is lost; also the chip of the fortune card that draws 5 and red chips added after the stop | in | x2-test.js: bowl: chips after a full pot; bowl: a cover from before / Peek and Pick |
+| Blue powers | adds: set 5: points equal to its number if at least that many orange chips are in the pot. Set 6: a ruby for every white 1 among the last 1, 2 or 4 chips | in: the first English print says "no gaps", the second and the card "the chips just before it": we count the last chips | x2-test.js: blue 5: points / blue 6: a ruby |
 | Red powers | adds: set 5: moves as far as the highest red in the pot. Set 6: draw one more chip and set it aside; it must be placed this day, before or after the stop, even after an explosion | in | x2-test.js: red 5: moves / red 6: one more chip |
 | Yellow powers | adds: set 5: draw another chip, add its number (teal counts 1), put it back. Set 6: pay exactly 1 ruby for 3 more spaces | in | x2-test.js: yellow 5: moves / yellow 6: exactly |
-| Green powers | adds: set 5: one chip of the pot, not bigger than the green one, starts the next day in the pot with its power. Set 6: roll the die once for each last or next-to-last green | in | x2-test.js: green 5: a chip / green 6: the bonus die |
+| Green powers | adds: set 5: one chip of the pot, not bigger than the green one, starts the next day in the pot with its power. Set 6: roll the die once for each last or next-to-last green | in: two green chips at the end: the first English print allows one chip in all, the second one for each green chip; ours follows the first | x2-test.js: green 5: a chip / green 6: the bonus die; green 5: a chip in the bowl |
 | Purple powers | adds: set 5: add the points printed under the purple chips and shop for that sum, apart from the normal shopping; last day 5 to 1. Set 6: points equal to the number on the next chip | in | x2-test.js: purple 5: shop / purple 6: each purple |
 | Black powers | replaces: set 5: a bought or gained black chip goes into the bag on your left and you move the droplet; a ruby for each black chip your left neighbour draws, and the neighbour gets one if it is last or next-to-last. Set 6: furthest black chip a droplet step, second a ruby, ties all | in | x2-test.js: black 5: a bought / black 6: furthest |
 | Teal powers | adds: first page: rat stone spaces plus 1, at most 4. Second page: number and power of the last coloured chip, or 1 | in | x2-test.js: Moonbell 1 / Moonbell 2 |
 | Cards that upgrade a chip | exception: never orange | in | x2-test.js: orange 6 is sold and moves 6; orange is never swapped |
 | Test-tube side | combination: "your droplet" in the new books means either droplet | in | x2-test.js: test tubes and aunts together |
 
-### The Night Distillers (2020, off by default): incomplete
+### The Night Distillers (2020, off: not finished yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

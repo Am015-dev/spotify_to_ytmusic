@@ -1,7 +1,7 @@
 # Expansion rules (read before coding)
 
 ## x1: Stand-in Commander dives (2021, promo sheet, 1 card, 2 dives)
-Source: the publisher's own promo sheet (BOOK), read 22 Dec. State: built, a switch at set-up ("Two extra dives"), off by default. No new cards or tokens. Journey: could come in after its stop for dive 16; the journey was not changed.
+Source: the publisher's own promo sheet (BOOK), read 22 Dec. State: built, on by default ("Base box only" on the set-up takes them out). No new cards or tokens. Journey: could come in after its stop for dive 16; the journey was not changed.
 The two dives sit between dive 16 and dive 17, or are played alone. Everything not named below follows the normal rules (no signalling symbol, so normal signalling).
 
 ### Dive 16a

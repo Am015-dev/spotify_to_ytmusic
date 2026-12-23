@@ -1,6 +1,6 @@
 /* Two small sets (plans/box-small.md): "glass", The seeing glass (2023), one card more for each side with a battle half of its own; "joke", Straight to the Furnace (2016), one card more in each deck of the peoples. */
 XBOX.glass = { n: 'The seeing glass', year: 2023, line: 'One more hero card for each side: look into decks and hands' };
-XBOX.peoples.opts = [{ k: 'joke', n: 'Straight to the Furnace', line: 'One joke card a side. An eagle may end the war' }];
+XBOX.peoples.opts = [{ k: 'joke', n: 'Straight to the Furnace', line: 'One joke card a side. An eagle may end the war', fun: 1 }];
 Object.assign(CB, {
   banner: { x: 1, t: 'The Queen\'s Banner', i: 4, text: 'With the crowned Queen: she does not lead, the Court has no re-roll.' },
   vain: { x: 1, t: 'This Battle Is Vain', i: 3, text: 'Rest up to 5 Wraith leadership: the Empire\'s leadership is as much lower.' } });
@@ -21,3 +21,6 @@ Object.assign(OPS, {
 XBOX.glass.pages = [{ id: 'box-glass', title: 'Set: The seeing glass', blocks: [
   ['line', 'One more hero card for each side.'], ['line', '<b>What the Glass Shows</b>: see the 3 top cards of a deck of the Court, throw one out, shuffle one in, put one back. Then draw.'], ['line', '<b>The Glass of the Capital</b>: the Court must hold ' + REG.citadel.n + '. It sees the Empire\'s hand and sends one card back into its deck.'],
   ['heading', 'In battle'], ['line', 'The crowned Queen gives up her leadership: the Court has no roll again.'], ['line', 'The Wraiths give up as much leadership as the Empire shall lose, 5 at most.']] }];
+XBOX.glass.notes = [
+  ['gseeD', 'D', function () { return FG.idle() && G.hand.D.indexOf('xglass-dc29') >= 0; }, 'New card: What the Glass Shows. Look into his deck, throw one out.', '.ob.hand'],
+  ['gseeG', 'G', function () { return FG.idle() && G.hand.G.indexOf('xglass-gc29') >= 0; }, 'New card: The Glass of the Capital. It sends one of his cards back.', '.ob.hand']];
