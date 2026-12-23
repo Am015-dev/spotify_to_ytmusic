@@ -450,30 +450,50 @@
     {
      "what": "Extra project cards (3 of them replace base cards and bring a tile)",
      "published": 73,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 73,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: 73 projects, 11 head starts, 10 companies; kind, price, tags, points and need as in the public list; and one check for each kind of effect",
+     "pic": {
+      "kind": "card",
+      "count": 73
+     }
     },
     {
      "what": "Extra opener cards",
      "published": 11,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 11,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: head starts: numbers; the same again; two actions at once; by the book; a second company",
+     "pic": {
+      "kind": "card",
+      "count": 11
+     }
     },
     {
      "what": "Extra companies",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 10,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: companies: settlers; rocks, gears, magnets; the night pharmacy; good fences; fair play; old bricks",
+     "note": "a closed company is set aside; in the book it lies with the played events",
+     "pic": {
+      "kind": "card",
+      "count": 10
+     }
     },
     {
      "what": "Tiles for the 3 replacement cards",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: tiles: the moonlet beside no city, the wall beside a sea, the towers anywhere",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -481,15 +501,17 @@
      "rule": "Card pool",
      "change": "the extra cards are shuffled in; openers only with x4",
      "kind": "adds",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: they are shuffled in"
     },
     {
      "rule": "Three base cards",
      "change": "replaced by versions that put a tile on the map",
      "kind": "replaces",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: three base cards make room for versions with a tile"
     }
    ]
   },

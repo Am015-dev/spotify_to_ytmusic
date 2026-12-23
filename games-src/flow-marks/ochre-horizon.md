@@ -4,14 +4,14 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: Extra cards
 
-4 rows need pictures. Prompts ready: 0. Pictures in: 0.
+3 rows need pictures. Prompts ready: 94. Pictures in: 0. Prompt cards: `exp-x1-e01`, `exp-x1-e02`, `exp-x1-e03`, `exp-x1-e04`, `exp-x1-e05`, `exp-x1-e06`, `exp-x1-e07`, `exp-x1-e08`, `exp-x1-e09`, `exp-x1-e10`, `exp-x1-e11`, `exp-x1-e12`, `exp-x1-e13`, `exp-x1-e14`, `exp-x1-e15`, `exp-x1-e16`, `exp-x1-e17`, `exp-x1-e18`, `exp-x1-e19`, `exp-x1-e20`, `exp-x1-e21`, `exp-x1-e22`, `exp-x1-e23`, `exp-x1-e24`, `exp-x1-e25`, `exp-x1-e26`, `exp-x1-e27`, `exp-x1-e28`, `exp-x1-e29`, `exp-x1-e30`, `exp-x1-e31`, `exp-x1-e32`, `exp-x1-e33`, `exp-x1-e34`, `exp-x1-e35`, `exp-x1-e36`, `exp-x1-e37`, `exp-x1-e38`, `exp-x1-e39`, `exp-x1-e40`, `exp-x1-e41`, `exp-x1-e42`, `exp-x1-e43`, `exp-x1-e44`, `exp-x1-e45`, `exp-x1-e46`, `exp-x1-e47`, `exp-x1-e48`, `exp-x1-e49`, `exp-x1-e50`, `exp-x1-e51`, `exp-x1-e52`, `exp-x1-e53`, `exp-x1-e54`, `exp-x1-e55`, `exp-x1-e56`, `exp-x1-e57`, `exp-x1-e58`, `exp-x1-e59`, `exp-x1-e60`, `exp-x1-e61`, `exp-x1-e62`, `exp-x1-e63`, `exp-x1-e64`, `exp-x1-e65`, `exp-x1-e66`, `exp-x1-e67`, `exp-x1-e68`, `exp-x1-e69`, `exp-x1-e70`, `exp-x1-e71`, `exp-x1-e72`, `exp-x1-e73`, `exp-x1-ef1`, `exp-x1-ef10`, `exp-x1-ef2`, `exp-x1-ef3`, `exp-x1-ef4`, `exp-x1-ef5`, `exp-x1-ef6`, `exp-x1-ef7`, `exp-x1-ef8`, `exp-x1-ef9`, `exp-x1-eo01`, `exp-x1-eo02`, `exp-x1-eo03`, `exp-x1-eo04`, `exp-x1-eo05`, `exp-x1-eo06`, `exp-x1-eo07`, `exp-x1-eo08`, `exp-x1-eo09`, `exp-x1-eo10`, `exp-x1-eo11`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Extra project cards (3 of them replace base cards and bring a tile) | 73 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Extra opener cards | 11 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Extra companies | 10 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Tiles for the 3 replacement cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Extra project cards (3 of them replace base cards and bring a tile) | 73 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Extra opener cards | 11 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Extra companies | 10 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Tiles for the 3 replacement cards |  |  | in |
 
 ## x2: Two more maps
 
