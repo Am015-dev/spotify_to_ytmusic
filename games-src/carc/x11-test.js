@@ -104,6 +104,22 @@ for(const [hog,want] of [[0,1],[1,2]])tst('a field joined to a granary pays '+wa
 tst('two granaries joined: each owner gets 4 per town',()=>{const X=fresh({ab:true},2,1);farmland(X);lay(X,'BA_L',0,0,0);const T=X.G.tiles['0,0'],U=X.G.tiles['-1,-1'];
   X.G.figs.push({p:0,k:'brn',s:T.s0+fieldAt(X,0,0),x:0,y:0},{p:1,k:'brn',s:U.s0+fieldAt(X,-1,-1),x:-1,y:-1});eqT('4 and 4',[4,4],[0,1].map(q=>X.finalScores().add[q].field))});
 
+// ---- counts, and the box together with the others ----
+tst('set-up',()=>{const X=fresh({ab:true,ic:true},6,1);eqT('12 land tiles',12,X.TT.filter(t=>t.set==='ab').reduce((a,t)=>a+t.c,0));ok(X.G.pl.every(p=>p.abbey===1&&p.sup.may===1&&p.sup.car===1&&p.sup.brn===1),'each of six players: abbey, reeve, cart, granary')});
+const turnOn=(X,p,k)=>{X.G.cur={p,t:X.G.tiles[k].t,bonus:false,k,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig'};
+tst('with the wyrm: it eats reeve and cart, never a granary; reeve and cart use the gate, a granary does not',()=>{const X=fresh({ab:true,wy:true},2,1);farmland(X);lay(X,'BA_L',0,0,0);const T=X.G.tiles['0,0'];
+  X.G.figs.push({p:1,k:'brn',s:T.s0+fieldAt(X,0,0),x:0,y:0});X.P(1).sup.brn--;fig(X,1,'car',0,0,X.TSEG[T.t].findIndex(q=>q.ty==='M'));turnOn(X,0,'-1,-1');X.G.wyr.at='-1,0';X.G.wyr.mv={seen:['-1,0'],left:1,p:0};X.G.step='wyrm';X.G.cur.walked=1;
+  ok(X.performMove({act:'wyrm',d:1},0).success,'one step east');eqT('cart eaten',1,X.P(1).sup.car);ok(X.G.figs.some(f=>f.k==='brn'),'granary stands');
+  const Y=fresh({ab:true,wy:true},2,1);clear(Y);lay(Y,'BA_CccRp',0,0,0);lay(Y,'WY_RRR_g',0,5,5);turnOn(Y,0,'5,5');const g=Y.figMoves(0).filter(m=>m.act==='gate');
+  ok(g.some(m=>m.k==='may')&&g.some(m=>m.k==='car')&&!g.some(m=>m.k==='brn'),'gate: reeve and cart yes, granary no');ok(g.filter(m=>m.k==='may').every(m=>Y.G.fd[Y.find(m.s)].ty==='C'),'the reeve only into towns');ok(!g.some(m=>m.k==='car'&&Y.G.fd[Y.find(m.s)].ty==='F'),'the cart never on a field')});
+tst('with the towers: reeve and cart can be taken, granaries not; none of them goes on top',()=>{const X=fresh({ab:true,tw:true},2,1);clear(X);X.G.tow={};lay(X,'TW_F',0,0,0);lay(X,'BA_CRr',0,1,0);X.G.tow['0,0']={h:0,f:null};
+  fig(X,1,'may',1,0,0);fig(X,1,'car',1,0,1);const T=X.G.tiles['0,0'];X.G.figs.push({p:1,k:'brn',s:T.s0+fieldAt(X,0,0),x:0,y:0});X.P(1).sup.brn--;turnOn(X,0,'1,0');X.performMove({act:'tower',q:'0,0'},0);
+  eqT('targets','car,may',X.validMoves().filter(m=>m.act==='cap').map(m=>m.k).sort().join());X.performMove(X.validMoves().find(m=>m.k==='may'),0);eqT('the reeve is a prisoner',['may'],X.P(0).pris.map(q=>q.k));
+  turnOn(X,0,'1,0');eqT('only followers on top','f',[...new Set(X.figMoves(0).filter(m=>m.act==='top').map(m=>m.k))].join())});
+tst('with the merchants: an abbey gives no mason turn, the goods of a town it closes go to its placer',()=>{const X=fresh({ab:true,tb:true},2,1);clear(X);const t=id(X,'TB_CFc_w'),d=X.TT[t];const sd=d.C[0].e;lay(X,'TB_CFc_w',(4-sd[0])%4,0,1);
+  const T=X.G.tiles['0,1'],r=X.find(T.s0);const other=(sd[1]+T.r)%4;X.G.fd[r].oe=X.G.fd[r].oe.filter(e=>e==='0,1,0');lay(X,'BA_L',0,0,-1);lay(X,'BA_L',0,1,0);lay(X,'BA_L',0,-1,0);fig(X,0,'f',0,1,0);fig(X,0,'bld',0,1,0);
+  X.startTurn(0,false);ok(X.performMove({act:'abbey',x:0,y:0},0).success,'abbey');ok(!X.G.cur.bonusEarned,'no extra turn');if(X.G.step==='fig')X.performMove({act:'skip'},0);eqT('wine to the placer',1,X.P(0).goods.wine);eqT('mason home',1,X.P(0).sup.bld);eqT('next seat',1,X.G.cur.p)});
+
 // ---- the reeve: banners in a town, two banners beat one follower, never into an occupied town ----
 tst('reeve: no banner, no points: a reeve alone in a town scores nothing at the end',()=>{const X=fresh({ab:true,ic:true},2,1);
   const G=X.G;const t0=id(X,'BA_C');lay(X,'BA_C',0,0,-1);const ci=segIdx(X,'BA_C','C');

@@ -53,20 +53,25 @@ function placeValue(pr,s,lv,virt){const dl={};for(const p of G.pl)dl[p.i]=0;cons
   const o=LVL[lv].opp*sty(P(s),'opp');let worst=0;for(const p of G.pl)if(p.i!==s){const lead=p.score>=Math.max(...G.pl.map(q=>q.score))&&lv==='hard'?1.2:1;worst=Math.max(worst,dl[p.i]*lead)}
   return {v:dl[s]-o*worst,why,dl}}
 // value of putting a figure on group/root desc d (already holding figs)
-function figValue(k,d,figs,s,lv){const p=P(s),left=tilesLeft(),prog=1-left/Math.max(1,G.total);
+function figValue(k,d,figs,s,lv,wt,disc){const p=P(s),left=tilesLeft(),prog=1-left/Math.max(1,G.total);
+  // reeve: a follower with the town's banners as strength, a little cheaper than a farmer; cart: a farmer's value, more when the feature closes
+  if(k==='may'){if(d.ty!=='C'||!(d.pen>0)||figs.some(f=>isFol(f.k)))return -1;return figValue('f',d,figs,s,lv,d.pen,.6)}   // cost .6 less than a farmer
+  if(k==='car'){if(!(d.ty==='C'||d.ty==='R'||d.ty==='M')||figs.some(f=>isFol(f.k)))return -1;return figValue('f',d,figs,s,lv,1)+((d.done||d.p>.4)?.8:0)}
   if(k==='abb'){const mine=worth(d,lv)*sty(p,d.ty);return d.done?mine+.8:mine-.4-(left>G.np*10?.8:0)}   // cheaper than a follower: it comes home whenever its owner likes
-  if(k==='f'||k==='big'){const w=k==='big'?2:1;const mine=(valueMap(d,figs,lv,{[s]:w})[s]||0)*sty(p,d.ty);if(d.done)return mine+.5;
+  if(k==='f'||k==='big'){const w=wt!=null?wt:k==='big'?2:1;const mine=(valueMap(d,figs,lv,{[s]:w})[s]||0)*sty(p,d.ty);if(d.done)return mine+.5+(disc||0);
     let cost=.9+(p.sup.f<=1?3:p.sup.f<=3?1.2:0);
     if(lv==='hard'&&d.ty!=='F'){const fv=(HARDK.a+HARDK.b*(1-prog))*(p.sup.f<=2?1.6:1);const pc=d.ty==='M'?Math.min(.9,left/(G.np*6)):d.p;cost=.3+(1-pc)*fv}
     if(d.ty==='F')cost=2+7*(1-prog)+(lv==='hard'?HARDK.f:0);if(k==='big')cost+=1.5+(1-prog)*2;
-    if(d.ty==='R'&&d.oe&&d.oe.length&&d.p<.2)cost+=2;return mine-cost}
+    if(d.ty==='R'&&d.oe&&d.oe.length&&d.p<.2)cost+=2;return mine-cost+(disc||0)}
   if(k==='bld'){if(d.done||left<G.np*2)return -1;return (d.p<.05?.5:3.2)*Math.min(1,left/20)+.3}
   if(k==='pig'){const sh=shares(figs);if(!sh[s])return -1;return d.cities.reduce((a,q)=>a+(q>=1?1:q*.6),0)-.3}
   return 0}
 function figOptionsFromProbe(pr,s){if(G.cur&&TT[G.cur.t].vol)return [];const p=P(s),o=[];pr.groups.forEach(g=>{const i=g.segs[0];if(G.rules&&G.rules.nofield&&g.ty==='F')return;
     if(!g.figs.length&&p.sup.abb>0&&(g.ty==='G'||g.ty==='M'))o.push({k:'abb',l:i,g});
     if(!g.figs.length&&g.ty!=='G'){if(p.sup.f>0)o.push({k:'f',l:i,g});if(p.sup.big>0)o.push({k:'big',l:i,g})}
-    const mine=g.figs.some(f=>f.p===s&&(f.k==='f'||f.k==='big'));if(mine&&(g.ty==='C'||g.ty==='R')&&p.sup.bld>0)o.push({k:'bld',l:i,g});if(mine&&g.ty==='F'&&p.sup.pig>0)o.push({k:'pig',l:i,g})});return o}
+         if(!g.figs.some(f=>isFol(f.k))&&g.ty==='C'&&p.sup.may>0)o.push({k:'may',l:i,g});
+     if(!g.figs.some(f=>isFol(f.k))&&p.sup.car>0&&(g.ty==='C'||g.ty==='R'||g.ty==='M'))o.push({k:'car',l:i,g});
+     const mine=g.figs.some(f=>f.p===s&&(f.k==='f'||f.k==='big'));if(mine&&(g.ty==='C'||g.ty==='R')&&p.sup.bld>0)o.push({k:'bld',l:i,g});if(mine&&g.ty==='F'&&p.sup.pig>0)o.push({k:'pig',l:i,g})});return o}
 // the full plan: best placement + follower
 function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t=G.cur.t,places=legalPlacements(t);let best=null;const all=[];
   for(const q of places){const virt={x:q.x,y:q.y,t,r:q.r};const pr=probe(t,q.r,q.x,q.y);const pv=placeValue(pr,s,lv,virt);
@@ -140,16 +145,22 @@ function extraFig(s,lv){const cache={};let best=null;
     else if(m.act==='top'){if(m.k!=='f'||P(s).sup.f<=2)continue;const W=G.tow[m.q],[tx,ty]=unkey(m.q);let sum=0;
       for(const f of G.figs){if(f.p!==s||!isFol(f.k))continue;const [fx_,fy_]=unkey(G.sk[f.s]);if(Math.max(Math.abs(fx_-tx),Math.abs(fy_-ty))<=W.h+2)sum+=figWorth(f,lv)}
       v=.5*sum-2.5}
+    else if(m.act==='barn'){// granary at a corner: 4 per finished town of its field (expected ones count), farmers decide who gets the points
+      const q=barnCorners(G.cur.k).find(z=>z.x===m.x&&z.y===m.y);if(!q)continue;const r=find(q.parts.find(z=>z.k===G.cur.k).seg[0]);const F=G.fd[r],d=descRoot(r,lv);
+      const n=fieldCities(F).size,mm=d.cities.reduce((a,b)=>a+b,0),sh=majority(figsIn(r).filter(f=>isFol(f.k)));
+      v=4*mm*.9-5-4*(tilesLeft()/G.total);if(sh.length)v+=sh.includes(s)?3*n:-3*n}
     else continue;
     if(!best||v>best.v)best={m,v}}
   return best}
 function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='place'){if(G.tow&&lvOf(s)!=='easy'&&P(s).score>=6&&tilesLeft()>G.np*4){const b=buyMoves().find(m=>P(s).sup.f<=1||m.k==='big');if(b)return b}
     const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
+  if(G.step==='pre')return aiPre(s,lvOf(s));
+  if(G.step==='cart')return aiCart(s);
   if(G.step==='wyrm')return aiWyrm(s);
   if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
-    if(G.wyr||G.tow){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
+    if(G.wyr||G.tow||G.ex.ab){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
     if(ok)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}
   return null}
 // is it time to call the abbot home? When little more can come and there is still time to use him again
@@ -158,8 +169,30 @@ function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r
 // follower choice on an already placed tile (used when no plan exists, e.g. a human asks the advisor after placing)
 function bestFigNow(s,lvIn){const lv=lvIn||lvOf(s);const T=G.tiles[G.cur.k];let best={act:'skip'},bv=0;
   for(const m of figMoves(s)){if(m.act!=='fig')continue;const r=find(T.s0+m.l);const v=figValue(m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
-  if(G.wyr||G.tow){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
+  if(G.wyr||G.tow||G.ex.ab){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
   return best.act==='skip'?abbotHome(s)||best:best}
+// ---------- the abbey box: the abbey, the cart (the granary is in extraFig) ----------
+// gain of laying the abbey into hole (x,y) for seat s: a road or town it closes (its last open edge) pays me or costs me when a rival leads alone; a priory it surrounds frees its monk; my own monk may stand on the abbey
+function abbeyGain(x,y,s,lv){const sp=P(s);let g=0;const cut=new Set(),roots=new Set();
+  for(let d=0;d<4;d++){const nk=key(x+DX[d],y+DY[d]),N=G.tiles[nk];if(!N)continue;const i=SIDESEG[N.t][(OPP(d)-N.r+4)%4];if(i<0)continue;cut.add(nk+','+OPP(d));roots.add(find(N.s0+i))}
+  for(const r of roots){const F=G.fd[r];if(!F||F.done||!F.oe.length||!F.oe.every(e=>cut.has(e)))continue;
+    const sh=shares(figsIn(r)),w=worth({...descRoot(r,lv),done:true},lv);
+    if(sh[s])g+=w;else if(Object.keys(sh).length===1)g-=.8*w}
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const qx=x+dx,qy=y+dy,N=G.tiles[key(qx,qy)];if(!N||!ring(N.t))continue;
+    const mi=TSEG[N.t].findIndex(q=>q.ty==='M'||q.ty==='G'),rt=find(N.s0+mi);if(G.fd[rt].done||nbrCount(qx,qy)!==8)continue;const o=figsIn(rt)[0];if(o)g+=o.p===s?9-nbrCount(qx,qy)+3:-3}
+  if(sp.sup.f>1){const n=nbrCount(x,y)+1;g+=n===9?9:.6*n}   // my monk on the abbey itself
+  return g}
+// step 'pre': lay the abbey into the best hole when it gains more than 3 (keeping it costs 5 unless the bag is nearly empty); else draw. Last round: lay when it gains anything, else pass
+function aiPre(s,lv){const last=!!G.abq,abs=validMoves(s).filter(m=>m.act==='abbey');
+  const keep=last||tilesLeft()<G.np*3?0:5;let best=null,bg=-Infinity;
+  for(const m of abs){const g=abbeyGain(m.x,m.y,s,lv)-keep;if(g>bg){bg=g;best=m}}
+  if(lv==='easy'){if(last&&best)return best;return last?{act:'pass'}:{act:'draw'}}
+  if(last)return best&&bg>0?best:{act:'pass'};
+  return best&&bg>3?best:{act:'draw'}}
+// step 'cart': drive to the feature that is worth most (worth times its chance of closing) when above 2.5, else home
+function aiCart(s){const lv=lvOf(s);let best=null,bv=-Infinity;
+  for(const m of validMoves(s)){if(m.act!=='cart'||m.s<0)continue;const d=descRoot(find(m.s),lv);const v=worth(d,lv)*(d.p!=null?d.p:1);if(v>bv){bv=v;best=m}}
+  return best&&bv>2.5?{act:'cart',s:best.s}:{act:'cart',s:-1}}
 // ---------- the advisor: the normal computer's choice, in plain words ----------
 function adviceText(plan,s){const bits=[];const nm=i=>P(i).nm;
   for(const w of plan.why){if(w.k==='close'){const others=w.win.filter(i=>i!==s);bits.push(`closes the ${FEAT[w.ty]} for ${Math.round(w.pts)} points${w.win.includes(s)?'':' (for '+others.map(nm).join(' & ')+')'}${w.mine?` and frees your follower${w.mine>1?'s':''}`:''}`)}

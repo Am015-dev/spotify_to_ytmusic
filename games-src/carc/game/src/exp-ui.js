@@ -364,7 +364,7 @@ function xpAI(m,s,end){
   else if(['tower','top','captop'].includes(m.act)&&G){
     const b=towBase(m.q);
     if(b){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,b[0],b[1]);placeOverlay()}
-  }else if(!['wyrm','nocap','buy'].includes(m.act)&&G&&m.s!=null){
+  }else if(!['wyrm','nocap','buy'].includes(m.act)&&G&&m.s>=0){
     const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
     const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
   }
