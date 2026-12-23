@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 23 Dec 05:33 | gloamwar, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:33 | onyx-atelier, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:32 | lantern-dive, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:30 | tidewake vinegrave, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |

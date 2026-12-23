@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "game": "gloamwar",
+  "title": "Five big boxes, paper look",
+  "items": [
+   "Five boxes for the full war",
+   "Paper-craft figures and board",
+   "Easier touches on the whole map"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "onyx-atelier",
   "title": "The Glassworks",
   "items": [
