@@ -127,6 +127,7 @@ var STORY = (function () {
     n = 0; var d = B[id], wc = d[{ sleep: 'night', grump: 'day', happy: 'late' }[m]];
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 200 232" width="800" height="928">' + DEFS + '<g filter="url(#page)">' + room(m, wc) + bed(m, d.wood, d.pil || ['#fbf1dc', '#c9b7c4']) + (d.back ? d.back(m) : '') + d.draw(m) + (m === 'sleep' ? quilt(m, d.q) + d.last(m) : quilt(m, d.q) + d.over(m)) + '</g></svg>';
   }
-  return { svg: svg, ids: function () { return Object.keys(B); }, add: function (id, d) { B[id] = d; },
+  return { svg: svg, ids: function () { return Object.keys(B); }, add: function (id, d) { B[id] = d; }, get: function (id) { return B[id]; }, defs: DEFS,   // get, defs: for the standing figures and rooms of the Journey (journey-art.js)
+   
     k: { pa: pa, S: S, L: L, E: E, g: g, blush: blush, eyes: eyes, star: star, hand: hand, pj: pj, sleeves: sleeves, mug: mug, steam: steam, z: z } };
 })();

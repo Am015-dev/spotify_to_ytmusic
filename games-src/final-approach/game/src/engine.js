@@ -12,6 +12,7 @@
 'use strict';
 const FA = g.FA = g.FA || {};
 const D = FA.DATA || (typeof require === 'function' ? require('./data.js') : null);
+if (!FA.BOXES && typeof require === 'function') require('./boxes.js');
 
 // ---------- rng ----------
 function rnd(G, n) { let t = (G.rng = (G.rng + 0x6D2B79F5) | 0); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * n); }
@@ -38,13 +39,20 @@ if (D) {
 for (let i = 0; i < 3; i++) defSlot('co' + i, { s: null, grp: 'conc', ix: i });
 defSlot('ke', { s: null, grp: 'kero', ix: 0 });
 defSlot('in0', { s: 0, grp: 'intern', ix: 0 }); defSlot('in1', { s: 1, grp: 'intern', ix: 1 });
+// the six alarm tokens (box x3): the system each one stops and the die that resets it. s = the seat whose die it is (null = either)
+const ALARMS = [{ sys: 'conc', s: null, v: 1 }, { sys: 'brakes', s: 1, v: 2 }, { sys: 'gear', s: 1, v: 3 }, { sys: 'flaps', s: 0, v: 4 }, { sys: 'radio0', s: 1, v: 5 }, { sys: 'radio1', s: 0, v: 6 }];
+ALARMS.forEach((a, i) => defSlot('al' + i, { s: a.s, grp: 'alarm', ix: i, vals: [a.v] }));
+const sysOf = k => { const S = SLOT[k]; return S.grp === 'ice' ? 'brakes' : S.grp === 'radio' ? (S.ix ? 'radio1' : 'radio0') : S.grp; };
+const dead = (G, k) => !!G.alarm && SLOT[k].grp !== 'alarm' && G.alarm.up.some(i => ALARMS[i].sys === sysOf(k));   // this space is stopped by an open alarm
 const ALLKEYS = Object.keys(SLOT);
+const alarmSet = mods => mods.belly ? [0, 3, 5] : [0, 1, 2, 3, 4, 5];   // stuck gear: only the two blue tokens and the coffee token
 function slotKeys(mods) {
-  const o = ['ax0', 'ax1', 'en0', 'en1', 'ra0', 'ra1', 'ra2', 'lg0', 'lg1', 'lg2', 'fl0', 'fl1', 'fl2', 'fl3'];
+  const o = ['ax0', 'ax1'].concat(mods.glide ? [] : ['en0', 'en1'], ['ra0', 'ra1', 'ra2'], mods.belly ? [] : ['lg0', 'lg1', 'lg2'], ['fl0', 'fl1', 'fl2', 'fl3']);
   if (mods.ice) for (let i = 0; i < 4; i++) o.push('it' + i, 'ib' + i); else o.push('br0', 'br1', 'br2');
   o.push('co0', 'co1', 'co2');
   if (mods.kero) o.push('ke');
   if (mods.intern) o.push('in0', 'in1');
+  if (mods.alarm) for (const i of alarmSet(mods)) o.push('al' + i);
   return o;
 }
 
@@ -64,7 +72,7 @@ function ladKeys(lad, mods) {
   return o;
 }
 // ---------- scenario helpers ----------
-const scen = id => D.scenarios.find(s => s.id === id) || (D.tutorials || []).find(s => s.id === id);
+const scen = id => D.scenarios.find(s => s.id === id) || (D.tutorials || []).find(s => s.id === id) || [].concat(...(FA.BOXES || []).map(b => b.scenarios)).find(s => s.id === id);
 const track = G => D.tracks[G.tk];
 const spinAt = G => G.spinAt || 3;   // the tilt that ends the flight; one stop of the journey is stricter (G.spinAt = 2)
 const altRow = G => D.alt[G.alt][G.round + G.row0];
@@ -77,7 +85,11 @@ const slowOk = (G, s, br = G.landBrake >= 0 ? G.landBrake : brakeVal(G)) => br >
 const brakeVal = G => G.autoBrake ? G.autoBrake : G.mods.ice ? [0].concat(D.iceBrakes)[G.pl.ice] : (G.pl.sw.br[2] ? 6 : G.pl.sw.br[1] ? 4 : G.pl.sw.br[0] ? 2 : 0);
 const windMod = G => G.mods.wind ? D.windMod[G.pl.wind] : 0;
 const planesOnTrack = G => { let n = 0; for (const x of G.planes) n += x; return n; };
-const unusedDice = (G, s) => { const o = []; for (let i = 0; i < 4; i++) if (!G.dice[s][i].u) o.push(i); return o; };
+const unusedDice = (G, s) => { const o = []; for (let i = 0; i < 4; i++) if (!G.dice[s][i].u && !G.dice[s][i].w) o.push(i); return o; };   // in hand; w = waits beside the screen (bad visibility)
+const weather = G => altRow(G)[3] || '';   // of this round: 't' turbulence, 'v' bad visibility, 'tv' both
+const supply = G => G.penguin ? 6 : D.planeSupply;
+// dice this seat can still place this round (engines out: 3 of the 4, the last one is set aside)
+const leftDice = (G, s) => { let n = 0; for (const d of G.dice[s]) if (!d.u) n++; return G.mods.glide && n ? n - 1 : n; };
 const hasModsTabs = G => track(G).sp.some(s => s[2]);
 function rrOnTrack(G) { let n = 0; const rows = D.alt[G.alt]; for (let r = G.round + G.row0 + 1; r < rows.length; r++) if (rows[r][2]) n++; return n; }
 const rrReserve = G => D.rerollTotal - G.rrHand - rrOnTrack(G);
@@ -92,12 +104,14 @@ function newGame(o) {
   const seed = (o.seed === undefined ? Date.now() : o.seed) | 0;
   const mods = { kero: sc.mods.includes('kero'), leak: sc.mods.includes('leak'), wind: sc.mods.includes('wind'), intern: sc.mods.includes('intern'), ice: sc.mods.includes('ice'), real: sc.mods.includes('real') };
   mods.fuel = mods.kero || mods.leak;
+  for (const m of ['head', 'glide', 'alarm', 'belly']) if (sc.mods.includes(m)) mods[m] = true;   // the add-on boxes (boxes.js)
+  if (mods.head) mods.wind = true;
   const tr = D.tracks[sc.trk];
   mods.tabs = tr.sp.some(s => s[2]); mods.traffic = tr.sp.some(s => s[1] > 0);
-  const G = { v: 1, seed, rng: seed, sid: sc.id, tk: sc.trk, alt: sc.alt, row0: lad ? 0 : Math.max(0, Math.min(D.rounds - 2, o.row0 | 0)), mods, abil: lad ? [] : cleanAbil(o.abil, sc), lad, open: !!lad, nd: lad ? LADND[lad] : 4, autoBrake: lad >= 2 && lad <= 4 ? 6 : 0, names: (o.names || ['Captain Marlow', 'First Officer Okoro']).slice(0, 2), ai: o.ai ? o.ai.slice(0, 2) : [null, null],
+  const G = { v: 1, seed, rng: seed, sid: sc.id, tk: sc.trk, alt: sc.alt, row0: lad ? 0 : Math.max(sc.start ? D.alt[sc.alt].findIndex(r => r[0] === sc.start) : 0, Math.min(D.rounds - 2, o.row0 | 0)), mods, abil: lad ? [] : cleanAbil(o.abil, sc), lad, open: !!lad, nd: lad ? LADND[lad] : 4, autoBrake: lad >= 2 && lad <= 4 ? 6 : 0, names: (o.names || ['Captain Marlow', 'First Officer Okoro']).slice(0, 2), ai: o.ai ? o.ai.slice(0, 2) : [null, null],
     round: 0, phase: 'brief', first: 0, turn: 0, ready: [false, false], say: [[], []],
-    pl: { axis: 0, aeroB: 4, aeroO: 8, pos: 1, kero: D.keroStart, wind: D.windStart, ice: 0, sw: { lg: [0, 0, 0], fl: [0, 0, 0, 0], br: [0, 0, 0] } },
-    planes: tr.sp.map(s => s[0]), coffee: 0, rrHand: 0, rrTaken: -1,
+    pl: { axis: 0, aeroB: 4, aeroO: 8, pos: 1, kero: D.keroStart, wind: mods.head ? 0 : D.windStart, ice: 0, sw: { lg: [0, 0, 0], fl: [0, 0, 0, 0], br: [0, 0, 0] } },
+    planes: tr.sp.map((s, i) => s[0] + (sc.add && sc.add.includes(i + 1) ? 1 : 0)), coffee: 0, rrHand: 0, rrTaken: -1,
     dice: [[], []], slots: {}, keys: lad ? ladKeys(lad, mods) : slotKeys(mods), pend: null, fl: { antic: false, sync: false, wt: false, keroUsed: false }, adaptUsed: [false, false],
     intern: [], internUsed: 0, speed: -1, landSpeed: -1, landBrake: -1, result: null, log: [], logN: 0, events: [], evN: 0, used: {}, nolog: false };
   // the staged tutorial flight (UI part 12): a short flight cut from the end of the real game, with some switches already set, a reroll token in hand,
@@ -112,6 +126,8 @@ function newGame(o) {
   if (lad === 5) G.pl.sw.br[0] = 1;
   if (lad === 6) G.coffee = 2;   // the check ride starts with two coffee tokens so the new idea can be tried at once   // chapter 5 starts with the brakes at 2: you bring them up to 4 and 6 for a faster landing
   for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) G.dice[s].push({ v: 1, u: true });
+  if (mods.alarm) G.alarm = { down: shuffle(G, alarmSet(mods)), up: [], out: [], seq: [] };
+  if (sc.penguin) G.penguin = true;
   if (mods.intern) G.intern = shuffle(G, [1, 2, 3, 4, 5, 6]);
   lg(G, 'Briefing for ' + D.airports[sc.ap].name + ': ' + sc.title + '.');
   startRound(G);
@@ -136,7 +152,7 @@ function startRound(G) {
   if (G.opens) G.keys = [].concat(...G.opens.slice(0, G.round + 1));
   G.first = row[1]; G.turn = G.first; G.phase = 'brief'; G.ready = [false, false]; G.say = [[], []]; G.slots = {}; G.pend = null; G.speed = -1;
   G.fl = { antic: false, sync: false, wt: false, keroUsed: false };
-  for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) G.dice[s][i].u = true;
+  for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) { G.dice[s][i].u = true; delete G.dice[s][i].w; }
   ev(G, { t: 'round', r: G.round + 1, ft: row[0], first: G.first, fin: isFinal(G) });
   lg(G, 'Round ' + (G.round + 1) + ' of ' + (D.rounds - G.row0) + ' at ' + row[0] + ' ft' + (isFinal(G) ? ' (final round: landing)' : '') + '.');
   if (row[2] && G.rrTaken < G.round) { G.rrHand++; G.rrTaken = G.round; ev(G, { t: 'rrget' }); lg(G, 'A reroll token comes aboard.'); }
@@ -146,15 +162,28 @@ function startRound(G) {
     for (let k = 0; k < sp[1]; k++) {
       const v = D.speedFaces[rnd(G, 6)], at = Math.min(G.pl.pos + v - 1, track(G).sp.length);
       let added = false;
-      if (planesOnTrack(G) < D.planeSupply) { G.planes[at - 1]++; added = true; }
+      if (planesOnTrack(G) < supply(G)) { G.planes[at - 1]++; added = true; }
       ev(G, { t: 'traffic', v, at, added }); lg(G, 'Traffic die: ' + v + (added ? ': a plane appears on space ' + at + '.' : ': no plane left to add.'));
       use(G, 'trafficRoll');
     }
   }
+  // alarm bell on my space: one face-down token opens (none left: nothing)
+  if (sp && sp[3] && sp[3].includes('a') && G.alarm && G.alarm.down.length) { const id = G.alarm.down.shift(); if (id >= 0) { G.alarm.up.push(id); G.alarm.seq.push(id); ev(G, { t: 'alarm', id }); lg(G, 'Alarm: ' + ALNAME[id] + ' stopped. ' + ALDIE(id) + ' resets it.'); use(G, 'alarm'); } }
+  // total trust: the last round ended on a crossed speaker, so nobody talks and the dice are rolled at once
+  if (G.round > 0 && sp && sp[3] && sp[3].includes('t')) { G.ready = [true, true]; ev(G, { t: 'trust' }); lg(G, 'Total trust: no talk before this round.'); use(G, 'trust'); rollDice(G); return; }
   if (G.lad) { G.ready = [true, true]; rollDice(G); }   // ladder chapters: no briefing, the dice are rolled at once
+}
+const ALNAME = ['coffee', 'the brakes', 'the landing gear', 'the flaps', "the pilot's radio", "the co-pilot's radio"], ALDIE = i => ALARMS[i].s === null ? 'A 1 of either colour' : (ALARMS[i].s ? 'An orange ' : 'A blue ') + ALARMS[i].v;
+// weather: what happens to the hand after one of my dice was placed or thrown away
+function weatherAfter(G, seat) {
+  const wx = weather(G); if (!wx || G.result || G.phase !== 'place') return; const h = G.dice[seat], w = h.find(d => d.w); let n = 0;
+  if (w) { delete w.w; w.v = d6(G); n = 1; if (wx.includes('t')) for (const d of h) if (!d.u && !d.w && d !== w) { d.v = d6(G); n++; } }
+  else if (wx === 't') for (const d of h) if (!d.u) { d.v = d6(G); n++; }
+  if (n) { ev(G, { t: 'weather', seat, n, k: wx }); use(G, 'weather'); }
 }
 function rollDice(G) {
   for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) { const d = G.dice[s][i]; d.v = d6(G); d.u = i >= (G.nd || 4); }
+  if (weather(G).includes('v')) for (let s = 0; s < 2; s++) for (const i of [2, 3]) { G.dice[s][i].w = true; G.dice[s][i].v = 1; }   // bad visibility: two dice wait
   // guided flights use made-up hands so each lesson has a die to teach with: G.script[round] = [[pilot x4], [co-pilot x4]]
   if (G.script && G.script[G.round]) for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) G.dice[s][i].v = G.script[G.round][s][i];
   G.phase = 'place'; G.turn = G.first; ladSweep(G);
@@ -170,9 +199,13 @@ function ladSweep(G) {
     lg(G, (s === 0 ? 'Pilot' : 'Co-pilot') + ' keeps the spare dice in the box.');
   }
 }
+// engines out: each seat rolls 4 dice and places 3; the last one is set aside by itself
+function glideSweep(G) {
+  for (let s = 0; s < 2; s++) { const un = unusedDice(G, s); if (un.length !== 1) continue; G.dice[s][un[0]].u = true; ev(G, { t: 'toss', seat: s, d: un[0], auto: true }); lg(G, (s === 0 ? 'Pilot' : 'Co-pilot') + ' has placed three dice; the fourth stays out.'); use(G, 'spare'); }
+}
 function nextTurn(G, from) {
   if (G.pend || G.result) return;
-  ladSweep(G);
+  ladSweep(G); if (G.mods.glide) glideSweep(G);
   const a = unusedDice(G, 0).length, b = unusedDice(G, 1).length;
   if (!a && !b) { endRound(G); return; }
   const other = 1 - from;
@@ -187,6 +220,7 @@ function landingChecks(G) {
   const c = { planes: planesOnTrack(G) === 0, gear: G.pl.sw.lg.every(x => x), flaps: G.pl.sw.fl.every(x => x), axis: G.pl.axis === 0, speed: G.landSpeed >= 0 && slowOk(G, G.landSpeed) };
   if (G.mods.intern) c.intern = G.intern.length === 0;
   if (G.mods.ice) c.ice = G.pl.ice === 4;
+  if (G.mods.glide) delete c.speed; if (G.mods.belly) delete c.gear;
   if (G.lad && LADCHK[G.lad]) for (const k of Object.keys(c)) if (!LADCHK[G.lad].includes(k)) delete c[k];
   return c;
 }
@@ -218,13 +252,14 @@ function endRound(G) {
   ev(G, { t: 'endround' });
   if (isFinal(G)) {
     const c = landingChecks(G), ok = Object.values(c).every(Boolean);
-    const br = brakeVal(G), why = ok ? 'landed' : !c.speed ? 'speed' : 'checks', msg = ok ? 'Landed! The passengers applaud.' : !c.speed ? (br < 2 ? 'No brakes were set: the plane cannot stop.' : 'Too fast: speed ' + G.landSpeed + ' is above the brakes (' + (G.landBrake >= 0 ? G.landBrake : br) + ').') : 'The landing failed.';
+    const br = brakeVal(G), why = ok ? 'landed' : c.speed === false ? 'speed' : 'checks', msg = ok ? 'Landed! The passengers applaud.' : c.speed === false ? (br < 2 ? 'No brakes were set: the plane cannot stop.' : 'Too fast: speed ' + G.landSpeed + ' is above the brakes (' + (G.landBrake >= 0 ? G.landBrake : br) + ').') : 'The landing failed.';
     G.result = { win: ok, why, msg, checks: c }; G.phase = 'over';
     ev(G, { t: ok ? 'win' : 'lose', why: G.result.why, msg: G.result.msg, checks: c }); lg(G, ok ? 'LANDED.' : 'LOST: the landing failed (' + Object.keys(c).filter(k => !c[k]).join(', ') + ').'); use(G, ok ? 'win' : why === 'speed' ? 'lose_speed' : 'lose_checks');
     return;
   }
+  if (G.mods.glide) { ev(G, { t: 'glide' }); lg(G, 'No engines: the plane glides one space.'); if (!advance(G, 1)) return; }
   G.round++;
-  if (isFinal(G) && G.pl.pos < track(G).sp.length && G.keys.includes('en0')) { lose(G, 'short', 'The plane reached the last altitude before reaching the airport.'); return; }
+  if (isFinal(G) && G.pl.pos < track(G).sp.length && (G.keys.includes('en0') || G.mods.glide)) { lose(G, 'short', 'The plane reached the last altitude before reaching the airport.'); return; }
   startRound(G);
 }
 
@@ -256,7 +291,7 @@ function afterAxis(G) {
   lg(G, 'Axis: ' + (diff === 0 ? 'level dice, no change' : 'tilts ' + Math.abs(diff) + ' toward the ' + (diff < 0 ? 'Pilot' : 'Co-pilot')) + ' (now ' + (G.pl.axis === 0 ? 'level' : Math.abs(G.pl.axis) + ' ' + (G.pl.axis < 0 ? 'left' : 'right')) + ').');
   if (diff !== 0) use(G, 'axisMove');
   G.used.maxTilt = Math.max(G.used.maxTilt || 0, Math.abs(G.pl.axis));
-  if (diff === 0 && G.abil.includes('control') && G.coffee < D.coffeeMax && coffeeReserve(G) > 0) { G.coffee++; ev(G, { t: 'coffee', n: G.coffee, why: 'control' }); lg(G, 'Steady Hands: equal axis dice earn a coffee.'); use(G, 'abil_control'); }
+  if (diff === 0 && G.abil.includes('control') && G.coffee < D.coffeeMax && coffeeReserve(G) > 0 && !dead(G, 'co0')) { G.coffee++; ev(G, { t: 'coffee', n: G.coffee, why: 'control' }); lg(G, 'Steady Hands: equal axis dice earn a coffee.'); use(G, 'abil_control'); }
   if (Math.abs(G.pl.axis) >= spinAt(G)) { lose(G, 'spin', spinAt(G) < 3 ? 'The Chief’s check: a tilt of ' + Math.abs(G.pl.axis) + ' ends the flight.' : 'The plane tilted too far and went into a spin.'); return false; }
   if (G.mods.wind) { const w0 = G.pl.wind; G.pl.wind = ((G.pl.wind + G.pl.axis) % 20 + 20) % 20; ev(G, { t: 'wind', from: w0, to: G.pl.wind, mod: windMod(G) }); lg(G, 'Wind dial turns to ' + (windMod(G) >= 0 ? '+' : '') + windMod(G) + '.'); }
   return true;
@@ -282,6 +317,8 @@ function afterEngines(G) {
 }
 function applyEffect(G, seat, key, v, val) {   // val = final die value, v = whether it came from a token (no change in effect)
   const S = SLOT[key], grp = S.grp;
+  if (grp === 'alarm') { G.alarm.up.splice(G.alarm.up.indexOf(S.ix), 1); G.alarm.out.push(S.ix); delete G.slots[key]; ev(G, { t: 'alarmoff', id: S.ix, seat }); lg(G, 'Alarm reset: ' + ALNAME[S.ix] + ' works again.'); use(G, 'alarmOff'); return true; }
+  if (dead(G, key)) { ev(G, { t: 'dead', to: key }); lg(G, 'Nothing happens: an alarm has stopped ' + niceSlot(key) + '.'); use(G, 'deadDie'); return true; }
   if (grp === 'axis') return afterAxis(G);
   if (grp === 'engines') return afterEngines(G);
   if (grp === 'radio') { removePlane(G, val); return true; }
@@ -314,13 +351,14 @@ function fits(G, seat, key, val, mode) {   // mode: 'die' (own colour), 'any' (c
     case 'ice': if (S.ix !== G.pl.ice) return false; break;
     case 'intern': if (mode === 'any' || mode === 'tok') return false; if (!G.intern.length) return false; if (val === (seat === 0 ? G.intern[0] : G.intern[G.intern.length - 1])) return false; break;
     case 'conc': if (mode === 'tok') return false; break;
+    case 'alarm': if (mode !== 'die' || !G.alarm.up.includes(S.ix)) return false; break;
   }
   return true;
 }
 function placeMoves(G, seat, out) {
   const h = G.dice[seat];
   for (let i = 0; i < 4; i++) {
-    const d = h[i]; if (d.u) continue;
+    const d = h[i]; if (d.u || d.w) continue;
     for (let c = -Math.min(G.coffee, d.v - 1); c <= Math.min(G.coffee, 6 - d.v); c++) {
       const val = d.v + c;
       for (const key of G.keys) if (fits(G, seat, key, val, 'die')) out.push({ t: 'place', d: i, to: key, c });
@@ -340,7 +378,7 @@ function validMoves(G, seat) {
   const out = [];
   if (!G || G.result || (seat !== 0 && seat !== 1)) return out;
   if (G.phase === 'brief') {
-    if (!G.ready[seat]) { out.push({ t: 'ready' }); if (!G.mute) for (const c of SAYS) if (!G.say[seat].includes(c) && G.say[seat].length < 3) out.push({ t: 'say', c }); }
+    if (!G.ready[seat]) { out.push({ t: 'ready' }); if (!G.mute) for (const c of SAYS) if (!(G.mods.glide && /^(adv|slow)/.test(c)) && !G.say[seat].includes(c) && G.say[seat].length < 3) out.push({ t: 'say', c }); }
     return out;
   }
   if (G.phase !== 'place') return out;
@@ -395,6 +433,7 @@ function performMove(G, m, seat, trust) {
       lg(G, (seat === 0 ? 'Pilot' : 'Co-pilot') + ' puts a ' + val + ' on ' + niceSlot(m.to) + (m.c ? ' (coffee ' + (m.c > 0 ? '+' : '') + m.c + ')' : '') + '.');
       use(G, 'place_' + SLOT[m.to].grp);
       applyEffect(G, seat, m.to, src, val);
+      if (m.d !== 'p') weatherAfter(G, seat);
       if (!G.result) afterPlace(G, seat);
       if (!G.result && !G.pend) nextTurn(G, G.turn);
       break;
@@ -403,12 +442,13 @@ function performMove(G, m, seat, trust) {
       if (m.d === 'p') { const p = G.pend; G.pend = null; if (p && p.h === 'intern') { if (p.d.seat === 0) G.intern.unshift(p.d.val); else G.intern.push(p.d.val); G.internUsed--; ev(G, { t: 'internback', seat, val: p.d.val }); lg(G, 'The trainee token ' + p.d.val + ' has nowhere to go and goes back to the row.'); use(G, 'internBack'); } }
       else G.dice[seat][m.d].u = true;
       ev(G, { t: 'toss', seat, d: m.d }); lg(G, (seat === 0 ? 'Pilot' : 'Co-pilot') + ' has no legal place and puts a die aside.'); use(G, 'toss');
+      if (m.d !== 'p') weatherAfter(G, seat);
       nextTurn(G, G.turn);
       break;
     }
     case 'rr': G.rrHand--; G.pend = { h: 'rr', d: { m: [0, 1].map(s => unusedDice(G, s).length ? null : [false, false, false, false]), by: seat } }; ev(G, { t: 'rruse', seat }); lg(G, (seat === 0 ? 'Pilot' : 'Co-pilot') + ' spends a reroll token: both crew may reroll.'); use(G, 'rerollUse'); break;
     case 'rrpick': {
-      const mask = m.m.map((b, i) => !!b && !G.dice[seat][i].u); G.pend.d.m[seat] = mask; ev(G, { t: 'rrdone', seat });
+      const mask = m.m.map((b, i) => !!b && !G.dice[seat][i].u && !G.dice[seat][i].w); G.pend.d.m[seat] = mask; ev(G, { t: 'rrdone', seat });
       if (G.pend.d.m[0] && G.pend.d.m[1]) {
         const n = [0, 0];
         for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) if (G.pend.d.m[s][i]) { G.dice[s][i].v = d6(G); n[s]++; if (G.rrScript && G.rrScript[s] && G.rrScript[s][i]) G.dice[s][i].v = G.rrScript[s][i]; }
@@ -424,13 +464,13 @@ function performMove(G, m, seat, trust) {
       ev(G, { t: 'wt', a, ai, b: seat, bi: m.d }); lg(G, 'Hand-Over: the two dice swap values.'); use(G, 'abil_together'); break;
     }
     case 'timeout': {
-      for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) G.dice[s][i].u = true;
+      for (let s = 0; s < 2; s++) for (let i = 0; i < 4; i++) { G.dice[s][i].u = true; delete G.dice[s][i].w; }
       G.pend = null; ev(G, { t: 'timeout' }); lg(G, 'The timer ran out: unplaced dice are ignored.'); use(G, 'timeout'); endRound(G); break;
     }
   }
   return { ok: true };
 }
-const niceSlot = k => ({ ax0: 'the axis (pilot)', ax1: 'the axis (co-pilot)', en0: 'the engines (pilot)', en1: 'the engines (co-pilot)', ra0: 'the radio', ra1: 'the radio', ra2: 'the radio', ke: 'the fuel space', in0: 'the trainee space', in1: 'the trainee space' }[k] || ({ gear: 'landing gear', flaps: 'the flaps', brakes: 'the brakes', conc: 'concentration', ice: 'the icy-runway brakes' }[SLOT[k].grp]));
+const niceSlot = k => ({ ax0: 'the axis (pilot)', ax1: 'the axis (co-pilot)', en0: 'the engines (pilot)', en1: 'the engines (co-pilot)', ra0: 'the radio', ra1: 'the radio', ra2: 'the radio', ke: 'the fuel space', in0: 'the trainee space', in1: 'the trainee space' }[k] || ({ gear: 'landing gear', flaps: 'the flaps', brakes: 'the brakes', conc: 'concentration', ice: 'the icy-runway brakes', alarm: 'an open alarm' }[SLOT[k].grp]));
 function same(a, b) {
   if (a.t !== b.t) return false;
   switch (a.t) {
@@ -447,6 +487,8 @@ function same(a, b) {
 function stripView(G, seat) {
   const V = clone(G); V.rng = 0; V.seed = 0; delete V.script; delete V.rrScript;
   if (!G.open) for (let s = 0; s < 2; s++) if (s !== seat) { for (const d of V.dice[s]) d.v = 0; }
+  for (const h of V.dice) for (const d of h) if (d.w) d.v = 0;
+  if (V.alarm) V.alarm.down = V.alarm.down.map(() => -1);   // face down for both
   if (V.pend && V.pend.h === 'rr') V.pend.d.m = V.pend.d.m.map((m, s) => s === seat ? m : (m ? [] : null));
   if (V.pend && V.pend.h === 'wt' && V.pend.d.a !== seat) V.pend.d.ai = -1;
   return V;
@@ -458,7 +500,7 @@ function checkInvariants(G) {
   for (let s = 0; s < 2; s++) { if (G.dice[s].length !== 4) e.push('dice count'); for (const d of G.dice[s]) if (!(d.v >= 0 && d.v <= 6)) e.push('die value ' + d.v); }
   for (const k of Object.keys(G.slots)) { const S = SLOT[k]; if (!S) { e.push('bad slot ' + k); continue; } if (!G.keys.includes(k)) e.push('slot not in play ' + k); const x = G.slots[k]; if (!(x.v >= 1 && x.v <= 6)) e.push('slot value ' + k + '=' + x.v); if (x.k === 'd') used[x.s]++; if (S.vals && !S.vals.includes(x.v)) e.push('slot value not allowed ' + k); }
   if (G.phase === 'place') for (let s = 0; s < 2; s++) { const un = unusedDice(G, s).length, placed = used[s]; if (un + placed > 4) e.push('dice accounting seat ' + s); }
-  const pt = planesOnTrack(G); if (pt > D.planeSupply) e.push('too many planes ' + pt); if (G.planes.some(x => x < 0)) e.push('negative planes');
+  const pt = planesOnTrack(G); if (pt > Math.max(supply(G), track(G).sp.reduce((a, x) => a + x[0], 0))) e.push('too many planes ' + pt); if (G.planes.some(x => x < 0)) e.push('negative planes');
   if (G.planes.length !== track(G).sp.length) e.push('plane array length');
   if (G.coffee < 0 || G.coffee > D.coffeeMax) e.push('coffee ' + G.coffee);
   if (rrReserve(G) < 0) e.push('reroll tokens negative reserve ' + rrReserve(G)); if (G.rrHand < 0) e.push('rr hand');
@@ -473,6 +515,8 @@ function checkInvariants(G) {
   if (G.round < 0 || G.round >= D.rounds - G.row0) e.push('round');
   if (G.phase === 'place' && !G.pend && !G.result && !(G.turn === 0 || G.turn === 1)) e.push('turn');
   if (G.phase === 'place' && !G.pend && !G.result && unusedDice(G, G.turn).length === 0 && (unusedDice(G, 0).length + unusedDice(G, 1).length) > 0) e.push('turn holder has no dice');
+  if (G.alarm && G.alarm.down.length + G.alarm.up.length + G.alarm.out.length !== alarmSet(G.mods).length) e.push('alarm tokens');
+  for (const h of G.dice) { const w = h.filter(d => d.w).length; if (w && (!weather(G).includes('v') || w > 2)) e.push('waiting dice'); if (w && G.phase === 'place' && !G.result && h.filter(d => !d.u && !d.w).length !== 2) e.push('hand in bad visibility'); }
   if (G.phase === 'over' && !G.result) e.push('over without result');
   if (G.result && G.phase !== 'over') e.push('result without over');
   if (G.pend && !['intern', 'sync', 'rr', 'wt'].includes(G.pend.h)) e.push('bad pending');
@@ -483,7 +527,7 @@ function checkInvariants(G) {
 function cloneLite(G) {
   const o = Object.assign({}, G);
   o.pl = { axis: G.pl.axis, aeroB: G.pl.aeroB, aeroO: G.pl.aeroO, pos: G.pl.pos, kero: G.pl.kero, wind: G.pl.wind, ice: G.pl.ice, sw: { lg: G.pl.sw.lg.slice(), fl: G.pl.sw.fl.slice(), br: G.pl.sw.br.slice() } };
-  o.planes = G.planes.slice(); o.dice = [G.dice[0].map(d => ({ v: d.v, u: d.u })), G.dice[1].map(d => ({ v: d.v, u: d.u }))];
+  o.planes = G.planes.slice(); o.dice = G.dice.map(h => h.map(d => d.w ? { v: d.v, u: d.u, w: true } : { v: d.v, u: d.u })); if (G.alarm) o.alarm = { down: G.alarm.down.slice(), up: G.alarm.up.slice(), out: G.alarm.out.slice(), seq: G.alarm.seq.slice() };
   const sl = {}; for (const k in G.slots) { const x = G.slots[k]; sl[k] = { s: x.s, v: x.v, k: x.k }; } o.slots = sl;
   o.fl = Object.assign({}, G.fl); o.adaptUsed = G.adaptUsed.slice(); o.ready = G.ready.slice(); o.intern = G.intern.slice(); o.say = [G.say[0].slice(), G.say[1].slice()];
   o.pend = G.pend ? JSON.parse(JSON.stringify(G.pend)) : null; o.result = null; o.log = []; o.events = []; o.used = {}; o.nolog = true; return o;
@@ -492,7 +536,7 @@ function toText(G, seat) {
   if (!G) return 'no game';
   const s = G.pl, tr = track(G), row = altRow(G);
   const L = ['FINAL APPROACH ' + G.sid + ' ' + D.airports[scen(G.sid).ap].name + ' | round ' + (G.round + 1) + '/' + (D.rounds - G.row0) + ' ' + row[0] + 'ft | phase ' + G.phase + (G.pend ? '/' + G.pend.h : '') + ' | turn ' + (G.phase === 'place' ? (G.turn === 0 ? 'pilot' : 'co-pilot') : '-')];
-  L.push('axis ' + s.axis + ' | speed markers blue ' + s.aeroB + ' orange ' + s.aeroO + ' | brakes ' + brakeVal(G) + (G.mods.ice ? ' (ice col ' + s.ice + '/4)' : '') + ' | gear ' + s.sw.lg.join('') + ' flaps ' + s.sw.fl.join('') + ' | coffee ' + G.coffee + ' reroll ' + G.rrHand + (G.mods.fuel ? ' | fuel ' + s.kero : '') + (G.mods.wind ? ' | wind ' + windMod(G) : '') + (G.mods.intern ? ' | trainee left ' + G.intern.join(',') : ''));
+  L.push('axis ' + s.axis + ' | speed markers blue ' + s.aeroB + ' orange ' + s.aeroO + ' | brakes ' + brakeVal(G) + (G.mods.ice ? ' (ice col ' + s.ice + '/4)' : '') + ' | gear ' + s.sw.lg.join('') + ' flaps ' + s.sw.fl.join('') + ' | coffee ' + G.coffee + ' reroll ' + G.rrHand + (G.mods.fuel ? ' | fuel ' + s.kero : '') + (G.mods.wind ? ' | wind ' + windMod(G) : '') + (G.mods.intern ? ' | trainee left ' + G.intern.join(',') : '') + (G.alarm ? ' | alarms open ' + (G.alarm.up.map(i => ALARMS[i].sys + ' (' + ALDIE(i) + ')').join(', ') || 'none') + ', face down ' + G.alarm.down.length : '') + (weather(G) ? ' | weather ' + weather(G) : ''));
   L.push('track (' + tr.sp.length + ' spaces, you are on ' + s.pos + '): ' + tr.sp.map((x, i) => (i + 1 === s.pos ? '>' : '') + (i + 1) + ':' + G.planes[i] + 'p' + (x[1] ? '/' + x[1] + 'T' : '') + (x[2] ? '/[' + x[2].join(',') + ']' : '')).join('  '));
   L.push('slots: ' + (Object.keys(G.slots).map(k => k + '=' + G.slots[k].v + (G.slots[k].s === 0 ? 'P' : 'C')).join(' ') || 'empty'));
   for (let q = 0; q < 2; q++) L.push((q === 0 ? 'pilot' : 'co-pilot') + ' dice: ' + G.dice[q].map(d => d.u ? '-' : (seat === q || seat === 'all' ? d.v : '?')).join(' ') + (G.ai[q] ? ' (computer ' + G.ai[q] + ')' : ''));
@@ -504,10 +548,10 @@ function toText(G, seat) {
 function checklist(G) {
   const size = track(G).sp.length, br = brakeVal(G), fin = isFinal(G), out = [], eng = G.keys.includes('en0');
   out.push({ k: 'axis', ok: G.pl.axis === 0, n: G.pl.axis });
-  if (eng) out.push({ k: 'air', ok: G.pl.pos >= size, n: size - G.pl.pos });
+  if (eng || G.mods.glide) out.push({ k: 'air', ok: G.pl.pos >= size, n: size - G.pl.pos });
   if (eng) { const lb = fin && G.landBrake >= 0 ? G.landBrake : br; out.push({ k: 'speed', ok: lb >= 2 && !(fin && G.landSpeed >= 0 && !slowOk(G, G.landSpeed)), n: lb }); }
   out.push({ k: 'planes', ok: planesOnTrack(G) === 0, n: planesOnTrack(G) });
-  out.push({ k: 'gear', ok: G.pl.sw.lg.every(x => x), n: G.pl.sw.lg.reduce((a, x) => a + x, 0) });
+  if (!G.mods.belly) out.push({ k: 'gear', ok: G.pl.sw.lg.every(x => x), n: G.pl.sw.lg.reduce((a, x) => a + x, 0) });
   out.push({ k: 'flaps', ok: G.pl.sw.fl.every(x => x), n: G.pl.sw.fl.reduce((a, x) => a + x, 0) });
   if (G.mods.intern) out.push({ k: 'intern', ok: G.intern.length === 0, n: 6 - G.intern.length });
   if (G.mods.ice) out.push({ k: 'ice', ok: G.pl.ice === 4, n: G.pl.ice });
@@ -515,7 +559,7 @@ function checklist(G) {
   return allow ? out.filter(x => allow.includes(x.k)) : out;
 }
 
-Object.assign(FA, { spinAt, groundHelp, slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
+Object.assign(FA, { ALARMS, dead, weather, supply, spinAt, groundHelp, slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, leftDice, rrReserve, landingChecks, niceSlot,
   _: { startRound, rollDice, endRound, lose, advance, applyEffect, afterAxis, afterEngines, nextTurn, removePlane, ALLKEYS } });
 if (typeof module === 'object' && module.exports) module.exports = FA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

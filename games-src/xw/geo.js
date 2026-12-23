@@ -8,19 +8,20 @@ const normA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;retur
 function baseSize(s){return s.base==='L'?GEO.large:GEO.small}
 // the four corners of a base, counter-clockwise, starting front-left
 function corners(p,B){const f=mul(fwd(p.h),B/2),l=mul(leftOf(p.h),B/2);return [add(add(p,f),l),sub(add(p,l),f),sub(sub(p,f),l),add(sub(p,l),f)]}
-// ---- templates: a maneuver is {s:speed, t:'S'|'B'|'T'|'K'|'R'(barrel roll), d:-1 left, 1 right, 0 straight}
-function tplLen(m){if(m.t==='S'||m.t==='K')return GEO.straight*m.s;const r=m.t==='B'?GEO.bankR[m.s]:GEO.turnR[m.s];return r*(m.t==='B'?GEO.bankA:GEO.turnA)}
+// ---- templates: a maneuver is {s:speed, t:'S'|'B'|'T'|'K'|'R'(barrel roll)|'L'(loop: a bank, then the ship is turned round; turn:1 = along the turn), d:-1 left, 1 right, 0 straight}
+const bankT=m=>m.t==='B'||m.t==='L'&&!m.turn;
+function tplLen(m){if(m.t==='S'||m.t==='K')return GEO.straight*m.s;const b=bankT(m),r=b?GEO.bankR[m.s]:GEO.turnR[m.s];return r*(b?GEO.bankA:GEO.turnA)}
 // point and heading along the template centreline at distance u from its start (the ship's front edge)
 function tplAt(p0,B,m,u){const F=add(p0,mul(fwd(p0.h),B/2));
   if(m.t==='S'||m.t==='K'){return {x:F.x+Math.cos(p0.h)*u,y:F.y+Math.sin(p0.h)*u,h:p0.h}}
-  const r=m.t==='B'?GEO.bankR[m.s]:GEO.turnR[m.s],side=m.d<0?1:-1;// left turns rotate counter-clockwise
+  const r=bankT(m)?GEO.bankR[m.s]:GEO.turnR[m.s],side=m.d<0?1:-1;// left turns rotate counter-clockwise
   const O=add(F,mul(leftOf(p0.h),r*side)),a=u/r*side,dx=F.x-O.x,dy=F.y-O.y,c=Math.cos(a),s=Math.sin(a);
   return {x:O.x+dx*c-dy*s,y:O.y+dx*s+dy*c,h:p0.h+a}}
 // pose of the ship when its REAR edge centre is at path distance q (q=0: start pose, q=B+L: final pose)
 function poseAt(p0,B,m,q){const L=tplLen(m);
   if(q<=B){const r=add(p0,mul(fwd(p0.h),q-B/2));return {x:r.x+Math.cos(p0.h)*B/2,y:r.y+Math.sin(p0.h)*B/2,h:p0.h}}
   const t=tplAt(p0,B,m,Math.min(L,q-B));return {x:t.x+Math.cos(t.h)*B/2,y:t.y+Math.sin(t.h)*B/2,h:t.h}}
-function finalPose(p0,B,m){const e=poseAt(p0,B,m,B+tplLen(m));if(m.t==='K')e.h+=Math.PI;e.h=normA(e.h);return e}
+function finalPose(p0,B,m){const e=poseAt(p0,B,m,B+tplLen(m));if(m.t==='K'||m.t==='L')e.h+=Math.PI;if(m.t==='H')e.h+=(m.d<0?1:-1)*Math.PI/2;/* half roll: a turn, then a quarter more the same way */e.h=normA(e.h);return e}
 // sampled template centreline (for obstacle checks and drawing)
 function tplPoints(p0,B,m,step){step=step||4;const L=tplLen(m),out=[];for(let u=0;u<=L+1e-6;u+=step)out.push(tplAt(p0,B,m,Math.min(u,L)));return out}
 // barrel roll: the speed-1 straight template against the side, stopping anywhere along it (every whole millimetre) [G5][4.5]. Small base: the template's short end touches the side (centre moves 40+40 mm)
@@ -43,6 +44,7 @@ function perimeter(P,step){const out=[];for(let i=0;i<P.length;i++){const a=P[i]
 function inArc(att,pt,arc,Ba){if(arc==='T')return true;Ba=Ba||40;const big=Ba>60,ins=big?3.95:2.95,half=(big?84.05:80.9)/2*Math.PI/180,t=Math.tan(half);
   const f=fwd(att.h),l=leftOf(att.h),d=sub(pt,att),x=dot(d,f),y=dot(d,l),h=Ba/2;
   const inF=x>=h-1e-6&&Math.abs(y)<=h-ins+(x-h)*t+1e-6;if(inF)return true;
+  if(arc==='H')return x>=-1e-6;// the whole front half: front arc plus both side arcs
   return arc==='A'&&(-x)>=h-1e-6&&Math.abs(y)<=h-ins+(-x-h)*t+1e-6}
 // closest distance from attacker base to the part of the defender base inside the arc; returns {d, p (on defender), q (on attacker)} or null
 function arcReach(att,Ba,def,Bd,arc){const PA=corners(att,Ba),pts=perimeter(corners(def,Bd),3).concat([V(def.x,def.y)]);let best=null;
