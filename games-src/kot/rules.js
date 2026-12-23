@@ -16,6 +16,7 @@ const rlEx={
     H('Form cards'),L('Every monster also gets a form card. Before buying it may pay 1 energy to drop to all fours or stand up again.'),L('On all fours you may reroll one die more each turn, but you cannot buy cards.')],
   gift:[L('Eleven more power cards are shuffled into the deck. No other rule changes.')],
   gift2:[L('One more power card is shuffled into the deck. It finds secret powers when you roll three or more claws.')],
+  gift3:[L('Seven more power cards are shuffled into the deck. No other rule changes.'),['table',[['Card','What it does']].concat(GIFTDECK3.map(k=>[CARDS[k].n,CARDS[k].x]))],L('With two monsters the Secret Fan card stays in the box (ours).')],
   m2:[L('Pangolash, Tidemaw and Gizmole join the monsters. With Secret powers each has its own eight cards.')],
   m3:[L('Wickerwraith and Nightnip join, and everybody throws their orange dice. The faces are the same.'),H('Gifts'),L('Some of their secret powers are gifts. When your claws wound a monster, you may put a gift in front of it. It works on whoever has it, never on its owner.'),L('Who has a gift may hand it on to a monster it wounds. When the owner is out, its gifts leave the game.')],
   m4:[L('Dreadmurk joins. With Secret powers the Cultists are in the game too, because its cards need them.'),H('Madness'),L('For each madness token you throw one of your dice first and set it aside. It cannot be rerolled this turn, but it counts.'),['row',rlDie('H'),'Lose a token','Outside the city a heart die can remove a token instead of healing. There are 16.']],
