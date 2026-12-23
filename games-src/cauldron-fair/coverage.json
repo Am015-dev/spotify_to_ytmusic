@@ -70,7 +70,7 @@
   {"rule": "Pots may be used on either side", "change": "only with the front side of the pots: the test tubes and the rack use the same second droplet", "kind": "exception", "state": "missing", "test": "", "source": "LIST"},
   {"rule": "End scoring: coins and rubies", "change": "side 1: add all numbers of your chips, white too, divide by the number of your glass, that many points more", "kind": "adds", "state": "missing", "test": "", "source": "LIST"},
   {"rule": "Shopping buys chips only", "change": "side 2: coins also buy points, at the price of your glass", "kind": "adds", "state": "missing", "test": "", "source": "LIST"}]},
-{"id": "x2", "name": "The Hedge Aunts", "year": 2019, "switch": "off by default",
+{"id": "x2", "name": "The Hedge Aunts", "year": 2019, "switch": "on by default",
  "items":[
   {"what": "Fifth player: pot, bag, flask, 2 droplets, score marker, rat stone, seal", "published": 1, "ours": 1, "state": "in", "source": "BOOK"},
   {"what": "White chips for the fifth bag: 5 x 1, 2 x 2, 1 x 3", "published": 8, "ours": 8, "state": "in", "source": "LIST"},
@@ -119,7 +119,7 @@
   {"rule": "Teal powers", "change": "first page: rat stone spaces plus 1, at most 4. Second page: number and power of the last coloured chip, or 1", "kind": "adds", "state": "in", "test": "x2-test.js: Moonbell 1 / Moonbell 2", "source": "BOOK"},
   {"rule": "Cards that upgrade a chip", "change": "never orange", "kind": "exception", "state": "in", "test": "x2-test.js: orange 6 is sold and moves 6; orange is never swapped", "source": "BOOK"},
   {"rule": "Test-tube side", "change": "\"your droplet\" in the new books means either droplet", "kind": "combination", "state": "in", "test": "x2-test.js: test tubes and aunts together", "source": "BOOK"}]},
-{"id": "x3", "name": "The Night Distillers", "year": 2020, "switch": "off by default",
+{"id": "x3", "name": "The Night Distillers", "year": 2020, "switch": "off: not finished yet",
  "items":[
   {"what": "Distilling boards, spaces 0 to 10", "published": 5, "ours": 5, "state": "in", "source": "BOOK, PHOTO"},
   {"what": "Essence markers", "published": 5, "ours": 5, "state": "in", "source": "BOOK"},

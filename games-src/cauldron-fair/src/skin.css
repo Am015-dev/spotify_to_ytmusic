@@ -478,3 +478,9 @@ body:has(#patsheet) .gxh-finger{display:none!important}
 .glist{margin:6px 0 0;padding-left:26px;font-size:16px}.glist .here{font-weight:800;color:#0f6a60}
 .chiprow{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;max-width:min(300px,64vw);padding:3px 8px;border:2px solid #fff6dc;border-radius:22px;background:#5b3a24;color:#fff6dc;font-size:16px}
 .chipmv{appearance:none;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+/* extras in the set-up: one line, two presets, one row per extra */
+.xtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:4px 0;flex:none}
+.xline{margin:0;font-weight:800;font-size:15px;line-height:1.25}
+.xrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0}
+.xtx{display:flex;flex-direction:column;min-width:0;text-align:left}.xnote{font-size:14px;font-weight:700}.xdesc{margin:0;font-size:14px;line-height:1.25}
+@media (max-height:450px){.ttl .logo{margin:0}.ttl .tag{display:none}.ttl .tbtns{gap:4px}.ttl .tbtn{min-height:44px;padding-top:4px;padding-bottom:4px}.ttl .tsegs,.ttl .tsec{margin:0}}

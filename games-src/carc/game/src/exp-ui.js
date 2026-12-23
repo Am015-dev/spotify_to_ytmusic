@@ -67,6 +67,28 @@ function xpSvg(n){
       '<path d="M10 26 H54 V20 H48 V14 H42 V20 H36 V14 H28 V20 H22 V14 H16 V20 H10 Z" fill="#cfcac2" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
       '<path d="M26 56 V44 Q32 38 38 44 V56" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M18 34 H22 M42 34 H46" stroke="#3a1a10" stroke-width="1.4"/>',
+    // the hills box (ex.hi): the shepherd with his crook, a sheep and the wolf (round tokens), a hill and a vineyard
+    shepherd:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
+      '<path d="M25 18 Q32 9 39 18 Z" fill="#6b4a2a" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
+      '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#d9b070" stroke-width="1.4" stroke-linecap="round"/>',
+    sheep:'<circle cx="32" cy="32" r="24" fill="#fbf4e2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<ellipse cx="32" cy="34" rx="12" ry="9" fill="#fff" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="24" cy="26" r="5" fill="#5a4334" stroke="#3a1a10" stroke-width="1.2"/>'+
+      '<circle cx="23" cy="25" r="1" fill="#fff"/>',
+    wolf:'<circle cx="32" cy="32" r="24" fill="#7d8590" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M16 20 L22 10 L28 20 Z M36 20 L42 10 L48 20 Z" fill="#5a6068" stroke="#3a1a10" stroke-width="1.4" stroke-linejoin="round"/>'+
+      '<ellipse cx="32" cy="36" rx="13" ry="10" fill="#9aa2ab" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="26" cy="30" r="2" fill="#ffd54a" stroke="#3a1a10" stroke-width=".8"/><circle cx="38" cy="30" r="2" fill="#ffd54a" stroke="#3a1a10" stroke-width=".8"/>'+
+      '<path d="M29 42 L32 45 L35 42" fill="none" stroke="#3a1a10" stroke-width="1.4"/>',
+    hill:'<path d="M6 54 Q18 22 32 22 Q46 22 58 54 Z" fill="#6f9c4a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M20 44 Q28 34 36 36" fill="none" stroke="#9cc476" stroke-width="2" stroke-linecap="round"/>',
+    vine:'<path d="M8 46 H56" stroke="#7a5233" stroke-width="2.6" stroke-linecap="round"/>'+
+      '<path d="M16 46 V36 M32 46 V36 M48 46 V36" stroke="#6a4427" stroke-width="2.4"/>'+
+      '<circle cx="16" cy="32" r="6" fill="#7f9c42" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="32" cy="32" r="6" fill="#8aa54c" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="48" cy="32" r="6" fill="#7f9c42" stroke="#3a1a10" stroke-width="1.4"/>',
     chain:'<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/>'+
       '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
       '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>'
@@ -91,6 +113,7 @@ function renderNeutrals(){
   if(!G)return;
   if(G.wyr)renderWyrm();
   renderTowers();
+  if(G.ex&&G.ex.hi)renderFlocks();   // the hills box: the sheep badge by each shepherd (the old badges go away when a flock is gone)
   if(G.keeps&&G.keeps.length)renderKeeps();
   else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
 }
@@ -163,7 +186,7 @@ function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,side
 
 // ---------- the abbey box: the abbey tile, the reeve, the cart and the granaries ----------
 // a figure's piece in its player's colour (the reeve's coat, the cart's cover, the granary roof)
-function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary'}[k])+'</span>'}
+function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary',shp:'shepherd'}[k])+'</span>'}
 function xpClearSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove()}
 function xpGlowBtn(m,s,wx,wy,html,label,aria,onClick){
   const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[s]);
@@ -267,6 +290,39 @@ function keepCam(){
   if(!G||!myTurn('keep'))return;
   const F=G.fd[G.cur.keepQ[0].r];
   tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
+
+// ---------- the hills box (switch ex.hi): the shepherd's flock ----------
+// the sheep his field has brought in so far (f.sh holds one token per sheep; the wolf is 0)
+function flockSum(p){if(!G||!G.figs)return 0;let n=0;for(const f of G.figs)if(f.k==='shp'&&f.p===p)n+=(f.sh||[]).reduce((a,t)=>a+t,0);return n}
+// the flock step: two big buttons, draw again or drive the flock home for its sum
+function flockAns(go){if(UI.moved||!myTurn('flock'))return;buzz(10);performMove({act:'flock',go},sideToAct());markSeen()}
+function flockHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('flock'))return;
+  const mk=(id,txt,go)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>flockAns(go));return b};
+  h.appendChild(mk('hflock','Draw again',1));h.appendChild(mk('hhome','Drive home: '+flockSum(sideToAct())+' points',0))}
+// the camera frames his field tile and the new tile
+function flockCam(){
+  if(!G||!myTurn('flock'))return;
+  const keys=new Set([G.cur.k]);const f=G.figs.find(q=>q.k==='shp'&&q.p===G.cur.p);
+  if(f)keys.add(G.sk[f.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the sum of his sheep on the map: a small round badge with a sheep and the number beside his shepherd
+function renderFlocks(){
+  const ov=$('#ov');if(!ov||!G||!G.figs)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.flock'))have[e._id]=e;
+  for(const f of G.figs){
+    if(f.k!=='shp')continue;
+    const n=flockSum(f.p),id=f.s+'|'+f.p+'|'+n;
+    let el=have[id];
+    if(!el){
+      el=document.createElement('div');el.className='npc flock';el.setAttribute('role','img');el.setAttribute('aria-label',`${P(f.p).nm}'s flock: ${n} sheep`);
+      el.style.setProperty('--c',PCOL[f.p]);el.innerHTML=xpSvg('sheep')+'<b>'+n+'</b>';el._id=id}
+    const [wx,wy]=spotWorld(G.sk[f.s],G.sl[f.s]);
+    xpPlace(el,wx,wy,{dx:26,dy:-20});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 // the keeps on the map: one stone keep across its two tiles, in the seat colour; paler once paid
 function renderKeeps(){
   const ov=$('#ov');if(!ov||!G||!G.keeps)return;
@@ -423,6 +479,7 @@ function xpAI(m,s,end){
     barn:`${who(s)} builds a granary.`,
     bridge:`${who(s)} lays a bridge.`,
     keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
+    flock:`${who(s)} ${m.go?'draws for the flock.':'drives the flock home.'}`,
     cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
     pick:`${who(s)} picks a tile and bids ${m.b}.`,
     bid:`${who(s)} bids ${m.b}.`,
@@ -479,7 +536,7 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
