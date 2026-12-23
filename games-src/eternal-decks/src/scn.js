@@ -1,6 +1,7 @@
 // Nine Sleepers scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE moment of Stage A directly. Each differs visibly from the plain board (MISTAKES #28).
 (function () {
   if (!window.GXS) return;
+  if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Grandstander');   // this game's own title face, inlined by build.py; the check still proves that it loads
   var ready = function () { return !!window.EDREADY && window.EDUI && EDUI.G; };
   var uid = 0, N = function (n, c, c2) { return { id: 'z' + (uid++), k: 'n', n: n, c: c2 ? [c, c2] : [c || 'red'] }; };
   function base(o) {

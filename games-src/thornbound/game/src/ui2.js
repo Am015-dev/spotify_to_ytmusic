@@ -121,6 +121,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
   if(V.sim)for(let r=0;r<3;r++){if(V.sim.briar[r])f.push('<g class="briar" data-a="rival" data-s="'+V.sim.s+'" pointer-events="all" transform="translate('+Math.round(500+REG[r].replace(/^The /,'').length*Math.max(38,fs)*.33+40)+' '+(LANE[r]+22)+')"><circle r="27" fill="#4e5f22" stroke="#fff3c4" stroke-width="4"/><path d="M-17 11C-7 -13 8 13 17 -11M-9 1L-14 -9M0 0L3 -13M8 2L12 13" fill="none" stroke="#f3eec4" stroke-width="5" stroke-linecap="round"/></g>');
     const mineS=id=>ownerOf(id)===V.sim.s,t=V.reg[r].down.some(mineS)&&!V.reg[r].up.some(mineS)?V.sim.tiers.down[r][0]:0;
     if(t)f.push('<g class="tier" transform="translate('+Math.round(seatX(V.sim.s))+' '+(cardY(r)+24)+')">'+Array.from({length:t},(_,i)=>'<circle cx="'+((i-(t-1)/2)*25)+'" r="11" fill="'+['','#c07a3a','#dfe3e6','#ffcf4a'][t]+'" stroke="#1f1408" stroke-width="4"/>').join('')+'</g>')}
+  xOverlay(f,m,V,fs,F);
   regionChips(f);
   // steady rings round what the rivals changed since my last move
   {const K=rivalMarks(),ring=(x,y,w,h,s,rx)=>{for(const [c,k] of [[fcol(s),9],['#fff3c4',16]])f.unshift('<rect class="tb-mark" pointer-events="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="none" stroke="'+c+'" stroke-width="'+k+'"/>')};

@@ -6,7 +6,7 @@ rd = lambda p: open(p, encoding='utf-8').read()
 SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': os.path.join(SH, 'shell.js'), 'gx-kit.js': os.path.join(SH, 'gx-kit.js'),
 'gx-viewport.js': os.path.join(SH, 'gx-viewport.js'), 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
         'icons.js': os.path.join(S, 'icons.js'), 'icons-boxes.js': os.path.join(S, 'icons-boxes.js'), 'data.js': os.path.join(S, 'data.js'), 'boxes.js': os.path.join(S, 'boxes.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'),
-        'journey-data.js': os.path.join(S, 'journey-data.js'), 'gx-story.js': os.path.join(SH, 'gx-story.js'), 'journey-art.js': os.path.join(S, 'journey-art.js'), 'journey.js': os.path.join(S, 'journey.js'), 'art.js': os.path.join(S, 'art.js'), 'ui.js': os.path.join(S, 'ui.js'),
+        'journey-data.js': os.path.join(S, 'journey-data.js'), 'gx-story.js': os.path.join(SH, 'gx-story.js'), 'journey-art.js': os.path.join(S, 'journey-art.js'), 'journey.js': os.path.join(S, 'journey.js'), 'art.js': os.path.join(S, 'art.js'), 'ui.js': os.path.join(S, 'ui.js'), 'first.js': os.path.join(S, 'first.js'),
         'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
         'dev.js': os.path.join(S, 'dev.js'), 'gx-devreport.js': os.path.join(SH, 'gx-devreport.js'),
         'gx-rules.js': os.path.join(SH, 'gx-rules.js'), 'boxes-rules.js': os.path.join(S, 'boxes-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}   # dev bug notes: inert unless ?dev=1
