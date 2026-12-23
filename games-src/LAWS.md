@@ -15,7 +15,7 @@ yes = measured and kept. Everything else says what breaks it.
 | hollowbough | laptop: 28 jumps over 700 px, median 762 px; phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | kaiten-kitchen | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | lantern-dive | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | 1 of 90 rows of the base box open, first: A failure nobody could have avoided is not counted: swap job |
-| meadowfold | laptop: 20 jumps over 700 px, median 525 px; phone: 4 jumps over 362 px, median 229 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
+| meadowfold | laptop: 5 jumps over 700 px, median 345 px; phone: 7 jumps over 362 px, median 244 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | nebula-aces | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "Combinations of expansions" half built: write offered true or false |
 | ochre-horizon | **yes** | **yes** | **yes** | **yes** |
 | onyx-atelier | laptop: 37 jumps over 700 px, median 867 px; phone: 34 jumps over 362 px, median 493 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
@@ -24,9 +24,9 @@ yes = measured and kept. Everything else says what breaks it.
 | redline-rally | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The rain box" half built: write offered true or false; box "The tunnel box" half built: write offered true or false |
 | sands-of-qamar | laptop: 18 jumps over 700 px, median 586 px; phone: 18 jumps over 362 px, median 222 px | not measured (10 pictures shown to a stranger) | touches without a choice: 33.5 % (under 25) | **yes** |
 | shipwreck-isle | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The Survey Ship" half built: write offered true or false |
-| short-fuse | laptop: 32 jumps over 700 px, median 787 px; phone: 30 jumps over 362 px, median 416 px | not measured (10 pictures shown to a stranger) | random taps win on Normal: 10 % (under 10); always the hint wins: 97.5 % (under 60) | box "Upright wires and end wires kit" half built: write offered true or false |
+| short-fuse | phone: 1 jumps over 362 px, median 168 px | not measured (10 pictures shown to a stranger) | random taps win on Normal: 10 % (under 10); always the hint wins: 97.5 % (under 60) | box "Upright wires and end wires kit" half built: write offered true or false |
 | stitchwise | **yes** | **yes** | touches without a choice: 27.5 % (under 25) | **yes** |
-| sunglaze | laptop: 31 jumps over 700 px, median 774 px; phone: 7 jumps over 362 px, median 195 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
+| sunglaze | laptop: 1 jumps over 700 px, median 330 px; phone: 5 jumps over 362 px, median 197 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | thornbound | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The first expansion: Strange Season" half built: write offered true or false |
 | tidewake | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | twin-thrones | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |

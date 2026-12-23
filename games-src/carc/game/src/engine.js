@@ -77,6 +77,8 @@ const SETN={
   go:'Gold',
   lb:'Little buildings',
   fl:'Gliders',
+  wr:'Wind roses',
+  mg:'Spellcasters',
   };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -88,8 +90,10 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
+  if(ex.wr)G.rose=null;   // the wind roses (switch ex.wr): the last full rose laid, {k:5,r,x,y}; see roseLaid
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
-  if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
+   if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
+   if(ex.mg)G.mag={m:null,w:null};   // the mage and the witch (switch mg): neutral figures, off the map at first; see mageAsk
   if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
    if(ex.hi)G.bag=SHEEP_BAG.slice();   // the hills box: the sheep bag (see drawSheep)
    // the circus box (switch ex.ci): the ring tile holds the tent; the bag gives each circus tile its value (see scoreCircus)
@@ -109,14 +113,17 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
    // the gold switch (ex.go): 16 bars; G.gold maps a tile key to its bars on the map, p.bars are the bars a seat holds (see goldShare)
    if(ex.go){G.gold={};G.goldLeft=16;for(const p of G.pl)p.bars=0}
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
+  // the wind roses (switch ex.wr) with no river: WR_CR starts the game in place of the normal start tile, which stays in the box
+  const wrStart=!!ex.wr&&!ex.river;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
-  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&start<0){start=t;continue}main.push(t)}}
+  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
     if(d.set==='river'&&ex.river){if(d.spring)spring=t;else if(d.lake)lake=t;else for(let c=0;c<d.c;c++)river.push(t)}});
   G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:1);
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
   else place(start,0,0,0);
+  if(ex.wr)G.rose=!ex.river&&TT[start].rose===5?{k:5,r:0,x:0,y:0}:null;   // WR_CR at the start is the first full rose (its own turn is 0)
   G.first=o.first!=null?o.first:o.draw?rnd(np):0;   // a normal game draws who starts; lessons, story and tests start with seat 1
   G.cur={p:G.first};lg(`A new game for ${np} players${exList()}.`,'big');if(o.draw)lg(`${P(G.first).nm} is drawn to start.`,'big');nextPlayer(true);if(typeof refresh==='function')refresh()}
 function exList(){const l=Object.keys(G.ex).filter(k=>G.ex[k]).map(k=>SETN[k]);return l.length?' with '+l.join(', '):''}
@@ -207,6 +214,7 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   const bk=m.b?m.b[0]:null,onNb=bk!==null&&bk!==key(m.x,m.y);
   if(onNb)doBridge({k:bk,a:m.b[1]});
   place(t,m.r,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';
+  if(G.ex.wr)roseLaid(t,m.r,m.x,m.y,c.p);
   if(m.b&&!onNb)doBridge({k:bk,a:m.b[1]});
   if(G.wyr&&TT[t].vol){G.wyr.at=c.k;if(G.wyr.aside.length){G.stack=shuffle(G.stack.concat(G.wyr.aside));G.wyr.aside=[]}lg('The wyrm wakes on the fire hill.','big');fx('wyrm',c.k)}
   if(wasRv){if(TT[t].V[0].length===1)G.rv=null;else G.rv={x:m.x,y:m.y,d:wasRv.nd,lt:wasRv.lt||G.rv.lt}}
@@ -219,6 +227,14 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   // the circus box: a circus tile laid after the first one is scored at the end of the turn (see endTurn); the first one puts the tent down
   if(G.cir&&TT[t].cir){if(G.cir.at==null&&!G.cir.out.length)moveTent(c.k);else if(G.cir.at!=null)c.circ=c.k}   // the first one: the tent; a later one: scored at the end of the turn (endTurn)
   preFig()}
+// the wind roses (switch ex.wr): a full rose (flag 5) laid becomes G.rose with its own turn r. A quarter tile (flag 0 NW, 1 NE, 2 SE, 3 SW)
+// laid in its own quarter pays its placer 3 at once. The offset from the rose is turned back by the rose's r quarter turns; the row and column count for both quarters.
+const inQuarter=(k,dx,dy)=>k===0?dx<=0&&dy<=0:k===1?dx>=0&&dy<=0:k===2?dx>=0&&dy>=0:dx<=0&&dy>=0;
+function roseLaid(t,r,x,y,p){if(TT[t].rose===5){G.rose={k:5,r,x,y};return}
+  const R=G.rose;if(!R||TT[t].rose==null||TT[t].rose>3)return;
+  let dx=x-R.x,dy=y-R.y;for(let i=0;i<R.r;i++){const z=dx;dx=dy;dy=-z}   // one quarter turn back per step
+  if(!inQuarter(TT[t].rose,dx,dy))return;
+  const o=P(p);o.score+=3;o.sc.extra+=3;lg(`${o.nm} lays “${TT[t].n}” in its own quarter of the wind rose: 3 points.`,'good');fx('score',{r:-1,pts:3,win:[p],by:p,fs:[],extra:'rose',k:key(x,y)})}
 // the questions before the figure step, asked one after the other (flags c.goldDone; the mage and robber switches do not exist here).
 // With no switch on it is the figure step alone: G.step='fig', or finishTurn when no figure can be placed.
 function preFig(){const c=G.cur;
@@ -227,6 +243,7 @@ function preFig(){const c=G.cur;
     if(G.goldLeft>0)goldPut(c.k);
     if(G.goldLeft>0&&goldCands(c.k).length){G.step='gold';return}}
   if(G.ex.go)c.goldDone=2;
+  if(mageAsk())return;
   G.step='fig';if(!figMoves(c.p).some(x=>x.act!=='skip')){finishTurn()}}
 // the gold step (switch go): the bars sit on tiles; G.gold[key]=bars there, G.goldLeft=bars still in the supply
 function goldCands(k){return ciNine(k).filter(q=>q!==k&&G.tiles[q])}
@@ -243,6 +260,32 @@ function goldShare(c){const L=c.gl||[];c.gl=null;if(!L.length)return;
       lg(`${P(s).nm} takes a bar from the finished feature.`,'good')}}}
 // the final scoring of the bars: 1-3 bars pay 1 each, 4-6 pay 2 each, 7-9 pay 3 each, 10 and more pay 4 each
 function goldPts(b){const r=b>=10?4:b>=7?3:b>=4?2:1;return b*r}
+// ---------- the mage and the witch (switch mg) ----------
+// two neutral figures, not in G.figs and not any seat's: G.mag.m / G.mag.w hold their global segment (null: off the map).
+// Only unfinished roads and towns take them. The mage pays 1 per tile of a road or town, the witch half the tiles (rounded up).
+const MAGN={m:'mage',w:'witch'};
+const magRoot=w=>{const s=G.mag&&G.mag[w];return s==null?null:find(s)};
+const magOn=r=>['m','w'].filter(w=>magRoot(w)===r);
+const magJoined=()=>!!G.mag&&G.mag.m!=null&&G.mag.w!=null&&magRoot('m')===magRoot('w');
+// the places of one figure: the smallest global segment of each unfinished road or town root; not the root it stands on, not the root of the other one
+function magCands(w){const own=magRoot(w),other=magRoot(w==='m'?'w':'m'),o=[],seen=new Set();
+  for(let g=0;g<G.par.length;g++){const r=find(g);if(seen.has(r))continue;seen.add(r);const F=G.fd[r];if(!F||F.done||(F.ty!=='C'&&F.ty!=='R'))continue;if(r===own||r===other)continue;o.push({act:'mage',w,s:g})}
+  return o}
+// the step's moves: a put or move of either figure; with none of those, a figure on the map goes off it; no figure on the map: no step
+function mageMoves(){const o=[...magCands('m'),...magCands('w')];if(o.length)return o;
+  return ['m','w'].filter(w=>G.mag[w]!=null).map(w=>({act:'mage',w,s:-1}))}
+// asked once a turn, after the gold step and before the figure step: the tile is a mage tile, or it joins the mage and the witch (see preFig, doAbbey)
+function mageAsk(){const c=G.cur;if(!G.mag||c.mageDone!=null)return false;c.mageDone=1;
+  if(!(TT[G.tiles[c.k].t].mag||magJoined()))return false;
+  if(!mageMoves().length)return false;G.step='mage';lg(`${P(c.p).nm} must put or move the mage or the witch.`,'big');return true}
+function doMage(m){const c=G.cur,p=P(c.p),was=G.mag[m.w]!=null,old=was?magRoot(m.w):null;
+  if(m.s<0){G.mag[m.w]=null;lg(`${p.nm} takes the ${MAGN[m.w]} off the map.`,'bad');fx('home',old)}
+  else{G.mag[m.w]=m.s;lg(`${p.nm} ${was?'moves':'puts'} the ${MAGN[m.w]} on the ${FEAT[G.fd[find(m.s)].ty]}.`,'good');fx('fig',G.sk[m.s])}
+  G.step='fig';if(!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
+// the points of a road or town with the mage (1 more per tile) or the witch (half of its points, rounded up); an unfinished tavern road or basilica town pays 0, so 1 per tile with the mage and 0 with the witch
+function magPts(pts,F,on){for(const w of on)pts=w==='m'?pts+F.tiles.length:Math.ceil(pts/2);return pts}
+// the figures on the road or town r leave the map (after they have been paid, or with no winner)
+function magLeave(r){for(const w of magOn(r))G.mag[w]=null}
 function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;if(G.ex.ph&&c.ph){phMoves(pi,T,o);return o}const nf=G.rules&&G.rules.nofield;
   const ab=abbotOut(pi);if(ab!=null)o.push({act:'abb'});
   if(!TT[T.t].vol)segsOf(T.t).forEach((s,i)=>{const root=find(T.s0+i),fs=figsIn(root);
@@ -524,6 +567,7 @@ function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
   const rest=fs.filter(f=>f!==pick);
   for(const f of rest)if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;
   sendHome(rest);
+  magLeave(r);   // a covered town is not scored: the mage and the witch on it leave the map
   takeGoods(F,c.p);
   // the six squares: the two tiles and, for each, the two squares at right angles to the line between them
   const ks=F.tiles.slice();const [ax,ay]=unkey(ks[0]),[bx,by]=unkey(ks[1]);
@@ -764,6 +808,8 @@ function complete(r){// a hamlet whose winner still has a keep may cover it inst
       G.fd[r].done=1;(c.keepQ=c.keepQ||[]).push({r,win:T});return}}
   completeNow(r)}
 function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs);let pts=featPoints(F,true);const c=G.cur;
+  // the mage and the witch on a finished road or town: they pay after the taverns and basilicas, then leave the map (see magPts)
+  if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length){const on=magOn(r);if(win.length)pts=magPts(pts,F,on);lg(`The ${on.map(w=>MAGN[w]).join(' and ')} leaves the ${FEAT[F.ty]}.`);magLeave(r)}
   // little buildings: the buildings on the feature's tiles add to a feature that pays (see houseKeys)
   if(G.ex.lb&&pts>0&&win.length)pts+=houseSum(houseKeys(F));
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
@@ -821,7 +867,7 @@ function finalScores(){// returns {per player breakdown} without changing G
   for(const r in G.fd){if(G.fd[r].done)continue;for(const f of figsIn(+r)){if(f.k!=='shw')continue;const pts=showPts(G.sk[f.s]);if(!pts)continue;add[f.p].extra+=pts;det.push({ty:'H',r:-1,pts,win:[f.p],k:'shw'})}}
   for(const r in G.fd){const F=G.fd[r];const root=+r;if(F.done)continue;const fs=figsIn(root);if(!fs.length)continue;const win=majority(fs);if(!win.length)continue;
          if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={},hb=G.ex.lb?houseSum(F.tiles):0;for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q+hb;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
-    let pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
+    let pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(root).length)pts=magPts(pts,F,magOn(root));if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
   if(G.ex.tb)for(const g of GOODS){const top=Math.max(...G.pl.map(p=>p.goods[g]));if(top>0)for(const p of G.pl)if(p.goods[g]===top)add[p.i].goods+=10}
   // every granary scores 4 per finished town of its field for its owner (all granaries of one field each score)
   for(const g of G.figs){if(g.k!=='brn')continue;const r=find(g.s),F=G.fd[r];const {n,q}=fieldCount(F);if(!n)continue;const pts=4*n+q;add[g.p].field+=pts;det.push({ty:'B',r,n,pts,win:[g.p]})}
@@ -842,6 +888,7 @@ function holes(){return Object.keys(G.frontier).map(unkey).filter(([x,y])=>[0,1,
 function doAbbey(m){const c=G.cur,p=P(c.p);p.abbey=0;G.total++;if(!G.abq)G.turn++;
   c.t=ABX;place(ABX,0,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';
   lg(`${p.nm} lays an abbey into the gap.`,'good');fx('place',c.k);
+  if(mageAsk())return;
   if(!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
 // the last round: the seats with an abbey, in turn order from the seat that found no tile, may lay it into a hole or pass
 function abAdvance(){const q=G.abq.length?G.abq.shift():null;
@@ -898,6 +945,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='pre'){const h=holes().map(([x,y])=>({act:'abbey',x,y}));return G.abq?h.concat([{act:'pass'}]):[{act:'draw'}].concat(h)}
   if(G.step==='fig')return figMoves(s);
   if(G.step==='gold')return goldCands(G.cur.k).map(k=>({act:'gold',k}));
+  if(G.step==='mage')return mageMoves();
   if(G.step==='cap')return capMoves(G.cur.cap).concat([{act:'nocap'}]);
   if(G.step==='wyrm')return wyrmDirs().map(d=>({act:'wyrm',d}));
   if(G.step==='cart')return G.cur.carts[0].to.map(s=>({act:'cart',s})).concat([{act:'cart',s:-1}]);
@@ -919,6 +967,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'place':doPlace(m);break;
     case 'fig':doFig(m);break;
     case 'gold':doGold(m);break;
+    case 'mage':doMage(m);break;
     case 'abb':doAbbot();break;
     case 'skip':finishTurn();break;
     case 'wyrm':doWyrm(m);break;
@@ -995,6 +1044,11 @@ function checkInvariants(){const v=[];if(!G)return v;
     if(!G.tiles[k]||!TT[G.tiles[k].t].acr)v.push('acrobats off an acrobat tile '+k);else if(TT[G.tiles[k].t].br||G.tiles[k].t===ABX)v.push('acrobats on a bridged tile '+k)}
   if(G.spr&&G.spr.id&&G.spr.id.startsWith('acro:')){if(!acrOn(G.spr.k).includes(+G.spr.id.split(':')[2]))v.push('sprite names no acrobat on its tile')}
   else if(G.spr&&G.spr.id&&!G.figs.some(f=>f.s+f.k+f.p===G.spr.id&&G.sk[f.s]===G.spr.k))v.push('sprite names no figure on its tile');
+  // the wind roses: the last full rose is on the board
+  if(G.ex.wr&&G.rose&&!G.tiles[key(G.rose.x,G.rose.y)])v.push('rose off the board');
+  // the mage and the witch (switch mg): each on an unfinished road or town, or off the map; both on one root only while the step is asked
+  if(G.mag){for(const w of ['m','w']){const r=magRoot(w);if(r==null)continue;const F=G.fd[r];if(!F||(F.ty!=='C'&&F.ty!=='R'))v.push(MAGN[w]+' off a road or town');else if(F.done&&!OPENSTEP.includes(G.step)&&G.step!=='keep')v.push(MAGN[w]+' on a finished '+F.ty)}
+    if(magJoined()&&!OPENSTEP.includes(G.step))v.push('mage and witch on one root')}
   if(!G.over&&sideToAct()<0)v.push('stuck');if(!G.over&&!validMoves().length)v.push('no legal move in '+G.step);return v}
 // rebuild the whole feature graph from the placed tiles and compare (slow; used by the tests)
 function rebuildCheck(){const save=G;const v=[];const H=JSON.parse(JSON.stringify(G));G=Object.assign({},H,{tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},stats:{placed:0,scored:{}}});

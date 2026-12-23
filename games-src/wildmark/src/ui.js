@@ -712,7 +712,7 @@ function showTitle() {
   st.hidden = false; st.classList.toggle('front', UI.sv !== 'setup'); document.documentElement.classList.add('wm-title');
   if (UI.sv === 'setup') {
     var seg = function (id, list, cur) { return '<div class="seg" data-k="' + id + '">' + list.map(function (o) { return '<button type="button" class="sg' + (o[0] === cur ? ' on' : '') + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
-    st.innerHTML = '<div class="tbox"><h1 class="logo">Wildmark</h1>' + xTop(c) +
+    st.innerHTML = '<div class="tbox"><h1 class="logo">Wildmark</h1>' + xTop(c) + (c.cards === 'scen' ? '' : xSwitches(c)) +
       '<div class="lbl">Scoring cards</div>' + seg('cards', [['mix', 'Drawn'], ['a', 'First game'], ['f', 'Family'], ['i', 'Middle'], ['scen', 'Scenario']], c.cards).replace('class="seg"', 'class="seg five"') + scenPick(c) + xSetup(c) +
       '<div class="lbl">Rival rangers</div>' + seg('opp', seats.map(function (n) { return [n - 1, n > 1 ? '' + (n - 1) : 'Solo']; }), c.opp) +
       '<div class="lbl">Rival skill</div>' + seg('ai', [['gentle', 'Gentle'], ['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) +

@@ -1,0 +1,16 @@
+{
+ "box": "x24",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x24-whisper",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A needle slim fighter between two long swept blade wings that almost meet in front. Black and dark grey hull, white edges, red lamps."
+  ],
+  [
+   "exp-x24-fortress",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A long slow heavy bomber with a tall slab of bomb racks hanging below the cabin and small gun turrets. Cream hull, orange trim."
+  ]
+ ]
+}
