@@ -64,9 +64,9 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | cauldron-fair | The base game | 28 of 30 | 28 of 29 | 0 | 2 | 0 | 1 | incomplete |
-| cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| cauldron-fair | The Exchange Rack | 2 of 3 | 3 of 4 | 0 | 0 | 0 | 2 | incomplete |
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
-| cauldron-fair | The Night Distillers | 8 of 10 | 17 of 18 | 1 | 1 | 0 | 1 | incomplete |
+| cauldron-fair | The Night Distillers | 8 of 10 | 18 of 18 | 0 | 1 | 0 | 1 | incomplete |
 | emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
@@ -251,10 +251,10 @@ Things and rules: how many are in with the published number and function. A box 
 | wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | The base game | 14 of 15 | 46 of 47 | 0 | 2 | 0 | 0 | incomplete |
-| wildmark | Rare Visitors (small card pack) | 1 of 3 | 3 of 4 | 1 | 0 | 0 | 2 | incomplete |
-| wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| wildmark | Waymarks (the big box) | 9 of 11 | 30 of 31 | 3 | 0 | 0 | 0 | incomplete |
-| wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 3 | 0 | 0 | 0 | incomplete |
+| wildmark | Rare Visitors (small card pack) | 1 of 3 | 5 of 5 | 0 | 0 | 0 | 2 | incomplete |
+| wildmark | Two Strangers (two cards) | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
+| wildmark | Waymarks (the big box) | 9 of 11 | 31 of 31 | 0 | 0 | 0 | 2 | incomplete |
+| wildmark | Far Waymarks (small card pack) | 2 of 4 | 1 of 1 | 0 | 0 | 0 | 2 | incomplete |
 | nebula-aces | The base game | 12 of 14 | 45 of 46 | 0 | 1 | 0 | 2 | incomplete |
 | nebula-aces | Wave 1 | 11 of 13 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 2 | 14 of 16 | 7 of 7 | 0 | 1 | 0 | 1 | incomplete |

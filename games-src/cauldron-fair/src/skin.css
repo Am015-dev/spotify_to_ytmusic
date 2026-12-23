@@ -433,6 +433,8 @@ html:not(.px) #bd.rivalpot #cpot{filter:hue-rotate(170deg)}
 .tb b{font-size:16px;font-weight:900}.tb.pt{background:#7a4a1a}.tb svg,.tb img{width:22px;height:22px;flex:none}
 .tb.past{opacity:.4}.tb.here{background:#dff3ff;border-color:#fff;outline:2px solid #ffd75a}.tb.lit{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a}
 .dec .tubes,#qbox .tubes{margin:4px auto 8px}
+/* the Exchange Rack: the same wood, clay labels with the number that divides */
+.rack .tb{position:relative;background:#e9ddc3;color:#3a2616;border-color:#fff6dc}.rack .tb.here{background:#fff;outline:3px solid #2f7fb8}.rack .tb.here svg{position:absolute;top:0;right:0;width:14px;height:14px}
 html:not(.ph) .tb{height:44px}html:not(.ph) .tb b{font-size:20px}html:not(.ph) .tb svg,html:not(.ph) .tb img{width:28px;height:28px}
 /* publish round, 22 Dec: the name on the laptop title is a title; the whole lesson list shows; round ring on the story map; no orange corners behind painted buttons */
 @media (min-width:1024px){html:not(.ph) #start .logo,html:not(.ph) #start .logo>span:last-child{font-size:4.2rem}html:not(.ph) #start .logo .ic{width:76px;height:76px}html:not(.ph) #start .tag{font-size:1.5rem}}

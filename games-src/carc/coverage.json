@@ -570,7 +570,7 @@
    "id": "x1",
    "name": "River (first set)",
    "year": 2001,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "River tiles",
@@ -677,7 +677,7 @@
    "id": "x2",
    "name": "Taverns and basilicas",
    "year": 2002,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -815,7 +815,7 @@
    "id": "x3",
    "name": "Merchants and masons",
    "year": 2003,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -987,7 +987,7 @@
    "id": "x4",
    "name": "Crown and outlaw",
    "year": 2003,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -1194,7 +1194,7 @@
    "id": "x6",
    "name": "Besieged towns (magazine set)",
    "year": 2004,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -1243,7 +1243,7 @@
    "id": "x7",
    "name": "The wyrm and the lady",
    "year": 2005,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -1499,7 +1499,7 @@
    "id": "x9",
    "name": "Watch keeps and hostages",
    "year": 2006,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles with a tower base",
@@ -1615,7 +1615,7 @@
    "id": "x11",
    "name": "Abbeys and reeves",
    "year": 2007,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -1762,7 +1762,7 @@
    "id": "x12",
    "name": "Shrines and heretics",
    "year": 2008,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Shrine tiles",
@@ -2130,7 +2130,7 @@
    "id": "x17",
    "name": "Spans, keeps and market auctions",
    "year": 2010,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -2279,7 +2279,7 @@
    "id": "x18",
    "name": "Field signs (first set)",
    "year": 2010,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -2417,7 +2417,7 @@
    "id": "x21",
    "name": "Jubilee festival",
    "year": 2011,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -2451,7 +2451,7 @@
    "id": "x22",
    "name": "The shadow helper",
    "year": 2011,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Shadow figures, 6 colours",
@@ -2484,7 +2484,7 @@
    "id": "x23",
    "name": "The schoolhouse",
    "year": 2011,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "School tiles (one block by the start tile)",
@@ -2540,7 +2540,7 @@
    "id": "x24",
    "name": "Gliders",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -2580,7 +2580,7 @@
    "id": "x25",
    "name": "Royal messengers",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Message tiles",
@@ -2709,7 +2709,7 @@
    "id": "x26",
    "name": "River crossings by ferry",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Lake tiles",
@@ -2773,7 +2773,7 @@
    "id": "x27",
    "name": "Buried silver-and-gold",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Gold tiles",
@@ -2836,7 +2836,7 @@
    "id": "x28",
    "name": "The two spellcasters",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Marked tiles",
@@ -2899,7 +2899,7 @@
    "id": "x29",
    "name": "Toll thieves",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Bag tiles",
@@ -2963,7 +2963,7 @@
    "id": "x30",
    "name": "Field signs (second set)",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -3004,7 +3004,7 @@
    "id": "x31",
    "name": "Compass roses",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Compass tiles",
@@ -3068,7 +3068,7 @@
    "id": "x32",
    "name": "Little buildings (magazine set)",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Building tokens (6 houses, 6 towers, 6 sheds)",
@@ -3109,7 +3109,7 @@
    "id": "x33",
    "name": "Camped armies",
    "year": 2013,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -3158,7 +3158,7 @@
    "id": "x34",
    "name": "Hills, flocks and vineyards",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -3581,7 +3581,7 @@
    "id": "x41",
    "name": "The big tent",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",

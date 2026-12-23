@@ -109,3 +109,5 @@ html:not(.ph) #modal .dlg.start{padding-top:20px;padding-bottom:14px}html:not(.p
 .die.lock{border-style:dashed;border-color:#6a3fb0;background:#efe4ff}
 html.dice-orange .die:not([class*="sp-"]):not(.lock){background:#ffb45e}html.dice-orange .die.kept:not([class*="sp-"]):not(.lock){background:#ffd23f}
 .pn-card .pb{margin:.4rem .4rem 0 0}
+.xts p.xsum{font-weight:600;font-size:14px;line-height:1.25;text-align:center}.xbtns{grid-column:1/-1;display:flex;gap:8px}.xbtns .btn{flex:1 1 0;min-height:44px;margin:0}
+html:not(.ph) .xts p.xsum{font-size:16px}

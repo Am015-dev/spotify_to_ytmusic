@@ -42,7 +42,7 @@
     var G = { v: 1, seed: seed, rs: seed | 0, np: np, solo: np === 1, turns: X.quick ? 15 : o.turns || 20, cur: 0, phase: 'pick', stage: 'pick', round: 1, log: [], logN: 0,
       bag: {}, seats: [], market: { tiles: [], toks: [] }, hold: null, used3: false, acornPool: big ? 40 : 25, over: false, winner: -1, res: null,
       opts: { no3: !!o.no3, noAcornHuman: !!o.noAcornHuman }, cards: o.scen ? W.scenCards(o.scen) : o.cards === 'mix' ? W.drawCards(rnd.bind(null, { rs: seed ^ 0x5BD1E995 }), X) : o.cards || null, scen: o.scen || 0, tw: o.twist || null, lastScore: null };
-    W.ANI.forEach(function (a) { G.bag[a] = big ? 27 : 20; }); G.per = big ? 27 : 20; if (o.limit) G.lim = o.limit; if (big || X.cards || X.promo || X.quick) G.x = { tiles: big ? 1 : 0, cards: X.cards ? 1 : 0, promo: X.promo ? 1 : 0, way: X.way ? 1 : 0, far: X.way && X.far ? 1 : 0, quick: X.quick ? 1 : 0 };
+    W.ANI.forEach(function (a) { G.bag[a] = big ? 27 : 20; }); G.per = big ? 27 : 20; if (o.limit) G.lim = o.limit; if (big || X.cards || X.promo || X.duo || X.quick) G.x = { tiles: big ? 1 : 0, cards: X.cards ? 1 : 0, promo: X.promo ? 1 : 0, duo: X.duo ? 1 : 0, way: X.way ? 1 : 0, far: X.way && X.far ? 1 : 0, quick: X.quick ? 1 : 0 };
     var names = o.names || [];
     var starts = big ? W.STARTERS.concat(W.STARTERS2) : W.STARTERS, st = shuffle(G, starts.map(function (x, i) { return i; }));
     for (var s = 0; s < np; s++) {
