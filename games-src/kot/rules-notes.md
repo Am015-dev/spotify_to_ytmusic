@@ -67,7 +67,7 @@ The 10 cards added:
 - **Garage Lab**: once per buy step [H], peek at the top card and buy it or leave it.
 - **Shed Skin**: at the end of your turn, sell Keep cards for their printed cost.
 - **Copycat Gland**: copies a chosen Keep card. At the start of your turn you may pay 1 energy to switch.
-  - [H] It copies the ongoing effect only, not one-off "when bought" effects (Growth Spurt's heal, Smoke Screen's counters, Power Cell's energy).
+  - As in the book it works as if the card had just been bought: its own 3 puffs, its own 6 energy, the heal of Growth Spurt. Copied card discarded: the copy stops and may copy again for 1 energy at the start of a turn.
 - **Power Cell** (2016 cost 3): 6 energy on the card, 2 taken at each turn start, discarded when empty.
 - **Bargain Hunter**: may buy each newly revealed card before the active player.
 - **Leech Tendrils**: buy Keep cards from other monsters, paying them your cost.
@@ -94,7 +94,7 @@ Our monsters with evolution decks:
 
 Permanent and temporary types follow the online implementation's `material.inc.php`.
 
-- **Draw rule (online implementation):** each monster starts with 1 of 2 cards drawn. Whenever it resolves 3 or more hearts, even in the city, it looks at the top 2 and keeps 1. The other goes to its evolution discard, which is reshuffled when the deck runs out.
+- **Draw rule (online implementation):** each monster starts with 1 of 2 cards drawn. Whenever it resolves 3 or more hearts, even in the city, it looks at the top 2 and keeps 1. At the start of the game the other card goes back into the deck (rule book), later it goes to its evolution discard, which is reshuffled when the deck runs out.
   - [H] The user brief said "draw an evolution"; we followed the online implementation's pick-1-of-2.
 - The hand is hidden from other players in the UI. The online state still carries it.
 - How cards are played:
@@ -135,9 +135,9 @@ Astronaut 4, Ghost 4, Vampire 3, Witch 4, Devil 3, Pirate 4, Princess 5, Zombie 
 - Level 10: Null Beam (doubles your total claws), Sky Lance.
 
 ## Other expansions
-- **Cultists:** one per face resolved 4+ times. Spend one for a heart, an energy or a reroll. They are used automatically to survive a knockout (allowed in the online implementation).
+- **Cultists:** one when any face is rolled 4+ times (claws added by cards count), 15 in all. Spend one at any time for a heart or an energy, in your own turn also for a reroll. They are used automatically to survive a knockout (allowed in the online implementation).
 - **Tower:** you must already be in the city when you resolve the four 1s. You claim the lowest level you do not own, taking it from its owner. Level 3 wins at once. Levels 1 and 2 give their bonuses at the start of your turn.
-- **Berserk:** unchanged. The berserk die faces are double claw, double energy, ouch, claw, claw and energy (online implementation).
+- **Berserk:** four claws, added ones included; any heart gained ends it. The berserk die faces are double claw, double energy, ouch, claw, claw and energy (online implementation).
 
 ## Automatic choices [H]
 - Start and end-of-turn losses (curses, poison) and effects of other cards now stop and ask a person who holds a reaction (wings, robot suit, shed claw, scurry); before, the computer picked.
@@ -187,3 +187,25 @@ Astronaut 4, Ghost 4, Vampire 3, Witch 4, Devil 3, Pirate 4, Princess 5, Zombie 
 
 variant-test.js: 16 checks; 500 games with every mix of extras, none stuck. Two computers play 10 rounds with the variant, 7 without.
 Not verified: the 72 evolution texts one by one against printed cards.
+
+## 22 Dec 2026, later: the whole box and every later box (box-data.js, boxes.js, box-art.js)
+| Published | Ours before | Ours now | Source kind |
+|---|---|---|---|
+| First player: most claws on a roll of all dice | random seat | rolled, the rolls are in the log | rule book |
+| 12 poison, 12 shrink tokens | no limit | 12 each | rule book |
+| Copy card acts as if just bought | no tokens, no heal | own puffs, own energy, heal | rule book |
+| Energy for a stolen costume goes to its owner | was lost | goes to the owner | rule book |
+| Secret powers: at the start the second card goes back into the deck | discarded | back into the deck | rule book |
+| Secret powers and cultists at any time | own turn only | also in the turn of others: Cards, "Play it now" | rule book |
+| Frozen die stays frozen until the owner's next turn, others must use it | own turn only | as published | card list |
+| Copy power is discarded when the copied one goes | stayed | discarded | card list |
+| "Wounds" means claws on dice | two cards also reacted to card damage | claws only | rule book |
+| Four claws for a rampage, three for a costume: added claws count | dice only | all claws | player guide |
+| Any heart gained ends the rampage | heart dice only | any | player guide |
+| Curse of the soul, punishment: only claws, hearts, energy are off | everything was off | numbers count | card list |
+| Discarding all cards takes the menace tiles too | tiles stayed | they go | rule book |
+
+Decisions where the text leaves a choice [H]: Private Army gives 1 star AND costs 1 heart for each card; the sidekick needs a monster that caused the last loss; Sales Pitch lets its player name the card;
+a thief of a roll is asked in seat order (the book: who calls first); City Guard takes a star (the icon is covered in the picture).
+
+Tests: `box-test.js` (one check per rule and card, 413), `same-test.js` (switches off = the game before, move for move), `box-games.js` (whole games per switch), `box-walk.js` (whole games by taps).

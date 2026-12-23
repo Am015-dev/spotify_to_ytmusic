@@ -12,8 +12,8 @@
 | Tile kind BA_Ccccp: Walled heart (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
 | Tile kind BA_CccRp: Town gate (banner) | 2 | 2 | in: test: logic-test.js R3 | LIST |
 | Tile kind BA_CccR: Town gate | 1 | 1 | in: test: logic-test.js R3 | LIST |
-| Tile kind BA_CFcp: Town bridge (banner) | not public | 2 | part: we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box | LIST |
-| Tile kind BA_CFc_1: Town bridge | not public | 1 | part: we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box | LIST |
+| Tile kind BA_CFcp: Town bridge (banner) | 2 | 2 | in: a public picture of the older printing shows 2 with and 1 without; not checked on a current box | PHOTO |
+| Tile kind BA_CFc_1: Town bridge | 1 | 1 | in: as above | PHOTO |
 | Tile kind BA_Cc_1: Corner town | 2 | 2 | in: test: logic-test.js R3 | LIST |
 | Tile kind BA_CcG: Corner town with herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
 | Tile kind BA_Ccp: Corner town (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
@@ -39,13 +39,13 @@
 | Tile kind BA_RFr: Straight road | 7 | 7 | in: test: logic-test.js R3 | LIST |
 | Tile kind BA_RFrG: Straight road, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
 | Tiles with a garden (current printing) | 8 | 8 | in: test: game/abbot-test.js | BOOK |
-| Followers: 5 colours x 8 (7 in play, 1 marks the score) | 40 | 42 | part: engine has 6 colours of 7 and shows the score as a number; test R10 | LIST |
-| Abbot figures, one per colour | 5 | 6 | part: engine gives 6 colours one; check is game/abbot-test.js | BOOK |
+| Followers: 5 colours x 8 (7 in play, 1 marks the score) | 40 | 35 | ours: 7 in play per colour, as in the book; the eighth only marks the score, which is a number here; test R10 | LIST |
+| Abbot figures, one per colour | 5 | 5 | in: one per player at the table (game/abbot-test.js) | BOOK |
 | Score board | 1 | 1 | ours: ours: the score stands on each seat chip | BOOK |
 | 50/100 score tiles | not public | 0 | ours: the running number replaces them; count for the single base box not found (compilation box: 8) | LIST |
 | Rule book and supplement sheet | 2 | 1 | ours: ours: in-game rules page, tutorial and coach | LIST |
-| Player count: fewest and most | 5 | 4 | part: engine seats 5 (test R11) but the start screen offers 1 to 3 computer rivals only | BOOK |
-| Several people at one screen (the published game is people only) | 1 | 0 | missing: start screen has no second human seat; engine can (mode hot) | BOOK |
+| Player count: fewest and most | 5 | 5 | in: start screen: More players and boxes; 5 players tested (logic-test.js R11, playthrough of the setup) | BOOK |
+| Several people at one screen (the published game is people only) | 1 | 1 | in: start screen: 1 to 6 people at one screen | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -80,7 +80,7 @@
 | A town touching two fields pays both |  | in | logic-test.js R54 |
 | Most points wins |  | in | logic-test.js R59 |
 | Passing 50 or 100: take a score tile |  | ours: the running number replaces it |  |
-| A first game may leave farmers out |  | missing: no switch in a normal game (lessons only) |  |
+| A first game may leave farmers out |  | in: switch No farmers | exp-test.js |
 | Gardens count like monasteries, but only the abbot stands there |  | in | game/abbot-test.js |
 | Place the abbot instead of a follower, on a monastery or garden of the new tile |  | in | game/abbot-test.js |
 | Turn without placing: the abbot may come home and score 1 per tile of its 3x3 |  | in | game/abbot-test.js |
@@ -99,24 +99,24 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | The start tile lies first | replaces: The source tile starts instead | in | game/graph_test.js |
-| The start tile | replaces: Current book: it goes back to the box. First printing: it may be shuffled in | part: we shuffle it into the main stack (73 tiles drawn after the river) | game/graph_test.js |
-| Draw from the main stack | replaces: River tiles are drawn and placed first, the pond last | part: built; no test that the pond comes last |  |
+| The start tile | replaces: Current book: it goes back to the box. First printing: it may be shuffled in | ours: first printing rule: it is shuffled into the main stack, so 73 tiles follow the river; the current book puts it back in the box. Kept, because the live game plays so | game/graph_test.js |
+| Draw from the main stack | replaces: River tiles are drawn and placed first, the pond last | in | exp-test.js |
 | Tiles must match edges | adds: A river tile must also continue the river | in | logic-test.js R70 |
 | Free rotation | exception: The river may not turn back on itself: no two turns the same way | in | logic-test.js R70 |
-| Followers on the new tile | exception: Allowed on river tiles (road, town, field, monastery), never on the water | part: no segment for water; no test |  |
-| Fields | adds: The river separates fields; fields run round the source and the pond (some printings) | part: no test |  |
+| Followers on the new tile | exception: Allowed on river tiles (road, town, field, monastery), never on the water | in | exp-test.js |
+| Fields | adds: The river separates fields; fields run round the source and the pond (some printings) | in | exp-test.js |
 
 ### Taverns and basilicas (2002, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 18 | 18 | part: all there; no test counts them | BOOK |
-| of these: tiles with a tavern by a road | 6 | 6 | part: no count test | BOOK |
-| of these: basilica towns | 2 | 2 | part: no count test | BOOK |
-| of these: the other 10 (special splits of towns, roads, fields) | 10 | 10 | part: no count test | BOOK |
-| Champion, one per colour | 6 | 6 | part: rule tested (R61); no count test | BOOK |
-| Sixth player colour: 8 followers | 8 | 7 | part: engine seats 6 (R71); start screen offers at most 4 players | BOOK |
-| Sixth player abbot | 1 | 1 | part: as above; no test | BOOK |
+| Land tiles | 18 | 18 | in: exp-test.js | BOOK |
+| of these: tiles with a tavern by a road | 6 | 6 | in: exp-test.js | BOOK |
+| of these: basilica towns | 2 | 2 | in: exp-test.js | BOOK |
+| of these: the other 10 (special splits of towns, roads, fields) | 10 | 10 | in: exp-test.js | BOOK |
+| Champion, one per colour | 6 | 6 | in: exp-test.js | BOOK |
+| Sixth player colour: 8 followers | 8 | 7 | ours: 7 in play; the eighth marks the score, which is a number here | BOOK |
+| Sixth player abbot | 1 | 1 | in: exp-test.js | BOOK |
 | 50/100 score tiles | 6 | 0 | ours: running number | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -126,52 +126,52 @@
 | Finished town: 2 per tile and banner | exception: With one or two basilicas: 3 per tile and banner | in | logic-test.js R64 |
 | End: unfinished town 1 per tile and banner | exception: With a basilica: 0 | in | logic-test.js R64 |
 | Each follower counts 1 | adds: Champion counts 2 for majority; placed by the same rules, returns after scoring | in | logic-test.js R61 |
-| Farmers count 1 | combination: A champion farmer counts 2 | part: built in strength(); no field test |  |
-| 2 to 5 players | replaces: Up to 6 | part: engine only; the start screen stops at 4 | logic-test.js R71 |
-| Special tiles | exception: Short road stubs only cut fields and take no follower; a monastery may cut a road in two | part: geometry tested (R4); no behaviour test |  |
+| Farmers count 1 | combination: A champion farmer counts 2 | in | exp-test.js |
+| 2 to 5 players | replaces: Up to 6 | in | logic-test.js R71, exp-test.js |
+| Special tiles | exception: Short road stubs only cut fields and take no follower; a monastery may cut a road in two | in | exp-test.js |
 
 ### Merchants and masons (2003, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 24 | 24 | part: all there; no count test | BOOK |
-| Wine symbols | 9 | 9 | part: no count test | BOOK |
-| Grain symbols | 6 | 6 | part: no count test | BOOK |
-| Cloth symbols | 5 | 5 | part: no count test | BOOK |
-| Goods tokens | 20 | 20 | part: counted per player, supply never runs out; no count test | BOOK |
-| Mason, one per colour | 6 | 6 | part: rule tested R65; no count test | BOOK |
-| Hog, one per colour | 6 | 6 | part: rule tested R66; no count test | BOOK |
+| Land tiles | 24 | 24 | in: exp-test.js | BOOK |
+| Wine symbols | 9 | 9 | in: exp-test.js | BOOK |
+| Grain symbols | 6 | 6 | in: exp-test.js | BOOK |
+| Cloth symbols | 5 | 5 | in: exp-test.js | BOOK |
+| Goods tokens | 20 | 20 | in: exp-test.js: 20 symbols, one token each | BOOK |
+| Mason, one per colour | 6 | 6 | in: exp-test.js | BOOK |
+| Hog, one per colour | 6 | 6 | in: exp-test.js | BOOK |
 | Cloth draw bag (in the single expansion box, not in compilations) | 1 | 0 | ours: the computer stack is the bag | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Score a finished town | adds: The player who finished it also takes 1 token per goods symbol, with or without followers there | in | logic-test.js R68 |
 | Final scoring | adds: For each of the three goods, most tokens = 10; ties all get 10 | in | logic-test.js R69 |
-| Place a follower | adds: Or place the mason: on a road or town of the new tile that already holds your follower | part: built; no test of the placement condition |  |
+| Place a follower | adds: Or place the mason: on a road or town of the new tile that already holds your follower | in | exp-test.js |
 | One tile per turn | adds: If your tile extends your mason's road or town, take a second full turn | in | logic-test.js R65 |
 | Extra turn | exception: Never a third tile; figure and scoring on both halves | in | logic-test.js R65 |
-| Returned figures | adds: Mason comes home when the feature scores (or your last follower leaves it); may be replaced on the second tile | part: return built; no test |  |
+| Returned figures | adds: Mason comes home when the feature scores (or your last follower leaves it); may be replaced on the second tile | in | exp-test.js |
 | Majority | exception: Mason and hog never count | in | logic-test.js R67 |
-| Place a follower | adds: Or place the hog: on a field of the new tile that already holds your farmer | part: built; no placement test |  |
+| Place a follower | adds: Or place the hog: on a field of the new tile that already holds your farmer | in | exp-test.js |
 | Field pays 3 per town | exception: With your hog there and you in the majority (ties included): 4 per town for you | in | logic-test.js R66 |
-| Hog stays | adds: Goes home only if your last farmer leaves the field | missing: nothing removes farmers yet |  |
-| Field adjacency of 7 new tiles | adds: Whether the field across a road stub touches the town | not public: known open in RULES-CHECKLIST.md; needs the real tiles |  |
-| With x2 | combination: The champion also lets you place a mason or hog | part: built (mine = follower or champion); no test |  |
+| Hog stays | adds: Goes home only if your last farmer leaves the field | in: happens with the wyrm and the towers | x7-test.js |
+| Field adjacency of 7 new tiles | adds: Whether the field across a road stub touches the town | in: settled with public pictures of the tiles: the field beside a road that ends at the gate touches the town | logic-test.js R5 |
+| With x2 | combination: The champion also lets you place a mason or hog | in | exp-test.js |
 
-### Crown and outlaw (2003, off by default): not started
+### Crown and outlaw (2003, off by default (More players and boxes)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 5 | 0 | missing | LIST |
-| Crown tile and marker | 1 | 0 | missing | LIST |
-| Outlaw tile and marker | 1 | 0 | missing | LIST |
+| Land tiles | 5 | 5 | in | LIST |
+| Crown tile and marker | 1 | 1 | in | LIST |
+| Outlaw tile and marker | 1 | 1 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Finished town | adds: First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over | missing |  |
-| Finished road | adds: Same for the outlaw and the longest road | missing |  |
-| Final scoring | adds: Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road | missing |  |
-| With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | missing |  |
+| Finished town | adds: First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over | in | x7-test.js |
+| Finished road | adds: Same for the outlaw and the longest road | in | x7-test.js |
+| Final scoring | adds: Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road | in | x7-test.js |
+| With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | part: no extra for basilica or tavern: in; the capital is not built yet | x7-test.js |
 | With x17 | combination: A keep is not a finished town for the crown | missing |  |
 
 ### The walled capital (2004, off by default): not started
@@ -211,31 +211,31 @@
 | Farmers 3 per finished town | exception: A besieged finished town pays double (6, with hog 8) | missing |  |
 | Followers stay until scoring | adds: At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home | missing |  |
 
-### The wyrm and the lady (2005, off by default): not started
+### The wyrm and the lady (2005, off by default (More players and boxes)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 30 | 0 | missing | BOOK |
-| of these: volcano | 6 | 0 | missing | BOOK |
-| of these: wyrm-moves | 12 | 0 | missing | BOOK |
-| of these: magic gate | 6 | 0 | missing | BOOK |
-| of these: lady | 6 | 0 | missing | BOOK |
-| Wyrm | 1 | 0 | missing | BOOK |
-| Sprite (guardian) | 1 | 0 | missing | BOOK |
+| Land tiles | 30 | 30 | in: x7-test.js | BOOK |
+| of these: volcano | 6 | 6 | in: x7-test.js | BOOK |
+| of these: wyrm-moves | 12 | 12 | in: x7-test.js | BOOK |
+| of these: magic gate | 6 | 6 | in: x7-test.js | BOOK |
+| of these: lady | 6 | 6 | in: x7-test.js | BOOK |
+| Wyrm | 1 | 1 | in: x7-test.js | BOOK |
+| Sprite (guardian) | 1 | 1 | in: x7-test.js | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Placing a follower | exception: Not on a volcano tile; the wyrm moves onto that tile instead | missing |  |
-| Turn | adds: A wyrm tile: after your figure, players in turn from you move the wyrm 1 orthogonal step, 6 steps in all, never back onto a tile visited in this move and never onto the sprite; it stops early if stuck | missing |  |
-| Followers stay until scoring | adds: Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the capital's city | missing |  |
-| Draw order | exception: Wyrm tiles drawn before the first volcano are set aside and shuffled back once the wyrm is in | missing |  |
-| Joined town | adds: A lady tile joined to an occupied town may send home 1 knight of your choice; then you place or move no figure this turn | missing |  |
-| Only the new tile takes a figure | exception: A magic gate lets the follower go onto any earlier tile, unoccupied and unfinished | missing |  |
-| Turn without placing | adds: You may stand the sprite beside one of your followers instead | missing |  |
-| Sprite | adds: +1 at the start of your turn if still beside yours; +3 to you when that follower's feature is scored; its tile is closed to the wyrm | missing |  |
-| Tile kinds | adds: Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart | missing |  |
-| With x3 | combination: Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog | missing |  |
-| With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | missing |  |
+| Placing a follower | exception: Not on a volcano tile; the wyrm moves onto that tile instead | in | x7-test.js |
+| Turn | adds: A wyrm tile: after your figure, players in turn from you move the wyrm 1 orthogonal step, 6 steps in all, never back onto a tile visited in this move and never onto the sprite; it stops early if stuck | in | x7-test.js |
+| Followers stay until scoring | adds: Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the capital's city | in | x7-test.js |
+| Draw order | exception: Wyrm tiles drawn before the first volcano are set aside and shuffled back once the wyrm is in | in | x7-test.js |
+| Joined town | adds: A lady tile joined to an occupied town may send home 1 knight of your choice; then you place or move no figure this turn | in | x7-test.js |
+| Only the new tile takes a figure | exception: A magic gate lets the follower go onto any earlier tile, unoccupied and unfinished | in | x7-test.js |
+| Turn without placing | adds: You may stand the sprite beside one of your followers instead | in | x7-test.js |
+| Sprite | adds: +1 at the start of your turn if still beside yours; +3 to you when that follower's feature is scored; its tile is closed to the wyrm | in | x7-test.js |
+| Tile kinds | adds: Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart | in | game/geo-exp-test.js |
+| With x3 | combination: Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog | in | x7-test.js |
+| With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | in | x9-test.js |
 | With x17 | combination: The wyrm cannot eat keep figures; the sprite may join one and scores as usual | missing |  |
 | With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | missing |  |
 
@@ -257,21 +257,21 @@
 | With x1 | combination: May be joined to one long river with one source and one pond | missing |  |
 | With x7 | combination: The wyrm starts on the volcano pond | missing |  |
 
-### Watch keeps and hostages (2006, off by default): not started
+### Watch keeps and hostages (2006, off by default (More players and boxes)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles with a tower base | 18 | 0 | missing | BOOK |
-| Tower floors | 30 | 0 | missing | BOOK |
-| Tile-dispenser tower | 1 | 0 | missing | BOOK |
+| Land tiles with a tower base | 18 | 18 | in: faces read from public pictures; x9-test.js | BOOK |
+| Tower floors | 30 | 30 | in: shared out by number of players (2 x 10, 3 x 9, 4 x 7, 5 x 6, 6 x 5), at most 30; x9-test.js | BOOK |
+| Tile-dispenser tower | 1 | 0 | ours: the tile pile with its number at the top of the screen does this job | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6) | missing |  |
-| Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | missing |  |
-| Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | missing |  |
-| Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | missing |  |
-| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | missing |  |
+| Set-up | adds: Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6) | in | x9-test.js |
+| Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | in | x9-test.js |
+| Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | in | x9-test.js |
+| Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | in | x9-test.js |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except bridge followers and keeps (x17), shepherd (x34) and the capital (x5) | x9-test.js, x11-test.js |
 | With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | missing |  |
 
 ### Magazine river set (second publisher) (2006, off by default): not started
@@ -285,30 +285,30 @@
 |---|---|---|---|
 | River | replaces: The source has a road leaving it, so it cuts the field; use only one source | missing |  |
 
-### Abbeys and reeves (2007, off by default): not started
+### Abbeys and reeves (2007, off by default (More players and boxes)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 12 | 0 | missing | BOOK |
-| Abbey tiles | 6 | 0 | missing | BOOK |
-| Reeve figures | 6 | 0 | missing | BOOK |
-| Cart figures | 6 | 0 | missing | BOOK |
-| Granary figures | 6 | 0 | missing | BOOK |
+| Land tiles | 12 | 12 | in: faces read from public pictures; x11-test.js | BOOK |
+| Abbey tiles | 6 | 6 | in: one abbey tile for each of up to six players; x11-test.js | BOOK |
+| Reeve figures | 6 | 6 | in: one reeve for each of up to six players; x11-test.js | BOOK |
+| Cart figures | 6 | 6 | in: one cart for each of up to six players; x11-test.js | BOOK |
+| Granary figures | 6 | 6 | in: one granary for each of up to six players; x11-test.js | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary | missing |  |
-| Draw a tile | replaces: Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides | missing |  |
-| Monastery scoring | adds: The abbey scores like a monastery | missing |  |
-| Majority | adds: Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged | missing |  |
-| Place a follower | adds: Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end | missing |  |
-| Farmers score only at the end | exception: Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field | missing |  |
-| Final scoring | adds: Each granary: 4 per finished town of its field; several granaries all score | missing |  |
-| Returned follower | adds: Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order | missing |  |
-| With x3 | combination: Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home | missing |  |
-| With x7 | combination: Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates | missing |  |
+| Set-up | adds: Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary | in | x11-test.js |
+| Draw a tile | replaces: Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides | in | x11-test.js |
+| Monastery scoring | adds: The abbey scores like a monastery | in | x11-test.js |
+| Majority | adds: Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged | in | x11-test.js |
+| Place a follower | adds: Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end | in | x11-test.js |
+| Farmers score only at the end | exception: Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field | in | x11-test.js |
+| Final scoring | adds: Each granary: 4 per finished town of its field; several granaries all score | in | x11-test.js |
+| Returned follower | adds: Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order | in: the cart follows the annotated rule book: only places directly connected on the same tile, or across an abbey side | x11-test.js |
+| With x3 | combination: Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home | in | x11-test.js |
+| With x7 | combination: Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates | in | x11-test.js |
 | With x17 | combination: Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it | missing |  |
-| With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | missing |  |
+| With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | in | x11-test.js |
 
 ### Shrines and heretics (2008, off by default): not started
 

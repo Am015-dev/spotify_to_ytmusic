@@ -112,7 +112,7 @@ function deploy(k){const I=s=>s.side===G.init?0:1;const order=G.ships.slice().so
 // ---- round flow ----
 function startRound(){if(G.winner)return;G.round++;G.turn=G.round;G.phase='plan';G.step=1;G.touch=[];G.inCombat=false;
   if(G.ms)msRound();
-  for(const s of alive()){s.dial=s.token?0:null;s.bumped=false;s.rockHit=false;s.fired=false;s.moved=false;s.acted=false;s.doneR=[];
+  for(const s of alive()){s.dial=s.token?0:null;s.stuck=s.bumped?(s.stuck||0)+1:0;s.bumped=false;s.rockHit=false;s.fired=false;s.moved=false;s.acted=false;s.doneR=[];
     Object.assign(s.flags,{noAtk:false,juke:false,dead:false,bonus:0,rest:s.flags.restNext,restNext:false,late:false,echo:false,skipAct:false,adren:false,second:false,redline:false,redlining:false,gunned:false,gunnerFocus:false,captive:false,psT:null,peek:null,guard:false,bombed:false,ferro:false,ram:false,quick:false,flares:false})}
   lg(-1,`Round ${G.round}: set your maneuver dials.`);
   for(const k of [0,1])if(!isHuman(k)&&!(typeof NET!=='undefined'&&NET.on&&NET.role==='client'))aiPlan(k);

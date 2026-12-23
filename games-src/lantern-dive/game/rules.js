@@ -120,6 +120,15 @@
       ['line', 'Turn the clock on in the setup to race it. It starts when the jobs are taken. Or play without a clock and use the other rule.'],
       ['table', [['Dive', 'Clock', 'Without it'], ['14', '3:30', 'Murky water'], ['15', '3:00', 'Deep narcosis'], ['16', '2:30', 'No signals'], ['26', '5:00', 'Difficulty 12']]],
       ['line', 'Dive 32 uses four fixed jobs, taken clockwise.']] },
+    { id: 'extra', title: 'Extra dives 16a and 16b', blocks: [
+      ['line', 'A switch at set-up, off at first. The two dives sit after dive 16, or are played alone. Only these rules change.'],
+      ['heading', '16a, two stages'],
+      ['step', 'The holder of <b>Lantern 1</b> is the Captain. If they hold all four Lanterns, the cards are dealt again.'],
+      ['step', 'No job cards. The Captain wins exactly <b>2</b> tricks, with no 7, 8 or 9 in them. Then once more, exactly <b>3</b>.'],
+      ['heading', '16b, numbers only'],
+      ['step', 'The difficulty is the number of tricks: 13, 10 or 8. Jobs are handed out face down, passing as usual.'],
+      ['step', 'Each diver wins exactly as many tricks as their numbers add up to. No job, no trick.'],
+      ['note', 'Two divers: the 3-diver numbers, and the drone never gets Lantern 1. Our reading.']] },
     { id: 'drone', title: 'Two divers and the drone', blocks: [
       ['row', drone, 'Echo', 'A third crew member. Jobs use the 3-diver numbers.'],
       ['line', 'Echo has 14 cards: 7 face down with 7 face up on top. Each diver gets 13. Lantern 4 always goes to a diver.'],

@@ -37,6 +37,12 @@ change with the expansions sometimes. So include a table with what we have cover
 - Journey: do not change it; write in JOURNEY.md at which stop each expansion could come in.
 - Names, words and pictures are ours; the function and the numbers are the published ones; never copy printed text.
 
+## Mark the pictures for Flow (owner, 22 Dec: "mark the expansion items so I can generate in the future flow items")
+Every new piece gets a drawing by code first, so the box is playable, AND a named place for a painted picture: the game shows `media/exp-<box id>-<name>.webp` when the file is there, else the drawing.
+Write one prompt card per picture into `games-src/next-wave/flow-2d/<slug>/prompts-exp-<box id>-ratio-<5x7|1x1|5x3>.json`:
+`{"box":"x1","ratio":"5:7","flow_aspect":"3:4","style":"<the look the game has TODAY>","cards":[["exp-x1-<name>","<style> <what is seen, no text in the picture>"]]}`. Share one picture between equal pieces.
+Rows that need none or whose kind is not clear from their name get `"pic":{"kind":"none"}` or `"pic":{"kind":"card|tile|board|portrait|token|3d"}` in coverage.json. Then `python3 scripts/flow-marks.py` (FLOW-EXPANSIONS.md).
+
 ## Others are working too
 In many games a journey, look, table or rules-book worker is still busy. Steps 1, 3 and 4 only touch your own new files. Before step 2 and 5: fetch, read `git log -5 -- <folder>`, merge often, do not touch journey,
 story, look or rules-book files of others; put new rules into the file that owns them (no override layers), new content into new data files.

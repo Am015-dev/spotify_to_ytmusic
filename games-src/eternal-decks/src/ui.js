@@ -6,8 +6,9 @@
   var NAMES = ['You', 'Wren', 'Tamsin', 'Ilse'];
   var COL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#946700', purple: '#7a4aa3' };
   var FILL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#e2a614', purple: '#7a4aa3' };   // card faces: yellow reads as yellow; text never sits on it
-  // owner art slots (ASSET-SLOTS.md): add a file name here to use it instead of the drawn emblem, e.g. ash: 'media/eternal-ash.webp'
-  var ART = {};
+  // pictures (ASSET-SLOTS.md): media/sl-<id>-<sleep|grump|happy>.webp from make-pictures.js. A name with an ending is the owner's own picture, used for every mood, e.g. ash: 'media/eternal-ash.webp'
+  var ART = {}, SEEN = {};
+  'ash salt crown lantern bones brew mirror maze coil fox count dust'.split(' ').forEach(function (k) { ART[k] = 'media/sl-' + k; });
   U.show = null;   // null = the whole table; else {rows: [..], wake, stars, gems, river, mates, favor, stones, crown}
   U.me = 0;   // the seat at the bottom: always mine, in Solo the one on turn
   function X() { return U.G && (U.G.stage || U.G.mode || U.G.solo || U.G.plus) ? U.stage : null; }   // later chapters and modes: stages.js
@@ -61,7 +62,15 @@
   function ruleShort(row) { var k = ruleKey(row); return GNAME[k] || ED.RULES[k].name; }
   function ruleName(row) { return ruleShort(row) + ' row'; }
   function svg(inner, vb, cls) { return '<svg class="' + (cls || '') + '" viewBox="' + (vb || '0 0 20 20') + '" aria-hidden="true">' + inner + '</svg>'; }
-  function emblem(id) { return ART[id] ? '<img class="art" alt="" src="' + ART[id] + '">' : svg(EMB[id], '0 0 40 40', 'emb'); }
+  function artSrc(id, mood) { return !ART[id] ? null : /\.\w+$/.test(ART[id]) ? ART[id] : ART[id] + '-' + (mood || 'sleep') + '.webp'; }
+  function emblem(id, mood) {   // the painted Sleeper: asleep, grumpy when woken, happy with a Gem; the drawn sign stands in when the picture does not load
+    var s = artSrc(id, mood); return s && SEEN[s] !== 0 ? '<img class="art" alt="" draggable="false" decoding="sync" src="' + s + '" data-em="' + id + '">' : svg(EMB[id], '0 0 40 40', 'emb');
+  }
+  function preload() { Object.keys(ART).forEach(function (k) { ['sleep', 'grump', 'happy'].forEach(function (m) { var s = artSrc(k, m); if (!SEEN[s]) { SEEN[s] = new Image(); SEEN[s].src = s; } }); }); }
+  if (typeof Image !== 'undefined') preload();
+  D.addEventListener('error', function (e) { var t = e.target; if (t && t.dataset && t.dataset.em) { SEEN[t.getAttribute('src')] = 0; t.outerHTML = svg(EMB[t.dataset.em], '0 0 40 40', 'emb'); } }, true);
+  function endPic(G) { var w = G.woke.map(function (x) { return x.id; }).slice(-3), win = G.over === 'win'; return trio(w.length > 2 ? w : ['brew', 'ash', 'lantern'], win ? 'happy' : 'sleep'); }
+  function trio(ids, mood) { return '<div class="trio">' + ids.map(function (id) { return '<span>' + emblem(id, mood) + '</span>'; }).join('') + '</div>'; }   // three pictures over a title or an end
   var NO = '<circle cx="10" cy="10" r="7.6" fill="none" stroke="#b3261e" stroke-width="3.4"/><path d="M5 5l10 10" stroke="#b3261e" stroke-width="3.4"/>';
   function curseHTML(id) {   // one tag everywhere: a no-entry sign, then what is blocked
     var E0 = ED.ETERNALS[id], cu = E0.curse, no = svg(NO, 0, 'no');
@@ -107,7 +116,7 @@
       L.ch = 98; L.cw = 74; L.cx = 390; L.cstep = 85; L.plaq = { x: 304, w: 76 };
       L.rows = three.map(function (r) { return { y: 136 + r * 104, h: 98 }; });
       L.ph = 98; L.river = { y: 454, h: 98 }; L.rstep = 78; L.rw = 72; L.piles = { x: 790, step: 65, w: 56, h: 76 };
-      L.gems = { x: 1012, y: 62, w: 122, h: 48, step: 130, perRow: 2, rowStep: 56 }; L.tray = { x: 1000, y: 50, w: 268, h: 336 };
+      L.gems = { x: 1013, y: 63, w: 118, h: 48, step: 124, perRow: 2, rowStep: 56 }; L.tray = { x: 1000, y: 50, w: 268, h: 336 };
       L.fav = { x: 1106, y: 298, s: 56 };
       L.line = { x: 288, y: 570, w: 704, h: 34 };
       L.hand = { x: 400, y: 612, w: 480, cw: 78, ch: 104, up: 5 }; L.deck = { x: 300, y: 614, w: 72, h: 98 }; L.stones = { x: 890, y: 642, s: 44, dx: 52, dy: 0 };
@@ -187,7 +196,7 @@
     else if (c.k === 'camp') { cls += ' camp'; inner = svg('<path d="M1 10l5-5v3h8V5l5 5-5 5v-3H6v3z"/>', 0, 'pz') + (big ? '<span class="cap">Any</span>' : ''); }
     else if (c.k === 's' || c.k === 'w') { cls += ' skull' + (c.k === 'w' ? ' blank' : ''); if (c.k === 's') st += ';background:' + FILL[c.c[0]]; inner = svg(SKULL, 0, 'sk') + (c.k === 's' ? '<span class="suits">' + svg(SUIT[c.c[0]], 0, 'suit s-' + c.c[0]) + '</span>' : ''); }
     else if (c.k === 'dk') { cls += ' ab dk'; inner = svg(SKULL, 0, 'sk') + (big ? '<span class="cap">' + { trip: 'Gem', pair: 'Gem', shuffle: 'Mix', idle: 'Rests' }[c.dk] + '</span>' : ''); }
-    else { cls += ' ab'; inner = '<span class="abe">' + emblem(c.of || c.ab) + '</span>' + (big ? '<span class="cap">' + (c.ab === 'crown' ? 'Crown' : c.ab === 'heart' ? 'Favors' : 'Power') + '</span>' : ''); }
+    else { cls += ' ab'; inner = '<span class="abe">' + emblem(c.of || c.ab, 'happy') + '</span>' + (big ? '<span class="cap">' + (c.ab === 'crown' ? 'Crown' : c.ab === 'heart' ? 'Favors' : 'Power') + '</span>' : ''); }
     if (o.under && o.under.length) inner += '<i class="und" style="background:' + (FILL[(o.under[0].c || [])[0]] || '#efe6d0') + '"></i>';
     if (o.cls) cls += ' ' + o.cls;
     return '<div class="' + cls + '" style="' + st + '" data-cid="' + c.id + '"' + (o.attr || '') + '>' + inner + '</div>';
@@ -198,7 +207,7 @@
   }
   function eternalHTML(id, x, y, w, h, o) {
     o = o || {};
-    return '<div class="eternal' + (o.cls ? ' ' + o.cls : '') + '" style="' + pos(x, y, w, h) + ';--w:' + w + 'px" data-eid="' + id + '" data-fly="e-' + id + '"' + (o.attr || '') + '>' + emblem(id) + (o.noCurse ? '' : curseHTML(id)) + (o.gem ? '<i class="gem"></i>' : '') + '</div>';
+    return '<div class="eternal' + (o.cls ? ' ' + o.cls : '') + '" style="' + pos(x, y, w, h) + ';--w:' + w + 'px" data-eid="' + id + '" data-fly="e-' + id + '"' + (o.attr || '') + '>' + emblem(id, o.mood || (o.gem ? 'happy' : /woke/.test(o.cls || '') ? 'grump' : 'sleep')) + (o.noCurse ? '' : curseHTML(id)) + (o.gem ? '<i class="gem"></i>' : '') + '</div>';
   }
   function starIcon(lit, cls) { return '<i class="star' + (lit ? ' lit' : '') + (cls ? ' ' + cls : '') + '">' + svg('<path d="M10 1l2.6 6 6.4.5-5 4.2 1.6 6.3L10 14.6 4.4 18l1.6-6.3-5-4.2 6.4-.5z"/>') + '</i>'; }
   // printed mark in an empty space: which way this row runs
@@ -538,7 +547,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     if (U.pend && U.pend.k === 'draw' && (d.seat != null || d.pile != null)) { var ds = +(d.seat != null ? d.seat : d.pile);
       if (drawNext().indexOf(ds) < 0) return refuse('That deck has no more cards', []); U.pend.got.push(ds); sfx('card');
       var dm = U.pend.opts[0].draw.length === U.pend.got.length && U.pend.opts.filter(function (m) { return m.draw.join() === U.pend.got.slice().sort().join(); })[0]; if (dm) return act(dm, U.pend.src); return render(); }
-    if (U.pend && U.pend.k === 'coil' && d.coil) { if (d.cid === U.pend.one) { U.pend = null; return render(); } var cg = [U.pend.one, d.cid];   // R41: always two
+    if (U.pend && U.pend.k === 'coil' && d.coil) { if (d.cid === 'kprism') return refuse('That Prism stays in the River', []); if (d.cid === U.pend.one) { U.pend = null; return render(); } var cg = [U.pend.one, d.cid];   // R41: always two
       return act(U.pend.opts.filter(function (m) { return m.take.length === cg.length && cg.every(function (id) { return m.take.indexOf(id) >= 0; }); })[0]); }
     if (U.pend && U.pend.k === 'gemTo' && d.woke != null) { var gm = U.pend.opts.filter(function (m) { return m.to === +d.woke; })[0]; if (gm) return U.info(t, { label: 'Give the Gem to ' + ED.ETERNALS[d.eid].name, go: function () { act(gm); } }); }
     if (U.pend && U.pend.k === 'gemTo' && d.own) { var go1 = U.pend.opts.filter(function (m) { return m.to === d.own; })[0]; if (go1) return act(go1); }
@@ -570,6 +579,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       if (fm.length === 1) return act(fm[0], sr);
       if (fm.length > 1) { U.pend = fm[0].wake && fm[0].bonusRow == null ? { k: 'wake', opts: fm, row: +d.row, src: sr, card: c0.id } : { k: 'bonus', opts: fm, src: sr, card: c0.id }; U.sel = []; tb.querySelector('[data-hand="' + c0.id + '"]'); sfx('tick'); return render(); }
     }
+    if (d.coil && c0.ab === 'coil' && d.cid === 'kprism') return refuse('That Prism stays in the River', []);
     if (d.coil && c0.ab === 'coil') {   // R41: any one or two River cards
       var cm = pick(function (m) { return m.t === 'ab'; }); if (cm.length === 1) return act(cm[0]);
       U.pend = { k: 'coil', opts: cm, one: d.cid, card: c0.id }; U.sel = []; sfx('tick'); return render();
@@ -650,7 +660,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   function endWin() {
     if (window.EDJ && EDJ.onEnd && EDJ.onEnd(U.G)) return;   // the first game and Journey chapters
     if (X()) return X().end(U.G);
-    var G = U.G, w = win('<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p><p>' + 'Stars: ' + ED.nStars(G) + ' of 4. ' + 'Sleepers awake: ' + G.woke.length + ' of 9.</p>' + U.wonList(G) + '<button class="btn big" data-again="1">Play again</button>', 'small end');
+    var G = U.G, w = win(endPic(G) + '<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p><p>' + 'Stars: ' + ED.nStars(G) + ' of 4. ' + 'Sleepers awake: ' + G.woke.length + ' of 9.</p>' + U.wonList(G) + '<button class="btn big" data-again="1">Play again</button>', 'small end');
     sfx(G.over === 'win' ? 'star' : 'low');
     w.querySelector('[data-again]').addEventListener('click', function () { closeWin(); newGame(U.players); });
   }
@@ -695,10 +705,12 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
 
   // ---------------------------------------------------------------- game life
   function save() { if (U.nosave) return; try { lsSet('ed2-game', JSON.stringify(U.G)); } catch (e) { } }
+  // F3s: my Bright Sleeper; the teammates take what goes well with it
+  function brights(np) { var m = U.bright, r = [0, 1, 2, 3].filter(function (c) { return c !== m; }); return m == null || !(m >= 0) ? undefined : np === 2 ? [m, m === 2 ? 3 : 2] : np === 3 ? [m].concat(m === 3 ? [0, 2] : [1, 2, 0].filter(function (c) { return c !== m; }).slice(0, 2)) : [m].concat(r); }
   // the game chosen on the title screen: chapter, level, Dusk version, mode
   U.opts = function () {
     var st = U.stageId || 'A', md = U.mode || '', dusk = U.plus && st !== 'F' && md !== 'practice';
-    return { seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle && !dusk && (st === 'A' || st === 'B') && md !== 'practice', stage: md === 'practice' ? undefined : st, plus: dusk || undefined, mode: md || undefined, dkdeck: U.dkdeck && lsGet('ed2-wonF') ? [0] : undefined };
+    return { seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle && !dusk && (st === 'A' || st === 'B') && md !== 'practice', stage: md === 'practice' ? undefined : st, plus: dusk || undefined, mode: md || undefined, bright: st === 'F' ? brights(md === 'solo' ? 3 : U.players) : undefined, dkdeck: U.dkdeck && lsGet('ed2-wonF') ? [0] : undefined };
   };
   function newGame(np) {
     stopTell();
@@ -713,7 +725,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       '<button class="ib" id="b-rules" aria-label="Rules" data-help>' + svg('<path d="M3 3h6a2 2 0 0 1 1 1v13a2 2 0 0 0-1-1H3zM17 3h-6a2 2 0 0 0-1 1v13a2 2 0 0 1 1-1h6z"/>') + '</button>' +
       '<button class="ib" id="b-bulb" aria-label="Hint">' + BULB + '</button><div id="bd"></div>';
     bd = D.getElementById('bd'); var app = D.getElementById('app'); if (app) app.remove();
-    U.auto = lsGet('ed2-auto') === '1'; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 2; U.level = lsGet('ed2-level') || 'beginner'; U.gentle = lsGet('ed2-gentle') === '1'; U.stageId = lsGet('ed2-stage') || 'A'; U.plus = lsGet('ed2-plus') === '1'; U.mode = lsGet('ed2-mode') || ''; U.dkdeck = lsGet('ed2-dkdeck') === '1';
+    U.auto = lsGet('ed2-auto') === '1'; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 2; U.level = lsGet('ed2-level') || 'beginner'; U.gentle = lsGet('ed2-gentle') === '1'; U.stageId = lsGet('ed2-stage') || 'A'; U.plus = lsGet('ed2-plus') === '1'; U.mode = lsGet('ed2-mode') || ''; U.dkdeck = lsGet('ed2-dkdeck') === '1'; U.bright = lsGet('ed2-bright') ? +lsGet('ed2-bright') : 2;
     fit();
     var old = null; try { old = JSON.parse(lsGet('ed2-game')); } catch (e) { }
     if (old && old.v === 2 && !old.over && old.seats) U.G = old; else U.G = ED.newGame(U.opts());
@@ -723,7 +735,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     longPress(); render(); if (U.G.cur !== 0 && !U.G.over) runAI();
     window.EDREADY = 1;
   }
-  U.h = { svg: svg, svgPrism: PRISM, emblem: emblem, cardHTML: cardHTML, eternalHTML: eternalHTML, starIcon: starIcon, rulePic: rulePic, ruleName: ruleName, curseText: curseText, cname: cname, win: win, closeWin: closeWin, shows: shows, hcard: hcard, moves: moves, sameSet: sameSet, NAMES: NAMES, REC_LABEL: REC_LABEL, REC_HELP: REC_HELP, REC_NEED: REC_NEED, sfx: sfx, frames: frames, endWin: endWin, myTurn: myTurn, FILL: FILL, COL: COL, SUIT: SUIT, EMB: EMB, SKULL: SKULL, ruleKey: ruleKey, GNAME: GNAME, pos: function (a, b, c, d) { return pos(a, b, c, d); } };
+  U.h = { trio: trio, endPic: endPic, svg: svg, svgPrism: PRISM, emblem: emblem, cardHTML: cardHTML, eternalHTML: eternalHTML, starIcon: starIcon, rulePic: rulePic, ruleName: ruleName, curseText: curseText, cname: cname, win: win, closeWin: closeWin, shows: shows, hcard: hcard, moves: moves, sameSet: sameSet, NAMES: NAMES, REC_LABEL: REC_LABEL, REC_HELP: REC_HELP, REC_NEED: REC_NEED, sfx: sfx, frames: frames, endWin: endWin, myTurn: myTurn, FILL: FILL, COL: COL, SUIT: SUIT, EMB: EMB, SKULL: SKULL, ruleKey: ruleKey, GNAME: GNAME, pos: function (a, b, c, d) { return pos(a, b, c, d); } };
   U.render = function () { render(); }; U.fit = fit; U.newGame = newGame; U.runAI = runAI; U.act = act; U.targets = targets;
   U.closeWin = closeWin; U.set = function (G) { stopTell(); closeWin(); U.why = null; clearTimeout(U.whyT); U.G = G; U.sel = []; U.pend = null; U.flip = {}; render(); };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();

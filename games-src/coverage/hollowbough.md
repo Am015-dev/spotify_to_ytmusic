@@ -372,91 +372,91 @@
 | Cards can be discarded or removed | exception: renowned cards can never leave your city | missing |  |
 | Solo rival plays 1 card after yours | replaces: when you play a renowned card give him 3 point tokens and he plays 2 cards | missing |  |
 
-### The river box (2019, off by default): not started
+### The river box (2019, off by default (High Water, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Frog ambassadors (9 colours) | 9 | 0 | missing | BOOK |
-| New worker sets | 4 | 0 | missing | BOOK |
-| River board | 1 | 0 | missing | BOOK |
-| Board overlays for great works | 2 | 0 | missing | BOOK |
-| Pearls | 25 | 0 | missing | BOOK |
-| Point tokens (24 of 3, 32 of 1) | 56 | 0 | missing | BOOK |
-| River destination cards (6 citizens, 6 places; 4 in play) | 12 | 0 | missing | BOOK |
-| Free river spot | 1 | 0 | missing | BOOK |
-| Keepsake cards | 12 | 0 | missing | BOOK |
-| Great work models | 4 | 0 | missing | BOOK |
-| New deck cards | 20 | 0 | missing | BOOK |
-| New special events | 6 | 0 | missing | BOOK |
-| New forest places | 4 | 0 | missing | BOOK |
-| X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | 0 | missing | BOOK |
-| X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 | 0 | missing | BOOK |
-| X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | 0 | missing | BOOK |
-| X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | 0 | missing | BOOK |
-| X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | 0 | missing | BOOK |
-| X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | 0 | missing | BOOK |
-| X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | 0 | missing | BOOK |
-| X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | 0 | missing | BOOK |
-| X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | 0 | missing | BOOK |
-| X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | 0 | missing | BOOK |
-| X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | 0 | missing | BOOK |
-| X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | 0 | missing | BOOK |
-| X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 0 | missing | LIST |
-| X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 0 | missing | LIST |
-| X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 0 | missing | LIST |
-| X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 0 | missing | LIST |
-| X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 0 | missing | LIST |
-| X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 0 | missing | LIST |
-| X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 0 | missing | LIST |
-| X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 0 | missing | LIST |
-| X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 0 | missing | LIST |
-| X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 0 | missing | LIST |
-| X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 0 | missing | LIST |
-| X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 0 | missing | LIST |
-| X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 0 | missing | LIST |
-| X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 0 | missing | LIST |
-| X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 0 | missing | LIST |
-| X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 0 | missing | LIST |
-| X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 0 | missing | LIST |
-| X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 0 | missing | LIST |
-| X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 0 | missing | LIST |
-| Forest place A: 2 pebbles and 1 card | 1 | 0 | missing | LIST |
-| Forest place B: 1 resin + 1 pebble, or draw 4 | 1 | 0 | missing | LIST |
-| Forest place C: 1 berry, 1 pebble, 1 card | 1 | 0 | missing | LIST |
-| Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | 0 | missing | LIST |
+| Frog ambassadors (9 colours) | 9 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New worker sets | 4 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| River board | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Board overlays for great works | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Pearls | 25 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Point tokens (24 of 3, 32 of 1) | 56 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| River destination cards (6 citizens, 6 places; 4 in play) | 12 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Free river spot | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Keepsake cards | 12 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| Great work models | 4 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New deck cards | 20 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New special events | 6 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| New forest places | 4 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | BOOK |
+| X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place A: 2 pebbles and 1 card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place B: 1 resin + 1 pebble, or draw 4 | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place C: 1 berry, 1 pebble, 1 card | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
+| Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good | 1 | 0 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Setup | adds: river board beside the board; pearl supply on the free spot | missing |  |
-| 4 basic events on the board | removes: covered by 4 great works: basic events are not used | missing |  |
-| No river | adds: set aside 2 random citizens and 2 places, shuffle the 4, one face down per river spot with 1 pearl on each; rest to the box | missing |  |
-| Deck | adds: 20 new cards shuffled in before dealing | missing |  |
-| No keepsakes | adds: each player gets 2 keepsake cards, private, not counted for the hand limit | missing |  |
-| 4 special events at random | exception: at least 1 of them from this box | missing |  |
-| Each player has workers only | adds: plus a frog ambassador: river spots only, never a worker; returns at Prepare for Season | missing |  |
-| Visit a place | adds: river card needs your city to meet the spot requirement (e.g. 3 green cards); one frog per card; hidden cards may be visited | missing |  |
-| (no base rule) | adds: first visit: take the pearl on the card, flip it, and use the card at once if you can | missing |  |
-| (no base rule) | adds: free river spot: shared; pay 2 any goods and discard 2 cards for 1 pearl | missing |  |
-| A turn is worker, card or Prepare | adds: new action: play one keepsake for 1 pearl; no city space; at most one per turn; both may be played; none drawn later | missing |  |
-| A turn is worker, card or Prepare | adds: new action: place a worker on a great work: pay goods, pearls and cards; no card ability may help; worker returns next Prepare; a player may build several; each work only once | missing |  |
-| Scoring | adds: add great work points, keepsake end values and 2 pts per unused pearl | missing |  |
-| Solo setup | adds: roll the die for the rival frog: 1-2 top river spot, 3-4 second, 5-6 third, 7-8 fourth; he takes that pearl plus 1 more; the card is revealed and blocked | missing |  |
-| Solo rival | adds: you play a keepsake: he gets 5 point tokens | missing |  |
-| Solo rival Prepare | adds: frog moves down one (wraps): unrevealed gives him 2 pearls, revealed 1 | missing |  |
-| Solo end | adds: after you pass he builds great works paying pearls only, highest value first; leftover pearls 2 pts | missing |  |
-| Solo optional | adds: purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare | missing |  |
-| Other boxes | combination: book advises no other expansion material with this box | missing |  |
+| Setup | adds: river board beside the board; pearl supply on the free spot | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| 4 basic events on the board | removes: covered by 4 great works: basic events are not used | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| No river | adds: set aside 2 random citizens and 2 places, shuffle the 4, one face down per river spot with 1 pearl on each; rest to the box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Deck | adds: 20 new cards shuffled in before dealing | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| No keepsakes | adds: each player gets 2 keepsake cards, private, not counted for the hand limit | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| 4 special events at random | exception: at least 1 of them from this box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Each player has workers only | adds: plus a frog ambassador: river spots only, never a worker; returns at Prepare for Season | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Visit a place | adds: river card needs your city to meet the spot requirement (e.g. 3 green cards); one frog per card; hidden cards may be visited | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| (no base rule) | adds: first visit: take the pearl on the card, flip it, and use the card at once if you can | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| (no base rule) | adds: free river spot: shared; pay 2 any goods and discard 2 cards for 1 pearl | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| A turn is worker, card or Prepare | adds: new action: play one keepsake for 1 pearl; no city space; at most one per turn; both may be played; none drawn later | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| A turn is worker, card or Prepare | adds: new action: place a worker on a great work: pay goods, pearls and cards; no card ability may help; worker returns next Prepare; a player may build several; each work only once | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Scoring | adds: add great work points, keepsake end values and 2 pts per unused pearl | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo setup | adds: roll the die for the rival frog: 1-2 top river spot, 3-4 second, 5-6 third, 7-8 fourth; he takes that pearl plus 1 more; the card is revealed and blocked | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo rival | adds: you play a keepsake: he gets 5 point tokens | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo rival Prepare | adds: frog moves down one (wraps): unrevealed gives him 2 pearls, revealed 1 | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo end | adds: after you pass he builds great works paying pearls only, highest value first; leftover pearls 2 pts | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Solo optional | adds: purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
+| Other boxes | combination: book advises no other expansion material with this box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
 
 ### River box extras (2019, off by default): not started
 
@@ -472,156 +472,180 @@
 |---|---|---|---|
 | Needs the river box | adds: more keepsakes, forest places and special events join its piles | missing |  |
 
-### The jubilee box (2020, off by default): not started
+### The jubilee box (2020, off by default (The Harvest Fair, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Jubilee board | 1 | 0 | missing | BOOK |
-| Player boards | 6 | 0 | missing | BOOK |
-| Market board | 1 | 0 | missing | BOOK |
-| Market tokens | 4 | 0 | missing | BOOK |
-| Ribbon prize tiles (1 per game) | 7 | 0 | missing | BOOK |
-| Flower feast basic event (4 pts) | 1 | 0 | missing | BOOK |
-| New special events | 9 | 0 | missing | BOOK |
-| New forest places | 4 | 0 | missing | BOOK |
-| Player power cards | 15 | 0 | missing | BOOK |
-| Any-good tokens | 8 | 0 | missing | BOOK |
-| Old schemer marker | 1 | 0 | missing | BOOK |
-| Extra critter figures (2 new colours, 6 each) | 12 | 0 | missing | BOOK |
-| Frog ambassadors for the river box | 2 | 0 | missing | BOOK |
-| Ribbon: most green cards: 6 first, 3 second | 1 | 0 | missing | BOOK |
-| Ribbon: most buildings: 6 / 3 | 1 | 0 | missing | BOOK |
-| Ribbon: most critters: 6 / 3 | 1 | 0 | missing | BOOK |
-| The other four ribbon categories | 4 | 0 | not public: only 3 tiles are pictured in the book | BOOK |
-| Goods and cards on the 4 market tokens | 4 | 0 | not public: pictured too small to read in the book | BOOK |
-| Forest place E: activate 2 green cards of yours | 1 | 0 | missing | LIST |
-| Forest place F: 3 resin | 1 | 0 | missing | LIST |
-| Forest place G: 2 resin or 2 berries | 1 | 0 | missing | BOOK |
-| Forest place H: pay the full 3 twigs, gain 3 any goods | 1 | 0 | missing | BOOK |
-| X6 special event 1: needs 4 unique buildings; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 3: needs 5 common buildings; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 4: needs 5 common critters; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 5: needs 4 unique critters; 5 pts | 1 | 0 | missing | LIST |
-| X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts | 1 | 0 | missing | LIST |
-| X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | 0 | missing | LIST |
-| Axolotl power: one any-good token on each basic place; take it when you visit; each usable once | 1 | 0 | missing | BOOK |
-| Cardinal power: hand limit +2; after any draw you may draw 1 more | 1 | 0 | missing | BOOK |
-| Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) | 1 | 0 | missing | BOOK |
-| Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times | 1 | 0 | missing | BOOK |
-| Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied | 1 | 0 | missing | BOOK |
-| Mouse power: after a basic or forest visit gain 1 good you have none of | 1 | 0 | missing | BOOK |
-| Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble | 1 | 0 | missing | BOOK |
-| Otter power: for buildings resin counts as any good | 1 | 0 | missing | BOOK |
-| Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 | 1 | 0 | missing | BOOK |
-| Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score | 1 | 0 | missing | BOOK |
-| Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo | 1 | 0 | missing | BOOK |
-| Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good | 1 | 0 | missing | BOOK |
-| Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck | 1 | 0 | missing | BOOK |
-| Toad power: when playing a green card discard 1 to activate it twice, once per card | 1 | 0 | missing | BOOK |
-| Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end | 1 | 0 | missing | BOOK |
+| Jubilee board | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Player boards | 6 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Market board | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Market tokens | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon prize tiles (1 per game) | 7 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Flower feast basic event (4 pts) | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| New special events | 9 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| New forest places | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Player power cards | 15 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Any-good tokens | 8 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Old schemer marker | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Extra critter figures (2 new colours, 6 each) | 12 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Frog ambassadors for the river box | 2 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon: most green cards: 6 first, 3 second | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon: most buildings: 6 / 3 | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ribbon: most critters: 6 / 3 | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| The other four ribbon categories | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Goods and cards on the 4 market tokens | 4 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Forest place E: activate 2 green cards of yours | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| Forest place F: 3 resin | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| Forest place G: 2 resin or 2 berries | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Forest place H: pay the full 3 twigs, gain 3 any goods | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| X6 special event 1: needs 4 unique buildings; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 3: needs 5 common buildings; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 4: needs 5 common critters; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 5: needs 4 unique critters; 5 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | LIST |
+| Axolotl power: one any-good token on each basic place; take it when you visit; each usable once | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Cardinal power: hand limit +2; after any draw you may draw 1 more | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Mouse power: after a basic or forest visit gain 1 good you have none of | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Otter power: for buildings resin counts as any good | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2 | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Toad power: when playing a green card discard 1 to activate it twice, once per card | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end | 1 | 0 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js | BOOK |
+| Ours: city cards, 4 kinds | 0 | 10 | ours: our own piece | OWN |
+| Ours: contests, 4 of 8 in play | 0 | 8 | ours: our own piece | OWN |
+| Ours: talents, keep 1 of 2 | 0 | 8 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| No modules | adds: choose any modules before setup; usable with the base game or other boxes | missing |  |
-| Great tree stand-up | replaces: flat board may replace it | missing |  |
-| 11 forest places | adds: 4 more may be shuffled in; the twig place needs all 3 twigs | missing |  |
-| 4 special events drawn from 16 | replaces: three options: shuffle all together; 2 new + 2 old; or only the new ones | missing |  |
-| 4 basic events | adds: a fifth: one card of each colour, 4 pts | missing |  |
-| No set awards | adds: draw 1 ribbon tile at setup; at end most cards of the type 6, second 3; ties both get the full value; need at least 1 such card | missing |  |
-| Haven and places only | adds: market: worker spot, one of yours at a time; gain: take a token on the gain side (goods and cards) and move it to the trade side; or trade: pay the goods and discard the cards of a trade-side token for 3 point tokens + 2 any goods, token back to gain; all 4 start on gain | missing |  |
-| 2 to 4 players | adds: 5 and 6 players allowed | missing |  |
-| Spring Prepare gives +1 worker | removes: 5-6 players: no spring worker | missing |  |
-| 4 special events | replaces: 5 players 5 events, 6 players 6 | missing |  |
-| Hand limit 8 | replaces: 5-6 players: 7 | missing |  |
-| Start hands 5/6/7/8 | replaces: 5-6 players: 5,5,6,6,7,7 | missing |  |
-| Hand kept at end | adds: 5-6 players: after passing discard your hand | missing |  |
-| Empty deck: reshuffle discard | adds: 5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded | missing |  |
-| All players alike | adds: player powers: deal 2, keep 1; they add to the rules, are not card-playing abilities | missing |  |
-| Spring Prepare gives +1 worker | removes: with player powers nobody gets it (solo rival still gets all his workers) | missing |  |
-| Solo | exception: no Rat power; rival scores 4 for the flower feast; powers: add at least one hard variant | missing |  |
-| Solo optional variants | adds: purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card | missing |  |
-| Great beasts of the mountain box | combination: player powers do not combine with them | missing |  |
+| No modules | adds: choose any modules before setup; usable with the base game or other boxes | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Great tree stand-up | replaces: flat board may replace it | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 11 forest places | adds: 4 more may be shuffled in; the twig place needs all 3 twigs | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 4 special events drawn from 16 | replaces: three options: shuffle all together; 2 new + 2 old; or only the new ones | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 4 basic events | adds: a fifth: one card of each colour, 4 pts | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| No set awards | adds: draw 1 ribbon tile at setup; at end most cards of the type 6, second 3; ties both get the full value; need at least 1 such card | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Haven and places only | adds: market: worker spot, one of yours at a time; gain: take a token on the gain side (goods and cards) and move it to the trade side; or trade: pay the goods and discard the cards of a trade-side token for 3 point tokens + 2 any goods, token back to gain; all 4 start on gain | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 2 to 4 players | adds: 5 and 6 players allowed | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Spring Prepare gives +1 worker | removes: 5-6 players: no spring worker | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| 4 special events | replaces: 5 players 5 events, 6 players 6 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Hand limit 8 | replaces: 5-6 players: 7 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Start hands 5/6/7/8 | replaces: 5-6 players: 5,5,6,6,7,7 | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Hand kept at end | adds: 5-6 players: after passing discard your hand | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Empty deck: reshuffle discard | adds: 5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| All players alike | adds: player powers: deal 2, keep 1; they add to the rules, are not card-playing abilities | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Spring Prepare gives +1 worker | removes: with player powers nobody gets it (solo rival still gets all his workers) | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Solo | exception: no Rat power; rival scores 4 for the flower feast; powers: add at least one hard variant | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Solo optional variants | adds: purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Great beasts of the mountain box | combination: player powers do not combine with them | ours: not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js |  |
+| Ours: set-up: 4 contests, everybody keeps 1 of 2 talents |  | ours: our own rule | fair-test.js: off by default; on |
+| Ours: entering 1 hand card is a turn: its worth counts, the gift comes at once |  | ours: our own rule | fair-test.js: entering is a turn |
+| Ours: a card that counts nothing cannot be entered |  | ours: our own rule | fair-test.js: a card that counts nothing |
+| Ours: two entries a season, at most 3 cards at one contest |  | ours: our own rule | fair-test.js: two entries a season |
+| Ours: best total 7 points, second 3, level totals share the higher prize |  | ours: our own rule | fair-test.js: prizes |
+| Ours: each talent does what it says |  | ours: our own rule | fair-test.js: Forager; Tinkerer; Show-off; Early Riser; Old Favourite; Collector; Crowd Pleaser |
+| Ours: solo rival adds 1 to 3 at every contest at each Prepare and takes prizes |  | ours: our own rule | fair-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | fair-test.js: 9 computer games with all boxes |
 
-### The mountain box (2020, off by default): not started
+### The mountain box (2020, off by default (The Bell Ridge, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Mountain board | 1 | 0 | missing | BOOK |
-| Weather cards (3 per season) | 12 | 0 | missing | BOOK |
-| Find cards (11 per area) | 33 | 0 | missing | BOOK |
-| Great beast figures | 5 | 0 | missing | BOOK |
-| Home map tiles | 6 | 0 | missing | BOOK |
-| Map tiles | 24 | 0 | missing | BOOK |
-| Traveller rabbits | 15 | 0 | missing | BOOK |
-| 3-point tokens | 12 | 0 | missing | BOOK |
-| Fox workers | 6 | 0 | missing | BOOK |
-| Frog ambassador | 1 | 0 | missing | BOOK |
-| Saddles (1 spare) | 6 | 0 | missing | BOOK |
-| Cost and points of each of the 24 map tiles | 24 | 0 | not public: shown only as pictures on the tiles; not listed in the book or web search | BOOK |
-| Weather (winter): 1 good less from a forest place (not cards) | 1 | 0 | missing | BOOK |
-| Weather (winter): 1 extra good to play a card from hand; free plays stay free | 1 | 0 | missing | BOOK |
-| Weather (winter): no forest places (Lizard own places still open) | 1 | 0 | missing | BOOK |
-| Weather (spring): 1 good or card less at basic places | 1 | 0 | missing | BOOK |
-| Weather (spring): buildings cost 1 extra good even with a card ability | 1 | 0 | missing | BOOK |
-| Weather (spring): after each card played into your city discard 1 | 1 | 0 | missing | BOOK |
-| Weather (summer): green cards do not fire when played | 1 | 0 | missing | BOOK |
-| Weather (summer): critters cost 1 extra berry even with an ability | 1 | 0 | missing | BOOK |
-| Weather (summer): no playing from the Meadow (drawing into hand is fine) | 1 | 0 | missing | BOOK |
-| Weather (autumn): each Meadow card costs 1 extra good | 1 | 0 | missing | BOOK |
-| Weather (autumn): after a basic or forest visit discard 1 | 1 | 0 | missing | BOOK |
-| Weather (autumn): at autumn Prepare one worker stays on the card for good | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 3: 4 pts with 3 purple cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 4: each berry gained draws 1 card | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 5: 4 pts with 4 green cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 7: 4 pts with 3 travelers | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 8: 4 pts with 3 governance cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 10: 4 pts with 3 destination cards | 1 | 0 | missing | BOOK |
-| X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 1: worker spot: 5 berries | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 2: 4 pts if you pay every map of your expedition | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3 | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event | 1 | 0 | missing | BOOK |
-| X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 2: same for a building | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 3: 6 pts, -1 per purple card | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 4: 4 pts with 2 events | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 5: 6, -1 per 2 green cards | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 6: 1 pt per journey point, max 7 | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 7: 6, -1 per traveler | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 9: 6, -1 per destination card | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 10: 6, -1 per governance card | 1 | 0 | missing | BOOK |
-| X7 find card (ridge) 11: goes last; discard 6 cards | 1 | 0 | missing | BOOK |
+| Mountain board | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather cards (3 per season) | 12 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Find cards (11 per area) | 33 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Great beast figures | 5 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Home map tiles | 6 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Map tiles | 24 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Traveller rabbits | 15 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| 3-point tokens | 12 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Fox workers | 6 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Frog ambassador | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Saddles (1 spare) | 6 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Cost and points of each of the 24 map tiles | 24 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (winter): 1 good less from a forest place (not cards) | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (winter): 1 extra good to play a card from hand; free plays stay free | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (winter): no forest places (Lizard own places still open) | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (spring): 1 good or card less at basic places | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (spring): buildings cost 1 extra good even with a card ability | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (spring): after each card played into your city discard 1 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (summer): green cards do not fire when played | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (summer): critters cost 1 extra berry even with an ability | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (summer): no playing from the Meadow (drawing into hand is fine) | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (autumn): each Meadow card costs 1 extra good | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (autumn): after a basic or forest visit discard 1 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Weather (autumn): at autumn Prepare one worker stays on the card for good | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 3: 4 pts with 3 purple cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 4: each berry gained draws 1 card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 5: 4 pts with 4 green cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 7: 4 pts with 3 travelers | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 8: 4 pts with 3 governance cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 10: 4 pts with 3 destination cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 1: worker spot: 5 berries | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 2: 4 pts if you pay every map of your expedition | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 2: same for a building | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 3: 6 pts, -1 per purple card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 4: 4 pts with 2 events | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 5: 6, -1 per 2 green cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 6: 1 pt per journey point, max 7 | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 7: 6, -1 per traveler | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 9: 6, -1 per destination card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 10: 6, -1 per governance card | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| X7 find card (ridge) 11: goes last; discard 6 cards | 1 | 0 | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js | BOOK |
+| Ours: city cards, 6 kinds | 0 | 14 | ours: our own piece | OWN |
+| Ours: ledges, 8 of 12 in play | 0 | 12 | ours: our own piece | OWN |
+| Ours: skies, 4 of 7 in play | 0 | 7 | ours: our own piece | OWN |
+| Ours: songs, players + 2 in play | 0 | 8 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Setup | adds: mountain board under the lower half; 1 face-down weather card per season; 3 find decks; home tile per player; players+1 map tiles face up on area 1, same number face down on areas 2 and 3; travellers on area 1; reveal winter weather | missing |  |
-| Prepare for Season ends the action | adds: after every Prepare: explore = chart, discover, travel | missing |  |
-| (no base rule) | adds: chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all) | missing |  |
-| (no base rule) | adds: discover: reveal 3 find cards, keep 1: first free, second 1 card or 1 good, third 2 cards, 2 goods or one of each; others under their deck; find cards take no city space | missing |  |
-| Card-playing abilities do not stack | adds: find-card discounts are card-playing abilities too | missing |  |
-| (no base rule) | adds: travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather | missing |  |
-| Same rules all game | exception: only the weather of your own season binds you; players can differ | missing |  |
-| Costs and places as printed | exception: weather changes them; extra costs are ignored for free plays; forced discards happen at turn end; copy cards such as Spyglass Perch ignore weather on places | missing |  |
-| A worker is a worker | replaces: a great beast replaces one of your workers, goes anywhere a worker may, movable by Trailwarden Fox | missing |  |
-| Game ends on pass, then score | adds: right after passing you may pay your maps in order; you score every paid map | missing |  |
-| Solo setup | adds: rival gets a home tile and traveller; 2 maps per area (first face up) | missing |  |
-| Solo rival | adds: takes the map you leave; ignores weather; gets 3/2/1 point tokens when you take the free/1-cost/2-cost find card (book text says 3-cost for the third); at end scores all his maps | missing |  |
-| Other boxes | combination: book advises no other expansion material | missing |  |
+| Setup | adds: mountain board under the lower half; 1 face-down weather card per season; 3 find decks; home tile per player; players+1 map tiles face up on area 1, same number face down on areas 2 and 3; travellers on area 1; reveal winter weather | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Prepare for Season ends the action | adds: after every Prepare: explore = chart, discover, travel | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| (no base rule) | adds: chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all) | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| (no base rule) | adds: discover: reveal 3 find cards, keep 1: first free, second 1 card or 1 good, third 2 cards, 2 goods or one of each; others under their deck; find cards take no city space | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Card-playing abilities do not stack | adds: find-card discounts are card-playing abilities too | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| (no base rule) | adds: travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Same rules all game | exception: only the weather of your own season binds you; players can differ | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Costs and places as printed | exception: weather changes them; extra costs are ignored for free plays; forced discards happen at turn end; copy cards such as Spyglass Perch ignore weather on places | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| A worker is a worker | replaces: a great beast replaces one of your workers, goes anywhere a worker may, movable by Trailwarden Fox | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Game ends on pass, then score | adds: right after passing you may pay your maps in order; you score every paid map | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Solo setup | adds: rival gets a home tile and traveller; 2 maps per area (first face up) | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Solo rival | adds: takes the map you leave; ignores weather; gets 3/2/1 point tokens when you take the free/1-cost/2-cost find card (book text says 3-cost for the third); at end scores all his maps | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Other boxes | combination: book advises no other expansion material | ours: not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js |  |
+| Ours: set-up: 2 ledges on each of 4 steps, 4 open skies, players + 2 songs |  | ours: our own rule | ridge-test.js: off by default; on |
+| Ours: a climb is a turn, 1 step up, 2 ledges to pick from, paid with any goods |  | ours: our own rule | ridge-test.js: a climb is a turn |
+| Ours: two climbs a season, the climber stays at Prepare |  | ours: our own rule | ridge-test.js: two climbs a season |
+| Ours: cairns score 1, 1, 2, 2 and make the ledge 1 good cheaper |  | ours: our own rule | ridge-test.js: the first on a ledge |
+| Ours: each player follows the sky of their own season |  | ours: our own rule | ridge-test.js: skies |
+| Ours: the bell gives 4, 3, 2, 1 points and one song, then the climber slides home |  | ours: our own rule | ridge-test.js: the bell |
+| Ours: no song left, no more climbing |  | ours: our own rule | ridge-test.js: the bell |
+| Ours: solo rival stacks a cairn at each Prepare |  | ours: our own rule | ridge-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | ridge-test.js: 10 computer games together with High Water |
 
 ### Mountain box extras (2020, off by default): not started
 
@@ -638,249 +662,276 @@
 |---|---|---|---|
 | Needs the mountain box | adds: more find cards and beasts join its piles | missing |  |
 
-### The railway box (2022, off by default): not started
+### The railway box (2022, off by default (The Acorn Line, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Station board | 1 | 0 | missing | BOOK |
-| Guest cards | 32 | 0 | missing | BOOK |
-| Forest places | 3 | 0 | missing | BOOK |
-| New deck cards | 59 | 0 | missing | BOOK |
-| New special events | 9 | 0 | missing | BOOK |
-| New basic events | 2 | 0 | missing | BOOK |
-| Train car reward tiles | 18 | 0 | missing | BOOK |
-| Station bag | 1 | 0 | missing | BOOK |
-| Golden occupied tokens | 18 | 0 | missing | BOOK |
-| Reservation tokens | 6 | 0 | missing | BOOK |
-| Train tickets | 6 | 0 | missing | BOOK |
-| 6-point tokens | 20 | 0 | missing | BOOK |
-| Player power cards | 4 | 0 | missing | BOOK |
-| Critter figures | 24 | 0 | missing | BOOK |
-| Rewards on the 18 car tiles | 18 | 0 | not public: pictures only; not listed in book or web search | BOOK |
-| X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | 0 | missing | LIST |
-| X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 0 | missing | LIST |
-| X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 0 | missing | LIST |
-| X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 0 | missing | LIST |
-| X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
-| X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 0 | missing | LIST |
-| X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
-| X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 0 | missing | LIST |
-| X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | 0 | missing | LIST |
-| X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 0 | missing | LIST |
-| X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 0 | missing | LIST |
-| X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 0 | missing | LIST |
-| X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 0 | missing | LIST |
-| X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 0 | missing | LIST |
-| X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 0 | missing | LIST |
-| X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 0 | missing | LIST |
-| X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 0 | missing | LIST |
-| X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 0 | missing | LIST |
-| X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 0 | missing | LIST |
-| X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 0 | missing | LIST |
-| X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 0 | missing | LIST |
-| X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | missing | LIST |
-| X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | missing | LIST |
-| X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | missing | LIST |
-| Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | missing | BOOK |
-| Basic event: high flight: 3 purple cards: 3 pts | 1 | 0 | missing | BOOK |
-| X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | missing | LIST |
-| X9 special event 2: needs 9 buildings; 5 pts | 1 | 0 | missing | LIST |
-| X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 0 | missing | LIST |
-| X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 0 | missing | LIST |
-| X9 special event 5: needs 9 critters; 5 pts | 1 | 0 | missing | LIST |
-| X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 0 | missing | LIST |
-| X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 0 | missing | LIST |
-| X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 0 | missing | LIST |
-| X9 special event 9: needs 3 events achieved; 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 destination cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 2 of each colour: 9 pts | 1 | 0 | missing | LIST |
-| Guest: 15 cards: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 2 pebble left: 6 pts | 1 | 0 | missing | LIST |
-| Guest: more buildings than critters: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 unique cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 4 destination cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 purple cards: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 4 travelers: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 1 of each colour: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 4 resin left: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 4 purple cards: 4 pts | 1 | 0 | missing | LIST |
-| Guest: 6 travelers: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 5 green cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 2 workers on journey: 6 pts | 1 | 0 | missing | LIST |
-| Guest: more critters than buildings: 5 pts | 1 | 0 | missing | LIST |
-| Guest: at most 2 green cards: 10 pts | 1 | 0 | missing | LIST |
-| Guest: 5 twigs left: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 4 governance cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 critters and 6 buildings: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 3 basic events: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 6 governance cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 2 special events: 8 pts | 1 | 0 | missing | LIST |
-| Guest: 6 common cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 1 of each good left: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 10 point tokens: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 2 basic + 1 special event: 8 pts | 1 | 0 | missing | LIST |
-| Guest: 6 cards of one non-green colour: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 7 unique cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 9 common cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 7 travelers: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 3 berries left: 6 pts | 1 | 0 | missing | LIST |
-| Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded | 1 | 0 | missing | BOOK |
-| Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned | 1 | 0 | missing | BOOK |
-| Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned | 1 | 0 | missing | BOOK |
-| Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) | 1 | 0 | missing | BOOK |
-| Forest place I: 4 twigs | 1 | 0 | missing | LIST |
-| Forest place J: 2 twigs and 1 resin | 1 | 0 | missing | LIST |
-| Forest place K: copy any forest place | 1 | 0 | missing | LIST |
+| Station board | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Guest cards | 32 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Forest places | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| New deck cards | 59 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| New special events | 9 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| New basic events | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Train car reward tiles | 18 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Station bag | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Golden occupied tokens | 18 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Reservation tokens | 6 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Train tickets | 6 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| 6-point tokens | 20 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Player power cards | 4 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Critter figures | 24 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Rewards on the 18 car tiles | 18 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Basic event: high flight: 3 purple cards: 3 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 2: needs 9 buildings; 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 5: needs 9 critters; 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 9: needs 3 events achieved; 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 destination cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 of each colour: 9 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 15 cards: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 pebble left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: more buildings than critters: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 unique cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 destination cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 purple cards: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 travelers: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 1 of each colour: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 resin left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 purple cards: 4 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 travelers: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 5 green cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 workers on journey: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: more critters than buildings: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: at most 2 green cards: 10 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 5 twigs left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 governance cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 critters and 6 buildings: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 3 basic events: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 governance cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 special events: 8 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 common cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 1 of each good left: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 10 point tokens: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 basic + 1 special event: 8 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 cards of one non-green colour: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 7 unique cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 9 common cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 7 travelers: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 3 berries left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Forest place I: 4 twigs | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Forest place J: 2 twigs and 1 resin | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Forest place K: copy any forest place | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Ours: city cards, 5 kinds | 0 | 13 | ours: our own piece | OWN |
+| Ours: stations, 6 of 9 in play | 0 | 9 | ours: our own piece | OWN |
+| Ours: parcels, 4 open | 0 | 18 | ours: our own piece | OWN |
+| Ours: the train | 0 | 1 | ours: our own piece | OWN |
+| Ours: lamp posts, 3 for each player | 0 | 12 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Setup | adds: station board right of the board; guest deck split into 2 face-up piles; 3 deck cards face up on the station; 3 car tiles drawn onto the cars; 3 golden tokens, 1 ticket (outbound up), 1 reservation per player | missing |  |
-| Deck | adds: 59 new cards shuffled in | missing |  |
-| Critter free by occupied token on its named building | replaces: new cards use only golden tokens, placed on a building of the stated colour / unique / common; max 3 per game; lost with the card; only exception: the great tree may host a new critter with a normal token | missing |  |
-| Play from hand or Meadow | adds: also from the station; then take the car tile reward after the card is fully resolved, draw a new tile, refill from the deck | missing |  |
-| Meadow abilities (e.g. Lantern Rest) | exception: do not apply to station cards | missing |  |
-| (no base rule) | adds: hill spot: shared, 1 of yours; discard any 3 from Meadow/station, refill those from the deck, draw any 3 from Meadow/station into hand, may take 1 car tile reward, refill | missing |  |
-| (no base rule) | adds: station spot: shared, 1 of yours; discard 1 face-up guest, take one of the 2 face-up guests, take 1 car tile reward | missing |  |
-| (no base rule) | adds: guest points only if met at end; leftover goods may serve a guest and another bonus; empty guest pile: shuffle discards, split again; used tiles return only when the bag is empty | missing |  |
-| 4 basic events | adds: 2 more basic events (not with the river box) | missing |  |
-| 4 special events | replaces: new ones: shuffle all, or 2 new + 2 base, or only new; advised to drop card-dependent base events | missing |  |
-| A turn is worker, card or Prepare | adds: ticket actions: flip outbound ticket to move 1 deployed worker anywhere legal and activate it; after summer Prepare discard inbound ticket for one more move; not frog, great beast or permanent workers | missing |  |
-| A turn is worker, card or Prepare | adds: reserve action: put a Meadow or station card under your token; play it later for 1 good less (a card-playing ability, only one ability); flip to season side, usable again after Prepare; at Prepare may discard a held reservation; reserved card is in no zone | missing |  |
-| Spring Prepare gives +1 worker | removes: with player powers none; 4 new powers mix into the power deck (deal 2 keep 1, or 1 each if alone); not with great beasts | missing |  |
-| Solo rival | adds: gets no tokens, ticket, reservation; at his Prepare takes the highest face-up guest (you break ties) and scores it in full | missing |  |
-| Solo rival | adds: you play a station card: he gets 1 token and plays a card | missing |  |
-| Solo rival | adds: your golden tokens: 1st nothing, 2nd 2 tokens, 3rd 3 tokens | missing |  |
-| Solo rival | adds: you use a ticket, die: 1 nothing, 2-3 1 token, 4-5 2, 6-7 he plays a card, 8 1 token and a card | missing |  |
-| Solo rival | adds: you play a reserved card: he plays a card, then reveal 4 deck cards, he also plays one matching its colour, discard the rest | missing |  |
-| Modules | combination: tickets, reservations, or the new cards alone (then remove both copies of the station-discount building, still 3 golden tokens) may be used without the station; full box advised without the river or mountain box | missing |  |
+| Setup | adds: station board right of the board; guest deck split into 2 face-up piles; 3 deck cards face up on the station; 3 car tiles drawn onto the cars; 3 golden tokens, 1 ticket (outbound up), 1 reservation per player | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Deck | adds: 59 new cards shuffled in | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Critter free by occupied token on its named building | replaces: new cards use only golden tokens, placed on a building of the stated colour / unique / common; max 3 per game; lost with the card; only exception: the great tree may host a new critter with a normal token | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Play from hand or Meadow | adds: also from the station; then take the car tile reward after the card is fully resolved, draw a new tile, refill from the deck | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Meadow abilities (e.g. Lantern Rest) | exception: do not apply to station cards | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| (no base rule) | adds: hill spot: shared, 1 of yours; discard any 3 from Meadow/station, refill those from the deck, draw any 3 from Meadow/station into hand, may take 1 car tile reward, refill | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| (no base rule) | adds: station spot: shared, 1 of yours; discard 1 face-up guest, take one of the 2 face-up guests, take 1 car tile reward | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| (no base rule) | adds: guest points only if met at end; leftover goods may serve a guest and another bonus; empty guest pile: shuffle discards, split again; used tiles return only when the bag is empty | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| 4 basic events | adds: 2 more basic events (not with the river box) | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| 4 special events | replaces: new ones: shuffle all, or 2 new + 2 base, or only new; advised to drop card-dependent base events | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| A turn is worker, card or Prepare | adds: ticket actions: flip outbound ticket to move 1 deployed worker anywhere legal and activate it; after summer Prepare discard inbound ticket for one more move; not frog, great beast or permanent workers | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| A turn is worker, card or Prepare | adds: reserve action: put a Meadow or station card under your token; play it later for 1 good less (a card-playing ability, only one ability); flip to season side, usable again after Prepare; at Prepare may discard a held reservation; reserved card is in no zone | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Spring Prepare gives +1 worker | removes: with player powers none; 4 new powers mix into the power deck (deal 2 keep 1, or 1 each if alone); not with great beasts | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: gets no tokens, ticket, reservation; at his Prepare takes the highest face-up guest (you break ties) and scores it in full | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: you play a station card: he gets 1 token and plays a card | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: your golden tokens: 1st nothing, 2nd 2 tokens, 3rd 3 tokens | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: you use a ticket, die: 1 nothing, 2-3 1 token, 4-5 2, 6-7 he plays a card, 8 1 token and a card | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: you play a reserved card: he plays a card, then reveal 4 deck cards, he also plays one matching its colour, discard the rest | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Modules | combination: tickets, reservations, or the new cards alone (then remove both copies of the station-discount building, still 3 golden tokens) may be used without the station; full box advised without the river or mountain box | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Ours: set-up: 6 stations in a ring, 4 open parcels, one train |  | ours: our own rule | rails-test.js: off by default; on |
+| Ours: driving is a turn: 1 to 3 stations on, the driver uses the station |  | ours: our own rule | rails-test.js: driving is a turn; station |
+| Ours: the first station is free, each further one costs any 1 good |  | ours: our own rule | rails-test.js: the first station is free |
+| Ours: two drives a season |  | ours: our own rule | rails-test.js: two drives a season |
+| Ours: the driver may take 1 open parcel, at most 2 in care |  | ours: our own rule | rails-test.js: after the stop |
+| Ours: a parcel is delivered whoever drives, the thank-you is for its driver only |  | ours: our own rule | rails-test.js: a parcel is delivered |
+| Ours: lamp post: any 2 goods, 2 points, 1 berry when a rival stops there, at most 3 |  | ours: our own rule | rails-test.js: lamp post |
+| Ours: solo rival drives 1 station and delivers the dearest open parcel at each Prepare |  | ours: our own rule | rails-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | rails-test.js: 6 computer games with all boxes |
 
-### The misty wood box (2022, off by default): not started
+### The misty wood box (2022, off by default (The Quiet Fog, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Founder cards | 5 | 0 | missing | BOOK |
-| New allotment cards (replace the 8) | 8 | 0 | missing | BOOK |
-| More renowned cards | 10 | 0 | missing | BOOK |
-| Player power cards | 4 | 0 | missing | BOOK |
-| Critter figures (4 new kinds) | 26 | 0 | missing | BOOK |
-| Activity cards of the spider queen | 20 | 0 | missing | BOOK |
-| Plot cards | 33 | 0 | missing | BOOK |
-| Plan cards | 13 | 0 | missing | BOOK |
-| Personality cards | 8 | 0 | missing | BOOK |
-| Her scoring cards (levels 0-4) | 5 | 0 | missing | BOOK |
-| Her boards | 2 | 0 | missing | BOOK |
-| Spider queen figure | 1 | 0 | missing | BOOK |
-| Spider workers | 8 | 0 | missing | BOOK |
-| 12-sided die | 1 | 0 | missing | BOOK |
-| Season tokens (double-sided) | 2 | 0 | missing | LIST |
-| Web tokens | 14 | 0 | missing | LIST |
-| Function of each of the 8 new allotment cards | 8 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| Actions printed on each of the 20 activity cards | 20 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| Cost, points and named home card of the 10 renowned cards and 5 founder cards | 15 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | 0 | missing | BOOK |
-| X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | 0 | missing | BOOK |
-| X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival | 1 | 0 | missing | BOOK |
-| X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token | 1 | 0 | missing | BOOK |
-| X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space | 1 | 0 | missing | BOOK |
-| X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable | 1 | 0 | missing | BOOK |
-| X10 card 7: on play and production 3 berries + 1 good per allotment | 1 | 0 | missing | BOOK |
-| X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods | 1 | 0 | missing | BOOK |
-| X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton | 1 | 0 | missing | BOOK |
-| X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8 | 1 | 0 | missing | BOOK |
-| X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card | 1 | 0 | missing | BOOK |
-| X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment | 1 | 0 | missing | BOOK |
-| X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself | 1 | 0 | missing | BOOK |
-| X10 card 14: end 2 pts per common building | 1 | 0 | missing | BOOK |
-| X10 card 15: 1 good after playing a critter; up to 2 cards after a building | 1 | 0 | missing | BOOK |
-| Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player | 1 | 0 | missing | BOOK |
-| Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space | 1 | 0 | missing | BOOK |
-| Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | 0 | missing | BOOK |
-| Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble | 1 | 0 | missing | BOOK |
-| X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | 0 | missing | BOOK |
-| X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | 0 | missing | BOOK |
-| X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it | 1 | 0 | missing | BOOK |
-| X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it | 1 | 0 | missing | BOOK |
-| X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies | 1 | 0 | missing | BOOK |
-| X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded | 1 | 0 | missing | BOOK |
-| X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again | 1 | 0 | missing | BOOK |
-| X10 temper card 8: adjacent cards cost 1 extra berry, even free plays | 1 | 0 | missing | BOOK |
-| X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good) | 1 | 0 | missing | BOOK |
-| X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods | 1 | 0 | missing | BOOK |
-| X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) | 1 | 0 | missing | BOOK |
-| X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim | 1 | 0 | missing | BOOK |
-| X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose | 1 | 0 | missing | BOOK |
-| X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce | 1 | 0 | missing | BOOK |
-| X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce | 1 | 0 | missing | BOOK |
-| X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good) | 1 | 0 | missing | BOOK |
-| X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none | 1 | 0 | missing | BOOK |
-| X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 | 1 | 0 | missing | BOOK |
-| X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot | 1 | 0 | missing | BOOK |
-| X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality | 1 | 0 | missing | BOOK |
-| X10 long plan card 13: each purple card you play gives her its base points | 1 | 0 | missing | BOOK |
-| X10 plot card 1: blue card played: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good | 1 | 0 | missing | BOOK |
-| X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 | 1 | 0 | missing | BOOK |
-| X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 | 1 | 0 | missing | BOOK |
-| X10 plot card 5: 3 random hand cards to her; 1 good each to keep | 1 | 0 | missing | BOOK |
-| X10 plot card 6: 3 hand cards turned, unusable | 1 | 0 | missing | BOOK |
-| X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep | 1 | 0 | missing | BOOK |
-| X10 plot card 8: 4 exclusive basic places closed to you | 1 | 0 | missing | BOOK |
-| X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good | 1 | 0 | missing | BOOK |
-| X10 plot card 10: 2 tokens to her per hand card; discard first to reduce | 1 | 0 | missing | BOOK |
-| X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards | 1 | 0 | missing | BOOK |
-| X10 plot card 12: each red card played or visited: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 13: forest visits give her 2; blocks her spiders | 1 | 0 | missing | BOOK |
-| X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent | 1 | 0 | missing | BOOK |
-| X10 plot card 16: destination visits cost 2 goods/cards | 1 | 0 | missing | BOOK |
-| X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card | 1 | 0 | missing | BOOK |
-| X10 plot card 18: your critters face down, as closed shop | 1 | 0 | missing | BOOK |
-| X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved | 1 | 0 | missing | BOOK |
-| X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced | 1 | 0 | missing | BOOK |
-| X10 plot card 21: 2 discards before a free play by occupied token | 1 | 0 | missing | BOOK |
-| X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 | 1 | 0 | missing | BOOK |
-| X10 plot card 23: purple played: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 25: green play costs 2 cards/goods, not reducible | 1 | 0 | missing | BOOK |
-| X10 plot card 26: forest visit costs 1 good or card | 1 | 0 | missing | BOOK |
-| X10 plot card 27: like berry jam for resin places | 1 | 0 | missing | BOOK |
-| X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it | 1 | 0 | missing | BOOK |
-| X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 31: green played: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 | 1 | 0 | missing | BOOK |
-| X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders | 1 | 0 | missing | BOOK |
+| Founder cards | 5 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| New allotment cards (replace the 8) | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| More renowned cards | 10 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Player power cards | 4 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Critter figures (4 new kinds) | 26 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Activity cards of the spider queen | 20 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Plot cards | 33 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Plan cards | 13 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Personality cards | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Her scoring cards (levels 0-4) | 5 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Her boards | 2 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Spider queen figure | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Spider workers | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| 12-sided die | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Season tokens (double-sided) | 2 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | LIST |
+| Web tokens | 14 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | LIST |
+| Function of each of the 8 new allotment cards | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Actions printed on each of the 20 activity cards | 20 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Cost, points and named home card of the 10 renowned cards and 5 founder cards | 15 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 7: on play and production 3 berries + 1 good per allotment | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 14: end 2 pts per common building | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 15: 1 good after playing a critter; up to 2 cards after a building | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 8: adjacent cards cost 1 extra berry, even free plays | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good) | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good) | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 13: each purple card you play gives her its base points | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 1: blue card played: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 5: 3 random hand cards to her; 1 good each to keep | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 6: 3 hand cards turned, unusable | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 8: 4 exclusive basic places closed to you | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 10: 2 tokens to her per hand card; discard first to reduce | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 12: each red card played or visited: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 13: forest visits give her 2; blocks her spiders | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 16: destination visits cost 2 goods/cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 18: your critters face down, as closed shop | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 21: 2 discards before a free play by occupied token | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 23: purple played: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 25: green play costs 2 cards/goods, not reducible | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 26: forest visit costs 1 good or card | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 27: like berry jam for resin places | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 31: green played: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Ours: city cards, 5 kinds | 0 | 13 | ours: our own piece | OWN |
+| Ours: wonders, 4 open | 0 | 10 | ours: our own piece | OWN |
+| Ours: fog patches, at most 5 | 0 | 5 | ours: our own piece | OWN |
+| Ours: wisps | 0 | 1 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Deck | adds: founder cards: 5 shuffled in (experienced players) | missing |  |
-| 8 allotment cards | replaces: replaced by 8 new allotments, often with a choice of 1 of 2 effects and other costs | missing |  |
-| Renowned cards (x3) | adds: 10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied | missing |  |
-| Spring Prepare gives +1 worker | removes: with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one) | missing |  |
-| Solo opponent or 2 players | adds: new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players | missing |  |
-| (no base rule) | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | missing |  |
-| (no base rule) | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | missing |  |
-| Seat order | replaces: she starts; solo alternates | missing |  |
-| Opponent rules | exception: she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it | missing |  |
-| Giving to an opponent | exception: cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target | missing |  |
-| Turn | adds: her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can | missing |  |
-| (no base rule) | adds: limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible | missing |  |
-| (no base rule) | adds: actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare) | missing |  |
-| (no base rule) | adds: spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens | missing |  |
-| (no base rule) | adds: destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market) | missing |  |
-| (no base rule) | adds: tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right | missing |  |
-| (no base rule) | adds: she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free | missing |  |
-| Game ends when all pass | replaces: ends when all people passed and she finishes autumn; trophy cards go into her city even when full (jester discarded); one last free basic event | missing |  |
-| Win by more points; tie break by events | replaces: you must score more; a tie loses | missing |  |
-| Scoring | adds: she: card base values, tokens, journey, events, plus level bonuses: per 0-value card 0,1,1,1,2; per purple/renowned/railway card 0,0,1,2,3; each special event 3,4,5,6,6; keepsake 3,4,5,6,7; activity point gain = level 0-4 | missing |  |
-| Modules | combination: personalities; plans and plots are solo only, never both, no other boxes with them | missing |  |
-| Plots | adds: new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing | missing |  |
-| Solo rival (old schemer) | combination: not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power | missing |  |
-| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city | missing |  |
-| With mountain box | combination: remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | missing |  |
-| With jubilee box | combination: 2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle | missing |  |
-| With railway box | combination: 12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2 | missing |  |
-| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card | missing |  |
+| Deck | adds: founder cards: 5 shuffled in (experienced players) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| 8 allotment cards | replaces: replaced by 8 new allotments, often with a choice of 1 of 2 effects and other costs | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Renowned cards (x3) | adds: 10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Spring Prepare gives +1 worker | removes: with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Solo opponent or 2 players | adds: new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Seat order | replaces: she starts; solo alternates | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Opponent rules | exception: she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Giving to an opponent | exception: cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Turn | adds: her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Game ends when all pass | replaces: ends when all people passed and she finishes autumn; trophy cards go into her city even when full (jester discarded); one last free basic event | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Win by more points; tie break by events | replaces: you must score more; a tie loses | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Scoring | adds: she: card base values, tokens, journey, events, plus level bonuses: per 0-value card 0,1,1,1,2; per purple/renowned/railway card 0,0,1,2,3; each special event 3,4,5,6,6; keepsake 3,4,5,6,7; activity point gain = level 0-4 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Modules | combination: personalities; plans and plots are solo only, never both, no other boxes with them | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Plots | adds: new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Solo rival (old schemer) | combination: not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With mountain box | combination: remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With jubilee box | combination: 2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With railway box | combination: 12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Ours: set-up: fog on 2 places, 4 open wonders |  | ours: our own rule | fog-test.js: off by default; on |
+| Ours: a foggy place works as always; a candle for any 1 good gives 2 wisps and clears it |  | ours: our own rule | fog-test.js: a worker in the fog; fog on a forest place |
+| Ours: the candle may be left, then the fog stays |  | ours: our own rule | fog-test.js: the candle may be left |
+| Ours: at every Prepare fog settles on one more place, never on more than 5 |  | ours: our own rule | fog-test.js: at every Prepare |
+| Ours: taking a wonder is a turn, paid in wisps, one of each |  | ours: our own rule | fog-test.js: taking a wonder |
+| Ours: each wonder does what it says |  | ours: our own rule | fog-test.js: wonder; Lost Key; gifts at once |
+| Ours: two unused wisps score 1 point |  | ours: our own rule | fog-test.js: two unused wisps |
+| Ours: solo rival takes the cheapest wonder at each Prepare |  | ours: our own rule | fog-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | fog-test.js: 6 computer games with all boxes |
 
 ### Collector table pieces (2019, off by default): not started
 

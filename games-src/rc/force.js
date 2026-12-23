@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','moves.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','ai.js'];
 const src=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';UI.pause=true;';
 let bad=0,runs=0;const fails={};
 for(const scen of ['marooned','hexed','stranded','settlers'])for(let seed=0;seed<3;seed++){

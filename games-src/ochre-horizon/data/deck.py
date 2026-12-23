@@ -279,9 +279,10 @@ for c in CORPS:
 RN=dict(mc='credit',steel='steel',ti='titanium',plant='plant',energy='energy',heat='heat')
 def res(n,r): return '%d %s%s'%(n,RN[r],'s' if n!=1 and r in('mc','plant') else '')
 def kinds(n,k): return '%d %s%s'%(n,k,'' if n==1 or k=='science' else 's')
-PER=dict(plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
+PER=dict(parties='party in which you have a delegate',bare='empty space beside your tiles',plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
 def per(o):
     k=o['per'].split(':');d=o.get('div',1)
+    if k[0]=='pair': return 'per pair of '+' and '.join(k[1].split(','))+' tags you have'
     if k[0]=='tags': return 'per '+' and '.join(k[1].split(','))+' tag you have'
     if k[0]=='tag': return 'per %s tag you have'%k[1] if d==1 else 'per %d %s tags you have'%(d,k[1])
     if o['per']=='here': return 'for each %s here'%o['_res']+(', at most %d'%o['max'] if o.get('max') else '')
@@ -308,11 +309,30 @@ def op(o,c):
     if k=='temp': return 'Raise the temperature %d step%s.'%(n,'' if n==1 else 's')
     if k=='oxy': return 'Raise oxygen %d step%s.'%(n,'' if n==1 else 's')
     if k=='ocean': return ('Place an ocean' if n==1 else 'Place %d oceans'%n)+(' on a land space' if o.get('where') else '')+'.'+(' You may remove %d credits from one owner of a tile beside it.'%o['flood'] if o.get('flood') else '')
-    if k=='tr': return '+%d rating.'%n
+    if k=='tr': return '%s%d rating.'%('+' if n>0 else '',n)
     if k=='trper': return '+%d rating %s.'%(n,per(o))
+    if k=='tile' and o.get('again'): return 'Place a city and take the bonus printed on its space three times.'
     if k=='tile': return WHOLE.get(o.get('where')) or 'Place %s%s.'%(TILES[o['t']],WH.get(o.get('where'),''))+(' +1 production of that metal.' if o.get('mine') else '')
     if k=='draw': return 'Draw %d card%s.'%(n,'' if n==1 else 's')
     if k=='look': return 'Look at the top card: buy it for %d, or drop it.'%o['pay'] if o['pay'] else 'Look at %d cards, keep %d.'%(n,o['keep'])
+    if k=='anyres': return 'Gain %d cube%s of one kind you choose.'%(n,'' if n==1 else 's')
+    if k=='payany': return 'Pay %d cube of any kind.'%n
+    if k=='board': return 'Draw a head start: drop it, or pay 12 credits and take 1 cube from here to play it.'
+    if k=='allup': return 'Every open outpost marker goes up %d steps.'%n
+    if k=='cashany': return 'Take any number of %ss from here for as many cubes of one kind.'%c['res']
+    if k=='floorprod': return 'Every production of yours under 1 becomes 1.'
+    if k=='recess': return 'Each rival loses 5 credits and 1 credit production.'
+    if k=='govstep': return 'Raise one track a step, or place an ocean, without rating or bonus.'
+    if k=='sellhand': return 'Drop any number of cards: %d credits for each.'%n
+    if k=='passnow': return 'This is also your pass.'
+    if k=='spread': return 'Add 1 to each of %d different cards of yours that already hold something.'%n
+    if k=='survey': return 'Turn over %d cards: Zohra cards are yours free, the others you may buy.'%n
+    if k=='delegate' and o.get('per'): return 'Add a delegate of yours to a party %s.'%per(o)
+    if k=='delegate': return ('Add a delegate of yours to a party.' if n==1 else 'Add %d delegates of yours to one party.'%n if o.get('same') else 'Add %d delegates of yours, each to any party.'%n)
+    if k=='oust': return 'Send a delegate home who does not lead a party.'
+    if k=='swapdel': return 'Put a delegate of yours in the place of a neutral one who does not lead.'
+    if k=='chair': return 'Your delegate becomes chairman.'
+    if k=='sellprod': return 'Give up 1 production of any kind for %d of that kind.'%n
     if k=='settle': return 'Settle an outpost%s.'%(', even where you already have one' if o.get('any') else '')
     if k=='fleet': return 'You get one more ship.'
     if k=='markers': return 'Move the marker of one outpost tile up a step and that of another one down a step.'
@@ -327,6 +347,7 @@ def op(o,c):
     if k=='spend': return 'Take %s from any card of yours.'%kinds(n,o['kind'])
     if k=='cashres': return 'Take any number of %ss from here: %s for each.'%(c['res'],res(n,r))
     if k=='again': return 'Use an action once more that you already used this generation.'
+    if k=='addres' and o.get('per'): return 'Add %s here %s.'%(kinds(n,c['res']),per(o))
     if k=='addres' and o.get('mine'):
         what=kinds(n,o['kind']) if o.get('kind') else '%d of its own kind'%n
         return ('Add %s to %s%scard.'%(what,'another ' if o.get('other') else 'a ',o['tag']+' ' if o.get('tag') else '')).replace('to a card','to any card of yours')
@@ -344,6 +365,7 @@ def op(o,c):
     if k=='claim': return 'Mark a free land space: only you may build there.'
     if k=='next': return 'Your next card this generation costs %d less.'%o['disc'] if o.get('disc') else 'Planet requirements of your next card this generation may be %d steps off.'%o['slack']
     if k=='reveal': return 'Turn over the top card. If it has a %s tag, %s'%(o['tag'],low(ops(o['do'],c)))
+    if k=='find' and o.get('icon') in('"party"','"req"'): return 'Turn over cards until you find %d that need%s %s. Keep those, drop the rest.'%(n,'s' if n==1 else '','a party' if 'party' in o['icon'] else 'something')
     if k=='find': return 'Turn over cards until you find %d %s. Keep those, drop the rest.'%(n,'with a %s tag'%o['tag'] if o.get('tag') else 'that show a %s'%o['icon'] if o.get('icon') else 'without a tag')
     if k=='lowprod': return '+%d to the lowest of your productions.'%n
     if k=='openers': return 'Draw %d head starts, play 1, drop the others.'%n
@@ -371,6 +393,20 @@ def eff(e,c):
     if k=='stdDisc': return 'The power project costs you %d less.'%n
     if k=='greenCost': return 'A greenery costs you %d plants.'%n
     if k=='pays': return 'When you pay for a card with %s tag, each %s here is worth %d credits.'%(an(e['tag']),c['res'],n)
+    if k=='onLead': return 'Each time you become leader of a party: '+low(ops(e['do'],c))
+    if k=='onGive': return 'Each time this card gets %s: '%an(c['res'])+low(ops(e['do'],c))
+    if k=='skipTR': return 'You do not get the first step of rating in each action phase.'
+    if k=='onAct': return 'Once in each action in which a production of yours rises: '+low(ops(e['do'],c))
+    if k=='onTR': return 'Each step your rating rises: '+low(ops(e['do'],c))
+    if k=='onStep' and e.get('own'): return 'Each time you raise Zohra a step: '+low(ops(e['do'],c))
+    if k=='onTrade': return 'Each time you trade: '+low(ops(e['do'],c))
+    if k=='freeGoals': return 'Goals and prizes cost you nothing.'
+    if k=='onPlain': return 'Each time you play a card without a tag: gain 4 credits. With exactly 1 tag: gain 1 credit.'
+    if k=='onTwo': return 'Each time you play a card with 2 or more tags: '+low(ops(e['do'],c))
+    if k=='paysStd': return 'When you buy a project, each %s here is worth %d credits.'%(c['res'],n)
+    if k=='influence': return '+%d influence in the council.'%n
+    if k=='seaBonus': return 'A tile beside the sea gives you %d credits per ocean instead of 2.'%n
+    if k=='calm': return 'At each harvest, if your rating did not rise this generation: add 1 %s here and gain %d credits.'%(c['res'],n)
     if k=='tradeDisc': return 'Trading costs you %d less, whatever you pay with.'%n
     if k=='tradeStep': return 'Before you trade you may move that marker up %d step%s.'%(n,'' if n==1 else 's')
     if k=='newKind': return 'Each time you play a kind of tag you did not have yet (not on events): '+low(ops(e['do'],c))
@@ -387,7 +423,11 @@ def eff(e,c):
 def price(l,c):
     w=[]
     for o in l:
-        if o['op']=='lose': w.append('pay '+res(o['n'],o['r'])+(' (%s counts too)'%RN[o['pay']] if o.get('pay') else ''))
+        if o['op']=='lose' and o.get('less'): w.append('pay 12 credits, 1 less for each Zohra tag you have,')
+        elif o['op']=='lose': w.append('pay '+res(o['n'],o['r'])+(' (%s counts too)'%RN[o['pay']] if o.get('pay') else ''))
+        elif o['op']=='drop': w.append('drop a card')
+        elif o['op']=='payany': w.append('pay 1 cube of any kind')
+        elif o['op']=='spend': w.append('take %s from any cards of yours'%kinds(o['n'],o['kind']))
         elif o['op']=='prod': w.append('give up %d %s production'%(-o['n'],RN[o['r']]))
         else: w.append('take %s from here'%kinds(o['n'],c['res']))
     return ' and '.join(w)

@@ -831,11 +831,17 @@
      "source": "BOOK"
     },
     {
-     "rule": "Four players: only own nations march, fight, rise and step; cards with a player's sign only for him",
-     "state": "part",
+     "rule": "Four players: only own nations march, fight, rise and step",
+     "state": "in",
      "test": "party-test.js: a Levy steps only his own nations; cards for one player",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Four players: the player's sign printed on an event card",
+     "state": "not public",
+     "test": "",
      "source": "BOOK",
-     "note": "The printed sign on each card is not public: our 36 one-player cards follow from the nation or champion the card names"
+     "note": "The book explains the sign, no public list says which cards carry it (searched: card lists, card databases, forum). Our 36 one-player cards follow from the nation or champion the card names. Photograph needed"
     },
     {
      "rule": "Four players: mixed armies, who leads them",
@@ -861,7 +867,8 @@
      "test": "party-test.js: the Court: own conquests minus own losses; equal: both",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x1",
@@ -927,14 +934,23 @@
     },
     {
      "rule": "The three wood cards",
-     "change": "With the hidden peoples: another card for him; the march of the wood or a call of the wood makes him level 2",
+     "change": "With the hidden peoples: a call of the wood or a march of the wood makes him level 2",
      "kind": "combination",
-     "state": "missing",
+     "state": "in",
+     "test": "peoples-test.js: the walking oak and the wood",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The three wood cards",
+     "change": "With the hidden peoples: his second card",
+     "kind": "combination",
+     "state": "not public",
      "test": "",
      "source": "BOOK",
-     "note": "His second card: only this sentence is public"
+     "note": "Only the sentence that it exists is public; its text was found nowhere. Photograph needed"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x2",
@@ -1239,10 +1255,10 @@
      "rule": "Seven heroes start beside the relic",
      "change": "Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step",
      "kind": "adds",
-     "state": "part",
+     "state": "in",
      "test": "keepers-test.js: the council",
      "source": "BOOK",
-     "note": "A hill boy lost in a battle turns up next door: the game picks the region (beside friends first), the player does not. A free action needs a turn of the Court, so it cannot be used once all its dice are spent."
+     "note": "A hill boy lost in a battle turns up next door: the Empire says where"
     },
     {
      "rule": "Two sides",
@@ -1252,7 +1268,8 @@
      "test": "keepers-test.js: three and four players",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x3",
@@ -1313,17 +1330,25 @@
      "what": "Cards of the peoples, Empire",
      "published": 20,
      "ours": 20,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed"
+     "note": "All 20 are in with their text"
     },
     {
      "what": "Cards of the peoples, Court",
      "published": 20,
      "ours": 20,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "All 20 are in. The sign of five of them (which die plays them besides the Decree die) is in no public list: photograph needed"
+     "note": "All 20 are in with their text"
+    },
+    {
+     "what": "Signs on five Empire and five Court cards of the peoples (which die plays them)",
+     "published": 10,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "In no public list; ours: the Decree die and the face that fits the card. Photograph needed"
     },
     {
      "what": "Call cards, Empire",
@@ -1456,28 +1481,28 @@
      "rule": "The fire-ships",
      "change": "Corsairs at war; 3 figures; coast, Golden City and the ford fortress; carry two units each, 4 regions or 2 and attack; 5 in a region",
      "kind": "adds",
-     "state": "part",
-     "test": "peoples-test.js: entry, cards of the Court",
+     "state": "in",
+     "test": "peoples-test.js: who goes along is the player's choice",
      "source": "BOOK",
-     "note": "As the tribes: they go along when most of the army goes and the region is allowed"
+     "note": "The player says how many go along with an army; the computer takes all when most of the army goes"
     },
     {
      "rule": "The hill tribes",
      "change": "Hierophant in play; 2 in each town of the Cult; 2 regions alone, or with an army; 3 in a region",
      "kind": "adds",
-     "state": "part",
-     "test": "peoples-test.js: entry, figures and armies",
+     "state": "in",
+     "test": "peoples-test.js: who goes along is the player's choice",
      "source": "BOOK",
-     "note": "They may go along with an army; the game decides: they go when most of the army goes"
+     "note": "The player says how many go along with an army; the computer takes all when most of the army goes"
     },
     {
      "rule": "The spiders",
      "change": "Relic not at home; 1 in the black wood and 1 at the pass; 2 regions, or with an army",
      "kind": "adds",
-     "state": "part",
-     "test": "peoples-test.js: entry, cards of the Court",
+     "state": "in",
+     "test": "peoples-test.js: who goes along is the player's choice",
      "source": "BOOK",
-     "note": "As the tribes: they go along when most of the army goes"
+     "note": "The player says how many go along with an army; the computer takes all when most of the army goes"
     },
     {
      "rule": "Who is out",
@@ -1491,10 +1516,10 @@
      "rule": "Two sides",
      "change": "Three players a hand of 3; the leading player draws; both may use the die",
      "kind": "combination",
-     "state": "part",
-     "test": "peoples-test.js: whole games by the computer",
+     "state": "in",
+     "test": "peoples-test.js: three and four players",
      "source": "BOOK",
-     "note": "The two players of a side share one hand of six cards of the peoples"
+     "note": "Each player his own hand of 3; the leading player draws and may hand one on"
     },
     {
      "rule": "Both boxes",
@@ -1504,7 +1529,8 @@
      "test": "peoples-test.js: whole games by the computer",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x4",
@@ -1515,15 +1541,15 @@
     {
      "what": "Card of the eagles, Empire",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Answer card, Court",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -1532,19 +1558,21 @@
      "rule": "The relic walks",
      "change": "Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "Against the computer: it finds a good reason one half of the time"
     },
     {
      "rule": "Hands are secret",
      "change": "The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x5",
@@ -1590,10 +1618,10 @@
     {
      "what": "Other forms of the smith",
      "published": 2,
-     "ours": 1,
-     "state": "part",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK",
-     "note": "His form for the council comes with the keepers of the lamps"
+     "note": "The second one with the council of the keepers"
     }
    ],
    "rules": [
@@ -1665,20 +1693,21 @@
      "rule": "Heroes at home",
      "change": "With the council: the smith starts in Chalkeia or Dytika",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "Waits for the council of the keepers of the lamps"
+     "state": "in",
+     "test": "keepers-test.js: two homes to choose from",
+     "source": "BOOK"
     },
     {
      "rule": "Governors",
      "change": "With the five governors: those of the Smiths and of Hydrea are not used, two cards stay",
      "kind": "combination",
-     "state": "missing",
+     "state": "not public",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Belongs to the box of the governors, most of whose cards are not public"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x6",
@@ -1898,7 +1927,8 @@
      "test": "",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x7",
@@ -1909,15 +1939,15 @@
     {
      "what": "Card of the Empire",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Card of the Court",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -1926,35 +1956,38 @@
      "rule": "Decks are secret",
      "change": "Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Leaders roll again",
      "change": "Battle half: the crowned ranger or an awake governor rests: the Court has no roll again",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "The awake governor belongs to the box we do not have"
     },
     {
      "rule": "Hands are secret",
      "change": "The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "The second glass is a card of the box of the governors: without that box the seen card always goes back into the deck"
     },
     {
      "rule": "Leaders roll again",
      "change": "Battle half: up to 5 rider leadership rests, the Empire has as much less",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x8",
@@ -2100,7 +2133,8 @@
      "source": "FORUM",
      "note": "The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages"
     }
-   ]
+   ],
+   "offered": false
   }
  ]
 }

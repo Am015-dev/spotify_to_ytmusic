@@ -180,116 +180,116 @@
 |---|---|---|---|
 | Market decks as in the box | adds: each extra card is shuffled into its deck (item or artifact) | not public: how to add them is not written on the pages read |  |
 
-### Two solo add-ons: crew goals and fierce crew (2021, off by default): not started
+### Two solo add-ons: crew goals and fierce crew (2021, off by default: Alone, then More for the table: goals (2, 3 or 4), first goal worth 4, fierce crew): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Crew goal cards | 5 | 0 | missing | BOOK |
-| Fierce rival tiles (one per action kind) | 5 | 0 | missing: also in the x7 box | BOOK |
+| Crew goal cards | 5 | 5 | in: test x3-test.js G1 | BOOK |
+| Fierce rival tiles (one per action kind) | 5 | 5 | in: test x3-test.js F1, F13 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Rival has no goals | adds: each round, before your first turn, 3 of 5 goals are laid face up; a goal the rival already met is swapped | missing |  |
-| Rival score | adds: first to meet a goal: you flip it and nothing happens; the rival flips it and takes a 2-point temple tile. Six spare 2-point tiles; three of them change into one 6-point tile when they run out | missing |  |
-| Goals | adds: buy an item; buy an artifact; discover a ruin; move the magnifier; have many figures on the board (rival 3, you 2). Free actions count; one turn can meet several | missing |  |
-| 3 goals per round | adds: options: 2 or 4 goals; or the first goal is worth 4 | missing |  |
-| Calm or bold rival tiles only | replaces: each pair may now be calm, bold or fierce: +1 per bold, +2 per fierce, difficulty 0 to 10 | missing |  |
-| Rival has one marker | adds: rival also gets a notebook | missing |  |
-| Fierce research | replaces: in round 5 the magnifier moves twice (can take two temple tiles) | missing |  |
-| Fierce guardian tile | replaces: after beating a guardian (or researching when none) the rival also moves its notebook, never above the magnifier; the notebook takes bonus tiles and scores | missing |  |
-| Fierce buy | replaces: one tile buys two cards of the shown type: highest and lowest value | missing |  |
-| Fierce discover | replaces: if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack) | missing |  |
-| The two add-ons | combination: may be used alone or together; with both, the notebook does not count for the magnifier goal | missing |  |
+| Rival has no goals | adds: each round, before your first turn, 3 of 5 goals are laid face up; a goal the rival already met is swapped | in | x3-test.js G1, G2, G11 |
+| Rival score | adds: first to meet a goal: you flip it and nothing happens; the rival flips it and takes a 2-point temple tile. Six spare 2-point tiles; three of them change into one 6-point tile when they run out | in | x3-test.js G3, G4, G9 |
+| Goals | adds: buy an item; buy an artifact; discover a ruin; move the magnifier; have many figures on the board (rival 3, you 2). Free actions count; one turn can meet several | in | x3-test.js G5, G6, G7, G8 |
+| 3 goals per round | adds: options: 2 or 4 goals; or the first goal is worth 4 | in | x3-test.js G10 |
+| Calm or bold rival tiles only | replaces: each pair may now be calm, bold or fierce: +1 per bold, +2 per fierce, difficulty 0 to 10 | in | x3-test.js F1, F2, F13 |
+| Rival has one marker | adds: rival also gets a notebook | in | x3-test.js F4, F7 |
+| Fierce research | replaces: in round 5 the magnifier moves twice (can take two temple tiles) | in | x3-test.js F3 |
+| Fierce guardian tile | replaces: after beating a guardian (or researching when none) the rival also moves its notebook, never above the magnifier; the notebook takes bonus tiles and scores | in | x3-test.js F4, F5, F6 |
+| Fierce buy | replaces: one tile buys two cards of the shown type: highest and lowest value | in | x3-test.js F9, F10 |
+| Fierce discover | replaces: if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack) | in | x3-test.js F11, F12 |
+| The two add-ons | combination: may be used alone or together; with both, the notebook does not count for the magnifier goal | in | x3-test.js F8, F14 |
 
-### Leaders and two temples (2021, off by default): not started
+### Leaders and two temples (2021, off by default: New finds, Leaders, Which climb, Red moon (each alone or together)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Item cards | 18 | 0 | missing: functions not public | BOOK |
-| Artifact cards | 12 | 0 | missing: functions not public | BOOK |
-| Ruin tiles level 1 | 5 | 0 | missing: rewards not public | BOOK |
-| Deep ruin tiles level 2 | 3 | 0 | missing: rewards not public | BOOK |
-| Guardian tiles | 5 | 0 | missing: prices and gifts not public | BOOK |
-| Idol tiles (4 spare; needed for the ember track) | 4 | 0 | missing: gifts not public | BOOK |
-| Helper tiles | 3 | 0 | missing: skills not public | BOOK |
-| New card details of this box | 46 | 0 | not public: function of each new card, ruin, guardian, idol and helper is not in the rule book text; searched rule book and web; the hobby database refused access (403) | BOOK |
-| Replacement artifact and replacement digging helper (used with leaders) | 2 | 0 | missing | BOOK |
-| Research overlay board with two new tracks (mimic, ember) | 1 | 0 | missing | BOOK |
-| Leader boards | 6 | 0 | missing | BOOK |
-| Leader starting cards | 24 | 0 | missing | BOOK |
-| Extra figure (marshal) | 1 | 0 | missing | BOOK |
-| Bird marker (hawker) | 1 | 0 | missing | BOOK |
-| Case tile (scholar) | 1 | 0 | missing | BOOK |
-| Snack tokens (rambler) | 3 | 0 | missing | BOOK |
-| Random leader tokens | 6 | 0 | missing | BOOK |
-| Camp tent tiles | 4 | 0 | missing | BOOK |
-| Second moon marker (variant) | 1 | 0 | missing | BOOK |
+| Item cards | 18 | 18 | in: test x4-test.js i41 to i58, V-free | LIST |
+| Artifact cards | 12 | 12 | in: test x4-test.js a36 to a47 | LIST |
+| Ruin tiles level 1 | 5 | 5 | in: test x4-test.js V-r11 to V-r15 | BOOK |
+| Deep ruin tiles level 2 | 3 | 3 | in: test x4-test.js V-d07 to V-d09, d09-draw | BOOK |
+| Guardian tiles | 5 | 5 | in: test x4-test.js V-g16 to V-g20, g16-gift to g20-gift | BOOK |
+| Idol tiles (4 spare; needed for the ember track) | 4 | 4 | in: test x4-test.js V-idols, S1 | BOOK |
+| Helper tiles | 3 | 3 | in: test x4-test.js H-scribe, H-guide, H-tracker | BOOK |
+| New card details of this box | 46 | 46 | in: found 22 Dec, late: every piece read one by one from the public pictures of the table-top version; test x4-test.js, one per piece | PHOTO |
+| Replacement artifact and replacement digging helper (used with leaders) | 2 | 2 | in: test x4-test.js a47 | BOOK |
+| Research overlay board with two new tracks (mimic, ember) | 1 | 1 | in: test x4-test.js T1 to T9, W1 to W12 | BOOK |
+| Leader boards | 6 | 6 | in: test x4-test.js L1 to L5, M1 to Y6 | BOOK |
+| Leader starting cards | 24 | 24 | in: test x4-test.js L4, M3 to M5, F4, F5, B2 to B4, P4, E5, E6, Y2 to Y6 | BOOK |
+| Extra figure (marshal) | 1 | 1 | in: test x4-test.js M1 | BOOK |
+| Bird marker (hawker) | 1 | 1 | in: test x4-test.js F1, F2 | BOOK |
+| Case tile (scholar) | 1 | 1 | in: test x4-test.js P3 | BOOK |
+| Snack tokens (rambler) | 3 | 3 | in: test x4-test.js E1, E2 | BOOK |
+| Random leader tokens | 6 | 6 | in: test x4-test.js L2 | BOOK |
+| Camp tent tiles | 4 | 4 | ours: only marks the colour and who has passed; the pawn colour and the word "passed" in the score row do that | BOOK |
+| Second moon marker (variant) | 1 | 1 | in: test x4-test.js S3 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up of helpers: 3 stacks of 4 | replaces: stacks of 5; far shore: 4, 4 and one of 3 to 5 | missing |  |
-| All idols used up in set-up | adds: 4 spare idols (used by the ember track, else boxed) | missing |  |
-| New cards and tiles | adds: are mixed into the base decks at once; no other rule change | missing |  |
-| One digging helper and one key artifact as printed | replaces: with leaders both are swapped for their new printings | missing |  |
-| Same deck and board for all | replaces: each player takes a leader (pick freely or draw); own board and 4 starting cards plus the usual 2 Dread; any colour; turn order and starting goods as usual | missing |  |
-| 4 idol slots, filled from the left, five gifts | replaces: leader slots have a blue kind with one extra gift per leader (only in blue slots); slots may be used in any order; the five old gifts work in every slot | missing |  |
-| Marshal: set-up | exception: 3 figures. Empty-slot values 1,2,3,4; blue gift: coin-or-compass side shows compass plus Plane sign | missing |  |
-| Marshal: camp action | adds: main action once a round: put a free figure on the camp space and use the silver side of a helper still in supply; that figure counts for nothing else and cannot be moved; home at round end | missing |  |
-| Marshal: cards | replaces: coin card (car sign); trip card: a compass, or pay 1 coin for two Plane signs (car or plane sign as printed); radio card (free): 1 figure placed coin, 2 coin or compass, 3 coin or compass or tablet, none = cannot be played; hidden-dread card: -2 points, no effect, when exiled gain a Dread card to play area and a compass | missing |  |
-| Hawker: bird track | adds: bird marker starts on the first space and moves 1 at the start of every round, also round 1; also by 2 starting cards, the blue gift (compass + bird), or instead of a guardian gift; stays at the last space | missing |  |
-| Hawker: calling the bird back | adds: any turn take the reward of its space or any earlier one, bird goes to start; early rewards are free actions; the two ruin rewards (use any found level 1 / level 2 ruin, even occupied) are main actions; not reset at round end; from the last reward choose any of the first three | missing |  |
-| Hawker: cards | replaces: coin card; compass or bird +1; bond card (free) by guardians beaten: 0 coin, 1+ coin or exile, 3+ coin or exile or third option (bird and coin); tracking: compass, and if you discover this turn draw 2 guardians keep 1, other to the bottom | missing |  |
-| Patron: set-up | exception: coins on rounds II to V of the row; a delivery card starts in hand, then draw 4 | missing |  |
-| Patron: income | adds: at the start of rounds II-V after drawing, take that round's coin | missing |  |
-| Patron: delivery card | exception: when you buy or gain an item it goes to your hand; never in the deck; back in hand at each round start even from exile | missing |  |
-| Patron: cards | replaces: coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ any of three (the third shown on the card: a discounted buy) | missing |  |
-| Scholar: own artifact shelf | adds: 3 artifacts from the deck face up beside the board; any artifact buy may take from the row or the shelf | missing |  |
-| Scholar: shelf refill | adds: first time the shelf is empty: 1 compass to the case and 3 new artifacts; only once | missing |  |
-| Scholar: case | adds: case compasses only buy artifacts; case tablets only pay the use-from-hand price of an artifact; round II, IV give a compass, III, V a tablet to the case | missing |  |
-| Scholar: cards | replaces: coin; compass or case-resource/exile option; compass and may swap a shelf artifact with a row one; language card by artifacts in play area (not shelf): 0 coin, 1 coin or case compass, 2+ all three | missing |  |
-| Rambler: one figure | replaces: only 1 figure and 3 snack tokens: 2 on the board, the third arrives in round III | missing |  |
-| Rambler: reuse | exception: spend a snack to send the placed figure to another ruin: pay the snack price (none, 1 coin or 1 compass) and the usual trip; the left site keeps the snack; you may never return there; others ignore it; leaving a guarded site this way gives no Dread; snacks come back at round end; not used for relocate effects | missing |  |
-| Rambler: cards | replaces: coin; compass or (snack on card) use a ruin; coin or (snack on card) tablet plus the gift of an idol on an undiscovered site; scouting: compass, and on discovery draw 2 ruin tiles keep 1, other to the bottom | missing |  |
-| Seer: extra Dread | adds: after every draw-up add a Dread card to hand (6 cards); skipped if the deck is empty | missing |  |
-| Exiled Dread returns to the supply | replaces: the Seer keeps exiled Dread (also fear tiles) in a ritual pile: no minus points | missing |  |
-| Seer: rituals | adds: return 2 Dread: coin and compass; 3: buy an artifact 3 compasses cheaper; 4: beat your guardian for free. Ritual via card effect or blue gift is a main action, not free | missing |  |
-| Seer: 4 idol slots | exception: 5 slots with values 1,2,2,3,4; the first and the blue 2 give a Dread card when used (an exile gift may remove it at once) | missing |  |
-| Seer: cards | replaces: four cards, each with a travel/compass or coin side, an exile side, or exile-this-card to perform a ritual (only if the pile can pay); the fourth also lets a discovery this turn swap the idol gift for an exile | missing |  |
-| Temple of the near or far board | replaces: mimic track overlay, either board side (far side advised): all bonus tiles are secret stacks (one per player), chooser picks one; a second from the same stack is possible by the notebook | missing |  |
-| Research track | replaces: mimic: one space holds a face-up artifact of price exactly 3 compasses (redraw until found); only the magnifier goes there, may use it free when arriving; notebook takes the other path even above; nobody can buy it; its row rewards include: use a supply helper then put it under its stack; new silver helper or upgrade; use any found level 1 ruin; refresh two helpers | missing |  |
-| Temple reachable only at the top | adds: new tracks: one row below the temple you may research-buy a 6 or 2 tile, two rows below a 2 tile; 11 only from the temple | missing |  |
-| Research costs are goods | adds: some steps also cost travel signs | missing |  |
-| Track | adds: ember: a face-down guardian bars a row; revealed when any magnifier reaches it; nobody passes until beaten; a research marker there counts as a figure (pay as main action, or card effects; not guardian-moving effects); round end: 1 Dread per own marker beside it unbeaten | missing |  |
-| Track | replaces: ember rewards: use any empty level 1 ruin then destroy it and its guardian and put a spare idol there (rediscoverable); one row gives 2 Dread; one gives coin or compass; some idol costs; temple arrival points 28, 26, 25, 24 | missing |  |
-| Mimic and ember track numbers | replaces: row prices, row points and tile places are printed only as pictures (book p.19-20): transcribe before building; ember picture is readable, mimic board is not shown large | not public: rule book pictures; web search |  |
-| At round end exile 1 item and 1 artifact beside the moon marker | replaces: variant second marker: exile 2 and 2 | missing |  |
-| Alone: rival idols | adds: a new idol kind counts 3 for the rival too | missing |  |
-| Alone: ember track | exception: rival does not reveal the guardian; its Overcome tile beats the temple guardian first of all; its research passes it | missing |  |
-| With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | missing |  |
-| Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | missing |  |
+| Set-up of helpers: 3 stacks of 4 | replaces: stacks of 5; far shore: 4, 4 and one of 3 to 5 | in | x4-test.js S2 |
+| All idols used up in set-up | adds: 4 spare idols (used by the ember track, else boxed) | in | x4-test.js W8, S1 |
+| New cards and tiles | adds: are mixed into the base decks at once; no other rule change | in | x4-test.js S1 |
+| One digging helper and one key artifact as printed | replaces: with leaders both are swapped for their new printings | in | x4-test.js a47 |
+| Same deck and board for all | replaces: each player takes a leader (pick freely or draw); own board and 4 starting cards plus the usual 2 Dread; any colour; turn order and starting goods as usual | in | x4-test.js L1, L2 |
+| 4 idol slots, filled from the left, five gifts | replaces: leader slots have a blue kind with one extra gift per leader (only in blue slots); slots may be used in any order; the five old gifts work in every slot | in | x4-test.js L3, L5 |
+| Marshal: set-up | exception: 3 figures. Empty-slot values 1,2,3,4; blue gift: coin-or-compass side shows compass plus Plane sign | in | x4-test.js M1 |
+| Marshal: camp action | adds: main action once a round: put a free figure on the camp space and use the silver side of a helper still in supply; that figure counts for nothing else and cannot be moved; home at round end | in | x4-test.js M2 |
+| Marshal: cards | replaces: coin card (car sign); trip card: a compass, or pay 1 coin for two Plane signs (car or plane sign as printed); radio card (free): 1 figure placed coin, 2 coin or compass, 3 coin or compass or tablet, none = cannot be played; hidden-dread card: -2 points, no effect, when exiled gain a Dread card to play area and a compass | in | x4-test.js M3, M4, M5 |
+| Hawker: bird track | adds: bird marker starts on the first space and moves 1 at the start of every round, also round 1; also by 2 starting cards, the blue gift (compass + bird), or instead of a guardian gift; stays at the last space | in | x4-test.js F1, F3 |
+| Hawker: calling the bird back | adds: any turn take the reward of its space or any earlier one, bird goes to start; early rewards are free actions; the two ruin rewards (use any found level 1 / level 2 ruin, even occupied) are main actions; not reset at round end; from the last reward choose any of the first three | in | x4-test.js F2 |
+| Hawker: cards | replaces: coin card; compass or bird +1; bond card (free) by guardians beaten: 0 coin, 1+ coin or exile, 3+ coin or exile or third option (bird and coin); tracking: compass, and if you discover this turn draw 2 guardians keep 1, other to the bottom | in | x4-test.js F4, F5 |
+| Patron: set-up | exception: coins on rounds II to V of the row; a delivery card starts in hand, then draw 4 | in | x4-test.js B2 |
+| Patron: income | adds: at the start of rounds II-V after drawing, take that round's coin | in | x4-test.js B1 |
+| Patron: delivery card | exception: when you buy or gain an item it goes to your hand; never in the deck; back in hand at each round start even from exile | in | x4-test.js B2, B3 |
+| Patron: cards | replaces: coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ or wake a helper | in | x4-test.js B4 |
+| Scholar: own artifact shelf | adds: 3 artifacts from the deck face up beside the board; any artifact buy may take from the row or the shelf | in | x4-test.js P1 |
+| Scholar: shelf refill | adds: first time the shelf is empty: 1 compass to the case and 3 new artifacts; only once | in | x4-test.js P2 |
+| Scholar: case | adds: case compasses only buy artifacts; case tablets only pay the use-from-hand price of an artifact; round II, IV give a compass, III, V a tablet to the case | in | x4-test.js P3 |
+| Scholar: cards | replaces: coin; compass or case-resource/exile option; compass and may swap a shelf artifact with a row one; language card by artifacts in play area (not shelf): 0 coin, 1 coin or case compass, 2+ all three | in | x4-test.js P4 |
+| Rambler: one figure | replaces: only 1 figure and 3 snack tokens: 2 on the board, the third arrives in round III | in | x4-test.js E1 |
+| Rambler: reuse | exception: spend a snack to send the placed figure to another ruin: pay the snack price (none, 1 coin or 1 compass) and the usual trip; the left site keeps the snack; you may never return there; others ignore it; leaving a guarded site this way gives no Dread; snacks come back at round end; not used for relocate effects | in | x4-test.js E2, E3, E4, E7 |
+| Rambler: cards | replaces: coin; compass or (snack on card) use a ruin; coin or (snack on card) tablet plus the gift of an idol on an undiscovered site; scouting: compass, and on discovery draw 2 ruin tiles keep 1, other to the bottom | in | x4-test.js E5, E6 |
+| Seer: extra Dread | adds: after every draw-up add a Dread card to hand (6 cards); skipped if the deck is empty | in | x4-test.js Y1 |
+| Exiled Dread returns to the supply | replaces: the Seer keeps exiled Dread (also fear tiles) in a ritual pile: no minus points | in | x4-test.js Y2 |
+| Seer: rituals | adds: return 2 Dread: coin and compass; 3: buy an artifact 3 compasses cheaper; 4: beat your guardian for free. Ritual via card effect or blue gift is a main action, not free | in | x4-test.js Y3, Y5 |
+| Seer: 4 idol slots | exception: 5 slots with values 1,2,2,3,4; the first and the blue 2 give a Dread card when used (an exile gift may remove it at once) | in | x4-test.js Y4 |
+| Seer: cards | replaces: four cards, each with a travel/compass or coin side, an exile side, or exile-this-card to perform a ritual (only if the pile can pay); the fourth also lets a discovery this turn swap the idol gift for an exile | in | x4-test.js Y2, Y3, Y6 |
+| Temple of the near or far board | replaces: mimic track overlay, either board side (far side advised): all bonus tiles are secret stacks (one per player), chooser picks one; a second from the same stack is possible by the notebook | in | x4-test.js T6, W12 |
+| Research track | replaces: mimic: one space holds a face-up artifact of price exactly 3 compasses (redraw until found); only the magnifier goes there, may use it free when arriving; notebook takes the other path even above; nobody can buy it; its row rewards include: use a supply helper then put it under its stack; new silver helper or upgrade; use any found level 1 ruin; refresh two helpers | in | x4-test.js T5 |
+| Temple reachable only at the top | adds: new tracks: one row below the temple you may research-buy a 6 or 2 tile, two rows below a 2 tile; 11 only from the temple | in | x4-test.js T7 |
+| Research costs are goods | adds: some steps also cost travel signs | in | x4-test.js T9, W10 |
+| Track | adds: ember: a face-down guardian bars a row; revealed when any magnifier reaches it; nobody passes until beaten; a research marker there counts as a figure (pay as main action, or card effects; not guardian-moving effects); round end: 1 Dread per own marker beside it unbeaten | in | x4-test.js W5, W6, W7 |
+| Track | replaces: ember rewards: use any empty level 1 ruin then destroy it and its guardian and put a spare idol there (rediscoverable); one row gives 2 Dread; one gives coin or compass; some idol costs; temple arrival points 28, 26, 25, 24 | in | x4-test.js W2, W3, W4, W8, W10 |
+| Mimic and ember track numbers | replaces: row prices, row points and tile places are printed only as pictures (book p.19-20): transcribe before building; ember picture is readable, mimic board is not shown large | in | x4-test.js T1, T2, T8, W1, W2 |
+| At round end exile 1 item and 1 artifact beside the moon marker | replaces: variant second marker: exile 2 and 2 | in | x4-test.js S3 |
+| Alone: rival idols | adds: a new idol kind counts 3 for the rival too | in | x4-test.js S4 |
+| Alone: ember track | exception: rival does not reveal the guardian; its Overcome tile beats the temple guardian first of all; its research passes it | in | x4-test.js W11 |
+| With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | in | rules-test.js x4, leaders, mimic, ember, x4all |
+| Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | in | x4-test.js i47, i48, i50, i57, i58, a41 |
 
-### The second story and two more temples (2023, off by default): not started
+### The second story and two more temples (2023, off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Item cards | 21 | 0 | missing: functions mostly not public | BOOK |
-| Artifact cards | 13 | 0 | missing: functions mostly not public | BOOK |
-| Guardian tiles | 3 | 0 | missing: two are birds used in story chapter 1 | BOOK |
-| Helper tiles | 4 | 0 | missing | BOOK |
-| Idol tiles | 8 | 0 | missing | BOOK |
-| Ruin tiles level 1 that draw encounter cards | 4 | 0 | missing | BOOK |
-| Deep ruin tile that draws an encounter card | 1 | 0 | missing | BOOK |
-| Research overlay board with two tracks (cascade, root) | 1 | 0 | missing | BOOK |
-| Waterfall tiles (cascade prices) | 2 | 0 | missing | BOOK |
-| Encounter cards (6 story decks: 10, 10, 8, 10, 10, 8) | 56 | 0 | missing | BOOK |
-| Function of the new cards, helpers, idols, guardians and encounters | None | 0 | not public: rule book and story book give names and a few notes only; web search found no list; the hobby database refused access (403) | BOOK |
-| Leader boards (reporter, tinkerer) | 2 | 0 | missing | BOOK |
-| Leader starting cards | 8 | 0 | missing | BOOK |
-| Monkey helper of the tinkerer | 1 | 0 | missing | BOOK |
-| Gold cogs | 8 | 0 | missing | BOOK |
-| Newspaper tiles | 4 | 0 | missing | BOOK |
-| Article tokens | 15 | 0 | missing | BOOK |
-| Random leader tokens | 2 | 0 | missing | BOOK |
+| Item cards | 21 | 21 | in: test x5-test.js V-i59 to V-i79, i59 to i79 | BOOK |
+| Artifact cards | 13 | 13 | in: test x5-test.js V-a48 to V-a60, a48 to a60 | BOOK |
+| Guardian tiles | 3 | 3 | in: test x5-test.js g21-g23 | BOOK |
+| Helper tiles | 4 | 4 | in: test x5-test.js H1 | BOOK |
+| Idol tiles | 8 | 8 | in: test x5-test.js I1, I2 | BOOK |
+| Ruin tiles level 1 that draw encounter cards | 4 | 4 | in: test x5-test.js S1, E1 | BOOK |
+| Deep ruin tile that draws an encounter card | 1 | 1 | in: test x5-test.js S1 | BOOK |
+| Research overlay board with two tracks (cascade, root) | 1 | 1 | in: test x5-test.js C1 to C11, R1 to R11 | BOOK |
+| Waterfall tiles (cascade prices) | 2 | 2 | in: test x5-test.js C5 | BOOK |
+| Encounter cards (6 story decks: 10, 10, 8, 10, 10, 8) | 56 | 56 | in: test x5-test.js E1 to E20; deck 6 is for the story | BOOK |
+| Function of the new cards, helpers, idols, guardians and encounters | 109 | 109 | in: read one by one from scans of the pieces (22 Dec 2026); test x5-test.js, a rule each; encounters: E4 to E20 | PHOTO |
+| Leader boards (reporter, tinkerer) | 2 | 2 | in: test x5-test.js N1 to N9, K1 to K8 | BOOK |
+| Leader starting cards | 8 | 8 | in: test x5-test.js N1, N4, N8, K2, K6, K7 | BOOK |
+| Monkey helper of the tinkerer | 1 | 1 | in: test x5-test.js K5 | BOOK |
+| Gold cogs | 8 | 8 | in: test x5-test.js K3, K4 | BOOK |
+| Newspaper tiles | 4 | 4 | in: test x5-test.js N5, N6 | BOOK |
+| Article tokens | 15 | 15 | in: test x5-test.js N3, N4 | BOOK |
+| Random leader tokens | 2 | 2 | ours: the program draws a leader ("Draw one"), no token to see | BOOK |
 | Story: message birds | 2 | 0 | missing | BOOK |
 | Story: chapter overview cards (solo and two-player) | 12 | 0 | missing | BOOK |
 | Story: rival figures in red | 4 | 0 | missing | BOOK |
@@ -301,27 +301,27 @@
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| New cards and tiles | adds: for a standard game mix all into the base decks (1 to 4 players); they stay usable for the story | missing |  |
-| Ruin stacks | adds: 5 new ruin tiles make you draw from an encounter deck: choose the left effect now or keep the card for the right effect (free action if marked, else your main action), then discard; story marks have no effect in a standard game; chapter 6 cards are story only | missing |  |
-| New idols | adds: mixed with the old ones; needed for the root track; one gift: take a 2-point temple tile free (nothing if none) | missing |  |
-| Leaders | adds: two more leaders, combinable with x4 leaders; without x4 two simple leaders (panner: base deck with a pan and a hat card; walker: with boots and a watch card, base board) fill 3 to 4 players | missing |  |
-| Notebook never above the magnifier | exception: Reporter: may be one row higher; notebook starts on top | missing |  |
-| Reporter: articles | adds: one article token under each level 1 and deep ruin space; 2 (two players: 3) feature articles on the board; write = free action: pay one of the site trip signs while standing there; feature articles only by the investigate card | missing |  |
-| Reporter: newspapers | adds: draw 2 of 4 tiles, random side; spend a written article on an action (free or main as marked), each once; rows fill top down; a full row of 4 articles opens a blue idol slot (values 2,3,4) | missing |  |
-| Reporter: cards | replaces: coin and may move a top supply helper under its stack; reporting by written articles: 0-1 coin, 2+ coin or tablet, 5+ coin and tablet; a compass card; investigate: compass and may pay a sign to write a feature. Blue gift: tablet and Plane sign | missing |  |
-| Tinkerer: wheel | adds: wheel with 4 fixed silver cogs and 4 empty gold places; silver turn = rotate 90 degrees, pick 1 of the 2 silver effects on the right; gold turn = rotate, then if the right gold place is filled use that gold cog or both neighbouring silver ones, else one silver | missing |  |
-| Tinkerer: gold cogs | adds: 8 cogs in 4 pairs; 3 pairs on rounds I, III, V (pick 1, place in any empty place, box the other), 1 pair for the teamwork card | missing |  |
-| Tinkerer: monkey helper | exception: joins at round III; may make 3 helpers; refreshable but never exchanged or dropped | missing |  |
-| Tinkerer: cards | replaces: tinkering by gold cogs: 1 coin; 2 adds silver turn; 3+ adds gold turn; other 3 cards include a teamwork card that adds a spare cog; blue gift: coin, compass, silver turn (values 1,2,3,4) | missing |  |
-| Draw from the top | adds: new effect: draw from the bottom of your deck | missing |  |
-| Cascade track | adds: shortcut bridge straight to the temple, paid with an unused idol | missing |  |
-| Cascade track | adds: one level 1 ruin tile per player lies face down on a hidden space: only the magnifier goes there, looks, uses one, puts it under the stack; notebook goes around (may pass it); solo: rival discards the top one | missing |  |
-| Cascade track | replaces: two waterfall tiles cover two prices; each time the space above is researched the tile slides, changing the price; temple arrival 20, 18, 17, 16 | missing |  |
-| Root track | adds: two stacks of 1 idol per player face down; a notebook arriving picks one, gains gift and idol | missing |  |
-| Root track | adds: two idol chambers: a magnifier arriving may put an unused idol on a free slot for its reward, else loses the chance; extra temple-tile rows before the top; one price exiles an artifact; rewards include refresh a used guardian, use an undiscovered idol gift, discounted item then bottom draw; arrival 27, 25, 24, 23 | missing |  |
-| Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | not public: text of the book has no numbers |  |
-| Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | missing |  |
-| Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | missing |  |
+| New cards and tiles | adds: for a standard game mix all into the base decks (1 to 4 players); they stay usable for the story | in | x5-test.js V-count |
+| Ruin stacks | adds: 5 new ruin tiles make you draw from an encounter deck: choose the left effect now or keep the card for the right effect (free action if marked, else your main action), then discard; story marks have no effect in a standard game; chapter 6 cards are story only | in | x5-test.js S1, E1 to E3, E20 |
+| New idols | adds: mixed with the old ones; needed for the root track; one gift: take a 2-point temple tile free (nothing if none) | in | x5-test.js I1, I2 |
+| Leaders | adds: two more leaders, combinable with x4 leaders; without x4 two simple leaders (panner: base deck with a pan and a hat card; walker: with boots and a watch card, base board) fill 3 to 4 players | in | x5-test.js K9, K10 |
+| Notebook never above the magnifier | exception: Reporter: may be one row higher; notebook starts on top | in | x5-test.js N2 |
+| Reporter: articles | adds: one article token under each level 1 and deep ruin space; 2 (two players: 3) feature articles on the board; write = free action: pay one of the site trip signs while standing there; feature articles only by the investigate card | in | x5-test.js N3, N4 |
+| Reporter: newspapers | adds: draw 2 of 4 tiles, random side; spend a written article on an action (free or main as marked), each once; rows fill top down; a full row of 4 articles opens a blue idol slot (values 2,3,4) | in | x5-test.js N5 to N7 |
+| Reporter: cards | replaces: coin and may move a top supply helper under its stack; reporting by written articles: 0-1 coin, 2+ coin or tablet, 5+ coin and tablet; a compass card; investigate: compass and may pay a sign to write a feature. Blue gift: tablet and Plane sign | in | x5-test.js N1, N8, N9 |
+| Tinkerer: wheel | adds: wheel with 4 fixed silver cogs and 4 empty gold places; silver turn = rotate 90 degrees, pick 1 of the 2 silver effects on the right; gold turn = rotate, then if the right gold place is filled use that gold cog or both neighbouring silver ones, else one silver | in | x5-test.js K1, K2 |
+| Tinkerer: gold cogs | adds: 8 cogs in 4 pairs; 3 pairs on rounds I, III, V (pick 1, place in any empty place, box the other), 1 pair for the teamwork card | in | x5-test.js K3, K4, K7 |
+| Tinkerer: monkey helper | exception: joins at round III; may make 3 helpers; refreshable but never exchanged or dropped | in | x5-test.js K5 |
+| Tinkerer: cards | replaces: tinkering by gold cogs: 1 coin; 2 adds silver turn; 3+ adds gold turn; other 3 cards include a teamwork card that adds a spare cog; blue gift: coin, compass, silver turn (values 1,2,3,4) | in | x5-test.js K6 to K8 |
+| Draw from the top | adds: new effect: draw from the bottom of your deck | in | x5-test.js i60 |
+| Cascade track | adds: shortcut bridge straight to the temple, paid with an unused idol | in | x5-test.js C8 |
+| Cascade track | adds: one level 1 ruin tile per player lies face down on a hidden space: only the magnifier goes there, looks, uses one, puts it under the stack; notebook goes around (may pass it); solo: rival discards the top one | in | x5-test.js C6, C7, C11 |
+| Cascade track | replaces: two waterfall tiles cover two prices; each time the space above is researched the tile slides, changing the price; temple arrival 20, 18, 17, 16 | in | x5-test.js C2, C5 |
+| Root track | adds: two stacks of 1 idol per player face down; a notebook arriving picks one, gains gift and idol | in | x5-test.js R4, R5 |
+| Root track | adds: two idol chambers: a magnifier arriving may put an unused idol on a free slot for its reward, else loses the chance; extra temple-tile rows before the top; one price exiles an artifact; rewards include refresh a used guardian, use an undiscovered idol gift, discounted item then bottom draw; arrival 27, 25, 24, 23 | in | x5-test.js R3, R6, R7, R8, R10 |
+| Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | in | x5-test.js C1 to C4, C9, R1 to R4, R9 |
+| Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | in | x5-test.js R11 |
+| Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | in | x5-test.js i71, a51, i78, a56, i77 |
 | Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | missing |  |
 | Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | missing |  |
 | Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing |  |

@@ -24,17 +24,55 @@ var BOX = [
       '<b>Trade</b> (an action): pay 9 credits, 3 energy or 3 titanium and send your ship to a tile without one. You get what the marker shows. Then every settler there gets the settler bonus, once for each cube. Then the marker falls back to just behind the last cube.',
       'After the harvest the ships come home and every marker goes up a step. Everybody has one ship; some cards give another.',
       'Three tiles are closed until somebody has a card that can hold their microbes, animals or floaters.', '49 new cards and 5 companies join the piles.',
-      'Alone you start with 2 credit production less, get four tiles and give one back.'] }
+      'Alone you start with 2 credit production less, get four tiles and give one back.'] },
+  { k: 'x6', name: 'The council', line: 'Six parties, news and influence.', opts: [[false, 'Off'], [true, 'On']],
+    rules: ['Six parties sit in the council. One rules: its policy works for everybody in the action phase. You have seven delegates. As an action you send one to a party: one a generation free, more for 5 credits each.',
+      'Who has most delegates in a party leads it; to take over you need more, not the same. The party with most delegates is the strongest.',
+      'Influence, 0 to 3: 1 for the chairman, 1 for leading the strongest party, 1 for another delegate of yours there. It makes good news better and bad news milder.',
+      'After the harvest, in this order: everybody loses 1 rating; the event under "Now" happens, for everybody; the strongest party takes power and gives its bonus, its leader becomes chairman and gets 1 rating, its other delegates go home; the events move on and bring neutral delegates. Not after the last harvest.',
+      '<b>Policies.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.policy; }).join(' '),
+      '<b>Bonuses on taking power.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.bonus + '.'; }).join(' '),
+      '16 new cards and 5 companies join the piles. Many need a party in power, or two delegates of yours in it.', 'What an event counts stops at 5, before influence, unless it says otherwise. Oceans and warmth that an event brings pay nobody; a finished track is left alone.',
+      'The goal High Standing needs a rating of 26 instead of 35. At the end each party you lead and the chairman are worth 1 point.', 'Four events come only when the sister planet and the outposts are also in play.'.replace('Four', 'Five')] },
+  { k: 'x7', name: 'Second helping', line: 'More head starts. Needs that box.', opts: [[false, 'Off'], [true, 'On'], ['wide', 'Wide choice']],
+    rules: ['25 more head starts, 24 projects and 5 companies. It always comes together with the box Head start.',
+      'These head starts can have actions and effects that last. They work like blue cards but never count as blue cards.',
+      'Many cards belong to the sister planet, the outposts or the council. A card whose box is not in play stays out.',
+      'A head start you cannot carry out is dropped for 15 credits.', '<b>Wide choice:</b> you choose from three companies and six head starts instead of two and four, and keep one and two as always.'] }
 ];
+// ---------- the council ----------
+function delRow(k) { var y = OH.G.co.par[k], s = '', o = Object.keys(y.n).sort(function (a, b) { return (y.lead === +b) - (y.lead === +a) || y.n[b] - y.n[a]; }); o.forEach(function (p) { for (var i = 0; i < y.n[p]; i++) s += '<i class="dl' + (y.lead === +p && !i ? ' ld' : '') + '" style="' + (+p < 0 ? '--pc:#9a9a94' : pc(+p)) + '"></i>'; }); return s || '<small>nobody</small>'; }
+function partyHTML(k, btn) { var C = OH.G.co, Y = OH.MAP.PARTY[k]; return '<div class="pty' + (C.rule === k ? ' ru' : '') + '" style="--y:' + Y.col + '"><i class="gb cd">' + A.gl(Y.i) + '</i><div class="pn"><b>' + Y.name + '</b>' + (C.rule === k ? '<em>rules</em>' : '') + (C.dom === k ? '<em class="st">strongest</em>' : '') + '<div class="dls">' + delRow(k) + '</div></div>' + (btn || '') + '</div>'; }
+function eventHTML(when, id) { var e = OH.EVENTS[id]; return '<div class="evn"><b>' + when + ': ' + (e ? e.name : 'nothing yet') + '</b>' + (e ? '<br><small>' + e.text + '</small>' : '') + '</div>'; }
+function councilWin() {
+  var G = OH.G, C = G.co, P = P0(), my = myTurn(), free = P.lobby && P.del > 0, can = my && P.del > 0 && (free || OH.cash(0) >= 5), Y = OH.MAP.PARTY[C.rule];
+  openWin('The council', '<p><b>' + Y.name + ' rule.</b> ' + Y.policy + '</p>' + (Y.act ? '<p><button class="btn go" data-pol="1"' + (my && OH.policyOk(0) ? '' : ' disabled') + '>Pay 10 for it</button></p>' : '') + '<p>Chairman: ' + (C.chair < 0 ? 'neutral' : chip(C.chair, who(C.chair))) + '. Your influence: <b>' + OH.influence(0) + '</b>. Delegates left: ' + P.del + '.</p><div class="ptys">' + Object.keys(OH.MAP.PARTY).map(function (k) { return partyHTML(k, '<button class="btn" data-lob="' + k + '"' + (can ? '' : ' disabled') + '>' + (free ? 'Send' : 'Send 5') + '</button>'); }).join('') + '</div><h3 style="margin-top:12px">News</h3><div class="evs">' + eventHTML('Now', C.now) + eventHTML('Next', C.coming) + eventHTML('Later', C.distant) + '</div>', '', { w: 1000, k: 'council' });
+}
+function councilMini() { var C = OH.G.co, e = OH.EVENTS[C.now]; return '<button class="cmini" data-w="council" style="--y:' + OH.MAP.PARTY[C.rule].col + '"><b>' + A.gl('council') + OH.MAP.PARTY[C.rule].name + ' rule</b><small>Influence ' + OH.influence(0) + (e ? '. After this harvest: ' + e.name : '') + '</small></button>'; }
+function councilAsk(h, d) {   // a delegate to send, or one to send home
+  if (h === 'party') openWin(from(d) + (d.n > 1 ? d.n + ' delegates' + (d.same ? ' to one party' : '') : 'a delegate') + ': where to?', '<div class="ptys">' + d.list.map(function (k) { return partyHTML(k, '<button class="btn go" data-party="' + k + '">Send</button>'); }).join('') + '</div>', '', { stay: true, peek: true, k: 'qparty', w: 1000 });
+  else openWin(from(d) + (d.swap ? 'whose place?' : 'who goes home?'), '<div class="seg" style="flex-direction:column;align-items:stretch">' + d.list.map(function (x) { return '<button class="row wood" data-deleg="' + x.k + ',' + x.o + '" style="min-height:52px">' + (x.o < 0 ? '<b>Neutral</b>' : chip(x.o, who(x.o))) + '<span class="nx">' + OH.MAP.PARTY[x.k].name + '</span></button>'; }).join('') + '</div>', '', { stay: true, peek: true, k: 'qdeleg', w: 640 });
+}
+// what the council did at the turn of the generation, told once above the new cards
+function newsHTML() {
+  var N = OH.G.news; if (!N || !N.now || N.gen !== OH.G.gen - 1) return ''; var a = N.was[0], b = N.now[0], o = [], e = OH.EVENTS[N.event];
+  [['tr', 'rating'], ['mc'], ['steel'], ['ti'], ['plant'], ['energy'], ['heat'], ['cards', 'cards']].forEach(function (x) { var n = b[x[0]] - a[x[0]]; if (n) o.push(sgn(n) + ' ' + (x[1] || resName(x[0], n))); });
+  return '<div class="evn" style="margin-bottom:10px"><b>' + (e ? 'News: ' + e.name + '.' : 'The council met.') + '</b> <small>' + (e ? e.text + ' ' : '') + OH.MAP.PARTY[N.rule].name + ' rule now' + (N.chair < 0 ? '' : ', ' + (N.chair ? who(N.chair) + ' is' : 'you are') + ' chairman') + '.</small><br>For you: <b>' + (o.join(', ') || 'no change') + '</b></div>';
+}
+function councilTap(d) {
+  if (d.lob) { closeWin(); act({ t: 'lobby', k: d.lob }); } else if (d.pol) { closeWin(); act({ t: 'policy' }); } else if (d.party) { closeWin(); act({ t: 'party', k: d.party }); } else if (d.deleg) { var a = d.deleg.split(','); closeWin(); act({ t: 'deleg', k: a[0], o: +a[1] }); } else return false; return true;
+}
 // ---------- the outposts ----------
 function outShort(k) { var T = OH.MAP.OUT[k]; return { c: T, build: opsWord(T.build), bonus: opsWord(T.bonus) }; }
 function opsWord(l) { return l.map(function (o) { var n = o.n || 1; return o.op === 'prod' ? '+' + n + ' ' + resName(o.r, 1) + ' production' : o.op === 'gain' ? n + ' ' + resName(o.r, n) : o.op === 'ocean' ? 'an ocean' : o.op === 'draw' ? n + (n > 1 ? ' cards' : ' card') : o.op === 'drop' ? 'then drop 1' : n + ' ' + o.kind + (n > 1 ? 's' : '') + ' on a card'; }).join(', '); }
 function outCell(k, i) { var T = OH.MAP.OUT[k], v = T.steps[i]; return k === 'sea' ? A.cube(v) : '<b>' + v + '</b>'; }
+// a painted outpost or ship picture (media/exp-x5-*.webp) when the file is there, else the drawing
+function expImg(name, px, drawn) { var u = typeof window !== 'undefined' && window.gxExp && gxExp(name); return u ? '<img alt="" src="' + u + '" style="width:' + px + 'px;height:' + px + 'px;object-fit:contain;flex:none">' : drawn; }
 // one tile as it lies there: moon, track, cubes, marker, ship. foot: its buttons
 function outTileHTML(t, foot) {
   var T = OH.MAP.OUT[t.k], w = outShort(t.k), x = '', i;
   for (i = 0; i < 7; i++) x += '<span class="os' + (i === t.at && !t.shut ? ' at' : '') + '">' + (t.own[i] !== undefined ? '<i class="ocb" style="' + pc(t.own[i]) + '"></i>' : '') + outCell(t.k, i) + '</span>';
-  return '<div class="ot wood' + (t.shut ? ' shut' : '') + '" data-out="' + t.k + '"><div class="oh"><i class="moon" style="--m:' + T.col + '">' + A.gl(T.i) + '</i><b>' + T.name + '</b>' + (t.ship >= 0 ? '<span class="oship" style="' + pc(t.ship) + '">' + A.gl('ship') + (t.ship ? who(t.ship) : 'Yours') + '</span>' : t.shut ? '<span class="oship none">closed</span>' : '') + '</div>' +
+  return '<div class="ot wood' + (t.shut ? ' shut' : '') + '" data-out="' + t.k + '"><div class="oh">' + expImg('outpost-' + t.k, 40, '<i class="moon" style="--m:' + T.col + '">' + A.gl(T.i) + '</i>') + '<b>' + T.name + '</b>' + (t.ship >= 0 ? '<span class="oship" style="' + pc(t.ship) + '">' + expImg('ship', 22, A.gl('ship')) + (t.ship ? who(t.ship) : 'Yours') + '</span>' : t.shut ? '<span class="oship none">closed</span>' : '') + '</div>' +
     '<div class="otr">' + x + '</div><p><small>Settler: ' + w.build + '. At every trade: ' + w.bonus + '.</small></p>' + (t.shut ? '<p><small>Opens when a card in play can hold a ' + T.holds + '.</small></p>' : '') + (foot ? '<div class="of2">' + foot + '</div>' : '') + '</div>';
 }
 function outWin() {

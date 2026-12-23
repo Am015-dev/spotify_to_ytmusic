@@ -123,7 +123,7 @@ function cardPre(G, side, c, die) {
     case 'tribes': return atWar(G, 'cv') && tribeSpots(G).length > 0;
     case 'forge': return atWar(G, 'pt') && forgeSpots(G).length > 0;
     case 'queen': return isOnMap(G, 'queen');
-    case 'pp': return ppPre(G, side, k);
+    case 'pp': return ppPre(G, side, k); case 'holdcap': return controller(G, 'citadel') === 'G';
     case 'tame': return G.C.tame === 'F';
     case 'captain': return isOnMap(G, 'marshal') && G.C.wretch !== 'F';
     case 'black': return ridersAt(G, a) > 0 || G.C.marshal === a;
@@ -403,6 +403,7 @@ function bComps(G, B) { return bChars(G, B, 'D').filter(function (c) { return !b
 function wraithLead(G, B) { if (B.white) return 0; var x = inBattle(G, B, 'G'), w = x.pt + (bChars(G, B, 'G').indexOf('marshal') >= 0 ? CHARS.marshal.ld : 0); return Math.max(0, w - (B.r ? B.r.restW : 0)); }
 function leadOf(G, B, side) {   // leadership now: leaders, wraiths, champions, and the Cult's cataphracts while Hierax is in play
   var x = inBattle(G, B, side), r = B.r || { restC: {}, restW: 0 };
+  if (side === 'D' && r.lcut) { var lc = r.lcut, full; r.lcut = 0; full = leadOf(G, B, 'D'); r.lcut = lc; return Math.max(0, full - lc); }
   if (side === 'D') return x.l + (G.sp && x.grE && bChars(G, B, 'D').indexOf('abbot') >= 0 ? x.grE : 0) + bComps(G, B).reduce(function (t, c) { return t + (r.restC[c] || c === 'kindled' && B.white ? 0 : CHARS[c].ld); }, 0);
   return x.l + wraithLead(G, B) + bChars(G, B, 'G').reduce(function (t, c) { return t + (c === 'marshal' || r.restC[c] ? 0 : CHARS[c].ld); }, 0) + (isOnMap(G, 'vael') ? (x.cvE || 0) + (G.mp ? x.shE || 0 : 0) : 0);
 }
@@ -420,7 +421,7 @@ function cbNeed(G, B, side, k) {   // may this battle half be played now
     case 'cruel': return w >= 2; case 'dread': case 'terror': case 'stench': return w >= 1; case 'breath': case 'words': return wraithsIn(G, B) > 0;
     case 'bane': return dist(B.to, 2)[AT.mine] != null; case 'engine': return x.cv > 0 && B.siege;   // the defender is inside a stronghold
     case 'beasts': return x.shE > 0;
-    case 'withdraw': return ld && !B.siege; case 'masters': return bChars(G, B, 'G').length > 0; case 'servant': return leadersG(G, B).length > 0; case 'bane2': return dist(B.to, 2)[AT.mine] != null || bChars(G, B, 'G').indexOf('below') >= 0;
+    case 'banner': return cs.indexOf('queen') >= 0; case 'vain': return w >= 1; case 'withdraw': return ld && !B.siege; case 'masters': return bChars(G, B, 'G').length > 0; case 'servant': return leadersG(G, B).length > 0; case 'bane2': return dist(B.to, 2)[AT.mine] != null || bChars(G, B, 'G').indexOf('below') >= 0;
   }
   return true;
 }
@@ -498,6 +499,7 @@ function cbOp(G, B, step, s) {   // the card of side s at this step; true = wait
     case 'scouts': var w = scoutWays(G, B); return w.length ? cbQ(G, B, 'D', k, w) : false;
     case 'words': var cs = bChars(G, B, 'D'); if (cs.length === 1) { r.mute = cs[0]; return false; } return cs.length ? cbQ(G, B, 'G', k, cs.map(function (h) { return { v: h, w: CHARS[h].short }; })) : false;
     case 'sudden': return first(Math.min(5, leadOf(G, B, 'D')), baseNeed(G, B, 'D')); case 'charge': return first(Math.min(5, x.e), baseNeed(G, B, 'D')); case 'bane': case 'bane2': return first(3, 4);
+    case 'banner': r.restC.queen = 1; r.nolead.G = 1; return false; case 'vain': var vw = Math.min(5, wraithLead(G, B)); return vw ? cbQ(G, B, 'G', k, nums(1, vw, function (i) { return i + ' of leadership'; })) : false;
     case 'masters': r.nolead.G = 1; r.plus.G += 2; r.masters = 1; return false;
     case 'servant': var sv = leadersG(G, B); if (sv.length > 1) return cbQ(G, B, 'G', k, sv.map(function (h) { return { v: h, w: CHARS[h].short + ' rests: ' + CHARS[h].ld + ' Empire ' + (CHARS[h].ld > 1 ? 'dice' : 'die') + ' less' }; })); serve(G, B, sv[0]); return false;
     case 'pcall': return ppFight(G, B, step, s, r.used[roleOf(B, s)], x);
@@ -536,7 +538,7 @@ function cbAnswer(G, B, mv) {
   var q = B.q, r = B.r, v = mv.v, s = q.side; B.q = null; B.stage = 'round';
   switch (q.k) {
     case 'white': B.white = v ? 1 : 0; break; case 'scouts': B.gone = v; cbEnd(G, B); return; case 'words': r.mute = v; break;
-    case 'servant': serve(G, B, v); break; case 'pcall': if (ppFightA(G, B, v)) return; break;
+    case 'vain': r.restW += v; r.lcut = v; break; case 'servant': serve(G, B, v); break; case 'pcall': if (ppFightA(G, B, v)) return; break;
     case 'dread': r.restW += v; r.less.D += v; break; case 'mighty': r.restC[v] = 1; r.auto.D++; break;
     case 'relent': r.plus[s] += v; if (v) { cbLose(G, B, s, v); return; } break;
     case 'onslaught': if (v) { r.ons = v; r.back = 1; cbLoseThen(G, B, s, v); return; } break;
@@ -581,7 +583,7 @@ function cultAct(G, k) {   // Hierax: one skutatos in each settlement of the Cul
 var CBEST = {   // a battle half as plain numbers for my side / the foe (an average where it depends on the dice)
   shine: { plus: 1 }, dark: { plus: 1 }, holy: { plus: 1 }, valour: { plus: 1 }, engine: { plus: 1 }, cruel: { plus: 1 }, beasts: { plus: 1 }, roots: { plus: 2 }, mighty: { hit: 0.7 }, sword: { hit: 0.7 }, quarter: { hit: 0.8 }, thorn: { hit: 1.6 }, fate: { hit: 0.3 }, blade: { hit: 0.2 },
   sudden: { hit: 0.5 }, charge: { hit: 0.6 }, bane: { hit: 1.5 }, kill: { hit: 0.6 }, host: { hit: 0.8 }, onslaught: { hit: 0.4 }, relent: { plus: 1, own: 1 }, wall: { shield: 0.6 }, death: { shield: 1 }, terror: { lead: 1 }, breath: { hit: 0.3 },
-  brave: { foe: { dice: -1 } }, day: { foe: { dice: -1.5 } }, dusk: { foe: { dice: -2.5 } }, dread: { foe: { dice: -1 } }, ground: { foe: { minus: 1 } }, stench: { foe: { nolead: 1 } }, words: { foe: { lead: -1 } }, panic: { hit: 0.7 }, strife: { plus: 2, foe: { plus: 2 } }, despair: { plus: 1, foe: { plus: 1 } }, defy: {}, bats: { lead: 1 }, scouts: { stop: 1 }, withdraw: { shield: 1 }, masters: { plus: 2, nolead: 1, foe: { hit: 0.8 } }, servant: { foe: { dice: -1.5 } }, bane2: { hit: 1.5 } };
+  brave: { foe: { dice: -1 } }, day: { foe: { dice: -1.5 } }, dusk: { foe: { dice: -2.5 } }, dread: { foe: { dice: -1 } }, ground: { foe: { minus: 1 } }, stench: { foe: { nolead: 1 } }, words: { foe: { lead: -1 } }, panic: { hit: 0.7 }, strife: { plus: 2, foe: { plus: 2 } }, despair: { plus: 1, foe: { plus: 1 } }, defy: {}, bats: { lead: 1 }, scouts: { stop: 1 }, withdraw: { shield: 1 }, masters: { plus: 2, nolead: 1, foe: { hit: 0.8 } }, servant: { foe: { dice: -1.5 } }, banner: { foe: { nolead: 1 } }, vain: { foe: { lead: -2 } }, bane2: { hit: 1.5 } };
 function blankM() { return { plus: 0, dice: 0, lead: 0, shield: 0, hit: 0, minus: 0, nolead: 0, reroll: 0, stop: 0, siege: 0 }; }
 function cardOps(G, B) {   // what the open cards are worth in the next throw
   var m = { att: blankM(), def: blankM() }, c = B.cards || {}, k = function (r) { return c[r] && CARD[c[r]].cb.op; }; ['def', 'att'].forEach(function (r) { var o = k(r), f = r === 'att' ? 'def' : 'att', x = o && CBEST[o]; if (!x || k(f) === 'defy' || k(f) === 'bats') return;
@@ -609,6 +611,7 @@ function cardWorth(G, s, cid) {   // what the event half is worth now, in the un
       case 'attack': x = cardAttacks(G, s, o).map(function (m) { return WAR.attack(G, s, m.from, m.to); }); v += x.length ? Math.max.apply(null, x) + (o.rounds ? 0.8 : 0) : -1; break; case 'move': x = WAR.marches(G, s, {}); v += x.slice(0, o.n).reduce(function (q, y) { return q + Math.max(0, y.v) * 0.6; }, 0); break;
       case 'far': case 'woses': v += 0.35; break; case 'ride': v += 0.4; break; case 'command': v += 0.4; break; case 'fleet': x = fleetOpts(G).filter(function (m) { return m.t === 'eatk'; }).map(function (m) { return WAR.attack(G, s, m.from, m.to); }); v += x.length ? Math.max(0.3, Math.max.apply(null, x)) : 0.6; break;
       case 'hunttile': v += t * (o.mode === 'taint' ? 1.5 : 1.2); break; case 'taintroll': v += t * (w ? 0.5 : 1.5); break; case 'wound': v += t * (F.taint <= 3 ? 2 : 1); break; case 'lure': v += 1.2 * t; break; case 'breakup': v += 0.7; break; case 'frost': v += 0.4; break; case 'eyes': v += F.road >= 0 ? 0.6 : 0.2; break; case 'dawnless': v += G.dice.D.filter(function (f, i) { return f === 'W' && !G.used.D[i]; }).length * 1.1 - 0.3; break; case 'crow': v += 0.8; break;
+      case 'glass': v += 0.7; break; case 'spyhand': v += G.hand.D.length ? 0.6 : -1; break; case 'anydraw': if (!G.pp) v += 0.42; break;
       default: if (G.sp) v += kpWorth(G, s, o); if (G.pp) v += ppWorth(G, s, o);
     }
   }); return v - 0.22;
@@ -616,6 +619,7 @@ function cardWorth(G, s, cid) {   // what the event half is worth now, in the un
 function cardAnswer(G, s, ms) {   // the computer player's answer to a question a card or a guide asks; null = not one of mine
   var p = G.pend, d = p.d, F = G.F, val = function (l) { return CHARS[l].lv + CHARS[l].ld; }, best = function (f) { var b = null, bv = -1e9; ms.forEach(function (m) { var v = f(m) + aiRand(G) * 0.01; if (v > bv) { bv = v; b = m; } }); return b; };
   if (G.sp) { var kq = kpPick(G, s, ms, best); if (kq) return kq; } if (G.pp) { var pq = ppPick(G, s, ms, best); if (pq) return pq; }
+  if (p.h === 'effect' && G.x && G.x.glass && /^(glass1|glass2|spyhand|anydraw)$/.test(d.cur.o)) return best(function (m) { return CARD[m.v] ? cardWorth(G, CARD[m.v].deck[0], m.v) : 0; });
   if (p.h === 'battle' && d.stage === 'cbq') return cbPick(G, d);
   if (p.h === 'battle' && (d.stage === 'acard' || d.stage === 'dcard')) { var pts = VP[REG[d.to].set] || 0, me = inBattle(G, d, s).u, foe = inBattle(G, d, other(s)).u, low = AI._lv === 'easy' ? 0.5 : 0; if (low && aiRand(G) < low) return { t: 'bcard', c: null }; return best(function (m) { return !m.c ? 0.3 : (CALL[m.c] ? ppCallWorth(G, d, s, m.c) : cbWorth(G, d, s, CARD[m.c].cb.op)) * (pts ? 0.8 : 0.5) - Math.max(0, cardWorth(G, s, m.c) + (cardPre(G, s, CARD[m.c]) ? 0.2 : -0.3)) * 0.7 - (me + foe < 3 ? 0.6 : 0); }); }
   if (p.h === 'tileq') { if (d.k === 'staff') return ms[d.why === 'road' || F.taint >= 3 ? 0 : 1]; return d.k === 'sorrow' ? ms[0] : ms[0]; }

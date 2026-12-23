@@ -70,7 +70,7 @@
   };
   X.mine = function (G, L, pos) {   // Solo: the stones are free draws
     if (!G.solo) return ''; var q = L.stones, n = me().draws;
-    return '<button class="sdraw" data-sx="draw" style="' + pos(q.x - 4, q.y + 8, 48, 76) + '"><b>' + n + '</b><span>Draw</span></button>';
+    return '<button class="sdraw" data-sx="draw" style="' + pos(q.x - 4, q.y + (L.port ? 8 : -8), 48, 76) + '"><b>' + n + '</b><span>Draw</span></button>';
   };
 
   // ------------------------------------------------------------ choices and the two-card turn
@@ -180,7 +180,7 @@
   };
   X.end = function (G) {
     var win = G.over === 'win', st = G.stage || 'A', next = 'ABCDEF'['ABCDEF'.indexOf(st) + 1], plain = !G.plus && !G.mode && !G.solo; if (win && plain) ls('ed2-won' + st, '1');
-    var w = H.win('<h3>' + (win ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p><p>' + X.title(G) + (G.stage ? '. Keys: ' + G.keys + ' of 4' : G.mode ? '. Awake: ' + G.woke.length + ' of 9' : '. Stars: ' + ED.nStars(G) + ' of 4') + '.</p>' + (win && st === 'F' ? '<p>New: the Doorkeeper’s own starting cards, purple 1 to 5. Choose them under “Chapter and level”.</p>' : '') + '<button class="btn big" data-again="1">Play again</button>' + (win && plain && next ? '<button class="btn big" data-next="' + next + '">Next: ' + STAGES[next].name + '</button>' : ''), 'small end');
+    var w = H.win(H.endPic(G) + '<h3>' + (win ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p><p>' + X.title(G) + (G.stage ? '. Keys: ' + G.keys + ' of 4' : G.mode ? '. Awake: ' + G.woke.length + ' of 9' : '. Stars: ' + ED.nStars(G) + ' of 4') + '.</p>' + (win && st === 'F' ? '<p>New: the Doorkeeper’s own starting cards, purple 1 to 5. Choose them under “Chapter and level”.</p>' : '') + '<button class="btn big" data-again="1">Play again</button>' + (win && plain && next ? '<button class="btn big" data-next="' + next + '">Next: ' + STAGES[next].name + '</button>' : ''), 'small end');
     H.sfx(win ? 'star' : 'low');
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-again],[data-next]'); if (!b) return; H.closeWin(); if (b.dataset.next) { U.stageId = b.dataset.next; ls('ed2-stage', U.stageId); } U.newGame(U.players); U.stage.intro(); });
   };

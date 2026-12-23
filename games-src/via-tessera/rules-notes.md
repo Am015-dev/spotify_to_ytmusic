@@ -104,3 +104,23 @@ Tests: `rules-test-x.js` (one per rule and per tile, then computer games). Whole
 - **Tile auction**: points bid are taken off at once and shown in the final table.
 - **Strait** and **Western Coast** maps (`src/maps-x.js`, network checked line by line on the publisher's flat board pictures). Without salt the salt cities make tools (A), wine (B), cloth (C), brick (D).
 - Simulation, 22 Dec: random play against Normal with salt, both tile boxes and the Strait map: 0 of 40. Rounds / points for two players: salt 30 / 119, forum 28 / 116 (plain 30 / 118). With all switches off five test games are move for move the same as before.
+- **Partners** (2018): solo cards (`venus`) and team play (`team`, 4 or 6 seats) are two switches; data in `src/cards-x.js`. The list of the 30 team market cards is not public; the printed totals leave one reading (42 sale cards = 30 + 4 + 8,
+  60 starting cards = 6 x (8 + 7 - 5)): Censors become Wardens, the two-in-one cards are worth 1, not 2. Readings of the book: an Envoy that copies a Scholar repeats the card played before the Envoy; a Courier may answer a Courier.
+  Not in: the reverse of the card display with other extra costs (printed costs not public).
+- **Archipelago, Two Seas** (one cart crossing, a double sea lane), **Two Seas east side** (22 cities, for 2 and 3) and **Copper Island** maps.
+- Team turns wait in `G.tt.q` (who does what next), `G.act` is the seat that acts now, `G.cur` stays with the seat whose turn it is.
+
+### Maps of the boxes: how we read them
+Networks, letters and regions were read line by line from the publisher's flat board pictures and checked by drawing our lists over them. Our readings where the book leaves room:
+- **Great River:** a ship may pass a special square on its way; it goes onto it only when its lane touches the square as the Builder ends. The waiting ship of Twin Coasts counts as a step (the book's own example says so).
+- **River Forts:** the 24 markers are 3 brick, 6 grain, 6 tools, 5 wine, 4 cloth.
+- **Fish market:** the fish you take are stored before the goods of the region. What finds no space is lost.
+- Player numbers: no box limits a single map, so all boxes' maps are open for 2 to 5 (Misty Isle 2 to 4: 23 cities).
+
+### Nemo, the lone rival (src/lone.js)
+Read from both rule books: his cards with their patrons, every answer, the levels, the order he builds in, the variants. Market deck I of the solo game is card for card our deck I.
+**Guessed, not public:** three faces of each die. Seen: card die 1, 2, 4; crew die cart, ship, card; Trader die wine, wine, grain; Patron die S, tools, grain. We add 3, 5, 1; the same three again; brick, tools, cloth; brick, wine, cloth.
+**Guessed:** which cards of the team decks II and III are two-in-one cards or Wardens; both team hands hold the Regent.
+If several lines are equally short, the player may choose the piece he moves; here the first one moves. "He follows the river upstream" on Great River is not built: he prefers his first town by the eastern sea and sets a ship there.
+Computer players at Standard level win about 1 of 4 solo games, at First steps 3 of 4, at Veteran and above hardly any.
+

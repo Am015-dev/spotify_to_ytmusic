@@ -60,6 +60,13 @@ const KIND = {
     else { sat = w[o] === w[c]; dead = Math.abs(w[o] - w[c]) > left; }
     if (end) return sat ? 1 : -1; return dead ? -1 : 0;
   },
+  // x1: exactly d.n tricks, and no won trick may hold one of the values d.vs
+  clean(S, t, d, o, end) {
+    if (S.tricks.some(k => k.w === o && k.plays.some(p => suit(p.c) < 4 && d.vs.includes(val(p.c))))) return -1;
+    return KIND.ntr(S, t, d, o, end);
+  },
+  // x1: face-down jobs, only their numbers count: the owner wins exactly the sum of all their cards
+  blind(S, t, d, o, end) { return KIND.ntr(S, t, { n: S.tasks.reduce((a, x) => a + (x.owner === o ? TASKS[x.id].d[0] : 0), 0) }, o, end); },
   trick(S, t, d, o, end) { for (const k of S.tricks) if (k.w === o && trickOK(S, k, d)) return 1; return end ? -1 : 0; },
   with(S, t, d, o, end) {
     for (const k of S.tricks) if (k.w === o && suit(k.wc) < 4 && val(k.wc) === d.v && (d.cp == null || k.plays.some(p => p.c !== k.wc && suit(p.c) < 4 && val(p.c) === d.cp))) return 1;
@@ -162,6 +169,7 @@ function jobStatus(S, ti) {
 // mission rules that hold for the whole dive. Returns a text (broken) or '' (fine). Called after every trick.
 function condBroken(S) {
   const m = S.mission;
+  if (m.blind) { const i = tw(S).findIndex((n, s) => n > 0 && !S.tasks.some(t => t.owner === s)); if (i >= 0) return 'After trick ' + S.tricks.length + ' a diver with no job had won a trick.'; }
   if (m.gap) { const c = new Array(S.np).fill(0); for (const k of S.tricks) for (const p of k.plays) if (suit(p.c) < 4 && val(p.c) === m.gap.v) c[k.w]++; if (Math.max(...c) - Math.min(...c) >= m.gap.gap) return 'After trick ' + S.tricks.length + ' a diver has won two more ' + m.gap.v + 's than another diver.'; }
   if (m.m23 && S.tricks.length) { const w0 = S.tricks[0].w, w = tw(S); for (let i = 0; i < S.np; i++) if (i !== w0 && w[i] >= w[w0]) return 'After trick ' + S.tricks.length + ' the winner of the first trick no longer has more tricks than everybody else.'; }
   return '';
@@ -177,24 +185,28 @@ function missionInfo(o, opt) {
   o = o || { kind: 'log', id: 1 };
   if (o.kind === 'free') return { kind: 'free', id: 0, name: o.jobs ? 'Job practice' : 'Free dive', d: Math.max(0, o.jobs ? 0 : (o.d | 0 || 6)), cmt: o.cmt || 'normal', sel: o.jobs ? 'fixed' : (o.sel || 'draft'), fixed: o.jobs ? o.jobs.slice() : undefined, jobs: o.jobs || undefined, rule: '', brief: o.jobs ? 'Practice with job cards of your choice.' : 'A practice dive with job cards of your choice.' };
   if (o.kind === 'deep') return { kind: 'deep', id: 100 + (o.level | 0), name: 'Deep dive ' + (o.level | 0), d: o.level | 0, cmt: 'normal', sel: 'free', rule: 'Open briefing: talk freely about who takes which job, but never about your cards.', brief: 'Beyond the last chart. Each success raises the stakes.' };
-  const m = MISSIONS[(o.id | 0) - 1] || MISSIONS[0];
+  const m = D.dive(o.id | 0) || MISSIONS[0];
   return Object.assign({ kind: 'log' }, clone(m), o.plus && !m.d && m.sel !== 'fixed' ? { d: o.plus, plus: o.plus, rule: m.rule.replace(/No job cards: the rule must hold to the last trick\./, m.m27 ? 'It is played to the last trick.' : 'The rule must hold until the last job is done.') } : null);   // plus: a journey stop puts job cards on top of a dive that has only a rule
 }
+// the Captain card: Lantern 4, or Lantern 1 in the extra dive 16a
+const capCard = G => G.mission.l1 ? L1 : L4;
 function dealHands(G) {
+  const K = capCard(G);
   const ids = shuffle(G, Array.from({ length: 40 }, (_, i) => i));
   for (const p of G.players) { p.hand = []; p.stacks = null; p.pingUsed = 0; p.mem = {}; }
   if (G.two) {
-    const rest = ids.filter(x => x !== L4), hc = rest.slice(0, 14), others = shuffle(G, rest.slice(14).concat([L4]));
+    const rest = ids.filter(x => x !== K), hc = rest.slice(0, 14), others = shuffle(G, rest.slice(14).concat([K]));
     G.players[0].hand = others.slice(0, 13); G.players[1].hand = others.slice(13);
     const H = G.players[G.helper]; H.stacks = []; for (let i = 0; i < 7; i++) H.stacks.push([hc[i], hc[7 + i]]); H.hand = hc.slice();
   } else {
     let s = rnd(G, G.np); for (const c of ids) { G.players[s].hand.push(c); s = (s + 1) % G.np; }
   }
   for (const p of G.players) sortHand(p.hand);
-  G.cap = G.players.findIndex(p => p.hand.includes(L4));
+  G.cap = G.players.findIndex(p => p.hand.includes(K));
 }
 // impossible deals for some Lantern jobs: new deal, no attempt counted
 function needRedeal(G) {
+  if (G.mission.l1 && [0, 1, 2, 3].every(x => G.players[G.cap].hand.includes(L1 + x))) return true;   // 16a: the stand-in holds every Lantern
   for (const t of G.tasks) {
     const dd = TASKS[t.id];
     // 'win card X with a Lantern': impossible when one diver holds all four Lanterns and X (p.17)
@@ -257,6 +269,7 @@ function splitOK(G, ids) {
 function drawTasks(G) {
   const m = G.mission, col = G.np - 3, target = m.d;
   if (m.sel === 'fixed') return m.fixed.slice();
+  const face = ids => m.blind ? ids.map(id => { G.tdisc.push(id); return 'b' + TASKS[id].d[col]; }) : ids;   // x1 16b: the fronts are never looked at
   const noCap = ['vote', 'one', 'two', 'cmd'].includes(m.sel);
   for (let tries = 0; tries < 60; tries++) {
     const out = [], skipped = []; let sum = 0, guard = 0;
@@ -267,7 +280,7 @@ function drawTasks(G) {
       out.push(id); sum += d;
     }
     G.tdeck = G.tdeck.concat(skipped);
-    if (sum === target && splitOK(G, out)) return out;
+    if (sum === target && (m.blind || splitOK(G, out))) return face(out);
     // the published way out of an impossible pair: put one of the two back (the one drawn last) and draw another job of the same value.
     // Pairs that are only hard or unlucky stay: seeing them is part of the briefing.
     if (sum === target) for (let j = out.length - 1; j >= 0; j--) {
@@ -303,6 +316,7 @@ function startAttempt(G, o) {
   const base = missionInfo(m0.kind === 'log' ? { kind: 'log', id: m0.id, plus: m0.plus } : m0.kind === 'deep' ? { kind: 'deep', level: m0.d } : { kind: 'free', d: m0.d, cmt: m0.cmtBase || m0.cmt, sel: m0.jobs ? 'draft' : m0.sel, jobs: m0.jobs });
   let cmt = base.cmt, d = base.d, clock = 0;
   if (base.timer) { if (G.timerOn) clock = base.timer.sec; else { if (base.timer.alt) cmt = base.timer.alt; if (base.timer.altD) d = base.timer.altD; } }
+  if (base.blind) d = ntrOf(G.np);   // 16b: the total is the number of tricks
   Object.assign(G, { clock, clockLeft: clock });
   G.mission = Object.assign(base, { d, cmtBase: base.cmt, hold: holdsMission(base) });
   G.comm = cmt; G.unk = -1;
@@ -310,14 +324,15 @@ function startAttempt(G, o) {
   G.pool = G.comm === 'narc' ? G.np - 2 : 0;
   // job cards
   if (o && o.same && G.tasks && G.tasks.length) G.tasks = G.tasks.map(t => ({ id: t.id, owner: -1, pn: -1 }));
-  else { if (G.tasks) G.tdisc = G.tdisc.concat(G.tasks.map(t => t.id)); G.tasks = drawTasks(G).map(id => ({ id, owner: -1, pn: -1 })); }
+  else { if (G.tasks) G.tdisc = G.tdisc.concat(G.tasks.map(t => t.id).filter(id => typeof id === 'number')); G.tasks = drawTasks(G).map(id => ({ id, owner: -1, pn: -1 })); }
   for (let tries = 0; tries < 200; tries++) { dealHands(G); if (!needRedeal(G)) break; }
   if (G.stack) applyStack(G);
+  if (G.mission.l1) for (const t of G.tasks) t.owner = G.cap;
   if (G.boss) { const n = ntrOf(G.np), B = G.boss; B.sched = []; for (let i = 0; i < n; i++) B.sched.push(i >= 1 && (i - 1) % B.every === 0 ? B.pool[rnd(G, B.pool.length)] : ''); }
   G.events = []; G.pl = new Array(40).fill(0); G.pings = []; G.tricks = [];
   Object.assign(G, { phase: 'assign', result: null, trick: null, left: -1, offered: false, ntr: ntrOf(G.np), firstW: -1, lastCard: -1, clockRun: false });
   ev(G, { t: 'deal', att: G.att, cap: G.cap, comm: G.comm, unk: G.unk, tasks: G.tasks.map(t => t.id) });
-  lg(G, 'Attempt ' + G.att + ' of dive ' + (G.mission.kind === 'log' ? G.mission.id : G.mission.name) + '. ' + sv(G, G.cap, 'holds', 'hold') + ' Lantern 4 and ' + (G.players[G.cap].name === 'You' ? 'are' : 'is') + ' the Captain.');
+  lg(G, 'Attempt ' + G.att + ' of dive ' + (G.mission.kind === 'log' ? G.mission.id : G.mission.name) + '. ' + sv(G, G.cap, 'holds', 'hold') + ' Lantern ' + (G.mission.l1 ? 1 : 4) + ' and ' + (G.players[G.cap].name === 'You' ? 'are' : 'is') + ' the Captain.');
   initAssign(G);
 }
 // a fixed deal for the guided first dive: stack = { tasks: [job ids], hands: [[card ids] per seat] }, used again on every retry
@@ -343,7 +358,7 @@ function initAssign(G) {
   // an open briefing has no fixed order: after everybody has said what they would like, the people choose before the computer divers
   if (m.sel === 'free') { A.mode = 'free'; A.order = A.order.filter(s => isDiver(G, s) && !G.players[s].ai).concat(A.order.filter(s => !isDiver(G, s) || G.players[s].ai)); }
   if (A.mode === 'draft' || A.mode === 'free') A.actor = A.order[0];
-  if (K === 0) { endAssign(G); return; }
+  if (K === 0 || G.tasks.every(t => t.owner >= 0)) { endAssign(G); return; }
   if (A.mode === 'draft' && K < G.np && !(G.stack && G.stack.nopass)) A.pass = true;   // the guided deal cannot be passed: the Captain takes the one job
 }
 // the hardest job the diver `s` may take (the Captain never takes a Captain-comparison job); without s: the hardest of all
@@ -479,7 +494,7 @@ function runPass(G) {
   ds.forEach((s, k) => { recv[ds[((k + dir) % n + n) % n]] = { from: s, c: gv[s] }; });
   for (const s of ds) { const p = G.players[s]; p.hand.splice(p.hand.indexOf(gv[s]), 1); }
   for (const s of ds) { const p = G.players[s]; p.hand.push(recv[s].c); sortHand(p.hand); p.mem.gave = { to: ds[((ds.indexOf(s) + dir) % n + n) % n], c: gv[s] }; p.mem.got = { from: recv[s].from, c: recv[s].c }; }
-  G.cap = G.players.findIndex(p => p.hand.includes(L4));
+  G.cap = G.players.findIndex(p => p.hand.includes(capCard(G)));
   ev(G, { t: 'swap', dir }); lg(G, 'Every diver passed one card ' + (dir > 0 ? 'to the left' : 'to the right') + '.');
   afterDistress(G);
 }
@@ -660,6 +675,8 @@ function doPlay(G, s, c) {
   if (T.bad27) { finish(G, false, 'The Sunstar 5 was played too early.'); return; }
   afterTrick(G, k);
 }
+// a diver whose shown card still lies on the table holds a reminder card in its place
+function reminder(G, s) { return isDiver(G, s) && G.pings.some(p => p.seat === s && !G.pl[p.c]); }
 // public state view for the status functions: S.tricks is the tricks list
 // jobStatus / condBroken read S.tricks: provide it as an alias of G.tricks without a second copy
 function view(G) { return G; }
@@ -775,7 +792,7 @@ function checkInvariants(G) {
   if (G.phase === 'play' && G.cap >= 0 && !G.players[G.cap].hand.length && G.tricks.length === 0) e.push('captain lost lantern 4');
   return e;
 }
-Object.assign(LD, { curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
+Object.assign(LD, { reminder, curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
   validMoves: moves, performMove: (G, m, s) => apply(G, s, m), sideToAct: pending, render_game_to_text: text,
   _: { rnd, shuffle, KIND, tw, ntrOf, startPlay, finish, afterTrick, dealHands, drawTasks, holdsMission, statusAll, doPlay, playable, remVal, remSuit, wonBy, cardsWon, longestRun, startAttempt, TASKS } });
 // the status functions read S.tricks: make G answer to it
