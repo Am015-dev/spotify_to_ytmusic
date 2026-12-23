@@ -58,6 +58,7 @@ var BOXTIPS = [
   ['yellow', function () { return G.pl[UI.view].hand.some(function (id) { return PP.power(id).col === 'yellow'; }); }, '#hand .bird[data-col="yellow"]', 'This bird works once, at the end of the game.'],
   ['map', function () { return G.pair; }, '#goals .pmap', 'Each bird you play puts a token here. Together they score.'],
   ['group', function () { return G.grp; }, '#fdr .tray5', 'A full table: this feeder and these birds belong to your group.'],
+  ['open', function () { return (G.pl[UI.view].extra || []).length; }, '#mine .bon.open', 'An open bonus card: it scores for every player.'],
   ['garden', function () { return G.hb; }, '#garden .gdn', 'After you use a row, one hummingbird comes to it or goes back.'],
   ['trk', function () { return G.hb && G.pl[UI.view].trk.pos.some(Boolean); }, '#mytrk .trk', 'A returned bird lifts its token. Lifted high, it scores up to 10.'],
   ['over', function () { return G.pl[UI.view].hand.some(function (id) { return overFor(id).length; }); }, '#hand .bird.can', 'Some birds may be laid on top of one of yours.']];

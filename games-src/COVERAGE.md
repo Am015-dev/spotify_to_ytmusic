@@ -162,12 +162,12 @@ Things and rules: how many are in with the published number and function. A box 
 | onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | onyx-atelier | The Glassworks | 24 of 24 | 36 of 38 | 0 | 0 | 0 | 2 | incomplete |
-| perch-and-plume | The base game | 58 of 65 | 37 of 42 | 7 | 5 | 0 | 0 | incomplete |
-| perch-and-plume | Old World birds | 11 of 18 | 30 of 31 | 3 | 5 | 0 | 0 | incomplete |
+| perch-and-plume | The base game | 58 of 65 | 41 of 42 | 0 | 8 | 0 | 0 | incomplete |
+| perch-and-plume | Old World birds | 11 of 18 | 31 of 31 | 2 | 5 | 0 | 0 | incomplete |
 | perch-and-plume | Southern Isles | 13 of 18 | 35 of 36 | 2 | 4 | 0 | 0 | incomplete |
 | perch-and-plume | Eastern birds, pairs and big table | 13 of 24 | 22 of 23 | 3 | 9 | 0 | 0 | incomplete |
 | perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
-| perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
+| perch-and-plume | Six region promo packs | 3 of 4 | 11 of 12 | 0 | 0 | 0 | 2 | incomplete |
 | perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |

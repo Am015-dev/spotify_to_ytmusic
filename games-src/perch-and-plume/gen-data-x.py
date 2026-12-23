@@ -62,13 +62,13 @@ GOALS = {
  "x6": [[("t-bee", "Steps of your bee token", {"t": "trk", "g": "bee"}), ("t-mango", "Steps of your mango token", {"t": "trk", "g": "mango"})],
   [("t-emerald", "Steps of your emerald token", {"t": "trk", "g": "emerald"}), ("t-topaz", "Steps of your topaz token", {"t": "trk", "g": "topaz"})],
   [("t-brilliant", "Steps of your brilliant token", {"t": "trk", "g": "brilliant"}), ("t-points", "Points on your track", {"t": "trkPts"})],
-  [("nest-room", "Room for eggs on your birds", {"t": "eggLimit"}), ("all-values", "Different points on your birds", {"t": "diffPts"})]],
+  [("nest-room", "Room for eggs", {"t": "eggLimit"}), ("all-values", "Different points on your birds", {"t": "diffPts"})]],
 }
 # the six goal tiles of the pair map (which goal lies on which back is ours)
 PAIR = [[("m-forest", "Tokens in the forest", "F"), ("m-row", "Tokens in one row of the map", "row")], [("m-prairie", "Tokens in the grassland", "G"), ("m-rows", "Rows with your token", "rows")],
   [("m-marsh", "Tokens in the wetland", "W"), ("m-pairs", "Tokens on pairs", "pairs")], [("m-edge", "Tokens on the edge", "edge"), ("m-inner", "Tokens off the edge", "inner")],
   [("m-nest", "Tokens on nests", "nest"), ("m-total", "Tokens on the map", "total")], [("m-food", "Tokens on food", "food"), ("m-few", "Fewest on bonus spaces", "fewBonus")]]
-NAMES = {"x1": "Old World birds", "x2": "Southern Isles", "x3": "Eastern birds", "x6": "Hummingbird Garden"}
+NAMES = {"x1": "Old World birds", "x2": "Southern Isles", "x3": "Eastern birds", "x5": "Regional birds", "x6": "Hummingbird Garden"}
 ids = {b["id"] for b in json.loads((D / "src" / "data.js").read_text().split("var PP_DATA = ")[1].split(";\nif")[0])["birds"]}
 out = {}
 for box in NAMES:
