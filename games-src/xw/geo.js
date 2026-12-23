@@ -21,7 +21,7 @@ function tplAt(p0,B,m,u){const F=add(p0,mul(fwd(p0.h),B/2));
 function poseAt(p0,B,m,q){const L=tplLen(m);
   if(q<=B){const r=add(p0,mul(fwd(p0.h),q-B/2));return {x:r.x+Math.cos(p0.h)*B/2,y:r.y+Math.sin(p0.h)*B/2,h:p0.h}}
   const t=tplAt(p0,B,m,Math.min(L,q-B));return {x:t.x+Math.cos(t.h)*B/2,y:t.y+Math.sin(t.h)*B/2,h:t.h}}
-function finalPose(p0,B,m){const e=poseAt(p0,B,m,B+tplLen(m));if(m.t==='K'||m.t==='L')e.h+=Math.PI;e.h=normA(e.h);return e}
+function finalPose(p0,B,m){const e=poseAt(p0,B,m,B+tplLen(m));if(m.t==='K'||m.t==='L')e.h+=Math.PI;if(m.t==='H')e.h+=(m.d<0?1:-1)*Math.PI/2;/* half roll: a turn, then a quarter more the same way */e.h=normA(e.h);return e}
 // sampled template centreline (for obstacle checks and drawing)
 function tplPoints(p0,B,m,step){step=step||4;const L=tplLen(m),out=[];for(let u=0;u<=L+1e-6;u+=step)out.push(tplAt(p0,B,m,Math.min(u,L)));return out}
 // barrel roll: the speed-1 straight template against the side, stopping anywhere along it (every whole millimetre) [G5][4.5]. Small base: the template's short end touches the side (centre moves 40+40 mm)
@@ -44,6 +44,7 @@ function perimeter(P,step){const out=[];for(let i=0;i<P.length;i++){const a=P[i]
 function inArc(att,pt,arc,Ba){if(arc==='T')return true;Ba=Ba||40;const big=Ba>60,ins=big?3.95:2.95,half=(big?84.05:80.9)/2*Math.PI/180,t=Math.tan(half);
   const f=fwd(att.h),l=leftOf(att.h),d=sub(pt,att),x=dot(d,f),y=dot(d,l),h=Ba/2;
   const inF=x>=h-1e-6&&Math.abs(y)<=h-ins+(x-h)*t+1e-6;if(inF)return true;
+  if(arc==='H')return x>=-1e-6;// the whole front half: front arc plus both side arcs
   return arc==='A'&&(-x)>=h-1e-6&&Math.abs(y)<=h-ins+(-x-h)*t+1e-6}
 // closest distance from attacker base to the part of the defender base inside the arc; returns {d, p (on defender), q (on attacker)} or null
 function arcReach(att,Ba,def,Bd,arc){const PA=corners(att,Ba),pts=perimeter(corners(def,Bd),3).concat([V(def.x,def.y)]);let best=null;

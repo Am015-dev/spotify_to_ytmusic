@@ -221,30 +221,47 @@ function canBuy() { return myTurn() && !pend() && legalNow().some(function (m) {
 /* ---------------- layout ---------------- */
 var L = {};
 function portraitPhone() { return innerWidth <= 640 && innerHeight > innerWidth; }
-function phoneTabs() { var b = $('#bd'); return b.clientWidth <= b.clientHeight * 1.15 || portraitPhone(); }   /* tall window: the market is one row over the estate */
-function sideOn() { return innerWidth >= 1000 && innerWidth > innerHeight; }   /* room for the rival's table and my plan beside the board */
+function phoneTabs() { var b = $('#bd'); return b.clientWidth <= b.clientHeight * 1.15 || portraitPhone(); }   /* tall window: the market is one row over my hand */
+function sideOn() { return innerWidth >= 1200 && innerWidth > innerHeight; }   /* room for the rival's table and my plan beside the board */
+/* My hand (line, dice, storage) lies between the stalls and my estate in every window, and the estate is only as large as the hand reaches:
+   L.s = (reach - way from the line to the estate) / 10.6 rows. tools/reach-test.js measures it. */
 function layout() {
   var b = $('#bd'), W = b.clientWidth, H = b.clientHeight; if (!W || !H) return;
-  var row = L.row = phoneTabs(), pad = 6, n = VB.depotSize(G), mk = $('#mk'), es = $('#es'), les = lesson() && row, oppH = les ? 52 : row ? 36 : 50, lane = !G.noBlack || G.black.some(Boolean);   /* an empty back lane keeps its place: the board never changes size */
-  $('#opp').style.cssText = 'left:' + pad + 'px;top:' + (row ? 3 : pad) + 'px;right:' + pad + 'px;height:' + (oppH - 6) + 'px';
+  var side = sideOn(), row = L.row = !side && phoneTabs(), pad = 6, n = VB.depotSize(G), mk = $('#mk'), es = $('#es'), db = $('#dockbody'), les = lesson() && row, oppH = les ? 52 : row ? 36 : 50, lane = !G.noBlack || G.black.some(Boolean);   /* an empty back lane keeps its place: the board never changes size */
+  var mp = VB.mapOf(dockSeat()), tall = mp.h * 1.5 + .6 + (bx('x4') ? .8 : 0), wide = mp.w * 1.732 + .4, rows, g, hand, box = boxRowOn(), bc = document.body.classList; bc.toggle('stack', row); bc.toggle('land', !row && !side);
+  var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) + g * (a.length - 1); }, px = function (a) { return a.join('px ') + 'px'; };
+  var place = function (x, y, w, h2, more) { db.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h2 + 'px;--g:' + g + 'px;--rows:' + px(rows) + ';' + (more || ''); L.hy = y; L.hh = hand; $('#docktitle').style.cssText = 'left:' + x + 'px;top:' + (y - 28) + 'px'; };
+  var goals = $('#dock').classList.contains('hasgoals') ? 28 : 0;
+  L.orchBeside = false;
   if (row) {
-    var small = H < 480, mh = W > 640 ? 150 : small ? 78 : 88, cw = (W - pad * 2 - 6 * 4) / 7, one = n <= 2;
-    var hc = Math.floor(Math.min(one ? (mh - 8) / 2.35 : (mh - 8) / 2.35, one ? cw - 8 : (cw - 5) / 2)), ho = Math.floor(Math.min((mh - 27) / 1.155, one ? 84 : 58));
-    mk.className = 'row' + (one ? '' : ' four'); mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;right:' + pad + 'px;height:' + mh + 'px;--hc:' + hc + 'px;--ho:' + ho + 'px;--hl:' + Math.floor(Math.min((mh - 8) / 2.35, (cw - 5) / 2)) + 'px';
-    L.ex = pad; L.ey = oppH + mh + 5; L.ew = W - pad * 2; L.eh = H - L.ey - 3;
-  } else {   /* the market as a block at the left; two or three stalls side by side, whichever shows the larger tiles */
-    var mh2 = H - oppH - pad, eh = mh2, es0 = eh / 11.1 * 12.4, mw = Math.max(Math.min(W * .34, 330), Math.min(W - es0 - pad * 3, W * .46)), lab = H > 640 ? (innerWidth >= 1000 ? 58 : 20) : H > 420 ? 18 : 0, best = null;
-    [2, 3].forEach(function (c) {
-      var rows = 6 / c, hx = Math.floor(Math.min(((mw - (c - 1) * 6) / c - 10) / n - 6, ((mh2 - (lane ? 34 + lab : 0) - (rows - 1) * 6) / (rows + (lane ? .8 : 0)) - 42 - lab) / 1.155)); if (!best || hx > best.hx) best = { c: c, hx: hx };
-    });
-    var hx = Math.max(28, Math.min(132, best.hx)); L.lab = lab;
-    mk.className = 'block' + (lab > 30 ? ' two' : !lab ? ' tiny' : ''); mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;width:' + mw + 'px;height:' + mh2 + 'px;grid-template-columns:repeat(' + best.c + ',minmax(0,1fr));--hc:' + hx + 'px;--ho:' + hx + 'px;--hl:' + Math.floor(Math.min(hx * (lab > 30 ? 1 : .8), (mw - 20) / Math.max(4, G.black.length) - 14, (mh2 - (6 / best.c) * (hx * 1.155 + lab + 48) - 34 - lab) / 1.155)) + 'px';
-    L.ex = mw + pad * 2; L.ey = oppH; L.ew = W - mw - pad * 3; L.eh = mh2;
+    var small = H < 560; g = 4; rows = small ? [48, 34, 54] : [54, 38, 60]; if (box) rows.unshift(46); hand = sum(rows);
+    var mk0 = small ? 78 : 88, reach = Math.max(353, innerHeight * .485) - g * 2 - rows[rows.length - 1] - rows[rows.length - 2] / 2;
+    L.s = Math.max(10, Math.min((W - pad * 2 - 4) / wide, reach / 10.6, (H - oppH - mk0 - hand - goals - 3 * g - 8) / tall)); L.eh = Math.floor(L.s * tall + 8);
+    var left = H - oppH - hand - goals - L.eh - 3 * g, mh = Math.round(Math.min(left, Math.max(mk0, H * .27))), air = Math.max(0, Math.min(14, (left - mh) / 3)), cw = (W - pad * 2 - 6 * 4) / 7, one = n <= 2;
+    var hc = Math.floor(Math.min((mh - 8) / 2.35, one ? cw - 8 : (cw - 5) / 2)), ho = Math.floor(Math.min((mh - 27) / 1.155, one ? 84 : 58));
+    var many = G.black.length + (G.way ? 1 : 0) > 4; mk.className = 'row' + (one ? '' : ' four') + (many ? ' lane2' + (mh < 150 ? ' low' : '') : ''); mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;right:' + pad + 'px;height:' + mh + 'px;--hc:' + hc + 'px;--ho:' + ho + 'px;--h2:' + Math.floor(Math.min(46, ((mh - 14) / 2 - (mh < 150 ? 0 : 18)) / 1.155)) + 'px;--hl:' + Math.floor(Math.min((mh - 8) / 2.35, (cw - 5) / 2)) + 'px';
+    L.ew = W - pad * 2; L.ex = pad; var hy = oppH + mh + g + goals + air; place(pad, hy, L.ew, hand); L.ey = hy + hand + g;
+  } else if (side) {
+    var big = innerWidth > 1800 && innerHeight > 900, st = big ? 232 : 180, dc = big ? 276 : 226, ac = big ? 136 : 104, sh = big ? 20 : 0, cw2 = st + dc + ac + 16; g = big ? 8 : 6; rows = big ? [46, 96] : [36, 74]; if (box) rows.unshift(big ? 56 : 46); hand = sum(rows);
+    var R = (big ? 665 : innerWidth * .33) - g * 2 - rows[rows.length - 1] - rows[rows.length - 2] / 2, mk1 = big ? 190 : 128, room = H - oppH - hand - goals - 3 * g;
+    L.s = Math.max(10, Math.min(R / 10.6, (room - mk1 - 8) / tall)); L.eh = Math.floor(L.s * tall + 8); L.ew = Math.floor(L.s * wide + 24); L.ex = Math.floor((W - L.ew) / 2);
+    var mw = Math.min(W - pad * 2, big ? 1120 : innerWidth * .6), mh2 = Math.min(room - L.eh, big ? 270 : 210), lab = L.lab = mh2 >= 200 ? 58 : 21, hx = Math.floor(Math.min((mw / 6 - 14) / n - 6, (mh2 - 50 - lab) / 1.155)), gap = Math.max(0, (room - L.eh - mh2) / 2);
+    var fl = Math.floor(Math.min(big ? 300 : 220, (W - cw2) / 2 - sh - pad - g)), hy2 = oppH + mh2 + g + goals + gap, rh = big ? 72 : 48, dh = H - hy2 - pad, lc = G.black.length > 4 ? 3 : 2, lr = Math.ceil((G.black.length + (G.way ? 1 : 0)) / lc);
+    var lg = L.laneGive = lc < 3 && (dh - rh - 50) / lr > 150 ? 1 : 0, hl = Math.floor(Math.min(L.s * 1.732 + 4, fl / lc - 12, ((dh - rh - 50) / lr - (lg ? 60 : 24)) / 1.155));
+    var lh = Math.min(dh - rh - g, 56 + lr * (hl * 1.155 + (lg ? 66 : 26))), dx = (W - cw2) / 2 + sh - fl - g, lo = Math.min(0, L.ex - g - dx - fl), mx = (W - mw) / 2;
+    mk.className = 'block line6' + (lab > 30 ? ' two' : ''); mk.style.cssText = 'left:' + mx + 'px;top:' + oppH + 'px;width:' + mw + 'px;height:' + mh2 + 'px;grid-template-columns:repeat(6,minmax(0,1fr));--hc:' + hx + 'px;--ho:' + hx + 'px;--hl:' + hl + 'px;--lx:' + (dx + fl + 2 * g + cw2 - mx) + 'px;--ly:' + (hy2 + rh + g - oppH) + 'px;--lw:' + fl + 'px;--lh:' + lh + 'px;--lc:' + lc;
+    place(dx, hy2, cw2 + 2 * (fl + g), hand, '--cols:' + px([st, dc, ac]) + ';--fl:' + fl + 'px;--rh:' + rh + 'px;--lo:' + lo + 'px'); L.ey = hy2 + hand + g;
+    if (bx('x13') && fl >= 210) { var oy = hy2 + rh + g + (big ? 220 : 160); if (H - oy - pad >= 240) { L.orchBeside = true; L.ox = dx + lo; L.oy = oy; L.ow = fl; L.oh = H - oy - pad; } }
+  } else {   /* lying phone, tablet: stalls, my hand, my estate from left to right */
+    var low = H < 480; g = low ? 4 : 8; rows = low ? (box ? [40, 48, 50, 48, 40, 42] : [50, 54, 56, 48, 48]) : (box ? [46] : []).concat([52, 60, 76, 60, 56]); hand = sum(rows);
+    L.s = Math.max(10, Math.min((W * .41 - 4) / wide, (H - pad * 2 - 4) / tall)); L.ew = Math.floor(L.s * wide + 4); L.eh = H - pad * 2; L.ex = W - pad - L.ew; L.ey = pad;
+    var lw = L.ex - pad * 2, hw = Math.min(lw * (low ? .6 : .5), low ? 244 : 280), mw2 = lw - hw - pad, mh3 = H - oppH - pad, lab2 = H > 640 ? 20 : H > 420 ? 18 : 0;
+    var hx2 = Math.max(28, Math.floor(Math.min(((mw2 - 6) / 2 - 10) / n - 6, ((mh3 - (lane ? 34 + lab2 : 0) - 12) / (3 + (lane ? .8 : 0)) - 42 - lab2) / 1.155))); L.lab = lab2;
+    mk.className = 'block' + (lab2 ? '' : ' tiny'); mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;width:' + mw2 + 'px;height:' + mh3 + 'px;grid-template-columns:repeat(2,minmax(0,1fr));--hc:' + hx2 + 'px;--ho:' + hx2 + 'px;--hl:' + Math.floor(Math.min(hx2 * .8, (mw2 - 20) / Math.max(4, G.black.length) - 14, (mh3 - 3 * (hx2 * 1.155 + lab2 + 48) - 34 - lab2) / 1.155)) + 'px';
+    place(pad * 2 + mw2, oppH + goals + Math.max(0, (mh3 - goals - hand) / 2), hw, hand);
   }
-  var mp = VB.mapOf(dockSeat()), tall = mp.h * 1.5 + .6 + (bx('x4') ? .8 : 0); L.ox = L.ex; L.oy = L.ey; L.ow = L.ew; L.oh = L.eh; L.orchBeside = false;
-  if (bx('x13') && !row && L.ew > 760) { L.orchBeside = true; L.ow = Math.floor(Math.min(L.ew * .42, (L.eh - 70) * .8)); L.ew -= L.ow + 8; L.ox = L.ex + L.ew + 8; }
-  L.s = Math.max(10, Math.min((L.ew - 4) / (mp.w * 1.732 + 0.4), (L.eh - 4) / tall));   /* pointy-top hexes: 7 across and 7 rows on a normal estate */
-  if (row) { var free = L.eh - L.s * tall - 8; if (free > 0) { L.ey += free / 2; L.eh -= free; } }
+  $('#opp').style.cssText = 'left:' + pad + 'px;top:' + (row ? 3 : pad) + 'px;width:' + (row || side ? W - pad * 2 : L.ex - pad * 2) + 'px;height:' + (oppH - 6) + 'px';
+  if (!L.orchBeside) { L.ox = L.ex; L.oy = L.ey; L.ow = L.ew; L.oh = L.eh; }
   es.style.cssText = 'left:' + L.ex + 'px;top:' + L.ey + 'px;width:' + L.ew + 'px;height:' + L.eh + 'px;--hex:' + Math.floor(L.s * 1.732 + 1) + 'px;--sc:' + VB.SEATCOL[shownSeat()];
 }
 function cellXY(c, s, w, hgt) { var x = s * 1.732 * (c.q + c.r / 2 - (c.cx || 0)), y = s * 1.5 * c.r; return { x: w / 2 + x, y: hgt / 2 + y }; }
@@ -298,7 +315,7 @@ function tileBtn(id, t, o) {   /* a tile that can be touched: picture, name, on 
 }
 function renderMarket() {
   var mk = $('#mk'), mt = myTurn(), top = pend(), row = L.row, hand = mt && !top && typeof UI.die === 'number' ? effDie(UI.die) : null; mk.innerHTML = '';
-  var a = VB.actor(G), open = UI.look != null ? UI.look : hand != null ? hand : mt && UI.die === 's' ? 's' : null, give = !row && L.lab > 30;
+  var a = VB.actor(G), open = UI.look != null ? UI.look : hand != null ? hand : mt && UI.die === 's' ? 's' : null, give = !row && L.lab > 30, lgive = sideOn() ? L.laneGive : give;
   for (var d = 1; d <= 6; d++) (function (d) {
     var any = litBy('take', function (m) { return m.v === d; }).length + litBy('ship', function (m) { return m.v === d; }).length, mineHere = mt && !top && [0, 1].some(function (i) { return !G.P[a].used[i] && effDie(i) === d; });
     var st = h('div.stall' + (row && open === d ? '.open' : '') + (any ? '.on' : ''), { 'data-stall': d });
@@ -306,7 +323,7 @@ function renderMarket() {
     for (var k = G.ti + (mt ? 1 : 0); k < G.n && !G.over; k++) if (G.order[k] !== UI.view) [0, 1].forEach(function (i) { var q = G.P[G.order[k]]; if (!q.used[i] && q.dice[i] === d && !(row && i && !q.used[0] && q.dice[0] === d)) { var e = miniDie(d, G.order[k]); e.title = G.seats[G.order[k]].name + ' rolled a ' + d; hd.appendChild(e); } });
     var gd = h('div.stgoods' + (litBy('ship', function (m) { return m.v === d; }).length ? '.glow' : ''), { id: 'gs-' + d }); G.goodsAt[d].forEach(function (g) { gd.appendChild(crateEl(g)); });
     if (gd.classList.contains('glow')) { gd.setAttribute('role', 'button'); gd.setAttribute('tabindex', '0'); gd.setAttribute('aria-label', 'Load goods from stall ' + d); }
-    if (G.crests) G.crests[d].forEach(function (no) { hd.insertBefore(h('button.crb' + (mt && legalNow().some(function (m) { return m.k === 'crest' && m.id === no && !m.w; }) ? '.glow' : ''), { type: 'button', id: 'cr-' + no, 'aria-label': 'Crest: ' + VB.CRESTS[no][1], onclick: function (e) { if (row && !st.classList.contains('open')) return; e.stopPropagation(); tapCrest(d, no); } }, [crestEl(no, row ? 22 : 34)]), null); });
+    if (G.crests) G.crests[d].forEach(function (no) { hd.insertBefore(h('button.crb' + (mt && legalNow().some(function (m) { return m.k === 'crest' && m.id === no && !m.w; }) ? '.glow' : ''), { type: 'button', id: 'cr-' + no, 'aria-label': 'Crest: ' + VB.CRESTS[no][1], onclick: function (e) { if (row && !st.classList.contains('open')) return; e.stopPropagation(); tapCrest(d, no); } }, [crestEl(no, sideOn() ? 34 : 22)]), null); });
     gd.addEventListener('click', function (e) { if (!litBy('ship', function (m) { return m.v === d; }).length) return; e.stopPropagation(); doMove({ k: 'ship', v: d }); });
     hd.appendChild(gd); st.appendChild(hd);
     var tl = h('div.sttiles');
@@ -320,12 +337,12 @@ function renderMarket() {
   })(d);
   if (G.noBlack && !G.black.some(Boolean)) { if (row) mk.appendChild(h('div.stall.lane.shut', { id: 'lane' }, [h('div.sth', { text: 'Closed' })])); return; }
   var cost = VB.blackCost(G.P[a] || G.P[0]), buy = litBy('buy').length, lane = h('div.stall.lane' + (row && open === 's' ? '.open' : '') + (buy ? '.on' : ''), { id: 'lane' }), lt = h('div.sttiles');
-  lane.appendChild(h('div.sth', {}, [coin(), h('span', { text: row ? String(cost) : 'Back lane: ' + cost + ' silver, no die. Once a turn.' })]));
+  lane.appendChild(h('div.sth', {}, [coin(), h('span', { text: row ? String(cost) : 'Back lane: ' + cost + ' silver' + (sideOn() || innerHeight > 560 ? ', no die. Once a turn.' : '') })]));
   G.black.forEach(function (t, k) {
     if (!t) { if (row) lt.appendChild(h('div.hx.empty', { 'aria-hidden': 'true' })); return; }
-    lt.appendChild(tileBtn('bl-' + k, t, { glow: litBy('buy', function (m) { return m.slot === k; }).length, give: give, aria: VB.tileName(t) + ' in the back lane', tap: function (e) { e.stopPropagation(); tapBlack(k); } }));
+    lt.appendChild(tileBtn('bl-' + k, t, { glow: litBy('buy', function (m) { return m.slot === k; }).length, give: lgive, aria: VB.tileName(t) + ' in the back lane', tap: function (e) { e.stopPropagation(); tapBlack(k); } }));
   });
-  if (G.way) { var wt = tileBtn('bl-w', { id: 'way', t: 'way' }, { glow: litBy('buy', function (m) { return m.slot === 'w'; }).length, give: give, aria: 'Waystation beside the back lane, ' + G.way + ' left', tap: function (e) { e.stopPropagation(); tapBlack('w'); } }); if (G.way > 1) wt.appendChild(h('span.nway', { text: '\u00d7' + G.way })); lt.appendChild(wt); }
+  if (G.way) { var wt = tileBtn('bl-w', { id: 'way', t: 'way' }, { glow: litBy('buy', function (m) { return m.slot === 'w'; }).length, give: lgive, aria: 'Waystation beside the back lane, ' + G.way + ' left', tap: function (e) { e.stopPropagation(); tapBlack('w'); } }); if (G.way > 1) wt.appendChild(h('span.nway', { text: '\u00d7' + G.way })); lt.appendChild(wt); }
   if (!row && !G.black.some(Boolean)) lt.appendChild(h('span.tip', { text: 'Sold out until next season.' }));
   if (row) lane.addEventListener('click', function () { tapStall('s'); }); lane.appendChild(lt); mk.appendChild(lane);
   if (row && open !== 's') closedBtn(lane, lt, 'Back lane, ' + cost + ' silver: ' + G.black.map(tnm).concat(G.way ? ['Waystation'] : []).join(', ') + '. Touch to open', function () { tapStall('s'); });
@@ -352,10 +369,12 @@ function renderEstate(box, seat, s) {
   host.insertAdjacentHTML('beforeend', regionSvg(S, W, HH, p));
   if (bx('x4')) [[-3, -2], [3, -2], [0, 3.62]].forEach(function (q, i) { var hot = (p.link || 0) === 3 || (p.link || 0) === 2 && VB.STONES[i].some(function (c) { return p.estate[c]; }); host.appendChild(h('button.stone' + (hot ? '.on' : ''), { type: 'button', 'aria-label': 'Boundary stone', style: 'left:' + (W / 2 + S * 1.732 * q[0]) + 'px;top:' + (HH / 2 + S * 1.5 * q[1]) + 'px;--z:' + S * 1.1 + 'px', onclick: function () { if (!box) lineSay(p.link === 3 ? 'All three stones are joined.' : 'Join two stones: ' + VB.PHASE_BONUS[Math.min(4, G.phase)] + ' points now. All three: a bonus.'); } })); });
   if (mp.river) host.insertAdjacentHTML('afterbegin', riverSvg(mp, S, W, HH)); es.classList.toggle('land', !!mp.river);
+  var tags = [];
   if (mine) VB.fields(G, who).forEach(function (f) {   /* a tag on every field I can build in: how far it is and what closing it brings now */
     if (!f.reach) return;
     var at = f.left.map(function (c) { return cellXY(mp.CELLS[c], S, W, HH); }).sort(function (a, b) { return b.y - a.y || a.x - b.x; })[0];
-    host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * .66) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
+    var tg = host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * .66) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
+    tags.forEach(function (o) { if (Math.abs(o.y - at.y) < 20 && Math.abs(o.x - at.x) < (S > 40 ? 92 : 72)) { o.e.classList.add('tight'); tg.classList.add('tight'); } }); tags.push({ x: at.x, y: at.y, e: tg });   /* two tags side by side on small spaces: only the points, so none hides the other */
   });
 }
 /* ---- my edge of the table: dice, line, storage, crates, silver, workers, one or two buttons ---- */
@@ -414,7 +433,7 @@ function promptText() {   /* the one line: at most 12 words. What the thing in m
   if (UI.first && !UI.replay) { var fl = FG.line(); if (fl) return fl; }
   if (UI.sel != null && !(top && top.t === 'discard')) return p.store[UI.sel].t === 'dbl' ? 'Touch a lit terrace for your two trees.' : 'Touch a lit space to build your ' + tlabel(p.store[UI.sel]) + '.';
   if (top && top.near) return VB.KNOWBY.k5.name + ': load a neighbouring stall too, or skip.';
-  if (top) return { castle: 'Free die from your ' + VB.colWord('castle') + ': any number, whatever is lit.', hall: VB.BLD.hall.name + ': build one more stored tile, any number.', grab: 'Free: take one of the lit tiles.', store: VB.BLD.store.name + ': sell one kind of crates now, any number.', ship: 'Your ' + VB.colWord('ship') + ': touch a lit stall, it loads all crates.', discard: 'Storage is full. Touch an older tile to throw it away.' }[top.t];
+  if (top) return { castle: 'Free die from your ' + VB.colWord('castle') + ': touch anything lit, any number.', hall: VB.BLD.hall.name + ': build one more stored tile, any number.', grab: 'Free: take one of the lit tiles.', store: VB.BLD.store.name + ': sell one kind of crates now, any number.', ship: 'Your ' + VB.colWord('ship') + ': touch a lit stall, it loads all crates.', discard: 'Storage is full. Touch an older tile to throw it away.' }[top.t];
   if (UI.die === 's') return 'Silver in hand: touch a lit tile' + (p.know.buyAny ? ' at any stall.' : ' in the back lane.');
   if (typeof UI.die === 'number' && !p.used[UI.die]) {
     M = lit(); var t, v = effDie(UI.die), o = [], n = M.filter(function (m, i) { return m.k === 'place' && M.map(function (x) { return x.k === 'place' ? x.cell : -1; }).indexOf(m.cell) === i; }).length;

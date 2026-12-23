@@ -116,13 +116,29 @@ const PAGES=[
      ['line','Farmers joined to it later score 1 per town.'],
      ['line','At the end it pays its owner 4 per finished town. It stays all game.'],
      ['note','No farmer may go on a field with a granary.']]},
-    {id:'special',title:'Special cases',blocks:[
+    {id:'bridge',title:'Bridges',blocks:[
+      ['line','With up to four players each has three bridges and three keeps. With more players, two of each.'],
+      ['row',()=>xpSvg('bridge'),'Bridge','Once in your turn you may lay a bridge over a field, on your new tile or on a tile beside it. It carries a road across. Both ends must be field.'],
+      ['row',()=>xpSvg('bridge'),'It helps a tile fit','A road may run into a field when your bridge carries it on.'],
+      ['note','The field and the town under a bridge stay whole.']]},
+     {id:'keep',title:'Keeps',blocks:[
+      ['row',()=>xpSvg('keep'),'Keep','You finish a town of just two half-round tiles? Turn it into a keep instead of taking its points. Your follower stays inside.'],
+      ['line','The keep watches six squares: its two tiles and the two squares on either side of each.'],
+      ['line','The next finished road, town or priory that touches them pays you the same points, and your follower comes home.'],
+      ['note','A keep that never gets paid is worth nothing.']]},
+     {id:'bazaar',title:'Bazaars',blocks:[
+      ['line','After the turn that lays a bazaar tile, as many tiles are turned up as there are players.'],
+      ['line','The next player picks one and says a bid. The others may each bid higher once, or pass.'],
+      ['line','Then the picker pays the highest bidder and keeps the tile, or sells it to them for that bid. If nobody bids, the picker keeps it at his own bid, paid to nobody.'],
+      ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+      ['note','Too few tiles left? Then there is no bazaar. A bought bazaar tile starts no new one.']]},
+     {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
    ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box and the abbey box are in.'],
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box and the bridge box are in.'],
    ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],

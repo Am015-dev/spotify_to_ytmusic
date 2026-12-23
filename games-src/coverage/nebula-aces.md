@@ -351,61 +351,61 @@
 |---|---|---|---|
 | Epic ships of one faction | adds: the second faction gets a huge ship; its deck is in the box | missing |  |
 
-### Wave 7 (2015, off by default): not started
+### Wave 7 (2015, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Barge, Jackal, Mule, Bulwark | 4 | 0 | missing | LIST |
-| Ship models in the box set | 4 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
-| New pilot cards, Barge | 4 | 0 | missing | LIST |
-| New pilot cards, Midge | 1 | 0 | missing | LIST |
-| New pilot cards, Jackal | 4 | 0 | missing | LIST |
-| New pilot cards, Mule | 4 | 0 | missing | LIST |
-| New pilot cards, Bulwark | 4 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 2 | 0 | missing | LIST |
-| New title upgrade cards | 1 | 0 | missing | LIST |
-| New talent upgrade cards | 2 | 0 | missing | LIST |
-| New bomb upgrade cards | 3 | 0 | missing | LIST |
-| New torpedo upgrade cards | 2 | 0 | missing | LIST |
-| New turret upgrade cards | 1 | 0 | missing | LIST |
-| New missile upgrade cards | 1 | 0 | missing | LIST |
-| New modification upgrade cards | 4 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 53 | 0 | missing | LIST |
+| New ship classes (model, stats): Barge, Jackal, Mule, Bulwark | 4 | 4 | in | LIST |
+| Ship models in the box set | 4 | 4 | in | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | in | LIST |
+| New pilot cards, Barge | 4 | 4 | in | LIST |
+| New pilot cards, Midge | 1 | 1 | in | LIST |
+| New pilot cards, Jackal | 4 | 4 | in | LIST |
+| New pilot cards, Mule | 4 | 4 | in | LIST |
+| New pilot cards, Bulwark | 4 | 4 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 2 | 2 | in | LIST |
+| New title upgrade cards | 1 | 1 | in | LIST |
+| New talent upgrade cards | 2 | 2 | in | LIST |
+| New bomb upgrade cards | 3 | 3 | in | LIST |
+| New torpedo upgrade cards | 2 | 2 | in | LIST |
+| New turret upgrade cards | 1 | 1 | in | LIST |
+| New missile upgrade cards | 1 | 1 | in | LIST |
+| New modification upgrade cards | 4 | 4 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 53 | 34 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Attack every round | adds: weapons-disabled token: no attacks; removed at End phase | missing |  |
-| Actions never move twice | adds: slam: fly another dial maneuver of the same speed as an action, then take weapons-disabled; never as a free action | missing: same-speed limit not confirmed here: check the card |  |
-| A discarded weapon is gone | adds: ordnance token: spare use on torpedo, missile, bomb | missing |  |
-| Bomb tokens: proton, seismic, mine | adds: new tokens: ion (2 ion at R1), net (1 damage, 2 ion, skip action), scatter mines (3 tokens, 2 attack dice each after erratum) | missing |  |
-| Destroyed ship leaves | exception: one title launches a new small ship from the wreck | missing |  |
+| Attack every round | adds: weapons-disabled token: no attacks; removed at End phase | in | boxes-test.js slam |
+| Actions never move twice | adds: slam: fly another dial maneuver of the same speed as an action, then take weapons-disabled; never as a free action | in: later references and players agree on the same speed; the first printed card was not seen | boxes-test.js slam, m_slam |
+| A discarded weapon is gone | adds: ordnance token: spare use on torpedo, missile, bomb | in | boxes-test.js u_spare |
+| Bomb tokens: proton, seismic, mine | adds: new tokens: ion (2 ion at R1), net (1 damage, 2 ion, skip action), scatter mines (3 tokens, 2 attack dice each after erratum) | in: effects match the public card texts of the tokens | boxes-test.js u_ionb, u_net, u_scatter |
+| Destroyed ship leaves | exception: one title launches a new small ship from the wreck | in: where the pod is placed is not public: ours starts where the mother ship was | boxes-test.js t_pod |
 
-### Second core set (2015, off by default): not started
+### Second core set (2015, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Lancer II, Talon II | 2 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
-| New pilot cards, Talon II | 6 | 0 | missing | LIST |
-| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
-| New mech upgrade cards | 2 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New tech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
-| Replacement damage deck (14 kinds) | 33 | 0 | missing | LIST |
+| New ship classes (model, stats): Lancer II, Talon II | 2 | 2 | in | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 2 | 2 | in | LIST |
+| New pilot cards, Talon II | 6 | 6 | in | LIST |
+| New pilot cards, Lancer II | 4 | 4 | in | LIST |
+| New mech upgrade cards | 2 | 2 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New tech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 14 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
+| Replacement damage deck (14 kinds) | 33 | 33 | in | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Damage deck of the first core set | replaces: new 33-card deck replaces it; each player uses own deck if two are on the table | missing |  |
-| Two factions of the first core | adds: new sub-factions share their side's squad | missing |  |
-| Bearings as before | adds: half roll: turn template, then turned 90 degrees at the end (180 total); skipped if it cannot avoid a ship | missing |  |
-| No tech slot | adds: tech upgrades | missing |  |
-| Obstacles: asteroids | adds: debris cloud: take 1 stress after stress check; after action roll 1 die, C = 1 crit; may still attack | missing: which box first brought the debris tokens is not confirmed |  |
+| Damage deck of the first core set | replaces: new 33-card deck replaces it; each player uses own deck if two are on the table | in: one deck for both sides, the newer one | boxes-test.js second damage deck and one test per new card |
+| Two factions of the first core | adds: new sub-factions share their side's squad | in | boxes-test.js x13 numbers; unit.js |
+| Bearings as before | adds: half roll: turn template, then turned 90 degrees at the end (180 total); skipped if it cannot avoid a ship | in | boxes-test.js half roll |
+| No tech slot | adds: tech upgrades | in | boxes-test.js u_guide |
+| Obstacles: asteroids | adds: debris cloud: take 1 stress after stress check; after action roll 1 die, C = 1 crit; may still attack | in: which box first brought the debris tokens is not confirmed: here they come with this one, three of the six obstacles | boxes-test.js debris |
 
 ### Wave 8 (2015, off by default): not started
 
@@ -723,7 +723,7 @@
 | Combination x2+x7 | combination: a large ion-immune-to-one ship and 2-token ion missile: ionised at once | in | boxes-test.js ion missile |
 | Combination x7+x14 | combination: tractor lowers agility after the +2 of cloak (all modifiers add up, floor 0) | missing |  |
 | Combination x10+x23 | combination: loop bearings may be turned into half rolls by one pilot only | missing |  |
-| Combination x13+base | combination: use one damage deck: the newer one replaces the first | missing |  |
+| Combination x13+base | combination: use one damage deck: the newer one replaces the first | in | boxes-test.js second damage deck |
 | Combination x5/x6/x11/x15/x20 | combination: huge ships only in Epic or missions, never in 100-point play | missing |  |
 | Combination x5+x12 | combination: bombs and huge ships: an effect that hits both sections, the opponent picks one | missing |  |
 | Combination any | combination: a squad never mixes factions; unique names once across pilots and upgrades | in | boxes-test.js third side; unit.js unique character |
