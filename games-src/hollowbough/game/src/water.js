@@ -5,6 +5,7 @@
 const HB = g.HB || require('./engine.js'), W = HB.WATER, X = HB._, H = X.H, RES = HB.RES;
 const gs = () => X.getG(), S = () => gs().x.water, me = s => S().pl[s], P = s => gs().players[s];
 const has = (s, k) => P(s).city.some(e => X.key(e.id) === k);
+HB.BOXKIT = { gs, P, has };   // the other boxes use these too
 const word = (r, n) => r === 'berry' ? (n === 1 ? 'berry' : 'berries') : r === 'resin' ? 'resin' : r + (n === 1 ? '' : 's');
 const sailsLeft = s => me(s).n + (has(s, 'skiffwrights_shed') ? 1 : 0);   // n may reach -1 while the Shed stands
 const canPay = (s, pay) => { const p = P(s); for (const r of RES) if ((pay[r] || 0) > p.res[r]) return false; return p.hand.length >= (pay.cards || 0) && X.rsum(p.res) >= (pay.any || 0); };

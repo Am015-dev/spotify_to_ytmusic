@@ -41,3 +41,6 @@ asset-usage.js has no exclusion list, so nothing is removed from games/sunglaze.
 | models/plate.glb, plate-lite.glb, sun.glb, sun-lite.glb | bowl beside the floor row; sun token (sprites rendered from the models) | wired |
 | models/plate.webp, plate@512.webp, sun.webp, sun@512.webp | sprite fallback renders (shown only when WebGL fails); not referenced by game code | source/dup |
 | media/ui-bubble, ui-button-cream, ui-button-go, ui-button-power, ui-iconbtn-k, ui-node-*-k (4), ui-node-boss/done/locked raw, ui-panel, ui-rack-frame, ui-row | raw sources of the processed -c / -k files that are in use; not referenced by any code | source/dup |
+
+## Story stage (22 Dec)
+`../stage/*.webp` are made from the owner's own pictures, no new source: the five figures are cut out of `media/camp-*`, "you" out of `media/title`, the backdrops are blurred parts of `title`, `end-lose`, `end-win`, `table-prism-light`; `bg-court` and the held things are drawn by code. They are built into the page, `media/` is unchanged.

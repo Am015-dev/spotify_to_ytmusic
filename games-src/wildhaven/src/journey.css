@@ -1,0 +1,16 @@
+/* journey.css: the stage in the picture-book look (shell/gx-story.css), the notes and the tool box */
+.wh-story{--gxs-room:#2f7a45;--gxs-cloth:#e2684c;--gxs-cloth2:#cf5940;--gxs-paper:#fffaf0;--gxs-ink:#4b2f3a;--gxs-go:#2f7a45;--gxs-go-ink:#fff;--gxs-mark:#e2684c;--gxs-mark-off:#e9dcc2;--gxs-font:Nunito,system-ui,sans-serif;--gxs-round:20px}
+.wh-story .gxs-label{border:3px solid #f0c98a}
+.wh-story .gxs-go,.wh-story .gxs-skip{border-radius:14px;font-weight:850}
+.wh-story .gxs-text{font-size:19px;line-height:1.35;font-weight:650}
+.wh-story .gxs-name{font-weight:850}
+@media (min-width:1100px) and (min-height:600px){.wh-story .gxs-text{font-size:26px}.wh-story .gxs-name,.wh-story .gxs-go,.wh-story .gxs-skip{font-size:20px}}
+.wh-note{display:flex;align-items:center;gap:10px;flex:1 1 100%;text-align:left}
+.wh-note img{width:64px;height:54px;object-fit:contain;flex:none}
+.wh-note p{margin:0;font-size:16px;line-height:1.3;color:#4b2f3a;background:#fff3cf;border-radius:4px 12px 12px 12px;padding:8px 12px}
+.wh-notes,.wh-tools{display:grid;gap:8px;max-height:min(56vh,560px);overflow:auto}
+.wh-tool{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:10px 14px;border:2.5px solid #f0c98a;border-radius:14px;background:#fffaf0;color:#4b2f3a;font:inherit;font-size:16px;cursor:pointer;min-height:56px}
+.wh-tool span{grid-column:1}.wh-tool em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800}
+.wh-tool.on{border-color:#2f7a45;background:#e7f5df}.wh-tool:disabled{opacity:.8;cursor:default}
+@media (min-width:900px){.wh-notes{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.gxj-who.res{flex-wrap:wrap}html body .gxc.gxj-on .gxj-t h2{font-size:20px!important}.gxj-on .gxj-bx{gap:6px}.gxj-on .gxj-bx button{padding:0 9px}}
