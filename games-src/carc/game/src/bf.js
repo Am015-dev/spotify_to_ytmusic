@@ -141,7 +141,7 @@ function pcView(){if(innerWidth<1024||!G||!G.order.length)return null;let x0=1e9
   const box=[[x0-1,y0-1],[x1+1,y1+1]];if(!fitsAt(box,GLOWMIN()))return null;return frameCells(box,GLOWMIN(),PCMAX)}
 function camValley(extra,around,ms){if(!G||!G.order.length)return;{const pv=pcView();if(pv){tweenView(pv,ms==null?600:ms);return}}tweenView(frameCells(valleyCells(extra,around),CAMMIN(),CAMMAX()),ms==null?600:ms)}
 // a very long valley: the lit places decide, the view slides down until the farthest of them is within one look of the line (its far end may lie under the tray)
-function nearLit(v){const pt=plateTop(),c=v.s*100,L=UI.legal.map(q=>[(q.x+.5)*c+v.x,(q.y+.5)*c+v.y]);if(!pt||!L.length)return v;const m=measure(),R=PHONE()?345:670,lx=m.W/2-(PHONE()?50:80);
+function nearLit(v){const pt=plateTop(),c=v.s*100,L=UI.legal.map(q=>[(q.x+.5)*c+v.x,(q.y+.5)*c+v.y]);if(!pt||!L.length)return v;const m=measure(),R=PHONE()?345:610,lx=m.W/2-(PHONE()?50:80);
   const need=Math.max(...L.map(([x,y])=>pt+30-Math.sqrt(Math.max(0,R*R-(x-lx)*(x-lx)))-y)),room=m.H-botSafe()-6-c/2-Math.max(...L.map(q=>q[1])),d=Math.min(need,room);return d>0?{s:v.s,x:v.x,y:v.y+d}:v}
 function camAim(ms){if(!G||!myTurn('place')||UI.user||!G.order.length)return;{const pv=pcView();if(pv){tweenView(nearLit(pv),ms==null?600:ms);return}}const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);
   {const all=G.order.map(unkey).concat(gl),gm=GLOWMIN();if(!fitsAt(all,CAMMIN())&&fitsAt(all,gm)){tweenView(nearLit(frameCells(all,gm,CAMMAX())),ms==null?600:ms);return}if(!fitsAt(all,gm)&&gl.length&&fitsAt(gl.concat([unkey(G.order[G.order.length-1])]),gm)){tweenView(nearLit(frameCells(gl.concat([unkey(G.order[G.order.length-1])]),gm,CAMMAX())),ms==null?600:ms);return}}
