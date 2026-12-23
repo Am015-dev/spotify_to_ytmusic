@@ -280,7 +280,7 @@
       var each = Math.floor(sum / tie.length); tie.forEach(function (i) { pts[i] = each; });
       pos += tie.length;
     }
-    if (G.pl.length === 1 || G.goalSide === 'blue') pts = cnt.map(function (c, i) { var gt = GOL[gid].test, q = G.pl[i]; if (gt.t === 'eggLimit') c = Math.floor(c / 5); if (gt.t === 'trk') c = Math.max(0, TRKPTS[q.trk.pos[GROUPS.indexOf(gt.g)]]); if (gt.t === 'trkPts') c = Math.max.apply(null, q.trk.pos.map(function (n) { return TRKPTS[n]; }).concat([0])); return Math.min(c, 5); });   // blue side (and solo without a rival): 1 point per item, at most 5   // solo without a rival: 1 point per item, at most 5
+    if (G.pl.length === 1 || G.goalSide === 'blue') pts = cnt.map(function (c, i) { var gt = GOL[gid].test, q = G.pl[i]; if (gt.t === 'eggLimit') c = Math.floor(c / 5); if (gt.t === 'trk') c = Math.max(0, TRKPTS[q.trk.pos[GROUPS.indexOf(gt.g)]]); if (gt.t === 'trkPts') c = Math.max.apply(null, q.trk.pos.map(function (n) { return TRKPTS[n]; }).concat([0])); return Math.min(c, 5); });   // blue side (and solo without a rival): 1 point per item, at most 5
     return { gid: gid, cnt: cnt, pts: pts };
   }
   // the end of a round in the order of the book: powers for the end of a round, unused nectar goes away, the goal, cubes home, new birds for sale, first player.
@@ -1204,7 +1204,7 @@
       p.hand.forEach(function (id) { see(id, 'hand' + i); });
       if (p.offer) p.offer.birds.forEach(function (id) { see(id, 'offer' + i); });
       if (p.auto) p.auto.birds.concat(p.auto.down).forEach(function (id) { see(id, 'auto' + i); });
-      p.board.forEach(function (row, h) { if (row.length > 5) bad.push('row over 5'); row.forEach(function (s) { if (s.fill) return; see(s.id, 'board' + i); var b = B[s.id]; if (b.h.indexOf(HK[h]) < 0) bad.push('wrong habitat ' + s.id); if (s.eggs < 0 || (s.eggs > b.e && !G.box)) bad.push('eggs out of range ' + s.id); }); });
+      p.board.forEach(function (row, h) { if (row.length > 5) bad.push('row over 5'); row.forEach(function (s) { if (s.fill) return; see(s.id, 'board' + i); var b = B[s.id]; if (b.h.indexOf(HK[h]) < 0 && !COPIES.test(b.pw)) bad.push('wrong row ' + s.id); if (s.eggs < 0 || (s.eggs > b.e && !G.box)) bad.push('eggs out of range ' + s.id); }); });
       PURSE.forEach(function (f) { if (p.food[f] < 0) bad.push('negative food ' + f); });
     });
     var total = Object.keys(seen).length, tucked = 0;

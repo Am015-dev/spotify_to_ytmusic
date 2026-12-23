@@ -140,9 +140,10 @@ Built: x1, x2, x3, x5, x6, x7 (its 10 birds are in the base deck); x4 is art onl
 - With x1: double-counting birds place 2 tokens on different spaces (base: One token per bird) [LIST]
 - With x2: nectar may be stored where a bird stores any food and is not thrown away (base: Unused nectar is discarded) [LIST]
 
-**Not public**
+**Read later (23 Dec)**
 
-- Big-table goal board points: picture on the board; not in the online rule page
+- Big-table goal board points: 5 2 1, 6 3 2 1, 7 4 3 2 1, 8 5 4 3 2 (rule book, page 14)
+- Rulings on single cards: a copied power may move or repeat; a cube that moves with a bird counts where it ends up; a repeated hunt finds the hunters of every box (tests B232 to B247)
 
 ## x4: Guest painters pack (2023)
 

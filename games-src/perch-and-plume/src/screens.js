@@ -3,7 +3,7 @@ var NAMES = ['Fern', 'Rowan', 'Hazel', 'Linnet', 'Bram', 'Wren'], FACES = ['pip'
 var BOXES = [['x1', 'Old World birds', '81 birds. Some work when a round ends.'], ['x2', 'Southern Isles', '95 birds, nectar, new dice and mats.'], ['x3', 'Eastern birds', '90 birds. Also for 6 or 7 players.'], ['x5', 'Regional birds', '150 birds from six parts of the world.'], ['x6', 'Hummingbird Garden', '111 birds, hummingbirds and five tracks.']];   // the add-on boxes, in order of year
 // is this box on the table: of the running game, or of the choice before it (rules pages and the card list follow it)
 function boxOn(k) {
-  var run = !!G && $('#title').hidden && $('#setup').hidden, b = (run ? G.box : CFG.box) || {}, n = run ? G.pl.length : CFG.n;
+  var run = !!G && $('#title').hidden && !$('#setup:not([hidden]) [data-go]'), b = (run ? G.box : CFG.box) || {}, n = run ? G.pl.length : CFG.n;
   return k === 'big' ? n > 5 : k === 'pair' ? !!b.pair && n === 2 : !!b[k];
 }
 function boxNames(b) { return BOXES.filter(function (x) { return b && b[x[0]]; }).map(function (x) { return x[1]; }); }
