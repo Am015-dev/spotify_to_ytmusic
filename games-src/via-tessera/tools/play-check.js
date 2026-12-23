@@ -14,7 +14,7 @@ const path = require('path'), { chromium } = require('playwright'), out = proces
       if (s.cap && caps[caps.length - 1] !== s.cap) caps.push(s.cap);
       if (s.me && s.turn >= np) break;
       if (s.me) { await pg.evaluate(() => { const i = G.pl[0].hand.findIndex(x => D.CARDS[x].act === 'merc'); move({ t: 'play', i }); move({ t: 'trade', ops: [] }); }); }
-      else if (np === 5 && stops === 2 && s.tap) { stops++; await pg.click('#acts .btn'); }   // Skip to my turn
+      else if (np === 5 && stops === 2 && s.tap) { stops++; await pg.click('#acts .btn:last-child'); }   // Skip to my turn
       else if (s.tap) { stops++; if (stops === 1) await sh('rival'); await pg.mouse.click(w / 2, h * 0.4); }
       await pg.waitForTimeout(120);
     }

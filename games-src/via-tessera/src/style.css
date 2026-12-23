@@ -102,9 +102,9 @@ body:has(.dock.tall) .zoom, body:has(#sheet:not([hidden])) .zoom { visibility: h
 /* the turn bar: whose turn, what to do, the one button */
 .prow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 56px; padding: 5px 6px; border-radius: 8px; background: var(--marble); border-left: 0; box-shadow: 0 3px 8px rgba(0,0,0,.4); }
 body.rivalturn .prow { background: #d9ebe4; }
-.ptop { flex: 1 1 170px; min-width: 0; display: flex; align-items: center; gap: 6px; }
 #prompt { flex: 1; margin: 0; padding: 0 4px; font-size: 16px; font-weight: 700; line-height: 1.2; text-wrap: pretty; }
 #acts { display: flex; gap: 8px; margin-left: auto; } #acts:empty { display: none; }
+.ptop { display: contents; } #prompt { flex: 1 1 120px; min-width: 0; } #acts .glow { order: -1; } #promptq, #rivalcard { order: 1; } #ptrow { order: 2; }   /* line, its buttons, then the question mark and the rival's card */
 .round, .ib.sm { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--grout); background: var(--marble2); color: var(--ink); font-size: 20px; }
 .round .ic { width: 24px; height: 24px; }
 #rivalcard:empty { display: none; }
@@ -126,6 +126,7 @@ body.rivalturn .prow { background: #d9ebe4; }
 #hand.fan .cd { align-items: flex-start; } #hand.fan .cd > .nm { padding-right: calc(var(--cw) - var(--step) - 2px); } #hand.fan .cd > .art { margin: auto calc((var(--step) - 42px) / 2); width: 38px; } #hand.fan .cd > .god { width: 28px; margin-left: calc((var(--step) - 32px) / 2); }
 #hand .cd.sel { translate: 0 -11px; border-color: var(--terra); box-shadow: 0 0 0 3px var(--gold), 0 6px 10px rgba(0,0,0,.4); z-index: 2; }
 #hand .cd.gap { visibility: hidden; }
+#hand .cd.glow:not(.sel) { border-color: #d08a00; box-shadow: 0 0 0 2px var(--gold), -2px 2px 5px rgba(0,0,0,.35); } #hand .cd:not(.glow):not(.sel) { filter: saturate(.6) brightness(.8); }   /* gold edge = can be played now */
 #hand .cd.hint { box-shadow: 0 0 0 3px var(--gold); }
 .pile { flex: none; width: 58px; height: calc(var(--ch) - 8px); margin-left: 6px; border-radius: 8px; border: 2px solid var(--vein); background: var(--wood2); color: var(--cream); font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; } .pile b { font-size: 24px; line-height: 1; }
 
@@ -218,7 +219,7 @@ body:has(#sheet:not([hidden])) #hand, body:has(#sheet:not([hidden])) #store { vi
   .strip .held { grid-column: 1 / -1; display: flex; justify-content: space-between; } .strip .hg { display: inline-flex; align-items: center; gap: 3px; font-size: 16px; } .strip .hg.none .g { opacity: .4; }
   .hud-r { left: calc(var(--side) + 14px); right: 12px; top: 6px; justify-content: flex-end; } #mktb, #lesb { flex: 0 0 auto; } .hud-r .ib { flex: 0 0 auto; padding: 0 18px; font-size: 18px; } #logb { display: flex; }
   .zoom { right: auto; left: calc(var(--side) + 24px); bottom: calc(var(--dock) + 10px); }
-  .dock { left: calc(var(--side) + 14px); right: calc(var(--mkt) + 12px); bottom: 6px; } #prompt { font-size: 18px; } .prow { flex-wrap: nowrap; }
+  .dock { left: calc(var(--side) + 14px); right: calc(var(--mkt) + 12px); bottom: 6px; } #prompt { font-size: 18px; } .prow { flex-wrap: nowrap; justify-content: center; gap: 4px 14px; } #prompt { flex: 0 1 auto; max-width: 440px; } body:not(.rivalturn) #prompt { max-width: 400px; } #acts { margin-left: 0; }   /* the order and its buttons lie together in the middle, over the hand */
   #store { height: 48px; } .storebtn { padding: 0 24px; font-size: 18px; } .room, .room b { font-size: 16px; } .small, .deckn, .mc .note, .trow .nm small, .pile, #cdtip i, .strip .sc::after { font-size: 16px; }
   .sheet { left: 50%; right: auto; width: min(780px, 96vw); translate: -50% 0; max-height: 80%; } .mc { width: 104px; }
   #start .panel { max-width: none; display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr auto auto 1fr; gap: 12px 36px; padding: 28px 36px; } #start .title-art { grid-row: 1 / 5; margin: 0; } #start .tname { grid-column: 2; grid-row: 1; align-self: end; font-size: 52px !important; } #start .panel > p { grid-column: 2; grid-row: 2; font-size: 20px; } #start .tgrid { grid-column: 2; grid-row: 3; } #start .btn { min-height: 54px; font-size: 18px; }
@@ -286,7 +287,7 @@ body:has(#sheet:not([hidden])) #hand, body:has(#sheet:not([hidden])) #store { vi
 /* the rival waits for you */
 .togo { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--ink2); }
 .ly-lbl { pointer-events: none; }
-@media (max-width: 599px) { body.rivalturn #promptq { display: none; } body.rivalturn #acts .btn { width: 92px; padding: 2px 4px; font-size: 14px; line-height: 1.15; } body.rivalturn #prompt { font-size: 15px; line-height: 1.15; } }
+@media (max-width: 599px) { body.rivalturn #promptq, .prow:has(#acts .btn:nth-child(2)) #promptq { display: none; } body.rivalturn #acts .btn { width: 92px; padding: 2px 4px; font-size: 14px; line-height: 1.15; } body.rivalturn #prompt { font-size: 15px; line-height: 1.15; } body.rivalturn #acts .btn.glow { width: 72px; } body.rivalturn.many .prow:has(.btn.glow) #rivalcard { display: none; } }
 @media (min-width: 900px) { [class*="gxst-"]:not(.gxst-stars):not(.gxst-ib):not(.gxst-ring):not(.gxst-q) { font-size: 16px !important; } }
 
 /* lesson list: over the title, in the middle, never alone on bare wood */
@@ -306,8 +307,14 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
   :root { --side: 340px; --mkt: 320px; --cw: 128px; --ch: 168px; --dock: 336px; --tok: 46px; }
   .cd .art, #hand .cd .art { width: 60px; height: 60px; } .cd .does { font-size: 20px; line-height: 22px; }
   #mktzone { width: 314px; } #mktzone h2 { font-size: 22px; } .mz .cd { height: 146px; } .mz .cd .art { width: 40px; height: 40px; } .mz .cd .god { width: 30px; height: 30px; } .mz .mc .pile { width: 128px; height: 146px; } .mz .price .g { width: 30px; height: 30px; }
-  #prompt { font-size: 26px; } #prompt small { font-size: 19px; } #acts .btn { font-size: 20px; } #store { height: 68px; } #store b, .coins, .room, .room b { font-size: 24px; }
+  #prompt { font-size: 26px; } .prow { gap: 4px 20px; } #prompt small { font-size: 19px; } #acts .btn { font-size: 20px; } #store { height: 68px; } #store b, .coins, .room, .room b { font-size: 24px; }
 }
+/* a tall laptop screen: bigger cards, the order and its button closer to the middle of the table */
+@media (min-width: 1600px) and (min-height: 1000px) {
+  :root { --ch: 214px; --dock: 398px; } .cd .art, #hand .cd .art { width: 80px; height: 80px; } .cd .does { font-size: 22px; line-height: 26px; } .mz .cd .does { font-size: 20px; line-height: 22px; }
+  .prow { min-height: 82px; padding-right: 160px; } body:not(.rivalturn) #prompt { max-width: 340px; } body.rivalturn #prompt { max-width: 400px; }
+}
+@media (max-width: 599px) { #drawer:has(.frow) { align-items: flex-end; } }   /* the Forum opens where its button was */
 /* where points come from */
 #pts { display: none; } #ptrow { flex: 1 0 100%; display: flex; justify-content: space-between; min-height: 44px; padding: 0 2px; border: 0; border-top: 1px solid var(--vein); background: none; }
 #ptrow > span { display: inline-flex; align-items: center; gap: 3px; font-size: 16px; color: var(--ink); } #ptrow .ic { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--grout); fill: var(--gold); } #ptrow small { font-size: 14px; color: var(--ink2); } #ptrow small::before { content: '/ '; } #ptrow .lead b { color: var(--verd); }

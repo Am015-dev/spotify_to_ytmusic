@@ -185,7 +185,7 @@ html.gx-plain body .gx-set-page.gx-set-page :is(.lbl,.row,.sp){margin:12px 0 6px
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){
   .gxj-head{flex-wrap:wrap;gap:6px 10px;padding:7px 10px 8px}
-  .gxj-t{flex:1 1 0}.gxj-t h2{font-size:18px;letter-spacing:0;white-space:nowrap}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
+  .gxj-t{flex:1 1 0;min-width:0}.gxj-t h2{font-size:18px;letter-spacing:0}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
   .gxj-lv{order:5;flex:1 1 100%;padding:2px}.gxj-lv button{flex:1;min-width:0;min-height:44px;font-size:16px}
   .gxc.gxj-on .gxj-ib,.gxj-bx button{min-height:44px;min-width:44px;font-size:16px;padding:4px 10px}
   .gxj-bx{gap:6px}
@@ -264,11 +264,15 @@ button{font:inherit;color:inherit}button:focus-visible,.tile:focus-visible{outli
 .own{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:var(--sh);z-index:1}.ppl:not([data-n="0"])~.own{left:3px;top:3px;width:34%;transform:none;z-index:2}
 .built{position:absolute;right:2px;bottom:2px;display:flex;align-items:center;z-index:2;background:rgba(255,250,240,.94);border-radius:10px;padding:0 2px}.built .pc{width:calc(var(--tw)*.27);height:calc(var(--tw)*.27)}.built b{padding:0 3px}.ppl:not([data-n="0"])~.built{bottom:auto;top:30px}
 .blk{cursor:default}.wr::before,.wb::before{content:'';position:absolute;z-index:4;background:#5b3d20;border-radius:4px}.wr::before{right:-6px;top:4%;bottom:4%;width:9px}.wb::before{bottom:-6px;left:4%;right:4%;height:9px}
-.tile.soft::after{box-shadow:inset 0 0 0 3px #fff3c9,0 0 0 1px rgba(120,80,20,.35)}.tile.soft.held::after{box-shadow:inset 0 0 0 5px var(--oc),inset 0 0 0 7px #fff3c9}
+.tile.soft::after{box-shadow:inset 0 0 0 3px var(--pick),0 0 0 1px rgba(120,80,20,.5)}.tile.soft.held::after{box-shadow:inset 0 0 0 5px var(--oc),inset 0 0 0 8px var(--pick)}
 .tile.lit::after{box-shadow:inset 0 0 0 4px var(--pick),0 0 0 2px #7a4d06}.tile.sel::after{box-shadow:inset 0 0 0 5px var(--go),0 0 0 2px var(--paper)}
 .tile.dim .land{opacity:.3}.tile.dim .ppl,.tile.dim .val,.tile.dim .does{opacity:.75}
 .tile.ring::before{content:'';position:absolute;inset:-3px;border:3px dashed var(--foe);border-radius:11px;z-index:3;pointer-events:none}.tile.ring.me::before{border-color:var(--go)}
 .tile.at::after{box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 9px #fffaf0}.tile.hint::after{box-shadow:inset 0 0 0 5px var(--go);animation:hintp 1.6s ease-in-out infinite alternate}@keyframes hintp{from{opacity:.35}}@media (prefers-reduced-motion:reduce){.tile.hint::after{animation:none}}
+/* the line lies across the land; dotted ways show that the rows above and below it touch */
+html:not([data-mode=side]) #grid{padding-bottom:var(--band)}.tile.lo{top:var(--band)}#brd>#tray{position:absolute;z-index:5;left:calc(50% - var(--trw)/2);width:var(--trw);top:calc(var(--cut)*(var(--th) + var(--tg,3px)));height:var(--trh)}.say p{text-align:center}.say p small{display:block;font-size:16px;color:var(--soft)}
+html:not([data-mode=side]) #brd::before{content:'';position:absolute;left:0;right:0;top:calc(var(--cut)*(var(--th) + var(--tg,3px)) - var(--tg,3px));height:calc(var(--trh) + var(--tg,3px)*2);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--tw)/2 - 12px),#d09a3c calc(var(--tw)/2 - 12px) calc(var(--tw)/2 + 12px),transparent calc(var(--tw)/2 + 12px) calc(var(--tw) + var(--tg,3px)))}
+html[data-mode=ph] #tbl>#tray{position:absolute;z-index:21;left:var(--g);right:var(--g);bottom:calc(46px + var(--g)*2 + var(--sab,0px));height:var(--trh)}
 /* zones */
 .zone{background:var(--paper);border-radius:12px;box-shadow:var(--sh);padding:8px 10px;min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}.zone header{display:flex;align-items:center;gap:10px;flex:none}.zone h2{font-size:20px;flex:1}
 .deck{position:relative;display:inline-flex}.deck .pc{width:32px;height:42px;object-fit:cover;border-radius:4px}.deck b{position:absolute;inset:auto 0 2px;text-align:center;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
@@ -300,7 +304,7 @@ html:not([data-mode=pc]) .zone{position:absolute;z-index:20;left:var(--g);right:
 html:not([data-mode=pc]) #piles{display:none}
 body[data-sheet=bids] #bids,body[data-sheet=market] #market,body[data-sheet=djinns] #djinns{display:flex!important}
 .back{appearance:none;border:0;background:var(--ink);color:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;flex:none}
-html[data-mode=ph] #tbl{grid-template:"foes" 46px "board" minmax(0,1fr) "edges" 52px "mine" 46px "tray" 98px/minmax(0,1fr)}html[data-mode=ph] .zone{bottom:calc(98px + 46px + var(--g)*3 + var(--sab,0px))}
+html[data-mode=ph] #tbl{grid-template:"foes" 46px "board" minmax(0,1fr) "edges" 52px "mine" 46px/minmax(0,1fr)}html[data-mode=ph] .zone{bottom:calc(98px + 46px + var(--g)*3 + var(--sab,0px))}
 html[data-mode=ph] #bar h1{display:none}html[data-mode=ph] .mat{gap:2px 8px;padding:0 6px;height:46px}html[data-mode=ph] .base{flex-wrap:nowrap;gap:6px;--p:0}html[data-mode=ph] .mat .pc,html[data-mode=ph] .mat .cnt .pc{width:20px;height:20px}html[data-mode=ph] .cnt{--pw:16px;gap:1px}html[data-mode=ph] .face{width:32px;height:32px}html[data-mode=ph] .tot em{display:none}html[data-mode=ph] .who strong{font-size:15px}
 html[data-mode=ph] .cnt.lit{min-height:38px;padding:2px 6px}html[data-mode=ph] .mat .gs{overflow:hidden}html[data-mode=ph] .mat .mini{width:34px;height:34px}
 html[data-mode=ph] #foes:not([data-n="1"]) .cnt:not([data-k=coin]):not([data-k=camel]):not(.lit),html[data-mode=ph] #foes:not([data-n="1"]) .gs,html[data-mode=ph] #foes:not([data-n="1"]) .ds{display:none}html[data-mode=ph] #foes:not([data-n="1"]) .face{display:none}html[data-mode=ph] #foes[data-n="4"] .cnt[data-k=coin]{display:none}
@@ -308,7 +312,7 @@ html[data-mode=ph] .stone{width:40px;height:42px;flex:0 0 40px}html[data-mode=ph
 html[data-mode=side] #tbl{grid-template:"board foes" auto "board edges" 50px "board mine" 46px "board tray" minmax(0,1fr)/minmax(0,1.25fr) minmax(330px,1fr)}html[data-mode=side] .zone{bottom:var(--g);left:auto;width:min(620px,96%)}html[data-mode=side] #foes{flex-wrap:wrap}html[data-mode=side] .mat{height:46px;padding:0 6px;gap:2px 8px;flex:1 1 46%}html[data-mode=side] .base{flex-wrap:nowrap;gap:6px}html[data-mode=side] .cnt{--pw:16px;gap:1px}html[data-mode=side] .cnt .pc{width:20px;height:20px}html[data-mode=side] .face{width:32px;height:32px}html[data-mode=side] .tot em{display:none}html[data-mode=side] #foes:not([data-n="1"]) .cnt:not([data-k=coin]):not(.lit),html[data-mode=side] #foes:not([data-n="1"]) .gs{display:none}html[data-mode=side] #tbl{overflow:hidden}html[data-mode=side] .btns{flex-wrap:wrap}html[data-mode=side] .stone{width:36px}
 /* laptop: everything at once */
 html[data-mode=pc]{--fs:17px;--g:8px;--tg:6px;--bw:700px}html[data-mode=pc] #edges,html[data-mode=pc] .back{display:none}
-html[data-mode=pc] #tbl{grid-template:"foes foes foes" 74px "bids board djinns" auto "market board djinns" minmax(0,1fr) "market tray piles" 66px "mine mine mine" 132px/minmax(0,1fr) var(--cw,calc(var(--bw) + 8px)) minmax(0,1fr)}
+html[data-mode=pc] #tbl{grid-template:"foes foes foes" 74px "bids board djinns" auto "market board djinns" minmax(0,1fr) "market board piles" 66px "mine mine mine" 132px/minmax(0,1fr) var(--cw,calc(var(--bw) + 8px)) minmax(0,1fr)}
 html[data-mode=pc]{--cw:min(48vw,calc((100vh - 370px)*1.36))}
 #bids{grid-area:bids}#market{grid-area:market}#djinns{grid-area:djinns}
 html[data-mode=pc] #tray{flex-direction:row;align-items:center;padding:6px 12px;gap:12px;font-size:19px}html[data-mode=pc] .say{flex:1}html[data-mode=pc] .btns{flex:none;overflow:visible}html[data-mode=pc] .tag{font-size:16px}
@@ -348,7 +352,7 @@ html[data-mode=pc] .stone.has b,html[data-mode=pc] .pn b,html[data-mode=pc] .hp 
 body[data-frame=dunes] #brd{--fr:#d9822b}body[data-frame=salt] #brd{--fr:#f3f0e6}body[data-frame=copper] #brd{--fr:#b4532a}body[data-frame=night] #brd{--fr:#2b2a4a}body[data-frame=lakes] #brd{--fr:#2c9c86}body[data-frame=lamp] #brd{--fr:#8d4bb5}body[data-frame=mirage] #brd{--fr:#e2a03f}body[data-frame=throne] #brd{--fr:#c9a227}body.jr[data-frame]:not([data-frame=sand]):not([data-frame=""]) #brd{outline:6px solid var(--fr);outline-offset:-3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){.pop{animation-duration:.01s}}
 .vp i{font-style:normal;font-weight:500}
-@media (max-height:690px){html[data-mode=ph] #tbl{grid-template-rows:42px minmax(0,1fr) 48px 42px 92px}html[data-mode=ph] .mat{height:42px}html[data-mode=ph] .who{min-height:40px}html[data-mode=ph] #bar{min-height:40px}html[data-mode=ph] #bar .ib{min-height:40px}html[data-mode=ph] .zone{bottom:calc(92px + 42px + var(--g)*3 + var(--sab,0px))}}
+@media (max-height:690px){html[data-mode=ph] #tbl{grid-template-rows:42px minmax(0,1fr) 48px 42px}html[data-mode=ph] .mat{height:42px}html[data-mode=ph] .who{min-height:40px}html[data-mode=ph] #bar{min-height:40px}html[data-mode=ph] #bar .ib{min-height:40px}html[data-mode=ph] .zone{bottom:calc(92px + 42px + var(--g)*3 + var(--sab,0px))}}
 @media (max-width:1699px){html[data-mode=pc] #tray{font-size:17px;padding:4px 8px;gap:8px}html[data-mode=pc] #tray .btn{padding:4px 10px}html[data-mode=pc] #tray .pts{font-size:20px}}
 .sg:last-of-type{margin-right:0}.pile em{font-style:normal}@media (max-width:1699px){.pile em{display:none}}
 html[data-mode=pc] .set.many .sg{width:50px;height:62px;margin-right:-24px}html[data-mode=pc] .set.many .sg:last-of-type{margin-right:0}html[data-mode=pc] .mat.big .gs{flex:0 1 auto}html[data-mode=pc] .mat.big .ds{flex:1 1 auto}
@@ -399,6 +403,16 @@ html[data-mode=pc] #tray.col{flex-direction:column;align-items:stretch;justify-c
 .pts.less{color:#8c2f1c}html[data-mode=pc] #bids .stone.lit{background:var(--sand);box-shadow:none;animation:none}
 @media (max-width:899px){.gxj-on .gxj-t h2{font-size:16px;white-space:nowrap}}
 .newl{display:block;background:none;border:0;padding:2px 0;margin:0;font:inherit;font-weight:700;text-decoration:underline;color:inherit;text-align:left;cursor:pointer}
+/* phone: every djinn I can pay for on one sheet, price at its side */
+html[data-mode=ph] #djinns:has(.dj.lit) .note{display:none}html[data-mode=ph] .dj.lit{min-height:104px;max-height:124px}html[data-mode=ph] .dj.lit .djp{flex-basis:74px}html[data-mode=ph] .dj.lit .djt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:center}html[data-mode=ph] .dj.lit h3{grid-column:1/3}html[data-mode=ph] .dj.lit .pay{align-self:center}html[data-mode=ph] .dj.lit .djt p{font-size:15px;line-height:1.1}
+html:not([data-mode=pc]) .shop{flex:1 1 0;min-width:0;justify-content:center}html:not([data-mode=pc]) .shop .hp{flex:0 1 44px;min-width:0}html:not([data-mode=pc]) .shop .dj1{flex:0 0 52px;overflow:hidden}html:not([data-mode=pc]) .dj1 .dface{width:100%;height:100%;border-radius:0}html[data-mode=ph] .say p{line-height:1.08}html[data-mode=ph] .say p small{font-size:15px}.say .btn{flex:none}
+html[data-mode=ph] #tray .btns{flex:none}html[data-mode=ph] #tray.col{padding:2px 8px;gap:2px}html[data-mode=ph] #tray.col .btn,html[data-mode=ph] #tray.col .hp{height:40px;min-height:40px}
+html[data-mode=pc] #tray.two .say p small{display:inline;margin-left:8px}
+html[data-mode=ph] .shop .dj1{flex:0 1 42px}html[data-mode=ph] #tray.col .btns .btn{padding-left:8px;padding-right:8px}
+html[data-mode=pc] #tray{justify-content:center}html[data-mode=pc] #tray .say{flex:0 1 auto}html[data-mode=pc] #tray.two .btns,html[data-mode=pc] #tray.col .btns{justify-content:center}
+html[data-mode=pc] #tray.col .path{flex:none;padding-top:7px}html[data-mode=pc] #tray.col .stone{width:44px;height:40px}
+html[data-mode=ph] #tray:has(.path){padding:1px 8px;gap:0}html[data-mode=ph] #tray .say p small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html[data-mode=ph] #tray .btns{justify-content:safe center}html[data-mode=ph] #tray .shop{flex:0 1 auto}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -835,12 +849,12 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -3190,18 +3204,21 @@ function tileSay(t){const o=owner(t),n=handCounts(t.m);return `${TILEDEF[t.k].n}
 function cols(){const a=Math.max(G.W,G.H),b=Math.min(G.W,G.H);return UI.mode==='ph'?b:a}
 // the engine's grid is W wide; a tall screen shows it turned, neighbours stay neighbours
 function slots(){const C=cols(),turn=C!==G.W,o=[];if(!turn){for(let i=0;i<G.W*G.H;i++)o.push(i);return o}for(let c=0;c<G.W;c++)for(let r=0;r<G.H;r++)o.push(r*G.W+c);return o}
+// the line stands in the middle of the land: as near as can be to every tile. These rows lie below it
+const cutRow=()=>UI.mode==='side'?99:Math.ceil(G.W*G.H/cols()/2),lo=k=>k>=cutRow()*cols();
 function renderGrid(L){const g=$('#grid'),order=slots();g.style.setProperty('--C',cols());g.style.setProperty('--R',order.length/cols());
   if(g.children.length!==order.length||g.dataset.o!==order.join()){g.innerHTML=order.map(i=>`<div class="tile" data-tile="${i}" role="button" tabindex="0"></div>`).join('');g.dataset.o=order.join()}
   for(const e of g.children){const t=G.board[+e.dataset.tile],own=owner(t);
-    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',L.point===t.i?'hint':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':UI.mine.includes(t.i)?'ring me':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
+    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',L.point===t.i?'hint':'',lo(order.indexOf(t.i))?'lo':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':UI.mine.includes(t.i)?'ring me':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
     if(e.className!==cls)e.className=cls;const oc=own!=null?PCOL[own]:'';if(e.style.getPropertyValue('--oc')!==oc)e.style.setProperty('--oc',oc);
     const h=tileIn(t,L);if(e._h!==h){e.innerHTML=h;e._h=h;e.setAttribute('aria-label',tileSay(t));e.title=tileSay(t)}}
   // mountains (Crafters) stand between two tiles
   for(const e of g.children)e.classList.remove('wr','wb');for(const k in G.walls){let [a,b]=k.split('_').map(Number);const turn=cols()!==G.W;const e=g.querySelector(`[data-tile="${a}"]`);if(e)e.classList.add((b-a===1)!==turn?'wr':'wb')}
   drawStay()}
 // who stays on the touched tile, or whom my Shadows take there: the people themselves, above it, so its own people stay in sight
-function drawStay(){const s=$('#stay'),i=G.move?UI.dropAt:UI.shot?UI.shot[0].kill.tile:null,e=i!=null&&$(`#grid [data-tile="${i}"]`);s.hidden=!e;if(!e)return;s.innerHTML=!G.move?shotBtns():sortP(dropsOn(i)).map(c=>`<button type="button" class="hp" data-drop="${c}" aria-label="${MNAME[c]} stays">${pawn(c)}</button>`).join('');
-  const w=s.offsetWidth,h=s.offsetHeight,g=$('#grid');s.style.left=Math.max(0,Math.min(g.offsetWidth-w,e.offsetLeft+e.offsetWidth/2-w/2))+'px';s.style.top=(e.offsetTop>=h?e.offsetTop-h+4:e.offsetTop+e.offsetHeight-4)+'px'}
+const stayBtns=i=>sortP(dropsOn(i)).map(c=>`<button type="button" class="hp" data-drop="${c}" aria-label="${MNAME[c]} stays">${pawn(c)}</button>`).join('');
+function drawStay(){const s=$('#stay'),i=G.move?UI.dropAt:UI.shot?UI.shot[0].kill.tile:null,e=i!=null&&$(`#grid [data-tile="${i}"]`);s.hidden=!e;if(!e)return;s.innerHTML=!G.move?shotBtns():stayBtns(i);
+  const w=s.offsetWidth,h=s.offsetHeight,g=$('#grid');s.style.left=Math.max(0,Math.min(g.offsetWidth-w,e.offsetLeft+e.offsetWidth/2-w/2))+'px';s.style.top=(e.offsetTop>=h&&Math.floor([...g.children].indexOf(e)/cols())!==cutRow()?e.offsetTop-h+4:e.offsetTop+e.offsetHeight-4)+'px'}
 // ---------- the bid path ----------
 // places of one price: the last to come stands first, exactly as on the real track
 function track(){const st=G.track.map((t,s)=>({s,cost:t.cost,b:G.bids.find(b=>b.spot===s)||null}));for(const c of new Set(st.map(x=>x.cost))){const z=st.filter(x=>x.cost===c),zb=z.map(x=>x.b).filter(Boolean).sort((a,b)=>b.n-a.n);z.forEach((x,i)=>{x.b=zb[i]||null})}
@@ -3215,7 +3232,7 @@ function bidsHtml(L){const nx=G.phase==='turn'?G.nextBid.concat(G.order.slice(G.
 const head=(t,k,x)=>`<header><h2>${t}</h2>${x||''}<button type="button" class="back" data-sheet="${k}">Back to the board</button></header>`;
 // ---------- the market ----------
 function goodCard(r,a,cls,at){return `<button type="button" class="good ${cls||''}" data-r="${r}" ${a} aria-label="${esc(RNAME[r])}${at?`, place ${at} in the row`:''}">${pic('good-'+r)}<span>${esc(RNAME[r])}</span></button>`}
-function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c=(L.cards.has(j)?'lit ':'')+(UI.mk.includes(j)?'on ':'')+(j<3?'g3 ':j<6?'g6 ':'');
+function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c=(L.cards.has(j)&&UI.mode!=='pc'?'lit ':'')+(UI.mk.includes(j)?'on ':'')+(j<3?'g3 ':j<6?'g6 ':'');
     h+=r?goodCard(r,L.cards.has(j)?`data-card="${j}"`:`data-info="good:${r}"`,c,j+1):`<span class="good none ${c}"></span>`}
   const n=G.rdeck.length;
   return head('Market','market',`<span class="deck">${pic('back-default')}<b>${n}</b></span>`)+`<div class="goods"><span class="band b3">A Stall sells 1 of these 3 for 3 coins</span>${h}<span class="band b6">A Grand Bazaar sells 2 of the first 6 for 6 coins</span></div>`}
@@ -3230,7 +3247,7 @@ const thCard=(k,x)=>`<article class="dj th ${x.cls||''}"><button type="button" c
 const payTxt=p=>[p.el?`${p.el} Sage${p.el>1?'s':''}`:'',p.fk?`${p.fk} Mystic${p.fk>1?'s':''}`:''].filter(Boolean).join(' + ');
 const doBtn=(m,l,c)=>`<button type="button" class="btn ${c||''}" data-do='${esc(JSON.stringify(m))}'>${l}</button>`;
 function djinnsHtml(L){const pays=(f)=>{const ms=L.dj.filter(f);return ms.length&&bigTray()?' ':ms.length?`<div class="pay">${ms.map(m=>doBtn(m,m.act==='item'?'Take it free':`Summon <span class="pp" role="img" aria-label="for ${payTxt(m.pay)}">${pawn('elder').repeat(m.pay.el)}${pic('good-fakir').repeat(m.pay.fk)}</span>`,'go')).join('')}</div>`:''};
-  return head('Djinns','djinns',`<span class="deck">${pic('back-lamp')}<b>${G.djDeck.length}</b></span>`)+`<p class="note">Summon one at a Shrine for 2 Sages, or 1 Sage and 1 Mystic.</p><div class="djs">${G.djRow.map(k=>{const b=pays(m=>m.dj===k);return djCard(k,{cls:b?'lit':'',btn:b})}).join('')}${G.djRow.length<3?`<p class="gap">New djinns come when everyone has played.</p>`:''}${(G.thRow||[]).map(k=>{const b=pays(m=>m.thief===k);return thCard(k,{cls:b?'lit':'',btn:b})}).join('')}</div>`}
+  return head('Djinns','djinns',`<span class="deck">${pic('back-lamp')}<b>${G.djDeck.length}</b></span>`)+`<p class="note">Summon one at a Shrine for 2 Sages, or 1 Sage and 1 Mystic.</p><div class="djs">${G.djRow.map(k=>{const b=pays(m=>m.dj===k);return djCard(k,{cls:b.trim()?'lit':'',btn:b})}).join('')}${G.djRow.length<3?`<p class="gap">New djinns come when everyone has played.</p>`:''}${(G.thRow||[]).map(k=>{const b=pays(m=>m.thief===k);return thCard(k,{cls:b.trim()?'lit':'',btn:b})}).join('')}</div>`}
 function pilesHtml(){const s=SUP();return `<button type="button" class="pile" data-info="palm">${pic('token-palm')}<b>${s.palm}</b><span>palms<em>, 3 points each</em></span></button><button type="button" class="pile" data-info="palace">${pic('token-palace')}<b>${s.pal}</b><span>palaces<em>, 5 points each</em></span></button>${G.ex.artisans?`<button type="button" class="pile" data-info="items">${pic('back-copper')}<b>${G.items.length}</b><span>items</span></button>`:''}${G.ex.sultan&&G.wishDeck?`<button type="button" class="pile" data-info="wishes"><span class="wback">${pic('icon-star')}</span><b>${G.wishDeck.length}</b><span>wishes</span></button>`:''}`}
 // ---------- mats ----------
 function sets(res){const c={};for(const r of res)c[r]=(c[r]||0)+1;const o=[];while(true){const k=Object.keys(c).filter(x=>c[x]>0);if(!k.length)return o;o.push(k);k.forEach(x=>c[x]--)}}
@@ -3249,9 +3266,9 @@ function matHtml(p,L,big){const act=sideToAct()===p.i&&!G.over,tot=`<b class="to
   return `<div class="mat${big?' big':''}${G.ex.artisans?' six':''}${big&&tight&&p.dj.length>2?' crowd':''}${act?' act':''}${UI.hot===p.i?' hot':''}" data-seat="${p.i}" style="--pc:${PCOL[p.i]}">${who}<span class="base">${base}</span>${goods?`<span class="gs">${goods}</span>`:''}${djs||it?`<span class="ds">${djs}${it}</span>`:''}${empty}</div>`}
 // ---------- phone: three clear edges with the live state as small pictures ----------
 function edgesHtml(L){const b=track().filter(x=>x.b);
-  return `<button type="button" data-sheet="bids" class="${L.spots.length?'lit':''}"><span>${b.length?b.map(x=>`<img class="mk${x.done?' done':''}${x.now?' now':''}" src="media/token-camel-${x.b.mk.p}.webp" alt="">`).join(''):G.bidQueue.map(m=>`<img class="mk done" src="media/token-camel-${m.p}.webp" alt="">`).join('')}</span><b>Bids</b></button>
-   <button type="button" data-sheet="market" class="${L.cards.size?'lit':''}"><span>${G.market.slice(0,3).map(r=>pic('good-'+r)).join('')}</span><b>Market</b></button>
-   <button type="button" data-sheet="djinns" class="${L.dj.length?'lit':''}"><span>${G.djRow.map(k=>`<img class="por" src="media/djinn-${k}.webp" alt="">`).join('')}</span><b>Djinns</b></button>`}
+  return `<button type="button" data-sheet="bids"><span>${b.length?b.map(x=>`<img class="mk${x.done?' done':''}${x.now?' now':''}" src="media/token-camel-${x.b.mk.p}.webp" alt="">`).join(''):G.bidQueue.map(m=>`<img class="mk done" src="media/token-camel-${m.p}.webp" alt="">`).join('')}</span><b>Bids</b></button>
+   <button type="button" data-sheet="market"><span>${G.market.slice(0,3).map(r=>pic('good-'+r)).join('')}</span><b>Market</b></button>
+   <button type="button" data-sheet="djinns" class="${L.dj.some(m=>m.act==='item')?'lit':''}"><span>${G.djRow.map(k=>`<img class="por" src="media/djinn-${k}.webp" alt="">`).join('')}</span><b>Djinns</b></button>`}
 // ---------- put it on screen ----------
 function put(s,h){const e=$(s);if(e&&e._h!==h){e.innerHTML=h;e._h=h}}
 function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx-wide','off');else document.documentElement.removeAttribute('data-gx-wide');   // the table fills a wide screen by itself
@@ -3260,10 +3277,12 @@ function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx
   $('#foes').dataset.n=G.pl.length-1;put('#foes',G.pl.filter(p=>p!==mp).map(p=>matHtml(p,L)).join(''));put('#mine',matHtml(mp,L,UI.mode==='pc'));
   put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);renderTray(L);
   document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep()}
-function renderTray(L){const t=tray(L||lights());$('#tray').classList.toggle('two',!!t.two);$('#tray').classList.toggle('col',t.two===2);put('#tray',`<div class="say${t.cls?' '+t.cls:''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts${t.pts<0?' less':''}">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}</div>${t.btns?`<div class="btns">${t.btns}</div>`:''}`)}
+function renderTray(L){const t=tray(L||lights()),home=$(UI.mode==='side'||(UI.mode==='ph'&&UI.sheet)?'#tbl':'#brd');if($('#tray').parentNode!==home)home.append($('#tray'));   // under an open sheet the line goes below it
+  $('#tray').classList.toggle('two',!!t.two);$('#tray').classList.toggle('col',t.two===2);put('#tray',`<div class="say${t.cls?' '+t.cls:''}${UI.mode==='ph'&&UI.sheet?' low':''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts${t.pts<0?' less':''}">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}${t.ok||''}</div>${t.btns?`<div class="btns">${t.pre||''}${t.btns}</div>`:''}`)}
 // tile size from the room that is left; it only changes when the window does
 function layout(){const W=innerWidth,H=document.documentElement.clientHeight||innerHeight,m=W>=1200&&H>=640?'pc':W>H?'side':'ph';UI.mode=m;const R=document.documentElement;if(R.dataset.mode!==m)R.dataset.mode=m;const key=[W,H,m,G.W,G.H].join();if(UI.lkey===key)return;UI.lkey=key;
-  const C=cols(),Rw=G.W*G.H/C;const b=$('#bwrap');const w=b.clientWidth,h=b.clientHeight,gap=m==='pc'?6:3;let tw=(w-gap*(C-1))/C,th=(h-gap*(Rw-1))/Rw;
+  const C=cols(),Rw=G.W*G.H/C;const gap=m==='pc'?6:3,th0=m==='pc'?(W>=1700?78:H<=900?72:66):H<=690?92:98,band=m==='side'?0:th0+gap;R.style.setProperty('--trh',th0+'px');R.style.setProperty('--band',band+'px');R.style.setProperty('--cut',m==='side'?0:cutRow());
+  const b=$('#bwrap');const w=b.clientWidth,h=b.clientHeight-band;R.style.setProperty('--trw',w+'px');let tw=(w-gap*(C-1))/C,th=(h-gap*(Rw-1))/Rw;
   if(m!=='ph'){const s=Math.min(tw,th);tw=Math.min(tw,s*1.12);th=s}else th=Math.min(th,tw*1.25);
   if(m==='pc'){R.style.setProperty('--bw',Math.floor(tw*C+gap*(C-1))+'px')}
   R.style.setProperty('--tw',Math.floor(tw)+'px');R.style.setProperty('--th',Math.floor(th)+'px')}
@@ -3330,7 +3349,7 @@ function lights(){const L={lit:new Set(),soft:false,dim:false,point:null,sel:nul
   if(UI.pend){for(const m of pendMoves(vm)){if(m.t!=null&&m.t>=0)L.lit.add(m.t);if(m.from!=null)L.lit.add(UI.pend.from==null?m.from:m.to);if(m.dj)L.dj.push(m)}L.dim=L.lit.size>0;return L}
   if(G.step==='move'){
     if(G.move){for(const m of vm)if(m.act==='step')L.lit.add(m.tile);L.sel=UI.dropAt;L.dim=true;return L}
-    for(const m of vm)if(m.act==='start')L.lit.add(m.tile);L.soft=true;const h=ideas()[0];if(h)L.point=h.s;return L}
+    for(const m of vm)if(m.act==='start')L.lit.add(m.tile);L.soft=L.dim=true;const h=ideas()[0];if(h)L.point=h.s;return L}
   if(G.step==='tribe'&&G.act.color==='assassin'){for(const m of vm)if(m.act==='tribe'&&m.kill){if(m.kill.tile!=null)L.lit.add(m.kill.tile);else L.foe.push(m)}L.dim=true;if(UI.shot)L.sel=UI.shot[0].kill.tile;return L}
   if(G.step==='tile'){const tm=vm.filter(m=>m.act==='tile');const pl=tm.filter(m=>m.place!=null);if(pl.length>1){pl.forEach(m=>L.lit.add(m.place));L.dim=true}L.dj=tm.filter(m=>m.dj||m.thief);
     for(const m of tm)if(m.take&&UI.mk.every(j=>m.take.includes(j)))m.take.forEach(j=>L.cards.add(j))}
@@ -3352,37 +3371,41 @@ function tray(L){const p=me();
 function undoBtn(){return UI.undo&&!online()&&UI.undo.h===hiddenKey()?ui('undo','Undo',''):''}
 const hiddenKey=()=>[G.rng,G.rdeck.length,G.djDeck.length,G.items.length,G.turn].join();
 function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);
-  if(G.q)return {text:esc(G.q.title)+(/[.?:]$/.test(G.q.title)?'':'.')+(G.q.opts.some(o=>qTile(o)!=null)?(qHere().length?' Which one?':' Touch a lit tile.'):''),btns:qBtns()};
+  if(G.q)return {text:esc(G.q.title)+(/[.?:]$/.test(G.q.title)?'':'.')+(G.q.opts.some(o=>qTile(o)!=null)?(qHere().length?' Which one?':' Touch a lit tile.'):''),two:UI.mode==='pc'&&qHere().length>2?2:0,btns:qBtns()};
   if(UI.pend){const q=UI.pend;if(q.k&&!q.pay){const pays=[];for(const m of pendMoves(vm))if(!pays.some(x=>same(x,m.pay)))pays.push(m.pay);return {text:`Pay for ${esc(DJ[q.k].n)} with:`,btns:pays.map(x=>ui('pay',payTxt(x),'go',`data-v='${esc(JSON.stringify(x))}'`)).join('')+ui('cancel','Cancel','')}}
     return {text:q.item==='lamp'?'Take a face-up djinn, or the top one of the deck unseen.':q.item==='talisman'?(q.from==null?'Touch the camel to move.':'Touch its new tile: any without a camel.'):`${esc(q.k?DJ[q.k].n:ITEMS[q.item].n)}: touch a lit tile.`,btns:(q.item==='lamp'&&G.djDeck.length?doBtn({act:'item',k:'lamp',dj:'deck'},'Top of the deck','go'):'')+ui('cancel','Cancel','')}}
-  if(G.phase==='bid'){const two=p.markers>1,left=G.bidQueue.filter(m=>m.p===p.i).length;return {cls:'bid',text:`Bid for your ${two?(left===2?'first':'second')+' ':''}turn: higher plays earlier.`,two:1,btns:`<div class="path">${stones(L)}</div>`+dalil(L)}}
+  if(G.phase==='bid'){const two=p.markers>1,left=G.bidQueue.filter(m=>m.p===p.i).length;return {cls:'bid',text:`Bid${two?(left===2?' 1 of 2':' 2 of 2'):''}: higher plays earlier.`,two:UI.mode==='pc'&&dalil(L)?2:1,btns:`<div class="path">${stones(L)}</div>`+dalil(L)}}
   switch(G.step){
   case 'move':
     if(G.move){const mv=G.move,h=sortP(mv.hand),st=by('step'),last=h.length===1&&st.length===1?foresee({s:mv.start,e:st[0].tile,c:h[0],path:mv.path.concat(st[0].tile)}):null;
-      return {text:last?tellWalk(last):h.length===1?`Last one: it joins another ${MNAME[h[0]]}. Touch a lit tile.`:UI.dropAt!=null?`Who stays on ${the(G.board[UI.dropAt])}? The others walk on.`:'Touch the next tile, then choose who stays there.',pts:last&&last.sure?last.pts:null,btns:`<span class="hand" aria-label="In your hand">${h.map(c=>pawn(c)).join('')}</span>`+(mv.drops.length?undoBtn():doBtn({act:'undo'},'Put back',''))}}
+      return {text:last?`Touch it to end there.<small>${tellWalk(last)}</small>`:h.length===1?`Last one: it joins another ${MNAME[h[0]]}. Touch a lit tile.`:UI.dropAt!=null?`Choose who stays on ${the(G.board[UI.dropAt])}.`:'Touch the next tile.',pts:last&&last.sure?last.pts:null,ok:last&&UI.mode==='ph'?undoBtn():'',btns:last&&UI.mode==='ph'?'':(UI.dropAt!=null?'':`<span class="hand" aria-label="In your hand">${h.map(c=>pawn(c)).join('')}</span>`)+(mv.drops.length?undoBtn():doBtn({act:'undo'},'Put back',''))}}
     const hint=UI.hint===hintKey()?'':ui('hint','Hint','quiet'),pt=ideas()[0];
-    {const again=p.markers>1&&G.order.slice(0,G.turnIdx).some(k=>k.p===p.i);return {text:pt?`Look at ${the(G.board[pt.s])}: its people can end among ${MPLUR[pt.c]}.`:(UI.sayLog===G.logN?esc(UI.say)+' Now':again?'Your second turn:':'Your turn:')+' touch a tile to lift its people.',btns:hint+(UI.mode==='pc'?'':powBtns(L))}}
+    {const again=p.markers>1&&G.order.slice(0,G.turnIdx).some(k=>k.p===p.i);return {text:pt?`Look at ${the(G.board[pt.s])}: its people can end among ${MPLUR[pt.c]}.`:(UI.sayLog===G.logN?esc(UI.say)+' ':again?'Second turn. ':'')+'Touch a tile to lift its people.',btns:hint+(UI.mode==='pc'?'':powBtns(L))}}
   case 'tribe':{const a=G.act,tr=by('tribe');
-    if(a.color==='assassin'){if(UI.shot){const ks=shotBtns();return {text:'Whom do your Shadows remove?',btns:(UI.shot[0].kill.tile!=null?'':ks)+ui('cancel','Back','')}}
+    if(a.color==='assassin'){if(UI.shot){const ks=shotBtns();return {text:'Choose whom your Shadows remove.',btns:(UI.shot[0].kill.tile!=null?'':ks)+ui('cancel','Back','')}}
       if(tr[0]&&tr[0].none)return {text:'Nobody is in reach of your Shadows.',btns:doBtn(tr[0],'Go on','go')};return {text:`Your ${a.n===1?'Shadow removes':'Shadows remove'} one person: touch a lit tile${L.foe.length?', or a rival’s Advisor or Sage':''}.`,btns:(UI.mode!=='pc'?L.foe.map(m=>doBtn(m,pawn(m.kill.c)+`<small>${esc(P(m.kill.pl).nm)}</small>`,'pick')).join(''):'')+undoBtn()}}
-    if(a.color==='builder'&&tr.length>1){const b=AROUND(a.tile).filter(i=>G.board[i].blue&&!G.board[i].block).length*(G.turnFx.qirsh?2:1);return {text:`Masons earn ${b} each. A Mystic counts as one more.`,btns:tr.slice(0,3).map((m,i)=>doBtn(m,`Earn ${(a.n+(m.fk||0))*b}${m.fk?`<small>uses ${m.fk} Mystic${m.fk>1?'s':''}</small>`:''}`,i?'':'go')).join('')}}
+    if(a.color==='builder'&&tr.length>1){const b=AROUND(a.tile).filter(i=>G.board[i].blue&&!G.board[i].block).length*(G.turnFx.qirsh?2:1);return {text:`Choose: Masons earn ${b} each, a Mystic adds one.`,btns:tr.slice(0,3).map((m,i)=>doBtn(m,`Earn ${(a.n+(m.fk||0))*b}${m.fk?`<small>uses ${m.fk} Mystic${m.fk>1?'s':''}</small>`:''}`,i?'':'go')).join('')}}
     if(autoMove())return {text:esc(UI.say)};return {text:esc(UI.say||'Your people do their work.'),btns:(tr[0]?doBtn(tr[0],'Go on','go'):'')+(UI.mode!=='pc'?powBtns(L):'')}}
   case 'thief':{const th=by('thief')[0],T=THIEVES[th.k];return {text:`Send the ${esc(T.n)}? Each rival gives up ${{assassin:'a camel, you claim one of those tiles',builder:'a palm or palace, you place one',merchant:'2 goods cards, you take 2',vizier:'an Advisor, you keep one',elder:'a djinn, you take one',artisan:'an item, you take one'}[th.k]}. Kept: ${THIEFVP} points.`,btns:doBtn(th,`${pic('thief-'+th.k)}Send`,'go')+doBtn({act:'thief',skip:1},'Keep it','')+(UI.mode!=='pc'?powBtns(L):'')}}
   case 'tile':{const t=G.board[G.act.tile],tm=by('tile'),skip=tm.find(m=>m.skip);const pl=tm.filter(m=>m.place!=null);
-    if(L.dj.length)return {text:(L.dj.some(m=>m.thief)?'Summon a djinn or hire the cutpurse?':'Summon a djinn?')+(bigTray()?' Touch its price here, or none.':' Touch Summon on its card.'),two:2,btns:(bigTray()?[...new Set(L.dj.map(m=>m.dj||m.thief))].map(k=>`<span class="dsum" title="${esc((DJ[k]||THIEVES[k]).n)}"><img class="dface" src="media/${DJ[k]?'djinn':'thief'}-${k}.webp" alt="">`+L.dj.filter(m=>(m.dj||m.thief)===k).map(m=>doBtn(m,`<span class="pp" role="img" aria-label="${esc((DJ[k]||THIEVES[k]).n)} for ${payTxt(m.pay)}">${pawn('elder').repeat(m.pay.el)}${pic('good-fakir').repeat(m.pay.fk)}</span>`,'')).join('')+'</span>').join(''):'')+(UI.mode!=='pc'&&UI.sheet!=='djinns'?ui('sheet','See the djinns','go','data-v="djinns"'):'')+doBtn(skip,'No djinn','')+undoBtn()};
+    if(L.dj.length&&UI.mode!=='pc')return djChoice(L,skip);
+    if(L.dj.length)return {text:(L.dj.some(m=>m.thief)?'Summon a djinn or hire the cutpurse?':'Summon a djinn?')+(bigTray()?' Touch its price here, or none.':' Touch Summon on its card.'),two:2,btns:(bigTray()?[...new Set(L.dj.map(m=>m.dj||m.thief))].map(k=>`<span class="dsum" title="${esc((DJ[k]||THIEVES[k]).n)}"><img class="dface" src="media/${DJ[k]?'djinn':'thief'}-${k}.webp" alt="">`+L.dj.filter(m=>(m.dj||m.thief)===k).map(m=>doBtn(m,`<span class="pp" role="img" aria-label="${esc((DJ[k]||THIEVES[k]).n)} for ${payTxt(m.pay)}">${pawn('elder').repeat(m.pay.el)}${pic('good-fakir').repeat(m.pay.fk)}</span>`,'')).join('')+'</span>').join(''):'')+doBtn(skip,'No djinn','')+undoBtn()};
     if(L.cards.size||UI.mk.length){const need=t.k==='large'?Math.min(2,G.market.length):1,cost=t.k==='small'?3:t.k==='large'?6:4,m=tm.find(m=>m.take&&m.take.length===need&&UI.mk.length===need&&UI.mk.every(j=>m.take.includes(j)));
-      if(m){const set=Math.round(goodsBest(Object.assign({},p,{res:p.res.concat(m.take.map(j=>G.market[j]).filter(r=>r!=='fakir'))}))-goodsBest(p)),g=set-cost;return {text:`Buy ${m.take.map(j=>RNAME[G.market[j]]).join(' and ')}? Coins −${cost}, goods +${set}.${m.take.some(j=>G.market[j]==='fakir')?' A Mystic stands for a Sage.':g<0?' 5 kinds are worth 21.':''}`,pts:g,two:2,btns:shopRow(tm)+doBtn(m,`Buy for ${cost}`,'go')+(UI.mode==='pc'?'':ui('cancel','Other goods',''))+doBtn(skip,'Buy nothing','')}}
-      return {text:need===2?`Pick 2 of the first 6 goods for 6 coins${UI.mk.length?': one more':''}.`:`Pick one good for ${cost} coins.`,two:2,btns:shopRow(tm)+(UI.mode!=='pc'&&UI.sheet!=='market'?ui('sheet','See the market','go','data-v="market"'):'')+doBtn(skip,'Buy nothing','')+undoBtn()}}
+      if(m){const set=Math.round(goodsBest(Object.assign({},p,{res:p.res.concat(m.take.map(j=>G.market[j]).filter(r=>r!=='fakir'))}))-goodsBest(p)),g=set-cost;return {text:`Buy ${m.take.map(j=>RNAME[G.market[j]]).join(' and ')}?<small>Coins −${cost}, goods +${set}.${m.take.some(j=>G.market[j]==='fakir')?' A Mystic stands for a Sage.':g<0?' 5 kinds are worth 21.':''}</small>`,pts:UI.mode==='pc'?g:null,two:2,ok:UI.mode==='pc'?'':doBtn(m,'Buy','go'),btns:shopRow(tm)+(UI.mode==='pc'?doBtn(m,`Buy for ${cost}`,'go'):'')+doBtn(skip,UI.mode==='pc'?'Buy nothing':'None','')}}
+      return {text:need===2?`Pick 2 of the first 6 goods for 6 coins${UI.mk.length?': one more':''}.`:`Pick one good for ${cost} coins.`,two:2,btns:shopRow(tm)+doBtn(skip,UI.mode==='pc'?'Buy nothing':'None','')+(UI.mode==='pc'?undoBtn():'')}}
     const wk=tm.filter(m=>m.work);if(wk.length)return {text:'Get an item from the Workshop?',btns:wk.map(m=>doBtn(m,m.work==='art'?'Pay 1 Crafter':'Pay 2 Mystics','go')).join('')+doBtn(skip,'No item','')};
     if(pl.length>1)return {text:`Touch the tile for the ${t.k==='village'?'palace':'palm'}.`};
     if(autoMove())return {text:esc(UI.say)};return {text:esc(UI.say),btns:doBtn(pl[0]||skip,'Go on','go')+(UI.mode!=='pc'?powBtns(L):'')}}
   case 'sell':{const kinds=[...new Set(p.res)],end=by('end')[0];
-    if(UI.sell){const n=UI.sell.length;return {text:`Sell ${n} different good${n===1?'':'s'} for ${sellValue(n)||0} coins. Touch goods to change.`,btns:(n?doBtn({act:'sell',kinds:UI.sell.slice().sort()},`Sell for ${sellValue(n)}`,'go'):'')+(UI.mode!=='pc'?`<span class="hand">${kinds.map(r=>`<button type="button" class="hp${UI.sell.includes(r)?' on':''}" data-good="${r}" aria-label="${RNAME[r]}">${pic('good-'+r)}</button>`).join('')}</span>`:'')+ui('cancel','Keep them','')}}
+    if(UI.sell){const n=UI.sell.length;return {text:`Sell ${n} different good${n===1?'':'s'} for ${sellValue(n)||0} coins. Touch goods to change.`,two:2,[UI.mode==='pc'?'pre':'ok']:n?doBtn({act:'sell',kinds:UI.sell.slice().sort()},UI.mode==='pc'?`Sell for ${sellValue(n)}`:'Sell','go'):'',btns:(`<span class="hand shop">${kinds.map(r=>`<button type="button" class="hp${UI.sell.includes(r)?' on':''}" data-good="${r}" aria-label="${RNAME[r]}">${pic('good-'+r)}</button>`).join('')}</span>`)+ui('cancel','Keep them','')}}
     if(autoMove())return {text:esc(UI.say)};
-    return {text:esc(gainLine()||'Your turn is done.'),btns:doBtn(end,'End turn','go')+(kinds.length?ui('sell','Sell goods',''):'')+(UI.mode!=='pc'?powBtns(L):'')+undoBtn()}}}
+    return {text:'End your turn.'+(gainLine()?`<small>${esc(gainLine())}</small>`:''),two:UI.mode==='ph'?2:0,btns:doBtn(end,'End turn','go')+(kinds.length?ui('sell','Sell goods',''):'')+(UI.mode!=='pc'?powBtns(L):'')+undoBtn()}}}
   return {text:''}}
 const bigTray=()=>UI.mode==='pc'&&innerWidth>=1700;   // room for the djinns' prices beside the line
-const shopRow=tm=>UI.mode!=='pc'?'':`<span class="hand shop">${[...new Set(tm.flatMap(m=>m.take||[]))].sort((a,b)=>a-b).map(j=>`<button type="button" class="hp${UI.mk.includes(j)?' on':''}" data-card="${j}" aria-label="${esc(RNAME[G.market[j]])}, place ${j+1} in the row">${pic('good-'+G.market[j])}</button>`).join('')}</span>`;
+// phone: the faces lie in the line's own slip; the touched one says what it does and shows its price beside the words
+const djChoice=(L,skip)=>{const ks=[...new Set(L.dj.map(m=>m.dj||m.thief))],k=ks.includes(UI.djp)?UI.djp:null,d=k&&(DJ[k]||THIEVES[k]);return {two:2,text:k?`Pay for ${esc(d.n)}: ${DJ[k]?d.vp:THIEFVP} points.<small>${esc(DJ[k]?djX(d.s||d.x):d.x)}</small>`:L.dj.some(m=>m.thief)?'Summon a djinn or hire the cutpurse? Touch one.':'Summon a djinn? Touch one.',
+  btns:`<span class="hand shop">${ks.map(x=>`<button type="button" class="hp dj1${x===k?' on':''}" data-ui="pickdj" data-v="${x}" aria-label="${esc((DJ[x]||THIEVES[x]).n)}"><img class="dface" src="media/${DJ[x]?'djinn':'thief'}-${x}.webp" alt=""></button>`).join('')}</span>`+(k?L.dj.filter(m=>(m.dj||m.thief)===k).map(m=>doBtn(m,`<span class="pp" role="img" aria-label="${payTxt(m.pay)}">${pawn('elder').repeat(m.pay.el)}${pic('good-fakir').repeat(m.pay.fk)}</span>`,'go')).join(''):'')+doBtn(skip,'None','')+(k?'':undoBtn())}};
+const shopRow=tm=>`<span class="hand shop">${[...new Set(tm.flatMap(m=>m.take||[]))].sort((a,b)=>a-b).map(j=>`<button type="button" class="hp${UI.mk.includes(j)?' on':''}" data-card="${j}" aria-label="${esc(RNAME[G.market[j]])}, place ${j+1} in the row">${pic('good-'+G.market[j])}</button>`).join('')}</span>`;
 function dalil(L){const f=L.spots.filter(m=>m.fk);return f.length?`<div class="fkb">${f.slice(0,6).map(m=>doBtn(m,`${G.track[m.spot].cost} for ${bidPrice(me(),m.spot,m.fk)}<small>${m.fk} Mystic${m.fk>1?'s':''}</small>`,'')).join('')}</div>`:''}
 function qBtns(){const q=G.q,here=qHere();if(here.length)return here.map(x=>doBtn({act:'q',i:x.i},qShort(x.o),'pick')).join('')+ui('cancel','Another tile','');return q.opts.map((o,i)=>qTile(o)!=null?'':cardQ(q)?'':doBtn({act:'q',i},esc(o.l),o.h==='noop'?'go':'')).join('')+(cardQ(q)?ui('choose','Choose','go'):'')}
 const cardQ=q=>['djinn','item','horn'].includes(q.kind)||(['thGive','thTake'].includes(q.kind)&&qTile(q.opts[0])==null);
@@ -3398,7 +3421,7 @@ function autoStep(){clearTimeout(UI.autoT);if(!G||G.over||held())return;const p=
   const m=autoMove();if(!m||(G.learn&&UI.holdLine))return;const k1=key();UI.autoT=setTimeout(()=>{if(key()!==k1||held()||!me())return;go(m)},Math.max(0,UI.rest-Date.now()))}
 // ---------- one move ----------
 function hold(p){return {nm:p.nm,i:p.i,total:scoreOf(p).total,coins:p.coins,camels:p.camels,vz:p.vz,el:p.el,art:p.art,fk:p.fk,res:p.res.length,dj:p.dj.length,wish:(p.wish||[]).length+(p.wdone||[]).length,palm:G.sup.palm,pal:G.sup.pal,held:G.board.filter(t=>owner(t)===p.i).map(t=>t.i)}}
-function clearPick(){UI.dropAt=null;UI.pend=null;UI.mk=[];UI.sell=null;UI.shot=null;UI.qt=null}
+function clearPick(){UI.djp=null;UI.dropAt=null;UI.pend=null;UI.mk=[];UI.sell=null;UI.shot=null;UI.qt=null}
 function go(m){const s=sideToAct();if(s<0)return;if(UI.modal==='choose')UI.modal=null;const hu=P(s).human;clearTimeout(UI.autoT);clearPick();
   if(online()&&isClient()){netSend(m);render();return}
   if(hu&&(online()?s===NET.mySeat:true)){if(m.act==='start'){if(!UI.undo||UI.undo.turn!==G.turn){UI.undo={turn:G.turn,g:JSON.stringify(G),h:hiddenKey()}}UI.rings=[];UI.rep=[]}if(!UI.turn0||UI.turn0.turn!==G.turn||UI.turn0.i!==s)UI.turn0=Object.assign({turn:G.turn},hold(P(s)))}
@@ -3412,8 +3435,8 @@ function step(m,s){const p=P(s),b=hold(p),n0=G.logN,act0=G.act;UI.prevAt=G.move?
   if(!p.human){for(const f of UI.fx.slice(fx0))if(['pick','take','camel','build','kill'].includes(f.t)&&typeof f.x==='number'&&!UI.rings.includes(f.x))UI.rings.push(f.x);UI.hot=s}else UI.hot=null;
   UI.rest=Date.now()+T(restFor(m,b,p));
   if(!p.human&&human()&&said&&!online()){const lg0=G.log;G.log=[];UI.rep.push({g:JSON.stringify(G),say:said,rings:UI.rings.slice()});G.log=lg0;if(UI.rep.length>40)UI.rep.shift()}
-  // on a phone the sheet with the choice opens by itself, and closes when it is made
-  if(UI.mode!=='pc'){const L=me()?lights():null;if(L&&L.cards.size)openSheet('market','game');else if(L&&L.dj.length)openSheet('djinns','game');else if(UI.sheetBy==='game')closeSheet(true)}
+  // on a phone a sheet lies over the land: it closes when its choice is made
+  if(UI.mode!=='pc'&&(UI.sheetBy==='game'||(p.human&&m.act==='bid')))closeSheet(true)
   if(G.q&&me()&&cardQ(G.q))UI.modal='choose';
   save();render();if(typeof NET!=='undefined'&&NET.on){if(isHost())netPush();netTurnCheck()}schedule()}
 // refresh() is what the engine and the online code call after a change made elsewhere
@@ -3522,6 +3545,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(UI.info){hideInf
 function uiDo(a,v){switch(a){
   case 'noinfo':hideInfo();schedule();autoStep();return;
   case 'hint':UI.hint=hintKey();UI.ik=null;return render();
+  case 'pickdj':UI.djp=UI.djp===v?null:v;return render();
   case 'cancel':clearPick();return render();
   case 'pay':UI.pend.pay=JSON.parse(v);{const m=pendMoves(validMoves(me().i));if(m.length&&m[0].t<0)return go(m[0])}return render();
   case 'sell':UI.sell=[...new Set(me().res)];return render();
@@ -4270,7 +4294,7 @@ GXR.init({key:'soq',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>{if(G)
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '08e4a63d9436d538b021222543aa8eec', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '9fc33d283d90112595c42237b5010a80', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

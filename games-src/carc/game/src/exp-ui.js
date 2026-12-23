@@ -1125,7 +1125,7 @@ function fleeAns(m){if(UI.moved||!myTurn('place'))return;buzz(10);UI.fleeOpen=fa
 // ---------- gift cards, table side (switch gi): the gift button in the tray, the panel 'gifp', the glow buttons of the gift steps ----------
 const GIFT_NAME={synod:'Synod',sweep:'Road sweeper',lie:'Change of side',cash:'Cash out',two:'Take two'};
 const GIFT_TXT={synod:'Synod: a follower onto any open priory.',sweep:'Road sweeper: score any open road now.',lie:'Change of side: lie down or stand up on the same tile.',cash:'Cash out: a follower comes home, 2 points for each one there.',two:'Take two: draw another tile and choose.'};
-const GIFT_LINE={gcash:'Who comes home?',gsyn:'Which priory?',gswp:'Which road is scored?',glie:'Who changes sides?',gtwo:'Keep one of the two tiles.'};
+const GIFT_LINE={gcash:'Pick who comes home.',gsyn:'Pick a priory.',gswp:'Pick the road to score.',glie:'Pick who changes sides.',gtwo:'Keep one of the two tiles.'};
 function isGiftStep(){return !!G&&!!G.step&&['gcash','gsyn','gswp','glie','gtwo'].includes(G.step)}
 // the gift button: a small round button at the left end of the tray on the seat's own turn, with the count of gifts held
 function giftTray(h){
@@ -1254,4 +1254,4 @@ function bazPanel(){
 }
 
 // a question panel stands just above the tray; with the tray at the side (a phone on its side) at the foot of the board
-function panelAt(p,hr){const side=hr&&hr.height>innerHeight*.6;p.style.bottom=(side||!hr||!hr.height?8:Math.max(0,innerHeight-hr.top+6))+'px';p.style.left=side?hr.left/2+'px':'';p.style.maxWidth=side?hr.left-12+'px':'';p.style.maxHeight=side?innerHeight-130+'px':''}
+function panelAt(p,hr){const st=$('#status');if(hr&&plateTop()&&st.offsetHeight)hr={top:st.getBoundingClientRect().top,left:hr.left,height:hr.height};const side=hr&&hr.height>innerHeight*.6;p.style.bottom=(side||!hr||!hr.height?8:Math.max(0,innerHeight-hr.top+6))+'px';p.style.left=side?hr.left/2+'px':'';p.style.maxWidth=side?hr.left-12+'px':'';p.style.maxHeight=side?innerHeight-130+'px':''}

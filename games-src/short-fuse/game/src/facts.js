@@ -55,3 +55,6 @@ function factWhy(K,si,k,v){const w=factStand(K,si).slots,f=factKnown(w[k]);if(f)
   if(r&&!l&&r.s-v>=0&&r.s-v<=2)return `it is left of the ${n(r)}`;if(l&&!r&&v-l.s>=0&&v-l.s<=2)return `it is right of the ${n(l)}`;
   if(k===0&&v<=3)return 'it is the lowest wire';if(k===w.length-1&&v>=K.blueMax-2)return 'it is the highest wire';
   return 'a guess from the order and their own wires'}
+// the cut a careful person would try: the best odds from factRead alone, staying off wires that may explode. The hint and careful-sim.js use it
+function factOdds(K,si,k,v){const r=factRead(K,si,k),sum=r.vals.reduce((a,c)=>a+(r.w[c]||0),0),p=c=>r.vals.includes(c)&&sum?(r.w[c]||0)/sum:0;return {p:p(factCode(v)),red:p(14)+(K.ew===2?p(15):0)}}
+function factPick(K){let best=null,bs=-Infinity;for(const m of K.legal.plain||[]){const o=factOdds(K,m.st,m.ks[0],m.v),s=o.p-3*o.red;if(s>bs){bs=s;best=m}}return best}
