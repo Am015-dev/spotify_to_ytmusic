@@ -790,3 +790,5 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
   #board:has(#strip .sg-mine .acard:nth-child(3)) #tally td span{display:none}
   .hasref #strip .sg-row .acard .slot,.hasref #strip .sg-row .acard .slot i{min-width:19px!important}.hasref #strip .sg-row .acard .track{gap:1px}
 }
+/* big screens: the title stands larger, always by the same factor (the shell's own scaling is off, it changed the page whenever something opened) */
+@media (min-width:1600px) and (min-height:950px){.tcard,.rsc{zoom:1.35}.opts[open] .setup{max-height:min(43dvh,560px)}}
