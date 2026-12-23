@@ -1,5 +1,13 @@
 # Emberclimb handoff (W332, branch shelf/W332-emberclimb)
 
+## 23 Dec 2026: base box complete, monk repaired, eye paths (read this first)
+- **Base box:** `coverage.json` 183 rows in, 6 ours, 1 not public, 0 part. Sources, every fault found and what is ours: `rules-notes.md`. The two later boxes (x1, x2) are only counted, nothing of them is built or offered.
+- **Engine:** what a card sets off waits until the card is done (`cardFrame`, `after`); a copy is a card of its own with its own target; end of turn = `endAll` (orbs and powers, Poison, then Wrath and Burn). `engine.js` is cut: `engine-modes.js` and `engine-screen.js` are put in by build.py at their `/*PART:..*/` marks. `engine.js` may not pass 120 KB (guard.py): new code goes into a part file.
+- **Computer player:** drafts by `src/taste.js` (made by `tools/taste.js`: run it again after changing cards) and values a stance by the hits still to come.
+- **Eye paths:** slips for foe, hero and orb stand above the hand at the side of the lifted card; Shivs and Miracles beside the line; End turn beside the last card; relics and potions above the draw pile; one line with a verb on every screen.
+- **Measuring:** `LAW=1 node tools/act-taps.js` (a planning player, whole acts by touch; distance from the nearest edge of the line) and the shared `scripts/measure-laws.js emberclimb` (random touches; from the middle of the line; stricter). Entry in `scripts/laws-map.json`.
+- **Open:** a phone on its side (crowded, `phone-check.js` red there), four heroes on the phone (shop scrolls, small figures), order of effects at the same moment is fixed, real rules are hard for the computer player (0 to 1 % whole climbs).
+
 ## 22 Dec 2026, evening: one look, coached first game (read this first)
 - The tavern table is the only look. `src/tavern.js` + `src/tavern.css` are the screens, `src/ui.js` the flow, `src/ui-screens.js` setup / shop / event / result. No `?look=`, no cards.css, head.html holds no styles.
 - "First game" on the title = a real climb (warrior, Easy, `G.coach`); the lines are in `src/story.js` (coach.rules), when and where in `src/tutor.js` (tick, AT). At most two a turn, 12 words, beside the thing, a touch goes through them. The old forced walkthrough is deleted; the lessons are in the menu.
