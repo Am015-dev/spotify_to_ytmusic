@@ -257,7 +257,7 @@ function startFromSetup(){hideStart();try{localStorage.setItem('tb_played','1')}
   if(solo)o.sim=soloSim();
   newGame(solo?'me':(sv.mode==='watch'?'ai':sv.mode),o)}
 // ---- solo: the Bramble as the opponent in the set-up (its rules are in solo.js; the choice is kept on this device)
-function soloPick(){let v='plain';try{v=localStorage.getItem('tb_solo')||'plain'}catch(e){}return v==='own'||TB.SOLO.PRESETS.some(p=>p.id===v)?v:'plain'}
+function soloPick(){let v='hedge';try{v=localStorage.getItem('tb_solo')||'hedge'}catch(e){}return v==='own'||TB.SOLO.PRESETS.some(p=>p.id===v)?v:'plain'}
 function soloSet(v){try{localStorage.setItem('tb_solo',v)}catch(e){}}
 function soloOwn(){try{const a=JSON.parse(localStorage.getItem('tb_solo_own')||'[]');return Array.isArray(a)?a.filter(t=>/^([1-9]|[12]\d|30)[ab]$/.test(t)):[]}catch(e){return []}}
 function soloSetOwn(L){try{localStorage.setItem('tb_solo_own',JSON.stringify(L))}catch(e){}}
@@ -268,7 +268,7 @@ function soloSetSide(n,v){const L=soloOwn().filter(t=>parseInt(t,10)!==n);if(v!=
 function soloSurprise(){const N=[];for(let i=1;i<=30;i++)N.push(i);for(let i=N.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=N[i];N[i]=N[j];N[j]=x}soloSetOwn(N.slice(0,4).sort((a,b)=>a-b).map(n=>n+(Math.random()<.5?'a':'b')));soloSet('own')}
 function soloRows(){const cur=soloPick(),P=TB.SOLO.PRESETS,p=P.find(x=>x.id===cur);
   const info=cur==='own'?'<p>Your own opponent. Bite '+soloBite()+'.</p>':'<p>'+esc(p.txt)+'</p>'+(p.aim?'<p>Extra aim: '+esc(p.aim)+'</p>':'');
-  return '<div class="row solorow"><span>Opponent</span><div class="seg solo-seg" role="radiogroup" aria-label="Opponent">'+P.map(q=>'<button class="'+(cur===q.id?'on':'')+'" data-a="solop" data-v="'+q.id+'" aria-pressed="'+(cur===q.id)+'">'+esc(q.nm)+' <small>'+q.bite+'</small></button>').join('')+'</div></div>'+
+  return '<div class="row solorow"><span>Opponent <small>(higher number: harder)</small></span><div class="seg solo-seg" role="radiogroup" aria-label="Opponent">'+P.map(q=>'<button class="'+(cur===q.id?'on':'')+'" data-a="solop" data-v="'+q.id+'" aria-pressed="'+(cur===q.id)+'">'+esc(q.nm)+' <small>'+q.bite+'</small></button>').join('')+'</div></div>'+
     '<div class="row"><button class="btn'+(cur==='own'?' on':'')+'" data-a="solob" aria-pressed="'+(cur==='own')+'">Build your own</button></div><div class="solotxt">'+info+'</div>'}
 function soloGo(){const b=soloBite();return '<div class="sgo"><button class="sbtn big" data-a="start" data-start="go"><b>Start: you against the Bramble (Bite '+b+')</b><span>'+esc(DD.FSHORT[sv.faction])+' · '+({short:4,standard:5,extended:6}[sv.length])+' rounds</span></button><div class="sgrid3">'+tutBtn('sbtn')+'</div></div>'}
 function soloListHTML(){const L=soloOwn(),o=UI.soloOpen||0;
