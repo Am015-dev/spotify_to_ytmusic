@@ -32,7 +32,7 @@ The published game with one new thing per stop; its extra sets come in one at a 
 **Changed on 22 Dec, playbook 3.10 (nobody starts ahead):** the stars, energy and missing hearts that some seats started with are gone from every stop. The four perks (Portal Spark, Fan Club, Iron Hide, Crown Claw)
 were strength; they are trophies now, and old saves keep them. One-sided rules became rules for all: 5 (3 energy each), 16 (2 Brainjack tokens each), 17 (7 hearts each), 19 (the fewest stars gain one), 20 (everybody heals).
 Two things stay with the rival, and the card says so: Squidrik already sits in Downtown (8), and Glacyx does not leave it (10); that is its way of playing. Goals a sensible beginner could miss without
-noticing are softer: 3 (one power card), 8 (any win), 9 (2 hearts left), 15 (any win); the old goals are extra crowns. Stops 13 and 19 have three monsters, not four.
+noticing are softer: 3 (one power card), 8 (any win), 9 (2 hearts left), 15 (any win); the old goals are extra crowns. Stop 3 has two monsters, not three; stops 13 and 19 have three, not four.
 
 ## What grows
 The road fills: every rival you beat stays on the map and is your neighbour. And Dot's album, "Front pages": one page for every stop won, each a little wrong; the newest one lies on the result card.
@@ -40,11 +40,30 @@ No market: it would be a list of numbers. The choice is the monster you travel a
 
 ## Difficulty, measured
 Only how well the rivals play: `opponent.skill`, one number per level (0 loosely, 1 with care, 2 thinks ahead; 0.4 = in 4 of 10 turns with care, else loosely). `campaign.js` picks it turn by turn. The easier game after two losses is 0.7 lower.
-The "normal" computer sits in for a sensible beginner; it does not know the goal on the card. WINTABLE
+The "normal" computer sits in for a sensible beginner; it does not know the goal on the card. Measured on other games than the ones it was tuned on, 200 to 300 games a cell: `SALT=7 node campsim.js 200 all normal medium`.
 | Stop | Easy | Medium | Hard |
 |---|---|---|---|
-ROWS
-A cell can be off by about 4 points. On Easy the rivals of stops 3 and 6 to 9 already play as loosely as they can.
+| 1 Out of the Portal | 92 | 82 | 61 |
+| 2 Take Downtown | 89 | 78 | 64 |
+| 3 Market Day | 83 | 71 | 60 |
+| 4 Night Shift | 90 | 75 | 58 |
+| 5 The Lava Baron (boss) | 85 | 73 | 54 |
+| 6 Evolution Season | 82 | 71 | 58 |
+| 7 Power Surge | 70 | 63 | 52 |
+| 8 Harbor Lights | 66 | 63 | 43 |
+| 9 Tremor Town | 70 | 61 | 46 |
+| 10 The Harbor Frost (boss) | 68 | 59 | 49 |
+| 11 Stolen Rolls | 74 | 61 | 47 |
+| 12 Blackout | 76 | 57 | 38 |
+| 13 The Brass Beetle | 67 | 51 | 34 |
+| 14 Riot Squad | 67 | 52 | 40 |
+| 15 Meteor Night | 65 | 51 | 31 |
+| 16 Mind of the Portal (boss) | 63 | 43 | 27 |
+| 17 Glass Jaw | 61 | 49 | 35 |
+| 18 Tax Season | 58 | 46 | 30 |
+| 19 Crowd Favourite | 61 | 46 | 31 |
+| 20 The Portal Engine (boss) | 56 | 40 | 34 |
+A cell can be off by about 4 points. On Easy the rivals of stops 2 to 4 and 6 to 10 already play as loosely as they can. On Hard the last boss stays at 1.0: sharper rivals there take seconds a game to simulate and were not measured.
 
 ## Files
 `campaign.js` rules of progress and the map's hooks. `place.js` the city. `stage-city.js` the figures, things and backdrops of the scenes. `campsim.js` the simulation. Tests: `journey-test.js` (map, cards, every line of every scene),
