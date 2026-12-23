@@ -6,7 +6,7 @@ function wrap6(v) { return ((v - 1) % 6 + 6) % 6 + 1; }
 function bumpOf(i) { return (UI.bump && UI.bump[i]) || 0; }
 function effDie(i) { return wrap6(G.P[VB.actor(G)].dice[i] + bumpOf(i)); }
 function stepsPaid() { var p = G.P[VB.actor(G)], n = 0; [0, 1].forEach(function (i) { if (bumpOf(i)) n += VB.cost(p, p.dice[i], effDie(i)); }); return n; }
-function workersLeft() { return G.P[VB.actor(G)].workers - stepsPaid(); }
+function workersLeft() { return Math.max(0, G.P[VB.actor(G)].workers - stepsPaid()); }
 var MEEPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a3.6 3.6 0 0 1 3.6 3.6c0 1-.4 1.9-1 2.5 3 .5 6.6 1.6 6.6 3.6 0 1.3-1.6 1.6-3.4 1.4l2.4 6.9c.2.6-.2 1-.8 1h-4.2L12 17l-3.2 4.5H4.6c-.6 0-1-.4-.8-1l2.4-6.9C4.4 13.8 2.8 13.5 2.8 12.2c0-2 3.6-3.1 6.6-3.6-.6-.6-1-1.5-1-2.5A3.6 3.6 0 0 1 12 2.5z" fill="#c0392b" stroke="#2a1208" stroke-width="1.2"/></svg>';
 
 /* ---------- drag: the same as touching, with the hand. A piece in the hand lights what it can do; dropped on a lit thing it does it ---------- */
@@ -54,7 +54,7 @@ function dragEnd(d) {
 function bump(i, k) {   /* a worker steps onto the die: it turns one up or down */
   var p = G.P[VB.actor(G)], was = UI.bump[i]; if (UI.die !== i) UI.bump = {};
   UI.bump[i] = (UI.bump[i] || 0) + k; if (wrap6(p.dice[i] + UI.bump[i]) === p.dice[i]) delete UI.bump[i];
-  if (stepsPaid() > p.workers) { if (was) UI.bump[i] = was; else delete UI.bump[i]; sfx('bad'); return lineSay('No worker left for that. A die can hire 2.'); }
+  if (stepsPaid() > p.workers && !legalNow().some(function (m) { return typeof m.die === 'number' && m.v === effDie(i) && (m.die === i || p.dice[0] === p.dice[1]) && m.k !== 'workers'; })) {   /* a lore tile's free step may still reach it */ if (was) UI.bump[i] = was; else delete UI.bump[i]; sfx('bad'); return lineSay('No worker left for that. A die can hire 2.'); }
   touch(); UI.die = i; UI.sel = null; noteOff(); sfx('dice'); render(); var de = $('#die-' + i); if (de && de.animate) de.animate([{ transform: 'rotate(' + k * 24 + 'deg) scale(1.15)' }, { transform: 'none' }], { duration: animMs(260) || 1 });
 }
 function feelDrag() {
@@ -100,7 +100,7 @@ function camApply(el, smooth) {
 }
 function camClamp() { var c = FEEL.cam, W = L.ew, H = L.eh; c.z = Math.max(1, Math.min(2.6, c.z)); c.x = Math.min(0, Math.max(W - W * c.z, c.x)); c.y = Math.min(0, Math.max(H - H * c.z, c.y)); if (c.z <= 1.001) { c.z = 1; c.x = 0; c.y = 0; } }
 function camTo(ci, z) {   /* glide so cell ci is in view; returns a promise when settled */
-  if (UI.fast || !L.ew) return Promise.resolve(); var c = FEEL.cam, cell = VB.CELLS[ci], xy = cellXY(cell, L.s, L.ew, L.eh);
+  if (UI.fast || !L.ew) return Promise.resolve(); var c = FEEL.cam, cell = VB.mapOf(dockSeat()).CELLS[ci], xy = cellXY(cell, L.s, L.ew, L.eh);
   var zz = z || c.z; if (zz <= 1.01 && !z) return Promise.resolve();
   c.z = zz; c.x = L.ew / 2 - xy.x * zz; c.y = L.eh / 2 - xy.y * zz; camClamp(); camApply(null, true); return wait(animMs(380));
 }
