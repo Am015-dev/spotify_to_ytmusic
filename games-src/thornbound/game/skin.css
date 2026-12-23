@@ -336,3 +336,10 @@ html:not(.bf-w) #mine .mk{gap:4px}html:not(.bf-w) #mine .mk .kt{flex-basis:20px}
 html:not(.desk) #handw .hcb b{font-family:"TB Body",Georgia,serif;font-size:15px!important;letter-spacing:-.2px!important}
 .soloend{margin:.4em 0 .8em;text-align:center}.soloend p{margin:.15em 0}
 .gemt{display:grid;place-items:center;background:#2a2148!important}.gemt svg{width:80%;height:80%}
+
+/* the extras in the set-up: one line, two shortcuts, one switch each */
+#start .xbox{display:flex;flex-direction:column;gap:8px;margin:6px 0}#start .xline{margin:0;font-size:1rem;line-height:1.35}#start .xline b{color:#fff3c4}
+#start .xsw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:6px 12px;text-align:left;border:2px solid var(--line);border-radius:10px;background:rgba(255,255,255,.07);color:inherit;cursor:pointer}
+#start .xsw.on{border-color:var(--gold);background:rgba(232,200,103,.16)}#start .xsw[disabled]{opacity:.7;cursor:default}
+#start .xsw b{display:block;font-size:1rem}#start .xsw small{display:block;font-size:.95rem;line-height:1.3}
+#start .xsw i{flex:none;min-width:44px;text-align:center;font-style:normal;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.35)}#start .xsw.on i{background:var(--gold);color:#2b1808}

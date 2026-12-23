@@ -202,7 +202,7 @@ PICK.lightUp=(S,seat,q,mv)=>mv.find(m=>!!m.yes===(roundsLeft(S)>0))||mv[0];
 PICK.lightNow=PICK.lightUp;
 PICK.lightKeep=(S,seat,q,mv)=>{const v=m=>CHV[q.ctx.two[m.i]];return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 PICK.lightGive=(S,seat,q,mv)=>mv.slice().sort((a,b)=>S.pl[a.s].inf-S.pl[b.s].inf)[0];
-PICK.lightTop=(S,seat,q,mv)=>mv.find(m=>!!m.yes===(roundsLeft(S)>1&&S.pl[seat].inf>2))||mv[0];
+PICK.lightTop=(S,seat,q,mv)=>mv.find(m=>!!m.yes===(roundsLeft(S)>1&&S.pl[seat].lore>(S.pl[seat].site.length?1:0)))||mv[0];
 PICK.lightMove=(S,seat,q,mv)=>{const v=m=>S.pl.reduce((t,o)=>t+(o.seat!==seat&&(o.herald===m.loc||o.b===m.loc)?1:0),0)+LOCV[lt(S,m.loc)]*0.3-(S.pl[seat].herald===m.loc?1:0);return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 PICK.charmPlace=(S,seat,q,mv)=>mv.slice().sort((a,b)=>locValue(S,seat,b.loc)-locValue(S,seat,a.loc))[0];
 for(const k of ['table','tablePartner','deal','promise','alliance'])PICK[k]=(S,seat,q,mv)=>TB.x.tableAI(S,seat,q,mv);

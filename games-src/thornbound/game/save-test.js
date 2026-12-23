@@ -17,5 +17,5 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),ok=(c,m)=>{console.log((c?'ok  
   const old=fs.readFileSync(OLD,'utf8'),og=JSON.parse(old).G;ok(!og.over&&!('sim' in og)&&!('x' in og)&&!('map' in og),'the old save knows nothing of solo and the expansion');
   await back('old save',old);
   for(const [name,np,x,n] of [['solo','1','',40],['all parts, 3 players','3','night,strange,ferry,beasts,market,light,table',90],['all parts against the Bramble','1','night,strange,ferry,beasts,market,light',60]]){
-    const p=await open({tb_x1:x});await start(p,np);const s=await play(p,n);ok(!s.over,name+': saved in Round '+s.round);await p.context().close();await back(name,s.save)}
+    const p=await open({tb_x2:x});await start(p,np);const s=await play(p,n);ok(!s.over,name+': saved in Round '+s.round);await p.context().close();await back(name,s.save)}
   await b.close();console.log(bad?'save test: '+bad+' problems':'save test: ok');process.exit(bad?1:0)})();

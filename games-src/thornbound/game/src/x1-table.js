@@ -80,7 +80,7 @@ function lab(seat,own,v){const n=v.slice(1);if(v[0]==='i')return n+' Influence';
 // moves v from one seat to the other; Influence and Lore changes are not gains
 function give(from,to,v){const I=TB.internal,G=I.G,X=G.x,A=G.pl[from],B=G.pl[to],k=v[0],n=+v.slice(1);
   if(k==='i'){const m=Math.min(n,A.inf);A.inf-=m;B.inf+=m;I.lg(I.nm(from)+' gives '+m+' Influence to '+I.nm(to)+'.',to);return}
-  if(k==='l'){const m=Math.min(n,A.lore);A.lore-=m;B.lore+=m;I.lg(I.nm(from)+' gives '+m+' Lore to '+I.nm(to)+'.',to);return}
+  if(k==='l'){const m=Math.min(n,A.lore);A.lore-=m;B.lore+=m;I.lg(I.nm(from)+' gives '+m+' Lore to '+I.nm(to)+'.',to);I.now('siteBuy',{seat:to});return}
   if(k==='s'){A.supp.b-=n;B.supp.b+=n;A.supp.g=(A.supp.g||0)-n;B.supp.g=(B.supp.g||0)+n;I.lg(I.nm(from)+' gives '+n+' Supporter'+(n>1?'s':'')+' to '+I.nm(to)+'.',to);return}
   if(k==='f'){G.fav.h=to;G.fav.u=3;I.lg(I.nm(from)+' gives the Kingdom\'s Favour to '+I.nm(to)+'.',to);return}
   if(k==='x'){rm(X.ch.own[from],n);(X.ch.own[to]=X.ch.own[to]||[]).push(n);I.lg(I.nm(from)+' gives a charm to '+I.nm(to)+'.',to);return}

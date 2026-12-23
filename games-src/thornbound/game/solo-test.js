@@ -737,9 +737,9 @@ test('secrets: no Herald means markers are not placed',()=>{
 test('oaths: Supporters come back from the Lost Pile, then the Map',()=>{
   stubbed((G)=>{
     board(G);const P=player(G,{supp:{b:0,l:1,x:[1,0,0],r:[1,0,0]}});
-    G.sim.co={relics:0,secrets:0,oaths:2};
+    G.sim.co={relics:0,secrets:0,oaths:3};
     solo.oaths();
-    eq(P.supp.b,3,'bonus: every player below 2 Votes adds one');
+    eq(P.supp.b,3,'one for each token');
     eq(P.supp.l,0,'lost emptied');
     eq(P.supp.x,[0,0,0],'Map x emptied');
     eq(P.supp.r,[0,0,0],'Region 0 emptied');
