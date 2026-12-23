@@ -69,7 +69,7 @@
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){
   .gxj-head{flex-wrap:wrap;gap:6px 10px;padding:7px 10px 8px}
-  .gxj-t{flex:1 1 0}.gxj-t h2{font-size:18px;letter-spacing:0;white-space:nowrap}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
+  .gxj-t{flex:1 1 0;min-width:0}.gxj-t h2{font-size:18px;letter-spacing:0}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
   .gxj-lv{order:5;flex:1 1 100%;padding:2px}.gxj-lv button{flex:1;min-width:0;min-height:44px;font-size:16px}
   .gxc.gxj-on .gxj-ib,.gxj-bx button{min-height:44px;min-width:44px;font-size:16px;padding:4px 10px}
   .gxj-bx{gap:6px}

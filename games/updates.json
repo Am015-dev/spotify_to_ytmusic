@@ -1,6 +1,40 @@
 [
  {
   "date": "2026-12-23",
+  "game": "wickdeep",
+  "title": "25 adventures on the road",
+  "items": [
+   "25 adventures as one campaign",
+   "22 town events",
+   "A helper that finishes rooms"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "rampart-and-vine",
+  "title": "Second river and gift cards",
+  "items": [
+   "A second river",
+   "Gift cards",
+   "More boxes to choose from"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "meadowfold",
+  "title": "Clearer table and a journey",
+  "items": [
+   "Your valley never leaves its place",
+   "The rival plays on its own",
+   "Echo cards",
+   "A told journey: Eleven Rooms"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "hoardbreakers",
   "title": "New on the shelf",
   "items": [

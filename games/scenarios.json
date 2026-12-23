@@ -1035,6 +1035,64 @@
    "mut": 0
   }
  ],
+ "meadowfold": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "mf-board",
+   "name": "Your turn: the pockets",
+   "ask": "Can you see pockets, valley and cards?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "mf-place",
+   "name": "Place a token",
+   "ask": "Do hexes glow and does placing work?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "mf-stack",
+   "name": "Stack a mountain",
+   "ask": "Can grey go on grey, not on water?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "mf-animal",
+   "name": "Settle an animal",
+   "ask": "Does the duck move in and score?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "mf-zoom",
+   "name": "Read an animal card",
+   "ask": "Is the big card clear?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "mf-rival",
+   "name": "Rival plays a turn",
+   "ask": "Does the rival play and pass back?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  }
+ ],
  "nebula-aces": [
   {
    "id": "menu",
@@ -2446,6 +2504,248 @@
    "ask": "Is the speech bubble clean, with no sideways bar?",
    "sizes": "all",
    "group": "Story",
+   "mut": 0
+  }
+ ],
+ "wickdeep": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-board",
+   "name": "Board: pick two cards",
+   "ask": "Can you pick 2 cards and go?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wd-zoom",
+   "name": "Zoom the map",
+   "ask": "Do + and − zoom the map?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wd-move",
+   "name": "Your turn: move",
+   "ask": "Can you play a half and move?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wd-attack",
+   "name": "Attack a monster",
+   "ask": "Does the hit show a card flip?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wd-camp",
+   "name": "Campaign map",
+   "ask": "Can you see the scenario map?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "wd-town",
+   "name": "Town: event and quests",
+   "ask": "Can you read the town event and pick a choice?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-result",
+   "name": "Result screen",
+   "ask": "Can you read the rewards?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-picked",
+   "name": "Two cards picked",
+   "ask": "After picking 2 cards, do art and board stay big?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wd-tip",
+   "name": "Keyword tip",
+   "ask": "Does a new word explain itself?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-title",
+   "name": "Title",
+   "ask": "Is there one lit Start button, with the first game beside it?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-gloss",
+   "name": "Rules glossary",
+   "ask": "Can you look up a word?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-story-map",
+   "name": "Story map",
+   "ask": "Can you read towns, side quests and locked paths?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "wd-story-brief",
+   "name": "Story briefing",
+   "ask": "Does the briefing read as a story?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "wd-story-choice",
+   "name": "Story choice",
+   "ask": "Is the choice clear?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "wd-story-outro",
+   "name": "Story outro",
+   "ask": "Can you read the outro?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "wd-intro",
+   "name": "Story intro",
+   "ask": "Does the intro tell the story?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "wd-brief",
+   "name": "Briefing",
+   "ask": "Who speaks before the mission?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-table",
+   "name": "Table window",
+   "ask": "Can you read the hero mats?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wd-card",
+   "name": "Card detail",
+   "ask": "Can you read a whole card?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wd-outro",
+   "name": "Outro and choice",
+   "ask": "Can you make the story choice?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wd-jend-win1",
+   "name": "Scenario won, 1 star (a hero exhausted)",
+   "ask": "One star, how to earn the rest, big Next scenario?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "wd-jend-win3",
+   "name": "Scenario won, 3 stars",
+   "ask": "All 3 stars lit with XP and gold?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "wd-jend-lose",
+   "name": "Scenario lost",
+   "ask": "Try again big, with a tip?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "wd-jend-last",
+   "name": "Last scenario won: campaign complete",
+   "ask": "Does it say the campaign is complete?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "wd-jbrief",
+   "name": "Briefing lists the 3 stars",
+   "ask": "Do you know the stars before you enter?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "wd-road-map",
+   "name": "The road: the map of the 25",
+   "ask": "Can you see where you go next, and our older adventures behind the button?",
+   "sizes": "all",
+   "group": "Road",
+   "mut": 0
+  },
+  {
+   "id": "wd-road-event",
+   "name": "The road: an event with a question",
+   "ask": "Guess the beads: does it tell you what you won or lost?",
+   "sizes": "all",
+   "group": "Road",
+   "mut": 0
+  },
+  {
+   "id": "wd-road-stones",
+   "name": "The road: four stones",
+   "ask": "Do you see what to break, and how many are left?",
+   "sizes": "all",
+   "group": "Road",
+   "mut": 0
+  },
+  {
+   "id": "wd-road-lever",
+   "name": "The road: the lever",
+   "ask": "Pull the lever: does the water take everybody one hex down each round?",
+   "sizes": "all",
+   "group": "Road",
    "mut": 0
   }
  ],

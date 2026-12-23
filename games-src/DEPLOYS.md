@@ -2,6 +2,8 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 23 Dec 05:24 | wickdeep, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
+| 23 Dec 05:23 | meadowfold rampart-and-vine, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:18 | twin-thrones ochre-horizon vale-of-banners sands-of-qamar short-fuse wildmark kaiten-kitchen perch-and-plume stitchwise crown-city-smash hoardbreakers, all checks on (owner 04:25: "Publish all now", told at 04:22 that most games still break some of the four laws) | published, 11 games; hoardbreakers is new on the shelf |
 | 23 Dec 03:22 | eternal-decks again after two stranger tests, all checks on (same order of the owner, announced 02:24) | published, 40/40; law 1 slightly red (4 and 3 far jumps), hint 65 % |
 | 23 Dec 02:18 | eternal-decks, all checks on (owner 01:13: "Can you deploy so I can play ?") | published, 40/40; laws 1 to 3 slightly red, told him the numbers first (one try before stopped by guard.py on files of thornbound and emberclimb: checked, taken into its baseline) |
