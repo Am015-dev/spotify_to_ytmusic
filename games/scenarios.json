@@ -1564,42 +1564,34 @@
   },
   {
    "id": "si-board",
-   "name": "Start of game board",
-   "ask": "Is the island clear with glowing places?",
+   "name": "Day 1 of a game",
+   "ask": "Do I see what will hurt tonight and where pawns can go?",
    "sizes": "all",
    "group": "Board",
    "mut": 0
   },
   {
-   "id": "si-art",
-   "name": "Camp icons and 3D campfire, raft, palm",
-   "ask": "Do camp icons and models look painted?",
+   "id": "si-hold",
+   "name": "A pawn in the hand",
+   "ask": "Do all places it can go light up with their risk in words?",
    "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "si-zoom",
-   "name": "Card zoom",
-   "ask": "Is the big card readable?",
-   "sizes": "phone",
    "group": "Cards",
    "mut": 0
   },
   {
-   "id": "si-help",
-   "name": "Help: rules cards",
-   "ask": "Can you read the help cards?",
+   "id": "si-first",
+   "name": "First game, day 1",
+   "ask": "Is the whole camp there, and is the aim clear?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
   },
   {
-   "id": "rc-uibar",
-   "name": "UI bar: top bar, dock, start screen",
-   "ask": "Is the top bar short, the dock calm and the start screen one button?",
+   "id": "si-help",
+   "name": "Rules window",
+   "ask": "Can you read the rules?",
    "sizes": "all",
-   "group": "Board",
+   "group": "UI",
    "mut": 0
   },
   {
@@ -2446,6 +2438,64 @@
    "ask": "Is the speech bubble clean, with no sideways bar?",
    "sizes": "all",
    "group": "Story",
+   "mut": 0
+  }
+ ],
+ "via-tessera": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "vt-board",
+   "name": "Board: your first turn",
+   "ask": "Can you see map, store and cards?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "vt-zoom",
+   "name": "Zoom: the map zooms in",
+   "ask": "Does + zoom the mosaic map?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "vt-build",
+   "name": "Build a house",
+   "ask": "Can you build next to your cart?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "vt-govern",
+   "name": "Governor: a region produces",
+   "ask": "Does the region give you goods?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "vt-market",
+   "name": "Market: buy a card",
+   "ask": "Can you buy a card with goods?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "vt-result",
+   "name": "Result: score table",
+   "ask": "Can you read every patron row?",
+   "sizes": "all",
+   "group": "Board",
    "mut": 0
   }
  ],

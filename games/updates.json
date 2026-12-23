@@ -1,6 +1,41 @@
 [
  {
   "date": "2026-12-23",
+  "game": "via-tessera",
+  "title": "More maps, fish market, a lone rival",
+  "items": [
+   "New maps and the fish market",
+   "Nemo, a rival for solo games",
+   "Team play for 4 or 6",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "shipwreck-isle",
+  "title": "The Driftwood Box and repaired rules",
+  "items": [
+   "Extras checked against the rule books",
+   "Base box repaired",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "A told journey: from castaway to rescue"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "hollowbough",
+  "title": "Eight extra boxes",
+  "items": [
+   "Eight extra boxes, each with its own switch",
+   "Three small packs",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "wickdeep",
   "title": "25 adventures on the road",
   "items": [

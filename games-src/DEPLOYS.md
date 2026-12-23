@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 23 Dec 05:27 | hollowbough shipwreck-isle via-tessera, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:24 | wickdeep, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:23 | meadowfold rampart-and-vine, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:18 | twin-thrones ochre-horizon vale-of-banners sands-of-qamar short-fuse wildmark kaiten-kitchen perch-and-plume stitchwise crown-city-smash hoardbreakers, all checks on (owner 04:25: "Publish all now", told at 04:22 that most games still break some of the four laws) | published, 11 games; hoardbreakers is new on the shelf |
