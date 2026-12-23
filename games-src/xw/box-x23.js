@@ -12,18 +12,18 @@ addBox('x23',{
   nugun:{n:'Night Squadron Gunboat',ship:'harbinger',ps:2,pts:18,u:['Tp','Ms']},
   skarn:{n:'Skarn Ibex',ship:'stinger',ps:8,pts:27,u:['T','Tp','Ms','Il','SM'],uniq:1,ab:'skarn',t:'After you attack, each enemy straight ahead at range 1-3 suffers 1 damage or loses all focus and evade tokens. Its owner chooses.'},
   ecke2:{n:'Tarrin Ecke',ship:'stinger',ps:7,pts:25,u:['T','Tp','Ms','Il','SM'],uniq:1,ab:'ecke2',t:'At the start of combat, you may lock an enemy straight ahead at range 1-3.'},
-  cartace:{n:'Cartel Executioner',ship:'stinger',ps:5,pts:24,u:['T','Tp','Ms','Il','SM']},
-  cartbr:{n:'Cartel Brute Pilot',ship:'stinger',ps:3,pts:22,u:['Tp','Ms','Il','SM']},
+  hatchman:{n:'Rim Hatchetman',ship:'stinger',ps:5,pts:24,u:['T','Tp','Ms','Il','SM']},
+  rimbru:{n:'Rim Bruiser',ship:'stinger',ps:3,pts:22,u:['Tp','Ms','Il','SM']},
   garro2:{n:'Garro Stane',ship:'cradle',ps:9,pts:20,u:['T','C','M'],uniq:1,ab:'garro2',t:'When it is the turn of an enemy in your firing arc at range 1-3 to attack, you may take 1 stress token: it cannot spend tokens to change its attack dice.'},
   evin2:{n:'Evin Tull',ship:'cradle',ps:5,pts:17,u:['T','C','M'],uniq:1,uid:'evin',ab:'evin',t:'When defending while stressed, you may change up to 2 focus results to evades.'},
   boll2:{n:'Gar Boll',ship:'cradle',ps:3,pts:16,u:['C','M'],uniq:1,uid:'boll',ab:'boll',t:'When defending, your evades may cancel crits before hits.'},
   clerk:{n:'Unit Clerk-Five',ship:'cradle',ps:1,pts:15,u:['C','M'],uniq:1,ab:'clerk',t:'When you command a ship, you may take 2 stress tokens to remove 1 stress token from it first.'}},{
   t_assault:{n:'Gunner\'s Frame',slot:'Ti',pts:1,ship:'harbinger',addSlots:['Ca','Ca'],t:'You gain two cannon slots. Cannons of up to 2 points may fire while your weapons are switched off.'},
   t_arsenal:{n:'Rocket Frame',slot:'Ti',pts:2,ship:'harbinger',addSlots:['Tp','Ms'],t:'You gain a torpedo and a missile slot. Torpedoes and missiles may fire at a locked ship while your weapons are switched off.'},
-  t_enforce:{n:'Cartel Enforcer',slot:'Ti',pts:1,ship:'stinger',uniq:1,t:'After you defend, if the attacker is straight ahead of you, it gets 1 stress token.'},
+  t_enforce:{n:'Hard Stare',slot:'Ti',pts:1,ship:'stinger',uniq:1,t:'After you defend, if the attacker is straight ahead of you, it gets 1 stress token.'},
   t_nest2:{n:'Second Cradle',slot:'Ti',pts:0,ship:'homestead',uniq:1,t:'A friendly Cradle with the title Second Shuttle starts docked on you. It may launch after you fly a maneuver.'},
   t_pup2:{n:'Second Shuttle',slot:'Ti',pts:0,ship:'cradle',uniq:1,t:'While docked, your mother ship also fires its primary weapon to the rear, and may take a free command action at the end of the Activation phase.'},
-  u_jambeam:{n:'Jammer Beam',slot:'Ca',pts:1,t:'Attack 3, range 1-2. On a hit the defender gets 1 jam token. Then cancel all dice.',wpn:WPN(3,[1,2],{fx:'jam',soft:(s,d)=>(d.focus||d.evade)&&!d.jam&&friendsOf(s).some(o=>!o.fired)?1.1:.3})},
+  u_jambeam:{n:'Static Beam',slot:'Ca',pts:1,t:'Attack 3, range 1-2. On a hit the defender gets 1 jam token. Then cancel all dice.',wpn:WPN(3,[1,2],{fx:'jam',soft:(s,d)=>(d.focus||d.evade)&&!d.jam&&friendsOf(s).some(o=>!o.fired)?1.1:.3})},
   u_linked:{n:'Coupled Battery',slot:'Ca',pts:2,small:1,lim:1,t:'When attacking with your primary weapon or a cannon, you may reroll 1 attack die.'},
   u_salvo:{n:'Drenching Fire',slot:'T',pts:1,t:'After your torpedo or missile attack misses, each ship at range 1 of the defender with agility below the point cost of that card rolls 1 attack die and suffers the hit or crit.'},
   u_cyber:{n:'Black Market Implants',slot:'Il',pts:1,t:'When it is your turn to fly, you may discard this card and take 1 stress token: this round you may act and fly red maneuvers while stressed.'},
@@ -72,7 +72,7 @@ on('preDeploy',(s,k)=>{if(!up(s,'u_courier'))return k();const go=n=>{s.flags.dps
 on('frontOnly',s=>up(s,'u_assistm'));
 on('flown',(s,m,green,k)=>{if(!up(s,'u_assistm')||s.bumped||s.rockHit||s.flags.deb||enemiesOf(s).some(e=>inFront(s,e)&&within(e,s,3)))return k();offerFree(s,a=>a.a==='BO'||a.a==='BR','assistm','Mech "Helmsman"',`${s.name} may take a free boost or barrel roll.`,ok=>{if(ok)mark('assistm');k()},['BO','BR'])});
 on('foes',(l,s)=>up(s,'u_rogue5')&&isHuman(s.side)?l.concat(friendsOf(s)):l);on('locks',(l,s)=>up(s,'u_rogue5')&&isHuman(s.side)?l.concat(friendsOf(s).filter(o=>within(o,s,3)).map(o=>o.id)):l);
-READYX.x23=[rdy('garro2+u_adren+u_junkm evin2+u_will+u_spot boll2+u_courier clerk+u_sab+u_assistm cadet+u_plasma'),rdy('holt+u_salvo+t_arsenal+u_plasma+u_scramble sarne+t_assault+u_jambeam+u_linked rhogun+t_assault+u_ionlance drill'),rdy('skarn+t_enforce+u_adren ecke2 cartace cartbr')];
+READYX.x23=[rdy('garro2+u_adren+u_junkm evin2+u_will+u_spot boll2+u_courier clerk+u_sab+u_assistm cadet+u_plasma'),rdy('holt+u_salvo+t_arsenal+u_plasma+u_scramble sarne+t_assault+u_jambeam+u_linked rhogun+t_assault+u_ionlance drill'),rdy('skarn+t_enforce+u_adren ecke2 hatchman rimbru')];
 BOXPAGES.push((mv,pic,H)=>[{id:'x23',title:'Expansion: Reload',size:[112,56],blocks:[
   ['row',pic('harbinger'),'Harbinger','Iron Armada. A gunboat that slams and reloads.'],['row',pic('stinger'),'Stinger','Outlaws. A heavy fighter with a deadly lane straight ahead.'],['row',pic('cradle'),'Cradle','Free Compact. A small shuttle that commands others and fires to the rear too. It can dock on a Homestead.'],
   ['heading','Reload'],['line','An action: your spent torpedoes and missiles are ready again. Your weapons are off this round.']]},

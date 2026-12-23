@@ -116,7 +116,7 @@ const Prog = {
   ended(G) {
     const p = this.load(), m = G.mission; if (G.noProg) return;
     if (m.kind === 'log') {
-      p.tries[m.id] = (p.tries[m.id] || 0) + 1;
+      if (!G.result.free) p.tries[m.id] = (p.tries[m.id] || 0) + 1;   // a failure nobody could have avoided is not counted
       if (G.distress) p.flare[m.id] = true;
       if (G.result.ok) { const n = (p.tries[m.id] || 1) + (p.flare[m.id] ? 1 : 0); if (!p.done[m.id] || n < p.done[m.id]) p.done[m.id] = n; p.att[m.id] = p.done[m.id]; if (m.id <= 32) p.cur = Math.max(p.cur, Math.min(33, m.id + 1)); p.tries[m.id] = 0; }
     } else if (m.kind === 'deep') {

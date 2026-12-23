@@ -2,7 +2,7 @@
 
 By somebody who did not build them. The eight extra boxes are our own designs, so each was checked against its own rule pages and card texts.
 
-1. **Rows checked:** every sentence of the 12 box pages, all 23 box cards, 8 landings, 5 floats, 8 promises, 12 ledges, 7 skies, 8 songs, 8 contests, 8 talents, 9 stations, 18 parcels, 10 wonders and 10 plans, beside the code. Own test: `hollowbough/extras-check-test.js` (limits per season, prices, plans, and a second count of all box points).
+1. **Rows checked:** every sentence of the 12 box pages, all 34 box cards, 8 landings, 5 floats, 8 promises, 12 ledges, 7 skies, 8 songs, 8 contests, 8 talents, 9 stations, 18 parcels, 10 wonders and 10 plans, beside the code. Own test: `hollowbough/extras-check-test.js` (limits per season, prices, plans, and a second count of all box points).
 2. **Wrong and repaired:** no rule fault found in the engine. **Page (4):**
    - The rule pages of boxes that are off stood in the book. They follow the mix now, and in a pack only the pack that is on.
    - The card window listed the cards of boxes that are off. Same repair.

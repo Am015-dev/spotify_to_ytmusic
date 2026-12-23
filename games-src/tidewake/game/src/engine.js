@@ -81,7 +81,7 @@ function flow(){let g=0;while(G&&G.phase!=='over'&&!G.q&&G.ag.length&&g++<4000){
 function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);
   const variant=o.variant||null;const solo=variant==='solo'||variant==='easysolo';
   let np=solo?1:Math.max(2,Math.min(8,o.players||o.np||2));if(variant==='teams'){if(np<4)np=4;else if(np%2)np--}  // teams: 4, 6 or 8 players only (two equal teams)
-  const ex=Object.assign({rift:0,wave:0,maelstrom:0,cannon:0},o.exp||{});
+  const ex=Object.assign({rift:0,wave:0,maelstrom:0,cannon:0},o.exp||{});if(o.noMon)ex.wave=ex.maelstrom=ex.cannon=0;   // no leviathans: nothing to ride in their pile, nothing to shoot
   G={v:1,seed,rng:seed,np,variant,exp:ex,opts:{noMon:!!o.noMon,goal:o.goalTurns||24},phase:'setup',step:null,turn:0,cur:-1,first:0,order:[],sp:0,
     ships:[],hands:[],team:null,seats:[],deck:[],gone:[],limbo:null,mdeck:[],mons:[],mgone:[],wave:null,gates:[],bd:new Array(BW*BW).fill(null),
     dice:[0,0],refill:false,arr:null,mq:[],placeElim:[],pool:[],bq:null,batch:[],over:null,ag:[],agI:0,q:null,log:[],logN:0,stats:{}};
